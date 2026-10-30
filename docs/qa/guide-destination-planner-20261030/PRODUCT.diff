@@ -1,0 +1,246 @@
+--- hotfix50d2/client/Business/New_ConfiguredGuideDestinationIntent.cs
++++ goal/client/Business/New_ConfiguredGuideDestinationIntent.cs
+@@ -0,0 +1,60 @@
++using Jianxia2.Shared.ConfiguredWorld;
++using Jianxia2.Client.World;
++namespace Jianxia2.Client.Business;
++internal sealed record NewConfiguredGuideDestinationOwner(object Transport,long ReceiveGeneration,int MainGeneration,long ServerGeneration,object World,string CharacterId,long LifeSequence,object DisplayOwner,NewOrdinaryPlayerLifeScope LifeScope);
++internal enum NewConfiguredGuideDestinationEnd{None,Cancelled,InvalidStart,Scope,Unavailable,ForeignRevision,Rejected,Clock,Timeout,Arrived}
++internal sealed record NewConfiguredGuideDestinationStart(long IntentId,NewConfiguredWorldMoveRequest Request);
++// Cancels only this local intent, never claims to Stop a Move already accepted by the server.
++// No dialogue/quest/network callback: successful terminal observation is informational only.
++internal sealed class NewConfiguredGuideDestinationIntent
++{
++ internal const int TimeoutSeconds=45;
++ private readonly TimeProvider clock;private long serial,last;private bool observed,faulted;
++ private sealed record Pending(long Id,NewConfiguredGuideDestinationOwner Owner,NewConfiguredGuideDestinationPlan Plan,long Started);
++ private Pending? pending;
++ internal bool HasPending=>pending is not null;
++ internal long? CurrentId=>pending?.Id;
++ internal NewConfiguredGuideDestinationEnd LastEnd{get;private set;}
++ internal NewConfiguredGuideDestinationIntent(TimeProvider? clock=null){this.clock=clock??TimeProvider.System;}
++ internal void Cancel(NewConfiguredGuideDestinationEnd reason=NewConfiguredGuideDestinationEnd.Cancelled){pending=null;LastEnd=reason;}
++ internal NewConfiguredGuideDestinationStart? Begin(NewConfiguredGuideDestinationOwner owner,NewConfiguredWorldPosition position,NewConfiguredGuideDestinationPlan? plan,bool activeCurrentAdmitted)
++ {
++  Cancel();if(!activeCurrentAdmitted||!ValidOwner(owner)||plan is null||position!=plan.Start||position.Revision==long.MaxValue||serial==long.MaxValue){LastEnd=NewConfiguredGuideDestinationEnd.InvalidStart;return null;}
++  if(!Now(out long now))return null;long id=++serial;pending=new(id,owner,plan,now);LastEnd=NewConfiguredGuideDestinationEnd.None;
++  return new(id,new(position.MapEpoch,position.Revision,plan.Target.X,plan.Target.Z));
++ }
++ internal bool Observe(NewConfiguredGuideDestinationOwner owner,NewGuide1206BindingInput? binding,NewConfiguredWorldPosition position,bool currentReadyAliveNoModalOrUnknown,bool ownMovePending,bool currentOwnedMotionArrived)
++ {
++  if(pending is not{} p||!Now(out long now))return false;
++  if(clock.GetElapsedTime(p.Started,now).TotalSeconds>=TimeoutSeconds){Cancel(NewConfiguredGuideDestinationEnd.Timeout);return false;}
++  var start=p.Plan.Start;
++  if(!SameOwner(p.Owner,owner)||!ReferenceEquals(binding,p.Plan.Binding)||!NewConfiguredGuideDestinationPlan.ValidPosition(position)||position.ClientMapId!=start.ClientMapId||position.RuntimeMapId!=start.RuntimeMapId||position.MapEpoch!=start.MapEpoch){Cancel(NewConfiguredGuideDestinationEnd.Scope);return false;}
++  if(!currentReadyAliveNoModalOrUnknown){Cancel(NewConfiguredGuideDestinationEnd.Unavailable);return false;}
++  if(position.Revision<start.Revision||position.Revision>start.Revision+1){Cancel(NewConfiguredGuideDestinationEnd.ForeignRevision);return false;}
++  if(position.Revision!=start.Revision+1||ownMovePending||!currentOwnedMotionArrived||position.X!=p.Plan.Target.X||position.Z!=p.Plan.Target.Z)return false;
++  Cancel(NewConfiguredGuideDestinationEnd.Arrived);return true;
++ }
++ internal bool ObserveRejected(NewConfiguredWorldRejected rejected)
++ {if(pending is not{} p||rejected.NpcRequestId is not null||rejected.MapEpoch!=p.Plan.Start.MapEpoch||rejected.Revision<p.Plan.Start.Revision)return false;Cancel(NewConfiguredGuideDestinationEnd.Rejected);return true;}
++ private bool Now(out long now){now=clock.GetTimestamp();if(faulted||observed&&now<last){faulted=true;Cancel(NewConfiguredGuideDestinationEnd.Clock);return false;}observed=true;last=now;return true;}
++ internal static bool ValidOwner(NewConfiguredGuideDestinationOwner? o)=>o is not null&&o.Transport is not null&&o.World is not null&&o.DisplayOwner is not null&&!string.IsNullOrWhiteSpace(o.CharacterId)&&o.ReceiveGeneration>0&&o.MainGeneration>0&&o.ServerGeneration>=0&&o.LifeSequence>0&&o.LifeScope is not null&&o.LifeScope.CharacterId==o.CharacterId&&o.LifeScope.ConnectionGeneration==o.ServerGeneration;
++ internal static bool SameOwner(NewConfiguredGuideDestinationOwner a,NewConfiguredGuideDestinationOwner b)=>ValidOwner(b)&&ReferenceEquals(a.Transport,b.Transport)&&ReferenceEquals(a.World,b.World)&&ReferenceEquals(a.DisplayOwner,b.DisplayOwner)&&a.ReceiveGeneration==b.ReceiveGeneration&&a.MainGeneration==b.MainGeneration&&a.ServerGeneration==b.ServerGeneration&&a.CharacterId==b.CharacterId&&a.LifeSequence==b.LifeSequence&&a.LifeScope==b.LifeScope;
++}
++
++// At most one background ledger read per complete owned settled world scope.
++// A failed read does not automatically retry; existing explicit UI read paths remain available.
++internal sealed class NewConfiguredGuideDestinationReadGate
++{
++ private NewConfiguredGuideDestinationOwner? owner;private NewGuide1206BindingInput? binding;
++ private uint map;private int runtime;private long epoch,lastReadRevision;
++ internal void Retire(){owner=null;binding=null;map=0;runtime=0;epoch=0;lastReadRevision=0;}
++ internal bool TryRequest(NewConfiguredGuideDestinationOwner? current,NewGuide1206BindingInput? source,NewConfiguredWorldPosition? position,bool eligible,bool movementSettled,bool ledgerMissing)
++ {
++  if(!NewConfiguredGuideDestinationIntent.ValidOwner(current)||source is null||!NewConfiguredGuideDestinationPlan.ValidPosition(position)){Retire();return false;}
++  var p=position!;
++  if(owner is null||!NewConfiguredGuideDestinationIntent.SameOwner(owner,current!)||!ReferenceEquals(binding,source)||map!=p.ClientMapId||runtime!=p.RuntimeMapId||epoch!=p.MapEpoch)
++  {Retire();owner=current;binding=source;map=p.ClientMapId;runtime=p.RuntimeMapId;epoch=p.MapEpoch;}
++  if(!eligible||!movementSettled||!ledgerMissing||lastReadRevision==p.Revision)return false;
++  lastReadRevision=p.Revision;return true;
++ }
++}
+--- hotfix50d2/client/Business/New_ConfiguredWorldMain.GuideDestination.cs
++++ goal/client/Business/New_ConfiguredWorldMain.GuideDestination.cs
+@@ -0,0 +1,69 @@
++using Godot;
++using Jianxia2.Client.UI;
++using Jianxia2.Shared.ConfiguredWorld;
++namespace Jianxia2.Client.Business;
++public partial class NewConfiguredWorldMain
++{
++ private readonly NewConfiguredGuideDestinationIntent guideDestination=new();
++ private NewSourceTaskTrackerSnapshot? guideDestinationRow;
++ private readonly NewConfiguredGuideDestinationReadGate guideDestinationRead=new();
++ private NewConfiguredGuideDestinationOwner? GuideDestinationOwner(NewSourceTaskTrackerSnapshot row)
++ {
++  // Admission captured the authenticated identity. A later ordinary self-Move
++  // may advance world revision before the manual ledger refreshes; that is not
++  // transport/character/life retirement and must not manufacture a new owner.
++  if(defaultGuide1206AdmittedOwner is not{} admitted||!defaultGenericNegotiated||!combatJoined||world is null||
++   !connection.Connected||!ReferenceEquals(admitted.Transport,connection)||admitted.ConnectionGeneration!=guideServerGeneration||
++   !connection.IsReceiveGeneration(admitted.TransportGeneration)||!OrdinaryLifeWorldCurrent||
++   ordinaryLife.State is not{Hp:>0} life||!ordinaryLife.CanAct||life.Scope.CharacterId!=admitted.CharacterId||life.Scope.ConnectionGeneration!=admitted.ConnectionGeneration)return null;
++  return new(admitted.Transport,admitted.TransportGeneration,generation,admitted.ConnectionGeneration,world,admitted.CharacterId,life.LifeSequence,row.DisplayOwner,life.Scope);
++ }
++ private bool GuideDestinationAvailable(NewSourceTaskTrackerSnapshot row)=>row is{QuestId:1206,Phase:"Active"}&&taskTrackerAdapter?.IsCurrent(row)==true&&
++  defaultGenericNegotiated&&defaultGuide1206Binding is{} binding&&binding.GuideDefinitions.Length==1&&position is{} p&&p.ClientMapId==binding.GuideDefinitions[0].Target.MapId&&
++  NpcApproachAdmitted&&OrdinaryLifeWorldCurrent&&ordinaryLife.CanAct&&!DefaultGenericMutationUnknown&&!NpcApproachModalOpen&&!InventoryOpen&&
++  !travelSent&&pendingPortal is null&&npcClient.Pending is null&&GuideDestinationOwner(row) is not null;
++ private bool CanGuideDestination(NewSourceTaskTrackerSnapshot row)=>DefaultGuide1206Context is{CanInteract:true}&&
++  !guideDestination.HasPending&&commandRevision is null&&queuedMove is null&&GuideDestinationAvailable(row);
++ private void RequestGuideDestination(NewSourceTaskTrackerSnapshot row)
++ {
++  if(!CanGuideDestination(row))return;
++  // Retire old local interactions before capturing the new single ordinary Move.
++  CloseNpc();CancelClickAttack();pendingPortal=null;
++  if(!CanGuideDestination(row)||position is null||map is null||defaultGuide1206Binding is null||GuideDestinationOwner(row) is not{} owner)return;
++  if(!map.TryConfiguredGuideDestination(defaultGuide1206Binding,position,out var plan))
++  {status.Text="任务地点没有当前同地图合法有界路线，或已在准确终点；未移动、未核验或提交任务。";return;}
++  var issued=guideDestination.Begin(owner,position,plan,true);if(issued is null)return;guideDestinationRow=row;
++  queuedMove=(issued.Request.TargetX,issued.Request.TargetZ);FlushMove();
++  if(commandEpoch!=issued.Request.MapEpoch||commandRevision!=issued.Request.Revision||queuedMove is not null){CancelGuideDestination();return;}
++  status.Text="NEW 正在步行前往来源任务地点；到达由服务器核验，不自动接取、提交或发奖。Esc/新输入仅取消本地意图，不停止已发送步行。";
++ }
++ private void CancelGuideDestination(){guideDestination.Cancel();guideDestinationRow=null;}
++ private void ObserveGuideDestinationInput(InputEvent input)
++ {
++  if(!guideDestination.HasPending)return;
++  bool cancel=input is InputEventMouseButton{Pressed:true,ButtonIndex:MouseButton.Left or MouseButton.Right or MouseButton.Middle}||input is InputEventScreenTouch{Pressed:true}||
++   input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape or Key.Space or Key.M or Key.Key1 or Key.Kp1};
++  if(!cancel)return;CancelGuideDestination();
++  if(input is InputEventKey{Keycode:Key.Escape or Key.Space})status.Text="已取消地点步行的本地意图；已发送步行仍由服务器处理，不会自动提交任务。";
++ }
++ private bool GuideDestinationMotionSettled(NewConfiguredWorldPosition p)=>ordinaryMotionWire.Negotiated&&ordinaryMotionWire.Matches(MotionReceiveLease())&&ordinaryMotionWire.Owner is{} motionOwner&&
++  ReferenceEquals(ordinaryMotionActor,hero)&&ordinaryMotionActor is not null&&GodotObject.IsInstanceValid(ordinaryMotionActor)&&ordinaryMotionActor.AuthoritativeMotionArrivedAt(motionOwner,p.Revision,p.X,p.Z);
++ private void RefreshGuideDestinationLedger()
++ {
++  if(taskTrackerAdapter?.Current is not{QuestId:1206,Phase:"Active"} row||position is not{} p||GuideDestinationOwner(row) is not{} owner)
++  {guideDestinationRead.Retire();return;}
++  bool eligible=GuideDestinationAvailable(row)&&commandRevision is null&&queuedMove is null;
++  if(guideDestinationRead.TryRequest(owner,defaultGuide1206Binding,p,eligible,GuideDestinationMotionSettled(p),manualLevel.AuthenticatedCharacterId is null))manualLevel.RequestRefresh();
++ }
++ private void TickGuideDestination()
++ {
++  RefreshGuideDestinationLedger();
++  if(!guideDestination.HasPending){guideDestinationRow=null;return;}
++  if(guideDestinationRow is not{} row||position is not{} p||GuideDestinationOwner(row) is not{} owner){CancelGuideDestination();return;}
++  bool settled=GuideDestinationMotionSettled(p);
++  if(guideDestination.Observe(owner,defaultGuide1206Binding,p,GuideDestinationAvailable(row),commandRevision is not null||queuedMove is not null,settled))
++  { // The separately owned settled gate may refresh only the readonly ledger.
++   status.Text="已走到来源任务地点；进度仍以服务器核验为准。请显式回访任务NPC核验和提交，未自动发奖。";}
++  if(!guideDestination.HasPending)guideDestinationRow=null;
++ }
++}
+--- hotfix50d2/client/Business/New_ConfiguredWorldMain.NpcApproach.cs
++++ goal/client/Business/New_ConfiguredWorldMain.NpcApproach.cs
+@@ -7,7 +7,7 @@
+ {
+     private readonly NewConfiguredNpcApproachIntent npcApproach=new();private uint npcApproachEntityId;
+     // Shared with future multi-map Travel: this retires automatic dialogue, not an accepted server path.
+-    private void CancelNpcApproach(){npcApproach.Cancel();npcApproachEntityId=0;CancelTaskTrackerApproach();}
++    private void CancelNpcApproach(){CancelGuideDestination();npcApproach.Cancel();npcApproachEntityId=0;CancelTaskTrackerApproach();}
+     private bool NpcApproachModalOpen=>CharacterOpen||worldMap.IsOpen||npcView.IsOpen||questClient.IsOpen||quest1202.IsOpen||guide1203.IsOpen||manualLevel.IsOpen||GenericTalkOpen;
+     private bool NpcApproachAdmitted=>!exiting&&connection.Connected&&ready&&PlayerHealthAllowsAction&&!PlayerHealthHeroDead&&
+         position is not null&&world is not null&&map is not null&&mountedEpoch==position.MapEpoch&&nextPage==pages&&pages>0&&
+@@ -22,6 +22,7 @@
+     // Never consume the event: existing controls, picks and gameplay handlers keep their normal priority.
+     private void ObserveNpcApproachInput(InputEvent input)
+     {
++        ObserveGuideDestinationInput(input);
+         if(!npcApproach.HasPending)return;
+         bool cancel=input is InputEventMouseButton{Pressed:true,ButtonIndex:MouseButton.Left or MouseButton.Right or MouseButton.Middle}||input is InputEventScreenTouch{Pressed:true}||
+             input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape or Key.Space or Key.M or Key.Key1 or Key.Kp1};
+--- hotfix50d2/client/Business/New_ConfiguredWorldMain.TaskTracker.cs
++++ goal/client/Business/New_ConfiguredWorldMain.TaskTracker.cs
+@@ -7,10 +7,13 @@
+  private NewSourceTaskTrackerView? taskTracker;
+  private DefaultTaskTrackerAdapter? taskTrackerAdapter;
+  private readonly NewTaskTrackerApproachContinuation trackerApproach=new();
+- private sealed class DefaultTaskTrackerAdapter:INewSourceTaskTrackerAdapter
++ private sealed class DefaultTaskTrackerAdapter:INewSourceTaskTrackerAdapter,INewSourceTaskDestinationAdapter
+  {
+   internal NewConfiguredEntityState? Npc;internal bool Kill;
+   internal Func<bool> OwnerCurrent=()=>false,Allowed=()=>false;internal Action Inspect=()=>{};
++  internal Func<NewSourceTaskTrackerSnapshot,bool> DestinationAllowed=_=>false;internal Action<NewSourceTaskTrackerSnapshot> DestinationRequest=_=>{};
++  public bool CanGoToLocation(NewSourceTaskTrackerSnapshot row)=>IsCurrent(row)&&DestinationAllowed(row);
++  public void RequestGoToLocation(NewSourceTaskTrackerSnapshot row){if(CanGoToLocation(row))DestinationRequest(row);}
+   public NewSourceTaskTrackerSnapshot? Current{get;private set;}
+   internal void Admit(NewSourceTaskTrackerSnapshot row,NewConfiguredEntityState npc,bool kill,Func<bool> owner)
+   {Current=row with{DisplayOwner=new()};Npc=npc;Kill=kill;OwnerCurrent=owner;}
+@@ -25,7 +28,7 @@
+  }
+  private void CreateTaskTracker(CanvasLayer canvas)
+  {
+-  taskTracker=new(){ZIndex=1100};canvas.AddChild(taskTracker);taskTrackerAdapter=new(){Allowed=TaskTrackerCanRequest,Inspect=RequestTaskTrackerInspect};
++  taskTracker=new(){ZIndex=1100};canvas.AddChild(taskTracker);taskTrackerAdapter=new(){Allowed=TaskTrackerCanRequest,Inspect=RequestTaskTrackerInspect,DestinationAllowed=CanGuideDestination,DestinationRequest=RequestGuideDestination};
+   defaultGenericView.ConfigureTracker((row,npc)=>AdmitTaskTracker(row,npc,false),RetireTrackedQuest,RetryTaskTrackerRead);
+   defaultKillView.ConfigureTracker((row,npc)=>AdmitTaskTracker(row,npc,true),RetireTrackedQuest,RetryTaskTrackerRead);
+   defaultGuide1206View.ConfigureTracker((row,npc)=>AdmitTaskTracker(row,npc,false),RetireTrackedQuest,RetryTaskTrackerRead);
+--- hotfix50d2/client/Business/New_ConfiguredWorldMain.cs
++++ goal/client/Business/New_ConfiguredWorldMain.cs
+@@ -134,7 +134,7 @@
+                 ()=>Fail("连接已断开"),maximumPackets:64,rejected:e=>Fail("数据被拒绝："+e.Message),
+                 rejectException:NewConfiguredWorldClientInputs.IsRecoverable);
+         }
+-        RefreshLobby();AdmitDefaultGuide1206Owner();RefreshInventory();TickPlayerHealth();TickNpcApproach();TickFieldAi();TickOrdinaryPose();TickOrdinarySegmentReplay(delta);TickOrdinaryMotion();TickClickAttack();RefreshBasicAttackBar();RefreshSourceHud();
++        RefreshLobby();AdmitDefaultGuide1206Owner();RefreshInventory();TickPlayerHealth();TickNpcApproach();TickFieldAi();TickOrdinaryPose();TickOrdinarySegmentReplay(delta);TickOrdinaryMotion();TickGuideDestination();TickClickAttack();RefreshBasicAttackBar();RefreshSourceHud();
+         presentation?.RefreshPortalFeedback(pendingPortal,travelSent);
+         if(!ready||position is null||hero is null||camera is null||map is null)return;
+         if((PlayerHealthEnabled||OrdinaryPlayerLifeEnabled)&&!PlayerHealthAllowsAction){camera.Position=hero.Position+new Vector3(0,14.001f,0);return;}
+@@ -211,7 +211,7 @@
+                 AcceptNpc(Decode<NewConfiguredNpcReadResult>(packet));break;
+             case NewConfiguredWorldContract.Rejected:
+                 var rejected=Decode<NewConfiguredWorldRejected>(packet);
+-                npcApproach.ObserveRejected(rejected);
++                npcApproach.ObserveRejected(rejected);guideDestination.ObserveRejected(rejected);
+                 if(rejected.NpcRequestId is not null)
+                 {if(npcClient.Reject(rejected)){CloseNpc();status.Text="NPC操作未完成（需重新点击）："+rejected.Code;}break;}
+                 ObservePlayerHealthTravelRejection(rejected);
+--- hotfix50d2/client/World/MapLoader.GuideDestination.cs
++++ goal/client/World/MapLoader.GuideDestination.cs
+@@ -0,0 +1,7 @@
++using Jianxia2.Shared.ConfiguredWorld;
++namespace Jianxia2.Client.World;
++public partial class MapLoader
++{
++ internal bool TryConfiguredGuideDestination(NewGuide1206BindingInput binding,NewConfiguredWorldPosition position,out NewConfiguredGuideDestinationPlan? plan)
++ {plan=null;return !UsesExperimentalPointRoad&&NewConfiguredGuideDestinationPlan.TryCreate(_navigation,binding,position,out plan);}
++}
+--- hotfix50d2/client/World/New_ConfiguredGuideDestinationPlan.cs
++++ goal/client/World/New_ConfiguredGuideDestinationPlan.cs
+@@ -0,0 +1,33 @@
++using Jianxia2.Shared;
++using Jianxia2.Shared.ConfiguredWorld;
++namespace Jianxia2.Client.World;
++// NEW client UX only. The ordinary Move server remains the sole path/Visit authority.
++internal sealed class NewConfiguredGuideDestinationPlan
++{
++ internal const double MaximumPathDistance=256;
++ internal const int MaximumCorners=4096;
++ internal NewGuide1206BindingInput Binding{get;}
++ internal NewGuide1206Target Target{get;}
++ internal NewConfiguredWorldPosition Start{get;}
++ internal double PathDistance{get;}
++ internal int PathCorners{get;}
++ private NewConfiguredGuideDestinationPlan(NewGuide1206BindingInput binding,NewGuide1206Target target,NewConfiguredWorldPosition start,double distance,int corners)
++ {Binding=binding;Target=target;Start=start;PathDistance=distance;PathCorners=corners;}
++ internal static bool TryCreate(NavigationMesh? native,NewGuide1206BindingInput? binding,NewConfiguredWorldPosition start,out NewConfiguredGuideDestinationPlan? plan)
++ {
++  plan=null;if(native is null||!native.IsNative||binding is null||binding.GuideDefinitions.Length!=1||binding.GuideDefinitions[0].QuestId!=1206||!ValidPosition(start))return false;
++  var target=binding.GuideDefinitions[0].Target;
++  if(start.ClientMapId!=target.MapId||!double.IsFinite(target.X)||!double.IsFinite(target.Z)||target.Y!=0)return false;
++  // Do not snap or round the source endpoint. Reject if the native representation cannot express it exactly.
++  var to=new Vec3((float)target.X,0,(float)target.Z);var from=new Vec3((float)start.X,0,(float)start.Z);
++  if(!from.IsFinite||!to.IsFinite||(double)to.X!=target.X||(double)to.Z!=target.Z||!native.Contains(from.X,from.Z)||!native.Contains(to.X,to.Z))return false;
++  if(start.X==target.X&&start.Z==target.Z)return false; // no synthetic movement/arrival at an already-current endpoint
++  var path=native.FindPath(from,to);if(path is null||path.Count is 0 or >MaximumCorners)return false;
++  double distance=0;var anchor=from;
++  foreach(var corner in path)
++  {if(!corner.IsFinite||!native.ContainsSegment(anchor,corner))return false;double dx=(double)corner.X-anchor.X,dz=(double)corner.Z-anchor.Z;distance+=Math.Sqrt(dx*dx+dz*dz);if(!double.IsFinite(distance)||distance>MaximumPathDistance)return false;anchor=corner;}
++  if(anchor.X!=to.X||anchor.Z!=to.Z)return false;
++  plan=new(binding,target,start,distance,path.Count);return true;
++ }
++ internal static bool ValidPosition(NewConfiguredWorldPosition? p)=>p is not null&&p.ClientMapId>0&&p.RuntimeMapId==(long)p.ClientMapId+1_000_000&&p.MapEpoch>0&&p.Revision>0&&double.IsFinite(p.X)&&double.IsFinite(p.Z);
++}

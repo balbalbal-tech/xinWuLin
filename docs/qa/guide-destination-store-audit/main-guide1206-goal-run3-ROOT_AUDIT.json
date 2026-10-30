@@ -1,0 +1,70 @@
+{
+  "rootAuditPassed": true,
+  "mainPassed": true,
+  "run": "recovery-2350/client/main-guide1206-goal-run3",
+  "source": "recovery-2350/client/ordinary1206-final-chain-run1/07-guide1206-accept/save",
+  "prefixExactSafeJsonCount": 551,
+  "initialRoots": 261,
+  "finalRoots": 277,
+  "newGenericEvents": [
+    {
+      "root": 262,
+      "kind": "RootResume",
+      "xp": 270
+    },
+    {
+      "root": 266,
+      "kind": "GuideVisit",
+      "xp": 270
+    },
+    {
+      "root": 276,
+      "kind": "Submit",
+      "xp": 920
+    }
+  ],
+  "newVisitCount": 1,
+  "newSubmitCount": 1,
+  "xp": 920,
+  "hp": 50,
+  "character": "3634c2b4f60e402e95a646170439ceab",
+  "guideVisits": [
+    {
+      "questId": 1206,
+      "instanceId": "11daedbb7a1e4c43a1baff028a780c78",
+      "questSourceIdentity": "7188589c3923643a31c4b1eedae0aca9ee1d7b95a29c613fda63dd17b8568df2",
+      "target": {
+        "landmarkId": 2,
+        "mapId": 1,
+        "mapType": 1,
+        "sourceIdentity": "c52250e0d77e64e74697ffdba4dd3cf8b9cb7d013f15931875027d0d5c158199",
+        "x": -34.79999923706055,
+        "y": 0,
+        "z": -10.699999809265137
+      },
+      "observation": {
+        "world": {
+          "characterId": "3634c2b4f60e402e95a646170439ceab",
+          "connection": 8,
+          "mapId": 1,
+          "epoch": 11,
+          "poseRevision": 224,
+          "level": 1,
+          "career": 2,
+          "sect": 0,
+          "gender": 0,
+          "camp": 0,
+          "alive": true
+        },
+        "storeRevision": 265,
+        "aggregateSha256": "a9874c97ea88de42552d5d25a2af6c6bc0eaf5a6e4a671f7ce0460c988a76956",
+        "x": -34.79999923706055,
+        "y": 0,
+        "z": -10.699999809265137
+      },
+      "receiptId": "2780c32584f8ada4e32d08d928942f282595a1d60115f0feaee332d14d9877cb"
+    }
+  ],
+  "requests": [],
+  "boundary": "Root integrity and source visit audited independently; Main failures remain failures, no fabricated cancellation/no-credit assumption."
+}

@@ -1,0 +1,67 @@
+{
+  "status": "STATIC_OWNER_REVIEW_PLUS_REAL_MAIN_ROOT_AND_MOTION_AUDIT_PASS",
+  "sourceSave": "recovery-2350/client/ordinary1206-final-chain-run1/07-guide1206-accept/save",
+  "sourceFullSaveSafeJsonCount": 551,
+  "sourceCharacterRootSafeJsonCount": 548,
+  "sourcePrefixPlanSha256": "90114e4ee2755ec588f88d309a1cc52a1e6ddd41273dd5586252b264ef21634e",
+  "reviewedSourceSha256": {
+    "New_ConfiguredGuideDestinationIntent.cs": "be7cf6a84dcb4a81cd6e2bb64ea2b5184d6ecc137d5a1b6a99d6486042b272f1",
+    "New_ConfiguredWorldMain.GuideDestination.cs": "627fe18610bc95964960b3c076f96e467084baf0904c0a1774d6a0de4cebbabc"
+  },
+  "conclusion": "Continuation identity may remain valid when self Move advances position revision before manual ledger refresh; a new Begin still requires original fresh Main context and exact position CAS. No client observation grants GuideReady or XP.",
+  "requiredAssertions": [
+    {
+      "case": "ledger_lag",
+      "expect": "same transport/receive/Main/server/world/character/life/display/binding; position start revision+1 while ledger still start; pending intent retained, no second Move, no client task mutation"
+    },
+    {
+      "case": "stale_ledger_new_start",
+      "expect": "valid nonnull plan and matching start, only fresh-admission flag false; Begin rejected; real Main guard separately inspected and replayed"
+    },
+    {
+      "case": "owner_retirement",
+      "expect": "change each transport reference, receive generation, Main generation, server generation, world reference, character, life sequence, display owner, life scope instance/map/runtime/epoch; retire; restoring original owner does not resurrect intent"
+    },
+    {
+      "case": "map_retirement",
+      "expect": "changed position client map/runtime map/epoch rejects even same coordinates; later old-position event cannot resurrect"
+    },
+    {
+      "case": "foreign_revision",
+      "expect": "less than start or greater than start+1 rejects; permitted revision alone never proves arrival"
+    },
+    {
+      "case": "arrival",
+      "expect": "exact planned coordinates plus original current owned authoritative motion Arrived; not merely Position or near target; still informational, no synthetic Ready/Submit"
+    },
+    {
+      "case": "source_root_audit",
+      "expect": "actual Main cloned exact final07 full551 prefix; original source unchanged; single same-root GuideVisit, direct previous live stopped root in exact source 3D radius, XP270 unchanged, receipt count2;650 only later explicit originalNPC13548 Submit"
+    },
+    {
+      "case": "cancel",
+      "expect": "cancel retires local intent only; server may finish already sent Move and legitimate arrival may credit; must not claim cancellation stops server or rolls back legitimate credit"
+    }
+  ],
+  "coverageCaveat": "84 pure checks model startup freshness/readgate; real Main run3 separately passes91 checks. Independent root/motion audits cover actual source/visit/submit/cancel boundaries; no packet-count claim.",
+  "sourcePrefixVerifiedNow": {
+    "count": 551,
+    "mismatchCount": 0
+  },
+  "startupFreshnessTrace": [
+    "GuideDestination CanGuideDestination requires DefaultGuide1206Context.CanInteract",
+    "DefaultGuide1206Context delegates DefaultGenericContext",
+    "DefaultGenericContext requires manualLevel.AuthenticatedCharacterId",
+    "NewConfiguredManualLevelClientState.AuthenticatedCharacterId requires ledger Scope.WorldRevision == current.WorldRevision"
+  ],
+  "pureOwnerTestReview": {
+    "checks": 84,
+    "exit": 0,
+    "elapsedSeconds": 2.01,
+    "evidence": "recovery-2350/client/guide1206-destination/test.log",
+    "nonNullPlanStaleStartIsolated": true,
+    "mapRuntimeEpochAndNoResurrection": true,
+    "executionOwner": "fix_settled_task_navigation; independent read-only source/log review; no duplicate execution"
+  },
+  "arrivalRefreshReview": "ReadGate requests readonly ledger once per current complete owner/binding/map/runtime/epoch/revision, eligible settled authoritative motion only; modal/unknown/pending does not clear consumed key. No automatic same-scope failed-read retry. Retired owner allows fresh admission read. Main AcceptPosition explicitly rejects lower epoch/revision, supporting last-revision cache rather than historical-key-set. Startup exact ledger CAS unchanged; no quest mutation."
+}

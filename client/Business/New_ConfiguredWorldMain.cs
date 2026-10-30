@@ -134,7 +134,7 @@ public partial class NewConfiguredWorldMain:Node
                 ()=>Fail("连接已断开"),maximumPackets:64,rejected:e=>Fail("数据被拒绝："+e.Message),
                 rejectException:NewConfiguredWorldClientInputs.IsRecoverable);
         }
-        RefreshLobby();AdmitDefaultGuide1206Owner();RefreshInventory();TickPlayerHealth();TickNpcApproach();TickFieldAi();TickOrdinaryPose();TickOrdinarySegmentReplay(delta);TickOrdinaryMotion();TickClickAttack();RefreshBasicAttackBar();RefreshSourceHud();
+        RefreshLobby();AdmitDefaultGuide1206Owner();RefreshInventory();TickPlayerHealth();TickNpcApproach();TickFieldAi();TickOrdinaryPose();TickOrdinarySegmentReplay(delta);TickOrdinaryMotion();TickGuideDestination();TickClickAttack();RefreshBasicAttackBar();RefreshSourceHud();
         presentation?.RefreshPortalFeedback(pendingPortal,travelSent);
         if(!ready||position is null||hero is null||camera is null||map is null)return;
         if((PlayerHealthEnabled||OrdinaryPlayerLifeEnabled)&&!PlayerHealthAllowsAction){camera.Position=hero.Position+new Vector3(0,14.001f,0);return;}
@@ -211,7 +211,7 @@ public partial class NewConfiguredWorldMain:Node
                 AcceptNpc(Decode<NewConfiguredNpcReadResult>(packet));break;
             case NewConfiguredWorldContract.Rejected:
                 var rejected=Decode<NewConfiguredWorldRejected>(packet);
-                npcApproach.ObserveRejected(rejected);
+                npcApproach.ObserveRejected(rejected);guideDestination.ObserveRejected(rejected);
                 if(rejected.NpcRequestId is not null)
                 {if(npcClient.Reject(rejected)){CloseNpc();status.Text="NPC操作未完成（需重新点击）："+rejected.Code;}break;}
                 ObservePlayerHealthTravelRejection(rejected);

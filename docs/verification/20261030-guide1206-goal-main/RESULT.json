@@ -1,0 +1,283 @@
+{
+  "status": "ACTUAL_MAIN_PASS; independentStoreAudit separate",
+  "clientSha": "3e55a75911e4e853bf1dd4a22079bef8177935c31909e387cc8ca801351b5fff",
+  "hostSha": "6d996d90fa31bb87c58ae308131243270c4aeb817c075d2b294d702954930b02",
+  "run": "main-guide1206-goal-run3",
+  "checks": 91,
+  "mainSeconds": 41.869,
+  "wrapperSeconds": 53.93,
+  "sourceSave": "ordinary1206-final-chain-run1/07-guide1206-accept/save,551safeJSON original legitimateActive1206/270",
+  "actualScope": "Separate original source footer, retained NPC row nonoverlapping; three actual pointer goals. Escape local cancellation, newground same-frame local retirement beforePosition change, manualreadonly-ledger gate re-enables new explicit starts. ThirdordinaryMove reaches exact source endpoint with admitted Arrived; noautoAccept/Submit; explicitoriginalNPC13548Inspect/Submit awards650 once, total920; repeatInspectsame receipt.",
+  "motionMapping": "goal IDs1/2/3 -> ordinarycommands1/3/5 and worldrev220/222/224; usergroundcommands2/4. ThirdArrived33.969s, sourceSubmit41.265s.",
+  "limits": "No actor/camera/position/HP/save manipulation, no injected progress or directMove/questcall. Cancellation does not withdraw accepted ordinaryMove or revoke realVisit. Main death-during-goal, remote-map and stale callback negatives were not run in thisfixture; those remain plan/component/native scope, not claimed as actualMain. PrioractualActive1206naturaldeath/revive is separate lifecyclehotfix proof. HeadlessLinux, notWindowsvisual or originalGS equivalence.",
+  "preservedFailures": "run1 diskfloor pre-copy0.25s noHost/engine; run2 QA Position baseline sampled beforeClick helper await, not actualsameframe. Raw run2 retained; correctedQA captures immediately before/afterrealpress with unchanged91functionalchecks/budgets/product.",
+  "proof": [
+    {
+      "at": 24.341,
+      "kind": "guide-goal-intent-motion",
+      "value": {
+        "label": "first-goal-before-realEscape",
+        "GoalId": 1,
+        "GoalPending": true,
+        "GoalEnd": "None",
+        "Position": {
+          "ClientMapId": 1,
+          "RuntimeMapId": 1000001,
+          "MapEpoch": 11,
+          "Revision": 220,
+          "X": -23.929672810977376,
+          "Z": -26.537381866012304
+        },
+        "commandRevision": null,
+        "plannedStart": {
+          "ClientMapId": 1,
+          "RuntimeMapId": 1000001,
+          "MapEpoch": 11,
+          "Revision": 219,
+          "X": -23.27648162841797,
+          "Z": -26.615549087524414
+        },
+        "sourceTarget": {
+          "LandmarkId": 2,
+          "MapId": 1,
+          "MapType": 1,
+          "SourceIdentity": "c52250e0d77e64e74697ffdba4dd3cf8b9cb7d013f15931875027d0d5c158199",
+          "X": -34.79999923706055,
+          "Y": 0,
+          "Z": -10.699999809265137
+        },
+        "motionCommand": 1,
+        "motionWorldRevision": 220,
+        "motionPhase": "Active"
+      }
+    },
+    {
+      "at": 24.345,
+      "kind": "guide-goal-real-escape",
+      "value": {
+        "escapeId": 1,
+        "GoalEnd": "Cancelled",
+        "Position": {
+          "ClientMapId": 1,
+          "RuntimeMapId": 1000001,
+          "MapEpoch": 11,
+          "Revision": 220,
+          "X": -23.929672810977376,
+          "Z": -26.537381866012304
+        }
+      }
+    },
+    {
+      "at": 24.565,
+      "kind": "guide-goal-user-replacement-press",
+      "value": {
+        "label": "actual ground replacement after localEscape",
+        "priorId": null,
+        "pendingAtPress": false,
+        "atPress": {
+          "ClientMapId": 1,
+          "RuntimeMapId": 1000001,
+          "MapEpoch": 11,
+          "Revision": 220,
+          "X": -24.16576147946658,
+          "Z": -26.509129195524643
+        },
+        "GoalPending": false,
+        "GoalEnd": "Cancelled",
+        "Position": {
+          "ClientMapId": 1,
+          "RuntimeMapId": 1000001,
+          "MapEpoch": 11,
+          "Revision": 220,
+          "X": -24.16576147946658,
+          "Z": -26.509129195524643
+        },
+        "commandRevision": 220,
+        "x": -21.929672810977376,
+        "z": -26.537381866012304
+      }
+    },
+    {
+      "at": 25.977,
+      "kind": "guide-goal-intent-motion",
+      "value": {
+        "label": "second-goal-before-ground-replacement",
+        "GoalId": 2,
+        "GoalPending": true,
+        "GoalEnd": "None",
+        "Position": {
+          "ClientMapId": 1,
+          "RuntimeMapId": 1000001,
+          "MapEpoch": 11,
+          "Revision": 222,
+          "X": -22.2459239480316,
+          "Z": -26.506092127100256
+        },
+        "commandRevision": null,
+        "plannedStart": {
+          "ClientMapId": 1,
+          "RuntimeMapId": 1000001,
+          "MapEpoch": 11,
+          "Revision": 221,
+          "X": -21.929672241210938,
+          "Z": -26.537382125854492
+        },
+        "sourceTarget": {
+          "LandmarkId": 2,
+          "MapId": 1,
+          "MapType": 1,
+          "SourceIdentity": "c52250e0d77e64e74697ffdba4dd3cf8b9cb7d013f15931875027d0d5c158199",
+          "X": -34.79999923706055,
+          "Y": 0,
+          "Z": -10.699999809265137
+        },
+        "motionCommand": 3,
+        "motionWorldRevision": 222,
+        "motionPhase": "Active"
+      }
+    },
+    {
+      "at": 26.189,
+      "kind": "guide-goal-user-replacement-press",
+      "value": {
+        "label": "new real ground input overrides source goal",
+        "priorId": 2,
+        "pendingAtPress": true,
+        "atPress": {
+          "ClientMapId": 1,
+          "RuntimeMapId": 1000001,
+          "MapEpoch": 11,
+          "Revision": 222,
+          "X": -22.524245453100182,
+          "Z": -26.478554949089666
+        },
+        "GoalPending": false,
+        "GoalEnd": "Cancelled",
+        "Position": {
+          "ClientMapId": 1,
+          "RuntimeMapId": 1000001,
+          "MapEpoch": 11,
+          "Revision": 222,
+          "X": -22.524245453100182,
+          "Z": -26.478554949089666
+        },
+        "commandRevision": 222,
+        "x": -20.2459239480316,
+        "z": -26.506092127100256
+      }
+    },
+    {
+      "at": 27.669,
+      "kind": "guide-goal-intent-motion",
+      "value": {
+        "label": "third-goal-normal-arrival-path",
+        "GoalId": 3,
+        "GoalPending": true,
+        "GoalEnd": "None",
+        "Position": {
+          "ClientMapId": 1,
+          "RuntimeMapId": 1000001,
+          "MapEpoch": 11,
+          "Revision": 224,
+          "X": -20.55502125544784,
+          "Z": -26.482378804898964
+        },
+        "commandRevision": null,
+        "plannedStart": {
+          "ClientMapId": 1,
+          "RuntimeMapId": 1000001,
+          "MapEpoch": 11,
+          "Revision": 223,
+          "X": -20.24592399597168,
+          "Z": -26.506092071533203
+        },
+        "sourceTarget": {
+          "LandmarkId": 2,
+          "MapId": 1,
+          "MapType": 1,
+          "SourceIdentity": "c52250e0d77e64e74697ffdba4dd3cf8b9cb7d013f15931875027d0d5c158199",
+          "X": -34.79999923706055,
+          "Y": 0,
+          "Z": -10.699999809265137
+        },
+        "motionCommand": 5,
+        "motionWorldRevision": 224,
+        "motionPhase": "Active"
+      }
+    },
+    {
+      "at": 33.969,
+      "kind": "guide-goal-intent-motion",
+      "value": {
+        "label": "third-goal-exact-Arrived",
+        "GoalId": null,
+        "GoalPending": false,
+        "GoalEnd": "Arrived",
+        "Position": {
+          "ClientMapId": 1,
+          "RuntimeMapId": 1000001,
+          "MapEpoch": 11,
+          "Revision": 224,
+          "X": -34.79999923706055,
+          "Z": -10.699999809265137
+        },
+        "commandRevision": null,
+        "plannedStart": null,
+        "sourceTarget": {
+          "LandmarkId": 2,
+          "MapId": 1,
+          "MapType": 1,
+          "SourceIdentity": "c52250e0d77e64e74697ffdba4dd3cf8b9cb7d013f15931875027d0d5c158199",
+          "X": -34.79999923706055,
+          "Y": 0,
+          "Z": -10.699999809265137
+        },
+        "motionCommand": 5,
+        "motionWorldRevision": 224,
+        "motionPhase": "Arrived"
+      }
+    },
+    {
+      "at": 40.445,
+      "kind": "guide1206-ready-no-reward",
+      "value": {
+        "QuestId": 1206,
+        "Phase": "Ready",
+        "Progress": 1,
+        "GenericExperience": 270,
+        "RootExperience": 270,
+        "Level": 1,
+        "Career": 2,
+        "RewardReceiptId": ""
+      }
+    },
+    {
+      "at": 41.265,
+      "kind": "guide1206-original-submit920",
+      "value": {
+        "QuestId": 1206,
+        "Phase": "Completed",
+        "Progress": 1,
+        "GenericExperience": 920,
+        "RootExperience": 920,
+        "Level": 1,
+        "Career": 2,
+        "RewardReceiptId": "dbdf3ac8205a881e512fc1973958801cf9c3130bb3e06d1829ff1c85936148eb"
+      }
+    },
+    {
+      "at": 41.833,
+      "kind": "guide1206-repeat-inspect-no-reward",
+      "value": {
+        "QuestId": 1206,
+        "Phase": "Completed",
+        "Progress": 1,
+        "GenericExperience": 920,
+        "RootExperience": 920,
+        "Level": 1,
+        "Career": 2,
+        "RewardReceiptId": "dbdf3ac8205a881e512fc1973958801cf9c3130bb3e06d1829ff1c85936148eb"
+      }
+    }
+  ]
+}

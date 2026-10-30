@@ -7,7 +7,7 @@ public partial class NewConfiguredWorldMain
 {
     private readonly NewConfiguredNpcApproachIntent npcApproach=new();private uint npcApproachEntityId;
     // Shared with future multi-map Travel: this retires automatic dialogue, not an accepted server path.
-    private void CancelNpcApproach(){npcApproach.Cancel();npcApproachEntityId=0;CancelTaskTrackerApproach();}
+    private void CancelNpcApproach(){CancelGuideDestination();npcApproach.Cancel();npcApproachEntityId=0;CancelTaskTrackerApproach();}
     private bool NpcApproachModalOpen=>CharacterOpen||worldMap.IsOpen||npcView.IsOpen||questClient.IsOpen||quest1202.IsOpen||guide1203.IsOpen||manualLevel.IsOpen||GenericTalkOpen;
     private bool NpcApproachAdmitted=>!exiting&&connection.Connected&&ready&&PlayerHealthAllowsAction&&!PlayerHealthHeroDead&&
         position is not null&&world is not null&&map is not null&&mountedEpoch==position.MapEpoch&&nextPage==pages&&pages>0&&
@@ -22,6 +22,7 @@ public partial class NewConfiguredWorldMain
     // Never consume the event: existing controls, picks and gameplay handlers keep their normal priority.
     private void ObserveNpcApproachInput(InputEvent input)
     {
+        ObserveGuideDestinationInput(input);
         if(!npcApproach.HasPending)return;
         bool cancel=input is InputEventMouseButton{Pressed:true,ButtonIndex:MouseButton.Left or MouseButton.Right or MouseButton.Middle}||input is InputEventScreenTouch{Pressed:true}||
             input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape or Key.Space or Key.M or Key.Key1 or Key.Kp1};

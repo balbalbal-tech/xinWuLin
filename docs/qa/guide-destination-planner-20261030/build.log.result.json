@@ -1,0 +1,18 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 2.51,
+  "peak_group_rss_kib": 302108,
+  "peak_process_rss_kib": 154572,
+  "command": [
+    "dotnet",
+    "build",
+    "/workspace/scratch/82170c2f696a/recovery-2350/client/guide1206-destination/tests/Goal.csproj",
+    "-m:1",
+    "-nodeReuse:false",
+    "-p:UseSharedCompilation=false",
+    "-p:SourceRoot=/workspace/scratch/82170c2f696a/recovery-2350/client/guide1206-destination/overlay",
+    "-p:SharedAssembly=/workspace/scratch/82170c2f696a/recovery-2350/server/ordinary-guide1206-paired/stage/client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll",
+    "--nologo"
+  ]
+}

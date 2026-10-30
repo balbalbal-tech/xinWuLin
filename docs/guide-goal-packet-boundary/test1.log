@@ -1,0 +1,15 @@
+PASS 1 legitimate Main07 source clone is Active with270 XP and no visit
+NEW configured world listening 127.0.0.1:37953; local access-token file required; no legacy account or save migration.
+PASS 2 actual Host accepted connection but not rosterACK
+PASS 3 first real roster arrives before injected Move
+CONFIGURED_WORLD_SESSION_CLOSED InvalidDataException:configured_world_roster_command_scope
+PASS 4 current-epoch goal Move before rosterACK closes unadmitted session
+PASS 5 pre-roster injected goal cannot create visit or award
+PASS 6 pre-roster injected goal cannot move root coordinates
+PASS 7 fresh complete ACK has new epoch versus retired connection
+PASS 8 ordinary Move rejects stale epoch/revision
+PASS 9 retired connection epoch goal Move grants no visit
+PASS 10 ordinary Move rejects stale epoch/revision
+PASS 11 same-epoch old revision goal Move grants no visit
+PASS 12 fresh owner ordinary Move still reaches goal after rejected packets
+PASS TOTAL 12 DEFENSIVE_REAL_HOST_GOAL_PACKET_BOUNDARY_NOT_NATURAL_MAIN

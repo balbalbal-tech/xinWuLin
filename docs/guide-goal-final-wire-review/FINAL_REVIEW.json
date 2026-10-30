@@ -1,0 +1,110 @@
+{
+  "phase": "final actual Main and independent Store audit PASS; no server product changes",
+  "productionFiles": [
+    {
+      "path": "client/Business/New_ConfiguredGuideDestinationIntent.cs",
+      "sha256": "be7cf6a84dcb4a81cd6e2bb64ea2b5184d6ecc137d5a1b6a99d6486042b272f1"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.GuideDestination.cs",
+      "sha256": "627fe18610bc95964960b3c076f96e467084baf0904c0a1774d6a0de4cebbabc"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.NpcApproach.cs",
+      "sha256": "3aea8ea9d68f503f4dc41851d6ef18f35810af5c5053508e88ec3c0424d54d1d"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.TaskTracker.cs",
+      "sha256": "21089c5d46cec9351bda8dc2be3588f4cd600409db39cf927c62fd42232480eb"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.cs",
+      "sha256": "9baf0639e45dc3247ddb1f2fb9f288cf267c9acd5b7f919bbb7b3e9ad5d20246"
+    },
+    {
+      "path": "client/World/MapLoader.GuideDestination.cs",
+      "sha256": "665be7c90235004d84ecac36afa9ebc6b9bd8e28a45b6d3fb9571bdaf824a10a"
+    },
+    {
+      "path": "client/World/New_ConfiguredGuideDestinationPlan.cs",
+      "sha256": "3446e4ed0b3ab021033a02bf8195a96d533c6961141d4e0addc70bf5ab1108df"
+    },
+    {
+      "path": "client/UI/New_SourceTaskDestinationContract.cs",
+      "sha256": "0a2a145e8ec8487e77201b2656a0fff1531a26910d904b74cbeca42202df87ed"
+    },
+    {
+      "path": "client/UI/New_SourceTaskTrackerView.cs",
+      "sha256": "326d9684ff7d7959338d3d195a83d62f7883ed0fba99b37b63d39350ba213205"
+    }
+  ],
+  "hostSourceUnchanged": true,
+  "hostDllsExactToPacket12": 86,
+  "clientSha256": "3e55a75911e4e853bf1dd4a22079bef8177935c31909e387cc8ca801351b5fff",
+  "hostSha256": "6d996d90fa31bb87c58ae308131243270c4aeb817c075d2b294d702954930b02",
+  "contract": [
+    "exact source binding goal only at client planner; server ordinaryMove unchanged",
+    "new readonly ledger gate is not Guide Inspect/Execute/ACK and cannot award",
+    "new cancel tooltip/status explicitly local intent only; accepted server movement continues",
+    "server Move ack revision advances at current position; subsequent States carry actual intermediate positions",
+    "only path exhaustion commits root then State attempts GuideVisit, then FlushMotion sends Arrived; durable Visit may precede client Arrived observation",
+    "death/map/owner changes retain existing authority and lifecycle checks"
+  ],
+  "newProtocolOrServerProducts": false,
+  "evidence": [
+    {
+      "source": "recovery-2350/client/main-guide1206-goal-run3/main-result.json",
+      "sha256": "a3a91d7cc254a823ee9c4c8edc01b7aa8ff68256470b7653951ec3f7b21f4a4b"
+    },
+    {
+      "source": "recovery-2350/client/main-guide1206-goal-run3/replay-inputs.json",
+      "sha256": "526853e13247ce5157d8e23bd8a084890cf8904d936376a0863c180430bff6fa"
+    },
+    {
+      "source": "recovery-2350/store/guide-destination-owner-audit/main-guide1206-goal-run3-ROOT_AUDIT.json",
+      "sha256": "48caf78624a24d412e6682eba55aa2f7046484b22900e31c7f98b06c4ffed2d9"
+    },
+    {
+      "source": "recovery-2350/store/guide-destination-owner-audit/MOTION_AUDIT.json",
+      "sha256": "5d5f4c1005182b3c867b73feb0a47ec03bc9fe24b87e51fd3b44c7153723a24d"
+    }
+  ],
+  "actualMain": {
+    "passed": true,
+    "checks": 91,
+    "seconds": 41.869,
+    "goalIntents": [
+      1,
+      2,
+      3
+    ],
+    "motionCommands": [
+      1,
+      3,
+      5
+    ],
+    "firstEscapeLocalCancel": true,
+    "secondGroundPressSameFrameRetirement": true,
+    "exactSourceArrivedAtSeconds": 33.969,
+    "explicitNpcReady270AtSeconds": 40.445,
+    "explicitSubmit920AtSeconds": 41.265,
+    "repeatInspect920AtSeconds": 41.833
+  },
+  "durableOutcome": {
+    "newGuideVisits": 1,
+    "guideVisitRoot": 266,
+    "visitExperienceDelta": 0,
+    "newSubmits": 1,
+    "submitRoot": 276,
+    "submitExperienceDelta": 650,
+    "totalExperience": 920,
+    "safeJsonPrefixExact": 551
+  },
+  "evidenceLimits": [
+    "No raw packet capture: QA requests list is empty. Do not claim exhaustive wire traffic proof.",
+    "Goal final source path sends existing ordinary Move plus bounded readonly ledger refresh; arrival observation has no pending Guide operation and Store contains no extra accepted task mutation.",
+    "Main Cancel retires only local intent. Already accepted Move can legitimately continue; no rollback of valid Visit is claimed.",
+    "Prior failed QA attempts remain separately retained by QA package; this addendum does not erase or relabel them.",
+    "Earlier packet12 remains a defensive TCP fixture, not naturally occurring Main traffic; earlier lifecycle32 is not rerun or counted anew."
+  ]
+}

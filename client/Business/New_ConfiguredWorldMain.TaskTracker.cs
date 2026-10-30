@@ -7,10 +7,13 @@ public partial class NewConfiguredWorldMain
  private NewSourceTaskTrackerView? taskTracker;
  private DefaultTaskTrackerAdapter? taskTrackerAdapter;
  private readonly NewTaskTrackerApproachContinuation trackerApproach=new();
- private sealed class DefaultTaskTrackerAdapter:INewSourceTaskTrackerAdapter
+ private sealed class DefaultTaskTrackerAdapter:INewSourceTaskTrackerAdapter,INewSourceTaskDestinationAdapter
  {
   internal NewConfiguredEntityState? Npc;internal bool Kill;
   internal Func<bool> OwnerCurrent=()=>false,Allowed=()=>false;internal Action Inspect=()=>{};
+  internal Func<NewSourceTaskTrackerSnapshot,bool> DestinationAllowed=_=>false;internal Action<NewSourceTaskTrackerSnapshot> DestinationRequest=_=>{};
+  public bool CanGoToLocation(NewSourceTaskTrackerSnapshot row)=>IsCurrent(row)&&DestinationAllowed(row);
+  public void RequestGoToLocation(NewSourceTaskTrackerSnapshot row){if(CanGoToLocation(row))DestinationRequest(row);}
   public NewSourceTaskTrackerSnapshot? Current{get;private set;}
   internal void Admit(NewSourceTaskTrackerSnapshot row,NewConfiguredEntityState npc,bool kill,Func<bool> owner)
   {Current=row with{DisplayOwner=new()};Npc=npc;Kill=kill;OwnerCurrent=owner;}
@@ -25,7 +28,7 @@ public partial class NewConfiguredWorldMain
  }
  private void CreateTaskTracker(CanvasLayer canvas)
  {
-  taskTracker=new(){ZIndex=1100};canvas.AddChild(taskTracker);taskTrackerAdapter=new(){Allowed=TaskTrackerCanRequest,Inspect=RequestTaskTrackerInspect};
+  taskTracker=new(){ZIndex=1100};canvas.AddChild(taskTracker);taskTrackerAdapter=new(){Allowed=TaskTrackerCanRequest,Inspect=RequestTaskTrackerInspect,DestinationAllowed=CanGuideDestination,DestinationRequest=RequestGuideDestination};
   defaultGenericView.ConfigureTracker((row,npc)=>AdmitTaskTracker(row,npc,false),RetireTrackedQuest,RetryTaskTrackerRead);
   defaultKillView.ConfigureTracker((row,npc)=>AdmitTaskTracker(row,npc,true),RetireTrackedQuest,RetryTaskTrackerRead);
   defaultGuide1206View.ConfigureTracker((row,npc)=>AdmitTaskTracker(row,npc,false),RetireTrackedQuest,RetryTaskTrackerRead);

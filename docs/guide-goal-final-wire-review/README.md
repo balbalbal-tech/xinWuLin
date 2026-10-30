@@ -1,0 +1,13 @@
+# Guide 地点按钮最终服务器合约审查
+
+客户端3e55a759、Host6d996d90，9产品源与86个原Host DLL逐hash核对。Host没有重编或产品修改。旧10文件packet包保持原状，此补充覆盖最终ReadGate与实际Main。
+
+实际Main91项通过：三个地点意图分别映射普通运动命令1/3/5；Esc明确仅取消本地意图，真实新ground输入同帧退休第二意图，第三次在33.969秒以原源坐标Arrived终止。取消不承诺停止已经发送的服务器步行。
+
+服务端顺序为接收Move后在原坐标提高revision，逐tick发布实际途中State；路径耗尽才提交位置，再State尝试GuideVisit，随后FlushMotion发送Arrived。因此合法Visit可以早于客户端观察Arrived，不能据此误判伪到达。
+
+独立Store确认551个安全JSON前缀不变，只有根266一次GuideVisit（0XP），原NPC显式核验时仍270；根276显式Submit才唯一650，合计920。重复核验没有再次发奖。
+
+**证据界限：** 没有原始包抓取，QA的requests列表为空。无自动任务操作的结论来自冻结源码只调用普通Move和有界只读ledger刷新、到达时Guide无Pending，以及Store无额外接受/提交事件；不能冒称完整流量审计。原失败尝试由QA证据包保留。
+
+Source/fixture路径及内容hash见FINAL_REVIEW.json。本补充没有可执行复现脚本；实际资源、合法存档、原pointer驱动和审计脚本由各原证据包提供。

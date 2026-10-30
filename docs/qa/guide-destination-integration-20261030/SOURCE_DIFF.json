@@ -1,0 +1,76 @@
+{
+  "baseHead": "50d2bf716835bc5a70970d16a52a583fa6b6c618",
+  "base": "recovery-2350/server/ordinary-guide1206-paired/stage",
+  "hotfixHost": "recovery-2350/server/guide-goal-host/stage",
+  "changes": [
+    {
+      "path": "client/Business/New_ConfiguredGuideDestinationIntent.cs",
+      "before": null,
+      "after": "be7cf6a84dcb4a81cd6e2bb64ea2b5184d6ecc137d5a1b6a99d6486042b272f1"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.GuideDestination.cs",
+      "before": null,
+      "after": "627fe18610bc95964960b3c076f96e467084baf0904c0a1774d6a0de4cebbabc"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.NpcApproach.cs",
+      "before": {
+        "path": "client/Business/New_ConfiguredWorldMain.NpcApproach.cs",
+        "source": "recovery-2350/server/ordinary-guide1206-paired/stage/client/Business/New_ConfiguredWorldMain.NpcApproach.cs",
+        "sha256": "38287fb6a295d00e857c3bd650f376a20f409635a474d8bd035dc12c6b64b3f6",
+        "bytes": 7943
+      },
+      "after": "3aea8ea9d68f503f4dc41851d6ef18f35810af5c5053508e88ec3c0424d54d1d"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.TaskTracker.cs",
+      "before": {
+        "path": "client/Business/New_ConfiguredWorldMain.TaskTracker.cs",
+        "source": "recovery-2350/server/ordinary-guide1206-paired/stage/client/Business/New_ConfiguredWorldMain.TaskTracker.cs",
+        "sha256": "97c6752c50f056d4c4323da4afbde9f227935ab19ec11e52b40ba9e52f065822",
+        "bytes": 7988
+      },
+      "after": "21089c5d46cec9351bda8dc2be3588f4cd600409db39cf927c62fd42232480eb"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.cs",
+      "before": {
+        "path": "client/Business/New_ConfiguredWorldMain.cs",
+        "source": "recovery-2350/server/ordinary-guide1206-paired/stage/client/Business/New_ConfiguredWorldMain.cs",
+        "sha256": "6b5270732143e3da482780e62f232cbb0f4b8830e778f47f56662deb9de7e983",
+        "bytes": 55703
+      },
+      "after": "9baf0639e45dc3247ddb1f2fb9f288cf267c9acd5b7f919bbb7b3e9ad5d20246"
+    },
+    {
+      "path": "client/World/MapLoader.GuideDestination.cs",
+      "before": null,
+      "after": "665be7c90235004d84ecac36afa9ebc6b9bd8e28a45b6d3fb9571bdaf824a10a"
+    },
+    {
+      "path": "client/World/New_ConfiguredGuideDestinationPlan.cs",
+      "before": null,
+      "after": "3446e4ed0b3ab021033a02bf8195a96d533c6961141d4e0addc70bf5ab1108df"
+    },
+    {
+      "path": "client/UI/New_SourceTaskDestinationContract.cs",
+      "before": null,
+      "after": "0a2a145e8ec8487e77201b2656a0fff1531a26910d904b74cbeca42202df87ed"
+    },
+    {
+      "path": "client/UI/New_SourceTaskTrackerView.cs",
+      "before": {
+        "path": "client/UI/New_SourceTaskTrackerView.cs",
+        "source": "recovery-2350/server/ordinary-guide1206-paired/stage/client/UI/New_SourceTaskTrackerView.cs",
+        "sha256": "023812a0c8c39a4d265845e2c7cd3b3ce95760c4c8f53c6cac444dac79b4b58d",
+        "bytes": 4361
+      },
+      "after": "326d9684ff7d7959338d3d195a83d62f7883ed0fba99b37b63d39350ba213205"
+    }
+  ],
+  "hostSourceUnchanged": true,
+  "originalProjectsUnchanged": true,
+  "copiedMapAssets": false,
+  "copiedHostBinaries": false
+}

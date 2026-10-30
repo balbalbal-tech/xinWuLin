@@ -1,0 +1,80 @@
+{
+  "passed": true,
+  "branches": [
+    {
+      "branch": "packet",
+      "auditPassed": true,
+      "source": "recovery-2350/client/ordinary1206-final-chain-run1/07-guide1206-accept/save/directory/characters/8b9747c69ea54b6289ecf72196f51d2a",
+      "run": "recovery-2350/server/guide-goal-packet-boundary/run1",
+      "prefixExactJsonFiles": 548,
+      "sourceRoots": 261,
+      "finalRoots": 266,
+      "newGenericEvents": [
+        {
+          "root": 263,
+          "kind": "RootResume",
+          "xp": 270
+        },
+        {
+          "root": 265,
+          "kind": "GuideVisit",
+          "xp": 270
+        }
+      ],
+      "mapChanges": [
+        {
+          "root": 261,
+          "map": 1,
+          "epoch": 11
+        },
+        {
+          "root": 262,
+          "map": 1,
+          "epoch": 12
+        }
+      ],
+      "lifeChanges": [],
+      "hp": 50,
+      "xp": 270,
+      "visitCount": 1,
+      "newVisitCount": 1,
+      "newRewards": 0,
+      "guideVisit": {
+        "questId": 1206,
+        "instanceId": "11daedbb7a1e4c43a1baff028a780c78",
+        "questSourceIdentity": "7188589c3923643a31c4b1eedae0aca9ee1d7b95a29c613fda63dd17b8568df2",
+        "target": {
+          "landmarkId": 2,
+          "mapId": 1,
+          "mapType": 1,
+          "sourceIdentity": "c52250e0d77e64e74697ffdba4dd3cf8b9cb7d013f15931875027d0d5c158199",
+          "x": -34.79999923706055,
+          "y": 0,
+          "z": -10.699999809265137
+        },
+        "observation": {
+          "world": {
+            "characterId": "3634c2b4f60e402e95a646170439ceab",
+            "connection": 9,
+            "mapId": 1,
+            "epoch": 12,
+            "poseRevision": 221,
+            "level": 1,
+            "career": 2,
+            "sect": 0,
+            "gender": 0,
+            "camp": 0,
+            "alive": true
+          },
+          "storeRevision": 264,
+          "aggregateSha256": "f0d2804e7cea4cfb9e438647835733050e804c8fcc1d69cbd06eb481690d4eda",
+          "x": -34.79999923706055,
+          "y": 0,
+          "z": -10.699999809265137
+        },
+        "receiptId": "c97d9c6a0b2ade7f3befef96c1f0f67a2f97bbb463aaf6c85631c80b071b670f"
+      },
+      "scope": "Actual Host direct-token test from legitimate named Main role root clone, not directory/nativeUI goal-button acceptance. Immutable source/targetprefix exact and each state/map content hash checked; no runtime credential reads or copied capabilities."
+    }
+  ]
+}

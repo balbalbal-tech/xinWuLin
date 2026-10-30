@@ -1,0 +1,1773 @@
+{
+  "passed": false,
+  "error": "System.Exception: new actual ground press retires old goal in same frame before position changes\n   at MainMap1Probe.Check(Boolean ok, String label) in /workspace/scratch/82170c2f696a/recovery-2350/client/main-guide1206-goal-run2/client/MainMap1Probe.cs:line 34\n   at MainMap1Probe.<>c__DisplayClass65_0.<InterruptGoalWithGround>b__1() in /workspace/scratch/82170c2f696a/recovery-2350/client/main-guide1206-goal-run2/client/MainMap1Probe.cs:line 232\n   at MainMap1Probe.Click(Vector2 screen, String label, Func`1 refresh, Action afterPress) in /workspace/scratch/82170c2f696a/recovery-2350/client/main-guide1206-goal-run2/client/MainMap1Probe.cs:line 88\n   at MainMap1Probe.InterruptGoalWithGround(Boolean requireSameFrameRetirement, String label) in /workspace/scratch/82170c2f696a/recovery-2350/client/main-guide1206-goal-run2/client/MainMap1Probe.cs:line 230\n   at MainMap1Probe._Ready() in /workspace/scratch/82170c2f696a/recovery-2350/client/main-guide1206-goal-run2/client/MainMap1Probe.cs:line 326",
+  "seconds": 25.801,
+  "classification": "actual-Main-source-guide1206-goal-footer-real-cancel-replace-arrival-explicit-submit",
+  "checks": [
+    "on-screen actual input: OrdinaryLobbyShowRoles",
+    "window event transforms back to intended viewport point",
+    "same fresh real creator name and Career2 retained",
+    "actual task choice inside clipped scroll viewport",
+    "on-screen actual input: SourceRoleRow0",
+    "window event transforms back to intended viewport point",
+    "on-screen actual input: SourceRoleEnter",
+    "window event transforms back to intended viewport point",
+    "same selected identity and same-stream gameplay Join",
+    "resumed next bounded episode without synthetic creation or save edits",
+    "same-version map1 saved life and actual published pose admitted",
+    "actual Main selects original male1011",
+    "normal source binding mutually negotiated without old generic mode",
+    "exact source landmark belongs to current real map",
+    "real walk reaches NPC view proximity",
+    "actual original target is pickable inside clear viewport",
+    "on-screen actual input: actual NPC1201 publisher",
+    "window event transforms back to intended viewport point",
+    "actual task choice inside clipped scroll viewport",
+    "on-screen actual input: real NPC1201 task choice publisher",
+    "window event transforms back to intended viewport point",
+    "real Escape cancels auto-repeat intent",
+    "source goal action is distinct from retained original NPC tracker row",
+    "goal action belongs only to actual confirmed1206 row",
+    "on-screen actual input: SourceTaskTrackerGoToLocation",
+    "window event transforms back to intended viewport point",
+    "realEscape retires local goal immediately without pretending to stop already sent Move",
+    "on-screen actual input: actual ground replacement after localEscape",
+    "window event transforms back to intended viewport point",
+    "cancelled source goal never auto-resumes after user replacement",
+    "on-screen actual input: SourceTaskTrackerGoToLocation",
+    "window event transforms back to intended viewport point",
+    "on-screen actual input: new real ground input overrides source goal",
+    "window event transforms back to intended viewport point"
+  ],
+  "requests": [],
+  "events": [
+    {
+      "at": 4.212,
+      "kind": "check",
+      "value": "on-screen actual input: OrdinaryLobbyShowRoles"
+    },
+    {
+      "at": 4.216,
+      "kind": "input",
+      "value": {
+        "label": "OrdinaryLobbyShowRoles",
+        "x": 66,
+        "y": 32.5,
+        "windowX": 2.9333334,
+        "windowY": 13.444445,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 4.224,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "OrdinaryLobbyShowRoles",
+        "x": 66,
+        "y": 32.5
+      }
+    },
+    {
+      "at": 4.232,
+      "kind": "input-state",
+      "value": {
+        "label": "OrdinaryLobbyShowRoles before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(66, 32.5)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": [
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbyActions/OrdinaryLobbyShowRoles",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(12, 12), (108, 41)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbyActions",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(12, 12), (148, 176)"
+          }
+        ]
+      }
+    },
+    {
+      "at": 4.236,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 4.24,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 66,
+        "y": 32.5
+      }
+    },
+    {
+      "at": 4.24,
+      "kind": "input-state",
+      "value": {
+        "label": "OrdinaryLobbyShowRoles after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(66, 32.5)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": [
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbyActions/OrdinaryLobbyShowRoles",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(12, 12), (108, 41)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbyActions",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(12, 12), (148, 176)"
+          }
+        ]
+      }
+    },
+    {
+      "at": 4.244,
+      "kind": "check",
+      "value": "same fresh real creator name and Career2 retained"
+    },
+    {
+      "at": 4.26,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 66,
+        "y": 32.5
+      }
+    },
+    {
+      "at": 4.344,
+      "kind": "check",
+      "value": "actual task choice inside clipped scroll viewport"
+    },
+    {
+      "at": 4.344,
+      "kind": "check",
+      "value": "on-screen actual input: SourceRoleRow0"
+    },
+    {
+      "at": 4.344,
+      "kind": "input",
+      "value": {
+        "label": "SourceRoleRow0",
+        "x": 495,
+        "y": 285,
+        "windowX": 22,
+        "windowY": 24.666668,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 4.348,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "SourceRoleRow0",
+        "x": 495,
+        "y": 285
+      }
+    },
+    {
+      "at": 4.348,
+      "kind": "input-state",
+      "value": {
+        "label": "SourceRoleRow0 before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(495, 285)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": [
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbySelector/UnityLegacySupportedRoleSelector/SourceCanvas/RoleSelectorForm/$itemGrid?/SourcePanelClip/SourcePanelContent/item/SourceRoleRow0",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(372.75, 226.5), (244.5, 117)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbySelector/UnityLegacySupportedRoleSelector/SourceCanvas/RoleSelectorForm/$itemGrid?/SourcePanelClip/SourcePanelContent/item",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(495, 285), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbySelector/UnityLegacySupportedRoleSelector/SourceCanvas/RoleSelectorForm/$itemGrid?/SourcePanelClip/SourcePanelContent",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(495, 285), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbySelector/UnityLegacySupportedRoleSelector/SourceCanvas/RoleSelectorForm/$itemGrid?/SourcePanelClip",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(358.33875, 223.49959), (285.3225, 379.5)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbySelector/UnityLegacySupportedRoleSelector/SourceCanvas/RoleSelectorForm/$itemGrid?",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(495, 285), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbySelector/UnityLegacySupportedRoleSelector/SourceCanvas/RoleSelectorForm",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(720, 450), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbySelector/UnityLegacySupportedRoleSelector/SourceCanvas",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbySelector/UnityLegacySupportedRoleSelector",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbySelector",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          }
+        ]
+      }
+    },
+    {
+      "at": 4.348,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 4.348,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 495,
+        "y": 285
+      }
+    },
+    {
+      "at": 4.348,
+      "kind": "input-state",
+      "value": {
+        "label": "SourceRoleRow0 after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(495, 285)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": [
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbySelector/UnityLegacySupportedRoleSelector/SourceCanvas/RoleSelectorForm/$itemGrid?/SourcePanelClip/SourcePanelContent/item/SourceRoleRow0",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(372.75, 226.5), (244.5, 117)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbySelector/UnityLegacySupportedRoleSelector/SourceCanvas/RoleSelectorForm/$itemGrid?/SourcePanelClip/SourcePanelContent/item",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(495, 285), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbySelector/UnityLegacySupportedRoleSelector/SourceCanvas/RoleSelectorForm/$itemGrid?/SourcePanelClip/SourcePanelContent",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(495, 285), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbySelector/UnityLegacySupportedRoleSelector/SourceCanvas/RoleSelectorForm/$itemGrid?/SourcePanelClip",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(358.33875, 223.49959), (285.3225, 379.5)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbySelector/UnityLegacySupportedRoleSelector/SourceCanvas/RoleSelectorForm/$itemGrid?",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(495, 285), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbySelector/UnityLegacySupportedRoleSelector/SourceCanvas/RoleSelectorForm",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(720, 450), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbySelector/UnityLegacySupportedRoleSelector/SourceCanvas",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbySelector/UnityLegacySupportedRoleSelector",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbySelector",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          }
+        ]
+      }
+    },
+    {
+      "at": 4.352,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 495,
+        "y": 285
+      }
+    },
+    {
+      "at": 4.364,
+      "kind": "check",
+      "value": "on-screen actual input: SourceRoleEnter"
+    },
+    {
+      "at": 4.364,
+      "kind": "input",
+      "value": {
+        "label": "SourceRoleEnter",
+        "x": 900,
+        "y": 675,
+        "windowX": 40,
+        "windowY": 42,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 4.372,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "SourceRoleEnter",
+        "x": 900,
+        "y": 675
+      }
+    },
+    {
+      "at": 4.372,
+      "kind": "input-state",
+      "value": {
+        "label": "SourceRoleEnter before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(900, 675)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": [
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbySelector/UnityLegacySupportedRoleSelector/SourceCanvas/RoleSelectorForm/$EnterGameBtn/SourceRoleEnter",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(754.5, 642.75), (291, 64.5)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbySelector/UnityLegacySupportedRoleSelector/SourceCanvas/RoleSelectorForm/$EnterGameBtn",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(900, 675), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbySelector/UnityLegacySupportedRoleSelector/SourceCanvas/RoleSelectorForm",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(720, 450), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbySelector/UnityLegacySupportedRoleSelector/SourceCanvas",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbySelector/UnityLegacySupportedRoleSelector",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbySelector",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          }
+        ]
+      }
+    },
+    {
+      "at": 4.372,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 4.372,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 900,
+        "y": 675
+      }
+    },
+    {
+      "at": 4.38,
+      "kind": "input-state",
+      "value": {
+        "label": "SourceRoleEnter after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(900, 675)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": [
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbySelector/UnityLegacySupportedRoleSelector/SourceCanvas/RoleSelectorForm/$EnterGameBtn/SourceRoleEnter",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(754.5, 642.75), (291, 64.5)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbySelector/UnityLegacySupportedRoleSelector/SourceCanvas/RoleSelectorForm/$EnterGameBtn",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(900, 675), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbySelector/UnityLegacySupportedRoleSelector/SourceCanvas/RoleSelectorForm",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(720, 450), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbySelector/UnityLegacySupportedRoleSelector/SourceCanvas",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbySelector/UnityLegacySupportedRoleSelector",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/OrdinaryLobbySelector",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          }
+        ]
+      }
+    },
+    {
+      "at": 4.384,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 900,
+        "y": 675
+      }
+    },
+    {
+      "at": 22.557,
+      "kind": "check",
+      "value": "same selected identity and same-stream gameplay Join"
+    },
+    {
+      "at": 22.557,
+      "kind": "check",
+      "value": "resumed next bounded episode without synthetic creation or save edits"
+    },
+    {
+      "at": 22.557,
+      "kind": "fresh-chain-selected",
+      "value": {
+        "selected": {
+          "OpaqueId": "8b9747c69ea54b6289ecf72196f51d2a",
+          "Name": "QingHeEr",
+          "Career": 2
+        },
+        "selectedDirectory": {
+          "SlotId": "8b9747c69ea54b6289ecf72196f51d2a",
+          "CharacterId": "3634c2b4f60e402e95a646170439ceab",
+          "Name": "QingHeEr",
+          "Career": 2,
+          "NamePolicyId": "NEW-ordinary-named-character-v1"
+        },
+        "Position": {
+          "ClientMapId": 1,
+          "RuntimeMapId": 1000001,
+          "MapEpoch": 11,
+          "Revision": 219,
+          "X": -23.27648162841797,
+          "Z": -26.615549087524414
+        },
+        "Hp": 50,
+        "LifeSequence": 2
+      }
+    },
+    {
+      "at": 22.561,
+      "kind": "check",
+      "value": "same-version map1 saved life and actual published pose admitted"
+    },
+    {
+      "at": 22.561,
+      "kind": "actual-npc-model",
+      "value": {
+        "Target": 100013421,
+        "ModelPath": "res://assets/characters/monster_10019.gltf",
+        "SourceMeshCount": 1
+      }
+    },
+    {
+      "at": 22.565,
+      "kind": "check",
+      "value": "actual Main selects original male1011"
+    },
+    {
+      "at": 22.565,
+      "kind": "mount",
+      "value": {
+        "map": 10001,
+        "entities": 275,
+        "fallbacks": 65,
+        "epoch": 11,
+        "instance": "36b7786484d5413c811761a871883199"
+      }
+    },
+    {
+      "at": 22.565,
+      "kind": "check",
+      "value": "normal source binding mutually negotiated without old generic mode"
+    },
+    {
+      "at": 22.565,
+      "kind": "normal-full-composite",
+      "value": {
+        "identity": "1d8485d0c6335f64484a2547c96a2a44e8fb220057d4c82a3c9cbc3224a860f1",
+        "talkIdentity": "034e6423e17dd06eb3f044d09b91c8acdadef73108f8c99ac96265014fcd7b65",
+        "killIdentity": "1d8485d0c6335f64484a2547c96a2a44e8fb220057d4c82a3c9cbc3224a860f1"
+      }
+    },
+    {
+      "at": 22.565,
+      "kind": "check",
+      "value": "exact source landmark belongs to current real map"
+    },
+    {
+      "at": 22.573,
+      "kind": "native-npc-route",
+      "value": {
+        "id": 100013421,
+        "x": -24.406099319458008,
+        "z": -26.399999618530273,
+        "points": [
+          {
+            "X": -24.4061,
+            "Y": 0,
+            "Z": -26.4
+          }
+        ]
+      }
+    },
+    {
+      "at": 22.577,
+      "kind": "native-route-length",
+      "value": {
+        "id": 100013421,
+        "length": 1.1499990006492549,
+        "legs": 0
+      }
+    },
+    {
+      "at": 22.577,
+      "kind": "check",
+      "value": "real walk reaches NPC view proximity"
+    },
+    {
+      "at": 22.581,
+      "kind": "npc-pick-candidates",
+      "value": [
+        {
+          "X": 574.7634,
+          "Y": 269.28635
+        },
+        {
+          "X": 575.95135,
+          "Y": 302.6659
+        },
+        {
+          "X": 574.7634,
+          "Y": 422.2864
+        },
+        {
+          "X": 559.7634,
+          "Y": 437.2864
+        },
+        {
+          "X": 589.7634,
+          "Y": 437.2864
+        },
+        {
+          "X": 539.7634,
+          "Y": 442.2864
+        },
+        {
+          "X": 574.7634,
+          "Y": 442.2864
+        },
+        {
+          "X": 574.7634,
+          "Y": 402.2864
+        }
+      ]
+    },
+    {
+      "at": 22.649,
+      "kind": "bounded-source-pick",
+      "value": {
+        "label": "actual NPC1201 publisher",
+        "attempts": 1,
+        "seconds": 0.06400000000000006
+      }
+    },
+    {
+      "at": 22.653,
+      "kind": "check",
+      "value": "actual original target is pickable inside clear viewport"
+    },
+    {
+      "at": 22.653,
+      "kind": "check",
+      "value": "on-screen actual input: actual NPC1201 publisher"
+    },
+    {
+      "at": 22.653,
+      "kind": "input",
+      "value": {
+        "label": "actual NPC1201 publisher",
+        "x": 574.7634,
+        "y": 269.28635,
+        "windowX": 25.545042,
+        "windowY": 23.968283,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 22.681,
+      "kind": "input-state",
+      "value": {
+        "label": "actual NPC1201 publisher before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(574.7634, 269.28638)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 22.681,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 22.681,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 574.7634,
+        "y": 269.28638
+      }
+    },
+    {
+      "at": 22.729,
+      "kind": "input-state",
+      "value": {
+        "label": "actual NPC1201 publisher after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(574.7634, 269.28638)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 22.885,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 574.7634,
+        "y": 269.28638
+      }
+    },
+    {
+      "at": 22.885,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 574.7634,
+        "y": 269.28638
+      }
+    },
+    {
+      "at": 22.937,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 715.5,
+        "y": 735.00073
+      }
+    },
+    {
+      "at": 22.977,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 715.5,
+        "y": 735.00073
+      }
+    },
+    {
+      "at": 22.977,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 715.5,
+        "y": 735.00073
+      }
+    },
+    {
+      "at": 22.977,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 715.5,
+        "y": 735.00073
+      }
+    },
+    {
+      "at": 23.017,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 715.5,
+        "y": 735.00073
+      }
+    },
+    {
+      "at": 23.017,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 715.5,
+        "y": 735.00073
+      }
+    },
+    {
+      "at": 23.017,
+      "kind": "check",
+      "value": "actual task choice inside clipped scroll viewport"
+    },
+    {
+      "at": 23.017,
+      "kind": "check",
+      "value": "on-screen actual input: real NPC1201 task choice publisher"
+    },
+    {
+      "at": 23.017,
+      "kind": "input",
+      "value": {
+        "label": "real NPC1201 task choice publisher",
+        "x": 712.5,
+        "y": 735.75146,
+        "windowX": 31.666668,
+        "windowY": 44.700066,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 23.037,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "real NPC1201 task choice publisher",
+        "x": 712.5,
+        "y": 735.75146
+      }
+    },
+    {
+      "at": 23.037,
+      "kind": "input-state",
+      "value": {
+        "label": "real NPC1201 task choice publisher before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(712.5, 735.75146)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": true,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": true,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": [
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow/$selectGrid?/NewNpcReadOptionsScroll/NewNpcReadOptions/@Control@915/NewNpcReadChoice_1",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(333, 709.87646), (759, 51.75)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow/$selectGrid?/NewNpcReadOptionsScroll/NewNpcReadOptions/@Control@915",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(712.5, 735.75146), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow/$selectGrid?/NewNpcReadOptionsScroll/NewNpcReadOptions",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(712.5, 499.5), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow/$selectGrid?/NewNpcReadOptionsScroll",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(327.75, 708.7507), (775.5, 52.5)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow/$selectGrid?",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(712.5, 552), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(720, 450), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          }
+        ]
+      }
+    },
+    {
+      "at": 23.037,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 23.041,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 712.5,
+        "y": 735.75146
+      }
+    },
+    {
+      "at": 23.061,
+      "kind": "input-state",
+      "value": {
+        "label": "real NPC1201 task choice publisher after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(712.5, 735.75146)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": true,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": true,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": [
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow/$selectGrid?/NewNpcReadOptionsScroll/NewNpcReadOptions/@Control@915/NewNpcReadChoice_1",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(333, 709.87646), (759, 51.75)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow/$selectGrid?/NewNpcReadOptionsScroll/NewNpcReadOptions/@Control@915",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(712.5, 735.75146), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow/$selectGrid?/NewNpcReadOptionsScroll/NewNpcReadOptions",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(712.5, 499.5), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow/$selectGrid?/NewNpcReadOptionsScroll",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(327.75, 708.7507), (775.5, 52.5)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow/$selectGrid?",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(712.5, 552), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas/NpcMainWindow",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(720, 450), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel/SourceCanvas",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9/NewNpcReadSourcePanel",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@9",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          }
+        ]
+      }
+    },
+    {
+      "at": 23.077,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 712.5,
+        "y": 735.75146
+      }
+    },
+    {
+      "at": 23.233,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 712.5,
+        "y": 735.75146
+      }
+    },
+    {
+      "at": 23.569,
+      "kind": "guide-goal-before-click",
+      "value": {
+        "Position": {
+          "ClientMapId": 1,
+          "RuntimeMapId": 1000001,
+          "MapEpoch": 11,
+          "Revision": 219,
+          "X": -23.27648162841797,
+          "Z": -26.615549087524414
+        },
+        "snapshot": {
+          "QuestId": 1206,
+          "Phase": "Active",
+          "Progress": 0,
+          "GenericExperience": 270,
+          "RootExperience": 270,
+          "Level": 1,
+          "Career": 2,
+          "RewardReceiptId": ""
+        }
+      }
+    },
+    {
+      "at": 23.601,
+      "kind": "check",
+      "value": "real Escape cancels auto-repeat intent"
+    },
+    {
+      "at": 23.781,
+      "kind": "check",
+      "value": "source goal action is distinct from retained original NPC tracker row"
+    },
+    {
+      "at": 23.781,
+      "kind": "check",
+      "value": "goal action belongs only to actual confirmed1206 row"
+    },
+    {
+      "at": 23.873,
+      "kind": "check",
+      "value": "on-screen actual input: SourceTaskTrackerGoToLocation"
+    },
+    {
+      "at": 23.873,
+      "kind": "input",
+      "value": {
+        "label": "SourceTaskTrackerGoToLocation",
+        "x": 75,
+        "y": 360.75,
+        "windowX": 3.3333335,
+        "windowY": 28.033333,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 23.897,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "SourceTaskTrackerGoToLocation",
+        "x": 75,
+        "y": 360.75
+      }
+    },
+    {
+      "at": 23.897,
+      "kind": "input-state",
+      "value": {
+        "label": "SourceTaskTrackerGoToLocation before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(75, 360.75)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": [
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@66/UnityLegacyTaskTracker/SourceCanvas/template/$Jiao/SourceTaskTrackerGoToLocation",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(15, 344.25), (120, 33)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@66/UnityLegacyTaskTracker/SourceCanvas/template/$Jiao",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(15, 344.25), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@66/UnityLegacyTaskTracker/SourceCanvas/template",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(121.5, 210), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@66/UnityLegacyTaskTracker/SourceCanvas",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@66/UnityLegacyTaskTracker",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@66",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          }
+        ]
+      }
+    },
+    {
+      "at": 23.897,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 23.897,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 75,
+        "y": 360.75
+      }
+    },
+    {
+      "at": 23.917,
+      "kind": "input-state",
+      "value": {
+        "label": "SourceTaskTrackerGoToLocation after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(75, 360.75)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": [
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@66/UnityLegacyTaskTracker/SourceCanvas/template/$Jiao/SourceTaskTrackerGoToLocation",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(15, 344.25), (120, 33)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@66/UnityLegacyTaskTracker/SourceCanvas/template/$Jiao",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(15, 344.25), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@66/UnityLegacyTaskTracker/SourceCanvas/template",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(121.5, 210), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@66/UnityLegacyTaskTracker/SourceCanvas",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@66/UnityLegacyTaskTracker",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@66",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          }
+        ]
+      }
+    },
+    {
+      "at": 23.941,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 75,
+        "y": 360.75
+      }
+    },
+    {
+      "at": 24.085,
+      "kind": "guide-goal-intent-motion",
+      "value": {
+        "label": "first-goal-before-realEscape",
+        "GoalId": 1,
+        "GoalPending": true,
+        "GoalEnd": "None",
+        "Position": {
+          "ClientMapId": 1,
+          "RuntimeMapId": 1000001,
+          "MapEpoch": 11,
+          "Revision": 220,
+          "X": -23.83319518395355,
+          "Z": -26.548927318927
+        },
+        "commandRevision": null,
+        "plannedStart": {
+          "ClientMapId": 1,
+          "RuntimeMapId": 1000001,
+          "MapEpoch": 11,
+          "Revision": 219,
+          "X": -23.27648162841797,
+          "Z": -26.615549087524414
+        },
+        "sourceTarget": {
+          "LandmarkId": 2,
+          "MapId": 1,
+          "MapType": 1,
+          "SourceIdentity": "c52250e0d77e64e74697ffdba4dd3cf8b9cb7d013f15931875027d0d5c158199",
+          "X": -34.79999923706055,
+          "Y": 0,
+          "Z": -10.699999809265137
+        },
+        "motionCommand": 1,
+        "motionWorldRevision": 220,
+        "motionPhase": "Active"
+      }
+    },
+    {
+      "at": 24.089,
+      "kind": "check",
+      "value": "realEscape retires local goal immediately without pretending to stop already sent Move"
+    },
+    {
+      "at": 24.089,
+      "kind": "guide-goal-real-escape",
+      "value": {
+        "escapeId": 1,
+        "GoalEnd": "Cancelled",
+        "Position": {
+          "ClientMapId": 1,
+          "RuntimeMapId": 1000001,
+          "MapEpoch": 11,
+          "Revision": 220,
+          "X": -23.83319518395355,
+          "Z": -26.548927318927
+        }
+      }
+    },
+    {
+      "at": 24.201,
+      "kind": "check",
+      "value": "on-screen actual input: actual ground replacement after localEscape"
+    },
+    {
+      "at": 24.201,
+      "kind": "input",
+      "value": {
+        "label": "actual ground replacement after localEscape",
+        "x": 905.5654,
+        "y": 441.43427,
+        "windowX": 40.247353,
+        "windowY": 31.6193,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 24.229,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "actual ground replacement after localEscape",
+        "x": 911.88306,
+        "y": 442.19006
+      }
+    },
+    {
+      "at": 24.229,
+      "kind": "input-state",
+      "value": {
+        "label": "actual ground replacement after localEscape before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(911.88306, 442.19006)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 24.229,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 24.229,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 911.88306,
+        "y": 442.19006
+      }
+    },
+    {
+      "at": 24.285,
+      "kind": "guide-goal-user-replacement-press",
+      "value": {
+        "label": "actual ground replacement after localEscape",
+        "priorId": null,
+        "GoalPending": false,
+        "GoalEnd": "Cancelled",
+        "Position": {
+          "ClientMapId": 1,
+          "RuntimeMapId": 1000001,
+          "MapEpoch": 11,
+          "Revision": 220,
+          "X": -24.054295329056583,
+          "Z": -26.522468321193887
+        },
+        "commandRevision": 220,
+        "x": -21.83319518395355,
+        "z": -26.548927318927
+      }
+    },
+    {
+      "at": 24.313,
+      "kind": "input-state",
+      "value": {
+        "label": "actual ground replacement after localEscape after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(911.88306, 442.19006)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 220,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 24.345,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 911.88306,
+        "y": 442.19006
+      }
+    },
+    {
+      "at": 24.345,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 911.88306,
+        "y": 442.19006
+      }
+    },
+    {
+      "at": 25.373,
+      "kind": "check",
+      "value": "cancelled source goal never auto-resumes after user replacement"
+    },
+    {
+      "at": 25.469,
+      "kind": "check",
+      "value": "on-screen actual input: SourceTaskTrackerGoToLocation"
+    },
+    {
+      "at": 25.469,
+      "kind": "input",
+      "value": {
+        "label": "SourceTaskTrackerGoToLocation",
+        "x": 75,
+        "y": 360.75,
+        "windowX": 3.3333335,
+        "windowY": 28.033333,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 25.505,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "SourceTaskTrackerGoToLocation",
+        "x": 75,
+        "y": 360.75
+      }
+    },
+    {
+      "at": 25.505,
+      "kind": "input-state",
+      "value": {
+        "label": "SourceTaskTrackerGoToLocation before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(75, 360.75)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": [
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@66/UnityLegacyTaskTracker/SourceCanvas/template/$Jiao/SourceTaskTrackerGoToLocation",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(15, 344.25), (120, 33)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@66/UnityLegacyTaskTracker/SourceCanvas/template/$Jiao",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(15, 344.25), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@66/UnityLegacyTaskTracker/SourceCanvas/template",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(121.5, 210), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@66/UnityLegacyTaskTracker/SourceCanvas",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@66/UnityLegacyTaskTracker",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@66",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          }
+        ]
+      }
+    },
+    {
+      "at": 25.505,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 25.505,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 75,
+        "y": 360.75
+      }
+    },
+    {
+      "at": 25.529,
+      "kind": "input-state",
+      "value": {
+        "label": "SourceTaskTrackerGoToLocation after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(75, 360.75)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": [
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@66/UnityLegacyTaskTracker/SourceCanvas/template/$Jiao/SourceTaskTrackerGoToLocation",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(15, 344.25), (120, 33)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@66/UnityLegacyTaskTracker/SourceCanvas/template/$Jiao",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(15, 344.25), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@66/UnityLegacyTaskTracker/SourceCanvas/template",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(121.5, 210), (0, 0)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@66/UnityLegacyTaskTracker/SourceCanvas",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@66/UnityLegacyTaskTracker",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/@Control@66",
+            "filter": "Ignore",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          }
+        ]
+      }
+    },
+    {
+      "at": 25.549,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 75,
+        "y": 360.75
+      }
+    },
+    {
+      "at": 25.605,
+      "kind": "guide-goal-intent-motion",
+      "value": {
+        "label": "second-goal-before-ground-replacement",
+        "GoalId": 2,
+        "GoalPending": true,
+        "GoalEnd": "None",
+        "Position": {
+          "ClientMapId": 1,
+          "RuntimeMapId": 1000001,
+          "MapEpoch": 11,
+          "Revision": 222,
+          "X": -21.947140663555537,
+          "Z": -26.53763502733305
+        },
+        "commandRevision": null,
+        "plannedStart": {
+          "ClientMapId": 1,
+          "RuntimeMapId": 1000001,
+          "MapEpoch": 11,
+          "Revision": 221,
+          "X": -21.833194732666016,
+          "Z": -26.548927307128906
+        },
+        "sourceTarget": {
+          "LandmarkId": 2,
+          "MapId": 1,
+          "MapType": 1,
+          "SourceIdentity": "c52250e0d77e64e74697ffdba4dd3cf8b9cb7d013f15931875027d0d5c158199",
+          "X": -34.79999923706055,
+          "Y": 0,
+          "Z": -10.699999809265137
+        },
+        "motionCommand": 3,
+        "motionWorldRevision": 222,
+        "motionPhase": "Active"
+      }
+    },
+    {
+      "at": 25.709,
+      "kind": "check",
+      "value": "on-screen actual input: new real ground input overrides source goal"
+    },
+    {
+      "at": 25.709,
+      "kind": "input",
+      "value": {
+        "label": "new real ground input overrides source goal",
+        "x": 962.4928,
+        "y": 448.54816,
+        "windowX": 42.77746,
+        "windowY": 31.935474,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 25.737,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "new real ground input overrides source goal",
+        "x": 962.4928,
+        "y": 448.54816
+      }
+    },
+    {
+      "at": 25.737,
+      "kind": "input-state",
+      "value": {
+        "label": "new real ground input overrides source goal before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(962.4928, 448.54816)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 25.737,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 25.737,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 962.4928,
+        "y": 448.54816
+      }
+    }
+  ]
+}

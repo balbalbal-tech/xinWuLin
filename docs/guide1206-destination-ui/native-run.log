@@ -1,0 +1,36 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 retained original MainWindow widgets, no synthetic art
+PASS 2 separate footer never overlaps original NPC row (1280, 720)
+PASS 3 destination footer stays visible (1280, 720)
+LABEL_GEOMETRY (160, 44) fontsize=30 width=120
+PASS 4 original source font fits explicit destination label (1280, 720)
+PASS 5 separate footer never overlaps original NPC row (1920, 1080)
+PASS 6 destination footer stays visible (1920, 1080)
+LABEL_GEOMETRY (160, 44) fontsize=30 width=120
+PASS 7 original source font fits explicit destination label (1920, 1080)
+PASS 8 separate footer never overlaps original NPC row (2560, 1440)
+PASS 9 destination footer stays visible (2560, 1440)
+LABEL_GEOMETRY (160, 44) fontsize=30 width=120
+PASS 10 original source font fits explicit destination label (2560, 1440)
+PASS 11 separate footer never overlaps original NPC row (2560, 1080)
+PASS 12 destination footer stays visible (2560, 1080)
+LABEL_GEOMETRY (160, 44) fontsize=30 width=120
+PASS 13 original source font fits explicit destination label (2560, 1080)
+PASS 14 show resize and frame ticks never issue movement or read
+PASS 15 original button consumes pointer before ground press
+PASS 16 actual footer click only requests destination and synchronously locks pending
+PASS 17 pending callback cannot request second destination
+PASS 18 close/reopen cannot clear controller pending navigation
+PASS 19 original button consumes pointer before ground press
+PASS 20 original NPC row remains separate readonly action and latch
+PASS 21 original button consumes pointer before ground press
+PASS 22 known terminal/cancel can reenable destination without consuming or resetting NPC latch
+PASS 23 retired source button callback cannot move old or new owner
+PASS 24 unknown/modal/world gate disables without changing owner state
+PASS 25 owner retirement clears both controls without issuing intent
+PASS 26 nonGuide or nonActive row cannot expose destination 1204 Active
+PASS 27 nonGuide or nonActive row cannot expose destination 1205 Active
+PASS 28 nonGuide or nonActive row cannot expose destination 1206 Ready
+PASS 29 old adapter has no optional destination action
+PASS TOTAL 29 ORIGINAL_GUIDE_DESTINATION_UI; synthetic adapter only, not Main/Host

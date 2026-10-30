@@ -1,0 +1,19 @@
+{
+  "kind": "read-only compatibility review; client source candidate at review time, no Main runtime claim",
+  "files": [
+    {
+      "source": "recovery-2350/client/guide1206-destination/overlay/client/World/New_ConfiguredGuideDestinationPlan.cs",
+      "sha256": "3446e4ed0b3ab021033a02bf8195a96d533c6961141d4e0addc70bf5ab1108df"
+    },
+    {
+      "source": "recovery-2350/client/guide1206-destination/overlay/client/Business/New_ConfiguredWorldMain.GuideDestination.cs",
+      "sha256": "933bce4dc5f30a50b66c33e490bb3184b56f4d7b321b9b52468e52dd1d04a8f6"
+    },
+    {
+      "source": "recovery-2350/server/guide-goal-host/stage/server-business/Online/New_ConfiguredWorldHost.cs",
+      "sha256": "b4295258a38e19730cd196e230a3d916597ce9146c73f6432fa275d172ed4725"
+    }
+  ],
+  "serverProductionChanges": 0,
+  "outcome": "normal Move only; current owner/epoch/revision and roster ACK remain authoritative; no automatic task action"
+}

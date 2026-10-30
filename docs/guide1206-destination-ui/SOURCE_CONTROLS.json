@@ -1,0 +1,70 @@
+{
+  "classification": "read-only original source inspection, NOT implemented navigation UI",
+  "resourcePath": "recovery-2350/ui-task-tracker-owner/overlay/client/assets/ui/source/LegacyTaskTracker.json",
+  "resourceSha256": "64fe31538298353fd14d03c9b21637fcd813fdb314768d3b9bbf11647ea8852f",
+  "originalSource": "Assets/Resources/MainWindow.prefab",
+  "originalSourceSha256": "4041f656a7e2ddebf4ce15f2860f949f1eb9db0ee0fcc1650c998d12707709a4",
+  "sourceCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "controls": [
+    {
+      "name": "template",
+      "objectId": "1532152858763359",
+      "sourceLine": 36131,
+      "components": [
+        {
+          "id": "114505780409725308",
+          "line": 36243,
+          "kind": "button",
+          "interactable": true,
+          "rect": [
+            -130.0,
+            -21.0,
+            370,
+            70
+          ]
+        }
+      ]
+    },
+    {
+      "name": "$Jiao",
+      "objectId": "1440915010050999",
+      "sourceLine": 36618,
+      "components": [
+        {
+          "id": "114564153829841739",
+          "line": 36652,
+          "kind": "text",
+          "text": "[交]",
+          "font": "res://assets/ui/source/UTM CAFETA_98_04d2424978.ttf",
+          "fontSize": 30,
+          "rect": [
+            -35.0,
+            -16.0,
+            70,
+            32
+          ]
+        },
+        {
+          "id": "114218164943746905",
+          "line": 36750,
+          "kind": "button",
+          "interactable": true,
+          "rect": [
+            -17.5,
+            -10.5,
+            35,
+            21
+          ]
+        }
+      ]
+    }
+  ],
+  "existingApi": {
+    "contract": "client/UI/New_SourceTaskTrackerContract.cs",
+    "view": "client/UI/New_SourceTaskTrackerView.cs",
+    "npcCallback": "client/Business/New_ConfiguredWorldMain.TaskTracker.cs::RequestTaskTrackerInspect",
+    "normalMovement": "client/Business/New_ConfiguredWorldMain.cs::Move(double,double,bool=false) -> FlushMove -> NewConfiguredWorldMoveRequest",
+    "bindingTarget": "NewGuide1206BindingInput.GuideDefinitions.Single().Target"
+  },
+  "implementation": "HOLD until parent/server/fifth coordination; final41 untouched"
+}
