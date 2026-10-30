@@ -22,9 +22,45 @@ public static class NewConfiguredNpcReadAssetPolicy
             RejectDuplicateProperties(root);
             if(root.ValueKind!=JsonValueKind.Object||!root.TryGetProperty("nodes",out var nodes)||nodes.ValueKind!=JsonValueKind.Array||nodes.GetArrayLength() is <1 or >4096)
                 throw new NewConfiguredNpcReadAssetException("NPC UI JSON nodes structure invalid");
+            ValidateLayout(nodes);
             return text; // Same validated bytes feed the local renderer; no second text read or platform byte pin.
         }
         catch(Exception e)when(e is JsonException or DecoderFallbackException){throw new NewConfiguredNpcReadAssetException("NPC UI JSON encoding/format invalid",e);}
+    }
+    // Check shapes before SourcePrefabView allocates native widgets. A partial
+    // source hierarchy can contain objects not parented yet when rendering fails.
+    // This is local layout validation, not a source identity or byte/hash pin.
+    private static void ValidateLayout(JsonElement nodes)
+    {
+        var ids=new HashSet<string>(StringComparer.Ordinal);
+        foreach(var node in nodes.EnumerateArray())
+        {
+            if(node.ValueKind!=JsonValueKind.Object||!Text(node,"id",out var id)||!ids.Add(id)||!Text(node,"name",out _)||
+                !node.TryGetProperty("transform",out var transform)||transform.ValueKind!=JsonValueKind.Object||
+                !transform.TryGetProperty("m_Children",out var children)||children.ValueKind!=JsonValueKind.Array||
+                !node.TryGetProperty("components",out var components)||components.ValueKind!=JsonValueKind.Array)
+                throw new NewConfiguredNpcReadAssetException("NPC UI node/transform/components structure invalid");
+            foreach(var component in components.EnumerateArray())
+            {
+                if(component.ValueKind!=JsonValueKind.Object)throw new NewConfiguredNpcReadAssetException("NPC UI component structure invalid");
+                if(component.TryGetProperty("color",out var color)&&color.ValueKind==JsonValueKind.Array)Numbers(color,4,"color");
+                if(component.TryGetProperty("rect",out var rect)&&rect.ValueKind==JsonValueKind.Array)Numbers(rect,4,"rect");
+                if(component.TryGetProperty("sprite",out var sprite)&&sprite.ValueKind!=JsonValueKind.Null)
+                {
+                    if(sprite.ValueKind!=JsonValueKind.Object||!Text(sprite,"texture",out _)||
+                        !sprite.TryGetProperty("rect",out var bounds)||!sprite.TryGetProperty("border",out var border))
+                        throw new NewConfiguredNpcReadAssetException("NPC UI sprite structure invalid");
+                    Numbers(bounds,4,"sprite rect");Numbers(border,4,"sprite border");
+                }
+            }
+        }
+    }
+    private static bool Text(JsonElement value,string key,out string text)
+    {text="";if(!value.TryGetProperty(key,out var item)||item.ValueKind!=JsonValueKind.String)return false;text=item.GetString()??"";return text.Length>0;}
+    private static void Numbers(JsonElement values,int count,string field)
+    {
+        if(values.ValueKind!=JsonValueKind.Array||values.GetArrayLength()!=count||values.EnumerateArray().Any(v=>v.ValueKind!=JsonValueKind.Number||!v.TryGetSingle(out float number)||!float.IsFinite(number)))
+            throw new NewConfiguredNpcReadAssetException("NPC UI "+field+" structure invalid");
     }
     private static void RejectDuplicateProperties(JsonElement value)
     {

@@ -1,0 +1,66 @@
+{
+  "result": "PASS",
+  "scope": "Original retained NPC view plus controlled read-only DTOs; not Main/TCP/Windows",
+  "productionFiles": [
+    {
+      "path": "client/UI/NewConfiguredNpcReadAssetPolicy.cs",
+      "sha256": "6e43ec2bd27c9ad58ab0f0639a147ac709f129b0f8f4badd5d54c8befc0550f9",
+      "baseGitBlob": "196a03060c8580326f755593ac496fd60d80ac0b"
+    },
+    {
+      "path": "client/UI/NewConfiguredNpcReadView.cs",
+      "sha256": "7c89e7e4d10c6e894c7d8234c1e70edb2530e94f692d1c77ca7571663ac8fb7b",
+      "baseGitBlob": "88e583fd137b1a485db0efba68baa2656a705a73"
+    }
+  ],
+  "fullBuild": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 101.88,
+    "peak_group_rss_kib": 3497796,
+    "peak_process_rss_kib": 3317692
+  },
+  "harnessBuild": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 3.01,
+    "peak_group_rss_kib": 333020,
+    "peak_process_rss_kib": 185376
+  },
+  "engine": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 1.5,
+    "peak_group_rss_kib": 287280,
+    "peak_process_rss_kib": 287280
+  },
+  "checks": 26,
+  "engineErrorCount": 0,
+  "engineWarningCount": 0,
+  "clientDllSha256": "36eb355c176b6c3e69b94c814bebdcbb55748dfcdcc0cc8111884b87230d404b",
+  "runtimeDllMatchesFullBuild": true,
+  "sourceDelta": {
+    "base": "ui-npc-resource/full-client",
+    "changed": [
+      "client/UI/NewConfiguredNpcReadAssetPolicy.cs",
+      "client/UI/NewConfiguredNpcReadView.cs"
+    ]
+  },
+  "preservedFailures": [
+    {
+      "stage": "Original product",
+      "result": "exit1 after original form successfully mounted; components object instead of array escapes as InvalidOperationException",
+      "nativeLeakWarning": 15
+    },
+    {
+      "stage": "View-only exception translation",
+      "result": "exit0 PASS26 but malformed node emitted empty-name ERROR and 27 CanvasItem leak warning; not final acceptance",
+      "nativeLeakWarning": 27
+    }
+  ],
+  "limitations": [
+    "Local structural validation prevents the tested malformed node/component/sprite shapes before native object allocation.",
+    "This does not establish complete exception safety of the generic SourcePrefabView factory for every possible resource decoder failure.",
+    "No replacement textures, hash pin, server scope relaxation, gameplay changes, or new normal-user launcher."
+  ]
+}

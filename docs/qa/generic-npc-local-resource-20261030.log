@@ -1,0 +1,29 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 actual original NPC form mounts
+PASS 2 components-not-array remains local typed failure instead of Main packet rejection: NewConfiguredNpcReadAssetException
+PASS 3 components-not-array removes any partial original panel and model
+PASS 4 components-not-array root never blocks reconnect
+PASS 5 components-not-array explicit retry mounts restored resource
+PASS 6 node-not-object remains local typed failure instead of Main packet rejection: NewConfiguredNpcReadAssetException
+PASS 7 node-not-object removes any partial original panel and model
+PASS 8 node-not-object root never blocks reconnect
+PASS 9 node-not-object explicit retry mounts restored resource
+PASS 10 short-sprite-border remains local typed failure instead of Main packet rejection: NewConfiguredNpcReadAssetException
+PASS 11 short-sprite-border removes any partial original panel and model
+PASS 12 short-sprite-border root never blocks reconnect
+PASS 13 short-sprite-border explicit retry mounts restored resource
+PASS 14 malformed-json remains local typed failure instead of Main packet rejection: NewConfiguredNpcReadAssetException
+PASS 15 malformed-json removes any partial original panel and model
+PASS 16 malformed-json root never blocks reconnect
+PASS 17 malformed-json explicit retry mounts restored resource
+PASS 18 missing-close-control remains local typed failure instead of Main packet rejection: NewConfiguredNpcReadAssetException
+PASS 19 missing-close-control removes any partial original panel and model
+PASS 20 missing-close-control root never blocks reconnect
+PASS 21 missing-close-control explicit retry mounts restored resource
+PASS 22 missing resource plus invalid execution contract still fails admission
+PASS 23 missing resource plus duplicate choice remains protocol failure
+PASS 24 valid result with missing texture closes admitted model locally
+PASS 25 ordinary close remains available
+PASS 26 failed render never sends read or gameplay request
+PASS TOTAL 26 ORIGINAL_NPC_RESOURCE
