@@ -31,10 +31,10 @@ public partial class NewConfiguredWorldMain:Node
     private NewConfiguredQuest1202Client quest1202=null!;
     private NewConfiguredManualLevelClient manualLevel=null!;
     private NewManualClientContext? ManualContext=>options?.ManualLevelEnabled==true&&combatJoined&&guideServerGeneration>0&&position is not null?new(generation,guideServerGeneration,position.ClientMapId,position.MapEpoch,position.Revision):null;
-    private bool ManualOpenAllowed()=>PlayerHealthAllowsAction&&ready&&!travelSent&&commandRevision is null&&queuedMove is null&&!worldMap.IsOpen&&!npcView.IsOpen&&!questClient.IsOpen&&!quest1202.IsOpen&&!guide1203.IsOpen&&!GenericTalkOpen;
+    private bool ManualOpenAllowed()=>!CharacterOpen&&PlayerHealthAllowsAction&&ready&&!travelSent&&commandRevision is null&&queuedMove is null&&!worldMap.IsOpen&&!npcView.IsOpen&&!questClient.IsOpen&&!quest1202.IsOpen&&!guide1203.IsOpen&&!GenericTalkOpen;
     private NewConfiguredGuide1203Client guide1203=null!;private long guideServerGeneration;
     private NewConfiguredGuideClientContext? GuideContext=>options?.GuideEnabled==true&&combatJoined&&guideServerGeneration>0&&position is not null&&position.ClientMapId==1?new(generation,guideServerGeneration,position.ClientMapId,1,position.MapEpoch,position.Revision):null;
-    private bool GuideInteractionAllowed()=>PlayerHealthAllowsAction&&ready&&!travelSent&&commandRevision is null&&queuedMove is null&&!worldMap.IsOpen&&!npcView.IsOpen&&npcClient.Pending is null&&!questClient.IsOpen&&!quest1202.IsOpen&&!guide1203.IsOpen&&!manualLevel.IsOpen&&!GenericTalkOpen;
+    private bool GuideInteractionAllowed()=>!CharacterOpen&&PlayerHealthAllowsAction&&ready&&!travelSent&&commandRevision is null&&queuedMove is null&&!worldMap.IsOpen&&!npcView.IsOpen&&npcClient.Pending is null&&!questClient.IsOpen&&!quest1202.IsOpen&&!guide1203.IsOpen&&!manualLevel.IsOpen&&!GenericTalkOpen;
     private NewConfiguredGuide1203Npc? GuideNpc(uint id){var row=roster.SingleOrDefault(r=>r.Entity.EntityId==id);if(row is null||position is null)return null;var e=row.Entity;return new(e.EntityId,e.SourceId,e.PrototypeId,row.Generation,e.ClientMapId,position.MapEpoch,e.Role,e.SourceTable,e.SourceRecordSha256,row.Alive);}
     private readonly NewConfiguredCombatClientState combatClient=new();
     private NewConfiguredCombatClientRegistry? combatRegistry;
@@ -72,6 +72,7 @@ public partial class NewConfiguredWorldMain:Node
     private async void Connect()
     {
         if(exiting||connecting)return;
+        CloseCharacter();
         genericTalk?.Invalidate(false);
         RetireInventory();inventoryNegotiated=false;RetirePlayerHealthSession();manualLevel.Invalidate();guide1203.Invalidate();guideServerGeneration=0;quest1202.Invalidate();npcStatusClient.Invalidate();connecting=true;combatJoined=false;int own=++generation;ready=false;pendingPortal=null;travelSent=false;queuedMove=null;commandRevision=null;position=null;roster.Clear();worldMap.Close();ClearWorld();
         connection.Dispose();connection=new();var transport=connection;
@@ -372,6 +373,7 @@ public partial class NewConfiguredWorldMain:Node
     }
     public override void _UnhandledInput(InputEvent input)
     {
+        if(CharacterOpen){if(input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape})CloseCharacter();GetViewport().SetInputAsHandled();return;}
         if(InventoryOpen){if(input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape})inventoryView!.CloseTop();GetViewport().SetInputAsHandled();return;}
         if(!PlayerHealthAllowsAction||!TalkFamilyWorldAdmitted||!ready||position is null||camera is null||presentation is null)return;
         if(input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape}&&npcClient.Pending is not null){CloseNpc();GetViewport().SetInputAsHandled();return;}
