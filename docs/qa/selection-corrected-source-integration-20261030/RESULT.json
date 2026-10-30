@@ -1,0 +1,58 @@
+{
+  "result": "PASS",
+  "scope": "Clean source-only original-project full Client and Host Rebuild of exact selection retirement server/shared/client extension, preserving named lobby/name/readonly timers, exact-arrival settled GoTo, NPC budget256 and published default player/monster motion/local reaction. Not new Main gameplay or Windows acceptance.",
+  "sourceInputCount": 3584,
+  "sourceInputBytes": 69318467,
+  "stageBytesAfterBuild": 263445461,
+  "targetUnder350MiB": true,
+  "copiedMaps": false,
+  "copiedOldBuildOutputs": false,
+  "sourceConflicts": 4,
+  "productionCount": 5,
+  "receipts": {
+    "client": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 106.28,
+      "peak_group_rss_kib": 3426004,
+      "peak_process_rss_kib": 3239972,
+      "command": [
+        "dotnet",
+        "build",
+        "/workspace/scratch/82170c2f696a/recovery-2350/integration-selection-corrected/stage/client/Jianxia2.Client.csproj",
+        "-t:Rebuild",
+        "-m:1",
+        "-nodeReuse:false",
+        "-p:UseSharedCompilation=false",
+        "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+        "--nologo"
+      ]
+    },
+    "host": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 168.36,
+      "peak_group_rss_kib": 1810244,
+      "peak_process_rss_kib": 1376752,
+      "command": [
+        "dotnet",
+        "build",
+        "/workspace/scratch/82170c2f696a/recovery-2350/integration-selection-corrected/stage/server-business/Online/Jianxia2.BusinessHost.csproj",
+        "-t:Rebuild",
+        "-m:1",
+        "-nodeReuse:false",
+        "-p:UseSharedCompilation=false",
+        "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+        "--nologo"
+      ]
+    }
+  },
+  "dllSha256": {
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll": "6e7d87108c0a55a6b5292fcc234570264485bb9b5627588b6758e2a4a8422f6d",
+    "server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll": "acaeb02ac5001cccd796c1f117a56ecd94d91c1d54d7acea0a5e59179c444d31",
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll": "99f1fe139db9da3d3ea67812c7d0652f1ec8dac90726c67f52d33e356d908d84",
+    "server-business/Online/bin/Debug/net8.0/Jianxia2.Shared.dll": "99f1fe139db9da3d3ea67812c7d0652f1ec8dac90726c67f52d33e356d908d84"
+  },
+  "baseChoice": "Original fully built corrected GoTo/budget256/settled source tree; preserved all nine corrected production paths and added only frozen retirement server3/client2. No private 84-DLL project substitution; five C# changes relative to corrected GoTo base, original csproj untouched.",
+  "readmeSha256": "60a9272d603679fd9077f63810282402a2e4ceec0c6a68a90392094ac5d4b58c"
+}

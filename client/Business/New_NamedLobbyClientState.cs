@@ -71,6 +71,15 @@ public sealed class NewNamedLobbyClientState
   if(!ReferenceEquals(mutation,request)||request.Action!=NewNamedLobbyAction.Select||!ReferenceEquals(owner,request.Owner))return false;
   request.Settled=true;mutation=null;read=null;owner=null;window=0;Refresh();return true;
  }
+ // Wire adapter only: authenticated proof retires this exact old selection owner.
+ // This does not assert that the old world never ran, and never settles Create.
+ internal bool AdmitRetiredSelection(NewNamedLobbyRequest request,object authenticatedOwner)
+ {
+  if(!ReferenceEquals(owner,authenticatedOwner)||!ReferenceEquals(mutation,request)||
+   request.Action!=NewNamedLobbyAction.Select||!request.Unknown||request.Settled||
+   ReferenceEquals(request.Owner,authenticatedOwner))return false;
+  request.Settled=true;mutation=null;gameplayPending=false;Refresh();return true;
+ }
  public void AmbiguousFailure(NewNamedLobbyRequest request)
  {if(ReferenceEquals(read,request)){read=null;Refresh();}else if(ReferenceEquals(mutation,request)){request.Unknown=true;Refresh();}}
  public bool AdmitListing(NewNamedLobbyRequest request,NewCharacterDirectoryListing value)

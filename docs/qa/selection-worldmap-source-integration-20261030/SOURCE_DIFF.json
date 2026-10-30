@@ -1,0 +1,70 @@
+{
+  "base": "recovery-2350/integration-selection-corrected/stage",
+  "changes": [
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.WorldMapNpc.cs",
+      "before": null,
+      "after": {
+        "path": "client/Business/New_ConfiguredWorldMain.WorldMapNpc.cs",
+        "sha256": "0a3385e9cc2c34e51101d743cef0b2db143808ae24d0a5077528dd1e0e160c52",
+        "bytes": 1428
+      }
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.cs",
+      "before": {
+        "path": "client/Business/New_ConfiguredWorldMain.cs",
+        "sha256": "42361b6540d4df970acc3eda849dd07eaafd4bb57a3bb29b0dfa28ccf330020f",
+        "bytes": 55270,
+        "source": "recovery-2350/integration-selection-corrected/stage/client/Business/New_ConfiguredWorldMain.cs"
+      },
+      "after": {
+        "path": "client/Business/New_ConfiguredWorldMain.cs",
+        "sha256": "eaf86335c6bed63aaacc08a0eeb38f33e105965e84d6c5fbfe2e3d09981b5ad1",
+        "bytes": 55402
+      }
+    },
+    {
+      "path": "client/Business/New_WorldMapNpcAdmission.cs",
+      "before": null,
+      "after": {
+        "path": "client/Business/New_WorldMapNpcAdmission.cs",
+        "sha256": "4c30dc1c1854c8fc22b1201e1f577706c96ab56544a52294cf352a7a0198558f",
+        "bytes": 1349
+      }
+    },
+    {
+      "path": "client/UI/ConfiguredWorldMapView.cs",
+      "before": {
+        "path": "client/UI/ConfiguredWorldMapView.cs",
+        "sha256": "e78fbad1cb562fcba80e52bc3d28dab1bf8bb6b34206a3db8c61cfb0fd4828cf",
+        "bytes": 24626,
+        "source": "recovery-2350/integration-selection-corrected/stage/client/UI/ConfiguredWorldMapView.cs"
+      },
+      "after": {
+        "path": "client/UI/ConfiguredWorldMapView.cs",
+        "sha256": "a3a025508b6fc23a3a79352581b371e0d4fa72e0ba0533a169a313f26c5b68e0",
+        "bytes": 26216
+      }
+    },
+    {
+      "path": "client/UI/WorldMapCatalog.cs",
+      "before": {
+        "path": "client/UI/WorldMapCatalog.cs",
+        "sha256": "77613407266123c844187f3dbc8b4ea594763887c66fee125f1caca5c44c6d27",
+        "bytes": 6229,
+        "source": "recovery-2350/integration-selection-corrected/stage/client/UI/WorldMapCatalog.cs"
+      },
+      "after": {
+        "path": "client/UI/WorldMapCatalog.cs",
+        "sha256": "2d5b8fc2d4515f121181d2ed36ec297fa557b8c5d9b8e8919968d40d01c7b659",
+        "bytes": 7373
+      }
+    }
+  ],
+  "preservedCorrectedAndSelection": 14,
+  "hostSourceUnchanged": true,
+  "originalProjectsUnchanged": true,
+  "noGuide1206": true,
+  "copiedAssets": false
+}

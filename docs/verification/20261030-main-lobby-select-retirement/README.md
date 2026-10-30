@@ -1,0 +1,9 @@
+# Actual Main selection-loss recovery
+
+PASS40 actual Godot Main checks. Main11.772s, bounded wrapper29.85s, Host and engine exit0. Frozen full Clientea73d40428b9ffc466933291d0238c1aaa0e47cffd23a9570bd70fce3c16a2ae and Host94154b590560c1cc8088b302a3c312e11154e89fdb98202e7f77508626706554. These binaries contain earlier GoTo before settled endpoint fix; no Task GoTo is exercised here. A final merged source needs its own verification.
+
+Fresh bytewise clone of terminal main-character-lobby-integrated-run2/save. Real original role selector selects QingHeEr Career2. A QA-only loopback frame relay forwards original bytes and drops exactly the first accepted Select result, closing only that stream. Same real Host listener remains alive. Actual Main records sent unresolved SelectUnknown without world entry; original reconnect button creates new transport while retaining the same Main, wire adapter and pending state. Exact server retirement proof settles only old selection. Proof alone does not admit world. Original selector then selects same row and full actual Join, HUD/hero name and ground-click authoritative movement succeed. HP100, no attacks.
+
+Relay independently verifies one dropped Select, exactly two TCP connections, no Create request, exact old-selection/new-authentication proof. Wrapper fails if any condition is missing. No private state assignments, fabricated Join, reboot, save migration, root mutation, credential log or source timeout relaxation. Raw wire observer omits credential and selection receipt data. This is actual headless Godot/Main/TCP, not Windows pixels, cold-listener recovery, CreateUnknown recovery or general multiplayer acceptance.
+
+Replay probe, resource manifest, relay and bounded wrapper are included; budget.json records complete command against built source and canonical resource roots. All original input files and failed historical runs remain local.

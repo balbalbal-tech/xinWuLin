@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "run": "live4",
+  "checks": 26,
+  "directories": {
+    "directory": {
+      "directorySnapshots": 3,
+      "characters": [
+        {
+          "name": "恢复侠客",
+          "career": 2,
+          "receiptRevision": 2,
+          "gameplayRoots": 6,
+          "genericEvents": [
+            [
+              2,
+              "Genesis"
+            ],
+            [
+              5,
+              "RootResume"
+            ]
+          ],
+          "positionRevisions": [
+            1,
+            2,
+            2,
+            3,
+            4,
+            4
+          ],
+          "connections": [
+            0,
+            1,
+            1,
+            1,
+            2,
+            2
+          ],
+          "hp": 100,
+          "xp": 0,
+          "finalPosition": {
+            "mapId": 25,
+            "mapEpoch": 3,
+            "revision": 4,
+            "x": 69.40000915527344,
+            "y": 0,
+            "z": 78.93333435058594,
+            "point": {
+              "x": 69.40000915527344,
+              "y": 0,
+              "z": 78.93333435058594,
+              "isFinite": true
+            }
+          }
+        }
+      ]
+    },
+    "foreign": {
+      "directorySnapshots": 1,
+      "characters": []
+    }
+  },
+  "scope": "Mixed actual TCP and explicitly pure retirement ledger/shape/old-Shared wire serialization suite, not Main. One named Career2 root: genesis, entry, GenericGenesis, actual Move, entry, RootResume; old real movement remains preserved after successful exact selection retirement proof, no reset or reward. Foreign directory has no role. No-proof/retirement-only no-write observations are runtime fixture assertions not derivable solely from final roots. Cold new listener retains unknown (no historical proof), no claim proof means old actions never committed. No token/lease/credential reads or publication."
+}

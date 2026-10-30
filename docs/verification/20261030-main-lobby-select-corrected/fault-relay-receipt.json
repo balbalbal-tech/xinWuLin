@@ -1,0 +1,56 @@
+{
+  "scope": "single real listener; one Select result dropped before Main admit; no payload rewrite or Create",
+  "dropCount": 1,
+  "connections": 2,
+  "createRequests": 0,
+  "exactRetirementProof": true,
+  "events": [
+    {
+      "kind": "real_tcp_connection",
+      "ordinal": 1
+    },
+    {
+      "kind": "select_request_forwarded",
+      "ordinal": 1,
+      "requestId": 2,
+      "slotId": "6994554a54504692972be5d67d81b81e"
+    },
+    {
+      "kind": "select_result_dropped",
+      "ordinal": 1,
+      "requestId": 2,
+      "code": "selected_awaiting_gameplay_join",
+      "hasSelection": true
+    },
+    {
+      "kind": "real_tcp_connection",
+      "ordinal": 2
+    },
+    {
+      "kind": "reauth_retirement_request",
+      "ordinal": 2,
+      "hasRetirement": true,
+      "exactOldSelect": true
+    },
+    {
+      "kind": "reauth_proof_forwarded",
+      "ordinal": 2,
+      "accepted": true,
+      "hasProof": true,
+      "exactOldSelectAndNewAuth": true
+    },
+    {
+      "kind": "select_request_forwarded",
+      "ordinal": 2,
+      "requestId": 2,
+      "slotId": "6994554a54504692972be5d67d81b81e"
+    },
+    {
+      "kind": "select_result_forwarded",
+      "ordinal": 2,
+      "requestId": 2,
+      "code": "selected_awaiting_gameplay_join",
+      "hasSelection": true
+    }
+  ]
+}

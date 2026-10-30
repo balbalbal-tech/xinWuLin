@@ -1,0 +1,147 @@
+{
+  "auditPassed": true,
+  "run": "main-world-map-npc-union-run1",
+  "directories": {
+    "directory": {
+      "directorySnapshots": 5,
+      "characters": [
+        {
+          "name": "QingHeEr",
+          "career": 2,
+          "receiptRevision": 2,
+          "gameplayRoots": 15,
+          "genericEvents": [
+            [
+              2,
+              "Genesis"
+            ],
+            [
+              5,
+              "RootResume"
+            ],
+            [
+              8,
+              "RootResume"
+            ],
+            [
+              13,
+              "RootResume"
+            ]
+          ],
+          "positionRevisions": [
+            1,
+            2,
+            2,
+            3,
+            4,
+            4,
+            5,
+            6,
+            6,
+            7,
+            8,
+            9,
+            10,
+            10,
+            11
+          ],
+          "connections": [
+            0,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4
+          ],
+          "hp": 100,
+          "xp": 0,
+          "finalPosition": {
+            "mapId": 1,
+            "mapEpoch": 6,
+            "revision": 11,
+            "x": -22.226272583007812,
+            "y": 0,
+            "z": -28.130617141723633,
+            "point": {
+              "x": -22.226272583007812,
+              "y": 0,
+              "z": -28.130617141723633,
+              "isFinite": true
+            }
+          }
+        },
+        {
+          "name": "青禾一",
+          "career": 1,
+          "receiptRevision": 4,
+          "gameplayRoots": 4,
+          "genericEvents": [
+            [
+              2,
+              "Genesis"
+            ]
+          ],
+          "positionRevisions": [
+            1,
+            2,
+            2,
+            3
+          ],
+          "connections": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "hp": 100,
+          "xp": 0,
+          "finalPosition": {
+            "mapId": 25,
+            "mapEpoch": 2,
+            "revision": 3,
+            "x": 72.40000915527344,
+            "y": 0,
+            "z": 78.93333435058594,
+            "point": {
+              "x": 72.40000915527344,
+              "y": 0,
+              "z": 78.93333435058594,
+              "isFinite": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  "unchangedSourceJsonFiles": 46,
+  "newRoots": 3,
+  "newRootKinds": [
+    "MapEntry",
+    "RootResume",
+    "Move"
+  ],
+  "moveCommands": [
+    1
+  ],
+  "mainChecks": 46,
+  "mainUniqueChecks": 32,
+  "mainResultSha256": "ead422c764c1d0d18db1ab6cbc4c9589771a50a70ae260b5e7769c1693ec95e4",
+  "endpoint": {
+    "ClientMapId": 1,
+    "RuntimeMapId": 1000001,
+    "MapEpoch": 6,
+    "Revision": 11,
+    "X": -22.226272583007812,
+    "Z": -28.130617141723633
+  },
+  "scope": "Read-only immutable chain audit: selected Career2 QingHeEr only one Move after map entry and RootResume, source46JSON byte-exact, other Career1 four roots unchanged, HP100 XP0, no quest accept/ACK/submit/reward/death. Main admitted motion only command1, exact owner epoch/revision/endpoint before readonly source NPC13154 menu. No menu token copied; no screenshot or Windows acceptance."
+}

@@ -1,0 +1,34 @@
+{
+  "result": "PASS",
+  "scope": "Original full Client Rebuild of correctedGoTo9 + selection5 + pointer-consumed worldmap5; exact prior Host closure reused only after all nonclient source and project input identity checks. Main gameplay acceptance separate and pending. No guide1206.",
+  "clientBuild": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 110.76,
+    "peak_group_rss_kib": 3489676,
+    "peak_process_rss_kib": 3325676,
+    "command": [
+      "dotnet",
+      "build",
+      "/workspace/scratch/82170c2f696a/recovery-2350/integration-selection-worldmap/stage/client/Jianxia2.Client.csproj",
+      "-t:Rebuild",
+      "-m:1",
+      "-nodeReuse:false",
+      "-p:UseSharedCompilation=false",
+      "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+      "--nologo"
+    ]
+  },
+  "dllSha256": {
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll": "844a1b6c94300a0f96fedd7398a528879e3e8a3adb7535f9ef3f9b4e19af72bb",
+    "server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll": "acaeb02ac5001cccd796c1f117a56ecd94d91c1d54d7acea0a5e59179c444d31",
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll": "30fef446689b670a4c60ab3cb4ca95960cd7a1858665bd23bd17c4bb068af672",
+    "server-business/Online/bin/Debug/net8.0/Jianxia2.Shared.dll": "99f1fe139db9da3d3ea67812c7d0652f1ec8dac90726c67f52d33e356d908d84"
+  },
+  "priorHostEvidence": "docs/qa/selection-corrected-source-integration-20261030/RESULT.json",
+  "copiedMaps": false,
+  "hostClosureFullyVerified": true,
+  "sharedBinaryEquality": false,
+  "sharedNote": "Client Shared rebuilt in the new absolute stage; Host uses its byte-exact prior full output closure. Shared source/project/resource inputs verified identical; DLL equality is not claimed. Exact pair must pass actual wire/Main tests.",
+  "preservedCorrectedAndSelectionProductHashes": 14
+}

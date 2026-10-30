@@ -12,14 +12,14 @@ internal static class NewOrdinaryCharacterLobbyHost
  internal static async Task RunAsync(int port,NewOrdinaryCharacterDirectory directory,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,NewConfiguredWorldTravel travel,NewConfiguredNpcSourceCatalog npcSource,CancellationToken stop)
  {await RunOwnedAsync(port,directory,catalog,population,travel,npcSource,stop);}
  internal static async Task<bool> RunOwnedAsync(int port,NewOrdinaryCharacterDirectory directory,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,NewConfiguredWorldTravel travel,NewConfiguredNpcSourceCatalog npcSource,CancellationToken stop,bool npcStatusEnabled=false,bool inventoryReadEnabled=false)
- {bool healthy=true;
+ {bool healthy=true;var retirements=new NewOrdinaryCharacterSelectionRetirements();
   var listener=new TcpListener(IPAddress.Loopback,port);listener.Start(1);
   try
   {
    while(!stop.IsCancellationRequested)
    {
     using var socket=await listener.AcceptTcpClientAsync(stop);socket.NoDelay=true;
-    try{if(!await Serve(socket.GetStream(),directory,catalog,population,travel,npcSource,stop,npcStatusEnabled,inventoryReadEnabled)){healthy=false;break;}}
+    try{if(!await Serve(socket.GetStream(),directory,catalog,population,travel,npcSource,stop,npcStatusEnabled,inventoryReadEnabled,retirements)){healthy=false;break;}}
     catch(Exception e)when(e is IOException or SocketException or OperationCanceledException or InvalidDataException or InvalidOperationException or JsonException)
     {if(stop.IsCancellationRequested)break;/* Credentials, request bodies and exception details are never logged. */}
    }
@@ -28,11 +28,11 @@ internal static class NewOrdinaryCharacterLobbyHost
   finally{listener.Stop();}
   return healthy;
  }
- static async Task<bool> Serve(Stream stream,NewOrdinaryCharacterDirectory directory,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,NewConfiguredWorldTravel travel,NewConfiguredNpcSourceCatalog npcSource,CancellationToken stop,bool npcStatusEnabled,bool inventoryReadEnabled)
+ static async Task<bool> Serve(Stream stream,NewOrdinaryCharacterDirectory directory,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,NewConfiguredWorldTravel travel,NewConfiguredNpcSourceCatalog npcSource,CancellationToken stop,bool npcStatusEnabled,bool inventoryReadEnabled,NewOrdinaryCharacterSelectionRetirements retirements)
  {
   NewCharacterManagementLease? owner=null;string? sessionId=null;long lastRequest=0;
-  async Task Reply(NewCharacterLobbyRequest r,bool accepted,string code,NewCharacterDirectoryListing? listing=null,NewCharacterCreationOutcome? creation=null,NewCharacterLobbySelectionResult? selection=null)
-   =>await FrameCodec.WriteJsonAsync(stream,NewOrdinaryCharacterLobbyProtocol.Result,new NewCharacterLobbyResult(1,NewOrdinaryCharacterLobbyProtocol.Mode,r.RequestId,r.Operation,accepted,code,sessionId,listing,creation,selection),stop);
+  async Task Reply(NewCharacterLobbyRequest r,bool accepted,string code,NewCharacterDirectoryListing? listing=null,NewCharacterCreationOutcome? creation=null,NewCharacterLobbySelectionResult? selection=null,NewCharacterSelectionRetirementProof? retired=null)
+   =>await FrameCodec.WriteJsonAsync(stream,NewOrdinaryCharacterLobbyProtocol.Result,new NewCharacterLobbyResult(1,NewOrdinaryCharacterLobbyProtocol.Mode,r.RequestId,r.Operation,accepted,code,sessionId,listing,creation,selection){RetiredSelection=retired},stop);
   for(int count=0;count<NewOrdinaryCharacterLobbyProtocol.MaximumRequestsPerSession;count++)
   {
    using var deadline=CancellationTokenSource.CreateLinkedTokenSource(stop);deadline.CancelAfter(TimeSpan.FromSeconds(owner is null?15:60));
@@ -44,7 +44,9 @@ internal static class NewOrdinaryCharacterLobbyHost
    {
     if(request.Operation!=NewCharacterLobbyOperation.Authenticate){await Reply(request,false,"authentication_required");return true;}
     try{owner=directory.Authenticate(request.Credential!);}catch(InvalidDataException){await Reply(request,false,"authentication_rejected");return true;}
-    sessionId=Guid.NewGuid().ToString("N");lastRequest=request.RequestId;await Reply(request,true,"authenticated",directory.List(owner));continue;
+    sessionId=Guid.NewGuid().ToString("N");lastRequest=request.RequestId;var listing=directory.List(owner);
+    var proof=retirements.Prove(request.RetireSelection,sessionId,listing);
+    await Reply(request,true,"authenticated",listing,retired:proof);continue;
    }
    if(request.Operation==NewCharacterLobbyOperation.Authenticate||request.SessionId!=sessionId){await Reply(request,false,"session_rejected");return true;}
    lastRequest=request.RequestId;
@@ -87,10 +89,16 @@ internal static class NewOrdinaryCharacterLobbyHost
       handoff=new(directory,owner,game,stream,current,handle.Character);
      }
      catch(Exception e)when(e is IOException or InvalidDataException or InvalidOperationException){game?.Dispose();await Reply(request,false,"selection_rejected");break;}
-     using(game)
+     try
      {
       await Reply(request,true,"selected_awaiting_gameplay_join",selection:handoff.Result);
       await NewConfiguredWorldHost.ServeSelected(stream,catalog,population,travel,game.WorldSave,handoff,stop,npcSource,npcStatusEnabled,inventoryReadEnabled);
+     }
+     finally
+     {
+      // Only successful disposal of the actual selected wrapper attests retirement.
+      // This says nothing about whether its gameplay Join/actions already committed.
+      retirements.DisposeAndRecord(game,new(1,NewOrdinaryCharacterLobbyProtocol.SelectionRetirementMode,current.DirectoryId,request.DirectoryRevision!.Value,sessionId!,request.RequestId,request.SlotId!));
      }
      return true;
     }

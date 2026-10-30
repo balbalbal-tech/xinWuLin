@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  <BusinessSourceDirectory Condition="'$(BusinessSourceDirectory)'==''">$(MSBuildThisFileDirectory)../../client/Business</BusinessSourceDirectory>
+  <UiSourceDirectory Condition="'$(UiSourceDirectory)'==''">$(MSBuildThisFileDirectory)../../client/UI</UiSourceDirectory>
+  <SharedAssemblyPath Condition="'$(SharedAssemblyPath)'==''">$(MSBuildThisFileDirectory)../../shared/bin/Debug/net8.0/Jianxia2.Shared.dll</SharedAssemblyPath>
+ </PropertyGroup>
+ <ItemGroup><Compile Include="Program.cs"/><Compile Include="$(BusinessSourceDirectory)/New_NamedLobbyClientState.cs"/><Compile Include="$(BusinessSourceDirectory)/New_NamedLobbyWireClient.cs"/>
+  <Compile Include="$(UiSourceDirectory)/New_SourceCareerCreationContract.cs"/><Compile Include="$(UiSourceDirectory)/New_NamedCharacterNamePolicy.cs"/><Compile Include="$(UiSourceDirectory)/New_SourceRoleSelectionContract.cs"/>
+  <Reference Include="Jianxia2.Shared"><HintPath>$(SharedAssemblyPath)</HintPath></Reference>
+ </ItemGroup>
+</Project>

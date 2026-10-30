@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/82170c2f696a/recovery-2350/client/main-lobby-quest-accept-goto-probe/replay.py", line 50, in <module>
+    if shutil.disk_usage(work.parent).free-copy_bytes-resume_bytes < 8_500_000_000: raise RuntimeError('QA disk floor: insufficient free space after independent map copy')
+                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: QA disk floor: insufficient free space after independent map copy

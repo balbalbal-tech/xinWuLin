@@ -1,0 +1,17 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.51,
+  "peak_group_rss_kib": 316052,
+  "peak_process_rss_kib": 169476,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "/workspace/scratch/82170c2f696a/recovery-2350/integration-selection-corrected/stage/tests/TaskTrackerSettledSmoke/TaskTrackerSettledSmoke.csproj",
+    "--no-launch-profile",
+    "-p:UseSharedCompilation=false",
+    "--",
+    "/workspace/scratch/82170c2f696a/recovery-2350/assets-restore/client/assets/maps/10001_wulingmeng/navigation.json.gz"
+  ]
+}

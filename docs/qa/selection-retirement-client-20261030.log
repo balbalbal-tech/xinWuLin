@@ -1,0 +1,149 @@
+=== final-build.log ===
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  SelectionRetirementReview -> /workspace/scratch/82170c2f696a/recovery-2350/ui-selection-retirement/overlay/tests/SelectionRetirementReview/bin/Debug/net8.0/SelectionRetirementReview.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.55
+
+
+=== final-run.log ===
+PASS 1 new Auth carries exact old wire scope, not local Sequence
+PASS 2 retirement unlocks exact old Select without pretending current world entry
+PASS 3 fresh authenticated selector is usable only after exact proof
+PASS 4 late retired transport success cannot settle fresh Select
+PASS 5 duplicate Auth proof cannot settle new Select
+PASS 6 new Auth carries exact old wire scope, not local Sequence
+PASS 7 retirement unlocks exact old Select without pretending current world entry
+PASS 8 fresh authenticated selector is usable only after exact proof
+PASS 9 late retired transport success cannot settle fresh Select
+PASS 10 duplicate Auth proof cannot settle new Select
+PASS 11 Auth without proof preserves unknown selection
+PASS 12 ordinary listing cannot replace retirement proof
+PASS 13 mismatched proof version rejected without settling unknown
+PASS 14 mismatched proof mode rejected without settling unknown
+PASS 15 mismatched proof directory rejected without settling unknown
+PASS 16 mismatched proof revision rejected without settling unknown
+PASS 17 mismatched proof oldsession rejected without settling unknown
+PASS 18 mismatched proof request rejected without settling unknown
+PASS 19 mismatched proof slot rejected without settling unknown
+PASS 20 mismatched proof newsession rejected without settling unknown
+PASS 21 CreateUnknown never supplies Select retirement hint
+PASS 22 unexpected proof cannot unlock unrelated CreateUnknown
+PASS 23 known preexecution rejected Select leaves no recovery hint
+PASS 24 throwing Select send preserves uncertain mutation, not a no-send proof
+PASS 25 recovery scope was registered before ambiguous transport call
+PASS 26 only later exact server retirement proof can settle send uncertainty
+PASS 27 exact valid retirement proof cannot bypass same-revision listing continuity
+PASS 28 repeated Auth without proof preserves exact original hint and unknown #0
+PASS 29 repeated Auth without proof preserves exact original hint and unknown #1
+PASS 30 repeated Auth without proof preserves exact original hint and unknown #2
+PASS selection retirement client 30
+
+
+=== regression-build.log ===
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/recovery-2350/ui-selection-retirement/regression/Regression.csproj (in 89 ms).
+  Regression -> /workspace/scratch/82170c2f696a/recovery-2350/ui-selection-retirement/regression/bin/Debug/net8.0/Regression.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.62
+
+
+=== regression-run.log ===
+PASS 1 authentication begins exact stream sequence1
+PASS 2 strict authenticated directory admitted
+PASS 3 exact raw create packet omits management credential after auth
+PASS 4 exact authoritative preConfirm rejection settles only current fresh mutation
+PASS 5 corrected creation receives independent monotonic request
+PASS 6 late first rejection cannot settle later create
+PASS 7 uncertain Confirm keeps mutation and retires stream
+PASS 8 fresh authenticated stream resumes same directory
+PASS 9 new transport/list does not unlock old create
+PASS 10 old transport commit not admitted into new owner
+PASS 11 unknown create only queries exact original operation
+PASS 12 NotFound is not never-sent proof
+PASS 13 Pending does not unlock create
+PASS 14 exact committed receipt reconciles once and demands actual refreshed listing
+PASS 15 duplicate receipt cannot execute twice
+PASS 16 read fresh append-only directory after commit
+PASS 17 selection submits exact opaque slot not name/path
+PASS 18 selected reply is awaiting gameplay not entered or unlocked
+PASS 19 prepared handoff prevents sending further lobby commands on gameplay stream
+PASS 20 different transport cannot consume selected handoff
+PASS 21 management credential cannot become gameplay token
+PASS 22 one-use same-stream join uses selection id and empty access token
+PASS 23 handoff cannot emit second join
+PASS 24 old transport cannot report entry
+PASS 25 wrong actual character cannot complete selection
+PASS 26 already gameplay-admitted exact character retires lobby once
+PASS 27 duplicate gameplay admission cannot reenter
+PASS 28 disconnect clears entered flag and stale join cannot restore it
+PASS 29 new authenticated transport never inherits previous entered state
+PASS 30 authentication begins exact stream sequence1
+PASS 31 strict authenticated directory admitted
+PASS 32 wrong rejection code/action faults transport not mutation success
+PASS 33 authentication begins exact stream sequence1
+PASS 34 strict authenticated directory admitted
+PASS 35 wrong session rejection cannot settle create
+PASS 36 authentication begins exact stream sequence1
+PASS 37 strict authenticated directory admitted
+PASS 38 exact preJoin selection rejection permits new lobby choice
+PASS 39 selected payload cannot replace actual listed character
+PASS 40 authentication begins exact stream sequence1
+PASS 41 strict authenticated directory admitted
+PASS 42 late readonly listing cannot settle following mutation
+PASS 43 authentication begins exact stream sequence1
+PASS 44 strict authenticated directory admitted
+PASS 45 conservative unknown mutation not reset by preConfirm reply classification
+PASS 46 authentication begins exact stream sequence1
+PASS 47 strict authenticated directory admitted
+PASS 48 actual matched Create receipt explicitly retires its prior read
+PASS 49 different transport cannot drain exact local retirement bookkeeping
+PASS 50 exact retired Outcome timeout notified once before any late reply
+PASS 51 late exact Outcome has explicit readonly disposition and leaves new Select unresolved
+PASS 52 duplicate retired read is ignored, not repeated timeout proof
+PASS 53 authentication begins exact stream sequence1
+PASS 54 strict authenticated directory admitted
+PASS 55 exact preConfirm rejection also explicitly retires its own read timer
+PASS 56 late NotFound for definitively rejected old creation cannot clear next creation
+PASS 57 authentication begins exact stream sequence1
+PASS 58 strict authenticated directory admitted
+PASS 59 arbitrary state Admit false is NOT transport retirement proof
+PASS 60 authentication begins exact stream sequence1
+PASS 61 strict authenticated directory admitted
+PASS 62 retired-read session mismatch faults without settling new Select
+PASS 63 disconnect clears retired bookkeeping without a new owner proof
+PASS 64 authentication begins exact stream sequence1
+PASS 65 strict authenticated directory admitted
+PASS 66 retired-read operation mismatch faults without settling new Select
+PASS 67 disconnect clears retired bookkeeping without a new owner proof
+PASS 68 authentication begins exact stream sequence1
+PASS 69 strict authenticated directory admitted
+PASS 70 retired-read directory mismatch faults without settling new Select
+PASS 71 disconnect clears retired bookkeeping without a new owner proof
+LOBBY_WIRE_CLIENT 71 PASS; actual shared codec, synthetic transport, not Main/TCP/root selection
+
+
+=== final-negative-build.log ===
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/recovery-2350/ui-selection-retirement/final-negative/SelectionRetirementReview.csproj (in 71 ms).
+  SelectionRetirementReview -> /workspace/scratch/82170c2f696a/recovery-2350/ui-selection-retirement/final-negative/bin/Debug/net8.0/SelectionRetirementReview.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.58
+
+
+=== final-negative-run.log ===
+Unhandled exception. System.Exception: FAIL 1 new Auth carries exact old wire scope, not local Sequence
+   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean x, String t) in /workspace/scratch/82170c2f696a/recovery-2350/ui-selection-retirement/final-negative/Program.cs:line 2
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/recovery-2350/ui-selection-retirement/final-negative/Program.cs:line 17

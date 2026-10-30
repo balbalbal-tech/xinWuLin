@@ -1,0 +1,189 @@
+{
+  "passed": true,
+  "run": "main-lobby-select-retirement-run1",
+  "checks": 40,
+  "unchangedSourceJsonFiles": 41,
+  "directories": {
+    "directory": {
+      "directorySnapshots": 5,
+      "characters": [
+        {
+          "name": "QingHeEr",
+          "career": 2,
+          "receiptRevision": 2,
+          "gameplayRoots": 13,
+          "genericEvents": [
+            [
+              2,
+              "Genesis"
+            ],
+            [
+              5,
+              "RootResume"
+            ],
+            [
+              8,
+              "RootResume"
+            ],
+            [
+              11,
+              "RootResume"
+            ]
+          ],
+          "positionRevisions": [
+            1,
+            2,
+            2,
+            3,
+            4,
+            4,
+            5,
+            6,
+            6,
+            7,
+            8,
+            8,
+            9
+          ],
+          "connections": [
+            0,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4
+          ],
+          "hp": 100,
+          "xp": 0,
+          "finalPosition": {
+            "mapId": 25,
+            "mapEpoch": 5,
+            "revision": 9,
+            "x": 78.40000915527344,
+            "y": 0,
+            "z": 78.93333435058594,
+            "point": {
+              "x": 78.40000915527344,
+              "y": 0,
+              "z": 78.93333435058594,
+              "isFinite": true
+            }
+          }
+        },
+        {
+          "name": "青禾一",
+          "career": 1,
+          "receiptRevision": 4,
+          "gameplayRoots": 4,
+          "genericEvents": [
+            [
+              2,
+              "Genesis"
+            ]
+          ],
+          "positionRevisions": [
+            1,
+            2,
+            2,
+            3
+          ],
+          "connections": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "hp": 100,
+          "xp": 0,
+          "finalPosition": {
+            "mapId": 25,
+            "mapEpoch": 2,
+            "revision": 3,
+            "x": 72.40000915527344,
+            "y": 0,
+            "z": 78.93333435058594,
+            "point": {
+              "x": 72.40000915527344,
+              "y": 0,
+              "z": 78.93333435058594,
+              "isFinite": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  "nameObservation": {
+    "admitted": "QingHeEr",
+    "display": "QingHeEr",
+    "hero": "QingHeEr",
+    "hud": "QingHeEr",
+    "tooltip": "QingHeEr",
+    "CharacterId": "7ed568e5107c4caeb91e4e6377f8024c"
+  },
+  "relayEvidence": {
+    "scope": "single real listener; one Select result dropped before Main admit; no payload rewrite or Create",
+    "dropCount": 1,
+    "connections": 2,
+    "createRequests": 0,
+    "exactRetirementProof": true,
+    "events": [
+      {
+        "kind": "real_tcp_connection",
+        "ordinal": 1
+      },
+      {
+        "kind": "select_request_forwarded",
+        "ordinal": 1,
+        "requestId": 2,
+        "slotId": "6994554a54504692972be5d67d81b81e"
+      },
+      {
+        "kind": "select_result_dropped",
+        "ordinal": 1,
+        "requestId": 2,
+        "code": "selected_awaiting_gameplay_join",
+        "hasSelection": true
+      },
+      {
+        "kind": "real_tcp_connection",
+        "ordinal": 2
+      },
+      {
+        "kind": "reauth_retirement_request",
+        "ordinal": 2,
+        "hasRetirement": true,
+        "exactOldSelect": true
+      },
+      {
+        "kind": "reauth_proof_forwarded",
+        "ordinal": 2,
+        "accepted": true,
+        "hasProof": true,
+        "exactOldSelectAndNewAuth": true
+      },
+      {
+        "kind": "select_request_forwarded",
+        "ordinal": 2,
+        "requestId": 2,
+        "slotId": "6994554a54504692972be5d67d81b81e"
+      },
+      {
+        "kind": "select_result_forwarded",
+        "ordinal": 2,
+        "requestId": 2,
+        "code": "selected_awaiting_gameplay_join",
+        "hasSelection": true
+      }
+    ]
+  },
+  "mainResultSha256": "3ef80de2ade8b6411d6b0baa6476244486ca3e75177bf49b43301853d9ab547c",
+  "scope": "Actual same Main, wire and pending-operation state on one real server listener. QA relay drops exactly one successful Select reply and closes only that stream. Original reconnect obtains exact old-selection/new-auth retirement proof; proof alone does not enter world. Original selector then admits real Join and preserves name/character before real Move. Source safe JSON prefix exact, no Create, other Career1 four roots untouched. Selected role ten to thirteen roots adds only entry, RootResume and Move; HP100 XP0 empty tasks/inventory, no duplicate reward. No token/lease/ready reads or publication. Headless Main evidence, not Windows or screenshot acceptance."
+}

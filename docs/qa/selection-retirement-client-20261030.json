@@ -1,0 +1,183 @@
+{
+  "scope": "Pure actual client + shared codec; no Main/full Client/TCP/native rendering acceptance",
+  "positive": 30,
+  "existingRegression": 71,
+  "negative": "same final Program.cs and new Shared with old pre-retirement two client sources fails first exact wire-hint assertion",
+  "productionSources": 2,
+  "inputs": [
+    {
+      "path": "recovery-2350/ui-selection-retirement/overlay/client/Business/New_NamedLobbyClientState.cs",
+      "sha256": "1e5f9f12e1c3f9defbee2792b46cac557f5d3ca89e225029180673796b1fa780",
+      "bytes": 14697
+    },
+    {
+      "path": "recovery-2350/ui-selection-retirement/overlay/client/Business/New_NamedLobbyWireClient.cs",
+      "sha256": "133d662bec1af0574238e1132846333c7cd73b89b01bb67bb70b426d7df06a20",
+      "bytes": 13153
+    },
+    {
+      "path": "recovery-2350/ui-selection-retirement/overlay/tests/SelectionRetirementReview/Program.cs",
+      "sha256": "17ca065232e82ae277c5c2450247fae232261eb3b5407d62375ed697efb4dbcd",
+      "bytes": 8594
+    },
+    {
+      "path": "recovery-2350/ui-selection-retirement/overlay/tests/SelectionRetirementReview/SelectionRetirementReview.csproj",
+      "sha256": "3720c510eef691f27936a872ffc376b55e248ad02c5967a8f84e225e7d2b4029",
+      "bytes": 1288
+    },
+    {
+      "path": "recovery-2350/server/character-selection-retirement/stage/shared/New_OrdinaryCharacterLobbyProtocol.cs",
+      "sha256": "71a7e13696ccd78c6f5b1f00a084f7fde5d5ce87dd0b0aeebf3b4fb6cbf6d33c",
+      "bytes": 9826
+    },
+    {
+      "path": "recovery-2350/server/character-selection-retirement/stage/shared/bin/Debug/net8.0/Jianxia2.Shared.dll",
+      "sha256": "da9020dc56838496948c6f537d865b2c11af3491df8796fcbbf6b0253058aced",
+      "bytes": 3225600
+    },
+    {
+      "path": "recovery-2350/ui-selection-retirement/overlay/tests/SelectionRetirementReview/bin/Debug/net8.0/SelectionRetirementReview.dll",
+      "sha256": "8cb7a1a67caac2898c684819c7268e443e1ad6bf7e6632cb9bddbf196160ac40",
+      "bytes": 51200
+    },
+    {
+      "path": "recovery-2350/ui-selection-retirement/regression/bin/Debug/net8.0/Regression.dll",
+      "sha256": "c72bf31e5b7c2549c7d800a3b8ca32a67cc5b761fd7793ea32c4036f6693a60d",
+      "bytes": 56320
+    },
+    {
+      "path": "recovery-2350/ui-selection-retirement/final-negative/bin/Debug/net8.0/SelectionRetirementReview.dll",
+      "sha256": "1fa3c90083ef75a5eed72334b17ae1d7250d94d675f9c5cc1fa57c989693c2b9",
+      "bytes": 49152
+    },
+    {
+      "path": "recovery-2350/ui-lobby-name/stage/client/UI/New_SourceCareerCreationContract.cs",
+      "sha256": "0731e1b4b8c01db7e57f925223b06ba1d553a662783e37115b8d0f2da9a9ff01",
+      "bytes": 1213
+    },
+    {
+      "path": "recovery-2350/ui-lobby-name/stage/client/UI/New_NamedCharacterNamePolicy.cs",
+      "sha256": "6dea60d26cec75bc04fde2db899557b6572a924388fa2c14ec2c8954b9c28ded",
+      "bytes": 2422
+    },
+    {
+      "path": "recovery-2350/ui-lobby-name/stage/client/UI/New_SourceRoleSelectionContract.cs",
+      "sha256": "700ee06e5e4b8f04cfe6164201c9700cbfb71d4d8ef6eb1961bb2052c1912a18",
+      "bytes": 1203
+    }
+  ],
+  "logs": [
+    {
+      "path": "recovery-2350/ui-selection-retirement/final-build.log",
+      "sha256": "ee259125ede4c37d4b128857f5fead600c3e1c3136520fcf5ebbf7d29410957d",
+      "receipt": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 3.01,
+        "peak_group_rss_kib": 315348,
+        "peak_process_rss_kib": 167236,
+        "command": [
+          "dotnet",
+          "build",
+          "recovery-2350/ui-selection-retirement/overlay/tests/SelectionRetirementReview/SelectionRetirementReview.csproj",
+          "-t:Rebuild",
+          "-m:1",
+          "-nodeReuse:false",
+          "-p:UseSharedCompilation=false",
+          "-p:UiSourceDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-name/stage/client/UI",
+          "-p:SharedAssemblyPath=/workspace/scratch/82170c2f696a/recovery-2350/server/character-selection-retirement/stage/shared/bin/Debug/net8.0/Jianxia2.Shared.dll",
+          "--nologo"
+        ]
+      }
+    },
+    {
+      "path": "recovery-2350/ui-selection-retirement/final-run.log",
+      "sha256": "d127f5baed28d1f3d570f927de210cfc140a671340b54533cf43727ab199c7a7",
+      "receipt": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 0.25,
+        "peak_group_rss_kib": 228,
+        "peak_process_rss_kib": 228,
+        "command": [
+          "dotnet",
+          "recovery-2350/ui-selection-retirement/overlay/tests/SelectionRetirementReview/bin/Debug/net8.0/SelectionRetirementReview.dll"
+        ]
+      }
+    },
+    {
+      "path": "recovery-2350/ui-selection-retirement/regression-build.log",
+      "sha256": "6fdbf7d81b0bd0a0c52d973c13312ecf01b0f583a4e2dadccfbbc74a2da8602c",
+      "receipt": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 3.01,
+        "peak_group_rss_kib": 305928,
+        "peak_process_rss_kib": 155892,
+        "command": [
+          "dotnet",
+          "build",
+          "recovery-2350/ui-selection-retirement/regression/Regression.csproj",
+          "-m:1",
+          "-nodeReuse:false",
+          "-p:UseSharedCompilation=false",
+          "--nologo"
+        ]
+      }
+    },
+    {
+      "path": "recovery-2350/ui-selection-retirement/regression-run.log",
+      "sha256": "da0803335c3a2a39912e41fe3e928f988b51c17fa50b2bb47be887292e38732b",
+      "receipt": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 0.25,
+        "peak_group_rss_kib": 276,
+        "peak_process_rss_kib": 276,
+        "command": [
+          "dotnet",
+          "recovery-2350/ui-selection-retirement/regression/bin/Debug/net8.0/Regression.dll"
+        ]
+      }
+    },
+    {
+      "path": "recovery-2350/ui-selection-retirement/final-negative-build.log",
+      "sha256": "f6a4e3758e7a8fa904b795f3e2b61903646c2e82cca1a8c4c8cc9a19f3f37f61",
+      "receipt": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 3.01,
+        "peak_group_rss_kib": 316852,
+        "peak_process_rss_kib": 167356,
+        "command": [
+          "dotnet",
+          "build",
+          "recovery-2350/ui-selection-retirement/final-negative/SelectionRetirementReview.csproj",
+          "-t:Rebuild",
+          "-m:1",
+          "-nodeReuse:false",
+          "-p:UseSharedCompilation=false",
+          "-p:BusinessSourceDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-name/stage/client/Business",
+          "-p:UiSourceDirectory=/workspace/scratch/82170c2f696a/recovery-2350/ui-lobby-name/stage/client/UI",
+          "-p:SharedAssemblyPath=/workspace/scratch/82170c2f696a/recovery-2350/server/character-selection-retirement/stage/shared/bin/Debug/net8.0/Jianxia2.Shared.dll",
+          "--nologo"
+        ]
+      }
+    },
+    {
+      "path": "recovery-2350/ui-selection-retirement/final-negative-run.log",
+      "sha256": "3a7d48612375322d97ad206c5afbe89307c8f4f2cd1147210b96d682f1a8998f",
+      "receipt": {
+        "exit": -6,
+        "bounded_failure": null,
+        "elapsed_seconds": 0.25,
+        "peak_group_rss_kib": 216,
+        "peak_process_rss_kib": 216,
+        "command": [
+          "dotnet",
+          "recovery-2350/ui-selection-retirement/final-negative/bin/Debug/net8.0/SelectionRetirementReview.dll"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "scope": "Exact nineteen-product union verification; published GoTo9/worldmap5 are not included as product changes in selection release",
+  "stage": "recovery-2350/integration-selection-worldmap/stage",
+  "groups": {
+    "publishedCorrectedGoTo9": [
+      {
+        "path": "client/Business/NewTaskTrackerApproachContinuation.cs",
+        "sha256": "f916afb8d47505aa93b3a83329996aa1d5aed7e0867b62b81916a35119df486c"
+      },
+      {
+        "path": "client/Business/New_ConfiguredWorldMain.NpcApproach.cs",
+        "sha256": "38287fb6a295d00e857c3bd650f376a20f409635a474d8bd035dc12c6b64b3f6"
+      },
+      {
+        "path": "client/Business/New_ConfiguredWorldMain.TaskTracker.cs",
+        "sha256": "ef859cf6baa21cd75ab647a036e3b3660a0c6299404fd7f8720c110e52017f7a"
+      },
+      {
+        "path": "client/UI/New_SourceTaskTrackerContract.cs",
+        "sha256": "b745616d6002c5135cb02507377ea6ffe7493294e8fc1729b3da96c35cd3ac02"
+      },
+      {
+        "path": "client/UI/New_SourceTaskTrackerView.cs",
+        "sha256": "023812a0c8c39a4d265845e2c7cd3b3ce95760c4c8f53c6cac444dac79b4b58d"
+      },
+      {
+        "path": "client/World/New_ConfiguredNpcApproachPlan.cs",
+        "sha256": "05492e48752d7ecc33364d18a617cdc5800ccdf85be5dcabaec88e281e4854be"
+      },
+      {
+        "path": "client/Business/New_ConfiguredNpcApproachIntent.cs",
+        "sha256": "236f62574852dbd1099fc60f5969a6ae864f3a9b5e3f3d314269ebe65e8cf4df"
+      },
+      {
+        "path": "client/World/ActorView.AuthoritativeMotion.cs",
+        "sha256": "34891d240ea6f63e42814075c434bfe4233bb427e70969fd03a7b181c94b3eab"
+      },
+      {
+        "path": "client/World/NewAuthoritativeMotionState.cs",
+        "sha256": "2aa336a205bca424ebe24b07a8111247474cf690f5b6231e4dd2b925dc14aad9"
+      }
+    ],
+    "publishedWorldmap5": [
+      {
+        "path": "client/Business/New_ConfiguredWorldMain.WorldMapNpc.cs",
+        "sha256": "0a3385e9cc2c34e51101d743cef0b2db143808ae24d0a5077528dd1e0e160c52"
+      },
+      {
+        "path": "client/Business/New_ConfiguredWorldMain.cs",
+        "sha256": "eaf86335c6bed63aaacc08a0eeb38f33e105965e84d6c5fbfe2e3d09981b5ad1"
+      },
+      {
+        "path": "client/Business/New_WorldMapNpcAdmission.cs",
+        "sha256": "4c30dc1c1854c8fc22b1201e1f577706c96ab56544a52294cf352a7a0198558f"
+      },
+      {
+        "path": "client/UI/ConfiguredWorldMapView.cs",
+        "sha256": "a3a025508b6fc23a3a79352581b371e0d4fa72e0ba0533a169a313f26c5b68e0"
+      },
+      {
+        "path": "client/UI/WorldMapCatalog.cs",
+        "sha256": "2d5b8fc2d4515f121181d2ed36ec297fa557b8c5d9b8e8919968d40d01c7b659"
+      }
+    ],
+    "newSelection5": [
+      {
+        "path": "server-business/Online/CharacterDirectory/NewOrdinaryCharacterLobbyHost.cs",
+        "sha256": "5aabaf52a26de4ba087ab89ef202da83500819e6eec4209fd48022cc6e2893c3"
+      },
+      {
+        "path": "server-business/Online/CharacterDirectory/NewOrdinaryCharacterSelectionRetirements.cs",
+        "sha256": "2ee2b28e352aca1a2b71ffd74413a790fde561f61e362098cb0d9afe272b5d3d"
+      },
+      {
+        "path": "shared/New_OrdinaryCharacterLobbyProtocol.cs",
+        "sha256": "71a7e13696ccd78c6f5b1f00a084f7fde5d5ce87dd0b0aeebf3b4fb6cbf6d33c"
+      },
+      {
+        "path": "client/Business/New_NamedLobbyClientState.cs",
+        "sha256": "1e5f9f12e1c3f9defbee2792b46cac557f5d3ca89e225029180673796b1fa780"
+      },
+      {
+        "path": "client/Business/New_NamedLobbyWireClient.cs",
+        "sha256": "133d662bec1af0574238e1132846333c7cd73b89b01bb67bb70b426d7df06a20"
+      }
+    ]
+  },
+  "worldmapPublicationHeadReportedByParent": "48cf",
+  "correctedPublicationHeadReportedByParent": "7df",
+  "mainAcceptance": {
+    "result": "PASS",
+    "exactClientSha256": "844a1b6c94300a0f96fedd7398a528879e3e8a3adb7535f9ef3f9b4e19af72bb",
+    "exactHostSha256": "acaeb02ac5001cccd796c1f117a56ecd94d91c1d54d7acea0a5e59179c444d31",
+    "selection": {
+      "checks": 40,
+      "engineSeconds": 12.225
+    },
+    "settledTalk": {
+      "checks": 321,
+      "engineSeconds": 61.581
+    },
+    "worldmap": {
+      "checks": 46,
+      "uniqueChecks": 32,
+      "engineSeconds": 32.816
+    },
+    "independentStoreAudits": "All three PASS; six audit files frozen in store/final-union-main-audits/PUBLICATION_MANIFEST.json"
+  },
+  "noGuide1206": true,
+  "readmeChange": "Only replace selection-result-unknown sentence; all other corrected-release README content preserved"
+}

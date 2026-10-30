@@ -1,0 +1,80 @@
+{
+  "passed": true,
+  "run": "client-live1",
+  "checks": 31,
+  "directories": {
+    "directory": {
+      "directorySnapshots": 5,
+      "characters": [
+        {
+          "name": "界面乙侠客",
+          "career": 2,
+          "receiptRevision": 2,
+          "gameplayRoots": 3,
+          "genericEvents": [
+            [
+              2,
+              "Genesis"
+            ]
+          ],
+          "positionRevisions": [
+            1,
+            2,
+            2
+          ],
+          "connections": [
+            0,
+            1,
+            1
+          ],
+          "hp": 100,
+          "xp": 0,
+          "finalPosition": {
+            "mapId": 25,
+            "mapEpoch": 2,
+            "revision": 2,
+            "x": 70.40000534057617,
+            "y": 0,
+            "z": 78.9333381652832,
+            "point": {
+              "x": 70.40000534057617,
+              "y": 0,
+              "z": 78.9333381652832,
+              "isFinite": true
+            }
+          }
+        },
+        {
+          "name": "界面甲侠客",
+          "career": 1,
+          "receiptRevision": 4,
+          "gameplayRoots": 1,
+          "genericEvents": [],
+          "positionRevisions": [
+            1
+          ],
+          "connections": [
+            0
+          ],
+          "hp": 100,
+          "xp": 0,
+          "finalPosition": {
+            "mapId": 25,
+            "mapEpoch": 1,
+            "revision": 1,
+            "x": 70.40000534057617,
+            "y": 0,
+            "z": 78.9333381652832,
+            "point": {
+              "x": 70.40000534057617,
+              "y": 0,
+              "z": 78.9333381652832,
+              "isFinite": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  "scope": "Actual client state/controller with explicit retirement proof TCP31; not actual Godot Main completion. Unknown Create remains locked until exact same-operation Outcome; unknown Select clears only after exact new-Auth retirement proof. Final roots cannot alone prove UI lock transitions. Career2 dropped creation reply recovered same operation; separate Career1 genesis; only Career2 actual authoritative Join/GenericGenesis. All roots HP100/XP0/empty inventory. UI Select remains pending until actual Main Join admission gate; no fake Main completion. Independent directory/commit/map content hashes and Name/Career marker/Genesis checked; no credential/token/lease reads or credentialHash publication."
+}

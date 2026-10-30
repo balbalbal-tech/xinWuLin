@@ -11,23 +11,32 @@ public sealed record NewCharacterLobbyRequest(int Version,string Mode,long Reque
  [property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]Guid? OperationId=null,
  [property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]string? Name=null,
  [property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]int? Career=null,
- [property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]string? SlotId=null);
+ [property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]string? SlotId=null)
+{
+ [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public NewCharacterSelectionRetirementRequest? RetireSelection {get;init;}
+}
+public sealed record NewCharacterSelectionRetirementRequest(int Version,string Mode,string DirectoryId,long DirectoryRevision,string SessionId,long SelectRequestId,string SlotId);
+public sealed record NewCharacterSelectionRetirementProof(int Version,string Mode,string DirectoryId,long DirectoryRevision,string RetiredSessionId,long SelectRequestId,string SlotId,string AuthenticatedSessionId);
 public sealed record NewCharacterLobbySelectionResult(string SelectionId,string DirectoryId,long DirectoryRevision,NewCharacterDirectoryRow Character);
 public sealed record NewCharacterLobbyResult(int Version,string Mode,long RequestId,NewCharacterLobbyOperation Operation,bool Accepted,string Code,
  [property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]string? SessionId=null,
  [property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]NewCharacterDirectoryListing? Listing=null,
  [property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]NewCharacterCreationOutcome? Creation=null,
- [property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]NewCharacterLobbySelectionResult? Selection=null);
+ [property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]NewCharacterLobbySelectionResult? Selection=null)
+{
+ [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public NewCharacterSelectionRetirementProof? RetiredSelection {get;init;}
+}
 public static class NewOrdinaryCharacterLobbyProtocol
 {
  public const int Version=1,MaximumRequestBytes=8192,MaximumRequestsPerSession=256;
- public const string Mode="NEW-ordinary-character-lobby-v1";
+ public const string Mode="NEW-ordinary-character-lobby-v1",SelectionRetirementMode="NEW-ordinary-character-selection-retirement-v1";
  public const ushort Request=63059,Result=63060;
  public static NewCharacterLobbyRequest Decode(ReadOnlyMemory<byte> bytes)
  {
   if(bytes.Length is <2 or >MaximumRequestBytes)throw new InvalidDataException("lobby_request_budget");
   using var doc=JsonDocument.Parse(bytes,new JsonDocumentOptions{MaxDepth=8});if(doc.RootElement.ValueKind!=JsonValueKind.Object)throw new InvalidDataException("lobby_request_object");
-  var names=new HashSet<string>(StringComparer.OrdinalIgnoreCase);foreach(var p in doc.RootElement.EnumerateObject())if(!names.Add(p.Name))throw new InvalidDataException("lobby_duplicate_field");
+  static void Unique(JsonElement e){if(e.ValueKind==JsonValueKind.Object){var names=new HashSet<string>(StringComparer.OrdinalIgnoreCase);foreach(var p in e.EnumerateObject()){if(!names.Add(p.Name))throw new InvalidDataException("lobby_duplicate_field");Unique(p.Value);}}else if(e.ValueKind==JsonValueKind.Array)foreach(var v in e.EnumerateArray())Unique(v);}
+  Unique(doc.RootElement);
   var r=JsonSerializer.Deserialize<NewCharacterLobbyRequest>(bytes.Span,NewConfiguredWorldContract.Json)??throw new InvalidDataException("lobby_null");
   if(!Shape(r))throw new InvalidDataException("lobby_shape");return r;
  }
@@ -47,9 +56,12 @@ public static class NewOrdinaryCharacterLobbyProtocol
  static bool Row(NewCharacterDirectoryRow row)=>Id(row.SlotId)&&row.CharacterId is{Length:>0 and <=128}&&row.Name is{Length:>0 and <=64}&&row.Career is 1 or 2&&row.NamePolicyId==NewOrdinaryCharacterDirectoryContract.NamePolicyId;
  static bool Listing(NewCharacterDirectoryListing x)=>x.Version==1&&Id(x.DirectoryId)&&x.Revision>=0&&x.Rows is{Length:<=16}&&x.Rows.All(r=>r is not null&&Row(r))&&x.Rows.Select(r=>r.SlotId).Distinct().Count()==x.Rows.Length;
  static bool Creation(NewCharacterCreationOutcome x)=>x.Version==1&&Id(x.DirectoryId)&&x.Revision>=0&&x.OperationId!=Guid.Empty&&(x.State=="Committed"?x.Revision>0&&x.Character is not null&&Row(x.Character):x.State is "Pending" or "NotFound"&&x.Character is null);
+ public static bool Shape(NewCharacterSelectionRetirementRequest r)=>r.Version==1&&r.Mode==SelectionRetirementMode&&Id(r.DirectoryId)&&r.DirectoryRevision>=0&&Id(r.SessionId)&&r.SelectRequestId>1&&Id(r.SlotId);
+ static bool Retirement(NewCharacterLobbyResult r)=>r.RetiredSelection is null||r.Operation==NewCharacterLobbyOperation.Authenticate&&r.Accepted&&r.Listing is not null&&r.RetiredSelection is var p&&
+  Shape(new NewCharacterSelectionRetirementRequest(p.Version,p.Mode,p.DirectoryId,p.DirectoryRevision,p.RetiredSessionId,p.SelectRequestId,p.SlotId))&&p.AuthenticatedSessionId==r.SessionId&&p.RetiredSessionId!=r.SessionId&&p.DirectoryId==r.Listing.DirectoryId&&p.DirectoryRevision<=r.Listing.Revision&&r.Listing.Rows is not null&&r.Listing.Rows.Any(x=>x is not null&&x.SlotId==p.SlotId);
  public static bool Shape(NewCharacterLobbyResult r)
  {
-  if(r.Version!=1||r.Mode!=Mode||r.RequestId<1||!Enum.IsDefined(r.Operation))return false;
+  if(r.Version!=1||r.Mode!=Mode||r.RequestId<1||!Enum.IsDefined(r.Operation)||!Retirement(r))return false;
   if(!r.Accepted)
   {
    if(r.Listing is not null||r.Creation is not null||r.Selection is not null)return false;
@@ -79,8 +91,8 @@ public static class NewOrdinaryCharacterLobbyProtocol
  {
   if(r.Version!=Version||r.Mode!=Mode||r.RequestId<1||!Enum.IsDefined(r.Operation))return false;
   bool auth=r.Operation==NewCharacterLobbyOperation.Authenticate,create=r.Operation==NewCharacterLobbyOperation.ConfirmCreate,outcome=r.Operation==NewCharacterLobbyOperation.Outcome,select=r.Operation==NewCharacterLobbyOperation.Select;
-  if(auth)return r.RequestId==1&&r.Credential is{Length:64}&&r.Credential.All(char.IsAsciiHexDigit)&&r.SessionId is null&&r.DirectoryId is null&&r.DirectoryRevision is null&&r.OperationId is null&&r.Name is null&&r.Career is null&&r.SlotId is null;
-  return r.Credential is null&&Guid.TryParseExact(r.SessionId,"N",out _)&&Guid.TryParseExact(r.DirectoryId,"N",out _)&&
+  if(auth)return r.RequestId==1&&r.Credential is{Length:64}&&r.Credential.All(char.IsAsciiHexDigit)&&r.SessionId is null&&r.DirectoryId is null&&r.DirectoryRevision is null&&r.OperationId is null&&r.Name is null&&r.Career is null&&r.SlotId is null&&(r.RetireSelection is null||Shape(r.RetireSelection));
+  return r.RetireSelection is null&&r.Credential is null&&Guid.TryParseExact(r.SessionId,"N",out _)&&Guid.TryParseExact(r.DirectoryId,"N",out _)&&
    ((create||select)?r.DirectoryRevision is >=0:r.DirectoryRevision is null)&&
    ((create||outcome)?r.OperationId is not null&&r.OperationId!=Guid.Empty:r.OperationId is null)&&
    (create?r.Name is{Length:>0 and <=64}&&r.Career is not null:r.Name is null&&r.Career is null)&&

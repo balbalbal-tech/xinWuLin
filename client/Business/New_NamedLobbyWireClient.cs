@@ -16,6 +16,8 @@ public sealed class NewNamedLobbyHandoff
 public sealed class NewNamedLobbyWireClient
 {
  sealed record Flight(object Lease,NewCharacterLobbyRequest Packet,NewNamedLobbyRequest? Local);
+ sealed record SelectionRecovery(NewNamedLobbyRequest Local,NewCharacterSelectionRetirementRequest Scope);
+ SelectionRecovery? selectionRecovery;
  readonly Action<object,NewCharacterLobbyRequest> send;
  readonly Dictionary<long,Flight> flights=new();
  readonly HashSet<long> retiredReadonly=new();
@@ -32,7 +34,9 @@ public sealed class NewNamedLobbyWireClient
  {
   ArgumentNullException.ThrowIfNull(transportLease);
   if(lease is not null)throw new InvalidOperationException("lobby_disconnect_before_authentication");
-  var packet=new NewCharacterLobbyRequest(1,NewOrdinaryCharacterLobbyProtocol.Mode,1,NewCharacterLobbyOperation.Authenticate,Credential:credential);
+  if(selectionRecovery is not null&&(!ReferenceEquals(State.PendingMutation,selectionRecovery.Local)||selectionRecovery.Local.Settled))selectionRecovery=null;
+  var hint=selectionRecovery is {Local:{Unknown:true,Action:NewNamedLobbyAction.Select}} recovery?recovery.Scope:null;
+  var packet=new NewCharacterLobbyRequest(1,NewOrdinaryCharacterLobbyProtocol.Mode,1,NewCharacterLobbyOperation.Authenticate,Credential:credential){RetireSelection=hint};
   if(!NewOrdinaryCharacterLobbyProtocol.Shape(packet))throw new InvalidDataException("lobby_auth_input");
   lease=transportLease;sequence=1;entered=false;Send(packet,null);
  }
@@ -58,6 +62,8 @@ public sealed class NewNamedLobbyWireClient
    OperationId:op is NewCharacterLobbyOperation.ConfirmCreate or NewCharacterLobbyOperation.Outcome?request.OperationId:null,
    Name:request.Name,Career:request.Career,SlotId:request.Selection?.SlotId);
   if(!NewOrdinaryCharacterLobbyProtocol.Shape(packet))throw new InvalidDataException("lobby_outgoing_shape");
+  if(op==NewCharacterLobbyOperation.Select)
+   selectionRecovery=new(request,new(1,NewOrdinaryCharacterLobbyProtocol.SelectionRetirementMode,request.DirectoryId,request.DirectoryRevision,session!,packet.RequestId,request.Selection!.SlotId));
   Send(packet,request);
  }
  // Exact local retirement IDs are only timeout bookkeeping, never mutation outcomes.
@@ -102,7 +108,23 @@ public sealed class NewNamedLobbyWireClient
   }
   if(auth)
   {
+   var retirement=result.RetiredSelection;
+   SelectionRecovery? recovered=null;
+   if(retirement is not null)
+   {
+    recovered=selectionRecovery;var hint=flight.Packet.RetireSelection;
+    if(hint is null||recovered is null||hint!=recovered.Scope||
+     !ReferenceEquals(State.PendingMutation,recovered.Local)||!recovered.Local.Unknown||recovered.Local.Settled||recovered.Local.Action!=NewNamedLobbyAction.Select||
+     retirement.Version!=hint.Version||retirement.Mode!=hint.Mode||retirement.DirectoryId!=hint.DirectoryId||retirement.DirectoryRevision!=hint.DirectoryRevision||
+     retirement.RetiredSessionId!=hint.SessionId||retirement.SelectRequestId!=hint.SelectRequestId||retirement.SlotId!=hint.SlotId||retirement.AuthenticatedSessionId!=result.SessionId)
+     throw new InvalidDataException("lobby_selection_retirement_scope");
+   }
    State.BindAuthenticatedDirectory(transportLease,result.Listing!);
+   if(recovered is not null)
+   {
+    if(!State.AdmitRetiredSelection(recovered.Local,transportLease))throw new InvalidDataException("lobby_selection_retirement_owner");
+    selectionRecovery=null;
+   }
    session=result.SessionId;listing=result.Listing! with{Rows=result.Listing!.Rows.ToArray()};authenticated=true;State.ShowSelector();
   }
   else switch(result.Operation)
@@ -152,6 +174,6 @@ public sealed class NewNamedLobbyWireClient
   if(!admitted.Accepted||admitted.Position is null||admitted.OrdinaryPlayerLifeCharacterId!=value.Character.CharacterId)throw new InvalidDataException("lobby_gameplay_join_selection");
   NewConfiguredWorldContract.Validate(admitted.Position);
   if(!State.AdmitSelectedGameplay(value.Request))return false;
-  entered=true;authenticated=false;flights.Clear();retiredReadonly.Clear();retiredReadonlyTimeouts.Clear();handoff=null;return true;
+  selectionRecovery=null;entered=true;authenticated=false;flights.Clear();retiredReadonly.Clear();retiredReadonlyTimeouts.Clear();handoff=null;return true;
  }
 }

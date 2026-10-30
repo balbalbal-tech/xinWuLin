@@ -1,0 +1,31 @@
+PASS 1 new Auth carries exact old wire scope, not local Sequence
+PASS 2 retirement unlocks exact old Select without pretending current world entry
+PASS 3 fresh authenticated selector is usable only after exact proof
+PASS 4 late retired transport success cannot settle fresh Select
+PASS 5 duplicate Auth proof cannot settle new Select
+PASS 6 new Auth carries exact old wire scope, not local Sequence
+PASS 7 retirement unlocks exact old Select without pretending current world entry
+PASS 8 fresh authenticated selector is usable only after exact proof
+PASS 9 late retired transport success cannot settle fresh Select
+PASS 10 duplicate Auth proof cannot settle new Select
+PASS 11 Auth without proof preserves unknown selection
+PASS 12 ordinary listing cannot replace retirement proof
+PASS 13 mismatched proof version rejected without settling unknown
+PASS 14 mismatched proof mode rejected without settling unknown
+PASS 15 mismatched proof directory rejected without settling unknown
+PASS 16 mismatched proof revision rejected without settling unknown
+PASS 17 mismatched proof oldsession rejected without settling unknown
+PASS 18 mismatched proof request rejected without settling unknown
+PASS 19 mismatched proof slot rejected without settling unknown
+PASS 20 mismatched proof newsession rejected without settling unknown
+PASS 21 CreateUnknown never supplies Select retirement hint
+PASS 22 unexpected proof cannot unlock unrelated CreateUnknown
+PASS 23 known preexecution rejected Select leaves no recovery hint
+PASS 24 throwing Select send preserves uncertain mutation, not a no-send proof
+PASS 25 recovery scope was registered before ambiguous transport call
+PASS 26 only later exact server retirement proof can settle send uncertainty
+PASS 27 exact valid retirement proof cannot bypass same-revision listing continuity
+PASS 28 repeated Auth without proof preserves exact original hint and unknown #0
+PASS 29 repeated Auth without proof preserves exact original hint and unknown #1
+PASS 30 repeated Auth without proof preserves exact original hint and unknown #2
+PASS selection retirement client 30
