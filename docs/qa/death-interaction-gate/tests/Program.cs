@@ -1,0 +1,21 @@
+using Jianxia2.Client.All31SourceMotionCandidate;
+using Jianxia2.Shared.ConfiguredWorld;
+int n=0;void Check(bool b,string name){if(!b)throw new Exception(name);Console.WriteLine($"PASS {++n} {name}");}
+var scope=new MotionScope(1,3,3,1,new string('a',32));var cue=new MotionCue(scope,7,8,new string('b',64),634,1,$"{scope.InstanceId}:634:1",0,true);
+var state=new All31DeathPlaybackState();var owner=state.Begin(cue,"death",10,20);
+bool Keep(DeathPlaybackOwner? o=null,MotionScope? s=null,uint proto=1183,uint model=4058,uint entity=634,long gen=1,ulong actor=10,ulong player=20,bool dead=true,bool valid=true,bool clip=true)=>NewAll31DeathInteractionGate.ShouldPreserve(proto,model,s??scope,entity,gen,o??state.Owner,actor,player,dead,valid,clip);
+Check(Keep(),"retain exact existing source-owned death");
+Check(!Keep(proto:1184),"other human source excluded");Check(!Keep(proto:1180),"rabbit source excluded even fallback model");Check(!Keep(model:4050),"wrong source model excluded");Check(!Keep(entity:635),"wrong entity rejected");Check(!Keep(gen:2),"new generation rejected");Check(!Keep(actor:11),"replaced actor rejected");Check(!Keep(player:21),"replaced player rejected");Check(!Keep(dead:false),"live target never preserved");Check(!Keep(valid:false),"invalid source or exited body rejected");Check(!Keep(clip:false),"foreign or interrupted clip rejected");
+foreach(var s in new[]{scope with{ConnectionGeneration=2},scope with{MapId=25},scope with{RuntimeMapId=9},scope with{MapEpoch=2},scope with{InstanceId=new string('c',32)}})Check(!Keep(s:s),"changed scope rejected");
+Check(!Keep(o:owner with{LifeId="foreign"}),"foreign lifeId rejected");Check(!Keep(o:owner with{Ordinal=0}),"invalid ordinal rejected");
+var deadRow=new NewConfiguredAll31HealthRow(634,1,cue.LifeId,9,0,100);
+Check(state.Reconcile(scope,deadRow,true,10,20)&&Keep(),"duplicate full zero preserves exact owner");
+Check(state.Reconcile(scope,deadRow with{TargetRevision=10},true,10,20)&&Keep(),"advanced full zero does not restart owner");Check(ReferenceEquals(state.Owner,owner),"owner identity and ordinal unchanged by retention");
+Check(!state.AnimationFinished(owner,"hurt",10,20)&&Keep(),"foreign finished signal cannot clear owner");
+Check(state.AnimationFinished(owner,"death",10,20)&&!Keep(),"real finish retires, no completed corpse retention");Check(!state.AnimationFinished(owner,"death",10,20),"duplicate deferred finish inert");
+var old=state.Begin(cue,"death",10,20);state.Cancel();Check(!Keep()&&!state.AnimationFinished(old,"death",10,20),"forced clear invalidates queued finish");
+var fresh=state.Begin(cue with{Generation=2,LifeId=$"{scope.InstanceId}:634:2"},"death",10,20);Check(!state.AnimationFinished(old,"death",10,20),"old deferred cannot finish respawn life");Check(Keep(gen:2),"new generation only matches its new existing receipt owner");
+Check(!state.Reconcile(scope,deadRow,true,10,20)&&!Keep(gen:2),"mismatched health generation force retires");
+state.Begin(cue,"death",10,20);Check(!state.Reconcile(scope,deadRow with{Hp=100},false,10,20)&&!Keep(),"authoritative positive health retires existing death");
+Check(!NewAll31DeathInteractionGate.ShouldPreserve(1183,4058,scope,634,1,null,10,20,true,true,true),"initial HP0 without receipt owner cannot be preserved");
+Console.WriteLine($"PASS TOTAL {n} OLD_RECEIPT_RETENTION_GATE_NO_NEW_HP_CHAIN_NO_ENGINE");

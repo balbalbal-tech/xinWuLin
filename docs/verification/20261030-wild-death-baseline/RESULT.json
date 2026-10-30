@@ -1,0 +1,258 @@
+{
+  "pair": "published Client 3e55 / production Entry Host 4c98, proximity omitted/off",
+  "input": "recovery-2350/client/wild-ai-production-run1/02-field-travel/save",
+  "runs": [
+    {
+      "run": "recovery-2350/client/wild-death-baseline-idle-run1",
+      "manifest": "recovery-2350/client/wild-death-baseline-idle-run1-evidence/PUBLICATION_MANIFEST.json",
+      "manifestSha256": "0877f821fa877c305951e11e67c097d8fda1512eea39cbc1f136cdc6f116db42",
+      "observationalPassed": false,
+      "checks": 85,
+      "seconds": 16.764,
+      "engineErrorLines": 0,
+      "rawEngineLogSha256": "c84d7df8118a72ba73c9a1c6b1631292476b89a7906977628dc9576aa9809d36",
+      "events": [],
+      "classification": "pre-attack QA projection failure"
+    },
+    {
+      "run": "recovery-2350/client/wild-death-baseline-idle-run2",
+      "manifest": "recovery-2350/client/wild-death-baseline-idle-run2-evidence/PUBLICATION_MANIFEST.json",
+      "manifestSha256": "d342374bcb42a2af6b9dd2cf8fdd2164e330996a0e902c5b862928875ad5ce7f",
+      "observationalPassed": true,
+      "checks": 113,
+      "seconds": 52.361,
+      "engineErrorLines": 0,
+      "rawEngineLogSha256": "6a6c0ec942f941f7c47ccb66eda0ccd88381f26ff47cb321082e05f4f898cd4f",
+      "events": [
+        {
+          "at": 23.289,
+          "kind": "actual-source-animation-finished",
+          "value": {
+            "clip": "death",
+            "actor": 468419887021,
+            "animation": 468654768059,
+            "Visible": true,
+            "Dead": true,
+            "hp": {
+              "EntityId": 100013634,
+              "Generation": 1,
+              "LifeId": "1b2adb9ec5754ee5a1dcf8280e3472f0:100013634:1",
+              "TargetRevision": 5,
+              "Hp": 0,
+              "MaxHp": 100
+            },
+            "Position": {
+              "ClientMapId": 3,
+              "RuntimeMapId": 1000003,
+              "MapEpoch": 5,
+              "Revision": 26,
+              "X": 43.28671646118164,
+              "Z": 44.769962310791016
+            }
+          }
+        },
+        {
+          "at": 52.341,
+          "kind": "death-baseline-natural-respawn",
+          "value": {
+            "utc": 1793378906089,
+            "elapsedSinceObservedHp0": 30.060000000000002,
+            "Position": {
+              "ClientMapId": 3,
+              "RuntimeMapId": 1000003,
+              "MapEpoch": 5,
+              "Revision": 26,
+              "X": 43.28671646118164,
+              "Z": 44.769962310791016
+            },
+            "Life": {
+              "Scope": {
+                "CharacterId": "ab02080990d6492c9f281daeace4a84f",
+                "ConnectionGeneration": 3,
+                "MapId": 3,
+                "RuntimeMapId": 1000003,
+                "MapEpoch": 5,
+                "InstanceId": "1b2adb9ec5754ee5a1dcf8280e3472f0"
+              },
+              "WorldRevision": 26,
+              "StoreRevision": 35,
+              "AggregateSha256": "2509558e7e02d759271fdac8c13decf8bdcae125a7bc2d6201ec4f19ad518b8a",
+              "LifeSequence": 1,
+              "HealthRevision": 3,
+              "Hp": 50,
+              "MaxHp": 100,
+              "Phase": "Alive",
+              "DeathNonce": "[REDACTED_TEST_CAPABILITY]"
+            },
+            "Hp": {
+              "EntityId": 100013634,
+              "Generation": 2,
+              "LifeId": "1b2adb9ec5754ee5a1dcf8280e3472f0:100013634:2",
+              "TargetRevision": 6,
+              "Hp": 100,
+              "MaxHp": 100
+            },
+            "Pose": {
+              "EntityId": 100013634,
+              "Generation": 2,
+              "LifeId": "1b2adb9ec5754ee5a1dcf8280e3472f0:100013634:2",
+              "TargetRevision": 6,
+              "X": 42.24829864501953,
+              "Y": 0,
+              "Z": 43.90729904174805,
+              "Heading": 90,
+              "Moving": false
+            },
+            "Visible": true,
+            "Dead": false,
+            "clip": "idle"
+          }
+        }
+      ],
+      "classification": "existing natural death animation passes"
+    },
+    {
+      "run": "recovery-2350/client/wild-death-baseline-escape-run1",
+      "manifest": "recovery-2350/client/wild-death-baseline-escape-run1-evidence/PUBLICATION_MANIFEST.json",
+      "manifestSha256": "8df5f936aeab516577eaa56c339eb1e52f74ab7a50b2dd6f9ee7af4feb9abc23",
+      "observationalPassed": true,
+      "checks": 114,
+      "seconds": 51.797,
+      "engineErrorLines": 339,
+      "rawEngineLogSha256": "9df7c8e4d93e625f6ead46817c2ad7d3c51d3e9c88267360529c446f5e135d8e",
+      "events": [
+        {
+          "at": 51.777,
+          "kind": "death-baseline-natural-respawn",
+          "value": {
+            "utc": 1793379008139,
+            "elapsedSinceObservedHp0": 30.02,
+            "Position": {
+              "ClientMapId": 3,
+              "RuntimeMapId": 1000003,
+              "MapEpoch": 5,
+              "Revision": 26,
+              "X": 43.28671646118164,
+              "Z": 44.769962310791016
+            },
+            "Life": {
+              "Scope": {
+                "CharacterId": "ab02080990d6492c9f281daeace4a84f",
+                "ConnectionGeneration": 3,
+                "MapId": 3,
+                "RuntimeMapId": 1000003,
+                "MapEpoch": 5,
+                "InstanceId": "1b2adb9ec5754ee5a1dcf8280e3472f0"
+              },
+              "WorldRevision": 26,
+              "StoreRevision": 35,
+              "AggregateSha256": "d1aa46587b22120592ce75c784f7b894d814c280a2f277efcc1963087b5e63c6",
+              "LifeSequence": 1,
+              "HealthRevision": 3,
+              "Hp": 50,
+              "MaxHp": 100,
+              "Phase": "Alive",
+              "DeathNonce": "[REDACTED_TEST_CAPABILITY]"
+            },
+            "Hp": {
+              "EntityId": 100013634,
+              "Generation": 2,
+              "LifeId": "1b2adb9ec5754ee5a1dcf8280e3472f0:100013634:2",
+              "TargetRevision": 6,
+              "Hp": 100,
+              "MaxHp": 100
+            },
+            "Pose": {
+              "EntityId": 100013634,
+              "Generation": 2,
+              "LifeId": "1b2adb9ec5754ee5a1dcf8280e3472f0:100013634:2",
+              "TargetRevision": 6,
+              "X": 42.24829864501953,
+              "Y": 0,
+              "Z": 43.90729904174805,
+              "Heading": 90,
+              "Moving": false
+            },
+            "Visible": true,
+            "Dead": false,
+            "clip": "idle"
+          }
+        }
+      ],
+      "classification": "observational pass reproducing ordinary-input premature death cancellation"
+    },
+    {
+      "run": "recovery-2350/client/wild-death-baseline-ground-run1",
+      "manifest": "recovery-2350/client/wild-death-baseline-ground-run1-evidence/PUBLICATION_MANIFEST.json",
+      "manifestSha256": "b4923d30d16e92c788bfe633134e3b9cf88dc9093156dcbbaecea9a16dc8b8bf",
+      "observationalPassed": true,
+      "checks": 114,
+      "seconds": 52.137,
+      "engineErrorLines": 325,
+      "rawEngineLogSha256": "cb4f96fd94ad93cb849505419961e9de1817a94740f9135906f9a96670a48c46",
+      "events": [
+        {
+          "at": 52.113,
+          "kind": "death-baseline-natural-respawn",
+          "value": {
+            "utc": 1793379140692,
+            "elapsedSinceObservedHp0": 30.069,
+            "Position": {
+              "ClientMapId": 3,
+              "RuntimeMapId": 1000003,
+              "MapEpoch": 5,
+              "Revision": 27,
+              "X": 45.28671646118164,
+              "Z": 44.769962310791016
+            },
+            "Life": {
+              "Scope": {
+                "CharacterId": "ab02080990d6492c9f281daeace4a84f",
+                "ConnectionGeneration": 3,
+                "MapId": 3,
+                "RuntimeMapId": 1000003,
+                "MapEpoch": 5,
+                "InstanceId": "1b2adb9ec5754ee5a1dcf8280e3472f0"
+              },
+              "WorldRevision": 26,
+              "StoreRevision": 36,
+              "AggregateSha256": "6079add2d0388cda6763be3b1ad7adc3adc2f07cced0960ac0e1762694458ada",
+              "LifeSequence": 1,
+              "HealthRevision": 4,
+              "Hp": 25,
+              "MaxHp": 100,
+              "Phase": "Alive",
+              "DeathNonce": "[REDACTED_TEST_CAPABILITY]"
+            },
+            "Hp": {
+              "EntityId": 100013634,
+              "Generation": 2,
+              "LifeId": "1b2adb9ec5754ee5a1dcf8280e3472f0:100013634:2",
+              "TargetRevision": 6,
+              "Hp": 100,
+              "MaxHp": 100
+            },
+            "Pose": {
+              "EntityId": 100013634,
+              "Generation": 2,
+              "LifeId": "1b2adb9ec5754ee5a1dcf8280e3472f0:100013634:2",
+              "TargetRevision": 6,
+              "X": 42.24829864501953,
+              "Y": 0,
+              "Z": 43.90729904174805,
+              "Heading": 90,
+              "Moving": false
+            },
+            "Visible": true,
+            "Dead": false,
+            "clip": "idle"
+          }
+        }
+      ],
+      "classification": "observational pass reproducing ordinary-input premature death cancellation"
+    }
+  ],
+  "conclusion": "Existing death animation naturally finishes and hides when undisturbed. Real Escape and ground input retire its owner and hide before natural completion. Narrow ordinary-input retention is needed, not a new HP death chain.",
+  "diagnosticLimitation": "Interrupted old QA reads animation position after Stop and emits no-current-animation errors; raw retained. This observer defect does not precede or cause synchronous cancellation. No engine-zero-error claim.",
+  "allPassedBranches": "4 real attacks, genuine retaliation, HP0 unpickable, natural source 30s respawn generation2 HP100 without clock/save changes."
+}

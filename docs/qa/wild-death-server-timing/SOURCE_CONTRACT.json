@@ -1,0 +1,87 @@
+{
+  "status": "READ_ONLY_SOURCE_CONTRACT_ACTUAL_DEATH_BASELINE_PENDING",
+  "host": "4c98d4b74f79db0617c62eac5ff3f9c115a08a638a407da39288d2dd0a7195cb",
+  "source": {
+    "entityId": 100013634,
+    "spawnId": 13634,
+    "mapId": 3,
+    "sourceMapType": 1,
+    "runtimeMapId": 1000003,
+    "prototypeId": 1183,
+    "modelId": 4058,
+    "role": "Monster",
+    "sourceTable": "creature_spawn",
+    "binarySpawnRowSha256": "047b83423e6f6223c625fc48ddf18f641768c256133830f97a055e4a16c88697",
+    "canonicalDecodedSpawnSha256": "60a5ea7fc341a8f0bae203f6e5a23e98e926f0548cbd8d59a7c166301ac82db8",
+    "binaryPrototypeRowSha256": "76f57d01404e24fada14fdb13d315d0c962dd6419311642575918efc530f8a7f",
+    "canonicalDecodedPrototypeSha256": "a2f61e9edf20e983e299629220ed84ec17c9f8fbc24c219edbceedbaa7ec921a",
+    "x": 42.24829864501953,
+    "y": 0.0,
+    "z": 43.90729904174805,
+    "heading": 90.0,
+    "respawn": true,
+    "placeholder": false,
+    "sourceLevel": 0,
+    "sourceRound": 0,
+    "sourceStageIndex": 0,
+    "sourceTrait": 0,
+    "sourceIdleType": 0,
+    "sourceWayPointId": 0,
+    "sourceCharRace": 2,
+    "sourceCharElite": 6,
+    "sourceJoinCombat": true,
+    "sourceUndead": false,
+    "sourceLossless": false,
+    "sourceActivity": false,
+    "sourceClientInvisible": false,
+    "sourceOutCombatRevive": true
+  },
+  "files": [
+    {
+      "path": "server-business/Online/New_ConfiguredWorldHost.cs",
+      "source": "recovery-2350/server/wild-proximity-entry/stage/server-business/Online/New_ConfiguredWorldHost.cs",
+      "sha256": "b4295258a38e19730cd196e230a3d916597ce9146c73f6432fa275d172ed4725"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredManualLevelCombatSession.cs",
+      "source": "recovery-2350/server/wild-proximity-entry/stage/server-business/Online/New_ConfiguredManualLevelCombatSession.cs",
+      "sha256": "1aef26b703143273bad575bd951dedc55469e242edc50a4d5d32eb0640673017"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredManualLevelCombatSession.OrdinaryPose.cs",
+      "source": "recovery-2350/server/wild-proximity-entry/stage/server-business/Online/New_ConfiguredManualLevelCombatSession.OrdinaryPose.cs",
+      "sha256": "d7bfe89a547379708c9183facce67c9a2a81d3fda3afece16a1e5a412743b970"
+    },
+    {
+      "path": "server-business/All31Combat/core/WorldCombatCore.cs",
+      "source": "recovery-2350/server/wild-proximity-entry/stage/server-business/All31Combat/core/WorldCombatCore.cs",
+      "sha256": "aa25c29bcee0686e5e77c66a56eff86b0fe32f867de84c3f967390df90153fa5"
+    },
+    {
+      "path": "server-business/All31Combat/core/WorldCombatCore.Restore.cs",
+      "source": "recovery-2350/server/wild-proximity-entry/stage/server-business/All31Combat/core/WorldCombatCore.Restore.cs",
+      "sha256": "1d6d89aef2900fcaf7319a563ff0e24e669cc95a14dde5a380e37201d29d9cf5"
+    },
+    {
+      "path": "server-business/All31Combat/core/Contracts.cs",
+      "source": "recovery-2350/server/wild-proximity-entry/stage/server-business/All31Combat/core/Contracts.cs",
+      "sha256": "cc57cde737569f0bf75476fa5ce12a3805ca735d42c0ae613f558f1490dde019"
+    },
+    {
+      "path": "config/new-configured-world/all31-monster-registry.v1.json",
+      "source": "recovery-2350/server/wild-proximity-entry/stage/config/new-configured-world/all31-monster-registry.v1.json",
+      "sha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990"
+    }
+  ],
+  "contract": {
+    "lethalAttack": "serialized same gate commit first; Result opcode then complete paged Health, OrdinaryPoses, Progress, State; Result itself has no HP field",
+    "deadPose": "entity remains in full Health/Pose; Moving is forced false; no server corpse visibility command",
+    "respawn": "HP0 and source Respawn and DiedAt elapsed>=30000 logical ms; committed HP100, generation+1, target revision+1, DiedAt null; same map epoch",
+    "tick": "host mainloop Task.Delay50; only path.Count==0 commits/Ticks; idle requires no new UI input; pending path can delay processing",
+    "clock": "TimeProvider elapsed since session start plus restored committed logical floor; no wallclock/offline catchup",
+    "authority": "Host explicitly excludes source population lifecycle timers as a second combat authority",
+    "sourceOutCombatRevive": "retained true, but ordinary Core Tick gates Identity.Respawn, not an extra OutCombatRevive condition"
+  },
+  "productionChanged": false,
+  "newEngineRuns": 0
+}

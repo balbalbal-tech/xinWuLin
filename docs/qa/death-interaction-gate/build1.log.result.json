@@ -1,0 +1,17 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.01,
+  "peak_group_rss_kib": 311000,
+  "peak_process_rss_kib": 161136,
+  "command": [
+    "dotnet",
+    "build",
+    "/workspace/scratch/82170c2f696a/recovery-2350/client/death-interaction-gate/tests/Gate.csproj",
+    "-m:1",
+    "-nodeReuse:false",
+    "-p:UseSharedCompilation=false",
+    "-p:ClientDirectory=/workspace/scratch/82170c2f696a/recovery-2350/integration-guide-destination/stage/client/.godot/mono/temp/bin/Debug",
+    "--nologo"
+  ]
+}

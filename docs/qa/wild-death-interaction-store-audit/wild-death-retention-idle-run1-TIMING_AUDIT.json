@@ -1,0 +1,53 @@
+{
+  "timingAuditPassed": true,
+  "mainPassed": true,
+  "productGapReproduced": false,
+  "run": "recovery-2350/client/wild-death-retention-idle-run1",
+  "uniqueStoreDeathRoot": 37,
+  "respawnRoot": 38,
+  "serverLogicalRespawnDelayMilliseconds": 30000,
+  "firstHpZeroObservedAt": 22.5,
+  "sourceDeathFinishedEvents": [
+    {
+      "at": 23.52,
+      "actor": 468453441453,
+      "animation": 468688322491
+    }
+  ],
+  "renderObservationTransitions": [
+    {
+      "at": 22.556,
+      "visible": true,
+      "dead": true,
+      "clip": "death",
+      "generation": 1,
+      "hp": 0,
+      "animationPlaying": true,
+      "pickable": false
+    },
+    {
+      "at": 23.724,
+      "visible": false,
+      "dead": true,
+      "clip": "death",
+      "generation": 1,
+      "hp": 0,
+      "animationPlaying": false,
+      "pickable": false
+    },
+    {
+      "at": 52.545,
+      "visible": true,
+      "dead": false,
+      "clip": "idle",
+      "generation": 2,
+      "hp": 100,
+      "animationPlaying": true,
+      "pickable": false
+    }
+  ],
+  "inputEventsAfterFirstHpZero": [],
+  "frames": 161,
+  "observedRespawnDelaySeconds": 30.049,
+  "scope": "Correlates actual Main actor/AnimationPlayer observations with independently audited Store roots. These logs are not a claim that Store proves rendered pixels. No manufactured HP, animation_finished event or timer."
+}

@@ -1,0 +1,9 @@
+# Existing death presentation independent baseline audit
+
+Only published Client3e55 plus real production Entry4c98/off. Each attempt independently derives from identical production02 safe26JSON prefix, same QingHeEr Career2 characterab02080990d6492c9f281daeace4a84f. No new candidate, HP edits, forced animation signal, or shortened respawn timer.
+
+First idle1 is retained QA projection failure:27roots,Attack0,HP100,XP0,no death. Idle2 observationPASS113:4real attacks match full relay attack fields and runtimeHit owner/world/pose/target revision; health100→75→50→25→0 exactlyonce (lethalroot36);naturalRespawn37 after30032 logicalms,gen1→2/HP100. Player receives2natural25hits→50, each preserves all nonlife root fields. XP/reward unchanged. Actual actor trace visibledeath22.329s→real death animationfinished23.289→hidden23.417→gen2visibleidle52.333. No input after observedHP0. Existing normal death chain already works.
+
+Escape observationPASS114 reproduces a product gap, not product correctness:lethal36/respawn37 after30029ms;player50/XP0. Real input21.829→21.841 retires death owner,visibledeath21.817→hidden/emptyclip21.897,zero naturaldeathfinished events. Ground observationPASS114 similarly:lethal37/respawn39 after30021ms;player25/XP0. Input22.224→22.264,visibledeath22.096→hidden/emptyclip22.328,zero naturaldeathfinished. Both naturally respawn gen2 as normal. QA empty animation-position query errors retained; no zero-engine-error claim.
+
+Conclusion: authoritative root/death/respawn is intact; smallest repair should preserve existing target death playback across unrelated player input, not add an independent HP-driven death chain. Store validates durable owner/life/kill and timing only; actor/AnimationPlayer observations are separate evidence, not Store pixel proof. Published96 baseline hash/secret scanPASS.

@@ -1,0 +1,166 @@
+{
+  "scope": "read-only original actual Main/transparent relay evidence; frame opcodes prove write order, accepted Main Health ledger proves reported HP; not raw decoded payload capture",
+  "run": "recovery-2350/client/wild-death-retention-idle-run1",
+  "mainPassed": true,
+  "checks": 114,
+  "seconds": 52.573,
+  "clockCaveat": "Main and relay use independent monotonic starts; do not subtract their timestamps",
+  "inputs": [
+    {
+      "path": "recovery-2350/client/wild-death-retention-idle-run1/main-result.json",
+      "sha256": "09764553c3ec22a5f9877032c2786725cdbe033d5a5dfc25955ae935a8e6ca80"
+    },
+    {
+      "path": "recovery-2350/client/wild-death-retention-idle-run1/traffic-observer.json",
+      "sha256": "fb64612646e24edfb8ec0554875f3fd69a26f9caf3bbffbb622c0c9b0c8f8ddd"
+    }
+  ],
+  "attackBlocks": [
+    {
+      "resultRelayAt": 19.67246339099802,
+      "followingOpcodes": [
+        63029,
+        63029,
+        63029,
+        63029,
+        63029,
+        63029,
+        63057,
+        63057,
+        63057,
+        63057,
+        63057,
+        63057,
+        63021,
+        63003
+      ],
+      "firstHealthRelayAt": 19.672840907995123,
+      "lastHealthRelayAt": 19.672906546999002
+    },
+    {
+      "resultRelayAt": 20.736619446994155,
+      "followingOpcodes": [
+        63029,
+        63029,
+        63029,
+        63029,
+        63029,
+        63029,
+        63057,
+        63057,
+        63057,
+        63057,
+        63057,
+        63057,
+        63021,
+        63003
+      ],
+      "firstHealthRelayAt": 20.73829908499465,
+      "lastHealthRelayAt": 20.738351233994763
+    },
+    {
+      "resultRelayAt": 21.761470727993583,
+      "followingOpcodes": [
+        63029,
+        63029,
+        63029,
+        63029,
+        63029,
+        63029,
+        63057,
+        63057,
+        63057,
+        63057,
+        63057,
+        63057,
+        63021,
+        63003
+      ],
+      "firstHealthRelayAt": 21.761482464993605,
+      "lastHealthRelayAt": 21.761493791993416
+    },
+    {
+      "resultRelayAt": 22.7506245379991,
+      "followingOpcodes": [
+        63029,
+        63029,
+        63029,
+        63029,
+        63029,
+        63029,
+        63057,
+        63057,
+        63057,
+        63057,
+        63057,
+        63057,
+        63021,
+        63003
+      ],
+      "firstHealthRelayAt": 22.7727477169974,
+      "lastHealthRelayAt": 22.774576103998697
+    }
+  ],
+  "acceptedHpTransitions": [
+    {
+      "mainAt": 19.472,
+      "hp": {
+        "EntityId": 100013634,
+        "Generation": 1,
+        "LifeId": "1b2adb9ec5754ee5a1dcf8280e3472f0:100013634:1",
+        "TargetRevision": 2,
+        "Hp": 75,
+        "MaxHp": 100
+      }
+    },
+    {
+      "mainAt": 20.508,
+      "hp": {
+        "EntityId": 100013634,
+        "Generation": 1,
+        "LifeId": "1b2adb9ec5754ee5a1dcf8280e3472f0:100013634:1",
+        "TargetRevision": 3,
+        "Hp": 50,
+        "MaxHp": 100
+      }
+    },
+    {
+      "mainAt": 21.508,
+      "hp": {
+        "EntityId": 100013634,
+        "Generation": 1,
+        "LifeId": "1b2adb9ec5754ee5a1dcf8280e3472f0:100013634:1",
+        "TargetRevision": 4,
+        "Hp": 25,
+        "MaxHp": 100
+      }
+    },
+    {
+      "mainAt": 22.564,
+      "hp": {
+        "EntityId": 100013634,
+        "Generation": 1,
+        "LifeId": "1b2adb9ec5754ee5a1dcf8280e3472f0:100013634:1",
+        "TargetRevision": 5,
+        "Hp": 0,
+        "MaxHp": 100
+      }
+    }
+  ],
+  "respawn": {
+    "mainAt": 52.553,
+    "hp": {
+      "EntityId": 100013634,
+      "Generation": 2,
+      "LifeId": "1b2adb9ec5754ee5a1dcf8280e3472f0:100013634:2",
+      "TargetRevision": 6,
+      "Hp": 100,
+      "MaxHp": 100
+    },
+    "mapEpoch": 5,
+    "observedDelaySeconds": 30.049
+  },
+  "sourceContract": "SOURCE_CONTRACT.json",
+  "productionChanged": false,
+  "newEngineRuns": 0
+}

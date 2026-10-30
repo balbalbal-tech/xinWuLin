@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "clientSha256": "74f5b13ae87b32eff1050e807f7383a8d051a24100d5b05708c1a2d5cac25e95",
+  "sourceCount": 4,
+  "fullClientSeconds": 102.19,
+  "warnings": 0,
+  "errors": 0,
+  "nativePassed": true,
+  "nativeChecks": 33,
+  "nativeSeconds": 3.01,
+  "actualMain": {
+    "passed": true,
+    "manifest": "recovery-2350/client/wild-death-retention-evidence/PUBLICATION_MANIFEST.json",
+    "manifestSha256": "7a9e647eda3df8cb4dc74a6182d18ca158d6cbf3071d26ae78f51e8f88c8c052",
+    "verifiedPayloadFiles": 73,
+    "hostSha256": "4c98d4b74f79db0617c62eac5ff3f9c115a08a638a407da39288d2dd0a7195cb",
+    "runs": [
+      {
+        "mode": "idle",
+        "run": "recovery-2350/client/wild-death-retention-idle-run1",
+        "manifest": "recovery-2350/client/wild-death-retention-idle-run1-evidence/PUBLICATION_MANIFEST.json",
+        "manifestSha256": "bf9ebd214237e3eff7bbfff0268bf8fe3d961684bdce4768121e11c155ae20ca",
+        "checks": 114,
+        "seconds": 52.573,
+        "engineErrors": 0,
+        "realAnimationFinishedAt": 23.52,
+        "naturalRespawnSeconds": 30.049,
+        "respawnGeneration": 2
+      },
+      {
+        "mode": "escape",
+        "run": "recovery-2350/client/wild-death-retention-escape-run1",
+        "manifest": "recovery-2350/client/wild-death-retention-escape-run1-evidence/PUBLICATION_MANIFEST.json",
+        "manifestSha256": "1728f4c4a91e5922033729448922adc7ce3799fead453c2f48267717b6f9cacb",
+        "checks": 116,
+        "seconds": 52.845,
+        "engineErrors": 0,
+        "realAnimationFinishedAt": 23.729,
+        "naturalRespawnSeconds": 30.092000000000002,
+        "respawnGeneration": 2
+      },
+      {
+        "mode": "ground",
+        "run": "recovery-2350/client/wild-death-retention-ground-run1",
+        "manifest": "recovery-2350/client/wild-death-retention-ground-run1-evidence/PUBLICATION_MANIFEST.json",
+        "manifestSha256": "663362626cc8ad5e338631620e52fe096491f0fef60515c793c2e939283f2166",
+        "checks": 116,
+        "seconds": 52.245,
+        "engineErrors": 0,
+        "realAnimationFinishedAt": 23.172,
+        "naturalRespawnSeconds": 30.061,
+        "respawnGeneration": 2
+      }
+    ],
+    "boundary": "Existing receipt death remains owned across Escape/ground until real AnimationFinished and existing deferred hide; original ground Move and >=30-second generation-2 respawn retained. No new HP pipeline."
+  }
+}

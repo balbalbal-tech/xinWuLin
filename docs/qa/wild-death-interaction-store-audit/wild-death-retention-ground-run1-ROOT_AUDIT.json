@@ -1,0 +1,181 @@
+{
+  "rootAuditPassed": true,
+  "mainPassed": true,
+  "run": "recovery-2350/client/wild-death-retention-ground-run1",
+  "source": "recovery-2350/client/wild-ai-production-run1/02-field-travel/save",
+  "prefixExactSafeJson": 26,
+  "roots": 39,
+  "playerHp": 50,
+  "xp": 0,
+  "outgoingAttackFrames": 4,
+  "observerComplete": true,
+  "hits": [
+    {
+      "root": 29,
+      "kind": "Damage",
+      "map": "3",
+      "observedAtMilliseconds": 13400,
+      "targetHp": 75,
+      "generation": 1,
+      "targetRevision": 2,
+      "diedAtMilliseconds": null,
+      "damage": 25,
+      "deathId": null,
+      "killer": null,
+      "runtimeHit": {
+        "policyId": "NEW-all31-ordinary-owned-pose-hit-v1",
+        "ownerWorldRevision": 26,
+        "ownerX": 43.28671646118164,
+        "ownerZ": 44.769962310791016,
+        "target": {
+          "instanceId": "1b2adb9ec5754ee5a1dcf8280e3472f0",
+          "mapId": 3,
+          "mapEpoch": 5,
+          "entityId": 100013634,
+          "generation": 1,
+          "targetRevision": 1,
+          "poseRevision": 1,
+          "x": 42.24829864501953,
+          "z": 43.90729904174805
+        }
+      }
+    },
+    {
+      "root": 32,
+      "kind": "Damage",
+      "map": "3",
+      "observedAtMilliseconds": 14446,
+      "targetHp": 50,
+      "generation": 1,
+      "targetRevision": 3,
+      "diedAtMilliseconds": null,
+      "damage": 25,
+      "deathId": null,
+      "killer": null,
+      "runtimeHit": {
+        "policyId": "NEW-all31-ordinary-owned-pose-hit-v1",
+        "ownerWorldRevision": 26,
+        "ownerX": 43.28671646118164,
+        "ownerZ": 44.769962310791016,
+        "target": {
+          "instanceId": "1b2adb9ec5754ee5a1dcf8280e3472f0",
+          "mapId": 3,
+          "mapEpoch": 5,
+          "entityId": 100013634,
+          "generation": 1,
+          "targetRevision": 2,
+          "poseRevision": 3,
+          "x": 42.36367826984811,
+          "z": 44.00315040599316
+        }
+      }
+    },
+    {
+      "root": 34,
+      "kind": "Damage",
+      "map": "3",
+      "observedAtMilliseconds": 15435,
+      "targetHp": 25,
+      "generation": 1,
+      "targetRevision": 4,
+      "diedAtMilliseconds": null,
+      "damage": 25,
+      "deathId": null,
+      "killer": null,
+      "runtimeHit": {
+        "policyId": "NEW-all31-ordinary-owned-pose-hit-v1",
+        "ownerWorldRevision": 26,
+        "ownerX": 43.28671646118164,
+        "ownerZ": 44.769962310791016,
+        "target": {
+          "instanceId": "1b2adb9ec5754ee5a1dcf8280e3472f0",
+          "mapId": 3,
+          "mapEpoch": 5,
+          "entityId": 100013634,
+          "generation": 1,
+          "targetRevision": 3,
+          "poseRevision": 3,
+          "x": 42.36367826984811,
+          "z": 44.00315040599316
+        }
+      }
+    },
+    {
+      "root": 36,
+      "kind": "Damage",
+      "map": "3",
+      "observedAtMilliseconds": 16443,
+      "targetHp": 0,
+      "generation": 1,
+      "targetRevision": 5,
+      "diedAtMilliseconds": 16443,
+      "damage": 25,
+      "deathId": "1b2adb9ec5754ee5a1dcf8280e3472f0:100013634:1",
+      "killer": "ab02080990d6492c9f281daeace4a84f",
+      "runtimeHit": {
+        "policyId": "NEW-all31-ordinary-owned-pose-hit-v1",
+        "ownerWorldRevision": 26,
+        "ownerX": 43.28671646118164,
+        "ownerZ": 44.769962310791016,
+        "target": {
+          "instanceId": "1b2adb9ec5754ee5a1dcf8280e3472f0",
+          "mapId": 3,
+          "mapEpoch": 5,
+          "entityId": 100013634,
+          "generation": 1,
+          "targetRevision": 4,
+          "poseRevision": 3,
+          "x": 42.36367826984811,
+          "z": 44.00315040599316
+        }
+      }
+    }
+  ],
+  "deaths": 1,
+  "respawns": [
+    {
+      "root": 38,
+      "kind": "Respawn",
+      "map": "3",
+      "observedAtMilliseconds": 46453,
+      "targetHp": 100,
+      "generation": 2,
+      "targetRevision": 6,
+      "diedAtMilliseconds": null
+    }
+  ],
+  "genericChanges": [
+    {
+      "root": 2,
+      "kind": "Genesis",
+      "xp": 0
+    },
+    {
+      "root": 5,
+      "kind": "RootResume",
+      "xp": 0
+    },
+    {
+      "root": 10,
+      "kind": "RootResume",
+      "xp": 0
+    }
+  ],
+  "playerLifeChanges": [
+    {
+      "root": 33,
+      "oldHp": 100,
+      "hp": 75,
+      "lifeSequence": 1,
+      "nonLifeFieldsPreserved": true
+    },
+    {
+      "root": 35,
+      "oldHp": 75,
+      "hp": 50,
+      "lifeSequence": 1,
+      "nonLifeFieldsPreserved": true
+    }
+  ],
+  "scope": "Authoritative store death/respawn root and source owner audit, not pixel/animation proof; failed Main stays failed."
+}

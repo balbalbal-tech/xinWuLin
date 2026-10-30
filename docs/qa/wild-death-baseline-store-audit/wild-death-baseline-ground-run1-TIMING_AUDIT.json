@@ -1,0 +1,56 @@
+{
+  "timingAuditPassed": true,
+  "mainPassed": true,
+  "productGapReproduced": true,
+  "run": "recovery-2350/client/wild-death-baseline-ground-run1",
+  "uniqueStoreDeathRoot": 37,
+  "respawnRoot": 39,
+  "serverLogicalRespawnDelayMilliseconds": 30021,
+  "firstHpZeroObservedAt": 22.044,
+  "sourceDeathFinishedEvents": [],
+  "renderObservationTransitions": [
+    {
+      "at": 22.096,
+      "visible": true,
+      "dead": true,
+      "clip": "death",
+      "generation": 1,
+      "hp": 0,
+      "animationPlaying": true,
+      "pickable": false
+    },
+    {
+      "at": 22.328,
+      "visible": false,
+      "dead": true,
+      "clip": "",
+      "generation": 1,
+      "hp": 0,
+      "animationPlaying": false,
+      "pickable": false
+    },
+    {
+      "at": 52.109,
+      "visible": true,
+      "dead": false,
+      "clip": "idle",
+      "generation": 2,
+      "hp": 100,
+      "animationPlaying": true,
+      "pickable": true
+    }
+  ],
+  "inputEventsAfterFirstHpZero": [
+    {
+      "at": 22.224,
+      "kind": "death-input-before-press"
+    },
+    {
+      "at": 22.264,
+      "kind": "death-input-after-press"
+    }
+  ],
+  "frames": 165,
+  "observedRespawnDelaySeconds": 30.069,
+  "scope": "Correlates actual Main actor/AnimationPlayer observations with independently audited Store roots. These logs are not a claim that Store proves rendered pixels. No manufactured HP, animation_finished event or timer."
+}

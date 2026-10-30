@@ -1,0 +1,39 @@
+{
+  "baseline": "recovery-2350/integration-guide-destination/stage",
+  "baselineClient": "3e55a75911e4e853bf1dd4a22079bef8177935c31909e387cc8ca801351b5fff",
+  "stage": "recovery-2350/client/ordinary-death-display/stage",
+  "changes": [
+    {
+      "path": "client/World/All31SourceMotionPresentation.cs",
+      "source": "recovery-2350/client/ordinary-death-interaction/overlay/client/World/All31SourceMotionPresentation.cs",
+      "sha256": "7aae902fe7cb1669e332d972f909af69cc3fa7388be71856992a4606dbb9c404",
+      "before": "927726a17ea92b63192e6c8ecae224e2f2887d2276c5e6cf4b2c7a55891de0fa"
+    },
+    {
+      "path": "client/World/ActorView.cs",
+      "source": "recovery-2350/client/ordinary-death-interaction/overlay/client/World/ActorView.cs",
+      "sha256": "7e2fcedbec6e1b6b625af8d26c3c0456d07c4c6369b8fa8a86b0fc70ad6b9096",
+      "before": "e04325e07524bbc91445f0ed8158d434b5ab28159e261ddb2da80907970cfdbe"
+    },
+    {
+      "path": "client/World/ActorView.All31SourceMotion.cs",
+      "source": "recovery-2350/client/ordinary-death-interaction/overlay/client/World/ActorView.All31SourceMotion.cs",
+      "sha256": "76812b86b31f7a1b919a44231cea625f2e4309b8610d6ade6d1d5d37d80300e1",
+      "before": "340cea5b9f9748f5ed6107559c82d7e6b5fc45d7f10429204f0446ee96579aba"
+    },
+    {
+      "path": "client/Business/NewAll31DeathInteractionGate.cs",
+      "source": "recovery-2350/client/death-interaction-gate/overlay/client/Business/NewAll31DeathInteractionGate.cs",
+      "sha256": "854b035a3cb30bd46ae503e01d3f51378f55cdd5cbdcba5741ff91617c4c90e8",
+      "before": null
+    }
+  ],
+  "fullStageDifferences": [
+    "client/Business/NewAll31DeathInteractionGate.cs",
+    "client/World/ActorView.All31SourceMotion.cs",
+    "client/World/ActorView.cs",
+    "client/World/All31SourceMotionPresentation.cs"
+  ],
+  "oldHPStageArchived": "recovery-2350/client/ordinary-death-display/archive-hp-candidate",
+  "oldHPProductsAbsent": true
+}

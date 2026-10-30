@@ -69,6 +69,15 @@ public partial class ActorView
   if(_configuredRetainedBodyWasBound&&!HasConfiguredRetainedBody()||!Dead||_newConfiguredCombatLife!=owner.Generation||_anim is null||_anim.GetInstanceId()!=owner.AnimationPlayerInstanceId){CancelAll31SourceMotion();return;}
   Visible=true; // Complete unrelated server HP refresh cannot prematurely hide this owned death playback.
  }
+ // Reads existing receipt ownership only: never starts/restarts a death or
+ // interprets elapsed time as AnimationFinished.
+ internal bool RetainAll31DeathForInteraction(uint prototype,uint model,MotionScope scope,long generation)
+ {
+  bool live=NativePresentation&&_newConfiguredCombatLife==generation&&IsInsideTree()&&!IsQueuedForDeletion()&&Visible&&_anim is not null&&GodotObject.IsInstanceValid(_anim)&&AllowsConfiguredWulaiFallback();
+  bool clip=live&&_all31Death.Owner is{} held&&_all31Clip==held.ImportedClipPath&&_all31Life==generation&&
+   (_all31NaturalFinishQueued||_anim!.IsPlaying()&&_anim.CurrentAnimation.ToString()==held.ImportedClipPath);
+  return NewAll31DeathInteractionGate.ShouldPreserve(prototype,model,scope,EntityId,generation,_all31Death.Owner,GetInstanceId(),live?_anim!.GetInstanceId():0,Dead,live,clip);
+ }
  internal void CancelAll31SourceMotion()
  {
   DisconnectAll31Finished();_all31Death.Cancel();_all31NaturalFinishQueued=false;

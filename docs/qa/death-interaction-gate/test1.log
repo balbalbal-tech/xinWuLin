@@ -1,0 +1,31 @@
+PASS 1 retain exact existing source-owned death
+PASS 2 other human source excluded
+PASS 3 rabbit source excluded even fallback model
+PASS 4 wrong source model excluded
+PASS 5 wrong entity rejected
+PASS 6 new generation rejected
+PASS 7 replaced actor rejected
+PASS 8 replaced player rejected
+PASS 9 live target never preserved
+PASS 10 invalid source or exited body rejected
+PASS 11 foreign or interrupted clip rejected
+PASS 12 changed scope rejected
+PASS 13 changed scope rejected
+PASS 14 changed scope rejected
+PASS 15 changed scope rejected
+PASS 16 changed scope rejected
+PASS 17 foreign lifeId rejected
+PASS 18 invalid ordinal rejected
+PASS 19 duplicate full zero preserves exact owner
+PASS 20 advanced full zero does not restart owner
+PASS 21 owner identity and ordinal unchanged by retention
+PASS 22 foreign finished signal cannot clear owner
+PASS 23 real finish retires, no completed corpse retention
+PASS 24 duplicate deferred finish inert
+PASS 25 forced clear invalidates queued finish
+PASS 26 old deferred cannot finish respawn life
+PASS 27 new generation only matches its new existing receipt owner
+PASS 28 mismatched health generation force retires
+PASS 29 authoritative positive health retires existing death
+PASS 30 initial HP0 without receipt owner cannot be preserved
+PASS TOTAL 30 OLD_RECEIPT_RETENTION_GATE_NO_NEW_HP_CHAIN_NO_ENGINE

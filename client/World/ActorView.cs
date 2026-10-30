@@ -231,6 +231,7 @@ public partial class ActorView : Node3D
     }
     public override void _ExitTree()
     {
+        CancelAll31SourceMotion(); // Strong lifecycle retirement, never interaction preservation.
         WakeConfiguredIdleAnimation(); _configuredIdleBudget = null; _configuredIdleEnvelope = null;
         foreach(var mesh in _sourceMeshes.Values)if(GodotObject.IsInstanceValid(mesh)){SourceRenderOrder.Forget(mesh);ClearOverrides(mesh);}
         foreach (var materials in _sourceMaterials.Values)foreach(var material in materials)material.Dispose();

@@ -1,0 +1,49 @@
+{
+  "result": "PASS_STATIC_FULL_STAGE",
+  "changes": [
+    {
+      "path": "client/Business/NewAll31DeathInteractionGate.cs",
+      "sha256": "854b035a3cb30bd46ae503e01d3f51378f55cdd5cbdcba5741ff91617c4c90e8"
+    },
+    {
+      "path": "client/World/ActorView.All31SourceMotion.cs",
+      "sha256": "76812b86b31f7a1b919a44231cea625f2e4309b8610d6ade6d1d5d37d80300e1"
+    },
+    {
+      "path": "client/World/ActorView.cs",
+      "sha256": "7e2fcedbec6e1b6b625af8d26c3c0456d07c4c6369b8fa8a86b0fc70ad6b9096"
+    },
+    {
+      "path": "client/World/All31SourceMotionPresentation.cs",
+      "sha256": "7aae902fe7cb1669e332d972f909af69cc3fa7388be71856992a4606dbb9c404"
+    }
+  ],
+  "unchangedFiles": 3638,
+  "embeddedExactCount": 19,
+  "embedded": [
+    "client/assets/config/source-skill-presentation-v1.json",
+    "client/assets/config/source-single-presentation-v1.json",
+    "client/assets/config/source-skill-visual-routes-v1.json",
+    "client/assets/config/legacy-presentation-registration-v1.json",
+    "client/Business/Data/EquipmentAppearance.v1.json",
+    "client/Business/Data/EquipmentLocomotion.v1.json",
+    "client/Business/Data/ConsumableIcons.v1.json",
+    "client/Business/Data/OriginalPrototypeVisuals.v1.json",
+    "client/assets/characters/manifest.json",
+    "config/source-map-resource-chain/catalog.v1.json.gz",
+    "shared/Resources/configured-ordinary-spawns-v1.json",
+    "shared/Resources/runtime-skill-execution-templates.json",
+    "config/combat-test/equipment-visual-aliases.v1.json",
+    "shared/Resources/endurance-camp-layout-v2.json",
+    "shared/Resources/source-target-health.v2.json",
+    "shared/Resources/source-target-defense.v2.json",
+    "config/combat-test/equipment-display-fallbacks.v1.json",
+    "config/mobile-portal-policy/legacy25-8.v1.json",
+    "config/mobile-map-policy/existing-bundles.v1.json"
+  ],
+  "archiveOutsideStage": "recovery-2350/client/ordinary-death-display/archive-hp-candidate",
+  "archiveClosureFiles": 13,
+  "oldHP49Absent": true,
+  "oldNaturalFinishedDeferredAndReconcileByteUnchanged": true,
+  "runtimeExecuted": false
+}

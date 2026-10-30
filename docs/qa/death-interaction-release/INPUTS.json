@@ -1,0 +1,55 @@
+{
+  "inputs": [
+    {
+      "source": "recovery-2350/client/wild-death-baseline-evidence/PUBLICATION_MANIFEST.json",
+      "sha256": "e462f53cc84de360ceeb6bd3d36cf589a66f4b8001b3de25ad01318d1bc70864",
+      "files": 96
+    },
+    {
+      "source": "recovery-2350/store/wild-death-presentation-audit/PUBLICATION_MANIFEST.json",
+      "sha256": "21fc3eec7047c9ba68bf985ba8e01f506081320e144b09cc0e9ba09e7b82d4b2",
+      "files": 12
+    },
+    {
+      "source": "recovery-2350/client/death-interaction-gate/PUBLICATION_MANIFEST.json",
+      "sha256": "8ff51692ed4f8286bb594acd46f0364be6c80515b50205e2a020f2d2d5f351dc",
+      "files": 10
+    },
+    {
+      "source": "recovery-2350/client/ordinary-death-interaction/PUBLICATION_MANIFEST.json",
+      "sha256": "d85d63a979999b6d9b8df6b1d8474031a3aa85c961ac09433556a059b960d473",
+      "files": 22
+    },
+    {
+      "source": "recovery-2350/client/death-interaction-integration-review/PUBLICATION_MANIFEST.json",
+      "sha256": "0db25c7585078d209347fa1bc494f84cc3d1d3fa6c39788d35165e91406866d4",
+      "files": 4
+    },
+    {
+      "source": "recovery-2350/server/wild-death-timing-review/PUBLICATION_MANIFEST.json",
+      "sha256": "dac7c5159c14d3f467718bd86de649fab0f465a3825245057d5f3b0e08f36cf5",
+      "files": 5
+    },
+    {
+      "source": "recovery-2350/client/wild-death-retention-evidence/PUBLICATION_MANIFEST.json",
+      "sha256": "7a9e647eda3df8cb4dc74a6182d18ca158d6cbf3071d26ae78f51e8f88c8c052",
+      "files": 73
+    },
+    {
+      "source": "recovery-2350/store/wild-death-interaction-audit/PUBLICATION_MANIFEST.json",
+      "sha256": "79f1b75c1a3120a2f3e7a921b9e5557c460c68fb0721ea48662ebd93dbc71f60",
+      "files": 11
+    },
+    {
+      "source": "recovery-2350/server/wild-death-final-wire-review/PUBLICATION_MANIFEST.json",
+      "sha256": "984cda5e4a7f2f033dcb8c2d4a31384b54c8ef37903a4bfeb38c681b81b82bbd",
+      "files": 6
+    }
+  ],
+  "production": [
+    "client/Business/NewAll31DeathInteractionGate.cs",
+    "client/World/ActorView.All31SourceMotion.cs",
+    "client/World/ActorView.cs",
+    "client/World/All31SourceMotionPresentation.cs"
+  ]
+}

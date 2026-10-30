@@ -1,0 +1,19 @@
+{
+  "status": "STATIC_AND_THREE_ACTUAL_FIXED_MAIN_ROOT_TIMING_AUDIT_PASS",
+  "sourceManifest": "recovery-2350/client/ordinary-death-interaction/PRODUCTION_MANIFEST.json",
+  "sourceManifestSha256": "f9a07e572df3a5d90f51fecd732d26891d9049dfc932158a04531a4c536f8762",
+  "sourceSha256": {
+    "recovery-2350/client/ordinary-death-interaction/overlay/client/World/ActorView.All31SourceMotion.cs": "76812b86b31f7a1b919a44231cea625f2e4309b8610d6ade6d1d5d37d80300e1",
+    "recovery-2350/client/ordinary-death-interaction/overlay/client/World/ActorView.cs": "7e2fcedbec6e1b6b625af8d26c3c0456d07c4c6369b8fa8a86b0fc70ad6b9096",
+    "recovery-2350/client/ordinary-death-interaction/overlay/client/World/All31SourceMotionPresentation.cs": "7aae902fe7cb1669e332d972f909af69cc3fa7388be71856992a4606dbb9c404",
+    "recovery-2350/client/death-interaction-gate/overlay/client/Business/NewAll31DeathInteractionGate.cs": "854b035a3cb30bd46ae503e01d3f51378f55cdd5cbdcba5741ff91617c4c90e8"
+  },
+  "findings": [
+    "No Server/Core/Store/schema changes; original authoritative death/respawn timing and damage untouched.",
+    "Gate only preserves already receipt-owned1183/4058 death on ordinary input cancel; exact scope/entity/generation/lifeId/actor/AnimationPlayer/clip and serverDead/livebody required.",
+    "Does not start/restart HP-derived death; original natural AnimationFinished/deferred hiding retained.",
+    "Clear/error/exit force cancel remains; pending hero/hurt and nonmatching target still cancel normally.",
+    "Actual Main must show original naturalfinish after Escape/ground while retaining exact4Attack/death/30srespawn chain; cannot rely on static/pure/native only."
+  ],
+  "baselineManifestSha256": "21fc3eec7047c9ba68bf985ba8e01f506081320e144b09cc0e9ba09e7b82d4b2"
+}
