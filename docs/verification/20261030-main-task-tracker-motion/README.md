@@ -1,0 +1,9 @@
+# Same-tree actual Business Main — default motion + original tracker
+
+PASS272, wrapper65.45s / actual observer51.353s, clean engine exit0/HostStopped, zero warning/error/leak. Client3ec5f063ee73d0574166450eeb8a047e3060e93176410a57458d83f1b48ce1ac and Hostaa6a817b70fbffb6c7aebbc89330acb5d08c5b4110fc10583771f5849fa7d6cb from exact59-source full-rebuild tree. Actual original Business.tscn default profile branch, no Product Export assignment or new launch flag.
+
+Exact copy of real145-root source1205 Active1/XP70/HP50. Real original navigation walking to sourceNPC, original TaskForm Inspect, close, original HUD Inspect, close, ground walk out of1.5 contact, visible disabled historical HUD row survives temporary manual-current-revision loss, actual disabledrow click sends no Inspect/worldmove; scene exit withrow stillmounted is clean. No attack/progress/reward write. Current manual+life+ACK+contact execution checks remain strict.
+
+Default motion actually negotiates automatically. Actual processed Actor observations: 567 active frames, 0 intermediate idle frames; 63 same-frame initialActive/Actor-earlier startup idle samples preserved rather than erased. 63 observedcommands. Explicit terminal and empty queue require idle next processedframe. These are admitted client frame samples, not exhaustive TCP frame captures. Headless control/animation-state evidence, not pixel/Windows smoothness certification or injected-latency benchmark.
+
+Readonly reflection/Input.ParseInputEvent only, no private invocation/state changes/RPC/HP/XP/pose/coordinates injection. 86Host and all Client-directory DLLs physically compared to same-tree canonical. Runtime300s/engine90s/RSS6GiBgroup4GiBprocess and8.5e9disk guard unchanged. Source metadata relative; immutable source and rawlogs/save retained locally. Earlier independent3b1f Active271/Ready263 and f8bf failed controls remain distinct; this integrated run does not claim a new Ready Submit test.

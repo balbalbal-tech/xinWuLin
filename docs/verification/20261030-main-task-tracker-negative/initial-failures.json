@@ -1,0 +1,89 @@
+{
+  "classification": "actual Main HUD failure evidence, NOT acceptance PASS",
+  "clientSha256": "f8bf084421d7d864d25bbcfa61d81ca1b87f1284a932d721bb807e2211b5e363",
+  "hostSha256": "746115c28c48f6a12053fe86a33b42984924a84b34adf0b18a880b186193de59",
+  "runs": [
+    {
+      "run": "recovery-2350/client/main-task-tracker-active-run1",
+      "passed": false,
+      "checks": 266,
+      "error": "System.Exception: bounded wait: outside actual NPC contact disables tracker Inspect; status=NEW1203\u670d\u52a1\u5668\u72b6\u6001\uff1aNotAccepted \u00b7 \u5f53\u524d\u603b\u7ecf\u9a8c 70\uff08\u670d\u52a1\u5668\u5b58\u6863\uff1b\u975e\u672c\u6b21\u53d1\u5956\u51ed\u8bc1\uff09\uff1b\u5230\u8fbe\u6216\u5f00\u7a97\u4e0d\u5b8c\u6210\u4efb\u52a1\u3002\n   at MainMap1Probe.Wait(Func`1 condition, Double seconds, String label) in /workspace/scratch/82170c2f696a/recovery-2350/client/main-task-tracker-active-run1/client/MainMap1Probe.cs:line 68\n   at MainMap1Probe._Ready() in /workspace/scratch/82170c2f696a/recovery-2350/client/main-task-tracker-active-run1/client/MainMap1Probe.cs:line 239",
+      "budget": {
+        "exit": 1,
+        "bounded_failure": null,
+        "elapsed_seconds": 62.71,
+        "peak_group_rss_kib": 2893376,
+        "peak_process_rss_kib": 2002768,
+        "command": [
+          "python",
+          "recovery-2350/client/main-task-tracker-probe/replay.py",
+          "--active-observation",
+          "--repo",
+          "recovery-2350/ui-task-tracker-exitguard/stage",
+          "--config-repo",
+          "recovery-2350/ui-normal-kill/stage",
+          "--tracker-resources",
+          "recovery-2350/ui-task-tracker-main/overlay/client",
+          "--client-resources",
+          "recovery-2350/client/main-npc-resources",
+          "--map-resources",
+          "recovery-2350/assets-restore/client",
+          "--quest-resources",
+          "recovery-2350/ui-npc-resource/client",
+          "--host-dll-directory",
+          "recovery-2350/server/normal-kill-integration/stage/server-business/Online/bin/Debug/net8.0",
+          "--resume-save",
+          "recovery-2350/client/main-normal-kill1205-first-run1/save",
+          "--work",
+          "recovery-2350/client/main-task-tracker-active-run1",
+          "--port",
+          "19092"
+        ]
+      },
+      "hostStopped": true,
+      "engineSha256": "e9f3c792ae37f4ff5d047e4d5c358f147593e959b0a1a4e06171f18e0b63f427",
+      "resultSha256": "6192708888aea48c4a61f6696f78588f916f6ec1570524b4016dbccda48990fb"
+    },
+    {
+      "run": "recovery-2350/client/main-task-tracker-ready-run1",
+      "passed": false,
+      "checks": 250,
+      "error": "System.Exception: bounded wait: outside actual NPC contact disables tracker Inspect; status=NEW1203\u670d\u52a1\u5668\u72b6\u6001\uff1aNotAccepted \u00b7 \u5f53\u524d\u603b\u7ecf\u9a8c 70\uff08\u670d\u52a1\u5668\u5b58\u6863\uff1b\u975e\u672c\u6b21\u53d1\u5956\u51ed\u8bc1\uff09\uff1b\u5230\u8fbe\u6216\u5f00\u7a97\u4e0d\u5b8c\u6210\u4efb\u52a1\u3002\n   at MainMap1Probe.Wait(Func`1 condition, Double seconds, String label) in /workspace/scratch/82170c2f696a/recovery-2350/client/main-task-tracker-ready-run1/client/MainMap1Probe.cs:line 68\n   at MainMap1Probe._Ready() in /workspace/scratch/82170c2f696a/recovery-2350/client/main-task-tracker-ready-run1/client/MainMap1Probe.cs:line 239",
+      "budget": {
+        "exit": 1,
+        "bounded_failure": null,
+        "elapsed_seconds": 63.22,
+        "peak_group_rss_kib": 2634580,
+        "peak_process_rss_kib": 1946920,
+        "command": [
+          "python",
+          "recovery-2350/client/main-task-tracker-probe/replay.py",
+          "--repo",
+          "recovery-2350/ui-task-tracker-exitguard/stage",
+          "--config-repo",
+          "recovery-2350/ui-normal-kill/stage",
+          "--tracker-resources",
+          "recovery-2350/ui-task-tracker-main/overlay/client",
+          "--client-resources",
+          "recovery-2350/client/main-npc-resources",
+          "--map-resources",
+          "recovery-2350/assets-restore/client",
+          "--quest-resources",
+          "recovery-2350/ui-npc-resource/client",
+          "--host-dll-directory",
+          "recovery-2350/server/normal-kill-integration/stage/server-business/Online/bin/Debug/net8.0",
+          "--resume-save",
+          "recovery-2350/client/main-normal-kill1205-remaining-run3/save",
+          "--work",
+          "recovery-2350/client/main-task-tracker-ready-run1",
+          "--port",
+          "19092"
+        ]
+      },
+      "hostStopped": true,
+      "engineSha256": "e171bf20fdb1fb762ad44996df6cf1537405f0c3e0d16e949636dd226aa91f0c",
+      "resultSha256": "3f6f8e8d8923ee0ee4ebc2b95b2cef8ec78d6ab5a8e02cb554bbc30128f0f3aa"
+    }
+  ],
+  "hypothesis": "exact WorldRevision manual identity used as tracker display lifetime retires row on normal Move; awaiting read-only runtime diagnostic"
+}

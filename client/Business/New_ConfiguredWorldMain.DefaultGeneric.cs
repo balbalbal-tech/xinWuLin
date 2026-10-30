@@ -26,10 +26,10 @@ public partial class NewConfiguredWorldMain
  private void CreateDefaultGeneric(CanvasLayer canvas)
  {
   defaultGenericView=new();canvas.AddChild(defaultGenericView);
-  defaultGenericView.Configure(SendDefaultGeneric,()=>DefaultGenericContext,id=>roster.SingleOrDefault(x=>x.Entity.EntityId==id&&x.Entity.IsNpc),message=>status.Text=message);CreateDefaultKill(canvas);
+  defaultGenericView.Configure(SendDefaultGeneric,()=>DefaultGenericContext,id=>roster.SingleOrDefault(x=>x.Entity.EntityId==id&&x.Entity.IsNpc),message=>status.Text=message);CreateDefaultKill(canvas);CreateTaskTracker(canvas);
  }
  private void BindDefaultGeneric(NewKillTaskBindingInput? input)
- {defaultGenericNegotiated=false;defaultComposite=input is null?null:new(input);defaultGenericBinding=defaultComposite?.Talk;defaultGenericView.Bind(defaultGenericBinding);defaultKillOpenedOwner=null;defaultKillView.Bind(defaultComposite?.Kill);}
+ {RetireTaskTracker();defaultGenericNegotiated=false;defaultComposite=input is null?null:new(input);defaultGenericBinding=defaultComposite?.Talk;defaultGenericView.Bind(defaultGenericBinding);defaultKillOpenedOwner=null;defaultKillView.Bind(defaultComposite?.Kill);}
  private void AdmitDefaultGenericJoin(NewConfiguredWorldJoinResult join)
  {
   string expected=defaultComposite?.Composite.Identity??"";

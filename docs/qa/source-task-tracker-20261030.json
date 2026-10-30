@@ -1,0 +1,212 @@
+{
+  "scope": "standalone original tracker component; not Main or full Client rebuild",
+  "checks": 22,
+  "sourceFiles": [
+    {
+      "path": "recovery-2350/ui-task-tracker/overlay/client/UI/New_SourceTaskTrackerContract.cs",
+      "bytes": 860,
+      "sha256": "dc61502103df515d998d670d7550634e067be14710b2170f1825267c7de1c9e8"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker/overlay/client/UI/New_SourceTaskTrackerView.cs",
+      "bytes": 4075,
+      "sha256": "2fd5c18cc86556791e4d6281281da9f6d6fd48bdba3a595090d431cb92892687"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker/overlay/client/assets/ui/source/LegacyTaskTracker.json",
+      "bytes": 51915,
+      "sha256": "64fe31538298353fd14d03c9b21637fcd813fdb314768d3b9bbf11647ea8852f"
+    }
+  ],
+  "harnessDll": {
+    "path": "recovery-2350/ui-task-tracker/native/.godot/mono/temp/bin/Debug/TaskTrackerHarness.dll",
+    "bytes": 33792,
+    "sha256": "fef9dc1abb61a4a2bd54b574ab43902ddb5b959ff9fbbe272cb16de37ae284fa"
+  },
+  "clientDependency": {
+    "path": "recovery-2350/ui-task-tracker/native/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+    "bytes": 18315264,
+    "sha256": "d6459d616fd159d706a99650d18ff35d2c1f3e9774dfad6cf85192b8462d88e1"
+  },
+  "extraction": {
+    "source": "recovery-2350/ui-character/client/assets/ui/source/LegacyMainWindow.json",
+    "sourceSha256": "84260ca91b007bc887bc74826312a805f388d5913a2a359b8ddcb25371bf4fc2",
+    "sourceCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+    "sourcePrefabSha256": "4041f656a7e2ddebf4ce15f2860f949f1eb9db0ee0fcc1650c998d12707709a4",
+    "retainedIds": [
+      "1532152858763359",
+      "1999311424706577",
+      "1787650668850992",
+      "1058242833214068",
+      "1440915010050999",
+      "1393998319882294",
+      "1974884954525038",
+      "1965365490890977",
+      "1179084541179706",
+      "1920862795247374"
+    ],
+    "nodesUnchanged": true,
+    "assets": [
+      {
+        "name": "UTM CAFETA_98_04d2424978.ttf",
+        "bytes": 166836,
+        "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8"
+      },
+      {
+        "name": "UI_Icon_0329f7e3ca.png",
+        "bytes": 2308429,
+        "sha256": "0329f7e3ca3e45a7586e6105ede2308e1d1627cad6df9e97ae6bad7db72c26aa"
+      },
+      {
+        "name": "UI_BG_9edae7ec1a.png",
+        "bytes": 2741649,
+        "sha256": "9edae7ec1a956039676080ebdb6fc1c44f60b7df4c1ec7500682267c270751ec"
+      },
+      {
+        "name": "simhei_aa4560dd8f.ttf",
+        "bytes": 9753388,
+        "sha256": "aa4560dd8fe5645745fed3ffa301c3ca4d6c03cbd738145b613303961ba733b8",
+        "note": "SourceFonts Chinese fallback dependency"
+      }
+    ]
+  },
+  "originalSources": [
+    {
+      "path": "recovery-2350/ui-task-tracker/original/RoleTaskCanGetTaskSlot.cs",
+      "bytes": 1141,
+      "sha256": "c37e5d4fe507b8346557a786fe818f0b6c045ac964f9011f287ed5b9af442e72"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker/original/RoleTaskWindow.cs",
+      "bytes": 14951,
+      "sha256": "a030515dc979ffbd8bb8d47b98e97961c9f82f38a03be1cc19e3459f4e71ac86"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker/original/RoleTaskWindowItemSlot.cs",
+      "bytes": 6096,
+      "sha256": "81f5d06c05819ee178dccbbfb3c32f432fe248e2cb13d3bab16696ea841100bb"
+    }
+  ],
+  "logs": [
+    {
+      "path": "recovery-2350/ui-task-tracker/build1.log",
+      "bytes": 375,
+      "sha256": "fa80b49cbead2e3b85dee799dd267d11d1215f26ef1cd99a96c2b29e1c705a21"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker/build1.log.result.json",
+      "bytes": 794,
+      "sha256": "226fcfe83d8bf39a5f9eb2560de9e9e36d5f4171405cc5cefff6509935048b66"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker/native1.log",
+      "bytes": 1876,
+      "sha256": "5bf31867babf1f9ba867f235cb1e89d4e5179dcb107deafe77571bf36d34a131"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker/native1.log.result.json",
+      "bytes": 346,
+      "sha256": "e2161a8a67f24586f82e7c147bdb7d5848d8d5cf3ff082be47f4d53ed7db555c"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker/build2.log",
+      "bytes": 299,
+      "sha256": "ea3a8bb1ca803df1db3e69ca1adbc5f975d651cc309d1e7980ffd7264533457b"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker/build2.log.result.json",
+      "bytes": 794,
+      "sha256": "63c6f1a4a7e7499b2a1666ef58eb688cb0ea474e1aa1f776a1bc544e4499409b"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker/native2.log",
+      "bytes": 1515,
+      "sha256": "b65eaa62f18c60ac67dbd3ecf05be8d48af8285e6d212dd2c6259a26f144ca46"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker/native2.log.result.json",
+      "bytes": 347,
+      "sha256": "0f45dec012606606696eae567c6d202c699632622d97ba5266c8ca10396e8c8a"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker/comparison-build.log",
+      "bytes": 299,
+      "sha256": "ef22a2710b95251af48ac3923d67a048d7410029446819e30bd421652b6cad0d"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker/comparison-build.log.result.json",
+      "bytes": 920,
+      "sha256": "8302f04cfdffd97e325a384194eaefcd7ea9bd4f8afe4a88d0c9a4a355eda932"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker/comparison-native.log",
+      "bytes": 1805,
+      "sha256": "4362ab7abf0493b3ef7ca4828a9138b7dfaf44bec81e0d7d9dc234d304fb3979"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker/comparison-native.log.result.json",
+      "bytes": 347,
+      "sha256": "364bf3d9389959a7956a6053b401fc74f88b550734496c7b86e081079ac64065"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker/final-build.log",
+      "bytes": 299,
+      "sha256": "f56626a5a56afb7142c2b754ced7a35bb427e2b65eacb5d127826d194047beda"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker/final-build.log.result.json",
+      "bytes": 794,
+      "sha256": "cc62be71b930405a34701c237b5f78ea9ebe1473f043a070f1ac5488fb452ed5"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker/final-native.log",
+      "bytes": 1699,
+      "sha256": "395fef576b91f8c60bab303866232091f1343cd43f2cd810546afd7c9b63dbf3"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker/final-native.log.result.json",
+      "bytes": 347,
+      "sha256": "eb94a09b4698f771f6bd6dc5bbec586293d768912599a4f94aa058d2f5d4925b"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker/comparison-portable-build.log",
+      "bytes": 299,
+      "sha256": "a1619e598aacb624e903d48f27b4906f86e938f248d8855fd7b1635b8ae18d65"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker/comparison-portable-build.log.result.json",
+      "bytes": 957,
+      "sha256": "3328fad8ef18734eb2845626df72f4c39ea082f457b717ce0915b9d0c791e2c2"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker/comparison-portable-native.log",
+      "bytes": 1805,
+      "sha256": "4362ab7abf0493b3ef7ca4828a9138b7dfaf44bec81e0d7d9dc234d304fb3979"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker/comparison-portable-native.log.result.json",
+      "bytes": 346,
+      "sha256": "c99f319ec638fd8b91915dab9a91a9419ac73fdce8680d79b23fd18c23d260c6"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker/final-portable-build.log",
+      "bytes": 299,
+      "sha256": "c2b7d19797d2c949ad9cf5010c4b2dc81c4a9c28f255708f25a6b5b08f62a86c"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker/final-portable-build.log.result.json",
+      "bytes": 831,
+      "sha256": "fef1f2191cb56f7080cd2d4ff60f9634522d6a4fa216b9a15f24e8312104af4b"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker/final-portable-native.log",
+      "bytes": 1699,
+      "sha256": "395fef576b91f8c60bab303866232091f1343cd43f2cd810546afd7c9b63dbf3"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker/final-portable-native.log.result.json",
+      "bytes": 347,
+      "sha256": "0ba5ffb8ffbf2506342711e877b8dc4bf265ef9fd908fedb357448af9d72c835"
+    }
+  ]
+}

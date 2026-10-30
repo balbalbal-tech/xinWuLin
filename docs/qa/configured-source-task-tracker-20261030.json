@@ -1,0 +1,339 @@
+{
+  "scope": "stable cached owner fix; supersedes exitguard27; real Main new retry still separate",
+  "production": [
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.DefaultGeneric.cs",
+      "source": "recovery-2350/ui-task-tracker-owner/overlay/client/Business/New_ConfiguredWorldMain.DefaultGeneric.cs",
+      "sha256": "788a5e553c476f1c6d2bcf63122d91d4f17095a4e3e8737ae7b649bbe7b144cc",
+      "base_sha256": "493131ca19df5bbd0740b9c7e60a637ad5729703cb7845a935b5b3710780ecaa"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.PlayerHealth.cs",
+      "source": "recovery-2350/ui-task-tracker-owner/overlay/client/Business/New_ConfiguredWorldMain.PlayerHealth.cs",
+      "sha256": "68c9b4a20cfccfbd67cdb541d46b017e3c05c855ccf61d787768a0e42f9d556c",
+      "base_sha256": "06b7b43aa350786849f62c4d1041f28ebbea98a335c05dcae303d28bb8d9e87a"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.TaskTracker.cs",
+      "source": "recovery-2350/ui-task-tracker-owner/overlay/client/Business/New_ConfiguredWorldMain.TaskTracker.cs",
+      "sha256": "54fe89e2cde2a5d93109e974133fe13e34bd995e30f37e77e399327b31d974a7",
+      "base_sha256": null
+    },
+    {
+      "path": "client/Business/New_DefaultGenericClientCoordinator.cs",
+      "source": "recovery-2350/ui-task-tracker-owner/overlay/client/Business/New_DefaultGenericClientCoordinator.cs",
+      "sha256": "6f56458be2ae52d25ec97ca959994d66b10b03a1ee063776c47664c5f7e0cdb9",
+      "base_sha256": "c627bc31baad4a4cb20a9dca44ef0d2b710ae51ca055027db0c5724c9efa7e23"
+    },
+    {
+      "path": "client/Business/New_DefaultGenericClientView.cs",
+      "source": "recovery-2350/ui-task-tracker-owner/overlay/client/Business/New_DefaultGenericClientView.cs",
+      "sha256": "0f880aefbf49f17758aa4618bcc6330de64814edf4e54d89c4b5ada67a52fb55",
+      "base_sha256": "88ba098e9dd5798634c31f730424ce5e452abc75ac87702a3669a955663d9fc4"
+    },
+    {
+      "path": "client/Business/New_DefaultKillClientCoordinator.cs",
+      "source": "recovery-2350/ui-task-tracker-owner/overlay/client/Business/New_DefaultKillClientCoordinator.cs",
+      "sha256": "4858c6219763610855a06e961b6fc86e2ae77fb64d829b16b74041b931dbd289",
+      "base_sha256": "9b8f6bc36ec535f485d219a1072fa0ab196549d86d09ed7200cea65a935ab07c"
+    },
+    {
+      "path": "client/Business/New_DefaultKillClientView.cs",
+      "source": "recovery-2350/ui-task-tracker-owner/overlay/client/Business/New_DefaultKillClientView.cs",
+      "sha256": "030eb386b2799f2a391e2aaa7b57e57fab8356378e792eca2a80b8d875307abe",
+      "base_sha256": "30e81944b124e0eab94f4e13f7b0d8deeee6cc46b729fb497081060c99509084"
+    },
+    {
+      "path": "client/UI/New_SourceTaskTrackerContract.cs",
+      "source": "recovery-2350/ui-task-tracker-owner/overlay/client/UI/New_SourceTaskTrackerContract.cs",
+      "sha256": "648ac920f1acc773c24e1009cf08bc0f6c2a8dee145b8f8ae24a8b3b47a70cf0",
+      "base_sha256": null
+    },
+    {
+      "path": "client/UI/New_SourceTaskTrackerView.cs",
+      "source": "recovery-2350/ui-task-tracker-owner/overlay/client/UI/New_SourceTaskTrackerView.cs",
+      "sha256": "ab57ee7f1b174d2905704e5363540116c7e0ae9262e2e8e2fb96b5139dc4ff22",
+      "base_sha256": null
+    },
+    {
+      "path": "client/assets/ui/source/LegacyTaskTracker.json",
+      "source": "recovery-2350/ui-task-tracker-owner/overlay/client/assets/ui/source/LegacyTaskTracker.json",
+      "sha256": "64fe31538298353fd14d03c9b21637fcd813fdb314768d3b9bbf11647ea8852f",
+      "base_sha256": null
+    }
+  ],
+  "deltaFromExitguard": [
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.TaskTracker.cs",
+      "old_sha256": "206f41248276cd762015272a8d491b6bade5b964fe3a10402557bde762cff399",
+      "new_sha256": "54fe89e2cde2a5d93109e974133fe13e34bd995e30f37e77e399327b31d974a7"
+    }
+  ],
+  "canInspectGateUnchanged": true,
+  "base_receipt": [
+    {
+      "path": "client/Business/New_DefaultGenericClientCoordinator.cs",
+      "git_blob": "a23776f18d6367d444e390bdb24255f60cb01158",
+      "sha256": "c627bc31baad4a4cb20a9dca44ef0d2b710ae51ca055027db0c5724c9efa7e23",
+      "ref": "8927943"
+    },
+    {
+      "path": "client/Business/New_DefaultKillClientCoordinator.cs",
+      "git_blob": "b25e09d94e3b9ed627dc07c6ced6fc05480c0a04",
+      "sha256": "9b8f6bc36ec535f485d219a1072fa0ab196549d86d09ed7200cea65a935ab07c",
+      "ref": "8927943"
+    },
+    {
+      "path": "client/Business/New_DefaultGenericClientView.cs",
+      "git_blob": "ce18486d30a6ef4a74e2e49f6e557defeef56033",
+      "sha256": "88ba098e9dd5798634c31f730424ce5e452abc75ac87702a3669a955663d9fc4",
+      "ref": "8927943"
+    },
+    {
+      "path": "client/Business/New_DefaultKillClientView.cs",
+      "git_blob": "1142b0c6bed7e7e63e286bccb80887f3b5aaa55d",
+      "sha256": "30e81944b124e0eab94f4e13f7b0d8deeee6cc46b729fb497081060c99509084",
+      "ref": "8927943"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.DefaultGeneric.cs",
+      "git_blob": "10019499b7fa8739acea02557b65698262366031",
+      "sha256": "493131ca19df5bbd0740b9c7e60a637ad5729703cb7845a935b5b3710780ecaa",
+      "ref": "8927943"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.PlayerHealth.cs",
+      "git_blob": "59de0ef431223846352f6687a911e9d6203de1a0",
+      "sha256": "06b7b43aa350786849f62c4d1041f28ebbea98a335c05dcae303d28bb8d9e87a",
+      "ref": "8927943"
+    }
+  ],
+  "clientDlls": [
+    {
+      "path": "recovery-2350/ui-task-tracker-owner/stage/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 18340864,
+      "sha256": "3b1f826775f8839a206a355cfb1a1f64f180308af8a0d6ddfb2e4cb3e7b13ce9"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker-owner/tests/task/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 18340864,
+      "sha256": "3b1f826775f8839a206a355cfb1a1f64f180308af8a0d6ddfb2e4cb3e7b13ce9"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker-owner/tests/talk-pure/bin/Debug/net8.0/Jianxia2.Client.dll",
+      "bytes": 18340864,
+      "sha256": "3b1f826775f8839a206a355cfb1a1f64f180308af8a0d6ddfb2e4cb3e7b13ce9"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker-owner/tests/tracker/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 18340864,
+      "sha256": "3b1f826775f8839a206a355cfb1a1f64f180308af8a0d6ddfb2e4cb3e7b13ce9"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker-owner/tests/talk-native/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 18340864,
+      "sha256": "3b1f826775f8839a206a355cfb1a1f64f180308af8a0d6ddfb2e4cb3e7b13ce9"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker-owner/test/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 18340864,
+      "sha256": "3b1f826775f8839a206a355cfb1a1f64f180308af8a0d6ddfb2e4cb3e7b13ce9"
+    }
+  ],
+  "logs": [
+    {
+      "path": "recovery-2350/ui-task-tracker-owner/full.log",
+      "bytes": 1315,
+      "sha256": "ddf8c5348f5a8acb66d1c58426d547a4c09466cf8fb36aaa2bc23e32e33b4462"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker-owner/full.log.result.json",
+      "bytes": 559,
+      "sha256": "68b7ea2ea7eab327026e9e0e3385bc81ffdcb693dd8462ff7dbe6f256c883154"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker-owner/tracker-build.log",
+      "bytes": 401,
+      "sha256": "8f88fa0186b163ee101897f116ade7a4687eceb9d6cda298158d230a8dee7256"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker-owner/tracker-build.log.result.json",
+      "bytes": 818,
+      "sha256": "6068b457b239731b795800afa75b8c524399adcaaa505c834ec44dda60afe939"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker-owner/tracker-native.log",
+      "bytes": 1876,
+      "sha256": "245ee8d602b5cc6dc6184be9f4397da26b470925d77e413b38edd0be6d7f67ad"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker-owner/tracker-native.log.result.json",
+      "bytes": 347,
+      "sha256": "1dd201abb6eca903c132540ae8d4bb583baabea39e2c5db097117d13a32dc31b"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker-owner/kill-build.log",
+      "bytes": 380,
+      "sha256": "ce98831fc1e64e303eb4e2d39efd8b717c89c7a0876d82edeb7239e97e440180"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker-owner/kill-build.log.result.json",
+      "bytes": 808,
+      "sha256": "670dc217482dee4fa60bdeb0d4c27b9d4f94117a74dab5ce724f4b2174d15c95"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker-owner/kill-native.log",
+      "bytes": 6871,
+      "sha256": "fe56503dde0c4723256977f09f003d722fd9df6d45a49646a4b1336888957c97"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker-owner/kill-native.log.result.json",
+      "bytes": 347,
+      "sha256": "fd1d19d141e28f0309c6de1f5c8b188b9b3e3ca66d1a6c4833b747128d83bc93"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker-owner/talk-pure-build.log",
+      "bytes": 430,
+      "sha256": "c3dadfc66279643f066b9dd1bbe56d4f15122dbcc64790287259ea26873491ed"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker-owner/talk-pure-build.log.result.json",
+      "bytes": 832,
+      "sha256": "ef2a0e6e209ed6ccb8ab57fe6282cc0bb7068a282daaf5375d4c7befd8648ac9"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker-owner/talk-pure.log",
+      "bytes": 2774,
+      "sha256": "327466bc3ec67cc85e4bbc1666340fb18a93f250bb30aefed7044e75faa2d180"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker-owner/talk-pure.log.result.json",
+      "bytes": 419,
+      "sha256": "2a7a3e336e8523e7733c81c62a6446525c8a4168003bdeafc0b336d71357e72c"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker-owner/talk-native-build.log",
+      "bytes": 415,
+      "sha256": "2d8cbb629f7484a30de95cf910120de4084d17c9984d81ac212b923bba0d6437"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker-owner/talk-native-build.log.result.json",
+      "bytes": 824,
+      "sha256": "6bc89e91415ebcce8ee3a24fd962f7c43e760c10acc2191af09ae217827da1a2"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker-owner/talk-native.log",
+      "bytes": 1908,
+      "sha256": "66611bcd60bf984ff63e39908df8250733c34a15719971224761cb03f384c5c6"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker-owner/talk-native.log.result.json",
+      "bytes": 347,
+      "sha256": "b3930f61d016f57692a2a42339e2802ce7497f930d9cb710a68a73174d1a2abd"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker-owner/task-build.log",
+      "bytes": 404,
+      "sha256": "3c4148996fbff4a4a782539e30994ae555af8ee4815ae4fb373b1c0567c0ae88"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker-owner/task-build.log.result.json",
+      "bytes": 818,
+      "sha256": "fb3650808a7145351eaa7df758b29eaa8af640de284a792065604614f5494694"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker-owner/task-native.log",
+      "bytes": 3132,
+      "sha256": "60a92001cca568f69467b1d2fdebba62814db85d2149c078660a34bc4faab549"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker-owner/task-native.log.result.json",
+      "bytes": 347,
+      "sha256": "23fd1c37beb621597a9e601ad542fac6babff5423b173dbd213882cd30b936c4"
+    }
+  ],
+  "counts": {
+    "tracker-native": 24,
+    "kill-native": 66,
+    "talk-pure": 37,
+    "talk-native": 22,
+    "task-native": 38
+  },
+  "actualPriorNegative": {
+    "scope": "actual prior f8bf negative diagnostic; not new candidate Main pass",
+    "log": {
+      "path": "recovery-2350/client/main-task-tracker-active-diagnostic-run1/engine.log",
+      "bytes": 133669,
+      "sha256": "54c890567bd3f1d41c35a331fb260f558a024fdd299d1cb03abd1a0e3d6cd8bd"
+    },
+    "observations": [
+      {
+        "rowPresent": true,
+        "authenticatedIdentityPresent": true,
+        "worldRevision": 194,
+        "manualScope": {
+          "CharacterId": "f3b2f166469c4c97893d29d70fd4bd5b",
+          "Connection": 3,
+          "MapId": 1,
+          "MapEpoch": 4,
+          "WorldRevision": 194,
+          "StoreRevision": 209,
+          "AggregateSha256": "6f2f6b944926e7197cc064b17ec33fd0e4f78edefaf8fd35e78fd4d6494992e9"
+        },
+        "buttons": [
+          {
+            "visible": true,
+            "Disabled": true
+          }
+        ]
+      },
+      {
+        "rowPresent": false,
+        "authenticatedIdentityPresent": false,
+        "worldRevision": 195,
+        "manualScope": {
+          "CharacterId": "f3b2f166469c4c97893d29d70fd4bd5b",
+          "Connection": 3,
+          "MapId": 1,
+          "MapEpoch": 4,
+          "WorldRevision": 194,
+          "StoreRevision": 209,
+          "AggregateSha256": "6f2f6b944926e7197cc064b17ec33fd0e4f78edefaf8fd35e78fd4d6494992e9"
+        },
+        "buttons": []
+      },
+      {
+        "rowPresent": false,
+        "authenticatedIdentityPresent": true,
+        "worldRevision": 195,
+        "manualScope": {
+          "CharacterId": "f3b2f166469c4c97893d29d70fd4bd5b",
+          "Connection": 3,
+          "MapId": 1,
+          "MapEpoch": 4,
+          "WorldRevision": 195,
+          "StoreRevision": 209,
+          "AggregateSha256": "6f2f6b944926e7197cc064b17ec33fd0e4f78edefaf8fd35e78fd4d6494992e9"
+        },
+        "buttons": []
+      }
+    ]
+  },
+  "previousCandidateManifest": {
+    "path": "recovery-2350/ui-task-tracker-exitguard/PUBLICATION_MANIFEST.json",
+    "bytes": 9748,
+    "sha256": "57f65cfe37a1da142d0a6bafa7d66640faa524ccedbe9d7de83c3268b1e6381e"
+  },
+  "unchangedMain": [
+    {
+      "path": "recovery-2350/ui-task-tracker-owner/stage/client/Business/New_ConfiguredWorldMain.cs",
+      "bytes": 54138,
+      "sha256": "a2190aa6b212839c09c3e3498432a6681e29b75e02125f962a0a24af6b12962c"
+    },
+    {
+      "path": "recovery-2350/ui-task-tracker-exitguard/stage/client/Business/New_ConfiguredWorldMain.cs",
+      "bytes": 54138,
+      "sha256": "a2190aa6b212839c09c3e3498432a6681e29b75e02125f962a0a24af6b12962c"
+    }
+  ]
+}

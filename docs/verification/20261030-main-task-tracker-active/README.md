@@ -1,0 +1,7 @@
+# Actual original task tracker HUD — active
+
+PASS271, wrapper69.48s, engine observer49.805s. Actual original Business scene and input, not pixels. Client3b1f826775f8839a206a355cfb1a1f64f180308af8a0d6ddfb2e4cb3e7b13ce9 + Host746115c28c48f6a12053fe86a33b42984924a84b34adf0b18a880b186193de59. Independent stable-owner tracker candidate without newer default motion; later integrated results must remain separate.
+
+Exact byte-copy of real fullComposite firstkill145-root Active1 saved state, no injected XP/HP/progress. Real original NPC Inspect -> original HUD row explicitly last-inspected/not realtime -> real HUD Inspect -> close -> normal movement beyond1.5 -> row remains visible disabled -> actual disabledclick sends no Inspect/Move. Actual scene exits while Active row remains mounted; no completion/reward. All engine exit clean without warning/error/leak, HostStopped. HP50 preserved/no attacks.
+
+Actual diagnostic observes manual exact worldrevision may temporarily lag while historical display owner remains valid; strict Inspect gate remains current revision, contact, alive, ACK and no unknown mutation. The three old f8bf failures are preserved in separate negative manifest. No private invocation/state setter/RPC or coordinate/health injection. Runtime lock300s/engine90s/RSS6GiBgroup4GiBprocess and original8.5e9disk guard unchanged.86Host+Client DLL physically matched at freeze. Source metadata made relative, raw saves/logs retained locally; Store independent roots audit separate.

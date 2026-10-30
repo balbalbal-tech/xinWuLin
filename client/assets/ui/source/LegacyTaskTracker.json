@@ -1,0 +1,2130 @@
+{
+  "format": 1,
+  "sourceCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "source": "Assets/Resources/MainWindow.prefab",
+  "sha256": "4041f656a7e2ddebf4ce15f2860f949f1eb9db0ee0fcc1650c998d12707709a4",
+  "runtime": "NGUI retained layout; adapter only, not loaded by pinned FormManager",
+  "referenceSize": [
+    1920,
+    1080
+  ],
+  "nodes": [
+    {
+      "id": "1532152858763359",
+      "name": "template",
+      "line": 36131,
+      "active": true,
+      "transform": {
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 1532152858763359
+        },
+        "m_LocalRotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "m_LocalPosition": {
+          "x": 141.99994,
+          "y": -39.00232,
+          "z": 0
+        },
+        "m_LocalScale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "m_Children": [
+          {
+            "fileID": 4450629416372093
+          },
+          {
+            "fileID": 4961076126500077
+          },
+          {
+            "fileID": 4070257001871742
+          },
+          {
+            "fileID": 4874381459107794
+          },
+          {
+            "fileID": 4683462043946632
+          },
+          {
+            "fileID": 4557528060903062
+          },
+          {
+            "fileID": 4777497456683582
+          },
+          {
+            "fileID": 4471612198062238
+          },
+          {
+            "fileID": 4611653580606543
+          }
+        ],
+        "m_Father": {
+          "fileID": 4348205276809561
+        },
+        "m_RootOrder": 0,
+        "m_LocalEulerAnglesHint": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "_fileId": "4772607720727186"
+      },
+      "components": [
+        {
+          "id": "114719281044335220",
+          "class": 114,
+          "line": 36174,
+          "serialized": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 1532152858763359
+            },
+            "m_Enabled": 1,
+            "m_EditorHideFlags": 0,
+            "m_Script": {
+              "fileID": 11500000,
+              "guid": "bc65df5b24e5821c40f7df5bd607c0b5",
+              "type": 3
+            },
+            "m_Name": null,
+            "m_EditorClassIdentifier": null,
+            "scrollView": {
+              "fileID": 114720967099770267
+            },
+            "draggablePanel": {
+              "fileID": 0
+            }
+          }
+        },
+        {
+          "id": "114998020366232846",
+          "class": 114,
+          "line": 36188,
+          "serialized": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 1532152858763359
+            },
+            "m_Enabled": 1,
+            "m_EditorHideFlags": 0,
+            "m_Script": {
+              "fileID": 11500000,
+              "guid": "0110146dbab87410eb62d6f3e8233d7d",
+              "type": 3
+            },
+            "m_Name": null,
+            "m_EditorClassIdentifier": null,
+            "leftAnchor": {
+              "target": {
+                "fileID": 0
+              },
+              "relative": 0,
+              "absolute": 0
+            },
+            "rightAnchor": {
+              "target": {
+                "fileID": 0
+              },
+              "relative": 1,
+              "absolute": 0
+            },
+            "bottomAnchor": {
+              "target": {
+                "fileID": 0
+              },
+              "relative": 0,
+              "absolute": 0
+            },
+            "topAnchor": {
+              "target": {
+                "fileID": 0
+              },
+              "relative": 1,
+              "absolute": 0
+            },
+            "updateAnchors": 1,
+            "mColor": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "mPivot": 4,
+            "mWidth": 258,
+            "mHeight": 42,
+            "mDepth": 1,
+            "autoResizeBoxCollider": 0,
+            "hideIfOffScreen": 0,
+            "keepAspectRatio": 0,
+            "aspectRatio": 6.142857
+          },
+          "rect": [
+            -129.0,
+            -21.0,
+            258,
+            42
+          ],
+          "depth": 1,
+          "flip": 0
+        },
+        {
+          "id": "65505252595858443",
+          "class": 65,
+          "line": 36230,
+          "serialized": {
+            "serializedVersion": 2,
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 1532152858763359
+            },
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 0,
+            "m_Enabled": 1,
+            "m_Size": {
+              "x": 370,
+              "y": 70,
+              "z": 0
+            },
+            "m_Center": {
+              "x": 55,
+              "y": -14,
+              "z": 0
+            }
+          }
+        },
+        {
+          "id": "114505780409725308",
+          "class": 114,
+          "line": 36243,
+          "serialized": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 1532152858763359
+            },
+            "m_Enabled": 1,
+            "m_EditorHideFlags": 0,
+            "m_Script": {
+              "fileID": 11500000,
+              "guid": "f301dc58c583f4f10f83432f5d383b9f",
+              "type": 3
+            },
+            "m_Name": null,
+            "m_EditorClassIdentifier": null,
+            "enableColor": 0,
+            "tweenTarget": {
+              "fileID": 1532152858763359
+            },
+            "hover": {
+              "r": 0.88235295,
+              "g": 0.78431374,
+              "b": 0.5882353,
+              "a": 1
+            },
+            "pressed": {
+              "r": 0.7176471,
+              "g": 0.6392157,
+              "b": 0.48235294,
+              "a": 1
+            },
+            "disabledColor": {
+              "r": 0.5,
+              "g": 0.5,
+              "b": 0.5,
+              "a": 1
+            },
+            "duration": 0.2,
+            "dragHighlight": 0,
+            "hoverSprite": null,
+            "pressedSprite": null,
+            "disabledSprite": null,
+            "originalObj": {
+              "fileID": 0
+            },
+            "changedObj": {
+              "fileID": 0
+            },
+            "pixelSnap": 0,
+            "onClick": [],
+            "onLongPress": [],
+            "on3DTouch": [],
+            "onContinue": [],
+            "autoAddScale": 0,
+            "intervalTime": 0
+          },
+          "kind": "button",
+          "target": "",
+          "transition": 0,
+          "interactable": true,
+          "rect": [
+            -130.0,
+            -21.0,
+            370,
+            70
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1999311424706577",
+      "name": "MainTaskInfo",
+      "line": 36286,
+      "active": true,
+      "transform": {
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 1999311424706577
+        },
+        "m_LocalRotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "m_LocalPosition": {
+          "x": -142,
+          "y": -30,
+          "z": 0
+        },
+        "m_LocalScale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "m_Children": [],
+        "m_Father": {
+          "fileID": 4772607720727186
+        },
+        "m_RootOrder": 0,
+        "m_LocalEulerAnglesHint": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "_fileId": "4450629416372093"
+      },
+      "components": [
+        {
+          "id": "114017785414135733",
+          "class": 114,
+          "line": 36317,
+          "serialized": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 1999311424706577
+            },
+            "m_Enabled": 1,
+            "m_EditorHideFlags": 0,
+            "m_Script": {
+              "fileID": 11500000,
+              "guid": "848282c0978acd885155e93949b74925",
+              "type": 3
+            },
+            "m_Name": null,
+            "m_EditorClassIdentifier": null,
+            "leftAnchor": {
+              "target": {
+                "fileID": 0
+              },
+              "relative": 0,
+              "absolute": 0
+            },
+            "rightAnchor": {
+              "target": {
+                "fileID": 0
+              },
+              "relative": 1,
+              "absolute": 0
+            },
+            "bottomAnchor": {
+              "target": {
+                "fileID": 0
+              },
+              "relative": 0,
+              "absolute": 0
+            },
+            "topAnchor": {
+              "target": {
+                "fileID": 0
+              },
+              "relative": 1,
+              "absolute": 0
+            },
+            "updateAnchors": 1,
+            "mColor": {
+              "r": 1,
+              "g": 0.9882353,
+              "b": 0.972549,
+              "a": 1
+            },
+            "mPivot": 0,
+            "mWidth": 520,
+            "mHeight": 40,
+            "mDepth": 10,
+            "autoResizeBoxCollider": 0,
+            "hideIfOffScreen": 0,
+            "keepAspectRatio": 0,
+            "aspectRatio": 13,
+            "keepCrispWhenShrunk": 1,
+            "mTrueTypeFont": {
+              "fileID": 12800000,
+              "guid": "07d8c12707bf787429f59b49ce6be6c1",
+              "type": 3
+            },
+            "mFont": {
+              "fileID": 0
+            },
+            "mFaceExpression": {
+              "fileID": 0
+            },
+            "mFaceExpressionLabel": {
+              "fileID": 0
+            },
+            "mText": null,
+            "mFontSize": 30,
+            "mFontStyle": 0,
+            "mAlignment": 0,
+            "mEncoding": 1,
+            "mMaxLineCount": 0,
+            "mFaceExpressionSize": 30,
+            "mEffectStyle": 2,
+            "mEffectColor": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 1
+            },
+            "mSymbols": 1,
+            "mEffectDistance": {
+              "x": 1,
+              "y": 1
+            },
+            "mOverflow": 3,
+            "mMaterial": {
+              "fileID": 0
+            },
+            "mApplyGradient": 0,
+            "mGradientTop": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "mGradientBottom": {
+              "r": 0.7,
+              "g": 0.7,
+              "b": 0.7,
+              "a": 1
+            },
+            "mSpacingX": 0,
+            "mSpacingY": 10,
+            "mShrinkToFit": 0,
+            "mMaxLineWidth": 0,
+            "mMaxLineHeight": 0,
+            "mLineWidth": 0,
+            "mMultiline": 1
+          },
+          "kind": "text",
+          "text": "",
+          "font": "res://assets/ui/source/UTM CAFETA_98_04d2424978.ttf",
+          "fontSize": 30,
+          "color": [
+            1,
+            0.9882353,
+            0.972549,
+            1
+          ],
+          "align": 1,
+          "vertical": 512,
+          "wrap": true,
+          "overflow": 3,
+          "outline": 2,
+          "outlineColor": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "rect": [
+            0.0,
+            0.0,
+            520,
+            40
+          ],
+          "depth": 10,
+          "flip": 0
+        }
+      ]
+    },
+    {
+      "id": "1787650668850992",
+      "name": "Label",
+      "line": 36401,
+      "active": true,
+      "transform": {
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 1787650668850992
+        },
+        "m_LocalRotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "m_LocalPosition": {
+          "x": -110,
+          "y": 4.14,
+          "z": 0
+        },
+        "m_LocalScale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "m_Children": [],
+        "m_Father": {
+          "fileID": 4772607720727186
+        },
+        "m_RootOrder": 1,
+        "m_LocalEulerAnglesHint": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "_fileId": "4961076126500077"
+      },
+      "components": [
+        {
+          "id": "114181770242511895",
+          "class": 114,
+          "line": 36432,
+          "serialized": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 1787650668850992
+            },
+            "m_Enabled": 1,
+            "m_EditorHideFlags": 0,
+            "m_Script": {
+              "fileID": 11500000,
+              "guid": "848282c0978acd885155e93949b74925",
+              "type": 3
+            },
+            "m_Name": null,
+            "m_EditorClassIdentifier": null,
+            "leftAnchor": {
+              "target": {
+                "fileID": 0
+              },
+              "relative": 0,
+              "absolute": 0
+            },
+            "rightAnchor": {
+              "target": {
+                "fileID": 0
+              },
+              "relative": 1,
+              "absolute": 0
+            },
+            "bottomAnchor": {
+              "target": {
+                "fileID": 0
+              },
+              "relative": 0,
+              "absolute": 0
+            },
+            "topAnchor": {
+              "target": {
+                "fileID": 0
+              },
+              "relative": 1,
+              "absolute": 0
+            },
+            "updateAnchors": 1,
+            "mColor": {
+              "r": 1,
+              "g": 0.9275824,
+              "b": 0.1462264,
+              "a": 1
+            },
+            "mPivot": 3,
+            "mWidth": 8,
+            "mHeight": 30,
+            "mDepth": 11,
+            "autoResizeBoxCollider": 1,
+            "hideIfOffScreen": 0,
+            "keepAspectRatio": 0,
+            "aspectRatio": 0.26666668,
+            "keepCrispWhenShrunk": 1,
+            "mTrueTypeFont": {
+              "fileID": 12800000,
+              "guid": "07d8c12707bf787429f59b49ce6be6c1",
+              "type": 3
+            },
+            "mFont": {
+              "fileID": 0
+            },
+            "mFaceExpression": {
+              "fileID": 0
+            },
+            "mFaceExpressionLabel": {
+              "fileID": 0
+            },
+            "mText": null,
+            "mFontSize": 30,
+            "mFontStyle": 0,
+            "mAlignment": 0,
+            "mEncoding": 1,
+            "mMaxLineCount": 0,
+            "mFaceExpressionSize": 30,
+            "mEffectStyle": 2,
+            "mEffectColor": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 1
+            },
+            "mSymbols": 1,
+            "mEffectDistance": {
+              "x": 1,
+              "y": 1
+            },
+            "mOverflow": 2,
+            "mMaterial": {
+              "fileID": 0
+            },
+            "mApplyGradient": 0,
+            "mGradientTop": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "mGradientBottom": {
+              "r": 0.7,
+              "g": 0.7,
+              "b": 0.7,
+              "a": 1
+            },
+            "mSpacingX": 0,
+            "mSpacingY": 0,
+            "mShrinkToFit": 0,
+            "mMaxLineWidth": 0,
+            "mMaxLineHeight": 0,
+            "mLineWidth": 0,
+            "mMultiline": 1
+          },
+          "kind": "text",
+          "text": "",
+          "font": "res://assets/ui/source/UTM CAFETA_98_04d2424978.ttf",
+          "fontSize": 30,
+          "color": [
+            1,
+            0.9275824,
+            0.1462264,
+            1
+          ],
+          "align": 1,
+          "vertical": 512,
+          "wrap": false,
+          "overflow": 2,
+          "outline": 2,
+          "outlineColor": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "rect": [
+            0.0,
+            -15.0,
+            8,
+            30
+          ],
+          "depth": 11,
+          "flip": 0
+        }
+      ]
+    },
+    {
+      "id": "1058242833214068",
+      "name": "Container",
+      "line": 36516,
+      "active": true,
+      "transform": {
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 1058242833214068
+        },
+        "m_LocalRotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "m_LocalPosition": {
+          "x": 118.00023,
+          "y": 34.99945,
+          "z": 0
+        },
+        "m_LocalScale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "m_Children": [],
+        "m_Father": {
+          "fileID": 4772607720727186
+        },
+        "m_RootOrder": 2,
+        "m_LocalEulerAnglesHint": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "_fileId": "4070257001871742"
+      },
+      "components": [
+        {
+          "id": "114519731055882395",
+          "class": 114,
+          "line": 36549,
+          "serialized": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 1058242833214068
+            },
+            "m_Enabled": 1,
+            "m_EditorHideFlags": 0,
+            "m_Script": {
+              "fileID": 11500000,
+              "guid": "0110146dbab87410eb62d6f3e8233d7d",
+              "type": 3
+            },
+            "m_Name": null,
+            "m_EditorClassIdentifier": null,
+            "leftAnchor": {
+              "target": {
+                "fileID": 4557528060903062
+              },
+              "relative": 0,
+              "absolute": 0
+            },
+            "rightAnchor": {
+              "target": {
+                "fileID": 4557528060903062
+              },
+              "relative": 1,
+              "absolute": 0
+            },
+            "bottomAnchor": {
+              "target": {
+                "fileID": 4557528060903062
+              },
+              "relative": 0,
+              "absolute": 0
+            },
+            "topAnchor": {
+              "target": {
+                "fileID": 4557528060903062
+              },
+              "relative": 1,
+              "absolute": 0
+            },
+            "updateAnchors": 1,
+            "mColor": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "mPivot": 1,
+            "mWidth": 520,
+            "mHeight": 70,
+            "mDepth": 0,
+            "autoResizeBoxCollider": 1,
+            "hideIfOffScreen": 0,
+            "keepAspectRatio": 0,
+            "aspectRatio": 7.428571
+          },
+          "rect": [
+            -260.0,
+            0.0,
+            520,
+            70
+          ],
+          "depth": 0,
+          "flip": 0
+        },
+        {
+          "id": "114512244700459752",
+          "class": 114,
+          "line": 36591,
+          "serialized": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 1058242833214068
+            },
+            "m_Enabled": 1,
+            "m_EditorHideFlags": 0,
+            "m_Script": {
+              "fileID": 11500000,
+              "guid": "bc65df5b24e5821c40f7df5bd607c0b5",
+              "type": 3
+            },
+            "m_Name": null,
+            "m_EditorClassIdentifier": null,
+            "scrollView": {
+              "fileID": 114720967099770267
+            },
+            "draggablePanel": {
+              "fileID": 0
+            }
+          }
+        },
+        {
+          "id": "65101028217785385",
+          "class": 65,
+          "line": 36605,
+          "serialized": {
+            "serializedVersion": 2,
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 1058242833214068
+            },
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 0,
+            "m_Enabled": 1,
+            "m_Size": {
+              "x": 520,
+              "y": 70,
+              "z": 0
+            },
+            "m_Center": {
+              "x": 0,
+              "y": -35,
+              "z": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "1440915010050999",
+      "name": "$Jiao",
+      "line": 36618,
+      "active": true,
+      "transform": {
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 1440915010050999
+        },
+        "m_LocalRotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "m_LocalPosition": {
+          "x": 343.00006,
+          "y": 3.9999995,
+          "z": 0
+        },
+        "m_LocalScale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "m_Children": [],
+        "m_Father": {
+          "fileID": 4772607720727186
+        },
+        "m_RootOrder": 3,
+        "m_LocalEulerAnglesHint": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "_fileId": "4874381459107794"
+      },
+      "components": [
+        {
+          "id": "114564153829841739",
+          "class": 114,
+          "line": 36652,
+          "serialized": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 1440915010050999
+            },
+            "m_Enabled": 1,
+            "m_EditorHideFlags": 0,
+            "m_Script": {
+              "fileID": 11500000,
+              "guid": "848282c0978acd885155e93949b74925",
+              "type": 3
+            },
+            "m_Name": null,
+            "m_EditorClassIdentifier": null,
+            "leftAnchor": {
+              "target": {
+                "fileID": 4557528060903062
+              },
+              "relative": 1,
+              "absolute": -70
+            },
+            "rightAnchor": {
+              "target": {
+                "fileID": 4557528060903062
+              },
+              "relative": 1,
+              "absolute": 0
+            },
+            "bottomAnchor": {
+              "target": {
+                "fileID": 4557528060903062
+              },
+              "relative": 1,
+              "absolute": -47
+            },
+            "topAnchor": {
+              "target": {
+                "fileID": 4557528060903062
+              },
+              "relative": 1,
+              "absolute": -15
+            },
+            "updateAnchors": 1,
+            "mColor": {
+              "r": 0,
+              "g": 1,
+              "b": 0,
+              "a": 1
+            },
+            "mPivot": 4,
+            "mWidth": 70,
+            "mHeight": 32,
+            "mDepth": 12,
+            "autoResizeBoxCollider": 0,
+            "hideIfOffScreen": 0,
+            "keepAspectRatio": 0,
+            "aspectRatio": 2.1875,
+            "keepCrispWhenShrunk": 1,
+            "mTrueTypeFont": {
+              "fileID": 12800000,
+              "guid": "07d8c12707bf787429f59b49ce6be6c1",
+              "type": 3
+            },
+            "mFont": {
+              "fileID": 0
+            },
+            "mFaceExpression": {
+              "fileID": 0
+            },
+            "mFaceExpressionLabel": {
+              "fileID": 0
+            },
+            "mText": "[交]",
+            "mFontSize": 30,
+            "mFontStyle": 0,
+            "mAlignment": 0,
+            "mEncoding": 1,
+            "mMaxLineCount": 0,
+            "mFaceExpressionSize": 30,
+            "mEffectStyle": 2,
+            "mEffectColor": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 1
+            },
+            "mSymbols": 1,
+            "mEffectDistance": {
+              "x": 2,
+              "y": 1
+            },
+            "mOverflow": 0,
+            "mMaterial": {
+              "fileID": 0
+            },
+            "mApplyGradient": 0,
+            "mGradientTop": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "mGradientBottom": {
+              "r": 0.7,
+              "g": 0.7,
+              "b": 0.7,
+              "a": 1
+            },
+            "mSpacingX": 0,
+            "mSpacingY": 0,
+            "mShrinkToFit": 0,
+            "mMaxLineWidth": 0,
+            "mMaxLineHeight": 0,
+            "mLineWidth": 0,
+            "mMultiline": 1
+          },
+          "kind": "text",
+          "text": "[交]",
+          "font": "res://assets/ui/source/UTM CAFETA_98_04d2424978.ttf",
+          "fontSize": 30,
+          "color": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "align": 1,
+          "vertical": 512,
+          "wrap": true,
+          "overflow": 0,
+          "outline": 2,
+          "outlineColor": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "rect": [
+            -35.0,
+            -16.0,
+            70,
+            32
+          ],
+          "depth": 12,
+          "flip": 0
+        },
+        {
+          "id": "114106490425580307",
+          "class": 114,
+          "line": 36736,
+          "serialized": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 1440915010050999
+            },
+            "m_Enabled": 1,
+            "m_EditorHideFlags": 0,
+            "m_Script": {
+              "fileID": 11500000,
+              "guid": "a56084863b26073ca86fdda217015f2f",
+              "type": 3
+            },
+            "m_Name": null,
+            "m_EditorClassIdentifier": null,
+            "textId": 2147483768,
+            "textId4DB": 2147483768
+          }
+        },
+        {
+          "id": "114218164943746905",
+          "class": 114,
+          "line": 36750,
+          "serialized": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 1440915010050999
+            },
+            "m_Enabled": 1,
+            "m_EditorHideFlags": 0,
+            "m_Script": {
+              "fileID": 11500000,
+              "guid": "f301dc58c583f4f10f83432f5d383b9f",
+              "type": 3
+            },
+            "m_Name": null,
+            "m_EditorClassIdentifier": null,
+            "enableColor": 0,
+            "tweenTarget": {
+              "fileID": 1440915010050999
+            },
+            "hover": {
+              "r": 0.88235295,
+              "g": 0.78431374,
+              "b": 0.5882353,
+              "a": 1
+            },
+            "pressed": {
+              "r": 0.7176471,
+              "g": 0.6392157,
+              "b": 0.48235294,
+              "a": 1
+            },
+            "disabledColor": {
+              "r": 0.5,
+              "g": 0.5,
+              "b": 0.5,
+              "a": 1
+            },
+            "duration": 0.2,
+            "dragHighlight": 0,
+            "hoverSprite": null,
+            "pressedSprite": null,
+            "disabledSprite": null,
+            "originalObj": {
+              "fileID": 0
+            },
+            "changedObj": {
+              "fileID": 0
+            },
+            "pixelSnap": 0,
+            "onClick": [],
+            "onLongPress": [],
+            "on3DTouch": [],
+            "onContinue": [],
+            "autoAddScale": 0,
+            "intervalTime": 0
+          },
+          "kind": "button",
+          "target": "",
+          "transition": 0,
+          "interactable": true,
+          "rect": [
+            -17.5,
+            -10.5,
+            35,
+            21
+          ]
+        },
+        {
+          "id": "65749664206063141",
+          "class": 65,
+          "line": 36793,
+          "serialized": {
+            "serializedVersion": 2,
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 1440915010050999
+            },
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 0,
+            "m_Enabled": 0,
+            "m_Size": {
+              "x": 35,
+              "y": 21,
+              "z": 1
+            },
+            "m_Center": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "1393998319882294",
+      "name": "icon",
+      "line": 36806,
+      "active": true,
+      "transform": {
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 1393998319882294
+        },
+        "m_LocalRotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "m_LocalPosition": {
+          "x": -125,
+          "y": 5.6,
+          "z": 0
+        },
+        "m_LocalScale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "m_Children": [],
+        "m_Father": {
+          "fileID": 4772607720727186
+        },
+        "m_RootOrder": 4,
+        "m_LocalEulerAnglesHint": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "_fileId": "4683462043946632"
+      },
+      "components": [
+        {
+          "id": "114400937359580381",
+          "class": 114,
+          "line": 36837,
+          "serialized": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 1393998319882294
+            },
+            "m_Enabled": 1,
+            "m_EditorHideFlags": 0,
+            "m_Script": {
+              "fileID": 11500000,
+              "guid": "6e06f2b3004ef49fbd246cf009de50d3",
+              "type": 3
+            },
+            "m_Name": null,
+            "m_EditorClassIdentifier": null,
+            "leftAnchor": {
+              "target": {
+                "fileID": 0
+              },
+              "relative": 0,
+              "absolute": 0
+            },
+            "rightAnchor": {
+              "target": {
+                "fileID": 0
+              },
+              "relative": 1,
+              "absolute": 0
+            },
+            "bottomAnchor": {
+              "target": {
+                "fileID": 0
+              },
+              "relative": 0,
+              "absolute": 0
+            },
+            "topAnchor": {
+              "target": {
+                "fileID": 0
+              },
+              "relative": 1,
+              "absolute": 0
+            },
+            "updateAnchors": 1,
+            "mColor": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "mPivot": 4,
+            "mWidth": 26,
+            "mHeight": 26,
+            "mDepth": 13,
+            "autoResizeBoxCollider": 0,
+            "hideIfOffScreen": 0,
+            "keepAspectRatio": 0,
+            "aspectRatio": 1,
+            "mType": 1,
+            "mFillDirection": 4,
+            "mFillAmount": 1,
+            "mInvert": 0,
+            "mFlip": 0,
+            "mPolygonSides": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mRotation": 0,
+            "centerType": 1,
+            "leftType": 1,
+            "rightType": 1,
+            "bottomType": 1,
+            "topType": 1,
+            "leftBottomColor": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "leftTopColor": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "rightBottomColor": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "rightTopColor": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "mAtlas": {
+              "fileID": 114556639852225188,
+              "guid": "738524c2f845560468a90bbc61fec735",
+              "type": 2
+            },
+            "mSpriteName": "icon_0032",
+            "mFillCenter": 1
+          },
+          "kind": "image",
+          "sprite": {
+            "name": "icon_0032",
+            "texture": "res://assets/ui/source/UI_Icon_0329f7e3ca.png",
+            "rect": [
+              657,
+              123,
+              25,
+              25
+            ],
+            "border": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "padding": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "guid": "738524c2f845560468a90bbc61fec735"
+          },
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "imageType": 1,
+          "fill": 1,
+          "fillMethod": 4,
+          "fillOrigin": 0,
+          "preserveAspect": false,
+          "rect": [
+            -13.0,
+            -13.0,
+            26,
+            26
+          ],
+          "depth": 13,
+          "flip": 0
+        }
+      ]
+    },
+    {
+      "id": "1974884954525038",
+      "name": "$bg",
+      "line": 36919,
+      "active": true,
+      "transform": {
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 1974884954525038
+        },
+        "m_LocalRotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "m_LocalPosition": {
+          "x": 118,
+          "y": 35,
+          "z": 0
+        },
+        "m_LocalScale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "m_Children": [],
+        "m_Father": {
+          "fileID": 4772607720727186
+        },
+        "m_RootOrder": 5,
+        "m_LocalEulerAnglesHint": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "_fileId": "4557528060903062"
+      },
+      "components": [
+        {
+          "id": "114047773735637985",
+          "class": 114,
+          "line": 36950,
+          "serialized": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 1974884954525038
+            },
+            "m_Enabled": 1,
+            "m_EditorHideFlags": 0,
+            "m_Script": {
+              "fileID": 11500000,
+              "guid": "6e06f2b3004ef49fbd246cf009de50d3",
+              "type": 3
+            },
+            "m_Name": null,
+            "m_EditorClassIdentifier": null,
+            "leftAnchor": {
+              "target": {
+                "fileID": 0
+              },
+              "relative": 0,
+              "absolute": -32
+            },
+            "rightAnchor": {
+              "target": {
+                "fileID": 0
+              },
+              "relative": 1,
+              "absolute": 352
+            },
+            "bottomAnchor": {
+              "target": {
+                "fileID": 0
+              },
+              "relative": 0,
+              "absolute": -24
+            },
+            "topAnchor": {
+              "target": {
+                "fileID": 0
+              },
+              "relative": 1,
+              "absolute": 16
+            },
+            "updateAnchors": 1,
+            "mColor": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "mPivot": 1,
+            "mWidth": 520,
+            "mHeight": 70,
+            "mDepth": 9,
+            "autoResizeBoxCollider": 1,
+            "hideIfOffScreen": 0,
+            "keepAspectRatio": 0,
+            "aspectRatio": 7.428571,
+            "mType": 1,
+            "mFillDirection": 4,
+            "mFillAmount": 1,
+            "mInvert": 0,
+            "mFlip": 0,
+            "mPolygonSides": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mRotation": 0,
+            "centerType": 1,
+            "leftType": 1,
+            "rightType": 1,
+            "bottomType": 1,
+            "topType": 1,
+            "leftBottomColor": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "leftTopColor": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "rightBottomColor": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "rightTopColor": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "mAtlas": {
+              "fileID": 114410267578050474,
+              "guid": "f2227846de96faf4882a20eedb985b80",
+              "type": 2
+            },
+            "mSpriteName": "main_bg_2",
+            "mFillCenter": 1
+          },
+          "kind": "image",
+          "sprite": {
+            "name": "main_bg_2",
+            "texture": "res://assets/ui/source/UI_BG_9edae7ec1a.png",
+            "rect": [
+              650,
+              759,
+              469,
+              170
+            ],
+            "border": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "padding": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "guid": "f2227846de96faf4882a20eedb985b80"
+          },
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "imageType": 1,
+          "fill": 1,
+          "fillMethod": 4,
+          "fillOrigin": 0,
+          "preserveAspect": false,
+          "rect": [
+            -260.0,
+            0.0,
+            520,
+            70
+          ],
+          "depth": 9,
+          "flip": 0
+        }
+      ]
+    },
+    {
+      "id": "1965365490890977",
+      "name": "$subsfx",
+      "line": 37032,
+      "active": false,
+      "transform": {
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 1965365490890977
+        },
+        "m_LocalRotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "m_LocalPosition": {
+          "x": 118,
+          "y": 0,
+          "z": 0
+        },
+        "m_LocalScale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "m_Children": [],
+        "m_Father": {
+          "fileID": 4772607720727186
+        },
+        "m_RootOrder": 6,
+        "m_LocalEulerAnglesHint": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "_fileId": "4777497456683582"
+      },
+      "components": [
+        {
+          "id": "114777351337464736",
+          "class": 114,
+          "line": 37063,
+          "serialized": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 1965365490890977
+            },
+            "m_Enabled": 1,
+            "m_EditorHideFlags": 0,
+            "m_Script": {
+              "fileID": 11500000,
+              "guid": "e6f09653c7833fe03d9d88e0d2ce3192",
+              "type": 3
+            },
+            "m_Name": null,
+            "m_EditorClassIdentifier": null,
+            "m_target": {
+              "fileID": 114047773735637985
+            },
+            "m_order": 0,
+            "m_type": 1,
+            "m_layerNum": 1,
+            "m_IsSharedMaterial": 0,
+            "m_bResetScaleMode": 1,
+            "m_bPanelClip": 1,
+            "m_sfx_name": null,
+            "m_scale": {
+              "x": 160,
+              "y": 160,
+              "z": 160
+            },
+            "m_SetOrderInLayer": 0,
+            "m_OrderInLayer": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "1179084541179706",
+      "name": "$subsfxlab",
+      "line": 37089,
+      "active": false,
+      "transform": {
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 1179084541179706
+        },
+        "m_LocalRotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "m_LocalPosition": {
+          "x": 118,
+          "y": 0,
+          "z": 0
+        },
+        "m_LocalScale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "m_Children": [],
+        "m_Father": {
+          "fileID": 4772607720727186
+        },
+        "m_RootOrder": 7,
+        "m_LocalEulerAnglesHint": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "_fileId": "4471612198062238"
+      },
+      "components": [
+        {
+          "id": "114817350917127486",
+          "class": 114,
+          "line": 37120,
+          "serialized": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 1179084541179706
+            },
+            "m_Enabled": 1,
+            "m_EditorHideFlags": 0,
+            "m_Script": {
+              "fileID": 11500000,
+              "guid": "e6f09653c7833fe03d9d88e0d2ce3192",
+              "type": 3
+            },
+            "m_Name": null,
+            "m_EditorClassIdentifier": null,
+            "m_target": {
+              "fileID": 114181770242511895
+            },
+            "m_order": 0,
+            "m_type": 1,
+            "m_layerNum": 1,
+            "m_IsSharedMaterial": 0,
+            "m_bResetScaleMode": 1,
+            "m_bPanelClip": 1,
+            "m_sfx_name": null,
+            "m_scale": {
+              "x": 160,
+              "y": 160,
+              "z": 160
+            },
+            "m_SetOrderInLayer": 0,
+            "m_OrderInLayer": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "1920862795247374",
+      "name": "$bg (1)",
+      "line": 37146,
+      "active": false,
+      "transform": {
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 1920862795247374
+        },
+        "m_LocalRotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "m_LocalPosition": {
+          "x": 54,
+          "y": 35,
+          "z": 0
+        },
+        "m_LocalScale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "m_Children": [],
+        "m_Father": {
+          "fileID": 4772607720727186
+        },
+        "m_RootOrder": 8,
+        "m_LocalEulerAnglesHint": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "_fileId": "4611653580606543"
+      },
+      "components": [
+        {
+          "id": "114102960584987949",
+          "class": 114,
+          "line": 37177,
+          "serialized": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 1920862795247374
+            },
+            "m_Enabled": 1,
+            "m_EditorHideFlags": 0,
+            "m_Script": {
+              "fileID": 11500000,
+              "guid": "6e06f2b3004ef49fbd246cf009de50d3",
+              "type": 3
+            },
+            "m_Name": null,
+            "m_EditorClassIdentifier": null,
+            "leftAnchor": {
+              "target": {
+                "fileID": 0
+              },
+              "relative": 0,
+              "absolute": -32
+            },
+            "rightAnchor": {
+              "target": {
+                "fileID": 0
+              },
+              "relative": 1,
+              "absolute": 352
+            },
+            "bottomAnchor": {
+              "target": {
+                "fileID": 0
+              },
+              "relative": 0,
+              "absolute": -24
+            },
+            "topAnchor": {
+              "target": {
+                "fileID": 0
+              },
+              "relative": 1,
+              "absolute": 16
+            },
+            "updateAnchors": 1,
+            "mColor": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "mPivot": 1,
+            "mWidth": 392,
+            "mHeight": 70,
+            "mDepth": 9,
+            "autoResizeBoxCollider": 1,
+            "hideIfOffScreen": 0,
+            "keepAspectRatio": 0,
+            "aspectRatio": 5.6,
+            "mType": 1,
+            "mFillDirection": 4,
+            "mFillAmount": 1,
+            "mInvert": 0,
+            "mFlip": 0,
+            "mPolygonSides": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mRotation": 0,
+            "centerType": 1,
+            "leftType": 1,
+            "rightType": 1,
+            "bottomType": 1,
+            "topType": 1,
+            "leftBottomColor": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "leftTopColor": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "rightBottomColor": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "rightTopColor": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "mAtlas": {
+              "fileID": 114410267578050474,
+              "guid": "f2227846de96faf4882a20eedb985b80",
+              "type": 2
+            },
+            "mSpriteName": "main_bg_2",
+            "mFillCenter": 1
+          },
+          "kind": "image",
+          "sprite": {
+            "name": "main_bg_2",
+            "texture": "res://assets/ui/source/UI_BG_9edae7ec1a.png",
+            "rect": [
+              650,
+              759,
+              469,
+              170
+            ],
+            "border": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "padding": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "guid": "f2227846de96faf4882a20eedb985b80"
+          },
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "imageType": 1,
+          "fill": 1,
+          "fillMethod": 4,
+          "fillOrigin": 0,
+          "preserveAspect": false,
+          "rect": [
+            -196.0,
+            0.0,
+            392,
+            70
+          ],
+          "depth": 9,
+          "flip": 0
+        }
+      ]
+    }
+  ],
+  "adapterNote": "NEW retained RoleTaskWindowItemSlot subtree only; source nodes and serialized fields unchanged. Placement and stale-read binding supplied by adapter."
+}

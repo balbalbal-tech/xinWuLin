@@ -1,0 +1,11 @@
+config_version=5
+[application]
+config/name="Original Task Tracker Component QA"
+run/main_scene="res://TaskTrackerHarness.tscn"
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+[dotnet]
+project/assembly_name="TaskTrackerHarness"
+[rendering]
+renderer/rendering_method="gl_compatibility"

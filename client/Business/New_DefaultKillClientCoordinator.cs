@@ -20,6 +20,8 @@ internal sealed class NewDefaultKillClientCoordinator:INewSourceTaskFormAdapter
  private object displayOwner=new();private long displayRevision;
  private NewSourceTaskFormSnapshot? inspectOrigin,readRetry;
  internal event Action? Changed;
+ internal event Action<NewSourceTaskTrackerSnapshot,NewConfiguredEntityState>? InspectionConfirmed;
+ internal event Action<uint>? TrackerRetired,TrackerReadRetired;
  public NewSourceTaskFormSnapshot? Current{get;private set;}
  internal bool IsOpen=>state.IsOpen||readRetry is not null;
  internal bool OutcomeUnknown{get;private set;}
@@ -91,6 +93,12 @@ internal sealed class NewDefaultKillClientCoordinator:INewSourceTaskFormAdapter
    if(!mutation&&!uncertain&&!state.IsOpen)ReadTerminated(issued,"任务读取未获准："+reply.Code+"；可显式重新核验，不执行任务。");
    else {readRetry=null;inspectOrigin=null;}
    Refresh();
+   // Export only after the actual typed reducer admitted the exact Inspect. Never
+   // treat HP/death, rendering, an unsolicited packet or a mutation as a fresh read.
+   if(!uncertain&&issued.Operation==NewKillTaskOperation.Inspect&&reply.Status is "Snapshot" or "Capability"&&state.Snapshot is{Phase:"Active" or "Ready"} confirmed&&state.Definition is{} d&&CurrentOwner()&&target is{} npc)
+    InspectionConfirmed?.Invoke(new(displayOwner,displayRevision,d.QuestId,confirmed.Phase,d.Title,$"击败原型 {d.TargetPrototypeId}：{confirmed.CreditedCount}/{confirmed.RequiredCount}；核验NPC：{d.Verifier.Name}。"),npc);
+   if(!uncertain&&issued.Operation==NewKillTaskOperation.Inspect&&reply.Status is "Snapshot" or "Capability"&&state.Snapshot is{} observed&&observed.Phase is not("Active" or "Ready"))TrackerRetired?.Invoke(observed.QuestId);
+   if(!uncertain&&reply.Status=="Committed"&&state.Snapshot is{Phase:"Completed"} completed)TrackerRetired?.Invoke(completed.QuestId);
   }
   catch{if(mutation)LockUnknown("任务回复校验失败，操作结果未知。");Current=null;readRetry=inspectOrigin=null;throw;}
  }
@@ -111,7 +119,7 @@ internal sealed class NewDefaultKillClientCoordinator:INewSourceTaskFormAdapter
  internal void Close(bool notifyServer=true)
  {
   var pending=state.Pending;readRetry=null;inspectOrigin=null;
-  if(pending is{Operation:NewKillTaskOperation.Inspect})definitive.Add(pending.RequestId);
+  if(pending is{Operation:NewKillTaskOperation.Inspect}){definitive.Add(pending.RequestId);TrackerReadRetired?.Invoke(pending.QuestId);}
   if(pending is not null&&Mutating(pending)){LockUnknown("已关闭任务窗口，之前操作结果仍未确认；请重连核对。");state.Retire();Refresh();return;}
   var cancel=notifyServer?state.Close():null;if(!notifyServer)state.Retire();Refresh();if(cancel is not null)Send(cancel);
  }
@@ -120,7 +128,7 @@ internal sealed class NewDefaultKillClientCoordinator:INewSourceTaskFormAdapter
   // This proof is valid only for this exact readonly request. It cannot settle
   // any Execute/ACK display or erase OutcomeUnknown carried by the owner.
   if(request.Operation!=NewKillTaskOperation.Inspect)throw new InvalidOperationException("normal_reinspect_not_readonly");
-  definitive.Add(request.RequestId);Notice=message;
+  definitive.Add(request.RequestId);Notice=message;TrackerReadRetired?.Invoke(request.QuestId);
   if(!OutcomeUnknown&&ContactCurrent()&&inspectOrigin is{} source)
    readRetry=source with{DisplayRevision=++displayRevision,ConditionText=message+"\n上次读取已退休；当前任务资格和进度须由新回复确认。",KnownRewardText="重新核验仅发送读取；不接取、不确认对白、不提交、不发奖。",Action=NewSourceTaskFormAction.Inspect,CanExecute=true,Waiting=false,OutcomeUnknown=false};
   else readRetry=null;
