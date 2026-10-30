@@ -22,7 +22,7 @@ public sealed partial class FreshCombatQuestStore
  private GenericSession? genericSession;private GenericRootCapability? genericCapability;
  public CombatQuestSnapshot AttachGeneric(AggregateLease owner,CombatQuestSnapshot expected,G.ITrustedWorld trustedWorld,G.IMonotonicClock clock)
  {
-  lock(gate){RequireLease(owner);CheckExpected(expected);if(genericDeployment is null)throw Conflict("generic_profile_not_enabled");_=RequireGenericMapOwner(owner);
+  lock(gate){RequireLease(owner);CheckExpected(expected);if(genericDeployment is null)throw Conflict("generic_profile_not_enabled");if(current.PlayerLife?.Hp==0)throw Conflict("generic_dead_owner");_=RequireGenericMapOwner(owner);
    if(genericSession?.Core is not null)throw Conflict("generic_session_already_attached");
    genericCapability=null;genericSession=null;levelOperationBusy=true;
    try {var session=new GenericSession(this,owner,current,trustedWorld);genericSession=session;
@@ -33,21 +33,21 @@ public sealed partial class FreshCombatQuestStore
  }
  public GenericRootCapability PrepareGeneric(AggregateLease owner,CombatQuestSnapshot expected,uint quest,G.ActionKind action,G.NpcIdentity npc)
  {
-  lock(gate){RequireLease(owner);CheckExpected(expected);var s=RequireGeneric(owner);genericCapability=null;levelOperationBusy=true;
+  lock(gate){RequireLease(owner);CheckExpected(expected);if(current.PlayerLife?.Hp==0)throw Conflict("generic_dead_owner");var s=RequireGeneric(owner);genericCapability=null;levelOperationBusy=true;
    try{s.Expected=current;var cap=s.Core!.Prepare(quest,action,npc);return genericCapability=new(cap,current.AggregateSha256,current.StoreRevision,owner);}finally{levelOperationBusy=false;}}
  }
  public G.OperationResult ConfirmGeneric(AggregateLease owner,CombatQuestSnapshot expected,GenericRootCapability capability)
  {
   lock(gate){RequireLease(owner);var cap=genericCapability;genericCapability=null;
    if(cap is null||!ReferenceEquals(cap,capability)||!ReferenceEquals(owner,cap.Owner))throw Conflict("generic_capability_foreign_retired");
-   CheckExpected(expected);if(cap.Root!=current.AggregateSha256||cap.Revision!=current.StoreRevision)throw Conflict("generic_full_root_cas");var s=RequireGeneric(owner);levelOperationBusy=true;
+   CheckExpected(expected);if(current.PlayerLife?.Hp==0)throw Conflict("generic_dead_owner");if(cap.Root!=current.AggregateSha256||cap.Revision!=current.StoreRevision)throw Conflict("generic_full_root_cas");var s=RequireGeneric(owner);levelOperationBusy=true;
    try{s.Expected=current;var result=s.Core!.Confirm(cap.Evidence);if(result.Status=="OutcomeUnknown"){IsFaulted=true;s.OutcomeUnknown=true;}return result;}finally{levelOperationBusy=false;}}
  }
  public void CancelGeneric(AggregateLease owner){lock(gate){RequireLease(owner);genericCapability=null;RequireGeneric(owner).Core!.CancelContact();}}
  private MapJournal RequireGenericMapOwner(AggregateLease owner)
  {var map=activeMapJournal;if(current.ConnectionGeneration<1||leaseConnectionGeneration!=current.ConnectionGeneration||map is null||map.Retired||!map.Entered||!ReferenceEquals(map.Owner,owner)||!ReferenceEquals(map.Store,this)||map.Entry.CharacterId!=current.CharacterId||map.Entry.ConnectionGeneration!=current.ConnectionGeneration||map.Entry.Position.MapId!=current.Position.MapId||map.Entry.Position.MapEpoch!=current.Position.MapEpoch)throw Conflict("generic_requires_actual_map_owner");return map;}
  private GenericSession RequireGeneric(AggregateLease owner){var s=genericSession;if(s is null||s.Core is null||!ReferenceEquals(s.Owner,owner))throw Conflict("generic_session_not_attached");return s;}
- private static G.WorldContext Projection(CombatQuestSnapshot s)=>new(s.CharacterId,s.ConnectionGeneration,(uint)s.Position.MapId,s.Position.MapEpoch,s.Position.Revision,s.DerivedLevel,s.Quest.Genesis.CareerEnum,s.Quest.Genesis.Sect,0,0,true);
+ private static G.WorldContext Projection(CombatQuestSnapshot s)=>new(s.CharacterId,s.ConnectionGeneration,(uint)s.Position.MapId,s.Position.MapEpoch,s.Position.Revision,s.DerivedLevel,s.Quest.Genesis.CareerEnum,s.Quest.Genesis.Sect,0,0,s.PlayerLife?.Hp is null or >0);
  private sealed class NoDeaths:G.IConfirmedDeathReader {public long LatestSequence=>0;public bool TryRead(object value,out G.ConfirmedDeath? death){death=null;return false;}}
  private sealed class GenericSession(FreshCombatQuestStore store,AggregateLease owner,CombatQuestSnapshot expected,G.ITrustedWorld world):G.ITrustedWorld,G.IRootBoundQuestJournal,G.IConfirmedDeathReader,G.IRootDeathHistory
  {

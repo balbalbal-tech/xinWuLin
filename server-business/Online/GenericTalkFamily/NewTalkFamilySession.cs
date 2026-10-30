@@ -18,6 +18,13 @@ internal interface INewTalkFamilyBackend
  void CancelContact();
 }
 
+// Only an actual current-map Store view may admit a persisted Generic commit
+// from an earlier epoch of the SAME connection. This is not a client assertion.
+internal interface INewTalkFamilyCommittedMapView
+{
+ bool AdmitsPriorCommittedScope(NewTalkFamilyObservation observed);
+}
+
 internal sealed class NewTalkFamilySession:IDisposable
 {
  private sealed record Capability(uint QuestId,long RequestId,NewTalkFamilyScope Scope,G.ActionKind Action,string Token,long Expires,object Core);
@@ -116,7 +123,11 @@ internal sealed class NewTalkFamilySession:IDisposable
  private NewTalkFamilyReply Rejected(NewTalkFamilyRequest r,string code)=>new(1,NewConfiguredTalkFamily.Mode,binding.Identity,r.QuestId,r.RequestId,"Rejected",code.Length>160?code[..160]:code);
  private NewTalkFamilyObservation Current(){try{var o=backend.Read();ValidateObservation(o);if(o.World.CharacterId!=character||o.World.Connection!=connection||o.World.MapId!=map||o.World.Epoch!=epoch)throw Bad("entry_owner_retired");return o;}catch{Retire();throw;}}
  private void ValidateObservation(NewTalkFamilyObservation o)
- {if(o is null||o.World is null||o.Generic is null||!o.OwnerCurrent||!o.CompleteRosterAcknowledged||!o.World.Alive||o.RootRevision<0||!NewConfiguredTalkFamily.Hex(o.RootSha256,64)||o.RootExperience<0||o.Generic.CharacterId!=o.World.CharacterId||o.Generic.DeploymentSha256!=binding.Deployment.Sha256||o.Generic.World.Connection!=o.World.Connection||o.Generic.World.MapId!=o.World.MapId||o.Generic.World.Epoch!=o.World.Epoch||o.Generic.World.PoseRevision>o.World.PoseRevision)throw Bad("unacknowledged_or_dead_owner");G.RecoveryRules.World(o.World);}
+ {if(o is null||o.World is null||o.Generic is null||!o.OwnerCurrent||!o.CompleteRosterAcknowledged||!o.World.Alive||o.RootRevision<0||!NewConfiguredTalkFamily.Hex(o.RootSha256,64)||o.RootExperience<0||o.Generic.CharacterId!=o.World.CharacterId||o.Generic.DeploymentSha256!=binding.Deployment.Sha256||o.Generic.World.Connection!=o.World.Connection)throw Bad("unacknowledged_or_dead_owner");
+  bool sameScope=o.Generic.World.MapId==o.World.MapId&&o.Generic.World.Epoch==o.World.Epoch&&o.Generic.World.PoseRevision<=o.World.PoseRevision;
+  if(!sameScope&&(backend is not INewTalkFamilyCommittedMapView actualView||!actualView.AdmitsPriorCommittedScope(o)))throw Bad("unacknowledged_committed_map_scope");
+  G.RecoveryRules.World(o.World);
+ }
  private void RequireScope(NewTalkFamilyScope s,NewTalkFamilyObservation o,NewTalkFamilyNpc npc,bool captureRoot=false)
  {var expected=Scope(s.QuestId,o,npc,s.Generation);var compared=captureRoot&&s.RootRevision==-1&&s.RootSha256==""?s with{RootRevision=o.RootRevision,RootSha256=o.RootSha256}:s;if(compared!=expected||!backend.IsCurrentNpcContact(o,npc,s.Generation))throw Bad("current_source_contact_scope");}
  private static NewTalkFamilyScope Scope(uint id,NewTalkFamilyObservation o,NewTalkFamilyNpc n,long generation)=>new(id,o.World.CharacterId,o.World.Connection,o.World.MapId,o.World.Epoch,o.World.PoseRevision,checked((uint)n.Identity.EntityId),n.Identity.SpawnId,n.Identity.PrototypeId,generation,n.Identity.SourceSha256,o.RootRevision,o.RootSha256);

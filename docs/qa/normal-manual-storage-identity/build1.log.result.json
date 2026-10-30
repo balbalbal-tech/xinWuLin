@@ -1,0 +1,14 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 157.54,
+  "peak_group_rss_kib": 1870524,
+  "peak_process_rss_kib": 1438168,
+  "command": [
+    "dotnet",
+    "build",
+    "recovery-2350/store/normal-manual-boundary/Boundary.csproj",
+    "-m:1",
+    "-v:q"
+  ]
+}

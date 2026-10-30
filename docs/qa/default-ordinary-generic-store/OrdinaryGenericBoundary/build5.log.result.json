@@ -1,0 +1,16 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.26,
+  "peak_group_rss_kib": 319952,
+  "peak_process_rss_kib": 166616,
+  "command": [
+    "dotnet",
+    "build",
+    "recovery-2350/store/quest-integration/OrdinaryGenericBoundary/OrdinaryGenericBoundary.csproj",
+    "--no-restore",
+    "-p:RepositoryRoot=/workspace/scratch/82170c2f696a/recovery-2350/server/default-quest-integration/stage",
+    "-m:1",
+    "-v:q"
+  ]
+}

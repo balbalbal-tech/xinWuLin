@@ -26,9 +26,14 @@ public sealed partial class FreshCombatQuestStore
    return Commit(current.Position,current.Inventory,current.Quest,current.Combat,current.KillQuest,q);
   }
  }
+ private static bool HasQuest1203PrerequisiteReceipts(CombatQuestSnapshot value)=>
+  value.Quest.Phase==XinWuLin.NewQuest1201.QuestPhase.Completed&&value.Quest.Experience==70&&
+  value.KillQuest.Phase==KillQuestPhase.Completed&&value.KillQuest.RewardReceipt is{ExperienceDelta:200} reward&&
+  reward.SourceQuestSha256==Quest1202SourceSha256&&
+  (value.GuideQuest.Phase==GuideQuestPhase.Completed?value.GuideQuest.RewardReceipt is{ExperienceDelta:650}:value.GuideQuest.RewardReceipt is null);
  private void CheckGuideAction(GuideAction action,GuideWorldFence world,TrustedGuideNpc? npc)
  {
-  if(!Enum.IsDefined(action)||world is null||!world.Alive||world.ConnectionGeneration<1||world.ConnectionGeneration!=current.ConnectionGeneration||world.Position!=current.Position||current.Position.MapId!=1||current.Position.MapEpoch<1||current.Inventory.Count>=4096||current.KillQuest.Phase!=KillQuestPhase.Completed||current.KillQuest.RewardReceipt is null||current.TotalExperience!=(current.GuideQuest.Phase==GuideQuestPhase.Completed?920:270))throw Conflict("quest1203_world_prerequisite");
+  if(!Enum.IsDefined(action)||world is null||!world.Alive||world.ConnectionGeneration<1||world.ConnectionGeneration!=current.ConnectionGeneration||world.Position!=current.Position||current.Position.MapId!=1||current.Position.MapEpoch<1||current.Inventory.Count>=4096||current.KillQuest.Phase!=KillQuestPhase.Completed||current.KillQuest.RewardReceipt is null||!HasQuest1203PrerequisiteReceipts(current))throw Conflict("quest1203_world_prerequisite");
   var phase=action==GuideAction.Accept?GuideQuestPhase.NotAccepted:action==GuideAction.Explore?GuideQuestPhase.Active:GuideQuestPhase.Ready;
   if(current.GuideQuest.Phase!=phase)throw Conflict("quest1203_phase");
   double x,z;

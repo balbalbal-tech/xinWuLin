@@ -204,11 +204,19 @@ public sealed record ApplyResult(bool Success, Failure Failure, bool WasReplay,
 
 public static class QuestModel
 {
-    public static QuestState CreateFreshSeed(PinnedPolicy policy) => CreateIsolatedFixture(policy,
-        new("新侠客", 1, 1, 0, 0, ImmutableSortedDictionary.Create<string, int>(StringComparer.Ordinal)));
+    public static QuestState CreateFreshSeed(PinnedPolicy policy) => CreateFreshCharacterSeed(policy,1);
+
+    // Trusted fresh character creation: no arbitrary level, XP, inventory or existing save input.
+    public static QuestState CreateFreshCharacterSeed(PinnedPolicy policy,int career=1)
+    {
+        if(career is not(1 or 2))throw new InvalidDataException("fresh_character_career");
+        return CreateSeed(policy,new("新侠客",1,career,0,0,ImmutableSortedDictionary.Create<string,int>(StringComparer.Ordinal)));
+    }
 
     // Test/recovery genesis only: never imports or upgrades a configured-world save.
-    public static QuestState CreateIsolatedFixture(PinnedPolicy policy, CharacterFixture fixture)
+    public static QuestState CreateIsolatedFixture(PinnedPolicy policy, CharacterFixture fixture) => CreateSeed(policy,fixture);
+
+    private static QuestState CreateSeed(PinnedPolicy policy, CharacterFixture fixture)
     {
         ArgumentNullException.ThrowIfNull(policy); ArgumentNullException.ThrowIfNull(fixture);
         if (string.IsNullOrWhiteSpace(fixture.Name) || fixture.Name.Length > 64 || !Codec.IsWellFormedText(fixture.Name)

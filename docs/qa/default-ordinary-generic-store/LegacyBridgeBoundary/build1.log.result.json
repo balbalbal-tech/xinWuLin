@@ -1,0 +1,18 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 4.26,
+  "peak_group_rss_kib": 349940,
+  "peak_process_rss_kib": 195572,
+  "command": [
+    "dotnet",
+    "build",
+    "recovery-2350/store/quest-integration/LegacyBridgeBoundary/LegacyBridgeBoundary.csproj",
+    "-p:RepositoryRoot=/workspace/scratch/82170c2f696a/recovery-2350/server/default-quest-integration/stage",
+    "-p:UseSharedCompilation=false",
+    "-m:1",
+    "-nodeReuse:false",
+    "--configfile",
+    "recovery-2350/server/main-host-only/NuGet.Config"
+  ]
+}

@@ -1,3 +1,9 @@
+## 默认测试入口（2026-10-30）
+
+只需先运行 `server.bat`，再运行 `client.bat`；默认泉州、31图配置、战斗、手动升级，不需要下面的旧独立模式参数。当前默认使用 **schema12 新存档**。统一来源任务后端和原任务窗口已接入普通存档。新增1204完整 Main 链已在合法新建 Career2 的受控测试中验证；默认仍为 Career1，尚无公开职业创建选择界面，不能因此宣称默认角色已可接1204或全部NPC任务可执行。职业、等级、前置和一次奖励检查不取消。
+
+下方可选旧模式说明保留用于开发回归，不是普通游玩的必需步骤。
+
 ## 可选：配置驱动的来源对白任务族（NEW，新人物）
 
 普通 `server.bat` / `client.bat` 仍默认泉州25；原 `-GenericTalk1204` 独立入口保留。新 `-GenericTalkFamily` 只在地图1启用一个通用任务窗口，不与 FieldAI、玩家生命或旧1204模式混用，不新增 BAT。
@@ -23,14 +29,14 @@ client.bat -GenericTalkFamily -GenericDeployment config/new-configured-world/tal
 
 新目录、源配置、操作步骤及验证边界见 [source1204 新人物测试说明](docs/qa/generic1204-fresh-entry.md)。Windows BAT/PowerShell 实际运行未在云端验证。
 
-## 当前 Windows 启动：只用 server / client（2026-10-27）
+## 当前 Windows 启动：只用 server / client（2026-10-30）
 
 项目根目录只保留 `server.bat` 和 `client.bat` 两个启动入口：先双击 `server.bat`，等待监听成功，再双击 `client.bat`。不再选择菜单；默认就是原菜单 **28** 的当前测试模式：31 图配置＋战斗＋源动作＋手动升级。仍需 Windows x64、.NET 8 SDK 和 Godot 4.6.3 **.NET 版**；首次启动会构建。
 
 - 两端直接调用原 `scripts/Start-ConfiguredWorld.ps1`，固定传入 `-All31Combat -All31SourceMotion -ManualLevel`；没有切到其他开发候选。
-- 默认端口仍为 **9007**，保存目录改为 `runtime/saves-new-world-ordinary-pose-schema11-v1`，令牌文件仍是 `all31manuallevel.access-token`。本版只使用 **schema11 新人物**，不导入、迁移、重置或删除 schema10/更早旧档。首次角色默认从泉州（地图 25）开始。
-- 普通怪受有效非致死攻击后可按 **NEW 临时规则**追击：2 米/秒、每 200 毫秒直线导航步、1.2 米停步、12 米来源出生点范围；堵路或越界停止，不回血、不传送回家。HP/伤害/命中位置由同一存档根维护；重连/切图的新地图轮次重置怪物位置和追击，但不恢复玩家或怪物血量。详见[普通动态位置与追击边界](docs/NEW-ordinary-durable-pose-chase.md)。 编译、组件测试及一个原生地图的真实 TCP 追击/反击/重连测试已通过；场景动画/Windows 实机仍未验证，见[本轮验收范围](docs/qa/ordinary-durable-pose-chase-20261030.md)。
-- 31 图是当前配置范围，不是新增的全图联合验收：该组合此前的实际联合验收只覆盖地图 1/2；临时战斗/手动升级规则不是原 GS 成长与数值恢复。
+- 默认端口仍为 **9007**，保存目录改为 `runtime/saves-new-world-ordinary-generic-schema12-v1`，令牌文件仍是 `all31manuallevel.access-token`。本版默认使用 **schema12 新人物**，不导入、迁移、重置或删除 schema11/更早旧档；显式指定的 SaveDirectory 不会被覆盖。首次角色默认从泉州（地图 25）开始。
+- 普通怪受有效攻击后按 **NEW 临时规则**独立追击和反击；每200毫秒公平处理有界位姿批次，每步最多0.4米，来源出生点范围12米。遇障可尝试有界合法绕行；无合法路径则停止，不穿墙、不自动回血。玩家死亡、重连和跨图会退役旧追击，重连不会恢复双方血量。这不是原GS AI/碰撞半径的完整还原。见[绕障范围与对照](docs/qa/ordinary-bounded-detour-20261030.md)。
+- 当前31个配置地图已有真实客户端进入、移动和NEW传送使切图检查，原传送点25→8及2→3另有实际输入验证；168/170是实验point-road且源人口为空。演员可见节点不等于GPU逐像素审查，最小云端资源闭包仍使用部分无赖占位；Windows BAT/GPU画面、全部原模型和全部NPC任务并未因此验收。
 - 不要同时启动占用 9007 的旧模式。底层 PowerShell、内部构建/测试助手和历史资料保留；历史文档里已删除的 `Start-*.bat` 仅是旧入口说明，不再是当前启动指引。
 
 可从命令提示符传递原脚本支持的参数（服务端和客户端自定义端口必须一致；只在已有成功构建时使用 `-NoBuild`）：
@@ -309,3 +315,4 @@ PowerShell只是便捷预检，实际双端严格来源解析、bundle/member身
 健康配置还必须声明 `travel: "NEW-preserve-health-owned-map-transfer"`。真实导游换图保留当前HP、life与健康revision，目标新scope只由一次性服务器转交及匹配proof授权；Snapshot不转图、不回血。只有明确死亡复活可以恢复100HP；旅途失败保持失败关闭，不偷偷复活。默认出生93，可在两端命令加入 `-StartMap 9` 或39选择已配置成员。
 
 默认独立测试目录 `runtime/saves-new-world-map-bundle-player-health-schema5-v2`，没有新存档profile或旧档迁移/兼容承诺；不要删除旧目录，测试时新建人物即可。HP是会话态，明确重连满血、不扣XP/物品是NEW规则；新存档自身保存/恢复与当前会话owner/防重安全仍必须验证。当前实现与实际验收状态以本次QA为准，脚本静态检查不等于Windows执行。
+

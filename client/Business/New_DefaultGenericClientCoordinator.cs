@@ -1,0 +1,129 @@
+using System.Runtime.CompilerServices;
+using Jianxia2.Client.UI;
+using Jianxia2.Shared.ConfiguredWorld;
+namespace Jianxia2.Client.Business;
+
+// Normal-profile adapter around the existing source/scope/page/CAS validator.
+// No authority, capability, reward or raw owner is created by the renderer.
+internal sealed record NewDefaultGenericDialogueDisplay(object Owner,long Revision,uint QuestId,string Title,NewTalkFamilyPage Page,bool Waiting);
+internal sealed class NewDefaultGenericClientCoordinator:INewSourceTaskFormAdapter
+{
+ private sealed record Issued(long RequestId);
+ private readonly Func<NewTalkFamilyClientContext?> current;
+ private readonly Func<uint,NewConfiguredEntityState?> actor;
+ private readonly Action<NewTalkFamilyRequest> send;
+ private readonly NewTalkFamilyClientState state;
+ private readonly HashSet<long> definitive=[];
+ private ConditionalWeakTable<NewSourceTaskFormSnapshot,Issued> displayRequests=new();
+ private ConditionalWeakTable<NewSourceTaskFormSnapshot,object> definitelyNotSent=new();
+ private NewTalkFamilyClientContext? opened;
+ private NewConfiguredEntityState? target;
+ private object displayOwner=new();private long displayRevision;
+ private NewTalkFamilyPage? retainedPage;
+ internal event Action? Changed;
+ public NewSourceTaskFormSnapshot? Current{get;private set;}
+ internal NewDefaultGenericDialogueDisplay? Dialogue{get;private set;}
+ internal bool IsOpen=>state.IsOpen;
+ internal bool OutcomeUnknown{get;private set;}
+ internal string Notice{get;private set;}="";
+ internal NewDefaultGenericClientCoordinator(Func<NewTalkFamilyClientContext?> context,Func<uint,NewConfiguredEntityState?> getActor,Action<NewTalkFamilyRequest> sender,Func<long>? monotonicMilliseconds=null)
+ {current=context;actor=getActor;send=sender;state=new(context,getActor,monotonicMilliseconds);}
+ // Main calls only when loading a genuinely new connection's owned source closure.
+ internal void Bind(NewTalkFamilyBindingInput? source)
+ {state.Bind(source);opened=null;target=null;displayOwner=new();definitive.Clear();displayRequests=new();definitelyNotSent=new();OutcomeUnknown=false;Notice="";Current=null;Dialogue=null;retainedPage=null;Changed?.Invoke();}
+ internal void Activate(uint questId,NewConfiguredEntityState selected)
+ {
+  if(OutcomeUnknown){Notice="任务操作结果未确认；请显式重连读取真实存档，不重复提交。";Changed?.Invoke();return;}
+  if(questId is 1201 or 1202 or 1203)throw new InvalidDataException("normal_generic_reserved_typed_authority");
+  Close(false);if(OutcomeUnknown){Changed?.Invoke();return;}var context=current();var request=state.Inspect(questId,selected);
+  if(request is null){Notice="当前角色、地图入场或来源NPC尚未准入。";Changed?.Invoke();return;}
+  opened=context;target=selected;Notice="仅核验任务条件；尚未接取或发奖。";Refresh();Send(request);
+ }
+ public bool IsCurrent(NewSourceTaskFormSnapshot snapshot)=>ReferenceEquals(Current,snapshot)&&CurrentOwner();
+ public bool HasDefinitiveOutcome(NewSourceTaskFormSnapshot snapshot)=>displayRequests.TryGetValue(snapshot,out var issued)?definitive.Contains(issued.RequestId):definitelyNotSent.TryGetValue(snapshot,out _);
+ private bool CurrentOwner()
+ {
+  if(!state.IsOpen||OutcomeUnknown||opened is not{} before||target is not{} source||current() is not{} now||!now.CanInteract||
+   !ReferenceEquals(now.Transport,before.Transport)||now.TransportGeneration!=before.TransportGeneration||now.CharacterId!=before.CharacterId||now.ConnectionGeneration!=before.ConnectionGeneration||now.Position!=before.Position)return false;
+  return actor(source.Entity.EntityId) is{} live&&live.Alive&&live.Generation==source.Generation&&live.Entity==source.Entity;
+ }
+ public void Request(NewSourceTaskFormSnapshot snapshot,NewSourceTaskFormAction action)
+ {
+  if(!IsCurrent(snapshot)||!snapshot.CanExecute||state.Pending is not null)return;
+  string expected=action switch{NewSourceTaskFormAction.Accept=>"Accept",NewSourceTaskFormAction.Submit=>"Submit",NewSourceTaskFormAction.BeginTalk=>"Talk",_=>""};
+  if(state.Capability?.Action!=expected)return;
+  var request=state.Execute();if(request is null){KnownNotSent(snapshot);Close(false);return;}
+  definitelyNotSent.Remove(snapshot);displayRequests.Add(snapshot,new(request.RequestId));Refresh();Send(request);
+ }
+ private void KnownNotSent(NewSourceTaskFormSnapshot snapshot)
+ {
+  // This exact adapter never created/sent a request for this presentation.
+  // Do not overwrite any earlier issued request's uncertain outcome.
+  if(ReferenceEquals(Current,snapshot)&&ReferenceEquals(snapshot.DisplayOwner,displayOwner)&&!displayRequests.TryGetValue(snapshot,out _))definitelyNotSent.GetValue(snapshot,_=>new());
+ }
+ public void Dismiss(NewSourceTaskFormSnapshot snapshot){if(IsCurrent(snapshot))Close();}
+ internal bool IsDialogueCurrent(NewDefaultGenericDialogueDisplay display)=>ReferenceEquals(Dialogue,display)&&CurrentOwner();
+ internal void Acknowledge(NewDefaultGenericDialogueDisplay display)
+ {
+  if(!IsDialogueCurrent(display)||display.Waiting||state.Pending is not null||!ReferenceEquals(state.Page,display.Page))return;
+  var request=state.Acknowledge();if(request is null)return;retainedPage=display.Page;Refresh();Send(request);
+ }
+ internal void Receive(NewTalkFamilyReply reply)
+ {
+  if(state.Pending is not{} issued||issued.RequestId!=reply.RequestId)return;
+  bool mutation=Mutating(issued);
+  try
+  {
+   if(!state.Receive(reply)){if(mutation)LockUnknown("任务回复已过期，操作结果未确认；请重连核对。 ");Refresh();return;}
+   bool uncertain=reply.Status=="Rejected"&&(reply.Code.Contains("unknown",StringComparison.OrdinalIgnoreCase)||reply.Code.Contains("locked",StringComparison.OrdinalIgnoreCase));
+   if(mutation&&uncertain)LockUnknown("任务操作结果未确认；不能自动重试，请显式重连核对。");
+   else
+   {
+    // Source/scope/operation/root CAS/receipt/page validation above succeeded.
+    definitive.Add(issued.RequestId);
+    Notice=reply.Status=="Rejected"?"任务条件未获准："+reply.Code:reply.Status=="Committed"?"服务端已确认持久化；下一操作仍需主动核验当前NPC。":"来源任务已由服务端核验；按钮仍仅代表当前能力。";
+   }
+   retainedPage=reply.Page;Refresh();
+  }
+  catch{if(mutation)LockUnknown("任务回复校验失败，操作结果未知。");Current=null;Dialogue=null;throw;}
+ }
+ internal void SendFailed(long requestId)
+ {
+  if(state.Pending is not{} issued||issued.RequestId!=requestId)return;
+  if(Mutating(issued))LockUnknown("任务发送结果未确认；请显式重连核对，不自动重试。");
+  state.SendFailed(requestId);Notice=OutcomeUnknown?Notice:"任务读取发送失败；可重新点击NPC核验。";Refresh();
+ }
+ internal void Tick()
+ {
+  if(!state.IsOpen)return;var before=state.Pending;state.Tick();
+  if(state.IsOpen&&CurrentOwner())return;
+  if(before is not null&&Mutating(before))LockUnknown("角色/地图范围变化或任务超时，执行结果未确认；请重连核对。");
+  state.Retire();Refresh();
+ }
+ internal void Close(bool notifyServer=true)
+ {
+  var pending=state.Pending;
+  if(pending is not null&&Mutating(pending)){LockUnknown("已关闭任务窗口，之前操作结果仍未确认；请重连核对。");state.Retire();Refresh();return;}
+  var cancel=notifyServer?state.Close():null;if(!notifyServer)state.Retire();retainedPage=null;Refresh();if(cancel is not null)Send(cancel);
+ }
+ private void LockUnknown(string message){OutcomeUnknown=true;Notice=message;}
+ private static bool Mutating(NewTalkFamilyRequest r)=>r.Operation is NewTalkFamilyOperation.Execute or NewTalkFamilyOperation.Acknowledge;
+ private void Send(NewTalkFamilyRequest request)
+ {try{send(request);}catch{SendFailed(request.RequestId);throw;}}
+ private void Refresh()
+ {
+  Current=null;Dialogue=null;
+  if(!state.IsOpen||state.Definition is not{} d||OutcomeUnknown){Changed?.Invoke();return;}
+  if(state.Page is{} page)
+  {retainedPage=page;Dialogue=new(displayOwner,++displayRevision,d.QuestId,d.Title,page,false);Changed?.Invoke();return;}
+  if(state.Pending is{Operation:NewTalkFamilyOperation.Acknowledge}&&retainedPage is{} waitingPage)
+  {Dialogue=new(displayOwner,++displayRevision,d.QuestId,d.Title,waitingPage,true);Changed?.Invoke();return;}
+  var presentation=state.Presentation();if(!state.IsOpen){Changed?.Invoke();return;}
+  bool waiting=state.Pending is{} pending&&Mutating(pending);
+  NewSourceTaskFormAction? action=state.Capability?.Action switch{"Accept"=>NewSourceTaskFormAction.Accept,"Submit"=>NewSourceTaskFormAction.Submit,"Talk"=>NewSourceTaskFormAction.BeginTalk,_=>null};
+  string condition=$"来源NPC：{d.Publisher.Name} → {d.Verifier.Name}\n来源条件对白：{d.Pages.Length}页；资格仍由服务端核验。\n"+(state.Snapshot is{} s?$"服务端任务状态：{s.Phase}；当前条件进度 {s.Progress}/1":"正在读取真实角色与NPC的任务状态；尚未执行。");
+  string reward=$"来源奖励经验：{d.SourceExperience}（仅提交并获持久化回执才入账）"+(state.Snapshot is{} snap?$"\n同根任务累计已得：{snap.GenericExperience}；同根当前可用：{snap.RootExperience}":"");
+  Current=new(displayOwner,++displayRevision,d.QuestId,d.Title,condition,reward,null,action,presentation.CanExecute&&!waiting&&!OutcomeUnknown,waiting,OutcomeUnknown);
+  if(waiting&&state.Pending is{} request)displayRequests.Add(Current,new(request.RequestId));Changed?.Invoke();
+ }
+}

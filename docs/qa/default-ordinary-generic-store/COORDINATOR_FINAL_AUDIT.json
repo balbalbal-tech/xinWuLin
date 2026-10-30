@@ -1,0 +1,138 @@
+{
+  "passed": true,
+  "scope": "PURE actual Store/coordinator permissive-navigation fixture, not TCP death. No token or lease access; outer hashes checked, inner canonical hashes not recomputed.",
+  "chain": [
+    {
+      "root": 0,
+      "rootSha": "1107546103725bd1800d533c87705e18c04e89a39ab6193f2f8fce79b42bd2a5",
+      "connection": 0,
+      "map": 1,
+      "epoch": 1,
+      "hp": 100,
+      "life": 1,
+      "genericRootRevision": null,
+      "genericKind": null
+    },
+    {
+      "root": 1,
+      "rootSha": "2d6e68006e7f843612f30fe4ce07f8fd77d75927b29f6375e0ec1335f8735df3",
+      "connection": 1,
+      "map": 1,
+      "epoch": 2,
+      "hp": 100,
+      "life": 1,
+      "genericRootRevision": null,
+      "genericKind": null
+    },
+    {
+      "root": 2,
+      "rootSha": "a5ea1fdd2741d81d8e09a98fd0de792a61a647337cd02efeab733b28a0d57fdc",
+      "connection": 1,
+      "map": 1,
+      "epoch": 2,
+      "hp": 100,
+      "life": 1,
+      "genericRootRevision": 2,
+      "genericKind": "Genesis"
+    },
+    {
+      "root": 3,
+      "rootSha": "ae894bcc6e6f1d5d30dbb621cece7ba177aea57d418378486cb07a9e8825eeb2",
+      "connection": 1,
+      "map": 25,
+      "epoch": 3,
+      "hp": 100,
+      "life": 1,
+      "genericRootRevision": 2,
+      "genericKind": "Genesis"
+    },
+    {
+      "root": 4,
+      "rootSha": "a0b44c2df26ccceca036189f3813fdbb2218332560def9c3acf12afb40b56767",
+      "connection": 1,
+      "map": 1,
+      "epoch": 4,
+      "hp": 100,
+      "life": 1,
+      "genericRootRevision": 2,
+      "genericKind": "Genesis"
+    },
+    {
+      "root": 5,
+      "rootSha": "a0ee171e5688fd211d7780005fb8980e81d4a1802cf13cd7f5a39b85d306293c",
+      "connection": 1,
+      "map": 1,
+      "epoch": 4,
+      "hp": 100,
+      "life": 1,
+      "genericRootRevision": 5,
+      "genericKind": "Accept"
+    },
+    {
+      "root": 6,
+      "rootSha": "31f308477659f35ed7f10d6bcddeb0d7826bc93fee35f2745289bcd93e5c306c",
+      "connection": 1,
+      "map": 1,
+      "epoch": 4,
+      "hp": 0,
+      "life": 1,
+      "genericRootRevision": 5,
+      "genericKind": "Accept"
+    },
+    {
+      "root": 7,
+      "rootSha": "391ce1cc507c7b662ac1a3428342869d664427775b70074c088e10953e6e3d7b",
+      "connection": 1,
+      "map": 1,
+      "epoch": 5,
+      "hp": 0,
+      "life": 1,
+      "genericRootRevision": 5,
+      "genericKind": "Accept"
+    },
+    {
+      "root": 8,
+      "rootSha": "7a35066e4f2187f17db1707dfee968e81a67ad1404c13f59e016b5e16d2e7987",
+      "connection": 2,
+      "map": 1,
+      "epoch": 6,
+      "hp": 0,
+      "life": 1,
+      "genericRootRevision": 5,
+      "genericKind": "Accept"
+    },
+    {
+      "root": 9,
+      "rootSha": "5b827d8ceb6a83ebbd4090af98baa691c9d803d51b00804ed8d6038df4d71a25",
+      "connection": 2,
+      "map": 1,
+      "epoch": 7,
+      "hp": 0,
+      "life": 1,
+      "genericRootRevision": 5,
+      "genericKind": "Accept"
+    },
+    {
+      "root": 10,
+      "rootSha": "93447f01f53a2bdc9deeaa65f2d691efc38cc944acfc5b52f98f91973d68f2cd",
+      "connection": 2,
+      "map": 1,
+      "epoch": 7,
+      "hp": 100,
+      "life": 2,
+      "genericRootRevision": 5,
+      "genericKind": "Accept"
+    },
+    {
+      "root": 11,
+      "rootSha": "525e878b56a5f9648ab2f5d366ed906c6bdba66660b90ac4a978b5a72df83b86",
+      "connection": 2,
+      "map": 1,
+      "epoch": 7,
+      "hp": 100,
+      "life": 2,
+      "genericRootRevision": 11,
+      "genericKind": "RootResume"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><RepositoryRoot Condition="'$(RepositoryRoot)' == ''">$(MSBuildThisFileDirectory)../..</RepositoryRoot></PropertyGroup>
+ <ItemGroup><ProjectReference Include="$(RepositoryRoot)/server-business/All31ManualLevelAggregate/store/All31CombatAggregate.csproj" /></ItemGroup>
+</Project>

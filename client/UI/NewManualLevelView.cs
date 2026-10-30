@@ -6,13 +6,13 @@ public partial class NewManualLevelView:Control
  private readonly NewManualLevelViewModel model=new();private Button? confirm;private Label? status;public bool IsOpen=>model.IsOpen||status is not null;
  public event Action? Closed;
  public override void _Ready(){Ui.Fill(this);MouseFilter=MouseFilterEnum.Ignore;}
- public void ResetAuthenticatedSession(long connection){ClearPanel();model.ResetAuthenticatedSession(connection);}
+ public void ResetAuthenticatedSession(long connection,bool normalGeneric=false){ClearPanel();model.ResetAuthenticatedSession(connection,normalGeneric);}
  public void Show(NewManualLevelSnapshot snapshot,Action<NewManualLevelIntent>? sink=null,NewManualLevelUiReceipt? currentReceipt=null)
  {
   ClearPanel();
   try
   {
-   NewManualLevelAssets.Ensure();model.Show(snapshot,sink,currentReceipt);long generation=model.Generation;
+   model.Show(snapshot,sink,currentReceipt);NewManualLevelAssets.Ensure();long generation=model.Generation;
    var panel=SourcePrefabView.Create(this,"LegacyManuallevelupForm",true);panel.Name="NewManualLevelSourcePanel";panel.ShowRoot();panel.SetLegacyLayerOffset(1000);
    panel.SetMeta("manual_level_policy",snapshot.Policy);panel.SetMeta("manual_level_table_sha256",snapshot.TableSha256);panel.SetMeta("manual_level_server_level",snapshot.Level);panel.SetMeta("manual_level_available",snapshot.Available);panel.SetMeta("manual_level_spent",snapshot.Spent);panel.SetMeta("manual_level_earned",snapshot.Earned);panel.SetMeta("manual_level_original_opcode",622);
    // Original fields remain in original layout. Current-value field explicitly means NEW available balance.

@@ -46,6 +46,9 @@ public sealed partial class FreshCombatQuestStore
  {if(family is null)return;family.RequireOwned(d);if(field||p is not null||career2Test||maps is not null)throw new InvalidDataException("talk_family_creation_not_combined_with_other_profile");}
  private static int RequiredCreatedCareer(Marker m,G.Deployment? d)
  {
+  if(m.Profile==OrdinaryPlayerLifeProfile&&d is not null)
+  {if(m.SchemaVersion!=12||m.OrdinaryCreatedCareer is not(1 or 2))throw new InvalidDataException("ordinary_creation_marker_binding");return m.OrdinaryCreatedCareer.Value;}
+  if(m.OrdinaryCreatedCareer is not null)throw new InvalidDataException("ordinary_creation_foreign_marker");
   if(m.GenericCreatedCareer is{} career)
   {if(d is null||career is not(2 or 3)||m.Profile!=GenericTalkFamilyFreshPolicy.Family+":"+GenericTalkFamilyFreshPolicy.IdentityFor(d.Sha256,career))throw new InvalidDataException("talk_family_marker_creation_binding");return career;}
   if(m.Profile.StartsWith(GenericTalkFamilyFreshPolicy.Family+":",StringComparison.Ordinal))throw new InvalidDataException("talk_family_marker_creation_missing");

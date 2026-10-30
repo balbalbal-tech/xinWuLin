@@ -3,6 +3,7 @@ public static class NewManualLevelUiSource
 {
  public const string Policy="NEW-explicit-single-level-deduction-v1-20261026";
  public const string Schema="NEW-manual-level-ledger-fresh-v1";
+ public const string NormalSchema="NEW-ordinary-generic-manual-level-ledger-v1";
  public const string TableSha256="7966e93cca571e0a9601e0bf4e669813dd67a7eb2e27c0eb5bec4a2eaef415b9";
  public const string Notice="NEW测试规则：手动逐级扣除可用经验；原GS扣除规则未知。只确认服务端已持久化的等级，不增加HP/属性，不导入旧存档。";
 }
@@ -14,6 +15,7 @@ public sealed record NewManualLevelIntent(NewManualLevelScope Scope,string Capab
 public sealed class NewManualLevelViewModel
 {
  private readonly TimeProvider clock;private readonly HashSet<string> retired=new(StringComparer.Ordinal);private long shownAt,connection;
+ private string expectedSchema=NewManualLevelUiSource.Schema;
  private Action<NewManualLevelIntent>? sink;private NewManualLevelSnapshot? last;
  public NewManualLevelSnapshot? Snapshot{get;private set;}
  public bool IsOpen=>Snapshot is not null;
@@ -22,11 +24,11 @@ public sealed class NewManualLevelViewModel
  public NewManualLevelViewModel(TimeProvider? time=null){clock=time??TimeProvider.System;}
  private static bool Hex(string? s)=>s?.Length==64&&s.All(c=>c is >= '0' and <= '9' or >= 'a' and <= 'f');
  private static bool ValidScope(NewManualLevelScope s)=>!string.IsNullOrWhiteSpace(s.CharacterId)&&s.Connection>0&&s.MapId>0&&s.MapEpoch>0&&s.PoseRevision>=0&&s.AggregateRevision>=0&&Hex(s.AggregateSha256);
- public void ResetAuthenticatedSession(long generation){if(generation<=connection)throw new InvalidDataException("manual_level_new_authenticated_session_required");Close();connection=generation;Locked=false;retired.Clear();last=null;}
+ public void ResetAuthenticatedSession(long generation,bool normalGeneric=false){if(generation<=connection)throw new InvalidDataException("manual_level_new_authenticated_session_required");Close();connection=generation;expectedSchema=normalGeneric?NewManualLevelUiSource.NormalSchema:NewManualLevelUiSource.Schema;Locked=false;retired.Clear();last=null;}
  public void Show(NewManualLevelSnapshot s,Action<NewManualLevelIntent>? onConfirm=null,NewManualLevelUiReceipt? currentReceipt=null)
  {
   if(Locked)throw new InvalidDataException("manual_level_unknown_requires_reconnect");
-  if(!ValidScope(s.Scope)||s.Scope.Connection!=connection||s.Schema!=NewManualLevelUiSource.Schema||s.Policy!=NewManualLevelUiSource.Policy||s.TableSha256!=NewManualLevelUiSource.TableSha256||s.Level is <1 or >120||s.Earned<0||s.Spent<0||s.Available<0||s.Spent>s.Earned||s.Available!=s.Earned-s.Spent||s.Level<120&&s.NextCost is not >0||s.Level==120&&(s.NextCost is not null||s.Capability.Length>0)||s.Capability.Length>256||s.Capability.Length>0&&s.ExpiresAfterMilliseconds is <=0 or >10000)throw new InvalidDataException("manual_level_ui_snapshot_scope");
+  if(!ValidScope(s.Scope)||s.Scope.Connection!=connection||s.Schema!=expectedSchema||s.Policy!=NewManualLevelUiSource.Policy||s.TableSha256!=NewManualLevelUiSource.TableSha256||s.Level is <1 or >120||s.Earned<0||s.Spent<0||s.Available<0||s.Spent>s.Earned||s.Available!=s.Earned-s.Spent||s.Level<120&&s.NextCost is not >0||s.Level==120&&(s.NextCost is not null||s.Capability.Length>0)||s.Capability.Length>256||s.Capability.Length>0&&s.ExpiresAfterMilliseconds is <=0 or >10000)throw new InvalidDataException("manual_level_ui_snapshot_scope");
   if(last is{} seen&&(s.Scope.CharacterId!=seen.Scope.CharacterId||s.Scope.AggregateRevision<seen.Scope.AggregateRevision||s.Scope.MapEpoch<seen.Scope.MapEpoch||s.Scope.MapEpoch==seen.Scope.MapEpoch&&(s.Scope.MapId!=seen.Scope.MapId||s.Scope.PoseRevision<seen.Scope.PoseRevision)||s.Scope.AggregateRevision==seen.Scope.AggregateRevision&&(s.Scope.AggregateSha256!=seen.Scope.AggregateSha256||s.Level!=seen.Level||s.Earned!=seen.Earned||s.Spent!=seen.Spent||s.Available!=seen.Available||s.NextCost!=seen.NextCost)))throw new InvalidDataException("manual_level_late_or_equivocated_snapshot");
   if(currentReceipt is{} proof&&(proof.Scope!=s.Scope||!proof.PersistenceAcknowledged||!Hex(proof.SpendReceiptSha256)||proof.FromLevel<1||proof.ToLevel!=proof.FromLevel+1||proof.ToLevel!=s.Level||proof.Amount<=0))throw new InvalidDataException("manual_level_current_receipt_scope");
   if(Snapshot is{} old)Retire(old.Capability);

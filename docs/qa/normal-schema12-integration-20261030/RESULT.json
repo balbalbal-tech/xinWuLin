@@ -1,0 +1,58 @@
+{
+  "result": "PASS",
+  "scope": "Clean source-only same-tree full Client and Host Rebuild of 36 merged normal schema12 production files; not new gameplay, Windows or renderer acceptance",
+  "sourceInputCount": 3333,
+  "sourceInputBytes": 67102776,
+  "stageBytesAfterBuild": 259994658,
+  "targetUnder350MiB": true,
+  "copiedMaps": false,
+  "copiedOldBuildOutputs": false,
+  "sourceConflicts": 32,
+  "productionCount": 36,
+  "receipts": {
+    "client": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 102.41,
+      "peak_group_rss_kib": 3520408,
+      "peak_process_rss_kib": 3339788,
+      "command": [
+        "dotnet",
+        "build",
+        "/workspace/scratch/82170c2f696a/recovery-2350/integration-normal-schema12/stage/client/Jianxia2.Client.csproj",
+        "-t:Rebuild",
+        "-m:1",
+        "-nodeReuse:false",
+        "-p:UseSharedCompilation=false",
+        "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+        "--nologo"
+      ]
+    },
+    "host": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 157.79,
+      "peak_group_rss_kib": 1842132,
+      "peak_process_rss_kib": 1401220,
+      "command": [
+        "dotnet",
+        "build",
+        "/workspace/scratch/82170c2f696a/recovery-2350/integration-normal-schema12/stage/server-business/Online/Jianxia2.BusinessHost.csproj",
+        "-t:Rebuild",
+        "-m:1",
+        "-nodeReuse:false",
+        "-p:UseSharedCompilation=false",
+        "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+        "--nologo"
+      ]
+    }
+  },
+  "dllSha256": {
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll": "538c45352bb9a67db21ddf4cca5978f711f27748e9c818ef8c86febfd0251f18",
+    "server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll": "96468a4508c26be840c44cad3b262fa661e90976e2c4b7a4721adaeb4f9a7c77",
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll": "7c1f728ba924f1746f9f271d9430feacf9448dca849de1fda8527bbfd865c3bc",
+    "server-business/Online/bin/Debug/net8.0/Jianxia2.Shared.dll": "7c1f728ba924f1746f9f271d9430feacf9448dca849de1fda8527bbfd865c3bc"
+  },
+  "baseChoice": "Client/components from ui-normal-quest/stage; server/shared/runtime/Store/config from normal-manual-ledger/stage; 8 publication manifests in review order; manual Host/protocol overrides foundation; no reinspect draft",
+  "readmeSha256": "60a9272d603679fd9077f63810282402a2e4ceec0c6a68a90392094ac5d4b58c"
+}

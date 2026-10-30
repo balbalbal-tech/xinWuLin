@@ -12,7 +12,7 @@ public sealed record OrdinaryPlayerLife(long LifeSequence,long HealthRevision,in
 public sealed partial class FreshCombatQuestStore
 {
  public const string OrdinaryPlayerLifeProfile="NEW-all31-ordinary-player-life-pose-fresh-v2";
- private static int SchemaFor(string profile,bool generic)=>profile==OrdinaryPlayerLifeProfile?11:generic?8:5;
+ private static int SchemaFor(string profile,bool generic)=>profile==OrdinaryPlayerLifeProfile?(generic?12:11):generic?8:5;
  public static FreshCombatQuestStore CreateOrdinaryPlayerLife(string directory,PinnedPolicy policy,QuestWorldPosition position,All31Registry registry,TimeProvider? clock=null)=>CreateInternal(directory,policy,position,registry,clock,false,ordinaryLife:true);
  public static FreshCombatQuestStore OpenOrdinaryPlayerLife(string directory,PinnedPolicy policy,All31Registry registry,IQuestStoreFaultInjector? faults=null,TimeProvider? clock=null)=>OpenInternal(directory,policy,registry,faults,clock,false,ordinaryLife:true);
  private OrdinaryPlayerLife RequirePlayerLife(AggregateLease owner,CombatQuestSnapshot expected,long life,long health)
@@ -78,7 +78,7 @@ public sealed partial class FreshCombatQuestStore
   {
    var record=Parse<CommitRecord>(ReadFile(directory,Path.GetFileName(path),4096));var bytes=ReadFile(directory,record.AggregateFile,MaximumAggregateBytes);
    if(Codec.Hash(bytes)!=record.AggregateSha256)throw Conflict("ordinary_player_life_history_hash");var a=Parse<Aggregate>(bytes);
-   if(a.StoreRevision!=record.Sequence||a.Profile!=marker.Profile||a.SchemaVersion!=11||a.CharacterId!=marker.CharacterId)throw Conflict("ordinary_player_life_history_scope");
+   if(a.StoreRevision!=record.Sequence||a.Profile!=marker.Profile||a.SchemaVersion!=SchemaFor(marker.Profile,marker.GenericDeploymentSha256 is not null)||a.CharacterId!=marker.CharacterId)throw Conflict("ordinary_player_life_history_scope");
    ValidatePlayerLifeTransition(previous,a);ValidateOrdinaryPoseHistoryTransition(directory,previous,a);
    if(previous?.PlayerLife?.Hp==0&&a.PlayerLife==previous.PlayerLife)ValidateDeadWorldTransition(directory,previous,a);
    if(previous?.PlayerLife?.Hp>0&&a.PlayerLife!.Hp==0)deathEpoch=a.Position.MapEpoch;
