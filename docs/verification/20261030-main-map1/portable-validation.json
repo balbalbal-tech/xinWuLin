@@ -1,0 +1,33 @@
+{
+  "projects": [
+    "MainMap1Probe.csproj",
+    "HostOnly/MainHostOnly.csproj"
+  ],
+  "build": "PASS",
+  "warnings": 0,
+  "errors": 0,
+  "elapsedSeconds": 13.29,
+  "peakGroupRssKiB": 379744,
+  "pythonSyntax": "PASS",
+  "resourcePreflight": {
+    "passed": true,
+    "inputs": 753
+  },
+  "watchdogCleanup": {
+    "passed": true,
+    "checks": [
+      {
+        "case": "normal",
+        "exit": 0,
+        "ownedChildNotRunning": true
+      },
+      {
+        "case": "timeout",
+        "exit": 124,
+        "ownedChildNotRunning": true
+      }
+    ]
+  },
+  "portableWrapperEndToEnd": "NOT_RUN",
+  "historicalActualMain": "run8 PASS, independently audited; exact frozen production DLL only"
+}

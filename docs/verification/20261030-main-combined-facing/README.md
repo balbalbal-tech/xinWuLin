@@ -1,0 +1,9 @@
+# Combined latest Client and near-facing Host Main verification
+
+Actual portable replay PASS51, 26.58 seconds end-to-end; engine and Host exit0, peak group RSS1,776,684KiB. Fresh save, real Business/Main scene, ordinary TCP authority and real mouse/Escape input; original map1/male1011/monster10001. Client `fae4aa9bb0e0190145d0060d7fe645f337890f2237cf5f20ef7ed0898423c1c9` includes Character, dialogue waiting and local NPC UI resource-failure isolation. Host `5de950c69996e66e3d267325583690f1a34165ae22a1da9a0a8b01db2c4ce2e5` includes authoritative close-range heading updates. All86 Host DLLs exactly matched the near-facing wire14 and stable lifecycle28 executions before launch.
+
+The existing 51-check flow passed without changes to the observer or production gates: actual ground-click approach, click monster/automatic approach/first hit, Escape, retreat, original run chase, second hit outside immutable source range. Attack pose revisions are observed rather than pinned to a tick-specific expected number. See result.json for actual requests and aligned pose observations.
+
+This is the combined Main pursuit regression for those exact DLLs, not Windows BAT, GPU visual quality, all31-map acceptance, or every UI interaction. It does not specifically prove the new near-range rotation on screen; that requires a dedicated close-range side-step scenario. Separate UI fault/Character and server near-facing tests retain their own scopes. Host setup uses the public QA API rather than the CLI visual completeness preflight. Secret token and READY contents are omitted.
+
+The unchanged portable support from docs/verification/20261030-main-map1 was used, with753 frozen resource/config inputs. Historical run8 and the newer-client/older-Host report remain separate and unchanged. Independent Store root-chain audit is requested separately.

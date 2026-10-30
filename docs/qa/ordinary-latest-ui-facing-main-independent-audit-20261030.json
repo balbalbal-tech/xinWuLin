@@ -1,0 +1,80 @@
+{
+  "auditStatus": "PASS",
+  "mainScenarioPassed": true,
+  "mainScenarioError": "",
+  "classification": "actual-Business-scene-Main-real-Host-real-input-original-map1-assets-headless-no-BAT-Windows-all31-visual-claim",
+  "scope": "actual latest UI Client plus near-facing Host; map1 only; not an active character panel interaction",
+  "chain": {
+    "status": "PASS",
+    "mode": "read-only committed prefix; no store Open, lease or fsync",
+    "committedPrefixCount": 32,
+    "lastCommit": {
+      "sequence": 31,
+      "commitSha256": "861ce530438e351c3f7ceb49935a91b52bfc1beb9239cfb9bd163143c81c5fbc",
+      "aggregateSha256": "2f11a8d0c1734795ce4ce856e35717174297440bacaf12dca106853a43855fa4",
+      "rootBytes": 1920
+    },
+    "events": {
+      "poseOnlyCommits": 12,
+      "changedPoseRows": 12,
+      "damage": 2,
+      "respawn": 0,
+      "entryReset": 1,
+      "playerDeath": 0,
+      "playerRevive": 0
+    },
+    "uniqueHealthPayloads": 3,
+    "largestHealthPayloadBytes": 217396,
+    "registrySha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990",
+    "exactSourceRegistryCompared": true,
+    "limitations": [
+      "Does not execute navigation or infer geometry admission from coordinates",
+      "Does not recompute C# logical receipt hashes; verifies persisted content-address SHA256 chain",
+      "Original source-row comparison performed only when --registry supplies the SHA256-pinned source file"
+    ]
+  },
+  "clientResultSha256": "bdff68287507f33168693ea652acd3811f9c6eb7f357310561867d32c033ec67",
+  "entityId": 100013186,
+  "actualClientRequestCount": 2,
+  "committedTargetDamageCount": 2,
+  "playerHpPath": [
+    100,
+    75
+  ],
+  "worldPositionTransitionsIncludingEntry": 16,
+  "maximumPersistedPoseStepXZ": 0.4000000000000015,
+  "clientPoseObservationsMatchedToPersistedRoots": 13,
+  "observationsWithOriginalRunAndMatchingActorXZ": 9,
+  "finalTargetHp": 50,
+  "finalPlayerHp": 75,
+  "finalPoseRevision": 13,
+  "finalMoving": false,
+  "finalOwnerDistanceFromImmutableSourceXZ": 5.300000392779186,
+  "limitations": [
+    "A valid journal does not make the overall Main scenario pass; honor mainScenarioPassed and its exact error",
+    "Observed client pose/actor values come from the actual engine result; no screenshot or Windows/BAT acceptance inferred",
+    "No token/lease read and no Store Open on this save",
+    "Map geometry is not re-executed by this reader",
+    "No respawn/revive or moving-at-fatal-frame inferred unless explicitly present in the timeline"
+  ],
+  "requestProof": {
+    "status": "PASS",
+    "requestCount": 2,
+    "exactCommittedRequestPoseRevisions": [
+      1,
+      12
+    ],
+    "exactCommittedRequestTargetRevisions": [
+      1,
+      2
+    ],
+    "secondHitActualRuntimeDistanceXZ": 1.3000003927792059,
+    "ownerDistanceFromImmutableSourceXZ": 5.300000392779186,
+    "scope": "latest UI plus near-facing Host Main wire DTO to committed runtimeHit; no independent navigation replay"
+  },
+  "actualBinaries": {
+    "client": "fae4aa9bb0e0190145d0060d7fe645f337890f2237cf5f20ef7ed0898423c1c9",
+    "host": "5de950c69996e66e3d267325583690f1a34165ae22a1da9a0a8b01db2c4ce2e5",
+    "resources": 753
+  }
+}

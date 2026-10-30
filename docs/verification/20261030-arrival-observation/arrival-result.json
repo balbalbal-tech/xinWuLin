@@ -1,0 +1,106 @@
+{
+  "passed": true,
+  "checks": 42,
+  "scope": "actual-original-source-Actor-fixture-snapshots-no-new-production-change-not-Main-TCP",
+  "rows": [
+    {
+      "fps": 30,
+      "reachedFrame": 4,
+      "idleFrame": 5,
+      "stationaryRunFrames": 1,
+      "blendSeconds": 0.04,
+      "samples": [
+        {
+          "frame": 4,
+          "position": "(0.4, 0, 0)",
+          "clip": "run",
+          "moving": true
+        },
+        {
+          "frame": 5,
+          "position": "(0.4, 0, 0)",
+          "clip": "idle",
+          "moving": false
+        },
+        {
+          "frame": 6,
+          "position": "(0.4, 0, 0)",
+          "clip": "idle",
+          "moving": false
+        },
+        {
+          "frame": 7,
+          "position": "(0.4, 0, 0)",
+          "clip": "idle",
+          "moving": false
+        }
+      ]
+    },
+    {
+      "fps": 60,
+      "reachedFrame": 9,
+      "idleFrame": 10,
+      "stationaryRunFrames": 1,
+      "blendSeconds": 0.04,
+      "samples": [
+        {
+          "frame": 9,
+          "position": "(0.39999998, 0, 0)",
+          "clip": "run",
+          "moving": true
+        },
+        {
+          "frame": 10,
+          "position": "(0.4, 0, 0)",
+          "clip": "idle",
+          "moving": false
+        },
+        {
+          "frame": 11,
+          "position": "(0.4, 0, 0)",
+          "clip": "idle",
+          "moving": false
+        },
+        {
+          "frame": 12,
+          "position": "(0.4, 0, 0)",
+          "clip": "idle",
+          "moving": false
+        }
+      ]
+    },
+    {
+      "fps": 144,
+      "reachedFrame": 23,
+      "idleFrame": 24,
+      "stationaryRunFrames": 1,
+      "blendSeconds": 0.04,
+      "samples": [
+        {
+          "frame": 23,
+          "position": "(0.4, 0, 0)",
+          "clip": "run",
+          "moving": true
+        },
+        {
+          "frame": 24,
+          "position": "(0.4, 0, 0)",
+          "clip": "idle",
+          "moving": false
+        },
+        {
+          "frame": 25,
+          "position": "(0.4, 0, 0)",
+          "clip": "idle",
+          "moving": false
+        },
+        {
+          "frame": 26,
+          "position": "(0.4, 0, 0)",
+          "clip": "idle",
+          "moving": false
+        }
+      ]
+    }
+  ]
+}
