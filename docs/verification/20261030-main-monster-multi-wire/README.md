@@ -1,0 +1,9 @@
+# Read-only wire evidence: sibling reaction rebaseline defect
+
+Actual originalBusiness f2085b/aa6a pair, run4 gameplayPASS75, wrapper43.89s. Same real A/B mouse attacks, perpendicular retreat, third A hit, naturaldeath/originalrevive as prior run3. No production changes. Additional child observer priority-100 snapshots public Incoming.ToArray before actualMain priority0; never removes/reorders/injects a packet. Render observer priority100 captures actual Actor. Snapshot observers can miss packets arriving between observer andMain; the crucial sequence below IS fully captured and ordered, not a claim of exhaustive transport capture.
+
+Observedqueue order253 thirdAttack Committed;254–260 healthcombat3/checkpoint02b9… sevenpages;261–267 Fullpose11/base0 sevenpages(all210originalrows, selectedA/B recorded);268 reaction3 forA. At19.344/order269/frame251 the next actual pose is **Full=false,Base11→Pose12**, samecombat3/checkpoint; selectedB source segment0.4m. Raw page metadata/rowcount retained, unrelated NPC rows omitted intentionally.
+
+PostMainframe250 queueRetired=true after appliedreaction, B atpreviousleg endpoint. Frame251 ordinarydelta is used as freshbaseline, ActorB moves0.400002m inactualdelta0.053283s withpending0, then2sampleframes runinplace. This identifies redundant reaction-alltracks retirement as the displaypath causing nextdelta snap, separate from required healthFull admission. It does not authorize weakening health/owner/epoch/native checks. Fifth owner prepares isolated localizedreaction fix; current release remains frozen.
+
+Bothmonsters truly pursued earlier; thirdhit A50/B75 unchanged. Gameplay75 is notsmoothnessPASS. No screenshot/pixel/WindowsFPS claim. Complete86Host+6Client compared bytewise; cleanexit/HostStopped and unchangedbudget. Originalsource/save/log remain.

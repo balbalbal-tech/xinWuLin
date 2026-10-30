@@ -1,0 +1,9 @@
+# Actual two-monster gameplay / display defect observation
+
+Run3 gameplay PASS75, wrapper37.39s, original Business/default f2085b Client + unchanged aa6a Host. This is NOT a smoothness pass. Fresh legitimateCareer1/map1, source1087 original monster10001 pair A100013186/B100013187. Actual mouse hitA75, mouse hitB75, real perpendicular retreat, both authority rows observed Moving; normal retreatTerminal, real pointerA again/auto-approach commitsA50 while B75. Naturalretaliationdeath/originalRelifeButton/normalMove leavesplayer100/A50/B75 XP0. Store46roots independent. No artificial HP/pose/damage/directRPC.
+
+Actual observed defect: A thirdrequest18.596s uses rawpose11; at18.652 healthA50/B75 and reaction3 retires entirequeue, B remains oldcoordinate55.684265,-25.421468, pending0/waitingtrue. At18.700 pose12 rebaseline moves untouchedB to56.024073,-25.524365 in one displayframe,0.35505m withdelta0.03558s. B had already stopped rawMoving atpose11; both were moving earlier17.968. Thus this documents a nonattacked sibling snap after reaction, not proof B remained moving at impact. Full-vs-delta wire metadata requires next dedicated observer run; no unjustified deletion of necessaryhealth admission.
+
+Run1 failed: thirdrequest did not commit while moving, naturaldeath; root audit onlyA/Bfirsthits, rejectionreason unknown (do not assert cooldown/stalepose). Run2 failed: retreat towardA did not establish simultaneouschase; naturaldeath. Run3 uses actual perpendicular retreat and normalTerminal, not changed game gates. Failedsources/results retained. Candidateproduction unchanged.
+
+All86Host+6Client matched executionphysicalDLL. Rawframes includequeue retired/pending/position/latest/received andhealth/life. No screenshot/pixel/WindowsFPS claim, originalbudgets unchanged. Next wire-only observer independently clarifies requiredFull vs redundantReaction retirement; this frozen run3 remains unchanged.

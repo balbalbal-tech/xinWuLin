@@ -54,6 +54,13 @@ public partial class NewConfiguredWorldMain
    if(all31Client.Published.TryGetValue(pair.Key,out var hp)&&ordinaryPose.TryPose(owner,pair.Key,hp.Generation,hp.TargetRevision,FieldAiNow,out var pose,out _)&&pose is not null)
     TryApplyOrdinarySegmentView(owner,pose);
  }
- private void RetireOrdinarySegmentForReaction(){if(ordinarySegmentReplay is not null){ordinarySegmentReplay.Retire();ordinarySegmentNeedsBaseline=true;}}
+ private void RetireOrdinarySegmentForReaction(NewConfiguredOrdinaryReaction reaction,NewConfiguredAll31HealthRow hp)
+ {
+  if(ordinarySegmentReplay is null)return;
+  // Health/root replacement already retires ALL tracks until its new complete full.
+  // Only this additional applied reaction may suspend one current-root entity.
+  if(!ordinarySegmentNeedsBaseline&&CurrentOrdinaryPoseOwner is{} owner&&ordinarySegmentReplay.RetireEntity(owner,reaction,hp))return;
+  ordinarySegmentReplay.Retire();ordinarySegmentNeedsBaseline=true;
+ }
  private void ClearOrdinarySegmentReplay(){ordinarySegmentReplay?.Invalidate();ordinarySegmentReplay=null;ordinarySegmentOwner=null;ordinarySegmentNeedsBaseline=false;}
 }

@@ -15,9 +15,9 @@ public sealed class NewOrdinaryMonsterSegmentReplay
  sealed class Track
  {
   internal NewOrdinaryMonsterPoseRow Latest;internal Point Position;internal Queue<Sample> Points=new();
-  internal double Wait,Received,DisplayHeading;internal double? FacingOverride;internal bool Started,Waiting,Moved;
+  internal double Wait,Received,DisplayHeading;internal double? FacingOverride;internal bool Started,Waiting,Moved,ReactionPaused;
   internal Track(NewOrdinaryMonsterPoseRow row,double now){Latest=row;Position=P(row);Received=now;DisplayHeading=row.Heading;}
-  internal Track Copy()=>new(Latest,Received){Position=Position,Points=new(Points),Wait=Wait,Started=Started,Waiting=Waiting,Moved=Moved,DisplayHeading=DisplayHeading,FacingOverride=FacingOverride};
+  internal Track Copy()=>new(Latest,Received){Position=Position,Points=new(Points),Wait=Wait,Started=Started,Waiting=Waiting,Moved=Moved,DisplayHeading=DisplayHeading,FacingOverride=FacingOverride,ReactionPaused=ReactionPaused};
  }
  Dictionary<uint,Track> tracks=new();readonly NewOrdinaryMonsterPoseOwner owner;bool invalidated,verifying;
  void NoReentry(){if(verifying)throw new InvalidOperationException("monster_replay_verification_reentry");}
@@ -63,7 +63,7 @@ public sealed class NewOrdinaryMonsterSegmentReplay
    bool valid;try{verifying=true;valid=from.Y==to.Y&&distance<=MaximumSegment&&(distance<=1e-9||verifiedSegment(from,to));}catch{Retire();throw;}finally{verifying=false;}
    if(retired||invalidated)return false; // Retirement from a validation callback wins over this batch.
    if(!valid){Retire();return false;}
-   var t=old.Copy();t.Latest=row;t.Received=now;t.FacingOverride=distance<=1e-9?row.Heading:null;
+   var t=old.Copy();t.ReactionPaused=false;t.Latest=row;t.Received=now;t.FacingOverride=distance<=1e-9?row.Heading:null;
    if(t.Waiting){t.Position=to;t.Points.Clear();t.Waiting=false;t.Started=false;t.Wait=0;}
    else if(distance>1e-9)
    {
@@ -79,7 +79,7 @@ public sealed class NewOrdinaryMonsterSegmentReplay
  }
  public bool TryView(uint entity,out View view)
  {
-  view=default;if(retired||!tracks.TryGetValue(entity,out var t))return false;
+  view=default;if(retired||!tracks.TryGetValue(entity,out var t)||t.ReactionPaused)return false;
   double heading=t.FacingOverride??(t.Moved?t.DisplayHeading:t.Points.TryPeek(out var segment)?segment.Heading:t.Latest.Heading);
   view=new(t.Position,heading,!t.Waiting&&(t.Points.Count>0||t.Moved||t.Latest.Moving&&clock-t.Received<NewOrdinaryMonsterPoseClientState.MovingLeaseMilliseconds),t.Points.Count,t.Waiting);return true;
  }
@@ -108,6 +108,23 @@ public sealed class NewOrdinaryMonsterSegmentReplay
    t.Moved=t.Position!=before;
    if(t.Points.Count==0&&!t.Latest.Moving)t.Started=false;
   }
+ }
+ // Caller has already admitted and applied this reaction. This narrows only the
+ // extra display retirement AFTER the mandatory new-health full baseline.
+ // It never renews leases, edits authoritative rows, or revives a retired global root.
+ public bool RetireEntity(NewOrdinaryMonsterPoseOwner current,NewConfiguredOrdinaryReaction reaction,NewConfiguredAll31HealthRow hp)
+ {
+  NoReentry();
+  if(invalidated||retired||!NewOrdinaryMonsterPoseClientState.SameOwner(owner,current)||
+   reaction.Version!=1||reaction.ConnectionGeneration!=owner.ConnectionGeneration||reaction.MapId!=owner.MapId||reaction.MapEpoch!=owner.MapEpoch||
+   reaction.WorldRevision!=world||reaction.CombatRevision!=combat||reaction.Checkpoint!=checkpoint||reaction.CombatInstanceId!=owner.InstanceId||
+   reaction.TargetCharacterId!=owner.CharacterId||reaction.ReactionSequence<1||
+   !tracks.TryGetValue(reaction.EntityId,out var t)||reaction.EntityId!=hp.EntityId||
+   reaction.Generation!=t.Latest.Generation||reaction.Generation!=hp.Generation||
+   reaction.TargetRevision!=t.Latest.TargetRevision||reaction.TargetRevision!=hp.TargetRevision||
+   hp.LifeId!=t.Latest.LifeId||hp.Hp<=0||reaction.Hp!=hp.Hp)return false;
+  t.Points.Clear();t.Waiting=true;t.ReactionPaused=true;t.Started=false;t.Moved=false;t.Wait=0;t.FacingOverride=null;
+  return true;
  }
  // Health/root replacement, player death, monster death/life change, re-entry and
  // receive retirement call this BEFORE any further animation/transform consumption.

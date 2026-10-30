@@ -1,0 +1,9 @@
+# NEW ordinary reaction: local display suspension
+
+This patch narrows only the extra display retirement after an admitted and actually applied reaction. Health/checkpoint changes still retire the entire display until a complete new pose full is admitted. No authority rows, attack position/revision, protocol or Store changes.
+
+The actual two-monster run4 observed new health combat3, Full pose11 (orders261–267), reaction A (268), then ordinary same-health delta base11→12 (269). Whole-display retirement made the bystander B jump .400002m in .05328s. This is distinct from required new-health baseline reset.
+
+RetireEntity checks exact owner, world, combat/checkpoint, instance, character, entity generation and target health revision, life identity and living HP. It preserves all other tracks and leases plus the global delta base. The target cannot render an old queued heading while its reaction owns presentation. Its next included row must still pass normal atomic global-batch and native segment validation before a target-only baseline; omitted target stays suspended. Invalid local requests do not mutate tracks; Main invokes only after original admission+Actor application. Global loss of authority never uses this local operation to resume.
+
+Pure regression: 380 checks (333 existing +47 local), clean 7.79s. Includes scope/root/life/HP mismatches, bystander pending segments and no lease renewal, target omission, duplicate full no resurrection, reentry and resumed-target invalid-segment failclosed. The first private test stage missed an embedded config dependency and failed compilation; retained as component.log. Restored full previously verified stage input before clean component2 and full Client build. Actual post-patch Main acceptance is separately recorded, not inferred from these component checks.

@@ -1,0 +1,99 @@
+{
+  "passed": true,
+  "checks": 77,
+  "roots": 46,
+  "lifeTransitions": [
+    [
+      33,
+      100,
+      75,
+      1
+    ],
+    [
+      36,
+      75,
+      50,
+      1
+    ],
+    [
+      41,
+      50,
+      25,
+      1
+    ],
+    [
+      42,
+      25,
+      0,
+      1
+    ],
+    [
+      44,
+      0,
+      100,
+      2
+    ]
+  ],
+  "playerAttackRoots": [
+    [
+      14,
+      100013186,
+      25,
+      1
+    ],
+    [
+      23,
+      100013187,
+      25,
+      5
+    ],
+    [
+      38,
+      100013186,
+      25,
+      11
+    ]
+  ],
+  "finalHP": 100,
+  "targetHP": {
+    "100013186": 50,
+    "100013187": 75
+  },
+  "xp": 0,
+  "siblingObservation": {
+    "position": {
+      "ClientMapId": 1,
+      "RuntimeMapId": 1000001,
+      "MapEpoch": 2,
+      "Revision": 16,
+      "X": 57.167057037353516,
+      "Z": -25.88970375061035
+    },
+    "poses": [
+      {
+        "EntityId": 100013186,
+        "Generation": 1,
+        "LifeId": "7f3b89b4bcd846cdb8fde93d69fe61be:100013186:1",
+        "TargetRevision": 3,
+        "X": 57.706137474760986,
+        "Y": 0,
+        "Z": -25.65572788041506,
+        "Heading": -113.46218152737895,
+        "Moving": false
+      },
+      {
+        "EntityId": 100013187,
+        "Generation": 1,
+        "LifeId": "7f3b89b4bcd846cdb8fde93d69fe61be:100013187:1",
+        "TargetRevision": 2,
+        "X": 56.01349029017465,
+        "Y": 0,
+        "Z": -25.55912280771863,
+        "Heading": 105.990866568471,
+        "Moving": false
+      }
+    ],
+    "hp": 50
+  },
+  "scope": "Gameplay-only true Main local-reaction candidate 18589b/aa6a audit. Three real RuntimeHit commits with pre-root owner coordinate/world/pose identity, four natural counterattacks, normal revive and final Move. Sibling display first-delta speed-bound assertions are client lane observations; this audit proves unchanged gameplay authority, not visual smoothness. Outer commit/aggregate/map hashes checked, no credential/lease or original death nonce reads. No inner canonical digest recalculation."
+}

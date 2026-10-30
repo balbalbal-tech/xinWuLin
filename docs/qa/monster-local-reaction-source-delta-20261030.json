@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "baseline": "published monster release integration-monster-default/stage",
+  "candidate": "client/monster-reaction-local/stage",
+  "baselineProductionCsFiles": 2866,
+  "candidateProductionCsFiles": 2856,
+  "onlyChanged": [
+    "client/Business/New_ConfiguredWorldMain.OrdinaryReaction.cs",
+    "client/Business/New_ConfiguredWorldMain.OrdinarySegmentReplay.cs",
+    "client/World/NewOrdinaryMonsterSegmentReplay.cs"
+  ],
+  "omittedHostOnlyRuntimeSources": [
+    "runtime/MobileMetric/MetricAction.cs",
+    "runtime/MobileMetric/MetricNavigation.cs",
+    "runtime/MobileMetric/MetricNpcSlowAction.cs",
+    "runtime/MobileMetric/MetricProjection.cs",
+    "runtime/MobileSourceMovementOrder/New_DispatchProvenance.cs",
+    "runtime/MobileSourceMovementOrder/New_GlobalDrainClock.cs",
+    "runtime/MobileSourceMovementOrder/New_MovementSendOrder.cs",
+    "runtime/MobileWorldRegions/New_MobileSourcePointProjection.cs",
+    "runtime/MobileWorldRegions/New_MobileWorldRegionOwner.cs",
+    "runtime/MobileWorldRegions/New_MobileWorldRegionSet.cs"
+  ],
+  "clientAndSharedSourceComplete": true,
+  "scope": "Candidate is complete Client source build, not complete Host source tree. No source additions or other common-source changes. Existing candidate full Client100.91s used; Host source/build remains preserved baseline aa6a, no new Host build claimed."
+}

@@ -1,0 +1,99 @@
+{
+  "passed": true,
+  "checks": 75,
+  "roots": 48,
+  "lifeTransitions": [
+    [
+      33,
+      100,
+      75,
+      1
+    ],
+    [
+      35,
+      75,
+      50,
+      1
+    ],
+    [
+      43,
+      50,
+      25,
+      1
+    ],
+    [
+      44,
+      25,
+      0,
+      1
+    ],
+    [
+      46,
+      0,
+      100,
+      2
+    ]
+  ],
+  "playerAttackRoots": [
+    [
+      14,
+      100013186,
+      25,
+      1
+    ],
+    [
+      23,
+      100013187,
+      25,
+      5
+    ],
+    [
+      39,
+      100013186,
+      25,
+      11
+    ]
+  ],
+  "finalHP": 100,
+  "targetHP": {
+    "100013186": 50,
+    "100013187": 75
+  },
+  "xp": 0,
+  "siblingObservation": {
+    "position": {
+      "ClientMapId": 1,
+      "RuntimeMapId": 1000001,
+      "MapEpoch": 2,
+      "Revision": 16,
+      "X": 57.512245178222656,
+      "Z": -25.757780075073242
+    },
+    "poses": [
+      {
+        "EntityId": 100013186,
+        "Generation": 1,
+        "LifeId": "455178887da44df687bc2782c4311162:100013186:1",
+        "TargetRevision": 3,
+        "X": 57.88007720876297,
+        "Y": 0,
+        "Z": -25.60062147766351,
+        "Heading": -113.13490727221524,
+        "Moving": false
+      },
+      {
+        "EntityId": 100013187,
+        "Generation": 1,
+        "LifeId": "455178887da44df687bc2782c4311162:100013187:1",
+        "TargetRevision": 2,
+        "X": 56.2666895951443,
+        "Y": 0,
+        "Z": -25.50805653038636,
+        "Heading": 101.33701818086121,
+        "Moving": true
+      }
+    ],
+    "hp": 50
+  },
+  "scope": "Gameplay-only true Main run4 wire-diagnostic audit, separate from run3. Three real RuntimeHit commits with pre-root owner coordinate/world/pose identity, four natural counterattacks, normal revive and final Move. Sibling display rebaseline hitch remains observed; NOT smoothness acceptance. Outer commit/aggregate/map hashes checked, no credential/lease or original death nonce reads. No inner canonical digest recalculation."
+}

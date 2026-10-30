@@ -1,0 +1,49 @@
+{
+  "oldActualRun4": {
+    "step": 0.40000204436727166,
+    "delta": 0.053283333333333335,
+    "bound": 0.10666666666666667,
+    "speedBoundPassed": false
+  },
+  "candidateActual": {
+    "step": 0.23184108850053228,
+    "delta": 0.11592209523809524,
+    "bound": 0.23194419047619047,
+    "PoseRevision": 12,
+    "BasePoseRevision": 11,
+    "CombatRevision": 3,
+    "Checkpoint": "054d3200c6e5a2372f4f43e566bdb49e61dc58abd23df84f4b6512e677032883",
+    "previous": {
+      "X": 55.748253,
+      "Z": 25.483112
+    },
+    "current": {
+      "X": 55.971123,
+      "Z": 25.546982
+    },
+    "track": {
+      "reactionPaused": false,
+      "position": {
+        "X": 55.97112416940716,
+        "Y": 0,
+        "Z": -25.546981826553704
+      },
+      "latest": {
+        "EntityId": 100013187,
+        "Generation": 1,
+        "LifeId": "7f3b89b4bcd846cdb8fde93d69fe61be:100013187:1",
+        "TargetRevision": 2,
+        "X": 56.01349029017465,
+        "Y": 0,
+        "Z": -25.55912280771863,
+        "Heading": 105.990866568471,
+        "Moving": false
+      },
+      "pending": 1,
+      "waiting": false,
+      "started": true,
+      "received": 37680067.248534
+    }
+  },
+  "scope": "Same genuine input policy, live timings and source coordinates differ; not identical packet trace. Bounds use each actual process delta."
+}
