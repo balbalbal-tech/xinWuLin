@@ -1,0 +1,74 @@
+{
+  "result": "PASS",
+  "scope": "Actual original Godot bag/details controls with admitted synthetic inventory. No Main/TCP/Windows/server mutation claim.",
+  "products": [
+    {
+      "path": "client/UI/NewConfiguredSourceInventoryView.Details.cs",
+      "sha256": "99766780a2cf5e1fda846830c0447a6a4a7eb1dab89033e917e0fe40f836d356",
+      "gitBlob": "7adef7a4b11f48643df2f7eab5102ff4f7812bca",
+      "baseGitBlob": "3d4512d539aec7cef980836ebcefe86c71d52eb2"
+    },
+    {
+      "path": "client/UI/NewConfiguredSourceInventoryView.cs",
+      "sha256": "89ee7d905f1d4da399f5e43ca246771659d24f84a7549ee918f65d1dbe96abb5",
+      "gitBlob": "e99f6cad253ba76e1e34c93b4201abf6219660bd",
+      "baseGitBlob": "0d59db6e926f43e7205dea8b443972f29da83d4d"
+    }
+  ],
+  "sourceDelta": {
+    "base": "ui-world-map/full-client",
+    "changed": [
+      "client/UI/NewConfiguredSourceInventoryView.cs",
+      "client/UI/NewConfiguredSourceInventoryView.Details.cs"
+    ]
+  },
+  "fullBuild": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 101.16,
+    "peak_group_rss_kib": 3516096,
+    "peak_process_rss_kib": 3340972
+  },
+  "harnessBuild": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 3.01,
+    "peak_group_rss_kib": 339612,
+    "peak_process_rss_kib": 191800
+  },
+  "native": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 1.75,
+    "peak_group_rss_kib": 375200,
+    "peak_process_rss_kib": 375200
+  },
+  "checks": 18,
+  "engineErrors": 0,
+  "engineWarnings": 0,
+  "runtimeClientDllSha256": "8c9d23932cc40bb5dc4e4f1df026c42e21491e7ed5177f69653e1ecef3fa7419",
+  "copiedRuntimeMatchesFull": true,
+  "positiveControl": {
+    "log": "ui-inventory/baseline-engine.log",
+    "exit": 1,
+    "passed": 2,
+    "failure": "Missing detail JSON throws from real row pointer callback and leaves an unassigned SourcePrefabView child."
+  },
+  "preservedIntermediateFailures": [
+    {
+      "log": "ui-inventory/harness-precondition-engine.log",
+      "kind": "Harness expected a Chinese unknown marker; actual intended raw-key projection corrected before positive control."
+    },
+    {
+      "log": "ui-inventory/initial-engine.log",
+      "kind": "Initial pre-read prevented native orphan but catch lacked InvalidDataException; Godot ERROR and missing notice assertion. Explicit local catch type added and full build rerun."
+    }
+  ],
+  "limits": [
+    "Read-only adapter, not original Unity runtime execution.",
+    "Only JSON read/UTF8/syntax failure before allocation; valid-JSON invalid layouts, texture/font decoder and generic renderer exception safety are outside scope.",
+    "No item grants/use/equip permissions or server scope relaxation.",
+    "No complete backpack/gameplay capability claim."
+  ],
+  "resources": "inventory-detail-original-assets-20261030.json"
+}

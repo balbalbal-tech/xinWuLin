@@ -69,6 +69,7 @@ public partial class NewConfiguredSourceInventoryView : Control
   rows.TooltipText=string.Join("\n",visibleRows.Select(e=>$"{e.PlainLabel}\n{e.SourceDescription}"));
   PresentIcons(owner!,visibleRows);
   PresentDetailRows(owner,snapshot);
+  if(detailResourceNotice.Length>0)status.Text+="\n"+detailResourceNotice;
   previous.Disabled=page==0;next.Disabled=page+1>=pages;
  }
  private static bool SameIconOwner(NewInventoryClientOwner a,NewInventoryClientOwner b)=>ReferenceEquals(a.Transport,b.Transport)&&a.LocalGeneration==b.LocalGeneration&&a.ReceiveGeneration==b.ReceiveGeneration&&a.Source.CharacterId==b.Source.CharacterId&&a.Source.ConnectionGeneration==b.Source.ConnectionGeneration&&a.Source.MapId==b.Source.MapId&&a.Source.MapEpoch==b.Source.MapEpoch;

@@ -1,0 +1,21 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 original bag shows confirmed unknown-key rows without invented item identity
+PASS 2 actual original bag subtree mounted
+PASS 3 missing detail JSON does not leave an untracked original-form root
+PASS 4 local detail failure preserves admitted inventory and visible bag
+PASS 5 detail resource failure remains visible after render frames
+PASS 6 repeated missing-resource clicks allocate no orphan roots
+PASS 7 syntactically broken detail JSON remains local before native allocation
+PASS 8 same-session resource restore allows actual item-row click to open original tips
+PASS 9 original tips retains explicit read-only unknown item provenance
+PASS 10 original close returns to same confirmed bag without obsolete error
+PASS 11 actual next-page control still works
+PASS 12 second page item opens original details
+PASS 13 owner replacement retires bag and detail rather than retaining data
+PASS 14 changed-owner click plus missing resource cannot allocate or show old inventory
+PASS 15 invalid server owner plus missing local resource still rejects and retires model
+PASS 16 new admitted session does not inherit prior detail resource notice
+PASS 17 original bag close retires modal and confirmed model
+PASS 18 detail and paging issue no read request or gameplay action
+PASS TOTAL 18 ORIGINAL_INVENTORY_DETAILS

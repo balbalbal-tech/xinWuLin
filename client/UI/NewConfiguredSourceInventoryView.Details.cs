@@ -10,6 +10,7 @@ public partial class NewConfiguredSourceInventoryView
  private NewInventoryClientOwner? rowOwner,detailOwner;
  private int rowPage=-1,detailPage=-1;
  private long rowGeneration,detailGeneration;
+ private string detailResourceNotice="";
  public bool DetailOpen=>detail is not null;
  private void ExitDetails()
  {
@@ -21,6 +22,7 @@ public partial class NewConfiguredSourceInventoryView
  public void CloseTop(){if(DetailOpen)CloseDetail();else Close();}
  private void CloseDetail()
  {
+  detailResourceNotice="";
   detailGeneration=checked(detailGeneration+1);detailSnapshot=null;detailOwner=null;detailPage=-1;
   if(detail is{} old){detail=null;RemoveChild(old);old.QueueFree();}
   if(source is not null&&GodotObject.IsInstanceValid(source))source.Show();
@@ -59,7 +61,21 @@ public partial class NewConfiguredSourceInventoryView
  {
   CloseDetail();detailOwner=owner;detailSnapshot=snapshot;detailPage=page;long own=detailGeneration;
   var row=NewConfiguredInventoryItemProjection.FromConfirmedRow(key,quantity);
-  detail=SourcePrefabView.Create(this,"LegacyItemTips",exclusiveTextureLifetime:true);detail.ShowRoot();detail.MouseFilter=MouseFilterEnum.Stop;
+  // Read and parse this local asset before CreateFromJson allocates/attaches a
+  // native view. A missing or syntactically broken JSON must not strand an
+  // unassigned child. Protocol/snapshot/row validation stays outside this catch.
+  string json;
+  try
+  {
+   json=SourceUiResourceAssets.ReadJson("res://assets/ui/source/LegacyItemTips.json");
+   using var parsed=System.Text.Json.JsonDocument.Parse(json);
+  }
+  catch(Exception e)when(e is IOException or InvalidDataException or System.Text.Json.JsonException)
+  {
+   detailResourceNotice="详情资源不可用，请恢复客户端资源后重试（已确认库存不变）";
+   Render();return;
+  }
+  detail=SourcePrefabView.CreateFromJson(this,"LegacyItemTips",json,exclusiveTextureLifetime:true);detail.ShowRoot();detail.MouseFilter=MouseFilterEnum.Stop;
   foreach(var label in SourcePrefabView.Descendants(detail).OfType<Label>())SourcePrefabView.SetSourceText(label,"");
   foreach(var (_,button) in detail.Buttons()){button.Disabled=true;button.MouseFilter=MouseFilterEnum.Stop;button.FocusMode=FocusModeEnum.None;}
   foreach(string name in new[]{"$btnGrid?","$itemIcon","$miJiAttr","$LinshiEquipInfo","$LinshiAttList","$priceObj"})detail.SetVisible(name,false);
