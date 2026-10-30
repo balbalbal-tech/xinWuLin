@@ -55,7 +55,8 @@ public partial class NewConfiguredQuest1201Client:Control
         {
             if(scope is null||s!=scope||issued.Action!="BeginTalk"||value.Snapshot is not null||value.Page is not{} page)throw Bad("page_correlation");
             var envelope=new NewQuest1201TalkEnvelope(value.RequestId,s.CharacterId,ViewScope(s),true,new(page.DeliveryId,1201,value.PolicySha256,page.SourceGroupId,page.SourceDialogueId,page.PageIndex,page.PageCount,page.SourceText,page.SourceTextSha256,page.CompletionNonce,page.ExpiresAtUtc));
-            if(!dialogue.Show(envelope,ViewScope(s))){Invalidate();throw Bad("page_rejected");}return;
+            try { if(!dialogue.Show(envelope,ViewScope(s))){Invalidate();throw Bad("page_rejected");} }
+            catch(NewQuest1201PresentationException){LocalPresentationUnavailable();}return;
         }
         var snap=value.Snapshot??throw Bad("missing_snapshot");
         if(value.Page is not null||!Enum.TryParse<NewQuest1201ViewPhase>(snap.Phase,out var phase)||!Enum.IsDefined(phase)||snap.ConditionProgress is <0 or >1||snap.Experience<0)throw Bad("snapshot_shape");
@@ -75,8 +76,18 @@ public partial class NewConfiguredQuest1201Client:Control
             if(cap.Action=="BeginTalk")beginTalk=new(NewQuest1201ViewAction.BeginTalk,cap.OpaqueToken,ViewScope(s),cap.ExpiresAfterSeconds,value.PolicySha256);
         }
         NewQuest1201ViewReceipt? receipt=snap.Receipt is{} rec?new(rec.PersistenceAcknowledged,rec.QuestRevision,rec.CheckpointSha256,rec.ReceiptSha256,Enum.Parse<NewQuest1201ViewAction>(rec.Action),rec.ExperienceDelta,rec.ExperienceAfter):null;
+        try
+        {
         task.Show(new(NewQuest1201ViewMode.NewExecutionCandidate,value.PolicySha256,NewConfiguredQuest1201Protocol.QuestRowSha256,ViewScope(s),true,phase,snap.ConditionProgress,snap.Experience,accept is not null,submit is not null,"服务器未授予接取能力","服务器未授予提交能力",accept,submit,receipt,beginTalk is not null,beginTalk),Execute);
+        }
+        catch(NewQuest1201PresentationException){LocalPresentationUnavailable();return;}
         status?.Invoke($"NEW 1201 · 服务端状态 {snap.Phase} · 该1201任务凭证记载经验 {snap.Experience}（仅此隔离profile）");
+    }
+    private void LocalPresentationUnavailable()
+    {
+        // Retire this interaction and capability, but do not disconnect/clear the healthy world.
+        // Only the typed local-render exception reaches here. Invalid server DTOs still escape.
+        Invalidate();status?.Invoke("任务界面资源不可用，已关闭本次交互；修复客户端资源后重新点击NPC。未确认任务进度或奖励。");
     }
     private void Execute(NewQuest1201ViewIntent intent)
     {

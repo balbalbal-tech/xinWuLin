@@ -15,7 +15,9 @@ internal static class NewConfiguredOrdinaryChasePolicy
   if(leashX*leashX+leashZ*leashZ>Leash*Leash)return stopped;
   double dx=playerX-x,dz=playerZ-z,d=Math.Sqrt(dx*dx+dz*dz);
   if(!double.IsFinite(d))return stopped;
-  if(d<=StopRange)return stopped with{Retire=false};
+  // NEW: a live retained target still faces its owner inside stop range, without sliding.
+  // Coincident points have no direction; keep the last authoritative heading.
+  if(d<=StopRange)return stopped with{Retire=false,Heading=d>1e-9?Math.Atan2(dx,dz)*180/Math.PI:heading};
   double distance=Math.Min(Speed*TickMilliseconds/1000d,d-StopRange);
   double nextX=x+dx/d*distance,nextZ=z+dz/d*distance;
   leashX=nextX-homeX;leashZ=nextZ-homeZ;

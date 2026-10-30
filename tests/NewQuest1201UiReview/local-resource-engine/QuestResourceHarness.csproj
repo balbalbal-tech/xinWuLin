@@ -1,0 +1,16 @@
+<Project Sdk="Godot.NET.Sdk/4.6.3">
+ <PropertyGroup><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><EnableDefaultCompileItems>false</EnableDefaultCompileItems><TreatWarningsAsErrors>true</TreatWarningsAsErrors><SourceRoot Condition="'$(SourceRoot)' == ''">../../..</SourceRoot><AssetRoot Condition="'$(AssetRoot)' == ''">$(SourceRoot)/client/assets/ui/source</AssetRoot></PropertyGroup>
+ <ItemGroup><ProjectReference Include="$(SourceRoot)/client/Jianxia2.Client.csproj" /><Compile Include="QuestResourceHarness.cs" />
+  <SourceAsset Include="$(AssetRoot)/LegacyTaskForm.json" />
+  <SourceAsset Include="$(AssetRoot)/LegacyDialogueForm.json" />
+  <SourceAsset Include="$(AssetRoot)/UI_BG_9edae7ec1a.png" />
+  <SourceAsset Include="$(AssetRoot)/UI_Button_f88be553bf.png" />
+  <SourceAsset Include="$(AssetRoot)/UI_Item_d6c2b728b1.png" />
+  <SourceAsset Include="$(AssetRoot)/UTM CAFETA_63_04d2424978.ttf" />
+  <SourceAsset Include="$(AssetRoot)/simhei_aa4560dd8f.ttf" />
+  <SourceAsset Include="$(AssetRoot)/NPCduihua_bg02_f7a14d2dce.png" />
+  <SourceAsset Include="$(AssetRoot)/UI_BG_2_75b384c0e0.png" />
+  <SourceAsset Include="$(AssetRoot)/UTM CAFETA_115_04d2424978.ttf" />
+ </ItemGroup>
+ <Target Name="CopySourceAssets" BeforeTargets="BeforeBuild"><MakeDir Directories="assets/ui/source" /><Copy SourceFiles="@(SourceAsset)" DestinationFolder="assets/ui/source" SkipUnchangedFiles="true" /></Target>
+</Project>

@@ -94,7 +94,12 @@ public partial class NewQuest1201ConditionDialogueView : Control
             };
             mountedFrame = Engine.GetProcessFrames(); Refresh(); return true;
         }
-        catch { Dismiss(NewQuest1201DialogueDismissal.Unavailable); throw; }
+        catch (Exception e)
+        {
+            Dismiss(NewQuest1201DialogueDismissal.Unavailable);
+            if (NewQuest1201PresentationException.IsLocalResourceFailure(e)) throw new NewQuest1201PresentationException("DialogueForm", e);
+            throw;
+        }
     }
     public void SetPending(bool pending) { model.SetPending(pending); Refresh(); }
     public bool RequireCurrentScope(NewQuest1201ViewScope current)
@@ -126,4 +131,13 @@ public partial class NewQuest1201ConditionDialogueView : Control
         { panel.Hide(); RemoveChild(panel); panel.QueueFree(); }
     }
     private static InvalidDataException Missing(string part) => new("Original DialogueForm resource/control unavailable: " + part);
+}
+
+// Emitted only inside local authored-resource construction, never around server/model validation.
+public sealed class NewQuest1201PresentationException : Exception
+{
+    public NewQuest1201PresentationException(string form, Exception inner) : base("quest1201_local_ui_unavailable:" + form, inner) { }
+    internal static bool IsLocalResourceFailure(Exception e) => e is IOException or UnauthorizedAccessException or
+        System.Text.Json.JsonException or InvalidDataException or ArgumentException or InvalidOperationException or
+        FormatException or KeyNotFoundException or IndexOutOfRangeException;
 }

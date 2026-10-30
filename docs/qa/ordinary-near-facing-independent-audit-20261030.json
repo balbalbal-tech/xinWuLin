@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "classification": "actual Host TCP native geometry near-facing, read-only root audit",
+  "rootChain": {
+    "status": "PASS",
+    "mode": "read-only committed prefix; no store Open, lease or fsync",
+    "committedPrefixCount": 9,
+    "lastCommit": {
+      "sequence": 8,
+      "commitSha256": "b76c1baaa11d05ed241d2adbe7e3cd34edef9e81f7f0df9dc2ec6928ebf7a774",
+      "aggregateSha256": "d082fbc84647de83f43318e60051528f7a4a50febd4ab1d66675063f8ef9cd36",
+      "rootBytes": 1886
+    },
+    "events": {
+      "poseOnlyCommits": 3,
+      "changedPoseRows": 3,
+      "damage": 1,
+      "respawn": 0,
+      "entryReset": 1,
+      "playerDeath": 0,
+      "playerRevive": 0
+    },
+    "uniqueHealthPayloads": 2,
+    "largestHealthPayloadBytes": 212722,
+    "registrySha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990",
+    "exactSourceRegistryCompared": true,
+    "limitations": [
+      "Does not execute navigation or infer geometry admission from coordinates",
+      "Does not recompute C# logical receipt hashes; verifies persisted content-address SHA256 chain",
+      "Original source-row comparison performed only when --registry supplies the SHA256-pinned source file"
+    ]
+  },
+  "headingChanges": [
+    {
+      "storeRevision": 6,
+      "entityId": 100025095,
+      "poseBefore": 2,
+      "poseAfter": 3,
+      "headingBefore": -37.021481701430666,
+      "headingAfter": -121.19648785109659,
+      "expectedHeading": -121.19648785109658,
+      "angleError": 0.0,
+      "ownerDistanceXZ": 0.7529440601934957,
+      "sameNonPoseAggregate": true
+    },
+    {
+      "storeRevision": 8,
+      "entityId": 100025095,
+      "poseBefore": 3,
+      "poseAfter": 4,
+      "headingBefore": -121.19648785109659,
+      "headingAfter": -127.02144625179506,
+      "expectedHeading": -127.02144625179506,
+      "angleError": 0.0,
+      "ownerDistanceXZ": 0.8000003024363885,
+      "sameNonPoseAggregate": true
+    }
+  ],
+  "translationChangesExcluded": [
+    {
+      "storeRevision": 4,
+      "poseBefore": 1,
+      "poseAfter": 2,
+      "classification": "initial translation, excluded from heading-only count"
+    }
+  ],
+  "runReceiptSha256": "c39c29cef9af7f6845c734c4d8456517bb948d49318aab2b6f193bb0722dc35f",
+  "limitations": [
+    "Not original GS recovery",
+    "Not original Main rendering or Windows/BAT",
+    "Does not re-execute navigation; real Host native path acceptance comes from actual run",
+    "No rejected packet or no-op polling inferred solely from root count"
+  ]
+}

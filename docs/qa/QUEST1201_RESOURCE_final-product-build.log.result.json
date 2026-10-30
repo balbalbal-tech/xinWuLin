@@ -1,0 +1,20 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 103.17,
+  "peak_group_rss_kib": 3521256,
+  "peak_process_rss_kib": 3340144,
+  "command": [
+    "dotnet",
+    "build",
+    "recovery-2350/ui-npc-resource/tests/NewQuest1201UiReview/local-resource-engine/QuestResourceHarness.csproj",
+    "-t:Rebuild",
+    "-m:1",
+    "-nodeReuse:false",
+    "-p:UseSharedCompilation=false",
+    "-p:SourceRoot=/workspace/scratch/82170c2f696a/recovery-2350/ui-npc-resource/full-client",
+    "-p:AssetRoot=/workspace/scratch/82170c2f696a/recovery-2350/ui-npc-resource/client/assets/ui/source",
+    "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+    "--nologo"
+  ]
+}

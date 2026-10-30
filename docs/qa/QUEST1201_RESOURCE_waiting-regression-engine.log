@@ -1,0 +1,31 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS closed dialogue does not block header
+PASS positive control header GUI click before any pending request
+PASS pending invisible dialogue allows explicit reconnect click
+PASS pending logical modal remains open with no source panel
+PASS reconnect availability never acknowledges source page
+PASS explicit recovery close retires pending owner
+PASS late page after recovery close cannot reopen
+PASS header remains reachable after closed late reply
+PASS replacement retires earlier pending view only
+PASS replaced old page cannot take over new request
+PASS replaced pending request still leaves header accessible
+PASS only matching server page mounts source DialogueForm
+PASS mounted source page retains original modal input behavior
+PASS mounted page still requires visible frame before confirmation
+PASS visible original dialogue is not made click-through by pending fix
+PASS original backdrop dismissal permits a fresh correlated page
+PASS real source confirmation sends one ACK and locks
+PASS original close releases visible and pending-ACK overlay
+PASS explicit reconnect reachable after source close
+PASS malformed page is rejected without entering visual modal
+PASS malformed reply does not install invisible mouse blocker
+PASS late reply after unavailable/failure stays retired
+PASS Escape during wait retires late delivery
+PASS focus loss during wait retires late delivery
+PASS scope change closes pending wait
+PASS scope-retired reply cannot reopen
+PASS expired pending request cannot revive old panel
+PASS all retirement paths leave explicit recovery reachable, no extra ACK
+PASS 28 original DialogueForm pending-recovery engine checks; synthetic authority pages, no live TCP/Windows/GPU claim.

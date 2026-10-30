@@ -1,0 +1,34 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS missing-task-texture must not escape to Main packet rejection/ClearWorld: 
+PASS missing-task-texture retires local UI and mouse blockers
+PASS missing-task-texture sends cancellation only
+PASS missing-task-texture late snapshot cannot reopen
+PASS missing-task-texture reconnect remains pointer reachable
+PASS missing-task-texture explicit fresh interaction works after asset restored
+PASS malformed-task-json must not escape to Main packet rejection/ClearWorld: 
+PASS malformed-task-json retires local UI and mouse blockers
+PASS malformed-task-json sends cancellation only
+PASS malformed-task-json late snapshot cannot reopen
+PASS malformed-task-json reconnect remains pointer reachable
+PASS malformed-task-json explicit fresh interaction works after asset restored
+PASS missing-task-control must not escape to Main packet rejection/ClearWorld: 
+PASS missing-task-control retires local UI and mouse blockers
+PASS missing-task-control sends cancellation only
+PASS missing-task-control late snapshot cannot reopen
+PASS missing-task-control reconnect remains pointer reachable
+PASS missing-task-control explicit fresh interaction works after asset restored
+PASS real authored button issues pending BeginTalk before resource failure
+PASS missing dialogue must not escape to Main world failure
+PASS missing dialogue closes and invalidates capability
+PASS resource failures never ACK execute or grant progress
+PASS late page remains retired
+PASS invalid server profile still escapes fail closed
+PASS wrong server entity still escapes fail closed
+PASS invalid server capability still escapes fail closed
+PASS fresh unique capability issues second BeginTalk for invalid-page test
+PASS invalid server dialogue source still escapes fail closed
+PASS missing asset cannot hide invalid server checkpoint
+PASS missing asset cannot hide invalid server receipt
+PASS resource failure reports repairable local UI status
+PASS 31 local quest resource boundary checks; original widgets and private fixture faults, synthetic server DTOs, no TCP/Main/GPU claim.

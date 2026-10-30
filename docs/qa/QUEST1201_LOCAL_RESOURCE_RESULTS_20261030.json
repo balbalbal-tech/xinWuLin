@@ -1,0 +1,118 @@
+{
+  "verifiedAtUtc": "2026-10-30T01:32:37.660641+00:00",
+  "productionFiles": [
+    {
+      "path": "client/Business/New_ConfiguredQuest1201Client.cs",
+      "local_path": "/workspace/scratch/82170c2f696a/recovery-2350/ui-npc-resource/client/Business/New_ConfiguredQuest1201Client.cs",
+      "sha256": "20da50f54c07c614131f2fbe55eeb21ce5da6e54dde9439d722abb93565bbde3",
+      "git_blob": "5291251d24528d3dc8b71da9b84a7323dc29b296",
+      "base_git_blob": "ebda296fb3d4852aa54419d4f30eff1f5c2e9e49"
+    },
+    {
+      "path": "client/UI/NewQuest1201ConditionDialogueView.cs",
+      "local_path": "/workspace/scratch/82170c2f696a/recovery-2350/ui-npc-resource/client/UI/NewQuest1201ConditionDialogueView.cs",
+      "sha256": "37b34846c372244f6c77eca9ad5d010c2b644ee115246a3c70a75afc03a1b68d",
+      "git_blob": "92c59b7932fdb9886f65e87f562c5051ec6d76fe",
+      "base_git_blob": "3d459f6e6d9a4262787e10947a47284de04cdc16"
+    },
+    {
+      "path": "client/UI/NewQuest1201View.cs",
+      "local_path": "/workspace/scratch/82170c2f696a/recovery-2350/ui-npc-resource/client/UI/NewQuest1201View.cs",
+      "sha256": "549b8c2bbb93a22b803cf77ac3844d2eadf66dafb53e38b20e86086e72d36066",
+      "git_blob": "daf08f04e9053117ba642b9bed2aa0f440f054d1",
+      "base_git_blob": "20e652a4efc57d3d5a8810d9ea275db46c1b6fc3"
+    }
+  ],
+  "sourceDeltaFromCharacterFullBuild": [
+    "client/Business/New_ConfiguredQuest1201Client.cs",
+    "client/UI/NewQuest1201ConditionDialogueView.cs",
+    "client/UI/NewQuest1201View.cs"
+  ],
+  "fullClientDllSha256": "fae4aa9bb0e0190145d0060d7fe645f337890f2237cf5f20ef7ed0898423c1c9",
+  "allThreeNativeFixturesUsedIdenticalClientDll": true,
+  "checks": {
+    "final-product-build": {
+      "checks": null,
+      "receipt": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 103.17,
+        "peak_group_rss_kib": 3521256,
+        "peak_process_rss_kib": 3340144,
+        "command": [
+          "dotnet",
+          "build",
+          "recovery-2350/ui-npc-resource/tests/NewQuest1201UiReview/local-resource-engine/QuestResourceHarness.csproj",
+          "-t:Rebuild",
+          "-m:1",
+          "-nodeReuse:false",
+          "-p:UseSharedCompilation=false",
+          "-p:SourceRoot=/workspace/scratch/82170c2f696a/recovery-2350/ui-npc-resource/full-client",
+          "-p:AssetRoot=/workspace/scratch/82170c2f696a/recovery-2350/ui-npc-resource/client/assets/ui/source",
+          "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+          "--nologo"
+        ]
+      },
+      "logSha256": "502c837606e02e14b7d6ba6c3ad67cb5726883ddd9cf657dfcf29c869db18ec8"
+    },
+    "final-product-engine": {
+      "checks": 31,
+      "receipt": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 2.01,
+        "peak_group_rss_kib": 362136,
+        "peak_process_rss_kib": 362136,
+        "command": [
+          "/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/82170c2f696a/recovery-2350/ui-npc-resource/tests/NewQuest1201UiReview/local-resource-engine"
+        ]
+      },
+      "logSha256": "c12f85068762c570f9cc77e64ad8db567fd4da7feb15515a3a37fa710dee756b"
+    },
+    "task-regression-engine": {
+      "checks": 32,
+      "receipt": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 4.26,
+        "peak_group_rss_kib": 360620,
+        "peak_process_rss_kib": 360620,
+        "command": [
+          "/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/82170c2f696a/recovery-2350/ui-npc-resource/regressions/task-regression"
+        ]
+      },
+      "logSha256": "2d3cf6c991ef2b0dd8a191370fc9c9488255dbc001bb1a3aee3c71a2b37b7ec5"
+    },
+    "waiting-regression-engine": {
+      "checks": 28,
+      "receipt": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 1.25,
+        "peak_group_rss_kib": 295080,
+        "peak_process_rss_kib": 295080,
+        "command": [
+          "/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/82170c2f696a/recovery-2350/ui-npc-resource/regressions/waiting-regression"
+        ]
+      },
+      "logSha256": "82fe0f9e3557c96bb1e4a693baf17ba1f9477faa1cbbd69c4d821587159fcf70"
+    }
+  },
+  "baselinePositiveControl": {
+    "exit": 1,
+    "logSha256": "3fc04c1e642bc482106ed1cfd24a17394cf12a4f821fabcae965c8a440dc0b4c",
+    "failure": "missing-task-texture local ui_resource_missing escaped Receive"
+  },
+  "initialCandidateNotPublished": "Independent review found Ensure-before-model.Show dual-fault ordering; final source validates snapshot first. Two combined missing PNG plus invalid checkpoint/receipt tests passed.",
+  "fixtureCorrection": "Repeated spent capability token was replaced by fresh unique capability and actual BeginTalk opcode assertions; product one-shot guard retained.",
+  "boundaries": "Synthetic admitted server DTOs and actual original UI widgets; no live TCP, full Main, Windows/GPU or every-NPC claim."
+}

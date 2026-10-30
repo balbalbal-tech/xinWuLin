@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "scope": "pure Store/Core heading-only, permissive test geometry; not Host/native navigation/Main",
+  "checks": 20,
+  "names": [
+    "fresh heading-only fixture",
+    "legitimate hit creates damaged health before turn",
+    "heading only commits pose revision",
+    "coordinates and idle preserved",
+    "all non-pose aggregate fields byte-preserved",
+    "source identity and damaged HP unchanged",
+    "no extra health payload created",
+    "same-root sparse heading entry present",
+    "identical heading no-op exact root",
+    "stale pose heading rejected",
+    "denied zero-length geometry rejects turn",
+    "nonfinite heading rejected",
+    "failed turns preserve exact root",
+    "return source heading removes sparse override",
+    "pure turns validate full history",
+    "cold reopen preserves exact heading and HP",
+    "new epoch resets source heading idle pose1",
+    "entry heading reset does not heal or change life",
+    "reset history validates",
+    "second cold reopen keeps source heading"
+  ],
+  "build": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 4.26,
+    "peak_group_rss_kib": 351204,
+    "peak_process_rss_kib": 197008
+  },
+  "run": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 1.0,
+    "peak_group_rss_kib": 96880,
+    "peak_process_rss_kib": 96880
+  },
+  "rootChain": {
+    "status": "PASS",
+    "mode": "read-only committed prefix; no store Open, lease or fsync",
+    "committedPrefixCount": 7,
+    "lastCommit": {
+      "sequence": 6,
+      "commitSha256": "0046ddc78c826fe52f6267b2a7b03f5f2c69d099a3be60f3f21fabfeeaf28ad8",
+      "aggregateSha256": "dc614e2170acc3e9d144590f0b8af05d611049b890a88612110a2c473e86245b",
+      "rootBytes": 1791
+    },
+    "events": {
+      "poseOnlyCommits": 3,
+      "changedPoseRows": 3,
+      "damage": 1,
+      "respawn": 0,
+      "entryReset": 2,
+      "playerDeath": 0,
+      "playerRevive": 0
+    },
+    "uniqueHealthPayloads": 3,
+    "largestHealthPayloadBytes": 217390,
+    "registrySha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990",
+    "exactSourceRegistryCompared": true,
+    "limitations": [
+      "Does not execute navigation or infer geometry admission from coordinates",
+      "Does not recompute C# logical receipt hashes; verifies persisted content-address SHA256 chain",
+      "Original source-row comparison performed only when --registry supplies the SHA256-pinned source file"
+    ]
+  },
+  "productionChanges": 0,
+  "sourceSha256": "cba52f0439c4f6f5fb63ceec6d3cce88b36ab217f1e09927db3d9309ab8c000c"
+}

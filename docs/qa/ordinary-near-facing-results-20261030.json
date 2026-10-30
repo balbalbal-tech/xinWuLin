@@ -1,0 +1,98 @@
+{
+  "scope": "NEW ordinary near-facing two-file production fix; no original GS timing recovery claim",
+  "policy": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 2.76,
+    "peak_group_rss_kib": 292216,
+    "peak_process_rss_kib": 151256,
+    "command": [
+      "dotnet",
+      "run",
+      "--project",
+      "recovery-2350/server/near-facing/policy/FacingPolicy.csproj",
+      "-p:UseSharedCompilation=false"
+    ]
+  },
+  "hostRebuild": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 156.05,
+    "peak_group_rss_kib": 1881440,
+    "peak_process_rss_kib": 1441392,
+    "command": [
+      "dotnet",
+      "build",
+      "recovery-2350/server/near-facing/stage/server-business/Online/Jianxia2.BusinessHost.csproj",
+      "-t:Rebuild",
+      "-m:1",
+      "-nodeReuse:false",
+      "-p:UseSharedCompilation=false",
+      "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+      "--nologo"
+    ]
+  },
+  "wire": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 7.02,
+    "peak_group_rss_kib": 569920,
+    "peak_process_rss_kib": 394536,
+    "command": [
+      "dotnet",
+      "run",
+      "--project",
+      "recovery-2350/server/near-facing/wire/FacingWire.csproj",
+      "-p:UseSharedCompilation=false",
+      "--",
+      "/workspace/scratch/82170c2f696a/recovery-2350/server/near-facing/stage",
+      "/workspace/scratch/82170c2f696a/recovery-2350/server/near-facing/live-run1",
+      "/workspace/scratch/82170c2f696a/recovery-2350/assets-restore/client/assets/maps"
+    ]
+  },
+  "wireChecks": 14,
+  "policyChecks": 111,
+  "independentStoreReceipt": "store/audit/actual-tcp-near-facing-root-audit.json",
+  "independentActorReceipt": "client/facing-order-probe/facing-order-result.json",
+  "extraMovingDeathAttempt": {
+    "exit": 134,
+    "bounded_failure": null,
+    "elapsed_seconds": 14.8,
+    "peak_group_rss_kib": 538024,
+    "peak_process_rss_kib": 362516,
+    "command": [
+      "dotnet",
+      "run",
+      "--project",
+      "recovery-2350/server/near-facing/lifecycle/Lifecycle.csproj",
+      "-p:UseSharedCompilation=false",
+      "--",
+      "/workspace/scratch/82170c2f696a/recovery-2350/server/near-facing/stage",
+      "/workspace/scratch/82170c2f696a/recovery-2350/server/near-facing/lifecycle-save1",
+      "/workspace/scratch/82170c2f696a/recovery-2350/assets-restore/client/assets/maps"
+    ]
+  },
+  "limitations": [
+    "Main did not run with this new Host; component rendering positive control is separate",
+    "Moving-death30 extra rerun did not reproduce moving at death and retained its strict assertion failure"
+  ],
+  "stableLifecycle": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 13.79,
+    "peak_group_rss_kib": 628048,
+    "peak_process_rss_kib": 451856,
+    "command": [
+      "dotnet",
+      "run",
+      "--project",
+      "recovery-2350/server/near-facing/lifecycle-stable/Lifecycle.csproj",
+      "-p:UseSharedCompilation=false",
+      "--",
+      "/workspace/scratch/82170c2f696a/recovery-2350/server/near-facing/stage",
+      "/workspace/scratch/82170c2f696a/recovery-2350/server/near-facing/lifecycle-stable-save1",
+      "/workspace/scratch/82170c2f696a/recovery-2350/assets-restore/client/assets/maps"
+    ]
+  },
+  "stableLifecycleChecks": 28
+}

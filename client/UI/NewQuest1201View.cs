@@ -22,8 +22,13 @@ public partial class NewQuest1201View : Control
     public void Show(NewQuest1201ViewSnapshot snapshot, Action<NewQuest1201ViewIntent>? intentSink = null)
     {
         // Rebuild must not emit Closed and cancel the newly supplied server snapshot.
-        ClearPanel(); _model.Close(); NewQuest1201Assets.Ensure();
+        ClearPanel(); _model.Close();
+        // Validate the entire admitted snapshot before looking at local resources. A simultaneous
+        // missing asset must never hide malformed scope/checkpoint or persistence receipt data.
         _model.Show(snapshot, intentSink is not null);
+        try { NewQuest1201Assets.Ensure(); }
+        catch (Exception e) when (NewQuest1201PresentationException.IsLocalResourceFailure(e))
+        { _model.Close(); ClearPanel(); throw new NewQuest1201PresentationException("TaskForm", e); }
         long generation = _model.Generation;
         try
         {
@@ -78,7 +83,12 @@ public partial class NewQuest1201View : Control
             if (panel.MakePanelScroll(scroll, "NewQuest1201TextScroll") is null) throw Missing("clip");
             RefreshActions();
         }
-        catch { _model.Close(); ClearPanel(); throw; }
+        catch (Exception e)
+        {
+            _model.Close(); ClearPanel();
+            if (NewQuest1201PresentationException.IsLocalResourceFailure(e)) throw new NewQuest1201PresentationException("TaskForm", e);
+            throw;
+        }
     }
 
     private static void Rich(SourcePrefabView panel, string sourceName, string text, string qaName)

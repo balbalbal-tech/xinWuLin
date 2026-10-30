@@ -1,0 +1,35 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS original TaskForm BeginTalk button enabled by server cap
+PASS BeginTalk belongs to authored TaskForm, not screen overlay
+PASS coordinator has no detached debug button
+PASS authored label describes BeginTalk, not premature completion
+PASS overlapping accept slot hidden during Active
+PASS real GUI click emits one BeginTalk opcode
+PASS BeginTalk preserves exact cap and owner/epoch/checkpoint
+PASS BeginTalk closes TaskForm and waits for correlated dialogue
+PASS opening dialogue does not acknowledge or complete
+PASS correlated original DialogueForm waits for visible frame then explicit confirmation
+PASS explicit dialogue confirmation emits only ACK
+PASS repeat dialogue click cannot ACK twice
+PASS NewQuest1201Close retires owner and cancels
+PASS NewQuest1201Close stale detached action cannot reopen
+PASS NewQuest1201Back retires owner and cancels
+PASS NewQuest1201Back stale detached action cannot reopen
+PASS Escape closes and cancels without BeginTalk
+PASS focus loss retires BeginTalk
+PASS new map epoch cancels source action
+PASS switch NPC cannot use prior TaskForm action
+PASS switch NPC performs new authority inspection only
+PASS Active phase without capability remains disabled
+PASS disabled BeginTalk signal does not send
+PASS short server capability expires in original slot
+PASS expired cap cannot send
+PASS Ready retains original Submit action only
+PASS Ready preserves original completion label
+PASS Submit still uses Execute, not BeginTalk
+PASS publisher Accept slot unchanged
+PASS Accept still uses Execute
+PASS late PageIssued after close cannot reopen or ack
+PASS send failure closes, never retries or marks progress
+PASS 32 Godot TaskForm/Client lifecycle checks; isolated source classes and exact Git assets, synthetic server responses, no live TCP/server/Windows/GPU assertion.

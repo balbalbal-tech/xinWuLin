@@ -71,7 +71,7 @@ public sealed partial class NewConfiguredManualLevelCombatSession
    var pose=OrdinaryPose(target);
    var step=NewConfiguredOrdinaryChasePolicy.Next(pose.X,pose.Z,pose.Heading,p.X,p.Z,target.Identity.X,target.Identity.Z);
    OrdinaryTargetPose next;bool retire=step.Retire;
-   if(!step.NeedsNavigation)next=pose with{Moving=false};
+   if(!step.NeedsNavigation)next=pose with{Heading=step.Heading,Moving=false};
    else if(!catalog.TryResolveMovementStep(p.ClientMapId,pose.X,pose.Z,step.X,step.Z,out var resolved))
    {next=pose with{Moving=false};retire=true;}
    else next=pose with{X=resolved.X,Y=catalog.RequirePlayable(p.ClientMapId).ExperimentalNavigation is null?pose.Y:resolved.Y,Z=resolved.Z,Heading=step.Heading,Moving=step.Moving};
