@@ -1,0 +1,124 @@
+{
+  "scope": "NEW ordinary generic multi-retaliator runtime; not original GS AI; fresh saves only",
+  "productionFiles": 3,
+  "hostSha256": "31c53a999090c7742ce109d4f6db0188aadb48e3f2da262e69f2a5bfd5557a02",
+  "budget": {
+    "poseBatchPer200ms": 16,
+    "attackDueCandidateChecksPerHostPass": 16,
+    "fair": "earliest pose deadline; least recently checked due attack; no catch-up; no map/prototype/two-target admission list"
+  },
+  "validation": {
+    "fullHostBuild": {
+      "exit": 0,
+      "elapsed_seconds": 155.79,
+      "bounded_failure": null
+    },
+    "finalHostBuild": {
+      "exit": 0,
+      "elapsed_seconds": 24.12,
+      "bounded_failure": null
+    },
+    "twoTargetWire": {
+      "checks": 16,
+      "exit": 0,
+      "elapsed_seconds": 12.53,
+      "bounded_failure": null,
+      "actualReducer": "NewOrdinaryMonsterPoseClientState accepts same revision multi-row delta",
+      "lifeChain": "actual wire protocol validation plus explicit Previous HP/HealthRevision chain; not actual client life reducer",
+      "independentStoreAudit": "21 checks; 6 dual-pose atomic roots, four damage roots 5/16/18/20; both targets HP75/gen1"
+    },
+    "movingSiblingAtOwnerDeath": {
+      "checks": 16,
+      "exit": 0,
+      "elapsed_seconds": 11.78,
+      "bounded_failure": null,
+      "nearAttacker": 100013186,
+      "movingSibling": 100013187,
+      "independentStoreAudit": "22 roots; A damage roots 5/6/7/21; B distance3.01816 at death; raw Moving=true, effective ReadOrdinaryPose false with identical XYZ/heading",
+      "rendering": "existing Main PlayerHealthAllowsAction death fence pauses ordinary actors; separate actual Main verification in progress, not claimed by this wire suite"
+    },
+    "twoMovingReconnect": {
+      "checks": 14,
+      "exit": 0,
+      "elapsed_seconds": 11.03,
+      "bounded_failure": null,
+      "result": "new epoch pose1 resets both source idle; HP75 targets/player preserved; seven ticks no further root mutation"
+    },
+    "portableWrappers": {
+      "portable-build.log.result.json": {
+        "exit": 0,
+        "elapsed_seconds": 15.8,
+        "bounded_failure": null
+      },
+      "portable-death-build.log.result.json": {
+        "exit": 0,
+        "elapsed_seconds": 15.79,
+        "bounded_failure": null
+      },
+      "portable-reconnect-build.log.result.json": {
+        "exit": 0,
+        "elapsed_seconds": 14.29,
+        "bounded_failure": null
+      }
+    },
+    "queryBudgetSample": {
+      "host": "frozen bounded-route a1b390f9b4e516fbe0bdc96e50ab453975a94004221941cc069065cc3494e848",
+      "queries": 176,
+      "cold16DistinctMilliseconds": 16.3235,
+      "warm16DistinctMilliseconds": [
+        6.7906,
+        8.6504
+      ],
+      "map1Repeated16Milliseconds": [
+        6.0521,
+        12.2988
+      ],
+      "limitation": "FindAuthoritativePath sample only, excluding catalog load; not full Host tick or worst-case upper bound"
+    }
+  },
+  "retainedFailures": [
+    {
+      "run": "wire-run1",
+      "cause": "fixture maps path pointed to source stage without navigation assets; failed before Host",
+      "change": "corrected to actual assets-restore maps, production unchanged"
+    },
+    {
+      "run": "wire-run2",
+      "cause": "fixture indexed a target during health-page clear/partial assembly",
+      "change": "TryGetValue wait until row plus matching combat revision; production validation unchanged"
+    }
+  ],
+  "notClaimed": [
+    "original GS multi-aggro",
+    "960 simultaneously active real Host performance",
+    "actual client life reducer dual-source acceptance",
+    "two-target per-entity death/respawn cancellation while sibling continues",
+    "Windows rendered acceptance"
+  ],
+  "identity": {
+    "hostSha256": "31c53a999090c7742ce109d4f6db0188aadb48e3f2da262e69f2a5bfd5557a02",
+    "dllSets": {
+      "wire": {
+        "dllCount": 86,
+        "allHostDllsMatch": true,
+        "programSha256": "88cc959a63202c0de610ba71ec770b54e4e2c6fe9d2c1ebccecca02d7e20a3b6"
+      },
+      "death-wire": {
+        "dllCount": 86,
+        "allHostDllsMatch": true,
+        "programSha256": "80283f3b31c32a65bae2f19bcc4a79195b2dd12640aa74cd7cc01cef1abe1ea9"
+      },
+      "reconnect-wire": {
+        "dllCount": 86,
+        "allHostDllsMatch": true,
+        "programSha256": "9dca3841661a8fe2055e295dce295b6319de11b2a9678092e80cb28525f27b77"
+      }
+    },
+    "production": {
+      "server-business/Online/New_ConfiguredWorldHost.cs": "6a3a593099257f8eb37cf7895fb851fae0cfb24ac7ae4af9733aecd48a6379cb",
+      "server-business/Online/New_ConfiguredManualLevelCombatSession.cs": "a4df5c6f0a6e65d10a26efd51258c906da0f825c45ccfe3ed825094085688a93",
+      "server-business/Online/New_ConfiguredManualLevelCombatSession.OrdinaryPose.cs": "ac561da6589ab3e8535303fab719133de9eecbe6c70fc1ba16dc400e30b707a4"
+    },
+    "actualPoseClientStateSha256": "56793527765929b2b097ccbe9f31d2b43d21e9ae6c33c05a6870d6528e9932c8"
+  }
+}

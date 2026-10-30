@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "scope": "Actual TCP near A kills player while far B last wire pose is moving; independent Store raw/effective audit, not actual Main animation proof",
+  "rootChain": {
+    "status": "PASS",
+    "mode": "read-only committed prefix; no store Open, lease or fsync",
+    "committedPrefixCount": 22,
+    "lastCommit": {
+      "sequence": 21,
+      "commitSha256": "2b1cb462fc8a614684558645c341acb80c34bd727663e445362ff0f6663247df",
+      "aggregateSha256": "e9be7a5ad16cf8aac05638144f7a89914968a7d57f3b062a1b85ca2e49391bd9",
+      "rootBytes": 2113
+    },
+    "events": {
+      "poseOnlyCommits": 6,
+      "changedPoseRows": 7,
+      "damage": 2,
+      "respawn": 0,
+      "entryReset": 1,
+      "playerDeath": 1,
+      "playerRevive": 0
+    },
+    "uniqueHealthPayloads": 3,
+    "largestHealthPayloadBytes": 217390,
+    "registrySha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990",
+    "exactSourceRegistryCompared": true,
+    "limitations": [
+      "Does not execute navigation or infer geometry admission from coordinates",
+      "Does not recompute C# logical receipt hashes; verifies persisted content-address SHA256 chain",
+      "Original source-row comparison performed only when --registry supplies the SHA256-pinned source file"
+    ]
+  },
+  "damageAttackerSequence": [
+    100013186,
+    100013186,
+    100013186,
+    100013186
+  ],
+  "damageRoots": [
+    5,
+    6,
+    7,
+    21
+  ],
+  "playerHpChain": [
+    100,
+    75,
+    50,
+    25,
+    0
+  ],
+  "deathRoot": 21,
+  "lastPoseRevision": 7,
+  "rawBMovingAtDeath": true,
+  "effectiveBMoving": false,
+  "BPositionAndHeadingFrozen": true,
+  "BOwnerDistanceAtDeath": 3.0181598413058652,
+  "bothTargetsHp": 75,
+  "bothTargetsGeneration": 1,
+  "postDeathObservationMs": 1400,
+  "limitations": [
+    "Raw B Moving=true is retained in persisted partition; effective read derives idle when playerHP0. No raw flag rewrite claimed.",
+    "Actual Main animation pause is a separate client test still pending.",
+    "Wire wait proves seven-tick no-root-change; independent root audit itself does not establish elapsed time."
+  ],
+  "observationsSha256": "06a5e2632980a0864337f460626892416faaa52ac2c190a7ffbd4522503a6d60"
+}

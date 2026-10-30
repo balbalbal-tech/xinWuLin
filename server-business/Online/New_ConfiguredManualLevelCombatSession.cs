@@ -22,7 +22,7 @@ public sealed partial class NewConfiguredManualLevelCombatSession:INewConfigured
   }
  }
  bool OwnerAlive=>save.Aggregate.Read().PlayerLife is not {Hp:0};
- public bool IsFaulted=>core.IsFaulted||save.IsFaulted;
+ public bool IsFaulted=>ordinarySchedulerFaulted||core.IsFaulted||save.IsFaulted;
  internal string OrdinaryLifeCheckpoint{get{lock(gate)return core.Checkpoint;}}
  public string InstanceId=>core.Snapshot().InstanceId;public string MapSubsetSha256=>core.Snapshot().MapSubsetSha256;
  public NewConfiguredManualLevelCombatSession(object gate,NewConfiguredManualLevelWorldSave save,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,Func<NewConfiguredWorldPosition> position,NewConfiguredWorldPosition entry)
@@ -48,27 +48,62 @@ public sealed partial class NewConfiguredManualLevelCombatSession:INewConfigured
  static bool Matches(NewConfiguredEntity e,MonsterRow r)=>e.IsMonster&&e.EntityId==r.EntityId&&e.SourceId==r.SpawnId&&e.ClientMapId==r.MapId&&e.PrototypeId==r.PrototypeId&&e.ModelId==r.ModelId&&e.SourceTable==r.SourceTable&&e.Role==r.Role&&e.SourceMapType==r.SourceMapType&&e.SourceElite==r.SourceCharElite&&e.SourceRace==r.SourceCharRace&&e.Respawn==r.Respawn&&e.Heading==r.Heading&&e.SourceRecordSha256==r.BinarySpawnRowSha256&&e.X==r.X&&e.Y==r.Y&&e.Z==r.Z;
  void Refresh(){var p=position();if(!core.UpdateOwner(owner,p.ClientMapId,p.MapEpoch,p.Revision,p.X,p.Z,OwnerAlive)&&!core.RefreshOwnerPose(owner,p.ClientMapId,p.MapEpoch,p.Revision,p.X,p.Z,OwnerAlive))throw new InvalidOperationException("all31_owner_pose");}
  NewConfiguredOrdinaryReaction? pendingReaction;
- (uint EntityId,long Generation,long PlayerLife,long NextAt)? retaliator;
- internal NewOrdinaryPlayerLifeMessage? TryOrdinaryRetaliation(NewConfiguredOrdinaryPlayerLifeSession life,long monotonicMilliseconds)
+ // NEW ordinary scheduling, not recovered GS multi-aggro rules. No identity whitelist.
+ const int OrdinaryBatchBudget=16;
+ sealed class OrdinaryRetaliator(uint entity,long generation,long playerLife,long nextAttack,long nextChase)
+ {
+  internal readonly uint EntityId=entity;internal readonly long Generation=generation,PlayerLife=playerLife;
+  internal long NextAt=nextAttack,NextChaseAt=nextChase,LastAttackCheckOrder;
+  internal readonly NewConfiguredOrdinaryChaseRoute Route=new();
+ }
+ sealed record OrdinaryScope(long Connection,uint Map,long Epoch,string Instance,long Life);
+ readonly Dictionary<uint,OrdinaryRetaliator> retaliators=new();
+ long nextOrdinaryBatchAt,ordinaryAttackCheckOrder;
+ OrdinaryScope? ordinaryScope;bool ordinarySchedulerFaulted,ordinaryDispatching;
+ void ClearOrdinaryRetaliators(){foreach(var entry in retaliators.Values)entry.Route.Reset();retaliators.Clear();ordinaryScope=null;nextOrdinaryBatchAt=0;ordinaryAttackCheckOrder=0;}
+ void RetireOrdinary(uint entity){if(retaliators.Remove(entity,out var entry))entry.Route.Reset();}
+ bool ValidateOrdinaryScope()
+ {
+  var player=save.Aggregate.Read().PlayerLife;var p=position();var s=core.Snapshot();
+  if(player is null||player.Hp<=0||s.MapId!=p.ClientMapId||s.MapEpoch!=p.MapEpoch){ClearOrdinaryRetaliators();return false;}
+  var current=new OrdinaryScope(save.ConnectionGeneration,p.ClientMapId,p.MapEpoch,s.InstanceId,player.LifeSequence);
+  if(ordinaryScope is not null&&ordinaryScope!=current){ClearOrdinaryRetaliators();return false;}
+  ordinaryScope=current;return true;
+ }
+ internal NewOrdinaryPlayerLifeMessage[] TryOrdinaryRetaliation(NewConfiguredOrdinaryPlayerLifeSession life,long monotonicMilliseconds)
  {
   lock(gate)
   {
-   if(IsFaulted||retaliator is not{} selected)return null;
-   var root=save.Aggregate.Read();var player=root.PlayerLife;var p=position();var snapshot=core.Snapshot();
-   if(player is null||player.Hp<=0||player.LifeSequence!=selected.PlayerLife||snapshot.MapId!=p.ClientMapId||snapshot.MapEpoch!=p.MapEpoch){retaliator=null;return null;}
-   var target=snapshot.Targets.SingleOrDefault(t=>t.Identity.EntityId==selected.EntityId);
-   if(target is null||target.Hp<=0||target.Generation!=selected.Generation||!NewConfiguredOrdinaryReactionSource.Eligible(target.Identity)){retaliator=null;return null;}
-   if(monotonicMilliseconds<selected.NextAt)return null;
-   var pose=HasOrdinaryPose?OrdinaryPose(target):new OrdinaryTargetPose(target.Identity.EntityId,target.Generation,target.Identity.X,target.Identity.Y,target.Identity.Z,target.Identity.Heading,false);
-   var policy=NewConfiguredOrdinaryRetaliationPolicy.Current;double dx=pose.X-p.X,dz=pose.Z-p.Z;
-   if(!double.IsFinite(dx)||!double.IsFinite(dz)||dx*dx+dz*dz>policy.MaximumRange*policy.MaximumRange||!catalog.ContainsSegment(p.ClientMapId,pose.X,pose.Z,p.X,p.Z))return null;
-   // The original current journal, root and actual live target remain required; no client damage input.
-   _=TalkFamilyOwnedJournal;save.Commit(p);
-   double? directionX=null,directionZ=null;
-   if(NewConfiguredOrdinaryReactionSource.TryDirection(pose.X,pose.Z,p.X,p.Z,out var facingX,out var facingZ)){directionX=facingX;directionZ=facingZ;}
-   var permit=new NewOrdinaryRetaliationPermit(p.ClientMapId,p.MapEpoch,p.Revision,snapshot.InstanceId,player.LifeSequence,target.Identity.EntityId,target.Generation,target.Revision,policy.Damage,directionX,directionZ);
-   var message=life.Damage(permit);
-   retaliator=message.State.Hp==0?null:(selected.EntityId,selected.Generation,selected.PlayerLife,checked(monotonicMilliseconds+policy.CooldownMilliseconds));return message;
+   if(IsFaulted||!ValidateOrdinaryScope())return [];
+   if(ordinaryDispatching)throw new InvalidOperationException("ordinary_retaliation_reentry");
+   ordinaryDispatching=true;var messages=new List<NewOrdinaryPlayerLifeMessage>();
+   try
+   {
+    foreach(var selected in retaliators.Values.Where(x=>x.NextAt<=monotonicMilliseconds).OrderBy(x=>x.LastAttackCheckOrder).ThenBy(x=>x.EntityId).Take(OrdinaryBatchBudget).ToArray())
+    {
+     selected.LastAttackCheckOrder=ordinaryAttackCheckOrder=checked(ordinaryAttackCheckOrder+1);
+     // Re-read after every previous damage commit: neither root nor target revision is reused.
+     var root=save.Aggregate.Read();var player=root.PlayerLife;var p=position();var snapshot=core.Snapshot();
+     if(player is null||player.Hp<=0||player.LifeSequence!=selected.PlayerLife){ClearOrdinaryRetaliators();break;}
+     var target=snapshot.Targets.SingleOrDefault(t=>t.Identity.EntityId==selected.EntityId);
+     if(target is null||target.Hp<=0||target.Generation!=selected.Generation||!NewConfiguredOrdinaryReactionSource.Eligible(target.Identity)){RetireOrdinary(selected.EntityId);continue;}
+     if(monotonicMilliseconds<selected.NextAt)continue;
+     var pose=HasOrdinaryPose?OrdinaryPose(target):new OrdinaryTargetPose(target.Identity.EntityId,target.Generation,target.Identity.X,target.Identity.Y,target.Identity.Z,target.Identity.Heading,false);
+     var policy=NewConfiguredOrdinaryRetaliationPolicy.Current;double dx=pose.X-p.X,dz=pose.Z-p.Z;
+     if(!double.IsFinite(dx)||!double.IsFinite(dz)||dx*dx+dz*dz>policy.MaximumRange*policy.MaximumRange||!catalog.ContainsSegment(p.ClientMapId,pose.X,pose.Z,p.X,p.Z))continue;
+     _=TalkFamilyOwnedJournal;save.Commit(p);
+     double? directionX=null,directionZ=null;
+     if(NewConfiguredOrdinaryReactionSource.TryDirection(pose.X,pose.Z,p.X,p.Z,out var facingX,out var facingZ)){directionX=facingX;directionZ=facingZ;}
+     var permit=new NewOrdinaryRetaliationPermit(p.ClientMapId,p.MapEpoch,p.Revision,snapshot.InstanceId,player.LifeSequence,target.Identity.EntityId,target.Generation,target.Revision,policy.Damage,directionX,directionZ);
+     var message=life.Damage(permit);messages.Add(message);
+     if(message.State.Hp==0){ClearOrdinaryRetaliators();break;}
+     if(!retaliators.TryGetValue(selected.EntityId,out var current)||!ReferenceEquals(current,selected)||!ValidateOrdinaryScope())throw new InvalidOperationException("ordinary_retaliation_mutated");
+     selected.NextAt=checked(monotonicMilliseconds+policy.CooldownMilliseconds);
+    }
+    return messages.ToArray();
+   }
+   catch{ordinarySchedulerFaulted=true;ClearOrdinaryRetaliators();throw;}
+   finally{ordinaryDispatching=false;}
   }
  }
 
@@ -81,7 +116,7 @@ public sealed partial class NewConfiguredManualLevelCombatSession:INewConfigured
  }
  public NewConfiguredAll31AttackResult Attack(NewConfiguredAll31Attack r)
  {
-  lock(gate){pendingReaction=null;var p=position();if(r.Version!=1||r.RequestSequence<=lastRequest||r.RequestSequence<=0)return Result("Rejected:request");lastRequest=r.RequestSequence;
+  lock(gate){if(IsFaulted)throw new InvalidOperationException("ordinary_scheduler_faulted");pendingReaction=null;var p=position();if(r.Version!=1||r.RequestSequence<=lastRequest||r.RequestSequence<=0)return Result("Rejected:request");lastRequest=r.RequestSequence;
    if(r.MapId!=p.ClientMapId||r.MapEpoch!=p.MapEpoch||r.WorldRevision!=p.Revision)return Result("Rejected:scope");
    if(!OwnerAlive)return Result("Rejected:player_dead");
    if(HasOrdinaryPose&&r.RuntimePoseRevision is not >0)return Result("Rejected:ordinary_pose_required");
@@ -91,11 +126,11 @@ public sealed partial class NewConfiguredManualLevelCombatSession:INewConfigured
    if(outcome.Code=="Committed"&&outcome.Damage>0&&outcome.Target is {Hp:>0} target&&NewConfiguredOrdinaryReactionSource.Eligible(target.Identity))
    {
     var player=save.Aggregate.Read().PlayerLife;
-    if(player is {Hp:>0}&&(retaliator is not{} existing||existing.EntityId!=target.Identity.EntityId||existing.Generation!=target.Generation||existing.PlayerLife!=player.LifeSequence))
+    if(player is {Hp:>0}&&ValidateOrdinaryScope()&&(!retaliators.TryGetValue(target.Identity.EntityId,out var existing)||existing.Generation!=target.Generation||existing.PlayerLife!=player.LifeSequence))
     {
-     StopOrdinaryChase();
-     long now=Environment.TickCount64;retaliator=(target.Identity.EntityId,target.Generation,player.LifeSequence,checked(now+NewConfiguredOrdinaryRetaliationPolicy.Current.FirstDelayMilliseconds));
-     nextOrdinaryChaseAt=checked(now+OrdinaryChaseTickMilliseconds);
+     RetireOrdinary(target.Identity.EntityId);
+     long now=Environment.TickCount64;
+     retaliators[target.Identity.EntityId]=new(target.Identity.EntityId,target.Generation,player.LifeSequence,checked(now+NewConfiguredOrdinaryRetaliationPolicy.Current.FirstDelayMilliseconds),checked(now+OrdinaryChaseTickMilliseconds));
     }
     var snapshot=core.Snapshot();
     // This world owns exactly one authenticated character. No client chooses a target or supplies its coordinates.
@@ -122,7 +157,7 @@ public sealed partial class NewConfiguredManualLevelCombatSession:INewConfigured
    if(!targets.TryGetValue(x.Entity.EntityId,out var t))return x;if(!Matches(x.Entity,t.Identity))throw new InvalidDataException("all31_roster_identity");seen++;return new NewConfiguredEntityState(x.Entity,t.Generation,t.Hp>0);
   }).ToArray();if(seen!=targets.Count)throw new InvalidDataException("all31_roster_missing");return result;}
  }
- public void Dispose(){lock(gate){retaliator=null;core.Dispose();journal.Dispose();}}
+ public void Dispose(){lock(gate){ClearOrdinaryRetaliators();ordinarySchedulerFaulted=true;core.Dispose();journal.Dispose();}}
  sealed class Geometry(NewConfiguredWorldCatalog catalog,Func<NewConfiguredWorldPosition> position):IServerHitGeometry,IServerOrdinaryMovementGeometry
  {
   public bool AdmitsOrdinaryStep(HitSegment s){var p=position();return p.ClientMapId==s.MapId&&p.RuntimeMapId==1_000_000+s.MapId&&p.MapEpoch==s.MapEpoch&&catalog.ContainsSegment(s.MapId,s.OwnerX,s.OwnerZ,s.TargetX,s.TargetZ);}

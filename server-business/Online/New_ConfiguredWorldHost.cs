@@ -556,21 +556,21 @@ public static class NewConfiguredWorldHost
                 if(all31 is not null&&path.Count==0){bool respawn;lock(hostGate){save.Commit(current);respawn=all31.Tick();if(respawn){guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();}}if(respawn){await Health();await Progress();}if(all31.IsFaulted)break;}
                 if(ordinaryLife is not null&&field is null&&all31 is NewConfiguredManualLevelCombatSession ordinaryCounter)
                 {
-                    NewOrdinaryPlayerLifeMessage? damage;NewOrdinaryMonsterPosePage[] poses;
+                    NewOrdinaryPlayerLifeMessage[] damage;NewOrdinaryMonsterPosePage[] poses;
                     lock(hostGate)
                     {
                         long tick=Environment.TickCount64;poses=ordinaryCounter.TickOrdinaryChase(tick);
                         if(poses.Length>0){npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();}
                         damage=ordinaryCounter.TryOrdinaryRetaliation(ordinaryLife,tick);
-                        if(damage is not null)
+                        if(damage.Length>0)
                         {
                             // Damage commits revoke durable capability roots; immediately retire visible operation grants too.
                             npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();
-                            if(damage.State.Hp==0)path.Clear();
+                            if(damage.Any(message=>message.State.Hp==0))path.Clear();
                         }
                     }
                     await OrdinaryPosePages(poses);
-                    if(damage is not null)await OrdinaryLifeMessage(damage);
+                    foreach(var message in damage)await OrdinaryLifeMessage(message);
                 }
                 if(field is not null)
                 {

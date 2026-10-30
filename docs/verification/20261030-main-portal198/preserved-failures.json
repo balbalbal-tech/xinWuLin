@@ -1,0 +1,42 @@
+[
+  {
+    "run": 1,
+    "passed": false,
+    "error": "System.Exception: bounded wait: native-corridor-leg-13 authoritative arrival; status=NEW\u624b\u52a8\u5347\u7ea7\u672a\u83b7\u51c6\uff1a\u5df2\u8fbe\u4e0a\u9650\u6216\u53ef\u7528\u7ecf\u9a8c\u4e0d\u8db3\uff1b\u672c\u5730\u672a\u5347\u7ea7\u3002\n   at MainMap1Probe.Wait(Func`1 condition, Double seconds, String label) in /workspace/scratch/82170c2f696a/recovery-2350/client/main-portal198-run1/client/MainMap1Probe.cs:line 68\n   at MainMap1Probe.Ground(Double x, Double z, String label) in /workspace/scratch/82170c2f696a/recovery-2350/client/main-portal198-run1/client/MainMap1Probe.cs:line 104\n   at MainMap1Probe._Ready() in /workspace/scratch/82170c2f696a/recovery-2350/client/main-portal198-run1/client/MainMap1Probe.cs:line 160",
+    "checks": 60,
+    "seconds": 23.777,
+    "resultSha256": "4238d327abd358ea853fbebea4fab4a8d2a739b5b9d078c329ba92350e3641b1"
+  },
+  {
+    "run": 2,
+    "passed": false,
+    "error": "System.Exception: occluded route offers actual visible shorter ground step\n   at MainMap1Probe.Check(Boolean ok, String label) in /workspace/scratch/82170c2f696a/recovery-2350/client/main-portal198-run2/client/MainMap1Probe.cs:line 33\n   at MainMap1Probe._Ready() in /workspace/scratch/82170c2f696a/recovery-2350/client/main-portal198-run2/client/MainMap1Probe.cs:line 171",
+    "checks": 92,
+    "seconds": 16.756,
+    "resultSha256": "7e6aeb578cf443f4f8446c8503f578362f0ec176418061af2b5a7d0ceb7d1096"
+  },
+  {
+    "run": 3,
+    "passed": false,
+    "error": "System.Exception: bounded wait: native-corridor-leg-28 authoritative arrival; status=NEW\u624b\u52a8\u5347\u7ea7\u672a\u83b7\u51c6\uff1a\u5df2\u8fbe\u4e0a\u9650\u6216\u53ef\u7528\u7ecf\u9a8c\u4e0d\u8db3\uff1b\u672c\u5730\u672a\u5347\u7ea7\u3002\n   at MainMap1Probe.Wait(Func`1 condition, Double seconds, String label) in /workspace/scratch/82170c2f696a/recovery-2350/client/main-portal198-run3/client/MainMap1Probe.cs:line 68\n   at MainMap1Probe.Ground(Double x, Double z, String label) in /workspace/scratch/82170c2f696a/recovery-2350/client/main-portal198-run3/client/MainMap1Probe.cs:line 104\n   at MainMap1Probe._Ready() in /workspace/scratch/82170c2f696a/recovery-2350/client/main-portal198-run3/client/MainMap1Probe.cs:line 171",
+    "checks": 120,
+    "seconds": 29.784,
+    "resultSha256": "ec1c8d3450208d67be00e28b4f3825d920cc5df33a193febb665c8a076784eaa"
+  },
+  {
+    "run": 4,
+    "passed": false,
+    "error": "System.Exception: native corridor offers visible UI-free walkable pointer goal\n   at MainMap1Probe.Check(Boolean ok, String label) in /workspace/scratch/82170c2f696a/recovery-2350/client/main-portal198-run4/client/MainMap1Probe.cs:line 33\n   at MainMap1Probe._Ready() in /workspace/scratch/82170c2f696a/recovery-2350/client/main-portal198-run4/client/MainMap1Probe.cs:line 171",
+    "checks": 74,
+    "seconds": 14.98,
+    "resultSha256": "403264a49b1e97951c256ea167870573d388ff540721a2e14b973d8c7b5e2e77"
+  },
+  {
+    "run": 5,
+    "passed": false,
+    "error": "System.Exception: bounded wait: map3-post-arrival-move authoritative arrival; status=\u64cd\u4f5c\u672a\u5b8c\u6210\uff1aconfigured_world_no_path\n   at MainMap1Probe.Wait(Func`1 condition, Double seconds, String label) in /workspace/scratch/82170c2f696a/recovery-2350/client/main-portal198-run5/client/MainMap1Probe.cs:line 68\n   at MainMap1Probe.Ground(Double x, Double z, String label) in /workspace/scratch/82170c2f696a/recovery-2350/client/main-portal198-run5/client/MainMap1Probe.cs:line 105\n   at MainMap1Probe._Ready() in /workspace/scratch/82170c2f696a/recovery-2350/client/main-portal198-run5/client/MainMap1Probe.cs:line 197",
+    "checks": 376,
+    "seconds": 45.029,
+    "resultSha256": "a59442f0dc521ea10ab0fa50fcfc65830e101854728fc6d9c4c65e739c20043b"
+  }
+]

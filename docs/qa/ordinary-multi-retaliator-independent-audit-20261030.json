@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "scope": "Actual TCP production collection overlay two source targets; not actual Main or original GS AI",
+  "rootChain": {
+    "status": "PASS",
+    "mode": "read-only committed prefix; no store Open, lease or fsync",
+    "committedPrefixCount": 21,
+    "lastCommit": {
+      "sequence": 20,
+      "commitSha256": "0a3d742b2d25d9e6ac313aa1702c0329dcb1e24f490dda5884a2e2c574440e54",
+      "aggregateSha256": "e8e5b1ad95b410a6317db094e1d2d5b6d21cf1cb482c74f1269b093d9fbcf43b",
+      "rootBytes": 2114
+    },
+    "events": {
+      "poseOnlyCommits": 8,
+      "changedPoseRows": 14,
+      "damage": 2,
+      "respawn": 0,
+      "entryReset": 1,
+      "playerDeath": 1,
+      "playerRevive": 0
+    },
+    "uniqueHealthPayloads": 3,
+    "largestHealthPayloadBytes": 217391,
+    "registrySha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990",
+    "exactSourceRegistryCompared": true,
+    "limitations": [
+      "Does not execute navigation or infer geometry admission from coordinates",
+      "Does not recompute C# logical receipt hashes; verifies persisted content-address SHA256 chain",
+      "Original source-row comparison performed only when --registry supplies the SHA256-pinned source file"
+    ]
+  },
+  "damageHpChain": [
+    100,
+    75,
+    50,
+    25,
+    0
+  ],
+  "damageRootIds": [
+    5,
+    16,
+    18,
+    20
+  ],
+  "damageAttackers": [
+    100013219,
+    100046409,
+    100013219,
+    100046409
+  ],
+  "previousAndStateExactlyMatchRoots": true,
+  "sameRootTwoRowPoseCommits": [
+    10,
+    12,
+    14,
+    15,
+    17,
+    19
+  ],
+  "bothMonsterHp": 75,
+  "bothMonsterGeneration": 1,
+  "finalRoot": 20,
+  "postDeathObservationMs": 1400,
+  "matchedDependencyDlls": 86,
+  "wireMaxStep": 0.4000000000000035,
+  "wireAllSegments": true,
+  "limitations": [
+    "Native segment/step checks here are harness observations; independent root matching proves published coordinates",
+    "No claim these four damage events shared the same tick; pure trial covers lethal-first due suppression",
+    "No new-epoch two-target reconnect test in this run",
+    "No committed attacker-event dedupe ledger; Host live scheduling plus empty reconnect prevents replay"
+  ],
+  "observationsSha256": "e1d6693fcee61b533441690e83744c6dd1a2d98c6fabce05474c1dee2c1a6105"
+}

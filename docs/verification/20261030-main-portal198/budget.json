@@ -1,0 +1,23 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 47.14,
+  "peak_group_rss_kib": 2244680,
+  "peak_process_rss_kib": 1800120,
+  "command": [
+    "python",
+    "recovery-2350/client/main-portal198-probe/replay.py",
+    "--repo",
+    "recovery-2350/ui-world-map/full-client",
+    "--client-resources",
+    "recovery-2350/client/main-portal198-resources",
+    "--client-dll",
+    "recovery-2350/ui-world-map/full-client/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+    "--host-dll-directory",
+    "recovery-2350/server/chase-route/stage/server-business/Online/bin/Debug/net8.0",
+    "--work",
+    "recovery-2350/client/main-portal198-run6",
+    "--port",
+    "19089"
+  ]
+}

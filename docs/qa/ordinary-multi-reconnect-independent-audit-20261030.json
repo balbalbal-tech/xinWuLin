@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "scope": "Actual TCP both moving targets reconnect cancels both routes; independent root audit",
+  "rootChain": {
+    "status": "PASS",
+    "mode": "read-only committed prefix; no store Open, lease or fsync",
+    "committedPrefixCount": 12,
+    "lastCommit": {
+      "sequence": 11,
+      "commitSha256": "f58b4e27d08bec2c061074a30d59314553728e0281566e8e1a1b8db610942440",
+      "aggregateSha256": "81e37eae65388e6a893f9fa3c5b6f81f6a19f2a0a31b6cbd39188c40a74819e4",
+      "rootBytes": 1824
+    },
+    "events": {
+      "poseOnlyCommits": 3,
+      "changedPoseRows": 4,
+      "damage": 2,
+      "respawn": 0,
+      "entryReset": 2,
+      "playerDeath": 0,
+      "playerRevive": 0
+    },
+    "uniqueHealthPayloads": 4,
+    "largestHealthPayloadBytes": 217391,
+    "registrySha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990",
+    "exactSourceRegistryCompared": true,
+    "limitations": [
+      "Does not execute navigation or infer geometry admission from coordinates",
+      "Does not recompute C# logical receipt hashes; verifies persisted content-address SHA256 chain",
+      "Original source-row comparison performed only when --registry supplies the SHA256-pinned source file"
+    ]
+  },
+  "oldRoot": 10,
+  "newRoot": 11,
+  "oldPoseRevision": 4,
+  "bothPreviouslyMoving": true,
+  "epochChange": [
+    2,
+    3
+  ],
+  "newPoseRevision": 1,
+  "newSourceIdleSparseEntries": [],
+  "sameCombatInstanceRetained": true,
+  "targetHealthAndGenerationsExactlyPreserved": true,
+  "monsterHp": 75,
+  "monsterGeneration": 1,
+  "playerHp": 75,
+  "postEntryObservationMs": 1400,
+  "noPostEntryCommit": true,
+  "limitations": [
+    "Connection/new epoch behavior verified; per-target generation retirement is a separate pending case",
+    "No durable replay queue is added; reconnect session starts empty aggro",
+    "Timed no-resume observation comes from actual wire harness/log, not root count alone"
+  ],
+  "observationsSha256": "cdfb58cecba1c61f97c69a69181d280342a503a4f5b2080097b69240fee178a7"
+}

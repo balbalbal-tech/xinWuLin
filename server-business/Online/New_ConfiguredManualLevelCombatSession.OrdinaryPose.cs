@@ -8,12 +8,10 @@ public sealed partial class NewConfiguredManualLevelCombatSession
  // Explicit NEW temporary rules, not original GS pathfinding/aggro. No wall-clock catch-up.
  internal const int OrdinaryChaseTickMilliseconds=NewConfiguredOrdinaryChasePolicy.TickMilliseconds;
  internal const double OrdinaryChaseSpeed=NewConfiguredOrdinaryChasePolicy.Speed,OrdinaryChaseStopRange=NewConfiguredOrdinaryChasePolicy.StopRange,OrdinaryChaseLeash=NewConfiguredOrdinaryChasePolicy.Leash;
- readonly NewConfiguredOrdinaryChaseRoute ordinaryChaseRoute=new();
- long nextOrdinaryChaseAt;
  internal bool HasOrdinaryPose{get{lock(gate)return save.Aggregate.Read().OrdinaryPoses is not null;}}
  OrdinaryTargetPose OrdinaryPose(TargetState target)=>save.Aggregate.ReadOrdinaryPose(save.Aggregate.Read(),target);
 
- internal NewOrdinaryMonsterPosePage[] OrdinaryPoses(long baseRevision=0,uint? changedEntity=null)
+ internal NewOrdinaryMonsterPosePage[] OrdinaryPoses(long baseRevision=0,IReadOnlyCollection<uint>? changedEntities=null)
  {
   lock(gate)
   {
@@ -22,8 +20,8 @@ public sealed partial class NewConfiguredManualLevelCombatSession
    if(poses is null)return [];
    _=TalkFamilyOwnedJournal;var s=core.Snapshot();var p=position();
    if(poses.InstanceId!=s.InstanceId||poses.MapId!=p.ClientMapId||poses.MapEpoch!=p.MapEpoch||s.MapEpoch!=p.MapEpoch||s.MapId!=p.ClientMapId)throw new InvalidOperationException("ordinary_pose_scope");
-   bool full=changedEntity is null;
-   var rows=s.Targets.OrderBy(t=>t.Identity.EntityId).Where(t=>full||t.Identity.EntityId==changedEntity).Select(t=>
+   bool full=changedEntities is null;
+   var rows=s.Targets.OrderBy(t=>t.Identity.EntityId).Where(t=>full||changedEntities!.Contains(t.Identity.EntityId)).Select(t=>
    {
     var pose=save.Aggregate.ReadOrdinaryPose(root,t);
     return new NewOrdinaryMonsterPoseRow(t.Identity.EntityId,t.Generation,$"{s.InstanceId}:{t.Identity.EntityId}:{t.Generation}",t.Revision,pose.X,pose.Y,pose.Z,pose.Heading,t.Hp>0&&pose.Moving);
@@ -35,53 +33,46 @@ public sealed partial class NewConfiguredManualLevelCombatSession
   }
  }
 
- bool CommitOrdinaryPose(TargetState target,OrdinaryTargetPose pose)
- {
-  var p=position();save.Commit(p);var root=save.Aggregate.Read();
-  if(root.OrdinaryPoses is not{} partition)return false;
-  var before=save.Aggregate.ReadOrdinaryPose(root,target);
-  if(before==pose)return false;
-  var after=save.Aggregate.CommitOrdinaryPoses(save.OwnerLease!,TalkFamilyOwnedJournal,root,partition.PoseRevision,new[]{pose});
-  return !ReferenceEquals(after,root);
- }
- void StopOrdinaryChase()
- {
-  if(retaliator is{} selected&&HasOrdinaryPose)
-  {
-   var t=core.Snapshot().Targets.SingleOrDefault(t=>t.Identity.EntityId==selected.EntityId&&t.Generation==selected.Generation);
-   if(t is not null){var pose=OrdinaryPose(t);if(pose.Moving)CommitOrdinaryPose(t,pose with{Moving=false});}
-  }
-  ordinaryChaseRoute.Reset();retaliator=null;nextOrdinaryChaseAt=0;
- }
-
- // Called only under the authenticated host gate after roster ACKs. A blocked/leashed target
- // uses only bounded authoritative detours; no healing, teleporting home or Field AI transition.
+ // One same-root batch produces one atomic multi-row delta, never repeated bases.
  internal NewOrdinaryMonsterPosePage[] TickOrdinaryChase(long monotonicMilliseconds)
  {
   lock(gate)
   {
-   if(IsFaulted||!HasOrdinaryPose||retaliator is not{} selected){ordinaryChaseRoute.Reset();return [];}
-   var root=save.Aggregate.Read();var partition=root.OrdinaryPoses!;var player=root.PlayerLife;
-   var p=position();var s=core.Snapshot();var target=s.Targets.SingleOrDefault(t=>t.Identity.EntityId==selected.EntityId);
-   if(player is null||player.Hp<=0||player.LifeSequence!=selected.PlayerLife||s.MapId!=p.ClientMapId||s.MapEpoch!=p.MapEpoch||target is null||target.Hp<=0||target.Generation!=selected.Generation||!NewConfiguredOrdinaryReactionSource.Eligible(target.Identity))
+   if(IsFaulted||!HasOrdinaryPose||!ValidateOrdinaryScope()||retaliators.Count==0)return [];
+   if(monotonicMilliseconds<nextOrdinaryBatchAt)return [];
+   nextOrdinaryBatchAt=checked(monotonicMilliseconds+OrdinaryChaseTickMilliseconds);
+   try
    {
-    long before=partition.PoseRevision;StopOrdinaryChase();return save.Aggregate.Read().OrdinaryPoses!.PoseRevision>before?OrdinaryPoses():[];
+    var root=save.Aggregate.Read();var partition=root.OrdinaryPoses!;var player=root.PlayerLife!;
+    var p=position();var s=core.Snapshot();var targets=s.Targets.ToDictionary(t=>t.Identity.EntityId);
+    var updates=new List<OrdinaryTargetPose>();
+    // Earliest due first ensures deferred entries run before already serviced entries.
+    foreach(var selected in retaliators.Values.OrderBy(x=>x.NextChaseAt).ThenBy(x=>x.EntityId).Take(OrdinaryBatchBudget).ToArray())
+    {
+     if(!targets.TryGetValue(selected.EntityId,out var target)||target.Hp<=0||target.Generation!=selected.Generation||selected.PlayerLife!=player.LifeSequence||!NewConfiguredOrdinaryReactionSource.Eligible(target.Identity))
+     {RetireOrdinary(selected.EntityId);continue;}
+     if(monotonicMilliseconds<selected.NextChaseAt)continue;
+     selected.NextChaseAt=checked(monotonicMilliseconds+OrdinaryChaseTickMilliseconds);
+     var pose=save.Aggregate.ReadOrdinaryPose(root,target);
+     var step=selected.Route.Next(new(p.ClientMapId,p.MapEpoch,s.InstanceId,target.Identity.EntityId,target.Generation,player.LifeSequence),monotonicMilliseconds,
+      pose.X,pose.Z,pose.Heading,p.X,p.Z,target.Identity.X,target.Identity.Z,
+      (x,z,tx,tz)=>catalog.ContainsSegment(p.ClientMapId,x,z,tx,tz),
+      (x,z,tx,tz)=>catalog.FindAuthoritativePath(p.ClientMapId,x,z,tx,tz)?.Select(q=>new NewConfiguredOrdinaryChaseRoute.Point(q.X,q.Z)).ToArray());
+     OrdinaryTargetPose next;bool retire=step.Retire;
+     if(!step.NeedsNavigation)next=pose with{Heading=step.Heading,Moving=false};
+     else if(!catalog.TryResolveMovementStep(p.ClientMapId,pose.X,pose.Z,step.X,step.Z,out var resolved))
+     {next=pose with{Moving=false};retire=true;}
+     else next=pose with{X=resolved.X,Y=catalog.RequirePlayable(p.ClientMapId).ExperimentalNavigation is null?pose.Y:resolved.Y,Z=resolved.Z,Heading=step.Heading,Moving=step.Moving};
+     if(next!=pose)updates.Add(next);
+     if(retire)RetireOrdinary(selected.EntityId);
+    }
+    if(updates.Count==0)return [];
+    _=TalkFamilyOwnedJournal;save.Commit(p);root=save.Aggregate.Read();partition=root.OrdinaryPoses!;
+    long baseRevision=partition.PoseRevision;
+    var after=save.Aggregate.CommitOrdinaryPoses(save.OwnerLease!,TalkFamilyOwnedJournal,root,baseRevision,updates);
+    return ReferenceEquals(after,root)?[]:OrdinaryPoses(baseRevision,updates.Select(x=>x.EntityId).ToArray());
    }
-   if(monotonicMilliseconds<nextOrdinaryChaseAt)return [];
-   nextOrdinaryChaseAt=checked(monotonicMilliseconds+OrdinaryChaseTickMilliseconds);
-   var pose=OrdinaryPose(target);
-   var step=ordinaryChaseRoute.Next(new(p.ClientMapId,p.MapEpoch,s.InstanceId,target.Identity.EntityId,target.Generation,player.LifeSequence),monotonicMilliseconds,
-    pose.X,pose.Z,pose.Heading,p.X,p.Z,target.Identity.X,target.Identity.Z,
-    (x,z,tx,tz)=>catalog.ContainsSegment(p.ClientMapId,x,z,tx,tz),
-    (x,z,tx,tz)=>catalog.FindAuthoritativePath(p.ClientMapId,x,z,tx,tz)?.Select(q=>new NewConfiguredOrdinaryChaseRoute.Point(q.X,q.Z)).ToArray());
-   OrdinaryTargetPose next;bool retire=step.Retire;
-   if(!step.NeedsNavigation)next=pose with{Heading=step.Heading,Moving=false};
-   else if(!catalog.TryResolveMovementStep(p.ClientMapId,pose.X,pose.Z,step.X,step.Z,out var resolved))
-   {next=pose with{Moving=false};retire=true;}
-   else next=pose with{X=resolved.X,Y=catalog.RequirePlayable(p.ClientMapId).ExperimentalNavigation is null?pose.Y:resolved.Y,Z=resolved.Z,Heading=step.Heading,Moving=step.Moving};
-   long baseRevision=partition.PoseRevision;bool changed=CommitOrdinaryPose(target,next);
-   if(retire){ordinaryChaseRoute.Reset();retaliator=null;nextOrdinaryChaseAt=0;}
-   return changed?OrdinaryPoses(baseRevision,target.Identity.EntityId):[];
+   catch{ordinarySchedulerFaulted=true;ClearOrdinaryRetaliators();throw;}
   }
  }
 }
