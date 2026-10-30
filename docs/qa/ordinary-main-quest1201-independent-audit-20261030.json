@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "scope": "Actual Main legacy1201 schema11 frozen Host, not new Generic schema12 UI certification. Outer root/source identities audited, internal receipt canonical digests not independently recomputed.",
+  "mainChecks": 293,
+  "roots": 73,
+  "moveRoots": 68,
+  "events": [
+    {
+      "root": 68,
+      "action": "accept",
+      "entity": 100013154,
+      "delta": 0,
+      "xp": 0
+    },
+    {
+      "root": 71,
+      "action": "talk",
+      "entity": 100013420,
+      "delta": 0,
+      "xp": 0
+    },
+    {
+      "root": 72,
+      "action": "submit",
+      "entity": 100013420,
+      "delta": 70,
+      "xp": 70
+    }
+  ],
+  "hp": 100,
+  "attackRequests": 0,
+  "rootChain": {
+    "status": "PASS",
+    "mode": "read-only committed prefix; no store Open, lease or fsync",
+    "committedPrefixCount": 73,
+    "lastCommit": {
+      "sequence": 72,
+      "commitSha256": "98ecdbcb17284e54de688f64dfe0b7deaa89e1235825c9d13cc3f0c0a063b8d0",
+      "aggregateSha256": "679fd54eecf08ce92804a4666adfbd42abf667c700c64aebe7a2a507048ca770",
+      "rootBytes": 5918
+    },
+    "events": {
+      "poseOnlyCommits": 0,
+      "changedPoseRows": 0,
+      "damage": 0,
+      "respawn": 0,
+      "entryReset": 1,
+      "playerDeath": 0,
+      "playerRevive": 0
+    },
+    "uniqueHealthPayloads": 1,
+    "largestHealthPayloadBytes": 216975,
+    "registrySha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990",
+    "exactSourceRegistryCompared": true,
+    "limitations": [
+      "Does not execute navigation or infer geometry admission from coordinates",
+      "Does not recompute C# logical receipt hashes; verifies persisted content-address SHA256 chain",
+      "Original source-row comparison performed only when --registry supplies the SHA256-pinned source file"
+    ]
+  }
+}

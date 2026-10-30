@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "scope": "Actual Main stage1 only, not quest1202 completion. Immutable source aggregate prefix checked byte-for-byte; never read token/lease.",
+  "mainChecks": 265,
+  "roots": 146,
+  "preservedSourceFiles": 148,
+  "acceptRoot": 74,
+  "hits": [
+    [
+      138,
+      75,
+      1
+    ],
+    [
+      141,
+      50,
+      1
+    ],
+    [
+      143,
+      25,
+      1
+    ],
+    [
+      145,
+      0,
+      1
+    ]
+  ],
+  "playerDamage": [
+    [
+      142,
+      100,
+      75
+    ],
+    [
+      144,
+      75,
+      50
+    ]
+  ],
+  "quest1202Count": "1/3",
+  "xp": 70,
+  "reward": null,
+  "rootChain": {
+    "status": "PASS",
+    "mode": "read-only committed prefix; no store Open, lease or fsync",
+    "committedPrefixCount": 146,
+    "lastCommit": {
+      "sequence": 145,
+      "commitSha256": "b7c7cc455993cba71ff821267db45451da7fa405ea1b033d886c3aebe0ecaa44",
+      "aggregateSha256": "3b6c79d3a1bee475f856630193cb3443fc3e8bad9f795a8a9b618fab344d658f",
+      "rootBytes": 6793
+    },
+    "events": {
+      "poseOnlyCommits": 2,
+      "changedPoseRows": 2,
+      "damage": 4,
+      "respawn": 0,
+      "entryReset": 2,
+      "playerDeath": 0,
+      "playerRevive": 0
+    },
+    "uniqueHealthPayloads": 6,
+    "largestHealthPayloadBytes": 217469,
+    "registrySha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990",
+    "exactSourceRegistryCompared": true,
+    "limitations": [
+      "Does not execute navigation or infer geometry admission from coordinates",
+      "Does not recompute C# logical receipt hashes; verifies persisted content-address SHA256 chain",
+      "Original source-row comparison performed only when --registry supplies the SHA256-pinned source file"
+    ]
+  }
+}

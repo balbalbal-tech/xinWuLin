@@ -1,0 +1,166 @@
+{
+  "remaining-run3": {
+    "passed": true,
+    "checks": 69,
+    "roots": 180,
+    "preservedSourceFiles": 299,
+    "lifeTransitions": [
+      {
+        "root": 152,
+        "before": 50,
+        "after": 25,
+        "life": 1,
+        "epoch": 4
+      },
+      {
+        "root": 154,
+        "before": 25,
+        "after": 0,
+        "life": 1,
+        "epoch": 4
+      },
+      {
+        "root": 156,
+        "before": 0,
+        "after": 100,
+        "life": 2,
+        "epoch": 5
+      },
+      {
+        "root": 176,
+        "before": 100,
+        "after": 75,
+        "life": 2,
+        "epoch": 5
+      },
+      {
+        "root": 178,
+        "before": 75,
+        "after": 50,
+        "life": 2,
+        "epoch": 5
+      }
+    ],
+    "hits": [
+      [
+        148,
+        100013187,
+        75
+      ],
+      [
+        151,
+        100013187,
+        50
+      ],
+      [
+        153,
+        100013187,
+        25
+      ],
+      [
+        169,
+        100013187,
+        0
+      ],
+      [
+        173,
+        100013188,
+        75
+      ],
+      [
+        175,
+        100013188,
+        50
+      ],
+      [
+        177,
+        100013188,
+        25
+      ],
+      [
+        179,
+        100013188,
+        0
+      ]
+    ],
+    "respawnRoots": [],
+    "finalHP": 50,
+    "quest1202Count": 3,
+    "totalXP": 70,
+    "rootChain": {
+      "status": "PASS",
+      "mode": "read-only committed prefix; no store Open, lease or fsync",
+      "committedPrefixCount": 180,
+      "lastCommit": {
+        "sequence": 179,
+        "commitSha256": "8b230b1145719bb3df5f2727993221e297a91ed24aa06f82b34509f57132eee1",
+        "aggregateSha256": "a7ab5ea2e5ae72837cba64c762346391d071598ad515bfff06cbceeecee57c95",
+        "rootBytes": 8221
+      },
+      "events": {
+        "poseOnlyCommits": 5,
+        "changedPoseRows": 5,
+        "damage": 12,
+        "respawn": 0,
+        "entryReset": 4,
+        "playerDeath": 1,
+        "playerRevive": 1
+      },
+      "uniqueHealthPayloads": 16,
+      "largestHealthPayloadBytes": 217469,
+      "registrySha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990",
+      "exactSourceRegistryCompared": true,
+      "limitations": [
+        "Does not execute navigation or infer geometry admission from coordinates",
+        "Does not recompute C# logical receipt hashes; verifies persisted content-address SHA256 chain",
+        "Original source-row comparison performed only when --registry supplies the SHA256-pinned source file"
+      ]
+    }
+  },
+  "submit-run1": {
+    "passed": true,
+    "checks": 254,
+    "roots": 246,
+    "preservedSourceFiles": 377,
+    "lifeTransitions": [],
+    "hits": [],
+    "respawnRoots": [
+      184,
+      221,
+      229
+    ],
+    "finalHP": 50,
+    "quest1202Count": 3,
+    "totalXP": 270,
+    "rootChain": {
+      "status": "PASS",
+      "mode": "read-only committed prefix; no store Open, lease or fsync",
+      "committedPrefixCount": 246,
+      "lastCommit": {
+        "sequence": 245,
+        "commitSha256": "e8fbac5fd7ae911fc835819890b15874c6c3f18d02a972500f5b7bc3706fd1d8",
+        "aggregateSha256": "7b477fb0dda39b0f28edad89bed81bc2905be245e9665cdba7cfd7717defe23e",
+        "rootBytes": 9292
+      },
+      "events": {
+        "poseOnlyCommits": 5,
+        "changedPoseRows": 5,
+        "damage": 12,
+        "respawn": 3,
+        "entryReset": 5,
+        "playerDeath": 1,
+        "playerRevive": 1
+      },
+      "uniqueHealthPayloads": 20,
+      "largestHealthPayloadBytes": 217469,
+      "registrySha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990",
+      "exactSourceRegistryCompared": true,
+      "limitations": [
+        "Does not execute navigation or infer geometry admission from coordinates",
+        "Does not recompute C# logical receipt hashes; verifies persisted content-address SHA256 chain",
+        "Original source-row comparison performed only when --registry supplies the SHA256-pinned source file"
+      ]
+    }
+  },
+  "scope": "Actual Main schema11 legacy1202. Prefix production files identical; no secret/token/lease read. Outer content and pinned source identity audited; C# receipt canonical digest not independently recalculated. Dead/revive committed roots corroborate Main GUI observations, not a replay of UI by auditor."
+}

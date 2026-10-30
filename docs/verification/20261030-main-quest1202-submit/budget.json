@@ -1,0 +1,25 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 53.41,
+  "peak_group_rss_kib": 1741636,
+  "peak_process_rss_kib": 1391488,
+  "command": [
+    "python",
+    "recovery-2350/client/main-quest1202-submit-probe/replay.py",
+    "--repo",
+    "recovery-2350/integration-factory-multi-notice/stage",
+    "--client-resources",
+    "recovery-2350/client/main-npc-resources",
+    "--map-resources",
+    "recovery-2350/assets-restore/client",
+    "--quest-resources",
+    "recovery-2350/ui-npc-resource/client",
+    "--resume-save",
+    "recovery-2350/client/main-quest1202-remaining-run3/save",
+    "--work",
+    "recovery-2350/client/main-quest1202-submit-run1",
+    "--port",
+    "19090"
+  ]
+}

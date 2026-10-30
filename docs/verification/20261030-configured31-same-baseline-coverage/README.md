@@ -1,0 +1,11 @@
+# Selected31 maps — same frozen Client/Host actual Main coverage
+
+All31 selected configured maps now have actual Main resource loading, expected actor count, loaded visible-in-tree mesh counts, and real pointer movement evidence under one exact compiled combination: Client7af1e94581b75b34b3457f3d02454c631332e13a2c43ef178c35b7ad877197df (prefab-factory), Host31c53a999090c7742ce109d4f6db0188aadb48e3f2da262e69f2a5bfd5557a02 (multi-retaliator). This is one frozen baseline, not any later source change automatically verified.
+
+The latest2→3→25→8 NEWguide run closes the prior4 older-baseline gaps and2/25 full-actor snapshot gaps. Historical mixed-baseline matrix is retained unchanged. Actor counts match visible-tree mesh counts for all maps with sourcepopulation.168/170 have0sourceNPC/monster rows, use NEW point-road radius0/NEWentry, and separately verify existing visibleNEWguide and movement; not originalNavMesh/population recovery.
+
+These are headless reconstructed Main scene/actor checks, **not pixel/screenshot artistic verification, alloriginalmodels, alloriginalmaps, allNPCquests/skills, Windows/BAT/defaultCLI full startup, or full game playable**. Visible-in-tree+mesh does not mean every actor simultaneously in camera frustum. Many models are intentional Wulai placeholders in the minimal test closure. NEWguide routes are supplementary, not originalportal links; original198/283 tests are separately retained.
+
+All10 bounded NEWguide batches pass their runtime checks (300stotal/90sengine/RSS unchanged). The last batch's pre-copy8.5GB disk guard passed, but afterward shared diskfree fell below8GB; operational disk-floor status is explicitlyFAIL, copies/runs were stopped and root notified. This exception does not erase runtime evidence or authorize further copying. See finalbatch disk-observation.json.
+
+Cloud actual-pixel verification remainsBLOCKED: existing Xorg/dummy/Mesa cannot createAF_UNIX sockets (errno1). No nonheadless Godot run or screenshot was produced; no permission workaround/software installation/userWindows access. See local render-surface-probe/environment-assessment.json. Store independently audits durable roots; per-map binary/result hashes and scope are incoverage.json.

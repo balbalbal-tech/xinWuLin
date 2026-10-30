@@ -1,0 +1,25 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 22.31,
+  "peak_group_rss_kib": 1550344,
+  "peak_process_rss_kib": 1160600,
+  "command": [
+    "python",
+    "recovery-2350/client/main-guide-batch93-105-107-probe/replay.py",
+    "--repo",
+    "recovery-2350/ui-prefab-factory/full-client",
+    "--client-resources",
+    "recovery-2350/client/main-world-map-resources",
+    "--map-resources",
+    "recovery-2350/assets-restore/client",
+    "--client-dll",
+    "recovery-2350/ui-prefab-factory/full-client/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+    "--host-dll-directory",
+    "recovery-2350/server/multi-retaliator/stage/server-business/Online/bin/Debug/net8.0",
+    "--work",
+    "recovery-2350/client/main-guide-batch93-105-107-run1",
+    "--port",
+    "19089"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "passed": true,
+  "scope": "Actual Main schema11 NEW explicit Guide2 Explore rule, not original escort/combat story restoration. No token/lease access. Outer content/pinned source identity audit; internal C# receipt digest not independently recalculated.",
+  "mainChecks": 164,
+  "roots": 285,
+  "immutableSourceFiles": 513,
+  "guideEvents": [
+    [
+      248,
+      1
+    ],
+    [
+      274,
+      2
+    ],
+    [
+      284,
+      3
+    ]
+  ],
+  "hp": 50,
+  "attackRequests": 0,
+  "totalXP": 920,
+  "singleGuideXP": 650,
+  "rootChain": {
+    "status": "PASS",
+    "mode": "read-only committed prefix; no store Open, lease or fsync",
+    "committedPrefixCount": 285,
+    "lastCommit": {
+      "sequence": 284,
+      "commitSha256": "0e518c4606a02a3b7a2fd84595472170fbb8f9c6cfe24ba0b92839678b37d86b",
+      "aggregateSha256": "60028f662fea42a0bdac2b1b892bbb1dd39b50fd9b33271286acdb3ffe0d3c93",
+      "rootBytes": 10425
+    },
+    "events": {
+      "poseOnlyCommits": 5,
+      "changedPoseRows": 5,
+      "damage": 12,
+      "respawn": 3,
+      "entryReset": 6,
+      "playerDeath": 1,
+      "playerRevive": 1
+    },
+    "uniqueHealthPayloads": 21,
+    "largestHealthPayloadBytes": 217469,
+    "registrySha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990",
+    "exactSourceRegistryCompared": true,
+    "limitations": [
+      "Does not execute navigation or infer geometry admission from coordinates",
+      "Does not recompute C# logical receipt hashes; verifies persisted content-address SHA256 chain",
+      "Original source-row comparison performed only when --registry supplies the SHA256-pinned source file"
+    ]
+  }
+}

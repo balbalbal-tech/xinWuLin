@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "scope": "Actual Main existing NEWguide travel1to4to5 plus each-map move; not original portal acceptance",
+  "mainChecks": 48,
+  "rootCount": 7,
+  "mapChanges": [
+    [
+      1,
+      4
+    ],
+    [
+      4,
+      5
+    ]
+  ],
+  "epochs": [
+    2,
+    3,
+    4
+  ],
+  "hp": 100,
+  "attackRequests": 0,
+  "experience": 0,
+  "questRevision": 0,
+  "level": 1,
+  "rootChain": {
+    "status": "PASS",
+    "mode": "read-only committed prefix; no store Open, lease or fsync",
+    "committedPrefixCount": 7,
+    "lastCommit": {
+      "sequence": 6,
+      "commitSha256": "2865e94a4c68a2ae08dc533b4f7c29605500c9596e127526cb8ba46917abe638",
+      "aggregateSha256": "ee415d8edf3891f370ac3e092b1156af3a3cd4323ddb751ef4063003794516ed",
+      "rootBytes": 1927
+    },
+    "events": {
+      "poseOnlyCommits": 0,
+      "changedPoseRows": 0,
+      "damage": 0,
+      "respawn": 0,
+      "entryReset": 3,
+      "playerDeath": 0,
+      "playerRevive": 0
+    },
+    "uniqueHealthPayloads": 3,
+    "largestHealthPayloadBytes": 837227,
+    "registrySha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990",
+    "exactSourceRegistryCompared": true,
+    "limitations": [
+      "Does not execute navigation or infer geometry admission from coordinates",
+      "Does not recompute C# logical receipt hashes; verifies persisted content-address SHA256 chain",
+      "Original source-row comparison performed only when --registry supplies the SHA256-pinned source file"
+    ]
+  },
+  "mainResultSha256": "821bdab85f743b441df4659e8ce65ddeec466dfc1ee50e3a455ff65959e87d5b"
+}

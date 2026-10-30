@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "scope": "Actual Main existing NEWguide small map batch; not original portals or all-map certification",
+  "mainChecks": 68,
+  "rootCount": 9,
+  "mapChanges": [
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      25
+    ],
+    [
+      25,
+      8
+    ]
+  ],
+  "epochs": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "hp": 100,
+  "attackRequests": 0,
+  "experience": 0,
+  "questRevision": 0,
+  "level": 1,
+  "combatLedgerAddsOnlyDestinationGenesis": true,
+  "rootChain": {
+    "status": "PASS",
+    "mode": "read-only committed prefix; no store Open, lease or fsync",
+    "committedPrefixCount": 9,
+    "lastCommit": {
+      "sequence": 8,
+      "commitSha256": "733b958a6cb7a8f77daf68fd482a20446b6756752d3c7d05d0cdc928d06b5fd5",
+      "aggregateSha256": "2c0efcbf8a651fc29811790f5f41f8d180e6f39863d56826ce2020f6e4955bc9",
+      "rootBytes": 2034
+    },
+    "events": {
+      "poseOnlyCommits": 0,
+      "changedPoseRows": 0,
+      "damage": 0,
+      "respawn": 0,
+      "entryReset": 4,
+      "playerDeath": 0,
+      "playerRevive": 0
+    },
+    "uniqueHealthPayloads": 4,
+    "largestHealthPayloadBytes": 257220,
+    "registrySha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990",
+    "exactSourceRegistryCompared": true,
+    "limitations": [
+      "Does not execute navigation or infer geometry admission from coordinates",
+      "Does not recompute C# logical receipt hashes; verifies persisted content-address SHA256 chain",
+      "Original source-row comparison performed only when --registry supplies the SHA256-pinned source file"
+    ]
+  },
+  "mainResultSha256": "554b22b85dfe974d9bd180fc894df19a49e9f9749720f04537b26f0af9e68e4a"
+}

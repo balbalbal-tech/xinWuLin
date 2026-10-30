@@ -1,0 +1,70 @@
+{
+  "scope": "Display-only publication sanitization. Frozen raw evidence/manifests unchanged. A consumed historical death nonce is redacted; four continuation source paths made relative. Runtime results/counts/claims are not recomputed from redacted files. Protocol/source field names remain unchanged.",
+  "changes": [
+    {
+      "publicationPath": "docs/verification/20261030-main-quest1202-submit/resume-inputs.json",
+      "originalEvidence": "recovery-2350/client/main-quest1202-submit-evidence/resume-inputs.json",
+      "originalSha256": "2bf53c4a8bf9327d7214d85030cb7637c0a41364a391de0ccfe77c437ec576a2",
+      "sanitizedSha256": "74b4a05fa1390180c05c518aba04a45259c884a168430f04ea24cb9d322b521b",
+      "changes": [
+        {
+          "field": ".source",
+          "action": "Replace workspace absolute path with repository-relative evidence path"
+        }
+      ]
+    },
+    {
+      "publicationPath": "docs/verification/20261030-main-quest1203/resume-inputs.json",
+      "originalEvidence": "recovery-2350/client/main-quest1203-evidence/resume-inputs.json",
+      "originalSha256": "42a194729c395e5bb0667dba12c217640ba13ec30f79ecc24935abef42bf0da2",
+      "sanitizedSha256": "0f8317342018dee12233befe57402c4c77b8e5dae20996b6f90bdefaf6b70d1d",
+      "changes": [
+        {
+          "field": ".source",
+          "action": "Replace workspace absolute path with repository-relative evidence path"
+        }
+      ]
+    },
+    {
+      "publicationPath": "docs/verification/20261030-main-quest1202-remaining/main-result.json",
+      "originalEvidence": "recovery-2350/client/main-quest1202-remaining-evidence/main-result.json",
+      "originalSha256": "e73094d950f4edb587d6e2d01a1ff4010c1404659a8e200dc782130dae87f20b",
+      "sanitizedSha256": "baf88bb44779cdbff795bb92b89eecdff1fc4f5d5b346c3dfd44028d4e7393e5",
+      "changes": [
+        {
+          "field": ".events[22].value.life.DeathNonce",
+          "action": "Replace already-consumed historical revive nonce with explicit redaction marker; not raw gameplay result"
+        }
+      ]
+    },
+    {
+      "publicationPath": "docs/verification/20261030-main-quest1202-remaining/resume-inputs.json",
+      "originalEvidence": "recovery-2350/client/main-quest1202-remaining-evidence/resume-inputs.json",
+      "originalSha256": "93aed829fe5b3847a92b2600f59e99ad52632577178e8b43b15e015d56bd3cd3",
+      "sanitizedSha256": "17146a18d1bef0b3b90b882b2451789b246131f78867b06adcecf8d7dea3d43b",
+      "changes": [
+        {
+          "field": ".source",
+          "action": "Replace workspace absolute path with repository-relative evidence path"
+        }
+      ]
+    },
+    {
+      "publicationPath": "docs/verification/20261030-main-quest1202-firstkill/resume-inputs.json",
+      "originalEvidence": "recovery-2350/client/main-quest1202-firstkill-evidence/resume-inputs.json",
+      "originalSha256": "5a344387a98947f41e2c7ba7567daab8055614076b89c1bc398003296fc8938a",
+      "sanitizedSha256": "1ed8adf2487c98311d2c1a7ad7c7c6ede99a09524fc77362b1cde702738f6ea0",
+      "changes": [
+        {
+          "field": ".source",
+          "action": "Replace workspace absolute path with repository-relative evidence path"
+        }
+      ]
+    }
+  ],
+  "baselineScope": {
+    "maps31": "Client7af1 / Host31c53; older single frozen schema11 combination, not latest main",
+    "legacy1201_1202_1203": "Client40d9 / Host4e65 schema11; same-version immutable continuation chain, not schema12 migration; 1203 is explicit NEW Guide2 replacement"
+  },
+  "failureRetention": "Original failed QA logs/results/source/DLL/save retained; only canonical-identical maps may have been cleaned by root; successful evidence is not rewritten."
+}

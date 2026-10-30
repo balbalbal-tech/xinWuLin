@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "scope": "Actual Main existing NEWguide three-map batch; not original portals or all-map certification",
+  "mainChecks": 53,
+  "rootCount": 7,
+  "mapChanges": [
+    [
+      134,
+      168
+    ],
+    [
+      168,
+      170
+    ]
+  ],
+  "epochs": [
+    2,
+    3,
+    4
+  ],
+  "hp": 100,
+  "attackRequests": 0,
+  "experience": 0,
+  "questRevision": 0,
+  "level": 1,
+  "combatLedgerAddsOnlyDestinationGenesis": true,
+  "rootChain": {
+    "status": "PASS",
+    "mode": "read-only committed prefix; no store Open, lease or fsync",
+    "committedPrefixCount": 7,
+    "lastCommit": {
+      "sequence": 6,
+      "commitSha256": "329491375764e2bee323f6d6ed3be2e27b250f219fdfbbc4c0b6fde18ed99474",
+      "aggregateSha256": "1c48e8b6d2da530f6c6bd2f6dc82e0bb627bd3c50b2d83046d3729676f49b25e",
+      "rootBytes": 1939
+    },
+    "events": {
+      "poseOnlyCommits": 0,
+      "changedPoseRows": 0,
+      "damage": 0,
+      "respawn": 0,
+      "entryReset": 3,
+      "playerDeath": 0,
+      "playerRevive": 0
+    },
+    "uniqueHealthPayloads": 3,
+    "largestHealthPayloadBytes": 301292,
+    "registrySha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990",
+    "exactSourceRegistryCompared": true,
+    "limitations": [
+      "Does not execute navigation or infer geometry admission from coordinates",
+      "Does not recompute C# logical receipt hashes; verifies persisted content-address SHA256 chain",
+      "Original source-row comparison performed only when --registry supplies the SHA256-pinned source file"
+    ]
+  },
+  "mainResultSha256": "8b344e95157b4d0618b5d51307aa40a4e9faafc107a2adf7080e5152d6feb516",
+  "limitations": [
+    "Map134 is native; maps168/170 use explicitly NEW point-road radius0 and NEW entries, not recovered original NavMesh.",
+    "Maps168/170 source NPC/monster/original-portal population is zero; only existing NEWguide is present. No missing population restoration claimed.",
+    "These are existing NEWguide travel tests, not original source portals."
+  ]
+}

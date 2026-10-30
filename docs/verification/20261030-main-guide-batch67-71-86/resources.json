@@ -1,0 +1,3784 @@
+{
+  "scope": "Exact resource closure of run8 only; this is a QA preflight, not a production length/hash gate.",
+  "resources": [
+    {
+      "path": "client/Business/Business.tscn",
+      "kind": "startup-HUD-motion-scene",
+      "bytes": 192,
+      "sha256": "46780b869313cb257a52658a773ee5f40efc6ce53e598d8d97ad840322a18f77",
+      "evidence": "MAIN_UI_MOTION_VERIFIED.json"
+    },
+    {
+      "path": "client/SkillVisual/NewWorldCombat/Source/unarmed-m1.json",
+      "kind": "startup-HUD-motion-scene",
+      "bytes": 178096,
+      "sha256": "e571a696d2af0c81300a7b6a783cf36a8062ff69c53e9bfa08666a8f230a2d30",
+      "evidence": "MAIN_UI_MOTION_VERIFIED.json"
+    },
+    {
+      "path": "client/assets/characters/manifest.json",
+      "kind": "source-model-health-font",
+      "bytes": 1668151,
+      "sha256": "3d924f93fe26061c061cd96fe5d41f19c6d6d333d3b9860154e76943a8df058a",
+      "evidence": "CHARACTER_CLOSURE_VERIFIED.json"
+    },
+    {
+      "path": "client/assets/characters/monster_10001.bin",
+      "kind": "source-model-health-font",
+      "bytes": 406716,
+      "sha256": "aab3139890675e133d9fa625d5950c4492fa6d6523462e4401b84e2d431ea64e",
+      "evidence": "CHARACTER_CLOSURE_VERIFIED.json"
+    },
+    {
+      "path": "client/assets/characters/monster_10001.gltf",
+      "kind": "source-model-health-font",
+      "bytes": 250223,
+      "sha256": "a799441ed061f973b86a2d0f72f9cce736b118b49051ea40cb793e66c572cf9b",
+      "evidence": "CHARACTER_CLOSURE_VERIFIED.json"
+    },
+    {
+      "path": "client/assets/characters/monster_10019.bin",
+      "kind": "source-model-health-font",
+      "bytes": 301512,
+      "sha256": "fec2d1b1dc74b65c18bfef135df4f671977016364d0e26f8419f03623a326820",
+      "evidence": "CHARACTER_CLOSURE_VERIFIED.json"
+    },
+    {
+      "path": "client/assets/characters/monster_10019.gltf",
+      "kind": "source-model-health-font",
+      "bytes": 190395,
+      "sha256": "17332bbdc53ca9d41051d3a4e59034c0b2d017fbf43eed19b361d822e8121fac",
+      "evidence": "CHARACTER_CLOSURE_VERIFIED.json"
+    },
+    {
+      "path": "client/assets/characters/player_unity_1011.bin",
+      "kind": "source-model-health-font",
+      "bytes": 1460480,
+      "sha256": "3d57ea19a3288ce744286461160d80d743d0f563b20b6056abcbfe0ddbda2fa9",
+      "evidence": "CHARACTER_CLOSURE_VERIFIED.json"
+    },
+    {
+      "path": "client/assets/characters/player_unity_1011.gltf",
+      "kind": "source-model-health-font",
+      "bytes": 736301,
+      "sha256": "e0dec5a0695dc062b7aa2fabd16154519b7e15440a197f1a5195589d8568f2aa",
+      "evidence": "CHARACTER_CLOSURE_VERIFIED.json"
+    },
+    {
+      "path": "client/assets/characters/textures/071819809122d16a.png",
+      "kind": "source-model-health-font",
+      "bytes": 19910,
+      "sha256": "071819809122d16adbe6aa48a1b02b55ef7e72150247f109357d4242c931723a",
+      "evidence": "CHARACTER_CLOSURE_VERIFIED.json"
+    },
+    {
+      "path": "client/assets/characters/textures/3ed8a31e4e6956c4.png",
+      "kind": "source-model-health-font",
+      "bytes": 23511,
+      "sha256": "3ed8a31e4e6956c44690e59a690a60ca938e06ddf952d86504f75daec44f5e95",
+      "evidence": "CHARACTER_CLOSURE_VERIFIED.json"
+    },
+    {
+      "path": "client/assets/characters/textures/4b84bbe1fba37b93.png",
+      "kind": "source-model-health-font",
+      "bytes": 34050,
+      "sha256": "4b84bbe1fba37b93ca8c5fe6ad1d3e21e3068fc6f93cbce751403efed45ed93e",
+      "evidence": "CHARACTER_CLOSURE_VERIFIED.json"
+    },
+    {
+      "path": "client/assets/characters/textures/4f4ab5e83064641f.png",
+      "kind": "source-model-health-font",
+      "bytes": 10499,
+      "sha256": "4f4ab5e83064641f9331fbc3f3cdd4cb09c289c167ad70cf478f9432cd0d211d",
+      "evidence": "CHARACTER_CLOSURE_VERIFIED.json"
+    },
+    {
+      "path": "client/assets/characters/textures/83b5327cebe5817c.png",
+      "kind": "source-model-health-font",
+      "bytes": 55526,
+      "sha256": "83b5327cebe5817cd96448e6908dbc015a4fd55f40b5c3ff18553704c850db36",
+      "evidence": "CHARACTER_CLOSURE_VERIFIED.json"
+    },
+    {
+      "path": "client/assets/characters/textures/8de1104bbce1fa20.png",
+      "kind": "source-model-health-font",
+      "bytes": 17560,
+      "sha256": "8de1104bbce1fa202606689d72fd4b7acfe83360cce5fb02079094b98481d7c8",
+      "evidence": "CHARACTER_CLOSURE_VERIFIED.json"
+    },
+    {
+      "path": "client/assets/characters/textures/af1faf2ca7b9174e.png",
+      "kind": "source-model-health-font",
+      "bytes": 8323,
+      "sha256": "af1faf2ca7b9174e12fd3896a54183c7ed37289f5f623836c561d8c053088dce",
+      "evidence": "CHARACTER_CLOSURE_VERIFIED.json"
+    },
+    {
+      "path": "client/assets/fonts/simhei.ttf",
+      "kind": "source-model-health-font",
+      "bytes": 9753388,
+      "sha256": "aa4560dd8fe5645745fed3ffa301c3ca4d6c03cbd738145b613303961ba733b8",
+      "evidence": "CHARACTER_CLOSURE_VERIFIED.json"
+    },
+    {
+      "path": "client/assets/maps/10001_wulingmeng/navigation.json.gz",
+      "kind": "all31-admission-navigation",
+      "bytes": 106641,
+      "sha256": "2fa6981158e7da0b214ba1f52a2a83866c1bf249503507ae23f5001ea6a46e89",
+      "evidence": "current configured catalog config/configured-world/maps.NEW168-170.v1.json"
+    },
+    {
+      "path": "client/assets/maps/10002_chengdu/navigation.json.gz",
+      "kind": "all31-admission-navigation",
+      "bytes": 70581,
+      "sha256": "7af7a9325695a40d8b26963c6a1753426167ecccdea96e788554ef3c95de9cca",
+      "evidence": "current configured catalog config/configured-world/maps.NEW168-170.v1.json"
+    },
+    {
+      "path": "client/assets/maps/10003_chengdufunan/navigation.json.gz",
+      "kind": "all31-admission-navigation",
+      "bytes": 54075,
+      "sha256": "a8b86736de465f9d439253b671388c3d13423823de993d70dde2a85626fe946b",
+      "evidence": "current configured catalog config/configured-world/maps.NEW168-170.v1.json"
+    },
+    {
+      "path": "client/assets/maps/10004_emei/navigation.json.gz",
+      "kind": "all31-admission-navigation",
+      "bytes": 133368,
+      "sha256": "028f62a2535c8fad701ddc4ce3f69b65d9f7463b8f1f8421e2380b15404845a2",
+      "evidence": "current configured catalog config/configured-world/maps.NEW168-170.v1.json"
+    },
+    {
+      "path": "client/assets/maps/10005_tangmen/navigation.json.gz",
+      "kind": "all31-admission-navigation",
+      "bytes": 144586,
+      "sha256": "00903726ecf5b9469f56b79a1f28bf4d9a735e8520d199d79d42331c8e01724f",
+      "evidence": "current configured catalog config/configured-world/maps.NEW168-170.v1.json"
+    },
+    {
+      "path": "client/assets/maps/10007_shaolin/navigation.json.gz",
+      "kind": "all31-admission-navigation",
+      "bytes": 175717,
+      "sha256": "f55e803a812f1482dfdb624461bbac72542724b37661b5af85592751c5a5a0be",
+      "evidence": "current configured catalog config/configured-world/maps.NEW168-170.v1.json"
+    },
+    {
+      "path": "client/assets/maps/10008_quanzhoufuxi/navigation.json.gz",
+      "kind": "all31-admission-navigation",
+      "bytes": 48208,
+      "sha256": "554b8fee65899f0d2719b07ccbf88c0ef31923591c63219510ca8590ba57bb47",
+      "evidence": "current configured catalog config/configured-world/maps.NEW168-170.v1.json"
+    },
+    {
+      "path": "client/assets/maps/10009_quanzhoufubei/navigation.json.gz",
+      "kind": "all31-admission-navigation",
+      "bytes": 66563,
+      "sha256": "ad89a2aecd60c3f48de0c43c233cdba54d5192210b003da5f468a97b30fdff9d",
+      "evidence": "current configured catalog config/configured-world/maps.NEW168-170.v1.json"
+    },
+    {
+      "path": "client/assets/maps/10012_bianjing/navigation.json.gz",
+      "kind": "all31-admission-navigation",
+      "bytes": 106844,
+      "sha256": "808a8b5b0f0f44d444f26a5ef0001b492ee7488acef3d11e68bfb37b2e18ce9d",
+      "evidence": "current configured catalog config/configured-world/maps.NEW168-170.v1.json"
+    },
+    {
+      "path": "client/assets/maps/10014_bianjingfudong/navigation.json.gz",
+      "kind": "all31-admission-navigation",
+      "bytes": 148437,
+      "sha256": "eccb3547519d248a5e2d392983aee78a0395bcace8558775f20bfd530fc702c8",
+      "evidence": "current configured catalog config/configured-world/maps.NEW168-170.v1.json"
+    },
+    {
+      "path": "client/assets/maps/10022_xiangyang/navigation.json.gz",
+      "kind": "all31-admission-navigation",
+      "bytes": 48589,
+      "sha256": "59ae7eae20aa862f222eb2ed9785225e8f95bcffb5fdc5329bbce96f43527738",
+      "evidence": "current configured catalog config/configured-world/maps.NEW168-170.v1.json"
+    },
+    {
+      "path": "client/assets/maps/10025_quanzhou/navigation.json.gz",
+      "kind": "all31-admission-navigation",
+      "bytes": 77338,
+      "sha256": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293",
+      "evidence": "current configured catalog config/configured-world/maps.NEW168-170.v1.json"
+    },
+    {
+      "path": "client/assets/maps/10027_wudujiao/navigation.json.gz",
+      "kind": "all31-admission-navigation",
+      "bytes": 70103,
+      "sha256": "ab6ea77874c10df5cf63a77143c9804be5b84d0d8de7563532efab491ee25870",
+      "evidence": "current configured catalog config/configured-world/maps.NEW168-170.v1.json"
+    },
+    {
+      "path": "client/assets/maps/10029_yangzhou/navigation.json.gz",
+      "kind": "all31-admission-navigation",
+      "bytes": 35003,
+      "sha256": "1e5333fbcf4d5c2fc7d575166af1c3e8a5ba122d3e8eebf22a320d7059e0395e",
+      "evidence": "current configured catalog config/configured-world/maps.NEW168-170.v1.json"
+    },
+    {
+      "path": "client/assets/maps/10033_mingjiao/navigation.json.gz",
+      "kind": "all31-admission-navigation",
+      "bytes": 67609,
+      "sha256": "e7e6ce355ca3808473a3d09403f662106598021be40a7fe6ec9e20538e09a6e8",
+      "evidence": "current configured catalog config/configured-world/maps.NEW168-170.v1.json"
+    },
+    {
+      "path": "client/assets/maps/10034_gaibang/navigation.json.gz",
+      "kind": "all31-admission-navigation",
+      "bytes": 119259,
+      "sha256": "9a4dca88b1013fbf3b971018ddf377708716c0d2236304cd65f37191d287c282",
+      "evidence": "current configured catalog config/configured-world/maps.NEW168-170.v1.json"
+    },
+    {
+      "path": "client/assets/maps/10035_tianboyangfu/navigation.json.gz",
+      "kind": "all31-admission-navigation",
+      "bytes": 348921,
+      "sha256": "4a5a6f103962e19e8d1b3e3735f03e34c320e1c834a61212154aa9a778a9c4d7",
+      "evidence": "current configured catalog config/configured-world/maps.NEW168-170.v1.json"
+    },
+    {
+      "path": "client/assets/maps/10036_wudang/navigation.json.gz",
+      "kind": "all31-admission-navigation",
+      "bytes": 218471,
+      "sha256": "a9e184be1145074c008ddae09b4b8b3d549c55be63516eca898b75f99aec817a",
+      "evidence": "current configured catalog config/configured-world/maps.NEW168-170.v1.json"
+    },
+    {
+      "path": "client/assets/maps/10037_cuiyan/navigation.json.gz",
+      "kind": "all31-admission-navigation",
+      "bytes": 173976,
+      "sha256": "f01d39e89eb43c25e4e4f773ae71ce75abae29ec67ad470d10500a830ac94e8c",
+      "evidence": "current configured catalog config/configured-world/maps.NEW168-170.v1.json"
+    },
+    {
+      "path": "client/assets/maps/10038_kunlun/navigation.json.gz",
+      "kind": "all31-admission-navigation",
+      "bytes": 27590,
+      "sha256": "5aeefc38979db62d819ec70ad0dcf8dadefac9105c397f3629395f06fd40c8c8",
+      "evidence": "current configured catalog config/configured-world/maps.NEW168-170.v1.json"
+    },
+    {
+      "path": "client/assets/maps/10039_bianjingfunan/navigation.json.gz",
+      "kind": "all31-admission-navigation",
+      "bytes": 61993,
+      "sha256": "ccf0336b1c91fd0bce72e474e9fcdec2f89c3e5f2fe55d98d87e56fe0075dc21",
+      "evidence": "current configured catalog config/configured-world/maps.NEW168-170.v1.json"
+    },
+    {
+      "path": "client/assets/maps/10041_xinghuacun/navigation.json.gz",
+      "kind": "all31-admission-navigation",
+      "bytes": 112970,
+      "sha256": "978e768eaec1c36ed75e05bad24f88dc2b80facfc6bd51c5dfa089d499e98eee",
+      "evidence": "current configured catalog config/configured-world/maps.NEW168-170.v1.json"
+    },
+    {
+      "path": "client/assets/maps/10067_yurongfeng/navigation.json.gz",
+      "kind": "all31-admission-navigation",
+      "bytes": 27764,
+      "sha256": "602ef03fb1462c06585939d9c9a8291051e77e6b8e171cc5ac99f6e54f57786b",
+      "evidence": "current configured catalog config/configured-world/maps.NEW168-170.v1.json"
+    },
+    {
+      "path": "client/assets/maps/10071_dalifu/navigation.json.gz",
+      "kind": "all31-admission-navigation",
+      "bytes": 56939,
+      "sha256": "9bcdf0efd6140c889c120184167f3bf37468baaf42da94fb84d722a4c33732a2",
+      "evidence": "current configured catalog config/configured-world/maps.NEW168-170.v1.json"
+    },
+    {
+      "path": "client/assets/maps/10086_yanmenguan/navigation.json.gz",
+      "kind": "all31-admission-navigation",
+      "bytes": 87982,
+      "sha256": "5f26dd9ac5cfaeca634fb34d62c052c649ad001582cbead9c3b2fb7ce153d3fd",
+      "evidence": "current configured catalog config/configured-world/maps.NEW168-170.v1.json"
+    },
+    {
+      "path": "client/assets/maps/10093_huiningfu/navigation.json.gz",
+      "kind": "all31-admission-navigation",
+      "bytes": 69562,
+      "sha256": "5a7c6056664ac1deea2f61a2bc9f16e7774e9e463eaf2a8b786739136dff48d3",
+      "evidence": "current configured catalog config/configured-world/maps.NEW168-170.v1.json"
+    },
+    {
+      "path": "client/assets/maps/10105_huashan/navigation.json.gz",
+      "kind": "all31-admission-navigation",
+      "bytes": 24931,
+      "sha256": "1186a67d64bd707002c29d171ed8670d273383bab54d217627396acbfda07703",
+      "evidence": "current configured catalog config/configured-world/maps.NEW168-170.v1.json"
+    },
+    {
+      "path": "client/assets/maps/10107_fengxiangfu/navigation.json.gz",
+      "kind": "all31-admission-navigation",
+      "bytes": 51176,
+      "sha256": "43360ffe56571db618af3cf45a26df329ba06b986d12fd7581fce542c4a16e2e",
+      "evidence": "current configured catalog config/configured-world/maps.NEW168-170.v1.json"
+    },
+    {
+      "path": "client/assets/maps/10134_wulingmeng/navigation.json.gz",
+      "kind": "all31-admission-navigation",
+      "bytes": 128322,
+      "sha256": "c23ef907e98ee1cc224920c7e29d4de177fa559cb00d095bb30f0b1566b49cda",
+      "evidence": "current configured catalog config/configured-world/maps.NEW168-170.v1.json"
+    },
+    {
+      "path": "client/assets/maps/10168_yanzhixiaozhu/NEW-navigation168.json",
+      "kind": "all31-admission-navigation",
+      "bytes": 18331,
+      "sha256": "72967e5e054038c9014404e92edd84a25c587f261c948d411ad743b9784e0dc9",
+      "evidence": "current configured catalog config/configured-world/maps.NEW168-170.v1.json"
+    },
+    {
+      "path": "client/assets/maps/10170_dongfanghuazhu/NEW-navigation170.json",
+      "kind": "all31-admission-navigation",
+      "bytes": 20889,
+      "sha256": "0c071e687c821ecfa1f5393ae0e43490e0e97ff26a0e8ba3afbdc1baf3004383",
+      "evidence": "current configured catalog config/configured-world/maps.NEW168-170.v1.json"
+    },
+    {
+      "path": "client/assets/ui/source/LegacyMainWindow.json",
+      "kind": "startup-HUD-motion-scene",
+      "bytes": 2458056,
+      "sha256": "84260ca91b007bc887bc74826312a805f388d5913a2a359b8ddcb25371bf4fc2",
+      "evidence": "MAIN_UI_MOTION_VERIFIED.json"
+    },
+    {
+      "path": "client/assets/ui/source/LegacyRelifeForm.json",
+      "kind": "ordinary-death-original-UI",
+      "bytes": 32677,
+      "sha256": "bb92918f08dce1fe89c57b7819c0f2a6ddfd6c48b59c5a7f8104dd0aa694395b",
+      "evidence": "MAIN_DEATH_UI_VERIFIED.json"
+    },
+    {
+      "path": "client/assets/ui/source/UI_BG_1_389440ff29.png",
+      "kind": "startup-HUD-motion-scene",
+      "bytes": 209472,
+      "sha256": "389440ff29add23342494cb3dddca0d53343b608327def6a1c40bb89e4707d89",
+      "evidence": "MAIN_UI_MOTION_VERIFIED.json"
+    },
+    {
+      "path": "client/assets/ui/source/UI_BG_2_75b384c0e0.png",
+      "kind": "startup-HUD-motion-scene",
+      "bytes": 1605098,
+      "sha256": "75b384c0e03de4768326c1387ee1d6d6792f3be92d677dbaaf5af9ee43c3855e",
+      "evidence": "MAIN_UI_MOTION_VERIFIED.json"
+    },
+    {
+      "path": "client/assets/ui/source/UI_BG_5_18edb99587.png",
+      "kind": "startup-HUD-motion-scene",
+      "bytes": 2331191,
+      "sha256": "18edb99587929c89019428409606e5e447f51daa7f9cad90d3360016ebfc8673",
+      "evidence": "MAIN_UI_MOTION_VERIFIED.json"
+    },
+    {
+      "path": "client/assets/ui/source/UI_BG_9edae7ec1a.png",
+      "kind": "startup-HUD-motion-scene",
+      "bytes": 2741649,
+      "sha256": "9edae7ec1a956039676080ebdb6fc1c44f60b7df4c1ec7500682267c270751ec",
+      "evidence": "MAIN_UI_MOTION_VERIFIED.json"
+    },
+    {
+      "path": "client/assets/ui/source/UI_Button_f88be553bf.png",
+      "kind": "startup-HUD-motion-scene",
+      "bytes": 427602,
+      "sha256": "f88be553bf1d7ea72a38559e8f26c27bba15bc17a3c28da92e579f8c9d25cc5e",
+      "evidence": "MAIN_UI_MOTION_VERIFIED.json"
+    },
+    {
+      "path": "client/assets/ui/source/UI_CardBook_5177e895ee.png",
+      "kind": "startup-HUD-motion-scene",
+      "bytes": 960688,
+      "sha256": "5177e895ee9134f6d4597e9678404c0bf3d0e7e4ab5fd0143ada4c04a2d0aa08",
+      "evidence": "MAIN_UI_MOTION_VERIFIED.json"
+    },
+    {
+      "path": "client/assets/ui/source/UI_Common_ad1d1c5a29.png",
+      "kind": "startup-HUD-motion-scene",
+      "bytes": 140580,
+      "sha256": "ad1d1c5a295a4ca98dc79ea9110f48e15374949edb34cdd8c5d113da79a5cbb4",
+      "evidence": "MAIN_UI_MOTION_VERIFIED.json"
+    },
+    {
+      "path": "client/assets/ui/source/UI_Icon_0329f7e3ca.png",
+      "kind": "startup-HUD-motion-scene",
+      "bytes": 2308429,
+      "sha256": "0329f7e3ca3e45a7586e6105ede2308e1d1627cad6df9e97ae6bad7db72c26aa",
+      "evidence": "MAIN_UI_MOTION_VERIFIED.json"
+    },
+    {
+      "path": "client/assets/ui/source/UI_Item_d6c2b728b1.png",
+      "kind": "startup-HUD-motion-scene",
+      "bytes": 4680734,
+      "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+      "evidence": "MAIN_UI_MOTION_VERIFIED.json"
+    },
+    {
+      "path": "client/assets/ui/source/UI_Login_73fd9578ab.png",
+      "kind": "startup-HUD-motion-scene",
+      "bytes": 778233,
+      "sha256": "73fd9578ab97707c3baefbdf78b7205131729707ed2ad98b620af99989906030",
+      "evidence": "MAIN_UI_MOTION_VERIFIED.json"
+    },
+    {
+      "path": "client/assets/ui/source/UI_PKMode_0c4358206c.png",
+      "kind": "startup-HUD-motion-scene",
+      "bytes": 50891,
+      "sha256": "0c4358206c15d8a8b76281378b69959d5a723149ffdbf82a9e8ade2f240531fc",
+      "evidence": "MAIN_UI_MOTION_VERIFIED.json"
+    },
+    {
+      "path": "client/assets/ui/source/UTM CAFETA_77_04d2424978.ttf",
+      "kind": "ordinary-death-original-UI",
+      "bytes": 166836,
+      "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8",
+      "evidence": "MAIN_DEATH_UI_VERIFIED.json"
+    },
+    {
+      "path": "client/assets/ui/source/UTM CAFETA_98_04d2424978.ttf",
+      "kind": "startup-HUD-motion-scene",
+      "bytes": 166836,
+      "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8",
+      "evidence": "MAIN_UI_MOTION_VERIFIED.json"
+    },
+    {
+      "path": "client/assets/ui/source/simhei_aa4560dd8f.ttf",
+      "kind": "startup-HUD-motion-scene",
+      "bytes": 9753388,
+      "sha256": "aa4560dd8fe5645745fed3ffa301c3ca4d6c03cbd738145b613303961ba733b8",
+      "evidence": "MAIN_UI_MOTION_VERIFIED.json"
+    },
+    {
+      "path": "client/assets/ui/source/worldmap/form_tbg2.png",
+      "bytes": 132419,
+      "sha256": "d44e3159f7edd748e73c9cb7575d8b6f8bc47e6d82655341d5d688734bb042b5",
+      "gitBlob": "e9c82ed40914ef181632afa9722180cac58a2385"
+    },
+    {
+      "path": "client/assets/ui/source/worldmap/local/25.png",
+      "bytes": 681000,
+      "sha256": "8450c9d8badc586abca5cf5994d91f98ba957c8e9d71ca8228b30894003e477e",
+      "gitBlob": "2374cf385e6ea537a44fd5485cc70da918b1485a"
+    },
+    {
+      "path": "client/assets/ui/source/worldmap/world.png",
+      "bytes": 1278480,
+      "sha256": "1ffaf34e11403cc9ebd23060d68b3ec926f8a6c13b0d33f94d0fc3c62920ef9a",
+      "gitBlob": "3e54460977a2c5be25a211b1cb9605c7adc40901"
+    },
+    {
+      "path": "client/assets/ui/source_icons.png",
+      "bytes": 2308429,
+      "sha256": "0329f7e3ca3e45a7586e6105ede2308e1d1627cad6df9e97ae6bad7db72c26aa",
+      "gitBlob": "f54bd6888bccea7d97e6c0ad06a0d4adf03b897e"
+    },
+    {
+      "path": "client/assets/maps/10067_yurongfeng/map.json",
+      "bytes": 4443802,
+      "sha256": "561733944ca33c7bd73e0b4c9b0f231f35498db7781004c7a3d2c9370c46f1d0"
+    },
+    {
+      "path": "client/assets/maps/10067_yurongfeng/ground.json.gz",
+      "bytes": 37290,
+      "sha256": "cc0784afb7f266a189619b185229c64cee64408aa2269a7d1bf9929bc0f2b8f0"
+    },
+    {
+      "path": "client/assets/maps/10067_yurongfeng/rendering.json.gz",
+      "bytes": 227958,
+      "sha256": "aa17f034923884b3f08701569936be8a89e1250b9a35f8566ea4929d36d74bcf"
+    },
+    {
+      "path": "client/assets/maps/textures/0041eda1934fe3d41bff0ace2b7ee53c.png",
+      "bytes": 46790,
+      "sha256": "1b623eeb130dc186e29faab281e387302e3e60cb7d0e9913cf53db736807331e"
+    },
+    {
+      "path": "client/assets/maps/textures/019241194d4f96043bb48b1dbc46cf30.png",
+      "bytes": 8985,
+      "sha256": "ed99083743d46d0fb005ea7fd488287504711d19900ad6f0bc6eb27b30e68932"
+    },
+    {
+      "path": "client/assets/maps/textures/03e8f8f0312a3f44a8f39546d168027f.png",
+      "bytes": 6799,
+      "sha256": "b26158d1389f13f6e1ac2e05ae9085fe7003410d02e0767cd5df3b950102c1df"
+    },
+    {
+      "path": "client/assets/maps/textures/03ef72be95cf97e42b8c0a340f9cb467.png",
+      "bytes": 23006,
+      "sha256": "8129384e96ccb218122289cc213ba1b73cf1a771d86e27ed669b53f56c3b5216"
+    },
+    {
+      "path": "client/assets/maps/textures/071f494017219c34491d6d439b5a3903.png",
+      "bytes": 44132,
+      "sha256": "d91fd19b67f16d7a64a8cbf26f1605c59f5e5e5e5df067c5ffec82beea0ab720"
+    },
+    {
+      "path": "client/assets/maps/textures/07427dc8c0f730e42b00616b280554df.png",
+      "bytes": 38355,
+      "sha256": "03131e6ae8648444bc933936443409daeb306213dee3d817adc4c2904263c2b6"
+    },
+    {
+      "path": "client/assets/maps/textures/07642d5fed66b9c4ab0daa01912e0c64.png",
+      "bytes": 6945,
+      "sha256": "4bfa8de43b0fe90c724d30dc4b2a920c5d5bb21aabbb86a9508abc9503a8995c"
+    },
+    {
+      "path": "client/assets/maps/textures/07787f476a8d6c24d8f400cb0eac24f4.png",
+      "bytes": 33563,
+      "sha256": "c51188be090f9283cd13a6fddfbe1abc84b3fa09d3897bda5fc22026f880bfd8"
+    },
+    {
+      "path": "client/assets/maps/textures/0789a0077d759754ca1278453438c1b1.png",
+      "bytes": 144251,
+      "sha256": "206b96a34d218d64d490bcd2ea1aa2c2d1121143948d95018e04240caa6f0b8c"
+    },
+    {
+      "path": "client/assets/maps/textures/09075a3d685f2e94a9de47a691a366bf.png",
+      "bytes": 43130,
+      "sha256": "f2535cb44c21b9fa2f428386780b42f921d71b1fb7564a987df781f4ff2a696d"
+    },
+    {
+      "path": "client/assets/maps/textures/0bd7e102087d421419cf044471978672.png",
+      "bytes": 130206,
+      "sha256": "af50f1e2de150fdfadd84eb6a02cfa0fedce606e19986750ad93c618b54d58c4"
+    },
+    {
+      "path": "client/assets/maps/textures/0c12ea5538e1a39419240e445144211a.png",
+      "bytes": 22897,
+      "sha256": "e6eeeb8db147d266c544326a14627d294e3a10016b52243097e7fac78cff0b29"
+    },
+    {
+      "path": "client/assets/maps/textures/0d5b2992844c7894cb06d92653d731e9.png",
+      "bytes": 42788,
+      "sha256": "ef46a05b13945ed39f8a3dc3b21a21ba0e731e53f4d353667436a35fd0a872f9"
+    },
+    {
+      "path": "client/assets/maps/textures/0d81b083aed50d249a1127cb6a850174.png",
+      "bytes": 23994,
+      "sha256": "dbcacc2f6925b3c8bb2a6a1c59af6e88bf87072402de8a8df1d2a2898662f693"
+    },
+    {
+      "path": "client/assets/maps/textures/0e611e7436231e3428b39abbc6160128.png",
+      "bytes": 65075,
+      "sha256": "168de92d32cf15217de7092e013ce7b03c6c607af40ba65080a2ccbeae7fa073"
+    },
+    {
+      "path": "client/assets/maps/textures/0fb88189c6745664d8b8e85b37539fff.png",
+      "bytes": 62263,
+      "sha256": "b81f4555d294f0f81a441f0748ad38f629fdbb136fd54a1ab3e6af7120f1d477"
+    },
+    {
+      "path": "client/assets/maps/textures/10c25da285420ff48bee479b6e494aca.png",
+      "bytes": 24034,
+      "sha256": "c87c03102237d06166abdaedcd3b0a4cdf155220b1954a9929a9416d34030537"
+    },
+    {
+      "path": "client/assets/maps/textures/11c1a53b8a05f3c4397e583b26ecb440.png",
+      "bytes": 13067,
+      "sha256": "347ec54d4859aed8cc076bdbdf77f879c6fdd4fe1d911b3be2bf0a036d7261d5"
+    },
+    {
+      "path": "client/assets/maps/textures/146c4c96af71a3847814ac5873c087d4.png",
+      "bytes": 25858,
+      "sha256": "4198b581fff9d6c93833d2f746e0d2098de5c9789f1ac9438e19ff29072cfe69"
+    },
+    {
+      "path": "client/assets/maps/textures/15a418f92a5c6434bb5909a6dce5b348.png",
+      "bytes": 1056,
+      "sha256": "b40fa2bd29b9f81f8298e02e44d4adc2e0fb36fe265bc032a5b2a2e0fad24b46"
+    },
+    {
+      "path": "client/assets/maps/textures/17606168cd6245c4eb85cc74e8a417f3.png",
+      "bytes": 109179,
+      "sha256": "2728c30265173039253ff71c183663df469158afdeb9e8701615a2137464321e"
+    },
+    {
+      "path": "client/assets/maps/textures/1be7cd90eda7faf4183f48e36ce71164.png",
+      "bytes": 890604,
+      "sha256": "ef0aade4cc744cb0ba7f3eb1c76539edf7a079651758c585925a66864948e660"
+    },
+    {
+      "path": "client/assets/maps/textures/1e97c3ea03756ab40b94779b29f3f6da.png",
+      "bytes": 199392,
+      "sha256": "f1ee3e895b307e26755b0ff98f7861863d397fee6dd94e0e676cbddca5520e41"
+    },
+    {
+      "path": "client/assets/maps/textures/1f06e7fa949161c41a9945c016de323f.png",
+      "bytes": 24035,
+      "sha256": "ac68580e920aa508f447c7b2bce6ebe6505e531d2d207af8559e0cb28a461bd3"
+    },
+    {
+      "path": "client/assets/maps/textures/1f688f5b44097e04ea7feaf102ac1309.png",
+      "bytes": 17895,
+      "sha256": "52cc4ef9a6efbb3109b11ee451d8b39b47565cf5a30115293d5decd8b75a4549"
+    },
+    {
+      "path": "client/assets/maps/textures/2084a0f08b92a1645961d7c98242e0c9.png",
+      "bytes": 101964,
+      "sha256": "524a5eb3779dbd7e9b3549099fdebccdb1d75af04cb967fb480902035b5fbdd2"
+    },
+    {
+      "path": "client/assets/maps/textures/253c51af170a6f3438c57524f3bb9bca.png",
+      "bytes": 60780,
+      "sha256": "a49a16015f0a5a7ed84fb5f3872d1a80c4e915a3db57db1d2c2e12b52ec07997"
+    },
+    {
+      "path": "client/assets/maps/textures/287d2c8fc2cb6fb40b0aabb5de61790a.png",
+      "bytes": 128009,
+      "sha256": "c2e59b8b1b272fda6d7c69a406135433fc40498de5f09bcf00895728f8419bd9"
+    },
+    {
+      "path": "client/assets/maps/textures/2eaa7298537bb4a4dbbae4d609cbf571.png",
+      "bytes": 11825,
+      "sha256": "2b42f1f5c04d51dfd97026daa1ce18039d330f60d5e683c6228563230c4cddc0"
+    },
+    {
+      "path": "client/assets/maps/textures/2fe70bd59b535c74bb40976cf42c2b3e.png",
+      "bytes": 1782,
+      "sha256": "0cbf17a807c973e4968ccacb0b2f4dd726f7c2154843a2ea99ed77368ab86c64"
+    },
+    {
+      "path": "client/assets/maps/textures/3560d17b20253c748b786eabddfcb59f.png",
+      "bytes": 181811,
+      "sha256": "f41aff03f2d9ed16b37d531856975cf20a2aaa6578761af08dc9ba561a2b87a8"
+    },
+    {
+      "path": "client/assets/maps/textures/3566568e1e8ee2d489b79b735b462a16.png",
+      "bytes": 44823,
+      "sha256": "0763098ac5bbc3b6776292b6aa259787ef75114c6741c349e01a0162ce2e49a4"
+    },
+    {
+      "path": "client/assets/maps/textures/35fdd0070a7c2c648bba8ad683c866c9.png",
+      "bytes": 7838,
+      "sha256": "5e16fa26fd2c60914ba61ed6880f3e3172a810be02d549967f972fc0f8568c79"
+    },
+    {
+      "path": "client/assets/maps/textures/369a06bb8d993014c90e634dee9e7cb2.png",
+      "bytes": 9185,
+      "sha256": "cfd047a17a964d72665d9558975aea3b474f5a2b3deb7cd24f8e8180b150e2d8"
+    },
+    {
+      "path": "client/assets/maps/textures/3891bcfa21bab984d84e944a08a08abd.png",
+      "bytes": 45239,
+      "sha256": "f2ebcf32ac4c8b9b3c24fc20c76e30e0e3d05192118f768b0813144ee5c22428"
+    },
+    {
+      "path": "client/assets/maps/textures/39221029b68d6c545974e0c489530781.png",
+      "bytes": 5663,
+      "sha256": "e8b4d418e1ac5fd7dac156a76759fd94e900703a578c51d7054b6a4d3348e158"
+    },
+    {
+      "path": "client/assets/maps/textures/3a9b80027f115304ea5d28bd74228d86.png",
+      "bytes": 521944,
+      "sha256": "640508d645cf20bb9a256bd4fd821e792f192141316001d1527a1ca440b1be39"
+    },
+    {
+      "path": "client/assets/maps/textures/3aafa1f865091d54d93cbeff11d309c6.png",
+      "bytes": 158485,
+      "sha256": "305629c9698422e99bc2eb8ec6377a8193b2045054a19f5a1d939acccf2a2709"
+    },
+    {
+      "path": "client/assets/maps/textures/3d732ad4a3f473d429890633c1e69f79.png",
+      "bytes": 219340,
+      "sha256": "52403ccdba21d27099743ae332dc7389725a69e222e27ce44d612a0cfa3b98d1"
+    },
+    {
+      "path": "client/assets/maps/textures/3dec27e524e70364b897648a417bdb31.png",
+      "bytes": 205224,
+      "sha256": "f0957273039eedb0a6cc2aaf65f3b5c3feb6996eb80c0aefe0e40a508fc48500"
+    },
+    {
+      "path": "client/assets/maps/textures/4025d3eb10c725f4187b6d06ce655b0c.png",
+      "bytes": 176273,
+      "sha256": "62f68edce8a23a675e2da4b384f7a9e74cd6aa5fa2a8ee45f0e24faf0d99f814"
+    },
+    {
+      "path": "client/assets/maps/textures/4051ad3e2300b6b40b14aabc68e3c0d2.png",
+      "bytes": 302556,
+      "sha256": "b1da78a86b313ab35e603acd64aa842cc4ab707837389161c1067a6d244b16fe"
+    },
+    {
+      "path": "client/assets/maps/textures/478888e329f53634b99c76cdb1f82590.png",
+      "bytes": 24536,
+      "sha256": "5bdfc651717778da5bc4133ecc8c10ee3b8fb835bf5f736cdabb800731a6c7d2"
+    },
+    {
+      "path": "client/assets/maps/textures/47e15d63a9e7081429b9280773b73a5b.png",
+      "bytes": 23188,
+      "sha256": "4413944d835c335aaa9a1794e17b892ef5c0aa39dc379f64dd03cb3c1ff005b3"
+    },
+    {
+      "path": "client/assets/maps/textures/4b1fcecd608b6864b8215b82dd10f97b.png",
+      "bytes": 67150,
+      "sha256": "9d5705543f3b65d0d32e38e064d867282a9c105c8234121f158626ec813955f9"
+    },
+    {
+      "path": "client/assets/maps/textures/4c589fe42c4117346b748775daeae88a.png",
+      "bytes": 181565,
+      "sha256": "f0e8a25896fd2cd747f3d08713fba693e230198c83a79ac8d22dc464e660f2c5"
+    },
+    {
+      "path": "client/assets/maps/textures/4cf910ea7b0decf44a65d3acfd75b098.png",
+      "bytes": 37586,
+      "sha256": "ec237b41b462563d5586490ab4a287a6e435b30d08c51ff0cb218ec05599ac82"
+    },
+    {
+      "path": "client/assets/maps/textures/5001ae9e8fd81a5499fd8e42f4a2f2b4.png",
+      "bytes": 9934,
+      "sha256": "1d46eb67c035d13b7e097f16d18fa58d4e5a8f3b82cb8f28d74e75a6bd1316c3"
+    },
+    {
+      "path": "client/assets/maps/textures/5074c4fc183bff645a8e3ba41af208d3.png",
+      "bytes": 14291,
+      "sha256": "dd27de00db662cd33228b7562ff1e8a57babfa74d7675867b24427462fdb91ae"
+    },
+    {
+      "path": "client/assets/maps/textures/510402dc17bbec84292baef1010c97c0.png",
+      "bytes": 238879,
+      "sha256": "909c0b7ecb85463b61d4d82502cdcfeabec625b2bbe75f1db7deebfd1365c0b1"
+    },
+    {
+      "path": "client/assets/maps/textures/53ccd3f5f28693349882c54f7d2578f4.png",
+      "bytes": 32591,
+      "sha256": "186767799df1c8a55d4ddb41f97262dea4d2fa1adc2451924a7bc46fda200c58"
+    },
+    {
+      "path": "client/assets/maps/textures/542e958c39ed55b4cb26868e68316ea6.png",
+      "bytes": 12529,
+      "sha256": "8468333321f38c2cd2dbc022bab463b69b05d9779fb19812396999a096264493"
+    },
+    {
+      "path": "client/assets/maps/textures/580f9352cea428b4b8d865282737b212.png",
+      "bytes": 155235,
+      "sha256": "be3ae7a9827620ed52cd5674e27e1b16224a2c92fd595ccc3230844525fe97d7"
+    },
+    {
+      "path": "client/assets/maps/textures/59a6301443e986444bf4ae952b114ae9.png",
+      "bytes": 45694,
+      "sha256": "efccf15dd1085ab3b9b5a9f8d9f29c010afcab6f74cff94ebf93eedbbeb7af4d"
+    },
+    {
+      "path": "client/assets/maps/textures/5a29c661b38b0754f9cafb9b28e393e5.png",
+      "bytes": 207095,
+      "sha256": "81883d59b713f2440605fb370e895131838beab6cea4dced7d03a3ecbd944c0a"
+    },
+    {
+      "path": "client/assets/maps/textures/5cec92de0fb637c4b851069a86fe869e.png",
+      "bytes": 44687,
+      "sha256": "eaa880d3535cf24f0af8a696623ad48f20ebe8dcce31c46691e2bf128606123c"
+    },
+    {
+      "path": "client/assets/maps/textures/5dabc0a0b53a9b842867771f0aa6f5c8.png",
+      "bytes": 101326,
+      "sha256": "093b71719df67388cee0efce99e3dd12a13def7a77497c49140346619b4f2c0b"
+    },
+    {
+      "path": "client/assets/maps/textures/5f587ae077b3c5047ab8ec353425bd03.png",
+      "bytes": 9330,
+      "sha256": "63f469c5b326c1f6f3fd8924440b117505feca115fe5e3e7401137476e9001f9"
+    },
+    {
+      "path": "client/assets/maps/textures/5fd0896c937ce6a4dac66d5e84198e78.png",
+      "bytes": 76883,
+      "sha256": "61b8c756246fd08bdbb4881f34ed95df2dcdc0ed551e5e5498f028e64f2f8629"
+    },
+    {
+      "path": "client/assets/maps/textures/614f23f43882a2a4fa1ec83d59f32a5c.png",
+      "bytes": 40808,
+      "sha256": "73c66186e273c89a9203100cdda2a7fb671a0fafbcb2aa1beedb7c1dc931d77a"
+    },
+    {
+      "path": "client/assets/maps/textures/6215ec09e1d98a74d98644eafc26882a.png",
+      "bytes": 44323,
+      "sha256": "901f24d86a4d9226041d574004350f900bc213e9a5ee8ac8b7f2fe7ef56e0cae"
+    },
+    {
+      "path": "client/assets/maps/textures/6238daa6a086d0445b70003a33181eb7.png",
+      "bytes": 11531,
+      "sha256": "4ff0780e7846215fc2b1a5299258d8ba13b0f4befb7658967f721f855b765348"
+    },
+    {
+      "path": "client/assets/maps/textures/661e08e5ec9ce7f4ca581ab41078a8bc.png",
+      "bytes": 29263,
+      "sha256": "449d76317e91070996d89d5fe959914f41864f8f34d13d7bcb533cf189f7c6c7"
+    },
+    {
+      "path": "client/assets/maps/textures/6631d670e8c743a43ac8ba070aeb2992.png",
+      "bytes": 21982,
+      "sha256": "44dde022844bcb3ad7d21733e7c530caed2c61f302bb8ae352cc31fbdc0cc1c6"
+    },
+    {
+      "path": "client/assets/maps/textures/68dcc5c8596a0a34eae88f913a930cea.png",
+      "bytes": 207154,
+      "sha256": "91f6d4d1e236dad5ac6d0d5f2f5315f90cb76233f72350d9db0c3121e3a730f5"
+    },
+    {
+      "path": "client/assets/maps/textures/68fa6c895d44db549b5ce2ffea4669ba.png",
+      "bytes": 40430,
+      "sha256": "c18591f88ad8adabb90f76b19198c4fc8ca5556e5e366afcc81e5a14a2fb3871"
+    },
+    {
+      "path": "client/assets/maps/textures/69045d9cdfc7f494cb1903c3c13e92b5.png",
+      "bytes": 5751,
+      "sha256": "c6933f3b1f8f83d2839a6a3c15253c3ca124f2892369f827bb2be8165b87c1df"
+    },
+    {
+      "path": "client/assets/maps/textures/69b0cbb4cf561bc4684e38571c7409d1.png",
+      "bytes": 9531,
+      "sha256": "b486ff876fe981516d4b4c76623f60857f7f31ff0301994e1a0c8a74fb72f759"
+    },
+    {
+      "path": "client/assets/maps/textures/69eeae89eab4e1448b8a6519cb9f268f.png",
+      "bytes": 104956,
+      "sha256": "c33953a1cc8a6b007c237a79117d18908bd762c703ca4a530239b28557f9a3e0"
+    },
+    {
+      "path": "client/assets/maps/textures/6a2101a12639e724786a88447fc2bb5d.png",
+      "bytes": 79455,
+      "sha256": "80eb178715543eaad282ef8422e9abc2fca80ffdadf5557324b7fbe114b2b66e"
+    },
+    {
+      "path": "client/assets/maps/textures/6a7b587e8eae7bd45985bdbdcd968c07.png",
+      "bytes": 13139,
+      "sha256": "0bb0f04ff821b710c961eec4015771c0861b7cf20a88393be5ca6ff190cef410"
+    },
+    {
+      "path": "client/assets/maps/textures/6a7d53ae3b18ace489ebf322db3c7254.png",
+      "bytes": 23698,
+      "sha256": "ad33fc4831e5368bc87e36258ff03a6413d337ff1139e831d06a6d5724b73a0c"
+    },
+    {
+      "path": "client/assets/maps/textures/6d4e690873966ef478c55b9f8dcec49d.png",
+      "bytes": 36621,
+      "sha256": "5e838845661af69069d1061b0b3f5b617b2f360c70ab16007b68c2bf8070e071"
+    },
+    {
+      "path": "client/assets/maps/textures/6f2e84794eafaff4a9ad5fd6a50bf95e.png",
+      "bytes": 61653,
+      "sha256": "0b517c64f0cda1f01281a7139bb118262cb4ea912c4a4fea9b4dc84b87e6e4c3"
+    },
+    {
+      "path": "client/assets/maps/textures/6fc602d4f8ea35a4aaf922b4b93f216e.png",
+      "bytes": 47560,
+      "sha256": "95ca5db2de3ed8fad4dfc881182b9bcda1c673427e9bd54b2a861eac2da86835"
+    },
+    {
+      "path": "client/assets/maps/textures/7088697d60acb954a8e85a702acbc668.png",
+      "bytes": 116673,
+      "sha256": "8fd06cae00c3ca7fb02be830e27754b7c6c8881f0bf4cb3536e87b40827a8a08"
+    },
+    {
+      "path": "client/assets/maps/textures/70e61b84ed919c842bfb8d0722692614.png",
+      "bytes": 37260,
+      "sha256": "4b7c72b5962d8fb266680a463947b9050a0db3e50987cb2cc6457919ff1b639c"
+    },
+    {
+      "path": "client/assets/maps/textures/71afbc993b69c07478ea410ca2a8a61f.png",
+      "bytes": 25874,
+      "sha256": "4ca32fa0434e73d0cf652581dacbbd57527c6a8b39dd523c4689a7b0e7836164"
+    },
+    {
+      "path": "client/assets/maps/textures/739008bb0b375f0448fdebda882fbc60.png",
+      "bytes": 8594,
+      "sha256": "12469b9853398367ac97277e18a278276571c90f4cb35d7e1f261401af9c771d"
+    },
+    {
+      "path": "client/assets/maps/textures/73a92a8359a4a0a43bf64d76c81ee72e.png",
+      "bytes": 148997,
+      "sha256": "0816db23485af9f58c8eecf3f0cd506743bd18229d5fa0df8d8e0c28877f08d2"
+    },
+    {
+      "path": "client/assets/maps/textures/749db6f6d0a6fa941b83131262eae1fc.png",
+      "bytes": 35467,
+      "sha256": "38e1753586a30ba3ad94144d89e0c54b86e60e8a8cb2a56e3e00d34b15dfb0f0"
+    },
+    {
+      "path": "client/assets/maps/textures/753e9af2ec9a1014399e9da9c94e27e7.png",
+      "bytes": 124632,
+      "sha256": "ad2c0a9f77acc22f65a3a194b5dbf34d9212789979567b91edc487994a845cf5"
+    },
+    {
+      "path": "client/assets/maps/textures/766f26b321efdd346a057584d7f9a6a2.png",
+      "bytes": 7489,
+      "sha256": "56ddaccbced066946fa4a949de567afa0f66fcc9c67464684438bc90cc500d28"
+    },
+    {
+      "path": "client/assets/maps/textures/773901e788a72b249ac277fee6d37307.png",
+      "bytes": 5003,
+      "sha256": "dc5cfd4c21a9d7ce3e17308c05771a2ebb423a10024a27b2694b059856abb873"
+    },
+    {
+      "path": "client/assets/maps/textures/79da474b714d6af49b6959837ec936c6.png",
+      "bytes": 33816,
+      "sha256": "4cbca9608de975f674fbd5f5c849a20905c3df28437b2751a5f0baa410242633"
+    },
+    {
+      "path": "client/assets/maps/textures/7a085e06e1ac0814b927042275d40ed0.png",
+      "bytes": 9701,
+      "sha256": "7489623c52e376e405a6e87167afbb47fc89fbb8c9aed3d6b0915fa53911da14"
+    },
+    {
+      "path": "client/assets/maps/textures/7c57d74eaa7a89340983b94f6782de2a.png",
+      "bytes": 28485,
+      "sha256": "dedcdbf6aee1a1d288a8019cd26bd8327b5d46715a15d7dab3ab38840b0670c1"
+    },
+    {
+      "path": "client/assets/maps/textures/7f25ce6cb8726a64bb0dd160c77ca377.png",
+      "bytes": 49340,
+      "sha256": "be165680512a98a187c4a15af6d1763478bd89debee9bdf7731822be7b3ff518"
+    },
+    {
+      "path": "client/assets/maps/textures/816dc4b9e42fb554d8ecd3dad9a95f56.png",
+      "bytes": 23211,
+      "sha256": "fd259970e0cee057c7c7cb896bf5af2f33f3e5c69de37a9955fa0fc7fa00a2ba"
+    },
+    {
+      "path": "client/assets/maps/textures/81acdc9ce0c5c4941bf60136ce677792.png",
+      "bytes": 920,
+      "sha256": "fcf83b404f71b765bb45d48e13d414df6cbc5b3f2407489292c2b23057486bb3"
+    },
+    {
+      "path": "client/assets/maps/textures/8287852952135d6448b37b04faf18b2b.png",
+      "bytes": 184503,
+      "sha256": "d92cd0b7cc1002550b72345967e3e03824a31229122430a3a75e53a05659778a"
+    },
+    {
+      "path": "client/assets/maps/textures/87082bfc639cdee499d1b2a89976ede3.png",
+      "bytes": 272556,
+      "sha256": "530a3f948f51b838698ff7369547e5fb14f6c50564ba8b20529baf13f66d2ba1"
+    },
+    {
+      "path": "client/assets/maps/textures/8831525c8d58b0e4a882601984273c25.png",
+      "bytes": 39829,
+      "sha256": "2e490c88580d3b193e697d55090416f0cdba025d0b1b95668382132b73587cf2"
+    },
+    {
+      "path": "client/assets/maps/textures/8842c8c72abfb594fb1a4f3006d0edcb.png",
+      "bytes": 6968,
+      "sha256": "28de05e1ba342ef8bc1d0cfaf8a62642a276b45e26b4328c56fe9c679b761949"
+    },
+    {
+      "path": "client/assets/maps/textures/88d27d2e8c6a3324b82a91805157e504.png",
+      "bytes": 214227,
+      "sha256": "4337408cb5ea9086fcf2efb3ff411a14f9fbfb36cdf3226137287661e1562add"
+    },
+    {
+      "path": "client/assets/maps/textures/88d7994dfb5ae2145bedfcba3138a023.png",
+      "bytes": 59874,
+      "sha256": "ff541eedd25b93f7a7552bbc1851cb69456d2259c7b25e0ea51b5744dbc31cff"
+    },
+    {
+      "path": "client/assets/maps/textures/8d7eaeeaccad73043860c82582e207a5.png",
+      "bytes": 8959,
+      "sha256": "f0effc9f050f33b8e05037c2433ca0efb76913b9686aa38e14d4b5a5aedf16f4"
+    },
+    {
+      "path": "client/assets/maps/textures/8ebce2ef66d8a0c44a8c77b3b0c1f809.png",
+      "bytes": 247904,
+      "sha256": "b2bba0dde120aeb66cee3a83484fbd9036e96f3681ed796e2ebeb0e13e505c20"
+    },
+    {
+      "path": "client/assets/maps/textures/8f1ad91d50b9597458eb9cabfd029270.png",
+      "bytes": 9572,
+      "sha256": "8bab1f3fbdfe7744e78c7f341bd38542225d93e562a3979869da430823d397e3"
+    },
+    {
+      "path": "client/assets/maps/textures/8f542118e60b8254b93732bdd750fbe1.png",
+      "bytes": 23329,
+      "sha256": "2f55a8b56462e6b1313301660375576d7ba602a8ed964631fa6b45fa83a574f5"
+    },
+    {
+      "path": "client/assets/maps/textures/9091a9f40f1b2054a861d59b3fde418e.png",
+      "bytes": 62628,
+      "sha256": "2f027ac3a680bf71049bbbd91e55afa47165a0840915b4d37373629d739b55a5"
+    },
+    {
+      "path": "client/assets/maps/textures/93828e475f5d2e744ab3ad4c01014857.png",
+      "bytes": 11912,
+      "sha256": "f936b72c22fa3a3bd44af8b01e780c969675588bbbbea68f0550254cbd35ccc9"
+    },
+    {
+      "path": "client/assets/maps/textures/94f270a54bbd34a46853f16575badbf1.png",
+      "bytes": 204644,
+      "sha256": "9ebb825bb591569ea25ae4de1a221f31f70348d6b98254be77716a622afea0d9"
+    },
+    {
+      "path": "client/assets/maps/textures/96d973b9be2d484428e6987bcb05a45a.png",
+      "bytes": 46216,
+      "sha256": "451d96822e126c351d11df459280f2782e32118cd871611f3aeab873d6a5a8a1"
+    },
+    {
+      "path": "client/assets/maps/textures/97fe09b64c1422c49b42c8093d50acd3.png",
+      "bytes": 294220,
+      "sha256": "6538375125f95b1091874a8de17bdfdb8ab504531e72b7047bf95ca0e598f6b9"
+    },
+    {
+      "path": "client/assets/maps/textures/980a12875b86a1344b1a6988f2a1e066.png",
+      "bytes": 45000,
+      "sha256": "e89648dcf04338270c42c18d1796b86db0f30317526c45a0ea821c6f398d8f83"
+    },
+    {
+      "path": "client/assets/maps/textures/983e63a3798beed4f9398045172848a4.png",
+      "bytes": 61333,
+      "sha256": "b0dcd42789324ba69593ebe7c54883e8035b4eff53d9b9a7aaf4db04838345ec"
+    },
+    {
+      "path": "client/assets/maps/textures/9a49562ac209efb4092879dd38ddd933.png",
+      "bytes": 8237,
+      "sha256": "37a81107662900116b056bf84d39fadbc3548b0efbccb2fcdde5bc0fb3a65455"
+    },
+    {
+      "path": "client/assets/maps/textures/9c06a10392d81c9499619082ae47d7d4.png",
+      "bytes": 32660,
+      "sha256": "96f0d07f97dde0e97043fb6e3de68c97c12e3402627e299e71eaef07964d8630"
+    },
+    {
+      "path": "client/assets/maps/textures/9ca4a4746456f37479daf5f396e033cc.png",
+      "bytes": 10997,
+      "sha256": "e9ad841e581ed8947a218c4311721912caf113ec7f081b2459c2f582135b453c"
+    },
+    {
+      "path": "client/assets/maps/textures/9ef408925045660479056b1313aae15d.png",
+      "bytes": 37762,
+      "sha256": "552ae6bba5502283a8dea704a4f11dd0d86df8ddd83ef4a8d233dbe17155dd77"
+    },
+    {
+      "path": "client/assets/maps/textures/9ef848f0705fb864997fe09d775aa938.png",
+      "bytes": 47890,
+      "sha256": "8b73ce6e9c7e9fb478da985a5df227d4f834675cfca752815436420ce314afd8"
+    },
+    {
+      "path": "client/assets/maps/textures/9f21939941cb5604e818a06d8870e423.png",
+      "bytes": 634,
+      "sha256": "fd69bf040d1f70721f719ea6a9ca50b438093191629386a0139843d5b4624bc3"
+    },
+    {
+      "path": "client/assets/maps/textures/a098c42377d945444ba58ead370746d5.png",
+      "bytes": 9179,
+      "sha256": "497e8998e8ce16da9f34119dba34867cda71e7ffa3915151b08d036f351bddb7"
+    },
+    {
+      "path": "client/assets/maps/textures/a42013d6e5c338841aec5713e71c6cdf.png",
+      "bytes": 122316,
+      "sha256": "4d594bb38471c1597982590eee7cdeb6ee3b95bd833698fbcecf585222c02cfe"
+    },
+    {
+      "path": "client/assets/maps/textures/a54ec1875d03b4045acdd9319a373436.png",
+      "bytes": 114880,
+      "sha256": "b6d107e879e1a983c0796562503a5fee840804936ecff055c5026e2516c848a2"
+    },
+    {
+      "path": "client/assets/maps/textures/a78c834a989a2da48a3c3e50eecdacf1.png",
+      "bytes": 46500,
+      "sha256": "3b2465ef9ba5e10e36febb9b2111d4fb7b30df0c617f450dd426fdc4c76c2e80"
+    },
+    {
+      "path": "client/assets/maps/textures/a9e1a99046e550b45bea6ad4d4a2241d.png",
+      "bytes": 25858,
+      "sha256": "4198b581fff9d6c93833d2f746e0d2098de5c9789f1ac9438e19ff29072cfe69"
+    },
+    {
+      "path": "client/assets/maps/textures/aafef8ec52e89244d84a0e5dcb7f7327.png",
+      "bytes": 23411,
+      "sha256": "6576ddb289cd491cf566596241ae996ce5c2a2dfc20d6c12e1c90be55cc28965"
+    },
+    {
+      "path": "client/assets/maps/textures/ace71fd2e2ff0394bb5d6d825caccb31.png",
+      "bytes": 6158,
+      "sha256": "0027039782cdc17aa996329206cf9e199f5362a4d9abb2694a7a560fc6629f8b"
+    },
+    {
+      "path": "client/assets/maps/textures/ada1c0f5cc00c22489c4c44875f5a3af.png",
+      "bytes": 866,
+      "sha256": "a8a6cf3b668b936c2134da2d351dd63a59f068784d9e9779b134e6edb0a6327c"
+    },
+    {
+      "path": "client/assets/maps/textures/af84caf67f55da64cad035636682a40f.png",
+      "bytes": 47679,
+      "sha256": "599dd9a5badda6d0e33f0b546b2a4fdd8b9279671f3771f2384ce260d57a1a63"
+    },
+    {
+      "path": "client/assets/maps/textures/b07f127a076181c409ee79ad1d4b8143.png",
+      "bytes": 19829,
+      "sha256": "a8bcda0bf1a1128fe1671630a78178e2154e86923b80dd144e9ac43c74e2f55b"
+    },
+    {
+      "path": "client/assets/maps/textures/b4b23ef3cfd9b5e4aac6ee23a0e616be.png",
+      "bytes": 281685,
+      "sha256": "11a38296679f0cc32e5928e16b073ee61b467f4b332de9d37078e1a3d85bf1a8"
+    },
+    {
+      "path": "client/assets/maps/textures/b4eb44c62a520bb4da4ab7a8606e2b84.png",
+      "bytes": 15374,
+      "sha256": "5782d5c1fb882693a474f48a85725178f6c6f710e1508fb4859f298c80425107"
+    },
+    {
+      "path": "client/assets/maps/textures/b5d1cb8626323e54b82d8c489382ff3e.png",
+      "bytes": 82546,
+      "sha256": "955b4b26d6ce5e84ea87ec4be483c0cb940f499d84baf0825208c4a07ab8aa23"
+    },
+    {
+      "path": "client/assets/maps/textures/b6fb55ba226601540ac78ca6fd13fbf2.png",
+      "bytes": 182620,
+      "sha256": "9e827f7abdd23cfe274720ce0c4f543c1c8ff457c83ff7d9e00124f2b86befd8"
+    },
+    {
+      "path": "client/assets/maps/textures/b86fd0842a0389442937de3f03c1a799.png",
+      "bytes": 3519,
+      "sha256": "64972180a9244e908b50e70369accc97feb1a5da3dc205d33e14f1f810af99ac"
+    },
+    {
+      "path": "client/assets/maps/textures/bb95e844d0bc3ac45b190daf93893161.png",
+      "bytes": 62199,
+      "sha256": "f3c1fb59ef621fea90574a0414efeadfa5504867f426000765a92f59c9e028f9"
+    },
+    {
+      "path": "client/assets/maps/textures/bbef5fcbc6a6a23418ddcb195aade303.png",
+      "bytes": 203347,
+      "sha256": "ba694f8d3a61e6b3b4b2b1a6ad1b45e16dd3ff196bf407744fb7ffc5b0befdd8"
+    },
+    {
+      "path": "client/assets/maps/textures/be43c359a09b96841a2b9303a17c77a5.png",
+      "bytes": 2084,
+      "sha256": "f18bed94b0d1c06074aa2197350899b805c3efd59216bf6847c57c491110e6a9"
+    },
+    {
+      "path": "client/assets/maps/textures/c0146be3e4b54904893860174fb04f24.png",
+      "bytes": 180014,
+      "sha256": "58086a0242d6104f7b20d08bc0cb9e9d2475b791f08b09d4bcc1ed8caffc94b4"
+    },
+    {
+      "path": "client/assets/maps/textures/c36a8deeb90165a4995bad295b193317.png",
+      "bytes": 5307,
+      "sha256": "f2bf5864e281709a16bebf00140b4d30c0a61eee29044af157afea71660550ac"
+    },
+    {
+      "path": "client/assets/maps/textures/c53c258c6c767cf4fa21418ca2269b53.png",
+      "bytes": 171553,
+      "sha256": "e25b53450b85fb749b9d0b5fa45cfbe6ddf99ec3158ab270c8dcb8fd9bab1cc9"
+    },
+    {
+      "path": "client/assets/maps/textures/c6faf680b88aa1f4ca9b7885c90777c3.png",
+      "bytes": 87844,
+      "sha256": "c6db5bf778d4019652a3a56aa9b336865677baf9660415cc784369d4078724e3"
+    },
+    {
+      "path": "client/assets/maps/textures/c7aa032300e710947bb78d619aec2bac.png",
+      "bytes": 443050,
+      "sha256": "90cf67af2b833c7010030a6947a51dbb09cf58abfbe04acc1dc27abea1c1cef3"
+    },
+    {
+      "path": "client/assets/maps/textures/c82ec72089680b04d882dc05aba62452.png",
+      "bytes": 29589,
+      "sha256": "0a904b62e669c789b423799a904a7de7efba75d5bcafe415f4670de97537a6b6"
+    },
+    {
+      "path": "client/assets/maps/textures/cb4828e0d6f579a4db4f6c0e522ddd99.png",
+      "bytes": 23345,
+      "sha256": "6467bca792df2b71a05b4b8c3179942a7b9a711fc93bbe84e0773c64ee405d15"
+    },
+    {
+      "path": "client/assets/maps/textures/cb782705465ac884dbf3035bd40e62fd.png",
+      "bytes": 9889,
+      "sha256": "a3ea67d54f88b2cc949d82e172afa1107da569e144cba2f7df47de176192174b"
+    },
+    {
+      "path": "client/assets/maps/textures/cd47c68f5d01fbf4cb151007ed4c27f8.png",
+      "bytes": 20656,
+      "sha256": "ee59c2539e96928c3088c7b22129bcec260ddbde6e4bf8d7be391cd4b89ad83a"
+    },
+    {
+      "path": "client/assets/maps/textures/cd48d10f668501a45a6236303186399f.png",
+      "bytes": 5835,
+      "sha256": "aa05812230778012b48abd36ee0e8d9ebee2f568a90b5d012f15c4fe81cd004f"
+    },
+    {
+      "path": "client/assets/maps/textures/cf17f4d5150979e4385ab8e805d9b81e.png",
+      "bytes": 65896,
+      "sha256": "3f92784c9c2a082acc21310ac70764abed95d3e4654a554a3ff04603a3f6b5cc"
+    },
+    {
+      "path": "client/assets/maps/textures/cfa061991da7b354eb6e9e21601f0ed5.png",
+      "bytes": 39022,
+      "sha256": "66a11fee173e7854899ef3521b5e75d73341f7cbe9716b73f3a2e7d84b0a0afc"
+    },
+    {
+      "path": "client/assets/maps/textures/d00b40854958e1b46a39c6df25ffcb6a.png",
+      "bytes": 70979,
+      "sha256": "474f010139e3364da201c8ebb7c352bddea12a4f360e750853eeff4380b286ed"
+    },
+    {
+      "path": "client/assets/maps/textures/d013f0622b576d7458198bf35ca652e3.png",
+      "bytes": 201357,
+      "sha256": "d145de9a5562dca3f1b70297c046c99263da219eec7e9204ed7952ab7ddce84b"
+    },
+    {
+      "path": "client/assets/maps/textures/d1c1af268ae893b4ab816486a122c97d.png",
+      "bytes": 173337,
+      "sha256": "01aa681221550df00c43a1e8bdbe168d23218e380519a8cc562151cfbd37ada7"
+    },
+    {
+      "path": "client/assets/maps/textures/d1cb61eaba9a5a54a8712068daad41e4.png",
+      "bytes": 169055,
+      "sha256": "cfce75f28a9bc11783969c55e31d0d05f32ba8a54a63d551f7d48aba5b7c9200"
+    },
+    {
+      "path": "client/assets/maps/textures/d469c72925732494c9ef455f078c0030.png",
+      "bytes": 21517,
+      "sha256": "007cd1985697156e2adcdf77468f0aac501a86e9d3a2420b4ab7fb5bfd77eb7c"
+    },
+    {
+      "path": "client/assets/maps/textures/d5383cbfbc782c845a2249e0acf591fd.png",
+      "bytes": 187745,
+      "sha256": "14b0a01f70675494cccd0eccaad7a22267014352eca05089233fb2dfa6bfdf14"
+    },
+    {
+      "path": "client/assets/maps/textures/d7560ce16e57db046b76fa003ae7b7b9.png",
+      "bytes": 146331,
+      "sha256": "776598a64bc8e9dbdedb7156441bc50d77aa08ea035db698eac38f63fd980e8b"
+    },
+    {
+      "path": "client/assets/maps/textures/d88ae0308f363af4a9687338ec72fe5e.png",
+      "bytes": 343629,
+      "sha256": "8f480ec84c890bb17c1ba09ce8c8dd94d043f7e1b6c95fffa70b6fd2f59038ce"
+    },
+    {
+      "path": "client/assets/maps/textures/d9bbc94d767ddf64fbec4e2dc0de618a.png",
+      "bytes": 905,
+      "sha256": "9c5318c9aad12cf229dfb13dad607519e6a6e7125fe57646a5fb6e7e8e21a2a5"
+    },
+    {
+      "path": "client/assets/maps/textures/dcef88567adb3c841a3ef4e7c7abfc31.png",
+      "bytes": 14796,
+      "sha256": "faea269870810fad6d988308cbb7ff722cbe30c0601e4f98447eb94949c64d72"
+    },
+    {
+      "path": "client/assets/maps/textures/defb1a39339b6f54dbc2d391bd36ba1e.png",
+      "bytes": 230288,
+      "sha256": "18839a749734a130261a6bfad1930a52c3096ba0829af0de8cf617bfe5a3bda0"
+    },
+    {
+      "path": "client/assets/maps/textures/e222ed32ebf5b4e40aac66eeb23afbe8.png",
+      "bytes": 29688,
+      "sha256": "8ae6620c8898b6fe2e18f73662bae1fd8ddf2062b7f0e5d872dcdb98adb4c04d"
+    },
+    {
+      "path": "client/assets/maps/textures/e454818a3093e30478d8a6d5b08f3baa.png",
+      "bytes": 11769,
+      "sha256": "7da691fbdf26a906a2e01a702691254c6cf147189dbc2bcdc32bfd456014ea48"
+    },
+    {
+      "path": "client/assets/maps/textures/e49d468ff3e2fcb4ea07d2045f354729.png",
+      "bytes": 164589,
+      "sha256": "f1c95ddaa688ade15fa42098772c9a4fe34abcd4ef34d50671fb23b46af66829"
+    },
+    {
+      "path": "client/assets/maps/textures/e596dd12184118b4ea8a0fdb1ff2c74e.png",
+      "bytes": 39407,
+      "sha256": "8be873e3f19124b8e006674702b9900436de43d02cddcbf4c874c2bed90b23b7"
+    },
+    {
+      "path": "client/assets/maps/textures/e6b3e9f218429d34da497c0a9921360f.png",
+      "bytes": 23106,
+      "sha256": "282e4e875ef2b23055571aa92400e4a901c97927fc479ff3e8b437eca2f6010c"
+    },
+    {
+      "path": "client/assets/maps/textures/e91a660fb674cb440ac4e99c48f14524.png",
+      "bytes": 158465,
+      "sha256": "3ca392edb4c917d66688f86c681b55a44400f30607d8aee5f41854885334eb0c"
+    },
+    {
+      "path": "client/assets/maps/textures/ea5948e7f75c8e3499bb74334fc040c8.png",
+      "bytes": 16524,
+      "sha256": "eba28e25808ef4ea4cfcf1570649e4445c7d6470f3d8e2d14c9e64de7d3cbe65"
+    },
+    {
+      "path": "client/assets/maps/textures/eb04531cab9b571458480eada864f3fe.png",
+      "bytes": 10790,
+      "sha256": "9403f4ab2259402ad4e2eff2cebdca6e286368168799dfb639770fb78f1f62a3"
+    },
+    {
+      "path": "client/assets/maps/textures/efeff8a1ed1b88f4eb52ac767f55f035.png",
+      "bytes": 47335,
+      "sha256": "89c7148696f82a96b3e2d1477114883c1b020de4e71076ad9eb3dae1ad5cc908"
+    },
+    {
+      "path": "client/assets/maps/textures/f1a2ab4889d3e7648b274b00213a9098.png",
+      "bytes": 180813,
+      "sha256": "7f0c90939f952895cf818d4908cde59b4ffb8a3f9b54d05e2d00b0a9593034a3"
+    },
+    {
+      "path": "client/assets/maps/textures/f3a467768a7b1304781c49068707b499.png",
+      "bytes": 24383,
+      "sha256": "24b96dd9b0532071c45bc8e421815a4074cf3c71a767afde43d66898071a88b6"
+    },
+    {
+      "path": "client/assets/maps/textures/f75a86b75002c1b4ca989f1d8a919c1f.png",
+      "bytes": 1239,
+      "sha256": "5839d0cff84464ecfc638f78f5d08a39b6bb841fcbfc4be61cd0b23daa748039"
+    },
+    {
+      "path": "client/assets/maps/textures/fb5fb95f323d1b74d9a2ef55a2ab42d6.png",
+      "bytes": 279885,
+      "sha256": "8814fd299e87e69892a0b257eace240f25f21e346658b660adb88f2e3713cf7d"
+    },
+    {
+      "path": "client/assets/maps/textures/fcedc147f13453b4c9956e206b366b49.png",
+      "bytes": 97138,
+      "sha256": "fc50d7192c79b1454fab7dad15fa28c7768ecdf7ce3f7f480c9604903d42272e"
+    },
+    {
+      "path": "client/assets/maps/textures/fd8d1d6fb0f00c541a4b1cf5661621d8.png",
+      "bytes": 386926,
+      "sha256": "da31c16073d9e4080b830367f7d49de534ecfc55b192697104e35ac37badeb25"
+    },
+    {
+      "path": "client/assets/maps/textures/fdf518ff18c43e04db037cbc96795c99.png",
+      "bytes": 110307,
+      "sha256": "374799a5fe4c97be10d1ed9b8854afcaeb32258637007806fcc25531118f9883"
+    },
+    {
+      "path": "client/assets/maps/textures/fecb62df8cd3c314b9e24996cc34a634.png",
+      "bytes": 41468,
+      "sha256": "2d6c5d26b2710a5858ebe6d358d0a15878bf9e55f8b1f3fbba1bfc6561568232"
+    },
+    {
+      "path": "client/assets/maps/10071_dalifu/map.json",
+      "bytes": 15534274,
+      "sha256": "e90d84ffc1d4727beb46c1900ba0bac1a5def0498a271739535d980440225252"
+    },
+    {
+      "path": "client/assets/maps/10071_dalifu/ground.json.gz",
+      "bytes": 96413,
+      "sha256": "ba0d8729137070f535f3a586b7f83626f44e4825b6a6b7655e68b99dd028144b"
+    },
+    {
+      "path": "client/assets/maps/10071_dalifu/rendering.json.gz",
+      "bytes": 802997,
+      "sha256": "1ce55428345e5f733f2f9556aa42f57b9dfcc2c09d18d546e21a21db91a85477"
+    },
+    {
+      "path": "client/assets/maps/textures/009a1939f4bee5c44b181bf9f3798b16.png",
+      "bytes": 17486,
+      "sha256": "05c4ede8eb8c08bba2228e463ed7f5ade4ca5bca4981462fac2d535ae667266f"
+    },
+    {
+      "path": "client/assets/maps/textures/01416f1328f84584d936a9a0d1989d4f.png",
+      "bytes": 29304,
+      "sha256": "f1538c55956d9f28001fe01b075c146d87b7cdbc3265288626be11887b033d1d"
+    },
+    {
+      "path": "client/assets/maps/textures/02f67b13a80a29e4986846501552afa9.png",
+      "bytes": 54092,
+      "sha256": "c8aee1a38dfc1bfa101b082c5802d7d967b34ce9845a4b2fcce724860be9a160"
+    },
+    {
+      "path": "client/assets/maps/textures/06a31c5cc9a1753498c7a313ed37171e.png",
+      "bytes": 206063,
+      "sha256": "ae628f6fb36b1471b86cf9275c8884560e4bb1dc46b8ce16f04ce162e0213097"
+    },
+    {
+      "path": "client/assets/maps/textures/077125e77760dc04f955f1133b8af775.png",
+      "bytes": 10483,
+      "sha256": "6f2e1feec42e4d1e5027715fd9f129c9824fba1552e75455d5a471a96896f088"
+    },
+    {
+      "path": "client/assets/maps/textures/07897ca7c5f3eae4889086de92e2fea8.png",
+      "bytes": 80463,
+      "sha256": "4d395ee17f5c4ba260c1d7607056ab1bf46f6c0af15742101cf0b5dcc193793f"
+    },
+    {
+      "path": "client/assets/maps/textures/07b819a2566225f40ac095d74dbeb7c4.png",
+      "bytes": 48960,
+      "sha256": "b7070bbb6afcfbad4235d238f40b57887fda353e4cf41aa60a20ff5ff0e85019"
+    },
+    {
+      "path": "client/assets/maps/textures/081ddfab5953b204fbfb082f38d86b9b.png",
+      "bytes": 178804,
+      "sha256": "a70b960c7286621f036b603b8c6da142c6502616349e737c518f533e26a5500d"
+    },
+    {
+      "path": "client/assets/maps/textures/097a01f654a53134b9ee308e0720f5e0.png",
+      "bytes": 23816,
+      "sha256": "6f3793c2bf7b915d5d055adde878879da9b5eb34b369e1f4860d4bd2b2f5c172"
+    },
+    {
+      "path": "client/assets/maps/textures/097b6d943d221ac44bdf76877738794f.png",
+      "bytes": 52161,
+      "sha256": "e0212d6632079236c5969b2570766c313b7fdbed9df009a4da3aa57652806afc"
+    },
+    {
+      "path": "client/assets/maps/textures/0ab28ab515b03024aa4e2cf7bcb2ebdc.png",
+      "bytes": 15556,
+      "sha256": "0fda376c735b67522c992f6bf812f362144995dd5c8850595608d0bece272af9"
+    },
+    {
+      "path": "client/assets/maps/textures/0be3eac8bafd6ab48a72a1acd1667302.png",
+      "bytes": 81843,
+      "sha256": "b8d6117919b5d3eb83bd5d939b4d4723af30175793e9f005ae6bcc502260e2b1"
+    },
+    {
+      "path": "client/assets/maps/textures/0cab20b27ad5dc6448883f3e8e067f16.png",
+      "bytes": 3467,
+      "sha256": "a1644b7b9060cc33d6642221fd2187f54ce2338fca93c5f44018576990380135"
+    },
+    {
+      "path": "client/assets/maps/textures/0dc0319cd63f91841a4cdd1fd11f90ef.png",
+      "bytes": 50618,
+      "sha256": "36605f0f47dec818a2560acd764344afe4b51cb29141b81fde9e461403804651"
+    },
+    {
+      "path": "client/assets/maps/textures/0e52f34a1fd1bda4a8022e12449a5d72.png",
+      "bytes": 293630,
+      "sha256": "b91153689e760a6df484f841b8285ec322130d6a081c247b285feafa1b424597"
+    },
+    {
+      "path": "client/assets/maps/textures/101c14420e21cc34e98edb21a2c572c2.png",
+      "bytes": 27718,
+      "sha256": "93fbc49138654bc4bfe93489241bd2bdeb8613efb764f5471fa1fbaeb7410c15"
+    },
+    {
+      "path": "client/assets/maps/textures/11556566eba5175499d90c0759f21d83.png",
+      "bytes": 203976,
+      "sha256": "f804f1a6cd2dcb72110d28d02a6c15baa8a58c477575fbe440747ee1fa5ed47a"
+    },
+    {
+      "path": "client/assets/maps/textures/14d765ce1a08461469550607ed0e8dbc.png",
+      "bytes": 96630,
+      "sha256": "912bb9a83ef64c3ada657bfb203e71f4337f05e55823ac644d297876b136c518"
+    },
+    {
+      "path": "client/assets/maps/textures/15e55b7938cf03143a244fc067b6b3fc.png",
+      "bytes": 33933,
+      "sha256": "1c7f501aa4932d457e994837f0a8d4e42344999f48fba3d5dbd58ad96ff1fc74"
+    },
+    {
+      "path": "client/assets/maps/textures/15fa7d9be0baa534b9b2d6f86d3a4369.png",
+      "bytes": 50883,
+      "sha256": "e3b0a7ae579cfba80be0cb69f9e37b69bbd3eaa219af9cd5964d5bad5c44af97"
+    },
+    {
+      "path": "client/assets/maps/textures/1627744b0ad946c439ce22b58bab374b.png",
+      "bytes": 5907,
+      "sha256": "1a51853c884dcf5cfabc8dd6ede8077b24f453a0980f26ad181e59240ff062d7"
+    },
+    {
+      "path": "client/assets/maps/textures/173f00e841808ef4790b63bb0e3bf499.png",
+      "bytes": 4478,
+      "sha256": "330fe67be3fbfc98edd0ccf2f9257dd7acaea74c2c7c7a3149cb72e6b91577a0"
+    },
+    {
+      "path": "client/assets/maps/textures/18247b95c03b4e646ae431fbc5083608.png",
+      "bytes": 35157,
+      "sha256": "3d67a5cbb6d8b64a2aec0ee60c7f50741d176c08488b86ac56fd4d881389f72b"
+    },
+    {
+      "path": "client/assets/maps/textures/183fd47cedab343448fe6d685357ed68.png",
+      "bytes": 7453,
+      "sha256": "7c54b8927577b59a411b3313ec8b92fe2234be0fe9d968d7605f3d6298c84ae2"
+    },
+    {
+      "path": "client/assets/maps/textures/1cd14377cd50f53439734ecbb2731292.png",
+      "bytes": 255147,
+      "sha256": "9954259d71b085d1ecdc5a3df0117ee19190e1853e844676594504666bdeea67"
+    },
+    {
+      "path": "client/assets/maps/textures/1cd7fb02bcba0904ea9ce7f9edf1bdf7.png",
+      "bytes": 28570,
+      "sha256": "4a736a678a70381c812dc1c3ae948de18afbac4f47ea680fb3a5106897b18acf"
+    },
+    {
+      "path": "client/assets/maps/textures/1e9bc4b074a6157489bf02ae9e3441d5.png",
+      "bytes": 90382,
+      "sha256": "50d73e6ebd816992ea6a56502591562ae1be0fb9be842651f8ffb3304bc880d8"
+    },
+    {
+      "path": "client/assets/maps/textures/213a7fb3a5f4c624a89e2bcdf4cb64cc.png",
+      "bytes": 4587,
+      "sha256": "d93f1fe20e1fd9c342de4f0cf205a3b748db48e688974e4a1c44ead43ae27ebd"
+    },
+    {
+      "path": "client/assets/maps/textures/21a731b6782c4594885c814078a73e50.png",
+      "bytes": 71267,
+      "sha256": "86cb5758a430c533df0b26259d7d56db27f700747957909c890b24cb581cbfa9"
+    },
+    {
+      "path": "client/assets/maps/textures/222d315d248c2c94ea865d686862c313.png",
+      "bytes": 50238,
+      "sha256": "2b8b788a81bc0abcca8551450a14925d95a70a1ea16eb7949bed3d7b5bf614ec"
+    },
+    {
+      "path": "client/assets/maps/textures/223e8d6416cb4dc46a4b954389b34f27.png",
+      "bytes": 56289,
+      "sha256": "faf897e758af9426597691f17d09cda0a7b0e086ffbb468ecc050ef8b483bb95"
+    },
+    {
+      "path": "client/assets/maps/textures/2348de0b5ebd3ac46bc005fc14aaf9d6.png",
+      "bytes": 13278,
+      "sha256": "79985a7ad1690abd7d2e1188df173d56e340bd93c9afa4c084d646b329560276"
+    },
+    {
+      "path": "client/assets/maps/textures/242fb85d903cd0240897094c0b664969.png",
+      "bytes": 2681,
+      "sha256": "0828c33901a059b56724efa110727bfa610dbaace54cf0b08b80cfe48ef4871b"
+    },
+    {
+      "path": "client/assets/maps/textures/2540675a5a2c904469942bcefd3b99a6.png",
+      "bytes": 51980,
+      "sha256": "4832e68f24b057524a938a25b313d2ea1b6dc95adddb1dd9cd46c24867866a18"
+    },
+    {
+      "path": "client/assets/maps/textures/260704a71cf9c6249a3670a554524691.png",
+      "bytes": 14955,
+      "sha256": "16d73f75d8a4007afef360946fae692053818e08027453c9d807b9d450b37c38"
+    },
+    {
+      "path": "client/assets/maps/textures/2762c25f9bb6d43479b5d7360518bcd2.png",
+      "bytes": 47336,
+      "sha256": "c6da1bf541abcae848906e2835118f195bdaaddb0e7d779ee0b914951c21b38a"
+    },
+    {
+      "path": "client/assets/maps/textures/27850f6ffb05ff744a72a7f42f9994a5.png",
+      "bytes": 206763,
+      "sha256": "b0e4141ba0dacb0bbb89758e88962a8b49b1e86c5a4b67dc211d8568f5d3cdc1"
+    },
+    {
+      "path": "client/assets/maps/textures/27b112ec0fa727041b93ddcb9d88a156.png",
+      "bytes": 3342,
+      "sha256": "5f303722c0e77689268ccdaf101c4defb97a9b81eb606ff00d49e9bc8288889c"
+    },
+    {
+      "path": "client/assets/maps/textures/27c5a8fe900c7be48a3c9cd92ec8da0f.png",
+      "bytes": 52929,
+      "sha256": "75b2cf70c19e7b6a9863db878060518c30460b1603aa900ba6554fc0dd8d7637"
+    },
+    {
+      "path": "client/assets/maps/textures/281d6966b00f2a14baa40389c427a3b3.png",
+      "bytes": 17577,
+      "sha256": "e36661a5a94dd69432169ccab43a3c1f29c743554f31b5d2a1aa918a8e3a7b11"
+    },
+    {
+      "path": "client/assets/maps/textures/29911cd785d94424eb690be7f36a234a.png",
+      "bytes": 52813,
+      "sha256": "3b9b04ecf7313520c547a71fce88fe52e29f0e6c471c43fe9f99a0e132ed713c"
+    },
+    {
+      "path": "client/assets/maps/textures/2a0dfc86a5cfddb41b9542a04541ffef.png",
+      "bytes": 2108,
+      "sha256": "03420ec5a087dc4b50a7ec5eae5c612850f4e17b5be31a15ae7383c39b566c82"
+    },
+    {
+      "path": "client/assets/maps/textures/2b728a3ba466b134a966a2128cf695be.png",
+      "bytes": 3493,
+      "sha256": "269d8607daf99f34b2ede2890d464236093c6acbb192f9a4463e0e8ab4a3cf91"
+    },
+    {
+      "path": "client/assets/maps/textures/2bc862e2547fdf84dbbe442ae214b765.png",
+      "bytes": 6646,
+      "sha256": "9443f016963415ae5dded13b2191d89a033552c3117b9a274eb6d32e5bfb5298"
+    },
+    {
+      "path": "client/assets/maps/textures/2c0e5914ff3be7d419e7ba06ce8023f5.png",
+      "bytes": 3175,
+      "sha256": "ebe468bd44c5eb2c580e9bb6584d9a1c6f2b9ca74fd60d73bcadae44f76af9f3"
+    },
+    {
+      "path": "client/assets/maps/textures/2c8be89d173752240b5a6ab24477f650.png",
+      "bytes": 119236,
+      "sha256": "437c5236f683b20b9d2bfcdca66adc94bd1a060fc0070432c9ea2a9ed26eca78"
+    },
+    {
+      "path": "client/assets/maps/textures/2d46b7baac0f4fe4da1544bcf8d688ba.png",
+      "bytes": 17457,
+      "sha256": "45693ecb2df5525cccb7e512809f3bc0a590899fc7de361d23db5d79ab03933d"
+    },
+    {
+      "path": "client/assets/maps/textures/2d55b307e5e52774f93bdebdb0eba46d.png",
+      "bytes": 1132,
+      "sha256": "82391c860b11c495c0c1139bde0a55a766e73bfd2c44e03050ce79279c315642"
+    },
+    {
+      "path": "client/assets/maps/textures/2e0bc1a238bf251418cd463a0c41e6b6.png",
+      "bytes": 2684,
+      "sha256": "48c8c3383e1fdbf2cb6148dd8e612673c99e69ada242511895be6af47f5504a3"
+    },
+    {
+      "path": "client/assets/maps/textures/32f570de6ede8dd47ac9f76ae129eac1.png",
+      "bytes": 3462,
+      "sha256": "e598b74628f93278bd9d37c53e815be04b76965eca24d53a7be04d54e6e68c2c"
+    },
+    {
+      "path": "client/assets/maps/textures/335b66dc6d3225f41b4e1bf068ac6a1f.png",
+      "bytes": 43028,
+      "sha256": "46befbc3983f8c1fe1ed7ccdf1cf9dcc11f1fa516f987c7271d3abcf9bc5211a"
+    },
+    {
+      "path": "client/assets/maps/textures/33a3ea3eeb55fd84a8a3e28154204227.png",
+      "bytes": 4748,
+      "sha256": "50181c82d5c91e44c7aa6b48f93d5b3d87fec596eb0642744f0d361895ded9a5"
+    },
+    {
+      "path": "client/assets/maps/textures/343aeb4d31d93d1468295548002169a1.png",
+      "bytes": 160939,
+      "sha256": "8831c57cfbc3cedb323891c17a61480e508aabd11324a6b6809a19868894e5db"
+    },
+    {
+      "path": "client/assets/maps/textures/355f09a5e0f298e49a24fa49922da2f0.png",
+      "bytes": 2577,
+      "sha256": "68164611853b53ac3d8b448705e5aed1418c8b146a902570588278ca52fc1383"
+    },
+    {
+      "path": "client/assets/maps/textures/366235f8a8adde740a3253c58a655f7e.png",
+      "bytes": 52202,
+      "sha256": "09ab0ab396dfff877c747bc4132dbf16a6811961a891a5633a70c19f8d6f4436"
+    },
+    {
+      "path": "client/assets/maps/textures/36dcda4bff3c2f44782330ef2e220bb7.png",
+      "bytes": 78001,
+      "sha256": "138b583b2c5a1c6ad24b44f1868fd993379454ed1ebb1a9edae1eaf36547afab"
+    },
+    {
+      "path": "client/assets/maps/textures/372cd7cc7b0f97849ab78f058c319695.png",
+      "bytes": 53880,
+      "sha256": "d97080f92a53a67ecc3f5b37c74014b8cd4318987f016342bcea04b0a2f84829"
+    },
+    {
+      "path": "client/assets/maps/textures/380c8110e976508439e21f728ae50cb9.png",
+      "bytes": 51800,
+      "sha256": "96dcb73f87d5938e7eff3fc7abf0d2aa37adf3f649385e960a909d89f7519d79"
+    },
+    {
+      "path": "client/assets/maps/textures/38105e72691c0c94e9431da8c11dd437.png",
+      "bytes": 35901,
+      "sha256": "92692e7a72a686314c4f7d9e2dcf03069284b33155babd7125992bfca7b6368c"
+    },
+    {
+      "path": "client/assets/maps/textures/381a065863c8b414289baa3a3aa2a25c.png",
+      "bytes": 179496,
+      "sha256": "40cda47ff3b14612174be47a01ab5e172825abb04b1c2de7e091d249426397ff"
+    },
+    {
+      "path": "client/assets/maps/textures/3867de9603bbbd84e92ae2c9b6520423.png",
+      "bytes": 28068,
+      "sha256": "84826c3c9dbd35c87b8c3680d990e0c8be8acd64a9c6c860a2883a73d4df711b"
+    },
+    {
+      "path": "client/assets/maps/textures/38c0749efd8359648a05c387b2359e07.png",
+      "bytes": 3338,
+      "sha256": "dda50c15d50a3bbc87cc2f4862c61d485fb66ad394d556cd7608aa204ad25c30"
+    },
+    {
+      "path": "client/assets/maps/textures/391934e0f81d3184b811275036e0f9d1.png",
+      "bytes": 262349,
+      "sha256": "127b2498a46347d55d8d2077f020a5c17cc39e1f7dd301092b3a8d3c93c64b08"
+    },
+    {
+      "path": "client/assets/maps/textures/39963de29b9c57944ab302bb5600f6df.png",
+      "bytes": 7893,
+      "sha256": "b91ebc9d6f719a59f0a0f43856aec5032f396c1934610a88a564bb2f0c2784de"
+    },
+    {
+      "path": "client/assets/maps/textures/3bc6ba1b15d66d04c9aab360f5ac61fa.png",
+      "bytes": 9677,
+      "sha256": "0e60e2fa1ff2a44cbc0379c35e723c804f2185063ddb430291d5b8a160efd737"
+    },
+    {
+      "path": "client/assets/maps/textures/3bd06193fb1f4814b8de72b45f210ea9.png",
+      "bytes": 87614,
+      "sha256": "f1c09c2d647c5be4bf01aa43c1e69d86c2f2477eb771243845b684c4a06f8e7f"
+    },
+    {
+      "path": "client/assets/maps/textures/4092b5a6a0d8e184b8fd4713b898ff90.png",
+      "bytes": 8635,
+      "sha256": "de2c941654f45a836ccd22bc34c178454dd07f9212a2cf8b3bb9c916507887b2"
+    },
+    {
+      "path": "client/assets/maps/textures/4281e6743ae50444d8e82ad423f8a5a4.png",
+      "bytes": 21088,
+      "sha256": "94b6ef2375106ea76b0e9a226fd3ef7e6719d029ff4f060352fa40307eee764e"
+    },
+    {
+      "path": "client/assets/maps/textures/43a6fc6a7ccdab549b644faa1799eb4e.png",
+      "bytes": 15126,
+      "sha256": "3bc7f7fbe85d35e76f444ba1aac59efafd7d3db5198ea40129a360f48dc17d19"
+    },
+    {
+      "path": "client/assets/maps/textures/448ae665e54c0ca4280e63ab4cb21964.png",
+      "bytes": 21768,
+      "sha256": "e94476e94298a7acb0b406c84bca17237c8947e069a60d87f166f4912584d9fb"
+    },
+    {
+      "path": "client/assets/maps/textures/4d03d2f28cc9a48498c54bc5998b2f59.png",
+      "bytes": 55903,
+      "sha256": "b1238656ef7084de4c248979b90d7d64b3a5e7c19d6a78aa29cdb1eff05c56ae"
+    },
+    {
+      "path": "client/assets/maps/textures/4e4af59c1b5f1d243b3b8a9f14a7be21.png",
+      "bytes": 9460,
+      "sha256": "2a18c4b790d036db5593c585ad167dc06027fb48bb89a5998b57e836f2df509a"
+    },
+    {
+      "path": "client/assets/maps/textures/4ea372525b259fc4c94e01a643dc5e45.png",
+      "bytes": 6400,
+      "sha256": "1d56208fb30bdc5380f1b34519f8f0341c6c633c208fd11ee178eaf6f4fa6def"
+    },
+    {
+      "path": "client/assets/maps/textures/4f85cfd567d2621479e4867cc98fbcf5.png",
+      "bytes": 3419,
+      "sha256": "7c57d408ba23e09c054f839c3b613d1a92a186184100c20e348d2bf1790a2035"
+    },
+    {
+      "path": "client/assets/maps/textures/4f9106606461b62409ae9599a02b219e.png",
+      "bytes": 35729,
+      "sha256": "1752e7e20ea80e71e499da25a7ce68215dccc77e12cb78b370cdd6f98db6b09e"
+    },
+    {
+      "path": "client/assets/maps/textures/5107f6d4edd60cf49acfc81ea20ca586.png",
+      "bytes": 41618,
+      "sha256": "2edebe9e4b838093e4f21fa5ad3b8f7dfb3cd6d7d0808c7a221c201e83a05c08"
+    },
+    {
+      "path": "client/assets/maps/textures/511f2c1fb7342364090e5548597b17e5.png",
+      "bytes": 8296,
+      "sha256": "681d0fcbdc38eb073a9b8c59665d03a4d1b70e9d3fa47b7733a2f48dbcfc5f72"
+    },
+    {
+      "path": "client/assets/maps/textures/53b8bcc100b45904299937d47ad9bcf6.png",
+      "bytes": 2955,
+      "sha256": "a0d935d41d17a020db374fe25ccad50ae048bffa08a44dd39ac25d5d5c1924ad"
+    },
+    {
+      "path": "client/assets/maps/textures/54b660489357957439b17bbb9298f817.png",
+      "bytes": 137667,
+      "sha256": "124195ea92291c83a39334f2422ae856755e6f6e67f3f4ca0b0d0b42eeffd8de"
+    },
+    {
+      "path": "client/assets/maps/textures/584b3e33a9982934f9de95e3926570ca.png",
+      "bytes": 63780,
+      "sha256": "dbd8d2daf5e249edf22d001755889639fbc8bc667b13bb5edb56f35ecc298af7"
+    },
+    {
+      "path": "client/assets/maps/textures/5a126d1410070454ca0134f079944f22.png",
+      "bytes": 51661,
+      "sha256": "07aba17927d3924265be27863cc8255687742402c6ec5d8ab32fc49e528db2c6"
+    },
+    {
+      "path": "client/assets/maps/textures/5a9a29ca731c8cb45ba96f210b26691c.png",
+      "bytes": 54873,
+      "sha256": "a9b4c3647278c5ee68faaf1af9d9724ab6595ce531d11e2678662a136e1340bc"
+    },
+    {
+      "path": "client/assets/maps/textures/5bc39c59454ad9a4e9fc59ca18428bdb.png",
+      "bytes": 32555,
+      "sha256": "ee17fb0c437faed7d0be7c815d122e0d0f91a1fdfdac7805f418f445547d9db3"
+    },
+    {
+      "path": "client/assets/maps/textures/5d418f97a0600b0498d1b7ef9a633168.png",
+      "bytes": 3367,
+      "sha256": "a067fd4965ca9ba457fd757371e8a69761ecc27430a8866c8a22c99eb4144494"
+    },
+    {
+      "path": "client/assets/maps/textures/5dc5518054cd51047a039edde48b9621.png",
+      "bytes": 1001,
+      "sha256": "01b8d4125ac1119d8b2fbbb4a5cf3170bc8f77ac7e414db9c6dc6fafbc933068"
+    },
+    {
+      "path": "client/assets/maps/textures/5e033f044d9371b42aba1928d48662fd.png",
+      "bytes": 15804,
+      "sha256": "0e7589805090874b70b130c16e72f714ca8e3bd3bba76baa5af5f7a800a9fc6e"
+    },
+    {
+      "path": "client/assets/maps/textures/5edf5d2cf82397a4b9cb81d531a8d720.png",
+      "bytes": 46610,
+      "sha256": "527922c564d6ebc056bdb586b0a908f2db44e58342524263747007134150d625"
+    },
+    {
+      "path": "client/assets/maps/textures/612cea9744e61eb4bb2a31f186e38652.png",
+      "bytes": 35258,
+      "sha256": "7f1637771f926b925d95a9ae5d02503528f3cec740a9c2d998c5805bfab652c7"
+    },
+    {
+      "path": "client/assets/maps/textures/6451a938665b25f4494cefd090364ee4.png",
+      "bytes": 279644,
+      "sha256": "fd9610e15aaefe1edc970bdf359b865fdf7d6399b8a89b7e6b5bd22fe73c0a42"
+    },
+    {
+      "path": "client/assets/maps/textures/650810a8ec197a14aa8fd45e7568fba9.png",
+      "bytes": 15794,
+      "sha256": "95587e1af32595e4e503c2f9ac3325fcfc8e14f2d01b03019edf19dbc5630769"
+    },
+    {
+      "path": "client/assets/maps/textures/657fc81c0243e284580efae611392df3.png",
+      "bytes": 2774,
+      "sha256": "0af5b83014589ed406abcb4bfd2951f5ae03eb07054b7c8ff2b8e392b0469e74"
+    },
+    {
+      "path": "client/assets/maps/textures/66dfa68703b749c4e98852ef2818cf6b.png",
+      "bytes": 6893,
+      "sha256": "91369438db9be7feea3499ba905ed83714e7a3367a0633d92d15e4cd2f487b7a"
+    },
+    {
+      "path": "client/assets/maps/textures/6830a3e742ec40b4383e593a5b5557a3.png",
+      "bytes": 26587,
+      "sha256": "f0a85a8ebd028665a82fb10e33fc611a9e12c8423fd5d410309f0cf0cc701668"
+    },
+    {
+      "path": "client/assets/maps/textures/6c1777febd1894d43983225a933949c5.png",
+      "bytes": 26470,
+      "sha256": "fb25c64d072dd1a69f67ef8eeb2d8e78f38c395aa3b906928918f1ccd1969760"
+    },
+    {
+      "path": "client/assets/maps/textures/6d1afaa4a3fbec940a96ee7c9e34f119.png",
+      "bytes": 52672,
+      "sha256": "3c62b9c037a1efecb73923e76f39213aa84eef0c9d09012bdf78359ae05b29ae"
+    },
+    {
+      "path": "client/assets/maps/textures/6daeeeab87d000744b0157b896467eee.png",
+      "bytes": 2769,
+      "sha256": "1776b403c06558e6bc5b657e5060407bb95da4112088ec11ceb4fe1dff36096c"
+    },
+    {
+      "path": "client/assets/maps/textures/6dd70e9de0a70124d87b5229e77b6526.png",
+      "bytes": 25867,
+      "sha256": "4248b2963d8fb2321c42676782aa947d4f3d8109103edc504e1ab48ab0e0d501"
+    },
+    {
+      "path": "client/assets/maps/textures/6e5128ee32c04b5469dde3a8421ff354.png",
+      "bytes": 5652,
+      "sha256": "ca8c2fb60d3af87dd3556e6e5226f1e379a1fd8b4d9fac054c22f41fddd48137"
+    },
+    {
+      "path": "client/assets/maps/textures/6f47bd3cd557e594abda460aaca1823d.png",
+      "bytes": 2991,
+      "sha256": "171adda0d8f6662e5f4c5ec8b9fbe4a695cd38a390c8af6e719b4faf3d773310"
+    },
+    {
+      "path": "client/assets/maps/textures/6f9ad4c4a394ea94c9990b3ab3fdb55e.png",
+      "bytes": 3680,
+      "sha256": "5fdd2f6bdf05abee562fdcaab51828c9ceb338d44e83d0f0768b9def01ea8f35"
+    },
+    {
+      "path": "client/assets/maps/textures/708740f896845b840bdf3576ceb178ea.png",
+      "bytes": 12801,
+      "sha256": "69f794341a517e7edcb9693fc4352a7b5c94abe792fd246857db01054501a652"
+    },
+    {
+      "path": "client/assets/maps/textures/7153fc18fe67acd47b7158de5d71db8e.png",
+      "bytes": 3991,
+      "sha256": "4776ce1c3efc4d4f5183e8103b4ff3ed94825e83fe27e16382f818fd0b25f90c"
+    },
+    {
+      "path": "client/assets/maps/textures/71c82ea4efc13da43957ef4b87bcff7c.png",
+      "bytes": 35690,
+      "sha256": "6e5a7cba333c7e7d56c101bb6f0967f035a6cfe4cf05bb0d487e6ea5e0821855"
+    },
+    {
+      "path": "client/assets/maps/textures/7323b2990cfb92d429e0f62cffcaf3ad.png",
+      "bytes": 25049,
+      "sha256": "33fa1d812b5c855de4df88f9c0d67eb7f93b0ad88b5794c770e8b94f7f445cb9"
+    },
+    {
+      "path": "client/assets/maps/textures/755188397ffad82488a22f21fc97f642.png",
+      "bytes": 34453,
+      "sha256": "277595fc2d4453278bd6b3923d807e21acde4d8f1d503d39e9e79fb584dafb00"
+    },
+    {
+      "path": "client/assets/maps/textures/764c455936388d54aa6494e15194b9f8.png",
+      "bytes": 7860,
+      "sha256": "f1b306adef7c2078c35a54342453d419303d11063ed50f9c3f2527b323426053"
+    },
+    {
+      "path": "client/assets/maps/textures/7677c12131b581942a95723ff1561ea6.png",
+      "bytes": 1463,
+      "sha256": "1eed91a0ed78c24d6dcb153ba09fe6a569b5fbdb3d14a0b0d2774522e7db70e0"
+    },
+    {
+      "path": "client/assets/maps/textures/78dae9b76f483534680f15f8b7cfd6f5.png",
+      "bytes": 69846,
+      "sha256": "82c485093dd005b4add5a6f842a6e8e8411e62604f06dbc3a58dbe81852f9bdb"
+    },
+    {
+      "path": "client/assets/maps/textures/7ffc6d3573c9de24bb5126d7b53c9c36.png",
+      "bytes": 51471,
+      "sha256": "bdc0125934e72cc9885d18e6729bf0112d77677dde49d9fa4485e3fc7b73afc8"
+    },
+    {
+      "path": "client/assets/maps/textures/837d695d855bb944da99a3e4b075dfbb.png",
+      "bytes": 52998,
+      "sha256": "53c169ef55645ad7c8a62c11c61f70a90566e9f6245ea4f5eb290945ab120c3f"
+    },
+    {
+      "path": "client/assets/maps/textures/846e6b9ffae036d40827a6b85ec51c5f.png",
+      "bytes": 28526,
+      "sha256": "e450bf5b48da5a8022ba47a83040481fb7017375a05f4c84f3a4665de917c657"
+    },
+    {
+      "path": "client/assets/maps/textures/86c00e30f886da742be43d0c4ebbb28a.png",
+      "bytes": 31200,
+      "sha256": "80c12a708c7d00bf2cd615c08c2c87fa85dc2e765412f29719732b2ced77208c"
+    },
+    {
+      "path": "client/assets/maps/textures/8786bdaeb2bd60b43a8c9ba145d598c6.png",
+      "bytes": 66715,
+      "sha256": "157f1d5f86dcc3b20a1a72c9f944c24cee8a4e9fda3f80d664c7d5e70006f9b6"
+    },
+    {
+      "path": "client/assets/maps/textures/890b3cb723508004aaf2f1470a3f466e.png",
+      "bytes": 26427,
+      "sha256": "27c057d2351c4f7d2e61a83ba9dc40d24c9d631e05b80faf10a152fa99bbee0d"
+    },
+    {
+      "path": "client/assets/maps/textures/8bbeceee02154c140bd0ea138436b4c1.png",
+      "bytes": 17568,
+      "sha256": "50e107d135a4d1b59a8276800e0eb67444cb281b78cc26a8638d2d48b01f4c7b"
+    },
+    {
+      "path": "client/assets/maps/textures/8ccd6680d9425da4e998b15b20b1a8dc.png",
+      "bytes": 5740,
+      "sha256": "d2a6037de0a2cd2dc1228695d368ccb0e020bd43c206dd830d7cce6504a75bfc"
+    },
+    {
+      "path": "client/assets/maps/textures/8e3ac02703bfdbb41a5d9e725543d431.png",
+      "bytes": 1623,
+      "sha256": "f7efb2dfb76897cb7a9e5dce92860568b9be381e8deeb96fe837964e44259bdb"
+    },
+    {
+      "path": "client/assets/maps/textures/8f13ae023c9ba9843b93db2608857429.png",
+      "bytes": 50350,
+      "sha256": "a9158a4706d482f488bed5e761063f12314c3eeafa1784cab62cdfc785adc8ad"
+    },
+    {
+      "path": "client/assets/maps/textures/909523cddb21ba84e923128bd349caa5.png",
+      "bytes": 13177,
+      "sha256": "d1fb91b9d0ea7e5cf8e324c76ca82efd8fd7cd8c501bf67482902cbb12dd076e"
+    },
+    {
+      "path": "client/assets/maps/textures/9123989983e402a4684b3adc40f904bd.png",
+      "bytes": 10041,
+      "sha256": "8c0d869f4f739b3343af57712bd87e444b0b22f8f22f401717ebb10750d61e81"
+    },
+    {
+      "path": "client/assets/maps/textures/942984e9ae4a38d4eb3ed2b483d31e88.png",
+      "bytes": 17056,
+      "sha256": "679b8017c8f38acec6abb9e55474f8e8d8a81379ead4935481806455a99f71d0"
+    },
+    {
+      "path": "client/assets/maps/textures/9813fb16a514c0249bafdc18420488d5.png",
+      "bytes": 99960,
+      "sha256": "f8d6f24c929aca480c90841fcdf407bb2d0ed57a8eedaa6aadced43a15dd4abc"
+    },
+    {
+      "path": "client/assets/maps/textures/98450273e8362964e89e095c3283c10b.png",
+      "bytes": 54532,
+      "sha256": "df8da954563c725f23255876566b575864738bc0100636d36f7e388a19696476"
+    },
+    {
+      "path": "client/assets/maps/textures/98ae2544b9a19a24799f11aed3c95066.png",
+      "bytes": 4447,
+      "sha256": "cfe1a387ee95c3d2aec6bb79b11e4bba587011f5b239a1e58d0ca1fe61ffa791"
+    },
+    {
+      "path": "client/assets/maps/textures/99ff5d61f175663499284297e89d6f9d.png",
+      "bytes": 27148,
+      "sha256": "4353b595ebd360d5bc09e20da6bbccae69dd292ab726a14cf7706c7406ba2773"
+    },
+    {
+      "path": "client/assets/maps/textures/9a63214f3d142ad44b381ffd4616f8ca.png",
+      "bytes": 14219,
+      "sha256": "6ee3ecba26502287459a4ca103e5ffa0d61c34261dd93cf03f79f2d0a9ce8f1b"
+    },
+    {
+      "path": "client/assets/maps/textures/9a873a5f8a3ebe748bac7c19640672d8.png",
+      "bytes": 5605,
+      "sha256": "624c7c7a0ece05be517c63629f7f995aa56ef7f0bf151d93979ad133e60d5cfa"
+    },
+    {
+      "path": "client/assets/maps/textures/9bfc4336d2a158e4f9f86dd93a8c6dff.png",
+      "bytes": 51110,
+      "sha256": "62e37a65973933c48499e496cd3ad7eb31b6603756462c83e52fd46d49507735"
+    },
+    {
+      "path": "client/assets/maps/textures/9c0d1861f6c889347b394c82a8ee6e83.png",
+      "bytes": 5315,
+      "sha256": "6c39ff58db33c99da770747039d0fc054eb3f41aac8fa4b10252de0a6013db8a"
+    },
+    {
+      "path": "client/assets/maps/textures/9c3d098c67e12da46a6e2edfcea192ca.png",
+      "bytes": 6262,
+      "sha256": "cd17194b55586d759e2b46be586a815f665377792ba036a00a90b28dc7fdc3b2"
+    },
+    {
+      "path": "client/assets/maps/textures/9d102b50014d35c48964b3d51c089738.png",
+      "bytes": 2936,
+      "sha256": "43b729683171b13ca917cd8206b6bf859de53a081883daa2fc8d9ef6181c1a60"
+    },
+    {
+      "path": "client/assets/maps/textures/9d24779204a89d54aaac35da4037e1a2.png",
+      "bytes": 2171,
+      "sha256": "cb8da8f9651ab487fa5c65af63b1a5465553d931ecff28b791542da307c756f4"
+    },
+    {
+      "path": "client/assets/maps/textures/9e04c1f9ebbd28c40b1d83002822366c.png",
+      "bytes": 52833,
+      "sha256": "ed187d01aab5dd3e7aec5abe0f614ccce717009128a23dc4b7892471f895db73"
+    },
+    {
+      "path": "client/assets/maps/textures/9ebd7ddd5c62da94ebbde167283c17b5.png",
+      "bytes": 53881,
+      "sha256": "5855c34914b4ad0172fdbba4dfdb750a56454c228c0a95ddcf5d924db29c6c8d"
+    },
+    {
+      "path": "client/assets/maps/textures/9f80184b36a15a645a984125ed163193.png",
+      "bytes": 50404,
+      "sha256": "dce6dba5b83effffe7015dbbe73ae34d2d27e725801a4fa276d5e3875fedcccd"
+    },
+    {
+      "path": "client/assets/maps/textures/a023ad0035dd02744ba02fecf62c01b2.png",
+      "bytes": 175765,
+      "sha256": "4c0e9216d3891c5a3afb21f5cb5e44af1c0e2e155eca293a7bd4d368511340c2"
+    },
+    {
+      "path": "client/assets/maps/textures/a06cfab8139a2f540a0f54f005593ba9.png",
+      "bytes": 181158,
+      "sha256": "8b25827e8c263512e6f547f3c6f99e3ca5dde0b0550dea9e1b3fa21c2a5898bb"
+    },
+    {
+      "path": "client/assets/maps/textures/a135e2dec0f729945882c6640cb3becd.png",
+      "bytes": 23635,
+      "sha256": "d77d9c2d362bbad3dc1cd26e5ecabe80d38888e3b3f2a16ca922ebf8d38b0fff"
+    },
+    {
+      "path": "client/assets/maps/textures/a1dd5cfa8cae79141b4f59d8db8ad2f6.png",
+      "bytes": 19647,
+      "sha256": "22e9d72a853df5d2c57ae7905edaaddd7ae6f51de9cc2190eb14d05bca0be7d5"
+    },
+    {
+      "path": "client/assets/maps/textures/a1e3352622fdb524e804a9e92b3b19c3.png",
+      "bytes": 7918,
+      "sha256": "82ea5c2697fe737bf440b6d26a4b9a8628e852d0233de5483fbe6c61071e7cf8"
+    },
+    {
+      "path": "client/assets/maps/textures/a376de689c21de84ca4f944485477eeb.png",
+      "bytes": 14756,
+      "sha256": "69df6166346d700430b2919e169064013a67683ed7acd7de3fd678eb5002ce6e"
+    },
+    {
+      "path": "client/assets/maps/textures/a5b17e3add928e24899f2f63941233f3.png",
+      "bytes": 5264,
+      "sha256": "4f0eae9e34cc75676f8a0805a081887c7525c23c73d0e75dcd061ed1da459c5b"
+    },
+    {
+      "path": "client/assets/maps/textures/a5f9ce34f178e9d46800c2194214671a.png",
+      "bytes": 3445,
+      "sha256": "dbb22778feba035d073de6b96185090de667ab0c58bd8d90baeab018d753bd1c"
+    },
+    {
+      "path": "client/assets/maps/textures/a659c7d4a18175a47a2a0dd63f65d90a.png",
+      "bytes": 1409,
+      "sha256": "50113fa206ab0cb5e7eb92e450fc82314cf865624b3d389e6bc0fecbfdbb0e02"
+    },
+    {
+      "path": "client/assets/maps/textures/a66aac49584e6114bb986eadc9594f61.png",
+      "bytes": 4071,
+      "sha256": "0d33da47787e7040efaea88374c6ef7e9b8dd7cf1740952675b103b2924262d6"
+    },
+    {
+      "path": "client/assets/maps/textures/a819a34f281781649a13f06b9132325b.png",
+      "bytes": 118407,
+      "sha256": "2fe061ede8f2218ae23e9e02ab1c7a8d36c669e6d2187f1c90fc74e38359f938"
+    },
+    {
+      "path": "client/assets/maps/textures/a8b963807d336a84bb1320d4dfca9716.png",
+      "bytes": 3049,
+      "sha256": "6836490069e79242df7ee595ac61128299dd868592dab38a501e1c89dc82d660"
+    },
+    {
+      "path": "client/assets/maps/textures/aa5498b5c2a28924280e107cfe6ca636.png",
+      "bytes": 40710,
+      "sha256": "ff248bfdbe611073792f120c09b096036eea79d937443a764bbf6ff54fae7929"
+    },
+    {
+      "path": "client/assets/maps/textures/ab3714042678311499b605f06b82f182.png",
+      "bytes": 36696,
+      "sha256": "7cf5b10c63faae2aaefa5225f555cc2f614b7cbff2447a2486cd090569172ebd"
+    },
+    {
+      "path": "client/assets/maps/textures/abe5bab90902fe240bcc6acf6c9e0383.png",
+      "bytes": 52543,
+      "sha256": "f21828d8453b78ee01d1c6d69b1551602153018432b44026f5f3018c852bd92c"
+    },
+    {
+      "path": "client/assets/maps/textures/acbaf0a58294fc04f9c9fa327efbe883.png",
+      "bytes": 29148,
+      "sha256": "1e33379309cfcfe7ccfb5b060f0f3a70d93c8babb4ea75c6b37e1825d882ebe5"
+    },
+    {
+      "path": "client/assets/maps/textures/ad7ee25c2a89086409abc47650b57d13.png",
+      "bytes": 18214,
+      "sha256": "dbff6a9d8ad28b8207cdaaa4ee480142da04921f22955237e6151b00b9f945ae"
+    },
+    {
+      "path": "client/assets/maps/textures/ae838a1ca29c5664884f127967e88235.png",
+      "bytes": 75544,
+      "sha256": "1acdee479f77d10f2af9647478662be2721db1e7d5f7df1c7dfda7a24786f95d"
+    },
+    {
+      "path": "client/assets/maps/textures/ae9dd3e1b08bc05468d2aafdb6327e11.png",
+      "bytes": 56749,
+      "sha256": "2d7d247047facb051a1f0f06c915ba20a4c775fe92d40c3c6a2eddc55be1482b"
+    },
+    {
+      "path": "client/assets/maps/textures/b0b016caaeba921419a01b54f83c6bfc.png",
+      "bytes": 3132,
+      "sha256": "7f69eb8af552251f3a03ba36a7194a059f1ab82ef38a9fcca89039c327bb4ebe"
+    },
+    {
+      "path": "client/assets/maps/textures/b1012b50841f825429af4b00ed1afb0f.png",
+      "bytes": 5419,
+      "sha256": "2d7576eb87a48cad60db812981b24a68866f77792089a78123bd2332db96f204"
+    },
+    {
+      "path": "client/assets/maps/textures/b40da00d5654c454b988a6e27a05cd08.png",
+      "bytes": 53189,
+      "sha256": "0fe0807670320aef155184d7b79a51b138b240e8f0669a96192b980dbef69685"
+    },
+    {
+      "path": "client/assets/maps/textures/b542c740efd2fa842a0b8a23abf80c00.png",
+      "bytes": 32866,
+      "sha256": "2c7a485aae1999ece40a0ae356de84c9cf125965386b5ba1bd47bfd7f0273dc2"
+    },
+    {
+      "path": "client/assets/maps/textures/b8a940f72616d1548a8e9a2a497997fb.png",
+      "bytes": 20675,
+      "sha256": "21e14e2cf85690f32201421ae5b5493de429f718892172c917d843912b059f33"
+    },
+    {
+      "path": "client/assets/maps/textures/ba9a7119248abec41b2eaf516b2005ab.png",
+      "bytes": 8190,
+      "sha256": "164314a03e79ba8156dd51dd7dc812c079011042773c2041ce35d0da069adb64"
+    },
+    {
+      "path": "client/assets/maps/textures/bcebb4d3582c1f74a8f931aa44057a4b.png",
+      "bytes": 14745,
+      "sha256": "b5df2f14710c5560875037e1928200109e8d6c6cc4644e87dce811da9e2ace06"
+    },
+    {
+      "path": "client/assets/maps/textures/bd1dc3224d50b114e8babdc337182bf5.png",
+      "bytes": 7781,
+      "sha256": "1a7b3012d1ea0bcbbd2d2a0b85c13da53aa42a2ab0c1dca0a07fb7dd570ca70e"
+    },
+    {
+      "path": "client/assets/maps/textures/bf1245fd28d3bea408ee5d9ad811602c.png",
+      "bytes": 32789,
+      "sha256": "40cef109086a1b26e5213e983a88407b4e8c529e44922efb450c96cf30a5a09f"
+    },
+    {
+      "path": "client/assets/maps/textures/bf336b863d2e15749aaa0718faad8139.png",
+      "bytes": 47907,
+      "sha256": "ab6c2a8cab9832bc17f2b6e1e14fd8b51145a314be0d64ce287fd443851f04d4"
+    },
+    {
+      "path": "client/assets/maps/textures/bf86a40ab5dd26f4c969c9cc966771f3.png",
+      "bytes": 18162,
+      "sha256": "9b662e988493ba8da448a6e0f3d6ba6c3fb697bd37f9761790ca8454890a25eb"
+    },
+    {
+      "path": "client/assets/maps/textures/c0382c379a372a34bb219fba0e646915.png",
+      "bytes": 13112,
+      "sha256": "1424da3a4c3d8b2aa4caf3de80f49288994c8d1949e75ef5d3e511def6b32b82"
+    },
+    {
+      "path": "client/assets/maps/textures/c1390a6d1a829ab4c92ac29d830a0d55.png",
+      "bytes": 5599,
+      "sha256": "217a3360390707de167d5cb792bd2a843b6dcb036a7f2f61e0a1bbccf0818e1c"
+    },
+    {
+      "path": "client/assets/maps/textures/c2b94eb8f844589458374c279a7a1315.png",
+      "bytes": 23199,
+      "sha256": "7a793e4614c8046403140d6e9679fe0846c6c4f30fdbd00b4eefb400844b4646"
+    },
+    {
+      "path": "client/assets/maps/textures/c373d76fb7300ff4a927bd88dd0454e0.png",
+      "bytes": 15974,
+      "sha256": "b21e413337d7cfc21f8e4df9c53b7332d3d8fdbbf522520dbf558d0376c26ae7"
+    },
+    {
+      "path": "client/assets/maps/textures/c5e5203d939029b40b90a35bd6ea27a3.png",
+      "bytes": 26674,
+      "sha256": "e37a4608bbfb0ceba1f9f0664edd7e4b65cfd5658f99854bf4615f52f0313cd5"
+    },
+    {
+      "path": "client/assets/maps/textures/c750c11d69c70a64484c89d85efd1166.png",
+      "bytes": 117265,
+      "sha256": "6f508e9f8b67f377e7fdc27e9fc7c25a31a7c29645f4d2be4cd6be187e27e53b"
+    },
+    {
+      "path": "client/assets/maps/textures/c758fd74cfea081468ff1df25092a536.png",
+      "bytes": 1345,
+      "sha256": "ca827635bc65ae4bb7e00c8e4cef32d1f2ef408bbb2ebbcce4f1ececc8d3de07"
+    },
+    {
+      "path": "client/assets/maps/textures/c7b8e995c75188f4595a72342ae67089.png",
+      "bytes": 56289,
+      "sha256": "faf897e758af9426597691f17d09cda0a7b0e086ffbb468ecc050ef8b483bb95"
+    },
+    {
+      "path": "client/assets/maps/textures/c7c0fa7b8e989bb45a4b17609547272b.png",
+      "bytes": 79344,
+      "sha256": "fcabcde9950610e5fc4a2c285ddd54b3ea91554a323d7fcd2fe1c451b88ee878"
+    },
+    {
+      "path": "client/assets/maps/textures/c87b3c71e59c10e4ba837d9064f86a8f.png",
+      "bytes": 51531,
+      "sha256": "dc3359d7598fbcc438e6143c5a3434a9c48af4a56d04fe4a7ef0145d1b07c1fa"
+    },
+    {
+      "path": "client/assets/maps/textures/c951ff7dd5deca64fa28241f78c92ccb.png",
+      "bytes": 53075,
+      "sha256": "be18353bf310ad15cca79f567528dd3b31ac2e8e5fa502201fb65bd729fedd01"
+    },
+    {
+      "path": "client/assets/maps/textures/c9d077e47593e884ead423479a54b71e.png",
+      "bytes": 9122,
+      "sha256": "a277838e43a8d37c9e36c0cc88af0e166dbb454477b75fb2b0138278d52f3edf"
+    },
+    {
+      "path": "client/assets/maps/textures/c9d71264fdc087644b40c8c5ff5dfabd.png",
+      "bytes": 6965,
+      "sha256": "eb361edb2ee5c9bcff4f52baea0ad0ab3d5176d2c555cf19c3810f272fe1c3f1"
+    },
+    {
+      "path": "client/assets/maps/textures/cb1490e34f03c5d43a1bfb370052cdd2.png",
+      "bytes": 30416,
+      "sha256": "e9f8850bf646419745e298d25c0d6661eae2f9dbc9286a3320d6eafd46124389"
+    },
+    {
+      "path": "client/assets/maps/textures/cb5a8424c1d5a8944a663f9e3f3f7011.png",
+      "bytes": 6552,
+      "sha256": "4420a7fd1985f0a598b8f749ebac6fed9867d00ff89895e32f1dddf6367915fd"
+    },
+    {
+      "path": "client/assets/maps/textures/cc4ed879f9703394d8e63d2b39e51754.png",
+      "bytes": 18203,
+      "sha256": "ee0c0993eacbf2a1a297497760fd19abf57665b817109a8728a2b188c4ac8f22"
+    },
+    {
+      "path": "client/assets/maps/textures/cf475741f0e3d5347b40a6e55fc75f3f.png",
+      "bytes": 81189,
+      "sha256": "bf0a06c98e497d53041eecae4383846415ea8a0e2169d531f495d126802d5c44"
+    },
+    {
+      "path": "client/assets/maps/textures/d04913f6d7c9bb94abef4dc6580f3c0f.png",
+      "bytes": 52071,
+      "sha256": "d9f44bf16fcfe381207a52845ee02911bfb535710d4fa7318f757d550b5f1364"
+    },
+    {
+      "path": "client/assets/maps/textures/d11ee278362195343a8ed3a712445e72.png",
+      "bytes": 25690,
+      "sha256": "a85340b581b93ae6416665986a6f971c7bc7e56a6b005c1d7016afdb1b190da6"
+    },
+    {
+      "path": "client/assets/maps/textures/d253adedf506fbf4295342f586eb6608.png",
+      "bytes": 9427,
+      "sha256": "9a74debda08c1eeec44f807e25bab5ac6f0d0def500d80fb4e7d4da92bf36420"
+    },
+    {
+      "path": "client/assets/maps/textures/d29f1c40866975e4a8e75b8b24725691.png",
+      "bytes": 51046,
+      "sha256": "0bb299282454d9f6fcbf6c90b0cd2565448384c6df10c6c91dca52ec7250dc1b"
+    },
+    {
+      "path": "client/assets/maps/textures/d39e7232e340638488d889a0bc03ea97.png",
+      "bytes": 51643,
+      "sha256": "c95457586220db8588b627d65e38ee3bcaf01e4fc8cdd8e19075efcad8aa6d6a"
+    },
+    {
+      "path": "client/assets/maps/textures/d3fc26a45724e6344a6fc3c3a8b76095.png",
+      "bytes": 4085,
+      "sha256": "8e93beb6a2e191a583e086708248cff9e640923cdc2ca2f7b66cbd409fb170f9"
+    },
+    {
+      "path": "client/assets/maps/textures/d8b9720f82490954086d6caf529eaa55.png",
+      "bytes": 52676,
+      "sha256": "5a44792bb276b680cb9c180a108dab5f64877d3701df2521b44535d0f3b91cf3"
+    },
+    {
+      "path": "client/assets/maps/textures/dba8055e69e1dff4f86ed49ddac60352.png",
+      "bytes": 54269,
+      "sha256": "8214cdf55c888fa6109c999a905d4b5cff5cd38ccc8afeb2f0222e6ac7d4ceda"
+    },
+    {
+      "path": "client/assets/maps/textures/dba9e525929758546806802eb185d271.png",
+      "bytes": 2455,
+      "sha256": "4603e27c7a233c25d50fc47c3576f43d3d1c3ae76546ce64f4403563d10973f2"
+    },
+    {
+      "path": "client/assets/maps/textures/dbf67882b6195b44c98ba1b889f3020d.png",
+      "bytes": 4502,
+      "sha256": "a93bcf165ee290b39dd3f4f6166e37c53370d66373992e3e5d83c64883c82963"
+    },
+    {
+      "path": "client/assets/maps/textures/dc1391eaa6102794682a3227220a1a3b.png",
+      "bytes": 81849,
+      "sha256": "2874e0bd54bb826e21f97612dda3278e892c62b0064144fc538b4f0fdd507848"
+    },
+    {
+      "path": "client/assets/maps/textures/dc3b6176508367c4f9d74b15d60b4c96.png",
+      "bytes": 54354,
+      "sha256": "431df3572bcdee49d80ee018abcdcbc54c2c579d460cdb094a9b1486a39f42a5"
+    },
+    {
+      "path": "client/assets/maps/textures/dc5050b1a421dba49a57d49237652bab.png",
+      "bytes": 53293,
+      "sha256": "f0126d3e7fc9f242c343c853a880e4d48d611b8427fd4c97fd39135d31bbfebc"
+    },
+    {
+      "path": "client/assets/maps/textures/dc99d1c8dee2ec443aa65ce9b9e98116.png",
+      "bytes": 215126,
+      "sha256": "b2bbf5408c94e0048aa16cc332f928a948fc9c624a9e217b2309ade5c4ed2098"
+    },
+    {
+      "path": "client/assets/maps/textures/dd3e1ffeb07803b4c94135c56c9e33c4.png",
+      "bytes": 5557,
+      "sha256": "c7d6740a7607c891c9654b29fc7a8e9c3e4d922b874e6002fd464c9c84686236"
+    },
+    {
+      "path": "client/assets/maps/textures/de9d6c7db26488f448e9c085b3a810ed.png",
+      "bytes": 54321,
+      "sha256": "46f627830bde93130c2242c521b1cc3587f2dbeb74c131c0fe892c5f9a7b702f"
+    },
+    {
+      "path": "client/assets/maps/textures/e15809884c86bfc47a3d29755c692c06.png",
+      "bytes": 28938,
+      "sha256": "f176c464c7be54eeb370de01f22e7aabd12a1005602afbb40b2a68c33150b4f8"
+    },
+    {
+      "path": "client/assets/maps/textures/e3be35c60b0088a40b5d77393a98ef25.png",
+      "bytes": 57145,
+      "sha256": "b01f94c6b577b3f50bd95cdae1371bcdf638600307773f47718a65749a43c787"
+    },
+    {
+      "path": "client/assets/maps/textures/e44d839630efdd544a727810b8712c62.png",
+      "bytes": 40250,
+      "sha256": "61bff95e4d28f17876aa8aac73a1e76f24a53f2a0e4b24f1f7f4d9196cebd4db"
+    },
+    {
+      "path": "client/assets/maps/textures/e509d040d8af2a14aa076bd2bcecba86.png",
+      "bytes": 36386,
+      "sha256": "359b76eb721100e93203f5fe081f1941bad2c9981e27ecd300a23159f0e31ee9"
+    },
+    {
+      "path": "client/assets/maps/textures/e5f7e1ba11e61f8458588a7cca624649.png",
+      "bytes": 7284,
+      "sha256": "e650eb692d58472211a847b31ec4eadc0c6a021dc77ab43c356a44a933ed485d"
+    },
+    {
+      "path": "client/assets/maps/textures/e736aa428cb661d4ebd482d07a349a3d.png",
+      "bytes": 2758,
+      "sha256": "2d7821a541b2cc7f7e8382cdd0da100f4210c547f3669ffcedb03b73332decb8"
+    },
+    {
+      "path": "client/assets/maps/textures/e7b6b0c60d792e34fa4a3f226e6fee5e.png",
+      "bytes": 26611,
+      "sha256": "50dc425b76259bf3d1afb6507071b9566dacd8006c77063cf93db49c70c18d31"
+    },
+    {
+      "path": "client/assets/maps/textures/e8c19c4f0e4f08249935900abcd7df86.png",
+      "bytes": 4491,
+      "sha256": "2a45b1dd401b45fd60b0683c52b46740998149cf0c1b46bd2bbb7f0f91c0efda"
+    },
+    {
+      "path": "client/assets/maps/textures/ea6e927f25a43474cb841f65a9223b5c.png",
+      "bytes": 8548,
+      "sha256": "7c8d5313b9de336ca2bf7036b5a5d8cc15ec6815f245615d5509dc46ffeb6983"
+    },
+    {
+      "path": "client/assets/maps/textures/ebd495e9948af6848bdbffd689618ec5.png",
+      "bytes": 18494,
+      "sha256": "9e4458abb2e98678e8c9746fa0242a6bc6d0377bcc3f9b8c7a0e6ffb48947701"
+    },
+    {
+      "path": "client/assets/maps/textures/ee929a7797838f04d837edd15c5c5de0.png",
+      "bytes": 6362,
+      "sha256": "7cefe1831f346ab18df808856b48e178c32431406434093826f61ec40de75c1b"
+    },
+    {
+      "path": "client/assets/maps/textures/f00fa7e481bfbb847812c868300cb5de.png",
+      "bytes": 10494,
+      "sha256": "9110c75c5facce3c323ca17838edc32a94de0b1919bb559c642816882eb6fe54"
+    },
+    {
+      "path": "client/assets/maps/textures/f1a1f10be14035446b022e89cafb0da3.png",
+      "bytes": 32274,
+      "sha256": "ee513fb6c100e522bf216b594adeebe150895e4effdefcfd8ead5873345e125a"
+    },
+    {
+      "path": "client/assets/maps/textures/f2927e7a32090384d82510ac89c6ce37.png",
+      "bytes": 5220,
+      "sha256": "14124f153e75cf745cb0a0dc3ca1ab546ab2b4e539097c13afd678c1aeb21eb8"
+    },
+    {
+      "path": "client/assets/maps/textures/f6d6ecec14220d24ea6099b7416d47b2.png",
+      "bytes": 26670,
+      "sha256": "1b854e7c25c9e3d498077142febe0456730fcb990cf4acac87b7d0788d2626bf"
+    },
+    {
+      "path": "client/assets/maps/textures/f6f64d5e9efc7c1479940e5c3f619865.png",
+      "bytes": 8873,
+      "sha256": "84180026bb80ca8889808368b4a125c2c76f3b118dc6a1b76c9f91f572d96b68"
+    },
+    {
+      "path": "client/assets/maps/textures/f73eba919d5bbcb47a9b8be7982f1639.png",
+      "bytes": 6473,
+      "sha256": "10beba338dccef94e7fadd1a9aca97b22cece1a7b1dee12209c9e977ffbf3ac5"
+    },
+    {
+      "path": "client/assets/maps/textures/f77cea470b7a82f498728a179a887b7f.png",
+      "bytes": 1803,
+      "sha256": "a11c0fddad1c539766cc7a0971a87964664ee8ebf2bc7fc3f057441ca482c6fd"
+    },
+    {
+      "path": "client/assets/maps/textures/f86b5dfc685008e418bd6d984567c279.png",
+      "bytes": 50905,
+      "sha256": "568c031a9771b3c178a6e17780689bc6d6f1a9ec372319861f7f93d66703176e"
+    },
+    {
+      "path": "client/assets/maps/textures/f90f73ecaf1ca574082aa0c7f8a4f119.png",
+      "bytes": 4050,
+      "sha256": "21c84396b80bfd8380d984ed0cb770e58bd5d055c17209417f00cf4a4dd35a35"
+    },
+    {
+      "path": "client/assets/maps/textures/f913807adee4dba41bc8169a7ca4be5b.png",
+      "bytes": 5715,
+      "sha256": "b4011f82b2e7145b9a4ee7651425d931dc5379b6e671fec5209ca1cb91301628"
+    },
+    {
+      "path": "client/assets/maps/textures/fbce91564d6acde4d89a8c97793d3331.png",
+      "bytes": 52257,
+      "sha256": "a7e709dd3f272d07d8f35babfb3bf645d61ae6b1330ba02052897a171ad69b97"
+    },
+    {
+      "path": "client/assets/maps/textures/fd923ae860236bf48913edcf40edc366.png",
+      "bytes": 17195,
+      "sha256": "848a54c3e6c4d504b9184a9a7e1fa189382d793d62fefd9a86cd1eba208b5b62"
+    },
+    {
+      "path": "client/assets/maps/textures/fddcce07681db0240950ab1064c69968.png",
+      "bytes": 30678,
+      "sha256": "f86e3b7f693ce27c2a8ab7d73f0ac57c2ca4d59188b9fb9b1e8cfa01324fcf17"
+    },
+    {
+      "path": "client/assets/maps/textures/fec722978a2a9474e854de1cf900f99b.png",
+      "bytes": 9622,
+      "sha256": "58f710cb3c460219d73994947c4fe83653c4648655002e09ff154d8a4a1fa79d"
+    },
+    {
+      "path": "client/assets/maps/10086_yanmenguan/map.json",
+      "bytes": 12421586,
+      "sha256": "b4bd7893ca6479481deb912890fc7e562ed88d562b173ede361f25d1731319fe"
+    },
+    {
+      "path": "client/assets/maps/10086_yanmenguan/ground.json.gz",
+      "bytes": 86085,
+      "sha256": "a2cf7afcf5d24ec72a6de08664bd70abc82a1ef6267f1d2c7ee9edd2e0e1b99a"
+    },
+    {
+      "path": "client/assets/maps/10086_yanmenguan/rendering.json.gz",
+      "bytes": 936670,
+      "sha256": "c990fd61094fd2ef254e8088ba4c8f90a2ba56d47abac25bb33a92feed016426"
+    },
+    {
+      "path": "client/assets/maps/textures/04e8e45e9ffeb1c4abc12c455e4c9fa8.png",
+      "bytes": 150933,
+      "sha256": "957bdb5d6c315d910cd1d5ba4ddb5441013709e0de2b5f2c0178296dcdc71b1f"
+    },
+    {
+      "path": "client/assets/maps/textures/0517a8ba05b815b478aa5bcd8f4f900c.png",
+      "bytes": 12078,
+      "sha256": "393c33c0a262d0fbe968d9bcb898dfe73cae555bc4d33a601b1d48dee13ce20b"
+    },
+    {
+      "path": "client/assets/maps/textures/05fa5c78b6ab67349aad9d161553b661.png",
+      "bytes": 40943,
+      "sha256": "1cc8fbe9576d5f60f8647a9672137268491bdf4a8bcffe0340639cbe3f0165f2"
+    },
+    {
+      "path": "client/assets/maps/textures/064ee289e3813de438e63013e82af699.png",
+      "bytes": 4245,
+      "sha256": "52a5d5051ca5503c18881b7082ece1257f4f29cf0891f0116772ed32eeae5b3a"
+    },
+    {
+      "path": "client/assets/maps/textures/0747b0a419834194e9196e8199bd6bf1.png",
+      "bytes": 21219,
+      "sha256": "ecd417cc6c63cc6e20d97958a5ca554ef9f21ad410e0136f8e7c6841723170b6"
+    },
+    {
+      "path": "client/assets/maps/textures/0768c857b031384419fcc93a87d3bbcf.png",
+      "bytes": 9808,
+      "sha256": "ff3d6a1b9eb3bc899c2f25aa567a7eeac8038db73bf9a88484c4e78b051e4035"
+    },
+    {
+      "path": "client/assets/maps/textures/083aee1548ede55469750f000762952f.png",
+      "bytes": 1414,
+      "sha256": "1234b58c2ae9faa8121c3cc73f310cccad3b1cb377a93ca1195fc6ed6138f61c"
+    },
+    {
+      "path": "client/assets/maps/textures/08e1848b5d748a5498f703219c2c580f.png",
+      "bytes": 37613,
+      "sha256": "0707f1987a3fb050afb31f4393dcd03a33455a0c80a95674dbe7ab247b434d68"
+    },
+    {
+      "path": "client/assets/maps/textures/09db10395e558c54897641590a445e83.png",
+      "bytes": 12612,
+      "sha256": "7cdd521909843a8f843f9d12a5253986a56148f1df579280431b4bdfaa777821"
+    },
+    {
+      "path": "client/assets/maps/textures/0afdd8aa191416f41a26708595fa7ff9.png",
+      "bytes": 96418,
+      "sha256": "faedef7c0a3caed85e00865ca2cf7f287d1f266a611330b6b29e1b140e69a8ca"
+    },
+    {
+      "path": "client/assets/maps/textures/0df91b58726623d4aa86cf0aaf3606cc.png",
+      "bytes": 134917,
+      "sha256": "b9f633e038c69b9b87e7c7d914775d5199294f74dc5d47b61ff646626eb8ef36"
+    },
+    {
+      "path": "client/assets/maps/textures/0e85559f6b52f2b46ab2ac0621f19d7d.png",
+      "bytes": 89288,
+      "sha256": "d1f24a4e5a5e767306dafcd4bc1cef3542bfb9784c3704a5ddcf8aae80f0fe9a"
+    },
+    {
+      "path": "client/assets/maps/textures/0eb61de7ad92e374ba983d6b587e1e77.png",
+      "bytes": 163892,
+      "sha256": "e7afd76ffbdeea0dafbbf84cfbf4f9dedeb4afcf3ef3da2a112db36f0d239093"
+    },
+    {
+      "path": "client/assets/maps/textures/1067818a2efdb604c8bc792e2755fbbb.png",
+      "bytes": 117597,
+      "sha256": "714216c48287bb1d6af74e7070c74079ecde412694e1e5e5bf650c14f40bd138"
+    },
+    {
+      "path": "client/assets/maps/textures/11294972b43ee8f45a092c5c878cbf0b.png",
+      "bytes": 51350,
+      "sha256": "fc5837072e13caf0380afc28b385a409ca6b6749aba11304dd3f86915f7562d8"
+    },
+    {
+      "path": "client/assets/maps/textures/1175a988fa4b3be4b90087547091d243.png",
+      "bytes": 231794,
+      "sha256": "b74fb961a74c3ef51b8c16a92e6ec794f29a247ae54d9ee05eee7ff01d0fee9b"
+    },
+    {
+      "path": "client/assets/maps/textures/13a6101ca9273e646bcec9cd77a4a6f6.png",
+      "bytes": 21976,
+      "sha256": "c39d8ecfcaf3cf03562c590cdcd65d195552c434acd6b458dbf9b84db9935631"
+    },
+    {
+      "path": "client/assets/maps/textures/14107279df160034980056dbc1b1d8ca.png",
+      "bytes": 23850,
+      "sha256": "8d1abbbeb950567ef281db235fe5c7ee7e48138db599e324b2b085c7423a4863"
+    },
+    {
+      "path": "client/assets/maps/textures/15f2ce64da5951244a1139b3533f0c2b.png",
+      "bytes": 13320,
+      "sha256": "0779fc367ca12a582528a45a6a0e13a3dfd9b07e9215d13795aedb937857a23e"
+    },
+    {
+      "path": "client/assets/maps/textures/1612388b394d64a40b86b96f48ad4543.png",
+      "bytes": 52478,
+      "sha256": "f58f1ef6c74c91c7d472985e1c6938a2aa3d6b63497d12986e7b38ad328aa46b"
+    },
+    {
+      "path": "client/assets/maps/textures/1a07bd1beb32b184b80f406ef79257ca.png",
+      "bytes": 28621,
+      "sha256": "d21a41dedfb7f57fdbcdbc37d446976907e29fc7095d8bc36d638bda7f65f665"
+    },
+    {
+      "path": "client/assets/maps/textures/1a7a0717f87e8914bb2031c4857d959a.png",
+      "bytes": 2206,
+      "sha256": "9099f32ddde1256fba6538aea665297e46249de590ed5c8b89361915a07f2764"
+    },
+    {
+      "path": "client/assets/maps/textures/1c5bab2815d80c94f95a5407d7ad1d3a.png",
+      "bytes": 345006,
+      "sha256": "e79d6fc867d88e6dfb00b9bf2bd4f70cbb95931108a1f98fca47ce32172d18ea"
+    },
+    {
+      "path": "client/assets/maps/textures/1c6a4d61aaaa0bc4e8629bafbfaca6e8.png",
+      "bytes": 13999,
+      "sha256": "06e4cfee52a16155cef41c5592218076fd8eb928602b4013d44fb7eb75217ddf"
+    },
+    {
+      "path": "client/assets/maps/textures/212898938c6680844bf40f4a703c9ee5.png",
+      "bytes": 4812,
+      "sha256": "4ae0a7ee5f647d296b9090457da373ca6e94ac30d8da33849fafdda8c69a9498"
+    },
+    {
+      "path": "client/assets/maps/textures/21b0705e97d25694a850aff2164edc29.png",
+      "bytes": 15864,
+      "sha256": "1137fb279c9d77f135768fe007c4e2d2eb75b797e7e5d3ed0baccf6e86316e91"
+    },
+    {
+      "path": "client/assets/maps/textures/2444e3d1a29a3fd4ba26fb432b660507.png",
+      "bytes": 6963,
+      "sha256": "dd690aeb84629ea31640cb689049c2a54336c0e1d905aeb6a1f2570cddd5d5ed"
+    },
+    {
+      "path": "client/assets/maps/textures/25f3b448c2ab72c4f8ce973651290c12.png",
+      "bytes": 27228,
+      "sha256": "80038651248571b96d6c9e8c07121e3dc0ffe7dd1577ac6fff632073661d6e69"
+    },
+    {
+      "path": "client/assets/maps/textures/25fc98ae3a675ad49bac6bdd4def533e.png",
+      "bytes": 2622,
+      "sha256": "d59a0df02d7e5eaf43b97093417803c48a6fcb52d00cac10bf38866585d1e6fd"
+    },
+    {
+      "path": "client/assets/maps/textures/272efb8e3eaa0ad409911c4cf1e825de.png",
+      "bytes": 16731,
+      "sha256": "555ffc745a3a16f7c7fa2d184706f689947727c762184c443d1bf1b8e695689e"
+    },
+    {
+      "path": "client/assets/maps/textures/28967d3b1a94bdf47bd32c1c70670671.png",
+      "bytes": 3842,
+      "sha256": "3bdad4211c2aafd4312c721ba1229992c1906ba4c3d65219244f00267bf6e64b"
+    },
+    {
+      "path": "client/assets/maps/textures/2925249699039dc47b24329c1c4888c4.png",
+      "bytes": 6364,
+      "sha256": "a58f801210e2a4f8093aba5202f2149a33c251f0e02f6266b050bd1e206a2ef6"
+    },
+    {
+      "path": "client/assets/maps/textures/2a70fdfa19ffb2e48a2da0e95325cbf1.png",
+      "bytes": 125647,
+      "sha256": "b7b1ed27a8a29f32b6e9f4c0da52f202535558f984df20f75faa2378e9df45cc"
+    },
+    {
+      "path": "client/assets/maps/textures/2a7bdd0bd0356ac4a9bc725b93db4a60.png",
+      "bytes": 11269,
+      "sha256": "f5358708b179537e076676cea9f8464e1acf3de35287c4527bfa5165af36e891"
+    },
+    {
+      "path": "client/assets/maps/textures/2ac445b5cb16de346a29cdea819e046d.png",
+      "bytes": 2438,
+      "sha256": "b2b5c959f28613885d4ef0fed4192ca68b8fbc7a982553130b05d32d592fccfd"
+    },
+    {
+      "path": "client/assets/maps/textures/2b3b2a820d9b15e438dd8613dc21b0e1.png",
+      "bytes": 13071,
+      "sha256": "70f6db9f8207c16e06f09f3c0a3e38f95c32a9a0bfc265b760eb3a06e04dbbb0"
+    },
+    {
+      "path": "client/assets/maps/textures/2e2e9bc176d1fe74383554abfc64c49d.png",
+      "bytes": 12362,
+      "sha256": "93def8399dc49373c16ea0923e85fc75cb3fb84231e7138c4d3d3e518e318b6e"
+    },
+    {
+      "path": "client/assets/maps/textures/31266aad1100976498f129c085dc9d53.png",
+      "bytes": 16633,
+      "sha256": "71d9e62c8916b7df1c4eba4bd9cf7c46120ba57a273be8138a95a4ebc61b221c"
+    },
+    {
+      "path": "client/assets/maps/textures/3138e812f066f2f468ca1f6f7d26031d.png",
+      "bytes": 4219,
+      "sha256": "343778c9ad7da993237fda3669e1126ce7cccef5f5d75575f409e9b838a00602"
+    },
+    {
+      "path": "client/assets/maps/textures/3224c9342f9740049b5c318b184cd92f.png",
+      "bytes": 17380,
+      "sha256": "932754e76344710c3846b71e0deffbe69a6f0abb006106e34ac4b96e97654725"
+    },
+    {
+      "path": "client/assets/maps/textures/32a0190e53470b64cb3dfda82c6df339.png",
+      "bytes": 85081,
+      "sha256": "aca22a43da85e42e68373337765dc17b5a29199eaf4a9e33b343440be9e73bde"
+    },
+    {
+      "path": "client/assets/maps/textures/32c0e5ab5c34e90439ef9ef47a5a7716.png",
+      "bytes": 7344,
+      "sha256": "efb207352e9bc545fc1e16cf6b894b62a22255b3d75b991711a20e9fd3b6c160"
+    },
+    {
+      "path": "client/assets/maps/textures/330abcf78367ee845abd5e118bfef819.png",
+      "bytes": 24877,
+      "sha256": "de123077176ee92b42f1638b6f25f677b7efb153f5133343a0f58558e2c0e244"
+    },
+    {
+      "path": "client/assets/maps/textures/334ba6bf5d9ea1f4f8c452b2fa7f462d.png",
+      "bytes": 2210,
+      "sha256": "31e3d262a408c4540b5f231ea5317fc7647e532956c145f8a4a89a40833b0c68"
+    },
+    {
+      "path": "client/assets/maps/textures/339150a3a5f83ff41bba7ce6d87241b9.png",
+      "bytes": 49140,
+      "sha256": "4cdfb496d4f905b7e57db26781c99cc61d27be08025ce3f1a8361dc4ce91f99b"
+    },
+    {
+      "path": "client/assets/maps/textures/33d2f06be8f657443b5bdc1bbd1b0cab.png",
+      "bytes": 6799,
+      "sha256": "1db3eacfbed987a06a7e1f92e5064a80eabd0a5f2eb5db1a2499d712e689b948"
+    },
+    {
+      "path": "client/assets/maps/textures/353196357adcb5b48a90d5317853ff0c.png",
+      "bytes": 11234,
+      "sha256": "6b18f3b33864a552def9f6b121899ece7cfa249065dd5d45e5b226f74974852b"
+    },
+    {
+      "path": "client/assets/maps/textures/35a08997d7b01a04cad4345ea46005dc.png",
+      "bytes": 150566,
+      "sha256": "debe3596ff3de13f9015c34305981eac3d052d483c9da4b46f43c08a77f1e43c"
+    },
+    {
+      "path": "client/assets/maps/textures/366fbfa7ba6ef2742a8cbf4c6a53c2c1.png",
+      "bytes": 8506,
+      "sha256": "27ec9bffad415b1734e14fec6eefc576f55cec66f44e69330510401dcf9a1f0f"
+    },
+    {
+      "path": "client/assets/maps/textures/370cdc008ea85b14faf092bba654eb14.png",
+      "bytes": 6019,
+      "sha256": "e05184ad2119b3377908098cac1c13098185e8363b55f37f3d854e9889e6d1b4"
+    },
+    {
+      "path": "client/assets/maps/textures/37ff5fa32835586418d25e1501389aef.png",
+      "bytes": 151655,
+      "sha256": "0943348e92b3d9c982a6651580dec8bdcf66f7a8ad209506c069dc8a67d7c946"
+    },
+    {
+      "path": "client/assets/maps/textures/39eb4591afc5acf42b6429cda9b00345.png",
+      "bytes": 23850,
+      "sha256": "3a8a08671ba423d12f9437e7684c5454aeebd8001e503cf2a4800a9afa7c5339"
+    },
+    {
+      "path": "client/assets/maps/textures/3b4a1fca095668743b4dc2cf5a8f8dd8.png",
+      "bytes": 18028,
+      "sha256": "5e66c40b08437d4a20125a35e02a33fe0777b118d5b738e30bb98d051f504ea1"
+    },
+    {
+      "path": "client/assets/maps/textures/3d355756f0b3209439638e67e6aa7eb6.png",
+      "bytes": 50500,
+      "sha256": "c69ec7c68ff75d8fbb4b551518f94dd4c0be1ed3f5a6e5e28985a1cb079f3298"
+    },
+    {
+      "path": "client/assets/maps/textures/3db3f424b0f056e45bfdcd341a67431f.png",
+      "bytes": 33441,
+      "sha256": "a6031022a75d5e6d6ffd5f04729481027214f25f61d22f67e0d43147c6643fa4"
+    },
+    {
+      "path": "client/assets/maps/textures/3e02f4885bf79564097e872e4782bc13.png",
+      "bytes": 5357,
+      "sha256": "c55195071945f0f267f8307d0bd5c47eed152b3c43e44d1e74262b31b01789f7"
+    },
+    {
+      "path": "client/assets/maps/textures/3f8dcea40aecfc44d9d3d9cbe0b8682a.png",
+      "bytes": 36956,
+      "sha256": "686fadcae070ddb1716c5aa268b2b3a8f88b7b342504b97ea903735d59eaec11"
+    },
+    {
+      "path": "client/assets/maps/textures/413c9486173a38f4195381a7c73f6af5.png",
+      "bytes": 13582,
+      "sha256": "e9979cdf3ac884ef66cccc2244d5ef2577a120a4e471681d3a768afd54239beb"
+    },
+    {
+      "path": "client/assets/maps/textures/429843b0b035f71439e224e5b9ff9efe.png",
+      "bytes": 23227,
+      "sha256": "4e3cfacb6febdcb33a41d8914dc3e1c474c2e48a16adcf6c25de3988ca0c037e"
+    },
+    {
+      "path": "client/assets/maps/textures/43df8965a8b16274081d9a317f5ea247.png",
+      "bytes": 16568,
+      "sha256": "2a44b0b4fa567e7981eee88b11a889a17ebe4ee5eac8f17b3b3bf9d5d5156118"
+    },
+    {
+      "path": "client/assets/maps/textures/46799b3249cdd4144876d7d08f039d8f.png",
+      "bytes": 17810,
+      "sha256": "240e4336f547aef143013f6a4b564a750a9c1fe4b8c1acddfbc7476660dd6a94"
+    },
+    {
+      "path": "client/assets/maps/textures/46e6908e4f678c8479e6868e1d11b57b.png",
+      "bytes": 24005,
+      "sha256": "89cde4a377b50ebc84defe977faa089ad4bdbe93d75a7787607c133b494fdb80"
+    },
+    {
+      "path": "client/assets/maps/textures/4989f61e6501b6545ba0c27eea59ebe0.png",
+      "bytes": 28399,
+      "sha256": "8ed3702f94fd284fa5c3c726291d4a134d324f00c13069cb367704089c59322b"
+    },
+    {
+      "path": "client/assets/maps/textures/49cfbc8a3458bb24592ee04bca38e4a3.png",
+      "bytes": 4302,
+      "sha256": "b8a0b350b6436c4c74e2a889b6305157849ba97d8dfc1771e3a00d54090a4708"
+    },
+    {
+      "path": "client/assets/maps/textures/4a40e9bb5dfb2fc4590556f8cc8fbe66.png",
+      "bytes": 9225,
+      "sha256": "6145f22a996ddc29a8ff142ea07b973d734d84e35348b2d9633632cd35b68132"
+    },
+    {
+      "path": "client/assets/maps/textures/4a75805ba6bbd0a47935ac0807679853.png",
+      "bytes": 26646,
+      "sha256": "a96882ea149e1bec1975aeaf3f753da5b213e0d4ead8a4abbe63925ec9a2d67c"
+    },
+    {
+      "path": "client/assets/maps/textures/4b21605cfdced984ab21bcc452fb02af.png",
+      "bytes": 42854,
+      "sha256": "3266d79ca2f031f16c33920bba3e8afb00a7f78918a24acb806f6f040a06f78c"
+    },
+    {
+      "path": "client/assets/maps/textures/4b3e7aa11e3b2a2459e58abb18de3ddd.png",
+      "bytes": 49633,
+      "sha256": "fbbdb00ef7b88d2a4cd4ba15585116bcb6d9ac11ba4fd949d3516e54b8a2bccd"
+    },
+    {
+      "path": "client/assets/maps/textures/4c254a5578e6a7341bcca33acf5ea39e.png",
+      "bytes": 5390,
+      "sha256": "f162294007f46de5bb5d7cf3ad5724c2a4f567ad35c9131a10484969b2993a9a"
+    },
+    {
+      "path": "client/assets/maps/textures/4c8c97643ea7ebf42905f443c050fb4f.png",
+      "bytes": 2811,
+      "sha256": "d481909e3bf15d5570ca54830a508fa36cffcf69daa7363cd391b52e63cbcbd3"
+    },
+    {
+      "path": "client/assets/maps/textures/506eb805081137546bd8a221b903059f.png",
+      "bytes": 18883,
+      "sha256": "17089de3dc81e4a01bc7c2724459db6fee2f140518bb2ac526e271c13baa3834"
+    },
+    {
+      "path": "client/assets/maps/textures/510a2c64c534ee349be733160c56a7a9.png",
+      "bytes": 6224,
+      "sha256": "ce8d4c78b2a1c4e10c3a66d812d93869bae905b91a648d04e6e6a8d6649f173f"
+    },
+    {
+      "path": "client/assets/maps/textures/519189fcd1886b84dbc2ef35d49fefad.png",
+      "bytes": 50581,
+      "sha256": "f8afae230455b0dac580aa81be91a0cc8ddb6c2bccdbd0144496d54ddb153f78"
+    },
+    {
+      "path": "client/assets/maps/textures/543a71592ffc5ea47bed236182677b95.png",
+      "bytes": 4695,
+      "sha256": "0756874feeaa315550beb2acfaad428cb0f1b664cb90bbb1678fbec5c7d560e7"
+    },
+    {
+      "path": "client/assets/maps/textures/55507249c4b25d54685ef0b5f92aab0c.png",
+      "bytes": 36733,
+      "sha256": "f9eec992a0700f1c0b8ba94433dc2c1dc196ec9870960a8224402ebf1c9d3187"
+    },
+    {
+      "path": "client/assets/maps/textures/558eac21f57c8e348b2138f9ba89263b.png",
+      "bytes": 5652,
+      "sha256": "830b0739266040a0755a5b3b1b39de5a1bdabd5f3f04ea1d111a9a5a53b5c239"
+    },
+    {
+      "path": "client/assets/maps/textures/57879dfdbde71f84abcd5435dc1d369c.png",
+      "bytes": 149288,
+      "sha256": "3546448d3f4d327da74eee8e920e2a0fbf2118392f11f8aff3f552b166bf9b6e"
+    },
+    {
+      "path": "client/assets/maps/textures/57c53a1cb4ed71d4db9e4ee6c941c253.png",
+      "bytes": 105704,
+      "sha256": "6307048151ee27f081f2d6380332cbd1ff05d29434a974436820a960cd7f50f8"
+    },
+    {
+      "path": "client/assets/maps/textures/583579c049ba3ec4d8e202a4384ca116.png",
+      "bytes": 48008,
+      "sha256": "14e12950a38a18c73f39005e2290b70a1f8c090451cd90c309024ee2cefae571"
+    },
+    {
+      "path": "client/assets/maps/textures/591506f253da44e4199110468884bbb8.png",
+      "bytes": 19205,
+      "sha256": "c4fd9a42d1404b0d1d0aed9ef7f9c6f51ebf5e8680444ede09110c12b9297aae"
+    },
+    {
+      "path": "client/assets/maps/textures/5b0ddbda12b26f142ba08277beb7049c.png",
+      "bytes": 81416,
+      "sha256": "031d677ae8d41725a770166a5dad9d01c170cf6200c694df238fe5287abf701e"
+    },
+    {
+      "path": "client/assets/maps/textures/5bd2b43530aca2f428ba754f1c75e6fa.png",
+      "bytes": 44371,
+      "sha256": "8333a9bed7d76603b81f8e9e249ffee426f661a822fb33fabb6209acb6ad5f7e"
+    },
+    {
+      "path": "client/assets/maps/textures/5d05cd7fc8b75794883e7988b1d7090a.png",
+      "bytes": 4480,
+      "sha256": "0833e1e9adfbdaae0776cb004e3c4961f05ebf8c0c97e76fa901ba91272f2f16"
+    },
+    {
+      "path": "client/assets/maps/textures/61417926ffd01764fa17f57a6107569f.png",
+      "bytes": 8548,
+      "sha256": "7c8d5313b9de336ca2bf7036b5a5d8cc15ec6815f245615d5509dc46ffeb6983"
+    },
+    {
+      "path": "client/assets/maps/textures/6212de49dbf7a37489e457024d81a3e5.png",
+      "bytes": 47957,
+      "sha256": "15fa666194be44b460ac4d3e439303f864f37463fd718f88e39564c83e685d39"
+    },
+    {
+      "path": "client/assets/maps/textures/650c8eaec4a090548a6439f34b7c74ee.png",
+      "bytes": 47478,
+      "sha256": "0911ba24b48c2cbd75c66d24319fd6104fef8c0c14333b306e1250d36e491f06"
+    },
+    {
+      "path": "client/assets/maps/textures/65c6af57f6397ec408ba407a7b09a36b.png",
+      "bytes": 48053,
+      "sha256": "4952928a42005bec896fd8bab5be2fe7720af9151926ad5d2d762d74c9ed5d0b"
+    },
+    {
+      "path": "client/assets/maps/textures/663039f4274c0294880caba09ba24dca.png",
+      "bytes": 9098,
+      "sha256": "03f323551ec42a5d0e11c6cc7b0981ef7b05b1c3f7d1c0c9a870cd9986d51c65"
+    },
+    {
+      "path": "client/assets/maps/textures/696cf433b83a4a9498cf9c54a49bcc46.png",
+      "bytes": 49341,
+      "sha256": "1ab933d72831a9e559f1b478a21428a7e961ec5718c998d3154898c86e39fe7b"
+    },
+    {
+      "path": "client/assets/maps/textures/697a8f793e3d121469c43d09a433ec23.png",
+      "bytes": 5998,
+      "sha256": "8127c6ff866b90b7ed5b2831ff8298591a71ee3b6a69233362306164ba95e903"
+    },
+    {
+      "path": "client/assets/maps/textures/6987c22bcf493a649988d8e5bca7c985.png",
+      "bytes": 94093,
+      "sha256": "466b9a1c53ad080f104d378227e0ec401eaa5741a15611b7d527baecf879410b"
+    },
+    {
+      "path": "client/assets/maps/textures/698c205871ecde34492d0137f5ced7e4.png",
+      "bytes": 8973,
+      "sha256": "cbc706ad9704e9bfbfa3395e3b888573cd6cb872b5373329706550344e834b38"
+    },
+    {
+      "path": "client/assets/maps/textures/6a75efe9ad1b6054fbf389ded7f0ac6b.png",
+      "bytes": 16946,
+      "sha256": "9014977470a6a4f2ca1029ecb45079dd13c28711406a7e3915decc7399342aff"
+    },
+    {
+      "path": "client/assets/maps/textures/6aa2273baaee1e2448bf1cb655094990.png",
+      "bytes": 202043,
+      "sha256": "2ff8e850d7bbd924654134f60d500ca241241ea33fad5865dd7ad12908231b51"
+    },
+    {
+      "path": "client/assets/maps/textures/6ba73860254167e4c9113ecaf50645f5.png",
+      "bytes": 58743,
+      "sha256": "65ca50ed965de7542651187ee04988deaf2632f7e051a7a498d3bcf1ae6af759"
+    },
+    {
+      "path": "client/assets/maps/textures/6bc5413b97b128546adc46d033d57ba7.png",
+      "bytes": 48124,
+      "sha256": "21f6ea420ada6a6be05d677d29434041fab2d32cc9ab7610f9bb042b57560cb6"
+    },
+    {
+      "path": "client/assets/maps/textures/6d0cf3a5eb958334abf0597e2b8c3deb.png",
+      "bytes": 832515,
+      "sha256": "e2e1c2514a471c23e3781a77431615d84633e3b9a1f8010635eec0507612e687"
+    },
+    {
+      "path": "client/assets/maps/textures/6d3609b94561cd840b63be854899f78b.png",
+      "bytes": 46281,
+      "sha256": "80666503ac4a455468e2eede32dd24f2f0c5e241288b7e8c63c0426eb5e47230"
+    },
+    {
+      "path": "client/assets/maps/textures/6d54167ab620ee9428c09d666cc7b073.png",
+      "bytes": 8562,
+      "sha256": "eed03c96523fb881eb01ab5da6d32f49771834748f65cbee8b956771d49fd88a"
+    },
+    {
+      "path": "client/assets/maps/textures/703eb7ac0339df745bc16e183192f207.png",
+      "bytes": 9794,
+      "sha256": "3e55500a77f68a09f68aaa4c407a6c45de2d917e4587d23fc1a526f2d24edc11"
+    },
+    {
+      "path": "client/assets/maps/textures/70547f2cf70cbed40b08ca319ad5bfb8.png",
+      "bytes": 3275,
+      "sha256": "1032538ad6fcbce6a06174b820c3b18931d8332e2cbab630db5d3e3af61840d3"
+    },
+    {
+      "path": "client/assets/maps/textures/711dbfc5ebbf6184fa147c7f7911bba5.png",
+      "bytes": 7705,
+      "sha256": "09f7528d0eef4f18dfcaf6b1f91fc7062cb249a62f23ef747437503b905e6e27"
+    },
+    {
+      "path": "client/assets/maps/textures/71701971160c9374caa6682f3a2a93b7.png",
+      "bytes": 1501,
+      "sha256": "7079018554579b3d482c82d9270f124a198d041185392f0c45cd616e7a791869"
+    },
+    {
+      "path": "client/assets/maps/textures/71e59a788234415449f6c0c9c87f8ff5.png",
+      "bytes": 172929,
+      "sha256": "86d8bec285b2c7900e859fa6e5443a2188e9cd316b130e100c21c2da9289a721"
+    },
+    {
+      "path": "client/assets/maps/textures/731152002ec072b48bba8040ce4af7a8.png",
+      "bytes": 1835,
+      "sha256": "24d5d360c4a0da2e94fe482c45fdd9f3a4edff0421e53b1472da779a4803987a"
+    },
+    {
+      "path": "client/assets/maps/textures/7454f6fc3669e8b4593a56f65f5b4dc8.png",
+      "bytes": 330882,
+      "sha256": "3a3bf05a48ae27f08feec712be78c034d5e8879e8f2f093c054fd44f05e4bea2"
+    },
+    {
+      "path": "client/assets/maps/textures/74765d3fbe87ecf44b48ca6ed53c2701.png",
+      "bytes": 7230,
+      "sha256": "01a3f88324dbe4c3c6997f1502e26ed04093c1954cfa097230af17098ef7897a"
+    },
+    {
+      "path": "client/assets/maps/textures/74d7d971480338d4aa57578534f60f8f.png",
+      "bytes": 138243,
+      "sha256": "e5b8b4950fd0c223ff3025041f34365c805da480e891c60688ced982abb3071d"
+    },
+    {
+      "path": "client/assets/maps/textures/75850686701a5e244974c940a9f233bb.png",
+      "bytes": 111769,
+      "sha256": "d6c15fefd82564b999decb71274d3f2d5ade11a039ba24630cd84b53a72b73a9"
+    },
+    {
+      "path": "client/assets/maps/textures/7690a1b720840e64e8bd4becb003b924.png",
+      "bytes": 484701,
+      "sha256": "001eef386de5e4302a093369ccf5835277727bcf66d680bb89687690d513b7d2"
+    },
+    {
+      "path": "client/assets/maps/textures/76f5f6d5744605044985e8164f2ea691.png",
+      "bytes": 50420,
+      "sha256": "e2ddef924577a0b60671cd9421cafe29e9a4e310a644aff6d606b8ebc2742bf0"
+    },
+    {
+      "path": "client/assets/maps/textures/77803e07cefb60142af9f730b2c97dc9.png",
+      "bytes": 47127,
+      "sha256": "9668f2c06ca79933081a85095592c9bc35c50e29c756a13001b5ca600f6e9078"
+    },
+    {
+      "path": "client/assets/maps/textures/79aed77acd64b194b8bde6718de8203d.png",
+      "bytes": 23419,
+      "sha256": "f6262c16c45cf9dc66b4908c5093dd80c61eb35f0b133ce8c1e3bf7e8f44ca83"
+    },
+    {
+      "path": "client/assets/maps/textures/7bf9bfbbc51283344b6316a3550e045b.png",
+      "bytes": 4056,
+      "sha256": "b05e8cb170f2738b562e26b5e244da036ebcde21f6de0ccb738fd90e10f3121b"
+    },
+    {
+      "path": "client/assets/maps/textures/7c061321ff1451d48a96c95587633fc8.png",
+      "bytes": 13463,
+      "sha256": "c31eb6b477be4c0c2d7653ddf993b0c60031b6715bb910ac576c06a1d1bc6c85"
+    },
+    {
+      "path": "client/assets/maps/textures/7c1afb33fb692d445a277bbb59f5bb5a.png",
+      "bytes": 94157,
+      "sha256": "544dcd006b55ddc92f1cf2bfb5d39ae36cbb9f2bf0609820e175ad9aef4267eb"
+    },
+    {
+      "path": "client/assets/maps/textures/7c7ed33eb0bea3548bfb0a6ec798df7e.png",
+      "bytes": 3663,
+      "sha256": "a1c701a266b838bbaf9474f0db8f4a323d9bcae58238270e54affa932fa01037"
+    },
+    {
+      "path": "client/assets/maps/textures/7dc14ab3f45f4fc44b42cace4c552954.png",
+      "bytes": 103966,
+      "sha256": "f05b5380b72da1b0dfa3ec19ba23825c39f8e187881a47bce54c96863c0a8820"
+    },
+    {
+      "path": "client/assets/maps/textures/7e26cf696ae8ba743a0c874531c3774e.png",
+      "bytes": 15580,
+      "sha256": "a371af60bf6a2bd4f7be1ab9f7aac4917571348c1e1c13e872b05445f20cd923"
+    },
+    {
+      "path": "client/assets/maps/textures/7e48175ab89e07a4a8613c919eba4eae.png",
+      "bytes": 48404,
+      "sha256": "990ec352c26dd1d58d611fc2ae4e5f438a6ca99f9674f6c6de0bd3eaa0c99c39"
+    },
+    {
+      "path": "client/assets/maps/textures/7fa0171ae279f2c439e9b1beac0e940f.png",
+      "bytes": 14044,
+      "sha256": "e6f329729267b0aa49927f408a2c85087991283c780b5c3d57cadd49007d4d03"
+    },
+    {
+      "path": "client/assets/maps/textures/812506c8b19847b40a83f69df3781a4f.png",
+      "bytes": 51972,
+      "sha256": "4e8e67b1c409ba20ef462161ec6312c0f79902fb47d00d15750341d2123d3593"
+    },
+    {
+      "path": "client/assets/maps/textures/821a1f749cc7bd546b57e4244197c2d3.png",
+      "bytes": 23671,
+      "sha256": "8fe11f4fa087f352ea7f46478890d470fa3b86dbe9d3a036eab3b154396f0c45"
+    },
+    {
+      "path": "client/assets/maps/textures/8294864f8d264ec48902e5933b816ed0.png",
+      "bytes": 48895,
+      "sha256": "e8f28f03da6a6ad34a1508b1f8847041a37f479b84630df664dc17fddb3b8fd3"
+    },
+    {
+      "path": "client/assets/maps/textures/82d9d0a2602e0a943896d15ec2bc1b65.png",
+      "bytes": 1174,
+      "sha256": "a98c25dfc01b0e38a24e4658d0b8fdc83f62e51cc5f1e677721609f9bb28b481"
+    },
+    {
+      "path": "client/assets/maps/textures/83256ce92d112134ea497ae9156e9233.png",
+      "bytes": 44241,
+      "sha256": "b7b5ff935261a9ce413233b4adc4b269ac016383b7ecd9cbeeac14037627e69f"
+    },
+    {
+      "path": "client/assets/maps/textures/832a9ffc2b544e247b3e0d257fe845b8.png",
+      "bytes": 49055,
+      "sha256": "f687dcf870e731057cfd55be778c442386c86d238dc4a3cb219a447ae4a55315"
+    },
+    {
+      "path": "client/assets/maps/textures/8561679e946fff14fb7f0620d5eb0062.png",
+      "bytes": 4085,
+      "sha256": "9caeb23f62690b55f230c1faa91f75bff7e854d0f48f8ce34855b9f1c42f56b5"
+    },
+    {
+      "path": "client/assets/maps/textures/87b6676985e0395449a9b4dfa27233d6.png",
+      "bytes": 6718,
+      "sha256": "e35043d33c0ff2e5469c89632028d1cde8cfb888f51f3d46d008640294ab8e6a"
+    },
+    {
+      "path": "client/assets/maps/textures/89f0dd61ba5fb6e438fb4847a24024fe.png",
+      "bytes": 12554,
+      "sha256": "57fcde577b559c2dc39197091c8f799d40fbc628c0f7ec87bf4a3e1ef3a66a13"
+    },
+    {
+      "path": "client/assets/maps/textures/8b485babc09e403449fd2c308cb64084.png",
+      "bytes": 12537,
+      "sha256": "2507e66dbb9ba672fad83d4443bf0be63839e65f210b21e0fd583a102f0884ea"
+    },
+    {
+      "path": "client/assets/maps/textures/8bc8d09ba0d6c4b43b92c90126712508.png",
+      "bytes": 19819,
+      "sha256": "d0dbe01c3b9c904e0b4276082aef307a120e518bece91b18441ccf4f19004ba5"
+    },
+    {
+      "path": "client/assets/maps/textures/8e695b3265cc04f4ba77ece642ea7408.png",
+      "bytes": 50653,
+      "sha256": "e0e57091bdfc9efd2a04824b5b333d9c4952c6ac83217478408334c1f7de7a58"
+    },
+    {
+      "path": "client/assets/maps/textures/8ea29c71641e6124f8b437a8fd46804e.png",
+      "bytes": 98745,
+      "sha256": "472622692a3cb1e08a81d3d6671872d01a934ad6336bcf70d024dfd02f27db79"
+    },
+    {
+      "path": "client/assets/maps/textures/8eab712694398d743b22138e3dc0e698.png",
+      "bytes": 3377,
+      "sha256": "44d8c970c62d776831bbd84ca271557c38b5f2f8b3c94be851f5c1549f470b77"
+    },
+    {
+      "path": "client/assets/maps/textures/8f1e252d7e23d4f41af8512a3e4230e2.png",
+      "bytes": 1122,
+      "sha256": "20eae3e88bd3c594f39b8754f0225ca8631e3c1528bb1db7a0e90c2021b7ae78"
+    },
+    {
+      "path": "client/assets/maps/textures/8f32d89be1e33b64995b02dc00c15133.png",
+      "bytes": 49750,
+      "sha256": "106e91e21e7dedfd4f7a50cc4be533ec41f6d411884140233948204e61cf3ec6"
+    },
+    {
+      "path": "client/assets/maps/textures/9242c54dba247bf42bd126ab5c877e55.png",
+      "bytes": 26889,
+      "sha256": "a73ce72f58eebd63d647f82175c9c122062c1c3b5d3194042cdd9c56540d9022"
+    },
+    {
+      "path": "client/assets/maps/textures/94287d32efd14184e826c68b591e46a3.png",
+      "bytes": 17774,
+      "sha256": "983887474458bd5f858a0c11345cb93adfa5074dca9f45eed5de3b5822a9563d"
+    },
+    {
+      "path": "client/assets/maps/textures/94fd9f9c8caadb94fb2690881389c816.png",
+      "bytes": 9286,
+      "sha256": "84da7e9deccddd6ce6b17dd15bcce0b693fca245fdd790792d835b5f801b6bd7"
+    },
+    {
+      "path": "client/assets/maps/textures/957ba408ea92e154cae811193e6ec073.png",
+      "bytes": 42720,
+      "sha256": "3dc8c81e3d6e818a485289af2d4d8e188a3cef0c059b9abb39994dc358c53c52"
+    },
+    {
+      "path": "client/assets/maps/textures/979688f7f5e47fc49b228e9d5752a159.png",
+      "bytes": 12810,
+      "sha256": "87e9283fe63a2b41199286f1e8fd3630167230d2e29436949a9d6cae912999c9"
+    },
+    {
+      "path": "client/assets/maps/textures/97dea275be1dfd74cb4b2ab3697df0d9.png",
+      "bytes": 28218,
+      "sha256": "d1dc0695d607ae1957fa7c7fe9b78a1327fd8a7e1308dfcb42860413671b3de6"
+    },
+    {
+      "path": "client/assets/maps/textures/989a725984e147a4ab9fb90de5389615.png",
+      "bytes": 9655,
+      "sha256": "4b00b491fc52b6cf6de9d38aee3460556bcc1b2f6ba61d274feba6dbf766656a"
+    },
+    {
+      "path": "client/assets/maps/textures/9989a3e199574454d8c2043e7621de8a.png",
+      "bytes": 135086,
+      "sha256": "f7ba70b020a00b3573bff728be4b6604ddcf549f9b51709e4c23194781acd75e"
+    },
+    {
+      "path": "client/assets/maps/textures/9ada49f8f72783c4193d2a312dc546b7.png",
+      "bytes": 32639,
+      "sha256": "045cfeb4e184f4c4f2f912f435f47ad2a01f382b3ee41ebb8ec466c4938f7a7c"
+    },
+    {
+      "path": "client/assets/maps/textures/9c60be88c6280164a93c7d6575cb3de2.png",
+      "bytes": 6285,
+      "sha256": "d97c3b4d8133e0dacef854f81615d3bd133c0f8ed08d486b0c7a350122419956"
+    },
+    {
+      "path": "client/assets/maps/textures/9ca33718e91dcb742bcf55e8fea4cedb.png",
+      "bytes": 5696,
+      "sha256": "8b62c4f69195bd1139f2a8cc87c869c0d874e5a94ecf8439ca8288023960190f"
+    },
+    {
+      "path": "client/assets/maps/textures/9ce606b3ae5c21a41a092113f8a0680d.png",
+      "bytes": 41788,
+      "sha256": "c1f8c068957125726c95ad4bf1789a2f295409009f1423fe7382263a432c5a64"
+    },
+    {
+      "path": "client/assets/maps/textures/a008ff64a242ee64f9465f87f8b19fd1.png",
+      "bytes": 50333,
+      "sha256": "0c6366b5d9a5d71b8225a6c71b15b3b2fdb531593dafb5327651c5104ac159e7"
+    },
+    {
+      "path": "client/assets/maps/textures/a00e3a0edae3605418529da61902ede4.png",
+      "bytes": 23456,
+      "sha256": "306a4d38b21f680da5f9352063e605b47f51012330c71dc7ed5b3aba509ee178"
+    },
+    {
+      "path": "client/assets/maps/textures/a03b4aa7de386d24cb08f003a7f56adf.png",
+      "bytes": 25176,
+      "sha256": "c9f7c00e3fb39e986a751ece8aa5f61b7f6ae1c9cf101ad17ab6b7d99090bddb"
+    },
+    {
+      "path": "client/assets/maps/textures/a1e8e37c9a26b564596128e66d29f269.png",
+      "bytes": 46905,
+      "sha256": "7b6bb999fa5005185c1d7c98e59e3001ddde2dd31aafa3a4893461ba6cf5c9ed"
+    },
+    {
+      "path": "client/assets/maps/textures/a3887a4d8d659b046a437bf9a20a45b0.png",
+      "bytes": 108526,
+      "sha256": "d25c6062c75ff3179a556431b171fcf290c5b6d8fc705dc88f6f9e1132098eff"
+    },
+    {
+      "path": "client/assets/maps/textures/a401d4b631aef8c4489da150bfe686a9.png",
+      "bytes": 144486,
+      "sha256": "f2c4e7f9c6fa3557445c537e74a090082ffacf570697b1c3a828ee57a587566d"
+    },
+    {
+      "path": "client/assets/maps/textures/a423900c962a10a4d9df54753cb79d18.png",
+      "bytes": 50613,
+      "sha256": "6fab85f2af5a04c31d3858930f32522ce087a2d195c1db83faf5d565ce9ef1a3"
+    },
+    {
+      "path": "client/assets/maps/textures/a682f9990b37e374ca506abe25335cbc.png",
+      "bytes": 16554,
+      "sha256": "0473b1192837d86b6b2eb9904154a54927f1727397ff78444b6f9ddc82f695ab"
+    },
+    {
+      "path": "client/assets/maps/textures/a7b1b38d37dd23942a8718aade3cfaf4.png",
+      "bytes": 13652,
+      "sha256": "f44d7ca41ed91bbcbac696a8134d0e34c66f9b7f0e23c9fea4172d0fb03346b7"
+    },
+    {
+      "path": "client/assets/maps/textures/a7bc03889c3cbe24cad74962e9245531.png",
+      "bytes": 1186,
+      "sha256": "0127d89cba556eb340538d69cda9093d4d82b3f9f23c1a3a9fd1ac00aa0b93e3"
+    },
+    {
+      "path": "client/assets/maps/textures/a90f78d604434584e9e8f5a8d84d01bb.png",
+      "bytes": 6801,
+      "sha256": "4ad5cd5d59590710121d504af6bcc07cbb53e3b965a0a2fd659df64b50d263da"
+    },
+    {
+      "path": "client/assets/maps/textures/a91d0c89cbed9f8459709d7bdce52d47.png",
+      "bytes": 1985,
+      "sha256": "e082ff936069372dfe60371e718b3ff0f423f405d5f472893e0bcc95078a5a66"
+    },
+    {
+      "path": "client/assets/maps/textures/a95774888204d1c4b9344b8cbb3bfa4b.png",
+      "bytes": 6910,
+      "sha256": "4345082ac3c1ee67d32b5cb4af8906b637e9a041f7b7900f17d5e0426c49d063"
+    },
+    {
+      "path": "client/assets/maps/textures/ad34fd4708cde014890841915956b270.png",
+      "bytes": 49175,
+      "sha256": "49e3d5e1848f341afaab5ec91fbc3400cca088da3fcc3f47fbd3ee080cbe1fb9"
+    },
+    {
+      "path": "client/assets/maps/textures/ad7a9b13ce1220e45818727c86c572ad.png",
+      "bytes": 90949,
+      "sha256": "8f5b1996f4afaaad579318e4526382f6812dc1fa0c487d24ccc55a9b0ef2c835"
+    },
+    {
+      "path": "client/assets/maps/textures/ae76fd8d9367e6c4692dda2bf97c8bc3.png",
+      "bytes": 9935,
+      "sha256": "68f297180d449b05f8014bf03754c85c0c0a26af640f4e2a1c0c93c272ed1078"
+    },
+    {
+      "path": "client/assets/maps/textures/aebc5694f57f8b440897250763a079e9.png",
+      "bytes": 17798,
+      "sha256": "9832115e246f3cd5202aef80aa5b27ca73dfd354555c435087be27ffa89e4458"
+    },
+    {
+      "path": "client/assets/maps/textures/af4019d4e1d41cd43b18d9207b220585.png",
+      "bytes": 149230,
+      "sha256": "7216b27f0baf4d4c54336878a1aa854acf8fe0e7c34061d4c96e64ba6d7ee36d"
+    },
+    {
+      "path": "client/assets/maps/textures/afac93106be4a5d4bba89315ee5ff62c.png",
+      "bytes": 2178,
+      "sha256": "eccb8f085c6d827f9e38c03e4dfdd9d5b2fd0ba66421ad390343d528badaf637"
+    },
+    {
+      "path": "client/assets/maps/textures/b129529db3568854eafcef22e29f6631.png",
+      "bytes": 6021,
+      "sha256": "49e9ee1de230f8b5c2e60e9493e9726e7865e0e028175e92ee3d5006bfe517fc"
+    },
+    {
+      "path": "client/assets/maps/textures/b215dd75e4d5a2344aeeee51e0aa96e7.png",
+      "bytes": 3042,
+      "sha256": "e98f9b02c6b0efe70273991ae8d079e503102760c5fe5ae7395cf7650d3f339f"
+    },
+    {
+      "path": "client/assets/maps/textures/b2ade017fcbfe054cb4a7564a4543798.png",
+      "bytes": 74945,
+      "sha256": "48c65ee71652bd2497b13ad9c98994a05c313f86d11113a5c3d2b7d93fbf72b0"
+    },
+    {
+      "path": "client/assets/maps/textures/b2c6198d7d980c5408a1032178ad4811.png",
+      "bytes": 3006,
+      "sha256": "15dd8b28006fa4359e5d5b2795338718aa3db1f8cbf1f5e4d39b7f6377acf002"
+    },
+    {
+      "path": "client/assets/maps/textures/b303b0c9e1603574a8914a6a3f42115d.png",
+      "bytes": 4695,
+      "sha256": "3c3e752cc72645b87c9fd70b2cf2f5e649c381027a055bb071bf8d255b7a08da"
+    },
+    {
+      "path": "client/assets/maps/textures/b30ecf9776817b247bd49ce87fff20fa.png",
+      "bytes": 21289,
+      "sha256": "e14cdb3a7e4242262587c3fcb87a9c5a677771aa3f3a5b978eec883446e0c171"
+    },
+    {
+      "path": "client/assets/maps/textures/b35ef50b10e555b4582dcd8993a9bba0.png",
+      "bytes": 13401,
+      "sha256": "c3c7d6fbc1e4bc6ff8126cc5b5fc0135740a2e132b1fea2109470e12b2203c97"
+    },
+    {
+      "path": "client/assets/maps/textures/b387069f3fc6a2048a63241ea28701cb.png",
+      "bytes": 24346,
+      "sha256": "c111a86a5aa808bf37a968d7200e113e833a38ae3cbe240dbf6282cfc4ce336a"
+    },
+    {
+      "path": "client/assets/maps/textures/b3dd3bcd19732db42a13f5e946f72c2a.png",
+      "bytes": 34866,
+      "sha256": "a75417a938c4fcf141b01e9aedb37fa1e4bd274ff581dc33a22b021b65cb8b41"
+    },
+    {
+      "path": "client/assets/maps/textures/b442120aff65511478ab0369397e1e20.png",
+      "bytes": 17129,
+      "sha256": "b0728c5e203e58b02c95769a76218b2c0236a362e55c5721bad60c8c60634146"
+    },
+    {
+      "path": "client/assets/maps/textures/b61c6c96834ffd24886490a500cbde6d.png",
+      "bytes": 23639,
+      "sha256": "986cdefb9c9c31cc5a0249336295a27e5b462c78afecfdfb78e414d4bea494ca"
+    },
+    {
+      "path": "client/assets/maps/textures/b67b20147940b284c9fd73548c35a315.png",
+      "bytes": 6660,
+      "sha256": "5ca77337604d01bf15490a0846d205ce0bdc6d663ead7e3377b698a285b3c583"
+    },
+    {
+      "path": "client/assets/maps/textures/b7069eab2876eef478103375a3a98e53.png",
+      "bytes": 79210,
+      "sha256": "232c6adb19002f5427612a331657a47e0433f134e0cdc25c72a92ad2bc2e1db8"
+    },
+    {
+      "path": "client/assets/maps/textures/b79699be98de78b46bbf76dec8023b78.png",
+      "bytes": 84731,
+      "sha256": "9b85d20220a9f18e1b2296feb9d08477838909c6c06823cf1719861a013483b3"
+    },
+    {
+      "path": "client/assets/maps/textures/b83c7fe5c45a52541962a873bf7fc49e.png",
+      "bytes": 7071,
+      "sha256": "c3d103f0e2dc883819541f4dfc6fba9563015fa593ebbcdc4786125277c2a33a"
+    },
+    {
+      "path": "client/assets/maps/textures/ba2097ba8930dfd4781bad149062f4ff.png",
+      "bytes": 5881,
+      "sha256": "ac70c0d7d4ca50a4e6daa92d5dfc3fb0a15d1d567e1725ff275be14dd99a78b9"
+    },
+    {
+      "path": "client/assets/maps/textures/ba8b4be87e24a2b4495dc3f5893689f4.png",
+      "bytes": 17084,
+      "sha256": "45498cbd633c6361cd1351e0cc6539fcbd4dfce74f9909d5a93f9f2d759f7750"
+    },
+    {
+      "path": "client/assets/maps/textures/bb41e417b9ebcd842a5db6421b86f915.png",
+      "bytes": 6216,
+      "sha256": "938f9403f32f1c7eedac98a7b8f9d2cc1562bf7656e0da0c50988b8d5e0121e6"
+    },
+    {
+      "path": "client/assets/maps/textures/bb72276e9cfee6f46b1cec257a0e4389.png",
+      "bytes": 20379,
+      "sha256": "dae45d9ffaff2ef6f944ebf6172bd2adf661b4547e5d7bfd50071fded0d09535"
+    },
+    {
+      "path": "client/assets/maps/textures/bd16a9f6367bc2a43bdd2be44c55d615.png",
+      "bytes": 83508,
+      "sha256": "aeadd09f38b497041cd435995092ea4a47de1fc26c836f69815fcc0adacfeef7"
+    },
+    {
+      "path": "client/assets/maps/textures/bee3af12d31a2044b9e1100726b94351.png",
+      "bytes": 23142,
+      "sha256": "dd0a563168243a90332855f17d8daee65a0767f36136299a6524faa10d78c346"
+    },
+    {
+      "path": "client/assets/maps/textures/bf3ed79289ce4d94ba00e293c2b9c92e.png",
+      "bytes": 75166,
+      "sha256": "10c4e13d5204169837dd01463e9036464e8be1071b8f7d1dacdb1dd2b3c9082b"
+    },
+    {
+      "path": "client/assets/maps/textures/c0a73f34227a8e4419a13f25c2543895.png",
+      "bytes": 88136,
+      "sha256": "84d8bcd444b01dc16ab49e48527951caf91bfebc50bf5c7eb80e7409021e35b3"
+    },
+    {
+      "path": "client/assets/maps/textures/c10f68a46a47c694cb38519a37f65ae3.png",
+      "bytes": 17763,
+      "sha256": "f8fd0f0019ec9a0f0939b5a6a5d72dc75d80c35ae2104c0a6ec81ea07aa21e1a"
+    },
+    {
+      "path": "client/assets/maps/textures/c144923d76f870044982091318b7b2a0.png",
+      "bytes": 13843,
+      "sha256": "d05bafbde4920cbb11143548092fcf277dd028af6e49cab10de7d2560137ea97"
+    },
+    {
+      "path": "client/assets/maps/textures/c1852eb39a2e6bd41afb3330ea1266a4.png",
+      "bytes": 6032,
+      "sha256": "69e1f1c41a7c488bbfdf8461ab59e2ecff29940564ae0d4a465f161565867ce1"
+    },
+    {
+      "path": "client/assets/maps/textures/c1a30b62ec70ca2428e852c6e659abf0.png",
+      "bytes": 47319,
+      "sha256": "1541766979aba226529799666e95fbf9f6c93797237d7148cb3bbdf247489873"
+    },
+    {
+      "path": "client/assets/maps/textures/c1bf4999e9a6803448427be5dcfa2bb6.png",
+      "bytes": 47618,
+      "sha256": "3b44fb7b44fb0bb94efbcad44fa4542b7f099d0f3ea147b394273bc935d6228c"
+    },
+    {
+      "path": "client/assets/maps/textures/c2acb35e1a977e04a87ad773cb97d16b.png",
+      "bytes": 9342,
+      "sha256": "02760501fc11ba41b7a454ffb222f08d7ac483372267db1fcd28b6ff3cef0ba1"
+    },
+    {
+      "path": "client/assets/maps/textures/c487575caef21744099c1edc0c382401.png",
+      "bytes": 1192,
+      "sha256": "b3e98bdd5fcf264f98abd02a82e0ae99d4ed15a6f73f7f85aade09ee50bc86ef"
+    },
+    {
+      "path": "client/assets/maps/textures/c67150992476df54882376ce54bea004.png",
+      "bytes": 17955,
+      "sha256": "e64fe107614a8bb841176166432a780c68b5b8235b3185a8c3423837b07f2198"
+    },
+    {
+      "path": "client/assets/maps/textures/c7c23ae48e3a62148868b81626a0ca28.png",
+      "bytes": 15218,
+      "sha256": "9a1cbec32217b0297085a360c46945eb1676e09800ce00ae481a8b1782d3c0ab"
+    },
+    {
+      "path": "client/assets/maps/textures/c9331e6cedc68b84caa9d5ffbf5b9489.png",
+      "bytes": 4754,
+      "sha256": "fce9b57ea7414d5a55dbd7f10bed450f1fec87144330cc2d535d0efc9b2ae3bd"
+    },
+    {
+      "path": "client/assets/maps/textures/c94759f0ec2bba84fbef595c6b459305.png",
+      "bytes": 40577,
+      "sha256": "d27957883a7508345b6455b32dc18403a00150ba0036448dad00ebcb216968ff"
+    },
+    {
+      "path": "client/assets/maps/textures/c9ecc636ccdde7f4bb5a637ccc5fd3b0.png",
+      "bytes": 48844,
+      "sha256": "efd9a1ab89002329b57a85f2c9ac499cd1c3ce2a0bc89175de62dd0259bf1978"
+    },
+    {
+      "path": "client/assets/maps/textures/ca17f7674133c3d488aab1035e8e279b.png",
+      "bytes": 12898,
+      "sha256": "8c0a28ab251ae8310059cab2e422430631e5a4f758ed23061c9c6b901efbebd3"
+    },
+    {
+      "path": "client/assets/maps/textures/ca81eccaeb690564b8effedbd617572d.png",
+      "bytes": 2374,
+      "sha256": "da25170e04c3df1d0cccefc2483426b7b82b8e4aae82cb6df473916dabda05a8"
+    },
+    {
+      "path": "client/assets/maps/textures/caf535b58065d384c9a9688ee50e76ff.png",
+      "bytes": 17583,
+      "sha256": "dde3a645d087c3ebad0cff8e36b0d1775190640d4e628bd8685be47fd3e1d796"
+    },
+    {
+      "path": "client/assets/maps/textures/cbbd84ba9a080f144ab761d5ebe55314.png",
+      "bytes": 19214,
+      "sha256": "15e076fa820b6423de39955cdc2f495f17f04fa99d5d79922c1cc3a754e58e87"
+    },
+    {
+      "path": "client/assets/maps/textures/cc6be50b20cef884aa0662bd291fe7de.png",
+      "bytes": 23954,
+      "sha256": "4b91254c6e84785fc8eaf55a6b38d6df082b814d77f975e9a626ae4a8ca886ae"
+    },
+    {
+      "path": "client/assets/maps/textures/cc91149babf21a24ab32e956d94398f6.png",
+      "bytes": 50552,
+      "sha256": "cee47821932e57c6e999c943592d3a2ac0173babd489eb2263df08246c907a88"
+    },
+    {
+      "path": "client/assets/maps/textures/ce5abd264bf960e419f640fdfd759e9f.png",
+      "bytes": 6450,
+      "sha256": "914892caae5e1de8aa3a5a247e8ae7d8dc80bb6705d5c7f6b4a11352990d4f6b"
+    },
+    {
+      "path": "client/assets/maps/textures/cfecf6625460df543a495b3b4ba53cb0.png",
+      "bytes": 24203,
+      "sha256": "60b19bfa15e8b7468a297b2bd020babc54bc0cc85196dd31db9649ad1cf9e29b"
+    },
+    {
+      "path": "client/assets/maps/textures/d03ed234015787448998dc07d3d3b3c2.png",
+      "bytes": 13054,
+      "sha256": "7847dad7be36d3d0849c8fa26164fac241ba07fe784c424d23407d34103b9d1c"
+    },
+    {
+      "path": "client/assets/maps/textures/d07422011bac8eb4899fb255cc86257a.png",
+      "bytes": 22734,
+      "sha256": "a33536f43590d62e283e077c33df6868c5e5fcd22fb58f9fef093fbe84dc1744"
+    },
+    {
+      "path": "client/assets/maps/textures/d2503f095b67c9c4fbb18d882a769d63.png",
+      "bytes": 9142,
+      "sha256": "4c21155289c7fbb435a6a15d29ba3ad2a8ad71a9dfbf78bd206528b7d9f32749"
+    },
+    {
+      "path": "client/assets/maps/textures/d297806bda1f9764d8a3f4f8f041fa6c.png",
+      "bytes": 4859,
+      "sha256": "3f64879922880fc037b4efe1bdf6840b068033161a1d8a06a08aab0d9ff12b81"
+    },
+    {
+      "path": "client/assets/maps/textures/d36cf19c62f80574294179102a3d26ed.png",
+      "bytes": 50711,
+      "sha256": "7c4696fd6e11b071808363c0c11b904f16f4a244ce1d101ed5bd2864569e963b"
+    },
+    {
+      "path": "client/assets/maps/textures/d52f0f99b5ad0714ca9733a245c20846.png",
+      "bytes": 9038,
+      "sha256": "6aa4b9b551b7893101272d982872bf8c9b03f4913da44c6c9c804d84ab044a8f"
+    },
+    {
+      "path": "client/assets/maps/textures/d66f7ad615b9763448d01a0767611710.png",
+      "bytes": 3956,
+      "sha256": "29f1d7b255fa5e525b15b26523501eb16c71e3bc906bbb731a5c72ee9d775e01"
+    },
+    {
+      "path": "client/assets/maps/textures/d7304df44dc7ee544ad483107e299096.png",
+      "bytes": 6051,
+      "sha256": "161a50dcc00f29d59c448aae17505c727b312321684992e792f830979af07108"
+    },
+    {
+      "path": "client/assets/maps/textures/d75139b3bcbeee64b83470cc22201aa1.png",
+      "bytes": 152826,
+      "sha256": "2f10b7dd069b297980220a17e440f36c59e1976b28db99329dfdb0a1f522a94e"
+    },
+    {
+      "path": "client/assets/maps/textures/d82ff4013f0ea6e4fa214b4f794b060c.png",
+      "bytes": 6571,
+      "sha256": "6df2c25f1a749798d6d73b8868ab32133271eddf9051d8e50001562562441be0"
+    },
+    {
+      "path": "client/assets/maps/textures/db12775f8bd5ce640ac362233973a1d3.png",
+      "bytes": 6123,
+      "sha256": "8eb0bf4337dc5e02e31f20ad9730a28f2a2fd691708a8befb3fd0a3864c02947"
+    },
+    {
+      "path": "client/assets/maps/textures/de033a0c3ee3f9a42a8dc82cec8b946b.png",
+      "bytes": 161863,
+      "sha256": "8f7b5994b925e58eb92db157efee0a2f6af8d4d55c5efcd081bc4e124d0dead0"
+    },
+    {
+      "path": "client/assets/maps/textures/dfdf5b6d97ddda24fbee389c6f1ff3e7.png",
+      "bytes": 13879,
+      "sha256": "528b1382ff237688545040c9d32b38c116e70c63952b0e9510c0454aa0316914"
+    },
+    {
+      "path": "client/assets/maps/textures/e05fd7df593ecb54aa7046293f55588a.png",
+      "bytes": 11704,
+      "sha256": "1423e2eda51e6b664dc166ce4a3d433ba888656913443e16d04c9039b8e0c201"
+    },
+    {
+      "path": "client/assets/maps/textures/e1c677345281b4d46bfdaeed31b42f97.png",
+      "bytes": 15279,
+      "sha256": "f7efdcb1560cb5178b92c8a0544d2972f1c8968ff51772b102066ba1d26d0d29"
+    },
+    {
+      "path": "client/assets/maps/textures/e2e1c88433df06f40b98ac418b82e916.png",
+      "bytes": 48501,
+      "sha256": "527231749d42047165ba20230914026dfc8bddf8aee175d219cc3f6b32ec58fe"
+    },
+    {
+      "path": "client/assets/maps/textures/e545e15e1c3f87b4199b2c9ebb7d1d4f.png",
+      "bytes": 19001,
+      "sha256": "9fc968777b80697fa81992beff520ca597a1dce0183436a20848ae9a7bd40ba2"
+    },
+    {
+      "path": "client/assets/maps/textures/e6073e127e34e2345886a8f04a06970b.png",
+      "bytes": 34184,
+      "sha256": "89694d2fd7d912f00681549de583ca7ed14cbb4ae6c196fbb909ef7eb8416975"
+    },
+    {
+      "path": "client/assets/maps/textures/e681e4311a23d1f4babba28767057796.png",
+      "bytes": 46111,
+      "sha256": "36333b1aceb9016d3c0ec34b8bb1c253182536464283c1589feb2038b311f13a"
+    },
+    {
+      "path": "client/assets/maps/textures/e85d1c0e01242574792a67697f5f99c2.png",
+      "bytes": 33642,
+      "sha256": "c11762fc5a3011708b28831081147082c2da0885ee23151f557a78ea6a6cfc65"
+    },
+    {
+      "path": "client/assets/maps/textures/e91dc3e76a2260a4a9fcdf4b1ca55194.png",
+      "bytes": 9603,
+      "sha256": "fea63b2e0f0f30e412a4f3f8befc26d59040ff84ab10428debe46150351660b6"
+    },
+    {
+      "path": "client/assets/maps/textures/e9aa083b948b6a449bebfcf9807afde2.png",
+      "bytes": 2801,
+      "sha256": "26601bdb78d5f7405b97f056dcc92ff08edfdc098a1bc26c1a65c288e4ac1387"
+    },
+    {
+      "path": "client/assets/maps/textures/e9d129880263325438dd052a774ba99f.png",
+      "bytes": 20378,
+      "sha256": "bb3fc56a519016926630207e7e2d6d9e0ecea7bd9efdbd3c4ae0060de95bd707"
+    },
+    {
+      "path": "client/assets/maps/textures/eaa4b6ef978b3fb4f9edfba924e253b6.png",
+      "bytes": 12775,
+      "sha256": "1785805b07f2780fa1e315d440c5f59f330932f51719c01ca4e013a6cce7f96a"
+    },
+    {
+      "path": "client/assets/maps/textures/eaaeeef7c698c7d4099dda023b48486d.png",
+      "bytes": 6277,
+      "sha256": "f11b050a3dfc69863d20e7c17fe7751faafe7e7dd17331211d47f142224a394c"
+    },
+    {
+      "path": "client/assets/maps/textures/eb6d987b285849a48bfd369bbfbda43c.png",
+      "bytes": 27969,
+      "sha256": "f2ee4a66ce153afa29d801e5e5e86826c82d8848b5984015361138261a747612"
+    },
+    {
+      "path": "client/assets/maps/textures/eb92da800647b4f4ba24eb4e9efd3b84.png",
+      "bytes": 66157,
+      "sha256": "2364443f3086a5fa6781e8cf24bd3ad4a881da864e31e10b96d53e089adadf57"
+    },
+    {
+      "path": "client/assets/maps/textures/ebe303b510e8617428540b9b3a92e240.png",
+      "bytes": 2733,
+      "sha256": "e1b506104a41ce23d7eb9dd8fc43b04ae91cfe21c6a6355366db643c4e20876b"
+    },
+    {
+      "path": "client/assets/maps/textures/ec232553652f3ed49b4c345cffbab8e5.png",
+      "bytes": 14418,
+      "sha256": "85abb8942d9a627f895c25537f4878e4684bfb0c4929a744ef2ca8b8ecf96368"
+    },
+    {
+      "path": "client/assets/maps/textures/edc115409e6c4854a825b5783471b3e5.png",
+      "bytes": 16259,
+      "sha256": "f388a51423a074d18b6138ba9210bed18c9bd737ca991ab27da729e19162767f"
+    },
+    {
+      "path": "client/assets/maps/textures/eed3769a8a4b1ca4a929641e8508b248.png",
+      "bytes": 2453,
+      "sha256": "611a686540e4ad63d64d6baa6d4fe4f600a1c05a767438f6cce19367d0fa023d"
+    },
+    {
+      "path": "client/assets/maps/textures/efc1938f02ebbb44bb49bba42f382699.png",
+      "bytes": 7391,
+      "sha256": "61a479151fa03fa204ae08fd56838bd1b40214de1afc00f66b297b08e82947b1"
+    },
+    {
+      "path": "client/assets/maps/textures/f275121534b7e2e4f87fa9449113ae1d.png",
+      "bytes": 44298,
+      "sha256": "dc4a81bf74dc5ff775f9e1e0b88387694a7f72eb0fa5d7568a957f84a796a7c4"
+    },
+    {
+      "path": "client/assets/maps/textures/f4fd8233d77ef7d4c8ca1452106e7277.png",
+      "bytes": 50214,
+      "sha256": "b5bba3a8668cfcf5717a860c83bd08ae42569cfd49e74127d6cc8a965f1df0db"
+    },
+    {
+      "path": "client/assets/maps/textures/f7500e8f6ce4fb140b61745db3af6058.png",
+      "bytes": 47871,
+      "sha256": "5075a9f78d63a6f1362f01192f53027a14b114f657298bf81690c3bc1d017e20"
+    },
+    {
+      "path": "client/assets/maps/textures/f762a49ecd01d78428bfe4569252a734.png",
+      "bytes": 13315,
+      "sha256": "5beba5a987833226478aa69f6ddbd890ca96c88d3beb6b907064da48a03587b6"
+    },
+    {
+      "path": "client/assets/maps/textures/f7637b0a978793d4f9821866d8174256.png",
+      "bytes": 15448,
+      "sha256": "8cf6af160752d737e57f49d7cd9599b1f956313845cdc8a337782712137f3043"
+    },
+    {
+      "path": "client/assets/maps/textures/f787c42291fa520428d5a3dcc9655010.png",
+      "bytes": 79000,
+      "sha256": "6f279089e9dd827de7a02fad2dd56ea8f18c7cebe03195febbcc152e110353fc"
+    },
+    {
+      "path": "client/assets/maps/textures/f7c53ddd1c97ac34e91d81e4c405bc7f.png",
+      "bytes": 24710,
+      "sha256": "3ef93bea9b72b6ae391692d749bc85c0906cf5cf28c68d6a9fea6b9356187748"
+    },
+    {
+      "path": "client/assets/maps/textures/f84baa4be4f06554ab5c40327d26f180.png",
+      "bytes": 5959,
+      "sha256": "1eb54189104fd3df7c2d1b78a2adcb79b65046ba941ede721bfbea845b8e15e7"
+    },
+    {
+      "path": "client/assets/maps/textures/f9419aa5f7d5c494e9066d1b6a0516fa.png",
+      "bytes": 9812,
+      "sha256": "6f906597858f8091015a5eae3b731c445fa8213a6add3fc57d255b7d683ea69c"
+    },
+    {
+      "path": "client/assets/maps/textures/fb47cf1792917104891fbb1ad6234c0b.png",
+      "bytes": 118274,
+      "sha256": "4c81cb292ba7eb9c262645ae053024d731b5b3c015215f243859cfd3814ecc9b"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "config/configured-world/maps.NEW168-170.v1.json",
+      "bytes": 69033,
+      "sha256": "b4b755eb287ccedc0b648549fd6ba04abad8878fa23351e1b2d42169fbec64a8"
+    },
+    {
+      "path": "config/new-configured-world/population.packed.v1.json",
+      "bytes": 2876767,
+      "sha256": "527cb607a46e8edd8d1884ee71a72e5a69bd123f56378190941f4078c20a2d54"
+    },
+    {
+      "path": "config/new-configured-world/npc-readonly-source.v1.json.gz",
+      "bytes": 940912,
+      "sha256": "320e81ce58726da1cf4b718ab3a8e5444aaa072380bfa288cc6ede4c60120b10"
+    },
+    {
+      "path": "config/new-configured-world/quest1201-new-policy.v1.json",
+      "bytes": 9510,
+      "sha256": "84efbffc911021c21bb663d14679bfa3ed72e1648a9c1941c733b285db9b9bb7"
+    },
+    {
+      "path": "config/new-configured-world/all31-monster-registry.v1.json",
+      "bytes": 7512328,
+      "sha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990"
+    }
+  ]
+}

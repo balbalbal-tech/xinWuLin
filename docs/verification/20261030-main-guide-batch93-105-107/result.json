@@ -1,0 +1,3754 @@
+{
+  "passed": true,
+  "error": "",
+  "seconds": 12.236,
+  "classification": "actual-Business-scene-Main-real-Host-real-input-NEW-guide-map93-105-107-original-map-assets-headless-no-BAT-Windows-all31-visual-claim",
+  "checks": [
+    "actual fresh map93/life100 admitted",
+    "actual map visual and source actor count: 93",
+    "actual actors have visible source or fallback meshes: 93",
+    "ground input does not hit another product target: batch-map-93-movement",
+    "on-screen actual input: batch-map-93-movement",
+    "window event transforms back to intended viewport point",
+    "new map admits actual reachable pointer movement: 93",
+    "existing NEW guide route available: NEW-guide:93:105",
+    "actual existing NEW guide carrier is pickable",
+    "on-screen actual input: actual NEW guide carrier",
+    "window event transforms back to intended viewport point",
+    "real enabled UI button: current-map details from actual header 93",
+    "on-screen actual input: current-map details from actual header 93",
+    "window event transforms back to intended viewport point",
+    "actual current-location header selects current map detail",
+    "guide destination resolved from actual visible row label: \u534E\u5C71",
+    "destination button really inside clipped scroll viewport",
+    "real enabled UI button: NEW guide destination \u534E\u5C71",
+    "on-screen actual input: NEW guide destination \u534E\u5C71",
+    "window event transforms back to intended viewport point",
+    "NEW guide epoch advance and previous world retired",
+    "actual map visual and source actor count: 105",
+    "actual actors have visible source or fallback meshes: 105",
+    "ground input does not hit another product target: batch-map-105-movement",
+    "on-screen actual input: batch-map-105-movement",
+    "window event transforms back to intended viewport point",
+    "new map admits actual reachable pointer movement: 105",
+    "existing NEW guide route available: NEW-guide:105:107",
+    "actual existing NEW guide carrier is pickable",
+    "on-screen actual input: actual NEW guide carrier",
+    "window event transforms back to intended viewport point",
+    "real enabled UI button: current-map details from actual header 105",
+    "on-screen actual input: current-map details from actual header 105",
+    "window event transforms back to intended viewport point",
+    "actual current-location header selects current map detail",
+    "guide destination resolved from actual visible row label: \u51E4\u7FD4\u5E9C",
+    "destination button really inside clipped scroll viewport",
+    "real enabled UI button: NEW guide destination \u51E4\u7FD4\u5E9C",
+    "on-screen actual input: NEW guide destination \u51E4\u7FD4\u5E9C",
+    "window event transforms back to intended viewport point",
+    "NEW guide epoch advance and previous world retired",
+    "actual map visual and source actor count: 107",
+    "actual actors have visible source or fallback meshes: 107",
+    "ground input does not hit another product target: batch-map-107-movement",
+    "on-screen actual input: batch-map-107-movement",
+    "window event transforms back to intended viewport point",
+    "new map admits actual reachable pointer movement: 107",
+    "three-map UI/guide scan makes no attacks or HP changes"
+  ],
+  "requests": [],
+  "events": [
+    {
+      "at": 6.36,
+      "kind": "check",
+      "value": "actual fresh map93/life100 admitted"
+    },
+    {
+      "at": 6.364,
+      "kind": "check",
+      "value": "actual map visual and source actor count: 93"
+    },
+    {
+      "at": 6.364,
+      "kind": "check",
+      "value": "actual actors have visible source or fallback meshes: 93"
+    },
+    {
+      "at": 6.368,
+      "kind": "batch-map-loaded",
+      "value": {
+        "id": 93,
+        "MapEpoch": 2,
+        "X": 104.53334426879883,
+        "Z": 70.40000534057617,
+        "EntityCount": 105,
+        "PortalCount": 3,
+        "FallbackCount": 105,
+        "BatchCount": 4674,
+        "SourceSpriteCount": 3250,
+        "visibleMeshes": 105,
+        "missingMeshes": []
+      }
+    },
+    {
+      "at": 6.436,
+      "kind": "check",
+      "value": "ground input does not hit another product target: batch-map-93-movement"
+    },
+    {
+      "at": 6.44,
+      "kind": "ground-goal",
+      "value": {
+        "label": "batch-map-93-movement",
+        "x": 105.93334426879883,
+        "z": 70.40000534057617,
+        "before": 2
+      }
+    },
+    {
+      "at": 6.44,
+      "kind": "check",
+      "value": "on-screen actual input: batch-map-93-movement"
+    },
+    {
+      "at": 6.44,
+      "kind": "input",
+      "value": {
+        "label": "batch-map-93-movement",
+        "x": 900.0002,
+        "y": 449.9999,
+        "windowX": 40.000008,
+        "windowY": 31.999996,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 6.46,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "batch-map-93-movement",
+        "x": 900.0002,
+        "y": 449.9999
+      }
+    },
+    {
+      "at": 6.464,
+      "kind": "input-state",
+      "value": {
+        "label": "batch-map-93-movement before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(900.0002, 449.99994)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 6.468,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 6.468,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 900.0002,
+        "y": 449.99994
+      }
+    },
+    {
+      "at": 6.5,
+      "kind": "input-state",
+      "value": {
+        "label": "batch-map-93-movement after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(900.0002, 449.99994)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 2,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 6.512,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 900.0002,
+        "y": 449.99994
+      }
+    },
+    {
+      "at": 6.512,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 900.0002,
+        "y": 449.99994
+      }
+    },
+    {
+      "at": 6.848,
+      "kind": "check",
+      "value": "new map admits actual reachable pointer movement: 93"
+    },
+    {
+      "at": 6.852,
+      "kind": "check",
+      "value": "existing NEW guide route available: NEW-guide:93:105"
+    },
+    {
+      "at": 6.852,
+      "kind": "check",
+      "value": "actual existing NEW guide carrier is pickable"
+    },
+    {
+      "at": 6.852,
+      "kind": "check",
+      "value": "on-screen actual input: actual NEW guide carrier"
+    },
+    {
+      "at": 6.852,
+      "kind": "input",
+      "value": {
+        "label": "actual NEW guide carrier",
+        "x": 551.61,
+        "y": 449.9999,
+        "windowX": 24.516,
+        "windowY": 31.999996,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 6.86,
+      "kind": "input-state",
+      "value": {
+        "label": "actual NEW guide carrier before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(551.61005, 449.99994)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 6.86,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 6.86,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 551.61005,
+        "y": 449.99994
+      }
+    },
+    {
+      "at": 7.356,
+      "kind": "input-state",
+      "value": {
+        "label": "actual NEW guide carrier after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(551.61005, 449.99994)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": true,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": true,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 7.356,
+      "kind": "check",
+      "value": "real enabled UI button: current-map details from actual header 93"
+    },
+    {
+      "at": 7.356,
+      "kind": "check",
+      "value": "on-screen actual input: current-map details from actual header 93"
+    },
+    {
+      "at": 7.356,
+      "kind": "input",
+      "value": {
+        "label": "current-map details from actual header 93",
+        "x": 1154,
+        "y": 66,
+        "windowX": 51.28889,
+        "windowY": 14.933333,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 7.364,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 551.61005,
+        "y": 449.99994
+      }
+    },
+    {
+      "at": 7.364,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 551.61005,
+        "y": 449.99994
+      }
+    },
+    {
+      "at": 7.368,
+      "kind": "input-state",
+      "value": {
+        "label": "current-map details from actual header 93 before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(1154, 66)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": true,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": true,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": [
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@393/WorldMapPanel/@MarginContainer@394/@VBoxContainer@395/OriginalWorldMapTitleBand/@HBoxContainer@397/@Button@400",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(1100, 38), (108, 56)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@393/WorldMapPanel/@MarginContainer@394/@VBoxContainer@395/OriginalWorldMapTitleBand/@HBoxContainer@397",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(42, 38), (1356, 56)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@393/WorldMapPanel/@MarginContainer@394/@VBoxContainer@395/OriginalWorldMapTitleBand",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(42, 38), (1356, 56)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@393/WorldMapPanel/@MarginContainer@394/@VBoxContainer@395",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(42, 38), (1356, 824)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@393/WorldMapPanel/@MarginContainer@394",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(34, 30), (1372, 840)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@393/WorldMapPanel",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(20, 20), (1400, 860)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@393",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          }
+        ]
+      }
+    },
+    {
+      "at": 7.368,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 7.368,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 1154,
+        "y": 66
+      }
+    },
+    {
+      "at": 7.376,
+      "kind": "input-state",
+      "value": {
+        "label": "current-map details from actual header 93 after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(1154, 66)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": true,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": true,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": [
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@393/WorldMapPanel/@MarginContainer@394/@VBoxContainer@395/OriginalWorldMapTitleBand/@HBoxContainer@397/@Button@400",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(1100, 38), (108, 56)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@393/WorldMapPanel/@MarginContainer@394/@VBoxContainer@395/OriginalWorldMapTitleBand/@HBoxContainer@397",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(42, 38), (1356, 56)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@393/WorldMapPanel/@MarginContainer@394/@VBoxContainer@395/OriginalWorldMapTitleBand",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(42, 38), (1356, 56)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@393/WorldMapPanel/@MarginContainer@394/@VBoxContainer@395",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(42, 38), (1356, 824)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@393/WorldMapPanel/@MarginContainer@394",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(34, 30), (1372, 840)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@393/WorldMapPanel",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(20, 20), (1400, 860)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@393",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          }
+        ]
+      }
+    },
+    {
+      "at": 7.38,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 1154,
+        "y": 66
+      }
+    },
+    {
+      "at": 7.86,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 1154,
+        "y": 66
+      }
+    },
+    {
+      "at": 7.884,
+      "kind": "check",
+      "value": "actual current-location header selects current map detail"
+    },
+    {
+      "at": 7.884,
+      "kind": "check",
+      "value": "guide destination resolved from actual visible row label: \u534E\u5C71"
+    },
+    {
+      "at": 7.884,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 7.9,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 7.9,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 7.9,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 7.912,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 7.912,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 7.916,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 7.924,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 7.924,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 7.924,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 7.936,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 7.936,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 7.94,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 7.948,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 7.948,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 7.948,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 7.964,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 7.964,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 7.964,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 7.976,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 7.976,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 7.976,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 7.988,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 7.988,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 7.992,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.004,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.004,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.004,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.016,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.016,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.02,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.032,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.032,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.032,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.044,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.044,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.044,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.06,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.06,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.06,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.076,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.076,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.076,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.088,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.088,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.092,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.104,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.104,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.104,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.116,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.12,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.12,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.132,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.132,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.132,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.144,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.144,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.144,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.156,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.156,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.156,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.168,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.168,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.168,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.184,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.184,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.184,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.196,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.196,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.196,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.212,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.212,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.212,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.224,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.224,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.224,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.24,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.24,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.24,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.252,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.252,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.252,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.264,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.264,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.268,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.28,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.28,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.28,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.292,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.292,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.296,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.308,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.308,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.308,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.32,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.32,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.32,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.336,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.336,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.336,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.348,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.348,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.348,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.364,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.364,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.364,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.376,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.376,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.376,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.392,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.392,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.392,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.404,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.404,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.404,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.416,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.416,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 8.42,
+      "kind": "check",
+      "value": "destination button really inside clipped scroll viewport"
+    },
+    {
+      "at": 8.42,
+      "kind": "check",
+      "value": "real enabled UI button: NEW guide destination \u534E\u5C71"
+    },
+    {
+      "at": 8.42,
+      "kind": "check",
+      "value": "on-screen actual input: NEW guide destination \u534E\u5C71"
+    },
+    {
+      "at": 8.42,
+      "kind": "input",
+      "value": {
+        "label": "NEW guide destination \u534E\u5C71",
+        "x": 1301,
+        "y": 473,
+        "windowX": 57.822224,
+        "windowY": 33.022224,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 8.424,
+      "kind": "input-state",
+      "value": {
+        "label": "NEW guide destination \u534E\u5C71 before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(1301, 473.00006)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": true,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": true,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": [
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@419/WorldMapPanel/@MarginContainer@420/@VBoxContainer@421/@HBoxContainer@428/@VBoxContainer@435/@ScrollContainer@443/@VBoxContainer@444/@HBoxContainer@526/WorldMapPortal_3758096477",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(1232, 450), (138, 46)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@419/WorldMapPanel/@MarginContainer@420/@VBoxContainer@421/@HBoxContainer@428/@VBoxContainer@435/@ScrollContainer@443/@VBoxContainer@444/@HBoxContainer@526",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(296, 450), (1074, 46)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@419/WorldMapPanel/@MarginContainer@420/@VBoxContainer@421/@HBoxContainer@428/@VBoxContainer@435/@ScrollContainer@443/@VBoxContainer@444",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(296, -1116), (1074, 1844)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@419/WorldMapPanel/@MarginContainer@420/@VBoxContainer@421/@HBoxContainer@428/@VBoxContainer@435/@ScrollContainer@443",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(296, 219), (1102, 274)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@419/WorldMapPanel/@MarginContainer@420/@VBoxContainer@421/@HBoxContainer@428/@VBoxContainer@435",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(296, 102), (1102, 735)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@419/WorldMapPanel/@MarginContainer@420/@VBoxContainer@421/@HBoxContainer@428",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(42, 102), (1356, 735)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@419/WorldMapPanel/@MarginContainer@420/@VBoxContainer@421",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(42, 38), (1356, 824)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@419/WorldMapPanel/@MarginContainer@420",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(34, 30), (1372, 840)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@419/WorldMapPanel",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(20, 20), (1400, 860)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@419",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          }
+        ]
+      }
+    },
+    {
+      "at": 8.424,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 8.424,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 1301,
+        "y": 473.00006
+      }
+    },
+    {
+      "at": 8.432,
+      "kind": "input-state",
+      "value": {
+        "label": "NEW guide destination \u534E\u5C71 after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(1301, 473.00006)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": true,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": true,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": [
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@419/WorldMapPanel/@MarginContainer@420/@VBoxContainer@421/@HBoxContainer@428/@VBoxContainer@435/@ScrollContainer@443/@VBoxContainer@444/@HBoxContainer@526/WorldMapPortal_3758096477",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(1232, 450), (138, 46)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@419/WorldMapPanel/@MarginContainer@420/@VBoxContainer@421/@HBoxContainer@428/@VBoxContainer@435/@ScrollContainer@443/@VBoxContainer@444/@HBoxContainer@526",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(296, 450), (1074, 46)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@419/WorldMapPanel/@MarginContainer@420/@VBoxContainer@421/@HBoxContainer@428/@VBoxContainer@435/@ScrollContainer@443/@VBoxContainer@444",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(296, -1116), (1074, 1844)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@419/WorldMapPanel/@MarginContainer@420/@VBoxContainer@421/@HBoxContainer@428/@VBoxContainer@435/@ScrollContainer@443",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(296, 219), (1102, 274)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@419/WorldMapPanel/@MarginContainer@420/@VBoxContainer@421/@HBoxContainer@428/@VBoxContainer@435",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(296, 102), (1102, 735)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@419/WorldMapPanel/@MarginContainer@420/@VBoxContainer@421/@HBoxContainer@428",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(42, 102), (1356, 735)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@419/WorldMapPanel/@MarginContainer@420/@VBoxContainer@421",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(42, 38), (1356, 824)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@419/WorldMapPanel/@MarginContainer@420",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(34, 30), (1372, 840)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@419/WorldMapPanel",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(20, 20), (1400, 860)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@419",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          }
+        ]
+      }
+    },
+    {
+      "at": 8.44,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 1301,
+        "y": 473.00006
+      }
+    },
+    {
+      "at": 8.444,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 1301,
+        "y": 473.00006
+      }
+    },
+    {
+      "at": 8.832,
+      "kind": "check",
+      "value": "NEW guide epoch advance and previous world retired"
+    },
+    {
+      "at": 8.832,
+      "kind": "check",
+      "value": "actual map visual and source actor count: 105"
+    },
+    {
+      "at": 8.832,
+      "kind": "check",
+      "value": "actual actors have visible source or fallback meshes: 105"
+    },
+    {
+      "at": 8.832,
+      "kind": "batch-map-loaded",
+      "value": {
+        "id": 105,
+        "MapEpoch": 3,
+        "X": 23.46666717529297,
+        "Z": 66.13333511352539,
+        "EntityCount": 2,
+        "PortalCount": 1,
+        "FallbackCount": 2,
+        "BatchCount": 1315,
+        "SourceSpriteCount": 1180,
+        "visibleMeshes": 2,
+        "missingMeshes": []
+      }
+    },
+    {
+      "at": 8.844,
+      "kind": "check",
+      "value": "ground input does not hit another product target: batch-map-105-movement"
+    },
+    {
+      "at": 8.844,
+      "kind": "ground-goal",
+      "value": {
+        "label": "batch-map-105-movement",
+        "x": 24.866667175292967,
+        "z": 66.13333511352539,
+        "before": 4
+      }
+    },
+    {
+      "at": 8.844,
+      "kind": "check",
+      "value": "on-screen actual input: batch-map-105-movement"
+    },
+    {
+      "at": 8.844,
+      "kind": "input",
+      "value": {
+        "label": "batch-map-105-movement",
+        "x": 899.99994,
+        "y": 449.9999,
+        "windowX": 40,
+        "windowY": 31.999996,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 8.848,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "batch-map-105-movement",
+        "x": 899.99994,
+        "y": 449.9999
+      }
+    },
+    {
+      "at": 8.848,
+      "kind": "input-state",
+      "value": {
+        "label": "batch-map-105-movement before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(900, 449.99994)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 8.848,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 8.848,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 900,
+        "y": 449.99994
+      }
+    },
+    {
+      "at": 8.848,
+      "kind": "input-state",
+      "value": {
+        "label": "batch-map-105-movement after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(900, 449.99994)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 4,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 8.852,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 900,
+        "y": 449.99994
+      }
+    },
+    {
+      "at": 8.852,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 900,
+        "y": 449.99994
+      }
+    },
+    {
+      "at": 9.192,
+      "kind": "check",
+      "value": "new map admits actual reachable pointer movement: 105"
+    },
+    {
+      "at": 9.192,
+      "kind": "check",
+      "value": "existing NEW guide route available: NEW-guide:105:107"
+    },
+    {
+      "at": 9.192,
+      "kind": "check",
+      "value": "actual existing NEW guide carrier is pickable"
+    },
+    {
+      "at": 9.192,
+      "kind": "check",
+      "value": "on-screen actual input: actual NEW guide carrier"
+    },
+    {
+      "at": 9.192,
+      "kind": "input",
+      "value": {
+        "label": "actual NEW guide carrier",
+        "x": 553.82886,
+        "y": 449.9999,
+        "windowX": 24.614616,
+        "windowY": 31.999996,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 9.2,
+      "kind": "input-state",
+      "value": {
+        "label": "actual NEW guide carrier before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(553.82886, 449.99994)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 9.2,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 9.2,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 553.82886,
+        "y": 449.99994
+      }
+    },
+    {
+      "at": 9.592,
+      "kind": "input-state",
+      "value": {
+        "label": "actual NEW guide carrier after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(553.82886, 449.99994)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": true,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": true,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 9.592,
+      "kind": "check",
+      "value": "real enabled UI button: current-map details from actual header 105"
+    },
+    {
+      "at": 9.592,
+      "kind": "check",
+      "value": "on-screen actual input: current-map details from actual header 105"
+    },
+    {
+      "at": 9.592,
+      "kind": "input",
+      "value": {
+        "label": "current-map details from actual header 105",
+        "x": 1154,
+        "y": 66,
+        "windowX": 51.28889,
+        "windowY": 14.933333,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 9.592,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 553.82886,
+        "y": 449.99994
+      }
+    },
+    {
+      "at": 9.592,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 553.82886,
+        "y": 449.99994
+      }
+    },
+    {
+      "at": 9.592,
+      "kind": "input-state",
+      "value": {
+        "label": "current-map details from actual header 105 before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(1154, 66)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": true,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": true,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": [
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@565/WorldMapPanel/@MarginContainer@566/@VBoxContainer@567/OriginalWorldMapTitleBand/@HBoxContainer@569/@Button@572",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(1100, 38), (108, 56)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@565/WorldMapPanel/@MarginContainer@566/@VBoxContainer@567/OriginalWorldMapTitleBand/@HBoxContainer@569",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(42, 38), (1356, 56)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@565/WorldMapPanel/@MarginContainer@566/@VBoxContainer@567/OriginalWorldMapTitleBand",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(42, 38), (1356, 56)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@565/WorldMapPanel/@MarginContainer@566/@VBoxContainer@567",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(42, 38), (1356, 824)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@565/WorldMapPanel/@MarginContainer@566",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(34, 30), (1372, 840)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@565/WorldMapPanel",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(20, 20), (1400, 860)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@565",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          }
+        ]
+      }
+    },
+    {
+      "at": 9.592,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 9.592,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 1154,
+        "y": 66
+      }
+    },
+    {
+      "at": 9.596,
+      "kind": "input-state",
+      "value": {
+        "label": "current-map details from actual header 105 after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(1154, 66)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": true,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": true,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": [
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@565/WorldMapPanel/@MarginContainer@566/@VBoxContainer@567/OriginalWorldMapTitleBand/@HBoxContainer@569/@Button@572",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(1100, 38), (108, 56)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@565/WorldMapPanel/@MarginContainer@566/@VBoxContainer@567/OriginalWorldMapTitleBand/@HBoxContainer@569",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(42, 38), (1356, 56)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@565/WorldMapPanel/@MarginContainer@566/@VBoxContainer@567/OriginalWorldMapTitleBand",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(42, 38), (1356, 56)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@565/WorldMapPanel/@MarginContainer@566/@VBoxContainer@567",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(42, 38), (1356, 824)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@565/WorldMapPanel/@MarginContainer@566",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(34, 30), (1372, 840)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@565/WorldMapPanel",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(20, 20), (1400, 860)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@565",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          }
+        ]
+      }
+    },
+    {
+      "at": 9.604,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 1154,
+        "y": 66
+      }
+    },
+    {
+      "at": 10.036,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 1154,
+        "y": 66
+      }
+    },
+    {
+      "at": 10.052,
+      "kind": "check",
+      "value": "actual current-location header selects current map detail"
+    },
+    {
+      "at": 10.056,
+      "kind": "check",
+      "value": "guide destination resolved from actual visible row label: \u51E4\u7FD4\u5E9C"
+    },
+    {
+      "at": 10.056,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.06,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.06,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.06,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.072,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.072,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.072,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.084,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.084,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.084,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.1,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.1,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.1,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.112,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.112,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.112,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.128,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.128,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.128,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.14,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.14,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.14,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.156,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.156,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.156,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.168,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.168,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.168,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.18,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.18,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.184,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.196,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.196,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.196,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.208,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.208,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.212,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.224,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.224,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.224,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.236,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.236,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.236,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.252,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.252,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.252,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.264,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.264,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.264,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.28,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.28,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.28,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.292,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.292,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.292,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.308,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.308,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.308,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.32,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.32,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.32,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.332,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.332,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.336,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.348,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.348,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.348,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.36,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.36,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.36,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.376,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.376,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.376,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.388,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.388,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.388,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.404,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.404,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.404,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.416,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.416,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.416,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.432,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.432,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.432,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.444,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.444,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.444,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.456,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.456,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.46,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.472,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.472,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.472,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.484,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.484,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.488,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.5,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.5,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.5,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.512,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.512,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.512,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.528,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.528,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.528,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.54,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.54,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.544,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.556,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.556,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 847,
+        "y": 356.00006
+      }
+    },
+    {
+      "at": 10.556,
+      "kind": "check",
+      "value": "destination button really inside clipped scroll viewport"
+    },
+    {
+      "at": 10.556,
+      "kind": "check",
+      "value": "real enabled UI button: NEW guide destination \u51E4\u7FD4\u5E9C"
+    },
+    {
+      "at": 10.556,
+      "kind": "check",
+      "value": "on-screen actual input: NEW guide destination \u51E4\u7FD4\u5E9C"
+    },
+    {
+      "at": 10.556,
+      "kind": "input",
+      "value": {
+        "label": "NEW guide destination \u51E4\u7FD4\u5E9C",
+        "x": 1301,
+        "y": 483,
+        "windowX": 57.822224,
+        "windowY": 33.466667,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 10.564,
+      "kind": "input-state",
+      "value": {
+        "label": "NEW guide destination \u51E4\u7FD4\u5E9C before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(1301, 483)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": true,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": true,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": [
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@591/WorldMapPanel/@MarginContainer@592/@VBoxContainer@593/@HBoxContainer@600/@VBoxContainer@607/@ScrollContainer@615/@VBoxContainer@616/@HBoxContainer@695/WorldMapPortal_3758096489",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(1232, 460), (138, 46)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@591/WorldMapPanel/@MarginContainer@592/@VBoxContainer@593/@HBoxContainer@600/@VBoxContainer@607/@ScrollContainer@615/@VBoxContainer@616/@HBoxContainer@695",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(296, 460), (1074, 46)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@591/WorldMapPanel/@MarginContainer@592/@VBoxContainer@593/@HBoxContainer@600/@VBoxContainer@607/@ScrollContainer@615/@VBoxContainer@616",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(296, -1048), (1074, 1728)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@591/WorldMapPanel/@MarginContainer@592/@VBoxContainer@593/@HBoxContainer@600/@VBoxContainer@607/@ScrollContainer@615",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(296, 219), (1102, 274)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@591/WorldMapPanel/@MarginContainer@592/@VBoxContainer@593/@HBoxContainer@600/@VBoxContainer@607",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(296, 102), (1102, 735)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@591/WorldMapPanel/@MarginContainer@592/@VBoxContainer@593/@HBoxContainer@600",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(42, 102), (1356, 735)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@591/WorldMapPanel/@MarginContainer@592/@VBoxContainer@593",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(42, 38), (1356, 824)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@591/WorldMapPanel/@MarginContainer@592",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(34, 30), (1372, 840)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@591/WorldMapPanel",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(20, 20), (1400, 860)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@591",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          }
+        ]
+      }
+    },
+    {
+      "at": 10.564,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 10.564,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 1301,
+        "y": 483
+      }
+    },
+    {
+      "at": 10.568,
+      "kind": "input-state",
+      "value": {
+        "label": "NEW guide destination \u51E4\u7FD4\u5E9C after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(1301, 483)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": true,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": true,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": [
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@591/WorldMapPanel/@MarginContainer@592/@VBoxContainer@593/@HBoxContainer@600/@VBoxContainer@607/@ScrollContainer@615/@VBoxContainer@616/@HBoxContainer@695/WorldMapPortal_3758096489",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(1232, 460), (138, 46)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@591/WorldMapPanel/@MarginContainer@592/@VBoxContainer@593/@HBoxContainer@600/@VBoxContainer@607/@ScrollContainer@615/@VBoxContainer@616/@HBoxContainer@695",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(296, 460), (1074, 46)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@591/WorldMapPanel/@MarginContainer@592/@VBoxContainer@593/@HBoxContainer@600/@VBoxContainer@607/@ScrollContainer@615/@VBoxContainer@616",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(296, -1048), (1074, 1728)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@591/WorldMapPanel/@MarginContainer@592/@VBoxContainer@593/@HBoxContainer@600/@VBoxContainer@607/@ScrollContainer@615",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(296, 219), (1102, 274)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@591/WorldMapPanel/@MarginContainer@592/@VBoxContainer@593/@HBoxContainer@600/@VBoxContainer@607",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(296, 102), (1102, 735)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@591/WorldMapPanel/@MarginContainer@592/@VBoxContainer@593/@HBoxContainer@600",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(42, 102), (1356, 735)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@591/WorldMapPanel/@MarginContainer@592/@VBoxContainer@593",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(42, 38), (1356, 824)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@591/WorldMapPanel/@MarginContainer@592",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(34, 30), (1372, 840)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@591/WorldMapPanel",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(20, 20), (1400, 860)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@591",
+            "filter": "Pass",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          },
+          {
+            "path": "/root/MainMap1Probe/BusinessMain/@Node@2/ConfiguredWorldInterface/ConfiguredWorldMap",
+            "filter": "Stop",
+            "visible": true,
+            "rect": "(0, 0), (1440, 900)"
+          }
+        ]
+      }
+    },
+    {
+      "at": 10.576,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 1301,
+        "y": 483
+      }
+    },
+    {
+      "at": 10.58,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 1301,
+        "y": 483
+      }
+    },
+    {
+      "at": 11.86,
+      "kind": "check",
+      "value": "NEW guide epoch advance and previous world retired"
+    },
+    {
+      "at": 11.86,
+      "kind": "check",
+      "value": "actual map visual and source actor count: 107"
+    },
+    {
+      "at": 11.86,
+      "kind": "check",
+      "value": "actual actors have visible source or fallback meshes: 107"
+    },
+    {
+      "at": 11.86,
+      "kind": "batch-map-loaded",
+      "value": {
+        "id": 107,
+        "MapEpoch": 4,
+        "X": 66.13333511352539,
+        "Z": 40.533334732055664,
+        "EntityCount": 36,
+        "PortalCount": 5,
+        "FallbackCount": 36,
+        "BatchCount": 2662,
+        "SourceSpriteCount": 2187,
+        "visibleMeshes": 36,
+        "missingMeshes": []
+      }
+    },
+    {
+      "at": 11.888,
+      "kind": "check",
+      "value": "ground input does not hit another product target: batch-map-107-movement"
+    },
+    {
+      "at": 11.888,
+      "kind": "ground-goal",
+      "value": {
+        "label": "batch-map-107-movement",
+        "x": 67.5333351135254,
+        "z": 40.533334732055664,
+        "before": 6
+      }
+    },
+    {
+      "at": 11.888,
+      "kind": "check",
+      "value": "on-screen actual input: batch-map-107-movement"
+    },
+    {
+      "at": 11.888,
+      "kind": "input",
+      "value": {
+        "label": "batch-map-107-movement",
+        "x": 900.0002,
+        "y": 449.9999,
+        "windowX": 40.000008,
+        "windowY": 31.999996,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 11.892,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "batch-map-107-movement",
+        "x": 900.0002,
+        "y": 449.9999
+      }
+    },
+    {
+      "at": 11.892,
+      "kind": "input-state",
+      "value": {
+        "label": "batch-map-107-movement before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(900.0002, 449.99994)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 11.892,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 11.892,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 900.0002,
+        "y": 449.99994
+      }
+    },
+    {
+      "at": 11.9,
+      "kind": "input-state",
+      "value": {
+        "label": "batch-map-107-movement after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(900.0002, 449.99994)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 6,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 11.912,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 900.0002,
+        "y": 449.99994
+      }
+    },
+    {
+      "at": 11.912,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 900.0002,
+        "y": 449.99994
+      }
+    },
+    {
+      "at": 12.236,
+      "kind": "check",
+      "value": "new map admits actual reachable pointer movement: 107"
+    },
+    {
+      "at": 12.236,
+      "kind": "check",
+      "value": "three-map UI/guide scan makes no attacks or HP changes"
+    }
+  ]
+}

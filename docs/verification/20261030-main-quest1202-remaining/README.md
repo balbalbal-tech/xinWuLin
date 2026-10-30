@@ -1,0 +1,9 @@
+# Actual Main1202 stage2: two remaining1087 kills and normal revival
+
+PASS69, exact integrated Client40d9b6c12c2a9b3e4c9cc989ad8b3545b69fe189613c90789055aada52c9b047 / Host4e65cb9dc44681e66ecdeb3a9d9dddf00f32550b0245213ee3b74fef128456e6, schema11. Byte-identical closed production save clone from actual firstkill-run1, preserving real1201 XP70,1202 Active1/3, ownerHP50. No reward/state/HP/position injection. Public same-version reopen, not old-save migration or fresh fixture.
+
+Real mouse attacks second1087/100013187; monster reaches25HP when owner naturally dies. Original RelifeForm button is actually clicked; server confirms LifeSequence2, HP100, epoch5 and native original entry. Real walking returns and finishes second monster; real click kills third1087/100013188. End ownerHP50, three distinct original1087 entities killed across stage1+2. Dynamic target and pose revisions are observed, not fixed or relaxed. No XP200 submission claimed in this stage. Active death nonce is consumed by actual revival before result; token file never published.
+
+Total39.12s/observer27.321s, peak groupRSS2127080KiB/process1736124KiB, unchanged300s total/90s engine budgets;0engineERROR/WARNING, HostStopped. Headless genuine Main/input/authority evidence, not screenshots/Windows/defaultCLI. Probe handles production world replacement by discarding disposed observer Actor references, not modifying lifecycle logic.
+
+Prior remaining-run1 retained actual death/revival but QA Observe held old disposed Actor and failed; remaining-run2 was blocked before any work/Host/engine by unchanged8.5GB pre-copy disk guard. Root independently reclaimed only canonical-identical failed map duplicates; all code/DLL/log/result/save preserved. Run3 then passed unchanged budgets. Source successful anchors are never mutated.
