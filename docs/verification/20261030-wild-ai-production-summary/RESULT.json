@@ -1,0 +1,83 @@
+{
+  "status": "ALL_FOUR_ACTUAL_PRODUCTION_ENTRY_MAIN_PASS_INDEPENDENT_AUDITS_SEPARATE",
+  "runs": [
+    {
+      "run": "01-create",
+      "checks": 31,
+      "mainSeconds": 10.681,
+      "wrapperSeconds": 31.35,
+      "startupSeconds": 9.931097232998582,
+      "mode": "on",
+      "hostSha": "4c98d4b74f79db0617c62eac5ff3f9c115a08a638a407da39288d2dd0a7195cb",
+      "clientSha": "3e55a75911e4e853bf1dd4a22079bef8177935c31909e387cc8ca801351b5fff",
+      "outgoingAttack": 0,
+      "normalProductionExit": 0
+    },
+    {
+      "run": "02-field-travel",
+      "checks": 38,
+      "mainSeconds": 16.617,
+      "wrapperSeconds": 32.11,
+      "startupSeconds": 9.541026700993825,
+      "mode": "on",
+      "hostSha": "4c98d4b74f79db0617c62eac5ff3f9c115a08a638a407da39288d2dd0a7195cb",
+      "clientSha": "3e55a75911e4e853bf1dd4a22079bef8177935c31909e387cc8ca801351b5fff",
+      "outgoingAttack": 0,
+      "normalProductionExit": 0
+    },
+    {
+      "run": "03-default-off",
+      "checks": 100,
+      "mainSeconds": 35.765,
+      "wrapperSeconds": 47.67,
+      "startupSeconds": 6.728127647998917,
+      "mode": "off",
+      "hostSha": "4c98d4b74f79db0617c62eac5ff3f9c115a08a638a407da39288d2dd0a7195cb",
+      "clientSha": "3e55a75911e4e853bf1dd4a22079bef8177935c31909e387cc8ca801351b5fff",
+      "outgoingAttack": 1,
+      "normalProductionExit": 0
+    },
+    {
+      "run": "04-default-on",
+      "checks": 145,
+      "mainSeconds": 28.405,
+      "wrapperSeconds": 41.14,
+      "startupSeconds": 6.830397377998452,
+      "mode": "on",
+      "hostSha": "4c98d4b74f79db0617c62eac5ff3f9c115a08a638a407da39288d2dd0a7195cb",
+      "clientSha": "3e55a75911e4e853bf1dd4a22079bef8177935c31909e387cc8ca801351b5fff",
+      "outgoingAttack": 0,
+      "normalProductionExit": 0
+    }
+  ],
+  "totalSuccessfulChecks": 314,
+  "attempts": "All four first actual attempts PASS; no failure/retry in this production chain. Earlier isolated QA/pilot failures stay in their old frozen packages, not erased.",
+  "actualEntry": "Real dotnet Jianxia2.BusinessHost.dll Program -> BusinessEntry.RunAsync -> NewConfiguredWorldEntry.Parse/RunAsync -> actual production Bootstrap and factory. No HostOnly/private policy-injecting wrapper.",
+  "newProductionBootstrap": "01 starts empty private save directory and actual original Creator/Select; production itself writes marker/ready/credential. QA terminal metadata stays outside SAVE, driver never mutates marker or imports old QA envelopes.",
+  "commonBranchSource": "client/wild-ai-production-run1/02-field-travel/save, unmodified byte clones for03 and04; 04 is not resumed from03",
+  "comparison": {
+    "productionArgvSameExceptPolicyAndSeparatePortSave": true,
+    "safeResumeInputManifestIdentical": true,
+    "sourceSafeFileCount": 30,
+    "off": {
+      "cliPolicyOption": "omitted, matching PS -DisableOrdinaryProximity argv",
+      "passivePlayerAttack": 0,
+      "passiveWindows": "actual5m/1.35m each~8s HP100 idle",
+      "totalPlayerAttack": 1,
+      "afterExplicitAttack": "target75 then player75 from normal retaliation"
+    },
+    "on": {
+      "cliPolicyOption": "fixed NEW-ordinary-map3-prototype1183-proximity-pilot-v1, matching normalPS default argv",
+      "totalPlayerAttack": 0,
+      "actualAttacker": 100013634,
+      "playerHpAfterFirstDamage": 75,
+      "monsterHp": 100,
+      "sourceRunAligned": true,
+      "escapeSourceHomeDistance": 21.309439760755268,
+      "afterEscapeObservedSeconds": 3.007999999999999,
+      "finalPlayerHp": 75
+    }
+  },
+  "limits": "PowerShell/BAT not executed on Windows here; source/parser reviews supplied separately. This is actual Linux production Program CLI and original Main UI/input verification for precise source map3/prototype1183. Fixed proximity is explicit NEW gameplay, not original GS AI/skills equivalence. Host CLI omission remains off; normal PS launcher defaults on by supplying the fixed option. Factory identity intentionally excludes policy; actual argv/hash/log prove mode. Input.ParseInputEvent traverses unchanged UI/pickers, not hardware-human input. No direct Move/Attack calls or actor/HP/camera/save/quest manipulation.",
+  "budgets": "Original wrapper300s/engine90s/QA85s/admission30s/Hoststartup20s and 8.5GB pre-copy floor unchanged; all Host processes SIGTERM handled normally exit0."
+}

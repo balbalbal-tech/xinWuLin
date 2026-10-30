@@ -14,6 +14,7 @@ param(
     [switch]$All31SourceMotion,
     [switch]$ManualLevel,
     [switch]$CharacterDirectory,
+    [switch]$DisableOrdinaryProximity,
     [switch]$InventoryRead,
     [switch]$NpcStatus,
     [switch]$GenericTalk1204,
@@ -46,6 +47,14 @@ if ($NpcStatus -and -not $ManualLevel) { throw '-NpcStatus requires explicit sch
 if ($ManualLevel -and (-not $All31Combat -or -not $All31SourceMotion)) { throw '-ManualLevel requires explicit -All31Combat and -All31SourceMotion; use separate schema5 fresh saves only.' }
 # Internal paired-client validation opt-in. The two BAT defaults are not changed here.
 if ($CharacterDirectory -and (-not $ManualLevel -or $FieldAi -or $FieldAiV2 -or $FieldAiV3 -or $FieldAiV4 -or $GenericTalk1204 -or $GenericTalkFamily -or $KillTask -or $PlayerHealth)) { throw '-CharacterDirectory requires the ordinary ManualLevel/All31 source closure, not an explicit legacy test profile.' }
+# NEW temporary map3/1183 proximity is selected only by the normal server entry.
+# server.bat -DisableOrdinaryProximity retains the previous hit-only behavior.
+if ($PSBoundParameters.ContainsKey('DisableOrdinaryProximity') -and ($Target -ne 'Server' -or -not $CharacterDirectory -or -not $ManualLevel -or $FieldAi -or $FieldAiV2 -or $FieldAiV3 -or $FieldAiV4 -or $GenericTalk1204 -or $GenericTalkFamily -or $KillTask -or $PlayerHealth)) { throw '-DisableOrdinaryProximity is only valid for the normal CharacterDirectory/ManualLevel server.' }
+$OrdinaryProximityServerArguments = @()
+if ($Target -eq 'Server' -and $CharacterDirectory -and $ManualLevel -and -not $DisableOrdinaryProximity) {
+    $OrdinaryProximityServerArguments = @('--configured-world-ordinary-proximity','NEW-ordinary-map3-prototype1183-proximity-pilot-v1')
+    Write-Host 'NEW map3/1183 proximity enabled: original hostility unknown; source spawns, damage and skills unchanged. Disable with server.bat -DisableOrdinaryProximity.'
+}
 # Explicit source1204 fresh-character test, never selected by the ordinary two BAT defaults.
 $GenericArguments = @()
 $GenericServerArguments = @()
@@ -458,6 +467,7 @@ if ($Target -eq 'Server') {
     $arguments += $FieldAiServerArguments
     $arguments += $PlayerHealthServerArguments
     $arguments += $ProactiveServerArguments
+    $arguments += $OrdinaryProximityServerArguments
     if ($StartMap -gt 0) { $arguments += @('--configured-world-start-map',"$StartMap") }
     & $dotnet @arguments
     exit $LASTEXITCODE

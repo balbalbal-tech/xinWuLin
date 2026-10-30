@@ -1,0 +1,45 @@
+{
+  "rootAuditPassed": true,
+  "mainPassed": true,
+  "episode": "01-create",
+  "source": "fresh empty production ordinary directory",
+  "prefixExactJsonCount": 0,
+  "character": "ab02080990d6492c9f281daeace4a84f",
+  "name": "QingHeEr",
+  "career": 2,
+  "roots": 4,
+  "finalMap": 25,
+  "hp": 100,
+  "xp": 0,
+  "playerLifeChanges": [],
+  "combatTransactions": [
+    {
+      "root": 1,
+      "map": "25",
+      "kind": "Genesis"
+    }
+  ],
+  "observerComplete": true,
+  "outgoingAttackFrames": 0,
+  "productionInputs": {
+    "client": "3e55a75911e4e853bf1dd4a22079bef8177935c31909e387cc8ca801351b5fff",
+    "host": "4c98d4b74f79db0617c62eac5ff3f9c115a08a638a407da39288d2dd0a7195cb",
+    "resources": 976,
+    "hostSharedSha": "e7fc8dfc6b46e1fda8f027afef84a2cf4584a048853fabdec302b0b16834bd35",
+    "clientSharedSha": "0638ffee9e8d0bfd736d9911e9431eb3c11c0ffb5446ab8520a0171422571c10",
+    "productionEntry": true,
+    "hostOnlyUsed": false,
+    "cliMode": "on",
+    "policy": "NEW-ordinary-map3-prototype1183-proximity-pilot-v1",
+    "launcherMapping": "on matches PS default argv; off matches -DisableOrdinaryProximity. Windows BAT/PS NOT_RUN",
+    "factoryIdentityDoesNotCapturePolicy": true
+  },
+  "productionTerminal": {
+    "exit": 0,
+    "stoppedBy": "SIGTERM production Entry handler",
+    "saveEnvelopeUnmodifiedByDriver": true
+  },
+  "mainChecks": 31,
+  "mainResultSha256": "fe1f57641ee863857ca97065d0c0065cc32b91e8bdf07f0486b11a5a2234cdff",
+  "scope": "Actual fresh ordinary directory Main; source/prefix/commit/state/map hashes checked read-only; no secret files read."
+}

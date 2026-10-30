@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "episodes": [
+    {
+      "episode": "01-create",
+      "actualProgramCli": true,
+      "hostSha256": "4c98d4b74f79db0617c62eac5ff3f9c115a08a638a407da39288d2dd0a7195cb",
+      "clientSha256": "3e55a75911e4e853bf1dd4a22079bef8177935c31909e387cc8ca801351b5fff",
+      "proximityOptionPresent": true,
+      "startupSeconds": 9.931097232998582,
+      "originalBoundSeconds": 20,
+      "normalSigtermExit": 0,
+      "sourceEpisode": "fresh"
+    },
+    {
+      "episode": "02-field-travel",
+      "actualProgramCli": true,
+      "hostSha256": "4c98d4b74f79db0617c62eac5ff3f9c115a08a638a407da39288d2dd0a7195cb",
+      "clientSha256": "3e55a75911e4e853bf1dd4a22079bef8177935c31909e387cc8ca801351b5fff",
+      "proximityOptionPresent": true,
+      "startupSeconds": 9.541026700993825,
+      "originalBoundSeconds": 20,
+      "normalSigtermExit": 0,
+      "sourceEpisode": "01-create"
+    },
+    {
+      "episode": "03-default-off",
+      "actualProgramCli": true,
+      "hostSha256": "4c98d4b74f79db0617c62eac5ff3f9c115a08a638a407da39288d2dd0a7195cb",
+      "clientSha256": "3e55a75911e4e853bf1dd4a22079bef8177935c31909e387cc8ca801351b5fff",
+      "proximityOptionPresent": false,
+      "startupSeconds": 6.728127647998917,
+      "originalBoundSeconds": 20,
+      "normalSigtermExit": 0,
+      "sourceEpisode": "02-field-travel"
+    },
+    {
+      "episode": "04-default-on",
+      "actualProgramCli": true,
+      "hostSha256": "4c98d4b74f79db0617c62eac5ff3f9c115a08a638a407da39288d2dd0a7195cb",
+      "clientSha256": "3e55a75911e4e853bf1dd4a22079bef8177935c31909e387cc8ca801351b5fff",
+      "proximityOptionPresent": true,
+      "startupSeconds": 6.830397377998452,
+      "originalBoundSeconds": 20,
+      "normalSigtermExit": 0,
+      "sourceEpisode": "02-field-travel"
+    }
+  ],
+  "scope": "Actual original Program CLI binaries and argv read/verified; production envelope metadata and source directory safe-prefix audited. Runtime credential contents never read. Windows launcher argv mapping statically reviewed only, Windows PS/BAT not executed."
+}

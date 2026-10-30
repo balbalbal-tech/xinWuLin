@@ -1,0 +1,16 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 175.96,
+  "peak_group_rss_kib": 1864280,
+  "peak_process_rss_kib": 1428140,
+  "command": [
+    "dotnet",
+    "build",
+    "recovery-2350/server/wild-proximity-entry/stage/server-business/Online/Jianxia2.BusinessHost.csproj",
+    "-m:1",
+    "-nodeReuse:false",
+    "-p:UseSharedCompilation=false",
+    "--nologo"
+  ]
+}

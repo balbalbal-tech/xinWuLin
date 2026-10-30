@@ -1,0 +1,54 @@
+{
+  "result": "PASS bounded source review; actual normal on/off Main cue review separately PASS",
+  "scope": "normal launcher disable switch and actual production Entry policy selection",
+  "sources": [
+    {
+      "path": "recovery-2350/server/wild-proximity-entry/overlay/scripts/Start-ConfiguredWorld.ps1",
+      "sha256": "050c0dbdb277d84205991666da3a383996f2a36724a10630bc2a3a16af9c7100"
+    },
+    {
+      "path": "recovery-2350/server/character-lobby-default/overlay/server.bat",
+      "sha256": "26d1c32d0c73735d6b7eee488ff0bdd410480dabb0c3fd1cd97f10bd7384482a"
+    },
+    {
+      "path": "recovery-2350/server/wild-proximity-entry/overlay/server-business/Online/New_ConfiguredWorldEntry.cs",
+      "sha256": "f582e32b5f598110766d537683310333ea4978bf9b4e3f7703daa59ca8366798"
+    },
+    {
+      "path": "recovery-2350/server/wild-proximity-entry/stage/server-business/Online/Program.cs",
+      "sha256": "45f000bad0f5d6ca5ff69eb057240079e2921f9601734472858f595882d480ba"
+    },
+    {
+      "path": "recovery-2350/server/wild-proximity-entry/stage/server-business/Online/BusinessEntry.cs",
+      "sha256": "00bf869aa36108b7723845136eedb965c1ffdf467224d72031db4e6178d33deb"
+    },
+    {
+      "path": "recovery-2350/client/main-wild-ai-production-probes/04-default-on/replay.py",
+      "sha256": "bb743dcb4c60254aa2f8787d9e7671c4fbd2f5a7687fa014b63b95f37ce7feb1"
+    }
+  ],
+  "checks": [
+    "server.bat existing %* forwarding follows fixed Server/All31/ManualLevel/CharacterDirectory flags; no BAT changes required.",
+    "DisableOrdinaryProximity is a switch; explicitly supplied switch (including false) is valid only ordinary Server+CharacterDirectory+ManualLevel; invalid Client/field/generic/playerhealth combinations rejected before launching.",
+    "Ordinary normal server without disable appends exact configured-world-ordinary-proximity profile; true disable leaves arguments empty. No corresponding client option is sent.",
+    "PS launch uses dotnet actual BusinessHost.dll and normal argument arrays; no HostOnly helper.",
+    "Program delegates BusinessEntry, which dispatches configured-world to NewConfiguredWorldEntry.RunAsync. Entry parse accepts only exact profile with ordinary directory/manual context; absent option remains disabled direct CLI.",
+    "Entry passes Pilot or null based solely on parsed OrdinaryProximityEnabled to ordinary root factory.",
+    "Enabled notice explicitly says NEW map3/1183, original hostility unknown, unchanged spawn/damage/skills; Entry disabled notice says hit-only retaliation unchanged.",
+    "QA production replay starts actual production DLL with option on or absent off, not HostOnly force policy."
+  ],
+  "parameterSemantics": {
+    "normalServerDefault": "enabled via launcher argument",
+    "normalServerDisableTrue": "disabled; old hit-only behavior",
+    "normalServerDisableFalse": "enabled",
+    "clientDisableSupplied": "rejected",
+    "legacyDisableSupplied": "rejected",
+    "directCLIAbsent": "disabled"
+  },
+  "validationLimits": [
+    "No pwsh/powershell executable found or System.Management.Automation.dll under /opt and /usr/share; no actual PowerShell AST/parameter execution performed.",
+    "No software installed; no Windows/BAT execution.",
+    "Static source review is not a substitute for Windows integration testing.",
+    "No production or frozen prior report modification."
+  ]
+}

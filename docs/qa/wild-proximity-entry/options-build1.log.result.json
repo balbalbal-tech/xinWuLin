@@ -1,0 +1,16 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.27,
+  "peak_group_rss_kib": 306692,
+  "peak_process_rss_kib": 155504,
+  "command": [
+    "dotnet",
+    "build",
+    "recovery-2350/server/wild-proximity-entry/tests/EntryOptions/EntryOptions.csproj",
+    "-m:1",
+    "-nodeReuse:false",
+    "-p:UseSharedCompilation=false",
+    "--nologo"
+  ]
+}

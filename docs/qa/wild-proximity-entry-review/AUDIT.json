@@ -1,0 +1,17 @@
+{
+  "result": "PASS_STATIC_SOURCE_RECONCILIATION",
+  "changed": [
+    {
+      "path": "scripts/Start-ConfiguredWorld.ps1",
+      "beforeSha256": "9a73b164abe9d9ca407d7ceb9cb430b1beb19db998e7c8cf6a9b19641b6f4be1",
+      "sha256": "050c0dbdb277d84205991666da3a383996f2a36724a10630bc2a3a16af9c7100"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldEntry.cs",
+      "beforeSha256": "d8ea2b8f8055324b8f238e059d652838e55ad3674d4ba46db9e30ee700a8976f",
+      "sha256": "f582e32b5f598110766d537683310333ea4978bf9b4e3f7703daa59ca8366798"
+    }
+  ],
+  "unchangedBaselineFiles": 3633,
+  "runtimeExecuted": false
+}

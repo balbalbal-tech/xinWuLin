@@ -1,0 +1,9 @@
+# Actual normal production-entry on/off comparison
+
+Four first-attempt Main episodes PASS31/38/100/145 using Client3e55 and Host4c98. Each launches the real production DLL Program and its real argument parser/Entry/factory—not HostOnly. New production bootstrap plus original UI Creator produces the lawful character directory, then original guide25→3. Both on/off branches clone exactly that successful production02 save; no old QA envelope migration, marker edits or credential invention.
+
+Off omits the fixed option (the argv selected by `-DisableOrdinaryProximity`): actual5m and1.35m/native-clear passive windows show zero outgoingAttack and no damage, followed by one explicit normal attack and retaliation. On supplies the exact fixed profile (the argv selected by normalPS default): whole-run outgoingAttack0, original634 authoritativechase/sourceRun, first enemy25 leaves player75/monster100, then realgroundescape21.309m and3.008s no furtherdamage. Transparent relay complete in all runs.
+
+Important boundary: Linux production CLI was actually run; Windows BAT/PowerShell was not. PS source/parameter mapping is reviewed separately. CLI omission itself remains off. This is a labeled NEW scoped gameplay policy, not recovered originalGS AI. Factory identity does not encode mode; production-host-command, pair hashes and Host policy logs are retained.
+
+Replay with run.py: new empty01,02 from successful01, and BOTH03/04 from successful02. Retain all31 canonical asset root for real server validation and each episode exact client resource closure. Each bundle keeps traffic_observer.py beside probe. Private production token is never published; raw local roots/results remain intact. SIGTERM uses production Entry cancellation and terminal metadata lives outside SAVE. Independent Store/cue/secret audits are separate.

@@ -1,0 +1,13 @@
+{
+  "scope": "static source assertions only, NOT PowerShell or Windows execution",
+  "passed": true,
+  "checks": {
+    "disable_switch": true,
+    "server_only_default": true,
+    "fixed_profile": true,
+    "client_not_forwarded": true,
+    "normal_directory_only_disable": true,
+    "args_empty_when_disabled": true
+  },
+  "sha256": "050c0dbdb277d84205991666da3a383996f2a36724a10630bc2a3a16af9c7100"
+}

@@ -1,0 +1,27 @@
+{
+  "status": "ACTUAL_PRODUCTION_FOUR_MAIN_AND_INDEPENDENT_ROOT_ENTRY_BOUNDARY_AUDIT_PASS",
+  "sourceSha256": {
+    "scripts/Start-ConfiguredWorld.ps1": "050c0dbdb277d84205991666da3a383996f2a36724a10630bc2a3a16af9c7100",
+    "server-business/Online/New_ConfiguredWorldEntry.cs": "f582e32b5f598110766d537683310333ea4978bf9b4e3f7703daa59ca8366798"
+  },
+  "lineage": [
+    "01-create fresh production Program CLI Bootstrap\u2192Entry.RunAsync\u2192directory factory, no old QA envelope/marker/token rewrite",
+    "02-field-travel resumes only production01/save",
+    "03-default-off resumes production02/save with profile argv omitted",
+    "04-default-on independently resumes same production02/save with exact fixed profile argv, not03 output"
+  ],
+  "staticBoundaries": [
+    "PowerShell normal CharacterDirectory+ManualLevel server emits fixed NEW pilot profile unless DisableOrdinaryProximity. Other mode combinations fail parser validation.",
+    "Entry parses exact profile and directory/manual/nonfield/nongeneric/nonplayerhealth conditions; production RunAsync passes policy Pilot or null into actual factory.",
+    "Factory/storage identity remains unchanged across on/off; production argv and Host binary/hash provenance identify policy; no Store marker/schema changes.",
+    "SAVE envelope only original production Bootstrap files; host-terminal metadata outsideSAVE. No Windows/PS execution claimed by Linux productionCLI Main."
+  ],
+  "requiredAudit": [
+    "true directory genesis/name/Career2/character identity",
+    "immutable full safeJSON prefix each branch and exact source untouched",
+    "zero passive Attack frames from complete relay, enemyhit only playerLife changes/nonlife state exact,XP0/no reward",
+    "on single bounded source target chase/25damage/escape; off passive then explicitAttack originalretaliation",
+    "no capability/token/DeathNonce/sessioncredential publication; original runtime files never copied into audit package"
+  ],
+  "execution": "Read-only sources/audits; no duplicate engine/build."
+}

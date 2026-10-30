@@ -1,0 +1,97 @@
+{
+  "result": "PASS",
+  "checks": 34,
+  "cases": [
+    {
+      "run": "03-default-off",
+      "checks": {
+        "mainPassed": true,
+        "productionEntryNoHelper": true,
+        "exactClient": true,
+        "exactHost": true,
+        "realCliMode": true,
+        "relayComplete": true,
+        "eventOne": true,
+        "cueApplied": true,
+        "originalAttackPlaying": true,
+        "bodyHeadingCorrect": true,
+        "player25Damage": true,
+        "attackerExact": true,
+        "healthPoseRevisionMatch": true,
+        "twoPassiveWindowsNoDamage": true,
+        "noAttackBeforeExplicitClick": true,
+        "exactOneExplicitAttack": true,
+        "monsterDamagedByPlayer": true
+      },
+      "seconds": 35.765,
+      "yawErrorRadians": 7.585897465745006e-09,
+      "inputHashes": [
+        {
+          "path": "recovery-2350/client/wild-ai-production-run1/03-default-off/main-result.json",
+          "sha256": "caab17a6d21ed8cdaff96eef354f4b84c9b72dc0b3aabcff6e6a0af403d58c85"
+        },
+        {
+          "path": "recovery-2350/client/wild-ai-production-run1/03-default-off/traffic-observer.json",
+          "sha256": "4836f24ed981246f4abfbc23a936539fd8b6292e4c849da2bf033fc8d2a534e7"
+        },
+        {
+          "path": "recovery-2350/client/wild-ai-production-run1/03-default-off/replay-inputs.json",
+          "sha256": "15ac6235d6d5cc36cb5a8c9ee1f2159d4f166d38905685bd57e23674fde288ec"
+        },
+        {
+          "path": "recovery-2350/client/wild-ai-production-run1/03-default-off/production-host-command.json",
+          "sha256": "305e3e0469e9409e448efdbbeecb757ae982db0c88388e5433b2ff7c3dc498ec"
+        }
+      ]
+    },
+    {
+      "run": "04-default-on",
+      "checks": {
+        "mainPassed": true,
+        "productionEntryNoHelper": true,
+        "exactClient": true,
+        "exactHost": true,
+        "realCliMode": true,
+        "relayComplete": true,
+        "eventOne": true,
+        "cueApplied": true,
+        "originalAttackPlaying": true,
+        "bodyHeadingCorrect": true,
+        "player25Damage": true,
+        "attackerExact": true,
+        "healthPoseRevisionMatch": true,
+        "zeroPlayerAttackAllRun": true,
+        "sourceChaseRunAligned": true,
+        "monsterUnhurt": true,
+        "escapeNoAdditionalDamage": true
+      },
+      "seconds": 28.405,
+      "yawErrorRadians": 4.68033778400212e-09,
+      "inputHashes": [
+        {
+          "path": "recovery-2350/client/wild-ai-production-run1/04-default-on/main-result.json",
+          "sha256": "15631de32cb633592a056c075a787f681bb9846a75bafb47462383a4a819e5db"
+        },
+        {
+          "path": "recovery-2350/client/wild-ai-production-run1/04-default-on/traffic-observer.json",
+          "sha256": "efb280c87c66dd304fa9b4b8f0b627cd5ec2b53c9df1fd78a0382ff599314f08"
+        },
+        {
+          "path": "recovery-2350/client/wild-ai-production-run1/04-default-on/replay-inputs.json",
+          "sha256": "5d49045dd52511c2dacd33f5e84d643342c168dcbdadd806a5fc6d8777e0a1f2"
+        },
+        {
+          "path": "recovery-2350/client/wild-ai-production-run1/04-default-on/production-host-command.json",
+          "sha256": "69c77f55d00cf11783d2242a6063030e80463e4cc0d0fcbcbc0dc600eb3c0d3a"
+        }
+      ]
+    }
+  ],
+  "scope": "Fresh lawful same production02 save branches; actual production Program CLI on/off with unchanged Client; no HostOnly policy forcing.",
+  "limits": [
+    "Windows BAT/PowerShell NOT_RUN; launcher switch source reviewed separately, not actual AST execution.",
+    "Single source actor/map3 prototype1183, not all monsters.",
+    "Post-damage attack role is not original skill/AI restoration.",
+    "No product changes or independent engine; prior baseline and trusted-pilot reports remain unchanged."
+  ]
+}

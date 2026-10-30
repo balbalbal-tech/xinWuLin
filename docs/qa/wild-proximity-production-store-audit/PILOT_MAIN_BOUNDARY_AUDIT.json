@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "run": "recovery-2350/client/wild-ai-production-run1/04-default-on",
+  "mainChecks": 145,
+  "observerComplete": true,
+  "outgoingAttackFrames": 0,
+  "trustedHostPolicy": "NEW-ordinary-map3-prototype1183-proximity-pilot-v1",
+  "binaryInputs": {
+    "client": "3e55a75911e4e853bf1dd4a22079bef8177935c31909e387cc8ca801351b5fff",
+    "host": "4c98d4b74f79db0617c62eac5ff3f9c115a08a638a407da39288d2dd0a7195cb",
+    "resources": 853,
+    "hostSharedSha": "e7fc8dfc6b46e1fda8f027afef84a2cf4584a048853fabdec302b0b16834bd35",
+    "clientSharedSha": "0638ffee9e8d0bfd736d9911e9431eb3c11c0ffb5446ab8520a0171422571c10",
+    "productionEntry": true,
+    "hostOnlyUsed": false,
+    "cliMode": "on",
+    "policy": "NEW-ordinary-map3-prototype1183-proximity-pilot-v1",
+    "launcherMapping": "on matches PS default argv; off matches -DisableOrdinaryProximity. Windows BAT/PS NOT_RUN",
+    "factoryIdentityDoesNotCapturePolicy": true
+  },
+  "sourceTarget": {
+    "EntityId": 100013634,
+    "SourceId": 13634,
+    "PrototypeId": 1183,
+    "X": 42.24829864501953,
+    "Z": 43.90729904174805,
+    "SourceRecordSha256": "047b83423e6f6223c625fc48ddf18f641768c256133830f97a055e4a16c88697"
+  },
+  "onlyPersistedMap3PoseEntity": 100013634,
+  "targetHpEveryRoot": 100,
+  "firstEnemyHitAt": 19.561,
+  "firstEnemyHitPlayerHp": 75,
+  "escapedAt": 25.385,
+  "escapeHomeDistance": 21.309439760755268,
+  "postEscapeSeconds": 3.008,
+  "postEscapeHp": 75,
+  "xp": 0,
+  "scope": "Actual input-injected original Main UI/picker, not hardware/human input. Actual Program CLI/Entry enables fixed profile; no HostOnly. PS/BAT execution not claimed. Full relay zeroAttack and authoritative life/pose/store audit; no actual Main death/revive/respawn claim."
+}

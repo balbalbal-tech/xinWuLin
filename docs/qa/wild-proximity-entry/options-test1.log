@@ -1,0 +1,17 @@
+PASS 1 absent option preserves disabled direct CLI
+PASS 2 fixed production CLI profile accepted only ordinary directory
+PASS 3 unknown/empty profile denied:true
+PASS 4 unknown/empty profile denied:false
+PASS 5 unknown/empty profile denied:NEW-map3
+PASS 6 unknown/empty profile denied:
+PASS 7 unknown/empty profile denied:NEW-ordinary-map3-prototype1183-proximity-pilot-v1 
+PASS 8 unknown/empty profile denied:NEW-ORDINARY-MAP3-PROTOTYPE1183-PROXIMITY-PILOT-V1
+PASS 9 duplicate profile denied
+PASS 10 missing profile value denied
+PASS 11 non-directory manual profile denied
+PASS 12 non-manual profile denied
+PASS 13 field combination denied
+PASS 14 explicit generic combination denied
+PASS 15 player health field combination denied
+PASS 16 production dispatcher selects configured Entry
+ENTRY_OPTIONS_PASS 16
