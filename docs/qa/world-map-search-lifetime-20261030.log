@@ -1,0 +1,20 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 opens for admitted current map
+PASS 2 original world art dimensions retained
+PASS 3 current map highlighted in list
+PASS 4 original current-map flag atlas region retained
+PASS 5 search filters actual map buttons
+PASS 6 removed map row cannot navigate after search replacement
+PASS 7 real current-map click shows calibrated original local image
+PASS 8 only current available portal offers walk request
+PASS 9 actual pointer emits exact portal identity and epoch, not teleport
+PASS 10 closed-window portal callback cannot repeat request
+PASS 11 close removes full-screen pointer blocker
+PASS 12 remote map portal is read-only
+PASS 13 map epoch change closes previous world-map window
+PASS 14 new map highlight uses new authoritative location
+PASS 15 Escape closes and releases map input
+PASS 16 removed current map cannot reopen stale catalog
+PASS 17 selection/filter/close/epoch changes issue no other portal requests
+PASS TOTAL 17 ORIGINAL_WORLD_MAP_ADAPTER

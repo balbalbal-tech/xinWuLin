@@ -1,0 +1,54 @@
+{
+  "result": "PASS",
+  "scope": "Existing Godot world-map adapter, exact original art, small fixture catalog/portal status; not Main/TCP/Windows",
+  "product": {
+    "path": "client/UI/ConfiguredWorldMapView.cs",
+    "sha256": "e78fbad1cb562fcba80e52bc3d28dab1bf8bb6b34206a3db8c61cfb0fd4828cf",
+    "gitBlob": "90325899e5a469f12b1f37f4b6804a3152a9879f",
+    "baseGitBlob": "ce90d479b82b99a2fbf5073456fe21e287171841"
+  },
+  "sourceDelta": {
+    "base": "ui-generic-resource/full-client",
+    "changed": [
+      "client/UI/ConfiguredWorldMapView.cs"
+    ]
+  },
+  "fullBuild": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 102.73,
+    "peak_group_rss_kib": 3404788,
+    "peak_process_rss_kib": 3218220
+  },
+  "harnessBuild": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 3.01,
+    "peak_group_rss_kib": 339056,
+    "peak_process_rss_kib": 191060
+  },
+  "native": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 1.5,
+    "peak_group_rss_kib": 302900,
+    "peak_process_rss_kib": 302900
+  },
+  "checks": 17,
+  "engineErrors": 0,
+  "engineWarnings": 0,
+  "runtimeClientDllSha256": "6463d57c0d5c40e2408227edbacbad53764fe22fca1a1ef18af350eafa43b27d",
+  "runtimeEqualsFullBuild": true,
+  "positiveControl": {
+    "exit": 1,
+    "passedBeforeFailure": 4,
+    "failure": "removed map row cannot navigate after search replacement",
+    "input": "directly dispatch a queued Pressed callback on the removed row before deferred disposal; normal subsequent selections use pointer input"
+  },
+  "doesNotProve": [
+    "Actual users have encountered this rare callback race",
+    "All configured-map visuals or portal travel",
+    "Server movement or transfer authorization",
+    "Unity original prefab execution; this is the existing Godot adapter"
+  ]
+}

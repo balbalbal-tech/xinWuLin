@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "scope": "actual TCP active detour reconnect retires cached route; no Main/Windows claim",
+  "rootChain": {
+    "status": "PASS",
+    "mode": "read-only committed prefix; no store Open, lease or fsync",
+    "committedPrefixCount": 21,
+    "lastCommit": {
+      "sequence": 20,
+      "commitSha256": "65ab8423c104b6ee8a2c1adc2eb9a602ea4be4c96050c8c1fcb8e9f14f437d32",
+      "aggregateSha256": "7536e0701367868e80f94b225aaaa732c1cec9a51101c7a6adbe89a8ee24546e",
+      "rootBytes": 1790
+    },
+    "events": {
+      "poseOnlyCommits": 9,
+      "changedPoseRows": 9,
+      "damage": 1,
+      "respawn": 0,
+      "entryReset": 2,
+      "playerDeath": 0,
+      "playerRevive": 0
+    },
+    "uniqueHealthPayloads": 3,
+    "largestHealthPayloadBytes": 217397,
+    "registrySha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990",
+    "exactSourceRegistryCompared": true,
+    "limitations": [
+      "Does not execute navigation or infer geometry admission from coordinates",
+      "Does not recompute C# logical receipt hashes; verifies persisted content-address SHA256 chain",
+      "Original source-row comparison performed only when --registry supplies the SHA256-pinned source file"
+    ]
+  },
+  "activeRouteRoot": 19,
+  "activeRoutePoseRevision": 10,
+  "activeWasMovingAwayFromStationaryOwner": true,
+  "oldOwnerDistance": 1.7187111647517217,
+  "activeOwnerDistance": 1.923825905423361,
+  "newEntryRoot": 20,
+  "epochChange": [
+    2,
+    3
+  ],
+  "newPoseRevision": 1,
+  "newSourceIdle": true,
+  "targetHp": 75,
+  "targetGeneration": 1,
+  "playerHpBeforeAfter": 100,
+  "noPostEntryCommit": true,
+  "timedObservationMilliseconds": 1400,
+  "actualWireChecks": 17,
+  "matchedDependencyDlls": 86,
+  "limitations": [
+    "1400ms no-resume observation relies on executed wire harness and terminal log, not solely absence of commits",
+    "Cache itself is ephemeral; the persisted/wire behavior demonstrates cancellation, not serialized cache contents"
+  ]
+}

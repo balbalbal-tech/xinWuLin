@@ -1,0 +1,30 @@
+{
+  "scope": "real Host TCP active bounded route retirement on reconnect",
+  "runtime": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 28.83,
+    "peak_group_rss_kib": 579388,
+    "peak_process_rss_kib": 403840
+  },
+  "checks": 17,
+  "portableBuild": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 15.05,
+    "peak_group_rss_kib": 616056,
+    "peak_process_rss_kib": 445092
+  },
+  "activePose": 10,
+  "oldEpoch": 2,
+  "newEpoch": 3,
+  "newPose": 1,
+  "waitedPostReconnectMilliseconds": 1400,
+  "matchedHostDependencies": 86,
+  "noProductionChanges": true,
+  "limitations": [
+    "Not Windows or Main animation",
+    "Read-only Store audit supplied separately",
+    "Component lifecycle tests are not substitutes for this actual wire run"
+  ]
+}

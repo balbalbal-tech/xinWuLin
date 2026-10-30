@@ -1,0 +1,11 @@
+config_version=5
+[application]
+config/name="Original world map adapter input regression"
+run/main_scene="res://WorldMapHarness.tscn"
+[display]
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+[dotnet]
+project/assembly_name="WorldMapHarness"
+[rendering]
+renderer/rendering_method="gl_compatibility"

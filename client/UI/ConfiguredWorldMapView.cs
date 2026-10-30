@@ -19,6 +19,7 @@ public partial class ConfiguredWorldMapView : Control
     private Label? _location;
     private VBoxContainer? _content;
     private VBoxContainer? _mapRows;
+    private long _mapRowsGeneration;
     private LineEdit? _search;
     private TextureRect? _currentMarker;
     private Label? _currentPosition;
@@ -150,10 +151,13 @@ public partial class ConfiguredWorldMapView : Control
     {
         if (_mapRows is null || _state.Catalog is not { } catalog) return;
         Ui.Clear(_mapRows); long generation = _state.ViewGeneration;
+        // Search replaces only these rows, not the entire map window. Retire
+        // queued callbacks from removed rows without invalidating other controls.
+        long rowsGeneration = ++_mapRowsGeneration;
         foreach (var map in catalog.Search(_search?.Text))
         {
             var button = Ui.Button((map.Id == _state.CurrentMapId ? "● " : "") + map.Name + "  [" + map.Id + "]",
-                () => { if (Current(generation)) Select(map.Id); }, new(214, 40));
+                () => { if (Current(generation) && rowsGeneration == _mapRowsGeneration) Select(map.Id); }, new(214, 40));
             button.Disabled=!ExperimentalMapAllowed(map.Id);
             button.Name = "WorldMapSelect_" + map.Id; button.Alignment = HorizontalAlignment.Left;
             button.ClipText = true; button.TooltipText = button.Disabled?_experimentalMapReason:map.Name + " · " + Availability(map.Availability); button.AddThemeFontSizeOverride("font_size", 18);
