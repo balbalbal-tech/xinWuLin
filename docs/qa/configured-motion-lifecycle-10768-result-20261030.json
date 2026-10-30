@@ -1,0 +1,421 @@
+{
+  "checks": 10768,
+  "cases": 42,
+  "scope": "NEW-opt-in-real-original-male1011-Actor-controlled-lifecycle-not-Main-TCP",
+  "legacy21CasesExactMetricsMatchFrozen5019": true,
+  "activeModeNoIntermediateIdle": true,
+  "gapRefreshAddsNoRestartDelay": true,
+  "notMainOrTcp": true,
+  "noDefaultNegotiationOrOpcode": true,
+  "reviewChanges": [
+    "same Actor owner rebind rejected before mutation",
+    "matched terminal same-revision different point rejected without mutation; active/awaiting same-revision updates remain valid"
+  ],
+  "finalRun": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 95.41,
+    "peak_group_rss_kib": 2709508,
+    "peak_process_rss_kib": 2552372,
+    "command": [
+      "bash",
+      "-c",
+      "dotnet build \"$RECOVERY_ROOT/motion-lifecycle/stage/client/Jianxia2.Client.csproj\" --source \"$GODOT_NUGET_SOURCE\" -m:1 -p:UseSharedCompilation=false --nologo -v:q && dotnet build \"$RECOVERY_ROOT/motion-lifecycle/probe/SourceActorProbe.csproj\" --source \"$GODOT_NUGET_SOURCE\" -m:1 -p:UseSharedCompilation=false -p:ClientAssembly=\"$LIFECYCLE_CLIENT/Jianxia2.Client.dll\" -p:ClientAssemblyDirectory=\"$LIFECYCLE_CLIENT\" --nologo -v:q && \"$GODOT_BIN\" --headless --path \"$RECOVERY_ROOT/motion-lifecycle/probe\" --quit-after 600"
+    ]
+  },
+  "baselineSources": {
+    "recovery-2350/ui-normal-quest/stage/client/World/ActorView.cs": "5553005b72ffa592fac8de4cecb217ad1ffaba1bbe96378abf7182bd45e060b3",
+    "recovery-2350/ui-normal-quest/stage/client/World/BufferedActorMotion.cs": "07e45753a8932e994d6c6b2c3db5d4572fc46a70475f8380e9a9fd3fb4cd45d4"
+  },
+  "finalSources": {
+    "shared/New_ConfiguredMotionLifecycleProtocol.cs": "6fdccefaf9423f2012d73c1f5335b194dc0e2cf80bfcd9cbfb14415f659fb306",
+    "client/World/BufferedActorMotion.cs": "0abcc428acd29d482c2179b03dd0208ec7020ac1c15ea81087e852235037eed9",
+    "client/World/ActorView.cs": "e04325e07524bbc91445f0ed8158d434b5ab28159e261ddb2da80907970cfdbe",
+    "client/World/ActorView.AuthoritativeMotion.cs": "88cdcc0c6a17b656fc9684be4bb586349741ebbdf4dfe05dbdeaf45edb8abf18",
+    "client/World/NewAuthoritativeMotionState.cs": "3acdf90a9b15b259849cab692a38af1505b10cdb2194aa91c83adc1615cace71"
+  },
+  "assemblies": {
+    "Jianxia2.Client.dll": "6c9460c36d2b8b99f2093e1ed60411e201b1616e5162bf84ca634495e9a1b49e",
+    "Jianxia2.Shared.dll": "4131721081b6adac61d2e24763a992afd555dcb1ac3676efc59dd08132d2b4de"
+  },
+  "matrix": [
+    {
+      "authoritative": false,
+      "scenario": "regular50ms",
+      "fps": 30,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0,
+      "finalReached": 1.7333333333333334,
+      "finalIdle": 1.7666666666666666
+    },
+    {
+      "authoritative": false,
+      "scenario": "small-jitter-30ms",
+      "fps": 30,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0,
+      "finalReached": 1.7333333333333334,
+      "finalIdle": 1.7666666666666666
+    },
+    {
+      "authoritative": false,
+      "scenario": "gap80",
+      "fps": 30,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0,
+      "finalReached": 1.7333333333333334,
+      "finalIdle": 1.7666666666666666
+    },
+    {
+      "authoritative": false,
+      "scenario": "gap120",
+      "fps": 30,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0,
+      "finalReached": 1.7666666666666666,
+      "finalIdle": 1.8
+    },
+    {
+      "authoritative": false,
+      "scenario": "gap80-refresh",
+      "fps": 30,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0,
+      "finalReached": 1.7333333333333334,
+      "finalIdle": 1.7666666666666666
+    },
+    {
+      "authoritative": false,
+      "scenario": "gap200",
+      "fps": 30,
+      "midIdleSeconds": 0.06666666666666667,
+      "midStationaryRunSeconds": 0,
+      "finalReached": 1.8333333333333333,
+      "finalIdle": 1.8666666666666667
+    },
+    {
+      "authoritative": false,
+      "scenario": "gap200-refresh",
+      "fps": 30,
+      "midIdleSeconds": 0.06666666666666667,
+      "midStationaryRunSeconds": 0.1,
+      "finalReached": 1.9333333333333333,
+      "finalIdle": 1.9666666666666666
+    },
+    {
+      "authoritative": false,
+      "scenario": "regular50ms",
+      "fps": 60,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0,
+      "finalReached": 1.7333333333333334,
+      "finalIdle": 1.75
+    },
+    {
+      "authoritative": false,
+      "scenario": "small-jitter-30ms",
+      "fps": 60,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0,
+      "finalReached": 1.7333333333333334,
+      "finalIdle": 1.75
+    },
+    {
+      "authoritative": false,
+      "scenario": "gap80",
+      "fps": 60,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0,
+      "finalReached": 1.7333333333333334,
+      "finalIdle": 1.75
+    },
+    {
+      "authoritative": false,
+      "scenario": "gap120",
+      "fps": 60,
+      "midIdleSeconds": 0.03333333333333333,
+      "midStationaryRunSeconds": 0,
+      "finalReached": 1.7666666666666666,
+      "finalIdle": 1.7833333333333332
+    },
+    {
+      "authoritative": false,
+      "scenario": "gap80-refresh",
+      "fps": 60,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0,
+      "finalReached": 1.7333333333333334,
+      "finalIdle": 1.75
+    },
+    {
+      "authoritative": false,
+      "scenario": "gap200",
+      "fps": 60,
+      "midIdleSeconds": 0.1,
+      "midStationaryRunSeconds": 0,
+      "finalReached": 1.8333333333333333,
+      "finalIdle": 1.8499999999999999
+    },
+    {
+      "authoritative": false,
+      "scenario": "gap200-refresh",
+      "fps": 60,
+      "midIdleSeconds": 0.1,
+      "midStationaryRunSeconds": 0.1,
+      "finalReached": 1.9333333333333333,
+      "finalIdle": 1.95
+    },
+    {
+      "authoritative": false,
+      "scenario": "regular50ms",
+      "fps": 144,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0,
+      "finalReached": 1.75,
+      "finalIdle": 1.7569444444444444
+    },
+    {
+      "authoritative": false,
+      "scenario": "small-jitter-30ms",
+      "fps": 144,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0,
+      "finalReached": 1.75,
+      "finalIdle": 1.7569444444444444
+    },
+    {
+      "authoritative": false,
+      "scenario": "gap80",
+      "fps": 144,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0,
+      "finalReached": 1.75,
+      "finalIdle": 1.7569444444444444
+    },
+    {
+      "authoritative": false,
+      "scenario": "gap120",
+      "fps": 144,
+      "midIdleSeconds": 0.013888888888888888,
+      "midStationaryRunSeconds": 0,
+      "finalReached": 1.7708333333333333,
+      "finalIdle": 1.7777777777777777
+    },
+    {
+      "authoritative": false,
+      "scenario": "gap80-refresh",
+      "fps": 144,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0,
+      "finalReached": 1.75,
+      "finalIdle": 1.7569444444444444
+    },
+    {
+      "authoritative": false,
+      "scenario": "gap200",
+      "fps": 144,
+      "midIdleSeconds": 0.09722222222222221,
+      "midStationaryRunSeconds": 0,
+      "finalReached": 1.8541666666666665,
+      "finalIdle": 1.861111111111111
+    },
+    {
+      "authoritative": false,
+      "scenario": "gap200-refresh",
+      "fps": 144,
+      "midIdleSeconds": 0.09722222222222221,
+      "midStationaryRunSeconds": 0.09722222222222221,
+      "finalReached": 1.9513888888888888,
+      "finalIdle": 1.9583333333333333
+    },
+    {
+      "authoritative": true,
+      "scenario": "regular50ms",
+      "fps": 30,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0,
+      "finalReached": 1.7333333333333334,
+      "finalIdle": 1.7666666666666666
+    },
+    {
+      "authoritative": true,
+      "scenario": "small-jitter-30ms",
+      "fps": 30,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0,
+      "finalReached": 1.7333333333333334,
+      "finalIdle": 1.7666666666666666
+    },
+    {
+      "authoritative": true,
+      "scenario": "gap80",
+      "fps": 30,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0,
+      "finalReached": 1.7333333333333334,
+      "finalIdle": 1.7666666666666666
+    },
+    {
+      "authoritative": true,
+      "scenario": "gap120",
+      "fps": 30,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0,
+      "finalReached": 1.7666666666666666,
+      "finalIdle": 1.8
+    },
+    {
+      "authoritative": true,
+      "scenario": "gap80-refresh",
+      "fps": 30,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0,
+      "finalReached": 1.7333333333333334,
+      "finalIdle": 1.7666666666666666
+    },
+    {
+      "authoritative": true,
+      "scenario": "gap200",
+      "fps": 30,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0.06666666666666667,
+      "finalReached": 1.8333333333333333,
+      "finalIdle": 1.8666666666666667
+    },
+    {
+      "authoritative": true,
+      "scenario": "gap200-refresh",
+      "fps": 30,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0.06666666666666667,
+      "finalReached": 1.8333333333333333,
+      "finalIdle": 1.8666666666666667
+    },
+    {
+      "authoritative": true,
+      "scenario": "regular50ms",
+      "fps": 60,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0,
+      "finalReached": 1.7333333333333334,
+      "finalIdle": 1.75
+    },
+    {
+      "authoritative": true,
+      "scenario": "small-jitter-30ms",
+      "fps": 60,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0,
+      "finalReached": 1.7333333333333334,
+      "finalIdle": 1.75
+    },
+    {
+      "authoritative": true,
+      "scenario": "gap80",
+      "fps": 60,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0,
+      "finalReached": 1.7333333333333334,
+      "finalIdle": 1.75
+    },
+    {
+      "authoritative": true,
+      "scenario": "gap120",
+      "fps": 60,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0.03333333333333333,
+      "finalReached": 1.7666666666666666,
+      "finalIdle": 1.7833333333333332
+    },
+    {
+      "authoritative": true,
+      "scenario": "gap80-refresh",
+      "fps": 60,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0,
+      "finalReached": 1.7333333333333334,
+      "finalIdle": 1.75
+    },
+    {
+      "authoritative": true,
+      "scenario": "gap200",
+      "fps": 60,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0.1,
+      "finalReached": 1.8333333333333333,
+      "finalIdle": 1.8499999999999999
+    },
+    {
+      "authoritative": true,
+      "scenario": "gap200-refresh",
+      "fps": 60,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0.1,
+      "finalReached": 1.8333333333333333,
+      "finalIdle": 1.8499999999999999
+    },
+    {
+      "authoritative": true,
+      "scenario": "regular50ms",
+      "fps": 144,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0,
+      "finalReached": 1.75,
+      "finalIdle": 1.7569444444444444
+    },
+    {
+      "authoritative": true,
+      "scenario": "small-jitter-30ms",
+      "fps": 144,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0,
+      "finalReached": 1.75,
+      "finalIdle": 1.7569444444444444
+    },
+    {
+      "authoritative": true,
+      "scenario": "gap80",
+      "fps": 144,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0,
+      "finalReached": 1.75,
+      "finalIdle": 1.7569444444444444
+    },
+    {
+      "authoritative": true,
+      "scenario": "gap120",
+      "fps": 144,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0.013888888888888888,
+      "finalReached": 1.7708333333333333,
+      "finalIdle": 1.7777777777777777
+    },
+    {
+      "authoritative": true,
+      "scenario": "gap80-refresh",
+      "fps": 144,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0,
+      "finalReached": 1.75,
+      "finalIdle": 1.7569444444444444
+    },
+    {
+      "authoritative": true,
+      "scenario": "gap200",
+      "fps": 144,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0.09722222222222221,
+      "finalReached": 1.8541666666666665,
+      "finalIdle": 1.861111111111111
+    },
+    {
+      "authoritative": true,
+      "scenario": "gap200-refresh",
+      "fps": 144,
+      "midIdleSeconds": 0,
+      "midStationaryRunSeconds": 0.09722222222222221,
+      "finalReached": 1.8541666666666665,
+      "finalIdle": 1.861111111111111
+    }
+  ]
+}

@@ -26,6 +26,9 @@ internal sealed class BufferedActorMotion
     internal BufferedActorMotion(float speed) => SetSpeed(speed);
     internal void SetSpeed(float speed)
     { if(!float.IsFinite(speed)||speed<=0||speed>100)throw new ArgumentOutOfRangeException(nameof(speed));_speed=speed; }
+    // Opt-in lifecycle hooks: no position changes and legacy Push/Step behavior untouched.
+    internal void SetAuthoritativeActive(bool active) => _networkMoving=active;
+    internal void BeginAuthoritativeCommand() { if(_points.Count==0){_started=false;_wait=0;} }
     internal void Reset(Vector3 point, bool moving)
     {
         _points.Clear(); Position=Latest=point;_initialized=true;_networkMoving=moving;

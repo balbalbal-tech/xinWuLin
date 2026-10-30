@@ -105,7 +105,7 @@ public partial class ActorView : Node3D
         var delta=point-DesiredPosition;
         if(!dead&&MovementMayFace&&_snapshotMotion is null&&_initializedPosition&&!snap&&delta.LengthSquared()>.00002f){_desiredHeading=Mathf.Atan2(-delta.X,-delta.Z);}
         DesiredPosition=point;_moving=moving;
-        _snapshotMotion?.Push(new(point.X,point.Y,point.Z),moving,snap||dead);
+        _snapshotMotion?.Push(new(point.X,point.Y,point.Z),AuthoritativeNetworkMoving(moving),snap||dead);
         if(!_initializedPosition||snap||Position.DistanceSquaredTo(point)>100)Position=point;_initializedPosition=true;
         if(dead!=Dead){Dead=dead;_actionTime=dead?999:0;Play(dead?"death":"idle");}
     }
@@ -257,6 +257,7 @@ public partial class ActorView : Node3D
     public override void _Process(double delta)
     {
         TickConfiguredIdleAnimation(delta);
+        TickAuthoritativeMotion(delta);
         if(_predictedMotion is not null)
         {
             var before=Position;var pose=_predictedMotion(delta,checked((long)Engine.GetProcessFrames()));
@@ -273,7 +274,7 @@ public partial class ActorView : Node3D
             // NEW configured hero opt-in: replayed points own displayed motion.
             // Once caught up, do not keep running in place on the last packet's
             // inferred moving flag. Other buffered actor modes retain old policy.
-            _moving=(_snapshotLocomotionStopsWhenCaughtUp
+            _moving=AuthoritativeLocomotion(_snapshotLocomotionStopsWhenCaughtUp
                 ? _snapshotMotion.PendingPoints>0||_snapshotMotion.IsMoving
                 : _snapshotMotion.WantsLocomotion)&&!Dead;
             if(MovementMayFace&&tangent.LengthSquared()>1e-10f)
