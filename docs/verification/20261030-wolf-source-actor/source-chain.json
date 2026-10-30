@@ -1,0 +1,162 @@
+{
+  "dataAuthority": "NEW-retained-client-data-not-original-authority",
+  "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+  "populationSource": "recovery-2350/integration-task-tracker-owner/stage/config/new-configured-world/population.packed.v1.json",
+  "populationDecodedSha256": "0cc8f13dd07f5bd1923fb9e1c5cc66f4f0c826708b14b8110aab26b4933f9816",
+  "defaultMap25WolfCount": 0,
+  "prototype1185Maps": [
+    3,
+    5,
+    9,
+    34,
+    35
+  ],
+  "entity": {
+    "entityId": 100013645,
+    "sourceId": 13645,
+    "clientMapId": 3,
+    "prototypeId": 1185,
+    "modelId": 4060,
+    "name": "小土狼",
+    "role": "Monster",
+    "x": 46.21910095214844,
+    "y": 0.0,
+    "z": 16.25979995727539,
+    "heading": 180.0,
+    "provenance": "NEW-authoring:retained-worlddb:53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7:creature_spawn:13645",
+    "respawn": true,
+    "destinationMapId": null,
+    "arrivalPointId": null,
+    "arrivalX": null,
+    "arrivalZ": null,
+    "sourceTable": "creature_spawn",
+    "sourceRecordSha256": "5445d315895bff0e505f6ba1949a90dd194cc352c8edb1b291d702fddfd83f8f",
+    "sourceElite": 6,
+    "sourceRace": 2,
+    "modelSfx": "",
+    "placementPolicy": "NEW-retained-client-row-placement-v1",
+    "sourceMapType": 1,
+    "destinationMapType": null
+  },
+  "registry": {
+    "entityId": 100013645,
+    "spawnId": 13645,
+    "mapId": 3,
+    "sourceMapType": 1,
+    "runtimeMapId": 1000003,
+    "prototypeId": 1185,
+    "modelId": 4060,
+    "role": "Monster",
+    "sourceTable": "creature_spawn",
+    "binarySpawnRowSha256": "5445d315895bff0e505f6ba1949a90dd194cc352c8edb1b291d702fddfd83f8f",
+    "canonicalDecodedSpawnSha256": "c723e3f7357e511b3d07db21a5e000f851c64721d05c900b4820e2635e16f8e9",
+    "binaryPrototypeRowSha256": "9bc26dbbe5f0d972b1d8c8afea1fb9236089c1f43ba94dd868ca611913b33364",
+    "canonicalDecodedPrototypeSha256": "1fd149e4029dd0f1a3e587b8317d6758890d3fe6848ae9dc5d913589f1443b5d",
+    "x": 46.21910095214844,
+    "y": 0.0,
+    "z": 16.25979995727539,
+    "heading": 180.0,
+    "respawn": true,
+    "placeholder": false,
+    "sourceLevel": 0,
+    "sourceRound": 0,
+    "sourceStageIndex": 0,
+    "sourceTrait": 0,
+    "sourceIdleType": 0,
+    "sourceWayPointId": 0,
+    "sourceCharRace": 2,
+    "sourceCharElite": 6,
+    "sourceJoinCombat": true,
+    "sourceUndead": false,
+    "sourceLossless": false,
+    "sourceActivity": false,
+    "sourceClientInvisible": false,
+    "sourceOutCombatRevive": true
+  },
+  "originalResourceManifestRow": {
+    "id": "monster_10021",
+    "scene": "res://assets/characters/monster_10021.gltf",
+    "vertices": 414,
+    "triangles": 552,
+    "skin_count": 1,
+    "animations": {
+      "idle": {
+        "source": "Assets/Resources/stand_513.anim",
+        "duration": 1.0,
+        "tracks": 101,
+        "unmatched_paths": [],
+        "loop": true
+      },
+      "run": {
+        "source": "Assets/Resources/walk_319.anim",
+        "duration": 1.0,
+        "tracks": 101,
+        "unmatched_paths": [],
+        "loop": true
+      },
+      "attack": {
+        "source": "Assets/Resources/act_272.anim",
+        "duration": 1.0,
+        "tracks": 101,
+        "unmatched_paths": [],
+        "loop": false
+      },
+      "hurt": {
+        "source": "Assets/Resources/hit_179.anim",
+        "duration": 1.0,
+        "tracks": 101,
+        "unmatched_paths": [],
+        "loop": false
+      },
+      "death": {
+        "source": "Assets/Resources/die_265.anim",
+        "duration": 1.0,
+        "tracks": 101,
+        "unmatched_paths": [],
+        "loop": false
+      }
+    },
+    "warnings": [],
+    "source_files": [
+      "Assets/AssetUse/Monster/monster_10021.prefab",
+      "Assets/Material/monster_10021.mat",
+      "Assets/Mesh/monster_10020.asset",
+      "Assets/Resources/act_272.anim",
+      "Assets/Resources/die_265.anim",
+      "Assets/Resources/hit_179.anim",
+      "Assets/Resources/stand_513.anim",
+      "Assets/Resources/walk_319.anim",
+      "Assets/Texture2D/monster_10021.png"
+    ],
+    "buffer_bytes": 345268,
+    "coordinates": "Unity left-handed converted to glTF/Godot by reflecting Z; transforms and inverse bind matrices preserved. Native model height approx 1.2m for players; caller owns world scale.",
+    "kind": "skinned_prefab"
+  },
+  "frozenResourceRef": "49cd761",
+  "assets": [
+    {
+      "path": "assets/characters/manifest.json",
+      "bytes": 1668151,
+      "sha256": "3d924f93fe26061c061cd96fe5d41f19c6d6d333d3b9860154e76943a8df058a",
+      "gitBlob": "048f41359d6f356e250687a5ec260afea2e28e82"
+    },
+    {
+      "path": "assets/characters/monster_10021.gltf",
+      "bytes": 197436,
+      "sha256": "51691353084cae527a367e2c71d5364ad2d482501eacbe81a9b571ebadb07797",
+      "gitBlob": "d7133e3bfefaedb5d5837ea3178ac1307c9ae894"
+    },
+    {
+      "path": "assets/characters/monster_10021.bin",
+      "bytes": 345268,
+      "sha256": "25353ce566ba6e80b8a1975678831a7a2299c106d773c8691863f594b1a82221",
+      "gitBlob": "7d4189a654963a0e8f1dca627e231e4d6473d43b"
+    },
+    {
+      "path": "assets/characters/textures/e9efb7dba5d09805.png",
+      "bytes": 22851,
+      "sha256": "e9efb7dba5d09805b524775b954cc9b36d16c237c68650f5fcbeb5b358c26129",
+      "gitBlob": "884655bcd3ac727304f25851bd490c12d6e22e3d"
+    }
+  ]
+}

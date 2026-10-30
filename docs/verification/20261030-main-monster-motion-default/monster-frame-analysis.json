@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "checks": 70,
+  "frames": 213,
+  "movingAliveFrames": 59,
+  "movingAliveZeroStepFrames": 3,
+  "visibleRunAliveFrames": 52,
+  "visibleRunAliveZeroStepFrames": 3,
+  "sameOwnerFramePairs": 211,
+  "maxSameOwnerRenderStep": 0.2882570399383181,
+  "maxStepDividedByObservedDelta": 2.0001841706186436,
+  "meanSameOwnerRenderStep": 0.018459025062933013,
+  "maxDisplayedHorizontalDistanceFromLatestAdmittedEndpoint": 0.40474503531733463,
+  "maxActorVsLatestAuthoritativeHeadingDegrees": 39.668886014486986,
+  "scopeExclusion": "epoch/lifeSequence/entityGeneration/LifeId changes excluded from step statistics",
+  "note": "Actual process samples; no artificial latency; input policy identical but live scheduling/packet timing not bit-identical. Lag/zero startup preserved. Raw pose is authority, displayed segment position is presentation only."
+}

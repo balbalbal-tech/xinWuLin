@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "checks": 61,
+  "roots": 26,
+  "hits": [
+    {
+      "root": 14,
+      "poseRevision": 1,
+      "targetHP": 75,
+      "ownerXZ": [
+        60.70430374145508,
+        -26.289724349975586
+      ],
+      "targetXZ": [
+        60.6067008972168,
+        -25.093700408935547
+      ]
+    },
+    {
+      "root": 23,
+      "poseRevision": 5,
+      "targetHP": 50,
+      "ownerXZ": [
+        61.307010650634766,
+        -26.528371810913086
+      ],
+      "targetXZ": [
+        60.97288273626559,
+        -25.795942755109653
+      ]
+    }
+  ],
+  "lifeTransitions": [
+    [
+      24,
+      100,
+      75,
+      1
+    ]
+  ],
+  "clickRenderGap": 0.169361623142828,
+  "clickAuthorityDistance": 1.7692567144644173,
+  "issuedAuthorityDistance": 0.8050427224351536,
+  "finalPlayerHP": 75,
+  "finalTargetHP": 50,
+  "xp": 0,
+  "scope": "Actual Main lagged rendered-monster second click triggers actual approach then authority-pose5 hit. Two accepted RuntimeHit mutations independently match pre-root owner position and target pose revision/coordinates. Click/render metrics are Main observations; no use of rendered coordinates as hit authority. No original nonce/token/lease reads or inner canonical digest reimplementation."
+}

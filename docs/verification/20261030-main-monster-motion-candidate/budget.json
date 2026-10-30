@@ -1,0 +1,27 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 48.42,
+  "peak_group_rss_kib": 2496776,
+  "peak_process_rss_kib": 2000412,
+  "command": [
+    "python",
+    "recovery-2350/client/main-monster-motion-candidate-probe/replay.py",
+    "--repo",
+    "recovery-2350/client/monster-segment-main/stage",
+    "--config-repo",
+    "recovery-2350/integration-task-tracker-owner/stage",
+    "--client-resources",
+    "recovery-2350/client/main-npc-resources",
+    "--map-resources",
+    "recovery-2350/assets-restore/client",
+    "--quest-resources",
+    "recovery-2350/ui-npc-resource/client",
+    "--host-dll-directory",
+    "recovery-2350/integration-task-tracker-owner/stage/server-business/Online/bin/Debug/net8.0",
+    "--work",
+    "recovery-2350/client/main-monster-motion-candidate-run1",
+    "--port",
+    "19092"
+  ]
+}

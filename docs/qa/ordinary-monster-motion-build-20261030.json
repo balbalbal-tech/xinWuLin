@@ -1,0 +1,14 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 4.26,
+  "peak_group_rss_kib": 335104,
+  "peak_process_rss_kib": 322812,
+  "command": [
+    "bash",
+    "-c",
+    "dotnet build \"$RECOVERY_ROOT/client/monster-motion-observation/SourceActorProbe.csproj\" --source \"$GODOT_NUGET_SOURCE\" -p:ClientAssembly=\"$MOTION_CLIENT/Jianxia2.Client.dll\" -p:ClientAssemblyDirectory=\"$MOTION_CLIENT\" -m:1 -p:UseSharedCompilation=false --nologo -v:q && \"$GODOT_BIN\" --headless --path \"$RECOVERY_ROOT/client/monster-motion-observation\" --quit-after 240"
+  ],
+  "checks": 119,
+  "sourceSha256": "2c64290ab9824d0486a53a8df9447600c6152f6d54c6d22d323111f04f2e746f"
+}

@@ -1,0 +1,4592 @@
+{
+  "passed": false,
+  "error": "System.Exception: actual player died during actual pursued target has nonzero visual lag and requires approach\n   at MainMap1Probe.Wait(Func\u00601 condition, Double seconds, String label, Boolean allowExpectedDeath) in /workspace/scratch/82170c2f696a/recovery-2350/client/main-monster-lag-attack-run2/client/MainMap1Probe.cs:line 77\n   at MainMap1Probe._Ready() in /workspace/scratch/82170c2f696a/recovery-2350/client/main-monster-lag-attack-run2/client/MainMap1Probe.cs:line 292",
+  "seconds": 21.36,
+  "classification": "actual-product-Main-optin-monster-lag-real-second-click-auto-approach-authoritative-hit-headless",
+  "checks": [
+    "actual fresh map1/life100/source pose1 admitted",
+    "actual Main selects original male1011",
+    "normal source binding mutually negotiated without old generic mode",
+    "exact requested/default mode negotiation",
+    "candidate actual Main public Export enables admitted segment replay",
+    "actual source1087 renders original monster10001",
+    "native NPC corridor offers clear pointer waypoint",
+    "ground input does not hit another product target: npc1201-native-leg-0",
+    "on-screen actual input: npc1201-native-leg-0",
+    "window event transforms back to intended viewport point",
+    "native NPC corridor offers clear pointer waypoint",
+    "ground input does not hit another product target: npc1201-native-leg-1",
+    "on-screen actual input: npc1201-native-leg-1",
+    "window event transforms back to intended viewport point",
+    "native NPC corridor offers clear pointer waypoint",
+    "ground input does not hit another product target: npc1201-native-leg-2",
+    "on-screen actual input: npc1201-native-leg-2",
+    "window event transforms back to intended viewport point",
+    "native NPC corridor offers clear pointer waypoint",
+    "ground input does not hit another product target: npc1201-native-leg-3",
+    "on-screen actual input: npc1201-native-leg-3",
+    "window event transforms back to intended viewport point",
+    "native NPC corridor offers clear pointer waypoint",
+    "ground input does not hit another product target: npc1201-native-leg-4",
+    "on-screen actual input: npc1201-native-leg-4",
+    "window event transforms back to intended viewport point",
+    "native NPC corridor offers clear pointer waypoint",
+    "ground input does not hit another product target: npc1201-native-leg-5",
+    "on-screen actual input: npc1201-native-leg-5",
+    "window event transforms back to intended viewport point",
+    "native NPC corridor offers clear pointer waypoint",
+    "ground input does not hit another product target: npc1201-native-leg-6",
+    "on-screen actual input: npc1201-native-leg-6",
+    "window event transforms back to intended viewport point",
+    "native NPC corridor offers clear pointer waypoint",
+    "ground input does not hit another product target: npc1201-native-leg-7",
+    "on-screen actual input: npc1201-native-leg-7",
+    "window event transforms back to intended viewport point",
+    "native NPC corridor offers clear pointer waypoint",
+    "ground input does not hit another product target: npc1201-native-leg-8",
+    "on-screen actual input: npc1201-native-leg-8",
+    "window event transforms back to intended viewport point",
+    "native NPC corridor offers clear pointer waypoint",
+    "ground input does not hit another product target: npc1201-native-leg-9",
+    "on-screen actual input: npc1201-native-leg-9",
+    "window event transforms back to intended viewport point",
+    "real walk reaches close monster view proximity",
+    "on-screen actual input: actual1087 monster left click",
+    "window event transforms back to intended viewport point",
+    "real Escape cancels auto-repeat intent",
+    "ground input does not hit another product target: actual retreat triggers original monster pursuit",
+    "on-screen actual input: actual retreat triggers original monster pursuit",
+    "window event transforms back to intended viewport point",
+    "ground input does not hit another product target: actual lateral direction change during monster pursuit",
+    "on-screen actual input: actual lateral direction change during monster pursuit",
+    "window event transforms back to intended viewport point"
+  ],
+  "requests": [
+    {
+      "Version": 1,
+      "RequestSequence": 1,
+      "MapId": 1,
+      "MapEpoch": 2,
+      "WorldRevision": 13,
+      "EntityId": 100013186,
+      "Generation": 1,
+      "TargetRevision": 1,
+      "RuntimePoseRevision": 1
+    }
+  ],
+  "events": [
+    {
+      "at": 9.704,
+      "kind": "pose",
+      "value": {
+        "revision": 1,
+        "pose": {
+          "EntityId": 100013186,
+          "Generation": 1,
+          "LifeId": "99ebe32ac17740249e109ca01936f937:100013186:1",
+          "TargetRevision": 1,
+          "X": 60.6067008972168,
+          "Y": 0,
+          "Z": -25.093700408935547,
+          "Heading": 90,
+          "Moving": false
+        },
+        "clip": "idle",
+        "actor": {
+          "X": 60.6067,
+          "Y": 0.29,
+          "Z": 25.0937
+        },
+        "player": {
+          "X": 61.86667251586914,
+          "Z": -40.533334732055664
+        },
+        "playerHp": 100
+      }
+    },
+    {
+      "at": 9.744,
+      "kind": "check",
+      "value": "actual fresh map1/life100/source pose1 admitted"
+    },
+    {
+      "at": 9.748,
+      "kind": "actual-npc-model",
+      "value": {
+        "Target": 100013186,
+        "ModelPath": "res://assets/characters/monster_10001.gltf",
+        "SourceMeshCount": 3
+      }
+    },
+    {
+      "at": 9.748,
+      "kind": "check",
+      "value": "actual Main selects original male1011"
+    },
+    {
+      "at": 9.748,
+      "kind": "mount",
+      "value": {
+        "map": 10001,
+        "entities": 275,
+        "fallbacks": 65,
+        "epoch": 2,
+        "instance": "99ebe32ac17740249e109ca01936f937"
+      }
+    },
+    {
+      "at": 9.752,
+      "kind": "check",
+      "value": "normal source binding mutually negotiated without old generic mode"
+    },
+    {
+      "at": 9.752,
+      "kind": "normal-full-composite",
+      "value": {
+        "identity": "1d8485d0c6335f64484a2547c96a2a44e8fb220057d4c82a3c9cbc3224a860f1",
+        "talkIdentity": "034e6423e17dd06eb3f044d09b91c8acdadef73108f8c99ac96265014fcd7b65",
+        "killIdentity": "1d8485d0c6335f64484a2547c96a2a44e8fb220057d4c82a3c9cbc3224a860f1"
+      }
+    },
+    {
+      "at": 9.752,
+      "kind": "check",
+      "value": "exact requested/default mode negotiation"
+    },
+    {
+      "at": 9.752,
+      "kind": "check",
+      "value": "candidate actual Main public Export enables admitted segment replay"
+    },
+    {
+      "at": 9.752,
+      "kind": "check",
+      "value": "actual source1087 renders original monster10001"
+    },
+    {
+      "at": 9.76,
+      "kind": "native-npc-route",
+      "value": {
+        "id": 100013186,
+        "x": 60.6067008972168,
+        "z": -25.093700408935547,
+        "points": [
+          {
+            "X": 60.6067,
+            "Y": 0,
+            "Z": -25.0937
+          }
+        ]
+      }
+    },
+    {
+      "at": 9.764,
+      "kind": "native-route-length",
+      "value": {
+        "id": 100013186,
+        "length": 15.490959831833475,
+        "legs": 10
+      }
+    },
+    {
+      "at": 9.896,
+      "kind": "check",
+      "value": "native NPC corridor offers clear pointer waypoint"
+    },
+    {
+      "at": 9.956,
+      "kind": "check",
+      "value": "ground input does not hit another product target: npc1201-native-leg-0"
+    },
+    {
+      "at": 9.956,
+      "kind": "ground-goal",
+      "value": {
+        "label": "npc1201-native-leg-0",
+        "x": 62.46167488098145,
+        "z": -39.24669853846232,
+        "before": 2
+      }
+    },
+    {
+      "at": 9.96,
+      "kind": "check",
+      "value": "on-screen actual input: npc1201-native-leg-0"
+    },
+    {
+      "at": 9.96,
+      "kind": "input",
+      "value": {
+        "label": "npc1201-native-leg-0",
+        "x": 796.5002,
+        "y": 284.57574,
+        "windowX": 35.40001,
+        "windowY": 24.647812,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 10.02,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "npc1201-native-leg-0",
+        "x": 796.5002,
+        "y": 284.57574
+      }
+    },
+    {
+      "at": 10.024,
+      "kind": "input-state",
+      "value": {
+        "label": "npc1201-native-leg-0 before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(796.5002, 284.57574)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 10.028,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 10.032,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 796.5002,
+        "y": 284.57574
+      }
+    },
+    {
+      "at": 10.12,
+      "kind": "input-state",
+      "value": {
+        "label": "npc1201-native-leg-0 after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(796.5002, 284.57574)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 2,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 10.196,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 57,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 3,
+          "MotionSequence": 2,
+          "CommandSequence": 1,
+          "Phase": 1,
+          "X": 61.90292263341114,
+          "Z": -40.45494724603232
+        },
+        "clip": "idle",
+        "pending": 1,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 10.212,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 796.5002,
+        "y": 284.57574
+      }
+    },
+    {
+      "at": 10.216,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 796.5002,
+        "y": 284.57574
+      }
+    },
+    {
+      "at": 10.24,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 58,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 3,
+          "MotionSequence": 4,
+          "CommandSequence": 1,
+          "Phase": 1,
+          "X": 62.107218443485976,
+          "Z": -40.01317667967995
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 10.276,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 59,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 3,
+          "MotionSequence": 5,
+          "CommandSequence": 1,
+          "Phase": 1,
+          "X": 62.21905392909734,
+          "Z": -39.77134291031031
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 10.308,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 60,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 3,
+          "MotionSequence": 6,
+          "CommandSequence": 1,
+          "Phase": 1,
+          "X": 62.34684766988328,
+          "Z": -39.49500090788446
+        },
+        "clip": "run",
+        "pending": 4,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 10.372,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 62,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 3,
+          "MotionSequence": 8,
+          "CommandSequence": 1,
+          "Phase": 2,
+          "X": 62.461673736572266,
+          "Z": -39.246700286865234
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": false,
+        "HoldRun": false,
+        "Terminal": true,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 10.588,
+      "kind": "check",
+      "value": "native NPC corridor offers clear pointer waypoint"
+    },
+    {
+      "at": 10.64,
+      "kind": "check",
+      "value": "ground input does not hit another product target: npc1201-native-leg-1"
+    },
+    {
+      "at": 10.64,
+      "kind": "ground-goal",
+      "value": {
+        "label": "npc1201-native-leg-1",
+        "x": 61.65667724609375,
+        "z": -37.96006234486898,
+        "before": 3
+      }
+    },
+    {
+      "at": 10.64,
+      "kind": "check",
+      "value": "on-screen actual input: npc1201-native-leg-1"
+    },
+    {
+      "at": 10.64,
+      "kind": "input",
+      "value": {
+        "label": "npc1201-native-leg-1",
+        "x": 616.5902,
+        "y": 284.381,
+        "windowX": 27.40401,
+        "windowY": 24.639156,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 10.672,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "npc1201-native-leg-1",
+        "x": 616.5004,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 10.672,
+      "kind": "input-state",
+      "value": {
+        "label": "npc1201-native-leg-1 before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(616.5005, 284.57526)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 10.672,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 10.672,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 616.5005,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 10.752,
+      "kind": "input-state",
+      "value": {
+        "label": "npc1201-native-leg-1 after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(616.5005, 284.57526)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 3,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 10.776,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 68,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 4,
+          "MotionSequence": 10,
+          "CommandSequence": 2,
+          "Phase": 1,
+          "X": 62.383507033247234,
+          "Z": -39.12176542907929
+        },
+        "clip": "idle",
+        "pending": 1,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 10.788,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 616.5005,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 10.788,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 616.5005,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 10.804,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 69,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 4,
+          "MotionSequence": 11,
+          "CommandSequence": 2,
+          "Phase": 1,
+          "X": 62.25022060589667,
+          "Z": -38.90873200004241
+        },
+        "clip": "run",
+        "pending": 2,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 10.828,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 70,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 4,
+          "MotionSequence": 12,
+          "CommandSequence": 2,
+          "Phase": 1,
+          "X": 62.16170811643096,
+          "Z": -38.76726133781304
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 10.884,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 72,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 4,
+          "MotionSequence": 13,
+          "CommandSequence": 2,
+          "Phase": 1,
+          "X": 62.00024497967361,
+          "Z": -38.50919270794423
+        },
+        "clip": "run",
+        "pending": 4,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 10.94,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 74,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 4,
+          "MotionSequence": 14,
+          "CommandSequence": 2,
+          "Phase": 1,
+          "X": 61.83216968118981,
+          "Z": -38.24055577405578
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 10.972,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 75,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 4,
+          "MotionSequence": 15,
+          "CommandSequence": 2,
+          "Phase": 1,
+          "X": 61.67147009914849,
+          "Z": -37.98370754361282
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 11.032,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 77,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 4,
+          "MotionSequence": 17,
+          "CommandSequence": 2,
+          "Phase": 2,
+          "X": 61.65667724609375,
+          "Z": -37.96006393432617
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": false,
+        "HoldRun": false,
+        "Terminal": true,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 11.236,
+      "kind": "check",
+      "value": "native NPC corridor offers clear pointer waypoint"
+    },
+    {
+      "at": 11.292,
+      "kind": "check",
+      "value": "ground input does not hit another product target: npc1201-native-leg-2"
+    },
+    {
+      "at": 11.292,
+      "kind": "ground-goal",
+      "value": {
+        "label": "npc1201-native-leg-2",
+        "x": 61.551679611206055,
+        "z": -36.673426151275635,
+        "before": 4
+      }
+    },
+    {
+      "at": 11.292,
+      "kind": "check",
+      "value": "on-screen actual input: npc1201-native-leg-2"
+    },
+    {
+      "at": 11.292,
+      "kind": "input",
+      "value": {
+        "label": "npc1201-native-leg-2",
+        "x": 706.2676,
+        "y": 284.20297,
+        "windowX": 31.389671,
+        "windowY": 24.631245,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 11.324,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "npc1201-native-leg-2",
+        "x": 706.50055,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 11.324,
+      "kind": "input-state",
+      "value": {
+        "label": "npc1201-native-leg-2 before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(706.50055, 284.57526)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 11.324,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 11.324,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 706.50055,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 11.412,
+      "kind": "input-state",
+      "value": {
+        "label": "npc1201-native-leg-2 after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(706.50055, 284.57526)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 4,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 11.44,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 83,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 5,
+          "MotionSequence": 19,
+          "CommandSequence": 3,
+          "Phase": 1,
+          "X": 61.6489472061224,
+          "Z": -37.865338647242275
+        },
+        "clip": "idle",
+        "pending": 1,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 11.452,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 706.50055,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 11.452,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 706.50055,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 11.472,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 84,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 5,
+          "MotionSequence": 20,
+          "CommandSequence": 3,
+          "Phase": 1,
+          "X": 61.62850119820902,
+          "Z": -37.61478962337018
+        },
+        "clip": "run",
+        "pending": 2,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 11.5,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 85,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 5,
+          "MotionSequence": 21,
+          "CommandSequence": 3,
+          "Phase": 1,
+          "X": 61.613206889752185,
+          "Z": -37.42737044252595
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 11.548,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 87,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 5,
+          "MotionSequence": 22,
+          "CommandSequence": 3,
+          "Phase": 1,
+          "X": 61.58881589414199,
+          "Z": -37.1284788365316
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 11.612,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 89,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 5,
+          "MotionSequence": 23,
+          "CommandSequence": 3,
+          "Phase": 1,
+          "X": 61.563175050882755,
+          "Z": -36.81427137475832
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 11.64,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 90,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 5,
+          "MotionSequence": 25,
+          "CommandSequence": 3,
+          "Phase": 2,
+          "X": 61.55168151855469,
+          "Z": -36.67342758178711
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": false,
+        "HoldRun": false,
+        "Terminal": true,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 11.832,
+      "kind": "check",
+      "value": "native NPC corridor offers clear pointer waypoint"
+    },
+    {
+      "at": 11.88,
+      "kind": "check",
+      "value": "ground input does not hit another product target: npc1201-native-leg-3"
+    },
+    {
+      "at": 11.88,
+      "kind": "ground-goal",
+      "value": {
+        "label": "npc1201-native-leg-3",
+        "x": 61.44668197631836,
+        "z": -35.38678995768229,
+        "before": 5
+      }
+    },
+    {
+      "at": 11.88,
+      "kind": "check",
+      "value": "on-screen actual input: npc1201-native-leg-3"
+    },
+    {
+      "at": 11.88,
+      "kind": "input",
+      "value": {
+        "label": "npc1201-native-leg-3",
+        "x": 705.25037,
+        "y": 269.26254,
+        "windowX": 31.344461,
+        "windowY": 23.967224,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 11.908,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "npc1201-native-leg-3",
+        "x": 706.50006,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 11.908,
+      "kind": "input-state",
+      "value": {
+        "label": "npc1201-native-leg-3 before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(706.50006, 284.57526)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 11.908,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 11.908,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 706.50006,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 11.988,
+      "kind": "input-state",
+      "value": {
+        "label": "npc1201-native-leg-3 after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(706.50006, 284.57526)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 5,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 12.02,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 96,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 6,
+          "MotionSequence": 27,
+          "CommandSequence": 4,
+          "Phase": 1,
+          "X": 61.53830870871645,
+          "Z": -36.50956074097037
+        },
+        "clip": "idle",
+        "pending": 1,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 12.032,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 706.50006,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 12.032,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 706.50006,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 12.048,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 97,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 6,
+          "MotionSequence": 28,
+          "CommandSequence": 4,
+          "Phase": 1,
+          "X": 61.5141564273653,
+          "Z": -36.21360513467644
+        },
+        "clip": "run",
+        "pending": 2,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 12.076,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 98,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 6,
+          "MotionSequence": 29,
+          "CommandSequence": 4,
+          "Phase": 1,
+          "X": 61.49905757846801,
+          "Z": -36.02858787213431
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 12.128,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 100,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 6,
+          "MotionSequence": 30,
+          "CommandSequence": 4,
+          "Phase": 1,
+          "X": 61.47400656762329,
+          "Z": -35.721619474613846
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 12.18,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 102,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 6,
+          "MotionSequence": 31,
+          "CommandSequence": 4,
+          "Phase": 1,
+          "X": 61.44824548822316,
+          "Z": -35.40595008662492
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 12.24,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 104,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 6,
+          "MotionSequence": 33,
+          "CommandSequence": 4,
+          "Phase": 2,
+          "X": 61.44668197631836,
+          "Z": -35.38679122924805
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": false,
+        "HoldRun": false,
+        "Terminal": true,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 12.456,
+      "kind": "check",
+      "value": "native NPC corridor offers clear pointer waypoint"
+    },
+    {
+      "at": 12.512,
+      "kind": "check",
+      "value": "ground input does not hit another product target: npc1201-native-leg-4"
+    },
+    {
+      "at": 12.512,
+      "kind": "ground-goal",
+      "value": {
+        "label": "npc1201-native-leg-4",
+        "x": 61.341684341430664,
+        "z": -34.10015376408895,
+        "before": 6
+      }
+    },
+    {
+      "at": 12.512,
+      "kind": "check",
+      "value": "on-screen actual input: npc1201-native-leg-4"
+    },
+    {
+      "at": 12.512,
+      "kind": "input",
+      "value": {
+        "label": "npc1201-native-leg-4",
+        "x": 706.50006,
+        "y": 284.57526,
+        "windowX": 31.400003,
+        "windowY": 24.647789,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 12.544,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "npc1201-native-leg-4",
+        "x": 706.50006,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 12.544,
+      "kind": "input-state",
+      "value": {
+        "label": "npc1201-native-leg-4 before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(706.50006, 284.57526)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 12.544,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 12.544,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 706.50006,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 12.624,
+      "kind": "input-state",
+      "value": {
+        "label": "npc1201-native-leg-4 after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(706.50006, 284.57526)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 6,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 12.656,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 110,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 7,
+          "MotionSequence": 35,
+          "CommandSequence": 5,
+          "Phase": 1,
+          "X": 61.429781885762104,
+          "Z": -35.17970203240244
+        },
+        "clip": "idle",
+        "pending": 1,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 12.668,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 706.50006,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 12.668,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 706.50006,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 12.684,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 111,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 7,
+          "MotionSequence": 36,
+          "CommandSequence": 5,
+          "Phase": 1,
+          "X": 61.40711878379389,
+          "Z": -34.90199443261144
+        },
+        "clip": "run",
+        "pending": 2,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 12.712,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 112,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 7,
+          "MotionSequence": 37,
+          "CommandSequence": 5,
+          "Phase": 1,
+          "X": 61.392479421509705,
+          "Z": -34.72260759632957
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 12.764,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 114,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 7,
+          "MotionSequence": 38,
+          "CommandSequence": 5,
+          "Phase": 1,
+          "X": 61.36671307046931,
+          "Z": -34.4068736110686
+        },
+        "clip": "run",
+        "pending": 4,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 12.824,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 116,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 7,
+          "MotionSequence": 39,
+          "CommandSequence": 5,
+          "Phase": 1,
+          "X": 61.3420467765212,
+          "Z": -34.10461943166826
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 12.884,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 118,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 7,
+          "MotionSequence": 41,
+          "CommandSequence": 5,
+          "Phase": 2,
+          "X": 61.34168243408203,
+          "Z": -34.100154876708984
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": false,
+        "HoldRun": false,
+        "Terminal": true,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 13.068,
+      "kind": "check",
+      "value": "native NPC corridor offers clear pointer waypoint"
+    },
+    {
+      "at": 13.136,
+      "kind": "check",
+      "value": "ground input does not hit another product target: npc1201-native-leg-5"
+    },
+    {
+      "at": 13.136,
+      "kind": "ground-goal",
+      "value": {
+        "label": "npc1201-native-leg-5",
+        "x": 61.23668670654297,
+        "z": -32.813517570495605,
+        "before": 7
+      }
+    },
+    {
+      "at": 13.136,
+      "kind": "check",
+      "value": "on-screen actual input: npc1201-native-leg-5"
+    },
+    {
+      "at": 13.136,
+      "kind": "input",
+      "value": {
+        "label": "npc1201-native-leg-5",
+        "x": 705.835,
+        "y": 276.42133,
+        "windowX": 31.370445,
+        "windowY": 24.285393,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 13.172,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "npc1201-native-leg-5",
+        "x": 706.50055,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 13.172,
+      "kind": "input-state",
+      "value": {
+        "label": "npc1201-native-leg-5 before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(706.50055, 284.57526)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 13.172,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 13.172,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 706.50055,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 13.268,
+      "kind": "input-state",
+      "value": {
+        "label": "npc1201-native-leg-5 after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(706.50055, 284.57526)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 7,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 13.296,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 123,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 8,
+          "MotionSequence": 43,
+          "CommandSequence": 6,
+          "Phase": 1,
+          "X": 61.32570706004111,
+          "Z": -33.90438979685075
+        },
+        "clip": "idle",
+        "pending": 1,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 13.312,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 706.50055,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 13.312,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 706.50055,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 13.328,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 124,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 8,
+          "MotionSequence": 45,
+          "CommandSequence": 6,
+          "Phase": 1,
+          "X": 61.29976405278352,
+          "Z": -33.58647956360457
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 13.368,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 125,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 8,
+          "MotionSequence": 46,
+          "CommandSequence": 6,
+          "Phase": 1,
+          "X": 61.28362130903679,
+          "Z": -33.38866350555079
+        },
+        "clip": "run",
+        "pending": 4,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 13.416,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 126,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 8,
+          "MotionSequence": 47,
+          "CommandSequence": 6,
+          "Phase": 1,
+          "X": 61.258522699791214,
+          "Z": -33.081100675991664
+        },
+        "clip": "run",
+        "pending": 5,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 13.504,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 128,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 8,
+          "MotionSequence": 49,
+          "CommandSequence": 6,
+          "Phase": 2,
+          "X": 61.23668670654297,
+          "Z": -32.81351852416992
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": false,
+        "HoldRun": false,
+        "Terminal": true,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 13.72,
+      "kind": "check",
+      "value": "native NPC corridor offers clear pointer waypoint"
+    },
+    {
+      "at": 13.772,
+      "kind": "check",
+      "value": "ground input does not hit another product target: npc1201-native-leg-6"
+    },
+    {
+      "at": 13.772,
+      "kind": "ground-goal",
+      "value": {
+        "label": "npc1201-native-leg-6",
+        "x": 61.13168907165527,
+        "z": -31.52688137690226,
+        "before": 8
+      }
+    },
+    {
+      "at": 13.772,
+      "kind": "check",
+      "value": "on-screen actual input: npc1201-native-leg-6"
+    },
+    {
+      "at": 13.772,
+      "kind": "input",
+      "value": {
+        "label": "npc1201-native-leg-6",
+        "x": 706.50055,
+        "y": 284.57526,
+        "windowX": 31.400024,
+        "windowY": 24.647789,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 13.8,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "npc1201-native-leg-6",
+        "x": 706.50055,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 13.8,
+      "kind": "input-state",
+      "value": {
+        "label": "npc1201-native-leg-6 before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(706.50055, 284.57526)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 13.8,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 13.8,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 706.50055,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 13.88,
+      "kind": "input-state",
+      "value": {
+        "label": "npc1201-native-leg-6 after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(706.50055, 284.57526)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 8,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 13.908,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 134,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 9,
+          "MotionSequence": 51,
+          "CommandSequence": 7,
+          "Phase": 1,
+          "X": 61.23463403856076,
+          "Z": -32.78836476498845
+        },
+        "clip": "idle",
+        "pending": 1,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 13.92,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 706.50055,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 13.92,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 706.50055,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 13.936,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 135,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 9,
+          "MotionSequence": 52,
+          "CommandSequence": 7,
+          "Phase": 1,
+          "X": 61.21131123059283,
+          "Z": -32.50256292068321
+        },
+        "clip": "run",
+        "pending": 2,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 13.96,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 136,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 9,
+          "MotionSequence": 53,
+          "CommandSequence": 7,
+          "Phase": 1,
+          "X": 61.197536955192234,
+          "Z": -32.333770495737255
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 14.012,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 138,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 9,
+          "MotionSequence": 54,
+          "CommandSequence": 7,
+          "Phase": 1,
+          "X": 61.172598080796085,
+          "Z": -32.02816508548325
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 14.064,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 140,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 9,
+          "MotionSequence": 55,
+          "CommandSequence": 7,
+          "Phase": 1,
+          "X": 61.14674512200086,
+          "Z": -31.711358322138956
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 14.124,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 142,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 9,
+          "MotionSequence": 57,
+          "CommandSequence": 7,
+          "Phase": 2,
+          "X": 61.131690979003906,
+          "Z": -31.52688217163086
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": false,
+        "HoldRun": false,
+        "Terminal": true,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 14.324,
+      "kind": "check",
+      "value": "native NPC corridor offers clear pointer waypoint"
+    },
+    {
+      "at": 14.376,
+      "kind": "check",
+      "value": "ground input does not hit another product target: npc1201-native-leg-7"
+    },
+    {
+      "at": 14.376,
+      "kind": "ground-goal",
+      "value": {
+        "label": "npc1201-native-leg-7",
+        "x": 61.02669143676758,
+        "z": -30.24024518330892,
+        "before": 9
+      }
+    },
+    {
+      "at": 14.376,
+      "kind": "check",
+      "value": "on-screen actual input: npc1201-native-leg-7"
+    },
+    {
+      "at": 14.376,
+      "kind": "input",
+      "value": {
+        "label": "npc1201-native-leg-7",
+        "x": 706.2146,
+        "y": 281.08,
+        "windowX": 31.387316,
+        "windowY": 24.492443,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 14.412,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "npc1201-native-leg-7",
+        "x": 706.50006,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 14.412,
+      "kind": "input-state",
+      "value": {
+        "label": "npc1201-native-leg-7 before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(706.50006, 284.57526)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 14.412,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 14.412,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 706.50006,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 14.492,
+      "kind": "input-state",
+      "value": {
+        "label": "npc1201-native-leg-7 after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(706.50006, 284.57526)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 9,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 14.516,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 148,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 10,
+          "MotionSequence": 59,
+          "CommandSequence": 8,
+          "Phase": 1,
+          "X": 61.12449401792405,
+          "Z": -31.438692532362623
+        },
+        "clip": "idle",
+        "pending": 1,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 14.536,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 706.50006,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 14.536,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 706.50006,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 14.552,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 149,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 10,
+          "MotionSequence": 60,
+          "CommandSequence": 8,
+          "Phase": 1,
+          "X": 61.10374009492988,
+          "Z": -31.18437950191163
+        },
+        "clip": "run",
+        "pending": 2,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 14.576,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 150,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 10,
+          "MotionSequence": 61,
+          "CommandSequence": 8,
+          "Phase": 1,
+          "X": 61.087393840729796,
+          "Z": -30.984076867883562
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 14.628,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 152,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 10,
+          "MotionSequence": 62,
+          "CommandSequence": 8,
+          "Phase": 1,
+          "X": 61.062580356693815,
+          "Z": -30.680019060450626
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 14.68,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 154,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 10,
+          "MotionSequence": 63,
+          "CommandSequence": 8,
+          "Phase": 1,
+          "X": 61.037918319781916,
+          "Z": -30.37781704563528
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 14.74,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 156,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 10,
+          "MotionSequence": 65,
+          "CommandSequence": 8,
+          "Phase": 2,
+          "X": 61.02669143676758,
+          "Z": -30.240245819091797
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": false,
+        "HoldRun": false,
+        "Terminal": true,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 14.936,
+      "kind": "check",
+      "value": "native NPC corridor offers clear pointer waypoint"
+    },
+    {
+      "at": 14.992,
+      "kind": "check",
+      "value": "ground input does not hit another product target: npc1201-native-leg-8"
+    },
+    {
+      "at": 14.992,
+      "kind": "ground-goal",
+      "value": {
+        "label": "npc1201-native-leg-8",
+        "x": 60.92169380187988,
+        "z": -28.953608989715576,
+        "before": 10
+      }
+    },
+    {
+      "at": 14.992,
+      "kind": "check",
+      "value": "on-screen actual input: npc1201-native-leg-8"
+    },
+    {
+      "at": 14.992,
+      "kind": "input",
+      "value": {
+        "label": "npc1201-native-leg-8",
+        "x": 706.50006,
+        "y": 284.57526,
+        "windowX": 31.400003,
+        "windowY": 24.647789,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 15.024,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "npc1201-native-leg-8",
+        "x": 706.50006,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 15.024,
+      "kind": "input-state",
+      "value": {
+        "label": "npc1201-native-leg-8 before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(706.50006, 284.57526)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 15.024,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 15.024,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 706.50006,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 15.1,
+      "kind": "input-state",
+      "value": {
+        "label": "npc1201-native-leg-8 after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(706.50006, 284.57526)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 10,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 15.128,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 162,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 11,
+          "MotionSequence": 67,
+          "CommandSequence": 9,
+          "Phase": 1,
+          "X": 61.02065320501729,
+          "Z": -30.166254939612582
+        },
+        "clip": "idle",
+        "pending": 1,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 15.144,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 706.50006,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 15.144,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 706.50006,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 15.168,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 163,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 11,
+          "MotionSequence": 68,
+          "CommandSequence": 9,
+          "Phase": 1,
+          "X": 60.99977423799011,
+          "Z": -29.910409652971524
+        },
+        "clip": "run",
+        "pending": 2,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 15.196,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 164,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 11,
+          "MotionSequence": 69,
+          "CommandSequence": 9,
+          "Phase": 1,
+          "X": 60.981090984149404,
+          "Z": -29.681470049396303
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 15.224,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 165,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 11,
+          "MotionSequence": 70,
+          "CommandSequence": 9,
+          "Phase": 1,
+          "X": 60.95648014733371,
+          "Z": -29.379895426887828
+        },
+        "clip": "run",
+        "pending": 4,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 15.284,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 167,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 11,
+          "MotionSequence": 71,
+          "CommandSequence": 9,
+          "Phase": 1,
+          "X": 60.93082808036619,
+          "Z": -29.065561848138618
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 15.344,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 169,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 11,
+          "MotionSequence": 73,
+          "CommandSequence": 9,
+          "Phase": 2,
+          "X": 60.92169189453125,
+          "Z": -28.953609466552734
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": false,
+        "HoldRun": false,
+        "Terminal": true,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 15.524,
+      "kind": "check",
+      "value": "native NPC corridor offers clear pointer waypoint"
+    },
+    {
+      "at": 15.572,
+      "kind": "check",
+      "value": "ground input does not hit another product target: npc1201-native-leg-9"
+    },
+    {
+      "at": 15.572,
+      "kind": "ground-goal",
+      "value": {
+        "label": "npc1201-native-leg-9",
+        "x": 60.81669616699219,
+        "z": -27.66697279612223,
+        "before": 11
+      }
+    },
+    {
+      "at": 15.572,
+      "kind": "check",
+      "value": "on-screen actual input: npc1201-native-leg-9"
+    },
+    {
+      "at": 15.572,
+      "kind": "input",
+      "value": {
+        "label": "npc1201-native-leg-9",
+        "x": 705.28125,
+        "y": 269.63434,
+        "windowX": 31.345835,
+        "windowY": 23.98375,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 15.604,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "npc1201-native-leg-9",
+        "x": 706.50055,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 15.604,
+      "kind": "input-state",
+      "value": {
+        "label": "npc1201-native-leg-9 before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(706.50055, 284.57526)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 15.604,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 15.604,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 706.50055,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 15.692,
+      "kind": "input-state",
+      "value": {
+        "label": "npc1201-native-leg-9 after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(706.50055, 284.57526)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 11,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 15.72,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 174,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 12,
+          "MotionSequence": 75,
+          "CommandSequence": 10,
+          "Phase": 1,
+          "X": 60.90486037762184,
+          "Z": -28.747353059443522
+        },
+        "clip": "idle",
+        "pending": 1,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 15.732,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 706.50055,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 15.732,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 706.50055,
+        "y": 284.57526
+      }
+    },
+    {
+      "at": 15.748,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 175,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 12,
+          "MotionSequence": 76,
+          "CommandSequence": 10,
+          "Phase": 1,
+          "X": 60.88122220751936,
+          "Z": -28.45768671135292
+        },
+        "clip": "run",
+        "pending": 2,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 15.776,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 176,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 12,
+          "MotionSequence": 77,
+          "CommandSequence": 10,
+          "Phase": 1,
+          "X": 60.86565730812447,
+          "Z": -28.266951660942155
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 15.832,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 178,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 12,
+          "MotionSequence": 78,
+          "CommandSequence": 10,
+          "Phase": 1,
+          "X": 60.84139927970771,
+          "Z": -27.969689458627133
+        },
+        "clip": "run",
+        "pending": 4,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 15.896,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 180,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 12,
+          "MotionSequence": 80,
+          "CommandSequence": 10,
+          "Phase": 2,
+          "X": 60.81669616699219,
+          "Z": -27.666973114013672
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": false,
+        "HoldRun": false,
+        "Terminal": true,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 16.032,
+      "kind": "check",
+      "value": "real walk reaches close monster view proximity"
+    },
+    {
+      "at": 16.148,
+      "kind": "actual-monster-pointer-candidate",
+      "value": {
+        "X": 693.0006,
+        "Y": 119.150536,
+        "portal": false,
+        "npc": false,
+        "npcId": 0,
+        "monster": true,
+        "id": 100013186,
+        "Target": 100013186
+      }
+    },
+    {
+      "at": 16.148,
+      "kind": "check",
+      "value": "on-screen actual input: actual1087 monster left click"
+    },
+    {
+      "at": 16.148,
+      "kind": "input",
+      "value": {
+        "label": "actual1087 monster left click",
+        "x": 693.0006,
+        "y": 119.150536,
+        "windowX": 30.800028,
+        "windowY": 17.29558,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 16.18,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "actual1087 monster left click",
+        "x": 693.0006,
+        "y": 119.150536
+      }
+    },
+    {
+      "at": 16.18,
+      "kind": "input-state",
+      "value": {
+        "label": "actual1087 monster left click before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(693.0006, 119.15054)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 16.18,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 16.18,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 693.0006,
+        "y": 119.15054
+      }
+    },
+    {
+      "at": 16.272,
+      "kind": "input-state",
+      "value": {
+        "label": "actual1087 monster left click after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(693.0006, 119.15054)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 12,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 16.296,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 189,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 13,
+          "MotionSequence": 82,
+          "CommandSequence": 11,
+          "Phase": 1,
+          "X": 60.80331939919647,
+          "Z": -27.503055155793323
+        },
+        "clip": "idle",
+        "pending": 1,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 16.308,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 693.0006,
+        "y": 119.15054
+      }
+    },
+    {
+      "at": 16.308,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 693.0006,
+        "y": 119.15054
+      }
+    },
+    {
+      "at": 16.324,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 190,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 13,
+          "MotionSequence": 83,
+          "CommandSequence": 11,
+          "Phase": 1,
+          "X": 60.778835257833975,
+          "Z": -27.203028234327036
+        },
+        "clip": "run",
+        "pending": 2,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 16.352,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 191,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 13,
+          "MotionSequence": 84,
+          "CommandSequence": 11,
+          "Phase": 1,
+          "X": 60.76480110290594,
+          "Z": -27.031054701087704
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 16.416,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 193,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 13,
+          "MotionSequence": 85,
+          "CommandSequence": 11,
+          "Phase": 1,
+          "X": 60.74006374682149,
+          "Z": -26.727924904483835
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 16.448,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 194,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 13,
+          "MotionSequence": 86,
+          "CommandSequence": 11,
+          "Phase": 1,
+          "X": 60.71527838551822,
+          "Z": -26.424206855353372
+        },
+        "clip": "run",
+        "pending": 4,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 16.524,
+      "kind": "actual-main-issued-request",
+      "value": {
+        "RequestSequence": 1,
+        "EntityId": 100013186,
+        "RuntimePoseRevision": 1,
+        "TargetRevision": 1,
+        "WorldRevision": 13,
+        "PoseRevision": 1,
+        "Player": {
+          "X": 60.70430374145508,
+          "Z": -26.289724349975586
+        },
+        "Target": {
+          "EntityId": 100013186,
+          "Generation": 1,
+          "LifeId": "99ebe32ac17740249e109ca01936f937:100013186:1",
+          "TargetRevision": 1,
+          "X": 60.6067008972168,
+          "Y": 0,
+          "Z": -25.093700408935547,
+          "Heading": 90,
+          "Moving": false
+        }
+      }
+    },
+    {
+      "at": 16.528,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 196,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 13,
+          "MotionSequence": 88,
+          "CommandSequence": 11,
+          "Phase": 2,
+          "X": 60.70430374145508,
+          "Z": -26.289724349975586
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": false,
+        "HoldRun": false,
+        "Terminal": true,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 16.688,
+      "kind": "check",
+      "value": "real Escape cancels auto-repeat intent"
+    },
+    {
+      "at": 16.812,
+      "kind": "monster-real-side-route",
+      "value": {
+        "lateral": false,
+        "x": 62.99113475325931,
+        "z": -28.231477146664815,
+        "start": {
+          "ClientMapId": 1,
+          "RuntimeMapId": 1000001,
+          "MapEpoch": 2,
+          "Revision": 13,
+          "X": 60.70430374145508,
+          "Z": -26.289724349975586
+        },
+        "source": {
+          "EntityId": 100013186,
+          "Generation": 1,
+          "LifeId": "99ebe32ac17740249e109ca01936f937:100013186:1",
+          "TargetRevision": 2,
+          "X": 60.6067008972168,
+          "Y": 0,
+          "Z": -25.093700408935547,
+          "Heading": 90,
+          "Moving": false
+        }
+      }
+    },
+    {
+      "at": 16.872,
+      "kind": "check",
+      "value": "ground input does not hit another product target: actual retreat triggers original monster pursuit"
+    },
+    {
+      "at": 16.872,
+      "kind": "ground-goal",
+      "value": {
+        "label": "actual retreat triggers original monster pursuit",
+        "x": 62.99113475325931,
+        "z": -28.231477146664815,
+        "before": 13
+      }
+    },
+    {
+      "at": 16.872,
+      "kind": "check",
+      "value": "on-screen actual input: actual retreat triggers original monster pursuit"
+    },
+    {
+      "at": 16.872,
+      "kind": "input",
+      "value": {
+        "label": "actual retreat triggers original monster pursuit",
+        "x": 1014.0211,
+        "y": 699.65393,
+        "windowX": 45.067608,
+        "windowY": 43.095734,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 16.9,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "actual retreat triggers original monster pursuit",
+        "x": 1014.0211,
+        "y": 699.65393
+      }
+    },
+    {
+      "at": 16.9,
+      "kind": "input-state",
+      "value": {
+        "label": "actual retreat triggers original monster pursuit before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(1014.0212, 699.654)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 16.9,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 16.9,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 1014.0212,
+        "y": 699.654
+      }
+    },
+    {
+      "at": 16.976,
+      "kind": "pose",
+      "value": {
+        "revision": 2,
+        "pose": {
+          "EntityId": 100013186,
+          "Generation": 1,
+          "LifeId": "99ebe32ac17740249e109ca01936f937:100013186:1",
+          "TargetRevision": 2,
+          "X": 60.6067008972168,
+          "Y": 0,
+          "Z": -25.093700408935547,
+          "Heading": 175.33465318151124,
+          "Moving": false
+        },
+        "clip": "idle",
+        "actor": {
+          "X": 60.6067,
+          "Y": 0.29,
+          "Z": 25.0937
+        },
+        "player": {
+          "X": 60.70430374145508,
+          "Z": -26.289724349975586
+        },
+        "playerHp": 100
+      }
+    },
+    {
+      "at": 16.992,
+      "kind": "input-state",
+      "value": {
+        "label": "actual retreat triggers original monster pursuit after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(1014.0212, 699.654)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 13,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 17.032,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 202,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 14,
+          "MotionSequence": 90,
+          "CommandSequence": 12,
+          "Phase": 1,
+          "X": 60.798854361018094,
+          "Z": -26.37000749887546
+        },
+        "clip": "idle",
+        "pending": 1,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 17.044,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 1014.0212,
+        "y": 699.654
+      }
+    },
+    {
+      "at": 17.044,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 1014.0212,
+        "y": 699.654
+      }
+    },
+    {
+      "at": 17.064,
+      "kind": "pose",
+      "value": {
+        "revision": 3,
+        "pose": {
+          "EntityId": 100013186,
+          "Generation": 1,
+          "LifeId": "99ebe32ac17740249e109ca01936f937:100013186:1",
+          "TargetRevision": 2,
+          "X": 60.69779928346489,
+          "Y": 0,
+          "Z": -25.411466244339426,
+          "Heading": 164.00324906441875,
+          "Moving": false
+        },
+        "clip": "run",
+        "actor": {
+          "X": 60.640156,
+          "Y": 0.29,
+          "Z": 25.2104
+        },
+        "player": {
+          "X": 61.119708408653814,
+          "Z": -26.642445409917357
+        },
+        "playerHp": 100
+      }
+    },
+    {
+      "at": 17.064,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 203,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 14,
+          "MotionSequence": 92,
+          "CommandSequence": 12,
+          "Phase": 1,
+          "X": 61.119708408653814,
+          "Z": -26.642445409917357
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 17.092,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 204,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 14,
+          "MotionSequence": 93,
+          "CommandSequence": 12,
+          "Phase": 1,
+          "X": 61.251397771272124,
+          "Z": -26.754263151106976
+        },
+        "clip": "run",
+        "pending": 4,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 17.148,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 206,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 14,
+          "MotionSequence": 94,
+          "CommandSequence": 12,
+          "Phase": 1,
+          "X": 61.487862818272205,
+          "Z": -26.95504616729092
+        },
+        "clip": "run",
+        "pending": 4,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 17.18,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 207,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 14,
+          "MotionSequence": 95,
+          "CommandSequence": 12,
+          "Phase": 1,
+          "X": 61.73063381003822,
+          "Z": -27.16118357570347
+        },
+        "clip": "run",
+        "pending": 4,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 17.24,
+      "kind": "pose",
+      "value": {
+        "revision": 4,
+        "pose": {
+          "EntityId": 100013186,
+          "Generation": 1,
+          "LifeId": "99ebe32ac17740249e109ca01936f937:100013186:1",
+          "TargetRevision": 2,
+          "X": 60.91568214237771,
+          "Y": 0,
+          "Z": -25.746916776895237,
+          "Heading": 146.99534662535552,
+          "Moving": true
+        },
+        "clip": "run",
+        "actor": {
+          "X": 60.72806,
+          "Y": 0.29,
+          "Z": 25.458057
+        },
+        "player": {
+          "X": 61.96173728193046,
+          "Z": -27.35741406611116
+        },
+        "playerHp": 100
+      }
+    },
+    {
+      "at": 17.24,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 209,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 14,
+          "MotionSequence": 96,
+          "CommandSequence": 12,
+          "Phase": 1,
+          "X": 61.96173728193046,
+          "Z": -27.35741406611116
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 17.296,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 211,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 14,
+          "MotionSequence": 97,
+          "CommandSequence": 12,
+          "Phase": 1,
+          "X": 62.22017919252748,
+          "Z": -27.57685768780631
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 17.356,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 213,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 14,
+          "MotionSequence": 98,
+          "CommandSequence": 12,
+          "Phase": 1,
+          "X": 62.46063430628024,
+          "Z": -27.781028678862405
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 17.392,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 214,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 14,
+          "MotionSequence": 99,
+          "CommandSequence": 12,
+          "Phase": 1,
+          "X": 62.70080373087679,
+          "Z": -27.98495709059778
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 17.468,
+      "kind": "pose",
+      "value": {
+        "revision": 5,
+        "pose": {
+          "EntityId": 100013186,
+          "Generation": 1,
+          "LifeId": "99ebe32ac17740249e109ca01936f937:100013186:1",
+          "TargetRevision": 2,
+          "X": 61.17087797475396,
+          "Y": 0,
+          "Z": -26.05493477496969,
+          "Heading": 140.35792955310285,
+          "Moving": true
+        },
+        "clip": "run",
+        "actor": {
+          "X": 60.967846,
+          "Y": 0.29,
+          "Z": 25.809875
+        },
+        "player": {
+          "X": 62.93390168498237,
+          "Z": -28.182881100447776
+        },
+        "playerHp": 100
+      }
+    },
+    {
+      "at": 17.468,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 216,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 14,
+          "MotionSequence": 100,
+          "CommandSequence": 12,
+          "Phase": 1,
+          "X": 62.93390168498237,
+          "Z": -28.182881100447776
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 17.528,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 218,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 14,
+          "MotionSequence": 102,
+          "CommandSequence": 12,
+          "Phase": 2,
+          "X": 62.99113464355469,
+          "Z": -28.231477737426758
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": false,
+        "HoldRun": false,
+        "Terminal": true,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 17.736,
+      "kind": "monster-real-side-route",
+      "value": {
+        "lateral": true,
+        "x": 60.03586027124523,
+        "z": -28.74757209350027,
+        "start": {
+          "ClientMapId": 1,
+          "RuntimeMapId": 1000001,
+          "MapEpoch": 2,
+          "Revision": 14,
+          "X": 62.99113464355469,
+          "Z": -28.231477737426758
+        },
+        "source": {
+          "EntityId": 100013186,
+          "Generation": 1,
+          "LifeId": "99ebe32ac17740249e109ca01936f937:100013186:1",
+          "TargetRevision": 2,
+          "X": 61.17087797475396,
+          "Y": 0,
+          "Z": -26.05493477496969,
+          "Heading": 140.35792955310285,
+          "Moving": true
+        }
+      }
+    },
+    {
+      "at": 17.792,
+      "kind": "check",
+      "value": "ground input does not hit another product target: actual lateral direction change during monster pursuit"
+    },
+    {
+      "at": 17.792,
+      "kind": "ground-goal",
+      "value": {
+        "label": "actual lateral direction change during monster pursuit",
+        "x": 60.03586027124523,
+        "z": -28.74757209350027,
+        "before": 14
+      }
+    },
+    {
+      "at": 17.792,
+      "kind": "check",
+      "value": "on-screen actual input: actual lateral direction change during monster pursuit"
+    },
+    {
+      "at": 17.792,
+      "kind": "input",
+      "value": {
+        "label": "actual lateral direction change during monster pursuit",
+        "x": 340.03638,
+        "y": 516.3549,
+        "windowX": 15.112728,
+        "windowY": 34.94911,
+        "transform": "[X: (0.044444446, 0), Y: (0, 0.044444446), O: (0, 12)]"
+      }
+    },
+    {
+      "at": 17.824,
+      "kind": "click-camera-refresh",
+      "value": {
+        "label": "actual lateral direction change during monster pursuit",
+        "x": 340.03638,
+        "y": 516.3549
+      }
+    },
+    {
+      "at": 17.824,
+      "kind": "input-state",
+      "value": {
+        "label": "actual lateral direction change during monster pursuit before press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(340.03638, 516.3549)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": null,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 17.824,
+      "kind": "check",
+      "value": "window event transforms back to intended viewport point"
+    },
+    {
+      "at": 17.828,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": true,
+        "x": 340.03638,
+        "y": 516.3549
+      }
+    },
+    {
+      "at": 17.896,
+      "kind": "pose",
+      "value": {
+        "revision": 6,
+        "pose": {
+          "EntityId": 100013186,
+          "Generation": 1,
+          "LifeId": "99ebe32ac17740249e109ca01936f937:100013186:1",
+          "TargetRevision": 2,
+          "X": 61.427489709322515,
+          "Y": 0,
+          "Z": -26.361774175441205,
+          "Heading": 140.09404697930964,
+          "Moving": true
+        },
+        "clip": "run",
+        "actor": {
+          "X": 61.35728,
+          "Y": 0.29,
+          "Z": 26.277822
+        },
+        "player": {
+          "X": 62.99113464355469,
+          "Z": -28.231477737426758
+        },
+        "playerHp": 100
+      }
+    },
+    {
+      "at": 17.912,
+      "kind": "input-state",
+      "value": {
+        "label": "actual lateral direction change during monster pursuit after press",
+        "mainInput": true,
+        "mainUnhandled": true,
+        "windowFocus": true,
+        "viewport": "(0, 0), (1440, 900)",
+        "mouse": "(340.03638, 516.3549)",
+        "PlayerHealthAllowsAction": true,
+        "TalkFamilyWorldAdmitted": true,
+        "BasicAttackModalOpen": false,
+        "InventoryOpen": false,
+        "GenericTalkOpen": false,
+        "WorldMapOpen": false,
+        "NpcOpen": false,
+        "ManualOpen": false,
+        "GuideOpen": false,
+        "commandRevision": 14,
+        "queuedMove": null,
+        "ancestors": []
+      }
+    },
+    {
+      "at": 17.94,
+      "kind": "pose",
+      "value": {
+        "revision": 7,
+        "pose": {
+          "EntityId": 100013186,
+          "Generation": 1,
+          "LifeId": "99ebe32ac17740249e109ca01936f937:100013186:1",
+          "TargetRevision": 2,
+          "X": 61.68410144389107,
+          "Y": 0,
+          "Z": -26.66861357591272,
+          "Heading": 140.0940469793097,
+          "Moving": true
+        },
+        "clip": "run",
+        "actor": {
+          "X": 61.485584,
+          "Y": 0.29,
+          "Z": 26.431242
+        },
+        "player": {
+          "X": 62.84597735407056,
+          "Z": -28.256827288743057
+        },
+        "playerHp": 100
+      }
+    },
+    {
+      "at": 17.94,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 224,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 15,
+          "MotionSequence": 104,
+          "CommandSequence": 13,
+          "Phase": 1,
+          "X": 62.84597735407056,
+          "Z": -28.256827288743057
+        },
+        "clip": "idle",
+        "pending": 1,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 17.952,
+      "kind": "driver-input-callback",
+      "value": {
+        "Pressed": false,
+        "x": 340.03638,
+        "y": 516.3549
+      }
+    },
+    {
+      "at": 17.952,
+      "kind": "driver-unhandled-callback",
+      "value": {
+        "Pressed": false,
+        "x": 340.03638,
+        "y": 516.3549
+      }
+    },
+    {
+      "at": 17.972,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 225,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 15,
+          "MotionSequence": 105,
+          "CommandSequence": 13,
+          "Phase": 1,
+          "X": 62.561556336840205,
+          "Z": -28.306497168894023
+        },
+        "clip": "run",
+        "pending": 2,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 18,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 226,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 15,
+          "MotionSequence": 106,
+          "CommandSequence": 13,
+          "Phase": 1,
+          "X": 62.3594440307916,
+          "Z": -28.341793062693384
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": false,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 18.06,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 228,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 15,
+          "MotionSequence": 107,
+          "CommandSequence": 13,
+          "Phase": 1,
+          "X": 62.05533511769103,
+          "Z": -28.394901139633813
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 18.096,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 229,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 15,
+          "MotionSequence": 108,
+          "CommandSequence": 13,
+          "Phase": 1,
+          "X": 61.744926735883546,
+          "Z": -28.449109324641974
+        },
+        "clip": "run",
+        "pending": 4,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 18.136,
+      "kind": "actual-life-observed",
+      "value": {
+        "Hp": 75,
+        "HealthRevision": 2,
+        "LifeSequence": 1,
+        "at": 18.132,
+        "lastAliveRouteActive": true
+      }
+    },
+    {
+      "at": 18.136,
+      "kind": "pose",
+      "value": {
+        "revision": 8,
+        "pose": {
+          "EntityId": 100013186,
+          "Generation": 1,
+          "LifeId": "99ebe32ac17740249e109ca01936f937:100013186:1",
+          "TargetRevision": 2,
+          "X": 61.697758276317366,
+          "Y": 0,
+          "Z": -27.0683803715925,
+          "Heading": 178.04342260110772,
+          "Moving": true
+        },
+        "clip": "attack",
+        "actor": {
+          "X": 61.68625,
+          "Y": 0.29,
+          "Z": 26.731512
+        },
+        "player": {
+          "X": 61.744926735883546,
+          "Z": -28.449109324641974
+        },
+        "playerHp": 75
+      }
+    },
+    {
+      "at": 18.172,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 231,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 15,
+          "MotionSequence": 109,
+          "CommandSequence": 13,
+          "Phase": 1,
+          "X": 61.338606875645134,
+          "Z": -28.52006701601628
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 18.236,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 233,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 15,
+          "MotionSequence": 110,
+          "CommandSequence": 13,
+          "Phase": 1,
+          "X": 61.027793780856726,
+          "Z": -28.574345878098356
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 18.268,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 234,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 15,
+          "MotionSequence": 111,
+          "CommandSequence": 13,
+          "Phase": 1,
+          "X": 60.72852839102075,
+          "Z": -28.62660810608429
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 18.324,
+      "kind": "pose",
+      "value": {
+        "revision": 9,
+        "pose": {
+          "EntityId": 100013186,
+          "Generation": 1,
+          "LifeId": "99ebe32ac17740249e109ca01936f937:100013186:1",
+          "TargetRevision": 2,
+          "X": 61.449057482410005,
+          "Y": 0,
+          "Z": -27.381666048108116,
+          "Heading": -141.55581313862336,
+          "Moving": true
+        },
+        "clip": "attack",
+        "actor": {
+          "X": 61.658035,
+          "Y": 0.29,
+          "Z": 27.11842
+        },
+        "player": {
+          "X": 60.417668827500755,
+          "Z": -28.68089508323589
+        },
+        "playerHp": 75
+      }
+    },
+    {
+      "at": 18.324,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 236,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 15,
+          "MotionSequence": 112,
+          "CommandSequence": 13,
+          "Phase": 1,
+          "X": 60.417668827500755,
+          "Z": -28.68089508323589
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 18.384,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 238,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 15,
+          "MotionSequence": 113,
+          "CommandSequence": 13,
+          "Phase": 1,
+          "X": 60.03650128355714,
+          "Z": -28.74746029845619
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": true,
+        "HoldRun": true,
+        "Terminal": false,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 18.452,
+      "kind": "actual-admitted-motion",
+      "value": {
+        "processFrame": 240,
+        "frame": {
+          "Owner": {
+            "ConnectionGeneration": 1,
+            "MapId": 1,
+            "MapEpoch": 2
+          },
+          "WorldRevision": 15,
+          "MotionSequence": 115,
+          "CommandSequence": 13,
+          "Phase": 2,
+          "X": 60.03586196899414,
+          "Z": -28.74757194519043
+        },
+        "clip": "run",
+        "pending": 3,
+        "isMoving": true,
+        "RouteActive": false,
+        "HoldRun": false,
+        "Terminal": true,
+        "Invalidated": false
+      }
+    },
+    {
+      "at": 18.54,
+      "kind": "pose",
+      "value": {
+        "revision": 10,
+        "pose": {
+          "EntityId": 100013186,
+          "Generation": 1,
+          "LifeId": "99ebe32ac17740249e109ca01936f937:100013186:1",
+          "TargetRevision": 2,
+          "X": 61.1614435111337,
+          "Y": 0,
+          "Z": -27.659655622600887,
+          "Heading": -134.025140300784,
+          "Moving": true
+        },
+        "clip": "attack",
+        "actor": {
+          "X": 61.404144,
+          "Y": 0.29,
+          "Z": 27.425077
+        },
+        "player": {
+          "X": 60.03586196899414,
+          "Z": -28.74757194519043
+        },
+        "playerHp": 75
+      }
+    },
+    {
+      "at": 18.764,
+      "kind": "pose",
+      "value": {
+        "revision": 11,
+        "pose": {
+          "EntityId": 100013186,
+          "Generation": 1,
+          "LifeId": "99ebe32ac17740249e109ca01936f937:100013186:1",
+          "TargetRevision": 2,
+          "X": 60.89870388282306,
+          "Y": 0,
+          "Z": -27.913603221712115,
+          "Heading": -134.02514030078405,
+          "Moving": false
+        },
+        "clip": "attack",
+        "actor": {
+          "X": 61.113506,
+          "Y": 0.29,
+          "Z": 27.705988
+        },
+        "player": {
+          "X": 60.03586196899414,
+          "Z": -28.74757194519043
+        },
+        "playerHp": 75
+      }
+    },
+    {
+      "at": 18.984,
+      "kind": "pose",
+      "value": {
+        "revision": 12,
+        "pose": {
+          "EntityId": 100013186,
+          "Generation": 1,
+          "LifeId": "99ebe32ac17740249e109ca01936f937:100013186:1",
+          "TargetRevision": 2,
+          "X": 60.89870388282306,
+          "Y": 0,
+          "Z": -27.913603221712115,
+          "Heading": -134.02514030078407,
+          "Moving": false
+        },
+        "clip": "attack",
+        "actor": {
+          "X": 60.898705,
+          "Y": 0.29,
+          "Z": 27.913603
+        },
+        "player": {
+          "X": 60.03586196899414,
+          "Z": -28.74757194519043
+        },
+        "playerHp": 75
+      }
+    },
+    {
+      "at": 19.136,
+      "kind": "actual-life-observed",
+      "value": {
+        "Hp": 50,
+        "HealthRevision": 3,
+        "LifeSequence": 1,
+        "at": 19.136,
+        "lastAliveRouteActive": false
+      }
+    },
+    {
+      "at": 20.176,
+      "kind": "actual-life-observed",
+      "value": {
+        "Hp": 25,
+        "HealthRevision": 4,
+        "LifeSequence": 1,
+        "at": 20.176,
+        "lastAliveRouteActive": false
+      }
+    },
+    {
+      "at": 21.328,
+      "kind": "actual-life-observed",
+      "value": {
+        "Hp": 0,
+        "HealthRevision": 5,
+        "LifeSequence": 1,
+        "at": 21.328,
+        "lastAliveRouteActive": false
+      }
+    }
+  ]
+}

@@ -42,6 +42,7 @@ public partial class NewConfiguredWorldMain
   {ClearOrdinaryPoseMap();ordinaryPose.Bind(owner,all31MapRegistry.Candidates.Keys);ordinaryPoseOwner=owner;}
   if(!ordinaryPose.ObserveHealth(owner,position.Revision,all31Client.PublishedRevision,all31Client.PublishedCheckpoint,
    all31Client.Published.Values.ToArray()))throw new InvalidDataException("ordinary_pose_health_owner");
+  ObserveOrdinarySegmentHealth(owner);
   // Existing health application also stops locomotion on duplicate full health.
   // Reapply only a still-fresh same-root pose, without refreshing its receive lease.
   if(map is not null&&presentation is not null)foreach(var hp in all31Client.Published.Values)
@@ -52,6 +53,7 @@ public partial class NewConfiguredWorldMain
  private void ApplyOrdinaryPoseRow(NewOrdinaryMonsterPoseOwner owner,NewOrdinaryMonsterPoseRow pose)
  {
   if(map is null||presentation is null)return;
+  if(TryApplyOrdinarySegmentView(owner,pose))return;
   var rendered=map.RenderActorPosition(new Vec3((float)pose.X,(float)pose.Y,(float)pose.Z));
   var actor=presentation.ApplyOrdinaryPose(owner,ordinaryPose.PoseRevision,pose,rendered);
   if(actor is not null)ordinaryPoseActors[pose.EntityId]=actor;
@@ -64,6 +66,7 @@ public partial class NewConfiguredWorldMain
   if(CurrentOrdinaryPoseOwner is not{} owner||!NewOrdinaryMonsterPoseClientState.SameOwner(owner,ordinaryPoseOwner)||
    position is null||map is null||presentation is null)return;
   var batch=ordinaryPose.Accept(owner,position.Revision,page,FieldAiNow);if(batch is null){TickOrdinaryPose();return;}
+  AcceptOrdinarySegmentBatch(owner,page,batch);
   foreach(var pose in batch)ApplyOrdinaryPoseRow(owner,pose);
   TickOrdinaryPose();
  }
@@ -81,6 +84,7 @@ public partial class NewConfiguredWorldMain
  }
  private void ClearOrdinaryPoseMap()
  {
+  ClearOrdinarySegmentReplay();
   if(ordinaryPoseOwner is{} owner)foreach(var actor in ordinaryPoseActors.Values)
    if(GodotObject.IsInstanceValid(actor)&&!actor.IsQueuedForDeletion())actor.PauseOrdinaryMonsterPose(owner);
   ordinaryPoseActors.Clear();ordinaryPose.Clear();ordinaryPoseOwner=null;

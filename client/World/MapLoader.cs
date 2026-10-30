@@ -194,6 +194,13 @@ public partial class MapLoader : Node3D
     {var p=_sourceGround?.ResolveActorPosition(networkPosition)??networkPosition;return new(p.X,p.Y,-p.Z);}
 
     public bool IsWalkable(Vector2 point) => _experimentalRoad?.Contains(point.X,point.Y) ?? (_navigation?.Contains(point.X, point.Y) ?? false);
+    // Match the ordinary Host catalog's native float query exactly; road doubles are a different mode.
+    public bool IsNativeOrdinarySegment(double fromX,double fromZ,double toX,double toZ) =>
+        _experimentalRoad is null && _navigation is{IsNative:true} nav &&
+        double.IsFinite(fromX)&&double.IsFinite(fromZ)&&double.IsFinite(toX)&&double.IsFinite(toZ)&&
+        nav.Contains((float)fromX,(float)fromZ)&&nav.Contains((float)toX,(float)toZ)&&
+        nav.ContainsSegment(new((float)fromX,0,(float)fromZ),new((float)toX,0,(float)toZ));
+
     public bool IsWalkableSegment(Vector2 from, Vector2 to) => _experimentalRoad?.ContainsSegment(from.X,from.Y,to.X,to.Y) ?? (_navigation?.ContainsSegment(new(from.X,0,from.Y),new(to.X,0,to.Y)) ?? false);
 
     private sealed class SourceAnimation

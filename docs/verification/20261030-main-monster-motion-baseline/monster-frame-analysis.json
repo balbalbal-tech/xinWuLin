@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "checks": 68,
+  "frames": 245,
+  "movingAliveFrames": 66,
+  "movingAliveZeroStepFrames": 58,
+  "sameOwnerFramePairs": 243,
+  "maxSameOwnerRenderStep": 0.40000096887507475,
+  "meanSameOwnerRenderStep": 0.01420748544875528,
+  "maxActorVsAuthoritativeHeadingDegrees": 8.438555425982486e-06,
+  "scopeExclusion": "epoch/lifeSequence/entityGeneration/LifeId changes excluded from step statistics",
+  "note": "baseline direct pose application; no synthetic jitter; sampled real process frames not all wire packets; maximum step is not an acceptance smoothness threshold"
+}

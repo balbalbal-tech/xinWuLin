@@ -1,0 +1,201 @@
+{
+  "passed": true,
+  "checks": 119,
+  "classification": "actual-original-monster-Actor-controlled-pose-not-network-Main",
+  "runFrames": 18,
+  "stableFrames": 18,
+  "maxJump": 0.40000152587890625,
+  "leaseMilliseconds": 1000,
+  "evidence": [
+    {
+      "model": "player_unity_1011",
+      "meshes": 4,
+      "roles": [
+        {
+          "role": "idle",
+          "tracks": 123,
+          "length": 2.5333335
+        },
+        {
+          "role": "run",
+          "tracks": 123,
+          "length": 1
+        },
+        {
+          "role": "attack",
+          "tracks": 123,
+          "length": 1
+        },
+        {
+          "role": "hurt",
+          "tracks": 123,
+          "length": 1
+        },
+        {
+          "role": "death",
+          "tracks": 123,
+          "length": 1.3333334
+        }
+      ]
+    },
+    {
+      "model": "monster_10001",
+      "meshes": 3,
+      "roles": [
+        {
+          "role": "idle",
+          "tracks": 130,
+          "length": 1
+        },
+        {
+          "role": "run",
+          "tracks": 130,
+          "length": 1
+        },
+        {
+          "role": "attack",
+          "tracks": 126,
+          "length": 1.0333334
+        },
+        {
+          "role": "hurt",
+          "tracks": 126,
+          "length": 1
+        },
+        {
+          "role": "death",
+          "tracks": 126,
+          "length": 1.1
+        }
+      ]
+    }
+  ],
+  "trace": [
+    {
+      "step": 1,
+      "frame": 0,
+      "x": 61.006702,
+      "z": 25.0937,
+      "clip": "run"
+    },
+    {
+      "step": 1,
+      "frame": 1,
+      "x": 61.006702,
+      "z": 25.0937,
+      "clip": "run"
+    },
+    {
+      "step": 1,
+      "frame": 2,
+      "x": 61.006702,
+      "z": 25.0937,
+      "clip": "run"
+    },
+    {
+      "step": 2,
+      "frame": 0,
+      "x": 61.4067,
+      "z": 25.0937,
+      "clip": "run"
+    },
+    {
+      "step": 2,
+      "frame": 1,
+      "x": 61.4067,
+      "z": 25.0937,
+      "clip": "run"
+    },
+    {
+      "step": 2,
+      "frame": 2,
+      "x": 61.4067,
+      "z": 25.0937,
+      "clip": "run"
+    },
+    {
+      "step": 3,
+      "frame": 0,
+      "x": 61.8067,
+      "z": 25.0937,
+      "clip": "run"
+    },
+    {
+      "step": 3,
+      "frame": 1,
+      "x": 61.8067,
+      "z": 25.0937,
+      "clip": "run"
+    },
+    {
+      "step": 3,
+      "frame": 2,
+      "x": 61.8067,
+      "z": 25.0937,
+      "clip": "run"
+    },
+    {
+      "step": 4,
+      "frame": 0,
+      "x": 62.2067,
+      "z": 25.0937,
+      "clip": "run"
+    },
+    {
+      "step": 4,
+      "frame": 1,
+      "x": 62.2067,
+      "z": 25.0937,
+      "clip": "run"
+    },
+    {
+      "step": 4,
+      "frame": 2,
+      "x": 62.2067,
+      "z": 25.0937,
+      "clip": "run"
+    },
+    {
+      "step": 5,
+      "frame": 0,
+      "x": 62.6067,
+      "z": 25.0937,
+      "clip": "run"
+    },
+    {
+      "step": 5,
+      "frame": 1,
+      "x": 62.6067,
+      "z": 25.0937,
+      "clip": "run"
+    },
+    {
+      "step": 5,
+      "frame": 2,
+      "x": 62.6067,
+      "z": 25.0937,
+      "clip": "run"
+    },
+    {
+      "step": 6,
+      "frame": 0,
+      "x": 63.006702,
+      "z": 25.0937,
+      "clip": "run"
+    },
+    {
+      "step": 6,
+      "frame": 1,
+      "x": 63.006702,
+      "z": 25.0937,
+      "clip": "run"
+    },
+    {
+      "step": 6,
+      "frame": 2,
+      "x": 63.006702,
+      "z": 25.0937,
+      "clip": "run"
+    }
+  ]
+}

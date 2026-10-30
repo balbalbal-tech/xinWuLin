@@ -1,0 +1,67 @@
+{
+  "scope": "Actual selected server packet trace, QA-only",
+  "productionFiles": 0,
+  "build": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 14.8,
+    "peak_group_rss_kib": 593540,
+    "peak_process_rss_kib": 428652,
+    "command": [
+      "dotnet",
+      "build",
+      "recovery-2350/server/motion-authority/stage/tests/OrdinaryMonsterPosePacketTraceSmoke/OrdinaryMonsterPosePacketTraceSmoke.csproj",
+      "-m:1",
+      "-nodeReuse:false",
+      "-p:UseSharedCompilation=false",
+      "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+      "--nologo"
+    ]
+  },
+  "run": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 81.46,
+    "peak_group_rss_kib": 428544,
+    "peak_process_rss_kib": 428544,
+    "command": [
+      "dotnet",
+      "recovery-2350/server/motion-authority/stage/tests/OrdinaryMonsterPosePacketTraceSmoke/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "recovery-2350/server/motion-authority/stage",
+      "recovery-2350/server/monster-pose-packet-trace/live2",
+      "recovery-2350/assets-restore/client/assets/maps"
+    ]
+  },
+  "wireAssertions": 28,
+  "traceSummary": {
+    "packetCount": 933,
+    "opcodes": {
+      "63029": 70,
+      "63057": 94,
+      "63003": 758,
+      "63056": 7,
+      "63030": 4
+    },
+    "completePoseFullGroups": 10,
+    "fullPosePages": 70,
+    "contiguousDeltaCount": 24,
+    "receivedDeltaIntervalMilliseconds": {
+      "min": 212,
+      "max": 224,
+      "notServerTickGuarantee": true
+    },
+    "publishedTraceBytes": 940526,
+    "publishedTraceSha256": "b67ac518cf9ff8a383b550471f35eeb24175192c82f15599e11808eebba12fac"
+  },
+  "hostSha256": "557c97180faee897f6275c645d2e49cc5177bd640ad4b91388aeea4ad8192bd1",
+  "matchingDllCount": 86,
+  "noAuthFieldKeys": true,
+  "limits": [
+    "No Main queue rendering proof",
+    "No exact receive-time versus server-tick guarantee",
+    "Selected server frames only, not full bidirectional capture",
+    "DeathNonce one-way redacted; not valid for live actions",
+    "Full wire WorldRevision does not imply position already durably committed"
+  ],
+  "rootAudit": "Final independent audit requested separately"
+}

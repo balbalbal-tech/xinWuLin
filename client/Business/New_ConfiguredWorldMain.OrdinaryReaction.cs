@@ -32,6 +32,7 @@ public partial class NewConfiguredWorldMain
    all31Client.InstanceId,all31Client.PublishedRevision,all31Client.PublishedCheckpoint,ordinaryReactionCharacter,ordinaryReactionHighWater,hp))return;
   ordinaryReactionHighWater=r.ReactionSequence;
   bool applied=presentation.ApplyOrdinaryReaction(r);
+  if(applied)RetireOrdinarySegmentForReaction();
   SetMeta("ordinary_reaction_sequence",r.ReactionSequence);
   SetMeta("ordinary_reaction_entity",r.EntityId);
   SetMeta("ordinary_reaction_applied",applied);

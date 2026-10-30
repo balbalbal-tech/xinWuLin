@@ -1,0 +1,34 @@
+{
+  "baseline": {
+    "passed": true,
+    "checks": 68,
+    "frames": 245,
+    "movingAliveFrames": 66,
+    "movingAliveZeroStepFrames": 58,
+    "sameOwnerFramePairs": 243,
+    "maxSameOwnerRenderStep": 0.40000096887507475,
+    "meanSameOwnerRenderStep": 0.01420748544875528,
+    "maxActorVsAuthoritativeHeadingDegrees": 8.438555425982486e-06,
+    "scopeExclusion": "epoch/lifeSequence/entityGeneration/LifeId changes excluded from step statistics",
+    "note": "baseline direct pose application; no synthetic jitter; sampled real process frames not all wire packets; maximum step is not an acceptance smoothness threshold"
+  },
+  "baselineAnalysisSha256": "e23800fdb5d8fe932d328ae98a650106f86adbf688a312a0ad4fcd3d5fc32e37",
+  "candidate": {
+    "passed": true,
+    "checks": 70,
+    "frames": 219,
+    "movingAliveFrames": 53,
+    "movingAliveZeroStepFrames": 0,
+    "visibleRunAliveFrames": 49,
+    "visibleRunAliveZeroStepFrames": 0,
+    "sameOwnerFramePairs": 217,
+    "maxSameOwnerRenderStep": 0.16260544234741994,
+    "maxStepDividedByObservedDelta": 2.0000921735658324,
+    "meanSameOwnerRenderStep": 0.01767077559308188,
+    "maxDisplayedHorizontalDistanceFromLatestAdmittedEndpoint": 0.6373949495152031,
+    "maxActorVsLatestAuthoritativeHeadingDegrees": 37.1520065392682,
+    "scopeExclusion": "epoch/lifeSequence/entityGeneration/LifeId changes excluded from step statistics",
+    "note": "Actual process samples; no artificial latency; input policy identical but live scheduling/packet timing not bit-identical. Lag/zero startup preserved. Raw pose is authority, displayed segment position is presentation only."
+  },
+  "scope": "Same gameplay/input policy and sourceentity/resource, fresh legitimate saves; live frame/packet schedules and dynamic ground candidate selection are NOT bit-identical. No artificial jitter injected. Baseline originalBusiness, candidate direct actualMain public localExport true; no product private state setters."
+}

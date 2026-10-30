@@ -1,0 +1,21 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+WOLF_CHECK exact prototype1185 model4060 source binding
+WOLF_CHECK same actual population identity resolves native wolf body
+WOLF_FAIL System.Reflection.TargetInvocationException: Exception has been thrown by the target of an invocation.
+ ---> System.IO.InvalidDataException: asset_read_failed:assets/characters/manifest.json:Could not find file '/workspace/scratch/82170c2f696a/recovery-2350/client/wolf-resource-review/assets/characters/manifest.json'.
+ ---> System.IO.FileNotFoundException: Could not find file '/workspace/scratch/82170c2f696a/recovery-2350/client/wolf-resource-review/assets/characters/manifest.json'.
+File name: '/workspace/scratch/82170c2f696a/recovery-2350/client/wolf-resource-review/assets/characters/manifest.json'
+   at System.IO.FileSystem.GetAttributes(String fullPath)
+   at Jianxia2.Client.World.AssetFile.Read(String root, String relative, CancellationToken stop, Nullable`1 limit) in /workspace/scratch/82170c2f696a/recovery-2350/integration-task-tracker-owner/stage/client/World/AssetFile.cs:line 21
+   --- End of inner exception stack trace ---
+   at Jianxia2.Client.World.AssetFile.Read(String root, String relative, CancellationToken stop, Nullable`1 limit) in /workspace/scratch/82170c2f696a/recovery-2350/integration-task-tracker-owner/stage/client/World/AssetFile.cs:line 41
+   at Jianxia2.Client.Business.MobileBootstrapAssets.VerifyModels(String root, String[] models, CancellationToken stop, Boolean femaleHero) in /workspace/scratch/82170c2f696a/recovery-2350/integration-task-tracker-owner/stage/client/Business/MobileBootstrapAssets.cs:line 163
+   at Jianxia2.Client.Business.MobileBootstrapAssets.VerifyConfiguredRetained1185(String project, CancellationToken stop) in /workspace/scratch/82170c2f696a/recovery-2350/integration-task-tracker-owner/stage/client/Business/MobileBootstrapAssets.cs:line 128
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+   --- End of inner exception stack trace ---
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+   at SourceActorProbe.S(String type, String name, Object[] args) in /workspace/scratch/82170c2f696a/recovery-2350/client/wolf-resource-review/SourceActorProbe.cs:line 11
+   at SourceActorProbe._Ready() in /workspace/scratch/82170c2f696a/recovery-2350/client/wolf-resource-review/SourceActorProbe.cs:line 31

@@ -1,0 +1,151 @@
+{
+  "scope": "independent display component; NO Main/Actor production hook, NO authority/store/Host change",
+  "sourceSha256": "72b32141a8d967763d570470741ae39f1da9255e24a0d048a6e9b06256f50ebb",
+  "sourceMatchesPortableCompiled": true,
+  "variant100Sha256": "814dc6d80abec962624df498543ab65afd11a7bc194c6fb52db9d0db89cba5a7",
+  "onlyVariantDifference": "StartupSeconds=0 versus .1",
+  "tests": {
+    "pure": 333,
+    "originalActorZero": 559,
+    "originalActorHundred": 559,
+    "realPacketZero": 9514,
+    "realPacketHundred": 9514
+  },
+  "controlled200msTiming": {
+    "zero": {
+      "firstDisplacementMs": 200,
+      "samples": [
+        {
+          "sample": 1,
+          "receivedMs": 200,
+          "arrivalMs": 383.3333333333333,
+          "delayMs": 183.33333333333331
+        },
+        {
+          "sample": 2,
+          "receivedMs": 400,
+          "arrivalMs": 583.3333333333334,
+          "delayMs": 183.33333333333337
+        },
+        {
+          "sample": 3,
+          "receivedMs": 600,
+          "arrivalMs": 783.3333333333334,
+          "delayMs": 183.33333333333337
+        },
+        {
+          "sample": 4,
+          "receivedMs": 800,
+          "arrivalMs": 983.3333333333334,
+          "delayMs": 183.33333333333337
+        },
+        {
+          "sample": 5,
+          "receivedMs": 1000,
+          "arrivalMs": 1183.3333333333333,
+          "delayMs": 183.33333333333326
+        },
+        {
+          "sample": 6,
+          "receivedMs": 1200,
+          "arrivalMs": 1383.3333333333333,
+          "delayMs": 183.33333333333326
+        }
+      ],
+      "maxLatestMinusRenderedMeters": 0.36666789721680004,
+      "arrivalFrame": 83,
+      "idleFrame": 84
+    },
+    "hundred": {
+      "firstDisplacementMs": 300,
+      "samples": [
+        {
+          "sample": 1,
+          "receivedMs": 200,
+          "arrivalMs": 483.3333333333333,
+          "delayMs": 283.3333333333333
+        },
+        {
+          "sample": 2,
+          "receivedMs": 400,
+          "arrivalMs": 683.3333333333334,
+          "delayMs": 283.33333333333337
+        },
+        {
+          "sample": 3,
+          "receivedMs": 600,
+          "arrivalMs": 883.3333333333334,
+          "delayMs": 283.33333333333337
+        },
+        {
+          "sample": 4,
+          "receivedMs": 800,
+          "arrivalMs": 1083.3333333333333,
+          "delayMs": 283.33333333333326
+        },
+        {
+          "sample": 5,
+          "receivedMs": 1000,
+          "arrivalMs": 1283.3333333333333,
+          "delayMs": 283.33333333333326
+        },
+        {
+          "sample": 6,
+          "receivedMs": 1200,
+          "arrivalMs": 1483.3333333333333,
+          "delayMs": 283.33333333333326
+        }
+      ],
+      "maxLatestMinusRenderedMeters": 0.5666678972167958,
+      "arrivalFrame": 89,
+      "idleFrame": 90
+    }
+  },
+  "rawPacketInput": {
+    "path": "docs/qa/ordinary-monster-pose-trace/packets.redacted.json",
+    "sha256": "b67ac518cf9ff8a383b550471f35eeb24175192c82f15599e11808eebba12fac",
+    "selectedPackets": 933,
+    "completeSourceFullGroups": 10,
+    "sourceDelta": 24
+  },
+  "runs": {
+    "final-zero-clean": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 6.77,
+      "peak_group_rss_kib": 350444,
+      "peak_process_rss_kib": 348580,
+      "command": [
+        "bash",
+        "-c",
+        "sha256sum \"$RECOVERY_ROOT/client/monster-segment-replay/portable-stage/client/World/NewOrdinaryMonsterSegmentReplay.cs\"; dotnet build \"$MONSTER_PORTABLE/OrdinaryMonsterSegmentReplaySmoke/OrdinaryMonsterSegmentReplaySmoke.csproj\" --nologo -v:q -m:1 -p:UseSharedCompilation=false && dotnet \"$MONSTER_PORTABLE/OrdinaryMonsterSegmentReplaySmoke/bin/Debug/net8.0/OrdinaryMonsterSegmentReplaySmoke.dll\" && dotnet build \"$MONSTER_PORTABLE/OrdinaryMonsterSegmentReplayActor/SourceActorProbe.csproj\" --source \"$GODOT_NUGET_SOURCE\" -p:ClientAssembly=\"$MOTION_CLIENT/Jianxia2.Client.dll\" -p:ClientAssemblyDirectory=\"$MOTION_CLIENT\" -p:CompileReplaySource=true -m:1 -p:UseSharedCompilation=false --nologo -v:q && \"$GODOT_BIN\" --headless --path \"$MONSTER_PORTABLE/OrdinaryMonsterSegmentReplayActor\" --quit-after 240 && dotnet build \"$MONSTER_PORTABLE/OrdinaryMonsterSegmentReplayPackets/OrdinaryMonsterSegmentReplayPackets.csproj\" -p:HostAssemblyDirectory=\"$HOST_ASSEMBLIES\" --nologo -v:q -m:1 -p:UseSharedCompilation=false && dotnet \"$MONSTER_PORTABLE/OrdinaryMonsterSegmentReplayPackets/bin/Debug/net8.0/OrdinaryMonsterSegmentReplayPackets.dll\" \"$RECOVERY_ROOT/server/monster-pose-packet-trace/pose-packet-trace.redacted.compact.json\" \"$RECOVERY_ROOT/server/motion-authority/stage\" \"$RECOVERY_ROOT/assets-restore/client/assets/maps\" \"$RECOVERY_ROOT/client/monster-segment-replay/zero-packet-result.json\""
+      ]
+    },
+    "stop-timing-comparison": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 9.54,
+      "peak_group_rss_kib": 358388,
+      "peak_process_rss_kib": 213424,
+      "command": [
+        "bash",
+        "-c",
+        "dotnet build \"$MONSTER_PORTABLE/OrdinaryMonsterSegmentReplayPackets/OrdinaryMonsterSegmentReplayPackets.csproj\" -p:HostAssemblyDirectory=\"$HOST_ASSEMBLIES\" --nologo -v:q -m:1 -p:UseSharedCompilation=false && dotnet \"$MONSTER_PORTABLE/OrdinaryMonsterSegmentReplayPackets/bin/Debug/net8.0/OrdinaryMonsterSegmentReplayPackets.dll\" \"$RECOVERY_ROOT/server/monster-pose-packet-trace/pose-packet-trace.redacted.compact.json\" \"$RECOVERY_ROOT/server/motion-authority/stage\" \"$RECOVERY_ROOT/assets-restore/client/assets/maps\" \"$RECOVERY_ROOT/client/monster-segment-replay/zero-packet-result.json\" && dotnet build \"$RECOVERY_ROOT/client/monster-segment-replay/compare100/Packet.csproj\" --nologo -v:q -m:1 -p:UseSharedCompilation=false && dotnet \"$RECOVERY_ROOT/client/monster-segment-replay/compare100/bin/Debug/net8.0/Packet.dll\" \"$RECOVERY_ROOT/server/monster-pose-packet-trace/pose-packet-trace.redacted.compact.json\" \"$RECOVERY_ROOT/server/motion-authority/stage\" \"$RECOVERY_ROOT/assets-restore/client/assets/maps\" \"$RECOVERY_ROOT/client/monster-segment-replay/hundred-packet-result.json\""
+      ]
+    },
+    "hundred-actor-compare": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 4.51,
+      "peak_group_rss_kib": 348280,
+      "peak_process_rss_kib": 345780,
+      "command": [
+        "bash",
+        "-c",
+        "dotnet build \"$RECOVERY_ROOT/client/monster-segment-replay/compare100-actor/SourceActorProbe.csproj\" --source \"$GODOT_NUGET_SOURCE\" -p:ClientAssembly=\"$MOTION_CLIENT/Jianxia2.Client.dll\" -p:ClientAssemblyDirectory=\"$MOTION_CLIENT\" -m:1 -p:UseSharedCompilation=false --nologo -v:q && \"$GODOT_BIN\" --headless --path \"$RECOVERY_ROOT/client/monster-segment-replay/compare100-actor\" --quit-after 240"
+      ]
+    }
+  },
+  "baselineClientSha256": "e8e8844ee607e6ffa5317a6edbcd33116f25476fac6039cfa8cf1111adee1496",
+  "baselineHostSha256": "557c97180faee897f6275c645d2e49cc5177bd640ad4b91388aeea4ad8192bd1"
+}

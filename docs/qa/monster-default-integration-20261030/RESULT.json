@@ -1,0 +1,34 @@
+{
+  "result": "PASS",
+  "scope": "Source-only integration full Client Rebuild of final default monster replay over published tracker/motion tree. Existing Host source and86DLL closure reused unchanged, not a new Host build or additional gameplay run. No role directory/lobby changes.",
+  "inputs": 3450,
+  "inputBytes": 68498140,
+  "cumulativeProduction": 66,
+  "currentSliceProduction": 8,
+  "conflicts": 7,
+  "stageBytes": 141031856,
+  "copiedMaps": false,
+  "copiedOldOutputs": false,
+  "clientBuild": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 108.0,
+    "peak_group_rss_kib": 3525248,
+    "peak_process_rss_kib": 3341256,
+    "command": [
+      "dotnet",
+      "build",
+      "/workspace/scratch/82170c2f696a/recovery-2350/integration-monster-default/stage/client/Jianxia2.Client.csproj",
+      "-t:Rebuild",
+      "-m:1",
+      "-nodeReuse:false",
+      "-p:UseSharedCompilation=false",
+      "-p:RestoreSources=/workspace/scratch/82170c2f696a/recovery-2350/tools/godot-mono-4.6.3/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Tools/nupkgs",
+      "--nologo"
+    ]
+  },
+  "clientSha256": "6473dec69352df926695a885b77f6f3a0f097568b3915e0ec82fdd1ea7459d95",
+  "newClientSharedSha256": "980fe166c009690912dcda3e45bc73b94f2e35500782e56472c5131db95d78a5",
+  "reusedHostSha256": "aa6a817b70fbffb6c7aebbc89330acb5d08c5b4110fc10583771f5849fa7d6cb",
+  "reusedHostSharedSha256": "974aef5a28a8f33d0bbdd321bb3a29b723e5166e559a3817708dcd3d48920cfb"
+}

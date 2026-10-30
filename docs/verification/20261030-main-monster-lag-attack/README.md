@@ -1,0 +1,11 @@
+# Actual moving monster second-click attack — opt-in candidate
+
+Run3 PASS61; wrapper28.36s, actualMain17.453s. Original monster10001 / source1087 entity100013186, legitimate fresh Career1 map1. Candidate Client a5c780d271c69ce3a648f74ffa57a26fe75db4308b1ccd1d99ff5d6c81582bcd + Host aa6a817b70fbffb6c7aebbc89330acb5d08c5b4110fc10583771f5849fa7d6cb. Actual product Main publicly opts in before Ready; this does NOT prove default Business entry auto-enable.
+
+Real mouse first hit100→75, Escape stops repeated attacks. Actual native ground retreat runs; during it a second real pointer press selects the currently displayed original monster through the actual product picker. At that press raw pose Moving=true, horizontal display-to-authority lag0.169361623m and authoritative player distance1.769256714m (>unchanged1.5 attack range). No direct Attack/Move RPC or private gameplay method is invoked. MouseMotion/Flush/press use the same observed frame, not an injected position.
+
+Product auto-approach records a real new goal; authoritative player revision14→15. Second actual attack uses latest RuntimePoseRevision5, distance0.805042722m, committing target75→50. Exactly2 player requests; player naturally75HP, no alteredHP/cooldown/distance. This establishes this lagged target remains selectable and the approach/attack uses authority rather than stale display; not all paths or multisibling combat.
+
+Earlier failures are retained, not counted as passes: run1 driver unnecessarily waited3frames after qualifying lag window, so prepress >0.1 assertion failed before second click. run2 waited until side-route completion; target had closed to1.566m and no >1.7 preselection window occurred, then natural retaliation killed player. Run3 observes the normal retreat in flight and preserves identical press-time >0.1lag/>1.5range/picker checks. No product edits between runs.
+
+All3 runs bounded and clean engine exits/HostStopped; original logs/save/source remain. Complete86Host+6Client closures independently matched actual execution files. Original resource hashes are offline QA only, not restored gameplay hash gates. Previous70-frame candidate evidence's worst endpoint lag0.637394949m remains valid and is NOT replaced by this narrower press sample. No GUI pixels, Windows FPS or unconditional smoothness claim.
