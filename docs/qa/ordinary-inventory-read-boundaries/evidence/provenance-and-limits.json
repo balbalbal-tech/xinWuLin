@@ -1,0 +1,27 @@
+{
+  "productionChanges": 0,
+  "files": [
+    {
+      "path": "next-training-store-audit/inventory-client-tests/Program.cs",
+      "sha256": "a4b036c43f87f3de9746d55728e9de3a306e07a719575669cf939dc97de02778"
+    },
+    {
+      "path": "next-training-store-audit/inventory-host-tests/Program.cs",
+      "sha256": "7f7fd2c6aa45d40d35a1f0a1571f96ac8f562d0aa95bd9fc163f291c3fb64406"
+    },
+    {
+      "path": "qa-current/travel-client-fix-candidate/client/Business/Inventory/NewConfiguredInventoryReadClientState.cs",
+      "sha256": "63a3d46ab2148aade22b8f0f6330795e0bbeff8e88950e9af62dc90a93c6ae19"
+    },
+    {
+      "path": "qa-current/travel-fix-candidate/server-business/Online/New_ConfiguredWorldHost.cs",
+      "sha256": "42f8f9c105e4e7d468392c1c9180eca1a733cedff46efdf2cc615ea95dfe4b25"
+    }
+  ],
+  "limits": [
+    "pure delayed-reply/client scope tests are not actualMain delayed-network coverage",
+    "actual Host test uses lawful empty E5 inventory only; no synthesized items/nonempty inventory",
+    "read-only prefix/aggregate independently audited; no grants or mutation",
+    "renderer remains HOLD"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "pureStateTests": {
+    "checks": 54,
+    "actualSource": "NewConfiguredInventoryReadClientState linked unchanged plus actual shared binary",
+    "coverage": [
+      "close then malformed late reply ignored before decode",
+      "close/reopen new request excludes old same-owner reply",
+      "transport/local/receive/character/server/map/epoch retirement",
+      "foreign captured ingress does not poison pending read",
+      "10000ms expiry at Receive and Tick",
+      "last-confirmed snapshot retained with explicit timeout status",
+      "AwaitingWorld until owner catches up",
+      "pending owner echo mismatch fails closed"
+    ],
+    "scope": "unit component with controlled monotonic clock and empty protocol snapshots; no actual UI/Host/lateness simulation"
+  },
+  "actualHost": {
+    "episode": "inventory-host-01",
+    "source": "quest-E5-01 exact byte-prefix0..155",
+    "fullHashChain": [
+      0,
+      157
+    ],
+    "newCommits": [
+      "156 authenticated Resume",
+      "157 generic RootResume"
+    ],
+    "readRequests": 9,
+    "replyCodes": [
+      "ok",
+      "request_scope",
+      "request_scope",
+      "request_scope",
+      "request_scope",
+      "request_scope",
+      "ok",
+      "stale_request",
+      "ok"
+    ],
+    "wrongHighIdScopes": [
+      "character",
+      "connection",
+      "map",
+      "epoch",
+      "future world revision"
+    ],
+    "lowerValidReadAfterWrongHighId": "accepted",
+    "validIdReplay": "stale_request then next valid request accepted",
+    "postAdmissionRootWrites": 0,
+    "ledger": {
+      "level": 2,
+      "earned": 70,
+      "spent": 10,
+      "available": 60,
+      "hp": 100,
+      "inventory": "unchanged empty",
+      "rewardCount": 1,
+      "upgradeReceiptCount": 1
+    }
+  },
+  "limits": [
+    "no nonempty inventory or item grants",
+    "no actual Main delayed-packet/close/reopen coverage: covered only in pure State component",
+    "not graphical renderer acceptance"
+  ],
+  "privateValuesIncluded": false
+}

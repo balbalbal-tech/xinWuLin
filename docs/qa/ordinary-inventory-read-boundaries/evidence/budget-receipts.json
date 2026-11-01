@@ -1,0 +1,41 @@
+{
+  "groupMiB": 6144,
+  "processMiB": 4096,
+  "buildSeconds": 300,
+  "hostCaseSeconds": 90,
+  "exclusiveLock": true,
+  "results": [
+    {
+      "name": "inventory-client-pure",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.01,
+      "peak_group_rss_kib": 311852,
+      "peak_process_rss_kib": 162048
+    },
+    {
+      "name": "inventory-client-pure-explicit-build",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 1.0,
+      "peak_group_rss_kib": 132220,
+      "peak_process_rss_kib": 132220
+    },
+    {
+      "name": "inventory-host-build",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.01,
+      "peak_group_rss_kib": 338696,
+      "peak_process_rss_kib": 184916
+    },
+    {
+      "name": "inventory-host-01/runtime",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 9.52,
+      "peak_group_rss_kib": 1406248,
+      "peak_process_rss_kib": 1406248
+    }
+  ]
+}

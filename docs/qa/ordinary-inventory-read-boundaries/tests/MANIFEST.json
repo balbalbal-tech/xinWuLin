@@ -1,0 +1,41 @@
+{
+  "status": "TEST_SOURCE_ONLY_FROZEN_AWAITING_REVIEW",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 1454,
+      "sha256": "352c3f366fce990b8905779e705f400196feb7fb9b9be9ad808c34b410b3fc9a"
+    },
+    {
+      "path": "client-project.csproj",
+      "bytes": 574,
+      "sha256": "afedc96e26e310ce106274064042264081aad746fb68fb91e7a3467376e52237"
+    },
+    {
+      "path": "client-test-source.cs",
+      "bytes": 5938,
+      "sha256": "a4b036c43f87f3de9746d55728e9de3a306e07a719575669cf939dc97de02778"
+    },
+    {
+      "path": "host-project.csproj",
+      "bytes": 539,
+      "sha256": "192a11888f40a5515f3ad6e113c83a6a32de25da6eaaed1fd23686f7cffff6bc"
+    },
+    {
+      "path": "host-test-source.cs",
+      "bytes": 8889,
+      "sha256": "7f7fd2c6aa45d40d35a1f0a1571f96ac8f562d0aa95bd9fc163f291c3fb64406"
+    },
+    {
+      "path": "input-pins.json",
+      "bytes": 1308,
+      "sha256": "b55989b15e197fca2d5ece6f88968f1948839e25a1701e1bbd19263d4e633a66"
+    }
+  ],
+  "totalFilesIncludingManifest": 7,
+  "companionResultPackage": "qa-current/inventory-boundary-evidence (6 files)",
+  "privateRuntimeValuesIncluded": false,
+  "scan": "actual E5 credential/name/character/slot/operation needles checked locally; PASS",
+  "sourceExactness": "exact Program.cs/project inputs used in actual runs; pure State and current Shared binary references hash-pinned, binaries not bundled",
+  "limits": "empty inventory only; pure late replies not actual Main delayed-network testing"
+}
