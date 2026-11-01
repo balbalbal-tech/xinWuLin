@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "checks": {
+    "mainPass": true,
+    "observerComplete": true,
+    "exactExpectedTravelZeroAttackInventoryRevive": true,
+    "onlyExpectedClientOpcodes": true,
+    "manualOnlyRead": true,
+    "defaultOff": true,
+    "hostExit0": true
+  },
+  "mainChecks": 37,
+  "mainSeconds": 35.32,
+  "outgoingCounts": {
+    "63004": 1,
+    "63028": 0,
+    "63051": 0,
+    "63055": 0
+  },
+  "defaultOff": {
+    "passed": true,
+    "checks": {
+      "observerComplete": true,
+      "expectedJoinCountNonzero": true,
+      "exactJoinCount": true,
+      "joinDirections": true,
+      "joinDecodedNullCapability": true,
+      "allJoinsAccepted": true,
+      "sameConnectionOneJoinEach": true,
+      "zeroWarningFramesBothDirections": true,
+      "noWarningDecodeFailure": true
+    },
+    "warningFrameCount": 0
+  },
+  "maps": [
+    {
+      "map": 5,
+      "name": "唐门",
+      "sourceResource": "10005_tangmen",
+      "sourceMapId": 10005,
+      "epoch": 39,
+      "rows": 831,
+      "npc": 14,
+      "monsters": 814,
+      "sourcePortals": 3,
+      "health": 814,
+      "healthPages": 26,
+      "registryReadOnly": 0,
+      "rosterPages": 35,
+      "EntityCount": 828,
+      "PortalCount": 4,
+      "PortalOptionCount": 33,
+      "life": 2,
+      "hp": 100,
+      "earned": 70
+    }
+  ]
+}

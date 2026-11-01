@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "checks": {
+    "mainPass": true,
+    "observerComplete": true,
+    "exactExpectedTravelZeroAttackInventoryRevive": true,
+    "onlyExpectedClientOpcodes": true,
+    "manualOnlyRead": true,
+    "defaultOff": true,
+    "hostExit0": true
+  },
+  "mainChecks": 40,
+  "mainSeconds": 17.804,
+  "outgoingCounts": {
+    "63004": 1,
+    "63028": 0,
+    "63051": 0,
+    "63055": 0
+  },
+  "defaultOff": {
+    "passed": true,
+    "checks": {
+      "observerComplete": true,
+      "expectedJoinCountNonzero": true,
+      "exactJoinCount": true,
+      "joinDirections": true,
+      "joinDecodedNullCapability": true,
+      "allJoinsAccepted": true,
+      "sameConnectionOneJoinEach": true,
+      "zeroWarningFramesBothDirections": true,
+      "noWarningDecodeFailure": true
+    },
+    "warningFrameCount": 0
+  },
+  "maps": [
+    {
+      "map": 170,
+      "name": "洞房花烛",
+      "sourceResource": "10170_dongfanghuazhu",
+      "sourceMapId": 10170,
+      "epoch": 51,
+      "rows": 0,
+      "npc": 0,
+      "monsters": 0,
+      "sourcePortals": 0,
+      "health": 0,
+      "healthPages": 1,
+      "registryReadOnly": 0,
+      "rosterPages": 2,
+      "EntityCount": 0,
+      "PortalCount": 1,
+      "PortalOptionCount": 30,
+      "life": 2,
+      "hp": 100,
+      "earned": 70
+    }
+  ]
+}

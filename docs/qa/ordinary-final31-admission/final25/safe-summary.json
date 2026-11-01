@@ -1,0 +1,39 @@
+{
+  "status": "FINAL25_STRICT_READONLY_ROUNDTRIP_AND_FINAL31_BINARY_LINEAGE_PASS",
+  "productChanges": 0,
+  "finalWindow": {
+    "checks": 58,
+    "seconds": 33.96,
+    "driverSeconds": 50.65,
+    "route": [
+      1,
+      25,
+      1
+    ],
+    "actualTravelCount": 2,
+    "productionDecodedGuideReadCount": 2,
+    "allGuideActionsRead0": true,
+    "actualAttackReviveInventoryCount": 0,
+    "finalMap": 1,
+    "finalEpoch": 56,
+    "hp": 100,
+    "life": 2,
+    "level": 1,
+    "earned": 70,
+    "spent": 0
+  },
+  "final31": {
+    "exactSameFinalClientAndHostBinaries": true,
+    "nativeAdmissions": 29,
+    "explicitNewRoadExperiments": 2,
+    "scope": "actual Main admission and scoped snapshots, not all gameplay or pixels"
+  },
+  "limits": [
+    "old return1 Main37PASS but new strict opcode allowlist FAIL retained; its63022 operation was not recorded and is not retrospectively classified",
+    "new final25 exact production codec proves both actual63022 packets are Read0/action0/target0/emptytoken, not inferred from opcode or Store silence",
+    "return1 Store no extra task writes does not retroactively prove raw operation",
+    "codec observation starts local readonly process after forwarding original bytes; preserves payload but not a latency-neutral original performance benchmark",
+    "all previous whole-window failures retained, renderer HOLD",
+    "168/170 are explicit NEW point-road policy, not original native navigation"
+  ]
+}

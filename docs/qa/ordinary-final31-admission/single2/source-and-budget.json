@@ -1,0 +1,54 @@
+{
+  "productPins": [
+    {
+      "path": "qa-current/lifecycle-fix-candidate/server-business/Online/New_ConfiguredWorldHost.cs",
+      "bytes": 82118,
+      "sha256": "b7eb833971b45f32a6f27757196ae80d69c639219946516e76c1fcbd78434b91"
+    },
+    {
+      "path": "qa-current/lifecycle-fix-candidate/server-business/Online/New_ConfiguredManualLevelCombatSession.cs",
+      "bytes": 15939,
+      "sha256": "c5e42997cabf474f63665915d7a2b73f9467e4fbc18acb2b084f9f0204068743"
+    },
+    {
+      "path": "qa-current/lifecycle-fix-candidate/server-business/All31Combat/core/WorldCombatCore.cs",
+      "bytes": 17950,
+      "sha256": "1301188cc181a9d8c27a7c6ff769a01071e1676a680296980a2363aba774ba74"
+    },
+    {
+      "path": "qa-current/pose-reobserve-candidate/client/Business/New_ConfiguredWorldMain.cs",
+      "bytes": 56423,
+      "sha256": "bf4fecff0c915cece9fe08b42107c5c0efe84501fd25ae3ea14689b6de126348"
+    },
+    {
+      "path": "qa-current/pose-reobserve-candidate/client/Business/New_ConfiguredWorldMain.NpcTestEntries.cs",
+      "bytes": 3674,
+      "sha256": "92ee78a4666809e24b8ead6535fab49a006082ad0902085dae0ab9a6767bb5a7"
+    },
+    {
+      "path": "qa-current/pose-reobserve-candidate/client/Business/New_ConfiguredClickAttackIntent.cs",
+      "bytes": 4451,
+      "sha256": "a27163e52184da6ec33d0310fda161ddecf2df4102b10c73e3953793d5771b44"
+    },
+    {
+      "path": "qa-current/pose-reobserve-candidate/client/Business/New_ConfiguredWorldMain.ClickAttack.cs",
+      "bytes": 7060,
+      "sha256": "920e97d1db8b6e6612dbd88eedb88798bb28b1e38b122a0782e73af27b3de69b"
+    }
+  ],
+  "qaSource": {
+    "path": "qa-current/probes/28-single2/probe/MainMap1Probe.cs",
+    "sha256": "24d5580e9d9a6c0db4987e90710551e1dceff6e1a1ea32c32360b6e041a13083"
+  },
+  "mainSeconds": 85,
+  "engineSeconds": 90,
+  "groupMiB": 6144,
+  "processMiB": 4096,
+  "driverReceipt": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 37.87,
+    "peak_group_rss_kib": 3131176,
+    "peak_process_rss_kib": 2403068
+  }
+}

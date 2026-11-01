@@ -1,0 +1,145 @@
+{
+  "status": "MAP2_NATIVE_TRAVEL_DURABLE_STORE_PASS",
+  "source": "single12-01 exact prefix0..227",
+  "fullChain": [
+    0,
+    230
+  ],
+  "prefixAndCommitRootMapHashesVerified": true,
+  "commitTimeline": [
+    {
+      "sequence": 228,
+      "map": 12,
+      "epoch": 46
+    },
+    {
+      "sequence": 229,
+      "map": 12,
+      "epoch": 46
+    },
+    {
+      "sequence": 230,
+      "map": 2,
+      "epoch": 47
+    }
+  ],
+  "newMapGenesis": {
+    "2": {
+      "mapSha256": "3c17c5495693cf6064b168959218de54025bb808dee4eb0d1f42ae9f3ca6b0e4",
+      "targetCount": 0,
+      "kind": "Genesis"
+    }
+  },
+  "allCarriedExistingTargetCompleteStatesUnchanged": true,
+  "playerLifeUnchanged": {
+    "hp": 100,
+    "lifeSequence": 2,
+    "healthRevision": 6
+  },
+  "final": {
+    "map": 2,
+    "epoch": 47
+  },
+  "progression": {
+    "earned": 70,
+    "spent": 0,
+    "available": 70,
+    "level": 1,
+    "newRewards": 0,
+    "newKillDeaths": 0,
+    "inventory": "unchanged empty",
+    "originalRewardReceiptUnchanged": true
+  },
+  "newCommitPaths": [
+    {
+      "sequence": 228,
+      "rootSha256": "7a6f80e32cd38f207da702038aaa6b477d08f609bd145920e78864dc88e2f7ea",
+      "schema": 12,
+      "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+      "mapId": 12,
+      "hp": 100,
+      "maxHp": 100,
+      "earned": 70,
+      "spent": 0,
+      "available": 70,
+      "level": 1,
+      "levelReceiptCount": 0,
+      "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "newLevelReceipts": [],
+      "changedPaths": [
+        "/connectionGeneration",
+        "/killQuest/combatTransactions/length",
+        "/mapHashes/12",
+        "/ordinaryPoses/mapEpoch",
+        "/position/mapEpoch",
+        "/position/revision",
+        "/storeRevision"
+      ]
+    },
+    {
+      "sequence": 229,
+      "rootSha256": "eef9fcf8444d93ba8e168642943be8e425e4721e5bb99b6d528e0e61f608672d",
+      "schema": 12,
+      "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+      "mapId": 12,
+      "hp": 100,
+      "maxHp": 100,
+      "earned": 70,
+      "spent": 0,
+      "available": 70,
+      "level": 1,
+      "levelReceiptCount": 0,
+      "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "newLevelReceipts": [],
+      "changedPaths": [
+        "/genericRoot/beforeRootSha256",
+        "/genericRoot/rootRevision",
+        "/genericRoot/transaction/after/revision",
+        "/genericRoot/transaction/after/world/connection",
+        "/genericRoot/transaction/after/world/epoch",
+        "/genericRoot/transaction/after/world/mapId",
+        "/genericRoot/transaction/after/world/poseRevision",
+        "/genericRoot/transaction/afterSha256",
+        "/genericRoot/transaction/beforeRevision",
+        "/genericRoot/transaction/beforeSha256",
+        "/genericRoot/transaction/transactionId",
+        "/genericRoot/transaction/transactionSha256",
+        "/storeRevision"
+      ]
+    },
+    {
+      "sequence": 230,
+      "rootSha256": "f005bd67ad0e9f6ce9f26461748585b8dfedd0d4e66ae78edfaf247b13f5aeff",
+      "schema": 12,
+      "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+      "mapId": 2,
+      "hp": 100,
+      "maxHp": 100,
+      "earned": 70,
+      "spent": 0,
+      "available": 70,
+      "level": 1,
+      "levelReceiptCount": 0,
+      "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "newLevelReceipts": [],
+      "changedPaths": [
+        "/killQuest/combatTransactions/length",
+        "/mapHashes/2",
+        "/ordinaryPoses/instanceId",
+        "/ordinaryPoses/mapEpoch",
+        "/ordinaryPoses/mapId",
+        "/position/mapEpoch",
+        "/position/mapId",
+        "/position/point/x",
+        "/position/revision",
+        "/position/x",
+        "/storeRevision"
+      ]
+    }
+  ],
+  "limits": [
+    "Real travel/genesis and source-role roster observation, not combat or lifecycle coverage in these maps",
+    "Health target count0 are not total roster counts; do not conflate",
+    "Manual new-owner reads are readonly; only two Resume and one Travel commit"
+  ]
+}

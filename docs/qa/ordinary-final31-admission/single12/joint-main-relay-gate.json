@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "checks": {
+    "mainPass": true,
+    "observerComplete": true,
+    "exactExpectedTravelZeroAttackInventoryRevive": true,
+    "onlyExpectedClientOpcodes": true,
+    "manualOnlyRead": true,
+    "defaultOff": true,
+    "hostExit0": true
+  },
+  "mainChecks": 37,
+  "mainSeconds": 26.976,
+  "outgoingCounts": {
+    "63004": 1,
+    "63028": 0,
+    "63051": 0,
+    "63055": 0
+  },
+  "defaultOff": {
+    "passed": true,
+    "checks": {
+      "observerComplete": true,
+      "expectedJoinCountNonzero": true,
+      "exactJoinCount": true,
+      "joinDirections": true,
+      "joinDecodedNullCapability": true,
+      "allJoinsAccepted": true,
+      "sameConnectionOneJoinEach": true,
+      "zeroWarningFramesBothDirections": true,
+      "noWarningDecodeFailure": true
+    },
+    "warningFrameCount": 0
+  },
+  "maps": [
+    {
+      "map": 12,
+      "name": "汴京",
+      "sourceResource": "10012_bianjing",
+      "sourceMapId": 10012,
+      "epoch": 45,
+      "rows": 90,
+      "npc": 87,
+      "monsters": 0,
+      "sourcePortals": 3,
+      "health": 0,
+      "healthPages": 1,
+      "registryReadOnly": 0,
+      "rosterPages": 4,
+      "EntityCount": 87,
+      "PortalCount": 4,
+      "PortalOptionCount": 33,
+      "life": 2,
+      "hp": 100,
+      "earned": 70
+    }
+  ]
+}

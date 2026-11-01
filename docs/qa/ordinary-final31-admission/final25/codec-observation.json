@@ -1,0 +1,92 @@
+{
+  "classification": "forward original bytes before observation; exact production codec read-only subprocess, not latency-neutral performance measurement",
+  "sourceFreeze": [
+    {
+      "path": "qa-current/tools/guide-codec/Program.cs",
+      "sha256": "420c79b7051f881c71fce6b2dff0124da6a4e01b44221107d2dada0f0941b7c5"
+    },
+    {
+      "path": "qa-current/tools/guide-codec/bin/Debug/net8.0/QaGuideCodec.dll",
+      "sha256": "933bc7cd898facef9a8109223e7b1ad7d823b8e749c2fbddf691eefcfcc19ee3"
+    },
+    {
+      "path": "qa-current/probes/32-final25/traffic_observer.py",
+      "sha256": "ae82980f47993865e03fadd4ee78faa04af29b1c18618a8e25ab8537acdbb7bb"
+    },
+    {
+      "path": "qa-current/tools/gate-native-maps.py",
+      "sha256": "37fd4234c2e4ad7d3595d19854c17f2e5badbdfd288d96f1d01c4930ae2860e0"
+    }
+  ],
+  "sharedSha256": "374335bcb21add347b139406434a6efde4219afa632106c39a477ca662eb66dc",
+  "peerReview": "Host source PASS codec420c79/observerae82980",
+  "pure": {
+    "passed": true,
+    "classification": "isolated synthetic in-memory frames against exact production codec; no Host/game traffic injected",
+    "cases": [
+      {
+        "name": "Read",
+        "passed": true,
+        "shapeAccepted": true,
+        "readAllowed": true
+      },
+      {
+        "name": "Open_not_Read",
+        "passed": true,
+        "shapeAccepted": true,
+        "readAllowed": false
+      },
+      {
+        "name": "Confirm_not_Read",
+        "passed": true,
+        "shapeAccepted": true,
+        "readAllowed": false
+      },
+      {
+        "name": "Cancel_not_Read",
+        "passed": true,
+        "shapeAccepted": true,
+        "readAllowed": false
+      },
+      {
+        "name": "bad_length",
+        "passed": true,
+        "shapeAccepted": false,
+        "readAllowed": false
+      },
+      {
+        "name": "bad_enum",
+        "passed": true,
+        "shapeAccepted": false,
+        "readAllowed": false
+      },
+      {
+        "name": "Read_nonempty_token",
+        "passed": true,
+        "shapeAccepted": false,
+        "readAllowed": false
+      },
+      {
+        "name": "bad_request_id",
+        "passed": true,
+        "shapeAccepted": false,
+        "readAllowed": false
+      },
+      {
+        "name": "wrong_opcode",
+        "passed": true,
+        "shapeAccepted": false,
+        "readAllowed": false
+      },
+      {
+        "name": "wrong_header_length",
+        "passed": true,
+        "shapeAccepted": false,
+        "readAllowed": false
+      }
+    ],
+    "passiveObserverValidAndInvalidChecks": 2,
+    "codecSharedSha256": "374335bcb21add347b139406434a6efde4219afa632106c39a477ca662eb66dc"
+  },
+  "historicalReturn1GateReclassified": false
+}

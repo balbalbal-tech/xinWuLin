@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "checks": {
+    "mainPass": true,
+    "observerComplete": true,
+    "exactExpectedTravelZeroAttackInventoryRevive": true,
+    "onlyExpectedClientOpcodes": true,
+    "manualOnlyRead": true,
+    "defaultOff": true,
+    "hostExit0": true
+  },
+  "mainChecks": 37,
+  "mainSeconds": 45.265,
+  "outgoingCounts": {
+    "63004": 1,
+    "63028": 0,
+    "63051": 0,
+    "63055": 0
+  },
+  "defaultOff": {
+    "passed": true,
+    "checks": {
+      "observerComplete": true,
+      "expectedJoinCountNonzero": true,
+      "exactJoinCount": true,
+      "joinDirections": true,
+      "joinDecodedNullCapability": true,
+      "allJoinsAccepted": true,
+      "sameConnectionOneJoinEach": true,
+      "zeroWarningFramesBothDirections": true,
+      "noWarningDecodeFailure": true
+    },
+    "warningFrameCount": 0
+  },
+  "maps": [
+    {
+      "map": 37,
+      "name": "翠烟",
+      "sourceResource": "10037_cuiyan",
+      "sourceMapId": 10037,
+      "epoch": 43,
+      "rows": 228,
+      "npc": 12,
+      "monsters": 214,
+      "sourcePortals": 2,
+      "health": 214,
+      "healthPages": 7,
+      "registryReadOnly": 0,
+      "rosterPages": 10,
+      "EntityCount": 226,
+      "PortalCount": 3,
+      "PortalOptionCount": 32,
+      "life": 2,
+      "hp": 100,
+      "earned": 70
+    }
+  ]
+}

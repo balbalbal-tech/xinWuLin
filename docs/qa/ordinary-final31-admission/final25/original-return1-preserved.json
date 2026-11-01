@@ -1,0 +1,66 @@
+{
+  "mainPassed": true,
+  "mainChecks": 37,
+  "mainSeconds": 22.92,
+  "strictGate": {
+    "passed": false,
+    "checks": {
+      "mainPass": true,
+      "observerComplete": true,
+      "exactExpectedTravelZeroAttackInventoryRevive": true,
+      "onlyExpectedClientOpcodes": false,
+      "manualOnlyRead": true,
+      "defaultOff": true,
+      "hostExit0": true
+    },
+    "mainChecks": 37,
+    "mainSeconds": 22.92,
+    "outgoingCounts": {
+      "63004": 1,
+      "63028": 0,
+      "63051": 0,
+      "63055": 0
+    },
+    "defaultOff": {
+      "passed": true,
+      "checks": {
+        "observerComplete": true,
+        "expectedJoinCountNonzero": true,
+        "exactJoinCount": true,
+        "joinDirections": true,
+        "joinDecodedNullCapability": true,
+        "allJoinsAccepted": true,
+        "sameConnectionOneJoinEach": true,
+        "zeroWarningFramesBothDirections": true,
+        "noWarningDecodeFailure": true
+      },
+      "warningFrameCount": 0
+    },
+    "maps": [
+      {
+        "map": 1,
+        "name": "新手村武林盟",
+        "sourceResource": "10001_wulingmeng",
+        "sourceMapId": 10001,
+        "epoch": 53,
+        "rows": 275,
+        "npc": 57,
+        "monsters": 218,
+        "sourcePortals": 0,
+        "health": 210,
+        "healthPages": 7,
+        "registryReadOnly": 8,
+        "rosterPages": 12,
+        "EntityCount": 275,
+        "PortalCount": 1,
+        "PortalOptionCount": 30,
+        "life": 2,
+        "hp": 100,
+        "earned": 70
+      }
+    ]
+  },
+  "operationForObserved63022": "unrecorded; no backfill",
+  "travelAlreadyCommitted": true,
+  "replayed": false
+}

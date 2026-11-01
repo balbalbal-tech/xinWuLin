@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "checks": {
+    "mainPass": true,
+    "observerComplete": true,
+    "exactExpectedTravelZeroAttackInventoryRevive": true,
+    "onlyExpectedClientOpcodes": true,
+    "manualOnlyRead": true,
+    "defaultOff": true,
+    "hostExit0": true
+  },
+  "mainChecks": 37,
+  "mainSeconds": 53.313,
+  "outgoingCounts": {
+    "63004": 1,
+    "63028": 0,
+    "63051": 0,
+    "63055": 0
+  },
+  "defaultOff": {
+    "passed": true,
+    "checks": {
+      "observerComplete": true,
+      "expectedJoinCountNonzero": true,
+      "exactJoinCount": true,
+      "joinDirections": true,
+      "joinDecodedNullCapability": true,
+      "allJoinsAccepted": true,
+      "sameConnectionOneJoinEach": true,
+      "zeroWarningFramesBothDirections": true,
+      "noWarningDecodeFailure": true
+    },
+    "warningFrameCount": 0
+  },
+  "maps": [
+    {
+      "map": 36,
+      "name": "武当",
+      "sourceResource": "10036_wudang",
+      "sourceMapId": 10036,
+      "epoch": 41,
+      "rows": 946,
+      "npc": 12,
+      "monsters": 930,
+      "sourcePortals": 4,
+      "health": 930,
+      "healthPages": 30,
+      "registryReadOnly": 0,
+      "rosterPages": 40,
+      "EntityCount": 942,
+      "PortalCount": 5,
+      "PortalOptionCount": 34,
+      "life": 2,
+      "hp": 100,
+      "earned": 70
+    }
+  ]
+}
