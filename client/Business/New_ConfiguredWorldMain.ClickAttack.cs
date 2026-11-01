@@ -4,10 +4,11 @@ namespace Jianxia2.Client.Business;
 public partial class NewConfiguredWorldMain
 {
  private readonly NewConfiguredClickAttackIntent clickAttack=new();private (double X,double Z)? clickAttackGoal;private long clickAttackNextAt;
+ private NewConfiguredAll31Attack? clickAttackIssuedRequest;private NewClickAttackOwner? clickAttackIssuedOwner;
  private long ClickAttackNow=>System.Environment.TickCount64;
  private NewClickAttackOwner? ClickAttackOwner
  {get{var lease=connection.CaptureReceiveLease();return lease.CanDrain&&position is{} p&&all31Client.InstanceId.Length==32?new(connection,generation,lease.Generation,p.ClientMapId,p.MapEpoch,all31Client.InstanceId):null;}}
- private void CancelClickAttack(){clickAttack.Cancel();clickAttackGoal=null;}
+ private void CancelClickAttack(){clickAttack.Cancel();clickAttackGoal=null;clickAttackIssuedRequest=null;clickAttackIssuedOwner=null;}
  private void ObserveClickAttackInput(InputEvent input)
  {
   if(!clickAttack.Active)return;
@@ -37,6 +38,8 @@ public partial class NewConfiguredWorldMain
   if(!clickAttack.Active)return;
   if(!ClickAttackAdmitted||!all31Client.Published.TryGetValue(clickAttack.EntityId,out var life)||!clickAttack.Validate(ClickAttackOwner,life.Generation,life.Hp>0,ClickAttackNow)){CancelClickAttack();return;}
   if(clickAttack.AwaitingCompleteHealth(life.TargetRevision,all31Client.Ready)||!all31Client.Ready)return;
+  // A known non-commit pose rejection waits only for a strictly newer, fully admitted same-life pose.
+  if(clickAttack.ReobserveAfterPose>0&&(!RuntimeAttackPose(clickAttack.EntityId,out long? refreshedPose)||clickAttack.AwaitingNewPose(refreshedPose)))return;
   if(clickAttackGoal is{} goal)
   {
    double gx=position!.X-goal.X,gz=position.Z-goal.Z;
@@ -59,9 +62,23 @@ public partial class NewConfiguredWorldMain
  private void ObserveClickAttackIssued(NewConfiguredAll31Attack request)
  {
   clickAttackNextAt=checked(ClickAttackNow+NewConfiguredClickAttackIntent.RepeatIntervalMilliseconds);
-  if(clickAttack.Active&&request.EntityId==clickAttack.EntityId&&request.Generation==clickAttack.LifeGeneration)clickAttack.Issued(request.RequestSequence,request.TargetRevision);
+  if(clickAttack.Active&&request.EntityId==clickAttack.EntityId&&request.Generation==clickAttack.LifeGeneration)
+  {clickAttack.Issued(request.RequestSequence,request.TargetRevision);clickAttackIssuedRequest=request;clickAttackIssuedOwner=ClickAttackOwner;}
  }
  private void ObserveClickAttackResult(NewConfiguredAll31AttackResult result)
- {if(!clickAttack.Active)return;clickAttack.Result(result.RequestSequence,result.Code=="Committed");if(!clickAttack.Active)clickAttackGoal=null;}
+ {
+  if(!clickAttack.Active||result.RequestSequence!=clickAttack.PendingSequence)return;
+  var request=clickAttackIssuedRequest;var captured=clickAttackIssuedOwner;var current=ClickAttackOwner;
+  // Never infer a safe retry from Diagnostic. AcceptAll31Result has admitted this reply;
+  // additionally bind its complete request scope, since rejected replies permit newer world revisions upstream.
+  var life=request is null?null:all31Client.Published.GetValueOrDefault(request.EntityId);
+  bool exact=ordinaryPoseNegotiated&&NewConfiguredClickAttackIntent.CanReobservePoseReply(captured,current,request,result,
+   position?.Revision,clickAttack.EntityId,clickAttack.LifeGeneration,life)&&clickAttack.Validate(current,life!.Generation,true,ClickAttackNow);
+  if(result.Code=="Rejected:runtime_pose"&&exact&&request!.RuntimePoseRevision is >0&&
+   clickAttack.ReobserveRejectedPose(result.RequestSequence,request.RuntimePoseRevision.Value))
+  {clickAttackIssuedRequest=null;clickAttackIssuedOwner=null;return;} // New request/sequence only after fresh pose and original rate gates.
+  clickAttack.Result(result.RequestSequence,result.Code=="Committed");
+  clickAttackIssuedRequest=null;clickAttackIssuedOwner=null;if(!clickAttack.Active)clickAttackGoal=null;
+ }
 }
 

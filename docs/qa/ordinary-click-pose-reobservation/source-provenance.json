@@ -1,0 +1,87 @@
+{
+  "frozenClientOverlay": {
+    "stage": "frozen-peer-PASS-runtime-pending",
+    "baseline": "published Client main67: unchanged prior click sources; NPC92ee and Mainbf4 untouched",
+    "sources": [
+      {
+        "path": "client/Business/New_ConfiguredClickAttackIntent.cs",
+        "bytes": 4451,
+        "sha256": "a27163e52184da6ec33d0310fda161ddecf2df4102b10c73e3953793d5771b44",
+        "gitBlob": "196bacc172b9899b83a5f0ea8c945dc61bdc7e93",
+        "baselineSha256": "ccce17d69eff13b765c8e3aa9981d4061d58f91fdff8c576d355e96e8eafe669"
+      },
+      {
+        "path": "client/Business/New_ConfiguredWorldMain.ClickAttack.cs",
+        "bytes": 7060,
+        "sha256": "920e97d1db8b6e6612dbd88eedb88798bb28b1e38b122a0782e73af27b3de69b",
+        "gitBlob": "7671fefcee73cb7afc2d8e223cdebb1fda7222ae",
+        "baselineSha256": "ec89204346da24b2b6b501a3a9e4a667bc0581caad962d22ba0e22ae7b87fa70"
+      }
+    ],
+    "pureTests": 57,
+    "scope": "NEW ordinary exact known noncommit pose re-observation max2; not proof of original02 rejection cause",
+    "priorDraft": "afb/fb5 initial peer draft never engine-built or run; superseded by final a27163e5/920e97d1"
+  },
+  "unchangedClientClosure": {
+    "unchangedFiles": 24034,
+    "overlayFiles": 2,
+    "bad": [],
+    "status": "PASS"
+  },
+  "exactCombinedSourcePins": [
+    {
+      "path": "qa-current/lifecycle-fix-candidate/server-business/Online/New_ConfiguredWorldHost.cs",
+      "bytes": 82118,
+      "sha256": "b7eb833971b45f32a6f27757196ae80d69c639219946516e76c1fcbd78434b91"
+    },
+    {
+      "path": "qa-current/lifecycle-fix-candidate/server-business/Online/New_ConfiguredManualLevelCombatSession.cs",
+      "bytes": 15939,
+      "sha256": "c5e42997cabf474f63665915d7a2b73f9467e4fbc18acb2b084f9f0204068743"
+    },
+    {
+      "path": "qa-current/lifecycle-fix-candidate/server-business/All31Combat/core/WorldCombatCore.cs",
+      "bytes": 17950,
+      "sha256": "1301188cc181a9d8c27a7c6ff769a01071e1676a680296980a2363aba774ba74"
+    },
+    {
+      "path": "qa-current/pose-reobserve-candidate/client/Business/New_ConfiguredWorldMain.cs",
+      "bytes": 56423,
+      "sha256": "bf4fecff0c915cece9fe08b42107c5c0efe84501fd25ae3ea14689b6de126348"
+    },
+    {
+      "path": "qa-current/pose-reobserve-candidate/client/Business/New_ConfiguredWorldMain.NpcTestEntries.cs",
+      "bytes": 3674,
+      "sha256": "92ee78a4666809e24b8ead6535fab49a006082ad0902085dae0ab9a6767bb5a7"
+    },
+    {
+      "path": "qa-current/pose-reobserve-candidate/client/Business/New_ConfiguredClickAttackIntent.cs",
+      "bytes": 4451,
+      "sha256": "a27163e52184da6ec33d0310fda161ddecf2df4102b10c73e3953793d5771b44"
+    },
+    {
+      "path": "qa-current/pose-reobserve-candidate/client/Business/New_ConfiguredWorldMain.ClickAttack.cs",
+      "bytes": 7060,
+      "sha256": "920e97d1db8b6e6612dbd88eedb88798bb28b1e38b122a0782e73af27b3de69b"
+    }
+  ],
+  "relayFreeze": {
+    "sha256": "0b24c50618f39db1e7d92a2c0396a75a0c0854be19889d13a29247b49333c2cf",
+    "earlierReviewedDraft": "e91970f59c1a005e8fde9a344a1a3e4e1d1d05e6019993443ae34cc1588b6ffa",
+    "delta": "only add exact requestSequence and observedPoseRevision binding to after signal; peer rechecked final",
+    "earlierDraftGameRuns": 0,
+    "probeSha256": "4ef9ecce7b9e9362562bf76ee28328477ece49c7602086bd3007952308b7d308",
+    "hostSourceSha256": "b7eb833971b45f32a6f27757196ae80d69c639219946516e76c1fcbd78434b91"
+  },
+  "qaProbeAdaptations": {
+    "ownerProbeSha256": "2d65807003103d256bea4f21b8433b3e00b1087b4d7b010ce8cc479a927fe020",
+    "runtimeProbeSha256": "4ef9ecce7b9e9362562bf76ee28328477ece49c7602086bd3007952308b7d308",
+    "changes": [
+      "release marker includes actual GET values already asserted by probe",
+      "explicit controlled real-pose timing relay and before/after test argument; not passive-only claim",
+      "GET-only incoming real pose metadata to independently prove before/after real Result delivery order; no owner/credential literal"
+    ],
+    "productSourcesChangedByQA": 0
+  },
+  "gateSha256": "408c27d782c9b963167b5d587dff027f76fd434967656c38918f629b8412277a"
+}

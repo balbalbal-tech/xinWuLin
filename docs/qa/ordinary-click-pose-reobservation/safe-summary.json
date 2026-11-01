@@ -1,0 +1,43 @@
+{
+  "status": "PASS_TWO_REAL_MAIN_DELIVERY_ORDERS",
+  "sourceChanges": 2,
+  "fullClientBuildSeconds": 99.39,
+  "afterMain": {
+    "checks": 26,
+    "seconds": 12.4
+  },
+  "beforeMain": {
+    "checks": 27,
+    "seconds": 11.868
+  },
+  "eachIndependentCase": {
+    "firstActualRequest": 1,
+    "oldActuallyObservedPose": 8,
+    "firstResult": "Rejected:runtime_pose",
+    "newActuallyObservedStopPose": 9,
+    "secondNewRequestSequence": 2,
+    "secondActuallyObservedPose": 10,
+    "secondResult": "Committed",
+    "targetHealthFrom": 100,
+    "targetHealthTo": 75,
+    "targetGeneration": 1,
+    "actualPoseReobservations": 1,
+    "playerFinalHp": 50,
+    "sameWorldEpochGenerationTargetRevision": true,
+    "newUserAttackClickBetweenRequests": false
+  },
+  "preservedPolicy": {
+    "poseMovingLeaseMilliseconds": 1000,
+    "controlledBufferLimitMilliseconds": 800,
+    "intentDeadlineSeconds": 30,
+    "maximumReobservations": 2
+  },
+  "limits": [
+    "only real Host pose frame timing controlled; bytes preserved, no synthesized request/result/pose or render ACK",
+    "two actual Main cases cover one bounded re-observation each; max2/unknown/expiry/life retirement negative cases are pure component/matcher tests",
+    "first rejection caused no target Damage; legitimate AI pose/playerLife root writes occurred during interval, so whole-root silence is NOT claimed",
+    "original Main02 missing first-result code remains unresolved; controlled success does not reconstruct historical cause",
+    "headless actual Main input/transport/state, not renderer pixel coverage",
+    "default-off null negotiation and zero warning frames checked in each case"
+  ]
+}

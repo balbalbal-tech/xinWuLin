@@ -1,0 +1,40 @@
+{
+  "buildSeconds": 300,
+  "groupMiB": 6144,
+  "processMiB": 4096,
+  "mainAgeSeconds": 85,
+  "engineSeconds": 90,
+  "hostStartupSeconds": 20,
+  "postCopyFloorBytes": 8500000000,
+  "runtimeFloorBytes": 8000000000,
+  "exclusiveRuntimeLock": true,
+  "productBuildWarnings": 0,
+  "productBuildErrors": 0,
+  "eachProbeWarning": "one inherited unused QA field CS0649; product zero warnings",
+  "results": [
+    {
+      "name": "pose-reobserve-client-build",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 99.39,
+      "peak_group_rss_kib": 3516304,
+      "peak_process_rss_kib": 3340228
+    },
+    {
+      "name": "pose-reobserve-after-01-driver",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 30.85,
+      "peak_group_rss_kib": 2639908,
+      "peak_process_rss_kib": 1431728
+    },
+    {
+      "name": "pose-reobserve-before-01-driver",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 27.83,
+      "peak_group_rss_kib": 2628468,
+      "peak_process_rss_kib": 1409196
+    }
+  ]
+}

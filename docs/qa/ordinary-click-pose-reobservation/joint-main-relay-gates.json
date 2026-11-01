@@ -1,0 +1,148 @@
+{
+  "after": {
+    "status": "PASS",
+    "passed": true,
+    "order": "after",
+    "checks": {
+      "mainPassed": true,
+      "hostExitZero": true,
+      "relayComplete": true,
+      "controlSucceeded": true,
+      "nothingUnreleased": true,
+      "immutableHeldHashesChecked": true,
+      "defaultOff": true,
+      "exactTwoActualAttackFrames": true,
+      "actualOneRejectedThenOneCommitted": true,
+      "actualMainDeliveryOrder": true,
+      "newSequenceNotReplay": true,
+      "actualHigherPose": true,
+      "sameWorldOwnerLife": true
+    },
+    "mainSeconds": 12.4,
+    "mainCheckCount": 26,
+    "firstObservedPose": 8,
+    "heldNewStopPose": 9,
+    "firstActualRequestSequence": 1,
+    "actualAttackFrames": [
+      {
+        "version": 1,
+        "requestsequence": 1,
+        "mapid": 3,
+        "mapepoch": 6,
+        "worldrevision": 29,
+        "entityid": 100013634,
+        "generation": 1,
+        "targetrevision": 1,
+        "runtimeposerevision": 8
+      },
+      {
+        "version": 1,
+        "requestsequence": 2,
+        "mapid": 3,
+        "mapepoch": 6,
+        "worldrevision": 29,
+        "entityid": 100013634,
+        "generation": 1,
+        "targetrevision": 1,
+        "runtimeposerevision": 10
+      }
+    ],
+    "actualResultSummaries": [
+      {
+        "kind": "actual-all31-result",
+        "RequestSequence": 1,
+        "Code": "Rejected:runtime_pose",
+        "WorldRevision": 29,
+        "CombatRevision": 2,
+        "MapId": 3,
+        "MapEpoch": 6
+      },
+      {
+        "kind": "actual-all31-result",
+        "RequestSequence": 2,
+        "Code": "Committed",
+        "WorldRevision": 29,
+        "CombatRevision": 3,
+        "MapId": 3,
+        "MapEpoch": 6
+      }
+    ],
+    "controlFailure": null,
+    "mainErrorFirstLine": "",
+    "relaySha256": "0b24c50618f39db1e7d92a2c0396a75a0c0854be19889d13a29247b49333c2cf",
+    "priorMain02CauseProven": false
+  },
+  "before": {
+    "status": "PASS",
+    "passed": true,
+    "order": "before",
+    "checks": {
+      "mainPassed": true,
+      "hostExitZero": true,
+      "relayComplete": true,
+      "controlSucceeded": true,
+      "nothingUnreleased": true,
+      "immutableHeldHashesChecked": true,
+      "defaultOff": true,
+      "exactTwoActualAttackFrames": true,
+      "actualOneRejectedThenOneCommitted": true,
+      "actualMainDeliveryOrder": true,
+      "newSequenceNotReplay": true,
+      "actualHigherPose": true,
+      "sameWorldOwnerLife": true
+    },
+    "mainSeconds": 11.868,
+    "mainCheckCount": 27,
+    "firstObservedPose": 8,
+    "heldNewStopPose": 9,
+    "firstActualRequestSequence": 1,
+    "actualAttackFrames": [
+      {
+        "version": 1,
+        "requestsequence": 1,
+        "mapid": 3,
+        "mapepoch": 6,
+        "worldrevision": 29,
+        "entityid": 100013634,
+        "generation": 1,
+        "targetrevision": 1,
+        "runtimeposerevision": 8
+      },
+      {
+        "version": 1,
+        "requestsequence": 2,
+        "mapid": 3,
+        "mapepoch": 6,
+        "worldrevision": 29,
+        "entityid": 100013634,
+        "generation": 1,
+        "targetrevision": 1,
+        "runtimeposerevision": 10
+      }
+    ],
+    "actualResultSummaries": [
+      {
+        "kind": "actual-all31-result",
+        "RequestSequence": 1,
+        "Code": "Rejected:runtime_pose",
+        "WorldRevision": 29,
+        "CombatRevision": 2,
+        "MapId": 3,
+        "MapEpoch": 6
+      },
+      {
+        "kind": "actual-all31-result",
+        "RequestSequence": 2,
+        "Code": "Committed",
+        "WorldRevision": 29,
+        "CombatRevision": 3,
+        "MapId": 3,
+        "MapEpoch": 6
+      }
+    ],
+    "controlFailure": null,
+    "mainErrorFirstLine": "",
+    "relaySha256": "0b24c50618f39db1e7d92a2c0396a75a0c0854be19889d13a29247b49333c2cf",
+    "priorMain02CauseProven": false
+  }
+}

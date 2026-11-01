@@ -1,0 +1,135 @@
+{
+  "after": {
+    "classification": "controlled-real-pose-timing-relay-not-passive-not-server-admission",
+    "complete": true,
+    "controlSucceeded": true,
+    "unreleasedPoseFrames": 0,
+    "flushHashChecks": 1,
+    "bytesRewritten": 0,
+    "framesInjected": 0,
+    "bufferedFrames": 1,
+    "bufferedBytes": 638,
+    "observedBufferDelayMilliseconds": 141.883,
+    "events": [
+      {
+        "at": 11.718369697999151,
+        "unixMs": 1793510773192,
+        "kind": "genuine_previously_forwarded_moving_pose_armed",
+        "poseRevision": 8,
+        "worldRevision": 29
+      },
+      {
+        "at": 11.718575597000381,
+        "unixMs": 1793510773192,
+        "kind": "genuine_pose_frame_buffered",
+        "poseRevision": 9,
+        "basePoseRevision": 8,
+        "bytes": 638,
+        "sha256": "6ce1fcb03604addfd6999bfad4d1c9d2d08348235e1d0c8c6eeb712da8eaef25"
+      },
+      {
+        "at": 11.800512204999904,
+        "unixMs": 1793510773274,
+        "kind": "first_actual_attack_observed",
+        "sequence": 1,
+        "poseRevision": 8,
+        "heldStopRevision": 9
+      },
+      {
+        "at": 11.809462084000188,
+        "unixMs": 1793510773283,
+        "kind": "real_runtime_pose_rejection",
+        "sequence": 1,
+        "order": "after"
+      },
+      {
+        "at": 11.860376242000711,
+        "unixMs": 1793510773334,
+        "kind": "client_rejection_processed_signal",
+        "waitingPose": 8,
+        "attempts": 1
+      },
+      {
+        "at": 11.860455280000679,
+        "unixMs": 1793510773334,
+        "kind": "held_pose_released",
+        "reason": "after_client_processed_rejection",
+        "poseRevision": 9,
+        "basePoseRevision": 8,
+        "bytes": 638,
+        "sha256": "6ce1fcb03604addfd6999bfad4d1c9d2d08348235e1d0c8c6eeb712da8eaef25"
+      },
+      {
+        "at": 11.860458896000637,
+        "unixMs": 1793510773334,
+        "kind": "pose_fifo_release_complete",
+        "order": "after",
+        "frames": 1,
+        "reason": "after_client_processed_rejection"
+      }
+    ]
+  },
+  "before": {
+    "classification": "controlled-real-pose-timing-relay-not-passive-not-server-admission",
+    "complete": true,
+    "controlSucceeded": true,
+    "unreleasedPoseFrames": 0,
+    "flushHashChecks": 1,
+    "bytesRewritten": 0,
+    "framesInjected": 0,
+    "bufferedFrames": 1,
+    "bufferedBytes": 638,
+    "observedBufferDelayMilliseconds": 82.003,
+    "events": [
+      {
+        "at": 11.137539707999167,
+        "unixMs": 1793510839323,
+        "kind": "genuine_previously_forwarded_moving_pose_armed",
+        "poseRevision": 8,
+        "worldRevision": 29
+      },
+      {
+        "at": 11.137696441999651,
+        "unixMs": 1793510839323,
+        "kind": "genuine_pose_frame_buffered",
+        "poseRevision": 9,
+        "basePoseRevision": 8,
+        "bytes": 638,
+        "sha256": "79cf718b8bf2c8c6edce59a5166fcb954c6b7717b72363234f716867b1c79464"
+      },
+      {
+        "at": 11.209630663999633,
+        "unixMs": 1793510839395,
+        "kind": "first_actual_attack_observed",
+        "sequence": 1,
+        "poseRevision": 8,
+        "heldStopRevision": 9
+      },
+      {
+        "at": 11.219626939999216,
+        "unixMs": 1793510839405,
+        "kind": "real_runtime_pose_rejection",
+        "sequence": 1,
+        "order": "before"
+      },
+      {
+        "at": 11.21969454200007,
+        "unixMs": 1793510839405,
+        "kind": "held_pose_released",
+        "reason": "before_forwarding_real_rejection",
+        "poseRevision": 9,
+        "basePoseRevision": 8,
+        "bytes": 638,
+        "sha256": "79cf718b8bf2c8c6edce59a5166fcb954c6b7717b72363234f716867b1c79464"
+      },
+      {
+        "at": 11.219699118999415,
+        "unixMs": 1793510839405,
+        "kind": "pose_fifo_release_complete",
+        "order": "before",
+        "frames": 1,
+        "reason": "before_forwarding_real_rejection"
+      }
+    ]
+  }
+}
