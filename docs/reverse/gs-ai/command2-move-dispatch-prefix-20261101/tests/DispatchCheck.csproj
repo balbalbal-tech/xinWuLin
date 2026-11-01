@@ -1,0 +1,81 @@
+<Project>
+  <PropertyGroup>
+    <ImportDirectoryBuildProps>false</ImportDirectoryBuildProps>
+    <ImportDirectoryBuildTargets>false</ImportDirectoryBuildTargets>
+    <ImportDirectoryPackagesProps>false</ImportDirectoryPackagesProps>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
+    <RestoreConfigFile>$(MSBuildThisFileDirectory)../../scheduler-retention-ownership-20261029/NuGet.Config</RestoreConfigFile>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../escape-command2-skilltype-same-backing-20261030/src/EscapeRequestBackingAdapter.cs" />
+    <Compile Include="../../escape-command2-skilltype-same-backing-20261030/src/SameBackingSkillTypeManager.cs" />
+    <Compile Include="../../skill-type-query-companion/src/SkillTypeQuery.cs" />
+    <Compile Include="../../skill-map-find-companion/src/SkillMapFind.cs" />
+    <Compile Include="../../escape-disengage-controls/EscapeDisengageControl.cs" />
+    <Compile Include="../../command-validation-companion/src/ValidationBoundaries.cs" />
+    <Compile Include="../../command-validation-companion/src/ValidationCore.cs" />
+    <Compile Include="../../angle-navigation-composition/reused/CommandQueueCore.cs" />
+    <Compile Include="../../navigation-probe-companion/reused/PositionCore.cs" />
+    <Compile Include="../../angle-navigation-composition/reused/GateBoundaries.cs" />
+    <Compile Include="../../mode0-frame-skill-portable/sources/15b937158ac87c13_FrameRoots.cs" />
+    <Compile Include="../../mode0-frame-skill-portable/sources/16dcbab0b6e2c735_Fixture.cs" />
+    <Compile Include="../../angle-navigation-composition/reused/RelatedObjectCore.cs" />
+    <Compile Include="../../angle-navigation-composition/reused/RegionUidCore.cs" />
+    <Compile Include="../../mode0-frame-skill-portable/sources/45405778a4be1876_OrdinaryRelationCore.cs" />
+    <Compile Include="../../current-range-companion/reused/PredicateBoundaries.cs" />
+    <Compile Include="../../mode0-frame-skill-portable/sources/5939696753dd9a3d_SearchBoundaries.cs" />
+    <Compile Include="../../mode0-frame-skill-portable/sources/5b2ff12baf17b320_RelationBoundaries.cs" />
+    <Compile Include="../../mode0-frame-skill-portable/sources/61e5c727744a8e77_SearchIndexLeaf.cs" />
+    <Compile Include="../../angle-navigation-composition/reused/CandidateGateCore.cs" />
+    <Compile Include="../../angle-navigation-composition/reused/UidBoundaries.cs" />
+    <Compile Include="../../current-range-companion/reused/RecursivePredicateCore.cs" />
+    <Compile Include="../../driver-regions-portable-20261029/package/reused/NativeBoundaries.cs" />
+    <Compile Include="../../mode0-frame-skill-portable/sources/849e068ba8264786_ContextReadMap.cs" />
+    <Compile Include="../../mode0-frame-skill-portable/sources/88fb8d10cb931c82_Storage.cs" />
+    <Compile Include="../../navigation-probe-companion/reused/RecoveredAiScalarLeaves.cs" />
+    <Compile Include="../../navigation-probe-companion/reused/PositionBoundaries.cs" />
+    <Compile Include="../../driver-regions-portable-20261029/package/src/DriverRegions.cs" />
+    <Compile Include="../../scheduler-tick-portable-20261029/package/src/Scheduler.cs" />
+    <Compile Include="../../driver-supported-route-portable-20261029/package/src/SupportedRoute.cs" />
+    <Compile Include="../../current-range-companion/reused/CommandBoundaries.cs" />
+    <Compile Include="../../driver-regions-portable-20261029/package/reused/RecoveredAiCategoryLeaves.cs" />
+    <Compile Include="../../mode0-frame-skill-portable/sources/c743e7a949883e99_ActiveSearchCore.cs" />
+    <Compile Include="../../angle-navigation-composition/reused/TemplateLookup.cs" />
+    <Compile Include="../../driver-regions-portable-20261029/package/reused/ActiveAttack2Core.cs" />
+    <Compile Include="../../angle-navigation-composition/reused/CommandProducerCore.cs" />
+    <Compile Include="../../scheduler-retention-ownership-20261029/src/OwnershipBackingAdapter.cs" />
+    <Compile Include="../../holder-c0-loop-companion/reused/ownership/OwnershipCore.cs" />
+    <Compile Include="../../holder-c0-loop-companion/reused/ownership/OwnershipBoundaries.cs" />
+    <Compile Include="../../scheduler-position-escape-switch-20261029/src/RetentionPositionFixture.cs" />
+    <Compile Include="../../scheduler-position-escape-switch-20261029/src/TickBridge.PositionOwnershipComposition.cs" />
+    <Compile Include="../../scheduler-position-escape-switch-20261029/src/RegistryParameterCore.cs" />
+    <Compile Include="../../escape9-retained-tick-20261101/src/Escape9RetainedTick.cs" />
+    <Compile Include="../../escape9-retained-tick-20261101/tests/Escape9BackingAdapter.cs" />
+    <None Include="../../mode0-frame-skill-portable/data/12be55938d8ecde3_initial-table.json" Link="initial-table.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../scheduler-tick-portable-20261029/package/evidence/source.json" Link="native-tables.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../phase1/evidence/vtables.json" Link="escape-vtables.json" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Include="../../command-consumer-companion/src/ConsumerBoundaries.cs" />
+    <Compile Include="../../command-consumer-companion/src/ConsumerCore.cs" />
+    <Compile Include="../../command-consumer-companion/src/ConsumerQueueCore.cs" />
+    <Compile Include="../../command-consumer-companion/reused/ApproachBoundaries.cs" />
+    <Compile Include="../../command-consumer-companion/reused/RecoveredCommandLeaves.cs" />
+    <Compile Include="../../command2-consumption-gate-20261101/src/Command2Gate.cs" />
+    <Compile Include="../src/Command2Dispatch.cs" />
+    <Compile Include="../src/MovePreparePrefix.cs" />
+    <Compile Include="ConsumerBackingAdapter.cs" />
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

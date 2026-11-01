@@ -1,0 +1,44 @@
+{
+  "status": "SOURCE_FREEZE_PENDING_PEER_AND_RUNTIME",
+  "baseline": "8ab189de44e613318319b0f7b3ad645b7fd3cff1",
+  "files": [
+    {
+      "path": "repo/docs/reverse/gs-ai/command2-move-dispatch-prefix-20261101/README.md",
+      "bytes": 2952,
+      "sha256": "a86bff4996bdbab868e9ed3f61d931e2373245b2ea4ffa670ec90ae2cb580e4e"
+    },
+    {
+      "path": "repo/docs/reverse/gs-ai/command2-move-dispatch-prefix-20261101/src/Command2Dispatch.cs",
+      "bytes": 1177,
+      "sha256": "707d55596cec2a28eb2ba34da29c37a7ad4f0a3bb0aa34277312d2f9792b0d6e"
+    },
+    {
+      "path": "repo/docs/reverse/gs-ai/command2-move-dispatch-prefix-20261101/src/MovePreparePrefix.cs",
+      "bytes": 1076,
+      "sha256": "f5e06b84a61428217af386020adb931e27767578ffb33af7a6f7f89e1ee210bf"
+    },
+    {
+      "path": "repo/docs/reverse/gs-ai/command2-move-dispatch-prefix-20261101/tests/ConsumerBackingAdapter.cs",
+      "bytes": 5361,
+      "sha256": "17f50aeabc7695bff456aede29d535617de004bfded27550091a982787871bf8"
+    },
+    {
+      "path": "repo/docs/reverse/gs-ai/command2-move-dispatch-prefix-20261101/tests/DispatchCheck.csproj",
+      "bytes": 6423,
+      "sha256": "e49a80596aeaa673cffdd195ab59a4f0eb54a12ae7cd0f50f307a6b71ee23f61"
+    },
+    {
+      "path": "repo/docs/reverse/gs-ai/command2-move-dispatch-prefix-20261101/tests/Program.cs",
+      "bytes": 6182,
+      "sha256": "868b40575f49f9aa1f28e9424be99b0505371811ee6723de0c22d77c674226a3"
+    }
+  ],
+  "linkedInputsSha256": "1a5ba0ab751cfe192298df72c73e71bee62068681fa0de1dd48365dd1e08bd77",
+  "sourcePinsSha256": "61eb9383ec6c9a6618cf13b98ebe04097905c598a28c7ea51fd67485c2785277",
+  "project": "repo/docs/reverse/gs-ai/command2-move-dispatch-prefix-20261101/tests/DispatchCheck.csproj",
+  "compileInputs": 54,
+  "existingLinkedInputs": 54,
+  "expectedScenarios": 25,
+  "budget": "build90s/run30s/6GiB group/4GiB process",
+  "scope": "command2 dispatch plus initial backlog rejection, no continuation success/movement/skills/ordinary integration"
+}

@@ -1,0 +1,207 @@
+{
+  "passed": true,
+  "classification": "isolated synthetic managed source recovery; not original GS or ordinary gameplay",
+  "baseline": "8ab189de44e613318319b0f7b3ad645b7fd3cff1",
+  "sourceManifestSha256": "8bcd12b7958dc3cbfb66a3741cc79d207a03ede6eeb31edd04a481a204343a17",
+  "newSourcePins": [
+    {
+      "path": "repo/docs/reverse/gs-ai/command2-move-dispatch-prefix-20261101/README.md",
+      "bytes": 2952,
+      "sha256": "a86bff4996bdbab868e9ed3f61d931e2373245b2ea4ffa670ec90ae2cb580e4e"
+    },
+    {
+      "path": "repo/docs/reverse/gs-ai/command2-move-dispatch-prefix-20261101/src/Command2Dispatch.cs",
+      "bytes": 1177,
+      "sha256": "707d55596cec2a28eb2ba34da29c37a7ad4f0a3bb0aa34277312d2f9792b0d6e"
+    },
+    {
+      "path": "repo/docs/reverse/gs-ai/command2-move-dispatch-prefix-20261101/src/MovePreparePrefix.cs",
+      "bytes": 1076,
+      "sha256": "f5e06b84a61428217af386020adb931e27767578ffb33af7a6f7f89e1ee210bf"
+    },
+    {
+      "path": "repo/docs/reverse/gs-ai/command2-move-dispatch-prefix-20261101/tests/ConsumerBackingAdapter.cs",
+      "bytes": 5361,
+      "sha256": "17f50aeabc7695bff456aede29d535617de004bfded27550091a982787871bf8"
+    },
+    {
+      "path": "repo/docs/reverse/gs-ai/command2-move-dispatch-prefix-20261101/tests/DispatchCheck.csproj",
+      "bytes": 6423,
+      "sha256": "e49a80596aeaa673cffdd195ab59a4f0eb54a12ae7cd0f50f307a6b71ee23f61"
+    },
+    {
+      "path": "repo/docs/reverse/gs-ai/command2-move-dispatch-prefix-20261101/tests/Program.cs",
+      "bytes": 6182,
+      "sha256": "868b40575f49f9aa1f28e9424be99b0505371811ee6723de0c22d77c674226a3"
+    }
+  ],
+  "linkedInputCount": 54,
+  "all60ExecutedInputsMatchSource": true,
+  "new": {
+    "scenarios": 25,
+    "checks": 155,
+    "cases": [
+      {
+        "name": "real recovered enqueue plus synthetic backlog3 consumed then rejected without movement",
+        "operations": 46,
+        "traceSha256": "1c7d6040c14192bafd9025531d9f911344be83b9e9358a979377d4f7f96d3ec2"
+      },
+      {
+        "name": "real recovered enqueue plus synthetic backlog4 consumed then rejected without movement",
+        "operations": 46,
+        "traceSha256": "1e7bdc79bdccd0c4b1857aa4dcf6c55073020c8e94bbca39515056cece749a7f"
+      },
+      {
+        "name": "real recovered enqueue plus synthetic backlog5 consumed then rejected without movement",
+        "operations": 46,
+        "traceSha256": "1467f81117191ea922301739310a29b46edefbf62815b071efd51fe295614932"
+      },
+      {
+        "name": "post-pop remaining0 reaches original continuation Required",
+        "operations": 42,
+        "traceSha256": "b0b3c27a1af6ab8fb88d178037a972fce9c3ab56e5fae0cfcb8f7112b017e478"
+      },
+      {
+        "name": "post-pop remaining1 reaches original continuation Required",
+        "operations": 42,
+        "traceSha256": "7b2b43f22d91ba9f886f37f5217a3a1a6b486201f0539539490e7a732ec532b5"
+      },
+      {
+        "name": "direct preparation signed byte count-128",
+        "operations": 4,
+        "traceSha256": "d21b2aca7b8f84921058b2c088dd4a8221ed39d5965a0ba28f422fb03ae2e13f"
+      },
+      {
+        "name": "direct preparation signed byte count-1",
+        "operations": 4,
+        "traceSha256": "b63c53bc90d0d5027b4e3dea598147c9910a13946f76182465ea7d732af9c666"
+      },
+      {
+        "name": "direct preparation signed byte count0",
+        "operations": 4,
+        "traceSha256": "e8abcea5c4642586c95372967e4f31ce0418767e18f95af225b713ba89e0e9bf"
+      },
+      {
+        "name": "direct preparation signed byte count1",
+        "operations": 4,
+        "traceSha256": "f134fd1015749d5848d0ab05204c7d1bc1d963e1689da45f2d2f67f662cfb086"
+      },
+      {
+        "name": "direct preparation signed byte count2",
+        "operations": 4,
+        "traceSha256": "d79eb74006fcec1a41820cc480abd9e431555676774c5353249f5c3a7feda891"
+      },
+      {
+        "name": "direct preparation signed byte count127",
+        "operations": 4,
+        "traceSha256": "8ef9b41c917cc5f8b71a80b41e7f73231832d2ce34619fcdb31eaf67afa15ba0"
+      },
+      {
+        "name": "wrapper restore flag0 after callback observation",
+        "operations": 17,
+        "traceSha256": "af0c778babb2268033a0ad8edffc03665da369f4ec6ed763be6649e4abd2dea1"
+      },
+      {
+        "name": "wrapper restore flag1 after callback observation",
+        "operations": 14,
+        "traceSha256": "1703901a3c3e863eb66f40f901c2a668aa15e87490317b8d89223219ca60d0e9"
+      },
+      {
+        "name": "wrapper restore flag2 after callback observation",
+        "operations": 17,
+        "traceSha256": "67ca8139077a50ab46af07ba2e39ee3cef106b4f1c7e3c227905e6859fd6d7cd"
+      },
+      {
+        "name": "wrapper restore flag255 after callback observation",
+        "operations": 17,
+        "traceSha256": "18b4f8dd4eea806d433bae791a8ff6b2471658cee16574b56ff030168772e0cc"
+      },
+      {
+        "name": "snapshot QWORD observations are sequential not atomic",
+        "operations": 14,
+        "traceSha256": "f4948e17109754861d249866c19a662a7d6994702011d995ceedc780ef02c684"
+      },
+      {
+        "name": "changed command at original dispatch or preparation read1",
+        "operations": 8,
+        "traceSha256": "3459bb145aaf295c91b33a163d617b78d68eeb836d4bc4f1b22187ddab25eb77"
+      },
+      {
+        "name": "changed command at original dispatch or preparation read2",
+        "operations": 9,
+        "traceSha256": "33f9379e7075f956d64df34973f4680da5e814ffa359e4571bd679e4493706a6"
+      },
+      {
+        "name": "changed command at original dispatch or preparation read3",
+        "operations": 14,
+        "traceSha256": "37bcc94a1ade8f0896a666b36bdc4e655529a2cc01d20e742276faadb4e90420"
+      },
+      {
+        "name": "unsupported dispatch arm preserves prior clear not fake movement",
+        "operations": 6,
+        "traceSha256": "74e3d90e4c744a11bfca93406dbe6488d3dcaf90c8346e66c78d250d0eec5353"
+      },
+      {
+        "name": "snapshot missing third QWORD preserves clear without restore",
+        "operations": 3,
+        "traceSha256": "967e3b6b11b09772f8273e020f43e86a0ed314dd1a79bfd5bd10431b2728352b"
+      },
+      {
+        "name": "Required continuation is not finally restoring current fields",
+        "operations": 10,
+        "traceSha256": "da6ac27bced77fbeab46f8ea7fb83bbecbab6ba399dede13baed0f7908af3ee7"
+      },
+      {
+        "name": "partial restoration failure preserves first restored QWORD",
+        "operations": 13,
+        "traceSha256": "674396ab3e8d74e7b7f54596ee260c0027750dd33def58c1132c9640bde38243"
+      },
+      {
+        "name": "unchanged gate action21 pop does not reach dispatcher",
+        "operations": 23,
+        "traceSha256": "823fcda2d96fc2398e967582c63b0434ed202621f151d04d7053a12b74e8e1ad"
+      },
+      {
+        "name": "foreign canonical actor rejected before byte write",
+        "operations": 0,
+        "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "unchangedCommand2Regression": {
+    "scenarios": 37,
+    "checks": 387,
+    "source": "original checkpoint02 GateCheck.dll; no rebuild"
+  },
+  "receipts": {
+    "gs-move-dispatch-checkpoint01-build": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.26,
+      "peak_group_rss_kib": 342128,
+      "peak_process_rss_kib": 192604
+    },
+    "gs-move-dispatch-checkpoint01-run": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 0.75,
+      "peak_group_rss_kib": 118692,
+      "peak_process_rss_kib": 89068
+    },
+    "gs-move-dispatch-command2-regression01-run": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 0.25,
+      "peak_group_rss_kib": 328,
+      "peak_process_rss_kib": 328
+    }
+  },
+  "limits": [
+    "command2 dispatcher clear158/snapshot/restore plus initial backlog rejection only",
+    "5B643F continuation remains Required; no successful movement, action install, packet delivery or skills",
+    "consumer5AF3CC and prior gate/enqueue unchanged reused modules",
+    "actual consumer Pop/raw snapshot and all reached writes remain on rejection or Required/fault",
+    "b795 initial source had missing using found by static preflight; archived never compiled or run",
+    "source-freeze README pending is historical; this summary supplies actual execution result"
+  ]
+}
