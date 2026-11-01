@@ -1,0 +1,22 @@
+{
+  "firstAttempt": {
+    "directory": "qa-current/default-off/01-create",
+    "engineExit": -6,
+    "driverExit": 250,
+    "hostExit": 0,
+    "connections": 0,
+    "status": "PRE_MAIN_CRASH",
+    "cause": "unwritable default Godot user data path",
+    "originalLogAndExitReceiptRetained": true,
+    "remediation": "workspace-owned XDG_DATA_HOME/XDG_CONFIG_HOME in tools/env.sh"
+  },
+  "stage2ArgumentError": {
+    "exit": 2,
+    "status": "NOT_RUN",
+    "cause": "missing required --worldmap-resources",
+    "originalLogAndExitReceiptRetained": false,
+    "reason": "same driver log was inadvertently overwritten by corrected stage2 run; only contemporaneous tool output and this honest note retained; no reconstructed original log",
+    "remediation": "canonical run-default-off.sh now supplies verified candidate/client worldmap path and requires fresh QA_RUN_DIR"
+  },
+  "publication": "No raw saves, token values, engine gameplay logs, or secret files included; actual renderer HOLD"
+}

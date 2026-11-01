@@ -1,0 +1,37 @@
+[
+  {
+    "probe": "01-create",
+    "changes": [
+      {
+        "path": "config/new-configured-world/talk-family-source-deployment.v1.json",
+        "oldBytes": 6700,
+        "currentBytes": 6699,
+        "oldSha": "7f34279589a83d5069533ea826986dbeb834c1c21a0ce708b1fa2e414f7a43d0",
+        "currentSha": "bf9c6a16932981f41ea286918bf8a43ce98a49f42b7c98ec429589eb18f118c2"
+      }
+    ],
+    "reason": "current talk family lacks old extra LF; only copied probe manifest changed; baseline and old fixtures preserved"
+  },
+  {
+    "probe": "02-field-travel",
+    "changes": [
+      {
+        "path": "config/new-configured-world/talk-family-source-deployment.v1.json",
+        "oldBytes": 6700,
+        "currentBytes": 6699,
+        "oldSha": "7f34279589a83d5069533ea826986dbeb834c1c21a0ce708b1fa2e414f7a43d0",
+        "currentSha": "bf9c6a16932981f41ea286918bf8a43ce98a49f42b7c98ec429589eb18f118c2"
+      }
+    ],
+    "reason": "current talk family lacks old extra LF; only copied probe manifest changed; baseline and old fixtures preserved"
+  },
+  {
+    "all_copied_probes": {
+      "traffic_observer": "passive decode allowlist for63000/63001 and warning63063/63064; forwards original bytes before observation; no credential fields",
+      "replay": "official local NuGet.Config copied to new probe; 90s engine wait polled to enforce8GB active disk floor; all gameplay/probe Main source unchanged",
+      "budgets": "Host startup20s; Main QA Age85s; engine90s; wrapper300s/6GiBgroup/4GiBproc",
+      "warning": "no --new-ordinary-warning; ordinary-proximity on as production default; capability decoded-null required",
+      "historical_classification_note": "02 probe historic classification string says guide25to1; actual code calls GuideTravel(3) and receipt events must assert25\u21923; not edited gameplay"
+    }
+  }
+]

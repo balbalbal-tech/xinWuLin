@@ -1,0 +1,16 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 89.83,
+  "peak_group_rss_kib": 3370448,
+  "peak_process_rss_kib": 3177720,
+  "command": [
+    "dotnet",
+    "build",
+    "client/Jianxia2.Client.csproj",
+    "-v:minimal",
+    "-m:1",
+    "-nodeReuse:false",
+    "-p:UseSharedCompilation=false"
+  ]
+}

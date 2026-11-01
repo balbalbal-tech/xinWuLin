@@ -1,0 +1,19 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 2.76,
+  "peak_group_rss_kib": 324188,
+  "peak_process_rss_kib": 170568,
+  "command": [
+    "dotnet",
+    "build",
+    "/workspace/scratch/82170c2f696a/warning-followup/host-wrapper/HostWrapper.csproj",
+    "-v:minimal",
+    "-m:1",
+    "-nodeReuse:false",
+    "-p:UseSharedCompilation=false",
+    "-p:HostDirectory=/workspace/scratch/82170c2f696a/qa-current/candidate/server-business/Online/bin/Debug/net8.0",
+    "--configfile",
+    "/workspace/scratch/82170c2f696a/qa-current/candidate/NuGet.Config"
+  ]
+}

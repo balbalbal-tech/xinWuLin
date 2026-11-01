@@ -1,0 +1,137 @@
+{
+  "classification": "CURRENT_RUN_API_ONLY_HOST_ACTUAL_MAIN_HEADLESS_NEGATIVE",
+  "runtime_gate": {
+    "passed": true,
+    "checks": {
+      "completeRelay": true,
+      "oneExactNegotiatedPair": true,
+      "noDecodeFailure": true,
+      "receivedTargetStart": true,
+      "firstCanvasAfterTargetStart": true,
+      "actualMainSuccessful": true,
+      "headlessSceneInstance": true,
+      "matchingTerminalEnd": true,
+      "noRenderedAck": true,
+      "noHpLoss": true,
+      "noAttackFrames": true
+    },
+    "targetStarts": 7,
+    "renderedAckCount": 0,
+    "visibilityCancelCount": 7,
+    "classification": "API-only trusted Host; actual Main headless negative; renderer HOLD"
+  },
+  "durable_audit": "PASS_INDEPENDENT_PER_COMMIT_FULL_OBJECT_DIFF",
+  "source_binary_receipt": "../fullpair-binary-receipt.json",
+  "driver_budget": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 33.86,
+    "peak_group_rss_kib": 2568632,
+    "peak_process_rss_kib": 1424344,
+    "command": [
+      "python3",
+      "/workspace/scratch/82170c2f696a/qa-current/probes/03-headless-optin/probe/replay.py",
+      "--repo",
+      "/workspace/scratch/82170c2f696a/qa-current/candidate",
+      "--config-repo",
+      "/workspace/scratch/82170c2f696a/qa-current/candidate",
+      "--host-dll-directory",
+      "/workspace/scratch/82170c2f696a/qa-current/candidate/server-business/Online/bin/Debug/net8.0",
+      "--client-resources",
+      "/workspace/scratch/82170c2f696a/qa-current/candidate/client",
+      "--map-resources",
+      "/workspace/scratch/82170c2f696a/qa-current/candidate/client",
+      "--quest-resources",
+      "/workspace/scratch/82170c2f696a/qa-current/candidate/client",
+      "--lobby-resources",
+      "/workspace/scratch/82170c2f696a/qa-current/candidate/client",
+      "--production-assets",
+      "/workspace/scratch/82170c2f696a/qa-current/candidate/client",
+      "--proximity",
+      "on",
+      "--work",
+      "/workspace/scratch/82170c2f696a/qa-current/headless-optin-01",
+      "--worldmap-resources",
+      "/workspace/scratch/82170c2f696a/qa-current/candidate/client",
+      "--port",
+      "19874",
+      "--episode",
+      "resume2",
+      "--resume-save",
+      "/workspace/scratch/82170c2f696a/qa-current/default-off-retry1/02-field-travel/save"
+    ]
+  },
+  "host_terminal": {
+    "exit": 0,
+    "stoppedBy": "SIGTERM test wrapper cancellation",
+    "saveEnvelopeUnmodifiedByDriver": true,
+    "testOnlyWrapper": true
+  },
+  "main": {
+    "passed": true,
+    "checks": 84,
+    "seconds": 20.632,
+    "displayServer": "headless",
+    "targetStartCount": 7,
+    "canvasObserved": true,
+    "firstCanvasAfterTargetStart": true,
+    "firstWarningEnded": true,
+    "hpChanged": false,
+    "frameSamples": 423,
+    "observationSecondsAfterFirstSample": 3.5720000000000027
+  },
+  "limits": [
+    "API-only test Host wrapper; production CLI cannot enable warning",
+    "Legitimate copied terminal character; this episode does not cover lobby/fresh creation",
+    "Headless cancellation branch, not actual visible renderer acceptance or human visibility",
+    "No trusted fabricated render ACK sent",
+    "No exact server-side500ms lower-bound claim",
+    "No hard-expiry-only claim: actual Main emitted VisibilityCancel"
+  ],
+  "renderer": "HOLD",
+  "secrets": "No raw save or credential contents included",
+  "probeCompilation": {
+    "exit": 0,
+    "warnings": 1,
+    "errors": 0,
+    "warning": "CS0649 unused legacy observer field firstSiblingDeltaAfterReaction; actual product fullpair builds remain0warnings/0errors",
+    "elapsed_seconds": 4.13,
+    "runtimeLaneExclusiveLock": true
+  },
+  "frozenProductionDllsUnchangedAfterRun": true,
+  "durable_audit_summary": {
+    "status": "PASS",
+    "scope": "current run only, read-only audit after host terminal",
+    "source_episode": "default-off-retry1/02-field-travel",
+    "window": "headless-optin-01",
+    "historical_prefix_commits": "0..8 byte-identical",
+    "new_commits": "9..35 complete hash chain verified",
+    "resume_commit_9": "new connection/epoch, map Resume checkpoint and appended exact resume transaction only; 164 target states exactly unchanged",
+    "resume_commit_10": "generic RootResume context synchronization, no gameplay reward/HP/XP mutation",
+    "commits_11_to_35": "exact diff restricted to player X/Z/position revision/store revision and existing ordinary pose of entity100013634 generation1; no global revision-ignore",
+    "invariants": {
+      "career": 2,
+      "schema": 12,
+      "playerHp": 100,
+      "playerExperience": 0,
+      "targets": 164,
+      "allTargetHp": 100,
+      "targetDeaths": 0,
+      "profile_source_schema_unchanged": true,
+      "all_non_position_non_pose_fields_equal_after_resume": true,
+      "namePreserved": true
+    },
+    "ordinary_pose_commits": [
+      28,
+      30,
+      31,
+      33,
+      35
+    ],
+    "scope_limits": [
+      "headless Start/noACK only, no graphical presentation or final ACK/damage claim",
+      "other map/GPU/DX11 not proven"
+    ],
+    "durability": "current aggregate calls Linux directory fsync; old BusinessStore audit does not describe this active store"
+  }
+}

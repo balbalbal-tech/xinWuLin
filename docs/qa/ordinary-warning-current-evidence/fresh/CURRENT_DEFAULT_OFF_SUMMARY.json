@@ -1,0 +1,144 @@
+{
+  "classification": "CURRENT_RUN_FROZEN_PAIR_DEFAULT_OFF_ACTUAL_MAIN_HEADLESS_REGRESSION",
+  "status": "PASS",
+  "source_verification": {
+    "verified_baseline_inputs": 3292,
+    "overlays": 16,
+    "bad": [],
+    "status": "PASS"
+  },
+  "builds": {
+    "host": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 150.97,
+      "peak_group_rss_kib": 1863540,
+      "peak_process_rss_kib": 1425988,
+      "command": [
+        "dotnet",
+        "build",
+        "server-business/Online/Jianxia2.BusinessHost.csproj",
+        "-v:minimal",
+        "-m:1",
+        "-nodeReuse:false",
+        "-p:UseSharedCompilation=false"
+      ]
+    },
+    "client": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 89.83,
+      "peak_group_rss_kib": 3370448,
+      "peak_process_rss_kib": 3177720,
+      "command": [
+        "dotnet",
+        "build",
+        "client/Jianxia2.Client.csproj",
+        "-v:minimal",
+        "-m:1",
+        "-nodeReuse:false",
+        "-p:UseSharedCompilation=false"
+      ]
+    }
+  },
+  "binaries": [
+    {
+      "path": "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 18544640,
+      "sha256": "bfaadd470030b55ffe9e70b356dcf348db296bd03be022795e37a42f6444a741"
+    },
+    {
+      "path": "client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll",
+      "bytes": 3279872,
+      "sha256": "022ba49391ba2c240622d48315d395536003498c055c617996e224abe664fb0f"
+    },
+    {
+      "path": "server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll",
+      "bytes": 16928256,
+      "sha256": "612f35d812ee2ad4cb337580c89df3c2f88278fc6213beea3c1d154522e9cee7"
+    },
+    {
+      "path": "server-business/Online/bin/Debug/net8.0/Jianxia2.Shared.dll",
+      "bytes": 3279872,
+      "sha256": "022ba49391ba2c240622d48315d395536003498c055c617996e224abe664fb0f"
+    }
+  ],
+  "episodes": [
+    {
+      "episode": "01-create",
+      "passed": true,
+      "checks": 31,
+      "driver_exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 19.81,
+      "host_exit": 0,
+      "final_map": 25,
+      "final_hp": 100,
+      "warning_observation": {
+        "passed": true,
+        "checks": {
+          "observerComplete": true,
+          "expectedJoinCountNonzero": true,
+          "exactJoinCount": true,
+          "joinDirections": true,
+          "joinDecodedNullCapability": true,
+          "allJoinsAccepted": true,
+          "sameConnectionOneJoinEach": true,
+          "zeroWarningFramesBothDirections": true,
+          "noWarningDecodeFailure": true
+        },
+        "warningFrameCount": 0
+      },
+      "resources": 976
+    },
+    {
+      "episode": "02-field-travel",
+      "passed": true,
+      "checks": 38,
+      "driver_exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 23.33,
+      "host_exit": 0,
+      "final_map": 3,
+      "final_hp": 100,
+      "warning_observation": {
+        "passed": true,
+        "checks": {
+          "observerComplete": true,
+          "expectedJoinCountNonzero": true,
+          "exactJoinCount": true,
+          "joinDirections": true,
+          "joinDecodedNullCapability": true,
+          "allJoinsAccepted": true,
+          "sameConnectionOneJoinEach": true,
+          "zeroWarningFramesBothDirections": true,
+          "noWarningDecodeFailure": true
+        },
+        "warningFrameCount": 0
+      },
+      "resources": 1744
+    }
+  ],
+  "recovery_attempts": [
+    {
+      "attempt": "default-off/01-create",
+      "status": "PRE_MAIN_ENGINE_CRASH",
+      "reason": "default user data directory unwritable",
+      "remediation": "workspace-owned XDG data/config dirs; fresh fixture"
+    },
+    {
+      "attempt": "first stage2 argument parsing",
+      "status": "NOT_RUN",
+      "reason": "missing required --worldmap-resources",
+      "remediation": "set verified candidate/client before any stage2 launch"
+    }
+  ],
+  "limits": [
+    "headless is not actual renderer acceptance",
+    "warning opt-in not evaluated in this receipt",
+    "not original GS restored gameplay proof",
+    "Windows launcher not run"
+  ],
+  "renderer": "HOLD",
+  "secret_policy": "No access-token or raw save files in publication; private run dirs retained locally"
+}

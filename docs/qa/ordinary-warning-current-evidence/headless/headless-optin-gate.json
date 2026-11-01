@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "checks": {
+    "completeRelay": true,
+    "oneExactNegotiatedPair": true,
+    "noDecodeFailure": true,
+    "receivedTargetStart": true,
+    "firstCanvasAfterTargetStart": true,
+    "actualMainSuccessful": true,
+    "headlessSceneInstance": true,
+    "matchingTerminalEnd": true,
+    "noRenderedAck": true,
+    "noHpLoss": true,
+    "noAttackFrames": true
+  },
+  "targetStarts": 7,
+  "renderedAckCount": 0,
+  "visibilityCancelCount": 7,
+  "classification": "API-only trusted Host; actual Main headless negative; renderer HOLD"
+}

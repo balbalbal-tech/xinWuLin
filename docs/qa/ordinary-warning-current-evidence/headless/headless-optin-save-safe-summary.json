@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "scope": "current run only, read-only audit after host terminal",
+  "source_episode": "default-off-retry1/02-field-travel",
+  "window": "headless-optin-01",
+  "historical_prefix_commits": "0..8 byte-identical",
+  "new_commits": "9..35 complete hash chain verified",
+  "resume_commit_9": "new connection/epoch, map Resume checkpoint and appended exact resume transaction only; 164 target states exactly unchanged",
+  "resume_commit_10": "generic RootResume context synchronization, no gameplay reward/HP/XP mutation",
+  "commits_11_to_35": "exact diff restricted to player X/Z/position revision/store revision and existing ordinary pose of entity100013634 generation1; no global revision-ignore",
+  "invariants": {
+    "career": 2,
+    "schema": 12,
+    "playerHp": 100,
+    "playerExperience": 0,
+    "targets": 164,
+    "allTargetHp": 100,
+    "targetDeaths": 0,
+    "profile_source_schema_unchanged": true,
+    "all_non_position_non_pose_fields_equal_after_resume": true,
+    "namePreserved": true
+  },
+  "ordinary_pose_commits": [
+    28,
+    30,
+    31,
+    33,
+    35
+  ],
+  "scope_limits": [
+    "headless Start/noACK only, no graphical presentation or final ACK/damage claim",
+    "other map/GPU/DX11 not proven"
+  ],
+  "durability": "current aggregate calls Linux directory fsync; old BusinessStore audit does not describe this active store"
+}

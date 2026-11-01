@@ -1,0 +1,52 @@
+{
+  "classification": "independent-readonly-headless-negative-review-not-renderer-pass",
+  "passed": true,
+  "actualTarget": 100013634,
+  "targetStarts": 7,
+  "visibilityCancelCount": 7,
+  "renderAdmittedCount": 0,
+  "sceneSamples": 423,
+  "firstSceneSample": {
+    "at": 17.048,
+    "processFrame": 725,
+    "displayServer": "headless",
+    "negotiated": true,
+    "canvasValidInMain": true,
+    "heldPresent": false,
+    "label": "NEW \u653b\u51fb\u9884\u8b66\uff1a\u65e0\u8d56",
+    "labelVisible": false,
+    "hp": 100,
+    "healthRevision": 1,
+    "lifeSequence": 1,
+    "targetStartCount": 1,
+    "firstWarningEnded": false
+  },
+  "lastSceneSample": {
+    "at": 20.62,
+    "processFrame": 1147,
+    "displayServer": "headless",
+    "negotiated": true,
+    "canvasValidInMain": true,
+    "heldPresent": false,
+    "label": null,
+    "labelVisible": null,
+    "hp": 100,
+    "healthRevision": 1,
+    "lifeSequence": 1,
+    "targetStartCount": 7,
+    "firstWarningEnded": true
+  },
+  "notes": [
+    "Nonempty: actual received Start before first real canvas instance; no non-target earlier Start.",
+    "All seven warning sequences have matching VisibilityCancel and End.",
+    "This covers active headless cancellation, NOT standalone no-ACK timeout and NOT real renderer ACK.",
+    "3.6-second local observation is not evidence for the server 500ms gate.",
+    "Durable root diff remains separate pending evidence."
+  ],
+  "inputsSha256": {
+    "main-result.json": "61c0eaec79d43c2cecee7238b66b5f0a297e6f8d2f7d4ceb5d55d15f3a053efa",
+    "traffic-observer.json": "3504a4a361c58ed9ad94ce8a1a22ca8b12a72f2b22844f429fbbee1b730b949f",
+    "headless-optin-gate.json": "1afe4d99d7041cc4d3dc0ba541bf491103c73b51addb0ef88eea162473f1f276",
+    "client/MainMap1Probe.cs": "d10ae8174afa220d09366c28d5224dfc9da7388357af5c8ca437e5c4827a1986"
+  }
+}
