@@ -1,0 +1,36 @@
+{
+  "baseline": "fec4b026a3f422af2c97edb432858b27c9a83b54",
+  "classification": "new isolated fixed-domain recovery and synthetic same-backing tests; no ordinary integration",
+  "files": [
+    {
+      "path": "repo/docs/reverse/gs-ai/escape9-retained-tick-20261101/README.md",
+      "bytes": 3394,
+      "sha256": "7ac1a57f659ade40b056547495d837da085dbe738c268b6090a0d0df17448777"
+    },
+    {
+      "path": "repo/docs/reverse/gs-ai/escape9-retained-tick-20261101/src/Escape9RetainedTick.cs",
+      "bytes": 3672,
+      "sha256": "070f8a721ef50e35f5da79637d1b24a495f5292cd7498ac4d384ad76399ec875"
+    },
+    {
+      "path": "repo/docs/reverse/gs-ai/escape9-retained-tick-20261101/tests/Escape9BackingAdapter.cs",
+      "bytes": 5594,
+      "sha256": "0ca9aaff138187bdb0ffb5034814d6fa5e11e02c821f43afc2c40100b426fc63"
+    },
+    {
+      "path": "repo/docs/reverse/gs-ai/escape9-retained-tick-20261101/tests/Escape9TickCheck.csproj",
+      "bytes": 5672,
+      "sha256": "f5a34d3a5b3f696da60589c2a78b936ba0d404bc62b38f83f809261f94fae942"
+    },
+    {
+      "path": "repo/docs/reverse/gs-ai/escape9-retained-tick-20261101/tests/Program.cs",
+      "bytes": 8151,
+      "sha256": "e84ef40f296b0ad3473ea1e112b30641812af4849df4e58a12e329a822336d6d"
+    }
+  ],
+  "reusedManifestSha256": "d087b07e618c53077090617a2f120d393672ab9493c7cd7a4ff2e033b69b8c76",
+  "historicalEvidenceManifestSha256": "25d403998ed9ad20849d55411bb363d0f608c00ea6f6b05e2259655dc9726a64",
+  "expectedScenarios": 27,
+  "runtime": "pending; runtime owner only",
+  "priorCompileFailure": "9303c74f / CS0246 missing DriverRegions namespace; archived source01, no run"
+}

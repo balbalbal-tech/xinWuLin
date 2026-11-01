@@ -1,0 +1,181 @@
+{
+  "passed": true,
+  "sourceManifestSha256": "84245d7f300cdfbb13c78d4e7f0898238ef82a5019463400e696297dc812ec8f",
+  "scope": "synthetic same-backing recovered Escape9 retained scheduler to request/queue; no original GS, live AI, command consumption, movement or skills executed",
+  "newModule": {
+    "scenarios": 27,
+    "checks": 333,
+    "logSha256": "c3fa5275c01fd0358152bb8eb17782c968fcd3b073e0cf063b997d982cdc8b97",
+    "cases": [
+      {
+        "name": "previous actual switch then next Escape9 scheduler requests original queue",
+        "operations": 194,
+        "traceSha256": "75dc3966ef5aeebf21820c453be04bf5a6e1c48e7a1cd43f64d78a6381b50168"
+      },
+      {
+        "name": "schedule equality does not call Escape or alter stamp",
+        "operations": 6,
+        "traceSha256": "291d6b26b366aeccee12c460b4705c83f2a707dc0dd293425850e8f664e25e61"
+      },
+      {
+        "name": "attack interval equality returns via null C0 without approach",
+        "operations": 105,
+        "traceSha256": "7c189754c428f237e987e83fabf5f2bcd9444d6b221a704aa41129af8f0ae201"
+      },
+      {
+        "name": "two F18 reads are distinct original observations",
+        "operations": 106,
+        "traceSha256": "e0f350e5c2c362f3cc568fc1a7c2d83245393d679f7166b483f08b4de0daa05a"
+      },
+      {
+        "name": "negative interval modifier uses signed quotient",
+        "operations": 196,
+        "traceSha256": "398ca12a30ad05303800318314f8a1e87c8f6188e6788694157ec8a14c658c2b"
+      },
+      {
+        "name": "second interval product wraps signed32 before division",
+        "operations": 196,
+        "traceSha256": "8efa1e7c4878a52b5b3959adcc4135f34f16e678a4771dc330d9f774a5bc010b"
+      },
+      {
+        "name": "F64 timeout restores baseline before clear and stamps",
+        "operations": 53,
+        "traceSha256": "08b86d2341459815713293e08fa4e0445f699e3b48f5439ae038acf1b7bb5bd1"
+      },
+      {
+        "name": "F64 timeout equality retains Escape and allows request",
+        "operations": 195,
+        "traceSha256": "cf15f78dcd64df8ec421ba50620f19b492c586347bd01df713b04d7929b50075"
+      },
+      {
+        "name": "retained UID missing clears original target fields",
+        "operations": 101,
+        "traceSha256": "ab6d7b8581092f68892662cb7c4e835b575646d530969b5d11512fa5a4a2118a"
+      },
+      {
+        "name": "retained target action5 rejects before request",
+        "operations": 71,
+        "traceSha256": "a7ba146d3d9ea0e5db8f18087d94678fbd7ad5fc28624e131cb55d187ec55085"
+      },
+      {
+        "name": "retained target action6 rejects before request",
+        "operations": 72,
+        "traceSha256": "6d286b779e2db0121fee2e56f645fe9dcc8371d6d2f0ec7d86bd9ee5c860c945"
+      },
+      {
+        "name": "retained target flag80000 clears",
+        "operations": 73,
+        "traceSha256": "188be2f3a95ab4cdd339454c7af0c5439d3eb4c84670c9f156260d33cadd3a0c"
+      },
+      {
+        "name": "later target flag8 common branch clears",
+        "operations": 102,
+        "traceSha256": "ac4b07c7f8dd3fda0058398d5efd46f376b2fdca8e692bd3d9a7267de4ed38eb"
+      },
+      {
+        "name": "target lifetime missing is required not invented absent",
+        "operations": 54,
+        "traceSha256": "b3ad9e7333960c558d49ea2b78f7bd7837a80133f2286b03844cbba85804070a"
+      },
+      {
+        "name": "wrong initialized index fails admission",
+        "operations": 29,
+        "traceSha256": "cb94aac9e3481b8bf42cc4d588454630cc69759f35e5516990bffa4da91a0acc"
+      },
+      {
+        "name": "wrong member30 or adjustor cannot borrow Escape result",
+        "operations": 29,
+        "traceSha256": "ec0de4e790d4163eff536e38948444ea45c3f4d3a82e90962ea6bfb5734c26ba"
+      },
+      {
+        "name": "nonzero follow member cannot be silently ignored",
+        "operations": 29,
+        "traceSha256": "1dd2bde3452589c06ecd23dbd85cb7f0c83c8b9895d1b97504643117cf88a296"
+      },
+      {
+        "name": "wrong virtual target fails before dispatch",
+        "operations": 29,
+        "traceSha256": "3b3984c9b22d3e5cd48303dec4ed7ebc38b5d19f317c3ac3f836a8cdd64b8074"
+      },
+      {
+        "name": "foreign actor or captured receiver cannot dispatch",
+        "operations": 0,
+        "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "full queue still returns request and common tick stamps",
+        "operations": 177,
+        "traceSha256": "29e7f876a9e8496fbb0ef8808de0df243d1339d51c80db195258fb1eba503f2a"
+      },
+      {
+        "name": "producer flags reject queue but not original Escape return1",
+        "operations": 143,
+        "traceSha256": "ada14185e77f88519dc86d87a572b771c11f8a974d633c50c3bae5d03fbee564"
+      },
+      {
+        "name": "world mismatch rejects command2 with unchanged queue",
+        "operations": 171,
+        "traceSha256": "9dbe7d529b40a8e0a67bc5a5b7ebf022263cdb317be2c8a02ace1617a198a5f0"
+      },
+      {
+        "name": "fresh target action5 reread invokes original virtual68 wrapper",
+        "operations": 177,
+        "traceSha256": "fe2987458fe64118df589ea489204ebfbb8424f17f5c3c170c87f74da40b55c7"
+      },
+      {
+        "name": "repeated command and common clocks remain fresh",
+        "operations": 199,
+        "traceSha256": "0029da4de396cf789e4f252a6f1d82a40d6d0d9cbfa6cbfb6b93b9e23d300616"
+      },
+      {
+        "name": "missing final scheduler clock preserves queue and earlier writes",
+        "operations": 192,
+        "traceSha256": "ed64dfb434a22a89c87bb5da843bbd94cc48e3776edf337c348238c683adae18"
+      },
+      {
+        "name": "no target acquisition remains explicit Required",
+        "operations": 39,
+        "traceSha256": "a66eb14cab9a91f7e743f199dfd006b5bb5bc1912d55862877b5eebd8f639d41"
+      },
+      {
+        "name": "null object-action member clears only existing object pair",
+        "operations": 47,
+        "traceSha256": "95d9d57a2278c31c619df82048d97d4d8f53c984d678f67662df0b7a43981343"
+      }
+    ]
+  },
+  "unchangedRegressions": [
+    {
+      "name": "registry3 switch",
+      "scenarios": 15,
+      "checks": 63
+    },
+    {
+      "name": "escape command2 classification",
+      "scenarios": 22,
+      "checks": 163
+    }
+  ],
+  "preservedFailure": {
+    "manifest": "9303c74f29cc048a9e7042d423974410a48ea2e797db0159e9975ea20ea9fb7c",
+    "phase": "compile",
+    "code": "CS0246",
+    "reason": "new test adapter omitted DriverRegions namespace import",
+    "ran": false,
+    "fix": "single using directive; core and cases unchanged"
+  },
+  "limitations": [
+    "historical exact published disassembly, not newly extracted ELF",
+    "fixed immutable Escape9 constructor and table domain only",
+    "synthetic managed canonical backing, not original GS execution",
+    "no acquisition/idle completion, consumer movement, skills execution or ordinary integration",
+    "request return1 is not queue acceptance"
+  ],
+  "runtime": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 0.75,
+    "peak_group_rss_kib": 117952,
+    "peak_process_rss_kib": 88732
+  }
+}

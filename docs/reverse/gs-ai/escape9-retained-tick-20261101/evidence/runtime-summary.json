@@ -1,0 +1,165 @@
+{
+  "passed": true,
+  "sourceManifestSha256": "84245d7f300cdfbb13c78d4e7f0898238ef82a5019463400e696297dc812ec8f",
+  "baseline": "fec4b026a3f422af2c97edb432858b27c9a83b54",
+  "scope": "isolated managed fixed immutable constructor9 and same-backing synthetic tests only; no original GS/Lua/liveAI/command consumption/movement/skill execution/ordinary integration",
+  "projects": [
+    {
+      "project": "escape9",
+      "scenarios": 27,
+      "checks": 333,
+      "passed": true,
+      "phases": [
+        {
+          "phase": "build",
+          "log": "qa-current/gs-escape9-checkpoint02-build.log",
+          "sha256": "1f3d2db34ff8384aff1a0bd96d959b60f565281b4f779212233d1524a275b2d4",
+          "result": {
+            "exit": 0,
+            "bounded_failure": null,
+            "elapsed_seconds": 3.78,
+            "peak_group_rss_kib": 345324,
+            "peak_process_rss_kib": 196172,
+            "command": [
+              "dotnet",
+              "build",
+              "/workspace/scratch/82170c2f696a/qa-current/gs-escape9-checkpoint02/repo/docs/reverse/gs-ai/escape9-retained-tick-20261101/tests/Escape9TickCheck.csproj",
+              "-v:minimal",
+              "-m:1",
+              "-nodeReuse:false",
+              "-p:UseSharedCompilation=false"
+            ]
+          }
+        },
+        {
+          "phase": "run",
+          "log": "qa-current/gs-escape9-checkpoint02-run.log",
+          "sha256": "c3fa5275c01fd0358152bb8eb17782c968fcd3b073e0cf063b997d982cdc8b97",
+          "result": {
+            "exit": 0,
+            "bounded_failure": null,
+            "elapsed_seconds": 0.75,
+            "peak_group_rss_kib": 117952,
+            "peak_process_rss_kib": 88732,
+            "command": [
+              "dotnet",
+              "run",
+              "--project",
+              "/workspace/scratch/82170c2f696a/qa-current/gs-escape9-checkpoint02/repo/docs/reverse/gs-ai/escape9-retained-tick-20261101/tests/Escape9TickCheck.csproj",
+              "--no-build"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "project": "escape-switch-regression",
+      "scenarios": 15,
+      "checks": 63,
+      "passed": true,
+      "phases": [
+        {
+          "phase": "build",
+          "log": "qa-current/gs-escape-switch-regression-checkpoint01-build.log",
+          "sha256": "810b17dd1214542e7c53babf4499021bd7d376598115936ae35e57dddfa03594",
+          "result": {
+            "exit": 0,
+            "bounded_failure": null,
+            "elapsed_seconds": 3.52,
+            "peak_group_rss_kib": 341096,
+            "peak_process_rss_kib": 192332,
+            "command": [
+              "dotnet",
+              "build",
+              "/workspace/scratch/82170c2f696a/qa-current/gs-escape9-checkpoint01/repo/docs/reverse/gs-ai/scheduler-position-escape-switch-20261029/tests/EscapeSwitchCheck.csproj",
+              "-v:minimal",
+              "-m:1",
+              "-nodeReuse:false",
+              "-p:UseSharedCompilation=false"
+            ]
+          }
+        },
+        {
+          "phase": "run",
+          "log": "qa-current/gs-escape-switch-regression-checkpoint01-run.log",
+          "sha256": "30477c8f13fcb60d30da463be85a39efe052bb38170b4dd9af4674997eb300d0",
+          "result": {
+            "exit": 0,
+            "bounded_failure": null,
+            "elapsed_seconds": 0.75,
+            "peak_group_rss_kib": 121244,
+            "peak_process_rss_kib": 88984,
+            "command": [
+              "dotnet",
+              "run",
+              "--project",
+              "/workspace/scratch/82170c2f696a/qa-current/gs-escape9-checkpoint01/repo/docs/reverse/gs-ai/scheduler-position-escape-switch-20261029/tests/EscapeSwitchCheck.csproj",
+              "--no-build"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "project": "escape-command2-regression",
+      "scenarios": 22,
+      "checks": 163,
+      "passed": true,
+      "phases": [
+        {
+          "phase": "build",
+          "log": "qa-current/gs-escape-command2-regression-checkpoint01-build.log",
+          "sha256": "fa66ba1445bf75bdc84c414e7e8fb8ea00f07e919a93ec214ccb7c7ccb665206",
+          "result": {
+            "exit": 0,
+            "bounded_failure": null,
+            "elapsed_seconds": 3.27,
+            "peak_group_rss_kib": 337288,
+            "peak_process_rss_kib": 189180,
+            "command": [
+              "dotnet",
+              "build",
+              "/workspace/scratch/82170c2f696a/qa-current/gs-escape9-checkpoint01/repo/docs/reverse/gs-ai/escape-command2-skilltype-same-backing-20261030/tests/EscapeCommand2SkillTypeCheck.csproj",
+              "-v:minimal",
+              "-m:1",
+              "-nodeReuse:false",
+              "-p:UseSharedCompilation=false"
+            ]
+          }
+        },
+        {
+          "phase": "run",
+          "log": "qa-current/gs-escape-command2-regression-checkpoint01-run.log",
+          "sha256": "3d87349cea583c3a0a4db5e6a0b55f3c28da85eaa1a20217f3fd8a9555e8e1cf",
+          "result": {
+            "exit": 0,
+            "bounded_failure": null,
+            "elapsed_seconds": 0.75,
+            "peak_group_rss_kib": 113384,
+            "peak_process_rss_kib": 89144,
+            "command": [
+              "dotnet",
+              "run",
+              "--project",
+              "/workspace/scratch/82170c2f696a/qa-current/gs-escape9-checkpoint01/repo/docs/reverse/gs-ai/escape-command2-skilltype-same-backing-20261030/tests/EscapeCommand2SkillTypeCheck.csproj",
+              "--no-build"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "retainedFailure": {
+    "checkpoint": "qa-current/gs-escape9-checkpoint01",
+    "manifest": "9303c74f29cc048a9e7042d423974410a48ea2e797db0159e9975ea20ea9fb7c",
+    "compileError": "CS0246 missing ICallSiteNative namespace in QA adapter",
+    "newEscape9RunOccurred": false,
+    "fix": "only added using GsRecovery.DriverRegions20261029; all other files unchanged"
+  },
+  "budgets": {
+    "buildSeconds": 90,
+    "runSeconds": 30,
+    "groupMiB": 6144,
+    "processMiB": 4096
+  }
+}
