@@ -1,0 +1,51 @@
+{
+  "buildSeconds": 300,
+  "mainSeconds": 85,
+  "engineSeconds": 90,
+  "groupMiB": 6144,
+  "processMiB": 4096,
+  "receipts": [
+    {
+      "name": "mount-manifest-client-build",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 98.13,
+      "peak_group_rss_kib": 3423644,
+      "peak_process_rss_kib": 3234576
+    },
+    {
+      "name": "mount-baseline-01-driver",
+      "exit": 1,
+      "bounded_failure": null,
+      "elapsed_seconds": 9.53,
+      "peak_group_rss_kib": 455464,
+      "peak_process_rss_kib": 221560
+    },
+    {
+      "name": "mount-pair-probe-retry1-build",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 4.01,
+      "peak_group_rss_kib": 384668,
+      "peak_process_rss_kib": 230360
+    },
+    {
+      "name": "mount-baseline-02-driver",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 73.23,
+      "peak_group_rss_kib": 3293228,
+      "peak_process_rss_kib": 2421320
+    },
+    {
+      "name": "mount-candidate-01-driver",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 42.36,
+      "peak_group_rss_kib": 2769560,
+      "peak_process_rss_kib": 2000592
+    }
+  ],
+  "preservedFailure": "baseline01 QA compile internal-property access failure before Host/engine; full original source/log/result/assets preserved",
+  "reclamation": "receipt11 only approved diagnostic assets; receipt12 explicit published NPC old-format gate exception; receipt13 triplePASS baseline02 assets only; originals and restoration SHA/size maps preserved"
+}

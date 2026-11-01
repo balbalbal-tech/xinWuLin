@@ -1,0 +1,24 @@
+{
+  "baseline": {
+    "passed": true,
+    "checks": 11,
+    "classification": "actual production private data-verifier APIs; authentic model bytes in isolated copy; synthetic presentation identity, no actor/Main/Host success claim",
+    "hasContext": false,
+    "summaries": {
+      "legacy.models": "[{\"Path\":\"res://assets/characters/monster_10001.gltf\",\"Files\":[{\"Item1\":\"monster_10001.gltf\",\"Item2\":250223,\"Item3\":\"\"},{\"Item1\":\"monster_10001.bin\",\"Item2\":406716,\"Item3\":\"\"},{\"Item1\":\"textures/071819809122d16a.png\",\"Item2\":19910,\"Item3\":\"\"},{\"Item1\":\"textures/83b5327cebe5817c.png\",\"Item2\":55526,\"Item3\":\"\"}],\"Topology\":{\"SkinCount\":1,\"SkinnedMeshNodes\":1,\"RigidMeshNodes\":2,\"AnimationCount\":5},\"NpcPropSockets\":null}]",
+      "legacy.catalog": "[{\"Path\":\"res://assets/characters/monster_10001.gltf\",\"Files\":[{\"Item1\":\"monster_10001.gltf\",\"Item2\":250223,\"Item3\":\"\"},{\"Item1\":\"monster_10001.bin\",\"Item2\":406716,\"Item3\":\"\"},{\"Item1\":\"textures/071819809122d16a.png\",\"Item2\":19910,\"Item3\":\"\"},{\"Item1\":\"textures/83b5327cebe5817c.png\",\"Item2\":55526,\"Item3\":\"\"}],\"Topology\":{\"SkinCount\":1,\"SkinnedMeshNodes\":1,\"RigidMeshNodes\":2,\"AnimationCount\":5},\"NpcPropSockets\":null}]"
+    }
+  },
+  "candidate": {
+    "passed": true,
+    "checks": 19,
+    "classification": "actual production private data-verifier APIs; authentic model bytes in isolated copy; synthetic presentation identity, no actor/Main/Host success claim",
+    "hasContext": true,
+    "summaries": {
+      "legacy.models": "[{\"Path\":\"res://assets/characters/monster_10001.gltf\",\"Files\":[{\"Item1\":\"monster_10001.gltf\",\"Item2\":250223,\"Item3\":\"\"},{\"Item1\":\"monster_10001.bin\",\"Item2\":406716,\"Item3\":\"\"},{\"Item1\":\"textures/071819809122d16a.png\",\"Item2\":19910,\"Item3\":\"\"},{\"Item1\":\"textures/83b5327cebe5817c.png\",\"Item2\":55526,\"Item3\":\"\"}],\"Topology\":{\"SkinCount\":1,\"SkinnedMeshNodes\":1,\"RigidMeshNodes\":2,\"AnimationCount\":5},\"NpcPropSockets\":null}]",
+      "legacy.catalog": "[{\"Path\":\"res://assets/characters/monster_10001.gltf\",\"Files\":[{\"Item1\":\"monster_10001.gltf\",\"Item2\":250223,\"Item3\":\"\"},{\"Item1\":\"monster_10001.bin\",\"Item2\":406716,\"Item3\":\"\"},{\"Item1\":\"textures/071819809122d16a.png\",\"Item2\":19910,\"Item3\":\"\"},{\"Item1\":\"textures/83b5327cebe5817c.png\",\"Item2\":55526,\"Item3\":\"\"}],\"Topology\":{\"SkinCount\":1,\"SkinnedMeshNodes\":1,\"RigidMeshNodes\":2,\"AnimationCount\":5},\"NpcPropSockets\":null}]",
+      "context.models": "[{\"Path\":\"res://assets/characters/monster_10001.gltf\",\"Files\":[{\"Item1\":\"monster_10001.gltf\",\"Item2\":250223,\"Item3\":\"\"},{\"Item1\":\"monster_10001.bin\",\"Item2\":406716,\"Item3\":\"\"},{\"Item1\":\"textures/071819809122d16a.png\",\"Item2\":19910,\"Item3\":\"\"},{\"Item1\":\"textures/83b5327cebe5817c.png\",\"Item2\":55526,\"Item3\":\"\"}],\"Topology\":{\"SkinCount\":1,\"SkinnedMeshNodes\":1,\"RigidMeshNodes\":2,\"AnimationCount\":5},\"NpcPropSockets\":null}]",
+      "context.catalog": "[{\"Path\":\"res://assets/characters/monster_10001.gltf\",\"Files\":[{\"Item1\":\"monster_10001.gltf\",\"Item2\":250223,\"Item3\":\"\"},{\"Item1\":\"monster_10001.bin\",\"Item2\":406716,\"Item3\":\"\"},{\"Item1\":\"textures/071819809122d16a.png\",\"Item2\":19910,\"Item3\":\"\"},{\"Item1\":\"textures/83b5327cebe5817c.png\",\"Item2\":55526,\"Item3\":\"\"}],\"Topology\":{\"SkinCount\":1,\"SkinnedMeshNodes\":1,\"RigidMeshNodes\":2,\"AnimationCount\":5},\"NpcPropSockets\":null}]"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "productSourceCount": 4,
+  "manifestSha256": "f6297b6d2a55a5cfd561df04a164d6d00c300e07d3c6f2e9b9c0a521ea5c7055",
+  "sources": [
+    {
+      "path": "Business/ConfiguredWorld/NewConfiguredWorldPresentation.cs",
+      "bytes": 22790,
+      "sha256": "d7a56b1652b5f89cf66788319bef150972288d6db5b32399f341c9c6f864fbdd",
+      "gitBlob": "08cbc3c4ca8fb65f1b49a4f352d133dc2bbc9b8b",
+      "baselineSha256": "b18eb8e252343107642a845bccfb6de606e0f25cfda4f8457f0136102f27e377"
+    },
+    {
+      "path": "Business/MobileBootstrapAssets.ConfiguredCatalog.cs",
+      "bytes": 4447,
+      "sha256": "3e0eafd4551edc4a4e858c02d0d216a27148e94a8d23f6b45afafd9c109e2ffb",
+      "gitBlob": "4d53f9ae1dc608660db7aedfa8482bc80c8e7313",
+      "baselineSha256": "b850fd5d5f65af35df29c610744c0b6a330ee5c26d93db2e87fe3ab2f844237a"
+    },
+    {
+      "path": "Business/MobileBootstrapAssets.MountManifest.cs",
+      "bytes": 1804,
+      "sha256": "57c9843d50503cbc5362dcedb47aad272d7026b955ee091a7d7cd50cc6a434d6",
+      "gitBlob": "5f5cfbe99b6c1e4941a91a8f6bd27e0fa5e46fc4",
+      "baselineSha256": null
+    },
+    {
+      "path": "Business/MobileBootstrapAssets.cs",
+      "bytes": 27186,
+      "sha256": "8fcd784c2c0c3d41d5c709266732922db1d8bcad955ab60a1738006890a0ebb9",
+      "gitBlob": "2f1d47e18fc9a8c31c82f5ad5a30baa83afbfc81",
+      "baselineSha256": "57dbe89eeda0ec44966f478f0871fdb6c5e0f55152ec1389c626320ad7430f8f"
+    }
+  ],
+  "binaries": {
+    "baselineClient": "7f23b9abdac6b551c976f010f38d6dcd72c745286161d102ff2d45b5a4f94587",
+    "candidateClient": "947fd100bde9bdc8ce915a3380d1c67b0106b4cf14862b73618e5efca985a76f",
+    "unchangedHost": "9a1e58c47f83f774cff90184faab7c770a567821c7c390f7744e6a7e035b49bb"
+  },
+  "probeFinalSha256": "8336c868df8c705ca2434de488b9afe06922392c448026f9d9114f23d5089c7f",
+  "probeFailedSha256": "2e645f3489a45d3a71c7ece5eee90fc6cd993299eb027dc12ec04686ca0261fb",
+  "probeFailure": "internal ConfiguredBodyMissing not accessible via direct compiled GET; fixed only QA to strong bool reflection GET; original failed window preserved; no Host/engine on failed compilation",
+  "hostOrAssetsModified": false
+}

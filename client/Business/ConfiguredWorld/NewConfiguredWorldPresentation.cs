@@ -52,6 +52,7 @@ public partial class NewConfiguredWorldPresentation : Node3D
             // Verify the exact established fallback closure once. A missing
             // fallback is a real asset failure, never a synthetic human capsule.
             var fallbackClosure = CanonicalFallbackClosure(project);
+            using var mountManifests = new MobileBootstrapAssets.MountManifestContext();
             var checkedModels = new Dictionary<string, IReadOnlyList<MobileBootstrapAssets.ModelClosure>>(StringComparer.Ordinal)
             { [NewConfiguredPresentationPolicy.WulaiModelPath] = fallbackClosure };
             foreach (var row in rows)
@@ -77,9 +78,9 @@ public partial class NewConfiguredWorldPresentation : Node3D
                             choice.ModelPath == NewConfiguredPresentationPolicy.StaticWoodstakeModelPath)
                             closure = MobileBootstrapAssets.VerifyConfiguredStaticWoodstake(project, CancellationToken.None);
                         else if (NewConfiguredPresentationPolicy.IsConfiguredNpcIdle(row))
-                            closure = MobileBootstrapAssets.VerifyConfiguredNpcIdle(project, row, CancellationToken.None);
+                            closure = MobileBootstrapAssets.VerifyConfiguredNpcIdle(project, row, CancellationToken.None, mountManifests);
                         else if (NewConfiguredPresentationPolicy.IsConfiguredCatalogBody(row))
-                            closure = MobileBootstrapAssets.VerifyConfiguredCatalogBody(project, row, CancellationToken.None);
+                            closure = MobileBootstrapAssets.VerifyConfiguredCatalogBody(project, row, CancellationToken.None, mountManifests);
                         else if (NewConfiguredPresentationPolicy.IsConfiguredRetainedRabbit(row))
                             closure = MobileBootstrapAssets.VerifyConfiguredRabbit(project, row.PrototypeId, CancellationToken.None);
                         else if (NewConfiguredPresentationPolicy.IsConfiguredRetained1184(row) &&

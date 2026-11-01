@@ -1,0 +1,90 @@
+{
+  "status": "MOUNT_MIXED3_MAIN_FAIL_STORE_ONLY_RESUMES_CONFIRMED",
+  "source": "player-revive-main-02 exact prefix0..69 independent branch; already-revived lawful terminal",
+  "fullChain": [
+    0,
+    71
+  ],
+  "prefixAndCommitRootMapHashesVerified": true,
+  "onlyNewCommits": {
+    "70": "authenticated Resume epoch9",
+    "71": "generic root Resume"
+  },
+  "readOnlyOperationsNewCommits": 0,
+  "all164CompleteTargetStatesUnchanged": true,
+  "all164SourceIdentitiesUnchanged": true,
+  "playerLifeUnchanged": {
+    "hp": 100,
+    "lifeSequence": 2,
+    "healthRevision": 6
+  },
+  "progression": {
+    "xp": 0,
+    "level": 1,
+    "newRewards": 0,
+    "newKillDeaths": 0,
+    "inventory": "unchanged empty"
+  },
+  "newCommitPaths": [
+    {
+      "sequence": 70,
+      "rootSha256": "a2ec247af42eac49cd5ac7455d39dda7ecac7feacee01a2ce55ed3b4f0f34c78",
+      "schema": 12,
+      "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+      "mapId": 3,
+      "hp": 100,
+      "maxHp": 100,
+      "earned": 0,
+      "spent": 0,
+      "available": 0,
+      "level": 1,
+      "levelReceiptCount": 0,
+      "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "newLevelReceipts": [],
+      "changedPaths": [
+        "/connectionGeneration",
+        "/killQuest/combatTransactions/length",
+        "/mapHashes/3",
+        "/ordinaryPoses/mapEpoch",
+        "/position/mapEpoch",
+        "/position/revision",
+        "/storeRevision"
+      ]
+    },
+    {
+      "sequence": 71,
+      "rootSha256": "ebb2c68c5899b94e75906df5ec2f233f81c7079df5321dd4955c6df5228c7d5c",
+      "schema": 12,
+      "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+      "mapId": 3,
+      "hp": 100,
+      "maxHp": 100,
+      "earned": 0,
+      "spent": 0,
+      "available": 0,
+      "level": 1,
+      "levelReceiptCount": 0,
+      "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "newLevelReceipts": [],
+      "changedPaths": [
+        "/genericRoot/beforeRootSha256",
+        "/genericRoot/rootRevision",
+        "/genericRoot/transaction/after/revision",
+        "/genericRoot/transaction/after/world/connection",
+        "/genericRoot/transaction/after/world/epoch",
+        "/genericRoot/transaction/after/world/poseRevision",
+        "/genericRoot/transaction/afterSha256",
+        "/genericRoot/transaction/beforeRevision",
+        "/genericRoot/transaction/beforeSha256",
+        "/genericRoot/transaction/transactionId",
+        "/genericRoot/transaction/transactionSha256",
+        "/storeRevision"
+      ]
+    }
+  ],
+  "limits": [
+    "Actual Main FAIL before attack: catalog renderer count0, legacy40/fallback129 in runtime snapshot. Do not claim catalog success",
+    "Zero attack and no gameplay mutation; independent candidate branch, not original final31",
+    "Only legitimate Resume entries changed; all164 targets and life remain exact"
+  ]
+}

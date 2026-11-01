@@ -1,0 +1,112 @@
+{
+  "status": "PAIRED_ACTUAL_MAIN_AND_EXACT_STATIC_SNAPSHOT_PASS",
+  "episodes": [
+    {
+      "episode": "mount-baseline-02",
+      "mainChecks": 38,
+      "mainSeconds": 58.36,
+      "snapshot": {
+        "admittedAt": 58.224,
+        "snapshotSeconds": 0.1111332,
+        "actorRows": 942,
+        "bytes": 4354947
+      },
+      "intervals": [
+        {
+          "map": 5,
+          "rosterFrames": 35,
+          "ackFrames": 35,
+          "lastRosterAt": 13.086914000999968,
+          "lastAckAt": 31.291628488999777,
+          "lastRosterToLastAckSeconds": 18.20471448799981,
+          "sameObserverClock": true,
+          "mapAttribution": "initial35 pages before sole Travel; destination40 pages after sole Travel, exact Main map/epoch/roster admission verified"
+        },
+        {
+          "map": 36,
+          "rosterFrames": 40,
+          "ackFrames": 40,
+          "lastRosterAt": 37.058252157001334,
+          "lastAckAt": 58.27021358900129,
+          "lastRosterToLastAckSeconds": 21.211961431999953,
+          "sameObserverClock": true,
+          "mapAttribution": "initial35 pages before sole Travel; destination40 pages after sole Travel, exact Main map/epoch/roster admission verified"
+        }
+      ],
+      "driver": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 73.23,
+        "peak_group_rss_kib": 3293228,
+        "peak_process_rss_kib": 2421320
+      },
+      "rawSnapshotSha256": "c8a55437a5f8cfd4ad9b6200afc2b430ae8654a1768a8453ec888f6f162156e6",
+      "sourceActorCount": 942,
+      "fallbackCount": 942,
+      "meshCount": 942,
+      "skeletonCount": 942,
+      "skinBindCount": 29202
+    },
+    {
+      "episode": "mount-candidate-01",
+      "mainChecks": 38,
+      "mainSeconds": 25.953,
+      "snapshot": {
+        "admittedAt": 25.809,
+        "snapshotSeconds": 0.1292545,
+        "actorRows": 942,
+        "bytes": 4354947
+      },
+      "intervals": [
+        {
+          "map": 5,
+          "rosterFrames": 35,
+          "ackFrames": 35,
+          "lastRosterAt": 11.844245333999424,
+          "lastAckAt": 16.67283746599969,
+          "lastRosterToLastAckSeconds": 4.828592132000267,
+          "sameObserverClock": true,
+          "mapAttribution": "initial35 pages before sole Travel; destination40 pages after sole Travel, exact Main map/epoch/roster admission verified"
+        },
+        {
+          "map": 36,
+          "rosterFrames": 40,
+          "ackFrames": 40,
+          "lastRosterAt": 22.37150028599899,
+          "lastAckAt": 25.7989480010001,
+          "lastRosterToLastAckSeconds": 3.427447715001108,
+          "sameObserverClock": true,
+          "mapAttribution": "initial35 pages before sole Travel; destination40 pages after sole Travel, exact Main map/epoch/roster admission verified"
+        }
+      ],
+      "driver": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 42.36,
+        "peak_group_rss_kib": 2769560,
+        "peak_process_rss_kib": 2000592
+      },
+      "rawSnapshotSha256": "c8a55437a5f8cfd4ad9b6200afc2b430ae8654a1768a8453ec888f6f162156e6",
+      "sourceActorCount": 942,
+      "fallbackCount": 942,
+      "meshCount": 942,
+      "skeletonCount": 942,
+      "skinBindCount": 29202
+    }
+  ],
+  "exactSnapshotByteEquality": true,
+  "comparedActorCount": 942,
+  "ignoredFields": [],
+  "differences": 0,
+  "inputSource": "same complete lawful single5-01 seq218 independently copied",
+  "hostUnchanged": true,
+  "probeSha256": "8336c868df8c705ca2434de488b9afe06922392c448026f9d9114f23d5089c7f",
+  "limits": [
+    "one paired observation baseline then candidate; OS file cache/order not controlled, not statistical or universal speedup",
+    "Main total includes interaction/ready and separately measured GET snapshot; not just loading",
+    "snapshot covers all source rows/choices/actual model paths/scales/mesh material paths/surface and Skin bind counts/bone names and parent/animation names",
+    "does not include mesh vertices, Skin bind matrices, animation pose, pixel rendering or per-source portal structure",
+    "original failed baseline01 compilation retained; no Host or engine launched there",
+    "original final31 matrix remains baseline7f23 and is not upgraded by this two-map candidate test"
+  ]
+}

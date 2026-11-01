@@ -158,10 +158,13 @@ internal static partial class MobileBootstrapAssets
         { throw new InvalidDataException("configured_retained2007_model_format", error); }
     }
 
-    private static IReadOnlyList<ModelClosure> VerifyModels(string root, string[] models, CancellationToken stop, bool femaleHero)
+    private static IReadOnlyList<ModelClosure> VerifyModels(string root, string[] models, CancellationToken stop, bool femaleHero, MountManifestContext? manifests = null)
     {
-        using var manifest = JsonDocument.Parse(AssetFile.Read(root, CharacterRoot + (femaleHero ? "female-characters-manifest.json" : "manifest.json"), stop, 16 * 1024 * 1024));
-        var rows = manifest.RootElement.GetProperty("models");
+        string manifestPath = CharacterRoot + (femaleHero ? "female-characters-manifest.json" : "manifest.json");
+        using var ownedManifest = manifests is null
+            ? JsonDocument.Parse(AssetFile.Read(root, manifestPath, stop, 16 * 1024 * 1024)) : null;
+        var manifest = manifests is null ? ownedManifest!.RootElement : manifests.Read(root, manifestPath, stop);
+        var rows = manifest.GetProperty("models");
         if (rows.ValueKind != JsonValueKind.Array || rows.GetArrayLength() > 4096)
             throw new InvalidDataException("mobile_model_manifest_size");
         foreach (string model in models)

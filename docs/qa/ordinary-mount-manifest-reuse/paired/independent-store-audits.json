@@ -1,0 +1,296 @@
+{
+  "mount-baseline-02": {
+    "status": "MOUNT_BASELINE02_MAP36_STORE_PASS",
+    "source": "single5-01 exact prefix0..218",
+    "fullChain": [
+      0,
+      221
+    ],
+    "prefixAndCommitRootMapHashesVerified": true,
+    "commitTimeline": [
+      {
+        "sequence": 219,
+        "map": 5,
+        "epoch": 40
+      },
+      {
+        "sequence": 220,
+        "map": 5,
+        "epoch": 40
+      },
+      {
+        "sequence": 221,
+        "map": 36,
+        "epoch": 41
+      }
+    ],
+    "newMapGenesis": {
+      "36": {
+        "mapSha256": "b09af7f4f2bfe9a68e88c630200519e57ceb02df5b95d086b431a6d073cc2932",
+        "targetCount": 930,
+        "kind": "Genesis"
+      }
+    },
+    "allCarriedExistingTargetCompleteStatesUnchanged": true,
+    "playerLifeUnchanged": {
+      "hp": 100,
+      "lifeSequence": 2,
+      "healthRevision": 6
+    },
+    "final": {
+      "map": 36,
+      "epoch": 41
+    },
+    "progression": {
+      "earned": 70,
+      "spent": 0,
+      "available": 70,
+      "level": 1,
+      "newRewards": 0,
+      "newKillDeaths": 0,
+      "inventory": "unchanged empty",
+      "originalRewardReceiptUnchanged": true
+    },
+    "newCommitPaths": [
+      {
+        "sequence": 219,
+        "rootSha256": "d0a6adeb2b3b57f5b0a695a322c542af2d49ab4ac0b6b8e3e748749236b3aa87",
+        "schema": 12,
+        "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+        "mapId": 5,
+        "hp": 100,
+        "maxHp": 100,
+        "earned": 70,
+        "spent": 0,
+        "available": 70,
+        "level": 1,
+        "levelReceiptCount": 0,
+        "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "newLevelReceipts": [],
+        "changedPaths": [
+          "/connectionGeneration",
+          "/killQuest/combatTransactions/length",
+          "/mapHashes/5",
+          "/ordinaryPoses/mapEpoch",
+          "/position/mapEpoch",
+          "/position/revision",
+          "/storeRevision"
+        ]
+      },
+      {
+        "sequence": 220,
+        "rootSha256": "2117b4ca48fdc2680b84afb2193aa77cf47d8df315c5c23ac8c037b095bae3c7",
+        "schema": 12,
+        "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+        "mapId": 5,
+        "hp": 100,
+        "maxHp": 100,
+        "earned": 70,
+        "spent": 0,
+        "available": 70,
+        "level": 1,
+        "levelReceiptCount": 0,
+        "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "newLevelReceipts": [],
+        "changedPaths": [
+          "/genericRoot/beforeRootSha256",
+          "/genericRoot/rootRevision",
+          "/genericRoot/transaction/after/revision",
+          "/genericRoot/transaction/after/world/connection",
+          "/genericRoot/transaction/after/world/epoch",
+          "/genericRoot/transaction/after/world/mapId",
+          "/genericRoot/transaction/after/world/poseRevision",
+          "/genericRoot/transaction/afterSha256",
+          "/genericRoot/transaction/beforeRevision",
+          "/genericRoot/transaction/beforeSha256",
+          "/genericRoot/transaction/transactionId",
+          "/genericRoot/transaction/transactionSha256",
+          "/storeRevision"
+        ]
+      },
+      {
+        "sequence": 221,
+        "rootSha256": "7c7a2d9bbbec624899fd702c8fcfb4f5c5cd0e9654266f6db2f4b1ad9a290c0a",
+        "schema": 12,
+        "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+        "mapId": 36,
+        "hp": 100,
+        "maxHp": 100,
+        "earned": 70,
+        "spent": 0,
+        "available": 70,
+        "level": 1,
+        "levelReceiptCount": 0,
+        "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "newLevelReceipts": [],
+        "changedPaths": [
+          "/killQuest/combatTransactions/length",
+          "/mapHashes/36",
+          "/ordinaryPoses/instanceId",
+          "/ordinaryPoses/mapEpoch",
+          "/ordinaryPoses/mapId",
+          "/position/mapEpoch",
+          "/position/mapId",
+          "/position/point/x",
+          "/position/point/z",
+          "/position/revision",
+          "/position/x",
+          "/position/z",
+          "/storeRevision"
+        ]
+      }
+    ],
+    "limits": [
+      "Paired original7f23 mount baseline02 independent source branch; baseline01 was compile-only failure with no Host/engine and no Store-pass claim",
+      "Health target count930 are not total roster counts; do not conflate",
+      "Manual new-owner reads are readonly; only two Resume and one Travel commit"
+    ]
+  },
+  "mount-candidate-01": {
+    "status": "MOUNT_CANDIDATE01_MAP36_STORE_PASS",
+    "source": "single5-01 exact prefix0..218",
+    "fullChain": [
+      0,
+      221
+    ],
+    "prefixAndCommitRootMapHashesVerified": true,
+    "commitTimeline": [
+      {
+        "sequence": 219,
+        "map": 5,
+        "epoch": 40
+      },
+      {
+        "sequence": 220,
+        "map": 5,
+        "epoch": 40
+      },
+      {
+        "sequence": 221,
+        "map": 36,
+        "epoch": 41
+      }
+    ],
+    "newMapGenesis": {
+      "36": {
+        "mapSha256": "aa6128d8364de8949baaa03885b1943439e203ff655de500e64f7212b51db48c",
+        "targetCount": 930,
+        "kind": "Genesis"
+      }
+    },
+    "allCarriedExistingTargetCompleteStatesUnchanged": true,
+    "playerLifeUnchanged": {
+      "hp": 100,
+      "lifeSequence": 2,
+      "healthRevision": 6
+    },
+    "final": {
+      "map": 36,
+      "epoch": 41
+    },
+    "progression": {
+      "earned": 70,
+      "spent": 0,
+      "available": 70,
+      "level": 1,
+      "newRewards": 0,
+      "newKillDeaths": 0,
+      "inventory": "unchanged empty",
+      "originalRewardReceiptUnchanged": true
+    },
+    "newCommitPaths": [
+      {
+        "sequence": 219,
+        "rootSha256": "d78f409ef50aa832f5fa4b33e1fef1ed183e1d5f1e67b9584948ccac82dd49a4",
+        "schema": 12,
+        "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+        "mapId": 5,
+        "hp": 100,
+        "maxHp": 100,
+        "earned": 70,
+        "spent": 0,
+        "available": 70,
+        "level": 1,
+        "levelReceiptCount": 0,
+        "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "newLevelReceipts": [],
+        "changedPaths": [
+          "/connectionGeneration",
+          "/killQuest/combatTransactions/length",
+          "/mapHashes/5",
+          "/ordinaryPoses/mapEpoch",
+          "/position/mapEpoch",
+          "/position/revision",
+          "/storeRevision"
+        ]
+      },
+      {
+        "sequence": 220,
+        "rootSha256": "23f1bb6bd963f96e701ae62c45e0012e5b60fb0f0c421d273ebcc6fb154d5a21",
+        "schema": 12,
+        "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+        "mapId": 5,
+        "hp": 100,
+        "maxHp": 100,
+        "earned": 70,
+        "spent": 0,
+        "available": 70,
+        "level": 1,
+        "levelReceiptCount": 0,
+        "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "newLevelReceipts": [],
+        "changedPaths": [
+          "/genericRoot/beforeRootSha256",
+          "/genericRoot/rootRevision",
+          "/genericRoot/transaction/after/revision",
+          "/genericRoot/transaction/after/world/connection",
+          "/genericRoot/transaction/after/world/epoch",
+          "/genericRoot/transaction/after/world/mapId",
+          "/genericRoot/transaction/after/world/poseRevision",
+          "/genericRoot/transaction/afterSha256",
+          "/genericRoot/transaction/beforeRevision",
+          "/genericRoot/transaction/beforeSha256",
+          "/genericRoot/transaction/transactionId",
+          "/genericRoot/transaction/transactionSha256",
+          "/storeRevision"
+        ]
+      },
+      {
+        "sequence": 221,
+        "rootSha256": "f6f5adb05467d11d68d34186957d5c055f0f060afb1460cae6d3c43d2642fbe4",
+        "schema": 12,
+        "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+        "mapId": 36,
+        "hp": 100,
+        "maxHp": 100,
+        "earned": 70,
+        "spent": 0,
+        "available": 70,
+        "level": 1,
+        "levelReceiptCount": 0,
+        "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "newLevelReceipts": [],
+        "changedPaths": [
+          "/killQuest/combatTransactions/length",
+          "/mapHashes/36",
+          "/ordinaryPoses/instanceId",
+          "/ordinaryPoses/mapEpoch",
+          "/ordinaryPoses/mapId",
+          "/position/mapEpoch",
+          "/position/mapId",
+          "/position/point/x",
+          "/position/point/z",
+          "/position/revision",
+          "/position/x",
+          "/position/z",
+          "/storeRevision"
+        ]
+      }
+    ],
+    "limits": [
+      "Independent candidate branch from same lawful single5 source; not substituted into original DLL final31 matrix",
+      "Health target count930 are not total roster counts; do not conflate",
+      "Manual new-owner reads are readonly; only two Resume and one Travel commit"
+    ]
+  }
+}

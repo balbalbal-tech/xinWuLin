@@ -1,0 +1,157 @@
+{
+  "status": "PAIR_GAMEPLAY_STATE_EXACT_EQUAL_WITH_EXPLICIT_BRANCH_ENVELOPE_DIFFERENCES",
+  "baseline": "mount-baseline-02",
+  "candidate": "mount-candidate-01",
+  "sameSourcePrefix": [
+    0,
+    218
+  ],
+  "sameTerminalSequence": 221,
+  "rootDifferingPaths": [
+    "/genericRoot/beforeRootSha256",
+    "/genericRoot/transaction/transactionId",
+    "/genericRoot/transaction/transactionSha256",
+    "/killQuest/combatTransactions/39",
+    "/killQuest/combatTransactions/40",
+    "/mapHashes/36",
+    "/mapHashes/5",
+    "/ordinaryPoses/instanceId"
+  ],
+  "mapComparisons": {
+    "1": {
+      "targetCount": 210,
+      "completeTargetsExactEqual": true,
+      "allOtherDifferingPaths": []
+    },
+    "4": {
+      "targetCount": 268,
+      "completeTargetsExactEqual": true,
+      "allOtherDifferingPaths": []
+    },
+    "5": {
+      "targetCount": 814,
+      "completeTargetsExactEqual": true,
+      "allOtherDifferingPaths": [
+        "/mutationSha256",
+        "/transactionId"
+      ]
+    },
+    "7": {
+      "targetCount": 370,
+      "completeTargetsExactEqual": true,
+      "allOtherDifferingPaths": []
+    },
+    "8": {
+      "targetCount": 250,
+      "completeTargetsExactEqual": true,
+      "allOtherDifferingPaths": []
+    },
+    "9": {
+      "targetCount": 181,
+      "completeTargetsExactEqual": true,
+      "allOtherDifferingPaths": []
+    },
+    "14": {
+      "targetCount": 218,
+      "completeTargetsExactEqual": true,
+      "allOtherDifferingPaths": []
+    },
+    "22": {
+      "targetCount": 0,
+      "completeTargetsExactEqual": true,
+      "allOtherDifferingPaths": []
+    },
+    "25": {
+      "targetCount": 0,
+      "completeTargetsExactEqual": true,
+      "allOtherDifferingPaths": []
+    },
+    "27": {
+      "targetCount": 206,
+      "completeTargetsExactEqual": true,
+      "allOtherDifferingPaths": []
+    },
+    "29": {
+      "targetCount": 0,
+      "completeTargetsExactEqual": true,
+      "allOtherDifferingPaths": []
+    },
+    "33": {
+      "targetCount": 0,
+      "completeTargetsExactEqual": true,
+      "allOtherDifferingPaths": []
+    },
+    "34": {
+      "targetCount": 469,
+      "completeTargetsExactEqual": true,
+      "allOtherDifferingPaths": []
+    },
+    "35": {
+      "targetCount": 591,
+      "completeTargetsExactEqual": true,
+      "allOtherDifferingPaths": []
+    },
+    "36": {
+      "targetCount": 930,
+      "completeTargetsExactEqual": true,
+      "allOtherDifferingPaths": [
+        "/after/instanceId",
+        "/afterCheckpoint",
+        "/mutationSha256",
+        "/transactionId"
+      ]
+    },
+    "38": {
+      "targetCount": 0,
+      "completeTargetsExactEqual": true,
+      "allOtherDifferingPaths": []
+    },
+    "39": {
+      "targetCount": 254,
+      "completeTargetsExactEqual": true,
+      "allOtherDifferingPaths": []
+    },
+    "41": {
+      "targetCount": 425,
+      "completeTargetsExactEqual": true,
+      "allOtherDifferingPaths": []
+    },
+    "67": {
+      "targetCount": 0,
+      "completeTargetsExactEqual": true,
+      "allOtherDifferingPaths": []
+    },
+    "71": {
+      "targetCount": 0,
+      "completeTargetsExactEqual": true,
+      "allOtherDifferingPaths": []
+    },
+    "86": {
+      "targetCount": 176,
+      "completeTargetsExactEqual": true,
+      "allOtherDifferingPaths": []
+    },
+    "93": {
+      "targetCount": 55,
+      "completeTargetsExactEqual": true,
+      "allOtherDifferingPaths": []
+    },
+    "105": {
+      "targetCount": 1,
+      "completeTargetsExactEqual": true,
+      "allOtherDifferingPaths": []
+    },
+    "107": {
+      "targetCount": 0,
+      "completeTargetsExactEqual": true,
+      "allOtherDifferingPaths": []
+    },
+    "134": {
+      "targetCount": 292,
+      "completeTargetsExactEqual": true,
+      "allOtherDifferingPaths": []
+    }
+  },
+  "positionPlayerLifeQuestProgressionInventoryExactEqual": true,
+  "qualification": "No fields silently normalized. Root hashes are NOT equal: independent transaction/instance identities and dependent checkpoint hashes differ at enumerated paths. Complete target objects compare exactly, including identities, hp, generation, revisions."
+}

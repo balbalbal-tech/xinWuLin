@@ -1,0 +1,78 @@
+{
+  "mainSeconds": 85,
+  "engineSeconds": 90,
+  "groupMiB": 6144,
+  "processMiB": 4096,
+  "receipts": [
+    {
+      "name": "mount-api-map1-build",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 2.76,
+      "peak_group_rss_kib": 298196,
+      "peak_process_rss_kib": 149176
+    },
+    {
+      "name": "mount-api-map1-baseline",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 0.75,
+      "peak_group_rss_kib": 98912,
+      "peak_process_rss_kib": 98912
+    },
+    {
+      "name": "mount-api-map1-candidate",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 1.0,
+      "peak_group_rss_kib": 100224,
+      "peak_process_rss_kib": 100224
+    },
+    {
+      "name": "mount-legacy3-probe-build",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 4.01,
+      "peak_group_rss_kib": 381056,
+      "peak_process_rss_kib": 226348
+    },
+    {
+      "name": "mount-map1-probe-build",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 4.27,
+      "peak_group_rss_kib": 382704,
+      "peak_process_rss_kib": 227556
+    },
+    {
+      "name": "guide-codec-mount-build",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 2.76,
+      "peak_group_rss_kib": 291832,
+      "peak_process_rss_kib": 150288
+    },
+    {
+      "name": "mount-legacy3-01-driver",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 28.32,
+      "peak_group_rss_kib": 2477400,
+      "peak_process_rss_kib": 1449572
+    },
+    {
+      "name": "mount-map1-01-driver",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 40.86,
+      "peak_group_rss_kib": 2206732,
+      "peak_process_rss_kib": 1459928
+    }
+  ],
+  "retainedFailures": [
+    "mount-baseline-01 compile failure",
+    "mount-api-baseline Catalog scope rejection",
+    "mount-mixed3-01 unreachable Catalog-positive assertion"
+  ],
+  "regenerableAssetsOnlyReclamation": "explicit root-authorized stage15 after API unchanged-asset proof; legacy16 exact Main/joint/StorePASS; originals/raw/source/results remain"
+}

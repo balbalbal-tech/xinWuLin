@@ -1,0 +1,269 @@
+{
+  "status": "DISTINCT_LEGACY_COMBAT_AND_REAL_CATALOG_READONLY_MAIN_PASS",
+  "windows": [
+    {
+      "episode": "mount-legacy3-01",
+      "jointGate": {
+        "passed": true,
+        "checks": {
+          "mainPass": true,
+          "observerComplete": true,
+          "oneConnection": true,
+          "allowedActualMoveAndAttackWithNoOtherMutation": true,
+          "manualOnlyRead": true,
+          "zeroTravelInventoryRevive": true,
+          "attackCountMatchesActualMain": true,
+          "atLeastOneActualCommitted": true,
+          "honestCatalog0Legacy40Fallback129": true,
+          "defaultOff": true,
+          "hostExit0": true
+        },
+        "mainChecks": 23,
+        "mainSeconds": 12.456,
+        "actualAttackFrames": 1,
+        "actualCommittedResults": 1,
+        "actualMoveFrames": 1,
+        "targetHp": 75,
+        "playerHp": 100,
+        "catalogSuccess": 0,
+        "legacy": 40,
+        "fallback": 129,
+        "scope": "new explicitly legacy/fallback scenario, original mixed3 Catalog-required failure retained",
+        "warningGate": {
+          "passed": true,
+          "checks": {
+            "observerComplete": true,
+            "expectedJoinCountNonzero": true,
+            "exactJoinCount": true,
+            "joinDirections": true,
+            "joinDecodedNullCapability": true,
+            "allJoinsAccepted": true,
+            "sameConnectionOneJoinEach": true,
+            "zeroWarningFramesBothDirections": true,
+            "noWarningDecodeFailure": true
+          },
+          "warningFrameCount": 0
+        }
+      },
+      "actualActorRows": 169,
+      "sourceActorChoiceGroups": [
+        {
+          "isFallback": true,
+          "reason": "missing_or_invalid_model_asset",
+          "resource": "monster_10019",
+          "actualModelPath": "res://assets/characters/monster_10019.gltf",
+          "bodyMissing": false,
+          "count": 125
+        },
+        {
+          "isFallback": false,
+          "reason": "verified_existing_binding",
+          "resource": "monster_10019",
+          "actualModelPath": "res://assets/characters/monster_10019.gltf",
+          "bodyMissing": false,
+          "count": 40
+        },
+        {
+          "isFallback": true,
+          "reason": "original_visual_structure_not_supported",
+          "resource": "monster_10019",
+          "actualModelPath": "res://assets/characters/monster_10019.gltf",
+          "bodyMissing": false,
+          "count": 4
+        }
+      ],
+      "rawSnapshotSha256": "a8b3e9b1863e84c48ee56042d338ad73358e204d5b70a22b45fcc716440b6945",
+      "checks": [
+        "exact existing legitimate career2 role; no creation",
+        "no gameplay before real selection",
+        "on-screen actual input: OrdinaryLobbyShowRoles",
+        "window event transforms back to intended viewport point",
+        "actual task choice inside clipped scroll viewport",
+        "on-screen actual input: SourceRoleRow0",
+        "window event transforms back to intended viewport point",
+        "on-screen actual input: SourceRoleEnter",
+        "window event transforms back to intended viewport point",
+        "actual same-stream selection and gameplay",
+        "same existing selected character, no created fixture",
+        "actual headless DisplayServer; not renderer claim",
+        "map3 ordinary warning default off",
+        "complete already-revived terminal, no new revive requested",
+        "fresh normal reconnect has no automatic attack intent",
+        "no Attack before new actual click; relay independently verifies",
+        "actual map3 legacy40/fallback129/Catalog0 explicitly scoped",
+        "actual map3 source actor snapshot complete, portals separate",
+        "on-screen actual input: actual unobscured source monster click 100013714",
+        "window event transforms back to intended viewport point",
+        "real Escape cancels auto-repeat intent",
+        "same revived life remains alive",
+        "original85s Main bound including snapshot"
+      ],
+      "snapshotObservation": [
+        {
+          "at": 11.932,
+          "kind": "paired-static-snapshot",
+          "value": {
+            "admittedAt": 11.896,
+            "snapshotSeconds": 0.0351077,
+            "actorRows": 169,
+            "bytes": 781668
+          }
+        }
+      ]
+    },
+    {
+      "episode": "mount-map1-01",
+      "jointGate": {
+        "passed": true,
+        "checks": {
+          "mainPass": true,
+          "observerComplete": true,
+          "exactExpectedTravelZeroAttackInventoryRevive": true,
+          "onlyExpectedClientOpcodes": true,
+          "guideActionsDecodedReadOnly": true,
+          "manualOnlyRead": true,
+          "defaultOff": true,
+          "hostExit0": true
+        },
+        "mainChecks": 24,
+        "mainSeconds": 23.953,
+        "outgoingCounts": {
+          "63004": 0,
+          "63028": 0,
+          "63051": 0,
+          "63055": 0
+        },
+        "guideReadObservations": [
+          {
+            "at": 22.08811877699918,
+            "unixMs": 1793518737465,
+            "connection": 1,
+            "direction": "client-to-host",
+            "kind": "frame_forwarded",
+            "opcode": 63022,
+            "bytes": 50,
+            "guideAction": {
+              "requestid": 1,
+              "mapepoch": 57,
+              "worldrevision": 198,
+              "operation": 0,
+              "action": 0,
+              "targetentityid": 0,
+              "nonEmptyToken": false
+            },
+            "guideCodec": {
+              "frameSha256": "457778c583e3a0d80840ae5f0d105b401efa6cf30c4cac9b940570d824346c6e",
+              "codecAssemblySha256": "6aec6f1fb6d0442e15a70d9028caa4690aa155d4f965937533305a18a6b70b41",
+              "originalBytesUnchanged": true
+            }
+          }
+        ],
+        "defaultOff": {
+          "passed": true,
+          "checks": {
+            "observerComplete": true,
+            "expectedJoinCountNonzero": true,
+            "exactJoinCount": true,
+            "joinDirections": true,
+            "joinDecodedNullCapability": true,
+            "allJoinsAccepted": true,
+            "sameConnectionOneJoinEach": true,
+            "zeroWarningFramesBothDirections": true,
+            "noWarningDecodeFailure": true
+          },
+          "warningFrameCount": 0
+        },
+        "maps": []
+      },
+      "actualActorRows": 275,
+      "sourceActorChoiceGroups": [
+        {
+          "isFallback": true,
+          "reason": "missing_or_invalid_model_asset",
+          "resource": "monster_10019",
+          "actualModelPath": "res://assets/characters/monster_10019.gltf",
+          "bodyMissing": false,
+          "count": 57
+        },
+        {
+          "isFallback": false,
+          "reason": "configured_mobile_source_body:NEW_visual_only",
+          "resource": "monster_10001",
+          "actualModelPath": "res://assets/characters/monster_10001.gltf",
+          "bodyMissing": false,
+          "count": 210
+        },
+        {
+          "isFallback": true,
+          "reason": "original_sfx_or_combined_structure_not_supported",
+          "resource": "monster_10019",
+          "actualModelPath": "res://assets/characters/monster_10019.gltf",
+          "bodyMissing": false,
+          "count": 1
+        },
+        {
+          "isFallback": true,
+          "reason": "original_visual_structure_not_supported",
+          "resource": "monster_10019",
+          "actualModelPath": "res://assets/characters/monster_10019.gltf",
+          "bodyMissing": false,
+          "count": 6
+        },
+        {
+          "isFallback": true,
+          "reason": "original_source_props_structure_not_supported",
+          "resource": "monster_10019",
+          "actualModelPath": "res://assets/characters/monster_10019.gltf",
+          "bodyMissing": false,
+          "count": 1
+        }
+      ],
+      "rawSnapshotSha256": "320c7d971553f2003952952723b06fb9a8d4f125bbd5b1d37e53d88648c83ebc",
+      "checks": [
+        "exact existing legitimate career2 role; no creation",
+        "no gameplay before real selection",
+        "on-screen actual input: OrdinaryLobbyShowRoles",
+        "window event transforms back to intended viewport point",
+        "actual task choice inside clipped scroll viewport",
+        "on-screen actual input: SourceRoleRow0",
+        "window event transforms back to intended viewport point",
+        "on-screen actual input: SourceRoleEnter",
+        "window event transforms back to intended viewport point",
+        "actual same-stream selection and gameplay",
+        "same existing selected character, no created fixture",
+        "actual headless DisplayServer; not renderer claim",
+        "actual prior complete terminal1 warning default off",
+        "legitimate source terminal70XP/level1/HP100",
+        "actual map1 runtime/source owner",
+        "actual source map1 loaded",
+        "actual retained map1 source roster 57+218",
+        "map1 actual210eligible plus8readonly",
+        "actual map1 roster12 and NEW guide30 options",
+        "no injected or retained attack intent",
+        "actual210 map1 retained1087 native catalog bodies pass full Mount",
+        "actual source actor snapshot complete, portals separate",
+        "readonly map1 no attack/life mutation",
+        "original85s Main total bound"
+      ],
+      "snapshotObservation": [
+        {
+          "at": 23.941,
+          "kind": "paired-static-snapshot",
+          "value": {
+            "admittedAt": 23.881,
+            "snapshotSeconds": 0.0597803,
+            "actorRows": 275,
+            "bytes": 1540685
+          }
+        }
+      ]
+    }
+  ],
+  "originalMixed3StrictFailureUnchanged": true,
+  "scope": [
+    "legacy3 is explicit 40 legacy and129fallback; not Catalog success",
+    "map1 has210 actual source1087/4000 nonfallback Catalog bodies, readonly only; not attacked Catalog-model coverage",
+    "all headless runtime source/model/structure GET, not rendered pixels",
+    "new candidate covers specific1/3/5/36 scenarios; original full31 remains baseline7f23"
+  ]
+}

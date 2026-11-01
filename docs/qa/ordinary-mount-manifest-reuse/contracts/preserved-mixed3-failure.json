@@ -1,0 +1,37 @@
+{
+  "mainPassed": false,
+  "mainSeconds": 12.001,
+  "checks": [
+    "exact existing legitimate career2 role; no creation",
+    "no gameplay before real selection",
+    "on-screen actual input: OrdinaryLobbyShowRoles",
+    "window event transforms back to intended viewport point",
+    "actual task choice inside clipped scroll viewport",
+    "on-screen actual input: SourceRoleRow0",
+    "window event transforms back to intended viewport point",
+    "on-screen actual input: SourceRoleEnter",
+    "window event transforms back to intended viewport point",
+    "actual same-stream selection and gameplay",
+    "same existing selected character, no created fixture",
+    "actual headless DisplayServer; not renderer claim",
+    "map3 ordinary warning default off",
+    "complete already-revived terminal, no new revive requested",
+    "fresh normal reconnect has no automatic attack intent",
+    "no Attack before new actual click; relay independently verifies"
+  ],
+  "failedRequirement": "actual map3 includes source catalog success and fallback branches",
+  "actualMap": 3,
+  "sourceActorRows": 169,
+  "catalogSuccessCount": 0,
+  "legacyVerifiedExistingBindingCount": 40,
+  "fallbackCount": 129,
+  "fallbackReasons": {
+    "missing_or_invalid_model_asset": 125,
+    "original_visual_structure_not_supported": 4
+  },
+  "attackFrames": 0,
+  "observerComplete": true,
+  "rawSnapshotSha256": "2bf8e7471e931c3d1d123a0605a06a411053d7195e8a6cbe634fa25dce78389c",
+  "scope": "FAIL retained, no threshold relaxation; Catalog0 is fixture coverage gap, legacy/fallback not Catalog actor success",
+  "noAttackSentBeforeFailure": true
+}

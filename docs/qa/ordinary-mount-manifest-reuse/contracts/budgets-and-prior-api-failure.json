@@ -1,0 +1,67 @@
+{
+  "mainSeconds": 85,
+  "engineSeconds": 90,
+  "groupMiB": 6144,
+  "processMiB": 4096,
+  "priorApiFailure": "Wulai first Catalog call rejected configured_catalog_body_scope; original log/source retained, no Main or Host involved; independent real10001 asset test then succeeds and explicitly retains Wulai rejection",
+  "receipts": [
+    {
+      "name": "mount-api-build",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.01,
+      "peak_group_rss_kib": 290196,
+      "peak_process_rss_kib": 150092
+    },
+    {
+      "name": "mount-api-baseline",
+      "exit": -6,
+      "bounded_failure": null,
+      "elapsed_seconds": 0.5,
+      "peak_group_rss_kib": 72312,
+      "peak_process_rss_kib": 72312
+    },
+    {
+      "name": "mount-api-v2-build",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 2.76,
+      "peak_group_rss_kib": 291296,
+      "peak_process_rss_kib": 145980
+    },
+    {
+      "name": "mount-api-v2-baseline",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 0.75,
+      "peak_group_rss_kib": 88656,
+      "peak_process_rss_kib": 88656
+    },
+    {
+      "name": "mount-api-v2-candidate",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 1.0,
+      "peak_group_rss_kib": 100780,
+      "peak_process_rss_kib": 100780
+    },
+    {
+      "name": "mount-mixed3-probe-build",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 4.02,
+      "peak_group_rss_kib": 381140,
+      "peak_process_rss_kib": 226044
+    },
+    {
+      "name": "mount-mixed3-01-driver",
+      "exit": 1,
+      "bounded_failure": null,
+      "elapsed_seconds": 28.09,
+      "peak_group_rss_kib": 2497972,
+      "peak_process_rss_kib": 1413144
+    }
+  ],
+  "apiHarnessSha256": "7e09f1be6dceace03538591bf70286668c56f5a0fffacdfe7254f5117cc1d1c9",
+  "mixedProbeSha256": "aa1b815f9409ed087b7af2b48b7de62557e95a15f21b0ed78c9961b55f9bd714"
+}

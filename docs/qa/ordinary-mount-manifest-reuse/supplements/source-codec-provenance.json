@@ -1,0 +1,113 @@
+{
+  "productionManifestSha256": "f6297b6d2a55a5cfd561df04a164d6d00c300e07d3c6f2e9b9c0a521ea5c7055",
+  "unchangedCandidateClientSha256": "947fd100bde9bdc8ce915a3380d1c67b0106b4cf14862b73618e5efca985a76f",
+  "unchangedHostSha256": "9a1e58c47f83f774cff90184faab7c770a567821c7c390f7744e6a7e035b49bb",
+  "probes": {
+    "38-mount-legacy3": "e5d99f8129d8f3de32b639a9d8d7199bc34ea2a81ff50e0c97752d10dccad82b",
+    "39-mount-map1": "0d5ca114b15f010cbe5d606f96c6a50741b9e0bedf86c1ecd8e43ccf6d986197"
+  },
+  "guideCodecSourceSha256": "420c79b7051f881c71fce6b2dff0124da6a4e01b44221107d2dada0f0941b7c5",
+  "observerSha256": "ae82980f47993865e03fadd4ee78faa04af29b1c18618a8e25ab8537acdbb7bb",
+  "actualCurrentCodecSharedSha256": "6aec6f1fb6d0442e15a70d9028caa4690aa155d4f965937533305a18a6b70b41",
+  "guideCodecPureChecks": {
+    "passed": true,
+    "classification": "isolated synthetic in-memory frames against exact production codec; no Host/game traffic injected",
+    "cases": [
+      {
+        "name": "Read",
+        "passed": true,
+        "shapeAccepted": true,
+        "readAllowed": true
+      },
+      {
+        "name": "Open_not_Read",
+        "passed": true,
+        "shapeAccepted": true,
+        "readAllowed": false
+      },
+      {
+        "name": "Confirm_not_Read",
+        "passed": true,
+        "shapeAccepted": true,
+        "readAllowed": false
+      },
+      {
+        "name": "Cancel_not_Read",
+        "passed": true,
+        "shapeAccepted": true,
+        "readAllowed": false
+      },
+      {
+        "name": "bad_length",
+        "passed": true,
+        "shapeAccepted": false,
+        "readAllowed": false
+      },
+      {
+        "name": "bad_enum",
+        "passed": true,
+        "shapeAccepted": false,
+        "readAllowed": false
+      },
+      {
+        "name": "Read_nonempty_token",
+        "passed": true,
+        "shapeAccepted": false,
+        "readAllowed": false
+      },
+      {
+        "name": "bad_request_id",
+        "passed": true,
+        "shapeAccepted": false,
+        "readAllowed": false
+      },
+      {
+        "name": "wrong_opcode",
+        "passed": true,
+        "shapeAccepted": false,
+        "readAllowed": false
+      },
+      {
+        "name": "wrong_header_length",
+        "passed": true,
+        "shapeAccepted": false,
+        "readAllowed": false
+      }
+    ],
+    "passiveObserverValidAndInvalidChecks": 2,
+    "codecSharedSha256": "6aec6f1fb6d0442e15a70d9028caa4690aa155d4f965937533305a18a6b70b41"
+  },
+  "codecScope": "same original production FrameCodec+Guide1203 parser source, independently compiled against current candidate Shared; forwards original bytes before observation, no game-frame injection, no retrospective classification of old return1",
+  "actualPackedRowInput": {
+    "classification": "actual retained packed configuration row, not live instance",
+    "packedSha256": "527cb607a46e8edd8d1884ee71a72e5a69bd123f56378190941f4078c20a2d54",
+    "decodedSha256": "0cc8f13dd07f5bd1923fb9e1c5cc66f4f0c826708b14b8110aab26b4933f9816",
+    "row": {
+      "entityId": 100013155,
+      "sourceId": 13155,
+      "clientMapId": 1,
+      "prototypeId": 1087,
+      "modelId": 4000,
+      "name": "天阴死卫",
+      "role": "Monster",
+      "x": -38.242801666259766,
+      "y": 0.0,
+      "z": -20.400699615478516,
+      "heading": 90.0,
+      "provenance": "NEW-authoring:retained-worlddb:53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7:creature_spawn:13155",
+      "respawn": true,
+      "destinationMapId": null,
+      "arrivalPointId": null,
+      "arrivalX": null,
+      "arrivalZ": null,
+      "sourceTable": "creature_spawn",
+      "sourceRecordSha256": "2700aeb9e11b0801c4293682b0d178b4cc90c8da7a583dd427d9c7c3ef4b1da6",
+      "sourceElite": 6,
+      "sourceRace": 2,
+      "modelSfx": "",
+      "placementPolicy": "NEW-retained-client-row-placement-v1",
+      "sourceMapType": 1,
+      "destinationMapType": null
+    }
+  }
+}
