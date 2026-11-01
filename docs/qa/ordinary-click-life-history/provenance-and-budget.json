@@ -1,0 +1,55 @@
+{
+  "groupMiB": 6144,
+  "processMiB": 4096,
+  "mainAgeSeconds": 85,
+  "engineSeconds": 90,
+  "hostStartupSeconds": 20,
+  "exclusiveRuntimeLock": true,
+  "results": [
+    {
+      "name": "click-life-original-01-driver",
+      "exit": 1,
+      "bounded_failure": null,
+      "elapsed_seconds": 8.03,
+      "peak_group_rss_kib": 458692,
+      "peak_process_rss_kib": 224004
+    },
+    {
+      "name": "click-life-original-02-driver",
+      "exit": 1,
+      "bounded_failure": null,
+      "elapsed_seconds": 30.11,
+      "peak_group_rss_kib": 2621520,
+      "peak_process_rss_kib": 1423080
+    },
+    {
+      "name": "click-diagnostic-01-driver",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 57.68,
+      "peak_group_rss_kib": 2324756,
+      "peak_process_rss_kib": 1444144
+    }
+  ],
+  "normalSelectorAdaptation": {
+    "ownerSourceSha256": "e046704ac1a23f047506837da2c70831e138705d0f739dda929a9ab86ae42cd7",
+    "runtimeProbeSha256": "76b7924ef6f68415fd953fee157ffe7c29912058a3825f06f5a0599b7e66aa0b",
+    "changes": [
+      "insert existing normal authenticated selector input flow",
+      "GET-only safe incoming player DamageProof observation",
+      "UTC markers for passive relay retirement interval",
+      "rename QA generation local to avoid selector row local collision; failed compile window01 preserved, no engine entered"
+    ],
+    "productChanges": 0
+  },
+  "diagnosticAdaptation": {
+    "ownerSha256": "9e2d064ba179aa2bc201e96e8b64e9e8f9a520f961f86c71cb4b8d7b3f1d7970",
+    "runtimeSha256": "a3de44719bb1d24258258ea5c0f73729eb48081541d12f9edf872cba25fa7978",
+    "changes": [
+      "after observed noncommitted reply and two real process frames, terminate diagnostic with passed=false; no heal/no retry/no retirement success claim"
+    ],
+    "productChanges": 0
+  },
+  "hostSourceSha256": "42f8f9c105e4e7d468392c1c9180eca1a733cedff46efdf2cc615ea95dfe4b25",
+  "clientMainSha256": "bf4fecff0c915cece9fe08b42107c5c0efe84501fd25ae3ea14689b6de126348"
+}

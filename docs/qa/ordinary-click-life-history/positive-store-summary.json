@@ -1,0 +1,442 @@
+{
+  "status": "ACTUAL_MAIN_DIAGNOSTIC_DURABLE_TARGET_LIFECYCLE_CONFIRMED_ORIGINAL_FAILURE_UNRESOLVED",
+  "sourceBranch": "headless-optin-01 exact prefix0..35 independent branch",
+  "fullChain": [
+    0,
+    49
+  ],
+  "prefixAndCommitRootMapHashesVerified": true,
+  "mapEvents": [
+    {
+      "sequence": 36,
+      "kind": "Resume",
+      "observedMs": 0,
+      "damage": 0,
+      "generation": 1,
+      "targetRevision": 1,
+      "targetHp": 100,
+      "diedAtMs": null
+    },
+    {
+      "sequence": 41,
+      "kind": "Damage",
+      "observedMs": 4756,
+      "damage": 25,
+      "generation": 1,
+      "targetRevision": 2,
+      "targetHp": 75,
+      "diedAtMs": null
+    },
+    {
+      "sequence": 44,
+      "kind": "Damage",
+      "observedMs": 5551,
+      "damage": 25,
+      "generation": 1,
+      "targetRevision": 3,
+      "targetHp": 50,
+      "diedAtMs": null
+    },
+    {
+      "sequence": 45,
+      "kind": "Damage",
+      "observedMs": 6350,
+      "damage": 25,
+      "generation": 1,
+      "targetRevision": 4,
+      "targetHp": 25,
+      "diedAtMs": null
+    },
+    {
+      "sequence": 47,
+      "kind": "Damage",
+      "observedMs": 7156,
+      "damage": 25,
+      "generation": 1,
+      "targetRevision": 5,
+      "targetHp": 0,
+      "diedAtMs": 7156
+    },
+    {
+      "sequence": 48,
+      "kind": "Respawn",
+      "observedMs": 37175,
+      "damage": 0,
+      "generation": 2,
+      "targetRevision": 6,
+      "targetHp": 100,
+      "diedAtMs": null
+    },
+    {
+      "sequence": 49,
+      "kind": "Damage",
+      "observedMs": 37380,
+      "damage": 25,
+      "generation": 2,
+      "targetRevision": 7,
+      "targetHp": 75,
+      "diedAtMs": null
+    }
+  ],
+  "durableDeathToRespawnMs": 30019,
+  "outgoingAttackGenerations": [
+    1,
+    1,
+    1,
+    1,
+    2
+  ],
+  "observedCommittedReplies": 4,
+  "fifthAttemptOutcome": "durable Damage seq49 confirms generation2 HP75 despite no observed final UI Result; do not resend",
+  "finalPlayerHp": 50,
+  "playerDamage": [
+    {
+      "sequence": 43,
+      "beforeHp": 100,
+      "afterHp": 75,
+      "healthRevision": 2
+    },
+    {
+      "sequence": 46,
+      "beforeHp": 75,
+      "afterHp": 50,
+      "healthRevision": 3
+    }
+  ],
+  "other163CompleteStatesUnchanged": true,
+  "all164SourceIdentitiesUnchanged": true,
+  "progression": {
+    "xp": 0,
+    "level": 1,
+    "newRewards": 0,
+    "deathLedgerEntries": 1,
+    "deathCredited": false,
+    "inventory": "unchanged empty"
+  },
+  "newCommitPaths": [
+    {
+      "sequence": 36,
+      "rootSha256": "dc178463df72582805a104795688c3f5c0efdfb9ce3f035c8ed07dfd1e84a046",
+      "schema": 12,
+      "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+      "mapId": 3,
+      "hp": 100,
+      "maxHp": 100,
+      "earned": 0,
+      "spent": 0,
+      "available": 0,
+      "level": 1,
+      "levelReceiptCount": 0,
+      "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "newLevelReceipts": [],
+      "changedPaths": [
+        "/connectionGeneration",
+        "/killQuest/combatTransactions/length",
+        "/mapHashes/3",
+        "/ordinaryPoses/entries/length",
+        "/ordinaryPoses/mapEpoch",
+        "/ordinaryPoses/poseRevision",
+        "/position/mapEpoch",
+        "/position/revision",
+        "/storeRevision"
+      ]
+    },
+    {
+      "sequence": 37,
+      "rootSha256": "e787bf48d1fe5f22e59b38bb9a39a04fae729e759342edd16e24981ded1e1fc2",
+      "schema": 12,
+      "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+      "mapId": 3,
+      "hp": 100,
+      "maxHp": 100,
+      "earned": 0,
+      "spent": 0,
+      "available": 0,
+      "level": 1,
+      "levelReceiptCount": 0,
+      "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "newLevelReceipts": [],
+      "changedPaths": [
+        "/genericRoot/beforeRootSha256",
+        "/genericRoot/rootRevision",
+        "/genericRoot/transaction/after/revision",
+        "/genericRoot/transaction/after/world/connection",
+        "/genericRoot/transaction/after/world/epoch",
+        "/genericRoot/transaction/after/world/poseRevision",
+        "/genericRoot/transaction/afterSha256",
+        "/genericRoot/transaction/beforeRevision",
+        "/genericRoot/transaction/beforeSha256",
+        "/genericRoot/transaction/transactionId",
+        "/genericRoot/transaction/transactionSha256",
+        "/storeRevision"
+      ]
+    },
+    {
+      "sequence": 38,
+      "rootSha256": "8b15b57320ccdb6d36b80c2369394cddd1d7603c939936d6ed29aa544ad3e2f3",
+      "schema": 12,
+      "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+      "mapId": 3,
+      "hp": 100,
+      "maxHp": 100,
+      "earned": 0,
+      "spent": 0,
+      "available": 0,
+      "level": 1,
+      "levelReceiptCount": 0,
+      "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "newLevelReceipts": [],
+      "changedPaths": [
+        "/position/point/x",
+        "/position/point/z",
+        "/position/revision",
+        "/position/x",
+        "/position/z",
+        "/storeRevision"
+      ]
+    },
+    {
+      "sequence": 39,
+      "rootSha256": "8580524bd494a7ce79cbdb87f3d5ae1f5fbb0f991afb81aa313709768332ab3a",
+      "schema": 12,
+      "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+      "mapId": 3,
+      "hp": 100,
+      "maxHp": 100,
+      "earned": 0,
+      "spent": 0,
+      "available": 0,
+      "level": 1,
+      "levelReceiptCount": 0,
+      "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "newLevelReceipts": [],
+      "changedPaths": [
+        "/ordinaryPoses/entries/length",
+        "/ordinaryPoses/poseRevision",
+        "/storeRevision"
+      ]
+    },
+    {
+      "sequence": 40,
+      "rootSha256": "68f76621ca0ace6ce573ec7121a7e3da38886cc26cd4979b90d8347feeed08bd",
+      "schema": 12,
+      "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+      "mapId": 3,
+      "hp": 100,
+      "maxHp": 100,
+      "earned": 0,
+      "spent": 0,
+      "available": 0,
+      "level": 1,
+      "levelReceiptCount": 0,
+      "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "newLevelReceipts": [],
+      "changedPaths": [
+        "/position/point/x",
+        "/position/point/z",
+        "/position/x",
+        "/position/z",
+        "/storeRevision"
+      ]
+    },
+    {
+      "sequence": 41,
+      "rootSha256": "ee9e018ff560d572fc1ffd30df1aeba7a3aad3f8065ade4e4507e940ce9b7389",
+      "schema": 12,
+      "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+      "mapId": 3,
+      "hp": 100,
+      "maxHp": 100,
+      "earned": 0,
+      "spent": 0,
+      "available": 0,
+      "level": 1,
+      "levelReceiptCount": 0,
+      "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "newLevelReceipts": [],
+      "changedPaths": [
+        "/killQuest/combatTransactions/length",
+        "/mapHashes/3",
+        "/storeRevision"
+      ]
+    },
+    {
+      "sequence": 42,
+      "rootSha256": "9dd317fd2d11177481417223bc1edf472f96ac895b8211ea2497266462bcd843",
+      "schema": 12,
+      "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+      "mapId": 3,
+      "hp": 100,
+      "maxHp": 100,
+      "earned": 0,
+      "spent": 0,
+      "available": 0,
+      "level": 1,
+      "levelReceiptCount": 0,
+      "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "newLevelReceipts": [],
+      "changedPaths": [
+        "/ordinaryPoses/entries/0/heading",
+        "/ordinaryPoses/entries/0/moving",
+        "/ordinaryPoses/poseRevision",
+        "/storeRevision"
+      ]
+    },
+    {
+      "sequence": 43,
+      "rootSha256": "de77df28ce66ee3f2e9b46394244cd2b8dc86e00f18788c1e665bbcdd5616247",
+      "schema": 12,
+      "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+      "mapId": 3,
+      "hp": 75,
+      "maxHp": 100,
+      "earned": 0,
+      "spent": 0,
+      "available": 0,
+      "level": 1,
+      "levelReceiptCount": 0,
+      "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "newLevelReceipts": [],
+      "changedPaths": [
+        "/playerLife/healthRevision",
+        "/playerLife/hp",
+        "/storeRevision"
+      ]
+    },
+    {
+      "sequence": 44,
+      "rootSha256": "8a77df185a15c0dbbbf5b1ee6d8b2842a8b60cd5ccfe73d71e584b69cb4a0421",
+      "schema": 12,
+      "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+      "mapId": 3,
+      "hp": 75,
+      "maxHp": 100,
+      "earned": 0,
+      "spent": 0,
+      "available": 0,
+      "level": 1,
+      "levelReceiptCount": 0,
+      "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "newLevelReceipts": [],
+      "changedPaths": [
+        "/killQuest/combatTransactions/length",
+        "/mapHashes/3",
+        "/storeRevision"
+      ]
+    },
+    {
+      "sequence": 45,
+      "rootSha256": "e39f436b69d3e273076573ea13e849e8cc5e9cb188657fed0435e5420a780441",
+      "schema": 12,
+      "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+      "mapId": 3,
+      "hp": 75,
+      "maxHp": 100,
+      "earned": 0,
+      "spent": 0,
+      "available": 0,
+      "level": 1,
+      "levelReceiptCount": 0,
+      "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "newLevelReceipts": [],
+      "changedPaths": [
+        "/killQuest/combatTransactions/length",
+        "/mapHashes/3",
+        "/storeRevision"
+      ]
+    },
+    {
+      "sequence": 46,
+      "rootSha256": "2af52530c2e68db835968aad335f442faa29e79d87296c713824b00d1e26c65c",
+      "schema": 12,
+      "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+      "mapId": 3,
+      "hp": 50,
+      "maxHp": 100,
+      "earned": 0,
+      "spent": 0,
+      "available": 0,
+      "level": 1,
+      "levelReceiptCount": 0,
+      "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "newLevelReceipts": [],
+      "changedPaths": [
+        "/playerLife/healthRevision",
+        "/playerLife/hp",
+        "/storeRevision"
+      ]
+    },
+    {
+      "sequence": 47,
+      "rootSha256": "9da7b7a6a77cf9ad9097e675c031e4648046180bc8df7a061f74093a59cf9b67",
+      "schema": 12,
+      "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+      "mapId": 3,
+      "hp": 50,
+      "maxHp": 100,
+      "earned": 0,
+      "spent": 0,
+      "available": 0,
+      "level": 1,
+      "levelReceiptCount": 0,
+      "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "newLevelReceipts": [],
+      "changedPaths": [
+        "/killQuest/combatTransactions/length",
+        "/killQuest/deaths/length",
+        "/mapHashes/3",
+        "/storeRevision"
+      ]
+    },
+    {
+      "sequence": 48,
+      "rootSha256": "6edb84e9bcba41359b12c84dcee263fc13ca79e3288385cd878d9bd5f438aaec",
+      "schema": 12,
+      "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+      "mapId": 3,
+      "hp": 50,
+      "maxHp": 100,
+      "earned": 0,
+      "spent": 0,
+      "available": 0,
+      "level": 1,
+      "levelReceiptCount": 0,
+      "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "newLevelReceipts": [],
+      "changedPaths": [
+        "/killQuest/combatTransactions/length",
+        "/mapHashes/3",
+        "/ordinaryPoses/entries/length",
+        "/ordinaryPoses/poseRevision",
+        "/storeRevision"
+      ]
+    },
+    {
+      "sequence": 49,
+      "rootSha256": "e531224e11b337e36b1da900055ef258682f6790ac8ec6d3ea7eba531b2a98b6",
+      "schema": 12,
+      "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+      "mapId": 3,
+      "hp": 50,
+      "maxHp": 100,
+      "earned": 0,
+      "spent": 0,
+      "available": 0,
+      "level": 1,
+      "levelReceiptCount": 0,
+      "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "newLevelReceipts": [],
+      "changedPaths": [
+        "/killQuest/combatTransactions/length",
+        "/mapHashes/3",
+        "/storeRevision"
+      ]
+    }
+  ],
+  "limits": [
+    "This independent diagnostic branch does not explain or overwrite original02 one-attempt zero-target-damage player-death failure",
+    "First four actual replies observed; fifth confirmed only through durable Store, not UI consumption",
+    "Runtime separately observes no attacks during dead interval and explicit new click; Store alone cannot prove UI selection retirement",
+    "Headless Main input and durable gameplay, not renderer evidence"
+  ]
+}

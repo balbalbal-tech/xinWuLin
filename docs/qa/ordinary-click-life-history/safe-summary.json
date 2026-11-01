@@ -1,0 +1,43 @@
+{
+  "status": "POSITIVE_MAIN_OBSERVATION_WITH_UNRESOLVED_PRIOR_FAILURE",
+  "positiveWindow": {
+    "checks": 25,
+    "seconds": 42.948,
+    "hostExit": 0,
+    "normalSelector": true,
+    "initialLifeGeneration": 1,
+    "fourResultsObservedCommitted": true,
+    "deathRetiresBothSelections": true,
+    "respawnDoesNotReacquireTarget": true,
+    "retiredIntervalMilliseconds": 30005,
+    "retiredIntervalWireAttacks": 0,
+    "newExplicitClickGeneration": 2,
+    "totalWireAttackFrames": 5,
+    "fifthResultConsumedByMain": false,
+    "fifthOutcomeReconciledByStore": "committed seq49 target generation2 HP100to75; no retry",
+    "playerFinalHp": 50
+  },
+  "preservedAttempts": [
+    {
+      "window": "click-life-original-01",
+      "status": "QA_COMPILE_FAILED_BEFORE_ENGINE",
+      "reason": "inserted selector row local collided with generation pattern; QA-only rename next window"
+    },
+    {
+      "window": "click-life-original-02",
+      "status": "FAILED",
+      "wireAttacks": 1,
+      "targetDamageCommits": 0,
+      "playerFinalHp": 0,
+      "firstResultCode": "not captured; cannot reconstruct",
+      "retirementCoverageReached": false
+    }
+  ],
+  "productChangesForClickInvestigation": 0,
+  "limits": [
+    "observational probe timing changed; success is NOT resolution of prior first-attack failure",
+    "no claim that original rejection code is known or product issue repaired",
+    "headless actual input/node validation, not renderer pixels",
+    "this idle old-Host respawn window is separate from fixed moving-respawn socket evidence"
+  ]
+}

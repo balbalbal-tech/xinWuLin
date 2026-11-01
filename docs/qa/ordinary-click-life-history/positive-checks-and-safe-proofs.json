@@ -1,0 +1,120 @@
+{
+  "checks": [
+    "exact existing legitimate career2 role; no creation",
+    "no gameplay before real selection",
+    "on-screen actual input: OrdinaryLobbyShowRoles",
+    "window event transforms back to intended viewport point",
+    "actual task choice inside clipped scroll viewport",
+    "on-screen actual input: SourceRoleRow0",
+    "window event transforms back to intended viewport point",
+    "on-screen actual input: SourceRoleEnter",
+    "window event transforms back to intended viewport point",
+    "actual same-stream selection and gameplay",
+    "same existing selected character, no created fixture",
+    "actual headless DisplayServer; not renderer claim",
+    "map3 ordinary warning default off",
+    "real walk reaches close monster view proximity",
+    "on-screen actual input: actual source634 monster left click",
+    "window event transforms back to intended viewport point",
+    "intent bound to clicked life",
+    "dead life retires both intent and basic selection",
+    "player alive; legal retaliation damage is allowed",
+    "new generation does not automatically restore selection",
+    "observer saw no automatic attack while retired; relay must independently verify",
+    "on-screen actual input: actual source634 monster left click",
+    "window event transforms back to intended viewport point",
+    "real Escape cancels auto-repeat intent",
+    "new selection episode leaves player alive"
+  ],
+  "markers": {
+    "death-retired": {
+      "unixMs": 1793509852764,
+      "firstGeneration": 1,
+      "playerHp": 50,
+      "countAtDeath": 4
+    },
+    "before-explicit-new-life-click": {
+      "unixMs": 1793509882769,
+      "newGeneration": 2,
+      "playerHp": 50
+    }
+  },
+  "wireObservedSafeResults": [
+    {
+      "kind": "actual-player-life-proof",
+      "Code": "Snapshot",
+      "Hp": 100,
+      "HealthRevision": 1,
+      "LifeSequence": 1,
+      "damage": null
+    },
+    {
+      "kind": "actual-all31-result",
+      "RequestSequence": 1,
+      "Code": "Committed",
+      "WorldRevision": 29,
+      "CombatRevision": 3,
+      "MapId": 3,
+      "MapEpoch": 6
+    },
+    {
+      "kind": "actual-player-life-proof",
+      "Code": "Damaged",
+      "Hp": 75,
+      "HealthRevision": 2,
+      "LifeSequence": 1,
+      "damage": {
+        "EventSequence": 1,
+        "AttackerEntityId": 100013634,
+        "AttackerGeneration": 1,
+        "AttackerRevision": 2,
+        "Damage": 25,
+        "DirectionX": 0.7691986615549219,
+        "DirectionZ": 0.6390097175021024
+      }
+    },
+    {
+      "kind": "actual-all31-result",
+      "RequestSequence": 2,
+      "Code": "Committed",
+      "WorldRevision": 29,
+      "CombatRevision": 4,
+      "MapId": 3,
+      "MapEpoch": 6
+    },
+    {
+      "kind": "actual-all31-result",
+      "RequestSequence": 3,
+      "Code": "Committed",
+      "WorldRevision": 29,
+      "CombatRevision": 5,
+      "MapId": 3,
+      "MapEpoch": 6
+    },
+    {
+      "kind": "actual-player-life-proof",
+      "Code": "Damaged",
+      "Hp": 50,
+      "HealthRevision": 3,
+      "LifeSequence": 1,
+      "damage": {
+        "EventSequence": 2,
+        "AttackerEntityId": 100013634,
+        "AttackerGeneration": 1,
+        "AttackerRevision": 4,
+        "Damage": 25,
+        "DirectionX": 0.7691986615549219,
+        "DirectionZ": 0.6390097175021024
+      }
+    },
+    {
+      "kind": "actual-all31-result",
+      "RequestSequence": 4,
+      "Code": "Committed",
+      "WorldRevision": 29,
+      "CombatRevision": 6,
+      "MapId": 3,
+      "MapEpoch": 6
+    }
+  ]
+}
