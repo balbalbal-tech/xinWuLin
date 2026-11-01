@@ -1,0 +1,61 @@
+{
+  "versionRetry": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 0.5,
+    "peak_group_rss_kib": 80840,
+    "peak_process_rss_kib": 80840,
+    "command": [
+      "/workspace/scratch/82170c2f696a/qa-current/tools/powershell-7.6.9/pwsh",
+      "-NoLogo",
+      "-NoProfile",
+      "-NonInteractive",
+      "-Command",
+      "$PSVersionTable | ConvertTo-Json -Depth 4"
+    ]
+  },
+  "Parser": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 0.5,
+    "peak_group_rss_kib": 93104,
+    "peak_process_rss_kib": 93104,
+    "command": [
+      "/workspace/scratch/82170c2f696a/qa-current/tools/powershell-7.6.9/pwsh",
+      "-NoLogo",
+      "-NoProfile",
+      "-NonInteractive",
+      "-File",
+      "/workspace/scratch/82170c2f696a/next-powershell-launch-audit/ParseOnly.ps1",
+      "/workspace/scratch/82170c2f696a/next-npc1204-launch-candidate/overlay/scripts/Start-ConfiguredWorld.ps1",
+      "/workspace/scratch/82170c2f696a/next-powershell-launch-audit/parse-only-result.json"
+    ]
+  },
+  "languageUnits": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 1.0,
+    "peak_group_rss_kib": 124292,
+    "peak_process_rss_kib": 124292,
+    "command": [
+      "/workspace/scratch/82170c2f696a/qa-current/tools/powershell-7.6.9/pwsh",
+      "-NoLogo",
+      "-NoProfile",
+      "-NonInteractive",
+      "-File",
+      "/workspace/scratch/82170c2f696a/next-powershell-launch-audit/Language.Tests.ps1",
+      "/workspace/scratch/82170c2f696a/next-npc1204-launch-candidate/overlay/scripts/Start-ConfiguredWorld.ps1",
+      "/workspace/scratch/82170c2f696a/next-powershell-launch-audit/language-result.json"
+    ]
+  },
+  "firstVersionFailure": {
+    "status": "FAILED_BEFORE_PARSER",
+    "actualError": "PowerShellConfig/Platform TypeInitializationException: IOException Read-only file system /home/agent/.cache/powershell",
+    "cause": "inherited XDG cache location despite HOME override",
+    "originalStderr": "preserved in execution tool response; separate stderr file not captured",
+    "originalProcessExitNotSeparatelyCaptured": true,
+    "installerArchiveHashesPassed": true,
+    "nextAction": "one bounded retry with workspace-local standard XDG cache/config/data/runtime; no filesystem permission or security policy changes"
+  },
+  "freeBytesAtPackaging": 8852127744
+}

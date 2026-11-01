@@ -1,0 +1,136 @@
+{
+  "install": {
+    "status": "archive SHA256/size verified against official API digest and official hashes.sha256",
+    "metadataUrl": "https://api.github.com/repos/PowerShell/PowerShell/releases/latest",
+    "releaseUrl": "https://github.com/PowerShell/PowerShell/releases/tag/v7.6.9",
+    "version": "v7.6.9",
+    "publishedAt": "2026-10-25T17:26:05Z",
+    "artifacts": [
+      {
+        "name": "hashes.sha256",
+        "bytes": 7358,
+        "sha256": "638e954664d07a29190570faf862b8a50b35f7e1c10dbd0f0e8a7e0f70138b45",
+        "officialUrl": "https://github.com/PowerShell/PowerShell/releases/download/v7.6.9/hashes.sha256"
+      },
+      {
+        "name": "powershell-7.6.9-linux-x64.tar.gz",
+        "bytes": 73399520,
+        "sha256": "1da6d6d6035d651f20e70ddee7c4c15ac6ab8b9fb40ee92240d91263f28a884b",
+        "officialUrl": "https://github.com/PowerShell/PowerShell/releases/download/v7.6.9/powershell-7.6.9-linux-x64.tar.gz"
+      }
+    ],
+    "portableDirectory": "/workspace/scratch/82170c2f696a/qa-current/tools/powershell-7.6.9",
+    "archiveExpandedBytes": 178149845,
+    "systemModified": false,
+    "globalPathChanged": false,
+    "freeBytesAfterExtract": 8852418560,
+    "hashListEncoding": "official UTF-16LE BOM; first UTF-8 decode assumption failed before extraction, corrected after BOM inspection; no hash failure",
+    "pwshSha256": "c561baa659f1d0a5e9482684fc26e377b6fb8178b74f5e4fbb0ba0ea38f6a126"
+  },
+  "actualRuntimeVersion": {
+    "WSManStackVersion": {
+      "Major": 3,
+      "Minor": 0,
+      "Build": -1,
+      "Revision": -1,
+      "MajorRevision": -1,
+      "MinorRevision": -1
+    },
+    "PSRemotingProtocolVersion": {
+      "Major": 2,
+      "Minor": 4,
+      "Build": -1,
+      "Revision": -1,
+      "MajorRevision": -1,
+      "MinorRevision": -1
+    },
+    "Platform": "Unix",
+    "GitCommitId": "7.6.9",
+    "OS": "Debian GNU/Linux 13 (trixie)",
+    "PSVersion": {
+      "Major": 7,
+      "Minor": 6,
+      "Patch": 9,
+      "PreReleaseLabel": null,
+      "BuildLabel": null
+    },
+    "PSCompatibleVersions": [
+      {
+        "Major": 1,
+        "Minor": 0,
+        "Build": -1,
+        "Revision": -1,
+        "MajorRevision": -1,
+        "MinorRevision": -1
+      },
+      {
+        "Major": 2,
+        "Minor": 0,
+        "Build": -1,
+        "Revision": -1,
+        "MajorRevision": -1,
+        "MinorRevision": -1
+      },
+      {
+        "Major": 3,
+        "Minor": 0,
+        "Build": -1,
+        "Revision": -1,
+        "MajorRevision": -1,
+        "MinorRevision": -1
+      },
+      {
+        "Major": 4,
+        "Minor": 0,
+        "Build": -1,
+        "Revision": -1,
+        "MajorRevision": -1,
+        "MinorRevision": -1
+      },
+      {
+        "Major": 5,
+        "Minor": 0,
+        "Build": -1,
+        "Revision": -1,
+        "MajorRevision": -1,
+        "MinorRevision": -1
+      },
+      {
+        "Major": 5,
+        "Minor": 1,
+        "Build": -1,
+        "Revision": -1,
+        "MajorRevision": -1,
+        "MinorRevision": -1
+      },
+      {
+        "Major": 6,
+        "Minor": 0,
+        "Build": -1,
+        "Revision": -1,
+        "MajorRevision": -1,
+        "MinorRevision": -1
+      },
+      {
+        "Major": 7,
+        "Minor": 0,
+        "Build": -1,
+        "Revision": -1,
+        "MajorRevision": -1,
+        "MinorRevision": -1
+      }
+    ],
+    "PSEdition": "Core",
+    "SerializationVersion": {
+      "Major": 1,
+      "Minor": 1,
+      "Build": 0,
+      "Revision": 1,
+      "MajorRevision": 0,
+      "MinorRevision": 1
+    }
+  },
+  "metadataSha256": "2fab2f340f316dd92b0685fa3d8b7d9a8cb4b9cf0abbab755cc233a59e6f756c",
+  "officialBinaryArchiveDocumentation": "https://learn.microsoft.com/powershell/scripting/install/alternate-install-methods",
+  "note": "Official API digest and release hashes.sha256 agree; archive and metadata remain in private workspace, not bundled as binaries."
+}

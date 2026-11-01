@@ -1,0 +1,26 @@
+{
+  "productChanges": 0,
+  "unityRepository": "balbalbal-tech/jianxia2",
+  "unityCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "counts": {
+    "current-native29": 29,
+    "no-matching-scene-in-pinned-AssetUse-Scene-directory": 150,
+    "current-explicit-road2": 2,
+    "source-scene-present-dependency-and-baked-navigation-missing": 8
+  },
+  "limits": [
+    "The 150 exact scene keys absent from the pinned Unity Scene directory are declared by the bundle catalog, but their scene bundle basenames are absent from this complete jx2Res tree.",
+    "Eight failed Unity scenes exist but have missing dependencies/native navigation; their repository bundle leaves are LFS pointers, not obtained payloads.",
+    "Missing from these pinned directories/trees does not prove absence from all versions, APK/PAD archives or repositories.",
+    "Map516 has 11 missing GUIDs: native navigation, five sprites and five controllers. Recovery requires authentic bytes plus dependency/navigation/version closure, not renamed assets or fabricated floors.",
+    "No 32nd map ready; no config/admission/asset/navigation policy changed.",
+    "Schema reference UPM1.21.21 is not proven original package version; parser covers key/bucket/entry bounds, not extra-data or dependency-hash semantics."
+  ],
+  "witnessSha256": {
+    "map189-gap-classification.json": "43ee276d901458a46edf2205027bbc06ed7a5cee78888c4b8cf563d1f066bf72",
+    "jx2res-tree.json": "75f0a8f18cdd76693136fe35dd33e78801b2de0df80bf4768ba38d7efe206d8d",
+    "jx2res/catalog-map-links.json": "3a0ac4bc9a8f521fa7400057ef56b5513b6f79f7723b8e991b30e6f40fe81a27",
+    "jx2res/dependency-leaf-summary.json": "e366bf9d598dd5c9fe97d255abd68e8ef9147b875eff15f98145eaff10fec005",
+    "map516-minimal-recovery-targets.json": "e2bfb086cf323258a95bcf9842e70a13a63469c22bbc6f682e8dda69a5d32812"
+  }
+}

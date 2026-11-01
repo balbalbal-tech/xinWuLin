@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "classification": "actual official portable PowerShell7.6.9 on cloud Linux, original script Parser and controlled language/argv units; NOT Windows startup acceptance",
+  "wholeScriptParser": {
+    "errors": 0,
+    "tokens": 6270
+  },
+  "actualUnitTests": {
+    "cases": 108,
+    "assertions": 672,
+    "seconds": 1.0,
+    "profileExclusions": 14,
+    "targets": [
+      "Server",
+      "Client"
+    ],
+    "scope": "real original ParamBlock switch binding, PSBoundParameters, default/explicitfalse/true, four ordinary prerequisite absent/false, exact source AST argv appends/splat into local pure collector, four pure nearby guards"
+  },
+  "noProductChanges": true,
+  "originalStatic63Retained": true,
+  "originalEntryScriptNotExecuted": true,
+  "businessNativeProcessesLaunched": 0,
+  "actualCredentialFilesRead": 0,
+  "systemSecurityChanged": false,
+  "globalPathChanged": false,
+  "limits": [
+    "PowerShell7 Linux, not Windows PowerShell5.1 or Windows-native argument quoting.",
+    "Original full entry script/BAT/Godot/dotnet launch is not executed or mocked as successful.",
+    "Profile exclusion cases exercise the original default-selection expression; explicit true preservation is not acceptance by all later launcher validations.",
+    "Client argv is original command AST arguments bound to a local pure collector; no process startup claim.",
+    "Only four nearby original pure guards are executed; other file-dependent profile validators are not executed."
+  ],
+  "failureBoundaries": [
+    "First hash-list decode assumed UTF-8; official UTF-16LE BOM identified after artifact hashes already matched; no archive extracted before correction.",
+    "First PowerShell version startup failed on inherited read-only XDG cache; no Parser or entry script ran. Original stderr was captured in tool response, not a standalone log; process exit not separately captured.",
+    "One bounded retry configured standard workspace-local XDG paths, without permission/security changes, and succeeded. No AF_UNIX workaround, Wine, Windows machine or execution-policy change."
+  ]
+}
