@@ -1,0 +1,317 @@
+{
+  "player-revive-main-01": {
+    "passed": false,
+    "checks": 29,
+    "seconds": 17.704,
+    "headlessOnly": true,
+    "hostTerminalExit": 0,
+    "defaultOffGate": {
+      "passed": true,
+      "checks": {
+        "observerComplete": true,
+        "expectedJoinCountNonzero": true,
+        "exactJoinCount": true,
+        "joinDirections": true,
+        "joinDecodedNullCapability": true,
+        "allJoinsAccepted": true,
+        "sameConnectionOneJoinEach": true,
+        "zeroWarningFramesBothDirections": true,
+        "noWarningDecodeFailure": true
+      },
+      "warningFrameCount": 0
+    },
+    "outgoingAttackFrames": 2,
+    "outgoingReviveFrames": 1,
+    "actualResultAndLifeProof": [
+      {
+        "order": 4,
+        "at": 9.508,
+        "processFrame": 216,
+        "Opcode": 63056,
+        "summary": {
+          "kind": "actual-player-life-proof",
+          "Code": "Snapshot",
+          "Hp": 50,
+          "HealthRevision": 3,
+          "LifeSequence": 1,
+          "damage": null
+        }
+      },
+      {
+        "order": 5,
+        "at": 11.08,
+        "processFrame": 391,
+        "Opcode": 63056,
+        "summary": {
+          "kind": "actual-player-life-proof",
+          "Code": "Damaged",
+          "Hp": 25,
+          "HealthRevision": 4,
+          "LifeSequence": 1,
+          "damage": {
+            "EventSequence": 1,
+            "AttackerEntityId": 100013634,
+            "AttackerGeneration": 1,
+            "AttackerRevision": 2,
+            "Damage": 25,
+            "DirectionX": 0.035285210624147335,
+            "DirectionZ": 0.9993772830674157
+          }
+        }
+      },
+      {
+        "order": 6,
+        "at": 11.204,
+        "processFrame": 395,
+        "Opcode": 63030,
+        "summary": {
+          "kind": "actual-all31-result",
+          "RequestSequence": 1,
+          "Code": "Committed",
+          "WorldRevision": 30,
+          "CombatRevision": 5,
+          "MapId": 3,
+          "MapEpoch": 7
+        }
+      },
+      {
+        "order": 7,
+        "at": 11.992,
+        "processFrame": 484,
+        "Opcode": 63030,
+        "summary": {
+          "kind": "actual-all31-result",
+          "RequestSequence": 2,
+          "Code": "Committed",
+          "WorldRevision": 30,
+          "CombatRevision": 6,
+          "MapId": 3,
+          "MapEpoch": 7
+        }
+      },
+      {
+        "order": 8,
+        "at": 12.096,
+        "processFrame": 491,
+        "Opcode": 63056,
+        "summary": {
+          "kind": "actual-player-life-proof",
+          "Code": "Damaged",
+          "Hp": 0,
+          "HealthRevision": 5,
+          "LifeSequence": 1,
+          "damage": {
+            "EventSequence": 2,
+            "AttackerEntityId": 100013634,
+            "AttackerGeneration": 1,
+            "AttackerRevision": 4,
+            "Damage": 25,
+            "DirectionX": 0.03528521062414445,
+            "DirectionZ": 0.9993772830674158
+          }
+        }
+      },
+      {
+        "order": 9,
+        "at": 15.264,
+        "processFrame": 516,
+        "Opcode": 63056,
+        "summary": {
+          "kind": "actual-player-life-proof",
+          "Code": "Revived",
+          "Hp": 100,
+          "HealthRevision": 6,
+          "LifeSequence": 2,
+          "damage": null
+        }
+      }
+    ],
+    "deathThroughReviveAndQuietIntervalAttackFrames": 0,
+    "preservedFailure": "same-frame close assertion before release callback"
+  },
+  "player-revive-main-02": {
+    "passed": false,
+    "checks": 33,
+    "seconds": 26.269,
+    "headlessOnly": true,
+    "hostTerminalExit": 0,
+    "defaultOffGate": {
+      "passed": true,
+      "checks": {
+        "observerComplete": true,
+        "expectedJoinCountNonzero": true,
+        "exactJoinCount": true,
+        "joinDirections": true,
+        "joinDecodedNullCapability": true,
+        "allJoinsAccepted": true,
+        "sameConnectionOneJoinEach": true,
+        "zeroWarningFramesBothDirections": true,
+        "noWarningDecodeFailure": true
+      },
+      "warningFrameCount": 0
+    },
+    "outgoingAttackFrames": 2,
+    "outgoingReviveFrames": 1,
+    "actualResultAndLifeProof": [
+      {
+        "order": 4,
+        "at": 9.869,
+        "processFrame": 240,
+        "Opcode": 63056,
+        "summary": {
+          "kind": "actual-player-life-proof",
+          "Code": "Snapshot",
+          "Hp": 50,
+          "HealthRevision": 3,
+          "LifeSequence": 1,
+          "damage": null
+        }
+      },
+      {
+        "order": 5,
+        "at": 11.361,
+        "processFrame": 415,
+        "Opcode": 63056,
+        "summary": {
+          "kind": "actual-player-life-proof",
+          "Code": "Damaged",
+          "Hp": 25,
+          "HealthRevision": 4,
+          "LifeSequence": 1,
+          "damage": {
+            "EventSequence": 1,
+            "AttackerEntityId": 100013634,
+            "AttackerGeneration": 1,
+            "AttackerRevision": 2,
+            "Damage": 25,
+            "DirectionX": 0.035285210624147335,
+            "DirectionZ": 0.9993772830674157
+          }
+        }
+      },
+      {
+        "order": 6,
+        "at": 11.477,
+        "processFrame": 418,
+        "Opcode": 63030,
+        "summary": {
+          "kind": "actual-all31-result",
+          "RequestSequence": 1,
+          "Code": "Committed",
+          "WorldRevision": 30,
+          "CombatRevision": 5,
+          "MapId": 3,
+          "MapEpoch": 7
+        }
+      },
+      {
+        "order": 7,
+        "at": 12.277,
+        "processFrame": 505,
+        "Opcode": 63030,
+        "summary": {
+          "kind": "actual-all31-result",
+          "RequestSequence": 2,
+          "Code": "Committed",
+          "WorldRevision": 30,
+          "CombatRevision": 6,
+          "MapId": 3,
+          "MapEpoch": 7
+        }
+      },
+      {
+        "order": 8,
+        "at": 12.385,
+        "processFrame": 510,
+        "Opcode": 63056,
+        "summary": {
+          "kind": "actual-player-life-proof",
+          "Code": "Damaged",
+          "Hp": 0,
+          "HealthRevision": 5,
+          "LifeSequence": 1,
+          "damage": {
+            "EventSequence": 2,
+            "AttackerEntityId": 100013634,
+            "AttackerGeneration": 1,
+            "AttackerRevision": 4,
+            "Damage": 25,
+            "DirectionX": 0.03528521062414445,
+            "DirectionZ": 0.9993772830674158
+          }
+        }
+      },
+      {
+        "order": 9,
+        "at": 15.721,
+        "processFrame": 538,
+        "Opcode": 63056,
+        "summary": {
+          "kind": "actual-player-life-proof",
+          "Code": "Revived",
+          "Hp": 100,
+          "HealthRevision": 6,
+          "LifeSequence": 2,
+          "damage": null
+        }
+      }
+    ],
+    "deathThroughReviveAndQuietIntervalAttackFrames": 0,
+    "preservedFailure": "new world click intercepted by existing HUD; epoch8 zero Attack; not unknown outcome"
+  },
+  "player-revive-continuation-01": {
+    "passed": true,
+    "checks": 20,
+    "seconds": 12.524,
+    "headlessOnly": true,
+    "hostTerminalExit": 0,
+    "defaultOffGate": {
+      "passed": true,
+      "checks": {
+        "observerComplete": true,
+        "expectedJoinCountNonzero": true,
+        "exactJoinCount": true,
+        "joinDirections": true,
+        "joinDecodedNullCapability": true,
+        "allJoinsAccepted": true,
+        "sameConnectionOneJoinEach": true,
+        "zeroWarningFramesBothDirections": true,
+        "noWarningDecodeFailure": true
+      },
+      "warningFrameCount": 0
+    },
+    "outgoingAttackFrames": 1,
+    "outgoingReviveFrames": 0,
+    "actualResultAndLifeProof": [
+      {
+        "order": 4,
+        "at": 9.936,
+        "processFrame": 264,
+        "Opcode": 63056,
+        "summary": {
+          "kind": "actual-player-life-proof",
+          "Code": "Snapshot",
+          "Hp": 100,
+          "HealthRevision": 6,
+          "LifeSequence": 2,
+          "damage": null
+        }
+      },
+      {
+        "order": 5,
+        "at": 12.408,
+        "processFrame": 565,
+        "Opcode": 63030,
+        "summary": {
+          "kind": "actual-all31-result",
+          "RequestSequence": 1,
+          "Code": "Committed",
+          "WorldRevision": 33,
+          "CombatRevision": 9,
+          "MapId": 3,
+          "MapEpoch": 9
+        }
+      }
+    ]
+  }
+}

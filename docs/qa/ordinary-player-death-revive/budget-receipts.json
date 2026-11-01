@@ -1,0 +1,90 @@
+{
+  "buildSeconds": 300,
+  "runtimeOuterSeconds": 90,
+  "mainSeconds": 85,
+  "rawHarnessSeconds": 35,
+  "groupMiB": 6144,
+  "processMiB": 4096,
+  "results": [
+    {
+      "name": "qa-current/ordinary-revive-build.log.result.json",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.26,
+      "peak_group_rss_kib": 340216,
+      "peak_process_rss_kib": 186924
+    },
+    {
+      "name": "qa-current/ordinary-revive-v2-build.log.result.json",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.26,
+      "peak_group_rss_kib": 343404,
+      "peak_process_rss_kib": 189724
+    },
+    {
+      "name": "qa-current/ordinary-revive-01/reconnect-dead/runtime.log.result.json",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 7.52,
+      "peak_group_rss_kib": 1370844,
+      "peak_process_rss_kib": 1370844
+    },
+    {
+      "name": "qa-current/ordinary-revive-01/revive-once/runtime.log.result.json",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 8.02,
+      "peak_group_rss_kib": 1373512,
+      "peak_process_rss_kib": 1373512
+    },
+    {
+      "name": "qa-current/ordinary-revive-01/dead-denials/runtime.log.result.json",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 7.77,
+      "peak_group_rss_kib": 1384532,
+      "peak_process_rss_kib": 1384532
+    },
+    {
+      "name": "qa-current/ordinary-revive-v2-01/reconnect-dead/runtime.log.result.json",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 7.77,
+      "peak_group_rss_kib": 1401000,
+      "peak_process_rss_kib": 1401000
+    },
+    {
+      "name": "qa-current/ordinary-revive-v2-01/revive-once/runtime.log.result.json",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 8.27,
+      "peak_group_rss_kib": 1401536,
+      "peak_process_rss_kib": 1401536
+    },
+    {
+      "name": "qa-current/player-revive-main-01-driver.log.result.json",
+      "exit": 1,
+      "bounded_failure": null,
+      "elapsed_seconds": 32.1,
+      "peak_group_rss_kib": 2718144,
+      "peak_process_rss_kib": 1632764
+    },
+    {
+      "name": "qa-current/player-revive-main-02-driver.log.result.json",
+      "exit": 1,
+      "bounded_failure": null,
+      "elapsed_seconds": 40.62,
+      "peak_group_rss_kib": 2537360,
+      "peak_process_rss_kib": 1447796
+    },
+    {
+      "name": "qa-current/player-revive-continuation-01-driver.log.result.json",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 27.35,
+      "peak_group_rss_kib": 2465756,
+      "peak_process_rss_kib": 1404352
+    }
+  ]
+}
