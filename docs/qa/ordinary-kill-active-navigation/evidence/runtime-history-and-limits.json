@@ -1,0 +1,43 @@
+{
+  "runtimeFreezes": [
+    {
+      "path": "next-kill-active-navigation-runtime/k0-runtime-freeze.json",
+      "bytes": 5942,
+      "sha256": "50f729fdf341c6386dbdbc3484a529e19759c79d01484107b287d9d5d8b07ada"
+    },
+    {
+      "path": "next-kill-active-navigation-runtime/k1-runtime-freeze.json",
+      "bytes": 6115,
+      "sha256": "5e42cc1c993d30fc785471b96d6dd1726a7daaba7369c68e24b0d29264a2bf89"
+    }
+  ],
+  "budgets": {
+    "wholeNavigationSeconds": 60,
+    "killStageSeconds": 45,
+    "mainSeconds": 85,
+    "engineSeconds": 90,
+    "driverSeconds": 300,
+    "clientBuildSeconds": 300,
+    "smallBuildSeconds": 90,
+    "pureRunSeconds": 30,
+    "totalMiB": 6144,
+    "processMiB": 4096,
+    "postCopyFloorBytes": 8500000000,
+    "runtimeFloorBytes": 8000000000
+  },
+  "history": [
+    "Old87a Main mixed canonical and binary domains was source-review-only UNRUN, never fullClient. Finalc087 Main calls actualSourceHashesMatch and originalFullMatches; six differentdomain tests in final02.",
+    "Oldec80 pure01 actually368PASS before finalhelper change notification, retained separately. Final02 374PASS uniquely covers addedhelper.",
+    "Same-mapK1 f819 draft UNRUN; root selected exactly crossmapK0/K1. No failed actual Kill slice window or repeated productbuild.",
+    "New build rawstrictNonClientBytes=false with predeclared boundedcachePASS, not the priorGuide strictwrapperFAIL reclassified. Previous Guide/Shared FAIL evidence remains unchanged.",
+    "K0 PASS assets root-approved exactmapping cleanup preserved full127/nonassets and permanentrestore references; no failedasset tree changed by this slice."
+  ],
+  "limits": [
+    "Actual only1205Active crossmap one selectedsource13186;1208 source/helper is static/synthetic only, not actualcareer eligibility or route coverage.",
+    "Candidate set210 and sourcebridge statically checked, actualselected1; not all210/all31map navigation acceptance.",
+    "Top4 bound/oneplanner perTick/45stage inside60; actualattempt1. No runtime target-change/cancel/death/fallback matrix claimed.",
+    "No automaticAttack/task/Submit; cancellation cannot undo sentMove, no chasing changedtarget.",
+    "Headless original UI/input/CPUdata; noGPU/Windows acceptance or originalGS/Lua execution.",
+    "No privatecharacter/connection/nonce/targetLifeId/rawsave/probe text published."
+  ]
+}

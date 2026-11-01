@@ -1,0 +1,120 @@
+{
+  "scope": "Five Client-only sources for explicit1205/1208 KillActive navigation, no Host/Shared/Store/schema or original ClickAttack controller changes",
+  "source": {
+    "path": "next-kill-active-navigation-client/source-manifest.json",
+    "bytes": 3026,
+    "sha256": "c087177237d54bf957329256bb02e8f7ed808e6a69657bfb84e8e97b19e74664"
+  },
+  "checkpoint": {
+    "path": "qa-current/kill-active-navigation-final-source-checkpoint/CHECKPOINT.json",
+    "bytes": 1510890,
+    "sha256": "342a251ad576b4a1217b70bd3e058fcb43e172e07f095a4e73492fc75e0f24d9"
+  },
+  "outputs": {
+    "host": {
+      "path": "qa-current/kill-active-navigation-candidate/server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll",
+      "bytes": 16974848,
+      "sha256": "f05b2e331b8dabcff342a06aa4735b4793815be7d7960414707b8f1dda6145e0"
+    },
+    "hostShared": {
+      "path": "qa-current/kill-active-navigation-candidate/server-business/Online/bin/Debug/net8.0/Jianxia2.Shared.dll",
+      "bytes": 3324928,
+      "sha256": "5f757851c021be8ce38d3c2cb30658a85eb5897c8d9a68cbcbd2c070897aec51"
+    },
+    "store": {
+      "path": "qa-current/kill-active-navigation-candidate/server-business/Online/bin/Debug/net8.0/All31ManualLevelAggregate.dll",
+      "bytes": 266752,
+      "sha256": "584daeaf1d34f46d8ff8a2ee81f04908344f6ba29b120f25a27963a3cbc11ff4"
+    },
+    "core": {
+      "path": "qa-current/kill-active-navigation-candidate/server-business/Online/bin/Debug/net8.0/All31Combat.dll",
+      "bytes": 103936,
+      "sha256": "8a1291ff804332045e630568bfc399adc8a14cb55e4566f3614fc58bc7d9f158"
+    },
+    "client": {
+      "path": "qa-current/kill-active-navigation-candidate/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 18689536,
+      "sha256": "08a2ce7a69b19ad427c03be837875e77bca69540c98a2a6f6c0de281cb828643"
+    },
+    "clientShared": {
+      "path": "qa-current/kill-active-navigation-candidate/client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll",
+      "bytes": 3324928,
+      "sha256": "42f031796160515967e568145dcddc381412b93550985b3c3383b7f915927dad"
+    }
+  },
+  "fullClientSeconds": 101.68,
+  "fullClientReceipt": {
+    "path": "qa-current/kill-active-navigation-full-client01-build.log.result.json",
+    "bytes": 448,
+    "sha256": "81d9b56c3e60a6a6c6c295f8458bf556255e92628e886ab73f424bb8828c9e1e"
+  },
+  "buildProjectReferences": false,
+  "noRestore": true,
+  "strictNonClientBytes": false,
+  "boundedCacheCompatibility": true,
+  "fixed9DependenciesSame": true,
+  "baseStageAllFilesUnchanged": true,
+  "nonclientSetUnchanged": true,
+  "postconditionEvidence": {
+    "path": "qa-current/kill-active-navigation-full-client01-result-pins.json",
+    "bytes": 5486,
+    "sha256": "2b0c9b6c98888f35d5b99313299c18f1fea6768d0eb42b0f686a10632386599b"
+  },
+  "cacheBoundary": "Predeclared root-approved exact3 Shared/MobileWorld/MobileAttribute175B PKGA/v12 cache files differ only bytes[8,40); actual31/32/32 changed bytes, allothernonclient/base/9dependencyDLL bytes same. Strict raw comparison false is not renamed true; bounded compatibility separate. Internal32B semantics not claimed.",
+  "sharedBoundary": "ClientShared42f unchanged against fixedHostShared5f. Previous exact limited managed compatibility retained, binaries not identical and oldstrictCompareFAIL untouched.",
+  "sharedCompatibility": {
+    "path": "qa-current/recorded-task-return-shared-compatibility-limited.json",
+    "bytes": 69788,
+    "sha256": "de134879516cf1c0f268bc765fcc7ebd97f64bcf6a0ee81571cdbfbb35e79911"
+  },
+  "pure02": {
+    "checks": 374,
+    "scope": "Synthetic actual two helpers plus Journal/Shared including six direct SourceHashesMatch dual-domain tests; not native planner/Main coverage",
+    "inputs": {
+      "path": "next-kill-active-navigation-client/pure-input-manifest.json",
+      "bytes": 1527,
+      "sha256": "2f8f2541b578195c7fee02a5156d79ab6364bcbab8d1d43e4cbb8e82f2550d37"
+    },
+    "checkpoint": {
+      "path": "qa-current/kill-active-navigation-pure02-checkpoint/MANIFEST.json",
+      "bytes": 1414,
+      "sha256": "c819bb11a6a9e97285b75ced9129bc79b152e156f7b9a76385f8aee94ade61eb"
+    },
+    "results": {
+      "path": "qa-current/kill-active-navigation-pure02-checkpoint/RESULTS.json",
+      "bytes": 557,
+      "sha256": "2c22693eb0e50b992661770ad1ace1ebe0838e099ff4ed75a8e5c128ae6736f3"
+    },
+    "run": {
+      "path": "qa-current/kill-active-navigation-pure02-run.log",
+      "bytes": 15605,
+      "sha256": "fefaab82da21c16723e7d8ad11a48696c501371909255285e21b5204be5906c4"
+    }
+  },
+  "oldPure01": {
+    "checks": 368,
+    "scope": "Exact ec80 inputs already executed before newhash-helper change notification; independently retained and not claimed as final dualhash evidence",
+    "checkpoint": {
+      "path": "qa-current/kill-active-navigation-pure01-checkpoint/MANIFEST.json",
+      "bytes": 1410,
+      "sha256": "9a441ff8e886d6a08bf0df4c3dc429090af738b81c89636101ffd58c0a086e35"
+    },
+    "results": {
+      "path": "qa-current/kill-active-navigation-pure01-checkpoint/RESULTS.json",
+      "bytes": 557,
+      "sha256": "f3d35739b7dc3a021e4e7cf2dcc153cbf044c130dd8d0c9b337b435973ed5943"
+    }
+  },
+  "smallBuilds": [
+    {
+      "path": "qa-current/kill-navigation-k0-probe-preflight-build.log.result.json",
+      "bytes": 498,
+      "sha256": "384c9f1e574abff9ad2e47caf4066ffb9ac9ecfcb9f3e95f3b1bff17f5348c6a"
+    },
+    {
+      "path": "qa-current/kill-navigation-k1-probe-preflight-build.log.result.json",
+      "bytes": 497,
+      "sha256": "00a7feb3a3d2d5b47f350a684a7868dd4c43cf06b5ee87580882674565fdc451"
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "windows": [
+    {
+      "phase": "K0",
+      "case": "kill-navigation-prepare-01",
+      "sourcePrefix": [
+        0,
+        123
+      ],
+      "terminal": 127,
+      "mainChecks": 58,
+      "mainSeconds": 35.184,
+      "mainPassed": true,
+      "jointChecks": 23,
+      "jointPassed": true,
+      "hostExit": 0,
+      "outcome": null,
+      "observerComplete": true,
+      "outgoingOpcodes": {
+        "63059": 2,
+        "63000": 1,
+        "63007": 20,
+        "63065": 2,
+        "63022": 3,
+        "63031": 5,
+        "63067": 2,
+        "63002": 1,
+        "63004": 1
+      },
+      "jointCounts": null,
+      "rootMarkers": [
+        {
+          "label": "reconnect-before-read",
+          "sequence": 125,
+          "aggregateSha256": "d6ac946147371c68ceb57774fa67c8cbe7f3b6f89b55bbf9be2d76a0b4a99a08"
+        },
+        {
+          "label": "guide-record-before-open",
+          "sequence": 125,
+          "aggregateSha256": "d6ac946147371c68ceb57774fa67c8cbe7f3b6f89b55bbf9be2d76a0b4a99a08"
+        },
+        {
+          "label": "guide-record-after-close",
+          "sequence": 125,
+          "aggregateSha256": "d6ac946147371c68ceb57774fa67c8cbe7f3b6f89b55bbf9be2d76a0b4a99a08"
+        },
+        {
+          "label": "guide-record-before-open",
+          "sequence": 127,
+          "aggregateSha256": "943b796ea7f8dfb592fd86c5c1bf17409290b90108fa46e333f3492b77e3c8e1"
+        },
+        {
+          "label": "guide-record-after-close",
+          "sequence": 127,
+          "aggregateSha256": "943b796ea7f8dfb592fd86c5c1bf17409290b90108fa46e333f3492b77e3c8e1"
+        },
+        {
+          "label": "K0-terminal-map3-Kill1205Active0",
+          "sequence": 127,
+          "aggregateSha256": "943b796ea7f8dfb592fd86c5c1bf17409290b90108fa46e333f3492b77e3c8e1"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "qa-current/kill-navigation-prepare-01/main-result.json",
+          "bytes": 308606,
+          "sha256": "afa4fd087fa93e773acccf662d08096af4370dc22891f26bd0edc65532fdc07b"
+        },
+        {
+          "path": "qa-current/kill-navigation-prepare-01/joint-gate.json",
+          "bytes": 1555,
+          "sha256": "3c44e1685dae745998330857293fc06a834ded3bbe54c1e4470c25297fcacac3"
+        },
+        {
+          "path": "qa-current/kill-navigation-prepare-01/traffic-observer.json",
+          "bytes": 163187,
+          "sha256": "a4e65feb3fadb99aa9a0b091f78292d407e5fd9021ae867d5c5cd83b8f911b4b"
+        },
+        {
+          "path": "qa-current/kill-navigation-prepare-01/host-terminal.json",
+          "bytes": 101,
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "qa-current/kill-navigation-prepare-01/replay-inputs.json",
+          "bytes": 657,
+          "sha256": "8c73e4e9c1aba1b976068fc674e45c1a3b3d547696fb85ac1ddea2502cbe49e0"
+        },
+        {
+          "path": "qa-current/kill-navigation-prepare-01/postcopy-budget.json",
+          "bytes": 150,
+          "sha256": "7ca811e9c6159278501eb505791b1c7e386f050a940249cb1fd46dfc44dc427a"
+        },
+        {
+          "path": "next-kill-active-navigation-store-audit/prepare01-store-safe-summary.json",
+          "bytes": 4883,
+          "sha256": "cec6846ad0d94f7e934eda9ab1163dbe0526e68b973d20e901f81858782220ef"
+        }
+      ]
+    },
+    {
+      "phase": "K1",
+      "case": "kill-navigation-main-01",
+      "sourcePrefix": [
+        0,
+        127
+      ],
+      "terminal": 131,
+      "mainChecks": 55,
+      "mainSeconds": 21.804,
+      "mainPassed": true,
+      "jointChecks": 28,
+      "jointPassed": true,
+      "hostExit": 0,
+      "outcome": "ARRIVED_ALIVE",
+      "observerComplete": true,
+      "outgoingOpcodes": {
+        "63059": 2,
+        "63000": 1,
+        "63007": 20,
+        "63065": 2,
+        "63031": 4,
+        "63067": 3,
+        "63004": 1,
+        "63022": 1,
+        "63002": 1
+      },
+      "jointCounts": {
+        "guidePhaseMove": 0,
+        "killPhaseMove": 1,
+        "journalRequests": 3,
+        "journalReplies": 3
+      },
+      "rootMarkers": [
+        {
+          "label": "reconnect-before-read",
+          "sequence": 129,
+          "aggregateSha256": "7c46c4570cd8d7b6d4b744b8e66ceba2a61540989c627be1c2d6f9ac7d0b7e9c"
+        },
+        {
+          "label": "K1-before-explicit-Kill-navigation",
+          "sequence": 129,
+          "aggregateSha256": "7c46c4570cd8d7b6d4b744b8e66ceba2a61540989c627be1c2d6f9ac7d0b7e9c"
+        },
+        {
+          "label": "K1-after-original-single-Move-issued",
+          "sequence": 130,
+          "aggregateSha256": "9c888c2cd57b2573107a0e9b4f7ad784e5405af8adfe21cdafd98c3cc218f690"
+        },
+        {
+          "label": "K1-navigation-terminal-before-optional-read",
+          "sequence": 131,
+          "aggregateSha256": "632c85e164c51716304b2a15a21a14a1adb9dafae09af9bbff995bc2ca709d39"
+        },
+        {
+          "label": "K1-final-root",
+          "sequence": 131,
+          "aggregateSha256": "632c85e164c51716304b2a15a21a14a1adb9dafae09af9bbff995bc2ca709d39"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "qa-current/kill-navigation-main-01/main-result.json",
+          "bytes": 110126,
+          "sha256": "02611cd3d042bbc2a77924f9000869a3dca1918c4ccf4de92347872407ef0382"
+        },
+        {
+          "path": "qa-current/kill-navigation-main-01/joint-gate.json",
+          "bytes": 2180,
+          "sha256": "95c727d89b208dd005c4855253cab4e01b0c4418f89456a6441757e9157d5924"
+        },
+        {
+          "path": "qa-current/kill-navigation-main-01/traffic-observer.json",
+          "bytes": 62690,
+          "sha256": "93b42426d3c2ea9d3cb09287a5c2f679a0bef90cdfb580ad568c291deba8df3e"
+        },
+        {
+          "path": "qa-current/kill-navigation-main-01/host-terminal.json",
+          "bytes": 101,
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "qa-current/kill-navigation-main-01/replay-inputs.json",
+          "bytes": 657,
+          "sha256": "08ae4bd18bcc72869888c1ce1113dffedfa53c8ab84112314f1b5e0ee0e9c853"
+        },
+        {
+          "path": "qa-current/kill-navigation-main-01/postcopy-budget.json",
+          "bytes": 150,
+          "sha256": "29fa94fb219f2e6a611d4ec8342072c9926589ae851686cdf017b6a0962006d0"
+        },
+        {
+          "path": "next-kill-active-navigation-store-audit/main01-store-safe-summary.json",
+          "bytes": 5108,
+          "sha256": "c99a2a23f171deb3c2d884891216e8afa820114b5cab9862b0b1f44514f130b1"
+        }
+      ]
+    }
+  ],
+  "selectedPublicSource": {
+    "Source": {
+      "EntityId": 100013186,
+      "SpawnId": 13186,
+      "MapId": 1,
+      "PrototypeId": 1087,
+      "SourceSha256": "8c4095b92bfbe602cf9ce321a1d2b1aa6c3e277174cda6383186237359135bfc"
+    },
+    "Generation": 1,
+    "TargetRevision": 1,
+    "Hp": 100,
+    "X": 60.6067008972168,
+    "Y": 0,
+    "Z": -25.093700408935547
+  },
+  "registryCanonical": "8c4095b92bfbe602cf9ce321a1d2b1aa6c3e277174cda6383186237359135bfc",
+  "registryBinary": "942886362687b50dae63f18d8a36b490a5f7fcbc138f90974718b9d21d3fcbf8",
+  "actualPlannerAttempts": 1,
+  "scope": "K0 oldGuide25bec from original successfulG0 full123 independently leaves1to3 preserving1205Active0. K1 newKill08a2 only successfulK0 full127 explicit journal1205 -> originalTravel3to1 -> fresh destination proof -> exact source210/registry/roster/currentHPpose intersection -> bounded firstcandidate native plan -> one KillMove -> actual1.2m settled ARRIVED_ALIVE.",
+  "movementBoundary": "K1 guide-phase Move0 because original travel available, Travel1, postTravel KillMove1; no NPC/task/Attack/Revive/equipment mutation. Opcode count alone does not prove selected target; actual Main fullsource/HPpose/native checks plus Store persist audit combine.",
+  "facts": "Actual HP100life1/XP70/level1/spent0/one1204reward,1205Active0 and floor122 preserved. All persistent targetHPs unchanged, no natural damage/Respawn in these two windows. Raw authoritative pose/lifeId not published.",
+  "classificationBoundary": "Only ARRIVED_ALIVE observed. PLAYER_DIED gate branch is predeclared but not actual covered, not navigation success or taskcompletion. No fakeHP/heal, no autosubmit/autoattack/questcredit.",
+  "notAllRootReadonly": true
+}

@@ -5,7 +5,7 @@ public sealed class NewRecordedTaskNavigationIntent(TimeProvider? time=null)
 {
  readonly TimeProvider clock=time??TimeProvider.System;
  public const int DeadlineMilliseconds=60000;
- public enum Phase { None, GuideApproach, TravelStarted, TravelAttempted, AwaitEntry, FreshRead, NpcApproach, LandmarkApproach, ArrivalRead }
+ public enum Phase { None, GuideApproach, TravelStarted, TravelAttempted, AwaitEntry, FreshRead, NpcApproach, LandmarkApproach, ArrivalRead, KillApproach }
  public Phase Stage{get;private set;}
  public NewRecordedQuestJournalContext? Owner{get;private set;}
  public NewRecordedQuestLogRow? SelectedFact{get;private set;}
@@ -24,7 +24,7 @@ public sealed class NewRecordedTaskNavigationIntent(TimeProvider? time=null)
   string primitive=row.QuestId switch{1204 or 1207=>"Talk",1205 or 1208=>"Kill",1206=>"Guide",_=>""};
   int target=primitive=="Kill"?3:1;
   return primitive!=""&&row.Primitive==primitive&&row.TargetCount==target&&!row.RewardReceiptVerified&&!row.ExecutionEnabled&&row.DefinitionSourceSha256==source&&
-   ((row.QuestId is 1204 or 1206)&&row.Category=="Accepted"&&row.Progress==0||row.Category=="AwaitingSubmit"&&row.Progress==target);
+   ((row.QuestId is 1204 or 1206)&&row.Category=="Accepted"&&row.Progress==0||(row.QuestId is 1205 or 1208)&&row.Category=="Accepted"&&row.Progress is >=0 and <3||row.Category=="AwaitingSubmit"&&row.Progress==target);
  }
  static bool SameFact(NewRecordedQuestLogRow actual,NewRecordedQuestLogRow held)=>Row(actual,held.DefinitionSourceSha256)&&actual.QuestId==held.QuestId&&actual.Primitive==held.Primitive&&actual.Category==held.Category&&actual.Progress==held.Progress&&actual.TargetCount==held.TargetCount;
  public void Cancel(){Stage=Phase.None;Owner=null;SelectedFact=null;PortalKey="";ReadId=ReadView=0;Generation=checked(Generation+1);}
@@ -63,6 +63,8 @@ public sealed class NewRecordedTaskNavigationIntent(TimeProvider? time=null)
   if(Stage!=Phase.FreshRead||Owner is not{} owner||reply.RequestId!=ReadId||reply.ViewGeneration!=ReadView||!reply.Accepted||reply.ExecutionEnabled||reply.Scope is not{} scope||!NewRecordedQuestLogProtocol.SameEntry(owner.Owner,scope.Owner)||scope.DeploymentSha256!=DeploymentSha||SelectedFact is not{} held||reply.Rows.Count(x=>SameFact(x,held))!=1){Cancel();return false;}
   Stage=Phase.NpcApproach;return true;
  }
+ public bool KillTarget=>SelectedFact is{QuestId:1205 or 1208,Primitive:"Kill",Category:"Accepted",Progress:>=0 and <3,TargetCount:3};
+ public bool BeginKill(){if(Stage!=Phase.NpcApproach||!KillTarget)return false;Stage=Phase.KillApproach;return true;}
  public bool GuideLandmark=>SelectedFact is{QuestId:1206,Primitive:"Guide",Category:"Accepted",Progress:0,TargetCount:1};
  public bool BeginLandmark()
  {if(Stage!=Phase.NpcApproach||!GuideLandmark)return false;Stage=Phase.LandmarkApproach;return true;}
