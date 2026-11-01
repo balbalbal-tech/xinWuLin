@@ -1,0 +1,21 @@
+{
+  "scope": "Isolated Linux local Git only, normal checkout to attributes-only commit with unchanged glTF blob; no forced asset refresh on switch.",
+  "sameAssetBlob": "7523c09b09351701e4ebcdcdc11d053911f4192e",
+  "before": {
+    "bytes": 3051,
+    "sha256": "346160f4a104eb2a2c6f0415623234728cb3e4f9a5791be6e064606472086bfe",
+    "crlfCount": 1,
+    "targetStatus": "M client/assets/characters/wea_stick_4.gltf",
+    "targetDiffNumstat": "",
+    "attrs": "client/assets/characters/wea_stick_4.gltf: text: unspecified"
+  },
+  "after": {
+    "bytes": 3051,
+    "sha256": "346160f4a104eb2a2c6f0415623234728cb3e4f9a5791be6e064606472086bfe",
+    "crlfCount": 1,
+    "targetStatus": "M client/assets/characters/wea_stick_4.gltf",
+    "targetDiffNumstat": "1\t1\tclient/assets/characters/wea_stick_4.gltf",
+    "attrs": "client/assets/characters/wea_stick_4.gltf: text: unset"
+  },
+  "conclusion": "Existing CRLF file was not rewritten; new -text attribute leaves it locally modified. Protection ensures fresh checkout bytes, not automatic repair of existing converted worktrees."
+}

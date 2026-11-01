@@ -1,0 +1,42 @@
+{
+  "scope": "Isolated local Git checkout simulation on Linux; autocrlf true. No Windows/Godot runtime execution, no global/user config or remote mutation.",
+  "originalAttributes": {
+    "bytes": 223630,
+    "sha256": "14f6dae272d9880a2d7d3969535ba4683d4ece0148c054a28904c913b89b7c27",
+    "blob": "3ec29f65f1e72ef6a1b6b8f83f6baf200ceb0f57"
+  },
+  "asset": {
+    "bytes": 3050,
+    "sha256": "e907543b45ad741edc719b77eca72a976020999beac7bd04b3c8f4813144b5c8",
+    "blob": "7523c09b09351701e4ebcdcdc11d053911f4192e"
+  },
+  "patch": {
+    "onlyAppendedBytes": 51,
+    "bytes": 223681,
+    "sha256": "4e92e46046619924a76bdf842f8da3b8cf8c065fc11ac92f3c0f86fe89e078ec",
+    "blob": "3567d9fa9948eda93ff205d6b892b72fc862aa13",
+    "preservesOriginalPrefix": true
+  },
+  "results": [
+    {
+      "case": "negative-original",
+      "autocrlf": "true",
+      "effectiveAttributes": "client/assets/characters/wea_stick_4.gltf: text: unspecified\nclient/assets/characters/wea_stick_4.gltf: eol: unspecified",
+      "indexBlob": "7523c09b09351701e4ebcdcdc11d053911f4192e",
+      "checkoutBytes": 3051,
+      "checkoutSha256": "346160f4a104eb2a2c6f0415623234728cb3e4f9a5791be6e064606472086bfe",
+      "sameOriginalBytes": false,
+      "crlfCount": 1
+    },
+    {
+      "case": "positive-exact-text-disabled",
+      "autocrlf": "true",
+      "effectiveAttributes": "client/assets/characters/wea_stick_4.gltf: text: unset\nclient/assets/characters/wea_stick_4.gltf: eol: unspecified",
+      "indexBlob": "7523c09b09351701e4ebcdcdc11d053911f4192e",
+      "checkoutBytes": 3050,
+      "checkoutSha256": "e907543b45ad741edc719b77eca72a976020999beac7bd04b3c8f4813144b5c8",
+      "sameOriginalBytes": true,
+      "crlfCount": 0
+    }
+  ]
+}
