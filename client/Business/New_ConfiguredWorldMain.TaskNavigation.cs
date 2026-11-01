@@ -20,6 +20,7 @@ public partial class NewConfiguredWorldMain
  NewTalkFamilyDisplayNpc? ResolveRecordedTaskNavigationTarget(NewRecordedQuestLogRow row,out string source)
  {
   source="";NewTalkFamilyDisplayNpc? npc=null;
+  if(row.QuestId==1206&&row.Category=="Accepted")return null;
   if(defaultGuide1206Binding is not{} binding)return null;
   if(row.QuestId is 1204 or 1207){var d=binding.FourTaskPresentation.TalkInput.Definitions.SingleOrDefault(x=>x.QuestId==row.QuestId);if(d is not null){source=d.SourceSha256;npc=d.Verifier;}}
   else if(row.QuestId is 1205 or 1208){var d=binding.FourTaskPresentation.KillDefinitions.SingleOrDefault(x=>x.QuestId==row.QuestId);if(d is not null){source=d.SourceSha256;npc=d.Verifier;}}
@@ -37,12 +38,12 @@ public partial class NewConfiguredWorldMain
  bool CanNavigateRecordedTask(NewRecordedQuestLogReply reply,NewRecordedQuestLogRow row)
  {
   if(RecordedQuestJournalContext is not{} owner||!ReferenceEquals(recordedQuestLog.Display(owner),reply)||!reply.Rows.Contains(row)||recordedQuestLog.Pending||DefaultGenericMutationUnknown||trainingEquipment.OutcomeUnknown||trainingEquipment.MutationPending||trainingEquipment.Faulted||GenericTalkOpen||questClient.IsOpen||quest1202.IsOpen||guide1203.IsOpen||manualLevel.IsOpen||npcClient.Pending is not null||commandRevision is not null||queuedMove is not null||defaultGuide1206Binding is null)return false;
-  return ResolveRecordedTaskNavigationTarget(row,out _) is not null&&reply.Scope?.DeploymentSha256==defaultGuide1206Binding.DeploymentIdentity;
+  return (ResolveRecordedTaskNavigationTarget(row,out _) is not null||IsRecordedGuideLandmark(row))&&reply.Scope?.DeploymentSha256==defaultGuide1206Binding.DeploymentIdentity;
  }
  void StartRecordedTaskNavigation(NewRecordedQuestLogReply reply,NewRecordedQuestLogRow row)
  {
   if(!CanNavigateRecordedTask(reply,row)||RecordedQuestJournalContext is not{} owner||position is not{} p)return;
-  var target=ResolveRecordedTaskNavigationTarget(row,out string sourceSha);if(target is null)return;
+  var target=ResolveRecordedTaskNavigationTarget(row,out string sourceSha);bool landmark=IsRecordedGuideLandmark(row);if(target is null&&!landmark)return;if(landmark)sourceSha=defaultGuide1206Binding!.GuideDefinitions.Single().SourceSha256;
   var choices=portals.Where(x=>x.Available&&x.Portal.SourceClientMapId==p.ClientMapId&&x.Portal.TargetClientMapId==1&&x.Portal.Rule=="NEW-configured-map-guide-network-v1"&&FieldPortalMemberAllowed(x.Portal)).ToArray();
   if(p.ClientMapId!=1&&choices.Length!=1){status.Text="NEW任务导航：当前没有唯一已准入的来源引路人；未发送传送。";return;}
   CancelRecordedTaskNavigation();
@@ -55,14 +56,14 @@ public partial class NewConfiguredWorldMain
    if(p.ClientMapId!=1){var portal=choices[0].Portal;SelectPortal(new(portal.Key,portal.SourceClientMapId,portal.SpawnId,p.MapEpoch));if(pendingPortal!=portal.Key){CancelRecordedTaskNavigation();return;}}
   }
   finally{taskNavigationOwnCall--;}
-  status.Text="NEW任务导航：仅前往来源NPC，不执行任务；60秒内未到达即停止续行。新点击/Esc取消后续导航，已启动的行走或原传送流程仍继续处理。";
+  status.Text=(landmark?"NEW任务导航：前往来源地点，服务器可能自然记录进度；不自动核验、提交或发奖。":"NEW任务导航：仅前往来源NPC，不执行任务。")+"60秒内未到达即停止续行；新点击/Esc取消后续步骤，已启动的行走或原传送流程仍继续处理。";
  }
  void CancelRecordedTaskNavigation()
  {
   bool ownApproach=taskNavigationApproachId!=0;
   bool hidden=recordedQuestLog.HasContext&&!recordedQuestLog.IsOpen;
   if(taskNavigation.Stage==NewRecordedTaskNavigationIntent.Phase.GuideApproach&&pendingPortal==taskNavigation.PortalKey&&!travelSent)pendingPortal=null;
-  taskNavigation.Cancel();taskNavigationTarget=null;taskNavigationNpc=null;taskNavigationApproachId=0;
+  CancelRecordedGuideNavigation();taskNavigation.Cancel();taskNavigationTarget=null;taskNavigationNpc=null;taskNavigationApproachId=0;
   if(ownApproach){npcApproach.Cancel();npcApproachEntityId=0;}
   if(hidden)recordedQuestLog.Close();
  }
@@ -98,9 +99,11 @@ public partial class NewConfiguredWorldMain
   {
    recordedQuestLog.Tick(owner);
    if(recordedQuestLog.Pending)return;
+   if(recordedQuestLog.Display(owner) is{} atTarget&&taskNavigation.GuideLandmark&&RecordedGuideAtExactTarget()){FinishRecordedGuideObservation(atTarget);return;}
    if(recordedQuestLog.Display(owner) is not{} reply||!taskNavigation.AcceptRead(reply)){CancelRecordedTaskNavigation();status.Text="NEW任务导航：新地图任务记录未确认或已变化，已停止续行。";return;}
-   recordedQuestLog.Close();BeginRecordedTaskNpcApproach();return;
+   recordedQuestLog.Close();if(taskNavigation.GuideLandmark)BeginRecordedGuideApproach();else BeginRecordedTaskNpcApproach();return;
   }
+  if(taskNavigation.Stage is NewRecordedTaskNavigationIntent.Phase.LandmarkApproach or NewRecordedTaskNavigationIntent.Phase.ArrivalRead){TickRecordedGuideApproach(owner);return;}
   if(taskNavigation.Stage==NewRecordedTaskNavigationIntent.Phase.NpcApproach&&(!TaskNavigationNpcCurrent()||taskNavigationApproachId!=0&&!npcApproach.HasPending))CancelRecordedTaskNavigation();
  }
  bool TaskNavigationNpcCurrent()=>taskNavigation.Active&&taskNavigationTarget is{} source&&taskNavigationNpc is{} held&&roster.Any(x=>x.Alive&&x.Generation==held.Generation&&x.Entity==held.Entity&&TaskNavigationNpcMatches(source,x));

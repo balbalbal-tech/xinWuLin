@@ -1,0 +1,378 @@
+{
+  "status": "LOCAL_RUNTIME_INDEX_NOT_PUBLICATION_FREEZE",
+  "windows": [
+    {
+      "case": "guide1206-g0-01",
+      "sourceTerminal": 119,
+      "completeTerminal": 123,
+      "mainPassed": true,
+      "mainChecks": 49,
+      "mainSeconds": 16.7,
+      "jointExecuted": true,
+      "jointPassed": true,
+      "jointChecks": 29,
+      "terminalClassification": null,
+      "storeStatus": "GUIDE_PREREQUISITE_G0_FULL_CHAIN_STORE_PASS",
+      "evidence": [
+        {
+          "path": "qa-current/guide1206-g0-01/main-result.json",
+          "sha256": "2235757387fba033abf51bb88e2b05c90e15f639012fe739331e51a7c4e216ef"
+        },
+        {
+          "path": "qa-current/guide1206-g0-01/host-terminal.json",
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "next-guide1206-preparation-store-audit/g0-store-safe-summary.json",
+          "sha256": "e722bbf60c29cb3eb25f7a4888ece879dc2e0afd3aa59a3a4a24c14f5f409bca"
+        },
+        {
+          "path": "qa-current/guide1206-g0-01/joint-gate.json",
+          "sha256": "8fb41b6389baa51fb36391307ac16f6cd4eda6a7396828bf8b3bb933d83a2c0f"
+        }
+      ]
+    },
+    {
+      "case": "guide1206-g1-01",
+      "sourceTerminal": 123,
+      "completeTerminal": 134,
+      "mainPassed": true,
+      "mainChecks": 56,
+      "mainSeconds": 19.912,
+      "jointExecuted": true,
+      "jointPassed": true,
+      "jointChecks": 23,
+      "terminalClassification": "KILL_CONFIRMED",
+      "storeStatus": "GUIDE_PREREQUISITE_COMBAT_FULL_CHAIN_STORE_VERIFIED",
+      "evidence": [
+        {
+          "path": "qa-current/guide1206-g1-01/main-result.json",
+          "sha256": "5907f96410e2899873be613d8feae7eac9fc9ab3a8814384df2b3eb469107840"
+        },
+        {
+          "path": "qa-current/guide1206-g1-01/host-terminal.json",
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "next-guide1206-preparation-store-audit/g1-store-safe-summary.json",
+          "sha256": "33b5bb46dc114de2baebdeedd5a6c1d70c85520a971eb69fa92d81444a617ab8"
+        },
+        {
+          "path": "qa-current/guide1206-g1-01/joint-gate.json",
+          "sha256": "daae6cc1cc478fba485eb72f1aa878a74eb598c0716c2d364624f5e466b6fd9e"
+        }
+      ]
+    },
+    {
+      "case": "guide1206-g2-01",
+      "sourceTerminal": 134,
+      "completeTerminal": 136,
+      "mainPassed": false,
+      "mainChecks": 35,
+      "mainSeconds": 16.069,
+      "jointExecuted": false,
+      "jointPassed": null,
+      "jointChecks": null,
+      "terminalClassification": "UNRESOLVED",
+      "storeStatus": "MAIN_FAILURE_TERMINAL_STORE_VERIFIED_NOT_GAMEPLAY_PASS",
+      "evidence": [
+        {
+          "path": "qa-current/guide1206-g2-01/main-result.json",
+          "sha256": "a9a5cdef8d809fc68893dc130ebbba3dd40182db9dfb6227515ed34f267cc19e"
+        },
+        {
+          "path": "qa-current/guide1206-g2-01/host-terminal.json",
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "next-guide1206-preparation-store-audit/g2-failure-store-safe-summary.json",
+          "sha256": "78c334539f8eec291c4f4b3f8eae69e969eeb5a6a58ca7cfb6e6283a31c7736f"
+        }
+      ]
+    },
+    {
+      "case": "guide1206-g2b-01",
+      "sourceTerminal": 134,
+      "completeTerminal": 145,
+      "mainPassed": true,
+      "mainChecks": 51,
+      "mainSeconds": 24.001,
+      "jointExecuted": true,
+      "jointPassed": true,
+      "jointChecks": 25,
+      "terminalClassification": "PLAYER_DIED",
+      "storeStatus": "GUIDE_PREREQUISITE_COMBAT_FULL_CHAIN_STORE_VERIFIED",
+      "evidence": [
+        {
+          "path": "qa-current/guide1206-g2b-01/main-result.json",
+          "sha256": "c3d08b15358453c4882b06542994939ea5f52ae55179c70f7571f10650d2bd57"
+        },
+        {
+          "path": "qa-current/guide1206-g2b-01/host-terminal.json",
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "next-guide1206-preparation-store-audit/g2b-store-safe-summary.json",
+          "sha256": "93454c0b8380ffde2848f2bb57b8b868bc77d5ac9435fe89661c6658be335987"
+        },
+        {
+          "path": "qa-current/guide1206-g2b-01/joint-gate.json",
+          "sha256": "b14e84d60ac868209130b766dd56b56f93f6dda4fc37161b5e0d4fd00f2a8559"
+        }
+      ]
+    },
+    {
+      "case": "guide1206-gr-01",
+      "sourceTerminal": 145,
+      "completeTerminal": 149,
+      "mainPassed": true,
+      "mainChecks": 38,
+      "mainSeconds": 22.104,
+      "jointExecuted": true,
+      "jointPassed": true,
+      "jointChecks": 22,
+      "terminalClassification": "REVIVED_CONFIRMED",
+      "storeStatus": "GUIDE_PREREQUISITE_ORIGINAL_REVIVE_FULL_CHAIN_STORE_PASS",
+      "evidence": [
+        {
+          "path": "qa-current/guide1206-gr-01/main-result.json",
+          "sha256": "519c4e06a706a523548dfaaacd25075f78192035496634ff292c88190ca1039d"
+        },
+        {
+          "path": "qa-current/guide1206-gr-01/host-terminal.json",
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "next-guide1206-preparation-store-audit/gr-store-safe-summary.json",
+          "sha256": "41d3323d5a86d6e988dcfbd5ff9c081b5eb580e3a350d5e43329aa2b947db5ed"
+        },
+        {
+          "path": "qa-current/guide1206-gr-01/joint-gate.json",
+          "sha256": "9197e485687db035a76a3948c710ef686e5ce155293b0abb5ee983400fb01257"
+        }
+      ]
+    },
+    {
+      "case": "guide1206-gp-01",
+      "sourceTerminal": 149,
+      "completeTerminal": 152,
+      "mainPassed": true,
+      "mainChecks": 49,
+      "mainSeconds": 32.988,
+      "jointExecuted": true,
+      "jointPassed": true,
+      "jointChecks": 21,
+      "terminalClassification": "NORMAL_NPC_APPROACH_CONFIRMED",
+      "storeStatus": "GUIDE_PREREQUISITE_NPC_APPROACH_FULL_CHAIN_STORE_PASS",
+      "evidence": [
+        {
+          "path": "qa-current/guide1206-gp-01/main-result.json",
+          "sha256": "455c303735d6e4ec920ec4d7e2fb0c1297daa397b9b860fd291b70dd81d42cf9"
+        },
+        {
+          "path": "qa-current/guide1206-gp-01/host-terminal.json",
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "qa-current/guide1206-gp-01/joint-gate.json",
+          "sha256": "b2b321d3095d748704d1590ceb78cd9c821f24e1478a1a9efab457ac7afde16a"
+        },
+        {
+          "path": "next-guide1206-preparation-store-audit/gp-store-safe-summary.json",
+          "sha256": "b0316d9946931f27167ba97b229c4d37f02dfafdaf819816967b971d384aca6d"
+        }
+      ]
+    },
+    {
+      "case": "guide1206-g3-01",
+      "sourceTerminal": 152,
+      "completeTerminal": 157,
+      "mainPassed": true,
+      "mainChecks": 56,
+      "mainSeconds": 21.8,
+      "jointExecuted": true,
+      "jointPassed": true,
+      "jointChecks": 25,
+      "terminalClassification": "KILL_CONFIRMED",
+      "storeStatus": "GUIDE_PREREQUISITE_COMBAT_FULL_CHAIN_STORE_VERIFIED",
+      "evidence": [
+        {
+          "path": "qa-current/guide1206-g3-01/main-result.json",
+          "sha256": "e5020461f2b9618940d9ce6d75bd0e4433df867e661a9c59b39731561d51a7bb"
+        },
+        {
+          "path": "qa-current/guide1206-g3-01/host-terminal.json",
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "qa-current/guide1206-g3-01/joint-gate.json",
+          "sha256": "a344c7ac3e6000cdf0be6d41e03e1628031737352f103ab6ddde91f364e640f7"
+        },
+        {
+          "path": "next-guide1206-preparation-store-audit/g3-store-safe-summary.json",
+          "sha256": "f214326ce5fbb955c25b7a7e5add5e3e578a1507aca91f86140cb136b06d3f6a"
+        }
+      ]
+    },
+    {
+      "case": "guide1206-g4-01",
+      "sourceTerminal": 157,
+      "completeTerminal": 168,
+      "mainPassed": true,
+      "mainChecks": 56,
+      "mainSeconds": 24.048,
+      "jointExecuted": true,
+      "jointPassed": true,
+      "jointChecks": 25,
+      "terminalClassification": "KILL_CONFIRMED",
+      "storeStatus": "GUIDE_PREREQUISITE_COMBAT_FULL_CHAIN_STORE_VERIFIED",
+      "evidence": [
+        {
+          "path": "qa-current/guide1206-g4-01/main-result.json",
+          "sha256": "1d21543d4e58d6e604f9c24cfa659361b1dd9c636f18c0666dab070f010fe539"
+        },
+        {
+          "path": "qa-current/guide1206-g4-01/host-terminal.json",
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "qa-current/guide1206-g4-01/joint-gate.json",
+          "sha256": "523c00434f8d8c5082e69931d63a013d54551b7ae43a0ac3c3cc18865d10c75c"
+        },
+        {
+          "path": "next-guide1206-preparation-store-audit/g4-store-safe-summary.json",
+          "sha256": "df4ac8d6fd180ab4074edf0da1c7b9a57bb1294029e5c65fda5d485e50e9d1b3"
+        }
+      ]
+    },
+    {
+      "case": "guide1206-g5-01",
+      "sourceTerminal": 168,
+      "completeTerminal": 172,
+      "mainPassed": false,
+      "mainChecks": 61,
+      "mainSeconds": 25.941,
+      "jointExecuted": false,
+      "jointPassed": null,
+      "terminalClassification": "UNRESOLVED",
+      "storeStatus": "FAILED_GUIDE_ACCEPT_WINDOW_SUBMIT_COMMITTED_STORE_VERIFIED",
+      "failure": "ObjectDisposedException in QA UiClick/SourceScrollRegion while opening1206 after1205Submit committed; noGuide request observed; no mutation retry",
+      "evidence": [
+        {
+          "path": "qa-current/guide1206-g5-01/main-result.json",
+          "sha256": "dd8509132191214b7aca948e50ff386dcc9e6c6e6c104a1f829a5f84cb36e0bc"
+        },
+        {
+          "path": "qa-current/guide1206-g5-01/host-terminal.json",
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "qa-current/guide1206-g5-01/traffic-observer.json",
+          "sha256": "7720ddf82c3c1b6ea9b8de9521b975753e16f86a9d1970d4921ec34a89e7ddd2"
+        },
+        {
+          "path": "next-guide1206-preparation-store-audit/g5-failure-store-safe-summary.json",
+          "sha256": "7dc1f2be0940b21ee65561dcb9d88f3831d088eded37c291376212ec02a8b6ad"
+        }
+      ]
+    },
+    {
+      "case": "guide1206-g5a-01",
+      "sourceTerminal": 172,
+      "sourceWasPreservedFailedG5ExplicitRootException": true,
+      "completeTerminal": 175,
+      "mainPassed": true,
+      "mainChecks": 89,
+      "mainSeconds": 25.828,
+      "jointExecuted": true,
+      "jointPassed": true,
+      "jointChecks": 26,
+      "terminalClassification": "GUIDE1206_ACTIVE_FROM_REAL_CHAIN",
+      "storeStatus": "GUIDE_ACCEPT_ONLY_CONTINUATION_FULL_CHAIN_STORE_PASS",
+      "evidence": [
+        {
+          "path": "qa-current/guide1206-g5a-01/main-result.json",
+          "sha256": "f70bceab81b614c0309be6ea80e458d34cb0c591d97654db1225c7b39718d89b"
+        },
+        {
+          "path": "qa-current/guide1206-g5a-01/host-terminal.json",
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "qa-current/guide1206-g5a-01/joint-gate.json",
+          "sha256": "f4e41e55bc1374de2389f78a3f42027a91dbffc67e2277bf4081238a04428454"
+        },
+        {
+          "path": "next-guide1206-preparation-store-audit/g5a-store-safe-summary.json",
+          "sha256": "8c8fd3d475f57cc018365c86c7989fdcac795ed6a9510bbfcaa998a4f1789c85"
+        }
+      ]
+    },
+    {
+      "case": "guide1206-g6-01",
+      "sourceTerminal": 175,
+      "completeTerminal": 181,
+      "mainPassed": true,
+      "mainChecks": 58,
+      "mainSeconds": 42.792,
+      "jointExecuted": true,
+      "jointPassed": true,
+      "jointChecks": 23,
+      "storeStatus": "GUIDE_ACTIVE_TRAVEL_PREPARATION_FULL_CHAIN_STORE_PASS",
+      "evidence": [
+        {
+          "path": "qa-current/guide1206-g6-01/main-result.json",
+          "sha256": "cbe4f635e4c56eaa8a6015a87d65cacd0b3dad32e86947a87f2e9cfadcf18b69"
+        },
+        {
+          "path": "qa-current/guide1206-g6-01/host-terminal.json",
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "qa-current/guide1206-g6-01/joint-gate.json",
+          "sha256": "cd6d12dfcca2f69f3b7d0e2aa6256ef8cd8575465c8fdad55b9d17a7f6159ee1"
+        },
+        {
+          "path": "next-guide1206-preparation-store-audit/g6-store-safe-summary.json",
+          "sha256": "74081825a476e1a2931f9002fc8ffffc642f976f1a568d0a3881e8b4cdedacd0"
+        }
+      ],
+      "naturalRespawnObserved": "source13349 after30081ms gen1dead->gen2HP100 at179; no blanket targetstability"
+    },
+    {
+      "case": "guide1206-g7-01",
+      "sourceTerminal": 181,
+      "completeTerminal": 186,
+      "mainPassed": true,
+      "mainChecks": 49,
+      "mainSeconds": 44,
+      "jointExecuted": true,
+      "jointPassed": true,
+      "jointChecks": 24,
+      "storeStatus": "GUIDE_ACTIVE_NAVIGATION_NATURAL_VISIT_FULL_CHAIN_STORE_PASS",
+      "evidence": [
+        {
+          "path": "qa-current/guide1206-g7-01/main-result.json",
+          "bytes": 278649,
+          "sha256": "1030e913e12ab3aa87dbd04f1d41bfde1d225ad122005ba1604b738d758fc674"
+        },
+        {
+          "path": "qa-current/guide1206-g7-01/joint-gate.json",
+          "bytes": 1692,
+          "sha256": "ce3c1186bab413982c9879da7dbe28cb738beec38499e108ab8fb69cb2ffcc85"
+        },
+        {
+          "path": "qa-current/guide1206-g7-01/host-terminal.json",
+          "bytes": 101,
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "next-guide1206-preparation-store-audit/g7-store-safe-summary.json",
+          "bytes": 5691,
+          "sha256": "35f612e7806e2fbc891dea997a12fd60adb03a211976628d3be68a71f128624e"
+        }
+      ]
+    }
+  ],
+  "scope": "Legitimate prerequisite fixedbef chain; G2 FAIL136 not inherited. G2B death145 then originalRevive149. G5 FAIL committedSubmit172 inherited only under exact root-authorized Guide-only continuation G5A175; neither failure upgraded. G6 real naturalRespawn179 retained. G7 new25bec actual original Guide navigation from181 ends186 naturalVisit Ready1, no650reward/Submit."
+}

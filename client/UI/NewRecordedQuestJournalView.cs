@@ -23,7 +23,7 @@ public partial class NewRecordedQuestJournalView:Control
    foreach(string n in new[]{"$recommendQuest","questReward","$rewardTable","$questRewardGrid?"})source.SetVisible(n,false);
    source.SetVisible("$questInfo",true);
    destination=source.Bind("$questStatus",()=>{var proof=shown;var row=proof?.Rows.SingleOrDefault(x=>x.QuestId==selected);if(own==generation&&IsOpen&&current()&&proof is not null&&row is not null&&canNavigate(proof,row))navigate(proof,row);},"SourceQuestJournalNavigate");
-   if(destination is null)throw new InvalidDataException("journal_source_destination");destination.Disabled=true;destination.TooltipText="NEW：显式前往1204已接取任务或1204–1208已记录待提交任务的来源NPC，仅到达后停止，不自动核验或执行任务。新点击取消后续导航，已启动的行走/原传送流程仍继续，不回滚。";
+   if(destination is null)throw new InvalidDataException("journal_source_destination");destination.Disabled=true;destination.TooltipText="NEW：显式前往1204已接取任务或1204–1208待提交任务的来源NPC；1206已接取任务前往来源地点，到达可能由服务器自然记录进度，仅到达后停止，不自动核验或执行任务。新点击取消后续导航，已启动的行走/原传送流程仍继续，不回滚。";
    if(source.Object("$questListTable?") is{} table&&source.GridTemplate(table) is{} group)
    {if(SourcePrefabView.ChildComponent<Label>(group,"$name") is{} groupLabel)groupLabel.Text="已记录任务";SourcePrefabView.ChildNamed(group,"$showBtn")?.Hide();SourcePrefabView.ChildNamed(group,"$hideBtn")?.Hide();}
    grid=source.Object("$Grid?")??throw new InvalidDataException("journal_source_grid");template=source.GridTemplate(grid)??throw new InvalidDataException("journal_source_template");template.Hide();
@@ -65,9 +65,9 @@ public partial class NewRecordedQuestJournalView:Control
   bool navigable=shown is not null&&item is not null&&canNavigate(shown,item);if(destination is not null)destination.Disabled=!navigable;
   string phase=item?.Category switch{"Accepted"=>"已接取","AwaitingSubmit"=>"条件已记录，待显式提交","Completed"=>"已完成（奖励回执已核验）",_=>"状态未知"};
   source.SetText("$questName",item is null?"NEW · 已记录任务日志":title(item.QuestId));
-  source.SetText("$questStatus",shown is null?status=="Loading"?"正在读取服务端记录":"记录未确认，请显式刷新":item is null?"当前没有已记录任务":navigable?(item.Category=="AwaitingSubmit"?"前往交付NPC":"前往任务NPC"):phase);
+  source.SetText("$questStatus",shown is null?status=="Loading"?"正在读取服务端记录":"记录未确认，请显式刷新":item is null?"当前没有已记录任务":navigable?(item.Category=="AwaitingSubmit"?"前往交付NPC":item.QuestId==1206?"前往任务地点":"前往任务NPC"):phase);
   string detail=shown is null?"未确认不等于空任务或尚未接取。":item is null?"服务器已确认1204–1208范围内没有已记录任务。":$"任务 {item.QuestId} · 已记录进度 {(item.Progress<0?"未知":$"{item.Progress}/{item.TargetCount}")}\n{item.Reason}\n";
-  source.SetText("$questDesc",$"NEW只读记录；不表示当前可接或可提交，仅显式点“前往任务NPC/前往交付NPC”才导航；不会自动核验/接取/对白/提交/发奖。\n{detail}\n{(shown?.Scope is{} s?$"上次确认存档版本 {s.StoreRevision}；仅当前普通1204–1208，不代表原版完整任务系统。":"仅展示服务器确认的已存在记录。")}");
+  source.SetText("$questDesc",$"NEW只读记录；不表示当前可接或可提交，仅显式点“前往任务NPC/前往交付NPC/前往任务地点”才导航；不会自动核验/接取/对白/提交/发奖；地点到达可能由服务器自然记录任务进度。\n{detail}\n{(shown?.Scope is{} s?$"上次确认存档版本 {s.StoreRevision}；仅当前普通1204–1208，不代表原版完整任务系统。":"仅展示服务器确认的已存在记录。")}");
   if(source.Object("$questInfo") is{} info)source.ReflowSourceTable(info);
  }
  public void Retire(){generation++;shown=null;selected=null;ClearRows();grid=null;template=null;refresh=null;destination=null;canNavigate=(_,_)=>false;navigate=(_,_)=>{};current=()=>false;read=()=>{};dismiss=()=>{};if(source is{} old){source=null;old.Hide();RemoveChild(old);old.QueueFree();}Hide();}

@@ -1,0 +1,91 @@
+{
+  "sourceTerminal": 181,
+  "terminal": 186,
+  "mainPassed": true,
+  "mainChecks": 49,
+  "mainSeconds": 44,
+  "jointPassed": true,
+  "jointChecks": 24,
+  "hostExit": 0,
+  "driverSeconds": 63.49,
+  "observerComplete": true,
+  "outgoingOpcodeCounts": {
+    "63059": 2,
+    "63000": 1,
+    "63007": 20,
+    "63065": 2,
+    "63031": 4,
+    "63067": 3,
+    "63004": 1,
+    "63022": 1,
+    "63002": 1
+  },
+  "rootMarkers": [
+    {
+      "label": "reconnect-before-read",
+      "sequence": 183,
+      "aggregateSha256": "7d393de6ff95ca7d9901bc4ba96cf859b59861ea40ac8bbc21cc8950b12dbb3f"
+    },
+    {
+      "label": "G7-before-explicit-Guide-navigation",
+      "sequence": 183,
+      "aggregateSha256": "7d393de6ff95ca7d9901bc4ba96cf859b59861ea40ac8bbc21cc8950b12dbb3f"
+    },
+    {
+      "label": "G7-after-real-landmark-Visit-observed",
+      "sequence": 186,
+      "aggregateSha256": "6a91a772870372af1d2cfcf5d30e4dc231ed4e179d9fac783c324ec4ad2f26dc"
+    },
+    {
+      "label": "G7-quiet-observation",
+      "sequence": 186,
+      "aggregateSha256": "6a91a772870372af1d2cfcf5d30e4dc231ed4e179d9fac783c324ec4ad2f26dc"
+    },
+    {
+      "label": "G7-terminal-GuideReady1-natural-Visit",
+      "sequence": 186,
+      "aggregateSha256": "6a91a772870372af1d2cfcf5d30e4dc231ed4e179d9fac783c324ec4ad2f26dc"
+    }
+  ],
+  "actualScope": "Original visible journal1206 Active0 -> explicit source-landmark navigation button -> originalTravel3to1 -> hidden fresh Active0 -> original native exact landmark2 -> natural serverVisit -> one arrival hiddenReady1. Three reads, old1204/1205Completed rows unchanged; no NPC/Inspect/task/Submit/Attack/Revive/equipment mutation.",
+  "notWholeRootReadonly": true,
+  "facts": "HP50/life2, owned1009one empty slot, total270 from legitimate prior70+200; no650reward. No fake state, target reset, career change or source splice.",
+  "evidence": [
+    {
+      "path": "qa-current/guide1206-g7-01/main-result.json",
+      "bytes": 278649,
+      "sha256": "1030e913e12ab3aa87dbd04f1d41bfde1d225ad122005ba1604b738d758fc674"
+    },
+    {
+      "path": "qa-current/guide1206-g7-01/joint-gate.json",
+      "bytes": 1692,
+      "sha256": "ce3c1186bab413982c9879da7dbe28cb738beec38499e108ab8fb69cb2ffcc85"
+    },
+    {
+      "path": "qa-current/guide1206-g7-01/traffic-observer.json",
+      "bytes": 183430,
+      "sha256": "125558c1570b2a9c3418c2a8f8fe24949f14bad9e51c4b6980d852ef8a5e9d56"
+    },
+    {
+      "path": "qa-current/guide1206-g7-01/host-terminal.json",
+      "bytes": 101,
+      "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+    },
+    {
+      "path": "qa-current/guide1206-g7-01/replay-inputs.json",
+      "bytes": 657,
+      "sha256": "8c73e4e9c1aba1b976068fc674e45c1a3b3d547696fb85ac1ddea2502cbe49e0"
+    },
+    {
+      "path": "qa-current/guide1206-g7-01/postcopy-budget.json",
+      "bytes": 151,
+      "sha256": "d37720371c29bcbbafa4aaea174cfe8a7adb1e766dcd1abbab80c0a1ee1bd426"
+    }
+  ],
+  "store": {
+    "path": "next-guide1206-preparation-store-audit/g7-store-safe-summary.json",
+    "bytes": 5691,
+    "sha256": "35f612e7806e2fbc891dea997a12fd60adb03a211976628d3be68a71f128624e"
+  },
+  "storeBoundary": "Complete181prefix then182/183Resume184Travel185position186naturalVisit, exact prior185root/source/instance/deployment/landmark2distanceSquared0. Five markers183x2/186x3. No G7 Respawn; prior G6 source13349Respawn179 remains historical. Store did not independently reserialize nested canonical receipt with Python or run another terminal reopen."
+}

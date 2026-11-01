@@ -1,0 +1,112 @@
+{
+  "scope": "Four Client-only sources; no Host/Shared/Store/schema changes; original trackers/planner authority untouched",
+  "source": {
+    "path": "next-guide-active-navigation-client/source-manifest.json",
+    "bytes": 3745,
+    "sha256": "d996db33383a6a58e7299263addc7c2084341d8cacc35c2ee245127917a1ccf8"
+  },
+  "checkpoint": {
+    "path": "qa-current/guide-active-navigation-final-source-checkpoint/CHECKPOINT.json",
+    "bytes": 1492287,
+    "sha256": "edd99310cffa5a0692d76ee3872384681c159492b62c6df2640e1a4f0ed2ddac"
+  },
+  "actualOutputs": {
+    "host": {
+      "path": "qa-current/guide-active-navigation-candidate/server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll",
+      "bytes": 16974848,
+      "sha256": "f05b2e331b8dabcff342a06aa4735b4793815be7d7960414707b8f1dda6145e0"
+    },
+    "hostShared": {
+      "path": "qa-current/guide-active-navigation-candidate/server-business/Online/bin/Debug/net8.0/Jianxia2.Shared.dll",
+      "bytes": 3324928,
+      "sha256": "5f757851c021be8ce38d3c2cb30658a85eb5897c8d9a68cbcbd2c070897aec51"
+    },
+    "store": {
+      "path": "qa-current/guide-active-navigation-candidate/server-business/Online/bin/Debug/net8.0/All31ManualLevelAggregate.dll",
+      "bytes": 266752,
+      "sha256": "584daeaf1d34f46d8ff8a2ee81f04908344f6ba29b120f25a27963a3cbc11ff4"
+    },
+    "core": {
+      "path": "qa-current/guide-active-navigation-candidate/server-business/Online/bin/Debug/net8.0/All31Combat.dll",
+      "bytes": 103936,
+      "sha256": "8a1291ff804332045e630568bfc399adc8a14cb55e4566f3614fc58bc7d9f158"
+    },
+    "client": {
+      "path": "qa-current/guide-active-navigation-candidate/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 18672640,
+      "sha256": "25bec442377bb7f91626fbf1bdffe047bc7ace0df103bff326c2e4a437ed3a9c"
+    },
+    "clientShared": {
+      "path": "qa-current/guide-active-navigation-candidate/client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll",
+      "bytes": 3324928,
+      "sha256": "42f031796160515967e568145dcddc381412b93550985b3c3383b7f915927dad"
+    }
+  },
+  "compiler": {
+    "passed": true,
+    "seconds": 95.38,
+    "evidence": {
+      "path": "qa-current/guide-active-navigation-full-client01-build.log.result.json",
+      "bytes": 448,
+      "sha256": "aefbd68bfa33b27017e787fe0a4db6f73206f1aee33dfc343cdfe9813273f3c9"
+    }
+  },
+  "originalStrictPostconditionPassed": false,
+  "limitedFixedDependencyApproval": {
+    "originalBase6036Same": true,
+    "fixed9BinRefRefintSame": true,
+    "evidence": [
+      {
+        "path": "qa-current/guide-active-navigation-full-client01-actual-pins-and-postcondition.json",
+        "bytes": 5737,
+        "sha256": "23f7d4043b1992decf3f0ace7d7df692d5bfde84e41320ec9b887d90db8cf100"
+      },
+      {
+        "path": "qa-current/guide-active-navigation-fixed-reference-boundary.json",
+        "bytes": 1083,
+        "sha256": "645c96598f49fcba275352eeccda798517c9117e630bdbcbe7c6221c33e43956"
+      },
+      {
+        "path": "qa-current/guide-active-navigation-cache-boundary-clarification.json",
+        "bytes": 659,
+        "sha256": "f6180ce5dced7cbab0d1492a906821cd0e8357bcc7da5813abcd87328de9a579"
+      }
+    ],
+    "limitation": "Three175B ResolvePackageAssets cache headers differ only [8,40). Internal32B meaning/cause unproven. Original wrapper FAIL preserved; no blanket nonclient byte equality. Fixed dependencies no recompile; copied restore paths still refer to protected originalbef dependency files."
+  },
+  "sharedCompatibility": {
+    "path": "qa-current/recorded-task-return-shared-compatibility-limited.json",
+    "bytes": 69788,
+    "sha256": "de134879516cf1c0f268bc765fcc7ebd97f64bcf6a0ee81571cdbfbb35e79911"
+  },
+  "sharedBoundary": "New25bec uses unchanged42f; fixedHost5f differs. Existing exact limited implementation compatibility applies, not samebinary; original strictCompareFAIL retained.",
+  "pure": {
+    "checks": 269,
+    "scope": "Synthetic actual Intent/JournalState and source planner; no fabricated persisted gameplay",
+    "inputs": {
+      "path": "next-guide-active-navigation-client/pure-input-manifest.json",
+      "bytes": 1201,
+      "sha256": "ce980ead90eab96963b9b20732d95bfa7801f2ea3e34a78a9d26b402328127b3"
+    },
+    "checkpoint": {
+      "path": "qa-current/guide-active-navigation-pure01-checkpoint/MANIFEST.json",
+      "bytes": 1159,
+      "sha256": "222507abb804482c0c074c67e63b564129bccdc5d2185bb88c3a88526aa89fdd"
+    },
+    "results": {
+      "path": "qa-current/guide-active-navigation-pure01-checkpoint/RESULTS.json",
+      "bytes": 221,
+      "sha256": "6526679c2634fae6a22056de248221c7623d8137c4377c8947858f37772acaa2"
+    },
+    "run": {
+      "path": "qa-current/guide-active-navigation-pure01-run.log",
+      "bytes": 11150,
+      "sha256": "41b503246d11023fe978629aafb7240d8681336218a6559b21a104c7f3303309"
+    }
+  },
+  "actualProbeBuild": {
+    "path": "qa-current/guide1206-g7-probe-preflight-build.log.result.json",
+    "bytes": 492,
+    "sha256": "e7ef17022e44ec526e3fa5c54eea5af416d39ca6d2ff55efa88b475dadd400df"
+  }
+}

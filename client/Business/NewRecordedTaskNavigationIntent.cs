@@ -5,7 +5,7 @@ public sealed class NewRecordedTaskNavigationIntent(TimeProvider? time=null)
 {
  readonly TimeProvider clock=time??TimeProvider.System;
  public const int DeadlineMilliseconds=60000;
- public enum Phase { None, GuideApproach, TravelStarted, TravelAttempted, AwaitEntry, FreshRead, NpcApproach }
+ public enum Phase { None, GuideApproach, TravelStarted, TravelAttempted, AwaitEntry, FreshRead, NpcApproach, LandmarkApproach, ArrivalRead }
  public Phase Stage{get;private set;}
  public NewRecordedQuestJournalContext? Owner{get;private set;}
  public NewRecordedQuestLogRow? SelectedFact{get;private set;}
@@ -24,7 +24,7 @@ public sealed class NewRecordedTaskNavigationIntent(TimeProvider? time=null)
   string primitive=row.QuestId switch{1204 or 1207=>"Talk",1205 or 1208=>"Kill",1206=>"Guide",_=>""};
   int target=primitive=="Kill"?3:1;
   return primitive!=""&&row.Primitive==primitive&&row.TargetCount==target&&!row.RewardReceiptVerified&&!row.ExecutionEnabled&&row.DefinitionSourceSha256==source&&
-   (row.QuestId==1204&&row.Category=="Accepted"&&row.Progress==0||row.Category=="AwaitingSubmit"&&row.Progress==target);
+   ((row.QuestId is 1204 or 1206)&&row.Category=="Accepted"&&row.Progress==0||row.Category=="AwaitingSubmit"&&row.Progress==target);
  }
  static bool SameFact(NewRecordedQuestLogRow actual,NewRecordedQuestLogRow held)=>Row(actual,held.DefinitionSourceSha256)&&actual.QuestId==held.QuestId&&actual.Primitive==held.Primitive&&actual.Category==held.Category&&actual.Progress==held.Progress&&actual.TargetCount==held.TargetCount;
  public void Cancel(){Stage=Phase.None;Owner=null;SelectedFact=null;PortalKey="";ReadId=ReadView=0;Generation=checked(Generation+1);}
@@ -63,4 +63,22 @@ public sealed class NewRecordedTaskNavigationIntent(TimeProvider? time=null)
   if(Stage!=Phase.FreshRead||Owner is not{} owner||reply.RequestId!=ReadId||reply.ViewGeneration!=ReadView||!reply.Accepted||reply.ExecutionEnabled||reply.Scope is not{} scope||!NewRecordedQuestLogProtocol.SameEntry(owner.Owner,scope.Owner)||scope.DeploymentSha256!=DeploymentSha||SelectedFact is not{} held||reply.Rows.Count(x=>SameFact(x,held))!=1){Cancel();return false;}
   Stage=Phase.NpcApproach;return true;
  }
+ public bool GuideLandmark=>SelectedFact is{QuestId:1206,Primitive:"Guide",Category:"Accepted",Progress:0,TargetCount:1};
+ public bool BeginLandmark()
+ {if(Stage!=Phase.NpcApproach||!GuideLandmark)return false;Stage=Phase.LandmarkApproach;return true;}
+ public bool BindArrivalRead(NewRecordedQuestLogRequest request)
+ {
+  if(Stage!=Phase.LandmarkApproach||!GuideLandmark||Owner is not{} owner||!NewRecordedQuestLogProtocol.SameEntry(owner.Owner,request.Owner)||request.Owner.WorldRevision<owner.Owner.WorldRevision)return false;
+  ReadId=request.RequestId;ReadView=request.ViewGeneration;Stage=Phase.ArrivalRead;return true;
+ }
+ // Terminal observation only. A natural Visit may change Active0 to Ready1;
+ // this result grants no continuation, Submit or other task operation.
+ public string? ObserveGuideArrival(NewRecordedQuestLogReply reply)
+ {
+  if(Stage is not(Phase.FreshRead or Phase.ArrivalRead)||!GuideLandmark||Owner is not{} owner||reply.RequestId!=ReadId||reply.ViewGeneration!=ReadView||!reply.Accepted||reply.ExecutionEnabled||reply.Scope is not{} scope||!NewRecordedQuestLogProtocol.SameEntry(owner.Owner,scope.Owner)||scope.DeploymentSha256!=DeploymentSha)return null;
+  var rows=reply.Rows.Where(x=>x.QuestId==1206).ToArray();if(rows.Length!=1)return null;var row=rows[0];
+  if(row.Primitive!="Guide"||row.TargetCount!=1||row.DefinitionSourceSha256!=DefinitionSha||row.RewardReceiptVerified||row.ExecutionEnabled)return null;
+  return row.Category=="AwaitingSubmit"&&row.Progress==1?"Ready":row.Category=="Accepted"&&row.Progress==0?"Active":null;
+ }
+
 }
