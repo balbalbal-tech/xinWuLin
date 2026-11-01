@@ -1,0 +1,336 @@
+{
+  "status": "PASS",
+  "episodes": [
+    {
+      "episode": "A",
+      "window": "equipment-main-A-02",
+      "joint": {
+        "passed": true,
+        "phase": "A",
+        "checks": {
+          "mainPassed": true,
+          "hostExit0": true,
+          "observerComplete": true,
+          "oneConnection": true,
+          "fourBinaries": true,
+          "noUnknownClientOpcode": true,
+          "noDecodeFailure": true,
+          "equipmentNegotiated": true,
+          "defaultOff": true,
+          "manualReadOnly": true,
+          "guideProductionReadOnly": true,
+          "allEquipmentProductionDecoded": true,
+          "oneReplyPerExactRequest": true,
+          "exactPrepareActions": true,
+          "exactConfirmActions": true,
+          "realReadsAndClose": true,
+          "allExpectedAcceptedCodes": true,
+          "preparedAndCommitFence": true,
+          "finalOwnershipConserved": true,
+          "inventoryScope": true
+        },
+        "mainChecks": 55,
+        "mainSeconds": 10.988,
+        "equipmentRequests": {
+          "0": 2,
+          "3": 1
+        },
+        "commits": [],
+        "limits": [
+          "production codec shape and wire binding combined with Main owner/menu/assertions and independent Store audit; not standalone menu fulltext validator",
+          "Prepare may publish one legitimate pose commit; Read and Cancel must not mutate root (Main/Store boundaries)",
+          "headless normal input only, not renderer or Windows launch",
+          "no stats/appearance/multiple slots or broad map regression"
+        ]
+      },
+      "mainResultSha256": "e0f95d767d69a4fe880bc0509bd3b938011d495cc3da2d860663571737bcd83b",
+      "postcopyBudget": {
+        "scope": "A02 predates added postcopy receipt; actual post-run free exceeded 8.5GB; B-D stronger wholework guard"
+      }
+    },
+    {
+      "episode": "B",
+      "window": "equipment-main-B-01",
+      "joint": {
+        "passed": true,
+        "phase": "B",
+        "checks": {
+          "mainPassed": true,
+          "hostExit0": true,
+          "observerComplete": true,
+          "oneConnection": true,
+          "fourBinaries": true,
+          "noUnknownClientOpcode": true,
+          "noDecodeFailure": true,
+          "equipmentNegotiated": true,
+          "defaultOff": true,
+          "manualReadOnly": true,
+          "guideProductionReadOnly": true,
+          "allEquipmentProductionDecoded": true,
+          "oneReplyPerExactRequest": true,
+          "exactPrepareActions": true,
+          "exactConfirmActions": true,
+          "realReadsAndClose": true,
+          "allExpectedAcceptedCodes": true,
+          "preparedAndCommitFence": true,
+          "finalOwnershipConserved": true,
+          "inventoryScope": true
+        },
+        "mainChecks": 84,
+        "mainSeconds": 11.157,
+        "equipmentRequests": {
+          "0": 4,
+          "1": 2,
+          "2": 2,
+          "3": 2
+        },
+        "commits": [
+          {
+            "action": 1,
+            "storeRevision": 6,
+            "receiptSha256": "cbd135823befe104436eaf0dd301cd9fb15e02b821b0e0d5211127803c7cb4c5"
+          },
+          {
+            "action": 2,
+            "storeRevision": 7,
+            "receiptSha256": "e4ecb111522dcd3111a05b70c894ba86cead5299b24871256dd533dba6b912a9"
+          }
+        ],
+        "limits": [
+          "production codec shape and wire binding combined with Main owner/menu/assertions and independent Store audit; not standalone menu fulltext validator",
+          "Prepare may publish one legitimate pose commit; Read and Cancel must not mutate root (Main/Store boundaries)",
+          "headless normal input only, not renderer or Windows launch",
+          "no stats/appearance/multiple slots or broad map regression"
+        ]
+      },
+      "mainResultSha256": "fce4183718531db103574a268dbc6f473a675fd70bfd12a2773b2e4d674e132e",
+      "postcopyBudget": {
+        "freeBytes": 9970651136,
+        "requiredFreeBytes": 8500000000,
+        "resourceBytes": 1482168297,
+        "resumeBytes": 16090,
+        "nonResourceReserveBytes": 100000000
+      }
+    },
+    {
+      "episode": "C",
+      "window": "equipment-main-C-01",
+      "joint": {
+        "passed": true,
+        "phase": "C",
+        "checks": {
+          "mainPassed": true,
+          "hostExit0": true,
+          "observerComplete": true,
+          "oneConnection": true,
+          "fourBinaries": true,
+          "noUnknownClientOpcode": true,
+          "noDecodeFailure": true,
+          "equipmentNegotiated": true,
+          "defaultOff": true,
+          "manualReadOnly": true,
+          "guideProductionReadOnly": true,
+          "allEquipmentProductionDecoded": true,
+          "oneReplyPerExactRequest": true,
+          "exactPrepareActions": true,
+          "exactConfirmActions": true,
+          "realReadsAndClose": true,
+          "allExpectedAcceptedCodes": true,
+          "preparedAndCommitFence": true,
+          "finalOwnershipConserved": true,
+          "inventoryScope": true
+        },
+        "mainChecks": 73,
+        "mainSeconds": 10.652,
+        "equipmentRequests": {
+          "0": 4,
+          "1": 1,
+          "2": 1,
+          "3": 2
+        },
+        "commits": [
+          {
+            "action": 3,
+            "storeRevision": 10,
+            "receiptSha256": "89989135a896696f37d3a4d73b7ef45760867c3c187dc693655bf5166f14d318"
+          }
+        ],
+        "limits": [
+          "production codec shape and wire binding combined with Main owner/menu/assertions and independent Store audit; not standalone menu fulltext validator",
+          "Prepare may publish one legitimate pose commit; Read and Cancel must not mutate root (Main/Store boundaries)",
+          "headless normal input only, not renderer or Windows launch",
+          "no stats/appearance/multiple slots or broad map regression"
+        ]
+      },
+      "mainResultSha256": "32959f421728d431cc1b0079a3ac384539eb13414dcf1a18eb86e35a2ff27deb",
+      "postcopyBudget": {
+        "freeBytes": 9912582144,
+        "requiredFreeBytes": 8500000000,
+        "resourceBytes": 1482168297,
+        "resumeBytes": 32395,
+        "nonResourceReserveBytes": 100000000
+      }
+    },
+    {
+      "episode": "D",
+      "window": "equipment-main-D-01",
+      "joint": {
+        "passed": true,
+        "phase": "D",
+        "checks": {
+          "mainPassed": true,
+          "hostExit0": true,
+          "observerComplete": true,
+          "oneConnection": true,
+          "fourBinaries": true,
+          "noUnknownClientOpcode": true,
+          "noDecodeFailure": true,
+          "equipmentNegotiated": true,
+          "defaultOff": true,
+          "manualReadOnly": true,
+          "guideProductionReadOnly": true,
+          "allEquipmentProductionDecoded": true,
+          "oneReplyPerExactRequest": true,
+          "exactPrepareActions": true,
+          "exactConfirmActions": true,
+          "realReadsAndClose": true,
+          "allExpectedAcceptedCodes": true,
+          "preparedAndCommitFence": true,
+          "finalOwnershipConserved": true,
+          "inventoryScope": true
+        },
+        "mainChecks": 62,
+        "mainSeconds": 11.912,
+        "equipmentRequests": {
+          "0": 4,
+          "3": 2
+        },
+        "commits": [],
+        "limits": [
+          "production codec shape and wire binding combined with Main owner/menu/assertions and independent Store audit; not standalone menu fulltext validator",
+          "Prepare may publish one legitimate pose commit; Read and Cancel must not mutate root (Main/Store boundaries)",
+          "headless normal input only, not renderer or Windows launch",
+          "no stats/appearance/multiple slots or broad map regression"
+        ]
+      },
+      "mainResultSha256": "8852a9ee8d3a69cb4fddc2992e4a2c5857be6b7f5c9447b582382bc80b2e1609",
+      "postcopyBudget": {
+        "freeBytes": 9859035136,
+        "requiredFreeBytes": 8500000000,
+        "resourceBytes": 1482168297,
+        "resumeBytes": 47443,
+        "nonResourceReserveBytes": 100000000
+      }
+    }
+  ],
+  "store": {
+    "status": "ORDINARY_TRAINING_EQUIPMENT_A_TO_D_ACTUAL_MAIN_STORE_PASS",
+    "baseMain": "d75b52497a0c51fb625abb01c8f17d799f3ffbb3",
+    "sourceStoreManifestSha256": "81ace1781067d0e4b393ca921203e985d429392129a9bb5b47200f061de72f48",
+    "profile": "NEW-all31-ordinary-training-equipment-fresh-v1",
+    "schema": 13,
+    "newNamespace": "ordinary-training-equipment-v1",
+    "completeFreshChain": [
+      0,
+      12
+    ],
+    "allAdjacentSourcesCompleteByteIdenticalPrefixes": true,
+    "final": {
+      "map": 25,
+      "hp": 100,
+      "lifeSequence": 1,
+      "level": 1,
+      "earnedXP": 0,
+      "spentXP": 0,
+      "ownedTraining1009": 1,
+      "equipped": false,
+      "claimReceiptCount": 1,
+      "equipmentOperationCount": 3
+    },
+    "equipmentCommits": [
+      {
+        "sequence": 6,
+        "kind": "Claim",
+        "inventoryDelta": "+1 total-owned1009; once receipt atomically added"
+      },
+      {
+        "sequence": 7,
+        "kind": "Equip",
+        "inventoryDelta": "none; reserves existing unit"
+      },
+      {
+        "sequence": 10,
+        "kind": "Unequip",
+        "inventoryDelta": "none; clears reservation only"
+      }
+    ],
+    "nonEquipmentCommits": {
+      "freshGenesis": [
+        0
+      ],
+      "freshMapEntryAndGenericGenesis": [
+        1,
+        2
+      ],
+      "ordinaryApproachPosition": [
+        3
+      ],
+      "normalReconnectMapAndGenericResume": [
+        4,
+        5,
+        8,
+        9,
+        11,
+        12
+      ]
+    },
+    "verifiedMainRootMarkerCount": 42,
+    "readPrepareCloseInventoryNoExtraWritesInTheseWindows": true,
+    "wireCommitReceiptsVerifiedAgainstCanonicalStoredReceipts": true,
+    "actualMainChecks": 274,
+    "actualJointGates": 4,
+    "windows": [
+      {
+        "file": "main-A02-store-safe-summary.json",
+        "sha256": "749d56f286537d313d8dfebdf6a644b2ae45354ce865eb825108804ba271f662",
+        "terminalSequence": 3
+      },
+      {
+        "file": "main-B01-store-safe-summary.json",
+        "sha256": "262200fc35d07bc1890edff4a14c0f35043b8c74b7342a08925b8cf13732184c",
+        "terminalSequence": 7
+      },
+      {
+        "file": "main-C01-store-safe-summary.json",
+        "sha256": "5706469f93174eaefaf7981a19150d62733120f6325ab341ea72934d8fa52130",
+        "terminalSequence": 10
+      },
+      {
+        "file": "main-D01-store-safe-summary.json",
+        "sha256": "629555ebc05b3f55fae8252f0474f9ca2c9e39f59e192e2be074e907050a6210",
+        "terminalSequence": 12
+      }
+    ],
+    "independentSupportingEvidence": {
+      "storeAPI": 79,
+      "oldDllFull155ReadOnly": 6,
+      "syntheticTrustedWorldCarryAPI": 21,
+      "actualFreshHostTCP": 178
+    },
+    "failuresPreserved": [
+      "equipment-main-A-01 startup failed before engine; fixed production namespace parent creation tested in fresh A02",
+      "equipment-socket01 stopped after committed Claim and before Equip; terminal retained, fresh TCP02 is independent",
+      "equipment-carry-api01 QA-only nullable compile failure; no run/store, API02 passed"
+    ],
+    "limits": [
+      "A-D are actual headless normal Creator/Selector/NPC/footer/inventory input windows, not renderer/Windows coverage",
+      "Only NEW source1009 single Weapon reservation, no stats, damage formulas, appearance, consumption, sales, multiple slots or original GS rule claim",
+      "A-D perform no actual cross-map or quest/level progression; carry21 uses synthetic trusted context with original Store/core APIs, not actual NPC/dialogue/travel/combat",
+      "Independent TCP02 is not a prefix of A-D and not Main/UI evidence",
+      "Read remains zero-write; general moving Prepare may save a legitimate pose, independently proven at TCP02 seq5/8; A-D Prepare happened stationary and wrote zero",
+      "Old schema12 remains readable by its old API only; new namespace does not list or migrate old roles",
+      "Raw saves, credentials, character names/IDs and operation/receipt identities excluded"
+    ]
+  },
+  "scope": "Fresh ordinary Creator/Selector and normal headless UI. No attributes, appearance, multiple slots, Windows or renderer acceptance."
+}

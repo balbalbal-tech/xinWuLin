@@ -12,7 +12,7 @@ public sealed record OrdinaryPlayerLife(long LifeSequence,long HealthRevision,in
 public sealed partial class FreshCombatQuestStore
 {
  public const string OrdinaryPlayerLifeProfile="NEW-all31-ordinary-player-life-pose-fresh-v2";
- private static int SchemaFor(string profile,bool generic)=>profile==OrdinaryPlayerLifeProfile?(generic?12:11):generic?8:5;
+ private static int SchemaFor(string profile,bool generic)=>profile==TrainingEquipmentProfile?13:profile==OrdinaryPlayerLifeProfile?(generic?12:11):generic?8:5;
  public static FreshCombatQuestStore CreateOrdinaryPlayerLife(string directory,PinnedPolicy policy,QuestWorldPosition position,All31Registry registry,TimeProvider? clock=null)=>CreateInternal(directory,policy,position,registry,clock,false,ordinaryLife:true);
  public static FreshCombatQuestStore OpenOrdinaryPlayerLife(string directory,PinnedPolicy policy,All31Registry registry,IQuestStoreFaultInjector? faults=null,TimeProvider? clock=null)=>OpenInternal(directory,policy,registry,faults,clock,false,ordinaryLife:true);
  private OrdinaryPlayerLife RequirePlayerLife(AggregateLease owner,CombatQuestSnapshot expected,long life,long health)
@@ -48,7 +48,7 @@ public sealed partial class FreshCombatQuestStore
  private static string DeathNonceFor(Aggregate before)=>Codec.Hash(Bytes(new{before.CharacterId,before.StoreRevision,AggregateSha256=Codec.Hash(Bytes(before)),Life=before.PlayerLife!.LifeSequence,Health=before.PlayerLife.HealthRevision}));
  private static void ValidatePlayerLifeShape(OrdinaryPlayerLife? value,string profile)
  {
-  if(profile!=OrdinaryPlayerLifeProfile){if(value is not null)throw Conflict("ordinary_player_life_foreign_profile");return;}
+  if(!IsOrdinaryLifeProfile(profile)){if(value is not null)throw Conflict("ordinary_player_life_foreign_profile");return;}
   if(value is null||value.LifeSequence<1||value.HealthRevision<value.LifeSequence||value.MaxHp!=100||value.Hp<0||value.Hp>value.MaxHp||(value.Hp==0?!Hash(value.DeathNonce!):value.DeathNonce is not null))throw Conflict("ordinary_player_life_shape");
  }
  private static string LifePreservedHash(Aggregate a)
@@ -57,7 +57,7 @@ public sealed partial class FreshCombatQuestStore
  }
  private static void ValidatePlayerLifeTransition(Aggregate? before,Aggregate after)
  {
-  ValidatePlayerLifeShape(after.PlayerLife,after.Profile);if(after.Profile!=OrdinaryPlayerLifeProfile)return;
+  ValidatePlayerLifeShape(after.PlayerLife,after.Profile);if(!IsOrdinaryLifeProfile(after.Profile))return;
   var a=after.PlayerLife!;
   if(before is null){if(after.StoreRevision!=0||a!=OrdinaryPlayerLife.Fresh)throw Conflict("ordinary_player_life_genesis");return;}
   var b=before.PlayerLife??throw Conflict("ordinary_player_life_missing_predecessor");
@@ -72,7 +72,7 @@ public sealed partial class FreshCombatQuestStore
  }
  private static void ValidatePlayerLifeHistory(string directory,Marker marker)
  {
-  if(marker.Profile!=OrdinaryPlayerLifeProfile)return;
+  if(!IsOrdinaryLifeProfile(marker.Profile))return;
   Aggregate? previous=null;long deathEpoch=-1;
   foreach(var path in Directory.EnumerateFiles(directory).Where(p=>CommitPattern.IsMatch(Path.GetFileName(p))).Order(StringComparer.Ordinal))
   {

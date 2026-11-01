@@ -1,0 +1,37 @@
+{
+  "preserved": [
+    {
+      "name": "Host full01 CS0246",
+      "classification": "missing persistence namespace import; only using fixed; original stage/log preserved"
+    },
+    {
+      "name": "Main A01 startup",
+      "classification": "production missing durable parent; Host exit -6 before engine or save; Entry fixed and independently FS tested; A01 remains FAIL"
+    },
+    {
+      "name": "TCP01",
+      "classification": "QA stopped-NPC pose assumption failed after real Claim; exact root audited; never resend Claim; TCP02 independent fresh directory"
+    },
+    {
+      "name": "Client WIP01",
+      "classification": "nonhex synthetic receipt rejected by real codec; fixture fixed without weakening codec"
+    },
+    {
+      "name": "Client WIP03",
+      "classification": "synthetic aggregate hash collision; fixed distinct hash, rule unchanged"
+    },
+    {
+      "name": "Protocol WIP01 CS0266",
+      "classification": "QA integer literal type only"
+    },
+    {
+      "name": "Carry API01 CS8602",
+      "classification": "QA nullable assertion only"
+    },
+    {
+      "name": "Drain socket01 CS0136",
+      "classification": "QA local name collision, no Host/socket execution"
+    }
+  ],
+  "historicalPasses": "Client145/192 reflect earlier narrower contracts; final208 only applies to final8bff inputs. All failed checkpoint/DLL/raw logs remain private intact."
+}

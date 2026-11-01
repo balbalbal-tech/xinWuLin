@@ -1,0 +1,130 @@
+{
+  "finalRuntimeSources": [
+    {
+      "path": "qa-current/tools/run-equipment-main.sh",
+      "bytes": 2534,
+      "sha256": "ff6d15fc0a3a98f34b866d0376ba58aec45650e8f9efd299fb035db9276bda5b"
+    },
+    {
+      "path": "qa-current/tools/gate-equipment-main.py",
+      "bytes": 6663,
+      "sha256": "95e936149485d2db4cac1138edc2208bb30d463212f6050932fcc0212e4110b7"
+    },
+    {
+      "path": "qa-current/probes/52-training-equipment/probe/replay.py",
+      "bytes": 13642,
+      "sha256": "67e60e8c6645f50d56e1f40f8bd9b6ae66edb5035b67f0427158a74923f7e378"
+    },
+    {
+      "path": "qa-current/probes/52-training-equipment/probe/MainMap1Probe.cs",
+      "bytes": 45480,
+      "sha256": "b3fa3433b4ffc6ab1248bce55eee7d156786d670f6ea5ac33820e168c669291a"
+    },
+    {
+      "path": "qa-current/probes/52-training-equipment/traffic_observer.py",
+      "bytes": 7902,
+      "sha256": "8c560ec5cd2ea05953e62106b26111916561a991ccf391d190c17770bf84da1d"
+    },
+    {
+      "path": "qa-current/probes/52-training-equipment/equipment_observer.py",
+      "bytes": 1011,
+      "sha256": "a09e604880dba78dbe9c8de3c130a95cf9044fdcd3014a863d4216cf0f47825f"
+    },
+    {
+      "path": "qa-current/probes/52-training-equipment/npc_status_observer.py",
+      "bytes": 1535,
+      "sha256": "8c5df79d2240f107b934c319b4b7c4cf449f4d3d9cf5a1aa9563390d3c6a2e3d"
+    },
+    {
+      "path": "qa-current/tools/equipment-codec/Program.cs",
+      "bytes": 3177,
+      "sha256": "90ca56293b50248ac927d7bbde77c6c3f3b91043d971360113380f7015b58321"
+    },
+    {
+      "path": "qa-current/tools/guide-codec-equipment/Program.cs",
+      "bytes": 1432,
+      "sha256": "420c79b7051f881c71fce6b2dff0124da6a4e01b44221107d2dada0f0941b7c5"
+    }
+  ],
+  "priorEntryFixRuntimeSnapshot": {
+    "classification": "A02 onward Entry namespace fix; A01 originals archived unchanged",
+    "files": [
+      {
+        "path": "qa-current/tools/run-equipment-main.sh",
+        "bytes": 2534,
+        "sha256": "4f3ee13728431763f4c104bce2f7bfe8a6e8c967fbb7f6aae72731f6c19c78e2"
+      },
+      {
+        "path": "qa-current/tools/gate-equipment-main.py",
+        "bytes": 6663,
+        "sha256": "95e936149485d2db4cac1138edc2208bb30d463212f6050932fcc0212e4110b7"
+      },
+      {
+        "path": "qa-current/probes/52-training-equipment/probe/replay.py",
+        "bytes": 13179,
+        "sha256": "1168972f992b30016053c5bf08e42f9268b46aab6966efc47c16fb9a30634143"
+      },
+      {
+        "path": "qa-current/probes/52-training-equipment/probe/MainMap1Probe.cs",
+        "bytes": 45480,
+        "sha256": "b3fa3433b4ffc6ab1248bce55eee7d156786d670f6ea5ac33820e168c669291a"
+      },
+      {
+        "path": "qa-current/probes/52-training-equipment/traffic_observer.py",
+        "bytes": 7902,
+        "sha256": "8c560ec5cd2ea05953e62106b26111916561a991ccf391d190c17770bf84da1d"
+      },
+      {
+        "path": "qa-current/probes/52-training-equipment/equipment_observer.py",
+        "bytes": 1011,
+        "sha256": "a09e604880dba78dbe9c8de3c130a95cf9044fdcd3014a863d4216cf0f47825f"
+      },
+      {
+        "path": "qa-current/probes/52-training-equipment/npc_status_observer.py",
+        "bytes": 1535,
+        "sha256": "8c5df79d2240f107b934c319b4b7c4cf449f4d3d9cf5a1aa9563390d3c6a2e3d"
+      },
+      {
+        "path": "qa-current/tools/equipment-codec/Program.cs",
+        "bytes": 3177,
+        "sha256": "90ca56293b50248ac927d7bbde77c6c3f3b91043d971360113380f7015b58321"
+      },
+      {
+        "path": "qa-current/tools/guide-codec-equipment/Program.cs",
+        "bytes": 1432,
+        "sha256": "420c79b7051f881c71fce6b2dff0124da6a4e01b44221107d2dada0f0941b7c5"
+      }
+    ],
+    "products": "qa-current/equipment-full-host03-result-pins.json"
+  },
+  "scope": "Main b3fa identical A-D. A01 failed before engine; A02 production Entry/new namespace notice corrected. B-D add wholework 100MB reserve and postcopy actual free guard, without changing gameplay or budgets. Earlier runner snapshot retained, not relabeled current.",
+  "drainCheckpoint": "qa-current/equipment-drain02-tests/MANIFEST.json",
+  "drainCheckpointSha256": "6951796f4cbe2e86dbc1d74bb1bbb3aeee871b90a68523478bc0f98c94a96a9c",
+  "assetRecoveryReceipts": [
+    {
+      "path": "qa-current/equipment-main-A-02-asset-recovery-map.json",
+      "sha256": "2d88a64e4ac6047d1cab11cd4a44bc9cf82d5a02af207302de17ec161394a2df"
+    },
+    {
+      "path": "qa-current/equipment-main-B-01-asset-recovery-map.json",
+      "sha256": "789b139e33dfc89ffe587cd7f78a5e78acd52322572eab03cd88685468a96daf"
+    },
+    {
+      "path": "qa-current/equipment-main-C-01-asset-recovery-map.json",
+      "sha256": "ab47e2303dfb84389910454d60fc9d9e079b59056f9a9e2d604acdc6ddf770b8"
+    },
+    {
+      "path": "qa-current/equipment-A01-unused-assets-reclaim-complete.json",
+      "sha256": "776910ea69eb740b17468da2756758ca1e4c45c9f8863573d24aca099f3951c5"
+    },
+    {
+      "path": "qa-current/equipment-E5-approved-reclaim-complete.json",
+      "sha256": "2eaad0427a067de52cdb9465a82ba91e9fd2876c24204bbeb7d4137b8b823de4"
+    },
+    {
+      "path": "qa-current/equipment-approved-assets-reclaim-complete.json",
+      "sha256": "8137cd040e997e3c97eba0dad85b61ee96c8a302fd8140db42844d3266bc0279"
+    }
+  ],
+  "assetRecoveryScope": "Only root explicitly approved paths. A01 unused-engine copy exception does not convert failed startup to PASS. All source/DLL/raw/logs remain. D assets retained."
+}

@@ -12,7 +12,7 @@ public sealed record OrdinaryPosePartition(string InstanceId,uint MapId,long Map
 public sealed partial class FreshCombatQuestStore
 {
  public static string OrdinaryPoseCombatPolicySha256=>NewCombatPolicy.Hash(new{Base=CombatPolicySha256,OrdinaryRuntimeCombatPolicy.Id,OrdinaryRuntimeCombatPolicy.MaximumLeash,OrdinaryRuntimeCombatPolicy.MaximumStep,OrdinaryRuntimeCombatPolicy.MaximumOverrides,OrdinaryRuntimeCombatPolicy.MaximumBatch,Layout="active-sparse-pose-in-same-aggregate-no-health-copy-v1",EntryReset="source-idle-new-epoch-no-heal",Death="freeze-coordinate-derived-idle"});
- public bool UsesOrdinaryTargetPoses=>marker.Profile==OrdinaryPlayerLifeProfile;
+ public bool UsesOrdinaryTargetPoses=>IsOrdinaryLifeProfile(marker.Profile);
  internal void BindOrdinaryCore(MapJournal journal,WorldCombatCore owner)
  {
   lock(gate)
@@ -100,7 +100,7 @@ public sealed partial class FreshCombatQuestStore
  }
  private static void ValidateOrdinaryPoseShape(OrdinaryPosePartition? p,string profile,CombatSnapshot? combat)
  {
-  if(profile!=OrdinaryPlayerLifeProfile){if(p is not null)throw Conflict("ordinary_pose_foreign_profile");return;}
+  if(!IsOrdinaryLifeProfile(profile)){if(p is not null)throw Conflict("ordinary_pose_foreign_profile");return;}
   if(combat is null){if(p is not null)throw Conflict("ordinary_pose_before_genesis");return;}
   if(p is null||p.InstanceId!=combat.InstanceId||p.MapId!=combat.MapId||p.MapEpoch!=combat.MapEpoch||p.PoseRevision<1||p.Entries.IsDefault||p.Entries.Length>OrdinaryRuntimeCombatPolicy.MaximumOverrides)throw Conflict("ordinary_pose_partition_shape");
   uint last=0;foreach(var row in p.Entries)
@@ -133,7 +133,7 @@ public sealed partial class FreshCombatQuestStore
  }
  private static void ValidateOrdinaryPoseHistoryTransition(string directory,Aggregate? before,Aggregate after)
  {
-  if(after.Profile!=OrdinaryPlayerLifeProfile)return;
+  if(!IsOrdinaryLifeProfile(after.Profile))return;
   if(before is null){if(after.OrdinaryPoses is not null)throw Conflict("ordinary_pose_genesis_history");return;}
   ValidateOrdinaryHitHistory(directory,before,after);
   if(Bytes(before.OrdinaryPoses).AsSpan().SequenceEqual(Bytes(after.OrdinaryPoses)))return;

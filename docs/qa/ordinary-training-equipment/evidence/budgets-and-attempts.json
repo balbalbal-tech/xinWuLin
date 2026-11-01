@@ -1,0 +1,455 @@
+{
+  "limits": {
+    "fullBuildSeconds": 300,
+    "mainSeconds": 85,
+    "engineSeconds": 90,
+    "groupMiB": 6144,
+    "processMiB": 4096,
+    "postcopyFloorBytes": 8500000000,
+    "runningFloorBytes": 8000000000
+  },
+  "receipts": [
+    {
+      "receipt": "equipment-carry-api01-build.log.result.json",
+      "sha256": "1ba4f55ed2b71753848eb300ef4bba525225986347fe12469f8b507f7d25fc6a",
+      "exit": 1,
+      "bounded_failure": null,
+      "elapsed_seconds": 2.76,
+      "peak_group_rss_kib": 329616,
+      "peak_process_rss_kib": 175740
+    },
+    {
+      "receipt": "equipment-carry-api02-build.log.result.json",
+      "sha256": "f1cfc847ae32860e069e0ad4490b7515d9b240fda853a5fd63e592398e1ae0dc",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.02,
+      "peak_group_rss_kib": 336248,
+      "peak_process_rss_kib": 182852
+    },
+    {
+      "receipt": "equipment-carry-api02-run.log.result.json",
+      "sha256": "c57951146545c4e420e9e9a710191c335927347132d05233b46a01dbef985d8e",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 2.26,
+      "peak_group_rss_kib": 255076,
+      "peak_process_rss_kib": 255076
+    },
+    {
+      "receipt": "equipment-client-wip01-build.log.result.json",
+      "sha256": "bb47c7e5978e780a924f1201d0d19dc1aae3687160a7f6abe762ec7c2df9aec9",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.01,
+      "peak_group_rss_kib": 344808,
+      "peak_process_rss_kib": 195296
+    },
+    {
+      "receipt": "equipment-client-wip01-run.log.result.json",
+      "sha256": "3f44651fffa0272611078d98f676212c2a94b7200020eb27b69905c5fb45b030",
+      "exit": -6,
+      "bounded_failure": null,
+      "elapsed_seconds": 0.25,
+      "peak_group_rss_kib": 92,
+      "peak_process_rss_kib": 92
+    },
+    {
+      "receipt": "equipment-client-wip02-build.log.result.json",
+      "sha256": "0c28dc068830aab03c7ad5983735b074aa49b91fe2b62b7f33ca47778a25c8f1",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.26,
+      "peak_group_rss_kib": 343608,
+      "peak_process_rss_kib": 193912
+    },
+    {
+      "receipt": "equipment-client-wip02-run.log.result.json",
+      "sha256": "9475fc734c140fed768da308e41473a2e6e36b96c9d06b265affe6f28e5f6a32",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 0.25,
+      "peak_group_rss_kib": 300,
+      "peak_process_rss_kib": 300
+    },
+    {
+      "receipt": "equipment-client-wip03-build.log.result.json",
+      "sha256": "77df45348ad519333c93bb04b0c7b67aec98477a1ed3fa40e10a0e8fcacab32d",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.01,
+      "peak_group_rss_kib": 317168,
+      "peak_process_rss_kib": 167464
+    },
+    {
+      "receipt": "equipment-client-wip03-run.log.result.json",
+      "sha256": "5893adf24239db13eac6abfafbe73e9609ae701f02a191a1e52279c91e3b91ca",
+      "exit": -6,
+      "bounded_failure": null,
+      "elapsed_seconds": 0.25,
+      "peak_group_rss_kib": 92,
+      "peak_process_rss_kib": 92
+    },
+    {
+      "receipt": "equipment-client-wip04-build.log.result.json",
+      "sha256": "8755470631df1642100c1a8d19c364587a021d17813c34ace15599c53b75ea2c",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.01,
+      "peak_group_rss_kib": 346108,
+      "peak_process_rss_kib": 196892
+    },
+    {
+      "receipt": "equipment-client-wip04-run.log.result.json",
+      "sha256": "068a080a28bd6a8182535b5f9f994a1781679c7e9515fd9c1a62acdc7581b94b",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 0.26,
+      "peak_group_rss_kib": 172,
+      "peak_process_rss_kib": 172
+    },
+    {
+      "receipt": "equipment-client-wip05-build.log.result.json",
+      "sha256": "c5a30e08ca3e041f9a06a269fcf35c80576ba521cc687e40da4da7a63816d570",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.51,
+      "peak_group_rss_kib": 345160,
+      "peak_process_rss_kib": 195320
+    },
+    {
+      "receipt": "equipment-client-wip05-run.log.result.json",
+      "sha256": "ed2a3a543b2128929f283368e6df34149fecd0637d1ea555866ece84ff13c9fd",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 0.25,
+      "peak_group_rss_kib": 324,
+      "peak_process_rss_kib": 324
+    },
+    {
+      "receipt": "equipment-codec-build.log.result.json",
+      "sha256": "33b677ab4c841afdc32a9f66565cae03e4854e565f76eb06df42fef26a2b9b15",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.01,
+      "peak_group_rss_kib": 299316,
+      "peak_process_rss_kib": 149892
+    },
+    {
+      "receipt": "equipment-drain-cancel01-run.log.result.json",
+      "sha256": "8ae78dc72fe7b549aee3fd06d22971cb0d7130fdf99e0f7686a22bc61182fbed",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 7.77,
+      "peak_group_rss_kib": 1384124,
+      "peak_process_rss_kib": 1384124
+    },
+    {
+      "receipt": "equipment-drain-confirm01-run.log.result.json",
+      "sha256": "2182ebb61ae5b5e5e6ea2d9ebb1f23fbca1129e319b8f18ae7adee8136969991",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 8.27,
+      "peak_group_rss_kib": 1389596,
+      "peak_process_rss_kib": 1389596
+    },
+    {
+      "receipt": "equipment-drain-prepare01-run.log.result.json",
+      "sha256": "40ef64fb509f868731c179c5cbf19b031a309991a3dad55b169fba596ae343c9",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 8.02,
+      "peak_group_rss_kib": 1392548,
+      "peak_process_rss_kib": 1392548
+    },
+    {
+      "receipt": "equipment-drain-pure01-build.log.result.json",
+      "sha256": "45a3a069fd0d3633c70c7a79d34efba80c69a14db9947b53d5e35840a87138d4",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.51,
+      "peak_group_rss_kib": 328868,
+      "peak_process_rss_kib": 174608
+    },
+    {
+      "receipt": "equipment-drain-pure01-run.log.result.json",
+      "sha256": "8f525bd7fb65d3264c9225ca6e1728d1a0cb9f262196498531cf9a8ce766471e",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 0.25,
+      "peak_group_rss_kib": 200,
+      "peak_process_rss_kib": 200
+    },
+    {
+      "receipt": "equipment-drain-read6401-run.log.result.json",
+      "sha256": "72b4bd7ee97c25d4c2e463df0e16430fffd7fc5a6d92af02672eba2eedd93483",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 9.53,
+      "peak_group_rss_kib": 1340792,
+      "peak_process_rss_kib": 1340792
+    },
+    {
+      "receipt": "equipment-drain-read6501-run.log.result.json",
+      "sha256": "761700eaffe8e7dfc4f9340055331e8876810c585a1e09c6aa25092408e29ce1",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 8.27,
+      "peak_group_rss_kib": 1393888,
+      "peak_process_rss_kib": 1393888
+    },
+    {
+      "receipt": "equipment-drain-socket01-build.log.result.json",
+      "sha256": "cf1d9db4c5d97e91f492dc8a8f175c12bbb0ac98c86aaa8e56474f03f36c2359",
+      "exit": 1,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.26,
+      "peak_group_rss_kib": 330740,
+      "peak_process_rss_kib": 177216
+    },
+    {
+      "receipt": "equipment-drain-socket02-build.log.result.json",
+      "sha256": "92b91db45e6cb380df1d9d67ca36718d8c840ba8758e4fe479be4ae6a2ca303d",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.76,
+      "peak_group_rss_kib": 338296,
+      "peak_process_rss_kib": 184476
+    },
+    {
+      "receipt": "equipment-drain-wrong-owner01-run.log.result.json",
+      "sha256": "8c33b960743419d1fba73ee789b066636a468eceecf888082a69dd11f3142c26",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 8.02,
+      "peak_group_rss_kib": 872432,
+      "peak_process_rss_kib": 872432
+    },
+    {
+      "receipt": "equipment-full-client01-build.log.result.json",
+      "sha256": "d16f711d5293f6dcd59d6b9b761df96a007ae8b9da26c24549a510cfc7ea2ac7",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 101.96,
+      "peak_group_rss_kib": 3499360,
+      "peak_process_rss_kib": 3339992
+    },
+    {
+      "receipt": "equipment-full-host01-build.log.result.json",
+      "sha256": "51a090214a5d3eb5cfe2073858c52e2be42942af577315dac774fc2eb1071f02",
+      "exit": 1,
+      "bounded_failure": null,
+      "elapsed_seconds": 164.34,
+      "peak_group_rss_kib": 1808972,
+      "peak_process_rss_kib": 1377592
+    },
+    {
+      "receipt": "equipment-full-host02-build.log.result.json",
+      "sha256": "7b293e1b92ff8fa206c80fe66707bbb9b35936b0d2023422ab01a83050fc42b3",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 161.8,
+      "peak_group_rss_kib": 1886328,
+      "peak_process_rss_kib": 1446200
+    },
+    {
+      "receipt": "equipment-full-host03-build.log.result.json",
+      "sha256": "f032c2d4abc2eccb917d6eb643af95b3a5ce458728863a2b14b462ab805c590b",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 28.63,
+      "peak_group_rss_kib": 1796532,
+      "peak_process_rss_kib": 1371820
+    },
+    {
+      "receipt": "equipment-guide-codec-build.log.result.json",
+      "sha256": "34ac937182e360f945d07114046d6d9b0cb87a91e6559532f0b6e03ffec4d8e5",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.01,
+      "peak_group_rss_kib": 294084,
+      "peak_process_rss_kib": 150500
+    },
+    {
+      "receipt": "equipment-legacy-read01-build.log.result.json",
+      "sha256": "a11773386ad5c6976bb3e38a8d81ed1b677306e990aeee8d9cc78c443ff1f9ec",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 2.76,
+      "peak_group_rss_kib": 331472,
+      "peak_process_rss_kib": 177752
+    },
+    {
+      "receipt": "equipment-legacy-read01-run.log.result.json",
+      "sha256": "1aaedf0746780aa12a984618ab208d79fa1a45ac08018b79ef3af23b03faa300",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.01,
+      "peak_group_rss_kib": 249528,
+      "peak_process_rss_kib": 249528
+    },
+    {
+      "receipt": "equipment-main-A-01-driver.log.result.json",
+      "sha256": "4bedfb87c2642c931f3c39db17b62717f001a23d381e7c8d5dc4a3efef9f2664",
+      "exit": 1,
+      "bounded_failure": null,
+      "elapsed_seconds": 14.29,
+      "peak_group_rss_kib": 1471112,
+      "peak_process_rss_kib": 1401708
+    },
+    {
+      "receipt": "equipment-main-A-02-driver.log.result.json",
+      "sha256": "0c638658047f79ccf41b6daff93c4b68fa04bc887b12f11cc96c695cd2334600",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 28.85,
+      "peak_group_rss_kib": 2564080,
+      "peak_process_rss_kib": 1643276
+    },
+    {
+      "receipt": "equipment-main-B-01-driver.log.result.json",
+      "sha256": "f845bfcda1e1f8a1a6a0862804d9eadf0ac76f8a9526c95866920924d9315737",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 28.09,
+      "peak_group_rss_kib": 2681116,
+      "peak_process_rss_kib": 1702964
+    },
+    {
+      "receipt": "equipment-main-C-01-driver.log.result.json",
+      "sha256": "a6c1dce6de744955e64c412db752bb8b53169e36600fd592f2245a4f9d874374",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 27.33,
+      "peak_group_rss_kib": 2992140,
+      "peak_process_rss_kib": 1701472
+    },
+    {
+      "receipt": "equipment-main-D-01-driver.log.result.json",
+      "sha256": "cfc9b4832fc237e2db8270fcd92f36e2bb12c7a4b490295df0f56cb32d22e5c0",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 30.35,
+      "peak_group_rss_kib": 2479536,
+      "peak_process_rss_kib": 1699328
+    },
+    {
+      "receipt": "equipment-namespace-fs01-build.log.result.json",
+      "sha256": "2fe9433c111a7fa8ca5b9754f89575d3f2f679c0780275b33d530d95c184392b",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.26,
+      "peak_group_rss_kib": 331768,
+      "peak_process_rss_kib": 178092
+    },
+    {
+      "receipt": "equipment-namespace-fs01-run.log.result.json",
+      "sha256": "7ec74bf089490cd20ddc922ab2cee1c1307d9d83a168a982edd208dcd67e89d6",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 0.25,
+      "peak_group_rss_kib": 300,
+      "peak_process_rss_kib": 300
+    },
+    {
+      "receipt": "equipment-probe-preflight-build.log.result.json",
+      "sha256": "69b63cf975915da2d896585eda74cf50da531a0743599262a2eaadf4897efe65",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 4.27,
+      "peak_group_rss_kib": 382060,
+      "peak_process_rss_kib": 226912
+    },
+    {
+      "receipt": "equipment-protocol-wip01-build.log.result.json",
+      "sha256": "312776e137d94aba0b00fe648411da1dfdf24242c3caed1e39a9f2ca57318146",
+      "exit": 1,
+      "bounded_failure": null,
+      "elapsed_seconds": 2.76,
+      "peak_group_rss_kib": 296916,
+      "peak_process_rss_kib": 149592
+    },
+    {
+      "receipt": "equipment-protocol-wip02-build.log.result.json",
+      "sha256": "0cd52b18fbb8d333a8e05b3aaf2428fbedf2c49d7c6c43b7a6218bfe4c3f03ed",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 2.76,
+      "peak_group_rss_kib": 304724,
+      "peak_process_rss_kib": 155052
+    },
+    {
+      "receipt": "equipment-protocol-wip02-run.log.result.json",
+      "sha256": "da4fa981bea3717f7abee192783a89eafa10e055e6b9fa0f92e298ebbcca5546",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 0.25,
+      "peak_group_rss_kib": 164,
+      "peak_process_rss_kib": 164
+    },
+    {
+      "receipt": "equipment-socket01-build.log.result.json",
+      "sha256": "8c7bf52b22f09a89567e3390728e95628d720d110f088a481eb69dba9fca7d9c",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.26,
+      "peak_group_rss_kib": 335600,
+      "peak_process_rss_kib": 182276
+    },
+    {
+      "receipt": "equipment-socket01-run.log.result.json",
+      "sha256": "ab49ce5df7626c38bcaab35b6ead29454c4db0b5c712520af228aacd79faf601",
+      "exit": 1,
+      "bounded_failure": null,
+      "elapsed_seconds": 12.03,
+      "peak_group_rss_kib": 1411432,
+      "peak_process_rss_kib": 1411432
+    },
+    {
+      "receipt": "equipment-socket02-build.log.result.json",
+      "sha256": "51d6d37b44d11ab5f5c45260228fbad38d0d219761421e90a37a3b8fc4690bbf",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.51,
+      "peak_group_rss_kib": 337404,
+      "peak_process_rss_kib": 183832
+    },
+    {
+      "receipt": "equipment-socket02-run.log.result.json",
+      "sha256": "26c26115d3b7b28fc7b678f3a451441d8d2797e07d3106081aa8835bb9f251bb",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 25.32,
+      "peak_group_rss_kib": 1411920,
+      "peak_process_rss_kib": 1411920
+    },
+    {
+      "receipt": "equipment-store-api01-build.log.result.json",
+      "sha256": "1daf03435bda3dd8b67ebc341332ef63eb7dcf88216f84476b73b269aaea312d",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.26,
+      "peak_group_rss_kib": 339408,
+      "peak_process_rss_kib": 186032
+    },
+    {
+      "receipt": "equipment-store-api01-run.log.result.json",
+      "sha256": "7861c256fea7df05647684a45eed87e8c5f512365a0853a78d1d9d216658ec95",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 2.01,
+      "peak_group_rss_kib": 211564,
+      "peak_process_rss_kib": 211564
+    },
+    {
+      "receipt": "equipment-store-wip01-build.log.result.json",
+      "sha256": "381d78bf9ac1be881308ce51da18ea5239b4179c65e9b6852db2647d4759677d",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 18.31,
+      "peak_group_rss_kib": 400732,
+      "peak_process_rss_kib": 207364
+    }
+  ],
+  "note": "All original failed logs and source checkpoints retained; commands/private paths omitted from this public summary."
+}

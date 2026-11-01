@@ -25,11 +25,11 @@ public sealed partial class FreshCombatQuestStore
    var changed=Enumerable.Range(0,after.Targets.Length).Where(i=>after.Targets[i]!=old.Targets[i]).ToArray();if(changed.Length!=1||after.Targets[changed[0]].Identity.EntityId!=receipt.EntityId)throw Conflict("generic_death_history_target_delta");
    var was=old.Targets[changed[0]];int damage=Math.Min(was.Hp,NewCombatPolicy.Damage);
    if(was.Hp<=0||was.Hp>NewCombatPolicy.Damage||m.Damage!=damage||target!=was with{Hp=0,Revision=was.Revision+1,DiedAtMilliseconds=m.ObservedAtMilliseconds}||after.LastAcceptedAttackAtMilliseconds!=m.ObservedAtMilliseconds||old.LastAcceptedAttackAtMilliseconds>=0&&m.ObservedAtMilliseconds-old.LastAcceptedAttackAtMilliseconds<750||previous.Position!=saved.Position)throw Conflict("generic_death_history_zero_crossing");
-   if(saved.Profile==OrdinaryPlayerLifeProfile)
+   if(IsOrdinaryLifeProfile(saved.Profile))
    {
     // Ordinary kills are validated against the exact historical owner/target pose root,
     // never the target source position or a current-epoch visual observation.
-    if(previous.Profile!=OrdinaryPlayerLifeProfile||previous.SchemaVersion!=12||saved.SchemaVersion!=12)throw Conflict("generic_ordinary_death_history_profile");
+    if(previous.Profile!=saved.Profile||previous.SchemaVersion!=SchemaFor(saved.Profile,true)||saved.SchemaVersion!=SchemaFor(saved.Profile,true))throw Conflict("generic_ordinary_death_history_profile");
     ValidateOrdinaryPoseShape(previous.OrdinaryPoses??throw Conflict("generic_ordinary_death_history_pose"),previous.Profile,old);
     ValidateOrdinaryHitHistory(directory,previous,saved);
     ValidateReceiptShape(m,false,ordinary:true);

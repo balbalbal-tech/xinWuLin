@@ -1,0 +1,54 @@
+{
+  "scope": "Unit/API/synthetic checks are not actual Main coverage",
+  "tests": [
+    {
+      "name": "Store API",
+      "checks": 79,
+      "scope": "fresh13 and old12 synthetic roots; seven fault points and five semantic tamper cases"
+    },
+    {
+      "name": "Actual legacy E5 readonly",
+      "checks": 6,
+      "scope": "complete historical schema12 root155 copied, Open/Read only, unchanged bytes"
+    },
+    {
+      "name": "Store carry API",
+      "checks": 21,
+      "scope": "trusted synthetic inputs through real persistence/core, not actual combat/quest UI"
+    },
+    {
+      "name": "Protocol",
+      "checks": 80,
+      "scope": "actual protocol source, synthetic packets"
+    },
+    {
+      "name": "Final Client state",
+      "checks": 208,
+      "scope": "final8bff state and135bea codec; lifecycle, unknown and Prepare+1 fences"
+    },
+    {
+      "name": "Wire codec",
+      "checks": 12,
+      "scope": "synthetic complete frames through actual Shared DLL"
+    },
+    {
+      "name": "Namespace filesystem",
+      "checks": 14,
+      "scope": "actual compiled production helper, isolated filesystem"
+    },
+    {
+      "name": "Retired equipment read",
+      "checks": 19,
+      "scope": "compiled production predicate synthetic cases"
+    }
+  ],
+  "powershell": {
+    "languageAssertions": 672,
+    "languageCases": 108,
+    "namespaceAssertions": 25,
+    "namespaceCases": 4,
+    "parserErrors": 0,
+    "sourceSha256": "8e9156b92874fbe71b0cbc3f47f0ea5d917549118941eba8cae24303127124b3",
+    "scope": "official workspace PowerShell7.6.9 Linux Parser/AST pure binding; no external launch, credential reads or Windows acceptance"
+  }
+}

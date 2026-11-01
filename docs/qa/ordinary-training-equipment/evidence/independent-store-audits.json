@@ -1,0 +1,1133 @@
+{
+  "audits": [
+    {
+      "source": "next-equipment-store/main-A02-store-safe-summary.json",
+      "sha256": "749d56f286537d313d8dfebdf6a644b2ae45354ce865eb825108804ba271f662",
+      "summary": {
+        "status": "ACTUAL_CREATOR_MAIN_A_STORE_PASS",
+        "sourcePrefix": null,
+        "completeChain": [
+          0,
+          3
+        ],
+        "newEquipmentActions": [],
+        "uniqueLifetimeClaimCount": 0,
+        "finalOwnedQuantity": 0,
+        "finalEquipped": false,
+        "allExistingTargetsUnchanged": true,
+        "hpXpLevelQuestsRewardsUnchanged": true,
+        "newCommits": [
+          {
+            "sequence": 0,
+            "aggregateSha256": "706c3104249be0311771c25016c3fdb7045c28bb6dc53e4c67ebeb237181908d",
+            "changedTopLevelFields": [],
+            "equipmentAction": null,
+            "equipmentRevision": 0,
+            "ownedQuantity": 0,
+            "equipped": false,
+            "mapId": 25,
+            "hp": 100
+          },
+          {
+            "sequence": 1,
+            "aggregateSha256": "7fe6c9548b826cc3b6b29051cf49b8852f81b27a96b28b0790cf4e4ecb6b2927",
+            "changedTopLevelFields": [
+              "connectionGeneration",
+              "killQuest",
+              "mapHashes",
+              "ordinaryPoses",
+              "position",
+              "storeRevision"
+            ],
+            "equipmentAction": null,
+            "equipmentRevision": 0,
+            "ownedQuantity": 0,
+            "equipped": false,
+            "mapId": 25,
+            "hp": 100
+          },
+          {
+            "sequence": 2,
+            "aggregateSha256": "a92b554f6a97b2a55f915cedd167086691a839f8b09551495a7f1c6e397bb10f",
+            "changedTopLevelFields": [
+              "genericRoot",
+              "storeRevision"
+            ],
+            "equipmentAction": null,
+            "equipmentRevision": 0,
+            "ownedQuantity": 0,
+            "equipped": false,
+            "mapId": 25,
+            "hp": 100
+          },
+          {
+            "sequence": 3,
+            "aggregateSha256": "3bff1ce36fc090f72919b06ea18da0d0b0a48384ee1f58f446d37f50fc5846da",
+            "changedTopLevelFields": [
+              "position",
+              "storeRevision"
+            ],
+            "equipmentAction": null,
+            "equipmentRevision": 0,
+            "ownedQuantity": 0,
+            "equipped": false,
+            "mapId": 25,
+            "hp": 100
+          }
+        ],
+        "verifiedRootMarkers": [
+          {
+            "label": "before-training-read",
+            "sequence": 3,
+            "aggregateSha256": "3bff1ce36fc090f72919b06ea18da0d0b0a48384ee1f58f446d37f50fc5846da"
+          },
+          {
+            "label": "after-training-read",
+            "sequence": 3,
+            "aggregateSha256": "3bff1ce36fc090f72919b06ea18da0d0b0a48384ee1f58f446d37f50fc5846da"
+          },
+          {
+            "label": "before-explicit-read",
+            "sequence": 3,
+            "aggregateSha256": "3bff1ce36fc090f72919b06ea18da0d0b0a48384ee1f58f446d37f50fc5846da"
+          },
+          {
+            "label": "after-explicit-read",
+            "sequence": 3,
+            "aggregateSha256": "3bff1ce36fc090f72919b06ea18da0d0b0a48384ee1f58f446d37f50fc5846da"
+          },
+          {
+            "label": "before-close",
+            "sequence": 3,
+            "aggregateSha256": "3bff1ce36fc090f72919b06ea18da0d0b0a48384ee1f58f446d37f50fc5846da"
+          },
+          {
+            "label": "after-close",
+            "sequence": 3,
+            "aggregateSha256": "3bff1ce36fc090f72919b06ea18da0d0b0a48384ee1f58f446d37f50fc5846da"
+          }
+        ],
+        "limits": [
+          "Store-only; boundary intervals and wire/NPC/UI behavior require separate evidence",
+          "No character names, private IDs, operation IDs, nonce or raw save payload published"
+        ],
+        "actualMainPassed": true,
+        "jointGatePassed": true,
+        "creationDirectoryRevisions": [
+          0,
+          2
+        ],
+        "creationDirectoryHashChainVerified": true,
+        "creationCareer": 2,
+        "newNamespace": "ordinary-training-equipment-v1",
+        "directoryNameCareerCharacterRootBindingVerified": true,
+        "readAndCloseBoundariesExactRootUnchanged": true,
+        "priorA01StartupFailurePreserved": true
+      }
+    },
+    {
+      "source": "next-equipment-store/main-B01-store-safe-summary.json",
+      "sha256": "262200fc35d07bc1890edff4a14c0f35043b8c74b7342a08925b8cf13732184c",
+      "summary": {
+        "status": "ACTUAL_MAIN_B_CLAIM_EQUIP_STORE_PASS",
+        "sourcePrefix": [
+          0,
+          3
+        ],
+        "completeChain": [
+          0,
+          7
+        ],
+        "newEquipmentActions": [
+          "Claim",
+          "Equip"
+        ],
+        "uniqueLifetimeClaimCount": 1,
+        "finalOwnedQuantity": 1,
+        "finalEquipped": true,
+        "allExistingTargetsUnchanged": true,
+        "hpXpLevelQuestsRewardsUnchanged": true,
+        "newCommits": [
+          {
+            "sequence": 4,
+            "aggregateSha256": "d22420d0d01daf047651b6e5083e34a05cdfdbf11f15c987425ba4483e8bf1e5",
+            "changedTopLevelFields": [
+              "connectionGeneration",
+              "killQuest",
+              "mapHashes",
+              "ordinaryPoses",
+              "position",
+              "storeRevision"
+            ],
+            "equipmentAction": null,
+            "equipmentRevision": 0,
+            "ownedQuantity": 0,
+            "equipped": false,
+            "mapId": 25,
+            "hp": 100
+          },
+          {
+            "sequence": 5,
+            "aggregateSha256": "d8222f3c5264621f06c8e307b5002941657933ef038d49961d0502fd825f459f",
+            "changedTopLevelFields": [
+              "genericRoot",
+              "storeRevision"
+            ],
+            "equipmentAction": null,
+            "equipmentRevision": 0,
+            "ownedQuantity": 0,
+            "equipped": false,
+            "mapId": 25,
+            "hp": 100
+          },
+          {
+            "sequence": 6,
+            "aggregateSha256": "6aa8252cd7c9c820a28660bf90e92aab6e39194d4896da2d9972cc1e2e87e883",
+            "changedTopLevelFields": [
+              "equipment",
+              "inventory",
+              "storeRevision"
+            ],
+            "equipmentAction": "Claim",
+            "equipmentRevision": 1,
+            "ownedQuantity": 1,
+            "equipped": false,
+            "mapId": 25,
+            "hp": 100
+          },
+          {
+            "sequence": 7,
+            "aggregateSha256": "563c2a7d3dd7af8878466612bf682232758fd81850055b7972693519fbe8226f",
+            "changedTopLevelFields": [
+              "equipment",
+              "storeRevision"
+            ],
+            "equipmentAction": "Equip",
+            "equipmentRevision": 2,
+            "ownedQuantity": 1,
+            "equipped": true,
+            "mapId": 25,
+            "hp": 100
+          }
+        ],
+        "verifiedRootMarkers": [
+          {
+            "label": "before-training-read",
+            "sequence": 5,
+            "aggregateSha256": "d8222f3c5264621f06c8e307b5002941657933ef038d49961d0502fd825f459f"
+          },
+          {
+            "label": "after-training-read",
+            "sequence": 5,
+            "aggregateSha256": "d8222f3c5264621f06c8e307b5002941657933ef038d49961d0502fd825f459f"
+          },
+          {
+            "label": "before-prepare-Claim",
+            "sequence": 5,
+            "aggregateSha256": "d8222f3c5264621f06c8e307b5002941657933ef038d49961d0502fd825f459f"
+          },
+          {
+            "label": "after-prepare-Claim",
+            "sequence": 5,
+            "aggregateSha256": "d8222f3c5264621f06c8e307b5002941657933ef038d49961d0502fd825f459f"
+          },
+          {
+            "label": "after-confirm-Claim",
+            "sequence": 6,
+            "aggregateSha256": "6aa8252cd7c9c820a28660bf90e92aab6e39194d4896da2d9972cc1e2e87e883"
+          },
+          {
+            "label": "before-prepare-Equip",
+            "sequence": 6,
+            "aggregateSha256": "6aa8252cd7c9c820a28660bf90e92aab6e39194d4896da2d9972cc1e2e87e883"
+          },
+          {
+            "label": "after-prepare-Equip",
+            "sequence": 6,
+            "aggregateSha256": "6aa8252cd7c9c820a28660bf90e92aab6e39194d4896da2d9972cc1e2e87e883"
+          },
+          {
+            "label": "after-confirm-Equip",
+            "sequence": 7,
+            "aggregateSha256": "563c2a7d3dd7af8878466612bf682232758fd81850055b7972693519fbe8226f"
+          },
+          {
+            "label": "before-explicit-read",
+            "sequence": 7,
+            "aggregateSha256": "563c2a7d3dd7af8878466612bf682232758fd81850055b7972693519fbe8226f"
+          },
+          {
+            "label": "after-explicit-read",
+            "sequence": 7,
+            "aggregateSha256": "563c2a7d3dd7af8878466612bf682232758fd81850055b7972693519fbe8226f"
+          },
+          {
+            "label": "before-close",
+            "sequence": 7,
+            "aggregateSha256": "563c2a7d3dd7af8878466612bf682232758fd81850055b7972693519fbe8226f"
+          },
+          {
+            "label": "after-close",
+            "sequence": 7,
+            "aggregateSha256": "563c2a7d3dd7af8878466612bf682232758fd81850055b7972693519fbe8226f"
+          },
+          {
+            "label": "before-owned-inventory-read",
+            "sequence": 7,
+            "aggregateSha256": "563c2a7d3dd7af8878466612bf682232758fd81850055b7972693519fbe8226f"
+          },
+          {
+            "label": "after-owned-inventory-read",
+            "sequence": 7,
+            "aggregateSha256": "563c2a7d3dd7af8878466612bf682232758fd81850055b7972693519fbe8226f"
+          },
+          {
+            "label": "after-bag-training-close",
+            "sequence": 7,
+            "aggregateSha256": "563c2a7d3dd7af8878466612bf682232758fd81850055b7972693519fbe8226f"
+          }
+        ],
+        "limits": [
+          "Store-only; boundary intervals and wire/NPC/UI behavior require separate evidence",
+          "No character names, private IDs, operation IDs, nonce or raw save payload published"
+        ],
+        "actualMainChecks": 84,
+        "jointGatePassed": true,
+        "wireCommitReceiptsMatchStoredCanonicalReceipts": true,
+        "readPrepareCloseInventoryBoundariesExactUnchanged": true,
+        "legitimateResumeCommits": [
+          4,
+          5
+        ],
+        "uniqueClaimCommit": 6,
+        "uniqueEquipCommit": 7,
+        "sourceWindow": "equipment-main-A-02 full0..3",
+        "mainWindow": "equipment-main-B-01"
+      }
+    },
+    {
+      "source": "next-equipment-store/main-C01-store-safe-summary.json",
+      "sha256": "5706469f93174eaefaf7981a19150d62733120f6325ab341ea72934d8fa52130",
+      "summary": {
+        "status": "ACTUAL_MAIN_C_RECONNECT_UNEQUIP_STORE_PASS",
+        "sourcePrefix": [
+          0,
+          7
+        ],
+        "completeChain": [
+          0,
+          10
+        ],
+        "newEquipmentActions": [
+          "Unequip"
+        ],
+        "uniqueLifetimeClaimCount": 1,
+        "finalOwnedQuantity": 1,
+        "finalEquipped": false,
+        "allExistingTargetsUnchanged": true,
+        "hpXpLevelQuestsRewardsUnchanged": true,
+        "newCommits": [
+          {
+            "sequence": 8,
+            "aggregateSha256": "47272bc5da3a5ce6eaa0162b05142f7e87fdbec14af5d475dc0ea9bd5e9c9190",
+            "changedTopLevelFields": [
+              "connectionGeneration",
+              "killQuest",
+              "mapHashes",
+              "ordinaryPoses",
+              "position",
+              "storeRevision"
+            ],
+            "equipmentAction": null,
+            "equipmentRevision": 2,
+            "ownedQuantity": 1,
+            "equipped": true,
+            "mapId": 25,
+            "hp": 100
+          },
+          {
+            "sequence": 9,
+            "aggregateSha256": "315e8645dbbe2e14f56a2072a87d9923f920a9926228819fee9374dd7e3e35e9",
+            "changedTopLevelFields": [
+              "genericRoot",
+              "storeRevision"
+            ],
+            "equipmentAction": null,
+            "equipmentRevision": 2,
+            "ownedQuantity": 1,
+            "equipped": true,
+            "mapId": 25,
+            "hp": 100
+          },
+          {
+            "sequence": 10,
+            "aggregateSha256": "f9ba3e23f48591b9065fc9371aa2850fd3812133775de5a8b40fb8984dd0bf56",
+            "changedTopLevelFields": [
+              "equipment",
+              "storeRevision"
+            ],
+            "equipmentAction": "Unequip",
+            "equipmentRevision": 3,
+            "ownedQuantity": 1,
+            "equipped": false,
+            "mapId": 25,
+            "hp": 100
+          }
+        ],
+        "verifiedRootMarkers": [
+          {
+            "label": "before-training-read",
+            "sequence": 9,
+            "aggregateSha256": "315e8645dbbe2e14f56a2072a87d9923f920a9926228819fee9374dd7e3e35e9"
+          },
+          {
+            "label": "after-training-read",
+            "sequence": 9,
+            "aggregateSha256": "315e8645dbbe2e14f56a2072a87d9923f920a9926228819fee9374dd7e3e35e9"
+          },
+          {
+            "label": "before-prepare-Unequip",
+            "sequence": 9,
+            "aggregateSha256": "315e8645dbbe2e14f56a2072a87d9923f920a9926228819fee9374dd7e3e35e9"
+          },
+          {
+            "label": "after-prepare-Unequip",
+            "sequence": 9,
+            "aggregateSha256": "315e8645dbbe2e14f56a2072a87d9923f920a9926228819fee9374dd7e3e35e9"
+          },
+          {
+            "label": "after-confirm-Unequip",
+            "sequence": 10,
+            "aggregateSha256": "f9ba3e23f48591b9065fc9371aa2850fd3812133775de5a8b40fb8984dd0bf56"
+          },
+          {
+            "label": "before-explicit-read",
+            "sequence": 10,
+            "aggregateSha256": "f9ba3e23f48591b9065fc9371aa2850fd3812133775de5a8b40fb8984dd0bf56"
+          },
+          {
+            "label": "after-explicit-read",
+            "sequence": 10,
+            "aggregateSha256": "f9ba3e23f48591b9065fc9371aa2850fd3812133775de5a8b40fb8984dd0bf56"
+          },
+          {
+            "label": "before-close",
+            "sequence": 10,
+            "aggregateSha256": "f9ba3e23f48591b9065fc9371aa2850fd3812133775de5a8b40fb8984dd0bf56"
+          },
+          {
+            "label": "after-close",
+            "sequence": 10,
+            "aggregateSha256": "f9ba3e23f48591b9065fc9371aa2850fd3812133775de5a8b40fb8984dd0bf56"
+          },
+          {
+            "label": "before-owned-inventory-read",
+            "sequence": 10,
+            "aggregateSha256": "f9ba3e23f48591b9065fc9371aa2850fd3812133775de5a8b40fb8984dd0bf56"
+          },
+          {
+            "label": "after-owned-inventory-read",
+            "sequence": 10,
+            "aggregateSha256": "f9ba3e23f48591b9065fc9371aa2850fd3812133775de5a8b40fb8984dd0bf56"
+          },
+          {
+            "label": "after-bag-training-close",
+            "sequence": 10,
+            "aggregateSha256": "f9ba3e23f48591b9065fc9371aa2850fd3812133775de5a8b40fb8984dd0bf56"
+          }
+        ],
+        "limits": [
+          "Store-only; boundary intervals and wire/NPC/UI behavior require separate evidence",
+          "No character names, private IDs, operation IDs, nonce or raw save payload published"
+        ],
+        "actualMainChecks": 73,
+        "jointGatePassed": true,
+        "wireCommitReceiptMatchesStoredCanonicalReceipt": true,
+        "readPrepareCloseInventoryBoundariesExactUnchanged": true,
+        "legitimateResumeCommits": [
+          8,
+          9
+        ],
+        "uniqueUnequipCommit": 10,
+        "sourceWindow": "equipment-main-B-01 full0..7",
+        "mainWindow": "equipment-main-C-01"
+      }
+    },
+    {
+      "source": "next-equipment-store/main-D01-store-safe-summary.json",
+      "sha256": "629555ebc05b3f55fae8252f0474f9ca2c9e39f59e192e2be074e907050a6210",
+      "summary": {
+        "status": "ACTUAL_MAIN_D_READONLY_RECONNECT_STORE_PASS",
+        "sourcePrefix": [
+          0,
+          10
+        ],
+        "completeChain": [
+          0,
+          12
+        ],
+        "newEquipmentActions": [],
+        "uniqueLifetimeClaimCount": 1,
+        "finalOwnedQuantity": 1,
+        "finalEquipped": false,
+        "allExistingTargetsUnchanged": true,
+        "hpXpLevelQuestsRewardsUnchanged": true,
+        "newCommits": [
+          {
+            "sequence": 11,
+            "aggregateSha256": "94b6ef87362d9f4d5de774049f8a2e0b09d200042bab4150aad0023da2c5ddbb",
+            "changedTopLevelFields": [
+              "connectionGeneration",
+              "killQuest",
+              "mapHashes",
+              "ordinaryPoses",
+              "position",
+              "storeRevision"
+            ],
+            "equipmentAction": null,
+            "equipmentRevision": 3,
+            "ownedQuantity": 1,
+            "equipped": false,
+            "mapId": 25,
+            "hp": 100
+          },
+          {
+            "sequence": 12,
+            "aggregateSha256": "02ac72013b1677ac426467d0dfaa4362da18f61043468bda4a4a8b9c616249f5",
+            "changedTopLevelFields": [
+              "genericRoot",
+              "storeRevision"
+            ],
+            "equipmentAction": null,
+            "equipmentRevision": 3,
+            "ownedQuantity": 1,
+            "equipped": false,
+            "mapId": 25,
+            "hp": 100
+          }
+        ],
+        "verifiedRootMarkers": [
+          {
+            "label": "before-training-read",
+            "sequence": 12,
+            "aggregateSha256": "02ac72013b1677ac426467d0dfaa4362da18f61043468bda4a4a8b9c616249f5"
+          },
+          {
+            "label": "after-training-read",
+            "sequence": 12,
+            "aggregateSha256": "02ac72013b1677ac426467d0dfaa4362da18f61043468bda4a4a8b9c616249f5"
+          },
+          {
+            "label": "before-explicit-read",
+            "sequence": 12,
+            "aggregateSha256": "02ac72013b1677ac426467d0dfaa4362da18f61043468bda4a4a8b9c616249f5"
+          },
+          {
+            "label": "after-explicit-read",
+            "sequence": 12,
+            "aggregateSha256": "02ac72013b1677ac426467d0dfaa4362da18f61043468bda4a4a8b9c616249f5"
+          },
+          {
+            "label": "before-close",
+            "sequence": 12,
+            "aggregateSha256": "02ac72013b1677ac426467d0dfaa4362da18f61043468bda4a4a8b9c616249f5"
+          },
+          {
+            "label": "after-close",
+            "sequence": 12,
+            "aggregateSha256": "02ac72013b1677ac426467d0dfaa4362da18f61043468bda4a4a8b9c616249f5"
+          },
+          {
+            "label": "before-owned-inventory-read",
+            "sequence": 12,
+            "aggregateSha256": "02ac72013b1677ac426467d0dfaa4362da18f61043468bda4a4a8b9c616249f5"
+          },
+          {
+            "label": "after-owned-inventory-read",
+            "sequence": 12,
+            "aggregateSha256": "02ac72013b1677ac426467d0dfaa4362da18f61043468bda4a4a8b9c616249f5"
+          },
+          {
+            "label": "after-bag-training-close",
+            "sequence": 12,
+            "aggregateSha256": "02ac72013b1677ac426467d0dfaa4362da18f61043468bda4a4a8b9c616249f5"
+          }
+        ],
+        "limits": [
+          "Store-only; boundary intervals and wire/NPC/UI behavior require separate evidence",
+          "No character names, private IDs, operation IDs, nonce or raw save payload published"
+        ],
+        "actualMainChecks": 62,
+        "jointGatePassed": true,
+        "allReadCloseInventoryBoundariesExactUnchanged": true,
+        "legitimateResumeCommits": [
+          11,
+          12
+        ],
+        "sourceWindow": "equipment-main-C-01 full0..10",
+        "mainWindow": "equipment-main-D-01"
+      }
+    },
+    {
+      "source": "next-equipment-store/socket02-store-safe-summary.json",
+      "sha256": "6aa9c02e476dc9c764aded5f3353b487c1ebb1346711b25f988366345e521b6f",
+      "summary": {
+        "status": "ACTUAL_FRESH_HOST_TCP_STORE_PASS_NOT_MAIN",
+        "sourcePrefix": null,
+        "completeChain": [
+          0,
+          14
+        ],
+        "newEquipmentActions": [
+          "Claim",
+          "Equip",
+          "Unequip",
+          "Equip"
+        ],
+        "uniqueLifetimeClaimCount": 1,
+        "finalOwnedQuantity": 1,
+        "finalEquipped": true,
+        "allExistingTargetsUnchanged": true,
+        "hpXpLevelQuestsRewardsUnchanged": true,
+        "newCommits": [
+          {
+            "sequence": 0,
+            "aggregateSha256": "94ab84efb910d276f8a2e60bbb0e235daf8d4fc399d99accae2ceecca4e51b05",
+            "changedTopLevelFields": [],
+            "equipmentAction": null,
+            "equipmentRevision": 0,
+            "ownedQuantity": 0,
+            "equipped": false,
+            "mapId": 25,
+            "hp": 100
+          },
+          {
+            "sequence": 1,
+            "aggregateSha256": "c057e599472e2b3fe179b74c3e6644f23218ef7040086ae3db3edfe897a117cc",
+            "changedTopLevelFields": [
+              "connectionGeneration",
+              "killQuest",
+              "mapHashes",
+              "ordinaryPoses",
+              "position",
+              "storeRevision"
+            ],
+            "equipmentAction": null,
+            "equipmentRevision": 0,
+            "ownedQuantity": 0,
+            "equipped": false,
+            "mapId": 25,
+            "hp": 100
+          },
+          {
+            "sequence": 2,
+            "aggregateSha256": "53f744d3b0cae76fc05ea727bb1a606d48fb691c61fc961343515fc5cedff0f7",
+            "changedTopLevelFields": [
+              "genericRoot",
+              "storeRevision"
+            ],
+            "equipmentAction": null,
+            "equipmentRevision": 0,
+            "ownedQuantity": 0,
+            "equipped": false,
+            "mapId": 25,
+            "hp": 100
+          },
+          {
+            "sequence": 3,
+            "aggregateSha256": "c026cf0a80a921b19d9228873e063efe6fea637748177bb0271ebf707b73ae86",
+            "changedTopLevelFields": [
+              "position",
+              "storeRevision"
+            ],
+            "equipmentAction": null,
+            "equipmentRevision": 0,
+            "ownedQuantity": 0,
+            "equipped": false,
+            "mapId": 25,
+            "hp": 100
+          },
+          {
+            "sequence": 4,
+            "aggregateSha256": "ed04c0ef509107237cc1250dace3c51642a482a818cbb0fc8390df99d39c0ec5",
+            "changedTopLevelFields": [
+              "equipment",
+              "inventory",
+              "storeRevision"
+            ],
+            "equipmentAction": "Claim",
+            "equipmentRevision": 1,
+            "ownedQuantity": 1,
+            "equipped": false,
+            "mapId": 25,
+            "hp": 100
+          },
+          {
+            "sequence": 5,
+            "aggregateSha256": "64457d9b48fc988dc3bca7d5257237f01b83aafa6efc1296a9746ddecaa11628",
+            "changedTopLevelFields": [
+              "position",
+              "storeRevision"
+            ],
+            "equipmentAction": null,
+            "equipmentRevision": 1,
+            "ownedQuantity": 1,
+            "equipped": false,
+            "mapId": 25,
+            "hp": 100
+          },
+          {
+            "sequence": 6,
+            "aggregateSha256": "0564e9d1db544282eec1fb0c1c1a7332f46d118e24bf45c6e8e6d3724b6f60db",
+            "changedTopLevelFields": [
+              "position",
+              "storeRevision"
+            ],
+            "equipmentAction": null,
+            "equipmentRevision": 1,
+            "ownedQuantity": 1,
+            "equipped": false,
+            "mapId": 25,
+            "hp": 100
+          },
+          {
+            "sequence": 7,
+            "aggregateSha256": "e2880f533b2bb26fc6f02322d4a65803d178aec4883beb47d41725c7049b96c6",
+            "changedTopLevelFields": [
+              "equipment",
+              "storeRevision"
+            ],
+            "equipmentAction": "Equip",
+            "equipmentRevision": 2,
+            "ownedQuantity": 1,
+            "equipped": true,
+            "mapId": 25,
+            "hp": 100
+          },
+          {
+            "sequence": 8,
+            "aggregateSha256": "51cccf865859967e258e463bae5a0f1bce4f5695d50f0ae1604873d1ed24702c",
+            "changedTopLevelFields": [
+              "position",
+              "storeRevision"
+            ],
+            "equipmentAction": null,
+            "equipmentRevision": 2,
+            "ownedQuantity": 1,
+            "equipped": true,
+            "mapId": 25,
+            "hp": 100
+          },
+          {
+            "sequence": 9,
+            "aggregateSha256": "cfdc205ddb48df5932bd1e64cf03ba3ffc8cf82adcd8b1062f0e36d917a6fccc",
+            "changedTopLevelFields": [
+              "position",
+              "storeRevision"
+            ],
+            "equipmentAction": null,
+            "equipmentRevision": 2,
+            "ownedQuantity": 1,
+            "equipped": true,
+            "mapId": 25,
+            "hp": 100
+          },
+          {
+            "sequence": 10,
+            "aggregateSha256": "7bc0f5f56f856c9c197fb8e703ca4a205b4fb7cf6893b7d68de14a34b84ec033",
+            "changedTopLevelFields": [
+              "equipment",
+              "storeRevision"
+            ],
+            "equipmentAction": "Unequip",
+            "equipmentRevision": 3,
+            "ownedQuantity": 1,
+            "equipped": false,
+            "mapId": 25,
+            "hp": 100
+          },
+          {
+            "sequence": 11,
+            "aggregateSha256": "5cd052329f245874905d1da8d1ecd56f026e86a73afbf25eae575d3ca236a750",
+            "changedTopLevelFields": [
+              "position",
+              "storeRevision"
+            ],
+            "equipmentAction": null,
+            "equipmentRevision": 3,
+            "ownedQuantity": 1,
+            "equipped": false,
+            "mapId": 25,
+            "hp": 100
+          },
+          {
+            "sequence": 12,
+            "aggregateSha256": "43fe889a02863a737584edd1edbe58e6e84765e6c5bbafdebb9de08aa8d597d8",
+            "changedTopLevelFields": [
+              "equipment",
+              "storeRevision"
+            ],
+            "equipmentAction": "Equip",
+            "equipmentRevision": 4,
+            "ownedQuantity": 1,
+            "equipped": true,
+            "mapId": 25,
+            "hp": 100
+          },
+          {
+            "sequence": 13,
+            "aggregateSha256": "7fed689e91e039626029d887110457803bc2d56fcec71d19a44c220883fb6e9c",
+            "changedTopLevelFields": [
+              "connectionGeneration",
+              "killQuest",
+              "mapHashes",
+              "ordinaryPoses",
+              "position",
+              "storeRevision"
+            ],
+            "equipmentAction": null,
+            "equipmentRevision": 4,
+            "ownedQuantity": 1,
+            "equipped": true,
+            "mapId": 25,
+            "hp": 100
+          },
+          {
+            "sequence": 14,
+            "aggregateSha256": "e53c8f20ab1305c5d5fb78fc51b20f593be9845a614c1e82f19e9253ea1be682",
+            "changedTopLevelFields": [
+              "genericRoot",
+              "storeRevision"
+            ],
+            "equipmentAction": null,
+            "equipmentRevision": 4,
+            "ownedQuantity": 1,
+            "equipped": true,
+            "mapId": 25,
+            "hp": 100
+          }
+        ],
+        "verifiedRootMarkers": [],
+        "limits": [
+          "Store-only; boundary intervals and wire/NPC/UI behavior require separate evidence",
+          "No character names, private IDs, operation IDs, nonce or raw save payload published"
+        ],
+        "actualTCPChecks": 178,
+        "normalMapEntries": [
+          1,
+          13
+        ],
+        "genericGenesisResume": [
+          2,
+          14
+        ],
+        "equipmentCommits": {
+          "Claim": [
+            4
+          ],
+          "Equip": [
+            7,
+            12
+          ],
+          "Unequip": [
+            10
+          ]
+        },
+        "verifiedMovingPreparePoseOnlyCommits": [
+          5,
+          8
+        ],
+        "naturalArrivalPoseOnlyCommits": [
+          6,
+          9
+        ],
+        "otherPoseOnlyCommits": [
+          3,
+          11
+        ],
+        "verifiedPoseObservations": [
+          {
+            "phase": "before-moving-prepare-Equip",
+            "sequence": 4,
+            "equipmentRevision": 1
+          },
+          {
+            "phase": "actual-moving-before-prepare-Equip",
+            "sequence": 4,
+            "equipmentRevision": 1
+          },
+          {
+            "phase": "after-moving-prepare-Equip",
+            "sequence": 5,
+            "equipmentRevision": 1
+          },
+          {
+            "phase": "natural-arrival-Equip",
+            "sequence": 6,
+            "equipmentRevision": 1
+          },
+          {
+            "phase": "before-moving-prepare-Unequip",
+            "sequence": 7,
+            "equipmentRevision": 2
+          },
+          {
+            "phase": "actual-moving-before-prepare-Unequip",
+            "sequence": 7,
+            "equipmentRevision": 2
+          },
+          {
+            "phase": "after-moving-prepare-Unequip",
+            "sequence": 8,
+            "equipmentRevision": 2
+          },
+          {
+            "phase": "natural-arrival-Unequip",
+            "sequence": 9,
+            "equipmentRevision": 2
+          }
+        ],
+        "priorFailedWindowPreserved": "equipment-socket01 (unique Claim already committed, no Equip); independent fresh branch, not source prefix"
+      }
+    },
+    {
+      "source": "next-equipment-store/socket01-failure-store-safe-summary.json",
+      "sha256": "6671c4f747de565c2cc920dd12fda6d07f836b38a2a495f7dd9a80bca034a752",
+      "summary": {
+        "status": "FAILED_TCP_WINDOW_TERMINAL_STORE_VERIFIED_NOT_OVERALL_PASS",
+        "sourcePrefix": null,
+        "completeChain": [
+          0,
+          5
+        ],
+        "newEquipmentActions": [
+          "Claim"
+        ],
+        "uniqueLifetimeClaimCount": 1,
+        "finalOwnedQuantity": 1,
+        "finalEquipped": false,
+        "allExistingTargetsUnchanged": true,
+        "hpXpLevelQuestsRewardsUnchanged": true,
+        "newCommits": [
+          {
+            "sequence": 0,
+            "aggregateSha256": "a3e8a31204d6b0989afe542becbcff9cf2ca2270761466584bfac4cf569f45d5",
+            "changedTopLevelFields": [],
+            "equipmentAction": null,
+            "equipmentRevision": 0,
+            "ownedQuantity": 0,
+            "equipped": false,
+            "mapId": 25,
+            "hp": 100
+          },
+          {
+            "sequence": 1,
+            "aggregateSha256": "5566bd62b213a0ca9fd5faf9a9a830537318531fedfa4ed9ac8ba5d216fa1de8",
+            "changedTopLevelFields": [
+              "connectionGeneration",
+              "killQuest",
+              "mapHashes",
+              "ordinaryPoses",
+              "position",
+              "storeRevision"
+            ],
+            "equipmentAction": null,
+            "equipmentRevision": 0,
+            "ownedQuantity": 0,
+            "equipped": false,
+            "mapId": 25,
+            "hp": 100
+          },
+          {
+            "sequence": 2,
+            "aggregateSha256": "cecb955f56a53d234bbed863d8492075a4ba1d3926e851368ca54e0360945c2d",
+            "changedTopLevelFields": [
+              "genericRoot",
+              "storeRevision"
+            ],
+            "equipmentAction": null,
+            "equipmentRevision": 0,
+            "ownedQuantity": 0,
+            "equipped": false,
+            "mapId": 25,
+            "hp": 100
+          },
+          {
+            "sequence": 3,
+            "aggregateSha256": "5afb0332acf032cedfcdcd157275cd4ef8e13dc6e29dea6d57f97a92411ba6c1",
+            "changedTopLevelFields": [
+              "position",
+              "storeRevision"
+            ],
+            "equipmentAction": null,
+            "equipmentRevision": 0,
+            "ownedQuantity": 0,
+            "equipped": false,
+            "mapId": 25,
+            "hp": 100
+          },
+          {
+            "sequence": 4,
+            "aggregateSha256": "785bd4e4ffddf2049273f71d8b9f4c5132dda50890687168655f086bb11ea60c",
+            "changedTopLevelFields": [
+              "equipment",
+              "inventory",
+              "storeRevision"
+            ],
+            "equipmentAction": "Claim",
+            "equipmentRevision": 1,
+            "ownedQuantity": 1,
+            "equipped": false,
+            "mapId": 25,
+            "hp": 100
+          },
+          {
+            "sequence": 5,
+            "aggregateSha256": "9aa69227313461c196f8f2225a992ce2eb23bce5c0317bfbeb7ef1300979b8d8",
+            "changedTopLevelFields": [
+              "position",
+              "storeRevision"
+            ],
+            "equipmentAction": null,
+            "equipmentRevision": 1,
+            "ownedQuantity": 1,
+            "equipped": false,
+            "mapId": 25,
+            "hp": 100
+          }
+        ],
+        "verifiedRootMarkers": [],
+        "limits": [
+          "Store-only; boundary intervals and wire/NPC/UI behavior require separate evidence",
+          "No character names, private IDs, operation IDs, nonce or raw save payload published"
+        ],
+        "windowResult": "FAIL after unique Claim, before Equip; NPC stop fixture did not establish required live-pose divergence",
+        "classification": "Actual fresh factory API and Host TCP, not Main/UI",
+        "noClaimRetryNeeded": true
+      }
+    },
+    {
+      "source": "next-equipment-store/final-equipment-drain6-store-safe-summary.json",
+      "sha256": "f60f4d8b2af50dd267251f9776e4d92cdc666d0a5e842d9530e7f5de5c02cfff",
+      "summary": {
+        "status": "SIX_ACTUAL_HOST_RETIRED_EQUIPMENT_DRAIN_STORE_PASS",
+        "scope": "six independent fresh factory API + actual Host TCP; not Main and not prefixes of A-D",
+        "allChainsVerified": true,
+        "eachOnlyGenesisMapEntryGenericGenesisAndOneTravel": true,
+        "allTerminalMap1EvenRejectedAdmission": true,
+        "noRootWritesAfterSoleTravel": true,
+        "allEquipmentInventoryEmpty": true,
+        "allHp100Xp0Level1TargetsSourceGenesisUnchanged": true,
+        "cases": [
+          {
+            "case": "read64",
+            "sent": 64,
+            "retiredReplies": 0,
+            "currentEntryAdmitted": true,
+            "disconnected": false,
+            "completeFreshChain": [
+              0,
+              3
+            ],
+            "finalMap": 1,
+            "equipmentCommits": 0,
+            "ownedQuantity": 0,
+            "slotEmpty": true,
+            "claimReceipts": 0,
+            "safeSummarySha256": "79f4ff3788eb358f04d3114e279587792d66e61f42bd4c19d6780c6c2c204d73"
+          },
+          {
+            "case": "read65",
+            "sent": 65,
+            "retiredReplies": 0,
+            "currentEntryAdmitted": false,
+            "disconnected": true,
+            "completeFreshChain": [
+              0,
+              3
+            ],
+            "finalMap": 1,
+            "equipmentCommits": 0,
+            "ownedQuantity": 0,
+            "slotEmpty": true,
+            "claimReceipts": 0,
+            "safeSummarySha256": "988627d5ab466aab721a5b58175c042fb7b93807ddf641628412a0991e86d9c5"
+          },
+          {
+            "case": "wrong-owner",
+            "sent": 1,
+            "retiredReplies": 0,
+            "currentEntryAdmitted": false,
+            "disconnected": true,
+            "completeFreshChain": [
+              0,
+              3
+            ],
+            "finalMap": 1,
+            "equipmentCommits": 0,
+            "ownedQuantity": 0,
+            "slotEmpty": true,
+            "claimReceipts": 0,
+            "safeSummarySha256": "91bbb16ac9dfc5c140f832f3793ac855ded69512c6270ca5805a50c58fb38a3f"
+          },
+          {
+            "case": "prepare",
+            "sent": 1,
+            "retiredReplies": 0,
+            "currentEntryAdmitted": false,
+            "disconnected": true,
+            "completeFreshChain": [
+              0,
+              3
+            ],
+            "finalMap": 1,
+            "equipmentCommits": 0,
+            "ownedQuantity": 0,
+            "slotEmpty": true,
+            "claimReceipts": 0,
+            "safeSummarySha256": "b34428ba7daa659acd2946ca52c7575f2fbd5309f2e765d210c1a7dee9e864f7"
+          },
+          {
+            "case": "confirm",
+            "sent": 1,
+            "retiredReplies": 0,
+            "currentEntryAdmitted": false,
+            "disconnected": true,
+            "completeFreshChain": [
+              0,
+              3
+            ],
+            "finalMap": 1,
+            "equipmentCommits": 0,
+            "ownedQuantity": 0,
+            "slotEmpty": true,
+            "claimReceipts": 0,
+            "safeSummarySha256": "3c5760ca8e8ea943a98f27e9497652cdd5dc632c36aeb86c22c70cf49fe7897c"
+          },
+          {
+            "case": "cancel",
+            "sent": 1,
+            "retiredReplies": 0,
+            "currentEntryAdmitted": false,
+            "disconnected": true,
+            "completeFreshChain": [
+              0,
+              3
+            ],
+            "finalMap": 1,
+            "equipmentCommits": 0,
+            "ownedQuantity": 0,
+            "slotEmpty": true,
+            "claimReceipts": 0,
+            "safeSummarySha256": "f457fb01f3ed7efe7028a0133bf71e5e80d578e12d685e607f36fb16ae652f1a"
+          }
+        ],
+        "limits": [
+          "Read64 admitted without retired replies then current Read barrier; five cases intentionally disconnect, after their one legitimate Travel is already durably committed",
+          "Only current bounded retired equipment drain cases; not broad map or nonempty inventory Travel coverage",
+          "No raw names/IDs/receipts/credentials/save payload published"
+        ]
+      }
+    }
+  ]
+}

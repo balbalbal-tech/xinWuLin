@@ -15,7 +15,7 @@ public partial class NewConfiguredWorldMain
   {
    if(exiting||!connection.Connected||!ready||!combatJoined||!NpcApproachAdmitted||!OrdinaryPlayerLifeAllowsAction||
       !PlayerHealthAllowsAction||PlayerHealthHeroDead||travelSent||pendingPortal is not null||queuedMove is not null||commandRevision is not null||
-      CharacterOpen||InventoryOpen||worldMap.IsOpen||manualLevel.IsOpen||questClient.IsOpen||quest1202.IsOpen||guide1203.IsOpen||GenericTalkOpen||
+      TrainingEquipmentOpen||CharacterOpen||InventoryOpen||worldMap.IsOpen||manualLevel.IsOpen||questClient.IsOpen||quest1202.IsOpen||guide1203.IsOpen||GenericTalkOpen||
       !npcView.IsOpen||npcClient.Pending is not null||npcClient.IsExpired||!ReferenceEquals(npcClient.Menu,menu)||
       !LobbyCurrent||lobbyWire?.EnteredWorld!=true||!ReferenceEquals(lobbyAdmittedCharacter,character)||ordinaryLifeCharacter!=characterId||
       CurrentNpcApproachOwner()!=owner||position!=contact)return false;
@@ -53,6 +53,15 @@ public partial class NewConfiguredWorldMain
    {
     if(!CharacterCurrent())return;
     CloseReadOnlyNpc();OpenCharacter(); // Existing entry rechecks SourceHudVisible and current ledger/life owner.
+   }));
+  }
+  if(trainingEquipmentNegotiated)
+  {
+   bool TrainingCurrent()=>Current()&&trainingEquipmentAuthenticated&&TrainingEquipmentContext is not null&&!trainingEquipment.OutcomeUnknown;
+   entries.Add(new("NewNpcTestTrainingEquipment","NEW · 训练水火棍（一次领取 / 武器登记）",TrainingCurrent,()=>
+   {
+    if(!TrainingCurrent())return;
+    CloseReadOnlyNpc();OpenTrainingEquipment(menu.Generation); // New independent Read, never source MenuToken as a mutation capability.
    }));
   }
   return entries.Count==0?null:entries;

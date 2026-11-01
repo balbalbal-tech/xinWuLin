@@ -5,7 +5,7 @@ namespace Jianxia2.Client.Business;
 public partial class NewConfiguredWorldMain
 {
  private NewConfiguredSourceHudView? sourceHud;
- private bool SourceHudVisible=>!CharacterOpen&&!InventoryOpen&&!exiting&&connection.Connected&&ready&&position is{} p&&mountedEpoch==p.MapEpoch&&!travelSent&&
+ private bool SourceHudVisible=>!TrainingEquipmentOpen&&!CharacterOpen&&!InventoryOpen&&!exiting&&connection.Connected&&ready&&position is{} p&&mountedEpoch==p.MapEpoch&&!travelSent&&
   !worldMap.IsOpen&&!npcView.IsOpen&&!manualLevel.IsOpen&&!questClient.IsOpen&&!quest1202.IsOpen&&!guide1203.IsOpen&&!GenericTalkOpen;
  private void CreateSourceHud(CanvasLayer canvas)
  {

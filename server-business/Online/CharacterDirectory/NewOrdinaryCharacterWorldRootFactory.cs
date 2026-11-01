@@ -17,14 +17,14 @@ internal sealed class NewOrdinaryCharacterWorldRootFactory:INewCharacterRootFact
   if(!Path.IsPathFullyQualified(policyFile)||!Path.IsPathFullyQualified(registryFile))throw new InvalidDataException("character_factory_absolute_inputs");
   _=catalog.RequirePlayable(start);this.catalog=catalog;this.start=start;this.policyFile=policyFile;this.registryFile=registryFile;population=populationIdentity;npc=npcIdentity;this.startup=startup;this.proximity=proximity;
   var policy=PinnedPolicy.Load(File.ReadAllBytes(policyFile));
-  var bytes=JsonSerializer.SerializeToUtf8Bytes(new{version=1,mode=NewOrdinaryCharacterDirectory.Profile,start,catalog=catalog.IdentitySha256,policy=policy.Sha256,registry=NewConfiguredJsonInput.SemanticIdentity(File.ReadAllBytes(registryFile),32),population,npc,quests=startup.Identity});
+  var bytes=JsonSerializer.SerializeToUtf8Bytes(new{version=1,mode=NewOrdinaryCharacterDirectory.Profile,start,catalog=catalog.IdentitySha256,policy=policy.Sha256,registry=NewConfiguredJsonInput.SemanticIdentity(File.ReadAllBytes(registryFile),32),population,npc,quests=startup.Identity,trainingEquipment=NewTrainingEquipmentProtocol.Mode,trainingPolicy=NewTrainingEquipmentProtocol.PolicySha256});
   Identity=Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
  }
  public NewCharacterRootDescriptor Create(string directory,OrdinaryGenericFreshCreationPolicy creation)
  {
   RequireNamed(creation);if(Directory.Exists(directory)||File.Exists(directory))throw new InvalidDataException("character_factory_fresh_only");
   using var save=World(directory,creation);var state=save.Aggregate.Read();
-  if(state.DerivedLevel!=1||state.TotalExperience!=0||state.PlayerLife?.Hp!=100||state.PlayerLife.LifeSequence!=1||state.Inventory.Count!=0||state.GenericRoot is not null)throw new InvalidDataException("character_factory_fresh_genesis");
+  if(state.DerivedLevel!=1||state.TotalExperience!=0||state.PlayerLife?.Hp!=100||state.PlayerLife.LifeSequence!=1||state.Inventory.Count!=0||state.GenericRoot is not null||state.Equipment is not{ClaimReceipt:null,WeaponItemKey:null,Revision:0}||!state.Equipment.Operations.IsEmpty)throw new InvalidDataException("character_factory_fresh_genesis");
   return Describe(save,creation);
  }
  public NewCharacterRootDescriptor Inspect(string directory,OrdinaryGenericFreshCreationPolicy creation)
@@ -34,7 +34,7 @@ internal sealed class NewOrdinaryCharacterWorldRootFactory:INewCharacterRootFact
   RequireExisting(directory,creation);var save=World(directory,creation);
   try{return new Session(save,Describe(save,creation));}catch{save.Dispose();throw;}
  }
- NewConfiguredManualLevelWorldSave World(string directory,OrdinaryGenericFreshCreationPolicy creation)=>new(directory,catalog,start,policyFile,registryFile,population,npc,startup,creation,proximity);
+ NewConfiguredManualLevelWorldSave World(string directory,OrdinaryGenericFreshCreationPolicy creation)=>new(directory,catalog,start,policyFile,registryFile,population,npc,startup,creation,proximity,trainingEquipment:true);
  static void RequireNamed(OrdinaryGenericFreshCreationPolicy creation){if(!creation.Named)throw new InvalidDataException("character_factory_named_only");}
  static void RequireExisting(string directory,OrdinaryGenericFreshCreationPolicy creation){RequireNamed(creation);if(!Directory.Exists(directory)||!File.Exists(Path.Combine(directory,NewConfiguredManualLevelWorldSave.Marker)))throw new InvalidDataException("character_factory_complete_existing_only");}
  static NewCharacterRootDescriptor Describe(NewConfiguredManualLevelWorldSave save,OrdinaryGenericFreshCreationPolicy creation)

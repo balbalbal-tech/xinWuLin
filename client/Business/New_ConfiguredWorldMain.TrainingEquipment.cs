@@ -1,0 +1,97 @@
+using Godot;
+using Jianxia2.Client.Networking;
+using Jianxia2.Client.UI;
+using Jianxia2.Shared;
+using Jianxia2.Shared.ConfiguredWorld;
+namespace Jianxia2.Client.Business;
+public partial class NewConfiguredWorldMain
+{
+ private readonly NewTrainingEquipmentClientState trainingEquipment=new();
+ private NewTrainingEquipmentView? trainingEquipmentView;
+ private bool trainingEquipmentNegotiated,trainingEquipmentAuthenticated;
+ private long? trainingEquipmentNpcGeneration;
+ private bool trainingEquipmentUnknownNotified;
+ private bool TrainingEquipmentOpen=>trainingEquipment.IsOpen;
+ private string? RequestedTrainingEquipmentMode=>options is{OrdinaryLobbyEnabled:true,ManualLevelEnabled:true,All31CombatEnabled:true,FieldAiEnabled:false}?NewTrainingEquipmentProtocol.Mode:null;
+ private NewTrainingEquipmentClientContext? TrainingEquipmentContext
+ {
+  get
+  {
+   if(!trainingEquipmentNegotiated||exiting||!connection.Connected||!ready||!combatJoined||travelSent||mountedEpoch!=position?.MapEpoch||position is not{} p||!OrdinaryLifeWorldCurrent||!ordinaryLife.WorldAdmitted||!ordinaryLife.CanAct||ordinaryLife.State is not{} life||!LobbyCurrent||lobbyWire?.EnteredWorld!=true||lobbyAdmittedCharacter is not{} character||character.CharacterId!=ordinaryLifeCharacter||life.Scope.CharacterId!=character.CharacterId||life.Scope.ConnectionGeneration!=guideServerGeneration||guideServerGeneration<=0)return null;
+   var lease=connection.CaptureReceiveLease();if(!lease.CanDrain)return null;
+   return new(connection,generation,lease.Generation,new(character.CharacterId,guideServerGeneration,p.ClientMapId,p.MapEpoch,p.Revision,life.LifeSequence));
+  }
+ }
+ private void AdmitTrainingEquipmentJoin(NewConfiguredWorldJoinResult join)
+ {
+  if(join.TrainingEquipmentMode is not null&&(RequestedTrainingEquipmentMode!=NewTrainingEquipmentProtocol.Mode||join.TrainingEquipmentMode!=NewTrainingEquipmentProtocol.Mode||!defaultGenericNegotiated))throw new InvalidDataException("training_equipment_join_mode");
+  trainingEquipment.Invalidate();trainingEquipmentAuthenticated=false;trainingEquipmentNegotiated=join.TrainingEquipmentMode==NewTrainingEquipmentProtocol.Mode;
+ }
+ private bool TrainingClaimContact()
+ {
+  if(TrainingEquipmentContext is not{} c||c.Owner.Map!=NewTrainingEquipmentProtocol.TrainingNpcMap||commandRevision is not null||queuedMove is not null||position is not{} p)return false;
+  var n=roster.SingleOrDefault(x=>x.Alive&&x.Entity.IsNpc&&x.Entity.EntityId==NewTrainingEquipmentProtocol.TrainingNpcEntity&&x.Entity.SourceId==NewTrainingEquipmentProtocol.TrainingNpcSpawn&&x.Entity.PrototypeId==NewTrainingEquipmentProtocol.TrainingNpcPrototype&&x.Entity.ClientMapId==NewTrainingEquipmentProtocol.TrainingNpcMap&&x.Entity.SourceRecordSha256==NewTrainingEquipmentProtocol.TrainingNpcSourceRowSha256&&x.Entity.SourceTable=="creature_spawn");
+  if(n is null)return false;double dx=p.X-n.Entity.X,dz=p.Z-n.Entity.Z;return double.IsFinite(dx)&&double.IsFinite(dz)&&dx*dx+dz*dz<=NewTrainingEquipmentProtocol.TrainingNpcContactDistance*NewTrainingEquipmentProtocol.TrainingNpcContactDistance;
+ }
+ private void RequestTrainingInventoryRead()
+ {
+  if(!InventoryOpen||inventoryState.Status!="Confirmed"||TrainingEquipmentContext is not{} c||!trainingEquipmentAuthenticated)return;
+  if(trainingEquipment.ReadBackground(c) is{} request)SendTrainingEquipment(request);
+ }
+ private void OpenTrainingEquipmentFromInventory()
+ {
+  if(!InventoryOpen||inventoryState.Status!="Confirmed"||TrainingEquipmentContext is not{} c||trainingEquipment.Display(c) is not{Claimed:true,OwnedQuantity:1} equipment||inventoryState.Display(InventoryOwner) is not{} bag||bag.Scope.StoreRevision!=equipment.StoreRevision||bag.Scope.AggregateSha256!=equipment.AggregateSha256||bag.Scope.InventorySha256!=equipment.InventorySha256)return;
+  inventoryView!.Close();OpenTrainingEquipment();
+ }
+ private void OpenTrainingEquipment(long? sourceNpcGeneration=null)
+ {
+  if(!SourceHudVisible||TrainingEquipmentContext is not{} c||!trainingEquipmentAuthenticated||trainingEquipment.OutcomeUnknown||commandRevision is not null||queuedMove is not null)return;
+  CancelClickAttack();CancelNpcApproach();ClearBasicAttackSelection();pendingPortal=null;CloseNpc();worldMap.Close();
+  trainingEquipmentNpcGeneration=sourceNpcGeneration;
+  var request=trainingEquipment.Open(c);if(request is null)return;
+  if(trainingEquipmentView is null){trainingEquipmentView=new(){Name="ConfiguredTrainingEquipment"};inventoryCanvas.AddChild(trainingEquipmentView);}
+  RefreshTrainingEquipment();SendTrainingEquipment(request);
+ }
+ private void CloseTrainingEquipment(bool notify=true)
+ {
+  trainingEquipmentNpcGeneration=null;var request=trainingEquipment.Close(TrainingEquipmentContext,notify);trainingEquipmentView?.Retire();if(request is not null)SendTrainingEquipment(request);
+ }
+ private void RetireTrainingEquipmentSession()
+ {trainingEquipment.Invalidate();trainingEquipmentView?.Retire();trainingEquipmentAuthenticated=false;trainingEquipmentNegotiated=false;trainingEquipmentUnknownNotified=false;}
+ private void RefreshTrainingEquipment()
+ {
+  var c=TrainingEquipmentContext;
+  if(trainingEquipmentNegotiated&&!trainingEquipmentAuthenticated&&c is not null){trainingEquipment.Authenticate(c,NewTrainingEquipmentProtocol.PolicySha256);trainingEquipmentAuthenticated=true;}
+  if(trainingEquipment.IsOpen&&trainingEquipmentNpcGeneration is{} npcGeneration&&!roster.Any(n=>n.Alive&&n.Generation==npcGeneration&&n.Entity.EntityId==NewTrainingEquipmentProtocol.TrainingNpcEntity))CloseTrainingEquipment();
+  trainingEquipment.Tick(c);
+  if(trainingEquipment.OutcomeUnknown&&!trainingEquipmentUnknownNotified){trainingEquipmentUnknownNotified=true;status.Text="训练装备提交结果未知：本会话已锁定。请使用重新连接后读取最终存档，不要重复领取或装备。";}
+  if(trainingEquipmentView is null)return;
+  long own=trainingEquipment.ViewGeneration;
+  bool Current()=>own==trainingEquipment.ViewGeneration&&trainingEquipment.IsOpen&&TrainingEquipmentContext is{} now&&now==c;
+  trainingEquipmentView.Present(trainingEquipment.IsOpen,own,trainingEquipment.Status,trainingEquipment.Display(c),c is not null&&!trainingEquipment.Pending&&!trainingEquipment.OutcomeUnknown,
+   trainingEquipment.CanPrepare(c,NewTrainingEquipmentAction.Claim,TrainingClaimContact()),trainingEquipment.CanPrepare(c,NewTrainingEquipmentAction.Equip,false),trainingEquipment.CanPrepare(c,NewTrainingEquipmentAction.Unequip,false),trainingEquipment.CanConfirm(c),trainingEquipment.PromptAction,
+   ()=>{if(Current()&&c is not null&&trainingEquipment.Read(c) is{} request)SendTrainingEquipment(request);},
+   action=>{if(Current()&&c is not null&&trainingEquipment.Prepare(c,action,TrainingClaimContact(),NewTrainingEquipmentProtocol.TrainingNpcEntity) is{} request)SendTrainingEquipment(request);},
+   ()=>{if(Current()&&c is not null&&trainingEquipment.Confirm(c,own) is{} request)SendTrainingEquipment(request);},()=>{if(Current())CloseTrainingEquipment();});
+ }
+ private async void SendTrainingEquipment(NewTrainingEquipmentRequest request)
+ {
+  var transport=connection;int local=generation;var receive=transport.CaptureReceiveLease();int outcome=-1;
+  try
+  {
+   await transport.SendPacketObservedAsync(new Packet(NewTrainingEquipmentProtocol.Request,NewTrainingEquipmentProtocol.EncodeRequest(request)),CancellationToken.None,value=>Interlocked.Exchange(ref outcome,(int)value));
+   if(!ReferenceEquals(transport,connection)||local!=generation||!connection.IsReceiveGeneration(receive.Generation))return;
+   if(Volatile.Read(ref outcome)!=(int)GameConnection.BinaryWriteOutcome.SocketWriteCompleted||!transport.Connected)throw new IOException("training_equipment_write_unknown");
+  }
+  catch(Exception e)when(NewConfiguredWorldClientInputs.IsRecoverable(e))
+  {if(ReferenceEquals(transport,connection)&&local==generation){trainingEquipment.TransportFailed(request.RequestId);trainingEquipmentView?.Retire();status.Text="训练装备连接结果未确认；不会自动重发："+e.Message;}}
+ }
+ private void ReceiveTrainingEquipmentOrOther(NewKillTaskInboundLease captured,Packet packet)
+ {
+  if(packet.Opcode!=NewTrainingEquipmentProtocol.Reply){ReceiveInventoryOrOther(captured,packet);return;}
+  if(!trainingEquipmentNegotiated)throw new InvalidDataException("training_equipment_reply_not_negotiated");
+  if(!ReferenceEquals(captured.Transport,connection)||captured.LocalGeneration!=generation||!connection.IsReceiveGeneration(captured.ReceiveGeneration))return;
+  var reply=NewTrainingEquipmentProtocol.DecodeReply(packet.Payload);trainingEquipment.Receive(reply,TrainingEquipmentContext);RefreshTrainingEquipment();
+  if(reply.Accepted&&reply.Code=="committed")manualLevel.RequestRefresh();
+ }
+}

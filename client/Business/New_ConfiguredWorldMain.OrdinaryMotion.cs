@@ -40,7 +40,7 @@ public partial class NewConfiguredWorldMain
  }
  private void ReceiveMotionInventoryOrOther(NewKillTaskInboundLease captured,Packet packet)
  {
-  if(packet.Opcode!=NewConfiguredOrdinaryMotionTransport.Frame){ReceiveInventoryOrOther(captured,packet);return;}
+  if(packet.Opcode!=NewConfiguredOrdinaryMotionTransport.Frame){ReceiveTrainingEquipmentOrOther(captured,packet);return;}
   var receive=new NewMotionReceiveLease(captured.Transport,captured.LocalGeneration,captured.ReceiveGeneration);
   if(!ReferenceEquals(captured.Transport,connection)||captured.LocalGeneration!=generation||!connection.Connected||!connection.IsReceiveGeneration(captured.ReceiveGeneration)||!ordinaryMotionWire.Matches(receive))return;
   EnsureOrdinaryMotionActor();

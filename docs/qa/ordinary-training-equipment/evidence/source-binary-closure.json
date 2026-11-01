@@ -1,0 +1,247 @@
+{
+  "base": "d75b52497a0c51fb625abb01c8f17d799f3ffbb3",
+  "sources": [
+    {
+      "path": "server-business/Online/CharacterDirectory/NewOrdinaryCharacterWorldRootFactory.cs",
+      "sha256": "63dc3944b1723e9f67decf688abedd01959113208142101a2c22dd6d0b6fc2a9",
+      "bytes": 4739,
+      "baseSha256": "72ac5f0bbccce16b9517b779b5cfa61969e8a263ad8109c92a7ead7fcf64d911"
+    },
+    {
+      "path": "server-business/Online/ManualLevelSessionOnline.cs",
+      "sha256": "7d8b97a8758ded88572c817b0eae496184a8bb3d941b6de8ff51bf7ebbafec32",
+      "bytes": 8434,
+      "baseSha256": "cdfd2933d722d8320f040b0fdf4114fa7ab1af4721c2069045c015a0d94c4942"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredManualLevelWorldSave.cs",
+      "sha256": "731d12708efe778f02fe764e33c0fbeb90bf2fd0d02d617ad405a214d59dcff4",
+      "bytes": 23091,
+      "baseSha256": "b97c27905d392c17837838941501646a4af6176e3236e9a6ee44214795d75ec6"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldEntry.cs",
+      "sha256": "6ba3e49b7c1d306192dab9cbaac4923d8a3d43b9536db4a88f5b895680026375",
+      "bytes": 29046,
+      "baseSha256": "f582e32b5f598110766d537683310333ea4978bf9b4e3f7703daa59ca8366798"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldHost.cs",
+      "sha256": "bb122de182a830147ea2d90f4eecb862b4f3a8c5fb6ec2c23437c1e5e6327482",
+      "bytes": 85222,
+      "baseSha256": "b4fc6f7ae7f3706d173f04d6f7fde91191edeb517adff7a7024a9c10f097423f"
+    },
+    {
+      "path": "server-business/Online/TrainingEquipment/NewTrainingEquipmentSession.cs",
+      "sha256": "db5409a0faa4d19511b6485b1822ba56844f0a22861baeb5f5d01debd8fd88c6",
+      "bytes": 11304,
+      "baseSha256": null
+    },
+    {
+      "path": "shared/New_ConfiguredWorldContract.cs",
+      "sha256": "18aa3fdfb6392ec694eec79477d96a50c8d1290fbc3956eef32c574bc3895cbf",
+      "bytes": 9091,
+      "baseSha256": "b36062555f2bb9883a9e5999e0532053630c0336cf99b8b92b5cb60ea69aae80"
+    },
+    {
+      "path": "shared/New_TrainingEquipmentProtocol.cs",
+      "sha256": "135bea61350f1e8ce1ab04c4c0bd8341acac128e46f7a0011a7b1cda1d884e82",
+      "bytes": 7250,
+      "baseSha256": null
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/Contracts.cs",
+      "sha256": "d17390713cc4ff0c0e47c3e5a79d2f6fbc27efe1a6cd43392c57c28a2c15475e",
+      "bytes": 4891,
+      "baseSha256": "9b6ada9a17c770425f50abc0e4837a503c4bae76551a972311542c406f6fdff4"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/FreshCombatQuestStore.cs",
+      "sha256": "14978f4dcf255c4273a2a55f03ae2a2e034f317a4664194450d14a430edc43f9",
+      "bytes": 50882,
+      "baseSha256": "4c38595d3078478efd46a3887351fcb74ca2ae99d9a2a19151f8064144c52e28"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/GenericTalkFamilyFreshProfile.cs",
+      "sha256": "4902a22ddda6fa4213c0165c54be3edc77d7fe036730ebd747d94cdbb832781e",
+      "bytes": 5944,
+      "baseSha256": "2fad6ac9c1ff4bc61bea002c12999752706c12b4e4560efb7697117b4397ae9d"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryGenericFreshCreation.cs",
+      "sha256": "8887b79baf9c678f7d15c94ff7691c40d8f271244f0498693909dc71bb57f2ea",
+      "bytes": 2963,
+      "baseSha256": "59d2c368a8472adb866705f1818922086b2dc1d7fcae9d5bd144c6664e15f788"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryPlayerLife.cs",
+      "sha256": "6d051ea4f6b1dccd53ce13491a9c3c4bc518f888d4c39dbb145a7d24a7e80491",
+      "bytes": 9566,
+      "baseSha256": "646307cfbce8ebb018c6a2b44fe0b8472c668a532f239ea00ff46dd868ea55ad"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryTargetPoses.cs",
+      "sha256": "ce90f43f7d3e2e22529ee7548a43357fa38e7a177a7c860c2590aa13829ee13a",
+      "bytes": 14119,
+      "baseSha256": "c3bb3f6d13bd13ac4f7fa3abcd92a09a264c361aa3e696b5b7bf2f656026f9a0"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/RootDeathHistory.cs",
+      "sha256": "8b9dfd3234bc6bfefd69126ec872b8c02ab6e4d6227a041092b237fa71ecbd20",
+      "bytes": 7339,
+      "baseSha256": "6884fd018ba7027e007927fe7dd30260a88eadbdee797a425fbd0bc70c0bd58c"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/TrainingEquipment.cs",
+      "sha256": "c8b0724fe40b9c3e7bc46cbcd8835d8ea33747bd80115ae7b1f14f8126bbc205",
+      "bytes": 9816,
+      "baseSha256": null
+    },
+    {
+      "path": "client/Business/NewTrainingEquipmentClientState.cs",
+      "sha256": "8bff6b74b9fdeca94dcc2c3156ed3464612f2855739fb5434a5e49a263764129",
+      "bytes": 13883
+    },
+    {
+      "path": "client/Business/New_ConfiguredManualLevelClient.cs",
+      "sha256": "0d8d3109e251ccb993cafe5fef0a15fba4e06bd0adf50569f5df3036aff97265",
+      "bytes": 9308
+    },
+    {
+      "path": "client/Business/New_ConfiguredManualLevelClientState.cs",
+      "sha256": "3ebd2b928037f54409796b2634eee69fa5f0e7ab330d9171ce0dc7df28a7968b",
+      "bytes": 14666
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.BasicAttack.cs",
+      "sha256": "5630d51179269ea9834bdd292292b94d91d547165eccc76f30e07a29d3ebb047",
+      "bytes": 5181
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.DefaultGeneric.cs",
+      "sha256": "872d823f404d8b36f2dc5e595f928914ee863f97b77fd130c86998de3ad75b77",
+      "bytes": 5536
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.Inventory.cs",
+      "sha256": "ca83c436b312c993463459b31a4bc0164c23e8da758bb6abe4c0377c866ecf1f",
+      "bytes": 5301
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.Lobby.cs",
+      "sha256": "aa192e91d14cffd331d7aaa225eb5217286b623e6dbc42591aebfbcb35a05f73",
+      "bytes": 11263
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.NpcApproach.cs",
+      "sha256": "604b9ca1ba07d9e0350f0cc43c90f68b87b26136a95eb573cff6f32b8a5638c1",
+      "bytes": 8036
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.NpcTestEntries.cs",
+      "sha256": "7e922896d5ea521f956fbced0ff038479583d9e5c1be99d60a8c339b182186f9",
+      "bytes": 4194
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.OrdinaryMotion.cs",
+      "sha256": "315eff63e1f0c37b4e572b3888ce0f36412f9496b764e25cc66675d887e4b8e0",
+      "bytes": 4199
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.SourceHud.cs",
+      "sha256": "095e029a7de6d96446781d313c41c107a3362c4b8ab0c91d9703eff84e7051c9",
+      "bytes": 2231
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.TrainingEquipment.cs",
+      "sha256": "d6d5b8d5a1005eee85572f98ff9537c87a7d841a9d03ab4e04adee85450b7a76",
+      "bytes": 8760
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.cs",
+      "sha256": "4cf1444620270b4eaace6cc5dfc1bb56200571739b2b488c0498abe6a2fb9097",
+      "bytes": 57107
+    },
+    {
+      "path": "client/UI/NewConfiguredNpcReadView.cs",
+      "sha256": "86897159fa6c3c38863252081d7d43616845fdb1e095d9c19b6411a663ef516e",
+      "bytes": 11032
+    },
+    {
+      "path": "client/UI/NewConfiguredSourceInventoryView.cs",
+      "sha256": "2d6ed5b75263abd40caff498e05ccc4b8187febbf0c55b307a59a7f385fbd6b9",
+      "bytes": 10261
+    },
+    {
+      "path": "client/UI/NewManualLevelView.cs",
+      "sha256": "2ff6c96cc6c9af016546a0b5a966c40a0c0cac61915bb3aec896bf1b0dc74501",
+      "bytes": 4650
+    },
+    {
+      "path": "client/UI/NewManualLevelViewModel.cs",
+      "sha256": "ee98f4db0f18c670fb4caf60d1e5fe3c51962a3248c8d4390c714a6edda5bf70",
+      "bytes": 6639
+    },
+    {
+      "path": "client/UI/NewTrainingEquipmentView.cs",
+      "sha256": "d1ead686659aeec5679aed56d2b9f3f9706802083e7e7990f76e52616ac402f2",
+      "bytes": 4136
+    },
+    {
+      "path": "scripts/Start-ConfiguredWorld.ps1",
+      "sha256": "8e9156b92874fbe71b0cbc3f47f0ea5d917549118941eba8cae24303127124b3",
+      "baseSha256": "ff055b7cc0b6790a87509aa3c1f0e924211735318b5955ecc9f1b117430134b0"
+    }
+  ],
+  "manifests": [
+    {
+      "path": "next-equipment-host/source-manifest.json",
+      "sha256": "b15d82b62709ebec48bd6aec1ea96d995d1a5cb95a980708a24ee371391242b7"
+    },
+    {
+      "path": "next-equipment-store/source-manifest.json",
+      "sha256": "81ace1781067d0e4b393ca921203e985d429392129a9bb5b47200f061de72f48"
+    },
+    {
+      "path": "next-equipment-client/source-manifest.json",
+      "sha256": "0f184bf63c999b7c684b35fd4eeca7c65308677113b9d653bcabcb3ed9358ae2"
+    },
+    {
+      "path": "next-equipment-host/launch-manifest.json",
+      "sha256": "093419053fda70f28255387db7cb36a0e734b4e25749df2b717ef76c877894dc"
+    }
+  ],
+  "finalPins": {
+    "exit": 0,
+    "checkpointSha256": "a9cb29810cc526e0b802b28efa6f32786bb00ac3acc2864ccf45764d486c2e23",
+    "pins": {
+      "client": {
+        "path": "qa-current/equipment-candidate-retry1/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+        "sha256": "50d79f1354c52d92504d2e5a7d6a0fe498ef58bf5ce6afc176b4679ba8962fbd",
+        "bytes": 18592768
+      },
+      "host": {
+        "path": "qa-current/equipment-candidate-retry1/server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll",
+        "sha256": "fa99405bd25d5930e903db983336e92531a1a590166eeb0500fadc35f0012c6e",
+        "bytes": 16963072
+      },
+      "clientShared": {
+        "path": "qa-current/equipment-candidate-retry1/client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll",
+        "sha256": "227ea481296cc703cef38072092996c9385430097e36e70aad1db8102e09b22f",
+        "bytes": 3303424
+      },
+      "hostShared": {
+        "path": "qa-current/equipment-candidate-retry1/server-business/Online/bin/Debug/net8.0/Jianxia2.Shared.dll",
+        "sha256": "227ea481296cc703cef38072092996c9385430097e36e70aad1db8102e09b22f",
+        "bytes": 3303424
+      }
+    },
+    "clientUnchangedNoRebuild": true,
+    "freeBytesAfter": 10110087168
+  },
+  "lineage": {
+    "tcp02Host": "00e6a8c2cace49a86b434a3084c445ae2eb15b71a9fdc9b5c489458e63954656",
+    "mainAndDrainHost": "fa99405bd25d5930e903db983336e92531a1a590166eeb0500fadc35f0012c6e",
+    "delta": "Entry durable parent creation only; Client/Shared unchanged. Prior full output archived with hashes; no retroactive binary coverage."
+  }
+}

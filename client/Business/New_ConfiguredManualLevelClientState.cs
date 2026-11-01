@@ -7,21 +7,22 @@ public sealed class NewConfiguredManualLevelClientState
 {
  private sealed record Issued(NewManualLevelRequest Request,NewManualClientContext Context,NewManualLevelState? Before,long At);
  private readonly TimeProvider clock;private readonly Dictionary<long,Issued> requests=new();private readonly HashSet<Guid> retired=new();
- private bool genericTalk1204,talkFamily,killTask,normalGeneric;private bool strictEntryReplies;private const int MaximumRetiredReads=16;private readonly Dictionary<long,Issued> retiredReads=new();
+ private bool genericTalk1204,talkFamily,killTask,normalGeneric,trainingEquipment;private bool strictEntryReplies;private const int MaximumRetiredReads=16;private readonly Dictionary<long,Issued> retiredReads=new();
  private long local,server,sequence,promptAt;private string character="";private bool visualWanted;private NewManualLevelPrompt? prompt;private NewManualLevelState? promptState;
  public NewManualLevelState? Last{get;private set;}public bool Faulted{get;private set;}public bool ForegroundPending=>requests.Values.Any(x=>x.Request.Operation is NewManualLevelOperation.Open or NewManualLevelOperation.Confirm);public bool ConfirmPending=>requests.Values.Any(x=>x.Request.Operation==NewManualLevelOperation.Confirm);public bool ReadPending=>requests.Values.Any(x=>x.Request.Operation==NewManualLevelOperation.Read);
  public NewConfiguredManualLevelClientState(TimeProvider? time=null){clock=time??TimeProvider.System;}
  private static bool Hex(string? s)=>s?.Length==64&&s.All(c=>c is >= '0' and <= '9' or >= 'a' and <= 'f');
  private bool Current(NewManualClientContext c)=>!Faulted&&c.LocalConnection==local&&c.ServerConnection==server&&local>0&&server>0&&c.MapId>0&&c.MapEpoch>0&&c.WorldRevision>0;
  public void Authenticate(NewManualClientContext c,bool genericTalk1204=false)=>AuthenticateCore(c,genericTalk1204,false);
+ public void AuthenticateTrainingEquipment(NewManualClientContext c){AuthenticateCore(c,false,false);trainingEquipment=true;}
  public void AuthenticateNormalGeneric(NewManualClientContext c){AuthenticateCore(c,false,false);normalGeneric=true;}
  public void AuthenticateTalkFamily(NewManualClientContext c)=>AuthenticateCore(c,false,true);
  public void AuthenticateKillTask(NewManualClientContext c){AuthenticateCore(c,false,true);killTask=true;}
- private void AuthenticateCore(NewManualClientContext c,bool old1204,bool family){if(c.LocalConnection<=local||c.ServerConnection<=0)throw new InvalidDataException("manual_client_new_authenticated_join");Invalidate();killTask=false;normalGeneric=false;genericTalk1204=old1204;talkFamily=family;local=c.LocalConnection;server=c.ServerConnection;Faulted=false;}
- private int ExpectedSchema=>normalGeneric?NewConfiguredManualLevelProtocol.NormalStorageSchemaVersion:genericTalk1204||talkFamily?8:5;
- private string ExpectedProfile=>normalGeneric?NewConfiguredManualLevelProtocol.NormalStorageProfile:talkFamily?NewConfiguredTalkFamily.Mode:genericTalk1204?NewGenericTalk1204Protocol.Mode:NewConfiguredManualLevelProtocol.StorageProfile;
- private string ExpectedUiContract=>normalGeneric?NewConfiguredManualLevelProtocol.NormalUiContractId:NewConfiguredManualLevelProtocol.UiContractId;
- private string ExpectedNotice=>killTask?NewConfiguredKillTaskTransport.ManualLevelNotice:talkFamily?NewConfiguredTalkFamily.ManualLevelNotice:genericTalk1204?NewGenericTalk1204Protocol.ManualLevelNotice:NewConfiguredManualLevelProtocol.Notice;
+ private void AuthenticateCore(NewManualClientContext c,bool old1204,bool family){if(c.LocalConnection<=local||c.ServerConnection<=0)throw new InvalidDataException("manual_client_new_authenticated_join");Invalidate();killTask=false;normalGeneric=false;trainingEquipment=false;genericTalk1204=old1204;talkFamily=family;local=c.LocalConnection;server=c.ServerConnection;Faulted=false;}
+ private int ExpectedSchema=>trainingEquipment?NewTrainingEquipmentProtocol.SchemaVersion:normalGeneric?NewConfiguredManualLevelProtocol.NormalStorageSchemaVersion:genericTalk1204||talkFamily?8:5;
+ private string ExpectedProfile=>trainingEquipment?NewTrainingEquipmentProtocol.StorageProfile:normalGeneric?NewConfiguredManualLevelProtocol.NormalStorageProfile:talkFamily?NewConfiguredTalkFamily.Mode:genericTalk1204?NewGenericTalk1204Protocol.Mode:NewConfiguredManualLevelProtocol.StorageProfile;
+ private string ExpectedUiContract=>trainingEquipment?NewTrainingEquipmentProtocol.LedgerUiContract:normalGeneric?NewConfiguredManualLevelProtocol.NormalUiContractId:NewConfiguredManualLevelProtocol.UiContractId;
+ private string ExpectedNotice=>trainingEquipment?NewTrainingEquipmentProtocol.TrainingLedgerNotice:killTask?NewConfiguredKillTaskTransport.ManualLevelNotice:talkFamily?NewConfiguredTalkFamily.ManualLevelNotice:genericTalk1204?NewGenericTalk1204Protocol.ManualLevelNotice:NewConfiguredManualLevelProtocol.Notice;
  // Never source this owner from HUD metadata or an unvalidated reply. A new position requires a new current-scope Read.
  // Presentation only: a same-owner accepted ledger may predate the current movement revision.
  // It never grants Open/Confirm authority; callers label it as last server-confirmed.

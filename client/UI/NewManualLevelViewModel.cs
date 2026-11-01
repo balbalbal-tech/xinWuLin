@@ -3,6 +3,7 @@ public static class NewManualLevelUiSource
 {
  public const string Policy="NEW-explicit-single-level-deduction-v1-20261026";
  public const string Schema="NEW-manual-level-ledger-fresh-v1";
+ public const string TrainingSchema="NEW-ordinary-training-equipment-manual-level-ledger-v1";
  public const string NormalSchema="NEW-ordinary-generic-manual-level-ledger-v1";
  public const string TableSha256="7966e93cca571e0a9601e0bf4e669813dd67a7eb2e27c0eb5bec4a2eaef415b9";
  public const string Notice="NEW测试规则：手动逐级扣除可用经验；原GS扣除规则未知。只确认服务端已持久化的等级，不增加HP/属性，不导入旧存档。";
@@ -24,7 +25,7 @@ public sealed class NewManualLevelViewModel
  public NewManualLevelViewModel(TimeProvider? time=null){clock=time??TimeProvider.System;}
  private static bool Hex(string? s)=>s?.Length==64&&s.All(c=>c is >= '0' and <= '9' or >= 'a' and <= 'f');
  private static bool ValidScope(NewManualLevelScope s)=>!string.IsNullOrWhiteSpace(s.CharacterId)&&s.Connection>0&&s.MapId>0&&s.MapEpoch>0&&s.PoseRevision>=0&&s.AggregateRevision>=0&&Hex(s.AggregateSha256);
- public void ResetAuthenticatedSession(long generation,bool normalGeneric=false){if(generation<=connection)throw new InvalidDataException("manual_level_new_authenticated_session_required");Close();connection=generation;expectedSchema=normalGeneric?NewManualLevelUiSource.NormalSchema:NewManualLevelUiSource.Schema;Locked=false;retired.Clear();last=null;}
+ public void ResetAuthenticatedSession(long generation,bool normalGeneric=false,bool trainingEquipment=false){if(generation<=connection)throw new InvalidDataException("manual_level_new_authenticated_session_required");Close();connection=generation;expectedSchema=trainingEquipment?NewManualLevelUiSource.TrainingSchema:normalGeneric?NewManualLevelUiSource.NormalSchema:NewManualLevelUiSource.Schema;Locked=false;retired.Clear();last=null;}
  public void Show(NewManualLevelSnapshot s,Action<NewManualLevelIntent>? onConfirm=null,NewManualLevelUiReceipt? currentReceipt=null)
  {
   if(Locked)throw new InvalidDataException("manual_level_unknown_requires_reconnect");

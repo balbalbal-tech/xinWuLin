@@ -26,7 +26,7 @@ public sealed partial class FreshCombatQuestStore
  private static string RequiredCreatedName(Marker marker)
  {
   if(marker.OrdinaryCreatedName is null&&marker.OrdinaryNamePolicyId is null)return "新侠客";
-  if(marker.SchemaVersion!=12||marker.Profile!=OrdinaryPlayerLifeProfile||marker.OrdinaryCreatedCareer is not(1 or 2)||marker.OrdinaryNamePolicyId!=QuestModel.FreshNamedCharacterPolicyId||marker.OrdinaryCreatedName is null)throw new InvalidDataException("ordinary_named_creation_marker_binding");
+  if(marker.SchemaVersion!=SchemaFor(marker.Profile,true)||!IsOrdinaryLifeProfile(marker.Profile)||marker.OrdinaryCreatedCareer is not(1 or 2)||marker.OrdinaryNamePolicyId!=QuestModel.FreshNamedCharacterPolicyId||marker.OrdinaryCreatedName is null)throw new InvalidDataException("ordinary_named_creation_marker_binding");
   return QuestModel.ValidateFreshCharacterName(marker.OrdinaryCreatedName);
  }
  private static void ValidateOrdinaryCreation(bool ordinary,G.Deployment? deployment,OrdinaryGenericFreshCreationPolicy? creation)

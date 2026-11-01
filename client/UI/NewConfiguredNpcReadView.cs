@@ -46,7 +46,7 @@ public partial class NewConfiguredNpcReadView : Control
             var template = panel.GridTemplate(grid) ?? throw new InvalidDataException("NEW NPC original choice template is unavailable.");
             template.Visible = false;
             // Passing literal tokens avoids SourcePrefabView's default empty replacement.
-            var rich = panel.SetRichText("$connectLbl", _model.Body + (testEntries is {Count:>0} ? "\n\nNEW · 已支持的测试入口\n以下为客户端快捷入口，不是原NPC功能。\n派生等级须另行确认；余额不足时服务器拒绝。不是一键60，不领取装备或药品。" : ""), "NpcName", "PlayerName")
+            var rich = panel.SetRichText("$connectLbl", _model.Body + (testEntries is {Count:>0} ? "\n\nNEW · 已支持的测试入口\n以下为客户端快捷入口，不是原NPC功能。\n派生等级须另行确认；余额不足时服务器拒绝。不是一键60。训练装备仅新模式独立核验与确认，不在此源菜单领取；不提供药品。" : ""), "NpcName", "PlayerName")
                 ?? throw new InvalidDataException("NEW NPC original dialogue label is unavailable.");
             rich.Name = "NewNpcReadBody";
             Rect2 original = panel.PanelClip(grid) ?? throw new InvalidDataException("NEW NPC original clip is unavailable.");

@@ -1,11 +1,27 @@
 using System.Globalization;
 using System.Text.Json;
+using XinWuLin.NewQuest1201.Persistence.Durability;
 using Jianxia2.Shared.ConfiguredWorld;
 namespace Jianxia2.BusinessHost.ConfiguredWorld;
 
 public sealed record NewConfiguredWorldLaunch(string Configuration,string Assets,string Population,string Save,int Port,uint? StartMap,NewConfiguredWorldNavigationUse NavigationUse=NewConfiguredWorldNavigationUse.NativeOnly,string? NpcSource=null,string? QuestPolicy=null,string? CombatRegistry=null,bool GuideEnabled=false,string? All31Registry=null,bool ManualLevelEnabled=false) { public bool CharacterDirectoryEnabled{get;init;} public bool OrdinaryProximityEnabled{get;init;} public string? ProactiveConfiguration{get;init;} public string? FieldAiConfiguration{get;init;} public bool NpcStatusEnabled{get;init;} public bool InventoryReadEnabled{get;init;} public string? PlayerHealthConfiguration{get;init;} public string? PrototypeFieldConfiguration{get;init;} public string? FullRosterFieldConfiguration{get;init;} public string? MapScopedFieldConfiguration{get;init;} public string? GenericDeployment{get;init;} public string? GenericDialogue{get;init;} public string? GenericTalkMode{get;init;} public string? GenericCreation{get;init;} public string? KillSource{get;init;} }
 public static class NewConfiguredWorldEntry
 {
+    // Only create the new namespace container. Existing directories/files are never imported,
+    // reset, chmod'ed or removed, and the child bootstrap keeps its original lease/marker rules.
+    internal static string PrepareTrainingDirectory(string parent)
+    {
+        QuestStoreDurability.EnsureSupportedRoot(parent);parent=Path.GetFullPath(parent);
+        if(!Directory.Exists(parent))
+        {
+            string ancestor=Path.GetDirectoryName(parent)??throw new InvalidDataException("training_namespace_parent_required");
+            if(!Directory.Exists(ancestor))throw new InvalidDataException("training_namespace_existing_durable_parent_required");
+            QuestStoreDurability.PrepareNewDirectory(parent);
+            QuestStoreDurability.SyncDirectory(parent);QuestStoreDurability.SyncDirectory(ancestor);
+        }
+        string child=Path.Combine(parent,"ordinary-training-equipment-v1");
+        QuestStoreDurability.EnsureSupportedRoot(child);return child;
+    }
     public const string FieldSaveOption="--configured-world-field-save-profile",FieldConfigurationOption="--configured-world-field-ai-config";
     public const string OrdinaryProximityOption="--configured-world-ordinary-proximity";
     public const string Flag="--configured-world-profile";
@@ -99,8 +115,10 @@ public static class NewConfiguredWorldEntry
             if(normalGeneric is null||npcSource is null)throw new InvalidDataException("character_directory_normal_sources_required");
             var factory=new NewOrdinaryCharacterWorldRootFactory(catalog,start,options.QuestPolicy!,options.All31Registry!,population.IdentitySha256,npcSource.IdentitySha256,normalGeneric,options.OrdinaryProximityEnabled?NewConfiguredOrdinaryProximityPolicy.Pilot:null);
             Console.WriteLine(options.OrdinaryProximityEnabled?"NEW ordinary proximity: "+NewConfiguredOrdinaryProximityPolicy.Profile+"; map3/1183 only, 6m acquire, existing damage/range/leash; not original GS AI; policy is session-only, factory storage identity unchanged.":"Ordinary proximity disabled; existing hit-only retaliation unchanged.");
-            using var lobby=NewOrdinaryCharacterDirectoryBootstrap.OpenOrCreate(options.Save,factory);
-            Console.WriteLine($"NEW local character directory listening 127.0.0.1:{options.Port}; no automatic character creation; selected fresh characters start map {start}; existing roots are never imported.");
+            // Separate fresh namespace: never open, migrate, delete or fall back to the old directory.
+            var trainingDirectory=PrepareTrainingDirectory(options.Save);
+            using var lobby=NewOrdinaryCharacterDirectoryBootstrap.OpenOrCreate(trainingDirectory,factory);
+            Console.WriteLine($"NEW schema13 training character directory (fresh namespace; old characters are not listed) listening 127.0.0.1:{options.Port}; no automatic character creation; selected fresh characters start map {start}; existing roots are never imported.");
             bool healthy=await NewOrdinaryCharacterLobbyHost.RunOwnedAsync(options.Port,lobby.Directory,catalog,population,travel,npcSource,stop.Token,options.NpcStatusEnabled,options.InventoryReadEnabled);
             return healthy?0:1;
         }

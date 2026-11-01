@@ -1,0 +1,132 @@
+{
+  "tcp02": {
+    "hostSha256": "00e6a8c2cace49a86b434a3084c445ae2eb15b71a9fdc9b5c489458e63954656",
+    "passed": true,
+    "checks": 178,
+    "equipmentCommits": 4,
+    "poseSyncs": 2,
+    "poseObservationCount": 8,
+    "codes": {
+      "state": 14,
+      "Rejected:not_ready_or_ineligible": 5,
+      "Rejected:root_or_pose_stale": 4,
+      "prepared": 10,
+      "Rejected:owner_scope": 6,
+      "committed": 4,
+      "Rejected:request_replay": 1,
+      "cancelled": 1,
+      "Rejected:ticket_stale_or_expired": 3
+    },
+    "classification": "actual fresh factory API and authenticated production Host TCP; no Main/UI or original GS equipment claim"
+  },
+  "drain": {
+    "hostSha256": "fa99405bd25d5930e903db983336e92531a1a590166eeb0500fadc35f0012c6e",
+    "cases": [
+      {
+        "resultSha256": "c28c1699d71ef5041127c790198b372cc80e9e7a5219cb3cedb5e25e4cb0ccbf",
+        "passed": true,
+        "testCase": "read64",
+        "sent": 64,
+        "queuedReplies": 0,
+        "entered": true,
+        "disconnected": false,
+        "checks": [
+          "real new-profile Join",
+          "64 retired Read across pages admitted",
+          "current owner Read barrier succeeds with zero retired replies",
+          "one legal Travel was persisted before drain outcome",
+          "no equipment mutation or extra grant from retired traffic"
+        ],
+        "error": null,
+        "classification": "actual fresh Host TCP and legal guide Travel; queued retired Read/write boundary, not Main UI"
+      },
+      {
+        "resultSha256": "136311257430a82bb17d9516e9f9b1018db467f386bc4ad83e27ae6b99830fb4",
+        "passed": true,
+        "testCase": "read65",
+        "sent": 65,
+        "queuedReplies": 0,
+        "entered": false,
+        "disconnected": true,
+        "checks": [
+          "real new-profile Join",
+          "65/wrong owner/write is rejected during roster",
+          "one legal Travel was persisted before drain outcome",
+          "no equipment mutation or extra grant from retired traffic"
+        ],
+        "error": null,
+        "classification": "actual fresh Host TCP and legal guide Travel; queued retired Read/write boundary, not Main UI"
+      },
+      {
+        "resultSha256": "5d9cce265914eeae4fc5a916ef6279abe5ae839c8d5e4b5fdc447aa41bc8589b",
+        "passed": true,
+        "testCase": "wrong-owner",
+        "sent": 1,
+        "queuedReplies": 0,
+        "entered": false,
+        "disconnected": true,
+        "checks": [
+          "real new-profile Join",
+          "65/wrong owner/write is rejected during roster",
+          "one legal Travel was persisted before drain outcome",
+          "no equipment mutation or extra grant from retired traffic"
+        ],
+        "error": null,
+        "classification": "actual fresh Host TCP and legal guide Travel; queued retired Read/write boundary, not Main UI"
+      },
+      {
+        "resultSha256": "23bb051df83d5f611e79e7e028b8180dc14947335a9ec987d8ee047983b96fde",
+        "passed": true,
+        "testCase": "prepare",
+        "sent": 1,
+        "queuedReplies": 0,
+        "entered": false,
+        "disconnected": true,
+        "checks": [
+          "real new-profile Join",
+          "65/wrong owner/write is rejected during roster",
+          "one legal Travel was persisted before drain outcome",
+          "no equipment mutation or extra grant from retired traffic"
+        ],
+        "error": null,
+        "classification": "actual fresh Host TCP and legal guide Travel; queued retired Read/write boundary, not Main UI"
+      },
+      {
+        "resultSha256": "7193717eb4f33ca3ad4b67c08ee6bb64b335e3de1e5bee1618e542b4c23b40cb",
+        "passed": true,
+        "testCase": "confirm",
+        "sent": 1,
+        "queuedReplies": 0,
+        "entered": false,
+        "disconnected": true,
+        "checks": [
+          "real new-profile Join",
+          "65/wrong owner/write is rejected during roster",
+          "one legal Travel was persisted before drain outcome",
+          "no equipment mutation or extra grant from retired traffic"
+        ],
+        "error": null,
+        "classification": "actual fresh Host TCP and legal guide Travel; queued retired Read/write boundary, not Main UI"
+      },
+      {
+        "resultSha256": "4c6a08fd563e2904a728e5a16285a96dd764f7e84bc8ccabc3254bbb3e9ce0ad",
+        "passed": true,
+        "testCase": "cancel",
+        "sent": 1,
+        "queuedReplies": 0,
+        "entered": false,
+        "disconnected": true,
+        "checks": [
+          "real new-profile Join",
+          "65/wrong owner/write is rejected during roster",
+          "one legal Travel was persisted before drain outcome",
+          "no equipment mutation or extra grant from retired traffic"
+        ],
+        "error": null,
+        "classification": "actual fresh Host TCP and legal guide Travel; queued retired Read/write boundary, not Main UI"
+      }
+    ],
+    "scope": "6 independent actual fresh API-created directories, real TCP and one legal guide Travel each; not Main. Private predicate pure19 separate. Source e8eb only renames conflicting local; original599e compile failure retained.",
+    "storeAuditStatus": "PASS: all six complete 0..3 chains, only Genesis/entry/GenericGenesis/one legal Travel; no post-Travel commit/equipment grant"
+  }
+}
