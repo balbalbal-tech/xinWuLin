@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "episode": "travel-fixed-E3-02",
+  "uiChecks": 285,
+  "hostExit": 0,
+  "sourceBranch": "fresh legitimate copy from original quest-E2-01, not a continuation or overwrite of failed branches",
+  "sourcePrefix0to79": "byte-identical",
+  "finalSequence": 147,
+  "fullChainAndBoundaryHashesVerified": true,
+  "terminal": {
+    "map": 25,
+    "hp": 100,
+    "maxHp": 100,
+    "earned": 70,
+    "spent": 0,
+    "available": 70,
+    "level": 1,
+    "levelReceiptCount": 0,
+    "rewardCount": 1,
+    "inventory": "unchanged empty",
+    "schema": 12
+  },
+  "retainedFailures": [
+    "quest-E3-01 disconnect/roster wait",
+    "travel-fixed-E3-01 manual ledger Read wait"
+  ],
+  "scope": "new Host/Client actual Main travel branch verified; does not retroactively pass older runs or claim renderer/GPU/extra upgrades",
+  "allE2OnwardCommitsPreserveProgressionAndHealthState": true
+}

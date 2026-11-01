@@ -109,6 +109,13 @@ public static class NewConfiguredWorldHost
         }
         throw new InvalidDataException("ordinary_life_roster_readonly_required");
     }
+    // Ordinary Travel retires observations from the exact old owner, never queued writes.
+    private static long ReadOrdinaryTravelQueuedEpoch(Packet packet,NewOrdinaryPlayerLifeState before,NewConfiguredWorldPosition current)
+    {
+        if(current.MapEpoch!=checked(before.Scope.MapEpoch+1)||current.Revision!=checked(before.WorldRevision+1))
+            throw new InvalidDataException("ordinary_travel_read_transition");
+        return ReadOrdinaryLifeQueuedEpoch(packet,before);
+    }
     private static long ReadPlayerTransferQueuedEpoch(Packet packet,NewMapScopedPlayerHealthAuthority.TransferTicket ticket,NewConfiguredWorldPosition current,bool npcStatusAvailable,bool manualAvailable)
     {
         var before=ticket.Before;var scope=before.Scope;
@@ -247,7 +254,7 @@ public static class NewConfiguredWorldHost
             while(motionFrames.TryDequeue(out var frame))await FrameCodec.WriteJsonAsync(stream,NewConfiguredOrdinaryMotionTransport.Frame,frame,stop);
         }
         long playerLifeSequence=1,lastPlayerReviveRequest=0,playerTransferSequence=0;
-        async Task Roster(bool playerRevive=false,NewConfiguredWorldPosition? retiredFieldPosition=null,NewMapScopedPlayerHealthAuthority.TransferTicket? healthTransfer=null,NewConfiguredWorldPosition? inventoryRetiredPosition=null,NewOrdinaryPlayerLifeState? retiredOrdinaryLife=null,NewOrdinaryPlayerLifeState? retiredWarningOwner=null)
+        async Task Roster(bool playerRevive=false,NewConfiguredWorldPosition? retiredFieldPosition=null,NewMapScopedPlayerHealthAuthority.TransferTicket? healthTransfer=null,NewConfiguredWorldPosition? inventoryRetiredPosition=null,NewOrdinaryPlayerLifeState? retiredOrdinaryLife=null,NewOrdinaryPlayerLifeState? retiredWarningOwner=null,NewOrdinaryPlayerLifeState? retiredOrdinaryTravelOwner=null)
         {
             RetireInventory();
             motionEntryReady=false;motionFrames.Clear();
@@ -256,7 +263,7 @@ public static class NewConfiguredWorldHost
             // Every page is acknowledged before the next, so a slow scene load cannot overflow GameConnection's bounded queue.
             int pages=Math.Max(1,(Math.Max(entities.Length,portals.Length)+NewConfiguredWorldEntryProtocol.EntitiesPerPage-1)/NewConfiguredWorldEntryProtocol.EntitiesPerPage);
             if(pages>NewConfiguredWorldEntryProtocol.MaximumRosterPages)throw new InvalidDataException("configured_world_roster_budget");
-            int discardedHealthTransferReads=0;
+            int discardedHealthTransferReads=0,discardedOrdinaryTravelReads=0;
             for(int page=0;page<pages;page++)
             {
                 var payload=new NewConfiguredWorldRosterPage(current.MapEpoch,page,pages,
@@ -273,6 +280,7 @@ public static class NewConfiguredWorldHost
                         ?ReadRetiredOrdinaryWarning(reply,retiredWarningOwner)
                         :reply?.Opcode==NewConfiguredInventoryRead.Request&&inventoryNegotiated
                         ?NewConfiguredInventoryRosterDrain.RequireRetired(NewConfiguredInventoryRead.DecodeRequest(reply.Payload),manualSave!.Aggregate.Read().CharacterId,manualSave.ConnectionGeneration,inventoryRetiredPosition,current)
+                        :retiredOrdinaryTravelOwner is not null?ReadOrdinaryTravelQueuedEpoch(reply??throw new InvalidDataException("ordinary_travel_roster_closed"),retiredOrdinaryTravelOwner,current)
                         :retiredOrdinaryLife is not null?ReadOrdinaryLifeQueuedEpoch(reply??throw new InvalidDataException("ordinary_life_roster_closed"),retiredOrdinaryLife):healthTransfer is not null?ReadPlayerTransferQueuedEpoch(reply??throw new InvalidDataException("player_transfer_roster_closed"),healthTransfer,current,npcStatus is not null,manual is not null):retiredFieldPosition is not null&&reply?.Opcode==NewConfiguredManualLevelProtocol.Action?ReadCollectionTravelQueuedEpoch(reply,retiredFieldPosition,current):playerRevive?ReadPlayerReviveQueuedEpoch(reply??throw new InvalidDataException("player_revive_roster_closed"),current,manualSave!.ConnectionGeneration,field!.InstanceId,npcStatus is not null,manual is not null,mapScopedEnabled?mapScopedConfiguration!.RequireMap(current.ClientMapId).Identity:fieldPolicyIdentity,fullRosterEnabled,mapScopedEnabled):reply?.Opcode switch
                     {
                         NewConfiguredWorldContract.MoveRequest=>Read<NewConfiguredWorldMoveRequest>(reply).MapEpoch,
@@ -290,6 +298,7 @@ public static class NewConfiguredWorldHost
                         NewConfiguredCombatProtocol.Quest1202Action when killQuest is not null=>Read<NewConfiguredQuest1202Action>(reply).MapEpoch,
                         _=>throw new InvalidDataException("configured_world_roster_ack_required")
                     };
+                    if(retiredOrdinaryTravelOwner is not null&&++discardedOrdinaryTravelReads>64)throw new InvalidDataException("ordinary_travel_read_drain_budget");
                     if(healthTransfer is not null&&++discardedHealthTransferReads>64)throw new InvalidDataException("player_transfer_read_drain_budget");
                     if(epoch>=current.MapEpoch||stale==64)throw new InvalidDataException("configured_world_roster_command_scope");
                     // Input queued before target State was received is stale, not a reason to destroy the new map owner.
@@ -426,7 +435,8 @@ public static class NewConfiguredWorldHost
                             if(combat is not null)throw new InvalidOperationException("NEW_combat_profile_map1_only");
                             var request=Read<NewConfiguredWorldTravelRequest>(packet);
                             var proposal=travel.Prepare(current,request.PortalKey,request.MapEpoch,request.Revision);travel.ValidateCommit(current,proposal);
-                            var retiredWarningOwner=warningNegotiated?ordinaryLife?.Snapshot():null;
+                            var retiredOrdinaryTravelOwner=ordinaryLife?.Snapshot();
+                            var retiredWarningOwner=warningNegotiated?retiredOrdinaryTravelOwner:null;
                             if(mapScopedEnabled)
                             {
                                 // Real guide/source contact was checked above. Membership grants no shortcut around it.
@@ -459,7 +469,7 @@ public static class NewConfiguredWorldHost
                             lock(hostGate){npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();normalGeneric?.Invalidate();if(all31Enabled){
                                     save.Commit(current);var next=CreateAll31(proposal.After);var old=all31;current=proposal.After;all31=next;old?.Dispose();normalGeneric?.BeginRoster();quest?.Dispose();quest=current.ClientMapId==1?new NewConfiguredQuest1201Session((INewConfiguredQuestPersistence)save,()=>current,()=>actors?.Snapshot()??throw new InvalidOperationException("quest_roster"),npcSource!):null;
                                 }else{save.Commit(proposal.After);current=proposal.After;}ClearPath();}
-                            await State();await Roster(inventoryRetiredPosition:proposal.Before,retiredWarningOwner:retiredWarningOwner);await Health();await Progress();await State();await OrdinaryLifeSnapshot();
+                            await State();await Roster(inventoryRetiredPosition:proposal.Before,retiredWarningOwner:retiredWarningOwner,retiredOrdinaryTravelOwner:retiredOrdinaryTravelOwner);await Health();await Progress();await State();await OrdinaryLifeSnapshot();
                             }
                         }
                         else if(packet.Opcode==NewConfiguredManualLevelProtocol.Action&&manual is not null)

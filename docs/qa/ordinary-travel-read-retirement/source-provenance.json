@@ -1,0 +1,40 @@
+{
+  "host": {
+    "source": "server-business/Online/New_ConfiguredWorldHost.cs",
+    "baselineSha256": "65e6f08ba944aba83b36e26817cb291ca2403b6e41c0693d27228cd8463f1070",
+    "overlaySha256": "42f8f9c105e4e7d468392c1c9180eca1a733cedff46efdf2cc615ea95dfe4b25",
+    "trainingSourceClosure": {
+      "sourceInputsVerified": 3303,
+      "warningFrozenFiles": 16,
+      "trainingOverlayFiles": 5,
+      "bad": [],
+      "status": "PASS"
+    }
+  },
+  "client": {
+    "baselineRepoCommit": "657177a (owner supplied published footer baseline)",
+    "baselineLocal": "qa-current/training-candidate",
+    "unchangedPublishedFooterSources": 5,
+    "scope": "single Client Main wiring only; no Host/protocol/ManualLevelClientState/Confirm/schema change",
+    "pureTests": 12,
+    "files": [
+      {
+        "path": "client/Business/New_ConfiguredWorldMain.cs",
+        "source": "/workspace/scratch/82170c2f696a/next-travel-client-fix/overlay/client/Business/New_ConfiguredWorldMain.cs",
+        "baselineSha256": "7d1fcf940ee11b83f47e9f5be79ea00890be5b0a6d86f90ee0462065300f89fb",
+        "bytes": 56423,
+        "sha256": "bf4fecff0c915cece9fe08b42107c5c0efe84501fd25ae3ea14689b6de126348",
+        "gitBlob": "9f45bae5fbb5d6353fda5195fdde1cacc63f2fa1"
+      }
+    ]
+  },
+  "clientUnchangedClosure": {
+    "unchangedFiles": 24035,
+    "overlayFiles": 1,
+    "bad": [],
+    "status": "PASS"
+  },
+  "socketHarnessSha256": "b473f8e0d41724ed800844eda96e8b301b8604c213746a37ec3fb24b14099722",
+  "probeSha256": "4b5b4764702d0f54202481066db1ee9a690af8206d1ab06cd3bc5f51ae0e44b6",
+  "runScriptSha256": "51b0752a55f4051e679ac713bed222cdb6a3cd034f8f6fb4ce7e9bbf2b521bc1"
+}

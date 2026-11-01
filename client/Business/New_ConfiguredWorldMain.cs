@@ -61,7 +61,7 @@ public partial class NewConfiguredWorldMain:Node
         questClient=new();canvas.AddChild(questClient);questClient.Configure((opcode,request)=>connection.SendAsync(opcode,request),()=>position,message=>status.Text=message);
         quest1202=new();canvas.AddChild(quest1202);quest1202.Configure(request=>connection.SendAsync(NewConfiguredCombatProtocol.Quest1202Action,request),()=>position,()=>CombatContext,()=>CurrentCombatInstance,message=>status.Text=message);
         guide1203=new();canvas.AddChild(guide1203);guide1203.Configure(()=>GuideContext,GuideNpc,q=>connection.SendPacketAsync(new Packet(NewConfiguredGuide1203Protocol.Action,NewConfiguredGuide1203Protocol.Encode(q))),GuideInteractionAllowed,()=>{CloseNpc();worldMap.Close();},message=>status.Text=message,Fail);
-        manualLevel=new();canvas.AddChild(manualLevel);manualLevel.Configure(()=>ManualContext,q=>connection.SendAsync(NewConfiguredManualLevelProtocol.Action,q),()=>options?.ManualLevelEnabled==true,ManualOpenAllowed,()=>{CloseNpc();worldMap.Close();},message=>status.Text=message,Fail,()=>FieldManualEntryAllowsIssue&&(!PlayerHealthEnabled||HasPlayerHealthRosterAck)&&(!SourceTalkFamilyEnabled||HasTalkFamilyRosterAck));
+        manualLevel=new();canvas.AddChild(manualLevel);manualLevel.Configure(()=>ManualContext,q=>connection.SendAsync(NewConfiguredManualLevelProtocol.Action,q),()=>options?.ManualLevelEnabled==true,ManualOpenAllowed,()=>{CloseNpc();worldMap.Close();},message=>status.Text=message,Fail,()=>FieldManualEntryAllowsIssue&&(!PlayerHealthEnabled||HasPlayerHealthRosterAck)&&(!SourceTalkFamilyEnabled||HasTalkFamilyRosterAck)&&(!OrdinaryPlayerLifeEnabled||!travelSent&&OrdinaryLifeWorldCurrent&&ordinaryLife.WorldAdmitted));
         CreateGenericTalk1204(canvas);CreateTalkFamily(canvas);CreateKillTask(canvas);CreateDefaultGeneric(canvas);
         CreateFieldAiNotice(canvas,header.Theme);CreatePlayerHealthView(canvas,header.Theme);CreateBasicAttackBar(canvas,header.Theme);
         CreateInventoryView(canvas);CreateSourceHud(canvas);CreateLobbyViews(canvas);
@@ -490,6 +490,9 @@ public partial class NewConfiguredWorldMain:Node
         RetireOrdinaryMotionEntry();
         RetireInventory();
         CancelClickAttack();
+        // Ordinary map replacement retires only background Read requests; written
+        // Open/Confirm outcomes stay tracked. The final new roster ACK requests a fresh Read.
+        if(OrdinaryPlayerLifeEnabled)manualLevel?.SuspendWorldEntryReads();
         ClearFieldManualEntry();ClearTalkFamilyEntry();ClearKillTaskContact(false);
         playerHealthRosterAck.Clear();
         ClearSourceMotion();CloseNpc();combatClient.Reset();ClearAll31Map();

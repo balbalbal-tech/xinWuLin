@@ -1,0 +1,65 @@
+{
+  "status": "PASS_HOST_AND_CLIENT_ORDINARY_TRAVEL_READ_REPLACEMENT",
+  "actualMain": {
+    "passed": true,
+    "checks": 285,
+    "seconds": 56.368,
+    "hostExit": 0,
+    "route": "independent original E2 terminal map1; actual native Ground return to guide; real guide travel 1 to 25",
+    "finalLedger": {
+      "level": 1,
+      "earned": 70,
+      "spent": 0,
+      "available": 70,
+      "HP": 100
+    },
+    "lastTwoObservedReadActions": [
+      {
+        "version": 1,
+        "requestid": 67,
+        "mapid": 1,
+        "mapepoch": 6,
+        "worldrevision": 140,
+        "operation": 0,
+        "nonEmptyCapability": false
+      },
+      {
+        "version": 1,
+        "requestid": 68,
+        "mapid": 25,
+        "mapepoch": 7,
+        "worldrevision": 141,
+        "operation": 0,
+        "nonEmptyCapability": false
+      }
+    ],
+    "defaultOff": {
+      "passed": true,
+      "checks": {
+        "observerComplete": true,
+        "expectedJoinCountNonzero": true,
+        "exactJoinCount": true,
+        "joinDirections": true,
+        "joinDecodedNullCapability": true,
+        "allJoinsAccepted": true,
+        "sameConnectionOneJoinEach": true,
+        "zeroWarningFramesBothDirections": true,
+        "noWarningDecodeFailure": true
+      },
+      "warningFrameCount": 0
+    }
+  },
+  "hostPureChecks": 34,
+  "actualSocketCases": 16,
+  "originalFailuresPreserved": [
+    "quest-E3-01: old Host disconnected during roster ACK after committed travel",
+    "travel-fixed-E3-01: fixed Host accepted roster ACK but old Client pending Read blocked destination ledger"
+  ],
+  "limits": [
+    "headless Main input and node-state validation only; actual renderer HOLD",
+    "socket cases use trusted direct gameplay factory, not Main/lobby coverage",
+    "VisibilityCancel is the only injected warning control; no RenderAdmitted ACK",
+    "no new XP, upgrades, equipment, schema or source menu authority",
+    "no raw same-capability server level replay/positive level expiry claim"
+  ]
+}

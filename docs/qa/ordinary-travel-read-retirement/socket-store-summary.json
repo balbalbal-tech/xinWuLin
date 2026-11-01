@@ -1,0 +1,267 @@
+{
+  "status": "PASS",
+  "scope": "independent read-only per-case full saved root/hash chain audit, not just driver noPostTravelMutation boolean",
+  "fixture": "actual native movement terminal travel-prepare-01; no injected pose/XP",
+  "sourcePrefix0to79": "same actual E2 bytes",
+  "fixturePrefix0to146": "all 16 cases byte-identical",
+  "caseCount": 16,
+  "allCases": [
+    {
+      "case": "one",
+      "prefixByteIdentical": true,
+      "finalSequence": 149,
+      "finalMap": 25,
+      "onlyNewCommits": [
+        "147 source-map Resume",
+        "148 generic RootResume",
+        "149 legal Travel map25 Resume"
+      ],
+      "postTravelCommitCount": 0,
+      "completeRootDiffClassified": true,
+      "expectedReject": false,
+      "connectionClosed": false
+    },
+    {
+      "case": "64",
+      "prefixByteIdentical": true,
+      "finalSequence": 149,
+      "finalMap": 25,
+      "onlyNewCommits": [
+        "147 source-map Resume",
+        "148 generic RootResume",
+        "149 legal Travel map25 Resume"
+      ],
+      "postTravelCommitCount": 0,
+      "completeRootDiffClassified": true,
+      "expectedReject": false,
+      "connectionClosed": false
+    },
+    {
+      "case": "65",
+      "prefixByteIdentical": true,
+      "finalSequence": 149,
+      "finalMap": 25,
+      "onlyNewCommits": [
+        "147 source-map Resume",
+        "148 generic RootResume",
+        "149 legal Travel map25 Resume"
+      ],
+      "postTravelCommitCount": 0,
+      "completeRootDiffClassified": true,
+      "expectedReject": true,
+      "connectionClosed": true
+    },
+    {
+      "case": "mixed64",
+      "prefixByteIdentical": true,
+      "finalSequence": 149,
+      "finalMap": 25,
+      "onlyNewCommits": [
+        "147 source-map Resume",
+        "148 generic RootResume",
+        "149 legal Travel map25 Resume"
+      ],
+      "postTravelCommitCount": 0,
+      "completeRootDiffClassified": true,
+      "expectedReject": false,
+      "connectionClosed": false
+    },
+    {
+      "case": "mixed65",
+      "prefixByteIdentical": true,
+      "finalSequence": 149,
+      "finalMap": 25,
+      "onlyNewCommits": [
+        "147 source-map Resume",
+        "148 generic RootResume",
+        "149 legal Travel map25 Resume"
+      ],
+      "postTravelCommitCount": 0,
+      "completeRootDiffClassified": true,
+      "expectedReject": true,
+      "connectionClosed": true
+    },
+    {
+      "case": "mixed-warning64",
+      "prefixByteIdentical": true,
+      "finalSequence": 149,
+      "finalMap": 25,
+      "onlyNewCommits": [
+        "147 source-map Resume",
+        "148 generic RootResume",
+        "149 legal Travel map25 Resume"
+      ],
+      "postTravelCommitCount": 0,
+      "completeRootDiffClassified": true,
+      "expectedReject": false,
+      "connectionClosed": false
+    },
+    {
+      "case": "mixed-warning65",
+      "prefixByteIdentical": true,
+      "finalSequence": 149,
+      "finalMap": 25,
+      "onlyNewCommits": [
+        "147 source-map Resume",
+        "148 generic RootResume",
+        "149 legal Travel map25 Resume"
+      ],
+      "postTravelCommitCount": 0,
+      "completeRootDiffClassified": true,
+      "expectedReject": true,
+      "connectionClosed": true
+    },
+    {
+      "case": "wrong-map",
+      "prefixByteIdentical": true,
+      "finalSequence": 149,
+      "finalMap": 25,
+      "onlyNewCommits": [
+        "147 source-map Resume",
+        "148 generic RootResume",
+        "149 legal Travel map25 Resume"
+      ],
+      "postTravelCommitCount": 0,
+      "completeRootDiffClassified": true,
+      "expectedReject": true,
+      "connectionClosed": true
+    },
+    {
+      "case": "current-epoch",
+      "prefixByteIdentical": true,
+      "finalSequence": 149,
+      "finalMap": 25,
+      "onlyNewCommits": [
+        "147 source-map Resume",
+        "148 generic RootResume",
+        "149 legal Travel map25 Resume"
+      ],
+      "postTravelCommitCount": 0,
+      "completeRootDiffClassified": true,
+      "expectedReject": true,
+      "connectionClosed": true
+    },
+    {
+      "case": "future-epoch",
+      "prefixByteIdentical": true,
+      "finalSequence": 149,
+      "finalMap": 25,
+      "onlyNewCommits": [
+        "147 source-map Resume",
+        "148 generic RootResume",
+        "149 legal Travel map25 Resume"
+      ],
+      "postTravelCommitCount": 0,
+      "completeRootDiffClassified": true,
+      "expectedReject": true,
+      "connectionClosed": true
+    },
+    {
+      "case": "life-owner",
+      "prefixByteIdentical": true,
+      "finalSequence": 149,
+      "finalMap": 25,
+      "onlyNewCommits": [
+        "147 source-map Resume",
+        "148 generic RootResume",
+        "149 legal Travel map25 Resume"
+      ],
+      "postTravelCommitCount": 0,
+      "completeRootDiffClassified": true,
+      "expectedReject": true,
+      "connectionClosed": true
+    },
+    {
+      "case": "inventory-owner",
+      "prefixByteIdentical": true,
+      "finalSequence": 149,
+      "finalMap": 25,
+      "onlyNewCommits": [
+        "147 source-map Resume",
+        "148 generic RootResume",
+        "149 legal Travel map25 Resume"
+      ],
+      "postTravelCommitCount": 0,
+      "completeRootDiffClassified": true,
+      "expectedReject": true,
+      "connectionClosed": true
+    },
+    {
+      "case": "open",
+      "prefixByteIdentical": true,
+      "finalSequence": 149,
+      "finalMap": 25,
+      "onlyNewCommits": [
+        "147 source-map Resume",
+        "148 generic RootResume",
+        "149 legal Travel map25 Resume"
+      ],
+      "postTravelCommitCount": 0,
+      "completeRootDiffClassified": true,
+      "expectedReject": true,
+      "connectionClosed": true
+    },
+    {
+      "case": "confirm",
+      "prefixByteIdentical": true,
+      "finalSequence": 149,
+      "finalMap": 25,
+      "onlyNewCommits": [
+        "147 source-map Resume",
+        "148 generic RootResume",
+        "149 legal Travel map25 Resume"
+      ],
+      "postTravelCommitCount": 0,
+      "completeRootDiffClassified": true,
+      "expectedReject": true,
+      "connectionClosed": true
+    },
+    {
+      "case": "move",
+      "prefixByteIdentical": true,
+      "finalSequence": 149,
+      "finalMap": 25,
+      "onlyNewCommits": [
+        "147 source-map Resume",
+        "148 generic RootResume",
+        "149 legal Travel map25 Resume"
+      ],
+      "postTravelCommitCount": 0,
+      "completeRootDiffClassified": true,
+      "expectedReject": true,
+      "connectionClosed": true
+    },
+    {
+      "case": "travel",
+      "prefixByteIdentical": true,
+      "finalSequence": 149,
+      "finalMap": 25,
+      "onlyNewCommits": [
+        "147 source-map Resume",
+        "148 generic RootResume",
+        "149 legal Travel map25 Resume"
+      ],
+      "postTravelCommitCount": 0,
+      "completeRootDiffClassified": true,
+      "expectedReject": true,
+      "connectionClosed": true
+    }
+  ],
+  "preserved": {
+    "hp": 100,
+    "maxHp": 100,
+    "earned": 70,
+    "spent": 0,
+    "available": 70,
+    "level": 1,
+    "upgradeReceipts": 0,
+    "quest1204RewardCount": 1,
+    "inventory": "unchanged empty",
+    "schema": 12
+  },
+  "limits": [
+    "socket actual Host boundary coverage, not Main/lobby",
+    "travel-fixed-E3-01 remains failed Main ledger-read wait despite committed map25",
+    "new Client pendingRead repair requires independent fresh Main run"
+  ]
+}

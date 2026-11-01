@@ -1,0 +1,196 @@
+{
+  "buildSeconds": 300,
+  "groupMiB": 6144,
+  "processMiB": 4096,
+  "dotnetFlags": [
+    "-m:1",
+    "-nodeReuse:false",
+    "-p:UseSharedCompilation=false"
+  ],
+  "exclusiveLock": true,
+  "results": [
+    {
+      "name": "travel-fix-host-build",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 157.55,
+      "peak_group_rss_kib": 1834320,
+      "peak_process_rss_kib": 1403988
+    },
+    {
+      "name": "travel-fix-client-build",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 109.44,
+      "peak_group_rss_kib": 3503116,
+      "peak_process_rss_kib": 3334692
+    },
+    {
+      "name": "travel-pure-build",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 2.76,
+      "peak_group_rss_kib": 324236,
+      "peak_process_rss_kib": 170356
+    },
+    {
+      "name": "travel-pure-tests",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 0.25,
+      "peak_group_rss_kib": 184,
+      "peak_process_rss_kib": 184
+    },
+    {
+      "name": "travel-socket-cancel-build",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 2.76,
+      "peak_group_rss_kib": 331324,
+      "peak_process_rss_kib": 182580
+    },
+    {
+      "name": "socket-one",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 9.53,
+      "peak_group_rss_kib": 1425988,
+      "peak_process_rss_kib": 1425988
+    },
+    {
+      "name": "socket-64",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 9.02,
+      "peak_group_rss_kib": 1299616,
+      "peak_process_rss_kib": 1299616
+    },
+    {
+      "name": "socket-65",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 9.02,
+      "peak_group_rss_kib": 1399148,
+      "peak_process_rss_kib": 1399148
+    },
+    {
+      "name": "socket-mixed64",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 9.52,
+      "peak_group_rss_kib": 1359236,
+      "peak_process_rss_kib": 1359236
+    },
+    {
+      "name": "socket-mixed65",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 10.03,
+      "peak_group_rss_kib": 1409072,
+      "peak_process_rss_kib": 1409072
+    },
+    {
+      "name": "socket-mixed-warning64",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 9.27,
+      "peak_group_rss_kib": 1570532,
+      "peak_process_rss_kib": 1570532
+    },
+    {
+      "name": "socket-mixed-warning65",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 9.77,
+      "peak_group_rss_kib": 916264,
+      "peak_process_rss_kib": 916264
+    },
+    {
+      "name": "socket-wrong-map",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 9.28,
+      "peak_group_rss_kib": 1331628,
+      "peak_process_rss_kib": 1331628
+    },
+    {
+      "name": "socket-current-epoch",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 9.78,
+      "peak_group_rss_kib": 1387716,
+      "peak_process_rss_kib": 1387716
+    },
+    {
+      "name": "socket-future-epoch",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 9.53,
+      "peak_group_rss_kib": 1290156,
+      "peak_process_rss_kib": 1290156
+    },
+    {
+      "name": "socket-life-owner",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 9.52,
+      "peak_group_rss_kib": 1400704,
+      "peak_process_rss_kib": 1400704
+    },
+    {
+      "name": "socket-inventory-owner",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 9.53,
+      "peak_group_rss_kib": 1452624,
+      "peak_process_rss_kib": 1452624
+    },
+    {
+      "name": "socket-open",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 9.28,
+      "peak_group_rss_kib": 1361160,
+      "peak_process_rss_kib": 1361160
+    },
+    {
+      "name": "socket-confirm",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 9.03,
+      "peak_group_rss_kib": 1368264,
+      "peak_process_rss_kib": 1368264
+    },
+    {
+      "name": "socket-move",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 9.28,
+      "peak_group_rss_kib": 1364372,
+      "peak_process_rss_kib": 1364372
+    },
+    {
+      "name": "socket-travel",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 9.27,
+      "peak_group_rss_kib": 936856,
+      "peak_process_rss_kib": 936856
+    },
+    {
+      "name": "actual-main-E3-02",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 75.98,
+      "peak_group_rss_kib": 3084304,
+      "peak_process_rss_kib": 2020148
+    }
+  ],
+  "mainAgeBudgetSeconds": 85,
+  "engineBudgetSeconds": 90,
+  "hostStartupSeconds": 20,
+  "diskFloorsBytes": {
+    "postCopy": 8500000000,
+    "runtime": 8000000000
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "status": "SAVE_VERIFIED_MAIN_FAILED",
+  "episode": "travel-fixed-E3-01",
+  "prefix0to79": "byte-identical E2",
+  "chainRange": [
+    0,
+    147
+  ],
+  "terminal": {
+    "map": 25,
+    "hp": 100,
+    "earned": 70,
+    "spent": 0,
+    "available": 70,
+    "level": 1,
+    "upgradeReceipts": 0
+  },
+  "failureRetained": "Main ledger-read wait failed after committed travel; no success relabel",
+  "nextVerification": "fresh run after Client pendingRead fix"
+}
