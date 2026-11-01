@@ -1,0 +1,45 @@
+{
+  "pureChecks": 32,
+  "purePassed": true,
+  "pureScope": "Actual new navigation helper and existing EquipmentState with synthetic identities; includes empty owned0 read eligibility and denial guards, not actual owned0 Main",
+  "pureInputs": {
+    "path": "next-character-equipment-entry/pure-input-manifest.json",
+    "bytes": 1500,
+    "sha256": "af372b91c3c9c0245806ff5086ebc310d99b6667fc5c24a907143e79ba9ba905"
+  },
+  "pureCheckpoint": {
+    "path": "qa-current/character-equipment-entry-pure01-checkpoint/MANIFEST.json",
+    "bytes": 1593,
+    "sha256": "d33773c94c195cd028e4eec794157518e487d6d7a02ceeb60e4701cc0a4db199"
+  },
+  "evidence": [
+    {
+      "path": "qa-current/character-equipment-entry-pure01-build.log.result.json",
+      "bytes": 415,
+      "sha256": "ebcf394843c40861e00bfc660cbd6a24e25bb14c113cf98ec7ec8989fdc51eab"
+    },
+    {
+      "path": "qa-current/character-equipment-entry-pure01-run.log",
+      "bytes": 1645,
+      "sha256": "b2d212647b51480f71280597eaf65595d8c04007e8e654027566b134eeaaa27b"
+    },
+    {
+      "path": "qa-current/character-equipment-entry-pure01-run.log.result.json",
+      "bytes": 355,
+      "sha256": "302a6fbe6f1b5b1f8417cfa20fa5a9870f03f71b9f421eebaaf37cadebb61f95"
+    },
+    {
+      "path": "qa-current/character-equipment-entry-full-client01-build.log.result.json",
+      "bytes": 379,
+      "sha256": "1b92e9ea2bad9fb2c3047c89e2161c4981943f076de98c705c6169c8cfd461fa"
+    },
+    {
+      "path": "qa-current/character-equipment-entry-probe-v2-preflight-build.log.result.json",
+      "bytes": 486,
+      "sha256": "1980db9fed73abfa9933edc75514fb53f25c9666ad7a0dd69972ce457525bc14"
+    }
+  ],
+  "fullClientSeconds": 105.46,
+  "noHostRebuild": true,
+  "noBroadRegressionReexecuted": true
+}

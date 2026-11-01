@@ -1,0 +1,31 @@
+{
+  "successfulBranch": {
+    "sourcePrefix": [
+      0,
+      100
+    ],
+    "terminal": 102,
+    "verifiedRootMarkers": 3,
+    "allMarkersSame102Root": true,
+    "evidence": {
+      "path": "next-character-equipment-store-audit/main02-store-safe-summary.json",
+      "bytes": 3473,
+      "sha256": "605b5507f78e5b8cb5ea32f4a84ccfe5ad1e03d2fd12bf3393d6433592536c13"
+    }
+  },
+  "failedBranch": {
+    "sourcePrefix": [
+      0,
+      100
+    ],
+    "evidence": {
+      "path": "next-character-equipment-store-audit/main01-failure-store-safe-summary.json",
+      "bytes": 3329,
+      "sha256": "a5e7f733a9d574f6f47a8f974d99ae5119f1994c1b22707457cdaa407a18a98d"
+    },
+    "mainAndJointFailureRetained": true
+  },
+  "branchesIndependentSameSourceNotChained": true,
+  "noSyntheticPersistedState": true,
+  "facts": "Normal Resume writes classified separately; actual readonly UI adds no equipment/task/life/HPXP/target/reward mutation. Complete existing Active1204 and owned1 empty slot preserved."
+}

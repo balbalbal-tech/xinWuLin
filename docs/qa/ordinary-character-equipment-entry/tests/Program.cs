@@ -1,0 +1,22 @@
+using Jianxia2.Client.Business;
+using Jianxia2.Client.UI;
+using Jianxia2.Shared.ConfiguredWorld;
+int count=0;void Check(bool ok,string label){if(!ok)throw new Exception(label);count++;Console.WriteLine("PASS "+label);}
+object transport=new();var owner=new NewCharacterReadOwner(transport,2,3,"synthetic-role",4,25,6);
+var character=new NewConfiguredCharacterReadSnapshot(owner,1,0,0,0,100,100,null,true);
+var entry=new NewTrainingEquipmentClientContext(transport,2,3,new("synthetic-role",4,25,6,7,8));
+bool Can(NewConfiguredCharacterReadSnapshot? c=null,NewTrainingEquipmentClientContext? e=null,bool auth=true,bool unknown=false,bool pending=false,bool fault=false,bool move=false)=>NewCharacterEquipmentEntry.CanOpen(owner,c??character,entry,e??entry,auth,unknown,pending,fault,move);
+Check(Can(),"no equipment snapshot or owned fact required for readonly navigation");
+Check(Can(character with{TrainingDamage=new(0,false,25,18,36,NewTrainingEquipmentProtocol.DamagePolicySha256)}),"confirmed unowned empty slot can be read");
+Check(Can(character with{TrainingDamage=new(1,true,27,18,36,NewTrainingEquipmentProtocol.DamagePolicySha256)}),"confirmed equipped display does not add authority");
+Check(Can(e:entry with{Owner=entry.Owner with{WorldRevision=8}}),"ordinary world revision advance permits readonly navigation");
+Check(!Can(e:entry with{Owner=entry.Owner with{WorldRevision=6}}),"world regression refuses retired entry");
+foreach(var changed in new[]{owner with{Transport=new object()},owner with{LocalGeneration=3},owner with{ReceiveGeneration=4},owner with{CharacterId="other"},owner with{ServerGeneration=5},owner with{MapId=1},owner with{MapEpoch=7}})Check(!Can(character with{Owner=changed}),"character owner identity mismatch denied");
+foreach(var changed in new[]{entry with{Transport=new object()},entry with{LocalGeneration=3},entry with{ReceiveGeneration=4},entry with{Owner=entry.Owner with{CharacterId="other"}},entry with{Owner=entry.Owner with{Connection=5}},entry with{Owner=entry.Owner with{Map=1}},entry with{Owner=entry.Owner with{Epoch=7}},entry with{Owner=entry.Owner with{LifeSequence=9}}})Check(!Can(e:changed),"equipment current lifecycle mismatch denied");
+Check(!Can(auth:false),"unauthenticated denied");Check(!Can(unknown:true),"unknown lock denied");Check(!Can(pending:true),"pending mutation denied");Check(!Can(fault:true),"fault denied");Check(!Can(move:true),"existing Open movement gate retained");
+Check(!NewCharacterEquipmentEntry.CanOpen(owner,null,entry,entry,true,false,false,false,false),"missing character snapshot denied");Check(!NewCharacterEquipmentEntry.CanOpen(owner,character,null,entry,true,false,false,false,false),"missing captured equipment lifecycle denied");Check(!NewCharacterEquipmentEntry.CanOpen(owner,character,entry,null,true,false,false,false,false),"missing current equipment lifecycle denied");
+var state=new NewTrainingEquipmentClientState();state.Authenticate(entry,NewTrainingEquipmentProtocol.PolicySha256);
+var background=state.ReadBackground(entry)!;Check(background.Operation==NewTrainingEquipmentOperation.Read,"original background request is only Read");
+var opened=state.Open(entry)!;Check(opened.Operation==NewTrainingEquipmentOperation.Read&&opened.RequestId>background.RequestId,"open retires background and issues fresh Read");Check(state.Last is null&&!state.CanConfirm(entry)&&state.Prepare(entry,NewTrainingEquipmentAction.Equip,false,0) is null,"opening cannot grant prepare or confirm without server snapshot");
+state.Close(entry,false);Check(!state.IsOpen&&state.Last is null&&!state.CanConfirm(entry),"close retires readonly page without capability");
+Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(new{status="PASS",checks=count,scope="actual navigation helper and existing equipment state with synthetic identities; no UI input or server history"}));

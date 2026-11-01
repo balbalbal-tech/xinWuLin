@@ -1,0 +1,40 @@
+{
+  "originalUiAssetsOnlyNoNewProductionAssets": true,
+  "runtimeBudget": {
+    "main85": true,
+    "engine90": true,
+    "fullClient300": true,
+    "groupMiB": 6144,
+    "processMiB": 4096,
+    "postcopyFloorBytes": 8500000000,
+    "independentMainCopy": true
+  },
+  "resourcePreflight": {
+    "path": "qa-current/character-equipment-entry-resource-preflight.json",
+    "bytes": 439,
+    "sha256": "a99817c6d26c328b4b8fbb1eeeb7243e51714bad079d51c016b8d282d3e51b97"
+  },
+  "separateSpaceReceipts": [
+    {
+      "path": "qa-current/character-entry-journal-J01-resource-reclaim-complete.json",
+      "bytes": 699,
+      "sha256": "aac4e212f47d8eb22baadbbc4c96089666b0f422d4c024611313592aa8454be1"
+    },
+    {
+      "path": "qa-current/character-entry-preflight-dependencies-reclaim-receipt.json",
+      "bytes": 8195,
+      "sha256": "a665bd698fb5a4e3fdb463f25c4ac56db81be44f505ac8909f46ecd328148cb1"
+    },
+    {
+      "path": "qa-current/character-entry-earlier-preflight-dependencies-reclaim-receipt.json",
+      "bytes": 24374,
+      "sha256": "bf6a2dcdcaaa5bc0e7e79ca285221408318b9b5a13b59547042bbd36561f56be"
+    },
+    {
+      "path": "qa-current/failed-B02-archive-retention-complete.json",
+      "bytes": 1266,
+      "sha256": "872381cbbf221d0627d85e9cb5fdd1020f31dc481e622bea59e375acd37b256f"
+    }
+  ],
+  "archiveScope": "Only root-authorized exact duplicate assets/dependency copies removed; permanent existing ZIP plus independent B02 mode/mtime manifest and per-file disk roundtrip retained. Failed E01/P trees untouched. No ACL/owner/inode/full-tree restoration claim."
+}

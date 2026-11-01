@@ -1,0 +1,234 @@
+{
+  "windows": [
+    {
+      "name": "character-equipment-entry-main-01",
+      "source": "Original PASS task-journal-readonly-01 complete100, independent copy",
+      "mainPassed": false,
+      "mainChecks": 23,
+      "mainSeconds": 14.452,
+      "jointPassed": false,
+      "jointChecks": 16,
+      "failedChecks": [
+        "mainPassed",
+        "exactTwoReadsOneCancel",
+        "uniqueExactReplies",
+        "bothReadSnapshotsExactlyUnchanged"
+      ],
+      "hostExit": 0,
+      "observerComplete": true,
+      "outgoingOpcodeCounts": {
+        "63059": 2,
+        "63000": 1,
+        "63007": 12,
+        "63065": 1,
+        "63022": 1,
+        "63031": 2
+      },
+      "equipmentOperations": {
+        "0": 1
+      },
+      "evidence": [
+        {
+          "path": "qa-current/character-equipment-entry-main-01/main-result.json",
+          "bytes": 33494,
+          "sha256": "419f6f7b3f265f0d45259dd2e2fa575053a5406fbe7d1df4ac7d28e089d6bcda"
+        },
+        {
+          "path": "qa-current/character-equipment-entry-main-01/joint-gate.json",
+          "bytes": 1118,
+          "sha256": "9e0944a724296b192364bd38db9ca5b1b0802c4e68a6857d2f5c3487d40f0ba2"
+        },
+        {
+          "path": "qa-current/character-equipment-entry-main-01/traffic-observer.json",
+          "bytes": 16063,
+          "sha256": "795970ecc90f987cbceb95fb6d803ac056a57c3bd6c1f8e3d9b4937a141299f6"
+        },
+        {
+          "path": "qa-current/character-equipment-entry-main-01/host-terminal.json",
+          "bytes": 101,
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "qa-current/character-equipment-entry-main-01/replay-inputs.json",
+          "bytes": 657,
+          "sha256": "61b889f17b68b7cc201c55b01106c6c7b0e2a767c506ec71e5260a8461f53b58"
+        },
+        {
+          "path": "qa-current/character-equipment-entry-main-01/postcopy-budget.json",
+          "bytes": 150,
+          "sha256": "8c3d2849f7de281f99476247f7c8d320cd3adfcf726cb54a9c54d3a47dd90d30"
+        }
+      ]
+    },
+    {
+      "name": "character-equipment-entry-main-02",
+      "source": "Original PASS task-journal-readonly-01 complete100, independent copy",
+      "mainPassed": true,
+      "mainChecks": 38,
+      "mainSeconds": 15.816,
+      "jointPassed": true,
+      "jointChecks": 16,
+      "failedChecks": [],
+      "hostExit": 0,
+      "observerComplete": true,
+      "outgoingOpcodeCounts": {
+        "63059": 2,
+        "63000": 1,
+        "63007": 12,
+        "63065": 3,
+        "63022": 2,
+        "63031": 3
+      },
+      "equipmentOperations": {
+        "0": 2,
+        "3": 1
+      },
+      "evidence": [
+        {
+          "path": "qa-current/character-equipment-entry-main-02/main-result.json",
+          "bytes": 49559,
+          "sha256": "45cc9d3c3e4a99add89138c527415ed0b534477923515a5fb15c501cbe6f3b2f"
+        },
+        {
+          "path": "qa-current/character-equipment-entry-main-02/joint-gate.json",
+          "bytes": 1113,
+          "sha256": "a6ac1d555694d13e3186d1e7e390f73023046b5fcf38bedaa31df06ca52b7148"
+        },
+        {
+          "path": "qa-current/character-equipment-entry-main-02/traffic-observer.json",
+          "bytes": 23050,
+          "sha256": "85cc666574d48ec4247f75b3b2f9da0d41b0d7a2c4e61356fc5a31d32e957832"
+        },
+        {
+          "path": "qa-current/character-equipment-entry-main-02/host-terminal.json",
+          "bytes": 101,
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "qa-current/character-equipment-entry-main-02/replay-inputs.json",
+          "bytes": 657,
+          "sha256": "61b889f17b68b7cc201c55b01106c6c7b0e2a767c506ec71e5260a8461f53b58"
+        },
+        {
+          "path": "qa-current/character-equipment-entry-main-02/postcopy-budget.json",
+          "bytes": 150,
+          "sha256": "5ba49581f3b5b5328750632b9e1e60cc7aa5f17425202de22b245a2fbd5333d8"
+        }
+      ]
+    }
+  ],
+  "successfulScope": "Normal Selector then original character inner RoleEquip tab actual input, fresh server Read confirmation, original Close/Cancel. Read2/Cancel1; no Prepare/Confirm/Claim/Move/Travel/Attack/Inventory/Task/Journal request.",
+  "actualOriginalUiLayout": [
+    {
+      "at": 14.676,
+      "kind": "character-equipment-original-layout",
+      "value": {
+        "sourceRect": [
+          -60,
+          -15,
+          120,
+          30
+        ],
+        "sourceFontSize": 30,
+        "sourceOverflow": 2,
+        "sourcePivot": 4,
+        "sourcePivotFraction": [
+          0.5,
+          0.5
+        ],
+        "tabsPosition": "(550, 51.09)",
+        "equipPosition": "(-744, -408.4)",
+        "formula": "ResizeText captures actual post-Godot-minimum initial Position+Size*pivot; subsequent Position=anchor-measuredSize*pivot. Serialized rect alone does not imply runtime centerY=0.",
+        "labels": [
+          {
+            "text": "装备页",
+            "font": 30,
+            "size": "(90, 36)",
+            "minimum": "(90, 36)",
+            "measured": "(90, 31)",
+            "position": "(-45, -12.5)",
+            "runtimeCenterAnchor": "(0, 5.5)"
+          },
+          {
+            "text": "装备页",
+            "font": 30,
+            "size": "(90, 36)",
+            "minimum": "(90, 36)",
+            "measured": "(90, 31)",
+            "position": "(-45, -12.5)",
+            "runtimeCenterAnchor": "(0, 5.5)"
+          }
+        ]
+      }
+    }
+  ],
+  "standaloneDiagnostic": {
+    "status": "OBSERVED",
+    "classification": "same production UI and real original resources; synthetic display input; no Host/Main gameplay or navigation",
+    "sourceExpected": {
+      "fontSize": 30,
+      "width": 120,
+      "height": 30,
+      "overflow": 2,
+      "pivot": 4,
+      "centerAnchorX": 0,
+      "centerAnchorY": 0
+    },
+    "labels": [
+      {
+        "path": "/root/LayoutProbe/@Control@2/UnityLegacyRoleBagForm/SourceCanvas/RoleBagForm/$RoleAttributeForm?/btn/$RoleEquip/checkin/Label/Text",
+        "Text": "装备页",
+        "visible": true,
+        "fontSize": 30,
+        "sizeX": 90,
+        "sizeY": 36,
+        "minX": 90,
+        "minY": 36,
+        "measuredX": 90,
+        "positionX": -45,
+        "positionY": -12.5,
+        "centerAnchorX": 0,
+        "centerAnchorY": 5.5
+      },
+      {
+        "path": "/root/LayoutProbe/@Control@2/UnityLegacyRoleBagForm/SourceCanvas/RoleBagForm/$RoleAttributeForm?/btn/$RoleEquip/Label/Text",
+        "Text": "装备页",
+        "visible": true,
+        "fontSize": 30,
+        "sizeX": 90,
+        "sizeY": 36,
+        "minX": 90,
+        "minY": 36,
+        "measuredX": 90,
+        "positionX": -45,
+        "positionY": -12.5,
+        "centerAnchorX": 0,
+        "centerAnchorY": 5.5
+      }
+    ]
+  },
+  "diagnosticEvidence": [
+    {
+      "path": "qa-current/character-layout-diagnostic01/CHECKPOINT.json",
+      "bytes": 6521,
+      "sha256": "a5994f6a1128297e52697c71a0dc1df72311458fccd43d33ae362ff95b7c4913"
+    },
+    {
+      "path": "qa-current/character-layout-diagnostic01/RUN-RECEIPT.json",
+      "bytes": 219,
+      "sha256": "631d1e30d3a67ac535084d60e054d97f5767ee526d384138c6eb055a1070c9fb"
+    },
+    {
+      "path": "qa-current/character-layout-diagnostic01/result.json",
+      "bytes": 1217,
+      "sha256": "939a0be630124a44bd5d606979db6a497e2e3e4f1cd3a00e46025b987dad58dd"
+    }
+  ],
+  "actualOwnedState": "Owned1009=1 with empty Weapon slot; not actual owned0 coverage",
+  "limits": [
+    "CPU original UI structure/text/input proof, not GPU screenshot/Windows acceptance",
+    "No detached callback invocation claimed",
+    "Runtime overflow2 ResizeFreely width90 is not serialized fixed120; font30 and measured/minimum/actual width <=120 verified",
+    "Runtime height36 and centerY5.5 observed; no claim that height fits serialized30 or centerY must0"
+  ]
+}

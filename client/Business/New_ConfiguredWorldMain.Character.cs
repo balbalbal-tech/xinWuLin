@@ -41,7 +41,14 @@ public partial class NewConfiguredWorldMain
   // path may finish, but no old follow-up attack, NPC open or portal is resumed.
   CloseNpc();worldMap.Close();
   if(characterView is null){characterView=new(){Name="ConfiguredSourceCharacter"};characterCanvas.AddChild(characterView);}
-  characterView.Open(snapshot);RefreshBasicAttackBar();RefreshSourceHud();
+  var equipmentEntry=TrainingEquipmentContext;
+  bool CanEquipment()=>CharacterOpen&&NewCharacterEquipmentEntry.CanOpen(snapshot.Owner,CurrentCharacterSnapshot,equipmentEntry,TrainingEquipmentContext,
+   trainingEquipmentAuthenticated,trainingEquipment.OutcomeUnknown,trainingEquipment.MutationPending,trainingEquipment.Faulted,commandRevision is not null||queuedMove is not null);
+  characterView.Open(snapshot,CanEquipment,()=>
+  {
+   if(!CanEquipment())return;
+   CloseCharacter();OpenTrainingEquipment();
+  });RefreshBasicAttackBar();RefreshSourceHud();
  }
  private void CloseCharacter()=>characterView?.Close();
 }

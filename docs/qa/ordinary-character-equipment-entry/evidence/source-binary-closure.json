@@ -1,0 +1,58 @@
+{
+  "classification": "Three Client-only sources; no Host/Shared/Store/schema source changes",
+  "finalSourceManifest": {
+    "path": "next-character-equipment-entry/source-manifest.json",
+    "bytes": 1870,
+    "sha256": "aa9600cbae675f78437d5fe4b7af44a479060432f1e80eb515bb4be0826c6bcb"
+  },
+  "newSourceCheckpoint": {
+    "path": "qa-current/character-equipment-entry-final-source-checkpoint/CHECKPOINT.json",
+    "bytes": 1281,
+    "sha256": "925ef43968036ca94398000b9d6f07ff3d0a2bc2b3a90e7877a531511bfc299d"
+  },
+  "outputs": {
+    "host": {
+      "path": "qa-current/task-journal-candidate/server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll",
+      "bytes": 16974848,
+      "sha256": "f05b2e331b8dabcff342a06aa4735b4793815be7d7960414707b8f1dda6145e0"
+    },
+    "hostShared": {
+      "path": "qa-current/task-journal-candidate/server-business/Online/bin/Debug/net8.0/Jianxia2.Shared.dll",
+      "bytes": 3324928,
+      "sha256": "5f757851c021be8ce38d3c2cb30658a85eb5897c8d9a68cbcbd2c070897aec51"
+    },
+    "store": {
+      "path": "qa-current/task-journal-candidate/server-business/Online/bin/Debug/net8.0/All31ManualLevelAggregate.dll",
+      "bytes": 266752,
+      "sha256": "584daeaf1d34f46d8ff8a2ee81f04908344f6ba29b120f25a27963a3cbc11ff4"
+    },
+    "core": {
+      "path": "qa-current/task-journal-candidate/server-business/Online/bin/Debug/net8.0/All31Combat.dll",
+      "bytes": 103936,
+      "sha256": "8a1291ff804332045e630568bfc399adc8a14cb55e4566f3614fc58bc7d9f158"
+    },
+    "client": {
+      "path": "qa-current/task-journal-candidate/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 18648064,
+      "sha256": "614d1d9c2b68adf5ff2ba5267829b06ca46a9777c72a988f2ac6feac4cb0cde3"
+    },
+    "clientShared": {
+      "path": "qa-current/task-journal-candidate/client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll",
+      "bytes": 3324928,
+      "sha256": "5f757851c021be8ce38d3c2cb30658a85eb5897c8d9a68cbcbd2c070897aec51"
+    }
+  },
+  "hostBytesUnchanged": true,
+  "actualSharedBytesEqual": true,
+  "priorStageOutputsArchived": {
+    "path": "qa-current/task-journal-pre-role-build-archive01/RESTORATION-MANIFEST.json",
+    "bytes": 751337,
+    "sha256": "944f5de07d253e34acb1ac7a56ce4d167507607ede03694ee0806dec08e26cbb"
+  },
+  "stageReuseBoundary": "task-journal-candidate directory was reused only after archiving prior six DLLs/necessary companions and old changed sources. New614d output is not retroactively substituted into old task-journal evidence; old actual P/J DLLs and results remain.",
+  "fullClientResult": {
+    "path": "qa-current/character-equipment-entry-full-client01-build.log.result.json",
+    "bytes": 379,
+    "sha256": "1b92e9ea2bad9fb2c3047c89e2161c4981943f076de98c705c6169c8cfd461fa"
+  }
+}

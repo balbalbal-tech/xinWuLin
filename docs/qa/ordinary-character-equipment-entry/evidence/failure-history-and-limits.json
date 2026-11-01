@@ -1,0 +1,35 @@
+{
+  "preserved": [
+    "FullClient runner precheck01 wrong old manifest path failed hash before stage copy/overlay/compiler; not compile failure",
+    "E01 Main23 failed combined fixed120 layout assertion before freshRead tab click; joint FAIL and complete terminal retained",
+    "Standalone layout precheck01 wrong resource root failed before copy/compile/engine; exact original UI source fallback resolved without changing bytes",
+    "QA59d was UNRUN draft; E018e02 and finalE02601ac retained independently"
+  ],
+  "evidence": [
+    {
+      "path": "qa-current/character-equipment-entry-build-precheck01-failure.json",
+      "bytes": 400,
+      "sha256": "fa397589b532afdb2bc9e901fb3dc51e5a7ede9a91c432262539019a0d3c3db6"
+    },
+    {
+      "path": "qa-current/character-layout-diagnostic-precheck01-failure.json",
+      "bytes": 390,
+      "sha256": "e89b581c6d0d655045336c70ea50592b65632d9a3f15ce4024737f1993bb578b"
+    },
+    {
+      "path": "next-character-equipment-runtime/runtime-freeze.json",
+      "bytes": 2445,
+      "sha256": "22c01b75b8db121b28267ac35d5ce90b80f17c8f3556aac11d62a48af750ee7a"
+    },
+    {
+      "path": "next-character-equipment-runtime/runtime-v2-freeze.json",
+      "bytes": 2546,
+      "sha256": "7f465e903fb17c4c495dc2b69c6950893fc4a1049dc7b37fb2298887b1402c9d"
+    }
+  ],
+  "noBackfillOfOriginalE01Failure": true,
+  "noProductChangeAfterInitial614dBuild": true,
+  "originalTemplateGeometryAndFontNotModified": true,
+  "noNewHostAuthorityOrMutationButton": true,
+  "scope": "Only one current original character tab navigates to existing readonly equipment page. Original write gates remain; no new inventory item or equipment mutation actual."
+}
