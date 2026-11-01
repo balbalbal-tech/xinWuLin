@@ -1,0 +1,176 @@
+{
+  "windows": [
+    {
+      "phase": "A",
+      "name": "quest-navigation-prepare-01",
+      "source": "Successful character-equipment-entry-main-02 full102",
+      "mainPassed": true,
+      "mainChecks": 35,
+      "mainSeconds": 34.104,
+      "jointPassed": true,
+      "jointChecks": 18,
+      "hostExit": 0,
+      "observerComplete": true,
+      "outgoingOpcodeCounts": {
+        "63059": 2,
+        "63000": 1,
+        "63007": 20,
+        "63065": 2,
+        "63022": 2,
+        "63031": 4,
+        "63002": 1,
+        "63004": 1
+      },
+      "guideOperations": {
+        "0": 2
+      },
+      "equipmentOperations": {
+        "0": 2
+      },
+      "rootMarkers": [
+        {
+          "label": "reconnect-before-read",
+          "sequence": 104,
+          "aggregateSha256": "3c8865f53d3c9d57bb46e011ef3f13d6b5d1e39f42fd1f1017d857024009d553"
+        },
+        {
+          "label": "navigation-prepare-terminal-map3",
+          "sequence": 106,
+          "aggregateSha256": "427712f19375f639577a94240094865f131ebb6388b17f1953d284e60b3aa82b"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "qa-current/quest-navigation-prepare-01/main-result.json",
+          "bytes": 236561,
+          "sha256": "1033185fddb881251bc4479ecb8bff67f7142a9a8f2762c8e64b6feacc43da50"
+        },
+        {
+          "path": "qa-current/quest-navigation-prepare-01/joint-gate.json",
+          "bytes": 1202,
+          "sha256": "bc4ce021ac2676dbeb0a15f24714f58f2722292f4a134e53475ea7d1f03b3cf7"
+        },
+        {
+          "path": "qa-current/quest-navigation-prepare-01/traffic-observer.json",
+          "bytes": 150180,
+          "sha256": "3b2158c7d329179fb0cee9b0b528a11273ba3d448edaa493e08d21c555928415"
+        },
+        {
+          "path": "qa-current/quest-navigation-prepare-01/host-terminal.json",
+          "bytes": 101,
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "qa-current/quest-navigation-prepare-01/replay-inputs.json",
+          "bytes": 657,
+          "sha256": "3dcb8c93369c87e2b630309a2f3b05a021a0519661a7bb4d9f52ebf7082e2a84"
+        },
+        {
+          "path": "qa-current/quest-navigation-prepare-01/postcopy-budget.json",
+          "bytes": 150,
+          "sha256": "f3048e091fbb83fe31459e04a44fd3c0e6c20c786082acbb8067d9d0a95bd8be"
+        }
+      ]
+    },
+    {
+      "phase": "B",
+      "name": "quest-navigation-main-01",
+      "source": "Successful quest-navigation-prepare-01 full106",
+      "mainPassed": true,
+      "mainChecks": 46,
+      "mainSeconds": 33.524,
+      "jointPassed": true,
+      "jointChecks": 21,
+      "hostExit": 0,
+      "observerComplete": true,
+      "outgoingOpcodeCounts": {
+        "63059": 2,
+        "63000": 1,
+        "63007": 20,
+        "63065": 2,
+        "63031": 4,
+        "63067": 2,
+        "63004": 1,
+        "63022": 1,
+        "63002": 1
+      },
+      "guideOperations": {
+        "0": 1
+      },
+      "equipmentOperations": {
+        "0": 2
+      },
+      "rootMarkers": [
+        {
+          "label": "reconnect-before-read",
+          "sequence": 108,
+          "aggregateSha256": "badd95e526802d6cb92ed56047b0d6ce577a3651386cb7d961fff054d10cb786"
+        },
+        {
+          "label": "before-visible-navigation-journal",
+          "sequence": 108,
+          "aggregateSha256": "badd95e526802d6cb92ed56047b0d6ce577a3651386cb7d961fff054d10cb786"
+        },
+        {
+          "label": "after-visible-navigation-journal",
+          "sequence": 108,
+          "aggregateSha256": "badd95e526802d6cb92ed56047b0d6ce577a3651386cb7d961fff054d10cb786"
+        },
+        {
+          "label": "navigation-arrived",
+          "sequence": 110,
+          "aggregateSha256": "f98abd7f478ae784322bfd43e506813921fde8ef29d4caf0354005d05fece747"
+        },
+        {
+          "label": "navigation-quiet",
+          "sequence": 110,
+          "aggregateSha256": "f98abd7f478ae784322bfd43e506813921fde8ef29d4caf0354005d05fece747"
+        },
+        {
+          "label": "navigation-terminal-map1-Active0",
+          "sequence": 110,
+          "aggregateSha256": "f98abd7f478ae784322bfd43e506813921fde8ef29d4caf0354005d05fece747"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "qa-current/quest-navigation-main-01/main-result.json",
+          "bytes": 242244,
+          "sha256": "214eeaa8eeeb91f800e530922876dfdb705c44bca4bc95fdf8fccf750ce62326"
+        },
+        {
+          "path": "qa-current/quest-navigation-main-01/joint-gate.json",
+          "bytes": 1391,
+          "sha256": "ec40648428dca7f11cc2fccccb9d5a84b0d3ef9cc253458fa8ef0775dc5e1309"
+        },
+        {
+          "path": "qa-current/quest-navigation-main-01/traffic-observer.json",
+          "bytes": 161013,
+          "sha256": "71fa5618d67906d9877a933661950f4d74bd79ac5b8fc065daac0d940ff04a38"
+        },
+        {
+          "path": "qa-current/quest-navigation-main-01/host-terminal.json",
+          "bytes": 101,
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "qa-current/quest-navigation-main-01/replay-inputs.json",
+          "bytes": 657,
+          "sha256": "3dcb8c93369c87e2b630309a2f3b05a021a0519661a7bb4d9f52ebf7082e2a84"
+        },
+        {
+          "path": "qa-current/quest-navigation-main-01/postcopy-budget.json",
+          "bytes": 151,
+          "sha256": "e4b10d6c7ea373d9f2a282a4577ad7fad0722b8378b197d8528868b66404ebce"
+        }
+      ]
+    }
+  ],
+  "actualScope": "A original world-map/guide normal1to3 preparation; B actual original journal navigation button for recorded1204 Active, original guide3to1, new epoch full admission and fresh hidden journal Read, actual source13421 Talk verifier native approach then stop. No publisher substitution.",
+  "zeroTaskExecution": true,
+  "zeroNpcInspectTalkAcceptSubmitRequests": true,
+  "zeroAttackEquipmentMutationInventoryRequests": true,
+  "hiddenAndVisibleRead": "B exactly two journal requests in distinct oldmap3/newmap1 epochs, same task definition/phase/progress; hidden read does not reopen journal.",
+  "publicCodecBoundary": "Safe owner-shape is not independent identity authority; exact owner/native NPC/arrival proven jointly by actual Main and immutable Store audit.",
+  "guideBoundary": "Only production-decoded Read0/Cancel3 permitted; actual A Read2 and B Read1, no Cancel observed. No63023 reply-pairing or actual cancellation-branch claim."
+}

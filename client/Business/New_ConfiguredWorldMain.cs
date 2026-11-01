@@ -134,7 +134,7 @@ public partial class NewConfiguredWorldMain:Node
                 ()=>Fail("连接已断开"),maximumPackets:64,rejected:e=>Fail("数据被拒绝："+e.Message),
                 rejectException:NewConfiguredWorldClientInputs.IsRecoverable);
         }
-        RefreshLobby();AdmitDefaultGuide1206Owner();RefreshTrainingEquipment();RefreshInventory();TickPlayerHealth();TickOrdinaryWarning();TickNpcApproach();TickFieldAi();TickOrdinaryPose();TickOrdinarySegmentReplay(delta);TickOrdinaryMotion();TickGuideDestination();TickClickAttack();RefreshBasicAttackBar();RefreshSourceHud();
+        RefreshLobby();AdmitDefaultGuide1206Owner();RefreshTrainingEquipment();RefreshInventory();TickPlayerHealth();TickOrdinaryWarning();TickRecordedTaskNavigation();TickNpcApproach();TickFieldAi();TickOrdinaryPose();TickOrdinarySegmentReplay(delta);TickOrdinaryMotion();TickGuideDestination();TickClickAttack();RefreshBasicAttackBar();RefreshSourceHud();
         presentation?.RefreshPortalFeedback(pendingPortal,travelSent);
         if(!ready||position is null||hero is null||camera is null||map is null)return;
         if((PlayerHealthEnabled||OrdinaryPlayerLifeEnabled)&&!PlayerHealthAllowsAction){camera.Position=hero.Position+new Vector3(0,14.001f,0);return;}
@@ -212,6 +212,7 @@ public partial class NewConfiguredWorldMain:Node
                 AcceptNpc(Decode<NewConfiguredNpcReadResult>(packet));break;
             case NewConfiguredWorldContract.Rejected:
                 var rejected=Decode<NewConfiguredWorldRejected>(packet);
+                if(taskNavigation.Active)CancelRecordedTaskNavigation();
                 npcApproach.ObserveRejected(rejected);guideDestination.ObserveRejected(rejected);
                 if(rejected.NpcRequestId is not null)
                 {if(npcClient.Reject(rejected)){CloseNpc();status.Text="NPC操作未完成（需重新点击）："+rejected.Code;}break;}
@@ -240,10 +241,11 @@ public partial class NewConfiguredWorldMain:Node
         bool changed=position?.MapEpoch!=next.MapEpoch;
         bool moving=position is{ } previous&&(Math.Abs(previous.X-next.X)+Math.Abs(previous.Z-next.Z)>.00001);
         bool npcStatusScopeChanged=position is not null&&(position.MapEpoch!=next.MapEpoch||position.Revision!=next.Revision||position.X!=next.X||position.Z!=next.Z);
+        bool preserveTaskNavigation=changed&&ObserveTaskNavigationPosition(next);
         position=next;noStateSeconds=0;ObservePlayerHealthPosition(next);
         if(npcStatusScopeChanged&&SourceTalkFamilyEnabled){talkFamilyView.Invalidate(false);ClearKillTaskContact(false);manualLevel.RequestRefresh();}
         if(npcStatusScopeChanged){CloseNpcStatus();if(npcView.IsOpen&&npcClient.Pending is null&&npcClient.Menu is{} currentMenu)ShowNpcStatus(currentMenu,null);}
-        if(changed){ready=false;pendingPortal=null;travelSent=false;queuedMove=null;commandRevision=null;roster.Clear();nextPage=pages=0;worldMap.Close();ClearWorld();BeginFieldManualEntry();BeginPlayerHealthRosterEntry();UpdateFieldAiNotice();}
+        if(changed){ready=false;pendingPortal=null;travelSent=false;queuedMove=null;commandRevision=null;roster.Clear();nextPage=pages=0;worldMap.Close();ClearWorld(preserveTaskNavigation);BeginFieldManualEntry();BeginPlayerHealthRosterEntry();UpdateFieldAiNotice();}
         else ObserveFieldManualPosition();
         if(ready&&map is not null&&hero is not null)
         {if(map.UsesExperimentalPointRoad)map.TargetConfiguredRoadPresentation(next.X,next.Z);else if(!ApplyOrdinaryMotionPosition(next,moving&&!PlayerHealthHeroDead))hero.UpdateState(map.RenderConfiguredActorPosition(next.X,next.Z),moving&&!PlayerHealthHeroDead,PlayerHealthHeroDead);worldMap.SetLocation(next.ClientMapId,next.X,next.Z,next.MapEpoch);FlushMove();}
@@ -355,6 +357,7 @@ public partial class NewConfiguredWorldMain:Node
     }
     private void SelectPortal(WorldMapPortalSelection selection)
     {
+        if(taskNavigationOwnCall==0)CancelRecordedTaskNavigation();
         if(!PlayerHealthAllowsAction)return;
         CloseNpc();
         if(!FieldPortalTravelAllowed){status.Text=ActiveFieldMapRestrictionNotice;return;}
@@ -369,6 +372,7 @@ public partial class NewConfiguredWorldMain:Node
     }
     private void Move(double x,double z,bool preservePortal=false)
     {
+        if(taskNavigationOwnCall==0)CancelRecordedTaskNavigation();
         CancelClickAttack();
         if(!PlayerHealthAllowsAction)return;
         CloseNpc();
@@ -486,11 +490,12 @@ public partial class NewConfiguredWorldMain:Node
         worldMap.Close();if(!ShowNpcStatus(value,null))return;RequestNpcStatus(value);
         status.Text=value.NpcName+(defaultGenericNegotiated?" · 配置任务仅核验入口；接取/对白确认/提交须在原任务界面显式操作并获服务端准许":SourceTalkFamilyEnabled?" · 配置任务进入来源对白任务族核验；既有1201/1202/1203保留独立核验，其余未实现菜单只读":options?.All31CombatEnabled==true&&position?.ClientMapId!=1?" · 本图来源只读；1201/1202/1203仅源地图1执行":options?.GuideEnabled==true?" · 1201/1202/1203独立核验；1203仅NEW地点替代，未执行原剧情":options?.CombatEnabled==true?" · 来源菜单不执行；任务1201/1202可进入NEW服务端核验，其余任务/功能仍只读":options?.QuestPolicy is null?" · NEW 来源只读交互：任务条件/接取/完成/奖励未实现":" · 来源菜单只读；任务1201可进入NEW核验界面，其余任务/功能未实现");
     }
-    private void ClearWorld()
+    private void ClearWorld(bool preserveTaskNavigation=false)
     {
+        if(!preserveTaskNavigation)CancelRecordedTaskNavigation();
         RetireOrdinaryWarning();
         RetireOrdinaryMotionEntry();
-        CloseRecordedQuestJournal();CloseTrainingEquipment(false);RetireInventory();
+        CloseRecordedQuestJournal(false);CloseTrainingEquipment(false);RetireInventory();
         CancelClickAttack();
         // Ordinary map replacement retires only background Read requests; written
         // Open/Confirm outcomes stay tracked. The final new roster ACK requests a fresh Read.

@@ -1,0 +1,98 @@
+{
+  "scope": "Eight Client-only source changes; no Host/Shared/Store/Core/schema authority changes",
+  "sourceManifest": {
+    "path": "next-cross-map-task-navigation/source-manifest.json",
+    "bytes": 4453,
+    "sha256": "04cbcf9a5e79be78fd9456e5b600cc53230027b14e51ad5e32a9fa26fe992426"
+  },
+  "sourceCheckpoint": {
+    "path": "qa-current/cross-map-task-navigation-final-source-checkpoint/CHECKPOINT.json",
+    "bytes": 2549,
+    "sha256": "bc1a542a0af6989fa9a9d5d7046f6df8539047f169d1f07fe237aba95c151bdc"
+  },
+  "outputs": {
+    "host": {
+      "path": "qa-current/task-journal-candidate/server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll",
+      "bytes": 16974848,
+      "sha256": "f05b2e331b8dabcff342a06aa4735b4793815be7d7960414707b8f1dda6145e0"
+    },
+    "hostShared": {
+      "path": "qa-current/task-journal-candidate/server-business/Online/bin/Debug/net8.0/Jianxia2.Shared.dll",
+      "bytes": 3324928,
+      "sha256": "5f757851c021be8ce38d3c2cb30658a85eb5897c8d9a68cbcbd2c070897aec51"
+    },
+    "store": {
+      "path": "qa-current/task-journal-candidate/server-business/Online/bin/Debug/net8.0/All31ManualLevelAggregate.dll",
+      "bytes": 266752,
+      "sha256": "584daeaf1d34f46d8ff8a2ee81f04908344f6ba29b120f25a27963a3cbc11ff4"
+    },
+    "core": {
+      "path": "qa-current/task-journal-candidate/server-business/Online/bin/Debug/net8.0/All31Combat.dll",
+      "bytes": 103936,
+      "sha256": "8a1291ff804332045e630568bfc399adc8a14cb55e4566f3614fc58bc7d9f158"
+    },
+    "client": {
+      "path": "qa-current/task-journal-candidate/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 18664960,
+      "sha256": "d9a5ec92a744398f74c2d0e4ff60162254343bf42cf9369141d8e5804255e167"
+    },
+    "clientShared": {
+      "path": "qa-current/task-journal-candidate/client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll",
+      "bytes": 3324928,
+      "sha256": "5f757851c021be8ce38d3c2cb30658a85eb5897c8d9a68cbcbd2c070897aec51"
+    }
+  },
+  "hostStoreCoreBytesUnchanged": true,
+  "actualSharedBytesEqual": true,
+  "priorOutputRestoration": {
+    "path": "qa-current/character-entry-pre-navigation-archive01/RESTORATION-MANIFEST.json",
+    "bytes": 752980,
+    "sha256": "40a6fde004150d7890af5c80cad5e96e20c51a8794fb7c848dfda11ef6d901ba"
+  },
+  "reuseBoundary": "task-journal-candidate reused after preserving old six outputs/companions and six changed source files; two new paths recorded absent. New d9a5 Client is not substituted into published prior role614d/tasklog7bb evidence.",
+  "fullClient": {
+    "seconds": 110.56,
+    "evidence": {
+      "path": "qa-current/cross-map-task-navigation-full-client01-build.log.result.json",
+      "bytes": 379,
+      "sha256": "5cc127d6649f19992f410411cf32ad6953306cb2c5f1afa8705ada04e20e1120"
+    }
+  },
+  "pure": {
+    "passed": true,
+    "checks": 91,
+    "scope": "Synthetic actual Intent and JournalState; lifetime/owner/single-flight/monotonic gates and cancellation do not establish actual cancellation gameplay coverage",
+    "inputs": {
+      "path": "next-cross-map-task-navigation/pure-input-manifest.json",
+      "bytes": 1178,
+      "sha256": "970655ec3020980068003130ae04fc76555457dd70a47f498918a6b5b5a2eb46"
+    },
+    "checkpoint": {
+      "path": "qa-current/cross-map-task-navigation-pure01-checkpoint/MANIFEST.json",
+      "bytes": 1143,
+      "sha256": "d7e7f473e7b4a0ff2a4a29c7c1eacfd722ea7febea504e67796b1c268158cb80"
+    },
+    "result": {
+      "path": "qa-current/cross-map-task-navigation-pure01-checkpoint/RESULTS.json",
+      "bytes": 225,
+      "sha256": "95ab983f7a8264c5e4b86d506f735d0cf8efdfb0f4903a82d3f7856f1b92395b"
+    },
+    "run": {
+      "path": "qa-current/cross-map-task-navigation-pure01-run.log",
+      "bytes": 3741,
+      "sha256": "f93c21f459bcba7af4ab11e39d0f96ead9bab2135997c44eb29c24043cd4457f"
+    }
+  },
+  "smallProbeBuilds": [
+    {
+      "path": "qa-current/cross-map-task-navigation-probe-a-preflight-build.log.result.json",
+      "bytes": 489,
+      "sha256": "c2fa471891f4a0d68fc834d3116807b8210374d362ab811d72c4b4ff3d3baa88"
+    },
+    {
+      "path": "qa-current/cross-map-task-navigation-probe-b-preflight-build.log.result.json",
+      "bytes": 489,
+      "sha256": "283506ace0141db1445e8ba24421ae2f2821024cd01d673d1de988c323bcfa53"
+    }
+  ]
+}

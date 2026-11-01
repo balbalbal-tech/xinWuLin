@@ -22,6 +22,7 @@ public partial class NewConfiguredWorldMain
     // Never consume the event: existing controls, picks and gameplay handlers keep their normal priority.
     private void ObserveNpcApproachInput(InputEvent input)
     {
+        ObserveTaskNavigationInput(input);
         ObserveGuideDestinationInput(input);
         if(!npcApproach.HasPending)return;
         bool cancel=input is InputEventMouseButton{Pressed:true,ButtonIndex:MouseButton.Left or MouseButton.Right or MouseButton.Middle}||input is InputEventScreenTouch{Pressed:true}||
@@ -68,6 +69,8 @@ public partial class NewConfiguredWorldMain
     private void TickNpcApproach()
     {
         if(!npcApproach.HasPending){npcApproachEntityId=0;CancelTaskTrackerApproach();return;}
+        bool navigating=taskNavigationApproachId!=0;
+        if(navigating&&!TaskNavigationNpcCurrent()){CancelRecordedTaskNavigation();return;}
         bool tracked=trackerApproach.Current is not null;
         if(tracked&&!TaskTrackerApproachCurrent()){CancelNpcApproach();return;}
         if(position is null||CurrentNpcApproachOwner() is not{} owner){CancelNpcApproach();return;}
@@ -76,8 +79,8 @@ public partial class NewConfiguredWorldMain
         var target=roster.SingleOrDefault(x=>x.Entity.EntityId==npcApproachEntityId);
         if(npcApproach.TryTakeOpen(owner,position,target,NpcApproachAdmitted,
             travelSent||pendingPortal is not null||NpcApproachModalOpen||npcClient.Pending is not null||tracked&&InventoryOpen,
-            commandRevision is not null||queuedMove is not null||tracked&&(!TaskTrackerCanInspect()||!TaskTrackerApproachSettled()),out var open)&&open is not null)
-        {if(tracked)CompleteTaskTrackerApproach(open);else OpenNpc(open.Target.Entity.EntityId);} // Intent already retired; tracker may issue only readonly Inspect.
+            commandRevision is not null||queuedMove is not null||navigating&&!TaskTrackerApproachSettled()||tracked&&(!TaskTrackerCanInspect()||!TaskTrackerApproachSettled()),out var open)&&open is not null)
+        {if(navigating){if(open.IntentId==taskNavigationApproachId&&TaskNavigationNpcCurrent())CompleteRecordedTaskNavigation();else CancelRecordedTaskNavigation();}else if(tracked)CompleteTaskTrackerApproach(open);else OpenNpc(open.Target.Entity.EntityId);} // Intent already retired; tracker may issue only readonly Inspect.
         if(!npcApproach.HasPending){npcApproachEntityId=0;CancelTaskTrackerApproach();}
     }
 }

@@ -12,7 +12,9 @@ public sealed class NewRecordedQuestJournalClientState(TimeProvider? time=null)
  NewRecordedQuestLogReply? snapshot,floor;
  IReadOnlyDictionary<uint,NewRecordedQuestJournalDefinition> definitions=new Dictionary<uint,NewRecordedQuestJournalDefinition>();
  string deployment="";long sequence,view,sentAt,lastNow=-1;
- public bool IsOpen=>opened is not null;
+ bool visible;
+ public bool IsOpen=>visible&&opened is not null;
+ public bool HasContext=>opened is not null;
  public bool Pending=>pending is not null;
  public long ViewGeneration=>view;
  public long? PendingRequestId=>pending?.RequestId;
@@ -21,15 +23,15 @@ public sealed class NewRecordedQuestJournalClientState(TimeProvider? time=null)
  public static bool SameEntry(NewRecordedQuestJournalContext a,NewRecordedQuestJournalContext b)=>ReferenceEquals(a.Transport,b.Transport)&&a.LocalGeneration==b.LocalGeneration&&a.ReceiveGeneration==b.ReceiveGeneration&&NewRecordedQuestLogProtocol.SameEntry(a.Owner,b.Owner);
  static bool Valid(NewRecordedQuestJournalContext? c)=>c is not null&&c.Transport is not null&&c.LocalGeneration>0&&c.ReceiveGeneration>0&&NewRecordedQuestLogProtocol.OwnerShape(c.Owner);
  long Now(){long n=clock.GetTimestamp();if(n<0||lastNow>=0&&n<lastNow)throw new InvalidDataException("journal_clock_regression");lastNow=n;return n;}
- public void Close(){opened=null;pending=null;snapshot=null;view=checked(view+1);Status="Unknown";Code="";}
+ public void Close(){visible=false;opened=null;pending=null;snapshot=null;view=checked(view+1);Status="Unknown";Code="";}
  public void Invalidate(){Close();floor=null;floorOwner=null;faultOwner=null;definitions=new Dictionary<uint,NewRecordedQuestJournalDefinition>();deployment="";}
- public void Activate(NewRecordedQuestJournalContext owner,string? mode,string deploymentSha,IEnumerable<NewRecordedQuestJournalDefinition> source)
+ public void Activate(NewRecordedQuestJournalContext owner,string? mode,string deploymentSha,IEnumerable<NewRecordedQuestJournalDefinition> source,bool show=true)
  {
   if(faultOwner is{} failed&&SameEntry(failed,owner))throw new InvalidDataException("journal_faulted_entry_requires_retirement");
   Close();if(!Valid(owner)||mode!=NewRecordedQuestLogProtocol.Mode||!NewRecordedQuestLogProtocol.Hex(deploymentSha))throw new InvalidDataException("journal_activation_scope");
   var rows=source.ToArray();if(rows.Length!=5||rows.Select(x=>x.QuestId).Order().SequenceEqual(new uint[]{1204,1205,1206,1207,1208})!=true||rows.Any(x=>!NewRecordedQuestLogProtocol.Hex(x.SourceSha256)||string.IsNullOrWhiteSpace(x.Title)||x.Title.Length>200||x.Title.Any(char.IsControl)))throw new InvalidDataException("journal_source_definitions");
   if(floorOwner is null||!SameEntry(floorOwner,owner)||deployment!=deploymentSha){floor=null;floorOwner=owner;}
-  definitions=rows.ToDictionary(x=>x.QuestId);deployment=deploymentSha;opened=owner;_=Now();
+  definitions=rows.ToDictionary(x=>x.QuestId);deployment=deploymentSha;opened=owner;visible=show;_=Now();
  }
  public string Title(uint quest)=>definitions.TryGetValue(quest,out var row)?row.Title:"来源未知";
  public bool Observe(NewRecordedQuestJournalContext? current)

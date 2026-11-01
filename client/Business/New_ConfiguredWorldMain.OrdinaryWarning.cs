@@ -107,11 +107,24 @@ public partial class NewConfiguredWorldMain
  {
   // Captured cancellation completion, not SemaphoreSlim waiter ordering, is the fence.
   var pending=warningCancelTail;var transport=connection;int own=generation,receive=transport.CaptureReceiveLease().Generation;
+  // BeginLifeTravel has already started the original transaction. Cancellation retires
+  // navigation continuation, not this original warning-fenced Travel transaction.
+  long navigation=taskNavigation.Active?taskNavigation.Generation:0;
+  void RetireNavigation(){if(navigation!=0&&taskNavigation.Generation==navigation)CancelRecordedTaskNavigation();}
+  if(navigation!=0&&!taskNavigation.BeginTravel(request))RetireNavigation();
   bool cancelled=await pending;
   if(exiting||own!=generation||!ReferenceEquals(transport,connection)||!transport.Connected||!transport.IsReceiveGeneration(receive)||
-   !travelSent||position is not{} p||p.MapEpoch!=request.MapEpoch||p.Revision!=request.Revision)return;
+   !travelSent||position is not{} p||p.MapEpoch!=request.MapEpoch||p.Revision!=request.Revision){RetireNavigation();return;}
   if(!cancelled){Fail("NEW预警取消写入未确认；传送未发送，请显式重连");return;}
   // BeginOrdinaryPlayerLifeTravel has already made CanAct false; do not require it here.
-  await transport.SendAsync(NewConfiguredWorldContract.TravelRequest,request);
+  if(navigation!=0&&taskNavigation.Generation==navigation&&taskNavigation.Active)
+  {
+   // No await within this check: retirement cannot affect a later user intent.
+   if(TaskNavigationLifecycle is not{} current||!taskNavigation.Tick(current)||!taskNavigation.Dispatch(request))CancelRecordedTaskNavigation();
+  }
+  // SendAsync completion is NOT a socket-write receipt. Only the exact new
+  // admitted Position/epoch can advance this continuation; no resend is scheduled.
+  try{await transport.SendAsync(NewConfiguredWorldContract.TravelRequest,request);}
+  catch{RetireNavigation();throw;}
  }
 }

@@ -1,0 +1,86 @@
+{
+  "runtimeFreezes": [
+    {
+      "path": "next-quest-navigation-runtime/prepare-runtime-freeze.json",
+      "bytes": 2676,
+      "sha256": "8c1f459016f68f3cdff9e882df06cbb84af59da9664e3d57e01f8db32cc2fa5b"
+    },
+    {
+      "path": "next-quest-navigation-runtime/main-runtime-freeze.json",
+      "bytes": 2678,
+      "sha256": "c1a5a8a1a0f91420f6320a49c75d251967c917747562eed17c5e60200f22ff42"
+    }
+  ],
+  "budgets": {
+    "navigationLifetimeSeconds": 60,
+    "mainSeconds": 85,
+    "engineSeconds": 90,
+    "fullClientSeconds": 300,
+    "smallBuildSeconds": 90,
+    "pureRunSeconds": 30,
+    "totalMiB": 6144,
+    "processMiB": 4096,
+    "postCopyFloorBytes": 8500000000,
+    "runtimeFloorBytes": 8000000000,
+    "nonResourceReserveBytes": 100000000
+  },
+  "noNewProductionAssets": true,
+  "scopeLimits": [
+    "Only1204 Active Talk verifier13421 cross-map navigation proven; no new task acceptance/submit/action permission.",
+    "No31map sweep, no all-phase/allquest/cancellation actual matrix.",
+    "TravelStarted/TravelAttempted are not socket completion receipts; successful current windows separately observed and Store-audited.",
+    "Headless CPU original UI/input/actor-state observations, not GPU screenshot, Windows startup or screen-render acceptance."
+  ],
+  "history": [
+    "Old c434 pure-input draft UNRUN, final970655 ran91.",
+    "No failed actual A/B window in this slice. Prior unrelated FAIL evidence remains unchanged.",
+    "Store A audit initial RootResume enum diagnostic was corrected as analysis; not a product/build/Main failure."
+  ],
+  "resourceReceipts": [
+    {
+      "path": "qa-current/quest-navigation-E02-resource-reclaim-complete.json",
+      "bytes": 715,
+      "sha256": "91dc495b5b4034b145d8218143ff9bf3998c9b60f1965fd04ee8b9206312d252"
+    },
+    {
+      "path": "qa-current/quest-navigation-preflight-dependencies-reclaim-receipt.json",
+      "bytes": 10739,
+      "sha256": "77ac5c402c7578eaff8e12f3d89c3d26046c1dcd0e5be37daca98acb2e4c3622"
+    },
+    {
+      "path": "qa-current/quest-navigation-A01-resource-reclaim-complete.json",
+      "bytes": 709,
+      "sha256": "1106a1cdc08adf661d5e82700e2415914d48ad27c521ccb497b58dcdf4867f6c"
+    }
+  ],
+  "separateLosslessArchiveWork": {
+    "summary": {
+      "path": "qa-current/three-failed-assets-base-delta-roundtrip-summary.json",
+      "bytes": 2322,
+      "sha256": "31df4af3b8297ea32e9f871c81366264b45d442c7931dd506ad3261b51cca1de"
+    },
+    "mapping": {
+      "path": "next-failed-assets-delta-design/RESTORE-MAPPING.json",
+      "bytes": 5381,
+      "sha256": "4be8f402181843d806419c0d303f2e17b289e9ad955c8df4d98b1b15d3100902"
+    },
+    "receipts": [
+      {
+        "path": "qa-current/inventory-entry-main-01-base-delta-archive-retention-complete.json",
+        "bytes": 1964,
+        "sha256": "b86e30ab054609d3f861ca3230ada753a143dd3283329f16ace1a2cb251a7a24"
+      },
+      {
+        "path": "qa-current/task-journal-prepare-01-base-delta-archive-retention-complete.json",
+        "bytes": 2135,
+        "sha256": "04fde6de9b08e7ed6e8ce6438a5e8ffc6722a13b52656846278eecf8c09dc089"
+      },
+      {
+        "path": "qa-current/character-equipment-entry-main-01-base-delta-archive-retention-complete.json",
+        "bytes": 2175,
+        "sha256": "e3ddeab507a1f71d7dd2f0340239e5f3e7601aa96f2360e36dbbef3ce4aaf38e"
+      }
+    ],
+    "boundary": "Only explicitly approved duplicate assets trees retained in shared lossless base plus exact small delta, with per-case metadata/nonassets and actual bounded per-file roundtrip. Original FAIL statuses not upgraded; no ACL/owner/inode/simultaneous-tree recovery claim."
+  }
+}

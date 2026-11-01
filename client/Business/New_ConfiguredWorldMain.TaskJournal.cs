@@ -31,6 +31,7 @@ public partial class NewConfiguredWorldMain
  }
  void OpenRecordedQuestJournal()
  {
+  CancelRecordedTaskNavigation();
   if(!SourceHudVisible||RecordedQuestJournalContext is not{} owner)return;
   CancelClickAttack();CancelNpcApproach();ClearBasicAttackSelection();pendingPortal=null;CloseNpc();worldMap.Close();
   recordedQuestLog.Activate(owner,NewRecordedQuestLogProtocol.Mode,defaultGuide1206Binding!.DeploymentIdentity,RecordedQuestJournalDefinitions());
@@ -38,13 +39,14 @@ public partial class NewConfiguredWorldMain
   {
    if(recordedQuestLogView is null){recordedQuestLogView=new(){Name="ConfiguredRecordedQuestJournal",ZIndex=3900};characterCanvas!.AddChild(recordedQuestLogView);}
    long view=recordedQuestLog.ViewGeneration;
-   recordedQuestLogView.Open(()=>recordedQuestLog.IsOpen&&view==recordedQuestLog.ViewGeneration&&recordedQuestLog.Observe(RecordedQuestJournalContext),recordedQuestLog.Title,ReadRecordedQuestJournal,CloseRecordedQuestJournal);
+   recordedQuestLogView.Open(()=>recordedQuestLog.IsOpen&&view==recordedQuestLog.ViewGeneration&&recordedQuestLog.Observe(RecordedQuestJournalContext),recordedQuestLog.Title,ReadRecordedQuestJournal,()=>CloseRecordedQuestJournal(),CanNavigateRecordedTask,StartRecordedTaskNavigation);
   }
   catch(Exception e)when(e is IOException or InvalidDataException or System.Text.Json.JsonException){CloseRecordedQuestJournal();status.Text="任务日志资源未就绪，世界保留："+e.Message;return;}
   ReadRecordedQuestJournal();
  }
  void ReadRecordedQuestJournal()
  {
+  CancelRecordedTaskNavigation();
   if(RecordedQuestJournalContext is{} current&&recordedQuestLog.Read(current) is{} request){RefreshRecordedQuestJournal();_=SendRecordedQuestJournal(current,request);}
  }
  async Task SendRecordedQuestJournal(NewRecordedQuestJournalContext owner,NewRecordedQuestLogRequest request)
@@ -59,8 +61,8 @@ public partial class NewConfiguredWorldMain
   catch(Exception e)when(NewConfiguredWorldClientInputs.IsRecoverable(e))
   {recordedQuestLog.Failed(request.RequestId);RefreshRecordedQuestJournal();}
  }
- void CloseRecordedQuestJournal(){recordedQuestLog.Close();recordedQuestLogView?.Retire();}
- void RetireRecordedQuestJournalSession(){recordedQuestLog.Invalidate();recordedQuestLogView?.Retire();recordedQuestLogNegotiated=false;}
+ void CloseRecordedQuestJournal(bool cancelNavigation=true){if(cancelNavigation)CancelRecordedTaskNavigation();recordedQuestLog.Close();recordedQuestLogView?.Retire();}
+ void RetireRecordedQuestJournalSession(){CancelRecordedTaskNavigation();recordedQuestLog.Invalidate();recordedQuestLogView?.Retire();recordedQuestLogNegotiated=false;}
  void RefreshRecordedQuestJournal()
  {
   recordedQuestLog.Tick(RecordedQuestJournalContext);

@@ -1,0 +1,46 @@
+{
+  "A": {
+    "sourcePrefix": [
+      0,
+      102
+    ],
+    "terminal": 106,
+    "rootMarkers": 2,
+    "evidence": {
+      "path": "next-cross-map-task-navigation-store-audit/prepare01-store-safe-summary.json",
+      "bytes": 3554,
+      "sha256": "7041c9974174fd814488aee8d475dbc6f4d27897fe7c031d8dc009d9a430f9ca"
+    },
+    "commitClassification": {
+      "103": "Normal connection/map Resume",
+      "104": "GenericRoot RootResume; all recorded task facts unchanged",
+      "105": "Legitimate position-only checkpoint",
+      "106": "Actual map1 to existing map3 Travel with map Resume; carried target bytes unchanged"
+    }
+  },
+  "B": {
+    "sourcePrefix": [
+      0,
+      106
+    ],
+    "terminal": 110,
+    "rootMarkers": 6,
+    "evidence": {
+      "path": "next-cross-map-task-navigation-store-audit/main01-store-safe-summary.json",
+      "bytes": 4448,
+      "sha256": "966508b26aed23d04589779060944c7c9731a742265ab1c01d0787e6bc0f7cea"
+    },
+    "commitClassification": {
+      "107": "Normal connection/map Resume",
+      "108": "GenericRoot RootResume; all recorded task facts unchanged",
+      "109": "Actual map3 to existing map1 Travel with map Resume; all carried targets unchanged",
+      "110": "Legitimate navigation approach position-only checkpoint; no NPC or task mutation"
+    }
+  },
+  "facts": "Original1204 Active0 instance/source/XP0/reward0, owned1009=1 empty slot, HP100/life1 and all target states preserved. Move/Travel/Resume persisted legitimately; readonly means no task execution or task-fact mutation, not zero whole-window writes.",
+  "naturalRespawnObserved": {
+    "A": false,
+    "B": false
+  },
+  "noSyntheticPersistedState": true
+}
