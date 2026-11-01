@@ -1,0 +1,165 @@
+{
+  "windows": {
+    "C0B": {
+      "passedMainAndJoint": true,
+      "mainChecks": 53,
+      "mainSeconds": 10.084,
+      "jointChecks": 21,
+      "driverSeconds": 29.09,
+      "hostExit": 0,
+      "counts": {
+        "lobbyRequests": 4,
+        "lobbyReplies": 4,
+        "creates": 1,
+        "equipmentReads": 1,
+        "rootMarkers": 4
+      },
+      "checks": {
+        "mainPassed": true,
+        "observerComplete": true,
+        "oneConnection": true,
+        "hostExit0": true,
+        "actualFourBinaries": true,
+        "knownOutgoingOnly": true,
+        "noDecodeFailure": true,
+        "manualReadOnly": true,
+        "guideReadOrMemoryRetirementOnly": true,
+        "oneNormalWorldJoin": true,
+        "defaultOff": true,
+        "lobbyProductionCodec": true,
+        "lobbyExactRequestReplyPairs": true,
+        "singleCreateOrZeroCreateNoOutcomeRetry": true,
+        "selectionReceiptBeforeSameConnectionJoin": true,
+        "freshDomainCreationOrExactExistingSelection": true,
+        "singleFreshEquipmentReadonlyNoGrant": true,
+        "equipmentProductionCodec": true,
+        "singleInitialAliveLifeSnapshot": true,
+        "readonlyCharacterAndQuietRootsSame": true,
+        "independentFreshC0BDirectoryAndOperation": true
+      },
+      "evidence": [
+        {
+          "path": "qa-current/careers-v2-c0b-01/main-result.json",
+          "bytes": 73260,
+          "sha256": "d8c98b7b1f683310bd035d729afdd140b04586d4b91ccf15ad7574a7d3fca277"
+        },
+        {
+          "path": "qa-current/careers-v2-c0b-01/joint-gate.json",
+          "bytes": 1813,
+          "sha256": "d6180c09859afbb387b143bbec38001b0309dbe74784db5dc320a936cc8dc4dd"
+        },
+        {
+          "path": "qa-current/careers-v2-c0b-01/host-terminal.json",
+          "bytes": 101,
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "qa-current/careers-v2-c0b-01/traffic-observer.json",
+          "bytes": 19439,
+          "sha256": "f76614c4bb2f9e3b8e31ae86660b5d5a3c6fe66379a414a92093babdfbb44c5a"
+        },
+        {
+          "path": "qa-current/careers-v2-c0b-01/replay-inputs.json",
+          "bytes": 657,
+          "sha256": "abb4b7be9972f5a76370eff43d0b2662924cee82ccab453a20e248ad1beada55"
+        },
+        {
+          "path": "qa-current/careers-v2-c0b-01-driver.log.result.json",
+          "bytes": 1210,
+          "sha256": "b4a12cc3ab80682e72e6057ecdb7dc7ba5e45fa6c66ecdf636370f61a2edfa88"
+        }
+      ]
+    },
+    "C1": {
+      "passedMainAndJoint": true,
+      "mainChecks": 37,
+      "mainSeconds": 9.84,
+      "jointChecks": 23,
+      "driverSeconds": 27.34,
+      "hostExit": 0,
+      "counts": {
+        "lobbyRequests": 2,
+        "lobbyReplies": 2,
+        "creates": 0,
+        "equipmentReads": 1,
+        "rootMarkers": 4
+      },
+      "checks": {
+        "mainPassed": true,
+        "observerComplete": true,
+        "oneConnection": true,
+        "hostExit0": true,
+        "actualFourBinaries": true,
+        "knownOutgoingOnly": true,
+        "noDecodeFailure": true,
+        "manualReadOnly": true,
+        "guideReadOrMemoryRetirementOnly": true,
+        "oneNormalWorldJoin": true,
+        "defaultOff": true,
+        "lobbyProductionCodec": true,
+        "lobbyExactRequestReplyPairs": true,
+        "singleCreateOrZeroCreateNoOutcomeRetry": true,
+        "selectionReceiptBeforeSameConnectionJoin": true,
+        "freshDomainCreationOrExactExistingSelection": true,
+        "singleFreshEquipmentReadonlyNoGrant": true,
+        "equipmentProductionCodec": true,
+        "singleInitialAliveLifeSnapshot": true,
+        "readonlyCharacterAndQuietRootsSame": true,
+        "sameSuccessfulC0BSelectedDirectoryAndOpaqueRow": true,
+        "newConnectionSelectionHandleNotReused": true,
+        "exactSuccessfulC0BResumeSource": true
+      },
+      "evidence": [
+        {
+          "path": "qa-current/careers-v2-c1-01/main-result.json",
+          "bytes": 44699,
+          "sha256": "be5a62404fc54c916532d88e339ae3826f4e29d9349084acd7abbc9f54b9662c"
+        },
+        {
+          "path": "qa-current/careers-v2-c1-01/joint-gate.json",
+          "bytes": 1884,
+          "sha256": "4f479c2043e61b193dd5b308a54bc7a86611ece0727b19770311e3d4d0f25270"
+        },
+        {
+          "path": "qa-current/careers-v2-c1-01/host-terminal.json",
+          "bytes": 101,
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "qa-current/careers-v2-c1-01/traffic-observer.json",
+          "bytes": 14385,
+          "sha256": "7ad9729defb6b93410ffeb61b5424e6d4f1ae3502acc29235c4ce0d9e9a94240"
+        },
+        {
+          "path": "qa-current/careers-v2-c1-01/replay-inputs.json",
+          "bytes": 657,
+          "sha256": "abb4b7be9972f5a76370eff43d0b2662924cee82ccab453a20e248ad1beada55"
+        },
+        {
+          "path": "qa-current/careers-v2-c1-01-driver.log.result.json",
+          "bytes": 1303,
+          "sha256": "695415ec54777b7b477dc7460545b396d132747083842f97b98e493775c94f6a"
+        }
+      ]
+    }
+  },
+  "sourceIsolation": "C0B was genuinely fresh independent empty parent with new directory/credential/operation/slot/character, not retry of original committed C0. C1 copies only successful complete C0B directory/save, zero ConfirmCreate/Outcome. Stable opaque row/directory revision match; fresh one-use SelectionId differs, same-connection Select\u2192Join independently proved.",
+  "readonly": "Career3 from actual admitted selected owner, source map25, NEW fixed1011; unowned unequipped server-confirmed base25, level1/XP0/HP100life1. Real Creator choice3/namekeyboard/singleConfirm and character page; no task/Move/Travel/Attack/NPC/equipment/grant/upgrade/Revive.",
+  "limits": [
+    "Actual career3 new training identity only, not original Wuzong model/body/skills/formula. Equipped27 is NEW equipment rule explanation; actual no equipment owned.",
+    "Original Main85/engine90,total6144MiB/process4096MiB budgets unchanged; no GPU/Windows/originalGS claim.",
+    "Safe wire timestamps are relay observation order only; opaque hashes correlate, not owner authority. Actual Main/Host+Store establish authority."
+  ],
+  "runtimeFreezes": [
+    {
+      "path": "next-training-career3-runtime/c0b-runtime-freeze.json",
+      "bytes": 11710,
+      "sha256": "e343facbd2f837f22148799fd8c52f9da83b27136043ae94b20ae2dfebceadae"
+    },
+    {
+      "path": "next-training-career3-runtime/c1-runtime-freeze.json",
+      "bytes": 12826,
+      "sha256": "3f8966c4b007f5d77dea4d5b4eba957319d32e762583b68c878bc53fa1af720c"
+    }
+  ]
+}

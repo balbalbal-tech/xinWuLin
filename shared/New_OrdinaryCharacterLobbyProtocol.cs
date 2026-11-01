@@ -29,7 +29,7 @@ public sealed record NewCharacterLobbyResult(int Version,string Mode,long Reques
 public static class NewOrdinaryCharacterLobbyProtocol
 {
  public const int Version=1,MaximumRequestBytes=8192,MaximumRequestsPerSession=256;
- public const string Mode="NEW-ordinary-character-lobby-v1",SelectionRetirementMode="NEW-ordinary-character-selection-retirement-v1";
+ public const string Mode="NEW-ordinary-training-careers-lobby-v2",SelectionRetirementMode="NEW-ordinary-character-selection-retirement-v1";
  public const ushort Request=63059,Result=63060;
  public static NewCharacterLobbyRequest Decode(ReadOnlyMemory<byte> bytes)
  {
@@ -53,7 +53,7 @@ public static class NewOrdinaryCharacterLobbyProtocol
   if(!Shape(r))throw new InvalidDataException("lobby_result_shape");return r;
  }
  static bool Id(string? value)=>Guid.TryParseExact(value,"N",out var id)&&id!=Guid.Empty;
- static bool Row(NewCharacterDirectoryRow row)=>Id(row.SlotId)&&row.CharacterId is{Length:>0 and <=128}&&row.Name is{Length:>0 and <=64}&&row.Career is 1 or 2&&row.NamePolicyId==NewOrdinaryCharacterDirectoryContract.NamePolicyId;
+ static bool Row(NewCharacterDirectoryRow row)=>Id(row.SlotId)&&row.CharacterId is{Length:>0 and <=128}&&row.Name is{Length:>0 and <=64}&&row.Career is 1 or 2 or 3&&row.NamePolicyId==NewOrdinaryCharacterDirectoryContract.NamePolicyId;
  static bool Listing(NewCharacterDirectoryListing x)=>x.Version==1&&Id(x.DirectoryId)&&x.Revision>=0&&x.Rows is{Length:<=16}&&x.Rows.All(r=>r is not null&&Row(r))&&x.Rows.Select(r=>r.SlotId).Distinct().Count()==x.Rows.Length;
  static bool Creation(NewCharacterCreationOutcome x)=>x.Version==1&&Id(x.DirectoryId)&&x.Revision>=0&&x.OperationId!=Guid.Empty&&(x.State=="Committed"?x.Revision>0&&x.Character is not null&&Row(x.Character):x.State is "Pending" or "NotFound"&&x.Character is null);
  public static bool Shape(NewCharacterSelectionRetirementRequest r)=>r.Version==1&&r.Mode==SelectionRetirementMode&&Id(r.DirectoryId)&&r.DirectoryRevision>=0&&Id(r.SessionId)&&r.SelectRequestId>1&&Id(r.SlotId);

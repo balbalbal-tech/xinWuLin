@@ -345,7 +345,7 @@ if ($All31Combat) {
 }
 if ($ManualLevel) { $QuestArguments += @('--configured-world-manual-level','NEW-all31-manual-level-durable-v1') }
 $QuestArguments += $GenericArguments
-if ($CharacterDirectory) { $QuestArguments += @('--configured-world-character-directory','NEW-ordinary-character-lobby-v1') }
+if ($CharacterDirectory) { $QuestArguments += @('--configured-world-character-directory','NEW-ordinary-training-careers-lobby-v2') }
 if ($InventoryRead) { $QuestArguments += @('--configured-world-inventory-read','NEW-configured-root-inventory-readonly-v1') }
 if ($NpcStatus) { $QuestArguments += @('--configured-world-npc-status','NEW-source-npc-status-schema5-v1') }
 # Only the absent default changes. Never rewrite an explicit user SaveDirectory.
@@ -383,7 +383,7 @@ if (-not (Test-Path -LiteralPath $NpcSource -PathType Leaf)) { throw "NPC source
 Require-WindowsBusiness
 $dotnet = (Get-Command dotnet -ErrorAction Stop).Source
 Write-Host 'NEW independent configured world. This entry is NOT menu25, NOT original GS recovery, and does not import old saves.'
-if ($CharacterDirectory) { Write-Host "Local training character directory: $(Join-Path $SaveDirectory 'ordinary-training-damage-v1')"; Write-Host "Schema14 NEW training damage25/27 requires a NEW character in this separate namespace. Old characters are not listed; old files are preserved unchanged, with no migration, reset, deletion or fallback." } else { Write-Host "Separate local character save: $SaveDirectory" }
+if ($CharacterDirectory) { Write-Host "Local training character directory: $(Join-Path $SaveDirectory 'ordinary-training-damage-careers-v2')"; Write-Host "Schema14 NEW careers 1/2/3 training (fixed model1011, damage25/27; not original career skills) requires a NEW character in this separate namespace. Old characters are not listed; old files are preserved unchanged, with no migration, reset, deletion or fallback." } else { Write-Host "Separate local character save: $SaveDirectory" }
 if ($FieldProactive) { Write-Host "NEW OWNER PROACTIVE (not original GS): map93/2009 only; map9/39 retain hit-only response. Explicit config: $FieldProactiveConfiguration" }
 if ($FieldAi) {
     if (-not $PlayerHealth) { Write-Host 'NEW map3 FIELD TEST:40 prototype1183 retaliating/chasing monsters;164 source health rows. Other travel is disabled. Current test has NO monster-to-player damage or player hurt.' }
@@ -476,7 +476,7 @@ if ($Target -eq 'Server') {
     exit $LASTEXITCODE
 }
 $TokenName = if ($CharacterDirectory) { 'ordinary-character-directory.access-token' } elseif ($ManualLevel) { 'all31manuallevel.access-token' } elseif ($All31Combat) { 'all31combat.access-token' } elseif ($Guide1203) { 'guide1203.access-token' } elseif ($Combat1202) { 'combat1202.access-token' } elseif ($Quest1201) { 'quest1201.access-token' } else { 'new-configured-world.access-token' }
-$TokenDirectory = if ($CharacterDirectory) { Join-Path $SaveDirectory 'ordinary-training-damage-v1' } else { $SaveDirectory }
+$TokenDirectory = if ($CharacterDirectory) { Join-Path $SaveDirectory 'ordinary-training-damage-careers-v2' } else { $SaveDirectory }
 $token = Join-Path $TokenDirectory $TokenName
 if ($FieldProactive) {
     $proactiveMarker = Join-Path $SaveDirectory 'all31manuallevel-world.profile.json'

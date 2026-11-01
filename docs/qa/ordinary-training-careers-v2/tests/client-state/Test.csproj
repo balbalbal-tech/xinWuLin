@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><NoWarn>$(NoWarn);0436</NoWarn><SharedAssembly Condition="'$(SharedAssembly)'==''">../../qa-current/kill-active-navigation-candidate/shared/bin/Debug/net8.0/Jianxia2.Shared.dll</SharedAssembly></PropertyGroup><ItemGroup>
+<Reference Include="Jianxia2.Shared"><HintPath>$(SharedAssembly)</HintPath></Reference>
+<Compile Include="../overlay/Business/New_NamedLobbyClientState.cs" Link="State.cs"/>
+<Compile Include="../overlay/UI/NewConfiguredCharacterReadSnapshot.cs" Link="Character.cs"/>
+<Compile Include="../../qa-current/kill-active-navigation-candidate/client/Business/New_NamedLobbyWireClient.cs" Link="Wire.cs"/>
+<Compile Include="../../qa-current/kill-active-navigation-candidate/client/UI/New_SourceCareerCreationContract.cs" Link="Creator.cs"/>
+<Compile Include="../../qa-current/kill-active-navigation-candidate/client/UI/New_SourceRoleSelectionContract.cs" Link="Selector.cs"/>
+<Compile Include="../../qa-current/kill-active-navigation-candidate/client/UI/New_NamedCharacterNamePolicy.cs" Link="Name.cs"/>
+<Compile Include="../../next-ordinary-career-host/overlay/shared/New_OrdinaryCharacterLobbyProtocol.cs" Link="Protocol.cs"/>
+<Compile Include="../../next-ordinary-career-host/overlay/shared/New_OrdinaryCharacterDirectoryContract.cs" Link="Directory.cs"/>
+</ItemGroup></Project>

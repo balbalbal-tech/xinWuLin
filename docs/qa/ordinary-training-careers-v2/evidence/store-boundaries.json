@@ -1,0 +1,53 @@
+{
+  "C0B": {
+    "source": "empty independent fresh directory",
+    "directoryRevisions": "0 empty ->1 Pending ->2 Committed one operation/one receipt",
+    "rootSequence": [
+      0,
+      2
+    ],
+    "markers": "4 actual markers all2/sameSHA",
+    "evidence": {
+      "path": "next-ordinary-career-store-audit/c0b-store-safe-summary.json",
+      "bytes": 4239,
+      "sha256": "2b253236e40e88037bb0c80f06f1f9d5e26fb779e2c0f3233849c419fccfe84f"
+    }
+  },
+  "C1": {
+    "markers": "4 actual markers all4/sameSHA",
+    "directoryRevision": 2,
+    "zeroCreate": true,
+    "completeChain": [
+      0,
+      4
+    ],
+    "prefix": [
+      0,
+      2
+    ],
+    "newCommits": [
+      {
+        "sequence": 3,
+        "kinds": [
+          "Resume"
+        ],
+        "mapId": 25,
+        "hp": 100
+      },
+      {
+        "sequence": 4,
+        "kinds": [
+          "NoncombatRoot"
+        ],
+        "mapId": 25,
+        "hp": 100
+      }
+    ],
+    "evidence": {
+      "path": "next-ordinary-career-store-audit/c1-store-safe-summary.json",
+      "bytes": 3473,
+      "sha256": "9584a197bd0be4802135bb85c8bae06ff440cc1e63c4419c63fd486ea3a8d8a4"
+    }
+  },
+  "scope": "Full successful C0B source preserved; same career3/newpolicy/map25/HP100life1/level1XP0/tasks empty/owned0/unclaimed/unequipped, no grant or task reward. Directory revision is distinct from root sequence; normal Resume writes permitted, readonly markers not whole-window zero writes."
+}

@@ -11,7 +11,8 @@ public partial class NewConfiguredWorldMain
  private NewCharacterDirectoryRow? lobbyAdmittedCharacter;
  // Only a fully admitted same-transport selection with the real ordinary-life identity.
  // A local Join.CharacterName, unjoined selection or refreshed directory is not a name source.
- private string? CurrentLobbyCharacterName=>LobbyCurrent&&lobbyWire?.EnteredWorld==true&&lobbyAdmittedCharacter is{} row&&ordinaryLifeCharacter==row.CharacterId?row.Name:null;
+ private NewCharacterDirectoryRow? CurrentLobbyCharacter=>LobbyCurrent&&lobbyWire?.EnteredWorld==true&&lobbyAdmittedCharacter is{} row&&ordinaryLifeCharacter==row.CharacterId?row:null;
+ private string? CurrentLobbyCharacterName=>CurrentLobbyCharacter?.Name;
  private string OrdinaryHeroDisplayName=>CurrentLobbyCharacterName??"新侠客";
  private NewSourceCareerCreationView lobbyCreator=null!;
  private NewSourceRoleSelectionView lobbySelector=null!;

@@ -5,6 +5,7 @@ namespace Jianxia2.Shared.ConfiguredWorld;
 public static class NewOrdinaryCharacterDirectoryContract
 {
  public const int Version=1;
+ public const string CareersV2CreationPolicyId="NEW-ordinary-fresh-careers-1-2-3-v2";
  public const string Mode="NEW-ordinary-named-character-directory-v1";
  public const string NamePolicyId="NEW-ordinary-named-character-v1";
  public const string NotFound="NotFound",Pending="Pending",Committed="Committed";

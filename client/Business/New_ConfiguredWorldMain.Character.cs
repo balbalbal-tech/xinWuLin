@@ -28,8 +28,10 @@ public partial class NewConfiguredWorldMain
    if(trainingEquipmentNegotiated&&TrainingEquipmentContext is{} equipmentContext&&equipmentContext.Owner.CharacterId==ledger.Scope.CharacterId&&
     !trainingEquipment.OutcomeUnknown&&!trainingEquipment.Faulted&&!trainingEquipment.ConfirmPending&&trainingAppearance.ConfirmedFor(equipmentContext) is{} equipment)
     damage=new(equipment.OwnedQuantity,equipment.Equipped,equipment.BaseDamage,equipment.SourceWeaponMinimum,equipment.SourceWeaponMaximum,equipment.DamagePolicySha256);
+   // Career is creation identity only, never inferred from model, task mask or local choice.
+   int? career=CurrentLobbyCharacter is{} admitted&&admitted.CharacterId==ledger.Scope.CharacterId?admitted.Career:null;
    var snapshot=new NewConfiguredCharacterReadSnapshot(new(connection,generation,lease.Generation,ledger.Scope.CharacterId,
-    guideServerGeneration,p.ClientMapId,p.MapEpoch),ledger.DerivedLevel,ledger.Earned,ledger.Spent,ledger.Available,hp,maxHp,damage,trainingEquipmentNegotiated);
+    guideServerGeneration,p.ClientMapId,p.MapEpoch),ledger.DerivedLevel,ledger.Earned,ledger.Spent,ledger.Available,hp,maxHp,damage,trainingEquipmentNegotiated,career);
    return snapshot.Valid?snapshot:null;
   }
  }

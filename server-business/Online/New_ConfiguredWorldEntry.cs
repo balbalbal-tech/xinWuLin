@@ -19,7 +19,7 @@ public static class NewConfiguredWorldEntry
             QuestStoreDurability.PrepareNewDirectory(parent);
             QuestStoreDurability.SyncDirectory(parent);QuestStoreDurability.SyncDirectory(ancestor);
         }
-        string child=Path.Combine(parent,"ordinary-training-damage-v1");
+        string child=Path.Combine(parent,"ordinary-training-damage-careers-v2");
         QuestStoreDurability.EnsureSupportedRoot(child);return child;
     }
     public const string FieldSaveOption="--configured-world-field-save-profile",FieldConfigurationOption="--configured-world-field-ai-config";

@@ -14,6 +14,8 @@ internal interface INewCharacterRootSession:IDisposable { NewCharacterRootDescri
 internal interface INewCharacterRootFactory
 {
  string Identity{get;}
+ // Trusted composition chooses the creation domain; persisted/client integers do not.
+ OrdinaryGenericFreshCreationPolicy CreatePolicy(string name,int career)=>OrdinaryGenericFreshCreationPolicy.CreateNamed(name,career);
  NewCharacterRootDescriptor Create(string directory,OrdinaryGenericFreshCreationPolicy creation);
  NewCharacterRootDescriptor Inspect(string directory,OrdinaryGenericFreshCreationPolicy creation);
  INewCharacterRootSession Open(string directory,OrdinaryGenericFreshCreationPolicy creation);
@@ -83,7 +85,7 @@ internal sealed class NewOrdinaryCharacterDirectory:IDisposable
  internal NewCharacterCreationOutcome Outcome(NewCharacterManagementLease owner,Guid operation)=>Run(()=>{Owner(owner);return OutcomeOf(state.Entries.SingleOrDefault(x=>x.Operation==operation),operation);});
  internal NewCharacterCreationPermit PrepareCreate(NewCharacterManagementLease owner,long revision,Guid operation,string name,int career)=>Run(()=>
  {
-  Owner(owner);Menu();Writable();var creation=OrdinaryGenericFreshCreationPolicy.CreateNamed(name,career);if(operation==Guid.Empty||revision!=state.Revision)throw Bad("create_scope");
+  Owner(owner);Menu();Writable();var creation=factory.CreatePolicy(name,career);if(operation==Guid.Empty||revision!=state.Revision)throw Bad("create_scope");
   var old=state.Entries.SingleOrDefault(x=>x.Operation==operation);if(old is not null&&!Same(old,creation))throw Bad("operation_payload_conflict");
   if(old is null&&(state.Entries.Length>=MaximumCharacters||state.Entries.Any(x=>x.Stage=="Pending")))throw Bad("creation_budget_or_pending");
   selected=null;return permit=new(owner,operation,creation,revision,clock.GetTimestamp());
@@ -112,18 +114,18 @@ internal sealed class NewOrdinaryCharacterDirectory:IDisposable
  {
   Owner(owner);Menu();Writable();var entry=state.Entries.SingleOrDefault(x=>x.Operation==operation)??throw Bad("unknown_operation");if(entry.Stage=="Committed")return OutcomeOf(entry,operation);
   string path=RootPath(entry);if(!Directory.Exists(path))return OutcomeOf(entry,operation);
-  try{var descriptor=factory.Inspect(path,Creation(entry));Match(entry,descriptor);var done=Commit(entry,descriptor);writeFaulted=false;permit=null;return OutcomeOf(done,operation);}catch{writeFaulted=true;throw;}
+  try{var descriptor=factory.Inspect(path,Creation(entry,factory));Match(entry,descriptor);var done=Commit(entry,descriptor);writeFaulted=false;permit=null;return OutcomeOf(done,operation);}catch{writeFaulted=true;throw;}
  });
  internal NewTrustedCharacterHandle Select(NewCharacterManagementLease owner,long revision,string slotId)=>Run(()=>
  {
   Owner(owner);Menu();Writable();if(revision!=state.Revision)throw Bad("selection_revision");var entry=state.Entries.SingleOrDefault(x=>x.Slot==slotId&&x.Stage=="Committed")??throw Bad("unknown_owned_slot");
-  var descriptor=factory.Inspect(RootPath(entry),Creation(entry));Match(entry,descriptor);permit=null;return selected=new(Row(entry));
+  var descriptor=factory.Inspect(RootPath(entry),Creation(entry,factory));Match(entry,descriptor);permit=null;return selected=new(Row(entry));
  });
  internal INewCharacterRootSession OpenGameplay(NewCharacterManagementLease owner,NewTrustedCharacterHandle handle)=>Run(()=>
  {
   Owner(owner);Menu();Writable();if(handle is null||!ReferenceEquals(selected,handle))throw Bad("selection_handle_retired");
   var entry=state.Entries.Single(x=>x.Slot==handle.Character.SlotId&&x.Stage=="Committed");INewCharacterRootSession? opened=null;
-  try{opened=factory.Open(RootPath(entry),Creation(entry));Match(entry,opened.Descriptor);permit=null;selected=null;return (INewCharacterRootSession)(active=new Gameplay(this,opened));}
+  try{opened=factory.Open(RootPath(entry),Creation(entry,factory));Match(entry,opened.Descriptor);permit=null;selected=null;return (INewCharacterRootSession)(active=new Gameplay(this,opened));}
   catch{opened?.Dispose();selected=null;throw;}
  });
  internal bool IsCurrentGameplay(NewCharacterManagementLease owner,INewCharacterRootSession game,string directoryId,long revision,NewCharacterDirectoryRow character)=>Run(()=>
@@ -143,7 +145,7 @@ internal sealed class NewOrdinaryCharacterDirectory:IDisposable
   using(var f=QuestStoreDurability.OpenFile(pending,FileMode.CreateNew,FileAccess.Write,FileShare.None,FileOptions.WriteThrough)){f.Write(bytes);f.Flush(true);}QuestStoreDurability.MoveNoReplace(pending,target);faults?.Invoke(NewCharacterDirectoryFaultPoint.AfterSnapshotRename);QuestStoreDurability.SyncDirectory(root);state=next;stateHash=Hash(bytes);
  }
  string RootPath(Entry e){if(!Guid.TryParseExact(e.Slot,"N",out _))throw Bad("storage_key");string parent=Path.Combine(root,"characters"),path=Path.Combine(parent,e.Slot);NoLink(parent);if(Directory.Exists(path)||File.Exists(path))NoLink(path);return path;}
- static OrdinaryGenericFreshCreationPolicy Creation(Entry e)=>OrdinaryGenericFreshCreationPolicy.CreateNamed(e.Name,e.Career);
+ static OrdinaryGenericFreshCreationPolicy Creation(Entry e,INewCharacterRootFactory factory)=>factory.CreatePolicy(e.Name,e.Career);
  static bool Same(Entry e,OrdinaryGenericFreshCreationPolicy p)=>e.Name==p.Name&&e.Career==p.Career&&e.NamePolicy==p.NamePolicyId;
  static NewCharacterDirectoryRow Row(Entry e)=>new(e.Slot,e.Character!,e.Name,e.Career,e.NamePolicy);
  NewCharacterCreationOutcome OutcomeOf(Entry? e,Guid id)=>new(e?.Stage??"NotFound",state.Directory,e?.Stage=="Committed"?e.ReceiptRevision:state.Revision,id,e?.Stage=="Committed"?Row(e):null);
@@ -152,7 +154,7 @@ internal sealed class NewOrdinaryCharacterDirectory:IDisposable
  {
   if(s.Version!=1||s.Profile!=Profile||s.Durability!=QuestStoreDurability.ContractId||s.Factory!=factory.Identity||!Guid.TryParseExact(s.Directory,"N",out _)||s.Revision<0||s.CredentialHash.Length!=64||s.CredentialHash.Any(c=>!char.IsAsciiHexDigit(c))||s.Entries is null||s.Entries.Length>MaximumCharacters)throw Bad("directory_shape");
   if(s.Entries.Select(x=>x.Operation).Distinct().Count()!=s.Entries.Length||s.Entries.Select(x=>x.Slot).Distinct().Count()!=s.Entries.Length)throw Bad("directory_duplicates");
-  foreach(var e in s.Entries){var p=Creation(e);if(e.Operation==Guid.Empty||!Guid.TryParseExact(e.Slot,"N",out _)||!Same(e,p)||e.Stage is not("Pending" or "Committed")||e.Stage=="Pending"&&(e.Character is not null||e.ReceiptRevision!=0)||e.Stage=="Committed"&&(string.IsNullOrEmpty(e.Character)||e.ReceiptRevision<1||e.ReceiptRevision>s.Revision))throw Bad("entry_shape");}
+  foreach(var e in s.Entries){var p=Creation(e,factory);if(e.Operation==Guid.Empty||!Guid.TryParseExact(e.Slot,"N",out _)||!Same(e,p)||e.Stage is not("Pending" or "Committed")||e.Stage=="Pending"&&(e.Character is not null||e.ReceiptRevision!=0)||e.Stage=="Committed"&&(string.IsNullOrEmpty(e.Character)||e.ReceiptRevision<1||e.ReceiptRevision>s.Revision))throw Bad("entry_shape");}
  }
  static void ValidateTransition(State a,State b)
  {

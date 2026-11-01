@@ -12,12 +12,14 @@ internal sealed class NewOrdinaryCharacterWorldRootFactory:INewCharacterRootFact
  readonly NewConfiguredWorldCatalog catalog;readonly uint start;readonly string policyFile,registryFile,population,npc;
  readonly NewDefaultGenericQuestStartup startup;readonly NewConfiguredOrdinaryProximityPolicy? proximity;
  public string Identity{get;}
+ public OrdinaryGenericFreshCreationPolicy CreatePolicy(string name,int career)=>OrdinaryGenericFreshCreationPolicy.CreateNamedCareersV2(name,career);
  internal NewOrdinaryCharacterWorldRootFactory(NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationIdentity,string npcIdentity,NewDefaultGenericQuestStartup startup,NewConfiguredOrdinaryProximityPolicy? proximity=null)
  {
   if(!Path.IsPathFullyQualified(policyFile)||!Path.IsPathFullyQualified(registryFile))throw new InvalidDataException("character_factory_absolute_inputs");
   _=catalog.RequirePlayable(start);this.catalog=catalog;this.start=start;this.policyFile=policyFile;this.registryFile=registryFile;population=populationIdentity;npc=npcIdentity;this.startup=startup;this.proximity=proximity;
   var policy=PinnedPolicy.Load(File.ReadAllBytes(policyFile));
-  var bytes=JsonSerializer.SerializeToUtf8Bytes(new{version=1,mode=NewOrdinaryCharacterDirectory.Profile,start,catalog=catalog.IdentitySha256,policy=policy.Sha256,registry=NewConfiguredJsonInput.SemanticIdentity(File.ReadAllBytes(registryFile),32),population,npc,quests=startup.Identity,trainingEquipment=NewTrainingEquipmentProtocol.Mode,trainingPolicy=NewTrainingEquipmentProtocol.PolicySha256,damagePolicy=NewTrainingEquipmentProtocol.DamagePolicySha256});
+  if(!StringComparer.Ordinal.Equals(OrdinaryGenericFreshCreationPolicy.CareersV2PolicyId,NewOrdinaryCharacterDirectoryContract.CareersV2CreationPolicyId))throw new InvalidDataException("character_factory_creation_policy_pin");
+  var bytes=JsonSerializer.SerializeToUtf8Bytes(new{creationPolicy=NewOrdinaryCharacterDirectoryContract.CareersV2CreationPolicyId,version=1,mode=NewOrdinaryCharacterDirectory.Profile,start,catalog=catalog.IdentitySha256,policy=policy.Sha256,registry=NewConfiguredJsonInput.SemanticIdentity(File.ReadAllBytes(registryFile),32),population,npc,quests=startup.Identity,trainingEquipment=NewTrainingEquipmentProtocol.Mode,trainingPolicy=NewTrainingEquipmentProtocol.PolicySha256,damagePolicy=NewTrainingEquipmentProtocol.DamagePolicySha256});
   Identity=Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
  }
  public NewCharacterRootDescriptor Create(string directory,OrdinaryGenericFreshCreationPolicy creation)
@@ -35,7 +37,7 @@ internal sealed class NewOrdinaryCharacterWorldRootFactory:INewCharacterRootFact
   try{return new Session(save,Describe(save,creation));}catch{save.Dispose();throw;}
  }
  NewConfiguredManualLevelWorldSave World(string directory,OrdinaryGenericFreshCreationPolicy creation)=>new(directory,catalog,start,policyFile,registryFile,population,npc,startup,creation,proximity,trainingDamage:true);
- static void RequireNamed(OrdinaryGenericFreshCreationPolicy creation){if(!creation.Named)throw new InvalidDataException("character_factory_named_only");}
+ static void RequireNamed(OrdinaryGenericFreshCreationPolicy creation){if(!creation.Named||creation.CreationPolicyId!=NewOrdinaryCharacterDirectoryContract.CareersV2CreationPolicyId)throw new InvalidDataException("character_factory_named_only");}
  static void RequireExisting(string directory,OrdinaryGenericFreshCreationPolicy creation){RequireNamed(creation);if(!Directory.Exists(directory)||!File.Exists(Path.Combine(directory,NewConfiguredManualLevelWorldSave.Marker)))throw new InvalidDataException("character_factory_complete_existing_only");}
  static NewCharacterRootDescriptor Describe(NewConfiguredManualLevelWorldSave save,OrdinaryGenericFreshCreationPolicy creation)
  {

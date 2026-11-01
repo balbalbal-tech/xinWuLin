@@ -115,7 +115,7 @@ public sealed class NewNamedLobbyClientState
   if(window==1){creation=new(owner,display,phase,notice,NewNamedCharacterNamePolicy.Id){IssuedName=mutation?.Action==NewNamedLobbyAction.Create?mutation.Name:null,IssuedCareer=mutation?.Action==NewNamedLobbyAction.Create?mutation.Career:null};if(mutation is not null)createIssued.Add(creation,mutation);}
   if(window==2){selection=new(owner,listing.Revision,phase switch{NewCareerCreationPhase.Ready=>NewRoleSelectionPhase.Ready,NewCareerCreationPhase.Waiting=>NewRoleSelectionPhase.Waiting,NewCareerCreationPhase.OutcomeUnknown=>NewRoleSelectionPhase.OutcomeUnknown,_=>NewRoleSelectionPhase.Unavailable},listing.Rows.Select(x=>new NewRoleSelectionRow(x.SlotId,x.Name,x.Career)).ToImmutableArray(),notice);if(mutation is not null)selectIssued.Add(selection,mutation);}
  }
- bool CanCreate(NewCareerCreationSnapshot s,int career,string name)=>ReferenceEquals(creation,s)&&Ready&&career is 1 or 2&&NewNamedCharacterNamePolicy.Error(name) is null;
+ bool CanCreate(NewCareerCreationSnapshot s,int career,string name)=>ReferenceEquals(creation,s)&&Ready&&career is 1 or 2 or 3&&NewNamedCharacterNamePolicy.Error(name) is null;
  void Create(NewCareerCreationSnapshot s,int career,string name)
  {
   if(!CanCreate(s,career,name)){if(!createIssued.TryGetValue(s,out _))neverSent.GetValue(s,_=>new());return;}
@@ -140,7 +140,7 @@ public sealed class NewNamedLobbyClientState
  static void ValidateListing(NewCharacterDirectoryListing value)
  {if(value is null||value.Version!=NewOrdinaryCharacterDirectoryContract.Version||!Guid.TryParseExact(value.DirectoryId,"N",out var id)||id==Guid.Empty||value.Revision<0||value.Rows is null||value.Rows.Length>16)throw new InvalidDataException("lobby_directory_model");foreach(var row in value.Rows)ValidateRow(row);if(value.Rows.Select(x=>x.SlotId).Distinct(StringComparer.Ordinal).Count()!=value.Rows.Length||value.Rows.Select(x=>x.CharacterId).Distinct(StringComparer.Ordinal).Count()!=value.Rows.Length)throw new InvalidDataException("lobby_directory_duplicate");}
  static void ValidateRow(NewCharacterDirectoryRow row)
- {if(row is null||!Guid.TryParseExact(row.SlotId,"N",out var id)||id==Guid.Empty||string.IsNullOrWhiteSpace(row.CharacterId)||row.CharacterId.Length>128||row.Career is not(1 or 2)||row.NamePolicyId!=NewNamedCharacterNamePolicy.Id)throw new InvalidDataException("lobby_directory_row");NewNamedCharacterNamePolicy.Validate(row.Name);}
+ {if(row is null||!Guid.TryParseExact(row.SlotId,"N",out var id)||id==Guid.Empty||string.IsNullOrWhiteSpace(row.CharacterId)||row.CharacterId.Length>128||row.Career is not(1 or 2 or 3)||row.NamePolicyId!=NewNamedCharacterNamePolicy.Id)throw new InvalidDataException("lobby_directory_row");NewNamedCharacterNamePolicy.Validate(row.Name);}
  sealed class CreatorAdapter(NewNamedLobbyClientState state):INewSourceCareerCreationAdapter
  {
   public NewCareerCreationSnapshot? Current=>state.creation;

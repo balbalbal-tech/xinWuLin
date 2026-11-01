@@ -1,0 +1,149 @@
+{
+  "scope": "18 disjoint product inputs: Store4 + Host6 Csharp/launcher1 + Client7. New isolated creation policy/domain, same wire1/schema14. No old-domain migration.",
+  "policy": "NEW-ordinary-fresh-careers-1-2-3-v2",
+  "namespace": "ordinary-training-damage-careers-v2",
+  "lobbyMode": "NEW-ordinary-training-careers-lobby-v2",
+  "sources": [
+    {
+      "path": "next-ordinary-career-store/source-manifest.json",
+      "bytes": 2761,
+      "sha256": "d96b702acdfa5e365136ff41fdf941f056f91d3a79956312b9cc0a781ddf9d7a"
+    },
+    {
+      "path": "next-ordinary-career-host/source-manifest.json",
+      "bytes": 3270,
+      "sha256": "e43b7df1e135988678cd8179cada7c19b2b786b3a92b7eac6267f4a181aaf2fc"
+    },
+    {
+      "path": "next-training-career3-client/source-manifest.json",
+      "bytes": 4076,
+      "sha256": "b251406ae64aeba4d49b08bfc534c2e748a78e6a24d0a76da4cc52dda9e45afe"
+    }
+  ],
+  "checkpoint": {
+    "path": "qa-current/careers-v2-final-source-checkpoint01/MANIFEST.json",
+    "bytes": 2249676,
+    "sha256": "87d24924c7ad95c2c54ce9b01549754c598f9eb89d11be771974e48cd9d7365e"
+  },
+  "fullpair": {
+    "hostSeconds": 177.19,
+    "clientSeconds": 97.15,
+    "bothExit0": true,
+    "productionWarnings": 0,
+    "normalProjectReferenceBuilds": true,
+    "outputs": {
+      "host": {
+        "path": "qa-current/careers-v2-candidate/server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll",
+        "bytes": 16976896,
+        "sha256": "716ffac97329a711805f51f763fc36a7db0aac821c5e50858d9441b07d0fe1b9"
+      },
+      "hostShared": {
+        "path": "qa-current/careers-v2-candidate/server-business/Online/bin/Debug/net8.0/Jianxia2.Shared.dll",
+        "bytes": 3324928,
+        "sha256": "36caf08dc5438af0d36236015bcbb49d74e4701000eed2384ced710a63d6d505"
+      },
+      "store": {
+        "path": "qa-current/careers-v2-candidate/server-business/Online/bin/Debug/net8.0/All31ManualLevelAggregate.dll",
+        "bytes": 268288,
+        "sha256": "bc9a58d83d27ffacbe67af22ede224d25150c2767bcb593fb79076e0288bcd3d"
+      },
+      "model": {
+        "path": "qa-current/careers-v2-candidate/server-business/Online/bin/Debug/net8.0/Quest1201FrozenModel.dll",
+        "bytes": 60928,
+        "sha256": "9110c154200c5f9be2dffb85ad5058c69d521e0ea9cb31c463fe4a611e9f7cb7"
+      },
+      "core": {
+        "path": "qa-current/careers-v2-candidate/server-business/Online/bin/Debug/net8.0/All31Combat.dll",
+        "bytes": 103936,
+        "sha256": "dacc4d42f7696e2d968ba039e9ff59c1bc6f572c22a26681646562967f7866be"
+      },
+      "client": {
+        "path": "qa-current/careers-v2-candidate/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+        "bytes": 18691072,
+        "sha256": "c23f167b13d8cdb32f33163be1b5d35c2fe94906eeb8a7ba8931a03c373b5b42"
+      },
+      "clientShared": {
+        "path": "qa-current/careers-v2-candidate/client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll",
+        "bytes": 3324928,
+        "sha256": "36caf08dc5438af0d36236015bcbb49d74e4701000eed2384ced710a63d6d505"
+      }
+    },
+    "base6039FilesUnchanged": true,
+    "stage3352EnumeratedNonGeneratedInputsUnchanged": true,
+    "limitation": "Enumerated source inputs preserved; no extra generated-file-set equality claim. Host outputs rechecked after Client build. New Host/Client Shared exactly same36caf bytes; old42f/5f compatibility is not this admission.",
+    "evidence": [
+      {
+        "path": "qa-current/careers-v2-full-host01-build.log.result.json",
+        "bytes": 399,
+        "sha256": "8b21ac7f93961947e4cf24323daac77e9a1e6026c9762fe741eab8b1c5f29025"
+      },
+      {
+        "path": "qa-current/careers-v2-full-client01-build.log.result.json",
+        "bytes": 376,
+        "sha256": "d2e06c545c71bbadeea20616b91833ce998ba72bb8105cb6c5a4a3f4aa426337"
+      },
+      {
+        "path": "qa-current/careers-v2-full-client01-result-pins.json",
+        "bytes": 1915,
+        "sha256": "0399e8c0a4afe8b0a333337f0368fdd1624a70206625f5cce6f87209893eb859"
+      }
+    ]
+  },
+  "smallTests": {
+    "HostDecoder": 44,
+    "StoreAPI": 116,
+    "ClientStateWire": 65,
+    "Directory": 24,
+    "LinuxPowerShellLanguage": {
+      "checks": 1302,
+      "cases": 108
+    },
+    "LinuxPowerShellNamespace": {
+      "checks": 25,
+      "cases": 4
+    },
+    "lobbyCodec": 23,
+    "lifeCodec": 14,
+    "allPassed": true,
+    "boundaries": [
+      "Small decoder/state tests are synthetic, not UI/gameplay.",
+      "StoreAPI uses actual new Store/Model; old schema14 complete privatecopy external287 files including lease unchanged. Tests internalHashes exclude lease.",
+      "Directory uses actual persistence/CAS but synthetic trusted rootfactory; actual WorldSave/Creator only C0B/C1.",
+      "Linux PowerShell actual AST/argv/newnamespace/newMode only; no Windows execution-policy or launcher execution claim.",
+      "Production codecs bound actualnewShared36caf, private IDs only opaque hashes; private name presence/length not exact authority."
+    ],
+    "evidence": [
+      {
+        "path": "next-training-career3-runtime/small-validation-results.json",
+        "bytes": 5652,
+        "sha256": "3b6b99ff0d35834f0526c8d3e48f01e641405f07516747c12220236fe5f618f2"
+      },
+      {
+        "path": "next-ordinary-career-store/store-api-safe-summary.json",
+        "bytes": 2224,
+        "sha256": "869d5d23e523621acaeff186b1b2747d633947e415742f0a84a5329f857ff219"
+      },
+      {
+        "path": "qa-current/careers-v2-lobby-codec-test01.log.result.json",
+        "bytes": 473,
+        "sha256": "66d2a68f55c9682340915f12f52ce71455e6ab49f87faf0da4ac4d8c767bf27c"
+      },
+      {
+        "path": "qa-current/careers-v2-life-codec-test01.log.result.json",
+        "bytes": 464,
+        "sha256": "d38f486d9846d435b56b1e279150f7f66c87d2895a1b86e658787d5dd51f371b"
+      },
+      {
+        "path": "qa-current/careers-v2-probe-preflight-build01.log.result.json",
+        "bytes": 477,
+        "sha256": "ac715f878bd069ac74b41d6d5817dde67df8c6de0a813267ba60a40d6bae743f"
+      },
+      {
+        "path": "qa-current/careers-v2-probe-preflight-build02.log.result.json",
+        "bytes": 480,
+        "sha256": "369e133b2ea35c7aebcd602a2de444fd180c1ca2870305bc693df24a0a9d91db"
+      }
+    ]
+  },
+  "qaCompile": "Original and snapshot-fixed v2 compile each once; v2 4.76s. Inherited QA CS0649 warning retained, not production warning."
+}

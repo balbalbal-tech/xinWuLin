@@ -47,8 +47,8 @@ public sealed partial class FreshCombatQuestStore
  private static int RequiredCreatedCareer(Marker m,G.Deployment? d)
  {
   if(IsOrdinaryLifeProfile(m.Profile)&&d is not null)
-  {if(m.SchemaVersion!=SchemaFor(m.Profile,true)||m.OrdinaryCreatedCareer is not(1 or 2))throw new InvalidDataException("ordinary_creation_marker_binding");return m.OrdinaryCreatedCareer.Value;}
-  if(m.OrdinaryCreatedCareer is not null)throw new InvalidDataException("ordinary_creation_foreign_marker");
+  {if(m.SchemaVersion!=SchemaFor(m.Profile,true)||!ValidOrdinaryMarkerCareer(m)||m.OrdinaryCreatedCareer is null)throw new InvalidDataException("ordinary_creation_marker_binding");return m.OrdinaryCreatedCareer.Value;}
+  if(m.OrdinaryCreatedCareer is not null||m.OrdinaryCreationPolicyId is not null)throw new InvalidDataException("ordinary_creation_foreign_marker");
   if(m.GenericCreatedCareer is{} career)
   {if(d is null||career is not(2 or 3)||m.Profile!=GenericTalkFamilyFreshPolicy.Family+":"+GenericTalkFamilyFreshPolicy.IdentityFor(d.Sha256,career))throw new InvalidDataException("talk_family_marker_creation_binding");return career;}
   if(m.Profile.StartsWith(GenericTalkFamilyFreshPolicy.Family+":",StringComparison.Ordinal))throw new InvalidDataException("talk_family_marker_creation_missing");

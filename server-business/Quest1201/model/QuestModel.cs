@@ -238,6 +238,15 @@ public static class QuestModel
         return CreateSeed(policy,new(name,1,career,0,0,ImmutableSortedDictionary.Create<string,int>(StringComparer.Ordinal)));
     }
 
+    // Explicit NEW trusted named-fresh policy. No existing character, gender, model or skill mutation.
+    public const string FreshNamedCareersV2PolicyId="NEW-ordinary-fresh-careers-1-2-3-v2";
+    public static QuestState CreateFreshNamedCareersV2Seed(PinnedPolicy policy,string name,int career=1)
+    {
+        ValidateFreshCharacterName(name);
+        if(career is not(1 or 2 or 3))throw new InvalidDataException("fresh_character_careers_v2");
+        return CreateSeed(policy,new(name,1,career,0,0,ImmutableSortedDictionary.Create<string,int>(StringComparer.Ordinal)));
+    }
+
     // Test/recovery genesis only: never imports or upgrades a configured-world save.
     public static QuestState CreateIsolatedFixture(PinnedPolicy policy, CharacterFixture fixture) => CreateSeed(policy,fixture);
 
