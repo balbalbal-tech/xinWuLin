@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "episode": "manual-E6-01",
+  "source": "exact quest-E5-01 terminal branch only",
+  "sourcePrefix0to155ByteIdentical": true,
+  "fullFinalChain": [
+    0,
+    157
+  ],
+  "necessaryNewCommits": {
+    "156": "map Resume, new connection/epoch, exact resume transaction; target states identical",
+    "157": "generic RootResume context only"
+  },
+  "uiChecks": 62,
+  "actualExpirySeconds": 10.252,
+  "capabilityLifetimeMs": 10000,
+  "rootMarksVerified": 11,
+  "allRootMarksSameSequence": 157,
+  "allRootMarksSameAggregate": true,
+  "operations": "Open; expiry/disabled pointer/Close; active Open/Cancel; reopen viable prompt/Close",
+  "newUpgradeReceiptCount": 0,
+  "preserved": {
+    "level": 2,
+    "earned": 70,
+    "spent": 10,
+    "available": 60,
+    "hp": 100,
+    "maxHp": 100,
+    "upgradeReceiptCount": 1,
+    "rewardCount": 1,
+    "inventory": "unchanged empty",
+    "schema": 12
+  },
+  "limits": "real Main expiry disables Confirm and closes/cancels, no raw expired-cap Confirm sent; server raw rejection covered only by separate pending Host cases"
+}

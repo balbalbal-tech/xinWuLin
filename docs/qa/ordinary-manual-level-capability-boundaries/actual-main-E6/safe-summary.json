@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "checks": 62,
+  "mainSeconds": 22.756,
+  "hostExit": 0,
+  "source": "legitimate E5 level2 save independent byte copy",
+  "ledger": {
+    "level": 2,
+    "earned": 70,
+    "spent": 10,
+    "available": 60,
+    "HP": 100
+  },
+  "expiry": [
+    {
+      "elapsedSeconds": 10.252,
+      "originalLifetimeMs": 10000,
+      "confirmDisabled": true
+    }
+  ],
+  "wire": {
+    "Read": 1,
+    "Open": 3,
+    "Confirm": 0,
+    "Cancel": 3
+  },
+  "defaultOff": {
+    "passed": true,
+    "checks": {
+      "observerComplete": true,
+      "expectedJoinCountNonzero": true,
+      "exactJoinCount": true,
+      "joinDirections": true,
+      "joinDecodedNullCapability": true,
+      "allJoinsAccepted": true,
+      "sameConnectionOneJoinEach": true,
+      "zeroWarningFramesBothDirections": true,
+      "noWarningDecodeFailure": true
+    },
+    "warningFrameCount": 0
+  },
+  "limits": [
+    "actual Main headless UI/native input, not renderer validation",
+    "expired disabled UI click sent zero Confirm; not Host raw expired replay coverage",
+    "source/clock/capability lifetime not modified"
+  ]
+}

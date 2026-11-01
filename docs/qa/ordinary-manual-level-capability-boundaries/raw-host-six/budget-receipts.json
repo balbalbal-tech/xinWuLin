@@ -1,0 +1,65 @@
+{
+  "buildSeconds": 300,
+  "caseSeconds": 90,
+  "groupMiB": 6144,
+  "processMiB": 4096,
+  "exclusiveRuntimeLock": true,
+  "results": [
+    {
+      "name": "build",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.01,
+      "peak_group_rss_kib": 338960,
+      "peak_process_rss_kib": 185448
+    },
+    {
+      "name": "replay",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 9.27,
+      "peak_group_rss_kib": 1406536,
+      "peak_process_rss_kib": 1406536
+    },
+    {
+      "name": "expired",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 20.05,
+      "peak_group_rss_kib": 1427684,
+      "peak_process_rss_kib": 1427684
+    },
+    {
+      "name": "cancel",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 9.02,
+      "peak_group_rss_kib": 1395060,
+      "peak_process_rss_kib": 1395060
+    },
+    {
+      "name": "wrong-scope-preserves",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 9.27,
+      "peak_group_rss_kib": 1373584,
+      "peak_process_rss_kib": 1373584
+    },
+    {
+      "name": "reconnect-owner",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 9.03,
+      "peak_group_rss_kib": 1383776,
+      "peak_process_rss_kib": 1383776
+    },
+    {
+      "name": "cross-map",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 9.02,
+      "peak_group_rss_kib": 1398572,
+      "peak_process_rss_kib": 1398572
+    }
+  ]
+}

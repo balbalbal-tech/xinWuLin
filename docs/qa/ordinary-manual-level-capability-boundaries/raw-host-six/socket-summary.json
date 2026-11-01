@@ -1,0 +1,247 @@
+{
+  "passed": true,
+  "completed": 6,
+  "planned": 6,
+  "results": [
+    {
+      "case": "replay",
+      "exit": 0,
+      "result": {
+        "passed": true,
+        "testCase": "replay",
+        "confirmsSent": 3,
+        "commits": 1,
+        "checks": [
+          "real authenticated Join accepted",
+          "real owner HP100",
+          "legitimate earned balance available",
+          "reply associated exact raw request id",
+          "actual ledger can fund one authorized level",
+          "reply associated exact raw request id",
+          "real server issued 10s capability",
+          "rejected/read-only operation kept exact aggregate root",
+          "reply associated exact raw request id",
+          "first real Confirm commits",
+          "reply associated exact raw request id",
+          "raw reject replayed_request without receipt",
+          "rejected/read-only operation kept exact aggregate root",
+          "reply associated exact raw request id",
+          "raw reject stale_capability without receipt",
+          "rejected/read-only operation kept exact aggregate root",
+          "exact expected single-level receipt and deduction count",
+          "earned XP and HP preserved"
+        ],
+        "codes": [
+          "state",
+          "prompt",
+          "committed",
+          "replayed_request",
+          "stale_capability"
+        ],
+        "error": null,
+        "classification": "actual Host raw socket capabilities from lawful reward-backed saved root; no synthetic XP or reward; not UI coverage"
+      }
+    },
+    {
+      "case": "expired",
+      "exit": 0,
+      "result": {
+        "passed": true,
+        "testCase": "expired",
+        "confirmsSent": 2,
+        "commits": 0,
+        "checks": [
+          "real authenticated Join accepted",
+          "real owner HP100",
+          "legitimate earned balance available",
+          "reply associated exact raw request id",
+          "actual ledger can fund one authorized level",
+          "reply associated exact raw request id",
+          "real server issued 10s capability",
+          "rejected/read-only operation kept exact aggregate root",
+          "reply associated exact raw request id",
+          "raw reject rejected_or_stale without receipt",
+          "rejected/read-only operation kept exact aggregate root",
+          "reply associated exact raw request id",
+          "raw reject stale_capability without receipt",
+          "rejected/read-only operation kept exact aggregate root",
+          "exact expected single-level receipt and deduction count",
+          "earned XP and HP preserved"
+        ],
+        "codes": [
+          "state",
+          "prompt",
+          "rejected_or_stale",
+          "stale_capability"
+        ],
+        "error": null,
+        "classification": "actual Host raw socket capabilities from lawful reward-backed saved root; no synthetic XP or reward; not UI coverage"
+      }
+    },
+    {
+      "case": "cancel",
+      "exit": 0,
+      "result": {
+        "passed": true,
+        "testCase": "cancel",
+        "confirmsSent": 1,
+        "commits": 0,
+        "checks": [
+          "real authenticated Join accepted",
+          "real owner HP100",
+          "legitimate earned balance available",
+          "reply associated exact raw request id",
+          "actual ledger can fund one authorized level",
+          "reply associated exact raw request id",
+          "real server issued 10s capability",
+          "rejected/read-only operation kept exact aggregate root",
+          "reply associated exact raw request id",
+          "raw Cancel accepted",
+          "rejected/read-only operation kept exact aggregate root",
+          "reply associated exact raw request id",
+          "raw reject stale_capability without receipt",
+          "rejected/read-only operation kept exact aggregate root",
+          "exact expected single-level receipt and deduction count",
+          "earned XP and HP preserved"
+        ],
+        "codes": [
+          "state",
+          "prompt",
+          "cancelled",
+          "stale_capability"
+        ],
+        "error": null,
+        "classification": "actual Host raw socket capabilities from lawful reward-backed saved root; no synthetic XP or reward; not UI coverage"
+      }
+    },
+    {
+      "case": "wrong-scope-preserves",
+      "exit": 0,
+      "result": {
+        "passed": true,
+        "testCase": "wrong-scope-preserves",
+        "confirmsSent": 4,
+        "commits": 1,
+        "checks": [
+          "real authenticated Join accepted",
+          "real owner HP100",
+          "legitimate earned balance available",
+          "reply associated exact raw request id",
+          "actual ledger can fund one authorized level",
+          "reply associated exact raw request id",
+          "real server issued 10s capability",
+          "rejected/read-only operation kept exact aggregate root",
+          "reply associated exact raw request id",
+          "raw reject world_or_owner without receipt",
+          "rejected/read-only operation kept exact aggregate root",
+          "reply associated exact raw request id",
+          "raw reject world_or_owner without receipt",
+          "rejected/read-only operation kept exact aggregate root",
+          "reply associated exact raw request id",
+          "raw reject world_or_owner without receipt",
+          "rejected/read-only operation kept exact aggregate root",
+          "reply associated exact raw request id",
+          "foreign scope high id did not retire or poison authentic capability",
+          "exact expected single-level receipt and deduction count",
+          "earned XP and HP preserved"
+        ],
+        "codes": [
+          "state",
+          "prompt",
+          "world_or_owner",
+          "world_or_owner",
+          "world_or_owner",
+          "committed"
+        ],
+        "error": null,
+        "classification": "actual Host raw socket capabilities from lawful reward-backed saved root; no synthetic XP or reward; not UI coverage"
+      }
+    },
+    {
+      "case": "reconnect-owner",
+      "exit": 0,
+      "result": {
+        "passed": true,
+        "testCase": "reconnect-owner",
+        "confirmsSent": 3,
+        "commits": 0,
+        "checks": [
+          "real authenticated Join accepted",
+          "real owner HP100",
+          "legitimate earned balance available",
+          "reply associated exact raw request id",
+          "actual ledger can fund one authorized level",
+          "reply associated exact raw request id",
+          "real server issued 10s capability",
+          "rejected/read-only operation kept exact aggregate root",
+          "real authenticated Join accepted",
+          "real owner HP100",
+          "real reconnect changed authenticated owner generation",
+          "reply associated exact raw request id",
+          "raw reject stale_capability without receipt",
+          "rejected/read-only operation kept exact aggregate root",
+          "reply associated exact raw request id",
+          "real server issued 10s capability",
+          "rejected/read-only operation kept exact aggregate root",
+          "reply associated exact raw request id",
+          "raw reject stale_capability without receipt",
+          "rejected/read-only operation kept exact aggregate root",
+          "reply associated exact raw request id",
+          "raw reject stale_capability without receipt",
+          "rejected/read-only operation kept exact aggregate root",
+          "exact expected single-level receipt and deduction count",
+          "earned XP and HP preserved"
+        ],
+        "codes": [
+          "state",
+          "prompt",
+          "stale_capability",
+          "prompt",
+          "stale_capability",
+          "stale_capability"
+        ],
+        "error": null,
+        "classification": "actual Host raw socket capabilities from lawful reward-backed saved root; no synthetic XP or reward; not UI coverage"
+      }
+    },
+    {
+      "case": "cross-map",
+      "exit": 0,
+      "result": {
+        "passed": true,
+        "testCase": "cross-map",
+        "confirmsSent": 2,
+        "commits": 0,
+        "checks": [
+          "real authenticated Join accepted",
+          "real owner HP100",
+          "legitimate earned balance available",
+          "reply associated exact raw request id",
+          "actual ledger can fund one authorized level",
+          "reply associated exact raw request id",
+          "real server issued 10s capability",
+          "rejected/read-only operation kept exact aggregate root",
+          "actual near-guide map1 fixture",
+          "real owner HP100",
+          "legal guide Travel completed all real roster ACKs",
+          "reply associated exact raw request id",
+          "raw reject world_or_owner without receipt",
+          "rejected/read-only operation kept exact aggregate root",
+          "reply associated exact raw request id",
+          "raw reject stale_capability without receipt",
+          "rejected/read-only operation kept exact aggregate root",
+          "exact expected single-level receipt and deduction count",
+          "earned XP and HP preserved"
+        ],
+        "codes": [
+          "state",
+          "prompt",
+          "world_or_owner",
+          "stale_capability"
+        ],
+        "error": null,
+        "classification": "actual Host raw socket capabilities from lawful reward-backed saved root; no synthetic XP or reward; not UI coverage"
+      }
+    }
+  ]
+}

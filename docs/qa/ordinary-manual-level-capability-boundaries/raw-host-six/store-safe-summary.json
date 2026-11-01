@@ -1,0 +1,224 @@
+{
+  "status": "PASS",
+  "scope": "all six actual Host raw-cap cases independently verified against distinct lawful source branches; not Main/UI coverage",
+  "cases": [
+    {
+      "case": "replay",
+      "sourceBranch": "quest-E5-01",
+      "byteIdenticalPrefixLast": 155,
+      "finalSequence": 158,
+      "newCommitsClassified": [
+        {
+          "sequence": 156,
+          "type": "authenticated Resume"
+        },
+        {
+          "sequence": 157,
+          "type": "generic RootResume context"
+        },
+        {
+          "sequence": 158,
+          "type": "one authorized 2to3 cost20 Confirm only; all other root fields unchanged"
+        }
+      ],
+      "newUpgradeReceipts": 1,
+      "finalLedger": {
+        "level": 3,
+        "earned": 70,
+        "spent": 30,
+        "available": 40,
+        "hp": 100
+      },
+      "rejectsCausedNoExtraRootWrites": true,
+      "runtimeReplyCodes": [
+        "state",
+        "prompt",
+        "committed",
+        "replayed_request",
+        "stale_capability"
+      ]
+    },
+    {
+      "case": "expired",
+      "sourceBranch": "quest-E5-01",
+      "byteIdenticalPrefixLast": 155,
+      "finalSequence": 157,
+      "newCommitsClassified": [
+        {
+          "sequence": 156,
+          "type": "authenticated Resume"
+        },
+        {
+          "sequence": 157,
+          "type": "generic RootResume context"
+        }
+      ],
+      "newUpgradeReceipts": 0,
+      "finalLedger": {
+        "level": 2,
+        "earned": 70,
+        "spent": 10,
+        "available": 60,
+        "hp": 100
+      },
+      "rejectsCausedNoExtraRootWrites": true,
+      "runtimeReplyCodes": [
+        "state",
+        "prompt",
+        "rejected_or_stale",
+        "stale_capability"
+      ]
+    },
+    {
+      "case": "cancel",
+      "sourceBranch": "quest-E5-01",
+      "byteIdenticalPrefixLast": 155,
+      "finalSequence": 157,
+      "newCommitsClassified": [
+        {
+          "sequence": 156,
+          "type": "authenticated Resume"
+        },
+        {
+          "sequence": 157,
+          "type": "generic RootResume context"
+        }
+      ],
+      "newUpgradeReceipts": 0,
+      "finalLedger": {
+        "level": 2,
+        "earned": 70,
+        "spent": 10,
+        "available": 60,
+        "hp": 100
+      },
+      "rejectsCausedNoExtraRootWrites": true,
+      "runtimeReplyCodes": [
+        "state",
+        "prompt",
+        "cancelled",
+        "stale_capability"
+      ]
+    },
+    {
+      "case": "wrong-scope-preserves",
+      "sourceBranch": "quest-E5-01",
+      "byteIdenticalPrefixLast": 155,
+      "finalSequence": 158,
+      "newCommitsClassified": [
+        {
+          "sequence": 156,
+          "type": "authenticated Resume"
+        },
+        {
+          "sequence": 157,
+          "type": "generic RootResume context"
+        },
+        {
+          "sequence": 158,
+          "type": "one authorized 2to3 cost20 Confirm only; all other root fields unchanged"
+        }
+      ],
+      "newUpgradeReceipts": 1,
+      "finalLedger": {
+        "level": 3,
+        "earned": 70,
+        "spent": 30,
+        "available": 40,
+        "hp": 100
+      },
+      "rejectsCausedNoExtraRootWrites": true,
+      "runtimeReplyCodes": [
+        "state",
+        "prompt",
+        "world_or_owner",
+        "world_or_owner",
+        "world_or_owner",
+        "committed"
+      ]
+    },
+    {
+      "case": "reconnect-owner",
+      "sourceBranch": "quest-E5-01",
+      "byteIdenticalPrefixLast": 155,
+      "finalSequence": 159,
+      "newCommitsClassified": [
+        {
+          "sequence": 156,
+          "type": "authenticated Resume"
+        },
+        {
+          "sequence": 157,
+          "type": "generic RootResume context"
+        },
+        {
+          "sequence": 158,
+          "type": "authenticated Resume"
+        },
+        {
+          "sequence": 159,
+          "type": "generic RootResume context"
+        }
+      ],
+      "newUpgradeReceipts": 0,
+      "finalLedger": {
+        "level": 2,
+        "earned": 70,
+        "spent": 10,
+        "available": 60,
+        "hp": 100
+      },
+      "rejectsCausedNoExtraRootWrites": true,
+      "runtimeReplyCodes": [
+        "state",
+        "prompt",
+        "stale_capability",
+        "prompt",
+        "stale_capability",
+        "stale_capability"
+      ]
+    },
+    {
+      "case": "cross-map",
+      "sourceBranch": "travel-prepare-01",
+      "byteIdenticalPrefixLast": 146,
+      "finalSequence": 149,
+      "newCommitsClassified": [
+        {
+          "sequence": 147,
+          "type": "authenticated Resume"
+        },
+        {
+          "sequence": 148,
+          "type": "generic RootResume context"
+        },
+        {
+          "sequence": 149,
+          "type": "legal Travel map1to25"
+        }
+      ],
+      "newUpgradeReceipts": 0,
+      "finalLedger": {
+        "level": 1,
+        "earned": 70,
+        "spent": 0,
+        "available": 70,
+        "hp": 100
+      },
+      "rejectsCausedNoExtraRootWrites": true,
+      "runtimeReplyCodes": [
+        "state",
+        "prompt",
+        "world_or_owner",
+        "stale_capability"
+      ]
+    }
+  ],
+  "allCasesFullCommitAndMapHashesVerified": true,
+  "sourceSchemaUnchanged": 12,
+  "noRewardReplay": true,
+  "originalSingle1204RewardRetained": true,
+  "hpInventoryAndNonLevelFieldsPreserved": true,
+  "positiveCases": "each is an independent test copy with one permitted 2to3 cost20 upgrade, not additional upgrades to the original E5 save",
+  "rawSaveTokensNamesIdsIncluded": false
+}
