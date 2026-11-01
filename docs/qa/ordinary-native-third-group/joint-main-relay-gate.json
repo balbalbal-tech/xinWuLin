@@ -1,0 +1,113 @@
+{
+  "passed": true,
+  "checks": {
+    "mainPass": true,
+    "observerComplete": true,
+    "exactExpectedTravelZeroAttackInventoryRevive": true,
+    "onlyExpectedClientOpcodes": true,
+    "manualOnlyRead": true,
+    "defaultOff": true,
+    "hostExit0": true
+  },
+  "mainChecks": 95,
+  "mainSeconds": 37.38,
+  "outgoingCounts": {
+    "63004": 4,
+    "63028": 0,
+    "63051": 0,
+    "63055": 0
+  },
+  "defaultOff": {
+    "passed": true,
+    "checks": {
+      "observerComplete": true,
+      "expectedJoinCountNonzero": true,
+      "exactJoinCount": true,
+      "joinDirections": true,
+      "joinDecodedNullCapability": true,
+      "allJoinsAccepted": true,
+      "sameConnectionOneJoinEach": true,
+      "zeroWarningFramesBothDirections": true,
+      "noWarningDecodeFailure": true
+    },
+    "warningFrameCount": 0
+  },
+  "maps": [
+    {
+      "map": 8,
+      "name": "泉州府西",
+      "epoch": 24,
+      "rows": 254,
+      "npc": 2,
+      "monsters": 250,
+      "sourcePortals": 2,
+      "health": 250,
+      "healthPages": 8,
+      "registryReadOnly": 0,
+      "rosterPages": 11,
+      "EntityCount": 252,
+      "PortalCount": 3,
+      "PortalOptionCount": 32,
+      "life": 2,
+      "hp": 100,
+      "earned": 70
+    },
+    {
+      "map": 9,
+      "name": "泉州府北",
+      "epoch": 25,
+      "rows": 186,
+      "npc": 1,
+      "monsters": 181,
+      "sourcePortals": 4,
+      "health": 181,
+      "healthPages": 6,
+      "registryReadOnly": 0,
+      "rosterPages": 8,
+      "EntityCount": 182,
+      "PortalCount": 5,
+      "PortalOptionCount": 34,
+      "life": 2,
+      "hp": 100,
+      "earned": 70
+    },
+    {
+      "map": 27,
+      "name": "五毒教",
+      "epoch": 26,
+      "rows": 221,
+      "npc": 12,
+      "monsters": 206,
+      "sourcePortals": 3,
+      "health": 206,
+      "healthPages": 7,
+      "registryReadOnly": 0,
+      "rosterPages": 10,
+      "EntityCount": 218,
+      "PortalCount": 4,
+      "PortalOptionCount": 33,
+      "life": 2,
+      "hp": 100,
+      "earned": 70
+    },
+    {
+      "map": 86,
+      "name": "雁门关",
+      "epoch": 27,
+      "rows": 202,
+      "npc": 22,
+      "monsters": 176,
+      "sourcePortals": 4,
+      "health": 176,
+      "healthPages": 6,
+      "registryReadOnly": 0,
+      "rosterPages": 9,
+      "EntityCount": 198,
+      "PortalCount": 5,
+      "PortalOptionCount": 34,
+      "life": 2,
+      "hp": 100,
+      "earned": 70
+    }
+  ]
+}
