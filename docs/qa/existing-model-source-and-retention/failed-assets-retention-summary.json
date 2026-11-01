@@ -1,0 +1,39 @@
+{
+  "count": 20731,
+  "bytes": 1482016265,
+  "archiveManifestSha256": "154e69b3dbad0a03631585f524828b03fa57febe584143981fb287b4511f78bb",
+  "roundtripManifestSha256": "be78dd3bdc58c631c4c9d3113db69934de7de17a8a5c0776a01a67613c1c7dd3",
+  "sourceManifestSha256": "a8193f159d6bc2d122dce12011515573a38d0c9faa8017a4c101a80654b93607",
+  "status": "ASSETS_ARCHIVED_ORIGINAL_FAILED_RESULT_UNCHANGED",
+  "duplicateDirectoryRemoved": true,
+  "archivePermanentlyRetained": true,
+  "restoreRequiredBeforeAnyRerun": true,
+  "nonAssets1431UnchangedAfterRemoval": true,
+  "receiptIsNewSeparateFile": true,
+  "limitations": [
+    "Individual file bytes/mode/mtime disk roundtrip verified, not simultaneous complete filesystem tree.",
+    "No ACL/owner/inode/xattrs/crashdurability claim.",
+    "Original Main FAIL remains FAIL."
+  ],
+  "classification": "separately authorized single unused failed QA branch asset archive retention; original failure preserved",
+  "archive": {
+    "bytes": 839108444,
+    "sha256": "8be24add45a3ead568ad5d8a3bac4eafb562a6762e307f7124a96159570e5829"
+  },
+  "evidenceHashes": {
+    "noDeletionTrialResult": "28599eac659cef1e04802f19b05ce4fc69fc18ba9e56ee9c75d9d3a606954116",
+    "diskRoundtripResult": "6289bccafb0dd1aaf5815ae124ad91269c313c312e27776f36f80026f2a7e82e",
+    "preRemovalCheck": "a56c3504bad6f6a48a3b29bbc66f6f2a55eb35b769dd80b8849cd10aaddbfc65",
+    "archiveRetentionComplete": "30231f357a527080aadb98bf51487e1229bf1aa9e8eb06afb6ab811c7da784a2"
+  },
+  "diskRoundtrip": {
+    "files": 20731,
+    "batches": 26,
+    "maximumBytes": 69552168,
+    "normalBatchLimitBytes": 64000000,
+    "onlyLargeFileExceptionLimitBytes": 70000000,
+    "fileBytesModesMtimeNsVerified": true,
+    "notSimultaneousFullTree": true
+  },
+  "originalNonAssetsCount": 1431
+}

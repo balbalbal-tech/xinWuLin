@@ -1,0 +1,112 @@
+{
+  "status": "TRAINING_DAMAGE_TERMINAL_STORE_PASS",
+  "sourceRegistrySha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990",
+  "prefix": [
+    0,
+    23
+  ],
+  "completeChain": [
+    0,
+    25
+  ],
+  "newCommits": [
+    {
+      "sequence": 24,
+      "aggregateSha256": "8d450b9c3027d4dbabc0c72ee225761e2ac14cfc60a1571379c0d229cb8492eb",
+      "changedTopLevelFields": [
+        "connectionGeneration",
+        "killQuest",
+        "mapHashes",
+        "ordinaryPoses",
+        "position",
+        "storeRevision"
+      ],
+      "kinds": [
+        "Resume"
+      ],
+      "mapId": 3,
+      "hp": 100,
+      "equipped": false
+    },
+    {
+      "sequence": 25,
+      "aggregateSha256": "9aa80b10a41b5f5408d46badf6d31130a2ecb433e34af6b5adbc16bd1ff432e8",
+      "changedTopLevelFields": [
+        "genericRoot",
+        "storeRevision"
+      ],
+      "kinds": [
+        "GenericRootResume"
+      ],
+      "mapId": 3,
+      "hp": 100,
+      "equipped": false
+    }
+  ],
+  "newEquipmentActions": [],
+  "newAttacks": [],
+  "newRespawns": [],
+  "newPlayerLifeChanges": [],
+  "lifetimeClaimCount": 1,
+  "lifetimeDeathCount": 1,
+  "finalOwnedQuantity": 1,
+  "finalEquipped": false,
+  "finalHp": 100,
+  "finalMap": 3,
+  "xpLevelQuestsRewardsUnchanged": true,
+  "verifiedRootMarkers": [
+    {
+      "label": "reconnect-before-read",
+      "sequence": 25,
+      "aggregateSha256": "9aa80b10a41b5f5408d46badf6d31130a2ecb433e34af6b5adbc16bd1ff432e8"
+    },
+    {
+      "label": "before-character-read-25",
+      "sequence": 25,
+      "aggregateSha256": "9aa80b10a41b5f5408d46badf6d31130a2ecb433e34af6b5adbc16bd1ff432e8"
+    },
+    {
+      "label": "after-character-read-25",
+      "sequence": 25,
+      "aggregateSha256": "9aa80b10a41b5f5408d46badf6d31130a2ecb433e34af6b5adbc16bd1ff432e8"
+    },
+    {
+      "label": "reconnect-after-read",
+      "sequence": 25,
+      "aggregateSha256": "9aa80b10a41b5f5408d46badf6d31130a2ecb433e34af6b5adbc16bd1ff432e8"
+    }
+  ],
+  "limits": [
+    "Read-only Store chain/source/payload/delta/proof audit, not wire/UI success",
+    "Mutation inner default-Pascal hash is validated by actual Store/Core recovery, not recomputed by this Python audit",
+    "Retaliation target source and timing require separate actual wire DamageProof evidence",
+    "No raw names, character IDs, operation IDs, nonces or raw save published"
+  ],
+  "newCommitChangedPaths": {
+    "24": [
+      ".connectionGeneration",
+      ".killQuest.combatTransactions.length",
+      ".mapHashes.3",
+      ".ordinaryPoses.mapEpoch",
+      ".position.mapEpoch",
+      ".position.revision",
+      ".storeRevision"
+    ],
+    "25": [
+      ".genericRoot.beforeRootSha256",
+      ".genericRoot.rootRevision",
+      ".genericRoot.transaction.after.revision",
+      ".genericRoot.transaction.after.world.connection",
+      ".genericRoot.transaction.after.world.epoch",
+      ".genericRoot.transaction.after.world.poseRevision",
+      ".genericRoot.transaction.afterSha256",
+      ".genericRoot.transaction.beforeRevision",
+      ".genericRoot.transaction.beforeSha256",
+      ".genericRoot.transaction.transactionId",
+      ".genericRoot.transaction.transactionSha256",
+      ".storeRevision"
+    ]
+  },
+  "finalLifeSequence": 1,
+  "finalLevelProgressUnchanged": true
+}

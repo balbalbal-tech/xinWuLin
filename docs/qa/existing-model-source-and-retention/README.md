@@ -1,0 +1,9 @@
+# Existing-resource observations and bounded archive retention
+
+This evidence-only supplement changes no product code, model payload or runtime rule.
+
+* `model10021/` preserves the original five-file safe bundle: existing Git assets restored into the cloud QA subset; dedicated Retained1185 verifier/loader/isolated Actor 19 checks, actual Main 327 checks / 25 joint gates, 24 source actors. Store C23→25 added only two Resume transactions. Original wrong generic-Catalog assertion, missing observer import and superseded-probe precheck failures remain failures. Actual node/data/texture/idle-timeline observations are not GPU pixels or full animation acceptance.
+* `equipment1009-source-clarification.json` corrects resource provenance: glTF/bin/PNG already existed before ordinary appearance integration. Binary/PNG are unchanged; glTF metadata/layout and sampler filtering differ. Local cloud absence was not repository absence. The actual appearance feature was authoritative-state rendering/binding and pinned loading, not first discovery of all assets. Earlier published files are not silently rewritten.
+* `failed-assets-retention-summary.json` records the separately authorized archival of one unused failed QA branch's asset copies after SHA-verified ZIP streams and bounded per-file disk roundtrips. Original failure, non-assets, saves and other failed branches remain unchanged. Restore before rerunning that branch. This is not simultaneous full-tree metadata recovery or crash-durability proof, and does not confer authority to delete any other data.
+
+No original assets, private Main probe, raw save/identity, token-bearing download URL, or large per-file archive inventory is included. Each evidence category retains its own scope and timestamps; no product or all-map acceptance is inferred.

@@ -1,0 +1,133 @@
+{
+  "scope": "existing Git model10021 restoration only; no product code or manifest contract changes",
+  "publishedProductBase": "fec4b026a3f422af2c97edb432858b27c9a83b54",
+  "modelRoute": "dedicated Retained1185, NOT generic Catalog",
+  "isolatedLoader": {
+    "passed": true,
+    "checks": 19,
+    "buildSeconds": 4.52,
+    "engineSeconds": 1.0,
+    "actualProductionVerifier": true,
+    "actualProductionLoader": true,
+    "isolatedActorBinding": true,
+    "genericCatalogRejectedByExactScope": true,
+    "geometry": {
+      "vertices": 414,
+      "triangles": 552,
+      "bones": 26,
+      "skinBinds": 26
+    }
+  },
+  "normalMain": {
+    "passed": true,
+    "checks": 327,
+    "seconds": 13.452,
+    "jointPassed": true,
+    "jointChecks": {
+      "mainPassed": true,
+      "hostExit0": true,
+      "observerComplete": true,
+      "oneConnection": true,
+      "fourBinaries": true,
+      "noUnknownClientOpcode": true,
+      "noDecodeFailure": true,
+      "equipmentNegotiated": true,
+      "defaultOff": true,
+      "manualReadOnly": true,
+      "guideProductionReadOnly": true,
+      "allEquipmentProductionDecoded": true,
+      "oneReplyPerExactRequest": true,
+      "exactPrepareActions": true,
+      "exactConfirmActions": true,
+      "realReadsAndClose": true,
+      "allExpectedAcceptedCodes": true,
+      "preparedAndCommitFence": true,
+      "finalOwnershipConserved": true,
+      "inventoryScope": true,
+      "movementScope": true,
+      "travelScope": true,
+      "newDamagePolicyBasis": true,
+      "combatScope": true,
+      "combatReplySequence": true
+    },
+    "source": "complete original training-damage-main-C-01 terminal23",
+    "actorCount": 24,
+    "sourceIds": [
+      13645,
+      13646,
+      13647,
+      13648,
+      13649,
+      13650,
+      13651,
+      13652,
+      13653,
+      13654,
+      13655,
+      13656,
+      13657,
+      13658,
+      13659,
+      13660,
+      13661,
+      13662,
+      13663,
+      13664,
+      13665,
+      13666,
+      13667,
+      13668
+    ],
+    "allOriginalSourceChoicesNonFallback": true,
+    "scale": 1.2000000476837158,
+    "shader": "original SourceMaterials ShaderMaterial",
+    "textureRgbaBytesEqualOriginalPng": true,
+    "animationRoles": [
+      "idle",
+      "run",
+      "attack",
+      "hurt",
+      "death"
+    ],
+    "fiveFrameObservation": "At least one currently playing identical idle clip advances naturally; no Play/Advance/injected attack.",
+    "equipmentReads": 1,
+    "equipmentMutations": 0,
+    "attackRequests": 0,
+    "moveRequests": 0,
+    "travelRequests": 0,
+    "postcopyBudget": {
+      "freeBytes": 9826504704,
+      "requiredFreeBytes": 8500000000,
+      "resourceBytes": 1482760108,
+      "resumeBytes": 1814409,
+      "nonResourceReserveBytes": 100000000
+    }
+  },
+  "retainedFailures": [
+    {
+      "case": "isolated loader01",
+      "passed": false,
+      "checks": 2,
+      "cause": "QA incorrectly expected generic Catalog route before invoking loader. Production source is dedicated Retained1185. Original FAIL preserved."
+    },
+    {
+      "case": "Main01 driver",
+      "passed": false,
+      "engineStarted": false,
+      "saveCreated": false,
+      "cause": "missing unchanged equipment_observer Python dependency; import failed before work directory creation. Original log preserved; Main02 uses restored exact a09e module."
+    },
+    {
+      "case": "QA source precheck",
+      "passed": false,
+      "engineStarted": false,
+      "cause": "1cc6 expected source changed to final peer-reviewed fc623 before snapshot; hash gate failed closed, no compile/save."
+    }
+  ],
+  "limits": [
+    "CPU structure, bindings, decoded texture data and original idle timeline observation only; no GPU pixels/screenshots/complete animation acceptance.",
+    "Loader isolated private API invocation is separate from Main GET-only actor observation.",
+    "No new model export or original GS runtime claim; no generalized approval for remaining missing models.",
+    "Original damage and equipment rules unchanged; no inventory/HP/XP/state injection."
+  ]
+}

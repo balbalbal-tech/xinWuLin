@@ -1,0 +1,220 @@
+{
+  "productBinaryPins": {
+    "host": {
+      "path": "qa-current/training-damage-store-wip01-candidate/server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll",
+      "bytes": 16965632,
+      "sha256": "5fb1c9ae319e2e1a1b8ed5fd50def8467be63928ce0b317fe9cc99d7282dc613"
+    },
+    "hostShared": {
+      "path": "qa-current/training-damage-store-wip01-candidate/server-business/Online/bin/Debug/net8.0/Jianxia2.Shared.dll",
+      "bytes": 3305472,
+      "sha256": "25dc50801307af7e63385e85b3c18be6fd8b58c3852e9d313782816552600fb6"
+    },
+    "store": {
+      "path": "qa-current/training-damage-store-wip01-candidate/server-business/Online/bin/Debug/net8.0/All31ManualLevelAggregate.dll",
+      "bytes": 266752,
+      "sha256": "c198f6afc26b709cfcf3a7aad14baf2af88e19d79d92e57b289386d27f4d016b"
+    },
+    "core": {
+      "path": "qa-current/training-damage-store-wip01-candidate/server-business/Online/bin/Debug/net8.0/All31Combat.dll",
+      "bytes": 103936,
+      "sha256": "8aa4b4b75a0891f2b33785310af23e8743d11abe4d01bfe3babddf29d372f4aa"
+    },
+    "client": {
+      "path": "qa-current/training-damage-store-wip01-candidate/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 18614272,
+      "sha256": "9b90964ff97d03a98df215fd261d8095e17aac08c14d49725b87a5349297fc02"
+    },
+    "clientShared": {
+      "path": "qa-current/training-damage-store-wip01-candidate/client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll",
+      "bytes": 3305472,
+      "sha256": "25dc50801307af7e63385e85b3c18be6fd8b58c3852e9d313782816552600fb6"
+    }
+  },
+  "productSourcesUnchanged": true,
+  "threeExactExistingGitAssets": [
+    {
+      "path": "remote/monster_10021.bin",
+      "bytes": 345268,
+      "sha256": "25353ce566ba6e80b8a1975678831a7a2299c106d773c8691863f594b1a82221",
+      "gitBlob": "7d4189a654963a0e8f1dca627e231e4d6473d43b",
+      "lfsPointer": false,
+      "source": "next-model-gap-audit/remote/monster_10021.bin",
+      "destination": "fixture/assets/characters/monster_10021.bin"
+    },
+    {
+      "path": "remote/monster_10021.gltf",
+      "bytes": 197436,
+      "sha256": "51691353084cae527a367e2c71d5364ad2d482501eacbe81a9b571ebadb07797",
+      "gitBlob": "d7133e3bfefaedb5d5837ea3178ac1307c9ae894",
+      "lfsPointer": false,
+      "source": "next-model-gap-audit/remote/monster_10021.gltf",
+      "destination": "fixture/assets/characters/monster_10021.gltf"
+    },
+    {
+      "path": "remote/textures/e9efb7dba5d09805.png",
+      "bytes": 22851,
+      "sha256": "e9efb7dba5d09805b524775b954cc9b36d16c237c68650f5fcbeb5b358c26129",
+      "gitBlob": "884655bcd3ac727304f25851bd490c12d6e22e3d",
+      "lfsPointer": false,
+      "source": "next-model-gap-audit/remote/textures/e9efb7dba5d09805.png",
+      "destination": "fixture/assets/characters/textures/e9efb7dba5d09805.png"
+    }
+  ],
+  "unchanged1531ModelManifest": {
+    "source": "qa-current/equipment-appearance-candidate/client/assets/characters/manifest.json",
+    "destination": "fixture/assets/characters/manifest.json",
+    "bytes": 1668151,
+    "sha256": "3d924f93fe26061c061cd96fe5d41f19c6d6d333d3b9860154e76943a8df058a",
+    "unchanged": true
+  },
+  "sourceRow": {
+    "path": "next-model10021-qa/source-row.json",
+    "bytes": 1056,
+    "sha256": "efd1b58430f1f5f412cb009048c1846f3bce503319846226d2aa11531313e612"
+  },
+  "rawEvidencePins": [
+    {
+      "path": "qa-current/model10021-loader01/CHECKPOINT.json",
+      "bytes": 3036,
+      "sha256": "0a7abf0d5c76cedb72fccd803c3d67381c7bb7449d4cd612fd4567a590a94b65"
+    },
+    {
+      "path": "qa-current/model10021-loader01/result.json",
+      "bytes": 533,
+      "sha256": "c3189cea02d43d19f0e0f8179b657d8f235f15e2ff4c584b954fd934b67ec8d4"
+    },
+    {
+      "path": "qa-current/model10021-loader02/CHECKPOINT.json",
+      "bytes": 3062,
+      "sha256": "08bcc0ef18fb0e5b95a74af67d1d2bee96324cbcf57b8773b2b8690563c2677e"
+    },
+    {
+      "path": "qa-current/model10021-loader02/result.json",
+      "bytes": 1048,
+      "sha256": "581f965ca51a01b9e284ca97e3480dac92857f1b470e83a21bcd485d3b703e8f"
+    },
+    {
+      "path": "qa-current/model10021-loader02/RUN-RECEIPT.json",
+      "bytes": 281,
+      "sha256": "0b3f12a690c279ca9bba8ed32b8c83b8dee88bf2c6a2c36000b646f0bc3c95b0"
+    },
+    {
+      "path": "qa-current/model10021-main-final-inputs.json",
+      "bytes": 3746,
+      "sha256": "a3b341e36f5b5556d4b34760e55a1acb954d4e4fe6392bcdf48a827feb165fa6"
+    },
+    {
+      "path": "qa-current/model10021-main-precheck01-failed.json",
+      "bytes": 423,
+      "sha256": "0d28f18e18bd01b2ab5aaeb1c6f22424fabd7edb0a81f7e41dae8a34c83df60c"
+    },
+    {
+      "path": "qa-current/model10021-main-precheck02-repair.json",
+      "bytes": 515,
+      "sha256": "62ec0aa5605f457de9c8dba109e79351e7f07490c0a284910c5b28cb87a43785"
+    },
+    {
+      "path": "qa-current/model10021-main-01-driver.log",
+      "bytes": 420,
+      "sha256": "218ec2ffb14fd29afc854be93b01e96ca9f18b058075e8ad1c3fb1dde93f2cfd"
+    },
+    {
+      "path": "qa-current/model10021-main-02-driver.log.result.json",
+      "bytes": 1309,
+      "sha256": "2c321d0eaec4600194d82530a1dcc5c80f07c9509d416bdb0037288307b69334"
+    },
+    {
+      "path": "next-model10021-qa/main-manifest.json",
+      "bytes": 2326,
+      "sha256": "36e4619e3dabd1f5f55e829420041d3643719df17d121ac497798bfcf24b7303"
+    },
+    {
+      "path": "next-model10021-qa/loader-v2-manifest.json",
+      "bytes": 3114,
+      "sha256": "cc98fbcad07bb8eda5ed5a188d35b51bfb17a20a11086092825ccfbef4f5600c"
+    },
+    {
+      "path": "qa-current/model10021-main-02/main-result.json",
+      "bytes": 93221,
+      "sha256": "70b08fe221f088a64cb16855e1ce1960366976555824448fff77c2aae9861608"
+    },
+    {
+      "path": "qa-current/model10021-main-02/joint-gate.json",
+      "bytes": 1508,
+      "sha256": "fbde70f5d0eb65cf17e60f423bc190d45ca5acd594c654eb917b4fc4a55f8a32"
+    },
+    {
+      "path": "qa-current/model10021-main-02/traffic-observer.json",
+      "bytes": 12147,
+      "sha256": "3b249edf3d87c39025895886fe60cf509300ff27bb01e1d050690e52fdbcf25f"
+    },
+    {
+      "path": "qa-current/model10021-main-02/host-terminal.json",
+      "bytes": 101,
+      "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+    },
+    {
+      "path": "qa-current/model10021-main-02/replay-inputs.json",
+      "bytes": 657,
+      "sha256": "5a2d6482965ab58a4189a9a66b36f14b428b8bf2dce0189ac6ff996b7f85fb2f"
+    },
+    {
+      "path": "qa-current/model10021-main-02/resume-inputs.json",
+      "bytes": 18839,
+      "sha256": "4db9b95de610d5731dec4039776e9135dba002ab830845316c8763dc00509bbd"
+    },
+    {
+      "path": "qa-current/model10021-main-02/postcopy-budget.json",
+      "bytes": 150,
+      "sha256": "d7d16242d80ef7c1c021d76fb97d3618f3363f6460bae1aff66fa778b1aafdde"
+    },
+    {
+      "path": "qa-current/model10021-main-02/model10021-actor-snapshot.json",
+      "bytes": 25158,
+      "sha256": "f826421ab15ec93049d4878f561c0d0d5b8388953151857296a208b469a07df6"
+    },
+    {
+      "path": "qa-current/model10021-loader02-build.log",
+      "bytes": 339,
+      "sha256": "cef35616190b6632f73ace5f4f6783f161c3cd79f306442ce173877a66506615"
+    },
+    {
+      "path": "qa-current/model10021-loader02-run.log",
+      "bytes": 1106,
+      "sha256": "1efd17f6634a0908428cff9e0236d6c250cf692fc7ae39a804a8175296c5cbf1"
+    },
+    {
+      "path": "qa-current/model10021-main-preflight-build.log",
+      "bytes": 2029,
+      "sha256": "a6a251d554c6eb0c2ce02e92e28947a7f6e54246e7524e74d7b53bfd1dbe73b1"
+    },
+    {
+      "path": "qa-current/probes/55-model10021/equipment_observer.py",
+      "bytes": 1011,
+      "sha256": "a09e604880dba78dbe9c8de3c130a95cf9044fdcd3014a863d4216cf0f47825f"
+    },
+    {
+      "path": "qa-current/probes/55-model10021/traffic_observer.py",
+      "bytes": 9068,
+      "sha256": "16bc0d8cfe9cc6dd714263cddc39ed8e303ee9ae3068f4cb5477c5e2a7ece508"
+    },
+    {
+      "path": "qa-current/probes/55-model10021/probe-c/MainMap1Probe.cs",
+      "bytes": 49016,
+      "sha256": "fc62311059c7c46249c0e88adab03add8985dad724bf99a9e7d8b5225a6c52b0"
+    },
+    {
+      "path": "qa-current/probes/55-model10021/probe-c/replay.py",
+      "bytes": 15318,
+      "sha256": "a4ae77f0b891814c77c3704d28dbad486a2ff679f6a9a8e71587f182e2771cfe"
+    },
+    {
+      "path": "qa-current/probes/55-model10021/probe-c/resources.json",
+      "bytes": 5085225,
+      "sha256": "0ff45daca669dd77d40bd4e2b32d0695f8df2d3c6dc54edac151dd77bdcc73d1"
+    }
+  ],
+  "rawCharacterIdentityAndSaveNotIncluded": true,
+  "oldSourcePrecheckAndFailureLogsRemainLocal": true
+}

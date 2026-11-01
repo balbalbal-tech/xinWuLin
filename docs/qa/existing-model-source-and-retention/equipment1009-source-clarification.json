@@ -1,0 +1,49 @@
+{
+  "classification": "READONLY_SOURCE_EXISTENCE_CLARIFICATION_NOT_PRODUCT_CHANGE",
+  "repository": "balbalbal-tech/xinWuLin",
+  "verifiedPreAppearanceRef": "7f346cbd011ab3154771a4acb1fca54d213a55f5",
+  "authority": "Parent exact-ref GitHub base64 fetch established old asset existence; auditor independently reconstructed old glTF blob from fetched witness and current binary/PNG blobs against those exact-ref object IDs.",
+  "correction": "The repository already contained wea_stick_4.gltf, its binary and texture before the appearance integration. Missing files in the restored cloud subset did not establish repository absence. Do not call all three assets first-time repository additions.",
+  "oldGltf": {
+    "path": "client/assets/characters/wea_stick_4.gltf",
+    "bytes": 3250,
+    "sha256": "f9d02d3a2a87abc69051ad13b87973e3f509f1e2909c717adcd2043f99b8352c",
+    "gitBlob": "2851cd361e774d7749c51caca8d3db9031445944"
+  },
+  "unchangedPayloads": [
+    {
+      "path": "client/assets/characters/wea_stick_4.bin",
+      "preAppearanceGitBlob": "21315357cb64114294c66698a373b9e58af2de01",
+      "currentGitBlob": "21315357cb64114294c66698a373b9e58af2de01",
+      "sha256": "e7eb5c2469828f7d07bf4bcf201d914b5390f25452674116b4aa1a1555cf2019",
+      "bytes": 2408,
+      "unchanged": true
+    },
+    {
+      "path": "client/assets/characters/textures/81421336a796c008.png",
+      "preAppearanceGitBlob": "5382bffa44b1fd6e38e7ed7206cc76c255eed7a1",
+      "currentGitBlob": "5382bffa44b1fd6e38e7ed7206cc76c255eed7a1",
+      "sha256": "81421336a796c0082ef313e0e87b51cfdf8e4978115b5ff074249d27d37a0b44",
+      "bytes": 20798,
+      "unchanged": true
+    }
+  ],
+  "comparison": {
+    "accessorsMaterialsBufferDeclarationTexturesEqual": true,
+    "binaryGeometryAndTextureByteIdentical": true,
+    "gltfDifferences": [
+      "generator and provenance extras",
+      "redundant identity node/name representation",
+      "explicit triangle mode vs default and tightly-packed stride omission",
+      "empty animation/skin arrays omitted",
+      "image display name omitted",
+      "minification sampler changed from9987(linear mipmap linear) to9729(linear without mipmaps), matching the pinned source texture importer"
+    ]
+  },
+  "actualNewIntegration": "ordinary authenticated confirmed-state cosmetic cache, lifecycle/unknown fences, exact-pin importer and actual current-hero right-hand attachment; previously validated source-derived new glTF metadata/sampler representation is not evidence that no old export existed.",
+  "limits": [
+    "No source/resource regression or GPU equivalence inferred from this provenance clarification.",
+    "The original appearance27 and damage49 publication files/manifests remain unchanged.",
+    "Future local resource absence must be checked against exact repository ref/path; truncated directory listings do not prove absence."
+  ]
+}
