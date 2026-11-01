@@ -1,0 +1,287 @@
+{
+  "active": {
+    "main": {
+      "passed": true,
+      "classification": "actual-ordinary-npc1204-active-persisted-status-readonly-no-task-actions",
+      "seconds": 13.184,
+      "checks": [
+        "exact existing legitimate career2 role; no creation",
+        "no gameplay before real selection",
+        "on-screen actual input: OrdinaryLobbyShowRoles",
+        "window event transforms back to intended viewport point",
+        "actual task choice inside clipped scroll viewport",
+        "on-screen actual input: SourceRoleRow0",
+        "window event transforms back to intended viewport point",
+        "on-screen actual input: SourceRoleEnter",
+        "window event transforms back to intended viewport point",
+        "actual same-stream selection and gameplay",
+        "same existing selected character, no created fixture",
+        "owned committed root exists at episode-entry",
+        "actual full active terminal map1, no fabricated task state",
+        "actual preserved terminal within source NPC contact, no movement needed",
+        "actual original target is pickable inside clear viewport",
+        "on-screen actual input: actual source1204 publisher readonly menu, no task choice",
+        "window event transforms back to intended viewport point",
+        "source and status execution stay disabled",
+        "original source choices unmodified by status observation",
+        "actual source1204 binding retained without clicking it",
+        "no task Inspect panel or Attack entered",
+        "owned committed root exists at readonly-status-active-body-observed",
+        "actual task choice inside clipped scroll viewport",
+        "on-screen actual input: NewNpcReadClose",
+        "window event transforms back to intended viewport point",
+        "close does not reopen or change life/map",
+        "readonly UI leaves confirmed XP unchanged",
+        "original85s Main total limit",
+        "owned committed root exists at readonly-status-active-terminal"
+      ]
+    },
+    "joint": {
+      "passed": true,
+      "classification": "actual Main original NPC readonly body plus exact negotiated status projection; no task actions",
+      "checks": {
+        "mainPass": true,
+        "observerComplete": true,
+        "oneTCPConnection": true,
+        "hostExit0": true,
+        "exactFourBinaries": true,
+        "onlyReadonlyClientOpcodes": true,
+        "npcStatusExplicitlyNegotiated": true,
+        "actualOneSourceMenuOpen": true,
+        "actualStatusReadAndReply": true,
+        "noDecodeFailure": true,
+        "manualOnlyRead": true,
+        "guideOnlyProductionDecodedRead": true,
+        "defaultOff": true,
+        "exactStatusPairAndProjection": true
+      },
+      "mainChecks": 29,
+      "mainSeconds": 13.184,
+      "outgoingCounts": {
+        "63000": 1,
+        "63007": 12,
+        "63008": 1,
+        "63022": 2,
+        "63031": 3,
+        "63037": 1,
+        "63059": 2
+      },
+      "statusReplies": [
+        {
+          "payloadSha256": "89bfbcbdb77037688298f3481ed0c3cbfa00d54b556aea820fae86f895a93c7c",
+          "version": 1,
+          "profile": "NEW-source-npc-status-schema5-v1",
+          "requestid": 1,
+          "viewgeneration": 4,
+          "map": 1,
+          "epoch": 5,
+          "worldrevision": 73,
+          "storerevision": 76,
+          "entity": 100013154,
+          "spawn": 13154,
+          "prototype": 1001,
+          "generation": 1,
+          "accepted": true,
+          "code": "observed-stored-phase-only",
+          "executionenabled": false,
+          "rows": [
+            {
+              "questid": 1201,
+              "role": "publisher",
+              "category": "NotAccepted",
+              "executionenabled": false,
+              "reasonLength": 46
+            },
+            {
+              "questid": 1204,
+              "role": "publisher",
+              "category": "Accepted",
+              "executionenabled": false,
+              "reasonLength": 62
+            },
+            {
+              "questid": 1207,
+              "role": "publisher",
+              "category": "UnsupportedOrUnknown",
+              "executionenabled": false,
+              "reasonLength": 68
+            },
+            {
+              "questid": 3001,
+              "role": "publisher",
+              "category": "UnsupportedOrUnknown",
+              "executionenabled": false,
+              "reasonLength": 68
+            },
+            {
+              "questid": 3001,
+              "role": "verifier",
+              "category": "UnsupportedOrUnknown",
+              "executionenabled": false,
+              "reasonLength": 68
+            }
+          ]
+        }
+      ],
+      "defaultOff": {
+        "passed": true,
+        "checks": {
+          "observerComplete": true,
+          "expectedJoinCountNonzero": true,
+          "exactJoinCount": true,
+          "joinDirections": true,
+          "joinDecodedNullCapability": true,
+          "allJoinsAccepted": true,
+          "sameConnectionOneJoinEach": true,
+          "zeroWarningFramesBothDirections": true,
+          "noWarningDecodeFailure": true
+        },
+        "warningFrameCount": 0
+      }
+    },
+    "originalSourcePrefix": 74,
+    "finalChain": [
+      0,
+      76
+    ]
+  },
+  "completed": {
+    "main": {
+      "passed": true,
+      "classification": "actual-ordinary-npc1204-completed-persisted-status-readonly-no-task-actions",
+      "seconds": 12.716,
+      "checks": [
+        "exact existing legitimate career2 role; no creation",
+        "no gameplay before real selection",
+        "on-screen actual input: OrdinaryLobbyShowRoles",
+        "window event transforms back to intended viewport point",
+        "actual task choice inside clipped scroll viewport",
+        "on-screen actual input: SourceRoleRow0",
+        "window event transforms back to intended viewport point",
+        "on-screen actual input: SourceRoleEnter",
+        "window event transforms back to intended viewport point",
+        "actual same-stream selection and gameplay",
+        "same existing selected character, no created fixture",
+        "owned committed root exists at episode-entry",
+        "actual full completed terminal map1, no fabricated task state",
+        "actual preserved terminal within source NPC contact, no movement needed",
+        "actual original target is pickable inside clear viewport",
+        "on-screen actual input: actual source1204 verifier readonly menu, no task choice",
+        "window event transforms back to intended viewport point",
+        "source and status execution stay disabled",
+        "original source choices unmodified by status observation",
+        "actual source1204 binding retained without clicking it",
+        "no task Inspect panel or Attack entered",
+        "owned committed root exists at readonly-status-completed-body-observed",
+        "actual task choice inside clipped scroll viewport",
+        "on-screen actual input: NewNpcReadClose",
+        "window event transforms back to intended viewport point",
+        "close does not reopen or change life/map",
+        "readonly UI leaves confirmed XP unchanged",
+        "original85s Main total limit",
+        "owned committed root exists at readonly-status-completed-terminal"
+      ]
+    },
+    "joint": {
+      "passed": true,
+      "classification": "actual Main original NPC readonly body plus exact negotiated status projection; no task actions",
+      "checks": {
+        "mainPass": true,
+        "observerComplete": true,
+        "oneTCPConnection": true,
+        "hostExit0": true,
+        "exactFourBinaries": true,
+        "onlyReadonlyClientOpcodes": true,
+        "npcStatusExplicitlyNegotiated": true,
+        "actualOneSourceMenuOpen": true,
+        "actualStatusReadAndReply": true,
+        "noDecodeFailure": true,
+        "manualOnlyRead": true,
+        "guideOnlyProductionDecodedRead": true,
+        "defaultOff": true,
+        "exactStatusPairAndProjection": true
+      },
+      "mainChecks": 29,
+      "mainSeconds": 12.716,
+      "outgoingCounts": {
+        "63000": 1,
+        "63007": 12,
+        "63008": 1,
+        "63022": 2,
+        "63031": 3,
+        "63037": 1,
+        "63059": 2
+      },
+      "statusReplies": [
+        {
+          "payloadSha256": "005543e4248cd581ba7b4c2bff6a99f7e8869ed04b4746621261606540b1178c",
+          "version": 1,
+          "profile": "NEW-source-npc-status-schema5-v1",
+          "requestid": 1,
+          "viewgeneration": 4,
+          "map": 1,
+          "epoch": 6,
+          "worldrevision": 75,
+          "storerevision": 81,
+          "entity": 100013421,
+          "spawn": 13421,
+          "prototype": 1003,
+          "generation": 1,
+          "accepted": true,
+          "code": "observed-stored-phase-only",
+          "executionenabled": false,
+          "rows": [
+            {
+              "questid": 1205,
+              "role": "publisher",
+              "category": "UnsupportedOrUnknown",
+              "executionenabled": false,
+              "reasonLength": 68
+            },
+            {
+              "questid": 1206,
+              "role": "publisher",
+              "category": "UnsupportedOrUnknown",
+              "executionenabled": false,
+              "reasonLength": 68
+            },
+            {
+              "questid": 1204,
+              "role": "verifier",
+              "category": "Completed",
+              "executionenabled": false,
+              "reasonLength": 55
+            },
+            {
+              "questid": 1205,
+              "role": "verifier",
+              "category": "UnsupportedOrUnknown",
+              "executionenabled": false,
+              "reasonLength": 68
+            }
+          ]
+        }
+      ],
+      "defaultOff": {
+        "passed": true,
+        "checks": {
+          "observerComplete": true,
+          "expectedJoinCountNonzero": true,
+          "exactJoinCount": true,
+          "joinDirections": true,
+          "joinDecodedNullCapability": true,
+          "allJoinsAccepted": true,
+          "sameConnectionOneJoinEach": true,
+          "zeroWarningFramesBothDirections": true,
+          "noWarningDecodeFailure": true
+        },
+        "warningFrameCount": 0
+      }
+    },
+    "originalSourcePrefix": 79,
+    "finalChain": [
+      0,
+      81
+    ]
+  }
+}

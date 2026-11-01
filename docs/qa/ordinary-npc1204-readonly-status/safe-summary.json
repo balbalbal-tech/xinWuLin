@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "classification": "new four-source NPC1204 stored-state readonly projection; actual Main body and actual Host TCP",
+  "actualMainChecks": 58,
+  "mainBranches": {
+    "Active": {
+      "checks": 29,
+      "seconds": 13.184,
+      "sourceFullPrefix": 74
+    },
+    "Completed": {
+      "checks": 29,
+      "seconds": 12.716,
+      "sourceFullPrefix": 79
+    }
+  },
+  "tcp": {
+    "independentBranches": 2,
+    "readsPerBranch": 14,
+    "rootWritesAfterNormalResume": 0
+  },
+  "pure": {
+    "Host": 90,
+    "Client": 46,
+    "productionGuideCodec": 10,
+    "observerCodec": 2,
+    "statusAllowlist": 6
+  },
+  "bounds": {
+    "buildSeconds": 300,
+    "MainSeconds": 85,
+    "engineSeconds": 90,
+    "groupMiB": 6144,
+    "processMiB": 4096,
+    "postcopyFloorBytes": 8500000000,
+    "runtimeFloorBytes": 8000000000
+  },
+  "limits": [
+    "Ready is synthetic pure projection only; not actual saved Ready or UI coverage.",
+    "No Inspect/Prepare/task action was used as readonly observation.",
+    "Known status is saved fact, not current contact/action authorization. ExecutionEnabled remains false.",
+    "Original Client947 would reject known1204; new client492 is separate. Previous947 final31 matrix is unchanged, not reassigned to new binaries.",
+    "Headless actual Main/source model UI only; no pixel/native renderer claim.",
+    "Initial fullClient failed due five missing embedded assets in QA stage; original log preserved. Exact central assets recovered and independent retry passed. No product source was changed to fix this closure omission.",
+    "Default warning capability null and zero warning frames; no warning ACK or renderer coverage."
+  ]
+}

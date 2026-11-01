@@ -9,9 +9,10 @@ public sealed class NewNpcQuestStatusSession
  private readonly object gate;private readonly ICombatQuestAggregate store;
  private readonly Func<NewConfiguredWorldPosition> position;private readonly Func<NewConfiguredPopulationSnapshot> roster;
  private readonly Func<bool> active;private readonly NewConfiguredNpcSourceCatalog source;
+ private readonly NewNpcQuest1204Observation? ordinary1204;
  private readonly string owner;private readonly long connection;private long sequence;
- public NewNpcQuestStatusSession(object gate,ICombatQuestAggregate store,string owner,long connection,Func<NewConfiguredWorldPosition> position,Func<NewConfiguredPopulationSnapshot> roster,Func<bool> active,NewConfiguredNpcSourceCatalog source)
- {this.gate=gate;this.store=store;this.owner=owner;this.connection=connection;this.position=position;this.roster=roster;this.active=active;this.source=source;}
+ public NewNpcQuestStatusSession(object gate,ICombatQuestAggregate store,string owner,long connection,Func<NewConfiguredWorldPosition> position,Func<NewConfiguredPopulationSnapshot> roster,Func<bool> active,NewConfiguredNpcSourceCatalog source,XinWuLin.GenericNewQuest.Deployment? ordinaryDefaultDeployment=null)
+ {this.gate=gate;this.store=store;this.owner=owner;this.connection=connection;this.position=position;this.roster=roster;this.active=active;this.source=source;ordinary1204=ordinaryDefaultDeployment is null?null:new(ordinaryDefaultDeployment);}
  public NewNpcQuestStatusReply Read(NewNpcQuestStatusRequest r)
  {
   lock(gate)
@@ -36,7 +37,7 @@ public sealed class NewNpcQuestStatusSession
     if(c.Kind=="Function")continue;
     var key=c.Key.Split(':');
     if(c.Kind!="Quest"||key.Length!=3||key[0]!="quest"||!uint.TryParse(key[1],out var id)||key[2] is not("publisher" or "verifier"))throw Bad("source_key");
-    rows.Add(Observe(id,key[2],s));
+    rows.Add(id==1204&&ordinary1204 is not null?ordinary1204.Observe(key[2],s,e):Observe(id,key[2],s));
    }
    if(choices.Any(c=>c.Kind=="Function"))rows.Add(new(0,"service","ServiceReadOnly","服务资料只读：商店、传送或脚本等功能未实现；没有产生执行权限。"));
    if(rows.Count==0)rows.Add(new(0,"none","StaticEmptyDynamicUnknown","本NPC静态源菜单为空；隐藏任务、原GS动态任务/状态仍UNKNOWN，不代表原游戏没有任务。"));

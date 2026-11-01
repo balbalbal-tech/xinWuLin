@@ -1,0 +1,396 @@
+{
+  "Main-active": {
+    "verifiedMainRootBoundaries": [
+      {
+        "label": "episode-entry",
+        "sequence": 76,
+        "aggregateSha256": "187e147721902009c60e8c77ad50b7da946afbb918160b85a801c55ce1f7fc47"
+      },
+      {
+        "label": "readonly-status-active-body-observed",
+        "sequence": 76,
+        "aggregateSha256": "187e147721902009c60e8c77ad50b7da946afbb918160b85a801c55ce1f7fc47"
+      },
+      {
+        "label": "readonly-status-active-terminal",
+        "sequence": 76,
+        "aggregateSha256": "187e147721902009c60e8c77ad50b7da946afbb918160b85a801c55ce1f7fc47"
+      }
+    ],
+    "status": "NPC1204_READONLY_SAVED_STATE_STORE_PASS",
+    "episode": "npc1204-active-01",
+    "source": "quest-E1-01",
+    "exactSourcePrefix": [
+      0,
+      74
+    ],
+    "fullChain": [
+      0,
+      76
+    ],
+    "prefixAndCommitRootMapHashesVerified": true,
+    "expectedProjection": "Accepted",
+    "quest1204": {
+      "phase": 0,
+      "progress": 0,
+      "sourceSha256": "4e36767a93789c4d8ee8530bb8699b30223c6f67e74d1a50fac28a60e0359f35",
+      "rewardCount": 0,
+      "matchingRewardExperience": 0
+    },
+    "allGenericQuestsRewardsDeathsGuideVisitsUnchanged": true,
+    "allExistingMapCompleteTargetsUnchanged": true,
+    "playerLifeLevelInventoryUnchanged": true,
+    "genericEarned": 0,
+    "newRewardCount": 0,
+    "newCommitPaths": [
+      {
+        "sequence": 75,
+        "rootSha256": "1b674e13c575bf41d0d399fd319ce649217ebee4db090638ef1d9ad7ce9392b6",
+        "schema": 12,
+        "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+        "mapId": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "earned": 0,
+        "spent": 0,
+        "available": 0,
+        "level": 1,
+        "levelReceiptCount": 0,
+        "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "newLevelReceipts": [],
+        "changedPaths": [
+          "/connectionGeneration",
+          "/killQuest/combatTransactions/length",
+          "/mapHashes/1",
+          "/ordinaryPoses/mapEpoch",
+          "/position/mapEpoch",
+          "/position/revision",
+          "/storeRevision"
+        ]
+      },
+      {
+        "sequence": 76,
+        "rootSha256": "187e147721902009c60e8c77ad50b7da946afbb918160b85a801c55ce1f7fc47",
+        "schema": 12,
+        "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+        "mapId": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "earned": 0,
+        "spent": 0,
+        "available": 0,
+        "level": 1,
+        "levelReceiptCount": 0,
+        "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "newLevelReceipts": [],
+        "changedPaths": [
+          "/genericRoot/beforeRootSha256",
+          "/genericRoot/rootRevision",
+          "/genericRoot/transaction/after/revision",
+          "/genericRoot/transaction/after/world/connection",
+          "/genericRoot/transaction/after/world/epoch",
+          "/genericRoot/transaction/after/world/poseRevision",
+          "/genericRoot/transaction/afterSha256",
+          "/genericRoot/transaction/beforeRevision",
+          "/genericRoot/transaction/beforeSha256",
+          "/genericRoot/transaction/kind",
+          "/genericRoot/transaction/transactionId",
+          "/genericRoot/transaction/transactionSha256",
+          "/storeRevision"
+        ]
+      }
+    ],
+    "limits": [
+      "Only persisted state projection; no Inspect/Prepare/task capability or grant added",
+      "Actual TCP scope if episode contains tcp; Main UI separately tested",
+      "Owner/deployment/instance/source binding checked without publishing private IDs or receipt values"
+    ]
+  },
+  "TCP-active": {
+    "status": "NPC1204_READONLY_SAVED_STATE_STORE_PASS",
+    "episode": "npc1204-tcp-active-01",
+    "source": "quest-E1-01",
+    "exactSourcePrefix": [
+      0,
+      74
+    ],
+    "fullChain": [
+      0,
+      76
+    ],
+    "prefixAndCommitRootMapHashesVerified": true,
+    "expectedProjection": "Accepted",
+    "quest1204": {
+      "phase": 0,
+      "progress": 0,
+      "sourceSha256": "4e36767a93789c4d8ee8530bb8699b30223c6f67e74d1a50fac28a60e0359f35",
+      "rewardCount": 0,
+      "matchingRewardExperience": 0
+    },
+    "allGenericQuestsRewardsDeathsGuideVisitsUnchanged": true,
+    "allExistingMapCompleteTargetsUnchanged": true,
+    "playerLifeLevelInventoryUnchanged": true,
+    "genericEarned": 0,
+    "newRewardCount": 0,
+    "newCommitPaths": [
+      {
+        "sequence": 75,
+        "rootSha256": "4211e377fad33dad3bf82e9e6a2d549e7d68117755bbed68bb25a818d68c1475",
+        "schema": 12,
+        "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+        "mapId": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "earned": 0,
+        "spent": 0,
+        "available": 0,
+        "level": 1,
+        "levelReceiptCount": 0,
+        "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "newLevelReceipts": [],
+        "changedPaths": [
+          "/connectionGeneration",
+          "/killQuest/combatTransactions/length",
+          "/mapHashes/1",
+          "/ordinaryPoses/mapEpoch",
+          "/position/mapEpoch",
+          "/position/revision",
+          "/storeRevision"
+        ]
+      },
+      {
+        "sequence": 76,
+        "rootSha256": "cc023482e2a5e7e58e9d8cdaf18536886c2476884ef4e6e927a84de8cbb63623",
+        "schema": 12,
+        "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+        "mapId": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "earned": 0,
+        "spent": 0,
+        "available": 0,
+        "level": 1,
+        "levelReceiptCount": 0,
+        "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "newLevelReceipts": [],
+        "changedPaths": [
+          "/genericRoot/beforeRootSha256",
+          "/genericRoot/rootRevision",
+          "/genericRoot/transaction/after/revision",
+          "/genericRoot/transaction/after/world/connection",
+          "/genericRoot/transaction/after/world/epoch",
+          "/genericRoot/transaction/after/world/poseRevision",
+          "/genericRoot/transaction/afterSha256",
+          "/genericRoot/transaction/beforeRevision",
+          "/genericRoot/transaction/beforeSha256",
+          "/genericRoot/transaction/kind",
+          "/genericRoot/transaction/transactionId",
+          "/genericRoot/transaction/transactionSha256",
+          "/storeRevision"
+        ]
+      }
+    ],
+    "limits": [
+      "Only persisted state projection; no Inspect/Prepare/task capability or grant added",
+      "Actual TCP scope if episode contains tcp; Main UI separately tested",
+      "Owner/deployment/instance/source binding checked without publishing private IDs or receipt values"
+    ]
+  },
+  "Main-completed": {
+    "verifiedMainRootBoundaries": [
+      {
+        "label": "episode-entry",
+        "sequence": 81,
+        "aggregateSha256": "94ef660d8263cb4f709854b762170f03d62e49abf02a6de21332565271aedd1f"
+      },
+      {
+        "label": "readonly-status-completed-body-observed",
+        "sequence": 81,
+        "aggregateSha256": "94ef660d8263cb4f709854b762170f03d62e49abf02a6de21332565271aedd1f"
+      },
+      {
+        "label": "readonly-status-completed-terminal",
+        "sequence": 81,
+        "aggregateSha256": "94ef660d8263cb4f709854b762170f03d62e49abf02a6de21332565271aedd1f"
+      }
+    ],
+    "status": "NPC1204_READONLY_SAVED_STATE_STORE_PASS",
+    "episode": "npc1204-completed-01",
+    "source": "quest-E2-01",
+    "exactSourcePrefix": [
+      0,
+      79
+    ],
+    "fullChain": [
+      0,
+      81
+    ],
+    "prefixAndCommitRootMapHashesVerified": true,
+    "expectedProjection": "Completed",
+    "quest1204": {
+      "phase": 2,
+      "progress": 1,
+      "sourceSha256": "4e36767a93789c4d8ee8530bb8699b30223c6f67e74d1a50fac28a60e0359f35",
+      "rewardCount": 1,
+      "matchingRewardExperience": 70
+    },
+    "allGenericQuestsRewardsDeathsGuideVisitsUnchanged": true,
+    "allExistingMapCompleteTargetsUnchanged": true,
+    "playerLifeLevelInventoryUnchanged": true,
+    "genericEarned": 70,
+    "newRewardCount": 0,
+    "newCommitPaths": [
+      {
+        "sequence": 80,
+        "rootSha256": "aa0bbb165560057a61288aecf881ce9e23928b3c76af5c10bdacc8ffcd078d16",
+        "schema": 12,
+        "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+        "mapId": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "earned": 70,
+        "spent": 0,
+        "available": 70,
+        "level": 1,
+        "levelReceiptCount": 0,
+        "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "newLevelReceipts": [],
+        "changedPaths": [
+          "/connectionGeneration",
+          "/killQuest/combatTransactions/length",
+          "/mapHashes/1",
+          "/ordinaryPoses/mapEpoch",
+          "/position/mapEpoch",
+          "/position/revision",
+          "/storeRevision"
+        ]
+      },
+      {
+        "sequence": 81,
+        "rootSha256": "94ef660d8263cb4f709854b762170f03d62e49abf02a6de21332565271aedd1f",
+        "schema": 12,
+        "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+        "mapId": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "earned": 70,
+        "spent": 0,
+        "available": 70,
+        "level": 1,
+        "levelReceiptCount": 0,
+        "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "newLevelReceipts": [],
+        "changedPaths": [
+          "/genericRoot/beforeRootSha256",
+          "/genericRoot/rootRevision",
+          "/genericRoot/transaction/after/revision",
+          "/genericRoot/transaction/after/world/connection",
+          "/genericRoot/transaction/after/world/epoch",
+          "/genericRoot/transaction/after/world/poseRevision",
+          "/genericRoot/transaction/afterSha256",
+          "/genericRoot/transaction/beforeRevision",
+          "/genericRoot/transaction/beforeSha256",
+          "/genericRoot/transaction/kind",
+          "/genericRoot/transaction/transactionId",
+          "/genericRoot/transaction/transactionSha256",
+          "/storeRevision"
+        ]
+      }
+    ],
+    "limits": [
+      "Only persisted state projection; no Inspect/Prepare/task capability or grant added",
+      "Actual TCP scope if episode contains tcp; Main UI separately tested",
+      "Owner/deployment/instance/source binding checked without publishing private IDs or receipt values"
+    ]
+  },
+  "TCP-completed": {
+    "status": "NPC1204_READONLY_SAVED_STATE_STORE_PASS",
+    "episode": "npc1204-tcp-completed-01",
+    "source": "quest-E2-01",
+    "exactSourcePrefix": [
+      0,
+      79
+    ],
+    "fullChain": [
+      0,
+      81
+    ],
+    "prefixAndCommitRootMapHashesVerified": true,
+    "expectedProjection": "Completed",
+    "quest1204": {
+      "phase": 2,
+      "progress": 1,
+      "sourceSha256": "4e36767a93789c4d8ee8530bb8699b30223c6f67e74d1a50fac28a60e0359f35",
+      "rewardCount": 1,
+      "matchingRewardExperience": 70
+    },
+    "allGenericQuestsRewardsDeathsGuideVisitsUnchanged": true,
+    "allExistingMapCompleteTargetsUnchanged": true,
+    "playerLifeLevelInventoryUnchanged": true,
+    "genericEarned": 70,
+    "newRewardCount": 0,
+    "newCommitPaths": [
+      {
+        "sequence": 80,
+        "rootSha256": "6aed25565598baec01dd61f3d99faebbe21de29ec23075118f2923e970798c97",
+        "schema": 12,
+        "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+        "mapId": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "earned": 70,
+        "spent": 0,
+        "available": 70,
+        "level": 1,
+        "levelReceiptCount": 0,
+        "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "newLevelReceipts": [],
+        "changedPaths": [
+          "/connectionGeneration",
+          "/killQuest/combatTransactions/length",
+          "/mapHashes/1",
+          "/ordinaryPoses/mapEpoch",
+          "/position/mapEpoch",
+          "/position/revision",
+          "/storeRevision"
+        ]
+      },
+      {
+        "sequence": 81,
+        "rootSha256": "c0c909bfa67e6d4433a68c81377527b73f6e72342c2603d3a54cdaff7ca693e0",
+        "schema": 12,
+        "profile": "NEW-all31-ordinary-player-life-pose-fresh-v2",
+        "mapId": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "earned": 70,
+        "spent": 0,
+        "available": 70,
+        "level": 1,
+        "levelReceiptCount": 0,
+        "inventorySha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "newLevelReceipts": [],
+        "changedPaths": [
+          "/genericRoot/beforeRootSha256",
+          "/genericRoot/rootRevision",
+          "/genericRoot/transaction/after/revision",
+          "/genericRoot/transaction/after/world/connection",
+          "/genericRoot/transaction/after/world/epoch",
+          "/genericRoot/transaction/after/world/poseRevision",
+          "/genericRoot/transaction/afterSha256",
+          "/genericRoot/transaction/beforeRevision",
+          "/genericRoot/transaction/beforeSha256",
+          "/genericRoot/transaction/kind",
+          "/genericRoot/transaction/transactionId",
+          "/genericRoot/transaction/transactionSha256",
+          "/storeRevision"
+        ]
+      }
+    ],
+    "limits": [
+      "Only persisted state projection; no Inspect/Prepare/task capability or grant added",
+      "Actual TCP scope if episode contains tcp; Main UI separately tested",
+      "Owner/deployment/instance/source binding checked without publishing private IDs or receipt values"
+    ]
+  }
+}

@@ -42,6 +42,9 @@ $ClientRoot = Join-Path $Root 'client'
 # Ordinary two-BAT startup includes read-only inventory on the existing root.
 # Explicit profiles retain their defaults; an explicit -InventoryRead:$false wins.
 if ($ManualLevel -and -not $PSBoundParameters.ContainsKey('InventoryRead') -and -not ($FieldAi -or $FieldAiV2 -or $FieldAiV3 -or $FieldAiV4 -or $GenericTalk1204 -or $GenericTalkFamily -or $KillTask)) { $InventoryRead = $true }
+# Ordinary two-BAT source NPC status is read-only; explicit -NpcStatus:$false wins.
+# Keep legacy/experimental profiles opt-in and preserve all existing validation below.
+if ($All31Combat -and $All31SourceMotion -and $ManualLevel -and $CharacterDirectory -and -not $PSBoundParameters.ContainsKey('NpcStatus') -and -not ($NativeOnly -or $Quest1201 -or $Combat1202 -or $Guide1203 -or $SourceMotion -or $GenericTalk1204 -or $GenericTalkFamily -or $KillTask -or $FieldAi -or $FieldAiV2 -or $FieldAiV3 -or $FieldAiV4 -or $PlayerHealth -or $FieldProactive)) { $NpcStatus = $true }
 if ($InventoryRead -and -not $ManualLevel) { throw '-InventoryRead requires explicit -ManualLevel; read-only same-root inventory only.' }
 if ($NpcStatus -and -not $ManualLevel) { throw '-NpcStatus requires explicit schema5 -ManualLevel; no profile or save migration.' }
 if ($ManualLevel -and (-not $All31Combat -or -not $All31SourceMotion)) { throw '-ManualLevel requires explicit -All31Combat and -All31SourceMotion; use separate schema5 fresh saves only.' }

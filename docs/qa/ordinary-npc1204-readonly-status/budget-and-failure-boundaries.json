@@ -1,0 +1,312 @@
+{
+  "receipts": {
+    "npc1204-full-host.log.result.json": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 162.3,
+      "peak_group_rss_kib": 1834772,
+      "peak_process_rss_kib": 1401584,
+      "command": [
+        "dotnet",
+        "build",
+        "server-business/Online/Jianxia2.BusinessHost.csproj",
+        "-v:minimal",
+        "-m:1",
+        "-nodeReuse:false",
+        "-p:UseSharedCompilation=false"
+      ]
+    },
+    "npc1204-full-client.log.result.json": {
+      "exit": 1,
+      "bounded_failure": null,
+      "elapsed_seconds": 99.45,
+      "peak_group_rss_kib": 3510344,
+      "peak_process_rss_kib": 3339244,
+      "command": [
+        "dotnet",
+        "build",
+        "client/Jianxia2.Client.csproj",
+        "-v:minimal",
+        "-m:1",
+        "-nodeReuse:false",
+        "-p:UseSharedCompilation=false"
+      ]
+    },
+    "npc1204-full-client-retry1.log.result.json": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 98.66,
+      "peak_group_rss_kib": 3504124,
+      "peak_process_rss_kib": 3342484,
+      "command": [
+        "dotnet",
+        "build",
+        "client/Jianxia2.Client.csproj",
+        "-v:minimal",
+        "-m:1",
+        "-nodeReuse:false",
+        "-p:UseSharedCompilation=false"
+      ]
+    },
+    "npc1204-pure-build.log.result.json": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 4.26,
+      "peak_group_rss_kib": 342768,
+      "peak_process_rss_kib": 189628,
+      "command": [
+        "dotnet",
+        "build",
+        "next-npc1204-status-fix/pure/Pure.csproj",
+        "-v:minimal",
+        "-m:1",
+        "-nodeReuse:false",
+        "-p:UseSharedCompilation=false",
+        "-p:HostDirectory=/workspace/scratch/82170c2f696a/qa-current/lifecycle-fix-candidate/server-business/Online/bin/Debug/net8.0"
+      ]
+    },
+    "npc1204-pure-run.log.result.json": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.77,
+      "peak_group_rss_kib": 452996,
+      "peak_process_rss_kib": 452996,
+      "command": [
+        "dotnet",
+        "next-npc1204-status-fix/pure/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll",
+        "/workspace/scratch/82170c2f696a/qa-current/lifecycle-fix-candidate",
+        "/workspace/scratch/82170c2f696a/qa-current/quest-E1-01/save",
+        "/workspace/scratch/82170c2f696a/qa-current/quest-E2-01/save",
+        "/workspace/scratch/82170c2f696a/qa-current/quest-E5-01/save"
+      ]
+    },
+    "npc1204-tcp-build.log.result.json": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.26,
+      "peak_group_rss_kib": 331864,
+      "peak_process_rss_kib": 178388,
+      "command": [
+        "dotnet",
+        "build",
+        "/workspace/scratch/82170c2f696a/next-npc1204-status-fix/socket/Socket.csproj",
+        "-v:minimal",
+        "-m:1",
+        "-nodeReuse:false",
+        "-p:UseSharedCompilation=false",
+        "-p:HostDirectory=/workspace/scratch/82170c2f696a/qa-current/npc1204-candidate/server-business/Online/bin/Debug/net8.0"
+      ]
+    },
+    "npc1204-active-probe-preflight.log.result.json": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 4.27,
+      "peak_group_rss_kib": 377948,
+      "peak_process_rss_kib": 223116,
+      "command": [
+        "dotnet",
+        "build",
+        "qa-current/probes/48-npc1204-active/probe/MainMap1Probe.csproj",
+        "-v:minimal",
+        "-m:1",
+        "-nodeReuse:false",
+        "-p:UseSharedCompilation=false",
+        "-p:ClientAssemblyDirectory=/workspace/scratch/82170c2f696a/qa-current/npc1204-candidate/client/.godot/mono/temp/bin/Debug"
+      ]
+    },
+    "npc1204-completed-probe-preflight.log.result.json": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 4.01,
+      "peak_group_rss_kib": 378128,
+      "peak_process_rss_kib": 223640,
+      "command": [
+        "dotnet",
+        "build",
+        "qa-current/probes/49-npc1204-completed/probe/MainMap1Probe.csproj",
+        "-v:minimal",
+        "-m:1",
+        "-nodeReuse:false",
+        "-p:UseSharedCompilation=false",
+        "-p:ClientAssemblyDirectory=/workspace/scratch/82170c2f696a/qa-current/npc1204-candidate/client/.godot/mono/temp/bin/Debug"
+      ]
+    },
+    "npc1204-guide-codec-build.log.result.json": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.01,
+      "peak_group_rss_kib": 295120,
+      "peak_process_rss_kib": 156824,
+      "command": [
+        "dotnet",
+        "build",
+        "qa-current/tools/guide-codec-npc1204/GuideCodec.csproj",
+        "-v:minimal",
+        "-m:1",
+        "-nodeReuse:false",
+        "-p:UseSharedCompilation=false"
+      ]
+    },
+    "npc1204-active-01-driver.log.result.json": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 31.36,
+      "peak_group_rss_kib": 2612508,
+      "peak_process_rss_kib": 1502880,
+      "command": [
+        "python3",
+        "/workspace/scratch/82170c2f696a/qa-current/probes/48-npc1204-active/probe/replay.py",
+        "--repo",
+        "/workspace/scratch/82170c2f696a/qa-current/npc1204-candidate",
+        "--config-repo",
+        "/workspace/scratch/82170c2f696a/qa-current/candidate",
+        "--host-dll-directory",
+        "/workspace/scratch/82170c2f696a/qa-current/npc1204-candidate/server-business/Online/bin/Debug/net8.0",
+        "--client-resources",
+        "/workspace/scratch/82170c2f696a/qa-current/candidate/client",
+        "--map-resources",
+        "/workspace/scratch/82170c2f696a/qa-current/candidate/client",
+        "--quest-resources",
+        "/workspace/scratch/82170c2f696a/next-training-ui-assets/client",
+        "--lobby-resources",
+        "/workspace/scratch/82170c2f696a/qa-current/candidate/client",
+        "--production-assets",
+        "/workspace/scratch/82170c2f696a/qa-current/candidate/client",
+        "--proximity",
+        "on",
+        "--work",
+        "/workspace/scratch/82170c2f696a/qa-current/npc1204-active-01",
+        "--port",
+        "20220",
+        "--episode",
+        "resume2",
+        "--resume-save",
+        "/workspace/scratch/82170c2f696a/qa-current/quest-E1-01/save"
+      ]
+    },
+    "npc1204-completed-01-driver.log.result.json": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 30.34,
+      "peak_group_rss_kib": 2269520,
+      "peak_process_rss_kib": 1516284,
+      "command": [
+        "python3",
+        "/workspace/scratch/82170c2f696a/qa-current/probes/49-npc1204-completed/probe/replay.py",
+        "--repo",
+        "/workspace/scratch/82170c2f696a/qa-current/npc1204-candidate",
+        "--config-repo",
+        "/workspace/scratch/82170c2f696a/qa-current/candidate",
+        "--host-dll-directory",
+        "/workspace/scratch/82170c2f696a/qa-current/npc1204-candidate/server-business/Online/bin/Debug/net8.0",
+        "--client-resources",
+        "/workspace/scratch/82170c2f696a/qa-current/candidate/client",
+        "--map-resources",
+        "/workspace/scratch/82170c2f696a/qa-current/candidate/client",
+        "--quest-resources",
+        "/workspace/scratch/82170c2f696a/next-training-ui-assets/client",
+        "--lobby-resources",
+        "/workspace/scratch/82170c2f696a/qa-current/candidate/client",
+        "--production-assets",
+        "/workspace/scratch/82170c2f696a/qa-current/candidate/client",
+        "--proximity",
+        "on",
+        "--work",
+        "/workspace/scratch/82170c2f696a/qa-current/npc1204-completed-01",
+        "--port",
+        "20222",
+        "--episode",
+        "resume2",
+        "--resume-save",
+        "/workspace/scratch/82170c2f696a/qa-current/quest-E2-01/save"
+      ]
+    },
+    "tcp-active": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 9.28,
+      "peak_group_rss_kib": 1419308,
+      "peak_process_rss_kib": 1419308,
+      "command": [
+        "dotnet",
+        "/workspace/scratch/82170c2f696a/next-npc1204-status-fix/socket/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll",
+        "/workspace/scratch/82170c2f696a/qa-current/candidate",
+        "/workspace/scratch/82170c2f696a/qa-current/npc1204-tcp-active-01/save",
+        "20230",
+        "/workspace/scratch/82170c2f696a/qa-current/npc1204-tcp-active-01/result.json",
+        "Accepted"
+      ]
+    },
+    "tcp-completed": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 9.03,
+      "peak_group_rss_kib": 1389832,
+      "peak_process_rss_kib": 1389832,
+      "command": [
+        "dotnet",
+        "/workspace/scratch/82170c2f696a/next-npc1204-status-fix/socket/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll",
+        "/workspace/scratch/82170c2f696a/qa-current/candidate",
+        "/workspace/scratch/82170c2f696a/qa-current/npc1204-tcp-completed-01/save",
+        "20232",
+        "/workspace/scratch/82170c2f696a/qa-current/npc1204-tcp-completed-01/result.json",
+        "Completed"
+      ]
+    }
+  },
+  "firstClientFailure": "CS1566 missing embedded source-skill-presentation-v1.json, no engine started",
+  "recovery": {
+    "classification": "QA stage closure correction after retained CS1566 fullClient failure; no product source change",
+    "files": [
+      {
+        "path": "assets/config/source-skill-presentation-v1.json",
+        "restoreFrom": "qa-current/candidate/client/assets/config/source-skill-presentation-v1.json",
+        "bytes": 336961,
+        "sha256": "b6d65d2998a6a2d8f9887af3e2e8cfea6faf9c62ef8b506e38dbdab3ebf928d3"
+      },
+      {
+        "path": "assets/config/source-single-presentation-v1.json",
+        "restoreFrom": "qa-current/candidate/client/assets/config/source-single-presentation-v1.json",
+        "bytes": 19418,
+        "sha256": "4108f85b0dda2159c9d47ce43be178a182460a972917a2adf887a209567314f5"
+      },
+      {
+        "path": "assets/config/source-skill-visual-routes-v1.json",
+        "restoreFrom": "qa-current/candidate/client/assets/config/source-skill-visual-routes-v1.json",
+        "bytes": 1212,
+        "sha256": "97e0413884fa3b5128d0b67ee86b8483c6adb12c1d2e5069878956b233dbfb5e"
+      },
+      {
+        "path": "assets/config/legacy-presentation-registration-v1.json",
+        "restoreFrom": "qa-current/candidate/client/assets/config/legacy-presentation-registration-v1.json",
+        "bytes": 1446,
+        "sha256": "04e4a83c0985b53ee1f332da71448fb4c6bb44c669e54fafb8ad790204c2ccb1"
+      },
+      {
+        "path": "assets/characters/manifest.json",
+        "restoreFrom": "qa-current/candidate/client/assets/characters/manifest.json",
+        "bytes": 1668151,
+        "sha256": "3d924f93fe26061c061cd96fe5d41f19c6d6d333d3b9860154e76943a8df058a"
+      }
+    ],
+    "freeBytes": 9532313600
+  },
+  "reclaimedPassAssets": [
+    {
+      "classification": "only explicit current segment triplePASS regenerable client/assets; all source/log/results/rawsave preserved",
+      "gateFiles": {
+        "qa-current/candidate31-segment8-01/main-result.json": "43deb94d06c92e68f1024978c2873d904bf8709276fd6868c83b389d5957d937",
+        "qa-current/candidate31-segment8-01/joint-gate.json": "d770de63c71a633bbbe7afb0b26a11fbae0fa39489fb1efacf1a1db7cf04980d",
+        "next-training-store-audit/candidate31-segment8-safe-summary.json": "ff1a17e4377faaf049fef83025efaa7928eb3f8adce507b173538ae0afd24659"
+      },
+      "count": 20728,
+      "bytes": 1481990009
+    },
+    {
+      "classification": "verified regenerable duplicate assets only; original source/probe/log/receipts/results/rawsave and all failed windows retained",
+      "verifiedBeforeDeletion": true,
+      "count": 20728,
+      "bytes": 1481990009
+    }
+  ]
+}
