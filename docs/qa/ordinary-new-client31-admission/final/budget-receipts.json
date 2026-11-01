@@ -1,0 +1,77 @@
+{
+  "mainSecondsPerIndependentWindow": 85,
+  "engineSeconds": 90,
+  "groupMiB": 6144,
+  "processMiB": 4096,
+  "postCopyFloorBytes": 8500000000,
+  "activeFloorBytes": 8000000000,
+  "drivers": [
+    {
+      "segment": 1,
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 62.93,
+      "peak_group_rss_kib": 3616420,
+      "peak_process_rss_kib": 2835336
+    },
+    {
+      "segment": 2,
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 46.89,
+      "peak_group_rss_kib": 2207984,
+      "peak_process_rss_kib": 1366360
+    },
+    {
+      "segment": 3,
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 54.19,
+      "peak_group_rss_kib": 2782556,
+      "peak_process_rss_kib": 1889808
+    },
+    {
+      "segment": 4,
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 57.67,
+      "peak_group_rss_kib": 3027728,
+      "peak_process_rss_kib": 2090464
+    },
+    {
+      "segment": 5,
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 68.21,
+      "peak_group_rss_kib": 3461200,
+      "peak_process_rss_kib": 2390852
+    },
+    {
+      "segment": 6,
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 68.47,
+      "peak_group_rss_kib": 3308108,
+      "peak_process_rss_kib": 2345140
+    },
+    {
+      "segment": 7,
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 74.73,
+      "peak_group_rss_kib": 3601320,
+      "peak_process_rss_kib": 2608972
+    },
+    {
+      "segment": 8,
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 58.93,
+      "peak_group_rss_kib": 2888148,
+      "peak_process_rss_kib": 1803324
+    }
+  ],
+  "sameFrozenProductNoRebuildAcrossEightWindows": true,
+  "guard": "each prior complete Main/joint/fullStore proof plus exact four binary hashes checked before runtime",
+  "healthGate": "per(map,epoch) initial complete page grouping plus MainReady; no assertion of exact published snapshot SHA string"
+}

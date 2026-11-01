@@ -1,0 +1,26 @@
+{
+  "mainSeconds": 85,
+  "engineSeconds": 90,
+  "groupMiB": 6144,
+  "processMiB": 4096,
+  "postCopyFloorBytes": 8500000000,
+  "runtimeFloorBytes": 8000000000,
+  "receipts": [
+    {
+      "name": "candidate31-segment2-probe-build",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.76,
+      "peak_group_rss_kib": 385420,
+      "peak_process_rss_kib": 230812
+    },
+    {
+      "name": "candidate31-segment2-01-driver",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 46.89,
+      "peak_group_rss_kib": 2207984,
+      "peak_process_rss_kib": 1366360
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "segment": {
+    "work": "candidate31-segment3-01",
+    "prior": "candidate31-segment2-01",
+    "probe": "42-candidate31-segment3",
+    "sourceSha256": "37f8925fb5a36b2e659422e4cbcd89e8e223e51124e582a2f5c76ebc7d347a8b",
+    "route": [
+      29,
+      107,
+      22,
+      33,
+      8
+    ]
+  },
+  "actualReplayInputs": {
+    "client": "947fd100bde9bdc8ce915a3380d1c67b0106b4cf14862b73618e5efca985a76f",
+    "host": "9a1e58c47f83f774cff90184faab7c770a567821c7c390f7744e6a7e035b49bb",
+    "resources": 20740,
+    "hostSharedSha": "6761fd6fdf44b828aa3bd8273a0918a46bf9b90b294813d821a296dd5f5e729e",
+    "clientSharedSha": "6aec6f1fb6d0442e15a70d9028caa4690aa155d4f965937533305a18a6b70b41",
+    "productionEntry": true,
+    "hostOnlyUsed": false,
+    "cliMode": "on",
+    "policy": "NEW-ordinary-map3-prototype1183-proximity-pilot-v1",
+    "launcherMapping": "on matches PS default argv; off matches -DisableOrdinaryProximity. Windows BAT/PS NOT_RUN",
+    "factoryIdentityDoesNotCapturePolicy": true
+  },
+  "expectedSourceSha256": "053aff52fd4cfcee3eba8b67f308554370f55e6d3548f50a4d7b5736cb8b975c",
+  "probeManifestSha256": "ed2ac36fb086abe92a5f4c9e6214ef18748bcb52ab43dd3757c2c62bc84abb11",
+  "exact4BinaryPins": {
+    "candidateClient": "947fd100bde9bdc8ce915a3380d1c67b0106b4cf14862b73618e5efca985a76f",
+    "candidateShared": "6aec6f1fb6d0442e15a70d9028caa4690aa155d4f965937533305a18a6b70b41",
+    "host": "9a1e58c47f83f774cff90184faab7c770a567821c7c390f7744e6a7e035b49bb",
+    "hostShared": "6761fd6fdf44b828aa3bd8273a0918a46bf9b90b294813d821a296dd5f5e729e"
+  },
+  "sourceExpectations": {
+    "segment": 3,
+    "route": [
+      29,
+      107,
+      22,
+      33,
+      8
+    ],
+    "start": {
+      "map": 29,
+      "name": "扬州",
+      "runtime": 1000029,
+      "resource": "10029_yangzhou",
+      "sourceMapId": 10029,
+      "npc": 49,
+      "monster": 0,
+      "sourcePortal": 4,
+      "totalRows": 53,
+      "health": 0,
+      "readonly": 0,
+      "rosterPages": 3,
+      "healthPages": 1,
+      "options": 34,
+      "entry": {
+        "ClientMapId": 29,
+        "RuntimeMapId": 1000029,
+        "MapEpoch": 1,
+        "Revision": 1,
+        "X": 61.86667251586914,
+        "Z": 27.733335494995117
+      },
+      "navigation": "native",
+      "sourceFlags": {
+        "respawn": 0,
+        "placeholder": 0,
+        "sourceJoinCombat": 0,
+        "sourceUndead": 0,
+        "sourceLossless": 0,
+        "sourceActivity": 0,
+        "sourceClientInvisible": 0,
+        "sourceOutCombatRevive": 0
+      },
+      "experimental": null,
+      "assetPins": {
+        "map.json": "60df984dd80f394ec67f54d02ceb086b776b6fee608a218cd8efe79acd95fc8d",
+        "ground.json.gz": "da94ff7dedfcdc212198d08c4e2b18a4e4bc0dcb63c0f07a7fe24afde42cdca5",
+        "rendering.json.gz": "101d05495dd0cdc926f876b5589e6623f9ac67a6107becc6a32561b59631d6b4",
+        "navigation.json.gz": "1e5333fbcf4d5c2fc7d575166af1c3e8a5ba122d3e8eebf22a320d7059e0395e"
+      },
+      "assetDirectoryBytes": 13504201
+    },
+    "destinations": [
+      {
+        "map": 107,
+        "name": "凤翔府",
+        "runtime": 1000107,
+        "resource": "10107_fengxiangfu",
+        "sourceMapId": 10107,
+        "npc": 36,
+        "monster": 0,
+        "sourcePortal": 4,
+        "totalRows": 40,
+        "health": 0,
+        "readonly": 0,
+        "rosterPages": 2,
+        "healthPages": 1,
+        "options": 34,
+        "entry": {
+          "ClientMapId": 107,
+          "RuntimeMapId": 1000107,
+          "MapEpoch": 1,
+          "Revision": 1,
+          "X": 66.13333511352539,
+          "Z": 40.533334732055664
+        },
+        "navigation": "native",
+        "sourceFlags": {
+          "respawn": 0,
+          "placeholder": 0,
+          "sourceJoinCombat": 0,
+          "sourceUndead": 0,
+          "sourceLossless": 0,
+          "sourceActivity": 0,
+          "sourceClientInvisible": 0,
+          "sourceOutCombatRevive": 0
+        },
+        "experimental": null,
+        "assetPins": {
+          "map.json": "96f4548fdc3dfb3d93b9a33822fcbf0752d7531bc2d971ced34664a6e75d9382",
+          "ground.json.gz": "d407a8d311192b3fc18f31935811164247b25c7f621643e97f2e0b92db299107",
+          "rendering.json.gz": "684c2579d795a918a96c67cc95afed2ee68b44ff6b0bc4b26d84dbccbfec9029",
+          "navigation.json.gz": "43360ffe56571db618af3cf45a26df329ba06b986d12fd7581fce542c4a16e2e"
+        },
+        "assetDirectoryBytes": 15391071
+      },
+      {
+        "map": 22,
+        "name": "襄阳",
+        "runtime": 1000022,
+        "resource": "10022_xiangyang",
+        "sourceMapId": 10022,
+        "npc": 49,
+        "monster": 0,
+        "sourcePortal": 3,
+        "totalRows": 52,
+        "health": 0,
+        "readonly": 0,
+        "rosterPages": 3,
+        "healthPages": 1,
+        "options": 33,
+        "entry": {
+          "ClientMapId": 22,
+          "RuntimeMapId": 1000022,
+          "MapEpoch": 1,
+          "Revision": 1,
+          "X": 14.933334350585938,
+          "Z": 61.86667251586914
+        },
+        "navigation": "native",
+        "sourceFlags": {
+          "respawn": 0,
+          "placeholder": 0,
+          "sourceJoinCombat": 0,
+          "sourceUndead": 0,
+          "sourceLossless": 0,
+          "sourceActivity": 0,
+          "sourceClientInvisible": 0,
+          "sourceOutCombatRevive": 0
+        },
+        "experimental": null,
+        "assetPins": {
+          "map.json": "522c934c652f282fd760d4839e309852b4bbcf8e11c7547ff8d98156aa512055",
+          "ground.json.gz": "b409d01ebf3f7c822334deac8dfe8d73d33300d85849c1b7da3d1c2e4e1eb744",
+          "rendering.json.gz": "1d9ab73d0ac3a1ac53d36ad62d875ef1296dec1ac820029bfd113c718414b68c",
+          "navigation.json.gz": "59ae7eae20aa862f222eb2ed9785225e8f95bcffb5fdc5329bbce96f43527738"
+        },
+        "assetDirectoryBytes": 17361364
+      },
+      {
+        "map": 33,
+        "name": "明教",
+        "runtime": 1000033,
+        "resource": "10033_mingjiao",
+        "sourceMapId": 10033,
+        "npc": 13,
+        "monster": 0,
+        "sourcePortal": 1,
+        "totalRows": 14,
+        "health": 0,
+        "readonly": 0,
+        "rosterPages": 2,
+        "healthPages": 1,
+        "options": 31,
+        "entry": {
+          "ClientMapId": 33,
+          "RuntimeMapId": 1000033,
+          "MapEpoch": 1,
+          "Revision": 1,
+          "X": 61.86667251586914,
+          "Z": 104.53334426879883
+        },
+        "navigation": "native",
+        "sourceFlags": {
+          "respawn": 0,
+          "placeholder": 0,
+          "sourceJoinCombat": 0,
+          "sourceUndead": 0,
+          "sourceLossless": 0,
+          "sourceActivity": 0,
+          "sourceClientInvisible": 0,
+          "sourceOutCombatRevive": 0
+        },
+        "experimental": null,
+        "assetPins": {
+          "map.json": "1cd03202537ebc9ec8a6ffb3000da6aa80f9fe85cebe1bec5f9d45514f5ab584",
+          "ground.json.gz": "7243cadf095bf50b62308bc3a05eb8048f084025d7d89dde45151e7f231274bc",
+          "rendering.json.gz": "2700510762555f43aa9acbd04f7469f8a540de4c5f7c6fcf0d547b3764962331",
+          "navigation.json.gz": "e7e6ce355ca3808473a3d09403f662106598021be40a7fe6ec9e20538e09a6e8"
+        },
+        "assetDirectoryBytes": 24370400
+      },
+      {
+        "map": 8,
+        "name": "泉州府西",
+        "runtime": 1000008,
+        "resource": "10008_quanzhoufuxi",
+        "sourceMapId": 10008,
+        "npc": 2,
+        "monster": 250,
+        "sourcePortal": 2,
+        "totalRows": 254,
+        "health": 250,
+        "readonly": 0,
+        "rosterPages": 11,
+        "healthPages": 8,
+        "options": 32,
+        "entry": {
+          "ClientMapId": 8,
+          "RuntimeMapId": 1000008,
+          "MapEpoch": 1,
+          "Revision": 1,
+          "X": 61.86667251586914,
+          "Z": 14.933334350585938
+        },
+        "navigation": "native",
+        "sourceFlags": {
+          "respawn": 250,
+          "placeholder": 0,
+          "sourceJoinCombat": 250,
+          "sourceUndead": 0,
+          "sourceLossless": 0,
+          "sourceActivity": 0,
+          "sourceClientInvisible": 0,
+          "sourceOutCombatRevive": 207
+        },
+        "experimental": null,
+        "assetPins": {
+          "map.json": "7a6d6a3144be9c0866e658ae4668067e1e2b34d96f1f0e667c3fc34fcfc7db3c",
+          "ground.json.gz": "5d721eed48584d1caa9091158f8e6c69743ff34533c41f63c21e83c97d2ee07d",
+          "rendering.json.gz": "e9ad878d373f2e0e33865413d68e1e2314656742e4e0b847054ef976e747511b",
+          "navigation.json.gz": "554b8fee65899f0d2719b07ccbf88c0ef31923591c63219510ca8590ba57bb47"
+        },
+        "assetDirectoryBytes": 17779105
+      }
+    ],
+    "travelCount": 4,
+    "mainBudgetSeconds": 85,
+    "driverBudgetSeconds": 90,
+    "nominalDestinationAssetBytes": 74901940,
+    "risk": "normal bounded trial; no guarantee of time"
+  },
+  "production4SourceManifestSha256": "f6297b6d2a55a5cfd561df04a164d6d00c300e07d3c6f2e9b9c0a521ea5c7055",
+  "limits": [
+    "old baseline7f23 31-map matrix remains independent; this is new947fd measured segment only",
+    "health per(map,epoch) initial page completeness plus admitted MainReady; not assertion of published snapshot SHA string equality",
+    "168/170 when present are explicit NEW point-road experiments, not native original navigation",
+    "source OutCombatRevive/Respawn flags are not behavior coverage in this readonly window"
+  ]
+}

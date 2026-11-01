@@ -1,0 +1,45 @@
+{
+  "status": "NEW947FD_ALL31_EIGHT_SEGMENTS_MAIN_JOINT_FULL_STORE_PASS",
+  "sameFinalFourBinaries": {
+    "candidateClient": "947fd100bde9bdc8ce915a3380d1c67b0106b4cf14862b73618e5efca985a76f",
+    "candidateShared": "6aec6f1fb6d0442e15a70d9028caa4690aa155d4f965937533305a18a6b70b41",
+    "host": "9a1e58c47f83f774cff90184faab7c770a567821c7c390f7744e6a7e035b49bb",
+    "hostShared": "6761fd6fdf44b828aa3bd8273a0918a46bf9b90b294813d821a296dd5f5e729e"
+  },
+  "uniqueMaps": 31,
+  "nativeMaps": 29,
+  "explicitNewRoadMaps": [
+    168,
+    170
+  ],
+  "segments": 8,
+  "actualMainChecks": 894,
+  "actualTravelCount": 31,
+  "sumMainSeconds": 356.064,
+  "maximumSingleMainSeconds": 57.741,
+  "strictProductionDecodedGuideReadCount": 2,
+  "attackReviveInventoryTaskMutationFrames": 0,
+  "completeStoreChain": {
+    "start": 245,
+    "final": 292,
+    "resumeCommits": 16,
+    "travelCommits": 31,
+    "finalMap": 1,
+    "finalEpoch": 96,
+    "hp": 100,
+    "life": 2,
+    "healthRevision": 6,
+    "level": 1,
+    "earned": 70,
+    "spent": 0
+  },
+  "oldBaseline7f23MatrixUnchanged": true,
+  "limits": [
+    "independent new947fd matrix; old7f23 matrix unchanged and not reused as actual evidence",
+    "Main headless admission/retained source entities/scoped health pages and Ready, not rendered pixel acceptance",
+    "zero Attack/Revive/Inventory/task mutation windows; not all-map combat/quest/loot or sourceflag behavior coverage",
+    "health page completeness per(map,epoch) plus MainReady; not assertion of exact published snapshot SHA string",
+    "NEW guide routes/options and road168/170 policies are explicit reconstructed behavior, not original GS parity",
+    "all older failed windows and current raw evidence preserved"
+  ]
+}

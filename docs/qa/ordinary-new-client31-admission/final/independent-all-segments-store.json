@@ -1,0 +1,132 @@
+{
+  "status": "NEW947FD_EIGHT_SEGMENT_31_MAP_STORE_CHAIN_PASS",
+  "originalSourcePrefix": [
+    0,
+    245
+  ],
+  "finalFullChain": [
+    0,
+    292
+  ],
+  "independentSegmentPrefixBytesVerified": true,
+  "exactTravelCount": 31,
+  "travelDestinationOrder": [
+    3,
+    25,
+    35,
+    38,
+    67,
+    105,
+    71,
+    29,
+    107,
+    22,
+    33,
+    8,
+    9,
+    27,
+    86,
+    34,
+    39,
+    41,
+    93,
+    4,
+    7,
+    14,
+    134,
+    5,
+    36,
+    37,
+    12,
+    2,
+    168,
+    170,
+    1
+  ],
+  "nativeDestinationCount": 29,
+  "newRoadDestinations": [
+    168,
+    170
+  ],
+  "legitimateResumeCommits": 16,
+  "extraGameplayCommits": 0,
+  "final": {
+    "map": 1,
+    "epoch": 96,
+    "hp": 100,
+    "lifeSequence": 2,
+    "healthRevision": 6,
+    "earned": 70,
+    "spent": 0,
+    "available": 70,
+    "level": 1
+  },
+  "allExistingTargetsCarriedExactly": true,
+  "newMap3TargetsInitialized": 164,
+  "all31MapTargetCount": 6088,
+  "originalRewardReceiptInventoryQuestUnchanged": true,
+  "segments": [
+    {
+      "segment": 1,
+      "prefixEnd": 245,
+      "terminalEnd": 251,
+      "summaryFile": "candidate31-segment1-safe-summary.json",
+      "sha256": "96f6a7607d468cf4a20b50bc6cb1f0c18119180011b2a200a3e7d0d32cd3efdf"
+    },
+    {
+      "segment": 2,
+      "prefixEnd": 251,
+      "terminalEnd": 257,
+      "summaryFile": "candidate31-segment2-safe-summary.json",
+      "sha256": "5a3c13e7866ab3103e837b47bff4394018c20276d45786a53d46daef6d97af63"
+    },
+    {
+      "segment": 3,
+      "prefixEnd": 257,
+      "terminalEnd": 263,
+      "summaryFile": "candidate31-segment3-safe-summary.json",
+      "sha256": "6ce58bdf6a474a8cc78b14fc43b8e39bc51039e2913c71d4324cd3ce67a8232c"
+    },
+    {
+      "segment": 4,
+      "prefixEnd": 263,
+      "terminalEnd": 269,
+      "summaryFile": "candidate31-segment4-safe-summary.json",
+      "sha256": "2fc3b3d18f2187a88293d0bef76e61a1d7b469d46f4a43c69d446c0e30cd0008"
+    },
+    {
+      "segment": 5,
+      "prefixEnd": 269,
+      "terminalEnd": 275,
+      "summaryFile": "candidate31-segment5-safe-summary.json",
+      "sha256": "f38dccf769d649307321fb2a065d944bd87a7accdae7170d6a38d88e0e5768bd"
+    },
+    {
+      "segment": 6,
+      "prefixEnd": 275,
+      "terminalEnd": 281,
+      "summaryFile": "candidate31-segment6-safe-summary.json",
+      "sha256": "8f049b79f218986dce2298b1b28015cebce0c973998c95854bfdf523baba9bc7"
+    },
+    {
+      "segment": 7,
+      "prefixEnd": 281,
+      "terminalEnd": 287,
+      "summaryFile": "candidate31-segment7-safe-summary.json",
+      "sha256": "37dd636d3f2e8e1f4b54e4257d2e73914403b19e2de8343a080a905da56bad89"
+    },
+    {
+      "segment": 8,
+      "prefixEnd": 287,
+      "terminalEnd": 292,
+      "summaryFile": "candidate31-segment8-safe-summary.json",
+      "sha256": "ff1a17e4377faaf049fef83025efaa7928eb3f8adce507b173538ae0afd24659"
+    }
+  ],
+  "limits": [
+    "New candidate DLL actual travel/roster/read-only matrix; no claim every map combat or lifecycle tested",
+    "168/170 NEW-road adapters are not native navigation",
+    "Earlier original DLL windows and historical FAILs remain separate; not borrowed to pass this matrix",
+    "Store independent of rendering; presentation counts and timing separately evidenced by runtime"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "segments": [
+    {
+      "segment": 1,
+      "mapping": "qa-current/candidate31-segment1-assets-reclamation.json",
+      "deletedVerifiedCopies": 20728,
+      "bytesReleased": 1481990009,
+      "centralOriginalsStillPresent": true
+    },
+    {
+      "segment": 2,
+      "mapping": "qa-current/candidate31-segment2-assets-reclamation.json",
+      "deletedVerifiedCopies": 20728,
+      "bytesReleased": 1481990009,
+      "centralOriginalsStillPresent": true
+    },
+    {
+      "segment": 3,
+      "mapping": "qa-current/candidate31-segment3-assets-reclamation.json",
+      "deletedVerifiedCopies": 20728,
+      "bytesReleased": 1481990009,
+      "centralOriginalsStillPresent": true
+    },
+    {
+      "segment": 4,
+      "mapping": "qa-current/candidate31-segment4-assets-reclamation.json",
+      "deletedVerifiedCopies": 20728,
+      "bytesReleased": 1481990009,
+      "centralOriginalsStillPresent": true
+    },
+    {
+      "segment": 5,
+      "mapping": "qa-current/candidate31-segment5-assets-reclamation.json",
+      "deletedVerifiedCopies": 20728,
+      "bytesReleased": 1481990009,
+      "centralOriginalsStillPresent": true
+    },
+    {
+      "segment": 6,
+      "mapping": "qa-current/candidate31-segment6-assets-reclamation.json",
+      "deletedVerifiedCopies": 20728,
+      "bytesReleased": 1481990009,
+      "centralOriginalsStillPresent": true
+    },
+    {
+      "segment": 7,
+      "mapping": "qa-current/candidate31-segment7-assets-reclamation.json",
+      "deletedVerifiedCopies": 20728,
+      "bytesReleased": 1481990009,
+      "centralOriginalsStillPresent": true
+    }
+  ],
+  "additionalExplicitUnusedHoststageApproval": {
+    "receipt": "qa-current/pass-assets-reclamation-18.json",
+    "deletedVerifiedCopies": 20722,
+    "bytesReleased": 1480828592,
+    "centralOriginalsStillPresent": true,
+    "authorization": "root exact unused Hoststage client asset copies 2026-11-01 08:17 UTC",
+    "notClaimingOldStageClientPassedNewGates": true,
+    "consumerAudit": "qa-current/pass-assets-reclamation-18-consumer-check.json"
+  },
+  "unusedHoststageConsumerChecks": {
+    "commandReceiptsChecked": 117,
+    "directAssetOrBareStageReferences": [],
+    "scope": "historical actual command receipts including FAIL runs; unused Hoststage client asset duplicate, not claim old Client passed candidate gates",
+    "target": "qa-current/lifecycle-fix-candidate/client/assets",
+    "actualHostCommandReceiptsChecked": 54,
+    "directHostAssetReferences": []
+  },
+  "noOldClientPassClaim": true,
+  "retained": "all source/DLL/probe/log/result/receipt/rawsave and every historical failed window remain; central originals unchanged; complete per-file size/SHA restoration mappings retained privately",
+  "lastSegmentAssetsNotReclaimed": true
+}
