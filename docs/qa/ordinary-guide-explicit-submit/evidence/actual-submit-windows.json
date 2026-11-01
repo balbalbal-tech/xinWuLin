@@ -1,0 +1,196 @@
+{
+  "status": "FINAL_SAFE_ACTUAL_EXPLICIT_SUBMIT_EVIDENCE",
+  "noProductChanges": true,
+  "actualBinaryPins": {
+    "client": "25bec442377bb7f91626fbf1bdffe047bc7ace0df103bff326c2e4a437ed3a9c",
+    "host": "f05b2e331b8dabcff342a06aa4735b4793815be7d7960414707b8f1dda6145e0",
+    "clientSharedSha": "42f031796160515967e568145dcddc381412b93550985b3c3383b7f915927dad",
+    "hostSharedSha": "5f757851c021be8ce38d3c2cb30658a85eb5897c8d9a68cbcbd2c070897aec51"
+  },
+  "windows": [
+    {
+      "case": "guide1206-g8-01",
+      "source": "Independent copy of successful G7 complete186; never source from the other190 branch",
+      "terminal": 190,
+      "mainPassed": false,
+      "mainChecks": 43,
+      "mainSeconds": 33.868,
+      "jointExecuted": false,
+      "jointPassed": null,
+      "jointChecks": null,
+      "hostExit": 0,
+      "observerComplete": true,
+      "outgoingOpcodes": {
+        "63059": 2,
+        "63000": 1,
+        "63007": 12,
+        "63065": 1,
+        "63022": 3,
+        "63031": 5,
+        "63067": 2,
+        "63002": 2
+      },
+      "guide1206Operations": {},
+      "rootMarkers": [
+        {
+          "label": "reconnect-before-read",
+          "sequence": 188,
+          "aggregateSha256": "ae36c5a06f3556fd023c4b81a350fb634312c097dccc9d2ff28779a01a93398d"
+        },
+        {
+          "label": "G8-before-explicit-Ready-navigation",
+          "sequence": 188,
+          "aggregateSha256": "ae36c5a06f3556fd023c4b81a350fb634312c097dccc9d2ff28779a01a93398d"
+        },
+        {
+          "label": "G8-navigation-stopped-before-user-NPC-click",
+          "sequence": 189,
+          "aggregateSha256": "dc9896aaf20b0a0f940a20b14e56b4f9bea943ae500203284808bd3f77d12a24"
+        },
+        {
+          "label": "G8-before-explicit-user-Submit",
+          "sequence": 189,
+          "aggregateSha256": "dc9896aaf20b0a0f940a20b14e56b4f9bea943ae500203284808bd3f77d12a24"
+        }
+      ],
+      "storeStatus": "GUIDE_SUBMIT_ATTEMPT_MAIN_FAILURE_TERMINAL_STORE_VERIFIED",
+      "evidence": [
+        {
+          "path": "qa-current/guide1206-g8-01/main-result.json",
+          "bytes": 95805,
+          "sha256": "82c0d2fc1123b8185692590ae2db7c2f9d555335b708e74ee701a5f13359bcd7"
+        },
+        {
+          "path": "qa-current/guide1206-g8-01/traffic-observer.json",
+          "bytes": 57859,
+          "sha256": "e56ff18820cee139477c5177536e5e926ffe3ccbd31ba835573108c5fd047bde"
+        },
+        {
+          "path": "qa-current/guide1206-g8-01/host-terminal.json",
+          "bytes": 101,
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "qa-current/guide1206-g8-01/replay-inputs.json",
+          "bytes": 657,
+          "sha256": "8c73e4e9c1aba1b976068fc674e45c1a3b3d547696fb85ac1ddea2502cbe49e0"
+        },
+        {
+          "path": "qa-current/guide1206-g8-01/postcopy-budget.json",
+          "bytes": 151,
+          "sha256": "4e46bdaaa66071ccb886449ad59ddfd75983c85730fff8421e416b83c39ad1d4"
+        },
+        {
+          "path": "next-guide1206-preparation-store-audit/g8-failure-store-safe-summary.json",
+          "bytes": 4291,
+          "sha256": "c1dd07e6bf2eb045168ca905fa615bb525ccbc5a71408da965e45868765772a2"
+        }
+      ]
+    },
+    {
+      "case": "guide1206-g8b-01",
+      "source": "Independent copy of successful G7 complete186; never source from the other190 branch",
+      "terminal": 190,
+      "mainPassed": true,
+      "mainChecks": 69,
+      "mainSeconds": 28.944,
+      "jointExecuted": true,
+      "jointPassed": true,
+      "jointChecks": 35,
+      "hostExit": 0,
+      "observerComplete": true,
+      "outgoingOpcodes": {
+        "63059": 2,
+        "63000": 1,
+        "63007": 12,
+        "63065": 1,
+        "63022": 3,
+        "63031": 7,
+        "63067": 3,
+        "63002": 1,
+        "63008": 1,
+        "63037": 1,
+        "63061": 3
+      },
+      "guide1206Operations": {
+        "0": 1,
+        "1": 1,
+        "3": 1
+      },
+      "rootMarkers": [
+        {
+          "label": "reconnect-before-read",
+          "sequence": 188,
+          "aggregateSha256": "d7bcda54e9bd079702176caa428b88151ac4320cf5b6366c5b91f56b6f52b4f4"
+        },
+        {
+          "label": "G8B-before-explicit-Ready-navigation",
+          "sequence": 188,
+          "aggregateSha256": "d7bcda54e9bd079702176caa428b88151ac4320cf5b6366c5b91f56b6f52b4f4"
+        },
+        {
+          "label": "G8B-navigation-stopped-before-user-NPC-click",
+          "sequence": 189,
+          "aggregateSha256": "d1c9499215bc58d3ca09905cfacf2a180c95ecfffe72af59f106b8e64d0001e0"
+        },
+        {
+          "label": "G8B-before-explicit-user-Submit",
+          "sequence": 189,
+          "aggregateSha256": "d1c9499215bc58d3ca09905cfacf2a180c95ecfffe72af59f106b8e64d0001e0"
+        },
+        {
+          "label": "G8B-after-unique-Submit650",
+          "sequence": 190,
+          "aggregateSha256": "97090ec23bf934cd516b0333cac205cb8ffe9b268727fad19e94c046f34f86f6"
+        },
+        {
+          "label": "G8B-terminal-Completed920",
+          "sequence": 190,
+          "aggregateSha256": "97090ec23bf934cd516b0333cac205cb8ffe9b268727fad19e94c046f34f86f6"
+        }
+      ],
+      "storeStatus": "GUIDE_EXPLICIT_SUBMIT650_FULL_CHAIN_STORE_PASS",
+      "evidence": [
+        {
+          "path": "qa-current/guide1206-g8b-01/main-result.json",
+          "bytes": 135278,
+          "sha256": "55247a5f92fe3c9a322c69c1d87fd7ab491241931801f9bb6810b725b0f32c1b"
+        },
+        {
+          "path": "qa-current/guide1206-g8b-01/traffic-observer.json",
+          "bytes": 71595,
+          "sha256": "1330f28126d9efadc093018979311945f846a8104b3b1e5bfaaa945f2e090a65"
+        },
+        {
+          "path": "qa-current/guide1206-g8b-01/host-terminal.json",
+          "bytes": 101,
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "qa-current/guide1206-g8b-01/replay-inputs.json",
+          "bytes": 657,
+          "sha256": "8c73e4e9c1aba1b976068fc674e45c1a3b3d547696fb85ac1ddea2502cbe49e0"
+        },
+        {
+          "path": "qa-current/guide1206-g8b-01/postcopy-budget.json",
+          "bytes": 151,
+          "sha256": "608bff51f3512fdc58e111caa97527c8518714ab5ff3fe3ba8020d8eba92e71c"
+        },
+        {
+          "path": "qa-current/guide1206-g8b-01/joint-gate.json",
+          "bytes": 2150,
+          "sha256": "e3adacce2071d83448eddace9e2ed2c22381d12660291fc8ae75d38d2ee61c4b"
+        },
+        {
+          "path": "next-guide1206-preparation-store-audit/g8b-store-safe-summary.json",
+          "bytes": 4844,
+          "sha256": "fffb3b15f2047a0526e934b363c9946f7b3dd6b876c65e2604f90f11843bde11"
+        }
+      ]
+    }
+  ],
+  "successfulScope": "G8B original Ready journal navigation to exact source verifier13548 stops without menu or task request. Separate real mouse input reprojects same bounded source seed and revalidates original picker/noportal/noGUI in the actual press frame. Original NPC menu and Inspect capture capability, one explicit Submit650 with zeroPage/ACK, normalCloseCancel, final journal threeCompleted receipts and manual920/level1/spent0.",
+  "successfulStore": "Independent186prefix:187/188Resume189position190uniqueGuideSubmit650. OriginalVisit and allthreeKilldeathcredits/oldtwo receipts unchanged; new canonical650 bound to samecharacter/quest/instance/source/deployment. HP50life2/owned1empty/targets preserved, noRespawn. Six markers188x2/189x2/190x2.",
+  "failureBoundary": "OriginalG8 remains MainFAIL43/33.868, joint not executed; complete190 contained only Resume/positions, no63061/62, no650 or Submit. Pre-click picker success and later groundMove observed, but no exact at-press projection evidence: do not retroactively claim a uniquely proven cause. Both branches numbered190 but are different full histories/hashes.",
+  "publishedHistory": "Previously published G7 concluded Ready1 with no650. It remains correct and unchanged; this is a new explicit reward window, not retroactive expansion or autoSubmit."
+}

@@ -1,0 +1,92 @@
+{
+  "runtimeFreeze": {
+    "path": "next-guide1206-preparation-runtime/g8b-runtime-freeze.json",
+    "bytes": 7556,
+    "sha256": "2e7c250e8afbb9acce7e9300d88835b860292b37c01a5d68eb562eef0c0761c2"
+  },
+  "originalFailedRuntimeFreeze": {
+    "path": "next-guide1206-preparation-runtime/g8-runtime-freeze.json",
+    "bytes": 7588,
+    "sha256": "a9e23f22d74fda053a9e861836f8881e7851c69165311baa51c30c59d10af250"
+  },
+  "sourceQA": {
+    "path": "next-guide-active-navigation-client/probe-G8B-manifest.json",
+    "bytes": 1743,
+    "sha256": "595fc6119a63627dd652e6ed68f928ee14cc7e60217d7c266b1317261906f7b9"
+  },
+  "smallCompile": {
+    "passed": true,
+    "seconds": 5.02,
+    "evidence": {
+      "path": "qa-current/guide1206-g8b-probe-preflight-build.log.result.json",
+      "bytes": 493,
+      "sha256": "ef00e7e8a05ed4c3f049c150111d94aed996e2581f95cb397194bdcb5fb0ba95"
+    }
+  },
+  "fixedProductBuild": {
+    "path": "qa-current/guide-active-navigation-full-client01-actual-pins-and-postcondition.json",
+    "bytes": 5737,
+    "sha256": "23f7d4043b1992decf3f0ace7d7df692d5bfde84e41320ec9b887d90db8cf100"
+  },
+  "fixedDependencyBoundary": {
+    "path": "qa-current/guide-active-navigation-cache-boundary-clarification.json",
+    "bytes": 659,
+    "sha256": "f6180ce5dced7cbab0d1492a906821cd0e8357bcc7da5813abcd87328de9a579"
+  },
+  "sharedCompatibility": {
+    "path": "qa-current/recorded-task-return-shared-compatibility-limited.json",
+    "bytes": 69788,
+    "sha256": "de134879516cf1c0f268bc765fcc7ebd97f64bcf6a0ee81571cdbfbb35e79911"
+  },
+  "sourceSuccessStore": {
+    "path": "next-guide1206-preparation-store-audit/g7-store-safe-summary.json",
+    "bytes": 5691,
+    "sha256": "35f612e7806e2fbc891dea997a12fd60adb03a211976628d3be68a71f128624e"
+  },
+  "oldFailureSummary": {
+    "path": "next-guide1206-preparation-runtime/g8-failure-runtime-safe-summary.json",
+    "bytes": 1689,
+    "sha256": "71bee4605401c8a0a4198ebd9ea0c8ae01776feac4c8b954341232e7c9827ce2"
+  },
+  "codecReuse": {
+    "source": {
+      "path": "qa-current/tools/g5-guide1206-codec/INPUT-MANIFEST.json",
+      "bytes": 1400,
+      "sha256": "331216312a00dea0387131abde2c7a60040c09d4fb5b616c6e06023f9035d331"
+    },
+    "test33": {
+      "path": "qa-current/g5-guide1206-codec01-test.log.result.json",
+      "bytes": 391,
+      "sha256": "7494f23a37163e929ea4e57c73feac0efcd5cbe65892afb05bf26ae522f1a000"
+    },
+    "noRecompileOrRetest": true
+  },
+  "exactWire": "63061 Inspect request(-1,empty) capture sentinel; HostCapability returns actualroot with Submit action/Ready1/270. Execute request bound to same latest capability publicscope/root, uniqueCommitted root+1/changedhash/Completed1/920/receipttrue. Cancel is no persistent mutation. Token presence is not proof of private token equality; actual Main/Host and Store provide binding.",
+  "history": [
+    "1338 Ready label mismatch corrected before execution to exact production前往交付NPC; olddraftUNRUN, not runtimeFAIL.",
+    "53f33 pre-run gate wrongly equated Inspect sentinel to capturedroot; corrected to actual capture semantics before G8. OldgateUNRUN, productunchanged.",
+    "G8 actualMainFAIL preserved; G8B original186 independent branch never inherited failed190.",
+    "New25bec compilerPASS95.38 but original strict whole-nonclient postconditionFAIL remains: independently approved only three175B cache header ranges[8,40), fixed9 dependencyDLLs identical. No production rebuild forG8/G8B.",
+    "Shared42f and fixedHostShared5f not samebytes; prior strictCompareFAIL preserved and exact limited managed implementation compatibility remains.",
+    "G7/G5A PASS duplicateassets root-approved exactmapping cleanup retained complete186/175 and allnonassets; G8FAIL assets retained."
+  ],
+  "budgets": {
+    "navigationSeconds": 60,
+    "originalNpcApproachSeconds": 45,
+    "mainSeconds": 85,
+    "engineSeconds": 90,
+    "driverSeconds": 300,
+    "smallBuildSeconds": 90,
+    "totalMiB": 6144,
+    "processMiB": 4096,
+    "postCopyFloorBytes": 8500000000,
+    "runtimeFloorBytes": 8000000000
+  },
+  "limits": [
+    "Only explicitGuide1206Submit actual; no autoSubmit/newpermission/otherquestreward matrix.",
+    "No Travel/Attack/Revive/equipment/level actions; normalMove/Resume and uniqueSubmit reward legitimately write.",
+    "No unknown mutation retry or state fabrication; no failedroot splice.",
+    "Headless original UI/input/CPUdata, not GPU screenshot or Windows acceptance.",
+    "No private names/character/connection/capability/nonce/receipt strings or rawsave/probe published."
+  ]
+}
