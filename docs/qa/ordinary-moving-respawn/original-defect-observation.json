@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "classification": "existing-version actual Host defect reproduction, not repaired behavior; no Main/UI claim",
+  "targetEntity": 100013634,
+  "initialGeneration": 1,
+  "committedHits": 4,
+  "attackCodes": [
+    "Committed",
+    "Committed",
+    "Committed",
+    "Committed"
+  ],
+  "moveSent": 115,
+  "stateChanges": 676,
+  "maxDeadAgeWhileMoving": 34.041,
+  "earlyRespawn": false,
+  "reachedMovementGoal": false,
+  "respawnAfterStop": true,
+  "checks": [
+    "real root-token Join accepted with warnings off",
+    "lawful alive map3 fixture and source monster100HP",
+    "pinned real source target explicitly allows respawn",
+    "four real25-damage commits kill one genuine source life",
+    "two lawful continuous-motion waypoints found without geometry override",
+    "continuous actual movement observed without arriving at queued goals",
+    "defect reproduced: source remains dead beyond30s while moving",
+    "same source respawns generation\u002B1 immediately after legal stop"
+  ],
+  "error": null,
+  "warningEnabled": false
+}

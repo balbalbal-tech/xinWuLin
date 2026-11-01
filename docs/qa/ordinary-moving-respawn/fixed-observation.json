@@ -1,0 +1,72 @@
+{
+  "passed": true,
+  "classification": "fixed production Host actual socket regression; no Main/UI claim",
+  "targetEntity": 100013634,
+  "initialGeneration": 1,
+  "committedHits": 4,
+  "attackCodes": [
+    "Committed",
+    "Committed",
+    "Committed",
+    "Committed"
+  ],
+  "moveSent": 99,
+  "stateChanges": 590,
+  "maxDeadAgeWhileMoving": 30.008,
+  "earlyRespawn": true,
+  "reachedMovementGoal": false,
+  "respawnAfterStop": false,
+  "movementAfterRespawn": 6,
+  "playerLifeEvents": [
+    {
+      "Code": "Snapshot",
+      "hp": 100,
+      "HealthRevision": 1,
+      "LifeSequence": 1,
+      "damage": null
+    },
+    {
+      "Code": "Damaged",
+      "hp": 75,
+      "HealthRevision": 2,
+      "LifeSequence": 1,
+      "damage": {
+        "EventSequence": 1,
+        "AttackerEntityId": 100013634,
+        "AttackerGeneration": 1,
+        "AttackerRevision": 2,
+        "Damage": 25,
+        "DirectionX": 0.76919846983597,
+        "DirectionZ": 0.6390099482809344
+      }
+    },
+    {
+      "Code": "Damaged",
+      "hp": 50,
+      "HealthRevision": 3,
+      "LifeSequence": 1,
+      "damage": {
+        "EventSequence": 2,
+        "AttackerEntityId": 100013634,
+        "AttackerGeneration": 1,
+        "AttackerRevision": 4,
+        "Damage": 25,
+        "DirectionX": 0.76919846983597,
+        "DirectionZ": 0.6390099482809344
+      }
+    }
+  ],
+  "checks": [
+    "real root-token Join accepted with warnings off",
+    "lawful alive map3 fixture and source monster100HP",
+    "pinned real source target explicitly allows respawn",
+    "four real25-damage commits kill one genuine source life",
+    "two lawful continuous-motion waypoints found without geometry override",
+    "continuous actual movement observed without arriving at queued goals",
+    "source respawns at30s during still-active movement without Stop",
+    "existing accepted route continues after respawn without new Move",
+    "no Stop was needed to trigger respawn"
+  ],
+  "error": null,
+  "warningEnabled": false
+}

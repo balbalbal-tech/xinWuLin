@@ -1,0 +1,59 @@
+{
+  "buildSeconds": 300,
+  "actualCaseSeconds": 90,
+  "groupMiB": 6144,
+  "processMiB": 4096,
+  "exclusiveLock": true,
+  "fullHostWarnings": 0,
+  "fullHostErrors": 0,
+  "results": [
+    {
+      "name": "lifecycle-fix-host-build",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 159.81,
+      "peak_group_rss_kib": 1836988,
+      "peak_process_rss_kib": 1407228
+    },
+    {
+      "name": "all31-lifecycle-original-01/runtime",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 45.11,
+      "peak_group_rss_kib": 1378356,
+      "peak_process_rss_kib": 1378356
+    },
+    {
+      "name": "lifecycle-fixed-pure-build",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.01,
+      "peak_group_rss_kib": 332340,
+      "peak_process_rss_kib": 178656
+    },
+    {
+      "name": "lifecycle-fixed-regression-build",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.01,
+      "peak_group_rss_kib": 342992,
+      "peak_process_rss_kib": 189468
+    },
+    {
+      "name": "lifecycle-fixed-pure-tests",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 0.5,
+      "peak_group_rss_kib": 70852,
+      "peak_process_rss_kib": 70852
+    },
+    {
+      "name": "all31-lifecycle-fixed-01/runtime",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 40.86,
+      "peak_group_rss_kib": 1398720,
+      "peak_process_rss_kib": 1398720
+    }
+  ]
+}

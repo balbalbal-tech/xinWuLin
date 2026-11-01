@@ -1,0 +1,59 @@
+{
+  "stage": {
+    "status": "SOURCE_REVIEW_PASS_RUNTIME_PENDING",
+    "files": [
+      {
+        "path": "server-business/All31Combat/core/WorldCombatCore.cs",
+        "bytes": 17950,
+        "sha256": "1301188cc181a9d8c27a7c6ff769a01071e1676a680296980a2363aba774ba74",
+        "gitBlob": "675836259571c70573d56d41949436026bb02342",
+        "baselineSha256": "aa25c29bcee0686e5e77c66a56eff86b0fe32f867de84c3f967390df90153fa5"
+      },
+      {
+        "path": "server-business/Online/New_ConfiguredManualLevelCombatSession.cs",
+        "bytes": 15939,
+        "sha256": "c5e42997cabf474f63665915d7a2b73f9467e4fbc18acb2b084f9f0204068743",
+        "gitBlob": "7db85d7c68248c3e77c787f22ee18aec6a3e9f40",
+        "baselineSha256": "74e823b78f111d517ee003103c19531e1a29063dd23afab6825235140a11d2fb"
+      },
+      {
+        "path": "server-business/Online/New_ConfiguredWorldHost.cs",
+        "bytes": 82118,
+        "sha256": "b7eb833971b45f32a6f27757196ae80d69c639219946516e76c1fcbd78434b91",
+        "gitBlob": "591a52eb8a98a59ab55406db71e5cddb73209ea6",
+        "baselineSha256": "42f8f9c105e4e7d468392c1c9180eca1a733cedff46efdf2cc615ea95dfe4b25"
+      }
+    ],
+    "notes": [
+      "exact 3 source files only",
+      "Host query/save/Tick atomic under hostGate; no route clearing",
+      "core only ordinary-pose NewCombatPolicy, shared exact old due semantics",
+      "query readonly clock and all due-target budgets; Clock original mutation preserved",
+      "MapJournal position fence unchanged, save exact actual pose only when due while moving",
+      "source original defect report independent, no fixed-runtime claim"
+    ],
+    "baselineSource": "qa-current/travel-fix-candidate (Host42f8); character stage server tree is unused historical copy, not Host binary authority"
+  },
+  "unchangedClosure": {
+    "unchangedFiles": 24033,
+    "overlayFiles": 3,
+    "bad": [],
+    "status": "PASS"
+  },
+  "harness": [
+    {
+      "path": "next-ordinary-lifecycle/socket/Program.cs",
+      "sha256": "dd30b2a879f36ecddbf0ba01f6733a82780bfca690c2a65231dddbe0d6a9ea04"
+    },
+    {
+      "path": "next-ordinary-lifecycle/regression/Program.cs",
+      "sha256": "5c51dd0db30a373a2fb3f6abe1dc4ab76fb0674b91ba324ab118a9e898a7ee1f"
+    },
+    {
+      "path": "next-ordinary-lifecycle/pure/Program.cs",
+      "sha256": "e8d57090c7d5248d9fc3019a9a5ca24c08ecf30aba13b59fb84b592cfcf29625"
+    }
+  ],
+  "originalHostDllExactlyMatchedAuthoritativeStage": true,
+  "instrumentedDiagnosticHostRun": false
+}

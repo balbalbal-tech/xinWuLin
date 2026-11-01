@@ -1,0 +1,34 @@
+{
+  "status": "FIXED_PRODUCT_HOST_MOVING_RESPAWN_PASS",
+  "originalDefect": {
+    "actualHits": 4,
+    "deadDuringContinuousMovementSeconds": 34.041,
+    "respawnOnlyAfterStop": true,
+    "playerFinalHp": 50,
+    "classification": "successful defect reproduction is NOT repaired gameplay PASS"
+  },
+  "fixed": {
+    "actualHits": 4,
+    "wireObservedRespawnSeconds": 30.008,
+    "durableDeathToRespawnMilliseconds": 30022,
+    "moveRequests": 99,
+    "observedPositionChanges": 590,
+    "stoppedBeforeRespawn": false,
+    "positionChangesAfterRespawnWithoutNewMove": 6,
+    "targetGenerationFrom": 1,
+    "targetGenerationTo": 2,
+    "targetHpAfterRespawn": 100,
+    "playerFinalHp": 50,
+    "playerDamageProof": "two actual target634 generation1 events, each25"
+  },
+  "pureProductionCoreChecks": 149,
+  "productChanges": 3,
+  "limits": [
+    "accepted Moves/positions/generation and continued movement are wire observations, not internal per-frame path observation",
+    "Store full-chain audit proves no per-frame committed writes; no fabricated internal trace",
+    "pure tests use isolated fake clock/journal/invalid-state reflection, never live save mutation",
+    "actual socket test is not Main input/controller/renderer coverage",
+    "separate original Main click02 failed and remains unresolved; not included as successful lifecycle coverage",
+    "ordinary offline-paused clock and source respawn policy retained; no delay or source flag override"
+  ]
+}

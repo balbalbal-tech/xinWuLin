@@ -119,6 +119,24 @@ public sealed partial class WorldCombatCore:IDisposable
             return new("Committed",damage,afterTarget,receipt);
         }
     }
+    // Scheduling hint only: read the same logical clock without advancing it or committing state.
+    // Tick remains the sole respawn authority and revalidates the complete batch.
+    public bool HasDueOrdinaryRespawn(long epoch)
+    {
+        lock(gate)
+        {
+            if(!Writable||ordinaryPoses is null||state.PolicyId!=NewCombatPolicy.Id||epoch!=state.MapEpoch||state.Revision>=NewCombatPolicy.MaximumMutations||!TryReadClock(out long now))return false;
+            bool due=false;
+            foreach(var target in state.Targets)
+            {
+                if(!RespawnDue(target,now))continue;
+                if(target.Generation==long.MaxValue||target.Revision==long.MaxValue)return false;
+                due=true;
+            }
+            return due;
+        }
+    }
+    private static bool RespawnDue(TargetState target,long now)=>target.Hp<=0&&target.Identity.Respawn&&target.DiedAtMilliseconds is long at&&now-at>=NewCombatPolicy.RespawnMilliseconds;
     public RespawnOutcome Tick(long epoch)
     {
         lock(gate)
@@ -128,7 +146,7 @@ public sealed partial class WorldCombatCore:IDisposable
             var targets=state.Targets;int count=0;
             for(int i=0;i<targets.Length;i++)
             {
-                var t=targets[i];if(t.Hp>0||!t.Identity.Respawn||t.DiedAtMilliseconds is not long at||now-at<NewCombatPolicy.RespawnMilliseconds)continue;
+                var t=targets[i];if(!RespawnDue(t,now))continue;
                 if(t.Generation==long.MaxValue||t.Revision==long.MaxValue)return new("Rejected:budget");
                 targets=targets.SetItem(i,t with{Hp=NewCombatPolicy.MaximumHp,Generation=t.Generation+1,Revision=t.Revision+1,DiedAtMilliseconds=null});count++;
             }
@@ -143,9 +161,13 @@ public sealed partial class WorldCombatCore:IDisposable
     {lock(gate)return !closed&&!faulted&&receipt is not null&&receipt.InstanceId==state.InstanceId&&issued.TryGetValue(receipt.DeathId,out var original)&&ReferenceEquals(receipt,original);}
     private bool Clock(out long now)
     {
+        if(!TryReadClock(out now))return false;lastObserved=now;return true;
+    }
+    private bool TryReadClock(out long now)
+    {
         now=0;double elapsed;try{elapsed=time.GetElapsedTime(started,time.GetTimestamp()).TotalMilliseconds;}catch{return false;}
         if(!double.IsFinite(elapsed)||elapsed<0||elapsed>NewCombatPolicy.MaximumLogicalMilliseconds-logicalTimeFloor)return false;
-        now=checked(logicalTimeFloor+(long)elapsed);if(now<lastObserved)return false;lastObserved=now;return true;
+        now=checked(logicalTimeFloor+(long)elapsed);return now>=lastObserved;
     }
     private CombatMutation Proposal(string kind,CombatSnapshot after,uint? target,int damage,string? killer,string? death,long observedAt,RuntimeHitObservation? runtimeHit=null)
     {

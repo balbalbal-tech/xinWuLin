@@ -150,6 +150,7 @@ public sealed partial class NewConfiguredManualLevelCombatSession:INewConfigured
    NewConfiguredAll31AttackResult Result(string code)=>new(1,r.RequestSequence,p.ClientMapId,p.MapEpoch,p.Revision,code,core.Snapshot().InstanceId,core.Snapshot().Revision,core.Checkpoint);
   }
  }
+ internal bool HasDueOrdinaryRespawn(){lock(gate)return !IsFaulted&&core.HasDueOrdinaryRespawn(position().MapEpoch);}
  public bool Tick(){lock(gate){var p=position();return core.Tick(p.MapEpoch).Code=="Committed";}}
  public NewConfiguredAll31HealthPage[] Health()
  {

@@ -623,7 +623,21 @@ public static class NewConfiguredWorldHost
                 if(changed)await State();
                 await FlushMotion();
                 // Never invoke source population lifecycle timers as a second combat authority.
-                if(all31 is not null&&path.Count==0){bool respawn;lock(hostGate){save.Commit(current);respawn=all31.Tick();if(respawn){guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();normalGeneric?.Invalidate();}}if(respawn){await Health();await Progress();}if(all31.IsFaulted)break;}
+                if(all31 is not null)
+                {
+                    bool respawn=false,ticked=false;
+                    lock(hostGate)
+                    {
+                        // Moving ordinary owners persist a pose only when a real respawn is due.
+                        // Keep the same pose fence and never clear or otherwise alter the accepted route.
+                        if(path.Count==0||all31 is NewConfiguredManualLevelCombatSession ordinaryLifecycle&&ordinaryLifecycle.HasDueOrdinaryRespawn())
+                        {
+                            save.Commit(current);ticked=true;respawn=all31.Tick();
+                            if(respawn){guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();normalGeneric?.Invalidate();}
+                        }
+                    }
+                    if(respawn){await Health();await Progress();}if(ticked&&all31.IsFaulted)break;
+                }
                 if(ordinaryLife is not null&&field is null&&all31 is NewConfiguredManualLevelCombatSession ordinaryCounter)
                 {
                     NewOrdinaryPlayerLifeMessage[] damage;NewOrdinaryMonsterPosePage[] poses;
