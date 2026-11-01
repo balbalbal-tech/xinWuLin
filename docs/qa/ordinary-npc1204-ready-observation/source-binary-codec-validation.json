@@ -1,0 +1,126 @@
+{
+  "unchangedProductFourSources": [
+    {
+      "path": "server-business/Online/New_ConfiguredWorldHost.cs",
+      "baselineSha256": "b7eb833971b45f32a6f27757196ae80d69c639219946516e76c1fcbd78434b91",
+      "sha256": "b4fc6f7ae7f3706d173f04d6f7fde91191edeb517adff7a7024a9c10f097423f",
+      "bytes": 82250
+    },
+    {
+      "path": "server-business/Online/New_NpcQuest1204Observation.cs",
+      "baselineSha256": null,
+      "sha256": "8b49004da6806590fcd5e4f5da75380bc976cdaaa12df5970ddcd805700b48c9",
+      "bytes": 3515
+    },
+    {
+      "path": "server-business/Online/New_NpcQuestStatusSession.cs",
+      "baselineSha256": "c6421a06fd304bd742d669a4881b5394cff6e0fb7de4834d7453adf2f0cdc491",
+      "sha256": "897d4f72e5b7765c83ba91d4b5e821c3f254084bc8db37620a7818f490df165d",
+      "bytes": 7753
+    },
+    {
+      "path": "client/Business/New_NpcQuestStatusClientState.cs",
+      "sha256": "b9845621395c21d0e52a87e43033e2a28160017af82933c950c0521679324744",
+      "bytes": 2911,
+      "baselineSha256": "b9f705d16ebddc268b8e3f24e422d900cbb8a8b72cf15f904eaba25c11772063"
+    }
+  ],
+  "sameBinaryPins": {
+    "client": "492bfc0153e1f2fb90c949e931f9216870e04633f77f47f7398bd90b24ebd45e",
+    "host": "f871e1bd8a09cc09a1a54ea3163e2133da37932a00a0ae69dd8d6bb242cfc0c2",
+    "clientSharedSha": "37961e1e6f853b2602a27cd587318c9ad54ffcd020cd0eac7799f6f55457f522",
+    "hostSharedSha": "37961e1e6f853b2602a27cd587318c9ad54ffcd020cd0eac7799f6f55457f522",
+    "paths": {
+      "client": "npc1204-candidate/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "host": "npc1204-candidate/server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll",
+      "clientSharedSha": "npc1204-candidate/client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll",
+      "hostSharedSha": "npc1204-candidate/server-business/Online/bin/Debug/net8.0/Jianxia2.Shared.dll"
+    }
+  },
+  "qaHashes": {
+    "qa-current/tools/talk-family-codec-npc1204/Program.cs": "59d111dda719776af5f1c6e9aa13e80af7234251e76fe550b3e6255d586c7233",
+    "qa-current/tools/gate-npc1204-ready-prepare.py": "9b008c6ae768e7a6a5755e46b093c3aec3d868fe6dae553e6e3e23c942bf8e37",
+    "qa-current/tools/gate-npc1204-ready-observe.py": "3414cf9c2a13f6ebf7ea68404bc3abd39e19830b717f7ee80941d955a2f09286",
+    "qa-current/probes/50-npc1204-ready-prepare/probe/MainMap1Probe.cs": "7f85994abff8361ae889fedbed14a64fa56e4104d85f9253ff6457a4049bdd80",
+    "qa-current/probes/51-npc1204-ready-observe/probe/MainMap1Probe.cs": "b69557329aa70f784fbd12e10e0f280a2a18e24417d712a033cbe7cd96e7fcc5",
+    "qa-current/probes/50-npc1204-ready-prepare/traffic_observer.py": "3158dd5c7ef7d0d38e41ab12658c360ff55d95b3d2e64fcc28dafdd9842491f7",
+    "qa-current/probes/51-npc1204-ready-observe/traffic_observer.py": "603332bdab6da7ae79a172cc49b37cfd0e64f894a0277525d4b2d7305dc516d0",
+    "qa-current/tools/guard-npc1204-ready.py": "d89aaec0d4e6a3d4064b4df3bf026434924cf4b97127e0813cbbd90e731658e0"
+  },
+  "probeManifest": {
+    "classification": "two separate QA episodes; preparation allows original task actions except Submit; observation read-only; product unchanged",
+    "probes": [
+      {
+        "scope": "prepare",
+        "source": "qa-current/quest-E1-01/save (complete Active74)",
+        "path": "next-npc1204-ready-probes/prepare/MainMap1Probe.cs",
+        "bytes": 40398,
+        "sha256": "7f85994abff8361ae889fedbed14a64fa56e4104d85f9253ff6457a4049bdd80"
+      },
+      {
+        "scope": "observe",
+        "source": "complete newly prepared Ready terminal, only after Store confirmation; never truncated old78",
+        "path": "next-npc1204-ready-probes/observe/MainMap1Probe.cs",
+        "bytes": 42717,
+        "sha256": "b69557329aa70f784fbd12e10e0f280a2a18e24417d712a033cbe7cd96e7fcc5"
+      }
+    ]
+  },
+  "talkProductionCodecPure": {
+    "passed": true,
+    "count": 10,
+    "cases": [
+      {
+        "case": "Inspect",
+        "passed": true,
+        "acceptedShape": true
+      },
+      {
+        "case": "ExecuteTalk",
+        "passed": true,
+        "acceptedShape": true
+      },
+      {
+        "case": "Acknowledge",
+        "passed": true,
+        "acceptedShape": true
+      },
+      {
+        "case": "Cancel",
+        "passed": true,
+        "acceptedShape": true
+      },
+      {
+        "case": "Submit decoded not treated readonly",
+        "passed": true,
+        "acceptedShape": true
+      },
+      {
+        "case": "reject malformed token",
+        "passed": true,
+        "acceptedShape": false
+      },
+      {
+        "case": "reject wrong scoped quest",
+        "passed": true,
+        "acceptedShape": false
+      },
+      {
+        "case": "CommittedReady",
+        "passed": true,
+        "acceptedShape": true
+      },
+      {
+        "case": "reject unknown opcode",
+        "passed": true,
+        "acceptedShape": false
+      },
+      {
+        "case": "reject unknown field",
+        "passed": true,
+        "acceptedShape": false
+      }
+    ],
+    "scope": "synthetic pure parser classification only; no gameplay or capability execution"
+  }
+}

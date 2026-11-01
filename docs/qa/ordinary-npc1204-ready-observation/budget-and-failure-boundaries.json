@@ -1,0 +1,168 @@
+{
+  "bounds": {
+    "MainSeconds": 85,
+    "engineSeconds": 90,
+    "buildSeconds": 300,
+    "groupMiB": 6144,
+    "processMiB": 4096,
+    "postcopyFloorBytes": 8500000000,
+    "runningFloorBytes": 8000000000
+  },
+  "receipts": {
+    "npc1204-talk-codec-build.log.result.json": {
+      "exit": 1,
+      "bounded_failure": null,
+      "elapsed_seconds": 2.76,
+      "peak_group_rss_kib": 293112,
+      "peak_process_rss_kib": 149664,
+      "command": [
+        "dotnet",
+        "build",
+        "qa-current/tools/talk-family-codec-npc1204/GuideCodec.csproj",
+        "-v:minimal",
+        "-m:1",
+        "-nodeReuse:false",
+        "-p:UseSharedCompilation=false"
+      ]
+    },
+    "npc1204-talk-codec-build-retry1.log.result.json": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 2.76,
+      "peak_group_rss_kib": 295776,
+      "peak_process_rss_kib": 149680,
+      "command": [
+        "dotnet",
+        "build",
+        "qa-current/tools/talk-family-codec-npc1204/GuideCodec.csproj",
+        "-v:minimal",
+        "-m:1",
+        "-nodeReuse:false",
+        "-p:UseSharedCompilation=false"
+      ]
+    },
+    "npc1204-ready-prepare-probe-preflight.log.result.json": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 4.01,
+      "peak_group_rss_kib": 385848,
+      "peak_process_rss_kib": 230408,
+      "command": [
+        "dotnet",
+        "build",
+        "qa-current/probes/50-npc1204-ready-prepare/probe/MainMap1Probe.csproj",
+        "-v:minimal",
+        "-m:1",
+        "-nodeReuse:false",
+        "-p:UseSharedCompilation=false",
+        "-p:ClientAssemblyDirectory=/workspace/scratch/82170c2f696a/qa-current/npc1204-candidate/client/.godot/mono/temp/bin/Debug"
+      ]
+    },
+    "npc1204-ready-observe-probe-preflight.log.result.json": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 4.27,
+      "peak_group_rss_kib": 377308,
+      "peak_process_rss_kib": 222532,
+      "command": [
+        "dotnet",
+        "build",
+        "qa-current/probes/51-npc1204-ready-observe/probe/MainMap1Probe.csproj",
+        "-v:minimal",
+        "-m:1",
+        "-nodeReuse:false",
+        "-p:UseSharedCompilation=false",
+        "-p:ClientAssemblyDirectory=/workspace/scratch/82170c2f696a/qa-current/npc1204-candidate/client/.godot/mono/temp/bin/Debug"
+      ]
+    },
+    "npc1204-ready-prepare-01-driver.log.result.json": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 32.12,
+      "peak_group_rss_kib": 2796076,
+      "peak_process_rss_kib": 1664912,
+      "command": [
+        "python3",
+        "/workspace/scratch/82170c2f696a/qa-current/probes/50-npc1204-ready-prepare/probe/replay.py",
+        "--repo",
+        "/workspace/scratch/82170c2f696a/qa-current/npc1204-candidate",
+        "--config-repo",
+        "/workspace/scratch/82170c2f696a/qa-current/candidate",
+        "--host-dll-directory",
+        "/workspace/scratch/82170c2f696a/qa-current/npc1204-candidate/server-business/Online/bin/Debug/net8.0",
+        "--client-resources",
+        "/workspace/scratch/82170c2f696a/qa-current/candidate/client",
+        "--map-resources",
+        "/workspace/scratch/82170c2f696a/qa-current/candidate/client",
+        "--quest-resources",
+        "/workspace/scratch/82170c2f696a/next-training-ui-assets/client",
+        "--lobby-resources",
+        "/workspace/scratch/82170c2f696a/qa-current/candidate/client",
+        "--production-assets",
+        "/workspace/scratch/82170c2f696a/qa-current/candidate/client",
+        "--proximity",
+        "on",
+        "--work",
+        "/workspace/scratch/82170c2f696a/qa-current/npc1204-ready-prepare-01",
+        "--port",
+        "20240",
+        "--episode",
+        "resume2",
+        "--resume-save",
+        "/workspace/scratch/82170c2f696a/qa-current/quest-E1-01/save"
+      ]
+    },
+    "npc1204-ready-observe-01-driver.log.result.json": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 30.85,
+      "peak_group_rss_kib": 2592096,
+      "peak_process_rss_kib": 1498576,
+      "command": [
+        "python3",
+        "/workspace/scratch/82170c2f696a/qa-current/probes/51-npc1204-ready-observe/probe/replay.py",
+        "--repo",
+        "/workspace/scratch/82170c2f696a/qa-current/npc1204-candidate",
+        "--config-repo",
+        "/workspace/scratch/82170c2f696a/qa-current/candidate",
+        "--host-dll-directory",
+        "/workspace/scratch/82170c2f696a/qa-current/npc1204-candidate/server-business/Online/bin/Debug/net8.0",
+        "--client-resources",
+        "/workspace/scratch/82170c2f696a/qa-current/candidate/client",
+        "--map-resources",
+        "/workspace/scratch/82170c2f696a/qa-current/candidate/client",
+        "--quest-resources",
+        "/workspace/scratch/82170c2f696a/next-training-ui-assets/client",
+        "--lobby-resources",
+        "/workspace/scratch/82170c2f696a/qa-current/candidate/client",
+        "--production-assets",
+        "/workspace/scratch/82170c2f696a/qa-current/candidate/client",
+        "--proximity",
+        "on",
+        "--work",
+        "/workspace/scratch/82170c2f696a/qa-current/npc1204-ready-observe-01",
+        "--port",
+        "20242",
+        "--episode",
+        "resume2",
+        "--resume-save",
+        "/workspace/scratch/82170c2f696a/qa-current/npc1204-ready-prepare-01/save"
+      ]
+    }
+  },
+  "initialQACodecCompileFailure": "CS1061 Packet.Value in new QA utility; original failed source/log retained, corrected only QA member access then independent retry passed; no product changes or engine started on failure",
+  "regenerablePassAssetReceipts": [
+    {
+      "classification": "verified regenerable duplicate assets only; original source/probe/log/receipts/results/rawsave and all failed windows retained",
+      "verifiedBeforeDeletion": true,
+      "count": 20728,
+      "bytes": 1481990009
+    },
+    {
+      "classification": "verified regenerable duplicate assets only; original source/probe/log/receipts/results/rawsave and all failed windows retained",
+      "verifiedBeforeDeletion": true,
+      "count": 20728,
+      "bytes": 1481990009
+    }
+  ]
+}
