@@ -104,13 +104,20 @@ public sealed partial class WorldCombatCore:IDisposable
                 targetX=pose.X;targetZ=pose.Z;runtimeHit=new(ordinaryPoses is not null?OrdinaryRuntimeCombatPolicy.Id:state.PolicyId,worldRevision,ownerX,ownerZ,pose);
             }
             double dx=ownerX-targetX,dz=ownerZ-targetZ;if(dx*dx+dz*dz>NewCombatPolicy.Range*NewCombatPolicy.Range)return new("Rejected:range");
+            TrainingDamageBinding? damageBinding=null;
+            if(journal is ITrainingDamageCombatJournal {UsesTrainingDamage:true} damageJournal)
+            {
+                try{inExternalCall=true;damageBinding=damageJournal.CaptureDamageBinding(new(this,state.InstanceId,state.MapId,state.MapEpoch,target));}catch{return new("Rejected:damage_binding");}finally{inExternalCall=false;}
+                if(!NewTrainingDamagePolicy.BindingShape(damageBinding))return new("Rejected:damage_policy");
+            }
             bool admitted=false;try{inExternalCall=true;admitted=geometry.Admits(new(state.MapId,state.MapEpoch,ownerX,ownerZ,targetX,targetZ));}catch{admitted=false;}finally{inExternalCall=false;}
             if(!admitted)return new("Rejected:geometry");
-            int damage=Math.Min(target.Hp,NewCombatPolicy.Damage),hp=target.Hp-damage;
+            int damage=Math.Min(target.Hp,damageBinding?.BaseDamage??NewCombatPolicy.Damage),hp=target.Hp-damage;
             var afterTarget=target with{Hp=hp,Revision=target.Revision+1,DiedAtMilliseconds=hp==0?now:null};
             var after=state with{Revision=state.Revision+1,LastAcceptedAttackAtMilliseconds=now,Targets=state.Targets.SetItem(index,afterTarget)};
             string? deathId=hp==0?$"{state.InstanceId}:{target.Identity.EntityId}:{target.Generation}":null;
             var mutation=Proposal("Damage",after,target.Identity.EntityId,damage,hp==0?state.CharacterId:null,deathId,now,runtimeHit);
+            if(damageBinding is not null){mutation=mutation with{DamageBinding=damageBinding,MutationSha256=""};mutation=mutation with{MutationSha256=NewCombatPolicy.Hash(mutation)};}
             // Allocate the candidate before persistence; it remains private until exact acknowledgement.
             DeathReceipt? receipt=hp==0?new DeathReceipt(mutation,target.Hp):null;
             if(!Publish(mutation))return new(faulted?"CommitOutcomeUnknown":"Rejected:commit");

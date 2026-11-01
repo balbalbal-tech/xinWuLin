@@ -29,7 +29,7 @@ public sealed partial class FreshCombatQuestStore
    return Commit(current.Position,current.Inventory,current.Quest,current.Combat,progress);
   }
  }
- private static void ValidateCombatState(CombatSnapshot? state,All31Registry registry,string characterId,QuestWorldPosition position,bool field=false,PrototypeRuntimePolicy? prototypePolicy=null)
+ private static void ValidateCombatState(CombatSnapshot? state,All31Registry registry,string characterId,QuestWorldPosition position,bool field=false,PrototypeRuntimePolicy? prototypePolicy=null,bool trainingDamage=false)
  {
   if(state is null)return;
   var map=prototypePolicy is not null?CombatMapRegistry.ForRuntimePrototypeFieldMap(registry,prototypePolicy):field?CombatMapRegistry.ForRuntimeFieldMap(registry,state.MapId):CombatMapRegistry.ForMap(registry,state.MapId);
@@ -37,14 +37,15 @@ public sealed partial class FreshCombatQuestStore
   uint last=0;long hits=0,maxRespawns=0;
   foreach(var t in state.Targets)
   {
-   if(t is null||t.Identity is null||!map.Monsters.TryGetValue(t.Identity.EntityId,out var source)||t.Identity!=source||t.Identity.EntityId<=last||t.Generation<1||t.Generation>state.Revision+1||t.Revision<1||t.Revision>state.Revision+1||(!t.Identity.Respawn&&t.Generation!=1)||t.Hp is <0 or >100||(t.Hp==0?t.DiedAtMilliseconds is null or <0||t.DiedAtMilliseconds>state.LastAcceptedAttackAtMilliseconds:t.DiedAtMilliseconds is not null))throw Conflict("combat_snapshot_source_life");
-   long priorLives=t.Generation-1,currentHits=(100-t.Hp)/25;if(t.Hp%25!=0||t.Revision!=1+priorLives*5+currentHits)throw Conflict("combat_life_history");hits+=priorLives*4+currentHits;maxRespawns=Math.Max(maxRespawns,priorLives);last=t.Identity.EntityId;
+   if(t is null||t.Identity is null||!map.Monsters.TryGetValue(t.Identity.EntityId,out var source)||t.Identity!=source||t.Identity.EntityId<=last||t.Generation<1||t.Generation>state.Revision+1||t.Revision<1||t.Revision<t.Generation||t.Revision>state.Revision+1||(!t.Identity.Respawn&&t.Generation!=1)||t.Hp is <0 or >100||(t.Hp==0?t.DiedAtMilliseconds is null or <0||t.DiedAtMilliseconds>state.LastAcceptedAttackAtMilliseconds:t.DiedAtMilliseconds is not null))throw Conflict("combat_snapshot_source_life");
+   long priorLives=t.Generation-1,currentHits=(100-t.Hp)/25;if(!trainingDamage&&(t.Hp%25!=0||t.Revision!=1+priorLives*5+currentHits))throw Conflict("combat_life_history");hits+=trainingDamage?t.Revision-t.Generation:priorLives*4+currentHits;maxRespawns=Math.Max(maxRespawns,priorLives);last=t.Identity.EntityId;
   }
   if(hits+maxRespawns>state.Revision||(hits==0)!=(state.LastAcceptedAttackAtMilliseconds==-1))throw Conflict("combat_global_history");
  }
  private void ValidateDelta(CombatSnapshot? before,CombatMutation p,long priorObserved)
  {
   var a=p.After;
+  ValidateLiveDamageBinding(p);
   if(!(UsesOrdinaryTargetPoses?OrdinaryRuntimeCombatPolicy.HitShapeValid(p):(PolicyForMap(p.After.MapId)?.HitShapeValid(p)??FieldRuntimeCombatPolicy.HitShapeValid(p,IsRuntimeFieldProfile))))throw Conflict("runtime_hit_shape");
   if(before is null)
   {
@@ -60,7 +61,7 @@ public sealed partial class FreshCombatQuestStore
   {
    if(changed.Length!=1||p.EntityId!=a.Targets[changed[0]].Identity.EntityId)throw Conflict("combat_damage_target");
    var old=before.Targets[changed[0]];var next=a.Targets[changed[0]];
-   int damage=Math.Min(old.Hp,NewCombatPolicy.Damage);int hp=old.Hp-damage;
+   int damage=Math.Min(old.Hp,IsTrainingDamageProfile?p.DamageBinding!.BaseDamage:NewCombatPolicy.Damage);int hp=old.Hp-damage;
    if(old.Hp<=0||p.Damage!=damage||next!=old with{Hp=hp,Revision=old.Revision+1,DiedAtMilliseconds=hp==0?p.ObservedAtMilliseconds:null}||a.LastAcceptedAttackAtMilliseconds!=p.ObservedAtMilliseconds||before.LastAcceptedAttackAtMilliseconds>=0&&p.ObservedAtMilliseconds-before.LastAcceptedAttackAtMilliseconds<750)throw Conflict("combat_damage_delta_or_cooldown");
    double tx=old.Identity.X,tz=old.Identity.Z;
    if(HasRuntimeTargetPoses||UsesOrdinaryTargetPoses){var h=p.RuntimeHit!;if(h.OwnerWorldRevision!=current.Position.Revision||h.OwnerX!=current.Position.X||h.OwnerZ!=current.Position.Z)throw Conflict("runtime_owner_not_durable_pose");tx=h.Target.X;tz=h.Target.Z;}

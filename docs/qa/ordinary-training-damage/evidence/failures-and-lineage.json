@@ -1,0 +1,30 @@
+{
+  "failures": [
+    {
+      "window": "A01",
+      "retainedFailure": "Immediate final manual display assertion after committed Travel; no explicit wait for current-owner manual state consumption.",
+      "knownTerminal": "Claim4, Equip5, Travel7; no attacks. R is separately authorized read-only recovery, not retrospective A PASS."
+    },
+    {
+      "window": "B01",
+      "retainedFailure": "Missing QA-only canonical registry witness file before MonsterClick.",
+      "knownTerminal": "Only Resume10/11, zero attacks. Not ancestor of B02."
+    },
+    {
+      "window": "B02",
+      "retainedFailure": "QA terminal-idle assertion did not exclude legitimate source animation action ownership.",
+      "knownTerminal": "Exactly first equipped27 committed at13, target gen1 HP73 revision2. Remaining B03 continues complete terminal; no replay."
+    }
+  ],
+  "allThreeFailedWindowAssetsAndEvidencePreserved": true,
+  "otherHistory": [
+    "Store WIP01 117 and WIP02 179 remain earlier scope; WIP03 never run; final WIP04 182.",
+    "Health bridge5503 default Packet.Json was actually executed and retained; final c3e8 uses exact Main strict Contract.Json, separately executed.",
+    "Initial recovery marker/hash precheck failed before compile/engine; final R96bc used.",
+    "Recovery reclaim status precheck failed before any deletion; exact new Store status checked on retry.",
+    "Direct B continuation and B01-failed-source wrapper plan not executed; root selected R9 for B02.",
+    "d3bc remaining probe compiled but never executed; final bbe25 checks finite actionTime and actual post-hit revision2.",
+    "Parent initial revision1 wording corrected to Store actual revision2; no persisted state changed."
+  ],
+  "productChangesDuringActualWindows": false
+}

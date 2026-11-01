@@ -27,7 +27,9 @@ public enum JournalStatus { Committed,Rejected,OutcomeUnknown }
 public sealed record JournalAcknowledgement(JournalStatus Status,string MutationSha256,string Checkpoint);
 public sealed record CombatMutation(string Kind,string TransactionId,string BeforeCheckpoint,long BeforeRevision,
     string AfterCheckpoint,CombatSnapshot After,uint? EntityId,int Damage,string? KillerCharacterId,string? DeathId,long ObservedAtMilliseconds,string MutationSha256)
-{ [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public RuntimeHitObservation? RuntimeHit {get;init;} }
+{ [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public RuntimeHitObservation? RuntimeHit {get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public TrainingDamageBinding? DamageBinding { get; init; } }
 // Must be an owned server transaction/CAS store. No default or client-controlled implementation exists.
 // Persist Mutation.After + receipt atomically; validate BeforeCheckpoint/revision/instance under the same lock.
 public interface ICombatJournal { JournalAcknowledgement Commit(CombatMutation proposal); }

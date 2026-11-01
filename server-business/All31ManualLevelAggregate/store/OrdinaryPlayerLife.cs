@@ -12,7 +12,7 @@ public sealed record OrdinaryPlayerLife(long LifeSequence,long HealthRevision,in
 public sealed partial class FreshCombatQuestStore
 {
  public const string OrdinaryPlayerLifeProfile="NEW-all31-ordinary-player-life-pose-fresh-v2";
- private static int SchemaFor(string profile,bool generic)=>profile==TrainingEquipmentProfile?13:profile==OrdinaryPlayerLifeProfile?(generic?12:11):generic?8:5;
+ private static int SchemaFor(string profile,bool generic)=>profile==TrainingDamageProfile?14:profile==TrainingEquipmentProfile?13:profile==OrdinaryPlayerLifeProfile?(generic?12:11):generic?8:5;
  public static FreshCombatQuestStore CreateOrdinaryPlayerLife(string directory,PinnedPolicy policy,QuestWorldPosition position,All31Registry registry,TimeProvider? clock=null)=>CreateInternal(directory,policy,position,registry,clock,false,ordinaryLife:true);
  public static FreshCombatQuestStore OpenOrdinaryPlayerLife(string directory,PinnedPolicy policy,All31Registry registry,IQuestStoreFaultInjector? faults=null,TimeProvider? clock=null)=>OpenInternal(directory,policy,registry,faults,clock,false,ordinaryLife:true);
  private OrdinaryPlayerLife RequirePlayerLife(AggregateLease owner,CombatQuestSnapshot expected,long life,long health)

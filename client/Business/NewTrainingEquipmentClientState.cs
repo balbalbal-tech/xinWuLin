@@ -102,7 +102,7 @@ public sealed class NewTrainingEquipmentClientState
  {
   if(!NewTrainingEquipmentProtocol.SnapshotShape(s)||s.PolicySha256!=policy||s.Owner!=f.Request.Owner)throw new InvalidDataException("training_client_snapshot_owner_policy");
   if(f.Before is{} before&&s.StoreRevision<before.StoreRevision)throw new InvalidDataException("training_client_root_rollback");
-  if(f.Before is{} same&&s.StoreRevision==same.StoreRevision&&(s.AggregateSha256!=same.AggregateSha256||s.InventorySha256!=same.InventorySha256||s.OwnedQuantity!=same.OwnedQuantity||s.Claimed!=same.Claimed||s.Equipped!=same.Equipped||s.ClaimReceiptSha256!=same.ClaimReceiptSha256||s.LastOperationReceiptSha256!=same.LastOperationReceiptSha256))throw new InvalidDataException("training_client_same_root_changed");
+  if(f.Before is{} same&&s.StoreRevision==same.StoreRevision&&(s.AggregateSha256!=same.AggregateSha256||s.InventorySha256!=same.InventorySha256||s.OwnedQuantity!=same.OwnedQuantity||s.Claimed!=same.Claimed||s.Equipped!=same.Equipped||s.ClaimReceiptSha256!=same.ClaimReceiptSha256||s.LastOperationReceiptSha256!=same.LastOperationReceiptSha256||s.DamagePolicySha256!=same.DamagePolicySha256||s.BaseDamage!=same.BaseDamage||s.SourceWeaponMinimum!=same.SourceWeaponMinimum||s.SourceWeaponMaximum!=same.SourceWeaponMaximum))throw new InvalidDataException("training_client_same_root_changed");
  }
  public bool Receive(NewTrainingEquipmentReply reply,NewTrainingEquipmentClientContext? current)
  {
@@ -129,7 +129,7 @@ public sealed class NewTrainingEquipmentClientState
    var before=f.Before;
    bool sameRoot=s.StoreRevision==f.Request.ExpectedStoreRevision&&s.AggregateSha256==f.Request.ExpectedAggregateSha;
    bool poseSync=s.StoreRevision==f.Request.ExpectedStoreRevision+1&&s.AggregateSha256!=f.Request.ExpectedAggregateSha;
-   if(r.Prompt is not{} p||p.Action!=f.Request.Action||before is null||(!sameRoot&&!poseSync)||s.InventorySha256!=before.InventorySha256||s.OwnedQuantity!=before.OwnedQuantity||s.Claimed!=before.Claimed||s.Equipped!=before.Equipped||s.ClaimReceiptSha256!=before.ClaimReceiptSha256||s.LastOperationReceiptSha256!=before.LastOperationReceiptSha256)throw new InvalidDataException("training_client_prepare_fence");
+   if(r.Prompt is not{} p||p.Action!=f.Request.Action||before is null||(!sameRoot&&!poseSync)||s.InventorySha256!=before.InventorySha256||s.OwnedQuantity!=before.OwnedQuantity||s.Claimed!=before.Claimed||s.Equipped!=before.Equipped||s.ClaimReceiptSha256!=before.ClaimReceiptSha256||s.LastOperationReceiptSha256!=before.LastOperationReceiptSha256||s.DamagePolicySha256!=before.DamagePolicySha256||s.BaseDamage!=before.BaseDamage||s.SourceWeaponMinimum!=before.SourceWeaponMinimum||s.SourceWeaponMaximum!=before.SourceWeaponMaximum)throw new InvalidDataException("training_client_prepare_fence");
    // The Host may persist only its actual current pose before issuing this cap. This is not a training item commit.
    if(visible&&Elapsed(f.At)<p.ExpiresAfterMilliseconds){prompt=p;preparation=f;preparationSnapshot=s;}
   }
@@ -147,7 +147,7 @@ public sealed class NewTrainingEquipmentClientState
   if(!OutcomeUnknown&&!MutationPending&&NewTrainingEquipmentAppearanceState.SameEntry(f.Context,c)&&s.Owner.WorldRevision<=c.Owner.WorldRevision)
    VerifiedSnapshot=new(checked(++verifiedSequence),f.Context,f.Request.Operation,s);
   if(f.Request.Owner==c.Owner&&(Last is null||s.StoreRevision>=Last.StoreRevision))Last=s;
-  Status=OutcomeUnknown?"已收到迟到回执；仍须重新连接读取最终状态，本会话禁止重发":f.Request.Operation==NewTrainingEquipmentOperation.Prepare?"核验已通过（可能已保存当前位置，不是领取或装备）；请另行确认，10秒内有效":f.Request.Operation==NewTrainingEquipmentOperation.Confirm?"装备信息已保存；外观由客户端显示，伤害属性不变":"服务端已确认（不是实时属性）";
+  Status=OutcomeUnknown?"已收到迟到回执；仍须重新连接读取最终状态，本会话禁止重发":f.Request.Operation==NewTrainingEquipmentOperation.Prepare?"核验已通过（可能已保存当前位置，不是领取或装备）；请另行确认，10秒内有效":f.Request.Operation==NewTrainingEquipmentOperation.Confirm?"装备信息已保存；NEW基础伤害以服务端确认值为准，非原GS公式":"服务端已确认（不是实时属性）";
   return visible;
  }
 }

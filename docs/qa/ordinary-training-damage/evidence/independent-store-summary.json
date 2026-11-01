@@ -1,0 +1,302 @@
+{
+  "status": "FINAL_STORE_CORE_AND_ACTUAL_BRANCHES_PASS_WITH_RETAINED_MAIN_FAILURES",
+  "sourceManifest": {
+    "path": "next-training-damage-store/source-manifest.json",
+    "sha256": "238d4f6a3d96cfcc709b02a0b54ef6606271d63d6888fadb4576b9470e8ebca1"
+  },
+  "schema": 14,
+  "profile": "NEW-all31-ordinary-training-damage-fresh-v1",
+  "damagePolicySha256": "ee696328dac2844b31d3726bff5d14db4ab79755cdac35f27ed3d049ae8e9b13",
+  "newRule": {
+    "unarmedBase": 25,
+    "ownedReservedExact1009Base": 27,
+    "actualDamage": "min(target remaining HP, base)",
+    "isOriginalGsFormula": false
+  },
+  "storeApi": {
+    "finalChecks": 182,
+    "api": 149,
+    "actualOld12ReadOnly": 6,
+    "actualOld13ReadOnly": 6,
+    "new14Carry": 21,
+    "source": "next-training-damage-store/store-api-safe-summary.json",
+    "syntheticWorldClockGeometryNotMain": true
+  },
+  "actualMainLineage": [
+    {
+      "window": "A01",
+      "source": "fresh ordinary Creator",
+      "terminal": 7,
+      "mainPassed": false,
+      "failure": "post-Travel manual display assertion",
+      "durableFacts": "one Claim4, Equip5, Travel7 to map3; XP0/HP100"
+    },
+    {
+      "window": "R01",
+      "source": "complete A01 terminal7",
+      "terminal": 9,
+      "mainPassed": true,
+      "checks": 35,
+      "facts": "normal Selector and confirmed equipped27, only Resume"
+    },
+    {
+      "window": "B02",
+      "source": "complete R01 terminal9, independent of B01",
+      "terminal": 13,
+      "mainPassed": false,
+      "failure": "motion assertion after Attack sent",
+      "durableFacts": "one equipped27 committed at13, target13714 gen1 HP73 rev2; unknown resolved, not retried"
+    },
+    {
+      "window": "B03",
+      "source": "complete B02 terminal13",
+      "terminal": 21,
+      "mainPassed": true,
+      "checks": 65,
+      "facts": "three remaining equipped27/27/19 kill; one Unequip19; distinct target one unarmed25 at21"
+    },
+    {
+      "window": "C01",
+      "source": "complete B03 terminal21",
+      "terminal": 23,
+      "mainPassed": true,
+      "checks": 34,
+      "facts": "normal Selector, basis25 owned1 slot empty; only Resume22/23, all targets unchanged; no respawn occurred in this window"
+    }
+  ],
+  "separateFailureBranch": {
+    "window": "B01",
+    "source": "complete R01 terminal9",
+    "terminal": 11,
+    "mainPassed": false,
+    "failure": "QA missing registry path before MonsterClick",
+    "durableFacts": "only Resume, zero Damage or equipment mutation",
+    "notInFinalMainLineage": true
+  },
+  "actualMainDamageCommits": [
+    {
+      "sequence": 13,
+      "mapId": 3,
+      "sourceEntityId": 100013714,
+      "sourcePrototypeId": 1182,
+      "baseDamage": 27,
+      "appliedDamage": 27,
+      "beforeHp": 100,
+      "afterHp": 73,
+      "generation": 1,
+      "newDeath": false,
+      "otherTargetsUnchanged": true,
+      "sameRootEquipmentProof": true,
+      "beforeTargetRevision": 1,
+      "afterTargetRevision": 2
+    },
+    {
+      "sequence": 16,
+      "mapId": 3,
+      "sourceEntityId": 100013714,
+      "sourcePrototypeId": 1182,
+      "baseDamage": 27,
+      "appliedDamage": 27,
+      "beforeHp": 73,
+      "afterHp": 46,
+      "generation": 1,
+      "beforeTargetRevision": 2,
+      "afterTargetRevision": 3,
+      "newDeath": false,
+      "otherTargetsUnchanged": true,
+      "sameRootEquipmentProof": true
+    },
+    {
+      "sequence": 17,
+      "mapId": 3,
+      "sourceEntityId": 100013714,
+      "sourcePrototypeId": 1182,
+      "baseDamage": 27,
+      "appliedDamage": 27,
+      "beforeHp": 46,
+      "afterHp": 19,
+      "generation": 1,
+      "beforeTargetRevision": 3,
+      "afterTargetRevision": 4,
+      "newDeath": false,
+      "otherTargetsUnchanged": true,
+      "sameRootEquipmentProof": true
+    },
+    {
+      "sequence": 18,
+      "mapId": 3,
+      "sourceEntityId": 100013714,
+      "sourcePrototypeId": 1182,
+      "baseDamage": 27,
+      "appliedDamage": 19,
+      "beforeHp": 19,
+      "afterHp": 0,
+      "generation": 1,
+      "beforeTargetRevision": 4,
+      "afterTargetRevision": 5,
+      "newDeath": true,
+      "otherTargetsUnchanged": true,
+      "sameRootEquipmentProof": true
+    },
+    {
+      "sequence": 21,
+      "mapId": 3,
+      "sourceEntityId": 100013715,
+      "sourcePrototypeId": 1182,
+      "baseDamage": 25,
+      "appliedDamage": 25,
+      "beforeHp": 100,
+      "afterHp": 75,
+      "generation": 1,
+      "beforeTargetRevision": 1,
+      "afterTargetRevision": 2,
+      "newDeath": false,
+      "otherTargetsUnchanged": true,
+      "sameRootEquipmentProof": true
+    }
+  ],
+  "actualMainFinal": {
+    "sequence": 23,
+    "mapId": 3,
+    "playerHp": 100,
+    "life": 1,
+    "level": 1,
+    "earnedXp": 0,
+    "spentXp": 0,
+    "owned1009": 1,
+    "equipped": false,
+    "uniqueClaimCount": 1,
+    "uniqueTargetDeathCount": 1,
+    "target13714": {
+      "generation": 1,
+      "revision": 5,
+      "hp": 0
+    },
+    "target13715": {
+      "generation": 1,
+      "revision": 2,
+      "hp": 75
+    },
+    "otherSourceTargetsUnchanged": true
+  },
+  "independentActualTcp": {
+    "source": "fresh trusted factory, not Main Creator and not actual Main prefix",
+    "terminal": 12,
+    "checks": 45,
+    "sameTargetGenerationDamage": [
+      25,
+      27,
+      27,
+      21
+    ],
+    "uniqueClaim": 1,
+    "uniqueEquip": 1,
+    "uniqueDeath": 1,
+    "owned1009": 1,
+    "equipped": true,
+    "playerHp": 100,
+    "xp": 0
+  },
+  "evidence": [
+    {
+      "path": "next-training-damage-store/main-A01-failure-store-safe-summary.json",
+      "sha256": "a8cb94596519ff8983d8faafb48a5fb867f8a17f025b3e27278c00aaa36d4128",
+      "status": "MAIN_FAILED_TERMINAL_STORE_ACCOUNTED_NOT_GAMEPLAY_PASS",
+      "chain": [
+        0,
+        7
+      ],
+      "prefix": null,
+      "rootMarkers": 16
+    },
+    {
+      "path": "next-training-damage-store/recovery01-store-safe-summary.json",
+      "sha256": "5eef8cac6b899431f7fe1b1a643c960363999a776b883e8c58fb5669cd55bb7f",
+      "status": "TRAINING_DAMAGE_TERMINAL_STORE_PASS",
+      "chain": [
+        0,
+        9
+      ],
+      "prefix": [
+        0,
+        7
+      ],
+      "rootMarkers": 4
+    },
+    {
+      "path": "next-training-damage-store/main-B01-failure-store-safe-summary.json",
+      "sha256": "e2f77447c887329b712aaf181c82287fa9d424b7b221525dc43a411c82e41279",
+      "status": "MAIN_FAILED_TERMINAL_STORE_ACCOUNTED_NOT_GAMEPLAY_PASS",
+      "chain": [
+        0,
+        11
+      ],
+      "prefix": [
+        0,
+        9
+      ],
+      "rootMarkers": 0
+    },
+    {
+      "path": "next-training-damage-store/main-B02-failure-store-safe-summary.json",
+      "sha256": "35d9c7790ff0dcc9348d46c8664e8b8d5ea16e9b258d32cd19fe225c01b72bec",
+      "status": "MAIN_FAILED_TERMINAL_STORE_ACCOUNTED_NOT_GAMEPLAY_PASS",
+      "chain": [
+        0,
+        13
+      ],
+      "prefix": [
+        0,
+        9
+      ],
+      "rootMarkers": 1
+    },
+    {
+      "path": "next-training-damage-store/main-B03-store-safe-summary.json",
+      "sha256": "aa838bcf425740a83635c41164353027399b6971bd58758e0f970099b1c1362e",
+      "status": "TRAINING_DAMAGE_TERMINAL_STORE_PASS",
+      "chain": [
+        0,
+        21
+      ],
+      "prefix": [
+        0,
+        13
+      ],
+      "rootMarkers": 9
+    },
+    {
+      "path": "next-training-damage-store/main-C01-store-safe-summary.json",
+      "sha256": "b21eff1c7c1fab79bbf1eb14a47bfa500c5552066522f9002ce4e6c819dec33a",
+      "status": "TRAINING_DAMAGE_TERMINAL_STORE_PASS",
+      "chain": [
+        0,
+        23
+      ],
+      "prefix": [
+        0,
+        21
+      ],
+      "rootMarkers": 4
+    },
+    {
+      "path": "next-training-damage-store/mixed-tcp-store-safe-summary.json",
+      "sha256": "4336fdba3f483bbae3f9fe9a7aa1129ab50c2eeef4d48685e97ddbe0e9d9af8d",
+      "status": "TRAINING_DAMAGE_TERMINAL_STORE_PASS",
+      "chain": [
+        0,
+        12
+      ],
+      "prefix": null,
+      "rootMarkers": 0
+    }
+  ],
+  "limits": [
+    "A01/B01/B02 original Main failures are retained, not relabeled PASS",
+    "The four equipped hits span B02 failed terminal plus B03 successful continuation, not one passing Main window",
+    "TCP mixed branch is independent and uses trusted factory, not Creator UI",
+    "No new actual enemy retaliation/death/revive or 30-second respawn coverage in this slice; unchanged policy and API carry are separate evidence",
+    "No original GS damage formula or added18/27 bonus claim",
+    "No raw saves, account/character identifiers, capabilities, death nonces or private receipts published"
+  ]
+}

@@ -188,7 +188,7 @@ public static class NewConfiguredWorldHost
         if((ordinaryWarningEnabled&&!warningNegotiated)||(join.OrdinaryWarningMode is not null&&!warningNegotiated)||
            warningNegotiated&&(manualSave is null||fieldEnabled||manualSave.OrdinaryProximityPolicy is null||manualSave.Aggregate.Read().PlayerLife is null))
         {await FrameCodec.WriteJsonAsync(stream,NewConfiguredWorldContract.JoinResult,new NewConfiguredWorldJoinResult(false,"ordinary_warning_not_supported",catalog.IdentitySha256,null),stop);return;}
-        bool equipmentProfile=manualSave?.Aggregate.IsTrainingEquipmentProfile==true;
+        bool equipmentProfile=manualSave?.Aggregate.IsTrainingDamageProfile==true;
         bool equipmentNegotiated=equipmentProfile&&defaultGenericNegotiated&&!fieldEnabled&&npcSource is not null&&join.TrainingEquipmentMode==NewTrainingEquipmentProtocol.Mode;
         if(equipmentProfile&&!equipmentNegotiated||join.TrainingEquipmentMode is not null&&(join.TrainingEquipmentMode!=NewTrainingEquipmentProtocol.Mode||!defaultGenericNegotiated||fieldEnabled))
         {await FrameCodec.WriteJsonAsync(stream,NewConfiguredWorldContract.JoinResult,new NewConfiguredWorldJoinResult(false,"training_equipment_profile_or_mode",catalog.IdentitySha256,null),stop);return;}

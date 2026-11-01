@@ -1,0 +1,195 @@
+{
+  "passed": true,
+  "publishedBase": "e247251dfbb2730e71cd185e668e5bcc9a195675",
+  "compileSourceCount": 25,
+  "launcherSeparate": {
+    "bytes": 59963,
+    "sha256": "0b782c72d0a6325d496da8069f84bf7956d713406d431eb529e49c653bcf5a0b"
+  },
+  "sourceCheckpointSha256": "094d16b34ee56f9b2e428470293d99ec2524ff0229d1559f84847ba08f0c81f4",
+  "sources": [
+    {
+      "path": "server-business/All31Combat/core/Contracts.cs",
+      "sha256": "985053e3e1f86bd21647102d959b42885d7754c2f5b24f82f53f810ceb7926eb",
+      "bytes": 7271,
+      "lane": "store"
+    },
+    {
+      "path": "server-business/All31Combat/core/TrainingDamagePolicy.cs",
+      "sha256": "6e7dd23891307f9bea0c2b9f13c3fdbae4d0f28e2e45e99abf3c0f824a4252f5",
+      "bytes": 1859,
+      "lane": "store"
+    },
+    {
+      "path": "server-business/All31Combat/core/WorldCombatCore.Restore.cs",
+      "sha256": "27376f8e832af5b4d82b94904f6e51e508f1fbd1633ade4f81a2acda6098c06c",
+      "bytes": 8737,
+      "lane": "store"
+    },
+    {
+      "path": "server-business/All31Combat/core/WorldCombatCore.cs",
+      "sha256": "5a6e050e7722dc05e10f56cf6099b4f64876ee917a4e1f1db3589f65cbbdaaa3",
+      "bytes": 18678,
+      "lane": "store"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/CombatTransactions.cs",
+      "sha256": "54c8a121627a83d8c473c29043155804dd9222429b9da285ff5ce5302102e671",
+      "bytes": 13513,
+      "lane": "store"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/FreshCombatQuestStore.cs",
+      "sha256": "aa68a3829906831aa9d57ac1e8cd3e0490c0db29b4ae91817261f84a5cc96ee3",
+      "bytes": 51387,
+      "lane": "store"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/MapJournal.cs",
+      "sha256": "ac12009ea3a4f1302b8d0af44d58bcbd421242019ec095610364d01b9e21c077",
+      "bytes": 15148,
+      "lane": "store"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryPlayerLife.cs",
+      "sha256": "12d4e0a1e6e2a53a9de0f37a234c7091aba5a276396b56ed9a52ec6bfc0235c0",
+      "bytes": 9600,
+      "lane": "store"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/RootDeathHistory.cs",
+      "sha256": "5327a39b5ba6dc06cb24a28d8a6f10d86efa0191ccad51e618699cd6fb0ddd1e",
+      "bytes": 7486,
+      "lane": "store"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/TrainingDamage.cs",
+      "sha256": "87e9bc0eddfee3ec2fa517737f1bfd5a9a1406ffc5e957a5bf2f5428c70dfed9",
+      "bytes": 12838,
+      "lane": "store"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/TrainingEquipment.cs",
+      "sha256": "c0997014f801c49a0aba1701ddb6002b984e11b3a43dfa4f8204dca202f47095",
+      "bytes": 9893,
+      "lane": "store"
+    },
+    {
+      "path": "server-business/Online/CharacterDirectory/NewOrdinaryCharacterWorldRootFactory.cs",
+      "sha256": "862cf98cb877d5b6ecadcac5c3627ba494efa4abc1b810a7617a33008674015a",
+      "bytes": 4797,
+      "lane": "host"
+    },
+    {
+      "path": "server-business/Online/ManualLevelSessionOnline.cs",
+      "sha256": "84bd647692f4168cbf039d8d3713d6d39f6af1bd55f3d471213d8894a58a463e",
+      "bytes": 8428,
+      "lane": "host"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredManualLevelWorldSave.cs",
+      "sha256": "e8ac88b3f6af900d14b5f6da044daff899e403d607535e3c6cd92f2bb6697afe",
+      "bytes": 23943,
+      "lane": "host"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldEntry.cs",
+      "sha256": "2977f45fa971eaf40e1332f568792bdefb5f1b102e1dfc5676b30118ae031d13",
+      "bytes": 29050,
+      "lane": "host"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldHost.cs",
+      "sha256": "50bfa1d107c37d17a44f668b08dd0f22a679396ed51824488807c0c828961de8",
+      "bytes": 85219,
+      "lane": "host"
+    },
+    {
+      "path": "server-business/Online/TrainingEquipment/NewTrainingEquipmentSession.cs",
+      "sha256": "a187ae385adf732153460ad98c17ee3e166beda2fe29261918ace80f5b779414",
+      "bytes": 11588,
+      "lane": "host"
+    },
+    {
+      "path": "shared/New_TrainingEquipmentProtocol.cs",
+      "sha256": "b60780334641545d60bbf501417422d71f2b1e202fb81e9e62500ee6b84f966b",
+      "bytes": 7855,
+      "lane": "host"
+    },
+    {
+      "path": "client/Business/NewTrainingEquipmentAppearanceState.cs",
+      "sha256": "67298005a80c30e6c53a463b283f95ec6db8d751f8eebc897ae8667283eaeb53",
+      "bytes": 4745,
+      "lane": "client"
+    },
+    {
+      "path": "client/Business/NewTrainingEquipmentClientState.cs",
+      "sha256": "65adb8e256b9f3d1266ef57b435435a05df2a47e619b9daa06a524c3f1c878c0",
+      "bytes": 14941,
+      "lane": "client"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.Character.cs",
+      "sha256": "64c4093a3b66fc46bff9dcb4aca73514f8f3e113800e80e417c6f31b88cae90b",
+      "bytes": 3212,
+      "lane": "client"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.cs",
+      "sha256": "2dd03e8148470ed0c7b77b1c7b978c6bc66b7fb47defaefe5b205ad6bcc5c614",
+      "bytes": 57278,
+      "lane": "client"
+    },
+    {
+      "path": "client/UI/NewConfiguredCharacterReadSnapshot.cs",
+      "sha256": "830d4c19b2ea65a67f230a27e567faabe4f756a2c23e8f0238914364c25b9627",
+      "bytes": 1974,
+      "lane": "client"
+    },
+    {
+      "path": "client/UI/NewConfiguredSourceCharacterView.cs",
+      "sha256": "92ef65c08e5d600bb71903d6186d2b49b264b09c070a8edf42c20ee7188872eb",
+      "bytes": 4371,
+      "lane": "client"
+    },
+    {
+      "path": "client/UI/NewTrainingEquipmentView.cs",
+      "sha256": "921d13549b14a0329b3c3c4b822869edef1610c5a10cb1cba9480622e4e7b488",
+      "bytes": 4438,
+      "lane": "client"
+    }
+  ],
+  "binaryPins": {
+    "host": {
+      "path": "qa-current/training-damage-store-wip01-candidate/server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll",
+      "bytes": 16965632,
+      "sha256": "5fb1c9ae319e2e1a1b8ed5fd50def8467be63928ce0b317fe9cc99d7282dc613"
+    },
+    "hostShared": {
+      "path": "qa-current/training-damage-store-wip01-candidate/server-business/Online/bin/Debug/net8.0/Jianxia2.Shared.dll",
+      "bytes": 3305472,
+      "sha256": "25dc50801307af7e63385e85b3c18be6fd8b58c3852e9d313782816552600fb6"
+    },
+    "store": {
+      "path": "qa-current/training-damage-store-wip01-candidate/server-business/Online/bin/Debug/net8.0/All31ManualLevelAggregate.dll",
+      "bytes": 266752,
+      "sha256": "c198f6afc26b709cfcf3a7aad14baf2af88e19d79d92e57b289386d27f4d016b"
+    },
+    "core": {
+      "path": "qa-current/training-damage-store-wip01-candidate/server-business/Online/bin/Debug/net8.0/All31Combat.dll",
+      "bytes": 103936,
+      "sha256": "8aa4b4b75a0891f2b33785310af23e8743d11abe4d01bfe3babddf29d372f4aa"
+    },
+    "client": {
+      "path": "qa-current/training-damage-store-wip01-candidate/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 18614272,
+      "sha256": "9b90964ff97d03a98df215fd261d8095e17aac08c14d49725b87a5349297fc02"
+    },
+    "clientShared": {
+      "path": "qa-current/training-damage-store-wip01-candidate/client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll",
+      "bytes": 3305472,
+      "sha256": "25dc50801307af7e63385e85b3c18be6fd8b58c3852e9d313782816552600fb6"
+    }
+  },
+  "scope": "source/binary closure only; actual episode failures and later recovery remain separate"
+}

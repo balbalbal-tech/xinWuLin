@@ -22,7 +22,7 @@ public sealed partial class FreshCombatQuestStore
  public const int MaximumTrainingEquipmentOperations=4096;
  public static string TrainingEquipmentPolicySha256=>Codec.Hash(Bytes(new{Version="NEW-training-weapon-reservation-v1",ItemKey=TrainingWeaponItemKey,SourceTuple="0/5/29",SourceFileSha256="6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",SourceRowSha256="ba3a42206e39e71b9a50a011695b880ff07ba00c934bc6d824f14916364bc624",Quantity=1,Slot="Weapon",Inventory="total-owned",Claim="once-per-character",Effects="none"}));
  public bool IsTrainingEquipmentProfile=>marker.Profile==TrainingEquipmentProfile;
- private static bool IsOrdinaryLifeProfile(string profile)=>profile is OrdinaryPlayerLifeProfile or TrainingEquipmentProfile;
+ private static bool IsOrdinaryLifeProfile(string profile)=>profile is OrdinaryPlayerLifeProfile or TrainingEquipmentProfile or TrainingDamageProfile;
  public static FreshCombatQuestStore CreateTrainingEquipmentGeneric(string directory,PinnedPolicy policy,QuestWorldPosition position,All31Registry registry,G.Deployment deployment,OrdinaryGenericFreshCreationPolicy creation,TimeProvider? clock=null)
  {ArgumentNullException.ThrowIfNull(creation);RequireGenericRootDeployment(deployment);return CreateInternal(directory,policy,position,registry,clock,false,deployment:deployment,ordinaryLife:true,ordinaryCreation:creation,trainingEquipment:true);}
  public static FreshCombatQuestStore OpenTrainingEquipmentGeneric(string directory,PinnedPolicy policy,All31Registry registry,G.Deployment deployment,OrdinaryGenericFreshCreationPolicy creation,IQuestStoreFaultInjector? faults=null,TimeProvider? clock=null)
@@ -36,7 +36,7 @@ public sealed partial class FreshCombatQuestStore
   lock(gate)
   {
    RequireLease(owner);CheckExpected(expected);_=RequireGenericMapOwner(owner);
-   if(!IsTrainingEquipmentProfile||current.PlayerLife?.Hp is not >0)throw Conflict("training_equipment_profile_or_dead");
+   if(!HasTrainingEquipmentProfile(marker.Profile)||current.PlayerLife?.Hp is not >0)throw Conflict("training_equipment_profile_or_dead");
    var before=current.Equipment??throw Conflict("training_equipment_missing");
    if(!Id(operationId)||before.Operations.Length>=MaximumTrainingEquipmentOperations||before.Operations.Any(o=>o.OperationId==operationId))throw Conflict("training_equipment_operation_replay_or_budget");
    var inventory=current.Inventory;
@@ -53,8 +53,8 @@ public sealed partial class FreshCombatQuestStore
  private static void ValidateEquipmentShape(Aggregate a)
  {
   var e=a.Equipment;
-  if(a.Profile!=TrainingEquipmentProfile){if(e is not null)throw Conflict("training_equipment_foreign_profile");return;}
-  if(a.SchemaVersion!=13||e is null||e.Operations.IsDefault||e.Operations.Length>MaximumTrainingEquipmentOperations||e.Revision!=e.Operations.Length)throw Conflict("training_equipment_shape");
+  if(!HasTrainingEquipmentProfile(a.Profile)){if(e is not null)throw Conflict("training_equipment_foreign_profile");return;}
+  if(a.SchemaVersion!=SchemaFor(a.Profile,true)||e is null||e.Operations.IsDefault||e.Operations.Length>MaximumTrainingEquipmentOperations||e.Revision!=e.Operations.Length)throw Conflict("training_equipment_shape");
   var ids=new HashSet<string>(StringComparer.Ordinal);long last=0;bool claimed=false,equipped=false;
   foreach(var op in e.Operations)
   {
@@ -74,7 +74,7 @@ public sealed partial class FreshCombatQuestStore
  {var n=JsonNode.Parse(Bytes(a))!.AsObject();n.Remove("storeRevision");n.Remove("equipment");n.Remove("inventory");return Codec.Hash(System.Text.Encoding.UTF8.GetBytes(n.ToJsonString()));}
  private static void ValidateEquipmentTransition(Aggregate? before,Aggregate after)
  {
-  ValidateEquipmentShape(after);if(after.Profile!=TrainingEquipmentProfile)return;
+  ValidateEquipmentShape(after);if(!HasTrainingEquipmentProfile(after.Profile))return;
   var e=after.Equipment!;
   if(before is null)
   {if(after.StoreRevision!=0||!SameEquipment(e,TrainingEquipmentState.Fresh)||after.Inventory.Count!=0)throw Conflict("training_equipment_genesis");return;}
@@ -92,7 +92,7 @@ public sealed partial class FreshCombatQuestStore
  }
  private static void ValidateEquipmentHistory(string directory,Marker marker)
  {
-  if(marker.Profile!=TrainingEquipmentProfile)return;
+  if(!HasTrainingEquipmentProfile(marker.Profile))return;
   Aggregate? previous=null;
   foreach(var path in Directory.EnumerateFiles(directory).Where(p=>CommitPattern.IsMatch(Path.GetFileName(p))).Order(StringComparer.Ordinal))
   {

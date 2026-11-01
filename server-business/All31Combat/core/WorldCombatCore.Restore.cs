@@ -9,7 +9,7 @@ public sealed partial class WorldCombatCore
         ArgumentNullException.ThrowIfNull(registry);ArgumentNullException.ThrowIfNull(authenticatedCharacterId);
         ArgumentNullException.ThrowIfNull(journal);ArgumentNullException.ThrowIfNull(geometry);
         CombatMutation committed=journal.ReadCurrent()??throw BadRestore("missing_current");
-        ValidateRecovered(registry,committed,authenticatedCharacterId,currentMapEpoch,journal is IOrdinaryPoseCombatJournal {UsesOrdinaryTargetPoses:true});
+        ValidateRecovered(registry,committed,authenticatedCharacterId,currentMapEpoch,journal is IOrdinaryPoseCombatJournal {UsesOrdinaryTargetPoses:true},journal is ITrainingDamageCombatJournal {UsesTrainingDamage:true});
         return new WorldCombatCore(committed,currentMapEpoch,journal,geometry,time??TimeProvider.System);
     }
     public static WorldCombatCore RestoreRuntimeField(CombatMapRegistry registry,string characterId,long epoch,ICombatJournalRecovery journal,IServerHitGeometry geometry,IServerRuntimeTargetPose poses,TimeProvider? time=null)
@@ -27,10 +27,11 @@ public sealed partial class WorldCombatCore
         var resume=Proposal("Resume",after,null,0,null,null,logicalTimeFloor);
         if(!Publish(resume))throw BadRestore(faulted?"resume_outcome_unknown":"resume_cas_rejected");
     }
-    private static void ValidateRecovered(CombatMapRegistry registry,CombatMutation receipt,string characterId,long currentEpoch,bool ordinary=false)
+    private static void ValidateRecovered(CombatMapRegistry registry,CombatMutation receipt,string characterId,long currentEpoch,bool ordinary=false,bool trainingDamage=false)
     {
         if(!ValidIdentity(characterId)||receipt.After is null)throw BadRestore("owner");
         var s=receipt.After;
+        if(trainingDamage&&!ordinary||!NewTrainingDamagePolicy.MutationShape(receipt,trainingDamage))throw BadRestore("damage_policy_binding");
         if(!(ordinary?OrdinaryRuntimeCombatPolicy.HitShapeValid(receipt):(registry.PrototypePolicy?.HitShapeValid(receipt)??FieldRuntimeCombatPolicy.HitShapeValid(receipt,registry.PolicyId==FieldRuntimeCombatPolicy.Id))))throw BadRestore("runtime_hit_shape");
         if(s.CharacterId!=characterId||!ValidIdentity(s.CharacterId)||s.PolicyId!=registry.PolicyId||s.MapId!=registry.MapId||s.RuntimeMapId!=registry.RuntimeMapId||s.RegistrySha256!=All31Registry.FileSha256||s.MapSubsetSha256!=registry.SubsetSha256||s.MapEpoch<1||currentEpoch<=s.MapEpoch)
             throw BadRestore("owner_profile_scope");
@@ -43,12 +44,12 @@ public sealed partial class WorldCombatCore
         for(int i=0;i<canonical.Length;i++)
         {
             var t=s.Targets[i];if(t is null||t.Identity!=canonical[i])throw BadRestore("source_identity_order");
-            if(t.Generation<1||t.Generation>s.Revision+1||t.Hp<0||t.Hp>NewCombatPolicy.MaximumHp||t.Hp%NewCombatPolicy.Damage!=0||t.Revision<1||t.Revision>s.Revision+1)
+            if(t.Generation<1||t.Generation>s.Revision+1||t.Hp<0||t.Hp>NewCombatPolicy.MaximumHp||(!trainingDamage&&t.Hp%NewCombatPolicy.Damage!=0)||t.Revision<1||t.Revision<t.Generation||t.Revision>s.Revision+1)
                 throw BadRestore("target_life_hp_revision");
             long priorLives=t.Generation-1,currentHits=(NewCombatPolicy.MaximumHp-t.Hp)/NewCombatPolicy.Damage;
-            if(t.Revision!=1+priorLives*5+currentHits)throw BadRestore("target_history_shape");
+            if(!trainingDamage&&t.Revision!=1+priorLives*5+currentHits)throw BadRestore("target_history_shape");
             if(t.Generation>1&&!t.Identity.Respawn)throw BadRestore("source_respawn_forbidden");
-            hits+=priorLives*4+currentHits;maxRespawns=Math.Max(maxRespawns,priorLives);
+            hits+=trainingDamage?t.Revision-t.Generation:priorLives*4+currentHits;maxRespawns=Math.Max(maxRespawns,priorLives);
             if(t.Hp==0)
             {
                 if(t.DiedAtMilliseconds is not long died||died<0||died>receipt.ObservedAtMilliseconds||died>s.LastAcceptedAttackAtMilliseconds)throw BadRestore("dead_clock");
@@ -68,7 +69,7 @@ public sealed partial class WorldCombatCore
         else throw BadRestore("mutation_kind");
         if(receipt.Kind=="Damage")
         {
-            if(receipt.EntityId is not uint id||!registry.Monsters.ContainsKey(id)||receipt.Damage!=NewCombatPolicy.Damage||s.LastAcceptedAttackAtMilliseconds!=receipt.ObservedAtMilliseconds)throw BadRestore("damage_shape");
+            if(receipt.EntityId is not uint id||!registry.Monsters.ContainsKey(id)||(!trainingDamage&&receipt.Damage!=NewCombatPolicy.Damage)||s.LastAcceptedAttackAtMilliseconds!=receipt.ObservedAtMilliseconds)throw BadRestore("damage_shape");
             var target=s.Targets.Single(x=>x.Identity.EntityId==id);
             if(target.Hp>=NewCombatPolicy.MaximumHp)throw BadRestore("damage_hp");
             if(target.Hp==0)

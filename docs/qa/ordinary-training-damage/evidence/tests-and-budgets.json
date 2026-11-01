@@ -1,0 +1,309 @@
+{
+  "tests": [
+    {
+      "name": "Store/Core final",
+      "checks": 182,
+      "scope": "149 API + actual legacy schema12 readonly6 + schema13 readonly6 + synthetic carry21",
+      "passed": true
+    },
+    {
+      "name": "Client state/cache/read snapshot",
+      "checks": 327,
+      "scope": "Synthetic pure; final getter/UI deltas separately fullbuild and actual",
+      "passed": true
+    },
+    {
+      "name": "Shared protocol",
+      "checks": 93,
+      "scope": "Synthetic protocol shape and policy basis",
+      "passed": true
+    },
+    {
+      "name": "Health/Motion strict bridge",
+      "checks": 498,
+      "scope": "Synthetic complete pages through exact Main Contract.Json and actual unchanged prior Client health/motion assembly",
+      "passed": true
+    },
+    {
+      "name": "Final production codec",
+      "checks": 12,
+      "scope": "Synthetic parse checks with actual Shared25dc",
+      "passed": true
+    },
+    {
+      "name": "PowerShell language",
+      "checks": 672,
+      "scope": "108 cases; actual Linux pwsh AST and binding, no external launch",
+      "passed": true
+    },
+    {
+      "name": "PowerShell namespace",
+      "checks": 25,
+      "scope": "4 virtual-path cases; no credential reads or Windows execution",
+      "passed": true
+    }
+  ],
+  "fullBuild": {
+    "hostSeconds": 152.02,
+    "clientSeconds": 102.72,
+    "bothWarnings": 0,
+    "bothErrors": 0,
+    "hostPeakGroupKiB": 1871456,
+    "clientPeakGroupKiB": 3399024
+  },
+  "limits": {
+    "fullBuildSeconds": 300,
+    "mainSeconds": 85,
+    "engineSeconds": 90,
+    "groupMiB": 6144,
+    "processMiB": 4096,
+    "postcopyFloorBytes": 8500000000,
+    "runningFloorBytes": 8000000000
+  },
+  "evidence": [
+    {
+      "path": "qa-current/training-damage-store-api04-build.log.result.json",
+      "bytes": 891,
+      "sha256": "d2296b3ec48ef547e8b0bf332b84e9db636ef3f34bda954da32ccd7faceedd51"
+    },
+    {
+      "path": "qa-current/training-damage-store-api04-build.log",
+      "bytes": 391,
+      "sha256": "498210f4da3e0967729849e36ef09a5164885d109030ee7a93ae6d35900f9dea"
+    },
+    {
+      "path": "qa-current/training-damage-store-api04-run.log",
+      "bytes": 8472,
+      "sha256": "cb5245227fbf90fd308c9a2a40ac09ab79cc26ea95088870c2a872413057942f"
+    },
+    {
+      "path": "qa-current/training-damage-store-api04-run.log.result.json",
+      "bytes": 468,
+      "sha256": "60655ec6ea60ae2ddbf6e03492ee4121a5393aeaa1a2f47ef73e3aa524e94ab9"
+    },
+    {
+      "path": "qa-current/training-damage-legacy-schema13-wip04-run.log.result.json",
+      "bytes": 490,
+      "sha256": "fc1f9597ae15487792513cdbb93c487a564465371cd058555054a2b2972dff73"
+    },
+    {
+      "path": "qa-current/training-damage-legacy-schema13-wip04-run.log",
+      "bytes": 578,
+      "sha256": "364eefbce675592c40b2e0c465168cc62b314b0835861eb63ed2d7082d4264c0"
+    },
+    {
+      "path": "qa-current/training-damage-legacy-schema12-wip04-run.log",
+      "bytes": 581,
+      "sha256": "b2a7f58e0fb1a69d5a1886ed3681a01a46411767d9301bdd3ffbe3c5433afb76"
+    },
+    {
+      "path": "qa-current/training-damage-legacy-schema12-wip04-run.log.result.json",
+      "bytes": 492,
+      "sha256": "e58439e60458cd1d13bf578ceb2deef958ff0e89b758f9df031d5d190a0cb81a"
+    },
+    {
+      "path": "qa-current/training-damage-store-carry04-build.log.result.json",
+      "bytes": 884,
+      "sha256": "7f26a029a545b04c9ddfc3e2d3b960fc8213be460b3549df680216f033e428ab"
+    },
+    {
+      "path": "qa-current/training-damage-store-carry04-run.log",
+      "bytes": 1548,
+      "sha256": "b9a6697c092474dadff3b88d6fe28bc7cc1f7ed04b0b8d702dcb50715998aae4"
+    },
+    {
+      "path": "qa-current/training-damage-store-carry04-build.log",
+      "bytes": 377,
+      "sha256": "bdeac64a526954faf3a6a1b6701ffe006db4779193ea3c81e558d210bdffa072"
+    },
+    {
+      "path": "qa-current/training-damage-store-carry04-run.log.result.json",
+      "bytes": 472,
+      "sha256": "b8c9d6594778c11deb43115b3e9297e4ad44937f0459bca1c7f6624efe54b3ff"
+    },
+    {
+      "path": "qa-current/training-damage-client-wip01-run.log",
+      "bytes": 13103,
+      "sha256": "5271b30d84dfcc3faa584519020859eb75c2ec3cbc3107a4e7f6c871e2305773"
+    },
+    {
+      "path": "qa-current/training-damage-client-wip01-build.log.result.json",
+      "bytes": 376,
+      "sha256": "9c1462102140961ca316595ce16695d2a7b06d6705088af73b76a28834a456c0"
+    },
+    {
+      "path": "qa-current/training-damage-client-wip01-build.log",
+      "bytes": 418,
+      "sha256": "b4a2e948a3447de4869207e42fb8e5f5ea600bf1890ee1d3897e4d7b0916e4c7"
+    },
+    {
+      "path": "qa-current/training-damage-client-wip01-run.log.result.json",
+      "bytes": 278,
+      "sha256": "ff337ab415013473f2139c8b7e5c9f114d72b40533ddf06179f9cd5dbc2cf7f5"
+    },
+    {
+      "path": "qa-current/training-damage-protocol-wip01-run.log",
+      "bytes": 156,
+      "sha256": "6cdfd01f165ffe14b4204cad89f1fabec5aefa401736549427de8c41e5460f38"
+    },
+    {
+      "path": "qa-current/training-damage-protocol-wip01-run.log.result.json",
+      "bytes": 288,
+      "sha256": "dc11ef65259be713a9c40313855a5c4792e92d9d1db5af8bc532c56fd98afc39"
+    },
+    {
+      "path": "qa-current/training-damage-protocol-wip01-build.log",
+      "bytes": 434,
+      "sha256": "334d52ff1fcef49908b8e910ae12ff0f5eb4a260ffad75b7133883a8b60540c0"
+    },
+    {
+      "path": "qa-current/training-damage-protocol-wip01-build.log.result.json",
+      "bytes": 384,
+      "sha256": "648c760690b0a9e7efdbee5da4d53e309431ba6157d3e7c020422cf4d48261be"
+    },
+    {
+      "path": "qa-current/training-damage-health-bridge02-run.log.result.json",
+      "bytes": 488,
+      "sha256": "27efddda1d542a22f896cf7fccaf54bbea23066e445432c9efc6e2fa1e4ae575"
+    },
+    {
+      "path": "qa-current/training-damage-health-bridge02-build.log.result.json",
+      "bytes": 387,
+      "sha256": "fa7f22306659710629aa5235f271094ba1c0b206e17965411526912bde11c7b8"
+    },
+    {
+      "path": "qa-current/training-damage-health-bridge02-run.log",
+      "bytes": 21016,
+      "sha256": "92c7c20feb54e7f7855434faa332e3171d216c7888ecca221a063a6411fa69d2"
+    },
+    {
+      "path": "qa-current/training-damage-health-bridge02-build.log",
+      "bytes": 1435,
+      "sha256": "8ac03efdc552558221a929600355e2110f9d6732a3f8fc237bf7ec763826aec4"
+    },
+    {
+      "path": "qa-current/training-damage-full-host01-build.log",
+      "bytes": 30399,
+      "sha256": "7fc05f86eb1ad27fa5216f467584404be623e77f894cd3f3b26ee9ecd49ae648"
+    },
+    {
+      "path": "qa-current/training-damage-full-host01-result-pins.json",
+      "bytes": 1198,
+      "sha256": "5e0ea1c37f5cf55dfded444f9b5969629a5b6762fcb67e5c58a9652b618ab686"
+    },
+    {
+      "path": "qa-current/training-damage-full-host01-build.log.result.json",
+      "bytes": 416,
+      "sha256": "2c3134a01ae1ca5fb2d03c41726f01231d48b8e609a5863f347c8ca45a5fa324"
+    },
+    {
+      "path": "qa-current/training-damage-full-client01-result-pins.json",
+      "bytes": 1705,
+      "sha256": "4d1fa4580b02e3d89569b024860e02d37b2deda4d0f37b228dbefbb38bb6e70a"
+    },
+    {
+      "path": "qa-current/training-damage-full-client01-build.log.result.json",
+      "bytes": 394,
+      "sha256": "6645f665495d7848aa2b117dd3e9e817bfc02960d9ca4f7f7a6f2f4e703da718"
+    },
+    {
+      "path": "qa-current/training-damage-full-client01-build.log",
+      "bytes": 956,
+      "sha256": "5a217e958a894778820b113a594406e8f190cd9e87ad5486aa712d6b4e26ec2a"
+    },
+    {
+      "path": "qa-current/training-damage-codecs-pure-result.json",
+      "bytes": 580,
+      "sha256": "9e8cee570905fcad79282e719d6396b8fdd6989acee553fbd70eb1ac52682b18"
+    },
+    {
+      "path": "qa-current/training-damage-launch01-tests/Language-result.json",
+      "bytes": 88562,
+      "sha256": "a7ea38c8061ee1b426dc3e8f9cc377a6f5e9acae7aa77ff44f75fddd3fcb6427"
+    },
+    {
+      "path": "qa-current/training-damage-launch01-tests/Namespace-run.log.result.json",
+      "bytes": 652,
+      "sha256": "7173e5538fe7fbcc1207bce76b3e5433772a76efeafc47dfb008ac1d17d32b30"
+    },
+    {
+      "path": "qa-current/training-damage-launch01-tests/Namespace-result.json",
+      "bytes": 2198,
+      "sha256": "5d02b039484b6096cfcff96386ed80ce388dee70cdc57542a00c4b8e28821cf7"
+    },
+    {
+      "path": "qa-current/training-damage-launch01-tests/Language-run.log.result.json",
+      "bytes": 649,
+      "sha256": "7ecf381fae729d7148fa0c20a3de64ed72213a4cb6add15789408a0dc6c3ecea"
+    }
+  ],
+  "finalStoreSafeSummary": {
+    "status": "FROZEN_V1_STORE_CORE_API_PASS_NOT_ACTUAL_MAIN",
+    "schema": 14,
+    "profile": "NEW-all31-ordinary-training-damage-fresh-v1",
+    "damagePolicySha256": "ee696328dac2844b31d3726bff5d14db4ab79755cdac35f27ed3d049ae8e9b13",
+    "sourceManifestSha256": "238d4f6a3d96cfcc709b02a0b54ef6606271d63d6888fadb4576b9470e8ebca1",
+    "logs": [
+      {
+        "path": "qa-current/training-damage-store-api04-run.log",
+        "sha256": "cb5245227fbf90fd308c9a2a40ac09ab79cc26ea95088870c2a872413057942f",
+        "checks": 149,
+        "expectedSequence": null,
+        "filesVerified": null
+      },
+      {
+        "path": "qa-current/training-damage-legacy-schema12-wip04-run.log",
+        "sha256": "b2a7f58e0fb1a69d5a1886ed3681a01a46411767d9301bdd3ffbe3c5433afb76",
+        "checks": 6,
+        "expectedSequence": 155,
+        "filesVerified": 322
+      },
+      {
+        "path": "qa-current/training-damage-legacy-schema13-wip04-run.log",
+        "sha256": "364eefbce675592c40b2e0c465168cc62b314b0835861eb63ed2d7082d4264c0",
+        "checks": 6,
+        "expectedSequence": 7,
+        "filesVerified": 19
+      },
+      {
+        "path": "qa-current/training-damage-store-carry04-run.log",
+        "sha256": "b9a6697c092474dadff3b88d6fe28bc7cc1f7ed04b0b8d702dcb50715998aae4",
+        "checks": 21,
+        "expectedSequence": null,
+        "filesVerified": null
+      }
+    ],
+    "totalChecks": 182,
+    "sourceStageEquality": "All 11 final overlay source hashes equal actual WIP04 runtime stage; directory name wip01 does not identify its current bytes",
+    "scope": [
+      "real Store immutable publication and complete adjacent-root history recovery",
+      "synthetic trusted world/contact/geometry/clock Core APIs",
+      "25 and 27 clipping including 19/21/23 last hit",
+      "same-sequence replay and post-capture equipment CAS rejection",
+      "7 publication faults with unknown latch/reopen",
+      "rehashed latest/nonlatest proof, combat/noncombat unconsumed death, inactive-map Genesis rejected",
+      "complete original schema12 E5 and schema13 B7 only Open/Read; 322/19 original file hashes unchanged",
+      "new14 Move/new-map Genesis/Resume/generic quest/level/player death/revive API carry"
+    ],
+    "notCovered": [
+      "actual fresh Creator/NPC/Attack/Main",
+      "real elapsed respawn time or collision gameplay",
+      "original GS damage formula",
+      "new-profile actual long quest flow"
+    ],
+    "priorCheckpoints": {
+      "wip01": {
+        "apiChecks": 117
+      },
+      "wip02": {
+        "apiChecks": 146,
+        "totalChecks": 179
+      },
+      "wip03": "not executed"
+    },
+    "peer": [
+      "next-training-damage-host/store-core-source-peer-review.json",
+      "audit_frozen_submission wip04 SOURCE_PASS manifest436dbc99"
+    ]
+  }
+}

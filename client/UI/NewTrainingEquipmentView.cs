@@ -31,8 +31,8 @@ public partial class NewTrainingEquipmentView:Control
   generation=viewGeneration;Visible=visible;if(!visible){readAction=null;prepareAction=null;confirmAction=null;closeAction=null;return;}
   long own=generation;
   readAction=()=>{if(own==generation)refresh();};prepareAction=a=>{if(own==generation)prepare(a);};confirmAction=()=>{if(own==generation)confirmCallback();};closeAction=()=>{if(own==generation)closeCallback();};
-  body.Text="服务端登记持有与武器位；客户端据已确认状态显示原资源水火棍，不改变伤害或属性，不代表原GS装备规则。"+"\n总持有包括已装备的同一件物品；卸下不会新增物品。\n"+
-   (snapshot is null?"状态未确认，不允许领取或装备。":$"水火棍（1009） · 总持有 {snapshot.OwnedQuantity}\n武器登记：{(snapshot.Equipped?"已装备（同一件，占用1）":"未装备")}\n一次训练领取：{(snapshot.Claimed?"已领取，不可重复":"未领取")}\n服务端确认存档版本 {snapshot.StoreRevision}")+"\n\n"+status;
+  body.Text="NEW训练规则：空手基础25；装备水火棍基础27（18–36中值作为整次基础，非加27、非原GS公式）。最终伤害由服务端决定，末击不超过剩余HP。"+"\n总持有包括已装备的同一件物品；卸下不会新增物品。\n"+
+   (snapshot is null?"状态未确认，不允许领取或装备。":$"水火棍（1009） · 总持有 {snapshot.OwnedQuantity}\n武器登记：{(snapshot.Equipped?"已装备（同一件，占用1）":"未装备")}\n一次训练领取：{(snapshot.Claimed?"已领取，不可重复":"未领取")}\n原物品资料：外功 {snapshot.SourceWeaponMinimum}–{snapshot.SourceWeaponMaximum}\n服务端已确认 NEW实际基础：{snapshot.BaseDamage}\n服务端确认存档版本 {snapshot.StoreRevision}")+"\n\n"+status;
   read.Disabled=!canRead;claim.Disabled=!canClaim;equip.Disabled=!canEquip;unequip.Disabled=!canUnequip;confirm.Disabled=!canConfirm;
   confirm.Text="确认"+(pendingAction switch{NewTrainingEquipmentAction.Claim=>"领取一件水火棍",NewTrainingEquipmentAction.Equip=>"装备这一件",NewTrainingEquipmentAction.Unequip=>"卸下这一件",_=>"本次操作"});
  }

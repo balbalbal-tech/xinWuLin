@@ -19,7 +19,7 @@ public static class NewConfiguredWorldEntry
             QuestStoreDurability.PrepareNewDirectory(parent);
             QuestStoreDurability.SyncDirectory(parent);QuestStoreDurability.SyncDirectory(ancestor);
         }
-        string child=Path.Combine(parent,"ordinary-training-equipment-v1");
+        string child=Path.Combine(parent,"ordinary-training-damage-v1");
         QuestStoreDurability.EnsureSupportedRoot(child);return child;
     }
     public const string FieldSaveOption="--configured-world-field-save-profile",FieldConfigurationOption="--configured-world-field-ai-config";
@@ -118,7 +118,7 @@ public static class NewConfiguredWorldEntry
             // Separate fresh namespace: never open, migrate, delete or fall back to the old directory.
             var trainingDirectory=PrepareTrainingDirectory(options.Save);
             using var lobby=NewOrdinaryCharacterDirectoryBootstrap.OpenOrCreate(trainingDirectory,factory);
-            Console.WriteLine($"NEW schema13 training character directory (fresh namespace; old characters are not listed) listening 127.0.0.1:{options.Port}; no automatic character creation; selected fresh characters start map {start}; existing roots are never imported.");
+            Console.WriteLine($"NEW schema14 training damage character directory (fresh namespace; old characters are not listed) listening 127.0.0.1:{options.Port}; no automatic character creation; selected fresh characters start map {start}; existing roots are never imported.");
             bool healthy=await NewOrdinaryCharacterLobbyHost.RunOwnedAsync(options.Port,lobby.Directory,catalog,population,travel,npcSource,stop.Token,options.NpcStatusEnabled,options.InventoryReadEnabled);
             return healthy?0:1;
         }

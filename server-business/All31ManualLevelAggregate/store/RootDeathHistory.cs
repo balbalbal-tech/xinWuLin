@@ -23,8 +23,8 @@ public sealed partial class FreshCombatQuestStore
    var old=before.After;var after=m.After;
    if(m.BeforeCheckpoint!=NewCombatPolicy.Hash(old)||m.BeforeRevision!=old.Revision||after.Revision!=old.Revision+1||after.InstanceId!=old.InstanceId||after.MapEpoch!=old.MapEpoch||after.CharacterId!=old.CharacterId||after.MapId!=old.MapId||after.RuntimeMapId!=old.RuntimeMapId||after.RegistrySha256!=old.RegistrySha256||after.MapSubsetSha256!=old.MapSubsetSha256||after.PolicyId!=old.PolicyId||after.Targets.Length!=old.Targets.Length||m.ObservedAtMilliseconds<before.ObservedAtMilliseconds||m.ObservedAtMilliseconds<Math.Max(0,old.LastAcceptedAttackAtMilliseconds))throw Conflict("generic_death_history_before_cas");
    var changed=Enumerable.Range(0,after.Targets.Length).Where(i=>after.Targets[i]!=old.Targets[i]).ToArray();if(changed.Length!=1||after.Targets[changed[0]].Identity.EntityId!=receipt.EntityId)throw Conflict("generic_death_history_target_delta");
-   var was=old.Targets[changed[0]];int damage=Math.Min(was.Hp,NewCombatPolicy.Damage);
-   if(was.Hp<=0||was.Hp>NewCombatPolicy.Damage||m.Damage!=damage||target!=was with{Hp=0,Revision=was.Revision+1,DiedAtMilliseconds=m.ObservedAtMilliseconds}||after.LastAcceptedAttackAtMilliseconds!=m.ObservedAtMilliseconds||old.LastAcceptedAttackAtMilliseconds>=0&&m.ObservedAtMilliseconds-old.LastAcceptedAttackAtMilliseconds<750||previous.Position!=saved.Position)throw Conflict("generic_death_history_zero_crossing");
+   var was=old.Targets[changed[0]];int baseDamage=saved.Profile==TrainingDamageProfile?ValidateHistoricalDamageBinding(previous,m):NewCombatPolicy.Damage;int damage=Math.Min(was.Hp,baseDamage);
+   if(was.Hp<=0||was.Hp>baseDamage||m.Damage!=damage||target!=was with{Hp=0,Revision=was.Revision+1,DiedAtMilliseconds=m.ObservedAtMilliseconds}||after.LastAcceptedAttackAtMilliseconds!=m.ObservedAtMilliseconds||old.LastAcceptedAttackAtMilliseconds>=0&&m.ObservedAtMilliseconds-old.LastAcceptedAttackAtMilliseconds<750||previous.Position!=saved.Position)throw Conflict("generic_death_history_zero_crossing");
    if(IsOrdinaryLifeProfile(saved.Profile))
    {
     // Ordinary kills are validated against the exact historical owner/target pose root,
@@ -32,7 +32,7 @@ public sealed partial class FreshCombatQuestStore
     if(previous.Profile!=saved.Profile||previous.SchemaVersion!=SchemaFor(saved.Profile,true)||saved.SchemaVersion!=SchemaFor(saved.Profile,true))throw Conflict("generic_ordinary_death_history_profile");
     ValidateOrdinaryPoseShape(previous.OrdinaryPoses??throw Conflict("generic_ordinary_death_history_pose"),previous.Profile,old);
     ValidateOrdinaryHitHistory(directory,previous,saved);
-    ValidateReceiptShape(m,false,ordinary:true);
+    ValidateReceiptShape(m,false,ordinary:true,trainingDamage:saved.Profile==TrainingDamageProfile);
    }
    else
    {

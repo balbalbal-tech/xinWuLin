@@ -24,8 +24,12 @@ public partial class NewConfiguredWorldMain
     field.Scope.ConnectionGeneration==fieldAiServerGeneration&&field.Scope.MapId==p.ClientMapId&&field.Scope.MapEpoch==p.MapEpoch&&
     field.Scope.InstanceId==all31Client.InstanceId&&field.WorldRevision<=p.Revision)
    {hp=field.Hp;maxHp=field.MaxHp;}
+   NewCharacterTrainingDamageRead? damage=null;
+   if(trainingEquipmentNegotiated&&TrainingEquipmentContext is{} equipmentContext&&equipmentContext.Owner.CharacterId==ledger.Scope.CharacterId&&
+    !trainingEquipment.OutcomeUnknown&&!trainingEquipment.Faulted&&!trainingEquipment.ConfirmPending&&trainingAppearance.ConfirmedFor(equipmentContext) is{} equipment)
+    damage=new(equipment.OwnedQuantity,equipment.Equipped,equipment.BaseDamage,equipment.SourceWeaponMinimum,equipment.SourceWeaponMaximum,equipment.DamagePolicySha256);
    var snapshot=new NewConfiguredCharacterReadSnapshot(new(connection,generation,lease.Generation,ledger.Scope.CharacterId,
-    guideServerGeneration,p.ClientMapId,p.MapEpoch),ledger.DerivedLevel,ledger.Earned,ledger.Spent,ledger.Available,hp,maxHp);
+    guideServerGeneration,p.ClientMapId,p.MapEpoch),ledger.DerivedLevel,ledger.Earned,ledger.Spent,ledger.Available,hp,maxHp,damage,trainingEquipmentNegotiated);
    return snapshot.Valid?snapshot:null;
   }
  }
