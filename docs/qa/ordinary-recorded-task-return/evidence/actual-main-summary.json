@@ -1,0 +1,196 @@
+{
+  "windows": [
+    {
+      "phase": "R",
+      "name": "recorded-task-return-prepare-01",
+      "source": "Successful quest-navigation-main-01 full110",
+      "mainPassed": true,
+      "mainChecks": 51,
+      "mainSeconds": 36.709,
+      "jointPassed": true,
+      "jointChecks": 26,
+      "hostExit": 0,
+      "observerComplete": true,
+      "outgoingOpcodeCounts": {
+        "63059": 2,
+        "63000": 1,
+        "63007": 20,
+        "63065": 2,
+        "63022": 4,
+        "63031": 10,
+        "63008": 1,
+        "63037": 1,
+        "63045": 4,
+        "63002": 1,
+        "63004": 1
+      },
+      "guideOperations": {
+        "0": 3,
+        "3": 1
+      },
+      "taskOperations": {
+        "0:": 1,
+        "1:Talk": 1,
+        "2:Talk": 1,
+        "3:": 1
+      },
+      "equipmentOperations": {
+        "0": 2
+      },
+      "rootMarkers": [
+        {
+          "label": "reconnect-before-read",
+          "sequence": 112,
+          "aggregateSha256": "de6cd8ad50e1534c7f8f3e69dc33d4e7fadbb7863911788c95d87ae0be8b8994"
+        },
+        {
+          "label": "quest1204-Ready",
+          "sequence": 113,
+          "aggregateSha256": "175f03e98bd18d26dcae3bb1a522e3ea00e1c37845f1dd2d2d4f5471f6c87d3a"
+        },
+        {
+          "label": "new-real-Ready-before-normal-guide",
+          "sequence": 113,
+          "aggregateSha256": "175f03e98bd18d26dcae3bb1a522e3ea00e1c37845f1dd2d2d4f5471f6c87d3a"
+        },
+        {
+          "label": "Ready-preparation-terminal-map3",
+          "sequence": 115,
+          "aggregateSha256": "618dbe61c708c4328c5e87e3576378dd37395b51f445d5397c9e938026e1aac2"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "qa-current/recorded-task-return-prepare-01/main-result.json",
+          "bytes": 278300,
+          "sha256": "f876abe54f2e61f5ac1798f9cabb5ec59d9eb8622f98ed7bd98b07e0fc8fb844"
+        },
+        {
+          "path": "qa-current/recorded-task-return-prepare-01/joint-gate.json",
+          "bytes": 1613,
+          "sha256": "b3cf5de8811931dc8fe30d31edc17b185a329e24f0beeae39713cf42acab885c"
+        },
+        {
+          "path": "qa-current/recorded-task-return-prepare-01/traffic-observer.json",
+          "bytes": 172316,
+          "sha256": "59e37b1dc0e6daac8e471a40d00efa3972cbf815a585cd0310c23a09603fbcca"
+        },
+        {
+          "path": "qa-current/recorded-task-return-prepare-01/host-terminal.json",
+          "bytes": 101,
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "qa-current/recorded-task-return-prepare-01/replay-inputs.json",
+          "bytes": 657,
+          "sha256": "586dda44be3ba9e6c17dcdf75d04b1571fe51f3f5756d3d1150c667965ede295"
+        },
+        {
+          "path": "qa-current/recorded-task-return-prepare-01/postcopy-budget.json",
+          "bytes": 151,
+          "sha256": "9763f792e7de3a751c16673d0507fd7831a4ebb31ebd8e4a27dc592269bf3f2c"
+        }
+      ]
+    },
+    {
+      "phase": "N",
+      "name": "recorded-task-return-main-01",
+      "source": "Successful recorded-task-return-prepare-01 full115",
+      "mainPassed": true,
+      "mainChecks": 47,
+      "mainSeconds": 34.24,
+      "jointPassed": true,
+      "jointChecks": 21,
+      "hostExit": 0,
+      "observerComplete": true,
+      "outgoingOpcodeCounts": {
+        "63059": 2,
+        "63000": 1,
+        "63007": 20,
+        "63065": 2,
+        "63031": 4,
+        "63067": 2,
+        "63004": 1,
+        "63022": 1,
+        "63002": 1
+      },
+      "guideOperations": {
+        "0": 1
+      },
+      "taskOperations": {},
+      "equipmentOperations": {
+        "0": 2
+      },
+      "rootMarkers": [
+        {
+          "label": "reconnect-before-read",
+          "sequence": 117,
+          "aggregateSha256": "790f177a69cae41e11c95eb3ccb6c8aa84f07b5f4fb033f82b660e054e334087"
+        },
+        {
+          "label": "before-visible-navigation-journal",
+          "sequence": 117,
+          "aggregateSha256": "790f177a69cae41e11c95eb3ccb6c8aa84f07b5f4fb033f82b660e054e334087"
+        },
+        {
+          "label": "after-visible-navigation-journal",
+          "sequence": 117,
+          "aggregateSha256": "790f177a69cae41e11c95eb3ccb6c8aa84f07b5f4fb033f82b660e054e334087"
+        },
+        {
+          "label": "navigation-arrived",
+          "sequence": 119,
+          "aggregateSha256": "da22e29641ae33903c11de1eb161d3690d6c415f0e6f994ada3f057f5e5e4934"
+        },
+        {
+          "label": "navigation-quiet",
+          "sequence": 119,
+          "aggregateSha256": "da22e29641ae33903c11de1eb161d3690d6c415f0e6f994ada3f057f5e5e4934"
+        },
+        {
+          "label": "navigation-terminal-map1-Ready1",
+          "sequence": 119,
+          "aggregateSha256": "da22e29641ae33903c11de1eb161d3690d6c415f0e6f994ada3f057f5e5e4934"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "qa-current/recorded-task-return-main-01/main-result.json",
+          "bytes": 240547,
+          "sha256": "3b422dfed788a45c1e2017f35cd5a38106b7fa489cdc85532cc477c4ed1ead31"
+        },
+        {
+          "path": "qa-current/recorded-task-return-main-01/joint-gate.json",
+          "bytes": 1432,
+          "sha256": "1989d13310f7509bcd41a45b973f2648a48290e9d2d4f403a50e74af273a6ea8"
+        },
+        {
+          "path": "qa-current/recorded-task-return-main-01/traffic-observer.json",
+          "bytes": 160593,
+          "sha256": "db8d6dfee5804f0f3eb734d59895cb655b605e0aa29ab2b05eabccd145a141bb"
+        },
+        {
+          "path": "qa-current/recorded-task-return-main-01/host-terminal.json",
+          "bytes": 101,
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "qa-current/recorded-task-return-main-01/replay-inputs.json",
+          "bytes": 657,
+          "sha256": "586dda44be3ba9e6c17dcdf75d04b1571fe51f3f5756d3d1150c667965ede295"
+        },
+        {
+          "path": "qa-current/recorded-task-return-main-01/postcopy-budget.json",
+          "bytes": 150,
+          "sha256": "7c353e1628ad5750e52d9ff92c65229ba9092f8075d1ff17a9333a7bacff59a4"
+        }
+      ]
+    }
+  ],
+  "actualScope": "R normal existing verifier13421 Inspect/Talk/one1204200ACK -> same1204 Ready1, then original guide1to3. N explicit original journal Ready navigation, original guide3to1, fresh hidden Ready Read and verifier13421 native approach stop.",
+  "RPreparationNotReadonly": true,
+  "NZeroNpcTaskExecution": true,
+  "allWindowsZeroSubmitRewardAttackEquipmentMutation": true,
+  "only1204Actual": "Other four AwaitingSubmit quests are synthetic helper/source checks, not actual quest/career eligibility.",
+  "publicCodecBoundary": "Safe owner-shape is not independent identity authority; actual Main and Store jointly prove admitted owner and source. No Guide63023 reply pairing claimed."
+}

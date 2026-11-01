@@ -1,0 +1,99 @@
+{
+  "scope": "Three Client-only source changes; no Host/Shared/Store/Core/schema authority changes",
+  "sourceManifest": {
+    "path": "next-recorded-task-return-client/source-manifest.json",
+    "bytes": 1988,
+    "sha256": "9412fdb934ac5f503586c449ef7c9d057c6e518a5a8c8de4ce8f2a1ffd4f462b"
+  },
+  "sourceCheckpoint": {
+    "path": "qa-current/recorded-task-return-final-source-checkpoint/CHECKPOINT.json",
+    "bytes": 1443629,
+    "sha256": "ea278cb68dc0f965e919c2f1f69f6fcf0a96a753cea5593887c5421969b419f0"
+  },
+  "outputs": {
+    "host": {
+      "path": "qa-current/recorded-task-return-candidate/server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll",
+      "bytes": 16974848,
+      "sha256": "f05b2e331b8dabcff342a06aa4735b4793815be7d7960414707b8f1dda6145e0"
+    },
+    "hostShared": {
+      "path": "qa-current/recorded-task-return-candidate/server-business/Online/bin/Debug/net8.0/Jianxia2.Shared.dll",
+      "bytes": 3324928,
+      "sha256": "5f757851c021be8ce38d3c2cb30658a85eb5897c8d9a68cbcbd2c070897aec51"
+    },
+    "store": {
+      "path": "qa-current/recorded-task-return-candidate/server-business/Online/bin/Debug/net8.0/All31ManualLevelAggregate.dll",
+      "bytes": 266752,
+      "sha256": "584daeaf1d34f46d8ff8a2ee81f04908344f6ba29b120f25a27963a3cbc11ff4"
+    },
+    "core": {
+      "path": "qa-current/recorded-task-return-candidate/server-business/Online/bin/Debug/net8.0/All31Combat.dll",
+      "bytes": 103936,
+      "sha256": "8a1291ff804332045e630568bfc399adc8a14cb55e4566f3614fc58bc7d9f158"
+    },
+    "client": {
+      "path": "qa-current/recorded-task-return-candidate/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 18667008,
+      "sha256": "1f948c8c3536323c7e95e33f67cb4d8ecffd000a3d8c0c3881dd88a3b95c9e0d"
+    },
+    "clientShared": {
+      "path": "qa-current/recorded-task-return-candidate/client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll",
+      "bytes": 3324928,
+      "sha256": "42f031796160515967e568145dcddc381412b93550985b3c3383b7f915927dad"
+    }
+  },
+  "hostStoreCoreBytesUnchanged": true,
+  "actualSharedBytesEqual": false,
+  "independentBaseUntouched": true,
+  "sharedCompatibility": {
+    "path": "qa-current/recorded-task-return-shared-compatibility-limited.json",
+    "bytes": 69788,
+    "sha256": "de134879516cf1c0f268bc765fcc7ebd97f64bcf6a0ee81571cdbfbb35e79911"
+  },
+  "stageBoundary": "Independent recorded-task-return-candidate copied from unchanged successful navigation base; new1f948/42f outputs never substitute prior d9a5/5f evidence.",
+  "fullClient": {
+    "seconds": 112.23,
+    "evidence": {
+      "path": "qa-current/recorded-task-return-full-client01-build.log.result.json",
+      "bytes": 387,
+      "sha256": "b886ad1a8ec93d76f9e7464a8451d4774f7cd7dfe92ed0095e388a2e81027421"
+    }
+  },
+  "pure": {
+    "passed": true,
+    "checks": 184,
+    "scope": "Synthetic actual Intent and JournalState; lifetime/owner/single-flight/monotonic gates and cancellation do not establish actual cancellation gameplay coverage",
+    "inputs": {
+      "path": "next-recorded-task-return-client/pure-input-manifest.json",
+      "bytes": 1326,
+      "sha256": "0e856456be89758359df37587ca9a4bd2bf07f9e42a2e8454a883a594ce3bbd0"
+    },
+    "checkpoint": {
+      "path": "qa-current/recorded-task-return-pure01-checkpoint/MANIFEST.json",
+      "bytes": 1150,
+      "sha256": "7d4ebb3d2bf40d21ea279707955a4a8d19d7b72d91cb48a44eb132a87f9c2754"
+    },
+    "result": {
+      "path": "qa-current/recorded-task-return-pure01-checkpoint/RESULTS.json",
+      "bytes": 215,
+      "sha256": "a0dd788090ee4249c71a6ef805977c8d55c3cd84e857821512c2b0324c2d7e9e"
+    },
+    "run": {
+      "path": "qa-current/recorded-task-return-pure01-run.log",
+      "bytes": 7458,
+      "sha256": "d9ad2f452179e8b84ccd8817e5e08b5b535506fbc08a38850c394384707e44fa"
+    }
+  },
+  "smallProbeBuilds": [
+    {
+      "path": "qa-current/recorded-task-return-probe-r-preflight-build.log.result.json",
+      "bytes": 492,
+      "sha256": "8d66902dfc10a68628802e224073cb6ec3adc98de009cdc6f9611b20884417d3"
+    },
+    {
+      "path": "qa-current/recorded-task-return-probe-n-preflight-build.log.result.json",
+      "bytes": 492,
+      "sha256": "ba0cb59280e4ab198c3ade91db05bf1892fff5a622b22f6be5de11a78316dba3"
+    }
+  ]
+}

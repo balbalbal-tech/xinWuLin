@@ -17,21 +17,37 @@ public partial class NewConfiguredWorldMain
    var lease=connection.CaptureReceiveLease();return lease.CanDrain?new(connection,generation,lease.Generation,new(c.CharacterId,guideServerGeneration,p.ClientMapId,p.MapEpoch,p.Revision,life.LifeSequence)):null;
   }
  }
+ NewTalkFamilyDisplayNpc? ResolveRecordedTaskNavigationTarget(NewRecordedQuestLogRow row,out string source)
+ {
+  source="";NewTalkFamilyDisplayNpc? npc=null;
+  if(defaultGuide1206Binding is not{} binding)return null;
+  if(row.QuestId is 1204 or 1207){var d=binding.FourTaskPresentation.TalkInput.Definitions.SingleOrDefault(x=>x.QuestId==row.QuestId);if(d is not null){source=d.SourceSha256;npc=d.Verifier;}}
+  else if(row.QuestId is 1205 or 1208){var d=binding.FourTaskPresentation.KillDefinitions.SingleOrDefault(x=>x.QuestId==row.QuestId);if(d is not null){source=d.SourceSha256;npc=d.Verifier;}}
+  else if(row.QuestId==1206){var d=binding.GuideDefinitions.SingleOrDefault(x=>x.QuestId==row.QuestId);if(d is not null){source=d.SourceSha256;npc=d.Verifier;}}
+  if(npc is null||!NewRecordedTaskNavigationIntent.Row(row,source)||npc.MapId!=1)return null;
+  // Exact compiled source verifiers, not a prototype-only target or task authority.
+  return row.QuestId switch
+  {
+   1204 or 1205 when npc is{EntityId:100013421,SpawnId:13421,PrototypeId:1003,SourceSha256:"5b0f13baf1c6ff6fd3c7534e6d85d0a3616033a5b3e2a76fde0ed018deb5d762"}=>npc,
+   1206 when npc is{EntityId:100013548,SpawnId:13548,PrototypeId:1067,SourceSha256:"67b43b9122fb5dc96479ac8d2cf5a0bc1ae2c7ff412d29c4f8134e122554dc94"}=>npc,
+   1207 or 1208 when npc is{EntityId:100013422,SpawnId:13422,PrototypeId:1004,SourceSha256:"dca16f42426c2d869d30af10d40f00f0456e2fb669eda83ba31ed2915cb09b65"}=>npc,
+   _=>null
+  };
+ }
  bool CanNavigateRecordedTask(NewRecordedQuestLogReply reply,NewRecordedQuestLogRow row)
  {
-  if(RecordedQuestJournalContext is not{} owner||!ReferenceEquals(recordedQuestLog.Display(owner),reply)||recordedQuestLog.Pending||DefaultGenericMutationUnknown||trainingEquipment.OutcomeUnknown||trainingEquipment.MutationPending||trainingEquipment.Faulted||GenericTalkOpen||questClient.IsOpen||quest1202.IsOpen||guide1203.IsOpen||manualLevel.IsOpen||npcClient.Pending is not null||commandRevision is not null||queuedMove is not null||defaultGuide1206Binding is null)return false;
-  var definition=defaultGuide1206Binding.FourTaskPresentation.TalkInput.Definitions.SingleOrDefault(x=>x.QuestId==1204);
-  return definition is not null&&NewRecordedTaskNavigationIntent.Row(row,definition.SourceSha256)&&definition.Verifier is{MapId:1,EntityId:100013421,SpawnId:13421,PrototypeId:1003,SourceSha256:"5b0f13baf1c6ff6fd3c7534e6d85d0a3616033a5b3e2a76fde0ed018deb5d762"}&&reply.Scope?.DeploymentSha256==defaultGuide1206Binding.DeploymentIdentity;
+  if(RecordedQuestJournalContext is not{} owner||!ReferenceEquals(recordedQuestLog.Display(owner),reply)||!reply.Rows.Contains(row)||recordedQuestLog.Pending||DefaultGenericMutationUnknown||trainingEquipment.OutcomeUnknown||trainingEquipment.MutationPending||trainingEquipment.Faulted||GenericTalkOpen||questClient.IsOpen||quest1202.IsOpen||guide1203.IsOpen||manualLevel.IsOpen||npcClient.Pending is not null||commandRevision is not null||queuedMove is not null||defaultGuide1206Binding is null)return false;
+  return ResolveRecordedTaskNavigationTarget(row,out _) is not null&&reply.Scope?.DeploymentSha256==defaultGuide1206Binding.DeploymentIdentity;
  }
  void StartRecordedTaskNavigation(NewRecordedQuestLogReply reply,NewRecordedQuestLogRow row)
  {
   if(!CanNavigateRecordedTask(reply,row)||RecordedQuestJournalContext is not{} owner||position is not{} p)return;
-  var definition=defaultGuide1206Binding!.FourTaskPresentation.TalkInput.Definitions.Single(x=>x.QuestId==1204);
+  var target=ResolveRecordedTaskNavigationTarget(row,out string sourceSha);if(target is null)return;
   var choices=portals.Where(x=>x.Available&&x.Portal.SourceClientMapId==p.ClientMapId&&x.Portal.TargetClientMapId==1&&x.Portal.Rule=="NEW-configured-map-guide-network-v1"&&FieldPortalMemberAllowed(x.Portal)).ToArray();
   if(p.ClientMapId!=1&&choices.Length!=1){status.Text="NEW任务导航：当前没有唯一已准入的来源引路人；未发送传送。";return;}
   CancelRecordedTaskNavigation();
-  if(!taskNavigation.Start(owner,reply,definition.SourceSha256,defaultGuide1206Binding.DeploymentIdentity,p.ClientMapId==1?"":choices[0].Portal.Key))return;
-  taskNavigationTarget=definition.Verifier;
+  if(!taskNavigation.Start(owner,reply,sourceSha,defaultGuide1206Binding!.DeploymentIdentity,p.ClientMapId==1?"":choices[0].Portal.Key,row.QuestId))return;
+  taskNavigationTarget=target;
   taskNavigationOwnCall++;
   try
   {

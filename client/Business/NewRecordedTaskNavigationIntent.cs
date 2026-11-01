@@ -8,6 +8,7 @@ public sealed class NewRecordedTaskNavigationIntent(TimeProvider? time=null)
  public enum Phase { None, GuideApproach, TravelStarted, TravelAttempted, AwaitEntry, FreshRead, NpcApproach }
  public Phase Stage{get;private set;}
  public NewRecordedQuestJournalContext? Owner{get;private set;}
+ public NewRecordedQuestLogRow? SelectedFact{get;private set;}
  public string DefinitionSha{get;private set;}="";
  public string DeploymentSha{get;private set;}="";
  public string PortalKey{get;private set;}="";
@@ -18,12 +19,19 @@ public sealed class NewRecordedTaskNavigationIntent(TimeProvider? time=null)
  long started;
  public bool Active=>Stage!=Phase.None;
  public static bool Stable(NewRecordedQuestJournalContext a,NewRecordedQuestJournalContext b)=>ReferenceEquals(a.Transport,b.Transport)&&a.LocalGeneration==b.LocalGeneration&&a.ReceiveGeneration==b.ReceiveGeneration&&a.Owner.CharacterId==b.Owner.CharacterId&&a.Owner.ConnectionGeneration==b.Owner.ConnectionGeneration&&a.Owner.LifeSequence==b.Owner.LifeSequence;
- public static bool Row(NewRecordedQuestLogRow row,string source)=>row.QuestId==1204&&row.Primitive=="Talk"&&row.Category=="Accepted"&&row.Progress==0&&row.TargetCount==1&&!row.RewardReceiptVerified&&!row.ExecutionEnabled&&row.DefinitionSourceSha256==source;
- public void Cancel(){Stage=Phase.None;Owner=null;PortalKey="";ReadId=ReadView=0;Generation=checked(Generation+1);}
- public bool Start(NewRecordedQuestJournalContext owner,NewRecordedQuestLogReply reply,string source,string deployment,string portal)
+ public static bool Row(NewRecordedQuestLogRow row,string source)
  {
-  Cancel();if(!reply.Accepted||reply.ExecutionEnabled||reply.Scope is not{} scope||!NewRecordedQuestJournalClientState.SameEntry(owner,owner with{Owner=scope.Owner})||scope.Owner.WorldRevision>owner.Owner.WorldRevision||scope.DeploymentSha256!=deployment||reply.Rows.Count(x=>Row(x,source))!=1||owner.Owner.MapId!=1&&string.IsNullOrEmpty(portal))return false;
-  Owner=owner;DefinitionSha=source;DeploymentSha=deployment;PortalKey=portal;started=clock.GetTimestamp();Stage=owner.Owner.MapId==1?Phase.AwaitEntry:Phase.GuideApproach;return true;
+  string primitive=row.QuestId switch{1204 or 1207=>"Talk",1205 or 1208=>"Kill",1206=>"Guide",_=>""};
+  int target=primitive=="Kill"?3:1;
+  return primitive!=""&&row.Primitive==primitive&&row.TargetCount==target&&!row.RewardReceiptVerified&&!row.ExecutionEnabled&&row.DefinitionSourceSha256==source&&
+   (row.QuestId==1204&&row.Category=="Accepted"&&row.Progress==0||row.Category=="AwaitingSubmit"&&row.Progress==target);
+ }
+ static bool SameFact(NewRecordedQuestLogRow actual,NewRecordedQuestLogRow held)=>Row(actual,held.DefinitionSourceSha256)&&actual.QuestId==held.QuestId&&actual.Primitive==held.Primitive&&actual.Category==held.Category&&actual.Progress==held.Progress&&actual.TargetCount==held.TargetCount;
+ public void Cancel(){Stage=Phase.None;Owner=null;SelectedFact=null;PortalKey="";ReadId=ReadView=0;Generation=checked(Generation+1);}
+ public bool Start(NewRecordedQuestJournalContext owner,NewRecordedQuestLogReply reply,string source,string deployment,string portal,uint selectedQuestId=1204)
+ {
+  Cancel();if(!reply.Accepted||reply.ExecutionEnabled||reply.Scope is not{} scope||!NewRecordedQuestJournalClientState.SameEntry(owner,owner with{Owner=scope.Owner})||scope.Owner.WorldRevision>owner.Owner.WorldRevision||scope.DeploymentSha256!=deployment||reply.Rows.Count(x=>x.QuestId==selectedQuestId)!=1||reply.Rows.Count(x=>x.QuestId==selectedQuestId&&Row(x,source))!=1||owner.Owner.MapId!=1&&string.IsNullOrEmpty(portal))return false;
+  SelectedFact=reply.Rows.Single(x=>x.QuestId==selectedQuestId);Owner=owner;DefinitionSha=source;DeploymentSha=deployment;PortalKey=portal;started=clock.GetTimestamp();Stage=owner.Owner.MapId==1?Phase.AwaitEntry:Phase.GuideApproach;return true;
  }
  public bool Tick(NewRecordedQuestJournalContext current)
  {
@@ -52,7 +60,7 @@ public sealed class NewRecordedTaskNavigationIntent(TimeProvider? time=null)
  }
  public bool AcceptRead(NewRecordedQuestLogReply reply)
  {
-  if(Stage!=Phase.FreshRead||Owner is not{} owner||reply.RequestId!=ReadId||reply.ViewGeneration!=ReadView||!reply.Accepted||reply.ExecutionEnabled||reply.Scope is not{} scope||!NewRecordedQuestLogProtocol.SameEntry(owner.Owner,scope.Owner)||scope.DeploymentSha256!=DeploymentSha||reply.Rows.Count(x=>Row(x,DefinitionSha))!=1){Cancel();return false;}
+  if(Stage!=Phase.FreshRead||Owner is not{} owner||reply.RequestId!=ReadId||reply.ViewGeneration!=ReadView||!reply.Accepted||reply.ExecutionEnabled||reply.Scope is not{} scope||!NewRecordedQuestLogProtocol.SameEntry(owner.Owner,scope.Owner)||scope.DeploymentSha256!=DeploymentSha||SelectedFact is not{} held||reply.Rows.Count(x=>SameFact(x,held))!=1){Cancel();return false;}
   Stage=Phase.NpcApproach;return true;
  }
 }

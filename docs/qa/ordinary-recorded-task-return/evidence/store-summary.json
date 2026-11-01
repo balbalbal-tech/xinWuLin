@@ -1,0 +1,47 @@
+{
+  "R": {
+    "sourcePrefix": [
+      0,
+      110
+    ],
+    "terminal": 115,
+    "rootMarkers": 4,
+    "evidence": {
+      "path": "next-recorded-task-return-store-audit/prepare01-store-safe-summary.json",
+      "bytes": 4401,
+      "sha256": "546b600b209f5c6980b992cf302b5c87ade04a861c3430463f0b24b1cb821f15"
+    },
+    "commitClassification": {
+      "111": "Normal connection/map Resume",
+      "112": "Generic RootResume",
+      "113": "Unique legitimate Talk progression of the same accepted1204 instance: Active0 to Ready1; no Submit or reward",
+      "114": "Position-only checkpoint",
+      "115": "Actual map1 to existing map3 Travel with map Resume"
+    }
+  },
+  "N": {
+    "sourcePrefix": [
+      0,
+      115
+    ],
+    "terminal": 119,
+    "rootMarkers": 6,
+    "evidence": {
+      "path": "next-recorded-task-return-store-audit/main01-store-safe-summary.json",
+      "bytes": 4405,
+      "sha256": "85ae86e8234a88775ce9a4248eba1f7e306ab127389fa06f7ee72a75b2bafa1e"
+    },
+    "commitClassification": {
+      "116": "Normal connection/map Resume",
+      "117": "Generic RootResume; selected Ready fact preserved",
+      "118": "Actual map3 to existing map1 Travel with map Resume",
+      "119": "Navigation stop-only approach position checkpoint; no task mutation"
+    }
+  },
+  "facts": "R contains exactly one legitimate same-instance1204 Talk progress Active0 to Ready1, not Submit, no XP/reward. N preserves Ready1. Owned1009=1 empty slot, HP100/life1 and carried targets preserved. Move/Travel/Resume persist legitimately; N readonly refers to task authority/facts not whole-window zero root writes.",
+  "naturalRespawnObserved": {
+    "R": false,
+    "N": false
+  },
+  "noSyntheticPersistedState": true
+}

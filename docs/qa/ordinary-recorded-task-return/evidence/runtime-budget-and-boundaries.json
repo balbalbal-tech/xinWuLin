@@ -1,0 +1,80 @@
+{
+  "runtimeFreezes": [
+    {
+      "path": "next-task-return-runtime/prepare-runtime-freeze.json",
+      "bytes": 4380,
+      "sha256": "dc90034945634e89b0c3b629cb8fc78012d5bbf1d552aa0f775497bb5963a1b1"
+    },
+    {
+      "path": "next-task-return-runtime/main-runtime-freeze.json",
+      "bytes": 4388,
+      "sha256": "97eb62072aa75874ad84fc34a259dac2e349f92d791da32a41d54f4e98aa2243"
+    }
+  ],
+  "budgets": {
+    "navigationLifetimeSeconds": 60,
+    "mainSeconds": 85,
+    "engineSeconds": 90,
+    "fullClientSeconds": 300,
+    "smallBuildSeconds": 90,
+    "pureRunSeconds": 30,
+    "totalMiB": 6144,
+    "processMiB": 4096,
+    "postCopyFloorBytes": 8500000000,
+    "runtimeFloorBytes": 8000000000,
+    "nonResourceReserveBytes": 100000000
+  },
+  "noNewProductionAssets": true,
+  "newCodecTests": {
+    "journal12": {
+      "path": "qa-current/return-journal-codec-pure-result.json",
+      "bytes": 516,
+      "sha256": "ebc949e90d1c8f55c1b8f2b48f2f692c645d0e8419f0d09ce7bce55bf7907e82"
+    },
+    "talk11": {
+      "path": "qa-current/return-talk-codec-pure.json",
+      "bytes": 1226,
+      "sha256": "0eae29bf8276cac3aa768d4f75effce9d4cdba24570346c176757fb37f359014"
+    },
+    "equipmentGuide12": {
+      "path": "qa-current/return-equipment-codecs-pure-result.json",
+      "bytes": 580,
+      "sha256": "a391fc68d0a99175e10a311327b0906aa7f7d3511d7121d8a57bbcbecef8bb4c"
+    },
+    "inputs": {
+      "path": "qa-current/return-codec-inputs01.json",
+      "bytes": 2289,
+      "sha256": "7d2c426fb9c18b7c5c9237b652bf7d671da92865729a9d016c46461a741a1017"
+    }
+  },
+  "history": [
+    "Original strict Shared Compare01 failed normalized metadata equality and remains FAIL; separate exact limited compatibility showed only ModuleMVID plus16FieldRVA address columns (+8),17 changedbytes, with all21472 method/header/EH,16 staticvalues and resources equal.",
+    "263 Shared inputs and88 build config inputs equal; 88 consists of87 project/props/targets plus root NuGet.Config.",
+    "Old af2ed pure draft UNRUN; final0e856/31b7 ran184.",
+    "No failed actual R/N window in this slice; all prior unrelated failures remain unchanged."
+  ],
+  "comparisonEvidence": [
+    {
+      "path": "qa-current/recorded-task-return-shared-compare01-result.json",
+      "bytes": 1519,
+      "sha256": "21d2f7920717ed4ba1e77957f797879b055908c5ae2230cf7bf631eb1a42d685"
+    },
+    {
+      "path": "qa-current/recorded-task-return-metadata-diag01-result.json",
+      "bytes": 5111181,
+      "sha256": "6f94dacb54442e535c7c19bb36128ecdfbfb89cf7a4fed0c6e32846be90a3cf6"
+    },
+    {
+      "path": "qa-current/recorded-task-return-shared-compatibility-limited.json",
+      "bytes": 69788,
+      "sha256": "de134879516cf1c0f268bc765fcc7ebd97f64bcf6a0ee81571cdbfbb35e79911"
+    }
+  ],
+  "scopeLimits": [
+    "Pure uses exact oldShared5f757, actual newClientShared42f031/fixedHostShared5f757 has independently reviewed limited implementation compatibility; binaries are not identical.",
+    "Only1204Ready actual; no new Submit/Accept permission, no other4 actual or career3 fixture.",
+    "Original1204Active preserved by actual helper pure and unchanged earlier actual evidence, not rerun this newClient Active Main matrix.",
+    "No actual cancellation matrix or unknown-outcome retry; no31map sweep.",
+    "Headless CPU original UI/input/data observations; no GPU screenshot or Windows acceptance."
+  ]
+}
