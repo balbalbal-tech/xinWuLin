@@ -1,0 +1,214 @@
+{
+  "quest-E1-safe-summary.json": {
+    "status": "PASS",
+    "episode": "quest-E1-01",
+    "uiChecks": 301,
+    "commitChain": [
+      0,
+      74
+    ],
+    "boundaryHashVerified": true,
+    "terminalQuest": {
+      "id": 1204,
+      "transaction": "Accept",
+      "phase": "Active",
+      "sourceSha256": "4e36767a93789c4d8ee8530bb8699b30223c6f67e74d1a50fac28a60e0359f35"
+    },
+    "allCommits": {
+      "hp": 100,
+      "earned": 0,
+      "spent": 0,
+      "level": 1,
+      "upgradeReceiptCount": 0
+    },
+    "scope": "real map25 to1 and actual Accept; not reward, dialogue completion or upgrade proof"
+  },
+  "quest-E2-safe-summary.json": {
+    "status": "PASS",
+    "episode": "quest-E2-01",
+    "prefix0to74": "byte-identical to actual E1 terminal",
+    "commitChain": [
+      0,
+      79
+    ],
+    "allBoundaryHashesVerified": true,
+    "ready": {
+      "sequence": 78,
+      "operation": "Talk",
+      "phase": "Ready",
+      "progress": 1,
+      "earned": 0,
+      "rewardCount": 0
+    },
+    "completed": {
+      "sequence": 79,
+      "operation": "Submit",
+      "phase": "Completed",
+      "earned": 70,
+      "rewardCount": 1,
+      "rewardQuest": 1204,
+      "rewardExperience": 70
+    },
+    "terminal": {
+      "hp": 100,
+      "maxHp": 100,
+      "level": 1,
+      "spent": 0,
+      "available": 70,
+      "upgradeReceipts": 0,
+      "inventory": "unchanged empty"
+    },
+    "scope": "one actual Talk/Submit reward, no level-up claim"
+  },
+  "quest-E3-recovery-safe-summary.json": {
+    "status": "SAVE_RECOVERY_CONFIRMED_UI_WINDOW_FAILED",
+    "episode": "quest-E3-01",
+    "prefix0to79": "byte-identical to E2 terminal",
+    "chainRange": [
+      0,
+      147
+    ],
+    "terminalMapId": 25,
+    "terminalMapEpoch": 7,
+    "terminalAggregateSha256": "e7c717173c04e5f4999b9ce16cef3547cd32d9c9c7007bb8dfdec4fa43885ec0",
+    "terminal": {
+      "hp": 100,
+      "maxHp": 100,
+      "earned": 70,
+      "spent": 0,
+      "available": 70,
+      "level": 1,
+      "upgradeReceipts": 0,
+      "reward1204Count": 1,
+      "inventory": "unchanged empty"
+    },
+    "receiptPreservation": "same one reward as E2; no extra reward across all commits79..147",
+    "observedFailure": "Main disconnected waiting for destination roster after travel; overall UI test is failed, not retroactively PASS",
+    "safeNextAction": "reconnect from this exact terminal; do not repeat travel or quest mutation",
+    "sourceSchema": "unchanged schema12 profile"
+  },
+  "quest-E3R-safe-summary.json": {
+    "status": "PASS",
+    "episode": "quest-E3R-01",
+    "uiChecks": 17,
+    "prefix0to147": "byte-identical to failed E3 terminal",
+    "lastSequence": 149,
+    "confirmedReconnect": {
+      "map": 25,
+      "earned": 70,
+      "spent": 0,
+      "available": 70,
+      "level": 1,
+      "hp": 100,
+      "upgradeReceiptCount": 0
+    },
+    "scope": "independent real reconnect confirms committed travel; does not erase prior UI failure"
+  },
+  "quest-E4-safe-summary.json": {
+    "status": "PASS",
+    "episode": "quest-E4-01",
+    "uiChecks": 40,
+    "chainRange": [
+      0,
+      153
+    ],
+    "prefix0to149": "byte-identical to actual E3R terminal",
+    "openPrepare": {
+      "sequence": 152,
+      "rootUnchanged": true
+    },
+    "singleUpgrade": {
+      "sequence": 153,
+      "fromLevel": 1,
+      "toLevel": 2,
+      "cost": 10,
+      "earned": 70,
+      "spent": 10,
+      "available": 60,
+      "receiptCount": 1,
+      "sourceBinarySha256": "7966e93cca571e0a9601e0bf4e669813dd67a7eb2e27c0eb5bec4a2eaef415b9",
+      "sourceBinaryActualBytesVerified": true,
+      "policy": "NEW-explicit-single-level-deduction-v1-20261026"
+    },
+    "exactUpgradeRootDiff": [
+      "levelProgress",
+      "storeRevision"
+    ],
+    "unchanged": {
+      "playerLifeCompleteObject": true,
+      "hp": 100,
+      "maxHp": 100,
+      "inventory": true,
+      "questRewardReceipt": true,
+      "position": true,
+      "allOtherRootFields": true
+    },
+    "disabledUiRepeat": {
+      "sequence": 153,
+      "rootUnchanged": true,
+      "limitation": "client disabled repeat; not a second wire Confirm or server replay-rejection test"
+    },
+    "notProven": [
+      "10s capability expiry",
+      "successful second wire replay refusal",
+      "upgrade reconnect until E5 audit"
+    ]
+  },
+  "final-training-level-safe-summary.json": {
+    "status": "PASS",
+    "scope": "actual E1/E2/E3-failure/E3R-recovery/E4/E5 saved chain, no historical substitution",
+    "finalCommitSequence": 155,
+    "fullFinalChainHashesVerified": true,
+    "profileSchema": 12,
+    "questReward": {
+      "questId": 1204,
+      "count": 1,
+      "experience": 70,
+      "earnedAtSequence": 79,
+      "TalkReadySequence": 78,
+      "TalkReadyExperience": 0
+    },
+    "levelUpgrade": {
+      "count": 1,
+      "sequence": 153,
+      "from": 1,
+      "to": 2,
+      "cost": 10,
+      "sourceTableSha256": "7966e93cca571e0a9601e0bf4e669813dd67a7eb2e27c0eb5bec4a2eaef415b9",
+      "actualSourceBinaryHashVerified": true,
+      "onlyChangedRootFields": [
+        "levelProgress",
+        "storeRevision"
+      ]
+    },
+    "finalReconnect": {
+      "uiChecks": 17,
+      "map": 25,
+      "level": 2,
+      "earned": 70,
+      "spent": 10,
+      "available": 60,
+      "hp": 100,
+      "maxHp": 100,
+      "originalLevelReceiptRetained": true,
+      "originalQuestRewardRetained": true,
+      "inventory": "unchanged empty",
+      "entryAndReadonlyBoundarySameRoot": true
+    },
+    "retainedFailure": "E3 Main destination-roster disconnected timeout after committed map25; failed run retained; E3R independently confirmed save by reconnect without retransmitting travel/reward",
+    "limits": [
+      "disabled old UI repeat produced no second wire Confirm: not server replay rejection coverage",
+      "NPC menu expiry30s tested separately; manual level capability10s expiry not tested",
+      "headless UI/runtime only; no renderer/GPU or original GS birth/upgrade equivalence claim"
+    ],
+    "safeArtifacts": [
+      "footer-04-safe-summary.json",
+      "quest-E1-safe-summary.json",
+      "quest-E2-safe-summary.json",
+      "quest-E3-recovery-safe-summary.json",
+      "quest-E3R-safe-summary.json",
+      "quest-E4-safe-summary.json"
+    ],
+    "privacy": "no character names, character IDs, raw saves, tokens or credentials included"
+  }
+}

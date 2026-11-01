@@ -1,0 +1,54 @@
+{
+  "status": "PASS_LEVEL_CHAIN_WITH_EXPLICIT_UNFIXED_TRAVEL_FAILURE",
+  "payloads": [
+    {
+      "path": "check-labels.json",
+      "bytes": 42488,
+      "sha256": "4e1b0cce6c54b882adfc253398af0ee03c4ad2dc6a7efdf9d7468ecf2a5b0cfd"
+    },
+    {
+      "path": "independent-durable-audits.json",
+      "bytes": 6315,
+      "sha256": "60011479f3638b774b17fc0735773505541f62306c7414c6c07cab9e714b622e"
+    },
+    {
+      "path": "probe-and-runtime-hashes.json",
+      "bytes": 3753,
+      "sha256": "462e161e065b2dcadb86c7ef5a948716bde2bd6ec7cd11ae74771871bf93d2e0"
+    },
+    {
+      "path": "root-boundaries.json",
+      "bytes": 7024,
+      "sha256": "e6ec0fd84fd92056dbff2d04b137851adff2a4b824121cc6130f557cdbe84601"
+    },
+    {
+      "path": "runtime-budgets.json",
+      "bytes": 8195,
+      "sha256": "30a204a2a08d11874f20c124a86dee36439df9d64d189b1b993551fe0bf06742"
+    },
+    {
+      "path": "safe-summary.json",
+      "bytes": 2788,
+      "sha256": "14768628782a18c6ee683a1a89183a45b5490e259b483d589378391aa59a14a8"
+    },
+    {
+      "path": "source-and-binary-closure.json",
+      "bytes": 2758,
+      "sha256": "082149a79f1c3c75f3d633edc7554fa7cac218bd7e05d8bc3289d9dac2f095bc"
+    },
+    {
+      "path": "travel-recovery-boundary.json",
+      "bytes": 491,
+      "sha256": "8128855f754219f50842439a6b2c94db08389986faaf044389ae1a32984ad2f7"
+    },
+    {
+      "path": "wire-safe-gates.json",
+      "bytes": 4230,
+      "sha256": "49559b3875ea01495d9542e38ded73957d6b16d2aa5516c9e1dcfe1642c1d01f"
+    }
+  ],
+  "totalFilesIncludingManifest": 10,
+  "sensitiveNeedleScan": "PASS",
+  "rawSavesOrCredentialValues": false,
+  "renderer": "HOLD"
+}

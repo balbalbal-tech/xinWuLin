@@ -1,0 +1,67 @@
+{
+  "source": {
+    "sourceInputsVerified": 3303,
+    "warningFrozenFiles": 16,
+    "trainingOverlayFiles": 5,
+    "bad": [],
+    "status": "PASS"
+  },
+  "uiOverlay": {
+    "baseline": "qa-current/candidate current main243ea + docs8e5 per owner",
+    "files": [
+      {
+        "path": "client/Business/New_ConfiguredNpcReadClientState.cs",
+        "baselineSha256": "1472c006cbb2ed32f3d5da374a20e22157770725c92ae0e8f5588142102136e2",
+        "sha256": "b94107a382cb885fe9a6eaf0dfcb213f18d80f3e5629308075d95ef4957901e7"
+      },
+      {
+        "path": "client/Business/New_ConfiguredNpcTestEntryPolicy.cs",
+        "baselineSha256": null,
+        "sha256": "21916d433827010df330df399265edcbd27f60df70221edffa523049531bd1c3"
+      },
+      {
+        "path": "client/Business/New_ConfiguredWorldMain.NpcStatus.cs",
+        "baselineSha256": "8704353520ec906b2cbf10487a4777d3ca2537803ffc8600ad987f76cb5cc55b",
+        "sha256": "733043cd6d1b549ea4df468d5d4a93ee64b2ea1b18fd9338410e6b4caf7d0e07"
+      },
+      {
+        "path": "client/Business/New_ConfiguredWorldMain.NpcTestEntries.cs",
+        "baselineSha256": null,
+        "sha256": "39e3b054c09d9d7ec22b6179886fdae0f172218accfce71903df417436d08638"
+      },
+      {
+        "path": "client/UI/NewConfiguredNpcReadView.cs",
+        "baselineSha256": "c20eaa280ed6a69c981521ba1458c4c51bb1eee494737a2552d705b7b1829c8e",
+        "sha256": "53b0cbbca952427e3b84e6d35f6f9018a3d93781948df6083484494a946610ab"
+      }
+    ],
+    "pureTest": "tests/policy.log FINALPASS 26",
+    "scope": "client-only ordinary NPC local shortcuts; no protocol/source/data/save schema change"
+  },
+  "binaries": {
+    "binaries": [
+      {
+        "path": "qa-current/training-candidate/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+        "bytes": 18551808,
+        "sha256": "45be4546d94d23fbf9d8d72ada865470cdd2db245f06e7847ba490f73cfddfe6"
+      },
+      {
+        "path": "qa-current/training-candidate/client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll",
+        "bytes": 3279872,
+        "sha256": "f7d33d78f6b7feeabdf4e452a105a05cdba913d4600fd6e6fbdccf76ac34074d"
+      },
+      {
+        "path": "qa-current/candidate/server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll",
+        "bytes": 16928256,
+        "sha256": "612f35d812ee2ad4cb337580c89df3c2f88278fc6213beea3c1d154522e9cee7"
+      },
+      {
+        "path": "qa-current/candidate/server-business/Online/bin/Debug/net8.0/Jianxia2.Shared.dll",
+        "bytes": 3279872,
+        "sha256": "022ba49391ba2c240622d48315d395536003498c055c617996e224abe664fb0f"
+      }
+    ],
+    "sharedSourceUnchanged": true,
+    "sharedBinaryHashDifference": "separate build path; source closure verified unchanged, no claim of shared byte equality"
+  }
+}

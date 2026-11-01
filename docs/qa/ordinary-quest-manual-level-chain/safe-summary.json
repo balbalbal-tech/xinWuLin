@@ -1,0 +1,79 @@
+{
+  "status": "LEVEL_CHAIN_PASS_AFTER_VERIFIED_RECONNECT_WITH_KNOWN_TRAVEL_BUG",
+  "episodes": [
+    {
+      "episode": "E1",
+      "mainPassed": true,
+      "checks": 301,
+      "mainSeconds": 61.912,
+      "driverExit": 0,
+      "hostExit": 0,
+      "error": ""
+    },
+    {
+      "episode": "E2",
+      "mainPassed": true,
+      "checks": 35,
+      "mainSeconds": 16.068,
+      "driverExit": 0,
+      "hostExit": 0,
+      "error": ""
+    },
+    {
+      "episode": "E3",
+      "mainPassed": false,
+      "checks": 282,
+      "mainSeconds": 79.625,
+      "driverExit": 1,
+      "hostExit": 0,
+      "error": "System.Exception: bounded wait: actual NEW guide travel+destination roster 25; status=NEW \u4e16\u754c\u672a\u5c31\u7eea\uff1a\u8fde\u63a5\u5df2\u65ad\u5f00\uff1a\u8fde\u63a5\u5df2\u65ad\u5f00\uff0c\u72b6\u6001\u4e0e\u4fdd\u5b58\u7ed3\u679c\u9700\u91cd\u65b0\u5411\u670d\u52a1\u5668\u786e\u8ba4\n   at MainMap1Probe.Wait(Func`1 condition, Double seconds, String label, Boolean allowExpectedDeath) in /workspace/scratch/82170c2f696a/qa-current/quest-E3-01/client/MainMap1Probe.cs:line 102\n   at MainMap1Probe.GuideTravel(UInt32 destination, String destinationName) in /workspace/scratch/82170c2f696a/qa-current/quest-E3-01/client/MainMap1Probe.cs:line 354\n   at MainMap1Probe._Ready() in /workspace/scratch/82170c2f696a/qa-current/quest-E3-01/client/MainMap1Probe.cs:line 412"
+    },
+    {
+      "episode": "E3R",
+      "mainPassed": true,
+      "checks": 17,
+      "mainSeconds": 10.484,
+      "driverExit": 0,
+      "hostExit": 0,
+      "error": ""
+    },
+    {
+      "episode": "E4",
+      "mainPassed": true,
+      "checks": 40,
+      "mainSeconds": 11.412,
+      "driverExit": 0,
+      "hostExit": 0,
+      "error": ""
+    },
+    {
+      "episode": "E5",
+      "mainPassed": true,
+      "checks": 17,
+      "mainSeconds": 10.037,
+      "driverExit": 0,
+      "hostExit": 0,
+      "error": ""
+    }
+  ],
+  "reward": "Actual source1204 single-page dialogue then explicit Submit: exactly70 earned, no injected XP",
+  "finalLedger": {
+    "derivedLevel": 2,
+    "earned": 70,
+    "spent": 10,
+    "available": 60,
+    "playerHp": 100,
+    "upgradeReceiptCount": 1
+  },
+  "repeatLimit": "Old/disabled UI pointer repeated, wire Confirm exactly1; not raw same-cap Host replay proof",
+  "knownBug": "E3 ordinary travel committed map25 but queued old Manual Read disconnected during roster admission; retained FAIL, verified store and separate read-only E3R reconnect before upgrade; not fixed in these bytes",
+  "renderer": "HOLD",
+  "notClaimed": [
+    "level60",
+    "HP/attribute/skill growth",
+    "equipment grant",
+    "positive capability10s expiry/cancel",
+    "graphical renderer acceptance"
+  ],
+  "durableAudits": "independent summaries bundled after final E5 audit"
+}
