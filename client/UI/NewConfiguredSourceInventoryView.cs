@@ -1,4 +1,5 @@
 using Godot;
+using Jianxia2.Client.Business;
 using Jianxia2.Shared.ConfiguredWorld;
 using Jianxia2.Client.Business.Inventory;
 namespace Jianxia2.Client.UI;
@@ -53,7 +54,7 @@ public partial class NewConfiguredSourceInventoryView : Control
   var buttons=new HBoxContainer();body.AddChild(buttons);
   previous=new Button{Text="上一页"};next=new Button{Text="下一页"};refresh=new Button{Text="刷新（只读）"};
   foreach(var b in new[]{previous,next,refresh}){b.MouseFilter=MouseFilterEnum.Stop;buttons.AddChild(b);}
-  training=new Button{Name="ReadonlyInventoryTrainingEquipment",Text="NEW · 这一件训练武器的装备登记",MouseFilter=MouseFilterEnum.Stop,Visible=false};body.AddChild(training);training.Pressed+=()=>{var bag=state.Display(current());var equipment=trainingSnapshot();if(IsVisibleInTree()&&trainingEnabled()&&state.Status=="Confirmed"&&bag is not null&&equipment is{Claimed:true,OwnedQuantity:1}&&EquipmentMatches(bag,equipment))trainingOpen?.Invoke();};
+  training=new Button{Name="ReadonlyInventoryTrainingEquipment",Text="NEW · 这一件训练武器的装备登记",MouseFilter=MouseFilterEnum.Stop,Visible=false};body.AddChild(training);training.Pressed+=()=>{var bag=state.Display(current());if(IsVisibleInTree()&&trainingEnabled()&&NewTrainingEquipmentInventoryEntry.CanOpen(state.Status,bag))trainingOpen?.Invoke();};
   previous.Pressed+=()=>{if(page>0)page--;Render();};next.Pressed+=()=>{page++;Render();};
   refresh.Pressed+=()=>{try{if(!Visible||!state.Observe(current())||state.Loading)return;request();}finally{Render();}};
  }
@@ -66,7 +67,7 @@ public partial class NewConfiguredSourceInventoryView : Control
   var owner=current();var snapshot=state.Display(owner);
   Visible=state.IsOpen;if(!Visible){ReleaseIcons();ClearDetailRows();return;}
   refresh.Disabled=state.Loading;
-  var equipped=trainingSnapshot();training.Visible=trainingEnabled();training.Disabled=state.Status!="Confirmed"||snapshot is null||equipped is not{Claimed:true,OwnedQuantity:1}||!EquipmentMatches(snapshot,equipped);
+  var equipped=trainingSnapshot();training.Visible=trainingEnabled();training.Disabled=!NewTrainingEquipmentInventoryEntry.CanOpen(state.Status,snapshot);
   string progress=state.Status switch{"Loading"=>"同步中（完整分页验证前不确认库存）","Rejected"=>"同步被拒绝","TimedOut"=>"同步超时","AwaitingWorld"=>"等待当前世界状态确认",_=>""};
   if(snapshot is null){PresentDetailRows(owner,null);ReleaseIcons();status.Text=progress.Length>0?progress:"库存未同步";rows.Text="";rows.TooltipText="";previous.Disabled=true;next.Disabled=true;return;}
   int count=snapshot.Entries.Length;int pages=Math.Max(1,(count+PageSize-1)/PageSize);page=Math.Clamp(page,0,pages-1);

@@ -1,0 +1,102 @@
+{
+  "status": "TRAINING_DAMAGE_TERMINAL_STORE_PASS",
+  "sourceRegistrySha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990",
+  "prefix": [
+    0,
+    25
+  ],
+  "completeChain": [
+    0,
+    27
+  ],
+  "newCommits": [
+    {
+      "sequence": 26,
+      "aggregateSha256": "187f723f8a6975341605cac1fd008c6780355c94793654ac24270db51e82fa75",
+      "changedTopLevelFields": [
+        "connectionGeneration",
+        "killQuest",
+        "mapHashes",
+        "ordinaryPoses",
+        "position",
+        "storeRevision"
+      ],
+      "kinds": [
+        "Resume"
+      ],
+      "mapId": 3,
+      "hp": 100,
+      "equipped": false
+    },
+    {
+      "sequence": 27,
+      "aggregateSha256": "af3639b681c1e47f6c6b9fb210307a2d0be9cb7b64f3e3fbaf35afc864d9137e",
+      "changedTopLevelFields": [
+        "genericRoot",
+        "storeRevision"
+      ],
+      "kinds": [
+        "GenericRootResume"
+      ],
+      "mapId": 3,
+      "hp": 100,
+      "equipped": false
+    }
+  ],
+  "newEquipmentActions": [],
+  "newAttacks": [],
+  "newRespawns": [],
+  "newPlayerLifeChanges": [],
+  "lifetimeClaimCount": 1,
+  "lifetimeDeathCount": 1,
+  "finalOwnedQuantity": 1,
+  "finalEquipped": false,
+  "finalHp": 100,
+  "finalMap": 3,
+  "xpLevelQuestsRewardsUnchanged": true,
+  "verifiedRootMarkers": [
+    {
+      "label": "reconnect-before-read",
+      "sequence": 27,
+      "aggregateSha256": "af3639b681c1e47f6c6b9fb210307a2d0be9cb7b64f3e3fbaf35afc864d9137e"
+    },
+    {
+      "label": "before-original-bag-entry",
+      "sequence": 27,
+      "aggregateSha256": "af3639b681c1e47f6c6b9fb210307a2d0be9cb7b64f3e3fbaf35afc864d9137e"
+    }
+  ],
+  "limits": [
+    "Read-only Store chain/source/payload/delta/proof audit, not wire/UI success",
+    "Mutation inner default-Pascal hash is validated by actual Store/Core recovery, not recomputed by this Python audit",
+    "Retaliation target source and timing require separate actual wire DamageProof evidence",
+    "No raw names, character IDs, operation IDs, nonces or raw save published"
+  ],
+  "mainWindowStatus": "FAIL preserved: retired-background pending assertion; no overall Main PASS",
+  "newCommitChangedPaths": {
+    "26": [
+      ".connectionGeneration",
+      ".killQuest.combatTransactions.length",
+      ".mapHashes.3",
+      ".ordinaryPoses.mapEpoch",
+      ".position.mapEpoch",
+      ".position.revision",
+      ".storeRevision"
+    ],
+    "27": [
+      ".genericRoot.beforeRootSha256",
+      ".genericRoot.rootRevision",
+      ".genericRoot.transaction.after.revision",
+      ".genericRoot.transaction.after.world.connection",
+      ".genericRoot.transaction.after.world.epoch",
+      ".genericRoot.transaction.after.world.poseRevision",
+      ".genericRoot.transaction.afterSha256",
+      ".genericRoot.transaction.beforeRevision",
+      ".genericRoot.transaction.beforeSha256",
+      ".genericRoot.transaction.transactionId",
+      ".genericRoot.transaction.transactionSha256",
+      ".storeRevision"
+    ]
+  },
+  "finalLifeSequence": 1
+}

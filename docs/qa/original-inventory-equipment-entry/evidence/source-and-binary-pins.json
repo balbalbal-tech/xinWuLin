@@ -1,0 +1,243 @@
+{
+  "productManifest": {
+    "path": "next-inventory-equipment-entry/source-manifest.json",
+    "bytes": 3775,
+    "sha256": "aecca78d7c9ea31192b3207d6dc01f8557205c44dfb925aca9dea56a43ec8980"
+  },
+  "files": [
+    {
+      "path": "client/Business/NewTrainingEquipmentInventoryEntry.cs",
+      "source": "next-inventory-equipment-entry/overlay/Business/NewTrainingEquipmentInventoryEntry.cs",
+      "bytes": 862,
+      "sha256": "40b9ad3d5c82ddadf179e798a625b96afaf1c23f7aaa73d8dc034ca82ec44467",
+      "baselineSha256": null,
+      "stage": {
+        "path": "qa-current/inventory-entry-candidate/client/Business/NewTrainingEquipmentInventoryEntry.cs",
+        "bytes": 862,
+        "sha256": "40b9ad3d5c82ddadf179e798a625b96afaf1c23f7aaa73d8dc034ca82ec44467"
+      },
+      "actualMain": {
+        "path": "qa-current/inventory-entry-main-02/client/Business/NewTrainingEquipmentInventoryEntry.cs",
+        "bytes": 862,
+        "sha256": "40b9ad3d5c82ddadf179e798a625b96afaf1c23f7aaa73d8dc034ca82ec44467"
+      }
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.TrainingEquipment.cs",
+      "source": "next-inventory-equipment-entry/overlay/Business/New_ConfiguredWorldMain.TrainingEquipment.cs",
+      "bytes": 9136,
+      "sha256": "23db07c98475439f366af4ddfbf0c03b1d548b1a858d16aff43ef0d87739a60d",
+      "baselineSha256": "5fb06f8fb9e3472edc3c65ada43bad3e5b2445a27a451df798aaa8c9310ffce2",
+      "stage": {
+        "path": "qa-current/inventory-entry-candidate/client/Business/New_ConfiguredWorldMain.TrainingEquipment.cs",
+        "bytes": 9136,
+        "sha256": "23db07c98475439f366af4ddfbf0c03b1d548b1a858d16aff43ef0d87739a60d"
+      },
+      "actualMain": {
+        "path": "qa-current/inventory-entry-main-02/client/Business/New_ConfiguredWorldMain.TrainingEquipment.cs",
+        "bytes": 9136,
+        "sha256": "23db07c98475439f366af4ddfbf0c03b1d548b1a858d16aff43ef0d87739a60d"
+      }
+    },
+    {
+      "path": "client/UI/NewConfiguredSourceInventoryView.Details.cs",
+      "source": "next-inventory-equipment-entry/overlay/UI/NewConfiguredSourceInventoryView.Details.cs",
+      "bytes": 8002,
+      "sha256": "0660ffb9644a1cc1d1fa970e3d4ec34e21ebd610db0311da262774cae2718f0f",
+      "baselineSha256": "99766780a2cf5e1fda846830c0447a6a4a7eb1dab89033e917e0fe40f836d356",
+      "stage": {
+        "path": "qa-current/inventory-entry-candidate/client/UI/NewConfiguredSourceInventoryView.Details.cs",
+        "bytes": 8002,
+        "sha256": "0660ffb9644a1cc1d1fa970e3d4ec34e21ebd610db0311da262774cae2718f0f"
+      },
+      "actualMain": {
+        "path": "qa-current/inventory-entry-main-02/client/UI/NewConfiguredSourceInventoryView.Details.cs",
+        "bytes": 8002,
+        "sha256": "0660ffb9644a1cc1d1fa970e3d4ec34e21ebd610db0311da262774cae2718f0f"
+      }
+    },
+    {
+      "path": "client/UI/NewConfiguredSourceInventoryView.cs",
+      "source": "next-inventory-equipment-entry/overlay/UI/NewConfiguredSourceInventoryView.cs",
+      "bytes": 10139,
+      "sha256": "7fec0752a5bbd883aa7d607f000ed5a7cac62d081c2f40a757cc728deaa5fe04",
+      "baselineSha256": "2d6ed5b75263abd40caff498e05ccc4b8187febbf0c55b307a59a7f385fbd6b9",
+      "stage": {
+        "path": "qa-current/inventory-entry-candidate/client/UI/NewConfiguredSourceInventoryView.cs",
+        "bytes": 10139,
+        "sha256": "7fec0752a5bbd883aa7d607f000ed5a7cac62d081c2f40a757cc728deaa5fe04"
+      },
+      "actualMain": {
+        "path": "qa-current/inventory-entry-main-02/client/UI/NewConfiguredSourceInventoryView.cs",
+        "bytes": 10139,
+        "sha256": "7fec0752a5bbd883aa7d607f000ed5a7cac62d081c2f40a757cc728deaa5fe04"
+      }
+    }
+  ],
+  "actualBinaries": {
+    "host": {
+      "path": "qa-current/inventory-entry-candidate/server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll",
+      "bytes": 16965632,
+      "sha256": "5fb1c9ae319e2e1a1b8ed5fd50def8467be63928ce0b317fe9cc99d7282dc613"
+    },
+    "hostShared": {
+      "path": "qa-current/inventory-entry-candidate/server-business/Online/bin/Debug/net8.0/Jianxia2.Shared.dll",
+      "bytes": 3305472,
+      "sha256": "25dc50801307af7e63385e85b3c18be6fd8b58c3852e9d313782816552600fb6"
+    },
+    "client": {
+      "path": "qa-current/inventory-entry-candidate/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 18615808,
+      "sha256": "b3b71dd4d8edfc11ae8fc9a12b27d606478339e63e8e3e2b88fb9fdf488728cc"
+    },
+    "clientShared": {
+      "path": "qa-current/inventory-entry-candidate/client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll",
+      "bytes": 3305472,
+      "sha256": "0b9b3c5ba3481ddfaa00b09e170be796bcf01fb0c4306923264dc0cf7b353252"
+    }
+  },
+  "hostUnchanged": true,
+  "sharedBytesEqual": false,
+  "tests": [
+    {
+      "path": "next-inventory-equipment-entry/tests/Program.cs",
+      "bytes": 11712,
+      "sha256": "ffcee702581915aea418319dec68d53040e6cec85fa1762dde9ff49fa480530e"
+    },
+    {
+      "path": "next-inventory-equipment-entry/tests/Test.csproj",
+      "bytes": 981,
+      "sha256": "b721a0826ac811747192aede69c08c03b393ccbdf04db6499455b05130e88a36"
+    }
+  ],
+  "resourceClosure": {
+    "passed": true,
+    "scope": "actual original ItemTips and RoleBag JSON/direct texture/font plus SourceFonts mandatory SimHei; not stub",
+    "files": [
+      {
+        "path": "client/assets/ui/source/LegacyItemTips.json",
+        "source": "next-inventory-equipment-entry/source/LegacyItemTips.json",
+        "bytes": 94625,
+        "sha256": "f6d720ac0279dac434599090fa335b825348c487184c3d0f58e9cc9b7ccc67ce",
+        "gitBlob": "5e165fc4bffcbce97a626eec881c0cfd74ea48cd",
+        "alreadyInBaseResources": false
+      },
+      {
+        "path": "client/assets/ui/source/LegacyRoleBagForm.json",
+        "source": "next-inventory-equipment-entry/source/LegacyRoleBagForm.json",
+        "bytes": 657315,
+        "sha256": "ba11b856835d336ea154c713ab1ec99b2457acc345dc4f0beb4282e2d909f5ce",
+        "gitBlob": "66f8085426932bd22d2d2027963a49eeefc1eda2",
+        "alreadyInBaseResources": true
+      },
+      {
+        "path": "client/assets/ui/source/UI_BG_1_389440ff29.png",
+        "source": "qa-current/candidate/client/assets/ui/source/UI_BG_1_389440ff29.png",
+        "bytes": 209472,
+        "sha256": "389440ff29add23342494cb3dddca0d53343b608327def6a1c40bb89e4707d89",
+        "gitBlob": null,
+        "alreadyInBaseResources": true
+      },
+      {
+        "path": "client/assets/ui/source/UI_BG_9edae7ec1a.png",
+        "source": "qa-current/candidate/client/assets/ui/source/UI_BG_9edae7ec1a.png",
+        "bytes": 2741649,
+        "sha256": "9edae7ec1a956039676080ebdb6fc1c44f60b7df4c1ec7500682267c270751ec",
+        "gitBlob": null,
+        "alreadyInBaseResources": true
+      },
+      {
+        "path": "client/assets/ui/source/UI_Button_f88be553bf.png",
+        "source": "qa-current/candidate/client/assets/ui/source/UI_Button_f88be553bf.png",
+        "bytes": 427602,
+        "sha256": "f88be553bf1d7ea72a38559e8f26c27bba15bc17a3c28da92e579f8c9d25cc5e",
+        "gitBlob": null,
+        "alreadyInBaseResources": true
+      },
+      {
+        "path": "client/assets/ui/source/UI_Common_ad1d1c5a29.png",
+        "source": "qa-current/candidate/client/assets/ui/source/UI_Common_ad1d1c5a29.png",
+        "bytes": 140580,
+        "sha256": "ad1d1c5a295a4ca98dc79ea9110f48e15374949edb34cdd8c5d113da79a5cbb4",
+        "gitBlob": null,
+        "alreadyInBaseResources": true
+      },
+      {
+        "path": "client/assets/ui/source/UI_Icon_0329f7e3ca.png",
+        "source": "qa-current/candidate/client/assets/ui/source/UI_Icon_0329f7e3ca.png",
+        "bytes": 2308429,
+        "sha256": "0329f7e3ca3e45a7586e6105ede2308e1d1627cad6df9e97ae6bad7db72c26aa",
+        "gitBlob": null,
+        "alreadyInBaseResources": true
+      },
+      {
+        "path": "client/assets/ui/source/UI_Item_d6c2b728b1.png",
+        "source": "qa-current/candidate/client/assets/ui/source/UI_Item_d6c2b728b1.png",
+        "bytes": 4680734,
+        "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+        "gitBlob": null,
+        "alreadyInBaseResources": true
+      },
+      {
+        "path": "client/assets/ui/source/UTM CAFETA_107_04d2424978.ttf",
+        "source": "next-inventory-equipment-entry/source/UTM CAFETA_107_04d2424978.ttf",
+        "bytes": 166836,
+        "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8",
+        "gitBlob": "17e8ea57b11bd91e9f06ac86254de6f128c922ce",
+        "alreadyInBaseResources": false
+      },
+      {
+        "path": "client/assets/ui/source/UTM CAFETA_73_04d2424978.ttf",
+        "source": "next-training-ui-assets/client/assets/ui/source/UTM CAFETA_73_04d2424978.ttf",
+        "bytes": 166836,
+        "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8",
+        "gitBlob": null,
+        "alreadyInBaseResources": true
+      },
+      {
+        "path": "client/assets/ui/source/beibaogezi_bg001_fbad40f8eb.png",
+        "source": "next-training-ui-assets/client/assets/ui/source/beibaogezi_bg001_fbad40f8eb.png",
+        "bytes": 104063,
+        "sha256": "fbad40f8eb2294f2ce9fb2d01bae030f6c183d26e89b76c2339b7315b0e12dbc",
+        "gitBlob": null,
+        "alreadyInBaseResources": true
+      },
+      {
+        "path": "client/assets/ui/source/form_tbg_33bc8db3e7.png",
+        "source": "next-training-ui-assets/client/assets/ui/source/form_tbg_33bc8db3e7.png",
+        "bytes": 40457,
+        "sha256": "33bc8db3e7bffd0d02ba88c4bc84e936ad5b8676031b42e3817f3669e86ac58d",
+        "gitBlob": null,
+        "alreadyInBaseResources": true
+      },
+      {
+        "path": "client/assets/ui/source/simhei_aa4560dd8f.ttf",
+        "source": "qa-current/candidate/client/assets/ui/source/simhei_aa4560dd8f.ttf",
+        "bytes": 9753388,
+        "sha256": "aa4560dd8fe5645745fed3ffa301c3ca4d6c03cbd738145b613303961ba733b8",
+        "gitBlob": null,
+        "alreadyInBaseResources": true
+      }
+    ]
+  },
+  "actualInputManifest": {
+    "path": "qa-current/inventory-entry-main02-input-manifest.json",
+    "bytes": 4700,
+    "sha256": "a73101fbf4460a801646edefd7fc512848beb0f0a4359e65994fd9f2286864be"
+  },
+  "actualProbe": {
+    "path": "qa-current/probes/57-inventory-entry-v2/probe-c/MainMap1Probe.cs",
+    "bytes": 54506,
+    "sha256": "4ec4317624dc345a98fd05e57af15f885937104d7cab0a09c206359b13b67b87"
+  },
+  "actualRelay": {
+    "path": "qa-current/probes/57-inventory-entry-v2/equipment_entry_delay_relay.py",
+    "bytes": 8358,
+    "sha256": "01c9ac162312178fbe2b8398f4b971b1e536ed051acc919c8fca41b1aafeaea7"
+  },
+  "actualGate": {
+    "path": "qa-current/tools/gate-inventory-entry-main02.py",
+    "bytes": 8903,
+    "sha256": "68bb64b97813f9bb2f94093e3155beea634b72a3dd1467ba0ecac7b78f0fcdcb"
+  }
+}

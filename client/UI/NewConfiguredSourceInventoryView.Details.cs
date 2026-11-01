@@ -1,4 +1,5 @@
 using Godot;
+using Jianxia2.Client.Business;
 using Jianxia2.Client.Business.Inventory;
 using Jianxia2.Shared.ConfiguredWorld;
 namespace Jianxia2.Client.UI;
@@ -91,6 +92,20 @@ public partial class NewConfiguredSourceInventoryView
   }
   if(NewMobileItemDirectory.TryResolve(key,out var item)&&item is{SourcePrototypeAndIconJoinVerified:true,Metadata:{} metadata})
   {detail.SetText("Class","源分类:");detail.SetText("$itemClass",$"{metadata.Class}/{metadata.SubClass}/{metadata.ThirdClass}");detail.SetText("Stack","源叠加:");detail.SetText("$itemStack",metadata.Stack.ToString());}
+  // This is the original dynamic action template, not an original GS equip
+  // command. Its NEW label opens only the existing fresh-read/confirmation page.
+  if(trainingEnabled()&&NewTrainingEquipmentInventoryEntry.CanOpen(state.Status,snapshot,key))
+  {
+   detail.SetVisible("$btnGrid?",true);detail.SetText("$name","NEW 装备页");
+   var action=detail.At<Button>("$pitchPoint/$btnGrid?/template")??throw new InvalidDataException("source_item_details_action_template_missing");
+   action.Name="ReadonlyItemTrainingEquipment";action.Disabled=false;action.TooltipText="读取这一件训练武器的服务端状态；不会自动装备或确认";
+   action.Pressed+=()=>
+   {
+    var actual=current();var shown=state.Display(actual);
+    if(!IsVisibleInTree()||!state.IsOpen||own!=detailGeneration||detail is null||!detail.IsVisibleInTree()||actual is null||detailOwner is null||!SameIconOwner(detailOwner,actual)||page!=detailPage||!ReferenceEquals(shown,detailSnapshot)||!ReferenceEquals(shown,snapshot)||!trainingEnabled()||!NewTrainingEquipmentInventoryEntry.CanOpen(state.Status,shown,key))return;
+    trainingOpen?.Invoke();
+   };
+  }
   var closeButton=detail.Bind("$closeBg",()=>{if(own==detailGeneration&&detail is not null)CloseDetail();},"ReadonlyItemDetailsBack")??throw new InvalidDataException("source_item_details_close_missing");closeButton.Disabled=false;
   // Hide only the bag presentation, not its admitted snapshot or outer modal.
   // This also prevents the NEW bag rows (Z4090) drawing through the original tip.

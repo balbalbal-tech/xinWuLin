@@ -1,0 +1,231 @@
+{
+  "passed": true,
+  "scope": "same managed contract and implementation modulo exact Module MVID and 16 FieldRVA address columns; corresponding initialized bytes/token/layout hashes independently equal; not PE byte identity",
+  "originalCompare01RemainsFailed": true,
+  "sharedInputsEqual": 262,
+  "projectInputsEqual": 87,
+  "metadataRemainingDifferenceCount": 16,
+  "onlyDifferences": [
+    {
+      "table": "FieldRva",
+      "row": 1,
+      "column": "RVA",
+      "metadataOffset": 1335928,
+      "oldRva": 3311136,
+      "newRva": 3311120,
+      "delta": -16
+    },
+    {
+      "table": "FieldRva",
+      "row": 2,
+      "column": "RVA",
+      "metadataOffset": 1335934,
+      "oldRva": 3311160,
+      "newRva": 3311144,
+      "delta": -16
+    },
+    {
+      "table": "FieldRva",
+      "row": 3,
+      "column": "RVA",
+      "metadataOffset": 1335940,
+      "oldRva": 3311168,
+      "newRva": 3311152,
+      "delta": -16
+    },
+    {
+      "table": "FieldRva",
+      "row": 4,
+      "column": "RVA",
+      "metadataOffset": 1335946,
+      "oldRva": 3311176,
+      "newRva": 3311160,
+      "delta": -16
+    },
+    {
+      "table": "FieldRva",
+      "row": 5,
+      "column": "RVA",
+      "metadataOffset": 1335952,
+      "oldRva": 3311184,
+      "newRva": 3311168,
+      "delta": -16
+    },
+    {
+      "table": "FieldRva",
+      "row": 6,
+      "column": "RVA",
+      "metadataOffset": 1335958,
+      "oldRva": 3311208,
+      "newRva": 3311192,
+      "delta": -16
+    },
+    {
+      "table": "FieldRva",
+      "row": 7,
+      "column": "RVA",
+      "metadataOffset": 1335964,
+      "oldRva": 3311224,
+      "newRva": 3311208,
+      "delta": -16
+    },
+    {
+      "table": "FieldRva",
+      "row": 8,
+      "column": "RVA",
+      "metadataOffset": 1335970,
+      "oldRva": 3311248,
+      "newRva": 3311232,
+      "delta": -16
+    },
+    {
+      "table": "FieldRva",
+      "row": 9,
+      "column": "RVA",
+      "metadataOffset": 1335976,
+      "oldRva": 3311264,
+      "newRva": 3311248,
+      "delta": -16
+    },
+    {
+      "table": "FieldRva",
+      "row": 10,
+      "column": "RVA",
+      "metadataOffset": 1335982,
+      "oldRva": 3311296,
+      "newRva": 3311280,
+      "delta": -16
+    },
+    {
+      "table": "FieldRva",
+      "row": 11,
+      "column": "RVA",
+      "metadataOffset": 1335988,
+      "oldRva": 3311384,
+      "newRva": 3311368,
+      "delta": -16
+    },
+    {
+      "table": "FieldRva",
+      "row": 12,
+      "column": "RVA",
+      "metadataOffset": 1335994,
+      "oldRva": 3311424,
+      "newRva": 3311408,
+      "delta": -16
+    },
+    {
+      "table": "FieldRva",
+      "row": 13,
+      "column": "RVA",
+      "metadataOffset": 1336000,
+      "oldRva": 3311440,
+      "newRva": 3311424,
+      "delta": -16
+    },
+    {
+      "table": "FieldRva",
+      "row": 14,
+      "column": "RVA",
+      "metadataOffset": 1336006,
+      "oldRva": 3311464,
+      "newRva": 3311448,
+      "delta": -16
+    },
+    {
+      "table": "FieldRva",
+      "row": 15,
+      "column": "RVA",
+      "metadataOffset": 1336012,
+      "oldRva": 3311504,
+      "newRva": 3311488,
+      "delta": -16
+    },
+    {
+      "table": "FieldRva",
+      "row": 16,
+      "column": "RVA",
+      "metadataOffset": 1336018,
+      "oldRva": 3311512,
+      "newRva": 3311496,
+      "delta": -16
+    }
+  ],
+  "noOtherMetadataDifferencesAfterExactMvidRemoval": true,
+  "methodBodiesAndEHCount": 21320,
+  "methodBodiesAndEHSha256": "089C6D21A50090C4D976BA4D9AC589DABBDC7A9CE4268C9BEED58B63979431E7",
+  "initializedFieldsCount": 16,
+  "initializedFieldsTokenSizeAndBytesSha256": "A39959BE2615F2BFC9117E7F5AF1A54D26F480C0308212E7A8EBF32D26ECBF45",
+  "embeddedResourcesSha256": "2F7A5D7B508A4B250E80651EDC0211A1907075A64E55B87A918A6509585692B4",
+  "evidence": [
+    {
+      "path": "qa-current/inventory-entry-shared-source-equivalence.json",
+      "sha256": "4587722da57ca97aabe5a86fa1e99229bdcd6c9cc59ebab3b49042c75b4d3d3f",
+      "bytes": 61941
+    },
+    {
+      "path": "qa-current/inventory-entry-shared-compare01-result.json",
+      "sha256": "76c9b7869fb35082f0ed80b927ff3883650b104c06adb6a29179e087c3c801c6",
+      "bytes": 1519
+    },
+    {
+      "path": "qa-current/inventory-entry-metadata-diag01-result.json",
+      "sha256": "19f97f3761f027b1b270a4e6a84d63f678ab0efe58b338bf6ec4d6b18ddd8311",
+      "bytes": 5074629
+    },
+    {
+      "path": "qa-current/inventory-entry-shared-metadata-diagnostic/Program.cs",
+      "sha256": "4cecc32c523cb8a933b6896e8be4bf7f2eae8034e2b41ad647fa2b226e62b7a3",
+      "bytes": 1864
+    },
+    {
+      "path": "qa-current/inventory-entry-shared-metadata-diagnostic/Probe.csproj",
+      "sha256": "da2d65915c599ead09a16aebbb6c8dd1f3a2a83e26b6b552c53ef1d3151518ad",
+      "bytes": 210
+    }
+  ],
+  "comparisonFieldsAddendum": {
+    "scope": "independent clarification of existing comparison fields; no rerun or modification of FAIL result",
+    "methodsComparedByToken": 21320,
+    "methodFields": [
+      "MethodDef token",
+      "IL SHA256",
+      "MaxStack",
+      "LocalVariablesInitialized (InitLocals)",
+      "LocalSignature token",
+      "all EH regions: kind, try/handler offset and length, filter offset, catch token"
+    ],
+    "fieldsComparedByToken": 16,
+    "fieldFields": [
+      "FieldDef token",
+      "signature-derived primitive or explicit TypeDef layout size",
+      "actual RVA-target bytes SHA256"
+    ],
+    "metadataDifference": "Only 16 FieldRva RVA address columns, each -16; no MethodDef RVA or other metadata differences after exact unique Module MVID removal",
+    "originalCompare01RemainsFailed": true,
+    "binaryIdentityClaim": false,
+    "evidence": [
+      {
+        "path": "qa-current/equipment-appearance-shared-compare/Program.cs",
+        "sha256": "82ed961b5ccae7b0d027a3a0dcfb151c8d5f6d936515047af503a2c98d500452",
+        "bytes": 3553
+      },
+      {
+        "path": "qa-current/inventory-entry-shared-compare01-result.json",
+        "sha256": "76c9b7869fb35082f0ed80b927ff3883650b104c06adb6a29179e087c3c801c6",
+        "bytes": 1519
+      },
+      {
+        "path": "qa-current/inventory-entry-shared-compatibility-limited.json",
+        "sha256": "98cb909f5a48ddbf4178bc7b054a061d10484c7adcd66e63963f718126e7fad3",
+        "bytes": 4726
+      }
+    ]
+  },
+  "actualMixedBinaryWireMainPassed": true,
+  "actualJointGate": {
+    "path": "qa-current/inventory-entry-main-02/joint-gate.json",
+    "bytes": 1644,
+    "sha256": "b396fcd8687d10496270a3dd8b807b322abec1bcdcba17fb543fdb532bc88cc5"
+  }
+}

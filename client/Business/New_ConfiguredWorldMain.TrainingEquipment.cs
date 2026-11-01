@@ -40,7 +40,7 @@ public partial class NewConfiguredWorldMain
  }
  private void OpenTrainingEquipmentFromInventory()
  {
-  if(!InventoryOpen||inventoryState.Status!="Confirmed"||TrainingEquipmentContext is not{} c||trainingEquipment.Display(c) is not{Claimed:true,OwnedQuantity:1} equipment||inventoryState.Display(InventoryOwner) is not{} bag||bag.Scope.StoreRevision!=equipment.StoreRevision||bag.Scope.AggregateSha256!=equipment.AggregateSha256||bag.Scope.InventorySha256!=equipment.InventorySha256)return;
+  if(!InventoryOpen||TrainingEquipmentContext is not{} c||!trainingEquipmentAuthenticated||trainingEquipment.OutcomeUnknown||trainingEquipment.MutationPending||trainingEquipment.Faulted||commandRevision is not null||queuedMove is not null||inventoryState.Display(InventoryOwner) is not{} bag||!NewTrainingEquipmentInventoryEntry.CanOpen(inventoryState.Status,bag)||bag.Scope.CharacterId!=c.Owner.CharacterId||bag.Scope.ConnectionGeneration!=c.Owner.Connection||bag.Scope.MapId!=c.Owner.Map||bag.Scope.MapEpoch!=c.Owner.Epoch||bag.Scope.WorldRevision>c.Owner.WorldRevision)return;
   inventoryView!.Close();OpenTrainingEquipment();
  }
  private void OpenTrainingEquipment(long? sourceNpcGeneration=null)

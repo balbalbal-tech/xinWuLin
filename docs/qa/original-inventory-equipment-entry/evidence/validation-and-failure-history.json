@@ -1,0 +1,213 @@
+{
+  "fullClient": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 111.5,
+    "peak_group_rss_kib": 3490268,
+    "peak_process_rss_kib": 3322700
+  },
+  "pureClientChecks": 80,
+  "productionCodecSyntheticChecks": 12,
+  "relayControlSyntheticChecks": 9,
+  "relaySlowParserSyntheticChecks": 4,
+  "actualDriver": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 33.11,
+    "peak_group_rss_kib": 2845764,
+    "peak_process_rss_kib": 1560456
+  },
+  "actualJoint": {
+    "passed": true,
+    "phase": "INVENTORY_ORIGINAL_ENTRY_READONLY_CONFIRMED3_OLD1_2",
+    "checks": {
+      "mainPassed": true,
+      "hostExit0": true,
+      "observerComplete": true,
+      "oneConnection": true,
+      "fourBinaries": true,
+      "noUnknownClientOpcode": true,
+      "noDecodeFailure": true,
+      "equipmentNegotiated": true,
+      "defaultOff": true,
+      "manualReadOnly": true,
+      "guideProductionReadOnly": true,
+      "allEquipmentProductionDecoded": true,
+      "oneReplyPerExactRequest": true,
+      "exactPrepareActions": true,
+      "exactConfirmActions": true,
+      "realReadsAndClose": true,
+      "allExpectedAcceptedCodes": true,
+      "preparedAndCommitFence": true,
+      "finalOwnershipConserved": true,
+      "inventoryScope": true,
+      "movementScope": true,
+      "travelScope": true,
+      "newDamagePolicyBasis": true,
+      "combatScope": true,
+      "combatReplySequence": true,
+      "controlledTwoReadReplies": true,
+      "immutableHeldReleasePairs": true
+    },
+    "mainChecks": 61,
+    "mainSeconds": 13.5,
+    "equipmentRequests": {
+      "0": 3,
+      "3": 1
+    },
+    "commits": [],
+    "limits": [
+      "production codec shape and wire binding combined with Main owner/menu/assertions and independent Store audit; not standalone menu fulltext validator",
+      "Prepare may publish one legitimate pose commit; Read and Cancel must not mutate root (Main/Store boundaries)",
+      "headless normal input only, not renderer or Windows launch",
+      "NEW14 damage25/27, real Main results and independent Store proof/history required; no GPU or broad map regression; attackResult observer is a safe JSON projection, not a substitute for production Main decoding"
+    ]
+  },
+  "actualRelay": {
+    "complete": true,
+    "connections": 1,
+    "controlSucceeded": true,
+    "controlledFailure": null,
+    "immutableHashChecks": 2,
+    "unreleasedEquipmentFrames": 0,
+    "maxHoldMilliseconds": 1265.280250001524,
+    "maxHeldBytes": 2122,
+    "hardHoldMilliseconds": 2000,
+    "failFlushMilliseconds": 1800,
+    "hardHeldBytes": 65536,
+    "framesInjected": 0,
+    "bytesRewritten": 0
+  },
+  "actualReleasedOriginalFrames": [
+    {
+      "requestId": 1,
+      "bytes": 1061,
+      "sha256": "085094c62e8ba83ae294d33f3378bf2a91dfc24742b197204edfad8aa9ba7919",
+      "holdMilliseconds": 1265.280250001524,
+      "originalBytesVerified": true
+    },
+    {
+      "requestId": 2,
+      "bytes": 1061,
+      "sha256": "f46cb3d9411a4583835bdf6583f85bc639d37dd5e4cfc3279f2439a39e8ea174",
+      "holdMilliseconds": 797.5787469986244,
+      "originalBytesVerified": true
+    }
+  ],
+  "originalMainFailure": {
+    "status": "FAILED_MAIN_WINDOW_RETAINED",
+    "mainChecks": 39,
+    "mainSeconds": 11.564,
+    "failedAssertion": "retired background reply cannot overwrite pending fresh page",
+    "finding": "QA held second Read issued by inventory refresh rather than third Read issued by original details button; third reply legitimately settled page before assertion",
+    "actualReadRequests": 3,
+    "prepare": 0,
+    "confirm": 0,
+    "cancel": 0,
+    "hostExit": 0,
+    "heldFrames": 2,
+    "immutableReleaseChecks": 2,
+    "maxHoldMillisecondsIncludingSend": 1173.5209520047647,
+    "maxHeldBytes": 2122,
+    "controlledFailure": "eof_with_unreleased_reply",
+    "observerComplete": false,
+    "unreleasedFrames": 0,
+    "sourceTerminal": 25,
+    "terminal": 27,
+    "storeScope": "exact full prefix; only two normal Resume commits; no item/equipment/damage/reward mutation",
+    "limits": [
+      "not proof of stale reply overwriting Client state",
+      "no passing pending or close-late actual assertion",
+      "original FAIL remains; no rerun authorized by this summary"
+    ],
+    "evidence": [
+      {
+        "path": "qa-current/inventory-entry-main-01/main-result.json",
+        "sha256": "0052aa83fb2ffc4a3ac1ef1e769aa3bbee0cdd430f3f5de381de11e5b46bfc87",
+        "bytes": 64778
+      },
+      {
+        "path": "qa-current/inventory-entry-main-01/joint-gate.json",
+        "sha256": "b4ba2e3121d3fe6b82db1b05ca59570f575caca67e69b91646c059b9062ee277",
+        "bytes": 1623
+      },
+      {
+        "path": "qa-current/inventory-entry-main-01/traffic-observer.json",
+        "sha256": "325a2ce3913b56639da788beed9f257c606b42eb447724e0637d4e1ec975c0e1",
+        "bytes": 20098
+      },
+      {
+        "path": "qa-current/inventory-entry-main-01/host-terminal.json",
+        "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf",
+        "bytes": 101
+      },
+      {
+        "path": "qa-current/inventory-entry-main-01/replay-inputs.json",
+        "sha256": "3c10eea6eef291ab4f390af59d9fc423d599783f7cb9eb403fe5377955d26d79",
+        "bytes": 657
+      },
+      {
+        "path": "next-inventory-equipment-store-audit/main01-failure-store-safe-summary.json",
+        "sha256": "c88fe97b8432e0e889651c6adad3d176be6162796ff4a1a13212d05bf8489958",
+        "bytes": 3001
+      }
+    ]
+  },
+  "limits": [
+    "Relay unit tests are synthetic methods, not original Host timing",
+    "Actual elapsed holds include send completion",
+    "Controlled reordering of 1/2 after third only; no automatic mutation"
+  ],
+  "evidence": [
+    {
+      "path": "qa-current/inventory-entry-main-02/main-result.json",
+      "bytes": 91037,
+      "sha256": "58e36169c10f17e5e693dcef38c29667e4fd73460b1557370d1ba5a9f7885091"
+    },
+    {
+      "path": "qa-current/inventory-entry-main-02/joint-gate.json",
+      "bytes": 1644,
+      "sha256": "b396fcd8687d10496270a3dd8b807b322abec1bcdcba17fb543fdb532bc88cc5"
+    },
+    {
+      "path": "qa-current/inventory-entry-main-02/traffic-observer.json",
+      "bytes": 22731,
+      "sha256": "bbda3b0a1902bfc8c44d02feaa4ad6234d6e26c889093b67fb3e8a9b0b7fef72"
+    },
+    {
+      "path": "qa-current/inventory-entry-main-02/host-terminal.json",
+      "bytes": 101,
+      "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+    },
+    {
+      "path": "qa-current/inventory-entry-main-02/replay-inputs.json",
+      "bytes": 657,
+      "sha256": "3c10eea6eef291ab4f390af59d9fc423d599783f7cb9eb403fe5377955d26d79"
+    },
+    {
+      "path": "qa-current/inventory-entry-full-client01-build.log.result.json",
+      "bytes": 381,
+      "sha256": "dea86a1b5b31a5cfb30e33488ea00ccf2933fcbca27fa3a483b076b1a14752d4"
+    },
+    {
+      "path": "qa-current/inventory-entry-pure01-run.log",
+      "bytes": 4278,
+      "sha256": "cd0497cf0cae96a29fc6154f806e2a931eadc24deee587bcd8d4437e8dfb7a75"
+    },
+    {
+      "path": "qa-current/inventory-entry-codecs-pure-result.json",
+      "bytes": 580,
+      "sha256": "02958609324104c2cd35a286669772b6a7f63383d762a9f0201620a97cd86824"
+    },
+    {
+      "path": "qa-current/inventory-entry-delay-control-pure-result.json",
+      "bytes": 696,
+      "sha256": "4bf28ad1027a2bd5b16863653ede079eeeac67aecc39c559556e06b408044121"
+    },
+    {
+      "path": "qa-current/inventory-entry-delay-async-pure-result.json",
+      "bytes": 435,
+      "sha256": "3411b26a75deaebe44cdf8a920c176709e618c5545fd641cb4c7dc19383a8b42"
+    }
+  ]
+}

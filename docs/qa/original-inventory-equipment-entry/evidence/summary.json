@@ -1,0 +1,29 @@
+{
+  "status": "PASS_CLIENT_ORIGINAL_ITEM_DETAILS_READONLY_ENTRY_WITH_LIMITED_CONTROLLED_LATE_REPLIES",
+  "baselineProduct": "fec4b026a3f422af2c97edb432858b27c9a83b54",
+  "productChanges": "Four Client sources only; no Host/Store/profile14/authority change",
+  "label": "NEW 装备页",
+  "fontPixels": 28,
+  "mainChecks": 61,
+  "mainSeconds": 13.5,
+  "jointChecks": 27,
+  "sourceTerminal": 25,
+  "finalTerminal": 27,
+  "branch": "Independent copy of original PASS model10021-main-02 complete25; not failed inventory-entry-main-01 terminal27",
+  "observed": [
+    "Normal selector and actual source HUD inventory confirmed owned1009 quantity1",
+    "Original ItemTips template displayed authored label/font and fitting width",
+    "Detail Back retired real node; reopening original button issued fresh server Read",
+    "Actual third Read confirmed exact current owner and verified snapshot before release of old first two replies",
+    "Old first and second replies each reached Main in FIFO release order, neither replaced confirmed Last or verified proof references",
+    "Normal Close issued one Cancel, no Prepare/Confirm",
+    "Five Store root markers unchanged after Resume; no equipment/damage/life/reward/XP mutation"
+  ],
+  "limits": [
+    "Controlled QA reply reordering relative to third, not natural TCP timing or passive observation",
+    "Pending third reply and late-after-close cases remain pure-state-only, not actual Main coverage",
+    "No direct invocation of retired callback; actual node retirement only",
+    "No renderer/GPU/pixel or Windows launch validation",
+    "Original Main01 FAIL and Shared compare FAIL remain retained; binaries are not identical"
+  ]
+}
