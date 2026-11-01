@@ -1,0 +1,31 @@
+{
+  "buildSeconds": 300,
+  "groupMiB": 6144,
+  "processMiB": 4096,
+  "mainAgeSeconds": 85,
+  "engineSeconds": 90,
+  "hostStartupSeconds": 20,
+  "exclusiveLock": true,
+  "productBuildWarnings": 0,
+  "productBuildErrors": 0,
+  "probeWarnings": 1,
+  "probeWarning": "unused inherited QA field CS0649",
+  "results": [
+    {
+      "name": "npc-character-client-build",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 102.65,
+      "peak_group_rss_kib": 3423488,
+      "peak_process_rss_kib": 3247320
+    },
+    {
+      "name": "npc-character-01-driver",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 65.44,
+      "peak_group_rss_kib": 3404040,
+      "peak_process_rss_kib": 2290728
+    }
+  ]
+}

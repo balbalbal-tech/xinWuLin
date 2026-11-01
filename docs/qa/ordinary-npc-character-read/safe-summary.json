@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "mainChecks": 121,
+  "mainSeconds": 50.353,
+  "hostExit": 0,
+  "source": "independent lawful E5 level2 saved root; actual original selector",
+  "newCharacterRead": {
+    "values": {
+      "level": 2,
+      "earned": 70,
+      "spent": 10,
+      "available": 60,
+      "hp": 100,
+      "maxHp": 100
+    },
+    "explicitLastServerConfirmedReadonlyLabel": true,
+    "openToCloseClientFrames": 0
+  },
+  "oldEntryRegression": {
+    "manualOpen": 1,
+    "manualCancel": 1,
+    "manualConfirm": 0,
+    "inventoryConfirmedAndClosed": true
+  },
+  "wholeEpisodeManualWire": {
+    "0": 2,
+    "1": 1,
+    "3": 1
+  },
+  "npcSourceExpiryMilliseconds": 31004,
+  "staleEntrySafety": [
+    "actual source-menu expiry",
+    "original Close",
+    "new normal Ground input",
+    "actual guide travel25to3"
+  ],
+  "sourceMenuExecutionEnabled": false,
+  "defaultOff": {
+    "passed": true,
+    "checks": {
+      "observerComplete": true,
+      "expectedJoinCountNonzero": true,
+      "exactJoinCount": true,
+      "joinDirections": true,
+      "joinDecodedNullCapability": true,
+      "allJoinsAccepted": true,
+      "sameConnectionOneJoinEach": true,
+      "zeroWarningFramesBothDirections": true,
+      "noWarningDecodeFailure": true
+    },
+    "warningFrameCount": 0
+  },
+  "limits": [
+    "actual Main headless nodes, labels and pointer inputs; not renderer pixel validation",
+    "NPC30second source menu expiry distinct from E6 original10second level capability expiry",
+    "no new query/authority from character shortcut; full episode still contains legitimate other entry reads",
+    "no XP/equipment/HP/level grants"
+  ]
+}

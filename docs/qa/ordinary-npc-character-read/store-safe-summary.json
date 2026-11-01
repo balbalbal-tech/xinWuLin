@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "episode": "npc-character-01",
+  "sourceBranch": "quest-E5-01 byte-identical prefix0..155",
+  "fullCommitHashChain": [
+    0,
+    160
+  ],
+  "uiChecks": 121,
+  "readOnlyBoundaries": {
+    "count": 11,
+    "allSequence": 157,
+    "allSameAggregate": true
+  },
+  "wireByReadOnlyOperation": {
+    "characterOpenClose": {
+      "clientToHostFrames": 0
+    },
+    "existingManualOpenClose": {
+      "Open": 1,
+      "Cancel": 1,
+      "Confirm": 0
+    },
+    "existingInventoryOpenClose": {
+      "InventoryRead": 1
+    },
+    "sourceMenuExpiry": {
+      "seconds": 31.004,
+      "clientToHostFrames": 0
+    }
+  },
+  "newRootCommits": {
+    "156": "authenticated map Resume",
+    "157": "generic RootResume",
+    "158": "explicit player ground Move",
+    "159": "guide approach Move",
+    "160": "legal NEW guide Travel25to3"
+  },
+  "preserved": {
+    "level": 2,
+    "earned": 70,
+    "spent": 10,
+    "available": 60,
+    "hp": 100,
+    "maxHp": 100,
+    "upgradeReceipts": 1,
+    "rewardCount": 1,
+    "inventory": "empty unchanged",
+    "schema": 12
+  },
+  "staleControls": "actual expiry/close removes or disables old footer; actual new ground input/map replacement never reopens old pane",
+  "limits": [
+    "no forged callback invocation or synthetic clicking old detached node",
+    "character rendering based on admitted last-confirmed snapshot, no new authority or server query",
+    "headless; no GPU renderer acceptance"
+  ],
+  "privateValuesIncluded": false
+}

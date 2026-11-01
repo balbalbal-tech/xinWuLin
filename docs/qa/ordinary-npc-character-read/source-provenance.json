@@ -1,0 +1,28 @@
+{
+  "overlay": {
+    "baseline": "published footer657 plus Mainbf4 travel232 (owner supplied); exact local qa-current/travel-client-fix-candidate",
+    "mainSha256Unchanged": "bf4fecff0c915cece9fe08b42107c5c0efe84501fd25ae3ea14689b6de126348",
+    "scope": "one local footer shortcut to existing same-owner last-confirmed readonly character view; no server/query/write capability",
+    "pureModelChecks": 23,
+    "structuralWiringCheck": "PASS",
+    "runtime": "pending after E6/raw Host queue",
+    "files": [
+      {
+        "path": "client/Business/New_ConfiguredWorldMain.NpcTestEntries.cs",
+        "source": "/workspace/scratch/82170c2f696a/next-npc-character-candidate/overlay/client/Business/New_ConfiguredWorldMain.NpcTestEntries.cs",
+        "baselineSha256": "39e3b054c09d9d7ec22b6179886fdae0f172218accfce71903df417436d08638",
+        "bytes": 3674,
+        "sha256": "92ee78a4666809e24b8ead6535fab49a006082ad0902085dae0ab9a6767bb5a7",
+        "gitBlob": "e28413225bf44ca22bd4d9d34c48e77ca3cad8fb"
+      }
+    ]
+  },
+  "unchangedClosure": {
+    "unchangedFiles": 24035,
+    "overlayFiles": 1,
+    "bad": [],
+    "status": "PASS"
+  },
+  "probeSha256": "aed840843b437391b4e5bf496a54492dc5c31f8fffe66ce4ea241f96a6947f53",
+  "runScriptSha256": "09e262a8d4bb2f4a65e75ef8ad8494ae0093535379d3ac4dd0ad3aa7ae842b98"
+}

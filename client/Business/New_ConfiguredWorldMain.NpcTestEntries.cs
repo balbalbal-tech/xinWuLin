@@ -45,6 +45,16 @@ public partial class NewConfiguredWorldMain
     CloseReadOnlyNpc();OpenInventory(); // Existing entry rechecks SourceHudVisible and concrete InventoryOwner.
    }));
   }
+  if(options.ManualLevelEnabled)
+  {
+   // Same already-admitted read model as the existing character HUD. No state query or reward is issued.
+   bool CharacterCurrent()=>Current()&&CurrentCharacterSnapshot is{Valid:true} snapshot&&snapshot.Owner.CharacterId==characterId;
+   entries.Add(new("NewNpcTestCharacterRead","NEW · 查看人物状态（只读）",CharacterCurrent,()=>
+   {
+    if(!CharacterCurrent())return;
+    CloseReadOnlyNpc();OpenCharacter(); // Existing entry rechecks SourceHudVisible and current ledger/life owner.
+   }));
+  }
   return entries.Count==0?null:entries;
  }
 }
