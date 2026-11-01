@@ -1,0 +1,172 @@
+{
+  "status": "FAIL_ACTUAL_PLAYER_DEATH_BEFORE_RETURN",
+  "mainPassed": false,
+  "mainSeconds": 36.461,
+  "checksCompleted": 71,
+  "sourceProbeSha256": "f84512ad2d0bc3763e28d8238c98cadab56a1aaf52144d177fa9d547815f67d5",
+  "map35Admission": {
+    "epoch": 8,
+    "retainedRows": 602,
+    "monsters": 591,
+    "npc": 10,
+    "EntityCount": 601,
+    "PortalCount": 2,
+    "PortalOptionCount": 31,
+    "rosterPages": 26,
+    "healthParts": 19,
+    "playerHp": 100,
+    "level": 1,
+    "earned": 70
+  },
+  "outgoingAttackFrames": 1,
+  "outgoingTravelFrames": 1,
+  "actualAttackAndLifeReplies": [
+    {
+      "order": 4,
+      "at": 12.756,
+      "processFrame": 417,
+      "Opcode": 63056,
+      "summary": {
+        "kind": "actual-player-life-proof",
+        "Code": "Snapshot",
+        "Hp": 100,
+        "HealthRevision": 1,
+        "LifeSequence": 1,
+        "damage": null
+      }
+    },
+    {
+      "order": 5,
+      "at": 28.745,
+      "processFrame": 533,
+      "Opcode": 63056,
+      "summary": {
+        "kind": "actual-player-life-proof",
+        "Code": "Snapshot",
+        "Hp": 100,
+        "HealthRevision": 1,
+        "LifeSequence": 1,
+        "damage": null
+      }
+    },
+    {
+      "order": 6,
+      "at": 32.049,
+      "processFrame": 577,
+      "Opcode": 63030,
+      "summary": {
+        "kind": "actual-all31-result",
+        "RequestSequence": 1,
+        "Code": "Committed",
+        "WorldRevision": 146,
+        "CombatRevision": 1,
+        "MapId": 35,
+        "MapEpoch": 8
+      }
+    },
+    {
+      "order": 7,
+      "at": 33.337,
+      "processFrame": 589,
+      "Opcode": 63056,
+      "summary": {
+        "kind": "actual-player-life-proof",
+        "Code": "Damaged",
+        "Hp": 75,
+        "HealthRevision": 2,
+        "LifeSequence": 1,
+        "damage": {
+          "EventSequence": 1,
+          "AttackerEntityId": 100026285,
+          "AttackerGeneration": 1,
+          "AttackerRevision": 2,
+          "Damage": 25,
+          "DirectionX": 0.9999420617009122,
+          "DirectionZ": 0.010764443382225266
+        }
+      }
+    },
+    {
+      "order": 8,
+      "at": 34.213,
+      "processFrame": 599,
+      "Opcode": 63056,
+      "summary": {
+        "kind": "actual-player-life-proof",
+        "Code": "Damaged",
+        "Hp": 50,
+        "HealthRevision": 3,
+        "LifeSequence": 1,
+        "damage": {
+          "EventSequence": 2,
+          "AttackerEntityId": 100026285,
+          "AttackerGeneration": 1,
+          "AttackerRevision": 2,
+          "Damage": 25,
+          "DirectionX": 0.9999420569754655,
+          "DirectionZ": 0.010764882334463896
+        }
+      }
+    },
+    {
+      "order": 9,
+      "at": 35.245,
+      "processFrame": 609,
+      "Opcode": 63056,
+      "summary": {
+        "kind": "actual-player-life-proof",
+        "Code": "Damaged",
+        "Hp": 25,
+        "HealthRevision": 4,
+        "LifeSequence": 1,
+        "damage": {
+          "EventSequence": 3,
+          "AttackerEntityId": 100026285,
+          "AttackerGeneration": 1,
+          "AttackerRevision": 2,
+          "Damage": 25,
+          "DirectionX": 0.9999420553250479,
+          "DirectionZ": 0.010765035639454952
+        }
+      }
+    },
+    {
+      "order": 10,
+      "at": 36.269,
+      "processFrame": 632,
+      "Opcode": 63056,
+      "summary": {
+        "kind": "actual-player-life-proof",
+        "Code": "Damaged",
+        "Hp": 0,
+        "HealthRevision": 5,
+        "LifeSequence": 1,
+        "damage": {
+          "EventSequence": 4,
+          "AttackerEntityId": 100026285,
+          "AttackerGeneration": 1,
+          "AttackerRevision": 2,
+          "Damage": 25,
+          "DirectionX": 0.9999420553250479,
+          "DirectionZ": 0.010765035639454952
+        }
+      }
+    }
+  ],
+  "terminal": {
+    "map": 35,
+    "epoch": 8,
+    "hp": 0,
+    "lifeSequence": 1,
+    "healthRevision": 5,
+    "commitSequence": 178,
+    "returnTravelCommitted": false
+  },
+  "failure": "actual retaliation kills player; death retires world map; QA helper then accesses disposed ScrollContainer",
+  "limits": [
+    "preserved whole-window FAIL; no return or old-selection map retirement PASS",
+    "602retained roster=591Monster+10Npc+1sourcePortal;601Actor nodes not visible render count",
+    "PortalOptionCount31 independent from2portal carrier nodes",
+    "new continuation must use full dead terminal and ordinary revive; no blind Travel replay"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "status": "MAP35_ADMISSION_AND_LEGAL_DEAD_TERMINAL_REVIVE_RETURN_PASS_WITH_ORIGINAL_FAILURE_PRESERVED",
+  "productChanges": 0,
+  "originalWindow": {
+    "passed": false,
+    "checks": 71,
+    "seconds": 36.461,
+    "enteredMap35": true,
+    "sourceRosterTotal": 602,
+    "monsters": 591,
+    "npcs": 10,
+    "sourcePortals": 1,
+    "actorNodes": 601,
+    "rosterPages": 26,
+    "healthPages": 19,
+    "portalCarrierNodes": 2,
+    "portalOptions": 31,
+    "actualCommittedAttackCount": 1,
+    "targetEntity": 100026285,
+    "targetHpAfter": 75,
+    "fourRealRetaliations25": true,
+    "finalPlayerHp": 0,
+    "finalMap": 35,
+    "finalEpoch": 8,
+    "returnTravelCommitted": false
+  },
+  "recoveryWindow": {
+    "passed": true,
+    "checks": 34,
+    "seconds": 41.888,
+    "realSelectedDeadEpoch": 9,
+    "uniqueOriginalUiRevive": 1,
+    "revivedEpoch": 10,
+    "uniqueGuideReturn": 1,
+    "finalEpoch": 11,
+    "finalMap": 1,
+    "lifeSequence": 2,
+    "healthRevision": 6,
+    "hp": 100,
+    "level": 1,
+    "earned": 70,
+    "spent": 0,
+    "attackCount": 0
+  },
+  "limits": [
+    "original failure caused by actual player death; disposed UI access follows death retirement, not a merely harmless QA error",
+    "continuation uses complete persisted dead terminal, ordinary selector/Relife/guide inputs, no fabricated heal or repeated unknown mutation",
+    "601actor nodes is not a count of visible pixels or all original GS entities",
+    "31resource/930NEWguide admission is separate API-only check, not31 actual Main maps",
+    "only new actual map35 added here; previous current Main maps1/3/25",
+    "headless actual input/state/transport, renderer HOLD"
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "jointGate": {
+    "passed": true,
+    "checks": 34,
+    "seconds": 41.888,
+    "attackCount": 0,
+    "reviveCount": 1,
+    "travelCount": 1,
+    "defaultOff": {
+      "passed": true,
+      "checks": {
+        "observerComplete": true,
+        "expectedJoinCountNonzero": true,
+        "exactJoinCount": true,
+        "joinDirections": true,
+        "joinDecodedNullCapability": true,
+        "allJoinsAccepted": true,
+        "sameConnectionOneJoinEach": true,
+        "zeroWarningFramesBothDirections": true,
+        "noWarningDecodeFailure": true
+      },
+      "warningFrameCount": 0
+    }
+  },
+  "checks": [
+    "exact existing legitimate career2 role; no creation",
+    "no gameplay before real selection",
+    "on-screen actual input: OrdinaryLobbyShowRoles",
+    "window event transforms back to intended viewport point",
+    "actual task choice inside clipped scroll viewport",
+    "on-screen actual input: SourceRoleRow0",
+    "window event transforms back to intended viewport point",
+    "on-screen actual input: SourceRoleEnter",
+    "window event transforms back to intended viewport point",
+    "actual same-stream selection and gameplay",
+    "same existing selected character, no created fixture",
+    "actual headless DisplayServer; not renderer claim",
+    "actual map35 dead terminal warning default off",
+    "persisted real death not healed by reconnect",
+    "dead session no resumed attack selection",
+    "on-screen actual input: actual explicit map35 revive once",
+    "window event transforms back to intended viewport point",
+    "same character death capability retired by actual revive",
+    "actual persisted70XP level1 unchanged by revive",
+    "existing NEW guide route available: NEW-guide:35:1",
+    "actual existing NEW guide carrier is pickable",
+    "on-screen actual input: actual NEW guide carrier",
+    "window event transforms back to intended viewport point",
+    "on-screen actual input: actual current-location detail button 35",
+    "window event transforms back to intended viewport point",
+    "guide destination resolved from actual visible row label: 新手村武林盟",
+    "destination button really inside clipped scroll viewport",
+    "actual task choice inside clipped scroll viewport",
+    "on-screen actual input: NEW guide destination 新手村武林盟",
+    "window event transforms back to intended viewport point",
+    "NEW guide epoch advance and previous world retired",
+    "actual pure-return new epoch same revived life100",
+    "readonly ledger preserved through legitimate return",
+    "no attacks and old selection retired through revive and return"
+  ],
+  "actualLifeReplies": [
+    {
+      "order": 4,
+      "at": 21.4,
+      "processFrame": 600,
+      "Opcode": 63056,
+      "summary": {
+        "kind": "actual-player-life-proof",
+        "Code": "Snapshot",
+        "Hp": 0,
+        "HealthRevision": 5,
+        "LifeSequence": 1,
+        "damage": null
+      }
+    },
+    {
+      "order": 5,
+      "at": 33.68,
+      "processFrame": 661,
+      "Opcode": 63056,
+      "summary": {
+        "kind": "actual-player-life-proof",
+        "Code": "Revived",
+        "Hp": 100,
+        "HealthRevision": 6,
+        "LifeSequence": 2,
+        "damage": null
+      }
+    },
+    {
+      "order": 6,
+      "at": 40.724,
+      "processFrame": 698,
+      "Opcode": 63056,
+      "summary": {
+        "kind": "actual-player-life-proof",
+        "Code": "Snapshot",
+        "Hp": 100,
+        "HealthRevision": 6,
+        "LifeSequence": 2,
+        "damage": null
+      }
+    }
+  ],
+  "safeTerminal": {
+    "deadEpoch": 9,
+    "finalEpoch": 11,
+    "life": 2,
+    "hp": 100,
+    "earned": 70,
+    "attackRequests": 0
+  }
+}
