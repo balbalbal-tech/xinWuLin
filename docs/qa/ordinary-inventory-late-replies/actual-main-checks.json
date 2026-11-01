@@ -1,0 +1,86 @@
+{
+  "checks": [
+    "exact existing legitimate career2 role; no creation",
+    "no gameplay before real selection",
+    "on-screen actual input: OrdinaryLobbyShowRoles",
+    "window event transforms back to intended viewport point",
+    "actual task choice inside clipped scroll viewport",
+    "on-screen actual input: SourceRoleRow0",
+    "window event transforms back to intended viewport point",
+    "on-screen actual input: SourceRoleEnter",
+    "window event transforms back to intended viewport point",
+    "actual same-stream selection and gameplay",
+    "same existing selected character, no created fixture",
+    "actual headless DisplayServer; not renderer claim",
+    "map3 ordinary warning default off",
+    "original10s read deadline unchanged",
+    "on-screen actual input: SourceHudInventory",
+    "window event transforms back to intended viewport point",
+    "held reply cannot confirm or display inventory",
+    "on-screen actual input: actual original inventory close",
+    "window event transforms back to intended viewport point",
+    "close retires pending pages and snapshot",
+    "late closed reply never reopens or repopulates",
+    "on-screen actual input: SourceHudInventory",
+    "window event transforms back to intended viewport point",
+    "held reply cannot confirm or display inventory",
+    "on-screen actual input: actual original inventory close",
+    "window event transforms back to intended viewport point",
+    "close retires pending pages and snapshot",
+    "on-screen actual input: SourceHudInventory",
+    "window event transforms back to intended viewport point",
+    "held reply cannot confirm or display inventory",
+    "fresh openings allocate new monotonic request ids",
+    "old reply cannot replace current pending request or confirm old inventory",
+    "real current fixture inventory is empty; no invented nonempty items",
+    "same admitted world and owner throughout readonly test",
+    "exact three actual replies consumed once",
+    "on-screen actual input: actual original inventory close",
+    "window event transforms back to intended viewport point",
+    "close retires pending pages and snapshot"
+  ],
+  "actualInboundInventoryReplies": [
+    {
+      "order": 5,
+      "at": 10.256,
+      "processFrame": 282,
+      "Opcode": 63052,
+      "summary": {
+        "kind": "actual-inventory-reply",
+        "RequestId": 1,
+        "Status": "Page",
+        "Code": "ok",
+        "part": 0,
+        "parts": 1
+      }
+    },
+    {
+      "order": 6,
+      "at": 10.508,
+      "processFrame": 304,
+      "Opcode": 63052,
+      "summary": {
+        "kind": "actual-inventory-reply",
+        "RequestId": 2,
+        "Status": "Page",
+        "Code": "ok",
+        "part": 0,
+        "parts": 1
+      }
+    },
+    {
+      "order": 7,
+      "at": 10.54,
+      "processFrame": 309,
+      "Opcode": 63052,
+      "summary": {
+        "kind": "actual-inventory-reply",
+        "RequestId": 3,
+        "Status": "Page",
+        "Code": "ok",
+        "part": 0,
+        "parts": 1
+      }
+    }
+  ]
+}

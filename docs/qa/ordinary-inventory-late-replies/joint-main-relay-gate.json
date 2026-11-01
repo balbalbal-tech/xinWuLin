@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "checks": {
+    "mainPassed": true,
+    "hostTerminal0": true,
+    "observerComplete": true,
+    "controlSucceeded": true,
+    "oneConnection": true,
+    "threeRealReads": true,
+    "threeActualReplies": true,
+    "zeroAttackReviveMoveTravelManualMutation": true,
+    "threeOriginalSHA": true,
+    "zeroResidual": true,
+    "threeFIFOIds": true,
+    "belowOriginalDeadline": true,
+    "defaultOff": true,
+    "noByteRewriteInjection": true
+  },
+  "mainCheckCount": 38,
+  "mainSeconds": 10.608,
+  "holdMilliseconds": [
+    61.51110300015716,
+    146.7554470000323,
+    41.24542000135989
+  ],
+  "outgoingOpcodes": [
+    63059,
+    63059,
+    63000,
+    63007,
+    63007,
+    63007,
+    63007,
+    63007,
+    63007,
+    63007,
+    63007,
+    63031,
+    63051,
+    63051,
+    63051
+  ],
+  "defaultOff": {
+    "passed": true,
+    "checks": {
+      "observerComplete": true,
+      "expectedJoinCountNonzero": true,
+      "exactJoinCount": true,
+      "joinDirections": true,
+      "joinDecodedNullCapability": true,
+      "allJoinsAccepted": true,
+      "sameConnectionOneJoinEach": true,
+      "zeroWarningFramesBothDirections": true,
+      "noWarningDecodeFailure": true
+    },
+    "warningFrameCount": 0
+  }
+}

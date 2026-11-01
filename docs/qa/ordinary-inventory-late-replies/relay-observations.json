@@ -1,0 +1,96 @@
+{
+  "classification": "controlled-real-inventory-reply-timing-byte-preserving-not-passive",
+  "complete": true,
+  "controlSucceeded": true,
+  "connections": 1,
+  "unreleasedInventoryFrames": 0,
+  "immutableHashChecks": 3,
+  "bytesRewritten": 0,
+  "framesInjected": 0,
+  "events": [
+    {
+      "at": 10.46662815200034,
+      "unixMs": 1793512100601,
+      "kind": "inventory_real_request",
+      "requestId": 1,
+      "sameOwnerWorld": true
+    },
+    {
+      "at": 10.480009865001193,
+      "unixMs": 1793512100614,
+      "kind": "inventory_real_complete_reply_held",
+      "requestId": 1,
+      "bytes": 625,
+      "sha256": "97781cd6057eee2d8036efeedc36e4d0b7575ccc6b2322af449d3470a4323f3c",
+      "parts": 1,
+      "entries": 0,
+      "sameOwnerWorld": true
+    },
+    {
+      "at": 10.54144923000058,
+      "unixMs": 1793512100675,
+      "kind": "inventory_real_reply_released",
+      "requestId": 1,
+      "bytes": 625,
+      "sha256": "97781cd6057eee2d8036efeedc36e4d0b7575ccc6b2322af449d3470a4323f3c",
+      "holdMilliseconds": 61.51110300015716,
+      "originalBytesVerified": true
+    },
+    {
+      "at": 10.653882155000247,
+      "unixMs": 1793512100788,
+      "kind": "inventory_real_request",
+      "requestId": 2,
+      "sameOwnerWorld": true
+    },
+    {
+      "at": 10.654965580999487,
+      "unixMs": 1793512100789,
+      "kind": "inventory_real_complete_reply_held",
+      "requestId": 2,
+      "bytes": 625,
+      "sha256": "ab24cc9b394557f640a0ec31b897d633bff47f0a0e38f37264a11d07166cbfe0",
+      "parts": 1,
+      "entries": 0,
+      "sameOwnerWorld": true
+    },
+    {
+      "at": 10.790094010000757,
+      "unixMs": 1793512100924,
+      "kind": "inventory_real_request",
+      "requestId": 3,
+      "sameOwnerWorld": true
+    },
+    {
+      "at": 10.791269174000263,
+      "unixMs": 1793512100925,
+      "kind": "inventory_real_complete_reply_held",
+      "requestId": 3,
+      "bytes": 625,
+      "sha256": "a32234e904751373ad9acb1830b182589647bde3b063da2fa8945d29cbb92a50",
+      "parts": 1,
+      "entries": 0,
+      "sameOwnerWorld": true
+    },
+    {
+      "at": 10.801557132001108,
+      "unixMs": 1793512100936,
+      "kind": "inventory_real_reply_released",
+      "requestId": 2,
+      "bytes": 625,
+      "sha256": "ab24cc9b394557f640a0ec31b897d633bff47f0a0e38f37264a11d07166cbfe0",
+      "holdMilliseconds": 146.7554470000323,
+      "originalBytesVerified": true
+    },
+    {
+      "at": 10.83228215500094,
+      "unixMs": 1793512100966,
+      "kind": "inventory_real_reply_released",
+      "requestId": 3,
+      "bytes": 625,
+      "sha256": "a32234e904751373ad9acb1830b182589647bde3b063da2fa8945d29cbb92a50",
+      "holdMilliseconds": 41.24542000135989,
+      "originalBytesVerified": true
+    }
+  ]
+}

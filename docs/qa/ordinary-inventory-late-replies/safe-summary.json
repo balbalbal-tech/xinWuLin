@@ -1,0 +1,26 @@
+{
+  "status": "ACTUAL_MAIN_LATE_EMPTY_INVENTORY_REPLY_PASS",
+  "productChanges": 0,
+  "mainChecks": 38,
+  "mainSeconds": 10.608,
+  "driverSeconds": 26.1,
+  "actualSequence": [
+    "open1 realRead1 held; genuine Close; release1 consumed without reopening",
+    "open2 realRead2 held; genuine Close; open3 realRead3 held",
+    "release2 consumed while request3 pending: pages0 and snapshot null preserved",
+    "release3 confirms current genuine empty inventory; genuine Close"
+  ],
+  "holdMilliseconds": [
+    61.51110300015716,
+    146.7554470000323,
+    41.24542000135989
+  ],
+  "limits": [
+    "one actual stationary same-owner/world connection; empty single-page inventory only",
+    "controlled reply timing, not passive network observation",
+    "no cross-map or nonempty-item claim",
+    "headless actual input/state/transport; renderer remains HOLD",
+    "original10,000ms deadline unchanged; actual holds below147ms",
+    "zero Move/Attack/Revive/level mutation; only expected normal startup Manual Read"
+  ]
+}
