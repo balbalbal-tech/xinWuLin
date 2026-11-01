@@ -24,7 +24,7 @@ public partial class NewConfiguredWorldMain
  private bool OrdinaryPlayerLifeRevivePending=>ordinaryLife.RevivePending;
  private bool OrdinaryPlayerLifeReviveUnconfirmed=>ordinaryLife.ReviveUnconfirmed(FieldAiNow);
  private void RetireOrdinaryPlayerLifeSession()
- {ordinaryLife.Invalidate();ordinaryLifeCharacter="";ordinaryLifeServerGeneration=ordinaryLifeAckEpoch=0;ordinaryLifeAckPages.Clear();ordinaryLifeAckCount=0;RetireOrdinaryPlayerLifeView();}
+ {RetireOrdinaryWarningSession();ordinaryLife.Invalidate();ordinaryLifeCharacter="";ordinaryLifeServerGeneration=ordinaryLifeAckEpoch=0;ordinaryLifeAckPages.Clear();ordinaryLifeAckCount=0;RetireOrdinaryPlayerLifeView();}
  private void AdmitOrdinaryPlayerLifeJoin(NewConfiguredWorldJoinResult join)
  {
   if(join.OrdinaryPlayerLifeMode is null&&join.OrdinaryPlayerLifeCharacterId is null&&join.OrdinaryPlayerLifeConnectionGeneration is null)return;
@@ -64,7 +64,7 @@ public partial class NewConfiguredWorldMain
  {
   if(!OrdinaryLifeOwnerCurrent)return;var lease=connection.CaptureReceiveLease();bool wasDead=ordinaryLife.IsDead;
   var update=ordinaryLife.Accept(generation,connection,lease.Generation,message,CurrentOrdinaryDamageAttacker(message));if(update is null)return;
-  if(update.State.Hp==0&&!wasDead){CancelClickAttack();RetireInventory();RetirePlayerGameplayForDeath();}
+  if(update.State.Hp==0&&!wasDead){RetireOrdinaryWarning();CancelClickAttack();RetireInventory();RetirePlayerGameplayForDeath();}
   if(update.Damaged&&message.Damage is{} proof)
   {
    SetMeta("ordinary_player_damage_sequence",proof.EventSequence);SetMeta("ordinary_player_damage_attacker",proof.AttackerEntityId);
@@ -89,6 +89,7 @@ public partial class NewConfiguredWorldMain
  private bool BeginOrdinaryPlayerLifeTravel(NewConfiguredPortal portal)
  {
   if(!OrdinaryPlayerLifeAllowsAction||position is null||!BeginFieldManualTravel())return false;
+  RetireOrdinaryWarning(); // Capture exact old VisibilityCancel before local travel removes CanAct.
   var lease=connection.CaptureReceiveLease();if(!ordinaryLife.BeginTravel(generation,connection,lease.Generation,portal.TargetClientMapId,position.Revision))return false;
   ordinaryLifeWaitAt=FieldAiNow;RefreshOrdinaryPlayerLifeView();return true;
  }

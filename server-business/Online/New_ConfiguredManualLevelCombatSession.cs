@@ -25,9 +25,9 @@ public sealed partial class NewConfiguredManualLevelCombatSession:INewConfigured
  public bool IsFaulted=>ordinarySchedulerFaulted||core.IsFaulted||save.IsFaulted;
  internal string OrdinaryLifeCheckpoint{get{lock(gate)return core.Checkpoint;}}
  public string InstanceId=>core.Snapshot().InstanceId;public string MapSubsetSha256=>core.Snapshot().MapSubsetSha256;
- public NewConfiguredManualLevelCombatSession(object gate,NewConfiguredManualLevelWorldSave save,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,Func<NewConfiguredWorldPosition> position,NewConfiguredWorldPosition entry)
+ public NewConfiguredManualLevelCombatSession(object gate,NewConfiguredManualLevelWorldSave save,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,Func<NewConfiguredWorldPosition> position,NewConfiguredWorldPosition entry,bool ordinaryWarningEnabled=false)
  {
-  this.gate=gate;this.catalog=catalog;this.save=save;this.position=position;bool entering=true;
+  this.ordinaryWarningEnabled=ordinaryWarningEnabled;this.gate=gate;this.catalog=catalog;this.save=save;this.position=position;bool entering=true;
   NewConfiguredWorldPosition Current()=>entering?entry:position();
   var previous=save.Aggregate.Read();var scoped=CombatMapRegistry.ForMap(save.Registry,entry.ClientMapId);
   var geometry=new Geometry(catalog,Current);
@@ -60,8 +60,8 @@ public sealed partial class NewConfiguredManualLevelCombatSession:INewConfigured
  readonly Dictionary<uint,OrdinaryRetaliator> retaliators=new();
  long nextOrdinaryBatchAt,ordinaryAttackCheckOrder;
  OrdinaryScope? ordinaryScope;bool ordinarySchedulerFaulted,ordinaryDispatching;
- void ClearOrdinaryRetaliators(){foreach(var entry in retaliators.Values)entry.Route.Reset();retaliators.Clear();ordinaryScope=null;nextOrdinaryBatchAt=0;ordinaryAttackCheckOrder=0;ordinaryProximity.Reset();ordinaryReturn=null;ordinaryReturnStop=null;}
- void RetireOrdinary(uint entity,long? now=null){if(retaliators.Remove(entity,out var entry)){entry.Route.Reset();if(entry.Proximity)ordinaryProximity.Retire(entity,entry.Generation,entry.PlayerLife,now??Environment.TickCount64);}}
+ void ClearOrdinaryRetaliators(){CancelOrdinaryWarning(Environment.TickCount64);foreach(var entry in retaliators.Values)entry.Route.Reset();retaliators.Clear();ordinaryScope=null;nextOrdinaryBatchAt=0;ordinaryAttackCheckOrder=0;ordinaryProximity.Reset();ordinaryReturn=null;ordinaryReturnStop=null;}
+ void RetireOrdinary(uint entity,long? now=null){if(retaliators.Remove(entity,out var entry)){CancelOrdinaryWarning(now??Environment.TickCount64,entity);entry.Route.Reset();if(entry.Proximity)ordinaryProximity.Retire(entity,entry.Generation,entry.PlayerLife,now??Environment.TickCount64);}}
  bool ValidateOrdinaryScope()
  {
   var player=save.Aggregate.Read().PlayerLife;var p=position();var s=core.Snapshot();
@@ -75,11 +75,12 @@ public sealed partial class NewConfiguredManualLevelCombatSession:INewConfigured
   lock(gate)
   {
    if(IsFaulted||!ValidateOrdinaryScope())return [];
+   if(ordinaryWarningEnabled)WarningEnd(ordinaryWarning.Advance(monotonicMilliseconds));
    if(ordinaryDispatching)throw new InvalidOperationException("ordinary_retaliation_reentry");
    ordinaryDispatching=true;var messages=new List<NewOrdinaryPlayerLifeMessage>();
    try
    {
-    foreach(var selected in retaliators.Values.Where(x=>x.NextAt<=monotonicMilliseconds).OrderBy(x=>x.LastAttackCheckOrder).ThenBy(x=>x.EntityId).Take(OrdinaryBatchBudget).ToArray())
+    foreach(var selected in retaliators.Values.Where(x=>x.NextAt<=monotonicMilliseconds||WarningCandidate(x)).OrderBy(x=>x.LastAttackCheckOrder).ThenBy(x=>x.EntityId).Take(OrdinaryBatchBudget).ToArray())
     {
      selected.LastAttackCheckOrder=ordinaryAttackCheckOrder=checked(ordinaryAttackCheckOrder+1);
      // Re-read after every previous damage commit: neither root nor target revision is reused.
@@ -87,15 +88,17 @@ public sealed partial class NewConfiguredManualLevelCombatSession:INewConfigured
      if(player is null||player.Hp<=0||player.LifeSequence!=selected.PlayerLife){ClearOrdinaryRetaliators();break;}
      var target=snapshot.Targets.SingleOrDefault(t=>t.Identity.EntityId==selected.EntityId);
      if(target is null||target.Hp<=0||target.Generation!=selected.Generation||!NewConfiguredOrdinaryReactionSource.Eligible(target.Identity)){RetireOrdinary(selected.EntityId,monotonicMilliseconds);continue;}
-     if(monotonicMilliseconds<selected.NextAt)continue;
+     if(monotonicMilliseconds<selected.NextAt&&!WarningCandidate(selected))continue;
      var pose=HasOrdinaryPose?OrdinaryPose(target):new OrdinaryTargetPose(target.Identity.EntityId,target.Generation,target.Identity.X,target.Identity.Y,target.Identity.Z,target.Identity.Heading,false);
      var policy=NewConfiguredOrdinaryRetaliationPolicy.Current;double dx=pose.X-p.X,dz=pose.Z-p.Z;
-     if(!double.IsFinite(dx)||!double.IsFinite(dz)||dx*dx+dz*dz>policy.MaximumRange*policy.MaximumRange||!catalog.ContainsSegment(p.ClientMapId,pose.X,pose.Z,p.X,p.Z))continue;
+     if(!double.IsFinite(dx)||!double.IsFinite(dz)||dx*dx+dz*dz>policy.MaximumRange*policy.MaximumRange||!catalog.ContainsSegment(p.ClientMapId,pose.X,pose.Z,p.X,p.Z)){CancelOrdinaryWarning(monotonicMilliseconds,selected.EntityId);continue;}
+     if(!WarningReady(selected,target,monotonicMilliseconds))continue;
      _=TalkFamilyOwnedJournal;save.Commit(p);
      double? directionX=null,directionZ=null;
      if(NewConfiguredOrdinaryReactionSource.TryDirection(pose.X,pose.Z,p.X,p.Z,out var facingX,out var facingZ)){directionX=facingX;directionZ=facingZ;}
      var permit=new NewOrdinaryRetaliationPermit(p.ClientMapId,p.MapEpoch,p.Revision,snapshot.InstanceId,player.LifeSequence,target.Identity.EntityId,target.Generation,target.Revision,policy.Damage,directionX,directionZ);
      var message=life.Damage(permit);messages.Add(message);
+     if(WarningCandidate(selected)&&ordinaryWarning.Active is{} consumed)WarningEnd(ordinaryWarning.Consume(consumed,monotonicMilliseconds));
      if(message.State.Hp==0){ClearOrdinaryRetaliators();break;}
      if(!retaliators.TryGetValue(selected.EntityId,out var current)||!ReferenceEquals(current,selected)||!ValidateOrdinaryScope())throw new InvalidOperationException("ordinary_retaliation_mutated");
      selected.NextAt=checked(monotonicMilliseconds+policy.CooldownMilliseconds);

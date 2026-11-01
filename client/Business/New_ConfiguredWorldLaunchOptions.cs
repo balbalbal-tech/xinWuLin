@@ -5,6 +5,8 @@ public sealed record NewConfiguredWorldClientOptions(string Configuration,string
 {
     // Internal rollout switch; normal BAT remains unchanged until end-to-end acceptance.
     public bool OrdinaryLobbyEnabled { get; init; }
+    public bool OrdinaryWarningEnabled { get; init; }
+    public const string OrdinaryWarningOption="--new-ordinary-warning";
     public string? DirectoryTokenFile { get; init; }
     public const string OrdinaryLobbyOption=NewOrdinaryCharacterDirectoryLaunch.Option;
     public const string DirectoryTokenFileOption=NewOrdinaryCharacterDirectoryLaunch.TokenFileOption;
@@ -30,6 +32,10 @@ public sealed record NewConfiguredWorldClientOptions(string Configuration,string
     public static bool Requested(string[] args)=>args.Any(a=>a.StartsWith("--configured-world",StringComparison.Ordinal));
     public static NewConfiguredWorldClientOptions Parse(string[] args)
     {
+        int warningFlags=args.Count(a=>a==OrdinaryWarningOption);
+        if(warningFlags>1)throw new InvalidDataException("ordinary_warning_duplicate_option");
+        bool ordinaryWarning=warningFlags==1;
+        args=args.Where(a=>a!=OrdinaryWarningOption).ToArray();
         var allowed=new HashSet<string>(StringComparer.Ordinal){OrdinaryLobbyOption,DirectoryTokenFileOption,NewConfiguredInventoryRead.Option,NewConfiguredKillTaskTransport.SourceOption,NewGenericTalk1204Protocol.ModeOption,NewGenericTalk1204Protocol.DeploymentOption,NewGenericTalk1204Protocol.DialogueOption,NewConfiguredFieldPresentationV2.PolicyOption,NewConfiguredPlayerHealthProtocol.ModeOption,NewNpcQuestStatusProtocol.Option,NewConfiguredFieldAiProtocol.ModeOption,NewConfiguredManualLevelProtocol.ModeOption,All31MotionOption,NewConfiguredAll31CombatProtocol.ModeOption,NewConfiguredAll31CombatProtocol.RegistryOption,SourceMotionOption,NewConfiguredGuide1203Protocol.ModeOption,NewConfiguredCombatProtocol.ModeOption,NewConfiguredCombatProtocol.RegistryOption,NewConfiguredQuest1201Protocol.ModeOption,NewConfiguredQuest1201Protocol.PolicyOption,NewConfiguredWorldNavigationUseParser.Option,NewConfiguredNpcReadProtocol.SourceOption,"--configured-world-profile","--configured-world-config","--configured-world-population","--configured-world-token-file","--port"};
         var values=new Dictionary<string,string>(StringComparer.Ordinal);
         for(int i=0;i<args.Length;i+=2)
@@ -76,6 +82,7 @@ public sealed record NewConfiguredWorldClientOptions(string Configuration,string
         if(genericMode==NewConfiguredKillTask.Mode){if(killSource is null||!Path.IsPathFullyQualified(killSource))throw new InvalidDataException("kill_task_absolute_source_required");}
         else if(killSource is not null)throw new InvalidDataException("kill_task_source_requires_explicit_mode");
         if(lobby&&(!manual||!all31||generic||Required(OrdinaryLobbyOption)!=NewOrdinaryCharacterLobbyProtocol.Mode))throw new InvalidDataException("ordinary_lobby_normal_all31_required");
-        return new(config,population,token,port,NewConfiguredWorldNavigationUseParser.Parse(values.GetValueOrDefault(NewConfiguredWorldNavigationUseParser.Option)),values.TryGetValue(NewConfiguredNpcReadProtocol.SourceOption,out var source)?Path.IsPathFullyQualified(source)?source:throw new InvalidDataException("configured_npc_source_absolute"):null,policy,combat,registry,guide||all31,sourceMotion,all31,all31Registry,all31Motion,manual){DirectoryTokenFile=directoryToken,OrdinaryLobbyEnabled=lobby,InventoryReadEnabled=inventoryRead,KillSource=killSource,GenericTalkMode=genericMode,GenericDeployment=genericDeployment,GenericDialogue=genericDialogue,FieldAiEnabled=fieldAi,FieldAiV2Enabled=fieldV2,FieldAiV3Enabled=fieldV3,FieldAiV4Enabled=fieldV4,FieldAiPolicyFile=fieldPolicy,NpcStatusEnabled=npcStatus,PlayerHealthEnabled=playerHealth};
+        if(ordinaryWarning&&(!manual||!all31||fieldAi||generic||playerHealth))throw new InvalidDataException("ordinary_warning_normal_all31_required");
+        return new(config,population,token,port,NewConfiguredWorldNavigationUseParser.Parse(values.GetValueOrDefault(NewConfiguredWorldNavigationUseParser.Option)),values.TryGetValue(NewConfiguredNpcReadProtocol.SourceOption,out var source)?Path.IsPathFullyQualified(source)?source:throw new InvalidDataException("configured_npc_source_absolute"):null,policy,combat,registry,guide||all31,sourceMotion,all31,all31Registry,all31Motion,manual){OrdinaryWarningEnabled=ordinaryWarning,DirectoryTokenFile=directoryToken,OrdinaryLobbyEnabled=lobby,InventoryReadEnabled=inventoryRead,KillSource=killSource,GenericTalkMode=genericMode,GenericDeployment=genericDeployment,GenericDialogue=genericDialogue,FieldAiEnabled=fieldAi,FieldAiV2Enabled=fieldV2,FieldAiV3Enabled=fieldV3,FieldAiV4Enabled=fieldV4,FieldAiPolicyFile=fieldPolicy,NpcStatusEnabled=npcStatus,PlayerHealthEnabled=playerHealth};
     }
 }
