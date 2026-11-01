@@ -1,0 +1,133 @@
+{
+  "version": 2,
+  "scope": "Current NewConfiguredWorldMain plus ordinary CharacterDirectory/ManualLevel Host; client-only local NPC shortcuts",
+  "productSourceFiles": 5,
+  "productMatchesFinalRuntimeStage": true,
+  "pureChecks": 31,
+  "independentExpiryChecks": 7,
+  "fullClientBuild": {
+    "exit": 0,
+    "seconds": 98.19,
+    "warnings": 0,
+    "errors": 0
+  },
+  "actualHeadlessMain": {
+    "checks": 91,
+    "seconds": 46.6,
+    "hostExit": 0,
+    "manualOpenCount": 1,
+    "manualConfirmCount": 0,
+    "manualRequestCapabilitiesEmpty": true,
+    "inventoryRequests": 1,
+    "sevenReadonlyBoundariesSameCommitAndAggregate": true,
+    "readonlyCommitSequence": 6,
+    "npcMenuExpiryObservedSeconds": 31.002,
+    "expiryType": "source NPC menu; NOT manual-level 10s capability",
+    "laterMutations": "only explicit player ground movement, guide approach, and existing NEW guide travel map25 to3"
+  },
+  "sourceMenu": {
+    "executionEnabled": false,
+    "choicesRemainEmpty": true,
+    "footer": "independent NEW local shortcuts; not recovered NPC execution"
+  },
+  "v1Failure": "normal NPC approach advanced movement revision; exact-revision ledger AuthenticatedCharacterId became unavailable and safely disabled shortcuts. V2 uses existing admitted directory/life owner plus same-owner DisplayState for entry availability only. Actual upgrade Prepare/Confirm/CAS unchanged. Failed V1 observations retained privately; no failure is represented as a pass.",
+  "uiAssets": {
+    "repositoryPin": "8e5ce7aefd33b386a711ea6d30a11f814ed231ea",
+    "verifiedFileCount": 14,
+    "files": [
+      {
+        "path": "client/assets/ui/source/LegacyRoleBagForm.json",
+        "bytes": 657315,
+        "sha256": "ba11b856835d336ea154c713ab1ec99b2457acc345dc4f0beb4282e2d909f5ce",
+        "gitBlob": "66f8085426932bd22d2d2027963a49eeefc1eda2"
+      },
+      {
+        "path": "client/assets/ui/source/LegacyManuallevelupForm.json",
+        "bytes": 25910,
+        "sha256": "28c6ead12cc4d08dcf498391d70a0ae4ba352499a9488b1d68d1a13387b704fc",
+        "gitBlob": "e2e5edaa7694761fbeb43b69eaba69cc0bd7581a"
+      },
+      {
+        "path": "client/assets/ui/source/UI_BG_1_389440ff29.png",
+        "bytes": 209472,
+        "sha256": "389440ff29add23342494cb3dddca0d53343b608327def6a1c40bb89e4707d89",
+        "gitBlob": "faa2ba10f4de1cd5122676633e7d3aeff6a6c714"
+      },
+      {
+        "path": "client/assets/ui/source/UI_BG_9edae7ec1a.png",
+        "bytes": 2741649,
+        "sha256": "9edae7ec1a956039676080ebdb6fc1c44f60b7df4c1ec7500682267c270751ec",
+        "gitBlob": "ab9e173a7d5b898b86e373e6e1fb0b98f00e07f8"
+      },
+      {
+        "path": "client/assets/ui/source/UI_Button_f88be553bf.png",
+        "bytes": 427602,
+        "sha256": "f88be553bf1d7ea72a38559e8f26c27bba15bc17a3c28da92e579f8c9d25cc5e",
+        "gitBlob": "04364f62927807b2fc49a61f6bb00d537df924aa"
+      },
+      {
+        "path": "client/assets/ui/source/UI_Common_ad1d1c5a29.png",
+        "bytes": 140580,
+        "sha256": "ad1d1c5a295a4ca98dc79ea9110f48e15374949edb34cdd8c5d113da79a5cbb4",
+        "gitBlob": "0ab8be9bdcd5b1f46d6efa036a214e76b43634ab"
+      },
+      {
+        "path": "client/assets/ui/source/UI_Icon_0329f7e3ca.png",
+        "bytes": 2308429,
+        "sha256": "0329f7e3ca3e45a7586e6105ede2308e1d1627cad6df9e97ae6bad7db72c26aa",
+        "gitBlob": "f54bd6888bccea7d97e6c0ad06a0d4adf03b897e"
+      },
+      {
+        "path": "client/assets/ui/source/UI_Item_d6c2b728b1.png",
+        "bytes": 4680734,
+        "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+        "gitBlob": "41fece9eec41ebadbb81f03b1bef2afcb27d3838"
+      },
+      {
+        "path": "client/assets/ui/source/UTM CAFETA_73_04d2424978.ttf",
+        "bytes": 166836,
+        "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8",
+        "gitBlob": "17e8ea57b11bd91e9f06ac86254de6f128c922ce"
+      },
+      {
+        "path": "client/assets/ui/source/UTM CAFETA_97_04d2424978.ttf",
+        "bytes": 166836,
+        "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8",
+        "gitBlob": "17e8ea57b11bd91e9f06ac86254de6f128c922ce"
+      },
+      {
+        "path": "client/assets/ui/source/UTM CAFETA_98_04d2424978.ttf",
+        "bytes": 166836,
+        "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8",
+        "gitBlob": "17e8ea57b11bd91e9f06ac86254de6f128c922ce"
+      },
+      {
+        "path": "client/assets/ui/source/beibaogezi_bg001_fbad40f8eb.png",
+        "bytes": 104063,
+        "sha256": "fbad40f8eb2294f2ce9fb2d01bae030f6c183d26e89b76c2339b7315b0e12dbc",
+        "gitBlob": "7317feb49dfd46127873b3498f7eef7f3eeba00f"
+      },
+      {
+        "path": "client/assets/ui/source/form_tbg_33bc8db3e7.png",
+        "bytes": 40457,
+        "sha256": "33bc8db3e7bffd0d02ba88c4bc84e936ad5b8676031b42e3817f3669e86ac58d",
+        "gitBlob": "7fa997a66e8c52b0e55ea8c36596a279a3b0ed73"
+      },
+      {
+        "path": "client/assets/ui/source/simhei_aa4560dd8f.ttf",
+        "bytes": 9753388,
+        "sha256": "aa4560dd8fe5645745fed3ffa301c3ca4d6c03cbd738145b613303961ba733b8",
+        "gitBlob": "5bd4687e7212775e23bea569f08fdd1cd7395dc3"
+      }
+    ]
+  },
+  "notVerified": [
+    "graphical/GPU rendering",
+    "positive-XP upgrade Prepare/Confirm success",
+    "manual-level capability expiry or duplicate confirmation",
+    "reconnect after successful upgrade",
+    "one-click level60",
+    "equipment or medicine grants"
+  ],
+  "excluded": "No raw actor name/identity, account, credential, token, save contents, raw log, private path or endpoint."
+}

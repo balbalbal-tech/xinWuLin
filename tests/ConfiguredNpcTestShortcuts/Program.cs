@@ -1,0 +1,40 @@
+using Jianxia2.Client.Business;
+using Jianxia2.Shared.ConfiguredWorld;
+var menu=new NewConfiguredNpcReadResult(1,new('a',64),1,1,1,25,100024849,24849,1116,1,new('b',64),30,"野叟（游戏指引）",new('c',64),"Menu","","",[],[],0,1);
+int checks=0;
+void Check(bool b,string label){if(!b)throw new Exception(label);checks++;Console.WriteLine("PASS "+label);}
+Check(NewConfiguredNpcTestEntryPolicy.Supports(menu),"exact accepted source identity");
+foreach(var wrong in new[]{menu with{ClientMapId=1},menu with{EntityId=24849},menu with{SourceSpawnId=1},menu with{PrototypeId=1117},menu with{ExecutionEnabled=true},menu with{ExecutionStatus="supported"},menu with{Kind="SourcePreview"},menu with{ChoiceKey="claim"},menu with{Page=1},menu with{Choices=[new("x","x","x")]},menu with{Version=2}})Check(!NewConfiguredNpcTestEntryPolicy.Supports(wrong),"wrong domain or source shape rejected");
+Check(NewConfiguredNpcTestEntryPolicy.InContact(2,0,0,0),"exact contact edge");
+Check(!NewConfiguredNpcTestEntryPolicy.InContact(2.001,0,0,0),"walked away");
+Check(!NewConfiguredNpcTestEntryPolicy.InContact(double.NaN,0,0,0),"NaN denied");
+Check(!NewConfiguredNpcTestEntryPolicy.InContact(double.PositiveInfinity,0,0,0),"infinite denied");
+Check(!menu.ExecutionEnabled&&menu.Choices.Length==0,"source remains read only no invented choices");
+var model=new Jianxia2.Client.UI.NewConfiguredNpcReadModel();model.Show(menu);long oldGeneration=model.Generation;
+Check(model.Rows.All(r=>r.Closes||!r.Enabled),"original empty choices gain no source execution");
+Check(model.CanClose(oldGeneration),"current view generation admitted");model.Close();
+Check(!model.CanClose(oldGeneration),"closed callback retired");model.Show(menu);
+Check(!model.CanClose(oldGeneration),"redrawn callback retired");model.SetPending(true);
+Check(model.Pending,"pending blocks footer callback predicate");
+var clock=new FakeClock();var state=new NewConfiguredNpcReadClientState(clock);
+var entity=new NewConfiguredEntity(100024849,24849,25,1116,1,"野叟（游戏指引）","Npc",0,0,0,0,"NEW",false,null,null,null,null,"creature_spawn",new('c',64));
+var at=new NewConfiguredWorldPosition(25,25,1,1,0,0);
+state.Open(at,new(entity,1,true));clock.Now=30001;
+Check(state.IsExpired&&state.Pending is not null,"read-only expiry does not consume pending scope");
+Check(state.IsExpired&&state.Pending is not null,"repeated footer observation stays side effect free");
+Check(state.Expire()&&state.Pending is null,"existing Main expiration still retires scope");
+Check(!state.Expire(),"existing expiration single consumption unchanged");
+var manual=new NewConfiguredManualLevelClientState(clock);var first=new NewManualClientContext(1,1,25,1,1);manual.AuthenticateNormalGeneric(first);
+var read=manual.Read(first)!;
+var ledger=new NewManualLevelState(new("character-real",1,25,1,1,1,new('a',64)),NewConfiguredManualLevelProtocol.NormalStorageSchemaVersion,NewConfiguredManualLevelProtocol.NormalStorageProfile,NewConfiguredManualLevelProtocol.NormalUiContractId,NewConfiguredManualLevelProtocol.Policy,NewConfiguredManualLevelProtocol.TableSha256,1,1,0,0,0,10);
+manual.Receive(NewConfiguredManualLevelProtocol.State,new(read.RequestId,true,"state",ledger),first);
+var approached=first with{WorldRevision=5};
+Check(manual.AuthenticatedCharacterId(approached) is null,"regression exact ledger identity expires on approach revision");
+Check(manual.DisplayState(approached)?.Scope.CharacterId=="character-real","same-owner display survives approach for shortcut availability only");
+Check(manual.DisplayState(approached with{MapEpoch=2}) is null,"display cannot borrow another epoch");
+var open=manual.Open(approached);Check(open is{Operation:NewManualLevelOperation.Open,WorldRevision:5,Capability:var cap}&&cap==Guid.Empty,"original Open requests fresh current pose capability not Confirm");
+var rejected=manual.Receive(NewConfiguredManualLevelProtocol.Reply,new(open!.RequestId,false,"max_level_or_insufficient_balance",null),approached);
+Check(rejected.Kind=="Rejected"&&manual.Last==ledger&&!manual.Faulted,"zero XP original rejection leaves last ledger unchanged");
+Console.WriteLine("FINALPASS "+checks);
+sealed class FakeClock:TimeProvider {public long Now;public override long TimestampFrequency=>1000;public override long GetTimestamp()=>Now;}
+

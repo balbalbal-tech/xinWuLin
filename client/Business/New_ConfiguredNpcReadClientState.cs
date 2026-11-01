@@ -11,8 +11,9 @@ public sealed class NewConfiguredNpcReadClientState
     public NewConfiguredNpcReadClientState(TimeProvider? clock=null){this.clock=clock??TimeProvider.System;}
     public void Cancel(){Pending=null;Menu=null;}
     public void Reset(){Cancel();sequence=0;}
+    public bool IsExpired=>(Pending is not null||Menu is not null)&&clock.GetElapsedTime(issuedAt,clock.GetTimestamp()).TotalSeconds>NewConfiguredNpcReadProtocol.MenuSeconds;
     public bool Expire()
-    {if((Pending is not null||Menu is not null)&&clock.GetElapsedTime(issuedAt,clock.GetTimestamp()).TotalSeconds>NewConfiguredNpcReadProtocol.MenuSeconds){Cancel();return true;}return false;}
+    {if(IsExpired){Cancel();return true;}return false;}
     public NewConfiguredNpcReadRequest Open(NewConfiguredWorldPosition position,NewConfiguredEntityState state)
     {
         Cancel();var e=state.Entity;
