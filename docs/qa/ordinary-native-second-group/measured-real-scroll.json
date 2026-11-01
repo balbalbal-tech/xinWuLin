@@ -1,0 +1,2596 @@
+{
+  "classification": "actual UI GET geometry and normal input; no direct scrollbar writes",
+  "events": [
+    {
+      "at": 12.472,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 0,
+        "beforeValue": 0,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1959), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@293",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 12.484,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 0,
+        "afterValue": 32.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1927), (138, 46)"
+      }
+    },
+    {
+      "at": 12.488,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 1,
+        "beforeValue": 32.5,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1927), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 12.5,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 1,
+        "afterValue": 65,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1894), (138, 46)"
+      }
+    },
+    {
+      "at": 12.508,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 2,
+        "beforeValue": 65,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1894), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@296",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 12.52,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 2,
+        "afterValue": 97.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1862), (138, 46)"
+      }
+    },
+    {
+      "at": 12.528,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 3,
+        "beforeValue": 97.5,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1862), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 12.544,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 3,
+        "afterValue": 130,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1829), (138, 46)"
+      }
+    },
+    {
+      "at": 12.552,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 4,
+        "beforeValue": 130,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1829), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@299",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 12.56,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 4,
+        "afterValue": 162.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1797), (138, 46)"
+      }
+    },
+    {
+      "at": 12.572,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 5,
+        "beforeValue": 162.5,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1797), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@302",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 12.584,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 5,
+        "afterValue": 195,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1764), (138, 46)"
+      }
+    },
+    {
+      "at": 12.592,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 6,
+        "beforeValue": 195,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1764), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@302",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 12.604,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 6,
+        "afterValue": 227.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1732), (138, 46)"
+      }
+    },
+    {
+      "at": 12.612,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 7,
+        "beforeValue": 227.5,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1732), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@305",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 12.624,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 7,
+        "afterValue": 260,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1699), (138, 46)"
+      }
+    },
+    {
+      "at": 12.632,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 8,
+        "beforeValue": 260,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1699), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@305",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 12.644,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 8,
+        "afterValue": 292.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1667), (138, 46)"
+      }
+    },
+    {
+      "at": 12.652,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 9,
+        "beforeValue": 292.5,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1667), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@308",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 12.664,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 9,
+        "afterValue": 325,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1634), (138, 46)"
+      }
+    },
+    {
+      "at": 12.672,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 10,
+        "beforeValue": 325,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1634), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 12.688,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 10,
+        "afterValue": 357.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1602), (138, 46)"
+      }
+    },
+    {
+      "at": 12.692,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 11,
+        "beforeValue": 357.5,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1602), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@311",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 12.708,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 11,
+        "afterValue": 390,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1569), (138, 46)"
+      }
+    },
+    {
+      "at": 12.712,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 12,
+        "beforeValue": 390,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1569), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 12.728,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 12,
+        "afterValue": 422.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1537), (138, 46)"
+      }
+    },
+    {
+      "at": 12.736,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 13,
+        "beforeValue": 422.5,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1537), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@314",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 12.748,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 13,
+        "afterValue": 455,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1504), (138, 46)"
+      }
+    },
+    {
+      "at": 12.756,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 14,
+        "beforeValue": 455,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1504), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@317",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 12.768,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 14,
+        "afterValue": 487.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1472), (138, 46)"
+      }
+    },
+    {
+      "at": 12.776,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 15,
+        "beforeValue": 487.5,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1472), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@317",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 12.792,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 15,
+        "afterValue": 520,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1439), (138, 46)"
+      }
+    },
+    {
+      "at": 12.796,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 16,
+        "beforeValue": 520,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1439), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@320",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 12.812,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 16,
+        "afterValue": 552.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1407), (138, 46)"
+      }
+    },
+    {
+      "at": 12.816,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 17,
+        "beforeValue": 552.5,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1407), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@320",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 12.832,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 17,
+        "afterValue": 585,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1374), (138, 46)"
+      }
+    },
+    {
+      "at": 12.84,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 18,
+        "beforeValue": 585,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1374), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@323",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 12.852,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 18,
+        "afterValue": 617.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1342), (138, 46)"
+      }
+    },
+    {
+      "at": 12.86,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 19,
+        "beforeValue": 617.5,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1342), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 12.872,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 19,
+        "afterValue": 650,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1309), (138, 46)"
+      }
+    },
+    {
+      "at": 12.88,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 20,
+        "beforeValue": 650,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1309), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@326",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 12.892,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 20,
+        "afterValue": 682.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1277), (138, 46)"
+      }
+    },
+    {
+      "at": 12.9,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 21,
+        "beforeValue": 682.5,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1277), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@329",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 12.916,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 21,
+        "afterValue": 715,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1244), (138, 46)"
+      }
+    },
+    {
+      "at": 12.92,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 22,
+        "beforeValue": 715,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1244), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@329",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 12.936,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 22,
+        "afterValue": 747.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1212), (138, 46)"
+      }
+    },
+    {
+      "at": 12.94,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 23,
+        "beforeValue": 747.5,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1212), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@332",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 12.956,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 23,
+        "afterValue": 780,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1179), (138, 46)"
+      }
+    },
+    {
+      "at": 12.964,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 24,
+        "beforeValue": 780,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1179), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@332",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 12.976,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 24,
+        "afterValue": 812.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1147), (138, 46)"
+      }
+    },
+    {
+      "at": 12.984,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 25,
+        "beforeValue": 812.5,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1147), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@335",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 12.996,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 25,
+        "afterValue": 845,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1114), (138, 46)"
+      }
+    },
+    {
+      "at": 13.004,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 26,
+        "beforeValue": 845,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1114), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 13.016,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 26,
+        "afterValue": 877.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1082), (138, 46)"
+      }
+    },
+    {
+      "at": 13.024,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 27,
+        "beforeValue": 877.5,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1082), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@338",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 13.036,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 27,
+        "afterValue": 910,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1049), (138, 46)"
+      }
+    },
+    {
+      "at": 13.044,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 28,
+        "beforeValue": 910,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1049), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 13.06,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 28,
+        "afterValue": 942.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1017), (138, 46)"
+      }
+    },
+    {
+      "at": 13.064,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 29,
+        "beforeValue": 942.5,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1017), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@341",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 13.08,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 29,
+        "afterValue": 975,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 984), (138, 46)"
+      }
+    },
+    {
+      "at": 13.088,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 30,
+        "beforeValue": 975,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 984), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@344",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 13.1,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 30,
+        "afterValue": 1007.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 952), (138, 46)"
+      }
+    },
+    {
+      "at": 13.108,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 31,
+        "beforeValue": 1007.5,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 952), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@344",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 13.12,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 31,
+        "afterValue": 1040,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 919), (138, 46)"
+      }
+    },
+    {
+      "at": 13.128,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 32,
+        "beforeValue": 1040,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 919), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@347",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 13.144,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 32,
+        "afterValue": 1072.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 887), (138, 46)"
+      }
+    },
+    {
+      "at": 13.148,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 33,
+        "beforeValue": 1072.5,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 887), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@347",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 13.164,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 33,
+        "afterValue": 1105,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 854), (138, 46)"
+      }
+    },
+    {
+      "at": 13.168,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 34,
+        "beforeValue": 1105,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 854), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@350",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 13.184,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 34,
+        "afterValue": 1137.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 822), (138, 46)"
+      }
+    },
+    {
+      "at": 13.188,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 35,
+        "beforeValue": 1137.5,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 822), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 13.204,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 35,
+        "afterValue": 1170,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 789), (138, 46)"
+      }
+    },
+    {
+      "at": 13.212,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 36,
+        "beforeValue": 1170,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 789), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@353",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 13.224,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 36,
+        "afterValue": 1202.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 757), (138, 46)"
+      }
+    },
+    {
+      "at": 13.232,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 37,
+        "beforeValue": 1202.5,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 757), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 13.244,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 37,
+        "afterValue": 1235,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 724), (138, 46)"
+      }
+    },
+    {
+      "at": 13.252,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 38,
+        "beforeValue": 1235,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 724), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@356",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 13.264,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 38,
+        "afterValue": 1267.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 692), (138, 46)"
+      }
+    },
+    {
+      "at": 13.272,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 39,
+        "beforeValue": 1267.5,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 692), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@359",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 13.288,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 39,
+        "afterValue": 1300,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 659), (138, 46)"
+      }
+    },
+    {
+      "at": 13.292,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 40,
+        "beforeValue": 1300,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 659), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@359",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 13.308,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 40,
+        "afterValue": 1332.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 627), (138, 46)"
+      }
+    },
+    {
+      "at": 13.316,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 41,
+        "beforeValue": 1332.5,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 627), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@362",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 13.336,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 41,
+        "afterValue": 1365,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 594), (138, 46)"
+      }
+    },
+    {
+      "at": 13.34,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 42,
+        "beforeValue": 1365,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 594), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@362",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 13.348,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 42,
+        "afterValue": 1397.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 562), (138, 46)"
+      }
+    },
+    {
+      "at": 13.356,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 43,
+        "beforeValue": 1397.5,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 562), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@365",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 13.372,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 43,
+        "afterValue": 1430,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 529), (138, 46)"
+      }
+    },
+    {
+      "at": 13.376,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 44,
+        "beforeValue": 1430,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 529), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 13.392,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 44,
+        "afterValue": 1462.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 497), (138, 46)"
+      }
+    },
+    {
+      "at": 13.392,
+      "kind": "measured-extra-wheel-plan",
+      "value": {
+        "remaining": 49,
+        "observedStep": 32.5,
+        "extra": 4,
+        "plannedWheels": 49,
+        "originalTotalBudgetSeconds": 85
+      }
+    },
+    {
+      "at": 13.396,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 45,
+        "beforeValue": 1462.5,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 497), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@368",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 13.412,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 45,
+        "afterValue": 1495,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 464), (138, 46)"
+      }
+    },
+    {
+      "at": 13.42,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 46,
+        "beforeValue": 1495,
+        "page": 260,
+        "max": 1960,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 464), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@261/WorldMapPanel/@MarginContainer@262/@VBoxContainer@263/@HBoxContainer@270/@VBoxContainer@277/@ScrollContainer@285/@VBoxContainer@286/@HBoxContainer@371",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 13.432,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 29,
+        "destination": 107,
+        "wheel": 46,
+        "afterValue": 1527.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 432), (138, 46)"
+      }
+    },
+    {
+      "at": 15.836,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 0,
+        "beforeValue": 0,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 973), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@541/WorldMapPanel/@MarginContainer@542/@VBoxContainer@543/@HBoxContainer@550/@VBoxContainer@557/@ScrollContainer@565/@VBoxContainer@566/@HBoxContainer@573",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 15.852,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 0,
+        "afterValue": 32.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 941), (138, 46)"
+      }
+    },
+    {
+      "at": 15.856,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 1,
+        "beforeValue": 32.5,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 941), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@541/WorldMapPanel/@MarginContainer@542/@VBoxContainer@543/@HBoxContainer@550/@VBoxContainer@557/@ScrollContainer@565/@VBoxContainer@566",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 15.864,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 1,
+        "afterValue": 65,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 908), (138, 46)"
+      }
+    },
+    {
+      "at": 15.872,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 2,
+        "beforeValue": 65,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 908), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@541/WorldMapPanel/@MarginContainer@542/@VBoxContainer@543/@HBoxContainer@550/@VBoxContainer@557/@ScrollContainer@565/@VBoxContainer@566/@HBoxContainer@576",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 15.888,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 2,
+        "afterValue": 97.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 876), (138, 46)"
+      }
+    },
+    {
+      "at": 15.892,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 3,
+        "beforeValue": 97.5,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 876), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@541/WorldMapPanel/@MarginContainer@542/@VBoxContainer@543/@HBoxContainer@550/@VBoxContainer@557/@ScrollContainer@565/@VBoxContainer@566",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 15.908,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 3,
+        "afterValue": 130,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 843), (138, 46)"
+      }
+    },
+    {
+      "at": 15.912,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 4,
+        "beforeValue": 130,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 843), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@541/WorldMapPanel/@MarginContainer@542/@VBoxContainer@543/@HBoxContainer@550/@VBoxContainer@557/@ScrollContainer@565/@VBoxContainer@566/@HBoxContainer@579",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 15.928,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 4,
+        "afterValue": 162.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 811), (138, 46)"
+      }
+    },
+    {
+      "at": 15.936,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 5,
+        "beforeValue": 162.5,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 811), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@541/WorldMapPanel/@MarginContainer@542/@VBoxContainer@543/@HBoxContainer@550/@VBoxContainer@557/@ScrollContainer@565/@VBoxContainer@566/@HBoxContainer@582",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 15.948,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 5,
+        "afterValue": 195,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 778), (138, 46)"
+      }
+    },
+    {
+      "at": 15.956,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 6,
+        "beforeValue": 195,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 778), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@541/WorldMapPanel/@MarginContainer@542/@VBoxContainer@543/@HBoxContainer@550/@VBoxContainer@557/@ScrollContainer@565/@VBoxContainer@566/@HBoxContainer@582",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 15.968,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 6,
+        "afterValue": 227.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 746), (138, 46)"
+      }
+    },
+    {
+      "at": 15.976,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 7,
+        "beforeValue": 227.5,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 746), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@541/WorldMapPanel/@MarginContainer@542/@VBoxContainer@543/@HBoxContainer@550/@VBoxContainer@557/@ScrollContainer@565/@VBoxContainer@566/@HBoxContainer@585",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 15.988,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 7,
+        "afterValue": 260,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 713), (138, 46)"
+      }
+    },
+    {
+      "at": 15.996,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 8,
+        "beforeValue": 260,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 713), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@541/WorldMapPanel/@MarginContainer@542/@VBoxContainer@543/@HBoxContainer@550/@VBoxContainer@557/@ScrollContainer@565/@VBoxContainer@566/@HBoxContainer@585",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 16.012,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 8,
+        "afterValue": 292.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 681), (138, 46)"
+      }
+    },
+    {
+      "at": 16.016,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 9,
+        "beforeValue": 292.5,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 681), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@541/WorldMapPanel/@MarginContainer@542/@VBoxContainer@543/@HBoxContainer@550/@VBoxContainer@557/@ScrollContainer@565/@VBoxContainer@566/@HBoxContainer@588",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 16.032,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 9,
+        "afterValue": 325,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 648), (138, 46)"
+      }
+    },
+    {
+      "at": 16.04,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 10,
+        "beforeValue": 325,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 648), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@541/WorldMapPanel/@MarginContainer@542/@VBoxContainer@543/@HBoxContainer@550/@VBoxContainer@557/@ScrollContainer@565/@VBoxContainer@566",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 16.052,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 10,
+        "afterValue": 357.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 616), (138, 46)"
+      }
+    },
+    {
+      "at": 16.06,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 11,
+        "beforeValue": 357.5,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 616), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@541/WorldMapPanel/@MarginContainer@542/@VBoxContainer@543/@HBoxContainer@550/@VBoxContainer@557/@ScrollContainer@565/@VBoxContainer@566/@HBoxContainer@591",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 16.072,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 11,
+        "afterValue": 390,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 583), (138, 46)"
+      }
+    },
+    {
+      "at": 16.08,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 12,
+        "beforeValue": 390,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 583), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@541/WorldMapPanel/@MarginContainer@542/@VBoxContainer@543/@HBoxContainer@550/@VBoxContainer@557/@ScrollContainer@565/@VBoxContainer@566",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 16.092,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 12,
+        "afterValue": 422.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 551), (138, 46)"
+      }
+    },
+    {
+      "at": 16.1,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 13,
+        "beforeValue": 422.5,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 551), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@541/WorldMapPanel/@MarginContainer@542/@VBoxContainer@543/@HBoxContainer@550/@VBoxContainer@557/@ScrollContainer@565/@VBoxContainer@566/@HBoxContainer@594",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 16.116,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 13,
+        "afterValue": 455,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 518), (138, 46)"
+      }
+    },
+    {
+      "at": 16.12,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 14,
+        "beforeValue": 455,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 518), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@541/WorldMapPanel/@MarginContainer@542/@VBoxContainer@543/@HBoxContainer@550/@VBoxContainer@557/@ScrollContainer@565/@VBoxContainer@566/@HBoxContainer@597",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 16.136,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 14,
+        "afterValue": 487.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 486), (138, 46)"
+      }
+    },
+    {
+      "at": 16.14,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 15,
+        "beforeValue": 487.5,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 486), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@541/WorldMapPanel/@MarginContainer@542/@VBoxContainer@543/@HBoxContainer@550/@VBoxContainer@557/@ScrollContainer@565/@VBoxContainer@566/@HBoxContainer@597",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 16.156,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 15,
+        "afterValue": 520,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 453), (138, 46)"
+      }
+    },
+    {
+      "at": 16.168,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 16,
+        "beforeValue": 520,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 453), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@541/WorldMapPanel/@MarginContainer@542/@VBoxContainer@543/@HBoxContainer@550/@VBoxContainer@557/@ScrollContainer@565/@VBoxContainer@566/@HBoxContainer@600",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 16.184,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 107,
+        "destination": 22,
+        "wheel": 16,
+        "afterValue": 552.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 421), (138, 46)"
+      }
+    },
+    {
+      "at": 18.98,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 0,
+        "beforeValue": 0,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1147), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@857/WorldMapPanel/@MarginContainer@858/@VBoxContainer@859/@HBoxContainer@866/@VBoxContainer@873/@ScrollContainer@881/@VBoxContainer@882/@HBoxContainer@889",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 18.988,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 0,
+        "afterValue": 32.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1115), (138, 46)"
+      }
+    },
+    {
+      "at": 18.992,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 1,
+        "beforeValue": 32.5,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1115), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@857/WorldMapPanel/@MarginContainer@858/@VBoxContainer@859/@HBoxContainer@866/@VBoxContainer@873/@ScrollContainer@881/@VBoxContainer@882",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 19.008,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 1,
+        "afterValue": 65,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1082), (138, 46)"
+      }
+    },
+    {
+      "at": 19.016,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 2,
+        "beforeValue": 65,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1082), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@857/WorldMapPanel/@MarginContainer@858/@VBoxContainer@859/@HBoxContainer@866/@VBoxContainer@873/@ScrollContainer@881/@VBoxContainer@882/@HBoxContainer@892",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 19.028,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 2,
+        "afterValue": 97.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1050), (138, 46)"
+      }
+    },
+    {
+      "at": 19.036,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 3,
+        "beforeValue": 97.5,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1050), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@857/WorldMapPanel/@MarginContainer@858/@VBoxContainer@859/@HBoxContainer@866/@VBoxContainer@873/@ScrollContainer@881/@VBoxContainer@882",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 19.048,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 3,
+        "afterValue": 130,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 1017), (138, 46)"
+      }
+    },
+    {
+      "at": 19.056,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 4,
+        "beforeValue": 130,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 1017), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@857/WorldMapPanel/@MarginContainer@858/@VBoxContainer@859/@HBoxContainer@866/@VBoxContainer@873/@ScrollContainer@881/@VBoxContainer@882/@HBoxContainer@895",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 19.068,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 4,
+        "afterValue": 162.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 985), (138, 46)"
+      }
+    },
+    {
+      "at": 19.076,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 5,
+        "beforeValue": 162.5,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 985), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@857/WorldMapPanel/@MarginContainer@858/@VBoxContainer@859/@HBoxContainer@866/@VBoxContainer@873/@ScrollContainer@881/@VBoxContainer@882/@HBoxContainer@898",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 19.092,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 5,
+        "afterValue": 195,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 952), (138, 46)"
+      }
+    },
+    {
+      "at": 19.096,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 6,
+        "beforeValue": 195,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 952), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@857/WorldMapPanel/@MarginContainer@858/@VBoxContainer@859/@HBoxContainer@866/@VBoxContainer@873/@ScrollContainer@881/@VBoxContainer@882/@HBoxContainer@898",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 19.112,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 6,
+        "afterValue": 227.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 920), (138, 46)"
+      }
+    },
+    {
+      "at": 19.116,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 7,
+        "beforeValue": 227.5,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 920), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@857/WorldMapPanel/@MarginContainer@858/@VBoxContainer@859/@HBoxContainer@866/@VBoxContainer@873/@ScrollContainer@881/@VBoxContainer@882/@HBoxContainer@901",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 19.132,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 7,
+        "afterValue": 260,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 887), (138, 46)"
+      }
+    },
+    {
+      "at": 19.14,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 8,
+        "beforeValue": 260,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 887), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@857/WorldMapPanel/@MarginContainer@858/@VBoxContainer@859/@HBoxContainer@866/@VBoxContainer@873/@ScrollContainer@881/@VBoxContainer@882/@HBoxContainer@901",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 19.152,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 8,
+        "afterValue": 292.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 855), (138, 46)"
+      }
+    },
+    {
+      "at": 19.16,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 9,
+        "beforeValue": 292.5,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 855), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@857/WorldMapPanel/@MarginContainer@858/@VBoxContainer@859/@HBoxContainer@866/@VBoxContainer@873/@ScrollContainer@881/@VBoxContainer@882/@HBoxContainer@904",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 19.172,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 9,
+        "afterValue": 325,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 822), (138, 46)"
+      }
+    },
+    {
+      "at": 19.184,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 10,
+        "beforeValue": 325,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 822), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@857/WorldMapPanel/@MarginContainer@858/@VBoxContainer@859/@HBoxContainer@866/@VBoxContainer@873/@ScrollContainer@881/@VBoxContainer@882",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 19.192,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 10,
+        "afterValue": 357.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 790), (138, 46)"
+      }
+    },
+    {
+      "at": 19.2,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 11,
+        "beforeValue": 357.5,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 790), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@857/WorldMapPanel/@MarginContainer@858/@VBoxContainer@859/@HBoxContainer@866/@VBoxContainer@873/@ScrollContainer@881/@VBoxContainer@882/@HBoxContainer@907",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 19.216,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 11,
+        "afterValue": 390,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 757), (138, 46)"
+      }
+    },
+    {
+      "at": 19.22,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 12,
+        "beforeValue": 390,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 757), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@857/WorldMapPanel/@MarginContainer@858/@VBoxContainer@859/@HBoxContainer@866/@VBoxContainer@873/@ScrollContainer@881/@VBoxContainer@882",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 19.236,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 12,
+        "afterValue": 422.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 725), (138, 46)"
+      }
+    },
+    {
+      "at": 19.244,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 13,
+        "beforeValue": 422.5,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 725), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@857/WorldMapPanel/@MarginContainer@858/@VBoxContainer@859/@HBoxContainer@866/@VBoxContainer@873/@ScrollContainer@881/@VBoxContainer@882/@HBoxContainer@910",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 19.256,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 13,
+        "afterValue": 455,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 692), (138, 46)"
+      }
+    },
+    {
+      "at": 19.264,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 14,
+        "beforeValue": 455,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 692), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@857/WorldMapPanel/@MarginContainer@858/@VBoxContainer@859/@HBoxContainer@866/@VBoxContainer@873/@ScrollContainer@881/@VBoxContainer@882/@HBoxContainer@913",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 19.276,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 14,
+        "afterValue": 487.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 660), (138, 46)"
+      }
+    },
+    {
+      "at": 19.284,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 15,
+        "beforeValue": 487.5,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 660), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@857/WorldMapPanel/@MarginContainer@858/@VBoxContainer@859/@HBoxContainer@866/@VBoxContainer@873/@ScrollContainer@881/@VBoxContainer@882/@HBoxContainer@913",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 19.296,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 15,
+        "afterValue": 520,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 627), (138, 46)"
+      }
+    },
+    {
+      "at": 19.304,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 16,
+        "beforeValue": 520,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 627), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@857/WorldMapPanel/@MarginContainer@858/@VBoxContainer@859/@HBoxContainer@866/@VBoxContainer@873/@ScrollContainer@881/@VBoxContainer@882/@HBoxContainer@916",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 19.316,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 16,
+        "afterValue": 552.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 595), (138, 46)"
+      }
+    },
+    {
+      "at": 19.324,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 17,
+        "beforeValue": 552.5,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 595), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@857/WorldMapPanel/@MarginContainer@858/@VBoxContainer@859/@HBoxContainer@866/@VBoxContainer@873/@ScrollContainer@881/@VBoxContainer@882/@HBoxContainer@916",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 19.34,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 17,
+        "afterValue": 585,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 562), (138, 46)"
+      }
+    },
+    {
+      "at": 19.344,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 18,
+        "beforeValue": 585,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 562), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@857/WorldMapPanel/@MarginContainer@858/@VBoxContainer@859/@HBoxContainer@866/@VBoxContainer@873/@ScrollContainer@881/@VBoxContainer@882/@HBoxContainer@919",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 19.36,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 18,
+        "afterValue": 617.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 530), (138, 46)"
+      }
+    },
+    {
+      "at": 19.368,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 19,
+        "beforeValue": 617.5,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 530), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@857/WorldMapPanel/@MarginContainer@858/@VBoxContainer@859/@HBoxContainer@866/@VBoxContainer@873/@ScrollContainer@881/@VBoxContainer@882",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 19.38,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 19,
+        "afterValue": 650,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 497), (138, 46)"
+      }
+    },
+    {
+      "at": 19.388,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 20,
+        "beforeValue": 650,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 497), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@857/WorldMapPanel/@MarginContainer@858/@VBoxContainer@859/@HBoxContainer@866/@VBoxContainer@873/@ScrollContainer@881/@VBoxContainer@882/@HBoxContainer@922",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 19.4,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 20,
+        "afterValue": 682.5,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 465), (138, 46)"
+      }
+    },
+    {
+      "at": 19.408,
+      "kind": "actual-portal-scroll-before",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 21,
+        "beforeValue": 682.5,
+        "page": 260,
+        "max": 1902,
+        "viewport": "(296, 219), (1102, 260)",
+        "target": "(1232, 465), (138, 46)",
+        "direction": "WheelDown",
+        "hover": "/root/MainMap1Probe/BusinessMain/@Node@3/ConfiguredWorldInterface/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@857/WorldMapPanel/@MarginContainer@858/@VBoxContainer@859/@HBoxContainer@866/@VBoxContainer@873/@ScrollContainer@881/@VBoxContainer@882/@HBoxContainer@925",
+        "hoverInsideExpectedScroll": true
+      }
+    },
+    {
+      "at": 19.42,
+      "kind": "actual-portal-scroll-after",
+      "value": {
+        "source": 22,
+        "destination": 33,
+        "wheel": 21,
+        "afterValue": 715,
+        "delta": 32.5,
+        "advanced": true,
+        "target": "(1232, 432), (138, 46)"
+      }
+    }
+  ]
+}

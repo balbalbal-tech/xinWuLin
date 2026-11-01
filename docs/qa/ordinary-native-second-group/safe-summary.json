@@ -1,0 +1,53 @@
+{
+  "status": "FOUR_NATIVE_DESTINATIONS_ACROSS_PRESERVED_FAILURE_AND_LEGAL_CONTINUATION",
+  "productChanges": 0,
+  "originalWindow": {
+    "passed": false,
+    "checks": 40,
+    "seconds": 14.62,
+    "onlyCommittedTravel": "71 to29",
+    "terminalMap": 29,
+    "terminalEpoch": 18,
+    "hp": 100,
+    "failure": "fixed45 genuine wheel inputs insufficient to make next107 destination button visible; final visibility assertion correctly fails before click"
+  },
+  "continuation": {
+    "passed": true,
+    "checks": 72,
+    "seconds": 20.856,
+    "source": "complete original29 terminal, normal selector",
+    "route": [
+      29,
+      107,
+      22,
+      33
+    ],
+    "threeActualTravels": true,
+    "finalMap": 33,
+    "finalEpoch": 22,
+    "life": 2,
+    "hp": 100,
+    "level": 1,
+    "earned": 70,
+    "spent": 0,
+    "attackReviveInventoryTask": 0
+  },
+  "measuredQaScroll": {
+    "after45RemainingPixels": 49,
+    "observedPixelsPerWheel": 32.5,
+    "computedExtraMaximum": 4,
+    "plannedMaximumWheels": 49,
+    "actualWheelsUntilVisible": 47,
+    "observedSeconds": 0.96,
+    "scrollSecondsBound": 5,
+    "originalMainSecondsBound": 85,
+    "finalVisibilityAssertionUnchanged": true,
+    "noScrollbarValueAssignment": true
+  },
+  "limits": [
+    "not a product scroll fix; old FAIL retained",
+    "each map actual resource/Roster/scoped readonly ledger only, no combat or quest coverage",
+    "headless runtime not renderer pixels",
+    "0 product files changed; QA source changed with measured geometry and bounded actual input"
+  ]
+}
