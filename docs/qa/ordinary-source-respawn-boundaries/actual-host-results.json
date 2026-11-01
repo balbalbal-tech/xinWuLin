@@ -1,0 +1,124 @@
+{
+  "true": {
+    "passed": true,
+    "classification": "second source prototype1182 real kill and moving respawn; no Main/UI claim",
+    "targetEntity": 100013714,
+    "initialGeneration": 1,
+    "committedHits": 4,
+    "attackCodes": [
+      "Committed",
+      "Committed",
+      "Committed",
+      "Committed"
+    ],
+    "moveSent": 99,
+    "stateChanges": 591,
+    "maxDeadAgeWhileMoving": 30.036,
+    "earlyRespawn": true,
+    "reachedMovementGoal": false,
+    "respawnAfterStop": false,
+    "movementAfterRespawn": 6,
+    "playerLifeEvents": [
+      {
+        "Code": "Snapshot",
+        "hp": 100,
+        "HealthRevision": 1,
+        "LifeSequence": 1,
+        "damage": null
+      }
+    ],
+    "checks": [
+      "real root-token Join accepted with warnings off",
+      "lawful alive map3 fixture and source monster100HP",
+      "pinned real source target explicitly allows respawn",
+      "four real25-damage commits kill one genuine source life",
+      "two lawful continuous-motion waypoints found without geometry override",
+      "continuous actual movement observed without arriving at queued goals",
+      "source respawns at30s during still-active movement without Stop",
+      "existing accepted route continues after respawn without new Move",
+      "no Stop was needed to trigger respawn"
+    ],
+    "error": null,
+    "warningEnabled": false
+  },
+  "false": {
+    "passed": true,
+    "classification": "source Respawn=false prototype1186 real kill and stationary34second observation; no Main/UI claim",
+    "targetEntity": 100013673,
+    "initialGeneration": 1,
+    "committedHits": 4,
+    "attackCodes": [
+      "Committed",
+      "Committed",
+      "Committed",
+      "Committed"
+    ],
+    "moveSent": 3,
+    "stateChanges": 191,
+    "deadObservationSeconds": 34.013,
+    "earlyRespawn": false,
+    "reachedMovementGoal": false,
+    "respawnAfterStop": false,
+    "movementAfterRespawn": 0,
+    "playerLifeEvents": [
+      {
+        "Code": "Snapshot",
+        "hp": 100,
+        "HealthRevision": 1,
+        "LifeSequence": 1,
+        "damage": null
+      },
+      {
+        "Code": "Damaged",
+        "hp": 75,
+        "HealthRevision": 2,
+        "LifeSequence": 1,
+        "damage": {
+          "EventSequence": 1,
+          "AttackerEntityId": 100013673,
+          "AttackerGeneration": 1,
+          "AttackerRevision": 3,
+          "Damage": 25,
+          "DirectionX": 0.26786989313743337,
+          "DirectionZ": 0.9634550951396437
+        }
+      },
+      {
+        "Code": "Damaged",
+        "hp": 50,
+        "HealthRevision": 3,
+        "LifeSequence": 1,
+        "damage": {
+          "EventSequence": 2,
+          "AttackerEntityId": 100013673,
+          "AttackerGeneration": 1,
+          "AttackerRevision": 4,
+          "Damage": 25,
+          "DirectionX": 0.26786989313743337,
+          "DirectionZ": 0.9634550951396437
+        }
+      },
+      {
+        "Code": "Snapshot",
+        "hp": 50,
+        "HealthRevision": 3,
+        "LifeSequence": 1,
+        "damage": null
+      }
+    ],
+    "finalReadBarrier": true,
+    "checks": [
+      "real root-token Join accepted with warnings off",
+      "lawful alive map3 fixture and source monster100HP",
+      "pinned real source target explicitly forbids respawn",
+      "actual ordinary Move reached waypoint67,20 without altering navigation or source perception",
+      "four real25-damage commits kill one genuine source life",
+      "stationary after real kill without additional Move",
+      "source false still dead beyond original30second respawn threshold",
+      "actual final serialized Read response confirms live Host and no earlier respawn frame",
+      "final readonly barrier produces no root mutation"
+    ],
+    "error": null,
+    "warningEnabled": false
+  }
+}

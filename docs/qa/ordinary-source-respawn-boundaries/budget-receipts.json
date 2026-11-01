@@ -1,0 +1,65 @@
+{
+  "buildSeconds": 300,
+  "harnessSeconds": 85,
+  "outerSeconds": 90,
+  "groupMiB": 6144,
+  "processMiB": 4096,
+  "results": [
+    {
+      "name": "qa-current/source-respawn-build.log.result.json",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.01,
+      "peak_group_rss_kib": 343868,
+      "peak_process_rss_kib": 190036
+    },
+    {
+      "name": "qa-current/source-respawn-false-build.log.result.json",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.26,
+      "peak_group_rss_kib": 335208,
+      "peak_process_rss_kib": 181436
+    },
+    {
+      "name": "qa-current/source-false-route.log.result.json",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 5.01,
+      "peak_group_rss_kib": 1391228,
+      "peak_process_rss_kib": 1391228
+    },
+    {
+      "name": "qa-current/source-false-route-search-build.log.result.json",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.26,
+      "peak_group_rss_kib": 334864,
+      "peak_process_rss_kib": 181616
+    },
+    {
+      "name": "qa-current/source-false-route-search.log.result.json",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 5.01,
+      "peak_group_rss_kib": 1399900,
+      "peak_process_rss_kib": 1399900
+    },
+    {
+      "name": "qa-current/source-respawn-true-01/runtime.log.result.json",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 40.6,
+      "peak_group_rss_kib": 885076,
+      "peak_process_rss_kib": 885076
+    },
+    {
+      "name": "qa-current/source-respawn-false-01/runtime.log.result.json",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 53.63,
+      "peak_group_rss_kib": 1619744,
+      "peak_process_rss_kib": 1619744
+    }
+  ]
+}
