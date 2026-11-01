@@ -1,0 +1,13 @@
+# Fixed command2 consumption gate — final managed evidence
+
+Final isolated new gate/composition: **37 scenarios / 387 checks PASS**. Fresh unchanged Escape9 regression: **27 / 333 PASS**, separately. Final build 4.02 seconds and run 0.75 seconds; build/run budgets 90/30 seconds. Exact executed packet source manifest: `ebe711e7d049c80e80fc9da39a27093ce5dc012cf90ade0ef54597a52ce3e8bd`.
+
+The first checkpoint failed discovery of the existing 74-byte NuGet.Config omitted from its input manifest. It never compiled C# or ran the new test. The sole fix pinned/copied that original configuration; all five packet files stayed unchanged. Its failed manifest `5367e67c2a53b08303eda1df15de95e5de0ea06af7381ef0626aa0528c5a9c18` remains recorded. The packet README's pending result is its source-freeze timestamp, superseded for execution status by `evidence/safe-result.json`.
+
+This newly recovered slice keeps exact command2 at each original observation, excludes linked-kind7/action7, preserves unsigned action dispatch and the action21 queue Pop. The unchanged complete consumer is reused, not newly recovered. Accepted gate execution copies/pops/snapshots and stops at **DispatchRequired** with previous writes preserved. Queue insertion/consumption prefix is not completed dispatch, packet delivery, navigation, movement, skills, or live ordinary AI. All fixtures are synthetic; historical published assembly is not a newly extracted original ELF.
+
+## Sources and isolation
+
+53 existing dependency/data/config inputs are pinned in `evidence/linked-inputs.json` and are not recopied here. Paths beginning `repo/` refer to the repository root after removing that prefix. Historical evidence paths in `evidence/historical-source-pins.json` are relative to `docs/reverse/gs-ai/`, at exact baseline `cd77ca5e2cc1cb2c520502906299dce55bb9e1b3`. Retain repository-relative layout and .NET 8; no clean standalone archive claim.
+
+The new test project explicitly lists 52 Compile inputs (49 reused and 3 new), disables default Compile/None/resources and inherited Directory.Build/Packages imports. New code lives only under `docs/reverse/gs-ai/command2-consumption-gate-20261101`, outside default SDK trees of ordinary client/shared/server projects. No ordinary project, solution, source or configuration is modified. The prior Escape9 publication's independently verified ordinary-project isolation remains applicable: cd77 added only that isolated docs packet, not a root project or docs-wide Compile include. This is static project/glob evidence; no additional full ordinary Host/Client build was claimed for this documentation module.

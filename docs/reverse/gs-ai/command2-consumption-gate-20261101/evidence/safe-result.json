@@ -1,0 +1,215 @@
+{
+  "passed": true,
+  "scope": "synthetic shared-backing actual recovered Escape enqueue and fixed-command2 gate/consumer prefix only; dispatch remains Required; no GS, skills, packet delivery or movement",
+  "sourceManifestSha256": "ebe711e7d049c80e80fc9da39a27093ce5dc012cf90ade0ef54597a52ce3e8bd",
+  "scenarios": 37,
+  "checks": 387,
+  "logSha256": "1b6aad619237b17caf3c5e4b0cf1905cfabf824bf16569d5c4f9d17f0d533687",
+  "cases": [
+    {
+      "name": "actual Escape9 enqueue then original consumer prefix to DispatchRequired",
+      "operations": 32,
+      "traceSha256": "854b6f048949bf899100fa2c1dc4f760893cbbb2fddc5055fc1d7569d43e42fd"
+    },
+    {
+      "name": "action2 retains queued command2",
+      "operations": 12,
+      "traceSha256": "b2baee1e02d85b30d3f563d9796c46b70ca755b305d2fc3c5a2d70bb8751e630"
+    },
+    {
+      "name": "action8 retains queued command2",
+      "operations": 10,
+      "traceSha256": "c9b9ec6e1743d43e7557f4d8feceef0c08e65f74a42fea0a61fc1803bca3f668"
+    },
+    {
+      "name": "action9 retains queued command2",
+      "operations": 10,
+      "traceSha256": "e92c9fe8c31702959e8b10cdcec70def6e2f17cf41bc0340a7dc7f9afbc3a87a"
+    },
+    {
+      "name": "action10 retains queued command2",
+      "operations": 10,
+      "traceSha256": "bdf26e360baca437619437690078796a84495747d7436ad9b2d5504d01b4359c"
+    },
+    {
+      "name": "action11 retains queued command2",
+      "operations": 10,
+      "traceSha256": "2988ed50a05360aeebf669e8617cd0d5aa870e496b70ac99ec178d792540864f"
+    },
+    {
+      "name": "action14 retains queued command2",
+      "operations": 10,
+      "traceSha256": "2da865bdc0b3c7b06d64ee852ffc2bcade57c16f5887383579b1990f1fca8f48"
+    },
+    {
+      "name": "action15 retains queued command2",
+      "operations": 10,
+      "traceSha256": "add28a2b5e8dd6f035287f2dcf68109fcd6c8fa14d1e929371fc416d31677aa4"
+    },
+    {
+      "name": "action16 retains queued command2",
+      "operations": 10,
+      "traceSha256": "d745b1bbe04f2723fbaa959e4241e8bfc47e78ed58bc0ebb483c3efc1999ff4b"
+    },
+    {
+      "name": "action21 gate pop rejects without consumer copy",
+      "operations": 22,
+      "traceSha256": "584d65bb054df825498bc279ccfe92df5412bd1fb3b5c588eb169613c5bf0a6d"
+    },
+    {
+      "name": "action unsigned branch1 accepts prefix",
+      "operations": 32,
+      "traceSha256": "14df359fb01d780d45972146494737ff4dba1ce58a89f6b06863c278c2c1f2f0"
+    },
+    {
+      "name": "action unsigned branch3 accepts prefix",
+      "operations": 32,
+      "traceSha256": "9190dcf7cd35466e7bde13b3a566e75c27256a2e2303e515cd067fa645781ed4"
+    },
+    {
+      "name": "action unsigned branch6 accepts prefix",
+      "operations": 32,
+      "traceSha256": "775eeaf06570836dd04004b316c8439f5972719d58ed112674b9378c359595d7"
+    },
+    {
+      "name": "action unsigned branch12 accepts prefix",
+      "operations": 32,
+      "traceSha256": "134e8f2109af63d88527fba0843769328e414d4a749f5cba9626da99cf61e909"
+    },
+    {
+      "name": "action unsigned branch17 accepts prefix",
+      "operations": 32,
+      "traceSha256": "e38533c7f172e2847a9f5f83b19b46ae99e12a2c8032b0849b1e0cfac2aa7075"
+    },
+    {
+      "name": "action unsigned branch20 accepts prefix",
+      "operations": 32,
+      "traceSha256": "278d6c003fbe5b370fb98016c4d9959b8284548d083aebbfbdec73141cebb0dc"
+    },
+    {
+      "name": "action unsigned branch22 accepts prefix",
+      "operations": 32,
+      "traceSha256": "7f29a822798059565056dadb502df1f2919d4b59c604870a9c529e979a131b89"
+    },
+    {
+      "name": "action unsigned branch-1 accepts prefix",
+      "operations": 32,
+      "traceSha256": "93ffd2311fe9bedbdef7de45e3238f87e4ea57583fe4110cc320813e6f05574c"
+    },
+    {
+      "name": "action unsigned branch-2147483648 accepts prefix",
+      "operations": 32,
+      "traceSha256": "8e344f0a2a435f2564fc40226cc5f0efcdff76cd560a163e62b8f5757b8ec2d6"
+    },
+    {
+      "name": "action7 remains required no skill lookup default",
+      "operations": 11,
+      "traceSha256": "c2c6c37f42a70245621e7037d727526ecf2351777ec5512956ce016a81d41f78"
+    },
+    {
+      "name": "linked kind7 remains required before linked object reads",
+      "operations": 10,
+      "traceSha256": "1d3db4b3bafcfa07480de719dac4279b9c0c3e555062cd2bc11248a783038824"
+    },
+    {
+      "name": "nonpositive queue count0 does not call gate",
+      "operations": 2,
+      "traceSha256": "4b8e602a9f3091c85da134ee5b141eecfc80f7f208bb4435bdeea96dc38b16d5"
+    },
+    {
+      "name": "nonpositive queue count-1 does not call gate",
+      "operations": 2,
+      "traceSha256": "8261a62b1dcd63cf30d1e61079ed658ee84047846508d44fbdb52282a456a243"
+    },
+    {
+      "name": "changed command after original read1 is not cached as2",
+      "operations": 5,
+      "traceSha256": "26a2a1fade786ab31dfd71fbf299a44a3d3dd69bc3c2c0fde09203a871d6b176"
+    },
+    {
+      "name": "changed command after original read2 is not cached as2",
+      "operations": 6,
+      "traceSha256": "fc7cdb196f7b44871702eb4f0da46230fd0eea4fff4206a87727fdae4f58df8d"
+    },
+    {
+      "name": "changed command after original read3 is not cached as2",
+      "operations": 7,
+      "traceSha256": "7f60d9d0999f3441e6fcfa5cb17c22f9806ceec6034b596d1065606d05d08662"
+    },
+    {
+      "name": "changed command after original read4 is not cached as2",
+      "operations": 8,
+      "traceSha256": "f39d02081a92e9b124929b9e7b06735b8c19fb7731f80c6761fec56493de5dd1"
+    },
+    {
+      "name": "changed command after original read5 is not cached as2",
+      "operations": 9,
+      "traceSha256": "fd4018c3a0d30b4b5362c836c99904384d5195f3e4493784c175d7914dec5b65"
+    },
+    {
+      "name": "changed command after original read6 is not cached as2",
+      "operations": 12,
+      "traceSha256": "8eaa286387cc457175aa61d54bcf6ee8ce85771e034d4527dafe7b0ff7d2df6c"
+    },
+    {
+      "name": "last gate read changed command rejected before first copy",
+      "operations": 13,
+      "traceSha256": "e568c20c2dab0a543778e0739f9c8e0da880c0b3b85adfaef459d6686cf0d46a"
+    },
+    {
+      "name": "legitimate pop reveals different command3 head without revalidating it",
+      "operations": 34,
+      "traceSha256": "b883f7fc4d3de190e74de49815e954aa8b06d51f7d9a5f2141a42eee7a951182"
+    },
+    {
+      "name": "action21 pop new command25 head needs no command2 assertion",
+      "operations": 25,
+      "traceSha256": "eacb58fbffa03c20ce769c9aa35293ea88df8d359c74a6f15a7d61cbdc8493d1"
+    },
+    {
+      "name": "consumer slot copies are interleaved not preloaded24 bytes",
+      "operations": 33,
+      "traceSha256": "1ad83a30abe464b95d65745fbcb4533fd5e0c005c640f42e8afc8095efce038a"
+    },
+    {
+      "name": "missing third slot read preserves first two writes and queued head",
+      "operations": 15,
+      "traceSha256": "1f45a3c072f51a03f6783c8640fa41e33c7d2139b89296a8fd28fbe0b1319ffe"
+    },
+    {
+      "name": "after pop raw snapshot failure preserves queue mutation and first raw write",
+      "operations": 28,
+      "traceSha256": "a6e37d29ac598001b96dce494f2820d0bc8a71b32a11653086faf214eaebdcb5"
+    },
+    {
+      "name": "changed action after original read is not silently reread",
+      "operations": 33,
+      "traceSha256": "789a8a7741a10f08b2c1a56a2c34e42d903acd4e7e94c29c0942564d803b7733"
+    },
+    {
+      "name": "foreign consumer view cannot borrow original actor identity",
+      "operations": 0,
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "unchangedEscape9Regression": {
+    "scenarios": 27,
+    "checks": 333,
+    "logSha256": "c3fa5275c01fd0358152bb8eb17782c968fcd3b073e0cf063b997d982cdc8b97"
+  },
+  "preservedFailure": {
+    "manifest": "5367e67c2a53b08303eda1df15de95e5de0ea06af7381ef0626aa0528c5a9c18",
+    "phase": "restore config discovery",
+    "reason": "input manifest omitted existing 74-byte NuGet.Config",
+    "csharpCompiled": false,
+    "ran": false,
+    "fix": "pin exact original config only; five packet files unchanged"
+  },
+  "limitations": [
+    "historical published original-byte asm not new ELF extraction",
+    "fixed-command2 nonlinked nonaction7 observation domain",
+    "same-backing synthetic managed composition, not original GS process",
+    "real recovered consumer prefix stops at DispatchRequired, no invented return success",
+    "no actual movement, packet delivery, skills or ordinary integration"
+  ]
+}

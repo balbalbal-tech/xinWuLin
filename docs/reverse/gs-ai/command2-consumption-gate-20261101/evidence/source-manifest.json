@@ -1,0 +1,35 @@
+{
+  "baseline": "cd77ca5e2cc1cb2c520502906299dce55bb9e1b3",
+  "scope": "isolated fixed command2 gate and same-backing consumer prefix; unknown dispatch remains Required",
+  "files": [
+    {
+      "path": "repo/docs/reverse/gs-ai/command2-consumption-gate-20261101/README.md",
+      "bytes": 3362,
+      "sha256": "efa9976b5c90a101b5f820278ae350b15fd851516e970d341d28bb82e7a88976"
+    },
+    {
+      "path": "repo/docs/reverse/gs-ai/command2-consumption-gate-20261101/src/Command2Gate.cs",
+      "bytes": 1852,
+      "sha256": "624b7b274ffb21f4d38a202fe258d7f43fa5349948eb03253c3c18ea4ad7eb16"
+    },
+    {
+      "path": "repo/docs/reverse/gs-ai/command2-consumption-gate-20261101/tests/ConsumerBackingAdapter.cs",
+      "bytes": 5113,
+      "sha256": "f20e32746a7a0d9141b67c9c45fb313f11355a22f2f295ea17e8722c1f0817cf"
+    },
+    {
+      "path": "repo/docs/reverse/gs-ai/command2-consumption-gate-20261101/tests/GateCheck.csproj",
+      "bytes": 6278,
+      "sha256": "340f8a25913925027f9019c643eca551453cffd854359450dfbca92958e9cf78"
+    },
+    {
+      "path": "repo/docs/reverse/gs-ai/command2-consumption-gate-20261101/tests/Program.cs",
+      "bytes": 5963,
+      "sha256": "b1a457d300af8b6acb069647f67a83ced3d3dacca9b1273fd506190d942285ab"
+    }
+  ],
+  "linkedInputManifestSha256": "de4f27d1da9e29622eaaf98a20f2072fd1d092e8945597532171d43a4b1c0559",
+  "expectedScenarios": 37,
+  "runtime": "not built or run",
+  "preservedFailure": "checkpoint01 compile before C# compilation: omitted existing NuGet.Config input; no run; all five source bytes unchanged"
+}
