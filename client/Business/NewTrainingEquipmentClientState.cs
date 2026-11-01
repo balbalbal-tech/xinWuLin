@@ -13,7 +13,8 @@ public sealed class NewTrainingEquipmentClientState
  private Flight? preparation;
  private NewTrainingEquipmentSnapshot? preparationSnapshot;
  private string policy="";
- private long sequence,view;
+ private long sequence,view,verifiedSequence;
+ public NewTrainingEquipmentVerifiedSnapshot? VerifiedSnapshot{get;private set;}
  public bool IsOpen{get;private set;}
  public bool OutcomeUnknown{get;private set;}
  public bool Faulted{get;private set;}
@@ -36,7 +37,7 @@ public sealed class NewTrainingEquipmentClientState
  public void Invalidate()
  {
   if(flights.Values.Any(f=>f.Request.Operation is NewTrainingEquipmentOperation.Prepare or NewTrainingEquipmentOperation.Confirm))OutcomeUnknown=true;
-  authenticated=null;shown=null;IsOpen=false;Last=null;prompt=null;preparation=null;preparationSnapshot=null;flights.Clear();view=checked(view+1);
+  VerifiedSnapshot=null;authenticated=null;shown=null;IsOpen=false;Last=null;prompt=null;preparation=null;preparationSnapshot=null;flights.Clear();view=checked(view+1);
  }
  private void RetirePrompt(){prompt=null;preparation=null;preparationSnapshot=null;}
  public NewTrainingEquipmentSnapshot? Display(NewTrainingEquipmentClientContext? current)=>Current(current)&&Last is{} s&&s.Owner==current!.Owner?s:null;
@@ -47,6 +48,7 @@ public sealed class NewTrainingEquipmentClientState
   if(flights.Count>=8)throw new InvalidDataException("training_client_request_budget");
   var r=new NewTrainingEquipmentRequest(1,NewTrainingEquipmentProtocol.Mode,checked(++sequence),c.Owner,operation,action,revision,sha,ticket,npc);
   if(!NewTrainingEquipmentProtocol.Shape(r))throw new InvalidDataException("training_client_request_shape");
+  if(operation is NewTrainingEquipmentOperation.Prepare or NewTrainingEquipmentOperation.Confirm)VerifiedSnapshot=null;
   flights.Add(r.RequestId,new(r,c,clock.GetTimestamp(),Last,view));return r;
  }
  public NewTrainingEquipmentRequest? Open(NewTrainingEquipmentClientContext c)
@@ -55,6 +57,7 @@ public sealed class NewTrainingEquipmentClientState
   foreach(var id in flights.Where(x=>x.Value.Request.Operation is not (NewTrainingEquipmentOperation.Prepare or NewTrainingEquipmentOperation.Confirm)).Select(x=>x.Key).ToArray())flights.Remove(id);
   RetirePrompt();Last=null;shown=c;IsOpen=true;view=checked(view+1);Status="读取服务端已确认持有与装备状态…";return Issue(c,NewTrainingEquipmentOperation.Read);
  }
+ public void RetireBackgroundReads(){if(IsOpen)return;foreach(var id in flights.Where(x=>x.Value.Request.Operation==NewTrainingEquipmentOperation.Read).Select(x=>x.Key).ToArray())flights.Remove(id);}
  public NewTrainingEquipmentRequest? ReadBackground(NewTrainingEquipmentClientContext c)
  {if(!Current(c)||IsOpen||Pending||OutcomeUnknown)return null;return Issue(c,NewTrainingEquipmentOperation.Read);}
  public NewTrainingEquipmentRequest? Read(NewTrainingEquipmentClientContext c)
@@ -141,8 +144,10 @@ public sealed class NewTrainingEquipmentClientState
    if(!transition)throw new InvalidDataException("training_client_commit_conservation");
    // Once unknown, this session stays write-locked even after a late valid receipt.
   }
+  if(!OutcomeUnknown&&!MutationPending&&NewTrainingEquipmentAppearanceState.SameEntry(f.Context,c)&&s.Owner.WorldRevision<=c.Owner.WorldRevision)
+   VerifiedSnapshot=new(checked(++verifiedSequence),f.Context,f.Request.Operation,s);
   if(f.Request.Owner==c.Owner&&(Last is null||s.StoreRevision>=Last.StoreRevision))Last=s;
-  Status=OutcomeUnknown?"已收到迟到回执；仍须重新连接读取最终状态，本会话禁止重发":f.Request.Operation==NewTrainingEquipmentOperation.Prepare?"核验已通过（可能已保存当前位置，不是领取或装备）；请另行确认，10秒内有效":f.Request.Operation==NewTrainingEquipmentOperation.Confirm?"服务端已持久化确认（不改变属性或外观）":"服务端已确认（不是实时属性）";
+  Status=OutcomeUnknown?"已收到迟到回执；仍须重新连接读取最终状态，本会话禁止重发":f.Request.Operation==NewTrainingEquipmentOperation.Prepare?"核验已通过（可能已保存当前位置，不是领取或装备）；请另行确认，10秒内有效":f.Request.Operation==NewTrainingEquipmentOperation.Confirm?"装备信息已保存；外观由客户端显示，伤害属性不变":"服务端已确认（不是实时属性）";
   return visible;
  }
 }

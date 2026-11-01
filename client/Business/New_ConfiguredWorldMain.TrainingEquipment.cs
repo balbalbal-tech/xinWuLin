@@ -57,13 +57,13 @@ public partial class NewConfiguredWorldMain
   trainingEquipmentNpcGeneration=null;var request=trainingEquipment.Close(TrainingEquipmentContext,notify);trainingEquipmentView?.Retire();if(request is not null)SendTrainingEquipment(request);
  }
  private void RetireTrainingEquipmentSession()
- {trainingEquipment.Invalidate();trainingEquipmentView?.Retire();trainingEquipmentAuthenticated=false;trainingEquipmentNegotiated=false;trainingEquipmentUnknownNotified=false;}
+ {RetireTrainingEquipmentAppearance("session_retired");trainingAppearance.Bind(null,null,true,false,trainingEquipment.VerifiedSnapshot?.Sequence??0);trainingEquipment.Invalidate();trainingEquipmentView?.Retire();trainingEquipmentAuthenticated=false;trainingEquipmentNegotiated=false;trainingEquipmentUnknownNotified=false;}
  private void RefreshTrainingEquipment()
  {
   var c=TrainingEquipmentContext;
   if(trainingEquipmentNegotiated&&!trainingEquipmentAuthenticated&&c is not null){trainingEquipment.Authenticate(c,NewTrainingEquipmentProtocol.PolicySha256);trainingEquipmentAuthenticated=true;}
   if(trainingEquipment.IsOpen&&trainingEquipmentNpcGeneration is{} npcGeneration&&!roster.Any(n=>n.Alive&&n.Generation==npcGeneration&&n.Entity.EntityId==NewTrainingEquipmentProtocol.TrainingNpcEntity))CloseTrainingEquipment();
-  trainingEquipment.Tick(c);
+  trainingEquipment.Tick(c);RefreshTrainingEquipmentAppearance(c);
   if(trainingEquipment.OutcomeUnknown&&!trainingEquipmentUnknownNotified){trainingEquipmentUnknownNotified=true;status.Text="训练装备提交结果未知：本会话已锁定。请使用重新连接后读取最终存档，不要重复领取或装备。";}
   if(trainingEquipmentView is null)return;
   long own=trainingEquipment.ViewGeneration;

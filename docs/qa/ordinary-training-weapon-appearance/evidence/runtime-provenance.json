@@ -1,0 +1,64 @@
+{
+  "runtimeInputs": {
+    "classification": "final cross-binary compatibility-pinned actual appearance QA",
+    "files": [
+      {
+        "path": "qa-current/tools/run-equipment-appearance-main.sh",
+        "bytes": 2543,
+        "sha256": "7bbf9bdfe2ec20a218435fc376537444aeb7ee65d121922389adc63816145c56"
+      },
+      {
+        "path": "qa-current/tools/gate-equipment-appearance-main.py",
+        "bytes": 6948,
+        "sha256": "9bf78a0ffd546375912940f55f5e0e2dd86a152798256dfa36849aac6675e0e0"
+      },
+      {
+        "path": "qa-current/probes/53-training-equipment-appearance/probe/replay.py",
+        "bytes": 13682,
+        "sha256": "0b23de75c7d60d955f105063ca0ade34cb27dea96336efa9df0defbf8a52d6cd"
+      },
+      {
+        "path": "qa-current/probes/53-training-equipment-appearance/probe/MainMap1Probe.cs",
+        "bytes": 49180,
+        "sha256": "b9f38030fba759a2396b87989125f3d3167a52119b4fe6f33c37d33266ea1e17"
+      },
+      {
+        "path": "qa-current/probes/53-training-equipment-appearance/probe/resources.json",
+        "bytes": 5084156,
+        "sha256": "1bc9246c8336668384bce5f10572688d2c33ed3d7fee73520cd2e61b396340bd"
+      },
+      {
+        "path": "qa-current/probes/53-training-equipment-appearance/traffic_observer.py",
+        "bytes": 7902,
+        "sha256": "8c560ec5cd2ea05953e62106b26111916561a991ccf391d190c17770bf84da1d"
+      },
+      {
+        "path": "qa-current/probes/53-training-equipment-appearance/equipment_observer.py",
+        "bytes": 1011,
+        "sha256": "a09e604880dba78dbe9c8de3c130a95cf9044fdcd3014a863d4216cf0f47825f"
+      },
+      {
+        "path": "qa-current/tools/equipment-appearance-codec/Program.cs",
+        "bytes": 3177,
+        "sha256": "90ca56293b50248ac927d7bbde77c6c3f3b91043d971360113380f7015b58321"
+      },
+      {
+        "path": "qa-current/tools/guide-codec-equipment-appearance/Program.cs",
+        "bytes": 1432,
+        "sha256": "420c79b7051f881c71fce6b2dff0124da6a4e01b44221107d2dada0f0941b7c5"
+      }
+    ]
+  },
+  "baseCopyManifestSha256": "a907a9de5348e11933115340d8e4ebf171c39ef7dda3e8a58afd4b0b9f58d18c",
+  "finalSourceCheckpointSha256": "f448841aaff421782ef7ef9dd154fcb501331965c56370ef40f8159edc7d2e2b",
+  "sharedComparisonProgramSha256": "82ed961b5ccae7b0d027a3a0dcfb151c8d5f6d936515047af503a2c98d500452",
+  "assetRecovery": {
+    "status": "COMPLETE",
+    "exactPath": "qa-current/equipment-appearance-main-01/client/assets",
+    "count": 20731,
+    "mappingSha256": "feed6693568d52c522bb749ada6fd817a9c484362af92eb0dc1325c85dc432d6",
+    "freeBytesAfter": 10878742528,
+    "sourceDLLRawLogsPreserved": true
+  },
+  "assetRecoveryScope": "only exact approved first PASS window20731 copies, old20728 central +new3 pinned assets. All complete raw roots/source/DLL/log retained. Prior D PASS copies independently approved. Reconnect assets remain."
+}

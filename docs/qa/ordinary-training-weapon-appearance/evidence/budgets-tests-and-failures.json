@@ -1,0 +1,280 @@
+{
+  "limits": {
+    "fullBuildSeconds": 300,
+    "MainSeconds": 85,
+    "engineSeconds": 90,
+    "groupMiB": 6144,
+    "processMiB": 4096,
+    "postcopyFloorBytes": 8500000000,
+    "runningFloorBytes": 8000000000
+  },
+  "receipts": [
+    {
+      "path": "equipment-appearance-codec-build.log.result.json",
+      "sha256": "bbb1c7fe98e7c89e22768be726f8f4cf61f0b3ecec04827c4d9ac5ae33c1c852",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.26,
+      "peak_group_rss_kib": 303428,
+      "peak_process_rss_kib": 154188
+    },
+    {
+      "path": "equipment-appearance-final03-build.log.result.json",
+      "sha256": "f7789eca66937c68052c621f80ce3db30a33b04ba4dd516fa625c0a197c3f109",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.52,
+      "peak_group_rss_kib": 346072,
+      "peak_process_rss_kib": 197052
+    },
+    {
+      "path": "equipment-appearance-final03-run.log.result.json",
+      "sha256": "c3e2ce6cdf8cb87c3668224c499ec535cac5831a588d7c3c03864bc989ef03bc",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 0.25,
+      "peak_group_rss_kib": 668,
+      "peak_process_rss_kib": 668
+    },
+    {
+      "path": "equipment-appearance-full-client01-build.log.result.json",
+      "sha256": "4cccd1a873ecb0a1ec6b764a0f419c622f2fe30695dd0375b754209d84a3992d",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 111.27,
+      "peak_group_rss_kib": 3381296,
+      "peak_process_rss_kib": 3195336
+    },
+    {
+      "path": "equipment-appearance-guide-codec-build.log.result.json",
+      "sha256": "972266b18360c367861090f131b3a0e3c79dc38b8c7708021ad3280a96b68ce2",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.01,
+      "peak_group_rss_kib": 298756,
+      "peak_process_rss_kib": 149952
+    },
+    {
+      "path": "equipment-appearance-import01-editor.log.result.json",
+      "sha256": "d555d90a786b8a09a08194ddea0b5a46c80159907fb1be2d8beb7e18433aa831",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 4.51,
+      "peak_group_rss_kib": 827656,
+      "peak_process_rss_kib": 827656
+    },
+    {
+      "path": "equipment-appearance-import01-probe.log.result.json",
+      "sha256": "655f128f582f39cf44c55bfc2a1401f016c41a7fc00ddb612fbc2a10f1a699d8",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 0.5,
+      "peak_group_rss_kib": 145356,
+      "peak_process_rss_kib": 145356
+    },
+    {
+      "path": "equipment-appearance-main-01-driver.log.result.json",
+      "sha256": "2c1c2fa66563fe1c32ae995672c035570d76bdc29546158ff7e9eca848de1f71",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 25.58,
+      "peak_group_rss_kib": 2882976,
+      "peak_process_rss_kib": 1636892
+    },
+    {
+      "path": "equipment-appearance-probe-preflight-build.log.result.json",
+      "sha256": "77012bcdde8d83de14c49e9a3ecbf2b00626d7018a70b91d55868ff5a3912a51",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 5.02,
+      "peak_group_rss_kib": 380016,
+      "peak_process_rss_kib": 225088
+    },
+    {
+      "path": "equipment-appearance-reconnect-01-driver.log.result.json",
+      "sha256": "6c160a96f1168fce9a262272524f2a72f5c16bdee223cbc60fe1141ad2171f48",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 26.83,
+      "peak_group_rss_kib": 2806712,
+      "peak_process_rss_kib": 1601632
+    },
+    {
+      "path": "equipment-appearance-shared-compare-build.log.result.json",
+      "sha256": "c3507c37dacf131d4e9492fb5622ee6716ff8e0c066d248b49024d48e0224f9f",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.51,
+      "peak_group_rss_kib": 294160,
+      "peak_process_rss_kib": 153480
+    },
+    {
+      "path": "equipment-appearance-shared-compare-run.log.result.json",
+      "sha256": "2591e2fd4b7c1dd2193c7ea3afcd4c69f7a2d27f439058daa86a017a7e5a789a",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 0.5,
+      "peak_group_rss_kib": 71556,
+      "peak_process_rss_kib": 71556
+    },
+    {
+      "path": "equipment-appearance-shared-compare02-build.log.result.json",
+      "sha256": "f798950b84f2d27096dc560c6ec536e5f8c6ef91745e7ae579001be7550517c8",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.01,
+      "peak_group_rss_kib": 298996,
+      "peak_process_rss_kib": 153076
+    },
+    {
+      "path": "equipment-appearance-shared-compare02-run.log.result.json",
+      "sha256": "85d6a42a3a3cde5a4eefaa74c000d419053bb7eb525d858638d44ca93843b759",
+      "exit": -6,
+      "bounded_failure": null,
+      "elapsed_seconds": 0.25,
+      "peak_group_rss_kib": 364,
+      "peak_process_rss_kib": 364
+    },
+    {
+      "path": "equipment-appearance-shared-compare03-build.log.result.json",
+      "sha256": "dc2313c2ba2d28645a9b5987cee9c5103542014babbec16e70a4e4dcbe70f219",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.26,
+      "peak_group_rss_kib": 295796,
+      "peak_process_rss_kib": 149456
+    },
+    {
+      "path": "equipment-appearance-shared-compare03-run.log.result.json",
+      "sha256": "6156fe85b5808e932b1ac8f27514085c42b4265b4fdf00612271275726d517bd",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 0.5,
+      "peak_group_rss_kib": 68704,
+      "peak_process_rss_kib": 68704
+    },
+    {
+      "path": "equipment-appearance-wip01-build.log.result.json",
+      "sha256": "5d38960f60dba2743e51d3e062100fbde770ad1c44579f476b387e62b0e0b2b6",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 4.01,
+      "peak_group_rss_kib": 344740,
+      "peak_process_rss_kib": 195288
+    },
+    {
+      "path": "equipment-appearance-wip01-run.log.result.json",
+      "sha256": "57117a73b9a29317962b810fdb11780c970fd5586f812364064170c605d0f19b",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 0.25,
+      "peak_group_rss_kib": 324,
+      "peak_process_rss_kib": 324
+    },
+    {
+      "path": "equipment-appearance-wip02-build.log.result.json",
+      "sha256": "238b03e6d041f7ff55847b8e9ea24e3a773ffae7a7e39d6952c55ff71a09caa2",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.26,
+      "peak_group_rss_kib": 342932,
+      "peak_process_rss_kib": 193580
+    },
+    {
+      "path": "equipment-appearance-wip02-run.log.result.json",
+      "sha256": "71044b548d853f2effee3078b2a83d43e5d790085d457f7a63450d6a44c8f916",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 0.25,
+      "peak_group_rss_kib": 268,
+      "peak_process_rss_kib": 268
+    }
+  ],
+  "finalPure": {
+    "checks": 280,
+    "checkpoint": "equipment-appearance-final03-checkpoint",
+    "stateSha256": "46974c2ee143be5e2449dd9722bd0c0786f6b09c23fcfe9d972f92cc6d7fdf6b",
+    "testsSha256": "2b07db1060dfc02287239ec1a27af5949363527fbe312e0e9ed2d44e5c9cec4e",
+    "scope": "synthetic state/codec, not Actor/Main"
+  },
+  "priorPure": [
+    {
+      "checkpoint": "WIP01",
+      "checks": 262
+    },
+    {
+      "checkpoint": "WIP02",
+      "checks": 280,
+      "difference": "pre final display strings; not relabeled final"
+    }
+  ],
+  "structureChecks": 75,
+  "isolatedStandardImport": {
+    "checks": [
+      "standard imported weapon PackedScene",
+      "exactly one actual imported weapon mesh",
+      "one actual surface",
+      "58 actual vertices and 46 triangles",
+      "triangle primitive",
+      "actual StandardMaterial3D",
+      "unlit material imported",
+      "double-sided material imported",
+      "MASK alpha-scissor imported",
+      "source alpha threshold .5",
+      "actual albedo texture bound",
+      "exact source texture path",
+      "untouched source PNG SHA",
+      "actual current hero resource imported",
+      "unique actual hero right-hand skeleton",
+      "BoneAttachment resolves exact actual right-hand bone",
+      "attachment does not override hero bone pose",
+      "weapon attached under exact BoneAttachment",
+      "socket copies actual bone pose"
+    ],
+    "error": "",
+    "measurements": {
+      "heroBoneCount": 55,
+      "indices": 138,
+      "rightBoneIndex": 2,
+      "textureHeight": 128,
+      "texturePath": "res://assets/characters/textures/81421336a796c008.png",
+      "textureWidth": 128,
+      "triangles": 46,
+      "vertices": 58
+    },
+    "passed": true,
+    "scope": "isolated real Godot headless import and synthetic BoneAttachment on actual hero resource; not production Actor integration, pixels/GPU, actual equipment state or movement gameplay"
+  },
+  "newSharedCodecTests": {
+    "passed": true,
+    "checks": [
+      "syntheticRead",
+      "syntheticPrepare",
+      "syntheticConfirm",
+      "syntheticCancel",
+      "syntheticOwnedReply",
+      "syntheticFixedReject",
+      "unknownCodeFailClosed",
+      "malformedDuplicate",
+      "unknownField",
+      "invalidOwner",
+      "actualGuideReadCodecNewShared",
+      "guideTrailingBytesRejected"
+    ],
+    "count": 12,
+    "classification": "synthetic frame production codec tests only, no actual Host/Main traffic",
+    "sharedSha256": "d126562d3b8f61ee12b205b89db17388c38d081bccf9f4ebe4bbe73b351c9466",
+    "rawFramesPersisted": false
+  },
+  "failures": [
+    {
+      "name": "fullClient post-build sameShared bytes assertion",
+      "buildPassed": true,
+      "scope": "different rebuild identity/PE debug path with same managed implementation; original script assertion and independent difference receipt kept; Host not rebuilt to mask mismatch"
+    },
+    {
+      "name": "Compare02 FieldRVA signature support",
+      "scope": "QA initially only handled explicit struct fields, rejected primitive initialized field before result; archived exact source/log, Compare03 supports primitive widths plus exact struct layout and passes all16; production unchanged"
+    }
+  ]
+}

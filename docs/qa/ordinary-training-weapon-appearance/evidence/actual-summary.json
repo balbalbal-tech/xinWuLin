@@ -1,0 +1,149 @@
+{
+  "status": "ACTUAL_MAIN_JOINT_AND_COMPLETE_STORE_PASS",
+  "baseCommit": "7f346cbd011ab3154771a4acb1fca54d213a55f5",
+  "episodes": [
+    {
+      "window": "equipment-appearance-main-01",
+      "mainResultSha256": "576938d2c232d601c3252b1bfcf3dc539a533a1f0f6daa43cdd97aea7780cc8b",
+      "joint": {
+        "passed": true,
+        "phase": "MOVE_UNEQUIP",
+        "checks": {
+          "mainPassed": true,
+          "hostExit0": true,
+          "observerComplete": true,
+          "oneConnection": true,
+          "fourBinaries": true,
+          "noUnknownClientOpcode": true,
+          "noDecodeFailure": true,
+          "equipmentNegotiated": true,
+          "defaultOff": true,
+          "manualReadOnly": true,
+          "guideProductionReadOnly": true,
+          "allEquipmentProductionDecoded": true,
+          "oneReplyPerExactRequest": true,
+          "exactPrepareActions": true,
+          "exactConfirmActions": true,
+          "realReadsAndClose": true,
+          "allExpectedAcceptedCodes": true,
+          "preparedAndCommitFence": true,
+          "finalOwnershipConserved": true,
+          "inventoryScope": true,
+          "movementScope": true
+        },
+        "mainChecks": 82,
+        "mainSeconds": 9.176,
+        "equipmentRequests": {
+          "0": 2,
+          "1": 1,
+          "2": 1,
+          "3": 1
+        },
+        "commits": [
+          {
+            "action": 3,
+            "storeRevision": 11,
+            "receiptSha256": "bc7618ca36ee1ac9fabb69791ecbc553e764171e667f37afac39c8d7704978a5"
+          }
+        ],
+        "limits": [
+          "production codec shape and wire binding combined with Main owner/menu/assertions and independent Store audit; not standalone menu fulltext validator",
+          "Prepare may publish one legitimate pose commit; Read and Cancel must not mutate root (Main/Store boundaries)",
+          "headless normal input only, not renderer or Windows launch",
+          "CPU mesh/material/texture and source-bone attachment observation is not GPU/pixel or full-animation validation; no stats/locomotion changes or broad map regression"
+        ]
+      },
+      "postcopyBudget": {
+        "freeBytes": 9373556736,
+        "requiredFreeBytes": 8500000000,
+        "resourceBytes": 1482194553,
+        "resumeBytes": 32395,
+        "nonResourceReserveBytes": 100000000
+      }
+    },
+    {
+      "window": "equipment-appearance-reconnect-01",
+      "mainResultSha256": "6e39ef48e9b3eccdc83c249a71a5f0958a484759367523c486ec9e0f1343fc83",
+      "joint": {
+        "passed": true,
+        "phase": "RECONNECT_EMPTY",
+        "checks": {
+          "mainPassed": true,
+          "hostExit0": true,
+          "observerComplete": true,
+          "oneConnection": true,
+          "fourBinaries": true,
+          "noUnknownClientOpcode": true,
+          "noDecodeFailure": true,
+          "equipmentNegotiated": true,
+          "defaultOff": true,
+          "manualReadOnly": true,
+          "guideProductionReadOnly": true,
+          "allEquipmentProductionDecoded": true,
+          "oneReplyPerExactRequest": true,
+          "exactPrepareActions": true,
+          "exactConfirmActions": true,
+          "realReadsAndClose": true,
+          "allExpectedAcceptedCodes": true,
+          "preparedAndCommitFence": true,
+          "finalOwnershipConserved": true,
+          "inventoryScope": true,
+          "movementScope": true
+        },
+        "mainChecks": 32,
+        "mainSeconds": 9.044,
+        "equipmentRequests": {
+          "0": 1
+        },
+        "commits": [],
+        "limits": [
+          "production codec shape and wire binding combined with Main owner/menu/assertions and independent Store audit; not standalone menu fulltext validator",
+          "Prepare may publish one legitimate pose commit; Read and Cancel must not mutate root (Main/Store boundaries)",
+          "headless normal input only, not renderer or Windows launch",
+          "CPU mesh/material/texture and source-bone attachment observation is not GPU/pixel or full-animation validation; no stats/locomotion changes or broad map regression"
+        ]
+      },
+      "postcopyBudget": {
+        "freeBytes": 9308053504,
+        "requiredFreeBytes": 8500000000,
+        "resourceBytes": 1482194553,
+        "resumeBytes": 52045,
+        "nonResourceReserveBytes": 100000000
+      }
+    }
+  ],
+  "source": "complete lawful B01 schema13 equipped terminal7; never repeated Claim",
+  "actualProductionAttachment": {
+    "initialAndAfterMove": {
+      "resource": "res://assets/characters/wea_stick_4.gltf",
+      "item": 1009,
+      "model": 4226,
+      "vertices": 58,
+      "indices": 138,
+      "triangles": 46,
+      "material": "ShaderMaterial",
+      "texturePixels": "actual Texture.GetImage RGBA bytes equal pinned original PNG decoded RGBA",
+      "textureSize": [
+        128,
+        128
+      ],
+      "alphaCut": 0.5,
+      "tint": "white",
+      "vertexTint": false,
+      "rightBone": "$youshou",
+      "rightBoneIndex": 2,
+      "overridePose": false
+    },
+    "sameAttachmentInstanceAcrossNormalMove": true,
+    "heroDisplacementGreaterThanMeters": 0.35,
+    "movementAppearanceReadCount": 0,
+    "normalPrepareKeepsConfirmedWeapon": true,
+    "explicitUnequipRemovesAttachment": true,
+    "independentReconnectAttachmentCount": 0
+  },
+  "limits": [
+    "headless CPU data/scene attachment, not screen pixels/GPU or full animation validation",
+    "no damage/attributes/locomotion setter changes",
+    "no broad maps or repeated fresh grant; only actual read, Move, Unequip and reconnect"
+  ]
+}

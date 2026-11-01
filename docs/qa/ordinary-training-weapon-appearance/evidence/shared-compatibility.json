@@ -1,0 +1,35 @@
+{
+  "originalSameBytesGate": "FAIL preserved; build itself exit0,0warnings/errors",
+  "oldSharedSha256": "227ea481296cc703cef38072092996c9385430097e36e70aad1db8102e09b22f",
+  "newClientSharedSha256": "d126562d3b8f61ee12b205b89db17388c38d081bccf9f4ebe4bbe73b351c9466",
+  "sharedSourceFilesByteIdentical": 262,
+  "allProjectPropsTargetsByteIdentical": 87,
+  "managedComparison": {
+    "passed": true,
+    "old": {
+      "assembly": "Jianxia2.Shared",
+      "version": "1.0.0.0",
+      "normalizedMetadataSha": "97EED451D5628293E02EA766558DE311AAFA856D5601A40C4FDAFFBB9617CB9A",
+      "resourcesSha": "2F7A5D7B508A4B250E80651EDC0211A1907075A64E55B87A918A6509585692B4",
+      "initializedFieldCount": 16,
+      "initializedFieldsSha": "4183ADB597773EF56E9DC2E9A17057C23FEAEC1EC5478D133BF01E32721A9F9C",
+      "methodCount": 21312,
+      "methodBodiesSha": "C2032D8DDA521321BD9E3D722316B7247D224C74980C54A5CD6D6FEED2C2D2AE",
+      "normalization": "only exact Module.Mvid GUID zeroed; no source, type, member, signature, attribute, constant, IL or resource normalization"
+    },
+    "current": {
+      "assembly": "Jianxia2.Shared",
+      "version": "1.0.0.0",
+      "normalizedMetadataSha": "97EED451D5628293E02EA766558DE311AAFA856D5601A40C4FDAFFBB9617CB9A",
+      "resourcesSha": "2F7A5D7B508A4B250E80651EDC0211A1907075A64E55B87A918A6509585692B4",
+      "initializedFieldCount": 16,
+      "initializedFieldsSha": "4183ADB597773EF56E9DC2E9A17057C23FEAEC1EC5478D133BF01E32721A9F9C",
+      "methodCount": 21312,
+      "methodBodiesSha": "C2032D8DDA521321BD9E3D722316B7247D224C74980C54A5CD6D6FEED2C2D2AE",
+      "normalization": "only exact Module.Mvid GUID zeroed; no source, type, member, signature, attribute, constant, IL or resource normalization"
+    },
+    "scope": "compiled managed metadata, every method IL/body flags/EH, exact initialized FieldRVA bytes and embedded resources equivalence; PE debug path/build identity not byte equality"
+  },
+  "actualCrossCombination": "both Main windows use new Client/newShared to unchanged Host/oldShared; production codec also newShared; all joint gates PASS",
+  "scope": "same managed contract implementation, not DLL byte identity or all maps coverage"
+}
