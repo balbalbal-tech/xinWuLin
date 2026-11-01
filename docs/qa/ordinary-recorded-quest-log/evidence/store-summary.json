@@ -1,0 +1,39 @@
+{
+  "P": {
+    "sourcePrefix": [
+      0,
+      27
+    ],
+    "terminal": 98,
+    "mainPassed": true,
+    "originalJointPassed": false,
+    "legalChanges": "2 Resume, 67 positions, one TravelGenesis and unique Accept1204 Active0; XP0/reward0/owned1 slotempty/HP100life1",
+    "emptyJournalRootBeforeAfter": [
+      29,
+      29
+    ],
+    "evidence": {
+      "path": "next-recorded-quest-log-store-audit/prepare01-store-safe-summary.json",
+      "bytes": 45667,
+      "sha256": "15331f08e131661b0f29ea566bb409d831401274f9030028103cca0ae32e6ff8"
+    }
+  },
+  "J": {
+    "sourcePrefix": [
+      0,
+      98
+    ],
+    "terminal": 100,
+    "newWrites": "Only99 MapResume and100 GenericRootResume",
+    "journalReadExtraWrites": 0,
+    "verifiedRootMarkers": 3,
+    "Active1204Progress0Preserved": true,
+    "XP0Reward0Owned1EmptySlotHP100Life1Preserved": true,
+    "allTargetsPreservedNoRespawn": true,
+    "evidence": {
+      "path": "next-recorded-quest-log-store-audit/readonly01-store-safe-summary.json",
+      "bytes": 3482,
+      "sha256": "1fefb3acb0e3b0e56c5ed0bbbddbfc83105bbc9d916c660ef257267ff9e4f2cd"
+    }
+  }
+}

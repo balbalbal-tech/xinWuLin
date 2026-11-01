@@ -1,0 +1,85 @@
+{
+  "classification": "13 frozen product source files, one serial fullHost/fullClient pair",
+  "sourceManifests": [
+    {
+      "path": "next-recorded-quest-log-host/source-manifest.json",
+      "bytes": 2744,
+      "sha256": "3a71c198070a4f6be82bd64c100a1d432d0c97eed5a9ae50693651fa4b0c67f0"
+    },
+    {
+      "path": "next-ordinary-task-journal/source-manifest.json",
+      "bytes": 4555,
+      "sha256": "b31d63f8294049a8f546765c4436ce9f8e6b622bb5490ec2e75b65d5a87eff02"
+    }
+  ],
+  "sourceCheckpoint": {
+    "path": "qa-current/task-journal-final-source-checkpoint01/MANIFEST.json",
+    "bytes": 25627,
+    "sha256": "73ade2551b542a2e1689e49c13bbd5c5ef873f6c6581372fd7515fac6ed4590f"
+  },
+  "outputs": {
+    "host": {
+      "path": "qa-current/task-journal-candidate/server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll",
+      "bytes": 16974848,
+      "sha256": "f05b2e331b8dabcff342a06aa4735b4793815be7d7960414707b8f1dda6145e0"
+    },
+    "hostShared": {
+      "path": "qa-current/task-journal-candidate/server-business/Online/bin/Debug/net8.0/Jianxia2.Shared.dll",
+      "bytes": 3324928,
+      "sha256": "5f757851c021be8ce38d3c2cb30658a85eb5897c8d9a68cbcbd2c070897aec51"
+    },
+    "store": {
+      "path": "qa-current/task-journal-candidate/server-business/Online/bin/Debug/net8.0/All31ManualLevelAggregate.dll",
+      "bytes": 266752,
+      "sha256": "584daeaf1d34f46d8ff8a2ee81f04908344f6ba29b120f25a27963a3cbc11ff4"
+    },
+    "core": {
+      "path": "qa-current/task-journal-candidate/server-business/Online/bin/Debug/net8.0/All31Combat.dll",
+      "bytes": 103936,
+      "sha256": "8a1291ff804332045e630568bfc399adc8a14cb55e4566f3614fc58bc7d9f158"
+    },
+    "client": {
+      "path": "qa-current/task-journal-candidate/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 18644480,
+      "sha256": "7bb423d0b8d6d54af1832d77158c7a3ceb45571fd21e43a289e6b0cd38d1bf9a"
+    },
+    "clientShared": {
+      "path": "qa-current/task-journal-candidate/client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll",
+      "bytes": 3324928,
+      "sha256": "5f757851c021be8ce38d3c2cb30658a85eb5897c8d9a68cbcbd2c070897aec51"
+    }
+  },
+  "actualHostAndClientSharedBytesEqual": true,
+  "builds": [
+    {
+      "kind": "host",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 171.65,
+      "peak_group_rss_kib": 1900584,
+      "peak_process_rss_kib": 1462748,
+      "receipt": {
+        "path": "qa-current/task-journal-full-host01-build.log.result.json",
+        "bytes": 401,
+        "sha256": "f38f1a89361130c947e779616cb475362fb8907907ddbcacedf6c0283eab441d"
+      }
+    },
+    {
+      "kind": "client",
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 104.46,
+      "peak_group_rss_kib": 3429980,
+      "peak_process_rss_kib": 3262600,
+      "receipt": {
+        "path": "qa-current/task-journal-full-client01-build.log.result.json",
+        "bytes": 379,
+        "sha256": "e473adbd03ee144aca0a82678705b4cf30e74a8ac5218b189a06ffd330aeef32"
+      }
+    }
+  ],
+  "notClaimed": [
+    "Original ordinary all31 regression reexecuted with this new combination",
+    "GPU or Windows startup acceptance"
+  ]
+}

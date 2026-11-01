@@ -1,0 +1,49 @@
+{
+  "resources": {
+    "assets": 20734,
+    "allInputs": 20746,
+    "journalOriginalAssetsAdded": 3,
+    "preflight": {
+      "path": "qa-current/task-journal-p-resource-preflight.json",
+      "bytes": 405,
+      "sha256": "395546403ba153c1c63b81aaf1edc3f4bc5430e462631eaec1c48bc892e39f97"
+    },
+    "originalUiPins": [
+      {
+        "path": "next-ordinary-journal-audit/original-ui-pin.json",
+        "bytes": 2309,
+        "sha256": "403e49f3d8ff303ef05abc15faf6c2e369d22ec2856cafceefb30e639c5a7cf6"
+      },
+      {
+        "path": "next-ordinary-journal-audit/additional-resource-pins.json",
+        "bytes": 815,
+        "sha256": "85f5aba603e055c32ab9db36b78a17d7b269d1ccad4a5a78c915766e4c6797d4"
+      }
+    ]
+  },
+  "budgets": {
+    "mainSeconds": 85,
+    "engineSeconds": 90,
+    "fullBuildSeconds": 300,
+    "groupMiB": 6144,
+    "processMiB": 4096,
+    "postcopyFloorBytes": 8500000000
+  },
+  "separateArchiveOperation": {
+    "originalA01FailureUnchanged": true,
+    "sharedLosslessZipPermanentlyRetained": true,
+    "independentA01MetadataRequiredForRestore": true,
+    "noPAssetsRemoved": true,
+    "receipt": {
+      "path": "qa-current/failed-A01-archive-retention-complete.json",
+      "bytes": 1202,
+      "sha256": "4a6006924acfd44e8c2934a8438892d2559855e062f40c34f327cb7ed1f8b5c4"
+    },
+    "roundtrip": {
+      "path": "qa-current/failed-A01-disk-roundtrip01/MANIFEST.json",
+      "bytes": 620,
+      "sha256": "41721918b909c9bd4b2b914b5497ea46c494eefe841f1dfc509a1b0ddb98c305"
+    },
+    "limits": "Individual file bytes/mode/mtime roundtrip, not simultaneous complete filesystem/ACL/owner/inode reconstruction"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "hostProjectionChecks": 110,
+  "hostSessionChecks": 25,
+  "clientStateChecks": 107,
+  "equipmentGuideCodecChecks": 12,
+  "talkCodecChecks": 11,
+  "journalCodecChecks": 12,
+  "hostSessionWriteCalls": 0,
+  "scope": [
+    "Actual existing complete schema14 empty27 root read-only plus synthetic immutable phase/receipt negatives",
+    "Synthetic exact production codecs and client state; no synthetic state persisted",
+    "Pure tests do not claim actual all five task phases"
+  ],
+  "evidence": [
+    {
+      "path": "next-recorded-quest-log-host/pure-safe-summary.json",
+      "bytes": 1010,
+      "sha256": "93f33d2f959dc1440ff2d20fb534720d459a75ca5a3d7377b9d20aae9ce12aea"
+    },
+    {
+      "path": "qa-current/recorded-quest-log-host-pure02-run.log",
+      "bytes": 121,
+      "sha256": "00c28bef4579e03f2013d32cc9e5f16c1e448774e4e46ee0655e5f8d00bba2a3"
+    },
+    {
+      "path": "qa-current/recorded-quest-log-session-pure04-run.log",
+      "bytes": 109,
+      "sha256": "bb9f9d617a77a6cf1ca276a776d1dd762b2578c0911c7ad8da11a9d5268544e5"
+    },
+    {
+      "path": "qa-current/task-journal-client-pure01-run.log",
+      "bytes": 5969,
+      "sha256": "352e30404aff4684b6fa40e59fbd30dbc054046918f8e9c450cd0e7959419528"
+    },
+    {
+      "path": "qa-current/tasklog-equipment-codecs-pure-result.json",
+      "bytes": 580,
+      "sha256": "6259d9a8489f867d384015f836bebc190033cd98eafd43eee3952afc9cbf96de"
+    },
+    {
+      "path": "qa-current/tasklog-talk-codec-pure.json",
+      "bytes": 1226,
+      "sha256": "0eae29bf8276cac3aa768d4f75effce9d4cdba24570346c176757fb37f359014"
+    },
+    {
+      "path": "qa-current/tasklog-journal-codec-pure-result.json",
+      "bytes": 516,
+      "sha256": "5ca2ce5d6b680053b7880ddb5e380bc3f5f9ae752b3bc0b5f69ebe3c426ca617"
+    },
+    {
+      "path": "qa-current/tasklog-codec-inputs01.json",
+      "bytes": 2279,
+      "sha256": "0eaf76689092eb8895e17afc360252aa21ff47fe6548ac68f0104647effbfb6c"
+    }
+  ]
+}

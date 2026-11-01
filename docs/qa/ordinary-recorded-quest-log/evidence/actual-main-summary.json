@@ -1,0 +1,247 @@
+{
+  "classification": "Normal Main original task journal actual empty and recorded Active1204 display",
+  "windows": [
+    {
+      "role": "P",
+      "mainPassed": true,
+      "mainChecks": 322,
+      "mainSeconds": 61.737,
+      "jointPassed": false,
+      "jointChecks": 26,
+      "jointFailedChecks": [
+        "guideProductionReadOnly"
+      ],
+      "hostExit": 0,
+      "observerComplete": true,
+      "outgoingOpcodeCounts": {
+        "63059": 2,
+        "63000": 1,
+        "63007": 20,
+        "63065": 2,
+        "63031": 71,
+        "63067": 1,
+        "63002": 67,
+        "63004": 1,
+        "63022": 69,
+        "63008": 1,
+        "63037": 1,
+        "63045": 3
+      },
+      "journalReplies": [
+        {
+          "kind": "reply",
+          "requestid": 1,
+          "version": 1,
+          "mode": "NEW-ordinary-recorded-quest-log-readonly-v1",
+          "viewgeneration": 5,
+          "accepted": true,
+          "code": "observed-recorded-quests",
+          "executionenabled": false,
+          "scope": {
+            "storerevision": 29,
+            "aggregatesha256": "fc450798e9507f468f2442c5ee110b0eaa60dd9b26c384117bef16b98d5b049e",
+            "deploymentsha256": "26e2a1f54a92c9d2999241212a404253a14be10fd592ee1755d5efd3c6d1069a",
+            "mapid": 3,
+            "mapepoch": 10,
+            "worldrevision": 14,
+            "lifesequence": 1,
+            "ownershapevalidated": true
+          },
+          "rows": []
+        }
+      ],
+      "runtimeBudget": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 79.03,
+        "peak_group_rss_kib": 2471120,
+        "peak_process_rss_kib": 1683532
+      },
+      "evidence": [
+        {
+          "path": "qa-current/task-journal-prepare-01/main-result.json",
+          "bytes": 541862,
+          "sha256": "98c554ae4b5b3acd5f5f30367b5422a28e5f180acf5f906f033f3d16dc67ab29"
+        },
+        {
+          "path": "qa-current/task-journal-prepare-01/joint-gate.json",
+          "bytes": 1381,
+          "sha256": "7dc9b103b968b03a06ba27c3e0b3cc193d4e01b538b3163bb0105df2919e5454"
+        },
+        {
+          "path": "qa-current/task-journal-prepare-01/traffic-observer.json",
+          "bytes": 591513,
+          "sha256": "e23173436488fe22cf7cf4ce99e1903056e58b4ed459b482ea43f502d385554b"
+        },
+        {
+          "path": "qa-current/task-journal-prepare-01/host-terminal.json",
+          "bytes": 101,
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "qa-current/task-journal-prepare-01/replay-inputs.json",
+          "bytes": 657,
+          "sha256": "7b74f84d13c3f2a927ebcc4e7ef380a203318de599a2a5eff84b48d8607a7bbd"
+        },
+        {
+          "path": "qa-current/task-journal-prepare-01/postcopy-budget.json",
+          "bytes": 150,
+          "sha256": "91d783e08b287c7e75b99c5ae94fc67aa5cbd1dcf96773588980ea094019c324"
+        }
+      ]
+    },
+    {
+      "role": "J",
+      "mainPassed": true,
+      "mainChecks": 52,
+      "mainSeconds": 15.82,
+      "jointPassed": true,
+      "jointChecks": 19,
+      "jointFailedChecks": [],
+      "hostExit": 0,
+      "observerComplete": true,
+      "outgoingOpcodeCounts": {
+        "63059": 2,
+        "63000": 1,
+        "63007": 12,
+        "63065": 1,
+        "63022": 2,
+        "63031": 3,
+        "63067": 2
+      },
+      "journalReplies": [
+        {
+          "kind": "reply",
+          "requestid": 1,
+          "version": 1,
+          "mode": "NEW-ordinary-recorded-quest-log-readonly-v1",
+          "viewgeneration": 5,
+          "accepted": true,
+          "code": "observed-recorded-quests",
+          "executionenabled": false,
+          "scope": {
+            "storerevision": 100,
+            "aggregatesha256": "762ba3a3e4e57220f59c4b5c8813c2eb46ac1713bcf2027ed7befb1d0ce5f4ab",
+            "deploymentsha256": "26e2a1f54a92c9d2999241212a404253a14be10fd592ee1755d5efd3c6d1069a",
+            "mapid": 1,
+            "mapepoch": 12,
+            "worldrevision": 83,
+            "lifesequence": 1,
+            "ownershapevalidated": true
+          },
+          "rows": [
+            {
+              "questid": 1204,
+              "primitive": "Talk",
+              "category": "Accepted",
+              "progress": 0,
+              "targetcount": 1,
+              "definitionsourcesha256": "4e36767a93789c4d8ee8530bb8699b30223c6f67e74d1a50fac28a60e0359f35",
+              "rewardreceiptverified": false,
+              "executionenabled": false,
+              "reasonlength": 37,
+              "reasonsha256": "4b4e6aa946c6e7098647d379985fe24264a895186422de7cdd746f8a1f8e559c"
+            }
+          ]
+        },
+        {
+          "kind": "reply",
+          "requestid": 2,
+          "version": 1,
+          "mode": "NEW-ordinary-recorded-quest-log-readonly-v1",
+          "viewgeneration": 5,
+          "accepted": true,
+          "code": "observed-recorded-quests",
+          "executionenabled": false,
+          "scope": {
+            "storerevision": 100,
+            "aggregatesha256": "762ba3a3e4e57220f59c4b5c8813c2eb46ac1713bcf2027ed7befb1d0ce5f4ab",
+            "deploymentsha256": "26e2a1f54a92c9d2999241212a404253a14be10fd592ee1755d5efd3c6d1069a",
+            "mapid": 1,
+            "mapepoch": 12,
+            "worldrevision": 83,
+            "lifesequence": 1,
+            "ownershapevalidated": true
+          },
+          "rows": [
+            {
+              "questid": 1204,
+              "primitive": "Talk",
+              "category": "Accepted",
+              "progress": 0,
+              "targetcount": 1,
+              "definitionsourcesha256": "4e36767a93789c4d8ee8530bb8699b30223c6f67e74d1a50fac28a60e0359f35",
+              "rewardreceiptverified": false,
+              "executionenabled": false,
+              "reasonlength": 37,
+              "reasonsha256": "4b4e6aa946c6e7098647d379985fe24264a895186422de7cdd746f8a1f8e559c"
+            }
+          ]
+        }
+      ],
+      "runtimeBudget": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 34.12,
+        "peak_group_rss_kib": 2731340,
+        "peak_process_rss_kib": 1546928
+      },
+      "evidence": [
+        {
+          "path": "qa-current/task-journal-readonly-01/main-result.json",
+          "bytes": 69120,
+          "sha256": "37bd1fededcee597fd38a54ce7a4ea6b5584777eba05eaaf6c63942f353dfebe"
+        },
+        {
+          "path": "qa-current/task-journal-readonly-01/joint-gate.json",
+          "bytes": 1154,
+          "sha256": "29275adc9c14833b9d47acb2a0020a1117fbbb6a62caff6a93bb05a5f0771da9"
+        },
+        {
+          "path": "qa-current/task-journal-readonly-01/traffic-observer.json",
+          "bytes": 22798,
+          "sha256": "144e3a47acb0e4f776f140c5afd966a88a77bfc42ec05808fb3a1365038138dc"
+        },
+        {
+          "path": "qa-current/task-journal-readonly-01/host-terminal.json",
+          "bytes": 101,
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "qa-current/task-journal-readonly-01/replay-inputs.json",
+          "bytes": 657,
+          "sha256": "7b74f84d13c3f2a927ebcc4e7ef380a203318de599a2a5eff84b48d8607a7bbd"
+        },
+        {
+          "path": "qa-current/task-journal-readonly-01/postcopy-budget.json",
+          "bytes": 150,
+          "sha256": "346b05006f11f47c1e9ccf2c949ad990db70a6edb3a107968007978d957850c9"
+        }
+      ]
+    }
+  ],
+  "sourceChains": [
+    "P: original PASS schema14 complete27 -> legitimate normal UI Travel/Move/Accept ->98",
+    "J: root-authorized sole complete P98 inheritance ->100; no repeated Travel/Accept"
+  ],
+  "permissionAndFrozenInputs": [
+    {
+      "path": "next-tasklog-runtime/prepare-runtime-freeze.json",
+      "bytes": 2299,
+      "sha256": "cc1a1dd8b4b7729df31c7890e2bf3e98053c301ee11150409e6409fc44fe101a"
+    },
+    {
+      "path": "next-tasklog-runtime/readonly-P98-runtime-freeze.json",
+      "bytes": 2353,
+      "sha256": "6075d75c9d0f77c27580d56dd0024ede4bea98735986e98fd3e3bc28d825fa6a"
+    },
+    {
+      "path": "next-tasklog-runtime/readonly-contract-P98-exception.json",
+      "bytes": 1573,
+      "sha256": "9e5e7146ae9c0587c53cc5a325e61798433bf3f89491a01393c04883cfdb28ee"
+    }
+  ],
+  "PNotReadonlyOverall": true,
+  "JTwoReadOpenRefreshReadonly": true,
+  "noGpuClaim": true
+}

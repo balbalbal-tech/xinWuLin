@@ -8,7 +8,7 @@ public partial class NewConfiguredWorldMain
     private PanelContainer? basicAttackBar;private Button? basicAttackButton;private Label? basicAttackNotice;
     // Modal dialogue owns the foreground and input; disabling a child button alone
     // does not stop its PanelContainer from swallowing pointer/wheel events.
-    private bool BasicAttackModalOpen=>TrainingEquipmentOpen||CharacterOpen||InventoryOpen||GenericTalkOpen||worldMap.IsOpen||npcView.IsOpen||questClient.IsOpen||quest1202.IsOpen||guide1203.IsOpen||manualLevel.IsOpen;
+    private bool BasicAttackModalOpen=>RecordedQuestJournalOpen||TrainingEquipmentOpen||CharacterOpen||InventoryOpen||GenericTalkOpen||worldMap.IsOpen||npcView.IsOpen||questClient.IsOpen||quest1202.IsOpen||guide1203.IsOpen||manualLevel.IsOpen;
     private bool BasicAttackTextFocused=>GetViewport().GuiGetFocusOwner() is LineEdit or TextEdit;
     private NewAll31ClientScope? BasicAttackOwner=>all31Scope is{} owner&&position is{} current&&owner.ConnectionGeneration==generation&&owner.MapId==current.ClientMapId&&owner.MapEpoch==current.MapEpoch?owner:null;
     private void CreateBasicAttackBar(CanvasLayer canvas,Theme? theme)

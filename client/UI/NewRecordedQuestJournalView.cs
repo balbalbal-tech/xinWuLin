@@ -1,0 +1,70 @@
+using Godot;
+using Jianxia2.Client.Business;
+using Jianxia2.Shared.ConfiguredWorld;
+namespace Jianxia2.Client.UI;
+// Retained QuestListForm widgets. NEW recorded-fact read adapter, no task execution.
+public partial class NewRecordedQuestJournalView:Control
+{
+ SourcePrefabView? source;Control? grid,template;Button? refresh;
+ readonly List<Control> rows=[];
+ NewRecordedQuestLogReply? shown;long generation;uint? selected;
+ Func<bool> current=()=>false;Func<uint,string> title=_=>"";Action read=()=>{},dismiss=()=>{};
+ public bool IsOpen=>source is not null&&Visible;
+ public override void _Ready(){SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);MouseFilter=MouseFilterEnum.Stop;Hide();}
+ public void Open(Func<bool> valid,Func<uint,string> name,Action reload,Action close)
+ {
+  Retire();current=valid;title=name;read=reload;dismiss=close;long own=generation;
+  try
+  {
+   source=SourcePrefabView.Create(this,"LegacyQuestListForm",exclusiveTextureLifetime:true);source.ShowRoot();source.SetLegacyLayerOffset(1500);
+   foreach(var (_,button) in source.Buttons()){button.Disabled=true;button.MouseFilter=MouseFilterEnum.Ignore;button.FocusMode=FocusModeEnum.None;}
+   foreach(string n in new[]{"$recommendQuest","questReward","$rewardTable","$questRewardGrid?"})source.SetVisible(n,false);
+   source.SetVisible("$questInfo",true);
+   if(source.Object("$questListTable?") is{} table&&source.GridTemplate(table) is{} group)
+   {if(SourcePrefabView.ChildComponent<Label>(group,"$name") is{} groupLabel)groupLabel.Text="已记录任务";SourcePrefabView.ChildNamed(group,"$showBtn")?.Hide();SourcePrefabView.ChildNamed(group,"$hideBtn")?.Hide();}
+   grid=source.Object("$Grid?")??throw new InvalidDataException("journal_source_grid");template=source.GridTemplate(grid)??throw new InvalidDataException("journal_source_template");template.Hide();
+   source.SetText("$giveUpBtn","刷新记录");refresh=source.Bind("$giveUpBtn",()=>{if(own==generation&&IsOpen&&current())read();},"SourceQuestJournalRefresh")??throw new InvalidDataException("journal_source_refresh");refresh.MouseFilter=MouseFilterEnum.Stop;refresh.TooltipText="NEW只读刷新；不是原放弃任务，不接取/提交/发奖。";
+   var closeButton=source.Bind("$closeBtn",()=>{if(own==generation&&IsOpen)dismiss();},"SourceQuestJournalClose")??throw new InvalidDataException("journal_source_close");closeButton.Disabled=false;
+   if(source.Object("Scroll View") is{} left)source.MakePanelScroll(left,"SourceQuestJournalListScroll",true);
+   if(source.Object("$rightScrollView") is{} right)source.MakePanelScroll(right,"SourceQuestJournalDetailScroll",true);
+   Show();Present("Loading",null,false);
+  }
+  catch{Retire();throw;}
+ }
+ void ClearRows(){foreach(var row in rows){row.GetParent()?.RemoveChild(row);row.QueueFree();}rows.Clear();}
+ public void Present(string status,NewRecordedQuestLogReply? snapshot,bool canRead)
+ {
+  if(!IsOpen||source is null)return;if(!current()){Retire();return;}
+  if(refresh is not null)refresh.Disabled=!canRead;
+  if(!ReferenceEquals(shown,snapshot))
+  {
+   ClearRows();shown=snapshot;selected=null;
+   if(snapshot is not null)
+   {
+    long own=generation;
+    foreach(var item in snapshot.Rows)
+    {
+     var row=source.CloneSubtree(template!,grid!);row.Position=template!.Position+new Vector2(0,rows.Count*52);row.Show();rows.Add(row);
+     var text=SourcePrefabView.ChildComponent<Label>(row,"$name")??throw new InvalidDataException("journal_source_row_label");SourcePrefabView.SetSourceText(text,title(item.QuestId));text.TooltipText=title(item.QuestId);
+     var buttons=SourcePrefabView.Descendants(row).OfType<Button>().ToArray();foreach(var b in buttons){b.Disabled=true;b.MouseFilter=MouseFilterEnum.Ignore;}
+     var button=buttons.FirstOrDefault()??throw new InvalidDataException("journal_source_row_button");button.Name="SourceQuestJournalRow"+item.QuestId;button.Disabled=false;button.MouseFilter=MouseFilterEnum.Stop;
+     button.Pressed+=()=>{if(own!=generation||!IsOpen||!current()||!ReferenceEquals(shown,snapshot))return;selected=item.QuestId;RenderDetail(status);};
+    }
+    selected=snapshot.Rows.FirstOrDefault()?.QuestId;
+   }
+  }
+  RenderDetail(status);
+ }
+ void RenderDetail(string status)
+ {
+  if(source is null)return;var item=shown?.Rows.SingleOrDefault(x=>x.QuestId==selected);
+  string phase=item?.Category switch{"Accepted"=>"已接取","AwaitingSubmit"=>"条件已记录，待显式提交","Completed"=>"已完成（奖励回执已核验）",_=>"状态未知"};
+  source.SetText("$questName",item is null?"NEW · 已记录任务日志":title(item.QuestId));
+  source.SetText("$questStatus",shown is null?status=="Loading"?"正在读取服务端记录":"记录未确认，请显式刷新":item is null?"当前没有已记录任务":phase);
+  string detail=shown is null?"未确认不等于空任务或尚未接取。":item is null?"服务器已确认1204–1208范围内没有已记录任务。":$"任务 {item.QuestId} · 已记录进度 {(item.Progress<0?"未知":$"{item.Progress}/{item.TargetCount}")}\n{item.Reason}\n";
+  source.SetText("$questDesc",$"NEW只读记录；不表示当前可接或可提交，不会自动寻路/接取/提交/发奖。\n{detail}\n{(shown?.Scope is{} s?$"上次确认存档版本 {s.StoreRevision}；仅当前普通1204–1208，不代表原版完整任务系统。":"仅展示服务器确认的已存在记录。")}");
+  if(source.Object("$questInfo") is{} info)source.ReflowSourceTable(info);
+ }
+ public void Retire(){generation++;shown=null;selected=null;ClearRows();grid=null;template=null;refresh=null;current=()=>false;read=()=>{};dismiss=()=>{};if(source is{} old){source=null;old.Hide();RemoveChild(old);old.QueueFree();}Hide();}
+ public override void _ExitTree(){generation++;source=null;grid=null;template=null;refresh=null;shown=null;rows.Clear();current=()=>false;read=()=>{};dismiss=()=>{};}
+}
