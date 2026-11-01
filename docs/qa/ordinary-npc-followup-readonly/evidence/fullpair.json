@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "builds": [
+    {
+      "project": "host",
+      "exit": 0,
+      "warnings": 0,
+      "errors": 0,
+      "seconds": 167.63,
+      "peakGroupRssKiB": 1836128,
+      "peakProcessRssKiB": 1404532,
+      "logSha256": "2f33104320687af0316d8e2712de73452f1659764f367ffdebae36d6fa152ddd",
+      "receiptSha256": "23aef46826d1ced464ca653fbeea7d974dc8d7eb4052def8f8eb29261edde3ff"
+    },
+    {
+      "project": "client",
+      "exit": 0,
+      "warnings": 0,
+      "errors": 0,
+      "seconds": 97.65,
+      "peakGroupRssKiB": 3431764,
+      "peakProcessRssKiB": 3260120,
+      "logSha256": "23dcb985b1bcc9a2e775fea9b8cd2dc9a1e7720b7452ae12dd16ee4fcf6ea8fe",
+      "receiptSha256": "3093e421507b651ab75d92567f91a4ea677421f03580a351fe2af0049e0cd916"
+    }
+  ],
+  "budget": {
+    "eachTimeoutSeconds": 300,
+    "groupMiB": 6144,
+    "processMiB": 4096,
+    "parallelism": 1,
+    "nodeReuse": false,
+    "sharedCompilation": false
+  },
+  "stageScope": "copied verified 1036 baseline, exactly five embedded assets, five final production sources; no Main assets/diagnostic overlay",
+  "binaryPins": {
+    "client": {
+      "path": "qa-current/npc-followup-final-candidate/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "sha256": "60508307dc7279a5485b499421398c28b37e5dd90a84e28d917064af5563927a",
+      "bytes": 18555392
+    },
+    "host": {
+      "path": "qa-current/npc-followup-final-candidate/server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll",
+      "sha256": "a8819820e6ecc3386421d69de37abd3f71e0249a2d356a71af8954ef6c9d4c77",
+      "bytes": 16946176
+    },
+    "clientShared": {
+      "path": "qa-current/npc-followup-final-candidate/client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll",
+      "sha256": "fdeab32ed3ad9fe049b3896efdced742d115334b9ae7cdc5e67c030d7d5bb9a2",
+      "bytes": 3279872
+    },
+    "hostShared": {
+      "path": "qa-current/npc-followup-final-candidate/server-business/Online/bin/Debug/net8.0/Jianxia2.Shared.dll",
+      "sha256": "fdeab32ed3ad9fe049b3896efdced742d115334b9ae7cdc5e67c030d7d5bb9a2",
+      "bytes": 3279872
+    }
+  }
+}

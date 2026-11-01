@@ -1,0 +1,120 @@
+{
+  "baseline": "1036 immutable npc1204-candidate",
+  "lineage": [
+    {
+      "manifest": "next-npc-followup-host/source-manifest.json",
+      "manifestSha256": "e2938e8d0c5d1995273988e781e2b56855f25ab376f6a6180e5557806bab4c4f",
+      "path": "server-business/Online/New_NpcQuest1207Observation.cs",
+      "baselineSha256": null,
+      "sha256": "643ccae063d1de91ba9d2638abe4a87d63029d3ecf0373f4b993545e64a99714",
+      "bytes": 3515
+    },
+    {
+      "manifest": "next-npc-followup-host/source-manifest.json",
+      "manifestSha256": "e2938e8d0c5d1995273988e781e2b56855f25ab376f6a6180e5557806bab4c4f",
+      "path": "server-business/Online/New_NpcQuestStatusSession.cs",
+      "baselineSha256": "897d4f72e5b7765c83ba91d4b5e821c3f254084bc8db37620a7818f490df165d",
+      "sha256": "41069e3e5fceceba2e597e11aabccce196285f36b49f318027c0021e768a1929",
+      "bytes": 7964
+    },
+    {
+      "manifest": "next-npc-kill-status/source-manifest.json",
+      "manifestSha256": "657e4008cd9179b68392a4aebcfc96d44e36766a6845c03ea9cd682a6ebec0e9",
+      "path": "server-business/Online/New_NpcQuestKillObservation.cs",
+      "baselineSha256": null,
+      "sha256": "3546ffe13a9bbc2888fa1727fbe1c4deb56f7ed1e3afa2c54a793ed00bb9fe79",
+      "bytes": 3968
+    },
+    {
+      "manifest": "next-npc-kill-status/source-manifest.json",
+      "manifestSha256": "657e4008cd9179b68392a4aebcfc96d44e36766a6845c03ea9cd682a6ebec0e9",
+      "path": "server-business/Online/New_NpcQuestStatusSession.cs",
+      "baselineSha256": "41069e3e5fceceba2e597e11aabccce196285f36b49f318027c0021e768a1929",
+      "sha256": "556d6d93bb4e235b9e30e2aab967b101bf86d62888815407cae1f7ec6617b279",
+      "bytes": 8190
+    },
+    {
+      "manifest": "next-npc-guide-status/source-manifest.json",
+      "manifestSha256": "ab105b31ef026c904b80f8fe3bf235b586844926b63af4b661adc7da374c193e",
+      "path": "server-business/Online/New_NpcQuest1206Observation.cs",
+      "baselineSha256": null,
+      "sha256": "2f409ad1dbc1f76d245f0020f86cae4f429f9c68d22feada024c6387de95b566",
+      "bytes": 4818
+    },
+    {
+      "manifest": "next-npc-guide-status/source-manifest.json",
+      "manifestSha256": "ab105b31ef026c904b80f8fe3bf235b586844926b63af4b661adc7da374c193e",
+      "path": "server-business/Online/New_NpcQuestStatusSession.cs",
+      "baselineSha256": "556d6d93bb4e235b9e30e2aab967b101bf86d62888815407cae1f7ec6617b279",
+      "sha256": "56b0b88d2e4289353ffa8b87974b972082271fb3eb2ea69674e5e6019ebacc7f",
+      "bytes": 8401
+    },
+    {
+      "manifest": "next-npc-followup-client/source-manifest.json",
+      "manifestSha256": "f87f7653001b132eb649ec8d996a67309b507e91c7e9470a9f692cacfc22efa7",
+      "path": "client/Business/New_NpcQuestStatusClientState.cs",
+      "sha256": "17441ab61ce90e084c67e2c8210041cd968417bdf9aefb38effbeb0260b73b1a",
+      "baselineSha256": "b9845621395c21d0e52a87e43033e2a28160017af82933c950c0521679324744",
+      "bytes": 2919
+    },
+    {
+      "manifest": "next-npc-kill-client/source-manifest.json",
+      "manifestSha256": "f1f0cad17a5064f90cf9a19749cd7e8270feed538064b37e7a2e8afb75b28496",
+      "path": "client/Business/New_NpcQuestStatusClientState.cs",
+      "sha256": "b08952ed09be946d2c83af004fdcb2834af8fe92576422d4341631f098b7080e",
+      "baselineSha256": "17441ab61ce90e084c67e2c8210041cd968417bdf9aefb38effbeb0260b73b1a",
+      "bytes": 2935
+    },
+    {
+      "manifest": "next-npc-guide-client/source-manifest.json",
+      "manifestSha256": "11fcba537b727645a1dcdc0b5a2451ee22efa0ecbfdd559c2bec1da681062295",
+      "path": "client/Business/New_NpcQuestStatusClientState.cs",
+      "sha256": "82d3a4fd83c55ec6fac1c7862ff6302303d684859b2203d94b02b13237cc6713",
+      "baselineSha256": "b08952ed09be946d2c83af004fdcb2834af8fe92576422d4341631f098b7080e",
+      "bytes": 2943
+    }
+  ],
+  "finalSources": [
+    {
+      "manifest": "next-npc-followup-host/source-manifest.json",
+      "manifestSha256": "e2938e8d0c5d1995273988e781e2b56855f25ab376f6a6180e5557806bab4c4f",
+      "path": "server-business/Online/New_NpcQuest1207Observation.cs",
+      "baselineSha256": null,
+      "sha256": "643ccae063d1de91ba9d2638abe4a87d63029d3ecf0373f4b993545e64a99714",
+      "bytes": 3515
+    },
+    {
+      "manifest": "next-npc-guide-status/source-manifest.json",
+      "manifestSha256": "ab105b31ef026c904b80f8fe3bf235b586844926b63af4b661adc7da374c193e",
+      "path": "server-business/Online/New_NpcQuestStatusSession.cs",
+      "baselineSha256": "556d6d93bb4e235b9e30e2aab967b101bf86d62888815407cae1f7ec6617b279",
+      "sha256": "56b0b88d2e4289353ffa8b87974b972082271fb3eb2ea69674e5e6019ebacc7f",
+      "bytes": 8401
+    },
+    {
+      "manifest": "next-npc-kill-status/source-manifest.json",
+      "manifestSha256": "657e4008cd9179b68392a4aebcfc96d44e36766a6845c03ea9cd682a6ebec0e9",
+      "path": "server-business/Online/New_NpcQuestKillObservation.cs",
+      "baselineSha256": null,
+      "sha256": "3546ffe13a9bbc2888fa1727fbe1c4deb56f7ed1e3afa2c54a793ed00bb9fe79",
+      "bytes": 3968
+    },
+    {
+      "manifest": "next-npc-guide-status/source-manifest.json",
+      "manifestSha256": "ab105b31ef026c904b80f8fe3bf235b586844926b63af4b661adc7da374c193e",
+      "path": "server-business/Online/New_NpcQuest1206Observation.cs",
+      "baselineSha256": null,
+      "sha256": "2f409ad1dbc1f76d245f0020f86cae4f429f9c68d22feada024c6387de95b566",
+      "bytes": 4818
+    },
+    {
+      "manifest": "next-npc-guide-client/source-manifest.json",
+      "manifestSha256": "11fcba537b727645a1dcdc0b5a2451ee22efa0ecbfdd559c2bec1da681062295",
+      "path": "client/Business/New_NpcQuestStatusClientState.cs",
+      "sha256": "82d3a4fd83c55ec6fac1c7862ff6302303d684859b2203d94b02b13237cc6713",
+      "baselineSha256": "b08952ed09be946d2c83af004fdcb2834af8fe92576422d4341631f098b7080e",
+      "bytes": 2943
+    }
+  ],
+  "classification": "five frozen production sources; fullpair compilation only; no actual1205-1208 gameplay"
+}

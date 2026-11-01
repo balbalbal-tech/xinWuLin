@@ -1,0 +1,53 @@
+{
+  "originalFailures": [
+    {
+      "log": "npc1207-host-pure-run.log",
+      "logSha256": "c9969f8385af9c072a2564e999c8c6ab97a10b78eceb79143940aea5bb9b84c5",
+      "receiptSha256": "40bddc05277a2ba3785cff0001653a50c9350ea117a5c0b00586e30bf7d2c506",
+      "exit": -6,
+      "seconds": 3.01,
+      "reason": "invalid service role QA expected legal wire row; product correctly Unknown and invalid row",
+      "originalSourceSha256": "11f1e854f4d9564478b59c18d5be89c6d5a324ab6aafb3a537293a6bc665165f",
+      "retention": "original logs preserved; original source/bin where produced retained; 1207 source exact inverse reconstruction explicitly marked, not new logs"
+    },
+    {
+      "log": "npc-kill-host-pure-run.log",
+      "logSha256": "d059ef2552e5d86b9dd573230aba2a290f72e168d6599ae5c963fd1f096f8956",
+      "receiptSha256": "51e5a2d746690331a8825db223fa1bf823533c629be79df72551334581591578",
+      "exit": -6,
+      "seconds": 2.51,
+      "reason": "QA serialization of default array failed before Observe",
+      "originalSourceSha256": "39dde130a9c21ab4439384add84df30e0a55a1d6347df7d67b63507a7dbabe88",
+      "retention": "original logs preserved; original source/bin where produced retained; 1207 source exact inverse reconstruction explicitly marked, not new logs"
+    },
+    {
+      "log": "npc-kill-host-pure-run-retry1.log",
+      "logSha256": "5ff97afaf9cb5330e5756bc98567db6f7aece7b96c0ef16edb33463393405438",
+      "receiptSha256": "175b771d6e88a3ae1654e98ed86c8f07823d9ad70086d84dbe1834be2bd9de4d",
+      "exit": -6,
+      "seconds": 2.76,
+      "reason": "QA serialization derived TotalEarned failed on null reward before Observe",
+      "originalSourceSha256": "288410d2cad8bf8688981a662aa2e400b7a71e8c61503f7d0b6be9083c567a93",
+      "retention": "original logs preserved; original source/bin where produced retained; 1207 source exact inverse reconstruction explicitly marked, not new logs"
+    },
+    {
+      "log": "npc-guide-host-pure-build.log",
+      "logSha256": "88a829963d570d5114125a32c10416242149b1fdfa074121f45e65bf7e454d1d",
+      "receiptSha256": "cd18a0a1458fc8f17b010f1937111b4042c5a02d5fcb11e7b9a5dde165347dc2",
+      "exit": 1,
+      "seconds": 3.26,
+      "reason": "QA null-element ImmutableArray overload ambiguous CS0121; no test executed",
+      "originalSourceSha256": "a24d52c8013fb1a57d829576eb3a90dbbdccabdb3c774a6690f56799d7eb85a4",
+      "retention": "original logs preserved; original source/bin where produced retained; 1207 source exact inverse reconstruction explicitly marked, not new logs"
+    }
+  ],
+  "limits": [
+    "All 1205-1208 positive/negative task states synthetic; actual career, kill, visit and rewards not exercised",
+    "Fullpair compilation does not establish actual Main/TCP compatibility of final binary combination",
+    "Source projection trusts immutable Host recovered snapshot; no new recovery validator or task execution added",
+    "Guide Active empty visits restriction is current unique Guide1206 deployment only, not multi-Guide generalization",
+    "No new wire/save/button/authority; ExecutionEnabled remains false",
+    "Old Active/Ready/Completed1204 actual evidence and old31 matrix retain original binary pins",
+    "No renderer, Windows launch, new31-map or animation/pixel claims"
+  ]
+}

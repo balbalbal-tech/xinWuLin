@@ -28,6 +28,6 @@ public sealed class NewNpcQuestStatusClientState
   }
   bool hasQuests=expected.Count>0;
   if(service)expected.Add((0,"service"));if(!hasQuests)expected.Add((0,"none"));
-  return r.DerivedRows.Length==expected.Count&&r.DerivedRows.Select(x=>(x.QuestId,x.Role)).Distinct().Count()==r.DerivedRows.Length&&expected.SetEquals(r.DerivedRows.Select(x=>(x.QuestId,x.Role)))&&r.DerivedRows.All(x=>x.QuestId is >=1201 and <=1203 or 1204||x.QuestId==0||x.Category=="UnsupportedOrUnknown");
+  return r.DerivedRows.Length==expected.Count&&r.DerivedRows.Select(x=>(x.QuestId,x.Role)).Distinct().Count()==r.DerivedRows.Length&&expected.SetEquals(r.DerivedRows.Select(x=>(x.QuestId,x.Role)))&&r.DerivedRows.All(x=>x.QuestId is >=1201 and <=1203 or 1204 or 1205 or 1206 or 1207 or 1208||x.QuestId==0||x.Category=="UnsupportedOrUnknown");
  }
 }
