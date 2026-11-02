@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><NoWarn>$(NoWarn);0436</NoWarn></PropertyGroup><ItemGroup>
+<Reference Include="Jianxia2.Shared"><HintPath>../../qa-current/careers-v2-candidate/shared/bin/Debug/net8.0/Jianxia2.Shared.dll</HintPath></Reference>
+<Compile Include="../../next-guide1209-shared/overlay/shared/New_ReviewedGuideTaskPolicy.cs" Link="Shared/New_ReviewedGuideTaskPolicy.cs"/>
+<Compile Include="../../next-guide1209-shared/overlay/shared/New_Guide1206BindingInput.cs" Link="Shared/New_Guide1206BindingInput.cs"/>
+<Compile Include="../../next-guide1209-shared/overlay/shared/New_ConfiguredGuide1206Protocol.cs" Link="Shared/New_ConfiguredGuide1206Protocol.cs"/>
+<Compile Include="../../next-guide1209-shared/overlay/shared/New_RecordedQuestLogProtocol.cs" Link="Shared/New_RecordedQuestLogProtocol.cs"/>
+<Compile Include="../overlay/client/Business/New_ReviewedGuideClientSelection.cs" Link="Client/Business/New_ReviewedGuideClientSelection.cs"/>
+<Compile Include="../overlay/client/Business/New_Guide1206ClientCoordinator.cs" Link="Client/Business/New_Guide1206ClientCoordinator.cs"/>
+<Compile Include="../overlay/client/Business/NewRecordedTaskNavigationIntent.cs" Link="Client/Business/NewRecordedTaskNavigationIntent.cs"/>
+<Compile Include="../overlay/client/Business/NewRecordedQuestJournalClientState.cs" Link="Client/Business/NewRecordedQuestJournalClientState.cs"/>
+<Compile Include="../overlay/client/UI/New_SourceTaskTrackerContract.cs" Link="Client/UI/New_SourceTaskTrackerContract.cs"/>
+<Compile Include="../overlay/client/World/New_ConfiguredGuideDestinationPlan.cs" Link="Client/World/New_ConfiguredGuideDestinationPlan.cs"/>
+<Compile Include="../../qa-current/careers-v2-candidate/client/Business/New_Guide1206ClientState.cs" Link="Unchanged/Business/New_Guide1206ClientState.cs"/>
+<Compile Include="../../qa-current/careers-v2-candidate/client/Business/New_ConfiguredGuideDestinationIntent.cs" Link="Unchanged/Business/New_ConfiguredGuideDestinationIntent.cs"/>
+<Compile Include="../../qa-current/careers-v2-candidate/client/UI/NewSourceTaskFormContract.cs" Link="Unchanged/UI/NewSourceTaskFormContract.cs"/>
+<Reference Include="Microsoft.CodeAnalysis"><HintPath>$(MSBuildSDKsPath)/../Roslyn/bincore/Microsoft.CodeAnalysis.dll</HintPath></Reference><Reference Include="Microsoft.CodeAnalysis.CSharp"><HintPath>$(MSBuildSDKsPath)/../Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll</HintPath></Reference><Compile Include="../overlay/client/Business/New_NpcQuestStatusClientState.cs" Link="Client/NpcStatus.cs"/></ItemGroup></Project>

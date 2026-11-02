@@ -20,17 +20,17 @@ public partial class NewConfiguredWorldMain
  NewTalkFamilyDisplayNpc? ResolveRecordedTaskNavigationTarget(NewRecordedQuestLogRow row,out string source)
  {
   source="";NewTalkFamilyDisplayNpc? npc=null;
-  if((row.QuestId is 1205 or 1206 or 1208)&&row.Category=="Accepted")return null;
+  if((row.QuestId is 1205 or 1206 or 1208 or 1209)&&row.Category=="Accepted")return null;
   if(defaultGuide1206Binding is not{} binding)return null;
   if(row.QuestId is 1204 or 1207){var d=binding.FourTaskPresentation.TalkInput.Definitions.SingleOrDefault(x=>x.QuestId==row.QuestId);if(d is not null){source=d.SourceSha256;npc=d.Verifier;}}
   else if(row.QuestId is 1205 or 1208){var d=binding.FourTaskPresentation.KillDefinitions.SingleOrDefault(x=>x.QuestId==row.QuestId);if(d is not null){source=d.SourceSha256;npc=d.Verifier;}}
-  else if(row.QuestId==1206){var d=binding.GuideDefinitions.SingleOrDefault(x=>x.QuestId==row.QuestId);if(d is not null){source=d.SourceSha256;npc=d.Verifier;}}
+  else if(NewReviewedGuideTaskPolicy.IsGuide(row.QuestId)){var d=NewReviewedGuideClientSelection.Resolve(binding,row.QuestId,row.DefinitionSourceSha256);if(d is not null){source=d.SourceSha256;npc=d.Verifier;}}
   if(npc is null||!NewRecordedTaskNavigationIntent.Row(row,source)||npc.MapId!=1)return null;
   // Exact compiled source verifiers, not a prototype-only target or task authority.
   return row.QuestId switch
   {
    1204 or 1205 when npc is{EntityId:100013421,SpawnId:13421,PrototypeId:1003,SourceSha256:"5b0f13baf1c6ff6fd3c7534e6d85d0a3616033a5b3e2a76fde0ed018deb5d762"}=>npc,
-   1206 when npc is{EntityId:100013548,SpawnId:13548,PrototypeId:1067,SourceSha256:"67b43b9122fb5dc96479ac8d2cf5a0bc1ae2c7ff412d29c4f8134e122554dc94"}=>npc,
+   1206 or 1209 when npc is{EntityId:100013548,SpawnId:13548,PrototypeId:1067,SourceSha256:"67b43b9122fb5dc96479ac8d2cf5a0bc1ae2c7ff412d29c4f8134e122554dc94"}=>npc,
    1207 or 1208 when npc is{EntityId:100013422,SpawnId:13422,PrototypeId:1004,SourceSha256:"dca16f42426c2d869d30af10d40f00f0456e2fb669eda83ba31ed2915cb09b65"}=>npc,
    _=>null
   };
@@ -43,7 +43,7 @@ public partial class NewConfiguredWorldMain
  void StartRecordedTaskNavigation(NewRecordedQuestLogReply reply,NewRecordedQuestLogRow row)
  {
   if(!CanNavigateRecordedTask(reply,row)||RecordedQuestJournalContext is not{} owner||position is not{} p)return;
-  var target=ResolveRecordedTaskNavigationTarget(row,out string sourceSha);bool landmark=IsRecordedGuideLandmark(row),kill=IsRecordedKillTarget(row);if(target is null&&!landmark&&!kill)return;if(landmark)sourceSha=defaultGuide1206Binding!.GuideDefinitions.Single().SourceSha256;if(kill)sourceSha=defaultGuide1206Binding!.FourTaskPresentation.KillDefinitions.Single(d=>d.QuestId==row.QuestId).SourceSha256;
+  var target=ResolveRecordedTaskNavigationTarget(row,out string sourceSha);bool landmark=IsRecordedGuideLandmark(row),kill=IsRecordedKillTarget(row);if(target is null&&!landmark&&!kill)return;if(landmark)sourceSha=NewReviewedGuideClientSelection.Resolve(defaultGuide1206Binding,row.QuestId,row.DefinitionSourceSha256)!.SourceSha256;if(kill)sourceSha=defaultGuide1206Binding!.FourTaskPresentation.KillDefinitions.Single(d=>d.QuestId==row.QuestId).SourceSha256;
   var choices=portals.Where(x=>x.Available&&x.Portal.SourceClientMapId==p.ClientMapId&&x.Portal.TargetClientMapId==1&&x.Portal.Rule=="NEW-configured-map-guide-network-v1"&&FieldPortalMemberAllowed(x.Portal)).ToArray();
   if(p.ClientMapId!=1&&choices.Length!=1){status.Text="NEW任务导航：当前没有唯一已准入的来源引路人；未发送传送。";return;}
   CancelRecordedTaskNavigation();

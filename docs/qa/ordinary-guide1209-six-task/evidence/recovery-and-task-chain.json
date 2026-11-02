@@ -1,0 +1,91 @@
+{
+  "status": "ACTUAL_NEW_DOMAIN_CHAIN_WITH_PRESERVED_FAILURE",
+  "task1207": {
+    "acceptPhase": "T0",
+    "talkPhase": "T1",
+    "pageAcknowledgements": 1,
+    "dialogueId": 1207200,
+    "explicitSubmitReward": 70
+  },
+  "task1208": {
+    "acceptPhase": "K0",
+    "originalObservationStatus": "FAILED_RETAINED",
+    "readonlyReconciliationPhase": "R0",
+    "successfulCombatCreditPhases": [
+      "K1",
+      "K3",
+      "K5"
+    ],
+    "playerDeathPhases": [
+      "K2",
+      "K4"
+    ],
+    "explicitRevivePhases": [
+      "KR1",
+      "KR2"
+    ],
+    "submitPhase": "KS",
+    "explicitSubmitReward": 200
+  },
+  "task1209": {
+    "acceptPhase": "GA",
+    "publisherEntity": 13422,
+    "originalDialogueIds": [
+      1209100,
+      1209101,
+      1209102,
+      1209103,
+      1209104,
+      1209105,
+      1209106
+    ],
+    "pageAcknowledgements": 7,
+    "naturalVisitPhase": "GV",
+    "landmarkId": 2,
+    "map": 1,
+    "verifierEntity": 13548,
+    "submitPhase": "GS",
+    "explicitSubmitReward": 650
+  },
+  "failedK0": {
+    "evidence": {
+      "path": "next-guide1209-store-audit/k0-blocked-store-summary.json",
+      "sha256": "8c6df554f7d8eeccf361fa3c40f1302f7795aaca9cccc4ba25a185185b33e985"
+    },
+    "diagnostic": {
+      "path": "next-guide1209-campaign-runtime/K0-readonly-relay-diagnostic01.json",
+      "sha256": "0b05c4dfd05901af2ed9a6d275cf7bad636e718a5e00bbe074d2246a13bafda8"
+    },
+    "unknownTail": "host-to-client BrokenPipe occurred before parser.feed; exact failed tail chunk was not retained. Complete/defaultOff gates remained false; no claim of absence of unobserved packets.",
+    "businessFact": "Unique1208Accept persisted and independently verified; never resent.",
+    "entireOriginalTreeIncludingAssetsRetained": true
+  },
+  "reconciliation": {
+    "pendingEvidence": {
+      "path": "next-guide1209-store-audit/r0-store-safe-summary.json",
+      "sha256": "05f1651049f81043dc0499fadc72b3d092306b0fe1359cd0a45ba31e32330a4f"
+    },
+    "rootDecision": {
+      "path": "next-guide1209-store-audit/r0-root-series-reopen-decision.json",
+      "sha256": "b071529eb79013af78b734d82f3605eddb3e5c83684ca31047c3a5eb35dbc714"
+    },
+    "separateApprovedSource": {
+      "path": "next-guide1209-store-audit/r0-series-approved-source-safe.json",
+      "sha256": "ae0ee9765b78f0dc4ca196911ac8939b2559ddb2f24f4bc1d6adcbf4da52b971"
+    },
+    "scope": "Normal newAuth/Select/Join +one readonlyjournal; noCreate/NPC/task/Move/Attack/Revive mutation. Only normalResume roots18/19.",
+    "newAnchorRoot": 19
+  },
+  "authoredStateProhibited": [
+    "privateinvoke/state setters",
+    "fake prerequisites or save edits",
+    "forced target/pose/camera",
+    "unknown submission retry",
+    "save rollback",
+    "automaticSubmit orUpgrade"
+  ],
+  "limits": [
+    "Death branches are valid observations, not kills or task completion. Same-tick credit was independently checked, not inferred from terminal label.",
+    "Legal source-defined NPC/monster respawn and same-revision persistence were preserved and individually audited."
+  ]
+}

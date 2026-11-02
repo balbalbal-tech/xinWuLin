@@ -63,7 +63,7 @@ public partial class NewConfiguredWorldMain
  private void OpenTaskTrackerInspect(NewSourceTaskTrackerSnapshot row,NewConfiguredEntityState npc,bool kill)
  {
   if(taskTrackerAdapter is null||!taskTrackerAdapter.IsCurrent(row)||!TaskTrackerCanInspect())return;
-  if(row.QuestId==1206){AdmitDefaultGuide1206Owner();defaultGuide1206View.Activate(row.QuestId,npc);}
+  if(NewReviewedGuideTaskPolicy.IsGuide(row.QuestId)){if(NewReviewedGuideClientSelection.Resolve(defaultGuide1206Binding,row.QuestId,row.DefinitionSourceSha256) is null)return;AdmitDefaultGuide1206Owner();defaultGuide1206View.Activate(row.QuestId,npc);}
   else if(kill){defaultKillOpenedOwner=KillTaskOwner;defaultKillView.Activate(row.QuestId,npc);if(!defaultKillView.IsOpen)defaultKillOpenedOwner=null;}
   else defaultGenericView.Activate(row.QuestId,npc);
  }

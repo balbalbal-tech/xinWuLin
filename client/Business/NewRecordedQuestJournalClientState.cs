@@ -29,7 +29,7 @@ public sealed class NewRecordedQuestJournalClientState(TimeProvider? time=null)
  {
   if(faultOwner is{} failed&&SameEntry(failed,owner))throw new InvalidDataException("journal_faulted_entry_requires_retirement");
   Close();if(!Valid(owner)||mode!=NewRecordedQuestLogProtocol.Mode||!NewRecordedQuestLogProtocol.Hex(deploymentSha))throw new InvalidDataException("journal_activation_scope");
-  var rows=source.ToArray();if(rows.Length!=5||rows.Select(x=>x.QuestId).Order().SequenceEqual(new uint[]{1204,1205,1206,1207,1208})!=true||rows.Any(x=>!NewRecordedQuestLogProtocol.Hex(x.SourceSha256)||string.IsNullOrWhiteSpace(x.Title)||x.Title.Length>200||x.Title.Any(char.IsControl)))throw new InvalidDataException("journal_source_definitions");
+  var rows=source.ToArray();if(rows.Length!=6||rows.Select(x=>x.QuestId).Order().SequenceEqual(new uint[]{1204,1205,1206,1207,1208,1209})!=true||rows.Any(x=>!NewRecordedQuestLogProtocol.Hex(x.SourceSha256)||string.IsNullOrWhiteSpace(x.Title)||x.Title.Length>200||x.Title.Any(char.IsControl)))throw new InvalidDataException("journal_source_definitions");
   if(floorOwner is null||!SameEntry(floorOwner,owner)||deployment!=deploymentSha){floor=null;floorOwner=owner;}
   definitions=rows.ToDictionary(x=>x.QuestId);deployment=deploymentSha;opened=owner;visible=show;_=Now();
  }

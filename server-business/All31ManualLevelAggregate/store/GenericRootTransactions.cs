@@ -18,7 +18,7 @@ public sealed class GenericRootCapability
 public sealed partial class FreshCombatQuestStore
 {
  private static void RequireGenericRootDeployment(G.Deployment deployment)
- {if(deployment.QuestIds.Any(id=>deployment.Get(id).Primitive=="Guide")){if(!deployment.QuestIds.SequenceEqual(new uint[]{1204,1205,1206,1207,1208})||deployment.Get(1206).Primitive!="Guide"||deployment.Get(1206).Guide is null||deployment.Get(1206).Experience!=650)throw new InvalidDataException("generic_guide_deployment");}else G.KillRootRecoveryRules.RequireDeployment(deployment);if(deployment.QuestIds.Any(id=>id is 1201 or 1202 or 1203))throw new InvalidDataException("generic_reserved_legacy_slot");}
+ {if(deployment.QuestIds.Any(id=>deployment.Get(id).Primitive=="Guide")){G.ReviewedGuideDeployment.Require(deployment);}else G.KillRootRecoveryRules.RequireDeployment(deployment);if(deployment.QuestIds.Any(id=>id is 1201 or 1202 or 1203))throw new InvalidDataException("generic_reserved_legacy_slot");}
  private GenericSession? genericSession;private GenericRootCapability? genericCapability;
  public CombatQuestSnapshot AttachGeneric(AggregateLease owner,CombatQuestSnapshot expected,G.ITrustedWorld trustedWorld,G.IMonotonicClock clock)
  {

@@ -107,6 +107,13 @@ public sealed class NewConfiguredManualLevelWorldSave:INewConfiguredWorldPersist
             if(!trainingDamage||!normalCreation.Named||normalCreation.CreationPolicyId!=NewOrdinaryCharacterDirectoryContract.CareersV2CreationPolicyId)throw new InvalidDataException("ordinary_creation_policy_domain");
             identity=JsonSerializer.Serialize(new{version=5,creationPolicyId=normalCreation.CreationPolicyId,worldIdentity=identity})+"\n";
         }
+        // Source deployment/domain change is not a migration: its exact independent
+        // identity rejects old five-task markers before opening any aggregate.
+        if(normal?.GuideBinding is not null)
+        {
+            if(!normal.GuideBinding.QuestIds.SequenceEqual(new uint[]{1206,1209})||!normal.Binding.Deployment.QuestIds.SequenceEqual(new uint[]{1204,1205,1206,1207,1208,1209}))throw new InvalidDataException("ordinary_reviewed_six_guide_domain");
+            identity=JsonSerializer.Serialize(new{version=6,guidePolicy=NewGuide1206Policy.Version,guideBindingIdentity=normal.GuideBinding.Identity,worldIdentity=identity})+"\n";
+        }
         if(ProactiveConfiguration is not null)identity=ProactiveConfiguration.WrapIdentity(identity);
         var allowed=new HashSet<string>{Marker,TokenFile,"all31manuallevel-world.lease","aggregate"};bool existing=Directory.Exists(root)&&Directory.EnumerateFileSystemEntries(root).Any();
         if(existing){foreach(var p in Directory.EnumerateFileSystemEntries(root)){NoLink(p);if(!allowed.Contains(Path.GetFileName(p)))throw new InvalidDataException("all31manuallevel_foreign_save_no_import");}if(!File.Exists(Path.Combine(root,Marker)))throw new InvalidDataException("all31manuallevel_incomplete_no_reset");}

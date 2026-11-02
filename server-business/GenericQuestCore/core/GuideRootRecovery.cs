@@ -18,12 +18,17 @@ public static class GuideRootRecovery
  }
  public static void Snapshot(Deployment d,Aggregate a,IRootDeathHistory deaths)
  {
-  if(a is null||a.Quests.IsDefault||a.Rewards.IsDefault||a.Deaths.IsDefault||a.GuideVisits.IsDefault||a.Quests.Length>5||a.Rewards.Length>5||a.GuideVisits.Length>1||a.Quests.Any(q=>q is null)||a.Rewards.Any(r=>r is null)||a.GuideVisits.Any(v=>v is null)||a.Quests.Select(q=>q.QuestId).Distinct().Count()!=a.Quests.Length||a.Quests.Select(q=>q.InstanceId).Distinct().Count()!=a.Quests.Length||a.Rewards.Select(q=>q.QuestId).Distinct().Count()!=a.Rewards.Length||a.GuideVisits.Select(q=>q.QuestId).Distinct().Count()!=a.GuideVisits.Length)throw Bad("full_snapshot_shape");
+  ReviewedGuideDeployment.Require(d);
+  int maxQuests=d.QuestIds.Length,maxVisits=d.QuestIds.Count(id=>d.Get(id).Primitive=="Guide");
+  if(a is null||a.Quests.IsDefault||a.Rewards.IsDefault||a.Deaths.IsDefault||a.GuideVisits.IsDefault||a.Quests.Length>maxQuests||a.Rewards.Length>maxQuests||a.GuideVisits.Length>maxVisits||a.Quests.Any(q=>q is null)||a.Rewards.Any(r=>r is null)||a.GuideVisits.Any(v=>v is null)||a.Quests.Select(q=>q.QuestId).Distinct().Count()!=a.Quests.Length||a.Quests.Select(q=>q.InstanceId).Distinct().Count()!=a.Quests.Length||a.Rewards.Select(q=>q.QuestId).Distinct().Count()!=a.Rewards.Length||a.GuideVisits.Select(q=>q.QuestId).Distinct().Count()!=a.GuideVisits.Length)throw Bad("full_snapshot_shape");
   KillRootRecoveryRules.Snapshot(d.WithoutGuideValidationOnly(),WithoutGuides(d,a),deaths);
   foreach(var state in a.Quests.Where(q=>d.Get(q.QuestId).Primitive=="Guide"))
   {
-   var q=d.Get(state.QuestId);if(q.Guide is null||q.TargetCount!=1||q.Experience!=650||state.SourceSha256!=q.SourceSha256||!Hex(state.InstanceId,32)||state.AcceptedDeathFloor<0||!Enum.IsDefined(state.Phase)||state.Progress!=(state.Phase==QuestPhase.Active?0:1))throw Bad("guide_state");
-   var visits=a.GuideVisits.Where(v=>v.QuestId==state.QuestId).ToArray();if(visits.Length!=(state.Phase==QuestPhase.Active?0:1))throw Bad("guide_visit_phase");foreach(var e in visits){ProofShape(e,q,state,a.DeploymentSha256);if(e.Observation.World.CharacterId!=a.CharacterId)throw Bad("visit_character");}
+   var q=d.Get(state.QuestId);
+   // Capacity two is only a domain bound, never permission to mix immutable careers.
+   try{KillRootRecoveryRules.Eligible(q,a.World,a);}catch(InvalidOperationException){throw Bad("guide_role_or_prerequisite");}
+   if(q.Guide is null||q.TargetCount!=1||q.Experience!=650||state.SourceSha256!=q.SourceSha256||!Hex(state.InstanceId,32)||state.AcceptedDeathFloor<0||!Enum.IsDefined(state.Phase)||state.Progress!=(state.Phase==QuestPhase.Active?0:1))throw Bad("guide_state");
+   var visits=a.GuideVisits.Where(v=>v.QuestId==state.QuestId).ToArray();if(visits.Length!=(state.Phase==QuestPhase.Active?0:1))throw Bad("guide_visit_phase");foreach(var e in visits){ProofShape(e,q,state,a.DeploymentSha256);if(e.Observation.World.CharacterId!=a.CharacterId||e.Observation.World.Career!=a.World.Career||e.Observation.World.Sect!=a.World.Sect||e.Observation.World.Gender!=a.World.Gender||e.Observation.World.Camp!=a.World.Camp)throw Bad("visit_character_immutable_role");}
    var rewards=a.Rewards.Where(r=>r.QuestId==state.QuestId).ToArray();if(rewards.Length!=(state.Phase==QuestPhase.Completed?1:0))throw Bad("guide_reward_phase");foreach(var r in rewards)if(r.InstanceId!=state.InstanceId||r.SourceSha256!=q.SourceSha256||r.Experience!=q.Experience||r.ReceiptId!=Reward(a,q,state))throw Bad("guide_reward_identity");
   }
   if(a.GuideVisits.Any(e=>!a.Quests.Any(q=>q.QuestId==e.QuestId&&d.Get(q.QuestId).Primitive=="Guide"))||a.Rewards.Any(r=>!a.Quests.Any(q=>q.QuestId==r.QuestId))||a.Deaths.Any(e=>d.Get(e.QuestId).Primitive!="Kill"))throw Bad("orphan_or_wrong_primitive");_=a.TotalEarned;

@@ -18,8 +18,8 @@ public partial class NewConfiguredWorldMain
    ordinaryLife.State is not{Hp:>0} life||!ordinaryLife.CanAct||life.Scope.CharacterId!=admitted.CharacterId||life.Scope.ConnectionGeneration!=admitted.ConnectionGeneration)return null;
   return new(admitted.Transport,admitted.TransportGeneration,generation,admitted.ConnectionGeneration,world,admitted.CharacterId,life.LifeSequence,row.DisplayOwner,life.Scope);
  }
- private bool GuideDestinationAvailable(NewSourceTaskTrackerSnapshot row)=>row is{QuestId:1206,Phase:"Active"}&&taskTrackerAdapter?.IsCurrent(row)==true&&
-  defaultGenericNegotiated&&defaultGuide1206Binding is{} binding&&binding.GuideDefinitions.Length==1&&position is{} p&&p.ClientMapId==binding.GuideDefinitions[0].Target.MapId&&
+ private bool GuideDestinationAvailable(NewSourceTaskTrackerSnapshot row)=>row is{Phase:"Active"}&&taskTrackerAdapter?.IsCurrent(row)==true&&
+  defaultGenericNegotiated&&defaultGuide1206Binding is{} binding&&NewReviewedGuideClientSelection.Resolve(binding,row.QuestId,row.DefinitionSourceSha256) is{} definition&&position is{} p&&p.ClientMapId==definition.Target.MapId&&
   NpcApproachAdmitted&&OrdinaryLifeWorldCurrent&&ordinaryLife.CanAct&&!DefaultGenericMutationUnknown&&!NpcApproachModalOpen&&!InventoryOpen&&
   !travelSent&&pendingPortal is null&&npcClient.Pending is null&&GuideDestinationOwner(row) is not null;
  private bool CanGuideDestination(NewSourceTaskTrackerSnapshot row)=>DefaultGuide1206Context is{CanInteract:true}&&
@@ -30,7 +30,7 @@ public partial class NewConfiguredWorldMain
   // Retire old local interactions before capturing the new single ordinary Move.
   CloseNpc();CancelClickAttack();pendingPortal=null;
   if(!CanGuideDestination(row)||position is null||map is null||defaultGuide1206Binding is null||GuideDestinationOwner(row) is not{} owner)return;
-  if(!map.TryConfiguredGuideDestination(defaultGuide1206Binding,position,out var plan))
+  if(!map.TryConfiguredGuideDestination(defaultGuide1206Binding,row.QuestId,row.DefinitionSourceSha256,position,out var plan))
   {status.Text="任务地点没有当前同地图合法有界路线，或已在准确终点；未移动、未核验或提交任务。";return;}
   var issued=guideDestination.Begin(owner,position,plan,true);if(issued is null)return;guideDestinationRow=row;
   queuedMove=(issued.Request.TargetX,issued.Request.TargetZ);FlushMove();
@@ -50,7 +50,7 @@ public partial class NewConfiguredWorldMain
   ReferenceEquals(ordinaryMotionActor,hero)&&ordinaryMotionActor is not null&&GodotObject.IsInstanceValid(ordinaryMotionActor)&&ordinaryMotionActor.AuthoritativeMotionArrivedAt(motionOwner,p.Revision,p.X,p.Z);
  private void RefreshGuideDestinationLedger()
  {
-  if(taskTrackerAdapter?.Current is not{QuestId:1206,Phase:"Active"} row||position is not{} p||GuideDestinationOwner(row) is not{} owner)
+  if(taskTrackerAdapter?.Current is not{Phase:"Active"} row||position is not{} p||GuideDestinationOwner(row) is not{} owner)
   {guideDestinationRead.Retire();return;}
   bool eligible=GuideDestinationAvailable(row)&&commandRevision is null&&queuedMove is null;
   if(guideDestinationRead.TryRequest(owner,defaultGuide1206Binding,p,eligible,GuideDestinationMotionSettled(p),manualLevel.AuthenticatedCharacterId is null))manualLevel.RequestRefresh();

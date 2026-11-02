@@ -1,0 +1,981 @@
+{
+  "status": "ACTUAL_FINITE_SERIES_ENDED_AFTER_GS",
+  "campaign": "guides1209-career3-fresh01",
+  "actualWindows": 17,
+  "successfulThreeGateWindows": 16,
+  "retainedFailedObservationWindows": 1,
+  "combatWindows": 5,
+  "reviveWindows": 2,
+  "windows": [
+    {
+      "phase": "C0",
+      "main": {
+        "passed": true,
+        "seconds": 9.368,
+        "checkCount": 57,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-c0-01/main-result.json",
+          "sha256": "6018a47eef8b51489e91dc6eb2bbd757cea186e023cb24c2d9e6d5937f13e5a1"
+        }
+      },
+      "wire": {
+        "passed": true,
+        "checkCount": 23,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-c0-01/joint-gate.json",
+          "sha256": "228ab7db1a8a5259fec5dc274921cf545553ccad0ebfab934cfe2d0efa12feed"
+        }
+      },
+      "hostExit": 0,
+      "store": {
+        "status": "SIXFRESH_CREATOR_COMPLETE_STORE_PASS",
+        "evidence": {
+          "path": "next-guide1209-store-audit/c0-store-safe-summary.json",
+          "sha256": "f47f55bedd093c2ed4cf6a99b4e00c5628779cdd8c197b11d516570297a7a7d6"
+        },
+        "completeChain": [
+          0,
+          2
+        ],
+        "fullSaveFileCount": 20,
+        "facts": {
+          "quests": [],
+          "rewardCount": 0,
+          "earned": 0
+        },
+        "hp": 100,
+        "lifeSequence": 1,
+        "earned": 0
+      },
+      "freeze": {
+        "path": "next-guide1209-campaign-runtime/C0-runtime-freeze.json",
+        "sha256": "143d80518076cba778bf7cb8f7111cc089855447d6917016535d60ec5e038889"
+      }
+    },
+    {
+      "phase": "C1",
+      "main": {
+        "passed": true,
+        "seconds": 9.64,
+        "checkCount": 41,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-c1-01/main-result.json",
+          "sha256": "b258ab0a8266889a02d97cc4a0ffd277535f4e36e5dc290ccc3be21d2bc9abde"
+        }
+      },
+      "wire": {
+        "passed": true,
+        "checkCount": 27,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-c1-01/joint-gate.json",
+          "sha256": "63e65f2d9635b25cedc9d2a816bf83c5241b6b4c9540506a1db2d245ca06c62c"
+        }
+      },
+      "hostExit": 0,
+      "store": {
+        "status": "SIXFRESH_CREATOR_COMPLETE_STORE_PASS",
+        "evidence": {
+          "path": "next-guide1209-store-audit/c1-store-safe-summary.json",
+          "sha256": "1e0d6c4ed84060641024df6995cdcbd98656e3af7bca005a8428659d87617312"
+        },
+        "completeChain": [
+          0,
+          4
+        ],
+        "fullSaveFileCount": 25,
+        "facts": {
+          "quests": [],
+          "rewardCount": 0,
+          "earned": 0
+        },
+        "hp": 100,
+        "lifeSequence": 1,
+        "earned": 0
+      },
+      "freeze": {
+        "path": "next-guide1209-campaign-runtime/C1-runtime-freeze.json",
+        "sha256": "52dd069067802f82566e885a48a38b487dbe13cd74553d8d7109bdf0857693d5"
+      }
+    },
+    {
+      "phase": "T0",
+      "main": {
+        "passed": true,
+        "seconds": 34.688,
+        "checkCount": 81,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-t0-01/main-result.json",
+          "sha256": "f70f1e2cb34557b3b15fe9ddd21de92b7beb48263b013e629a5a51a755b9d452"
+        }
+      },
+      "wire": {
+        "passed": true,
+        "checkCount": 42,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-t0-01/joint-gate.json",
+          "sha256": "3f263d37b0d6242b38e2757d1c288414d1eab4ff16cc579118346458953194c0"
+        }
+      },
+      "hostExit": 0,
+      "store": {
+        "status": "SIXFRESH_TALK1207_ACCEPT_COMPLETE_STORE_PASS",
+        "evidence": {
+          "path": "next-guide1209-store-audit/t0-store-safe-summary.json",
+          "sha256": "ef651b7ac799824081754999f7fea9c3b272fb5cafef44380bdb17cca6ed2332"
+        },
+        "completeChain": [
+          0,
+          9
+        ],
+        "fullSaveFileCount": 37,
+        "facts": {
+          "quests": [
+            {
+              "questId": 1207,
+              "phase": "Active",
+              "progress": 0
+            }
+          ],
+          "rewardCount": 0,
+          "earned": 0
+        },
+        "hp": 100,
+        "lifeSequence": 1,
+        "earned": 0
+      },
+      "freeze": {
+        "path": "next-guide1209-campaign-runtime/T0-runtime-freeze.json",
+        "sha256": "506abbb0db3264a9e3a9e99a0f45ae5643806a6496a79298a0a93944323b69da"
+      },
+      "actualClassification": "1207_EXPLICIT_ACCEPT_ACTIVE0"
+    },
+    {
+      "phase": "T1",
+      "main": {
+        "passed": true,
+        "seconds": 17.396,
+        "checkCount": 104,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-t1-01/main-result.json",
+          "sha256": "1a67fc5a7fcc945683028739fdd4b21948b0d095327582d7f261f51f92be9976"
+        }
+      },
+      "wire": {
+        "passed": true,
+        "checkCount": 44,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-t1-01/joint-gate.json",
+          "sha256": "b65a7a9f96f363b5093df5cf470b133b5a012f31f7f7e564ec3e50c8e16feeae"
+        }
+      },
+      "hostExit": 0,
+      "store": {
+        "status": "SIXFRESH_TALK1207_COMPLETED70_COMPLETE_STORE_PASS",
+        "evidence": {
+          "path": "next-guide1209-store-audit/t1-store-safe-summary.json",
+          "sha256": "1e730912063c78738317ca56f01d34d90848974ecd61b6e47a4fd2493dac28f4"
+        },
+        "completeChain": [
+          0,
+          14
+        ],
+        "fullSaveFileCount": 48,
+        "facts": {
+          "quests": [
+            {
+              "questId": 1207,
+              "phase": "Completed",
+              "progress": 1
+            }
+          ],
+          "rewardCount": 1,
+          "earned": 70
+        },
+        "hp": 100,
+        "lifeSequence": 1,
+        "earned": 70
+      },
+      "freeze": {
+        "path": "next-guide1209-campaign-runtime/T1-runtime-freeze.json",
+        "sha256": "f2d2bbf6eb30857d1c8294073e4bf3eacf2bee4bc0b776d35b24d4c88e1c78d1"
+      },
+      "actualClassification": "1207_EXPLICIT_TALK_ACK_SUBMIT_COMPLETED70"
+    },
+    {
+      "phase": "K0",
+      "main": {
+        "passed": true,
+        "seconds": 12.964,
+        "checkCount": 57,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-k0-01/main-result.json",
+          "sha256": "bc8fea81bbced6a0010a307d6508a85119ec03cf265c094beaf5e620c8de2238"
+        }
+      },
+      "wire": {
+        "passed": false,
+        "checkCount": 43,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-k0-01/joint-gate.json",
+          "sha256": "80966f11798934b691b5b260adf3d5bfb0e4fe5b7244094cf93c347c02b7e78a"
+        }
+      },
+      "hostExit": 0,
+      "store": {
+        "status": "BLOCKED_JOINT_FAIL_STORE_COMPONENTS_VERIFIED_NOT_APPROVED_SOURCE",
+        "evidence": {
+          "path": "next-guide1209-store-audit/k0-blocked-store-summary.json",
+          "sha256": "8c6df554f7d8eeccf361fa3c40f1302f7795aaca9cccc4ba25a185185b33e985"
+        },
+        "completeChain": [
+          0,
+          17
+        ],
+        "fullSaveFileCount": 55,
+        "facts": {
+          "quests": [
+            {
+              "questId": 1207,
+              "phase": "Completed",
+              "progress": 1
+            },
+            {
+              "questId": 1208,
+              "phase": "Active",
+              "progress": 0,
+              "requiredCount": 3
+            }
+          ],
+          "rewardCount": 1,
+          "earned": 70
+        },
+        "hp": 100,
+        "lifeSequence": 1,
+        "earned": 70
+      },
+      "freeze": {
+        "path": "next-guide1209-campaign-runtime/K0-runtime-freeze.json",
+        "sha256": "f99e1213c1d46da739bc048719071aae9d6e5f87b89547efbe33f9b2fc6dd2ca"
+      },
+      "actualClassification": "1208_EXPLICIT_ACCEPT_ACTIVE0"
+    },
+    {
+      "phase": "R0",
+      "main": {
+        "passed": true,
+        "seconds": 13.117,
+        "checkCount": 46,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-r0-01/main-result.json",
+          "sha256": "bc8b2594197de42130e3cba285850d4204d713feb624c2018eaf02f28919eda6"
+        }
+      },
+      "wire": {
+        "passed": true,
+        "checkCount": 34,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-r0-01/joint-gate.json",
+          "sha256": "5bf70ae8780da037a4936af81620027c636215ff433f11afbe271f3a85a8335a"
+        }
+      },
+      "hostExit": 0,
+      "store": {
+        "status": "R0_READONLY_RECONCILIATION_THREE_GATES_PASS_PENDING_ROOT_SERIES_DECISION",
+        "evidence": {
+          "path": "next-guide1209-store-audit/r0-store-safe-summary.json",
+          "sha256": "05f1651049f81043dc0499fadc72b3d092306b0fe1359cd0a45ba31e32330a4f"
+        },
+        "completeChain": [
+          0,
+          19
+        ],
+        "fullSaveFileCount": 60,
+        "facts": {
+          "quests": [
+            {
+              "questId": 1207,
+              "phase": "Completed",
+              "progress": 1
+            },
+            {
+              "questId": 1208,
+              "phase": "Active",
+              "progress": 0,
+              "requiredCount": 3
+            }
+          ],
+          "rewardCount": 1,
+          "earned": 70
+        },
+        "hp": 100,
+        "lifeSequence": 1,
+        "earned": 70
+      },
+      "freeze": {
+        "path": "next-guide1209-campaign-runtime/R0-runtime-freeze.json",
+        "sha256": "b289eaa7e0608547edf2b21ed3a94af989ecc521278d2bbdef66415bff63b1ed"
+      },
+      "actualClassification": "R0_RECONCILED_READONLY"
+    },
+    {
+      "phase": "K1",
+      "main": {
+        "passed": true,
+        "seconds": 18.376,
+        "checkCount": 64,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-k1-01/main-result.json",
+          "sha256": "8374a3477f4ef945e374d1c5b7c0edaa0f2f12c284ac37c85580bb9ea5423ad7"
+        }
+      },
+      "wire": {
+        "passed": true,
+        "checkCount": 38,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-k1-01/joint-gate.json",
+          "sha256": "bf3f917dc6de487c0f8fc0c7e7dd7a8951bd1f8e22a914177bf5c5caea243889"
+        }
+      },
+      "hostExit": 0,
+      "store": {
+        "status": "SIXFRESH_KILL1208_COMBAT_COMPLETE_STORE_PASS",
+        "evidence": {
+          "path": "next-guide1209-store-audit/k1-store-safe-summary.json",
+          "sha256": "da4cd8345dfd0536c2b203033d88ad352dac01d0a6936d5315a1d7d3e7c5daaa"
+        },
+        "completeChain": [
+          0,
+          31
+        ],
+        "fullSaveFileCount": 89,
+        "facts": {
+          "quests": [
+            {
+              "questId": 1207,
+              "phase": "Completed",
+              "progress": 1
+            },
+            {
+              "questId": 1208,
+              "phase": "Active",
+              "progress": 1,
+              "requiredCount": 3
+            }
+          ],
+          "rewardCount": 1,
+          "earned": 70
+        },
+        "hp": 50,
+        "lifeSequence": 1,
+        "earned": 70
+      },
+      "freeze": {
+        "path": "next-guide1209-campaign-runtime/K1-runtime-freeze.json",
+        "sha256": "464a864079ae5345e8a9b63021393217377429770a8a104717296bcc1050cee9"
+      },
+      "actualClassification": "KILL_CONFIRMED"
+    },
+    {
+      "phase": "K2",
+      "main": {
+        "passed": true,
+        "seconds": 17.024,
+        "checkCount": 59,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-k2-01/main-result.json",
+          "sha256": "55c62ca8596bb496841c54b66823c9f9a02768509ef8293279b5bff2b6a3601a"
+        }
+      },
+      "wire": {
+        "passed": true,
+        "checkCount": 38,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-k2-01/joint-gate.json",
+          "sha256": "d12f4ed3d2605f1ef3c354f34b436cfdc48e84e80dfc511db990dd24d17df630"
+        }
+      },
+      "hostExit": 0,
+      "store": {
+        "status": "SIXFRESH_KILL1208_COMBAT_COMPLETE_STORE_PASS",
+        "evidence": {
+          "path": "next-guide1209-store-audit/k2-store-safe-summary.json",
+          "sha256": "eb977be488818a964c5eee803dccf6df9748a5adfd44f5d9a7501b776a84fce5"
+        },
+        "completeChain": [
+          0,
+          41
+        ],
+        "fullSaveFileCount": 113,
+        "facts": {
+          "quests": [
+            {
+              "questId": 1207,
+              "phase": "Completed",
+              "progress": 1
+            },
+            {
+              "questId": 1208,
+              "phase": "Active",
+              "progress": 1,
+              "requiredCount": 3
+            }
+          ],
+          "rewardCount": 1,
+          "earned": 70
+        },
+        "hp": 0,
+        "lifeSequence": 1,
+        "earned": 70
+      },
+      "freeze": {
+        "path": "next-guide1209-campaign-runtime/K2-runtime-freeze.json",
+        "sha256": "bb2266ca2687b712c867e52ba4966d7ffd71c3fa8a0eca1fee1995efcdbc0ab9"
+      },
+      "actualClassification": "PLAYER_DIED"
+    },
+    {
+      "phase": "KR1",
+      "main": {
+        "passed": true,
+        "seconds": 21.292,
+        "checkCount": 45,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-kr1-01/main-result.json",
+          "sha256": "d2250e3656c7864fc3051fdeda30cf5be060d941a28e8c7c0831379d9b85a02b"
+        }
+      },
+      "wire": {
+        "passed": true,
+        "checkCount": 33,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-kr1-01/joint-gate.json",
+          "sha256": "9242fc300609c7d9526029a372467e8d6112a54c13e9834503a629b209c09474"
+        }
+      },
+      "hostExit": 0,
+      "store": {
+        "status": "SIXFRESH_KILL1208_REVIVE_COMPLETE_STORE_PASS",
+        "evidence": {
+          "path": "next-guide1209-store-audit/kr1-store-safe-summary.json",
+          "sha256": "d25fa3794b5bc4b10f853fd652f78e9b529b1685c99a06c5775455996ee8ac42"
+        },
+        "completeChain": [
+          0,
+          45
+        ],
+        "fullSaveFileCount": 123,
+        "facts": {
+          "quests": [
+            {
+              "questId": 1207,
+              "phase": "Completed",
+              "progress": 1
+            },
+            {
+              "questId": 1208,
+              "phase": "Active",
+              "progress": 1,
+              "requiredCount": 3
+            }
+          ],
+          "rewardCount": 1,
+          "earned": 70
+        },
+        "hp": 100,
+        "lifeSequence": 2,
+        "earned": 70
+      },
+      "freeze": {
+        "path": "next-guide1209-campaign-runtime/KR1-runtime-freeze.json",
+        "sha256": "4eeb52eb5c38c10952b8b131cc3010299f7852e5e09e579d1482ab4104594b06"
+      },
+      "actualClassification": "REVIVED_CONFIRMED"
+    },
+    {
+      "phase": "K3",
+      "main": {
+        "passed": true,
+        "seconds": 21.468,
+        "checkCount": 64,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-k3-01/main-result.json",
+          "sha256": "900c94d90f084b8533a3f974cd8c849965f79d2ed01a9cb1cbc31b1a9e84e5dc"
+        }
+      },
+      "wire": {
+        "passed": true,
+        "checkCount": 38,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-k3-01/joint-gate.json",
+          "sha256": "91250367c1c263678031202a4c60995211a894a0a5954f29749f315073186f63"
+        }
+      },
+      "hostExit": 0,
+      "store": {
+        "status": "SIXFRESH_KILL1208_COMBAT_COMPLETE_STORE_PASS",
+        "evidence": {
+          "path": "next-guide1209-store-audit/k3-store-safe-summary.json",
+          "sha256": "6b85c92454b60e954cf0218234ab1616d22849a67e5f4063d6472c423ea92d16"
+        },
+        "completeChain": [
+          0,
+          56
+        ],
+        "fullSaveFileCount": 150,
+        "facts": {
+          "quests": [
+            {
+              "questId": 1207,
+              "phase": "Completed",
+              "progress": 1
+            },
+            {
+              "questId": 1208,
+              "phase": "Active",
+              "progress": 2,
+              "requiredCount": 3
+            }
+          ],
+          "rewardCount": 1,
+          "earned": 70
+        },
+        "hp": 50,
+        "lifeSequence": 2,
+        "earned": 70
+      },
+      "freeze": {
+        "path": "next-guide1209-campaign-runtime/K3-runtime-freeze.json",
+        "sha256": "2438abcb08c6acb571b5fa4e62e96ccfc2a8db243b951e514bb1f2ddf3a00a49"
+      },
+      "actualClassification": "KILL_CONFIRMED"
+    },
+    {
+      "phase": "K4",
+      "main": {
+        "passed": true,
+        "seconds": 18.116,
+        "checkCount": 59,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-k4-01/main-result.json",
+          "sha256": "ff8f088f762228f27df031a4ed1e19344de6b978de5baa188382d90daaca7bfd"
+        }
+      },
+      "wire": {
+        "passed": true,
+        "checkCount": 38,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-k4-01/joint-gate.json",
+          "sha256": "dd2fd250c617ace9eafec9a552066f715d950ad7b4b2d6dddb8e254fe5ce08f8"
+        }
+      },
+      "hostExit": 0,
+      "store": {
+        "status": "SIXFRESH_KILL1208_COMBAT_COMPLETE_STORE_PASS",
+        "evidence": {
+          "path": "next-guide1209-store-audit/k4-store-safe-summary.json",
+          "sha256": "ea82ce3f3dc608f67cfad03edc4e019439a79aae8388243a0cd9e42f0c46796b"
+        },
+        "completeChain": [
+          0,
+          67
+        ],
+        "fullSaveFileCount": 177,
+        "facts": {
+          "quests": [
+            {
+              "questId": 1207,
+              "phase": "Completed",
+              "progress": 1
+            },
+            {
+              "questId": 1208,
+              "phase": "Active",
+              "progress": 2,
+              "requiredCount": 3
+            }
+          ],
+          "rewardCount": 1,
+          "earned": 70
+        },
+        "hp": 0,
+        "lifeSequence": 2,
+        "earned": 70
+      },
+      "freeze": {
+        "path": "next-guide1209-campaign-runtime/K4-runtime-freeze.json",
+        "sha256": "1787d8606a9d607ea8cb2d6dcfb6cf3e72f2cc3b402dbbb8525456ab0bbf7059"
+      },
+      "actualClassification": "PLAYER_DIED"
+    },
+    {
+      "phase": "KR2",
+      "main": {
+        "passed": true,
+        "seconds": 20.557,
+        "checkCount": 45,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-kr2-01/main-result.json",
+          "sha256": "7f22509e3eb17b9bbd288121f74e743c26c412ad5f5c1fc532cfd331c4bfb3c9"
+        }
+      },
+      "wire": {
+        "passed": true,
+        "checkCount": 33,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-kr2-01/joint-gate.json",
+          "sha256": "914b1eba22190108bae2c1b55a99e55878816e5e5ba82a8f6ef333f4650a0011"
+        }
+      },
+      "hostExit": 0,
+      "store": {
+        "status": "SIXFRESH_KILL1208_REVIVE_COMPLETE_STORE_PASS",
+        "evidence": {
+          "path": "next-guide1209-store-audit/kr2-store-safe-summary.json",
+          "sha256": "835b7b716d4cc3606dfc09e4b36fe7a47ed83aa3504c91966887d8797d4057ca"
+        },
+        "completeChain": [
+          0,
+          71
+        ],
+        "fullSaveFileCount": 187,
+        "facts": {
+          "quests": [
+            {
+              "questId": 1207,
+              "phase": "Completed",
+              "progress": 1
+            },
+            {
+              "questId": 1208,
+              "phase": "Active",
+              "progress": 2,
+              "requiredCount": 3
+            }
+          ],
+          "rewardCount": 1,
+          "earned": 70
+        },
+        "hp": 100,
+        "lifeSequence": 3,
+        "earned": 70
+      },
+      "freeze": {
+        "path": "next-guide1209-campaign-runtime/KR2-runtime-freeze.json",
+        "sha256": "8fe994ebbed7c443b6d2435a195352edded8cd31367b624451e90b71894bab9c"
+      },
+      "actualClassification": "REVIVED_CONFIRMED"
+    },
+    {
+      "phase": "K5",
+      "main": {
+        "passed": true,
+        "seconds": 22.74,
+        "checkCount": 64,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-k5-01/main-result.json",
+          "sha256": "5e3b44e6ec6aea58894ab90a64e14e2b1bb98b205a6f34bcaa4aab7c19ab3881"
+        }
+      },
+      "wire": {
+        "passed": true,
+        "checkCount": 38,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-k5-01/joint-gate.json",
+          "sha256": "249087b960ec8686ed8f219b72cf8996d8913ac2ab6f31a9dc11a7c8792bd312"
+        }
+      },
+      "hostExit": 0,
+      "store": {
+        "status": "SIXFRESH_KILL1208_COMBAT_COMPLETE_STORE_PASS",
+        "evidence": {
+          "path": "next-guide1209-store-audit/k5-store-safe-summary.json",
+          "sha256": "3eae28991eec51c74e981519368239357ba6b9b81695ffe551ce01bce14dcc00"
+        },
+        "completeChain": [
+          0,
+          76
+        ],
+        "fullSaveFileCount": 199,
+        "facts": {
+          "quests": [
+            {
+              "questId": 1207,
+              "phase": "Completed",
+              "progress": 1
+            },
+            {
+              "questId": 1208,
+              "phase": "Ready",
+              "progress": 3,
+              "requiredCount": 3
+            }
+          ],
+          "rewardCount": 1,
+          "earned": 70
+        },
+        "hp": 100,
+        "lifeSequence": 3,
+        "earned": 70
+      },
+      "freeze": {
+        "path": "next-guide1209-campaign-runtime/K5-runtime-freeze.json",
+        "sha256": "1091f6b8e97c236f570f7dafa1ccf524e50a44baf341680155b0ee1c2fa3e66f"
+      },
+      "actualClassification": "KILL_CONFIRMED"
+    },
+    {
+      "phase": "KS",
+      "main": {
+        "passed": true,
+        "seconds": 35.424,
+        "checkCount": 76,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-ks-01/main-result.json",
+          "sha256": "6a39cc47355eb72cf62e2fb6a5262691fe0b64120e3f9757c9c9d2af2ac9faa3"
+        }
+      },
+      "wire": {
+        "passed": true,
+        "checkCount": 41,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-ks-01/joint-gate.json",
+          "sha256": "c86d5f6f577d6bb8944bb79a1667f4ce80a53a8d527327794b9b9ed9fb76e0fd"
+        }
+      },
+      "hostExit": 0,
+      "store": {
+        "status": "SIXFRESH_KILL1208_COMPLETED270_COMPLETE_STORE_PASS",
+        "evidence": {
+          "path": "next-guide1209-store-audit/ks-store-safe-summary.json",
+          "sha256": "635025a845e63da6225e3ce6db5f11efcd5acd32c114b0502d6bcd25cdc22608"
+        },
+        "completeChain": [
+          0,
+          82
+        ],
+        "fullSaveFileCount": 213,
+        "facts": {
+          "quests": [
+            {
+              "questId": 1207,
+              "phase": "Completed",
+              "progress": 1
+            },
+            {
+              "questId": 1208,
+              "phase": "Completed",
+              "progress": 3,
+              "requiredCount": 3
+            }
+          ],
+          "rewardCount": 2,
+          "earned": 270
+        },
+        "hp": 100,
+        "lifeSequence": 3,
+        "earned": 270
+      },
+      "freeze": {
+        "path": "next-guide1209-campaign-runtime/KS-runtime-freeze.json",
+        "sha256": "c29b8a3f0856ae0a3a6e70564687f85bf1876df27526629570041d9620d8a64e"
+      },
+      "actualClassification": "1208_EXPLICIT_SUBMIT_COMPLETED270"
+    },
+    {
+      "phase": "GA",
+      "main": {
+        "passed": true,
+        "seconds": 22.712,
+        "checkCount": 100,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-ga-01/main-result.json",
+          "sha256": "0582935e8fa1abdd30b9192a2b91ed951b5f50b4d6a16a23ac8b27bd6c9486b3"
+        }
+      },
+      "wire": {
+        "passed": true,
+        "checkCount": 44,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-ga-01/joint-gate.json",
+          "sha256": "c2cf4d2c86c2094fcb2c82ecb6c3edc3d5c81e8d7770d8891ff0427378da9fa3"
+        }
+      },
+      "hostExit": 0,
+      "store": {
+        "status": "SIXFRESH_GUIDE1209_GA_COMPLETE_STORE_PASS",
+        "evidence": {
+          "path": "next-guide1209-store-audit/ga-store-safe-summary.json",
+          "sha256": "5eb5127edbe4fb9b12673ab4055b3c0020abd39200b35165c01fb027ac5c30a0"
+        },
+        "completeChain": [
+          0,
+          85
+        ],
+        "fullSaveFileCount": 220,
+        "facts": {
+          "quests": [
+            {
+              "questId": 1207,
+              "phase": "Completed",
+              "progress": 1
+            },
+            {
+              "questId": 1208,
+              "phase": "Completed",
+              "progress": 3,
+              "requiredCount": 3
+            },
+            {
+              "questId": 1209,
+              "phase": "Active",
+              "progress": 0,
+              "requiredCount": 1
+            }
+          ],
+          "rewardCount": 2,
+          "earned": 270
+        },
+        "hp": 100,
+        "lifeSequence": 3,
+        "earned": 270
+      },
+      "freeze": {
+        "path": "next-guide1209-campaign-runtime/GA-runtime-freeze.json",
+        "sha256": "e99b98c0273acfa80e6ab4aeccebb13932c44c86e4013b9bb5f7afcccffecd0e"
+      },
+      "actualClassification": "GUIDE1209_ACTIVE_FROM_NEW_REAL_CHAIN"
+    },
+    {
+      "phase": "GV",
+      "main": {
+        "passed": true,
+        "seconds": 26.413,
+        "checkCount": 61,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-gv-01/main-result.json",
+          "sha256": "c3286b6f635456c062bdf8aa49049e5c7982bca30dbbe4ef13f7c7300978da02"
+        }
+      },
+      "wire": {
+        "passed": true,
+        "checkCount": 37,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-gv-01/joint-gate.json",
+          "sha256": "ef0e46d0879cca808707af65866d2e0bfbdec8edf22fb6b410e7753a03428ed0"
+        }
+      },
+      "hostExit": 0,
+      "store": {
+        "status": "SIXFRESH_GUIDE1209_GV_COMPLETE_STORE_PASS",
+        "evidence": {
+          "path": "next-guide1209-store-audit/gv-store-safe-summary.json",
+          "sha256": "6fc3c96489decbaee41b36c1f57b870ccc849ac07b7213394c2bf4c604b3354c"
+        },
+        "completeChain": [
+          0,
+          89
+        ],
+        "fullSaveFileCount": 229,
+        "facts": {
+          "quests": [
+            {
+              "questId": 1207,
+              "phase": "Completed",
+              "progress": 1
+            },
+            {
+              "questId": 1208,
+              "phase": "Completed",
+              "progress": 3,
+              "requiredCount": 3
+            },
+            {
+              "questId": 1209,
+              "phase": "Ready",
+              "progress": 1,
+              "requiredCount": 1
+            }
+          ],
+          "rewardCount": 2,
+          "earned": 270
+        },
+        "hp": 100,
+        "lifeSequence": 3,
+        "earned": 270
+      },
+      "freeze": {
+        "path": "next-guide1209-campaign-runtime/GV-runtime-freeze.json",
+        "sha256": "851dd583b230490b44278dde303c34fd589bc138eb2d560ad7e38256caa0793f"
+      }
+    },
+    {
+      "phase": "GS",
+      "main": {
+        "passed": true,
+        "seconds": 27.376,
+        "checkCount": 84,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-gs-01/main-result.json",
+          "sha256": "3672926a0b0068319173e246748d93f0a18eaf0795a42e5973c0043985c13510"
+        }
+      },
+      "wire": {
+        "passed": true,
+        "checkCount": 45,
+        "evidence": {
+          "path": "qa-current/guides1209-career3-gs-01/joint-gate.json",
+          "sha256": "8a37ce7531b9894cdb86d866524cd9d66b0c63bafffd38f3ce658579a6c562d3"
+        }
+      },
+      "hostExit": 0,
+      "store": {
+        "status": "SIXFRESH_GUIDE1209_GS_COMPLETE_STORE_PASS",
+        "evidence": {
+          "path": "next-guide1209-store-audit/gs-store-safe-summary.json",
+          "sha256": "7d577a57db994207c5909b8c681c0e3ea9f22b8611d8bf4b7ef8d2f057915021"
+        },
+        "completeChain": [
+          0,
+          93
+        ],
+        "fullSaveFileCount": 238,
+        "facts": {
+          "quests": [
+            {
+              "questId": 1207,
+              "phase": "Completed",
+              "progress": 1
+            },
+            {
+              "questId": 1208,
+              "phase": "Completed",
+              "progress": 3,
+              "requiredCount": 3
+            },
+            {
+              "questId": 1209,
+              "phase": "Completed",
+              "progress": 1,
+              "requiredCount": 1
+            }
+          ],
+          "rewardCount": 3,
+          "earned": 920
+        },
+        "hp": 100,
+        "lifeSequence": 3,
+        "earned": 920
+      },
+      "freeze": {
+        "path": "next-guide1209-campaign-runtime/GS-runtime-freeze.json",
+        "sha256": "539775aa7a238db683bb54fbc0da7173063d137f0d0b1527d18eb313fc4b326a"
+      },
+      "actualClassification": "GUIDE1209_EXPLICIT_SUBMIT_COMPLETED920"
+    }
+  ],
+  "limits": [
+    "K0 wire FAIL remains FAIL. Store component verification is not three-gate success.",
+    "R0 pending summary remains unchanged; explicit root decision and separate approved-source record reopened series.",
+    "Each window used original Main85/engine90 budgets; check counts are actual per-window counts, not coverage of all tasks or skills."
+  ]
+}

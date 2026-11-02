@@ -14,7 +14,7 @@ internal sealed class NewDefaultGenericQuestCoordinator:INewTalkFamilyBackend,G.
  private CombatQuestSnapshot? held;private bool attached,disposed,inStoreCall;private long acknowledgedEpoch;private GenericRootCapability? capability;private NewTalkFamilyNpc? preparedNpc;private long preparedGeneration;
  internal NewDefaultGenericQuestCoordinator(object hostGate,FreshCombatQuestStore actualStore,AggregateLease actualLease,NewTalkFamilyBinding source,NewKillTaskBinding killSource,Func<NewTalkFamilyLiveWorld> trustedWorld,Func<uint,double,double,bool> trustedNativeContains,G.IMonotonicClock time,NewGuide1206Binding? guideSource=null)
  {
-  gate=hostGate;store=actualStore;owner=actualLease;binding=source;killBinding=killSource;guideBinding=guideSource;if(!ReferenceEquals(binding.Deployment,killBinding.Deployment))throw Bad("one_composite_deployment");live=trustedWorld;nativeContains=trustedNativeContains;clock=time;
+  gate=hostGate;store=actualStore;owner=actualLease;binding=source;killBinding=killSource;guideBinding=guideSource;if(!ReferenceEquals(binding.Deployment,killBinding.Deployment)||guideBinding is not null&&!ReferenceEquals(binding.Deployment,guideBinding.Deployment))throw Bad("one_composite_deployment");live=trustedWorld;nativeContains=trustedNativeContains;clock=time;
   lock(gate){held=store.Read();character=held.CharacterId;connection=held.ConnectionGeneration;}
  }
  // The Core belongs to this connection, not a map. Only this method may
@@ -49,13 +49,17 @@ internal sealed class NewDefaultGenericQuestCoordinator:INewTalkFamilyBackend,G.
   {
    CheckOutside();if(guideBinding is null||!attached||acknowledgedEpoch==0)return false;
    held=store.Read();if(held.PlayerLife is not {Hp:>0})return false;
-   var active=held.GenericRoot?.Transaction.After.Quests.SingleOrDefault(x=>x.QuestId==1206);
-   if(active is not {Phase:G.QuestPhase.Active,Progress:0})return false;
-   RequireActualMapOwner();_=HeldWorld();var target=guideBinding.Get(1206).Quest.Guide!;var p=held.Position;
+   // Review-bound definitions, never an arbitrary client quest ID. Immutable careers
+   // make these two source chains mutually exclusive; ambiguity fails closed.
+   var candidates=held.GenericRoot?.Transaction.After.Quests.Where(x=>guideBinding.Contains(x.QuestId)&&x.Phase==G.QuestPhase.Active&&x.Progress==0).ToArray();
+   if(candidates is null||candidates.Length==0)return false;
+   if(candidates.Length!=1)throw Bad("multiple_active_reviewed_guides");
+   var active=candidates[0];uint questId=active.QuestId;
+   RequireActualMapOwner();_=HeldWorld();var target=guideBinding.Get(questId).Quest.Guide!;var p=held.Position;
    double dx=p.X-target.X,dy=p.Y-target.Y,dz=p.Z-target.Z;if(p.MapId!=target.MapId||dx*dx+dy*dy+dz*dz>2.25)return false;
-   G.OperationResult result;try{inStoreCall=true;var cap=store.PrepareGenericGuideVisit(owner,held,1206);result=store.ConfirmGenericGuideVisit(owner,held,cap);}finally{inStoreCall=false;}
+   G.OperationResult result;try{inStoreCall=true;var cap=store.PrepareGenericGuideVisit(owner,held,questId);result=store.ConfirmGenericGuideVisit(owner,held,cap);}finally{inStoreCall=false;}
    if(result.Status!="Applied"||store.IsFaulted)throw Bad("guide_visit_not_acknowledged");
-   held=store.Read();if(held.GenericRoot?.Transaction.After.Quests.Single(x=>x.QuestId==1206).Phase!=G.QuestPhase.Ready)throw Bad("guide_visit_readback");return true;
+   held=store.Read();if(held.GenericRoot?.Transaction.After.Quests.Single(x=>x.QuestId==questId).Phase!=G.QuestPhase.Ready)throw Bad("guide_visit_readback");return true;
   }
  }
  private sealed class View(NewDefaultGenericQuestCoordinator owner,long generation):INewTalkFamilyBackend,INewTalkFamilyCommittedMapView,INewKillTaskBackend,INewKillTaskCommittedMapView
@@ -95,7 +99,7 @@ internal sealed class NewDefaultGenericQuestCoordinator:INewTalkFamilyBackend,G.
  {
   lock(gate)
   {
-   return PrepareBound(observed,questId,action,questId==1206&&guideBinding is not null?guideBinding.RequireSourceNpc(questId,npc):binding.RequireSourceNpc(questId,npc));
+   return PrepareBound(observed,questId,action,guideBinding is not null&&guideBinding.Contains(questId)?guideBinding.RequireSourceNpc(questId,npc):binding.RequireSourceNpc(questId,npc));
   }
  }
  private object PrepareKill(NewTalkFamilyObservation observed,uint questId,G.ActionKind action,G.NpcIdentity npc)

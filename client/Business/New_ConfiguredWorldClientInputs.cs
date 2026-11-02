@@ -39,7 +39,7 @@ public sealed record NewConfiguredWorldClientInputs(NewConfiguredWorldClientOpti
         if(options.All31CombatEnabled&&options.ManualLevelEnabled&&!options.FieldAiEnabled&&!options.PlayerHealthEnabled&&options.GenericDeployment is null&&options.NpcSource is{} npcPath)
         {
             string directory=Path.GetDirectoryName(Path.GetFullPath(npcPath))!;
-            normalGuide=NewGuide1206BindingInput.Compile(ReadOwned(Path.Combine(directory,"ordinary-guide1206-source-deployment.v1.json"),384*1024),npcBytes!,ReadOwned(Path.Combine(directory,"talk-family-source-dialogue.v1.json"),512*1024),ReadOwned(Path.Combine(directory,"talk-kill-source-dialogue.v1.json"),512*1024));
+            normalGuide=NewGuide1206BindingInput.Compile(ReadOwned(Path.Combine(directory,"ordinary-guide1206-1209-source-deployment.v2.json"),384*1024),npcBytes!,ReadOwned(Path.Combine(directory,"talk-family-source-dialogue.v1.json"),512*1024),ReadOwned(Path.Combine(directory,"talk-kill-source-dialogue.v1.json"),512*1024));
             normalComposite=normalGuide.FourTaskPresentation;
         }
         if(source is not null)foreach(var entity in population.Configuration.Entities.Where(e=>e.IsNpc))source.RequireEntity(entity);

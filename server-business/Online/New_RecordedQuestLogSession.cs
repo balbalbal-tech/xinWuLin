@@ -9,23 +9,23 @@ public static class NewRecordedQuestLogProjection
 {
  public static NewRecordedQuestLogRow[] Read(CombatQuestSnapshot snapshot,G.Deployment deployment)
  {
-  if(!deployment.QuestIds.SequenceEqual(new uint[]{1204,1205,1206,1207,1208}))throw Bad();
+  if(!deployment.QuestIds.SequenceEqual(new uint[]{1204,1205,1206,1207,1208,1209}))throw Bad();
   var state=snapshot.GenericRoot?.Transaction.After;
-  if(state is null||state.World is null||state.CharacterId!=snapshot.CharacterId||state.World.CharacterId!=snapshot.CharacterId||state.DeploymentSha256!=deployment.Sha256||state.Quests.IsDefault||state.Deaths.IsDefault||state.Rewards.IsDefault||state.GuideVisits.IsDefault||state.Quests.Length>5||state.Rewards.Length>5||state.GuideVisits.Length>1||state.Quests.Any(q=>q is null)||state.Rewards.Any(r=>r is null)||state.GuideVisits.Any(v=>v is null))throw Bad();
+  if(state is null||state.World is null||state.CharacterId!=snapshot.CharacterId||state.World.CharacterId!=snapshot.CharacterId||state.DeploymentSha256!=deployment.Sha256||state.Quests.IsDefault||state.Deaths.IsDefault||state.Rewards.IsDefault||state.GuideVisits.IsDefault||state.Quests.Length>6||state.Rewards.Length>6||state.GuideVisits.Length>2||state.Quests.Any(q=>q is null)||state.Rewards.Any(r=>r is null)||state.GuideVisits.Any(v=>v is null))throw Bad();
   if(state.Quests.Select(q=>q.QuestId).Distinct().Count()!=state.Quests.Length||state.Quests.Select(q=>q.InstanceId).Distinct().Count()!=state.Quests.Length||state.Quests.Any(q=>!deployment.QuestIds.Contains(q.QuestId)))throw Bad();
   // A receipt or visit without its actual recorded quest is not an empty log.
-  if(state.Rewards.Any(r=>!state.Quests.Any(q=>q.QuestId==r.QuestId&&q.InstanceId==r.InstanceId))||state.GuideVisits.Any(v=>v.QuestId!=1206||!state.Quests.Any(q=>q.QuestId==v.QuestId&&q.InstanceId==v.InstanceId)))throw Bad();
+  if(state.Rewards.Any(r=>!state.Quests.Any(q=>q.QuestId==r.QuestId&&q.InstanceId==r.InstanceId))||state.GuideVisits.Any(v=>v.QuestId is not(1206 or 1209)||!state.Quests.Any(q=>q.QuestId==v.QuestId&&q.InstanceId==v.InstanceId)))throw Bad();
   var rows=new List<NewRecordedQuestLogRow>();
   foreach(var q in state.Quests.OrderBy(q=>q.QuestId))
   {
-   var d=deployment.Get(q.QuestId);string primitive=q.QuestId switch{1204 or 1207=>"Talk",1205 or 1208=>"Kill",1206=>"Guide",_=>throw Bad()};int target=primitive=="Kill"?3:1;
+   var d=deployment.Get(q.QuestId);string primitive=q.QuestId switch{1204 or 1207=>"Talk",1205 or 1208=>"Kill",1206 or 1209=>"Guide",_=>throw Bad()};int target=primitive=="Kill"?3:1;
    if(d.Primitive!=primitive||d.TargetCount!=target||d.Experience<0||q.SourceSha256!=d.SourceSha256||q.InstanceId is not{Length:32}||!q.InstanceId.All(char.IsAsciiHexDigit)||q.AcceptedDeathFloor<0)throw Bad();
    var rewards=state.Rewards.Where(r=>r.QuestId==q.QuestId||r.InstanceId==q.InstanceId).ToArray();
-   if(q.QuestId==1206)
+   if(q.QuestId is 1206 or 1209)
    {
     if(d.Guide is null||d.Experience!=650)throw Bad();
     var visits=state.GuideVisits.Where(v=>v.QuestId==q.QuestId||v.InstanceId==q.InstanceId).ToArray();
-    if(q.Phase==G.QuestPhase.Active){if(!state.GuideVisits.IsEmpty)throw Bad();}
+    if(q.Phase==G.QuestPhase.Active){if(visits.Length!=0)throw Bad();}
     else
     {
      if(visits.Length!=1)throw Bad();var v=visits[0];var at=v.Observation;

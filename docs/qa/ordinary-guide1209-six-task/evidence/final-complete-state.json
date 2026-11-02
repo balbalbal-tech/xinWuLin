@@ -1,0 +1,70 @@
+{
+  "status": "THREE_GATE_COMPLETE_NEW_SIX_CAREER3_1207_1208_1209",
+  "sourceEvidence": {
+    "path": "next-guide1209-store-audit/gs-store-safe-summary.json",
+    "sha256": "7d577a57db994207c5909b8c681c0e3ea9f22b8611d8bf4b7ef8d2f057915021"
+  },
+  "completeChain": [
+    0,
+    93
+  ],
+  "terminalAggregateSha256": "2cfb5b23d96e5fa4193ede097549ffcc6d2efe3d9a278d74a4c56573d207f5da",
+  "fullSaveFileCount": 238,
+  "fullSavePrivateManifestSha256": "28a685e347b7c6605dc6d839e96288f8f95d30e066cba04f7d17b2120469acbc",
+  "facts": {
+    "quests": [
+      {
+        "questId": 1207,
+        "phase": "Completed",
+        "progress": 1
+      },
+      {
+        "questId": 1208,
+        "phase": "Completed",
+        "progress": 3,
+        "requiredCount": 3
+      },
+      {
+        "questId": 1209,
+        "phase": "Completed",
+        "progress": 1,
+        "requiredCount": 1
+      }
+    ],
+    "rewardCount": 3,
+    "earned": 920
+  },
+  "canonicalRewards": [
+    {
+      "questId": 1207,
+      "amount": 70
+    },
+    {
+      "questId": 1208,
+      "amount": 200
+    },
+    {
+      "questId": 1209,
+      "amount": 650
+    }
+  ],
+  "allCanonicalRewardReceiptsVerified": true,
+  "guideVisitReceiptCanonicalVerified": true,
+  "prior1207And1208CanonicalReceiptsByteIdentical": true,
+  "finalHp": 100,
+  "finalPlayerLifeSequence": 3,
+  "finalLevel": 1,
+  "finalMap": 1,
+  "finalOwnedQuantity": 0,
+  "finalEquipped": false,
+  "allSourceFilesByteIdentical": true,
+  "directoryUnchanged": true,
+  "profileAndCredentialFilesByteIdentical": true,
+  "allNewRootFieldsExhaustivelyClassified": true,
+  "noFurtherMainAfterSeriesEnd": true,
+  "limits": [
+    "Private identity/credential/root raw values are excluded from this public summary.",
+    "Level1 is intentional: earning920 is not automatic level upgrade.",
+    "Complete safe remains backed by full local238-file save, source-prefix manifests and raw Main/wire/Store evidence."
+  ]
+}

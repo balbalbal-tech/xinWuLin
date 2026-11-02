@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><AssemblyName>GenericNewQuestCore</AssemblyName><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup><ItemGroup>
+
+<Compile Include="../../qa-current/careers-v2-candidate/server-business/GenericQuestCore/core/*.cs" Exclude="../../qa-current/careers-v2-candidate/server-business/GenericQuestCore/core/Contracts.cs;../../qa-current/careers-v2-candidate/server-business/GenericQuestCore/core/Deployment.cs;../../qa-current/careers-v2-candidate/server-business/GenericQuestCore/core/GuideRootRecovery.cs" />
+<Compile Include="../overlay/server-business/GenericQuestCore/core/*.cs" />
+</ItemGroup></Project>

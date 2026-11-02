@@ -10,12 +10,10 @@ public partial class NewConfiguredWorldMain
  readonly NewConfiguredGuideDestinationReadGate recordedGuideLedger=new();
  object? recordedGuideDisplayOwner;
  NewGuide1206BindingInput? recordedGuideBinding;
- bool IsRecordedGuideLandmark(NewRecordedQuestLogRow row)=>row is{QuestId:1206,Primitive:"Guide",Category:"Accepted",Progress:0,TargetCount:1,RewardReceiptVerified:false,ExecutionEnabled:false}&&
-  defaultGuide1206Binding is{} binding&&binding.GuideDefinitions.Length==1&&binding.GuideDefinitions[0] is{} definition&&definition.QuestId==1206&&row.DefinitionSourceSha256==definition.SourceSha256&&
-  definition.Target==NewGuide1206Policy.Target;
- bool RecordedGuideAtExactTarget()=>defaultGuide1206Binding is{} binding&&position is{} p&&binding.GuideDefinitions.Length==1&&
-  p.ClientMapId==binding.GuideDefinitions[0].Target.MapId&&p.X==binding.GuideDefinitions[0].Target.X&&p.Z==binding.GuideDefinitions[0].Target.Z&&
-  commandRevision is null&&queuedMove is null&&GuideDestinationMotionSettled(p);
+ NewGuide1206DisplayDefinition? SelectedRecordedGuide()=>taskNavigation.SelectedFact is{} fact?NewReviewedGuideClientSelection.Resolve(defaultGuide1206Binding,fact.QuestId,fact.DefinitionSourceSha256):null;
+ bool IsRecordedGuideLandmark(NewRecordedQuestLogRow row)=>row is{Primitive:"Guide",Category:"Accepted",Progress:0,TargetCount:1,RewardReceiptVerified:false,ExecutionEnabled:false}&&NewReviewedGuideClientSelection.Resolve(defaultGuide1206Binding,row.QuestId,row.DefinitionSourceSha256) is not null;
+ bool RecordedGuideAtExactTarget()=>SelectedRecordedGuide() is{} definition&&position is{} p&&
+  p.ClientMapId==definition.Target.MapId&&p.X==definition.Target.X&&p.Z==definition.Target.Z&&commandRevision is null&&queuedMove is null&&GuideDestinationMotionSettled(p);
  NewConfiguredGuideDestinationOwner? RecordedGuideOwner()
  {
   if(recordedGuideDisplayOwner is null||world is null||RecordedQuestJournalContext is not{} context||ordinaryLife.State is not{Hp:>0} life||!ordinaryLife.CanAct)return null;
@@ -29,7 +27,7 @@ public partial class NewConfiguredWorldMain
   if(!RecordedGuideMayContinue||position is not{} p||map is null||defaultGuide1206Binding is null||commandRevision is not null||queuedMove is not null||!taskNavigation.BeginLandmark())
   {CancelRecordedTaskNavigation();return;}
   recordedGuideDisplayOwner=new();recordedGuideBinding=defaultGuide1206Binding;
-  if(RecordedGuideOwner() is not{} owner||!map.TryConfiguredGuideDestination(recordedGuideBinding,p,out var plan))
+  if(RecordedGuideOwner() is not{} owner||taskNavigation.SelectedFact is not{} selected||!map.TryConfiguredGuideDestination(recordedGuideBinding,selected.QuestId,selected.DefinitionSourceSha256,p,out var plan))
   {CancelRecordedTaskNavigation();status.Text="NEW任务地点没有当前合法有界路线，或已在端点但尚未确认；未伪造行走/到达/进度。";return;}
   var issued=recordedGuideApproach.Begin(owner,p,plan,true);
   if(issued is null){CancelRecordedTaskNavigation();return;}
@@ -46,7 +44,7 @@ public partial class NewConfiguredWorldMain
    else{CancelRecordedTaskNavigation();status.Text="已到任务地点，但进度读取未确认；请显式刷新日志。不会重试移动或任务操作。";}
    return;
   }
-  if(position is not{} p||RecordedGuideOwner() is not{} owner||!ReferenceEquals(recordedGuideBinding,defaultGuide1206Binding))
+  if(position is not{} p||RecordedGuideOwner() is not{} owner||!ReferenceEquals(recordedGuideBinding,defaultGuide1206Binding)||SelectedRecordedGuide() is null)
   {CancelRecordedTaskNavigation();return;}
   bool settled=GuideDestinationMotionSettled(p);
   if(recordedGuideApproach.Observe(owner,recordedGuideBinding,p,RecordedGuideMayContinue,commandRevision is not null||queuedMove is not null,settled))

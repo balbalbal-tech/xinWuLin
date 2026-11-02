@@ -1,0 +1,292 @@
+{
+  "status": "FOCUSED_TESTS_AND_PRESERVED_ATTEMPTS_NOT_MAIN",
+  "tests": [
+    {
+      "lane": "A",
+      "checks": 132,
+      "input": {
+        "path": "next-guide1209-shared/test-inputs01.json",
+        "bytes": 2848,
+        "sha256": "cdc7e74cbf1bc1be6422fb4552c6fa363cf3e4eb924a981ebfe2fb3acc4a237b"
+      },
+      "actualResult": {
+        "path": "qa-current/guide1209-A-source-result01.json",
+        "bytes": 1754,
+        "sha256": "052f3b0983edaa5d1f3124738b86785d9dc7207462080ebab392dbfea02e50ff"
+      },
+      "scope": "Source-linked or pure synthetic tests only; not full production or Main.",
+      "actualCommandInput": null
+    },
+    {
+      "lane": "B",
+      "checks": {
+        "Core": 68,
+        "StoreAPI": 10
+      },
+      "input": {
+        "path": "next-guide1209-store/test-inputs.json",
+        "bytes": 13377,
+        "sha256": "dc538164c7d872a4be62e484d111ddd3d5db816ec56c19434233ea21a906e5b9"
+      },
+      "actualResult": {
+        "path": "qa-current/guide1209-B-source-result04.json",
+        "bytes": 2074,
+        "sha256": "90631859a272da1f25ac48629ff0474aa2fe67a954929f87b4d432bfbeeb8178"
+      },
+      "scope": "Source-linked or pure synthetic tests only; not full production or Main.",
+      "actualCommands": [
+        {
+          "command": [
+            "dotnet",
+            "build",
+            "next-guide1209-store/tests/CoreTests.csproj",
+            "--nologo",
+            "-p:UseSharedCompilation=false",
+            "-m:1",
+            "-nodeReuse:false"
+          ],
+          "cwd": "/workspace/scratch/82170c2f696a/qa-current/guide1209-B-checkpoint04",
+          "exit": 0
+        },
+        {
+          "command": [
+            "dotnet",
+            "next-guide1209-store/tests/bin/CoreTests/Debug/net8.0/CoreTests.dll"
+          ],
+          "cwd": "/workspace/scratch/82170c2f696a/qa-current/guide1209-B-checkpoint04",
+          "exit": 0
+        },
+        {
+          "command": [
+            "dotnet",
+            "build",
+            "next-guide1209-store/tests/StoreApiTests.csproj",
+            "--nologo",
+            "-p:UseSharedCompilation=false",
+            "-m:1",
+            "-nodeReuse:false"
+          ],
+          "cwd": "/workspace/scratch/82170c2f696a/qa-current/guide1209-B-checkpoint04",
+          "exit": 0
+        },
+        {
+          "command": [
+            "dotnet",
+            "next-guide1209-store/tests/bin/StoreApiTests/Debug/net8.0/StoreApiTests.dll",
+            "/workspace/scratch/82170c2f696a/qa-current/guide1209-B-checkpoint04/next-guide1209-store/store-api-run01"
+          ],
+          "cwd": "/workspace/scratch/82170c2f696a/qa-current/guide1209-B-checkpoint04",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "lane": "C",
+      "checks": 22,
+      "input": {
+        "path": "next-guide1209-runtime/C-effective-test-inputs01.json",
+        "bytes": 6322,
+        "sha256": "436cd973e190055f89f75298dda090468cbbca94ce43409a3443f266f0536179"
+      },
+      "actualResult": {
+        "path": "qa-current/guide1209-C-source-result01.json",
+        "bytes": 1954,
+        "sha256": "c7efe121be3c5b2d11022e923aec1c42169e5b2bf39150cfec1b6cd3a8bbe43c"
+      },
+      "scope": "Source-linked or pure synthetic tests only; not full production or Main.",
+      "actualCommands": [
+        {
+          "command": [
+            "dotnet",
+            "build",
+            "next-guide1209-host/tests/Test.csproj",
+            "--nologo",
+            "-p:UseSharedCompilation=false",
+            "-m:1",
+            "-nodeReuse:false",
+            "-p:SharedAssembly=/workspace/scratch/82170c2f696a/qa-current/guide1209-C-checkpoint01/qa-current/careers-v2-candidate/shared/bin/Debug/net8.0/Jianxia2.Shared.dll",
+            "-p:CoreAssembly=/workspace/scratch/82170c2f696a/qa-current/guide1209-C-checkpoint01/qa-current/guide1209-B-checkpoint04/next-guide1209-store/tests/bin/CoreCheck/Debug/net8.0/GenericNewQuestCore.dll"
+          ],
+          "cwd": "/workspace/scratch/82170c2f696a/qa-current/guide1209-C-checkpoint01",
+          "exit": 0
+        },
+        {
+          "command": [
+            "dotnet",
+            "next-guide1209-host/tests/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll",
+            "/workspace/scratch/82170c2f696a/qa-current/guide1209-C-checkpoint01/qa-current/careers-v2-candidate/config/new-configured-world",
+            "/workspace/scratch/82170c2f696a/qa-current/guide1209-C-checkpoint01/next-guide1209-shared/overlay/config/new-configured-world/ordinary-guide1206-1209-source-deployment.v2.json"
+          ],
+          "cwd": "/workspace/scratch/82170c2f696a/qa-current/guide1209-C-checkpoint01",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "lane": "D",
+      "checks": 155,
+      "input": {
+        "path": "next-guide1209-client/test-inputs-wip04.json",
+        "bytes": 7925,
+        "sha256": "75034ce45e22c1e8f9a8ad4c95992d472d7aade6a0d90c418b65b56e887af1c6"
+      },
+      "actualResult": {
+        "path": "qa-current/guide1209-D-source-result01.json",
+        "bytes": 1248,
+        "sha256": "95b78d082c16f31fb8f5b5647d19ffdcb559b7c4808633a8a54535263078ebb3"
+      },
+      "scope": "Source-linked or pure synthetic tests only; not full production or Main.",
+      "actualCommands": [
+        {
+          "command": [
+            "dotnet",
+            "build",
+            "next-guide1209-client/tests/Test.csproj",
+            "--nologo",
+            "-p:UseSharedCompilation=false",
+            "-m:1",
+            "-nodeReuse:false"
+          ],
+          "cwd": "/workspace/scratch/82170c2f696a/qa-current/guide1209-D-checkpoint01",
+          "exit": 0
+        },
+        {
+          "command": [
+            "dotnet",
+            "next-guide1209-client/tests/bin/Debug/net8.0/Test.dll",
+            "/workspace/scratch/82170c2f696a/qa-current/guide1209-D-checkpoint01"
+          ],
+          "cwd": "/workspace/scratch/82170c2f696a/qa-current/guide1209-D-checkpoint01",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "lane": "PowerShell",
+      "checks": {
+        "languageCases": 108,
+        "languageChecks": 1302,
+        "namespaceCases": 4,
+        "namespaceChecks": 25,
+        "sourceChecks": 9
+      },
+      "input": {
+        "path": "next-guide1209-launch-tests/MANIFEST.json",
+        "bytes": 2092,
+        "sha256": "818a8bd6e44bc262db0617cff90addbac0f1681b254772732c8467737180cdcd"
+      },
+      "actualResult": {
+        "path": "qa-current/guide1209-launch-pure-result01.json",
+        "bytes": 2596,
+        "sha256": "33f7a00edbc6e0c35436f4ca5d93ecaac79971ca5164ebea4f74ae33d92a568b"
+      },
+      "scope": "Source-linked or pure synthetic tests only; not full production or Main.",
+      "actualCommands": [
+        {
+          "command": [
+            "/workspace/scratch/82170c2f696a/qa-current/tools/powershell-7.6.9/pwsh",
+            "-NoLogo",
+            "-NoProfile",
+            "-File",
+            "/workspace/scratch/82170c2f696a/qa-current/guide1209-launch-checkpoint01/next-guide1209-launch-tests/Language.Tests.ps1",
+            "-SourceScript",
+            "/workspace/scratch/82170c2f696a/qa-current/guide1209-launch-checkpoint01/next-guide1209-host/overlay/scripts/Start-ConfiguredWorld.ps1",
+            "-ResultPath",
+            "/workspace/scratch/82170c2f696a/qa-current/guide1209-launch-checkpoint01/Language-result.json"
+          ],
+          "cwd": "/workspace/scratch/82170c2f696a/qa-current/guide1209-launch-checkpoint01",
+          "exit": 0
+        },
+        {
+          "command": [
+            "/workspace/scratch/82170c2f696a/qa-current/tools/powershell-7.6.9/pwsh",
+            "-NoLogo",
+            "-NoProfile",
+            "-File",
+            "/workspace/scratch/82170c2f696a/qa-current/guide1209-launch-checkpoint01/next-guide1209-launch-tests/Namespace.Tests.ps1",
+            "-SourceScript",
+            "/workspace/scratch/82170c2f696a/qa-current/guide1209-launch-checkpoint01/next-guide1209-host/overlay/scripts/Start-ConfiguredWorld.ps1",
+            "-ResultPath",
+            "/workspace/scratch/82170c2f696a/qa-current/guide1209-launch-checkpoint01/Namespace-result.json"
+          ],
+          "cwd": "/workspace/scratch/82170c2f696a/qa-current/guide1209-launch-checkpoint01",
+          "exit": 0
+        },
+        {
+          "command": [
+            "python3",
+            "/workspace/scratch/82170c2f696a/qa-current/guide1209-launch-checkpoint01/next-guide1209-launch-tests/SourceClosure.Tests.py",
+            "/workspace/scratch/82170c2f696a/qa-current/guide1209-launch-checkpoint01",
+            "/workspace/scratch/82170c2f696a/qa-current/guide1209-launch-checkpoint01/SourceClosure-result.json"
+          ],
+          "cwd": "/workspace/scratch/82170c2f696a/qa-current/guide1209-launch-checkpoint01",
+          "exit": 0
+        }
+      ]
+    }
+  ],
+  "historyEvidence": {
+    "B": [
+      {
+        "path": "qa-current/guide1209-B-source-result01.json",
+        "bytes": 600,
+        "sha256": "998deb8e2226c4ee0a81fa6f8ace173da1c6dc8141f6e9c706aa9a97ceb3619d"
+      },
+      {
+        "path": "qa-current/guide1209-B-source-result01-input-drift-addendum.json",
+        "bytes": 1104,
+        "sha256": "5701daccdc1f868227a91f32414e4e87eb38fcea5f2e7c628362f3d2a1742fab"
+      },
+      {
+        "path": "qa-current/guide1209-B-source-result02.json",
+        "bytes": 1630,
+        "sha256": "33f4e7886558c3ac270f2ea3ce4cdc1bb6231d9d259824ac9ff1e126b1514c0e"
+      },
+      {
+        "path": "qa-current/guide1209-B-source-result03.json",
+        "bytes": 2076,
+        "sha256": "f237985c39ab21e04efdd5628c05dbebd5bc7d69f7baf2cf08a6aa3734e43f4c"
+      }
+    ],
+    "Dunrun": [
+      {
+        "path": "next-guide1209-client/test-inputs-wip01.json",
+        "bytes": 7313,
+        "sha256": "aad3ecf74d6796d9375dcce33c3acd5b04b1187fa405cf06ed3b9645c95967ef"
+      },
+      {
+        "path": "next-guide1209-client/test-inputs-wip02.json",
+        "bytes": 7453,
+        "sha256": "fc963454e3002a5abb829b48e8f55ab682573a447efdc6a8bc3939a5c1d2e0f8"
+      },
+      {
+        "path": "next-guide1209-client/test-inputs-wip03.json",
+        "bytes": 7646,
+        "sha256": "6298b3d70c4d7b641fe50613fe042bc32d96246e45e569ed44c99d51a94a2cbd"
+      }
+    ],
+    "R0compile": [
+      {
+        "path": "qa-current/guide1209-recovery-r0-probe-small01-build.log.result.json",
+        "bytes": 664,
+        "sha256": "d8345385ff7fa764747b9debc73dfc6c135266bd569919959cb403d49530d8c5"
+      },
+      {
+        "path": "qa-current/guide1209-recovery-r0-probe-small02-build.log.result.json",
+        "bytes": 664,
+        "sha256": "72b0634c521a71c37e5301d0e325c0a378889e7fb6c63cee739862858efc527b"
+      },
+      {
+        "path": "qa-current/guide1209-recovery-r0-probe-small03-build.log.result.json",
+        "bytes": 664,
+        "sha256": "79bbd10a7e1dc30f7edc107312bb212fc088ad97c1032c652a716d858c81dfb7"
+      }
+    ]
+  },
+  "limits": [
+    "A/C/D explicitly linked replacement Shared sources with CS0436 suppression; supporting oldShared36caf is not the new productionShared513eda.",
+    "B01 input drift makes source attribution limited; B02 namespace/reference compile failure; B03 relativepath rejection; B04 only test harness fixes passed without weakening product guard.",
+    "D input01/02/03 UNRUN, input04 actually ran155. R0small01/02 compileFAIL, small03PASS; not production failures.",
+    "Published test files are exact historical bytes, depend on original source/test relative closure and baseline assemblies; reconstruct layout before running. RawMain and save data are not part of this package."
+  ]
+}

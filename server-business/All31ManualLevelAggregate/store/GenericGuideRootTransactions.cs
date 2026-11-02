@@ -75,10 +75,10 @@ public sealed partial class FreshCombatQuestStore
         G.GuideRootObservation observed, uint quest, string instance, string source, G.GuideSourceTarget target)
     {
         if (observed != GuideObservation(before)) throw Conflict("guide_exact_previous_root_required");
-        var definition = deployment.Get(quest);
+        var definition = G.ReviewedGuideDeployment.RequireGuide(deployment, quest);
         var aggregate = before.GenericRoot?.Transaction.After ?? throw Conflict("guide_active_partition_required");
         var accepted = aggregate.Quests.SingleOrDefault(q => q.QuestId == quest);
-        if (quest != 1206 || definition.Primitive != "Guide" || definition.Guide != target ||
+        if (definition.Primitive != "Guide" || definition.Guide != target ||
             definition.SourceSha256 != source || accepted is null || accepted.InstanceId != instance ||
             accepted.SourceSha256 != source || accepted.Phase != G.QuestPhase.Active || accepted.Progress != 0 ||
             aggregate.GuideVisits.Any(v => v.QuestId == quest) || aggregate.CharacterId != before.CharacterId ||

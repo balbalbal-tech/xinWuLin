@@ -1,0 +1,100 @@
+{
+  "status": "NEW_SIX_DOMAIN_SOURCE_AND_ACTUAL_BUILD_EVIDENCE",
+  "productionPins": {
+    "client": "9e59ab87ce0781a830a93e6d6f27f58133d123cc0f7738b50072d3832b26230d",
+    "host": "e04e54213c397798b5e0a5b3b57fd6166edbf234827442bc3f59f2ed3abe52a0",
+    "pairedShared": "513eda06fcf516591d719949a27279b1927db2c353a09ed85ae15a1b67eb2542"
+  },
+  "productionBuildEvidence": {
+    "path": "qa-current/guide1209-full-client01-result-pins.json",
+    "sha256": "9f7921a6f83461535a94c4b8f52cb169cdecc4c010d264e7013061304eda91af"
+  },
+  "sourceCheckpoint": {
+    "path": "qa-current/guides1206-1209-final-source-checkpoint01/MANIFEST.json",
+    "sha256": "3fb782722d9728680443384058bfe401274446de09c3ebae0464873b59a86897"
+  },
+  "independentIdentities": {
+    "path": "qa-current/guide1209-public-identities01.json",
+    "sha256": "d3b7b432c051c6d5dea63d10b538777440cda4df8ffe49269560f549ddd70cd0"
+  },
+  "deploymentSha256": "0ce006bc64bf908133928789113726c9e70028bfc3419c468a52826c52fac4df",
+  "guideBindingIdentity": "5fdffe962d70be180f5aa8ab17a419df572f078cc75d48abb7ccdfb4c06fb0b9",
+  "compiledTaskIds": [
+    1204,
+    1205,
+    1206,
+    1207,
+    1208,
+    1209
+  ],
+  "sourceOverlayFiles": 37,
+  "narrowSourceTests": {
+    "A": 132,
+    "Bcore": 68,
+    "BstoreAPI": 10,
+    "D": 155,
+    "C": 22
+  },
+  "fullBuild": {
+    "hostSeconds": 168.58,
+    "clientSeconds": 97.9,
+    "warnings": 0,
+    "errors": 0
+  },
+  "qaWarnings": {
+    "creator": 1,
+    "talk": 4,
+    "killAccept": 4,
+    "combat": 6,
+    "revive": 6,
+    "killSubmit": 10,
+    "guideAccept": 3,
+    "guideVisit": 3,
+    "guideSubmit": 5,
+    "recoveryR0SuccessfulSmall03": 1
+  },
+  "qaActualCompileEvidence": {
+    "path": "next-guide1209-runtime/eight-family-smallcompile-results01.json",
+    "sha256": "ec72f2f4fc2c928ea24eed78ba28a1dc998779cf9358748948dba45e935e4213"
+  },
+  "codecSyntheticCases": {
+    "lobby": 23,
+    "life": 14,
+    "equipmentAndLegacyGuide": 12,
+    "talk": [
+      11,
+      12
+    ],
+    "kill": 15,
+    "journal": 19,
+    "reviewedGuides1206And1209": 119
+  },
+  "budgets": {
+    "mainSeconds": 85,
+    "engineSeconds": 90,
+    "wrapperSeconds": 300,
+    "smallCompileSeconds": 90,
+    "fullBuildSecondsEach": 300,
+    "groupMiB": 6144,
+    "processMiB": 4096,
+    "diskFloorBytes": 8500000000,
+    "reserveBytes": 100000000,
+    "nativeSeconds": 45,
+    "nativeDistance": 256,
+    "nativeCorners": 4096,
+    "navigationSeconds": 60,
+    "combatPreAttackReserveSeconds": 43,
+    "submitReserveSeconds": 20
+  },
+  "boundaries": [
+    "Fresh six-domain career3 was created normally; no old five-domain root80 import or old920 result reused.",
+    "Same frozen production assemblies across all actual windows; per-family QA compiled only once and fixed14 outputs reused, except preserved R0 compilation failures before successfulsmall03.",
+    "Original K0 failed observer, all prior compilation failures and UNRUN drafts remain separately retained; no relabeling.",
+    "Production factory expected identity began as source-derived projection; actual newC0 directory and world chain independently verified it.",
+    "Combat summary is not a production decoder; actual Client/Host/Store checks supply authority. Life nonce summary exposes presence only.",
+    "PowerShell tests cover Linux pure AST/namespace/config closure, not realWindows launcher or credentials.",
+    "Six configured task definitions and three completed career3 tasks do not mean every exported task or every skill is implemented or accepted.",
+    "Original source NPC export has782unique tasks; this result does not cover all782 or originalGS behavior.",
+    "This series stopped after1209; no subsequent task or skill was automatically executed."
+  ]
+}

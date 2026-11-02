@@ -42,7 +42,7 @@ internal sealed class NewGuide1206ClientCoordinator:INewSourceTaskFormAdapter
  internal void Activate(uint questId,NewConfiguredEntityState selected)
  {
   if(OutcomeUnknown){Notice="任务操作结果未确认；请显式重连读取真实存档，不重复提交。";Changed?.Invoke();return;}
-  if(questId!=1206)throw new InvalidDataException("guide1206_only");
+  if(!NewReviewedGuideTaskPolicy.IsGuide(questId))throw new InvalidDataException("reviewed_guide_only");
   Close(false);if(OutcomeUnknown){Changed?.Invoke();return;}var context=current();var request=state.Inspect(questId,selected);
   if(request is null){Notice="当前角色、地图入场或来源NPC尚未准入。";Changed?.Invoke();return;}
   boundOwner??=context;opened=context;target=selected;Notice="仅核验任务条件；尚未接取或发奖。";Refresh();Send(request);
@@ -108,7 +108,7 @@ internal sealed class NewGuide1206ClientCoordinator:INewSourceTaskFormAdapter
    // Export only after the actual typed reducer admitted the exact Inspect. Never
    // treat HP/death, rendering, an unsolicited packet or a mutation as a fresh read.
    if(!uncertain&&issued.Operation==NewGuide1206Operation.Inspect&&reply.Status is "Snapshot" or "Capability"&&state.Snapshot is{Phase:"Active" or "Ready"} confirmed&&state.Definition is{} d&&CurrentOwner()&&target is{} npc)
-    InspectionConfirmed?.Invoke(new(displayOwner,displayRevision,d.QuestId,confirmed.Phase,d.Title,FormattableString.Invariant($"点击仅回访NPC：{npc.Entity.Name}\n非地点导航，不自动接取或提交。\n上次核验 {confirmed.Phase}，条件进度 {confirmed.Progress}/1。任务地点：地图 {d.Target.MapId}，来源地点 {d.Target.LandmarkId}，源坐标 X={d.Target.X:R} / Z={d.Target.Z:R}。{(confirmed.Phase=="Active"?"请自行前往任务地点，到达仍由服务器核验。":$"上次核验已就绪；请到来源提交NPC：{d.Verifier.Name} 显式核验并提交。")}回访仅重新读取真实进度。")),npc);
+    InspectionConfirmed?.Invoke(new(displayOwner,displayRevision,d.QuestId,confirmed.Phase,d.Title,FormattableString.Invariant($"点击仅回访NPC：{npc.Entity.Name}\n非地点导航，不自动接取或提交。\n上次核验 {confirmed.Phase}，条件进度 {confirmed.Progress}/1。任务地点：地图 {d.Target.MapId}，来源地点 {d.Target.LandmarkId}，源坐标 X={d.Target.X:R} / Z={d.Target.Z:R}。{(confirmed.Phase=="Active"?"请自行前往任务地点，到达仍由服务器核验。":$"上次核验已就绪；请到来源提交NPC：{d.Verifier.Name} 显式核验并提交。")}回访仅重新读取真实进度。")){DefinitionSourceSha256=d.SourceSha256},npc);
    if(!uncertain&&issued.Operation==NewGuide1206Operation.Inspect&&reply.Status is "Snapshot" or "Capability"&&state.Snapshot is{} observed&&observed.Phase is not("Active" or "Ready"))TrackerRetired?.Invoke(observed.QuestId);
    if(!uncertain&&reply.Status=="Committed"&&state.Snapshot is{Phase:"Completed"} completed)TrackerRetired?.Invoke(completed.QuestId);
   }

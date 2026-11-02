@@ -6,6 +6,7 @@ namespace XinWuLin.GenericNewQuest;
 public static class Policy {
  public const string Version="NEW-generic-TalkKill-core-v1-20261026";
  public const string Guide1206Version="NEW-generic-TalkKillGuide1206-fresh-v1-20261030";
+ public const string Guides1206And1209Version="NEW-generic-TalkKillGuides1206-1209-fresh-v2-20261102";
  public static string Hash<T>(T value)=>Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(value))).ToLowerInvariant();
  public static string HashText(string value)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(value))).ToLowerInvariant();
 }

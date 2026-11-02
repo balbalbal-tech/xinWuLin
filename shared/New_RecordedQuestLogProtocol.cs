@@ -5,9 +5,9 @@ namespace Jianxia2.Shared.ConfiguredWorld;
 // NEW recorded-fact observation only. No original GS opcode, task authority or capability.
 public static class NewRecordedQuestLogProtocol
 {
- public const string Mode="NEW-ordinary-recorded-quest-log-readonly-v1";
+ public const string Mode="NEW-ordinary-recorded-quest-log-readonly-v2";
  public const ushort Request=63067,Reply=63068;
- public const int Version=1,MaximumRows=5,MaximumRequestBytes=4096,MaximumReplyBytes=16384,LifetimeMilliseconds=10000;
+ public const int Version=1,MaximumRows=6,MaximumRequestBytes=4096,MaximumReplyBytes=16384,LifetimeMilliseconds=10000;
  private static readonly JsonSerializerOptions Options=new(JsonSerializerDefaults.Web){PropertyNameCaseInsensitive=false,NumberHandling=JsonNumberHandling.Strict,UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,MaxDepth=12};
  public static bool Hex(string? value)=>value is{Length:64}&&value.All(c=>c is >= '0' and <= '9' or >= 'a' and <= 'f');
  private static bool Text(string? value,int max)=>value is{Length:>0}&&value.Length<=max&&!value.Any(char.IsControl);
@@ -17,8 +17,8 @@ public static class NewRecordedQuestLogProtocol
  public static bool SameEntry(NewRecordedQuestLogOwner a,NewRecordedQuestLogOwner b)=>a.CharacterId==b.CharacterId&&a.ConnectionGeneration==b.ConnectionGeneration&&a.MapId==b.MapId&&a.MapEpoch==b.MapEpoch&&a.LifeSequence==b.LifeSequence;
  public static bool RowShape(NewRecordedQuestLogRow? r)
  {
-  if(r is null||r.ExecutionEnabled||r.QuestId is <1204 or >1208||!Hex(r.DefinitionSourceSha256)||!Text(r.Reason,512))return false;
-  string primitive=r.QuestId switch{1204 or 1207=>"Talk",1205 or 1208=>"Kill",1206=>"Guide",_=>""};int count=primitive=="Kill"?3:1;
+  if(r is null||r.ExecutionEnabled||r.QuestId is <1204 or >1209||!Hex(r.DefinitionSourceSha256)||!Text(r.Reason,512))return false;
+  string primitive=r.QuestId switch{1204 or 1207=>"Talk",1205 or 1208=>"Kill",1206 or 1209=>"Guide",_=>""};int count=primitive=="Kill"?3:1;
   if(r.Primitive!=primitive||r.TargetCount!=count)return false;
   return r.Category switch{"Accepted"=>r.Progress>=0&&r.Progress<count&&!r.RewardReceiptVerified,"AwaitingSubmit"=>r.Progress==count&&!r.RewardReceiptVerified,"Completed"=>r.Progress==count&&r.RewardReceiptVerified,"UnsupportedOrUnknown"=>r.Progress==-1&&!r.RewardReceiptVerified,_=>false};
  }

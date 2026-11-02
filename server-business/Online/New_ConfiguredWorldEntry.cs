@@ -19,7 +19,7 @@ public static class NewConfiguredWorldEntry
             QuestStoreDurability.PrepareNewDirectory(parent);
             QuestStoreDurability.SyncDirectory(parent);QuestStoreDurability.SyncDirectory(ancestor);
         }
-        string child=Path.Combine(parent,"ordinary-training-damage-careers-v2");
+        string child=Path.Combine(parent,"ordinary-training-damage-careers-v3-guides1206-1209");
         QuestStoreDurability.EnsureSupportedRoot(child);return child;
     }
     public const string FieldSaveOption="--configured-world-field-save-profile",FieldConfigurationOption="--configured-world-field-ai-config";
@@ -109,7 +109,7 @@ public static class NewConfiguredWorldEntry
         var playerHealthConfiguration=options.PlayerHealthConfiguration is null?null:NewFieldPlayerHealthConfiguration.LoadFile(options.PlayerHealthConfiguration);
         if(playerHealthConfiguration is not null&&(!playerHealthConfiguration.Enabled||playerHealthConfiguration.IsMapOwned!=(mapScopedConfiguration is not null)))throw new InvalidDataException("player_health_configuration_explicit_enable_required_default_off");
         var proactiveConfiguration=options.ProactiveConfiguration is null?null:NewFieldProactiveConfiguration.LoadFile(options.ProactiveConfiguration);
-        var normalGeneric=options.ManualLevelEnabled&&options.GenericTalkMode is null&&fieldConfiguration is null&&prototypeConfiguration is null&&fullRosterConfiguration is null&&mapScopedConfiguration is null?NewDefaultGenericQuestStartup.LoadGuide1206(Path.GetDirectoryName(options.All31Registry!)!,options.NpcSource!):null;
+        var normalGeneric=options.ManualLevelEnabled&&options.GenericTalkMode is null&&fieldConfiguration is null&&prototypeConfiguration is null&&fullRosterConfiguration is null&&mapScopedConfiguration is null?NewDefaultGenericQuestStartup.LoadGuides1206And1209(Path.GetDirectoryName(options.All31Registry!)!,options.NpcSource!):null;
         if(options.CharacterDirectoryEnabled)
         {
             if(normalGeneric is null||npcSource is null)throw new InvalidDataException("character_directory_normal_sources_required");

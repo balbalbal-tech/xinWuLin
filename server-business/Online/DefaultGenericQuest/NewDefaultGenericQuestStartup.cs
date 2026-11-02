@@ -19,10 +19,10 @@ internal sealed class NewDefaultGenericQuestStartup
   using var gd=JsonDocument.Parse(input.DeploymentJson);var full=G.Deployment.Load(input.DeploymentJson.ToArray(),input.DeploymentIdentity,gd.RootElement.GetProperty("registrySha256").GetString()!);
   Binding=NewTalkFamilyBinding.CompileComposite(four,original).WithGuide1206(full);KillBinding=NewKillTaskBinding.CompileComposite(four,original).WithGuide1206(full);GuideBinding=new(input,full);Identity=input.Identity;
  }
- internal static NewDefaultGenericQuestStartup LoadGuide1206(string configurationDirectory,string npcSourcePath)
+ internal static NewDefaultGenericQuestStartup LoadGuides1206And1209(string configurationDirectory,string npcSourcePath)
  {
   if(!Path.IsPathFullyQualified(configurationDirectory))throw new InvalidDataException("default_guide1206_absolute_configuration");
-  return new(NewGuide1206BindingInput.Compile(Read(Path.Combine(configurationDirectory,"ordinary-guide1206-source-deployment.v1.json"),384*1024),Read(npcSourcePath,1024*1024),Read(Path.Combine(configurationDirectory,"talk-family-source-dialogue.v1.json"),512*1024),Read(Path.Combine(configurationDirectory,"talk-kill-source-dialogue.v1.json"),512*1024)));
+  return new(NewGuide1206BindingInput.Compile(Read(Path.Combine(configurationDirectory,"ordinary-guide1206-1209-source-deployment.v2.json"),384*1024),Read(npcSourcePath,1024*1024),Read(Path.Combine(configurationDirectory,"talk-family-source-dialogue.v1.json"),512*1024),Read(Path.Combine(configurationDirectory,"talk-kill-source-dialogue.v1.json"),512*1024)));
  }
  internal static NewDefaultGenericQuestStartup Load(string configurationDirectory,string npcSourcePath)
  {

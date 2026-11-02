@@ -3,7 +3,8 @@ namespace Jianxia2.Client.UI;
 // Presentation only. Controller creates this after a strict admitted server
 // Inspect reply (Active/Ready only) and binds it to its actual owner. Completed or
 // unaccepted tasks are not tracker rows. No RPC, capability or reward.
-public sealed record NewSourceTaskTrackerSnapshot(object DisplayOwner,long DisplayRevision,uint QuestId,string Phase,string Title,string ConfirmedObjective);
+public sealed record NewSourceTaskTrackerSnapshot(object DisplayOwner,long DisplayRevision,uint QuestId,string Phase,string Title,string ConfirmedObjective)
+{public string DefinitionSourceSha256{get;init;}="";}
 public interface INewSourceTaskTrackerAdapter
 {
  NewSourceTaskTrackerSnapshot? Current{get;}

@@ -33,7 +33,7 @@ public partial class NewSourceTaskTrackerView:Control
    var body=source.Component<Label>("MainTaskInfo")??throw new InvalidDataException("source_tracker_objective");body.Size=new(520,132);body.ClipText=true;body.VerticalAlignment=VerticalAlignment.Top;body.Text="上次核验 · 非实时进度\n"+next.ConfirmedObjective;body.TooltipText=next.ConfirmedObjective;
    var background=source.Component<SourcePrefabImage>("$bg")??throw new InvalidDataException("source_tracker_background");background.Size=new(520,202);
    inspect=source.Bind("template",()=>Request(value,next,own),"SourceTaskTrackerInspect")??throw new InvalidDataException("source_tracker_button");inspect.Position=new(-142,-35);inspect.Size=new(520,202);inspect.TooltipText="前往同地图来源 NPC，真实到达 1.5 范围并完成准入后仅核验任务进度；不会自动接取、提交或发奖。新点击/Esc取消；未知操作仍禁用。";
-   if(next.QuestId==1206&&next.Phase=="Active"&&value is INewSourceTaskDestinationAdapter location)
+   if((next.QuestId is 1206 or 1209)&&next.Phase=="Active"&&value is INewSourceTaskDestinationAdapter location)
    {
     // NEW remapping of retained original [交] text/button, not recovered original
     // navigation semantics. Separate footer lies outside the NPC row hit box.
@@ -57,11 +57,11 @@ public partial class NewSourceTaskTrackerView:Control
  private void Refresh()
  {
   if(inspect is not null)inspect.Disabled=!Current()||issued.TryGetValue(snapshot!,out _)||!adapter!.CanInspect(snapshot!);
-  if(goToLocation is not null)goToLocation.Disabled=!Current()||snapshot is not{QuestId:1206,Phase:"Active"} row||destination is null||!destination.CanGoToLocation(row);
+  if(goToLocation is not null)goToLocation.Disabled=!Current()||snapshot is not{QuestId:1206 or 1209,Phase:"Active"} row||destination is null||!destination.CanGoToLocation(row);
  }
  private void RequestLocation(INewSourceTaskTrackerAdapter expected,INewSourceTaskDestinationAdapter navigation,NewSourceTaskTrackerSnapshot value,long own)
  {
-  if(own!=presentation||!ReferenceEquals(adapter,expected)||!ReferenceEquals(destination,navigation)||!ReferenceEquals(snapshot,value)||!Current()||value is not{QuestId:1206,Phase:"Active"}||goToLocation is not{Disabled:false}||!goToLocation.IsVisibleInTree()||!navigation.CanGoToLocation(value))return;
+  if(own!=presentation||!ReferenceEquals(adapter,expected)||!ReferenceEquals(destination,navigation)||!ReferenceEquals(snapshot,value)||!Current()||value is not{QuestId:1206 or 1209,Phase:"Active"}||goToLocation is not{Disabled:false}||!goToLocation.IsVisibleInTree()||!navigation.CanGoToLocation(value))return;
   // Consume the matching UI event before a receiver can close/change controls.
   goToLocation.AcceptEvent();goToLocation.Disabled=true;navigation.RequestGoToLocation(value);
  }

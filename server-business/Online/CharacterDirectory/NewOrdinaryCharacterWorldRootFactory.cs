@@ -17,9 +17,10 @@ internal sealed class NewOrdinaryCharacterWorldRootFactory:INewCharacterRootFact
  {
   if(!Path.IsPathFullyQualified(policyFile)||!Path.IsPathFullyQualified(registryFile))throw new InvalidDataException("character_factory_absolute_inputs");
   _=catalog.RequirePlayable(start);this.catalog=catalog;this.start=start;this.policyFile=policyFile;this.registryFile=registryFile;population=populationIdentity;npc=npcIdentity;this.startup=startup;this.proximity=proximity;
+  if(startup.GuideBinding is null||!startup.GuideBinding.QuestIds.SequenceEqual(new uint[]{1206,1209})||!startup.Binding.Deployment.QuestIds.SequenceEqual(new uint[]{1204,1205,1206,1207,1208,1209}))throw new InvalidDataException("character_factory_reviewed_six_fresh_only");
   var policy=PinnedPolicy.Load(File.ReadAllBytes(policyFile));
   if(!StringComparer.Ordinal.Equals(OrdinaryGenericFreshCreationPolicy.CareersV2PolicyId,NewOrdinaryCharacterDirectoryContract.CareersV2CreationPolicyId))throw new InvalidDataException("character_factory_creation_policy_pin");
-  var bytes=JsonSerializer.SerializeToUtf8Bytes(new{creationPolicy=NewOrdinaryCharacterDirectoryContract.CareersV2CreationPolicyId,version=1,mode=NewOrdinaryCharacterDirectory.Profile,start,catalog=catalog.IdentitySha256,policy=policy.Sha256,registry=NewConfiguredJsonInput.SemanticIdentity(File.ReadAllBytes(registryFile),32),population,npc,quests=startup.Identity,trainingEquipment=NewTrainingEquipmentProtocol.Mode,trainingPolicy=NewTrainingEquipmentProtocol.PolicySha256,damagePolicy=NewTrainingEquipmentProtocol.DamagePolicySha256});
+  var bytes=JsonSerializer.SerializeToUtf8Bytes(new{creationPolicy=NewOrdinaryCharacterDirectoryContract.CareersV2CreationPolicyId,version=2,guidePolicy=NewGuide1206Policy.Version,mode=NewOrdinaryCharacterDirectory.Profile,start,catalog=catalog.IdentitySha256,policy=policy.Sha256,registry=NewConfiguredJsonInput.SemanticIdentity(File.ReadAllBytes(registryFile),32),population,npc,quests=startup.Identity,trainingEquipment=NewTrainingEquipmentProtocol.Mode,trainingPolicy=NewTrainingEquipmentProtocol.PolicySha256,damagePolicy=NewTrainingEquipmentProtocol.DamagePolicySha256});
   Identity=Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
  }
  public NewCharacterRootDescriptor Create(string directory,OrdinaryGenericFreshCreationPolicy creation)

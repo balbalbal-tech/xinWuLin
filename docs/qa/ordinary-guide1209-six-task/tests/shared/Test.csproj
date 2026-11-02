@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><NoWarn>$(NoWarn);0436</NoWarn><SharedAssembly Condition="'$(SharedAssembly)'==''">../../qa-current/careers-v2-candidate/shared/bin/Debug/net8.0/Jianxia2.Shared.dll</SharedAssembly></PropertyGroup><ItemGroup>
+<Reference Include="Jianxia2.Shared"><HintPath>$(SharedAssembly)</HintPath></Reference>
+<Compile Include="../overlay/shared/New_ReviewedGuideTaskPolicy.cs" Link="Policy.cs"/>
+<Compile Include="../overlay/shared/New_Guide1206BindingInput.cs" Link="Binding.cs"/>
+<Compile Include="../overlay/shared/New_ConfiguredGuide1206Protocol.cs" Link="Protocol.cs"/>
+<Compile Include="../overlay/shared/New_RecordedQuestLogProtocol.cs" Link="Journal.cs"/>
+</ItemGroup></Project>

@@ -42,12 +42,12 @@ public partial class NewConfiguredWorldMain
  }
  private bool TryOpenDefaultGuide1206Choice(string key,NewConfiguredNpcReadResult menu)
  {
-  if(defaultGuide1206Binding is null)return false;var d=defaultGuide1206Binding.GuideDefinitions.Single();
-  bool publisher=key==$"quest:{d.QuestId}:publisher";if(!publisher&&key!=$"quest:{d.QuestId}:verifier")return false;
+  if(defaultGuide1206Binding is null)return false;var matches=defaultGuide1206Binding.GuideDefinitions.Where(x=>key==$"quest:{x.QuestId}:publisher"||key==$"quest:{x.QuestId}:verifier").ToArray();if(matches.Length!=1)return false;var d=matches[0];
+  if(NewReviewedGuideClientSelection.Resolve(defaultGuide1206Binding,d.QuestId,d.SourceSha256) is null)return false;bool publisher=key==$"quest:{d.QuestId}:publisher";
   AdmitDefaultGuide1206Owner();if(BlockDefaultGenericUnknown())return true;
   var source=publisher?d.Publisher:d.Verifier;var target=roster.SingleOrDefault(x=>x.Entity.EntityId==menu.EntityId&&x.Alive&&x.Entity.IsNpc);
-  if(target is null||target.Entity.EntityId!=source.EntityId){status.Text="来源1206任务/NPC不匹配；未发送任务请求。";return true;}
-  if(defaultGuide1206AdmittedOwner is null||!OrdinaryLifeWorldCurrent||!ordinaryLife.CanAct||manualLevel.AuthenticatedCharacterId is null){manualLevel.RequestRefresh();status.Text="等待真实角色、生命与完整入场；未发送1206请求。";return true;}
+  if(target is null||target.Entity.EntityId!=source.EntityId){status.Text="来源Guide任务/NPC不匹配；未发送任务请求。";return true;}
+  if(defaultGuide1206AdmittedOwner is null||!OrdinaryLifeWorldCurrent||!ordinaryLife.CanAct||manualLevel.AuthenticatedCharacterId is null){manualLevel.RequestRefresh();status.Text="等待真实角色、生命与完整入场；未发送Guide请求。";return true;}
   CloseNpc();worldMap.Close();defaultGuide1206View.Activate(d.QuestId,target);return true;
  }
 }
