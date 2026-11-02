@@ -21,7 +21,7 @@ public partial class NewConfiguredWorldMain
   }
  }
  private void CreateKillTask(CanvasLayer canvas)
- {killTaskView=new(){ZIndex=1300};canvas.AddChild(killTaskView);killTaskView.Configure(SendKillTaskRequest,()=>KillTaskContext,id=>roster.SingleOrDefault(x=>x.Entity.EntityId==id&&x.Entity.IsNpc),message=>status.Text=message,id=>killTaskInput?.Preview(id)??"");}
+ {killTaskView=new(){ZIndex=1300};canvas.AddChild(killTaskView);killTaskView.Configure(request=>GuardBusinessSend(()=>SendKillTaskRequest(request)),()=>KillTaskContext,id=>roster.SingleOrDefault(x=>x.Entity.EntityId==id&&x.Entity.IsNpc),message=>status.Text=message,id=>killTaskInput?.Preview(id)??"");}
  private void BindKillTask(NewKillTaskBindingInput? input)
  {ClearKillTaskContact(false);killTaskInput=input is null?null:new(input);killTaskView.Bind(killTaskInput?.Kill);}
  private void ClearKillTaskContact(bool notify)
@@ -39,9 +39,16 @@ public partial class NewConfiguredWorldMain
  }
  private async Task SendKillTaskRequest(NewKillTaskRequest request)
  {
+  using var gracefulCallback=TrackGracefulBusinessCallback();
+  try
+  {
+  RequireGracefulBusinessOpen();
   var transport=connection;var lease=transport.CaptureReceiveLease();int own=generation,outcome=-1;
   await transport.SendPacketObservedAsync(new Packet(NewConfiguredKillTaskTransport.Request,WireJson.Encode(request)),CancellationToken.None,value=>Interlocked.Exchange(ref outcome,(int)value));
   if(Volatile.Read(ref outcome)!=(int)GameConnection.BinaryWriteOutcome.SocketWriteCompleted||own!=generation||!ReferenceEquals(transport,connection)||!transport.IsReceiveGeneration(lease.Generation)||!transport.Connected)throw new IOException("kill_task_write_not_confirmed_no_retry");
+   }
+  catch(Exception gracefulError)
+  {if(gracefulExitStarted)RecordGracefulApplicationFault("callback_SendKillTaskRequest_failed:"+gracefulError.GetType().Name);throw;}
  }
  private bool TryOpenKillTaskChoice(string key)
  {

@@ -53,6 +53,10 @@ public partial class NewConfiguredWorldMain
  }
  private async Task RefreshInventoryRequest()
  {
+  using var gracefulCallback=TrackGracefulBusinessCallback();
+  try
+  {
+  if(RejectGracefulBusinessEntry())return;
   if(!InventoryOpen||InventoryOwner is not{} owner)return;
   var request=inventoryState.Refresh(owner);if(request is null)return;
   var transport=connection;var receive=transport.CaptureReceiveLease();int own=generation,outcome=-1;long window=inventoryWindowGeneration;
@@ -63,8 +67,11 @@ public partial class NewConfiguredWorldMain
    if(Volatile.Read(ref outcome)!=(int)GameConnection.BinaryWriteOutcome.SocketWriteCompleted||!transport.Connected)throw new IOException("inventory_read_write_not_confirmed");
   }
   catch(Exception e)when(NewConfiguredWorldClientInputs.IsRecoverable(e))
-  {if(ReferenceEquals(transport,connection)&&own==generation&&window==inventoryWindowGeneration&&inventoryState.PendingRequestId==request.RequestId&&InventoryOpen){RetireInventory();status.Text="库存读取未完成，请显式重新打开："+e.Message;}}
+  {if(gracefulExitStarted)RecordGracefulApplicationFault("admitted_inventory_send_failed:"+e.GetType().Name);if(ReferenceEquals(transport,connection)&&own==generation&&window==inventoryWindowGeneration&&inventoryState.PendingRequestId==request.RequestId&&InventoryOpen){RetireInventory();status.Text="库存读取未完成，请显式重新打开："+e.Message;}}
   finally{if(ReferenceEquals(transport,connection)&&own==generation&&window==inventoryWindowGeneration&&inventoryState.PendingRequestId==request.RequestId&&InventoryOpen)inventoryView?.Render();}
+   }
+  catch(Exception gracefulError)
+  {if(gracefulExitStarted)RecordGracefulApplicationFault("callback_RefreshInventoryRequest_failed:"+gracefulError.GetType().Name);throw;}
  }
  private void ReceiveInventoryOrOther(NewKillTaskInboundLease captured,Packet packet)
  {

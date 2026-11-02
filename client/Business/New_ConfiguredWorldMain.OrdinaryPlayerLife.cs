@@ -106,6 +106,10 @@ public partial class NewConfiguredWorldMain
  }
  private async Task SendOrdinaryPlayerRevive(NewOrdinaryPlayerLifeRevive request,int own,GameConnection transport,int receive)
  {
+  using var gracefulCallback=TrackGracefulBusinessCallback();
+  try
+  {
+  if(RejectGracefulBusinessEntry())return;
   try
   {
    int outcome=-1;
@@ -116,6 +120,9 @@ public partial class NewConfiguredWorldMain
   }
   catch(Exception e)when(NewConfiguredWorldClientInputs.IsRecoverable(e))
   {if(own==generation&&ReferenceEquals(transport,connection))Fail("NEW普通复活发送未确认："+e.Message);}
+   }
+  catch(Exception gracefulError)
+  {if(gracefulExitStarted)RecordGracefulApplicationFault("callback_SendOrdinaryPlayerRevive_failed:"+gracefulError.GetType().Name);throw;}
  }
  private void TickOrdinaryPlayerLife()
  {

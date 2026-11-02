@@ -1,0 +1,142 @@
+{
+  "status": "TESTED_GRACEFUL_CLOSE_STAGE_RELEASE_EVIDENCE",
+  "coverageClaim": "Graceful-close source and bounded tests plus actual Q0-02 readonly reconciliation only; not all skills/tasks configured or complete.",
+  "productSourceScope": {
+    "changedFiles": 17,
+    "networkingFiles": 2,
+    "mainHookFiles": 15,
+    "buildReferences": [
+      {
+        "path": "next-client-graceful-build-plan/full-host01-result.json",
+        "sha256": "3a2d7be5e417114ed7a305f60274573287030d6ceb72473e362ad76574231066",
+        "bytes": 136208
+      },
+      {
+        "path": "next-client-graceful-build-plan/full-client01-result.json",
+        "sha256": "f46e9677bf71e4e2f3ed4ec3d87b99335ad38c9329de20205c265afb1c8e79a0",
+        "bytes": 137994
+      }
+    ],
+    "oldProductsAndFailuresPreserved": true
+  },
+  "boundedTests": [
+    {
+      "name": "Network lifecycle",
+      "checks": 42,
+      "status": "PASS",
+      "evidence": {
+        "path": "qa-current/graceful-new9aff-network-checkpoint01/result.json",
+        "sha256": "007b0e8f99d9f6a9c5a61285a0767bfe5440a517ac97949437bbebf75c78f8c3",
+        "bytes": 1636
+      },
+      "limits": "Source-linked networking plus actual9aff; includes controlled-stream and loopback TCP. Not Godot business/Store proof."
+    },
+    {
+      "name": "Observer lifecycle",
+      "checks": 19,
+      "status": "PASS",
+      "evidence": {
+        "path": "qa-current/graceful-observer-python-checkpoint02/result.json",
+        "sha256": "43c0ba1955f27acdb6078eec094e9daab50ccca2dcdafd561879e90142591296",
+        "bytes": 2284
+      },
+      "limits": "Python parser/EOF/driver lifecycle tests, not live task completion."
+    },
+    {
+      "name": "Original normal sends",
+      "checks": 10,
+      "status": "PASS",
+      "evidence": {
+        "path": "qa-current/graceful-new9aff-normalwrite-checkpoint01/result.json",
+        "sha256": "844e78a579044280f842c2a9862c95087a31ee126fee9de114c7ba641b69c922",
+        "bytes": 1688
+      },
+      "limits": "Original controlled-stream assertions unchanged; not renderer/Host proof."
+    },
+    {
+      "name": "Loaded-module binding",
+      "checks": 30,
+      "status": "PASS",
+      "evidence": {
+        "path": "qa-current/q0-loaded-module-checkpoint01/result.json",
+        "sha256": "ef1d0a0836dad3abe13711cc6c871104ff60c08f23e28f3d7a4c9e1f854dc1e2",
+        "bytes": 10270
+      },
+      "limits": "CLR stream/path metadata controls; not Godot or in-memory PE SHA."
+    }
+  ],
+  "separateActualObservations": [
+    {
+      "name": "Q0 first attempt",
+      "status": "FAIL_BEFORE_CONNECTION",
+      "newRoots": 0,
+      "evidence": {
+        "path": "next-published-props-graceful-store-audit/q0-failed-store-facts01.json",
+        "sha256": "e051c1dfaf8c5850d4af976f30ea63ddb33b60b5cafe26988e75423d5e0a302a",
+        "bytes": 2561
+      },
+      "limits": "Assembly.Location empty path; full runtime inventory also exceeded consumer budget, discovered separately. Failure preserved."
+    },
+    {
+      "name": "Strict ptrace load-only",
+      "status": "BLOCKED_PERMISSION_DENIED",
+      "evidence": {
+        "path": "qa-current/q0-loaded-module-godot-only01/terminal-receipt.json",
+        "sha256": "cc808b6b8928e0978293c7711dd1808915e42560d6ce268dc7e79ee5f60f56be",
+        "bytes": 741
+      },
+      "limits": "Empty trace is not zero-network evidence. No escalation or replacement network observation claimed."
+    },
+    {
+      "name": "Ordinary Godot module identity only",
+      "status": "PASS_IDENTITY_ONLY",
+      "evidence": {
+        "path": "qa-current/q0-module-identity-only01/terminal-receipt.json",
+        "sha256": "47fb35c477e5fb2aa9c85c813c25ebf5453156422cc9a2ebaa4256ad3c789a23",
+        "bytes": 928
+      },
+      "networkObservation": "UNVERIFIED_PTRACE_DENIED",
+      "limits": "Fixed approved disk PE bytes and public loaded-module metadata; not cryptographic hash of memory PE, not Q0/graceful/task/Store success."
+    },
+    {
+      "name": "Q0 second attempt",
+      "status": "ACTUAL_MAIN_WIRE_STORE_PASS_SOURCE_QUALIFIED",
+      "mainChecks": 61,
+      "mainSeconds": 13.124,
+      "wireChecks": 44,
+      "completeSaveFiles": 60,
+      "terminalRoot": 19,
+      "newRootKinds": [
+        "normalResume",
+        "genericRootResume"
+      ],
+      "journalReads": 1,
+      "taskMutations": 0,
+      "earnedExperience": 70,
+      "taskFacts": [
+        "1207 Completed canonical70 preserved",
+        "1208 Active0/3 preserved, no Accept replay"
+      ],
+      "evidence": {
+        "path": "next-q0-loaded-module-store-audit/q0-store-safe-summary.json",
+        "sha256": "90bd025a3c17f8810d245d81e1173b76b7af2ad9bec1d4c572117a2f2d00de31",
+        "bytes": 5132
+      },
+      "rootSourceQualification": {
+        "path": "next-q0-loaded-module-store-audit/q0-root-approved-source-safe.json",
+        "sha256": "1ff60300766070f005dab29556e6e16c2c400435be79906b4e8c964ec7357f58",
+        "bytes": 5752
+      },
+      "seriesContinuationAllowed": false,
+      "runtimeExecutionAuthorized": false
+    }
+  ],
+  "remainingScope": "New bounded1208 continuation through1209 needs separate source/gate/freeze/root execution approval. No future window or root is prefilled.",
+  "publicationLimits": [
+    "Preparation only: references identify audit records, not permission to upload raw referenced artifacts.",
+    "No raw save, account/character identifier, credentials, nonce, complete private logs or private prefix manifests in this payload.",
+    "Original older17-window task campaign remains a separate historical cohort; no combining XP or reclassifying old K0 FAIL.",
+    "Original worlddb landmark source-row gap and textures metadata limitations remain; no full reconstruction or all782 task execution claim.",
+    "Referenced local evidence is not bundled. Test source relocation and repository reproduction are not claimed by this release."
+  ]
+}

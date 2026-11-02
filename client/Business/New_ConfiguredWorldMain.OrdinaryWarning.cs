@@ -29,7 +29,7 @@ public partial class NewConfiguredWorldMain
  }
  private static NewWarningKey WarningKey(NewOrdinaryWarningIdentity i)=>new(i.WarningSequence,i.AttackerEntityId,i.AttackerGeneration,
   i.Scope.CharacterId,i.LifeSequence,i.Scope.InstanceId+":"+i.Scope.MapEpoch,i.Scope.MapId);
- private bool WarningTransportCurrent(WarningOwner own)=>!exiting&&own.Local==generation&&ReferenceEquals(own.Transport,connection)&&
+ private bool WarningTransportCurrent(WarningOwner own)=>!gracefulExitStarted&&!exiting&&own.Local==generation&&ReferenceEquals(own.Transport,connection)&&
   connection.Connected&&connection.IsReceiveGeneration(own.Receive);
  private WarningOwner? CurrentWarningOwner()
  {
@@ -68,6 +68,9 @@ public partial class NewConfiguredWorldMain
  }
  private async Task SendWarningAck(WarningHeld held)
  {
+  using var gracefulCallback=TrackGracefulBusinessCallback();
+  try
+  {
   if(!WarningEligible(held))return;
   // Scope token cancels an ACK waiting for SendLock. A write already begun cannot
   // be retracted; the later exact cancellation and server final check own that race.
@@ -75,7 +78,11 @@ public partial class NewConfiguredWorldMain
   int outcome=-1;
   await held.Owner.Transport.SendPacketObservedAsync(new Packet(NewConfiguredOrdinaryWarningProtocol.Request,WireJson.Encode(request)),
    held.AckCancellation.Token,x=>Interlocked.Exchange(ref outcome,(int)x));
-  if(Volatile.Read(ref outcome)!=(int)GameConnection.BinaryWriteOutcome.SocketWriteCompleted&&ReferenceEquals(warningHeld,held))RetireOrdinaryWarning();
+  if(Volatile.Read(ref outcome)!=(int)GameConnection.BinaryWriteOutcome.SocketWriteCompleted&&ReferenceEquals(warningHeld,held))
+  {if(gracefulExitStarted)RecordGracefulApplicationFault("admitted_warning_ack_write_not_confirmed");else RetireOrdinaryWarning();}
+   }
+  catch(Exception gracefulError)
+  {if(gracefulExitStarted)RecordGracefulApplicationFault("callback_SendWarningAck_failed:"+gracefulError.GetType().Name);throw;}
  }
  private void RetireOrdinaryWarning(bool sendCancel=true,bool retireSequence=true)
  {
@@ -90,11 +97,20 @@ public partial class NewConfiguredWorldMain
  }
  private async Task<bool> SendWarningCancelAfter(Task<bool> prior,WarningHeld held)
  {
-  if(!await prior||!WarningTransportCurrent(held.Owner))return false;
+  using var gracefulCallback=TrackGracefulBusinessCallback();
+  try
+  {
+  bool priorCompleted=await prior;
+  if(!priorCompleted){if(gracefulExitStarted)RecordGracefulApplicationFault("prior_warning_cancel_not_confirmed");return false;}
+  if(!WarningTransportCurrent(held.Owner)){if(gracefulExitStarted)RecordGracefulApplicationFault("pending_warning_cancel_not_dispatched_before_close");return false;}
   var request=new NewOrdinaryWarningRequest(1,NewConfiguredOrdinaryWarningProtocol.Mode,held.Identity,"VisibilityCancel");int outcome=-1;
   await held.Owner.Transport.SendPacketObservedAsync(new Packet(NewConfiguredOrdinaryWarningProtocol.Request,WireJson.Encode(request)),CancellationToken.None,
    x=>Interlocked.Exchange(ref outcome,(int)x));
+  if(gracefulExitStarted&&Volatile.Read(ref outcome)!=(int)GameConnection.BinaryWriteOutcome.SocketWriteCompleted)RecordGracefulApplicationFault("admitted_warning_cancel_write_not_confirmed");
   return Volatile.Read(ref outcome)==(int)GameConnection.BinaryWriteOutcome.SocketWriteCompleted&&WarningTransportCurrent(held.Owner);
+   }
+  catch(Exception gracefulError)
+  {if(gracefulExitStarted)RecordGracefulApplicationFault("callback_SendWarningCancelAfter_failed:"+gracefulError.GetType().Name);throw;}
  }
  private void RetireOrdinaryWarningSession()
  {RetireOrdinaryWarning();warningNegotiated=false;warningOwner=null;warningSequences.SetOwner(null);}
@@ -105,6 +121,10 @@ public partial class NewConfiguredWorldMain
  }
  private async Task SendWarningFencedTravel(NewConfiguredWorldTravelRequest request)
  {
+  using var gracefulCallback=TrackGracefulBusinessCallback();
+  try
+  {
+  RequireGracefulBusinessOpen();
   // Captured cancellation completion, not SemaphoreSlim waiter ordering, is the fence.
   var pending=warningCancelTail;var transport=connection;int own=generation,receive=transport.CaptureReceiveLease().Generation;
   // BeginLifeTravel has already started the original transaction. Cancellation retires
@@ -113,6 +133,7 @@ public partial class NewConfiguredWorldMain
   void RetireNavigation(){if(navigation!=0&&taskNavigation.Generation==navigation)CancelRecordedTaskNavigation();}
   if(navigation!=0&&!taskNavigation.BeginTravel(request))RetireNavigation();
   bool cancelled=await pending;
+  if(gracefulExitStarted){RecordGracefulApplicationFault("pending_travel_not_dispatched_before_close");return;} // No new travel transaction after the writer fence.
   if(exiting||own!=generation||!ReferenceEquals(transport,connection)||!transport.Connected||!transport.IsReceiveGeneration(receive)||
    !travelSent||position is not{} p||p.MapEpoch!=request.MapEpoch||p.Revision!=request.Revision){RetireNavigation();return;}
   if(!cancelled){Fail("NEW预警取消写入未确认；传送未发送，请显式重连");return;}
@@ -126,5 +147,8 @@ public partial class NewConfiguredWorldMain
   // admitted Position/epoch can advance this continuation; no resend is scheduled.
   try{await transport.SendAsync(NewConfiguredWorldContract.TravelRequest,request);}
   catch{RetireNavigation();throw;}
+   }
+  catch(Exception gracefulError)
+  {if(gracefulExitStarted)RecordGracefulApplicationFault("callback_SendWarningFencedTravel_failed:"+gracefulError.GetType().Name);throw;}
  }
 }

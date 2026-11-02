@@ -33,15 +33,22 @@ public partial class NewConfiguredWorldMain
  {
   // Keep this modal above the existing Manual HUD (Z=900); ordinary UI remains unchanged.
   talkFamilyView=new(){ZIndex=1300};canvas.AddChild(talkFamilyView);
-  talkFamilyView.Configure(SendTalkFamilyRequest,()=>TalkFamilyContext,
+  talkFamilyView.Configure(request=>GuardBusinessSend(()=>SendTalkFamilyRequest(request)),()=>TalkFamilyContext,
    id=>roster.SingleOrDefault(x=>x.Entity.EntityId==id&&x.Entity.IsNpc),message=>status.Text=message);
  }
  private async Task SendTalkFamilyRequest(NewTalkFamilyRequest request)
  {
+  using var gracefulCallback=TrackGracefulBusinessCallback();
+  try
+  {
+  RequireGracefulBusinessOpen();
   var transport=connection;var lease=transport.CaptureReceiveLease();int own=generation,outcome=-1;
   await transport.SendPacketObservedAsync(new Jianxia2.Shared.Packet(NewConfiguredTalkFamily.Request,Jianxia2.Shared.WireJson.Encode(request)),CancellationToken.None,value=>Interlocked.Exchange(ref outcome,(int)value));
   if(Volatile.Read(ref outcome)!=(int)GameConnection.BinaryWriteOutcome.SocketWriteCompleted||own!=generation||!ReferenceEquals(transport,connection)||!transport.IsReceiveGeneration(lease.Generation)||!transport.Connected)
    throw new IOException("talk_family_write_not_confirmed_no_retry");
+   }
+  catch(Exception gracefulError)
+  {if(gracefulExitStarted)RecordGracefulApplicationFault("callback_SendTalkFamilyRequest_failed:"+gracefulError.GetType().Name);throw;}
  }
  private void BindTalkFamily(NewTalkFamilyBindingInput? binding){ClearTalkFamilyEntry();talkFamilyBinding=binding;talkFamilyView.Bind(binding);}
  private void AdmitTalkFamilyJoin(NewConfiguredWorldJoinResult join)

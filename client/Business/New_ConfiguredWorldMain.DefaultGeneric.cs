@@ -26,7 +26,7 @@ public partial class NewConfiguredWorldMain
  private void CreateDefaultGeneric(CanvasLayer canvas)
  {
   defaultGenericView=new();canvas.AddChild(defaultGenericView);
-  defaultGenericView.Configure(SendDefaultGeneric,()=>DefaultGenericContext,id=>roster.SingleOrDefault(x=>x.Entity.EntityId==id&&x.Entity.IsNpc),message=>status.Text=message);CreateDefaultKill(canvas);CreateDefaultGuide1206(canvas);CreateTaskTracker(canvas);
+  defaultGenericView.Configure(request=>GuardBusinessSend(()=>SendDefaultGeneric(request)),()=>DefaultGenericContext,id=>roster.SingleOrDefault(x=>x.Entity.EntityId==id&&x.Entity.IsNpc),message=>status.Text=message);CreateDefaultKill(canvas);CreateDefaultGuide1206(canvas);CreateTaskTracker(canvas);
  }
  private void BindDefaultGeneric(NewKillTaskBindingInput? input,NewGuide1206BindingInput? guideInput)
  {if(guideInput is not null&&guideInput.FourTaskPresentation.Identity!=input?.Identity)throw new InvalidDataException("default_guide1206_projection_identity");BindDefaultGuide1206(guideInput);RetireTaskTracker();defaultGenericNegotiated=false;defaultComposite=input is null?null:new(input);defaultGenericBinding=defaultComposite?.Talk;defaultGenericView.Bind(defaultGenericBinding);defaultKillOpenedOwner=null;defaultKillView.Bind(defaultComposite?.Kill);}
@@ -38,11 +38,18 @@ public partial class NewConfiguredWorldMain
  }
  private async Task SendDefaultGeneric(NewTalkFamilyRequest request)
  {
+  using var gracefulCallback=TrackGracefulBusinessCallback();
+  try
+  {
+  RequireGracefulBusinessOpen();
   if(!defaultGenericNegotiated||defaultGenericBinding is null||request.BindingIdentity!=defaultGenericBinding.Identity)throw new InvalidOperationException("normal_generic_not_negotiated");
   var transport=connection;var lease=transport.CaptureReceiveLease();int own=generation,outcome=-1;
   await transport.SendPacketObservedAsync(new Jianxia2.Shared.Packet(NewConfiguredTalkFamily.Request,Jianxia2.Shared.WireJson.Encode(request)),CancellationToken.None,value=>Interlocked.Exchange(ref outcome,(int)value));
   if(Volatile.Read(ref outcome)!=(int)GameConnection.BinaryWriteOutcome.SocketWriteCompleted||own!=generation||!ReferenceEquals(transport,connection)||!transport.IsReceiveGeneration(lease.Generation)||!transport.Connected)
    throw new IOException("normal_generic_write_outcome_not_confirmed");
+   }
+  catch(Exception gracefulError)
+  {if(gracefulExitStarted)RecordGracefulApplicationFault("callback_SendDefaultGeneric_failed:"+gracefulError.GetType().Name);throw;}
  }
  private bool TryOpenDefaultGenericChoice(string key)
  {

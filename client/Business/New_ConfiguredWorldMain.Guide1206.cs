@@ -11,7 +11,7 @@ public partial class NewConfiguredWorldMain
  private string? DefaultGenericOwnedIdentity=>defaultGuide1206Binding?.Identity??defaultComposite?.Composite.Identity;
  private NewGuide1206ClientContext? DefaultGuide1206Context=>DefaultGenericContext is{} c?new(c.Transport,c.TransportGeneration,c.CharacterId,c.ConnectionGeneration,c.Position,c.CanInteract):null;
  private void CreateDefaultGuide1206(CanvasLayer canvas)
- {defaultGuide1206View=new();canvas.AddChild(defaultGuide1206View);defaultGuide1206View.Configure(SendDefaultGuide1206,()=>DefaultGuide1206Context,id=>roster.SingleOrDefault(x=>x.Entity.EntityId==id&&x.Entity.IsNpc),message=>status.Text=message);}
+ {defaultGuide1206View=new();canvas.AddChild(defaultGuide1206View);defaultGuide1206View.Configure(request=>GuardBusinessSend(()=>SendDefaultGuide1206(request)),()=>DefaultGuide1206Context,id=>roster.SingleOrDefault(x=>x.Entity.EntityId==id&&x.Entity.IsNpc),message=>status.Text=message);}
  private void BindDefaultGuide1206(NewGuide1206BindingInput? source)
  {
   // Input parsing is not authentication. In particular it cannot clear an old
@@ -28,10 +28,17 @@ public partial class NewConfiguredWorldMain
  }
  private async Task SendDefaultGuide1206(NewGuide1206Request request)
  {
+  using var gracefulCallback=TrackGracefulBusinessCallback();
+  try
+  {
+  RequireGracefulBusinessOpen();
   if(!defaultGenericNegotiated||defaultGuide1206Binding is null||request.BindingIdentity!=defaultGuide1206Binding.Identity||DefaultGuide1206Context is not{} current||defaultGuide1206AdmittedOwner is not{} admitted||!SameGuideOwner(admitted,current))throw new InvalidOperationException("default_guide1206_not_admitted");
   var transport=connection;var lease=transport.CaptureReceiveLease();int own=generation,outcome=-1;
   await transport.SendPacketObservedAsync(new Packet(NewConfiguredGuide1206.Request,WireJson.Encode(request)),CancellationToken.None,value=>Interlocked.Exchange(ref outcome,(int)value));
   if(Volatile.Read(ref outcome)!=(int)GameConnection.BinaryWriteOutcome.SocketWriteCompleted||own!=generation||!ReferenceEquals(transport,connection)||!transport.IsReceiveGeneration(lease.Generation)||!transport.Connected)throw new IOException("default_guide1206_write_outcome_not_confirmed");
+   }
+  catch(Exception gracefulError)
+  {if(gracefulExitStarted)RecordGracefulApplicationFault("callback_SendDefaultGuide1206_failed:"+gracefulError.GetType().Name);throw;}
  }
  private void ReceiveDefaultGuide1206(Packet packet)
  {

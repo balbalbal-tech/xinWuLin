@@ -5,7 +5,7 @@ using Jianxia2.Shared;
 namespace Jianxia2.Client.Networking;
 
 /// <summary>A real bounded TCP connection. All Godot state changes happen when the main thread drains these queues.</summary>
-public sealed class GameConnection : IDisposable
+public sealed partial class GameConnection : IDisposable
 {
     private readonly Func<long> _milliseconds;
     private readonly ConditionalWeakTable<Packet, ReceiveStamp> _receiveStamps = new();
@@ -75,7 +75,7 @@ public sealed class GameConnection : IDisposable
     }
     public async Task<bool> ConnectAsync(string host,int port)
     {
-        int generation;TcpClient client;CancellationTokenSource cancel;Stream connectedStream;IDisposable connectedOwner;
+        int generation;TcpClient client;CancellationTokenSource cancel;Stream connectedStream;IDisposable connectedOwner;GenerationWrites writes;
         lock(_lifecycleGate)
         {
             Disconnect(false);generation=Interlocked.Increment(ref _generation);
@@ -93,8 +93,9 @@ public sealed class GameConnection : IDisposable
                 if(generation!=_generation){client.Dispose();return false;}
                 _stream=connectedStream=client.GetStream();_transportOwner=connectedOwner=new OwnedTransportOwner(client);
                 Volatile.Write(ref _closeReason,"connected");
+                _writes=writes=new GenerationWrites(generation,connectedStream,cancel,client);
             }
-            _=ReadLoopAsync(connectedStream,connectedOwner,cancel,generation);
+            _=ReadLoopAsync(connectedStream,connectedOwner,cancel,generation,writes);
             return true;
         }
         catch(Exception e) when(e is SocketException or IOException or OperationCanceledException or TimeoutException or ObjectDisposedException)
@@ -107,7 +108,7 @@ public sealed class GameConnection : IDisposable
     internal void AttachOwnedStream(Stream transport)
     {
         ArgumentNullException.ThrowIfNull(transport);
-        CancellationTokenSource cancel;int generation;IDisposable owner;
+        CancellationTokenSource cancel;int generation;IDisposable owner;GenerationWrites writes;
         lock(_lifecycleGate)
         {
             lock(_ownedStreams){if(_ownedStreams.TryGetValue(transport,out _))throw new InvalidOperationException("transport_already_owned");_ownedStreams.Add(transport,new object());}
@@ -115,21 +116,22 @@ public sealed class GameConnection : IDisposable
             owner=new OwnedTransportOwner(transport);
             try{Disconnect(false);}catch{owner.Dispose();throw;}generation=Interlocked.Increment(ref _generation);
             _transportOwner=owner;_stream=transport;_client=null;cancel=new CancellationTokenSource();_cancel=cancel;
+            _writes=writes=new GenerationWrites(generation,transport,cancel,null);
             while(Notices.TryDequeue(out _)){}
             Interlocked.Exchange(ref _lastSentMs,-1);Interlocked.Exchange(ref _lastReceivedMs,-1);
             Volatile.Write(ref _receiveQueuePeak,0);Volatile.Write(ref _closeReason,"connected");
         }
-        _=ReadLoopAsync(transport,owner,cancel,generation);
+        _=ReadLoopAsync(transport,owner,cancel,generation,writes);
     }
-    private async Task ReadLoopAsync(Stream stream,IDisposable owner,CancellationTokenSource cancel,int generation)
+    private async Task ReadLoopAsync(Stream stream,IDisposable owner,CancellationTokenSource cancel,int generation,GenerationWrites writes)
     {
-        string reason="peer_closed";
+        string reason="receive_cancelled";bool cleanEof=false;
         try
         {
             while(!cancel.IsCancellationRequested)
             {
                 var packet=await FrameCodec.ReadAsync(stream,cancel.Token);
-                if(packet is null)break;
+                if(packet is null){reason="peer_closed";cleanEof=true;break;}
                 lock(_lifecycleGate)
                 {
                     if(generation!=_generation)return;
@@ -146,10 +148,11 @@ public sealed class GameConnection : IDisposable
         { if(reason!="receive_queue_full")reason=e is InvalidDataException?"invalid_frame":e is OperationCanceledException?"receive_cancelled":"receive_io_error"; }
         finally
         {
-            try{owner.Dispose();}finally
+            try{owner.Dispose();}catch(Exception){reason="receive_owner_dispose_failed";cleanEof=false;}finally
             {
             lock(_lifecycleGate)
             {
+                CompleteReader(writes,reason,cleanEof);
                 if(generation==_generation && !cancel.IsCancellationRequested)
                 {Volatile.Write(ref _closeReason,reason);cancel.Cancel();Notices.Enqueue("连接已断开，状态与保存结果需重新向服务器确认");}
             }
@@ -158,106 +161,90 @@ public sealed class GameConnection : IDisposable
     }
     public async Task SendAsync<T>(ushort opcode,T value)
     {
-        Stream? stream;CancellationTokenSource? cancel;int generation;
-        lock(_lifecycleGate){stream=_stream;cancel=_cancel;generation=_generation;}
-        if(stream is null || cancel is null || cancel.IsCancellationRequested)return;
-        bool writerHeld=false;
+        var w=AdmitWrite();if(w is null)return;
+        bool writerHeld=false,success=false;
         try
         {
-            await _sendLock.WaitAsync(cancel.Token);writerHeld=true;
-            if(generation!=_generation||cancel.IsCancellationRequested)return;
+            await _sendLock.WaitAsync(w.Cancel.Token);writerHeld=true;
+            if(w.Generation!=_generation||w.Cancel.IsCancellationRequested)return;
             object? outgoing=value;if(value is Versioned v && string.IsNullOrEmpty(v.RequestId))outgoing=v with{RequestId=Guid.NewGuid().ToString("N")};
-            await FrameCodec.WriteJsonAsync(stream,opcode,outgoing,cancel.Token);
-            MarkSent(generation);
+            await FrameCodec.WriteJsonAsync(w.Stream,opcode,outgoing,w.Cancel.Token);
+            MarkSent(w.Generation);success=true;
         }
         catch(Exception e) when(e is IOException or SocketException or OperationCanceledException or ObjectDisposedException)
-        {if(!cancel.IsCancellationRequested)CloseGeneration(generation,"send_io_error","发送失败，连接已关闭");}
-        finally {if(writerHeld)_sendLock.Release();}
+        {MarkWriteFailure(w,"json_write_failed");if(!w.Cancel.IsCancellationRequested)CloseGeneration(w.Generation,"send_io_error","发送失败，连接已关闭");}
+        finally {if(writerHeld)_sendLock.Release();CompleteWrite(w,success);}
     }
-    // Source-shaped binary payload; same connection generation, cancellation and
-    // serialized writer as JSON. Profile/phase admission belongs to the owning
-    // session. Copy caller-owned bytes before any asynchronous wait.
+    // Register before encoding or asynchronous queueing: close includes ALL writers.
     public Task SendPacketAsync(Packet packet, CancellationToken scopeCancellation = default)
     {
-        ArgumentNullException.ThrowIfNull(packet);
-        byte[] frame=FrameCodec.Encode(packet.Opcode,packet.Payload);
-        Stream? stream;CancellationTokenSource? cancel;int generation;
-        lock(_lifecycleGate){stream=_stream;cancel=_cancel;generation=_generation;}
-        return stream is null||cancel is null||cancel.IsCancellationRequested?Task.CompletedTask:
-            SendPacketCoreAsync(stream,cancel,generation,frame,scopeCancellation);
+        GenerationWrites? w;
+        try{w=AdmitWrite();}catch(ConnectionClosingException e){return Task.FromException(e);}
+        if(w is null){ArgumentNullException.ThrowIfNull(packet);_=FrameCodec.Encode(packet.Opcode,packet.Payload);return Task.CompletedTask;}
+        try{ArgumentNullException.ThrowIfNull(packet);var frame=FrameCodec.Encode(packet.Opcode,packet.Payload);return SendPacketCoreAsync(w,frame,scopeCancellation);}
+        catch{CompleteWrite(w,false);throw;}
     }
-    // Optional internal observation. Completion means local socket write only,
-    // never peer receipt/admission. The old public entry allocates no observer.
-    internal enum BinaryWriteOutcome { SocketWriteCompleted, NotConnected, CancelledBeforeWrite, WriteFailed }
+    internal enum BinaryWriteOutcome { SocketWriteCompleted, NotConnected, CancelledBeforeWrite, WriteFailed, Closing }
     internal Task SendPacketObservedAsync(Packet packet,CancellationToken scopeCancellation,Action<BinaryWriteOutcome> observer)
     {
-        ArgumentNullException.ThrowIfNull(packet);
-        byte[] frame=FrameCodec.Encode(packet.Opcode,packet.Payload);
-        Stream? stream;CancellationTokenSource? cancel;int generation;
-        lock(_lifecycleGate){stream=_stream;cancel=_cancel;generation=_generation;}
-        if(stream is null||cancel is null||cancel.IsCancellationRequested)
-        { ObserveBinaryWrite(observer,BinaryWriteOutcome.NotConnected);return Task.CompletedTask; }
-        return SendPacketCoreAsync(stream,cancel,generation,frame,scopeCancellation,observer);
+        GenerationWrites? w;
+        try{w=AdmitWrite();}catch(ConnectionClosingException){ObserveBinaryWrite(observer,BinaryWriteOutcome.Closing);return Task.CompletedTask;}
+        if(w is null){ArgumentNullException.ThrowIfNull(packet);_=FrameCodec.Encode(packet.Opcode,packet.Payload);ObserveBinaryWrite(observer,BinaryWriteOutcome.NotConnected);return Task.CompletedTask;}
+        try{ArgumentNullException.ThrowIfNull(packet);var frame=FrameCodec.Encode(packet.Opcode,packet.Payload);return SendPacketCoreAsync(w,frame,scopeCancellation,observer);}
+        catch{CompleteWrite(w,false);ObserveBinaryWrite(observer,BinaryWriteOutcome.WriteFailed);throw;}
     }
     private static void ObserveBinaryWrite(Action<BinaryWriteOutcome>? observer,BinaryWriteOutcome outcome)
     { if(observer is not null)try{observer(outcome);}catch(Exception){} }
-    private async Task SendPacketCoreAsync(Stream stream,CancellationTokenSource cancel,int generation,byte[] frame,CancellationToken scopeCancellation,Action<BinaryWriteOutcome>? observer=null)
+    private async Task SendPacketCoreAsync(GenerationWrites w,byte[] frame,CancellationToken scopeCancellation,Action<BinaryWriteOutcome>? observer=null)
     {
-        bool writerHeld=false,writeStarted=false;
+        bool writerHeld=false,writeStarted=false,success=false;
         try
         {
-            using var linked = CancellationTokenSource.CreateLinkedTokenSource(cancel.Token, scopeCancellation);
+            using var linked=CancellationTokenSource.CreateLinkedTokenSource(w.Cancel.Token,scopeCancellation);
             await _sendLock.WaitAsync(linked.Token);writerHeld=true;
-            if(generation!=_generation||cancel.IsCancellationRequested||scopeCancellation.IsCancellationRequested)
+            if(w.Generation!=_generation||w.Cancel.IsCancellationRequested||scopeCancellation.IsCancellationRequested)
             {ObserveBinaryWrite(observer,BinaryWriteOutcome.CancelledBeforeWrite);return;}
             writeStarted=true;
-            await stream.WriteAsync(frame,cancel.Token);MarkSent(generation);
+            await w.Stream.WriteAsync(frame,w.Cancel.Token);MarkSent(w.Generation);success=true;
             ObserveBinaryWrite(observer,BinaryWriteOutcome.SocketWriteCompleted);
         }
         catch(Exception e)when(e is IOException or SocketException or OperationCanceledException or ObjectDisposedException)
         {
-            // Scope cancellation is harmless only while waiting for the writer.
-            // Started frames use connection cancellation alone, so later map
-            // retirement cannot excuse a partial-frame failure. Close while
-            // holding the shared writer: no queued JSON/binary/path frame may
-            // start on this stream between failure and connection retirement.
-            if(!cancel.IsCancellationRequested &&
-                (writeStarted || e is not OperationCanceledException || !scopeCancellation.IsCancellationRequested))
-                CloseGeneration(generation,"binary_send_io_error","二进制发送失败，连接已关闭");
+            MarkWriteFailure(w,"binary_write_failed_or_cancelled");
+            if(!w.Cancel.IsCancellationRequested&&(writeStarted||e is not OperationCanceledException||!scopeCancellation.IsCancellationRequested))
+                CloseGeneration(w.Generation,"binary_send_io_error","二进制发送失败，连接已关闭");
             ObserveBinaryWrite(observer,!writeStarted&&e is OperationCanceledException?BinaryWriteOutcome.CancelledBeforeWrite:BinaryWriteOutcome.WriteFailed);
         }
-        finally {if(writerHeld)_sendLock.Release();}
+        finally{if(writerHeld)_sendLock.Release();CompleteWrite(w,success);}
     }
     private readonly object _pathOrder=new();
-    private Task _pathTail=Task.CompletedTask;
-    // Preserve concrete shape and explicit FIFO among path commands/heartbeats.
-    // SemaphoreSlim alone does not promise waiter order. Capture the connection
-    // before queuing so a delayed old command can never enter a new connection.
+    // Preserve FIFO and register before Encode / waiting on a prior path task.
     public Task SendPathAsync(PathWireMessage message)
     {
-        var packet=PathMovementCodec.Encode(message);
-        Stream? stream;CancellationTokenSource? cancel;int generation;
-        lock(_lifecycleGate){stream=_stream;cancel=_cancel;generation=_generation;}
-        if(stream is null||cancel is null||cancel.IsCancellationRequested)return Task.CompletedTask;
-        lock(_pathOrder)return _pathTail=SendPathAfterAsync(_pathTail.IsCompletedSuccessfully?Task.CompletedTask:_pathTail,stream,cancel,generation,packet);
-    }
-    private async Task SendPathAfterAsync(Task prior,Stream stream,CancellationTokenSource cancel,int generation,Packet packet)
-    {
-        await prior;
-        if(generation!=_generation||cancel.IsCancellationRequested)return;
-        bool writerHeld=false;
+        GenerationWrites? w;
+        try{w=AdmitWrite();}catch(ConnectionClosingException e){return Task.FromException(e);}
+        if(w is null){_=PathMovementCodec.Encode(message);return Task.CompletedTask;}
         try
         {
-            await _sendLock.WaitAsync(cancel.Token);writerHeld=true;
-            if(generation==_generation&&!cancel.IsCancellationRequested)
-            {
-                await FrameCodec.WriteAsync(stream,packet.Opcode,packet.Payload,cancel.Token);
-                MarkSent(generation);
-            }
+            var packet=PathMovementCodec.Encode(message);
+            lock(_pathOrder)return w.PathTail=SendPathAfterAsync(w.PathTail,w,packet);
+        }
+        catch{CompleteWrite(w,false);throw;}
+    }
+    private async Task SendPathAfterAsync(Task prior,GenerationWrites w,Packet packet)
+    {
+        bool writerHeld=false,success=false;
+        try
+        {
+            await prior;
+            if(w.Generation!=_generation||w.Cancel.IsCancellationRequested)return;
+            await _sendLock.WaitAsync(w.Cancel.Token);writerHeld=true;
+            if(w.Generation==_generation&&!w.Cancel.IsCancellationRequested)
+            {await FrameCodec.WriteAsync(w.Stream,packet.Opcode,packet.Payload,w.Cancel.Token);MarkSent(w.Generation);success=true;}
         }
         catch(Exception e)when(e is IOException or SocketException or OperationCanceledException or ObjectDisposedException)
-        {if(!cancel.IsCancellationRequested)CloseGeneration(generation,"path_send_io_error","路径发送失败，连接已关闭");}
-        finally {if(writerHeld)_sendLock.Release();}
+        {MarkWriteFailure(w,"path_write_failed");if(!w.Cancel.IsCancellationRequested)CloseGeneration(w.Generation,"path_send_io_error","路径发送失败，连接已关闭");}
+        finally{if(writerHeld)_sendLock.Release();CompleteWrite(w,success);}
     }
     private void MarkSent(int generation)
     { lock(_lifecycleGate)if(generation==_generation)Interlocked.Exchange(ref _lastSentMs,_milliseconds()); }
@@ -275,6 +262,7 @@ public sealed class GameConnection : IDisposable
     {
         lock(_lifecycleGate)
         {
+            RetireGracefulGeneration();
             Interlocked.Increment(ref _generation);
             try{_cancel?.Cancel();}
             finally

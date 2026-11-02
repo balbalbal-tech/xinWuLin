@@ -15,13 +15,20 @@ public partial class NewConfiguredWorldMain
  {if(!DefaultGenericMutationUnknown)return false;status.Text="同一角色的任务操作结果未确认；不能切换任务类型绕过，请显式重连核对。";return true;}
  private NewKillTaskClientContext? DefaultKillContext=>DefaultGenericContext is{} c?new(c.Transport,c.TransportGeneration,c.CharacterId,c.ConnectionGeneration,c.Position,c.CanInteract):null;
  private void CreateDefaultKill(CanvasLayer canvas)
- {defaultKillView=new();canvas.AddChild(defaultKillView);defaultKillView.Configure(SendDefaultKill,()=>DefaultKillContext,id=>roster.SingleOrDefault(x=>x.Entity.EntityId==id&&x.Entity.IsNpc),message=>status.Text=message);}
+ {defaultKillView=new();canvas.AddChild(defaultKillView);defaultKillView.Configure(request=>GuardBusinessSend(()=>SendDefaultKill(request)),()=>DefaultKillContext,id=>roster.SingleOrDefault(x=>x.Entity.EntityId==id&&x.Entity.IsNpc),message=>status.Text=message);}
  private async Task SendDefaultKill(NewKillTaskRequest request)
  {
+  using var gracefulCallback=TrackGracefulBusinessCallback();
+  try
+  {
+  RequireGracefulBusinessOpen();
   if(!defaultGenericNegotiated||defaultComposite is null||request.BindingIdentity!=defaultComposite.Composite.Identity)throw new InvalidOperationException("normal_kill_not_negotiated");
   var transport=connection;var lease=transport.CaptureReceiveLease();int own=generation,outcome=-1;
   await transport.SendPacketObservedAsync(new Packet(NewConfiguredKillTaskTransport.Request,WireJson.Encode(request)),CancellationToken.None,value=>Interlocked.Exchange(ref outcome,(int)value));
   if(Volatile.Read(ref outcome)!=(int)GameConnection.BinaryWriteOutcome.SocketWriteCompleted||own!=generation||!ReferenceEquals(transport,connection)||!transport.IsReceiveGeneration(lease.Generation)||!transport.Connected)throw new IOException("normal_kill_write_outcome_not_confirmed");
+   }
+  catch(Exception gracefulError)
+  {if(gracefulExitStarted)RecordGracefulApplicationFault("callback_SendDefaultKill_failed:"+gracefulError.GetType().Name);throw;}
  }
  private void ReceiveDefaultKill(NewKillTaskInboundLease captured,Packet packet)
  {

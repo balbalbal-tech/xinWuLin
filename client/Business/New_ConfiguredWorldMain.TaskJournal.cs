@@ -51,15 +51,22 @@ public partial class NewConfiguredWorldMain
  }
  async Task SendRecordedQuestJournal(NewRecordedQuestJournalContext owner,NewRecordedQuestLogRequest request)
  {
+  using var gracefulCallback=TrackGracefulBusinessCallback();
+  try
+  {
+  if(RejectGracefulBusinessEntry())return;
   try
   {
    if(!ReferenceEquals(owner.Transport,connection)||owner.LocalGeneration!=generation||!connection.IsReceiveGeneration((int)owner.ReceiveGeneration))return;
    int outcome=-1;var transport=connection;
    await transport.SendPacketObservedAsync(new Packet(NewRecordedQuestLogProtocol.Request,NewRecordedQuestLogProtocol.EncodeRequest(request)),CancellationToken.None,value=>Interlocked.Exchange(ref outcome,(int)value));
-   if(Volatile.Read(ref outcome)!=(int)GameConnection.BinaryWriteOutcome.SocketWriteCompleted){recordedQuestLog.Failed(request.RequestId);RefreshRecordedQuestJournal();}
+   if(Volatile.Read(ref outcome)!=(int)GameConnection.BinaryWriteOutcome.SocketWriteCompleted){if(gracefulExitStarted)RecordGracefulApplicationFault("admitted_journal_write_not_confirmed");recordedQuestLog.Failed(request.RequestId);RefreshRecordedQuestJournal();}
   }
   catch(Exception e)when(NewConfiguredWorldClientInputs.IsRecoverable(e))
-  {recordedQuestLog.Failed(request.RequestId);RefreshRecordedQuestJournal();}
+  {if(gracefulExitStarted)RecordGracefulApplicationFault("admitted_taskjournal_send_failed:"+e.GetType().Name);recordedQuestLog.Failed(request.RequestId);RefreshRecordedQuestJournal();}
+   }
+  catch(Exception gracefulError)
+  {if(gracefulExitStarted)RecordGracefulApplicationFault("callback_SendRecordedQuestJournal_failed:"+gracefulError.GetType().Name);throw;}
  }
  void CloseRecordedQuestJournal(bool cancelNavigation=true){if(cancelNavigation)CancelRecordedTaskNavigation();recordedQuestLog.Close();recordedQuestLogView?.Retire();}
  void RetireRecordedQuestJournalSession(){CancelRecordedTaskNavigation();recordedQuestLog.Invalidate();recordedQuestLogView?.Retire();recordedQuestLogNegotiated=false;}

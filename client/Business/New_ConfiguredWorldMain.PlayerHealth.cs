@@ -92,10 +92,17 @@ public partial class NewConfiguredWorldMain
  }
  private async void RequestPlayerRevive()
  {
+  using var gracefulCallback=TrackGracefulBusinessCallback();
+  try
+  {
+  if(RejectGracefulBusinessEntry())return;
   if(!PlayerHealthEnabled||!HasPlayerHealthRosterAck||position is null)return;var request=playerHealth.BeginRevive(generation,position.Revision,FieldAiNow);if(request is null)return;
   int own=generation;var transport=connection;RefreshPlayerHealthView();
   try{await transport.SendAsync(NewConfiguredPlayerHealthProtocol.ReviveRequest,request);}
   catch(Exception e)when(NewConfiguredWorldClientInputs.IsRecoverable(e)){if(own==generation&&ReferenceEquals(transport,connection))Fail("NEW复活发送未确认；不自动重试，请显式重连核对："+e.Message);}
+   }
+  catch(Exception gracefulError)
+  {if(gracefulExitStarted)RecordGracefulApplicationFault("callback_RequestPlayerRevive_failed:"+gracefulError.GetType().Name);throw;}
  }
  private void RefreshPlayerHealthView()
  {playerHealthView?.Present(PlayerHealthEnabled,playerHealth.State,playerHealth.WorldAdmitted&&HasPlayerHealthRosterAck,playerHealth.RevivePending,playerHealth.RevivePending&&playerHealth.ReviveUnconfirmed(FieldAiNow),PlayerHealthTransferEnabled);}

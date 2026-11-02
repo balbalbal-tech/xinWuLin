@@ -21,7 +21,7 @@ public partial class NewConfiguredWorldMain
  private object? lobbyLease;private GameConnection? lobbyTransport;private int lobbyGeneration,lobbyReceiveGeneration;
  private NewNamedLobbyHandoff? lobbyJoining;private bool lobbyResourceFault;
  private readonly Dictionary<long,long> lobbyFlights=[];
- private bool LobbyCurrent=>options?.OrdinaryLobbyEnabled==true&&lobbyLease is not null&&ReferenceEquals(connection,lobbyTransport)&&generation==lobbyGeneration&&connection.Connected&&connection.IsReceiveGeneration(lobbyReceiveGeneration)&&!exiting;
+ private bool LobbyCurrent=>!gracefulExitStarted&&options?.OrdinaryLobbyEnabled==true&&lobbyLease is not null&&ReferenceEquals(connection,lobbyTransport)&&generation==lobbyGeneration&&connection.Connected&&connection.IsReceiveGeneration(lobbyReceiveGeneration)&&!exiting;
  private void CreateLobbyViews(CanvasLayer canvas)
  {
   lobbyCreator=new(){Name="OrdinaryLobbyCreator",ZIndex=3800};lobbySelector=new(){Name="OrdinaryLobbySelector",ZIndex=3800};canvas.AddChild(lobbyCreator);canvas.AddChild(lobbySelector);
@@ -48,6 +48,10 @@ public partial class NewConfiguredWorldMain
  }
  private async Task SendLobbyObserved(GameConnection transport,int own,int receiveGeneration,object lease,ushort opcode,byte[] bytes)
  {
+  using var gracefulCallback=TrackGracefulBusinessCallback();
+  try
+  {
+  RequireGracefulBusinessOpen();
   int outcome=-1;
   try
   {
@@ -57,6 +61,9 @@ public partial class NewConfiguredWorldMain
   }
   catch(Exception e)when(NewConfiguredWorldClientInputs.IsRecoverable(e))
   {if(ReferenceEquals(lobbyLease,lease)&&own==generation&&ReferenceEquals(transport,connection)&&!exiting)Fail("角色操作发送未确认；未决操作不会自动重发："+e.Message);}
+   }
+  catch(Exception gracefulError)
+  {if(gracefulExitStarted)RecordGracefulApplicationFault("callback_SendLobbyObserved_failed:"+gracefulError.GetType().Name);throw;}
  }
  private void ReceiveLobbyOrOther(NewKillTaskInboundLease captured,Packet packet)
  {
