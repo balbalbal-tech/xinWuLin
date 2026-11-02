@@ -1,0 +1,191 @@
+{
+  "windows": {
+    "T0": {
+      "mainPassed": true,
+      "mainChecks": 72,
+      "mainSeconds": 35.196,
+      "terminalClassification": "1207_EXPLICIT_ACCEPT_ACTIVE0",
+      "jointPassed": true,
+      "jointChecks": 39,
+      "checks": {
+        "mainPassed": true,
+        "observerComplete": true,
+        "oneConnection": true,
+        "hostExit0": true,
+        "actualFourBinaries": true,
+        "knownOutgoingOnly": true,
+        "noDecodeFailure": true,
+        "manualReadOnly": true,
+        "guideReadOrMemoryRetirementOnly": true,
+        "oneNormalWorldJoin": true,
+        "defaultOff": true,
+        "lobbyProductionCodec": true,
+        "lobbyExactRequestReplyPairs": true,
+        "singleCreateOrZeroCreateNoOutcomeRetry": true,
+        "selectionReceiptBeforeSameConnectionJoin": true,
+        "freshDomainCreationOrExactExistingSelection": true,
+        "twoEpochEquipmentReadsNoGrant": true,
+        "equipmentProductionCodec": true,
+        "twoAliveEpochSnapshots": true,
+        "actualRootMarksPresent": true,
+        "sameSuccessfulC1SelectedDirectoryAndOpaqueRow": true,
+        "newConnectionSelectionHandleNotReused": true,
+        "exactSuccessfulC1ResumeSource": true,
+        "oneTravelNoWorldRejection": true,
+        "TalkProductionCodec": true,
+        "BoundedInspectUniqueAcceptNoTalkAckSubmit": true,
+        "TalkPublisherAndQuestIdentity": true,
+        "TalkUniquePairedReplies": true,
+        "TalkRequestReplyOrder": true,
+        "UniqueAcceptCommittedActiveZeroNoReward": true,
+        "NoTaskPages": true,
+        "TwoOriginalPublisherNpcMenus": true,
+        "TwoReadonlyPublisherStatuses": true,
+        "ExactMainTerminal": true,
+        "TalkExactPublicCompositeBinding": true,
+        "TalkDecodedSourceScopeMatchesSelectedCharacter": true,
+        "TalkNoDeliveryTokens": true,
+        "AcceptUsesLatestCapabilityHashAndExactRootScope": true,
+        "CommittedAcceptAdvancesExactCapturedRootOnce": true
+      },
+      "counts": {
+        "lobbyRequests": 2,
+        "lobbyReplies": 2,
+        "creates": 0,
+        "equipmentReads": 2,
+        "rootMarkers": 3,
+        "taskRequests": 3,
+        "taskReplies": 3
+      },
+      "hostExit": 0,
+      "driverSeconds": 60.71,
+      "evidence": [
+        {
+          "path": "qa-current/career3-talk1207-t0-01/main-result.json",
+          "bytes": 314082,
+          "sha256": "88161cd494776fd432a488ba47d31b44487d82757602549052b885799488ea75"
+        },
+        {
+          "path": "qa-current/career3-talk1207-t0-01/joint-gate.json",
+          "bytes": 2585,
+          "sha256": "205ca8820c8e2ae4776bb4d0d2739a418cd29fc0cce4e2f9bdbe54941c760bb6"
+        },
+        {
+          "path": "qa-current/career3-talk1207-t0-01/host-terminal.json",
+          "bytes": 101,
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "qa-current/career3-talk1207-t0-01/traffic-observer.json",
+          "bytes": 217462,
+          "sha256": "f54116b970b1417a905cb391bc948e3536204f74a732cac9ed504e3f30ebbc05"
+        },
+        {
+          "path": "qa-current/career3-talk1207-t0-01/replay-inputs.json",
+          "bytes": 657,
+          "sha256": "abb4b7be9972f5a76370eff43d0b2662924cee82ccab453a20e248ad1beada55"
+        }
+      ]
+    },
+    "T1": {
+      "mainPassed": true,
+      "mainChecks": 95,
+      "mainSeconds": 18.184,
+      "terminalClassification": "1207_EXPLICIT_TALK_ACK_SUBMIT_COMPLETED70",
+      "jointPassed": true,
+      "jointChecks": 41,
+      "checks": {
+        "mainPassed": true,
+        "observerComplete": true,
+        "oneConnection": true,
+        "hostExit0": true,
+        "actualFourBinaries": true,
+        "knownOutgoingOnly": true,
+        "noDecodeFailure": true,
+        "manualReadOnly": true,
+        "guideReadOrMemoryRetirementOnly": true,
+        "oneNormalWorldJoin": true,
+        "defaultOff": true,
+        "lobbyProductionCodec": true,
+        "lobbyExactRequestReplyPairs": true,
+        "singleCreateOrZeroCreateNoOutcomeRetry": true,
+        "selectionReceiptBeforeSameConnectionJoin": true,
+        "freshDomainCreationOrExactExistingSelection": true,
+        "oneEpochEquipmentReadNoGrant": true,
+        "equipmentProductionCodec": true,
+        "oneAliveEpochSnapshot": true,
+        "actualRootMarksPresent": true,
+        "sameSuccessfulT0SelectedDirectoryAndOpaqueRow": true,
+        "newConnectionSelectionHandleNotReused": true,
+        "exactSuccessfulT0ResumeSource": true,
+        "NoTravelNoWorldRejection": true,
+        "TalkProductionCodec": true,
+        "TwoInspectionsOneTalkOneAckOneSubmitNoAccept": true,
+        "ExactSevenSourceTaskOperations": true,
+        "TalkVerifierAndQuestIdentity": true,
+        "TalkUniquePairedReplies": true,
+        "TalkRequestReplyOrder": true,
+        "TalkDecodedSourceScopeMatchesSelectedCharacter": true,
+        "TalkExactPublicCompositeBinding": true,
+        "TalkAndSubmitUseLatestCapabilityAndExactScope": true,
+        "OneExactOriginalConditionPageBeforeAnyTalkCommit": true,
+        "OneExactDeliveryAndNonceAck": true,
+        "AckAloneCommitsReadyUnrewarded": true,
+        "FreshExplicitSubmitAloneCommitsCompleted70": true,
+        "TalkPageAckReadyBeforeSeparateSubmit": true,
+        "ThreeOriginalVerifierNpcMenus": true,
+        "ThreeReadonlyVerifierStatuses": true,
+        "ExactMainTerminal": true
+      },
+      "counts": {
+        "lobbyRequests": 2,
+        "lobbyReplies": 2,
+        "creates": 0,
+        "equipmentReads": 1,
+        "rootMarkers": 5,
+        "taskRequests": 7,
+        "taskReplies": 7,
+        "conditionPages": 1,
+        "acks": 1,
+        "commits": 2
+      },
+      "hostExit": 0,
+      "driverSeconds": 31.88,
+      "evidence": [
+        {
+          "path": "qa-current/career3-talk1207-t1-01/main-result.json",
+          "bytes": 139313,
+          "sha256": "cfe1eadfb9dc091d0f6407fdd9cd4fef16e98663f8155f3f43009cbfec113451"
+        },
+        {
+          "path": "qa-current/career3-talk1207-t1-01/joint-gate.json",
+          "bytes": 2612,
+          "sha256": "b79de5af8d16eee8df071815eba59ee3f56c1369cf795bc5d5334471177def6a"
+        },
+        {
+          "path": "qa-current/career3-talk1207-t1-01/host-terminal.json",
+          "bytes": 101,
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "qa-current/career3-talk1207-t1-01/traffic-observer.json",
+          "bytes": 83981,
+          "sha256": "fffc495f5c6f46499e1a28a8b9bb8645aa29c4aebe80641240d97b0ecc4db7be"
+        },
+        {
+          "path": "qa-current/career3-talk1207-t1-01/replay-inputs.json",
+          "bytes": 657,
+          "sha256": "abb4b7be9972f5a76370eff43d0b2662924cee82ccab453a20e248ad1beada55"
+        }
+      ]
+    }
+  },
+  "scope": "Actual normal career3 train-domain explicit1207 task chain only; independent complete Store audit required.",
+  "limits": [
+    "Original NPC/quest UI inputs, no fabricated task/save, no camera or ray adjustment.",
+    "Source interpretation is NEW training policy, not original GS quest semantics or all quests.",
+    "Hashes correlate safely; actual Main/Host plus full Store establish owner and commit authority.",
+    "Headless input/runtime only; no GPU/Windows claim.",
+    "No1208 action and no original skill restoration claim."
+  ]
+}

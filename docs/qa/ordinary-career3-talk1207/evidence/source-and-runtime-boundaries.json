@@ -1,0 +1,196 @@
+{
+  "status": "FINAL_RUNTIME_SOURCE_PINS_NOT_ORIGINAL_GS",
+  "productChanged": false,
+  "actualBinaries": {
+    "client": "c23f167b13d8cdb32f33163be1b5d35c2fe94906eeb8a7ba8931a03c373b5b42",
+    "host": "716ffac97329a711805f51f763fc36a7db0aac821c5e50858d9441b07d0fe1b9",
+    "clientSharedSha": "36caf08dc5438af0d36236015bcbb49d74e4701000eed2384ced710a63d6d505",
+    "hostSharedSha": "36caf08dc5438af0d36236015bcbb49d74e4701000eed2384ced710a63d6d505"
+  },
+  "sourceRoute": {
+    "path": "next-ordinary-career-host/quest1207-1208-source-route.json",
+    "bytes": 8254,
+    "sha256": "44835184f7087a37e880b2c8bcc187b3c5de8b78dd2bf6c7ea82007f8bee8e31"
+  },
+  "QA": {
+    "sha256": "801fe6e55e2847042f6970cd00664c7199f32840902ae558ce5c461d1af8ae32",
+    "privacy": "raw Main probe with private role identity not published",
+    "smallBuildWarnings": "4 warnings in retained unused prior helper code; 0 errors, not 0W claim"
+  },
+  "freezes": [
+    {
+      "path": "next-career3-talk1207-runtime/T0-runtime-freeze.json",
+      "bytes": 19870,
+      "sha256": "f88603de1a7438325377a7f28b56a2213d0f1bae564a67095071b8fa5b8b7745"
+    },
+    {
+      "path": "next-career3-talk1207-runtime/T1-runtime-freeze.json",
+      "bytes": 24405,
+      "sha256": "f1a81782d1c07f59fe5fd04e4f17a74a72d7cb73a79bb64f843542e9893ea1d4"
+    }
+  ],
+  "smallReceipts": [
+    {
+      "evidence": {
+        "path": "qa-current/talk1207-probe-small01-build.log.result.json",
+        "bytes": 641,
+        "sha256": "0910e90d63fba48e23a03c47bd2ab1e586f57a053671dee6953796f57140aac3"
+      },
+      "exit": 0,
+      "boundedFailure": null,
+      "seconds": 6.27
+    },
+    {
+      "evidence": {
+        "path": "qa-current/careers-v2-talk-codec-build01.log.result.json",
+        "bytes": 479,
+        "sha256": "4c5486b8e91d2cc63110df79959f9e30d8a2f6d0f8ea4c19bf196d7406cb8071"
+      },
+      "exit": 0,
+      "boundedFailure": null,
+      "seconds": 3.01
+    },
+    {
+      "evidence": {
+        "path": "qa-current/careers-v2-talk-codec-test01.log.result.json",
+        "bytes": 225,
+        "sha256": "0935937fe2fb538d01d8db05270eaf3fadc12b54f800e0e6eb43b860ec28ad4f"
+      },
+      "exit": 0,
+      "boundedFailure": null,
+      "seconds": 1.5
+    },
+    {
+      "evidence": {
+        "path": "qa-current/careers-v2-talk-codec-v2-build01.log.result.json",
+        "bytes": 482,
+        "sha256": "30530d673aacc076ba46fe78811e055c3e485847196c9483eeea948e08534be8"
+      },
+      "exit": 0,
+      "boundedFailure": null,
+      "seconds": 2.76
+    },
+    {
+      "evidence": {
+        "path": "qa-current/careers-v2-talk-codec-v2-test01.log.result.json",
+        "bytes": 228,
+        "sha256": "e58e45169370a2f1b12e12d6d1e8db4ab11d214ccbd9be88624631420d49e651"
+      },
+      "exit": 0,
+      "boundedFailure": null,
+      "seconds": 1.5
+    },
+    {
+      "evidence": {
+        "path": "qa-current/careers-v2-talk-codec-v2-test02.log.result.json",
+        "bytes": 231,
+        "sha256": "2696699c6ba78c316c53523c4e9274d262e3a795cce840c6ed53e3356299e4b9"
+      },
+      "exit": 0,
+      "boundedFailure": null,
+      "seconds": 1.76
+    },
+    {
+      "evidence": {
+        "path": "qa-current/careers-v2-talk-binding-build01.log.result.json",
+        "bytes": 478,
+        "sha256": "18d0bfe67e53350b5de7456664ece79efd3a9794ee80d80ba6c82e90345fad0c"
+      },
+      "exit": 0,
+      "boundedFailure": null,
+      "seconds": 3.01
+    },
+    {
+      "evidence": {
+        "path": "qa-current/careers-v2-talk-binding-run01.log.result.json",
+        "bytes": 527,
+        "sha256": "a40c5c208ec7cb8a0d703a4fc16e85def5c447d164a5acebc7ae26a0918ef5b4"
+      },
+      "exit": 0,
+      "boundedFailure": null,
+      "seconds": 1.0
+    },
+    {
+      "evidence": {
+        "path": "qa-current/talk1207-resource-preflight01.log.result.json",
+        "bytes": 1009,
+        "sha256": "dae9afe29e8c27205b5e868c399097835dc55df026cd933d02a49ea7c810c74c"
+      },
+      "exit": 0,
+      "boundedFailure": null,
+      "seconds": 2.01
+    },
+    {
+      "evidence": {
+        "path": "qa-current/talk1207-t1-resource-preflight01.log.result.json",
+        "bytes": 1018,
+        "sha256": "4430f4af04c4327085c64d1863b740ebb3941dc5f7aa08056142fb9420adb875"
+      },
+      "exit": 0,
+      "boundedFailure": null,
+      "seconds": 2.01
+    }
+  ],
+  "binding": {
+    "identity": "034e6423e17dd06eb3f044d09b91c8acdadef73108f8c99ac96265014fcd7b65",
+    "deploymentIdentity": "f01f3e4103341f754d87105e90dcac71a080cd22d8f4caf6f06ae6234ab5ecd3",
+    "sharedSha256": "36caf08dc5438af0d36236015bcbb49d74e4701000eed2384ced710a63d6d505",
+    "inputs": [
+      {
+        "path": "qa-current/candidate/config/new-configured-world/talk-family-source-deployment.v1.json",
+        "bytes": 6699,
+        "sha256": "bf9c6a16932981f41ea286918bf8a43ce98a49f42b7c98ec429589eb18f118c2"
+      },
+      {
+        "path": "qa-current/candidate/config/new-configured-world/npc-readonly-source.v1.json.gz",
+        "bytes": 940912,
+        "sha256": "320e81ce58726da1cf4b718ab3a8e5444aaa072380bfa288cc6ede4c60120b10"
+      },
+      {
+        "path": "qa-current/candidate/config/new-configured-world/talk-family-source-dialogue.v1.json",
+        "bytes": 8387,
+        "sha256": "548e00ab08f359d8721ef805db09803a176175ae4e5d442192914d10543c1fc4"
+      }
+    ],
+    "definitions": [
+      {
+        "QuestId": 1204,
+        "SourceSha256": "4e36767a93789c4d8ee8530bb8699b30223c6f67e74d1a50fac28a60e0359f35",
+        "CareerMask": 4,
+        "MinimumLevel": 1,
+        "SourceExperience": 70
+      },
+      {
+        "QuestId": 1207,
+        "SourceSha256": "2ea719e5a755cc1f1c5e858fd5b70cbab9cd94c6e0b11c892d9b8a522a98064c",
+        "CareerMask": 8,
+        "MinimumLevel": 1,
+        "SourceExperience": 70
+      }
+    ]
+  },
+  "T1QAReuse": {
+    "files": 14,
+    "scope": "identical actual T0 compiled QA/dependencies; no T1 probe/product rebuild",
+    "evidence": {
+      "path": "qa-current/career3-talk1207-t1-01/probe-reuse.json",
+      "bytes": 2299,
+      "sha256": "325a78b3a13978cfe2db839a66b35c6c82eb2fdea3bc016a147a8e618af7c1a0"
+    }
+  },
+  "budgets": {
+    "MainSeconds": 85,
+    "engineSeconds": 90,
+    "npcApproachSeconds": 45,
+    "nativePathMeters": 256,
+    "totalMiB": 6144,
+    "processMiB": 4096,
+    "postCopyFloorBytes": 8500000000
+  },
+  "history": [
+    "Old source-only trace literal13548 was fixed before actual compilation; no reported product failure.",
+    "Talk safe codec original summary11 synthetics then v2 safe cap/scope correlation11+12 synthetics; all separate actual PASS, not relabeled failures.",
+    "Unused old helper bodies are not evidence their scenarios executed.",
+    "T0/T1 gates were source-reviewed and frozen before actual runs; no post-run relaxation."
+  ]
+}

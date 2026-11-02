@@ -1,0 +1,372 @@
+{
+  "T0": {
+    "status": "CAREER3_TALK1207_ACCEPT_FULL_CHAIN_STORE_PASS",
+    "sourceRegistrySha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990",
+    "prefix": [
+      0,
+      4
+    ],
+    "completeChain": [
+      0,
+      9
+    ],
+    "newCommits": [
+      {
+        "sequence": 5,
+        "aggregateSha256": "f01be4e7f99f5d8301b852083ce3d9932364e97f377aa55786d11a6e213b2707",
+        "changedTopLevelFields": [
+          "connectionGeneration",
+          "killQuest",
+          "mapHashes",
+          "ordinaryPoses",
+          "position",
+          "storeRevision"
+        ],
+        "kinds": [
+          "Resume"
+        ],
+        "mapId": 25,
+        "hp": 100,
+        "equipped": false
+      },
+      {
+        "sequence": 6,
+        "aggregateSha256": "9970150aa1b370047c2b301a062e5186d5780cee3cf35752690e34141d9f7879",
+        "changedTopLevelFields": [
+          "genericRoot",
+          "storeRevision"
+        ],
+        "kinds": [
+          "NoncombatRoot"
+        ],
+        "mapId": 25,
+        "hp": 100,
+        "equipped": false
+      },
+      {
+        "sequence": 7,
+        "aggregateSha256": "ca975abad60dddce0e1be24ffef17de6402c66ec2e81fc5315e6c54c591434a7",
+        "changedTopLevelFields": [
+          "killQuest",
+          "mapHashes",
+          "ordinaryPoses",
+          "position",
+          "storeRevision"
+        ],
+        "kinds": [
+          "Genesis"
+        ],
+        "mapId": 1,
+        "hp": 100,
+        "equipped": false
+      },
+      {
+        "sequence": 8,
+        "aggregateSha256": "74fb7b535445654baebfa49382105a9c52ce78dba67eeb6b0e9af9e53d931e30",
+        "changedTopLevelFields": [
+          "position",
+          "storeRevision"
+        ],
+        "kinds": [
+          "NoncombatRoot"
+        ],
+        "mapId": 1,
+        "hp": 100,
+        "equipped": false
+      },
+      {
+        "sequence": 9,
+        "aggregateSha256": "62f5e29950992eb3a2a0547e630f225e4d80e6a89628c1110a8b860fbb5abba2",
+        "changedTopLevelFields": [
+          "genericRoot",
+          "storeRevision"
+        ],
+        "kinds": [
+          "NoncombatRoot"
+        ],
+        "mapId": 1,
+        "hp": 100,
+        "equipped": false
+      }
+    ],
+    "newEquipmentActions": [],
+    "newAttacks": [],
+    "newRespawns": [],
+    "newPlayerLifeChanges": [],
+    "lifetimeClaimCount": 0,
+    "lifetimeDeathCount": 0,
+    "finalOwnedQuantity": 0,
+    "finalEquipped": false,
+    "finalHp": 100,
+    "finalMap": 1,
+    "xpLevelQuestsRewardsUnchanged": false,
+    "verifiedRootMarkers": [
+      {
+        "label": "T1207-before-original-map-list-input",
+        "sequence": 7,
+        "aggregateSha256": "ca975abad60dddce0e1be24ffef17de6402c66ec2e81fc5315e6c54c591434a7"
+      },
+      {
+        "label": "quest1207-Active",
+        "sequence": 9,
+        "aggregateSha256": "62f5e29950992eb3a2a0547e630f225e4d80e6a89628c1110a8b860fbb5abba2"
+      },
+      {
+        "label": "T0-task-terminal",
+        "sequence": 9,
+        "aggregateSha256": "62f5e29950992eb3a2a0547e630f225e4d80e6a89628c1110a8b860fbb5abba2"
+      }
+    ],
+    "limits": [
+      "Read-only Store chain/source/payload/delta/proof audit, not wire/UI success",
+      "Mutation inner default-Pascal hash is validated by actual Store/Core recovery, not recomputed by this Python audit",
+      "No raw names, character IDs, operation IDs, nonces or raw save published"
+    ],
+    "career": 3,
+    "creationPolicyId": "NEW-ordinary-fresh-careers-1-2-3-v2",
+    "finalPlayerLifeSequence": 1,
+    "finalLevel": 1,
+    "finalEarnedExperience": 0,
+    "allNewQuestsEmpty": false,
+    "xpLevelRewardsUnchanged": true,
+    "actualTaskChanges": [
+      {
+        "sequence": 9,
+        "kind": "Accept",
+        "questId": 1207
+      }
+    ],
+    "genericFinalFacts": {
+      "questId": 1207,
+      "phase": "Active",
+      "progress": 0,
+      "rewardCount": 0,
+      "earned": 0
+    },
+    "directoryUnchanged": true,
+    "profileAndCredentialFilesByteIdentical": true,
+    "source": "Successful C1 complete directory and root0..4 only",
+    "actualOutcome": {
+      "main": "PASS",
+      "mainChecks": 72,
+      "mainSeconds": 35.196,
+      "joint": "PASS",
+      "jointChecks": 39,
+      "hostExit": 0
+    },
+    "commitClassification": {
+      "5": "normal map25 Resume new owner/epoch",
+      "6": "normal generic RootResume",
+      "7": "normal Travel25to1 and first map1 Genesis",
+      "8": "normal source NPC approach position commit",
+      "9": "unique explicit1207 Accept, directly bound to prior root8"
+    },
+    "acceptWorldMatchesDirectPriorRootPose": true,
+    "acceptedDeathFloor": 8,
+    "directoryRevision": 2
+  },
+  "T1": {
+    "status": "CAREER3_TALK1207_ACK_SUBMIT_FULL_CHAIN_STORE_PASS",
+    "sourceRegistrySha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990",
+    "prefix": [
+      0,
+      9
+    ],
+    "completeChain": [
+      0,
+      14
+    ],
+    "newCommits": [
+      {
+        "sequence": 10,
+        "aggregateSha256": "fd2e0f372a96ddf6e77e2c1e1b99e0a273972e385b5e7bb4fdc46b6cc7b4a360",
+        "changedTopLevelFields": [
+          "connectionGeneration",
+          "killQuest",
+          "mapHashes",
+          "ordinaryPoses",
+          "position",
+          "storeRevision"
+        ],
+        "kinds": [
+          "Resume"
+        ],
+        "mapId": 1,
+        "hp": 100,
+        "equipped": false
+      },
+      {
+        "sequence": 11,
+        "aggregateSha256": "46e38e814073b2c3a69e60307b9f48b3d7b245d46471d20fc2dbdfb04a0cfb7b",
+        "changedTopLevelFields": [
+          "genericRoot",
+          "storeRevision"
+        ],
+        "kinds": [
+          "NoncombatRoot"
+        ],
+        "mapId": 1,
+        "hp": 100,
+        "equipped": false
+      },
+      {
+        "sequence": 12,
+        "aggregateSha256": "5e85057575052e59e411b02596b7bc8262b129bec3f2be3853a3ed876f3a2e6d",
+        "changedTopLevelFields": [
+          "position",
+          "storeRevision"
+        ],
+        "kinds": [
+          "NoncombatRoot"
+        ],
+        "mapId": 1,
+        "hp": 100,
+        "equipped": false
+      },
+      {
+        "sequence": 13,
+        "aggregateSha256": "d885c3d4e49247768563633a0807e55e888ddc23ac2475d3854e5b93188fe3fa",
+        "changedTopLevelFields": [
+          "genericRoot",
+          "storeRevision"
+        ],
+        "kinds": [
+          "NoncombatRoot"
+        ],
+        "mapId": 1,
+        "hp": 100,
+        "equipped": false
+      },
+      {
+        "sequence": 14,
+        "aggregateSha256": "7080ff0f636ae36114c77fa94becebec16135e2876c25a604af87e2469823c94",
+        "changedTopLevelFields": [
+          "genericRoot",
+          "storeRevision"
+        ],
+        "kinds": [
+          "NoncombatRoot"
+        ],
+        "mapId": 1,
+        "hp": 100,
+        "equipped": false
+      }
+    ],
+    "newEquipmentActions": [],
+    "newAttacks": [],
+    "newRespawns": [],
+    "newPlayerLifeChanges": [],
+    "lifetimeClaimCount": 0,
+    "lifetimeDeathCount": 0,
+    "finalOwnedQuantity": 0,
+    "finalEquipped": false,
+    "finalHp": 100,
+    "finalMap": 1,
+    "xpLevelQuestsRewardsUnchanged": false,
+    "verifiedRootMarkers": [
+      {
+        "label": "T1207-before-original-map-list-input",
+        "sequence": 11,
+        "aggregateSha256": "46e38e814073b2c3a69e60307b9f48b3d7b245d46471d20fc2dbdfb04a0cfb7b"
+      },
+      {
+        "label": "T1-before-one-original-ACK",
+        "sequence": 12,
+        "aggregateSha256": "5e85057575052e59e411b02596b7bc8262b129bec3f2be3853a3ed876f3a2e6d"
+      },
+      {
+        "label": "quest1207-Ready",
+        "sequence": 13,
+        "aggregateSha256": "d885c3d4e49247768563633a0807e55e888ddc23ac2475d3854e5b93188fe3fa"
+      },
+      {
+        "label": "quest1207-Completed",
+        "sequence": 14,
+        "aggregateSha256": "7080ff0f636ae36114c77fa94becebec16135e2876c25a604af87e2469823c94"
+      },
+      {
+        "label": "T1-task-terminal",
+        "sequence": 14,
+        "aggregateSha256": "7080ff0f636ae36114c77fa94becebec16135e2876c25a604af87e2469823c94"
+      }
+    ],
+    "limits": [
+      "Read-only Store chain/source/payload/delta/proof audit, not wire/UI success",
+      "Mutation inner default-Pascal hash is validated by actual Store/Core recovery, not recomputed by this Python audit",
+      "No raw names, character IDs, operation IDs, nonces or raw save published"
+    ],
+    "career": 3,
+    "creationPolicyId": "NEW-ordinary-fresh-careers-1-2-3-v2",
+    "finalPlayerLifeSequence": 1,
+    "finalLevel": 1,
+    "finalEarnedExperience": 70,
+    "allNewQuestsEmpty": false,
+    "xpLevelRewardsUnchanged": false,
+    "actualTaskChanges": [
+      {
+        "sequence": 13,
+        "kind": "Talk",
+        "questId": 1207
+      },
+      {
+        "sequence": 14,
+        "kind": "Submit",
+        "questId": 1207
+      }
+    ],
+    "genericFinalFacts": {
+      "questId": 1207,
+      "phase": "Completed",
+      "progress": 1,
+      "rewardCount": 1,
+      "earned": 70
+    },
+    "directoryUnchanged": true,
+    "profileAndCredentialFilesByteIdentical": true,
+    "source": "Successful T0 complete directory and root0..9 only",
+    "rewardReceiptCanonicalVerified": true,
+    "actualOutcome": {
+      "main": "PASS",
+      "mainChecks": 95,
+      "mainSeconds": 18.184,
+      "joint": "PASS",
+      "jointChecks": 41,
+      "hostExit": 0
+    },
+    "commitClassification": {
+      "10": "normal map1 Resume new owner/epoch",
+      "11": "normal generic RootResume retaining1207Active0",
+      "12": "normal source13422 approach position commit",
+      "13": "uniqueTalk after exact one1207200 page ACK; Ready1 remains zeroXP/no receipt",
+      "14": "separate unique explicitSubmit; same instance Completed1, only canonical reward70"
+    },
+    "taskWorldMatchesDirectPriorRootPose": true,
+    "sameInstanceAndAcceptedDeathFloor8Retained": true,
+    "betweenTalkAndSubmitNoPositionOrOtherRootWrite": true,
+    "directoryRevision": 2
+  },
+  "evidence": [
+    {
+      "path": "next-career3-talk1207-store-audit/t0-store-safe-summary.json",
+      "bytes": 4307,
+      "sha256": "18b4b45438ecbecde445541116c71af4e5ad20cf08a56808ba5f7aa69b4ef9ee"
+    },
+    {
+      "path": "next-career3-talk1207-store-audit/t1-store-safe-summary.json",
+      "bytes": 4892,
+      "sha256": "e1b6f01363ef9f1d4ec652e08e335d04731d77963636e1c6b26528ba94522f78"
+    }
+  ],
+  "actualContinuation": "normal fresh career3 C0B\u2192C1 complete4\u2192T0 complete9\u2192T1 complete14. Original C0 FAIL is separate and never inherited.",
+  "sourcePreservation": {
+    "C1OriginalFiles": 25,
+    "T0OriginalFiles": 37,
+    "allExistingBytesUnchangedAfterRespectiveRun": true
+  },
+  "boundaries": [
+    "No migrated/fabricated character or task facts; only explicit normal UI actions.",
+    "1207 Completed is the only reward-bearing task in this career3 branch; no1208 action here.",
+    "Original 1204/1205/1206 prior successes belong to a different real character branch; do not sum its920XP into this70.",
+    "Directory revision2 differs from aggregate terminal14; neither means14 characters."
+  ]
+}
