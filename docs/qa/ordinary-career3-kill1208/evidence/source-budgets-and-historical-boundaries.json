@@ -1,0 +1,149 @@
+{
+  "status": "FIXED_PRODUCTION_NINE_ACTUAL_WINDOWS",
+  "actualWindowCount": 9,
+  "productionRecompilesIn1208Chain": 0,
+  "productionPins": {
+    "client": "c23f167b13d8cdb32f33163be1b5d35c2fe94906eeb8a7ba8931a03c373b5b42",
+    "host": "716ffac97329a711805f51f763fc36a7db0aac821c5e50858d9441b07d0fe1b9",
+    "clientSharedSha": "36caf08dc5438af0d36236015bcbb49d74e4701000eed2384ced710a63d6d505",
+    "hostSharedSha": "36caf08dc5438af0d36236015bcbb49d74e4701000eed2384ced710a63d6d505"
+  },
+  "fullBuildEvidence": {
+    "path": "qa-current/careers-v2-full-client01-result-pins.json",
+    "sha256": "0399e8c0a4afe8b0a333337f0368fdd1624a70206625f5cce6f87209893eb859"
+  },
+  "namespace": "ordinary-training-damage-careers-v2",
+  "creationPolicy": "NEW-ordinary-fresh-careers-1-2-3-v2",
+  "schema": 14,
+  "limits": {
+    "mainSeconds": 85,
+    "engineSeconds": 90,
+    "totalMiB": 6144,
+    "processMiB": 4096,
+    "postCopyFloorBytes": 8500000000,
+    "mainReserveBytes": 100000000
+  },
+  "additionalLimits": {
+    "wrapperSeconds": 300,
+    "combatPreAttackReserveSeconds": 43,
+    "combatEncounterSeconds": 20,
+    "submitPreCommitReserveSeconds": 20,
+    "nativeNavigationSeconds": 45,
+    "wholeNavigationSeconds": 60,
+    "combatCandidateTop": 4,
+    "combatEndpointMeters": 1.2,
+    "readyNpcContactMeters": 1.5
+  },
+  "qaSmallBuilds": [
+    {
+      "name": "kill1208-probe-small01",
+      "elapsedSeconds": 4.52,
+      "warnings": 4,
+      "errors": 0,
+      "evidence": [
+        {
+          "path": "qa-current/kill1208-probe-small01-build.log.result.json",
+          "bytes": 641,
+          "sha256": "ac056ceb854423453d1d3d4b545c74675f204d7530310fe270b17fba8c3f7f21"
+        },
+        {
+          "path": "qa-current/kill1208-probe-small01-build.log",
+          "bytes": 2423,
+          "sha256": "cf121a6b0cc68f7f109dda3463b307103607aea20eb146dcab7dc3cf030daa0b"
+        }
+      ]
+    },
+    {
+      "name": "kill1208-combat-probe-small01",
+      "elapsedSeconds": 5.53,
+      "warnings": 6,
+      "errors": 0,
+      "evidence": [
+        {
+          "path": "qa-current/kill1208-combat-probe-small01-build.log.result.json",
+          "bytes": 648,
+          "sha256": "a7bc1a0feadea572c57a6f5cbbdb78c7c12fe9eac6db8f140d215fbcc679d84e"
+        },
+        {
+          "path": "qa-current/kill1208-combat-probe-small01-build.log",
+          "bytes": 3769,
+          "sha256": "1c5d2b013ea64f675560d3ccdc8332bd2951a563a30931d334439304b1a9e0da"
+        }
+      ]
+    },
+    {
+      "name": "kill1208-combat-reusable-probe-small01",
+      "elapsedSeconds": 4.26,
+      "warnings": 6,
+      "errors": 0,
+      "evidence": [
+        {
+          "path": "qa-current/kill1208-combat-reusable-probe-small01-build.log.result.json",
+          "bytes": 657,
+          "sha256": "5269dba4dde61116b7c619882e4b8c93a793bcb74ab2fd93c745dfb11ae3f3f4"
+        },
+        {
+          "path": "qa-current/kill1208-combat-reusable-probe-small01-build.log",
+          "bytes": 4003,
+          "sha256": "542b92ca0e2e80bc9b3aae11d266230a1d60f59c1c884c326e80109ae57f0e32"
+        }
+      ]
+    },
+    {
+      "name": "kill1208-revive-probe-small01",
+      "elapsedSeconds": 5.02,
+      "warnings": 6,
+      "errors": 0,
+      "evidence": [
+        {
+          "path": "qa-current/kill1208-revive-probe-small01-build.log.result.json",
+          "bytes": 648,
+          "sha256": "854cf1004eb81bbc7ad1de527256719f8a873fa42c149bfb1444f975d9277114"
+        },
+        {
+          "path": "qa-current/kill1208-revive-probe-small01-build.log",
+          "bytes": 3769,
+          "sha256": "82a185f75206942bcf3e13a70f65603f5ee9cbd25012691168a0c6a972849bf1"
+        }
+      ]
+    },
+    {
+      "name": "kill1208-submit-probe-small01",
+      "elapsedSeconds": 4.77,
+      "warnings": 10,
+      "errors": 0,
+      "evidence": [
+        {
+          "path": "qa-current/kill1208-submit-probe-small01-build.log.result.json",
+          "bytes": 648,
+          "sha256": "4a1ae8cdd043670ed9c821e1515890b661e99d92821afa197b2f2e54bda942b2"
+        },
+        {
+          "path": "qa-current/kill1208-submit-probe-small01-build.log",
+          "bytes": 5798,
+          "sha256": "5164645dde53145bba2dd07c4bc244d6aac068a17eda56bf942a5e3d5ec6d9b9"
+        }
+      ]
+    }
+  ],
+  "qaRuntimeReuse": "K0/K1 initial drivers compiled QA; K2/K3/K4/K5 reuse fixed799 combat14 outputs; KR/KR2 reusea6ba revive14; KS reusesa26e submit14. No product compilation in these windows.",
+  "codecEvidence": {
+    "sharedSha": "36caf08dc5438af0d36236015bcbb49d74e4701000eed2384ced710a63d6d505",
+    "killBindingIdentity": "1d8485d0c6335f64484a2547c96a2a44e8fb220057d4c82a3c9cbc3224a860f1",
+    "journalDeploymentSha256": "26e2a1f54a92c9d2999241212a404253a14be10fd592ee1755d5efd3c6d1069a",
+    "killSyntheticTests": 15,
+    "journalSyntheticTests": 13,
+    "syntheticOnlyNotLivePass": true,
+    "combat": "All31 combat DTO protocol has no production Decode API; observer is bounded summary only, actualClient/Host/completeStore remain authority.",
+    "life": "Life frames use actual36caf production Decode; safe noncepresence is not a standalone fullnonce pairing proof."
+  },
+  "historicalBoundaries": [
+    "Original careersC0 MainFAIL/partialCreate is preserved and never relabeled; this chain derives successfulC0B\u2192C1\u21921207T0/T1 only.",
+    "Old career2 branch920XP is separate and is never added to this career3 total270.",
+    "Old c557 reserve40 and f172 Ready-journal wording drafts were UNRUN; finalcombat799 uses AwaitingSubmit.",
+    "KS35e7 contract wording top4/1.2m was UNRUN; finalactualcfc9813e corrects only ReadyNPC1.5m, samea26e QA.",
+    "10KS warnings include4 additional nullable warnings reviewed as fail-closed, not zero-warning build.",
+    "No claim all844 historical tasks, all782 unique tasks present in the NPC read-only export, or allskills configured/restored.",
+    "Exact approved assets/dependency recovery preserved complete successfulanddead chains, sourcefiles,ownQA,DLL/evidence; nofailedwindow reclassification."
+  ]
+}

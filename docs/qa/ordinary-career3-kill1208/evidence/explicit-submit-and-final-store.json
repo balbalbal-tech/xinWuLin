@@ -1,0 +1,123 @@
+{
+  "status": "ACTUAL_KS_SUBMIT_ALL_THREE_GATES_PASS",
+  "window": {
+    "window": "KS",
+    "sourceCompleteRoot": 74,
+    "actualCompleteTerminal": 80,
+    "main": {
+      "passed": true,
+      "checks": 71,
+      "seconds": 34.984,
+      "classification": "1208_EXPLICIT_SUBMIT_COMPLETED270"
+    },
+    "wire": {
+      "passed": true,
+      "checks": 39,
+      "counts": {
+        "killRequests": 3,
+        "killReplies": 3,
+        "journalReads": 3,
+        "rootMarkers": 5
+      }
+    },
+    "hostExit": 0,
+    "driverSeconds": 48.4,
+    "store": {
+      "status": "CAREER3_KILL1208_COMPLETED_CANONICAL270_FULL_CHAIN_STORE_PASS",
+      "completeChain": [
+        0,
+        80
+      ],
+      "finalHp": 100,
+      "finalLife": 3,
+      "finalLevel": 1,
+      "finalExperience": 270,
+      "genericFinalFacts": {
+        "quests": [
+          {
+            "questId": 1207,
+            "phase": "Completed",
+            "progress": 1
+          },
+          {
+            "questId": 1208,
+            "phase": "Completed",
+            "progress": 3,
+            "requiredCount": 3
+          }
+        ],
+        "rewardCount": 2,
+        "earned": 270
+      },
+      "actualTaskChanges": [
+        {
+          "sequence": 80,
+          "kind": "Submit",
+          "questId": 1208,
+          "canonicalExperience": 200
+        }
+      ],
+      "newRespawns": [
+        {
+          "sequence": 78,
+          "mapId": 1,
+          "targetCount": 1
+        }
+      ],
+      "emptyEquipment": true,
+      "sourceFilesByteIdentical": 194
+    },
+    "actualRootMarks": [
+      76,
+      79,
+      79,
+      80,
+      80
+    ],
+    "evidence": [
+      {
+        "path": "qa-current/career3-kill1208-ks-01/main-result.json",
+        "bytes": 281774,
+        "sha256": "071861b4a4dd1aaf1af56770e306420e47370c9e78c8663ee70af4c6895c5cbe"
+      },
+      {
+        "path": "qa-current/career3-kill1208-ks-01/joint-gate.json",
+        "bytes": 2262,
+        "sha256": "06f6119278422dd290682feb405774c12ec8e07e0ea1b147d88c77c4edee2fa5"
+      },
+      {
+        "path": "qa-current/career3-kill1208-ks-01/host-terminal.json",
+        "bytes": 101,
+        "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+      },
+      {
+        "path": "next-career3-kill1208-store-audit/ks-store-safe-summary.json",
+        "bytes": 5751,
+        "sha256": "f72b841e48e8c61bae5eb2707c8f7bc7db91c028dbf6e7699b481dec2aa76f1b"
+      },
+      {
+        "path": "next-career3-kill1208-submit-runtime/KS-runtime-freeze.json",
+        "bytes": 27637,
+        "sha256": "cfc9813e3145a21864528894b2fdbfb7da54c05d46b626ca97416dc9c25c5fc8"
+      }
+    ]
+  },
+  "canonicalResult": {
+    "career": 3,
+    "quest1207Experience": 70,
+    "quest1208Experience": 200,
+    "totalExperience": 270,
+    "level": 1,
+    "quest1208Phase": "Completed",
+    "quest1208Progress": 3,
+    "playerHp": 100,
+    "lifeSequence": 3,
+    "emptyEquipment": true
+  },
+  "bounds": [
+    "Real Readyjournal navigation13422\u2192freshInspect\u2192one explicitSubmit200\u2192Cancel\u2192actualCompleted canonicaljournal; noACK/Attack/Accept/Revive/upgrade.",
+    "KS root77 intermediate navigationpose and79finalpose share worldRevision25; sourceHost647-676 due-respawn persistence explains them, not two inventedMoves. Root78 legally respawns13186 togen2.",
+    "Unique root80Submit receipt and original70receipt independently recomputed by Store audit; read-onlyjournal afterSubmit writes no newroot.",
+    "No claim of WindowsBAT/PowerShell/GPU/wholegame/original fullskill restoration."
+  ]
+}

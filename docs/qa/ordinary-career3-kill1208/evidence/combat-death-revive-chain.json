@@ -1,0 +1,739 @@
+{
+  "status": "ACTUAL_CONTIGUOUS_K1_THROUGH_K5_ALL_THREE_GATES_PASS",
+  "windows": [
+    {
+      "window": "K1",
+      "sourceCompleteRoot": 17,
+      "actualCompleteTerminal": 29,
+      "main": {
+        "passed": true,
+        "checks": 56,
+        "seconds": 16.048,
+        "classification": "KILL_CONFIRMED"
+      },
+      "wire": {
+        "passed": true,
+        "checks": 35,
+        "counts": {
+          "attackRequests": 4,
+          "attackReplies": 4,
+          "committed": 4,
+          "rejected": 0,
+          "journalReads": 3,
+          "rootMarkers": 3
+        }
+      },
+      "hostExit": 0,
+      "driverSeconds": 33.14,
+      "store": {
+        "status": "CAREER3_KILL1208_ONE_KILL_FULL_CHAIN_STORE_PASS",
+        "completeChain": [
+          0,
+          29
+        ],
+        "finalHp": 50,
+        "finalLife": 1,
+        "finalLevel": 1,
+        "finalExperience": 70,
+        "genericFinalFacts": {
+          "quests": [
+            {
+              "questId": 1207,
+              "phase": "Completed",
+              "progress": 1
+            },
+            {
+              "questId": 1208,
+              "phase": "Active",
+              "progress": 1,
+              "requiredCount": 3
+            }
+          ],
+          "rewardCount": 1,
+          "earned": 70
+        },
+        "actualTaskChanges": [
+          {
+            "sequence": 29,
+            "kind": "RootDeath",
+            "questId": 1208,
+            "progress": 1,
+            "sourceSpawnId": 13349
+          }
+        ],
+        "newRespawns": [],
+        "emptyEquipment": true,
+        "sourceFilesByteIdentical": 55
+      },
+      "actualRootMarks": [
+        19,
+        20,
+        29
+      ],
+      "evidence": [
+        {
+          "path": "qa-current/career3-kill1208-k1-01/main-result.json",
+          "bytes": 96835,
+          "sha256": "bb0e9b2749dda5f1f5d97fe8137181812604433b64bb063a40a26aefb7bd194a"
+        },
+        {
+          "path": "qa-current/career3-kill1208-k1-01/joint-gate.json",
+          "bytes": 2137,
+          "sha256": "9aad12d584ccd8d40cf40261419464c02d06f72ff66356943d63b9d135dde007"
+        },
+        {
+          "path": "qa-current/career3-kill1208-k1-01/host-terminal.json",
+          "bytes": 101,
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "next-career3-kill1208-store-audit/k1-store-safe-summary.json",
+          "bytes": 8776,
+          "sha256": "95e19977933582c3dc7ab6579226061dc3bfbeafbd8664bd64335a8d291c279f"
+        },
+        {
+          "path": "next-career3-kill1208-combat-runtime/K1-runtime-freeze.json",
+          "bytes": 23414,
+          "sha256": "6fd9c6ac2a72300b69eb0bd837fdf4717104b6fcba876633f4465e4099f4fa75"
+        }
+      ],
+      "actualOneTarget": {
+        "sourceSpawn": 13349,
+        "sourcePrototype": 1087,
+        "generation": 1,
+        "startingHp": 100,
+        "committedHits": 4,
+        "healthHistory": [
+          100,
+          75,
+          50,
+          25,
+          0
+        ],
+        "finalPlayerHp": 50,
+        "life": 1
+      }
+    },
+    {
+      "window": "K2",
+      "sourceCompleteRoot": 29,
+      "actualCompleteTerminal": 39,
+      "main": {
+        "passed": true,
+        "checks": 54,
+        "seconds": 16.497,
+        "classification": "PLAYER_DIED"
+      },
+      "wire": {
+        "passed": true,
+        "checks": 36,
+        "counts": {
+          "attackRequests": 3,
+          "attackReplies": 3,
+          "committed": 3,
+          "rejected": 0,
+          "journalReads": 2,
+          "rootMarkers": 3
+        }
+      },
+      "hostExit": 0,
+      "driverSeconds": 30.6,
+      "store": {
+        "status": "CAREER3_KILL1208_PLAYER_DIED_FULL_CHAIN_STORE_PASS",
+        "completeChain": [
+          0,
+          39
+        ],
+        "finalHp": 0,
+        "finalLife": 1,
+        "finalLevel": 1,
+        "finalExperience": 70,
+        "genericFinalFacts": {
+          "quests": [
+            {
+              "questId": 1207,
+              "phase": "Completed",
+              "progress": 1
+            },
+            {
+              "questId": 1208,
+              "phase": "Active",
+              "progress": 1,
+              "requiredCount": 3
+            }
+          ],
+          "rewardCount": 1,
+          "earned": 70
+        },
+        "actualTaskChanges": [],
+        "newRespawns": [],
+        "emptyEquipment": true,
+        "sourceFilesByteIdentical": 84
+      },
+      "actualRootMarks": [
+        31,
+        32,
+        39
+      ],
+      "evidence": [
+        {
+          "path": "qa-current/career3-kill1208-k2-01/main-result.json",
+          "bytes": 77266,
+          "sha256": "60230ac95f86f903511359df42fc991d1013aa46b73f48f886dd33252656b253"
+        },
+        {
+          "path": "qa-current/career3-kill1208-k2-01/joint-gate.json",
+          "bytes": 2184,
+          "sha256": "fcd65be6f380ceea426f0ce1434b9f46711f76adcb31a1774bfadfc5179c07fe"
+        },
+        {
+          "path": "qa-current/career3-kill1208-k2-01/host-terminal.json",
+          "bytes": 101,
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "next-career3-kill1208-store-audit/k2-store-safe-summary.json",
+          "bytes": 7551,
+          "sha256": "92532f437f25c2d1a98e9e5f7687cb427bd57cf2654344c258c747b33c7878af"
+        },
+        {
+          "path": "next-career3-kill1208-combat-reusable-runtime/K2-runtime-freeze.json",
+          "bytes": 27987,
+          "sha256": "c80c940fe2f52aab0c9e8b3364cbdf8bac6739bc5924941dfd4c2fca2273dff4"
+        }
+      ],
+      "actualOneTarget": {
+        "sourceSpawn": 46413,
+        "sourcePrototype": 1087,
+        "generation": 1,
+        "startingHp": 100,
+        "committedHits": 3,
+        "healthHistory": [
+          100,
+          75,
+          50,
+          25
+        ],
+        "finalPlayerHp": 0,
+        "life": 1
+      }
+    },
+    {
+      "window": "KR",
+      "sourceCompleteRoot": 39,
+      "actualCompleteTerminal": 43,
+      "main": {
+        "passed": true,
+        "checks": 40,
+        "seconds": 17.196,
+        "classification": "REVIVED_CONFIRMED"
+      },
+      "wire": {
+        "passed": true,
+        "checks": 31,
+        "counts": {
+          "reviveRequests": 1,
+          "lifeStates": 2,
+          "equipmentReads": 1,
+          "journalReads": 1,
+          "rootMarkers": 3
+        }
+      },
+      "hostExit": 0,
+      "driverSeconds": 30.35,
+      "store": {
+        "status": "CAREER3_KILL1208_REVIVED_FULL_CHAIN_STORE_PASS",
+        "completeChain": [
+          0,
+          43
+        ],
+        "finalHp": 100,
+        "finalLife": 2,
+        "finalLevel": 1,
+        "finalExperience": 70,
+        "genericFinalFacts": {
+          "quests": [
+            {
+              "questId": 1207,
+              "phase": "Completed",
+              "progress": 1
+            },
+            {
+              "questId": 1208,
+              "phase": "Active",
+              "progress": 1,
+              "requiredCount": 3
+            }
+          ],
+          "rewardCount": 1,
+          "earned": 70
+        },
+        "actualTaskChanges": [],
+        "newRespawns": [],
+        "emptyEquipment": true,
+        "sourceFilesByteIdentical": 108
+      },
+      "actualRootMarks": [
+        40,
+        43,
+        43
+      ],
+      "evidence": [
+        {
+          "path": "qa-current/career3-kill1208-kr-01/main-result.json",
+          "bytes": 51751,
+          "sha256": "ca148ccd923bdf278d192a51b0b348d24aa47df30ff84f8541d967bc70fabec9"
+        },
+        {
+          "path": "qa-current/career3-kill1208-kr-01/joint-gate.json",
+          "bytes": 1932,
+          "sha256": "5270e0184bcf478152a0b6df951a60c05c06a2dc28e47f9f3f631c6ac74bc395"
+        },
+        {
+          "path": "qa-current/career3-kill1208-kr-01/host-terminal.json",
+          "bytes": 101,
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "next-career3-kill1208-store-audit/kr-store-safe-summary.json",
+          "bytes": 4351,
+          "sha256": "e7b6800c1425aa3717ce718448ef22ed307b0cd0b38967d1be4988fac70a6fe8"
+        },
+        {
+          "path": "next-career3-kill1208-revive-runtime/KR-runtime-freeze.json",
+          "bytes": 27636,
+          "sha256": "08308300ed5209071f9bcb25860270d8e80e5c72fdea5d645d59a21b415ab239"
+        }
+      ]
+    },
+    {
+      "window": "K3",
+      "sourceCompleteRoot": 43,
+      "actualCompleteTerminal": 54,
+      "main": {
+        "passed": true,
+        "checks": 59,
+        "seconds": 19.42,
+        "classification": "KILL_CONFIRMED"
+      },
+      "wire": {
+        "passed": true,
+        "checks": 36,
+        "counts": {
+          "attackRequests": 4,
+          "attackReplies": 4,
+          "committed": 4,
+          "rejected": 0,
+          "journalReads": 3,
+          "rootMarkers": 3
+        }
+      },
+      "hostExit": 0,
+      "driverSeconds": 32.62,
+      "store": {
+        "status": "CAREER3_KILL1208_TWO_KILLS_FULL_CHAIN_STORE_PASS",
+        "completeChain": [
+          0,
+          54
+        ],
+        "finalHp": 50,
+        "finalLife": 2,
+        "finalLevel": 1,
+        "finalExperience": 70,
+        "genericFinalFacts": {
+          "quests": [
+            {
+              "questId": 1207,
+              "phase": "Completed",
+              "progress": 1
+            },
+            {
+              "questId": 1208,
+              "phase": "Active",
+              "progress": 2,
+              "requiredCount": 3
+            }
+          ],
+          "rewardCount": 1,
+          "earned": 70
+        },
+        "actualTaskChanges": [
+          {
+            "sequence": 54,
+            "kind": "RootDeath",
+            "questId": 1208,
+            "progress": 2,
+            "sourceSpawnId": 13186
+          }
+        ],
+        "newRespawns": [],
+        "emptyEquipment": true,
+        "sourceFilesByteIdentical": 118
+      },
+      "actualRootMarks": [
+        45,
+        46,
+        54
+      ],
+      "evidence": [
+        {
+          "path": "qa-current/career3-kill1208-k3-01/main-result.json",
+          "bytes": 122020,
+          "sha256": "2e71ec725bf8ffd371a3a3e5e1f7d10865f05ca4745097ab62566a59c3972d87"
+        },
+        {
+          "path": "qa-current/career3-kill1208-k3-01/joint-gate.json",
+          "bytes": 2187,
+          "sha256": "c7d956e04d7ef55c1253a2d6854875a3894a5db037a31c25352b2401f5e41972"
+        },
+        {
+          "path": "qa-current/career3-kill1208-k3-01/host-terminal.json",
+          "bytes": 101,
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "next-career3-kill1208-store-audit/k3-store-safe-summary.json",
+          "bytes": 8500,
+          "sha256": "49bdae07141b18b3f2a8ee4adf590bbe97ee5e2a8db40b7ad9db6c0433b57690"
+        },
+        {
+          "path": "next-career3-kill1208-combat-reusable-runtime/K3-runtime-freeze.json",
+          "bytes": 28103,
+          "sha256": "f74d34669aa0559eb5d6796a00ea1f4bbf93e8dd5329011efe86aa7de471c9ab"
+        }
+      ],
+      "actualOneTarget": {
+        "sourceSpawn": 13186,
+        "sourcePrototype": 1087,
+        "generation": 1,
+        "startingHp": 100,
+        "committedHits": 4,
+        "healthHistory": [
+          100,
+          75,
+          50,
+          25,
+          0
+        ],
+        "finalPlayerHp": 50,
+        "life": 2
+      }
+    },
+    {
+      "window": "K4",
+      "sourceCompleteRoot": 54,
+      "actualCompleteTerminal": 65,
+      "main": {
+        "passed": true,
+        "checks": 54,
+        "seconds": 17.412,
+        "classification": "PLAYER_DIED"
+      },
+      "wire": {
+        "passed": true,
+        "checks": 36,
+        "counts": {
+          "attackRequests": 3,
+          "attackReplies": 3,
+          "committed": 3,
+          "rejected": 0,
+          "journalReads": 2,
+          "rootMarkers": 3
+        }
+      },
+      "hostExit": 0,
+      "driverSeconds": 30.36,
+      "store": {
+        "status": "CAREER3_KILL1208_PLAYER_DIED_FULL_CHAIN_STORE_PASS",
+        "completeChain": [
+          0,
+          65
+        ],
+        "finalHp": 0,
+        "finalLife": 2,
+        "finalLevel": 1,
+        "finalExperience": 70,
+        "genericFinalFacts": {
+          "quests": [
+            {
+              "questId": 1207,
+              "phase": "Completed",
+              "progress": 1
+            },
+            {
+              "questId": 1208,
+              "phase": "Active",
+              "progress": 2,
+              "requiredCount": 3
+            }
+          ],
+          "rewardCount": 1,
+          "earned": 70
+        },
+        "actualTaskChanges": [],
+        "newRespawns": [
+          {
+            "sequence": 64,
+            "mapId": 1,
+            "targetCount": 1
+          }
+        ],
+        "emptyEquipment": true,
+        "sourceFilesByteIdentical": 145
+      },
+      "actualRootMarks": [
+        56,
+        57,
+        65
+      ],
+      "evidence": [
+        {
+          "path": "qa-current/career3-kill1208-k4-01/main-result.json",
+          "bytes": 83153,
+          "sha256": "0b94e4b902959a8d5c3e28a1e7b697152878a96a88236397ed888e982d26389d"
+        },
+        {
+          "path": "qa-current/career3-kill1208-k4-01/joint-gate.json",
+          "bytes": 2184,
+          "sha256": "f6898d95460caf792f94ec59774850a00e4de472866d99f539a854e92d97051d"
+        },
+        {
+          "path": "qa-current/career3-kill1208-k4-01/host-terminal.json",
+          "bytes": 101,
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "next-career3-kill1208-store-audit/k4-store-safe-summary.json",
+          "bytes": 8129,
+          "sha256": "3e4e0a71a21c8d0823ff2f4c403be7ed1d4cf4fc91c4b63ae3e79ab5b4585cce"
+        },
+        {
+          "path": "next-career3-kill1208-combat-reusable-runtime/K4-runtime-freeze.json",
+          "bytes": 28104,
+          "sha256": "8c94ba0984b89baed94928b843e89ffaae65db15a9f86384bf3f167fb1211f2f"
+        }
+      ],
+      "actualOneTarget": {
+        "sourceSpawn": 13187,
+        "sourcePrototype": 1087,
+        "generation": 1,
+        "startingHp": 100,
+        "committedHits": 3,
+        "healthHistory": [
+          100,
+          75,
+          50,
+          25
+        ],
+        "finalPlayerHp": 0,
+        "life": 2
+      }
+    },
+    {
+      "window": "KR2",
+      "sourceCompleteRoot": 65,
+      "actualCompleteTerminal": 69,
+      "main": {
+        "passed": true,
+        "checks": 40,
+        "seconds": 21.609,
+        "classification": "REVIVED_CONFIRMED"
+      },
+      "wire": {
+        "passed": true,
+        "checks": 31,
+        "counts": {
+          "reviveRequests": 1,
+          "lifeStates": 2,
+          "equipmentReads": 1,
+          "journalReads": 1,
+          "rootMarkers": 3
+        }
+      },
+      "hostExit": 0,
+      "driverSeconds": 35.11,
+      "store": {
+        "status": "CAREER3_KILL1208_REVIVED_FULL_CHAIN_STORE_PASS",
+        "completeChain": [
+          0,
+          69
+        ],
+        "finalHp": 100,
+        "finalLife": 3,
+        "finalLevel": 1,
+        "finalExperience": 70,
+        "genericFinalFacts": {
+          "quests": [
+            {
+              "questId": 1207,
+              "phase": "Completed",
+              "progress": 1
+            },
+            {
+              "questId": 1208,
+              "phase": "Active",
+              "progress": 2,
+              "requiredCount": 3
+            }
+          ],
+          "rewardCount": 1,
+          "earned": 70
+        },
+        "actualTaskChanges": [],
+        "newRespawns": [],
+        "emptyEquipment": true,
+        "sourceFilesByteIdentical": 172
+      },
+      "actualRootMarks": [
+        66,
+        69,
+        69
+      ],
+      "evidence": [
+        {
+          "path": "qa-current/career3-kill1208-kr2-01/main-result.json",
+          "bytes": 51777,
+          "sha256": "5e54d1e3e2f640dc557f346d10083ce44bef9a10d1dd2b65f4a4d8d49e9f7450"
+        },
+        {
+          "path": "qa-current/career3-kill1208-kr2-01/joint-gate.json",
+          "bytes": 1933,
+          "sha256": "a55ed181b036fa470d7dba1c5870ab9f79d4aaf2d2c9540ec0b1e0abaf42929a"
+        },
+        {
+          "path": "qa-current/career3-kill1208-kr2-01/host-terminal.json",
+          "bytes": 101,
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "next-career3-kill1208-store-audit/kr2-store-safe-summary.json",
+          "bytes": 4351,
+          "sha256": "d4e2005b8d5a08ad9b3ec5d225a17e9a0f5af9dabe18f32c8d2a298a4976342d"
+        },
+        {
+          "path": "next-career3-kill1208-revive-runtime/KR2-runtime-freeze.json",
+          "bytes": 27865,
+          "sha256": "c3ffdb1bdbc25aef85490b7057c1e3b655fdefdcff429f55aef07b6c8adc0cec"
+        }
+      ]
+    },
+    {
+      "window": "K5",
+      "sourceCompleteRoot": 69,
+      "actualCompleteTerminal": 74,
+      "main": {
+        "passed": true,
+        "checks": 59,
+        "seconds": 19.752,
+        "classification": "KILL_CONFIRMED"
+      },
+      "wire": {
+        "passed": true,
+        "checks": 36,
+        "counts": {
+          "attackRequests": 1,
+          "attackReplies": 1,
+          "committed": 1,
+          "rejected": 0,
+          "journalReads": 3,
+          "rootMarkers": 3
+        }
+      },
+      "hostExit": 0,
+      "driverSeconds": 33.35,
+      "store": {
+        "status": "CAREER3_KILL1208_READY_THREE_KILLS_FULL_CHAIN_STORE_PASS",
+        "completeChain": [
+          0,
+          74
+        ],
+        "finalHp": 100,
+        "finalLife": 3,
+        "finalLevel": 1,
+        "finalExperience": 70,
+        "genericFinalFacts": {
+          "quests": [
+            {
+              "questId": 1207,
+              "phase": "Completed",
+              "progress": 1
+            },
+            {
+              "questId": 1208,
+              "phase": "Ready",
+              "progress": 3,
+              "requiredCount": 3
+            }
+          ],
+          "rewardCount": 1,
+          "earned": 70
+        },
+        "actualTaskChanges": [
+          {
+            "sequence": 74,
+            "kind": "RootDeath",
+            "questId": 1208,
+            "progress": 3,
+            "sourceSpawnId": 13187
+          }
+        ],
+        "newRespawns": [],
+        "emptyEquipment": true,
+        "sourceFilesByteIdentical": 182
+      },
+      "actualRootMarks": [
+        71,
+        72,
+        74
+      ],
+      "evidence": [
+        {
+          "path": "qa-current/career3-kill1208-k5-01/main-result.json",
+          "bytes": 120268,
+          "sha256": "dc58b5e140132105b6b86cbb308ecef0e25384d0e2e89b0ee9fb44116b34b0ff"
+        },
+        {
+          "path": "qa-current/career3-kill1208-k5-01/joint-gate.json",
+          "bytes": 2189,
+          "sha256": "8f4583d48b24b6baf75b4f131072d13da57007c710c730cf5e763d531e144b42"
+        },
+        {
+          "path": "qa-current/career3-kill1208-k5-01/host-terminal.json",
+          "bytes": 101,
+          "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+        },
+        {
+          "path": "next-career3-kill1208-store-audit/k5-store-safe-summary.json",
+          "bytes": 5029,
+          "sha256": "3a3d397a815192f1a1c839e2d57f426b7b25914b101f45ae9e7efa6318d2903b"
+        },
+        {
+          "path": "next-career3-kill1208-combat-reusable-runtime/K5-runtime-freeze.json",
+          "bytes": 28109,
+          "sha256": "819e5f9536139a0586135419a04c83cd792132cc2bd0751b17e90b9f56a83e23"
+        }
+      ],
+      "actualOneTarget": {
+        "sourceSpawn": 13187,
+        "sourcePrototype": 1087,
+        "generation": 1,
+        "startingHp": 25,
+        "committedHits": 1,
+        "healthHistory": [
+          25,
+          0
+        ],
+        "finalPlayerHp": 100,
+        "life": 3
+      }
+    }
+  ],
+  "bounds": [
+    "Dynamic actual source candidate, same-frame original mouse click; no target/HP/position/camera injection or direct Attack fixture.",
+    "K2 andK4 are actual player deaths with no new credit, not kill successes. Original dead chains retained; KR/KR2 separately use original explicitRevive UI.",
+    "K4 root64 legally respawns original13349 to generation2/HP100 under unchanged30s source policy; no invented credit.",
+    "K5 actual selected13187 was persistedHP25/gen1; one25damage gave thirdcredit. No hard-locked partial target.",
+    "Revive configured entry uses NEW-largest-native-polygon-center-v1, not a claim of original GS/mobile revive restoration.",
+    "K5 ends Ready3/AwaitingSubmit with no1208receipt, no200 reward; explicitSubmit remains separate."
+  ]
+}

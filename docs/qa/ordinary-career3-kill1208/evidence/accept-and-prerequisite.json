@@ -1,0 +1,105 @@
+{
+  "status": "ACTUAL_K0_ACCEPT_ALL_THREE_GATES_PASS",
+  "prerequisite": "Same new career3 complete successful1207 T1 root0..14, canonical1207 reward70; not old failedC0 or another character.",
+  "window": {
+    "window": "K0",
+    "sourceCompleteRoot": 14,
+    "actualCompleteTerminal": 17,
+    "main": {
+      "passed": true,
+      "checks": 47,
+      "seconds": 14.696,
+      "classification": "1208_EXPLICIT_ACCEPT_ACTIVE0"
+    },
+    "wire": {
+      "passed": true,
+      "checks": 39,
+      "counts": {
+        "killRequests": 3,
+        "killReplies": 3,
+        "journalReads": 1,
+        "rootMarkers": 5
+      }
+    },
+    "hostExit": 0,
+    "driverSeconds": 34.88,
+    "store": {
+      "status": "CAREER3_KILL1208_ACCEPT_FULL_CHAIN_STORE_PASS",
+      "completeChain": [
+        0,
+        17
+      ],
+      "finalHp": 100,
+      "finalLife": 1,
+      "finalLevel": 1,
+      "finalExperience": 70,
+      "genericFinalFacts": {
+        "quests": [
+          {
+            "questId": 1207,
+            "phase": "Completed",
+            "progress": 1
+          },
+          {
+            "questId": 1208,
+            "phase": "Active",
+            "progress": 0,
+            "requiredCount": 3
+          }
+        ],
+        "rewardCount": 1,
+        "earned": 70
+      },
+      "actualTaskChanges": [
+        {
+          "sequence": 17,
+          "kind": "Accept",
+          "questId": 1208
+        }
+      ],
+      "newRespawns": [],
+      "emptyEquipment": true,
+      "sourceFilesByteIdentical": 48,
+      "sourcePreservationEvidence": "Independently fresh-reverified original complete successful T1 source48files against retained private before manifest; raw manifest not published."
+    },
+    "actualRootMarks": [
+      16,
+      16,
+      16,
+      17,
+      17
+    ],
+    "evidence": [
+      {
+        "path": "qa-current/career3-kill1208-k0-01/main-result.json",
+        "bytes": 71377,
+        "sha256": "d5acfe5c1681dd70b9e608851406f9a1422e32039cb7190f3d015d3f5b4349fa"
+      },
+      {
+        "path": "qa-current/career3-kill1208-k0-01/joint-gate.json",
+        "bytes": 2303,
+        "sha256": "131a5faf28074ce302a1fcc6c7b1a968eeb8ba864c1e52f87f109b1771c6b93d"
+      },
+      {
+        "path": "qa-current/career3-kill1208-k0-01/host-terminal.json",
+        "bytes": 101,
+        "sha256": "bcbfc1d979a4935fa992d785f61ee732a9ffe14ba5e55060afd3e2765b5cd3bf"
+      },
+      {
+        "path": "next-career3-kill1208-store-audit/k0-store-safe-summary.json",
+        "bytes": 4364,
+        "sha256": "f1bedb3b4051cc84670b2398c29e6c33dd69f6f0fd97cb0b895aa4a16338b380"
+      },
+      {
+        "path": "next-career3-kill1208-runtime/K0-runtime-freeze.json",
+        "bytes": 22196,
+        "sha256": "bcd7da7f3768cdc65d8b373880fa383350a00fc2c19efd0a8a3886f725e2b2b5"
+      }
+    ]
+  },
+  "bounds": [
+    "Original13422 publisher Inspect/uniqueAccept/Cancel; noMove/Travel/Attack/Submit/ACK.",
+    "Active0/3 is acceptance only, not quest completion.",
+    "Before1208 seven-page data is compiled presentation metadata, not proof of seven-page gameplay restoration."
+  ]
+}
