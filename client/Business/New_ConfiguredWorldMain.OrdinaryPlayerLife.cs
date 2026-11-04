@@ -67,6 +67,7 @@ public partial class NewConfiguredWorldMain
   if(update.State.Hp==0&&!wasDead){RetireOrdinaryWarning();CancelClickAttack();RetireInventory();RetirePlayerGameplayForDeath();}
   if(update.Damaged&&message.Damage is{} proof)
   {
+   ObserveOrdinaryReceivedNumber(update.State,proof);
    SetMeta("ordinary_player_damage_sequence",proof.EventSequence);SetMeta("ordinary_player_damage_attacker",proof.AttackerEntityId);
    // Admission already consumed the authoritative event. Player death does not revoke
    // this last attacker's visual receipt; no CanAct gate and no inferred local heading.
@@ -132,3 +133,4 @@ public partial class NewConfiguredWorldMain
   ApplyOrdinaryPlayerLifeVisual();RefreshOrdinaryPlayerLifeView();
  }
 }
+

@@ -68,6 +68,7 @@ public partial class NewConfiguredWorldMain
   if(update.Transferred)playerHealthEntryWaitAt=FieldAiNow;
   if(update.State.Hp==0&&!wasDead)RetirePlayerGameplayForDeath();
   ObservePlayerHealthWorld();ApplyPlayerHealthVisual();
+  if(update.ContactDamageObserved)ObserveFieldReceivedNumber(update.State);
   // A genuine HP event can update the NEW UI; ordinary field cues never reach this path.
   if(update.ContactDamageObserved&&update.State.Hp>0&&hero is not null&&position is{} visible&&mountedEpoch==visible.MapEpoch&&all31Scope?.MapEpoch==visible.MapEpoch&&all31Client.HasPublished&&update.State.Scope==new NewPlayerHealthScope(fieldAiServerGeneration,visible.ClientMapId,visible.RuntimeMapId,visible.MapEpoch,all31Client.InstanceId))
   {CancelSourceMotion();try{if(MapOwnedPlayerHealthEnabled)hero.TryPlayNewMapOwnedPlayerHealthContact(generation,update.State);else hero.TryPlayNewPlayerHealthContact(generation,update.State);}catch(Exception e)when(e is InvalidDataException or InvalidOperationException){SetMeta("new_player_health_visual_fallback",e.GetType().Name);}}
@@ -115,3 +116,4 @@ public partial class NewConfiguredWorldMain
   RefreshPlayerHealthView();
  }
 }
+

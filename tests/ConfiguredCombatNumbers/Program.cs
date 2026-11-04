@@ -1,0 +1,21 @@
+using Jianxia2.Client.UI;
+int checks=0;
+void Check(bool ok,string name){if(!ok)throw new Exception(name);checks++;}
+var q=new NewConfiguredCombatNumberQueue();var a=new object();var b=new object();bool current=true;
+Check(!q.Add(a,0,false,()=>true),"zero rejected");Check(!q.Add(a,-5,false,()=>true),"negative rejected");
+Check(q.Add(a,25,false,()=>current),"outgoing accepted");Check(q.Add(a,27,false,()=>current),"second preserved");
+Check(q.Add(b,9,true,()=>true),"incoming accepted");Check(q.Entries.Count==3,"not merged");
+q.Advance(.1);var e=q.Entries[0];Check(e.Style.Text=="25"&&e.Style.Color=="ffffff","white exact damage");
+Check(e.X==-30&&e.Y==0&&e.Age==-.1&&!e.Visible,"first delay");
+Check(q.Entries[1].X==30&&q.Entries[1].Y==30&&q.Entries[1].Age==-.2,"staggered target");
+Check(q.Entries[2].X==30&&q.Entries[2].Style.Color=="ff1300","first incoming right red");
+q.Advance(.1);Check(e.Visible,"visible after delay");Check(e.Style.Rise(.125)==50,"outgoing rise");
+Check(q.Entries[2].Style.Rise(.1)==100,"incoming fast rise");
+current=false;q.Advance(0);Check(q.Entries.Count==1,"retired target removed");
+q.Add(b,4,true,()=>true);q.Advance(.1);Check(q.Entries.Last().X==-30,"incoming alternates across batches");
+q.Clear();Check(q.Entries.Count==0,"clear");
+for(int i=0;i<32;i++)Check(q.Add(a,i+1,false,()=>true),"bounded add "+i);
+Check(!q.Add(a,100,false,()=>true),"overflow bounded");q.Advance(.1);q.Advance(4);Check(q.Entries.Count==0,"expiry");
+q.Add(a,1,false,()=>true);q.Advance(double.NaN);Check(q.Entries.Count==0,"nan clears");
+Check(NewConfiguredCombatNumberStyle.FontSize==48&&NewConfiguredCombatNumberStyle.OutlineSize==2,"source typography");
+Console.WriteLine($"PASS {checks} queue assertions");

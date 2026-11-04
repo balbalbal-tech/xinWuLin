@@ -435,7 +435,7 @@ public partial class NewConfiguredWorldMain:Node
         var request=combatClient.TryAttack(entityId,position.Revision,context,inputAllowed);
         if(request is null){status.Text="NEW战斗：等待完整服务器状态/上次响应，或目标已死亡；未发送攻击";return;}
         CloseNpc();pendingPortal=null;presentation.SelectNewCombatTarget(entityId);combatPendingAt=combatClock.GetTimestamp();
-        ObserveSourceMotionIssued(request);
+        ObserveSourceMotionIssued(request);ObserveFixedNumberIssued(request);
         _=connection.SendAsync(NewConfiguredCombatProtocol.Attack,request);
         status.Text="NEW固定规则攻击请求已发送；HP/死亡仅以服务器完整快照为准，模型为无赖占位";
     }
@@ -448,14 +448,14 @@ public partial class NewConfiguredWorldMain:Node
         {
             var completeRows=combatClient.Published.Values.ToArray();
             presentation.ApplyNewCombatSnapshot(context.MapEpoch,completeRows);
-            ObserveSourceMotionHealth(completeRows); // Presentation only AFTER full upstream admission + HP application.
+            ObserveFixedNumberHealth(completeRows);ObserveSourceMotionHealth(completeRows); // Presentation only AFTER full upstream admission + HP application.
         }
     }
     private void AcceptCombatResult(NewConfiguredCombatResult value)
     {
         if(!ready||options?.CombatEnabled!=true||CombatContext is not { } context)throw new InvalidDataException("combat_result_before_admission");
         if(combatClient.AcceptResult(value,context))
-        {ObserveSourceMotionResult(value);status.Text="NEW战斗服务器："+value.Code+"；不从结果包推算HP或任务击杀";}
+        {ObserveFixedNumberResult(value);ObserveSourceMotionResult(value);status.Text="NEW战斗服务器："+value.Code+"；不从结果包推算HP或任务击杀";}
     }
     private void CloseReadOnlyNpc(){CloseNpcStatus();npcClient.Cancel();npcView?.Close();}
     private void CloseNpc(){CloseTrainingEquipment();defaultGenericView?.Invalidate();defaultKillView?.Invalidate();defaultGuide1206View?.Invalidate();CancelNpcApproach();genericTalk?.Invalidate();talkFamilyView?.Invalidate();ClearKillTaskContact(true);manualLevel?.Cancel(true);CancelSourceMotion();CloseReadOnlyNpc();questClient?.Invalidate();quest1202?.Invalidate();guide1203?.Cancel(true);}
@@ -502,6 +502,7 @@ public partial class NewConfiguredWorldMain:Node
     }
     private void ClearWorld(bool preserveTaskNavigation=false)
     {
+        ClearCombatNumbers();
         if(!preserveTaskNavigation)CancelRecordedTaskNavigation();
         RetireOrdinaryWarning();
         RetireOrdinaryMotionEntry();
@@ -522,4 +523,5 @@ public partial class NewConfiguredWorldMain:Node
     {if(gracefulExitStarted){RecordGracefulApplicationFault(reason);return;}RetireLobby();RetireOrdinaryMotionSession();defaultGenericNegotiated=false;defaultGenericView?.Invalidate(false);defaultKillView?.Invalidate(false);defaultGuide1206View?.Invalidate(false);RetirePlayerHealthSession();npcStatusClient.Invalidate();manualLevel?.Invalidate();guide1203?.Invalidate();guideServerGeneration=0;combatJoined=false;generation++;connecting=false;ready=false;position=null;pendingPortal=null;travelSent=false;queuedMove=null;commandRevision=null;connection.Disconnect(false);worldMap?.Close();ClearWorld();status.Text="NEW 世界未就绪："+reason;GD.PushWarning(status.Text);}
     public override void _ExitTree(){if(gracefulExitStarted){ExitGracefulTree();return;}RetireRecordedQuestJournalSession();RetireTrainingEquipmentSession();RetireOrdinaryWarningSession();RetireLobby();RetireOrdinaryMotionSession();defaultGenericNegotiated=false;defaultGenericView?.Invalidate(false);defaultKillView?.Invalidate(false);defaultGuide1206View?.Invalidate(false);CancelNpcApproach();genericTalk?.Invalidate(false);talkFamilyView?.Invalidate(false);ClearKillTaskContact(false);ClearTalkFamilyEntry();playerHealthRosterAck.Clear();playerHealth.Invalidate();npcStatusClient.Invalidate();manualLevel?.Invalidate();ClearAll31Map();ClearSourceMotion();guide1203?.Invalidate();guideServerGeneration=0;combatClient.Reset();combatJoined=false;questClient?.Invalidate(false);exiting=true;generation++;connection.Dispose();presentation?.Clear();SourceModelLoader.Clear();}
 }
+
 
