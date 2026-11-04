@@ -97,7 +97,7 @@ public sealed partial class MobileBootstrapClient
         // Host writes matching cancel197 before the lethal witness/176/85/171.
         // Clear only still-unsent owner intent, never Gas/CD/catalog or another Player's root.
         _tumoCancellation.Cancel();_tumoCancellation.Dispose();_tumoCancellation=new();
-        _tumoRoot=null;_tumoStage=0;_tumoEvents.Clear();ResetBladeRootImpact();
+        _tumoRoot=null;_tumoStage=0;_rootChantProgress.Clear();_tumoEvents.Clear();ResetBladeRootImpact();
         _tumoAwaitFresh=true;_tumoFreshFloor=_tumoState?.StateSequence??0;
         long supplySequence=_bladeGasSupplySequence;RetireBladeGasSupply();_bladeGasSupplySequence=supplySequence;
     }

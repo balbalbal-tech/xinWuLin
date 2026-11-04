@@ -472,7 +472,7 @@ public sealed partial class MobileBootstrapClient
         if (reply.Error != 0)
         {
             if (reply.Error != 1 || reply.InstanceId != 0) throw new InvalidDataException("mobile_tumo_demo_rejection_shape");
-            _tumoRoot = null; _tumoStage = 0; ResetBladeRootImpact(); _tumoAwaitFresh = true; _tumoFreshFloor = _tumoState?.StateSequence ?? 0;
+            _tumoRoot = null; _tumoStage = 0; _rootChantProgress.Clear(); ResetBladeRootImpact(); _tumoAwaitFresh = true; _tumoFreshFloor = _tumoState?.StateSequence ?? 0;
             _tumoError = "tumo_demo_request_rejected"; return;
         }
         if (reply.InstanceId == 0 || !root.Scope.Current(root.Target)) throw new InvalidDataException("mobile_tumo_demo_accept_identity");
@@ -494,6 +494,8 @@ public sealed partial class MobileBootstrapClient
         if (_tumoStage != expected || s.AnimationTime != duration) throw new InvalidDataException("mobile_tumo_demo_stage_order");
         _tumoStage = expected + 1;
         AddTumoEvent(packet.Opcode switch { 193 => MobileTumoDemoEventKind.Chant, 194 => MobileTumoDemoEventKind.Channel, _ => MobileTumoDemoEventKind.Cast }, root, s.Position, s.Direction, duration, targetPosition: s.TargetPosition);
+        // Publish display timing only after the actual accepted event is recorded.
+        if(packet.Opcode==193)_rootChantProgress.Accepted(root,duration,_milliseconds());else _rootChantProgress.Clear();
     }
     private void ReceiveTumoStop(MobileSpellStop stop)
     {
@@ -508,7 +510,7 @@ public sealed partial class MobileBootstrapClient
             !TumoImpactPlanComplete(root.Definition, _bladeRootImpactsConsumed, _bladeRootFirstImpactLethalSkip)))
             throw new InvalidDataException("mobile_blade_root_stop_before_hurt");
         AddTumoEvent(MobileTumoDemoEventKind.Stop, root, stop.Position, stop.Direction, 0, stop.IsCanceled, stop.InterruptBy, targetPosition: stop.TargetPosition);
-        _tumoRoot = null; _tumoStage = 0; _tumoAwaitFresh = true; _tumoFreshFloor = _tumoState?.StateSequence ?? 0;
+        _tumoRoot = null; _tumoStage = 0; _rootChantProgress.Clear(); _tumoAwaitFresh = true; _tumoFreshFloor = _tumoState?.StateSequence ?? 0;
         _tumoError = ""; ResetBladeRootImpact();
     }
     private void AddTumoEvent(MobileTumoDemoEventKind kind, TumoRoot root, Vector3f position, Vector3f direction,
@@ -531,7 +533,7 @@ public sealed partial class MobileBootstrapClient
         if (_tumoStateRequest is { } id) { _pending.Remove(id); _controlDeadline.Complete(id); }
         _tumoCancellation.Cancel(); _tumoCancellation.Dispose(); _tumoCancellation = new();
         _bladeBasicCooldown = null; _bladeBladeBasicCooldown = null; _bladeGloveBasicCooldown = null; _bladeStaffBasicCooldown = null;
-        _tumoStateRequest = null; _tumoState = null; _tumoCatalog = null; _tumoRoot = null; _tumoStage = 0;
+        _tumoStateRequest = null; _tumoState = null; _tumoCatalog = null; _tumoRoot = null; _tumoStage = 0; _rootChantProgress.Clear();
         _tumoKnownTarget = null; _tumoKnownCreation = null; _tumoEvents.Clear(); _tumoError = ""; _tumoAwaitFresh = false;
         _tumoRetiredPrefix = null; ResetBladeRootImpact(); ResetBladeRootFieldTargets(); ClearBladeCooldownState();
         // Local issued SN/event high-water never resets or replays on a new scope.

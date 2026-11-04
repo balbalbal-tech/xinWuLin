@@ -16,7 +16,7 @@ public partial class GameUi
     }
     internal void ObserveMobileFuhuCastbar(object owner, MobileCombatFuhuCastbarSnapshot snapshot)
     {
-        if (WantedEnvelopeProbeOnly || Page != "adventure" || !snapshot.Active || snapshot.DurationMs == 0)
+        if (_mobileRootCastbar is not null || WantedEnvelopeProbeOnly || Page != "adventure" || !snapshot.Active || snapshot.DurationMs == 0)
         { ResetMobileFuhuCastbar(); return; }
         if (!ReferenceEquals(_mobileFuhuCastbarOwner, owner) || _mobileFuhuCastbar is null ||
             !GodotObject.IsInstanceValid(_mobileFuhuCastbar) || _mobileFuhuCastbar.IsQueuedForDeletion())

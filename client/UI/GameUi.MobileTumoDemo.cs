@@ -27,6 +27,7 @@ public partial class GameUi
 
     internal void ResetMobileTumoDemo()
     {
+        ResetMobileRootChant();
         ++_mobileTumoEpoch; _mobileTumoOwner = null; _mobileTumoView = null;
         _mobileChanyuan=null;_mobileChanyuanReady=false;_mobileChanyuanPending=false;
         _mobileSelfSupport=null;_mobileSelfSupportReady=false;_mobileSelfSupportPending=false;

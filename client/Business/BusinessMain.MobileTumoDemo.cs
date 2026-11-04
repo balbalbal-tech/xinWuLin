@@ -165,6 +165,7 @@ public partial class BusinessMain
             ? _mobileRootHotbar.Snapshot().Select(id => BuildMobileTumoView(owner, id)).ToArray()
             : new[] { selected };
         _ui.ObserveMobileTumoDemo(_mobileTumoUiIdentity, selected, slots, _mobileRootHotbar.EditingSlot);
+        _ui.ObserveMobileRootChant(_mobileTumoUiIdentity, owner.RootChantProgress);
         _ui.ObserveMobileSelfSupport(owner.SelfSupportState,owner.CanCastSelfSupport,owner.SelfSupportPending);
         _ui.ObserveMobileWuxiang(owner.WuxiangState,owner.CanCastWuxiang,owner.WuxiangPending);
         _ui.ObserveMobileChanyuan(owner.ChanyuanLearning.Value,owner.CanRequestChanyuanLearning,owner.ChanyuanLearning.Pending);
