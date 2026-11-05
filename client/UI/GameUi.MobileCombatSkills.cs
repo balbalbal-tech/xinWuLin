@@ -184,7 +184,7 @@ public partial class GameUi
                 button.TooltipText = "快捷" + (destination + 1) + "：" + (_mobileCombatShortcuts.Learned(current.Id) ? current.Name : "尚无已学技能") + "\n换为" + skill.Name;
                 BindMobileCombatSkillClick(button, () =>
                 {
-                    if (!MobileCombatSkillPanelCurrent(panel, owner, epoch) || !choice.Visible || !button.IsVisibleInTree()) return;
+                    if (!MobileCombatSkillPanelCurrent(panel, owner, epoch) || _mobileCombatSkillDetailId != skill.Id || !choice.Visible || !button.IsVisibleInTree()) return;
                     if (!_mobileCombatShortcuts.Swap(owner, epoch, skill.Id, destination)) return;
                     RenderMobileCombatSkillRows(); FitMobileCombatHud();
                 });
