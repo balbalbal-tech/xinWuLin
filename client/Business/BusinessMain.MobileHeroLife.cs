@@ -90,7 +90,23 @@ public partial class BusinessMain
             bool queued = owner.TryRequestDefaultRevive();
             _ui.SetMobileBootstrapNotice(queued ? "原地复活请求已提交，等待服务器复活及生命消息。" : "复活请求未发出，请核对当前角色与服务器状态。");
             return queued;
-        }, owner.BladeEnemyReviveHp);
+        }, owner.BladeEnemyReviveHp, () =>
+        {
+            if (!CanLeaveMobileHeroLife(owner, hero, death)) return false;
+            MobileLeaveCharacter();
+            return _leaving && _mobileLeaveIntent is not null;
+        }, CanLeaveMobileHeroLife(owner, hero, death));
+    }
+
+    private bool CanLeaveMobileHeroLife(MobileBootstrapClient owner, object hero, object death)
+    {
+        var current = owner.HeroLife;
+        return _authenticated && !_leaving && !_logoutPending && !_mobileExiting &&
+            ReferenceEquals(owner, _mobile) && owner.Connection.Connected &&
+            owner.Phase == MobileBootstrapPhase.InMap && _ui.Page == "adventure" &&
+            ReferenceEquals(hero, owner.Presentation.Hero) && ReferenceEquals(current.HeroCreation, hero) &&
+            ReferenceEquals(current.DeathIdentity, death) &&
+            current.State is MobileHeroLifeState.Dead or MobileHeroLifeState.Reviving or MobileHeroLifeState.AwaitingHealth;
     }
 
     private bool MobileHeroLifeInput(InputEvent input)
