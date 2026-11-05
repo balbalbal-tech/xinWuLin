@@ -70,11 +70,17 @@ public partial class GameUi
         if (inventoryChanged) { CloseMobileRootMedicineTip(); RenderMobileEquipment(); }
         if (changed && !ownerChanged && oldTip is { } old && CurrentRootMedicine(old.SourceInstanceId) is { } current &&
             old.SourceGeneration == current.SourceGeneration) OpenMobileRootMedicineTip(current);
-        // A live eligibility change can disable the existing action without
-        // changing the authoritative inventory snapshot (e.g. moving or dying).
+        // Eligibility may change while the same authoritative item and tip remain.
+        // Keep its explanation and native action hint consistent with Disabled.
         if (RootMedicineTipOpen && _rootMedicineTipItem is { } shown)
-            foreach (var button in Tree(_rootMedicineTip!).OfType<Button>().Where(b => b.Name == "MobileRootMedicineUseOne"))
-                button.Disabled = !RootMedicineUseReady(shown);
+        {
+            string status = RootMedicineTipStatus(shown);
+            string description = RootMedicineTipDescription(shown, status);
+            if (_rootMedicineTip!.Component<Label>("$itemDes") is { } detail && detail.Text != description)
+                SourcePrefabView.SetSourceText(detail, description);
+            foreach (var button in Tree(_rootMedicineTip).OfType<Button>().Where(b => b.Name == "MobileRootMedicineUseOne"))
+            { button.Disabled = !RootMedicineUseReady(shown); button.TooltipText = status; }
+        }
     }
     internal void ResetMobileRootMedicine()
     {
@@ -150,6 +156,24 @@ public partial class GameUi
         }
         return true;
     }
+    private string RootMedicineTipStatus(MobileRootMedicineItem item)
+    {
+        bool hp = RootMedicineHp(item); string resource = hp ? "HP" : "MP";
+        long? value = hp ? _rootMedicineHp : _rootMedicineMp, max = hp ? _rootMedicineMaxHp : _rootMedicineMaxMp;
+        string status = _rootMedicine?.Pending == true ? "正在等待服务器结果，数量尚未确认。" : RootMedicineUseReady(item) ? "点击下方使用1个。" :
+            _rootMedicineHp == 0 ? "角色已死亡，不能使用药品。" : value == max && max > 0 ? resource + "已满，不消耗药品。" : "请停下并等待状态同步。";
+        if (_rootMedicine?.Error.Length > 0) status += "\n" + RootMedicineReason(_rootMedicine.Error);
+        return status;
+    }
+    private string RootMedicineTipDescription(MobileRootMedicineItem item, string status)
+    {
+        bool hp = RootMedicineHp(item); string resource = hp ? "HP" : "MP";
+        long? value = hp ? _rootMedicineHp : _rootMedicineMp, max = hp ? _rootMedicineMaxHp : _rootMedicineMaxMp;
+        int percent=MobileRootMedicineQuickUse.Definition(_rootMedicine?.Value,item)?.Percent??60;
+        return "单次恢复最大" + resource + "的" + percent + "%，不超过上限。\n" +
+            (value is { } current && max is { } maximum ? $"实际{resource}：{current}/{maximum}\n" : $"实际{resource}：未同步\n") +
+            (item.SourceInstanceId>=10?"NEW终身1件额度；原冷却未实现，等级仅作元数据。\nNEW复用HP/MP药图标，不是本物品原素材。\n":"本角色各100个，仅领取一次；死亡时不能吃药。\n") + status;
+    }
     private void OpenMobileRootMedicineTip(MobileRootMedicineItem item)
     {
         if (!MobileEquipmentOpen || !RootMedicineKnown || !ReferenceEquals(item, CurrentRootMedicine(item.SourceInstanceId)) ||
@@ -161,19 +185,17 @@ public partial class GameUi
         _rootMedicineTip = _sourceItemTip = tip; _rootMedicineTipItem = item;
         tip.ShowRoot(); tip.SetLegacyLayerOffset(1500); tip.MouseFilter = MouseFilterEnum.Stop;
         foreach (var (_, button) in tip.Buttons()) button.Disabled = true;
-        if (tip.Bind("$closeBg", CloseMobileRootMedicineTip, "MobileRootMedicineTipClose") is { } close) close.Disabled = false;
+        if (tip.Bind("$closeBg", () =>
+        {
+            if (epoch != _rootMedicineTipEpoch || !ReferenceEquals(tip, _rootMedicineTip)) return;
+            CloseMobileRootMedicineTip();
+        }, "MobileRootMedicineTipClose") is { } close) close.Disabled = false;
         bool hp = RootMedicineHp(item); string resource = hp ? "HP" : "MP";
-        long? value = hp ? _rootMedicineHp : _rootMedicineMp, max = hp ? _rootMedicineMaxHp : _rootMedicineMaxMp;
-        string status = _rootMedicine.Pending ? "正在等待服务器结果，数量尚未确认。" : RootMedicineUseReady(item) ? "点击下方使用1个。" :
-            _rootMedicineHp == 0 ? "角色已死亡，不能使用药品。" : value == max && max > 0 ? resource + "已满，不消耗药品。" : "请停下并等待状态同步。";
-        if (_rootMedicine.Error.Length > 0) status += "\n" + RootMedicineReason(_rootMedicine.Error);
+        string status = RootMedicineTipStatus(item);
         tip.SetText("$itemName", RootMedicineName(item)); tip.SetText("$itemClass", item.SourceInstanceId>=10?"NEW封闭适配 · 原GS数值":"NEW测试供给 · 原药效果");
         tip.SetText("$itemDurable", "—"); tip.SetText("$itemCount_Bag", item.Count.ToString()); tip.SetText("$itemCount_Bank", "—");
         tip.SetText("$itemStack", item.Count + "/" + (_rootMedicine?.Value?.ConfiguredGrant is{} g&&g.Item.SourceInstanceId==item.SourceInstanceId?g.MaximumStack:99)); tip.SetText("$itemFlagInfo", "不可装备 · 服务器背包slot" + item.Slot);
-        int percent=MobileRootMedicineQuickUse.Definition(_rootMedicine?.Value,item)?.Percent??60;
-        tip.SetText("$itemDes", "单次恢复最大" + resource + "的" + percent + "%，不超过上限。\n" +
-            (value is { } current && max is { } maximum ? $"实际{resource}：{current}/{maximum}\n" : $"实际{resource}：未同步\n") +
-            (item.SourceInstanceId>=10?"NEW终身1件额度；原冷却未实现，等级仅作元数据。\nNEW复用HP/MP药图标，不是本物品原素材。\n":"本角色各100个，仅领取一次；死亡时不能吃药。\n") + status);
+        tip.SetText("$itemDes", RootMedicineTipDescription(item, status));
         foreach (string name in new[] { "$gold", "$sliver", "$coin" }) tip.SetText(name, "—");
         foreach (string name in new[] { "$miJiAttr", "$LinshiEquipInfo" }) tip.SetVisible(name, false);
         var icon = MobileMedicineIcon.Get(hp, out string diagnostic); SpriteIn(tip, "$itemIcon", icon); tip.SetVisible("$itemIcon", icon is not null);
@@ -187,8 +209,9 @@ public partial class GameUi
             button.FocusMode = FocusModeEnum.None; button.MouseFilter = MouseFilterEnum.Stop; button.TooltipText = status;
             button.Pressed += () =>
             {
-                if (button.Disabled || !RootMedicineTipOpen || epoch != _rootMedicineTipEpoch || bagEpoch != _mobileEquipmentEpoch ||
-                    !ReferenceEquals(bag, _mobileEquipmentPanel) || !ReferenceEquals(owner, _rootMedicineOwner) || !ReferenceEquals(hero, _rootMedicineHero) ||
+                if (epoch != _rootMedicineTipEpoch || !ReferenceEquals(owner, _rootMedicineOwner) || !ReferenceEquals(hero, _rootMedicineHero) ||
+                    !GodotObject.IsInstanceValid(button) || button.IsQueuedForDeletion() || button.Disabled || !RootMedicineTipOpen ||
+                    bagEpoch != _mobileEquipmentEpoch || !ReferenceEquals(bag, _mobileEquipmentPanel) ||
                     state.Revision != _rootMedicine?.Value?.Revision || !RootMedicineUseReady(item)) return;
                 button.Disabled = true;
                 bool queued = _rootMedicineUse?.Invoke(item, state.Revision) == true;

@@ -58,8 +58,41 @@ public partial class GameUi
         }, "MobileBagInspectionOpen") is { } button)
         {
             button.Disabled = state.Busy; button.MouseFilter = MouseFilterEnum.Stop; button.FocusMode = FocusModeEnum.None;
-            button.TooltipText = "查看测试属性（NEW只读）；仅本次服务器投影，换装后手动刷新";
+            BindMobileBagInspectionTooltip(button, panel, state, bagEpoch);
         }
+    }
+
+    private void BindMobileBagInspectionTooltip(Button button, SourcePrefabView panel,
+        MobileEquipmentState state, long bagEpoch)
+    {
+        // Bind once for this native entry. The original Stop hit target is unchanged.
+        if (button.HasMeta("mobile_bag_inspection_tooltip_bound")) return;
+        button.SetMeta("mobile_bag_inspection_tooltip_bound", true);
+        const string text = "查看测试属性（NEW只读）；仅本次服务器投影，换装后手动刷新";
+        var viewport = button.GetViewport(); var theme = button.Theme ??= Ui.MakeTheme();
+        void Refresh()
+        {
+            float width = Mathf.Max(1, Mathf.Min(480, viewport.GetVisibleRect().Size.X - 32));
+            var output = new System.Text.StringBuilder(); string line = "";
+            var elements = System.Globalization.StringInfo.GetTextElementEnumerator(text);
+            while (elements.MoveNext())
+            {
+                string element = elements.GetTextElement(); string next = line + element;
+                if (line.Length > 0 && theme.DefaultFont.GetStringSize(next, HorizontalAlignment.Left, -1, theme.DefaultFontSize).X > width)
+                { output.Append(line).Append('\n'); line = element; }
+                else line = next;
+            }
+            button.TooltipText = output.Append(line).ToString();
+        }
+        void Resized()
+        {
+            if (!ReferenceEquals(panel, _mobileEquipmentPanel) || bagEpoch != _mobileEquipmentEpoch ||
+                !ReferenceEquals(state, _mobileEquipment) || !GodotObject.IsInstanceValid(button) || !button.IsInsideTree()) return;
+            bool wasVisible = button.Visible;
+            button.Hide(); Refresh(); if (wasVisible) button.Show();
+        }
+        Refresh(); viewport.SizeChanged += Resized;
+        button.TreeExiting += () => { if (GodotObject.IsInstanceValid(viewport)) viewport.SizeChanged -= Resized; };
     }
 
     private void OpenMobileBagInspection(MobileEquipmentState state, SourcePrefabView bag, long bagEpoch)
