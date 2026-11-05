@@ -48,6 +48,71 @@ public sealed class WorldMapCatalog
         return Maps.Where(x => query.Length == 0 || x.Name.Contains(query, StringComparison.OrdinalIgnoreCase) ||
             x.Id.ToString(System.Globalization.CultureInfo.InvariantCulture).Contains(query, StringComparison.Ordinal));
     }
+    // NEW read-only directed route preview. Minimize portal hops only, not walk
+    // distance, item cost, access requirements, or server admission. Keep the
+    // catalog's exact route records and never synthesize a travel capability.
+    public IReadOnlyList<WorldMapCatalogPortal>? PreviewPortalRoute(uint fromMapId,uint toMapId,
+        IReadOnlyCollection<uint>? allowedMaps=null)
+    {
+        var allowed=allowedMaps?.ToHashSet();
+        bool Allowed(uint id)=>_maps.ContainsKey(id)&&(allowed is null||allowed.Contains(id));
+        if(!Allowed(fromMapId)||!Allowed(toMapId))return null;
+        if(fromMapId==toMapId)return Array.AsReadOnly(Array.Empty<WorldMapCatalogPortal>());
+        // Explicit tie-breaking does not reorder the original directory. A
+        // smaller spawn ID is only a stable tie-break, never a nearer entrance.
+        var outgoing=Portals.Where(p=>p.Available&&Allowed(p.SourceMapId)&&Allowed(p.TargetMapId))
+            .OrderBy(p=>p.SourceMapId).ThenBy(p=>p.SpawnId).ThenBy(p=>p.TargetMapId).ThenBy(p=>p.Key,StringComparer.Ordinal)
+            .GroupBy(p=>p.SourceMapId).ToDictionary(g=>g.Key,g=>g.ToArray());
+        var visited=new HashSet<uint>{fromMapId};
+        var previous=new Dictionary<uint,WorldMapCatalogPortal>();
+        var pending=new Queue<uint>();pending.Enqueue(fromMapId);
+        while(pending.TryDequeue(out uint mapId))
+        {
+            if(!outgoing.TryGetValue(mapId,out var routes))continue;
+            foreach(var route in routes)
+            {
+                if(!visited.Add(route.TargetMapId))continue;
+                previous.Add(route.TargetMapId,route);
+                if(route.TargetMapId==toMapId)
+                {
+                    var result=new List<WorldMapCatalogPortal>();
+                    for(uint id=toMapId;id!=fromMapId;)
+                    {var step=previous[id];result.Add(step);id=step.SourceMapId;}
+                    result.Reverse();return result.AsReadOnly();
+                }
+                pending.Enqueue(route.TargetMapId);
+            }
+        }
+        return null;
+    }
+    // NEW text only. The selected-map heading is shown separately by the View.
+    // Provenance describes the directory row, not original behavior or access.
+    public string DescribePortalRoute(uint fromMapId,uint toMapId,bool portalWalkAllowed,
+        IReadOnlyCollection<uint>? allowedMaps=null)
+    {
+        if(fromMapId==toMapId&&_maps.ContainsKey(fromMapId))return "";
+        if(!portalWalkAllowed)return "NEW：当前范围未开放传送入口，未提供跨图路线参考。";
+        var preview=PreviewPortalRoute(fromMapId,toMapId,allowedMaps);
+        if(preview is not{Count:>0})return "NEW：当前可用连接目录未给出跨图路线；不代表原版没有路线。";
+        string MapLabel(uint id)=>$"{_maps[id].Name} [{id}]";
+        string Number(double value)=>value.ToString("0.0",System.Globalization.CultureInfo.InvariantCulture);
+        static string Origin(WorldMapCatalogPortal p)=>p.Provenance switch
+        {
+            "NEW-configured-map-guide-network-v1"=>"NEW 导游网络（非原版传送网络还原）",
+            "NEW-worlddb-retained-portal-link-v1"=>"保留的来源传送连接",
+            _ when string.IsNullOrWhiteSpace(p.Provenance)=>"目录未标明来源",
+            _=>"目录标记："+p.Provenance
+        };
+        var labels=new[]{MapLabel(fromMapId)}.Concat(preview.Take(8).Select(p=>MapLabel(p.TargetMapId)));
+        var first=preview[0];
+        int guideCount=preview.Count(p=>p.Provenance=="NEW-configured-map-guide-network-v1");
+        return $"NEW 传送路线参考（{preview.Count}段）：{string.Join(" → ",labels)}"+
+            (preview.Count>8?$" → …（其余{preview.Count-8}段）":"")+
+            $"\n首段入口：{first.Name} [出生点 {first.SpawnId}] · X {Number(first.X)} / Z {Number(first.Z)}"+
+            $"\n首段入口来源：{Origin(first)}"+
+            (guideCount>0?$"\n本路线含 {guideCount}/{preview.Count} 段 NEW 导游连接，不代表原版路线算法。":"")+
+            "\n仅按传送连接段数选择；未计算步行距离或费用，也未核验其他前置条件。逐段到达入口后仍由服务器校验。";
+    }
     public WorldMapCatalogPortal? ResolvePortal(WorldMapPortalSelection selection, uint currentMapId, long ownerEpoch)
         => selection.OwnerEpoch == ownerEpoch && selection.SourceMapId == currentMapId
             ? Portals.FirstOrDefault(x => x.SourceMapId == currentMapId && x.SpawnId == selection.SpawnId && x.Key == selection.Key && x.Available) : null;
