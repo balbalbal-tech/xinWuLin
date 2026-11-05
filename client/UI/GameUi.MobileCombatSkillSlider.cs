@@ -98,6 +98,11 @@ internal partial class MobileCombatSkillSlider : SourceDepthButton
     }
     private bool GestureCurrent() => Current() && !Disabled && _pressedEpoch == _epoch() &&
         _pressedTransform == _slider.GetGlobalTransformWithCanvas() && _pressedScreen == GetViewport().GetScreenTransform();
+    public override void _Notification(int what)
+    {
+        if (what == NotificationApplicationFocusOut || what == NotificationWMWindowFocusOut)
+            _dragging = false;
+    }
     public override void _Process(double delta)
     { if (_dragging && !GestureCurrent()) _dragging = false; }
     private void Pointer(InputEvent input)
