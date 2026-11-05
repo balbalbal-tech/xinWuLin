@@ -42,7 +42,8 @@ public sealed class NewConfiguredNpcReadClientState
         var entity=roster.SingleOrDefault(x=>x.Entity.EntityId==value.EntityId&&x.Entity.SourceId==value.SourceSpawnId&&x.Entity.PrototypeId==value.PrototypeId&&x.Generation==value.Generation&&x.Alive&&x.Entity.IsNpc);
         if(entity is null||entity.Entity.Name!=value.NpcName||entity.Entity.SourceRecordSha256!=value.SourceRecordSha256)throw Bad("result_identity");
         source.ValidateResultContent(value);
-        Pending=null;Menu=value;issuedAt=clock.GetTimestamp();return true;
+        // Retain the issuing Open/Read timestamp: reply delivery must not renew the server token.
+        Pending=null;Menu=value;return true;
     }
     private static InvalidDataException Bad(string reason)=>new("configured_npc_client_"+reason);
 }

@@ -9,6 +9,7 @@ public partial class NewSourceTaskFormView:Control
     private INewSourceTaskFormAdapter? adapter;
     private NewSourceTaskFormSnapshot? snapshot;
     private Button? actionButton;
+    private Action<string>? setActionTooltip;
     private long generation;
     private readonly ConditionalWeakTable<NewSourceTaskFormSnapshot,object> issued=new();
     private sealed record Unresolved(INewSourceTaskFormAdapter Adapter,NewSourceTaskFormSnapshot Snapshot);
@@ -50,6 +51,7 @@ public partial class NewSourceTaskFormView:Control
             foreach(string key in new[]{"tasknametitle","tasktargettitle","taskdesctitle","taskprizestitle"})
             {var group=panel.Object(key)??throw Missing(key);var bounds=SourcePrefabView.VisibleWidgetBounds(group);if(group.Position.Y+bounds.Position.Y<previous)group.Position=new(group.Position.X,previous-bounds.Position.Y);previous=group.Position.Y+bounds.End.Y;}
             var scroll=panel.Object("Scroll View")??throw Missing("scroll");if(panel.MakePanelScroll(scroll,"NewSourceTaskTextScroll") is null)throw Missing("clip");
+            BindActionTooltip(actionButton,own);
 
         }
         catch(Exception error)
@@ -69,7 +71,49 @@ public partial class NewSourceTaskFormView:Control
     private bool Current()=>snapshot is{} s&&adapter is{} a&&ReferenceEquals(a.Current,s)&&a.IsCurrent(s);
     private bool Allowed()=>snapshot is{CanExecute:true,Waiting:false,OutcomeUnknown:false,Action:not null} s&&Current()&&!issued.TryGetValue(s,out _)&&!OwnerUnresolved(s.DisplayOwner);
     private void RefreshAction()
-    {if(actionButton is{} button&&GodotObject.IsInstanceValid(button)){button.Disabled=!Allowed();button.TooltipText=button.Disabled?"等待当前服务端能力；结果不明时不重复提交":snapshot?.Action==NewSourceTaskFormAction.Inspect?"重新核验当前NPC：只读取当前角色/任务状态，不接取、不确认对白、不提交、不发奖":"仅发送已准入控制器的意图，等待服务端持久化确认";}}
+    {if(actionButton is{} button&&GodotObject.IsInstanceValid(button)){button.Disabled=!Allowed();setActionTooltip?.Invoke(button.Disabled?"等待当前服务端能力；结果不明时不重复提交":snapshot?.Action==NewSourceTaskFormAction.Inspect?"重新核验当前NPC：只读取当前角色/任务状态，不接取、不确认对白、不提交、不发奖":"仅发送已准入控制器的意图，等待服务端持久化确认");}}
+    // Bind only after retained-frame construction. Keep the existing action and all its gates.
+    private void BindActionTooltip(Button button,long own)
+    {
+        var viewport=GetViewport();string raw="";float lastWidth=float.NaN;Rid lastFont=default;int lastSize=0;
+        bool Mounted()=>own==generation&&ReferenceEquals(actionButton,button)&&GodotObject.IsInstanceValid(button)&&button.IsInsideTree();
+        void Update(string text)
+        {
+            if(!Mounted())return;
+            float width=Math.Max(1,viewport.GetVisibleRect().Size.X-32);
+            var font=button.GetThemeFont("font","TooltipLabel");int size=button.GetThemeFontSize("font_size","TooltipLabel");
+            if(raw==text&&lastWidth==width&&lastFont.Equals(font.GetRid())&&lastSize==size)return;
+            raw=text;lastWidth=width;lastFont=font.GetRid();lastSize=size;
+            button.TooltipText=WrapActionTooltip(text,font,size,width);
+        }
+        void Hover()=>Update(raw);
+        void Resize()
+        {
+            if(!Mounted())return;
+            // Any viewport geometry change retires an open/pending popup, even with unchanged width.
+            // Ordinary action-state text updates keep the original visibility/callback behavior.
+            bool wasVisible=button.Visible;button.Hide();Update(raw);
+            if(wasVisible&&Mounted())button.Show();
+        }
+        setActionTooltip=Update;
+        button.MouseEntered+=Hover;viewport.SizeChanged+=Resize;bool subscribed=true;
+        button.TreeExiting+=()=>{if(!subscribed)return;subscribed=false;if(GodotObject.IsInstanceValid(viewport))viewport.SizeChanged-=Resize;};
+    }
+    private static string WrapActionTooltip(string text,Font font,int fontSize,float width)
+    {
+        if(font.GetMultilineStringSize(text,HorizontalAlignment.Left,-1,fontSize).X<=width)return text;
+        var output=new System.Text.StringBuilder();string line="";
+        var elements=System.Globalization.StringInfo.GetTextElementEnumerator(text);
+        while(elements.MoveNext())
+        {
+            string element=elements.GetTextElement();
+            if(element.Contains('\n')||element.Contains('\r')){output.Append(line).Append(element);line="";continue;}
+            string next=line+element;
+            if(line.Length>0&&font.GetStringSize(next,HorizontalAlignment.Left,-1,fontSize).X>width){output.Append(line).Append('\n');line=element;}
+            else line=next;
+        }
+        return output.Append(line).ToString();
+    }
     private void Issue(long own)
     {
         if(own!=generation||!Allowed()||snapshot is not{} s||adapter is not{} a||actionButton?.IsVisibleInTree()!=true)return;
@@ -107,7 +151,7 @@ public partial class NewSourceTaskFormView:Control
     {
         // Every replacement/close/focus/owner-loss/exit path preserves the old
         // issued request. A new ready snapshot is not a persistence receipt.
-        RememberUnresolved();generation++;snapshot=null;adapter=null;actionButton=null;MouseFilter=MouseFilterEnum.Ignore;
+        RememberUnresolved();generation++;snapshot=null;adapter=null;actionButton=null;setActionTooltip=null;MouseFilter=MouseFilterEnum.Ignore;
         foreach(var child in GetChildren().OfType<SourcePrefabView>().ToArray()){child.Hide();RemoveChild(child);child.QueueFree();}
     }
     public override void _Process(double delta){if(!IsOpen)return;if(!Current()){Retire();return;}RefreshAction();}

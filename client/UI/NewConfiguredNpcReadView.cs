@@ -9,6 +9,12 @@ public sealed record NewConfiguredNpcTestEntry(string Name,string Label,Func<boo
 public partial class NewConfiguredNpcReadView : Control
 {
     private readonly NewConfiguredNpcReadModel _model = new();
+    private NewConfiguredNpcReadResult? _displayedResult;
+    private SourceScrollRegion? _textScroll, _optionsScroll;
+    private void RetireScrollMemory() { _displayedResult = null; _textScroll = null; _optionsScroll = null; }
+    private float? CurrentScrollOffset(SourceScrollRegion? scroll) =>
+        scroll is not null && GodotObject.IsInstanceValid(scroll) && !scroll.IsQueuedForDeletion() &&
+        scroll.IsInsideTree() && IsAncestorOf(scroll) && float.IsFinite(scroll.Offset) ? scroll.Offset : null;
     private readonly List<(Button Button, Func<bool> Current)> _testEntries = [];
     public override void _Process(double delta)
     { foreach(var entry in _testEntries) if(GodotObject.IsInstanceValid(entry.Button)) entry.Button.Disabled=_model.Pending||!entry.Current(); }
@@ -17,16 +23,21 @@ public partial class NewConfiguredNpcReadView : Control
     public event Action? Closed;
 
     public override void _Ready() { Ui.Fill(this); MouseFilter = MouseFilterEnum.Ignore; }
-    public override void _ExitTree() { _model.Close(); _buttons.Clear(); _testEntries.Clear(); }
+    public override void _ExitTree() { RetireScrollMemory(); _model.Close(); _buttons.Clear(); _testEntries.Clear(); }
 
     public void Show(NewConfiguredNpcReadResult result, Action<string, int> requestRead, bool quest1201InspectionEnabled = false, bool quest1202InspectionEnabled = false, bool quest1203InspectionEnabled = false, string? statusReasons = null, bool quest1204InspectionEnabled = false, IReadOnlySet<uint>? configuredInspectionQuests = null, IReadOnlyList<NewConfiguredNpcTestEntry>? testEntries = null)
     {
         ArgumentNullException.ThrowIfNull(requestRead);
+        // Preserve reading position only for the same accepted menu instance, not a new page or request.
+        bool preserveScroll = _model.IsOpen && !_model.Pending && ReferenceEquals(_displayedResult, result);
+        float? textOffset = preserveScroll ? CurrentScrollOffset(_textScroll) : null;
+        float? optionsOffset = preserveScroll ? CurrentScrollOffset(_optionsScroll) : null;
         // Rebuilding is not a user close: Main must keep its new menu token.
         ClearPanel();
         _model.Close();
         _model.Show(result, quest1201InspectionEnabled, quest1202InspectionEnabled, quest1203InspectionEnabled, statusReasons, quest1204InspectionEnabled, configuredInspectionQuests);
         long generation = _model.Generation;
+        var tooltipRows = new List<(Button Button,string Text)>();
         try
         {
             string prefabJson=NewConfiguredNpcReadAssets.ReadPrefabJson();
@@ -87,7 +98,7 @@ public partial class NewConfiguredNpcReadView : Control
                 button.SetMeta("new_readonly_key", row.Key);
                 button.SetMeta("new_readonly_page", row.Page);
                 button.SetMeta("new_execution_enabled", false);
-                button.TooltipText = row.Label;
+                tooltipRows.Add((button, row.Label));
                 button.Pressed += () =>
                 {
                     if (row.Closes) { if (_model.CanClose(generation)) Close(); return; }
@@ -109,7 +120,7 @@ public partial class NewConfiguredNpcReadView : Control
                 var labelBounds=SourcePrefabView.BoundsIn(label,slot);var buttonBounds=SourcePrefabView.BoundsIn(button,slot);
                 label.Size=new Vector2(Math.Max(1,buttonBounds.End.X-labelBounds.Position.X-20),label.Size.Y);
                 label.ClipText=true;label.TextOverrunBehavior=TextServer.OverrunBehavior.TrimEllipsis;
-                button.Name=entry.Name;button.TooltipText=entry.Label;button.MouseFilter=MouseFilterEnum.Stop;
+                button.Name=entry.Name;tooltipRows.Add((button,entry.Label));button.MouseFilter=MouseFilterEnum.Stop;
                 button.SetMeta("new_test_shortcut",true);button.SetMeta("new_execution_enabled",false);
                 bool Current()=>_model.CanClose(generation)&&!_model.Pending&&entry.Current();
                 button.Disabled=!Current();_testEntries.Add((button,Current));
@@ -119,12 +130,26 @@ public partial class NewConfiguredNpcReadView : Control
             grid.AddChild(content);
             foreach (var child in grid.GetChildren().OfType<Control>().Where(value => value.HasMeta("unity_file_id")).ToArray())
             { var position = child.Position; child.Reparent(content, false); child.Position = position; }
-            panel.MakeScroll(grid, bounds, content, "NewNpcReadOptionsScroll").BindOptionButtonDrag();
+            var optionsScroll = panel.MakeScroll(grid, bounds, content, "NewNpcReadOptionsScroll");
+            optionsScroll.BindOptionButtonDrag();
             // Godot GUI hit testing uses sibling order, not CanvasItem ZIndex.
             // Keep both foreground text and choices above the retained backdrop buttons.
             owner.GetParent().MoveChild(owner, -1);
             grid.GetParent().MoveChild(grid, -1);
             SetPending(false);
+            // Construction reparents every row; bind lifecycle listeners only after that is complete.
+            foreach(var (button,text) in tooltipRows)BindRowTooltip(button,text,generation);
+            bool RenderCurrent() => _model.CanClose(generation) && !_model.Pending && GodotObject.IsInstanceValid(panel) &&
+                !panel.IsQueuedForDeletion() && ReferenceEquals(panel.GetParent(), this) &&
+                GodotObject.IsInstanceValid(textScroll) && !textScroll.IsQueuedForDeletion() && IsAncestorOf(textScroll) &&
+                GodotObject.IsInstanceValid(optionsScroll) && !optionsScroll.IsQueuedForDeletion() && IsAncestorOf(optionsScroll);
+            if (!RenderCurrent()) return;
+            // SetOffset clamps to the new bounds. Changed may close or replace this render.
+            if (textOffset is { } savedText) textScroll.SetOffset(savedText);
+            if (!RenderCurrent()) return;
+            if (optionsOffset is { } savedOptions) optionsScroll.SetOffset(savedOptions);
+            if (!RenderCurrent()) return;
+            _displayedResult = result; _textScroll = textScroll; _optionsScroll = optionsScroll;
         }
         catch (Exception error)
         {
@@ -135,6 +160,46 @@ public partial class NewConfiguredNpcReadView : Control
                 throw new NewConfiguredNpcReadAssetException("NPC UI retained layout unavailable: "+error.Message,error);
             throw;
         }
+    }
+
+    // Keep original buttons and hit testing; only bound their native tooltip text.
+    private void BindRowTooltip(Button button,string text,long generation)
+    {
+        var viewport=GetViewport();
+        var font=button.GetThemeFont("font","TooltipLabel");
+        int fontSize=button.GetThemeFontSize("font_size","TooltipLabel");
+        void Refresh()=>button.TooltipText=WrapRowTooltip(text,font,fontSize,
+            Math.Max(1,viewport.GetVisibleRect().Size.X-32));
+        void RetireResizedTooltip()
+        {
+            if(!_model.CanClose(generation)||!GodotObject.IsInstanceValid(button)||!button.IsInsideTree())return;
+            bool wasVisible=button.Visible;button.Hide();Refresh();if(wasVisible)button.Show();
+        }
+        button.MouseEntered+=Refresh;Refresh();
+        bool subscribed=true;viewport.SizeChanged+=RetireResizedTooltip;
+        button.TreeExiting+=()=>
+        {
+            if(!subscribed)return;subscribed=false;
+            if(GodotObject.IsInstanceValid(viewport))viewport.SizeChanged-=RetireResizedTooltip;
+        };
+    }
+    // Insert display line breaks without splitting a Unicode text element or changing source labels.
+    private static string WrapRowTooltip(string text,Font font,int fontSize,float width)
+    {
+        // Most source labels already fit. Shape once before using the wrapping path.
+        if(font.GetMultilineStringSize(text,HorizontalAlignment.Left,-1,fontSize).X<=width)return text;
+        var output=new System.Text.StringBuilder();string line="";
+        var elements=System.Globalization.StringInfo.GetTextElementEnumerator(text);
+        while(elements.MoveNext())
+        {
+            string element=elements.GetTextElement();
+            if(element.Contains('\n')||element.Contains('\r')){output.Append(line).Append(element);line="";continue;}
+            string next=line+element;
+            if(line.Length>0&&font.GetStringSize(next,HorizontalAlignment.Left,-1,fontSize).X>width)
+            {output.Append(line).Append('\n');line=element;}
+            else line=next;
+        }
+        return output.Append(line).ToString();
     }
 
     public void SetPending(bool pending)
@@ -150,6 +215,7 @@ public partial class NewConfiguredNpcReadView : Control
     }
     private void ClearPanel()
     {
+        RetireScrollMemory();
         _buttons.Clear();_testEntries.Clear();
         foreach (var child in GetChildren().OfType<SourcePrefabView>().ToArray())
         { child.Hide(); RemoveChild(child); child.QueueFree(); }
