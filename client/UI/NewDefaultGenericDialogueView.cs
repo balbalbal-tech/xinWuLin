@@ -24,7 +24,22 @@ internal sealed partial class NewDefaultGenericDialogueView:Control
    body=panel.SetRichText("$connectLbl",$"{value.Title} · 来源对白 {value.Page.Index+1}/{value.Page.Count}\n\n{value.Page.Text}","NpcName","PlayerName")??throw Missing("text");body.Name="NewDefaultGenericDialogueText";
    if(panel.Bind("$closeBtn",()=>{if(own==generation)Close();},"NewDefaultGenericDialogueClose") is null)throw Missing("close");
    confirm=panel.Component<Button>("$clicksBtn")??throw Missing("confirm");confirm.Name="NewDefaultGenericDialogueAcknowledge";confirm.MouseFilter=MouseFilterEnum.Stop;
-   var original=new Rect2(confirm.Position,confirm.Size);confirm.Position=original.End-new Vector2(460,58);confirm.Size=new(440,50);
+   var original=new Rect2(confirm.Position,confirm.Size);
+   // Preserve the authored page hit area without treating text clicks as an ACK or Close.
+   var pageOwner=confirm.GetParent();
+   var pageHitLayer=new Control{Name="NewDefaultGenericDialoguePageHitLayer",MouseFilter=MouseFilterEnum.Ignore};
+   pageOwner.AddChild(pageHitLayer);
+   var pageShield=new SourceDepthButton();pageHitLayer.AddChild(pageShield);
+   pageShield.Name="NewDefaultGenericDialoguePageShield";pageShield.SourceView=panel;
+   pageShield.Position=original.Position;pageShield.Size=original.Size;pageShield.Flat=true;
+   pageShield.FocusMode=FocusModeEnum.None;pageShield.MouseFilter=MouseFilterEnum.Stop;
+   pageShield.ZIndex=confirm.ZIndex;pageShield.ZAsRelative=confirm.ZAsRelative;
+   pageOwner.MoveChild(confirm,-1); // Preserve original direct Button lookup and foreground priority.
+   panel.HitButtons.Add(pageShield);
+   if(confirm.HasMeta("unity_widget_z"))pageShield.SetMeta("unity_widget_z",confirm.GetMeta("unity_widget_z"));
+   foreach(string state in new[]{"normal","hover","pressed","disabled","focus","hover_pressed"})
+   {using var style=new StyleBoxEmpty();pageShield.AddThemeStyleboxOverride(state,style);}
+   confirm.Position=original.End-new Vector2(460,58);confirm.Size=new(440,50);
    var label=new Label{Name="NewDefaultGenericDialogueConfirmLabel",Text="确认本页（不直接发奖）",MouseFilter=MouseFilterEnum.Ignore,HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center};label.AddThemeFontOverride("font",body.GetThemeFont("normal_font"));label.AddThemeFontSizeOverride("font_size",26);confirm.AddChild(label);Ui.Fill(label);
    confirm.Pressed+=()=>
    {

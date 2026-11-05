@@ -76,6 +76,21 @@ public partial class NewQuest1201ConditionDialogueView : Control
             // NEW explicit small confirmation target inside the authored page-click region; original artwork unchanged.
             // This deliberately avoids treating an arbitrary click on source text as task completion.
             var original = new Rect2(complete.Position, complete.Size);
+            // Keep the original page hit area passive after shrinking the explicit confirmation.
+            // Otherwise text clicks fall through to the authored full-screen close collider.
+            var pageOwner = complete.GetParent();
+            var pageHitLayer = new Control { Name = "NewQuest1201ConditionPageHitLayer", MouseFilter = MouseFilterEnum.Ignore };
+            pageOwner.AddChild(pageHitLayer);
+            var pageShield = new SourceDepthButton(); pageHitLayer.AddChild(pageShield);
+            pageShield.Name = "NewQuest1201ConditionPageShield"; pageShield.SourceView = panel;
+            pageShield.Position = original.Position; pageShield.Size = original.Size; pageShield.Flat = true;
+            pageShield.FocusMode = FocusModeEnum.None; pageShield.MouseFilter = MouseFilterEnum.Stop;
+            pageShield.ZIndex = complete.ZIndex; pageShield.ZAsRelative = complete.ZAsRelative;
+            pageOwner.MoveChild(complete, -1); // Keep the original button lookup and its foreground priority.
+            panel.HitButtons.Add(pageShield);
+            if (complete.HasMeta("unity_widget_z")) pageShield.SetMeta("unity_widget_z", complete.GetMeta("unity_widget_z"));
+            foreach (string state in new[] { "normal", "hover", "pressed", "disabled", "focus", "hover_pressed" })
+            { using var style = new StyleBoxEmpty(); pageShield.AddThemeStyleboxOverride(state, style); }
             complete.Position = original.End - new Vector2(460, 58);
             complete.Size = new Vector2(440, 50);
             complete.SetMeta("new_explicit_confirmation_target", true);
