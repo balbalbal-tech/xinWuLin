@@ -4,7 +4,7 @@ namespace Jianxia2.Client.UI;
 
 public partial class GameUi
 {
-    public event Action<FactionTravelMenu>? FactionTravelChosen;
+    public event Action<FactionTravelMenu>? FactionTravelChosen, FactionTravelQuestJournalRequested;
     public event Action? FactionTravelClosed, FactionTravelRetryLoad, FactionTravelRecoveryReturn, FactionTravelNavigation;
     private long _factionTravelUiEpoch;
     private bool _factionTravelRendering;
@@ -12,16 +12,27 @@ public partial class GameUi
     private (bool Allowed, string Binding)? _factionTravelFailure;
     public string FactionTravelText { get; private set; } = "";
     public bool FactionTravelOpen => _section == "faction-travel";
-    public void ShowFactionTravelMenu(FactionTravelMenu menu, string actor)
+    private string _factionTravelQuestSummary = "";
+    private bool _factionTravelQuestJournal;
+    public void ShowFactionTravelMenu(FactionTravelMenu menu, string actor, string questSummary = "", bool allowQuestJournal = false)
     {
+        if (FactionTravelOpen && ReferenceEquals(menu, _factionTravelMenu) &&
+            questSummary == _factionTravelQuestSummary && allowQuestJournal == _factionTravelQuestJournal) return;
         _factionTravelMenu = menu; _factionTravelFailure = null;
+        _factionTravelQuestSummary = questSummary; _factionTravelQuestJournal = allowQuestJournal;
         string name = menu.NpcKey == FactionTravelContract.Guide ? "门派接引人" : "净圆";
-        string text = menu.Action == FactionTravelContract.Depart ? "前往少林。少林后续任务暂未开放。" :
+        string text = menu.Action == FactionTravelContract.Depart ? "前往少林。" :
             "返回本次出发地（NEW临时规则）。\n恢复本次去程记录的位置与战斗状态。此选项不同于净圆原有前往汴京的路线。";
-        RenderFactionTravel(name, actor, text,
-        [(menu.Action == FactionTravelContract.Depart ? "前往少林" : "返回本次出发地（NEW临时规则）", "FactionTravelCommit", () => {
-            if (ReferenceEquals(menu, _factionTravelMenu)) FactionTravelChosen?.Invoke(menu);
-        }), ("离开", "FactionTravelClose", () => FactionTravelClosed?.Invoke())]);
+        if (questSummary.Length > 0) text += "\n" + questSummary;
+        var options = new List<(string Text, string Name, Action Action)> {
+            (menu.Action == FactionTravelContract.Depart ? "前往少林" : "返回本次出发地（NEW临时规则）", "FactionTravelCommit", () => {
+                if (ReferenceEquals(menu, _factionTravelMenu)) FactionTravelChosen?.Invoke(menu);
+            }) };
+        if (allowQuestJournal) options.Add(("查看任务283记录", "FactionTravelQuestJournal", () => {
+            if (ReferenceEquals(menu, _factionTravelMenu)) FactionTravelQuestJournalRequested?.Invoke(menu);
+        }));
+        options.Add(("离开", "FactionTravelClose", () => FactionTravelClosed?.Invoke()));
+        RenderFactionTravel(name, actor, text, options);
     }
     public void ShowFactionTravelLoadFailure(bool recoveryReturnAllowed, string loadBinding)
     {

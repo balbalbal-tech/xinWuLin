@@ -37,6 +37,7 @@ public partial class BusinessMain
     private void InitializeFactionTravel()
     {
         _ui.FactionTravelChosen += CommitFactionTravel;
+        _ui.FactionTravelQuestJournalRequested += OpenFactionTravelQuestJournal;
         _ui.FactionTravelClosed += CloseFactionTravel;
         _ui.FactionTravelRetryLoad += RetryFactionTravelLoad;
         _ui.FactionTravelRecoveryReturn += RecoverFactionTravelReturn;
@@ -220,7 +221,7 @@ public partial class BusinessMain
         }
         if (pending.Opcode == FactionTravelOp.StateRequest && _travelNpcIntent.Length > 0 && reply.State is { } available) ContinueFactionTravelOpen(available);
         if (pending.Opcode == FactionTravelOp.Open && reply.State?.Menu is { } menu && menu.NpcKey == _travelNpcIntent)
-        { _travelNpcIntent = ""; _ui.ShowFactionTravelMenu(menu, _cachedBusinessState!.Name); }
+        { _travelNpcIntent = ""; ShowFactionTravelMenuWithQuest(menu); }
         MaybeReadyFactionTravel(); return true;
     }
     private void ObserveFactionTravel(FactionTravelState state)
@@ -236,7 +237,7 @@ public partial class BusinessMain
             _travelGameplayStarted = true;
             if (state.GsMap == 100) { RequestStarterStoryState(); RequestOrdinaryGrowthState(); RequestOrdinaryCombatState(); RequestEvents(); }
             else if(state.GsMap==105) _ui.SetAdventureNotice("泉州府西测试场 · 怪物、伤害与资源均由服务器确认；可随时请求返回泉州");
-            else _ui.SetAdventureNotice("少林 · 可自由行走；净圆提供返回本次出发地（NEW临时规则）。后续任务尚未开放");
+            else _ui.SetAdventureNotice("少林 · 可自由行走；净圆提供返回本次出发地（NEW临时规则）。任务283状态请查看任务日志，开放与接交条件以服务器确认结果为准。");
         }
     }
     private void ProcessFactionTravel()
@@ -257,6 +258,8 @@ public partial class BusinessMain
         if (_travelState is { } state) ObserveFactionTravel(state);
         if (_travelState?.Menu is { } menu && (menu.ExpiresUnixMs <= DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() || _adventureMovement?.Moving != false ||
             _adventureWorld?.Npcs.Any(n => n.Key == menu.NpcKey && n.CanContact) != true)) CloseFactionTravel();
+        else if (_ui.FactionTravelOpen && _travelState is { Enabled: true, Saved: true, Phase: "ready", Menu: { } shown })
+            ShowFactionTravelMenuWithQuest(shown);
     }
     private void BeginFactionTravelReconnect()
     {
