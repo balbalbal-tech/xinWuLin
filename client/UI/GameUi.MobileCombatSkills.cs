@@ -92,9 +92,10 @@ public partial class GameUi
         _mobileCombatSkillClicks[button] = action; button.Pressed += action;
         button.MouseFilter = MouseFilterEnum.Stop; button.FocusMode = FocusModeEnum.None;
     }
-    private void RenderMobileCombatSkillRows()
+    private void RenderMobileCombatSkillRows(bool preserveChoice = false)
     {
         if (!MobileCombatSkillsOpen || _mobileCombatSkillPanel is not { } panel || _mobileCombatHudOwner is not { } owner) return;
+        if (preserveChoice && RefreshMobileCombatSkillResources(panel, owner)) return;
         foreach (var old in _mobileCombatSkillRows)
         {
             foreach (var button in Tree(old).OfType<Button>()) _mobileCombatSkillClicks.Remove(button);
@@ -106,6 +107,7 @@ public partial class GameUi
         var template = panel.GridTemplate(grid) ?? throw new InvalidDataException("mobile_combat_skill_template_missing");
         template.Visible = false;
         var choice = SourcePrefabView.ChildNamed(page, "$SpellChoseForm?") ?? throw new InvalidDataException("mobile_combat_skill_choice_missing");
+        bool restoreChoice = preserveChoice && choice.Visible;
         choice.Visible = false;
         foreach (var close in Tree(choice).Where(c => c.HasMeta("unity_name") && c.GetMeta("unity_name").AsString() == "$CloseBtn"))
             if (FirstButton(close) is { } button)
@@ -117,13 +119,14 @@ public partial class GameUi
         foreach (var skill in MobileCombatShortcutBook.Skills.Where(s => _mobileCombatShortcuts.Learned(s.Id)))
         {
             var row = panel.CloneSubtree(template, grid); _mobileCombatSkillRows.Add(row); row.Visible = true;
+            row.SetMeta("mobile_combat_skill_id", skill.Id);
             row.Position = template.Position + new Vector2(0, rowIndex++ * cell.Y);
             TextIn(row, "$skillName", skill.Name); TextIn(row, "$skillInfo", "1级 · 快捷" + (_mobileCombatShortcuts.SlotOf(skill.Id) + 1) + MobileCombatResourceSummary(skill.Id));
             SpriteIn(row, "$skillIcon", SourceIcons.Get(skill.Icon));
             foreach (var button in Tree(row).OfType<Button>())
             {
                 button.Disabled = false; button.Name = "MobileLearnedSkill" + skill.Id;
-                button.TooltipText = skill.Name + " · 已学1级；点击选择快捷槽，不会施放" + MobileCombatResourceDetail(skill.Id);
+                SetMobileCombatSkillRowTooltip(panel, button, skill.Name + " · 已学1级；点击选择快捷槽，不会施放" + MobileCombatResourceDetail(skill.Id));
                 BindMobileCombatSkillClick(button, () =>
                 {
                     if (!MobileCombatSkillPanelCurrent(panel, owner, epoch) || !row.IsVisibleInTree() || !button.IsVisibleInTree()) return;
@@ -137,9 +140,39 @@ public partial class GameUi
             if (!_mobileCombatShortcuts.Learned(selected))
             { _mobileCombatSkillDetailId = null; VisibleIn(page, "$Tips", false); }
             else if (SourcePrefabView.ChildNamed(page, "$Tips") is { Visible: true })
-                RenderMobileCombatSkillDetail(panel, page, owner, epoch,
-                    MobileCombatShortcutBook.Skills.Single(skill => skill.Id == selected));
+            {
+                var skill = MobileCombatShortcutBook.Skills.Single(value => value.Id == selected);
+                if (restoreChoice) ShowMobileCombatSkillDestinations(panel, page, choice, owner, epoch, skill);
+                else RenderMobileCombatSkillDetail(panel, page, owner, epoch, skill);
+            }
         }
+    }
+    private bool RefreshMobileCombatSkillResources(SourcePrefabView panel, object owner)
+    {
+        var learned = MobileCombatShortcutBook.Skills.Where(s => _mobileCombatShortcuts.Learned(s.Id)).ToArray();
+        if (_mobileCombatSkillRows.Count != learned.Length) return false;
+        for (int i = 0; i < learned.Length; i++)
+        {
+            var row = _mobileCombatSkillRows[i];
+            if (!GodotObject.IsInstanceValid(row) || row.IsQueuedForDeletion() || !row.IsInsideTree() ||
+                !row.HasMeta("mobile_combat_skill_id") || row.GetMeta("mobile_combat_skill_id").AsInt32() != learned[i].Id) return false;
+        }
+        // Only the unchanged-book resource path reaches here. Keep the current
+        // row, pointer press and callbacks; no new selection or swap is admitted.
+        for (int i = 0; i < learned.Length; i++)
+        {
+            var skill = learned[i]; var row = _mobileCombatSkillRows[i];
+            TextIn(row, "$skillInfo", "1级 · 快捷" + (_mobileCombatShortcuts.SlotOf(skill.Id) + 1) + MobileCombatResourceSummary(skill.Id));
+            foreach (var button in Tree(row).OfType<Button>())
+                SetMobileCombatSkillRowTooltip(panel, button, skill.Name + " · 已学1级；点击选择快捷槽，不会施放" + MobileCombatResourceDetail(skill.Id));
+        }
+        _mobileCombatSkillScroll?.RefreshBounds();
+        var page = panel.Object("$jiBenPage?")!;
+        if (_mobileCombatSkillDetailId is { } selected && _mobileCombatShortcuts.Learned(selected) &&
+            SourcePrefabView.ChildNamed(page, "$Tips") is { Visible: true })
+            RenderMobileCombatSkillDetail(panel, page, owner, _mobileCombatShortcuts.Epoch,
+                MobileCombatShortcutBook.Skills.Single(skill => skill.Id == selected));
+        return true;
     }
     private void RenderMobileCombatSkillDetail(SourcePrefabView panel, Control page,
         object owner, long epoch, MobileCombatShortcutSkill skill)

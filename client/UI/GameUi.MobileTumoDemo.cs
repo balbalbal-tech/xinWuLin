@@ -94,7 +94,7 @@ public partial class GameUi
             _mobileTumoOpen.Name = "MobileTumoDemoSkillsOpen"; root.AddChild(_mobileTumoOpen);
         }
         bool changed = _mobileTumoView != state || _mobileRootEditingSlot != editingSlot;
-        bool catalogChanged = _mobileTumoView?.SourceKnown != state.SourceKnown || !ReferenceEquals(_mobileTumoView?.Definitions, state.Definitions);
+        bool catalogChanged = _mobileTumoView?.SourceKnown != state.SourceKnown || _mobileTumoView?.Definitions.SequenceEqual(state.Definitions) != true;
         _mobileTumoView = state;
         _mobileRootSlotViews = slotViews ?? new[] { state }; _mobileRootEditingSlot = editingSlot;
         for (int i = 0; i < _mobileRootSlots.Count; i++)
@@ -130,7 +130,7 @@ public partial class GameUi
         if (state.RootCombat && state.Selected is not null) tooltip += "\n" + state.SupportText + (state.FollowupText.Length == 0 ? "" : "\n" + state.FollowupText);
         if (state.RootCombat) tooltip += "\n" + state.CooldownText + "\n" + state.GasText + "\n" + state.WeaponRequirementText;
         current.TooltipText = tooltip;
-        foreach (var button in Tree(current).OfType<Button>()) { button.Disabled = !current.Visible; button.TooltipText = tooltip; }
+        foreach (var button in Tree(current).OfType<Button>()) { button.Disabled = !current.Visible; RefreshMobileCombatLiveHudHint(button, tooltip); }
         if (SourcePrefabView.ChildComponent<SourcePrefabImage>(current, "$Icon") is { } icon)
             icon.Modulate = state.Ready ? Colors.White : new Color(.45f, .45f, .45f, 1);
     }

@@ -49,6 +49,7 @@ public partial class GameUi
             ResetMobileCombatHud(); _mobileCombatHudOwner = owner;
             var source = SourcePrefabView.Create(_page, "LegacyMainWindow", exclusiveTextureLifetime: true);
             _mobileCombatHud = source;
+            BindMobileCombatHudTooltips(source);
             source.RetainOnlySubtrees("BaseSkill1", "BaseSkill2", "BaseSkill3", "BaseSkill4", "BaseSkill5", "BaseSkillT1");
             var root = source.Object("MainWindow") ?? throw new InvalidDataException("mobile_combat_original_root_missing");
             foreach (var (_, button) in source.Buttons()) button.Disabled = true;
@@ -103,7 +104,8 @@ public partial class GameUi
             (46, fuhuLearnedLevel), (39, wenshuLearnedLevel), (38, weituoLearnedLevel), (41, daxumiLearnedLevel) }
             .Where(s => s.Item2 == 1).Select(s => s.Item1).ToArray());
         bool resourceChanged = ObserveMobileCombatResourceFeedback(currentMp);
-        if ((priorBookEpoch != _mobileCombatShortcuts.Epoch || resourceChanged) && MobileCombatSkillsOpen) RenderMobileCombatSkillRows();
+        if ((priorBookEpoch != _mobileCombatShortcuts.Epoch || resourceChanged) && MobileCombatSkillsOpen)
+            RenderMobileCombatSkillRows(preserveChoice: priorBookEpoch == _mobileCombatShortcuts.Epoch);
         if (_mobileCombatSkillsButton is { } open) { open.Visible = !ModalOpen; open.Disabled = !_mobileCombatShortcuts.Ready; }
         _mobileCombatCastable.Clear();
         ObserveSlot(35, learnedLevel, canCast, "罗汉拳");
@@ -132,7 +134,7 @@ public partial class GameUi
             if (current.GetNodeOrNull<Label>("MobileCombatShortcutKey") is { } key) key.Text = shortcut.ToString();
             current.TooltipText = "快捷" + shortcut + " · " + name + " · 1级\n" + reason + MobileCombatResourceDetail(id);
             foreach (var button in Tree(current).OfType<Button>())
-            { button.Disabled = !current.Visible; button.TooltipText = current.TooltipText; }
+            { button.Disabled = !current.Visible; RefreshMobileCombatLiveHudHint(button, current.TooltipText); }
             if (SourcePrefabView.ChildComponent<SourcePrefabImage>(current, "$Icon") is { } icon)
                 icon.Modulate = enabled ? Colors.White : new Color(.45f, .45f, .45f, 1);
         }
@@ -159,8 +161,9 @@ public partial class GameUi
         {
             var slot = active[index].Value;
             if (slot.GetChildren().OfType<Button>().FirstOrDefault() is not { Size.X: > 0 } collider) continue;
-            slot.Scale = Vector2.One * (64f / sourceScale / collider.Size.X);
-            var center = new Vector2(viewport.Position.X + viewport.Size.X / 2 + (index - (active.Length - 1) / 2f) * 72f,
+            float width = Math.Min(64f, Math.Max(28f, (viewport.Size.X - 24) / active.Length - 8));
+            slot.Scale = Vector2.One * (width / sourceScale / collider.Size.X);
+            var center = new Vector2(viewport.Position.X + viewport.Size.X / 2 + (index - (active.Length - 1) / 2f) * (width + 8),
                 viewport.End.Y - 60);
             slot.Position = source.AffineInverse() * center - (collider.Position + collider.Size / 2) * slot.Scale;
         }
