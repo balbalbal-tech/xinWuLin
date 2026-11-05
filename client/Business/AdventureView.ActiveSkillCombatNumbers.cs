@@ -1,0 +1,38 @@
+using Godot;
+using Jianxia2.Client.UI;
+using Jianxia2.Shared;
+namespace Jianxia2.Client.Business;
+
+internal partial class AdventureView
+{
+    private NewConfiguredCombatNumbers? _activeSkillCombatNumbers;
+
+    // Called only after the fresh ingress receipt and visual identity/event gates
+    // accepted this Damage. Hurt observes the same HP change and never adds a tip.
+    // Reuse the existing source-style renderer, not a fabricated mobile176 receipt.
+    private void ObserveActiveSkillCombatNumber(ActiveSkillEvent e)
+    {
+        if(e.Kind!="Damage"||e.Damage<=0||e.Damage!=e.HpBefore-e.HpAfter||!ActiveEventMatches(e)||
+            _held is not{} held||_activeSkillVisual is not{} visual||_activeSkillMonster is not{} actor)return;
+        var fence=_activeSkillFence;
+        var numbers=_activeSkillCombatNumbers;
+        if(numbers is null||!GodotObject.IsInstanceValid(numbers)||
+            numbers.IsQueuedForDeletion()||!ReferenceEquals(numbers.GetParent(),held))
+        {
+            ClearActiveSkillCombatNumbers();
+            _activeSkillCombatNumbers=numbers=new NewConfiguredCombatNumbers();held.AddChild(numbers);
+        }
+        numbers.Show(actor,e.Damage,false,()=>
+            ReferenceEquals(_held,held)&&ReferenceEquals(_activeSkillVisual,visual)&&_activeSkillFence==fence&&
+            ReferenceEquals(_activeSkillMonster,actor)&&ActiveEventMatches(e));
+    }
+
+    private void ClearActiveSkillCombatNumbers()
+    {
+        if(_activeSkillCombatNumbers is{} numbers&&GodotObject.IsInstanceValid(numbers))
+        {
+            numbers.Clear();numbers.GetParent()?.RemoveChild(numbers);numbers.QueueFree();
+        }
+        _activeSkillCombatNumbers=null;
+    }
+}

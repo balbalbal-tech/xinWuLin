@@ -95,6 +95,7 @@ internal partial class AdventureView
         if(e.Kind is "FetterApplied" or "FetterExpired")return true;
         if(e.Kind=="Cast"&&_activeSkillBorrowsRabbit){CancelNoviceHuntingAttack();_rabbitHurtTimers.Remove(_activeSkillRabbit!.LocalId);_activeSkillMonster!.EndTrainingPlayback("novice-hunting-target");}
         bool result=_activeSkillVisual!.Apply(ToActiveSkillVisual(e));
+        if(result&&e.Kind=="Damage")ObserveActiveSkillCombatNumber(e);
         if(result&&e.Kind=="Cast")_activeRabbitLiveCast=_activeSkillBorrowsRabbit;
         if(result&&e.Kind is "Completed" or "Interrupted")_activeRabbitLiveCast=false;
         ActiveSkillDiagnostic=_activeSkillVisual.Diagnostic;return result;
@@ -165,6 +166,7 @@ internal partial class AdventureView
     }
     private void ClearActiveSkillVisual()
     {
+        ClearActiveSkillCombatNumbers();
         if(_activeSkillVisual is not null&&GodotObject.IsInstanceValid(_activeSkillVisual)){_activeSkillVisual.Invalidate();_activeSkillVisual.GetParent()?.RemoveChild(_activeSkillVisual);_activeSkillVisual.QueueFree();}
         _activeSkillVisual=null;_activeSkillMonster=null;_activeSkillBorrowsRabbit=_activeRabbitLiveCast=false;_activeSkillRabbit=null;_activeSkillSnapshotTarget=null;_activeSkillRabbitPlayerRevision=0;
     }
