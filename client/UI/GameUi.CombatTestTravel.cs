@@ -29,7 +29,7 @@ public partial class GameUi
     }
     public void ResetCombatTestReturn()
     {
-        _combatTestReturnUiEpoch++;
+        ResetCombatTestRules();_combatTestReturnUiEpoch++;
         if(_combatTestReturnRoot is{} root&&GodotObject.IsInstanceValid(root))root.QueueFree();
         _combatTestReturnRoot=null;_combatTestReturnButton=null;
     }

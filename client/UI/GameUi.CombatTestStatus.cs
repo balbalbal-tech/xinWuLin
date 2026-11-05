@@ -49,7 +49,7 @@ public partial class GameUi
     }
     public void ResetCombatTestStatus()
     {
-        _combatStatusState=null;_combatStatusOwner=0;_combatStatusGeneration=0;_combatStatusActorRevision=_combatStatusPlayerRevision=0;
+        ResetCombatTestRules();_combatStatusState=null;_combatStatusOwner=0;_combatStatusGeneration=0;_combatStatusActorRevision=_combatStatusPlayerRevision=0;
         if(Page!="adventure"||_adventureHud is null)return;
         _adventureHud.SetText("$mpLbl","内力未开放");_adventureHud.SetText("$JlLbl","精力未开放");
         _adventureHud.SetFill("$myMpSlider/fg",0);_adventureHud.SetFill("$myJlSlider/fg",0);

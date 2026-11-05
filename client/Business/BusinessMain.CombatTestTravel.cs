@@ -16,6 +16,7 @@ public partial class BusinessMain
     {
         bool can=CanReturnCombatTest(out string reason);
         _ui.UpdateCombatTestReturn(CombatTestOwner?_combatTestState:null,can,CombatTestMutationPending,reason);
+        _ui.UpdateCombatTestRules(_combatTestState,CombatTestSnapshotCurrent(out _));
     }
     private void ReturnCombatTestToTown()
     {
