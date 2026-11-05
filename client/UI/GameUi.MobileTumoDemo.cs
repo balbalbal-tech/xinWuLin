@@ -160,6 +160,7 @@ public partial class GameUi
         var list = SourcePrefabView.ChildNamed(basic, "ItemsView") ?? throw new InvalidDataException("tumo_demo_list_missing");
         var scroll = panel.MakePanelScroll(list, "MobileTumoDemoSkillScroll") ?? throw new InvalidDataException("tumo_demo_list_clip_missing");
         _mobileBladeScroll = scroll;
+        BindMobileRootSkillScrollCancellation(panel, scroll);
         long epoch = _mobileTumoEpoch;
         MobileCombatSkillSlider.Bind(panel, basic, list, scroll,
             () => TumoOwnerCurrent(owner, epoch) && MobileTumoDemoOpen && ReferenceEquals(panel, _mobileTumoPanel), () => _mobileTumoEpoch);
@@ -178,6 +179,25 @@ public partial class GameUi
         }
         RenderMobileBladeActionRows();
         VisibleIn(basic, "$SpellChoseForm?", false); scroll.RefreshBounds(); RenderMobileTumoDemoDetails(); return true;
+    }
+    private void BindMobileRootSkillScrollCancellation(SourcePrefabView panel, SourceScrollRegion scroll)
+    {
+        float previousOffset = scroll.Offset;
+        void Changed()
+        {
+            float offset = scroll.Offset;
+            bool moved = offset != previousOffset;
+            previousOffset = offset;
+            if (!moved || !MobileTumoDemoOpen || !ReferenceEquals(_mobileTumoPanel, panel) ||
+                !ReferenceEquals(_mobileBladeScroll, scroll)) return;
+            // NEW desktop guard: list movement retires held binding attempts,
+            // including support rows; unchanged-offset resource refresh does not.
+            foreach (var (_, row) in _mobileBladeRows)
+                foreach (var button in Tree(row).OfType<Button>())
+                    if (button.ButtonPressed) button.Notification((int)Control.NotificationScrollBegin);
+        }
+        scroll.Changed += Changed;
+        scroll.TreeExiting += () => scroll.Changed -= Changed;
     }
     private void CreateMobileBladeGasRefill(SourcePrefabView panel, Control basic, object owner, long epoch)
     {
