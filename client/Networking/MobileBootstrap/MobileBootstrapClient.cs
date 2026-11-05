@@ -567,6 +567,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
                     SourceFixedAccepted = EnableSourceFixed;
                     AuthenticationGeneration++;
                     AcceptTaskNotificationAuthentication(auth.TaskValueNotificationsAccepted);
+                    AcceptGsLifeSkillJournalAuthentication(auth.GsLifeSkillJournalVersion);
                     Phase = MobileBootstrapPhase.Authenticated;
                 }
                 value = auth; break;
@@ -656,6 +657,7 @@ public sealed partial class MobileBootstrapClient : IDisposable
         if(TryReceiveRootMedicineWorld(packet))return;
         if(TryReceiveMedicineWorld(packet))return;
         if (packet.Opcode == 41 && TryHandleLifeSkillRpc(packet)) return;
+        if (packet.Opcode == MobileGsLifeSkillJournalContract.Reply && TryHandleGsLifeSkillJournal(packet)) return;
         if (EnableNpcDialogue && IsNpcDialogueOpcode(packet.Opcode)) { HandleNpcDialogue(packet); return; }
         switch (packet.Opcode)
         {
