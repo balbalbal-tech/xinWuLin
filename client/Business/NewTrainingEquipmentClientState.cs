@@ -96,7 +96,14 @@ public sealed class NewTrainingEquipmentClientState
   if(IsOpen&&(!Current(c)||shown!=c)){Close(c,false);Status="角色、生命或世界状态变化，旧入口已失效";}
   if(prompt is not null&&!CanConfirm(c)&&!Pending){RetirePrompt();Status="核验能力已过期；请重新读取";}
   foreach(var pair in flights.ToArray())if(Elapsed(pair.Value.At)>=30000)
-  {if(pair.Value.Request.Operation is NewTrainingEquipmentOperation.Prepare or NewTrainingEquipmentOperation.Confirm){OutcomeUnknown=true;Status="提交结果未知；请重新连接读取，不自动重试";RetirePrompt();}else flights.Remove(pair.Key);}
+  {if(pair.Value.Request.Operation is NewTrainingEquipmentOperation.Prepare or NewTrainingEquipmentOperation.Confirm){OutcomeUnknown=true;Status="提交结果未知；请重新连接读取，不自动重试";RetirePrompt();}else
+   {
+    flights.Remove(pair.Key);
+    // A settled read is no longer "reading". Keep all existing request, owner,
+    // mutation and unknown-result gates; only explain this visible read timeout.
+    if(pair.Value.Request.Operation==NewTrainingEquipmentOperation.Read&&IsOpen&&pair.Value.View==view&&shown==c)
+     Status="读取超时；请点击重新读取（不会自动重试）";
+   }}
  }
  private void ValidateSnapshot(NewTrainingEquipmentSnapshot s,Flight f)
  {
@@ -147,7 +154,7 @@ public sealed class NewTrainingEquipmentClientState
   if(!OutcomeUnknown&&!MutationPending&&NewTrainingEquipmentAppearanceState.SameEntry(f.Context,c)&&s.Owner.WorldRevision<=c.Owner.WorldRevision)
    VerifiedSnapshot=new(checked(++verifiedSequence),f.Context,f.Request.Operation,s);
   if(f.Request.Owner==c.Owner&&(Last is null||s.StoreRevision>=Last.StoreRevision))Last=s;
-  Status=OutcomeUnknown?"已收到迟到回执；仍须重新连接读取最终状态，本会话禁止重发":f.Request.Operation==NewTrainingEquipmentOperation.Prepare?"核验已通过（可能已保存当前位置，不是领取或装备）；请另行确认，10秒内有效":f.Request.Operation==NewTrainingEquipmentOperation.Confirm?"装备信息已保存；NEW基础伤害以服务端确认值为准，非原GS公式":"服务端已确认（不是实时属性）";
+  Status=OutcomeUnknown?"已收到迟到回执；仍须重新连接读取最终状态，本会话禁止重发":f.Request.Operation==NewTrainingEquipmentOperation.Prepare?(CanConfirm(c)?"核验已通过（可能已保存当前位置，不是领取或装备）；请及时确认，到期后需重新读取":"核验回复已失效；请重新读取后再核验"):f.Request.Operation==NewTrainingEquipmentOperation.Confirm?"装备信息已保存；NEW基础伤害以服务端确认值为准，非原GS公式":"服务端已确认（不是实时属性）";
   return visible;
  }
 }
