@@ -42,7 +42,8 @@ var ownerType=typeof(MobileBootstrapClient).GetNestedType("SelectedWorldOwner",B
 Field(client,"_worldOwner",Activator.CreateInstance(ownerType,client.InstanceId,0L,0L,hero));
 Field(client,"_starter261Accepted",true);Field(client,"_combatPracticeAccepted",true);
 
-Field(client,"<Presentation>k__BackingField",new MobileBootstrapSnapshot(null,true,new MobileHeroPresentation(hero,map,default,1011,"fixture",1,100,100,0,false){Mp=100,MaxMp=100},new Dictionary<ObjGuid,MobileNpcPresentation>()));
+Field(client,"_presentation",new MobileBootstrapSnapshot(null,true,new MobileHeroPresentation(hero,map,default,1011,"fixture",1,100,100,0,false){Mp=100,MaxMp=100},new Dictionary<ObjGuid,MobileNpcPresentation>()));
+Field(client,"_heroLife",MobileHeroLifeState.Alive);Field(client,"_heroLifeCreation",client.Presentation.Hero);
 var target=ordinary.Registry.FindController(npc)!;
 Field(client,"_combatLesson",new OrdinaryCombatState{Enabled=true,Saved=true,Learned=[new(35,1,1),new(38,1,1)]});
 Field(client,"_combatTarget",target);Field(client,"_combatPendingRoot",35);Field(client,"_combatPendingDisplay",11069u);
@@ -82,7 +83,7 @@ Check(!Add(2,2,44)&&q.Entries.Count==2,"same event consumed once");
 Check(Add(3,1,0)&&Add(4,2,0)&&q.Entries[^2].Style.Text=="闪避"&&q.Entries[^1].Style.Text=="0","explicit field distinguishes miss from zero");
 Check(!Add(5,0,44)&&!Add(6,3,44)&&!Add(7,2,-1),"unknown result and invalid damage never guessed");
 Check(q.Entries[0].Style.FontSize==48&&q.Entries[2].Style.FontSize==43&&MobileCombatNumberStyle.OutlineSize==2,"original sizes and outline");
-Check(q.Entries[0].Style.Color=="ffffff"&&q.Entries[2].Style.Color=="1a1a1a"&&q.Entries[2].Style.Outline=="ffffff","source string color and miss outline");
+Check(q.Entries[0].Style.Color=="ffffff"&&q.Entries[2].Style.Color=="000000"&&q.Entries[2].Style.Outline=="ffffff","source effective tint color and miss outline");
 q.Advance(.1);Check(q.Entries.All(e=>e.Scheduled)&&!q.Entries.Any(e=>e.Visible),"original batch and per-target delay");
 Check(q.Entries[0].X==-30&&q.Entries[1].X==30&&q.Entries[1].Y==30,"equal events retain separate source offsets");
 q.Advance(.1);Check(q.Entries[0].Visible&&q.Entries[2].Visible,"first hit and dodge become visible");

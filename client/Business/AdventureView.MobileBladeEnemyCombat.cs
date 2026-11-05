@@ -47,7 +47,11 @@ internal partial class AdventureView
                     ReferenceEquals(_player,target)&&ReferenceEquals(owner.Presentation.Hero,receipt.TargetCreation));
             if(_bladeEnemyNumbers is null||!GodotObject.IsInstanceValid(_bladeEnemyNumbers)||_bladeEnemyNumbers.IsQueuedForDeletion())
             {_bladeEnemyNumbers=new();_held.AddChild(_bladeEnemyNumbers);}
-            _bladeEnemyNumbers.Observe(0,owner,binding,receipt.Sequence,target,receipt.Witness.AttackResult,receipt.Witness.Damage,Current);
+            // Source HealthComponent chooses BeAttack/PlayerDodge only for the local Hero.
+            if(receipt.Witness.OwnerExactHealth&&receipt.RemoteTarget is null&&receipt.TargetGuid==owner.HeroGuid&&ReferenceEquals(target,_player))
+                _bladeEnemyNumbers.ObserveIncoming(0,owner,binding,receipt.Sequence,target,receipt.Witness.AttackResult,receipt.Witness.Damage,Current);
+            else
+                _bladeEnemyNumbers.Observe(0,owner,binding,receipt.Sequence,target,receipt.Witness.AttackResult,receipt.Witness.Damage,Current);
             try
             {
                 if(PresentBladeEnemyReceipt(attacker,target,receipt.Witness.Damage,receipt.Witness.FinalHp,Current))

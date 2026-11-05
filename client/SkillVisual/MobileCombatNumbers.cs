@@ -17,6 +17,11 @@ internal sealed partial class MobileCombatNumbers : Node
     {
         _queue.Observe(stream, owner, scope, sequence, target, result, damage, () => Valid(target) && current());
     }
+    // Only the already-admitted local Hero receipt selects source BeAttack/PlayerDodge.
+    internal void ObserveIncoming(int stream, object owner, object scope, long sequence, ActorView target, int result, long damage, Func<bool> current)
+    {
+        _queue.Observe(stream, owner, scope, sequence, target, result, damage, () => Valid(target) && current(), incoming: true);
+    }
     public override void _Process(double delta)
     {
         ulong now = Time.GetTicksMsec();
