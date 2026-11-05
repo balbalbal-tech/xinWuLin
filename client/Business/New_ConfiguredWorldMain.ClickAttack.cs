@@ -55,7 +55,7 @@ public partial class NewConfiguredWorldMain
    if(ClickAttackNow<clickAttackNextAt)return;
    AttackAll31Monster(clickAttack.EntityId);return;
   }
-  if(!clickAttack.AddLeg()||!map!.TryConfiguredClickAttackPath(position,tx,tz,out double x,out double z)){CancelClickAttack();status.Text="当前原导航没有合法普攻接近路线；未发送超距攻击。请换位置后重试。";return;}
+  if(!clickAttack.AddLeg()||!map!.TryConfiguredClickAttackPath(position,tx,tz,out double x,out double z)){CancelClickAttack();status.Text="本次自动接近检查未确认路线；不代表目标不可达。请先走近或换位置，再点击怪物；未发送超距攻击。";return;}
   clickAttackGoal=(x,z);queuedMove=(x,z);FlushMove();
   if(queuedMove is not null||commandEpoch!=position.MapEpoch||commandRevision!=position.Revision){CancelClickAttack();status.Text="接近指令未被当前移动队列接纳；未发送攻击。";}
  }
