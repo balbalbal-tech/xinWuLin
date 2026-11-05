@@ -168,6 +168,7 @@ public partial class BusinessMain
         _ui.ObserveMobileRootChant(_mobileTumoUiIdentity, owner.RootChantProgress);
         _ui.ObserveMobileSelfSupport(owner.SelfSupportState,owner.CanCastSelfSupport,owner.SelfSupportPending);
         _ui.ObserveMobileWuxiang(owner.WuxiangState,owner.CanCastWuxiang,owner.WuxiangPending);
+        _ui.ObserveMobileRootProtection(_mobileTumoUiIdentity,owner.RootProtection);
         _ui.ObserveMobileChanyuan(owner.ChanyuanLearning.Value,owner.CanRequestChanyuanLearning,owner.ChanyuanLearning.Pending);
     }
     private void SelectMobileRootHotbarSlot(int slot)
