@@ -52,8 +52,9 @@ public sealed class WorldMapCatalog
         if (prefix != 0)
         {
             string entityQuery = query[prefix..].Trim();
+            bool numericQuery = entityQuery.Length > 0 && entityQuery.All(char.IsAsciiDigit);
             var mapIds = Npcs.Where(x => entityQuery.Length == 0 || x.Name.Contains(entityQuery, StringComparison.OrdinalIgnoreCase) ||
-                x.SpawnId.ToString(System.Globalization.CultureInfo.InvariantCulture).Contains(entityQuery, StringComparison.Ordinal))
+                (numericQuery && x.SpawnId.ToString(System.Globalization.CultureInfo.InvariantCulture).Contains(entityQuery, StringComparison.Ordinal)))
                 .Select(x => x.MapId).ToHashSet();
             return Maps.Where(x => mapIds.Contains(x.Id));
         }
