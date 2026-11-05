@@ -39,6 +39,15 @@ public partial class GameUi
         if(state.Revision!=_mobileEquipmentRevision||cashChanged||inspectionChanged)RenderMobileEquipment();
         else { RefreshMobileGrowth(); RefreshMobileRoleModel(); }
     }
+    private void CloseMobileEquipmentFromPanel(MobileEquipmentState state, SourcePrefabView panel, long epoch)
+    {
+        // The common source-panel close handler runs first. It may have closed
+        // this same panel already, so check captured identities, not ModalOpen.
+        if (!ReferenceEquals(_mobileEquipment, state) || !ReferenceEquals(_mobileEquipmentPanel, panel) ||
+            epoch != _mobileEquipmentEpoch) return;
+        ResetMobileEquipment();
+    }
+
     private void RenderMobileEquipment()
     {
         if(_mobileEquipment is not {Active:true} state)return;
@@ -47,7 +56,7 @@ public partial class GameUi
         long epoch=++_mobileEquipmentEpoch;_mobileEquipmentRevision=state.Revision;
         var panel=OpenRetainedPanel("LegacyRoleBagForm","mobile-equipment",exclusiveTextureLifetime:true);_mobileEquipmentPanel=panel;
         foreach(var (_,b) in panel.Buttons()){b.Disabled=true;b.TooltipText="该入口未接装备预览";}
-        foreach(string name in new[]{"$CloseBtn","$closeBtn"})if(panel.Bind(name,ResetMobileEquipment,"MobileEquipmentClose") is {} close)close.Disabled=false;
+        foreach(string name in new[]{"$CloseBtn","$closeBtn"})if(panel.Bind(name,()=>CloseMobileEquipmentFromPanel(state,panel,epoch),"MobileEquipmentClose") is {} close)close.Disabled=false;
         foreach(string name in new[]{"$MaIntensify","$ma","$hideFashion?","$sfx","$moneyPageObj?","$moneyPageTgt"})panel.SetVisible(name,false);
         foreach(string name in new[]{"$dollarTxt","$glodTxt","$silverTxt","$copperTxt","$bindGoldTxt","$NeedExpLabel","$PresentExpLabel"})panel.SetText(name,"—");
         if(_mobileEquipmentCash is {} copper)
