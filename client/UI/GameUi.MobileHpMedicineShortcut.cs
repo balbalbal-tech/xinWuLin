@@ -116,9 +116,10 @@ public partial class GameUi
         var source = screen * root.GetGlobalTransformWithCanvas(); float scale = source.X.Length();
         if (!float.IsFinite(scale) || scale <= 0) return;
         // NEW fixed HP31 manual mapping in the actual second drug control; not the original automatic HP30 default.
-        // Finite desktop placement sits beside existing MP30 without changing its persisted key.
+        // Keep both drug colliders clear of all six skill controls, with a second row on narrow windows.
         slot.Scale = Vector2.One * (64f / scale / collider.Size.X);
-        var center = new Vector2(viewport.Position.X + viewport.Size.X / 2 - 290, viewport.End.Y - 60);
+        var center = viewport.Size.X >= 800 ? new Vector2(viewport.GetCenter().X - 362, viewport.End.Y - 60) :
+            new Vector2(viewport.GetCenter().X - 36, viewport.End.Y - 205);
         slot.Position = source.AffineInverse() * center - (collider.Position + collider.Size / 2) * slot.Scale;
     }
 

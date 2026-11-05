@@ -116,9 +116,10 @@ public partial class GameUi
         var screen = GetViewport().GetScreenTransform(); var viewport = screen * GetViewport().GetVisibleRect();
         var source = screen * root.GetGlobalTransformWithCanvas(); float scale = source.X.Length();
         if (!float.IsFinite(scale) || scale <= 0) return;
-        // NEW finite desktop placement, separate from the four actual BaseSkill subtrees.
+        // NEW finite placement keeps both drug colliders clear of all six actual BaseSkill subtrees.
         slot.Scale = Vector2.One * (64f / scale / collider.Size.X);
-        var center = new Vector2(viewport.Position.X + viewport.Size.X / 2 - 210, viewport.End.Y - 60);
+        var center = viewport.Size.X >= 800 ? new Vector2(viewport.GetCenter().X - 290, viewport.End.Y - 60) :
+            new Vector2(viewport.GetCenter().X + 36, viewport.End.Y - 205);
         slot.Position = source.AffineInverse() * center - (collider.Position + collider.Size / 2) * slot.Scale;
     }
 
