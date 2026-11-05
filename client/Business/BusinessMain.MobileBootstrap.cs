@@ -548,7 +548,8 @@ public partial class BusinessMain
             _ui.UpdateMobileBootstrapWorld(snapshot, _adventure.GeometryReady, _adventure.HeroReady, owner.HasOrdinaryNpcPresentation ? _adventure.OrdinaryNpcStatus : _adventure.MobileNpcStatus, owner.ClockPresentation, owner.ReadMapTravelGuide, owner.NextLevelExperienceCost, owner.ManualLevelUpAccepted,
                 presentationMotion, owner.Phase == MobileBootstrapPhase.InMap && owner.Connection.Connected && owner.TransitionMotion is null &&
                 (owner.RepeatedPath is { IsRetired: false } currentPath && currentPath.HeroGuid == snapshot.Hero?.Guid ||
-                 owner.OnePath is { Ready: true } currentOne && currentOne.HeroGuid == snapshot.Hero?.Guid), owner.TaskFlowDomain);
+                 owner.OnePath is { Ready: true } currentOne && currentOne.HeroGuid == snapshot.Hero?.Guid), owner.TaskFlowDomain,
+                owner.Phase == MobileBootstrapPhase.InMap && owner.Connection.Connected ? owner.OrdinaryScope : null);
             if (owner.Phase != MobileBootstrapPhase.AwaitingLoad && !_adventure.HeroReady && System.Environment.TickCount64 - _mobileLoadStarted > MobileLoadTimeoutMilliseconds)
             { owner.FailPresentation("mobile_ui_loading_timeout"); MobileConnectionLost("静态场景载入超时，请重新登录后重试"); }
         }

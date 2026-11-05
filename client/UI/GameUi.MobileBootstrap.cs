@@ -51,10 +51,10 @@ public partial class GameUi
         SetMobileBootstrapNotice($"正在载入{mapName}原场景…可按 Esc 返回角色列表");
     }
 
-    public void UpdateMobileBootstrapWorld(MobileBootstrapSnapshot snapshot, bool geometryReady, bool heroReady, string npcStatus, MobileNativeClockPresentation? clock = null, Func<MobileMapTravelGuideSnapshot?>? mapGuide = null, long? nextLevelExperienceCost = null, bool manualLevelUpAccepted = false, MobileMotionPresentation? minimapMotion = null, bool minimapMotionCurrent = false, Jianxia2.Shared.MobileTaskFlowExperienceDomain? taskFlowDomain = null)
+    public void UpdateMobileBootstrapWorld(MobileBootstrapSnapshot snapshot, bool geometryReady, bool heroReady, string npcStatus, MobileNativeClockPresentation? clock = null, Func<MobileMapTravelGuideSnapshot?>? mapGuide = null, long? nextLevelExperienceCost = null, bool manualLevelUpAccepted = false, MobileMotionPresentation? minimapMotion = null, bool minimapMotionCurrent = false, Jianxia2.Shared.MobileTaskFlowExperienceDomain? taskFlowDomain = null, Jianxia2.Client.Networking.OrdinaryObjects.New_OrdinaryRenderScope? minimapScope = null)
     {
         ObserveMobileHeroPortrait(snapshot);
-        ObserveMobileMinimap(snapshot, minimapMotion, minimapMotionCurrent && geometryReady && heroReady);
+        ObserveMobileMinimap(snapshot, minimapMotion, minimapMotionCurrent && geometryReady && heroReady, minimapScope);
         if (Page != "adventure" || _mobileHudMap is null || snapshot.Map != _mobileHudMap || _adventureHud is not { } hud) return;
         _mobileMapTravelGuideProvider = mapGuide;
         if (clock is not null) hud.SetText("$timeLabel", clock.DisplayText);

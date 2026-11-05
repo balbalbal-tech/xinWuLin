@@ -1,17 +1,21 @@
 using Godot;
 using Jianxia2.Client.Networking.MobileBootstrap;
 using Jianxia2.Client.World;
+using Jianxia2.Client.Networking.OrdinaryObjects;
 
 namespace Jianxia2.Client.UI;
 
 public partial class GameUi
 {
     private Control? _mobileMinimapGroup;
+    private Control? _mobileMinimapMonsterLayer;
+    private Texture2D? _mobileMinimapMonsterIcon;
+    private readonly Dictionary<object,(object Death,TextureRect Dot)> _mobileMinimapMonsters = [];
     private TextureRect? _mobileMinimapMarker;
     private Label? _mobileMinimapCaption;
     private AtlasTexture? _mobileMinimapCrop;
     private MobileMapPresentation? _mobileMinimapMap;
-    private const string MobileMinimapHint = "原小地图（NEW只读接线）。位置来自当前本机移动呈现预测，并非额外服务器确认；圆点只表示位置，不表示朝向。点击不会寻路或传送。";
+    private const string MobileMinimapHint = "原小地图（NEW只读接线）。位置来自当前本机移动呈现预测，并非额外服务器确认；圆点只表示位置，不表示朝向。点击不会寻路或传送。怪物点仅显示地图8当前已接收的存活1183对象，位置沿现有本机呈现；不显示NPC、玩家或队伍关系。";
 
     private void BindMobileMinimap(Control regions)
     {
@@ -39,6 +43,9 @@ public partial class GameUi
                 ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.Scale,
                 MouseFilter = MouseFilterEnum.Ignore };
             clip.AddChild(picture); Ui.Fill(picture);
+            _mobileMinimapMonsterLayer = new Control { Name = "MobileMinimapMonsters", MouseFilter = MouseFilterEnum.Ignore };
+            clip.AddChild(_mobileMinimapMonsterLayer); Ui.Fill(_mobileMinimapMonsterLayer);
+            _mobileMinimapMonsterIcon = SourceIcons.Get("icon_guaiwu");
             _mobileMinimapMarker = new TextureRect { Name = "OriginalSelfPositionDot", Texture = marker, Size = new(16, 16),
                 ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
                 MouseFilter = MouseFilterEnum.Ignore };
@@ -57,10 +64,11 @@ public partial class GameUi
         { GD.PushWarning("mobile_minimap_unavailable:" + error.GetType().Name); ResetMobileMinimap(); }
     }
 
-    private void ObserveMobileMinimap(MobileBootstrapSnapshot snapshot, MobileMotionPresentation? motion, bool motionCurrent)
+    private void ObserveMobileMinimap(MobileBootstrapSnapshot snapshot, MobileMotionPresentation? motion, bool motionCurrent, New_OrdinaryRenderScope? minimapScope = null)
     {
         if (_mobileMinimapGroup is not { } group || !GodotObject.IsInstanceValid(group)) return;
         group.Visible = false;
+        foreach(var item in _mobileMinimapMonsters.Values) if(GodotObject.IsInstanceValid(item.Dot))item.Dot.Visible=false;
         if (_mobileMinimapCrop is not { Atlas: { } image } crop || _mobileMinimapMarker is not { } marker ||
             _mobileMinimapCaption is not { } caption || Page != "adventure" || !snapshot.Entered ||
             snapshot.Map is not { } map || snapshot.Hero is not { } hero ||
@@ -73,12 +81,38 @@ public partial class GameUi
         crop.Region = new Rect2(new Vector2((float)view.CropX, (float)view.CropY) * scale,
             new Vector2(MobileMinimapProjection.ViewWidth, MobileMinimapProjection.ViewHeight) * scale);
         marker.Position = new Vector2((float)view.MarkerX, (float)view.MarkerY) - marker.Size / 2;
+        ObserveMobileMinimapMonsters(MobileMinimapMonsterProjection.Project(snapshot,map,minimapScope,view));
         caption.Text = view.Caption; group.Visible = true;
+    }
+
+    private void ObserveMobileMinimapMonsters(IReadOnlyList<MobileMinimapMonsterMarker> values)
+    {
+        if(_mobileMinimapMonsterLayer is not{} layer||!GodotObject.IsInstanceValid(layer)||
+            _mobileMinimapMonsterIcon is not{} icon||icon.GetWidth()<=0||icon.GetHeight()<=0)return;
+        var current=values.Select(x=>x.CreationIdentity).ToHashSet();
+        foreach(var key in _mobileMinimapMonsters.Keys.Where(key=>!current.Contains(key)).ToArray())
+        {var old=_mobileMinimapMonsters[key].Dot;if(GodotObject.IsInstanceValid(old)){old.Visible=false;old.QueueFree();}_mobileMinimapMonsters.Remove(key);}
+        foreach(var value in values)
+        {
+            if(_mobileMinimapMonsters.TryGetValue(value.CreationIdentity,out var prior)&&
+                (!ReferenceEquals(prior.Death,value.DeathIdentity)||!GodotObject.IsInstanceValid(prior.Dot)))
+            {if(GodotObject.IsInstanceValid(prior.Dot)){prior.Dot.Visible=false;prior.Dot.QueueFree();}_mobileMinimapMonsters.Remove(value.CreationIdentity);}
+            if(!_mobileMinimapMonsters.TryGetValue(value.CreationIdentity,out var entry))
+            {
+                var dot=new TextureRect {Name="MobileMinimapMonster_"+value.Guid.Uid,Texture=icon,Size=new(6,6),
+                    ExpandMode=TextureRect.ExpandModeEnum.IgnoreSize,StretchMode=TextureRect.StretchModeEnum.KeepAspectCentered,
+                    MouseFilter=MouseFilterEnum.Ignore};
+                layer.AddChild(dot);entry=(value.DeathIdentity,dot);_mobileMinimapMonsters.Add(value.CreationIdentity,entry);
+            }
+            entry.Dot.Position=new Vector2((float)value.X,(float)value.Y)-entry.Dot.Size/2;
+            entry.Dot.Visible=true;
+        }
     }
 
     private void ResetMobileMinimap()
     {
         if (_mobileMinimapGroup is { } group && GodotObject.IsInstanceValid(group)) { group.Visible = false; group.QueueFree(); }
+        _mobileMinimapMonsters.Clear(); _mobileMinimapMonsterLayer=null; _mobileMinimapMonsterIcon=null;
         _mobileMinimapGroup = null; _mobileMinimapMarker = null; _mobileMinimapCaption = null;
         _mobileMinimapCrop = null; _mobileMinimapMap = null;
     }
