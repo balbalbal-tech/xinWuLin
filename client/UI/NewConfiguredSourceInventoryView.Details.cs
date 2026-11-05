@@ -40,11 +40,11 @@ public partial class NewConfiguredSourceInventoryView
   if(owner is null||snapshot is null||state.Status!="Confirmed"){ClearDetailRows();return;}
   if(ReferenceEquals(snapshot,rowSnapshot)&&rowOwner is not null&&SameIconOwner(owner,rowOwner)&&page==rowPage)return;
   ClearDetailRows();rowSnapshot=snapshot;rowOwner=owner;rowPage=page;long lease=rowGeneration;int openedPage=page;
-  detailRows??=CreateDetailRows();float line=Mathf.Max(1,rows.GetLineHeight(-1));
+  detailRows??=CreateDetailRows();
   for(int i=0;i<Math.Min(PageSize,snapshot.Entries.Length-page*PageSize);i++)
   {
-   int index=page*PageSize+i;var entry=snapshot.Entries[index];float height=Mathf.Min(line,320-i*line);if(height<=0)break;
-   var button=new Button{Name="ReadonlyItemDetails"+i,Position=new(0,i*line),Size=new(440,height),Text="",FocusMode=FocusModeEnum.None,MouseFilter=MouseFilterEnum.Stop,TooltipText="查看这条已确认库存的只读来源详情"};
+   int index=page*PageSize+i;var entry=snapshot.Entries[index];float top=InventoryRowTop(i);float height=Mathf.Min(InventoryRowHeight(i),320-top);if(height<=0)break;
+   var button=new Button{Name="ReadonlyItemDetails"+i,Position=new(0,top),Size=new(440,height),Text="",FocusMode=FocusModeEnum.None,MouseFilter=MouseFilterEnum.Stop,TooltipText="查看这条已确认库存的只读来源详情"};
    foreach(string style in new[]{"normal","hover","pressed","focus","disabled"})button.AddThemeStyleboxOverride(style,new StyleBoxEmpty());detailRows.AddChild(button);
    button.Pressed+=()=>
    {

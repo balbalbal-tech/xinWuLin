@@ -47,7 +47,7 @@ public partial class NewConfiguredSourceInventoryView : Control
   var body=new VBoxContainer{Name="ReadonlyInventoryProjection",Position=new Vector2(-220,-220),Size=new Vector2(440,500),ZIndex=4090,ZAsRelative=false,MouseFilter=MouseFilterEnum.Stop};bag.AddChild(body);
   status=new Label{AutowrapMode=TextServer.AutowrapMode.WordSmart,CustomMinimumSize=new Vector2(440,65),Text="库存未同步"};body.AddChild(status);
   status.AddThemeFontOverride("font",SourceFonts.Load("res://assets/ui/source/UTM CAFETA_98_04d2424978.ttf"));status.AddThemeFontSizeOverride("font_size",22);
-  var rowArea=new Control{Name="ConfirmedInventoryRows",CustomMinimumSize=new Vector2(440,320),MouseFilter=MouseFilterEnum.Ignore};body.AddChild(rowArea);
+  var rowArea=new Control{Name="ConfirmedInventoryRows",CustomMinimumSize=new Vector2(440,320),MouseFilter=MouseFilterEnum.Ignore,ClipContents=true};body.AddChild(rowArea);
   rows=new Label{MouseFilter=MouseFilterEnum.Ignore,Position=new Vector2(32,0),Size=new Vector2(408,320),ClipText=true,AutowrapMode=TextServer.AutowrapMode.Off};rowArea.AddChild(rows);
   for(int i=0;i<PageSize;i++){var icon=new NewConfiguredInventorySourceIcon{Name="SourceIcon"+i,Size=new Vector2(24,24),MouseFilter=MouseFilterEnum.Ignore};rowArea.AddChild(icon);icon.Hide();rowIcons.Add(icon);}
   rows.AddThemeFontOverride("font",SourceFonts.Load("res://assets/ui/source/UTM CAFETA_98_04d2424978.ttf"));rows.AddThemeFontSizeOverride("font_size",20);
@@ -89,13 +89,24 @@ public partial class NewConfiguredSourceInventoryView : Control
   foreach(var icon in rowIcons)if(GodotObject.IsInstanceValid(icon)){icon.Clear();icon.Hide();}
   iconCache?.Dispose();iconCache=null;iconOwner=null;unavailableIconAtlases.Clear();
  }
+ // Match the native multiline Label: line heights and inter-line spacing are
+ // separate metrics. Details and optional icons must follow that same layout.
+ private float InventoryRowHeight(int index)=>Mathf.Max(1,rows.GetLineHeight(index));
+ private float InventoryRowTop(int index)
+ {
+  float top=0;int spacing=rows.GetThemeConstant("line_spacing");
+  for(int line=0;line<index;line++)top+=InventoryRowHeight(line)+spacing;
+  return top;
+ }
  private void PresentIcons(NewInventoryClientOwner owner,NewInventoryItemPresentation[] visibleRows)
  {
   if(iconOwner is not null&&!SameIconOwner(iconOwner,owner))ReleaseIcons();
-  iconOwner=owner;float lineHeight=Mathf.Max(1,rows.GetLineHeight(-1)),side=Mathf.Min(24,lineHeight);int unavailable=0;
+  iconOwner=owner;int unavailable=0;
   for(int i=0;i<rowIcons.Count;i++)
   {
-   var icon=rowIcons[i];icon.Position=new Vector2(0,i*lineHeight+(lineHeight-side)*.5f);icon.Size=new Vector2(side,side);
+   var icon=rowIcons[i];
+   if(i<visibleRows.Length)
+   {float lineHeight=InventoryRowHeight(i),side=Mathf.Min(24,lineHeight);icon.Position=new Vector2(0,InventoryRowTop(i)+(lineHeight-side)*.5f);icon.Size=new Vector2(side,side);}
    if(i>=visibleRows.Length||!visibleRows[i].HasVerifiedDirectoryEntry){icon.Clear();icon.Hide();continue;}
    var row=visibleRows[i];string atlas=row.Icon!.Texture;
    if(unavailableIconAtlases.Contains(atlas)){icon.Clear();icon.Hide();unavailable++;continue;}
