@@ -45,6 +45,18 @@ public sealed class WorldMapCatalog
     public IEnumerable<WorldMapCatalogMap> Search(string? text)
     {
         string query = text?.Trim() ?? "";
+        // NEW explicit entity lookup only filters the existing map directory.
+        // It neither selects a spawn nor grants movement or travel admission.
+        int prefix = query.StartsWith("实体:", StringComparison.Ordinal) || query.StartsWith("实体：", StringComparison.Ordinal) ? 3 :
+            query.StartsWith("entity:", StringComparison.OrdinalIgnoreCase) ? 7 : 0;
+        if (prefix != 0)
+        {
+            string entityQuery = query[prefix..].Trim();
+            var mapIds = Npcs.Where(x => entityQuery.Length == 0 || x.Name.Contains(entityQuery, StringComparison.OrdinalIgnoreCase) ||
+                x.SpawnId.ToString(System.Globalization.CultureInfo.InvariantCulture).Contains(entityQuery, StringComparison.Ordinal))
+                .Select(x => x.MapId).ToHashSet();
+            return Maps.Where(x => mapIds.Contains(x.Id));
+        }
         return Maps.Where(x => query.Length == 0 || x.Name.Contains(query, StringComparison.OrdinalIgnoreCase) ||
             x.Id.ToString(System.Globalization.CultureInfo.InvariantCulture).Contains(query, StringComparison.Ordinal));
     }

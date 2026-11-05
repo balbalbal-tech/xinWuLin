@@ -139,7 +139,8 @@ public partial class ConfiguredWorldMapView : Control
         var close = Ui.Button("关闭 ×", () => { if (Current(generation)) Close(); }); close.Name = "WorldMapClose"; header.AddChild(close);
         var body = new HBoxContainer { SizeFlagsVertical = SizeFlags.ExpandFill, SizeFlagsHorizontal = SizeFlags.ExpandFill }; column.AddChild(body);
         var left = new VBoxContainer { CustomMinimumSize = new(224, 0) }; body.AddChild(left);
-        _search = Ui.Input("搜索地图名称或编号"); _search.Name = "WorldMapSearch"; _search.MaxLength = 64; _search.Text = search; left.AddChild(_search);
+        _search = Ui.Input("地图名/编号，或 实体:名称"); _search.Name = "WorldMapSearch"; _search.MaxLength = 64; _search.Text = search; left.AddChild(_search);
+        _search.TooltipText = "NEW：输入实体:名称或出生点ID，查找所在地图；也支持 entity:。实体含 NPC、怪物和传送配置，仅作只读查询。";
         left.AddChild(Ui.Label($"配置目录 {catalog.Maps.Count} 条", 17, Ui.Muted));
         var listScroll = new ScrollContainer { SizeFlagsVertical = SizeFlags.ExpandFill, HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
         left.AddChild(listScroll); _mapRows = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill }; listScroll.AddChild(_mapRows);
