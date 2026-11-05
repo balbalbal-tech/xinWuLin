@@ -144,7 +144,8 @@ public partial class GameUi
             button.Pressed += () =>
             {
                 var currentShortcut = _mobileHpMedicineShortcutSnapshot;
-                if (button.Disabled || !MobileMedicineTipOpen || !ReferenceEquals(tip, _mobileMedicineTip) || epoch != _mobileMedicineTipEpoch ||
+                if (epoch != _mobileMedicineTipEpoch || !GodotObject.IsInstanceValid(button) || button.IsQueuedForDeletion() ||
+                    button.Disabled || !MobileMedicineTipOpen || !ReferenceEquals(tip, _mobileMedicineTip) ||
                     bagEpoch != _mobileEquipmentEpoch || !ReferenceEquals(owner, _mobileHpMedicineShortcutOwner) ||
                     !ReferenceEquals(hero, _mobileHpMedicineShortcutHero) || !ReferenceEquals(item, _mobileMedicineBagSnapshot?.HpItem) ||
                     revision != _mobileMedicineBagSnapshot?.Value?.Revision || currentShortcut is null || currentShortcut.Sequence != shortcut.Sequence ||
