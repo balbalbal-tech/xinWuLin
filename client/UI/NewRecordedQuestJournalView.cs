@@ -7,6 +7,7 @@ public partial class NewRecordedQuestJournalView:Control
 {
  SourcePrefabView? source;Control? grid,template;Button? refresh;
  readonly List<Control> rows=[];
+ readonly List<(uint QuestId,Control Marker)> selectionMarkers=[];
  NewRecordedQuestLogReply? shown;long generation;uint? selected;
  Func<bool> current=()=>false;Func<uint,string> title=_=>"";Action read=()=>{},dismiss=()=>{};
  Func<NewRecordedQuestLogReply,NewRecordedQuestLogRow,bool> canNavigate=(_,_)=>false;
@@ -35,7 +36,7 @@ public partial class NewRecordedQuestJournalView:Control
   }
   catch{Retire();throw;}
  }
- void ClearRows(){foreach(var row in rows){row.GetParent()?.RemoveChild(row);row.QueueFree();}rows.Clear();}
+ void ClearRows(){selectionMarkers.Clear();foreach(var row in rows){row.GetParent()?.RemoveChild(row);row.QueueFree();}rows.Clear();}
  public void Present(string status,NewRecordedQuestLogReply? snapshot,bool canRead)
  {
   if(!IsOpen||source is null)return;if(!current()){Retire();return;}
@@ -49,6 +50,7 @@ public partial class NewRecordedQuestJournalView:Control
     foreach(var item in snapshot.Rows)
     {
      var row=source.CloneSubtree(template!,grid!);row.Position=template!.Position+new Vector2(0,rows.Count*52);row.Show();rows.Add(row);
+     if(SourcePrefabView.ChildNamed(row,"$SelectOnObj") is{} marker)selectionMarkers.Add((item.QuestId,marker));
      var text=SourcePrefabView.ChildComponent<Label>(row,"$name")??throw new InvalidDataException("journal_source_row_label");SourcePrefabView.SetSourceText(text,title(item.QuestId));text.TooltipText=title(item.QuestId);
      var buttons=SourcePrefabView.Descendants(row).OfType<Button>().ToArray();foreach(var b in buttons){b.Disabled=true;b.MouseFilter=MouseFilterEnum.Ignore;}
      var button=buttons.FirstOrDefault()??throw new InvalidDataException("journal_source_row_button");button.Name="SourceQuestJournalRow"+item.QuestId;button.Disabled=false;button.MouseFilter=MouseFilterEnum.Stop;
@@ -62,6 +64,9 @@ public partial class NewRecordedQuestJournalView:Control
  void RenderDetail(string status)
  {
   if(source is null)return;var item=shown?.Rows.SingleOrDefault(x=>x.QuestId==selected);
+  // The retained row's authored selection marker starts active. Match it to
+  // the same selected task that supplies the details, including after refresh.
+  foreach(var entry in selectionMarkers)entry.Marker.Visible=entry.QuestId==selected;
   bool navigable=shown is not null&&item is not null&&canNavigate(shown,item);if(destination is not null)destination.Disabled=!navigable;
   string phase=item?.Category switch{"Accepted"=>"已接取","AwaitingSubmit"=>"条件已记录，待显式提交","Completed"=>"已完成（奖励回执已核验）",_=>"状态未知"};
   source.SetText("$questName",item is null?"NEW · 已记录任务日志":title(item.QuestId));
@@ -71,5 +76,5 @@ public partial class NewRecordedQuestJournalView:Control
   if(source.Object("$questInfo") is{} info)source.ReflowSourceTable(info);
  }
  public void Retire(){generation++;shown=null;selected=null;ClearRows();grid=null;template=null;refresh=null;destination=null;canNavigate=(_,_)=>false;navigate=(_,_)=>{};current=()=>false;read=()=>{};dismiss=()=>{};if(source is{} old){source=null;old.Hide();RemoveChild(old);old.QueueFree();}Hide();}
- public override void _ExitTree(){generation++;source=null;grid=null;template=null;refresh=null;shown=null;rows.Clear();current=()=>false;read=()=>{};dismiss=()=>{};}
+ public override void _ExitTree(){generation++;source=null;grid=null;template=null;refresh=null;shown=null;rows.Clear();selectionMarkers.Clear();current=()=>false;read=()=>{};dismiss=()=>{};}
 }
