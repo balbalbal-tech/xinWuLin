@@ -16,6 +16,28 @@ public partial class NewConfiguredSourceInventoryView : Control
  private Func<bool> trainingEnabled=()=>false;
  private Func<NewTrainingEquipmentSnapshot?> trainingSnapshot=()=>null;
  private Action? trainingOpen;
+ private bool trainingEntryNotice;
+ private const string TrainingEntryUnknownNotice="训练装备结果未知，请重新连接后核对，勿重复操作。";
+ public void ShowTrainingOutcomeUnknown()
+ {
+  trainingEntryNotice=true;Render();
+  if(detail is{} tip&&tip.At<Button>("$pitchPoint/$btnGrid?/template") is{} action&&action.Name=="ReadonlyItemTrainingEquipment")
+  {
+   if(tip.Component<Label>("$itemFlagInfo") is{} label)
+   {
+    // This notice owns only the source flag's 319x24 rectangle. The source
+    // overflow=3 label otherwise grows vertically and ignores hover entirely.
+    label.RemoveMeta("unity_resize_height");label.SetMeta("unity_fixed_layout",true);
+    label.AutowrapMode=TextServer.AutowrapMode.Off;label.ClipText=true;
+    label.Text="结果未知，请重连核对。";label.VerticalAlignment=VerticalAlignment.Center;
+    var font=label.GetThemeFont("font");int size=24;
+    while(size>1){var measured=font.GetStringSize(label.Text,HorizontalAlignment.Left,-1,size);if(measured.X<=315&&measured.Y<=20)break;size--;}
+    label.AddThemeFontSizeOverride("font_size",size);label.Position=new(0,-12);label.Size=new(319,24);
+    label.Theme??=Ui.MakeTheme();label.MouseFilter=MouseFilterEnum.Pass;
+    label.TooltipText=TrainingEntryUnknownNotice;
+   }
+  }
+ }
  public void ConfigureTraining(Func<bool> enabled,Func<NewTrainingEquipmentSnapshot?> snapshot,Action open){trainingEnabled=enabled;trainingSnapshot=snapshot;trainingOpen=open;}
  private static bool EquipmentMatches(NewInventoryReadSnapshot bag,NewTrainingEquipmentSnapshot equipment)=>bag.Scope.CharacterId==equipment.Owner.CharacterId&&bag.Scope.ConnectionGeneration==equipment.Owner.Connection&&bag.Scope.MapId==equipment.Owner.Map&&bag.Scope.MapEpoch==equipment.Owner.Epoch&&bag.Scope.WorldRevision==equipment.Owner.WorldRevision&&bag.Scope.StoreRevision==equipment.StoreRevision&&bag.Scope.AggregateSha256==equipment.AggregateSha256&&bag.Scope.InventorySha256==equipment.InventorySha256;
 
@@ -58,7 +80,7 @@ public partial class NewConfiguredSourceInventoryView : Control
   previous.Pressed+=()=>{if(page>0)page--;Render();};next.Pressed+=()=>{page++;Render();};
   refresh.Pressed+=()=>{try{if(!Visible||!state.Observe(current())||state.Loading)return;request();}finally{Render();}};
  }
- public void Open(){page=0;Render();}
+ public void Open(){trainingEntryNotice=false;page=0;Render();}
  public void Close(){ClearDetailRows();state.Retire();Hide();ReleaseIcons();close();}
  public override void _ExitTree(){ExitDetails();ReleaseIcons();}
  public override void _Process(double delta){if(source is not null&&Visible){try{state.Tick(current());}finally{Render();}}}
@@ -80,6 +102,7 @@ public partial class NewConfiguredSourceInventoryView : Control
   PresentIcons(owner!,visibleRows);
   PresentDetailRows(owner,snapshot);
   if(detailResourceNotice.Length>0)status.Text+="\n"+detailResourceNotice;
+  if(trainingEntryNotice)status.Text+="\n"+TrainingEntryUnknownNotice;
   previous.Disabled=page==0;next.Disabled=page+1>=pages;
  }
  private static bool SameIconOwner(NewInventoryClientOwner a,NewInventoryClientOwner b)=>ReferenceEquals(a.Transport,b.Transport)&&a.LocalGeneration==b.LocalGeneration&&a.ReceiveGeneration==b.ReceiveGeneration&&a.Source.CharacterId==b.Source.CharacterId&&a.Source.ConnectionGeneration==b.Source.ConnectionGeneration&&a.Source.MapId==b.Source.MapId&&a.Source.MapEpoch==b.Source.MapEpoch;

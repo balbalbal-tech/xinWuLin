@@ -40,7 +40,13 @@ public partial class NewConfiguredWorldMain
  }
  private void OpenTrainingEquipmentFromInventory()
  {
-  if(!InventoryOpen||TrainingEquipmentContext is not{} c||!trainingEquipmentAuthenticated||trainingEquipment.OutcomeUnknown||trainingEquipment.MutationPending||trainingEquipment.Faulted||commandRevision is not null||queuedMove is not null||inventoryState.Display(InventoryOwner) is not{} bag||!NewTrainingEquipmentInventoryEntry.CanOpen(inventoryState.Status,bag)||bag.Scope.CharacterId!=c.Owner.CharacterId||bag.Scope.ConnectionGeneration!=c.Owner.Connection||bag.Scope.MapId!=c.Owner.Map||bag.Scope.MapEpoch!=c.Owner.Epoch||bag.Scope.WorldRevision>c.Owner.WorldRevision)return;
+  if(!InventoryOpen||TrainingEquipmentContext is not{} c||!trainingEquipmentAuthenticated)return;
+  if(trainingEquipment.OutcomeUnknown)
+  {
+   status.Text="训练装备提交结果未知：本会话已锁定。请使用重新连接后读取最终存档，不要重复领取或装备。";
+   inventoryView?.ShowTrainingOutcomeUnknown();return;
+  }
+  if(trainingEquipment.MutationPending||trainingEquipment.Faulted||commandRevision is not null||queuedMove is not null||inventoryState.Display(InventoryOwner) is not{} bag||!NewTrainingEquipmentInventoryEntry.CanOpen(inventoryState.Status,bag)||bag.Scope.CharacterId!=c.Owner.CharacterId||bag.Scope.ConnectionGeneration!=c.Owner.Connection||bag.Scope.MapId!=c.Owner.Map||bag.Scope.MapEpoch!=c.Owner.Epoch||bag.Scope.WorldRevision>c.Owner.WorldRevision)return;
   inventoryView!.Close();OpenTrainingEquipment();
  }
  private void OpenTrainingEquipment(long? sourceNpcGeneration=null)
