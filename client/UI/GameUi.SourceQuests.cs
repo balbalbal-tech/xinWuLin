@@ -9,9 +9,10 @@ public partial class GameUi
     private int _sourceDialogueIndex;
     private bool _sourceDialogueCompleted;
     private SourceScrollRegion? _sourceDialogueScroll;
-    private readonly Dictionary<string,string> _sourceQuestRequests=[];
+    private object? _sourceTaskViewIdentity;
+    private readonly Dictionary<string,(string QuestId,object? TaskView)> _sourceQuestRequests=[];
     public int SourceDialogueRemaining=>_section=="source-dialogue"&&_sourceNpcDialogue!=null?Math.Max(0,_sourceNpcDialogue.Lines.Count-_sourceDialogueIndex):0;
-    private void ResetSourceQuestPanel(){_sourceNpcDialogue=null;_sourceQuestId="";_sourceDialogueScroll=null;_sourceDialogueCompleted=false;}
+    private void ResetSourceQuestPanel(){_sourceNpcDialogue=null;_sourceQuestId="";_sourceDialogueScroll=null;_sourceDialogueCompleted=false;_sourceTaskViewIdentity=null;}
     private void ShowSourceDialogue(NpcDialogue dialogue)
     {
         if(Page!="world")return;
@@ -89,7 +90,7 @@ public partial class GameUi
         }
         if(original!=null)
         {
-            var content=new Control{Name="SourceNpcOptions",MouseFilter=MouseFilterEnum.Ignore};grid.AddChild(content);foreach(var child in grid.GetChildren().OfType<Control>().Where(c=>c.HasMeta("unity_file_id")).ToArray()){var pos=child.Position;child.Reparent(content,false);child.Position=pos;}p.MakeScroll(grid,bounds,content,"NpcOptionsScroll");
+            var content=new Control{Name="SourceNpcOptions",MouseFilter=MouseFilterEnum.Ignore};grid.AddChild(content);foreach(var child in grid.GetChildren().OfType<Control>().Where(c=>c.HasMeta("unity_file_id")).ToArray()){var pos=child.Position;child.Reparent(content,false);child.Position=pos;}p.MakeScroll(grid,bounds,content,"NpcOptionsScroll").BindOptionButtonDrag();
         }
     }
     private static string SourceQuestStatus(QuestState q)=>q.Claimed?"已完成":q.BlockedReason.Length>0?"有条件未满足":q.Accepted?(q.Progress>=q.Required?"待交付":"进行中"):"可接任务";
@@ -103,7 +104,7 @@ public partial class GameUi
     private static string SourceQuestBlock(string code)=>code switch{"native_combat_host_unavailable"=>"原战斗宿主未恢复","native_condition_8_unresolved"=>"原条件类型8尚未恢复","quest_prerequisite_required"=>"前置任务未完成","level_required"=>"角色等级不足",_=>code};
     private void OpenSourceTask(QuestState quest,uint npcId)
     {
-        var p=OpenRetainedPanel("LegacyTaskForm","source-task");_sourceQuestId=quest.Id;
+        var p=OpenRetainedPanel("LegacyTaskForm","source-task");_sourceQuestId=quest.Id;_sourceTaskViewIdentity=new object();
         p.SetText("$taskName",quest.Name);p.SetText("$taskTarget",SourceQuestGoal(quest));p.SetText("$taskDes",string.IsNullOrEmpty(quest.Description)?"原任务描述为空":quest.Description);p.SetText("$taskexp",UnityRuntimeEnabled?$"经验 {quest.RewardExperience}":$"经验 {quest.RewardExperience} · 银两 {quest.RewardGold}");p.SetVisible("$awardGrid?",false);
         if(p.Component<Button>("$helpBtn")is {} help){help.Disabled=true;help.TooltipText="原任务帮助回调未恢复";}
         p.SetVisible("$taskInBtn",!quest.Accepted&&!quest.Claimed);p.SetVisible("$FinishBtn",quest.Accepted&&!quest.Claimed);
@@ -120,15 +121,20 @@ public partial class GameUi
     }
     private void SendSourceQuest(QuestRequest request)
     {
-        if(_sourceQuestRequests.Values.Contains(request.QuestId))return;_sourceQuestRequests[request.RequestId]=request.QuestId;
+        if(_sourceQuestRequests.Values.Any(p=>p.QuestId==request.QuestId))return;
+        // Bind only the task page that sent this request. A dialogue's talk
+        // receipt must not own a task page opened from the subsequent menu.
+        _sourceQuestRequests[request.RequestId]=(request.QuestId,_section=="source-task"&&_sourceQuestId==request.QuestId?_sourceTaskViewIdentity:null);
         if(_sourcePanel!=null)foreach(var (_,button)in _sourcePanel.Buttons())if(button.Name.ToString().StartsWith("TaskAccept_",StringComparison.Ordinal)||button.Name.ToString().StartsWith("TaskClaim_",StringComparison.Ordinal))button.Disabled=true;
         Request?.Invoke(Op.Quest,request);
     }
     private bool HandleSourceQuestResult(ActionResult result)
     {
-        if(result.RequestOpcode!=Op.Quest||!_sourceQuestRequests.Remove(result.RequestId,out var quest))return false;
-        if(result.Success){if(_section=="source-task")CloseModal();SetStatus("任务状态已由服务器确认");}
-        else{SetStatus(SourceQuestBlock(result.Error),true);if(_section=="source-task"&&_self?.Quests.FirstOrDefault(q=>q.Id==quest)is {} current)OpenSourceTask(current,current.Accepted?current.VerifierNpcId:current.PublisherNpcId);}
+        if(result.RequestOpcode!=Op.Quest||!_sourceQuestRequests.Remove(result.RequestId,out var pending))return false;
+        string quest=pending.QuestId;
+        bool sameTaskView=pending.TaskView is not null&&ReferenceEquals(pending.TaskView,_sourceTaskViewIdentity)&&_section=="source-task"&&_sourceQuestId==quest;
+        if(result.Success){if(sameTaskView)CloseModal();SetStatus("任务状态已由服务器确认");}
+        else{SetStatus(SourceQuestBlock(result.Error),true);if(sameTaskView&&_self?.Quests.FirstOrDefault(q=>q.Id==quest)is {} current)OpenSourceTask(current,current.Accepted?current.VerifierNpcId:current.PublisherNpcId);}
         return true;
     }
     private void OpenSourceQuests()=>BuildSourceQuests(false,false);
