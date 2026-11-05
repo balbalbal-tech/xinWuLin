@@ -11,6 +11,8 @@ public partial class GameUi
     private readonly MobileBagInspectionDisplay _mobileBagInspectionDisplay = new();
     private SourcePrefabView? _mobileBagInspectionTip;
     private Button? _mobileBagInspectionRefresh;
+    private Label? _mobileBagInspectionText;
+    private SourceScrollRegion? _mobileBagInspectionTextScroll;
     private long _mobileBagInspectionTipEpoch;
     private bool MobileBagInspectionOpen => MobileEquipmentOpen && _mobileBagInspectionTip is { } tip &&
         GodotObject.IsInstanceValid(tip) && !tip.IsQueuedForDeletion() && ReferenceEquals(tip, _sourceItemTip);
@@ -21,12 +23,20 @@ public partial class GameUi
     private void CloseMobileBagInspection()
     {
         ++_mobileBagInspectionTipEpoch; _mobileBagInspectionDisplay.Reset(); _mobileBagInspectionRefresh = null;
+        _mobileBagInspectionText = null; _mobileBagInspectionTextScroll = null;
         if (_mobileBagInspectionTip is { } tip && GodotObject.IsInstanceValid(tip))
         {
             if (ReferenceEquals(tip, _sourceItemTip)) _sourceItemTip = null;
             if (!tip.IsQueuedForDeletion()) tip.QueueFree();
         }
         _mobileBagInspectionTip = null;
+    }
+
+    private void CloseMobileBagInspectionFromTip(SourcePrefabView tip, long epoch)
+    {
+        // A late close from an older tip must not clear a replacement query or tip.
+        if (!ReferenceEquals(tip, _mobileBagInspectionTip) || epoch != _mobileBagInspectionTipEpoch) return;
+        CloseMobileBagInspection();
     }
 
     private void BindMobileBagInspection(SourcePrefabView panel, MobileEquipmentState state, long bagEpoch)
@@ -60,7 +70,7 @@ public partial class GameUi
         _sourceItemTip = _mobileBagInspectionTip = tip; long epoch = _mobileBagInspectionTipEpoch;
         tip.ShowRoot(); tip.SetLegacyLayerOffset(1500); tip.MouseFilter = MouseFilterEnum.Stop;
         foreach (var (_, button) in tip.Buttons()) button.Disabled = true;
-        if (tip.Bind("$closeBg", CloseMobileBagInspection, "MobileBagInspectionClose") is { } close) close.Disabled = false;
+        if (tip.Bind("$closeBg", () => CloseMobileBagInspectionFromTip(tip, epoch), "MobileBagInspectionClose") is { } close) close.Disabled = false;
         tip.SetText("$itemName", "测试属性 · 只读"); tip.SetText("$itemClass", "NEW");
         foreach (string name in new[] { "$itemDurable", "$itemCount_Bag", "$itemCount_Bank", "$itemStack", "$gold", "$sliver", "$coin" }) tip.SetText(name, "—");
         foreach (string name in new[] { "$miJiAttr", "$LinshiEquipInfo", "$itemIcon" }) tip.SetVisible(name, false);
@@ -71,10 +81,11 @@ public partial class GameUi
         if (tip.Component<Label>("$itemDes") is { } detail)
         {
             // Preserve the original description anchor/width; use a bounded scroll for the NEW read-only text.
+            _mobileBagInspectionText = detail;
             var parent = (Control)detail.GetParent(); var position = detail.Position;
             var content = new Control { Name = "MobileBagInspectionText", Position = position, MouseFilter = MouseFilterEnum.Ignore };
             parent.AddChild(content); detail.Reparent(content, false); detail.Position = Vector2.Zero;
-            tip.MakeScroll(parent, new(position, new(detail.Size.X, 220)), content, "MobileBagInspectionTextScroll");
+            _mobileBagInspectionTextScroll = tip.MakeScroll(parent, new(position, new(detail.Size.X, 220)), content, "MobileBagInspectionTextScroll");
         }
         var row = tip.CloneSubtree(template, grid); TextIn(row, "$name", "手动刷新属性");
         var refresh = FirstButton(row) ?? throw new InvalidDataException("mobile_bag_inspection_source_refresh_missing");
@@ -106,7 +117,17 @@ public partial class GameUi
     private void RefreshMobileBagInspectionText()
     {
         if (!MobileBagInspectionOpen || _mobileBagInspectionTip is not { } tip) return;
-        tip.SetText("$itemDes", _mobileBagInspectionDisplay.Text);
+        // The source label is reparented into the scroll content. Keep its native
+        // reference: the original direct-child lookup no longer finds it.
+        if (_mobileBagInspectionText is { } detail && GodotObject.IsInstanceValid(detail) &&
+            detail.Text != _mobileBagInspectionDisplay.Text)
+        {
+            SourcePrefabView.SetSourceText(detail, _mobileBagInspectionDisplay.Text);
+            if (_mobileBagInspectionTextScroll is { } scroll && GodotObject.IsInstanceValid(scroll))
+            {
+                scroll.RefreshBounds(); scroll.SetOffset(0);
+            }
+        }
         if (_mobileBagInspectionRefresh is { } button && GodotObject.IsInstanceValid(button))
             button.Disabled = _mobileBagInspectionDisplay.Waiting || !_mobileBagInspectionEnabled || _mobileEquipment is not { Active: true, Busy: false };
     }
