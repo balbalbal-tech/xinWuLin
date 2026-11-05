@@ -50,7 +50,9 @@ public partial class NewConfiguredWorldMain
   if(commandRevision is not null||queuedMove is not null)return;
   if(!ClickAttackTargetPosition(clickAttack.EntityId,life,out double tx,out double tz))return; // only fresh complete-frame pose, no visual transform fallback
   double dx=position!.X-tx,dz=position.Z-tz;
-  if(dx*dx+dz*dz<=1.5*1.5)
+  // Ordinary native contact also needs the same direct segment as the Host hit geometry.
+  // A nearby target across an obstacle follows the existing bounded approach instead.
+  if(dx*dx+dz*dz<=1.5*1.5&&(!ordinaryPoseNegotiated||map!.UsesExperimentalPointRoad||map!.IsNativeOrdinarySegment(position.X,position.Z,tx,tz)))
   {
    if(ClickAttackNow<clickAttackNextAt)return;
    AttackAll31Monster(clickAttack.EntityId);return;
