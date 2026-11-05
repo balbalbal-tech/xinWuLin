@@ -9,15 +9,23 @@ public static class NewConfiguredPortalFeedback
     public const string PlaceholderCaption = "NEW 占位光环（非原版特效）";
     public static string Blocked(string code) => code switch
     {
-        "target_not_navigable" => "目标尚未接入当前31图导航/资源集（不代表原版资源不存在）",
-        "target_map_unknown" => "来源记录未恢复目标地图/到达点，无法确认目的地",
+        "target_not_navigable" => "目标地图或到达坐标未通过当前导航检查（不代表原版资源不存在）",
+        "source_not_navigable" => "入口地图或坐标未通过当前导航检查",
+        "target_map_unknown" => "当前配置未识别目标地图，或来源目的地尚未恢复",
+        "source_map_unknown" => "当前配置未识别入口地图",
+        "source_instance_type_unsupported" => "当前重建尚不支持此入口的地图实例类型",
+        "target_instance_type_unsupported" => "当前重建尚不支持目标地图的实例类型",
         "" => "当前不可用：服务端未提供原因",
         _ => "当前不可用：" + code
     };
     private static string BlockedLabel(string code) => code switch
     {
-        "target_not_navigable" => "目标未接入当前31图",
-        "target_map_unknown" => "目标地图/到达点待恢复",
+        "target_not_navigable" => "目标地图/到达点导航未通过",
+        "source_not_navigable" => "入口地图/坐标导航未通过",
+        "target_map_unknown" => "目标地图未识别/目的地待恢复",
+        "source_map_unknown" => "入口地图未识别",
+        "source_instance_type_unsupported" => "入口地图实例类型未支持",
+        "target_instance_type_unsupported" => "目标地图实例类型未支持",
         _ => "点击查看不可用原因"
     };
     // Only queued local intent can be canceled. In-flight walk/travel remains
