@@ -6,15 +6,17 @@ namespace Jianxia2.Client.UI;
 public partial class NewTrainingEquipmentView:Control
 {
  private Label body=null!;
+ private PanelContainer panel=null!;
+ private bool fitting;
  private Button read=null!,claim=null!,equip=null!,unequip=null!,confirm=null!,close=null!;
  private long generation;
  private Action? readAction,confirmAction,closeAction;
  private Action<NewTrainingEquipmentAction>? prepareAction;
  public override void _Ready()
  {
-  Ui.Fill(this);MouseFilter=MouseFilterEnum.Stop;ZIndex=4100;
+  Ui.Fill(this);MouseFilter=MouseFilterEnum.Stop;ZIndex=(int)RenderingServer.CanvasItemZMax-1;ZAsRelative=false;
   var shade=new ColorRect{Color=new Color(0,0,0,.65f),MouseFilter=MouseFilterEnum.Stop};AddChild(shade);Ui.Fill(shade);
-  var panel=new PanelContainer{Name="NewTrainingEquipmentPanel",Theme=Ui.MakeTheme()};AddChild(panel);panel.SetAnchorsAndOffsetsPreset(LayoutPreset.Center);panel.Position=new(-280,-230);panel.Size=new(560,460);
+  panel=new PanelContainer{Name="NewTrainingEquipmentPanel",Theme=Ui.MakeTheme()};AddChild(panel);panel.SetAnchorsAndOffsetsPreset(LayoutPreset.TopLeft);panel.Size=new(560,460);
   var box=new VBoxContainer();panel.AddChild(box);
   box.AddChild(new Label{Text="NEW · 训练水火棍（单武器登记）",HorizontalAlignment=HorizontalAlignment.Center});
   body=new Label{Name="NewTrainingEquipmentBody",AutowrapMode=TextServer.AutowrapMode.WordSmart,CustomMinimumSize=new(540,260),MouseFilter=MouseFilterEnum.Ignore};box.AddChild(body);
@@ -24,7 +26,22 @@ public partial class NewTrainingEquipmentView:Control
   equip=Add("NewTrainingEquipmentEquip","核验装备这一件（不增加物品）",()=>prepareAction?.Invoke(NewTrainingEquipmentAction.Equip));
   unequip=Add("NewTrainingEquipmentUnequip","核验卸下（总持有不变）",()=>prepareAction?.Invoke(NewTrainingEquipmentAction.Unequip));
   confirm=Add("NewTrainingEquipmentConfirm","确认本次操作",()=>confirmAction?.Invoke());
-  close=Add("NewTrainingEquipmentClose","取消 / 关闭",()=>closeAction?.Invoke());Hide();
+  close=Add("NewTrainingEquipmentClose","取消 / 关闭",()=>closeAction?.Invoke());
+  Resized+=FitPanel;panel.Resized+=FitPanel;FitPanel();Hide();
+ }
+ // Fit the actual native minimum size after content/layout changes. Scaling
+ // preserves button hit geometry and keeps the explicit Close action on-screen.
+ private void FitPanel()
+ {
+  if(fitting||panel is null||!GodotObject.IsInstanceValid(panel)||!IsInsideTree()||Size.X<=0||Size.Y<=0)return;
+  fitting=true;
+  try
+  {
+   var minimum=panel.GetCombinedMinimumSize();panel.Size=new(Mathf.Max(560,minimum.X),Mathf.Max(460,minimum.Y));
+   float scale=Mathf.Min(1,Mathf.Min(Mathf.Max(1,Size.X-32)/panel.Size.X,Mathf.Max(1,Size.Y-32)/panel.Size.Y));
+   panel.Scale=Vector2.One*scale;panel.Position=(Size-panel.Size*scale)*.5f;
+  }
+  finally{fitting=false;}
  }
  public void Present(bool visible,long viewGeneration,string status,NewTrainingEquipmentSnapshot? snapshot,bool canRead,bool canClaim,bool canEquip,bool canUnequip,bool canConfirm,NewTrainingEquipmentAction pendingAction,Action refresh,Action<NewTrainingEquipmentAction> prepare,Action confirmCallback,Action closeCallback)
  {
@@ -35,6 +52,7 @@ public partial class NewTrainingEquipmentView:Control
    (snapshot is null?"状态未确认，不允许领取或装备。":$"水火棍（1009） · 总持有 {snapshot.OwnedQuantity}\n武器登记：{(snapshot.Equipped?"已装备（同一件，占用1）":"未装备")}\n一次训练领取：{(snapshot.Claimed?"已领取，不可重复":"未领取")}\n原物品资料：外功 {snapshot.SourceWeaponMinimum}–{snapshot.SourceWeaponMaximum}\n服务端已确认 NEW实际基础：{snapshot.BaseDamage}\n服务端确认存档版本 {snapshot.StoreRevision}")+"\n\n"+status;
   read.Disabled=!canRead;claim.Disabled=!canClaim;equip.Disabled=!canEquip;unequip.Disabled=!canUnequip;confirm.Disabled=!canConfirm;
   confirm.Text="确认"+(pendingAction switch{NewTrainingEquipmentAction.Claim=>"领取一件水火棍",NewTrainingEquipmentAction.Equip=>"装备这一件",NewTrainingEquipmentAction.Unequip=>"卸下这一件",_=>"本次操作"});
+  FitPanel();
  }
  public void Retire(){generation=checked(generation+1);readAction=null;prepareAction=null;confirmAction=null;closeAction=null;Hide();}
  public override void _Notification(int what){if(what==NotificationApplicationFocusOut&&Visible)closeAction?.Invoke();}
