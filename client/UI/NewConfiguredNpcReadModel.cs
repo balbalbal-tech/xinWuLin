@@ -43,7 +43,11 @@ public sealed class NewConfiguredNpcReadModel
         if (result.Page > 0) rows.Add(new("NewNpcReadPrevious", "上一页（只读）", result.ChoiceKey, result.Page - 1, true));
         if (result.Page + 1 < result.Pages) rows.Add(new("NewNpcReadNext", "下一页（只读）", result.ChoiceKey, result.Page + 1, true));
         if (result.Kind == "SourcePreview") rows.Add(new("NewNpcReadBack", "返回 NPC 源资料菜单", "", 0, true));
-        rows.Add(new("NewNpcReadExecutionDisabled", quest1203InspectionEnabled
+        rows.Add(new("NewNpcReadExecutionDisabled", configuredInspectionQuests is {Count:>0}
+            ? "本菜单不执行；配置任务入口仅打开独立核验，接取/提交须另行确认并获服务器授权"
+            : quest1204InspectionEnabled
+            ? "本菜单不执行；NEW1204入口仅打开独立核验，接取/提交须另行确认并获服务器授权"
+            : quest1203InspectionEnabled
             ? "本菜单不执行；1201/1202/1203须另行核验，1203仅NEW地点替代"
             : quest1202InspectionEnabled
             ? "本菜单不执行；1201/1202须另行核验，其余任务/功能仍只读"
