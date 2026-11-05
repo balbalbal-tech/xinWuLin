@@ -14,14 +14,15 @@ public partial class BusinessMain
     private void InitializeOrdinaryCrafting()
     {
         _ui.OrdinaryCraftingOpenRequested += OpenOrdinaryCrafting;
-        _ui.OrdinaryCraftingStartRequested += () => SendOrdinaryCrafting(OrdinaryCraftingOp.Start);
-        _ui.OrdinaryCraftingCancelRequested += () => SendOrdinaryCrafting(OrdinaryCraftingOp.Cancel);
+        _ui.OrdinaryCraftingStartRequested += StartOrdinaryCraftingSelection;
+        _ui.OrdinaryCraftingCancelRequested += CancelOrdinaryCraftingSelection;
     }
     private bool CraftingOwner => QuanzhouGameplayReady && OrdinaryGrowthOwnerCurrent && _inAdventure && _ui.Page == "adventure";
     private bool CraftingCurrent(CraftingPending p) => CraftingOwner && p.Connection == _connectionGeneration && p.Authentication == _authenticationGeneration && p.Character == _selected && p.Generation == _cachedBusinessState?.Generation;
     private bool CraftingFresh => _craftingConfirmed && _ordinaryCraftingState is {} s && s.CharacterId == _selected && s.Generation == _cachedBusinessState?.Generation && s.ActorRevision >= _ordinaryGrowthActorRevision && s.PlayerRevision >= _ordinaryGrowthPlayerRevision;
     private void RetireOrdinaryCrafting()
     {
+        _craftingQueue.Reset(); _craftingQueueOwner=null;
         if (_pendingOrdinaryCrafting is {} p) _pending.Remove(p.Id);
         _pendingOrdinaryCrafting = null; _ordinaryCraftingState = null; _craftingNextRefresh = 0; _craftingNotice = ""; _craftingConfirmed = false; _craftingUnavailable=false;
         _ui?.ResetOrdinaryCrafting();
@@ -44,6 +45,9 @@ public partial class BusinessMain
     private void SendOrdinaryCrafting(ushort op)
     {
         if (!LegacyGameplayEnabled) return;
+        bool queuedStart=op==OrdinaryCraftingOp.Start && _craftingQueue.Active;
+        CheckOrdinaryCraftingQueueOwner();
+        if (queuedStart && !_craftingQueue.Active) return;
         if (!CraftingOwner || _pendingOrdinaryCrafting is not null || _pending.Count >= 32) return;
         if (!_connection.Connected) { ConnectionLost(); return; }
         if (op != OrdinaryCraftingOp.StateRequest && (!CraftingFresh || _ordinaryCraftingState is null)) return;
@@ -53,6 +57,7 @@ public partial class BusinessMain
         Versioned request = op == OrdinaryCraftingOp.StateRequest ? new EmptyRequest {RequestId=id} : op == OrdinaryCraftingOp.Start ?
             new OrdinaryCraftingStartRequest {RequestId=id,Generation=s!.Generation,ExpectedActorRevision=s.ActorRevision,ExpectedPlayerRevision=s.PlayerRevision,RecipeId=s.Recipe.Id} :
             new OrdinaryCraftingCancelRequest {RequestId=id,Generation=s!.Generation,ExpectedActorRevision=s.ActorRevision,ExpectedPlayerRevision=s.PlayerRevision,CraftRequestId=s.Pending!.CraftRequestId};
+        if (op == OrdinaryCraftingOp.Start && _craftingQueue.Active && !_craftingQueue.Submitted(id,s!,Time.GetTicksMsec())) return;
         _pendingOrdinaryCrafting = new(id,op,_connectionGeneration,_authenticationGeneration,_selected,_cachedBusinessState!.Generation,request,Time.GetTicksMsec());
         _pending.Add(id,new(op,_connectionGeneration,_authenticationGeneration,_selected));
         _craftingNotice = "等待服务器确认…"; RefreshOrdinaryCrafting(); _ = _connection.SendAsync(op,request);
@@ -74,6 +79,8 @@ public partial class BusinessMain
         _craftingNextRefresh = Time.GetTicksMsec() + (fresh ? 1000UL : 250UL);
         _craftingNotice = _craftingUnavailable ? "普通制造尚未开放" : !fresh ? "状态已变化，正在同步…" : !reply.Saved ? "保存待确认" : !reply.Accepted ? CraftingNotice(reply.Code) :
             s!.Pending is not null ? "正在制造…" : s.LastReceipt is {Status:"completed"} ? "制造完成 · 已放入行囊" : s.LastReceipt is {Status:"cancelled"} ? "已取消制造" : "";
+        CheckOrdinaryCraftingQueueOwner();
+        if (_craftingQueue.Active) _craftingQueue.Observe(fresh?s:null,reply.Accepted,reply.Saved,Time.GetTicksMsec());
         OrdinaryCraftingObservedForQa?.Invoke(reply); RefreshOrdinaryCrafting();
         if (fresh && s!.LastReceipt is {Status:"completed"}) InvalidateOrdinaryGrowthConditions();
     }
@@ -81,14 +88,17 @@ public partial class BusinessMain
     {
         _ui.ObserveLifeSkillJournal(_cachedBusinessState, CraftingOwner && _cachedBusinessState is {} actor &&
             actor.Revision >= _ordinaryGrowthActorRevision && (_ordinaryCraftingState is not {} craft || actor.Revision >= craft.ActorRevision), CraftingFresh && _ordinaryCraftingState is {Adopted:true});
+        _ui.ObserveOrdinaryCraftingQueue(_craftingQueue.Active,_craftingQueue.Completed,_craftingQueue.Requested,_craftingQueue.Status);
         _ui.ShowOrdinaryCrafting(_ordinaryCraftingState,_pendingOrdinaryCrafting is not null,CraftingFresh,_craftingNotice);
     }
     private void ProcessOrdinaryCrafting()
     {
+        CheckOrdinaryCraftingQueueOwner();
         if (!LegacyGameplayEnabled) return;
         if (!CraftingOwner) return;
         if (_craftingUnavailable) { RefreshOrdinaryCrafting(); return; }
         ulong now = Time.GetTicksMsec();
+        ProcessOrdinaryCraftingQueue(now);
         if (_pendingOrdinaryCrafting is {} p)
         {
             if (!CraftingCurrent(p)) { RetireOrdinaryCrafting(); return; }
@@ -102,6 +112,7 @@ public partial class BusinessMain
     private void OrdinaryCraftingActionFailure(ActionResult r)
     {
         if (!IsOrdinaryCraftingRequest(r.RequestOpcode) || !OrdinaryCraftingActionMatches(r)) return;
+        StopOrdinaryCraftingQueue("请求失败，后续已停止");
         _pendingOrdinaryCrafting = null; _craftingConfirmed = false; _craftingNextRefresh = Time.GetTicksMsec()+1000; _craftingNotice = CraftingNotice(r.Error); RefreshOrdinaryCrafting();
     }
     private static string CraftingNotice(string code) => code=="craft_not_enabled" ? "普通制造尚未开放" : code.Contains("history_capacity") ? "制造记录已达当前上限" : code=="craft_pending" ? "正在制造，请完成或取消" : code.Contains("stamina") ? "精力不足" : code.Contains("recipe") || code.Contains("skill") ? "尚未学会家传技艺与窝头配方" : code.Contains("bag") || code.Contains("weight") || code.Contains("inventory") ? "行囊空间或负重不足" : code.Contains("movement") ? "请先停止行走" : code.Contains("stale") ? "状态已变化，正在同步…" : "制造条件待确认："+code;

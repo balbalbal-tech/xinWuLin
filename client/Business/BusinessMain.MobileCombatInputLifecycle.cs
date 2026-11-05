@@ -23,6 +23,7 @@ public partial class BusinessMain
         CancelMobileCombatGesture();
         CancelMobileCombatCorpsePick();
         CancelMobileTumoGesture();
+        StopOrdinaryCraftingQueue("输入焦点离开，后续已停止");
     }
 
     private void RetireUnavailableMobileCombatInput()
