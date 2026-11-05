@@ -33,6 +33,7 @@ public partial class GameUi
         var status = panel.SetRichTextWithin(basic, "$info", MobileCombatSkillsStatusText) ?? throw new InvalidDataException("mobile_combat_skill_status_missing");
         var list = SourcePrefabView.ChildNamed(basic, "ItemsView") ?? throw new InvalidDataException("mobile_combat_skill_scroll_missing");
         _mobileCombatSkillScroll = panel.MakePanelScroll(list, "MobileCombatSkillsScroll") ?? throw new InvalidDataException("mobile_combat_skill_clip_missing");
+        BindMobileCombatSkillScrollCancellation(panel, _mobileCombatSkillScroll);
         // Keep the original status origin, width and font. Its NEW long text
         // scrolls inside the existing space above the authored item-list clip.
         var statusOwner = (Control)status.GetParent();
@@ -45,6 +46,25 @@ public partial class GameUi
         RefreshMobileCombatSkillStatusBounds();
         BindMobileCombatSkillSlider(panel, basic, list, _mobileCombatSkillScroll);
         RenderMobileCombatSkillRows(); return true;
+    }
+    private void BindMobileCombatSkillScrollCancellation(SourcePrefabView panel, SourceScrollRegion scroll)
+    {
+        float previousOffset = scroll.Offset;
+        void Changed()
+        {
+            float offset = scroll.Offset;
+            bool moved = offset != previousOffset;
+            previousOffset = offset;
+            if (!moved || !MobileCombatSkillsOpen || !ReferenceEquals(_mobileCombatSkillPanel, panel) ||
+                !ReferenceEquals(_mobileCombatSkillScroll, scroll)) return;
+            // NEW desktop guard: any real list movement retires the held row's
+            // native click attempt. Bounds refreshes at the same offset retain it.
+            foreach (var row in _mobileCombatSkillRows)
+                foreach (var button in Tree(row).OfType<Button>())
+                    if (button.ButtonPressed) button.Notification((int)Control.NotificationScrollBegin);
+        }
+        scroll.Changed += Changed;
+        scroll.TreeExiting += () => scroll.Changed -= Changed;
     }
     private void RefreshMobileCombatSkillStatusBounds()
     {
