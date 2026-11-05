@@ -79,7 +79,15 @@ public partial class GameUi
             if (_rootMedicineTip!.Component<Label>("$itemDes") is { } detail && detail.Text != description)
                 SourcePrefabView.SetSourceText(detail, description);
             foreach (var button in Tree(_rootMedicineTip).OfType<Button>().Where(b => b.Name == "MobileRootMedicineUseOne"))
-            { button.Disabled = !RootMedicineUseReady(shown); button.TooltipText = status; }
+            {
+                button.Disabled = !RootMedicineUseReady(shown);
+                if (button.TooltipText != status)
+                {
+                    // Retire an already-visible or pending native tooltip before changing its hint.
+                    bool wasVisible = button.Visible;
+                    button.Hide(); button.TooltipText = status; if (wasVisible) button.Show();
+                }
+            }
         }
     }
     internal void ResetMobileRootMedicine()
