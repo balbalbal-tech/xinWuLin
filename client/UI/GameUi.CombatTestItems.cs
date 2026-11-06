@@ -43,10 +43,15 @@ public partial class GameUi
     {
         _combatItemsBusy=busy;
         foreach(var button in _combatItemsButtons)if(GodotObject.IsInstanceValid(button)&&!button.IsQueuedForDeletion())button.Disabled=busy;
+        string reason="物品详情已失效，请重新选择。";
         bool allowed=!busy&&CombatTestItemsOpen&&_sourceItemTip is{} tip&&GodotObject.IsInstanceValid(tip)&&!tip.IsQueuedForDeletion()&&
             _combatItemsState is{} state&&_combatItemsTipItem is{} item&&state.Items.Contains(item)&&
-            CombatTestItemGate.TryIntent(state,item.InstanceId,item.Generation,CombatTestItemGate.Action(item),DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),out _,out _);
-        foreach(var button in _combatItemsTipButtons)if(GodotObject.IsInstanceValid(button)&&!button.IsQueuedForDeletion())button.Disabled=!allowed;
+            CombatTestItemGate.TryIntent(state,item.InstanceId,item.Generation,CombatTestItemGate.Action(item),DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),out _,out reason);
+        foreach(var button in _combatItemsTipButtons)if(GodotObject.IsInstanceValid(button)&&!button.IsQueuedForDeletion())
+        {
+            button.Disabled=!allowed;
+            RefreshMobileCombatLiveHudHint(button,busy?"当前物品操作暂停，请等待服务端状态确认。":allowed?"":reason);
+        }
     }
     private bool CombatItemUiCurrent(SourcePrefabView panel,long epoch)=>CombatTestItemsOpen&&ReferenceEquals(panel,_combatItemsPanel)&&epoch==_combatItemsEpoch;
     private static IEnumerable<Button> CombatItemButtons(Control root)=>Tree(root).OfType<Button>();
@@ -149,7 +154,9 @@ public partial class GameUi
         foreach(var button in CombatItemButtons(row))
         {
             button.Name="CombatTestItemAction_"+item.InstanceId;button.MouseFilter=MouseFilterEnum.Stop;button.FocusMode=FocusModeEnum.None;
-            button.Disabled=_combatItemsBusy||!allowed;button.TooltipText=reason;
+            button.Disabled=_combatItemsBusy||!allowed;
+            RefreshMobileCombatLiveHudHint(button,reason,presentationBlocked:()=>!CombatItemUiCurrent(panel,epoch)||
+                !ReferenceEquals(tip,_sourceItemTip)||!GodotObject.IsInstanceValid(tip)||tip.IsQueuedForDeletion(),showWhenDisabled:true);
             button.Pressed+=()=>
             {
                 if(_combatItemsBusy||!CombatItemUiCurrent(panel,epoch)||!ReferenceEquals(tip,_sourceItemTip)||_combatItemsState is not{} current||
@@ -161,6 +168,7 @@ public partial class GameUi
             // Busy refresh also retains the current server/item availability;
             // the signal independently rechecks it immediately before dispatch.
         }
+        SetCombatTestItemsBusy(_combatItemsBusy);
     }
 }
 
