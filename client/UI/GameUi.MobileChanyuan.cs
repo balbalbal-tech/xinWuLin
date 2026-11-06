@@ -46,7 +46,13 @@ public partial class GameUi
                 "interrupted" or "learned"=>"已学习 · 连续静止10秒回气",_=>"等待服务器回气状态"
             };
             TextIn(row,"$skillInfo",status);
-            foreach(var button in Tree(row).OfType<Button>())button.Disabled=!_mobileChanyuanReady||_mobileChanyuanPending||_mobileChanyuan?.Learned==true;
+            foreach(var button in Tree(row).OfType<Button>())
+            {
+                button.Disabled=!_mobileChanyuanReady||_mobileChanyuanPending||_mobileChanyuan?.Learned==true;
+                if(_mobileTumoPanel is { } panel)
+                    RefreshMobileCombatLiveHudHint(button,"少林禅圆功 · NEW回气L1\n"+status+"\n仅满足当前条件时可确认学习；不会自动学习。\n"+"NEW试用：装备锡杖，靠近野叟（游戏指引）后明确学习；活着连续静止10秒额外恢复40MP，不超过当前上限。移动、转向、施法、受击、物品、装备、死亡、切图或重连重置窗口。仅追击或敌方受控而没有上述事件时，仍可站定回气。不是原打坐动作，也未恢复原心法其他属性。",
+                        presentationBlocked:()=>!MobileTumoDemoOpen||!ReferenceEquals(panel,_mobileTumoPanel),showWhenDisabled:true);
+            }
         }
     }
 }

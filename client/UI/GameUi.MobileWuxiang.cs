@@ -42,7 +42,13 @@ public partial class GameUi
             string status=_mobileWuxiangPending?"施放中":_mobileWuxiangReady?"点击立即护体 · 100MP":_mobileWuxiang?.Status switch
             {"source_unavailable"=>"当前角色源投影不可用","capacity_exhausted"=>"本角色试用次数已满","cooldown"=>"冷却中","dead"=>"死亡不可用","weapon_required"=>"需要装备锡杖","moving"=>"请先停步","mana_insufficient"=>"内力不足","busy"=>"动作处理中",_=>"等待服务器"};
             TextIn(row,"$skillInfo",status+(_mobileWuxiang?.ActiveUntilMs>0?" · 余量"+_mobileWuxiang.RemainingPool:""));
-            foreach(var button in Tree(row).OfType<Button>())button.Disabled=!_mobileWuxiangReady||_mobileWuxiangPending;
+            foreach(var button in Tree(row).OfType<Button>())
+            {
+                button.Disabled=!_mobileWuxiangReady||_mobileWuxiangPending;
+                if(_mobileTumoPanel is { } panel)
+                    RefreshMobileCombatLiveHudHint(button,"无相神功 · NEW试用L1\n"+status+(_mobileWuxiang?.ActiveUntilMs>0?" · 余量"+_mobileWuxiang.RemainingPool:"")+"\n满足当前条件时对自身施放，无需怪物目标。\n"+MobileWuxiangContract.Differences,
+                        presentationBlocked:()=>!MobileTumoDemoOpen||!ReferenceEquals(panel,_mobileTumoPanel),showWhenDisabled:true);
+            }
         }
     }
 }

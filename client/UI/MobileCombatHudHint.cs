@@ -5,6 +5,7 @@ namespace Jianxia2.Client.UI;
 public partial class MobileCombatHudHint : Control
 {
     internal Func<bool>? PresentationBlocked { get; init; }
+    internal bool ShowWhenDisabled { get; init; }
 
     private Button _button = null!;
     private PanelContainer _panel = null!;
@@ -38,7 +39,7 @@ public partial class MobileCombatHudHint : Control
     {
         var viewport = GetViewport(); var bounds = viewport.GetVisibleRect();
         if (bounds.Size != _viewportSize) { _viewportSize = bounds.Size; _dirty = true; Retire(); }
-        if (PresentationBlocked?.Invoke() == true || _raw.Length == 0 || !IsVisibleInTree() || _button.Disabled ||
+        if (PresentationBlocked?.Invoke() == true || _raw.Length == 0 || !IsVisibleInTree() || (_button.Disabled && !ShowWhenDisabled) ||
             _button.IsQueuedForDeletion() || !ReferenceEquals(viewport.GuiGetHoveredControl(), _button) || !PointerInsideCurrentOwner(viewport.GetMousePosition()))
         { Retire(); return; }
         _elapsed += delta;

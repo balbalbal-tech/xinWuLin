@@ -18,12 +18,12 @@ public partial class GameUi
         source.TreeExiting += () => { if (GodotObject.IsInstanceValid(viewport)) viewport.SizeChanged -= Resized; };
     }
 
-    private void RefreshMobileCombatLiveHudHint(Button button, string raw, bool retireOpen = false, Func<bool>? presentationBlocked = null)
+    private void RefreshMobileCombatLiveHudHint(Button button, string raw, bool retireOpen = false, Func<bool>? presentationBlocked = null, bool showWhenDisabled = false)
     {
         var hint = button.GetNodeOrNull<MobileCombatHudHint>("MobileCombatLiveHint");
         if (hint is null)
         {
-            hint = new MobileCombatHudHint { Name = "MobileCombatLiveHint", PresentationBlocked = presentationBlocked ?? (() => ModalOpen) };
+            hint = new MobileCombatHudHint { Name = "MobileCombatLiveHint", PresentationBlocked = presentationBlocked ?? (() => ModalOpen), ShowWhenDisabled = showWhenDisabled };
             button.AddChild(hint);
         }
         // The existing Stop button still owns input. Its parent slot retains the

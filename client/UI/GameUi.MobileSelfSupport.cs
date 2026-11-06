@@ -42,7 +42,13 @@ public partial class GameUi
             string status=_mobileSelfSupportPending?"施放中":_mobileSelfSupportReady?"点击立即护体 · 1MP":_mobileSelfSupport?.Status switch
             {"capacity_exhausted"=>"本角色试用次数已满","cooldown"=>"冷却中","dead"=>"死亡不可用","weapon_required"=>"需要装备单刀","moving"=>"请先停步","mana_insufficient"=>"内力不足","busy"=>"动作处理中",_=>"等待服务器"};
             TextIn(row,"$skillInfo",status+(_mobileSelfSupport?.ActiveUntilMs>0?" · 防护生效":""));
-            foreach(var button in Tree(row).OfType<Button>())button.Disabled=!_mobileSelfSupportReady||_mobileSelfSupportPending;
+            foreach(var button in Tree(row).OfType<Button>())
+            {
+                button.Disabled=!_mobileSelfSupportReady||_mobileSelfSupportPending;
+                if(_mobileTumoPanel is { } panel)
+                    RefreshMobileCombatLiveHudHint(button,"金钟罩 · NEW试用L1\n"+status+(_mobileSelfSupport?.ActiveUntilMs>0?" · 防护生效":"")+"\n满足当前条件时对自身施放，无需怪物目标。\n"+MobileSelfSupportContract.Differences,
+                        presentationBlocked:()=>!MobileTumoDemoOpen||!ReferenceEquals(panel,_mobileTumoPanel),showWhenDisabled:true);
+            }
         }
     }
 }
