@@ -44,6 +44,7 @@ public sealed partial class QuestEngine {
   return Commit("Death",state with {Revision=state.Revision+1,World=c,Quests=state.Quests.SetItem(state.Quests.IndexOf(old),updated),Deaths=state.Deaths.Add(new(d,q.Id,old.InstanceId))},c);
  }}
  private OperationResult Commit(string kind,Aggregate after,WorldContext context,string? receipt=null) {
+  try{RecoveryRules.World(context);}catch(InvalidDataException e){throw new InvalidOperationException("invalid_context",e);}
   try{if(world.Read()!=context)return new("Rejected",null);}catch{faulted=true;return new("OutcomeUnknown",null);}
   if(after.Quests.Length>256||after.Deaths.Length>4096||after.Rewards.Length>256)throw new InvalidOperationException("bounded_model_capacity");
   var tx=new QuestTransaction(Guid.NewGuid().ToString("N"),kind,state.Revision,Policy.Hash(state),after,Policy.Hash(after),"");tx=tx with {TransactionSha256=Policy.Hash(tx)};
