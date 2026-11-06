@@ -21,7 +21,7 @@ public partial class NewConfiguredSourceInventoryView
   // NEW local search shortcut. Hidden details/retired owners cannot take focus.
   if(input is not InputEventKey{Pressed:true,Echo:false,Keycode:Key.F,CtrlPressed:true,AltPressed:false,MetaPressed:false,ShiftPressed:false}||
    !IsVisibleInTree()||inventoryQuery is null||!inventoryQuery.IsVisibleInTree()||state.Display(current()) is null)return;
-  inventoryQuery.GrabFocus();inventoryQuery.SelectAll();GetViewport().SetInputAsHandled();
+  inventoryQuery.GrabFocus();inventoryQuery.Edit();inventoryQuery.SelectAll();GetViewport().SetInputAsHandled();
  }
 
  private void BuildInventoryFilter(VBoxContainer body)
