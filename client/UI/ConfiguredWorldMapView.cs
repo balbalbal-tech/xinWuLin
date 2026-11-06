@@ -25,6 +25,7 @@ public partial class ConfiguredWorldMapView : Control
     private LineEdit? _search;
     private LineEdit? _npcSearch;
     private OptionButton? _npcKindControl;
+    private OptionButton? _npcPointPicker;
     private long? _pendingResizeGeneration;
     private bool _pendingResizeQueued;
     private MouseButtonMask _resizeButtons;
@@ -109,7 +110,7 @@ public partial class ConfiguredWorldMapView : Control
             // A newer window owns its own queued flag; an old callback must not clear it.
             if(_pendingResizeGeneration!=generation||!Current(generation)||!IsInsideTree())return;
             _pendingResizeQueued=false;
-            if(SearchHasFocus()||_resizeButtons!=0||_resizeTouches.Count!=0||_resizeKeys.Count!=0||_npcKindControl?.GetPopup().Visible==true)return;
+            if(SearchHasFocus()||_resizeButtons!=0||_resizeTouches.Count!=0||_resizeKeys.Count!=0||_npcKindControl?.GetPopup().Visible==true||_npcPointPicker?.GetPopup().Visible==true)return;
             if(_npcSearch is{} input)_npcQuery=input.Text;
             BuildWindow();
         }).CallDeferred();
@@ -157,7 +158,7 @@ public partial class ConfiguredWorldMapView : Control
             foreach (var image in SourcePrefabView.Descendants(window).OfType<TextureRect>()) image.Texture = null;
             RemoveChild(window); window.QueueFree();
         }
-        _window = null; _content = null; _mapRows = null; _search = null; _npcSearch = null;_npcKindControl=null;
+        _window = null; _content = null; _mapRows = null; _search = null; _npcSearch = null;_npcKindControl=null;_npcPointPicker=null;
         _location = null; _currentMarker = null; _currentPosition = null; _detailImageMap = null; _detailImageSize = Vector2.Zero; _detailImageScroll = null; _detailEntityPreview = null;
         foreach (var atlas in _ownedAtlasTextures) if (GodotObject.IsInstanceValid(atlas)) { atlas.Atlas = null; atlas.Dispose(); }
         _ownedAtlasTextures.Clear();
@@ -352,6 +353,7 @@ public partial class ConfiguredWorldMapView : Control
             // index against newly filtered rows, even when the same numeric index exists.
             long rowsGeneration = ++_npcRowsGeneration;
             if(_detailEntityPreview is{} preview&&GodotObject.IsInstanceValid(preview))preview.Visible=false;
+            _npcPointPicker=null;
             Ui.Clear(npcResults);
             var filtered = WorldMapEntitySearch.Find(catalog, selected.Id, _npcQuery, _npcKind);
             int pageCount = Math.Max(1, (filtered.Count + NpcPageSize - 1) / NpcPageSize);
@@ -376,6 +378,27 @@ public partial class ConfiguredWorldMapView : Control
             }
             var npcNotice = Ui.Wrap("NEW：右键仅定位底图配置点，不表示活体位置。左键本图NPC可走近；跨图只读，怪物不自动攻击。", 15, Ui.Muted);
             npcNotice.Name = "WorldMapNpcActionNotice"; npcResults.AddChild(npcNotice);
+            // NEW explicit read-only chooser: selecting here never uses the NPC left-click path.
+            var pointPicker = new OptionButton { Name="WorldMapEntityPointPicker", FitToLongestItem=false, ClipText=true,
+                SizeFlagsHorizontal=SizeFlags.ExpandFill, Disabled=visibleNpcs.Length==0,
+                TooltipText="NEW：选择本页静态配置点，只滚图高亮；不移动、交互或传送，不表示活体位置。" };
+            pointPicker.AddItem("只读定位本页配置点");pointPicker.SetItemDisabled(0,true);
+            foreach(var row in visibleNpcs)pointPicker.AddItem($"{row.Name} [{row.SpawnId}]");
+            pointPicker.Select(0);_npcPointPicker=pointPicker;npcResults.AddChild(pointPicker);
+            pointPicker.GetPopup().PopupHide += () => { if(CurrentRows())QueuePendingResize(generation); };
+            pointPicker.GetPopup().WindowInput += @event => { if(CurrentRows())_Input(@event); };
+            pointPicker.ItemSelected += index =>
+            {
+                if(!CurrentRows()||index<1||index>visibleNpcs.Length)return;
+                var pointRow=visibleNpcs[(int)index-1];
+                bool located=LocateEntityPoint(pointRow,generation,rowsGeneration);
+                npcNotice.Text=located
+                    ? $"NEW 配置点：{pointRow.Name} [{pointRow.SpawnId}] · X {Number(pointRow.X)} / Z {Number(pointRow.Z)}。仅滚图高亮，不表示活体位置或目标锁定。"
+                    : "当前底图、配置点或布局不可定位；没有移动、交互或传送。";
+                if(located&&_content?.GetParent() is ScrollContainer details&&_detailImageScroll is{} imageScroll)
+                    details.EnsureControlVisible(imageScroll);
+                pointPicker.Select(0);
+            };
             npcList.ItemClicked += (index, at, button) =>
             {
                 if(button==(long)MouseButton.Right)
