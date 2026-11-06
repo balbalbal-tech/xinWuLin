@@ -9,7 +9,7 @@ public partial class GameUi
     private bool _mobileSelfSupportReady,_mobileSelfSupportPending;
     internal void ObserveMobileSelfSupport(MobileSelfSupportState? state,bool ready,bool pending)
     {
-        bool changed=(_mobileSelfSupport is null)!=(state is null);
+        bool changed=(_mobileSelfSupport is{Granted:true})!=(state is{Granted:true});
         _mobileSelfSupport=state;_mobileSelfSupportReady=ready;_mobileSelfSupportPending=pending;
         if(changed&&MobileTumoDemoOpen)RenderMobileBladeActionRows();
         RenderMobileSelfSupportDetails();

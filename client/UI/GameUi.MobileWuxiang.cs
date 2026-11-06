@@ -9,7 +9,7 @@ public partial class GameUi
     private bool _mobileWuxiangReady,_mobileWuxiangPending;
     internal void ObserveMobileWuxiang(MobileWuxiangState? state,bool ready,bool pending)
     {
-        bool changed=(_mobileWuxiang is null)!=(state is null);
+        bool changed=(_mobileWuxiang is{Granted:true})!=(state is{Granted:true});
         _mobileWuxiang=state;_mobileWuxiangReady=ready;_mobileWuxiangPending=pending;
         if(changed&&MobileTumoDemoOpen)RenderMobileBladeActionRows();
         RenderMobileWuxiangDetails();
