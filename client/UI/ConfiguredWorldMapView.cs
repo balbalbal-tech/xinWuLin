@@ -33,6 +33,8 @@ public partial class ConfiguredWorldMapView : Control
     private bool _detail;
     private double _zoom = .5;
     private int _npcPage;
+    private string _npcQuery = "";
+    private long _npcRowsGeneration;
     private const int NpcPageSize = 60;
     private const string WorldTexturePath = "res://assets/ui/source/worldmap/world.png";
 
@@ -85,7 +87,7 @@ public partial class ConfiguredWorldMapView : Control
     {
         if (IsOpen) return true;
         if (!_state.Open()) return false;
-        _detail = false; _npcPage = 0; Visible = true; BuildWindow(); OpenChanged?.Invoke(true); return true;
+        _detail = false; _npcPage = 0; _npcQuery = ""; Visible = true; BuildWindow(); OpenChanged?.Invoke(true); return true;
     }
     public void Close()
     {
@@ -100,6 +102,7 @@ public partial class ConfiguredWorldMapView : Control
     }
     private void ClearWindow()
     {
+        _npcRowsGeneration++; // Retire removed row callbacks before native cleanup.
         if (_window is { } window && GodotObject.IsInstanceValid(window))
         {
             // Release native texture references before disposing this window's
@@ -175,7 +178,7 @@ public partial class ConfiguredWorldMapView : Control
     {
         if(!ExperimentalMapAllowed(id))return;
         if (!_state.Select(id)) return;
-        _detail = true; _npcPage = 0; BuildWindow();
+        _detail = true; _npcPage = 0; _npcQuery = ""; BuildWindow();
     }
     private void BuildWorld()
     {
@@ -246,35 +249,63 @@ public partial class ConfiguredWorldMapView : Control
                 ? Jianxia2.Client.Business.ConfiguredWorld.NewConfiguredPortalFeedback.Blocked(portal.AvailabilityCode) + "\n诊断码：" + portal.AvailabilityCode
                 : "请求步行至本图传送NPC。地图切换仍需服务器验证；不是远程传送。"; row.AddChild(action);
         }
-        var pages = Ui.Row(_content); int pageCount = Math.Max(1, (npcs.Length + NpcPageSize - 1) / NpcPageSize); _npcPage = Math.Clamp(_npcPage, 0, pageCount - 1);
-        pages.AddChild(Ui.Label($"实体配置  {_npcPage + 1}/{pageCount}", 18, Ui.Gold));
-        var prev = Ui.Button("上一页", () => { if (!Current(generation)) return; _npcPage--; BuildWindow(); }); prev.Disabled = _npcPage == 0; pages.AddChild(prev);
-        var next = Ui.Button("下一页", () => { if (!Current(generation)) return; _npcPage++; BuildWindow(); }); next.Disabled = _npcPage + 1 >= pageCount; pages.AddChild(next);
-        var npcList = new ItemList { Name = "WorldMapNpcList", CustomMinimumSize = new(0, 90), SizeFlagsVertical = SizeFlags.ExpandFill, SelectMode = ItemList.SelectModeEnum.Single };
-        _content.AddChild(npcList);
-        var visibleNpcs=npcs.Skip(_npcPage * NpcPageSize).Take(NpcPageSize).ToArray();
-        foreach (var npc in visibleNpcs)
+        // NEW configuration search only. The original curated NPC table is not restored.
+        var npcSearch = Ui.Input("筛选实体名称或出生点ID");
+        npcSearch.Name = "WorldMapEntitySearch"; npcSearch.MaxLength = 64; npcSearch.Text = _npcQuery;
+        npcSearch.TooltipText = "NEW：仅筛当前图配置列表，按名称或出生点ID匹配；不改变底图标记、传送入口或动作权限。";
+        _content.AddChild(npcSearch);
+        var npcResults = new VBoxContainer { Name = "WorldMapEntityResults", SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill };
+        _content.AddChild(npcResults);
+        void FillNpcResults()
         {
-            int item = npcList.AddItem($"{(npc.SourceNpc ? "NPC" : npc.Monster ? "怪" : "配置")} · {npc.Name}  [{npc.SpawnId}]   X {Number(npc.X)} / Z {Number(npc.Z)}", SourceIcons.Get(npc.Monster ? "icon_guaiwu" : "icon_npc"));
-            npcList.SetItemTooltip(item, npc.Name + " · " + npc.Presentation + (npc.SourceNpc?"\nNEW：左键本图NPC可走近并打开来源只读菜单；不会自动接取/提交。跨图寻路尚未实现。":"\n只读配置条目；怪物不会自动攻击，传送点请使用上方传送入口。"));
-        }
-        var npcNotice=Ui.Wrap("NEW：左键本图NPC可走近；跨图仅查看配置。不会自动接取、提交或攻击。",15,Ui.Muted);npcNotice.Name="WorldMapNpcActionNotice";_content.AddChild(npcNotice);
-        // ItemClicked is explicit pointer input. ItemSelected/Select() during refresh
-        // deliberately do not become movement intents.
-        npcList.ItemClicked+=(index,at,button)=>
-        {
-            if(button!=(long)MouseButton.Left||!Current(generation)||index<0||index>=visibleNpcs.Length)return;
-            var row=visibleNpcs[(int)index];
-            if(row.MapId!=_state.CurrentMapId){npcNotice.Text="跨图NPC寻路尚未实现；请先通过传送入口到达该地图。";return;}
-            if(!row.SourceNpc||row.Monster){npcNotice.Text="该项不是来源NPC交互入口；怪物不自动攻击，传送点请使用上方入口。";return;}
-            if(_state.RequestNpc(row,generation) is{} request)
+            if (!Current(generation)) return;
+            // Retire old indices before removal. Never interpret an old ItemClicked
+            // index against newly filtered rows, even when the same numeric index exists.
+            long rowsGeneration = ++_npcRowsGeneration;
+            Ui.Clear(npcResults);
+            var filtered = WorldMapEntitySearch.Find(catalog, selected.Id, _npcQuery);
+            int pageCount = Math.Max(1, (filtered.Count + NpcPageSize - 1) / NpcPageSize);
+            _npcPage = Math.Clamp(_npcPage, 0, pageCount - 1);
+            bool CurrentRows() => Current(generation) && rowsGeneration == _npcRowsGeneration;
+            var pages = Ui.Row(npcResults);
+            pages.AddChild(Ui.Label($"配置筛选 {filtered.Count}/{npcs.Length} · {_npcPage + 1}/{pageCount}", 18, Ui.Gold));
+            var prev = Ui.Button("上一页", () => { if (!CurrentRows()) return; _npcPage--; FillNpcResults(); });
+            prev.Disabled = _npcPage == 0; pages.AddChild(prev);
+            var next = Ui.Button("下一页", () => { if (!CurrentRows()) return; _npcPage++; FillNpcResults(); });
+            next.Disabled = _npcPage + 1 >= pageCount; pages.AddChild(next);
+            // Recreate only result controls. Keep the input, image and portal rows intact.
+            var npcList = new ItemList { Name = "WorldMapNpcList", CustomMinimumSize = new(0, 90), SizeFlagsVertical = SizeFlags.ExpandFill, SelectMode = ItemList.SelectModeEnum.Single };
+            npcResults.AddChild(npcList);
+            var visibleNpcs = filtered.Skip(_npcPage * NpcPageSize).Take(NpcPageSize).ToArray();
+            foreach (var npc in visibleNpcs)
             {
-                // The receiver may close this window synchronously. Consume the
-                // originating pointer first so it cannot also become a ground click.
-                npcList.AcceptEvent();NpcWalkRequested?.Invoke(request);
+                int item = npcList.AddItem($"{(npc.SourceNpc ? "NPC" : npc.Monster ? "怪" : "配置")} · {npc.Name}  [{npc.SpawnId}]   X {Number(npc.X)} / Z {Number(npc.Z)}", SourceIcons.Get(npc.Monster ? "icon_guaiwu" : "icon_npc"));
+                npcList.SetItemTooltip(item, npc.Name + " · " + npc.Presentation + (npc.SourceNpc?"\nNEW：左键本图NPC可走近并打开来源只读菜单；不会自动接取/提交。跨图寻路尚未实现。":"\n只读配置条目；怪物不会自动攻击，传送点请使用上方传送入口。"));
             }
+            var npcNotice = Ui.Wrap("NEW：左键本图NPC可走近；筛选不改变动作权限。跨图只读，怪物不自动攻击。", 15, Ui.Muted);
+            npcNotice.Name = "WorldMapNpcActionNotice"; npcResults.AddChild(npcNotice);
+            npcList.ItemClicked += (index, at, button) =>
+            {
+                if(button!=(long)MouseButton.Left||!CurrentRows()||index<0||index>=visibleNpcs.Length)return;
+                var row=visibleNpcs[(int)index];
+                if(row.MapId!=_state.CurrentMapId){npcNotice.Text="跨图NPC寻路尚未实现；请先通过传送入口到达该地图。";return;}
+                if(!row.SourceNpc||row.Monster){npcNotice.Text="该项不是来源NPC交互入口；怪物不自动攻击，传送点请使用上方入口。";return;}
+                if(_state.RequestNpc(row,generation) is{} request)
+                {
+                    // Consume before a receiver can close this window synchronously.
+                    npcList.AcceptEvent();NpcWalkRequested?.Invoke(request);
+                }
+            };
+            if (visibleNpcs.Length == 0) npcList.AddItem(npcs.Length == 0
+                ? "此地图暂无已导入实体配置；不代表原版地图没有实体。"
+                : "未找到匹配配置；清空筛选可查看全部。" );
+        }
+        npcSearch.TextChanged += text =>
+        {
+            if (!Current(generation)) return;
+            _npcQuery = text; _npcPage = 0; FillNpcResults();
         };
-        if (npcs.Length == 0) npcList.AddItem("此地图暂无已导入实体配置；不代表原版地图没有实体。");
+        FillNpcResults();
     }
     private void BuildDetailImage(WorldMapCatalogMap selected, WorldMapCatalogPortal[] portals, WorldMapCatalogNpc[] npcs)
     {
