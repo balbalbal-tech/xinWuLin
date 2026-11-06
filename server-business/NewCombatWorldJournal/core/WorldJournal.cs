@@ -16,7 +16,7 @@ public sealed class WorldJournal
     public WorldDefinition Definition=>manifest.Definition;
     private WorldJournal(string path,Manifest m,string hash){root=path;manifest=m;manifestHash=hash;}
     private sealed record Recovery(SyntheticWorld World,SyntheticWorld.OwnerHandle Handle,string LastHash,int Pending,
-        Dictionary<Guid,WorldCommitReceipt> Receipts);
+        Dictionary<Guid,WorldCommitReceipt> Receipts,WorldSnapshot? Requested);
 
     public static WorldStoreOpen CreateNew(string existingParent,WorldDefinition definition)
     {
@@ -55,6 +55,14 @@ public sealed class WorldJournal
         }
         catch(Exception e)when(Handled(e)){return new(false,Code(e,"read_failed"),null,null);}
     }
+    // Historical state is returned only after the entire current prefix is verified.
+    // It is correlation evidence inside this NEW store, not a current authorization capability.
+    public WorldRevisionRead ReadRevision(long revision)
+    {
+        if(revision<0||revision>SyntheticWorld.MaximumMutations)return new(false,"revision_outside_domain",null,null);
+        try{using var held=Acquire(root);var r=Recover(revision);return new(true,r.Requested is null?"verified_revision_absent":"verified_historical_revision",r.Requested,r.World.Read());}
+        catch(Exception e)when(Handled(e)){return new(false,Code(e,"revision_read_failed"),null,null);}
+    }
     // Caller must own the server-side clock/accepted movement and real authentication if integrated later.
     public WorldStoreResult ApplyTrusted(WorldCommand? command)
     {
@@ -81,7 +89,7 @@ public sealed class WorldJournal
             return new(e is StoreFailure{Code:"writer_lock_unavailable"}?WorldStoreOutcome.LockUnavailable:WorldStoreOutcome.Rejected,Code(e,"not_committed"),null,null);
         }
     }
-    private Recovery Recover()
+    private Recovery Recover(long? requestedRevision=null)
     {
         RequireStore(root);byte[] current=ReadBounded(Path.Combine(root,"manifest.json"),MaximumManifestBytes);
         if(Codec.Hash(current)!=manifestHash)throw new StoreFailure("manifest_changed");var fresh=Build(manifest.Definition);
@@ -96,7 +104,7 @@ public sealed class WorldJournal
                 !long.TryParse(name.AsSpan(0,20),NumberStyles.None,CultureInfo.InvariantCulture,out long rev)||rev<1||rev>SyntheticWorld.MaximumMutations)
                 throw new StoreFailure("unexpected_entry");commits.Add(rev,file);
         }
-        string previous=manifestHash;long expected=1;var receipts=new Dictionary<Guid,WorldCommitReceipt>();
+        string previous=manifestHash;long expected=1;var receipts=new Dictionary<Guid,WorldCommitReceipt>();WorldSnapshot? requested=requestedRevision==0?fresh.World.Read():null;
         foreach(var entry in commits)
         {
             if(entry.Key!=expected)throw new StoreFailure("revision_gap");byte[] bytes=ReadBounded(entry.Value,MaximumRecordBytes);var envelope=Codec.Decode<Envelope>(bytes);
@@ -104,9 +112,9 @@ public sealed class WorldJournal
             var p=envelope.Payload;if(p.Revision!=expected||p.PreviousHash!=previous||p.Receipt is null||p.Receipt.Command is null||receipts.ContainsKey(p.Receipt.Command.OperationId))throw new StoreFailure("parent_or_duplicate_operation");
             var replay=Execute(fresh.World,fresh.Handle,p.Receipt.Command);
             if(replay is null||!Codec.Encode(replay).AsSpan().SequenceEqual(Codec.Encode(p.Receipt))||replay.After.Revision!=expected)throw new StoreFailure("world_replay_mismatch");
-            receipts.Add(replay.Command.OperationId,replay);previous=Codec.Hash(bytes);expected++;
+            receipts.Add(replay.Command.OperationId,replay);if(requestedRevision==expected)requested=replay.After;previous=Codec.Hash(bytes);expected++;
         }
-        return new(fresh.World,fresh.Handle,previous,pending,receipts);
+        return new(fresh.World,fresh.Handle,previous,pending,receipts,requested);
     }
     private static WorldCommitReceipt? Execute(SyntheticWorld world,SyntheticWorld.OwnerHandle handle,WorldCommand c)
     {

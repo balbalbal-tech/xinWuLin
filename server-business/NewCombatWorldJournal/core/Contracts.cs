@@ -15,6 +15,7 @@ public sealed record WorldStoreResult(WorldStoreOutcome Outcome,string Code,Worl
 {public bool Accepted=>Outcome is WorldStoreOutcome.Committed or WorldStoreOutcome.Replay;}
 public sealed record WorldStoreOpen(bool Accepted,string Code,WorldJournal? Store,WorldSnapshot? Current);
 public sealed record WorldStoreRead(bool Accepted,string Code,WorldSnapshot? Current,WorldCommitReceipt? Receipt);
+public sealed record WorldRevisionRead(bool Accepted,string Code,WorldSnapshot? Requested,WorldSnapshot? Current);
 internal sealed record Manifest(int Schema,string Format,string SourceFingerprint,WorldDefinition Definition,string InitialHash);
 internal sealed record Payload(long Revision,string PreviousHash,WorldCommitReceipt Receipt);
 internal sealed record Envelope(int Schema,string PayloadHash,Payload Payload);
