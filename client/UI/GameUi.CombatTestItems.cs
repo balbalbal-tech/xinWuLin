@@ -9,6 +9,7 @@ public partial class GameUi
     private CombatTestState? _combatItemsState;
     private SourcePrefabView? _combatItemsPanel;
     private readonly List<Button> _combatItemsButtons=[];
+    private readonly List<Button> _combatItemsKeyboardButtons=[];
     private readonly List<Button> _combatItemsTipButtons=[];
     private CombatTestItemSnapshot? _combatItemsTipItem;
     private long _combatItemsEpoch;
@@ -29,11 +30,12 @@ public partial class GameUi
     {
         if(!ReferenceEquals(tip,_sourceItemTip)||!GodotObject.IsInstanceValid(tip)||tip.IsQueuedForDeletion())return;
         _sourceItemTip=null;_combatItemsTipButtons.Clear();_combatItemsTipItem=null;tip.QueueFree();
+        foreach(var button in _combatItemsKeyboardButtons)if(GodotObject.IsInstanceValid(button)&&!button.IsQueuedForDeletion())button.FocusMode=FocusModeEnum.All;
     }
     public void ResetCombatTestItems()
     {
         bool close=CombatTestItemsOpen;
-        _combatItemsEpoch++;_combatItemsState=null;_combatItemsPanel=null;_combatItemsButtons.Clear();_combatItemsTipButtons.Clear();_combatItemsTipItem=null;_combatItemsBusy=false;_combatItemsNext=null;_combatItemsPrevious=null;
+        _combatItemsEpoch++;_combatItemsState=null;_combatItemsPanel=null;_combatItemsButtons.Clear();_combatItemsKeyboardButtons.Clear();_combatItemsTipButtons.Clear();_combatItemsTipItem=null;_combatItemsBusy=false;_combatItemsNext=null;_combatItemsPrevious=null;
         if(close)CloseModal();
     }
     public void ShowCombatTestItems(CombatTestState state)
@@ -55,6 +57,8 @@ public partial class GameUi
     public void SetCombatTestItemsBusy(bool busy)
     {
         _combatItemsBusy=busy;
+        bool detailOpen=_sourceItemTip is{} activeTip&&GodotObject.IsInstanceValid(activeTip)&&!activeTip.IsQueuedForDeletion();
+        foreach(var button in _combatItemsKeyboardButtons)if(GodotObject.IsInstanceValid(button)&&!button.IsQueuedForDeletion())button.FocusMode=detailOpen?FocusModeEnum.None:FocusModeEnum.All;
         foreach(var button in _combatItemsButtons)if(GodotObject.IsInstanceValid(button)&&!button.IsQueuedForDeletion())button.Disabled=busy;
         string reason="物品详情已失效，请重新选择。";
         bool allowed=!busy&&CombatTestItemsOpen&&_sourceItemTip is{} tip&&GodotObject.IsInstanceValid(tip)&&!tip.IsQueuedForDeletion()&&
@@ -79,7 +83,7 @@ public partial class GameUi
     private void RenderCombatTestItems()
     {
         if(_combatItemsState is not{} state)return;
-        long epoch=++_combatItemsEpoch;_combatItemsButtons.Clear();_combatItemsTipButtons.Clear();_combatItemsTipItem=null;_combatItemsNext=null;_combatItemsPrevious=null;
+        long epoch=++_combatItemsEpoch;_combatItemsButtons.Clear();_combatItemsKeyboardButtons.Clear();_combatItemsTipButtons.Clear();_combatItemsTipItem=null;_combatItemsNext=null;_combatItemsPrevious=null;
         var panel=OpenRetainedPanel("LegacyRoleBagForm","combat-test-items",exclusiveTextureLifetime:true);_combatItemsPanel=panel;
         foreach(var (_,button) in panel.Buttons()){button.Disabled=true;button.TooltipText="此原入口未接测试服务";}
         foreach(string name in new[]{"$CloseBtn","$closeBtn"})foreach(var close in panel.Objects(name))foreach(var button in CombatItemButtons(close))
@@ -127,10 +131,17 @@ public partial class GameUi
     {
         var icon=CombatTestItemIcons.Get(item,out var iconDiagnostic);
         SpriteIn(slot,"$icon",icon);VisibleIn(slot,"$icon",icon is not null);
+        // NEW keyboard selection uses the authored direct collider, never the hidden lock child.
+        var keyboardButton=slot.GetChildren().OfType<Button>().FirstOrDefault(b=>b.Size.X>0&&b.Size.Y>0);
         int alias=0;
         foreach(var button in CombatItemButtons(slot))
         {
-            button.Name=prefix+item.InstanceId+(alias++==0?"":"_Icon");button.Disabled=false;button.MouseFilter=MouseFilterEnum.Stop;button.FocusMode=FocusModeEnum.None;
+            button.Name=prefix+item.InstanceId+(alias++==0?"":"_Icon");button.Disabled=false;button.MouseFilter=MouseFilterEnum.Stop;button.FocusMode=ReferenceEquals(button,keyboardButton)?FocusModeEnum.All:FocusModeEnum.None;
+            if(ReferenceEquals(button,keyboardButton))
+            {
+                _combatItemsKeyboardButtons.Add(button);
+                button.AddThemeStyleboxOverride("focus",new StyleBoxFlat{DrawCenter=false,BorderColor=Ui.Gold,BorderWidthLeft=4,BorderWidthRight=4,BorderWidthTop=4,BorderWidthBottom=4});
+            }
             button.TooltipText=$"{CombatTestEquipmentAppearance.DisplayName(item)}\nGS {item.Genre}/{item.Detail}/{item.Particular} · 实例 {item.InstanceId}/{item.Generation}"+
                 (item.EquipmentSlot==3?"\nNEW 测试鞋位复用原裤位控件":"")+"\n"+iconDiagnostic;
             button.Pressed+=()=>{if(!_combatItemsBusy&&CombatItemUiCurrent(panel,epoch))OpenCombatTestItem(panel,item,epoch);};
@@ -151,6 +162,8 @@ public partial class GameUi
     private void OpenCombatTestItem(SourcePrefabView panel,CombatTestItemSnapshot item,long epoch)
     {
         if(_combatItemsState is not{} state||!state.Items.Contains(item))return;
+        // Detail navigation is modal; background item cells must not receive keyboard selection.
+        foreach(var button in _combatItemsKeyboardButtons)if(GodotObject.IsInstanceValid(button)&&!button.IsQueuedForDeletion())button.FocusMode=FocusModeEnum.None;
         if(_sourceItemTip is{} old&&GodotObject.IsInstanceValid(old))old.QueueFree();
         _combatItemsTipButtons.Clear();_combatItemsTipItem=item;
         var tip=SourcePrefabView.Create(_modal,"LegacyItemTips",exclusiveTextureLifetime:true);_sourceItemTip=tip;
