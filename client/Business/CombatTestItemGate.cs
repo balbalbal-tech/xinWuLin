@@ -35,7 +35,28 @@ internal static class CombatTestItemGate
                 (item.HpRestorePercent>0&&s.Hp<s.MaxHp||item.ManaRestorePercent>0&&s.Mana<s.MaxMana),
             _=>false
         };
-        if(!allowed){reason=string.IsNullOrEmpty(item.UnavailableCode)?"服务器尚未允许这项物品操作":item.UnavailableCode;return false;}
+        if(!allowed)
+        {
+            // Local explanations only after the unchanged gate has rejected.
+            // An explicit server reason always retains priority.
+            reason=item.UnavailableCode;
+            if(string.IsNullOrEmpty(reason))
+            {
+                reason="服务器尚未允许这项物品操作";
+                if(action=="equip"&&item.CanEquip&&item.Genre==0&&item.BagCell>=0&&item.EquipmentSlot==0&&item.AllowedEquipmentSlot is >=1 and <=5&&s.Level<item.RequiredLevel)
+                    reason=$"需要等级 {item.RequiredLevel}，当前等级 {s.Level}。";
+                else if(action=="unequip"&&item.CanUnequip&&item.EquipmentSlot is >=1 and <=5&&s.InventoryFreeCells==0)
+                    reason="背包已满，腾出一格后再卸下。";
+                else if(action=="use-potion"&&item.CanUse&&item.Genre==1&&item.BagCell>=0&&item.EquipmentSlot==0)
+                {
+                    if(item.CooldownUntilUnixMs>nowUnixMs)reason="药品仍在冷却中，请稍后再试。";
+                    else if(item.HpRestorePercent>0&&item.ManaRestorePercent>0&&s.Hp>=s.MaxHp&&s.Mana>=s.MaxMana)reason="气血与内力已满，无需使用这份药。";
+                    else if(item.HpRestorePercent>0&&item.ManaRestorePercent<=0&&s.Hp>=s.MaxHp)reason="气血已满，无需使用这份药。";
+                    else if(item.ManaRestorePercent>0&&item.HpRestorePercent<=0&&s.Mana>=s.MaxMana)reason="内力已满，无需使用这份药。";
+                }
+            }
+            return false;
+        }
         request=new CombatTestActionRequest{Action=action,ItemInstanceId=item.InstanceId,ItemGeneration=item.Generation,
             EquipmentSlot=action=="equip"?item.AllowedEquipmentSlot:action=="unequip"?item.EquipmentSlot:0};
         reason="";return true;
