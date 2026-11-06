@@ -23,6 +23,7 @@ public partial class ConfiguredWorldMapView : Control
     private VBoxContainer? _mapRows;
     private long _mapRowsGeneration;
     private LineEdit? _search;
+    private LineEdit? _npcSearch;
     private TextureRect? _currentMarker;
     private Label? _currentPosition;
     private OriginalWorldMapLocalMap? _detailImageMap;
@@ -64,13 +65,13 @@ public partial class ConfiguredWorldMapView : Control
         Theme = Ui.MakeTheme(); Visible = false;
         Resized += () =>
         {
-            // Keep the focused overview search control alive during passive
-            // resize. Containers reflow without scheduling a later blur rebuild.
-            if (!IsOpen || (!_detail && _search?.HasFocus() == true)) return;
+            // Keep either current search control alive during passive resize,
+            // in overview or detail. Recheck focus before a queued rebuild.
+            if (!IsOpen || SearchHasFocus()) return;
             long generation = _state.ViewGeneration;
             Callable.From(() =>
             {
-                if (Current(generation) && IsInsideTree() && (_detail || _search?.HasFocus() != true)) BuildWindow();
+                if (Current(generation) && IsInsideTree() && !SearchHasFocus()) BuildWindow();
             }).CallDeferred();
         };
     }
@@ -116,13 +117,14 @@ public partial class ConfiguredWorldMapView : Control
             foreach (var image in SourcePrefabView.Descendants(window).OfType<TextureRect>()) image.Texture = null;
             RemoveChild(window); window.QueueFree();
         }
-        _window = null; _content = null; _mapRows = null; _search = null;
+        _window = null; _content = null; _mapRows = null; _search = null; _npcSearch = null;
         _location = null; _currentMarker = null; _currentPosition = null; _detailImageMap = null; _detailImageSize = Vector2.Zero;
         foreach (var atlas in _ownedAtlasTextures) if (GodotObject.IsInstanceValid(atlas)) { atlas.Atlas = null; atlas.Dispose(); }
         _ownedAtlasTextures.Clear();
         foreach (var texture in _ownedTextures) if (GodotObject.IsInstanceValid(texture)) texture.Dispose();
         _ownedTextures.Clear(); _images.Clear();
     }
+    private bool SearchHasFocus() => _search?.HasFocus() == true || _npcSearch?.HasFocus() == true;
     private bool Current(long generation) => IsOpen && generation == _state.ViewGeneration;
     private void BuildWindow()
     {
@@ -256,7 +258,7 @@ public partial class ConfiguredWorldMapView : Control
                 : "请求步行至本图传送NPC。地图切换仍需服务器验证；不是远程传送。"; row.AddChild(action);
         }
         // NEW configuration search only. The original curated NPC table is not restored.
-        var npcSearch = Ui.Input("筛选实体名称或出生点ID");
+        var npcSearch = Ui.Input("筛选实体名称或出生点ID"); _npcSearch = npcSearch;
         npcSearch.Name = "WorldMapEntitySearch"; npcSearch.MaxLength = 64; npcSearch.Text = _npcQuery;
         npcSearch.TooltipText = "NEW：仅筛当前图配置列表，按名称或出生点ID匹配；不改变底图标记、传送入口或动作权限。";
         _content.AddChild(npcSearch);
