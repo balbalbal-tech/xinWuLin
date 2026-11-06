@@ -89,15 +89,19 @@ public partial class GameUi
         foreach(var grid in panel.Objects("$bagGrid?"))
         {
             var template=panel.GridTemplate(grid)??throw new InvalidDataException("combat_test_original_bag_template_missing");template.Visible=false;
-            bool secondary=grid.GetParent()?.GetParent()==panel.Object("$SubBagForm?");int offset=secondary?30+_combatItemsPage*30:0,count=Math.Min(30,64-offset);
+            bool secondary=grid.GetParent()?.GetParent()==panel.Object("$SubBagForm?");int offset=secondary?30+_combatItemsPage*30:0,count=30;
             var cell=panel.GridCell(grid);
             for(int index=0;index<count;index++)
             {
                 var slot=panel.CloneSubtree(template,grid);slot.Position=new(index%5*cell.X,index/5*cell.Y);
-                var item=state.Items.SingleOrDefault(i=>i.BagCell==offset+index);
+                bool locked=offset+index>=64;
+                var item=locked?null:state.Items.SingleOrDefault(i=>i.BagCell==offset+index);
                 foreach(string name in new[]{"$lock","$don","$careerLimitObj","$attLimitObj","$bindObj","$flag","select","$quality","$icon"})VisibleIn(slot,name,false);
+                // Keep the original 30-cell page shape. Locked presentation grants no new capacity.
+                VisibleIn(slot,"$lock",locked);
                 VisibleIn(slot,"$itemObj",item is not null);TextIn(slot,"$num",item?.Quantity.ToString()??"");VisibleIn(slot,"$num",item?.Quantity>1);
-                foreach(var button in CombatItemButtons(slot))button.Disabled=item is null;
+                foreach(var button in CombatItemButtons(slot))
+                {button.Disabled=item is null;if(locked)button.TooltipText="此格未开放：测试背包容量为64格。";}
                 if(item is not null)BindCombatTestItem(panel,slot,item,epoch,"CombatTestBagItem_");
             }
         }
