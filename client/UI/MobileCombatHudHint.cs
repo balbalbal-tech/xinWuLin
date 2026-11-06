@@ -42,6 +42,7 @@ public partial class MobileCombatHudHint : Control
         // while backgrounded. Each independent boundary must return first.
         switch (what)
         {
+            case (int)NotificationThemeChanged: _dirty = true; Retire(); break;
             case (int)NotificationApplicationFocusOut: _applicationFocused = false; Retire(); break;
             case (int)NotificationApplicationFocusIn: _applicationFocused = true; Retire(); break;
             case (int)NotificationWMWindowFocusOut: _windowFocused = false; Retire(); break;
@@ -90,10 +91,13 @@ public partial class MobileCombatHudHint : Control
     private void Fit(Rect2 viewport)
     {
         _dirty = false; _fits = false;
+        _panel.AddThemeStyleboxOverride("panel", _button.GetThemeStylebox("panel", "TooltipPanel"));
+        _text.AddThemeColorOverride("font_color", _button.GetThemeColor("font_color", "TooltipLabel"));
         var font = _button.GetThemeFont("font", "TooltipLabel");
         _text.AddThemeFontOverride("font", font);
         int originalSize = Math.Max(1, _button.GetThemeFontSize("font_size", "TooltipLabel"));
-        float width = Math.Max(1, Math.Min(480, viewport.Size.X - 32));
+        float contentWidth = viewport.Size.X - 16 - _panel.GetThemeStylebox("panel").GetMinimumSize().X;
+        float width = Math.Max(1, Math.Min(480, Math.Min(viewport.Size.X - 32, contentWidth)));
         for (int size = originalSize; size >= Math.Min(originalSize, 12); size--)
         {
             var output = new System.Text.StringBuilder(); string line = "";
