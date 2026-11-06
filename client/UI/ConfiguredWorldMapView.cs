@@ -322,6 +322,7 @@ public partial class ConfiguredWorldMapView : Control
                 if (_state.RequestPortal(portal.Key, portal.SourceMapId, portal.SpawnId, generation) is { } request)
                     PortalWalkRequested?.Invoke(request);
             });
+            action.SizeFlagsVertical = SizeFlags.ShrinkBegin; // Keep the action readable when connection text wraps.
             action.Name = "WorldMapPortal_" + portal.SpawnId; action.Disabled = !ExperimentalPortalAllowed(portal) || selected.Id != _state.CurrentMapId || !portal.Available;
             action.TooltipText = Jianxia2.Client.Business.ConfiguredWorld.NewConfiguredPortalFeedback.WorldMapActionHint(
                 portal.Available, portal.AvailabilityCode, ExperimentalPortalAllowed(portal),
