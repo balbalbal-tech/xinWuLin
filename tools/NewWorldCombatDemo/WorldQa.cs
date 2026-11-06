@@ -35,15 +35,29 @@ public partial class WorldQa:Node
             foreach(var key in new[]{"--qa-result","--phase","--fixtures","--dotnet","--service-app"})if(!args.Contains(key))throw new ArgumentException(key);
             output=Arg("--qa-result");phase=Arg("--phase");fixtures=Arg("--fixtures");GetTree().Root.Size=new Vector2I(960,720);
             string world,client;
-            if(phase=="initial")
+            if(phase is "initial" or "replay")
             {
                 Directory.CreateDirectory(fixtures);var made=WorldJournal.CreateNew(fixtures,new(Guid.NewGuid(),1,1,Guid.NewGuid(),1,Guid.NewGuid(),1,0));Check(made.Accepted&&made.Store is not null,"fresh NEW world created only by QA setup");world=made.Store!.StorePath;client=Path.Combine(fixtures,"ui-client");Directory.CreateDirectory(client);
             }
             else
             {var previous=JsonSerializer.Deserialize<Handoff>(File.ReadAllText(Path.Combine(fixtures,"handoff.json")))!;world=previous.World;client=previous.Client;}
+            if(phase=="replay")
+            {
+                var current=WorldJournal.OpenExisting(world).Store!.Read().Current!;var request=WorldWire.Request(current,WorldAction.Attack);
+                using(var box=WorldOutbox.OpenOrCreate(client,current))
+                {box.Prepare(current,request);var service=WorldService.Open(world);using(service.Service!){var reply=service.Service!.Handle(request);Check(reply.Kind==WorldReplyKind.Committed&&reply.Current!.Target.Hp==80,"pre-GUI real service priming commits but intentionally leaves outbox unacknowledged");}}
+            }
             ui=new WorldRoot{DotnetPath=Arg("--dotnet"),ServiceApplication=Arg("--service-app"),ExactWorldPath=world,OwnedClientParent=client,ServiceWitness=Path.Combine(fixtures,phase+".service-witness.json")};AddChild(ui);await Idle();
             Check(ui.Session!.Snapshot is not null,"real service current world received");
-            if(phase=="initial")
+            if(phase=="replay")
+            {
+                Check(ui.Session.Pending is not null&&ui.Session.Snapshot!.Target.Hp==80&&ui.Board.FeedbackCount==0,"GUI open with committed pending history has no synthetic hit flash");
+                await Click(ui.RetryButton);Check(ui.Session.LastReply?.Kind==WorldReplyKind.Replay&&ui.Session.Pending is null&&ui.Session.Snapshot!.Target.Hp==80,"native Retry replays earlier service commit without HP loss");
+                Check(ui.Board.FeedbackCount==0&&!ui.Board.FeedbackActive,"Replay does not emit new visual damage event");
+                await Task.Delay(800);await Act(WorldAction.Attack);Check(ui.Session.Snapshot!.Target.Hp==60&&ui.Board.FeedbackCount==1&&ui.Board.FeedbackText=="-20","fresh Committed hit after Replay emits one actual20 cue");
+                await Click(ui.ReadButton);Check(ui.Board.FeedbackCount==1,"Read after replay-followup hit does not duplicate cue");
+            }
+            else if(phase=="initial")
             {
                 Check(ui.Session.Snapshot!.Target.Hp==100&&ui.Session.Snapshot.Revision==0,"initial GUI is fresh HP100 revision0");
                 await Act(WorldAction.Left);Check(ui.Session.Snapshot!.OwnerPosition.X==-.5&&ui.Session.Snapshot.Revision==1,"native Left persisted service position minus0.5");
@@ -51,8 +65,9 @@ public partial class WorldQa:Node
                 await Act(WorldAction.Attack);Check(ui.Session.Snapshot!.Target.Hp==100&&ui.Session.Snapshot.Revision==2&&ui.Session.Pending is null,"outside NEW range rejected without HP or pending mutation");
                 await Task.Delay(300);await Act(WorldAction.Right);Check(ui.Session.Snapshot!.OwnerPosition.X==-.5&&ui.Session.Snapshot.Revision==3,"native Right returns to range with movement revision");
                 await Act(WorldAction.Attack);Check(ui.Session.Snapshot!.Target.Hp==80&&ui.Session.Snapshot.Revision==4,"real service native Attack commits damage20 andHP80");
+                Check(ui.Board.FeedbackCount==1&&ui.Board.FeedbackActive&&ui.Board.FeedbackText=="-20"&&ui.Board.LastVisualRequestId==ui.Session.LastReply!.RequestId,"new acknowledged hit emits one visual cue bound to request");
                 Check(ui.Receipt.Text.Contains("damage20")&&ui.State.Text.Contains("HP80/100"),"UI receipt and confirmed HP are separate live fields");
-                await Click(ui.ReadButton);Check(ui.Session.Snapshot!.Target.Hp==80&&ui.Session.Snapshot.Revision==4,"Read never reapplies historical damage");
+                await Click(ui.ReadButton);Check(ui.Session.Snapshot!.Target.Hp==80&&ui.Session.Snapshot.Revision==4,"Read never reapplies historical damage");Check(ui.Board.FeedbackCount==1,"Read of confirmed snapshot does not repeat cue");
                 await Pointer(ui.Actions[WorldAction.Attack],true);ui.Notification((int)Control.NotificationWMWindowFocusOut);await Pointer(ui.Actions[WorldAction.Attack],false);await Idle();Check(ui.Session.Snapshot!.Revision==4,"simulated focus loss cancels held attack release");
                 await Pointer(ui.Actions[WorldAction.Attack],true);var refresh=ui.Session.Read();ui.RefreshView();await refresh;ui.RefreshView();await Pointer(ui.Actions[WorldAction.Attack],false);await Idle();Check(ui.Session.Snapshot!.Revision==4,"intervening current-state read invalidates old held release");
                 foreach(int width in new[]{960,640})
@@ -69,7 +84,7 @@ public partial class WorldQa:Node
                     await Click(ui.RetryButton);Check(ui.Session.Pending!.RequestId==pending,"native busy Retry preserves exact original ID");
                 }
                 await Click(ui.ReadButton);Check(ui.Session.Pending!.RequestId==pending&&ui.Session.Snapshot!.Target.Hp==80&&ui.Actions[WorldAction.Attack].Disabled,"successful native Read preserves unresolved command");
-                Check(!await ui.Session.Act(WorldAction.Right),"direct facade action is also blocked by pending");
+                Check(!await ui.Session.Act(WorldAction.Right),"direct facade action is also blocked by pending");Check(ui.Board.FeedbackCount==1,"busy Retry and successful Read do not create hit cues");
                 string box=Path.Combine(client,WorldOutbox.Prefix+ui.Session.Snapshot!.WorldId.ToString("N"));
                 var requests=Directory.GetFiles(box,"*.request.json").OrderBy(x=>x).ToArray();string retained=requests[^1];string reply=retained.Replace(".request.json",".reply.json");Check(!File.Exists(reply),"GUI pending request has no ack before close");
                 File.Copy(retained,Path.Combine(fixtures,"pending-before-close.json"),false);File.WriteAllText(Path.Combine(fixtures,"handoff.json"),JsonSerializer.Serialize(new Handoff(world,client,pending)));
@@ -78,12 +93,12 @@ public partial class WorldQa:Node
             {
                 var prior=JsonSerializer.Deserialize<Handoff>(File.ReadAllText(Path.Combine(fixtures,"handoff.json")))!;
                 Check(ui.Session.Pending?.RequestId==prior.Pending&&ui.Session.Snapshot!.Target.Hp==80&&ui.Session.Snapshot.Revision==4,"second real GUI restores exact pending ID and worldHP80 revision4");
-                Check(ui.Actions.Values.All(b=>b.Disabled),"restored pending blocks new movement and attack");
+                Check(ui.Actions.Values.All(b=>b.Disabled),"restored pending blocks new movement and attack");Check(ui.Board.FeedbackCount==0&&ui.Session.VisualEvent is null,"reopened old acknowledged Committed receipt does not flash as new");
                 await Click(ui.ReconnectButton);Check(ui.Session.Pending?.RequestId==prior.Pending&&ui.Actions[WorldAction.Attack].Disabled,"native reconnect keeps pending identity");
                 await Task.Delay(800);await Click(ui.RetryButton);
                 Check(ui.Session.Pending is null&&ui.Session.LastReply?.RequestId==prior.Pending&&ui.Session.LastReply.Kind==WorldReplyKind.Committed,"second GUI resolves originally uncommitted identity exactly once");
-                Check(ui.Session.Snapshot!.Target.Hp==60&&ui.Session.Snapshot.Revision==5,"pending resolution advances HP80to60 and revision4to5 once");
-                await Click(ui.ReadButton);Check(ui.Session.Snapshot!.Target.Hp==60&&ui.Session.Snapshot.Revision==5,"reopened current-state Read has no second subtraction");
+                Check(ui.Session.Snapshot!.Target.Hp==60&&ui.Session.Snapshot.Revision==5,"pending resolution advances HP80to60 and revision4to5 once");Check(ui.Board.FeedbackCount==1&&ui.Board.LastVisualRequestId==prior.Pending,"newly resolved Committed pending request emits exactly one cue");
+                await Click(ui.ReadButton);Check(ui.Session.Snapshot!.Target.Hp==60&&ui.Session.Snapshot.Revision==5,"reopened current-state Read has no second subtraction");Check(ui.Board.FeedbackCount==1,"reopened Read does not duplicate cue");await Task.Delay(800);Check(!ui.Board.FeedbackActive&&ui.Session.Snapshot!.Target.Hp==60,"presentation timer expires without mutating HP");
             }
             else throw new ArgumentException("phase");
             passed=true;

@@ -1,12 +1,17 @@
 using XinWuLin.NewCombatWorldAggregate;
 using XinWuLin.NewCombatWorldClient;
 using XinWuLin.NewCombatWorldProcess;
+using XinWuLin.SourceAlignedDamage;
 namespace XinWuLin.NewWorldCombatDemo;
+
+public sealed record WorldVisualEvent(long Sequence,Guid RequestId,int Damage,DamageOutcome Outcome,bool Critical);
 
 // UI-thread facade over the serialized real client. All blocking pipe work is off the UI thread.
 public sealed class WorldViewSession:IDisposable
 {
     private WorldClientSession? client;private bool disposed,blocked;
+    private readonly HashSet<Guid> presented=new();
+    public WorldVisualEvent? VisualEvent{get;private set;}
     private readonly string dotnet,app,world,parent;private readonly string? witness;
     public bool Busy{get;private set;}
     public long Generation{get;private set;}
@@ -47,6 +52,9 @@ public sealed class WorldViewSession:IDisposable
             {var a=operation(active);return(a,s:active.Current,p:active.Pending,r:active.LastReply,can:active.CanAct);});
             if(disposed)return false;
             Snapshot=result.s;Pending=result.p;LastReply=result.r;blocked=!result.can&&Pending is null;Status=result.a.Code;
+            // A persisted historical ack seen on Open/Read/Replay is not a new visual hit.
+            if(result.a.Accepted&&result.a.Reply is {Kind:WorldReplyKind.Committed,Receipt:{AttackReceipt:{ } attack}} acknowledged&&presented.Add(acknowledged.RequestId))
+            {var math=attack.Arithmetic;VisualEvent=new((VisualEvent?.Sequence??0)+1,acknowledged.RequestId,math.Damage,math.Outcome,math.ProbabilityTrace.Any(x=>x.Stage=="critical"&&x.Passed));}
             return result.a.Accepted;
         }
         catch(Exception e)when(Recoverable(e)){blocked=true;Status="Operation requires recovery: "+e.GetType().Name;return false;}

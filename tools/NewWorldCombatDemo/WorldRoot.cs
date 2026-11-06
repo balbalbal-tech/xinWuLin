@@ -56,7 +56,7 @@ public partial class WorldRoot:Control
     {
         if(Session is not null)
         {
-            var s=Session.Snapshot;Board.Present(s);
+            var s=Session.Snapshot;Board.Present(s,Session.VisualEvent);
             State.Text=s is null?"No verified world snapshot.":$"Last confirmed: owner HP{s.Owner.Hp}/{s.Owner.MaximumHp} at({s.OwnerPosition.X:0.##},{s.OwnerPosition.Z:0.##}) | target HP{s.Target.Hp}/{s.Target.MaximumHp} at({s.TargetPosition.X:0.##},{s.TargetPosition.Z:0.##})\nWorld revision{s.Revision}; target life{s.TargetGeneration}; movement{s.OwnerMovementRevision}; target pose{s.TargetPoseRevision}.";
             if(Session.LastReply is {Receipt:{ } r} reply)
             {
