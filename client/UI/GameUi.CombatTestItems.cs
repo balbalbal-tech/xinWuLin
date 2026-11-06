@@ -163,7 +163,7 @@ public partial class GameUi
         },"CombatTestItemDetailsBack")??throw new InvalidDataException("combat_test_item_details_close_missing");
         back.Disabled=false;back.TooltipText="返回测试背包（不使用或变更物品）";
         tip.SetText("$itemName",CombatTestEquipmentAppearance.DisplayName(item));tip.SetText("$itemClass",item.Genre==0?"测试装备":"测试药品");
-        tip.SetText("$itemDurable","—");tip.SetText("$itemCount_Bag",item.BagCell>=0?item.Quantity.ToString():"0");tip.SetText("$itemCount_Bank","—");tip.SetText("$itemStack",item.Quantity.ToString());
+        tip.SetText("$itemDurable","—");tip.SetText("$itemCount_Bag",state.Items.Where(i=>i.BagCell>=0&&i.Genre==item.Genre&&i.Detail==item.Detail&&i.Particular==item.Particular).Sum(i=>(long)i.Quantity).ToString());tip.SetText("$itemCount_Bank","—");tip.SetText("$itemStack",item.Quantity.ToString());
         tip.SetText("$itemFlagInfo",item.EquipmentSlot>0?$"NEW 服务器装备槽 {item.EquipmentSlot}":"服务器背包");
         tip.SetText("$itemDes",$"GS {item.Genre}/{item.Detail}/{item.Particular}\n需要等级 {item.RequiredLevel} · 负重 {item.Weight}\n"+
             (item.Genre==1?$"恢复最大气血 {item.HpRestorePercent}% / 内力 {item.ManaRestorePercent}%\nNEW 测试药，服务器判定冷却与消耗":CombatTestEquipmentAppearance.Description(item)));
