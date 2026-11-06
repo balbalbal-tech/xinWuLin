@@ -39,7 +39,26 @@ public static class WorldMapLocalZoom
         if(!double.IsFinite(horizontal)||!double.IsFinite(vertical))return false;
         target=new(horizontal,vertical);return true;
     }
+
+    // NEW static configuration-point preview only. Identity and selected map
+    // are checked here; the View separately fences its current row generation.
+    public static bool TryLocateEntity(WorldMapCatalog? catalog,uint selectedMapId,WorldMapCatalogNpc? row,
+        OriginalWorldMapLocalMap? map,double canvasWidth,double canvasHeight,double pageWidth,double pageHeight,
+        IReadOnlyCollection<uint>? allowedMaps,out WorldMapLocalEntityTarget target)
+    {
+        target=default;
+        if(catalog is null||row is null||map is null||row.MapId!=selectedMapId||map.MapId!=selectedMapId||
+            allowedMaps is not null&&!allowedMaps.Contains(selectedMapId)||
+            !catalog.Npcs.Any(value=>ReferenceEquals(value,row))||
+            !TryCenter(map,row.X,row.Z,canvasWidth,canvasHeight,pageWidth,pageHeight,out var scroll))return false;
+        double pointX=(row.X-map.MinX)/(map.MaxX-map.MinX)*canvasWidth;
+        double pointY=(1-(row.Z-map.MinZ)/(map.MaxZ-map.MinZ))*canvasHeight;
+        target=new(pointX,pointY,scroll.Horizontal,scroll.Vertical);return true;
+    }
 }
+
+// A static directory point and display offsets, not a live entity or target.
+public readonly record struct WorldMapLocalEntityTarget(double X,double Y,double Horizontal,double Vertical);
 
 // Offsets are display pixels, never world coordinates or a navigation request.
 public readonly record struct WorldMapLocalScrollTarget(double Horizontal,double Vertical);
