@@ -133,6 +133,7 @@ public partial class GameUi
         SpriteIn(slot,"$icon",icon);VisibleIn(slot,"$icon",icon is not null);
         // NEW keyboard selection uses the authored direct collider, never the hidden lock child.
         var keyboardButton=slot.GetChildren().OfType<Button>().FirstOrDefault(b=>b.Size.X>0&&b.Size.Y>0);
+        string comparison=CombatTestEquipmentComparisonText.Build(_combatItemsState,item,CombatTestEquipmentAppearance.DisplayName);
         int alias=0;
         foreach(var button in CombatItemButtons(slot))
         {
@@ -144,6 +145,10 @@ public partial class GameUi
             }
             button.TooltipText=$"{CombatTestEquipmentAppearance.DisplayName(item)}\nGS {item.Genre}/{item.Detail}/{item.Particular} · 实例 {item.InstanceId}/{item.Generation}"+
                 (item.EquipmentSlot==3?"\nNEW 测试鞋位复用原裤位控件":"")+"\n"+iconDiagnostic;
+            if(ReferenceEquals(button,keyboardButton)&&comparison.Length>0)
+                RefreshMobileCombatLiveHudHint(button,comparison,presentationBlocked:()=>_combatItemsBusy||!CombatItemUiCurrent(panel,epoch)||
+                    _combatItemsState is not{} current||!current.Items.Contains(item)||
+                    _sourceItemTip is{} tip&&GodotObject.IsInstanceValid(tip)&&!tip.IsQueuedForDeletion());
             button.Pressed+=()=>{if(!_combatItemsBusy&&CombatItemUiCurrent(panel,epoch))OpenCombatTestItem(panel,item,epoch);};
             _combatItemsButtons.Add(button);
         }
