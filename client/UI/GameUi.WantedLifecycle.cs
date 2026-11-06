@@ -63,6 +63,26 @@ public partial class GameUi
         if (_wantedLifecycleRefresh is not null && GodotObject.IsInstanceValid(_wantedLifecycleRefresh)) _wantedLifecycleRefresh.Disabled = busy;
         SetWantedControls(false, busy);
     }
+    private static string WantedLifecycleAvailabilityText(WantedLifecycleStateView state)
+    {
+        if (state.CanOpen) return state.AvailabilityCode == "" ?
+            "会话状态：服务器当前允许发起交谈请求；打开、接取或提交仍以实际回复为准" :
+            "会话状态：服务器可用性信息不一致，当前交谈状态待确认（" + (state.AvailabilityCode ?? "未提供可用性码") + "）";
+        string reason = state.AvailabilityCode switch
+        {
+            "wanted_lifecycle_save_failed" => "服务器尚未确认保存",
+            "player_growth_in_progress" => "角色成长处理中",
+            "wanted_recovery_in_progress" => "通缉任务恢复处理中",
+            "wanted_lifecycle_context_stale" => "角色或档案已变化",
+            "wanted_lifecycle_officer_unauthorized" => "服务器未授予捕头交谈权限",
+            "wanted_lifecycle_interrupted_call" => "上次任务调用中断，待恢复处理",
+            "wanted_lifecycle_revision_budget" => "版本已达到处理上限",
+            null or "" => "服务器未提供原因",
+            _ => "服务器暂不允许交谈"
+        };
+        return "会话状态：暂不能打开会话 · " + reason +
+            (string.IsNullOrEmpty(state.AvailabilityCode) ? "" : "（" + state.AvailabilityCode + "）");
+    }
     private static string WantedLifecycleTriggerText(WantedLifecycleTriggerView? trigger, string name)
     {
         if (trigger is null) return name + "：服务器确认未注册";
@@ -86,7 +106,7 @@ public partial class GameUi
             WantedLifecycleStateText = $"{_wantedActorName} · 现金 {state.Cash} · 声望 {state.Reputation}\n" +
                 $"任务状态：{state.Stage} · 档案代次 {state.ProfileGeneration} · 版本 {state.Revision}\n" +
                 string.Join(" · ", state.Tasks.OrderBy(task => task.Key).Select(task => $"任务{task.Key}={task.Value}")) +
-                $"\n档案依据：{state.Provenance}\n未完成调用：{(state.PendingEntry.Length == 0 ? "无" : state.PendingEntry)}";
+                $"\n{WantedLifecycleAvailabilityText(state)}\n档案依据：{state.Provenance}\n未完成调用：{(state.PendingEntry.Length == 0 ? "无" : state.PendingEntry)}";
             WantedLifecycleSelectionText = state.Selection is { } selected ?
                 $"源脚本选中：{selected.TargetName}\n目标模板名：{selected.TemplateName}\nGS地图 {selected.Map} · 原始世界坐标 ({selected.RawWorldX}, {selected.RawWorldY})\n" +
                 (state.Stage == "world-active" ? "服务器已完成本次目标创建；实体当前存续、HP与战斗状态请从当前通缉目标读取\n" : state.Stage is "waiting-arrival" or "spawn-unsupported" or "accepting" ? "目标待创建；尚无NPC实体或可战斗目标\n" : "以上为本次已记录的目标选择；不代表存在NPC实体\n") :
