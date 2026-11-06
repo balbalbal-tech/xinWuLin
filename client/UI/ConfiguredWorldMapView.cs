@@ -33,6 +33,7 @@ public partial class ConfiguredWorldMapView : Control
     private bool _detail;
     private double _zoom = .5;
     private int _npcPage;
+    private int _localZoomStep;
     private string _npcQuery = "";
     private long _npcRowsGeneration;
     private const int NpcPageSize = 60;
@@ -87,7 +88,7 @@ public partial class ConfiguredWorldMapView : Control
     {
         if (IsOpen) return true;
         if (!_state.Open()) return false;
-        _detail = false; _npcPage = 0; _npcQuery = ""; Visible = true; BuildWindow(); OpenChanged?.Invoke(true); return true;
+        _detail = false; _npcPage = 0; _localZoomStep = 0; _npcQuery = ""; Visible = true; BuildWindow(); OpenChanged?.Invoke(true); return true;
     }
     public void Close()
     {
@@ -178,7 +179,7 @@ public partial class ConfiguredWorldMapView : Control
     {
         if(!ExperimentalMapAllowed(id))return;
         if (!_state.Select(id)) return;
-        _detail = true; _npcPage = 0; _npcQuery = ""; BuildWindow();
+        _detail = true; _npcPage = 0; _localZoomStep = 0; _npcQuery = ""; BuildWindow();
     }
     private void BuildWorld()
     {
@@ -316,10 +317,28 @@ public partial class ConfiguredWorldMapView : Control
         {
             _content.AddChild(Ui.Wrap($"当前资源集未匹配区域地图图片或坐标校准（配置{selected.Id}）。下方连接与实体列表仅供配置参考。", 16, Ui.Muted)); return;
         }
-        float scale = Math.Min(560f / projection.Width, DetailImageHeight / projection.Height);
-        var size = new Vector2(projection.Width * scale, projection.Height * scale);
+        if (!WorldMapLocalZoom.TryLayout(projection, 560, DetailImageHeight, _localZoomStep, out var layout)) return;
+        long generation = _state.ViewGeneration;
+        var zoomBar = Ui.Row(_content);
+        var zoomOut = Ui.Button("−", () => { if (!Current(generation)) return; _localZoomStep = WorldMapLocalZoom.Shift(_localZoomStep, -1); BuildWindow(); });
+        zoomOut.Name = "WorldMapLocalZoomOut"; zoomOut.Disabled = _localZoomStep <= 0; zoomBar.AddChild(zoomOut);
+        var zoomLabel = Ui.Label($"底图 {100 + _localZoomStep * 10}%", 16, Ui.Muted);
+        zoomLabel.TooltipText = "NEW：相对适配尺寸放大，保留原图逻辑比例和坐标。重新选择地图或打开窗口恢复适配；不改变移动或传送规则。";
+        zoomBar.AddChild(zoomLabel);
+        var zoomIn = Ui.Button("＋", () => { if (!Current(generation)) return; _localZoomStep = WorldMapLocalZoom.Shift(_localZoomStep, 1); BuildWindow(); });
+        zoomIn.Name = "WorldMapLocalZoomIn"; zoomIn.Disabled = _localZoomStep >= WorldMapLocalZoom.MaxStep; zoomBar.AddChild(zoomIn);
+        var fit = Ui.Button("适配", () => { if (!Current(generation)) return; _localZoomStep = 0; BuildWindow(); });
+        fit.Name = "WorldMapLocalZoomFit"; fit.Disabled = _localZoomStep == 0; zoomBar.AddChild(fit);
+        // Bound the image viewport; enlarged canvas dimensions must not become
+        // the detail body's minimum dimensions. Lists remain outside this viewport.
+        var imageScroll = new ScrollContainer { Name = "WorldMapLocalImageScroll",
+            CustomMinimumSize = new(0, (float)layout.ViewportHeight), SizeFlagsHorizontal = SizeFlags.ExpandFill,
+            HorizontalScrollMode = ScrollContainer.ScrollMode.Auto, VerticalScrollMode = ScrollContainer.ScrollMode.Auto,
+            MouseFilter = MouseFilterEnum.Stop, MouseForcePassScrollEvents = false };
+        _content.AddChild(imageScroll);
+        var size = new Vector2((float)layout.CanvasWidth, (float)layout.CanvasHeight);
         _detailImageMap = projection; _detailImageSize = size;
-        var holder = new Control { Name = "WorldMapLocalCanvas", CustomMinimumSize = new(size.X, size.Y), MouseFilter = MouseFilterEnum.Ignore }; _content.AddChild(holder);
+        var holder = new Control { Name = "WorldMapLocalCanvas", CustomMinimumSize = size, MouseFilter = MouseFilterEnum.Ignore }; imageScroll.AddChild(holder);
         holder.AddChild(new TextureRect { Texture = image, Size = size, ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.Scale, MouseFilter = MouseFilterEnum.Ignore });
         Vector2? Point(double x, double z) => !double.IsFinite(x) || !double.IsFinite(z) || x < projection.MinX || x > projection.MaxX || z < projection.MinZ || z > projection.MaxZ
             ? null : new((float)((x - projection.MinX) / (projection.MaxX - projection.MinX) * size.X), (float)((1 - (z - projection.MinZ) / (projection.MaxZ - projection.MinZ)) * size.Y));
