@@ -33,7 +33,8 @@ public sealed class Deployment {
    foreach(var key in new[]{"questRepeatType","questRepeatMax","questSameAsID","questTimeMax","questLimitMapType","questLimitMapID","questReferActvt"})if(N(key)!=0)throw new InvalidDataException("unsupported_mode");
    bool Hook(JsonElement e)=>e.ValueKind!=JsonValueKind.Null && (!Empty(e.GetProperty("scriptIDs")) || !Empty(e.GetProperty("scriptArgs")));
    foreach(var key in new[]{"questReqExtra","questInitExtra","questRewardExtra","questSubmitTest","questSubmitRevise","questWatchPlay"})if(Hook(q.GetProperty(key)))throw new InvalidDataException("unknown_script");
-   if(q.GetProperty("questScripts").ValueKind==JsonValueKind.Array && q.GetProperty("questScripts").EnumerateArray().Any(Hook))throw new InvalidDataException("unknown_script");
+   var scripts=q.GetProperty("questScripts");
+   if(scripts.ValueKind is not (JsonValueKind.Null or JsonValueKind.Array) || scripts.ValueKind==JsonValueKind.Array && scripts.EnumerateArray().Any(Hook))throw new InvalidDataException("unknown_script");
    // NEW reviewed flags: watch/capacity display flags only, everything else false.
    foreach(var flag in q.GetProperty("questFlags").EnumerateObject())if(flag.Value.GetBoolean() && flag.Name is not ("isWatchStatus" or "isCantAcceptFullable" or "isCantSubmitFullable"))throw new InvalidDataException("unknown_flag");
    var question=q.GetProperty("questReqQuestion");if(question.GetProperty("questionId").GetUInt32()!=0 || question.GetProperty("optionId").GetUInt32()>1)throw new InvalidDataException("question_gate_unknown");
