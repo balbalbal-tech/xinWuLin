@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../core/SourceAlignedDamage.csproj" />
+    <Compile Include="../../Online/Training/TrainingArithmetic.cs" Link="Reference/TrainingArithmetic.cs" />
+    <Compile Include="../../../server/GS/EquipmentAttackSource/Recovered_EquipmentAttackSource.cs" Link="Reference/Recovered_EquipmentAttackSource.cs" />
+  </ItemGroup>
+</Project>
