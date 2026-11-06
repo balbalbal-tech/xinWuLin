@@ -233,7 +233,7 @@ public partial class ConfiguredWorldMapView : Control
             var row = new HBoxContainer(); portalRows.AddChild(row);
             row.AddChild(Icon("icon_chuansong", new(24, 24)));
             var label = Ui.Wrap($"{portal.Name} → {catalog.Find(portal.TargetMapId)?.Name}\nX {Number(portal.X)} / Z {Number(portal.Z)} · {portal.Provenance}" +
-                (!portal.Available ? " · 当前不可用：" + portal.AvailabilityCode : ""), 17);
+                (!portal.Available ? " · " + Jianxia2.Client.Business.ConfiguredWorld.NewConfiguredPortalFeedback.Blocked(portal.AvailabilityCode) : ""), 17);
             row.AddChild(label);
             var action = Ui.Button(selected.Id == _state.CurrentMapId ? "前往传送NPC" : "需先到达此图", () =>
             {
@@ -242,7 +242,9 @@ public partial class ConfiguredWorldMapView : Control
                     PortalWalkRequested?.Invoke(request);
             });
             action.Name = "WorldMapPortal_" + portal.SpawnId; action.Disabled = !ExperimentalPortalAllowed(portal) || selected.Id != _state.CurrentMapId || !portal.Available;
-            action.TooltipText = "请求步行至本图传送NPC。地图切换仍需服务器验证；不是远程传送。"; row.AddChild(action);
+            action.TooltipText = !portal.Available
+                ? Jianxia2.Client.Business.ConfiguredWorld.NewConfiguredPortalFeedback.Blocked(portal.AvailabilityCode) + "\n诊断码：" + portal.AvailabilityCode
+                : "请求步行至本图传送NPC。地图切换仍需服务器验证；不是远程传送。"; row.AddChild(action);
         }
         var pages = Ui.Row(_content); int pageCount = Math.Max(1, (npcs.Length + NpcPageSize - 1) / NpcPageSize); _npcPage = Math.Clamp(_npcPage, 0, pageCount - 1);
         pages.AddChild(Ui.Label($"NPC / 怪物配置  {_npcPage + 1}/{pageCount}", 18, Ui.Gold));
