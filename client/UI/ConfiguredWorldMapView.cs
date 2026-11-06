@@ -36,6 +36,7 @@ public partial class ConfiguredWorldMapView : Control
     private int _npcPage;
     private int _localZoomStep;
     private string _npcQuery = "";
+    private WorldMapEntityKind _npcKind = WorldMapEntityKind.All;
     private long _npcRowsGeneration;
     private const int NpcPageSize = 60;
     private const string WorldTexturePath = "res://assets/ui/source/worldmap/world.png";
@@ -94,7 +95,7 @@ public partial class ConfiguredWorldMapView : Control
     {
         if (IsOpen) return true;
         if (!_state.Open()) return false;
-        _detail = false; _npcPage = 0; _localZoomStep = 0; _npcQuery = ""; Visible = true; BuildWindow(); OpenChanged?.Invoke(true); return true;
+        _detail = false; _npcPage = 0; _localZoomStep = 0; _npcQuery = ""; _npcKind = WorldMapEntityKind.All; Visible = true; BuildWindow(); OpenChanged?.Invoke(true); return true;
     }
     public void Close()
     {
@@ -186,7 +187,7 @@ public partial class ConfiguredWorldMapView : Control
     {
         if(!ExperimentalMapAllowed(id))return;
         if (!_state.Select(id)) return;
-        _detail = true; _npcPage = 0; _localZoomStep = 0; _npcQuery = ""; BuildWindow();
+        _detail = true; _npcPage = 0; _localZoomStep = 0; _npcQuery = ""; _npcKind = WorldMapEntityKind.All; BuildWindow();
     }
     private void BuildWorld()
     {
@@ -261,7 +262,14 @@ public partial class ConfiguredWorldMapView : Control
         var npcSearch = Ui.Input("筛选实体名称或出生点ID"); _npcSearch = npcSearch;
         npcSearch.Name = "WorldMapEntitySearch"; npcSearch.MaxLength = 64; npcSearch.Text = _npcQuery;
         npcSearch.TooltipText = "NEW：仅筛当前图配置列表，按名称或出生点ID匹配；不改变底图标记、传送入口或动作权限。";
-        _content.AddChild(npcSearch);
+        var npcSearchRow = Ui.Row(_content); npcSearch.SizeFlagsHorizontal = SizeFlags.ExpandFill; npcSearchRow.AddChild(npcSearch);
+        var npcKind = new OptionButton { Name = "WorldMapEntityKind", CustomMinimumSize = new(110, 0),
+            TooltipText = "NEW：按配置中的来源NPC、怪物或其他标记筛选；不等同原版精选列表，不改变图点或动作权限。" };
+        npcKind.AddItem("全部配置", (int)WorldMapEntityKind.All);
+        npcKind.AddItem("来源NPC", (int)WorldMapEntityKind.SourceNpc);
+        npcKind.AddItem("怪物", (int)WorldMapEntityKind.Monster);
+        npcKind.AddItem("其他配置", (int)WorldMapEntityKind.Other);
+        npcKind.Select((int)_npcKind); npcSearchRow.AddChild(npcKind);
         var npcResults = new VBoxContainer { Name = "WorldMapEntityResults", SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill };
         _content.AddChild(npcResults);
         void FillNpcResults()
@@ -271,7 +279,7 @@ public partial class ConfiguredWorldMapView : Control
             // index against newly filtered rows, even when the same numeric index exists.
             long rowsGeneration = ++_npcRowsGeneration;
             Ui.Clear(npcResults);
-            var filtered = WorldMapEntitySearch.Find(catalog, selected.Id, _npcQuery);
+            var filtered = WorldMapEntitySearch.Find(catalog, selected.Id, _npcQuery, _npcKind);
             int pageCount = Math.Max(1, (filtered.Count + NpcPageSize - 1) / NpcPageSize);
             _npcPage = Math.Clamp(_npcPage, 0, pageCount - 1);
             bool CurrentRows() => Current(generation) && rowsGeneration == _npcRowsGeneration;
@@ -308,6 +316,11 @@ public partial class ConfiguredWorldMapView : Control
                 ? "此地图暂无已导入实体配置；不代表原版地图没有实体。"
                 : "未找到匹配配置；清空筛选可查看全部。" );
         }
+        npcKind.ItemSelected += index =>
+        {
+            if (!Current(generation) || index < 0 || index > 3) return;
+            _npcKind = (WorldMapEntityKind)index; _npcPage = 0; FillNpcResults();
+        };
         npcSearch.TextChanged += text =>
         {
             if (!Current(generation)) return;
