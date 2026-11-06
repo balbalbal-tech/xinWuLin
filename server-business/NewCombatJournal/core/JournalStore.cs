@@ -20,7 +20,7 @@ public sealed class JournalStore
     public string StorePath => root;
     public JournalDefinition Definition => manifest.Definition;
     private JournalStore(string path, Manifest value, string hash) { root=path;manifest=value;manifestHash=hash; }
-    private sealed record Recovery(TestArena Arena, string LastFileHash, int PendingCount);
+    private sealed record Recovery(TestArena Arena, string LastFileHash, int PendingCount, AttackReceipt? RequestedReceipt);
 
     public static JournalOpenResult CreateNew(string existingParent, JournalDefinition definition)
     {
@@ -73,6 +73,20 @@ public sealed class JournalStore
         catch(Exception e) when(Handled(e)){return new(false,Code(e,"read_failed"),null);}
     }
 
+    // Verified historical lookup, with the current snapshot from the same recovered prefix.
+    // Absence is only a fact about this NEW journal; it is not authority to act or import data.
+    public JournalReceiptReadResult ReadReceipt(Guid commandId)
+    {
+        if(commandId==Guid.Empty)return new(false,"command_id_required",null,null);
+        try
+        {
+            using var locked=AcquireWriter(root);Recovery current=Recover(commandId);
+            AttackReceipt? receipt=current.RequestedReceipt;
+            return new(true,receipt is null?"verified_receipt_absent":"verified_historical_receipt",receipt,current.Arena.ReadSnapshot());
+        }
+        catch(Exception e) when(Handled(e)){return new(false,Code(e,"receipt_read_failed"),null,null);}
+    }
+
     public JournalAttackResult Attack(AttackCommand? command)
     {
         bool publicationAttempted=false;
@@ -105,7 +119,7 @@ public sealed class JournalStore
         }
     }
 
-    private Recovery Recover()
+    private Recovery Recover(Guid? requestedCommand=null)
     {
         RequireStoreDirectory(root);
         byte[] currentManifest=ReadBounded(Path.Combine(root,"manifest.json"),MaximumManifestBytes);
@@ -129,7 +143,7 @@ public sealed class JournalStore
                 revision<1||revision>manifest.Definition.ReceiptLimit)throw new JournalFailure("unexpected_journal_entry");
             commits.Add(revision,file);
         }
-        string previous=manifestHash;long expected=1;
+        string previous=manifestHash;long expected=1;AttackReceipt? requestedReceipt=null;
         foreach(var entry in commits)
         {
             if(entry.Key!=expected)throw new JournalFailure("journal_revision_gap");
@@ -145,9 +159,10 @@ public sealed class JournalStore
             if(!JournalCodec.Encode(replay.Receipt).AsSpan().SequenceEqual(JournalCodec.Encode(p.Receipt))||
                 !JournalCodec.Encode(arena.ReadSnapshot()).AsSpan().SequenceEqual(JournalCodec.Encode(p.After)))
                 throw new JournalFailure("journal_replay_result_mismatch");
+            if(requestedCommand==p.Command.CommandId)requestedReceipt=replay.Receipt;
             previous=JournalCodec.Hash(raw);expected++;
         }
-        return new(arena,previous,pending);
+        return new(arena,previous,pending,requestedReceipt);
     }
 
     private static TestArena BuildArena(JournalDefinition d)

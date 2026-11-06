@@ -10,6 +10,7 @@ public sealed record JournalDefinition(Guid ScenarioId, Guid FirstId, int FirstL
 public enum JournalOutcome { Rejected, LockUnavailable, Committed, Replay, OutcomeUnknown }
 public sealed record JournalOpenResult(bool Accepted, string Code, JournalStore? Store, ArenaSnapshot? Snapshot);
 public sealed record JournalReadResult(bool Accepted, string Code, ArenaSnapshot? Snapshot);
+public sealed record JournalReceiptReadResult(bool Accepted, string Code, AttackReceipt? Receipt, ArenaSnapshot? Snapshot);
 public sealed record JournalAttackResult(JournalOutcome Outcome, string Code, AttackReceipt? Receipt, ArenaSnapshot? Snapshot)
 { public bool Accepted => Outcome is JournalOutcome.Committed or JournalOutcome.Replay; }
 
