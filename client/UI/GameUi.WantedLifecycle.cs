@@ -134,11 +134,20 @@ public partial class GameUi
             WantedLifecycleInventoryText = $"实有物品 · 空格 {state.FreeCells} · 负重 {state.CurrentWeight}/{state.MaxWeight}\n" +
                 (state.InventoryItems.Count == 0 ? "服务器当前实有物品为空" : string.Join("\n", state.InventoryItems.Select(item =>
                     $"{item.Name} × {item.Quantity} · ({item.Genre},{item.Detail},{item.Particular}) · 原始标志 {item.RawStatus}")));
-            string operation = reply.RequestOpcode == WantedLifecycleOp.Changed ? "服务器自动更新" :
-                reply.RequestOpcode is WantedLifecycleOp.Open or WantedLifecycleOp.Choose ? "捕头源脚本" : "服务器状态/会话";
-            WantedLifecycleResultText = $"{operation}：{(reply.ScriptSucceeded ? "已确认" : "未完成")} · {reply.Code}\n" +
-                (reply.ScriptSucceeded ? "" : "显示服务器实际执行前缀；不能视为任务已全部完成。\n") +
-                $"保存：{(reply.Saved ? "服务器已确认" : "尚未确认，请刷新实际状态")}";
+            string saved = $"保存：{(reply.Saved ? "服务器已确认" : "尚未确认，请刷新实际状态")}";
+            if (reply.RequestOpcode == WantedLifecycleOp.StateRequest)
+                WantedLifecycleResultText = $"服务器状态刷新 · {reply.Code}\n" +
+                    $"档案中的脚本完成记录：{(reply.ScriptSucceeded ? "已确认" : "尚未确认")}；刷新不重新执行脚本。\n" + saved;
+            else if (reply.RequestOpcode == WantedLifecycleOp.Close)
+                WantedLifecycleResultText = $"关闭捕头会话回复：{(reply.ScriptSucceeded ? "已确认" : "尚未确认")} · {reply.Code}\n" +
+                    "关闭会话不等于取消任务。\n" + saved;
+            else
+            {
+                string operation = reply.RequestOpcode == WantedLifecycleOp.Changed ? "服务器自动更新" :
+                    reply.RequestOpcode is WantedLifecycleOp.Open or WantedLifecycleOp.Choose ? "捕头源脚本" : "服务器状态/会话";
+                WantedLifecycleResultText = $"{operation}：{(reply.ScriptSucceeded ? "已确认" : "未完成")} · {reply.Code}\n" +
+                    (reply.ScriptSucceeded ? "" : "服务器未确认本次操作完成；已有记录不代表任务已全部完成。\n") + saved;
+            }
         }
         var eventOwner = (reply.CharacterId, reply.Generation, reply.ProfileGeneration);
         if (_wantedLifecycleEventOwner != eventOwner)
