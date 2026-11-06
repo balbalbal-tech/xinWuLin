@@ -31,7 +31,12 @@ public sealed class Deployment {
    bool Empty(JsonElement e)=>e.ValueKind==JsonValueKind.Null || (e.ValueKind==JsonValueKind.Array && e.GetArrayLength()==0);
    foreach(var key in new[]{"questReqItems","questInitItems","questRewardItems","questReqCheques","questInitCheques"})if(!Empty(q.GetProperty(key)))throw new InvalidDataException("unsupported_inventory_cheque");
    foreach(var key in new[]{"questRepeatType","questRepeatMax","questSameAsID","questTimeMax","questLimitMapType","questLimitMapID","questReferActvt"})if(N(key)!=0)throw new InvalidDataException("unsupported_mode");
-   bool Hook(JsonElement e)=>e.ValueKind!=JsonValueKind.Null && (!Empty(e.GetProperty("scriptIDs")) || !Empty(e.GetProperty("scriptArgs")));
+   bool Hook(JsonElement e) {
+    if(e.ValueKind==JsonValueKind.Null)return false;
+    // NEW fail-closed loader schema: never ignore unknown or duplicate Hook fields.
+    if(e.ValueKind!=JsonValueKind.Object || e.EnumerateObject().Count()!=2 || string.Join("|",e.EnumerateObject().Select(p=>p.Name).Order(StringComparer.Ordinal))!="scriptArgs|scriptIDs")return true;
+    return !Empty(e.GetProperty("scriptIDs")) || !Empty(e.GetProperty("scriptArgs"));
+   }
    foreach(var key in new[]{"questReqExtra","questInitExtra","questRewardExtra","questSubmitTest","questSubmitRevise","questWatchPlay"})if(Hook(q.GetProperty(key)))throw new InvalidDataException("unknown_script");
    var scripts=q.GetProperty("questScripts");
    if(scripts.ValueKind is not (JsonValueKind.Null or JsonValueKind.Array) || scripts.ValueKind==JsonValueKind.Array && scripts.EnumerateArray().Any(Hook))throw new InvalidDataException("unknown_script");
