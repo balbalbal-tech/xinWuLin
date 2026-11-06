@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><AssemblyName>NewCombatWorldClientApp</AssemblyName><TargetFramework>net8.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../core/NewCombatWorldClient.csproj" /><ProjectReference Include="../../NewCombatWorldProcess/app/App.csproj" ReferenceOutputAssembly="false" /></ItemGroup>
+</Project>
