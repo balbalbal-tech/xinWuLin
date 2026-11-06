@@ -12,6 +12,7 @@ public partial class MobileCombatHudHint : Control
     private Label _text = null!;
     private string _raw = "";
     private bool _dirty = true, _fits;
+    private bool _applicationFocused = true, _windowFocused = true;
     private double _elapsed;
     private Vector2 _viewportSize;
 
@@ -33,13 +34,26 @@ public partial class MobileCombatHudHint : Control
         if (retire || raw.Length == 0) Retire();
     }
 
-    private void Retire() { _elapsed = 0; _panel.Hide(); }
+    private void Retire() { _elapsed = 0; _panel?.Hide(); }
+
+    public override void _Notification(int what)
+    {
+        // Focus may change before Ready, and viewport hover can remain cached
+        // while backgrounded. Each independent boundary must return first.
+        switch (what)
+        {
+            case (int)NotificationApplicationFocusOut: _applicationFocused = false; Retire(); break;
+            case (int)NotificationApplicationFocusIn: _applicationFocused = true; Retire(); break;
+            case (int)NotificationWMWindowFocusOut: _windowFocused = false; Retire(); break;
+            case (int)NotificationWMWindowFocusIn: _windowFocused = true; Retire(); break;
+        }
+    }
 
     public override void _Process(double delta)
     {
         var viewport = GetViewport(); var bounds = viewport.GetVisibleRect();
         if (bounds.Size != _viewportSize) { _viewportSize = bounds.Size; _dirty = true; Retire(); }
-        if (PresentationBlocked?.Invoke() == true || _raw.Length == 0 || !IsVisibleInTree() || (_button.Disabled && !ShowWhenDisabled) ||
+        if (!_applicationFocused || !_windowFocused || PresentationBlocked?.Invoke() == true || _raw.Length == 0 || !IsVisibleInTree() || (_button.Disabled && !ShowWhenDisabled) ||
             _button.IsQueuedForDeletion() || !ReferenceEquals(viewport.GuiGetHoveredControl(), _button) || !PointerInsideCurrentOwner(viewport.GetMousePosition()))
         { Retire(); return; }
         _elapsed += delta;
