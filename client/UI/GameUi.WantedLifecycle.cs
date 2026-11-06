@@ -63,6 +63,25 @@ public partial class GameUi
         if (_wantedLifecycleRefresh is not null && GodotObject.IsInstanceValid(_wantedLifecycleRefresh)) _wantedLifecycleRefresh.Disabled = busy;
         SetWantedControls(false, busy);
     }
+    private static string WantedLifecycleStageText(string? stage)
+    {
+        string? description = stage switch
+        {
+            "idle" => "空闲",
+            "ready" => "已记录就绪状态，后续操作待确认",
+            "accepting" => "接取流程处理中",
+            "waiting-arrival" => "等待到达目标地图",
+            "spawn-unsupported" => "暂不支持创建目标",
+            "cancelled" => "服务器记录为已取消",
+            "expired" => "服务器记录为已超时",
+            "completed" => "服务器记录为已完成",
+            "interrupted" => "调用未完整完成",
+            "world-active" => "已记录目标创建",
+            _ => null
+        };
+        return string.IsNullOrEmpty(stage) ? "服务器未提供阶段" :
+            (description ?? "未知阶段") + "（" + stage + "）";
+    }
     private static string WantedLifecycleAvailabilityText(WantedLifecycleStateView state)
     {
         if (state.CanOpen) return state.AvailabilityCode == "" ?
@@ -104,7 +123,7 @@ public partial class GameUi
         else
         {
             WantedLifecycleStateText = $"{_wantedActorName} · 现金 {state.Cash} · 声望 {state.Reputation}\n" +
-                $"任务状态：{state.Stage} · 档案代次 {state.ProfileGeneration} · 版本 {state.Revision}\n" +
+                $"任务状态：{WantedLifecycleStageText(state.Stage)} · 档案代次 {state.ProfileGeneration} · 版本 {state.Revision}\n" +
                 string.Join(" · ", state.Tasks.OrderBy(task => task.Key).Select(task => $"任务{task.Key}={task.Value}")) +
                 $"\n{WantedLifecycleAvailabilityText(state)}\n档案依据：{state.Provenance}\n未完成调用：{(state.PendingEntry.Length == 0 ? "无" : state.PendingEntry)}";
             WantedLifecycleSelectionText = state.Selection is { } selected ?
