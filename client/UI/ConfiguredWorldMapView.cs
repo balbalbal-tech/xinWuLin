@@ -314,7 +314,7 @@ public partial class ConfiguredWorldMapView : Control
             };
             if (visibleNpcs.Length == 0) npcList.AddItem(npcs.Length == 0
                 ? "此地图暂无已导入实体配置；不代表原版地图没有实体。"
-                : "未找到匹配配置；清空筛选可查看全部。" );
+                : "未找到匹配配置；可清空输入并选择“全部配置”。" );
         }
         npcKind.ItemSelected += index =>
         {
