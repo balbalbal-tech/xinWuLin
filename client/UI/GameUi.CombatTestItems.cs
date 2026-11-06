@@ -14,6 +14,7 @@ public partial class GameUi
     private long _combatItemsEpoch;
     private int _combatItemsPage;
     private bool _combatItemsBusy;
+    private Button? _combatItemsNext,_combatItemsPrevious;
     public bool CombatTestItemsOpen=>GodotObject.IsInstanceValid(this)&&!IsQueuedForDeletion()&&Page=="adventure"&&_section=="combat-test-items"&&
         _modal is{} modal&&GodotObject.IsInstanceValid(modal)&&!modal.IsQueuedForDeletion()&&ModalOpen&&
         _combatItemsPanel is{} panel&&GodotObject.IsInstanceValid(panel)&&!panel.IsQueuedForDeletion()&&ReferenceEquals(panel,_sourcePanel);
@@ -32,7 +33,7 @@ public partial class GameUi
     public void ResetCombatTestItems()
     {
         bool close=CombatTestItemsOpen;
-        _combatItemsEpoch++;_combatItemsState=null;_combatItemsPanel=null;_combatItemsButtons.Clear();_combatItemsTipButtons.Clear();_combatItemsTipItem=null;_combatItemsBusy=false;
+        _combatItemsEpoch++;_combatItemsState=null;_combatItemsPanel=null;_combatItemsButtons.Clear();_combatItemsTipButtons.Clear();_combatItemsTipItem=null;_combatItemsBusy=false;_combatItemsNext=null;_combatItemsPrevious=null;
         if(close)CloseModal();
     }
     public void ShowCombatTestItems(CombatTestState state)
@@ -59,6 +60,14 @@ public partial class GameUi
         bool allowed=!busy&&CombatTestItemsOpen&&_sourceItemTip is{} tip&&GodotObject.IsInstanceValid(tip)&&!tip.IsQueuedForDeletion()&&
             _combatItemsState is{} state&&_combatItemsTipItem is{} item&&state.Items.Contains(item)&&
             CombatTestItemGate.TryIntent(state,item.InstanceId,item.Generation,CombatTestItemGate.Action(item),DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),out _,out reason);
+        void PageButton(Button? button,bool edge,string ready,string boundary)
+        {
+            if(button is null||!GodotObject.IsInstanceValid(button)||button.IsQueuedForDeletion())return;
+            button.Disabled=busy||edge;
+            RefreshMobileCombatLiveHudHint(button,busy?"当前背包暂不可翻页，请等待状态确认。":edge?boundary:ready);
+        }
+        PageButton(_combatItemsNext,_combatItemsPage>=1,"下一页：扩展格61–64","已是末页：扩展格61–64");
+        PageButton(_combatItemsPrevious,_combatItemsPage<=0,"上一页：扩展格31–60","已是第一页：扩展格31–60");
         foreach(var button in _combatItemsTipButtons)if(GodotObject.IsInstanceValid(button)&&!button.IsQueuedForDeletion())
         {
             button.Disabled=!allowed;
@@ -70,7 +79,7 @@ public partial class GameUi
     private void RenderCombatTestItems()
     {
         if(_combatItemsState is not{} state)return;
-        long epoch=++_combatItemsEpoch;_combatItemsButtons.Clear();_combatItemsTipButtons.Clear();_combatItemsTipItem=null;
+        long epoch=++_combatItemsEpoch;_combatItemsButtons.Clear();_combatItemsTipButtons.Clear();_combatItemsTipItem=null;_combatItemsNext=null;_combatItemsPrevious=null;
         var panel=OpenRetainedPanel("LegacyRoleBagForm","combat-test-items",exclusiveTextureLifetime:true);_combatItemsPanel=panel;
         foreach(var (_,button) in panel.Buttons()){button.Disabled=true;button.TooltipText="此原入口未接测试服务";}
         foreach(string name in new[]{"$CloseBtn","$closeBtn"})foreach(var close in panel.Objects(name))foreach(var button in CombatItemButtons(close))
@@ -94,8 +103,10 @@ public partial class GameUi
         }
         panel.SetText("$pageLbl",(_combatItemsPage+1).ToString());
         void Page(int value){if(!CombatItemUiCurrent(panel,epoch)||_combatItemsBusy)return;_combatItemsPage=value;RenderCombatTestItems();}
-        var next=panel.Bind("$pageNext",()=>Page(1),"CombatTestBagNext");if(next is not null)next.Disabled=_combatItemsPage>=1;
-        var previous=panel.Bind("$pagePervious",()=>Page(0),"CombatTestBagPrevious");if(previous is not null)previous.Disabled=_combatItemsPage<=0;
+        _combatItemsNext=panel.Bind("$pageNext",()=>Page(1),"CombatTestBagNext");
+        _combatItemsPrevious=panel.Bind("$pagePervious",()=>Page(0),"CombatTestBagPrevious");
+        foreach(var button in new[]{_combatItemsNext,_combatItemsPrevious})if(button is not null)
+            RefreshMobileCombatLiveHudHint(button,"",presentationBlocked:()=>!CombatItemUiCurrent(panel,epoch),showWhenDisabled:true);
         // NEW GS test slots are explicitly projected onto the original controls.
         // Slot3 shoes uses the authored trousers control. Verified original icon
         // presentation is separate from server item identity and actor models.
