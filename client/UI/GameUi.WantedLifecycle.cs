@@ -41,6 +41,10 @@ public partial class GameUi
         var right = Ui.Column(Ui.Panel(_page, new(500, 20), new(916, 860)), 8);
         var scroll = new ScrollContainer { SizeFlagsVertical = SizeFlags.ExpandFill, HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
         right.AddChild(scroll); var content = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill }; scroll.AddChild(content);
+        var rules = Ui.Wrap("接取规则：角色至少70级；时段01:01–23:59。每日20次按完成计数，接取冷却由服务器按1秒计算。\n" +
+            "时段与日界使用服务器档案的固定时差，不按本机时区。当前新增1800秒墙钟计时，离线继续；实际资格与截止以服务器回复为准。\n" +
+            "关闭对话不等于取消任务；取消须选择捕头的取消选项并确认。", 17, Ui.Muted);
+        rules.Name = "WantedLifecycleRules"; content.AddChild(rules);
         _wantedLifecycleState = Ui.Wrap("角色任务：等待服务器确认", 19); content.AddChild(_wantedLifecycleState);
         _wantedLifecycleSelection = Ui.Wrap("目标选择与计时：等待服务器确认", 18); content.AddChild(_wantedLifecycleSelection);
         _wantedLifecycleInventory = Ui.Wrap("实有物品：等待服务器确认", 18); content.AddChild(_wantedLifecycleInventory);
