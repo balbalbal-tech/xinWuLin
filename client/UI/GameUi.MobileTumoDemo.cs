@@ -148,7 +148,10 @@ public partial class GameUi
     {
         if (MobileTumoDemoOpen) { CloseMobileTumoDemo(); return true; }
         if (Page != "adventure" || ModalOpen || TextFocused || _mobileTumoOwner is not { } owner || _mobileTumoView is null) return false;
+        long epoch = _mobileTumoEpoch;
         MobileTumoDemoRefreshRequested?.Invoke(); // Explicit K/open read; no timer or retry.
+        // A synchronous refresh callback can retire this owner or open another UI.
+        if (!TumoOwnerCurrent(owner, epoch) || ModalOpen || TextFocused) return false;
         var panel = OpenRetainedPanel("LegacySkillForm", "mobile-tumo-demo", exclusiveTextureLifetime: true);
         _mobileTumoPanel = panel; panel.SetLegacyLayerOffset(1500);
         foreach (var (_, button) in panel.Buttons()) button.Disabled = true;
@@ -162,7 +165,6 @@ public partial class GameUi
         var scroll = panel.MakePanelScroll(list, "MobileTumoDemoSkillScroll") ?? throw new InvalidDataException("tumo_demo_list_clip_missing");
         _mobileBladeScroll = scroll;
         BindMobileRootSkillScrollCancellation(panel, scroll);
-        long epoch = _mobileTumoEpoch;
         MobileCombatSkillSlider.Bind(panel, basic, list, scroll,
             () => TumoOwnerCurrent(owner, epoch) && MobileTumoDemoOpen && ReferenceEquals(panel, _mobileTumoPanel), () => _mobileTumoEpoch);
         CreateMobileBladeGasRefill(panel, basic, owner, epoch);
