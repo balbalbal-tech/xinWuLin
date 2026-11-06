@@ -48,16 +48,23 @@ public sealed class WorldMapCatalog
                 .GroupBy(p => p.SourceMapId).ToDictionary(g => g.Key, g => g.ToArray()));
     }
     public WorldMapCatalogMap? Find(uint id) => _maps.GetValueOrDefault(id);
+    // Parse the existing explicit lookup syntax for read-only presentation.
+    // Returning a query neither selects an entity nor grants an action.
+    public static bool TryGetEntityQuery(string? text, out string entityQuery)
+    {
+        string query = text?.Trim() ?? "";
+        int prefix = query.StartsWith("实体:", StringComparison.Ordinal) || query.StartsWith("实体：", StringComparison.Ordinal) ? 3 :
+            query.StartsWith("entity:", StringComparison.OrdinalIgnoreCase) ? 7 : 0;
+        entityQuery = prefix == 0 ? "" : query[prefix..].Trim();
+        return prefix != 0;
+    }
     public IEnumerable<WorldMapCatalogMap> Search(string? text)
     {
         string query = text?.Trim() ?? "";
         // NEW explicit entity lookup only filters the existing map directory.
         // It neither selects a spawn nor grants movement or travel admission.
-        int prefix = query.StartsWith("实体:", StringComparison.Ordinal) || query.StartsWith("实体：", StringComparison.Ordinal) ? 3 :
-            query.StartsWith("entity:", StringComparison.OrdinalIgnoreCase) ? 7 : 0;
-        if (prefix != 0)
+        if (TryGetEntityQuery(query, out string entityQuery))
         {
-            string entityQuery = query[prefix..].Trim();
             bool numericQuery = entityQuery.Length > 0 && entityQuery.All(char.IsAsciiDigit);
             var mapIds = Npcs.Where(x => entityQuery.Length == 0 || x.Name.Contains(entityQuery, StringComparison.OrdinalIgnoreCase) ||
                 (numericQuery && x.SpawnId.ToString(System.Globalization.CultureInfo.InvariantCulture).Contains(entityQuery, StringComparison.Ordinal)))

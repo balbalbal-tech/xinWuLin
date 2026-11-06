@@ -169,10 +169,12 @@ public partial class ConfiguredWorldMapView : Control
         // Search replaces only these rows, not the entire map window. Retire
         // queued callbacks from removed rows without invalidating other controls.
         long rowsGeneration = ++_mapRowsGeneration;
-        foreach (var map in catalog.Search(_search?.Text))
+        string? search = _search?.Text;
+        string? detailQuery = WorldMapCatalog.TryGetEntityQuery(search, out string entityQuery) ? entityQuery : null;
+        foreach (var map in catalog.Search(search))
         {
             var button = Ui.Button((map.Id == _state.CurrentMapId ? "● " : "") + map.Name + "  [" + map.Id + "]",
-                () => { if (Current(generation) && rowsGeneration == _mapRowsGeneration) Select(map.Id); }, new(214, 40));
+                () => { if (Current(generation) && rowsGeneration == _mapRowsGeneration) SelectDetail(map.Id, detailQuery); }, new(214, 40));
             button.Disabled=!ExperimentalMapAllowed(map.Id);
             button.Name = "WorldMapSelect_" + map.Id; button.Alignment = HorizontalAlignment.Left;
             button.ClipText = true; button.TooltipText = button.Disabled?_experimentalMapReason:map.Name + " · " + Availability(map.Availability); button.AddThemeFontSizeOverride("font_size", 18);
@@ -183,11 +185,12 @@ public partial class ConfiguredWorldMapView : Control
         }
         if (_mapRows.GetChildCount() == 0) _mapRows.AddChild(Ui.Label("未找到匹配地图", 17, Ui.Muted));
     }
-    private void Select(uint id)
+    private void Select(uint id) => SelectDetail(id, null);
+    private void SelectDetail(uint id, string? detailQuery)
     {
         if(!ExperimentalMapAllowed(id))return;
         if (!_state.Select(id)) return;
-        _detail = true; _npcPage = 0; _localZoomStep = 0; _npcQuery = ""; _npcKind = WorldMapEntityKind.All; BuildWindow();
+        _detail = true; _npcPage = 0; _localZoomStep = 0; _npcQuery = detailQuery ?? ""; _npcKind = WorldMapEntityKind.All; BuildWindow();
     }
     private void BuildWorld()
     {
