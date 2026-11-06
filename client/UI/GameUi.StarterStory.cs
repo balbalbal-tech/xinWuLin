@@ -236,6 +236,11 @@ public partial class GameUi
     {
         if (_sourceItemTip is not null && GodotObject.IsInstanceValid(_sourceItemTip)) _sourceItemTip.QueueFree();
         var tip = SourcePrefabView.Create(_modal, "LegacyItemTips"); _sourceItemTip = tip; tip.ShowRoot(); tip.SetLegacyLayerOffset(1500); tip.MouseFilter = MouseFilterEnum.Stop;
+        bool TipCurrent() => _section=="starter-inventory"&&ModalOpen&&ReferenceEquals(context,_starterInventoryContext)&&
+            ReferenceEquals(tip,_sourceItemTip)&&GodotObject.IsInstanceValid(tip)&&!tip.IsQueuedForDeletion()&&tip.IsVisibleInTree();
+        var back=tip.Bind("$closeBg",()=>{if(!TipCurrent())return;_sourceItemTip=null;tip.QueueFree();},"StarterItemDetailsBack")
+            ??throw new InvalidDataException("starter_source_item_close");
+        back.Disabled=false;back.TooltipText="返回背包（不使用或变更物品）";
         tip.SetText("$itemName", item.Name); tip.SetText("$itemClass", item.Genre == 0 ? "装备" : item.Genre == 1 ? "药品" : "物品"); tip.SetText("$itemDurable", "—"); tip.SetText("$itemCount_Bag", (item.BagCell >= 0 ? item.Quantity : 0).ToString()); tip.SetText("$itemCount_Bank", "—");
         tip.SetText("$itemStack", item.Quantity.ToString()); tip.SetText("$itemDes", item.Genre == 0 ? $"需要等级 {item.RequiredLevel}\n负重 {item.Weight}" : $"数量 {item.Quantity}\n负重 {item.Weight}"); tip.SetText("$itemFlagInfo", item.EquipmentSlot > 0 ? "已装备" : "在背包中");
         foreach (string name in new[] { "$gold", "$sliver", "$coin" }) tip.SetText(name, "—");
@@ -248,7 +253,7 @@ public partial class GameUi
             tip.SetText("$itemDes","NEW固定基础，不自动装备\n限外观1011/10212，无加成\n原Body及额外参数待证");
             var use=tip.CloneSubtree(template,grid);TextIn(use,"$name","使用");
             var useButton=FirstButton(use)??throw new InvalidDataException("headgear_source_use_button");useButton.Name="StarterUseHeadgear_"+item.InstanceId;
-            useButton.Pressed+=()=>{if(_starterBusy||!ReferenceEquals(context,_starterInventoryContext))return;StarterHeadgearRequested?.Invoke(context,item);tip.QueueFree();_sourceItemTip=null;};
+            useButton.Pressed+=()=>{if(_starterBusy||!TipCurrent())return;StarterHeadgearRequested?.Invoke(context,item);tip.QueueFree();_sourceItemTip=null;};
             _starterButtons.Add(useButton);SetStarterStoryBusy(_starterBusy);return;
         }
         if(item.Genre==0&&item.Detail==103)tip.SetText("$itemDes","NEW固定基础，暂不装备\n等级8 负重5 耐久25\n源外防12 内防4，均未生效");
@@ -256,7 +261,7 @@ public partial class GameUi
         { tip.SetText("$itemFlagInfo", item.Genre==0&&item.Detail==103 ? "NEW可存仓 · 暂不装备" : item.Genre == 0 ? "装备暂未开放" : "使用暂未开放"); return; }
         var action = tip.CloneSubtree(template, grid); bool equip = item.EquipmentSlot == 0; TextIn(action, "$name", equip ? "装备" : "卸下");
         var button = FirstButton(action) ?? throw new InvalidDataException("starter_source_item_button"); button.Name = "StarterEquipItem_" + item.InstanceId;
-        button.Pressed += () => { if (_starterBusy || !ReferenceEquals(context, _starterInventoryContext)) return; StarterStoryEquipmentRequested?.Invoke(context, item, equip); tip.QueueFree(); _sourceItemTip = null; };
+        button.Pressed += () => { if (_starterBusy || !TipCurrent()) return; StarterStoryEquipmentRequested?.Invoke(context, item, equip); tip.QueueFree(); _sourceItemTip = null; };
         _starterButtons.Add(button); SetStarterStoryBusy(_starterBusy);
     }
     private void StarterStoryModalClosing()
