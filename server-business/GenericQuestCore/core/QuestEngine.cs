@@ -33,7 +33,7 @@ public sealed partial class QuestEngine {
    if(evidence.Action==ActionKind.Talk){if(q.Primitive!="Talk"||old.Phase!=QuestPhase.Active)throw new InvalidOperationException("phase");quests=quests.SetItem(index,old with {Progress=1,Phase=QuestPhase.Ready});}
    else {if(old.Phase!=QuestPhase.Ready||rewards.Any(x=>x.QuestId==q.Id))throw new InvalidOperationException("already_rewarded_or_not_ready");receipt=Policy.Hash(new {Domain="NEW-generic-quest-reward",state.CharacterId,q.Id,old.InstanceId,q.SourceSha256,q.Experience,Deployment=deployment.Sha256});rewards=rewards.Add(new(q.Id,old.InstanceId,q.SourceSha256,q.Experience,receipt));quests=quests.SetItem(index,old with {Phase=QuestPhase.Completed});}
   }
-  var after=state with {Revision=state.Revision+1,World=c,Quests=quests,Rewards=rewards};_ = after.TotalEarned;return Commit(evidence.Action.ToString(),after,c,receipt);
+  var after=state with {Revision=state.Revision+1,World=c,Quests=quests,Rewards=rewards};_ = after.TotalEarned;return Commit(evidence.Action.ToString(),after,c,receipt,evidence.Expires);
  }}
  public DeathEvidence CaptureDeath(object opaqueServerDeath){lock(gate){using var operation=Enter();Check();var c=Current();if(!deaths.TryRead(opaqueServerDeath,out var d)||d is null||string.IsNullOrWhiteSpace(d.DeathId)||d.KillerCharacterId!=c.CharacterId||d.MapId!=c.MapId||d.Epoch!=c.Epoch||d.Identity.MapId!=c.MapId||d.ServerSequence<=0||d.ServerSequence>Sequence())throw new InvalidOperationException("not_authoritative_death");return new(owner,d,c,state.Revision,checked(Now()+10000));}}
  public OperationResult CreditDeath(uint questId,DeathEvidence evidence){lock(gate){using var operation=Enter();Check();var c=Current();if(evidence is null||evidence.Owner!=owner||evidence.Used||evidence.Context!=c||evidence.Revision!=state.Revision||Now()>=evidence.Expires)throw new InvalidOperationException("death_fence");evidence.Used=true;
@@ -43,11 +43,12 @@ public sealed partial class QuestEngine {
   int progress=checked(old.Progress+1);var updated=old with {Progress=progress,Phase=progress>=q.TargetCount?QuestPhase.Ready:QuestPhase.Active};
   return Commit("Death",state with {Revision=state.Revision+1,World=c,Quests=state.Quests.SetItem(state.Quests.IndexOf(old),updated),Deaths=state.Deaths.Add(new(d,q.Id,old.InstanceId))},c);
  }}
- private OperationResult Commit(string kind,Aggregate after,WorldContext context,string? receipt=null) {
+ private OperationResult Commit(string kind,Aggregate after,WorldContext context,string? receipt=null,long? contactExpires=null) {
   try{RecoveryRules.World(context);}catch(InvalidDataException e){throw new InvalidOperationException("invalid_context",e);}
   try{if(world.Read()!=context)return new("Rejected",null);}catch{faulted=true;return new("OutcomeUnknown",null);}
   if(after.Quests.Length>256||after.Deaths.Length>4096||after.Rewards.Length>256)throw new InvalidOperationException("bounded_model_capacity");
   var tx=new QuestTransaction(Guid.NewGuid().ToString("N"),kind,state.Revision,Policy.Hash(state),after,Policy.Hash(after),"");tx=tx with {TransactionSha256=Policy.Hash(tx)};
+  if(contactExpires is long expires&&Now()>=expires)throw new InvalidOperationException("contact_fence");
   JournalAck ack;try{ack=journal.Commit(tx);}catch{faulted=true;return new("OutcomeUnknown",null);}
   if(ack is null){faulted=true;return new("OutcomeUnknown",null);}
   if(ack.Status==CommitStatus.Rejected)return new("Rejected",null);
