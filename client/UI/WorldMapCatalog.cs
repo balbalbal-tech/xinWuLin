@@ -19,6 +19,7 @@ public sealed class WorldMapCatalog
     public IReadOnlyList<WorldMapCatalogPortal> Portals { get; }
     public IReadOnlyList<WorldMapCatalogNpc> Npcs { get; }
     private readonly IReadOnlyDictionary<uint, WorldMapCatalogMap> _maps;
+    private readonly IReadOnlyDictionary<uint, WorldMapCatalogPortal[]> _outgoing;
     public WorldMapCatalog(string revision, IEnumerable<WorldMapCatalogMap> maps,
         IEnumerable<WorldMapCatalogPortal> portals, IEnumerable<WorldMapCatalogNpc> npcs)
     {
@@ -40,6 +41,11 @@ public sealed class WorldMapCatalog
             throw new ArgumentException("world_map_npcs");
         Revision = revision; Maps = Array.AsReadOnly(mapRows); Portals = Array.AsReadOnly(portalRows); Npcs = Array.AsReadOnly(npcRows);
         _maps = new System.Collections.ObjectModel.ReadOnlyDictionary<uint, WorldMapCatalogMap>(mapRows.ToDictionary(x => x.Id));
+        // Catalog rows are immutable; share stable ordering, never query admission.
+        _outgoing = new System.Collections.ObjectModel.ReadOnlyDictionary<uint, WorldMapCatalogPortal[]>(
+            portalRows.Where(p => p.Available).OrderBy(p => p.SourceMapId).ThenBy(p => p.SpawnId)
+                .ThenBy(p => p.TargetMapId).ThenBy(p => p.Key, StringComparer.Ordinal)
+                .GroupBy(p => p.SourceMapId).ToDictionary(g => g.Key, g => g.ToArray()));
     }
     public WorldMapCatalogMap? Find(uint id) => _maps.GetValueOrDefault(id);
     public IEnumerable<WorldMapCatalogMap> Search(string? text)
@@ -73,18 +79,15 @@ public sealed class WorldMapCatalog
         if(fromMapId==toMapId)return Array.AsReadOnly(Array.Empty<WorldMapCatalogPortal>());
         // Explicit tie-breaking does not reorder the original directory. A
         // smaller spawn ID is only a stable tie-break, never a nearer entrance.
-        var outgoing=Portals.Where(p=>p.Available&&Allowed(p.SourceMapId)&&Allowed(p.TargetMapId))
-            .OrderBy(p=>p.SourceMapId).ThenBy(p=>p.SpawnId).ThenBy(p=>p.TargetMapId).ThenBy(p=>p.Key,StringComparer.Ordinal)
-            .GroupBy(p=>p.SourceMapId).ToDictionary(g=>g.Key,g=>g.ToArray());
         var visited=new HashSet<uint>{fromMapId};
         var previous=new Dictionary<uint,WorldMapCatalogPortal>();
         var pending=new Queue<uint>();pending.Enqueue(fromMapId);
         while(pending.TryDequeue(out uint mapId))
         {
-            if(!outgoing.TryGetValue(mapId,out var routes))continue;
+            if(!_outgoing.TryGetValue(mapId,out var routes))continue;
             foreach(var route in routes)
             {
-                if(!visited.Add(route.TargetMapId))continue;
+                if(!Allowed(route.TargetMapId)||!visited.Add(route.TargetMapId))continue;
                 previous.Add(route.TargetMapId,route);
                 if(route.TargetMapId==toMapId)
                 {
