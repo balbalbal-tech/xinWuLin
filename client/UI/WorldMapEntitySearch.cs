@@ -10,8 +10,9 @@ public static class WorldMapEntitySearch
     {
         ArgumentNullException.ThrowIfNull(catalog);
         string query=text?.Trim()??"";
+        bool numericQuery=query.Length>0&&query.All(char.IsAsciiDigit);
         return Array.AsReadOnly(catalog.Npcs.Where(row=>row.MapId==mapId&&
             (query.Length==0||row.Name.Contains(query,StringComparison.OrdinalIgnoreCase)||
-             row.SpawnId.ToString(CultureInfo.InvariantCulture).Contains(query,StringComparison.Ordinal))).ToArray());
+             (numericQuery&&row.SpawnId.ToString(CultureInfo.InvariantCulture).Contains(query,StringComparison.Ordinal)))).ToArray());
     }
 }
