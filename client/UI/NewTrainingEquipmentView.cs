@@ -10,6 +10,8 @@ public partial class NewTrainingEquipmentView:Control
  private bool fitting;
  private Button read=null!,claim=null!,equip=null!,unequip=null!,confirm=null!,close=null!;
  private long generation;
+ private long buttonGeneration=long.MinValue;
+ private VBoxContainer box=null!;
  private Action? readAction,confirmAction,closeAction;
  private Action<NewTrainingEquipmentAction>? prepareAction;
  public override void _Ready()
@@ -17,17 +19,28 @@ public partial class NewTrainingEquipmentView:Control
   Ui.Fill(this);MouseFilter=MouseFilterEnum.Stop;ZIndex=(int)RenderingServer.CanvasItemZMax-1;ZAsRelative=false;
   var shade=new ColorRect{Color=new Color(0,0,0,.65f),MouseFilter=MouseFilterEnum.Stop};AddChild(shade);Ui.Fill(shade);
   panel=new PanelContainer{Name="NewTrainingEquipmentPanel",Theme=Ui.MakeTheme()};AddChild(panel);panel.SetAnchorsAndOffsetsPreset(LayoutPreset.TopLeft);panel.Size=new(560,460);
-  var box=new VBoxContainer();panel.AddChild(box);
+  box=new VBoxContainer();panel.AddChild(box);
   box.AddChild(new Label{Text="NEW · 训练水火棍（单武器登记）",HorizontalAlignment=HorizontalAlignment.Center});
   body=new Label{Name="NewTrainingEquipmentBody",AutowrapMode=TextServer.AutowrapMode.WordSmart,CustomMinimumSize=new(540,260),MouseFilter=MouseFilterEnum.Ignore};box.AddChild(body);
-  Button Add(string name,string text,Action action){var b=new Button{Name=name,Text=text};box.AddChild(b);b.Pressed+=()=>{if(IsVisibleInTree()&&!b.Disabled)action();};return b;}
+  RebuildButtons();
+  Resized+=FitPanel;panel.Resized+=FitPanel;FitPanel();Hide();
+ }
+ // A newer view owns new button instances. A held release and an already
+ // captured callback from the retired view cannot adopt its fresh delegates.
+ private void RebuildButtons()
+ {
+  foreach(var old in new[]{read,claim,equip,unequip,confirm,close})
+   if(old is not null&&GodotObject.IsInstanceValid(old))
+   {old.GetParent()?.RemoveChild(old);old.QueueFree();}
+  long own=generation;
+  Button Add(string name,string text,Action action){var b=new Button{Name=name,Text=text};box.AddChild(b);b.Pressed+=()=>{if(own==generation&&GodotObject.IsInstanceValid(this)&&!IsQueuedForDeletion()&&IsVisibleInTree()&&GodotObject.IsInstanceValid(b)&&!b.IsQueuedForDeletion()&&!b.Disabled)action();};return b;}
   read=Add("NewTrainingEquipmentRead","重新读取（不领取）",()=>readAction?.Invoke());
   claim=Add("NewTrainingEquipmentClaim","核验一次领取水火棍（尚未领取）",()=>prepareAction?.Invoke(NewTrainingEquipmentAction.Claim));
   equip=Add("NewTrainingEquipmentEquip","核验装备这一件（不增加物品）",()=>prepareAction?.Invoke(NewTrainingEquipmentAction.Equip));
   unequip=Add("NewTrainingEquipmentUnequip","核验卸下（总持有不变）",()=>prepareAction?.Invoke(NewTrainingEquipmentAction.Unequip));
   confirm=Add("NewTrainingEquipmentConfirm","确认本次操作",()=>confirmAction?.Invoke());
   close=Add("NewTrainingEquipmentClose","取消 / 关闭",()=>closeAction?.Invoke());
-  Resized+=FitPanel;panel.Resized+=FitPanel;FitPanel();Hide();
+  buttonGeneration=generation;
  }
  // Fit the actual native minimum size after content/layout changes. Scaling
  // preserves button hit geometry and keeps the explicit Close action on-screen.
@@ -46,6 +59,7 @@ public partial class NewTrainingEquipmentView:Control
  public void Present(bool visible,long viewGeneration,string status,NewTrainingEquipmentSnapshot? snapshot,bool canRead,bool canClaim,bool canEquip,bool canUnequip,bool canConfirm,NewTrainingEquipmentAction pendingAction,Action refresh,Action<NewTrainingEquipmentAction> prepare,Action confirmCallback,Action closeCallback)
  {
   generation=viewGeneration;Visible=visible;if(!visible){readAction=null;prepareAction=null;confirmAction=null;closeAction=null;return;}
+  if(buttonGeneration!=generation)RebuildButtons();
   long own=generation;
   readAction=()=>{if(own==generation)refresh();};prepareAction=a=>{if(own==generation)prepare(a);};confirmAction=()=>{if(own==generation)confirmCallback();};closeAction=()=>{if(own==generation)closeCallback();};
   body.Text="NEW训练规则：空手基础25；装备水火棍基础27（18–36中值作为整次基础，非加27、非原GS公式）。最终伤害由服务端决定，末击不超过剩余HP。"+"\n总持有包括已装备的同一件物品；卸下不会新增物品。\n"+
