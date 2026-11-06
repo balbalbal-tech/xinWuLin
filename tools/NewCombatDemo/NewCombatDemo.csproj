@@ -4,4 +4,8 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors><EnableDynamicLoading>true</EnableDynamicLoading>
   </PropertyGroup>
   <ItemGroup><ProjectReference Include="../../server-business/NewCombatJournal/core/NewCombatJournal.csproj" /></ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../server-business/NewCombatProcess/core/NewCombatProcess.csproj" />
+    <ProjectReference Include="../../server-business/NewCombatProcess/app/App.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
 </Project>
