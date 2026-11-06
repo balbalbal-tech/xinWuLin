@@ -64,9 +64,14 @@ public partial class ConfiguredWorldMapView : Control
         Theme = Ui.MakeTheme(); Visible = false;
         Resized += () =>
         {
-            if (!IsOpen) return;
+            // Keep the focused overview search control alive during passive
+            // resize. Containers reflow without scheduling a later blur rebuild.
+            if (!IsOpen || (!_detail && _search?.HasFocus() == true)) return;
             long generation = _state.ViewGeneration;
-            Callable.From(() => { if (Current(generation) && IsInsideTree()) BuildWindow(); }).CallDeferred();
+            Callable.From(() =>
+            {
+                if (Current(generation) && IsInsideTree() && (_detail || _search?.HasFocus() != true)) BuildWindow();
+            }).CallDeferred();
         };
     }
     public override void _ExitTree() { _state.Close(); ClearWindow(); PortalWalkRequested = null; NpcWalkRequested = null; OpenChanged = null; }
