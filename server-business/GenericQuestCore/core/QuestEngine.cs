@@ -41,14 +41,15 @@ public sealed partial class QuestEngine {
   if(q.Primitive!="Kill"||old is null||old.Phase!=QuestPhase.Active||d.ServerSequence<=old.AcceptedDeathFloor||!q.KillTargets.Contains(d.Identity))throw new InvalidOperationException("death_source_or_phase");
   if(state.Deaths.Any(x=>x.DeathId==d.DeathId))throw new InvalidOperationException("death_consumed");
   int progress=checked(old.Progress+1);var updated=old with {Progress=progress,Phase=progress>=q.TargetCount?QuestPhase.Ready:QuestPhase.Active};
-  return Commit("Death",state with {Revision=state.Revision+1,World=c,Quests=state.Quests.SetItem(state.Quests.IndexOf(old),updated),Deaths=state.Deaths.Add(new(d,q.Id,old.InstanceId))},c);
+  return Commit("Death",state with {Revision=state.Revision+1,World=c,Quests=state.Quests.SetItem(state.Quests.IndexOf(old),updated),Deaths=state.Deaths.Add(new(d,q.Id,old.InstanceId))},c,deathExpires:evidence.Expires);
  }}
- private OperationResult Commit(string kind,Aggregate after,WorldContext context,string? receipt=null,long? contactExpires=null,Action? beforeJournal=null) {
+ private OperationResult Commit(string kind,Aggregate after,WorldContext context,string? receipt=null,long? contactExpires=null,long? deathExpires=null,Action? beforeJournal=null) {
   try{RecoveryRules.World(context);}catch(InvalidDataException e){throw new InvalidOperationException("invalid_context",e);}
   try{if(world.Read()!=context)return new("Rejected",null);}catch{faulted=true;return new("OutcomeUnknown",null);}
   if(after.Quests.Length>256||after.Deaths.Length>4096||after.Rewards.Length>256)throw new InvalidOperationException("bounded_model_capacity");
   var tx=new QuestTransaction(Guid.NewGuid().ToString("N"),kind,state.Revision,Policy.Hash(state),after,Policy.Hash(after),"");tx=tx with {TransactionSha256=Policy.Hash(tx)};
   if(contactExpires is long expires&&Now()>=expires)throw new InvalidOperationException("contact_fence");
+  if(deathExpires is long deathDeadline&&Now()>=deathDeadline)throw new InvalidOperationException("death_fence");
   beforeJournal?.Invoke();
   JournalAck ack;try{ack=journal.Commit(tx);}catch{faulted=true;return new("OutcomeUnknown",null);}
   if(ack is null){faulted=true;return new("OutcomeUnknown",null);}
