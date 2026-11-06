@@ -20,4 +20,26 @@ public static class WorldMapLocalZoom
             width<=0||height<=0||canvasWidth<=0||canvasHeight<=0)return false;
         layout=new(width,height,canvasWidth,canvasHeight);return true;
     }
+
+    // NEW explicit view centering. The caller supplies the actual scroll page
+    // sizes after layout; this is not original automatic centering or movement.
+    public static bool TryCenter(OriginalWorldMapLocalMap? map,double x,double z,
+        double canvasWidth,double canvasHeight,double pageWidth,double pageHeight,out WorldMapLocalScrollTarget target)
+    {
+        target=default;
+        if(map is null||!double.IsFinite(map.MinX)||!double.IsFinite(map.MinZ)||!double.IsFinite(map.MaxX)||!double.IsFinite(map.MaxZ)||
+            !double.IsFinite(x)||!double.IsFinite(z)||x<map.MinX||x>map.MaxX||z<map.MinZ||z>map.MaxZ||
+            !double.IsFinite(canvasWidth)||!double.IsFinite(canvasHeight)||!double.IsFinite(pageWidth)||!double.IsFinite(pageHeight)||
+            canvasWidth<=0||canvasHeight<=0||canvasWidth>int.MaxValue||canvasHeight>int.MaxValue||pageWidth<=0||pageHeight<=0)return false;
+        double spanX=map.MaxX-map.MinX,spanZ=map.MaxZ-map.MinZ;
+        if(!double.IsFinite(spanX)||!double.IsFinite(spanZ)||spanX<=0||spanZ<=0)return false;
+        double px=(x-map.MinX)/spanX*canvasWidth,pz=(1-(z-map.MinZ)/spanZ)*canvasHeight;
+        double horizontal=Math.Clamp(px-pageWidth/2,0,Math.Max(0,canvasWidth-pageWidth));
+        double vertical=Math.Clamp(pz-pageHeight/2,0,Math.Max(0,canvasHeight-pageHeight));
+        if(!double.IsFinite(horizontal)||!double.IsFinite(vertical))return false;
+        target=new(horizontal,vertical);return true;
+    }
 }
+
+// Offsets are display pixels, never world coordinates or a navigation request.
+public readonly record struct WorldMapLocalScrollTarget(double Horizontal,double Vertical);

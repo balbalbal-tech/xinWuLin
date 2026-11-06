@@ -371,6 +371,19 @@ public partial class ConfiguredWorldMapView : Control
             _currentMarker = Icon("icon_zishen", new(20, 20)); holder.AddChild(_currentMarker);
             _currentPosition = Ui.Label("", 16, Ui.Jade); _content.AddChild(_currentPosition);
             UpdateDetailMarker(projection, size);
+            var center = Ui.Button("定位自己", () =>
+            {
+                if (!Current(generation) || selected.Id != _state.CurrentMapId ||
+                    _state.X is not double x || _state.Z is not double z ||
+                    !GodotObject.IsInstanceValid(imageScroll) || !imageScroll.IsInsideTree()) return;
+                if (!WorldMapLocalZoom.TryCenter(projection, x, z, size.X, size.Y,
+                    imageScroll.GetHScrollBar().Page, imageScroll.GetVScrollBar().Page, out var target)) return;
+                imageScroll.ScrollHorizontal = (int)target.Horizontal;
+                imageScroll.ScrollVertical = (int)target.Vertical;
+            });
+            center.Name = "WorldMapLocalCenterSelf";
+            center.TooltipText = "NEW：仅滚动底图定位当前角色，保留缩放与筛选；不移动或传送。位置未知、超出边界或布局未就绪时不定位。";
+            zoomBar.AddChild(center);
         }
     }
     private void UpdateLocation()
