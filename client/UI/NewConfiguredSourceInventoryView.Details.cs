@@ -49,8 +49,9 @@ public partial class NewConfiguredSourceInventoryView
   for(int i=0;i<Math.Min(PageSize,entries.Length-page*PageSize);i++)
   {
    int index=page*PageSize+i;var entry=entries[index];float top=InventoryRowTop(i);float height=Mathf.Min(InventoryRowHeight(i),320-top);if(height<=0)break;
-   var button=new Button{Name="ReadonlyItemDetails"+i,Position=new(0,top),Size=new(440,height),Text="",FocusMode=FocusModeEnum.None,MouseFilter=MouseFilterEnum.Stop,TooltipText="查看这条已确认库存的只读来源详情"};
-   foreach(string style in new[]{"normal","hover","pressed","focus","disabled"})button.AddThemeStyleboxOverride(style,new StyleBoxEmpty());detailRows.AddChild(button);
+   var button=new Button{Name="ReadonlyItemDetails"+i,Position=new(0,top),Size=new(440,height),Text="",FocusMode=FocusModeEnum.All,MouseFilter=MouseFilterEnum.Stop,TooltipText="查看这条已确认库存的只读来源详情（Tab选择，Enter打开）"};
+   foreach(string style in new[]{"normal","hover","pressed","disabled"})button.AddThemeStyleboxOverride(style,new StyleBoxEmpty());
+   button.AddThemeStyleboxOverride("focus",new StyleBoxFlat{DrawCenter=false,BorderColor=Ui.Gold,BorderWidthLeft=2,BorderWidthRight=2,BorderWidthTop=2,BorderWidthBottom=2});detailRows.AddChild(button);
    button.Pressed+=()=>
    {
     var actual=current();var shown=state.Display(actual);
