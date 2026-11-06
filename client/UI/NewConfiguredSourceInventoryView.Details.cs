@@ -14,6 +14,8 @@ public partial class NewConfiguredSourceInventoryView
  private string detailResourceNotice="";
  private NewConfiguredInventorySourceIcon? detailIcon;
  private NewInventorySourceIconCache? detailIconCache;
+ private Control? detailReturnFocus;
+ private long detailReturnRowGeneration=-1;
  public bool DetailOpen=>detail is not null;
  private void ExitDetails()
  {
@@ -21,16 +23,31 @@ public partial class NewConfiguredSourceInventoryView
   // Children are owned by this node; let Godot tear them down without reparenting
   // controls from inside its tree-exit traversal.
   rowGeneration=checked(rowGeneration+1);detailGeneration=checked(detailGeneration+1);
+  detailReturnFocus=null;detailReturnRowGeneration=-1;
   detail=null;rowSnapshot=null;detailSnapshot=null;rowOwner=null;detailOwner=null;detailRows=null;
  }
- public void CloseTop(){if(DetailOpen)CloseDetail();else Close();}
- private void CloseDetail()
+ public void CloseTop(){if(DetailOpen)CloseDetail(restoreFocus:true);else Close();}
+ private void CloseDetail(bool restoreFocus=false)
  {
+  var focus=detailReturnFocus;bool returnFocus=restoreFocus&&CanRestoreDetailFocus(focus);
+  detailReturnFocus=null;detailReturnRowGeneration=-1;
   ReleaseDetailIcon();
   detailResourceNotice="";
   detailGeneration=checked(detailGeneration+1);detailSnapshot=null;detailOwner=null;detailPage=-1;
   if(detail is{} old){detail=null;RemoveChild(old);old.QueueFree();}
   if(source is not null&&GodotObject.IsInstanceValid(source))source.Show();
+  if(returnFocus&&focus is not null&&GodotObject.IsInstanceValid(focus)&&!focus.IsQueuedForDeletion()&&focus.IsVisibleInTree()&&GetViewport().GuiGetFocusOwner() is null)
+  {
+   focus.GrabFocus();if(ReferenceEquals(focus,inventoryQuery))inventoryQuery.Edit();
+  }
+ }
+ // NEW explicit return only. Automatic retirement never restores old focus.
+ private bool CanRestoreDetailFocus(Control? focus)
+ {
+  if(focus is null||!GodotObject.IsInstanceValid(focus)||focus.IsQueuedForDeletion()||!focus.IsInsideTree()||focus.FocusMode==FocusModeEnum.None||focus is BaseButton{Disabled:true}||
+   !IsVisibleInTree()||IsQueuedForDeletion()||detail is null||!GodotObject.IsInstanceValid(detail)||detail.IsQueuedForDeletion()||!detail.IsVisibleInTree()||detailOwner is null||detailSnapshot is null||
+   detailReturnRowGeneration!=rowGeneration||page!=detailPage||!state.IsOpen||state.Status!="Confirmed"||!source.IsAncestorOf(focus))return false;
+  var actual=current();return actual is not null&&SameIconOwner(detailOwner,actual)&&ReferenceEquals(state.Display(actual),detailSnapshot);
  }
  private void ClearDetailRows()
  {
@@ -123,9 +140,12 @@ public partial class NewConfiguredSourceInventoryView
     trainingOpen?.Invoke();
    };
   }
-  var closeButton=detail.Bind("$closeBg",()=>{if(own==detailGeneration&&detail is not null)CloseDetail();},"ReadonlyItemDetailsBack")??throw new InvalidDataException("source_item_details_close_missing");closeButton.Disabled=false;
+  var closeButton=detail.Bind("$closeBg",()=>{if(own==detailGeneration&&detail is not null)CloseDetail(restoreFocus:true);},"ReadonlyItemDetailsBack")??throw new InvalidDataException("source_item_details_close_missing");closeButton.Disabled=false;
   // Hide only the bag presentation, not its admitted snapshot or outer modal.
   // This also prevents the NEW bag rows (Z4090) drawing through the original tip.
+  var openingFocus=GetViewport().GuiGetFocusOwner();
+  detailReturnFocus=ReferenceEquals(openingFocus,inventoryQuery)||openingFocus is Button&&ReferenceEquals(openingFocus.GetParent(),detailRows)?openingFocus:null;
+  detailReturnRowGeneration=rowGeneration;
   source.Hide();
  }
  private void ReleaseDetailIcon()
