@@ -12,9 +12,12 @@ public partial class NewConfiguredSourceInventoryView
  private int rowPage=-1,detailPage=-1;
  private long rowGeneration,detailGeneration;
  private string detailResourceNotice="";
+ private NewConfiguredInventorySourceIcon? detailIcon;
+ private NewInventorySourceIconCache? detailIconCache;
  public bool DetailOpen=>detail is not null;
  private void ExitDetails()
  {
+  ReleaseDetailIcon();
   // Children are owned by this node; let Godot tear them down without reparenting
   // controls from inside its tree-exit traversal.
   rowGeneration=checked(rowGeneration+1);detailGeneration=checked(detailGeneration+1);
@@ -23,6 +26,7 @@ public partial class NewConfiguredSourceInventoryView
  public void CloseTop(){if(DetailOpen)CloseDetail();else Close();}
  private void CloseDetail()
  {
+  ReleaseDetailIcon();
   detailResourceNotice="";
   detailGeneration=checked(detailGeneration+1);detailSnapshot=null;detailOwner=null;detailPage=-1;
   if(detail is{} old){detail=null;RemoveChild(old);old.QueueFree();}
@@ -81,6 +85,7 @@ public partial class NewConfiguredSourceInventoryView
   foreach(var label in SourcePrefabView.Descendants(detail).OfType<Label>())SourcePrefabView.SetSourceText(label,"");
   foreach(var (_,button) in detail.Buttons()){button.Disabled=true;button.MouseFilter=MouseFilterEnum.Stop;button.FocusMode=FocusModeEnum.None;}
   foreach(string name in new[]{"$btnGrid?","$itemIcon","$miJiAttr","$LinshiEquipInfo","$LinshiAttList","$priceObj"})detail.SetVisible(name,false);
+  PresentDetailIcon(row);
   detail.SetText("$itemName",row.DisplayName);detail.SetText("bagCount","已确认数量:");detail.SetText("$itemCount_Bag",row.Quantity.ToString());
   if(detail.Component<Label>("$itemName") is{} title){title.ClipText=true;title.TooltipText=row.DisplayName;}
   if(detail.Component<Label>("$itemCount_Bag") is{} count&&row.Quantity.ToString().Length>6)count.AddThemeFontSizeOverride("font_size",14);
@@ -88,7 +93,7 @@ public partial class NewConfiguredSourceInventoryView
   if(detail.Component<Label>("$itemDes") is{} text)
   {
    var parent=(Control)text.GetParent();var at=text.Position;var content=new Control{Name="ReadonlyItemDetailText",Position=at,MouseFilter=MouseFilterEnum.Ignore};parent.AddChild(content);text.Reparent(content,false);text.Position=Vector2.Zero;text.AutowrapMode=TextServer.AutowrapMode.WordSmart;
-   SourcePrefabView.SetSourceText(text,$"{row.PlainLabel}\n{row.SourceDescription}\n未接入原物品描述/耐久/售价/装备属性，不推测。关闭返回背包。");
+   SourcePrefabView.SetSourceText(text,$"{row.PlainLabel}\n{row.SourceDescription}\n未接入原物品描述/耐久/售价/装备属性，不推测。关闭返回背包。"+(detailResourceNotice.Length>0?"\n"+detailResourceNotice:""));
    detail.MakeScroll(parent,new Rect2(at,new Vector2(text.Size.X,220)),content,"ReadonlyItemDetailScroll");
   }
   if(NewMobileItemDirectory.TryResolve(key,out var item)&&item is{SourcePrototypeAndIconJoinVerified:true,Metadata:{} metadata})
@@ -112,4 +117,31 @@ public partial class NewConfiguredSourceInventoryView
   // This also prevents the NEW bag rows (Z4090) drawing through the original tip.
   source.Hide();
  }
+ private void ReleaseDetailIcon()
+ {
+  // Clear the native drawing reference before disposing its owned texture.
+  if(detailIcon is{} icon&&GodotObject.IsInstanceValid(icon)){icon.Clear();icon.Hide();}
+  detailIcon=null;detailIconCache?.Dispose();detailIconCache=null;
+ }
+ private void PresentDetailIcon(NewInventoryItemPresentation row)
+ {
+  if(!row.HasVerifiedDirectoryEntry||detail is null)return;
+  var host=detail.Object("$itemIcon");var sourceIcon=detail.Component<SourcePrefabImage>("$itemIcon");
+  if(host is null||sourceIcon is null)return;
+  try
+  {
+   detailIconCache=new NewInventorySourceIconCache();var loaded=detailIconCache.Resolve(row.RawKey);
+   if(loaded is null)throw new InvalidDataException("verified_detail_icon_missing_directory_entry");
+   // Keep the original source rectangle and depth; hide sample descendants.
+   foreach(var child in host.GetChildren().OfType<CanvasItem>())child.Hide();
+   detailIcon=new NewConfiguredInventorySourceIcon{Name="ReadonlyVerifiedDetailIcon",Position=sourceIcon.Position,Size=sourceIcon.Size,ZIndex=sourceIcon.ZIndex,ZAsRelative=sourceIcon.ZAsRelative};
+   host.AddChild(detailIcon);detailIcon.SetSource(loaded);host.Show();
+  }
+  catch(Exception e)when(e is IOException or InvalidDataException)
+  {
+   ReleaseDetailIcon();host.Hide();
+   detailResourceNotice="已确认名称和数量不变；此物品的来源图标资源不可用。";
+  }
+ }
+
 }
