@@ -18,6 +18,17 @@ public static class NewConfiguredPortalFeedback
         "" => "当前不可用：服务端未提供原因",
         _ => "当前不可用：" + code
     };
+    // NEW explanation only. The View retains its own disabled/request gates.
+    // Availability diagnostics take priority over local scope or map position.
+    public static string WorldMapActionHint(bool available, string code, bool scopeAllowed,
+        bool currentMap, string? scopeReason)
+    {
+        if (!available) return Blocked(code) + "\n诊断码：" + code;
+        if (!scopeAllowed) return "NEW：当前范围未开放此传送入口。" +
+            (string.IsNullOrWhiteSpace(scopeReason) ? "" : "\n" + scopeReason);
+        if (!currentMap) return "需先到达此图；此按钮不能跨图寻路或远程传送。";
+        return "请求步行至本图传送NPC。地图切换仍需服务器验证；不是远程传送。";
+    }
     private static string BlockedLabel(string code) => code switch
     {
         "target_not_navigable" => "目标地图/到达点导航未通过",

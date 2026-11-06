@@ -253,9 +253,9 @@ public partial class ConfiguredWorldMapView : Control
                     PortalWalkRequested?.Invoke(request);
             });
             action.Name = "WorldMapPortal_" + portal.SpawnId; action.Disabled = !ExperimentalPortalAllowed(portal) || selected.Id != _state.CurrentMapId || !portal.Available;
-            action.TooltipText = !portal.Available
-                ? Jianxia2.Client.Business.ConfiguredWorld.NewConfiguredPortalFeedback.Blocked(portal.AvailabilityCode) + "\n诊断码：" + portal.AvailabilityCode
-                : "请求步行至本图传送NPC。地图切换仍需服务器验证；不是远程传送。"; row.AddChild(action);
+            action.TooltipText = Jianxia2.Client.Business.ConfiguredWorld.NewConfiguredPortalFeedback.WorldMapActionHint(
+                portal.Available, portal.AvailabilityCode, ExperimentalPortalAllowed(portal),
+                selected.Id == _state.CurrentMapId, _experimentalMapReason); row.AddChild(action);
         }
         // NEW configuration search only. The original curated NPC table is not restored.
         var npcSearch = Ui.Input("筛选实体名称或出生点ID"); _npcSearch = npcSearch;
