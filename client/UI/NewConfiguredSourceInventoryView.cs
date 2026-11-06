@@ -12,7 +12,7 @@ public partial class NewConfiguredSourceInventoryView : Control
 {
  private SourcePrefabView source=null!;
  private Label status=null!,rows=null!;
- private Button refresh=null!,previous=null!,next=null!,training=null!;
+ private Button refresh=null!,first=null!,previous=null!,next=null!,last=null!,training=null!;
  private Func<bool> trainingEnabled=()=>false;
  private Func<NewTrainingEquipmentSnapshot?> trainingSnapshot=()=>null;
  private Action? trainingOpen;
@@ -75,9 +75,11 @@ public partial class NewConfiguredSourceInventoryView : Control
   for(int i=0;i<PageSize;i++){var icon=new NewConfiguredInventorySourceIcon{Name="SourceIcon"+i,Size=new Vector2(24,24),MouseFilter=MouseFilterEnum.Ignore};rowArea.AddChild(icon);icon.Hide();rowIcons.Add(icon);}
   rows.AddThemeFontOverride("font",SourceFonts.Load("res://assets/ui/source/UTM CAFETA_98_04d2424978.ttf"));rows.AddThemeFontSizeOverride("font_size",20);
   var buttons=new HBoxContainer();body.AddChild(buttons);
-  previous=new Button{Text="上一页"};next=new Button{Text="下一页"};refresh=new Button{Text="刷新（只读）"};
-  foreach(var b in new[]{previous,next,refresh}){b.MouseFilter=MouseFilterEnum.Stop;buttons.AddChild(b);}
+  first=new Button{Name="ReadonlyInventoryFirstPage",Text="首页",TooltipText="NEW只读首页；不移动库存"};previous=new Button{Text="上一页"};next=new Button{Text="下一页"};last=new Button{Name="ReadonlyInventoryLastPage",Text="末页",TooltipText="NEW只读末页；不移动库存"};refresh=new Button{Text="刷新（只读）"};
+  foreach(var b in new[]{first,previous,next,last,refresh}){b.MouseFilter=MouseFilterEnum.Stop;buttons.AddChild(b);}
   training=new Button{Name="ReadonlyInventoryTrainingEquipment",Text="NEW · 这一件训练武器的装备登记",MouseFilter=MouseFilterEnum.Stop,Visible=false};body.AddChild(training);training.Pressed+=()=>{var bag=state.Display(current());if(IsVisibleInTree()&&trainingEnabled()&&NewTrainingEquipmentInventoryEntry.CanOpen(state.Status,bag))trainingOpen?.Invoke();};
+  first.Pressed+=()=>{if(!IsVisibleInTree()||state.Display(current()) is null)return;page=0;Render();};
+  last.Pressed+=()=>{if(!IsVisibleInTree()||state.Display(current()) is not{} snapshot)return;page=Math.Max(0,(InventoryDisplayEntries(snapshot).Length-1)/PageSize);Render();};
   previous.Pressed+=()=>{if(page>0)page--;Render();};next.Pressed+=()=>{page++;Render();};
   refresh.Pressed+=()=>{try{if(!Visible||!state.Observe(current())||state.Loading)return;request();}finally{Render();}};
  }
@@ -92,7 +94,7 @@ public partial class NewConfiguredSourceInventoryView : Control
   refresh.Disabled=state.Loading;
   var equipped=trainingSnapshot();training.Visible=trainingEnabled();training.Disabled=!NewTrainingEquipmentInventoryEntry.CanOpen(state.Status,snapshot);
   string progress=state.Status switch{"Loading"=>"同步中（完整分页验证前不确认库存）","Rejected"=>"同步被拒绝","TimedOut"=>"同步超时","AwaitingWorld"=>"等待当前世界状态确认",_=>""};
-  if(snapshot is null){ClearInventoryFilterProjection();PresentDetailRows(owner,null);ReleaseIcons();status.Text=progress.Length>0?progress:"库存未同步";rows.Text="";rows.TooltipText="";previous.Disabled=true;next.Disabled=true;return;}
+  if(snapshot is null){ClearInventoryFilterProjection();PresentDetailRows(owner,null);ReleaseIcons();status.Text=progress.Length>0?progress:"库存未同步";rows.Text="";rows.TooltipText="";first.Disabled=true;previous.Disabled=true;next.Disabled=true;last.Disabled=true;return;}
   var entries=InventoryDisplayEntries(snapshot);int count=entries.Length;int pages=Math.Max(1,(count+PageSize-1)/PageSize);page=Math.Clamp(page,0,pages-1);
   var visibleRows=entries.Skip(page*PageSize).Take(PageSize).Select(e=>NewConfiguredInventoryItemProjection.FromConfirmedRow(e.RawKey,e.Quantity)).ToArray();
   int mapped=visibleRows.Count(e=>e.HasVerifiedDirectoryEntry);
@@ -104,7 +106,7 @@ public partial class NewConfiguredSourceInventoryView : Control
   PresentDetailRows(owner,snapshot);
   if(detailResourceNotice.Length>0)status.Text+="\n"+detailResourceNotice;
   if(trainingEntryNotice)status.Text+="\n"+TrainingEntryUnknownNotice;
-  previous.Disabled=page==0;next.Disabled=page+1>=pages;
+  first.Disabled=page==0;previous.Disabled=page==0;next.Disabled=page+1>=pages;last.Disabled=page+1>=pages;
  }
  private static bool SameIconOwner(NewInventoryClientOwner a,NewInventoryClientOwner b)=>ReferenceEquals(a.Transport,b.Transport)&&a.LocalGeneration==b.LocalGeneration&&a.ReceiveGeneration==b.ReceiveGeneration&&a.Source.CharacterId==b.Source.CharacterId&&a.Source.ConnectionGeneration==b.Source.ConnectionGeneration&&a.Source.MapId==b.Source.MapId&&a.Source.MapEpoch==b.Source.MapEpoch;
  private void ReleaseIcons()
