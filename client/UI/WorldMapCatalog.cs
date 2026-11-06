@@ -64,8 +64,9 @@ public sealed class WorldMapCatalog
                 .Select(x => x.MapId).ToHashSet();
             return Maps.Where(x => mapIds.Contains(x.Id));
         }
+        bool numericMapQuery = query.Length is > 0 and <= 10 && query.All(char.IsAsciiDigit);
         return Maps.Where(x => query.Length == 0 || x.Name.Contains(query, StringComparison.OrdinalIgnoreCase) ||
-            x.Id.ToString(System.Globalization.CultureInfo.InvariantCulture).Contains(query, StringComparison.Ordinal));
+            (numericMapQuery && x.Id.ToString(System.Globalization.CultureInfo.InvariantCulture).Contains(query, StringComparison.Ordinal)));
     }
     // NEW read-only directed route preview. Minimize portal hops only, not walk
     // distance, item cost, access requirements, or server admission. Keep the
