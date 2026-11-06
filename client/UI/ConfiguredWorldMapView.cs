@@ -317,7 +317,7 @@ public partial class ConfiguredWorldMapView : Control
             };
             if (visibleNpcs.Length == 0) npcList.AddItem(npcs.Length == 0
                 ? "此地图暂无已导入实体配置；不代表原版地图没有实体。"
-                : "未找到匹配配置；可清空输入并选择“全部配置”。" );
+                : "未找到匹配配置；可点击“重置筛选”恢复本图全部配置。" );
         }
         npcKind.ItemSelected += index =>
         {
@@ -329,6 +329,16 @@ public partial class ConfiguredWorldMapView : Control
             if (!Current(generation)) return;
             _npcQuery = text; _npcPage = 0; FillNpcResults();
         };
+        var npcReset = Ui.Button("重置筛选", () =>
+        {
+            if (!Current(generation)) return;
+            _npcQuery = ""; _npcKind = WorldMapEntityKind.All; _npcPage = 0;
+            npcSearch.Text = ""; npcKind.Select((int)WorldMapEntityKind.All);
+            FillNpcResults();
+        });
+        npcReset.Name = "WorldMapEntityFilterReset";
+        npcReset.TooltipText = "NEW：清空实体查询并恢复全部配置和第一页；只刷新本图列表，不移动角色、不传送，也不取消已接受的走近请求。";
+        npcSearchRow.AddChild(npcReset);
         FillNpcResults();
     }
     private void BuildDetailImage(WorldMapCatalogMap selected, WorldMapCatalogPortal[] portals, WorldMapCatalogNpc[] npcs)
