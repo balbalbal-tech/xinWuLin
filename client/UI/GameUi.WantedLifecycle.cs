@@ -11,6 +11,8 @@ public partial class GameUi
     private Button? _wantedLifecycleOpen, _wantedLifecycleRefresh;
     private readonly Queue<string> _wantedLifecycleEventLines = [];
     private long _wantedLifecycleEventSequence;
+    private (uint CharacterId, int Generation, long ProfileGeneration)? _wantedLifecycleEventOwner;
+    private long _wantedLifecycleEventRevision;
     public string WantedLifecycleStateText { get; private set; } = "";
     public string WantedLifecycleSelectionText { get; private set; } = "";
     public string WantedLifecycleInventoryText { get; private set; } = "";
@@ -99,12 +101,25 @@ public partial class GameUi
                 (reply.ScriptSucceeded ? "" : "显示服务器实际执行前缀；不能视为任务已全部完成。\n") +
                 $"保存：{(reply.Saved ? "服务器已确认" : "尚未确认，请刷新实际状态")}";
         }
-        foreach (var entry in reply.Events.OrderBy(entry => entry.Sequence))
+        var eventOwner = (reply.CharacterId, reply.Generation, reply.ProfileGeneration);
+        if (_wantedLifecycleEventOwner != eventOwner)
         {
-            if (entry.Sequence <= _wantedLifecycleEventSequence) continue;
-            _wantedLifecycleEventSequence = entry.Sequence;
-            _wantedLifecycleEventLines.Enqueue($"#{entry.Sequence} {entry.Kind}：{SourcePrefabView.PlainSourceText(GsText(entry.Text))} · 任务{entry.TaskId} · 值 {entry.Value}");
-            while (_wantedLifecycleEventLines.Count > 128) _wantedLifecycleEventLines.Dequeue();
+            ResetWantedLifecycleEvents(); _wantedLifecycleEventOwner = eventOwner;
+        }
+        // Server sequences restart at one for each profile revision, not each page.
+        if (reply.Revision >= _wantedLifecycleEventRevision)
+        {
+            if (reply.Revision > _wantedLifecycleEventRevision)
+            {
+                _wantedLifecycleEventRevision = reply.Revision; _wantedLifecycleEventSequence = 0;
+            }
+            foreach (var entry in reply.Events.OrderBy(entry => entry.Sequence))
+            {
+                if (entry.Sequence <= _wantedLifecycleEventSequence) continue;
+                _wantedLifecycleEventSequence = entry.Sequence;
+                _wantedLifecycleEventLines.Enqueue($"版本 {reply.Revision} · #{entry.Sequence} {entry.Kind}：{SourcePrefabView.PlainSourceText(GsText(entry.Text))} · 任务{entry.TaskId} · 值 {entry.Value}");
+                while (_wantedLifecycleEventLines.Count > 128) _wantedLifecycleEventLines.Dequeue();
+            }
         }
         WantedLifecycleEventsText = _wantedLifecycleEventLines.Count == 0 ? "暂无事件" : string.Join("\n", _wantedLifecycleEventLines);
         if (WantedEnvelopeProbeOnly) return;
@@ -117,6 +132,7 @@ public partial class GameUi
     public void ResetWantedLifecycleEvents()
     {
         _wantedLifecycleEventLines.Clear(); _wantedLifecycleEventSequence = 0; WantedLifecycleEventsText = "";
+        _wantedLifecycleEventOwner = null; _wantedLifecycleEventRevision = 0;
     }
     public void ResetWantedLifecycleUi()
     {
