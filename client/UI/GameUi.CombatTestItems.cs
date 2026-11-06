@@ -17,6 +17,18 @@ public partial class GameUi
     public bool CombatTestItemsOpen=>GodotObject.IsInstanceValid(this)&&!IsQueuedForDeletion()&&Page=="adventure"&&_section=="combat-test-items"&&
         _modal is{} modal&&GodotObject.IsInstanceValid(modal)&&!modal.IsQueuedForDeletion()&&ModalOpen&&
         _combatItemsPanel is{} panel&&GodotObject.IsInstanceValid(panel)&&!panel.IsQueuedForDeletion()&&ReferenceEquals(panel,_sourcePanel);
+    public void CloseCombatTestItemsTop()
+    {
+        if(!CombatTestItemsOpen)return;
+        if(_sourceItemTip is{} tip&&GodotObject.IsInstanceValid(tip)&&!tip.IsQueuedForDeletion())
+        {CloseCombatTestItemDetails(tip);return;}
+        ResetCombatTestItems();
+    }
+    private void CloseCombatTestItemDetails(SourcePrefabView tip)
+    {
+        if(!ReferenceEquals(tip,_sourceItemTip)||!GodotObject.IsInstanceValid(tip)||tip.IsQueuedForDeletion())return;
+        _sourceItemTip=null;_combatItemsTipButtons.Clear();_combatItemsTipItem=null;tip.QueueFree();
+    }
     public void ResetCombatTestItems()
     {
         bool close=CombatTestItemsOpen;
@@ -132,7 +144,7 @@ public partial class GameUi
         {
             if(!CombatItemUiCurrent(panel,epoch)||!ReferenceEquals(tip,_sourceItemTip)||
                 !GodotObject.IsInstanceValid(tip)||tip.IsQueuedForDeletion())return;
-            _sourceItemTip=null;_combatItemsTipButtons.Clear();_combatItemsTipItem=null;tip.QueueFree();
+            CloseCombatTestItemDetails(tip);
         },"CombatTestItemDetailsBack")??throw new InvalidDataException("combat_test_item_details_close_missing");
         back.Disabled=false;back.TooltipText="返回测试背包（不使用或变更物品）";
         tip.SetText("$itemName",CombatTestEquipmentAppearance.DisplayName(item));tip.SetText("$itemClass",item.Genre==0?"测试装备":"测试药品");

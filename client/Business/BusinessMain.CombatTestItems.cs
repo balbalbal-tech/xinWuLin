@@ -42,7 +42,7 @@ public partial class BusinessMain
     {
         if(input is not InputEventKey{Pressed:true,Echo:false} key||_ui.TextFocused)return false;
         if(key.Keycode==Key.Escape&&_ui.CombatTestItemsOpen)
-        {_ui.ResetCombatTestItems();GetViewport().SetInputAsHandled();return true;}
+        {_ui.CloseCombatTestItemsTop();GetViewport().SetInputAsHandled();return true;}
         if(key.Keycode is Key.I or Key.F3 or Key.F4)
         {OpenCombatTestItems();GetViewport().SetInputAsHandled();return true;}
         return false;
