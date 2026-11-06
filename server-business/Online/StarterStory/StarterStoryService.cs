@@ -401,7 +401,7 @@ internal sealed partial class StarterStoryService
         // Unsupported ordinary leaf kinds must not become bypassable OR branches.
         !(finish?conditions.Finish:conditions.Accept).Any(c=>c.Kind==StarterStoryConditionKind.SourceItemAvailability) &&
         ((finish?conditions.FinishExpression:conditions.AcceptExpression) is null ||
-            !(finish?conditions.Finish:conditions.Accept).Any(c=>c.Kind is StarterStoryConditionKind.SpecifiedTaskComplete or StarterStoryConditionKind.PlayerSex)) &&
+            !(finish?conditions.Finish:conditions.Accept).Any(c=>c.Kind is StarterStoryConditionKind.SpecifiedTaskComplete or StarterStoryConditionKind.SpecifiedTaskNotTaken or StarterStoryConditionKind.PlayerSex)) &&
         conditions.Evaluate(finish, new StarterStoryConditionContext(actor.Level,
             (key, expected) => player.Tasks.TryGetValue(key, out long value) && value == expected,
             () => !StarterStoryPolicy.ValidRoute(player.Route),

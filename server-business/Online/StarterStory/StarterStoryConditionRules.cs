@@ -4,7 +4,7 @@ using System.Text.Json;
 
 namespace Jianxia2.BusinessHost.StarterStory;
 
-internal enum StarterStoryConditionKind { MinimumLevel, TaskVariableEquals, NoPlayerRoute, PreviousTaskComplete, SourceEquipment, SpecifiedTaskComplete, PlayerSex, TaskVariableGreaterThan, TaskVariableComparison, SourceItemAvailability }
+internal enum StarterStoryConditionKind { MinimumLevel, TaskVariableEquals, NoPlayerRoute, PreviousTaskComplete, SourceEquipment, SpecifiedTaskComplete, PlayerSex, TaskVariableGreaterThan, TaskVariableComparison, SourceItemAvailability, SpecifiedTaskNotTaken }
 internal sealed record StarterStoryCondition(int SourceId, StarterStoryConditionKind Kind, int Key = 0, int Value = 0, SourceItemKey? Item = null,
     [property: System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] int Comparison = 0);
 
@@ -58,8 +58,9 @@ internal sealed class StarterStoryConditionRules
                 case "ExTask":
                     Tail(2); condition=new(id,StarterStoryConditionKind.PreviousTaskComplete); break;
                 case "TaskID":
-                    Tail(4); if(c[3]!="1") throw Invalid();
-                    condition=new(id,StarterStoryConditionKind.SpecifiedTaskComplete,Key:Number(c[2],1,1240)); break;
+                    Tail(4); if(c[3] is not ("0" or "1")) throw Invalid();
+                    // Original check_taskid mode0 requires both no active slot and no completion bit.
+                    condition=new(id,c[3]=="1"?StarterStoryConditionKind.SpecifiedTaskComplete:StarterStoryConditionKind.SpecifiedTaskNotTaken,Key:Number(c[2],1,1240)); break;
                 case "Sex":
                     Tail(3); condition=new(id,StarterStoryConditionKind.PlayerSex,Value:Number(c[2],1,2)); break;
                 case "Equip":
@@ -117,7 +118,8 @@ internal sealed record StarterStoryConditionContext(int Level,
     Func<StarterStoryCondition, bool> SourceEquipment,
     Func<int, int, bool>? TaskVariableGreaterThan = null,
     Func<int, int, int, bool>? TaskVariableComparison = null,
-    Func<StarterStoryCondition,bool>? SourceItemAvailability = null)
+    Func<StarterStoryCondition,bool>? SourceItemAvailability = null,
+    Func<int,bool>? SpecifiedTaskNotTaken = null)
 {
     internal bool CompareVariable(StarterStoryCondition rule)
     {
@@ -148,6 +150,8 @@ internal static class StarterStoryConditionEvaluator
                 [StarterStoryConditionKind.NoPlayerRoute] = static (_, context) => context.NoPlayerRoute(),
                 [StarterStoryConditionKind.PreviousTaskComplete] = static (_, context) => context.PreviousTaskComplete(),
                 [StarterStoryConditionKind.SpecifiedTaskComplete] = static (rule, context) => context.SpecifiedTaskComplete(rule.Key),
+                // Missing adapters fail closed. Not-completed alone cannot prove mode0.
+                [StarterStoryConditionKind.SpecifiedTaskNotTaken] = static (rule, context) => context.SpecifiedTaskNotTaken?.Invoke(rule.Key)==true,
                 [StarterStoryConditionKind.PlayerSex] = static (rule, context) => context.PlayerSex(rule.Value),
                 [StarterStoryConditionKind.SourceEquipment] = static (rule, context) => context.SourceEquipment(rule),
                 [StarterStoryConditionKind.SourceItemAvailability] = static (rule,context)=>context.SourceItemAvailability?.Invoke(rule)==true

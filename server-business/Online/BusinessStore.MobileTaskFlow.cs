@@ -142,6 +142,8 @@ internal static class MobileTaskFlowPolicy
                     StarterStoryConditionKind.NoPlayerRoute=>p.Route==0,
                     StarterStoryConditionKind.PreviousTaskComplete=>completed.Contains(r.TaskId-1),
                     StarterStoryConditionKind.SpecifiedTaskComplete=>completed.Contains(x.Key),
+                    // Replay the state before this receipt, not the player's later completed history.
+                    StarterStoryConditionKind.SpecifiedTaskNotTaken=>!completed.Contains(x.Key)&&!accepted.Contains(x.Key),
                     StarterStoryConditionKind.PlayerSex=>StarterStoryConditionRules.MatchesPlayerSex(x.Value,p.Gender),
                     StarterStoryConditionKind.SourceEquipment=>Equipment(x),StarterStoryConditionKind.SourceItemAvailability=>ItemAvailability(x),_=>false});
                 if(catalog.AcceptItemAvailabilityEnabled&&!itemProofs.SequenceEqual(r.ItemAvailabilityProofs!))throw new InvalidDataException("task_item_receipt_prefix_proof");

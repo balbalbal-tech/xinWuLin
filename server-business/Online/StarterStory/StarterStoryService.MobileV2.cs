@@ -29,7 +29,8 @@ internal sealed partial class StarterStoryService
                 if(finish||mobileTaskFlow?.AcceptItemAvailabilityEnabled!=true)return false;
                 var proof=MobileTaskItemAvailabilityPolicy.Current(itemAuthorityState??state,mobileTaskFlow,p,id,condition);
                 if(proof is null)return false;visitedItems?.Add(proof);return true;
-            }));
+            },
+            taskId=>!Complete(p,taskId)&&ActiveSlot(p,taskId)==0));
     private string MobileV2Code(StoredAdventurePlayer p,LearningActor a,string npc,int id,bool finish,StarterStoryFixedContactProof? contact=null,OnlineState? itemAuthorityState=null)
     {
         if(mobileTaskFlow is null||p.MobileTaskFlow?.CatalogIdentity!=mobileTaskFlow.Identity)return "mobile_task_v2_catalog";
