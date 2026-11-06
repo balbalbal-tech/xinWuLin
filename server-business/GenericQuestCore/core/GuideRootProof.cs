@@ -54,6 +54,12 @@ internal sealed class GuideVisitProofScope
    var o=authority.ReadCurrent();RequireShape(quest,exactAcceptedInstance,questSourceIdentity,sourceTarget,o);if(o!=cap.Observation)throw Bad("exact_before_root_pose");authority.RequireActiveInstance(o,quest,exactAcceptedInstance,questSourceIdentity,sourceTarget);authority.RequireDirectPreviousRoot(o);if(authority.ReadCurrent()!=o)throw Bad("authority_changed_root");if(Now()>=cap.Expires)throw Bad("expired_during_authority");return o;}
   finally{entered=false;}
  }
+ // Temporal recheck only after Consume; it does not grant root or instance authority.
+ internal void RecheckConsumedDeadline(GuideVisitCapability exact)
+ {
+  Enter();try{if(exact is null||exact.Owner!=owner||!exact.Used||pending is not null)throw Bad("commit_capability");if(Now()>=exact.Expires)throw Bad("expired_before_journal");}
+  finally{entered=false;}
+ }
  internal void Cancel(){Enter();try{Clear();}finally{entered=false;}}
  internal void Retire(){if(entered)throw Bad("callback_reentry");Clear();retired=true;}
 }

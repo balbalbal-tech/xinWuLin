@@ -43,12 +43,13 @@ public sealed partial class QuestEngine {
   int progress=checked(old.Progress+1);var updated=old with {Progress=progress,Phase=progress>=q.TargetCount?QuestPhase.Ready:QuestPhase.Active};
   return Commit("Death",state with {Revision=state.Revision+1,World=c,Quests=state.Quests.SetItem(state.Quests.IndexOf(old),updated),Deaths=state.Deaths.Add(new(d,q.Id,old.InstanceId))},c);
  }}
- private OperationResult Commit(string kind,Aggregate after,WorldContext context,string? receipt=null,long? contactExpires=null) {
+ private OperationResult Commit(string kind,Aggregate after,WorldContext context,string? receipt=null,long? contactExpires=null,Action? beforeJournal=null) {
   try{RecoveryRules.World(context);}catch(InvalidDataException e){throw new InvalidOperationException("invalid_context",e);}
   try{if(world.Read()!=context)return new("Rejected",null);}catch{faulted=true;return new("OutcomeUnknown",null);}
   if(after.Quests.Length>256||after.Deaths.Length>4096||after.Rewards.Length>256)throw new InvalidOperationException("bounded_model_capacity");
   var tx=new QuestTransaction(Guid.NewGuid().ToString("N"),kind,state.Revision,Policy.Hash(state),after,Policy.Hash(after),"");tx=tx with {TransactionSha256=Policy.Hash(tx)};
   if(contactExpires is long expires&&Now()>=expires)throw new InvalidOperationException("contact_fence");
+  beforeJournal?.Invoke();
   JournalAck ack;try{ack=journal.Commit(tx);}catch{faulted=true;return new("OutcomeUnknown",null);}
   if(ack is null){faulted=true;return new("OutcomeUnknown",null);}
   if(ack.Status==CommitStatus.Rejected)return new("Rejected",null);

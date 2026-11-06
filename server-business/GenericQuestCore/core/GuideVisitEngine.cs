@@ -18,11 +18,11 @@ public sealed partial class QuestEngine
  {
   lock(gate){using var operation=Enter();Check();ArgumentNullException.ThrowIfNull(exact);var c=Current();var q=deployment.Get(exact.QuestId);Eligible(q,c);var old=state.Quests.SingleOrDefault(s=>s.QuestId==q.Id);
    if(q.Primitive!="Guide"||q.Guide is null||old is null||old.Phase!=QuestPhase.Active||old.Progress!=0||state.GuideVisits.Any(v=>v.QuestId==q.Id))throw new InvalidOperationException("guide_active_real_instance_required");
-   var o=(guideProof??throw new InvalidOperationException("guide_authority_required")).Consume(exact,q.Id,old.InstanceId,q.SourceSha256,q.Guide);if(o.World!=c)throw new InvalidOperationException("guide_world_projection_mismatch");
+   var proof=guideProof??throw new InvalidOperationException("guide_authority_required");var o=proof.Consume(exact,q.Id,old.InstanceId,q.SourceSha256,q.Guide);if(o.World!=c)throw new InvalidOperationException("guide_world_projection_mismatch");
    var completion=new GuideVisitCompletion(q.Id,old.InstanceId,q.SourceSha256,q.Guide,o,"");completion=completion with{ReceiptId=Policy.Hash(new{Domain="NEW-guide-root-visit-v3-20261029",Deployment=deployment.Sha256,Completion=completion})};
    // Zero XP: the sole publication is the root journal. Reward list is untouched.
    var after=state with{Revision=checked(state.Revision+1),World=c,Quests=state.Quests.SetItem(state.Quests.IndexOf(old),old with{Progress=1,Phase=QuestPhase.Ready}),GuideVisits=state.GuideVisits.Add(completion)};
-   return Commit("GuideVisit",after,c,completion.ReceiptId);
+   return Commit("GuideVisit",after,c,completion.ReceiptId,beforeJournal:()=>proof.RecheckConsumedDeadline(exact));
   }
  }
 }
