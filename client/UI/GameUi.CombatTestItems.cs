@@ -123,6 +123,13 @@ public partial class GameUi
         _combatItemsTipButtons.Clear();_combatItemsTipItem=item;
         var tip=SourcePrefabView.Create(_modal,"LegacyItemTips",exclusiveTextureLifetime:true);_sourceItemTip=tip;
         tip.ShowRoot();tip.SetLegacyLayerOffset(1500);tip.MouseFilter=MouseFilterEnum.Stop;
+        var back=tip.Bind("$closeBg",()=>
+        {
+            if(!CombatItemUiCurrent(panel,epoch)||!ReferenceEquals(tip,_sourceItemTip)||
+                !GodotObject.IsInstanceValid(tip)||tip.IsQueuedForDeletion())return;
+            _sourceItemTip=null;_combatItemsTipButtons.Clear();_combatItemsTipItem=null;tip.QueueFree();
+        },"CombatTestItemDetailsBack")??throw new InvalidDataException("combat_test_item_details_close_missing");
+        back.Disabled=false;back.TooltipText="返回测试背包（不使用或变更物品）";
         tip.SetText("$itemName",CombatTestEquipmentAppearance.DisplayName(item));tip.SetText("$itemClass",item.Genre==0?"测试装备":"测试药品");
         tip.SetText("$itemDurable","—");tip.SetText("$itemCount_Bag",item.BagCell>=0?item.Quantity.ToString():"0");tip.SetText("$itemCount_Bank","—");tip.SetText("$itemStack",item.Quantity.ToString());
         tip.SetText("$itemFlagInfo",item.EquipmentSlot>0?$"NEW 服务器装备槽 {item.EquipmentSlot}":"服务器背包");
