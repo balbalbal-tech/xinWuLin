@@ -32,6 +32,7 @@ public partial class GameUi
         ++_mobileTumoEpoch; _mobileTumoOwner = null; _mobileTumoView = null;
         _mobileChanyuan=null;_mobileChanyuanReady=false;_mobileChanyuanPending=false;
         _mobileSelfSupport=null;_mobileSelfSupportReady=false;_mobileSelfSupportPending=false;
+        _mobileWuxiang=null;_mobileWuxiangReady=false;_mobileWuxiangPending=false;
         CloseMobileTumoDemo(); _mobileBladeRows.Clear(); _mobileTumoSlot = null; _mobileTumoOpen = null;
         if (_mobileTumoHud is { } old && GodotObject.IsInstanceValid(old))
         { old.Visible = false; old.GetParent()?.RemoveChild(old); old.QueueFree(); }
