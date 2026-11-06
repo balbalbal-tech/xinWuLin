@@ -89,8 +89,8 @@ internal sealed partial class StarterStoryService
         "Explicitly named original Unity east display; NEW GS100 semantic contact, not native GS spawn proof");
     private IReadOnlyList<AdventureNavigationNpc> WithStorageNpc(IReadOnlyList<AdventureNavigationNpc> npcs) =>
         NorthStorageEnabled ? npcs.Append(NorthStorageNpc).Append(EastStorageNpc).ToArray() : npcs;
-    internal IReadOnlyList<AdventureNavigationNpc> NpcBindings => WithStorageNpc(BaseNpcBindings);
-    internal IReadOnlyList<AdventureNavigationNpc> NpcBindingsFor(string gender) => WithStorageNpc(BaseNpcBindingsFor(gender));
+    internal IReadOnlyList<AdventureNavigationNpc> NpcBindings => WithStorageNpc(mobileTaskFlow?.ContactNpcBindings??BaseNpcBindings);
+    internal IReadOnlyList<AdventureNavigationNpc> NpcBindingsFor(string gender) => WithStorageNpc(mobileTaskFlow?.ContactNpcBindings??BaseNpcBindingsFor(gender));
     // Service-only menu capability. No synthetic quest and no task endpoint alias.
     internal bool CanOpenNpc(string key) => OffersNpc(key) || NorthStorageEnabled && (key is OrdinaryStorageNpcIdentity.NorthKey or OrdinaryStorageNpcIdentity.EastKey);
     private bool CanContactNorthStorage(AdventurePosition position, string key) => NorthStorageEnabled && key == OrdinaryStorageNpcIdentity.NorthKey &&
@@ -108,6 +108,7 @@ internal sealed partial class StarterStoryService
     internal bool StarterTrainingEnabled => catalog.Training is not null;
     internal bool OffersNpc(string key) => catalog.Definitions.Values.Any(d => d.FromKey == key || d.ToKey == key);
     internal bool CanContact(AdventurePosition position, string key) => navigation.CanContact(position, key) ||
+        mobileTaskFlow is not null && MobileTaskNpcContacts.CanContact(navigation,position,key,mobileTaskFlow.ContactNpcBindings) ||
         catalog.CityTour is not null && CityTourContacts.CanContact(navigation, position, key) ||
         catalog.Town is not null && StarterTownContacts.CanContact(navigation, position, key) ||
         catalog.Novice is not null && NoviceContacts.CanContact(navigation, position, key) || CanContactNorthStorage(position, key) || CanContactEastStorage(position, key);

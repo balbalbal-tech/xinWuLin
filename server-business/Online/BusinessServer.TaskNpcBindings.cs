@@ -13,7 +13,7 @@ public sealed partial class BusinessServer
         if(_sourceWorldStartup?.FixedTaskContacts is not null)return;
         foreach(var role in _mobileTaskFlowV2Catalog.MobileNpcRoles)
         {
-            var configured=MobileConfiguredSpawnCatalog.NonCombatNpcs.SingleOrDefault(x=>x.RuntimeUid==role.SourceSpawnId);
+            var configured=MobileConfiguredSpawnCatalog.TaskNonCombatNpcs.SingleOrDefault(x=>x.RuntimeUid==role.SourceSpawnId);
             if(configured is not null)
             {
                 MobileConfiguredSpawnCatalog.RequireCanonical(configured);

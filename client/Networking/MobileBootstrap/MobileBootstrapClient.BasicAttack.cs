@@ -23,7 +23,7 @@ public sealed partial class MobileBootstrapClient
         if(result.GsNpcHealthAcceptedVersion!=(EnableGsNpcHealthV2?2:0)||EnableGsNpcHealthV2!=(result.GsNpcHealthDomainV2 is not null))throw new InvalidDataException("mobile_gs_npc_health_not_accepted");
         if(result.ConfiguredPopulationDigest!=((EnableGsNpcHealthV2||EnableRegisteredSkillTargets)?MobileConfiguredSpawnCatalog.Digest:null))throw new InvalidDataException("configured_population_not_accepted");
         var noncombat=result.ConfiguredNonCombatNpcUids??Array.Empty<uint>();
-        if(noncombat.Count>MobileConfiguredSpawnCatalog.NonCombatNpcs.Count||noncombat.Distinct().Count()!=noncombat.Count||noncombat.Any(uid=>MobileConfiguredSpawnCatalog.Find(uid)?.Role!=MobileConfiguredSpawnRole.NonCombatNpc))throw new InvalidDataException("configured_noncombat_roster");
+        if(noncombat.Count>MobileConfiguredSpawnCatalog.TaskNonCombatNpcs.Count||noncombat.Distinct().Count()!=noncombat.Count||noncombat.Any(uid=>MobileConfiguredSpawnCatalog.Find(uid)?.Role!=MobileConfiguredSpawnRole.NonCombatNpc))throw new InvalidDataException("configured_noncombat_roster");
         _configuredNonCombatNpcs=noncombat.Select(uid=>MobileConfiguredSpawnCatalog.Find(uid)!).ToArray();
         if(result.GsNpcHealthDomainV2 is {} domain)MobileNpcHealthDomainContract.ValidateDescriptor(domain);
         return result.GsNpcHealthDomainV2;

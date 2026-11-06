@@ -8,11 +8,12 @@ public enum MobileConfiguredSpawnRole { NonCombatNpc, CombatMonster }
 // a UID or model. Only the exact pinned current configuration creates instances.
 public sealed class MobileConfiguredSpawnDescriptor
 {
-    internal MobileConfiguredSpawnDescriptor(MobileConfiguredSpawnCatalog.Row r)
-    { SlotKey=r.SlotKey;RuntimeUid=r.RuntimeUid;Role=Enum.Parse<MobileConfiguredSpawnRole>(r.Role);MapId=r.MapId;ResourceMapId=r.ResourceMapId;GsMapId=r.GsMapId;PrototypeId=r.PrototypeId;ModelId=r.ModelId;Name=r.Name;SourceTemplateKey=r.SourceTemplateKey;X=r.X;Y=r.Y;Z=r.Z;Heading=r.Heading;SourceRegion=r.SourceRegion;CellX=r.CellX;CellY=r.CellY;NativeX=r.NativeX;NativeY=r.NativeY;SourceSha256=r.SourceSha256;DisplaySha256=r.DisplaySha256; }
+    internal MobileConfiguredSpawnDescriptor(MobileConfiguredSpawnCatalog.Row r,string? profile=null,string? digest=null)
+    { profileId=profile??MobileConfiguredSpawnCatalog.Profile;populationDigest=digest??MobileConfiguredSpawnCatalog.Digest;SlotKey=r.SlotKey;RuntimeUid=r.RuntimeUid;Role=Enum.Parse<MobileConfiguredSpawnRole>(r.Role);MapId=r.MapId;ResourceMapId=r.ResourceMapId;GsMapId=r.GsMapId;PrototypeId=r.PrototypeId;ModelId=r.ModelId;Name=r.Name;SourceTemplateKey=r.SourceTemplateKey;X=r.X;Y=r.Y;Z=r.Z;Heading=r.Heading;SourceRegion=r.SourceRegion;CellX=r.CellX;CellY=r.CellY;NativeX=r.NativeX;NativeY=r.NativeY;SourceSha256=r.SourceSha256;DisplaySha256=r.DisplaySha256; }
     public MobileOrdinaryDefinition Definition=>new(MapId,RuntimeUid,PrototypeId,ModelId,Name,X,Y,Z,Heading,0,0);
-    public string ProfileId=>MobileConfiguredSpawnCatalog.Profile;
-    public string PopulationDigest=>MobileConfiguredSpawnCatalog.Digest;
+    private readonly string profileId,populationDigest;
+    public string ProfileId=>profileId;
+    public string PopulationDigest=>populationDigest;
     public string SlotKey {get;} public uint RuntimeUid {get;} public MobileConfiguredSpawnRole Role {get;}
     public uint MapId {get;} public uint ResourceMapId {get;} public int GsMapId {get;}
     public uint PrototypeId {get;} public uint ModelId {get;} public string Name {get;}
@@ -32,7 +33,9 @@ public static class MobileConfiguredSpawnCatalog
     private static readonly IReadOnlyList<MobileConfiguredSpawnDescriptor> all=Read();
     public static IReadOnlyList<MobileConfiguredSpawnDescriptor> Monsters {get;}=Array.AsReadOnly(all.Where(x=>x.Role==MobileConfiguredSpawnRole.CombatMonster).ToArray());
     public static IReadOnlyList<MobileConfiguredSpawnDescriptor> NonCombatNpcs {get;}=Array.AsReadOnly(all.Where(x=>x.Role==MobileConfiguredSpawnRole.NonCombatNpc).ToArray());
-    public static MobileConfiguredSpawnDescriptor? Find(uint uid)=>all.FirstOrDefault(x=>x.RuntimeUid==uid);
+    // Old west population and default merchant list are unchanged. Extra task contacts require explicit role selection.
+    public static IReadOnlyList<MobileConfiguredSpawnDescriptor> TaskNonCombatNpcs=>Array.AsReadOnly(NonCombatNpcs.Concat(MobileTaskClothingNpcCatalog.All).ToArray());
+    public static MobileConfiguredSpawnDescriptor? Find(uint uid)=>all.FirstOrDefault(x=>x.RuntimeUid==uid)??MobileTaskClothingNpcCatalog.Find(uid);
     public static bool IsMonster(uint uid)=>Find(uid)?.Role==MobileConfiguredSpawnRole.CombatMonster;
     public static void RequireCanonical(MobileConfiguredSpawnDescriptor value)
     {if(value is null||!ReferenceEquals(Find(value.RuntimeUid),value))throw new InvalidDataException("configured_spawn_unregistered_descriptor");}

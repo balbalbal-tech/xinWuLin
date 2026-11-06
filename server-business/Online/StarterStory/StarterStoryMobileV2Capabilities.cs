@@ -24,6 +24,7 @@ internal sealed class StarterStoryMobileV2Catalog
     internal long CashMaximum=>MobileTaskCashContract.Maximum(CashCapabilities);
     internal long AwardCash(long before,int amount)=>before>=0&&amount>0&&before<=CashMaximum-amount?checked(before+amount):throw new InvalidDataException("mobile_task_cash_budget");
     internal IReadOnlyList<TaskNpcRole> MobileNpcRoles { get; }
+    internal IReadOnlyList<Adventure.AdventureNavigationNpc> ContactNpcBindings { get; }
     internal TaskNpcRole? Role(string key)=>MobileNpcRoles.SingleOrDefault(x=>x.Key==key);
     internal string Identity { get; }
     internal int ExperienceRulesVersion {get;}
@@ -44,11 +45,12 @@ internal sealed class StarterStoryMobileV2Catalog
         MobileNpcRoles=Array.AsReadOnly((story.SourceAdmission?.NpcRoles??Array.Empty<TaskNpcRole>()).Where(x=>x.EnabledForMobile).ToArray());
         if(MobileNpcRoles.Count==0)throw new InvalidDataException("mobile_task_contact_capability_empty");
         foreach(var role in MobileNpcRoles) {
-            var known=Adventure.AdventureNavigation.Npcs.SingleOrDefault(x=>x.Key==role.Key);
+            var known=MobileTaskNpcContacts.Resolve(role);
             if(known is null||known.Name!=role.Name||known.UnitySpawnId!=role.SourceSpawnId||known.UnityEntryId!=role.EntryId||known.ModelResource!=role.Model||
                 role.MapId!=25||role.SourceMapId!=100||Math.Abs(known.Position.X-role.X)>0.00001||Math.Abs(known.Position.Z-role.Z)>0.00001)
                 throw new InvalidDataException("mobile_task_npc_binding_evidence_mismatch");
         }
+        ContactNpcBindings=Array.AsReadOnly(Adventure.AdventureNavigation.Npcs.Concat(MobileNpcRoles.Select(role=>MobileTaskNpcContacts.Resolve(role)!).Where(n=>!Adventure.AdventureNavigation.Npcs.Any(old=>old.Key==n.Key))).ToArray());
         Storage=new System.Collections.ObjectModel.ReadOnlyDictionary<int,MobileTaskStorage>(storage.ToDictionary(x=>x.Key,x=>x.Value));
         ActiveSlots=Array.AsReadOnly(activeSlots.ToArray());
         var denied=new Dictionary<int,string>();
@@ -87,6 +89,8 @@ internal sealed class StarterStoryMobileV2Catalog
         if(expressions.Length!=0)identityBytes=JsonSerializer.SerializeToUtf8Bytes(new{
             ConditionExpressionPolicy="gs-lua4-boolean-v1",Expressions=expressions,Catalog=JsonSerializer.Deserialize<JsonElement>(identityBytes)});
         if(AcceptItemAvailabilityEnabled)identityBytes=JsonSerializer.SerializeToUtf8Bytes(new{AcceptItemAvailabilityPolicy="task-item-accept-proof-v1",Catalog=JsonSerializer.Deserialize<JsonElement>(identityBytes)});
+        if(MobileNpcRoles.Any(role=>role.Key==MobileTaskClothingNpcCatalog.NpcKey))
+            identityBytes=JsonSerializer.SerializeToUtf8Bytes(new{TaskNpcPolicy=MobileTaskClothingNpcCatalog.Profile,TaskNpcDigest=MobileTaskClothingNpcCatalog.Digest,Catalog=JsonSerializer.Deserialize<JsonElement>(identityBytes)});
         Identity=Convert.ToHexString(SHA256.HashData(identityBytes)).ToLowerInvariant();
     }
     internal static StarterStoryMobileV2Catalog Load(string root,int experienceRulesVersion=StarterStoryMobileExperiencePolicy.Legacy)
