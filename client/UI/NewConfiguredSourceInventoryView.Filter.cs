@@ -13,6 +13,8 @@ public partial class NewConfiguredSourceInventoryView
  private int inventorySort;
  private NewInventoryReadSnapshot? filterSnapshot;
  private NewInventoryReadRow[] filteredEntries=[];
+ private LineEdit.TextSubmittedEventHandler? inventorySubmit;
+ private long inventorySubmitGeneration;
 
  public override void _UnhandledKeyInput(InputEvent input)
  {
@@ -26,7 +28,7 @@ public partial class NewConfiguredSourceInventoryView
  {
   // NEW display-only tools, not the original inventory arrange/split commands.
   var bar=new HBoxContainer{Name="ReadonlyInventoryFilter",MouseFilter=MouseFilterEnum.Stop};body.AddChild(bar);
-  inventoryQuery=new LineEdit{Name="ReadonlyInventorySearch",PlaceholderText="搜索名称或库存键",MaxLength=128,ClearButtonEnabled=true,SizeFlagsHorizontal=SizeFlags.ExpandFill,CustomMinimumSize=new(176,32),TooltipText="NEW只读搜索（Ctrl+F）；按已验证名称或原始库存键匹配，不改变库存"};bar.AddChild(inventoryQuery);
+  inventoryQuery=new LineEdit{Name="ReadonlyInventorySearch",PlaceholderText="搜索名称或库存键",MaxLength=128,ClearButtonEnabled=true,KeepEditingOnTextSubmit=true,SizeFlagsHorizontal=SizeFlags.ExpandFill,CustomMinimumSize=new(176,32),TooltipText="NEW只读搜索（Ctrl+F，Enter查看唯一结果）；按已验证名称或原始库存键匹配，不改变库存"};bar.AddChild(inventoryQuery);
   inventoryCategory=new OptionButton{Name="ReadonlyInventoryCategory",CustomMinimumSize=new(136,32),TooltipText="NEW只读来源分类；数字直接来自已验证目录，未映射键单独保留，不推测用途或操作权限"};bar.AddChild(inventoryCategory);
   inventoryCategory.AddItem("全部分类");inventoryCategory.AddItem("未映射");
   inventorySourceClasses=NewMobileItemDirectory.Entries.Values.Where(entry=>entry is{SourcePrototypeAndIconJoinVerified:true,Metadata:not null}).Select(entry=>entry.Metadata!.Class).Distinct().Order().ToArray();
@@ -54,7 +56,7 @@ public partial class NewConfiguredSourceInventoryView
  {
   page=0;ClearInventoryFilterProjection();ClearDetailRows();Render();
  }
- private void ClearInventoryFilterProjection(){filterSnapshot=null;filteredEntries=[];}
+ private void ClearInventoryFilterProjection(){RetireInventorySubmit();filterSnapshot=null;filteredEntries=[];}
  private void ResetInventoryFilter()
  {
   inventoryFilter="";inventorySort=0;inventoryQuery.Text="";inventoryOrder.Select(0);inventoryCategoryIndex=0;inventoryCategory.Select(0);
@@ -71,7 +73,30 @@ public partial class NewConfiguredSourceInventoryView
   // LINQ ordering is stable: equal quantities keep the confirmed source order.
   if(inventorySort==1)selected=selected.OrderByDescending(entry=>entry.Quantity);
   else if(inventorySort==2)selected=selected.OrderBy(entry=>entry.Quantity);
-  filteredEntries=selected.ToArray();filterSnapshot=snapshot;return filteredEntries;
+  filteredEntries=selected.ToArray();filterSnapshot=snapshot;BindInventorySubmit(snapshot);return filteredEntries;
+ }
+ // NEW local navigation only. Every projection owns its own submit callback.
+ private void RetireInventorySubmit()
+ {
+  inventorySubmitGeneration=checked(inventorySubmitGeneration+1);
+  if(inventorySubmit is{} old&&inventoryQuery is not null&&GodotObject.IsInstanceValid(inventoryQuery))inventoryQuery.TextSubmitted-=old;
+  inventorySubmit=null;
+ }
+ private void BindInventorySubmit(NewInventoryReadSnapshot snapshot)
+ {
+  RetireInventorySubmit();
+  if(inventoryFilter.Length==0||filteredEntries.Length!=1||current() is not{} owner)return;
+  long own=inventorySubmitGeneration;string expected=inventoryFilter;var row=filteredEntries[0];
+  inventorySubmit=submitted=>
+  {
+   if(own!=inventorySubmitGeneration||!GodotObject.IsInstanceValid(this)||IsQueuedForDeletion()||!IsVisibleInTree()||
+    inventoryQuery is null||!GodotObject.IsInstanceValid(inventoryQuery)||inventoryQuery.IsQueuedForDeletion()||!inventoryQuery.IsVisibleInTree()||!inventoryQuery.HasFocus()||
+    submitted.Trim()!=expected||inventoryQuery.Text.Trim()!=expected||inventoryFilter!=expected||!state.IsOpen||state.Status!="Confirmed")return;
+   var actual=current();
+   if(actual is null||!SameIconOwner(owner,actual)||!ReferenceEquals(state.Display(actual),snapshot))return;
+   OpenDetail(actual,snapshot,row.RawKey,row.Quantity);
+  };
+  inventoryQuery.TextSubmitted+=inventorySubmit;
  }
  private bool InventoryCategoryMatches(string rawKey)
  {
