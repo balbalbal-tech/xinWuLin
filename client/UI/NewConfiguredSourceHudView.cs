@@ -8,6 +8,7 @@ public partial class NewConfiguredSourceHudView : Control
 {
  private SourcePrefabView source=null!;
  private bool menuOpen;
+ public bool NavigationMenuOpen=>menuOpen;
  private Button upgrade=null!,map=null!,bag=null!,character=null!,journal=null!;
  public override void _Ready(){Ui.Fill(this);MouseFilter=MouseFilterEnum.Ignore;}
  public void Configure(Action openMap,Action openUpgrade,Action? openBag=null,Action? openCharacter=null,Action? openJournal=null)
