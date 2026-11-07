@@ -76,7 +76,7 @@ internal sealed class CombatTestItemPolicy
         return GrantDefinitions(action).Select(d=>ConfiguredEquipmentBodyPolicy.Unavailable(player,d)).FirstOrDefault(code=>code is not null);
     }
     internal static bool IsGrantAction(string action)=>action is "grant-equipment" or "grant-potions" or "grant-appearance-weapons" or ConfiguredCombatTestItemCatalog.Action||TryConfiguredSingle(action,out _)||TryConfiguredConsumable(action,out _);
-    internal static bool Handles(string action) => IsGrantAction(action)||action is "equip" or "unequip" or "use-potion";
+    internal static bool Handles(string action) => IsGrantAction(action)||action is "equip" or "unequip" or "use-potion" or CombatTestBagOrder.Action or CombatTestUnequipAll.Action or CombatTestFillEmpty.Action or CombatTestBagMove.Action;
     internal static CombatTestItemDefinition? Definition(int genre,int detail,int particular) => AllDefinitions.SingleOrDefault(d=>d.Genre==genre&&d.Detail==detail&&d.Particular==particular);
     private static CombatTestItemDefinition? Definition(StoredAdventureItem item) => Definition(item.Genre,item.Detail,item.Particular);
     internal static CombatTestItemDefinition? Definition(string key) => AllDefinitions.SingleOrDefault(d=>d.Key==key);
@@ -85,16 +85,17 @@ internal sealed class CombatTestItemPolicy
     private static T Clone<T>(T value) => JsonSerializer.Deserialize<T>(JsonSerializer.SerializeToUtf8Bytes(value,BusinessStore.Json),BusinessStore.Json)!;
     private static bool ValidOperation(string value) => value is {Length:32} && value.All(char.IsAsciiHexDigit);
 
-    internal string? Apply(OnlineState proposal,uint characterId,string action,long instanceId,int generation,int slot,string operationId,long nowUnixMs)
+    internal string? Apply(OnlineState proposal,uint characterId,string action,long instanceId,int generation,int slot,string operationId,long nowUnixMs,CombatTestBagMoveRequest? move=null)
     {
         if(!Handles(action)) return "combat_test_item_action_unknown";
+        if(action!=CombatTestBagMove.Action&&move is not null)return "combat_test_extraneous_fields";
         if(proposal.CombatTestWorld?.Players.TryGetValue(characterId,out var test)!=true || test is null || !proposal.AdventurePlayers.TryGetValue(characterId,out var p) || !proposal.Gameplay.Actors.TryGetValue(characterId,out var a)) return "combat_test_item_owner_required";
         if(!ValidOperation(operationId)||nowUnixMs<0||nowUnixMs>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()-PotionCooldownMs) return "combat_test_item_request_invalid";
         try { ValidatePlayer(p,test,a.Level); } catch(Exception e) when(e is InvalidDataException or OverflowException) { return "combat_test_item_state_invalid"; }
         if(nowUnixMs<p.CreatedUtc.ToUnixTimeMilliseconds()||test.Receipts.Any(r=>r.AcceptedUnixMs>nowUnixMs))return "combat_test_item_clock_reversed";
         if(p.Hp<=0)return "combat_test_item_actor_dead";
         if(test.Items?.Grants.Any(x=>x.OperationId==operationId)==true || test.Items?.Uses.Any(x=>x.OperationId==operationId)==true) return "combat_test_item_operation_already_recorded";
-        if(IsGrantAction(action) ? instanceId!=0||generation!=0||slot!=0 : instanceId<=0||generation<=0) return "combat_test_item_target_invalid";
+        if(IsGrantAction(action)||action==CombatTestBagOrder.Action||action==CombatTestUnequipAll.Action||action==CombatTestFillEmpty.Action ? instanceId!=0||generation!=0||slot!=0 : instanceId<=0||generation<=0) return "combat_test_item_target_invalid";
         if(action=="use-potion"&&slot!=0) return "combat_test_item_target_invalid";
         var inventory=Clone(p.Inventory); var ledger=test.Items is null?new StoredCombatTestItems():Clone(test.Items);
         if(ledger.Grants.Count+ledger.Uses.Count>=MaximumLedgerEntries) return "combat_test_item_history_full";
@@ -104,6 +105,10 @@ internal sealed class CombatTestItemPolicy
             case var _ when IsGrantAction(action): code=Grant(inventory,ledger,p,action,operationId,nowUnixMs);break;
             case "equip": code=Equip(inventory,p,a.Level,p.Hp,instanceId,generation,slot);break;
             case "unequip": code=Unequip(inventory,p.Hp,instanceId,generation,slot);break;
+            case CombatTestBagOrder.Action: code=SortBag(inventory);break;
+            case CombatTestUnequipAll.Action: code=UnequipAll(inventory);break;
+            case CombatTestFillEmpty.Action: code=FillEmpty(inventory,p,a.Level,p.Hp);break;
+            case CombatTestBagMove.Action: code=MoveBag(inventory,instanceId,generation,slot,move);break;
             default: code=Use(inventory,ledger,instanceId,generation,operationId,nowUnixMs,p.MaxHp,test.Resources.MaxMana,ref hp,ref mana);break;
         }
         if(code is not null) return code;
@@ -200,6 +205,56 @@ internal sealed class CombatTestItemPolicy
         if(!i.Items.TryGetValue(id,out var item)||item.Generation!=generation||i.Equipment.GetValueOrDefault(slot)!=id)return "combat_test_item_not_equipped";
         int cell=i.BagSlots.IndexOf(0);if(cell<0)return "combat_test_item_bag_full";
         i.Equipment.Remove(slot);i.BagSlots[cell]=id;return null;
+    }
+    private static string? MoveBag(StoredAdventureInventory inventory,long id,int generation,int slot,CombatTestBagMoveRequest? move)
+    {
+        if(slot!=0||move is null||!CombatTestBagMove.Cells(move.SourceCell,move.TargetCell))return "combat_test_bag_move_cell_invalid";
+        if(inventory.BagSlots[move.SourceCell]!=id||!inventory.Items.TryGetValue(id,out var item)||item.Generation!=generation)return "combat_test_bag_move_source_changed";
+        if(item.Genre!=0)return "combat_test_bag_move_equipment_only";
+        long target=inventory.BagSlots[move.TargetCell];
+        if(target!=move.TargetInstanceId)return "combat_test_bag_move_target_changed";
+        if(target==0?move.TargetGeneration!=0:!inventory.Items.TryGetValue(target,out var other)||other.Generation!=move.TargetGeneration)return "combat_test_bag_move_target_changed";
+        if(target!=0&&inventory.Items[target].Genre!=0)return "combat_test_bag_move_equipment_only";
+        inventory.BagSlots[move.SourceCell]=target;inventory.BagSlots[move.TargetCell]=id;return null;
+    }
+    // The existing validated private proposal owns all item records. Only its bag
+    // position list changes; quantities, equipment and issuance/use ledgers do not.
+    private static string? SortBag(StoredAdventureInventory inventory)
+    {
+        var cells=CombatTestBagOrder.Cells(inventory.BagSlots.Where(id=>id!=0).Select(id=>
+        {var item=inventory.Items[id];return (id,item.Genre,item.Detail,item.Particular);}));
+        if(inventory.BagSlots.SequenceEqual(cells))return "combat_test_bag_already_sorted";
+        inventory.BagSlots=cells.ToList();return null;
+    }
+    // NEW atomic bulk unequip: reserve all cells before changing the private proposal.
+    private static string? UnequipAll(StoredAdventureInventory inventory)
+    {
+        var equipped=inventory.Equipment.OrderBy(pair=>pair.Key).ToArray();
+        if(equipped.Length==0)return "combat_test_nothing_equipped";
+        var free=inventory.BagSlots.Select((id,index)=>(id,index)).Where(cell=>cell.id==0).Select(cell=>cell.index).ToArray();
+        if(!CombatTestUnequipAll.CanFit(equipped.Length,free.Length))return "combat_test_item_bag_full";
+        for(int index=0;index<equipped.Length;index++)inventory.BagSlots[free[index]]=equipped[index].Value;
+        inventory.Equipment.Clear();return null;
+    }
+    // Plan from authoritative definitions; never replace an occupied slot. The caller
+    // adopts this private clone only after every selected ordinary Equip succeeds.
+    private static string? FillEmpty(StoredAdventureInventory inventory,StoredAdventurePlayer player,int level,int hp)
+    {
+        var candidates=inventory.BagSlots.Select((id,cell)=>(id,cell)).Where(x=>x.id!=0).Select(x=>
+        {
+            var item=inventory.Items[x.id];var d=Definition(item);
+            bool eligible=d is not null&&!d.IsPotion&&DefinitionAdmitted(d)&&level>=d.RequiredLevel&&ConfiguredEquipmentBodyPolicy.Unavailable(player,d) is null;
+            return (item.InstanceId,x.cell,d?.EquipmentSlot??0,eligible);
+        });
+        var selected=CombatTestFillEmpty.Select(inventory.Equipment.Keys,candidates);
+        if(selected.Count==0)return "combat_test_no_empty_equipment_candidate";
+        foreach(long id in selected)
+        {
+            var item=inventory.Items[id];var d=Definition(item)!;
+            if(inventory.Equipment.ContainsKey(d.EquipmentSlot))return "combat_test_item_equipment_slot";
+            var code=Equip(inventory,player,level,hp,id,item.Generation,d.EquipmentSlot);if(code is not null)return code;
+        }
+        return null;
     }
     private static int Restore(int value,int maximum,int percent) => checked((int)Math.Min(maximum,checked((long)value+(long)maximum*percent/100)));
     private static string? Use(StoredAdventureInventory i,StoredCombatTestItems t,long id,int generation,string op,long now,int maxHp,int maxMana,ref int hp,ref int mana)

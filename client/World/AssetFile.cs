@@ -21,18 +21,22 @@ internal static class AssetFile
                 if ((File.GetAttributes(at) & FileAttributes.ReparsePoint) != 0) throw new InvalidDataException("asset_symlink_refused");
             using var input = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
             int bound = limit ?? Limit(relative);
-            if (bound <= 0 || input.Length <= 0 || input.Length > bound) throw new InvalidDataException("asset_size_limit");
-            using var output = new MemoryStream();
-            byte[] buffer = new byte[65536];
-            for (;;)
+            long length = input.Length;
+            if (bound <= 0 || length <= 0 || length > bound) throw new InvalidDataException("asset_size_limit");
+            // Allocate exactly one bounded payload instead of a growing stream plus ToArray copy.
+            stop.ThrowIfCancellationRequested();
+            byte[] bytes = new byte[checked((int)length)];
+            int offset = 0;
+            while (offset < bytes.Length)
             {
                 stop.ThrowIfCancellationRequested();
-                int count = input.Read(buffer, 0, (int)Math.Min(buffer.Length, bound + 1L - output.Length));
-                if (count == 0) break;
-                output.Write(buffer, 0, count);
-                if (output.Length > bound) throw new InvalidDataException("asset_size_limit");
+                int count = input.Read(bytes, offset, Math.Min(65536, bytes.Length - offset));
+                if (count == 0) throw new InvalidDataException("asset_changed_during_read");
+                offset += count;
             }
-            byte[] bytes = output.ToArray();
+            stop.ThrowIfCancellationRequested();
+            if (input.ReadByte() != -1 || input.Length != length)
+                throw new InvalidDataException("asset_changed_during_read");
             if ((Path.GetExtension(relative).ToLowerInvariant() is ".json" or ".gltf") && bytes.AsSpan().StartsWith(new byte[] {239,187,191})) bytes = bytes[3..];
             Validate(relative, bytes);
             return bytes;

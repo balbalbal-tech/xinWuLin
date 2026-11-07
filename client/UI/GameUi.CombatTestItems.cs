@@ -116,7 +116,7 @@ public partial class GameUi
             var cell=panel.GridCell(grid);
             for(int index=0;index<count;index++)
             {
-                var slot=panel.CloneSubtree(template,grid);slot.Position=new(index%5*cell.X,index/5*cell.Y);
+                var slot=panel.CloneSubtree(template,grid);slot.Position=new(index%5*cell.X,index/5*cell.Y);slot.SetMeta("combat_bag_cell",offset+index);
                 bool locked=offset+index>=64;
                 var item=locked?null:state.Items.SingleOrDefault(i=>i.BagCell==offset+index);
                 foreach(string name in new[]{"$lock","$don","$careerLimitObj","$attLimitObj","$bindObj","$flag","select","$quality","$icon"})VisibleIn(slot,name,false);
@@ -126,6 +126,7 @@ public partial class GameUi
                 foreach(var button in CombatItemButtons(slot))
                 {button.Disabled=item is null;if(locked)button.TooltipText="此格未开放：测试背包容量为64格。";}
                 if(item is not null)BindCombatTestItem(panel,slot,item,epoch,"CombatTestBagItem_");
+                if(!locked)BindCombatTestBagMove(panel,slot,offset+index,epoch);
             }
         }
         panel.SetText("$pageLbl",(_combatItemsPage+1).ToString());
@@ -147,6 +148,9 @@ public partial class GameUi
             foreach(var button in CombatItemButtons(slot))button.Disabled=true;
             if(id>0&&state.Items.SingleOrDefault(i=>i.EquipmentSlot==id) is{} item)BindCombatTestItem(panel,slot,item,epoch,"CombatTestEquippedItem_");
         }
+        BindCombatTestBagOrder(panel,epoch);
+        BindCombatTestUnequipAll(panel,epoch);
+        BindCombatTestFillEmpty(panel,epoch);
         SetCombatTestItemsBusy(_combatItemsBusy);
     }
     private void BindCombatTestItem(SourcePrefabView panel,Control slot,CombatTestItemSnapshot item,long epoch,string prefix)

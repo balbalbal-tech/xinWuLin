@@ -35,6 +35,8 @@ public sealed record CombatTestActionRequest : Versioned
     public string MovementSession { get; init; } = "";
     public long ItemInstanceId { get; init; }
     public int ItemGeneration { get; init; }
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public CombatTestBagMoveRequest? BagMove { get; init; }
     public int EquipmentSlot { get; init; }
     public int TargetMap { get; init; }
     public int SkillId { get; init; }

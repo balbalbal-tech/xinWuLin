@@ -219,9 +219,14 @@ internal sealed partial class CombatTestService
         finally { executing = false; }
     }
     internal static bool RequiresNpc(string action) => CombatTestItemPolicy.IsGrantAction(action)||action is CombatTestSourcePrimaryPolicy.Action or "level-60" or "learn-all-skills" or "travel-out";
-    internal static bool KnownAction(string action) => CombatTestItemPolicy.IsGrantAction(action)||action is CombatTestSourcePrimaryPolicy.Action or "level-60" or "learn-all-skills" or "equip" or "unequip" or "use-potion" or "travel-out" or "travel-return" or "cast-skill" or "reset-monsters";
+    internal static bool KnownAction(string action) => CombatTestItemPolicy.IsGrantAction(action)||action is CombatTestSourcePrimaryPolicy.Action or "level-60" or "learn-all-skills" or "equip" or "unequip" or "use-potion" or CombatTestBagOrder.Action or CombatTestUnequipAll.Action or CombatTestFillEmpty.Action or CombatTestBagMove.Action or "travel-out" or "travel-return" or "cast-skill" or "reset-monsters";
     private string? ApplyCore(OnlineState next, uint id, CombatTestActionRequest request)
     {
+        if(request.Action!=CombatTestBagMove.Action&&request.BagMove is not null)return "combat_test_extraneous_fields";
+        if(request.Action==CombatTestBagMove.Action&&(request.BagMove is null||request.EquipmentSlot!=0||request.TargetMap!=0||request.SkillId!=0||request.TargetId!=0||request.TargetGeneration!=0||request.ExpectedTargetRevision!=0||request.SkillLevel!=0||request.CombatEpoch!=""||request.MenuToken!=""))return "combat_test_extraneous_fields";
+        if((request.Action==CombatTestBagOrder.Action||request.Action==CombatTestUnequipAll.Action||request.Action==CombatTestFillEmpty.Action) && (request.ItemInstanceId!=0||request.ItemGeneration!=0||request.EquipmentSlot!=0||
+            request.TargetMap!=0||request.SkillId!=0||request.TargetId!=0||request.TargetGeneration!=0||request.ExpectedTargetRevision!=0||
+            request.SkillLevel!=0||request.CombatEpoch!=""||request.MenuToken!=""))return "combat_test_extraneous_fields";
         if ((request.Action=="grant-appearance-weapons"||CombatTestItemPolicy.IsConfiguredGrant(request.Action)||CombatTestItemPolicy.TryConfiguredConsumable(request.Action,out _)) && (request.TargetMap != 0 || request.SkillId != 0 ||
             request.TargetId != 0 || request.TargetGeneration != 0 || request.ExpectedTargetRevision != 0 || request.SkillLevel != 0 || request.CombatEpoch != ""))
             return "combat_test_extraneous_fields";
