@@ -12,7 +12,7 @@ public partial class ConfiguredWorldMapView
     private long _pointLocationGeneration;
     private Action<InputEvent>? _pointPointer;
 
-    // Only the synchronous native click dispatch owns this request. Saved/forged
+    // Only the synchronous native UI dispatch owns this request. Saved/forged
     // records and a second invocation after dispatch can never become commands.
     public bool CurrentPointRequest(WorldMapPointWalkSelection request)=>
         request is not null&&ReferenceEquals(request,_dispatchingPoint)&&IsOpen&&_detail&&
@@ -25,7 +25,7 @@ public partial class ConfiguredWorldMapView
         ObservePointWalkLocation(mapId,x,z,epoch,p);
         if(mapId!=_state.CurrentMapId||epoch!=_state.OwnerEpoch||p is null||
             !double.IsFinite(x)||!double.IsFinite(z)||x<p.MinX||x>p.MaxX||z<p.MinZ||z>p.MaxZ)
-        { _pointLocationGeneration++; _dispatchingPoint=null; }
+        { _pointLocationGeneration++; _dispatchingPoint=null; if(mapId!=_state.CurrentMapId||epoch!=_state.OwnerEpoch)ResetCoordinateDraft(); }
     }
     public override void _Notification(int what)
     {

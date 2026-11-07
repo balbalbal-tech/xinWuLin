@@ -94,7 +94,7 @@ public partial class ConfiguredWorldMapView : Control
     public override void _Input(InputEvent @event)
     {
         if(!IsOpen)return;
-        TrackPointPointer(@event);
+        TrackPointPointer(@event);TrackCoordinateActivation(@event);
         bool released=false;
         const MouseButtonMask buttons=MouseButtonMask.Left|MouseButtonMask.Right|MouseButtonMask.Middle;
         if(@event is InputEventMouseButton mouse){_resizeButtons=mouse.ButtonMask&buttons;released=!mouse.Pressed;}
@@ -122,7 +122,7 @@ public partial class ConfiguredWorldMapView : Control
     public void SetCatalog(WorldMapCatalog catalog)
     {
         bool wasOpen = IsOpen;
-        ClearPointWalkFeedback();
+        ClearPointWalkFeedback();ResetCoordinateDraft();
         _state.SetCatalog(catalog);
         if (wasOpen && !IsOpen) { Visible = false; ClearWindow(); OpenChanged?.Invoke(false); }
         else if (IsOpen) BuildWindow();
@@ -143,7 +143,7 @@ public partial class ConfiguredWorldMapView : Control
     }
     public void Close()
     {
-        bool wasOpen = IsOpen; _walkRequest=null; _state.Close(); Visible = false; ClearWindow();
+        bool wasOpen = IsOpen; _walkRequest=null;ResetCoordinateDraft(); _state.Close(); Visible = false; ClearWindow();
         if (wasOpen) OpenChanged?.Invoke(false);
     }
     public void Toggle() { if (IsOpen) Close(); else Open(); }
@@ -155,6 +155,7 @@ public partial class ConfiguredWorldMapView : Control
     private void ClearWindow()
     {
         _pointPointer=null;_dispatchingPoint=null;_walkRequestMarker=null;
+        _coordinateX=null;_coordinateZ=null;_coordinateRefresh=null;_coordinateDoubleDown=false;
         _pendingResizeGeneration=null;_pendingResizeQueued=false;_resizeButtons=0;_resizeTouches.Clear();_resizeKeys.Clear();
         _npcRowsGeneration++; // Retire removed row callbacks before native cleanup.
         if (_window is { } window && GodotObject.IsInstanceValid(window))
@@ -171,7 +172,8 @@ public partial class ConfiguredWorldMapView : Control
         foreach (var texture in _ownedTextures) if (GodotObject.IsInstanceValid(texture)) texture.Dispose();
         _ownedTextures.Clear(); _images.Clear();
     }
-    private bool SearchHasFocus() => _search?.HasFocus() == true || _npcSearch?.HasFocus() == true;
+    private bool SearchHasFocus() => _search?.HasFocus() == true || _npcSearch?.HasFocus() == true ||
+        _coordinateX?.HasFocus()==true || _coordinateZ?.HasFocus()==true;
     private bool Current(long generation) => IsOpen && generation == _state.ViewGeneration;
     // NEW single-column navigation at narrow logical viewport widths.
     private bool CompactLayout => GetViewportRect().Size.X < 720;
@@ -554,10 +556,12 @@ public partial class ConfiguredWorldMapView : Control
             center.Name = "WorldMapLocalCenterSelf";
             center.TooltipText = "NEW：仅滚动底图定位当前角色，保留缩放与筛选；不移动或传送。位置未知、超出边界或布局未就绪时不定位。";
             zoomBar.AddChild(center);
+            BuildCoordinateWalk(projection,generation);
         }
     }
     private void UpdateLocation()
     {
+        _coordinateRefresh?.Invoke();
         if (_location is not null) _location.Text = "当前：" + (_state.Catalog?.Find(_state.CurrentMapId)?.Name ?? "未确认") +
             (_state.X is double x && _state.Z is double z ? " · X " + Number(x) + " / Z " + Number(z) : " · 位置未确认");
         if (_detail && _state.SelectedMapId == _state.CurrentMapId && _detailImageMap is { } projection)
