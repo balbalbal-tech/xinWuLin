@@ -32,6 +32,7 @@ public sealed partial class BusinessServer
         internal long? WuyingFirstImpactTimestamp;
         internal WuyingThreeScheduleFence? WuyingAcceptedFence;
         internal LieyangTwoScheduleFence? LieyangAcceptedFence;
+        internal bool LuohanFetterProcessed;
         internal bool CastSent;
         internal bool ChannelSent;
     }
@@ -284,7 +285,8 @@ public sealed partial class BusinessServer
             {
                 var accepted=MobileTumoDemoPolicy.StageAccept(next,id,checked((int)scope.PlayerConnection!.CharacterGeneration),
                 operation,requestHash,request.SpellSerial,acceptedAt,metric.Resources.Mp,metric.Resources.MaxMp,PracticeCreation(target.CreationIdentity),definition,MobileBladeRootCombatEnabled?_mobilePracticeWorldEpoch:null,MobileBladeRootFieldEnabled||MobileBladeRootEnduranceEnabled?target.Subject.SourceNpcId:null,targetDefense,ordinaryDispatchFrame,ordinaryPoint,MobileAggregatedQiRecoveryContract.IsResourceDefinition(definition.DefinitionId)?session.Token:null,session.Cast is null,ConfiguredCombatApproval(peer,id),RegisteredFromWire(request.RegisteredTarget));
-                return MobileLieyangSlowStorePolicy.StageAccepted(next,id,accepted,slowChase);
+                accepted=MobileLieyangSlowStorePolicy.StageAccepted(next,id,accepted,slowChase);
+                return MobileLuohanFetterStorePolicy.StageAccepted(next,id,accepted,peer.BladeRootEnemyChaseAccepted&&target.Creature.RootEnemyChaseEnabled);
             },Validate);
             committed=true;
             try{if(mana is not null){scope.Registry.ApplyMetricMana(mana);PublishMobilePracticeMana(peer,scope,mana.MpAfter,mana.MaxMp);}}

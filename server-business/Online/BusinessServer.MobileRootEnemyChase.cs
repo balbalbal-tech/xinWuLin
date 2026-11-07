@@ -36,6 +36,7 @@ public sealed partial class BusinessServer
         try
         {
             if(!held.Peer.BladeRootEnemyChaseAccepted||!held.Npc.Creature.RootEnemyChaseEnabled){RetireRootEnemyEngagement(held);return;}
+            if(IsRootEnemyFettered(held.Npc)){StopRootEnemyChase(held,held.ChasePlans>held.StoppedPlan);return;}
             long frame=_mobileCore!.Frame;
             if(frame<held.NextPlanCoreFrame)return;
             var creature=held.Npc.Creature;var current=creature.Capture();var queue=creature.InspectPracticeChaseQueue();

@@ -32,6 +32,7 @@ public sealed partial class BusinessServer
     {scope=peer.MobileWorld!;return peer.BladeRootEnemyCombatAccepted&&MobileBladeRootCombatEnabled&&TumoOwner(peer,out scope);}
     private void QueueMobileRootEnemyCombat(Peer peer,MobileSelection scope,TumoCast cast,StoredMobileTumoCast root,int ordinal,MobileBladeRootImpactWitness hit)
     {
+        ApplyRootEnemyFetter(peer,scope,cast,root,ordinal,hit);
         ApplyRootEnemyControl(peer,scope,cast,root,ordinal,hit);
         if(!peer.BladeRootEnemyCombatAccepted||cast.Target.Subject.SourceNpcId!=MobileBladeEnemyCombatContract.NpcUid||hit.Damage<=0||hit.HpAfter<=0||
             MobileBladeRootCombatPolicy.FirstPositiveBefore(root,ordinal)||root.Sequence<=_mobileRootEnemyObservedThrough.GetValueOrDefault(scope.Character))return;
@@ -43,6 +44,7 @@ public sealed partial class BusinessServer
     }
     private void RetireMobileRootEnemyCombat(Peer peer)
     {
+        if(_luohanFetterOwner is{} fetter&&ReferenceEquals(fetter.Peer,peer))RetireLuohanFetter(fetter);
         if(_rootEnemyControlOwner is{} control&&ReferenceEquals(control.Peer,peer))RetireRootEnemyControl(control);
         if(_mobileRootEnemyEngagement is{} held&&ReferenceEquals(held.Peer,peer))RetireRootEnemyEngagement(held);
     }
@@ -69,6 +71,7 @@ public sealed partial class BusinessServer
     private void CompleteMobileRootEnemyCombat()
     {
         if(!Monitor.IsEntered(_gate))throw new InvalidOperationException("root_enemy_gate");
+        if(_luohanFetterOwner is{} fetter)IsRootEnemyFettered(fetter.Npc);
         if(_rootEnemyControlOwner is{} control)IsRootEnemyControlPaused(control.Npc);
         if(!AllBusinessSaved||_unpublishedRecoveryRequired||_mobileRootEnemyEngagement is not{} held)return;
         var peer=held.Peer;var scope=held.Scope;

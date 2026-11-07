@@ -332,6 +332,7 @@ internal static class MobileTumoDemoPolicy
                     throw new InvalidDataException("luohan_gas_owner_chain");
             }
         }
+        MobileLuohanFetterStorePolicy.Validate(s);
         MobileBladeRootCombatPolicy.Validate(s);
     }
     internal static StoredMobileTumoCast StageAccept(OnlineState next,uint id,int generation,string operation,string requestHash,uint serial,long now,

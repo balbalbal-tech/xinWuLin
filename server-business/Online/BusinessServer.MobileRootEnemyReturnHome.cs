@@ -63,7 +63,7 @@ public sealed partial class BusinessServer
             long frame=_mobileCore!.Frame;
             if(!MobileBladeEnemyReturnHomeContract.MayContinue(held.StartedFrame,frame,held.Plans))
             {CancelRootEnemyReturnHome(held.Npc);return;}
-            if(IsRootEnemyControlPaused(held.Npc)){StopRootEnemyReturnHomeMotion(held);return;}
+            if(IsRootEnemyControlPaused(held.Npc)||IsRootEnemyFettered(held.Npc)){StopRootEnemyReturnHomeMotion(held);return;}
             var creature=held.Npc.Creature;var current=creature.Capture();var queue=creature.InspectPracticeChaseQueue();
             if(current.Move.IsMoving||queue.PendingCount!=0||queue.CurrentToken is not null||queue.RouteToken is not null)return;
             var point=creature.InspectProjectedState().SourcePoint.Metric;
