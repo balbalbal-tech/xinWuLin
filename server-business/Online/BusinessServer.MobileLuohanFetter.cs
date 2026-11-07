@@ -5,6 +5,7 @@ public sealed partial class BusinessServer
 {
     // Internal test seam only. No option, environment variable or client request can set this.
     internal Func<byte[]>? SourcePrimaryFetterEntropyForTest;
+    internal Func<byte[]>? LuohanFetterEntropyForTest {get;set;}
     private sealed record LuohanFetterOwner(Peer Peer,MobileSelection Scope,MobilePlayerSenderLease Lease,
         MobileOrdinaryMapEntry Npc,object Creation);
     private LuohanFetterOwner? _luohanFetterOwner;
@@ -37,10 +38,10 @@ public sealed partial class BusinessServer
         // Existing caller is after durable impact, same-life HP apply and hurt publication.
         // Legacy casts have no plan. Cold loading may preserve a new plan, but never recreates the live cast/window.
         bool sourcePrimary=root.SourcePrimaryFetterPlan is not null;
-        if((root.LuohanFetterPlan is null&&!sourcePrimary)||!peer.BladeRootEnemyChaseAccepted||!cast.Target.Creature.RootEnemyChaseEnabled||
+        if((root.LuohanFetterPlan is not{Version:2}&&!sourcePrimary)||!peer.BladeRootEnemyChaseAccepted||!cast.Target.Creature.RootEnemyChaseEnabled||
             !(sourcePrimary?MobileSourcePrimaryFetterContract.Eligible(root.SourceSkillId,root.SkillLevel,ordinal,cast.Target.Subject.SourceNpcId,hit.Damage,hit.HpAfter):MobileLuohanFetterContract.Eligible(root.SourceSkillId,root.SkillLevel,ordinal,cast.Target.Subject.SourceNpcId,hit.Damage,hit.HpAfter)))return;
         MobileLuohanFetterStorePolicy.ValidateCast(root,scope.Character);
-        int draw=sourcePrimary?root.SourcePrimaryFetterPlan!.Roll:MobileLuohanFetterContract.Draw(root.OperationId,root.Sequence,root.TargetCreation);
+        int draw=sourcePrimary?root.SourcePrimaryFetterPlan!.Roll:root.LuohanFetterPlan!.Roll!.Value;
         int probability=sourcePrimary?MobileSourcePrimaryFetterContract.Probability(root.SourceSkillId!.Value):25;
         if(draw>=probability||
             !RootEnemyOwner(peer,out var current)||!ReferenceEquals(current,scope)||scope.PlayerConnection is not{} lease||

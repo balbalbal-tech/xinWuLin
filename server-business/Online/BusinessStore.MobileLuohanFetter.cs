@@ -10,22 +10,33 @@ internal sealed partial record StoredMobileTumoCast
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public StoredLuohanFetterPlan? LuohanFetterPlan{get;init;}
 }
 internal sealed record StoredLuohanFetterPlan([property:JsonRequired]int Version,
-    [property:JsonRequired]string PolicyId,[property:JsonRequired]string Sha256);
+    [property:JsonRequired]string PolicyId,[property:JsonRequired]string Sha256)
+{
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public uint? CharacterId{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? Entropy{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public int? Roll{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? BindingSha256{get;init;}
+}
 internal sealed record StoredSourcePrimaryFetterPlan([property:JsonRequired]int Version,
     [property:JsonRequired]int SourceSkillId,[property:JsonRequired]string PolicyId,[property:JsonRequired]string Sha256,
     [property:JsonRequired]uint CharacterId,[property:JsonRequired]string Entropy,[property:JsonRequired]int Roll,[property:JsonRequired]string BindingSha256);
 internal static class MobileLuohanFetterStorePolicy
 {
-    internal static StoredMobileTumoCast StageAccepted(OnlineState next,uint id,StoredMobileTumoCast cast,bool chase,Func<byte[]>? sourceEntropyForTest=null)
+    internal static StoredMobileTumoCast StageAccepted(OnlineState next,uint id,StoredMobileTumoCast cast,bool chase,Func<byte[]>? sourceEntropyForTest=null,Func<byte[]>? luohanEntropyForTest=null)
     {
         if(chase&&(cast.SourceSkillId is 36 or 39))return StageSourceAccepted(next,id,cast,sourceEntropyForTest);
         if(!chase||cast.SourceSkillId!=35||cast.SkillLevel!=1||(cast.TargetUid??28732)!=28732)return cast;
-        if(cast.Status!="pending"||cast.LuohanFetterPlan is not null||cast.TargetSessionEpoch is null||cast.TargetCreation<1)
+        if(cast.Status!="pending"||cast.LuohanFetterPlan is not null||cast.SourcePrimaryFetterPlan is not null||cast.TargetSessionEpoch is null||cast.TargetCreation<1)
             throw new InvalidOperationException("luohan_fetter_acceptance");
         var ledger=next.MobileTumoCasts![id];
         if(!ReferenceEquals(ledger.Casts.Last(),cast))throw new InvalidOperationException("luohan_fetter_acceptance_owner");
-        var after=cast with{LuohanFetterPlan=new(1,MobileLuohanFetterContract.PolicyId,MobileLuohanFetterContract.Sha256)};
-        ValidateCast(after);
+        byte[] bytes=luohanEntropyForTest is null?RandomNumberGenerator.GetBytes(32):luohanEntropyForTest();
+        if(bytes is not{Length:32})throw new InvalidOperationException("luohan_server_entropy_source");
+        string entropy=Convert.ToHexString(bytes).ToLowerInvariant();
+        var after=cast with{LuohanFetterPlan=new(2,MobileLuohanServerFetterContract.PolicyId,MobileLuohanServerFetterContract.Sha256)
+        {CharacterId=id,Entropy=entropy,Roll=MobileLuohanServerFetterContract.Roll(entropy),
+         BindingSha256=MobileLuohanServerFetterContract.Binding(entropy,id,cast.OperationId,cast.Sequence,cast.TargetCreation,cast.TargetSessionEpoch,cast.TargetUid??28732)}};
+        ValidateCast(after,id);
         next.MobileTumoCasts[id]=ledger with{Casts=[..ledger.Casts.Take(ledger.Casts.Count-1),after]};return after;
     }
     private static void ValidateSource(int skill)
@@ -63,10 +74,22 @@ internal static class MobileLuohanFetterStorePolicy
                 source.BindingSha256!=MobileSourcePrimaryFetterContract.Binding(source.SourceSkillId,source.Entropy,source.CharacterId,cast.OperationId,cast.Sequence,cast.TargetCreation,cast.TargetSessionEpoch,cast.TargetUid??28732))
                 throw new InvalidDataException("source_primary_fetter_frozen_binding");
         }
-        if(cast.LuohanFetterPlan is not{} p)return; // Legacy records never gain a plan during load.
-        if(p.Version!=1||p.PolicyId!=MobileLuohanFetterContract.PolicyId||p.Sha256!=MobileLuohanFetterContract.Sha256||
-            cast.SourceSkillId!=35||cast.SkillLevel!=1||(cast.TargetUid??28732)!=28732||cast.TargetSessionEpoch is null)
+        if(cast.LuohanFetterPlan is not{} p)return; // Loading never adds or upgrades a plan.
+        if(cast.SourceSkillId!=35||cast.SkillLevel!=1||(cast.TargetUid??28732)!=28732||cast.TargetSessionEpoch is null||cast.TargetCreation<1)
             throw new InvalidDataException("luohan_fetter_plan_identity");
-        _=MobileLuohanFetterContract.Draw(cast.OperationId,cast.Sequence,cast.TargetCreation);
+        if(p.Version==1)
+        {
+            if(p.PolicyId!=MobileLuohanFetterContract.PolicyId||p.Sha256!=MobileLuohanFetterContract.Sha256||
+                p.CharacterId is not null||p.Entropy is not null||p.Roll is not null||p.BindingSha256 is not null)
+                throw new InvalidDataException("luohan_fetter_legacy_identity");
+            _=MobileLuohanFetterContract.Draw(cast.OperationId,cast.Sequence,cast.TargetCreation);return;
+        }
+        if(p.Version!=2||p.PolicyId!=MobileLuohanServerFetterContract.PolicyId||p.Sha256!=MobileLuohanServerFetterContract.Sha256||
+            p.CharacterId is not uint luohanOwner||luohanOwner==0||character is{} actual&&actual!=luohanOwner||p.Entropy is not{Length:64}||
+            p.Entropy.Any(c=>c is not (>= '0' and <= '9' or >= 'a' and <= 'f'))||p.Roll is not >=0 or >99||p.BindingSha256 is not{Length:64})
+            throw new InvalidDataException("luohan_server_plan_identity");
+        if(p.Roll!=MobileLuohanServerFetterContract.Roll(p.Entropy)||p.BindingSha256!=MobileLuohanServerFetterContract.Binding(
+            p.Entropy,luohanOwner,cast.OperationId,cast.Sequence,cast.TargetCreation,cast.TargetSessionEpoch,cast.TargetUid??28732))
+            throw new InvalidDataException("luohan_server_frozen_binding");
     }
 }
