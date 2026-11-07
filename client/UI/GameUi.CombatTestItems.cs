@@ -145,7 +145,27 @@ public partial class GameUi
             }
         }
         panel.SetText("$pageLbl",(_combatItemsPage+1).ToString());
-        void Page(int value){if(!CombatItemUiCurrent(panel,epoch)||_combatItemsBusy||_sourceItemTip is{} activeTip&&GodotObject.IsInstanceValid(activeTip)&&!activeTip.IsQueuedForDeletion())return;_combatItemsPage=value;RenderCombatTestItems();}
+        void Page(int value)
+        {
+            if(!CombatItemUiCurrent(panel,epoch)||_combatItemsBusy||_sourceItemTip is{} activeTip&&GodotObject.IsInstanceValid(activeTip)&&!activeTip.IsQueuedForDeletion())return;
+            var shown=_combatItemsState;
+            var focus=GetViewport().GuiGetFocusOwner();
+            bool restore=focus is not null&&(ReferenceEquals(focus,_combatItemsNext)||ReferenceEquals(focus,_combatItemsPrevious));
+            bool forward=value>_combatItemsPage;
+            _combatItemsPage=value;RenderCombatTestItems();
+            // NEW Godot continuity for an already focused original page button,
+            // including mouse focus. Never defer or displace a newer focus owner.
+            if(!restore||shown is null||!ReferenceEquals(shown,_combatItemsState)||_combatItemsBusy||
+                _combatItemsPanel is not{} currentPanel||!CombatItemUiCurrent(currentPanel,epoch+1)||
+                _sourceItemTip is{} currentTip&&GodotObject.IsInstanceValid(currentTip)&&!currentTip.IsQueuedForDeletion()||
+                GetViewport().GuiGetFocusOwner() is not null)return;
+            bool Available(Button? b)=>b is not null&&GodotObject.IsInstanceValid(b)&&!b.IsQueuedForDeletion()&&
+                b.IsInsideTree()&&currentPanel.IsAncestorOf(b)&&b.IsVisibleInTree()&&!b.Disabled&&b.FocusMode==FocusModeEnum.All;
+            var preferred=forward?_combatItemsNext:_combatItemsPrevious;
+            var reverse=forward?_combatItemsPrevious:_combatItemsNext;
+            var target=Available(preferred)?preferred:Available(reverse)?reverse:null;
+            target?.GrabFocus();
+        }
         _combatItemsNext=panel.Bind("$pageNext",()=>Page(1),"CombatTestBagNext");
         _combatItemsPrevious=panel.Bind("$pagePervious",()=>Page(0),"CombatTestBagPrevious");
         foreach(var button in new[]{_combatItemsNext,_combatItemsPrevious})if(button is not null)
