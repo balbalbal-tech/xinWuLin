@@ -10,7 +10,7 @@ public partial class GameUi
     private Variant EquipmentBagDrag(SourcePrefabView panel,Control slot,int equipment,long epoch,Control control)
     {
         if(!EquipmentBagCurrent(panel,epoch)||_combatItemsState is not{} state||state.Items.SingleOrDefault(i=>i.EquipmentSlot==equipment) is not{} item||
-            !CombatTestItemGate.TryIntent(state,item.InstanceId,item.Generation,"unequip",DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),out _,out _))return default;
+            !CombatTestEquipmentBagDropGate.CanStart(state,item.InstanceId,item.Generation,equipment,DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()))return default;
         control.SetDragPreview(new Label{Text=CombatTestEquipmentAppearance.DisplayName(item),MouseFilter=MouseFilterEnum.Ignore});
         return new Godot.Collections.Dictionary{{"panel",(long)panel.GetInstanceId()},{"epoch",epoch},{"id",item.InstanceId},{"generation",item.Generation},{"equipment",equipment}};
     }
