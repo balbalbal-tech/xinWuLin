@@ -81,7 +81,8 @@ public sealed class WorldMapCatalog
             (numericMapQuery && x.Id.ToString(System.Globalization.CultureInfo.InvariantCulture).Contains(query, StringComparison.Ordinal)));
     }
     // NEW read-only directed route preview. Minimize portal hops only, not walk
-    // distance, item cost, access requirements, or server admission. Keep the
+    // distance, item cost, access requirements, or server admission. Equal-hop
+    // routes prefer fewer unverified future links. Keep the
     // catalog's exact route records and never synthesize a travel capability.
     public IReadOnlyList<WorldMapCatalogPortal>? PreviewPortalRoute(uint fromMapId,uint toMapId,
         IReadOnlyCollection<uint>? allowedMaps=null)
@@ -90,29 +91,34 @@ public sealed class WorldMapCatalog
         bool Allowed(uint id)=>_maps.ContainsKey(id)&&(allowed is null||allowed.Contains(id));
         if(!Allowed(fromMapId)||!Allowed(toMapId))return null;
         if(fromMapId==toMapId)return Array.AsReadOnly(Array.Empty<WorldMapCatalogPortal>());
-        // Explicit tie-breaking does not reorder the original directory. A
-        // smaller spawn ID is only a stable tie-break, never a nearer entrance.
-        var visited=new HashSet<uint>{fromMapId};
+        // Minimize hops first, then unverified future legs. Stable insertion
+        // order preserves deterministic spawn/key tie-breaking for equal costs.
+        // Neither priority changes the current-first-leg admission requirement.
+        var best=new Dictionary<uint,(int Hops,int Unknown)>{{fromMapId,(0,0)}};
         var previous=new Dictionary<uint,WorldMapCatalogPortal>();
-        var pending=new Queue<uint>();pending.Enqueue(fromMapId);
-        while(pending.TryDequeue(out uint mapId))
+        var pending=new PriorityQueue<uint,(int Hops,int Unknown,long Order)>();
+        long order=0;pending.Enqueue(fromMapId,(0,0,order++));
+        while(pending.TryDequeue(out uint mapId,out var priority))
         {
+            if(!best.TryGetValue(mapId,out var cost)||cost.Hops!=priority.Hops||cost.Unknown!=priority.Unknown)continue;
+            if(mapId==toMapId)
+            {
+                var result=new List<WorldMapCatalogPortal>();
+                for(uint id=toMapId;id!=fromMapId;)
+                {var step=previous[id];result.Add(step);id=step.SourceMapId;}
+                result.Reverse();return result.AsReadOnly();
+            }
             if(!_outgoing.TryGetValue(mapId,out var routes))continue;
             foreach(var route in routes)
             {
-                // The first step must be confirmed usable in the current roster. Later
-                // steps may be known directory links whose admission is still unknown.
+                // Only observed available current entries can be a first leg.
                 if(mapId==fromMapId&&!route.Available)continue;
-                if(!Allowed(route.TargetMapId)||!visited.Add(route.TargetMapId))continue;
-                previous.Add(route.TargetMapId,route);
-                if(route.TargetMapId==toMapId)
-                {
-                    var result=new List<WorldMapCatalogPortal>();
-                    for(uint id=toMapId;id!=fromMapId;)
-                    {var step=previous[id];result.Add(step);id=step.SourceMapId;}
-                    result.Reverse();return result.AsReadOnly();
-                }
-                pending.Enqueue(route.TargetMapId);
+                if(!Allowed(route.TargetMapId))continue;
+                var next=(Hops:cost.Hops+1,Unknown:cost.Unknown+(route.AvailabilityKnown?0:1));
+                if(best.TryGetValue(route.TargetMapId,out var prior)&&
+                    (prior.Hops<next.Hops||prior.Hops==next.Hops&&prior.Unknown<=next.Unknown))continue;
+                best[route.TargetMapId]=next;previous[route.TargetMapId]=route;
+                pending.Enqueue(route.TargetMapId,(next.Hops,next.Unknown,order++));
             }
         }
         return null;
@@ -145,7 +151,7 @@ public sealed class WorldMapCatalog
             $"\n首段入口来源：{Origin(first)}"+
             (unverifiedCount>0?$"\n后续 {unverifiedCount} 段尚未在来源地图验证，可能无法通行；仅作路线规划。":"")+
             (guideCount>0?$"\n本路线含 {guideCount}/{preview.Count} 段 NEW 导游连接，不代表原版路线算法。":"")+
-            "\n仅按传送连接段数选择；未计算步行距离或费用，也未核验其他前置条件。逐段到达入口后仍由服务器校验。";
+            "\n优先选择传送连接段数最少的路线；同段数优先未验证连接更少的路线。未计算步行距离或费用，也未核验其他前置条件。逐段到达入口后仍由服务器校验。";
     }
     public WorldMapCatalogPortal? ResolvePortal(WorldMapPortalSelection selection, uint currentMapId, long ownerEpoch)
         => selection.OwnerEpoch == ownerEpoch && selection.SourceMapId == currentMapId
