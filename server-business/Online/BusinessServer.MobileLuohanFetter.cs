@@ -3,6 +3,8 @@ namespace Jianxia2.BusinessHost;
 
 public sealed partial class BusinessServer
 {
+    // Internal test seam only. No option, environment variable or client request can set this.
+    internal Func<byte[]>? SourcePrimaryFetterEntropyForTest;
     private sealed record LuohanFetterOwner(Peer Peer,MobileSelection Scope,MobilePlayerSenderLease Lease,
         MobileOrdinaryMapEntry Npc,object Creation);
     private LuohanFetterOwner? _luohanFetterOwner;
@@ -33,11 +35,14 @@ public sealed partial class BusinessServer
         if(ordinal!=1)return;
         cast.LuohanFetterProcessed=true; // One process cast cannot reapply after expiry.
         // Existing caller is after durable impact, same-life HP apply and hurt publication.
-        // Old accepted casts (including a pending cast loaded from disk) have no plan.
-        if(root.LuohanFetterPlan is null||!peer.BladeRootEnemyChaseAccepted||!cast.Target.Creature.RootEnemyChaseEnabled||
-            !MobileLuohanFetterContract.Eligible(root.SourceSkillId,root.SkillLevel,ordinal,cast.Target.Subject.SourceNpcId,hit.Damage,hit.HpAfter))return;
-        MobileLuohanFetterStorePolicy.ValidateCast(root);
-        if(MobileLuohanFetterContract.Draw(root.OperationId,root.Sequence,root.TargetCreation)>=25||
+        // Legacy casts have no plan. Cold loading may preserve a new plan, but never recreates the live cast/window.
+        bool sourcePrimary=root.SourcePrimaryFetterPlan is not null;
+        if((root.LuohanFetterPlan is null&&!sourcePrimary)||!peer.BladeRootEnemyChaseAccepted||!cast.Target.Creature.RootEnemyChaseEnabled||
+            !(sourcePrimary?MobileSourcePrimaryFetterContract.Eligible(root.SourceSkillId,root.SkillLevel,ordinal,cast.Target.Subject.SourceNpcId,hit.Damage,hit.HpAfter):MobileLuohanFetterContract.Eligible(root.SourceSkillId,root.SkillLevel,ordinal,cast.Target.Subject.SourceNpcId,hit.Damage,hit.HpAfter)))return;
+        MobileLuohanFetterStorePolicy.ValidateCast(root,scope.Character);
+        int draw=sourcePrimary?root.SourcePrimaryFetterPlan!.Roll:MobileLuohanFetterContract.Draw(root.OperationId,root.Sequence,root.TargetCreation);
+        int probability=sourcePrimary?MobileSourcePrimaryFetterContract.Probability(root.SourceSkillId!.Value):25;
+        if(draw>=probability||
             !RootEnemyOwner(peer,out var current)||!ReferenceEquals(current,scope)||scope.PlayerConnection is not{} lease||
             !ReferenceEquals(KnownTumoTarget(scope,28732),cast.Target)||!ReferenceEquals(cast.Target.CreationIdentity,cast.TargetCreation))return;
         if(IsRootEnemyFettered(cast.Target)||!_luohanFetterWindow.TryStart(cast.TargetCreation,_mobileAcceptedFrames))return;
