@@ -53,6 +53,7 @@ public partial class GameUi
     public void ResetCombatTestItems()
     {
         bool close=CombatTestItemsOpen;
+        ResetCombatTestRoleModel();
         _combatItemsEpoch++;_combatItemsState=null;_combatItemsPanel=null;_combatItemsButtons.Clear();_combatItemsKeyboardButtons.Clear();_combatItemsTipButtons.Clear();RetireCombatItemReturnFocus();_combatItemsTipItem=null;_combatItemsBusy=false;_combatItemsNext=null;_combatItemsPrevious=null;
         if(close)CloseModal();
     }
@@ -75,6 +76,7 @@ public partial class GameUi
     public void SetCombatTestItemsBusy(bool busy)
     {
         _combatItemsBusy=busy;
+        RefreshCombatTestRoleModel();
         bool detailOpen=_sourceItemTip is{} activeTip&&GodotObject.IsInstanceValid(activeTip)&&!activeTip.IsQueuedForDeletion();
         foreach(var button in _combatItemsKeyboardButtons)if(GodotObject.IsInstanceValid(button)&&!button.IsQueuedForDeletion())button.FocusMode=detailOpen?FocusModeEnum.None:FocusModeEnum.All;
         foreach(var button in _combatItemsButtons)if(GodotObject.IsInstanceValid(button)&&!button.IsQueuedForDeletion())button.Disabled=busy;
@@ -107,7 +109,7 @@ public partial class GameUi
         foreach(var (_,button) in panel.Buttons()){button.Disabled=true;button.TooltipText="此原入口未接测试服务";}
         foreach(string name in new[]{"$CloseBtn","$closeBtn"})foreach(var close in panel.Objects(name))foreach(var button in CombatItemButtons(close))
         {button.Disabled=false;button.Name="CombatTestBagClose";button.TooltipText="关闭测试背包";}
-        foreach(string name in new[]{"$MaIntensify","$ma","$hideFashion?","$RoleModel","$sfx","$moneyPageObj?","$moneyPageTgt","$ManuallevelupBtn"})panel.SetVisible(name,false);
+        foreach(string name in new[]{"$MaIntensify","$ma","$hideFashion?","$sfx","$moneyPageObj?","$moneyPageTgt","$ManuallevelupBtn"})panel.SetVisible(name,false);
         foreach(string name in new[]{"$dollarTxt","$glodTxt","$silverTxt","$copperTxt","$bindGoldTxt","$NeedExpLabel","$PresentExpLabel"})panel.SetText(name,"—");
         foreach(var grid in panel.Objects("$bagGrid?"))
         {
@@ -154,6 +156,7 @@ public partial class GameUi
         BindCombatTestBagOrder(panel,epoch);
         BindCombatTestUnequipAll(panel,epoch);
         BindCombatTestFillEmpty(panel,epoch);
+        BindCombatTestRoleModel(panel,state,epoch);
         SetCombatTestItemsBusy(_combatItemsBusy);
     }
     private void BindCombatTestItem(SourcePrefabView panel,Control slot,CombatTestItemSnapshot item,long epoch,string prefix)
