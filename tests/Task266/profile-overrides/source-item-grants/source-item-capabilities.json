@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 2,
+  "policyId": "NEW-source-item-capabilities-v2",
+  "mechanism": "NEW-singleton-source-items-v2",
+  "authority": "balbalbal-tech/gs",
+  "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "sources": [
+    {
+      "sourcePath": "settings/item/weapon.txt",
+      "file": "weapon.txt",
+      "bytes": 671894,
+      "sha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "gitBlob": "3b72aac497c8687abc3d743d7547ceb8c5904b3e",
+      "encoding": "gb18030",
+      "headerLine": 1,
+      "columnCount": 30,
+      "headerSha256": "ef6db1a60bea45b15da63a27a6f3c5be3a84c1b18bdd86c9609ba02b0dee3717",
+      "genreColumn": 1,
+      "detailColumn": 2,
+      "particularColumn": 3,
+      "nameColumn": 0,
+      "weightColumn": 4,
+      "requiredLevelColumn": 14,
+      "smallArtColumn": 18,
+      "largeArtColumn": 19,
+      "descriptionColumn": 20
+    },
+    {
+      "sourcePath": "settings/item/other.txt",
+      "file": "other.txt",
+      "bytes": 1917130,
+      "sha256": "06fb4e0834ff35e85a2d883ff4363c80422fc76ce2ae8533798ed862a7a31378",
+      "gitBlob": "9e3571b29c42198aedd71b76e5984ca1b6be45d5",
+      "encoding": "gb18030",
+      "headerLine": 1,
+      "columnCount": 34,
+      "headerSha256": "59613128d24b0e174ee623e2f4715e7eed8fab8394b1def84d56e67de6646c95",
+      "genreColumn": 1,
+      "detailColumn": 2,
+      "particularColumn": 3,
+      "nameColumn": 0,
+      "weightColumn": 4,
+      "requiredLevelColumn": 24,
+      "smallArtColumn": 18,
+      "largeArtColumn": 19,
+      "descriptionColumn": 20
+    },
+    {
+      "sourcePath": "settings/item/ring.txt",
+      "file": "ring.txt",
+      "bytes": 481617,
+      "sha256": "a20dd1585d628da9c5a3eb7ac571a4231221d71338df3e8c821790bba33fd448",
+      "gitBlob": "b6bd08d80bb7cc86d883544db5ef7707e36980d3",
+      "encoding": "gb18030",
+      "headerLine": 1,
+      "columnCount": 30,
+      "headerSha256": "163e6968014ff53bdb571044b1bb8c05c322b967d5cd5f37ce6240535a2edf98",
+      "genreColumn": 1,
+      "detailColumn": 2,
+      "particularColumn": 3,
+      "nameColumn": 0,
+      "weightColumn": 4,
+      "requiredLevelColumn": 14,
+      "smallArtColumn": 18,
+      "largeArtColumn": 19,
+      "descriptionColumn": 20
+    }
+  ],
+  "grants": [
+    {
+      "key": {
+        "genre": 0,
+        "detail": 0,
+        "particular": 10015
+      },
+      "sourcePath": "settings/item/weapon.txt",
+      "physicalLine": 988,
+      "rowSha256": "3bccd6028091577f2a4cc7e2d5ec134d3d95ded8faa2a5e38b9185c26a5006ab",
+      "capabilities": [
+        "grant",
+        "bag-view",
+        "equip-location"
+      ],
+      "quantity": 1,
+      "nativeArgumentTail": [
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "equipment": {
+        "nativeSlot": 2,
+        "inventorySlot": 2,
+        "mechanism": "NEW-source-fist-location-only-v1"
+      }
+    },
+    {
+      "key": {
+        "genre": 2,
+        "detail": 96,
+        "particular": 1
+      },
+      "sourcePath": "settings/item/other.txt",
+      "physicalLine": 5597,
+      "rowSha256": "939d04ade1db436d5924ef8ad3727d2afc5179d331dbe30329cd60c7a957a21d",
+      "capabilities": [
+        "grant",
+        "bag-view"
+      ],
+      "quantity": 1,
+      "nativeArgumentTail": [],
+      "sourceArgumentCount": 4
+    },
+    {
+      "key": {
+        "genre": 0,
+        "detail": 102,
+        "particular": 45
+      },
+      "sourcePath": "settings/item/ring.txt",
+      "physicalLine": 61,
+      "rowSha256": "b1ad2fa915fe3f4bc13ec498ca15dca5b3fba421e3a5da48857c850313aaf721",
+      "capabilities": [
+        "grant",
+        "bag-view"
+      ],
+      "quantity": 1,
+      "nativeArgumentTail": [
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "sourceArgumentCount": 11
+    }
+  ]
+}

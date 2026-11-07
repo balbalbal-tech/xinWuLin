@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 2,
+  "classification": "NEW-reconstruction-semantic-bindings",
+  "npcRoles": [
+    {
+      "name": "野叟",
+      "key": "yesou",
+      "sourceSpawnId": 24849,
+      "entryId": 1116,
+      "model": "npc_10045",
+      "mapId": 25,
+      "sourceMapId": 100,
+      "x": 74.41600036621094,
+      "z": 79.4822998046875,
+      "enabledForMobile": true,
+      "classification": "NEW-semantic-role-not-native-GS-template",
+      "modelId": 4075
+    },
+    {
+      "name": "武器店老板",
+      "key": "weapons",
+      "sourceSpawnId": 24834,
+      "entryId": 1438,
+      "model": "npc_10069",
+      "mapId": 25,
+      "sourceMapId": 100,
+      "x": 54.6072998046875,
+      "z": 47.74769973754883,
+      "enabledForMobile": true,
+      "classification": "NEW-semantic-role-not-native-GS-template",
+      "modelId": 4115
+    },
+    {
+      "name": "男装店老板",
+      "key": "mens-clothing",
+      "sourceSpawnId": 24831,
+      "entryId": 1441,
+      "model": "npc_10072",
+      "mapId": 25,
+      "sourceMapId": 100,
+      "x": 40.494300842285156,
+      "z": 45.32830047607422,
+      "enabledForMobile": true,
+      "classification": "NEW-semantic-role-not-native-GS-template",
+      "modelId": 4118
+    },
+    {
+      "name": "饰品店老板",
+      "key": "accessories",
+      "sourceSpawnId": 24855,
+      "entryId": 1443,
+      "model": "npc_10074",
+      "mapId": 25,
+      "sourceMapId": 100,
+      "x": 98.22570037841797,
+      "z": 60.675498962402344,
+      "enabledForMobile": true,
+      "classification": "NEW-semantic-role-not-native-GS-template",
+      "modelId": 4120
+    }
+  ],
+  "equipmentLocationEnabled": true,
+  "cashRewardsEnabled": true
+}

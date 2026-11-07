@@ -566,6 +566,10 @@ public partial class BusinessMain
     {
         // Values are already decoded, envelope-validated and correlated by the facade.
         // No call to Handle/HandleAction/Json and no secondary network pending map.
+        // Starter receipts have already passed facade correlation, task/catalog and
+        // owner validation. Their typed snapshot is rendered by ProcessMobileStarter261.
+        // Do not route this notification through the account/character shape gate.
+        if (IsMobileTaskSnapshotNotification(reply, _mobile?.EnableStarter261 == true)) return;
         if (!MobileControlShapeValid(reply.Value,_mobile?.FemaleProfileAccepted == true))
         { _mobile?.FailPresentation("mobile_ui_control_shape_invalid"); MobileConnectionLost("服务器控制结果无效，请重新登录核对状态"); return; }
         switch (reply.Value)
@@ -609,6 +613,12 @@ public partial class BusinessMain
             c.Name is { Length: > 0 and <= 64 } && !c.Name.Any(char.IsControl) && c.Level is >= 1 and <= 10000 &&
             c.Gender is "male" or "female" && c.Archetype is { Length: <= 64 }) &&
         characters.Select(c => c.Id).Distinct().Count() == characters.Count;
+    private static bool IsMobileTaskSnapshotNotification(MobileControlReply reply, bool starterEnabled) =>
+        starterEnabled && reply.Opcode == StarterStoryOp.Reply && reply.Value is StarterStoryReply task &&
+        reply.RequestOpcode == task.RequestOpcode && reply.RequestOpcode is
+            StarterStoryOp.StateRequest or StarterStoryOp.Open or StarterStoryOp.Accept or
+            StarterStoryOp.Finish or StarterStoryOp.Close or StarterStoryOp.Equip or StarterStoryOp.Unequip;
+
     private static bool MobileControlShapeValid(Versioned value, bool femaleProfile = false) => value switch
     {
         AuthResult a => a.Username is { Length: <= 64 } && (!a.Success || a.Username.Length > 0) && a.Error is { Length: <= 1024 } && MobileCharactersValid(a.Characters),

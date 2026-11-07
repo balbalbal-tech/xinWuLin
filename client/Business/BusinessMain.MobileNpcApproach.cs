@@ -3,14 +3,23 @@ using Godot;
 using Jianxia2.Client.Networking.MobileBootstrap;
 using Jianxia2.Client.Networking.OrdinaryObjects;
 using Jianxia2.MobileWorldProtocol;
+using Jianxia2.Shared;
 namespace Jianxia2.Client.Business;
 
 public partial class BusinessMain
 {
     // Original worlddb char_prototype1449. This adapter is limited to the existing
     // clear-segment predictor; it does not implement Unity AutoWay corner finding.
-    // NEW Starter261 reuses the same finite 1m endpoint within its explicit Host2m contact gate.
+    // Legacy approaches retain the finite 1m goal. TaskFlow reserves space inside
+    // its unchanged final business contact gate; the Host2m check is only an outer gate.
     private const float MobileNpcKeepDistance = 1f;
+    // NEW finite TaskFlow approach reserve, inside the unchanged 1m business contact gate.
+    // This is only a navigation goal, never an authority proof or radius relaxation.
+    private static float MobileTaskApproachDistance(int version, bool sourceWorld, bool taskNpc) =>
+        version == MobileTaskFlowContract.Version && !sourceWorld && taskNpc ? .5f : MobileNpcKeepDistance;
+    private static float MobileNpcDistanceFor(MobileNpcSelection selected) =>
+        MobileTaskApproachDistance(selected.Owner.AcceptedTaskFlowVersion, selected.Owner.EnableSourceWorld,
+            selected.Owner.IsTaskFlowNpc(selected.Entry));
     private const float MobileNpcArrivalTolerance = .4f;
     private sealed record MobileNpcApproach(MobileNpcSelection Selection, object Death,
         MobileRepeatedPathState Path, MobilePathOperation? Operation, bool OwnerMotion=false, object? OwnerGoal=null, ulong OwnerStartedAt=0);
@@ -27,10 +36,12 @@ public partial class BusinessMain
         return Math.Sqrt(x * x + z * z);
     }
     private static Vector3f MobileNpcApproachEndpoint(Vector3f hero, Vector3f target)
+        => MobileNpcEndpointAtDistance(hero, target, MobileNpcKeepDistance);
+    private static Vector3f MobileNpcEndpointAtDistance(Vector3f hero, Vector3f target, float keepDistance)
     {
         double distance = MobileNpcDistance(hero, target);
-        if (distance <= MobileNpcKeepDistance) return hero; // Includes exact zero; no normalization.
-        double ratio = MobileNpcKeepDistance / distance;
+        if (distance <= keepDistance) return hero; // Includes exact zero; no normalization.
+        double ratio = keepDistance / distance;
         return new((float)(target.X + (hero.X - target.X) * ratio), 0,
             (float)(target.Z + (hero.Z - target.Z) * ratio));
     }
@@ -63,7 +74,8 @@ public partial class BusinessMain
             ProcessMobileNpcApproach();
             return;
         }
-        if (MobileNpcDistance(hero, target) <= MobileNpcKeepDistance)
+        float keepDistance = MobileNpcDistanceFor(selected);
+        if (MobileNpcDistance(hero, target) <= keepDistance)
         {
             // NEW near-click replacement: retire an existing walk via its normal49,
             // then use the same FIFO. Never interact while continuing the old walk.
@@ -72,7 +84,7 @@ public partial class BusinessMain
             ProcessMobileNpcApproach();
             return;
         }
-        if (!selected.Owner.RequestRepeatedPath(MobileNpcApproachEndpoint(hero, target)))
+        if (!selected.Owner.RequestRepeatedPath(MobileNpcEndpointAtDistance(hero, target, keepDistance)))
         { GD.Print("MOBILE_NPC_APPROACH path_rejected guid=" + selected.Entry.Guid); return; }
         if ((path.ActiveOperation ?? path.ReachedOperation) is not { } operation) return;
         _mobileNpcApproach = new(selected, death, path, operation);
@@ -123,7 +135,7 @@ public partial class BusinessMain
         if (!selected.Owner.MovementWritesCompleted) return;
         CancelMobileNpcApproach(); // One shot even when distance/state or RPC admission rejects.
         var current = selected.Entry.Snapshot().Body.Locatable.Position;
-        if (MobileNpcDistance(approach.Path.Motion.Position, current) > MobileNpcKeepDistance + MobileNpcArrivalTolerance) return;
+        if (MobileNpcDistance(approach.Path.Motion.Position, current) > MobileNpcDistanceFor(selected) + MobileNpcArrivalTolerance) return;
         RequestApproachedNpc(selected);
     }
     private void RequestApproachedNpc(MobileNpcSelection selected)

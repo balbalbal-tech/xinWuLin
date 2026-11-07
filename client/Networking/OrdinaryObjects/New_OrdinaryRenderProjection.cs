@@ -8,7 +8,7 @@ namespace Jianxia2.Client.Networking.OrdinaryObjects;
 // NEW opt-in finite renderer admission, not recovered GS AOI or an asset resolver.
 public enum OrdinaryAdmissionPolicy { ExistingPreviewV1, CanonicalCreatureV1, RemotePlayerV1, SourceNpcDisplayV1 }
 // BEGIN GENERATED ORDINARY NPC PRESENTATION V1
-public enum OrdinaryAssetContract { Male1011 = 0, Female10212 = 1, Creature1116 = 2, Creature1797 = 3, Creature1166 = 4, Creature1449 = 5, Creature1183 = 6, Creature1438 = 7, SourceNpc = 8, Creature1441 = 9 }
+public enum OrdinaryAssetContract { Male1011 = 0, Female10212 = 1, Creature1116 = 2, Creature1797 = 3, Creature1166 = 4, Creature1449 = 5, Creature1183 = 6, Creature1438 = 7, SourceNpc = 8, Creature1441 = 9, Creature1443 = 10 }
 public sealed record OrdinaryNpcProp(uint ModelId, string ResourceName, string ModelPath);
 public sealed record OrdinaryNpcPresentation(OrdinaryAssetContract Asset, uint PrototypeId, uint ModelId, string ModelPath, bool ShowCombatStats, int FallbackHeading, OrdinaryNpcProp? RightProp);
 public static class OrdinaryNpcPresentations
@@ -18,9 +18,10 @@ public static class OrdinaryNpcPresentations
         new(OrdinaryAssetContract.Creature1797, 1797u, 4300u, "res://assets/characters/npc_10170.gltf", false, 180, null),
         new(OrdinaryAssetContract.Creature1166, 1166u, 4152u, "res://assets/characters/npc_10107.gltf", false, 180, null),
         new(OrdinaryAssetContract.Creature1449, 1449u, 4134u, "res://assets/characters/npc_10088.gltf", false, 270, null),
+        new(OrdinaryAssetContract.Creature1183, 1183u, 4058u, "res://assets/characters/monster_10019.gltf", true, 270, null),
         new(OrdinaryAssetContract.Creature1438, 1438u, 4115u, "res://assets/characters/npc_10069.gltf", false, 180, null),
         new(OrdinaryAssetContract.Creature1441, 1441u, 4118u, "res://assets/characters/npc_10072.gltf", false, 180, null),
-        new(OrdinaryAssetContract.Creature1183, 1183u, 4058u, "res://assets/characters/monster_10019.gltf", true, 270, null),
+        new(OrdinaryAssetContract.Creature1443, 1443u, 4120u, "res://assets/characters/npc_10074.gltf", false, 180, null),
     });
     public static IReadOnlyList<OrdinaryNpcPresentation> Entries => entries;
     public static OrdinaryNpcPresentation? Find(uint prototypeId, uint modelId) => entries.FirstOrDefault(x => x.PrototypeId == prototypeId && x.ModelId == modelId);

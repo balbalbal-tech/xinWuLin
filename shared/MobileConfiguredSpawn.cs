@@ -34,8 +34,8 @@ public static class MobileConfiguredSpawnCatalog
     public static IReadOnlyList<MobileConfiguredSpawnDescriptor> Monsters {get;}=Array.AsReadOnly(all.Where(x=>x.Role==MobileConfiguredSpawnRole.CombatMonster).ToArray());
     public static IReadOnlyList<MobileConfiguredSpawnDescriptor> NonCombatNpcs {get;}=Array.AsReadOnly(all.Where(x=>x.Role==MobileConfiguredSpawnRole.NonCombatNpc).ToArray());
     // Old west population and default merchant list are unchanged. Extra task contacts require explicit role selection.
-    public static IReadOnlyList<MobileConfiguredSpawnDescriptor> TaskNonCombatNpcs=>Array.AsReadOnly(NonCombatNpcs.Concat(MobileTaskClothingNpcCatalog.All).ToArray());
-    public static MobileConfiguredSpawnDescriptor? Find(uint uid)=>all.FirstOrDefault(x=>x.RuntimeUid==uid)??MobileTaskClothingNpcCatalog.Find(uid);
+    public static IReadOnlyList<MobileConfiguredSpawnDescriptor> TaskNonCombatNpcs=>Array.AsReadOnly(NonCombatNpcs.Concat(MobileTaskClothingNpcCatalog.All).Concat(MobileTaskAccessoriesNpcCatalog.All).ToArray());
+    public static MobileConfiguredSpawnDescriptor? Find(uint uid)=>all.FirstOrDefault(x=>x.RuntimeUid==uid)??MobileTaskClothingNpcCatalog.Find(uid)??MobileTaskAccessoriesNpcCatalog.Find(uid);
     public static bool IsMonster(uint uid)=>Find(uid)?.Role==MobileConfiguredSpawnRole.CombatMonster;
     public static void RequireCanonical(MobileConfiguredSpawnDescriptor value)
     {if(value is null||!ReferenceEquals(Find(value.RuntimeUid),value))throw new InvalidDataException("configured_spawn_unregistered_descriptor");}

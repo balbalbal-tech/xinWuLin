@@ -24,7 +24,9 @@ def generate(d):
  for e in es:
   fields(e,'asset assetValue prototypeId modelId modelPath showCombatStats fallbackHeading rightProp')
   if not isinstance(e['asset'],str) or not re.fullmatch(r'Creature[A-Za-z0-9_]+',e['asset']):raise ValueError('asset')
-  integer(e['assetValue'],2,2147483647);integer(e['prototypeId'],1,4294967295);integer(e['modelId'],1,4294967295);path(e['modelPath'])
+  integer(e['assetValue'],2,2147483647);
+  if e['assetValue'] in (0,1,8):raise ValueError('reserved asset value')
+  integer(e['prototypeId'],1,4294967295);integer(e['modelId'],1,4294967295);path(e['modelPath'])
   if type(e['showCombatStats'])!=bool or type(e['fallbackHeading'])!=int or e['fallbackHeading'] not in [0,90,180,270]:raise ValueError('display')
   for bucket,key in zip(seen,[e['asset'],e['assetValue'],e['prototypeId']]):
    if key in bucket:raise ValueError('duplicate identity')
@@ -34,7 +36,8 @@ def generate(d):
    fields(p,'modelId resourceName modelPath');integer(p['modelId'],1,4294967295);path(p['modelPath'])
    if p['modelPath']!='res://assets/characters/'+p['resourceName']+'.gltf':raise ValueError('prop identity')
  es=sorted(es,key=lambda e:e['assetValue']);q=json.dumps
- out=[BEGIN,'public enum OrdinaryAssetContract { Male1011 = 0, Female10212 = 1, '+', '.join(e['asset']+' = '+str(e['assetValue']) for e in es)+' }',
+ enums=sorted([(0,'Male1011'),(1,'Female10212'),(8,'SourceNpc')]+[(e['assetValue'],e['asset']) for e in es])
+ out=[BEGIN,'public enum OrdinaryAssetContract { '+', '.join(name+' = '+str(value) for value,name in enums)+' }',
  'public sealed record OrdinaryNpcProp(uint ModelId, string ResourceName, string ModelPath);',
  'public sealed record OrdinaryNpcPresentation(OrdinaryAssetContract Asset, uint PrototypeId, uint ModelId, string ModelPath, bool ShowCombatStats, int FallbackHeading, OrdinaryNpcProp? RightProp);',
  'public static class OrdinaryNpcPresentations','{','    private static readonly IReadOnlyList<OrdinaryNpcPresentation> entries = Array.AsReadOnly(new OrdinaryNpcPresentation[] {']

@@ -91,6 +91,8 @@ internal sealed class StarterStoryMobileV2Catalog
         if(AcceptItemAvailabilityEnabled)identityBytes=JsonSerializer.SerializeToUtf8Bytes(new{AcceptItemAvailabilityPolicy="task-item-accept-proof-v1",Catalog=JsonSerializer.Deserialize<JsonElement>(identityBytes)});
         if(MobileNpcRoles.Any(role=>role.Key==MobileTaskClothingNpcCatalog.NpcKey))
             identityBytes=JsonSerializer.SerializeToUtf8Bytes(new{TaskNpcPolicy=MobileTaskClothingNpcCatalog.Profile,TaskNpcDigest=MobileTaskClothingNpcCatalog.Digest,Catalog=JsonSerializer.Deserialize<JsonElement>(identityBytes)});
+        if(MobileNpcRoles.Any(role=>role.Key==MobileTaskAccessoriesNpcCatalog.NpcKey))
+            identityBytes=JsonSerializer.SerializeToUtf8Bytes(new{TaskNpcPolicy=MobileTaskAccessoriesNpcCatalog.Profile,TaskNpcDigest=MobileTaskAccessoriesNpcCatalog.Digest,Catalog=JsonSerializer.Deserialize<JsonElement>(identityBytes)});
         Identity=Convert.ToHexString(SHA256.HashData(identityBytes)).ToLowerInvariant();
     }
     internal static StarterStoryMobileV2Catalog Load(string root,int experienceRulesVersion=StarterStoryMobileExperiencePolicy.Legacy)
