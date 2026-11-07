@@ -10,6 +10,7 @@ public partial class GameUi
     private SourcePrefabView? _combatItemsPanel;
     private readonly List<Button> _combatItemsButtons=[];
     private readonly List<Button> _combatItemsKeyboardButtons=[];
+    private readonly List<Button> _combatItemsKeyboardEntryButtons=[];
     private readonly List<Button> _combatItemsTipButtons=[];
     private CombatTestItemSnapshot? _combatItemsTipItem;
     private Button? _combatItemsReturnFocus;
@@ -54,7 +55,7 @@ public partial class GameUi
     {
         bool close=CombatTestItemsOpen;
         ResetCombatTestRoleModel();ResetCombatTestItemSelection();
-        _combatItemsEpoch++;_combatItemsState=null;_combatItemsPanel=null;_combatItemsButtons.Clear();_combatItemsKeyboardButtons.Clear();_combatItemsTipButtons.Clear();RetireCombatItemReturnFocus();_combatItemsTipItem=null;_combatItemsBusy=false;_combatItemsNext=null;_combatItemsPrevious=null;
+        _combatItemsEpoch++;_combatItemsState=null;_combatItemsPanel=null;_combatItemsButtons.Clear();_combatItemsKeyboardButtons.Clear();_combatItemsKeyboardEntryButtons.Clear();_combatItemsTipButtons.Clear();RetireCombatItemReturnFocus();_combatItemsTipItem=null;_combatItemsBusy=false;_combatItemsNext=null;_combatItemsPrevious=null;
         if(close)CloseModal();
     }
     public void ShowCombatTestItems(CombatTestState state)
@@ -62,6 +63,18 @@ public partial class GameUi
         if(Page!="adventure"||!CombatTestItemGate.ValidInventory(state))return;
         if(_combatItemsState?.CharacterId!=state.CharacterId||_combatItemsState?.Generation!=state.Generation)_combatItemsPage=0;
         _combatItemsState=state;RenderCombatTestItems();
+    }
+    // NEW synchronous focus entry for the existing inventory hotkeys. Never
+    // defer this request: a later State reply must not steal newer user focus.
+    public bool FocusCombatTestItemsForKeyboard(CombatTestState shown)
+    {
+        if(_combatItemsBusy||TextFocused||!ReferenceEquals(shown,_combatItemsState)||
+            _combatItemsPanel is not{} panel||!CombatItemUiCurrent(panel,_combatItemsEpoch)||
+            _sourceItemTip is{} tip&&GodotObject.IsInstanceValid(tip)&&!tip.IsQueuedForDeletion())return false;
+        var target=_combatItemsKeyboardEntryButtons.FirstOrDefault(b=>GodotObject.IsInstanceValid(b)&&!b.IsQueuedForDeletion()&&
+            b.IsInsideTree()&&panel.IsAncestorOf(b)&&b.IsVisibleInTree()&&!b.Disabled&&b.FocusMode==FocusModeEnum.All);
+        if(target is null)return false;
+        target.GrabFocus();return target.HasFocus();
     }
     public void ObserveCombatTestItems(CombatTestState state)
     {
@@ -104,7 +117,7 @@ public partial class GameUi
     private void RenderCombatTestItems()
     {
         if(_combatItemsState is not{} state)return;
-        ResetCombatTestItemSelection();long epoch=++_combatItemsEpoch;_combatItemsButtons.Clear();_combatItemsKeyboardButtons.Clear();_combatItemsTipButtons.Clear();RetireCombatItemReturnFocus();_combatItemsTipItem=null;_combatItemsNext=null;_combatItemsPrevious=null;
+        ResetCombatTestItemSelection();long epoch=++_combatItemsEpoch;_combatItemsButtons.Clear();_combatItemsKeyboardButtons.Clear();_combatItemsKeyboardEntryButtons.Clear();_combatItemsTipButtons.Clear();RetireCombatItemReturnFocus();_combatItemsTipItem=null;_combatItemsNext=null;_combatItemsPrevious=null;
         var panel=OpenRetainedPanel("LegacyRoleBagForm","combat-test-items",exclusiveTextureLifetime:true);_combatItemsPanel=panel;
         foreach(var (_,button) in panel.Buttons()){button.Disabled=true;button.TooltipText="此原入口未接测试服务";}
         foreach(string name in new[]{"$CloseBtn","$closeBtn"})foreach(var close in panel.Objects(name))foreach(var button in CombatItemButtons(close))
@@ -174,6 +187,7 @@ public partial class GameUi
             if(ReferenceEquals(button,keyboardButton))
             {
                 _combatItemsKeyboardButtons.Add(button);
+                if(keyboardSourceDetails)_combatItemsKeyboardEntryButtons.Add(button);
                 button.AddThemeStyleboxOverride("focus",new StyleBoxFlat{DrawCenter=false,BorderColor=Ui.Gold,BorderWidthLeft=4,BorderWidthRight=4,BorderWidthTop=4,BorderWidthBottom=4});
             }
             button.TooltipText=$"{CombatTestEquipmentAppearance.DisplayName(item)}\nGS {item.Genre}/{item.Detail}/{item.Particular} · 实例 {item.InstanceId}/{item.Generation}"+

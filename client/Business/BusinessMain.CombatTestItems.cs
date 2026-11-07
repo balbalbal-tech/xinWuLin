@@ -51,7 +51,7 @@ public partial class BusinessMain
             CombatTestEquipmentBagDropGate.TryIntent(shown,id,generation,slot,target,DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),out var request)&&SendCombatTestAction(request);
         _ui.SetCombatTestItemsBusy(sent);if(!sent)ProcessCombatTestItems();
     }
-    private void OpenCombatTestItems()
+    private void OpenCombatTestItems(bool keyboardEntry=false)
     {
         if(!CombatTestOwner||!CombatTestUiAlive)return;
         if(_ui.CombatTestItemsOpen){_ui.ResetCombatTestItems();return;}
@@ -60,6 +60,7 @@ public partial class BusinessMain
         if(!CombatTestSnapshotCurrent(out string reason)||_combatTestState is not{} state||!CombatTestItemGate.ValidInventory(state))
         {_ui.SetAdventureNotice(reason.Length>0?reason:"背包状态正在同步",true);RequestCombatTestState();return;}
         _ui.ShowCombatTestItems(state);ProcessCombatTestItems();
+        if(keyboardEntry)_ui.FocusCombatTestItemsForKeyboard(state);
     }
     private void ObserveCombatTestItems(CombatTestState state,bool saved)
     {
@@ -91,7 +92,7 @@ public partial class BusinessMain
         if(key.Keycode==Key.Escape&&_ui.CombatTestItemsOpen)
         {_ui.CloseCombatTestItemsTop();GetViewport().SetInputAsHandled();return true;}
         if(key.Keycode is Key.I or Key.F3 or Key.F4)
-        {OpenCombatTestItems();GetViewport().SetInputAsHandled();return true;}
+        {OpenCombatTestItems(keyboardEntry:!key.CtrlPressed&&!key.AltPressed&&!key.MetaPressed&&!key.ShiftPressed);GetViewport().SetInputAsHandled();return true;}
         return false;
     }
 }
