@@ -349,7 +349,7 @@ public partial class NewConfiguredWorldMain:Node
         foreach(var e in populationInfo!.Configuration.Entities.Where(e=>e.IsPortal&&e.DestinationMapId is not null&&ids.Contains(e.DestinationMapId.Value)))
         {
             string key="NEW-source-portal:"+e.ClientMapId+":"+e.SourceId;
-            detail[key]=new(key,e.ClientMapId,e.SourceId,e.Name,e.X,e.Z,e.DestinationMapId!.Value,e.PlacementPolicy,false,"只读资料；当前地图尚未接入此传送点");
+            detail[key]=new(key,e.ClientMapId,e.SourceId,e.Name,e.X,e.Z,e.DestinationMapId!.Value,e.PlacementPolicy,false,"只读资料；当前地图尚未接入此传送点"){AvailabilityKnown=!Allowed(e.ClientMapId)||!Allowed(e.DestinationMapId.Value)||e.SourceMapType!=1||(e.DestinationMapType??1)!=1};
         }
         foreach(var source in configuration.Maps.Where(m=>Allowed(m.ClientMapId)))
         foreach(var target in configuration.Maps.Where(m=>Allowed(m.ClientMapId)&&m.ClientMapId!=source.ClientMapId))

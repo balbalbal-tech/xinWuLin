@@ -4,7 +4,12 @@ namespace Jianxia2.Client.UI;
 // admission list, route solver, teleport command or alternate world database.
 public sealed record WorldMapCatalogMap(uint Id, string Name, uint ResourceMapId = 0, string Availability = "");
 public sealed record WorldMapCatalogPortal(string Key, uint SourceMapId, uint SpawnId, string Name,
-    double X, double Z, uint TargetMapId, string Provenance = "原版传送点", bool Available = true, string AvailabilityCode = "");
+    double X, double Z, uint TargetMapId, string Provenance = "原版传送点", bool Available = true, string AvailabilityCode = "")
+{
+    // Display metadata only. False means a retained future link has not been
+    // observed in its source map's current roster, never permission to use it.
+    public bool AvailabilityKnown { get; init; } = true;
+}
 public sealed record WorldMapCatalogNpc(uint MapId, uint SpawnId, string Name, double X, double Z,
     bool Monster = false, string Presentation = "", bool SourceNpc = false, uint EntityId = 0, uint PrototypeId = 0, string SourceRecordSha256 = "");
 // Local view intent only, never a wire capability or caller-selected destination.
@@ -32,7 +37,7 @@ public sealed class WorldMapCatalog
         var ids = mapRows.Select(x => x.Id).ToHashSet();
         static bool Finite(double x, double z) => double.IsFinite(x) && double.IsFinite(z);
         if (portalRows.Any(x => !ids.Contains(x.SourceMapId) || !ids.Contains(x.TargetMapId) || x.SpawnId == 0 ||
-            string.IsNullOrWhiteSpace(x.Key) || string.IsNullOrWhiteSpace(x.Name) || !Finite(x.X, x.Z)) ||
+            string.IsNullOrWhiteSpace(x.Key) || string.IsNullOrWhiteSpace(x.Name) || !Finite(x.X, x.Z) || x.Available && !x.AvailabilityKnown) ||
             portalRows.Select(x => x.Key).Distinct(StringComparer.Ordinal).Count() != portalRows.Length)
             throw new ArgumentException("world_map_portals");
         if (npcRows.Any(x => !ids.Contains(x.MapId) || x.SpawnId == 0 || string.IsNullOrWhiteSpace(x.Name) || !Finite(x.X, x.Z)) ||
@@ -43,7 +48,7 @@ public sealed class WorldMapCatalog
         _maps = new System.Collections.ObjectModel.ReadOnlyDictionary<uint, WorldMapCatalogMap>(mapRows.ToDictionary(x => x.Id));
         // Catalog rows are immutable; share stable ordering, never query admission.
         _outgoing = new System.Collections.ObjectModel.ReadOnlyDictionary<uint, WorldMapCatalogPortal[]>(
-            portalRows.Where(p => p.Available).OrderBy(p => p.SourceMapId).ThenBy(p => p.SpawnId)
+            portalRows.Where(p => p.Available || !p.AvailabilityKnown).OrderBy(p => p.SourceMapId).ThenBy(p => p.SpawnId)
                 .ThenBy(p => p.TargetMapId).ThenBy(p => p.Key, StringComparer.Ordinal)
                 .GroupBy(p => p.SourceMapId).ToDictionary(g => g.Key, g => g.ToArray()));
     }
@@ -95,6 +100,9 @@ public sealed class WorldMapCatalog
             if(!_outgoing.TryGetValue(mapId,out var routes))continue;
             foreach(var route in routes)
             {
+                // The first step must be confirmed usable in the current roster. Later
+                // steps may be known directory links whose admission is still unknown.
+                if(mapId==fromMapId&&!route.Available)continue;
                 if(!Allowed(route.TargetMapId)||!visited.Add(route.TargetMapId))continue;
                 previous.Add(route.TargetMapId,route);
                 if(route.TargetMapId==toMapId)
@@ -117,7 +125,7 @@ public sealed class WorldMapCatalog
         if(fromMapId==toMapId&&_maps.ContainsKey(fromMapId))return "";
         if(!portalWalkAllowed)return "NEW：当前范围未开放传送入口，未提供跨图路线参考。";
         var preview=PreviewPortalRoute(fromMapId,toMapId,allowedMaps);
-        if(preview is not{Count:>0})return "NEW：当前可用连接目录未给出跨图路线；不代表原版没有路线。";
+        if(preview is not{Count:>0})return "NEW：当前目录未给出首段已可用的跨图路线；不代表原版没有路线。";
         string MapLabel(uint id)=>$"{_maps[id].Name} [{id}]";
         string Number(double value)=>value.ToString("0.0",System.Globalization.CultureInfo.InvariantCulture);
         static string Origin(WorldMapCatalogPortal p)=>p.Provenance switch
@@ -130,10 +138,12 @@ public sealed class WorldMapCatalog
         var labels=new[]{MapLabel(fromMapId)}.Concat(preview.Take(8).Select(p=>MapLabel(p.TargetMapId)));
         var first=preview[0];
         int guideCount=preview.Count(p=>p.Provenance=="NEW-configured-map-guide-network-v1");
+        int unverifiedCount=preview.Count(p=>!p.AvailabilityKnown);
         return $"NEW 传送路线参考（{preview.Count}段）：{string.Join(" → ",labels)}"+
             (preview.Count>8?$" → …（其余{preview.Count-8}段）":"")+
             $"\n首段入口：{first.Name} [出生点 {first.SpawnId}] · X {Number(first.X)} / Z {Number(first.Z)}"+
             $"\n首段入口来源：{Origin(first)}"+
+            (unverifiedCount>0?$"\n后续 {unverifiedCount} 段尚未在来源地图验证，可能无法通行；仅作路线规划。":"")+
             (guideCount>0?$"\n本路线含 {guideCount}/{preview.Count} 段 NEW 导游连接，不代表原版路线算法。":"")+
             "\n仅按传送连接段数选择；未计算步行距离或费用，也未核验其他前置条件。逐段到达入口后仍由服务器校验。";
     }
