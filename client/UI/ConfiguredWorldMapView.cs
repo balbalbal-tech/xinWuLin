@@ -37,6 +37,7 @@ public partial class ConfiguredWorldMapView : Control
     private Vector2 _detailImageSize;
     private ScrollContainer? _detailImageScroll;
     private Control? _detailEntityPreview;
+    private Vector2? _detailEntityPointRatio;
     private readonly List<ImageTexture> _ownedTextures = [];
     private readonly List<AtlasTexture> _ownedAtlasTextures = [];
     private readonly Dictionary<string, Texture2D?> _images = new(StringComparer.Ordinal);
@@ -159,7 +160,7 @@ public partial class ConfiguredWorldMapView : Control
             RemoveChild(window); window.QueueFree();
         }
         _window = null; _content = null; _mapRows = null; _search = null; _npcSearch = null;_npcKindControl=null;_npcPointPicker=null;
-        _location = null; _currentMarker = null; _currentPosition = null; _detailImageMap = null; _detailImageSize = Vector2.Zero; _detailImageScroll = null; _detailEntityPreview = null;
+        _location = null; _currentMarker = null; _currentPosition = null; _detailImageMap = null; _detailImageSize = Vector2.Zero; _detailImageScroll = null; _detailEntityPreview = null; _detailEntityPointRatio = null;
         foreach (var atlas in _ownedAtlasTextures) if (GodotObject.IsInstanceValid(atlas)) { atlas.Atlas = null; atlas.Dispose(); }
         _ownedAtlasTextures.Clear();
         foreach (var texture in _ownedTextures) if (GodotObject.IsInstanceValid(texture)) texture.Dispose();
@@ -353,6 +354,7 @@ public partial class ConfiguredWorldMapView : Control
             // Retire old indices before removal. Never interpret an old ItemClicked
             // index against newly filtered rows, even when the same numeric index exists.
             long rowsGeneration = ++_npcRowsGeneration;
+            _detailEntityPointRatio=null;
             if(_detailEntityPreview is{} preview&&GodotObject.IsInstanceValid(preview))preview.Visible=false;
             _npcPointPicker=null;
             Ui.Clear(npcResults);
@@ -452,6 +454,7 @@ public partial class ConfiguredWorldMapView : Control
     private bool LocateEntityPoint(WorldMapCatalogNpc row,long generation,long rowsGeneration)
     {
         if(!Current(generation)||rowsGeneration!=_npcRowsGeneration)return false;
+        _detailEntityPointRatio=null;
         if(_detailEntityPreview is{} previous&&GodotObject.IsInstanceValid(previous))previous.Visible=false;
         if(!_detail||_detailImageScroll is not{} scroll||_detailEntityPreview is not{} marker||
             !GodotObject.IsInstanceValid(scroll)||!scroll.IsInsideTree()||
@@ -459,7 +462,18 @@ public partial class ConfiguredWorldMapView : Control
         if(!WorldMapLocalZoom.TryLocateEntity(_state.Catalog,_state.SelectedMapId,row,_detailImageMap,
             _detailImageSize.X,_detailImageSize.Y,scroll.GetHScrollBar().Page,scroll.GetVScrollBar().Page,_experimentalMapSet,out var target))return false;
         scroll.ScrollHorizontal=(int)target.Horizontal;scroll.ScrollVertical=(int)target.Vertical;
-        marker.Position=new Vector2((float)target.X,(float)target.Y)-marker.Size/2;marker.Visible=true;return true;
+        marker.Position=new Vector2((float)target.X,(float)target.Y)-marker.Size/2;marker.Visible=true;
+        _detailEntityPointRatio=new((float)(target.X/_detailImageSize.X),(float)(target.Y/_detailImageSize.Y));return true;
+    }
+    // NEW: explicit zoom keeps only the last validated static point outline.
+    // It does not restore scroll offsets or issue a new locate/gameplay request.
+    private void RebuildLocalZoom()
+    {
+        var point=_detailEntityPointRatio;long generation=_state.ViewGeneration;
+        BuildWindow();
+        if(point is not{} ratio||!Current(generation+1)||!_detail||_detailImageMap is null||
+            _detailEntityPreview is not{} marker||!GodotObject.IsInstanceValid(marker)||!marker.IsInsideTree())return;
+        marker.Position=ratio*_detailImageSize-marker.Size/2;marker.Visible=true;_detailEntityPointRatio=ratio;
     }
     private void BuildDetailImage(WorldMapCatalogMap selected, WorldMapCatalogPortal[] portals, WorldMapCatalogNpc[] npcs)
     {
@@ -475,14 +489,14 @@ public partial class ConfiguredWorldMapView : Control
         Container zoomBar;
         if(CompactLayout){zoomBar=new HFlowContainer();_content.AddChild(zoomBar);}
         else zoomBar=Ui.Row(_content);
-        var zoomOut = Ui.Button("−", () => { if (!Current(generation)) return; _localZoomStep = WorldMapLocalZoom.Shift(_localZoomStep, -1); BuildWindow(); });
+        var zoomOut = Ui.Button("−", () => { if (!Current(generation)) return; _localZoomStep = WorldMapLocalZoom.Shift(_localZoomStep, -1); RebuildLocalZoom(); });
         zoomOut.Name = "WorldMapLocalZoomOut"; zoomOut.Disabled = _localZoomStep <= 0; zoomBar.AddChild(zoomOut);
         var zoomLabel = Ui.Label($"底图 {100 + _localZoomStep * 10}%", 16, Ui.Muted);
         zoomLabel.TooltipText = "NEW：相对适配尺寸放大，保留原图逻辑比例和坐标。重新选择地图或打开窗口恢复适配；不改变移动或传送规则。";
         zoomBar.AddChild(zoomLabel);
-        var zoomIn = Ui.Button("＋", () => { if (!Current(generation)) return; _localZoomStep = WorldMapLocalZoom.Shift(_localZoomStep, 1); BuildWindow(); });
+        var zoomIn = Ui.Button("＋", () => { if (!Current(generation)) return; _localZoomStep = WorldMapLocalZoom.Shift(_localZoomStep, 1); RebuildLocalZoom(); });
         zoomIn.Name = "WorldMapLocalZoomIn"; zoomIn.Disabled = _localZoomStep >= WorldMapLocalZoom.MaxStep; zoomBar.AddChild(zoomIn);
-        var fit = Ui.Button("适配", () => { if (!Current(generation)) return; _localZoomStep = 0; BuildWindow(); });
+        var fit = Ui.Button("适配", () => { if (!Current(generation)) return; _localZoomStep = 0; RebuildLocalZoom(); });
         fit.Name = "WorldMapLocalZoomFit"; fit.Disabled = _localZoomStep == 0; zoomBar.AddChild(fit);
         // Bound the image viewport; enlarged canvas dimensions must not become
         // the detail body's minimum dimensions. Lists remain outside this viewport.
