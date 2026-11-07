@@ -22,6 +22,7 @@ public partial class ConfiguredWorldMapView
     private void RetireInvalidPointLocation(uint mapId,double x,double z,long epoch)
     {
         var p=OriginalWorldMapLocalMap.Resolve(mapId);
+        ObservePointWalkLocation(mapId,x,z,epoch,p);
         if(mapId!=_state.CurrentMapId||epoch!=_state.OwnerEpoch||p is null||
             !double.IsFinite(x)||!double.IsFinite(z)||x<p.MinX||x>p.MaxX||z<p.MinZ||z>p.MaxZ)
         { _pointLocationGeneration++; _dispatchingPoint=null; }

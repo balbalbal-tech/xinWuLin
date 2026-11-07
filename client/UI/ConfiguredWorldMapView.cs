@@ -66,7 +66,7 @@ public partial class ConfiguredWorldMapView : Control
         var owned=allowedMaps?.Take(32).ToArray();
         if(owned is not null&&(owned.Length is <1 or >31||owned.Any(id=>id is <1 or >65535)||owned.Distinct().Count()!=owned.Length))throw new InvalidDataException("world_map_experimental_scope_set");
         if(reason is null||reason.Length>256||owned is not null&&string.IsNullOrWhiteSpace(reason))throw new InvalidDataException("world_map_experimental_reason");
-        _experimentalMapSet=owned?.ToHashSet();_experimentalPortalWalk=owned is null||allowPortalWalk;_experimentalMapReason=reason;
+        ClearPointWalkFeedback();_experimentalMapSet=owned?.ToHashSet();_experimentalPortalWalk=owned is null||allowPortalWalk;_experimentalMapReason=reason;
         if(IsOpen){if(_experimentalMapSet is{} maps&&!maps.Contains(_state.SelectedMapId)){_state.Select(maps.Contains(_state.CurrentMapId)?_state.CurrentMapId:maps.Min());_detail=false;}BuildWindow();}
     }
     private bool ExperimentalMapAllowed(uint id)=>_experimentalMapSet is null||_experimentalMapSet.Contains(id);
@@ -118,10 +118,11 @@ public partial class ConfiguredWorldMapView : Control
             BuildWindow();
         }).CallDeferred();
     }
-    public override void _ExitTree() { _state.Close(); ClearWindow(); PortalWalkRequested = null; NpcWalkRequested = null; PointWalkRequested = null; OpenChanged = null; }
+    public override void _ExitTree() { _walkRequest=null; _state.Close(); ClearWindow(); PortalWalkRequested = null; NpcWalkRequested = null; PointWalkRequested = null; OpenChanged = null; }
     public void SetCatalog(WorldMapCatalog catalog)
     {
         bool wasOpen = IsOpen;
+        ClearPointWalkFeedback();
         _state.SetCatalog(catalog);
         if (wasOpen && !IsOpen) { Visible = false; ClearWindow(); OpenChanged?.Invoke(false); }
         else if (IsOpen) BuildWindow();
@@ -142,7 +143,7 @@ public partial class ConfiguredWorldMapView : Control
     }
     public void Close()
     {
-        bool wasOpen = IsOpen; _state.Close(); Visible = false; ClearWindow();
+        bool wasOpen = IsOpen; _walkRequest=null; _state.Close(); Visible = false; ClearWindow();
         if (wasOpen) OpenChanged?.Invoke(false);
     }
     public void Toggle() { if (IsOpen) Close(); else Open(); }
@@ -153,7 +154,7 @@ public partial class ConfiguredWorldMapView : Control
     }
     private void ClearWindow()
     {
-        _pointPointer=null;_dispatchingPoint=null;
+        _pointPointer=null;_dispatchingPoint=null;_walkRequestMarker=null;
         _pendingResizeGeneration=null;_pendingResizeQueued=false;_resizeButtons=0;_resizeTouches.Clear();_resizeKeys.Clear();
         _npcRowsGeneration++; // Retire removed row callbacks before native cleanup.
         if (_window is { } window && GodotObject.IsInstanceValid(window))
@@ -537,6 +538,7 @@ public partial class ConfiguredWorldMapView : Control
         if (selected.Id == _state.CurrentMapId)
         {
             _currentMarker = Icon("icon_zishen", new(20, 20)); holder.AddChild(_currentMarker);
+            CreatePointWalkFeedback(holder);
             _currentPosition = CompactLayout?Ui.Wrap("",16,Ui.Jade):Ui.Label("",16,Ui.Jade);_content.AddChild(_currentPosition);
             UpdateDetailMarker(projection, size);
             var center = Ui.Button("定位自己", () =>
@@ -569,6 +571,7 @@ public partial class ConfiguredWorldMapView : Control
         if (known) _currentMarker.Position = new Vector2((float)((_state.X!.Value - projection.MinX) / (projection.MaxX - projection.MinX) * size.X),
             (float)((1 - (_state.Z!.Value - projection.MinZ) / (projection.MaxZ - projection.MinZ)) * size.Y)) - new Vector2(10, 10);
         if (_currentPosition is not null) _currentPosition.Text = known ? "● 当前角色位置（本机移动呈现）" : "当前角色位置未确认或超出原图边界";
+        RefreshPointWalkFeedback(projection,size);
     }
     private float DetailImageHeight => Math.Clamp((GetViewportRect().Size.Y - 420) * .4f, 90, 210);
     private static string Availability(string value) => value switch

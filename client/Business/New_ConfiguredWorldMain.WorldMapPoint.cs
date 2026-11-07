@@ -20,6 +20,8 @@ public partial class NewConfiguredWorldMain
         // click in a double-click from falling through into the ground scene.
         // Ordinary authoritative Move, deliberately not SelectPortal: clears any
         // unsent portal intent and never triggers destination travel by proximity.
+        long revision=position.Revision;
         Move(point.X,point.Z);
+        if(commandRevision==revision&&commandEpoch==point.OwnerEpoch)worldMap.ShowSubmittedPoint(point);
     }
 }

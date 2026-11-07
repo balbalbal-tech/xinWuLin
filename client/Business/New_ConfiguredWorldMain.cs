@@ -221,7 +221,7 @@ public partial class NewConfiguredWorldMain:Node
                 ObservePlayerHealthTravelRejection(rejected);
                 bool retireTravel=ObserveFieldManualRejection(rejected);
                 if(position is not null&&rejected.MapEpoch==position.MapEpoch)
-                {CancelClickAttack();commandRevision=null;if(queuedMove is null)pendingPortal=null;if(retireTravel)travelSent=false;status.Text=NewConfiguredPortalFeedback.RejectedAction(rejected.Code)+FieldManualRecoveryNotice;}
+                {worldMap.ClearPointWalkFeedback();CancelClickAttack();commandRevision=null;if(queuedMove is null)pendingPortal=null;if(retireTravel)travelSent=false;status.Text=NewConfiguredPortalFeedback.RejectedAction(rejected.Code)+FieldManualRecoveryNotice;}
                 break;
             default:throw new InvalidDataException("configured_world_unexpected_opcode");
         }
@@ -381,6 +381,7 @@ public partial class NewConfiguredWorldMain:Node
     }
     private void Move(double x,double z,bool preservePortal=false)
     {
+        worldMap?.ClearPointWalkFeedback();
         if(taskNavigationOwnCall==0)CancelRecordedTaskNavigation();
         CancelClickAttack();
         if(!PlayerHealthAllowsAction)return;
