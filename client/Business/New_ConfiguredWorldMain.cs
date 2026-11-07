@@ -157,8 +157,7 @@ public partial class NewConfiguredWorldMain:Node
         {
             var p=portals.FirstOrDefault(s=>s.Portal.Key==key&&s.Available)?.Portal;
             if(p is null||!FieldPortalMemberAllowed(p)){pendingPortal=null;return;}
-            double dx=position.X-p.X,dz=position.Z-p.Z;
-            if(dx*dx+dz*dz<=1.8*1.8)
+            if(PortalContactReady(p))
             {if(!BeginPlayerHealthTravel(p))return;travelSent=true;CancelNpcApproach();if(options?.FieldAiV4Enabled==true)ClearFieldAiMap();_ =SendWarningFencedTravel(new NewConfiguredWorldTravelRequest(position.MapEpoch,position.Revision,key));}
         }
     }
@@ -376,8 +375,8 @@ public partial class NewConfiguredWorldMain:Node
         if(portal is null||!FieldPortalMemberAllowed(portal.Portal))return;
         if(!portal.Available){status.Text=NewConfiguredPortalFeedback.Blocked(portal.Code);return;}
         worldMap.Close();pendingPortal=portal.Portal.Key;travelSent=false;queuedMove=null;
-        var p=portal.Portal;double dx=position.X-p.X,dz=position.Z-p.Z;
-        if(dx*dx+dz*dz>1.8*1.8)Move(p.X,p.Z,preservePortal:true);
+        var p=portal.Portal;
+        if(!PortalContactReady(p))Move(p.X,p.Z,preservePortal:true);
     }
     private void Move(double x,double z,bool preservePortal=false)
     {
