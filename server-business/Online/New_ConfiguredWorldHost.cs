@@ -257,6 +257,7 @@ public static class NewConfiguredWorldHost
         INewConfiguredKillQuestSession? killQuest=manualSave is not null?new NewConfiguredManualLevelQuest1202Session(manualSave,()=>current,()=>actors?.Snapshot()??throw new InvalidOperationException("quest1202_roster_unavailable"),npcSource!):all31Save is not null?new NewConfiguredAll31Quest1202Session(all31Save,()=>current,()=>actors?.Snapshot()??throw new InvalidOperationException("quest1202_roster_unavailable"),npcSource!):guideSave is not null?new NewConfiguredGuideQuest1202Session(guideSave,()=>current,()=>actors?.Snapshot()??throw new InvalidOperationException("quest1202_roster_unavailable"),npcSource!):combatSave is not null?new NewConfiguredQuest1202Session(combatSave,()=>current,()=>actors?.Snapshot()??throw new InvalidOperationException("quest1202_roster_unavailable"),npcSource!):null;
         using INewConfiguredGuideSession? guide=manualSave is not null?new NewConfiguredManualLevelGuide1203Session(hostGate,manualSave,()=>current,()=>actors?.Snapshot()??throw new InvalidOperationException("guide1203_roster_unavailable"),npcSource!):all31Save is not null?new NewConfiguredAll31Guide1203Session(hostGate,all31Save,()=>current,()=>actors?.Snapshot()??throw new InvalidOperationException("guide1203_roster_unavailable"),npcSource!):guideSave is null?null:new NewConfiguredGuide1203Session(hostGate,guideSave,()=>current,()=>actors?.Snapshot()??throw new InvalidOperationException("guide1203_roster_unavailable"),npcSource!);
         // Revision advances for accepted commands/transitions, not interpolation ticks; TCP orders pose samples.
+        long lastExplorerStopRequest=0;
         var path=new Queue<NewConfiguredWorldPathPoint>();Task<Packet?>? pending=null;double previous=Stopwatch.GetTimestamp()/(double)Stopwatch.Frequency;
         using var motion=motionNegotiated?new NewOrdinaryMotionLifecycleAuthority(manualSave!.ConnectionGeneration,catalog.ContainsSegment):null;
         NewConfiguredMotionOwner? motionOwner=null;long motionLife=0,motionRevision=0;bool motionEntryReady=false;
@@ -458,6 +459,35 @@ public static class NewConfiguredWorldHost
                                 catch(Exception e)when(e is InvalidOperationException or InvalidDataException or JsonException){throw new InvalidDataException("player_health_revive_entry_failed",e);}
                                 finally{old.Dispose();}
                             }
+                        }
+                        else if(packet.Opcode==NewConfiguredWorldStopProtocol.Request)
+                        {
+                            var request=Read<NewConfiguredWorldStopRequest>(packet);
+                            NewConfiguredWorldStopResult result;
+                            lock(hostGate)
+                            {
+                                // Positive native-explorer owner only. Never a field, life,
+                                // manual, combat or negotiated motion cancellation capability.
+                                bool explorer=save is NewConfiguredNativePersistence&&!combatEnabled&&
+                                    combat is null&&all31 is null&&field is null&&ordinaryLife is null&&
+                                    motion is null&&manual is null&&equipment is null;
+                                string? rejected=!explorer?"configured_world_stop_explorer_only":
+                                    request.RequestId<=0||request.RequestId<=lastExplorerStopRequest?"configured_world_stop_request_order":
+                                    request.MapEpoch!=current.MapEpoch||request.Revision!=current.Revision?"configured_world_stale_scope":null;
+                                if(rejected is not null)result=new(request.RequestId,false,rejected,current);
+                                else
+                                {
+                                    var stopped=current with{Revision=checked(current.Revision+1)};
+                                    // Persist first: a failed save must not produce a success receipt.
+                                    save.Commit(stopped);current=stopped;ClearPath();
+                                    npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();
+                                    generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();normalGeneric?.Invalidate();
+                                    lastExplorerStopRequest=request.RequestId;
+                                    result=new(request.RequestId,true,"Stopped",current);
+                                }
+                            }
+                            await FrameCodec.WriteJsonAsync(stream,NewConfiguredWorldStopProtocol.Result,result,stop);
+                            await State();
                         }
                         else if(packet.Opcode==NewConfiguredWorldContract.MoveRequest)
                         {

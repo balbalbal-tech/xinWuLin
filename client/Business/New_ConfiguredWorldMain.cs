@@ -52,6 +52,7 @@ public partial class NewConfiguredWorldMain:Node
         header.AnchorLeft=.45f;header.OffsetLeft=12;
         var actions=new HFlowContainer{SizeFlagsHorizontal=Control.SizeFlags.ExpandFill};header.AddChild(actions);
         // World-map access belongs to the original source HUD and the existing M shortcut.
+        CreateExplorerStopButton(actions);
         var reconnect=new Button{Text="重新连接"};actions.AddChild(reconnect);reconnect.Pressed+=Connect;
         var quit=new Button{Text="退出"};actions.AddChild(quit);quit.Pressed+=()=>{if(!gracefulExitStarted)GetTree().Quit();};
         status=new HeaderStatusLabel{Text="NEW 独立测试世界 · 连接中…",AutowrapMode=TextServer.AutowrapMode.WordSmart,
@@ -73,7 +74,7 @@ public partial class NewConfiguredWorldMain:Node
     private async void Connect()
     {
         if(gracefulExitStarted||exiting||connecting)return;
-        RetireLobby();CloseCharacter();RetireOrdinaryMotionSession();
+        RetireExplorerStop();RetireLobby();CloseCharacter();RetireOrdinaryMotionSession();
         genericTalk?.Invalidate(false);defaultGenericNegotiated=false;defaultGenericView?.Invalidate(false);defaultKillView?.Invalidate(false);defaultGuide1206View?.Invalidate(false);
         RetireRecordedQuestJournalSession();RetireTrainingEquipmentSession();RetireInventory();inventoryNegotiated=false;RetirePlayerHealthSession();manualLevel.Invalidate();guide1203.Invalidate();guideServerGeneration=0;quest1202.Invalidate();npcStatusClient.Invalidate();connecting=true;combatJoined=false;int own=++generation;ready=false;pendingPortal=null;travelSent=false;queuedMove=null;commandRevision=null;position=null;roster.Clear();worldMap.Close();ClearWorld();
         connection.Dispose();connection=new();var transport=connection;
@@ -126,7 +127,7 @@ public partial class NewConfiguredWorldMain:Node
     public override void _Process(double delta)
     {
         if(gracefulExitStarted){TickGracefulExit();return;}
-        RefreshHeaderTooltip();
+        RefreshHeaderTooltip();RefreshExplorerStop(delta);
         if(exiting||configuration is null)return;
         if(connection.Notices.TryDequeue(out var notice)){while(connection.Notices.TryDequeue(out _)){}Fail("连接已断开："+notice);return;}
         if(connection.Connected)
@@ -165,6 +166,8 @@ public partial class NewConfiguredWorldMain:Node
     {
         switch(packet.Opcode)
         {
+            case NewConfiguredWorldStopProtocol.Result:
+                AcceptExplorerStop(Decode<NewConfiguredWorldStopResult>(packet));break;
             case NewConfiguredWorldContract.JoinResult:
                 var join=Decode<NewConfiguredWorldJoinResult>(packet);
                 if(!join.Accepted||join.CatalogSha256!=catalogHash||join.Position is null||(join.NpcSourceSha256??"")!=(npcSource?.IdentitySha256??"")||(join.QuestPolicySha256??"")!=(options?.QuestPolicy is null?"":NewConfiguredQuest1201Protocol.PolicySha256)||(join.CombatMode??"")!=ExpectedCombatMode||(join.CombatRegistrySha256??"")!=ExpectedCombatRegistry)throw new InvalidDataException("configured_world_join_rejected:"+join.Code);
@@ -217,6 +220,7 @@ public partial class NewConfiguredWorldMain:Node
                 npcApproach.ObserveRejected(rejected);guideDestination.ObserveRejected(rejected);
                 if(rejected.NpcRequestId is not null)
                 {if(npcClient.Reject(rejected)){CloseNpc();status.Text="NPC操作未完成（需重新点击）："+rejected.Code;}break;}
+                RetireRejectedExplorerStop(rejected);
                 ObservePlayerHealthTravelRejection(rejected);
                 bool retireTravel=ObserveFieldManualRejection(rejected);
                 if(position is not null&&rejected.MapEpoch==position.MapEpoch)
@@ -520,7 +524,7 @@ public partial class NewConfiguredWorldMain:Node
         world=null;map=null;hero=null;camera=null;presentation=null;mountedEpoch=0;ready=false;
     }
     private void Fail(string reason)
-    {if(gracefulExitStarted){RecordGracefulApplicationFault(reason);return;}RetireLobby();RetireOrdinaryMotionSession();defaultGenericNegotiated=false;defaultGenericView?.Invalidate(false);defaultKillView?.Invalidate(false);defaultGuide1206View?.Invalidate(false);RetirePlayerHealthSession();npcStatusClient.Invalidate();manualLevel?.Invalidate();guide1203?.Invalidate();guideServerGeneration=0;combatJoined=false;generation++;connecting=false;ready=false;position=null;pendingPortal=null;travelSent=false;queuedMove=null;commandRevision=null;connection.Disconnect(false);worldMap?.Close();ClearWorld();status.Text="NEW 世界未就绪："+reason;GD.PushWarning(status.Text);}
+    {if(gracefulExitStarted){RecordGracefulApplicationFault(reason);return;}RetireExplorerStop();RetireLobby();RetireOrdinaryMotionSession();defaultGenericNegotiated=false;defaultGenericView?.Invalidate(false);defaultKillView?.Invalidate(false);defaultGuide1206View?.Invalidate(false);RetirePlayerHealthSession();npcStatusClient.Invalidate();manualLevel?.Invalidate();guide1203?.Invalidate();guideServerGeneration=0;combatJoined=false;generation++;connecting=false;ready=false;position=null;pendingPortal=null;travelSent=false;queuedMove=null;commandRevision=null;connection.Disconnect(false);worldMap?.Close();ClearWorld();status.Text="NEW 世界未就绪："+reason;GD.PushWarning(status.Text);}
     public override void _ExitTree(){if(gracefulExitStarted){ExitGracefulTree();return;}RetireRecordedQuestJournalSession();RetireTrainingEquipmentSession();RetireOrdinaryWarningSession();RetireLobby();RetireOrdinaryMotionSession();defaultGenericNegotiated=false;defaultGenericView?.Invalidate(false);defaultKillView?.Invalidate(false);defaultGuide1206View?.Invalidate(false);CancelNpcApproach();genericTalk?.Invalidate(false);talkFamilyView?.Invalidate(false);ClearKillTaskContact(false);ClearTalkFamilyEntry();playerHealthRosterAck.Clear();playerHealth.Invalidate();npcStatusClient.Invalidate();manualLevel?.Invalidate();ClearAll31Map();ClearSourceMotion();guide1203?.Invalidate();guideServerGeneration=0;combatClient.Reset();combatJoined=false;questClient?.Invalidate(false);exiting=true;generation++;connection.Dispose();presentation?.Clear();SourceModelLoader.Clear();}
 }
 
