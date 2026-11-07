@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><LangVersion>12</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><EnableNETAnalyzers>false</EnableNETAnalyzers>
+  </PropertyGroup>
+  <Target Name="RequireCompleteHost" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(HostBin)/Jianxia2.BusinessHost.dll') Or !Exists('$(HostBin)/Jianxia2.Shared.dll')" Text="Supply -p:HostBin=absolute/path/to/the/complete/current/Host/output" />
+  </Target>
+  <ItemGroup>
+    <Reference Include="Jianxia2.BusinessHost"><HintPath>$(HostBin)/Jianxia2.BusinessHost.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Jianxia2.Shared"><HintPath>$(HostBin)/Jianxia2.Shared.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>
