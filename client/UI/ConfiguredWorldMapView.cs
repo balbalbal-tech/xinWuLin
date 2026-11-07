@@ -42,6 +42,7 @@ public partial class ConfiguredWorldMapView : Control
     private readonly List<AtlasTexture> _ownedAtlasTextures = [];
     private readonly Dictionary<string, Texture2D?> _images = new(StringComparer.Ordinal);
     private bool _detail;
+    private bool _routesOnly;
     private double _zoom = .5;
     private int _npcPage;
     private int _localZoomStep;
@@ -135,7 +136,7 @@ public partial class ConfiguredWorldMapView : Control
     {
         if (IsOpen) return true;
         if (!_state.Open()) return false;
-        _detail = false; _npcPage = 0; _localZoomStep = 0; _npcQuery = ""; _npcKind = WorldMapEntityKind.All; Visible = true; BuildWindow(); OpenChanged?.Invoke(true); return true;
+        _detail = false; _routesOnly = false; _npcPage = 0; _localZoomStep = 0; _npcQuery = ""; _npcKind = WorldMapEntityKind.All; Visible = true; BuildWindow(); OpenChanged?.Invoke(true); return true;
     }
     public void Close()
     {
@@ -206,6 +207,10 @@ public partial class ConfiguredWorldMapView : Control
             SizeFlagsHorizontal=compact?SizeFlags.ExpandFill:SizeFlags.Fill,Visible=!compact||!_detail};body.AddChild(left);
         _search = Ui.Input("地图名/编号，或 实体:名称"); _search.Name = "WorldMapSearch"; _search.MaxLength = 64; _search.Text = search; left.AddChild(_search);
         _search.TooltipText = "NEW：输入实体:名称或出生点ID，查找所在地图；也支持 entity:。实体含 NPC、怪物和传送配置，仅作只读查询。";
+        var routesOnly = new CheckBox { Name = "WorldMapRoutesOnly", Text = "仅看可规划路线", ButtonPressed = _routesOnly };
+        routesOnly.TooltipText = "NEW：仅筛目录，在搜索结果中保留当前图及首段已可用的路线目的地。后续连接可能尚未验证；不是服务器通行许可，不会发起移动或传送。";
+        routesOnly.Toggled += enabled => { if (!Current(generation)) return; _routesOnly = enabled; FillMapList(); };
+        left.AddChild(routesOnly);
         left.AddChild(Ui.Label($"配置目录 {catalog.Maps.Count} 条", 17, Ui.Muted));
         var listScroll = new ScrollContainer { SizeFlagsVertical = SizeFlags.ExpandFill, HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
         left.AddChild(listScroll); _mapRows = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill }; listScroll.AddChild(_mapRows);
@@ -238,6 +243,10 @@ public partial class ConfiguredWorldMapView : Control
         string? detailQuery = WorldMapCatalog.TryGetEntityQuery(search, out string entityQuery) ? entityQuery : null;
         foreach (var map in catalog.Search(search))
         {
+            // Display-only filter composes with search and current scope. It
+            // does not promote a route preview into a movement/travel intent.
+            if (_routesOnly && (!ExperimentalMapAllowed(map.Id) || map.Id != _state.CurrentMapId &&
+                (!_experimentalPortalWalk || catalog.PreviewPortalRoute(_state.CurrentMapId, map.Id, _experimentalMapSet) is not { Count: > 0 }))) continue;
             var button = Ui.Button((map.Id == _state.CurrentMapId ? "● " : "") + map.Name + "  [" + map.Id + "]",
                 () => { if (Current(generation) && rowsGeneration == _mapRowsGeneration) SelectDetail(map.Id, detailQuery); }, new(214, 40));
             button.Disabled=!ExperimentalMapAllowed(map.Id);
@@ -248,7 +257,7 @@ public partial class ConfiguredWorldMapView : Control
                 button.TooltipText+="\n\n"+catalog.DescribePortalRoute(_state.CurrentMapId,map.Id,_experimentalPortalWalk,_experimentalMapSet);
             _mapRows.AddChild(button);
         }
-        if (_mapRows.GetChildCount() == 0) _mapRows.AddChild(Ui.Label("未找到匹配地图", 17, Ui.Muted));
+        if (_mapRows.GetChildCount() == 0) _mapRows.AddChild(Ui.Label(_routesOnly ? "未找到可规划路线地图" : "未找到匹配地图", 17, Ui.Muted));
     }
     private void Select(uint id) => SelectDetail(id, null);
     private void SelectDetail(uint id, string? detailQuery)
