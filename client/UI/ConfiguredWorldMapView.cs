@@ -122,7 +122,7 @@ public partial class ConfiguredWorldMapView : Control
     public void SetCatalog(WorldMapCatalog catalog)
     {
         bool wasOpen = IsOpen;
-        ClearPointWalkFeedback();ResetCoordinateDraft();
+        RetireMapFacingOwner();ClearPointWalkFeedback();ResetCoordinateDraft();
         _state.SetCatalog(catalog);
         if (wasOpen && !IsOpen) { Visible = false; ClearWindow(); OpenChanged?.Invoke(false); }
         else if (IsOpen) BuildWindow();
@@ -130,6 +130,7 @@ public partial class ConfiguredWorldMapView : Control
     public void SetLocation(uint mapId, double x, double z, long ownerEpoch)
     {
         bool wasOpen = IsOpen;
+        if(mapId!=_state.CurrentMapId||ownerEpoch!=_state.OwnerEpoch)RetireMapFacingOwner();
         RetireInvalidPointLocation(mapId, x, z, ownerEpoch);
         _state.SetLocation(mapId, x, z, ownerEpoch);
         if (wasOpen && !IsOpen) { Visible = false; ClearWindow(); OpenChanged?.Invoke(false); }
@@ -154,7 +155,7 @@ public partial class ConfiguredWorldMapView : Control
     }
     private void ClearWindow()
     {
-        _pointPointer=null;_mapPanPointer=null;_dispatchingPoint=null;_walkRequestMarker=null;
+        _pointPointer=null;_mapPanPointer=null;_dispatchingPoint=null;_walkRequestMarker=null;_mapFacingIndicator=null;
         _coordinateX=null;_coordinateZ=null;_coordinateRefresh=null;_coordinateDoubleDown=false;
         _pendingResizeGeneration=null;_pendingResizeQueued=false;_resizeButtons=0;_resizeTouches.Clear();_resizeKeys.Clear();
         _npcRowsGeneration++; // Retire removed row callbacks before native cleanup.
@@ -554,6 +555,7 @@ public partial class ConfiguredWorldMapView : Control
         if (selected.Id == _state.CurrentMapId)
         {
             _currentMarker = Icon("icon_zishen", new(20, 20)); holder.AddChild(_currentMarker);
+            CreateMapFacingIndicator(_currentMarker);
             CreatePointWalkFeedback(holder);
             _currentPosition = CompactLayout?Ui.Wrap("",16,Ui.Jade):Ui.Label("",16,Ui.Jade);_content.AddChild(_currentPosition);
             UpdateDetailMarker(projection, size);

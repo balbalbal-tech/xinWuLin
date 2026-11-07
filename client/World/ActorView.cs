@@ -11,6 +11,10 @@ public partial class ActorView : Node3D
     public string ModelPath {get;private set;}="";
     public bool NativePresentation {get;private set;}
     public float SourceHeadingDegrees {get;private set;}
+    // Read-only actual model presentation, not an authoritative or target heading.
+    public float? DisplayHeadingRadians=>GodotObject.IsInstanceValid(this)&&!IsQueuedForDeletion()&&_facing is not null&&GodotObject.IsInstanceValid(_facing)&&
+        !_facing.IsQueuedForDeletion()&&_facing.IsInsideTree()&&IsAncestorOf(_facing)&&float.IsFinite(_facing.Rotation.Y)
+        ?_facing.Rotation.Y:null;
     public float SourceModelScale {get;private set;}=1;
     public string CurrentClip=>_playing;
     public int SourceMeshCount=>_sourceMeshes.Count;

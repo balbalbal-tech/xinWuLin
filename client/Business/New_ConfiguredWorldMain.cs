@@ -18,7 +18,7 @@ public partial class NewConfiguredWorldMain:Node
     private NewConfiguredWorldPopulationInfo? populationInfo;private NewConfiguredWorldConfiguration? configuration;private string catalogHash="";
     private NewConfiguredWorldPosition? position;private NewConfiguredPortalStatus[] portals=[];
     private readonly List<NewConfiguredEntityState> roster=[];private HashSet<uint> playable=[];
-    private int nextPage,pages,generation;private long mountedEpoch;private bool exiting,connecting,ready;
+    private int nextPage,pages,generation;private long mountedEpoch;private uint mapFacingMountedMap;private bool exiting,connecting,ready;
     private Node3D? world;private MapLoader? map;private ActorView? hero;private Camera3D? camera;
     private NewConfiguredWorldPresentation? presentation;private ConfiguredWorldMapView worldMap=null!;
     private Label status=null!;private string? pendingPortal;private bool travelSent;
@@ -138,7 +138,7 @@ public partial class NewConfiguredWorldMain:Node
                 rejectException:NewConfiguredWorldClientInputs.IsRecoverable);
         }
         RefreshLobby();AdmitDefaultGuide1206Owner();RefreshTrainingEquipment();RefreshInventory();TickPlayerHealth();TickOrdinaryWarning();TickRecordedTaskNavigation();TickNpcApproach();TickFieldAi();TickOrdinaryPose();TickOrdinarySegmentReplay(delta);TickOrdinaryMotion();TickGuideDestination();TickClickAttack();RefreshBasicAttackBar();RefreshSourceHud();
-        presentation?.RefreshPortalFeedback(pendingPortal,travelSent);
+        presentation?.RefreshPortalFeedback(pendingPortal,travelSent);RefreshMapFacing();
         if(!ready||position is null||hero is null||camera is null||map is null)return;
         if((PlayerHealthEnabled||OrdinaryPlayerLifeEnabled)&&!PlayerHealthAllowsAction){camera.Position=hero.Position+new Vector3(0,14.001f,0);return;}
         if(options?.All31CombatEnabled==true&&(all31Client.WaitingForHealth||all31Client.AttackPending)&&combatClock.GetElapsedTime(combatPendingAt,combatClock.GetTimestamp()).TotalSeconds>=30){Fail("NEW全图战斗响应超时；不自动重试，请显式重连");return;}
@@ -325,11 +325,12 @@ public partial class NewConfiguredWorldMain:Node
                 portals.Select(s=>{var p=s.Portal;var source=roster.FirstOrDefault(e=>e.Entity.IsPortal&&e.Entity.SourceId==p.SpawnId)?.Entity;return new NewConfiguredPortalPresentation(p.Key,p.SourceClientMapId,p.SpawnId,p.PrototypeId,p.Name,p.X,source?.Y??0,p.Z,source?.Heading??0,p.TargetClientMapId,s.Available,s.Code);}),
                 expected=>!exiting&&position?.MapEpoch==expected);
             var cam=new Camera3D{Name="ConfiguredWorldCamera",Projection=Camera3D.ProjectionType.Orthogonal,Size=loader.CameraSize,Near=.001f,Far=20.001f,RotationDegrees=new Vector3(-90,0,0),Current=true,Position=avatar.Position+new Vector3(0,14.001f,0)};candidate.AddChild(cam);
-            world=candidate;map=loader;hero=avatar;camera=cam;presentation=view;mountedEpoch=epoch;candidate.Visible=true;ready=true;
+            world=candidate;map=loader;hero=avatar;camera=cam;presentation=view;mountedEpoch=epoch;mapFacingMountedMap=row.ClientMapId;candidate.Visible=true;ready=true;
             if(options.All31CombatEnabled)BindAll31Map();
             if(options.CombatEnabled){if(CombatContext is not { } context||combatRegistry is null)throw new InvalidDataException("combat_mount_inputs");combatClient.Bind(context,combatRegistry,roster);view.AdmitNewCombatTargets(combatRegistry.Rows.Keys.ToArray());combatPendingAt=combatClock.GetTimestamp();}
             var catalog=BuildWorldMapCatalog();
             worldMap.SetCatalog(catalog);worldMap.SetLocation(position.ClientMapId,position.X,position.Z,position.MapEpoch);
+            worldMap.BindMapFacingOwner(position.ClientMapId,position.MapEpoch,avatar.GetInstanceId());
             status.Text=(trainingEquipmentNegotiated?"NEW schema14训练伤害新建存档；空手基础25，水火棍基础27（非加27/非原GS公式） · ":options.KillTaskEnabled?"NEW 来源 Talk + Kill 测试：先完成同根对白前置，再记录普通怪物真实死亡；前言只读，进度仅取服务端 · ":SourceTalkFamilyEnabled?"NEW schema8来源对白任务族；职业由本次fresh配置选择；同根累计获得/可用经验分别显示 · ":options.GenericTalkEnabled?"NEW schema8职业2/源1204新建测试；同根经验与手动升级，不改HP/成长 · ":options.ManualLevelEnabled?"NEW真实schema5手动升级；只同存档回执余额，当前等级读派生账本；不改HP/成长 · ":"")+(options.All31MotionEnabled?"NEW全图来源动作候选；真实完成信号结束尸体；非原战斗时序 · ":"")+(options.SourceMotionEnabled?"NEW来源动作候选；原空手/部分无赖骨骼，回执后同播非原战斗时序 · ":"")+(options.All31CombatEnabled?(trainingEquipmentNegotiated?"NEW全31训练战斗；HP100/基础25或27/750ms，末击不超过剩余HP；只读与复活限制遵循来源 · ":"NEW全31源标记保守战斗；固定HP100/每击25/750ms，9只读实体无HP，禁止复活遵循来源 · "):"")+(options.CombatEnabled?"NEW限图1源怪1087固定战斗；HP100/每击25/750ms，非原版数值 · ":"")+$"{row.DisplayName} · NEW 世界：已接入{playable.Count}图；配置目录{configuration.Maps.Length}条（非实装总数） · 点击行走 / 传送NPC / M世界地图"+(row.ExperimentalNavigation is null?"":$" · NEW{row.ClientMapId} 点角色 radius=0；非原NavMesh；未恢复半径/高度/动态障碍");
         }
         catch{candidate.QueueFree();throw;}
@@ -521,7 +522,17 @@ public partial class NewConfiguredWorldMain:Node
         presentation?.Clear();
         if(world is{ } retired&&GodotObject.IsInstanceValid(retired))
         {retired.Visible=false;retired.GetParent()?.RemoveChild(retired);retired.QueueFree();}
+        worldMap?.RetireMapFacingOwner();mapFacingMountedMap=0;
         world=null;map=null;hero=null;camera=null;presentation=null;mountedEpoch=0;ready=false;
+    }
+    private void RefreshMapFacing()
+    {
+        if(worldMap is null)return;
+        if(!ready||position is not{} p||mountedEpoch!=p.MapEpoch||map is null||mapFacingMountedMap!=p.ClientMapId||
+            hero is null||!GodotObject.IsInstanceValid(hero)||hero.IsQueuedForDeletion()||!hero.IsInsideTree()||
+            world is null||!GodotObject.IsInstanceValid(world)||world.IsQueuedForDeletion()||!world.IsInsideTree()||!world.IsAncestorOf(hero))
+        {worldMap.HideMapFacing();return;}
+        worldMap.UpdateMapFacing(p.ClientMapId,p.MapEpoch,hero.GetInstanceId(),hero.DisplayHeadingRadians);
     }
     private void Fail(string reason)
     {if(gracefulExitStarted){RecordGracefulApplicationFault(reason);return;}RetireExplorerStop();RetireLobby();RetireOrdinaryMotionSession();defaultGenericNegotiated=false;defaultGenericView?.Invalidate(false);defaultKillView?.Invalidate(false);defaultGuide1206View?.Invalidate(false);RetirePlayerHealthSession();npcStatusClient.Invalidate();manualLevel?.Invalidate();guide1203?.Invalidate();guideServerGeneration=0;combatJoined=false;generation++;connecting=false;ready=false;position=null;pendingPortal=null;travelSent=false;queuedMove=null;commandRevision=null;connection.Disconnect(false);worldMap?.Close();ClearWorld();status.Text="NEW 世界未就绪："+reason;GD.PushWarning(status.Text);}
