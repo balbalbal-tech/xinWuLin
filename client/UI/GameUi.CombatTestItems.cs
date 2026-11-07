@@ -219,7 +219,8 @@ public partial class GameUi
         tip.SetText("$itemDurable","—");tip.SetText("$itemCount_Bag",state.Items.Where(i=>i.BagCell>=0&&i.Genre==item.Genre&&i.Detail==item.Detail&&i.Particular==item.Particular).Sum(i=>(long)i.Quantity).ToString());tip.SetText("$itemCount_Bank","—");tip.SetText("$itemStack",$"{item.Quantity}/{item.MaximumStack}");
         tip.SetText("$itemFlagInfo",item.EquipmentSlot>0?$"NEW 服务器装备槽 {item.EquipmentSlot}":"服务器背包");
         string location=item.EquipmentSlot>0?$"NEW 装备槽 {item.EquipmentSlot}"+(item.EquipmentSlot==3?"（鞋位，复用原裤控件）":""):item.BagCell<30?$"主背包第 {item.BagCell+1} 格":$"扩展背包第 {(item.BagCell-30)/30+1} 页，第 {(item.BagCell-30)%30+1} 格（总第 {item.BagCell+1} 格）";
-        tip.SetText("$itemDes",CombatTestSourceItemDescription.Get(item)+$"当前快照位置：{location}\nGS {item.Genre}/{item.Detail}/{item.Particular}\n需要等级 {item.RequiredLevel} · 负重 {item.Weight}\n"+
+        string sourceStats=CombatTestSourceEquipmentStats.Describe(item);
+        tip.SetText("$itemDes",sourceStats+CombatTestSourceItemDescription.Get(item)+$"当前快照位置：{location}\nGS {item.Genre}/{item.Detail}/{item.Particular}\n需要等级 {item.RequiredLevel} · 负重 {item.Weight}\n"+
             (item.Genre==1?$"恢复最大气血 {item.HpRestorePercent}% / 内力 {item.ManaRestorePercent}%\nNEW 测试药，服务器判定冷却与消耗":CombatTestEquipmentAppearance.Description(item)));
         foreach(string name in new[]{"$gold","$sliver","$coin"})tip.SetText(name,"—");
         foreach(string name in new[]{"$miJiAttr","$LinshiEquipInfo"})tip.SetVisible(name,false);
@@ -250,6 +251,7 @@ public partial class GameUi
             // the signal independently rechecks it immediately before dispatch.
         }
         SetCombatTestItemsBusy(_combatItemsBusy);
+        if(sourceStats.Length>0)CombatTestItemDescriptionScroll.Attach(tip);
     }
 }
 
