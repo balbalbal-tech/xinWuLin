@@ -58,7 +58,7 @@ internal static class CombatTestEnvelope
                 bool hasDirectory=state.TryGetProperty("equipmentDirectory",out var directory);
                 if(hasDirectory&&(!CombatTestEquipmentDirectoryView.ValidJson(directory)))return false;
                 if(!Object(state,StateFields+(hasDirectory?" equipmentDirectory":"")+(hasReach?" combatApproachReach":""))||!Array(state.GetProperty("skills"),SkillFields,CombatTestContract.PageSize)||
-                    !Array(state.GetProperty("menu"),MenuFields,TownActions.Length+1+ConfiguredEquipmentGrantAction.MaximumSelections+ConfiguredConsumableGrantAction.MaximumSelections)||!Array(state.GetProperty("items"),ItemFields,512))return false;
+                    !Array(state.GetProperty("menu"),MenuFields,TownActions.Length+2+ConfiguredEquipmentGrantAction.MaximumSelections+ConfiguredConsumableGrantAction.MaximumSelections)||!Array(state.GetProperty("items"),ItemFields,512))return false;
                 var combat=state.GetProperty("combat");
                 if(combat.ValueKind!=JsonValueKind.Null)
                 {
@@ -115,13 +115,13 @@ internal static class CombatTestEnvelope
         return s.Combat is null||Combat(s.Combat,s.Map);
     }
     internal static readonly string[] TownActions=["level-60","learn-all-skills","grant-equipment","grant-potions","grant-appearance-weapons","grant-configured-equipment","travel-out"];
-    internal static bool IsTownAction(string? action)=>action is not null&&((action=="enable-source-primary-v1"||TownActions.Contains(action,StringComparer.Ordinal))||ConfiguredEquipmentGrantAction.TryParse(action,out _,out _,out _)||ConfiguredConsumableGrantAction.TryParse(action,out _,out _,out _));
+    internal static bool IsTownAction(string? action)=>action is not null&&((action is "enable-source-primary-v1" or "grant-basic-source-weapons"||TownActions.Contains(action,StringComparer.Ordinal))||ConfiguredEquipmentGrantAction.TryParse(action,out _,out _,out _)||ConfiguredConsumableGrantAction.TryParse(action,out _,out _,out _));
     private static bool ValidMenuActions(string[] actions,int map)
     {
         var unique=actions.ToHashSet(StringComparer.Ordinal);
         if(unique.Count!=actions.Length)return false;
         if(map!=100)return actions.Length==FieldActions.Length&&unique.SetEquals(FieldActions);
-        return actions.Length>=TownActions.Length&&actions.Length<=TownActions.Length+1+ConfiguredEquipmentGrantAction.MaximumSelections+ConfiguredConsumableGrantAction.MaximumSelections&&
+        return actions.Length>=TownActions.Length&&actions.Length<=TownActions.Length+2+ConfiguredEquipmentGrantAction.MaximumSelections+ConfiguredConsumableGrantAction.MaximumSelections&&
             TownActions.All(unique.Contains)&&actions.All(IsTownAction)&&
             actions.Count(a=>ConfiguredEquipmentGrantAction.TryParse(a,out _,out _,out _))<=ConfiguredEquipmentGrantAction.MaximumSelections&&
             actions.Count(a=>ConfiguredConsumableGrantAction.TryParse(a,out _,out _,out _))<=ConfiguredConsumableGrantAction.MaximumSelections;

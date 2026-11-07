@@ -103,6 +103,8 @@ internal sealed partial class CombatTestService
                 new("grant-equipment", "领取测试装备", ready), new("grant-potions", "补满测试药品", ready),
                 new("grant-appearance-weapons", "领取外观测试武器", ready && row?.Items?.Grants.Any(g => g.Action == "grant-appearance-weapons") != true,
                     row?.Items?.Grants.Any(g => g.Action == "grant-appearance-weapons") == true ? "combat_test_appearance_weapons_already_owned" : denied),
+                new(CombatTestBasicWeaponCatalog.Action,"NEW60级：领取竹木弓、判官笔、柳叶双刀（原文：新手禁用）",ready&&a.Level>=CombatTestBasicWeaponCatalog.MinimumLevel&&row?.Items?.Grants.Any(g=>g.Action==CombatTestBasicWeaponCatalog.Action)!=true,
+                    a.Level<CombatTestBasicWeaponCatalog.MinimumLevel?"combat_test_basic_weapon_level60_required":row?.Items?.Grants.Any(g=>g.Action==CombatTestBasicWeaponCatalog.Action)==true?"combat_test_equipment_already_owned":denied),
                 new(ConfiguredCombatTestItemCatalog.Action, "领取配置测试装备", ready && CombatTestItemPolicy.ConfiguredGrantUnavailable(p,row?.Items,ConfiguredCombatTestItemCatalog.Action) is null,
                     CombatTestItemPolicy.ConfiguredGrantUnavailable(p,row?.Items,ConfiguredCombatTestItemCatalog.Action) ?? denied),
                 new("travel-out", "前往野外测试区", ready && a.Level == 60 && count > 0,
@@ -229,7 +231,7 @@ internal sealed partial class CombatTestService
         if((request.Action==CombatTestBagOrder.Action||request.Action==CombatTestUnequipAll.Action||request.Action==CombatTestFillEmpty.Action) && (request.ItemInstanceId!=0||request.ItemGeneration!=0||request.EquipmentSlot!=0||
             request.TargetMap!=0||request.SkillId!=0||request.TargetId!=0||request.TargetGeneration!=0||request.ExpectedTargetRevision!=0||
             request.SkillLevel!=0||request.CombatEpoch!=""||request.MenuToken!=""))return "combat_test_extraneous_fields";
-        if ((request.Action=="grant-appearance-weapons"||CombatTestItemPolicy.IsConfiguredGrant(request.Action)||CombatTestItemPolicy.TryConfiguredConsumable(request.Action,out _)) && (request.TargetMap != 0 || request.SkillId != 0 ||
+        if ((request.Action=="grant-appearance-weapons"||request.Action==CombatTestBasicWeaponCatalog.Action||CombatTestItemPolicy.IsConfiguredGrant(request.Action)||CombatTestItemPolicy.TryConfiguredConsumable(request.Action,out _)) && (request.TargetMap != 0 || request.SkillId != 0 ||
             request.TargetId != 0 || request.TargetGeneration != 0 || request.ExpectedTargetRevision != 0 || request.SkillLevel != 0 || request.CombatEpoch != ""))
             return "combat_test_extraneous_fields";
         if (request.Action is not (CombatTestSourcePrimaryPolicy.Action or "level-60" or "learn-all-skills")) return null;
