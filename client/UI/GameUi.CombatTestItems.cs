@@ -149,6 +149,8 @@ public partial class GameUi
             if(id>0&&state.Items.SingleOrDefault(i=>i.EquipmentSlot==id) is{} item)BindCombatTestItem(panel,slot,item,epoch,"CombatTestEquippedItem_");
             if(id>0)BindCombatTestEquipmentDrop(panel,slot,id,epoch);
         }
+        panel.AddChild(new CombatTestInventoryCapacityView(state,()=>CombatItemUiCurrent(panel,epoch),
+            ()=>_sourceItemTip is{} activeTip&&GodotObject.IsInstanceValid(activeTip)&&!activeTip.IsQueuedForDeletion()));
         BindCombatTestBagOrder(panel,epoch);
         BindCombatTestUnequipAll(panel,epoch);
         BindCombatTestFillEmpty(panel,epoch);
