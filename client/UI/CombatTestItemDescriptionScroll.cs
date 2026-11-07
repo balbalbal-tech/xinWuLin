@@ -9,7 +9,7 @@ public partial class CombatTestItemDescriptionScroll : ScrollContainer
     private Label? _label;
     private Vector2 _origin;
     private float _width;
-    internal static void Attach(SourcePrefabView tip)
+    internal static void Attach(SourcePrefabView tip, bool keyboardOrigin = false)
     {
         if (tip.Component<Label>("$itemDes") is not { } label || label.GetParent() is not Control parent) return;
         var scroll = new CombatTestItemDescriptionScroll
@@ -28,6 +28,36 @@ public partial class CombatTestItemDescriptionScroll : ScrollContainer
         scroll.GetVScrollBar().FocusMode = FocusModeEnum.None;
         scroll.GetVScrollBar().MouseForcePassScrollEvents = false;
         scroll.UpdateBounds();
+        // Preserve mouse-open behavior. Keyboard-open details retain a local
+        // reading focus without enabling inventory actions or background cells.
+        if (keyboardOrigin)
+        {
+            scroll.FocusMode = FocusModeEnum.All;
+            scroll.GrabFocus();
+        }
+    }
+    public override void _GuiInput(InputEvent input)
+    {
+        if (!HasFocus() || !IsVisibleInTree() || IsQueuedForDeletion() ||
+            _tip is not { } tip || !GodotObject.IsInstanceValid(tip) || tip.IsQueuedForDeletion() ||
+            input is not InputEventKey key || key.AltPressed || key.CtrlPressed || key.MetaPressed || key.ShiftPressed) return;
+        // A held accept key belongs to this read-only modal, never world Stop.
+        if (key.IsAction("ui_accept", exactMatch: true)) { AcceptEvent(); return; }
+        if (!key.Pressed) return;
+        var bar = GetVScrollBar();
+        double last = Math.Max(0, bar.MaxValue - bar.Page);
+        double page = Math.Max(1, bar.Page - 24);
+        double? next = key.Keycode switch
+        {
+            Key.Pagedown => bar.Value + page,
+            Key.Pageup => bar.Value - page,
+            Key.Home => 0,
+            Key.End => last,
+            _ => null
+        };
+        if (next is null) return;
+        bar.Value = Math.Clamp(next.Value, 0, last);
+        AcceptEvent(); // Boundaries do not forward navigation to the world.
     }
     public override void _Process(double delta) => UpdateBounds();
     private void UpdateBounds()

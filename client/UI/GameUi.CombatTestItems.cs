@@ -166,6 +166,7 @@ public partial class GameUi
         // NEW keyboard selection uses the authored direct collider, never the hidden lock child.
         var keyboardButton=slot.GetChildren().OfType<Button>().FirstOrDefault(b=>b.Size.X>0&&b.Size.Y>0);
         string comparison=CombatTestEquipmentComparisonText.Build(_combatItemsState,item,CombatTestEquipmentAppearance.DisplayName);
+        bool keyboardSourceDetails=CombatTestSourceEquipmentStats.Describe(item).Length>0;
         int alias=0;
         foreach(var button in CombatItemButtons(slot))
         {
@@ -181,7 +182,28 @@ public partial class GameUi
                 RefreshMobileCombatLiveHudHint(button,comparison,presentationBlocked:()=>_combatItemsBusy||!CombatItemUiCurrent(panel,epoch)||
                     _combatItemsState is not{} current||!current.Items.Contains(item)||
                     _sourceItemTip is{} tip&&GodotObject.IsInstanceValid(tip)&&!tip.IsQueuedForDeletion());
-            button.Pressed+=()=>{if(!_combatItemsBusy&&CombatItemUiCurrent(panel,epoch))OpenCombatTestItem(panel,item,epoch,ReferenceEquals(button,keyboardButton)&&button.HasFocus()?button:null);};
+            // A read-only keyboard selection opens on key-down, so a later
+            // periodic State read cannot cancel it between down and up.
+            // Retire the native Pressed path until a genuine mouse-down;
+            // AcceptEvent alone is not relied on to prevent duplicate signals.
+            bool keyboardPressRetired=false;
+            button.GuiInput+=input=>
+            {
+                if(input is InputEventMouseButton{ButtonIndex:MouseButton.Left,Pressed:true})keyboardPressRetired=false;
+                if(!keyboardSourceDetails||input is not InputEventKey{Pressed:true} key||!key.IsAction("ui_accept",exactMatch:true)||
+                    !ReferenceEquals(button,keyboardButton)||!button.HasFocus())return;
+                keyboardPressRetired=true;button.AcceptEvent();
+                if(key.Echo||_combatItemsBusy||!CombatItemUiCurrent(panel,epoch)||
+                    _combatItemsState is not{} current||!current.Items.Contains(item)||
+                    _sourceItemTip is{} activeTip&&GodotObject.IsInstanceValid(activeTip)&&!activeTip.IsQueuedForDeletion())return;
+                OpenCombatTestItem(panel,item,epoch,button,keyboardActivation:true);
+            };
+            button.Pressed+=()=>
+            {
+                if(keyboardPressRetired)return;
+                if(!_combatItemsBusy&&CombatItemUiCurrent(panel,epoch))
+                    OpenCombatTestItem(panel,item,epoch,ReferenceEquals(button,keyboardButton)&&button.HasFocus()?button:null);
+            };
             _combatItemsButtons.Add(button);
         }
         if(icon is not null)return; // Keep the authored icon clear; name stays in tooltip and details.
@@ -196,7 +218,7 @@ public partial class GameUi
         label.AddThemeFontSizeOverride("font_size",18);label.AddThemeColorOverride("font_color",Ui.Gold);label.AddThemeColorOverride("font_outline_color",Colors.Black);label.AddThemeConstantOverride("outline_size",3);
         slot.AddChild(label);label.Position=authored.Position;label.Size=authored.Size;
     }
-    private void OpenCombatTestItem(SourcePrefabView panel,CombatTestItemSnapshot item,long epoch,Button? focusOrigin=null)
+    private void OpenCombatTestItem(SourcePrefabView panel,CombatTestItemSnapshot item,long epoch,Button? focusOrigin=null,bool keyboardActivation=false)
     {
         if(_combatItemsState is not{} state||!state.Items.Contains(item))return;
         var returnFocus=focusOrigin is not null&&GodotObject.IsInstanceValid(focusOrigin)&&!focusOrigin.IsQueuedForDeletion()&&focusOrigin.HasFocus()&&_combatItemsKeyboardButtons.Contains(focusOrigin)?focusOrigin:null;
@@ -251,7 +273,7 @@ public partial class GameUi
             // the signal independently rechecks it immediately before dispatch.
         }
         SetCombatTestItemsBusy(_combatItemsBusy);
-        if(sourceStats.Length>0)CombatTestItemDescriptionScroll.Attach(tip);
+        if(sourceStats.Length>0)CombatTestItemDescriptionScroll.Attach(tip,keyboardOrigin:keyboardActivation&&returnFocus is not null);
     }
 }
 
