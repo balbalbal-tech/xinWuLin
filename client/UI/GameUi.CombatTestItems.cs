@@ -31,6 +31,7 @@ public partial class GameUi
         if(!ReferenceEquals(tip,_sourceItemTip)||!GodotObject.IsInstanceValid(tip)||tip.IsQueuedForDeletion())return;
         _sourceItemTip=null;_combatItemsTipButtons.Clear();_combatItemsTipItem=null;tip.QueueFree();
         foreach(var button in _combatItemsKeyboardButtons)if(GodotObject.IsInstanceValid(button)&&!button.IsQueuedForDeletion())button.FocusMode=FocusModeEnum.All;
+        foreach(var button in new[]{_combatItemsNext,_combatItemsPrevious})if(button is not null&&GodotObject.IsInstanceValid(button)&&!button.IsQueuedForDeletion())button.FocusMode=button.Disabled?FocusModeEnum.None:FocusModeEnum.All;
     }
     public void ResetCombatTestItems()
     {
@@ -68,6 +69,7 @@ public partial class GameUi
         {
             if(button is null||!GodotObject.IsInstanceValid(button)||button.IsQueuedForDeletion())return;
             button.Disabled=busy||edge;
+            button.FocusMode=!detailOpen&&!button.Disabled?FocusModeEnum.All:FocusModeEnum.None;
             RefreshMobileCombatLiveHudHint(button,busy?"当前背包暂不可翻页，请等待状态确认。":edge?boundary:ready);
         }
         PageButton(_combatItemsNext,_combatItemsPage>=1,"下一页：扩展格61–64","已是末页：扩展格61–64");
@@ -110,11 +112,14 @@ public partial class GameUi
             }
         }
         panel.SetText("$pageLbl",(_combatItemsPage+1).ToString());
-        void Page(int value){if(!CombatItemUiCurrent(panel,epoch)||_combatItemsBusy)return;_combatItemsPage=value;RenderCombatTestItems();}
+        void Page(int value){if(!CombatItemUiCurrent(panel,epoch)||_combatItemsBusy||_sourceItemTip is{} activeTip&&GodotObject.IsInstanceValid(activeTip)&&!activeTip.IsQueuedForDeletion())return;_combatItemsPage=value;RenderCombatTestItems();}
         _combatItemsNext=panel.Bind("$pageNext",()=>Page(1),"CombatTestBagNext");
         _combatItemsPrevious=panel.Bind("$pagePervious",()=>Page(0),"CombatTestBagPrevious");
         foreach(var button in new[]{_combatItemsNext,_combatItemsPrevious})if(button is not null)
+        {
+            button.AddThemeStyleboxOverride("focus",new StyleBoxFlat{DrawCenter=false,BorderColor=Ui.Gold,BorderWidthLeft=4,BorderWidthRight=4,BorderWidthTop=4,BorderWidthBottom=4});
             RefreshMobileCombatLiveHudHint(button,"",presentationBlocked:()=>!CombatItemUiCurrent(panel,epoch),showWhenDisabled:true);
+        }
         // NEW GS test slots are explicitly projected onto the original controls.
         // Slot3 shoes uses the authored trousers control. Verified original icon
         // presentation is separate from server item identity and actor models.
@@ -169,6 +174,7 @@ public partial class GameUi
         if(_combatItemsState is not{} state||!state.Items.Contains(item))return;
         // Detail navigation is modal; background item cells must not receive keyboard selection.
         foreach(var button in _combatItemsKeyboardButtons)if(GodotObject.IsInstanceValid(button)&&!button.IsQueuedForDeletion())button.FocusMode=FocusModeEnum.None;
+        foreach(var button in new[]{_combatItemsNext,_combatItemsPrevious})if(button is not null&&GodotObject.IsInstanceValid(button)&&!button.IsQueuedForDeletion())button.FocusMode=FocusModeEnum.None;
         if(_sourceItemTip is{} old&&GodotObject.IsInstanceValid(old))old.QueueFree();
         _combatItemsTipButtons.Clear();_combatItemsTipItem=item;
         var tip=SourcePrefabView.Create(_modal,"LegacyItemTips",exclusiveTextureLifetime:true);_sourceItemTip=tip;
