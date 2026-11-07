@@ -23,7 +23,7 @@ public sealed partial class BusinessServer
     private void BeginRootEnemyReturnHome(RootEnemyEngagement retired)
     {
         // Retirement stops the old FIFO first. Never mint an engagement or replay its cause.
-        if(!retired.Peer.BladeRootEnemyChaseAccepted||_mobileCore is null||_mobileRootEnemyEngagement is not null)return;
+        if(_disposed||!retired.Peer.BladeRootEnemyChaseAccepted||_mobileCore is null||_mobileRootEnemyEngagement is not null)return;
         var creature=retired.Npc.Creature;
         if(!creature.Live||!ReferenceEquals(creature.CreationIdentity,retired.NpcCreation))return;
         var config=creature.Capture().Configuration;

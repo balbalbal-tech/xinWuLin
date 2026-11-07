@@ -87,6 +87,9 @@ public sealed partial class BusinessServer
             w.U32(move.MovePathIndex);w.U32(checked((uint)move.Points.Count));foreach(var point in move.Points)w.Vec3(point);
         }
         var packet=new Packet((ushort)(notice.CommandKind==2?215:217),w.ToArray());
+        // Shutdown already stopped the authoritative FIFO. Keep all notice/packet
+        // shape checks above, but never validate or publish through retired senders.
+        if(_disposed)return;
         foreach(var peer in _peers.Values)
         {
             if(!peer.BladeRootEnemyChaseAccepted||peer.MobileWorld is not{Ready:true,PlayerConnection:{} lease} scope||scope.Instance!=entry.Instance||
