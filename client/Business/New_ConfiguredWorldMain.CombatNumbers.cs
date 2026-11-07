@@ -45,11 +45,12 @@ public partial class NewConfiguredWorldMain
         if (cue is null || presentation.ResolveCombatNumberTarget(scope.MapEpoch, cue.EntityId) is not {} target) return;
         int owner = generation; var capturedWorld = world;
         int damage = all31NumberBeforeHp - cue.ServerHp;
-        bool shown = Numbers().Show(target, damage, false, () => NumberWorldCurrent(owner, scope.MapEpoch, capturedWorld) &&
+        Func<bool> currentOwner = () => NumberWorldCurrent(owner, scope.MapEpoch, capturedWorld) &&
             all31NumberScope == scope && all31Client.InstanceId == scope.InstanceId &&
             all31Client.Published.TryGetValue(cue.EntityId, out var current) && current.Generation == cue.Generation &&
-            current.LifeId == cue.LifeId && ReferenceEquals(presentation?.ResolveCombatNumberTarget(scope.MapEpoch, cue.EntityId), target));
-        if (shown) { SetMeta("combat_number_outgoing", damage); SetMeta("combat_number_request", cue.RequestSequence); }
+            current.LifeId == cue.LifeId && ReferenceEquals(presentation?.ResolveCombatNumberTarget(scope.MapEpoch, cue.EntityId), target);
+        bool shown = cue.Miss ? Numbers().ShowMiss(target, currentOwner) : Numbers().Show(target, damage, false, currentOwner);
+        if (shown) { SetMeta("combat_number_outcome", cue.Miss ? "miss" : "hit"); SetMeta("combat_number_outgoing", damage); SetMeta("combat_number_request", cue.RequestSequence); }
     }
     private void ObserveFixedNumberIssued(NewConfiguredCombatAttack request)
     {

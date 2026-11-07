@@ -1,7 +1,7 @@
 using Jianxia2.Shared.ConfiguredWorld;
 namespace Jianxia2.Client.Business;
 public sealed record NewWorldCombatMotionScope(long ConnectionGeneration,long MapEpoch,string CombatInstanceId);
-public enum NewWorldCombatTargetMotion{Hurt,Death}
+public enum NewWorldCombatTargetMotion{Hurt,Death,None}
 public sealed record NewWorldCombatMotionCue(NewWorldCombatMotionScope Scope,long RequestSequence,long CombatRevision,
     uint TargetEntityId,long TargetGeneration,long TargetRevision,int ServerHp,NewWorldCombatTargetMotion TargetMotion);
 // Presentation correlation only. Existing combat model must admit the full server snapshot FIRST.

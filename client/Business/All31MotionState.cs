@@ -2,7 +2,7 @@ using Jianxia2.Client.Business;
 using Jianxia2.Shared.ConfiguredWorld;
 namespace Jianxia2.Client.All31SourceMotionCandidate;
 public sealed record MotionScope(long ConnectionGeneration,uint MapId,uint RuntimeMapId,long MapEpoch,string InstanceId);
-public sealed record MotionCue(MotionScope Scope,long RequestSequence,long CombatRevision,string Checkpoint,uint EntityId,long Generation,string LifeId,int ServerHp,bool Death);
+public sealed record MotionCue(MotionScope Scope,long RequestSequence,long CombatRevision,string Checkpoint,uint EntityId,long Generation,string LifeId,int ServerHp,bool Death,bool Miss=false);
 // Pure presentation correlation. Entry receives only the existing All31 gameplay model's admitted full snapshot.
 public sealed class All31MotionState
 {
@@ -24,7 +24,7 @@ public sealed class All31MotionState
  {
   if(scope!=current){Cancel();return false;}
   if(pending is not{} p||result.RequestSequence!=p.Request.RequestSequence)return false;
-  if(p.Result is not null||result.Version!=1||result.MapId!=current.MapId||result.MapEpoch!=current.MapEpoch||result.CombatInstanceId!=current.InstanceId||result.WorldRevision!=p.Request.WorldRevision||result.Code!="Committed"||result.CombatRevision<=p.Revision||!Hex(result.Checkpoint,64)){Cancel();Diagnostic="rejected_or_mismatched_no_motion";return false;}
+  if(p.Result is not null||result.Version!=1||result.MapId!=current.MapId||result.MapEpoch!=current.MapEpoch||result.CombatInstanceId!=current.InstanceId||result.WorldRevision!=p.Request.WorldRevision||result.Code!="Committed"||result.SourceDamageOutcome is not (null or "" or "hit" or "miss")||result.CombatRevision<=p.Revision||!Hex(result.Checkpoint,64)){Cancel();Diagnostic="rejected_or_mismatched_no_motion";return false;}
   pending=p with{Result=result};return true;
  }
  public MotionCue? AdmittedSnapshot(MotionScope current,NewConfiguredAll31HealthSnapshot value)
@@ -35,9 +35,9 @@ public sealed class All31MotionState
   if(value.Version!=1||value.MapId!=current.MapId||value.RuntimeMapId!=current.RuntimeMapId||value.MapEpoch!=current.MapEpoch||value.CombatInstanceId!=current.InstanceId||value.RegistrySha256!=NewConfiguredAll31CombatProtocol.RegistrySha256||value.MapSubsetSha256!=registry.SubsetSha256||value.Rows is null||value.Rows.Length!=registry.Candidates.Count||value.Rows.Select(r=>r.EntityId).Distinct().Count()!=value.Rows.Length||value.Rows.Any(r=>!registry.Candidates.ContainsKey(r.EntityId))){Cancel();Diagnostic="incomplete_or_foreign_source_no_motion";return null;}
   pending=null;
   var row=value.Rows.SingleOrDefault(r=>r.EntityId==p.Request.EntityId);
-  if(value.CombatRevision!=result.CombatRevision||value.WorldRevision!=result.WorldRevision||value.Checkpoint!=result.Checkpoint||row is null||row.Generation!=p.Before.Generation||row.LifeId!=p.Before.LifeId||row.TargetRevision<=p.Before.TargetRevision||row.MaxHp!=100||row.Hp<0||row.Hp>=p.Before.Hp){Diagnostic="superseded_no_damage_or_life_change_no_motion";return null;}
+  if(value.CombatRevision!=result.CombatRevision||value.WorldRevision!=result.WorldRevision||value.Checkpoint!=result.Checkpoint||row is null||row.Generation!=p.Before.Generation||row.LifeId!=p.Before.LifeId||row.TargetRevision<=p.Before.TargetRevision||row.MaxHp!=100||row.Hp<0||(result.SourceDamageOutcome=="miss" ? row.Hp!=p.Before.Hp : row.Hp>=p.Before.Hp)){Diagnostic="superseded_no_damage_or_life_change_no_motion";return null;}
   Diagnostic="source_motion_cue_not_original_combat_timing";
-  return new(current,result.RequestSequence,result.CombatRevision,result.Checkpoint,row.EntityId,row.Generation,row.LifeId,row.Hp,row.Hp==0);
+  return new(current,result.RequestSequence,result.CombatRevision,result.Checkpoint,row.EntityId,row.Generation,row.LifeId,row.Hp,row.Hp==0,result.SourceDamageOutcome=="miss");
  }
 }
 // A pure owner model for a future runtime adapter. It NEVER infers AnimationFinished from wall time or HP.

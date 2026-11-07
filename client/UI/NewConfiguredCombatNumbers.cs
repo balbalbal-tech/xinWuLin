@@ -16,6 +16,8 @@ internal sealed partial class NewConfiguredCombatNumbers : Node
     public override void _Ready() { ProcessPriority = 110; lastTick = Time.GetTicksMsec(); }
     internal bool Show(ActorView target, int damage, bool incoming, Func<bool> current) =>
         queue.Add(target, damage, incoming, () => Valid(target) && current());
+    internal bool ShowMiss(ActorView target, Func<bool> current) =>
+        queue.AddMiss(target, () => Valid(target) && current());
     public override void _Process(double delta)
     {
         ulong now = Time.GetTicksMsec(); queue.Advance((now - lastTick) / 1000d); lastTick = now;
@@ -34,7 +36,7 @@ internal sealed partial class NewConfiguredCombatNumbers : Node
                     { SetMeta("font_fallback", error.GetType().Name); }
                 }
                 if (layer is null) { layer = new CanvasLayer { Name = "ConfiguredBattleTips", Layer = 2 }; AddChild(layer); }
-                label = new Label { Name = entry.Style.Incoming ? "ReceivedDamage" : "DealtDamage", Text = entry.Style.Text,
+                label = new Label { Name = entry.Style.Miss ? "MissedAttack" : entry.Style.Incoming ? "ReceivedDamage" : "DealtDamage", Text = entry.Style.Text,
                     MouseFilter = Control.MouseFilterEnum.Ignore, FocusMode = Control.FocusModeEnum.None,
                     HorizontalAlignment = HorizontalAlignment.Center };
                 if (font is not null) label.AddThemeFontOverride("font", font);

@@ -39,6 +39,7 @@ public partial class ActorView
     }
     internal bool PlayNewWorldTargetReceipt(NewWorldCombatMotionCue cue)
     {
+        if(cue.TargetMotion==NewWorldCombatTargetMotion.None)return false;
         bool death=cue.TargetMotion==NewWorldCombatTargetMotion.Death;
         if(!NativePresentation||ModelPath!=NewWorldSourceMotionAssets.WulaiModel||EntityId!=cue.TargetEntityId||_newConfiguredCombatLife!=cue.TargetGeneration||Dead!=death||_model is null||_anim is null||!IsInsideTree()||!NewWorldSourceMotionAssets.ExactWulai(_model))
         {NewWorldSourceMotionDiagnostic="fallback_target_source_or_life_unavailable";return false;}

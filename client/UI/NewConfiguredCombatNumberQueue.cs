@@ -3,8 +3,9 @@ namespace Jianxia2.Client.UI;
 
 // Port of jian2Code BattleTip/BattleTipForm. Values must be admitted server damage;
 // this queue does not calculate attacks, infer criticals, merge hits, or change HP.
-internal sealed record NewConfiguredCombatNumberStyle(string Text, bool Incoming)
+internal sealed record NewConfiguredCombatNumberStyle(string Text, bool Incoming, bool Miss = false)
 {
+    internal static NewConfiguredCombatNumberStyle Missed() => new("未命中", false, true);
     internal const int FontSize = 48, OutlineSize = 2;
     internal const double Lifetime = .5;
     internal string Color => Incoming ? "ff1300" : "ffffff";
@@ -37,6 +38,12 @@ internal sealed class NewConfiguredCombatNumberQueue
         var style = NewConfiguredCombatNumberStyle.Damage(damage, incoming);
         if (style is null || !current() || entries.Count >= Maximum) return false;
         entries.Add(new(target, style, current)); return true;
+    }
+    internal bool AddMiss(object target, Func<bool> current)
+    {
+        Prune();
+        if (!current() || entries.Count >= Maximum) return false;
+        entries.Add(new(target, NewConfiguredCombatNumberStyle.Missed(), current)); return true;
     }
     internal void Advance(double seconds)
     {
