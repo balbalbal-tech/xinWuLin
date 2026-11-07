@@ -31,8 +31,9 @@ public partial class GameUi
     if(!Current()||_combatItemsState?.Items.SingleOrDefault(i=>i.BagCell==cell&&i.EquipmentSlot==0) is not{} item||item.Genre!=0)return default;
     control.SetDragPreview(new Label{Text=CombatTestEquipmentAppearance.DisplayName(item),MouseFilter=MouseFilterEnum.Ignore});
     return new Godot.Collections.Dictionary{{"panel",(long)panel.GetInstanceId()},{"epoch",epoch},{"id",item.InstanceId},{"generation",item.Generation},{"cell",cell}};
-   }),Callable.From<Vector2,Variant,bool>((position,data)=>Intent(data,out _)),Callable.From<Vector2,Variant>((_,data)=>
+   }),Callable.From<Vector2,Variant,bool>((position,data)=>Intent(data,out _)||EquipmentBagDrop(panel,cell,epoch,data,false)),Callable.From<Vector2,Variant>((_,data)=>
    {
+    if(EquipmentBagDrop(panel,cell,epoch,data,true))return;
     if(!Intent(data,out var request)||_combatItemsState is not{} current||request.BagMove is not{} move)return;
     SetCombatTestItemsBusy(true);CombatTestBagMoveRequested?.Invoke(current,request.ItemInstanceId,request.ItemGeneration,move.SourceCell,move.TargetCell);
    }));

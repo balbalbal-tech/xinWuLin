@@ -37,7 +37,7 @@ public sealed partial class BusinessServer
         };
         _store.ValidateCombatTestExtra(_store.State);
         _combatTest.ApplyExtraCommand=(state,id,q,now)=>CombatTestItemPolicy.Handles(q.Action)?
-            _combatTestItems.Apply(state,id,q.Action,q.ItemInstanceId,q.ItemGeneration,q.EquipmentSlot,q.OperationId,now,q.BagMove):
+            _combatTestItems.Apply(state,id,q.Action,q.ItemInstanceId,q.ItemGeneration,q.EquipmentSlot,q.OperationId,now,q.BagMove,q.EquipmentBagDrop):
             _combatTestCombat.Apply(state,id,q,now);
         _combatTest.PrepareExtraPublication=(next,id,q)=>
         {

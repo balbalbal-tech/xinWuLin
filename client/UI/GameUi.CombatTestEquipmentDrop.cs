@@ -29,7 +29,7 @@ public partial class GameUi
             slot.GetChildren().OfType<Button>().FirstOrDefault(b=>b.Size.X>0&&b.Size.Y>0) is{} empty)
         {empty.Disabled=false;empty.MouseFilter=MouseFilterEnum.Stop;empty.FocusMode=FocusModeEnum.None;empty.TooltipText="拖入符合此装备位要求的背包装备；替换时原装备返回来源袋格。";}
         foreach(var control in Tree(slot).OfType<Control>().Prepend(slot).Distinct())
-            control.SetDragForwarding(Callable.From<Vector2,Variant>(_=>default),
+            control.SetDragForwarding(Callable.From<Vector2,Variant>(_=>EquipmentBagDrag(panel,slot,equipmentSlot,epoch,control)),
                 Callable.From<Vector2,Variant,bool>((position,data)=>Intent(data,out _)),
                 Callable.From<Vector2,Variant>((_,data)=>
                 {

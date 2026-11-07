@@ -10,6 +10,7 @@ public partial class BusinessMain
         _ui.CombatTestUnequipAllRequested+=CombatTestUnequipAllAction;
         _ui.CombatTestFillEmptyRequested+=CombatTestFillEmptyAction;
         _ui.CombatTestBagMoveRequested+=CombatTestBagMoveAction;
+        _ui.CombatTestEquipmentBagDropRequested+=CombatTestEquipmentBagDropAction;
     }
     private void CombatTestBagOrderAction(CombatTestState shown)
     {
@@ -41,6 +42,13 @@ public partial class BusinessMain
         bool sent=_ui.CombatTestItemsOpen&&ReferenceEquals(shown,_combatTestState)&&CombatTestSnapshotCurrent(out _)&&
             CombatTestBagMoveGate.TryIntent(shown,instance,generation,source,target,out var request)&&SendCombatTestAction(request);
         if(!sent)_ui.SetAdventureNotice("背包换位尚未发出，请等待状态确认后重试",true);
+        _ui.SetCombatTestItemsBusy(sent);if(!sent)ProcessCombatTestItems();
+    }
+    private void CombatTestEquipmentBagDropAction(CombatTestState shown,long id,int generation,int slot,int target)
+    {
+        if(!CombatTestUiAlive)return;
+        bool sent=_ui.CombatTestItemsOpen&&ReferenceEquals(shown,_combatTestState)&&CombatTestSnapshotCurrent(out _)&&
+            CombatTestEquipmentBagDropGate.TryIntent(shown,id,generation,slot,target,DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),out var request)&&SendCombatTestAction(request);
         _ui.SetCombatTestItemsBusy(sent);if(!sent)ProcessCombatTestItems();
     }
     private void OpenCombatTestItems()
