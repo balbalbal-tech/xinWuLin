@@ -94,7 +94,7 @@ public partial class ConfiguredWorldMapView : Control
     public override void _Input(InputEvent @event)
     {
         if(!IsOpen)return;
-        TrackPointPointer(@event);TrackCoordinateActivation(@event);
+        TrackPointPointer(@event);TrackCoordinateActivation(@event);_mapPanPointer?.Invoke(@event);
         bool released=false;
         const MouseButtonMask buttons=MouseButtonMask.Left|MouseButtonMask.Right|MouseButtonMask.Middle;
         if(@event is InputEventMouseButton mouse){_resizeButtons=mouse.ButtonMask&buttons;released=!mouse.Pressed;}
@@ -154,7 +154,7 @@ public partial class ConfiguredWorldMapView : Control
     }
     private void ClearWindow()
     {
-        _pointPointer=null;_dispatchingPoint=null;_walkRequestMarker=null;
+        _pointPointer=null;_mapPanPointer=null;_dispatchingPoint=null;_walkRequestMarker=null;
         _coordinateX=null;_coordinateZ=null;_coordinateRefresh=null;_coordinateDoubleDown=false;
         _pendingResizeGeneration=null;_pendingResizeQueued=false;_resizeButtons=0;_resizeTouches.Clear();_resizeKeys.Clear();
         _npcRowsGeneration++; // Retire removed row callbacks before native cleanup.
@@ -523,6 +523,7 @@ public partial class ConfiguredWorldMapView : Control
         var size = new Vector2((float)layout.CanvasWidth, (float)layout.CanvasHeight);
         _detailImageMap = projection; _detailImageSize = size;
         var holder = new Control { Name = "WorldMapLocalCanvas", CustomMinimumSize = size, MouseFilter = MouseFilterEnum.Ignore }; imageScroll.AddChild(holder);
+        ConfigureMapPan(holder,imageScroll,projection,generation);
         ConfigurePointWalk(holder, imageScroll, projection, size, generation);
         holder.AddChild(new TextureRect { Texture = image, Size = size, ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.Scale, MouseFilter = MouseFilterEnum.Ignore });
         Vector2? Point(double x, double z) => !double.IsFinite(x) || !double.IsFinite(z) || x < projection.MinX || x > projection.MaxX || z < projection.MinZ || z > projection.MaxZ
