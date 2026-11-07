@@ -71,7 +71,7 @@ public sealed partial class WorldCombatCore
         {
             if(receipt.EntityId is not uint id||!registry.Monsters.ContainsKey(id)||(!trainingDamage&&receipt.Damage!=NewCombatPolicy.Damage)||s.LastAcceptedAttackAtMilliseconds!=receipt.ObservedAtMilliseconds)throw BadRestore("damage_shape");
             var target=s.Targets.Single(x=>x.Identity.EntityId==id);
-            if(target.Hp>=NewCombatPolicy.MaximumHp)throw BadRestore("damage_hp");
+            if(target.Hp>NewCombatPolicy.MaximumHp||(target.Hp==NewCombatPolicy.MaximumHp&&(!trainingDamage||receipt.DamageBinding?.Source?.Resolution.Outcome!=XinWuLin.SourceAlignedDamage.DamageOutcome.Miss)))throw BadRestore("damage_hp");
             if(target.Hp==0)
             {
                 if(receipt.KillerCharacterId!=s.CharacterId||receipt.DeathId!=$"{s.InstanceId}:{id}:{target.Generation}"||target.DiedAtMilliseconds!=receipt.ObservedAtMilliseconds)throw BadRestore("death_identity");

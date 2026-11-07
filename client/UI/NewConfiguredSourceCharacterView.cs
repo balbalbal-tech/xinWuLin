@@ -61,7 +61,7 @@ public partial class NewConfiguredSourceCharacterView:Control
   values.AddThemeFontSizeOverride("font_size",snapshot.TrainingDamageNegotiated?24:28);
   values.TooltipText=NewConfiguredCharacterReadSnapshot.TrainingCareerExplanation;
   values.Text=$"服务端上次确认 · 只读\n"+(snapshot.TrainingCareer is{} career?$"NEW训练职业：{career} · 固定1011外观\n":"NEW训练职业：未确认\n")+$"等级：{snapshot.Level}\n\n累计获得经验：{snapshot.Earned}\n已花费经验：{snapshot.Spent}\n可用经验：{snapshot.Available}"+
-   (snapshot.Hp is{} hp?$"\n\n生命：{hp} / {snapshot.MaxHp}":"")+(snapshot.TrainingDamageNegotiated?(snapshot.TrainingDamage is{} damage?$"\n\n训练水火棍：总持有 {damage.Owned} · {(damage.Equipped?"已装备":"未装备")}\n原物品资料外功：{damage.SourceMinimum}–{damage.SourceMaximum}\n服务端上次确认 NEW实际基础：{damage.BaseDamage}\n27为整次基础而非加27；末击不超剩余HP。":"\n\nNEW训练伤害：未确认（不推定为空手25）"):"")+"\n\nNEW训练配置；非原职业、性别、属性或技能恢复。";
+   (snapshot.Hp is{} hp?$"\n\n生命：{hp} / {snapshot.MaxHp}":"")+(snapshot.TrainingDamageNegotiated?(snapshot.TrainingDamage is{} damage?$"\n\n训练水火棍：总持有 {damage.Owned} · {(damage.Equipped?"已装备":"未装备")}\n服务端NEW实际攻击区间：{damage.SourceMinimum}–{damage.SourceMaximum}\n下界：{damage.BaseDamage}\n装备区间为原实例贡献加NEW25；非相等区间上端不含，可能未命中；末击不超剩余HP。":"\n\nNEW训练伤害：未确认（不推定为空手25）"):"")+"\n\nNEW训练配置；非原职业、性别、属性或技能恢复。";
  }
  public void Close(){viewGeneration=checked(viewGeneration+1);owner=null;canEquipment=()=>false;openEquipment=()=>{};if(equipment is not null){equipment.Disabled=true;if(equipmentPressed is not null)equipment.Pressed-=equipmentPressed;}equipmentPressed=null;if(values is not null)values.Text="";Hide();}
  public override void _UnhandledInput(InputEvent input)

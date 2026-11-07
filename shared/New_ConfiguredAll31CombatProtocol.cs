@@ -16,7 +16,8 @@ public sealed record NewConfiguredAll31Attack(int Version,long RequestSequence,u
  [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
  public long? RuntimePoseRevision { get; init; }
 }
-public sealed record NewConfiguredAll31AttackResult(int Version,long RequestSequence,uint MapId,long MapEpoch,long WorldRevision,string Code,string CombatInstanceId,long CombatRevision,string Checkpoint);
+public sealed record NewConfiguredAll31AttackResult(int Version,long RequestSequence,uint MapId,long MapEpoch,long WorldRevision,string Code,string CombatInstanceId,long CombatRevision,string Checkpoint)
+{ [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public string? SourceDamageOutcome{get;init;} }
 public sealed record NewConfiguredAll31HealthRow(uint EntityId,long Generation,string LifeId,long TargetRevision,int Hp,int MaxHp);
 // Hash is over this full ordered snapshot, never over a single page. Empty map: one page, zero rows.
 public sealed record NewConfiguredAll31HealthSnapshot(int Version,uint MapId,uint RuntimeMapId,long MapEpoch,long WorldRevision,string CombatInstanceId,long CombatRevision,string RegistrySha256,string MapSubsetSha256,string Checkpoint,NewConfiguredAll31HealthRow[] Rows);

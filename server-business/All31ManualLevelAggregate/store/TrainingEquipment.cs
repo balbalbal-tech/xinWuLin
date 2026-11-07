@@ -1,6 +1,9 @@
 using System.Collections.Immutable;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
+using System.Security.Cryptography;
+using System.Buffers.Binary;
+using XinWuLin.All31Combat;
 using XinWuLin.NewQuest1201;
 using XinWuLin.NewQuest1201.Persistence;
 using XinWuLin.All31SourceMonsters;
@@ -11,6 +14,7 @@ namespace XinWuLin.All31ManualLevel.Persistence;
 public sealed record TrainingEquipmentOperation(string OperationId,string Kind,string CharacterId,long StoreRevision,string BeforeAggregateSha256,string PolicySha256,string ReceiptSha256);
 public sealed record TrainingEquipmentState(long Revision,TrainingEquipmentOperation? ClaimReceipt,string? WeaponItemKey,ImmutableArray<TrainingEquipmentOperation> Operations)
 {
+ public OwnedTrainingWeapon? Instance {get;init;}
  public static TrainingEquipmentState Fresh=>new(0,null,null,ImmutableArray<TrainingEquipmentOperation>.Empty);
  [JsonIgnore]public bool Equipped=>WeaponItemKey is not null;
  [JsonIgnore]public TrainingEquipmentOperation? LastOperationReceipt=>Operations.IsDefaultOrEmpty?null:Operations[^1];
@@ -20,7 +24,7 @@ public sealed partial class FreshCombatQuestStore
  public const string TrainingEquipmentProfile="NEW-all31-ordinary-training-equipment-fresh-v1";
  public const string TrainingWeaponItemKey="NEW-mobile-item-v1:1009";
  public const int MaximumTrainingEquipmentOperations=4096;
- public static string TrainingEquipmentPolicySha256=>Codec.Hash(Bytes(new{Version="NEW-training-weapon-reservation-v1",ItemKey=TrainingWeaponItemKey,SourceTuple="0/5/29",SourceFileSha256="6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",SourceRowSha256="ba3a42206e39e71b9a50a011695b880ff07ba00c934bc6d824f14916364bc624",Quantity=1,Slot="Weapon",Inventory="total-owned",Claim="once-per-character",Effects="none"}));
+ public static string TrainingEquipmentPolicySha256=>Codec.Hash(Bytes(new{Version="NEW-training-weapon-owned-instance-v2",Instance=NewOwnedTrainingWeaponPolicy.Sha256,ItemKey=TrainingWeaponItemKey,SourceTuple="0/5/29",SourceFileSha256="6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",SourceRowSha256="ba3a42206e39e71b9a50a011695b880ff07ba00c934bc6d824f14916364bc624",Quantity=1,Slot="Weapon",Inventory="total-owned",Claim="once-per-character",Effects="NEW-base25-plus-source-instance-contribution"}));
  public bool IsTrainingEquipmentProfile=>marker.Profile==TrainingEquipmentProfile;
  private static bool IsOrdinaryLifeProfile(string profile)=>profile is OrdinaryPlayerLifeProfile or TrainingEquipmentProfile or TrainingDamageProfile;
  public static FreshCombatQuestStore CreateTrainingEquipmentGeneric(string directory,PinnedPolicy policy,QuestWorldPosition position,All31Registry registry,G.Deployment deployment,OrdinaryGenericFreshCreationPolicy creation,TimeProvider? clock=null)
@@ -44,7 +48,7 @@ public sealed partial class FreshCombatQuestStore
    {if(before.ClaimReceipt is not null||inventory.ContainsKey(TrainingWeaponItemKey))throw Conflict("training_equipment_already_claimed");inventory=CheckedInventory(inventory.Add(TrainingWeaponItemKey,1));}
    else if(before.ClaimReceipt is null||inventory.GetValueOrDefault(TrainingWeaponItemKey)!=1||(kind=="Equip"?before.Equipped:!before.Equipped))throw Conflict("training_equipment_reservation_state");
    var op=new TrainingEquipmentOperation(operationId,kind,current.CharacterId,checked(current.StoreRevision+1),current.AggregateSha256,TrainingEquipmentPolicySha256,"");op=op with{ReceiptSha256=EquipmentReceiptHash(op)};
-   var after=new TrainingEquipmentState(checked(before.Revision+1),kind=="Claim"?op:before.ClaimReceipt,kind=="Equip"?TrainingWeaponItemKey:null,before.Operations.Add(op));
+   var after=new TrainingEquipmentState(checked(before.Revision+1),kind=="Claim"?op:before.ClaimReceipt,kind=="Equip"?TrainingWeaponItemKey:null,before.Operations.Add(op)){Instance=kind=="Claim"?NewOwnedTrainingWeaponPolicy.Create(current.CharacterId,op.ReceiptSha256,BinaryPrimitives.ReadUInt32LittleEndian(RandomNumberGenerator.GetBytes(4)),checked((uint)submitClock.GetUtcNow().ToUnixTimeSeconds())):before.Instance};
    return Commit(current.Position,inventory,current.Quest,current.Combat,current.KillQuest,equipment:after);
   }
  }
@@ -68,6 +72,8 @@ public sealed partial class FreshCombatQuestStore
    }
    last=op.StoreRevision;
   }
+  if(claimed)NewOwnedTrainingWeaponPolicy.Validate(e.Instance,a.CharacterId,e.ClaimReceipt!.ReceiptSha256);
+  else if(e.Instance is not null)throw Conflict("training_instance_without_claim");
   if(claimed!=(e.ClaimReceipt is not null)||e.WeaponItemKey!=(equipped?TrainingWeaponItemKey:null)||a.Inventory.GetValueOrDefault(TrainingWeaponItemKey)!=(claimed?1:0))throw Conflict("training_equipment_owned_reservation");
  }
  private static string EquipmentPreservedHash(Aggregate a)
@@ -87,6 +93,7 @@ public sealed partial class FreshCombatQuestStore
   var expected=before.Inventory;
   if(op.Kind=="Claim")
   {if(b.ClaimReceipt is not null||expected.ContainsKey(TrainingWeaponItemKey))throw Conflict("training_equipment_claim_replay");expected=expected.Add(TrainingWeaponItemKey,1);}
+  else if(e.Instance!=b.Instance)throw Conflict("training_instance_changed_without_claim");
   else if(e.ClaimReceipt!=b.ClaimReceipt)throw Conflict("training_equipment_claim_receipt_changed");
   if(!expected.SequenceEqual(after.Inventory))throw Conflict("training_equipment_inventory_delta");
  }

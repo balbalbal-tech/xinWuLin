@@ -146,7 +146,7 @@ public sealed partial class NewConfiguredManualLevelCombatSession:INewConfigured
     var pose=HasOrdinaryPose?OrdinaryPose(target):new OrdinaryTargetPose(target.Identity.EntityId,target.Generation,target.Identity.X,target.Identity.Y,target.Identity.Z,target.Identity.Heading,false);
     if(NewConfiguredOrdinaryReactionSource.TryDirection(pose.X,pose.Z,p.X,p.Z,out var dx,out var dz))pendingReaction=new(1,save.ConnectionGeneration,p.ClientMapId,p.MapEpoch,p.Revision,snapshot.InstanceId,snapshot.Revision,core.Checkpoint,target.Identity.EntityId,target.Generation,target.Revision,target.Hp,r.RequestSequence,snapshot.CharacterId,dx,dz);
    }
-   return Result(outcome.Code);
+   return Result(outcome.Code) with{SourceDamageOutcome=outcome.SourceDamageOutcome};
    NewConfiguredAll31AttackResult Result(string code)=>new(1,r.RequestSequence,p.ClientMapId,p.MapEpoch,p.Revision,code,core.Snapshot().InstanceId,core.Snapshot().Revision,core.Checkpoint);
   }
  }

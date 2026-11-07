@@ -38,7 +38,7 @@ public sealed class NewAll31CombatClientState
  {
   if(scope!=current||value.MapId!=current.MapId||value.MapEpoch!=current.MapEpoch||pending is null||value.RequestSequence!=pending.RequestSequence)return false;
   try{
-   if(value.Version!=1||value.WorldRevision<current.EntryWorldRevision||value.CombatInstanceId!=InstanceId||!Hex(value.Checkpoint,64)||value.CombatRevision<0)throw new InvalidDataException("all31_result_scope");
+   if(value.SourceDamageOutcome is not(null or "hit" or "miss")||value.SourceDamageOutcome is not null&&value.Code!="Committed"||value.Version!=1||value.WorldRevision<current.EntryWorldRevision||value.CombatInstanceId!=InstanceId||!Hex(value.Checkpoint,64)||value.CombatRevision<0)throw new InvalidDataException("all31_result_scope");
    if(value.Code=="Committed")
    {if(value.WorldRevision!=pending.WorldRevision||value.CombatRevision<=PublishedRevision)throw new InvalidDataException("all31_result_commit_revision");committed=value;}
    else if(!value.Code.StartsWith("Rejected:",StringComparison.Ordinal))throw new InvalidDataException("all31_result_unknown_no_retry");

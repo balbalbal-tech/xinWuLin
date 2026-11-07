@@ -123,7 +123,7 @@ public sealed partial class WorldCombatCore:IDisposable
             if(!Publish(mutation))return new(faulted?"CommitOutcomeUnknown":"Rejected:commit");
             lastRequest=request.RequestSequence;
             if(receipt is not null)issued.Add(receipt.DeathId,receipt);
-            return new("Committed",damage,afterTarget,receipt);
+            return new("Committed",damage,afterTarget,receipt){SourceDamageOutcome=damageBinding?.Source?.Resolution.Outcome.ToString().ToLowerInvariant()};
         }
     }
     // Scheduling hint only: read the same logical clock without advancing it or committing state.

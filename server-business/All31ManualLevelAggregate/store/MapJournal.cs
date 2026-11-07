@@ -103,7 +103,7 @@ public sealed partial class FreshCombatQuestStore
   else if(!Hash(p.BeforeCheckpoint)||p.BeforeRevision!=a.Revision-1||p.BeforeRevision<0)throw Conflict("saved_before_shape");
   if(p.Kind=="Damage")
   {
-   var t=a.Targets.SingleOrDefault(x=>x.Identity.EntityId==p.EntityId);if(t is null||(!trainingDamage&&p.Damage!=25)||a.LastAcceptedAttackAtMilliseconds!=p.ObservedAtMilliseconds||t.Hp>=100)throw Conflict("saved_damage_shape");
+   var t=a.Targets.SingleOrDefault(x=>x.Identity.EntityId==p.EntityId);if(t is null||(!trainingDamage&&p.Damage!=25)||a.LastAcceptedAttackAtMilliseconds!=p.ObservedAtMilliseconds||t.Hp>100||(t.Hp==100&&(!trainingDamage||p.DamageBinding?.Source?.Resolution.Outcome!=XinWuLin.SourceAlignedDamage.DamageOutcome.Miss)))throw Conflict("saved_damage_shape");
    if(t.Hp==0){if(p.KillerCharacterId!=a.CharacterId||p.DeathId!=$"{a.InstanceId}:{t.Identity.EntityId}:{t.Generation}"||t.DiedAtMilliseconds!=p.ObservedAtMilliseconds)throw Conflict("saved_death_shape");}else if(p.KillerCharacterId is not null||p.DeathId is not null)throw Conflict("saved_nonlethal_shape");
   }
   else if(p.EntityId is not null||p.Damage!=0||p.KillerCharacterId is not null||p.DeathId is not null)throw Conflict("saved_non_damage_shape");

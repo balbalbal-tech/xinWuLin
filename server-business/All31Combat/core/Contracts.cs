@@ -35,7 +35,8 @@ public sealed record CombatMutation(string Kind,string TransactionId,string Befo
 public interface ICombatJournal { JournalAcknowledgement Commit(CombatMutation proposal); }
 // Implemented only by the authenticated Host-owned journal after complete store recovery/chain validation.
 public interface ICombatJournalRecovery:ICombatJournal { CombatMutation ReadCurrent(); }
-public sealed record AttackOutcome(string Code,int Damage=0,TargetState? Target=null,WorldCombatCore.DeathReceipt? Death=null);
+public sealed record AttackOutcome(string Code,int Damage=0,TargetState? Target=null,WorldCombatCore.DeathReceipt? Death=null)
+{ public string? SourceDamageOutcome{get;init;} }
 public sealed record RespawnOutcome(string Code,int Count=0);
 
 public sealed record RuntimeTargetPoseQuery(WorldCombatCore Owner,string InstanceId,uint MapId,long MapEpoch,TargetState Target);

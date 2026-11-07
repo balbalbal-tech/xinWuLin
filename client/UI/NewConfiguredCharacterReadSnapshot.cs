@@ -3,7 +3,7 @@ namespace Jianxia2.Client.UI;
 
 public sealed record NewCharacterTrainingDamageRead(int Owned,bool Equipped,int BaseDamage,int SourceMinimum,int SourceMaximum,string PolicySha256)
 {
- public bool Valid=>Owned is 0 or 1&&(!Equipped||Owned==1)&&PolicySha256==NewTrainingEquipmentProtocol.DamagePolicySha256&&BaseDamage==(Equipped?NewTrainingEquipmentProtocol.EquippedBaseDamage:NewTrainingEquipmentProtocol.UnarmedBaseDamage)&&SourceMinimum==NewTrainingEquipmentProtocol.SourceWeaponMinimum&&SourceMaximum==NewTrainingEquipmentProtocol.SourceWeaponMaximum;
+ public bool Valid=>Owned is 0 or 1&&(!Equipped||Owned==1)&&PolicySha256==NewTrainingEquipmentProtocol.DamagePolicySha256&&NewTrainingEquipmentProtocol.AttackRangeShape(Equipped,BaseDamage,SourceMinimum,SourceMaximum);
 }
 
 

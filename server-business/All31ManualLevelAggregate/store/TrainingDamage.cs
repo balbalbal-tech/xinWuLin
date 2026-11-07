@@ -9,12 +9,13 @@ namespace XinWuLin.All31ManualLevel.Persistence;
 
 public sealed partial class FreshCombatQuestStore
 {
- public const string TrainingDamageProfile="NEW-all31-ordinary-training-damage-fresh-v1";
+ public const string TrainingDamageProfile="NEW-all31-ordinary-instance-damage-fresh-v3";
  public static string TrainingDamagePolicySha256=>NewTrainingDamagePolicy.Sha256;
  public static string TrainingDamageCombatPolicySha256=>NewCombatPolicy.Hash(new{OrdinaryPoseCombatPolicySha256,TrainingDamagePolicySha256,Proof="same-predecessor-root-equipment-v1",Recovery="adjacent-root-exact-delta-v1"});
  public bool IsTrainingDamageProfile=>marker.Profile==TrainingDamageProfile;
  private static bool HasTrainingEquipmentProfile(string profile)=>profile is TrainingEquipmentProfile or TrainingDamageProfile;
  public int CurrentTrainingBaseDamage {get{lock(gate){Ready();if(!IsTrainingDamageProfile)throw Conflict("training_damage_profile");return TrainingBaseDamage(current.Equipment,current.Inventory);}}}
+ public XinWuLin.All31Combat.InstanceSource.AttackPair CurrentTrainingAttackRange {get{lock(gate){Ready();if(!IsTrainingDamageProfile)throw Conflict("training_damage_profile");_=TrainingBaseDamage(current.Equipment,current.Inventory);return current.Equipment!.Equipped?NewOwnedTrainingWeaponPolicy.Attack(current.Equipment.Instance!):new(25,25);}}}
  public static FreshCombatQuestStore CreateTrainingDamageGeneric(string directory,PinnedPolicy policy,QuestWorldPosition position,All31Registry registry,G.Deployment deployment,OrdinaryGenericFreshCreationPolicy creation,TimeProvider? clock=null)
  {ArgumentNullException.ThrowIfNull(creation);RequireGenericRootDeployment(deployment);return CreateInternal(directory,policy,position,registry,clock,false,deployment:deployment,ordinaryLife:true,ordinaryCreation:creation,trainingEquipment:true,trainingDamage:true);}
  public static FreshCombatQuestStore OpenTrainingDamageGeneric(string directory,PinnedPolicy policy,All31Registry registry,G.Deployment deployment,OrdinaryGenericFreshCreationPolicy creation,IQuestStoreFaultInjector? faults=null,TimeProvider? clock=null)
@@ -24,7 +25,7 @@ public sealed partial class FreshCombatQuestStore
   if(equipment is null)throw Conflict("training_damage_equipment_missing");
   if(equipment.WeaponItemKey is null)return NewTrainingDamagePolicy.UnarmedDamage;
   if(equipment.WeaponItemKey!=TrainingWeaponItemKey||equipment.ClaimReceipt is null||inventory.GetValueOrDefault(TrainingWeaponItemKey)!=1)throw Conflict("training_damage_owned_reservation");
-  return NewTrainingDamagePolicy.EquippedDamage;
+  return NewOwnedTrainingWeaponPolicy.Attack(equipment.Instance??throw Conflict("training_damage_instance_missing")).Minimum;
  }
  internal TrainingDamageBinding CaptureDamageBinding(MapJournal journal,RuntimeTargetPoseQuery query)
  {
@@ -35,21 +36,28 @@ public sealed partial class FreshCombatQuestStore
    _=CaptureOrdinaryPose(journal,query); // exact owned core/source/life/epoch/revision, not a DTO authority
    var context=journal.Context();ValidateContext(context);
    if(context.Position!=current.Position||context.ConnectionGeneration!=current.ConnectionGeneration||context.CharacterId!=current.CharacterId||current.PlayerLife?.Hp is not >0)throw Conflict("training_damage_current_root_owner");
-   return new(NewTrainingDamagePolicy.Id,TrainingDamagePolicySha256,current.StoreRevision,current.AggregateSha256,Codec.Hash(Bytes(current.Equipment)),TrainingBaseDamage(current.Equipment,current.Inventory));
+   _=TrainingBaseDamage(current.Equipment,current.Inventory);
+   return NewTrainingDamagePolicy.Capture(current.StoreRevision,current.AggregateSha256,Codec.Hash(Bytes(current.Equipment)),current.Equipment!.Equipped?current.Equipment.Instance:null,query.Target);
   }
+ }
+ private static bool SameSourceDamageBinding(TrainingDamageBinding binding,TrainingEquipmentState? equipment,ImmutableSortedDictionary<string,int> inventory,TargetState target)
+ {
+  _=TrainingBaseDamage(equipment,inventory);
+  var expected=NewTrainingDamagePolicy.Capture(binding.BeforeStoreRevision,binding.BeforeAggregateSha256,binding.EquipmentSha256,equipment!.Equipped?equipment.Instance:null,target);
+  return NewCombatPolicy.Hash(binding)==NewCombatPolicy.Hash(expected);
  }
  private void ValidateLiveDamageBinding(CombatMutation p)
  {
   if(!NewTrainingDamagePolicy.MutationShape(p,IsTrainingDamageProfile))throw Conflict("training_damage_profile_proof");
   if(!IsTrainingDamageProfile||p.Kind!="Damage")return;
   var b=p.DamageBinding!;
-  if(b.BeforeStoreRevision!=current.StoreRevision||b.BeforeAggregateSha256!=current.AggregateSha256||b.EquipmentSha256!=Codec.Hash(Bytes(current.Equipment))||b.BaseDamage!=TrainingBaseDamage(current.Equipment,current.Inventory))throw Conflict("training_damage_root_cas");
+  if(b.BeforeStoreRevision!=current.StoreRevision||b.BeforeAggregateSha256!=current.AggregateSha256||b.EquipmentSha256!=Codec.Hash(Bytes(current.Equipment))||!SameSourceDamageBinding(b,current.Equipment,current.Inventory,current.Combat!.Targets.Single(t=>t.Identity.EntityId==p.EntityId)))throw Conflict("training_damage_root_cas");
  }
  private static int ValidateHistoricalDamageBinding(Aggregate before,CombatMutation p)
  {
   if(before.Profile!=TrainingDamageProfile||before.SchemaVersion!=14||p.Kind!="Damage"||!NewTrainingDamagePolicy.MutationShape(p,true))throw Conflict("training_damage_history_profile");
   ValidateEquipmentShape(before);var b=p.DamageBinding!;
-  if(b.BeforeStoreRevision!=before.StoreRevision||b.BeforeAggregateSha256!=Codec.Hash(Bytes(before))||b.EquipmentSha256!=Codec.Hash(Bytes(before.Equipment))||b.BaseDamage!=TrainingBaseDamage(before.Equipment,before.Inventory))throw Conflict("training_damage_history_same_root");
+  if(b.BeforeStoreRevision!=before.StoreRevision||b.BeforeAggregateSha256!=Codec.Hash(Bytes(before))||b.EquipmentSha256!=Codec.Hash(Bytes(before.Equipment))||!SameSourceDamageBinding(b,before.Equipment,before.Inventory,p.After.Targets.Single(t=>t.Identity.EntityId==p.EntityId) with{Hp=checked(p.After.Targets.Single(t=>t.Identity.EntityId==p.EntityId).Hp+p.Damage),Revision=p.After.Targets.Single(t=>t.Identity.EntityId==p.EntityId).Revision-1,DiedAtMilliseconds=null}))throw Conflict("training_damage_history_same_root");
   return b.BaseDamage;
  }
  private static string DamagePreservedHash(Aggregate a)
