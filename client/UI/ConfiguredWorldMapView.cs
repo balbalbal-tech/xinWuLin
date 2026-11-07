@@ -528,9 +528,22 @@ public partial class ConfiguredWorldMapView : Control
         Vector2? Point(double x, double z) => !double.IsFinite(x) || !double.IsFinite(z) || x < projection.MinX || x > projection.MaxX || z < projection.MinZ || z > projection.MaxZ
             ? null : new((float)((x - projection.MinX) / (projection.MaxX - projection.MinX) * size.X), (float)((1 - (z - projection.MinZ) / (projection.MaxZ - projection.MinZ)) * size.Y));
         foreach (var npc in npcs)
-            if (Point(npc.X, npc.Z) is { } p) { var icon = Icon(npc.Monster ? "icon_guaiwu" : "icon_npc", new(12, 12)); icon.Position = p - new Vector2(6, 6); holder.AddChild(icon); }
+            if (Point(npc.X, npc.Z) is { } p)
+            {
+                var icon = MarkerIcon(npc.Monster ? "icon_guaiwu" : "icon_npc", new(12, 12));
+                icon.Name="WorldMapNpcMarker_"+npc.SpawnId;icon.Position=p-new Vector2(6,6);
+                icon.MouseFilter=MouseFilterEnum.Pass;
+                icon.TooltipText=$"{(npc.Monster?"怪物":"NPC/配置")} · {npc.Name} [{npc.SpawnId}]\nX {Number(npc.X)} / Z {Number(npc.Z)}\n静态目录位置，不代表实时角色状态；悬停只读。";
+                holder.AddChild(icon);
+            }
         foreach (var portal in portals)
-            if (Point(portal.X, portal.Z) is { } p) { var icon = Icon("icon_chuansong", new(18, 18)); icon.Position = p - new Vector2(9, 9); holder.AddChild(icon); }
+            if (Point(portal.X, portal.Z) is { } p)
+            {
+                var icon=MarkerIcon("icon_chuansong",new(18,18));icon.Name="WorldMapPortalMarker_"+portal.SpawnId;
+                icon.Position=p-new Vector2(9,9);icon.MouseFilter=MouseFilterEnum.Pass;
+                icon.TooltipText=$"传送入口 · {portal.Name} → {_state.Catalog?.Find(portal.TargetMapId)?.Name??portal.TargetMapId.ToString()}\nX {Number(portal.X)} / Z {Number(portal.Z)} · {portal.Provenance}\n静态目录入口，是否可用以入口列表及服务器为准。\n悬停只读；当前地图底图点击仅请求步行，其他地图只读，传送须显式选择入口。";
+                holder.AddChild(icon);
+            }
         // NEW outline identifies one static configuration point, not a live target.
         var preview=new Panel {Name="WorldMapEntityPointPreview",Size=new(24,24),MouseFilter=MouseFilterEnum.Ignore,Visible=false};
         preview.AddThemeStyleboxOverride("panel",new StyleBoxFlat {BgColor=Colors.Transparent,BorderColor=Ui.Gold,
@@ -586,6 +599,12 @@ public partial class ConfiguredWorldMapView : Control
         _ => value
     };
     private static string Number(double value) => value.ToString("0.0", CultureInfo.InvariantCulture);
+    private static TextureRect MarkerIcon(string name,Vector2 size)=>new ConfiguredWorldMapMarker
+    {
+        Texture=SourceIcons.Get(name),CustomMinimumSize=size,Size=size,
+        ExpandMode=TextureRect.ExpandModeEnum.IgnoreSize,StretchMode=TextureRect.StretchModeEnum.KeepAspectCentered,
+        MouseFilter=MouseFilterEnum.Pass
+    };
     private static TextureRect Icon(string name, Vector2 size) => new() { Texture = SourceIcons.Get(name), CustomMinimumSize = size, Size = size,
         ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, MouseFilter = MouseFilterEnum.Ignore };
     private TextureRect OriginalCurrentMapFlag()
@@ -617,5 +636,18 @@ public partial class ConfiguredWorldMapView : Control
             }
         }
         _images[path] = texture; return texture;
+    }
+}
+
+// Native tooltip timing/ownership; width-bounded text does not add an action.
+public partial class ConfiguredWorldMapMarker : TextureRect
+{
+    public override Control _MakeCustomTooltip(string forText)
+    {
+        var label=Ui.Wrap(forText,14);
+        label.Name="WorldMapMarkerTooltip";
+        label.CustomMinimumSize=new(Math.Clamp(GetViewportRect().Size.X-40,120,320),0);
+        label.MouseFilter=MouseFilterEnum.Ignore;
+        return label;
     }
 }
