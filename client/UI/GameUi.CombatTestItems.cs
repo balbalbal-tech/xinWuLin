@@ -147,6 +147,7 @@ public partial class GameUi
             VisibleIn(slot,"$icon",false);VisibleIn(slot,"$bgCover",false);
             foreach(var button in CombatItemButtons(slot))button.Disabled=true;
             if(id>0&&state.Items.SingleOrDefault(i=>i.EquipmentSlot==id) is{} item)BindCombatTestItem(panel,slot,item,epoch,"CombatTestEquippedItem_");
+            if(id>0)BindCombatTestEquipmentDrop(panel,slot,id,epoch);
         }
         BindCombatTestBagOrder(panel,epoch);
         BindCombatTestUnequipAll(panel,epoch);
