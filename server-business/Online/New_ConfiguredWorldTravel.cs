@@ -35,7 +35,7 @@ public sealed class NewConfiguredWorldTravel
         var index=new Dictionary<string,NewConfiguredPortalStatus>(StringComparer.Ordinal);
         foreach(var portal in list)
         {
-            if(portal is null||portal.Key is not{Length:>0 and <=160}||portal.Key.Any(char.IsControl)||portal.Name is not{Length:>0 and <=128}||portal.Name.Any(char.IsControl)||portal.SpawnId==0||
+            if(portal is null||portal.Key is not{Length:>0 and <=160}||portal.Key.Any(char.IsControl)||portal.Name is not{Length:>0 and <=256}||portal.Name.Any(char.IsControl)||portal.SpawnId==0||
                 !NewConfiguredWorldContract.Finite(portal.X)||!NewConfiguredWorldContract.Finite(portal.Z)||!NewConfiguredWorldContract.Finite(portal.TargetX)||!NewConfiguredWorldContract.Finite(portal.TargetZ)||
                 portal.Rule is not{Length:>0 and <=160}||!portal.Rule.StartsWith("NEW-",StringComparison.Ordinal)||portal.Rule.Any(char.IsControl))throw Bad("portal_shape");
             string code=portal.SourceMapType!=1?"source_instance_type_unsupported":portal.TargetMapType!=1?"target_instance_type_unsupported":catalog.Find(portal.SourceClientMapId) is null?"source_map_unknown":catalog.Find(portal.TargetClientMapId) is null?"target_map_unknown":
