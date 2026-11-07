@@ -18,6 +18,24 @@ public static class NewConfiguredPortalFeedback
         "" => "当前不可用：服务端未提供原因",
         _ => "当前不可用：" + code
     };
+    // Presentation only: exact travel rejection codes get actionable wording.
+    // Never clears an in-flight intent, retries a request or changes ownership.
+    // Unknown/non-travel codes preserve the existing general action feedback.
+    public static string RejectedAction(string code)
+    {
+        string? reason = code switch
+        {
+            "configured_world_travel_portal_contact_required" => "尚未到达入口的有效接触范围，请重新点击入口靠近",
+            "configured_world_travel_stale_scope" => "位置状态已更新，请核对当前位置后重新选择入口",
+            "configured_world_travel_portal_unavailable" => "此传送入口当前不可用，请重新查看地图中的入口状态",
+            "configured_world_travel_source_scope" => "入口不属于当前地图，或当前位置未通过导航检查",
+            "configured_world_travel_target_not_navigable" => "目标到达坐标未通过当前导航检查",
+            "configured_world_travel_commit_stale" => "准备传送期间位置状态已变化，请重新选择入口",
+            "configured_world_travel_player_dead" => "角色已死亡，请先完成复活再选择传送入口",
+            _ => null
+        };
+        return reason is null ? "操作未完成：" + code : "传送未完成：" + reason + "。\n诊断码：" + code;
+    }
     // NEW explanation only. The View retains its own disabled/request gates.
     // Availability diagnostics take priority over local scope or map position.
     public static string WorldMapActionHint(bool available, string code, bool scopeAllowed,
