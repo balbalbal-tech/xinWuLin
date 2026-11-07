@@ -57,7 +57,7 @@ public partial class NewConfiguredWorldMain:Node
         status=new HeaderStatusLabel{Text="NEW 独立测试世界 · 连接中…",AutowrapMode=TextServer.AutowrapMode.WordSmart,
             MaxLinesVisible=2,TextOverrunBehavior=TextServer.OverrunBehavior.TrimEllipsis,
             SizeFlagsHorizontal=Control.SizeFlags.ExpandFill,MouseFilter=Control.MouseFilterEnum.Stop};header.AddChild(status);
-        worldMap=new ConfiguredWorldMapView();canvas.AddChild(worldMap);worldMap.PortalWalkRequested+=SelectPortal;ConfigureWorldMapNpcEntry();
+        worldMap=new ConfiguredWorldMapView();canvas.AddChild(worldMap);worldMap.PortalWalkRequested+=SelectPortal;ConfigureWorldMapNpcEntry();ConfigureWorldMapPointEntry();
         npcView=new NewConfiguredNpcReadView();canvas.AddChild(npcView);npcView.Closed+=()=>{CancelNpcApproach();npcClient.Cancel();CloseNpcStatus();};
         questClient=new();canvas.AddChild(questClient);questClient.Configure((opcode,request)=>GuardBusinessSend(()=>connection.SendAsync(opcode,request)),()=>position,message=>status.Text=message);
         quest1202=new();canvas.AddChild(quest1202);quest1202.Configure(request=>GuardBusinessSend(()=>connection.SendAsync(NewConfiguredCombatProtocol.Quest1202Action,request)),()=>position,()=>CombatContext,()=>CurrentCombatInstance,message=>status.Text=message);

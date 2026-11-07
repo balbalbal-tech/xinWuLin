@@ -94,6 +94,7 @@ public partial class ConfiguredWorldMapView : Control
     public override void _Input(InputEvent @event)
     {
         if(!IsOpen)return;
+        TrackPointPointer(@event);
         bool released=false;
         const MouseButtonMask buttons=MouseButtonMask.Left|MouseButtonMask.Right|MouseButtonMask.Middle;
         if(@event is InputEventMouseButton mouse){_resizeButtons=mouse.ButtonMask&buttons;released=!mouse.Pressed;}
@@ -117,7 +118,7 @@ public partial class ConfiguredWorldMapView : Control
             BuildWindow();
         }).CallDeferred();
     }
-    public override void _ExitTree() { _state.Close(); ClearWindow(); PortalWalkRequested = null; NpcWalkRequested = null; OpenChanged = null; }
+    public override void _ExitTree() { _state.Close(); ClearWindow(); PortalWalkRequested = null; NpcWalkRequested = null; PointWalkRequested = null; OpenChanged = null; }
     public void SetCatalog(WorldMapCatalog catalog)
     {
         bool wasOpen = IsOpen;
@@ -128,6 +129,7 @@ public partial class ConfiguredWorldMapView : Control
     public void SetLocation(uint mapId, double x, double z, long ownerEpoch)
     {
         bool wasOpen = IsOpen;
+        RetireInvalidPointLocation(mapId, x, z, ownerEpoch);
         _state.SetLocation(mapId, x, z, ownerEpoch);
         if (wasOpen && !IsOpen) { Visible = false; ClearWindow(); OpenChanged?.Invoke(false); }
         else if (IsOpen) UpdateLocation();
@@ -151,6 +153,7 @@ public partial class ConfiguredWorldMapView : Control
     }
     private void ClearWindow()
     {
+        _pointPointer=null;_dispatchingPoint=null;
         _pendingResizeGeneration=null;_pendingResizeQueued=false;_resizeButtons=0;_resizeTouches.Clear();_resizeKeys.Clear();
         _npcRowsGeneration++; // Retire removed row callbacks before native cleanup.
         if (_window is { } window && GodotObject.IsInstanceValid(window))
@@ -517,6 +520,7 @@ public partial class ConfiguredWorldMapView : Control
         var size = new Vector2((float)layout.CanvasWidth, (float)layout.CanvasHeight);
         _detailImageMap = projection; _detailImageSize = size;
         var holder = new Control { Name = "WorldMapLocalCanvas", CustomMinimumSize = size, MouseFilter = MouseFilterEnum.Ignore }; imageScroll.AddChild(holder);
+        ConfigurePointWalk(holder, imageScroll, projection, size, generation);
         holder.AddChild(new TextureRect { Texture = image, Size = size, ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.Scale, MouseFilter = MouseFilterEnum.Ignore });
         Vector2? Point(double x, double z) => !double.IsFinite(x) || !double.IsFinite(z) || x < projection.MinX || x > projection.MaxX || z < projection.MinZ || z > projection.MaxZ
             ? null : new((float)((x - projection.MinX) / (projection.MaxX - projection.MinX) * size.X), (float)((1 - (z - projection.MinZ) / (projection.MaxZ - projection.MinZ)) * size.Y));
