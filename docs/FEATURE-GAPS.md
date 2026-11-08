@@ -2263,3 +2263,16 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - 本节固定getter与装载计算，未证明每个视图ID都已成功进入现场技能manager，也没有恢复客户端接收显示或死亡掉落。技能路线可以使用同一原技能元数据owner接入读取，但需保留原行准入、映射和失败行为。
 
 差距结论：效果通知的类型来源已从合成接口收窄为可核验原字段生产链；仍须将真实manager状态和传输接收分别验证。证据已同步技能路线，未执行原GS或更改运行代码。
+
+
+## 123. 死亡只在特定标志门下递减world模板计数，不是统一NPC总数
+
+补齐[5d78e4取计数](feature-gaps/death-world-template-counter-20261108/5d78e4.asm)、[5d79d0写计数](feature-gaps/death-world-template-counter-20261108/5d79d0.asm)、[9061b6生产调用者](feature-gaps/death-world-template-counter-20261108/9061b6.asm)及[模板键读取](feature-gaps/death-world-template-counter-20261108/4d48ce.asm)、[标志检查](feature-gaps/death-world-template-counter-20261108/4d48e2.asm)，五完整FDE共2163字节，见[SOURCE_PINS](feature-gaps/death-world-template-counter-20261108/SOURCE_PINS.json)。
+
+- 5d78e4按键访问world+B08。找到返回entry+04；未找到构造零值键值对交给插入器并返回0。它不是纯只读查找，缺项可能产生条目。5d79d0只在键已存在时写entry+04为传入计数，并把entry+08更新为global+1C当前值；缺项不插入，不额外夹零。
+- 已有[5b6bfe死亡体](feature-gaps/npc-death-action-world-order-20261108/5b6bfe.asm)到5b84c8后，仅4b9eee返回0且4d48e2(NPC,200000h)非零才进计数段。4d48e2真实读取NPC+1448与mask按位与判非零，不能把这条条件应用于全部死亡对象。
+- 死亡段以NPC+74选world，NPC+1380为模板键，调用5d78e4；结果signed>0才减1并5d79d0写回。无论旧计数是否正，都在5b8593调用5a9398清200000h标志。读、减、写与清标志有精确次序；不应对已清标志对象再重复扣数，也不能将非正计数擅自写0冒充原行为。
+- 对应生产边出现在9061b6：先用输入索引取得NPC，读取signed16的+D6交给9060e8；返回-1则退出，其他结果才设置200000h标志。随后4d48ce取得同一+1380模板键，按NPC+74取得world，读旧值、32位加1并写回。其后还有大量其他行为，不能把这段前缀当完整创建或成功world登记。
+- 9061b6在NPC查找后本体直接解引用，没有本批新增的空指针保护；代码恢复应明确有效NPC前置，不能调用未知池索引。该生产器也不在此处检查标志原来是否已置位，因此不能据死亡清标志一侧推断任何重复生产调用都天然幂等。
+
+差距结论：死亡涉及一个有真实生产来源的world按模板记录，计数与更新时间一起维护，而不是自由选择的NPC总数。上游配置9060e8、完整对象准入和掉落生成仍需独立恢复；本批不宣称掉落或Host怪物生命周期闭合。证据已共享技能路线，无原GS执行或运行代码修改。
