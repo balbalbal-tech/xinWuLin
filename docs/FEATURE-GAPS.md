@@ -1791,3 +1791,23 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 该消费者确实接上前节入队缓冲，但准入依赖、5ae43e及最终动作执行、死亡判定仍待恢复。仅出队不会完成死亡、掉落或怪物AI反应；当前不能将其接成NEW即时销毁替代原链。
 
 [来源pin](feature-gaps/damage-action-consumption-20261108/SOURCE_PINS.json)核实5个完整FDE共4629字节，已同步技能路线。全程静态取证，无原GS执行或冻结运行入口改动。
+
+## 88. 动作真正分派：10/11的处理副作用与返回值不能混淆
+
+### FG-ACTIONDISPATCH-001：原跳表固定整数动作到执行函数
+
+完整 [5ae43e](feature-gaps/damage-action-dispatch-20261108/5ae43e.asm)先清NPC.byte+158，保存当前+12F0的24字节动作快照，再对动作整数作unsigned<=30检查并读取原[跳表](feature-gaps/damage-action-dispatch-20261108/JUMP_TABLE.json)。该表31个signed相对偏移位于1387714：动作10→5ae716→5ba33e，动作11→5ae72e→5ba3ae；动作8→5ae673→5b6bfe。不能仅按动作数值或邻近符号把后者宣布为完整死亡闭环。
+
+### FG-ACTIONDISPATCH-002：10/11清队列并设状态，callee返回0但分派器返回1
+
+[5ba33e](feature-gaps/damage-action-dispatch-20261108/5ba33e.asm)先对目标属性owner调用60fad4(0x20)，清NPC+144C队列计数和head，将当前动作+12F8写到NPC+18AC，+18B0写0，然后调用5aaec6(NPC,9)，最后返回0。这里的持续值来自动作参数，不是本批自行指定的固定时间。
+
+[5ba3ae](feature-gaps/damage-action-dispatch-20261108/5ba3ae.asm)对应60fad4(0x40)，同样清队列，但+18AC固定写0x36，+18B0写0；在4d48e2(NPC,2)非零时额外调用5ab1b0(NPC,0x10,...)，最后调用5aaec6(NPC,10)，返回0。0x36的单位和具体业务名称仍待原消费者确认。
+
+5ae43e调用这两个函数之后都直接把本地返回标志设为1，不采用callee的0返回值。所以“callee返回0”等同执行失败的通用包装会改变真实语义；这些函数已产生清队列与状态写入，不能因此重放。
+
+### FG-ACTIONDISPATCH-003：尾部恢复动作快照，不回滚所有NPC状态
+
+5ae43e末尾重读byte+158，只有其恰好为1才保留callee对当前动作记录的改写；否则恢复进入时的24字节+12F0快照。恢复范围不是整个NPC，不能把清队列、18AC/18B0及其它callee副作用也回滚。该函数最终返回本地分派标志，和当前动作快照是否恢复是两件事。
+
+[来源pin](feature-gaps/damage-action-dispatch-20261108/SOURCE_PINS.json)重新核验三个完整FDE共1379字节，加原跳表124字节。已共享技能路线。持续反应推进、60fad4/5aaec6依赖和动作8的死亡相关候选尚未闭合，本批不声称怪物完整受击/死亡可玩。
