@@ -1,0 +1,17 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 2.76,
+  "peak_group_rss_kib": 294096,
+  "peak_process_rss_kib": 153220,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/BlueTargetPriority/BlueTargetPriority.csproj",
+    "-c",
+    "Release",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false"
+  ]
+}
