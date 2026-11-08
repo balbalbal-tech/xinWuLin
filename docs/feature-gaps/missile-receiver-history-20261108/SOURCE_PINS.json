@@ -1,0 +1,26 @@
+{
+  "scope": "Static five-entry candidate identity history before AI notification and after receiver invocation; not successful damage history",
+  "source_provenance": "../missile-region-20261108/SOURCE_PINS.json",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0xe25d96",
+      "end_exclusive": "0xe26cbe",
+      "file_offset": "0xa25d96",
+      "bytes": 3880,
+      "sha256": "f147d230c7db5ad5aeb0a580d557ec13d36674ce7f5086806e61fbf50c7f04df",
+      "fde_verified": true,
+      "evidence": "docs/feature-gaps/missile-apply-entry-20261108/e25d96.asm"
+    },
+    {
+      "entry": "0x4b9eca",
+      "end_exclusive": "0x4b9edb",
+      "file_offset": "0xb9eca",
+      "bytes": 17,
+      "sha256": "f57175ac51b9b93d04c5ccf1358c4dc29a4175615516c607610105d2a25de39f",
+      "fde_verified": true,
+      "evidence": "docs/feature-gaps/missile-receiver-history-20261108/4b9eca.asm"
+    }
+  ],
+  "status": "PASS"
+}
