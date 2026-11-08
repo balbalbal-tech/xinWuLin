@@ -8,4 +8,4 @@ Activation sends a9-byte29 message but the original function initializes only by
 
 No frozen entry, real NPC pool or original binary execution is used.
 
-Validation:warning checks passed in3.01 seconds, unchanged120s/1024MiB/768MiB guard and shared lock, no guard trigger. Full Host/Client/online combat not run.
+Validation:628 checks passed in3.01 seconds, unchanged120s/1024MiB/768MiB guard and shared lock, no guard trigger. One test-only nullable warning remains (CS8602); full Host/Client/online combat not run.
