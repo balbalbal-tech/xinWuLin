@@ -1,0 +1,58 @@
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+namespace Jianxia2.Shared.ConfiguredWorld;
+
+/// <summary>Explicit opt-in source association, never map availability or original travel permission.</summary>
+public sealed class NewConfiguredMapSourceContracts
+{
+ public const string Policy="NEW-explicit-map-source-contract-v1";
+ public const string OriginalTeleportPolicy="ORIGINAL-worlddb-teleport-point-v1";
+ public const string SchemaRevision="10997606fbcb870f23762487239e6a5fa9f7db72";
+ public const string ResourceRevision="80d85636b0cd82bd5f334a2a6a360f507f4abdb7";
+ public const string Worlddb="53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7";
+ private const string DecodedNavigation="54ff4a611d71b02bfb913c7ac2f0d43dce63cfc8d35de7729627201f388fc5a8";
+ private const string CompressedNavigation="53f2247d6461a268f110ccba303dd4555a3c9e7fb8f22213294115535acae130";
+ private const string RawNavigation="6387e13f67887ca515f8aaf0242ae15cc1caa2599fc5bda0d8c4cd4da16fde7f";
+ private sealed record MapSource(uint ClientMapId,uint SceneId,string ResourceName,string Repository,string ResourceRevision,string WorlddbSha256,uint TeleportPointId,uint MapType,double EntryX,[property:System.Text.Json.Serialization.JsonRequired] double EntryY,double EntryZ,string EntryPolicy,string NavigationPayloadSha256);
+ private sealed record FileContract(int Version,string Policy,string CatalogSchemaRevision,MapSource[] Maps);
+ private readonly MapSource source;
+ public string IdentitySha256{get;}
+ private NewConfiguredMapSourceContracts(MapSource source,string identity){this.source=source;IdentitySha256=identity;}
+ public static NewConfiguredMapSourceContracts Compile(ReadOnlyMemory<byte> input)
+ {
+  if(input.Length is <1 or >16384)throw Bad("budget");
+  byte[] bytes=NewConfiguredJsonInput.Snapshot(input);NewConfiguredJsonInput.ValidateObject(bytes,8);
+  FileContract file;try{file=JsonSerializer.Deserialize<FileContract>(bytes,NewConfiguredWorldContract.Json)??throw Bad("null");}catch(JsonException e){throw new InvalidDataException("map_source_contract_json",e);}
+  if(file.Version!=1||file.Policy!=Policy||file.CatalogSchemaRevision!=SchemaRevision||file.Maps is not{Length:1}||file.Maps[0] is null)throw Bad("scope");
+  var s=file.Maps[0];
+  if(s.ClientMapId!=518||s.SceneId!=518||s.ResourceName!="10518_tianlao"||s.Repository!="balbalbal-tech/jx2Res"||s.ResourceRevision!=ResourceRevision||s.WorlddbSha256!=Worlddb||s.TeleportPointId!=759||s.MapType!=1||s.EntryX!=26.525400161743164||s.EntryY!=0||s.EntryZ!=35.26380157470703||s.EntryPolicy!=OriginalTeleportPolicy||s.NavigationPayloadSha256!=DecodedNavigation)throw Bad("source_pin");
+  return new(s,NewConfiguredJsonInput.SemanticIdentity(bytes,8));
+ }
+ public void ValidateConfiguration(NewConfiguredWorldConfiguration c)
+ {
+  if(c.Maps is null||c.Maps.Any(r=>r is null)||c.Version!=1||c.Profile!=NewConfiguredWorldContract.Profile||c.UnityRevision!=SchemaRevision||c.WorlddbSha256!=Worlddb||c.OriginalGsPairingRecovered)throw Bad("catalog_provenance");
+  var rows=c.Maps.Where(r=>r.ClientMapId==source.ClientMapId).ToArray();if(rows.Length!=1)throw Bad("catalog_member");var row=rows[0];
+  if(row.RuntimeMapId!=1000518||row.SceneId!=source.SceneId||row.ResourceName!=source.ResourceName||row.ExperimentalNavigation is not null)throw Bad("catalog_identity");
+ }
+ public bool AppliesTo(uint clientMapId)=>clientMapId==source.ClientMapId;
+ public void ValidateEntry(NewConfiguredMap row)
+ {
+  if(!AppliesTo(row.ClientMapId)||row.EntryPolicy!=source.EntryPolicy||row.EntryX!=source.EntryX||row.EntryZ!=source.EntryZ||row.NavigationSha256!=CompressedNavigation)throw Bad("entry_binding");
+ }
+ public string ResourceRevisionFor(NewConfiguredMap row,string legacyRevision)=>AppliesTo(row.ClientMapId)?source.ResourceRevision:legacyRevision;
+ public void ValidateNavigation(NewConfiguredMap row,ReadOnlySpan<byte> decoded,JsonElement root)
+ {
+  if(!AppliesTo(row.ClientMapId))return;
+  if(Convert.ToHexString(SHA256.HashData(decoded)).ToLowerInvariant()!=source.NavigationPayloadSha256)throw Bad("navigation_payload");
+  var nav=root.GetProperty("navigation");var origin=nav.GetProperty("source");var spawn=nav.GetProperty("spawn");var provenance=nav.GetProperty("spawnProvenance");
+  if(origin.GetProperty("repository").GetString()!=source.Repository||origin.GetProperty("commit").GetString()!=source.ResourceRevision||origin.GetProperty("sha256").GetString()!=RawNavigation||spawn.GetArrayLength()!=2||spawn[0].GetDouble()!=source.EntryX||spawn[1].GetDouble()!=source.EntryZ||provenance.GetProperty("teleportPointId").GetUInt32()!=source.TeleportPointId||provenance.GetProperty("mapId").GetUInt32()!=source.ClientMapId||provenance.GetProperty("worlddbSha256").GetString()!=source.WorlddbSha256||provenance.GetProperty("sourceY").GetDouble()!=source.EntryY)throw Bad("navigation_provenance");
+ }
+ // Shared client/server calculation. No current launch path opts into this domain.
+ public string BindCatalogIdentity(string legacySemanticIdentity)
+ {
+  if(legacySemanticIdentity.Length!=64||legacySemanticIdentity.Any(c=>!char.IsAsciiHexDigit(c)))throw Bad("catalog_identity_digest");
+  return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(Policy+"\n"+legacySemanticIdentity+"\n"+IdentitySha256))).ToLowerInvariant();
+ }
+ private static InvalidDataException Bad(string reason)=>new("map_source_contract_"+reason);
+}

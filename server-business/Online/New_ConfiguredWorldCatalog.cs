@@ -18,11 +18,13 @@ public sealed class NewConfiguredWorldCatalog
     public int NativeNavigationCount=>navigation.Count;
     public string IdentitySha256{get;}
     public string UnityRevision{get;}
+    public string? MapSourceContractIdentity{get;}
     public IReadOnlyList<NewConfiguredMap> Maps{get;}
     public IReadOnlyList<NewConfiguredMap> PlayableMaps{get;}
     public bool OriginalGsPairingRecovered=>false;
-    private NewConfiguredWorldCatalog(string identity,string revision,NewConfiguredMap[] maps,Dictionary<uint,NavigationMesh> nav,Dictionary<uint,NewConfiguredWorldRoadNavigationAdapter>? road=null,NewConfiguredWorldNavigationUse use=NewConfiguredWorldNavigationUse.NativeOnly,HashSet<uint>? roadRuntime=null)
+    private NewConfiguredWorldCatalog(string identity,string revision,NewConfiguredMap[] maps,Dictionary<uint,NavigationMesh> nav,Dictionary<uint,NewConfiguredWorldRoadNavigationAdapter>? road=null,NewConfiguredWorldNavigationUse use=NewConfiguredWorldNavigationUse.NativeOnly,HashSet<uint>? roadRuntime=null,string? sourceContractIdentity=null)
     {
+        MapSourceContractIdentity=sourceContractIdentity;
         NavigationUse=use;experimentalRuntime=roadRuntime??new();
         IdentitySha256=identity;UnityRevision=revision;Maps=Array.AsReadOnly(maps);PlayableMaps=Array.AsReadOnly(maps.Where(m=>nav.ContainsKey(m.ClientMapId)||experimentalRuntime.Contains(m.ClientMapId)).ToArray());
         road??=new();experimental=new ReadOnlyDictionary<uint,NewConfiguredWorldRoadNavigationAdapter>(road);
@@ -38,6 +40,14 @@ public sealed class NewConfiguredWorldCatalog
     }
     /// <summary>Snapshot callback permits a verified local cache without copying large asset bundles.</summary>
     public static NewConfiguredWorldCatalog Compile(ReadOnlyMemory<byte> configuration,Func<NewConfiguredMap,byte[]> readNavigation,Func<NewConfiguredMap,byte[]>? readExperimentalNavigation=null,NewConfiguredWorldNavigationUse use=NewConfiguredWorldNavigationUse.NativeOnly,bool semanticIdentity=false)
+        =>CompileCore(configuration,readNavigation,readExperimentalNavigation,use,semanticIdentity,null);
+    /// <summary>Explicit source-contract opt-in only. Does not promote unavailable rows or install resources.</summary>
+    public static NewConfiguredWorldCatalog CompileWithSourceContracts(ReadOnlyMemory<byte> configuration,Func<NewConfiguredMap,byte[]> readNavigation,NewConfiguredMapSourceContracts sourceContracts)
+    {
+        ArgumentNullException.ThrowIfNull(sourceContracts);
+        return CompileCore(configuration,readNavigation,null,NewConfiguredWorldNavigationUse.NativeOnly,true,sourceContracts);
+    }
+    private static NewConfiguredWorldCatalog CompileCore(ReadOnlyMemory<byte> configuration,Func<NewConfiguredMap,byte[]> readNavigation,Func<NewConfiguredMap,byte[]>? readExperimentalNavigation,NewConfiguredWorldNavigationUse use,bool semanticIdentity,NewConfiguredMapSourceContracts? sourceContracts)
     {
         ArgumentNullException.ThrowIfNull(readNavigation);
         if(!Enum.IsDefined(use))throw Bad("navigation_use");
@@ -52,6 +62,7 @@ public sealed class NewConfiguredWorldCatalog
         if(c.Version!=1||c.Profile!=NewConfiguredWorldContract.Profile||c.OriginalGsPairingRecovered||c.MapIdentityPolicy!="NEW-client-resource-namespace-not-original-GS")throw Bad("profile");
         Hex(c.UnityRevision,40);Hex(c.WorlddbSha256,64);
         if(c.Maps is not{Length:>0 and <=NewConfiguredWorldContract.MaximumMaps}||c.Maps.Any(m=>m is null))throw Bad("maps_budget");
+        sourceContracts?.ValidateConfiguration(c);
         var navigationIdentities=new Dictionary<uint,string>();
         var ids=new HashSet<uint>();var runtime=new HashSet<int>();var nav=new Dictionary<uint,NavigationMesh>();var road=new Dictionary<uint,NewConfiguredWorldRoadNavigationAdapter>();var roadRuntime=new HashSet<uint>();
         foreach(var row in c.Maps)
@@ -75,15 +86,18 @@ public sealed class NewConfiguredWorldCatalog
                 continue;
             }
             Hex(row.NavigationSha256,64);
-            if(row.EntryX is not double x||row.EntryZ is not double z||!NewConfiguredWorldContract.Finite(x)||!NewConfiguredWorldContract.Finite(z)||
-                row.EntryPolicy!="NEW-largest-native-polygon-center-v1")throw Bad("entry_policy");
+            if(row.EntryX is not double x||row.EntryZ is not double z||!NewConfiguredWorldContract.Finite(x)||!NewConfiguredWorldContract.Finite(z))throw Bad("entry_policy");
+            if(sourceContracts?.AppliesTo(row.ClientMapId)==true)sourceContracts.ValidateEntry(row);
+            else if(row.EntryPolicy!="NEW-largest-native-polygon-center-v1")throw Bad("entry_policy");
             byte[] supplied=readNavigation(row);
             if(supplied is null||supplied.Length is <1 or >MaximumNavigationBytes)throw Bad("navigation_budget");
             byte[] snapshot=(byte[])supplied.Clone();
             if(snapshot is null||snapshot.Length is <1 or >MaximumNavigationBytes)throw Bad("navigation_pin");
-            using var document=JsonDocument.Parse(NewConfiguredJsonInput.Snapshot(NavigationMesh.DecodePayload(snapshot,true)));var root=document.RootElement;Unique(root);
+            byte[] decoded=NewConfiguredJsonInput.Snapshot(NavigationMesh.DecodePayload(snapshot,true));
+            using var document=JsonDocument.Parse(decoded);var root=document.RootElement;Unique(root);
             var n=root.GetProperty("navigation");var source=n.GetProperty("source");
-            if(root.GetProperty("schemaVersion").GetInt32()!=1||n.GetProperty("kind").GetString()!="unity-native-navmesh-v16"||source.GetProperty("scene").GetString()!=row.SceneIdentity||source.GetProperty("commit").GetString()!=c.UnityRevision)throw Bad("navigation_identity");
+            if(root.GetProperty("schemaVersion").GetInt32()!=1||n.GetProperty("kind").GetString()!="unity-native-navmesh-v16"||source.GetProperty("scene").GetString()!=row.SceneIdentity||source.GetProperty("commit").GetString()!=(sourceContracts?.ResourceRevisionFor(row,c.UnityRevision)??c.UnityRevision))throw Bad("navigation_identity");
+            sourceContracts?.ValidateNavigation(row,decoded,root);
             var mesh=NavigationMesh.FromJson(n);
             if(!mesh.IsNative||!mesh.Contains((float)x,(float)z))throw Bad("entry_not_walkable");
             nav.Add(row.ClientMapId,mesh);
@@ -91,14 +105,16 @@ public sealed class NewConfiguredWorldCatalog
         }
         if(!roadRuntime.SetEquals(NewConfiguredWorldNavigationUseParser.RequiredRoadMapIds(use)))throw Bad("road_test_requires_exact_explicit_selection");
         if(nav.Count==0)throw Bad("no_playable_maps");
-        return new(semanticIdentity?NewConfiguredJsonInput.CatalogIdentity(bytes,use,navigationIdentities):Sha(configuration.ToArray()),c.UnityRevision,c.Maps.OrderBy(m=>m.ClientMapId).ToArray(),nav,road,use,roadRuntime);
+        string identity=semanticIdentity?NewConfiguredJsonInput.CatalogIdentity(bytes,use,navigationIdentities):Sha(configuration.ToArray());
+        if(sourceContracts is not null)identity=sourceContracts.BindCatalogIdentity(identity);
+        return new(identity,c.UnityRevision,c.Maps.OrderBy(m=>m.ClientMapId).ToArray(),nav,road,use,roadRuntime,sourceContracts?.IdentitySha256);
     }
     /// <summary>Additional client bundle/texture closure can only restrict the explicitly selected navigation set, never add maps.</summary>
     public NewConfiguredWorldCatalog WithPlayableRestriction(IReadOnlySet<uint> allowed)
     {
         ArgumentNullException.ThrowIfNull(allowed);
         if(allowed.Any(id=>!navigation.ContainsKey(id)&&!experimentalRuntime.Contains(id)))throw Bad("restriction_cannot_add_maps");
-        return new(IdentitySha256,UnityRevision,Maps.ToArray(),navigation.Where(p=>allowed.Contains(p.Key)).ToDictionary(p=>p.Key,p=>p.Value),experimental.ToDictionary(p=>p.Key,p=>p.Value),NavigationUse,experimentalRuntime.Where(allowed.Contains).ToHashSet());
+        return new(IdentitySha256,UnityRevision,Maps.ToArray(),navigation.Where(p=>allowed.Contains(p.Key)).ToDictionary(p=>p.Key,p=>p.Value),experimental.ToDictionary(p=>p.Key,p=>p.Value),NavigationUse,experimentalRuntime.Where(allowed.Contains).ToHashSet(),MapSourceContractIdentity);
     }
     public NewConfiguredNavigationStatus NavigationStatus(uint id)=>NewConfiguredWorldNavigationPolicy.Describe(rows.TryGetValue(id,out var row)?row:throw Bad("unknown_map"),navigation.ContainsKey(id),experimental.ContainsKey(id),experimentalRuntime.Contains(id));
     // Evaluation alone grants no runtime capability; runtime queries require the separate explicit isolated selection.
