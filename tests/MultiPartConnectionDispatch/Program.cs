@@ -1,11 +1,12 @@
 using System.Net;
+using System.Text.Json;
 using System.Net.Sockets;
 using Jianxia2.Client.Networking;
 using Jianxia2.Client.Business;
 using Jianxia2.Shared;
 using Jianxia2.Shared.ConfiguredWorld;
 int checks=0;void Check(bool b,string n){if(!b)throw new Exception(n);checks++;Console.WriteLine("PASS "+n);}
-async Task Bad(Func<Task> f,string n){try{await f();}catch(Exception e)when(e is IOException or InvalidOperationException or OperationCanceledException){Check(true,n);return;}throw new Exception("expected_rejection_"+n);}
+async Task Bad(Func<Task> f,string n){try{await f();}catch(Exception e)when(e is IOException or InvalidDataException or InvalidOperationException or OperationCanceledException){Check(true,n);return;}throw new Exception("expected_rejection_"+n);}
 async Task Until(Func<bool> test){for(int i=0;i<2000;i++){if(test())return;await Task.Delay(1);}throw new TimeoutException("test_wait");}
 async Task<(TcpListener listener,TcpClient peer)> Open(GameConnection c){var l=new TcpListener(IPAddress.Loopback,0);l.Start();var accept=l.AcceptTcpClientAsync();Check(await c.ConnectAsync("127.0.0.1",((IPEndPoint)l.LocalEndpoint).Port),"actual_connection_open");return(l,await accept);}
 string identity=new('a',64);NewMultiPartSelectionJoin Join()=>new(1,NewMultiPartEquipmentProtocol.Mode,identity,Guid.NewGuid().ToString("N"));
@@ -47,4 +48,36 @@ var unknown=stateClient.CancelAsync(stop.Token);_=await FrameCodec.ReadAsync(pee
 await FrameCodec.WriteAsync(peer3.GetStream(),NewMultiPartEquipmentTransport.Reply,NewMultiPartEquipmentProtocol.EncodeReply(new(1,NewMultiPartEquipmentProtocol.Mode,1,NewMultiPartReplyCode.OutcomeUnknown,Guid.Empty,0,null)),stop.Token);await Until(()=>!connection.Incoming.IsEmpty);Drain(connection,stateDispatch);
 Check(!await unknown&&stateClient.OutcomeUnknown&&stateClient.NeedsResync&&stateClient.State is null&&stateClient.IsClosed,"explicit_unknown_survives_terminal_dispatch_without_false_success");
 Check(!stateClient.CanConfirm,"retired_dispatched_state_cannot_confirm");
+// Formal client lobby state hands the single real socket to the equipment state once.
+async Task<(NewNamedLobbyWireClient lobby,object lease,NewNamedLobbyHandoff handoff)> LobbySelected(TcpClient server)
+{
+ object lease=new();var writes=new List<Task>();var lobby=new NewNamedLobbyWireClient((owner,r)=>{Check(ReferenceEquals(owner,lease),"lobby_write_bound_to_owner");writes.Add(connection.SendPacketAsync(new Packet(NewOrdinaryCharacterLobbyProtocol.Request,JsonSerializer.SerializeToUtf8Bytes(r,NewConfiguredWorldContract.Json)),stop.Token));});
+ string session=Guid.NewGuid().ToString("N");var listing=new NewCharacterDirectoryListing(selection.DirectoryId,1,[selection.Character]);
+ async Task Admit(NewCharacterLobbyResult result)
+ {
+  await FrameCodec.WriteJsonAsync(server.GetStream(),NewOrdinaryCharacterLobbyProtocol.Result,result,stop.Token);await Until(()=>!connection.Incoming.IsEmpty);
+  ConnectionReceiveDispatcher.Drain(connection,()=>true,p=>Check(p.Opcode==NewOrdinaryCharacterLobbyProtocol.Result&&lobby.Admit(lease,p.Payload),"actual_lobby_reply_admitted_on_single_reader"),()=>throw new IOException());
+ }
+ lobby.Authenticate(lease,new string('f',64));await Task.WhenAll(writes);var authPacket=await FrameCodec.ReadAsync(server.GetStream(),stop.Token);var auth=NewOrdinaryCharacterLobbyProtocol.Decode(authPacket!.Payload);
+ await Admit(new(1,NewOrdinaryCharacterLobbyProtocol.Mode,auth.RequestId,auth.Operation,true,"authenticated",session,listing));
+ lobby.State.Selector.RequestSelect(lobby.State.Selector.Current!,selection.Character.SlotId);await Task.WhenAll(writes);var selectPacket=await FrameCodec.ReadAsync(server.GetStream(),stop.Token);var select=NewOrdinaryCharacterLobbyProtocol.Decode(selectPacket!.Payload);
+ await Admit(new(1,NewOrdinaryCharacterLobbyProtocol.Mode,select.RequestId,select.Operation,true,"selected_awaiting_gameplay_join",session,Selection:selection));
+ return(lobby,lease,lobby.AwaitingGameplay!);
+}
+var(fourth,peer4)=await Open(connection);using var listener4=fourth;using var scope4=peer4;var(lobby,owner,handoff)=await LobbySelected(peer4);using var bridgeDispatch=new NewMultiPartConnectionDispatch(connection,()=>true,owner);
+await Bad(()=>NewMultiPartSelectedClient.JoinLobbyDispatchedAsync(lobby,new object(),handoff,bridgeDispatch,identity,stop.Token),"bridge_rejects_foreign_transport_binding_before_consuming");
+var bridge=NewMultiPartSelectedClient.JoinLobbyDispatchedAsync(lobby,owner,handoff,bridgeDispatch,identity,stop.Token);
+var bridgePacket=await FrameCodec.ReadAsync(peer4.GetStream(),stop.Token);Check(bridgePacket?.Opcode==NewMultiPartEquipmentTransport.Join&&NewMultiPartEquipmentProtocol.DecodeJoin(bridgePacket.Payload).SelectionId==handoff.SelectionId,"bridge_sends_exact_handoff_join_once");
+await Bad(()=>NewMultiPartSelectedClient.JoinLobbyDispatchedAsync(lobby,owner,handoff,bridgeDispatch,identity,stop.Token),"duplicate_bridge_call_cannot_resend_or_retire_first");
+Check(!peer4.GetStream().DataAvailable&&!bridgeDispatch.IsClosed,"duplicate_bridge_has_no_network_or_retirement_effect");
+await FrameCodec.WriteAsync(peer4.GetStream(),NewMultiPartEquipmentTransport.JoinReply,Joined(),stop.Token);await Until(()=>!connection.Incoming.IsEmpty);Drain(connection,bridgeDispatch);using var bridgeClient=await bridge;
+Check(lobby.EnteredMultiPart&&!lobby.EnteredWorld&&bridgeClient.State?.CharacterId==handoff.Character.CharacterId,"lobby_and_state_admitted_once_without_normal_world_capabilities");
+Check(!peer4.GetStream().DataAvailable,"state_creation_does_not_issue_second_join");
+await Bad(()=>NewMultiPartSelectedClient.JoinLobbyDispatchedAsync(lobby,owner,handoff,bridgeDispatch,identity,stop.Token),"consumed_handoff_cannot_create_second_state");Check(!bridgeClient.IsClosed&&!peer4.GetStream().DataAvailable,"duplicate_after_success_does_not_retire_live_client");
+lobby.Disconnect(owner);bridgeClient.Dispose();Check(bridgeDispatch.IsClosed,"bridge_client_disposal_retires_transport_adapter");
+// A newer lobby retirement between send and reply must not publish a new client.
+var(fifth,peer5)=await Open(connection);using var listener5=fifth;using var scope5=peer5;var(lateLobby,lateOwner,lateHandoff)=await LobbySelected(peer5);using var lateDispatch=new NewMultiPartConnectionDispatch(connection,()=>true,lateOwner);
+var lateBridge=NewMultiPartSelectedClient.JoinLobbyDispatchedAsync(lateLobby,lateOwner,lateHandoff,lateDispatch,identity,stop.Token);_=await FrameCodec.ReadAsync(peer5.GetStream(),stop.Token);lateLobby.Disconnect(lateOwner);
+await FrameCodec.WriteAsync(peer5.GetStream(),NewMultiPartEquipmentTransport.JoinReply,Joined(),stop.Token);await Until(()=>!connection.Incoming.IsEmpty);Drain(connection,lateDispatch);
+await Bad(async()=>_=await lateBridge,"late_join_after_lobby_retirement_cannot_publish_state");Check(lateDispatch.IsClosed&&!lateLobby.EnteredMultiPart,"late_bridge_retires_only_old_owner");
 Console.WriteLine($"MULTIPART_CONNECTION_DISPATCH {checks} PASS; real loopback GameConnection reader and dispatch, no Host/GameUi activation");

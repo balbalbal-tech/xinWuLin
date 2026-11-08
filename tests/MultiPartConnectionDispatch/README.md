@@ -56,3 +56,29 @@ state adoption and terminal OutcomeUnknown preservation. The earlier 44-check
 receiver regression remains historical evidence from the preceding commit;
 receiver code did not change in this follow-up. Actual Godot/Store integration
 is recorded separately in tests/MultiPartBagNative.
+
+### Formal lobby handoff to state (explicit, not mounted by default)
+
+`JoinLobbyDispatchedAsync` consumes the already-admitted NewNamedLobbyHandoff,
+sends the exact selection Join once through the dispatcher, validates the reply
+and same character, completes the lobby's multipart admission, and constructs
+the existing equipment state without another Join/read. The dispatcher must have
+been bound at construction to that exact lobby transport-lease object. The caller
+must use the same GameConnection as its existing generation-fenced lobby sender
+and keep its exact-owner active predicate and sole Drain running.
+
+A wrong lease or repeated handoff fails before consumption/network effects and
+does not retire the first live client. A failure after consumption retires the
+old lobby/adapter; the old lease cannot disconnect a newer lobby owner. Socket
+currentness is checked again before publishing state. Dispatched clients now
+also report closed when their captured connection generation is no longer current.
+
+The joint component now has 53 passing checks, including real TCP lobby request/
+response framing with actual lobby state/codec, duplicate calls both in flight
+and after success, foreign ownership and selection retirement before Join reply.
+The loopback peer constructs protocol fixtures: this is not a production lobby
+Host/authentication or Store integration claim. The prior native/Store evidence
+is historical and was not rerun in this slice. Default startup, GameUi and old
+saves remain unchanged. A first run correctly threw on a retired handoff; its
+negative-test exception filter omitted InvalidDataException. Only that filter
+was fixed before rerunning under the same unchanged guard.

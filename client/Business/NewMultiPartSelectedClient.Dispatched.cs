@@ -11,8 +11,8 @@ public sealed partial class NewMultiPartSelectedClient
   {
    var bytes=await dispatch.JoinAsync(new(1,NewMultiPartEquipmentProtocol.Mode,sessionIdentity,selection.SelectionId),cancellation);
    var state=AdmitJoin(bytes,selection,sessionIdentity);
-   if(dispatch.IsClosed)throw new IOException("multipart_client_dispatch_retired");
-   return new(state,milliseconds??(()=>Environment.TickCount64),dispatch.RequestAsync,dispatch.Dispose,()=>dispatch.IsClosed);
+   if(!dispatch.IsCurrentSession)throw new IOException("multipart_client_dispatch_retired");
+   return new(state,milliseconds??(()=>Environment.TickCount64),dispatch.RequestAsync,dispatch.Dispose,()=>!dispatch.IsCurrentSession);
   }
   catch{dispatch.Dispose();throw;}
  }
