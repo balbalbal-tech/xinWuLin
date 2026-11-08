@@ -1,0 +1,79 @@
+{
+  "scope": "NPC status packet flag mutation and region code inputs; refresh body dependency remains bounded",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x4d48e2",
+      "end_exclusive": "0x4d4906",
+      "bytes": 36,
+      "sha256": "31692a1a011085ce3e8f3bdd701cc9386aed0c58722cb99b3ecd0c5d1f9f36ca",
+      "fde_verified": true,
+      "evidence": "../npc-status-packet-inputs-20261108/4d48e2.asm"
+    },
+    {
+      "entry": "0x5a9398",
+      "end_exclusive": "0x5a94c2",
+      "bytes": 298,
+      "sha256": "4f7f2d15947645eb101c619c0f5de2227b2e1939d8e4bdee47b60af284424ecc",
+      "fde_verified": true,
+      "evidence": "../npc-status-packet-inputs-20261108/5a9398.asm"
+    },
+    {
+      "entry": "0x5cdbf8",
+      "end_exclusive": "0x5cdc0c",
+      "bytes": 20,
+      "sha256": "f8608d9e849941ca13a271c4e7ba0721f93eb1c0d511eb546f6259e83441e2dd",
+      "fde_verified": true,
+      "evidence": "../npc-status-packet-inputs-20261108/5cdbf8.asm"
+    },
+    {
+      "entry": "0x5d0d24",
+      "end_exclusive": "0x5d0dfc",
+      "bytes": 216,
+      "sha256": "058a7d862ebfd32e733112fdc43c15ea71380c2af40f8ef7ddbce2d4914576eb",
+      "fde_verified": true,
+      "evidence": "../npc-status-packet-inputs-20261108/5d0d24.asm"
+    },
+    {
+      "entry": "0x4b9eee",
+      "end_exclusive": "0x4b9f07",
+      "bytes": 25,
+      "sha256": "b8ceebe53189398827fd4d21d93fad7faea2d1bc6d2aa5680005a14a716897f8",
+      "fde_verified": true,
+      "evidence": "../npc-status-packet-inputs-20261108/4b9eee.asm"
+    },
+    {
+      "entry": "0x5ffbe0",
+      "end_exclusive": "0x5ffc3d",
+      "bytes": 93,
+      "sha256": "8df7d8ed5a4116cd5bfd570be74eb752478239fb67921cf13b14cb0393bf621b",
+      "fde_verified": true,
+      "evidence": "../npc-status-packet-inputs-20261108/5ffbe0.asm"
+    },
+    {
+      "entry": "0x6cf6ca",
+      "end_exclusive": "0x6cf71b",
+      "bytes": 81,
+      "sha256": "9d1f55f449a304b2199affea69c02634e1ed0285309758e8a294c76dd2b9d5fb",
+      "fde_verified": true,
+      "evidence": "../npc-status-packet-inputs-20261108/6cf6ca.asm"
+    },
+    {
+      "entry": "0x609580",
+      "end_exclusive": "0x609af9",
+      "bytes": 1401,
+      "sha256": "db2bd16c8517f2ab524ef68206e08427d9a829197f2121a3e0c36f2a789dc1d2",
+      "fde_verified": true,
+      "evidence": "../npc-status-packet-inputs-20261108/609580.asm"
+    },
+    {
+      "entry": "0x4d483a",
+      "end_exclusive": "0x4d4854",
+      "bytes": 26,
+      "sha256": "82885a8e06e02d61f0d929ff2d18eafde4cb5070e638e99f966669fd8a718ef4",
+      "fde_verified": true,
+      "evidence": "../npc-status-packet-inputs-20261108/4d483a.asm"
+    }
+  ],
+  "status": "PASS"
+}
