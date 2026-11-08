@@ -1,0 +1,66 @@
+{
+  "scope": "Object template copy, kind-index lookup and lifetime initialization; not full template resource loading",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x7b9cb0",
+      "end_exclusive": "0x7b9e5a",
+      "bytes": 426,
+      "sha256": "1edae8780a00f3c4e09de5ca2e68d57e11b559fca4a950db34b6b6f5df5c9da8",
+      "fde_verified": true,
+      "evidence": "../drop-template-kind-lifetime-20261108/7b9cb0.asm"
+    },
+    {
+      "entry": "0x7bfdee",
+      "end_exclusive": "0x7bfe10",
+      "bytes": 34,
+      "sha256": "21516316a66f5872fe082167f025f4e9310d5951d893d72f8841b88fcf078dce",
+      "fde_verified": true,
+      "evidence": "../drop-template-kind-lifetime-20261108/7bfdee.asm"
+    },
+    {
+      "entry": "0x7bfe10",
+      "end_exclusive": "0x7bfe25",
+      "bytes": 21,
+      "sha256": "83736b72a7cd0643225bd87000f16b50a78de2e22734a805e7549664ccb44943",
+      "fde_verified": true,
+      "evidence": "../drop-template-kind-lifetime-20261108/7bfe10.asm"
+    }
+  ],
+  "status": "PASS",
+  "rechecked_existing_functions": [
+    {
+      "entry": "0x7b2102",
+      "bytes": 831,
+      "sha256": "1b7a320f6de2ef6dba5a28e74c22e852ef9fafb275335c3e8b7ea73f6834bf8f",
+      "evidence": "../drop-pool-region-internals-20261108/7b2102.asm"
+    },
+    {
+      "entry": "0x7aae08",
+      "bytes": 456,
+      "sha256": "14efec0d20fd2ca9fd22f3196ae0b630744849c92af63cc6f2f69f4ab116a308",
+      "evidence": "../drop-expiry-message-production-20261108/7aae08.asm"
+    }
+  ],
+  "data": {
+    "symbol": "g_dwObjKindNum",
+    "address": "0x1e966c0",
+    "got": "0x1e8a538",
+    "bytes": 44,
+    "file": "kind-values.bin",
+    "sha256": "3969d8fd76e625fde0f5fc8c16f5ddb9eff5f0eca25a6b16b187a160c1fb6db4",
+    "decoded": [
+      1332765005,
+      7892802,
+      1835365449,
+      1701736269,
+      1886351180,
+      1684955474,
+      1751607628,
+      1919905604,
+      1885434452,
+      1886351952,
+      1953718991
+    ]
+  }
+}
