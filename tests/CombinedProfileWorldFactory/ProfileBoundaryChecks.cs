@@ -78,6 +78,7 @@ internal static class ProfileBoundaryChecks
   Reject(()=>reader.Open(Path.Combine(root16,"aggregate"),creation),"read18_factory_rejects_actual16");
   using(var cold=reader.Open(root18,creation))Check(!cold.Read().EquipmentEnabled&&cold.Read().StoreRevision==0,"read18_existing_actual_root_no_capability");
   checks+=RebindAuthenticationChecks.Run(reader,root18,creation);
+  checks+=RebindTcpChecks.Run(reader,root18,creation).GetAwaiter().GetResult();
   Console.WriteLine($"EQUIPMENT_REBIND_PROFILE_BOUNDARY {checks} PASS; actual roots, no18 gameplay factory or equipment grant");
  }
 }
