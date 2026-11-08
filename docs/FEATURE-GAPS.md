@@ -138,3 +138,27 @@
 当前OrdinaryStorageState中的Unlocked与OrdinaryStoragePolicy的279进度准入相对应，不应推断为上述密码认证状态。OrdinaryStorage界面将密码子窗与$bank隐藏、输入框不可编辑。恢复前须分别明确仓库资格、锁状态、服务端授权及生命周期；禁止为使界面可用而默认接受任意密码或将锁图标改成成功。本批未读取、写入、传送或保存任何实际密码，也未执行任何锁状态变更。
 
 本批 [仓库静态证据](feature-gaps/storage-boundaries-20261108.json) 核验3份来源blob、6个Bank发送函数及NEW容量/准入/界面边界。未跑存取、货币、密码、GS或GUI测试；既有历史验收保持原范围。
+
+## 第六批：商店预览、计价与回购事务
+
+只补来源及验收边界，不修改商品、价格、货币、交易或NPC入口。
+
+### FG-SHOP-001：原发送路径与只读预览不是同一能力
+
+原 [GameSession](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1572-L1639) 的NpcShopBuyItem使用499并传npcGuid/shopItemId/buyCount，NpcShopSell使用497并传npcGuid/itemSlotType/itemSlot/itemCount，NpcShopBuyBack使用498并传npcGuid/index；三者都在异步整数结果为0后触发UPDATA_CHEQUE及回调。NpcShopGetSoldItems使用500，逐条解析返回的物品文本。它们证明客户端存在发送与响应处理，不证明当前服务端已接受或原版事务已复现。
+
+当前 [SourceFixedShopPreviewWire](../shared/SourceWorld/SourceFixedShopPreviewWire.cs) 明确是NEW只读协议2990–2994，页面CanTransact恒为false；[目录](../server-business/Online/SourceFixedShopPreviewCatalog.cs) 明确没有物品分配、Lua、事务或实时目标权限。[生产预览处理](../server-business/Online/BusinessServer.SourceFixedShopPreview.cs) 对目标归属、生命周期、选择域与接触距离做校验，但这些保护只读预览，不能被解释为开放原交易。关闭条件须另行恢复并验证权威货单、货币、物品归属、容量、持久化及重复请求处理，不能只解除按钮禁用。
+
+### FG-SHOP-002：回购显示价不是服务端扣款依据
+
+原 [NpcBackBuyForm](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NpcBackBuyForm.cs) 把物品数量同时传作数量上下界，以100000作为BuyData的basePrice，以itemSellPrice作为singlePrice。原 [BuyCostForm](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/BuyCostForm.cs) 显示basePrice + singlePrice × 当前数量。确认回调仅在count非0时调用NpcShopBuyBack，网络请求传商人GUID和slot.nIndex，不发送这个显示金额或count。
+
+因此不能把100000直接定为当前服务端回购手续费，也不能假设界面数量可改变服务端回购数量。关闭条件须补原服务器列表索引绑定、过期/重排、物品数量和实际计价证据，验证同一玩家不同商人、出售后列表变化、连续回购及断线重试。当前 [OriginalShopPresentationView](../client/UI/OriginalShopPresentationView.cs) 已写明“回购记录尚未接入”和“空布局不代表没有已售物品”，不应把空布局当零条真实记录。
+
+### FG-SHOP-003：保留已证明的Sale来源，不倒退为原始表缺失
+
+[既有来源契约](OriginalShopPresentation/SOURCE_CONTRACT.md) 已明确较晚的buysell/goods恢复及Sale30静态索引、空数量默认1证据，较早“缺少buysell”的说法仅属历史。本批不重新执行该原件证明，也不重报其旧行数为本轮测试；更不能把本批新增差距写成上述原始输入仍完全缺失。
+
+同一契约仍区分客户端uiType筛选与GS Sale编号，且实际扣款、完整物品构造和服务端OpenForm映射没有因此获准。当前OriginalShopPresentationView的确认按钮仍为OriginalShopTransactionBlocked并禁用。原表、布局、静态Sale关系与交易端到端验收必须分别关闭，避免用只读界面完成度代替经济系统完成度。
+
+本批 [商店静态证据](feature-gaps/shop-boundaries-20261108.json) 验证3份来源blob、4个发送函数、回购显示参数及当前只读边界。未购买、出售、回购或执行GS/GUI测试。
