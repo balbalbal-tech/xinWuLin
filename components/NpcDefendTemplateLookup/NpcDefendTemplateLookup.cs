@@ -7,8 +7,17 @@ public sealed class NpcDefendTemplateLookup
     public NpcDefendTemplateLookup(IEnumerable<KeyValuePair<uint,byte>> observed,byte observedFallback4C)
     {
         fallback4C=observedFallback4C;
-        foreach(var entry in observed)if(!fields.TryAdd(entry.Key,entry.Value))throw new ArgumentException("Duplicate observed keys require unresolved native insertion policy.");
+        foreach(var entry in observed)if(!fields.TryAdd(entry.Key,entry.Value))throw new ArgumentException("Duplicate keys cannot describe a complete observed map snapshot.");
     }
+    // Reached loader insertion after a row's parsing/key production succeeded.
+    // Existing keys retain the old payload, including a different defense byte.
+    public bool InsertReachedParsedTemplate(ReadOnlySpan<byte> name,int parsedDefenseColumn3)
+    {
+        if(name.IsEmpty||name[0]==0)throw new ArgumentException("Empty-name rows cannot reach loader insertion.");
+        uint key=NameKey(name);
+        return fields.TryAdd(key,unchecked((byte)parsedDefenseColumn3));
+    }
+    public int Count=>fields.Count;
     public byte ReadDefendField(uint npc1380)=>fields.TryGetValue(npc1380,out byte value)?value:fallback4C;
     // Loader's mode0 path only. Input is original encoded bytes, not Unicode text.
     public static uint NameKey(ReadOnlySpan<byte> encodedName)

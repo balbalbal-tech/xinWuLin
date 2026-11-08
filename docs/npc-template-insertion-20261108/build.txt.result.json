@@ -1,0 +1,19 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.26,
+  "peak_group_rss_kib": 301580,
+  "peak_process_rss_kib": 158380,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/NpcTemplateInsertion/NpcTemplateInsertion.csproj",
+    "-c",
+    "Release",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false",
+    "--",
+    "docs/npc-template-name-key-20261108/names.json"
+  ]
+}
