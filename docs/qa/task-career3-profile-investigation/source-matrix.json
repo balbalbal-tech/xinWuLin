@@ -1,0 +1,208 @@
+{
+  "source": "config/new-configured-world/talk-kill-source-deployment.v1.json",
+  "sha256": "d809a8a6b4c4d9583cace377285d5efc88294ecbf66bfae7794725abb5d1a7c4",
+  "quests": [
+    {
+      "questId": 1204,
+      "sourceSha256": "4e36767a93789c4d8ee8530bb8699b30223c6f67e74d1a50fac28a60e0359f35",
+      "careerMask": 4,
+      "prerequisiteIds": null,
+      "conditions": [
+        {
+          "conditionArgs": [
+            4,
+            1204200
+          ],
+          "conditionFlags": [
+            false,
+            false
+          ],
+          "conditionIds": [
+            1003
+          ],
+          "conditionNum": 1,
+          "conditionType": 1,
+          "forNavInfo": {
+            "objID": 0,
+            "objType": 0
+          }
+        }
+      ],
+      "reward": [
+        {
+          "chance": 0.0,
+          "chequeType": 1,
+          "chequeValue": 70,
+          "isExtra": false
+        }
+      ],
+      "beforeDialogue": [
+        1204100,
+        0,
+        0,
+        0,
+        0
+      ],
+      "afterDialogue": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "killTargetCount": 0
+    },
+    {
+      "questId": 1205,
+      "sourceSha256": "0514b7a0a9155f6bfdf1f2b5e4a128556bc6e1c265d7a27e702e78cb00d333df",
+      "careerMask": 4,
+      "prerequisiteIds": [
+        1204
+      ],
+      "conditions": [
+        {
+          "conditionArgs": [
+            4
+          ],
+          "conditionFlags": [
+            false,
+            false
+          ],
+          "conditionIds": [
+            1087
+          ],
+          "conditionNum": 3,
+          "conditionType": 2,
+          "forNavInfo": {
+            "objID": 0,
+            "objType": 0
+          }
+        }
+      ],
+      "reward": [
+        {
+          "chance": 0.0,
+          "chequeType": 1,
+          "chequeValue": 200,
+          "isExtra": false
+        }
+      ],
+      "beforeDialogue": [
+        1205100,
+        0,
+        0,
+        0,
+        0
+      ],
+      "afterDialogue": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "killTargetCount": 210
+    },
+    {
+      "questId": 1207,
+      "sourceSha256": "2ea719e5a755cc1f1c5e858fd5b70cbab9cd94c6e0b11c892d9b8a522a98064c",
+      "careerMask": 8,
+      "prerequisiteIds": null,
+      "conditions": [
+        {
+          "conditionArgs": [
+            4,
+            1207200
+          ],
+          "conditionFlags": [
+            false,
+            false
+          ],
+          "conditionIds": [
+            1004
+          ],
+          "conditionNum": 1,
+          "conditionType": 1,
+          "forNavInfo": {
+            "objID": 0,
+            "objType": 0
+          }
+        }
+      ],
+      "reward": [
+        {
+          "chance": 0.0,
+          "chequeType": 1,
+          "chequeValue": 70,
+          "isExtra": false
+        }
+      ],
+      "beforeDialogue": [
+        1207100,
+        0,
+        0,
+        0,
+        0
+      ],
+      "afterDialogue": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "killTargetCount": 0
+    },
+    {
+      "questId": 1208,
+      "sourceSha256": "b729a7cbdf28aa741a34073428ca08cc6b429dedd8b8bee99c138c52188412d4",
+      "careerMask": 8,
+      "prerequisiteIds": [
+        1207
+      ],
+      "conditions": [
+        {
+          "conditionArgs": [
+            4
+          ],
+          "conditionFlags": [
+            false,
+            false
+          ],
+          "conditionIds": [
+            1087
+          ],
+          "conditionNum": 3,
+          "conditionType": 2,
+          "forNavInfo": {
+            "objID": 0,
+            "objType": 0
+          }
+        }
+      ],
+      "reward": [
+        {
+          "chance": 0.0,
+          "chequeType": 1,
+          "chequeValue": 200,
+          "isExtra": false
+        }
+      ],
+      "beforeDialogue": [
+        1208100,
+        0,
+        0,
+        0,
+        0
+      ],
+      "afterDialogue": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "killTargetCount": 210
+    }
+  ]
+}
