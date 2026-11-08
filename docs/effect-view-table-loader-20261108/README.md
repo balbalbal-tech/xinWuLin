@@ -1,0 +1,11 @@
+# Original view table into notification owner
+
+Successful 6bed0e load at 6bff01..6c000d reads `settings/skill/skill_views.txt`. The fixed gs resource is preserved byte-for-byte (Git blob 6a1cea7b7ea2d0cc0daa4554d35ccbaf8afbb5cb, 4928 bytes). Existing verified raw KTab indexing and integer/default behavior now feed the actual EffectViewNotification owner.
+
+The native loop always reads 164 rows and six columns, API indices row+2/column+2. It ignores header and label column, supplies integer default0, ignores reader status, and stores low16 bits. Raw parser indices are zero based. The source has 227 data rows: the last 63 are intentionally NOT loaded. Empty/short cells become default0; this is established from this caller, not a universal KTab default. Successful original xx_config.ini Switch0 initialization supports the raw source domain; the API still rejects conversionRequired=true. File open failure is not simulated as an empty successful load. A caller must supply successfully loaded bytes.
+
+Real binding boundary was also checked: 5ffb94 first calls 4b9eee, which tests NPC+138 mask0x200, NOT NPC kind5. Only then it reads NPC+13C and calls global12A9E0's 4d4f3c lookup. The notification's recipient+2FC belongs to the returned object, not automatically to the original NPC or a pool index. That pool/identity producer is not restored here, so no fabricated live NPC adapter is installed.
+
+Tests compare all984 cells against an independent raw-source parser and pass all positive source IDs through the actual notification selection/packet component. Family classification and recipient/transport callback remain synthetic. Synthetic tests additionally cover WORD truncation, defaults, leading numeric prefixes, short rows and rejection of conversion. No Host/Client full build or network delivery is claimed; no frozen files changed.
+
+Validation: 2642 source/loader/notification checks passed in3.26s; previous1068 notification checks passed in3.01s, unchanged120s/1024MiB/768MiB guards with no trigger. The loaded984 slots contain336 distinct nonzero skill IDs; skill695 is absent, so this fixed table produces NO70f7a0 notification for695. All336 positive IDs produced one row notification each in the callback test. This does not disable the independent post-loop command/rule calls.

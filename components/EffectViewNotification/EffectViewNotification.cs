@@ -1,7 +1,7 @@
 using System.Buffers.Binary;
 namespace Jianxia2.SourceComponents;
 // Explicit observed BSS owner; loading g_ViewStateSkillId is NOT implemented.
-public sealed class EffectViewNotification
+public sealed partial class EffectViewNotification
 {
     private readonly ushort[] slots;
     public EffectViewNotification(ReadOnlySpan<ushort> completeObservedSlots)
