@@ -1097,3 +1097,21 @@ Add的+1F7C写入不能类推为Remove也会写；本次Remove完整函数没有
 当前MovementOccupancy明确不支持mode3，这一限制应继续保留到真实写入者、对象身份和所有权得到证实。若现代owner选择防止覆盖、核对代次或限定不重叠，应标为NEW约束；不要把byte计数、集合或身份安全删除冒称原mode3算法。即使补齐这个DWORD层，候选过滤、rand选择及后续效果仍各有独立门。
 
 [三函数来源pin](feature-gaps/region-owner-footprint-20261108/SOURCE_PINS.json) 共6423字节匹配原ELF/FDE，全部复用已保留证据。未执行mode3、生成NPC、修改占用或运行原GS；共享给技能路线的是准确的未接入边界。
+
+## 第五十二批：type4创建占用与移动占用不能只按kind统一
+
+### FG-NPCOCC-001：创建有候选查询分流，移动重新选mode
+
+完整 [4ca9f6](feature-gaps/npc-occupancy-lifecycle-20261108/4ca9f6.asm) 在位置与region资格门之后先于4cad05调用6ceffc加入成员，再读新对象+15C。非4走4cb232的Add(mode0,value0)；等于4则进入一串6d22aa查询。查询非空会短路至4cb130，最终走4cb1d9的Add(mode0,value0)，随后写对象+1354=1；这些查询均空则走4cb17d的Add(mode2,value0)，随后写+1354=0。三处Add返回值均未作为随后返回对象指针的成功门。
+
+这不是只看+1170是否空的九格容量测试。6d22aa是前批已核实的候选筛选/选择函数；不能替换成“任意非零byte即有人”。本批不把+1354命名为永久碰撞开关，也没有证明整个对象后续生命周期只由这一个字段决定。
+
+完整 [5ffd94](reverse/gs-ai/phase2/payload/evidence/5ffd94.asm) 在本次移动通过其前置后，于5fff68以0x400查询5d6ebe；结果为0才执行旧格Remove。Remove的mode在5fff82重新由解析得到的NPC根+15C选择：4为2，其余0，未读取+1354。位置更新后6002b9再次查询0x400，允许时6002cb重新按kind选mode并于60033c调用新格Add。不能缓存一次flag/kind替代所有原读取，也不能把首次创建选择的mode直接当移动mode。
+
+### FG-NPCOCC-002：成员、计数与动作结果是不同资格
+
+已有 [MovementOccupancy说明](../server/GS/MovementOccupancy/README.md) 明确记录type4创建/移动差异并阻止live type4激活，本批补齐完整创建FDE及可复核分支依据，不宣称这个缺口已修复。原叶子会饱和或拒绝中心写入，而上述调用处不据返回值撤销成员资格；不能把成员存在等同于完整足迹成功登记。
+
+后续接入应先证明同一真实region owner、对象身份和实际生命周期路径，并继续区分普通Ready、完整创建和移动。不能借本批静态证据重新执行冻结构造/追击入口，也不能把独立overlay组件或shadow移动结果注册为第二份权威占用。若限定有限类型或加入事务/一致性门，应明确为NEW边界而非声称原调用链已有这些保证。
+
+[两函数来源pin](feature-gaps/npc-occupancy-lifecycle-20261108/SOURCE_PINS.json) 共4173字节逐字节匹配原ELF与完整FDE。只读静态对照，无原GS执行、运行接入、构建或NPC创建；已与技能路线共享。
