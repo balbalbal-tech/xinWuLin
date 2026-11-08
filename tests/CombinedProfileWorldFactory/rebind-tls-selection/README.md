@@ -1,0 +1,13 @@
+# Optional schema18 TLS read login and selection
+
+Fixed parent f688f4e24 includes NPC e1156f42 evidence and unchanged schema18 production8641. No Store, manifest, default Host or old profile is changed.
+
+The explicit entry accepts only an already-authenticated, encrypted **server** SslStream. It has no cleartext fallback and does not configure or bypass certificate validation. Trusted composition must supply a trusted certificate policy and an actual single-root read gate with its credential digest. The client cannot provide a root path, create an account or persist credentials.
+
+63140/63141 carry a bounded canonical login request and immutable selected-root acknowledgement. Identity, credential and actual character/root hash must match. The request's byte buffer is zeroed after use, errors do not contain payload data, and credentials are never logged. The route hands the same encrypted stream to the single-reader descriptor route. Failed login, duplicate handshake, EOF or cancellation closes the owned gate/stream; no equipment or task authority is created.
+
+This is real encrypted network credential verification and single-root selection, not merely a local pre-authenticated fixture. It remains an explicitly composed test entry: no account directory, certificate provisioning/rotation, default lobby handler, gameplay WorldSave, map Join, task action or backpack mutation is connected. Future deployment must provide a production TLS certificate and secure account-to-root composition. It cannot be attached as a second receiver on an existing GameConnection.
+
+Tests create an ephemeral in-memory RSA self-signed certificate and trust only its exact SHA256 certificate pin on the loopback client. No trust store, certificate file, OS security setting or saved credential is changed. Five actual TCP/TLS connections test correct login/read handoff, wrong credential, foreign root, wrong identity and wrong opcode; a cleartext stream is rejected before any credential read. Successful login still advertises equipment/task execution disabled. Closing or failing releases the actual Store, and cold roots remain identical. Existing local/read TCP checks are rerun.
+
+Validation:144 checks passed (25 new TLS/login checks plus119 existing profile/local-auth/read-TCP checks),13.29s exit0, no guard trigger. Group peak660008KiB/process479488KiB under unchanged120s/1024MiB/768MiB guard and runtime lock. All new route/codec/test source plus actual Store/Core compiled. No full Host/Client or visual UI was run; ephemeral certificates and fixture credentials were not saved to the repository.
