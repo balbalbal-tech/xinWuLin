@@ -1,4 +1,44 @@
-# 原版差距：普通地图目录与传送入口
+# FEATURE-GAPS：原版差距与已发布候选导航
+
+更新于2026-11-08。本索引只汇总本轮独立审计，不是全项目完成度清单。普通入口的固定main基线为 `b40e2c87871573553ad2340f415fc12a3b67d7a2`；更新前只读远端核对main仍为此SHA。下列六项审计已发布在 `cloud/map-entry-reachability-audit-20261108`，不改变生产代码，也未合入main。每项链接固定审计提交，旧报告的分支快照与测试范围不会自动随新代码更新。
+
+## 如何判读可用状态
+
+- **组件**：源码、配置、纯模型或独立算法存在；没有足够证据说明普通玩家路径会调用它。
+- **optional fixture / 可选入口**：可选生产API或独立真实TLS/native fixture有证据；只能按其报告限定的构建、入口、协议与测试范围认定，不等于默认BAT入口已接通。
+- **真实普通入口**：从普通启动、客户端分派到Host消费的代码链已追踪。这里的静态可达仍不等于本轮实际游玩验收；运行证据必须另列构建、条件、步骤及结果。
+
+未合main不等于全项目尚无实现；远端有代码也不等于玩家已可用。候选中已有的反馈、装备claim、任务unified应先评估接入与回归，避免重复恢复。下列链接是定位证据，不是自动集成或发布许可。
+
+## 六项可追溯审计
+
+1. **地图目录与传送**：[本树报告](map-entry-reachability-20261108/README.md) · [发布时报告](https://github.com/balbalbal-tech/xinWuLin/blob/50ffb816678e77df4b6bbb77f28af8067473d718/docs/map-entry-reachability-20261108/README.md)。普通入口代码链已定位；31张候选、37条候选配对不是实际通行验收。
+
+2. **普通技能入口**：[本树报告](ordinary-skill-entry-audit-20261108/README.md) · [发布时报告](https://github.com/balbalbal-tech/xinWuLin/blob/8c2955b7cd87511c8d6ee200b84435a93c6696ff/docs/ordinary-skill-entry-audit-20261108/README.md)。来源配置与有界伤害算术已存在；普通Attack无SkillId/Level，不能以配置数代替技能可玩。
+
+3. **Host身份、时钟与生命周期**：[本树报告](ordinary-npc-adapter-boundaries-20261108/README.md) · [发布时报告](https://github.com/balbalbal-tech/xinWuLin/blob/727f109fe66fef97883b4500847974ec98f5e594/docs/ordinary-npc-adapter-boundaries-20261108/README.md)。普通Host已有身份和代际边界；原生组件映射仍需逐项证明，不可直接套frame/index。
+
+4. **任务、装备与地图接入**：[本树报告](published-entry-seams-20261108/README.md) · [发布时报告](https://github.com/balbalbal-tech/xinWuLin/blob/e68ac665a86a14715ecd73c1a780332b727ea911/docs/published-entry-seams-20261108/README.md)。任务与装备已有optional生产API/fixture；unified未协商装备，跨图未接通，默认入口未因此改变。
+
+5. **任务取消来源字段**：[本树报告](ordinary-quest-abandonment-gap-20261108/README.md) · [发布时报告](https://github.com/balbalbal-tech/xinWuLin/blob/fd670a0a077eec20c79124c077dec1828874a454/docs/ordinary-quest-abandonment-gap-20261108/README.md)。1204–1209来源cost10/ID0仍保留；Contact取消/视图关闭不是真正放弃，不推断成本单位。
+
+6. **怪物来源消费矩阵**：[本树报告](ordinary-monster-source-consumers-20261108/README.md) · [发布时报告](https://github.com/balbalbal-tech/xinWuLin/blob/eee6b54c5abcc459ecbc08e542969b9f734159a1/docs/ordinary-monster-source-consumers-20261108/README.md)。来源能力门已有消费；脚本/半径/复活字段不可猜语义，NEW调度与原始字段分列。
+
+## 已有实现与接入顺序
+
+任务unified `ecf31bc8c83309cb0faa9eadab747016f0c05e36` 已包含装备claim-v2 `3c43b6c804aad79d91a076ff03eca67e91efc97d` 和native-bag `44eca3826d5dcf4bdb3751cb69a7b29e0069c534` 祖先；这是接入审计固定的候选版本，不能重复整枝移植。其optional能力不等于普通入口已协商装备/跨图。地图反馈 `1c83f7ec7903c775f8dde4896f3d2f0acef96b4f` 已有未知/不可用区分，不能继续写成全项目缺失。各版本原报告、祖先和文件证据见上面的接入审计。
+
+优先次序：先明确目标入口和认证/reader/身份归属，再验证同根状态变化、临时票据失效及断线恢复，最后扩展跨图或原生组件。来源语义未知的取消成本、AI脚本、速度/复活时间不能凭字段名变成规则。历史报告之后的新候选需要重新查重及验证，不可直接套用这里的缺口结论。
+
+## 索引验证与边界
+
+运行 `python3 docs/feature-gap-index-20261108/verify.py`，验证本页相对链接、固定SHA报告存在且与当前报告一致、审计提交为安全基线后本分支祖先。结果保存在该目录result.json。这仅是索引结构/追溯核验，不重跑六项旧审计，不重用其断言数作为本轮测试数。没有Host、Client、Godot、原GS或历史fixture运行，没有合并、部署或原始来源重新验证。
+
+以下保留各主题摘要，具体证据以固定提交报告及其manifest/result为准。
+
+---
+
+# 普通地图目录与传送入口
 
 本页仅审计当前 main `b40e2c87871573553ad2340f415fc12a3b67d7a2` 的普通启动→地图目录→传送入口，2026-11-08。不是全项目完成度，也不是实际运行报告。
 
