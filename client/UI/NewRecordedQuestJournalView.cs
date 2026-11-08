@@ -28,7 +28,7 @@ public partial class NewRecordedQuestJournalView:Control
    foreach(string n in new[]{"$recommendQuest","questReward","$rewardTable","$questRewardGrid?"})source.SetVisible(n,false);
    source.SetVisible("$questInfo",true);
    destination=source.Bind("$questStatus",()=>{var proof=shown;var row=proof?.Rows.SingleOrDefault(x=>x.QuestId==selected);if(own==generation&&IsOpen&&current()&&proof is not null&&row is not null&&canNavigate(proof,row))navigate(proof,row);},"SourceQuestJournalNavigate");
-   if(destination is null)throw new InvalidDataException("journal_source_destination");destination.Disabled=true;destination.FocusMode=FocusModeEnum.All;destination.TooltipText="NEW：显式前往1204已接取任务或1204–1209待提交任务的来源NPC；1206/1209已接取任务前往来源地点，到达可能由服务器自然记录进度，仅到达后停止，不自动核验或执行任务。新点击取消后续导航，已启动的行走/原传送流程仍继续，不回滚。";
+   if(destination is null)throw new InvalidDataException("journal_source_destination");destination.Disabled=true;destination.FocusMode=FocusModeEnum.All;destination.TooltipText="NEW：显式前往1204/1207已接取任务或1204–1209待提交任务的来源NPC；1206/1209已接取任务前往来源地点，到达可能由服务器自然记录进度，仅到达后停止，不自动核验或执行任务。新点击取消后续导航，已启动的行走/原传送流程仍继续，不回滚。";
    if(source.Object("$questListTable?") is{} table&&source.GridTemplate(table) is{} group)
    {if(SourcePrefabView.ChildComponent<Label>(group,"$name") is{} groupLabel)groupLabel.Text="已记录任务";SourcePrefabView.ChildNamed(group,"$showBtn")?.Hide();SourcePrefabView.ChildNamed(group,"$hideBtn")?.Hide();}
    grid=source.Object("$Grid?")??throw new InvalidDataException("journal_source_grid");template=source.GridTemplate(grid)??throw new InvalidDataException("journal_source_template");template.Hide();
