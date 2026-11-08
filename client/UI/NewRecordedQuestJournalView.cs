@@ -5,8 +5,9 @@ namespace Jianxia2.Client.UI;
 // Retained QuestListForm widgets. NEW recorded-fact read adapter, no task execution.
 public partial class NewRecordedQuestJournalView:Control
 {
- SourcePrefabView? source;Control? grid,template;Button? refresh;
+ SourcePrefabView? source;Control? grid,template;Button? refresh,closeButton;
  readonly List<Control> rows=[];
+ readonly List<Button> rowButtons=[];
  readonly List<(uint QuestId,Control Marker)> selectionMarkers=[];
  NewRecordedQuestLogReply? shown;long generation;
  readonly NewRecordedQuestJournalSelection selection=new();
@@ -26,22 +27,24 @@ public partial class NewRecordedQuestJournalView:Control
    foreach(string n in new[]{"$recommendQuest","questReward","$rewardTable","$questRewardGrid?"})source.SetVisible(n,false);
    source.SetVisible("$questInfo",true);
    destination=source.Bind("$questStatus",()=>{var proof=shown;var row=proof?.Rows.SingleOrDefault(x=>x.QuestId==selected);if(own==generation&&IsOpen&&current()&&proof is not null&&row is not null&&canNavigate(proof,row))navigate(proof,row);},"SourceQuestJournalNavigate");
-   if(destination is null)throw new InvalidDataException("journal_source_destination");destination.Disabled=true;destination.TooltipText="NEW：显式前往1204已接取任务或1204–1209待提交任务的来源NPC；1206/1209已接取任务前往来源地点，到达可能由服务器自然记录进度，仅到达后停止，不自动核验或执行任务。新点击取消后续导航，已启动的行走/原传送流程仍继续，不回滚。";
+   if(destination is null)throw new InvalidDataException("journal_source_destination");destination.Disabled=true;destination.FocusMode=FocusModeEnum.All;destination.TooltipText="NEW：显式前往1204已接取任务或1204–1209待提交任务的来源NPC；1206/1209已接取任务前往来源地点，到达可能由服务器自然记录进度，仅到达后停止，不自动核验或执行任务。新点击取消后续导航，已启动的行走/原传送流程仍继续，不回滚。";
    if(source.Object("$questListTable?") is{} table&&source.GridTemplate(table) is{} group)
    {if(SourcePrefabView.ChildComponent<Label>(group,"$name") is{} groupLabel)groupLabel.Text="已记录任务";SourcePrefabView.ChildNamed(group,"$showBtn")?.Hide();SourcePrefabView.ChildNamed(group,"$hideBtn")?.Hide();}
    grid=source.Object("$Grid?")??throw new InvalidDataException("journal_source_grid");template=source.GridTemplate(grid)??throw new InvalidDataException("journal_source_template");template.Hide();
-   source.SetText("$giveUpBtn","刷新记录");refresh=source.Bind("$giveUpBtn",()=>{if(own==generation&&IsOpen&&current())read();},"SourceQuestJournalRefresh")??throw new InvalidDataException("journal_source_refresh");refresh.MouseFilter=MouseFilterEnum.Stop;refresh.TooltipText="NEW只读刷新；不是原放弃任务，不接取/提交/发奖。";
-   var closeButton=source.Bind("$closeBtn",()=>{if(own==generation&&IsOpen)dismiss();},"SourceQuestJournalClose")??throw new InvalidDataException("journal_source_close");closeButton.Disabled=false;
+   source.SetText("$giveUpBtn","刷新记录");refresh=source.Bind("$giveUpBtn",()=>{if(own==generation&&IsOpen&&current())read();},"SourceQuestJournalRefresh")??throw new InvalidDataException("journal_source_refresh");refresh.MouseFilter=MouseFilterEnum.Stop;refresh.FocusMode=FocusModeEnum.All;refresh.TooltipText="NEW只读刷新；不是原放弃任务，不接取/提交/发奖。";
+   closeButton=source.Bind("$closeBtn",()=>{if(own==generation&&IsOpen)dismiss();},"SourceQuestJournalClose")??throw new InvalidDataException("journal_source_close");closeButton.Disabled=false;closeButton.FocusMode=FocusModeEnum.All;
    if(source.Object("Scroll View") is{} left)source.MakePanelScroll(left,"SourceQuestJournalListScroll",true);
    if(source.Object("$rightScrollView") is{} right)source.MakePanelScroll(right,"SourceQuestJournalDetailScroll",true);
-   Show();Present("Loading",null,false);
+   Show();Present("Loading",null,false);closeButton.GrabFocus();
   }
   catch{Retire();throw;}
  }
- void ClearRows(){selectionMarkers.Clear();foreach(var row in rows){row.GetParent()?.RemoveChild(row);row.QueueFree();}rows.Clear();}
+ void ClearRows(){rowButtons.Clear();selectionMarkers.Clear();foreach(var row in rows){row.GetParent()?.RemoveChild(row);row.QueueFree();}rows.Clear();}
  public void Present(string status,NewRecordedQuestLogReply? snapshot,bool canRead)
  {
   if(!IsOpen||source is null)return;if(!current()){Retire();return;}
+  var priorFocus=GetViewport().GuiGetFocusOwner();
+  bool hadFocus=priorFocus is not null&&IsAncestorOf(priorFocus);
   if(refresh is not null)refresh.Disabled=!canRead;
   if(!ReferenceEquals(shown,snapshot))
   {
@@ -55,12 +58,25 @@ public partial class NewRecordedQuestJournalView:Control
      if(SourcePrefabView.ChildNamed(row,"$SelectOnObj") is{} marker)selectionMarkers.Add((item.QuestId,marker));
      var text=SourcePrefabView.ChildComponent<Label>(row,"$name")??throw new InvalidDataException("journal_source_row_label");SourcePrefabView.SetSourceText(text,title(item.QuestId));text.TooltipText=title(item.QuestId);
      var buttons=SourcePrefabView.Descendants(row).OfType<Button>().ToArray();foreach(var b in buttons){b.Disabled=true;b.MouseFilter=MouseFilterEnum.Ignore;}
-     var button=buttons.FirstOrDefault()??throw new InvalidDataException("journal_source_row_button");button.Name="SourceQuestJournalRow"+item.QuestId;button.Disabled=false;button.MouseFilter=MouseFilterEnum.Stop;
-     button.Pressed+=()=>{if(own!=generation||!IsOpen||!current()||!ReferenceEquals(shown,snapshot))return;selection.Select(item.QuestId,snapshot.Rows.Select(x=>x.QuestId));RenderDetail(status);};
+     var button=buttons.FirstOrDefault()??throw new InvalidDataException("journal_source_row_button");button.Name="SourceQuestJournalRow"+item.QuestId;button.Disabled=false;button.MouseFilter=MouseFilterEnum.Stop;button.FocusMode=FocusModeEnum.All;rowButtons.Add(button);
+     button.Pressed+=()=>{if(own!=generation||!IsOpen||!current()||!ReferenceEquals(shown,snapshot))return;selection.Select(item.QuestId,snapshot.Rows.Select(x=>x.QuestId));RenderDetail(status);UpdateKeyboardFocus(true);};
     }
    }
   }
   RenderDetail(status);
+  UpdateKeyboardFocus(hadFocus);
+ }
+ void UpdateKeyboardFocus(bool hadFocus)
+ {
+  var buttons=rowButtons.Concat(new[]{destination,refresh,closeButton}.OfType<Button>()).Where(b=>!b.Disabled&&b.IsVisibleInTree()).ToArray();
+  for(int i=0;i<buttons.Length;i++)
+  {
+   // NEW keyboard-only focus outline; retained source sprites are unchanged.
+   buttons[i].RemoveThemeStyleboxOverride("focus");
+   buttons[i].FocusNext=buttons[i].GetPathTo(buttons[(i+1)%buttons.Length]);
+   buttons[i].FocusPrevious=buttons[i].GetPathTo(buttons[(i+buttons.Length-1)%buttons.Length]);
+  }
+  if(hadFocus&&!buttons.Any(b=>b==GetViewport().GuiGetFocusOwner()))closeButton?.GrabFocus();
  }
  void RenderDetail(string status)
  {
@@ -76,6 +92,6 @@ public partial class NewRecordedQuestJournalView:Control
   source.SetText("$questDesc",$"NEW只读记录；不表示当前可接或可提交，仅显式点“前往任务NPC/前往交付NPC/前往任务地点/前往任务怪物”才导航；不会自动核验/接取/对白/提交/发奖；地点到达可能由服务器自然记录任务进度；怪物导航只靠近，不攻击或追击，可能受到反击，已发移动不能回滚。\n{detail}\n{(shown?.Scope is{} s?$"上次确认存档版本 {s.StoreRevision}；仅当前普通1204–1209，不代表原版完整任务系统。":"仅展示服务器确认的已存在记录。")}");
   if(source.Object("$questInfo") is{} info)source.ReflowSourceTable(info);
  }
- public void Retire(){generation++;shown=null;selection.Clear();ClearRows();grid=null;template=null;refresh=null;destination=null;canNavigate=(_,_)=>false;navigate=(_,_)=>{};current=()=>false;read=()=>{};dismiss=()=>{};if(source is{} old){source=null;old.Hide();RemoveChild(old);old.QueueFree();}Hide();}
- public override void _ExitTree(){generation++;selection.Clear();source=null;grid=null;template=null;refresh=null;shown=null;rows.Clear();selectionMarkers.Clear();current=()=>false;read=()=>{};dismiss=()=>{};}
+ public void Retire(){generation++;shown=null;selection.Clear();ClearRows();grid=null;template=null;refresh=null;closeButton=null;destination=null;canNavigate=(_,_)=>false;navigate=(_,_)=>{};current=()=>false;read=()=>{};dismiss=()=>{};if(source is{} old){source=null;old.Hide();RemoveChild(old);old.QueueFree();}Hide();}
+ public override void _ExitTree(){generation++;selection.Clear();source=null;grid=null;template=null;refresh=null;closeButton=null;shown=null;rows.Clear();rowButtons.Clear();selectionMarkers.Clear();current=()=>false;read=()=>{};dismiss=()=>{};}
 }

@@ -5,7 +5,7 @@ using Jianxia2.Shared.ConfiguredWorld;
 public partial class JournalHarness : Node
 {
     NewRecordedQuestJournalView view = null!;
-    int checks, navigation;
+    int checks, navigation, reads;
     bool valid = true;
     static IEnumerable<Node> Nodes(Node node)
     {
@@ -21,8 +21,15 @@ public partial class JournalHarness : Node
     }
     NewRecordedQuestLogReply Snapshot(params uint[] ids) => new(1, "synthetic-view-fixture", 1, 1, true, "observed-recorded-quests", null,
         ids.Select(id => new NewRecordedQuestLogRow(id, "Talk", "Accepted", 0, 1, new string('a', 64), false, "fixture")).ToArray());
-    void Open() => view.Open(() => valid, id => $"Quest {id}", () => {}, () => view.Retire(), (_, _) => true, (_, _) => navigation++);
+    void Open() => view.Open(() => valid, id => $"Quest {id}", () => reads++, () => view.Retire(), (_, _) => true, (_, _) => navigation++);
     async Task Frame() { await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); }
+    async Task KeyPress(Key key, bool shift = false)
+    {
+        GetViewport().PushInput(new InputEventKey { Keycode = key, PhysicalKeycode = key, ShiftPressed = shift, Pressed = true }, true);
+        await Frame();
+        GetViewport().PushInput(new InputEventKey { Keycode = key, PhysicalKeycode = key, ShiftPressed = shift, Pressed = false }, true);
+        await Frame();
+    }
     public override async void _Ready()
     {
         try
@@ -47,8 +54,37 @@ public partial class JournalHarness : Node
             Button("SourceQuestJournalRow1206").EmitSignal(Godot.Button.SignalName.Pressed);
             view.Retire(); Open(); view.Present("Confirmed", Snapshot(1204, 1206), true);
             Check(Text().Contains("任务 1204 ·"), "close and reopen clear prior reading preference");
+            Check(Button("SourceQuestJournalClose").HasFocus(), "opening initially focuses safe close control");
+            await KeyPress(Key.Tab);
+            Check(Button("SourceQuestJournalRow1204").HasFocus(), "Tab reaches first confirmed task row");
+            Check(!Button("SourceQuestJournalRow1204").HasThemeStyleboxOverride("focus"), "keyboard focus is not hidden by source empty style override");
+            await KeyPress(Key.Tab);
+            Check(Button("SourceQuestJournalRow1206").HasFocus(), "Tab reaches next confirmed task row");
+            Check(Text().Contains("任务 1204 ·") && navigation == 0, "focus traversal alone neither selects nor navigates");
+            await KeyPress(Key.Enter);
+            Check(Text().Contains("任务 1206 ·") && navigation == 0, "Enter explicitly reads focused task without navigation");
+            await KeyPress(Key.Tab);
+            Check(Button("SourceQuestJournalNavigate").HasFocus() && navigation == 0, "destination requires a separate explicit activation");
+            await KeyPress(Key.Tab);
+            Check(Button("SourceQuestJournalRefresh").HasFocus(), "Tab reaches read-only refresh");
+            await KeyPress(Key.Enter);
+            Check(reads == 1 && navigation == 0, "keyboard refresh invokes exactly one read callback");
+            view.Present("Loading", null, false);
+            Check(Button("SourceQuestJournalClose").HasFocus(), "pending read keeps keyboard focus on safe close");
+            await KeyPress(Key.Tab); await KeyPress(Key.Enter);
+            Check(!view.IsOpen && navigation == 0, "pending view has only close in Tab cycle and Enter closes it");
+            Open(); view.Present("Confirmed", Snapshot(1204, 1206), true);
+            await KeyPress(Key.Tab, true);
+            Check(Button("SourceQuestJournalRefresh").HasFocus(), "Shift Tab cycles backward inside journal");
+            Button("SourceQuestJournalNavigate").GrabFocus();
+            await KeyPress(Key.Enter);
+            Check(navigation == 1, "Enter on destination invokes exactly one explicit navigation callback");
+            var other = new Button { Text = "Other panel", FocusMode = Control.FocusModeEnum.All };
+            AddChild(other); other.GrabFocus();
+            view.Present("Confirmed", Snapshot(1204, 1206), true);
+            Check(other.HasFocus(), "background refresh does not steal focus from another panel");
             valid = false; view.Present("Confirmed", Snapshot(1204), true);
-            Check(!view.IsOpen && navigation == 0, "owner retirement closes view without side effects");
+            Check(!view.IsOpen && navigation == 1, "owner retirement closes view without side effects");
             await Frame(); GD.Print($"PASS TOTAL {checks}: original journal widgets, synthetic snapshots; no Main/Host acceptance"); GetTree().Quit();
         }
         catch (Exception e) { GD.PrintErr(e); GetTree().Quit(1); }
