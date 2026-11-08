@@ -1,0 +1,26 @@
+{
+  "scope": "Static event slot result postprocessing: virtual gates, finite count, flags and frame write; no inferred damage success",
+  "source_provenance": "../missile-region-20261108/SOURCE_PINS.json",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0xb17e64",
+      "end_exclusive": "0xb18363",
+      "file_offset": "0x717e64",
+      "bytes": 1279,
+      "sha256": "3906cd7b459f802dc444f745dfdda8807fb788444c1d16339f0eeb067c2d383e",
+      "fde_verified": true,
+      "evidence": "docs/feature-gaps/effect-event-listener-20261108/b17e64.asm"
+    },
+    {
+      "entry": "0xb17630",
+      "end_exclusive": "0xb17748",
+      "file_offset": "0x717630",
+      "bytes": 280,
+      "sha256": "d52116b2fadf4f6e5a7f084b215a31c08c0c330da9288e4f05316e8d909fb6d5",
+      "fde_verified": true,
+      "evidence": "docs/feature-gaps/effect-event-result-20261108/b17630.asm"
+    }
+  ],
+  "status": "PASS"
+}
