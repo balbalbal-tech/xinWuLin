@@ -1,0 +1,279 @@
+{
+  "schema": "equipment-source-selection-coverage-v1",
+  "canonicalSourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "canonicalExpandedSha256": "a4f4073cfd22aee0d745783259a505680ece0322a80fe8c52d5c3d2a92c7bed7",
+  "verifiedPhysicalRows": 15235,
+  "configuredDirectoryDefinitions": 87,
+  "legacySelectionUniqueEquipmentKeys": 24,
+  "authority": "read-only-source-coverage-not-runtime-admission",
+  "emptyFieldMeaning": "Only literal empty source cells; not evidence of unrestricted original behavior or permission to grant/equip.",
+  "families": [
+    {
+      "family": "weapon",
+      "sourcePath": "settings/item/weapon.txt",
+      "sourceUrl": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/item/weapon.txt",
+      "sha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "gitBlob": "3b72aac497c8687abc3d743d7547ceb8c5904b3e",
+      "sourceEquipmentRows": 2738,
+      "duplicateKeyCount": 0,
+      "configuredDirectoryRows": 87,
+      "legacySelectionRows": 20,
+      "outsideBothSelections": 2631,
+      "outsideBothWithFiveEmptyFields": 103,
+      "outsideBothNonemptyFieldCounts": {
+        "gender": 1875,
+        "body": 1875,
+        "faction": 2361,
+        "school": 2378,
+        "script": 19
+      },
+      "firstFiveOutsideSelectionsWithEmptyFields": [
+        {
+          "key": "0/0/3",
+          "physicalLine": 27,
+          "name": "飞鱼手",
+          "requiredLevelRaw": "1",
+          "fields": {
+            "gender": "",
+            "body": "",
+            "faction": "",
+            "school": "",
+            "script": ""
+          },
+          "inConfiguredDirectory": false,
+          "inLegacySelections": false,
+          "rawRowSha256": "f91b8dfd60ad70bded0cd3a83fae1bb97d41d197140121e0a6728de2101cfee3"
+        },
+        {
+          "key": "0/1/42",
+          "physicalLine": 84,
+          "name": "柳叶刀",
+          "requiredLevelRaw": "1",
+          "fields": {
+            "gender": "",
+            "body": "",
+            "faction": "",
+            "school": "",
+            "script": ""
+          },
+          "inConfiguredDirectory": false,
+          "inLegacySelections": false,
+          "rawRowSha256": "a23fb162d79ca3bbb5a09007a6bb6bf70fee06e94fe80897c40e8d766dda1f58"
+        },
+        {
+          "key": "0/11/6016",
+          "physicalLine": 743,
+          "name": "血烟爪",
+          "requiredLevelRaw": "76",
+          "fields": {
+            "gender": "",
+            "body": "",
+            "faction": "",
+            "school": "",
+            "script": ""
+          },
+          "inConfiguredDirectory": false,
+          "inLegacySelections": false,
+          "rawRowSha256": "fedbed2c2a6d64b024320cb5fe8daba5d0a2a2b4475c3752c8dddada9608b1c4"
+        },
+        {
+          "key": "0/13/6017",
+          "physicalLine": 744,
+          "name": "醉烟枝",
+          "requiredLevelRaw": "76",
+          "fields": {
+            "gender": "",
+            "body": "",
+            "faction": "",
+            "school": "",
+            "script": ""
+          },
+          "inConfiguredDirectory": false,
+          "inLegacySelections": false,
+          "rawRowSha256": "d8a74196e1e222a84d86204ff47dbaf3414022bfbf26c6ed97c33f6f4b199c2d"
+        },
+        {
+          "key": "0/12/6018",
+          "physicalLine": 745,
+          "name": "灵烟笛",
+          "requiredLevelRaw": "76",
+          "fields": {
+            "gender": "",
+            "body": "",
+            "faction": "",
+            "school": "",
+            "script": ""
+          },
+          "inConfiguredDirectory": false,
+          "inLegacySelections": false,
+          "rawRowSha256": "af1e8f160cb9d4126823d9af38d6d8647ae9a7c731042781e818cbb8f694fc5e"
+        }
+      ]
+    },
+    {
+      "family": "cloth",
+      "sourcePath": "settings/item/cloth.txt",
+      "sourceUrl": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/item/cloth.txt",
+      "sha256": "250634074a3038d672782c4a73cacfa8c9276a2018e63a82203a3bbc001c48e6",
+      "gitBlob": "6ca6249ec88f42b7d788f3397bbf98d95263d31c",
+      "sourceEquipmentRows": 3639,
+      "duplicateKeyCount": 0,
+      "configuredDirectoryRows": 0,
+      "legacySelectionRows": 1,
+      "outsideBothSelections": 3638,
+      "outsideBothWithFiveEmptyFields": 0,
+      "outsideBothNonemptyFieldCounts": {
+        "gender": 3563,
+        "body": 3563,
+        "faction": 2087,
+        "school": 1740,
+        "script": 296
+      },
+      "firstFiveOutsideSelectionsWithEmptyFields": []
+    },
+    {
+      "family": "cap",
+      "sourcePath": "settings/item/cap.txt",
+      "sourceUrl": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/item/cap.txt",
+      "sha256": "d9269305cd623071ce0852f6140d8c703a05f1a49e1c582278a80dfbec8de439",
+      "gitBlob": "1921fb4c1e72ff2c5547baa30a69057840f4518c",
+      "sourceEquipmentRows": 3444,
+      "duplicateKeyCount": 0,
+      "configuredDirectoryRows": 0,
+      "legacySelectionRows": 1,
+      "outsideBothSelections": 3443,
+      "outsideBothWithFiveEmptyFields": 0,
+      "outsideBothNonemptyFieldCounts": {
+        "gender": 3443,
+        "body": 3443,
+        "faction": 1999,
+        "school": 1739,
+        "script": 280
+      },
+      "firstFiveOutsideSelectionsWithEmptyFields": []
+    },
+    {
+      "family": "shoe",
+      "sourcePath": "settings/item/shoe.txt",
+      "sourceUrl": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/item/shoe.txt",
+      "sha256": "f1bd4d219cf326435500f25c9c7a113adab293912f73457dc9dbd9b1cf75baea",
+      "gitBlob": "f790c63c0e633b1afc78c950ede0f4cb9b03bea7",
+      "sourceEquipmentRows": 3234,
+      "duplicateKeyCount": 0,
+      "configuredDirectoryRows": 0,
+      "legacySelectionRows": 1,
+      "outsideBothSelections": 3233,
+      "outsideBothWithFiveEmptyFields": 0,
+      "outsideBothNonemptyFieldCounts": {
+        "gender": 3163,
+        "body": 3233,
+        "faction": 2003,
+        "school": 1739,
+        "script": 200
+      },
+      "firstFiveOutsideSelectionsWithEmptyFields": []
+    },
+    {
+      "family": "ring",
+      "sourcePath": "settings/item/ring.txt",
+      "sourceUrl": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/item/ring.txt",
+      "sha256": "a20dd1585d628da9c5a3eb7ac571a4231221d71338df3e8c821790bba33fd448",
+      "gitBlob": "b6bd08d80bb7cc86d883544db5ef7707e36980d3",
+      "sourceEquipmentRows": 2108,
+      "duplicateKeyCount": 0,
+      "configuredDirectoryRows": 0,
+      "legacySelectionRows": 1,
+      "outsideBothSelections": 2107,
+      "outsideBothWithFiveEmptyFields": 44,
+      "outsideBothNonemptyFieldCounts": {
+        "gender": 1477,
+        "body": 1446,
+        "faction": 1775,
+        "school": 1326,
+        "script": 633
+      },
+      "firstFiveOutsideSelectionsWithEmptyFields": [
+        {
+          "key": "0/102/101",
+          "physicalLine": 22,
+          "name": "新手玉佩",
+          "requiredLevelRaw": "1",
+          "fields": {
+            "gender": "",
+            "body": "",
+            "faction": "",
+            "school": "",
+            "script": ""
+          },
+          "inConfiguredDirectory": false,
+          "inLegacySelections": false,
+          "rawRowSha256": "8d1dbf97b311c86cc647a0177889c764f6725a82362c9a6a7c267267c37474a7"
+        },
+        {
+          "key": "0/102/102",
+          "physicalLine": 23,
+          "name": "新手香囊",
+          "requiredLevelRaw": "1",
+          "fields": {
+            "gender": "",
+            "body": "",
+            "faction": "",
+            "school": "",
+            "script": ""
+          },
+          "inConfiguredDirectory": false,
+          "inLegacySelections": false,
+          "rawRowSha256": "42d3d1ff85dcc5c4e962c46ca02a00d09fa471166a692d19d43ba6baf840b129"
+        },
+        {
+          "key": "0/102/103",
+          "physicalLine": 24,
+          "name": "翡翠戒指",
+          "requiredLevelRaw": "1",
+          "fields": {
+            "gender": "",
+            "body": "",
+            "faction": "",
+            "school": "",
+            "script": ""
+          },
+          "inConfiguredDirectory": false,
+          "inLegacySelections": false,
+          "rawRowSha256": "f4af75eb77b722f978670a9217ec011410c70e948267b6d339dd6215b015d6f2"
+        },
+        {
+          "key": "0/102/21",
+          "physicalLine": 29,
+          "name": "将军之戒",
+          "requiredLevelRaw": "1",
+          "fields": {
+            "gender": "",
+            "body": "",
+            "faction": "",
+            "school": "",
+            "script": ""
+          },
+          "inConfiguredDirectory": false,
+          "inLegacySelections": false,
+          "rawRowSha256": "1851c7ce4b3f239e983436a738a5033eeb20c5baf74b4f64ac480f8d29e6cd18"
+        },
+        {
+          "key": "0/102/22",
+          "physicalLine": 30,
+          "name": "吉祥",
+          "requiredLevelRaw": "50",
+          "fields": {
+            "gender": "",
+            "body": "",
+            "faction": "",
+            "school": "",
+            "script": ""
+          },
+          "inConfiguredDirectory": false,
+          "inLegacySelections": false,
+          "rawRowSha256": "275c4118acf73e4fca87ef4caea9839737b304bcece5f2fb1d7537064915e13e"
+        }
+      ]
+    }
+  ]
+}
