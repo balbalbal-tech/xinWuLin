@@ -1347,3 +1347,21 @@ b17630结果含bit4时，调用该槽对象虚槽+18并递减条目WORD +20；�
 因此保留5b5dfc效果通道却跳过此manager调用，并不能自称完成原接收流程；反过来没有+B84/B88及规则存储证据时也不能填造记录让它执行。后续应优先查manager+320/+330与+2E8的真实生产者，再决定有限模式，而不是只接一个事件通知替代该函数。
 
 [三函数来源pin](feature-gaps/effect-manager-hook-20261108/SOURCE_PINS.json) 共3108字节匹配原ELF与完整FDE。无原GS执行、规则数据写入或运行链改动，已同步技能路线。
+
+## 第六十六批：后置规则真实来源是skill_activation表加载器
+
+### FG-RULELOADER-001：定位生产者与原始文件路径
+
+新增完整 [6c1886](feature-gaps/effect-rule-loader-20261108/6c1886.asm)，FDE为[6c1886,6c2789)。它在6c18ba引用ELF地址13c20e0的原始字符串“\settings\skill\skill_activation.txt”并调用文件打开；打开失败走日志与返回0，不是空规则加载成功。路径与以下列名已按ELF段映射逐字节保留在 [字符串pin](feature-gaps/effect-rule-loader-20261108/STRING_PINS.json)，未依赖反汇编附近符号猜测。
+
+成功读取后，表行数减1写入manager+318；+320与+328各分配行数*4字节，+330保存经构造的0x78步长记录区。这与6c2ae6消费的+320/+330字段对应，填补上一批只知道消费者却不知道来源的缺口。行循环从物理行2开始，记录索引为行号减2，不能把标题行作为规则0。
+
+### FG-RULELOADER-002：条件/触发键与记录列不能凭临时玩法补造
+
+函数引用ConditionSkillID_%d、ConditionSkillLevel_%d、ConditionRemove_%d，以及TriggerSkillID_%d、TriggerSkillLevel_%d、TriggerRemove_%d；条件及触发处理中都以32位(ID<<16)+level构造+2E8映射键。6c1e88的新键路径分配局部递增编号，已有键复用编号，不能将这个编号当技能ID直接写进候选字段。
+
+它还读取Initiative、MagicTarget、MagicAttrib_%d、MagicValue_%d、MagicTime_%d等原始列名。列名存在不证明每列的完整业务解释或所有默认值已经恢复；本批只固定来源、分配与可确认的键生产，不把列名翻译成无证据的战斗规则。
+
+本工作树按文件名查找未找到skill_activation表，不能据此断言原仓库或PAK内也不存在。下一步需要从已授权原版来源找到表本体，核对编码、行/列和loader实际接受范围，再接同一manager owner；缺表时不要制造全零记录或声明已闭合效果后规则链。
+
+[两函数来源pin](feature-gaps/effect-rule-loader-20261108/SOURCE_PINS.json) 共5701字节匹配原ELF与完整FDE，12处字符串逐字节固定。无原GS执行、外部文件下载或运行数据修改，已同步技能路线。
