@@ -1,0 +1,44 @@
+{
+  "scope": "Static world queue drain ordering; no scheduler, message dispatch or GS execution",
+  "source_provenance": "../missile-region-20261108/SOURCE_PINS.json",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x67b442",
+      "end_exclusive": "0x67b833",
+      "file_offset": "0x27b442",
+      "bytes": 1009,
+      "sha256": "90497565d1aa097ddcb31babe75b42e656921f62c657cfae0afafb92e4c8085b",
+      "fde_verified": true,
+      "evidence": "docs/reverse/gs-ai/phase1/evidence/67b442.asm"
+    },
+    {
+      "entry": "0x6e8744",
+      "end_exclusive": "0x6e8791",
+      "file_offset": "0x2e8744",
+      "bytes": 77,
+      "sha256": "8748b8b5ec448b61875d3bc24e02065f0db74fc4846d6ec79e8d4b96b8a8a7e4",
+      "fde_verified": true,
+      "evidence": "docs/gs-network-first-world-sync-20261013/asm/6e8744.asm"
+    },
+    {
+      "entry": "0x6dced2",
+      "end_exclusive": "0x6dcf58",
+      "file_offset": "0x2dced2",
+      "bytes": 134,
+      "sha256": "ecee0b764ca1114e44c8e88f5cfc7d2a6a4a9515cc6f5fc31ecc2cbdca2b49a8",
+      "fde_verified": true,
+      "evidence": "docs/feature-gaps/missile-queue-order-20261108/6dced2.asm"
+    },
+    {
+      "entry": "0x6ef994",
+      "end_exclusive": "0x6efa31",
+      "file_offset": "0x2ef994",
+      "bytes": 157,
+      "sha256": "6c4a4b6349b075bbe8d16bd5b0fb03a8981487fe83d8c5d3aab0cf1a7d612f39",
+      "fde_verified": true,
+      "evidence": "docs/feature-gaps/missile-queue-order-20261108/6ef994.asm"
+    }
+  ],
+  "status": "PASS"
+}

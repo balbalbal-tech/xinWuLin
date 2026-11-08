@@ -825,3 +825,21 @@ f60f78在旧指针非空时才释放并清头部字段；本批不扩大到任�
 故后续接入应分别观测阶段改变、队列请求、队列消费者调用695770及池释放。手动有限ReleaseOwned即使正确完成解绑/reset/索引释放，也不是原逐弹update或消息dispatcher已经接入。碰撞处理器是否触发此路径、消息何时被消费、重复请求与槽复用保护仍需独立闭合，不以“下一帧必销毁”替代实际调度证据。
 
 [3函数来源pin](feature-gaps/missile-retirement-phase-20261108/SOURCE_PINS.json) 共1446字节匹配原ELF/FDE；复用两份既有汇编，仅新增e2769a。未执行原GS、碰撞、阶段切换或消息消费，本批不声称恢复实际战斗闭环。
+
+## 第三十七批：world消息队列的消费时序
+
+### FG-MQUEUE-001：原循环先出队，再处理；不是保留失败队首
+
+[6ef994](feature-gaps/missile-queue-order-20261108/6ef994.asm) 获取首节点，向调用方临时记录写command与三个参数，随后unlink并经虚槽+8销毁原节点，最后返回1；空队列返回0。[6dced2](feature-gaps/missile-queue-order-20261108/6dced2.asm) 只有在出队返回非零后才把临时记录交给6dcf58，然后再次尝试出队。它没有预先捕获起始长度、每轮预算或失败自动重入队逻辑。
+
+因此原消息节点在飞弹释放分支执行前已离开队列。现代有限owner若先做安全检查、遇到未知关联保留队首供重试，是合理的NEW契约，但不能宣称严格复现该pop/dispatch顺序。完整移植需要单独定义失败、重试和重复消费策略，不能让日志或模拟“已处理”代替真正释放。
+
+原 [6dcf58](feature-gaps/missile-release-20261108/6dcf58.asm) 的0xFA1分支只取arg1传695770；相邻0x3E9分支才有arg2与当前NPC身份的比较。不能把NPC保护自动套到飞弹消息上并称已有原版generation。阶段/区域生产者已经排出的多个同索引请求，也不能仅因首次释放完成就当作带代次校验的幂等请求。
+
+### FG-MQUEUE-002：全world消息阶段在全world更新之前
+
+重新核验 [67b442](reverse/gs-ai/phase1/evidence/67b442.asm) 的新帧路径：67b668调用全部world的MsgLoop，67b698才调用全部world的MainLoop。[6e8744](gs-network-first-world-sync-20261013/asm/6e8744.asm) 按world索引递增、步长0xC70调用6dced2。故不应实现成“world0消息→world0更新→world1消息→world1更新”后称原顺序。
+
+结合前批region/飞弹更新生产0xFA1的证据，本轮world更新阶段生成的消息已错过本轮这个消息阶段；在这条已证实主干上，要等后续消息阶段才有消费机会。这里不声称已排除所有其他调用入口或并发生产者，也不保证固定墙钟延迟。对单个world，循环持续读取队列而非入口快照，因此分发期间新入同队列的消息有机会在同次drain被读到；消息插入已走过的world与尚未走到的world也不能统称相同批次。
+
+[4函数来源pin](feature-gaps/missile-queue-order-20261108/SOURCE_PINS.json) 共1377字节匹配原ELF/FDE，复用两个既有完整函数，仅新增pop与drain汇编。未执行原GS、消息消费者或调度；实际Host接入、线程模型和跨world注册仍须分别验证。
