@@ -2749,3 +2749,16 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - 返回的格ID只有signed>0才用于this+2A0+20×ID+8查询，并且该DWORD必须signed>0，重新读回后才成为上游item manager查询的键。74401a返回-1与0在此调用者都变成0，然而它们在格读取器本身是不同结果；有限组件应保留边界而非全局合并。
 
 差距结论：目前可恢复显式已持有有效网格→锚点ID→条目值的只读组合，但真实网格填充、20字节条目生产、生命周期与item manager有效性仍未闭合。新增安全域不得把错误网格默认当空，正常失败也不能自动创建物品。已共享技能路线，无背包功能修改或Host运行。
+
+## 161. 内力代伤涉及double→float舍入与真实属性扣减，不能写成纯整数比例（静态取证）
+
+本批核验[四个完整FDE32752字节及两个double常量](feature-gaps/damage-mana-replacement-20261108/SOURCE_PINS.json)，聚焦5ca8d1..5caa7b，新增三生产者330字节。原ELF映射确认13939B0字节00000000000059c0是-100.0，13939B8字节000000000000f03f是1.0；未执行原GS。
+
+- 到达前置为前述local270 signed>0且effectID10/11/9。随后先targetB4→local1B0，再targetB3→local1AC；只有B3>0且B4>0才进入5ca92b，不读取1E5/0F也不扣减的失败门须保留。
+- 成功后读target1E5，转换成double，除-100.0再加1.0，随后cvtpd2ps收窄至float保存。float小于0则改正0；再将原B4以cvtsi2ss转float，与该因子作mulss，最后cvttss2si向零转int32，覆盖local1B0。不是全程double，也不是wrap32(B4×(100-1E5))/100。实际SSE舍入环境与越界/异常语义不能用不受控宿主强转冒充；有限恢复应明确其支持域和舍入条件。
+- 接着才读取target属性0F保存当前资源。分子为signextend(新B4)×local270的64位wrap结果，分母为signextend(wrap32(10×原B3))，执行signed64除法后只取商低DWORD存local1A0。因为原B3为正int32，10×B3的wrap结果不会为0或-1，但可能为负；不要擅自改成64位正分母10×B3。
+- local1A0只与刚读取的0F作signed比较，若商低DWORD>0F才截到0F，并没有额外max0。然后按wrap32(local1A0×原B3) signed除10，sign-extend结果，从64位local270减去。之后才32位neg(local1A0)，调用60abe0(target属性owner,0F,负量,mode1)。这是真实资源写入，不是返回“应扣内力”就算执行完成；也不能在特殊输入域自行保证它一定减少资源。
+- [715ae6 ManaReplaceDamagePercent](feature-gaps/damage-mana-replacement-20261108/715ae6.asm)对应B3，[715b52 ManaReplacePercentDamage](feature-gaps/damage-mana-replacement-20261108/715b52.asm)对应B4，均mode0加value，非零mode先32位neg再加，底层60abe0 mode1，无本地百分比限幅。
+- [7257f0 NerfManaReplacePercentDamage](feature-gaps/damage-mana-replacement-20261108/7257f0.asm)对应1E5，但它额外要求value signed>0，否则连写入都跳过。符合门后才按模式加value或其32位负数。不能把三者套为完全相同的生产规则，也不能把非正撤销输入解释为清零。
+
+差距结论：这段有浮点舍入、混合位宽、先算金额后调用资源writer的连续语义。可在明确有限输入和真实属性owner上恢复，但0F真实资源生命周期、生产者注册/配置及后续player关联业务仍未闭合。未把简化比例或合成资源演示宣称为原版695实战，证据已同步技能线。

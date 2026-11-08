@@ -1,0 +1,53 @@
+{
+  "scope": "Mana replacement arithmetic and attribute writer order; not live resource accounting",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x715ae6",
+      "end_exclusive": "0x715b51",
+      "bytes": 107,
+      "sha256": "6bbab9e85357abca893c79fcd1110915071df22adc649a6eb75770bee8620ca4",
+      "fde_verified": true,
+      "evidence": "../damage-mana-replacement-20261108/715ae6.asm"
+    },
+    {
+      "entry": "0x715b52",
+      "end_exclusive": "0x715bbd",
+      "bytes": 107,
+      "sha256": "8d24f12acc91c538d03a6fd8c29d69340840029d0f440af43e7b089e99d88026",
+      "fde_verified": true,
+      "evidence": "../damage-mana-replacement-20261108/715b52.asm"
+    },
+    {
+      "entry": "0x7257f0",
+      "end_exclusive": "0x725864",
+      "bytes": 116,
+      "sha256": "2f0f17ba97f01d27d2e3a3dba0e72ffdaab64baae8d285c7fa29cdf1666bccf7",
+      "fde_verified": true,
+      "evidence": "../damage-mana-replacement-20261108/7257f0.asm"
+    },
+    {
+      "entry": "0x5c5d52",
+      "end_exclusive": "0x5cdbf8",
+      "bytes": 32422,
+      "sha256": "32863c9ea565ce983edbc801afe8feba4b13284d6a650b0a70e98f19396410f1",
+      "fde_verified": true,
+      "evidence": "../damage-channel-entry-20261108/5c5d52.asm"
+    }
+  ],
+  "status": "PASS",
+  "constants": [
+    {
+      "va": "0x13939b0",
+      "file_offset": 16333232,
+      "bytes_hex": "00000000000059c0",
+      "double_value": -100.0
+    },
+    {
+      "va": "0x13939b8",
+      "file_offset": 16333240,
+      "bytes_hex": "000000000000f03f",
+      "double_value": 1.0
+    }
+  ]
+}
