@@ -19,7 +19,7 @@ internal static class RebindTaskTlsChecks
   using var rsa=RSA.Create(2048);var cr=new CertificateRequest("CN=localhost",rsa,HashAlgorithmName.SHA256,RSASignaturePadding.Pkcs1);
   using var certificate=cr.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-1),DateTimeOffset.UtcNow.AddMinutes(5));byte[] pin=certificate.GetCertHash(HashAlgorithmName.SHA256);
   using var stop=new CancellationTokenSource(TimeSpan.FromSeconds(40));
-  foreach(string scenario in new[]{"normal","wrong-credential","wrong-intent","readonly-opcode","join","join-wrong-id","join-wrong-identity","join-channel","join-channel-bad-identity","join-channel-bad-nonce"})
+  foreach(string scenario in new[]{"normal","wrong-credential","wrong-intent","readonly-opcode","join","join-wrong-id","join-wrong-identity","join-channel","join-channel-bad-identity","join-channel-bad-nonce","join-channel-client","join-channel-old-v1"})
   {
    using var directory=NewOrdinaryCharacterDirectory.CreateFresh(Path.Combine(parent,scenario),factory,credential);
    using var listener=new TcpListener(IPAddress.Loopback,0);listener.Start();using var client=new TcpClient();var accepting=listener.AcceptTcpClientAsync(stop.Token);
