@@ -8,7 +8,7 @@ public static class CombatTestBagMoveGate
   var item=state.Items.SingleOrDefault(i=>i.InstanceId==instance&&i.Generation==generation&&i.BagCell==source&&i.EquipmentSlot==0);
   if(item is null||item.Genre!=0)return false;
   var other=state.Items.SingleOrDefault(i=>i.BagCell==target&&i.EquipmentSlot==0);
-  if(other is not null&&other.Genre!=0)return false;
+  if(other is not null&&other.Genre is not(0 or 1))return false;
   request=new(){Action=CombatTestBagMove.Action,ItemInstanceId=instance,ItemGeneration=generation,BagMove=new(source,target,other?.InstanceId??0,other?.Generation??0)};return true;
  }
 }
