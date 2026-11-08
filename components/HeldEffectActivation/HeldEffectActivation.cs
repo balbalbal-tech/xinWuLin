@@ -3,10 +3,10 @@ public enum HeldEffectList { A98, AC8, B58 }
 public sealed partial class ActivationRecord
 {
     internal bool Owned;
-    public int Skill18 {get;init;} public int Level1C {get;init;}
+    public int Skill18 {get;init;} private int level1C; public int Level1C {get=>level1C;init=>level1C=value;}
     private int identity24,sourceIndex28;
     public int Identity24 {get=>identity24;init=>identity24=value;} public int SourceIndex28 {get=>sourceIndex28;init=>sourceIndex28=value;}
-    public int Deadline2C {get;init;} public byte Count34 {get;init;}
+    private int deadline2C; public int Deadline2C {get=>deadline2C;init=>deadline2C=value;} public byte Count34 {get;init;}
     public byte Active36 {get;internal set;} private int argument38; public int Argument38 {get=>argument38;init=>argument38=value;}
     public ReadOnlyMemory<byte> Items3C {get;}
     public ActivationRecord(ReadOnlySpan<byte> items,byte observedActive36=0){Items3C=items.ToArray();Active36=observedActive36;}
@@ -21,7 +21,7 @@ public sealed partial class HeldEffectActivation
     public byte CD4 {get;private set;}
     public void AppendObserved(HeldEffectList list,ActivationRecord record)
     {
-        if((uint)list>=3||record.Owned||record.SourceCaptureFaulted||Faulted)throw new InvalidOperationException("NEW valid owner/single membership domain.");
+        if((uint)list>=3||record.Owned||record.SourceCaptureFaulted||record.ConstructionFaulted||Faulted)throw new InvalidOperationException("NEW valid owner/single membership domain.");
         lists[(int)list].AddLast(record);record.Owned=true;
     }
     public void EnableReached60dbae(Func<int,object?> lookup4bb42e,Func<object,int> identity4b9eca,Action<ActivationCall> apply70f8ae)
