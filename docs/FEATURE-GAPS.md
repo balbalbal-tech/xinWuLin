@@ -2855,3 +2855,15 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - 52d1e6返回node+20，52cb32再加8，所以映射value从node+28开始；5d716e读取value+20字节，即node+48。函数内部movzx不代表业务分类为无符号：第165节receiver把返回AL作signed扩展，因此0xFF仍归“其他”组，与缺项返回-1在分类上相同。
 
 差距结论：稳定且已存在的真实映射可以支持有限分类读取；缺项应保留原存在门的-1，不能为方便用GetOrAdd把它变成组0。前后两次查找不是原子事务，若允许可变容器必须保留第二次读取的边界，不自行承诺线程安全或补项成功。真实value+20生产者、装载与关联列表生命周期仍待证实，当前不以零初始化临时值冒充真实NPC分类。已共享技能路线，无Host或原GS执行。
+
+## 169. 关联分摊分类来自尸体复活表CorpseType，不是NPC kind（静态取证）
+
+本批核验[两个完整FDE3626字节](feature-gaps/damage-association-class-producer-20261108/SOURCE_PINS.json)，并固定[原始配置与字符串来源](feature-gaps/damage-association-class-producer-20261108/SOURCE_RESOURCE.json)。原gs提交的settings/skill/corpse_revival.txt为19477字节、blob81fa1b4784d39b491213bea3c47a21a3a383cda2；保留原始GBK/制表符字节，不执行原GS。
+
+- 94ca38通过f5a0d4加载原字符串路径 `\settings\skill\corpse_revival.txt`，保存文件对象至manager+60；返回空时记录失败并返回0，不能把空表当加载成功。后续从row2开始遍历文件接口提供的行范围，完整循环门见94d55b。
+- 每行临时记录从rbp-1F0开始。按列名NpcTemplateName读取最多0x20字节至记录+0；再以虚槽48按列名CorpseType、默认参数0读取整数至临时DWORD，94cbad仅把AL写入记录+20。不是NPC kind、AIType、技能family或从模板ID高位推导的分类。
+- 94d4b9把记录起始名称传给4b306a(...,0)，返回DWORD作为映射键；再52cb32(manager,&key)取目标value，95599e复制记录。9559d4..9559e0明确从源+20读BYTE并写目标+20，闭合至第168节5d716e读取同一字段。名称到key的完整4b306a算法仍未在本批恢复，不能用自选hash或表行号代替。
+- 原始表共有175个数据行，CorpseType文本计数为0共53行、1共120行、2共2行。这只是固定原文件内容，不证明运行时所有行成功读取、键无碰撞或每个对象已注册。数据统计不绕过KTab转换、名称编码/截断及map赋值语义。
+- 52cb32已有键返回原value，紧接95599e赋值，因此加载遇相同实际key时会执行覆盖路径，不能套用其他模板manager的first-wins规则。此处未证明完整value内嵌容器赋值、异常处理与实时装载时序全部可移植。
+
+差距结论：现在可将关联分摊的0/1/其他组与真实CorpseType列对应，避免使用NPC本体kind或默认组0。真实名称键算法、玩家68C8条目生产/回收与NPC对象绑定仍须继续闭合；只加载这张表不能宣称关联伤害已经在Host运行。已把原表路径、字段写入链及边界共享技能路线。
