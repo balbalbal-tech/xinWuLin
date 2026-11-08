@@ -262,3 +262,27 @@
 [GS目录](../server/GS/Network/Recovered_ProtocolCatalog.g.cs) 有0x2b的C2S_PK，但 [目录检查器](../server/GS/Network/KProtocolProcess.cs) 的Executed恒为false。它不是客户端160/469与服务端互通证明。关闭差距须分别建立共享世界会话/目标所有权、PK状态和切磋生命周期、权威伤害与断线清理，再做真实双角色链路验证，不应把单角色打怪验收扩张成PVP已完成。
 
 本批 [PK静态证据](feature-gaps/pvp-boundaries-20261108.json) 核验2份原客户端blob、两项真实请求/两项仅建包取消、模式160与地图166边界及当前有限实现。未发送切磋/追捕、切换PK模式或执行战斗、GS、GUI测试。
+
+## 第十一批：玩家交易、锁定与确认
+
+仅对照游戏内物品/虚拟货币交易，不发起交易，不改装备、存储、多人会话或资源策略。
+
+### FG-TRADE-001：原锁定和确认是分开的请求
+
+原 [GameSession](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs) 有交易申请457、报价同步460、锁定462、确认464、取消466。SendTransactionSync先写isPut/isCheque，物品分支写itemSlot/itemCount，票据分支写type/value；不能把itemSlot直接当当前NEW实例ID，也不能把多种票据简化成同一种金币后称原版恢复。锁定和确认分别调用AsyncRPCInvoke，不是同一个步骤的两个名称。
+
+当前 [SocialProtocol](../shared/SocialProtocol.cs) 使用NEW1830–1835，报价包含实例ID/数量与Gold，确认携带TradeId和Revision，没有相同的独立原462锁定请求。关闭差距应先证明原交易状态机、槽位身份、币种和双向确认规则，再选择恢复或保留明示NEW行为；不能只修改opcode数字对接。
+
+### FG-TRADE-002：当前NEW防换物逻辑存在，但不证明原交易互通
+
+当前 [Social.OfferSocialTrade/ConfirmSocialTrade](../server/Social.cs) 检查当前Revision，报价变更递增Revision并清除双方Confirmed，双方确认当前版本后才进入CommitSocialTrade；校验拥有、数量、已装备状态和报价内容变化。这些有限NEW保护不能因“尚非原版”而忽略，也不能被直接当作原服务器同等规则的证据。
+
+该文件的NEW限制还包括每方最多8项、同地图同zone、6单位距离及同账号拒绝。[既有SOCIAL说明](SOCIAL.md) 标明本地重建规则和非原opcode，测试范围不能越过这个声明。关闭原版差距须补原版容量、距离、身份与事务规则，并分别测试报价后换物、过期确认、断线与存储失败；本批只读代码，没有重新执行这些场景。
+
+### FG-TRADE-003：关闭窗口的取消与最终交易结果必须区分
+
+原 [TradingForm](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/TradingForm.cs) 在打开时设m_isTrading=true，收到TradeCancel事件设false；关闭时仅在仍为true才调用SendTradingCancel。这是有条件的客户端取消路径，不证明关闭时服务端一定取消，也不能以窗口消失判定交易完成或资产未转移。
+
+当前 [UnityRuntime](../server/UnityRuntime.cs) 对TradeInvite/Respond/Offer/Confirm明确返回native_trade_host_unavailable；而 [普通入口说明](../README.md) 是单活动角色、非多玩家共享世界。应区分旧NEW GameServer实现、原生模式拒绝与普通入口实际能力，不能把一个模块存在概括为当前普通入口已可双人交易。关闭条件须用实际选用模式的两个权威角色验证请求、持久化结果、断线恢复和客户端终态，而非复用单角色背包验收。
+
+本批 [交易静态证据](feature-gaps/trade-boundaries-20261108.json) 核验2份来源blob、5个原请求、条件取消和NEW版本确认边界。未交易、运行双角色、GS或GUI，未新增运行检查。
