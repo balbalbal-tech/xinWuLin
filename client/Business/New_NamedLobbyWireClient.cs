@@ -7,13 +7,13 @@ public enum NewNamedLobbyReplyDisposition { Ignored, Admitted, RetiredReadonly }
 public sealed class NewNamedLobbyHandoff
 {
  public string SelectionId{get;}public NewCharacterDirectoryRow Character{get;}
- internal object Lease{get;}internal NewNamedLobbyRequest Request{get;}internal bool Consumed;
+ internal object Lease{get;}internal NewNamedLobbyRequest Request{get;}internal bool Consumed;internal string? MultiPartIdentity=null;
  internal NewNamedLobbyHandoff(object lease,NewNamedLobbyRequest request,NewCharacterLobbySelectionResult value)
  {Lease=lease;Request=request;SelectionId=value.SelectionId;Character=value.Character;}
 }
 // No socket or Main here. The transport owner sends returned packets on the exact supplied lease.
 // Call Disconnect on ambiguous send/timeout. Never replace it with a definitive rejection.
-public sealed class NewNamedLobbyWireClient
+public sealed partial class NewNamedLobbyWireClient
 {
  sealed record Flight(object Lease,NewCharacterLobbyRequest Packet,NewNamedLobbyRequest? Local);
  sealed record SelectionRecovery(NewNamedLobbyRequest Local,NewCharacterSelectionRetirementRequest Scope);
@@ -22,11 +22,12 @@ public sealed class NewNamedLobbyWireClient
  readonly Dictionary<long,Flight> flights=new();
  readonly HashSet<long> retiredReadonly=new();
  readonly Queue<long> retiredReadonlyTimeouts=new();
- object? lease;string? session;long sequence;bool authenticated,entered;
+ object? lease;string? session;long sequence;bool authenticated,entered,enteredMultiPart;
  NewCharacterDirectoryListing? listing;NewNamedLobbyHandoff? handoff;
  public NewNamedLobbyClientState State{get;}
  public bool IsAuthenticated=>authenticated;
- public bool EnteredWorld=>entered;
+ public bool EnteredWorld=>entered&&!enteredMultiPart;
+ public bool EnteredMultiPart=>entered&&enteredMultiPart;
  public NewNamedLobbyHandoff? AwaitingGameplay=>handoff;
  public NewNamedLobbyWireClient(Action<object,NewCharacterLobbyRequest> send)
  {this.send=send;State=new(DispatchLocal);}
@@ -38,12 +39,12 @@ public sealed class NewNamedLobbyWireClient
   var hint=selectionRecovery is {Local:{Unknown:true,Action:NewNamedLobbyAction.Select}} recovery?recovery.Scope:null;
   var packet=new NewCharacterLobbyRequest(1,NewOrdinaryCharacterLobbyProtocol.Mode,1,NewCharacterLobbyOperation.Authenticate,Credential:credential){RetireSelection=hint};
   if(!NewOrdinaryCharacterLobbyProtocol.Shape(packet))throw new InvalidDataException("lobby_auth_input");
-  lease=transportLease;sequence=1;entered=false;Send(packet,null);
+  lease=transportLease;sequence=1;entered=false;enteredMultiPart=false;Send(packet,null);
  }
  public void Disconnect(object transportLease)
  {
   if(!ReferenceEquals(lease,transportLease))return;
-  State.Disconnect();lease=null;session=null;authenticated=false;entered=false;handoff=null;listing=null;flights.Clear();retiredReadonly.Clear();retiredReadonlyTimeouts.Clear();
+  State.Disconnect();lease=null;session=null;authenticated=false;entered=false;enteredMultiPart=false;handoff=null;listing=null;flights.Clear();retiredReadonly.Clear();retiredReadonlyTimeouts.Clear();
  }
  void Send(NewCharacterLobbyRequest packet,NewNamedLobbyRequest? local)
  {
@@ -170,7 +171,7 @@ public sealed class NewNamedLobbyWireClient
  // selection/character/lease correlation; it is not a substitute for world capability checks.
  public bool ObserveAdmittedGameplayJoin(object transportLease,NewNamedLobbyHandoff value,NewConfiguredWorldJoinResult admitted)
  {
-  if(!ReferenceEquals(lease,transportLease)||!ReferenceEquals(handoff,value)||!value.Consumed||entered)return false;
+  if(!ReferenceEquals(lease,transportLease)||!ReferenceEquals(handoff,value)||!value.Consumed||value.MultiPartIdentity is not null||entered)return false;
   if(!admitted.Accepted||admitted.Position is null||admitted.OrdinaryPlayerLifeCharacterId!=value.Character.CharacterId)throw new InvalidDataException("lobby_gameplay_join_selection");
   NewConfiguredWorldContract.Validate(admitted.Position);
   if(!State.AdmitSelectedGameplay(value.Request))return false;
