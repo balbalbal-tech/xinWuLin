@@ -20,13 +20,7 @@ internal sealed partial class CombatTestInventoryCapacityView:Panel
             HorizontalAlignment=HorizontalAlignment.Center,AutowrapMode=TextServer.AutowrapMode.WordSmart,SizeFlagsHorizontal=SizeFlags.ExpandFill};
         _label.AddThemeFontSizeOverride("font_size",18);AddChild(_label);
     }
-    internal static string Summary(CombatTestState? state)
-    {
-        if(!CombatTestItemGate.ValidInventory(state))return "";
-        var s=state!;
-        int main=s.Items.Count(i=>i.BagCell is >=0 and <30),first=s.Items.Count(i=>i.BagCell is >=30 and <60),last=s.Items.Count(i=>i.BagCell is >=60 and <64);
-        return $"快照背包：已占 {64-s.InventoryFreeCells}/64 格 · 空余 {s.InventoryFreeCells} 格\n主包 {main}/30 · 扩展1页 {first}/30 · 扩展2页 {last}/4";
-    }
+    internal static string Summary(CombatTestState? state)=>CombatTestInventorySummary.Describe(state);
     public override void _Process(double delta)
     {
         if(!_current()){Hide();SetProcess(false);QueueFree();return;}

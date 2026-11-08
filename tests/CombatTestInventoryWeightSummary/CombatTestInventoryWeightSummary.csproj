@@ -1,0 +1,13 @@
+<Project Sdk="Godot.NET.Sdk/4.6.3">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><UseSharedCompilation>false</UseSharedCompilation></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../shared/Jianxia2.Shared.csproj" />
+    <Compile Include="../../client/Business/CombatTestItemGate.cs" Link="Production/CombatTestItemGate.cs" />
+    <Compile Include="../../client/Business/CombatTestInventorySummary.cs" Link="Production/CombatTestInventorySummary.cs" />
+    <Compile Include="../../client/UI/CombatTestInventoryCapacityView.cs" Link="Production/CombatTestInventoryCapacityView.cs" />
+    <Compile Include="../../client/UI/Ui.cs" Link="Production/Ui.cs" />
+    <Compile Include="../../client/UI/SourceFonts.cs" Link="Production/SourceFonts.cs" />
+    <Compile Include="../../client/UI/SourceIcons.cs" Link="Production/SourceIcons.cs" />
+    <Compile Include="../../client/World/AssetFile.cs" Link="Production/AssetFile.cs" />
+  </ItemGroup>
+</Project>
