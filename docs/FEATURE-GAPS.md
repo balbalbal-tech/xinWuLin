@@ -2132,3 +2132,16 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - 这些直接访问落在特殊状态数组或2898条件子对象，并非显示向2838新增172/173。完整传递依赖中的文件读取、容器及b1fdaa仍未全部展开，因此本批只收窄职责，不宣称已穷尽所有间接副作用或证明任意运行manager不变。第111节“固定原七项有限owner”仍是独立且明确的可实现来源域。
 
 差距结论：衰减表、特殊状态配置和条件对象是相邻但不同的数据所有者。后续真实NPC激活应连接正确配置及持有状态，不能把初始化返回或加载特殊状态表当护盾已经应用，也不能把未执行的尾调用删成NEW空壳。证据已共享技能路线；未运行原GS、未改运行组件。
+
+
+## 113. 条件状态原表装载是独立四槽记录，不代表NPC已经激活
+
+第112节的b1fdaa已展开为完整[装载器](feature-gaps/condition-state-loader-20261108/b1fdaa.asm)和[条件名称查找](feature-gaps/condition-state-loader-20261108/b20358.asm)，两个FDE共1644字节，见[SOURCE_PINS](feature-gaps/condition-state-loader-20261108/SOURCE_PINS.json)。已取得固定原GS提交的[505原字节](feature-gaps/condition-state-loader-20261108/condition_state_config.original.txt)，来源与Git blob见[RESOURCE_PIN](feature-gaps/condition-state-loader-20261108/RESOURCE_PIN.json)。不是用同名NEW配置代替原资源。
+
+- b1fdaa读取“\settings\skill\condition_state_config.txt”，以KTab行2到总行数循环；每行先清零44h字节，ID<=0跳过。读取EffectTime、Condition及Condition_Param_1/2。b20358在子对象+30名称容器精确查找，空或未找到返回2；装载器结果>1跳过整行，不把未知条件默认为成功。
+- 行布局为ID+00、EffectTime+04、条件编号+08、两个参数+0C/+10；从+14起最多四个12字节槽，各为属性ID、值和Passed字节（后两项分别+18/+1C起）。名称用既有70f2d4映射，值默认0，Passed读取默认1且仅等于1才置true。不得把任何非零都解释为true。
+- 遇首个名称映射<=0立即结束属性槽循环，但仍走整行插入b26a00；不是跳过整行，也不是继续后面的非空槽。构造参数为完整44h记录；重复ID的容器结果在本体未检查，本批不据此猜覆盖/合并规则。四槽容量虽大于原文件三组列，原表尾空槽必须保留原读取边界。
+- 原表只有三行：ID1为if_target_hp_lower_than_me，EffectTime36，vertigo值1 Passed0、slow值50 Passed1；ID2为if_target_hp_percent_lower参数50，EffectTime180，reduce_damage_percent99、reduce_damage_num999、immune100，均Passed1；ID3为百分比条件参数20，EffectTime180，p_attack_percent_add50与m_attack_percent_add50。前述属性实际名称均带state_前缀。不含physical/magic_damage_absorb，不能用它证明172/173持有或提供护盾最终值。
+- 非空表即使没有有效行，循环结束也设置成功返回1；加载失败返回0。成功代表装载流程结束，不是规则命中或NPC已有状态。EffectTime36/180在此仅是原整数，未把它们换算成秒。条件回调实际比较、NPC登记与持有记录激活仍需独立执行证据。
+
+差距结论：现在可按原三行条件状态建立明确来源输入，但它与magic_attenuation及special_state_config各自独立。不能把条件配置初始化、710f22一般准入或STATE数值生成替代真实NPC持有应用；已同步技能路线，本批未执行原GS或修改运行组件。
