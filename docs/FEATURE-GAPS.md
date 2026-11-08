@@ -2530,3 +2530,16 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - AF8调用616f2e仅转618180。后者调用619ee6取得两值边界，再61a0ea读取计数、61a0fc处理该范围、重读计数并返回前后差值。底层查找、范围删除与节点析构尚未在本批完整证明，不能仅凭这层wrapper宣称AF8等价于托管字典Remove，或擅自把返回值当成功布尔。该AF8操作与60eb36的BE8关联向量清理不是同一个容器。
 
 差距结论：删除的目标文本通知、十槽显示清除和关联撤销具有不同数据源与调用时点，应分别保留。新增证据已共享技能路线；真实格式配置、AF8内部树操作和关联递归行为仍是显式依赖，未声称695的真实STATE登记、receiver或Host接入完成。基线b40e2c8运行代码未改。
+
+## 144. AF8范围删除先推进树迭代器，整树清空另走递归与头结点复位（静态取证）
+
+承接第143节，固定19个完整FDE共1031字节：[来源清单](feature-gaps/effect-af8-tree-removal-20261108/SOURCE_PINS.json)。本批只继续AF8容器内部，不改效果持有运行代码，也不把树节点删除当成710bfe效果撤销。
+
+- 618180在取得范围后，通过[61a0ea](feature-gaps/effect-af8-tree-removal-20261108/61a0ea.asm)读取container+28的QWORD计数，调用[61a0fc](feature-gaps/effect-af8-tree-removal-20261108/61a0fc.asm)删除范围，重读计数并返回差值。这个返回值是数量差，不应规范化成布尔，也不证明范围只含一个对象。619ee6的完整查找/比较依赖仍需另批闭合。
+- 61a0fc先比较first与begin、last与end是否都相等。begin由61bf82取container+18，end由618926取container+8地址，两者经61a612构造单指针迭代器；6189a8作指针相等比较。整个范围覆盖容器时调用61bfae，不逐项调用rebalance。否则当first!=last时执行逐项路径，空的非整树范围不删任何项。
+- 逐项路径先调用[61c03c](feature-gaps/effect-af8-tree-removal-20261108/61c03c.asm)：保存当前节点，通过原导入_Rb_tree_increment求后继并更新first，返回旧节点。之后才交[61c072](feature-gaps/effect-af8-tree-removal-20261108/61c072.asm)，以container+8作为树头调用_Rb_tree_rebalance_for_erase，随后把返回节点交61999a处理，正常返回后QWORD count减1。因此这里确实是先推进、再删除，与第141节60c60c先业务回调后才读效果链next的时序不同。
+- 整树路径[61bfae](feature-gaps/effect-af8-tree-removal-20261108/61bfae.asm)先由617c94取container+10根节点，再交[617c2a](feature-gaps/effect-af8-tree-removal-20261108/617c2a.asm)。它递归处理当前节点+18子树，保存+10子树，调用61999a处理当前节点，随后沿已保存子树继续；空节点直接结束。该递归是红黑树存储清理，不是BE8业务关联递归，不应混同或加效果撤销回调。
+- 递归正常返回后，61bfae依次将container+18设为container+8，将+10设0，将+20设为container+8，再清+28计数为0。相应字段地址叶子完整保存在本目录；不能只count=0而保留悬空根/边界节点。
+- [61999a](feature-gaps/effect-af8-tree-removal-20261108/61999a.asm)完整体先向61bbb8传节点+20的值区域，处理局部allocator后向61bbd6传整个节点，另有异常清理路径。其更深层值析构/分配器callee尚未在本批逐一闭合，因此不宣称已证明值区域无业务副作用或已可直接替换为任意托管字典。原生红黑树重平衡导入身份已核实，不执行原函数。
+
+差距结论：AF8删除的范围/计数、逐项推进顺序及整树头复位已可供后续持有实现对照。Type25运行格式配置、AF8键类型和查找规则、值析构依赖、BE8关联回调仍分别保留证据边界；未把局部树清理宣称成完整695登记删除闭环。基线b40e2c8未改运行行为，证据已共享技能线。
