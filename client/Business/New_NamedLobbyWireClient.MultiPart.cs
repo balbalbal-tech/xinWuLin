@@ -15,7 +15,7 @@ public sealed partial class NewNamedLobbyWireClient
  // This admits only the independent equipment session, not ordinary gameplay capabilities.
  public bool ObserveMultiPartJoin(object transportLease,NewNamedLobbyHandoff value,ReadOnlyMemory<byte> payload)
  {
-  if(!ReferenceEquals(lease,transportLease)||!ReferenceEquals(handoff,value)||!value.Consumed||value.MultiPartIdentity is null||entered)return false;
+  if(!ReferenceEquals(lease,transportLease)||!ReferenceEquals(handoff,value)||!value.Consumed||value.MultiPartIdentity is null||value.CombinedJoin||entered)return false;
   try
   {
    var reply=NewMultiPartEquipmentProtocol.DecodeJoinReply(payload.Span);

@@ -7,7 +7,7 @@ public enum NewNamedLobbyReplyDisposition { Ignored, Admitted, RetiredReadonly }
 public sealed class NewNamedLobbyHandoff
 {
  public string SelectionId{get;}public NewCharacterDirectoryRow Character{get;}
- internal object Lease{get;}internal NewNamedLobbyRequest Request{get;}internal bool Consumed;internal string? MultiPartIdentity=null;
+ internal object Lease{get;}internal NewNamedLobbyRequest Request{get;}internal bool Consumed;internal bool CombinedJoin=false;internal string? MultiPartIdentity=null;
  internal NewNamedLobbyHandoff(object lease,NewNamedLobbyRequest request,NewCharacterLobbySelectionResult value)
  {Lease=lease;Request=request;SelectionId=value.SelectionId;Character=value.Character;}
 }
@@ -22,11 +22,12 @@ public sealed partial class NewNamedLobbyWireClient
  readonly Dictionary<long,Flight> flights=new();
  readonly HashSet<long> retiredReadonly=new();
  readonly Queue<long> retiredReadonlyTimeouts=new();
- object? lease;string? session;long sequence;bool authenticated,entered,enteredMultiPart;
+ object? lease;string? session;long sequence;bool authenticated,entered,enteredMultiPart,enteredCombined;
  NewCharacterDirectoryListing? listing;NewNamedLobbyHandoff? handoff;
  public NewNamedLobbyClientState State{get;}
  public bool IsAuthenticated=>authenticated;
- public bool EnteredWorld=>entered&&!enteredMultiPart;
+ public bool EnteredWorld=>entered&&!enteredMultiPart&&!enteredCombined;
+ public bool EnteredCombined=>entered&&enteredCombined;
  public bool EnteredMultiPart=>entered&&enteredMultiPart;
  public NewNamedLobbyHandoff? AwaitingGameplay=>handoff;
  public NewNamedLobbyWireClient(Action<object,NewCharacterLobbyRequest> send)
@@ -39,12 +40,12 @@ public sealed partial class NewNamedLobbyWireClient
   var hint=selectionRecovery is {Local:{Unknown:true,Action:NewNamedLobbyAction.Select}} recovery?recovery.Scope:null;
   var packet=new NewCharacterLobbyRequest(1,NewOrdinaryCharacterLobbyProtocol.Mode,1,NewCharacterLobbyOperation.Authenticate,Credential:credential){RetireSelection=hint};
   if(!NewOrdinaryCharacterLobbyProtocol.Shape(packet))throw new InvalidDataException("lobby_auth_input");
-  lease=transportLease;sequence=1;entered=false;enteredMultiPart=false;Send(packet,null);
+  lease=transportLease;sequence=1;entered=false;enteredMultiPart=false;enteredCombined=false;Send(packet,null);
  }
  public void Disconnect(object transportLease)
  {
   if(!ReferenceEquals(lease,transportLease))return;
-  State.Disconnect();lease=null;session=null;authenticated=false;entered=false;enteredMultiPart=false;handoff=null;listing=null;flights.Clear();retiredReadonly.Clear();retiredReadonlyTimeouts.Clear();
+  State.Disconnect();lease=null;session=null;authenticated=false;entered=false;enteredMultiPart=false;enteredCombined=false;handoff=null;listing=null;flights.Clear();retiredReadonly.Clear();retiredReadonlyTimeouts.Clear();
  }
  void Send(NewCharacterLobbyRequest packet,NewNamedLobbyRequest? local)
  {
