@@ -2555,3 +2555,15 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - 61999a含异常清理出口，正常返回才由上层61c072减计数。有限托管组件若保留内嵌值/节点所有权，必须区分值生命周期、树节点释放与外层效果撤销；不能因为正常析构不改属性就把整个AF8处理直接忽略。
 
 差距结论：AF8值析构的业务副作用边界已收紧，未见原效果撤销重入；但AF8键范围查找全域、Type25文案配置与BE8业务关联递归仍未由本批关闭。基线b40e2c8运行代码未改，新增证据已同步技能路线。
+
+## 146. AF8按无符号DWORD寻找等值范围，不能推断唯一键或有符号排序（静态取证）
+
+为技能路线补齐第143–145节查找前置，固定八个完整FDE共967字节：[来源与边界见证](feature-gaps/effect-af8-key-range-20261108/SOURCE_PINS.json)。这是当前AF8删除入口使用的键范围查询，不是BE8关联vector的查找器。
+
+- [45d3a8](feature-gaps/effect-af8-key-range-20261108/45d3a8.asm)对两个参数地址各读取DWORD，cmp之后使用setb，明确是uint32小于比较，不是signed int32小于。0x80000000位于0x7fffffff之后，0xffffffff位于0之后。不能因为效果ID通常为正就忽略高位域或用有符号排序构造原等价容器。
+- [61be96](feature-gaps/effect-af8-key-range-20261108/61be96.asm)经61cf8e取树节点+20，再61c23a原样返回该值首地址；所以比较键是节点+20的DWORD。内嵌KCustomStateNode位于节点+28，不能把其字段当key。查询参数也是指向DWORD的地址，并非指针数值本身参与比较。
+- [619ee6](feature-gaps/effect-af8-key-range-20261108/619ee6.asm)从container+10根及container+8头开始。若nodeKey<query，走节点+18右子树；否则若query<nodeKey，记当前为候选并走+10左子树；两次比较均false才找到等值。无匹配时返回两个相同候选迭代器，因此上层删除是空范围，不会误删下一个较大的key。
+- 命中后，它从命中节点左子树与当前节点候选调用[61a554](feature-gaps/effect-af8-key-range-20261108/61a554.asm)求第一个不小于query的边界，同时从右子树及原上界候选调用[61bec2](feature-gaps/effect-af8-key-range-20261108/61bec2.asm)求第一个大于query的边界。61bf52按lower、upper顺序复制两个迭代器，返回半开区间[lower,upper)。不是只返回某个命中节点与其next。
+- 61a554遇nodeKey>=query保存候选后向左，否则向右；61bec2遇query<nodeKey保存候选后向左，否则向右。结合第144节范围删除与前后计数差，查询会覆盖合法树中所有等值节点。此实现可用于unique或multi容器，仅凭equal_range不能证明AF8插入允许重复，也不能证明只可能一个节点。本批未核验实际插入入口，有限实现须显式保留这一证据边界。
+
+差距结论：删除键的字节宽度、无符号顺序、节点位置及上下边界均已确认，已立即提醒技能路线避免signed排序。实际AF8构造/插入唯一性、Type25文案配置、BE8关联递归仍单列未解；未将这一静态查找恢复说成真实NPC持有登记已接入。基线b40e2c8运行代码未改。
