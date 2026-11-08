@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 4.01,
+  "peak_group_rss_kib": 317040,
+  "peak_process_rss_kib": 164484,
+  "command": [
+    "bash",
+    "-c",
+    "python3 map-source-audit-20261108/tests/Map518ClientNavigation/prepare.py && dotnet build map-source-audit-20261108/tests/Map518ClientNavigation/Map518ClientNavigation.csproj --configuration Release -m:1 /p:BuildInParallel=false /p:UseSharedCompilation=false && dotnet map-source-audit-20261108/tests/Map518ClientNavigation/bin/Release/net8.0/Map518ClientNavigation.dll map-source-audit-20261108/tests/Map518ClientNavigation/resources/navigation.json.gz"
+  ]
+}
