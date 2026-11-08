@@ -20,7 +20,7 @@ TrainingEquipmentStoreFence captured;string identity,hash;byte[] persisted;
 using(var store=FreshCombatQuestStore.CreateTrainingEquipmentGeneric(path,policy,initial,registry,deployment,creation))
 {
  Reject(()=>TrainingEquipmentStoreFence.Capture(store,table,positions),"unclaimed_not_owned");
- var before=store.Read();var owner=store.BindAuthenticatedOwner(before.CharacterId);var position=before.Position with{MapEpoch=before.Position.MapEpoch+1,Revision=before.Position.Revision+1};
+ var before=store.Read();var retired=store.BindAuthenticatedOwner(before.CharacterId);var owner=store.BindAuthenticatedOwner(before.CharacterId);var position=before.Position with{MapEpoch=before.Position.MapEpoch+1,Revision=before.Position.Revision+1};
  var context=new TrustedCombatContext(before.CharacterId,before.ConnectionGeneration+1,position,true);
  var geometry=new Geometry();using var journal=store.PrepareMapEntry(owner,before,()=>context,geometry);var map=CombatMapRegistry.ForMap(registry,(uint)position.MapId);
  using var core=WorldCombatCore.CreateFresh(map,map.Monsters.Values.Select(x=>new RuntimeMonsterObservation(x,1,true)).ToArray(),position.MapEpoch,before.CharacterId,journal,geometry);
@@ -29,13 +29,24 @@ using(var store=FreshCombatQuestStore.CreateTrainingEquipmentGeneric(path,policy
  identity=captured.Binding.Instance.InstanceId;
  Check(captured.StoreRevision==claimed.StoreRevision&&!captured.Equipped&&identity==claimed.Equipment!.Instance!.InstanceId,"actual_owned_snapshot_binding");
  Check(store.ReadCommittedBytes().SequenceEqual(beforeRead),"capture_does_not_write");
- var equipped=store.EquipTrainingWeapon(owner,claimed,Guid.NewGuid().ToString("N"));
+ Reject(()=>TrainingEquipmentBoundCommand.Equip(store,retired,captured,Guid.NewGuid().ToString("N")),"bound_command_rejects_retired_actual_lease");
+ Check(store.ReadCommittedBytes().SequenceEqual(beforeRead),"retired_lease_rejection_no_write");
+ string equipOperation=Guid.NewGuid().ToString("N");
+ var equipped=TrainingEquipmentBoundCommand.Equip(store,owner,captured,equipOperation);
  Reject(()=>captured.RequireCurrent(store),"old_fence_rejected_after_real_commit");
  Reject(()=>store.UnequipTrainingWeapon(owner,claimed,Guid.NewGuid().ToString("N")),"real_store_rejects_old_expected_snapshot");
  var fresh=TrainingEquipmentStoreFence.Capture(store,table,positions);fresh.RequireCurrent(store);
  Check(fresh.Equipped&&fresh.StoreRevision==equipped.StoreRevision&&fresh.Binding.Instance.InstanceId==identity,"new_fence_retains_instance_after_equip");
  Check(fresh.InventorySha256==captured.InventorySha256&&fresh.AggregateSha256!=captured.AggregateSha256,"ownership_constant_aggregate_advances");
- captured=fresh;hash=fresh.AggregateSha256;persisted=store.ReadCommittedBytes();
+ Reject(()=>TrainingEquipmentBoundCommand.Unequip(store,owner,captured,Guid.NewGuid().ToString("N")),"bound_command_rejects_old_fence");
+ byte[] beforeRejected=store.ReadCommittedBytes();
+ Reject(()=>TrainingEquipmentBoundCommand.Unequip(store,owner,fresh,equipOperation),"bound_command_rejects_persisted_operation_replay");
+ Check(store.ReadCommittedBytes().SequenceEqual(beforeRejected),"replay_rejection_no_write");
+ var unequipped=TrainingEquipmentBoundCommand.Unequip(store,owner,fresh,Guid.NewGuid().ToString("N"));
+ Check(!unequipped.Equipment!.Equipped&&unequipped.InventorySha256==claimed.InventorySha256&&unequipped.Equipment.Instance!.InstanceId==identity,"actual_bound_unequip_conserves_owned_instance");
+ var finalFence=TrainingEquipmentStoreFence.Capture(store,table,positions);
+ _=TrainingEquipmentBoundCommand.Equip(store,owner,finalFence,Guid.NewGuid().ToString("N"));
+ captured=TrainingEquipmentStoreFence.Capture(store,table,positions);hash=captured.AggregateSha256;persisted=store.ReadCommittedBytes();
 }
 using(var reopened=FreshCombatQuestStore.OpenTrainingEquipmentGeneric(path,policy,registry,deployment,creation))
 {

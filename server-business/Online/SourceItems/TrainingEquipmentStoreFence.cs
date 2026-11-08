@@ -31,6 +31,8 @@ public sealed class TrainingEquipmentStoreFence
         if(!ReferenceEquals(snapshot,current)||current.StoreRevision!=snapshot.StoreRevision||current.AggregateSha256!=snapshot.AggregateSha256||current.InventorySha256!=snapshot.InventorySha256)
             throw new InvalidDataException("training_store_fence_stale");
     }
+    internal CombatQuestSnapshot RequireExpected(FreshCombatQuestStore currentStore)
+    {RequireCurrent(currentStore);return snapshot;}
     // No snapshot adoption/write method: the actual Store mutation must still take
     // a live authenticated AggregateLease and recheck its own expected snapshot.
 }

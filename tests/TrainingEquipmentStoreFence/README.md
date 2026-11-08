@@ -31,3 +31,23 @@ set HostAssemblyDirectory to the actual validated Release output. This covers ex
 single-weapon durable API plus new read fence, not new multi-part persistence,
 network/UI integration, fault injection or full Host/Client/Godot acceptance.
 Parent3192fcbb479ca057bd6051a7eb01b662f556c8a6. Frozen candidates untouched.
+
+## Phase 8: bound command adapter to existing single-weapon writes
+
+TrainingEquipmentBoundCommand accepts a real existing AggregateLease plus the
+verified Store fence. It obtains the exact captured snapshot only after checking
+that fence against the same Store, then invokes the existing EquipTrainingWeapon
+or UnequipTrainingWeapon. The actual Store rechecks lease/CAS under its own gate,
+so a race after the fence check cannot bypass version validation. No lease is
+manufactured, no permission is inferred from a source row, no retry occurs, and
+no post-commit validation exception is introduced by the adapter. It adds neither
+a network command nor any production call site or multi-part save schema.
+
+Updated real Store test passes16 checks including retired real lease rejection
+without file change, stale fence, persisted operation-ID replay rejection without
+file change, actual Equip→Unequip→Equip with unchanged owned instance/inventory,
+and disk reopen. Existing single-weapon persistence is used, not a simulated
+writer. This does not establish account authentication, UI or multi-part adoption.
+Original coordinated guard120s/group1024/process768MiB: exit0/bounded_failure=null,
+4.77s,peak group409628/process240960KiB. No Host/Client rebuild or engine launch.
+Parent3c429a0b11d2838ebbaea1d74b1027b022af2ff0; frozen candidates unchanged.
