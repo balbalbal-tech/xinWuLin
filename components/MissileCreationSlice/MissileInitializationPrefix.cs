@@ -22,4 +22,21 @@ public sealed partial class MissileCreationSlice
         }
         faulted=false;
     }
+    // Contiguous next six selections6a4d55..6a4ef3; stops before caster attribute100.
+    public void InitializeReached6a4d55(int index,int level,object? capturedCaster,IMissileInitializationInputs inputs)
+    {
+        RequireLive();if(index<=0||index>=bodies.Length||Read(bodies[index],0x2c)!=index)
+            throw new InvalidOperationException("Active held missile required.");
+        faulted=true;
+        int[] templateOffsets={0x3c,0x40,0x44,0x48,0x4c,0x54};
+        int[] destinationOffsets={0x17,0x18,0x19,0x1c,0x20,0x24};
+        for(int i=0;i<6;i++)
+        {
+            int value=inputs.ReadSkillByte(0x1d7e+i)!=0
+                ?inputs.Virtual20(0x52+i,level,capturedCaster):inputs.ReadTemplateDword(templateOffsets[i]);
+            if(i==3||i==4)Write(bodies[index],destinationOffsets[i],value);
+            else bodies[index][destinationOffsets[i]]=unchecked((byte)value);
+        }
+        faulted=false;
+    }
 }

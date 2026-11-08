@@ -16,5 +16,13 @@ class Program {
  for(int j=0;j<b.Length;j++)if(j<8||j>=0x17)Check(b[j]==before[j]);Check(p.ActiveCount==1&&p.Members(0).SequenceEqual(new[]{1}));
  i=new I{Flags=255};p.InitializeReached6a4bb7(1,7,i.Caster,i);b=p.CopyBody(1);Check(Read(b,8)==-76&&b[0x16]==unchecked((byte)-81));Check(i.Log.All(x=>!x.StartsWith("t")));
  var q=Pool();i=new I{FailAt=0x1d7a};bool fault=false;try{q.InitializeReached6a4bb7(1,7,i.Caster,i);}catch(InvalidOperationException){fault=true;}Check(fault);bool poisoned=false;try{q.CopyBody(1);}catch(InvalidOperationException){poisoned=true;}Check(poisoned);
+ var r=Pool();i=new I();r.InitializeReached6a4bb7(1,7,i.Caster,i);i.Log.Clear();before=r.CopyBody(1);
+ r.InitializeReached6a4d55(1,7,i.Caster,i);b=r.CopyBody(1);
+ Check(b[0x17]==0x3c&&b[0x18]==0x40&&b[0x19]==0x44&&b[0x24]==0x54);
+ Check(Read(b,0x1c)==0x148&&Read(b,0x20)==0x14c);
+ Check(string.Join(",",i.Log)=="f7550,t60,f7551,t64,f7552,t68,f7553,t72,f7554,t76,f7555,t84");
+ for(int j=0;j<b.Length;j++)if(!(j>=0x17&&j<=0x19)&&!(j>=0x1c&&j<=0x24))Check(b[j]==before[j]);
+ i=new I{Flags=1};r.InitializeReached6a4d55(1,7,i.Caster,i);b=r.CopyBody(1);
+ Check(Read(b,0x1c)==-85&&Read(b,0x20)==-86&&b[0x24]==unchecked((byte)-87));Check(r.ActiveCount==1&&r.Members(0).Length==1);
  Console.WriteLine($"PASS {n} checks; held allocation body prefix, remaining initialization and activation unresolved");}
 }
