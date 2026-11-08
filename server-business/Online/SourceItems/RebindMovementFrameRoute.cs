@@ -13,8 +13,11 @@ internal sealed class RebindMovementFrameRoute:IDisposable
  static readonly ConditionalWeakTable<Stream,object> readers=new();
  internal static string IdentitySha256=>G.Policy.Hash(new{Version=1,Wire=NewRebindMovementProtocol.Mode,Movement=RebindMobileMapSession.IdentitySha256,Task=false,Equipment=false,Upgrade=false});
  readonly SslStream stream;readonly NewRebindTaskTlsSelection selection;readonly RebindMobileMapSession mobile;
- readonly string nonce=Convert.ToHexString(RandomNumberGenerator.GetBytes(32)).ToLowerInvariant();long watermark;int reading,closed;
+ readonly string nonce=Convert.ToHexString(RandomNumberGenerator.GetBytes(32)).ToLowerInvariant();long watermark;int reading,closed;bool externalReader;
  RebindMovementFrameRoute(SslStream stream,NewRebindTaskTlsSelection selection,RebindMobileMapSession mobile){this.stream=stream;this.selection=selection;this.mobile=mobile;}
+ internal static RebindMovementFrameRoute AttachDispatcher(SslStream stream,NewRebindTaskTlsSelection selection,RebindMobileMapSession mobile)
+ {lock(readers){if(readers.TryGetValue(stream,out _))throw new InvalidOperationException("movement_reader_claimed");readers.Add(stream,new());}return new(stream,selection,mobile){externalReader=true};}
+ internal Task StartDispatcherAsync(CancellationToken stop)=>FrameCodec.WriteAsync(stream,NewRebindMovementProtocol.Reply,NewRebindMovementProtocol.Encode(Response(0,NewRebindMovementCode.Ready)),stop);
  internal static async Task<RebindMovementFrameRoute> AcceptAsync(SslStream stream,NewRebindTaskTlsSelection selection,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,CancellationToken stop)
  {
   lock(readers){if(readers.TryGetValue(stream,out _))throw new InvalidOperationException("movement_reader_claimed");readers.Add(stream,new());}
@@ -34,12 +37,15 @@ internal sealed class RebindMovementFrameRoute:IDisposable
   var r=mobile.ReadCurrent();var p=r.Position;
   return new(1,NewRebindMovementProtocol.Mode,IdentitySha256,nonce,id,code,new(r.CharacterId,r.ConnectionGeneration,(uint)p.MapId,p.MapEpoch,p.Revision,r.StoreRevision,r.AggregateSha256,p.X,p.Y,p.Z,mobile.Moving));
  }
- internal async Task<bool> ProcessNextAsync(CancellationToken stop)
+ internal Task<bool> ProcessNextAsync(CancellationToken stop)=>ProcessAsync(null,false,stop);
+ internal Task<bool> ProcessFrameAsync(Packet frame,CancellationToken stop)=>ProcessAsync(frame,true,stop);
+ async Task<bool> ProcessAsync(Packet? supplied,bool dispatched,CancellationToken stop)
  {
+  if(dispatched!=externalReader)throw new InvalidOperationException("movement_reader_mode");
   if(Interlocked.Exchange(ref reading,1)!=0)throw new InvalidOperationException("movement_concurrent_reader");
   try
   {
-   ObjectDisposedException.ThrowIf(Volatile.Read(ref closed)!=0,this);var frame=await FrameCodec.ReadAsync(stream,stop);if(frame is null){Dispose();return false;}if(frame.Opcode!=NewRebindMovementProtocol.Request)throw new InvalidDataException("movement_opcode");
+   ObjectDisposedException.ThrowIf(Volatile.Read(ref closed)!=0,this);var frame=dispatched?supplied:await FrameCodec.ReadAsync(stream,stop);if(frame is null){Dispose();return false;}if(frame.Opcode!=NewRebindMovementProtocol.Request)throw new InvalidDataException("movement_opcode");
    var request=NewRebindMovementProtocol.DecodeRequest(frame.Payload);if(request.Identity!=IdentitySha256||request.Nonce!=nonce||request.RequestId<=watermark)throw new InvalidDataException("movement_scope_or_replay");watermark=request.RequestId;
    NewRebindMovementReply reply;bool uncertain=false;
    try
@@ -62,5 +68,5 @@ internal sealed class RebindMovementFrameRoute:IDisposable
   }
   catch{Dispose();throw;}finally{Volatile.Write(ref reading,0);}
  }
- public void Dispose(){if(Interlocked.Exchange(ref closed,1)!=0)return;try{mobile.Dispose();}finally{try{selection.Dispose();}finally{stream.Dispose();}}}
+ public void Dispose(){if(Interlocked.Exchange(ref closed,1)!=0)return;if(externalReader)return;try{mobile.Dispose();}finally{try{selection.Dispose();}finally{stream.Dispose();}}}
 }
