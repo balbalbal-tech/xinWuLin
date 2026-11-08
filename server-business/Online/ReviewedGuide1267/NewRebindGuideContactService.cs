@@ -27,6 +27,20 @@ internal sealed class NewRebindGuideContactService:IDisposable
    world.Begin(1267,true,source.Publisher.Identity);return source.AcceptancePages;
   });
  }
+ // Explicit server composition step only. No v6 request calls this method.
+ // A new authenticated map owner must opt in with the current full root CAS;
+ // Store preserves business records/rewards and issues a separate owner binding.
+ internal ReviewedGuideOwnerBinding Restore(long id,long revision,string hash)
+ {
+  lock(map.Gate)return map.WithCurrent((store,lease,journal,root)=>{
+   Request(id,revision,hash,root);world.Cancel();
+   if(attached)throw new InvalidOperationException("rebind_task_already_attached");
+   var operation=Guid.NewGuid().ToString("N");
+   var ticket=world.Run(()=>store.PrepareReviewedGuideRebind(lease,root,operation,world,clock));
+   var result=world.Run(()=>store.ConfirmReviewedGuideRebind(lease,root,ticket));
+   attached=true;return result;
+  });
+ }
  internal void Acknowledge(long id,long revision,string hash,int page,uint group,uint dialogue,string textHash)
  {lock(map.Gate)map.WithCurrent((store,lease,journal,root)=>{Request(id,revision,hash,root);world.AcknowledgePage(page,group,dialogue,textHash);return true;});}
  internal G.OperationResult Accept1267(long id,long revision,string hash)
