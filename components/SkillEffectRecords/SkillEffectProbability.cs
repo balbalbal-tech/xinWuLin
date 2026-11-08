@@ -5,11 +5,15 @@ public sealed partial class SkillEffectRecords
     // Reached5b5b82 AFTER modifier and optional M branch; explicit actor/local observations.
     public EffectProbabilityWrite WriteReachedNonProxyProbability(int level,int item,int sourceKind,short sourceLevel,
         int observedTargetLevel,int negativeDifferenceAllowance,int observedInput68,int argument18)
+        =>WriteReachedNonProxyProbabilityForChannel(0,level,item,sourceKind,sourceLevel,observedTargetLevel,negativeDifferenceAllowance,observedInput68,argument18);
+    // Same original record calculation, explicit selected table rather than channel0 assumption.
+    public EffectProbabilityWrite WriteReachedNonProxyProbabilityForChannel(int selector,int level,int item,int sourceKind,short sourceLevel,
+        int observedTargetLevel,int negativeDifferenceAllowance,int observedInput68,int argument18)
     {
-        Level(level);int count=Count(0,level);
-        if(count<0||count>20||item<0||item>=count)throw new InvalidOperationException("NEW existing channel0 record required.");
+        Level(level);int channel=Channel(selector),count=Count(selector,level);
+        if(count<0||count>20||item<0||item>=count)throw new InvalidOperationException("NEW existing selected-channel record required.");
         if(sourceKind==13)throw new NotSupportedException("NEW kind13 proxy UID/owner path is not recovered by this method.");
-        int record=Records[0]+level*0x5a0+item*0x48;
+        int record=Records[channel]+level*0x5a0+item*0x48;
         int difference=unchecked((int)sourceLevel-observedTargetLevel);
         if(difference<0)
         {

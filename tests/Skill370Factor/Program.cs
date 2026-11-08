@@ -21,6 +21,23 @@ for(int level=1;level<=8;level++)for(int item=0;item<2;item++){
   Check(BinaryPrimitives.ReadInt32LittleEndian(owner.CopyRecord(1,level,item).AsSpan(0x44))==expected);
  }
 }
+// Actual STATE mode0, not damage mode2; maps are explicit complete synthetic observations.
+var originalMap=new SkillModifierMap([new(0,370,347,347,3,50,1),new(2,370,347,347,999,999,1)]);
+for(int level=1;level<=8;level++){
+ int raw=owner.WriteReachedDOnlyFactor(1,level,0,100);
+ int modified=owner.ApplyReachedStateFactorModifier(level,0,370,originalMap);
+ Check(modified==3+unchecked(raw*150)/100);
+ var probability=owner.WriteReachedNonProxyProbabilityForChannel(1,level,0,0,30,40,5,123,456);
+ Check(probability.ProbabilityAt40==100);
+ Check(BinaryPrimitives.ReadInt32LittleEndian(owner.CopyRecord(1,level,0).AsSpan(0x44))==modified);
+}
+// Missing mode0 does not borrow mode2 or substituted owner's map.
+var wrongMode=new SkillModifierMap([new(2,370,347,347,999,999,1)]);
+int rawOnly=owner.WriteReachedDOnlyFactor(1,1,0,100);
+Check(owner.ApplyReachedStateFactorModifier(1,0,370,wrongMode)==rawOnly);
+var mImage=owner.CopyImage();BinaryPrimitives.WriteInt32LittleEndian(mImage.AsSpan(0x944c+0x5a0+0x2c),1);
+var mOwner=Make(mImage);bool mBlocked=false;try{mOwner.ApplyReachedStateFactorModifier(1,0,370,originalMap);}catch(NotSupportedException){mBlocked=true;}
+Check(mBlocked&&mImage.SequenceEqual(mOwner.CopyImage()));
 // CVTT overflow differs from unchecked integer sum.
 var image=owner.CopyImage();int at=0x944c+0x5a0;
 BinaryPrimitives.WriteInt32LittleEndian(image.AsSpan(at+0x38),int.MaxValue);
