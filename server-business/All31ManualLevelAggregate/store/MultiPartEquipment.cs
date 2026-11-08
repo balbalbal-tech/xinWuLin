@@ -31,6 +31,7 @@ public sealed partial class FreshCombatQuestStore
     {ArgumentNullException.ThrowIfNull(creation);RequireGenericRootDeployment(deployment);return OpenInternal(directory,policy,registry,faults,clock,false,deployment:deployment,ordinaryLife:true,ordinaryCreation:creation,multiPartEquipment:true);}
     private static void ValidateMultiPartEquipmentShape(Aggregate aggregate)
     {
+        if(aggregate.Profile==GsFreshBootstrapProfile){if(!Bytes(aggregate.MultiEquipment).AsSpan().SequenceEqual(Bytes(MultiPartEquipmentPartition.Fresh)))throw Conflict("gs_fresh_equipment_must_be_empty");return;}
         if(aggregate.Profile is not(MultiPartEquipmentProfile or CombinedGuideEquipmentProfile))
         {if(aggregate.MultiEquipment is not null)throw Conflict("multipart_equipment_foreign_profile");return;}
         if(aggregate.Profile==CombinedGuideEquipmentProfile)ValidateCombinedBootstrap(aggregate);
