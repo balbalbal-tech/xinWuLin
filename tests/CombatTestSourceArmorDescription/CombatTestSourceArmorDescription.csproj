@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><UseSharedCompilation>false</UseSharedCompilation></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../shared/Jianxia2.Shared.csproj" />
+    <Compile Include="../../client/Business/CombatTestSourceItemDescription.cs" Link="Production/CombatTestSourceItemDescription.cs" />
+    <Compile Include="../../client/Business/CombatTestSourceArmorDescription.cs" Link="Production/CombatTestSourceArmorDescription.cs" />
+    <None Include="../../server-business/Online/CombatTestItems/Resources/*catalog.json" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

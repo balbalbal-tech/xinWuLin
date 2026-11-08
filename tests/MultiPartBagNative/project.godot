@@ -1,0 +1,11 @@
+config_version=5
+[application]
+config/name="Isolated original bag native controls NOT DEFAULT"
+run/main_scene="res://Probe.tscn"
+[dotnet]
+project/assembly_name="NativeBag"
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+[rendering]
+renderer/rendering_method="gl_compatibility"

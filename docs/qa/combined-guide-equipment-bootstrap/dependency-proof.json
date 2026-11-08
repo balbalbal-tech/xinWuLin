@@ -1,0 +1,15 @@
+{
+  "formalDllCountVerified": 86,
+  "formalHashesReference": "docs/qa/task-store-continuity-verification/dependency-match.json",
+  "referenceSha256": "9b6e8d1a488c21e874fafb37bd590a5550d853fc107458400e43a98b6950d3b1",
+  "dependencies": [
+    "f43e9903ac94adf9cc47f65da4cf9a63fd86eb9b",
+    "23b1a485c45d861b5e963b0286905c15b76d8ba2"
+  ],
+  "compiledProduction": [
+    "all All31ManualLevelAggregate/store/*.cs plus original level-table resource",
+    "complete GenericQuestCore project"
+  ],
+  "formalStoreAndCoreExcluded": true,
+  "unchangedFormalHostUsedFor": "original startup deployment and real catalog only; no Host launch or new profile WorldSave"
+}

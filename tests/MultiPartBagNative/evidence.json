@@ -1,0 +1,34 @@
+{
+  "kind": "isolated-real-Godot-controls-and-real-Store-TCP",
+  "defaultEntryEnabled": false,
+  "pixelScreenshotVerified": false,
+  "nativeChecks": 31,
+  "serverChecks": 2,
+  "guard": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 17.55,
+    "peak_group_rss_kib": 802548,
+    "peak_process_rss_kib": 508400
+  },
+  "sourceHashes": {
+    "tests/MultiPartBagNative/Probe.cs": "323aead98cf12cbc76221ed6b35b7219ccfd94e382320e19644541a91c29f473",
+    "tests/MultiPartStoreSchema/NativeBagServer.cs": "30dc8cf5993f872f85947e388649acb7e12e393d90ec626e6364c7d5905b5017",
+    "client/UI/NewMultiPartSourceBagView.cs": "aac2ff22d1fcafe226cbf1c212a5c98bc67b1a379267b0f7e22f3c1146bda6b1",
+    "client/Business/NewMultiPartBagController.cs": "85423bde0468a0d0c2e12d7920f8bb319a0aef4e1d56497d83cd2c8e479d44e0",
+    "client/Business/NewMultiPartSelectedClient.cs": "42751e9ca4fb63b047a2d6d0be4825de6cf10f43492ac97feb768ee812f601a1",
+    "client/UI/NewMultiPartBagEntry.cs": "aae18b338ff4df047c3b7d10575710feded5fa9e50a27ab0511bcb43f1b3b5f3"
+  },
+  "nativeAssemblySha256": "6e90f0fc59f6592dcec4bbc0abf373b894b12f2716d2b67b88f9e4508fd1b249",
+  "sourcePrefabSha256": "ba11b856835d336ea154c713ab1ec99b2457acc345dc4f0beb4282e2d909f5ce",
+  "guardScriptSha256": "30bdf1313d7f0460100a000e0bde6880e315e80e3573aa6a571aa0684f614139",
+  "logicalViewport": [
+    1280,
+    720
+  ],
+  "optionalEntryMountedInProbe": true,
+  "priorAttempts": [
+    "Preparation called with parent instead of client directory; missing DLL caused compile failure, before native runtime. Corrected argument, fresh stage.",
+    "Entry assertion failed because headless supplied a 64x64 viewport; two follow-up diagnostic assertions located the mismatch. No guard trigger. Set and asserted explicit 1280x720 logical viewport; final native flow passed."
+  ]
+}

@@ -69,7 +69,7 @@ public sealed partial class GameConnection : IDisposable
             if (!Incoming.TryDequeue(out packet)) return ReceiveQueueStatus.Empty;
             if (_receiveStamps.TryGetValue(packet, out var stamp) && stamp.Generation == _generation)
                 receivedAt = stamp.Milliseconds;
-            _receiveStamps.Remove(packet);
+            // Weak provenance remains for explicit post-dequeue dispatch fences; no strong packet retention.
             return ReceiveQueueStatus.Packet;
         }
     }

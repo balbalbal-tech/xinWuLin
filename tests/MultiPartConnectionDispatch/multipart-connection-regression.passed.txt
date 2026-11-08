@@ -1,0 +1,44 @@
+PASS initial idle never reports disconnect
+PASS FIFO and original budget True
+PASS normal live drain preserves remainder True
+PASS next frame consumes exact remaining3
+PASS zero budget never consumes True
+PASS FIFO and original budget False
+PASS normal live drain preserves remainder False
+PASS zero budget never consumes False
+PASS closure boundary stop eof before=True
+PASS no queued packet crosses close eof before=True
+PASS closed presentation not repeated each frame eof before=True
+PASS closure boundary stop eof before=False
+PASS no queued packet crosses close eof before=False
+PASS closed presentation not repeated each frame eof before=False
+PASS closure boundary stop invalid-frame before=True
+PASS no queued packet crosses close invalid-frame before=True
+PASS closed presentation not repeated each frame invalid-frame before=True
+PASS closure boundary stop invalid-frame before=False
+PASS no queued packet crosses close invalid-frame before=False
+PASS closed presentation not repeated each frame invalid-frame before=False
+PASS closure boundary stop truncated-frame before=True
+PASS no queued packet crosses close truncated-frame before=True
+PASS closed presentation not repeated each frame truncated-frame before=True
+PASS closure boundary stop truncated-frame before=False
+PASS no queued packet crosses close truncated-frame before=False
+PASS closed presentation not repeated each frame truncated-frame before=False
+PASS same-object replacement retires old drain none
+PASS replacement queue survives old callback and error none
+PASS next invocation owns new queue none
+PASS same-object replacement retires old drain invalid-operation
+PASS replacement queue survives old callback and error invalid-operation
+PASS next invocation owns new queue invalid-operation
+PASS same-object replacement retires old drain invalid-data
+PASS replacement queue survives old callback and error invalid-data
+PASS next invocation owns new queue invalid-data
+PASS current-owner exception consumes one slot and rejects invalid-operation
+PASS current-owner rejection clears later frames invalid-operation
+PASS current-owner exception consumes one slot and rejects invalid-data
+PASS current-owner rejection clears later frames invalid-data
+PASS lease generation checked atomically with dequeue
+PASS fresh transport lease receives new packet
+PASS connecting branch neither consumes nor disconnects
+PASS connected branch resumes ordinary dispatch
+PASS business owner replacement stops without altering its recovery policy

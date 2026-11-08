@@ -1,0 +1,16 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.26,
+  "peak_group_rss_kib": 310304,
+  "peak_process_rss_kib": 160444,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/NamedLobbyWireReview/NamedLobbyWireReview.csproj",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false",
+    "-p:SharedAssemblyDirectory=/workspace/scratch/82170c2f696a/npc-journal-selection-20261108/client/.godot/mono/temp/bin/Release"
+  ]
+}

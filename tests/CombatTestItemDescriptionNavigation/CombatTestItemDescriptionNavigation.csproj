@@ -1,0 +1,11 @@
+<Project Sdk="Godot.NET.Sdk/4.6.3">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><UseSharedCompilation>false</UseSharedCompilation>
+    <NoWarn>$(NoWarn);CS0436</NoWarn>
+    <ClientAssemblyDirectory Condition="'$(ClientAssemblyDirectory)'==''">$(MSBuildThisFileDirectory)../../client/.godot/mono/temp/bin/Release</ClientAssemblyDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(ClientAssemblyDirectory)/*.dll" />
+    <Compile Include="../../client/UI/CombatTestItemDescriptionScroll.cs" Link="Production/CombatTestItemDescriptionScroll.cs" />
+  </ItemGroup>
+</Project>

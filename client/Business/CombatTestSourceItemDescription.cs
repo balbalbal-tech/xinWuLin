@@ -1,13 +1,14 @@
 using Jianxia2.Shared;
 namespace Jianxia2.Client.Business;
 
-// Read-only original GS weapon.txt column 20 (说明文字), not Unity TextMgr.
+// Read-only original GS item column 20 (说明文字), not Unity TextMgr.
 // Fixed GS 5988037fa7f800370581c30c23d3b12a37655a9c. No eligibility or action rules.
 internal static class CombatTestSourceItemDescription
 {
     private const string WeaponSourceSha256 = "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e";
     internal static string Get(CombatTestItemSnapshot? item)
     {
+        if (item is { AllowedEquipmentSlot: not 2 }) return CombatTestSourceArmorDescription.Get(item);
         if (item is not { Genre: 0, AllowedEquipmentSlot: 2, Quantity: 1 } ||
             item.SourceCatalogSha256 != WeaponSourceSha256 || item.WeaponType != item.Detail) return string.Empty;
         (string Name, string Text) row = (item.Detail, item.Particular) switch
