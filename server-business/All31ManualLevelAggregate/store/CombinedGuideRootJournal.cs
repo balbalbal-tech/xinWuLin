@@ -60,7 +60,7 @@ public sealed partial class FreshCombatQuestStore
   if(root.DerivedLevel<3||root.PlayerLife?.Hp is not >0)throw Conflict("combined_real_level_life");
   if(before is null)G.GuideOnly1267GenesisRecovery.Transaction(d,tx,world);
   else if(before.Revision==0){if(!PublisherContact(root))throw Conflict("combined_actual_publisher_position");ValidateCombinedAccept(d,before,tx,world,root.StoreRevision);}
-  else if(before.Revision==1)G.GuideOnly1267VisitRecovery.Transaction(d,before,tx,GuideObservation(root),authority);
+  else if(before.Revision==1)ValidateCombined1267Visit(d,before,tx,GuideObservation(root),authority);
   else if(before.Revision==2){if(!VerifierContact(root))throw Conflict("combined_actual_verifier_position");ValidateCombinedSubmit(d,before,tx,world);}
   else if(before.Revision==3){if(!VerifierContact(root))throw Conflict("combined1268_actual_publisher_position");ValidateCombined1268Accept(d,before,tx,world,root.StoreRevision);}
   else if(before.Revision==4)ValidateCombined1268Visit(d,before,tx,GuideObservation(root),authority);
