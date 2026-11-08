@@ -46,10 +46,14 @@ internal sealed class GsAuthenticatedReadGate : IDisposable
  {
   lock(gate)
   {
-   Ready();if(current is null||selection is null||!ReferenceEquals(selection,proof)||!ReferenceEquals(transport,actualTransport)||!actualTransport.CanRead||!actualTransport.CanWrite)throw Bad("selection_scope");
+   RequireSelection(proof,actualTransport);
    return session.Query(request);
   }
  }
+ internal void ValidateSelection(Selection proof,Stream actualTransport)
+ {lock(gate){RequireSelection(proof,actualTransport);_=session.Describe();}}
+ void RequireSelection(Selection proof,Stream actualTransport)
+ {Ready();if(current is null||selection is null||!ReferenceEquals(selection,proof)||!ReferenceEquals(transport,actualTransport)||!actualTransport.CanRead||!actualTransport.CanWrite)throw Bad("selection_scope");}
  void Owner(Authentication owner,Stream actualTransport)
  {Ready();if(current is null||!ReferenceEquals(current,owner)||!ReferenceEquals(transport,actualTransport)||!actualTransport.CanRead||!actualTransport.CanWrite)throw Bad("owner_scope");}
  void Ready(){ObjectDisposedException.ThrowIf(closed,this);}
