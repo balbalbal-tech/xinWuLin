@@ -55,6 +55,10 @@ public sealed class NewConfiguredMapSourceContracts
   if(row.RuntimeMapId!=1000518||row.SceneId!=source.SceneId||row.ResourceName!=source.ResourceName||row.ExperimentalNavigation is not null)throw Bad("catalog_identity");
  }
  public bool AppliesTo(uint clientMapId)=>clientMapId==source.ClientMapId;
+ // Navigation/source association is not original prison entry or release eligibility.
+ // No source rule granting ordinary travel has been recovered for518.
+ public static bool RequiresTravelAdmission(uint clientMapId)=>clientMapId==518;
+ public const string TravelAdmissionPending="original_travel_eligibility_unverified";
  public void ValidateEntry(NewConfiguredMap row)
  {
   if(!AppliesTo(row.ClientMapId)||row.EntryPolicy!=source.EntryPolicy||row.EntryX!=source.EntryX||row.EntryZ!=source.EntryZ||row.NavigationSha256!=CompressedNavigation)throw Bad("entry_binding");

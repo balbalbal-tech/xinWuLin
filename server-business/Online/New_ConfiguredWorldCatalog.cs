@@ -19,6 +19,7 @@ public sealed class NewConfiguredWorldCatalog
     public string IdentitySha256{get;}
     public string UnityRevision{get;}
     public string? MapSourceContractIdentity{get;}
+    public bool RequiresTravelAdmission(uint id)=>MapSourceContractIdentity is not null&&NewConfiguredMapSourceContracts.RequiresTravelAdmission(id);
     public IReadOnlyList<NewConfiguredMap> Maps{get;}
     public IReadOnlyList<NewConfiguredMap> PlayableMaps{get;}
     public bool OriginalGsPairingRecovered=>false;

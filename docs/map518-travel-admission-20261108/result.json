@@ -1,0 +1,50 @@
+{
+  "status": "PASS_EXPLICIT_SOURCE_TRAVEL_ADMISSION_REMAINS_CLOSED",
+  "phases": [
+    {
+      "status": "PASS_SOURCE518_TRAVEL_REMAINS_UNAUTHORIZED",
+      "checks": 14,
+      "productionMap518Opened": false,
+      "isolatedNavigationCandidateOnly": true
+    },
+    {
+      "status": "PASS_EXPLICIT_SOURCE_CONTRACT_NO_PRODUCTION_ACTIVATION",
+      "checks": 80,
+      "disabledPlayableMaps": [
+        1
+      ],
+      "isolatedInMemoryPlayableMaps": [
+        1,
+        518
+      ],
+      "contractIdentity": "eaa8d7e0787c824b665e3b5b4310ab9352c7b855c2ebc466d83141c30740ca6f",
+      "productionCatalogChanged": false,
+      "mapOpened": false
+    },
+    {
+      "status": "PASS_MAIN_TRAVEL_ADMISSION_AND_MAP67_MOUNT",
+      "checks": 25,
+      "mapId": 67,
+      "map518Opened": false,
+      "mainReadyInvoked": false,
+      "networkInvoked": false,
+      "visualAcceptance": false
+    }
+  ],
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "engineErrors": 0,
+  "temporaryStagesRemaining": 0,
+  "guard": {
+    "sha256": "30bdf1313d7f0460100a000e0bde6880e315e80e3573aa6a571aa0684f614139",
+    "timeoutSeconds": 60,
+    "totalMiB": 2048,
+    "processMiB": 1024,
+    "exit": 0,
+    "boundedFailure": null,
+    "elapsedSeconds": 19.83,
+    "peakGroupRssKiB": 798336,
+    "peakProcessRssKiB": 632100
+  },
+  "logSha256": "039412a9ea9c130bb90343b91870bac1fc0ae3f625060e4c516f809d7beaf9ba"
+}
