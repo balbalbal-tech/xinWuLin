@@ -1,0 +1,41 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "nativeExecuted": false,
+  "ranges": [
+    {
+      "name": "callerFde",
+      "start": "0x6a0776",
+      "endExclusive": "0x6a2803",
+      "bytes": 8333,
+      "sha256": "a891f2243c4c6cedbb169615ac8022ae627fffb86ad33607bc94edeb2b85d46d"
+    },
+    {
+      "name": "reachedGate",
+      "start": "0x6a1ba6",
+      "endExclusive": "0x6a1c6d",
+      "bytes": 199,
+      "sha256": "2acd87dd81442cb74ab1913f50a256a5e3ca4caf01feaf5a45b1e9cf4e6fa8df"
+    },
+    {
+      "name": "previousGetter",
+      "start": "0x6b14c8",
+      "endExclusive": "0x6b14de",
+      "bytes": 22,
+      "sha256": "6846314195b6e58e35654eec9ba05c5ea4881d50f6d9bef2db49223cbffcef5d"
+    },
+    {
+      "name": "deadlineGetter",
+      "start": "0x6b14de",
+      "endExclusive": "0x6b14f2",
+      "bytes": 20,
+      "sha256": "ae4203390763dfade560725c0cf41ad54f7cdd03fe3f7485e3a1d70a5c4c4fb2"
+    },
+    {
+      "name": "callerReturn",
+      "start": "0x6a27f9",
+      "endExclusive": "0x6a2803",
+      "bytes": 10,
+      "sha256": "137a39d3581e33f9c35ce7849cf5cfe01f71cd035b7f31a8ec771dc23a3b450f"
+    }
+  ]
+}

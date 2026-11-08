@@ -6,7 +6,7 @@ The slice writes the current unsigned skill WORD to13A2, then (if associated) re
 
     deadline = frame + (duration + attribute110 + signedAssociationByte) * currentRate
 
-No18 constant, milliseconds conversion, positivity clamp or overflow saturation is introduced. Zero/negative rates and negative wrapped results remain source values. Callback mutation and earlier writes survive exceptions. The next associated/fallback owner resolution,4e03b2/4e0456 notification, event3 script and successor remain separate prerequisites/continuations; none is silently run or treated as a no-op. The component is not integrated into Host/VM and does not implement a cooldown readiness gate.
+No18 constant, milliseconds conversion, positivity clamp or overflow saturation is introduced. Zero/negative rates and negative wrapped results remain source values. Callback mutation and earlier writes survive exceptions. The next associated/fallback owner resolution,4e03b2/4e0456 calls, event3 script and successor remain separate prerequisites/continuations; none is silently run or treated as a no-op. The component is not integrated into Host/VM and does not implement a cooldown readiness gate.
 
 ## Evidence and duplicate review
 
@@ -21,3 +21,7 @@ Current recovered GS frame/walk rules already cover dynamic frame rate and integ
 ## Verification
 
 38424 checks passed under the unchanged shared runtime lock and120-second/1024MiB group/768MiB process guard. A BigInteger oracle checks wrapping across signed extrema, modifiers, rates and association bytes. Other cases check signed WORD/byte handling, null association, dynamic zero rate, captured frame versus callback changes, exact observable read/write order and retained writes after exception. Source hash verification also passed under that guard. Disk remained2.4GiB free. This is a tiny single-source fixture, not Client/Host, runtime gameplay or full skill acceptance.
+
+## Consumer clarification
+
+The subsequent fixed-ELF consumer investigation (../blue-cast-window-execution-20261108) identifies13A4 as an upper deadline in one reached validation window: signed frame>deadline returns0; equality continues to later checks. Do not interpret this field as a conventional cooldown that becomes ready after expiry. The arithmetic above is unchanged and remains byte-backed. The exact wider gameplay meaning and remaining caller gates are not recovered by this component.

@@ -1,0 +1,14 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 4.51,
+  "peak_group_rss_kib": 21668,
+  "peak_process_rss_kib": 18652,
+  "command": [
+    "bash",
+    "-o",
+    "pipefail",
+    "-c",
+    "objdump -d -M intel /workspace/scratch/82170c2f696a/missile-region-audit-20261108/derived.data | grep -E -B 10 -A 15 \"call.*6b14de|jmp.*6b14de\""
+  ]
+}
