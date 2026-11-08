@@ -1,0 +1,115 @@
+{
+  "baseline": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+  "kind": "static_documentation_evidence_only",
+  "passed": true,
+  "checks": [
+    {
+      "name": "exact_baseline",
+      "passed": true
+    },
+    {
+      "name": "sha256:README.md",
+      "passed": true
+    },
+    {
+      "name": "sha256:client.bat",
+      "passed": true
+    },
+    {
+      "name": "sha256:server.bat",
+      "passed": true
+    },
+    {
+      "name": "sha256:scripts/Start-ConfiguredWorld.ps1",
+      "passed": true
+    },
+    {
+      "name": "sha256:docs/FEATURE_MATRIX.md",
+      "passed": true
+    },
+    {
+      "name": "sha256:docs/qa/source-role-selection-20261030.md",
+      "passed": true
+    },
+    {
+      "name": "sha256:docs/qa/selection-retirement-release-20261030.md",
+      "passed": true
+    },
+    {
+      "name": "sha256:client/UI/New_SourceRoleSelectionContract.cs",
+      "passed": true
+    },
+    {
+      "name": "sha256:client/UI/New_SourceRoleSelectionView.cs",
+      "passed": true
+    },
+    {
+      "name": "sha256:server-business/Online/CharacterDirectory/NewOrdinaryCharacterDirectory.cs",
+      "passed": true
+    },
+    {
+      "name": "sha256:server-business/Online/CharacterDirectory/NewOrdinaryCharacterSelectionRetirements.cs",
+      "passed": true
+    },
+    {
+      "name": "sha256:tests/OrdinaryCharacterSelectionRetirementSmoke/README.md",
+      "passed": true
+    },
+    {
+      "name": "contains:client.bat:-CharacterDirectory",
+      "passed": true
+    },
+    {
+      "name": "contains:server.bat:-CharacterDirectory",
+      "passed": true
+    },
+    {
+      "name": "contains:scripts/Start-ConfiguredWorld.ps1:ordinary-training-damage-careers-v3-guides1206-1209",
+      "passed": true
+    },
+    {
+      "name": "contains:client/UI/New_SourceRoleSelectionContract.cs:string OpaqueId,string Name,int Career",
+      "passed": true
+    },
+    {
+      "name": "contains:client/UI/New_SourceRoleSelectionView.cs:s.Rows.Length>64",
+      "passed": true
+    },
+    {
+      "name": "contains:client/UI/New_SourceRoleSelectionView.cs:r.Career is not(1 or 2 or 3)",
+      "passed": true
+    },
+    {
+      "name": "contains:client/UI/New_SourceRoleSelectionView.cs:\"$lv\")!.Visible=false",
+      "passed": true
+    },
+    {
+      "name": "contains:client/UI/New_SourceRoleSelectionView.cs:\"$createTime\")!.Visible=false",
+      "passed": true
+    },
+    {
+      "name": "contains:server-business/Online/CharacterDirectory/NewOrdinaryCharacterDirectory.cs:MaximumCharacters=16,MaximumSnapshots=4096",
+      "passed": true
+    },
+    {
+      "name": "contains:server-business/Online/CharacterDirectory/NewOrdinaryCharacterSelectionRetirements.cs:MaximumRecords=1024",
+      "passed": true
+    },
+    {
+      "name": "contains:server-business/Online/CharacterDirectory/NewOrdinaryCharacterSelectionRetirements.cs:gameplay.Dispose();",
+      "passed": true
+    },
+    {
+      "name": "contains:server-business/Online/CharacterDirectory/NewOrdinaryCharacterSelectionRetirements.cs:RecordRetired(scope);",
+      "passed": true
+    },
+    {
+      "name": "contains:server-business/Online/CharacterDirectory/NewOrdinaryCharacterSelectionRetirements.cs:actual!=requested",
+      "passed": true
+    },
+    {
+      "name": "dispose_precedes_record",
+      "passed": true
+    }
+  ]
+}
