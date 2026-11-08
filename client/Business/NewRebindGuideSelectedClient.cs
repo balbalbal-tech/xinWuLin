@@ -8,8 +8,8 @@ namespace Jianxia2.Client.Business;
 // map/channel handoffs finish. Never attach beside GameConnection's receiver.
 internal sealed class NewRebindGuideSelectedClient:IDisposable
 {
- internal const int ProtocolVersion=6;
- internal const string ProtocolMode="NEW-rebind-guide1267-1269-source-contact-state-v6";
+ internal const int ProtocolVersion=7;
+ internal const string ProtocolMode="NEW-rebind-guide1267-1269-explicit-restore-v7";
  static readonly ConditionalWeakTable<Stream,object> readers=new();
  readonly Stream stream;readonly string identity,nonce;readonly Func<bool> active;
  readonly SemaphoreSlim serial=new(1,1);long sequence;int closed;
@@ -58,6 +58,8 @@ internal sealed class NewRebindGuideSelectedClient:IDisposable
  internal Task<NewRebindGuideReply> AcknowledgeBoundAsync(int page,long expected,CancellationToken stop)=>Request(NewRebindGuideOperation.Acknowledge,stop,pageIndex:page,expectedReply:expected);
  internal Task<NewRebindGuideReply> AcceptBoundAsync(uint quest,long expected,CancellationToken stop)=>Request(quest switch{1267=>NewRebindGuideOperation.Accept1267,1268=>NewRebindGuideOperation.Accept1268,1269=>NewRebindGuideOperation.Accept1269,_=>throw new InvalidOperationException("rebind_client_quest")},stop,expectedReply:expected);
  internal Task<NewRebindGuideReply> CancelBoundAsync(long expected,CancellationToken stop)=>Request(NewRebindGuideOperation.Cancel,stop,expectedReply:expected);
+ // Recovery is an explicit UI/composition intent, never called by Open or retry.
+ internal Task<NewRebindGuideReply> RestoreBoundAsync(long expected,CancellationToken stop)=>Request(NewRebindGuideOperation.Restore,stop,expectedReply:expected);
  internal sealed record TaskSnapshot(object Owner,long StoreRevision,string RootSha256,IReadOnlyList<NewRebindGuideTaskState> Rows);
  internal async Task<TaskSnapshot> ReadTasksAsync(CancellationToken stop)
  {
@@ -87,6 +89,7 @@ internal sealed class NewRebindGuideSelectedClient:IDisposable
    var reply=NewRebindGuideProtocol.DecodeReply(frame.Payload);
    var expected=operation switch{
     NewRebindGuideOperation.Cancel=>NewRebindGuideCode.Cancelled,
+    NewRebindGuideOperation.Restore=>NewRebindGuideCode.Restored,
     NewRebindGuideOperation.InspectTasks=>NewRebindGuideCode.TaskState,
     NewRebindGuideOperation.Visit1267 or NewRebindGuideOperation.Visit1268 or NewRebindGuideOperation.Visit1269=>NewRebindGuideCode.Visited,
     NewRebindGuideOperation.Begin1267 or NewRebindGuideOperation.Begin1268 or NewRebindGuideOperation.Begin1269=>NewRebindGuideCode.Pages,
@@ -101,10 +104,11 @@ internal sealed class NewRebindGuideSelectedClient:IDisposable
    if(reply.Code==NewRebindGuideCode.OutcomeUnknown){Dispose();return reply;}
    if(reply.StoreRevision<before.StoreRevision||reply.StoreRevision==before.StoreRevision&&reply.RootSha256!=before.RootSha256)throw new InvalidDataException("rebind_client_root_regression");
    if(reply.Code==NewRebindGuideCode.Submitted&&reply.StoreRevision<=before.StoreRevision)throw new InvalidDataException("rebind_client_submit_without_commit");
+   if(reply.Code==NewRebindGuideCode.Restored&&(reply.StoreRevision!=checked(before.StoreRevision+1)||reply.RootSha256==before.RootSha256))throw new InvalidDataException("rebind_client_restore_without_single_commit");
    // Only Submitted carries the durable receipt. SubmitReady is not a payout;
    // neither a rejected response nor an unknown outcome is retried here.
    if(reply.Code==NewRebindGuideCode.Pages)pages=reply.Pages.ToArray();
-   else if(operation is NewRebindGuideOperation.Begin1267 or NewRebindGuideOperation.Begin1268 or NewRebindGuideOperation.Begin1269 or NewRebindGuideOperation.Cancel or NewRebindGuideOperation.Accept1267 or NewRebindGuideOperation.Accept1268 or NewRebindGuideOperation.Accept1269)pages=[];
+   else if(operation is NewRebindGuideOperation.Begin1267 or NewRebindGuideOperation.Begin1268 or NewRebindGuideOperation.Begin1269 or NewRebindGuideOperation.Cancel or NewRebindGuideOperation.Restore or NewRebindGuideOperation.Accept1267 or NewRebindGuideOperation.Accept1268 or NewRebindGuideOperation.Accept1269)pages=[];
    Volatile.Write(ref current,reply);return reply;
   }
   catch(NewRebindGuideStaleIntentException){throw;}
