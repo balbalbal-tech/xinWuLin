@@ -1,0 +1,15 @@
+# Complete 5e1c06 ledger distribution control flow
+
+This independent component restores the complete normal control flow of 5e1c06. Actor eligibility and player resolution precede all other work. Exact mode 1 captures owner+A8, reads 4dcef4 and dispatches to 53afb8 with the original amount. Otherwise the owner4000 flag bypasses scaling; without it, the player6874 input is read before a fresh owner-level read, actor level is sign-extended from WORD, and 4cdce8 supplies the rate. Multiplication wraps at 32 bits before signed division by 100. The first 6838 gate suppresses the final call; the second selects signed division by two. The final amount is at least one, even for zero/negative/overflowed intermediates, and the original mode argument to 5c3346 is 1.
+
+The opaque dependency calls remain required. This does not implement their side effects, assign experience, prove an eligible death or damage event, or connect the Host. Naming actor/player/owner is an interface projection, not reconstructed native class metadata. NEW managed dependency interfaces, synthetic fixture objects and exception probes are adaptation scaffolding. No default RNG, fake native actor, empty production registry, or virtual reward handler is supplied.
+
+## Independent evidence
+
+This branch already contains the full `docs/reverse/gs-ai/phase2/payload/evidence/5e1c06.asm` and `phase3-ledger-update-pins.json`. Read-only verification checks the allowed ELF SHA256 ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf and complete [5e1c06,5e1db7), 433 bytes, SHA256 9fb1e3a3251e4e2a8f2f8597ee112f59cdc39263dec9cbb75e8a90cb61031826. Eleven static call instructions are retained; two are alternative final 5c3346 callsites. Original execution and native differential testing were not performed.
+
+Before publication, the provided 314-head published snapshot was scanned in component/server/Online/GS audit C# paths, excluding its two quarantined branches. Unique blobs were read once: 2095 blobs, no 5e1c06 implementation address hit. The running branch was also checked. This is scoped textual duplicate detection, not a proof against renamed equivalent code or later/unpublished changes. An earlier broad repeated-tree scan was voluntarily interrupted for efficiency, not because of a protection failure; the guarded unique-blob scan completed in 3.26 seconds. No denied or quarantined source was an input.
+
+## Validation
+
+Final 2026 checks pass under the existing shared runtime lock and unchanged 120s/1024MiB group/768MiB process guard: exit 0, 3.01 seconds, 302688 KiB aggregate peak, 154736 KiB process peak, no guard failure. Arithmetic matrix includes int minima/maxima, signed rates and amounts, bypass/half/suppress combinations. Additional traces verify exact dependency order, missing input exits, special captured-owner identity, live owner replacement between normal-path reads, and failure before the final call. The static hash verifier passes under the same guard. This is a narrow component result, not a full solution, VM or Host test.
