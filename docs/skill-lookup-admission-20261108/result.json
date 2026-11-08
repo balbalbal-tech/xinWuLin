@@ -1,0 +1,162 @@
+{
+  "status": "PASS",
+  "checks": 2690,
+  "signedBoundaryVectors": 1331,
+  "namedCases": [
+    {
+      "name": "default has no mode0 observation",
+      "decision": {
+        "Disposition": 0,
+        "SourcePc": 7079039,
+        "ObservedIndexConsumed": false,
+        "ObservedLevelConsumed": false,
+        "ObservedMaximumConsumed": false,
+        "GrantsRuntimeAuthority": false
+      }
+    },
+    {
+      "name": "entry missing despite supplied successful-looking scalars",
+      "decision": {
+        "Disposition": 0,
+        "SourcePc": 7079039,
+        "ObservedIndexConsumed": false,
+        "ObservedLevelConsumed": false,
+        "ObservedMaximumConsumed": false,
+        "GrantsRuntimeAuthority": false
+      }
+    },
+    {
+      "name": "unknown index is not a failed lookup",
+      "decision": {
+        "Disposition": 1,
+        "SourcePc": 7079059,
+        "ObservedIndexConsumed": false,
+        "ObservedLevelConsumed": false,
+        "ObservedMaximumConsumed": false,
+        "GrantsRuntimeAuthority": false
+      }
+    },
+    {
+      "name": "zero index short circuits missing later observations",
+      "decision": {
+        "Disposition": 2,
+        "SourcePc": 7079065,
+        "ObservedIndexConsumed": true,
+        "ObservedLevelConsumed": false,
+        "ObservedMaximumConsumed": false,
+        "GrantsRuntimeAuthority": false
+      }
+    },
+    {
+      "name": "negative index uses signed comparison",
+      "decision": {
+        "Disposition": 2,
+        "SourcePc": 7079065,
+        "ObservedIndexConsumed": true,
+        "ObservedLevelConsumed": false,
+        "ObservedMaximumConsumed": false,
+        "GrantsRuntimeAuthority": false
+      }
+    },
+    {
+      "name": "missing level remains unavailable",
+      "decision": {
+        "Disposition": 3,
+        "SourcePc": 7079075,
+        "ObservedIndexConsumed": true,
+        "ObservedLevelConsumed": false,
+        "ObservedMaximumConsumed": false,
+        "GrantsRuntimeAuthority": false
+      }
+    },
+    {
+      "name": "zero level rejects before maximum read",
+      "decision": {
+        "Disposition": 4,
+        "SourcePc": 7079130,
+        "ObservedIndexConsumed": true,
+        "ObservedLevelConsumed": true,
+        "ObservedMaximumConsumed": false,
+        "GrantsRuntimeAuthority": false
+      }
+    },
+    {
+      "name": "negative level rejects before maximum read",
+      "decision": {
+        "Disposition": 4,
+        "SourcePc": 7079130,
+        "ObservedIndexConsumed": true,
+        "ObservedLevelConsumed": true,
+        "ObservedMaximumConsumed": false,
+        "GrantsRuntimeAuthority": false
+      }
+    },
+    {
+      "name": "missing manager maximum does not become table MaxLevel",
+      "decision": {
+        "Disposition": 5,
+        "SourcePc": 7079122,
+        "ObservedIndexConsumed": true,
+        "ObservedLevelConsumed": true,
+        "ObservedMaximumConsumed": false,
+        "GrantsRuntimeAuthority": false
+      }
+    },
+    {
+      "name": "explicit maximum1 rejects level12",
+      "decision": {
+        "Disposition": 6,
+        "SourcePc": 7079130,
+        "ObservedIndexConsumed": true,
+        "ObservedLevelConsumed": true,
+        "ObservedMaximumConsumed": true,
+        "GrantsRuntimeAuthority": false
+      }
+    },
+    {
+      "name": "explicit expanded maximum12 permits cache check only",
+      "decision": {
+        "Disposition": 7,
+        "SourcePc": 7079140,
+        "ObservedIndexConsumed": true,
+        "ObservedLevelConsumed": true,
+        "ObservedMaximumConsumed": true,
+        "GrantsRuntimeAuthority": false
+      }
+    },
+    {
+      "name": "original701 observed metadata reaches cache boundary",
+      "decision": {
+        "Disposition": 7,
+        "SourcePc": 7079140,
+        "ObservedIndexConsumed": true,
+        "ObservedLevelConsumed": true,
+        "ObservedMaximumConsumed": true,
+        "GrantsRuntimeAuthority": false
+      }
+    },
+    {
+      "name": "maxint equality has no subtraction overflow",
+      "decision": {
+        "Disposition": 7,
+        "SourcePc": 7079140,
+        "ObservedIndexConsumed": true,
+        "ObservedLevelConsumed": true,
+        "ObservedMaximumConsumed": true,
+        "GrantsRuntimeAuthority": false
+      }
+    },
+    {
+      "name": "negative maximum does not unsigned-wrap",
+      "decision": {
+        "Disposition": 6,
+        "SourcePc": 7079130,
+        "ObservedIndexConsumed": true,
+        "ObservedLevelConsumed": true,
+        "ObservedMaximumConsumed": true,
+        "GrantsRuntimeAuthority": false
+      }
+    }
+  ],
+  "scope": "Pure recovered mode0 admission leaf only; no manager lookup, cache allocation, initialization, skill grant, original executable, Host, client or gameplay."
+}
