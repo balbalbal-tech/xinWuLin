@@ -1,0 +1,50 @@
+{
+  "scope": "Static source and retained resource audit only; no crafting, mutation, startup, GS or GUI execution",
+  "target_commit": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+  "source_commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "verified_source_blobs": [
+    {
+      "path": "LifeMakingSkill.cs",
+      "blob_sha": "425715ca23d4ed6a128b6e68b741d554f60c96e9",
+      "bytes": 2683,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/LifeMakingSkill.cs"
+    },
+    {
+      "path": "ProduceSkill.cs",
+      "blob_sha": "8df9caf6f8fa5395b15646ba38ab6821652bbf49",
+      "bytes": 1428,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ProduceSkill.cs"
+    }
+  ],
+  "verified_resource_bytes": [
+    {
+      "path": "recipe.txt",
+      "bytes": 84458,
+      "sha256": "fb57dbbf33fe4364a89ce5d1aafbe5b54b053436767a09b65c4a6b8904014812",
+      "verified_manifest_git_blob": "311971930306e6724e35691c7bba45e02b30c749"
+    },
+    {
+      "path": "skills_compose.txt",
+      "bytes": 1702,
+      "sha256": "9c846c5c9ba6836932f68b96fa81bd8a03a1444d874f92bbf1534bc77d56ea25",
+      "verified_manifest_git_blob": "f010f5d92b716d1efec98235939e7c3d055702c1"
+    },
+    {
+      "path": "usable.txt",
+      "bytes": 115583,
+      "sha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7"
+    }
+  ],
+  "current_boundary_markers": {
+    "server-business/Online/OrdinaryCrafting/OrdinaryCraftingModels.cs": [
+      "InitialStamina = 100, Cost = 2, DurationMs = 3000, MaximumReceipts = 128",
+      "new-known-ordinary-recipe1-stamina100-reserved2-3000ms-singleton-v1"
+    ],
+    "server-business/Online/OrdinaryCrafting/OrdinaryCraftingService.cs": [
+      "Name = \"窝头\", Quantity = 1",
+      "IsOwnedProduct"
+    ]
+  },
+  "row_expected_parameter_unused": true,
+  "status": "PASS"
+}

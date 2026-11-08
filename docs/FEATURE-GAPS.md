@@ -186,3 +186,29 @@
 [VerifiedTongFeastDependencyEntries](../server-business/ModernLua/VerifiedTongFeastDependencyEntries.cs) 明确只固定宴席构造依赖；[既有报告](logout-tong-feast-leaves/REPORT.md) 的12项历史检查只证明构造和保留函数引用，未执行logout、宴席、任务变更、relay、原GS或PC50分派。本批未重跑这些检查，不将旧计数作为新通过结果。关闭条件须对真实成员/帮会状态下的业务执行另建证据，不能把Include成功或捕获tf_PlayerLogout引用当帮会功能恢复。
 
 本批 [帮会静态证据](feature-gaps/guild-boundaries-20261108.json) 核验2份原客户端blob、11个请求函数、等级容量引用及当前受限边界。未创建/解散帮会、修改权限、运行宴席、GS或GUI。
+
+## 第八批：生活制作、原配方与资源核验边界
+
+本批仅审计固定基线，不修改制作或任务规则；尤其不将任务282前置产出等同于任务282完成。
+
+### FG-CRAFT-001：配方字段不等于全部生产系统已恢复
+
+原 [LifeMakingSkill](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/LifeMakingSkill.cs) 对auto_life_making_skill序列化产物、完美产物概率、绑定、材料及数量、钱、精力、经验、学习等级、有效期和制作时间等字段；[ProduceSkill](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ProduceSkill.cs) 则是另一张auto_produce_spell表，关联spellID/spellLevel及消耗/奖励列表。类名相近不能证明二者与GS recipe.txt的ID或执行机制一一对应。字段存在不提供真实配方值、概率算法、时间单位或服务端扣费规则。
+
+当前 [OrdinaryCraftingCatalog](../server-business/Online/OrdinaryCrafting/OrdinaryCraftingCatalog.cs) 仅固定配方1窝头：原MakeTime54、精力2、经验0、产物(1,1,1)，来源材料/工具数量为空；原usable最大叠加999。不能擅加材料门槛，也不能把这一配方推广为全部生活技能或原概率产物已实现。
+
+### FG-CRAFT-002：已可制作的NEW规则必须保留标签
+
+当前 [OrdinaryCraftingModels](../server-business/Online/OrdinaryCrafting/OrdinaryCraftingModels.cs) 明确初始精力100、成本2、DurationMs3000和128回执上限，政策名包含new-known-ordinary-recipe1-stamina100-reserved2-3000ms-singleton-v1。[产出服务](../server-business/Online/OrdinaryCrafting/OrdinaryCraftingService.cs) 创建Quantity=1，并以真实完成回执验证IsOwnedProduct；原最大叠加999不代表当前已经支持堆叠。
+
+[既有说明](OrdinaryCrafting/README.md) 明确54到3000毫秒是NEW时间映射，关闭窗口不取消、离线不完成、未实现被动精力恢复或吃窝头恢复精力。本批没有重跑其历史TCP/GUI测试。关闭原版差距须另补原生时间单位、技能授予、精力恢复、产物堆叠和中断行为证据；不得只把NEW标签删掉或把原表字段直接当运行效果。
+
+### FG-CRAFT-003：当前文件哈希匹配不等于启动函数执行哈希校验
+
+本批逐字节核对 [资源清单](../server-business/Online/OrdinaryCrafting/Resources/source-manifest.json)：recipe.txt、skills_compose.txt、usable.txt的长度与SHA256均匹配；前两份有已记录Git blob且重新计算匹配，usable清单仅记录累计资源来源，本批不补造其远端Git身份。
+
+但固定基线的OrdinaryCraftingCatalog.Row虽接收expected字符串，函数体只读取资源、解码和取行，**未使用expected或显式比较完整文件哈希**；Require验证的是选取字段。旧README“启动时校验三个完整文件哈希”的表述不能仅由此函数证明。这里限定为该函数与文档差异，不声称已排除其他启动层/打包层校验，也不声称发现资源篡改。
+
+关闭条件：追踪实际资源加载与部署链，补完整字节身份校验和变异负测，覆盖所用行未变而其他字节改变的情况。当前静态哈希匹配只证明本次检查的三份资源，没有运行启动、变异或冷重载测试。本批不改变既有资源、规则或验收记录。
+
+本批 [制作静态证据](feature-gaps/crafting-boundaries-20261108.json) 记录2份原客户端blob、3份当前资源哈希、NEW规则及Row参数未使用的检查，未执行制作、任务、GS或GUI。
