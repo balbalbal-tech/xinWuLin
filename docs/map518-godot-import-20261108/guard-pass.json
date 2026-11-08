@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 6.02,
+  "peak_group_rss_kib": 875136,
+  "peak_process_rss_kib": 873312,
+  "command": [
+    "bash",
+    "-c",
+    "\"$GODOT_MONO\" --headless --editor --import --path /workspace/scratch/82170c2f696a/map518-godot-fixed-stage-20261108 && \"$GODOT_MONO\" --headless --path /workspace/scratch/82170c2f696a/map518-godot-fixed-stage-20261108 --script res://probe.gd"
+  ]
+}
