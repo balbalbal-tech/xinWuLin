@@ -1,0 +1,33 @@
+using Jianxia2.Shared;
+using Jianxia2.Client.Business;
+using System.Text.Json;
+int checks=0;
+void Check(bool ok,string name){if(!ok)throw new Exception(name);checks++;Console.WriteLine("PASS "+name);}
+var item=new CombatTestItemSnapshot{InstanceId=1,Generation=1,Genre=0,Detail=1,Particular=1,Name="fixture",Quantity=1,MaximumStack=1,BagCell=3,AllowedEquipmentSlot=2};
+var state=new CombatTestState{Enabled=true,CharacterId=1,Generation=1,Hp=100,InventoryFreeCells=63,Items=[item]};
+string Hint(CombatTestState? s,bool busy=false)=>CombatTestBagOrderGate.Hint(s,busy);
+bool Allowed(CombatTestState? s)=>CombatTestBagOrderGate.TryIntent(s,out _);
+string before=JsonSerializer.Serialize(state);
+Check(Hint(state).StartsWith("NEW：")&&Allowed(state),"gap_needs_sort");
+Check(Hint(state,true).Contains("等待服务端状态确认"),"busy_precedes_ready");
+Check(Hint(null,true).Contains("等待服务端状态确认"),"busy_precedes_unknown");
+Check(Hint(null).Contains("尚未同步")&&!Allowed(null),"unknown_snapshot");
+Check(Hint(state with{InventoryFreeCells=64}).Contains("尚未同步"),"invalid_capacity");
+Check(Hint(state with{Hp=0}).Contains("已倒下")&&!Allowed(state with{Hp=0}),"dead_actor");
+Check(Hint(state with{Items=[],InventoryFreeCells=64}).Contains("背包为空"),"empty_bag");
+var worn=item with{BagCell=-1,EquipmentSlot=2};
+Check(Hint(state with{Items=[worn],InventoryFreeCells=64}).Contains("背包为空"),"equipment_not_bag_items");
+foreach(var bad in new[]{item with{Genre=-1},item with{Detail=-1},item with{Particular=-1}})
+    Check(Hint(state with{Items=[bad]}).Contains("类型尚未核验")&&!Allowed(state with{Items=[bad]}),"invalid_type_"+checks);
+var sorted=state with{Items=[item with{BagCell=0}]};
+Check(Hint(sorted).Contains("已按当前规则排好")&&!Allowed(sorted),"already_sorted");
+Check(Hint(sorted,true).Contains("等待服务端状态确认"),"busy_precedes_sorted");
+Check(Hint(sorted).Contains("不合堆、不使用、不改变已装备物品"),"sorted_preserves_policy");
+var second=item with{InstanceId=2,Detail=0,BagCell=0};
+var inverted=state with{Items=[second,item with{BagCell=1}],InventoryFreeCells=62};
+Check(!Allowed(inverted)&&Hint(inverted).Contains("已按当前规则排好"),"sort_uses_type_before_instance");
+var disorder=inverted with{Items=[second with{BagCell=1},item with{BagCell=0}]};
+Check(Allowed(disorder)&&Hint(disorder).StartsWith("NEW："),"type_order_needs_sort");
+Check(CombatTestBagOrderGate.TryIntent(state,out var request)&&request.Action=="sort-bag"&&request.RequestId==""&&request.OperationId=="","same_unbound_intent");
+Check(JsonSerializer.Serialize(state)==before,"hints_do_not_mutate_snapshot");
+Console.WriteLine($"COMBAT_TEST_BAG_ORDER_HINTS PASS {checks}");
