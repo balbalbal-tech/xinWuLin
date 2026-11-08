@@ -1,0 +1,26 @@
+{
+  "scope": "Static effect receiver dispatch, writes and return consumption; no damage or GS execution",
+  "source_provenance": "../missile-region-20261108/SOURCE_PINS.json",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x5b4484",
+      "end_exclusive": "0x5b55b6",
+      "file_offset": "0x1b4484",
+      "bytes": 4402,
+      "sha256": "89a57fa5037754404b2e108ddd6a68b3d1a4335f12d2886a46756fc6ee32cd85",
+      "fde_verified": true,
+      "evidence": "docs/reverse/gs-ai/phase2/payload/evidence/5b4484.asm"
+    },
+    {
+      "entry": "0x5b5dfc",
+      "end_exclusive": "0x5b6276",
+      "file_offset": "0x1b5dfc",
+      "bytes": 1146,
+      "sha256": "860021779811a6f950560aa3ad48a8b6c643d024438314d69646e042314657ed",
+      "fde_verified": true,
+      "evidence": "docs/reverse/gs-ai/phase2/payload/evidence/5b5dfc.asm"
+    }
+  ],
+  "status": "PASS"
+}
