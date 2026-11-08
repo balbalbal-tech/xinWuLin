@@ -1,0 +1,22 @@
+{
+  "scope": "Static bounded candidate collection and rand selection; no native execution",
+  "source_provenance": "../missile-region-20261108/SOURCE_PINS.json",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x6d22aa",
+      "end_exclusive": "0x6d2820",
+      "file_offset": "0x2d22aa",
+      "bytes": 1398,
+      "sha256": "2fea8ed1c5ab749f3ffe39a6cd2edf405a8c531c456104f2bdbf18c296c728fe",
+      "fde_verified": true,
+      "evidence": "docs/reverse/gs-ai/phase2/payload/evidence/6d22aa.asm"
+    }
+  ],
+  "status": "PASS",
+  "rand_plt": {
+    "address": "0x44bee8",
+    "got": "0x1e8ee18",
+    "verified_relocation": "0000000001e8ee18  0000011d00000007 R_X86_64_JUMP_SLOT     0000000000000000 rand@GLIBC_2.2.5 + 0"
+  }
+}
