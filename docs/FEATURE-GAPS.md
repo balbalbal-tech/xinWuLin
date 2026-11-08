@@ -286,3 +286,29 @@
 当前 [UnityRuntime](../server/UnityRuntime.cs) 对TradeInvite/Respond/Offer/Confirm明确返回native_trade_host_unavailable；而 [普通入口说明](../README.md) 是单活动角色、非多玩家共享世界。应区分旧NEW GameServer实现、原生模式拒绝与普通入口实际能力，不能把一个模块存在概括为当前普通入口已可双人交易。关闭条件须用实际选用模式的两个权威角色验证请求、持久化结果、断线恢复和客户端终态，而非复用单角色背包验收。
 
 本批 [交易静态证据](feature-gaps/trade-boundaries-20261108.json) 核验2份来源blob、5个原请求、条件取消和NEW版本确认边界。未交易、运行双角色、GS或GUI，未新增运行检查。
+
+## 第十二批：死亡复活类型、消耗与生命状态
+
+仅对照复活入口，不改技能、怪物、死亡处理、数值、资源或运行策略。
+
+### FG-REVIVE-001：Default不是所有复活类型的替代
+
+原 [ReviveType](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ReviveType.cs) 顺序为InSitu=0、Lossless=1、Default=2、Private=3、AvatarItem=4；原 [GameSession](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs) 的SendPlayerRevive发送159及sbyte类型，SendPlayerAcceptRevive另发158且不写类型。本批未证明每个枚举值都可由当前界面触达或被当前服务器接受，不能把158与159视为同一动作。
+
+原 [RelifeForm](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/RelifeForm.cs) 按MapSpecial.rune_type_revive切换显示；付费入口先检查rune_type_revive[0]/rune_num_revive[0]的物品是否足够，再发InSitu，普通入口发Default。该客户端检查不证明服务端真的扣物、原地复活位置、死亡惩罚或原子性。关闭条件须补类型对应的权威条件与事务，不应让所有类型都复用免费Default成功返回。
+
+### FG-REVIVE-002：替身道具界面的倒计时与地图允许项仅是客户端证据
+
+原 [AvatarReviveForm](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/AvatarReviveForm.cs) 初始化倒计数300、按1秒重复更新；地图allow_revive_type不含4则关闭，并按m_needOpenRelife回到RelifeForm。点击道具选项发送AvatarItem，再关闭且不打开普通复活窗。它只证明本窗选择/显示流程，不证明服务器倒计时、替身消耗或成功回包，不能由窗口关闭推断玩家已活。
+
+关闭条件须独立核对服务端允许类型、实际道具归属与消耗、拒绝/超时后界面恢复；不能借用其他地图参数或默认300秒作为服务端全局规则。
+
+### FG-REVIVE-003：当前有限复活政策与生命状态回包应分开验收
+
+旧 [GameServer.Revive](../server/Commands.cs) 的非UnityCombat分支回SafeSpawn并补满HP/MP；[ReviveUnityPlayer](../server/UnityCombat.cs) 在死亡动作锁解除后回配置出生点、补PlayerMaxHp并增加代际。它们不是所有运行模式通用的原版规则。
+
+[练习模式启动说明](mobile-player-revive/LAUNCH.md) 明确另有NEW原地HP50/100、保留MP/AP的有限政策。而当前 [MobileBootstrapClient.HeroLife](../client/Networking/MobileBootstrap/MobileBootstrapClient.HeroLife.cs) 发送Default后进入Reviving，需要实际复活通知及正HP证据才能回Alive；BladeRoot还有其特定HP契约，不直接沿用练习模式结论。
+
+[原有限消费者报告](mobile-player-revive-network/SOURCE.md) 明确172仅携GUID、不补资源，159没有SN/ACK；本地身份/FIFO约束不是任意旧172跨第二次死亡的完整证明。该报告是历史范围，本批不重跑其测试或声称旧待验项目已完成。关闭原版差距须在所选实际模式逐项验证类型、位置/资源、消息顺序、重复请求、断线与旧死亡消息，不以收到172或按钮关闭作为复活完成。
+
+本批 [复活静态证据](feature-gaps/revive-boundaries-20261108.json) 核验4份原客户端blob、枚举/发送/界面条件及当前双证据Alive边界。未执行死亡、复活、扣物、GS或GUI测试。
