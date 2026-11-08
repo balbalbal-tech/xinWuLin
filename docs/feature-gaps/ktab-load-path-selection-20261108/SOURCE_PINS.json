@@ -1,0 +1,31 @@
+{
+  "scope": "KTab loader callback selection and path predicate; actual decode configuration and transformation not recovered",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0xf5a0d4",
+      "end_exclusive": "0xf5a22f",
+      "bytes": 347,
+      "sha256": "6c2ca17fd1352e3aa9b8375716e9eb9b31cd81bc103342779b250e7b3471a388",
+      "fde_verified": true,
+      "evidence": "../ktab-load-path-selection-20261108/f5a0d4.asm"
+    },
+    {
+      "entry": "0xf760e6",
+      "end_exclusive": "0xf76124",
+      "bytes": 62,
+      "sha256": "b5c33fcada99ccf9e7b4fd36c7d2584c738167dead6b85d977fa6b7809b6bb37",
+      "fde_verified": true,
+      "evidence": "../ktab-load-path-selection-20261108/f760e6.asm"
+    },
+    {
+      "entry": "0xf76124",
+      "end_exclusive": "0xf76206",
+      "bytes": 226,
+      "sha256": "ee54d35441a29deb29e01cda3b3a717ebb63a747ce97357be6fe1981f09878ae",
+      "fde_verified": true,
+      "evidence": "../ktab-load-path-selection-20261108/f76124.asm"
+    }
+  ],
+  "status": "PASS"
+}
