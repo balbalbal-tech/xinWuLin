@@ -1,0 +1,20 @@
+test_deterministic_reexport (__main__.EngineResourceTests.test_deterministic_reexport) ... ok
+test_every_world_vertex_matches_source_reflection (__main__.EngineResourceTests.test_every_world_vertex_matches_source_reflection) ... ok
+test_matrix_reflection_not_only_translation (__main__.EngineResourceTests.test_matrix_reflection_not_only_translation) ... ok
+test_resource_counts_and_non_open_status (__main__.EngineResourceTests.test_resource_counts_and_non_open_status) ... ok
+test_sampler_material_and_no_external_network (__main__.EngineResourceTests.test_sampler_material_and_no_external_network) ... ok
+test_source_vertices_uv_and_indices (__main__.EngineResourceTests.test_source_vertices_uv_and_indices) ... ok
+test_texture_pixels_and_hashes (__main__.EngineResourceTests.test_texture_pixels_and_hashes) ... FAIL
+
+======================================================================
+FAIL: test_texture_pixels_and_hashes (__main__.EngineResourceTests.test_texture_pixels_and_hashes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/82170c2f696a/map-source-audit-20261108/tests/Map518EngineResources/test_resources.py", line 35, in test_texture_pixels_and_hashes
+    self.assertEqual(len({x['path'] for x in self.manifest['textures']}),73)
+AssertionError: 71 != 73
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.256s
+
+FAILED (failures=1)
