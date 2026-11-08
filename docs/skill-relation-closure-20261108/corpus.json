@@ -1,0 +1,3438 @@
+{
+  "oracleComparisons": 5790,
+  "npcSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+  "npcSeedPolicy": "strict positive ASCII decimal raw IDs, no native narrowing or runtime admission",
+  "npcRoots": 496,
+  "npcRootsWithForwardRelations": [
+    {
+      "root": 70,
+      "includeFormer": false,
+      "present": [
+        70,
+        215,
+        216,
+        217,
+        218,
+        2607,
+        2608,
+        2609,
+        2610
+      ],
+      "nodes": [
+        {
+          "id": 70,
+          "sourceLine": 68,
+          "name": "暴雨梨花针",
+          "path": []
+        },
+        {
+          "id": 215,
+          "sourceLine": 204,
+          "name": "暴雨梨花针(子)",
+          "path": [
+            {
+              "from": 70,
+              "kind": "NextSkillID",
+              "target": 215
+            }
+          ]
+        },
+        {
+          "id": 216,
+          "sourceLine": 205,
+          "name": "暴雨梨花针(子子)",
+          "path": [
+            {
+              "from": 70,
+              "kind": "NextSkillID",
+              "target": 215
+            },
+            {
+              "from": 215,
+              "kind": "NextSkillID",
+              "target": 216
+            }
+          ]
+        },
+        {
+          "id": 217,
+          "sourceLine": 206,
+          "name": "暴雨梨花针(招1)",
+          "path": [
+            {
+              "from": 70,
+              "kind": "SubSkill1ID",
+              "target": 217
+            }
+          ]
+        },
+        {
+          "id": 218,
+          "sourceLine": 207,
+          "name": "暴雨梨花针(招2)",
+          "path": [
+            {
+              "from": 70,
+              "kind": "SubSkill2ID",
+              "target": 218
+            }
+          ]
+        },
+        {
+          "id": 2607,
+          "sourceLine": 2290,
+          "name": "暴雨梨花针(招1子)",
+          "path": [
+            {
+              "from": 70,
+              "kind": "SubSkill1ID",
+              "target": 217
+            },
+            {
+              "from": 217,
+              "kind": "NextSkillID",
+              "target": 2607
+            }
+          ]
+        },
+        {
+          "id": 2608,
+          "sourceLine": 2291,
+          "name": "暴雨梨花针(招1子子)",
+          "path": [
+            {
+              "from": 70,
+              "kind": "SubSkill1ID",
+              "target": 217
+            },
+            {
+              "from": 217,
+              "kind": "NextSkillID",
+              "target": 2607
+            },
+            {
+              "from": 2607,
+              "kind": "NextSkillID",
+              "target": 2608
+            }
+          ]
+        },
+        {
+          "id": 2609,
+          "sourceLine": 2292,
+          "name": "暴雨梨花针(招2子)",
+          "path": [
+            {
+              "from": 70,
+              "kind": "SubSkill2ID",
+              "target": 218
+            },
+            {
+              "from": 218,
+              "kind": "NextSkillID",
+              "target": 2609
+            }
+          ]
+        },
+        {
+          "id": 2610,
+          "sourceLine": 2293,
+          "name": "暴雨梨花针(招2子子)",
+          "path": [
+            {
+              "from": 70,
+              "kind": "SubSkill2ID",
+              "target": 218
+            },
+            {
+              "from": 218,
+              "kind": "NextSkillID",
+              "target": 2609
+            },
+            {
+              "from": 2609,
+              "kind": "NextSkillID",
+              "target": 2610
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 73,
+      "includeFormer": false,
+      "present": [
+        73,
+        301,
+        303
+      ],
+      "nodes": [
+        {
+          "id": 73,
+          "sourceLine": 71,
+          "name": "满天花雨",
+          "path": []
+        },
+        {
+          "id": 301,
+          "sourceLine": 290,
+          "name": "满天花雨(招1)",
+          "path": [
+            {
+              "from": 73,
+              "kind": "SubSkill1ID",
+              "target": 301
+            }
+          ]
+        },
+        {
+          "id": 303,
+          "sourceLine": 292,
+          "name": "满天花雨(招2)",
+          "path": [
+            {
+              "from": 73,
+              "kind": "SubSkill2ID",
+              "target": 303
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 136,
+      "includeFormer": false,
+      "present": [
+        136,
+        261
+      ],
+      "nodes": [
+        {
+          "id": 136,
+          "sourceLine": 129,
+          "name": "炙阳剑气",
+          "path": []
+        },
+        {
+          "id": 261,
+          "sourceLine": 250,
+          "name": "炙阳剑气(招)",
+          "path": [
+            {
+              "from": 136,
+              "kind": "SubSkill1ID",
+              "target": 261
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 140,
+      "includeFormer": false,
+      "present": [
+        140,
+        266,
+        267
+      ],
+      "nodes": [
+        {
+          "id": 140,
+          "sourceLine": 133,
+          "name": "太乙三清剑",
+          "path": []
+        },
+        {
+          "id": 266,
+          "sourceLine": 255,
+          "name": "太乙三清剑(招1)",
+          "path": [
+            {
+              "from": 140,
+              "kind": "SubSkill1ID",
+              "target": 266
+            }
+          ]
+        },
+        {
+          "id": 267,
+          "sourceLine": 256,
+          "name": "太乙三清剑(招2)",
+          "path": [
+            {
+              "from": 140,
+              "kind": "SubSkill2ID",
+              "target": 267
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 693,
+      "includeFormer": false,
+      "present": [
+        693,
+        694
+      ],
+      "nodes": [
+        {
+          "id": 693,
+          "sourceLine": 655,
+          "name": "九龙会聚",
+          "path": []
+        },
+        {
+          "id": 694,
+          "sourceLine": 656,
+          "name": "九龙会聚(子)",
+          "path": [
+            {
+              "from": 693,
+              "kind": "NextSkillID",
+              "target": 694
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 695,
+      "includeFormer": false,
+      "present": [
+        695,
+        696,
+        697,
+        698
+      ],
+      "nodes": [
+        {
+          "id": 695,
+          "sourceLine": 657,
+          "name": "万剑归宗",
+          "path": []
+        },
+        {
+          "id": 696,
+          "sourceLine": 658,
+          "name": "万剑归宗(子)",
+          "path": [
+            {
+              "from": 695,
+              "kind": "NextSkillID",
+              "target": 696
+            }
+          ]
+        },
+        {
+          "id": 697,
+          "sourceLine": 659,
+          "name": "万剑归宗(子子)",
+          "path": [
+            {
+              "from": 695,
+              "kind": "NextSkillID",
+              "target": 696
+            },
+            {
+              "from": 696,
+              "kind": "NextSkillID",
+              "target": 697
+            }
+          ]
+        },
+        {
+          "id": 698,
+          "sourceLine": 660,
+          "name": "万剑归宗(子子子)",
+          "path": [
+            {
+              "from": 695,
+              "kind": "NextSkillID",
+              "target": 696
+            },
+            {
+              "from": 696,
+              "kind": "NextSkillID",
+              "target": 697
+            },
+            {
+              "from": 697,
+              "kind": "NextSkillID",
+              "target": 698
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 922,
+      "includeFormer": false,
+      "present": [
+        922,
+        923
+      ],
+      "nodes": [
+        {
+          "id": 922,
+          "sourceLine": 828,
+          "name": "boss连续扇型攻击(外)1",
+          "path": []
+        },
+        {
+          "id": 923,
+          "sourceLine": 829,
+          "name": "boss连续扇型攻击(外)(子)1",
+          "path": [
+            {
+              "from": 922,
+              "kind": "NextSkillID",
+              "target": 923
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 924,
+      "includeFormer": false,
+      "present": [
+        924,
+        925
+      ],
+      "nodes": [
+        {
+          "id": 924,
+          "sourceLine": 830,
+          "name": "boss连续扇型攻击(内)1",
+          "path": []
+        },
+        {
+          "id": 925,
+          "sourceLine": 831,
+          "name": "boss连续扇型攻击(内)(子)1",
+          "path": [
+            {
+              "from": 924,
+              "kind": "NextSkillID",
+              "target": 925
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 945,
+      "includeFormer": false,
+      "present": [
+        945,
+        946
+      ],
+      "nodes": [
+        {
+          "id": 945,
+          "sourceLine": 851,
+          "name": "boss连续扇型攻击(内)2",
+          "path": []
+        },
+        {
+          "id": 946,
+          "sourceLine": 852,
+          "name": "boss连续扇型攻击(内)(子)2",
+          "path": [
+            {
+              "from": 945,
+              "kind": "NextSkillID",
+              "target": 946
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 1258,
+      "includeFormer": false,
+      "present": [
+        1258,
+        1259
+      ],
+      "nodes": [
+        {
+          "id": 1258,
+          "sourceLine": 1160,
+          "name": "撕咬",
+          "path": []
+        },
+        {
+          "id": 1259,
+          "sourceLine": 1161,
+          "name": "撕咬(子)",
+          "path": [
+            {
+              "from": 1258,
+              "kind": "NextSkillID",
+              "target": 1259
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 1322,
+      "includeFormer": false,
+      "present": [
+        1322,
+        1323
+      ],
+      "nodes": [
+        {
+          "id": 1322,
+          "sourceLine": 1219,
+          "name": "boss紫娟剑法2",
+          "path": []
+        },
+        {
+          "id": 1323,
+          "sourceLine": 1220,
+          "name": "boss紫娟剑法2(子)",
+          "path": [
+            {
+              "from": 1322,
+              "kind": "NextSkillID",
+              "target": 1323
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 1324,
+      "includeFormer": false,
+      "present": [
+        1324,
+        1326
+      ],
+      "nodes": [
+        {
+          "id": 1324,
+          "sourceLine": 1221,
+          "name": "boss紫娟剑法3",
+          "path": []
+        },
+        {
+          "id": 1326,
+          "sourceLine": 1223,
+          "name": "boss紫娟剑法3(子)",
+          "path": [
+            {
+              "from": 1324,
+              "kind": "NextSkillID",
+              "target": 1326
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 1327,
+      "includeFormer": false,
+      "present": [
+        1327,
+        1328,
+        1329
+      ],
+      "nodes": [
+        {
+          "id": 1327,
+          "sourceLine": 1224,
+          "name": "boss佳韵掌法1",
+          "path": []
+        },
+        {
+          "id": 1328,
+          "sourceLine": 1225,
+          "name": "boss佳韵掌法1(子)",
+          "path": [
+            {
+              "from": 1327,
+              "kind": "NextSkillID",
+              "target": 1328
+            }
+          ]
+        },
+        {
+          "id": 1329,
+          "sourceLine": 1226,
+          "name": "boss佳韵掌法1(子子)",
+          "path": [
+            {
+              "from": 1327,
+              "kind": "NextSkillID",
+              "target": 1328
+            },
+            {
+              "from": 1328,
+              "kind": "NextSkillID",
+              "target": 1329
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 1331,
+      "includeFormer": false,
+      "present": [
+        1331,
+        1332
+      ],
+      "nodes": [
+        {
+          "id": 1331,
+          "sourceLine": 1228,
+          "name": "boss佳韵掌法3",
+          "path": []
+        },
+        {
+          "id": 1332,
+          "sourceLine": 1229,
+          "name": "boss佳韵掌法3(子)",
+          "path": [
+            {
+              "from": 1331,
+              "kind": "NextSkillID",
+              "target": 1332
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 1372,
+      "includeFormer": false,
+      "present": [
+        1372,
+        1373
+      ],
+      "nodes": [
+        {
+          "id": 1372,
+          "sourceLine": 1262,
+          "name": "爆炸飞弹",
+          "path": []
+        },
+        {
+          "id": 1373,
+          "sourceLine": 1263,
+          "name": "爆炸飞弹(子)",
+          "path": [
+            {
+              "from": 1372,
+              "kind": "NextSkillID",
+              "target": 1373
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 1380,
+      "includeFormer": false,
+      "present": [
+        1362,
+        1380
+      ],
+      "nodes": [
+        {
+          "id": 1362,
+          "sourceLine": 1252,
+          "name": "外传NPC召唤子弹",
+          "path": [
+            {
+              "from": 1380,
+              "kind": "NextSkillID",
+              "target": 1362
+            }
+          ]
+        },
+        {
+          "id": 1380,
+          "sourceLine": 1270,
+          "name": "外传NPC召唤子弹2",
+          "path": []
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 1392,
+      "includeFormer": false,
+      "present": [
+        1392,
+        1393
+      ],
+      "nodes": [
+        {
+          "id": 1392,
+          "sourceLine": 1282,
+          "name": "公孙胜雷球",
+          "path": []
+        },
+        {
+          "id": 1393,
+          "sourceLine": 1283,
+          "name": "公孙胜雷球(子)",
+          "path": [
+            {
+              "from": 1392,
+              "kind": "NextSkillID",
+              "target": 1393
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 1403,
+      "includeFormer": false,
+      "present": [
+        1403,
+        1404
+      ],
+      "nodes": [
+        {
+          "id": 1403,
+          "sourceLine": 1293,
+          "name": "武松锁喉",
+          "path": []
+        },
+        {
+          "id": 1404,
+          "sourceLine": 1294,
+          "name": "武松锁喉(子)",
+          "path": [
+            {
+              "from": 1403,
+              "kind": "NextSkillID",
+              "target": 1404
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 1528,
+      "includeFormer": false,
+      "present": [
+        1528,
+        1529
+      ],
+      "nodes": [
+        {
+          "id": 1528,
+          "sourceLine": 1412,
+          "name": "npc啃咬",
+          "path": []
+        },
+        {
+          "id": 1529,
+          "sourceLine": 1413,
+          "name": "npc啃咬回血",
+          "path": [
+            {
+              "from": 1528,
+              "kind": "NextSkillID",
+              "target": 1529
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 1594,
+      "includeFormer": false,
+      "present": [
+        1594,
+        1602
+      ],
+      "nodes": [
+        {
+          "id": 1594,
+          "sourceLine": 1478,
+          "name": "剑无技能1",
+          "path": []
+        },
+        {
+          "id": 1602,
+          "sourceLine": 1486,
+          "name": "剑无技能1（子）",
+          "path": [
+            {
+              "from": 1594,
+              "kind": "NextSkillID",
+              "target": 1602
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 1630,
+      "includeFormer": false,
+      "present": [
+        1630,
+        1633
+      ],
+      "nodes": [
+        {
+          "id": 1630,
+          "sourceLine": 1514,
+          "name": "魔剑爆炸",
+          "path": []
+        },
+        {
+          "id": 1633,
+          "sourceLine": 1517,
+          "name": "魔剑爆炸(子)",
+          "path": [
+            {
+              "from": 1630,
+              "kind": "NextSkillID",
+              "target": 1633
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 1683,
+      "includeFormer": false,
+      "present": [
+        1683,
+        1686
+      ],
+      "nodes": [
+        {
+          "id": 1683,
+          "sourceLine": 1563,
+          "name": "太一塔罗汉拳",
+          "path": []
+        },
+        {
+          "id": 1686,
+          "sourceLine": 1566,
+          "name": "太一塔罗汉拳(子)",
+          "path": [
+            {
+              "from": 1683,
+              "kind": "NextSkillID",
+              "target": 1686
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 1693,
+      "includeFormer": false,
+      "present": [
+        1693,
+        1694
+      ],
+      "nodes": [
+        {
+          "id": 1693,
+          "sourceLine": 1573,
+          "name": "太一塔八卦剑气",
+          "path": []
+        },
+        {
+          "id": 1694,
+          "sourceLine": 1574,
+          "name": "太一塔八卦剑气(子子)",
+          "path": [
+            {
+              "from": 1693,
+              "kind": "NextSkillID",
+              "target": 1694
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 1699,
+      "includeFormer": false,
+      "present": [
+        1699,
+        1700,
+        1701
+      ],
+      "nodes": [
+        {
+          "id": 1699,
+          "sourceLine": 1579,
+          "name": "太一塔暴雨梨花针",
+          "path": []
+        },
+        {
+          "id": 1700,
+          "sourceLine": 1580,
+          "name": "太一塔暴雨梨花针(子)",
+          "path": [
+            {
+              "from": 1699,
+              "kind": "NextSkillID",
+              "target": 1700
+            }
+          ]
+        },
+        {
+          "id": 1701,
+          "sourceLine": 1581,
+          "name": "太一塔暴雨梨花针(子子)",
+          "path": [
+            {
+              "from": 1699,
+              "kind": "NextSkillID",
+              "target": 1700
+            },
+            {
+              "from": 1700,
+              "kind": "NextSkillID",
+              "target": 1701
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 1706,
+      "includeFormer": false,
+      "present": [
+        1706,
+        1707
+      ],
+      "nodes": [
+        {
+          "id": 1706,
+          "sourceLine": 1586,
+          "name": "太一塔驱蛇棍法",
+          "path": []
+        },
+        {
+          "id": 1707,
+          "sourceLine": 1587,
+          "name": "太一塔驱蛇棍法(子)",
+          "path": [
+            {
+              "from": 1706,
+              "kind": "NextSkillID",
+              "target": 1707
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 1715,
+      "includeFormer": false,
+      "present": [
+        1715,
+        1716
+      ],
+      "nodes": [
+        {
+          "id": 1715,
+          "sourceLine": 1595,
+          "name": "太一塔随意曲",
+          "path": []
+        },
+        {
+          "id": 1716,
+          "sourceLine": 1596,
+          "name": "太一塔随意曲(子)",
+          "path": [
+            {
+              "from": 1715,
+              "kind": "NextSkillID",
+              "target": 1716
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": [
+        {
+          "nodes": [
+            1716,
+            1716
+          ],
+          "closingKind": "NextSkillID"
+        }
+      ]
+    },
+    {
+      "root": 1718,
+      "includeFormer": false,
+      "present": [
+        1718,
+        1719
+      ],
+      "nodes": [
+        {
+          "id": 1718,
+          "sourceLine": 1598,
+          "name": "太一塔狂风爪",
+          "path": []
+        },
+        {
+          "id": 1719,
+          "sourceLine": 1599,
+          "name": "太一塔狂风爪(子)",
+          "path": [
+            {
+              "from": 1718,
+              "kind": "NextSkillID",
+              "target": 1719
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 1720,
+      "includeFormer": false,
+      "present": [
+        1720,
+        1721
+      ],
+      "nodes": [
+        {
+          "id": 1720,
+          "sourceLine": 1600,
+          "name": "太一塔万毒夺命刀",
+          "path": []
+        },
+        {
+          "id": 1721,
+          "sourceLine": 1601,
+          "name": "太一塔万毒夺命刀(子)",
+          "path": [
+            {
+              "from": 1720,
+              "kind": "NextSkillID",
+              "target": 1721
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 1729,
+      "includeFormer": false,
+      "present": [
+        1729,
+        1730
+      ],
+      "nodes": [
+        {
+          "id": 1729,
+          "sourceLine": 1609,
+          "name": "太一塔阳炎爆",
+          "path": []
+        },
+        {
+          "id": 1730,
+          "sourceLine": 1610,
+          "name": "太一塔阳炎爆(子)",
+          "path": [
+            {
+              "from": 1729,
+              "kind": "NextSkillID",
+              "target": 1730
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 1735,
+      "includeFormer": false,
+      "present": [
+        1733,
+        1735
+      ],
+      "nodes": [
+        {
+          "id": 1733,
+          "sourceLine": 1613,
+          "name": "太一塔万雷碎星符(子)",
+          "path": [
+            {
+              "from": 1735,
+              "kind": "NextSkillID",
+              "target": 1733
+            }
+          ]
+        },
+        {
+          "id": 1735,
+          "sourceLine": 1615,
+          "name": "太一塔百蝶迎香诀",
+          "path": []
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 1746,
+      "includeFormer": false,
+      "present": [
+        220,
+        1746
+      ],
+      "nodes": [
+        {
+          "id": 220,
+          "sourceLine": 209,
+          "name": "玉女剑法(招)",
+          "path": [
+            {
+              "from": 1746,
+              "kind": "SubSkill1ID",
+              "target": 220
+            }
+          ]
+        },
+        {
+          "id": 1746,
+          "sourceLine": 1626,
+          "name": "太一塔玉女剑法",
+          "path": []
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 1766,
+      "includeFormer": false,
+      "present": [
+        1766,
+        1767
+      ],
+      "nodes": [
+        {
+          "id": 1766,
+          "sourceLine": 1646,
+          "name": "机械兽爆炸",
+          "path": []
+        },
+        {
+          "id": 1767,
+          "sourceLine": 1647,
+          "name": "机械兽爆炸(子)",
+          "path": [
+            {
+              "from": 1766,
+              "kind": "NextSkillID",
+              "target": 1767
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2009,
+      "includeFormer": false,
+      "present": [
+        2009,
+        2010
+      ],
+      "nodes": [
+        {
+          "id": 2009,
+          "sourceLine": 1865,
+          "name": "Npc用杨家破风枪",
+          "path": []
+        },
+        {
+          "id": 2010,
+          "sourceLine": 1866,
+          "name": "Npc用杨家破风枪(子)",
+          "path": [
+            {
+              "from": 2009,
+              "kind": "NextSkillID",
+              "target": 2010
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2015,
+      "includeFormer": false,
+      "present": [
+        2015,
+        2016
+      ],
+      "nodes": [
+        {
+          "id": 2015,
+          "sourceLine": 1871,
+          "name": "Npc用烈炀斩",
+          "path": []
+        },
+        {
+          "id": 2016,
+          "sourceLine": 1872,
+          "name": "Npc用烈炀斩(子)",
+          "path": [
+            {
+              "from": 2015,
+              "kind": "NextSkillID",
+              "target": 2016
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2022,
+      "includeFormer": false,
+      "present": [
+        2022,
+        2023
+      ],
+      "nodes": [
+        {
+          "id": 2022,
+          "sourceLine": 1878,
+          "name": "Npc用断骨爪",
+          "path": []
+        },
+        {
+          "id": 2023,
+          "sourceLine": 1879,
+          "name": "Npc用断骨爪(子)",
+          "path": [
+            {
+              "from": 2022,
+              "kind": "NextSkillID",
+              "target": 2023
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2025,
+      "includeFormer": false,
+      "present": [
+        2025,
+        2026
+      ],
+      "nodes": [
+        {
+          "id": 2025,
+          "sourceLine": 1881,
+          "name": "Npc用灵猫韵",
+          "path": []
+        },
+        {
+          "id": 2026,
+          "sourceLine": 1882,
+          "name": "Npc用灵猫韵(子)",
+          "path": [
+            {
+              "from": 2025,
+              "kind": "NextSkillID",
+              "target": 2026
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": [
+        {
+          "nodes": [
+            2026,
+            2026
+          ],
+          "closingKind": "NextSkillID"
+        }
+      ]
+    },
+    {
+      "root": 2044,
+      "includeFormer": false,
+      "present": [
+        2044,
+        2045
+      ],
+      "nodes": [
+        {
+          "id": 2044,
+          "sourceLine": 1900,
+          "name": "Npc用碎梦崩",
+          "path": []
+        },
+        {
+          "id": 2045,
+          "sourceLine": 1901,
+          "name": "Npc用碎梦崩(子)",
+          "path": [
+            {
+              "from": 2044,
+              "kind": "NextSkillID",
+              "target": 2045
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2050,
+      "includeFormer": false,
+      "present": [
+        2050,
+        2051
+      ],
+      "nodes": [
+        {
+          "id": 2050,
+          "sourceLine": 1906,
+          "name": "Npc用烟雨迷离",
+          "path": []
+        },
+        {
+          "id": 2051,
+          "sourceLine": 1907,
+          "name": "Npc用烟雨迷离(子)",
+          "path": [
+            {
+              "from": 2050,
+              "kind": "NextSkillID",
+              "target": 2051
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2063,
+      "includeFormer": false,
+      "present": [
+        2063,
+        2064
+      ],
+      "nodes": [
+        {
+          "id": 2063,
+          "sourceLine": 1919,
+          "name": "Npc用残云剑罡",
+          "path": []
+        },
+        {
+          "id": 2064,
+          "sourceLine": 1920,
+          "name": "Npc用残云剑罡(子)",
+          "path": [
+            {
+              "from": 2063,
+              "kind": "NextSkillID",
+              "target": 2064
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2066,
+      "includeFormer": false,
+      "present": [
+        2066,
+        2067
+      ],
+      "nodes": [
+        {
+          "id": 2066,
+          "sourceLine": 1922,
+          "name": "Npc用断水剑罡",
+          "path": []
+        },
+        {
+          "id": 2067,
+          "sourceLine": 1923,
+          "name": "Npc用断水剑罡(子)",
+          "path": [
+            {
+              "from": 2066,
+              "kind": "NextSkillID",
+              "target": 2067
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2069,
+      "includeFormer": false,
+      "present": [
+        2069,
+        2070
+      ],
+      "nodes": [
+        {
+          "id": 2069,
+          "sourceLine": 1925,
+          "name": "Npc用暴雷剑罡",
+          "path": []
+        },
+        {
+          "id": 2070,
+          "sourceLine": 1926,
+          "name": "Npc用暴雷剑罡(子)",
+          "path": [
+            {
+              "from": 2069,
+              "kind": "NextSkillID",
+              "target": 2070
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2501,
+      "includeFormer": false,
+      "present": [
+        2501,
+        2503
+      ],
+      "nodes": [
+        {
+          "id": 2501,
+          "sourceLine": 2184,
+          "name": "NPC用定身冲锋",
+          "path": []
+        },
+        {
+          "id": 2503,
+          "sourceLine": 2186,
+          "name": "NPC用定身冲锋(子)",
+          "path": [
+            {
+              "from": 2501,
+              "kind": "NextSkillID",
+              "target": 2503
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2520,
+      "includeFormer": false,
+      "present": [
+        2520,
+        2521
+      ],
+      "nodes": [
+        {
+          "id": 2520,
+          "sourceLine": 2203,
+          "name": "炉心融解普通攻击",
+          "path": []
+        },
+        {
+          "id": 2521,
+          "sourceLine": 2204,
+          "name": "炉心融解",
+          "path": [
+            {
+              "from": 2520,
+              "kind": "NextSkillID",
+              "target": 2521
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2522,
+      "includeFormer": false,
+      "present": [
+        2522,
+        2523
+      ],
+      "nodes": [
+        {
+          "id": 2522,
+          "sourceLine": 2205,
+          "name": "融日吐息外观",
+          "path": []
+        },
+        {
+          "id": 2523,
+          "sourceLine": 2206,
+          "name": "融日吐息",
+          "path": [
+            {
+              "from": 2522,
+              "kind": "NextSkillID",
+              "target": 2523
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2525,
+      "includeFormer": false,
+      "present": [
+        2525,
+        2526,
+        2527
+      ],
+      "nodes": [
+        {
+          "id": 2525,
+          "sourceLine": 2208,
+          "name": "陨石攻击标记",
+          "path": []
+        },
+        {
+          "id": 2526,
+          "sourceLine": 2209,
+          "name": "陨石攻击表现",
+          "path": [
+            {
+              "from": 2525,
+              "kind": "NextSkillID",
+              "target": 2526
+            }
+          ]
+        },
+        {
+          "id": 2527,
+          "sourceLine": 2210,
+          "name": "陨石攻击伤害",
+          "path": [
+            {
+              "from": 2525,
+              "kind": "NextSkillID",
+              "target": 2526
+            },
+            {
+              "from": 2526,
+              "kind": "NextSkillID",
+              "target": 2527
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2530,
+      "includeFormer": false,
+      "present": [
+        2530,
+        2531
+      ],
+      "nodes": [
+        {
+          "id": 2530,
+          "sourceLine": 2213,
+          "name": "天雷震破标记",
+          "path": []
+        },
+        {
+          "id": 2531,
+          "sourceLine": 2214,
+          "name": "天雷震破",
+          "path": [
+            {
+              "from": 2530,
+              "kind": "NextSkillID",
+              "target": 2531
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2533,
+      "includeFormer": false,
+      "present": [
+        416,
+        2533
+      ],
+      "nodes": [
+        {
+          "id": 416,
+          "sourceLine": 408,
+          "name": "天罗地网网子",
+          "path": [
+            {
+              "from": 2533,
+              "kind": "NextSkillID",
+              "target": 416
+            }
+          ]
+        },
+        {
+          "id": 2533,
+          "sourceLine": 2216,
+          "name": "天然呆拉人",
+          "path": []
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2542,
+      "includeFormer": false,
+      "present": [
+        2542,
+        2543
+      ],
+      "nodes": [
+        {
+          "id": 2542,
+          "sourceLine": 2225,
+          "name": "西山宝库天魔降伏",
+          "path": []
+        },
+        {
+          "id": 2543,
+          "sourceLine": 2226,
+          "name": "西山宝库天魔降伏提示",
+          "path": [
+            {
+              "from": 2542,
+              "kind": "NextSkillID",
+              "target": 2543
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2556,
+      "includeFormer": false,
+      "present": [
+        2556,
+        2557,
+        2558
+      ],
+      "nodes": [
+        {
+          "id": 2556,
+          "sourceLine": 2239,
+          "name": "野外PK陨石术预告",
+          "path": []
+        },
+        {
+          "id": 2557,
+          "sourceLine": 2240,
+          "name": "野外PK陨石术表现",
+          "path": [
+            {
+              "from": 2556,
+              "kind": "NextSkillID",
+              "target": 2557
+            }
+          ]
+        },
+        {
+          "id": 2558,
+          "sourceLine": 2241,
+          "name": "野外PK陨石术伤害",
+          "path": [
+            {
+              "from": 2556,
+              "kind": "NextSkillID",
+              "target": 2557
+            },
+            {
+              "from": 2557,
+              "kind": "NextSkillID",
+              "target": 2558
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2567,
+      "includeFormer": false,
+      "present": [
+        2567,
+        2568
+      ],
+      "nodes": [
+        {
+          "id": 2567,
+          "sourceLine": 2250,
+          "name": "重锤火花",
+          "path": []
+        },
+        {
+          "id": 2568,
+          "sourceLine": 2251,
+          "name": "重锤火花(子)",
+          "path": [
+            {
+              "from": 2567,
+              "kind": "NextSkillID",
+              "target": 2568
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2585,
+      "includeFormer": false,
+      "present": [
+        2406,
+        2585
+      ],
+      "nodes": [
+        {
+          "id": 2406,
+          "sourceLine": 2101,
+          "name": "一剪梅(招)",
+          "path": [
+            {
+              "from": 2585,
+              "kind": "SubSkill1ID",
+              "target": 2406
+            }
+          ]
+        },
+        {
+          "id": 2585,
+          "sourceLine": 2268,
+          "name": "流星",
+          "path": []
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2630,
+      "includeFormer": false,
+      "present": [
+        1038,
+        2630,
+        2631
+      ],
+      "nodes": [
+        {
+          "id": 1038,
+          "sourceLine": 940,
+          "name": "狂雷符(招)",
+          "path": [
+            {
+              "from": 2630,
+              "kind": "NextSkillID",
+              "target": 2631
+            },
+            {
+              "from": 2631,
+              "kind": "SubSkill1ID",
+              "target": 1038
+            }
+          ]
+        },
+        {
+          "id": 2630,
+          "sourceLine": 2313,
+          "name": "前方之风",
+          "path": []
+        },
+        {
+          "id": 2631,
+          "sourceLine": 2314,
+          "name": "龙卷裂空",
+          "path": [
+            {
+              "from": 2630,
+              "kind": "NextSkillID",
+              "target": 2631
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2641,
+      "includeFormer": false,
+      "present": [
+        2641,
+        2642
+      ],
+      "nodes": [
+        {
+          "id": 2641,
+          "sourceLine": 2324,
+          "name": "箭塔箭雨",
+          "path": []
+        },
+        {
+          "id": 2642,
+          "sourceLine": 2325,
+          "name": "箭塔箭雨(子)",
+          "path": [
+            {
+              "from": 2641,
+              "kind": "NextSkillID",
+              "target": 2642
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2665,
+      "includeFormer": false,
+      "present": [
+        2665,
+        2677
+      ],
+      "nodes": [
+        {
+          "id": 2665,
+          "sourceLine": 2348,
+          "name": "兵马俑冲锋",
+          "path": []
+        },
+        {
+          "id": 2677,
+          "sourceLine": 2360,
+          "name": "兵马俑冲锋伤害",
+          "path": [
+            {
+              "from": 2665,
+              "kind": "FollowingSkillID",
+              "target": 2677
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2669,
+      "includeFormer": false,
+      "present": [
+        2669,
+        2670
+      ],
+      "nodes": [
+        {
+          "id": 2669,
+          "sourceLine": 2352,
+          "name": "死士自爆",
+          "path": []
+        },
+        {
+          "id": 2670,
+          "sourceLine": 2353,
+          "name": "死士自爆(子)",
+          "path": [
+            {
+              "from": 2669,
+              "kind": "NextSkillID",
+              "target": 2670
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2692,
+      "includeFormer": false,
+      "present": [
+        2692,
+        2694
+      ],
+      "nodes": [
+        {
+          "id": 2692,
+          "sourceLine": 2375,
+          "name": "密室召唤风暴",
+          "path": []
+        },
+        {
+          "id": 2694,
+          "sourceLine": 2377,
+          "name": "召唤分身",
+          "path": [
+            {
+              "from": 2692,
+              "kind": "NextSkillID",
+              "target": 2694
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2804,
+      "includeFormer": false,
+      "present": [
+        2804,
+        2808
+      ],
+      "nodes": [
+        {
+          "id": 2804,
+          "sourceLine": 2487,
+          "name": "boss近战范围攻击",
+          "path": []
+        },
+        {
+          "id": 2808,
+          "sourceLine": 2491,
+          "name": "紫怪召唤状态随机",
+          "path": [
+            {
+              "from": 2804,
+              "kind": "NextSkillID",
+              "target": 2808
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2805,
+      "includeFormer": false,
+      "present": [
+        2805,
+        2806,
+        2808
+      ],
+      "nodes": [
+        {
+          "id": 2805,
+          "sourceLine": 2488,
+          "name": "关卡竞技融日吐息外观",
+          "path": []
+        },
+        {
+          "id": 2806,
+          "sourceLine": 2489,
+          "name": "关卡竞技融日吐息",
+          "path": [
+            {
+              "from": 2805,
+              "kind": "NextSkillID",
+              "target": 2806
+            }
+          ]
+        },
+        {
+          "id": 2808,
+          "sourceLine": 2491,
+          "name": "紫怪召唤状态随机",
+          "path": [
+            {
+              "from": 2805,
+              "kind": "NextSkillID",
+              "target": 2806
+            },
+            {
+              "from": 2806,
+              "kind": "NextSkillID",
+              "target": 2808
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2807,
+      "includeFormer": false,
+      "present": [
+        2807,
+        2808
+      ],
+      "nodes": [
+        {
+          "id": 2807,
+          "sourceLine": 2490,
+          "name": "超大毒陷阱",
+          "path": []
+        },
+        {
+          "id": 2808,
+          "sourceLine": 2491,
+          "name": "紫怪召唤状态随机",
+          "path": [
+            {
+              "from": 2807,
+              "kind": "NextSkillID",
+              "target": 2808
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2819,
+      "includeFormer": false,
+      "present": [
+        2819,
+        2820
+      ],
+      "nodes": [
+        {
+          "id": 2819,
+          "sourceLine": 2502,
+          "name": "同心阵-炙风旋",
+          "path": []
+        },
+        {
+          "id": 2820,
+          "sourceLine": 2503,
+          "name": "同心阵-炙风旋(子)",
+          "path": [
+            {
+              "from": 2819,
+              "kind": "NextSkillID",
+              "target": 2820
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2830,
+      "includeFormer": false,
+      "present": [
+        2830,
+        2931,
+        2932
+      ],
+      "nodes": [
+        {
+          "id": 2830,
+          "sourceLine": 2513,
+          "name": "同心阵-五雷正法符",
+          "path": []
+        },
+        {
+          "id": 2931,
+          "sourceLine": 2614,
+          "name": "同心阵-五雷正法符子",
+          "path": [
+            {
+              "from": 2830,
+              "kind": "NextSkillID",
+              "target": 2931
+            }
+          ]
+        },
+        {
+          "id": 2932,
+          "sourceLine": 2615,
+          "name": "同心阵-五雷正法符子子",
+          "path": [
+            {
+              "from": 2830,
+              "kind": "NextSkillID",
+              "target": 2931
+            },
+            {
+              "from": 2931,
+              "kind": "NextSkillID",
+              "target": 2932
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2840,
+      "includeFormer": false,
+      "present": [
+        2840,
+        2841
+      ],
+      "nodes": [
+        {
+          "id": 2840,
+          "sourceLine": 2523,
+          "name": "同心阵-阳关三叠",
+          "path": []
+        },
+        {
+          "id": 2841,
+          "sourceLine": 2524,
+          "name": "同心阵-阳关三叠(子)",
+          "path": [
+            {
+              "from": 2840,
+              "kind": "NextSkillID",
+              "target": 2841
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": [
+        {
+          "nodes": [
+            2841,
+            2841
+          ],
+          "closingKind": "NextSkillID"
+        }
+      ]
+    },
+    {
+      "root": 2842,
+      "includeFormer": false,
+      "present": [
+        2842,
+        2843
+      ],
+      "nodes": [
+        {
+          "id": 2842,
+          "sourceLine": 2525,
+          "name": "同心阵-静夜思",
+          "path": []
+        },
+        {
+          "id": 2843,
+          "sourceLine": 2526,
+          "name": "同心阵-静夜思(子)",
+          "path": [
+            {
+              "from": 2842,
+              "kind": "NextSkillID",
+              "target": 2843
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": [
+        {
+          "nodes": [
+            2843,
+            2843
+          ],
+          "closingKind": "NextSkillID"
+        }
+      ]
+    },
+    {
+      "root": 2848,
+      "includeFormer": false,
+      "present": [
+        2848,
+        2849
+      ],
+      "nodes": [
+        {
+          "id": 2848,
+          "sourceLine": 2531,
+          "name": "同心阵-媚花",
+          "path": []
+        },
+        {
+          "id": 2849,
+          "sourceLine": 2532,
+          "name": "同心阵-媚花(子)",
+          "path": [
+            {
+              "from": 2848,
+              "kind": "NextSkillID",
+              "target": 2849
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": [
+        {
+          "nodes": [
+            2849,
+            2849
+          ],
+          "closingKind": "NextSkillID"
+        }
+      ]
+    },
+    {
+      "root": 2850,
+      "includeFormer": false,
+      "present": [
+        2850,
+        2851
+      ],
+      "nodes": [
+        {
+          "id": 2850,
+          "sourceLine": 2533,
+          "name": "同心阵-秋月赋",
+          "path": []
+        },
+        {
+          "id": 2851,
+          "sourceLine": 2534,
+          "name": "同心阵-秋月赋(子)",
+          "path": [
+            {
+              "from": 2850,
+              "kind": "NextSkillID",
+              "target": 2851
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": [
+        {
+          "nodes": [
+            2851,
+            2851
+          ],
+          "closingKind": "NextSkillID"
+        }
+      ]
+    },
+    {
+      "root": 2852,
+      "includeFormer": false,
+      "present": [
+        2852,
+        2853
+      ],
+      "nodes": [
+        {
+          "id": 2852,
+          "sourceLine": 2535,
+          "name": "同心阵-梦蛇",
+          "path": []
+        },
+        {
+          "id": 2853,
+          "sourceLine": 2536,
+          "name": "同心阵-梦蛇(子)",
+          "path": [
+            {
+              "from": 2852,
+              "kind": "NextSkillID",
+              "target": 2853
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": [
+        {
+          "nodes": [
+            2853,
+            2853
+          ],
+          "closingKind": "NextSkillID"
+        }
+      ]
+    },
+    {
+      "root": 2867,
+      "includeFormer": false,
+      "present": [
+        2867,
+        2868
+      ],
+      "nodes": [
+        {
+          "id": 2867,
+          "sourceLine": 2550,
+          "name": "同心阵-少阳诀",
+          "path": []
+        },
+        {
+          "id": 2868,
+          "sourceLine": 2551,
+          "name": "同心阵-少阳诀(子)",
+          "path": [
+            {
+              "from": 2867,
+              "kind": "NextSkillID",
+              "target": 2868
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2871,
+      "includeFormer": false,
+      "present": [
+        2871,
+        2872
+      ],
+      "nodes": [
+        {
+          "id": 2871,
+          "sourceLine": 2554,
+          "name": "同心阵-杨家奔狼枪",
+          "path": []
+        },
+        {
+          "id": 2872,
+          "sourceLine": 2555,
+          "name": "同心阵-杨家奔狼枪(子)",
+          "path": [
+            {
+              "from": 2871,
+              "kind": "FollowingSkillID",
+              "target": 2872
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2873,
+      "includeFormer": false,
+      "present": [
+        2873,
+        2874
+      ],
+      "nodes": [
+        {
+          "id": 2873,
+          "sourceLine": 2556,
+          "name": "同心阵-碧月飞星枪",
+          "path": []
+        },
+        {
+          "id": 2874,
+          "sourceLine": 2557,
+          "name": "同心阵-碧月飞星枪(子)",
+          "path": [
+            {
+              "from": 2873,
+              "kind": "FollowingSkillID",
+              "target": 2874
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2884,
+      "includeFormer": false,
+      "present": [
+        2884,
+        2885
+      ],
+      "nodes": [
+        {
+          "id": 2884,
+          "sourceLine": 2567,
+          "name": "同心阵-暴雨梨花针(子)",
+          "path": []
+        },
+        {
+          "id": 2885,
+          "sourceLine": 2568,
+          "name": "同心阵-暴雨梨花针(子子)",
+          "path": [
+            {
+              "from": 2884,
+              "kind": "NextSkillID",
+              "target": 2885
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2893,
+      "includeFormer": false,
+      "present": [
+        188,
+        189,
+        190,
+        191,
+        2893
+      ],
+      "nodes": [
+        {
+          "id": 188,
+          "sourceLine": 177,
+          "name": "无影脚(子)",
+          "path": [
+            {
+              "from": 2893,
+              "kind": "NextSkillID",
+              "target": 188
+            }
+          ]
+        },
+        {
+          "id": 189,
+          "sourceLine": 178,
+          "name": "无影脚(子子)",
+          "path": [
+            {
+              "from": 2893,
+              "kind": "NextSkillID",
+              "target": 188
+            },
+            {
+              "from": 188,
+              "kind": "NextSkillID",
+              "target": 189
+            }
+          ]
+        },
+        {
+          "id": 190,
+          "sourceLine": 179,
+          "name": "无影脚(招1)",
+          "path": [
+            {
+              "from": 2893,
+              "kind": "NextSkillID",
+              "target": 188
+            },
+            {
+              "from": 188,
+              "kind": "NextSkillID",
+              "target": 189
+            },
+            {
+              "from": 189,
+              "kind": "SubSkill1ID",
+              "target": 190
+            }
+          ]
+        },
+        {
+          "id": 191,
+          "sourceLine": 180,
+          "name": "无影脚(招2)",
+          "path": [
+            {
+              "from": 2893,
+              "kind": "NextSkillID",
+              "target": 188
+            },
+            {
+              "from": 188,
+              "kind": "NextSkillID",
+              "target": 189
+            },
+            {
+              "from": 189,
+              "kind": "SubSkill2ID",
+              "target": 191
+            }
+          ]
+        },
+        {
+          "id": 2893,
+          "sourceLine": 2576,
+          "name": "同心阵-无影脚",
+          "path": []
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2910,
+      "includeFormer": false,
+      "present": [
+        2910,
+        2911,
+        2912,
+        2913
+      ],
+      "nodes": [
+        {
+          "id": 2910,
+          "sourceLine": 2593,
+          "name": "同心阵-万剑归宗",
+          "path": []
+        },
+        {
+          "id": 2911,
+          "sourceLine": 2594,
+          "name": "同心阵-万剑归宗(子)",
+          "path": [
+            {
+              "from": 2910,
+              "kind": "NextSkillID",
+              "target": 2911
+            }
+          ]
+        },
+        {
+          "id": 2912,
+          "sourceLine": 2595,
+          "name": "同心阵-万剑归宗(子子)",
+          "path": [
+            {
+              "from": 2910,
+              "kind": "NextSkillID",
+              "target": 2911
+            },
+            {
+              "from": 2911,
+              "kind": "NextSkillID",
+              "target": 2912
+            }
+          ]
+        },
+        {
+          "id": 2913,
+          "sourceLine": 2596,
+          "name": "同心阵-万剑归宗(子子子)",
+          "path": [
+            {
+              "from": 2910,
+              "kind": "NextSkillID",
+              "target": 2911
+            },
+            {
+              "from": 2911,
+              "kind": "NextSkillID",
+              "target": 2912
+            },
+            {
+              "from": 2912,
+              "kind": "NextSkillID",
+              "target": 2913
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2979,
+      "includeFormer": false,
+      "present": [
+        2979,
+        2983,
+        2984
+      ],
+      "nodes": [
+        {
+          "id": 2979,
+          "sourceLine": 2662,
+          "name": "剑气震荡",
+          "path": []
+        },
+        {
+          "id": 2983,
+          "sourceLine": 2666,
+          "name": "剑气震荡(子)",
+          "path": [
+            {
+              "from": 2979,
+              "kind": "FollowingSkillID",
+              "target": 2983
+            }
+          ]
+        },
+        {
+          "id": 2984,
+          "sourceLine": 2667,
+          "name": "剑气震荡(子子)",
+          "path": [
+            {
+              "from": 2979,
+              "kind": "FollowingSkillID",
+              "target": 2983
+            },
+            {
+              "from": 2983,
+              "kind": "FollowingSkillID",
+              "target": 2984
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2980,
+      "includeFormer": false,
+      "present": [
+        2980,
+        2981
+      ],
+      "nodes": [
+        {
+          "id": 2980,
+          "sourceLine": 2663,
+          "name": "擒王剑",
+          "path": []
+        },
+        {
+          "id": 2981,
+          "sourceLine": 2664,
+          "name": "擒王剑(子)",
+          "path": [
+            {
+              "from": 2980,
+              "kind": "NextSkillID",
+              "target": 2981
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 2985,
+      "includeFormer": false,
+      "present": [
+        2985,
+        2986
+      ],
+      "nodes": [
+        {
+          "id": 2985,
+          "sourceLine": 2668,
+          "name": "飞花夺命",
+          "path": []
+        },
+        {
+          "id": 2986,
+          "sourceLine": 2669,
+          "name": "飞花夺命(子)",
+          "path": [
+            {
+              "from": 2985,
+              "kind": "NextSkillID",
+              "target": 2986
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": [
+        {
+          "nodes": [
+            2986,
+            2986
+          ],
+          "closingKind": "NextSkillID"
+        }
+      ]
+    },
+    {
+      "root": 2990,
+      "includeFormer": false,
+      "present": [
+        2990,
+        2992
+      ],
+      "nodes": [
+        {
+          "id": 2990,
+          "sourceLine": 2673,
+          "name": "烈火冲击",
+          "path": []
+        },
+        {
+          "id": 2992,
+          "sourceLine": 2675,
+          "name": "烈火冲击(子)",
+          "path": [
+            {
+              "from": 2990,
+              "kind": "NextSkillID",
+              "target": 2992
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": [
+        {
+          "nodes": [
+            2992,
+            2992
+          ],
+          "closingKind": "NextSkillID"
+        }
+      ]
+    },
+    {
+      "root": 30025,
+      "includeFormer": false,
+      "present": [
+        30025,
+        30026
+      ],
+      "nodes": [
+        {
+          "id": 30025,
+          "sourceLine": 2702,
+          "name": "会心攻击",
+          "path": []
+        },
+        {
+          "id": 30026,
+          "sourceLine": 2703,
+          "name": "会心攻击调用招式",
+          "path": [
+            {
+              "from": 30025,
+              "kind": "SubSkill1ID",
+              "target": 30026
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 30027,
+      "includeFormer": false,
+      "present": [
+        30027,
+        30028
+      ],
+      "nodes": [
+        {
+          "id": 30027,
+          "sourceLine": 2704,
+          "name": "金戈攻击",
+          "path": []
+        },
+        {
+          "id": 30028,
+          "sourceLine": 2705,
+          "name": "金戈攻击调用招式",
+          "path": [
+            {
+              "from": 30027,
+              "kind": "SubSkill1ID",
+              "target": 30028
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 30029,
+      "includeFormer": false,
+      "present": [
+        30029,
+        30030
+      ],
+      "nodes": [
+        {
+          "id": 30029,
+          "sourceLine": 2706,
+          "name": "金灵破甲",
+          "path": []
+        },
+        {
+          "id": 30030,
+          "sourceLine": 2707,
+          "name": "金灵破甲调用招式",
+          "path": [
+            {
+              "from": 30029,
+              "kind": "SubSkill1ID",
+              "target": 30030
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 30031,
+      "includeFormer": false,
+      "present": [
+        30031,
+        30032
+      ],
+      "nodes": [
+        {
+          "id": 30031,
+          "sourceLine": 2708,
+          "name": "毒性攻击",
+          "path": []
+        },
+        {
+          "id": 30032,
+          "sourceLine": 2709,
+          "name": "毒性攻击调用招式",
+          "path": [
+            {
+              "from": 30031,
+              "kind": "SubSkill1ID",
+              "target": 30032
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 30033,
+      "includeFormer": false,
+      "present": [
+        30033,
+        30034
+      ],
+      "nodes": [
+        {
+          "id": 30033,
+          "sourceLine": 2710,
+          "name": "吸血攻击",
+          "path": []
+        },
+        {
+          "id": 30034,
+          "sourceLine": 2711,
+          "name": "吸血攻击调用招式",
+          "path": [
+            {
+              "from": 30033,
+              "kind": "SubSkill1ID",
+              "target": 30034
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 30035,
+      "includeFormer": false,
+      "present": [
+        30035,
+        30036
+      ],
+      "nodes": [
+        {
+          "id": 30035,
+          "sourceLine": 2712,
+          "name": "木灵封印",
+          "path": []
+        },
+        {
+          "id": 30036,
+          "sourceLine": 2713,
+          "name": "木灵封印调用招式",
+          "path": [
+            {
+              "from": 30035,
+              "kind": "SubSkill1ID",
+              "target": 30036
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 30037,
+      "includeFormer": false,
+      "present": [
+        30037,
+        30038
+      ],
+      "nodes": [
+        {
+          "id": 30037,
+          "sourceLine": 2714,
+          "name": "蓄力攻击",
+          "path": []
+        },
+        {
+          "id": 30038,
+          "sourceLine": 2715,
+          "name": "蓄力攻击调用招式",
+          "path": [
+            {
+              "from": 30037,
+              "kind": "SubSkill1ID",
+              "target": 30038
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 30039,
+      "includeFormer": false,
+      "present": [
+        30039,
+        30040
+      ],
+      "nodes": [
+        {
+          "id": 30039,
+          "sourceLine": 2716,
+          "name": "单体恢复",
+          "path": []
+        },
+        {
+          "id": 30040,
+          "sourceLine": 2717,
+          "name": "单体恢复调用招式",
+          "path": [
+            {
+              "from": 30039,
+              "kind": "SubSkill1ID",
+              "target": 30040
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 30041,
+      "includeFormer": false,
+      "present": [
+        30041,
+        30042,
+        30086
+      ],
+      "nodes": [
+        {
+          "id": 30041,
+          "sourceLine": 2718,
+          "name": "水灵祝福攻击",
+          "path": []
+        },
+        {
+          "id": 30042,
+          "sourceLine": 2719,
+          "name": "水灵祝福攻击调用招式",
+          "path": [
+            {
+              "from": 30041,
+              "kind": "SubSkill1ID",
+              "target": 30042
+            }
+          ]
+        },
+        {
+          "id": 30086,
+          "sourceLine": 2763,
+          "name": "水灵祝福",
+          "path": [
+            {
+              "from": 30041,
+              "kind": "SubSkill1ID",
+              "target": 30042
+            },
+            {
+              "from": 30042,
+              "kind": "NextSkillID",
+              "target": 30086
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 30043,
+      "includeFormer": false,
+      "present": [
+        30043,
+        30044
+      ],
+      "nodes": [
+        {
+          "id": 30043,
+          "sourceLine": 2720,
+          "name": "混乱攻击",
+          "path": []
+        },
+        {
+          "id": 30044,
+          "sourceLine": 2721,
+          "name": "混乱攻击调用招式",
+          "path": [
+            {
+              "from": 30043,
+              "kind": "SubSkill1ID",
+              "target": 30044
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 30045,
+      "includeFormer": false,
+      "present": [
+        30045,
+        30046
+      ],
+      "nodes": [
+        {
+          "id": 30045,
+          "sourceLine": 2722,
+          "name": "烈焰攻击",
+          "path": []
+        },
+        {
+          "id": 30046,
+          "sourceLine": 2723,
+          "name": "烈焰攻击调用招式",
+          "path": [
+            {
+              "from": 30045,
+              "kind": "SubSkill1ID",
+              "target": 30046
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 30047,
+      "includeFormer": false,
+      "present": [
+        30047,
+        30048,
+        30087
+      ],
+      "nodes": [
+        {
+          "id": 30047,
+          "sourceLine": 2724,
+          "name": "火灵祝福攻击",
+          "path": []
+        },
+        {
+          "id": 30048,
+          "sourceLine": 2725,
+          "name": "火灵祝福攻击调用招式",
+          "path": [
+            {
+              "from": 30047,
+              "kind": "SubSkill1ID",
+              "target": 30048
+            }
+          ]
+        },
+        {
+          "id": 30087,
+          "sourceLine": 2764,
+          "name": "火灵祝福",
+          "path": [
+            {
+              "from": 30047,
+              "kind": "SubSkill1ID",
+              "target": 30048
+            },
+            {
+              "from": 30048,
+              "kind": "NextSkillID",
+              "target": 30087
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 30049,
+      "includeFormer": false,
+      "present": [
+        30049,
+        30050
+      ],
+      "nodes": [
+        {
+          "id": 30049,
+          "sourceLine": 2726,
+          "name": "眩晕攻击",
+          "path": []
+        },
+        {
+          "id": 30050,
+          "sourceLine": 2727,
+          "name": "眩晕攻击调用招式",
+          "path": [
+            {
+              "from": 30049,
+              "kind": "SubSkill1ID",
+              "target": 30050
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 30051,
+      "includeFormer": false,
+      "present": [
+        30051,
+        30052
+      ],
+      "nodes": [
+        {
+          "id": 30051,
+          "sourceLine": 2728,
+          "name": "震地攻击",
+          "path": []
+        },
+        {
+          "id": 30052,
+          "sourceLine": 2729,
+          "name": "震地攻击调用招式",
+          "path": [
+            {
+              "from": 30051,
+              "kind": "SubSkill1ID",
+              "target": 30052
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 30053,
+      "includeFormer": false,
+      "present": [
+        30053,
+        30054,
+        30088
+      ],
+      "nodes": [
+        {
+          "id": 30053,
+          "sourceLine": 2730,
+          "name": "土灵战甲攻击",
+          "path": []
+        },
+        {
+          "id": 30054,
+          "sourceLine": 2731,
+          "name": "土灵战甲攻击调用招式",
+          "path": [
+            {
+              "from": 30053,
+              "kind": "SubSkill1ID",
+              "target": 30054
+            }
+          ]
+        },
+        {
+          "id": 30088,
+          "sourceLine": 2765,
+          "name": "土灵战甲",
+          "path": [
+            {
+              "from": 30053,
+              "kind": "SubSkill1ID",
+              "target": 30054
+            },
+            {
+              "from": 30054,
+              "kind": "NextSkillID",
+              "target": 30088
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    },
+    {
+      "root": 30130,
+      "includeFormer": false,
+      "present": [
+        30130,
+        30131
+      ],
+      "nodes": [
+        {
+          "id": 30130,
+          "sourceLine": 2807,
+          "name": "东方不败技三",
+          "path": []
+        },
+        {
+          "id": 30131,
+          "sourceLine": 2808,
+          "name": "东方不败技三子",
+          "path": [
+            {
+              "from": 30130,
+              "kind": "NextSkillID",
+              "target": 30131
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "uninterpreted": [],
+      "cycleWitnesses": []
+    }
+  ],
+  "missingRootIds": [
+    2996,
+    2997,
+    3016,
+    3017,
+    3018,
+    3019,
+    3020,
+    3034
+  ]
+}
