@@ -2670,3 +2670,16 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - 后续5c9d26开始读取target48/47和46/45，并可能用source防御生产local268。本批没有把local268叫作最终反伤或未经消费者证据直接扣任一NPC血量，也没有把上述资格成功当整个receiver成功。
 
 差距结论：现已区分双分量/单分量金额生产、未知selector值和独立local268资格。可按明确到达地址及真实查询接口实现有限切片；尚缺的实时属性来源、虚槽真实返回与后续变换仍须继续闭合。已同步技能路线，不修改运行代码，不声称695最终伤害完成。
+
+## 155. 已算防御金额仍可被双概率门覆盖，DA与8C有真实效果生产者（静态取证）
+
+本批核验[四个完整FDE、32668字节](feature-gaps/damage-defense-bypass-20261108/SOURCE_PINS.json)，其中新导出两个生产者214字节，复核既有receiver32422字节及随机门32字节。以下数值为原十六进制属性索引，静态取证不执行原GS。
+
+- 5c9fad首先检查local314==2；相等直接跳过本次概率业务，不读sourceDA，也不消耗其随机。其他值（包括不是0/1的值）读取sourceDA并立即调用4d4a00，不先检查属性是否正数。只有此次成功才读取target8C并再次调用4d4a00；第二次失败才进入覆盖路径。因此一次判定消耗0、1或2次随机，与两概率独立预抽样并不等价。
+- 4d4a00始终调用f628c6(100)，随后signed比较返回值<输入概率。概率0、负值或>=100没有本函数提前返回；即便在常见随机域中结果已确定，也不能省略原随机消耗。f628c6真实全局状态与种子不是本批恢复范围，不能用测试见证冒称实际服务器RNG。
+- 5ca010..5ca018在上述第一成功、第二失败时，以sign-extend(local274)直接覆盖64位local270，不是加值、取max或撤销某个分量，也不同时清除local268。随后5ca01f仅在local270<0时改1，零保留。不能把这里实现成max(1,amount)。
+- [71eccc IgnoreAllDefend](feature-gaps/damage-defense-bypass-20261108/71eccc.asm)是属性DA的真实业务写入入口；[71f02c IgnoreIgnoreDefence](feature-gaps/damage-defense-bypass-20261108/71f02c.asm)对应8C。两者mode0向NPC+1C0属性owner调用60abe0(index,value,mode1)，非零mode先32位neg(value)再同样加写。完整函数均无value>0前置、无0..100夹限、无写后读回修正；不能套用D1生产者的不同规则。
+- 5ca034还有独立local268缩放：仅它signed>1且local328非零时，计算wrap32(100-local328)并sign-extend，乘local268按64位wrap，再signed向零除100；结果<=0设1。其他路径保持原值。5ca0a6将该64位值低32位写local310，不是修改local270，也不是最终HP写入。
+- 5ca0b3检查effectID11并跳过接下来项；其他effect读取source+D6的signed WORD及source属性B1，按32位wrap乘、signed除100、sign-extend后加进64位local270。其后仍有targetAA/43等路径，所以本批覆盖结果仍不等于终端概率门输入。
+
+差距结论：两个真实效果写入器可连接到有限持有属性模型，再按原门的读取和随机顺序消费；真实effect注册/激活、随机owner和后续金额变换仍未闭合。不得把“忽略防御”简化成永久布尔值、固定概率成功或直接满额扣血。已同步技能线，无运行代码修改。
