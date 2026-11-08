@@ -32,7 +32,7 @@ public partial class NewRecordedQuestJournalView:Control
    if(source.Object("$questListTable?") is{} table&&source.GridTemplate(table) is{} group)
    {if(SourcePrefabView.ChildComponent<Label>(group,"$name") is{} groupLabel)groupLabel.Text="已记录任务";SourcePrefabView.ChildNamed(group,"$showBtn")?.Hide();SourcePrefabView.ChildNamed(group,"$hideBtn")?.Hide();}
    grid=source.Object("$Grid?")??throw new InvalidDataException("journal_source_grid");template=source.GridTemplate(grid)??throw new InvalidDataException("journal_source_template");template.Hide();
-   source.SetText("$giveUpBtn","刷新记录");refresh=source.Bind("$giveUpBtn",()=>{if(own==generation&&IsOpen&&current())read();},"SourceQuestJournalRefresh")??throw new InvalidDataException("journal_source_refresh");refresh.MouseFilter=MouseFilterEnum.Stop;refresh.FocusMode=FocusModeEnum.All;refresh.TooltipText="NEW只读刷新；不是原放弃任务，不接取/提交/发奖。";
+   source.SetText("$giveUpBtn","刷新记录");refresh=source.Bind("$giveUpBtn",()=>{if(own==generation&&IsOpen&&current())read();},"SourceQuestJournalRefresh")??throw new InvalidDataException("journal_source_refresh");refresh.MouseFilter=MouseFilterEnum.Stop;refresh.FocusMode=FocusModeEnum.All;refresh.TooltipText="NEW只读刷新；不是原放弃任务，不接取/提交/发奖。日志持有键盘焦点时，PageUp/PageDown滚动详情，Home/End到详情首尾；不导航或执行任务。";
    closeButton=source.Bind("$closeBtn",()=>{if(own==generation&&IsOpen)dismiss();},"SourceQuestJournalClose")??throw new InvalidDataException("journal_source_close");closeButton.Disabled=false;closeButton.FocusMode=FocusModeEnum.All;
    if(source.Object("Scroll View") is{} left)source.MakePanelScroll(left,"SourceQuestJournalListScroll",true);
    if(source.Object("$rightScrollView") is{} right)detailScroll=source.MakePanelScroll(right,"SourceQuestJournalDetailScroll",true);
@@ -66,6 +66,18 @@ public partial class NewRecordedQuestJournalView:Control
   }
   RenderDetail(status);
   UpdateKeyboardFocus(hadFocus);
+ }
+ public override void _UnhandledKeyInput(InputEvent input)
+ {
+  if(!IsOpen||!current()||input is not InputEventKey{Pressed:true} key||
+   key.CtrlPressed||key.AltPressed||key.MetaPressed||key.ShiftPressed||
+   key.Keycode is not(Key.Pageup or Key.Pagedown or Key.Home or Key.End)||
+   GetViewport().GuiGetFocusOwner() is not{} focused||!IsAncestorOf(focused)||
+   detailScroll is not{} scroll||!GodotObject.IsInstanceValid(scroll)||scroll.IsQueuedForDeletion()||!scroll.IsInsideTree()||!IsAncestorOf(scroll))return;
+  GetViewport().SetInputAsHandled();scroll.RefreshBounds();
+  if(!IsOpen||!current()||!ReferenceEquals(detailScroll,scroll)||!GodotObject.IsInstanceValid(scroll)||scroll.IsQueuedForDeletion())return;
+  float page=Math.Max(1,scroll.Size.Y*.8f);
+  scroll.SetOffset(key.Keycode switch{Key.Home=>0,Key.End=>scroll.Maximum,Key.Pageup=>scroll.Offset-page,_=>scroll.Offset+page});
  }
  void UpdateKeyboardFocus(bool hadFocus)
  {
