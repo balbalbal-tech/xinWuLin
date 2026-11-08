@@ -1,0 +1,39 @@
+{
+  "scope": "State9/10 update binding and reaction completion branches; not full world tick or death",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x5aaec6",
+      "end_exclusive": "0x5ab1af",
+      "bytes": 745,
+      "sha256": "8ee84ffd999dd1e49d6f9ae9dcf64c64ee264a08f353f03947922a940c903fc2",
+      "fde_verified": true,
+      "evidence": "../damage-reaction-progression-20261108/5aaec6.asm"
+    },
+    {
+      "entry": "0x5bf086",
+      "end_exclusive": "0x5bf1e6",
+      "bytes": 352,
+      "sha256": "d5809a1d64c01c8da4dc4397e7f4c14c844d70dd4d7bb0ab4dbc52b790786a27",
+      "fde_verified": true,
+      "evidence": "../damage-reaction-progression-20261108/5bf086.asm"
+    },
+    {
+      "entry": "0x5b55b6",
+      "end_exclusive": "0x5b55e4",
+      "bytes": 46,
+      "sha256": "b6fd7669c01782e7add7a3a0b668268d2f99fa65a9049ecea5b10d9da52726ca",
+      "fde_verified": true,
+      "evidence": "../damage-reaction-progression-20261108/5b55b6.asm"
+    },
+    {
+      "entry": "0x5ba460",
+      "end_exclusive": "0x5ba4a0",
+      "bytes": 64,
+      "sha256": "ad47efe078d4a5c98b524b2a93ae79c98363f33863b789a4ae90c54b15df6123",
+      "fde_verified": true,
+      "evidence": "../damage-reaction-progression-20261108/5ba460.asm"
+    }
+  ],
+  "status": "PASS"
+}

@@ -1811,3 +1811,25 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 5ae43e末尾重读byte+158，只有其恰好为1才保留callee对当前动作记录的改写；否则恢复进入时的24字节+12F0快照。恢复范围不是整个NPC，不能把清队列、18AC/18B0及其它callee副作用也回滚。该函数最终返回本地分派标志，和当前动作快照是否恢复是两件事。
 
 [来源pin](feature-gaps/damage-action-dispatch-20261108/SOURCE_PINS.json)重新核验三个完整FDE共1379字节，加原跳表124字节。已共享技能路线。持续反应推进、60fad4/5aaec6依赖和动作8的死亡相关候选尚未闭合，本批不声称怪物完整受击/死亡可玩。
+
+## 89. 动作10/11后续共享状态推进，结束条件不等于死亡或立刻回到空闲
+
+### FG-REACTIONSTEP-001：状态写入还安装后续处理指针
+
+完整 [5aaec6](feature-gaps/damage-reaction-progression-20261108/5aaec6.asm) 在通过前置状态检查后将输入state写NPC+140，并从原表1C225C0+16*state复制两QWORD至NPC+148/+150。上节动作10/11分别传state9/10，原[状态表槽](feature-gaps/damage-reaction-progression-20261108/STATE_BINDING.json)两者均为直接指针5bf086、adjustor0。这固定了原二进制静态安装关系，不证明当前托管实现已在世界tick调用该成员。
+
+5aaec6并非只写一个枚举；例如其开头4d4906(NPC,0x1B)成立且5cf304(NPC,0)返回0时直接离开。旧state7的切换还调用609b7e。不能绕过这些依赖，把所有state请求视为总能成功。
+
+### FG-REACTIONSTEP-002：推进器读计数与当前动作参数，不凭固定毫秒定时
+
+完整 [5bf086](feature-gaps/damage-reaction-progression-20261108/5bf086.asm) 在类型+15C!=3且signed +18B0<当前动作+12F8时，根据比较分支调用5bc02c，参数依次涉及7、15或30，并使用动作+12F4的低byte有符号值。原比较顺序先检查+12F8算术右移2，再检查右移1；不能整理成未经证明的对称三段曲线。本批不解释这些数值为速度单位、帧数或毫秒。
+
+然后调用 [5b55b6](feature-gaps/damage-reaction-progression-20261108/5b55b6.asm)，实际结束门是signed +18B0>=+18AC。该callee只比较，不推进计数。本批尚未固定世界更新如何增加该计数，不能自行改为现实时间计时器。
+
+### FG-REACTIONSTEP-003：达到结束门后仍分状态，动作11还有下一阶段
+
+结束门未到则返回。到达后，如果4d4906(NPC,5)非零，仅当类型+15C!=5才调用5ba0e0，类型5保持原路径返回；若该检查为零，则当前动作+12F0==11时调用 [5ba460](feature-gaps/damage-reaction-progression-20261108/5ba460.asm)，否则调用5b6276。
+
+5ba460将+18AC设为0x1B、+18B0清0，再调用5aaec6(NPC,11)，返回0。可见动作11的结束不是直接回空闲，更不是已经死亡；还有state11阶段及其依赖。5ba0e0与完整死亡条件仍需单独追踪，不能用上述分支猜测NPC立即删除或结算。
+
+[来源pin](feature-gaps/damage-reaction-progression-20261108/SOURCE_PINS.json)核验4个完整FDE共1207字节，加两个状态槽32字节。已共享技能路线，本批只补原始状态推进证据，不运行GS、不改冻结AI入口。
