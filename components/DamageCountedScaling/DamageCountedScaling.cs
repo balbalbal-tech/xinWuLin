@@ -6,7 +6,7 @@ public interface ICountedDamageTarget
 }
 // One-shot reached-state owner. Not a direct continuation of the split subtotal:
 // intervening 1250, local268 and random override branches must execute first.
-public sealed class DamageCountedScaling(long reachedAmount270)
+public sealed partial class DamageCountedScaling(long reachedAmount270)
 {
     public long Amount { get; private set; } = reachedAmount270;
     public bool Started { get; private set; }
