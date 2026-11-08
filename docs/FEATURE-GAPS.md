@@ -2237,3 +2237,16 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - 这进一步区分全局模板、每owner规则槽与目标NPC的BE8关联表：三个阶段不共用一个裸skillID字典。真实文件装载、模板默认值及槽生成完整约束仍缺，不能因此断言递归关系无环，或把另一路已恢复skill_activation/attenuation表拿来填充这个manager。
 
 差距结论：已将关联源头缩小到global+12DE18模板与明确owner准入，避免伪造空fallback及无条件注册。掉落生产、world对象登记仍是独立缺口，本文不宣称其已闭合。证据已同步技能路线，未执行原GS或修改运行代码。
+
+
+## 121. 效果通知表原文件多于编译期容量，只装载前164行映射
+
+与技能路线协同，取得固定GS提交的[skill_views原4928字节](feature-gaps/view-state-original-source-20261108/skill_views.original.txt)，blob为6a1cea7b7ea2d0cc0daa4554d35ccbaf8afbb5cb，见[SOURCE_PIN](feature-gaps/view-state-original-source-20261108/SOURCE_PIN.json)。已有[6bed0e完整加载器](feature-gaps/modifier-config-loader-20261108/6bed0e.asm)5169字节重新与固定ELF核对，不重复发布同一函数。
+
+- 6bff1a使用原路径“\settings\skill\skill_views.txt”，加载失败走错误返回，不能回退成成功的全零通知表。成功后两层循环严格为rowIndex0..163、columnIndex0..5，KTab虚槽50实际读取(rowIndex+2,columnIndex+2)，默认0；将结果低16位写入g_ViewStateSkillId的行优先数组。没有按文件行数扩容。
+- 原资源共228物理行，含标题即227数据行；当前编译产物只读取其中前164行，后63行不参与此加载。第165物理行“诸法空相/2361”为最后选中行，第166行“荡魔罡气/2369”为第一排除行。不能因原表存在某技能就保证此二进制通知查询能找到它。
+- 固定资源的984个槽中336个非零、最大值2733，所有非空选中数字均为十进制非负且不超65535，空字段按已核实KTab默认值0投影。原中文标签、CRLF和尾空tab字节完整保留；没有转码或去掉空列来改变原表。
+- [EXPECTED_164x6](feature-gaps/view-state-original-source-20261108/EXPECTED_164x6.json)与[固定源核验脚本](feature-gaps/view-state-original-source-20261108/verify_projection.py)用于交叉核对技能路线真实KTab加载。脚本只处理这份已锁定资源的可验证数字/空字段域，不宣称是任意KTab或转换分支实现。
+- 文件列名ID1..ID6不等于运行代码已确认的类型枚举；最终70f7a0还依赖5d7250、查找顺序及7字节通知发送链。表成功加载、BSS初始状态和运行NPC通知应分别验证，不能因源文件已取得就宣称Host已发送或客户端已显示。
+
+差距结论：技能路线可用真实原表替换显式合成通知映射，并以独立984槽投影验证边界；不得把多出来的63行静默加载进原164行owner。真实类型来源、运行绑定与交付仍按各自证据恢复。已同步技能路线，未执行原GS或改动运行代码。
