@@ -414,3 +414,27 @@ SpellEffect的部分表现方法把传入time及workTime-appearTime除1000用于
 后续远程技能应分别闭合原配置→运行实例、生命周期→碰撞/筛选、伤害→176、表现→清理四条链，并覆盖早取消、加载晚到、目标退休和重复命中序号。此批不重跑旧检查或更改其验收范围。
 
 本批 [飞行物静态证据](feature-gaps/missile-boundaries-20261108.json) 核验2份原客户端blob、视觉移动/退休、异步取消分支及当前生命周期有限接口。未执行碰撞、伤害、编译、GS或GUI。
+
+## 第十七批：选中、自动候选优先级与攻击资格
+
+只审计客户端选目标证据，不触碰冻结的怪物追击/回位链，也不把玩家客户端选择算法当NPC AI。
+
+### FG-TARGET-001：原“最近目标”并非纯距离排序
+
+原 [PlayerController.GetNearestAttackUnitInObjs](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/PlayerController.cs) 遍历给定对象字典，排除ignoreGuidList，要求CheckUnitDistance及CheckUnitCanAttack；当前m_ChoosedTargetId额外加100优先级。CheckUnitDistance先取三维距离，垂直差超过±3时扣20，随后将方向Y置0计算夹角；超过maxAngle或attackDist则拒绝，否则按距离与弧度扣分。
+
+因此不能仅按XZ最近者替换原函数，也不能把垂直差±3当硬拒绝边界（这里是扣分）。`priority >= num && priority > outPriority`及字典遍历共同影响同分结果，本批不声明跨运行环境的稳定排序或完整外层多集合优先级。关闭条件须固定调用者的角度/距离、忽略集合与外层outPriority流程，再建立确定的可复验等价范围。
+
+### FG-TARGET-002：选中、可攻击与请求目标是不同层
+
+同一原PlayerController.CheckUnitCanAttack排除null、死亡、消失和自身后调用CanAttack；该调用体之外的敌我规则未由本批恢复，不能默认其他单位全为敌人。ResetTargetNew清TargetGuidNew、m_ChoosedTargetId和追打标志，并清地圈。
+
+原 [GameSession.SendChangeTarget](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L608-L614) 单独发送168及GUID。已有187施法请求另外携带目标，不能因本地地圈出现就假定168已发送、服务端认可或该目标可受本技能作用。关闭条件须分开验证UI选择、网络目标状态、技能自身目标类别、距离与权威可攻击性。
+
+### FG-TARGET-003：现有原地圈与目标血条不是自动攻击AI
+
+当前 [OriginalTargetSelection.Local](../client/World/TargetSelection/OriginalTargetSelection.Local.cs) 使用本地身份及Actor绑定，并检查死亡、表现资源、实体与退休回调；其身份令牌不是伪造的服务端战斗权限。[地圈来源说明](original-target-selection-20261012/README.md) 明确该增量没有攻击包、伤害或目标自动选择，死亡/重生后需重新选中。
+
+[目标信息说明](mobile-combat-target-info/README.md) 明确借原Boss条作NEW有限练习目标展示，不声称原Boss资格或所有生物消费者已恢复；同UID替换不自动继承选中。关闭后续战斗目标链须保留角色/地图/目标creation身份，验证取消、目标死亡、替换和服务器拒绝，不能用地圈或血条的显示验收代替攻击权限/AI选敌验收。
+
+本批 [目标静态证据](feature-gaps/target-boundaries-20261108.json) 核验2份原客户端blob、角度/距离/高度/选择加权、168请求及当前有限表现边界。未自动攻击、调用冻结追击链、编译或运行GS/GUI。
