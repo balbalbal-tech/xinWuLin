@@ -312,3 +312,29 @@
 [原有限消费者报告](mobile-player-revive-network/SOURCE.md) 明确172仅携GUID、不补资源，159没有SN/ACK；本地身份/FIFO约束不是任意旧172跨第二次死亡的完整证明。该报告是历史范围，本批不重跑其测试或声称旧待验项目已完成。关闭原版差距须在所选实际模式逐项验证类型、位置/资源、消息顺序、重复请求、断线与旧死亡消息，不以收到172或按钮关闭作为复活完成。
 
 本批 [复活静态证据](feature-gaps/revive-boundaries-20261108.json) 核验4份原客户端blob、枚举/发送/界面条件及当前双证据Alive边界。未执行死亡、复活、扣物、GS或GUI测试。
+
+## 第十三批：掉落归属、拾取与物品来源查询
+
+仅审计掉落到入包之间的移植边界，不改怪物死亡、掉率、物品或资源策略。
+
+### FG-LOOT-001：显示模型、拾取名单和真正入包是三层证据
+
+原 [CDropItemData](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CDropItemData.cs) 包含playerCanPickUp列表和lootProtectedTime；本批没有从字段名推断时间单位、归属计算、超时开放或服务器执行规则。原 [DropItemModle](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/DropItemModle.cs) 只将itemTypeID关联resourceID，模型资源关联不授予拾取资格或物品所有权。
+
+原 [GameSession.SendPickupItem](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1693-L1701) 发送381、GUID和整数-1，使用5f的异步调用参数且回调体为空。本批保留-1为未知字段，不将它擅自解释为“全捡”或数量；回调为空也不证明其他属性同步没有处理。关闭条件须追踪服务端参数、掉落拥有者/保护期、容量与入包回包，不能以模型出现或RPC完成视为到账。
+
+### FG-LOOT-002：已有精确三元组查询不能直接生成物品
+
+当前 [SourceMonsterDropItemReferences](../server-business/Online/SourceMonsterDropItemReferences.cs) 返回精确Genre/Detail/Particular候选，明确区分无解码匹配、唯一与歧义，RuntimeEnabled恒为false；不是死亡钩子或物品创建授权。
+
+[NativeLookupProjection](../server-business/Online/SourceNativeItemLookupProjection.cs) 另行保留原始、截断和查找三元组：Genre/Detail缩为byte，Particular缩为ushort，再在截断后(2,14)/(1,6)分支置Particular=1。此投影仍RuntimeEnabled=false，不改变原精确查询、不选首个候选。移植时不得把精确无匹配等同原生查找失败，也不得默默归一化后消除歧义。
+
+[既有静态来源报告](source-monster-drop-item-reference/README.md) 与 [键投影说明](source-monster-drop-item-reference/native-key-projection.md) 已记录这些证据；本批只核对当前实现边界，不重报历史全表计数或执行原二进制。下一步应补真实原生表填充、重复项优先级、分类初始化和实例归属事务，不是简单将RuntimeEnabled改true。
+
+### FG-LOOT-003：旧NEW战利品与普通入口能力不可混用
+
+旧 [GameServer.Commands](../server/Commands.cs) 的怪物死亡路径创建60秒NEW战利品，Pickup检查存活、存在/过期、距离、背包容量，加入物品/金币后保存；其所读Pickup方法没有消费上述原playerCanPickUp/lootProtectedTime字段。这仅说明该旧分支，不能推断所有现有掉落入口都缺保护期或归属规则。
+
+[共享协议](../shared/Protocol.cs) 使用NEW1252及LootId，而 [UnityRuntime](../server/UnityRuntime.cs) 对Op.Pickup明确返回native_item_effect_host_unavailable。因此旧NEW分支、原381请求和普通入口的具体任务掉落须分别查证。关闭差距须以目标模式验证竞争拾取、防重复、过期边界、背包满和保存失败，不用单次击杀或原表查询代替物品入包验收。
+
+本批 [掉落静态证据](feature-gaps/loot-boundaries-20261108.json) 核验3份原客户端blob、381请求布局、归属/模型字段和当前查询/投影限制。未击杀、拾取、生成物品、运行GS或GUI。
