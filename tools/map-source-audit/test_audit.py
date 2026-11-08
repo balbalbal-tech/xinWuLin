@@ -111,13 +111,35 @@ class RepositoryTests(unittest.TestCase):
             self.assertNotIn(11,profile['mapsMissingSourceImage'])
             self.assertEqual(profile['nativeMaps'],29)
 
+    def test_shudao_original_image_pins_and_unopened_status(self):
+        root = pathlib.Path(__file__).resolve().parents[2]
+        manifest = json.loads((root/'client/assets/ui/source/worldmap/provenance.json').read_text())
+        expected = {6:('bd476cfdabfbaedd8246783ce095c8bc5d3d7a43',[1120,512]),
+                    17:('be6147fd92238865868bcd71a528850746c4338f',[1024,512])}
+        for ident, (blob, dimensions) in expected.items():
+            entries = [r for r in manifest['assets'] if r['destination']==f'client/assets/ui/source/worldmap/local/{ident}.png']
+            self.assertEqual(len(entries),1)
+            self.assertEqual(entries[0]['gitBlob'],blob)
+            self.assertEqual(entries[0]['sourcePath'],f'Assets/OtherAssets/Texture/mapbound/{ident}.png')
+            self.assertEqual(verify_asset(root,entries[0]),dimensions)
+            for config in (root/'config/configured-world').glob('maps*.json'):
+                row = next(r for r in json.loads(config.read_text())['maps'] if r['clientMapId']==ident)
+                self.assertEqual(row['availability'],'NotConverted')
+                self.assertIsNone(row['navigationSha256'])
+                self.assertIsNone(row['entryX'])
+                self.assertIsNone(row['entryZ'])
+        result = audit(root)
+        for profile in result['profiles'].values():
+            self.assertNotIn(6,profile['mapsMissingSourceImage'])
+            self.assertNotIn(17,profile['mapsMissingSourceImage'])
+
     def test_actual_committed_source_coverage(self):
         result = audit(pathlib.Path(__file__).resolve().parents[2])
         self.assertEqual(result['status'], 'PASS_STATIC_SOURCE_COVERAGE')
-        self.assertEqual(result['assetCount'],35)
-        self.assertEqual(result['localImageCount'],33)
+        self.assertEqual(result['assetCount'],37)
+        self.assertEqual(result['localImageCount'],35)
         self.assertEqual(result['profiles']['maps.NEW168-170.v1.json']['experimentalMapsMissingSourceImage'],[])
-        self.assertEqual(len(result['logicalPixelSizeDifferenceMapIds']),29)
+        self.assertEqual(len(result['logicalPixelSizeDifferenceMapIds']),30)
         self.assertEqual(len(result['profiles']['maps.v1.json']['mapsWithoutCalibration']),16)
 
 if __name__ == '__main__': unittest.main(verbosity=2)
