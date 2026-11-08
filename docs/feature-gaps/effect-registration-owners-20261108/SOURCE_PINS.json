@@ -1,0 +1,31 @@
+{
+  "scope": "Distinct receiver-relative effect registration owners and pre-registration discard branch; no ownership transfer semantics inferred",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x60b4ae",
+      "end_exclusive": "0x60b5cb",
+      "bytes": 285,
+      "sha256": "91ba4ba4af1e95e3769a2fac2dfdb40d3e13d739d90169419cf845634179c523",
+      "fde_verified": true,
+      "evidence": "../effect-registration-owners-20261108/60b4ae.asm"
+    },
+    {
+      "entry": "0x60b6e8",
+      "end_exclusive": "0x60b72d",
+      "bytes": 69,
+      "sha256": "4ad8d8090596241675fdbb25373eb27025cb666383db8ba5c0140fbccb965dc3",
+      "fde_verified": true,
+      "evidence": "../effect-registration-owners-20261108/60b6e8.asm"
+    },
+    {
+      "entry": "0x60b75c",
+      "end_exclusive": "0x60b7a1",
+      "bytes": 69,
+      "sha256": "6616e9b9668751183cdc0032714771c1c171c69d24de605715891898d81a0f62",
+      "fde_verified": true,
+      "evidence": "../effect-registration-owners-20261108/60b75c.asm"
+    }
+  ],
+  "status": "PASS"
+}
