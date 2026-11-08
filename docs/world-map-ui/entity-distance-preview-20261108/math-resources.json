@@ -1,0 +1,15 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.26,
+  "peak_group_rss_kib": 340460,
+  "peak_process_rss_kib": 190324,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/WorldMapEntityDistance/WorldMapEntityDistance.csproj",
+    "--disable-build-servers",
+    "-v:minimal"
+  ]
+}
