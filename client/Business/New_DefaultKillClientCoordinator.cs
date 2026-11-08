@@ -65,7 +65,7 @@ internal sealed class NewDefaultKillClientCoordinator:INewSourceTaskFormAdapter
   }
   string expected=action switch{NewSourceTaskFormAction.Accept=>"Accept",NewSourceTaskFormAction.Submit=>"Submit",_=>""};
   if(state.Capability?.Action!=expected)return;
-  var request=state.Execute();if(request is null){KnownNotSent(snapshot);Close(false);return;}
+  var request=state.Execute();if(request is null){KnownNotSent(snapshot);if(!OfferExpiredActionRead(snapshot))Close(false);else Refresh();return;}
   definitelyNotSent.Remove(snapshot);displayRequests.Add(snapshot,new(request.RequestId));Refresh();Send(request);
  }
  private void KnownNotSent(NewSourceTaskFormSnapshot snapshot)
@@ -111,8 +111,9 @@ internal sealed class NewDefaultKillClientCoordinator:INewSourceTaskFormAdapter
  internal void Tick()
  {
   if(readRetry is not null){if(!ContactCurrent()){readRetry=null;Refresh();}return;}
-  if(!state.IsOpen)return;var before=state.Pending;state.Tick();
+  if(!state.IsOpen)return;var before=state.Pending;var unusedAction=before is null&&state.Capability is not null?Current:null;state.Tick();
   if(state.IsOpen&&CurrentOwner())return;
+  if(unusedAction is not null&&OfferExpiredActionRead(unusedAction)){Refresh();return;}
   if(before is not null&&Mutating(before))LockUnknown("角色/地图范围变化或任务超时，执行结果未确认；请重连核对。");
   state.Retire();if(before is not null&&!Mutating(before))ReadTerminated(before,"读取范围变化或超时；当前NPC仍有效时可显式重新核验。");Refresh();
  }
@@ -122,6 +123,23 @@ internal sealed class NewDefaultKillClientCoordinator:INewSourceTaskFormAdapter
   if(pending is{Operation:NewKillTaskOperation.Inspect}){definitive.Add(pending.RequestId);TrackerReadRetired?.Invoke(pending.QuestId);}
   if(pending is not null&&Mutating(pending)){LockUnknown("已关闭任务窗口，之前操作结果仍未确认；请重连核对。");state.Retire();Refresh();return;}
   var cancel=notifyServer?state.Close():null;if(!notifyServer)state.Retire();Refresh();if(cancel is not null)Send(cancel);
+ }
+ // An unused capability has no uncertain write to settle. Preserve only an
+ // explicit fresh read at the same still-live contact after its lease expires.
+ // Never recycle its token/root, manufacture a receipt, or recover an issued page.
+ private bool OfferExpiredActionRead(NewSourceTaskFormSnapshot snapshot)
+ {
+  if(state.IsOpen||state.OutcomeUnknownLocked||OutcomeUnknown||!ContactCurrent()||!ReferenceEquals(Current,snapshot)||
+     snapshot.Waiting||snapshot.OutcomeUnknown||!snapshot.CanExecute||
+     snapshot.Action is not(NewSourceTaskFormAction.Accept or NewSourceTaskFormAction.Submit)||
+     displayRequests.TryGetValue(snapshot,out _))return false;
+  KnownNotSent(snapshot);
+  Notice="任务操作许可已过期，尚未发送操作；请重新核验当前NPC。";
+  readRetry=snapshot with{DisplayRevision=++displayRevision,
+   ConditionText=Notice+"\n上次资格与进度已过期；只有新回复才能提供新的操作许可。",
+   KnownRewardText="重新核验仅发送读取；不接取、不确认对白、不提交、不发奖。",
+   Action=NewSourceTaskFormAction.Inspect,CanExecute=true,Waiting=false,OutcomeUnknown=false};
+  inspectOrigin=null;TrackerReadRetired?.Invoke(snapshot.QuestId);return true;
  }
  private void ReadTerminated(NewKillTaskRequest request,string message)
  {
