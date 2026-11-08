@@ -6,4 +6,7 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
   </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Configuration/Recovered.GsConfiguration.csproj" />
+  </ItemGroup>
 </Project>
