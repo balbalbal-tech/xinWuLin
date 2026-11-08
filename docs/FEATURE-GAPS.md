@@ -1503,3 +1503,25 @@ b17630结果含bit4时，调用该槽对象虚槽+18并递减条目WORD +20；�
 首token用于名称。count递增后，先取10个后续token经atoi写record+14..38，再取5个写+00..10。token不存在或首字节为零时不写对应位置，保持原值；函数没有先清空整个记录或检查所有15项齐备。这里固定写入顺序和原导入，不替atoi虚构溢出校验规则。
 
 该生产者可支持后续真实记录owner，但尚未证明技能695的实际文本来自何处、上游如何选择类别与level，以及解析结果如何进入真实receiver。因此不能用合成文本测试冒充695伤害接入。[来源核验](feature-gaps/skill-effect-record-producer-20261108/SOURCE_PINS.json) 已共享技能路线，未执行原GS或触及冻结入口。
+
+## 第七十四批：695真实三组效果输入来自原Lua与公共生成函数
+
+### FG-SKILL695INPUT-001：资源链已固定，不再只有合成字符串
+
+本地原skills.txt通过Git blob 965d2b04a914b5aa486dfa7ddb920beb4487b56d复核，ID695行的LvlSetScript指向script/skill/npc技能/万剑归宗.lua。按同一gs提交读取该文件及其Include的script/skill/skillfunctions.lua，分别确认原blob f2a664cae9eed1a7b076724635b706583edb6b9c（1033字节）与2df0ce373692db6a3e2b807351070e50c304bce7（7016字节）。保留 [695原脚本](feature-gaps/skill695-effect-inputs-20261108/skill695.original.lua)、[公共原脚本](feature-gaps/skill695-effect-inputs-20261108/skillfunctions.original.lua) 及 [资源来源](feature-gaps/skill695-effect-inputs-20261108/RESOURCE_PINS.json)，没有改编码或换行。
+
+695的SKILL_MAGIC_DAMAGE_ATTRIB只有一项magic="damage_life"，仅damage_factor_z定义曲线{{1,2000},{20,40000}}；STATE与IMME两组为空。它另有两项飞弹属性：missle_vanish_after_collide常数1、missle_damage_interval常数-1。不能把这些飞弹属性误放进三组伤害记录。
+
+### FG-SKILL695INPUT-002：实际公共函数的默认值与顺序比注释更精确
+
+GetSkillLevelData按类别和从1开始的序号查询；该项不存在时返回数值-1。魔法项实际输出顺序为damage_factor A/B/C/D/E/F/M/X/Y/Z十项，然后probability_factor A/B/C/D/X五项。伤害因子默认均0，概率A/B/C默认0，但D和X默认100；旧注释未完整列出M，不能按注释少生成一项或把所有默认值设0。
+
+定义曲线的项走floor(Link(level,points))，Link默认Line；由这两个实际端点，695在整数level 1..20的Z为2000*level，其他伤害因子0、概率末两项100。这是输入因子的算术结论，不是实际扣除HP，也未证明原引擎已执行该脚本。此处不外推level准入或宣称level0/21可被实际manager接受。
+
+### FG-SKILL695INPUT-003：上游调用固定六类别与字符串生产者
+
+重新核验完整 [6a6200](reverse/gs-ai/phase2/payload/evidence/6a6200.asm)：6a6c61读取LvlSetScript，空字符串直接退出后续脚本段；6a6c8e经6f648c获取对象，空则退出。成功后按类别0..5、序号从1开始调用虚槽+38，传入GetSkillLevelData、格式串sdd、类别名、序号及level。类别名原ELF字节固定于 [字符串pin](feature-gaps/skill695-effect-inputs-20261108/STRING_PINS.json)：3/4/5分别是SKILL_MAGIC_DAMAGE_ATTRIB、SKILL_MAGIC_STATE_ATTRIB、SKILL_MAGIC_IMME_ATTRIB。
+
+字符串分支把返回内容复制到本地缓冲并恢复调用状态；类别<=2交6a7146，类别>2才于6a6f5d调用6a7396，然后递增序号。数值-1结束该类别，不应将其转换为字符串再作为效果解析。虚对象和完整脚本运行环境仍需单独接入核验，不能因为找回Lua就视为原receiver已调用。
+
+[源码pin](feature-gaps/skill695-effect-inputs-20261108/SOURCE_PINS.json) 覆盖6a6200与6a7396共4884字节完整FDE；原资源及关键默认值已立即共享技能路线。未运行原GS、未修改冻结入口；后续可用真实Lua输出验证已有记录owner，再推进实际效果消费。
