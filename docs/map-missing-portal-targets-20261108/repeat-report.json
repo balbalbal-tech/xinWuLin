@@ -1,0 +1,203 @@
+{
+  "baseline": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+  "checks": 61,
+  "dataAuthority": "NEW-retained-client-data-not-original-authority",
+  "inputSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+  "sourceSchemaRevision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "rows": [
+    {
+      "mapId": 86,
+      "spawnId": 409,
+      "prototypeId": 1293,
+      "name": "雁门关-天阴圣地",
+      "retainedSpawn": {
+        "spawnId": 409,
+        "flags": {
+          "isRespawn": false,
+          "isPlaceholder": false
+        },
+        "entry": 1293,
+        "map_id": 86,
+        "map_type": 1,
+        "x": 33.42290115356445,
+        "y": 0.0,
+        "z": 82.23770141601562,
+        "o": 180.0,
+        "triggerRadius": 0.0,
+        "stageIndex": 0,
+        "trait": 0
+      },
+      "retainedPrototype": {
+        "sobjTypeId": 1293,
+        "sobjFlags": {
+          "isExclusiveTrigger": false,
+          "isRemoveAfterTriggerDone": false,
+          "isPlayerInteresting": true,
+          "isCreatureInteresting": false,
+          "isClientInvisible": false,
+          "isShowUIAlways": false,
+          "isShowMinimap": true,
+          "isActivity": false,
+          "is2DModel": false,
+          "isHideName": false,
+          "isCheckSpellLevel": false,
+          "isTransfer": true
+        },
+        "modelId": 0,
+        "modelSfx": null,
+        "modelScale": 1.0,
+        "minimapIconId": 0,
+        "minimapFontSize": 0,
+        "titleColor": 0,
+        "minRespawnTime": 0,
+        "maxRespawnTime": 0,
+        "teleportPointID": 0,
+        "teleportDelayTime": 0,
+        "lootSetID": 0,
+        "triggerSpellID": 0,
+        "triggerSpellLv": 1,
+        "triggerAnimTime": 0,
+        "triggerCostItems": null,
+        "sobjReqQuestDoings": null,
+        "sobjReqTrait": 0,
+        "interactiveBestDist": 0.0,
+        "triggerRadius": 2.0,
+        "delayEffective": 0,
+        "spawnScriptIds": null,
+        "spawnScriptArgs": null,
+        "playScriptIds": [
+          16
+        ],
+        "playScriptArgs": [
+          null
+        ],
+        "triggerScriptIds": null,
+        "triggerScriptArgs": null,
+        "triggerReqScriptIds": null,
+        "triggerReqScriptArgs": null,
+        "sobjRemark": "雁门关-天阴圣地"
+      },
+      "projectedTarget": {
+        "destinationMapId": null,
+        "arrivalPointId": null,
+        "arrivalX": null,
+        "arrivalZ": null,
+        "destinationMapType": null
+      },
+      "sourceRecordSha256": "b26e1dec7ecbcd6aaa4ae0bed5f53e1a49fd9e38884389f42cd85e008e46e178",
+      "conclusion": "retained_explicit_zero_target_no_projection_loss; original_runtime_routing_unresolved"
+    },
+    {
+      "mapId": 107,
+      "spawnId": 457,
+      "prototypeId": 1350,
+      "name": "凤翔府-华山",
+      "retainedSpawn": {
+        "spawnId": 457,
+        "flags": {
+          "isRespawn": false,
+          "isPlaceholder": false
+        },
+        "entry": 1350,
+        "map_id": 107,
+        "map_type": 1,
+        "x": 96.72450256347656,
+        "y": 0.0,
+        "z": 20.839399337768555,
+        "o": 0.0,
+        "triggerRadius": 0.0,
+        "stageIndex": 0,
+        "trait": 0
+      },
+      "retainedPrototype": {
+        "sobjTypeId": 1350,
+        "sobjFlags": {
+          "isExclusiveTrigger": false,
+          "isRemoveAfterTriggerDone": false,
+          "isPlayerInteresting": true,
+          "isCreatureInteresting": false,
+          "isClientInvisible": false,
+          "isShowUIAlways": false,
+          "isShowMinimap": true,
+          "isActivity": false,
+          "is2DModel": false,
+          "isHideName": false,
+          "isCheckSpellLevel": false,
+          "isTransfer": true
+        },
+        "modelId": 0,
+        "modelSfx": null,
+        "modelScale": 1.0,
+        "minimapIconId": 0,
+        "minimapFontSize": 0,
+        "titleColor": 0,
+        "minRespawnTime": 0,
+        "maxRespawnTime": 0,
+        "teleportPointID": 0,
+        "teleportDelayTime": 0,
+        "lootSetID": 0,
+        "triggerSpellID": 0,
+        "triggerSpellLv": 1,
+        "triggerAnimTime": 0,
+        "triggerCostItems": null,
+        "sobjReqQuestDoings": null,
+        "sobjReqTrait": 0,
+        "interactiveBestDist": 0.0,
+        "triggerRadius": 2.0,
+        "delayEffective": 0,
+        "spawnScriptIds": null,
+        "spawnScriptArgs": null,
+        "playScriptIds": [
+          16
+        ],
+        "playScriptArgs": [
+          null
+        ],
+        "triggerScriptIds": null,
+        "triggerScriptArgs": null,
+        "triggerReqScriptIds": null,
+        "triggerReqScriptArgs": null,
+        "sobjRemark": "凤翔府-华山"
+      },
+      "projectedTarget": {
+        "destinationMapId": null,
+        "arrivalPointId": null,
+        "arrivalX": null,
+        "arrivalZ": null,
+        "destinationMapType": null
+      },
+      "sourceRecordSha256": "bd56f2f60c24c3dc80ed5db9885950d6784177601e14db92f0bd2db6d77711fd",
+      "conclusion": "retained_explicit_zero_target_no_projection_loss; original_runtime_routing_unresolved"
+    }
+  ],
+  "control": {
+    "mapId": 25,
+    "spawnId": 283,
+    "prototypeId": 1165,
+    "playScriptIds": [
+      16
+    ],
+    "teleportPointID": 115,
+    "targetMapId": 8
+  },
+  "scriptEvidence": {
+    "existingReview": "docs/configured-world/portal-presentation-review/SCRIPT-BUNDLE-ACTUAL-REVIEW.md",
+    "bundleSha256": "ececaca03d542ecc22567c10d0bbfa2f3489487cfa1593a25ac63ed18b9ca1e3",
+    "entries": 907,
+    "scope": "skills only; no original Lua read or executed by this audit"
+  },
+  "sourceFileSha256": {
+    "docs/configured-world-population/retained-source-fields.gzip-base64.json": "8f94366817d51130dcea46411df9c192887f67fc7dbfa4bd19adbafbef572022",
+    "config/new-configured-world/population.packed.v1.json": "527cb607a46e8edd8d1884ee71a72e5a69bd123f56378190941f4078c20a2d54",
+    "tools/configured-world-population/derive_population.py": "2a9838cb1d00a965b7e11d384a9cf42a380492cd7a839e9d5205ce08a9b62668",
+    "docs/configured-world/portal-presentation-review/script-bin-index.json": "ea795d20ade58913c946657461ae763d3402318c3dab43458a1b090a301437f7",
+    "docs/configured-world/portal-presentation-review/SCRIPT-BUNDLE-ACTUAL-REVIEW.md": "0c423578cced76abba5ad9fb277673ac114e195efb1e6d2a366d1a80519178a2"
+  },
+  "limits": [
+    "Raw worlddb was not reparsed; conclusions refer to hash-verified retained field snapshots.",
+    "Transfer names do not authorize guessing destination map IDs.",
+    "Script16 alone cannot prove special runtime routing: the known-target control uses the same marker.",
+    "Original dynamic routing, eligibility and missing source handler remain unresolved.",
+    "No production changes, map admission, Host, engine, script execution or denied resource access."
+  ]
+}
