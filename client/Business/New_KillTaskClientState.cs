@@ -2,7 +2,8 @@ using Jianxia2.Shared.ConfiguredWorld;
 namespace Jianxia2.Client.Business;
 
 // Inactive component. A future owned loader must bind these source facts; no Main route is registered.
-internal sealed record NewKillTaskClientDefinition(uint QuestId,string Title,uint TargetPrototypeId,int RequiredCount,long SourceExperience,NewTalkFamilyDisplayNpc Publisher,NewTalkFamilyDisplayNpc Verifier);
+internal sealed record NewKillTaskClientDefinition(uint QuestId,string Title,uint TargetPrototypeId,int RequiredCount,long SourceExperience,NewTalkFamilyDisplayNpc Publisher,NewTalkFamilyDisplayNpc Verifier)
+{ internal string SourceBeforePreview {get;init;}=""; }
 internal sealed record NewKillTaskClientBinding(string Identity,IReadOnlyList<NewKillTaskClientDefinition> Definitions);
 internal sealed record NewKillTaskClientContext(object Transport,int TransportGeneration,string CharacterId,long ConnectionGeneration,NewConfiguredWorldPosition Position,bool CanInteract);
 internal sealed record NewKillTaskClientPresentation(string Title,string Body,string ActionLabel,bool CanExecute,bool Waiting);
@@ -24,7 +25,7 @@ internal sealed class NewKillTaskClientState
   if(value is not null)
   {
    if(!NewConfiguredKillTask.Hex(value.Identity,64)||value.Definitions is null||value.Definitions.Count is <1 or >16)throw Bad("binding");
-   var copy=value.Definitions.ToArray();if(copy.Any(d=>d is null||d.QuestId==0||string.IsNullOrWhiteSpace(d.Title)||d.Title.Length>4096||d.TargetPrototypeId==0||d.RequiredCount is <1 or >10000||d.SourceExperience<0||d.Publisher is null||d.Verifier is null)||copy.Select(d=>d.QuestId).Distinct().Count()!=copy.Length)throw Bad("definitions");
+   var copy=value.Definitions.ToArray();if(copy.Any(d=>d is null||d.QuestId==0||string.IsNullOrWhiteSpace(d.Title)||d.Title.Length>4096||d.TargetPrototypeId==0||d.RequiredCount is <1 or >10000||d.SourceExperience<0||d.SourceBeforePreview is null||d.SourceBeforePreview.Length>6000||d.Publisher is null||d.Verifier is null)||copy.Select(d=>d.QuestId).Distinct().Count()!=copy.Length)throw Bad("definitions");
    binding=new(value.Identity,Array.AsReadOnly(copy));
   }
   // Trusted Main may only call Bind on independently validated new connection/source binding.
