@@ -1,0 +1,24 @@
+PASS exact_original_reward_item_tuple
+PASS source_qualification_fields_empty_level1
+PASS all_original_cells_preserved_not_inferred_permissions
+PASS no_combat_statistics_invented
+PASS original_query_slot4_not_slot5
+PASS same_name_row22_is_not_reward_identity
+PASS deterministic_source_binding
+PASS mutated_pinned_input_0
+PASS mutated_pinned_input_1
+PASS mutated_pinned_input_2
+PASS truncated_ring
+PASS truncated_prize
+PASS candidate_ownership_set_conserved_no_issuance
+PASS full_bag_candidate_slot4_atomic_exchange
+PASS weapon_slot2_and_before_unchanged
+PASS wrong_owner
+PASS stale_revision
+PASS wrong_generation
+PASS stale_target
+PASS level_below_source_minimum
+PASS weapon_cannot_use_pendant_definition
+PASS unequip_cannot_overwrite_full_bag
+PASS all_negative_preconditions_leave_input_unchanged
+STARTER_PENDANT_SOURCE 23 PASS; source binding and candidate plans only; no grant, quest completion, Store or Host
