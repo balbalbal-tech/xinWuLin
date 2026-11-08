@@ -1,0 +1,53 @@
+{
+  "scope": "Static live region/missile traversal only; no original execution or dynamic migration claim",
+  "source_provenance": "../missile-region-20261108/SOURCE_PINS.json",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x6d9762",
+      "end_exclusive": "0x6d9964",
+      "file_offset": "0x2d9762",
+      "bytes": 514,
+      "sha256": "1deaf3e4e2b9c464feff1a195508a807ca0fce9a19e9959504df95ba2916bbd4",
+      "fde_verified": true,
+      "evidence": "docs/reverse/gs-ai/phase1/evidence/6d9762.asm"
+    },
+    {
+      "entry": "0x6ce6a4",
+      "end_exclusive": "0x6ceffb",
+      "file_offset": "0x2ce6a4",
+      "bytes": 2391,
+      "sha256": "43cd72133b19566fdfd7e00bee6d57ecfb9ffb770d2f5fe9097fbacaba3e9a1b",
+      "fde_verified": true,
+      "evidence": "docs/feature-gaps/region-activity-20261108/6ce6a4.asm"
+    },
+    {
+      "entry": "0xe236ae",
+      "end_exclusive": "0xe23b26",
+      "file_offset": "0xa236ae",
+      "bytes": 1144,
+      "sha256": "f2a5bce759e4ed45e22eea26304063446bd451303f9303035f797a6a150b30f8",
+      "fde_verified": true,
+      "evidence": "docs/reverse/gs-ai/phase2/payload/evidence/e236ae.asm"
+    },
+    {
+      "entry": "0x4f230c",
+      "end_exclusive": "0x4f2343",
+      "file_offset": "0xf230c",
+      "bytes": 55,
+      "sha256": "92669cb43cfa4e098a90922c0d44abe6ad78df07dc189e86e0359002b89dacaa",
+      "fde_verified": true,
+      "evidence": "docs/reverse/gs-ai/region-uid-companion/evidence/4f230c.asm"
+    },
+    {
+      "entry": "0x4f23a8",
+      "end_exclusive": "0x4f23c2",
+      "file_offset": "0xf23a8",
+      "bytes": 26,
+      "sha256": "87b7a142968746b6e172d0738c2b26b39952f66c6384c5c63d89a4e5520a523d",
+      "fde_verified": true,
+      "evidence": "docs/reverse/gs-ai/region-uid-companion/evidence/4f23a8.asm"
+    }
+  ],
+  "status": "PASS"
+}

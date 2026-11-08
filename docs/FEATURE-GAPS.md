@@ -843,3 +843,21 @@ f60f78在旧指针非空时才释放并清头部字段；本批不扩大到任�
 结合前批region/飞弹更新生产0xFA1的证据，本轮world更新阶段生成的消息已错过本轮这个消息阶段；在这条已证实主干上，要等后续消息阶段才有消费机会。这里不声称已排除所有其他调用入口或并发生产者，也不保证固定墙钟延迟。对单个world，循环持续读取队列而非入口快照，因此分发期间新入同队列的消息有机会在同次drain被读到；消息插入已走过的world与尚未走到的world也不能统称相同批次。
 
 [4函数来源pin](feature-gaps/missile-queue-order-20261108/SOURCE_PINS.json) 共1377字节匹配原ELF/FDE，复用两个既有完整函数，仅新增pop与drain汇编。未执行原GS、消息消费者或调度；实际Host接入、线程模型和跨world注册仍须分别验证。
+
+## 第三十八批：飞弹逐次访问与实时区域成员
+
+### FG-MVISIT-001：调度读取当前活动值与链，不是帧入口快照
+
+复核 [6d9762](reverse/gs-ai/phase1/evidence/6d9762.asm)：world+0C或+10为-1时提前返回；正常路径先6d8f02，再按region数组索引递增遍历。每个槽当场调用69b9ec读取+1F80，非零才进入6ce6a4。完整region布局与创建时非零观测，不等于之后每次调度都会访问该region；把帧入口的活动列表固定下来属于需要另记的NEW行为。
+
+[6ce6a4](feature-gaps/region-activity-20261108/6ce6a4.asm) 直到6cecb5才从region+98读取当前飞弹链头。每轮先在6cecd7调用 [4f230c](reverse/gs-ai/region-uid-companion/evidence/4f230c.asm) 并保存next，随后从当前节点+18读池索引，以0x120步长解析飞弹；模板+20==1时还先调用64ae3e，再于6ced7c调用e236ae。回到6ced81使用之前保存的next，而不是重新从当前节点取next。
+
+因此不能以池中活动索引快照直接替代region链访问，也不能在update后读取可能已迁移的当前节点next。保存next并不证明任意回调删除/复用后续节点都安全；64ae3e的副作用、回调可改变哪些成员及其所有权仍须单独闭合。原 [4f23a8](reverse/gs-ai/region-uid-companion/evidence/4f23a8.asm) 链头获取与4f230c哨兵判定也不能机械替换成包含哨兵的普通next指针。
+
+### FG-MVISIT-002：访问次数不能直接替换成一次core帧
+
+[e236ae](reverse/gs-ai/phase2/payload/evidence/e236ae.asm) 末尾在正常共同尾部对+88加1；前面的无效身份等分支可提前退出。该入口没有NPC+18E8式的全局frame去重门。因此NEW调度若明确限定稳定成员、每帧一次，可作为有限契约；不能宣称原所有动态迁移情形本来均保证一次。
+
+既有e2494c→6dd394会调整飞弹区域成员；若允许任意实时跨区迁移，必须结合目标region是否已访问、保存的next及活动值生产者验证访问机会。这里不声称已构造实际重复飞弹访问或运行见证，也不批准随意增加去重改变轨迹/寿命。现有[checker迁移说明](gs-checker-cadence-20261013/REPORT.md)另有飞弹移动关联NPC导致Player重复访问的条件式证据，不能与飞弹自身访问混为一个已证结论。
+
+[5函数来源pin](feature-gaps/missile-visit-order-20261108/SOURCE_PINS.json) 共4130字节匹配原ELF/FDE，全部复用已保留汇编，无重复提取大函数。未执行world更新、迁移、碰撞或原GS；仅为实际持有链和消息阶段的后续接入提供检查点。
