@@ -1,0 +1,11 @@
+# Staged actual absorption item dispatch
+
+This executes known172/173 handlers from owned8-byte effect items, reading a SIGNED16-bit ID at+0 and signed32 value at+4. Original valid IDs are1..641; nonpositive and larger signed IDs are skipped. Valid unknown bindings are not assumed null: they stop before execution as UnsupportedBinding. Known native172/173 bindings are direct729644/7296fc with adjustor0, fixed in companionfe8b6e625bc87c3b6e502f6425bf03a90edce887. Their special-case bypass route reaches71076e; this component does not emulate arbitrary member pointers or other effect IDs.
+
+The concrete handler mutates the SAME target reserve owner and then stops at7108b8. Calling dispatch again cannot double-apply it. Continuation requires an explicit complete observed attenuation-rule key set and stack28 flag. Disabled flag or missing current rule advances at710a0d. A present rule stops UnsupportedAttenuation AFTER the handler side effect, without advancing/replaying. This is intentionally conservative even if a present rule might later take a no-write branch. No AC0 counter is invented.
+
+The fixed original magic_attenuation.txt keys100/101/102/103/104/68/75 exclude172/173; source/blob verification is retained in state-effect-finalization-20261108 and companionf11db25b401579bdd86c0af0c8ef03fe578c85bb. Under that explicit source owner the known absorption items can progress through the loop. Source item values remain synthetic. Duplicate items execute sequentially and accumulate, rather than being deduplicated.
+
+After the final item the result is PostLoop, NOT complete70f8ae: skill-family refresh, deadlines and notifications still follow. The earlier dispatch-context method can run on the same target before constructing this cursor. Registration callbacks cannot yet be replaced wholesale with this slice. NEW bounds validation and owned immutable input cloning do not claim native live-buffer aliasing semantics. No frozen NPC/Host registration is modified.
+
+Validation:65543 checks passed in3.26 seconds under unchanged120s/1024MiB/768MiB guard. All65536 signed-WORD bit patterns were checked, plus duplicate handlers, snapshot ownership, stop-after-side-effect and no-replay boundaries.
