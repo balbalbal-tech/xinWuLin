@@ -1,0 +1,11 @@
+# Fixed combined-task / GS Store integration
+
+Explicit merge parents: equipment/GS6aa99148f2096de62d8a659c2b6da9e36d3491bc and NPC1fa2ff792814873b20c2f79504b0a46fc3ecf686. Merge is conflict-free. Production changes from the NPC side are confined to CombinedGuideRootJournal.cs and CombinedGuide1267VisitValidation.cs: legitimate level increases, root-bound task tickets, and cancellation. Schema17 code and old profile manifests/defaults are not changed by this integration.
+
+The test batch rebuilds actual merged Store/Core sources through both existing component projects. NPC checks exercise real task navigation, equipment Claim interleaving, stale full-root ticket rejection, reissued ticket acceptance and cancellation. Existing old14/15/16 compatibility checks exercise real create/claim/CAS/cold reopen. Schema17 tests use actual authenticated local selections, five loopback TCP connections and cold root identity; no credential goes over TCP. Task execution remains disabled in17, and default routes remain unregistered.
+
+`bash tests/GsStoreIntegration/run.sh <new-output-directory>` holds the existing runtime lock and applies the unchanged120s/1024MiB group/768MiB process guard separately to each build/run. It stops on the first failure. NPC fixture inputs use the existing verified map/config directory; all compiled Store/Core and modified Online source come from this merged worktree. No full Host/Client/Godot is built or run, no existing save is modified, and no resource limit is widened.
+
+Recorded result: all six guarded steps exit0, no protection trigger. Actual merged Store build8.28s; root-CAS29 checks26.82s; cancellation build3.51s and38 checks29.07s; old profile compatibility45 checks11.28s; schema17 TCP44 checks6.27s. Maximum observed group RSS476488KiB and single process301568KiB. Total156 checks. logs/results retain exact commands. Fixture policy/registry/reviewed/NPC/catalog inputs were SHA256-compared equal between this worktree and the external map-data repository; source inventory is in dependencies.json.
+
+The next explicit Unity task-rebinding profile is not part of this merge. NPC will start that independent version from this fixed integration commit after Store handoff; schema17 remains read-only and does not authorize GS execution.
