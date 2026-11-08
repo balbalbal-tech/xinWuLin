@@ -261,7 +261,7 @@ public partial class ConfiguredWorldMapView : Control
             button.ClipText = true; button.TooltipText = button.Disabled?_experimentalMapReason:map.Name + " · " + Availability(map.Availability); button.AddThemeFontSizeOverride("font_size", 18);
             // NEW read-only route text only; retain the existing item, input and layout.
             if(!button.Disabled&&map.Id!=_state.CurrentMapId)
-                button.TooltipText+="\n\n"+catalog.DescribePortalRoute(_state.CurrentMapId,map.Id,_experimentalPortalWalk,_experimentalMapSet);
+                button.TooltipText+="\n\n"+catalog.DescribePortalRoute(_state.CurrentMapId,map.Id,_experimentalPortalWalk,_experimentalMapSet,_state.X,_state.Z);
             _mapRows.AddChild(button);
         }
         if (_mapRows.GetChildCount() == 0) _mapRows.AddChild(Ui.Label(_routesOnly ? "未找到可规划路线地图" : "未找到匹配地图", 17, Ui.Muted));
