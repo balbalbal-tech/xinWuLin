@@ -23,6 +23,23 @@ public partial class WorldMapHarness:Node
    Check(Find<ScrollContainer>("WorldMapRegionScroll") is not null,"removed map row cannot navigate after search replacement");
    await Frames();await Click(Find<Button>("WorldMapSelect_25")!);
    Check(Find<Control>("WorldMapLocalCanvas") is not null,"real current-map click shows calibrated original local image");
+   for(int i=0;i<8;i++)await Click(Find<Button>("WorldMapLocalZoomIn")!);
+   var imageScroll=Find<ScrollContainer>("WorldMapLocalImageScroll")!;
+   var imageCanvas=Find<Control>("WorldMapLocalCanvas")!;
+   imageScroll.ScrollVertical=(int)((imageScroll.GetVScrollBar().MaxValue-imageScroll.GetVScrollBar().Page)*.65);
+   imageScroll.ScrollHorizontal=(int)Math.Max(0,(imageScroll.GetHScrollBar().MaxValue-imageScroll.GetHScrollBar().Page)*.6);
+   Check(WorldMapLocalZoom.TryViewportCenter(imageCanvas.CustomMinimumSize.X,imageCanvas.CustomMinimumSize.Y,
+     imageScroll.GetHScrollBar().Page,imageScroll.GetVScrollBar().Page,imageScroll.ScrollHorizontal,imageScroll.ScrollVertical,out var zoomAnchor),"capture real panned viewport");
+   await Click(Find<Button>("WorldMapLocalZoomOut")!);
+   imageScroll=Find<ScrollContainer>("WorldMapLocalImageScroll")!;imageCanvas=Find<Control>("WorldMapLocalCanvas")!;
+   Check(WorldMapLocalZoom.TryRestoreViewportCenter(zoomAnchor,imageCanvas.CustomMinimumSize.X,imageCanvas.CustomMinimumSize.Y,
+     imageScroll.GetHScrollBar().Page,imageScroll.GetVScrollBar().Page,out var expected)&&
+     Math.Abs(imageScroll.ScrollHorizontal-expected.Horizontal)<2&&Math.Abs(imageScroll.ScrollVertical-expected.Vertical)<2,
+     "real zoom restores panned image center after deferred layout");
+   Check(requests.Count==0,"zoom emits no portal requests");
+   await Click(Find<Button>("WorldMapLocalZoomFit")!);
+   imageScroll=Find<ScrollContainer>("WorldMapLocalImageScroll")!;
+   Check(imageScroll.ScrollVertical==0&&imageScroll.ScrollHorizontal==0,"fit returns to bounded zero scroll");
    var available=Find<Button>("WorldMapPortal_101")!;var blocked=Find<Button>("WorldMapPortal_102")!;
    Check(!available.Disabled&&blocked.Disabled,"only current available portal offers walk request");
    await Click(available);Check(requests.Count==1&&requests[0]==new WorldMapPortalSelection("portal-open",25,101,1),"actual pointer emits exact portal identity and epoch, not teleport");
@@ -32,6 +49,11 @@ public partial class WorldMapHarness:Node
    Check(Find<Button>("WorldMapSelect_8")!.Text.StartsWith("● "),"new map highlight uses new authoritative location");
    GetViewport().PushInput(new InputEventKey{Pressed=true,Keycode=Key.Escape},true);await Frames();Check(!view.IsOpen,"Escape closes and releases map input");
    view.SetCatalog(new("replacement",[new(25,"泉州")],[],[]));Check(!view.Open(),"removed current map cannot reopen stale catalog");
+   view.SetCatalog(catalog);view.SetLocation(25,20,30,3);view.Open();await Frames();await Click(Find<Button>("WorldMapSelect_25")!);
+   Find<Button>("WorldMapLocalZoomIn")!.EmitSignal(Button.SignalName.Pressed);
+   view.Close();view.Open();await Frames();
+   Check(Find<Control>("WorldMapLocalCanvas") is null&&Find<ScrollContainer>("WorldMapRegionScroll") is not null,
+     "retired zoom callback does not mutate reopened overview");
    Check(requests.Count==1,"selection/filter/close/epoch changes issue no other portal requests");await Frames();GD.Print($"PASS TOTAL {checks} ORIGINAL_WORLD_MAP_ADAPTER");GetTree().Quit();
   }
   catch(Exception e){GD.PrintErr(e);GetTree().Quit(1);}

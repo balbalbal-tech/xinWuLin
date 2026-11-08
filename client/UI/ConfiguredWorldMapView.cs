@@ -481,15 +481,31 @@ public partial class ConfiguredWorldMapView : Control
         marker.Position=new Vector2((float)target.X,(float)target.Y)-marker.Size/2;marker.Visible=true;
         _detailEntityPointRatio=new((float)(target.X/_detailImageSize.X),(float)(target.Y/_detailImageSize.Y));return true;
     }
-    // NEW: explicit zoom keeps only the last validated static point outline.
-    // It does not restore scroll offsets or issue a new locate/gameplay request.
+    // NEW: explicit zoom keeps the visible image center and validated static
+    // outline. No locate, movement, or travel request is issued.
     private void RebuildLocalZoom()
     {
         var point=_detailEntityPointRatio;long generation=_state.ViewGeneration;
+        WorldMapLocalScrollTarget? center=null;
+        if(_detailImageScroll is{} old&&GodotObject.IsInstanceValid(old)&&old.IsInsideTree()&&
+            WorldMapLocalZoom.TryViewportCenter(_detailImageSize.X,_detailImageSize.Y,
+                old.GetHScrollBar().Page,old.GetVScrollBar().Page,old.ScrollHorizontal,old.ScrollVertical,out var ratio))center=ratio;
         BuildWindow();
-        if(point is not{} ratio||!Current(generation+1)||!_detail||_detailImageMap is null||
-            _detailEntityPreview is not{} marker||!GodotObject.IsInstanceValid(marker)||!marker.IsInsideTree())return;
-        marker.Position=ratio*_detailImageSize-marker.Size/2;marker.Visible=true;_detailEntityPointRatio=ratio;
+        if(!Current(generation+1)||!_detail||_detailImageMap is null)return;
+        if(point is{} outline&&_detailEntityPreview is{} marker&&GodotObject.IsInstanceValid(marker)&&marker.IsInsideTree())
+        {marker.Position=outline*_detailImageSize-marker.Size/2;marker.Visible=true;_detailEntityPointRatio=outline;}
+        if(center is not{} anchor||_detailImageScroll is not{} scroll)return;
+        var size=_detailImageSize;
+        // Container pages are only valid after deferred layout. A new selection,
+        // resize, close, catalog or owner change retires this exact callback.
+        Callable.From(() =>
+        {
+            if(!Current(generation+1)||!_detail||!ReferenceEquals(_detailImageScroll,scroll)||
+                !GodotObject.IsInstanceValid(scroll)||!scroll.IsInsideTree())return;
+            if(!WorldMapLocalZoom.TryRestoreViewportCenter(anchor,size.X,size.Y,
+                scroll.GetHScrollBar().Page,scroll.GetVScrollBar().Page,out var target))return;
+            scroll.ScrollHorizontal=(int)target.Horizontal;scroll.ScrollVertical=(int)target.Vertical;
+        }).CallDeferred();
     }
     private void BuildDetailImage(WorldMapCatalogMap selected, WorldMapCatalogPortal[] portals, WorldMapCatalogNpc[] npcs)
     {
@@ -508,7 +524,7 @@ public partial class ConfiguredWorldMapView : Control
         var zoomOut = Ui.Button("−", () => { if (!Current(generation)) return; _localZoomStep = WorldMapLocalZoom.Shift(_localZoomStep, -1); RebuildLocalZoom(); });
         zoomOut.Name = "WorldMapLocalZoomOut"; zoomOut.Disabled = _localZoomStep <= 0; zoomBar.AddChild(zoomOut);
         var zoomLabel = Ui.Label($"底图 {100 + _localZoomStep * 10}%", 16, Ui.Muted);
-        zoomLabel.TooltipText = "NEW：相对适配尺寸放大，保留原图逻辑比例和坐标。重新选择地图或打开窗口恢复适配；不改变移动或传送规则。";
+        zoomLabel.TooltipText = "NEW：相对适配尺寸放大，尽量保留当前视野中心；边缘按底图范围收拢。保留原图逻辑比例和坐标。重新选择地图或打开窗口恢复适配；不改变移动或传送规则。";
         zoomBar.AddChild(zoomLabel);
         var zoomIn = Ui.Button("＋", () => { if (!Current(generation)) return; _localZoomStep = WorldMapLocalZoom.Shift(_localZoomStep, 1); RebuildLocalZoom(); });
         zoomIn.Name = "WorldMapLocalZoomIn"; zoomIn.Disabled = _localZoomStep >= WorldMapLocalZoom.MaxStep; zoomBar.AddChild(zoomIn);
