@@ -21,3 +21,5 @@ foreach(var type in assembly.GetTypes().Where(t=>t.Namespace=="Jianxia2.Business
 Console.WriteLine(JsonSerializer.Serialize(new{status="PASS_ACTUAL_CONFIGURED_HOST_SOURCE_CLOSURE_NOT_STARTED",checkedTypes,checkedSignatures,assemblyMvid=assembly.ManifestModule.ModuleVersionId,hostStarted=false,mapOpened=false}));
 
 if(args.Length==2)await NativeTcpProbe.Run(args[0],args[1]);
+
+if(args.Length==3&&args[2]=="--mount-handoff")await NativeTcpProbe.Run(args[0],args[1],67,true);

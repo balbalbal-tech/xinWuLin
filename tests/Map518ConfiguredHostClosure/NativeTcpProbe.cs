@@ -7,16 +7,16 @@ using Jianxia2.Shared.ConfiguredWorld;
 using Jianxia2.BusinessHost.ConfiguredWorld;
 internal static class NativeTcpProbe
 {
- public static async Task Run(string root,string stage)
+ public static async Task Run(string root,string stage,uint mapId=1,bool mountHandoff=false)
  {
   int checks=0,rosterPages=0;void Check(bool b,string why){checks++;if(!b)throw new Exception(why);}
   string baseRoot="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108";
   using var receipt=JsonDocument.Parse(File.ReadAllBytes(Path.Combine(stage,"client-identity.json")));var r=receipt.RootElement;
   Check(Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(Path.Combine(root,"client/Business/New_ConfiguredWorldClientInputs.cs")))).ToLowerInvariant()==r.GetProperty("clientInputSourceSha256").GetString(),"current actual client input source receipt");
   var original=JsonSerializer.Deserialize<NewConfiguredWorldConfiguration>(File.ReadAllBytes(Path.Combine(root,"config/configured-world/maps.v1.json")),NewConfiguredWorldContract.Json)!;
-  var c=original with{Maps=original.Maps.Where(m=>m.ClientMapId is 1 or 518).ToArray()};byte[] cfg=JsonSerializer.SerializeToUtf8Bytes(c,NewConfiguredWorldContract.Json);
+  var c=original with{Maps=original.Maps.Where(m=>m.ClientMapId==mapId||m.ClientMapId==518).ToArray()};byte[] cfg=mountHandoff?File.ReadAllBytes(Path.Combine(stage,"maps.json")):JsonSerializer.SerializeToUtf8Bytes(c,NewConfiguredWorldContract.Json);
   Check(Convert.ToHexString(SHA256.HashData(cfg)).ToLowerInvariant()==r.GetProperty("configurationSha256").GetString(),"independent client/server configuration bytes");
-  byte[] nav=File.ReadAllBytes(Path.Combine(baseRoot,"client/assets/maps/10001_wulingmeng/navigation.json.gz"));
+  byte[] nav=File.ReadAllBytes(Path.Combine(baseRoot,"client/assets/maps/"+original.Maps.Single(m=>m.ClientMapId==mapId).ResourceName+"/navigation.json.gz"));
   Check(NewConfiguredJsonInput.NavigationIdentity(nav,true)==r.GetProperty("navigationIdentity").GetString(),"independent loaded navigation identity");
   var contract=NewConfiguredMapSourceContracts.Load(Path.Combine(root,"tests/Map518SourceContract/selection.json"));
   var selected=NewConfiguredWorldCatalog.CompileWithSourceContracts(cfg,_=>nav,contract);var legacy=NewConfiguredWorldCatalog.Compile(cfg,_=>nav);
@@ -25,7 +25,7 @@ internal static class NativeTcpProbe
   Check(population.IdentitySha256==r.GetProperty("populationIdentity").GetString(),"population negotiation identity");
   foreach(var (catalog,name) in new[]{(selected,"selected"),(legacy,"legacy")})
   {
-   string saveRoot=Path.Combine(stage,name);using var save=new NewConfiguredWorldSave(saveRoot,catalog,1);
+   string saveRoot=Path.Combine(stage,name);using var save=new NewConfiguredWorldSave(saveRoot,catalog,mapId);
    var travel=new NewConfiguredWorldTravel(catalog,Array.Empty<NewConfiguredPortal>(),includeNewWorldGuides:false);
    using var timeout=new CancellationTokenSource(TimeSpan.FromSeconds(15));
    // Reserve an OS-assigned local port briefly; Host binds its own actual loopback listener.
@@ -49,8 +49,8 @@ internal static class NativeTcpProbe
     var first=await FrameCodec.ReadAsync(connection,timeout.Token);Check(first?.Opcode==NewConfiguredWorldContract.JoinResult,"actual Host accepted frame");
     var joined=JsonSerializer.Deserialize<NewConfiguredWorldJoinResult>(first!.Payload,NewConfiguredWorldContract.Json)!;
     Check(NewConfiguredWorldIdentityGate.MatchesResult(joined,clientIdentity),"client identity gate accepts actual authenticated Host result");
-    Check(joined.Position!.ClientMapId==1&&joined.Position.MapEpoch==initial.MapEpoch+1&&joined.Position.Revision==initial.Revision+1,"actual authoritative native entry epoch");
-    bool state=false;
+    Check(joined.Position!.ClientMapId==mapId&&joined.Position.MapEpoch==initial.MapEpoch+1&&joined.Position.Revision==initial.Revision+1,"actual authoritative native entry epoch");
+    bool state=false;uint[]? advertisedMaps=null;
     for(int i=0;i<NewConfiguredWorldEntryProtocol.MaximumRosterPages+4&&!state;i++)
     {
      var packet=await FrameCodec.ReadAsync(connection,timeout.Token)??throw new Exception("unexpected EOF");
@@ -58,17 +58,22 @@ internal static class NativeTcpProbe
      {
       var page=JsonSerializer.Deserialize<NewConfiguredWorldRosterPage>(packet.Payload,NewConfiguredWorldContract.Json)!;rosterPages++;
       Check(page.MapEpoch==joined.Position.MapEpoch,"actual roster epoch");
-      if(page.Page==0)Check(page.PlayableMapIds.SequenceEqual(new uint[]{1})&&page.PopulationSha256==population.IdentitySha256,"roster excludes518 and negotiates population");
+      if(page.Page==0){advertisedMaps=page.PlayableMapIds.ToArray();Check(advertisedMaps.SequenceEqual(new uint[]{mapId})&&page.PopulationSha256==population.IdentitySha256,"roster excludes518 and negotiates population");}
       await FrameCodec.WriteJsonAsync(connection,NewConfiguredWorldEntryProtocol.RosterAck,new NewConfiguredWorldRosterAck(page.MapEpoch,page.Page),timeout.Token);
      }
      else if(packet.Opcode==NewConfiguredWorldContract.State){var current=JsonSerializer.Deserialize<NewConfiguredWorldState>(packet.Payload,NewConfiguredWorldContract.Json)!;Check(current.Position==joined.Position,"real post-roster state");state=true;}
      else throw new Exception("unexpected native frame "+packet.Opcode);
     }
     Check(state,"completed real roster acknowledgement and state");
+    if(mountHandoff&&name=="selected")
+    {
+     string output=Path.Combine(stage,"host-mount-handoff.json");if(File.Exists(output))throw new Exception("fresh_handoff_required");
+     File.WriteAllBytes(output,JsonSerializer.SerializeToUtf8Bytes(new{result=joined,playableMapIds=advertisedMaps??throw new Exception("roster_advertisement_missing"),navigationIdentity=r.GetProperty("navigationIdentity").GetString(),populationIdentity=population.IdentitySha256,source="actual-source-host-authenticated-tcp-after-roster-ack",entitiesMounted=false},NewConfiguredWorldContract.Json));
+    }
     bool blocked=false;try{catalog.RequirePlayable(518);}catch(InvalidDataException){blocked=true;}Check(blocked,"518 remains unavailable");
    }
    finally{timeout.Cancel();await host;}
   }
-  Console.WriteLine(JsonSerializer.Serialize(new{status="PASS_ACTUAL_HOST_AUTHENTICATED_NATIVE_TCP",checks,rosterPages,profiles=new[]{"selected-source-contract","legacy-native"},map1Authenticated=true,map518Opened=false,clientEngineMounted=false,credentialsLogged=false}));
+  Console.WriteLine(JsonSerializer.Serialize(new{status="PASS_ACTUAL_HOST_AUTHENTICATED_NATIVE_TCP",checks,rosterPages,profiles=new[]{"selected-source-contract","legacy-native"},authenticatedMapId=mapId,map1Authenticated=mapId==1,map518Opened=false,clientEngineMounted=false,credentialsLogged=false}));
  }
 }

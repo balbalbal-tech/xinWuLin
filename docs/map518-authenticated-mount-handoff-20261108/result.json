@@ -1,0 +1,84 @@
+{
+  "status": "PASS_SEQUENTIAL_REAL_HOST_HANDOFF_TO_MAIN_MOUNT_NOT_OPEN",
+  "phases": [
+    {
+      "status": "PASS_ACTUAL_CONFIGURED_HOST_SOURCE_CLOSURE_NOT_STARTED",
+      "checkedTypes": 490,
+      "checkedSignatures": 6888,
+      "assemblyMvid": "f3285219-2278-43c0-bc8b-614dfa812f3c",
+      "hostStarted": false,
+      "mapOpened": false
+    },
+    {
+      "status": "PASS_ACTUAL_HOST_AUTHENTICATED_NATIVE_TCP",
+      "checks": 35,
+      "rosterPages": 4,
+      "profiles": [
+        "selected-source-contract",
+        "legacy-native"
+      ],
+      "authenticatedMapId": 67,
+      "map1Authenticated": false,
+      "map518Opened": false,
+      "clientEngineMounted": false,
+      "credentialsLogged": false
+    },
+    {
+      "status": "PASS_AUTHENTICATED_HOST_HANDOFF_MAIN_MOUNT_NOT_518_OPEN",
+      "checks": 25,
+      "mapId": 67,
+      "map518Opened": false,
+      "mainReadyInvoked": false,
+      "mainNetworkInvoked": false,
+      "authenticatedHostHandoff": true,
+      "visualAcceptance": false
+    },
+    {
+      "status": "PASS_NATIVE_SAVE_AUTH_COLD_OPEN_CLOSED518",
+      "checks": 60,
+      "catalogIdentity": "ce9b2ac418e698431a26bb8c2a5b90084ceac1b7f657c0eb263ade684f6b0fa4",
+      "playableMaps": [
+        1
+      ],
+      "mapOpened": false
+    },
+    {
+      "status": "PASS_ACTUAL_CONFIGURED_HOST_SOURCE_CLOSURE_NOT_STARTED",
+      "checkedTypes": 490,
+      "checkedSignatures": 6888,
+      "assemblyMvid": "f3285219-2278-43c0-bc8b-614dfa812f3c",
+      "hostStarted": false,
+      "mapOpened": false
+    },
+    {
+      "status": "PASS_ACTUAL_HOST_AUTHENTICATED_NATIVE_TCP",
+      "checks": 55,
+      "rosterPages": 24,
+      "profiles": [
+        "selected-source-contract",
+        "legacy-native"
+      ],
+      "authenticatedMapId": 1,
+      "map1Authenticated": true,
+      "map518Opened": false,
+      "clientEngineMounted": false,
+      "credentialsLogged": false
+    }
+  ],
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "engineErrors": 0,
+  "temporaryCredentialStagesRemaining": 0,
+  "guard": {
+    "sha256": "30bdf1313d7f0460100a000e0bde6880e315e80e3573aa6a571aa0684f614139",
+    "timeoutSeconds": 60,
+    "totalMiB": 2048,
+    "processMiB": 1024,
+    "exit": 0,
+    "boundedFailure": null,
+    "elapsedSeconds": 30.12,
+    "peakGroupRssKiB": 787272,
+    "peakProcessRssKiB": 625216
+  },
+  "logSha256": "bab40a5fe6185e76f9125f5fd22ef5d973bfa2303679d3da72c8f2fb05f2fcd1"
+}
