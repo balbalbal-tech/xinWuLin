@@ -68,6 +68,29 @@ public partial class SourceTaskFormHarness:Node
    var replacement=new Adapter{Current=Sample(sharedOwner,2,NewSourceTaskFormAction.Accept,true)};replacement.Settled.Add(oldWaiting);view.Show(replacement);await Frames();Check(Find<Button>("NewSourceTaskAction")!.Disabled,"new adapter cannot prove old adapter request outcome by claiming same snapshot settled");
    adapter.Settled.Add(oldWaiting);view.Show(replacement);await Frames();await Click(Find<Button>("NewSourceTaskAction")!);Check(replacement.Requests==1,"only original adapter exact settlement permits replacement controller current action");
    replacement.Admitted=false;Find<Button>("NewSourceTaskClose")!.EmitSignal(Button.SignalName.Pressed);Check(!view.IsOpen&&replacement.Dismissals==0,"stale close retires locally without sending old owner cancellation intent");await Frames();
+   foreach(var action in Enum.GetValues<NewSourceTaskFormAction>())
+   {
+    var keyboardAdapter=new Adapter{Current=Sample(new object(),1,action,true)};
+    view.Show(keyboardAdapter);await Frames();
+    Check(Find<Button>("NewSourceTaskClose")!.HasFocus()&&keyboardAdapter.Requests==0,$"{action}: opening focuses safe close without sending");
+    await KeyPress(Key.Tab);
+    var keyboardAction=Find<Button>("NewSourceTaskAction")!;
+    Check(keyboardAction.HasFocus()&&!keyboardAction.HasThemeStyleboxOverride("focus"),$"{action}: Tab exposes visible focus on original admitted action");
+    GetTree().Root.Size=(int)action%2==0?new(1920,1080):new(1280,720);await Frames();
+    Check(keyboardAction.HasFocus(),$"{action}: viewport resize preserves exact action keyboard focus");
+    await KeyPress(Key.Enter);
+    Check(keyboardAdapter.Requests==1&&keyboardAdapter.Action==action&&ReferenceEquals(keyboardAdapter.Requested,keyboardAdapter.Current),$"{action}: Enter forwards exact admitted snapshot once");
+    keyboardAction.EmitSignal(Button.SignalName.Pressed);
+    Check(keyboardAdapter.Requests==1&&keyboardAction.Disabled&&Find<Button>("NewSourceTaskClose")!.HasFocus(),$"{action}: issued latch disables repeat and restores safe focus");
+    var issued=keyboardAdapter.Current!;
+    keyboardAdapter.Current=issued with{DisplayRevision=2,CanExecute=false,OutcomeUnknown=true};view.Show(keyboardAdapter);await Frames();
+    await KeyPress(Key.Tab);
+    Check(Find<Button>("NewSourceTaskBack")!.HasFocus(),$"{action}: unknown outcome excludes action from keyboard cycle");
+    await KeyPress(Key.Enter);Check(!view.IsOpen&&keyboardAdapter.Requests==1,$"{action}: keyboard back only dismisses pending presentation");
+    keyboardAdapter.Current=issued with{DisplayRevision=3};view.Show(keyboardAdapter);await Frames();
+    Check(Find<Button>("NewSourceTaskAction")!.Disabled&&keyboardAdapter.Requests==1,$"{action}: reopening ready display cannot unlock unresolved request");
+    view.Close();await Frames();
+   }
    GD.Print($"PASS TOTAL {checks} FAMILY_NEUTRAL_ORIGINAL_TASKFORM");GetTree().Quit();
   }
   catch(Exception e){GD.PrintErr(e);GetTree().Quit(1);}
@@ -77,6 +100,7 @@ public partial class SourceTaskFormHarness:Node
  T? Find<T>(string name)where T:Node=>Nodes(view).OfType<T>().FirstOrDefault(n=>n.Name==name);
  string Text()=>string.Join("\n",Nodes(view).Where(n=>n is Control c&&c.IsVisibleInTree()).Select(n=>n is Label l?l.Text:n is RichTextLabel r?r.GetParsedText():""));
  async Task Frames(){for(int i=0;i<3;i++)await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);}
+ async Task KeyPress(Key key){GetViewport().PushInput(new InputEventKey{Keycode=key,PhysicalKeycode=key,Pressed=true},true);await Frames();GetViewport().PushInput(new InputEventKey{Keycode=key,PhysicalKeycode=key,Pressed=false},true);await Frames();}
  async Task Click(Button b){var p=b.GetGlobalRect().GetCenter();GetViewport().PushInput(new InputEventMouseMotion{Position=p,GlobalPosition=p},true);await Frames();GetViewport().PushInput(new InputEventMouseButton{Position=p,GlobalPosition=p,ButtonIndex=MouseButton.Left,Pressed=true},true);await Frames();GetViewport().PushInput(new InputEventMouseButton{Position=p,GlobalPosition=p,ButtonIndex=MouseButton.Left,Pressed=false},true);await Frames();}
  void Check(bool ok,string message){if(!ok)throw new Exception("FAIL "+message);checks++;GD.Print("PASS "+checks+" "+message);}
 }
