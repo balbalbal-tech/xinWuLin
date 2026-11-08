@@ -1,0 +1,17 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.27,
+  "peak_group_rss_kib": 309476,
+  "peak_process_rss_kib": 160120,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/DamageRecordAdmission/DamageRecordAdmission.csproj",
+    "-c",
+    "Release",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false"
+  ]
+}
