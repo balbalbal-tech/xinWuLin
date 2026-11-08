@@ -3475,3 +3475,14 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - e24486重查caster空不写phase；普通模板路径到尾写8C=1。template20==4且735d6c(slot5C)为false则必须先创建关联NPC，失败调用e275c4(1,0)并退出，不写1。成功还涉及记录属性、1840期限、1344/1348与E8/EC身份绑定、slot5C/60回写和64acea通知，最后才写1。
 
 差距结论：原phase生产已定位到实际写入及有副作用的前置，不可用无条件phase1替代。关联创建、state7非空关联成本及初次库存分支仍未闭合；已共享技能路线，未运行原GS。
+
+## 218. state7非空关联的HP/mana转换及非原子库存成本
+
+证据：[69ea1c完整5599字节复核](feature-gaps/skill-associated-cost-conversion-20261108/SOURCE_PINS.json)、[原double常量](feature-gaps/skill-associated-cost-conversion-20261108/CONSTANTS.json)、[公式与边界](feature-gaps/skill-associated-cost-conversion-20261108/README.md)。补212之后未闭合的成本中段。
+
+- HPcost>0且关联指针非空只是入口；F/B4/B3/1E5均读取caster，不是关联对象。currentMana必须严格大于既有manaCost，之后按B4、B3读取，两个正值才读1E5。
+- 原浮点常量为-100和1，因此先float32(1-1E5/100)，负归0，再与float32(B4)相乘并cvttss2si。transfer使用wrap32乘积除wrap32(B3*10)，受剩余mana上限约束；增加manaCost，再以wrap32(transfer*B3)/10减少HPcost。不能用纯整数百分比或64位无溢出重写；异常除法须明确有限域边界。
+- 先HP后mana不足路径会部分写入并累计false，不是事务。第五byte1跳过库存，但此前69f338等额外资源段仍在，不能把已恢复HP片段称完整周期成本。
+- 第五byte0库存第一循环为五对2B..2F/30..34字段，经766042查询、76a31e消费；不足时变更路径可消费剩余量后继续，检查路径才立即失败。第二循环及具体库存callee仍未恢复，不声称真实扣物已完成。
+
+差距结论：可供技能路线实现非空关联的精确数值/调用顺序，实际属性生产和全成本链仍待连接。已共享，静态核验未运行原GS。
