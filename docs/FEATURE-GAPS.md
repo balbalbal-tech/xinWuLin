@@ -773,3 +773,21 @@ readiness当前有限域仍要求type非20、kind非7、action0及实际ExtraSer
 6954a6仍实际读取69b9ec的+1F80并拒绝0；6dd394异常路径也读取该字段。后续需追踪真实运行模式的激活/退休生产者，并与world、槽、池生命周期绑定。+1F80不是本批定义的永久布尔值，不能用构造后强置1替代来源。缺文件也不能直接推导全部地形、安全碰撞或区域激活状态。
 
 [本批来源pin](feature-gaps/missile-world-layout-20261108/SOURCE_PINS.json) 核验2函数2361字节及9处当前标记。仅静态取证，不加载world、不激活区域、不生成飞弹；当前NEW有限组件与实际Host注册仍分别记账。
+
+## 第三十四批：区域活动值的持有与衰减生产者
+
+### FG-RACTIVE-001：+1F80不是布尔激活标志
+
+补核 [5d6e20](feature-gaps/region-activity-20261108/5d6e20.asm)：有符号值<=18时写19，否则加1；[5d6e60](feature-gaps/region-activity-20261108/5d6e60.asm) 仅在值>18时减1，其余走日志分支而不是强置0。这里只记录指令语义，不把18解释成秒数，也不将加减称为已证明线程安全引用计数。
+
+[6ce6a4](feature-gaps/region-activity-20261108/6ce6a4.asm) 的尾部在走到6cee74后，对1..18递减一次；减到0时进一步遍历飞弹链，调用6d85f4产生0xFA1消息。>18与非正值不走该递减。该函数前面还有实体更新分支，本批不宣称每次外层tick必定到达尾部或固定频率，更不能以墙钟秒数模拟18次。
+
+因此将region+1F80临时设1只会放行当前非零门，不能模拟原持有/衰减生命周期；后续还可能触发0xFA1清理。完整世界注册要绑定真实调用来源、配对离开及调度，不能为飞弹创建直接伪造永久非零。
+
+### FG-RACTIVE-002：部分生产者来自NPC成员，而非飞弹append
+
+[6ceffc加入](feature-gaps/region-activity-20261108/6ceffc.asm) 在NPC成员操作后调用 [6d8688](feature-gaps/region-activity-20261108/6d8688.asm)，该getter只读NPC+1924字节；非零才调用5d6e20。[6cf0d2离开](feature-gaps/region-activity-20261108/6cf0d2.asm) 也按此字节决定5d6e60。不能仅凭它是玩家、kind5或可见对象就自行替代+1924生产者。
+
+这也不同于飞弹6cf16c只修改内嵌节点/计数的路径。新增飞弹成员不会自动证明region被持有。当前文档提供这些真实调用边，尚未恢复+1924来源、所有其他调用者、完整region循环或消息时机；下一接入需逐一闭合，而不是重写区域结构或跳过活动门。
+
+[6函数来源pin](feature-gaps/region-activity-20261108/SOURCE_PINS.json) 共2936字节与原ELF/FDE核验一致。仅静态审计，无激活、倒计时、销毁或原GS执行，证据已共享技能路线。
