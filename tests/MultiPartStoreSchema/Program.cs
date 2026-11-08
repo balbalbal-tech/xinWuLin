@@ -373,6 +373,51 @@ using(var reopened=NewOrdinaryCharacterDirectory.Open(directoryPath,multipartFac
 {
  var owner=reopened.Authenticate(management);var list=reopened.List(owner);using var game=reopened.OpenGameplay(owner,reopened.Select(owner,list.Revision,list.Rows[0].SlotId));Check(game.WorldSave.Aggregate.Read().MultiEquipment!.Locations[0]=="bag:0","tcp_committed_state_survives_directory_reopen");
 }
+var joinSample=new NewMultiPartSelectionJoin(1,NewMultiPartEquipmentProtocol.Mode,MultiPartEquipmentSessionFactory.IdentitySha256,new string('a',32));
+Check(NewMultiPartEquipmentProtocol.DecodeJoin(NewMultiPartEquipmentProtocol.EncodeJoin(joinSample))==joinSample,"join_request_roundtrip");
+foreach(var bad in new[]{joinSample with{Version=2},joinSample with{Mode="legacy"},joinSample with{SelectionId=""},joinSample with{SessionIdentity="short"}})Reject(()=>NewMultiPartEquipmentProtocol.EncodeJoin(bad),"join_invalid_request_shape");
+string joinJson=Encoding.UTF8.GetString(NewMultiPartEquipmentProtocol.EncodeJoin(joinSample));
+foreach(var bad in new[]{joinJson+" ",joinJson.Replace("\"version\":1","\"version\":1,\"version\":1"),joinJson.Replace("\"version\":1,",""),joinJson.Replace("\"version\":1","\"version\":1,\"accessToken\":\"not-allowed\"")})Reject(()=>NewMultiPartEquipmentProtocol.DecodeJoin(Encoding.UTF8.GetBytes(bad)),"join_strict_no_credential_or_ambiguous_fields");
+Reject(()=>NewMultiPartEquipmentProtocol.DecodeJoin(new byte[385]),"join_request_size_limit");
+foreach(var code in new[]{NewMultiPartJoinCode.Rejected,NewMultiPartJoinCode.OutcomeUnknown})
+{
+ var reply=new NewMultiPartSelectionJoinReply(1,NewMultiPartEquipmentProtocol.Mode,code,MultiPartEquipmentSessionFactory.IdentitySha256,null);Check(NewMultiPartEquipmentProtocol.DecodeJoinReply(NewMultiPartEquipmentProtocol.EncodeJoinReply(reply))==reply,"join_denial_roundtrip_"+code);
+}
+Reject(()=>NewMultiPartEquipmentProtocol.DecodeJoinReply(new byte[1537]),"join_reply_size_limit");
+using(var directory=NewOrdinaryCharacterDirectory.Open(directoryPath,multipartFactory))
+using(var timeout=new CancellationTokenSource(TimeSpan.FromSeconds(15)))
+{
+ var manager=directory.Authenticate(management);var list=directory.List(manager);var character=list.Rows[0];using var game=directory.OpenGameplay(manager,directory.Select(manager,list.Revision,character.SlotId));var save=game.WorldSave;
+ var listener=new TcpListener(IPAddress.Loopback,0);listener.Start();
+ try
+ {
+  using var client=new TcpClient();var acceptedTask=listener.AcceptTcpClientAsync(timeout.Token);await client.ConnectAsync(IPAddress.Loopback,((IPEndPoint)listener.LocalEndpoint).Port,timeout.Token);using var server=await acceptedTask;
+  using var clientStream=client.GetStream();using var serverStream=server.GetStream();var authorization=new NewOrdinaryCharacterSelectionAuthorization(directory,manager,game,serverStream,list,character);var gate=new object();int entries=0;
+  TrustedCombatContext live=new(save.Aggregate.Read().CharacterId,0,save.Aggregate.Read().Position,true);MapJournal? journal=null;WorldCombatCore? core=null;
+  MapJournal Enter(){entries++;var b=save.Aggregate.Read();var pos=b.Position with{MapEpoch=b.Position.MapEpoch+1,Revision=b.Position.Revision+1};live=new(b.CharacterId,save.ConnectionGeneration,pos,true);var geometry=new EnteredGeometry();journal=save.Aggregate.PrepareMapEntry(save.OwnerLease!,b,()=>live,geometry);var map=CombatMapRegistry.ForMap(registry,(uint)pos.MapId);core=WorldCombatCore.RestoreCommitted(map,b.CharacterId,pos.MapEpoch,journal,geometry);return journal;}
+  async Task<(MultiPartSelectedFrameRoute? Route,NewMultiPartSelectionJoinReply Reply)> Join(NewMultiPartSelectionJoin request)
+  {
+   var accepting=MultiPartSelectedFrameRoute.AcceptSelectedAsync(serverStream,save,authorization,gate,Enter,()=>live,()=>true,timeout.Token,()=>100);
+   await FrameCodec.WriteAsync(clientStream,NewMultiPartEquipmentTransport.Join,NewMultiPartEquipmentProtocol.EncodeJoin(request),timeout.Token);
+   var packet=await FrameCodec.ReadAsync(clientStream,timeout.Token);Check(packet?.Opcode==NewMultiPartEquipmentTransport.JoinReply,"wire_join_reply_opcode");return(await accepting,NewMultiPartEquipmentProtocol.DecodeJoinReply(packet!.Payload));
+  }
+  try
+  {
+   var wrongIdentity=await Join(joinSample with{SessionIdentity=new string('0',64),SelectionId=authorization.Result.SelectionId});Check(wrongIdentity.Route is null&&wrongIdentity.Reply.Code==NewMultiPartJoinCode.Rejected&&entries==0&&save.OwnerLease is null,"wire_join_identity_refusal_before_auth");
+   var wrongSelection=await Join(joinSample);Check(wrongSelection.Route is null&&wrongSelection.Reply.Code==NewMultiPartJoinCode.Rejected&&entries==0&&save.OwnerLease is null,"wire_join_selection_refusal_before_entry");
+   var accepted=await Join(joinSample with{SelectionId=authorization.Result.SelectionId});using var route=accepted.Route??throw new Exception("join did not create route");var state=accepted.Reply.State!;
+   Check(accepted.Reply.Code==NewMultiPartJoinCode.Accepted&&state.CharacterId==character.CharacterId&&state.Connection==save.ConnectionGeneration&&state.AggregateSha256==save.Aggregate.Read().AggregateSha256&&state.Equipment!.Location=="bag:0"&&entries==1,"wire_join_actual_auth_entry_snapshot");
+   var request=prepareWire with{StoreRevision=state.StoreRevision,AggregateSha256=state.AggregateSha256,InstanceId=state.Equipment!.InstanceId,Generation=state.Equipment.Generation};
+   async Task<NewMultiPartEquipmentReply> Exchange(NewMultiPartEquipmentRequest r){var processing=route.ProcessNextAsync(timeout.Token);await FrameCodec.WriteAsync(clientStream,NewMultiPartEquipmentTransport.Request,NewMultiPartEquipmentProtocol.Encode(r),timeout.Token);var packet=await FrameCodec.ReadAsync(clientStream,timeout.Token);Check(await processing&&packet?.Opcode==NewMultiPartEquipmentTransport.Reply,"joined_equipment_reply_opcode");return NewMultiPartEquipmentProtocol.DecodeReply(packet!.Payload);}
+   var prompt=await Exchange(request);var committed=await Exchange(confirmWire with{RequestId=2,Ticket=prompt.Ticket});Check(committed.Code==NewMultiPartReplyCode.Committed&&committed.State!.Location=="worn:2","wire_join_to_equipment_commit");
+   var repeatedJoin=route.ProcessNextAsync(timeout.Token);await FrameCodec.WriteAsync(clientStream,NewMultiPartEquipmentTransport.Join,NewMultiPartEquipmentProtocol.EncodeJoin(joinSample with{SelectionId=authorization.Result.SelectionId}),timeout.Token);
+   try{await repeatedJoin;throw new Exception("join accepted inside equipment lane");}catch(InvalidDataException){Check(true,"wire_join_cannot_reenter_established_lane");}
+   Reject(()=>NewMultiPartEquipmentProtocol.EncodeJoinReply(accepted.Reply with{State=state with{Equipment=state.Equipment! with{AggregateSha256=new string('0',64)}}}),"join_reply_rejects_mismatched_nested_root");
+  }
+  finally{core?.Dispose();journal?.Dispose();}
+ }
+ finally{listener.Stop();}
+}
 Console.WriteLine($"MULTIPART_STORE_SCHEMA PASS {checks}");
 
 sealed class MoveInjector(QuestStoreFaultPoint point):IQuestStoreFaultInjector
