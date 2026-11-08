@@ -1,0 +1,35 @@
+{
+  "scope": "Static target eligibility level cap source through manager ID mapping and metadata field30, distinct from field2c",
+  "source_provenance": "../missile-region-20261108/SOURCE_PINS.json",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x69e64c",
+      "end_exclusive": "0x69ea1b",
+      "file_offset": "0x29e64c",
+      "bytes": 975,
+      "sha256": "3170805569d53d65d978da86715eb400d60ebb9008456ac793189c7c4a286c19",
+      "fde_verified": true,
+      "evidence": "docs/feature-gaps/skill-target-relation-20261108/69e64c.asm"
+    },
+    {
+      "entry": "0x5d71b8",
+      "end_exclusive": "0x5d724f",
+      "file_offset": "0x1d71b8",
+      "bytes": 151,
+      "sha256": "bcc1397a8f9f1af5346044bd7bbcbf7c7eb3a234cf8e5013a253419d9e6e86e1",
+      "fde_verified": true,
+      "evidence": "docs/feature-gaps/skill-target-cap-source-20261108/5d71b8.asm"
+    },
+    {
+      "entry": "0x5d7476",
+      "end_exclusive": "0x5d74e8",
+      "file_offset": "0x1d7476",
+      "bytes": 114,
+      "sha256": "0a991e2a35cf86a5e04df6fd96b3feea9e13b172a3dff9049fa8142a68704897",
+      "fde_verified": true,
+      "evidence": "docs/feature-gaps/skill-target-cap-source-20261108/5d7476.asm"
+    }
+  ],
+  "status": "PASS"
+}

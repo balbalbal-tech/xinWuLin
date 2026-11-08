@@ -1223,3 +1223,21 @@ e26b34先判断对象+F0是否大于0，非正直接退出；仅正数进入条�
 这意味着扫描层关系筛选、此处技能目标资格、58ba7e中的精确关系8通知门是不同阶段，不能合并为一个“敌对”判断。后续有限接入需要保持各阶段原参数、重查时序与Unsupported边界；通过此门仍不证明AI已反击或接收已造成伤害。
 
 [两函数来源pin](feature-gaps/skill-target-relation-20261108/SOURCE_PINS.json) 共4855字节匹配原ELF与完整FDE。无原GS执行、运行代码修改或冻结入口调用，已同步技能路线。
+
+## 第五十九批：目标资格等级上限取manager记录+30，不取+2C
+
+### FG-TARGETCAP-001：补齐上一批未展开的等级查询
+
+完整 [5d71b8](feature-gaps/skill-target-cap-source-20261108/5d71b8.asm) 首先调用 [5d7476](feature-gaps/skill-target-cap-source-20261108/5d7476.asm) 将传入skill ID解析为内部索引；索引非正返回-1。正索引在manager+C8指向的记录区以0x4C步长访问：第三参数低byte非零读+30，为零读+2C。不是取两个值的min/max，也不按调用者传入等级夹紧。
+
+上一批69e64c明确以第三参数1调用，因此碰撞目标资格使用+30这一条路径；缺失ID或非正映射产生-1，会使其正等级比较失败。不能用“已加载skill对象”代替manager映射存在，也不能给缺失记录默认20让目标资格通过。
+
+5d7476对manager+108进行查找/终点比较，匹配时取节点+4，否则返回-1。该完整wrapper已保留，但容器helper与内存生命周期仍是独立前提；原wrapper没有本批NEW安全owner的容量校验，不能推断任意正索引可安全访问。
+
+### FG-TARGETCAP-002：可复用同一上限来源，但不要扩大有限701能力
+
+固定基线 [Recovered_Skill701ManagerInputs](../server/GS/NativeSkill701/Recovered_Skill701ManagerInputs.cs) 将MaxLevel记录到+2C、MaxExpandLevel记录到+30，并明确MaxExpand701仅允许701及其已验证映射。其字段区分与本批目标资格读取一致，给后续复用同一真实manager提供依据；这不授权把该有限API改名后声称支持任意技能，也不证明其他技能真实对象或战斗已接入。
+
+第58批保留的“尚不声称与其他manager门相同”现在可以收窄：这里已证明同一5d71b8的非零参数分支、原始记录区与+30读取。具体数据加载有效性、重复ID策略和实际owner仍须沿各实现验证，不能把两份独立快照因字段同名就当成同一权威状态。
+
+[三函数来源pin](feature-gaps/skill-target-cap-source-20261108/SOURCE_PINS.json) 共1240字节匹配原ELF与完整FDE。无原GS执行、任意技能激活或冻结入口修改，已同步技能路线。
