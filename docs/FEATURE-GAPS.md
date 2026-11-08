@@ -1133,3 +1133,21 @@ Add的+1F7C写入不能类推为Remove也会写；本次Remove完整函数没有
 固定基线 [FiniteWalkStep](../server/GS/WalkStep/FiniteWalkStep.cs) 在越出本region格范围时报告Unsupported，不执行这一跨区恢复尾部。这是明确的有限域，不应为了给飞弹提供“动态占用”而把其shadow结果或上述缺邻区恢复推断当真实现场更新。
 
 [两函数来源pin](feature-gaps/npc-move-restore-20261108/SOURCE_PINS.json) 共2077字节匹配原ELF与完整FDE。无原GS执行、运行链修改或构建；本批与技能路线共享，冻结入口保持不动。
+
+## 第五十四批：候选应用的下次frame写入早于效果接收
+
+### FG-APPLYENTRY-001：补齐完整函数，区分入口门与后续效果
+
+本批新增完整 [e25d96](feature-gaps/missile-apply-entry-20261108/e25d96.asm)，FDE为[e25d96,e26cbe)，保留旧PHASE3局部证据原样，不把“字节完整”冒称整函数业务语义已恢复。
+
+入口通过对象+30的skill虚槽+10查询selector0x1F，非零直接退出；随后对象+18或+19任一byte为0也直接退出。再以对象+4C调用4bb42e解析owner，空则退出。这四个早退均直接到函数尾，不经过后面的CC写入或F0清零。不能仅凭phase2、B4候选索引或已存在skill指针，就宣称进入效果接收。
+
+通过这些门后，e25e45读取有符号DWORD +C8，只有其大于0才在e25e79写+CC=global frame+C8；加法为32位结果，不是NEW UTC毫秒截止时间。C8非正不在此归零CC。这个写入位于候选遍历和58ba7e/5b4484调用之前，因此不能把CC前推当成伤害成功记录，也不应等到HP变化才替原函数更新它。
+
+### FG-APPLYENTRY-002：尾部清理与早退有不同状态后果
+
+正常尾部e26c8f把对象+F0写0，再返回；前述四个入口早退经e26ca2/e26ca5/e26ca8/e26cab跳过这次清零。完整体还包含条件外部调用与多处分支，本批不为F0或这些callee猜测装备/耐久业务名称，不把尾部清零泛化成所有退出路径的finally。
+
+前批已证明AI通知早于效果接收、接收返回0也可能有写入。本批新增的是更早的应用入口和调度状态边界：现代执行链若需要一个成功结果，必须分别记录入口拒绝、调度写入、候选选择、AI通知及实际效果，不以一个bool或统一回滚覆盖原顺序。
+
+[完整函数来源pin](feature-gaps/missile-apply-entry-20261108/SOURCE_PINS.json) 共3880字节匹配原ELF与完整FDE；原callee语义未全恢复，无GS执行、碰撞运行或构建。本证据已同步技能路线，未变动其实现。
