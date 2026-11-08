@@ -1,0 +1,17 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.01,
+  "peak_group_rss_kib": 299756,
+  "peak_process_rss_kib": 159604,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/BlueCastType15Gate/BlueCastType15Gate.csproj",
+    "-c",
+    "Release",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false"
+  ]
+}
