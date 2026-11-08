@@ -1,0 +1,53 @@
+{
+  "scope": "Static source comparison only; no buff, movement, combat, GS or GUI execution",
+  "target_commit": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+  "source_commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "verified_source_blobs": [
+    {
+      "path": "BuffDataInfo.cs",
+      "blob_sha": "bee3237031481ea3b02fde5c06875b260318a05e",
+      "bytes": 1810,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/BuffDataInfo.cs"
+    },
+    {
+      "path": "SyncBuffExtra.cs",
+      "blob_sha": "4970dcab8e921119bb7dd19b2b27e41787b13ff5",
+      "bytes": 108,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SyncBuffExtra.cs"
+    },
+    {
+      "path": "Unit.cs",
+      "blob_sha": "e30459dedfde20f00a4f7235e646b54f3b385311",
+      "bytes": 25740,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Unit.cs"
+    }
+  ],
+  "verified_from_packet_fields": [
+    "spellCasterGuid",
+    "spellInstGuid",
+    "spellID",
+    "spellLevel",
+    "effectIndex",
+    "isInAura",
+    "duration",
+    "surplustime",
+    "extraArgs"
+  ],
+  "verified_surplus_conversion": "RealServerTime + surplus / 1000",
+  "original_move_restriction_mask": 117512160,
+  "current_boundary_markers": {
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.cs": [
+      "117512160u",
+      "if (!CanUseLocalPath() || RepeatedPath is null) return;",
+      "OnePath?.Advance(seconds)"
+    ],
+    "docs/mobile-dynamic-aura-gate/REPORT.md": [
+      "no server producer",
+      "single86 writes with no broadcast"
+    ],
+    "docs/mobile-active-aura-pause/REPORT.md": [
+      "no newly restored periodic48 producer"
+    ]
+  },
+  "status": "PASS"
+}

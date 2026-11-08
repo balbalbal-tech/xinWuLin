@@ -362,3 +362,29 @@
 当前 [练习冷却说明](mobile-combat-cooldown/README.md) 明确是NEW共享冷却，未恢复原198/199、加速或储能；[七技能来源边界](mobile-blade-cooldown/SOURCE_BOUNDARY.md) 与 [Host政策](mobile-blade-cooldown/HOST.md) 明确1500–8000毫秒是NEW测试分档，原CastInterval时间单位未由该证据确定，取消保留截止时间、MP消耗与冷重启UTC政策也有独立定义。不能把原客户端毫秒计算套到GS CastInterval作未经证明的转换，也不能因修好HUD倒计时就宣称原储能机制完成。
 
 本批 [施法/冷却静态证据](feature-gaps/cast-cooldown-boundaries-20261108.json) 核验3份来源blob、187/189布局、储能修正字段、空快速入口及ClearAll范围，并核对当前有限消费者与NEW声明。未施法、中断、操纵时钟、编译或执行GS/GUI。
+
+## 第十五批：Buff身份、时钟与移动限制
+
+与技能路线确认无重叠；仅记录Buff/状态效果接入所需边界，不添加服务器效果生产者或改移动/AI。
+
+### FG-BUFF-001：Buff不能只以技能ID标识
+
+原 [BuffDataInfo.FromPacket](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/BuffDataInfo.cs) 依次读取施法者GUID、施法实例GUID、技能ID、等级、effectIndex、isInAura、duration、surplustime及extraArgs；再按技能和等级取得effectIndex对应效果。移植时只保存spellID会丢失施法来源、实例、等级与效果位区别；本批不据此直接规定服务器叠加/覆盖唯一键。
+
+同一类另有fAttrMultiple、nBuffCount及描述参数等字段，但它们不在这个FromPacket方法的上述读取序列内。[SyncBuffExtra](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SyncBuffExtra.cs) 列出AttrMultiple、DescArgs、DescExtraArgs、ChainAroundDamage等类别，不证明任意附加串可直接执行成伤害或属性修改。关闭条件须追踪完整增删/更新分发、附加参数格式和服务器效果拥有者，不能凭字段名发明倍率或层数规则。
+
+### FG-BUFF-002：时长、剩余时长与到期值不能混用
+
+BuffDataInfo.FromPacket先将收到的surplustime复制到durationOld；SetSurplusTime却把surplus/1000加到AppTime.RealServerTime后赋给surplustime。可见同名字段在这一更新方法后承载服务器时间基准下的到期值，不能一律当原始毫秒剩余值。只读到duration也不证明永久效果、离线计时或刷新覆盖规则。
+
+关闭条件应核对每个调用阶段实际时间单位、整数截断和时钟基准，以及增删、重连和重新创建时的生命期。不要把冷却的本地realtimeSinceStartup或NEW UTC截止时间无条件复用到Buff，也不要仅凭图标倒计时归零执行服务器属性回滚。
+
+### FG-BUFF-003：aura13移动门不是完整Buff系统
+
+原 [Unit.IsOutOfMove/UpdateTurnAndMove](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Unit.cs) 每次读取属性13的117512160掩码，受限即返回，不调用路径UpdateTurn/UpdateMove；该分支没有清路或完成回调。当前 [MobileBootstrapClient](../client/Networking/MobileBootstrap/MobileBootstrapClient.cs) 的AdvanceOnePath/AdvanceRepeated同样先查CanUseLocalPath，保持已有暂停边界，不应为新控制效果强行变成停止并伪造49。
+
+[动态aura门报告](mobile-dynamic-aura-gate/REPORT.md) 仅证明有限self84/86属性13接收/应用；其报告明确86不通知，但仍影响后续读取，不新增Buff执行、视觉或服务器生产者。[活动路径暂停报告](mobile-active-aura-pause/REPORT.md) 另明确限制解除后可继续保留路线，原周期48生产者并未因此恢复。这些是历史有限证据，本批未重跑。
+
+后续技能/怪物控制效果应分别补服务器施加/移除、实例与目标生命周期、权威移动限制和表现同步。客户端能消费aura13不证明怪物技能已能施加定身，也不能从“没有属性通知”推断状态未变。
+
+本批 [Buff静态证据](feature-gaps/buff-boundaries-20261108.json) 核验3份来源blob、基础读取字段、时钟转换及原/现路径暂停边界。未施加或驱散Buff、运行移动、战斗、GS或GUI。
