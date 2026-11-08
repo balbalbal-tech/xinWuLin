@@ -1,0 +1,217 @@
+{
+  "repository": "balbalbal-tech/jian2Code",
+  "commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "filesVerified": 2022,
+  "sourceBytes": 7138864,
+  "creatureSpawnHits": [
+    {
+      "path": "AutoPath.cs",
+      "blob": "11ceca40b5208c964094cb7e09bd0f36686837e4",
+      "line": 91,
+      "text": "List<CreatureSpawn> list = new List<CreatureSpawn>();"
+    },
+    {
+      "path": "AutoPath.cs",
+      "blob": "11ceca40b5208c964094cb7e09bd0f36686837e4",
+      "line": 92,
+      "text": "foreach (CreatureSpawn value in DBMgr.Instance.tblCreatureSpawn.GetHashTable().Values)"
+    },
+    {
+      "path": "AutoPath.cs",
+      "blob": "11ceca40b5208c964094cb7e09bd0f36686837e4",
+      "line": 100,
+      "text": "RunMoveToCreatureSpawn(list[index].spawnId);"
+    },
+    {
+      "path": "AutoPath.cs",
+      "blob": "11ceca40b5208c964094cb7e09bd0f36686837e4",
+      "line": 103,
+      "text": "public void RunMoveToCreatureSpawn(uint spawnId)"
+    },
+    {
+      "path": "AutoPath.cs",
+      "blob": "11ceca40b5208c964094cb7e09bd0f36686837e4",
+      "line": 107,
+      "text": "CreatureSpawn entry = DBMgr.Instance.tblCreatureSpawn.GetEntry(spawnId);"
+    },
+    {
+      "path": "CreatureSpawn.cs",
+      "blob": "95b25885643bab7f53f2c1bc450003ad53d6dc7b",
+      "line": 1,
+      "text": "public class CreatureSpawn : BinaryHelper.ISerializable"
+    },
+    {
+      "path": "CreatureSpawn.cs",
+      "blob": "95b25885643bab7f53f2c1bc450003ad53d6dc7b",
+      "line": 59,
+      "text": "return \"creature_spawn\";"
+    },
+    {
+      "path": "DBMgr.cs",
+      "blob": "aaa15ce8b0856d33f694045d2fdcf96cb904abfe",
+      "line": 70,
+      "text": "public CTableCache<CreatureSpawn> tblCreatureSpawn;"
+    },
+    {
+      "path": "DBMgr.cs",
+      "blob": "aaa15ce8b0856d33f694045d2fdcf96cb904abfe",
+      "line": 540,
+      "text": "LoadDBTable(ref tblCreatureSpawn);"
+    },
+    {
+      "path": "DataManager.cs",
+      "blob": "7747f2b7208aaa8b29835fb9ec9fb8d357dd9495",
+      "line": 1093,
+      "text": "QuestObjType.NPC => TextMgr.GetCharName(DBMgr.Instance.tblCreatureSpawn.GetEntry(objID).entry),"
+    },
+    {
+      "path": "DataManager.cs",
+      "blob": "7747f2b7208aaa8b29835fb9ec9fb8d357dd9495",
+      "line": 1105,
+      "text": "QuestObjType.NPC => TextMgr.GetMapName(DBMgr.Instance.tblCreatureSpawn.GetEntry(objID).map_id),"
+    },
+    {
+      "path": "HyperlinkHelper.cs",
+      "blob": "1dfbbd4384de582f7982591ed8728d02c01a367f",
+      "line": 241,
+      "text": "AutoPath.Instance.RunMoveToCreatureSpawn(result3);"
+    },
+    {
+      "path": "MiniMapForm.cs",
+      "blob": "da6cf6c0bb1c74087d198ac13d6d3beecdce91ac",
+      "line": 89,
+      "text": "private List<CreatureSpawn> m_StaticCreatureList = new List<CreatureSpawn>();"
+    },
+    {
+      "path": "MiniMapForm.cs",
+      "blob": "da6cf6c0bb1c74087d198ac13d6d3beecdce91ac",
+      "line": 649,
+      "text": "foreach (KeyValuePair<ulong, CreatureSpawn> item in DBMgr.Instance.tblCreatureSpawn.GetHashTable())"
+    },
+    {
+      "path": "MiniMapForm.cs",
+      "blob": "da6cf6c0bb1c74087d198ac13d6d3beecdce91ac",
+      "line": 651,
+      "text": "CreatureSpawn value = item.Value;"
+    },
+    {
+      "path": "MiniMapForm.cs",
+      "blob": "da6cf6c0bb1c74087d198ac13d6d3beecdce91ac",
+      "line": 663,
+      "text": "private GameObject CreateCreatureObject(CharPrototype charProto, CreatureSpawn cSpawn)"
+    },
+    {
+      "path": "QuestListRecommendSlot.cs",
+      "blob": "e9ddd6104f8f2e0410daf021c738008f0131c935",
+      "line": 20,
+      "text": "num = DBMgr.Instance.tblCreatureSpawn.GetEntry(num).entry;"
+    },
+    {
+      "path": "QuestLog.cs",
+      "blob": "93bfbcbec5bedb7b4a2dd156d9c29757354ab027",
+      "line": 739,
+      "text": "CreatureSpawn entry = DBMgr.Instance.tblCreatureSpawn.GetEntry(m_pQuestProto.questVerifier.objID);"
+    },
+    {
+      "path": "RoleMapForm.cs",
+      "blob": "cb53b325bb1d00a6d5a1ceee1c00778f788cfac5",
+      "line": 70,
+      "text": "private List<CreatureSpawn> mStaticCreatureList;"
+    },
+    {
+      "path": "RoleMapForm.cs",
+      "blob": "cb53b325bb1d00a6d5a1ceee1c00778f788cfac5",
+      "line": 231,
+      "text": "foreach (KeyValuePair<ulong, CreatureSpawn> item in DBMgr.Instance.tblCreatureSpawn.GetHashTable())"
+    },
+    {
+      "path": "RoleMapForm.cs",
+      "blob": "cb53b325bb1d00a6d5a1ceee1c00778f788cfac5",
+      "line": 233,
+      "text": "CreatureSpawn value = item.Value;"
+    },
+    {
+      "path": "RoleMapForm.cs",
+      "blob": "cb53b325bb1d00a6d5a1ceee1c00778f788cfac5",
+      "line": 244,
+      "text": "foreach (CreatureSpawn mStaticCreature in mStaticCreatureList)"
+    },
+    {
+      "path": "RoleMapForm.cs",
+      "blob": "cb53b325bb1d00a6d5a1ceee1c00778f788cfac5",
+      "line": 423,
+      "text": "foreach (KeyValuePair<ulong, CreatureSpawn> item in DBMgr.Instance.tblCreatureSpawn.GetHashTable())"
+    },
+    {
+      "path": "RoleMapForm.cs",
+      "blob": "cb53b325bb1d00a6d5a1ceee1c00778f788cfac5",
+      "line": 425,
+      "text": "CreatureSpawn value = item.Value;"
+    },
+    {
+      "path": "RoleMapForm.cs",
+      "blob": "cb53b325bb1d00a6d5a1ceee1c00778f788cfac5",
+      "line": 452,
+      "text": "private GameObject CreateCreatureObject(CharPrototype charProto, CreatureSpawn cSpawn)"
+    },
+    {
+      "path": "RoleMapForm.cs",
+      "blob": "cb53b325bb1d00a6d5a1ceee1c00778f788cfac5",
+      "line": 1236,
+      "text": "CreatureSpawn creatureSpawn = mStaticCreatureList.Find((CreatureSpawn b) => b.spawnId == data.spawnId);"
+    },
+    {
+      "path": "RoleMapForm.cs",
+      "blob": "cb53b325bb1d00a6d5a1ceee1c00778f788cfac5",
+      "line": 1253,
+      "text": "CreatureSpawn creatureSpawn = mStaticCreatureList.Find((CreatureSpawn b) => b.spawnId == data.Value.spawnId);"
+    },
+    {
+      "path": "RoleMapForm.cs",
+      "blob": "cb53b325bb1d00a6d5a1ceee1c00778f788cfac5",
+      "line": 1279,
+      "text": "foreach (KeyValuePair<ulong, CreatureSpawn> item in DBMgr.Instance.tblCreatureSpawn.GetHashTable())"
+    },
+    {
+      "path": "RoleMapForm.cs",
+      "blob": "cb53b325bb1d00a6d5a1ceee1c00778f788cfac5",
+      "line": 1326,
+      "text": "foreach (KeyValuePair<ulong, CreatureSpawn> item2 in DBMgr.Instance.tblCreatureSpawn.GetHashTable())"
+    },
+    {
+      "path": "RoleMapForm.cs",
+      "blob": "cb53b325bb1d00a6d5a1ceee1c00778f788cfac5",
+      "line": 1348,
+      "text": "CreatureSpawn creatureSpawn = mStaticCreatureList.Find((CreatureSpawn b) => b.spawnId == data.spawnId);"
+    },
+    {
+      "path": "RoleMapForm.cs",
+      "blob": "cb53b325bb1d00a6d5a1ceee1c00778f788cfac5",
+      "line": 1870,
+      "text": "mStaticCreatureList = new List<CreatureSpawn>();"
+    },
+    {
+      "path": "RoleTaskCanGetTaskSlot.cs",
+      "blob": "b796b997a7c54463745decbdfeadf774ffab82fa",
+      "line": 20,
+      "text": "num = DBMgr.Instance.tblCreatureSpawn.GetEntry(num).entry;"
+    }
+  ],
+  "directDotOHits": [
+    {
+      "path": "GameSessionHandler.cs",
+      "blob": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0",
+      "line": 1022,
+      "text": "pck.Read(out obstacle.o);"
+    },
+    {
+      "path": "TempObstacle.cs",
+      "blob": "c4ea7b191e26b5534943701f70a07665b54e275b",
+      "line": 142,
+      "text": "val.transform.rotation = Quaternion.Euler(0f, rotate + obstacle.o, 0f);"
+    }
+  ],
+  "limitation": "Lexical reference audit, not proof against reflection or external server code. Obstacle.o is not CreatureSpawn.o.",
+  "spawnDirectionProducerEstablished": false,
+  "mapOpened": false
+}
