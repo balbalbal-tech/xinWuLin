@@ -3,9 +3,10 @@ using System.Net.Sockets;
 using Jianxia2.Shared;
 using Jianxia2.Shared.ConfiguredWorld;
 using Jianxia2.BusinessHost.ConfiguredWorld;
+using Jianxia2.BusinessHost.SourceItems;
 internal static class GatewayChecks
 {
- internal static async Task Run(NewCombinedCharacterWorldRootFactory factory,NewMultiPartCharacterWorldRootFactory old15,string parent)
+ internal static async Task Run(NewCombinedCharacterWorldRootFactory factory,NewMultiPartCharacterWorldRootFactory old15,string parent,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population)
  {
   string credential=new('a',64);using var stop=new CancellationTokenSource(TimeSpan.FromSeconds(25));
   using(var denyDirectory=NewOrdinaryCharacterDirectory.CreateFresh(Path.Combine(parent,"denials"),factory,credential))
@@ -80,8 +81,21 @@ internal static class GatewayChecks
       using var selected=await serving??throw new Exception("selection_missing");
       var save=selected.Game.WorldSave;var before=save.Aggregate.Read();
       if(!selectedReply.Accepted||selectedReply.Selection!=selected.Authorization.Result||!save.Aggregate.IsCombinedGuideEquipmentProfile||save.OwnerLease is not null)throw new Exception("selection_not_actual_unentered_root");
-      if(!save.AuthorizeDirectorySelection(selected.Authorization,server.GetStream(),selectedReply.Selection!.SelectionId,"")||save.AuthorizeDirectorySelection(selected.Authorization,server.GetStream(),selectedReply.Selection.SelectionId,"")||save.Aggregate.Read().AggregateSha256!=before.AggregateSha256)throw new Exception("selection_authorization_not_once");
-      Console.WriteLine("PASS actual_tcp_selection_one_shot_root_authorization_no_fake_map_join");
+      var position=save.Position with{MapEpoch=save.Position.MapEpoch+1,Revision=save.Position.Revision+1};bool active=true;object gate=new();
+      void Reject(Action action){try{action();}catch(InvalidOperationException){return;}throw new Exception("map_entry_negative_accepted");}
+      Reject(()=>CombinedMapEntrySession.Enter(server.GetStream(),save,selected.Authorization,selectedReply.Selection!.SelectionId,MultiPartEquipmentSessionFactory.IdentitySha256,gate,catalog,population,()=>position,()=>active));
+      if(save.OwnerLease is not null||save.Aggregate.Read().AggregateSha256!=before.AggregateSha256)throw new Exception("wrong_identity_consumed_authority");
+      Reject(()=>CombinedMapEntrySession.Enter(server.GetStream(),save,selected.Authorization,selectedReply.Selection!.SelectionId,CombinedMapEntrySession.IdentitySha256,gate,catalog,population,()=>position with{X=position.X+1},()=>active));
+      if(save.OwnerLease is not null)throw new Exception("wrong_pose_consumed_authority");
+      using var entered=CombinedMapEntrySession.Enter(server.GetStream(),save,selected.Authorization,selectedReply.Selection!.SelectionId,CombinedMapEntrySession.IdentitySha256,gate,catalog,population,()=>position,()=>active);
+      var current=entered.ReadCurrent();
+      if(current.StoreRevision<=before.StoreRevision||current.ConnectionGeneration!=save.ConnectionGeneration||current.Position!=NewConfiguredQuest1201Save.Stored(position)||!current.Maps.ContainsKey((uint)position.ClientMapId))throw new Exception("entry_not_committed_actual_map");
+      if(current.TotalExperience!=before.TotalExperience||XinWuLin.GenericNewQuest.Policy.Hash(current.MultiEquipment)!=XinWuLin.GenericNewQuest.Policy.Hash(before.MultiEquipment)||XinWuLin.GenericNewQuest.Policy.Hash(current.ReviewedGuides1267)!=XinWuLin.GenericNewQuest.Policy.Hash(before.ReviewedGuides1267))throw new Exception("entry_changed_gameplay_partitions");
+      if(save.AuthorizeDirectorySelection(selected.Authorization,server.GetStream(),selectedReply.Selection.SelectionId,""))throw new Exception("selection_replayed");
+      position=position with{X=position.X+1};Reject(()=>entered.ReadCurrent());position=save.Position;Reject(()=>entered.ReadCurrent());
+      active=false;Reject(()=>entered.ReadCurrent());active=true;
+      entered.Dispose();Reject(()=>entered.ReadCurrent());
+      Console.WriteLine("PASS actual_tcp_selection_actual_map_session_committed_owner_pose_lifetime");
       Console.WriteLine("PASS actual_gateway_create_replay_and_outcome_single_character");
      }
     }

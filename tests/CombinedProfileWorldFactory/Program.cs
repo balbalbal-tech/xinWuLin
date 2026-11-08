@@ -57,6 +57,6 @@ Bad(()=>{using var wrong=NewOrdinaryCharacterDirectory.Open(account,old15);},"ol
 string badReview=Path.Combine(root,"bad-review.json");File.WriteAllText(badReview,"{}");Bad(()=>_=new NewCombinedCharacterWorldRootFactory(catalog,25,policy,registry,population.IdentitySha256,startup.NpcSource.IdentitySha256,startup,badReview),"wrong_reviewed_source_rejected");
 Directory.CreateDirectory(Path.Combine(root,"gateway"));
 Directory.CreateDirectory(Path.Combine(root,"old15-gateway"));
-await GatewayChecks.Run(factory,old15,Path.Combine(root,"gateway"));
+await GatewayChecks.Run(factory,old15,Path.Combine(root,"gateway"),catalog,population);
 await NativeLobbyCreationChecks.Run(old15,Path.Combine(root,"old15-gateway"));
 Console.WriteLine($"COMBINED_WORLD_FACTORY {checks} PASS; actual factories, WorldSave, Store and Directory; no gameplay route enabled");
