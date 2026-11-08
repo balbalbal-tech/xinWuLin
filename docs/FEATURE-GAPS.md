@@ -3226,3 +3226,16 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - b2f974保留旧对象4d48bc结果，调用b3e1b8后重新b2f6ac解析，新对象非空才读取4b9edc索引。旧新数值不同且旧值正则先删旧；新值正则调用b364fc添加，但不检查其返回值就返回1。不能把此路径改成事务性替换、失败回滚，或复用b2f7f6添加失败召回规则。
 
 差距结论：原事件1消费的四槽集合已有明确业务增删来源，但map缺项构造、召唤/召回内部及世界对象生命周期仍未闭合。全局639F0/639F4基数初始化仍未知；本节不提供猜测常量或完整运行恢复结论。证据已共享技能路线，未执行原GS或修改冻结入口。
+
+## 198. 60a824两项全局基数的真实初始化：Main Walk/Run与+28子对象
+
+证据：[两个完整FDE9275字节](feature-gaps/attribute-refresh-base-settings-20261108/SOURCE_PINS.json)、[原配置来源](feature-gaps/attribute-refresh-base-settings-20261108/RESOURCE_PIN.json)、[原ELF字符串](feature-gaps/attribute-refresh-base-settings-20261108/STRINGS.json)。本节解决194至197标记未知的基数来源，但不宣称当前Host已经运行原加载器。
+
+- 启动调用者4affe1内4b0b77从GOT1e8e4c8取得g_GlobalVariable，4b0b7e明确把global+28h传给4c77e8。后者保存this，不能把this相对位移直接当全局位移。
+- 4c78d4使用原字符串`\settings\player\player_setting.ini`调用f56b28；智能句柄检查为假时4c7900直接跳4c7e5b，跳过Walk/Run读取。加载失败不是“把两项写8”的证据。
+- 句柄有效时4c7923取this+639C8作为输出地址，读取[Main] Walk，default参数8；4c7962取this+639CC，读取[Main] Run，同样default8。两者通过INI对象vslot50完成，调用本身返回值未在这里检查。28h+639C8=639F0、28h+639CC=639F4，恰与60a824及5ad3f6实际读取对应。
+- 固定gs提交中的原配置977字节，blob ca6cc4d142ec05e42b1287c4857b6dca71f17cc0，经Git blob和SHA256核验，原GBK/CRLF保存。[Main]明确Walk=5、Run=14。因此在该固定配置实际成功读取条件下，global639F0为5、639F4为14；不能使用default8替代真实源值。
+- 此处仅闭合实际调用者、偏移、路径、节/键与原配置值。INI通用解析器的全部失败/转换行为、当前进程是否装载此版本及之后是否重载，不能由文本投影证明。对尚未执行加载链的有限组件，应明确“固定源配置绑定”而非声称live global状态。
+- 相邻this+639E8是另一组数组，按global+28映射到不同地址；其reputationlevellimit.txt加载不能误作Walk/Run初始化。此前仅扫描绝对639F0/F4位移会漏掉本子对象写入，现以实际caller的this调整闭合，不以字段邻近或名称猜测。
+
+差距结论：技能线现在可从固定原资源获得5/14并按60a824原公式验证，保留配置成功与运行时生命周期边界。实际宠物集合与事件依赖仍按196/197逐项恢复，不把基数来源闭合当成完整战斗或Host接入。
