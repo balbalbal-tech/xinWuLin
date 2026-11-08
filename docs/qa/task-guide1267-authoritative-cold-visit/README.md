@@ -1,0 +1,13 @@
+# 1267 authoritative cross-root cold replay
+
+Depends on `a7aa4bd1d1139ec80caaa4b57c1776c95fec90af` and its real committed historical source reader.
+
+`NewGuide1267ColdVisit.Read` opens the existing independent visit directory exclusively, accepts exactly00/01/02 plus its existing lease, requires canonical bytes and the exact original source binding/profile, then checks the immutable record chain. Each source reference is resolved through the actual Store owner/current CAS and authenticated historical root reader. No sidecar-provided position is trusted.
+
+Genesis and Accept must share the exact source root. Accept rechecks real historical publisher contact, native segment clearance, level and source admission. Visit must preserve all source fields except actual movement revision/position/root hash, and replays the complete Core transition against the real historical3D landmark observation. The result is the old acknowledged Ready aggregate, not a capability or a connection-rebound executable session.
+
+Tests compile all production Store and GenericQuestCore source and the actual three Online adapters. They run the normal career3 factory, birth-map entry, native timed navigation, original1207 receipt70, actual10+20 manual levels,1267 page acknowledgements and original landmark8 visit. After disposing live owners, the real factory cold-opens the source, and the independent journal replays to the exact acknowledged Ready state. Repeated cold reads grant no reward. Negative fixtures preserve original bytes and test altered serialization plus a fully rehashed sidecar substituting the real publisher root for the landmark root; the latter must fail the3D/source-floor gate, not merely a serialization check.
+
+This is actual cross-root cold evidence recovery, not a complete playable task session. The sidecar record format has no durable page-ACK transcript, so cold replay validates the committed Accept rather than independently reconstructing each ACK. Recovery does not rebind old connection/epoch capabilities. Submit,650 reward-ledger publication, subsequent1268 and atomic cross-store recovery are still absent. No full Host/Client build or protected TCP retry is performed; no existing old-save/profile changes.
+
+Result:57 checks passed. Full Store/Core/adapters component build completed in9.78 seconds with zero warnings/errors; actual task flow plus closed-owner cold replay completed in33.83 seconds, peak558672KiB. Original120s/1024MiB group/768MiB process guard did not trigger. Shared Store test project now references the current complete Core project so the new recovery adapter and Store decode execute the same reviewed Core assembly, not two conflicting versions.
