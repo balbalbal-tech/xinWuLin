@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName><NoWarn>CS0436</NoWarn></PropertyGroup><ItemGroup>
+<Compile Include="obj/ServerParse.cs"/>
+<Compile Include="../../server-business/Online/New_ConfiguredWorldCatalog.cs"/>
+<Compile Include="../../shared/New_ConfiguredMapSourceContracts.cs"/>
+<Compile Include="../../client/Business/New_ConfiguredWorldLaunchOptions.cs"/>
+<Compile Include="../../client/Business/New_ConfiguredWorldClientInputs.cs"/>
+<Reference Include="$(ClientAssemblyDirectory)/Jianxia2.Client.dll"/>
+<Reference Include="$(ClientAssemblyDirectory)/Jianxia2.Shared.dll"/>
+<Reference Include="$(ClientAssemblyDirectory)/MobileAttributeProtocol.dll"/>
+<Reference Include="$(ClientAssemblyDirectory)/MobileWorldProtocol.dll"/>
+<Reference Include="$(HostAssemblyDirectory)/*.dll" Exclude="$(HostAssemblyDirectory)/All31MonsterRegistry.dll;$(HostAssemblyDirectory)/Jianxia2.Shared.dll;$(HostAssemblyDirectory)/MobileAttributeProtocol.dll;$(HostAssemblyDirectory)/MobileWorldProtocol.dll"/>
+<Reference Include="GodotSharp"><HintPath>$(GodotSharp)</HintPath></Reference>
+</ItemGroup></Project>

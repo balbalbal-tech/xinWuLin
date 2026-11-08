@@ -314,7 +314,7 @@ public partial class NewConfiguredWorldMain:Node
         {
             candidate.AddChild(new WorldEnvironment{Environment=new Godot.Environment{BackgroundMode=Godot.Environment.BGMode.Color,BackgroundColor=new Color("203c3c"),AmbientLightSource=Godot.Environment.AmbientSource.Color,AmbientLightColor=Colors.White,AmbientLightEnergy=1}});
             string? expectedNavigationIdentity=null;
-            if(options.All31CombatEnabled&&!navigationIdentities.TryGetValue(row.ClientMapId,out expectedNavigationIdentity))throw new InvalidDataException("configured_world_navigation_identity_missing");
+            if((options.All31CombatEnabled||options.SourceContracts is not null)&&!navigationIdentities.TryGetValue(row.ClientMapId,out expectedNavigationIdentity))throw new InvalidDataException("configured_world_navigation_identity_missing");
             var loader=new MapLoader();candidate.AddChild(loader);if(row.ExperimentalNavigation is not null)loader.LoadConfiguredWorldRoadMap(row,configuration.Profile,configuration.UnityRevision,options.NavigationUse,expectedNavigationIdentity);else loader.LoadConfiguredWorldMap(row.ResourceDirectory+"/map.json",expectedNavigationIdentity);
             loader.ResetConfiguredRoadPresentation(position.X,position.Z);
             var avatar=new ActorView();candidate.AddChild(avatar);if(options.SourceMotionEnabled||options.All31MotionEnabled)avatar.InitializeNewWorldMotionHero(1,OrdinaryHeroDisplayName,Colors.White);else avatar.Initialize(1,OrdinaryHeroDisplayName,TrainingAssets.Model,Colors.White);ConfigureHeroMotion(avatar,loader.UsesExperimentalPointRoad);avatar.UpdateState(loader.RenderConfiguredActorPosition(position.X,position.Z),false,PlayerHealthHeroDead,true);

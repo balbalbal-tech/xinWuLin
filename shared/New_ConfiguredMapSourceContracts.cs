@@ -6,6 +6,7 @@ namespace Jianxia2.Shared.ConfiguredWorld;
 /// <summary>Explicit opt-in source association, never map availability or original travel permission.</summary>
 public sealed class NewConfiguredMapSourceContracts
 {
+ public const string LaunchOption="--configured-world-source-contract";
  public const string Policy="NEW-explicit-map-source-contract-v1";
  public const string OriginalTeleportPolicy="ORIGINAL-worlddb-teleport-point-v1";
  public const string SchemaRevision="10997606fbcb870f23762487239e6a5fa9f7db72";
@@ -20,6 +21,14 @@ public sealed class NewConfiguredMapSourceContracts
  public string IdentitySha256{get;}
  private NewConfiguredMapSourceContracts(MapSource source,string identity){this.source=source;IdentitySha256=identity;}
  /// <summary>Explicit local snapshot for either process. Never discovers or creates a contract.</summary>
+ public static string? LaunchSelection(IReadOnlyDictionary<string,string> options)
+ {
+  if(!options.TryGetValue(LaunchOption,out var path))return null;
+  var allowed=new HashSet<string>(StringComparer.Ordinal){LaunchOption,"--configured-world-profile","--configured-world-config","--configured-world-assets","--configured-world-population","--configured-world-token-file","--configured-world-start-map","--data-dir","--port",NewConfiguredWorldNavigationUseParser.Option};
+  if(options.Keys.Any(k=>!allowed.Contains(k))||NewConfiguredWorldNavigationUseParser.Parse(options.GetValueOrDefault(NewConfiguredWorldNavigationUseParser.Option))!=NewConfiguredWorldNavigationUse.NativeOnly)throw Bad("launch_native_only");
+  if(!Path.IsPathFullyQualified(path))throw Bad("absolute_path_required");
+  return Path.GetFullPath(path);
+ }
  public static NewConfiguredMapSourceContracts Load(string path)
  {
   if(!Path.IsPathFullyQualified(path))throw Bad("absolute_path_required");
