@@ -9,18 +9,30 @@ aggregate decoding, owner lease/CAS checks, commit-chain and recovery machinery 
 unchanged. Existing profiles12/13/14 keep their selectors and omit the new nullable
 partition completely. Cross-profile opens and implicit migration are rejected.
 
-## Deliberately bounded first step
+## Explicit second step: source-bound issuance
 
-The new multiEquipment partition has version1, revision0 and empty instance/location
-arrays. It is a **bootstrap profile, not playable multi-part equipment**. No grant,
-import, source qualification, equip/unequip, network or UI entrypoint exists. All
-nonempty ownership/location arrays and all other partition revisions reject.
-Every new-profile historical aggregate is checked against this invariant; ordinary
-world commits preserve the actual current partition. Therefore the only permitted
-ownership transition in this phase is empty→empty. This does not claim general
-multi-item conservation or integrate the earlier candidate planner into the Store.
-A future version must add source-bound issuance and location receipts explicitly;
-it cannot silently populate this bootstrap schema.
+Fresh stores still start with partition version1/revision0, empty arrays and no
+instance. The server-only ClaimMultiPartTrainingWeapon method explicitly advances
+to version2/revision1. It issues exactly one training weapon through the real
+NewOwnedTrainingWeaponPolicy (original weapon tuple0/5/29, pinned source row and
+reconstructed stats), registers the full 64-hex-character ID at bag:0 and records
+an owner/root-bound receipt. Its NEW claim policy is distinct from legacy training
+inventory/effect rules. This is a temporary once-per-character grant rule, not an
+original GS reward claim. No arbitrary item or location can be supplied by callers.
+
+Authenticated lease, live-player and expected-root checks run under the actual
+Store lock. Retired leases, stale roots, invalid/replayed IDs and second grants fail.
+The durable commit changes only the independent partition and Store revision;
+legacy inventory and training equipment remain untouched. History validation
+requires exact empty genesis, the one authorized source-bound transition, or exact
+partition preservation. Reopening verifies original source instance integrity and
+location/identity conservation. Existing version1 files open without being rewritten;
+only the explicit claim advances them. This is not a general multi-slot system.
+
+No protocol/UI caller is added. A future Host route must separately validate reward
+or NPC capability before invoking this server-only method. Equip/unequip, combat
+effects, general inventory spending/trade and arbitrary multi-item issuance remain
+unimplemented. The earlier candidate location planner is not connected to Store.
 
 The real aggregate decoder still rejects duplicate JSON properties, unknown fields,
 wrong schema/profile/marker identity and bad content hashes. Old profiles reject
@@ -35,7 +47,7 @@ only the original project's existing dependency DLLs. The test process reference
 that newly built assembly and the existing Host dependency metadata; it does NOT
 run the old Store implementation or rebuild/start the Host. No fake Store classes.
 
-31 checks passed: real create/schema15; strict empty ownership; retired lease and
+51 checks passed (including the original 31): real create/schema15; strict empty ownership; retired lease and
 stale root rejection; real durable world update preserving partition; byte-identical
 reopen; history verification; fresh-directory and cross-profile rejection; semantic
 forgeries of instance/location/revision/version/missing partition or required revision/unknown or duplicate
@@ -44,10 +56,16 @@ migration; new builds creating/updating/reopening old12/13/14 without adding the
 field. Malformed recovery tests rehash only independent test copies' final aggregate
 and commit so rejection reaches semantic validation, never edits a real player's save.
 
-Original guard120s/group1024/process768MiB: exit0,bounded_failure=null,7.78s;
-peak group418576/process247784KiB. First test-engineering attempt failed GenerateDepsFile
-because a broad DLL reference pulled the old Store assembly transitively into its
-own replacement build; fixed to the eight direct dependencies from the real csproj.
+Additional checks cover real source-bound claim, lease/CAS/replay/once-only rejection,
+old-profile refusal, full-ID/location conservation, unchanged unrelated partitions,
+actual durable update and cold reopen, and semantic owner/source/location/duplicate
+instance/rollback forgery rejection.
+
+Original guard120s/group1024/process768MiB: exit0,bounded_failure=null,5.01s;
+peak group418988/process248268KiB. First issuance test run compiled successfully and
+reached the unrelated-update assertion, but the test compared ImmutableArray-backed
+records by reference-sensitive equality after decoding. Fixed the test to compare
+serialized partition values; no production weakening or runtime-protection change.
 No resource or permission denial occurred and no protection was relaxed.
 
 Run: dotnet run --project tests/MultiPartStoreSchema/Test.csproj
@@ -57,3 +75,6 @@ Run: dotnet run --project tests/MultiPartStoreSchema/Test.csproj
 
 Parent e70e56ccfdfdc24f5c773d08501dc0b300519f4b. No full Host/Client build, native UI,
 TCP integration or legacy-player migration. Frozen candidates untouched.
+
+Branch: dot/multipart-source-claim-20261108, stacked on schema15 bootstrap 1c1ff23b4.
+Full Host/Client build, native UI and end-to-end player protocol were not run.

@@ -66,10 +66,35 @@ foreach(int schema in new[]{12,13,14})
  using(var store=CreateOld())
  {
   var before=store.Read();var owner=store.BindAuthenticatedOwner(before.CharacterId);
+  Reject(()=>store.ClaimMultiPartTrainingWeapon(owner,before,new string('c',32)),"old_profile_cannot_claim_"+schema);
   _=store.UpdateWorld(owner,before,before.Position with{Revision=before.Position.Revision+1});raw=store.ReadCommittedBytes();using var document=JsonDocument.Parse(raw);
   Check(document.RootElement.GetProperty("schemaVersion").GetInt32()==schema&&!document.RootElement.TryGetProperty("multiEquipment",out _),"old_schema_write_omits_new_field_"+schema);
  }
  using(var store=OpenOld())Check(store.ReadCommittedBytes().SequenceEqual(raw)&&store.Read().MultiEquipment is null,"old_schema_reopen_unchanged_"+schema);
  Reject(()=>{using var store=Open(legacy);},"no_implicit_old_profile_import_"+schema);
 }
+// Explicit v1->v2 issuance uses the real compiled Store, with no imported item or legacy inventory delta.
+path=Path.Combine(work,"claim15");byte[] claimedBytes;string issued;
+using(var store=Create(path))
+{
+ var before=store.Read();var retired=store.BindAuthenticatedOwner(before.CharacterId);var lease=store.BindAuthenticatedOwner(before.CharacterId);
+ Reject(()=>store.ClaimMultiPartTrainingWeapon(retired,before,new string('a',32)),"claim_retired_lease");
+ Reject(()=>store.ClaimMultiPartTrainingWeapon(lease,before,"invalid"),"claim_invalid_operation");
+ Check(store.Read().StoreRevision==0,"failed_claim_no_write");
+ var after=store.ClaimMultiPartTrainingWeapon(lease,before,new string('a',32));var p=after.MultiEquipment!;issued=p.Instance!.InstanceId;
+ Check(p.Version==2&&p.Revision==1&&p.Instances.Length==1&&p.Instances[0]==issued&&issued.Length==64&&p.Locations.SequenceEqual(new[]{"bag:0"}),"real_claim_registers_one_full_identity_and_location");
+ XinWuLin.All31Combat.NewOwnedTrainingWeaponPolicy.Validate(p.Instance,after.CharacterId,p.Claim!.ReceiptSha256);Check(true,"source_row_stats_owner_claim_validated");
+ Check(after.StoreRevision==1&&after.Inventory.IsEmpty&&after.Equipment is null&&after.Position==before.Position,"claim_no_legacy_inventory_or_world_mutation");
+ Reject(()=>store.ClaimMultiPartTrainingWeapon(lease,before,new string('b',32)),"claim_stale_cas");
+ Reject(()=>store.ClaimMultiPartTrainingWeapon(lease,after,new string('a',32)),"claim_replay");
+ Reject(()=>store.ClaimMultiPartTrainingWeapon(lease,after,new string('b',32)),"claim_duplicate_new_operation");
+ var moved=store.UpdateWorld(lease,after,after.Position with{Revision=after.Position.Revision+1});
+ Check(JsonSerializer.Serialize(moved.MultiEquipment)==JsonSerializer.Serialize(p)&&moved.Inventory.IsEmpty,"unrelated_commit_preserves_ownership");claimedBytes=store.ReadCommittedBytes();
+}
+using(var store=Open(path)){Check(store.ReadCommittedBytes().SequenceEqual(claimedBytes)&&store.Read().MultiEquipment!.Instances[0]==issued,"claimed_cold_reopen_exact_bytes");store.VerifyHistoryBytes();Check(true,"claim_history_verified");}
+Corrupt("claim-owner",raw=>{var a=JsonNode.Parse(raw)!;a["multiEquipment"]!["instance"]!["characterId"]="foreign";return a.ToJsonString();});
+Corrupt("claim-location",raw=>{var a=JsonNode.Parse(raw)!;a["multiEquipment"]!["locations"]=new JsonArray("worn:2");return a.ToJsonString();});
+Corrupt("claim-duplicate-instance",raw=>{var a=JsonNode.Parse(raw)!;a["multiEquipment"]!["instances"]=new JsonArray(issued,issued);return a.ToJsonString();});
+Corrupt("claim-source",raw=>{var a=JsonNode.Parse(raw)!;a["multiEquipment"]!["instance"]!["sourceRowSha256"]=new string('0',64);return a.ToJsonString();});
+Corrupt("claim-revert",raw=>{var a=JsonNode.Parse(raw)!;a["multiEquipment"]=JsonNode.Parse("{\"version\":1,\"revision\":0,\"instances\":[],\"locations\":[]}");return a.ToJsonString();});
 Console.WriteLine($"MULTIPART_STORE_SCHEMA PASS {checks}");
