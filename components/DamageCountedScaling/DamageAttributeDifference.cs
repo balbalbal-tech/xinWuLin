@@ -3,6 +3,7 @@ public sealed partial class DamageCountedScaling
 {
     public bool DifferenceStarted { get; private set; }
     public bool DifferenceCompleted { get; private set; }
+    public int? EffectId { get; private set; }
     public int? DifferenceSum { get; private set; }
     // Contiguous continuation from the counted-scaling endpoint, with the same amount.
     public void ContinueAt5ca2e9(int effectId, Func<int,int> sourceAttribute,
@@ -11,6 +12,7 @@ public sealed partial class DamageCountedScaling
         if (!Completed || Faulted || DifferenceStarted)
             throw new InvalidOperationException("Difference stage requires completed counted scaling once.");
         DifferenceStarted = true;
+        EffectId = effectId;
         try
         {
             if (effectId is 10 or 12 or 13)
