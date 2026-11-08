@@ -24,6 +24,28 @@ public partial class NewConfiguredNpcReadView
         if (hadFocus && !buttons.Any(b => b == GetViewport().GuiGetFocusOwner())) _keyboardClose?.GrabFocus();
     }
 
+    // Local reading only. These keys never change the server page or invoke a choice.
+    public override void _UnhandledKeyInput(InputEvent input)
+    {
+        if (!_model.IsOpen || input is not InputEventKey { Pressed: true } key ||
+            key.CtrlPressed || key.AltPressed || key.MetaPressed || key.ShiftPressed ||
+            key.Keycode is not (Key.Pageup or Key.Pagedown or Key.Home or Key.End) ||
+            GetViewport().GuiGetFocusOwner() is not { } focused || !IsAncestorOf(focused) ||
+            _textScroll is not { } scroll || !GodotObject.IsInstanceValid(scroll) ||
+            scroll.IsQueuedForDeletion() || !scroll.IsInsideTree() || !IsAncestorOf(scroll)) return;
+        GetViewport().SetInputAsHandled();
+        scroll.RefreshBounds();
+        if (!_model.IsOpen || !ReferenceEquals(_textScroll, scroll) || !GodotObject.IsInstanceValid(scroll) || scroll.IsQueuedForDeletion() || !IsAncestorOf(scroll)) return;
+        float page = Math.Max(1, scroll.Size.Y * .8f);
+        scroll.SetOffset(key.Keycode switch
+        {
+            Key.Home => 0,
+            Key.End => scroll.Maximum,
+            Key.Pageup => scroll.Offset - page,
+            _ => scroll.Offset + page
+        });
+    }
+
     private void RevealKeyboardChoice(Button button)
     {
         if (Input.IsMouseButtonPressed(MouseButton.Left) || _optionsScroll is not { } scroll || !GodotObject.IsInstanceValid(scroll) ||

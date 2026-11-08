@@ -63,6 +63,7 @@ public partial class NewConfiguredNpcReadView : Control
             var rich = panel.SetRichText("$connectLbl", _model.Body + (testEntries is {Count:>0} ? "\n\nNEW · 已支持的测试入口\n以下为客户端快捷入口，不是原NPC功能。\n派生等级须另行确认；余额不足时服务器拒绝。不是一键60。训练装备仅新模式独立核验与确认，不在此源菜单领取；不提供药品。" : ""), "NpcName", "PlayerName")
                 ?? throw new InvalidDataException("NEW NPC original dialogue label is unavailable.");
             rich.Name = "NewNpcReadBody";
+            rich.TooltipText = "NEW：菜单持有键盘焦点时，PageUp/PageDown滚动正文，Home/End到正文首尾；不翻服务端页，不执行任务。";
             Rect2 original = panel.PanelClip(grid) ?? throw new InvalidDataException("NEW NPC original clip is unavailable.");
             float rowHeight = panel.GridCell(grid).Y;
             if (rowHeight <= 0) throw new InvalidDataException("NEW NPC original row height is invalid.");
