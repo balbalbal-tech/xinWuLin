@@ -1,0 +1,15 @@
+# Schema16 equipment under the shared root CAS
+
+Depends on 339242603617ff4727f458fe1640de0e0c57f103. The equipment lane owns the separate optional schema16 MapJoin and service integration. This change owns only Store operations and validation; it does not expose a player protocol, authorize arbitrary rewards, or change schema15's public admission.
+
+New explicit APIs are ClaimCombinedTrainingWeapon, EquipCombinedTrainingWeapon and UnequipCombinedTrainingWeapon. They require the actual schema16 owner lease, current root CAS, living player and an entered MapJournal owner. The original Claim/Equip/UnequipMultiPartTrainingWeapon APIs still reject schema16. CombinedEquipmentOperationsPolicySha256 pins the existing combined manifest, original claim/move policies, live map-owner requirement, preservation contract and no-effects rule. A future service must explicitly authorize this capability; a generic root lifecycle identity is insufficient.
+
+The immutable root now permits the existing v2 claimed/v3 moved MultiEquipment forms in schema16. The same source instance-generation and receipt rules are reused without altering old policy hashes. One claim creates one full source-backed instance in bag:0. Equip/unequip move exactly that instance to worn:2 and back, with generation/ownership, unique operation and bounded movement history checks. Actual historical root validation replays each equipment transition and rejects changes to any other root field. ReviewedGuide1267/1268, GenericRoot, prior reward and upgrade receipts cannot change in an equipment transaction.
+
+This is a temporary NEW training rule: named careers 1/2/3 may use this one training weapon, no original-class qualification claim is made and equipment has no combat effect. No general loot, original weapon proficiency, multi-slot catalog, combat modifier, original inventory migration or implicit task reward is enabled. Issuance is server-only and still requires an authorized reward/training action at the Host boundary.
+
+The test uses actual Store/Core/native navigation to complete 1267 and reach 1268 Ready, then performs real claim/equip/unequip. It tests old15 API rejection on16, map-owner requirement, stale root, wrong generation/instance, repeats, unchanged task namespaces and spending, exact cold item/receipt restoration and a subsequent genuine level upgrade that preserves equipment. Existing schema14/15/bootstrap regressions are also run separately. No Host/Client build or full gameplay UI is claimed. No protected timeout is retried and no old directory is changed.
+
+## Results
+
+Actual complete Store/Core source build passed with 0 warnings and 0 errors in 8.78 seconds. The real task-and-equipment sequence passed 86 checks in 35.09 seconds. Existing schema14/schema15/schema16 bootstrap compatibility passed 45 checks after a 3.26-second build and 3.26-second run. All four unchanged 120-second / 1024-MiB-group / 768-MiB-process guard results exited 0 with no bounded failure. The 86 formal dependency hashes were verified before building. No Host/Client or wire/UI test is implied.

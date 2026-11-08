@@ -59,12 +59,18 @@ public sealed partial class FreshCombatQuestStore
     }
     // Server-only issuance. Host must authorize the reward/NPC capability before invoking;
     // there is intentionally no player wire command or UI route in this slice.
-    public CombatQuestSnapshot ClaimMultiPartTrainingWeapon(AggregateLease owner,CombatQuestSnapshot expected,string operationId)
+    public static string CombinedEquipmentOperationsPolicySha256=>G.Policy.Hash(new{Version="NEW-combined-equipment-live-map-cas-v1",Manifest=CombinedGuideEquipmentManifestSha256,Claim=MultiPartClaimPolicySha256,Move=MultiPartMovePolicySha256,Scope="schema16-live-authenticated-map-owner",Preservation="all-other-root-fields",Effects="none"});
+    public CombatQuestSnapshot ClaimCombinedTrainingWeapon(AggregateLease owner,CombatQuestSnapshot expected,string operationId)=>ClaimMultiPartWeapon(owner,expected,operationId,true);
+    public CombatQuestSnapshot EquipCombinedTrainingWeapon(AggregateLease owner,CombatQuestSnapshot expected,string operationId,string instanceId,int generation)=>MoveMultiPartTrainingWeapon(owner,expected,operationId,instanceId,generation,true,true);
+    public CombatQuestSnapshot UnequipCombinedTrainingWeapon(AggregateLease owner,CombatQuestSnapshot expected,string operationId,string instanceId,int generation)=>MoveMultiPartTrainingWeapon(owner,expected,operationId,instanceId,generation,false,true);
+    public CombatQuestSnapshot ClaimMultiPartTrainingWeapon(AggregateLease owner,CombatQuestSnapshot expected,string operationId)=>ClaimMultiPartWeapon(owner,expected,operationId,false);
+    private CombatQuestSnapshot ClaimMultiPartWeapon(AggregateLease owner,CombatQuestSnapshot expected,string operationId,bool combined)
     {
         lock(gate)
         {
             RequireLease(owner);CheckExpected(expected);
-            if(!IsMultiPartEquipmentProfile||current.PlayerLife?.Hp is not >0||current.MultiEquipment is not {Version:1,Revision:0}||!Id(operationId))throw Conflict("multipart_equipment_claim_scope");
+            if(!(combined?IsCombinedGuideEquipmentProfile:IsMultiPartEquipmentProfile)||current.PlayerLife?.Hp is not >0||current.MultiEquipment is not {Version:1,Revision:0}||!Id(operationId))throw Conflict("multipart_equipment_claim_scope");
+            if(combined)_=RequireGenericMapOwner(owner);
             var op=new TrainingEquipmentOperation(operationId,"MultiClaim",current.CharacterId,checked(current.StoreRevision+1),current.AggregateSha256,MultiPartClaimPolicySha256,"");
             op=op with{ReceiptSha256=EquipmentReceiptHash(op)};
             var instance=NewOwnedTrainingWeaponPolicy.Create(current.CharacterId,op.ReceiptSha256,BinaryPrimitives.ReadUInt32LittleEndian(RandomNumberGenerator.GetBytes(4)),checked((uint)submitClock.GetUtcNow().ToUnixTimeSeconds()));
@@ -74,13 +80,14 @@ public sealed partial class FreshCombatQuestStore
     }
     public CombatQuestSnapshot EquipMultiPartTrainingWeapon(AggregateLease owner,CombatQuestSnapshot expected,string operationId,string instanceId,int generation)=>MoveMultiPartTrainingWeapon(owner,expected,operationId,instanceId,generation,true);
     public CombatQuestSnapshot UnequipMultiPartTrainingWeapon(AggregateLease owner,CombatQuestSnapshot expected,string operationId,string instanceId,int generation)=>MoveMultiPartTrainingWeapon(owner,expected,operationId,instanceId,generation,false);
-    private CombatQuestSnapshot MoveMultiPartTrainingWeapon(AggregateLease owner,CombatQuestSnapshot expected,string operationId,string instanceId,int generation,bool equip)
+    private CombatQuestSnapshot MoveMultiPartTrainingWeapon(AggregateLease owner,CombatQuestSnapshot expected,string operationId,string instanceId,int generation,bool equip,bool combined=false)
     {
         lock(gate)
         {
             RequireLease(owner);CheckExpected(expected);
             var p=current.MultiEquipment;
-            if(!IsMultiPartEquipmentProfile||current.PlayerLife?.Hp is not >0||p?.Instance is not{} instance||p.Claim is null||instance.InstanceId!=instanceId||instance.Generation!=generation||!Id(operationId)||operationId==p.Claim.OperationId||p.Locations[0]!=(equip?"bag:0":"worn:2"))throw Conflict("multipart_equipment_move_scope");
+            if(!(combined?IsCombinedGuideEquipmentProfile:IsMultiPartEquipmentProfile)||current.PlayerLife?.Hp is not >0||p?.Instance is not{} instance||p.Claim is null||instance.InstanceId!=instanceId||instance.Generation!=generation||!Id(operationId)||operationId==p.Claim.OperationId||p.Locations[0]!=(equip?"bag:0":"worn:2"))throw Conflict("multipart_equipment_move_scope");
+            if(combined)_=RequireGenericMapOwner(owner);
             NewOwnedTrainingWeaponPolicy.Validate(instance,current.CharacterId,p.Claim.ReceiptSha256);
             var moves=p.Moves??ImmutableArray<TrainingEquipmentOperation>.Empty;
             if(moves.Length>=MaximumTrainingEquipmentOperations||moves.Any(o=>o.OperationId==operationId))throw Conflict("multipart_equipment_move_replay_or_budget");
@@ -90,7 +97,7 @@ public sealed partial class FreshCombatQuestStore
     }
     private static void ValidateMultiPartEquipmentTransition(Aggregate? before,Aggregate after)
     {
-        ValidateMultiPartEquipmentShape(after);if(after.Profile!=MultiPartEquipmentProfile)return;
+        ValidateMultiPartEquipmentShape(after);if(after.Profile is not(MultiPartEquipmentProfile or CombinedGuideEquipmentProfile))return;
         if(before is null){if(after.StoreRevision!=0||!Bytes(after.MultiEquipment).AsSpan().SequenceEqual(Bytes(MultiPartEquipmentPartition.Fresh)))throw Conflict("multipart_equipment_genesis");return;}
         if(before.CharacterId!=after.CharacterId||before.Profile!=after.Profile||after.StoreRevision!=before.StoreRevision+1)throw Conflict("multipart_equipment_history_scope");
         if(Bytes(before.MultiEquipment).AsSpan().SequenceEqual(Bytes(after.MultiEquipment)))return;
@@ -109,7 +116,7 @@ public sealed partial class FreshCombatQuestStore
     }
     private static void ValidateMultiPartEquipmentHistory(string directory,Marker marker)
     {
-        if(marker.Profile!=MultiPartEquipmentProfile)return;
+        if(marker.Profile is not(MultiPartEquipmentProfile or CombinedGuideEquipmentProfile))return;
         Aggregate? previous=null;
         foreach(var path in Directory.EnumerateFiles(directory).Where(p=>CommitPattern.IsMatch(Path.GetFileName(p))).Order(StringComparer.Ordinal))
         {
