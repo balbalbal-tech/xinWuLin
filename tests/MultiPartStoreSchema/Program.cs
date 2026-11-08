@@ -191,6 +191,44 @@ using(var store=Create(wirePath))
  var worn=service.Confirm(confirm.RequestId,confirm.Ticket);Check(worn.MultiEquipment!.Locations[0]=="worn:2"&&worn.MultiEquipment.Instance==root.MultiEquipment.Instance,"decoded_request_to_real_service_to_store");
 }
 using(var reopened=Open(wirePath))Check(reopened.Read().MultiEquipment!.Locations[0]=="worn:2","decoded_service_cold_reopen");
+var sampleView=new NewMultiPartEquipmentView(1,new string('a',64),new string('b',64),1,"bag:0",new string('c',64));
+var preparedReply=new NewMultiPartEquipmentReply(1,NewMultiPartEquipmentProtocol.Mode,1,NewMultiPartReplyCode.Prepared,Guid.NewGuid(),10000,sampleView);
+foreach(var code in Enum.GetValues<NewMultiPartReplyCode>())
+{
+ var reply=code==NewMultiPartReplyCode.Prepared?preparedReply:preparedReply with{Code=code,Ticket=Guid.Empty,LifetimeMilliseconds=0,State=code==NewMultiPartReplyCode.Committed?sampleView:null};
+ Check(NewMultiPartEquipmentProtocol.DecodeReply(NewMultiPartEquipmentProtocol.EncodeReply(reply))==reply,"reply_roundtrip_"+code);
+}
+foreach(var bad in new[]{preparedReply with{Code=(NewMultiPartReplyCode)99},preparedReply with{Ticket=Guid.Empty},preparedReply with{LifetimeMilliseconds=9999},preparedReply with{State=null},preparedReply with{State=sampleView with{Location="worn:0"}},preparedReply with{State=sampleView with{InstanceId="short"}},preparedReply with{Code=NewMultiPartReplyCode.Rejected},preparedReply with{Version=2},preparedReply with{State=sampleView with{ReceiptSha256=""}}})
+ Reject(()=>NewMultiPartEquipmentProtocol.EncodeReply(bad),"reply_invalid_shape");
+string replyJson=Encoding.UTF8.GetString(NewMultiPartEquipmentProtocol.EncodeReply(preparedReply));
+foreach(var bad in new[]{replyJson+" ",replyJson.Replace("\"version\":1","\"version\":1,\"version\":1"),replyJson.Replace("\"version\":1,",""),replyJson.Replace("\"generation\":1","\"generation\":1,\"secret\":true")})
+ Reject(()=>NewMultiPartEquipmentProtocol.DecodeReply(Encoding.UTF8.GetBytes(bad)),"reply_ambiguous_json");
+Reject(()=>NewMultiPartEquipmentProtocol.DecodeReply(new byte[1025]),"reply_byte_limit");
+string framePath=Path.Combine(work,"frame-service");
+using(var store=Create(framePath))
+{
+ var b=store.Read();var lease=store.BindAuthenticatedOwner(b.CharacterId);var root=store.ClaimMultiPartTrainingWeapon(lease,b,new string('a',32));
+ using var service=new MultiPartEquipmentService(new object(),store,lease,()=>true,()=>100);
+ NewMultiPartEquipmentReply Send(NewMultiPartEquipmentRequest r)=>NewMultiPartEquipmentProtocol.DecodeReply(service.HandleFrame(NewMultiPartEquipmentProtocol.Encode(r)));
+ var req=prepareWire with{StoreRevision=root.StoreRevision,AggregateSha256=root.AggregateSha256,InstanceId=root.MultiEquipment!.Instance!.InstanceId};
+ var prepared=Send(req);Check(prepared.Code==NewMultiPartReplyCode.Prepared&&prepared.State!.Location=="bag:0"&&store.Read().StoreRevision==root.StoreRevision,"frame_prepare_reply_no_mutation");
+ var committed=Send(confirmWire with{RequestId=2,Ticket=prepared.Ticket});Check(committed.Code==NewMultiPartReplyCode.Committed&&committed.State!.Location=="worn:2"&&committed.State.AggregateSha256==store.Read().AggregateSha256,"frame_confirm_reply_actual_root");
+ var replay=Send(confirmWire with{RequestId=3,Ticket=prepared.Ticket});Check(replay.Code==NewMultiPartReplyCode.Rejected&&replay.State is null,"frame_replay_no_success_or_state_leak");
+ var cancel=confirmWire with{RequestId=4,Operation=NewMultiPartOperation.Cancel,Ticket=Guid.Empty};Check(Send(cancel).Code==NewMultiPartReplyCode.Cancelled,"frame_cancel_reply");Check(Send(cancel).Code==NewMultiPartReplyCode.Rejected,"frame_cancel_sequence_replay");
+}
+string unknownPath=Path.Combine(work,"frame-unknown");
+using(var seed=Create(unknownPath)){var b=seed.Read();seed.ClaimMultiPartTrainingWeapon(seed.BindAuthenticatedOwner(b.CharacterId),b,new string('a',32));}
+var frameInjector=new MoveInjector(QuestStoreFaultPoint.AfterCommitPublish);
+using(var store=FreshCombatQuestStore.OpenMultiPartEquipmentGeneric(unknownPath,policy,registry,deployment,creation,frameInjector))
+{
+ var b=store.Read();var owner=store.BindAuthenticatedOwner(b.CharacterId);using var service=new MultiPartEquipmentService(new object(),store,owner,()=>true,()=>100);
+ var req=prepareWire with{StoreRevision=b.StoreRevision,AggregateSha256=b.AggregateSha256,InstanceId=b.MultiEquipment!.Instance!.InstanceId};
+ var prepared=NewMultiPartEquipmentProtocol.DecodeReply(service.HandleFrame(NewMultiPartEquipmentProtocol.Encode(req)));frameInjector.Armed=true;
+ var response=NewMultiPartEquipmentProtocol.DecodeReply(service.HandleFrame(NewMultiPartEquipmentProtocol.Encode(confirmWire with{RequestId=2,Ticket=prepared.Ticket})));
+ Check(response.Code==NewMultiPartReplyCode.OutcomeUnknown&&response.State is null&&response.Ticket==Guid.Empty,"frame_postpublish_failure_not_reported_as_rejection_or_success");
+ var retry=NewMultiPartEquipmentProtocol.DecodeReply(service.HandleFrame(NewMultiPartEquipmentProtocol.Encode(req with{RequestId=3})));Check(retry.Code==NewMultiPartReplyCode.OutcomeUnknown&&store.IsFaulted,"frame_unknown_latched_no_retry");
+}
+using(var recovered=Open(unknownPath))Check(recovered.Read().MultiEquipment!.Locations[0]=="worn:2","frame_unknown_recovery_whole_committed_state");
 Console.WriteLine($"MULTIPART_STORE_SCHEMA PASS {checks}");
 
 sealed class MoveInjector(QuestStoreFaultPoint point):IQuestStoreFaultInjector

@@ -78,8 +78,7 @@ shared/New_MultiPartEquipmentProtocol.cs defines a distinct version1 mode for
 schema15 Prepare/Confirm/Cancel. It deliberately declares no TCP opcode, does not
 reuse schema14 opcode63065, and has no Claim command or client-supplied owner.
 Transport wiring must select the service from an authenticated connection, never
-from client identity fields. Reply serialization, state discovery, startup selection
-and route registration are still unimplemented.
+from client identity fields. State discovery, startup selection and top-level route registration remain unimplemented.
 
 The canonical JSON encoder/decoder limits requests to768 bytes and requires all
 fields. Prepare accepts only Equip/Unequip with expected root, full lowercase
@@ -92,7 +91,34 @@ Clients must use the shared encoder, not pretty-printed or reordered JSON.
 The isolated test compiles this actual shared source and actual service source,
 round-trips all request variants, rejects malformed/ambiguous inputs, then decodes
 a request and invokes the real service and Store, including durable cold reopen.
-The mapping is explicit test wiring, NOT a production TCP dispatcher or network test.
+The earlier typed mapping remains tested. HandleFrame now provides the actual service
+byte boundary below; this is still NOT a top-level TCP dispatcher or network test.
+
+## Strict replies and actual byte-facing service entry
+
+New_MultiPartEquipmentReply provides canonical replies bounded to1024 bytes, with
+five closed codes: Prepared, Committed, Cancelled, Rejected and OutcomeUnknown.
+Only Prepared carries a nonempty ticket and exact10000ms lifetime. Prepared and
+Committed require a strict state view with current root hash/revision, full instance,
+generation, bounded location and latest receipt hash. Other replies contain no
+state, ticket or lifetime. Unknown/missing/duplicate fields and noncanonical input
+reject just as in the request codec.
+
+MultiPartEquipmentService.HandleFrame is now actual production source that decodes
+a frame, invokes the existing prepared service under the shared host lock, and
+encodes the resulting reply. Cancel also checks session activity and request sequence.
+Malformed input throws before dispatch, rather than reflecting untrusted request IDs.
+Expected denials carry no raw exception text or state. A faulted Store, or failure
+after a successful commit while producing its reply, returns OutcomeUnknown and
+closes the service. It must not retry or claim the transaction did not happen.
+
+The test performs encoded Prepare→decoded Prepared→encoded Confirm→decoded Committed
+against the real Store; tests replay, cancellation and strict reply validation. A
+real AfterCommitPublish fault verifies OutcomeUnknown, no retry, and cold reopening
+the complete committed worn state. Top-level routing is still intentionally absent:
+adding an opcode alone cannot safely select a schema15 owner, since current normal
+WorldSave/character-directory startup pins schema14. That integration requires an
+explicit new profile selector and authenticated service lifecycle, not opcode reuse.
 
 The real aggregate decoder still rejects duplicate JSON properties, unknown fields,
 wrong schema/profile/marker identity and bad content hashes. Old profiles reject
@@ -107,7 +133,7 @@ only the original project's existing dependency DLLs. The test process reference
 that newly built assembly and the existing Host dependency metadata; it does NOT
 run the old Store implementation or rebuild/start the Host. No fake Store classes.
 
-148 checks passed (including the original 122): real create/schema15; strict empty ownership; retired lease and
+175 checks passed (including the original 148): real create/schema15; strict empty ownership; retired lease and
 stale root rejection; real durable world update preserving partition; byte-identical
 reopen; history verification; fresh-directory and cross-profile rejection; semantic
 forgeries of instance/location/revision/version/missing partition or required revision/unknown or duplicate
@@ -134,9 +160,9 @@ wrong or consumed ticket, exact expiry boundary, cancellation, intervening durab
 commit, sequence replay, actual equip/unequip, confirmation replay, connection
 retirement, final real Store lease recheck, dispose and cold-reopen conservation.
 
-Original guard120s/group1024/process768MiB: exit0,bounded_failure=null,8.28s;
-peak group426392/process252492KiB. All actual Store sources plus actual Host service
-and shared request codec compiled and all148 checks passed in one run. No protection changed and no full Host/Client started.
+Original guard120s/group1024/process768MiB: exit0,bounded_failure=null,8.52s;
+peak group403884/process230812KiB. All actual Store sources plus actual Host service
+and shared request/reply codecs compiled and all175 checks passed in one run. No protection changed and no full Host/Client started.
 
 Run: dotnet run --project tests/MultiPartStoreSchema/Test.csproj
 -p:UseSharedCompilation=false -p:BuildInParallel=false
@@ -146,5 +172,5 @@ Run: dotnet run --project tests/MultiPartStoreSchema/Test.csproj
 Parent e70e56ccfdfdc24f5c773d08501dc0b300519f4b. No full Host/Client build, native UI,
 TCP integration or legacy-player migration. Frozen candidates untouched.
 
-Branch: dot/multipart-request-codec-20261108, stacked on service 018681604.
+Branch: dot/multipart-reply-service-20261108, stacked on request codec c5b590342.
 Full Host/Client build, native UI and end-to-end player protocol were not run.

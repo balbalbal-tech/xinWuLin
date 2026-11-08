@@ -13,7 +13,7 @@ public sealed record NewMultiPartEquipmentRequest(
 
 // New unregistered schema15 request contract. No opcode reuse, client identity claims
 // or reward issuance. Transport must bind it to the authenticated server-side session.
-public static class NewMultiPartEquipmentProtocol
+public static partial class NewMultiPartEquipmentProtocol
 {
  public const int Version=1,MaximumRequestBytes=768;
  public const string Mode="NEW-multipart-owned-movement-v1";
