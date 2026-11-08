@@ -1,0 +1,53 @@
+{
+  "tableSha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "nativeExecuted": false,
+  "rows": [
+    {
+      "ID": 38,
+      "FormerSkillID": 35876,
+      "SpecialStateLimit": 0,
+      "ConsumerTenBitCandidates": [
+        36,
+        35,
+        0
+      ]
+    },
+    {
+      "ID": 39,
+      "FormerSkillID": 35876,
+      "SpecialStateLimit": 0,
+      "ConsumerTenBitCandidates": [
+        36,
+        35,
+        0
+      ]
+    },
+    {
+      "ID": 42,
+      "FormerSkillID": 38951,
+      "SpecialStateLimit": 0,
+      "ConsumerTenBitCandidates": [
+        39,
+        38,
+        0
+      ]
+    }
+  ],
+  "ranges": [
+    {
+      "name": "stateAndWindow",
+      "start": "0x6a1a22",
+      "endExclusive": "0x6a1c6d",
+      "bytes": 587,
+      "sha256": "79041c50a95cc0892f3a003077e52638b04e9d5b227ff7549b9d3a31dc00cc18"
+    },
+    {
+      "name": "formerProducer",
+      "start": "0x6a5d4c",
+      "endExclusive": "0x6a5d83",
+      "bytes": 55,
+      "sha256": "f1769e18a15400c886b81ebc8c921516b5a1ae2db47e07d8105daa46e67a58e9"
+    }
+  ]
+}
