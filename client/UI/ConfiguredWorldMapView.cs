@@ -254,14 +254,16 @@ public partial class ConfiguredWorldMapView : Control
             // does not promote a route preview into a movement/travel intent.
             if (_routesOnly && (!ExperimentalMapAllowed(map.Id) || map.Id != _state.CurrentMapId &&
                 (!_experimentalPortalWalk || catalog.PreviewPortalRoute(_state.CurrentMapId, map.Id, _experimentalMapSet) is not { Count: > 0 }))) continue;
-            var button = Ui.Button((map.Id == _state.CurrentMapId ? "● " : "") + map.Name + "  [" + map.Id + "]",
+            var button = WorldMapRouteButton.Create((map.Id == _state.CurrentMapId ? "● " : "") + map.Name + "  [" + map.Id + "]",
                 () => { if (Current(generation) && rowsGeneration == _mapRowsGeneration) SelectDetail(map.Id, detailQuery); }, new(214, 40));
             button.Disabled=!ExperimentalMapAllowed(map.Id);
             button.Name = "WorldMapSelect_" + map.Id; button.Alignment = HorizontalAlignment.Left;
             button.ClipText = true; button.TooltipText = button.Disabled?_experimentalMapReason:map.Name + " · " + Availability(map.Availability); button.AddThemeFontSizeOverride("font_size", 18);
             // NEW read-only route text only; retain the existing item, input and layout.
             if(!button.Disabled&&map.Id!=_state.CurrentMapId)
-                button.TooltipText+="\n\n"+catalog.DescribePortalRoute(_state.CurrentMapId,map.Id,_experimentalPortalWalk,_experimentalMapSet,_state.X,_state.Z);
+                button.RouteTooltip=()=>Current(generation)&&rowsGeneration==_mapRowsGeneration&&ReferenceEquals(catalog,_state.Catalog)
+                    ? button.TooltipText+"\n\n"+catalog.DescribePortalRoute(_state.CurrentMapId,map.Id,_experimentalPortalWalk,_experimentalMapSet,_state.X,_state.Z)
+                    : button.TooltipText;
             _mapRows.AddChild(button);
         }
         if (_mapRows.GetChildCount() == 0) _mapRows.AddChild(Ui.Label(_routesOnly ? "未找到可规划路线地图" : "未找到匹配地图", 17, Ui.Muted));
