@@ -2567,3 +2567,16 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - 61a554遇nodeKey>=query保存候选后向左，否则向右；61bec2遇query<nodeKey保存候选后向左，否则向右。结合第144节范围删除与前后计数差，查询会覆盖合法树中所有等值节点。此实现可用于unique或multi容器，仅凭equal_range不能证明AF8插入允许重复，也不能证明只可能一个节点。本批未核验实际插入入口，有限实现须显式保留这一证据边界。
 
 差距结论：删除键的字节宽度、无符号顺序、节点位置及上下边界均已确认，已立即提醒技能路线避免signed排序。实际AF8构造/插入唯一性、Type25文案配置、BE8关联递归仍单列未解；未将这一静态查找恢复说成真实NPC持有登记已接入。基线b40e2c8运行代码未改。
+
+## 147. AF8实际写入入口复用已有等值键，不重新清空旧值（静态取证）
+
+为第146节补生产侧证据，固定八个完整FDE共1512字节：[来源清单](feature-gaps/effect-af8-get-or-create-20261108/SOURCE_PINS.json)。本批确认实际调用及已存在键的行为，不将未完成的hint插入内部推断为全局唯一性证明。
+
+- [60f24a](feature-gaps/effect-af8-get-or-create-20261108/60f24a.asm)确实对owner+AF8调用61732e，不是只读扫描。该函数前置有5ffb94目标查询、60ef30/60efbc等业务门；只有到达60f3fa后的路径才执行本节写入，不能在任意NPC上无条件调用并称原业务已接入。
+- 60f40f、60f431、60f44f连续三次以同一DWORD参数key调用[61732e](feature-gaps/effect-af8-get-or-create-20261108/61732e.asm)，分别写返回值+18的WORD、+1A的byte100、+1B起两字节。返回值是内嵌KCustomStateNode地址，不是树节点；不能把这些偏移直接加到AF8容器或树节点。前面还存在B28槽位写入，后面还有通知路径，本批不把这三写单独包装为全函数完成。
+- 61732e先经[618952](feature-gaps/effect-af8-get-or-create-20261108/618952.asm)→[61a62c](feature-gaps/effect-af8-get-or-create-20261108/61a62c.asm)从root/head调用既有61a554 lower_bound。若结果不为end，使用原45d3a8判断query<候选key。lower_bound已保证候选key>=query，因此此判断为false就是已有等值键；该分支直接返回当前pair+8，不创建临时对象、不插入、不清零，也不覆盖此前其他字段。
+- 仅end或query<候选key时进入缺项路径：局部对象先以七个QWORD、一个WORD及一个BYTE清零，共59字节，再调用[61727c](feature-gaps/effect-af8-get-or-create-20261108/61727c.asm)基类构造及KCustomStateNode vptr设置。这里“先清零59字节”不是最终对象全部字节仍为0，构造会写vptr和基类字段。
+- [618a80](feature-gaps/effect-af8-get-or-create-20261108/618a80.asm)将key DWORD写入临时pair首部，再调用618a0a复制内嵌值到pair+8；[618aba](feature-gaps/effect-af8-get-or-create-20261108/618aba.asm)以lower_bound候选为hint转61a6a6插入。正常返回后析构临时pair及临时KCustomStateNode，最终经618992取实际返回节点+20，再加8返回内嵌值。真实复制/分配/平衡插入的更深层依赖未在本批闭合，不宣称内存分配失败时可回退空值。
+- 对已有等值key，这个真实入口不会主动追加第二项，连续取值保留同一旧对象内容。这比仅凭equal_range推断unique更强，但仍不证明所有AF8写入路径都唯一，也不授权将显式观察到的重复键静默合并。后续应核实61a6a6和其fallback插入器，再判断容器全域契约。
+
+差距结论：技能路线可依据已存在键域恢复同对象字段写入/读取，并明确隔离缺项分配与业务准入；不可把默认新对象覆盖已有值。Type25真实文案、BE8关联递归及AF8插入内部仍分别保留未闭合项。本批未改运行代码、未执行原GS，来源已同步技能线。
