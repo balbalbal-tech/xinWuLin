@@ -70,6 +70,34 @@ try
  Check(!NewConfiguredWorldIdentityGate.MatchesResult(fixtureResult with{Position=null},input.CatalogSha256),"missing position");
  Check(!NewConfiguredWorldIdentityGate.MatchesResult(fixtureResult with{CatalogSha256=legacy.CatalogSha256},input.CatalogSha256),"wrong server identity");
  Check(!Directory.Exists(Path.Combine(scratch,"not-created-save")),"TCP probe creates no save");
- Console.WriteLine(JsonSerializer.Serialize(new{status="PASS_REAL_TCP_IDENTITY_GATE_NO_AUTH_OR_MAP_OPEN",checks,catalogIdentity=catalog.IdentitySha256,playableMaps=catalog.PlayableMaps.Select(x=>x.ClientMapId),mapOpened=false}));
+ // Actual native store/travel source closure. Only fresh test data, never a player save.
+ string storeRoot=Path.Combine(scratch,"native-store");string ownedToken;
+ NewConfiguredWorldPosition committed;
+ using(var store=new NewConfiguredWorldSave(storeRoot,catalog,1))
+ {
+  ownedToken=store.AccessToken;
+  Check(store.Authorize(ownedToken),"native generated credential authenticates");
+  Check(!store.Authorize("")&&!store.Authorize(new string('x',64)),"wrong native credentials denied");
+  Check(store.Position.ClientMapId==1&&store.Position.RuntimeMapId==1000001,"native existing map admission");
+  committed=store.Position with{Revision=store.Position.Revision+1};store.Commit(committed);
+  Check(store.Position==committed,"actual native commit");
+  var before=File.ReadAllBytes(Path.Combine(storeRoot,NewConfiguredWorldSave.StateFile));
+  Reject(()=>store.Commit(committed with{ClientMapId=518,RuntimeMapId=1000518,MapEpoch=committed.MapEpoch+1,Revision=committed.Revision+1,X=26.525400161743164,Z=35.26380157470703}));
+  Check(before.SequenceEqual(File.ReadAllBytes(Path.Combine(storeRoot,NewConfiguredWorldSave.StateFile)))&&store.Position==committed,"disabled518 rejection preserves actual state");
+  var travel=new NewConfiguredWorldTravel(catalog,new[]{new NewConfiguredPortal("NEW-fixture-closed518",1,1,0,"test only",committed.X,committed.Z,518,759,26.525400161743164,35.26380157470703,"NEW-test-only-not-original-portal")},includeNewWorldGuides:false);
+  Check(travel.Portals.Count==1&&!travel.Portals[0].Available,"actual travel cannot expose disabled518");
+  bool blocked=false;try{travel.Prepare(committed,"NEW-fixture-closed518",committed.MapEpoch,committed.Revision);}catch(InvalidOperationException e){blocked=e.Message=="configured_world_travel_portal_unavailable";}Check(blocked,"actual travel proposal denied");
+ }
+ var protectedFiles=new[]{NewConfiguredWorldSave.Marker,NewConfiguredWorldSave.StateFile,NewConfiguredWorldSave.TokenFile}.ToDictionary(name=>name,name=>File.ReadAllBytes(Path.Combine(storeRoot,name)));
+ var legacyCatalog=NewConfiguredWorldCatalog.Load(cfg,maps);
+ Reject(()=>{using var wrong=new NewConfiguredWorldSave(storeRoot,legacyCatalog,1);});
+ Check(protectedFiles.All(pair=>pair.Value.SequenceEqual(File.ReadAllBytes(Path.Combine(storeRoot,pair.Key)))),"legacy identity cannot rewrite selected store or credential");
+ using(var cold=new NewConfiguredWorldSave(storeRoot,NewConfiguredWorldCatalog.LoadWithSourceContracts(cfg,maps,selection),1))
+ {
+  Check(cold.Position==committed,"actual cold state matches");
+  Check(cold.Authorize(ownedToken)&&cold.AccessToken==ownedToken,"native cold credential remains valid");
+ }
+ Check(protectedFiles.All(pair=>pair.Value.SequenceEqual(File.ReadAllBytes(Path.Combine(storeRoot,pair.Key)))),"cold open is byte preserving");
+ Console.WriteLine(JsonSerializer.Serialize(new{status="PASS_NATIVE_SAVE_AUTH_COLD_OPEN_CLOSED518",checks,catalogIdentity=catalog.IdentitySha256,playableMaps=catalog.PlayableMaps.Select(x=>x.ClientMapId),mapOpened=false}));
 }
 finally{Directory.Delete(scratch,true);}

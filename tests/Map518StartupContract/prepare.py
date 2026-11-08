@@ -19,3 +19,5 @@ host_source=(root/'server-business/Online/New_ConfiguredWorldHost.cs').read_text
 main_source=(root/'client/Business/New_ConfiguredWorldMain.cs').read_text()
 assert '!NewConfiguredWorldIdentityGate.MatchesRequest(join,catalog.IdentitySha256)||!(selection is null?join.DirectorySelectionId is null&&save.Authorize(join.AccessToken)' in host_source
 assert '!NewConfiguredWorldIdentityGate.MatchesResult(join,catalogHash)||join.Position is null||' in main_source
+
+print(json.dumps({'nativeSourceClosure':{name:hashlib.sha256((root/name).read_bytes()).hexdigest() for name in ['server-business/Online/New_ConfiguredWorldCatalog.cs','server-business/Online/New_ConfiguredWorldSave.cs','server-business/Online/New_ConfiguredWorldTravel.cs']}}))
