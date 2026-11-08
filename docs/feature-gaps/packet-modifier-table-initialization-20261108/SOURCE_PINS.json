@@ -1,0 +1,23 @@
+{
+  "scope": "Modifier constructor installs only 25 and 6D; 2F null at constructor return, not universal live-table proof",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x6483e4",
+      "end_exclusive": "0x64844a",
+      "bytes": 102,
+      "sha256": "0f80b9f39188a5eb01dd99cf4981d30362d80a2a57d9df565d3c107ec87e273d",
+      "fde_verified": true,
+      "evidence": "../packet-modifier-table-initialization-20261108/6483e4.asm"
+    },
+    {
+      "entry": "0x4bf784",
+      "end_exclusive": "0x4bf81a",
+      "bytes": 150,
+      "sha256": "3a3ea62d76b8c6c3a6a61d60744265769616a40050003745bccb89bc32fbed61",
+      "fde_verified": true,
+      "evidence": "../packet-modifier-table-initialization-20261108/4bf784.asm"
+    }
+  ],
+  "status": "PASS"
+}

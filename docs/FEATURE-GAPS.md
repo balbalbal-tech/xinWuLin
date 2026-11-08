@@ -1976,3 +1976,16 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - 这些清零与74ad5a之前的节点unlink、779e18其他关联业务及后续785520存活检查/块回收仍是不同层次。字段重置并不保证块回收成功，也不替代父对象保留分支。
 
 差距结论：基线 b40e2c8 尚未接入完整关联对象生命周期，但这两段原字段重置已无额外manager表修改证据，后续可依精确区间恢复并保留未写字节。消息2F处理槽与发送函数实际实现本批仍未定位，不宣称通知交付已恢复。已将语义收窄结果同步技能路线，避免沿用“调用manager即全局注销”的推断。
+
+
+## 101. 消息变换表构造只安装25与6D处理器，2F在构造返回时为空
+
+完整[6483e4 消息表初始化](feature-gaps/packet-modifier-table-initialization-20261108/6483e4.asm)102字节及[4bf784 上层构造](feature-gaps/packet-modifier-table-initialization-20261108/4bf784.asm)150字节已按原字节/FDE核验，见[SOURCE_PINS](feature-gaps/packet-modifier-table-initialization-20261108/SOURCE_PINS.json)。[RELOCATIONS](feature-gaps/packet-modifier-table-initialization-20261108/RELOCATIONS.txt)固定三个真实ELF符号绑定，不采用objdump最近符号猜名。
+
+- 6483e4先memset(this,0,AD0h)，对应173个16字节成员指针槽。之后只写this+250=64a6a0、+258=0，及+6D0=64ab20、+6D8=0。按650380的message*16寻址，它们分别是消息25h与6Dh，adjustor均0。
+- GOT1E8CCA8真实符号为KNetCommand::NpcSyncMinModifier，GOT1E8A338为NpcSyncMinWitoutPosModifier；消息2Fh的槽+2F0..2FF没有后续赋值，故**本构造正常返回时**两QWORD均为0。
+- 4bf784在this+2950调用6483e4，与分发方GOT1E8C9E8所指g_GlobalFunction+2950布局一致。该上层构造另有其他子对象构造及异常清理，本批不把读取到构造函数等同真实服务器已成功完成全局初始化。
+- 明确条件式结果：若使用正常构造后且2F槽未被其他路径修改的同一表，7ab79a生成的2F消息到650380会走空slot直接返回，不调用变换器。因此这个来源域下无需编造2F专属处理器或改包逻辑。此条件不证明任意时刻的运行表都未被写，也不允许在未建立初始化所有权时默认全表为空。
+- 两个已安装处理器的业务语义不在本批恢复；2F空槽仅消除该域的消息变换依赖，不消除接收者过滤、访问预算、global+130B20传输函数及客户端协议处理。
+
+差距结论：基线 b40e2c8 尚未恢复原版网络交付，但现在可为构造域2F通知提供真实“无变换”依据，而非新增虚假回调。下一执行链需要同一全局表初始化状态和真实连接发送入口，不能将空slot返回当消息成功送达。已同步技能路线此限定结论。
