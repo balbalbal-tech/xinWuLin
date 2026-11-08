@@ -1,0 +1,23 @@
+{
+  "scope": "Attenuation table loader and exact name mapping; source rules do not include shield effects",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x70ef04",
+      "end_exclusive": "0x70f2a7",
+      "bytes": 931,
+      "sha256": "6af3d1434d6efd72575eb1780e8bf4cf23210eb035885c68a4d73b79973bc45c",
+      "fde_verified": true,
+      "evidence": "../absorb-attenuation-source-20261108/70ef04.asm"
+    },
+    {
+      "entry": "0x70f2d4",
+      "end_exclusive": "0x70f3a4",
+      "bytes": 208,
+      "sha256": "4bd72d524b5442e0d99b6668ed01722afec94c290bf6a1a6150d772a2aacbef1",
+      "fde_verified": true,
+      "evidence": "../absorb-attenuation-source-20261108/70f2d4.asm"
+    }
+  ],
+  "status": "PASS"
+}

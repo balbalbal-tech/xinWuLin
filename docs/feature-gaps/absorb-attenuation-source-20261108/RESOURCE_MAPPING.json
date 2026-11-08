@@ -1,0 +1,123 @@
+{
+  "repository": "balbalbal-tech/gs",
+  "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "path": "settings/skill/magic_attenuation.txt",
+  "blob": "faceac7ae6f7f35213e7c1edc3748ee0b5cb9ee4",
+  "bytes": 455,
+  "name_table_va": "0x13db100",
+  "rows": [
+    {
+      "name": "state_sleep",
+      "id": 100,
+      "raw_name_slot": "73746174655f736c6565700000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "fields": {
+        "magic": "state_sleep",
+        "attenuation_begin_magic_time": "1",
+        "attenuation_stable_magic_time": "4",
+        "attenuation_value_begin": "15",
+        "attenuation_value_stable": "75",
+        "attenuation_time_begin": "0",
+        "attenuation_time_stable": "75",
+        "magic_time_valid_sec": "4",
+        "magic_time_low_limit_f": "36"
+      }
+    },
+    {
+      "name": "state_paralysis",
+      "id": 101,
+      "raw_name_slot": "73746174655f706172616c7973697300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "fields": {
+        "magic": "state_paralysis",
+        "attenuation_begin_magic_time": "1",
+        "attenuation_stable_magic_time": "4",
+        "attenuation_value_begin": "15",
+        "attenuation_value_stable": "75",
+        "attenuation_time_begin": "0",
+        "attenuation_time_stable": "75",
+        "magic_time_valid_sec": "20",
+        "magic_time_low_limit_f": "36"
+      }
+    },
+    {
+      "name": "state_confusion",
+      "id": 102,
+      "raw_name_slot": "73746174655f636f6e667573696f6e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "fields": {
+        "magic": "state_confusion",
+        "attenuation_begin_magic_time": "1",
+        "attenuation_stable_magic_time": "4",
+        "attenuation_value_begin": "20",
+        "attenuation_value_stable": "80",
+        "attenuation_time_begin": "0",
+        "attenuation_time_stable": "85",
+        "magic_time_valid_sec": "8",
+        "magic_time_low_limit_f": "18"
+      }
+    },
+    {
+      "name": "state_fetter",
+      "id": 103,
+      "raw_name_slot": "73746174655f66657474657200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "fields": {
+        "magic": "state_fetter",
+        "attenuation_begin_magic_time": "1",
+        "attenuation_stable_magic_time": "4",
+        "attenuation_value_begin": "15",
+        "attenuation_value_stable": "75",
+        "attenuation_time_begin": "0",
+        "attenuation_time_stable": "75",
+        "magic_time_valid_sec": "5",
+        "magic_time_low_limit_f": "18"
+      }
+    },
+    {
+      "name": "state_vertigo",
+      "id": 104,
+      "raw_name_slot": "73746174655f7665727469676f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "fields": {
+        "magic": "state_vertigo",
+        "attenuation_begin_magic_time": "1",
+        "attenuation_stable_magic_time": "4",
+        "attenuation_value_begin": "20",
+        "attenuation_value_stable": "80",
+        "attenuation_time_begin": "0",
+        "attenuation_time_stable": "75",
+        "magic_time_valid_sec": "2",
+        "magic_time_low_limit_f": "18"
+      }
+    },
+    {
+      "name": "state_slow",
+      "id": 68,
+      "raw_name_slot": "73746174655f736c6f77000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "fields": {
+        "magic": "state_slow",
+        "attenuation_begin_magic_time": "2",
+        "attenuation_stable_magic_time": "5",
+        "attenuation_value_begin": "15",
+        "attenuation_value_stable": "75",
+        "attenuation_time_begin": "15",
+        "attenuation_time_stable": "75",
+        "magic_time_valid_sec": "10",
+        "magic_time_low_limit_f": "36"
+      }
+    },
+    {
+      "name": "state_attack_speed_dec",
+      "id": 75,
+      "raw_name_slot": "73746174655f61747461636b5f73706565645f646563000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "fields": {
+        "magic": "state_attack_speed_dec",
+        "attenuation_begin_magic_time": "2",
+        "attenuation_stable_magic_time": "5",
+        "attenuation_value_begin": "15",
+        "attenuation_value_stable": "75",
+        "attenuation_time_begin": "15",
+        "attenuation_time_stable": "75",
+        "magic_time_valid_sec": "10",
+        "magic_time_low_limit_f": "36"
+      }
+    }
+  ],
+  "status": "PASS"
+}

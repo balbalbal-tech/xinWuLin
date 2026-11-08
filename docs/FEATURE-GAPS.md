@@ -2106,3 +2106,16 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - 5c4904在收集后还处理持续字段等条件；仅持续localC0非零才在5c5cde调用70f3a4，传临时数组及acceptedCount。70f3a4后续原持有登记、+36应用标记与撤销仍按既有证据，不可把本函数的局部数组冒充已挂入NPC的实际效果对象。
 
 差距结论：原护盾脚本Z、record44、缩放后的临时value、准入后的value及真正持有/应用是不同阶段。已把最靠近技能路线当前切片的遗漏锁定为710f22规则与持有记录门；本批给出完整体，后续需按实际规则数据继续恢复，不允许默认通过或复用合成callback宣称原技能已落地。已共享技能路线，未运行原GS或修改Host。
+
+
+## 111. 护盾准入的一般规则来自magic_attenuation，原表没有172/173项
+
+新增完整[70ef04加载器](feature-gaps/absorb-attenuation-source-20261108/70ef04.asm)与[70f2d4名称映射](feature-gaps/absorb-attenuation-source-20261108/70f2d4.asm)，两FDE共1139字节核验见[SOURCE_PINS](feature-gaps/absorb-attenuation-source-20261108/SOURCE_PINS.json)。原GS固定提交的[magic_attenuation.txt](https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/skill/magic_attenuation.txt)已取得并保留[455原字节](feature-gaps/absorb-attenuation-source-20261108/magic_attenuation.original.txt)，Git blob为faceac7ae6f7f35213e7c1edc3748ee0b5cb9ee4。
+
+- 70ef04操作this+2838后打开“\settings\skill\magic_attenuation.txt”，非skill_activation.txt。逐行读取magic字符串，空名称或70f2d4返回0则跳过；有效名称以映射ID取得+2838项并填充衰减字段。两种表各有用途，不能拿触发规则表替代准入衰减表。
+- 70f2d4先精确strcmp扫描13DB100的578个64字节名称槽，再扫描13E4180的64项，后者返回索引242h..281h。本批按第一表原字节将原文件七行映射为：sleep100、paralysis101、confusion102、fetter103、vertigo104、slow68、attack_speed_dec75（十进制），见[RESOURCE_MAPPING](feature-gaps/absorb-attenuation-source-20261108/RESOURCE_MAPPING.json)。没有172h/173h吸收项，也没有未识别行可被悄悄当吸收规则。
+- 与已核验710f22连接的条件结论：若manager规则owner只具有这份表成功产生的七项且没有后续添加172/173，护盾在712b4c走缺项分支到712dc6，不进入目标+AC0读取，也不经过712cf3的value衰减写入。此条件下value保持进入一般尾时的值；最后duration准入仍须保留，不能跳过整个710f22调用契约。
+- 有规则时则不同：目标已有记录计数需达到规则+00，下限为0时允许缺记录；选取的计数最多到规则+04。百分比先做signed整数斜率除法再乘计数差，不能改成先乘再除；value按32位乘法/100写回，正duration另衰减并有规则+24下限，最终保留原正/非正duration判定。以上完整体已在第110节固定，不能给护盾套用其他七种效果的数值。
+- 加载器行循环之后还调用72d408及this+2898的b1fbba。本批未展开这两个尾调用，不以七行文本独自证明任意现场manager都恰有七项；有限owner可明确只接受这份已核验映射来建立上述缺项域。真实初始化完整副作用、既有目标记录如何增减以及持有应用/撤销仍是独立接入任务。
+
+差距结论：下一有限护盾准入可以建立有原资源依据的缺项路径，而不是臆设整个规则表为空。原七项映射、1139代码字节与455资源字节核验通过，已共享技能路线。此批不改变原效果持续、注册或死亡行为，也不宣称完整STATE/Host闭合。
