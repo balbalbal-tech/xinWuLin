@@ -20,7 +20,7 @@ Console.WriteLine($"PASS {n} checks; real packet construction, observed table an
 sealed class Adapter(EffectViewNotification owner):IEffectPostLoopCalls
 {
  public int Sends;public bool Command,Rules;
- public int QuerySkillFamily5d740e(int skill)=>1;public int ReadGlobalFrame1C()=>10;public object ResolveTarget5ffb94()=>this;
+ public int ContainsSkill5d740e(int skill)=>1;public int ReadGlobalFrame1C()=>10;public object ResolveTarget5ffb94()=>this;
  public void Notify70f7a0(int skill,object target,int mode,int remaining)=>owner.NotifyReached70f7a0(skill,mode,remaining,_=>0,()=>23,(_,b)=>{if(b[0]!=0x4d)throw new Exception();Sends++;});
  public void Dispatch5ab1b0(int a,long b,int c,int d,int e,int f)=>Command=true;
  public void ApplyRules6c278a(int skill,int level)=>Rules=true;

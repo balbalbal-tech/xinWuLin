@@ -33,7 +33,7 @@ Console.WriteLine($"PASS {checks} checks; explicit callback boundaries, not Host
 sealed class Calls:IEffectPostLoopCalls
 {
  public int Family=1,Reads,Remaining;public bool Target=true,ThrowNotify;public long Packed;public Queue<int> Frames=new();public List<string> Log=new();
- public int QuerySkillFamily5d740e(int skill){Log.Add("family");return Family;}
+ public int ContainsSkill5d740e(int skill){Log.Add("family");return Family;}
  public int ReadGlobalFrame1C(){Reads++;Log.Add("frame");return Frames.Dequeue();}
  public object? ResolveTarget5ffb94(){Log.Add("lookup");return Target?this:null;}
  public void Notify70f7a0(int skill,object target,int mode,int remaining){Log.Add("notify");Remaining=remaining;if(mode!=1)throw new Exception();if(ThrowNotify)throw new ApplicationException();}

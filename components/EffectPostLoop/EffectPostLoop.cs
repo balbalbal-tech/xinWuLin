@@ -3,7 +3,7 @@ namespace Jianxia2.SourceComponents;
 // Reached 710a25 only. Dependencies are actual call boundaries, not simulated success.
 public interface IEffectPostLoopCalls
 {
-    int QuerySkillFamily5d740e(int skill);
+    int ContainsSkill5d740e(int skill);
     int ReadGlobalFrame1C();
     object? ResolveTarget5ffb94();
     void Notify70f7a0(int skill, object target, int mode, int remaining);
@@ -20,7 +20,7 @@ public sealed class EffectPostLoop
         if(Started) throw new InvalidOperationException("Post-loop cannot be replayed.");
         ArgumentNullException.ThrowIfNull(calls);
         Started=true;
-        if(calls.QuerySkillFamily5d740e(skill)!=0)
+        if(calls.ContainsSkill5d740e(skill)!=0)
         {
             int frame=calls.ReadGlobalFrame1C(); // original reads even for deadline -1
             if(deadline>frame || deadline==-1) // SIGNED gate
@@ -35,7 +35,7 @@ public sealed class EffectPostLoop
                 calls.Dispatch5ab1b0(11,packed,1,0,1,0); // even when lookup returned null
             }
         }
-        // New read after callbacks, UNSIGNED gate, independent of family result.
+        // New read after callbacks, UNSIGNED gate, independent of skill membership.
         if(unchecked((uint)calls.ReadGlobalFrame1C())<unchecked((uint)deadline))
             calls.ApplyRules6c278a(skill,level);
         Completed=true;

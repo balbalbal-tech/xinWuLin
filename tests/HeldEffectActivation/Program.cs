@@ -39,6 +39,6 @@ Check(applyCount==1&&held.ReadAttribute(0x172)==500&&held.ReadAttribute(0x127)==
 Console.WriteLine($"PASS {checks} checks; owned activation and reserve composition, explicit full-dispatch boundary.");
 sealed class Tail:IEffectPostLoopCalls
 {
- public int QuerySkillFamily5d740e(int s)=>0;public int ReadGlobalFrame1C()=>-1;public object? ResolveTarget5ffb94()=>throw new Exception();
+ public int ContainsSkill5d740e(int s)=>0;public int ReadGlobalFrame1C()=>-1;public object? ResolveTarget5ffb94()=>throw new Exception();
  public void Notify70f7a0(int a,object b,int c,int d)=>throw new Exception();public void Dispatch5ab1b0(int a,long b,int c,int d,int e,int f)=>throw new Exception();public void ApplyRules6c278a(int a,int b)=>throw new Exception();
 }
