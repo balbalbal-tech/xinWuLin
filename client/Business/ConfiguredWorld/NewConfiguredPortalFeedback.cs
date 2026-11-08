@@ -9,6 +9,7 @@ public static class NewConfiguredPortalFeedback
     public const string PlaceholderCaption = "NEW 占位光环（非原版特效）";
     public static string Blocked(string code) => code switch
     {
+        "original_travel_eligibility_unverified" => "原版传送资格尚未恢复；此入口保持关闭，不能仅凭地图或导航资料通行",
         "target_not_navigable" => "目标地图或到达坐标未通过当前导航检查（不代表原版资源不存在）",
         "source_not_navigable" => "入口地图或坐标未通过当前导航检查",
         "target_map_unknown" => "当前配置未识别目标地图，或来源目的地尚未恢复",
@@ -49,6 +50,7 @@ public static class NewConfiguredPortalFeedback
     }
     private static string BlockedLabel(string code) => code switch
     {
+        "original_travel_eligibility_unverified" => "原版传送资格待恢复；入口保持关闭",
         "target_not_navigable" => "目标地图/到达点导航未通过",
         "source_not_navigable" => "入口地图/坐标导航未通过",
         "target_map_unknown" => "目标地图未识别/目的地待恢复",

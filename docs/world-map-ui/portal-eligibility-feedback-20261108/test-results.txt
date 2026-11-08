@@ -1,0 +1,23 @@
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/map-portal-unknown-feedback-20261108/tests/WorldMapPortalEligibilityFeedback/WorldMapPortalEligibilityFeedback.csproj (in 80 ms).
+  WorldMapPortalEligibilityFeedback -> /workspace/scratch/82170c2f696a/map-portal-unknown-feedback-20261108/tests/WorldMapPortalEligibilityFeedback/bin/Debug/net8.0/WorldMapPortalEligibilityFeedback.dll
+PASS 1: reason identifies missing original eligibility
+PASS 2: reason explicitly retains closure
+PASS 3: map and navigation do not imply admission
+PASS 4: known rejection remains primary for scope=False, current=False
+PASS 5: known rejection remains primary for scope=False, current=True
+PASS 6: known rejection remains primary for scope=True, current=False
+PASS 7: known rejection remains primary for scope=True, current=True
+PASS 8: carrier remains disabled for selected=False, multiple=False
+PASS 9: carrier remains disabled for selected=False, multiple=True
+PASS 10: carrier remains disabled for selected=True, multiple=False
+PASS 11: carrier remains disabled for selected=True, multiple=True
+PASS 12: retired scope stays invisible
+PASS 13: in-flight ownership status still takes precedence
+PASS 14: single carrier group explains eligibility without enabling action
+PASS 15: existing navigation reason unchanged
+PASS 16: unknown diagnostic fallback unchanged
+PASS 17: empty diagnostic unchanged
+PASS 18: existing available state unchanged
+PASS 19: availability code not reclassified as an action reply
+PASS TOTAL 19; pure production feedback only; no Client, Godot or Host acceptance
