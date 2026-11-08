@@ -679,3 +679,25 @@ InspectCurrentOriginal701TargetLookup明确是只读诊断：它能核查真实�
 readiness当前有限域仍要求type非20、kind非7、action0及实际ExtraSeries的bit4清零；未知或特殊分支在pop前停住。进入复制/pop后发生失败则可能已有提交写入，现消费者保留前缀并设置故障锁，不回滚、重排队或重放。扩展技能时应把未出队失败与出队后失败分开记录，再追踪同一命令到最终返回、S更新、动作与效果；不能为了重试把旧C重新入队或仅看队列计数补偿。
 
 本批只核验固定基线的有限消费者与原函数指令顺序，未执行队列、故障注入或技能。[消费静态证据](feature-gaps/ai-command-consumption-boundaries-20261108.json) 匹配既有5af3cc函数pin并核对当前复制/pop顺序；不把历史fixture计入本批测试，不修改任何运行代码。
+
+## 第二十九批：飞弹池与区域成员迁移6dd394
+
+本批从固定gs提交重新取得SO2GameSvrD，验证Git blob及原包指纹，并使用仓库既有五块LZMA静态解包器得到已知ELF。仅作为数据反汇编，未加载或执行原GS。新 [来源与8个FDE函数pin](feature-gaps/missile-region-20261108/SOURCE_PINS.json) 和函数体可供后续实现复用。
+
+### FG-MREGION-001：迁移要求实际飞弹池身份，不只是一对坐标
+
+[6dd394](feature-gaps/missile-region-20261108/6dd394.asm) 的参数为this、旧region、新region、飞弹索引（由既有e2494c三个调用点的寄存器准备佐证）。入口要求索引>0且小于全局+14容量，调用 [5d78d2](feature-gaps/missile-region-20261108/5d78d2.asm) 取得MissleSet+78池基址，以0x120步长定位，并核对对象+2C等于索引。索引无效直接退出，不进入迁移或异常队列。
+
+正常分支先从飞弹自身+3C选择旧world，按旧region调用 [6cf252](feature-gaps/missile-region-20261108/6cf252.asm)，再按this的region表及新region调用 [6cf16c](feature-gaps/missile-region-20261108/6cf16c.asm)。region步长为0x1F88，world步长为0xC70。旧world取自对象而新world取自this，不能未经证明将二者简化成同一场景。该函数本体没有直接写飞弹+90，不应把只改region字段视为成员迁移已完成。
+
+### FG-MREGION-002：链节点计数是飞弹+114，不是region总数
+
+6cf252仅在对象+114有符号大于0时，对内嵌节点+F8调用4f2344解绑，然后 [6d85ac](feature-gaps/missile-region-20261108/6d85ac.asm) 把节点+1C减一。6cf16c仅在+114等于0时，将该节点追加到region+98链，再由 [6d8590](feature-gaps/missile-region-20261108/6d8590.asm) 加一。+F8+1C=+114，因此这是同一节点上的计数字段，不能实现为region总数加减。
+
+若原计数>1，移除后仍非零，追加分支不会执行；负值两侧都不进入。这里记录原分支，不宣称这些状态是正常可达。新安全适配若限制计数为0/1、验证链归属或阻止重复成员，应明确标NEW边界，不能靠重置计数掩盖状态不一致。该步骤只涉及成员链，不证明飞弹生成、碰撞或命中已接入。
+
+### FG-MREGION-003：异常region排消息，不等于同步销毁
+
+旧/新region任一负，或新region的 [69b9ec](feature-gaps/missile-region-20261108/69b9ec.asm) 返回0（读取region+1F80）时，6dd394调用 [6d85f4](feature-gaps/missile-region-20261108/6d85f4.asm)，目标为this+38，四值为0xFA1、飞弹索引、0、0。该callee分配记录并追加链；其失败返回值在6dd394中没有被检查。本批不将0xFA1命名为已证实销毁协议，不声称消息消费者或分配器完整恢复。
+
+可落地顺序应为真实池/生命周期与容量生产者、区域表及节点归属、先移除后追加、异常消息生产与消费，再接运动调用者。纯坐标/垂直更新组件不能替代这些所有权和消息步骤。验证需覆盖无效索引、槽身份不符、负region、新region状态0、正常迁移及计数边界；本批只有字节/FDE静态核验，未运行上述用例或新增运行时哈希规则。
