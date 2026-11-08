@@ -1,0 +1,27 @@
+{
+  "scope": "Static reached-branch witnesses, not binary execution or live activation",
+  "direct_copy": {
+    "effect_id": 369,
+    "compare": "0x5c5103",
+    "taken": "0x5c52a3",
+    "source": "record+44",
+    "destination": "temporary effect+4",
+    "next": "0x5c54d2"
+  },
+  "generic_scale_ids": [
+    445,
+    446
+  ],
+  "post_value_gate": "0x5c5884 calls 710f22 with mutable value and duration",
+  "synthetic_percent_example": {
+    "record44": 154665060,
+    "selector6": "outside 8..13",
+    "stack18": 50,
+    "pre_gate_value": 77332530,
+    "input_high16": 2360,
+    "input_low16": 100,
+    "result_high16": 1180,
+    "result_low16": 50
+  },
+  "remaining": "710f22 may reject or mutate; registration/activation not implied"
+}
