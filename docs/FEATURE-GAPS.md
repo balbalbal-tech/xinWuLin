@@ -2067,3 +2067,16 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - 对Switch=1的其他配置，上一节转换包装、strlen输入、截断写回和路径精确匹配证据仍适用，完整转换内部算法尚未复现。本批未声称支持启用转换的任意文件，也未新增网络访问权限、NPC注册或Host运行。
 
 差距结论：原模板加载的一个关键外部输入已真实找回，后续有限实现可优先完成有来源的关闭转换路径，避免无必要地停留在合成开关或伪造转换器。已立即共享技能路线，原文件blob、固定tree和38项完整性核验通过；运行配置与完整战斗接入仍须分别验证。
+
+
+## 108. 物理/魔法吸收储备有真实属性生产者，撤销后才做负数清零
+
+按技能路线当前缺口，补取[729644物理吸收](feature-gaps/absorb-reserve-producers-20261108/729644.asm)、[7296fc魔法吸收](feature-gaps/absorb-reserve-producers-20261108/7296fc.asm)及[4d483a属性重读](feature-gaps/absorb-reserve-producers-20261108/4d483a.asm)。三完整FDE共392字节已核验，见[SOURCE_PINS](feature-gaps/absorb-reserve-producers-20261108/SOURCE_PINS.json)；[真实动态符号](feature-gaps/absorb-reserve-producers-20261108/SYMBOLS.txt)分别命名KSpecialAttribute::PhysicalDamageAbsorb与MagicDamageAbsorb，不靠最近符号猜测。
+
+- 两函数接收this、signed32 value、NPC及mode。最先检查value<=0，成立直接返回，不访问NPC或写属性。不能将负值视作反向撤销；撤销由mode选择，且仍要求value>0。
+- mode==0时在NPC+1C0属性区调用60abe0，物理索引172h、魔法索引173h，参数value及写入mode1。不是把储备直接覆盖为value，也没有在此分支读取并清理负结果。
+- mode非零时先对value执行32位NEG，以负增量调用同一60abe0(mode1)；随后4d483a从同一属性区以index*4读取DWORD。只有读取结果最高位为1才再次调用60abe0(index,0,mode0)。因此真实顺序为扣减→重读→必要时清零，不能把撤销无条件清零，也不能跳过属性writer。
+- 4d483a本身只有索引扩展和DWORD读取，没有额外夹限。写入的溢出、饱和或特殊副作用继续以已核验60abe0为准，本批不以简单加减替换它；producer也没有NPC空指针防护，有限托管实现若增加安全检查应标为NEW准入。
+- 这补齐既有伤害吸收消费者所读172/173的一种真实生产途径。它不同于receiver内部1250决定选哪一种储备，也不同于9B/94的防御与额外量；不能仅凭两个producer存在就宣称具体NPC出生或某技能一定安装该效果。
+
+差距结论：技能路线可把明确已到达这两个handler的输入作用于同一有限属性owner，再由已恢复吸收链消费，避免继续把储备当永远外供的孤立数值。具体效果登记、value原始字段/脚本来源和运行激活/撤销时机仍待后续证据，本批未接入Host或冻结NPC构造路径。已同步技能路线准确门与顺序。
