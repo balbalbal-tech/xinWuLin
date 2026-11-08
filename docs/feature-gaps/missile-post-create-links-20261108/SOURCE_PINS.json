@@ -1,0 +1,39 @@
+{
+  "scope": "Post-create notifications and caster association containers",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x64b370",
+      "end_exclusive": "0x64b422",
+      "bytes": 178,
+      "sha256": "2e56ad2b21a576d3ac6dad60f1dbd3e9907b7c88000e75ca8f97121593b50545",
+      "fde_verified": true,
+      "evidence": "../missile-post-create-links-20261108/64b370.asm"
+    },
+    {
+      "entry": "0x6b5190",
+      "end_exclusive": "0x6b522d",
+      "bytes": 157,
+      "sha256": "e6749637640734f03e9f8cf3ec3d246b5d29f5674aa0baef5f92e97c35b832a7",
+      "fde_verified": true,
+      "evidence": "../missile-post-create-links-20261108/6b5190.asm"
+    },
+    {
+      "entry": "0x6b5524",
+      "end_exclusive": "0x6b55e1",
+      "bytes": 189,
+      "sha256": "4897f423ed6a4917ab58b232c494c635b3f7e787846644520a75d7b54135af2c",
+      "fde_verified": true,
+      "evidence": "../missile-post-create-links-20261108/6b5524.asm"
+    },
+    {
+      "entry": "0x64ae3e",
+      "end_exclusive": "0x64b217",
+      "bytes": 985,
+      "sha256": "02a594280e9948d6bf47b9b5fe0925bfc7d5109a087fcff94b1067493640f656",
+      "fde_verified": true,
+      "evidence": "../../reverse/gs-ai/phase2/payload/evidence/64ae3e.asm"
+    }
+  ],
+  "status": "PASS"
+}

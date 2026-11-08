@@ -3454,3 +3454,14 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - e23b26唯一对象写是DWORD8C=0，既不发消息也不登记世界。6a4a92在此之前写60=0/5C=-1，之后仍有类型/模板回调；不能把这个短函数称完整状态激活或飞弹已能命中。
 
 差距结论：已明确原包装、分配提交及单字段重置的全部直接行为，真实模板、world生命周期、关联map初始化及后续碰撞伤害仍须连接。静态核验完成并共享技能线，未改冻结代码。
+
+## 216. 飞弹创建后通知并非激活，另有两类NPC关联登记
+
+证据：[64ae3e/64b370/6b5190/6b5524四完整FDE1509字节](feature-gaps/missile-post-create-links-20261108/SOURCE_PINS.json)，[顺序与字段](feature-gaps/missile-post-create-links-20261108/README.md)。继续215的e23b26之后，避免把通信叫作world登记。
+
+- template20==1时64ae3e仅接受slot8C为1/2/3。刚由e23b26写0的同槽若未变，立即调用会直接退出，不发2B包。后续区域update调用仍须读取真实phase，不能永久跳过。完整体的21byte2B广播需技能、关联ID、位置及邻区接收者过滤，不写8C也不插region链。
+- 64b370是另一个4byte76包：lowWORD输入slot28及lowBYTE(695b54(manager,玩家NPC的GUID,slot28))；前置为4e3452非空、connection非负、send callback非空，发送时再读callback/connection。不能用常量替代695b54或把callback调用等同送达。
+- 6b5190在caster14D8+2E0按slot30.vslot10(selector0)索引子容器，再插入飞弹index。6b5524则是另一个type1C分支：selector0→5d739c映射正值→(mappedKey,index)插入14D8+310。不是同一张表，也不是世界激活；底层重复键、释放和映射来源仍需真实callee。
+- 世界成员/活动索引已在更早6954a6提交，这些创建尾副作用不得合并成“通知成功才注册”事务。两关联后续清理与实际phase生产是下步集成边界，成本/碰撞/伤害/经验均未从此得证。
+
+差距结论：创建后实际通知门与两种NPC关联入口已固定并同步技能线，尚未恢复完整原版创建/回收闭环。未运行原GS或修改冻结入口。
