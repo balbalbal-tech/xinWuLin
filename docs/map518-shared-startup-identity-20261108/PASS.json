@@ -1,0 +1,66 @@
+[
+  {
+    "status": "PASS_EXPLICIT_SOURCE_CONTRACT_NO_PRODUCTION_ACTIVATION",
+    "checks": 80,
+    "disabledPlayableMaps": [
+      1
+    ],
+    "isolatedInMemoryPlayableMaps": [
+      1,
+      518
+    ],
+    "contractIdentity": "eaa8d7e0787c824b665e3b5b4310ab9352c7b855c2ebc466d83141c30740ca6f",
+    "productionCatalogChanged": false,
+    "mapOpened": false
+  },
+  {
+    "status": "PASS_ACTUAL_SERVER_CATALOG_BOUNDARIES_NOT_OPEN",
+    "checks": 11,
+    "outcomes": [
+      {
+        "name": "unchanged518 unavailable",
+        "code": "configured_world_map_unavailable",
+        "readMaps": [
+          1
+        ]
+      },
+      {
+        "name": "resource restriction cannot add518",
+        "code": "configured_world_restriction_cannot_add_maps",
+        "readMaps": [
+          1
+        ]
+      },
+      {
+        "name": "honestly labelled original759 policy",
+        "code": "configured_world_entry_policy",
+        "readMaps": [
+          1
+        ]
+      },
+      {
+        "name": "legacy label does not solve source mismatch",
+        "code": "configured_world_navigation_identity",
+        "readMaps": [
+          1,
+          518
+        ]
+      },
+      {
+        "name": "global revision rewrite breaks existing map1",
+        "code": "configured_world_navigation_identity",
+        "readMaps": [
+          1
+        ]
+      }
+    ],
+    "fixtureClientMapIds": [
+      1,
+      518
+    ],
+    "map1NavigationSha256": "2fa6981158e7da0b214ba1f52a2a83866c1bf249503507ae23f5001ea6a46e89",
+    "map518NavigationSha256": "53f2247d6461a268f110ccba303dd4555a3c9e7fb8f22213294115535acae130",
+    "mapOpened": false,
+    "configurationWritten": false
+  }
+]

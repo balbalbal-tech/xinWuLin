@@ -115,7 +115,7 @@ public sealed class NewConfiguredWorldCatalog
         if(!roadRuntime.SetEquals(NewConfiguredWorldNavigationUseParser.RequiredRoadMapIds(use)))throw Bad("road_test_requires_exact_explicit_selection");
         if(nav.Count==0)throw Bad("no_playable_maps");
         string identity=semanticIdentity?NewConfiguredJsonInput.CatalogIdentity(bytes,use,navigationIdentities):Sha(configuration.ToArray());
-        if(sourceContracts is not null)identity=sourceContracts.BindCatalogIdentity(identity);
+        if(sourceContracts is not null)identity=sourceContracts.CatalogIdentity(bytes,navigationIdentities);
         return new(identity,c.UnityRevision,c.Maps.OrderBy(m=>m.ClientMapId).ToArray(),nav,road,use,roadRuntime,sourceContracts?.IdentitySha256);
     }
     /// <summary>Additional client bundle/texture closure can only restrict the explicitly selected navigation set, never add maps.</summary>

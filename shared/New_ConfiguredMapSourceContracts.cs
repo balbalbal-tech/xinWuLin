@@ -58,6 +58,31 @@ public sealed class NewConfiguredMapSourceContracts
   var nav=root.GetProperty("navigation");var origin=nav.GetProperty("source");var spawn=nav.GetProperty("spawn");var provenance=nav.GetProperty("spawnProvenance");
   if(origin.GetProperty("repository").GetString()!=source.Repository||origin.GetProperty("commit").GetString()!=source.ResourceRevision||origin.GetProperty("sha256").GetString()!=RawNavigation||spawn.GetArrayLength()!=2||spawn[0].GetDouble()!=source.EntryX||spawn[1].GetDouble()!=source.EntryZ||provenance.GetProperty("teleportPointId").GetUInt32()!=source.TeleportPointId||provenance.GetProperty("mapId").GetUInt32()!=source.ClientMapId||provenance.GetProperty("worlddbSha256").GetString()!=source.WorlddbSha256||provenance.GetProperty("sourceY").GetDouble()!=source.EntryY)throw Bad("navigation_provenance");
  }
+ /// <summary>Shared startup identity recipe, not resource validation or runtime admission.
+ /// Callers supply identities of the actual loaded native navigation snapshots.</summary>
+ public string CatalogIdentity(ReadOnlyMemory<byte> configuration,IReadOnlyDictionary<uint,string> navigationIdentities)
+ {
+  ArgumentNullException.ThrowIfNull(navigationIdentities);
+  if(configuration.Length is <1 or >4*1024*1024)throw Bad("configuration_budget");
+  byte[] bytes=NewConfiguredJsonInput.Snapshot(configuration);NewConfiguredJsonInput.ValidateObject(bytes,16);
+  NewConfiguredWorldConfiguration c;
+  try{c=JsonSerializer.Deserialize<NewConfiguredWorldConfiguration>(bytes,NewConfiguredWorldContract.Json)??throw Bad("configuration_null");}
+  catch(JsonException e){throw new InvalidDataException("map_source_contract_configuration_json",e);}
+  ValidateConfiguration(c);
+  if(c.Maps.Length>NewConfiguredWorldContract.MaximumMaps||c.Maps.Select(r=>r.ClientMapId).Distinct().Count()!=c.Maps.Length||c.Maps.Any(r=>r.ExperimentalNavigation is not null))throw Bad("identity_scope");
+  var expected=new HashSet<uint>();
+  foreach(var row in c.Maps)
+  {
+   NewConfiguredWorldNavigationPolicy.ValidateSelection(row,c.Profile,c.UnityRevision);
+   if(row.Availability==NewConfiguredWorldContract.NavigationReady)
+   {if(AppliesTo(row.ClientMapId))ValidateEntry(row);expected.Add(row.ClientMapId);}
+   else if(row.Availability is not("NotConverted" or "SourceReferenceConversionFailed"))throw Bad("identity_availability");
+  }
+  var snapshot=navigationIdentities.ToDictionary(p=>p.Key,p=>p.Value);
+  if(expected.Count==0||!expected.SetEquals(snapshot.Keys))throw Bad("identity_navigation_set");
+  if(snapshot.Values.Any(v=>v is null||v.Length!=64||v.Any(c=>!char.IsAsciiHexDigit(c)||char.IsUpper(c))))throw Bad("identity_navigation_digest");
+  return BindCatalogIdentity(NewConfiguredJsonInput.CatalogIdentity(bytes,NewConfiguredWorldNavigationUse.NativeOnly,snapshot));
+ }
  // Shared client/server calculation. No current launch path opts into this domain.
  public string BindCatalogIdentity(string legacySemanticIdentity)
  {
