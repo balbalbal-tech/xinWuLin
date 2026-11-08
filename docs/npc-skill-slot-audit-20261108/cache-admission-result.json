@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "checks": 60080,
+  "sourceRows": 4952,
+  "sourceRejectedCalls": 18271,
+  "explicitBoundaryRejectedCalls": 99,
+  "supportedSlotsNotExecuted": 1537,
+  "aboveMasterMaximumRejected": 108,
+  "missingMasterRejected": 19,
+  "blankLevelRejected": 4,
+  "originalManagerInputs": {
+    "PhysicalRow": 663,
+    "OriginalIndex": 662,
+    "TableRows": 2896,
+    "AcceptedRows": 2895,
+    "Type": 0,
+    "MaxLevel": 20,
+    "MaxExpandLevel": 20,
+    "MaxExpandCellStatus": 0
+  },
+  "inputs": [
+    {
+      "path": "server-business/Online/CombatTestMap/Resources/npcs.original.txt",
+      "sha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47"
+    },
+    {
+      "path": "config/skill-configuration/all-source-skills.v1.json.gz",
+      "sha256": "183e1b0898c5dede5c8c95dd33395997a96c802f117a03a6f3c35614e458f484"
+    }
+  ],
+  "scope": "Actual production cache and manager negative-path execution only. No supported 701/L2 load, Lua, NPC installation, scene, network, save, original executable or gameplay. Rejections reflect the existing NEW finite capability, not original-game rejection rules."
+}

@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "finalBuildWarnings": 0,
+  "finalBuildErrors": 0,
+  "executionExitCode": 0,
+  "checks": 60080,
+  "runtime": ".NET 8.0.33",
+  "sdk": "8.0.427",
+  "buildMode": "Release; single MSBuild node; no shared compiler; 512 MiB per-process managed GC heap limit",
+  "history": [
+    {
+      "stage": "initial test execution",
+      "exitCode": 134,
+      "result": "Fixture failed before cache creation: null MaxLevel was read as nonnullable int."
+    },
+    {
+      "stage": "fixture correction",
+      "change": "Only new test parser changed to nullable int; unknown maximum remains unknown. No production changes."
+    },
+    {
+      "stage": "final build and execution",
+      "exitCode": 0,
+      "result": "60080 checks passed."
+    }
+  ],
+  "bindings": [
+    {
+      "path": "tests/NpcSkillCacheAdmission/Program.cs",
+      "sha256": "4e56c9decc43509e984890a3fd6f6a205aa595a0e218c0f421fc8a281b4dd517",
+      "bytes": 7114
+    },
+    {
+      "path": "tests/NpcSkillCacheAdmission/NpcSkillCacheAdmission.csproj",
+      "sha256": "0e6d1d8a0b4d39b56487f9a95d04b5400c2fd82d3a2d3d84d0b9c1ec79c62b81",
+      "bytes": 487
+    },
+    {
+      "path": "server/GS/NativeSkill701/NewOwnedSkill701Cache.cs",
+      "sha256": "e037431d221538a5b12ee978662a1b5cf5b8dca3438e1a9f771ec12c40d93060",
+      "bytes": 7603
+    },
+    {
+      "path": "server/GS/NativeSkill701/Recovered_Skill701ManagerInputs.cs",
+      "sha256": "83dce9bccdbd5416234ca9bc1fdfb95f34f252faa65fb64739d3defb38978dd1",
+      "bytes": 4648
+    },
+    {
+      "path": "tests/NpcSkillCacheAdmission/bin/Release/net8.0/NpcSkillCacheAdmission.dll",
+      "sha256": "a67f91c3f1fef1f18027356084fa550dd30a6aeb8ec6a34834d0a5ba939b9ef1",
+      "bytes": 20992
+    },
+    {
+      "path": "tests/NpcSkillCacheAdmission/bin/Release/net8.0/GsFoundation.NativeSkill701.dll",
+      "sha256": "a2f91cabb0a9cdd3dbb54f228cba96cd688bcea7eecea64107f9c41763dd56f7",
+      "bytes": 722432
+    },
+    {
+      "path": "tests/NpcSkillCacheAdmission/bin/Release/net8.0/Recovered.GsConfiguration.dll",
+      "sha256": "003b5d900fc9ae94dbadd5d961597f125d01d6f5ba08518c2d366e6dda91cec5",
+      "bytes": 61952
+    }
+  ]
+}
