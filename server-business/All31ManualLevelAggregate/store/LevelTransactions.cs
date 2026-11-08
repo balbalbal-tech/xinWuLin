@@ -14,6 +14,8 @@ public sealed record LevelProgress(int DerivedLevel,ImmutableArray<LevelUpgradeR
  [JsonIgnore]public long Spent=>Receipts.Aggregate(0L,(n,r)=>checked(n+r.Cost));
 }
 public sealed class LevelUpgradeAuthorization {
+ // Read-only quote from the same source-cost capability used by Confirm.
+ public long QuotedExperienceCost=>Cost;
  internal readonly string AggregateSha;internal readonly long Revision;internal readonly GuideWorldFence World;internal readonly long Issued;internal readonly int Level;internal readonly long Cost;
  internal LevelUpgradeAuthorization(CombatQuestSnapshot s,GuideWorldFence world,long issued,long cost){AggregateSha=s.AggregateSha256;Revision=s.StoreRevision;World=world;Issued=issued;Level=s.DerivedLevel;Cost=cost;}
 }

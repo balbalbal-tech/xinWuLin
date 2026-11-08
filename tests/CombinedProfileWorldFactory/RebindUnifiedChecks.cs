@@ -26,7 +26,7 @@ internal static class RebindUnifiedChecks
    Check(staleLevel,"queued_old_level_observation_sends_nothing");
    var cancelling=route.ProcessNextAsync(stop.Token);var cancelledLevel=await client.LevelAsync(client.Current,NewRebindLevelOperation.Cancel,stop.Token);
    Check(await cancelling&&cancelledLevel.Code==NewRebindLevelCode.Cancelled&&world.Aggregate.ReadCommittedBytes().SequenceEqual(beforeLevel),"level_cancel_and_denial_preserve_exact_root");
-   var sample=new NewRebindLevelRequest(1,NewRebindLevelProtocol.Mode,rejectedLevel.Identity,rejectedLevel.Nonce,1,NewRebindLevelOperation.Prepare,observed.StoreRevision,observed.RootSha256,"");
+   var sample=new NewRebindLevelRequest(2,NewRebindLevelProtocol.Mode,rejectedLevel.Identity,rejectedLevel.Nonce,1,NewRebindLevelOperation.Prepare,observed.StoreRevision,observed.RootSha256,"");
    var encodedLevel=NewRebindLevelProtocol.Encode(sample);Check(NewRebindLevelProtocol.DecodeRequest(encodedLevel)==sample,"level_request_canonical_roundtrip");
    bool unknownField=false;try{NewRebindLevelProtocol.DecodeRequest(System.Text.Encoding.UTF8.GetBytes(System.Text.Encoding.UTF8.GetString(encodedLevel)[..^1]+",\"Experience\":999}"));}catch(System.Text.Json.JsonException){unknownField=true;}catch(InvalidDataException){unknownField=true;}
    Check(unknownField,"level_client_experience_field_rejected");
@@ -65,7 +65,7 @@ internal static class RebindUnifiedChecks
   if(level)
   {
    var levelRoot=world.Aggregate.Read();var levelBytes=world.Aggregate.ReadCommittedBytes();
-   var attackLevel=new NewRebindLevelRequest(1,NewRebindLevelProtocol.Mode,RebindLevelFrameHandler.IdentitySha256,badLevelNonce?cancelled.Nonce:levelNonce!,badLevelNonce?999:1,NewRebindLevelOperation.Cancel,levelRoot.StoreRevision,levelRoot.AggregateSha256,"");
+   var attackLevel=new NewRebindLevelRequest(2,NewRebindLevelProtocol.Mode,RebindLevelFrameHandler.IdentitySha256,badLevelNonce?cancelled.Nonce:levelNonce!,badLevelNonce?999:1,NewRebindLevelOperation.Cancel,levelRoot.StoreRevision,levelRoot.AggregateSha256,"");
    var levelServing=route.ProcessNextAsync(stop.Token);await FrameCodec.WriteAsync(peer,NewRebindLevelProtocol.Request,NewRebindLevelProtocol.Encode(attackLevel),stop.Token);
    bool retired=false;try{await levelServing;}catch(InvalidDataException){retired=true;}
    Check(retired,badLevelNonce?"task_nonce_cannot_authorize_level_and_retires_owner":"replayed_level_request_retires_owner");return(checks,levelBytes);

@@ -7,7 +7,7 @@ namespace Jianxia2.BusinessHost.SourceItems;
 internal sealed class RebindLevelUpgradeService:IDisposable
 {
  internal static string IdentitySha256=>G.Policy.Hash(new{Version=1,Mode="NEW-rebind-explicit-manual-level-v1",Entry=RebindMapEntrySession.IdentitySha256,Authority="durable-source-cost-one-root-one-use",Automatic=false});
- internal sealed record Intent(long StoreRevision,string RootSha256,int FromLevel,int ToLevel);
+ internal sealed record Intent(long StoreRevision,string RootSha256,int FromLevel,int ToLevel,long ExperienceCost,long AvailableExperience);
  static readonly ConditionalWeakTable<RebindMapEntrySession,object> Claims=new();
  readonly RebindMapEntrySession map;LevelUpgradeAuthorization? capability;Intent? pending;bool closed;
  internal RebindLevelUpgradeService(SslStream stream,RebindMapEntrySession map,string identity)
@@ -18,7 +18,7 @@ internal sealed class RebindLevelUpgradeService:IDisposable
    if(root.StoreRevision!=revision||root.AggregateSha256!=hash)throw new InvalidOperationException("level_stale_root");
    CancelCore(store,lease);var fence=new GuideWorldFence(root.Position,root.ConnectionGeneration,true);
    capability=store.PrepareLevelUpgrade(lease,root,fence);
-   return pending=new(root.StoreRevision,root.AggregateSha256,root.DerivedLevel,checked(root.DerivedLevel+1));
+   return pending=new(root.StoreRevision,root.AggregateSha256,root.DerivedLevel,checked(root.DerivedLevel+1),capability.QuotedExperienceCost,root.AvailableExperience);
   });}
  }
  internal CombatQuestSnapshot Confirm(Intent intent)

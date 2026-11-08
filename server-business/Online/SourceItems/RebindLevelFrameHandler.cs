@@ -12,7 +12,7 @@ internal sealed class RebindLevelFrameHandler:IDisposable
  readonly string nonce=Token();string intent="";RebindLevelUpgradeService.Intent? pending;long watermark;
  static string Token()=>Convert.ToHexString(RandomNumberGenerator.GetBytes(32)).ToLowerInvariant();
  internal RebindLevelFrameHandler(SslStream stream,RebindMobileMapSession mobile){this.stream=stream;this.mobile=mobile;service=mobile.AttachLevelDispatcher(stream);}
- NewRebindLevelReply Response(long id,NewRebindLevelCode code,string receipt=""){var root=mobile.ReadCurrent();return new(1,NewRebindLevelProtocol.Mode,IdentitySha256,nonce,id,code,root.StoreRevision,root.AggregateSha256,code==NewRebindLevelCode.Prepared?intent:"",root.DerivedLevel,receipt);}
+ NewRebindLevelReply Response(long id,NewRebindLevelCode code,string receipt=""){var root=mobile.ReadCurrent();return new(2,NewRebindLevelProtocol.Mode,IdentitySha256,nonce,id,code,root.StoreRevision,root.AggregateSha256,code==NewRebindLevelCode.Prepared?intent:"",root.DerivedLevel,receipt,code==NewRebindLevelCode.Prepared?pending!.ExperienceCost:0,code==NewRebindLevelCode.Prepared?pending!.AvailableExperience:0);}
  internal Task StartAsync(CancellationToken stop)=>Send(Response(0,NewRebindLevelCode.Ready),stop);
  Task Send(NewRebindLevelReply r,CancellationToken stop)=>FrameCodec.WriteAsync(stream,NewRebindLevelProtocol.Reply,NewRebindLevelProtocol.Encode(r),stop);
  internal async Task<bool> ProcessAsync(Packet packet,CancellationToken stop)
@@ -28,7 +28,7 @@ internal sealed class RebindLevelFrameHandler:IDisposable
     else{service.Cancel();pending=null;intent="";}
    }else{service.Cancel();pending=null;intent="";}
    reply=Response(r.RequestId,code,receipt);
-  }catch{unknown=true;reply=new(1,NewRebindLevelProtocol.Mode,IdentitySha256,nonce,r.RequestId,NewRebindLevelCode.OutcomeUnknown,-1,"","",0,"");}
+  }catch{unknown=true;reply=new(2,NewRebindLevelProtocol.Mode,IdentitySha256,nonce,r.RequestId,NewRebindLevelCode.OutcomeUnknown,-1,"","",0,"");}
   await Send(reply,stop);return !unknown;
  }
  internal void CancelPending(){if(pending is null)return;service.Cancel();pending=null;intent="";}

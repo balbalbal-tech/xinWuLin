@@ -61,3 +61,35 @@ process564076KiB, no guard trigger. Earlier retained attempts failed compilation
 (an int/uint fixture selector) and the first stale request after AttachGeneric
 created its real persistent genesis. The fixture now explicitly reads the latest
 root before issuing the first movement request; no failed upgrade is retried.
+
+## Source quote and confirmation controller
+
+The latest Level wire is explicitly version2 (`source-cas-quote-v2`) and the
+Level-enabled unified join is `level-quote-dispatch-v3`. Old Level-wire clients
+fail identity/version negotiation; task/movement-only v1 remains unchanged.
+Prepared replies carry the immutable cost of the exact Store capability and
+that root's available XP. The Store only exposes a read-only cost property; its
+cost table, persistence schema, authorization and atomic commit rules do not
+change. Non-Prepared replies cannot carry quotes.
+
+`NewRebindLevelController` prepares a display with source/target level, exact
+cost and available XP. Confirm requires the exact currently displayed object
+and current client observation. Copied displays, double-clicks, closed displays
+and cross-channel observations cannot submit confirmation. Close while Prepare
+is in flight invalidates the returned display so it cannot reopen. Its hidden
+server preparation cannot be confirmed through this controller and is retired
+by a subsequent explicit action or normal capability expiry. Closing an already
+shown quote sends Cancel. Retired owners hide the display. No uncertain result
+is automatically retried.
+
+This is a tested UI-facing controller, not a rendered Godot panel or ordinary
+lobby integration. The task lane's lobby transfer/UI must explicitly negotiate
+the current Level identity and retain the one-reader owner before binding it.
+Default startup, existing saves and original experience costs are unchanged.
+
+Final quote/controller run:195 checks passed,26.85seconds, exit0,
+group717712KiB/process538284KiB. Final v1/Level boundary regression:551 checks
+passed,19.07seconds, exit0, group716080KiB/process550276KiB. Both use the unchanged
+shared lock and120s/1024MiB/768MiB guard; no trigger or compiler warning/error.
+The earlier quote run is retained but not counted as final-source verification.
+No remote CI or full graphical-client pass is implied by these local results.
