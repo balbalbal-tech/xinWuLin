@@ -6,6 +6,7 @@ using XinWuLin.NewQuest1201;
 namespace XinWuLin.All31ManualLevel.Persistence;
 public sealed record ReviewedGuide1267SubmitOutcome(G.RewardReceipt Receipt,long RootRevision,string BeforeRootSha256,string TransactionSha256);
 public sealed record ReviewedGuide1268SubmitOutcome(G.RewardReceipt Receipt,long RootRevision,string BeforeRootSha256,string TransactionSha256);
+public sealed record ReviewedGuide1269SubmitOutcome(G.RewardReceipt Receipt,long RootRevision,string BeforeRootSha256,string TransactionSha256);
 public sealed record ReviewedGuideRootEntry(long RootRevision,string BeforeRootSha256,G.QuestTransaction Transaction);
 public sealed partial class FreshCombatQuestStore
 {
@@ -27,6 +28,10 @@ public sealed partial class FreshCombatQuestStore
  {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{return s.Core!.Prepare(1268,G.ActionKind.Submit,CombinedReviewedDeployment.Value.Get(1268).Verifiers.Single());}finally{levelOperationBusy=false;}}}
  public ReviewedGuide1268SubmitOutcome? ReadReviewedGuide1268Submit(AggregateLease owner,CombatQuestSnapshot expected,string instanceId)
  {lock(gate){RequireLease(owner);CheckExpected(expected);if(!IsCombinedGuideEquipmentProfile)throw Conflict("combined1268_outcome_profile");var p=current.ReviewedGuides1267!;if(p.Transactions.Length<7)return null;var e=p.Transactions[6];var reward=e.Transaction.After.Rewards.Single(x=>x.QuestId==1268);if(reward.InstanceId!=instanceId)throw Conflict("combined1268_outcome_instance");return new(reward,e.RootRevision,e.BeforeRootSha256,e.Transaction.TransactionSha256);}}
+ public G.ContactEvidence PrepareReviewedGuide1269Submit(AggregateLease owner,CombatQuestSnapshot expected)
+ {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{return s.Core!.Prepare(1269,G.ActionKind.Submit,CombinedReviewedDeployment.Value.Get(1269).Verifiers.Single());}finally{levelOperationBusy=false;}}}
+ public ReviewedGuide1269SubmitOutcome? ReadReviewedGuide1269Submit(AggregateLease owner,CombatQuestSnapshot expected,string instanceId)
+ {lock(gate){RequireLease(owner);CheckExpected(expected);if(!IsCombinedGuideEquipmentProfile)throw Conflict("combined1269_outcome_profile");var p=current.ReviewedGuides1267!;if(p.Transactions.Length<10)return null;var e=p.Transactions[9];var reward=e.Transaction.After.Rewards.Single(x=>x.QuestId==1269);if(reward.InstanceId!=instanceId)throw Conflict("combined1269_outcome_instance");return new(reward,e.RootRevision,e.BeforeRootSha256,e.Transaction.TransactionSha256);}}
  public G.ContactEvidence PrepareReviewedGuide1267Submit(AggregateLease owner,CombatQuestSnapshot expected)
  {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{return s.Core!.Prepare(1267,G.ActionKind.Submit,CombinedReviewedDeployment.Value.Get(1267).Verifiers.Single());}finally{levelOperationBusy=false;}}}
  public ReviewedGuide1267SubmitOutcome? ReadReviewedGuide1267Submit(AggregateLease owner,CombatQuestSnapshot expected,string instanceId)
@@ -48,6 +53,7 @@ public sealed partial class FreshCombatQuestStore
  static bool PublisherContact(CombatQuestSnapshot s)=>s.Position.MapId==1&&Math.Pow(s.Position.X-(-27.14739990234375),2)+Math.Pow(s.Position.Y,2)+Math.Pow(s.Position.Z-0.3445959985256195,2)<=2.25;
  static bool VerifierContact(CombatQuestSnapshot s)=>s.Position.MapId==1&&Math.Pow(s.Position.X-(-21.75429916381836),2)+Math.Pow(s.Position.Y,2)+Math.Pow(s.Position.Z-10.531700134277344,2)<=2.25;
  static bool Verifier1268Contact(CombatQuestSnapshot s)=>s.Position.MapId==1&&Math.Pow(s.Position.X-(-6.039919853210449),2)+Math.Pow(s.Position.Y,2)+Math.Pow(s.Position.Z-4.296309947967529,2)<=2.25;
+ static bool Verifier1269Contact(CombatQuestSnapshot s)=>s.Position.MapId==1&&Math.Pow(s.Position.X-12.358699798583984,2)+Math.Pow(s.Position.Y,2)+Math.Pow(s.Position.Z-23.410600662231445,2)<=2.25;
  static void ValidateCombinedTransaction(CombatQuestSnapshot root,G.Aggregate? before,G.QuestTransaction tx,G.IGuideRootProofAuthority authority)
  {
   var d=CombinedReviewedDeployment.Value;var world=Projection(root);
@@ -61,7 +67,8 @@ public sealed partial class FreshCombatQuestStore
   else if(before.Revision==5){if(!Verifier1268Contact(root))throw Conflict("combined1268_actual_verifier_position");ValidateCombined1268Submit(d,before,tx,world);}
   else if(before.Revision==6){if(!Verifier1268Contact(root))throw Conflict("combined1269_actual_publisher_position");ValidateCombined1269Accept(d,before,tx,world,root.StoreRevision);}
   else if(before.Revision==7)ValidateCombined1269Visit(d,before,tx,GuideObservation(root),authority);
-  else throw Conflict("combined1269_submit_not_enabled");
+  else if(before.Revision==8){if(!Verifier1269Contact(root))throw Conflict("combined1269_actual_verifier_position");ValidateCombined1269Submit(d,before,tx,world);}
+  else throw Conflict("combined_guide_chain_completed");
  }
  static void ValidateCombined1269Accept(G.Deployment d,G.Aggregate before,G.QuestTransaction tx,G.WorldContext actual,long floor)
  {
@@ -81,6 +88,16 @@ public sealed partial class FreshCombatQuestStore
   var state=before.Quests[1];string receipt=G.Policy.Hash(new{Domain="NEW-generic-quest-reward",before.CharacterId,q.Id,state.InstanceId,q.SourceSha256,q.Experience,Deployment=before.DeploymentSha256});
   var expected=before with{Revision=6,World=actual,Quests=before.Quests.SetItem(1,state with{Phase=G.QuestPhase.Completed}),Rewards=before.Rewards.Add(new(1268,state.InstanceId,q.SourceSha256,650,receipt))};
   if(q.Experience!=650||G.Policy.Hash(tx.After)!=G.Policy.Hash(expected))throw Conflict("combined1268_exact_preserved_reward");
+ }
+ static void ValidateCombined1269Submit(G.Deployment d,G.Aggregate before,G.QuestTransaction tx,G.WorldContext actual)
+ {
+  var b=before.World;var q=d.Get(1269);G.RecoveryRules.World(actual);G.RecoveryRules.Eligible(q,actual,before);
+  if(before.Revision!=8||before.Quests.Length!=3||before.Quests[0].QuestId!=1267||before.Quests[0].Phase!=G.QuestPhase.Completed||before.Quests[1].QuestId!=1268||before.Quests[1].Phase!=G.QuestPhase.Completed||before.Quests[2].QuestId!=1269||before.Quests[2].Phase!=G.QuestPhase.Ready||before.Quests[2].Progress!=1||before.GuideVisits.Length!=3||before.Rewards.Length!=2||before.Rewards[0].QuestId!=1267||before.TotalEarned!=1300)throw Conflict("combined1269_exact_ready_prerequisite");
+  if(actual.CharacterId!=b.CharacterId||actual.Connection!=b.Connection||actual.Epoch<b.Epoch||actual.Epoch==b.Epoch&&(actual.MapId!=b.MapId||actual.PoseRevision<b.PoseRevision)||actual.Level<b.Level||actual.Career!=b.Career||actual.Sect!=b.Sect||actual.Gender!=b.Gender||actual.Camp!=b.Camp)throw Conflict("combined1269_submit_actual_world");
+  if(tx.Kind!="Submit"||tx.TransactionId is not{Length:32}||!tx.TransactionId.All(c=>c is >= '0' and <= '9' or >= 'a' and <= 'f')||tx.BeforeRevision!=8||tx.BeforeSha256!=G.Policy.Hash(before)||tx.AfterSha256!=G.Policy.Hash(tx.After)||tx.TransactionSha256!=G.Policy.Hash(tx with{TransactionSha256=""}))throw Conflict("combined1269_submit_hash_chain");
+  var state=before.Quests[2];string receipt=G.Policy.Hash(new{Domain="NEW-generic-quest-reward",before.CharacterId,q.Id,state.InstanceId,q.SourceSha256,q.Experience,Deployment=before.DeploymentSha256});
+  var expected=before with{Revision=9,World=actual,Quests=before.Quests.SetItem(2,state with{Phase=G.QuestPhase.Completed}),Rewards=before.Rewards.Add(new(1269,state.InstanceId,q.SourceSha256,650,receipt))};
+  if(q.Experience!=650||G.Policy.Hash(tx.After)!=G.Policy.Hash(expected))throw Conflict("combined1269_exact_preserved_reward");
  }
  static void ValidateCombined1268Visit(G.Deployment d,G.Aggregate before,G.QuestTransaction tx,G.GuideRootObservation observed,G.IGuideRootProofAuthority authority)
  {
@@ -143,7 +160,7 @@ public sealed partial class FreshCombatQuestStore
   internal readonly AggregateLease Owner=owner;internal G.QuestEngine? Core;internal bool PublicationAttempted;
   void Owned(){if(store.disposed||store.IsFaulted||!ReferenceEquals(store.activeLease,Owner)||!ReferenceEquals(store.combinedSession,this))throw Conflict("combined_owner_retired");_=store.RequireGenericMapOwner(Owner);}
   public G.WorldContext Read(){Owned();var old=store.current;var w=trusted.Read();Owned();if(!ReferenceEquals(old,store.current)||w!=Projection(old))throw Conflict("combined_world_projection");return w;}
-  public bool IsContact(G.NpcIdentity npc){Owned();var old=store.current;bool contact=trusted.IsContact(npc);Owned();return ReferenceEquals(old,store.current)&&(npc==CombinedReviewedDeployment.Value.Get(1267).Publishers.Single()&&PublisherContact(old)||npc==CombinedReviewedDeployment.Value.Get(1267).Verifiers.Single()&&VerifierContact(old)||npc==CombinedReviewedDeployment.Value.Get(1268).Verifiers.Single()&&Verifier1268Contact(old))&&contact;}
+  public bool IsContact(G.NpcIdentity npc){Owned();var old=store.current;bool contact=trusted.IsContact(npc);Owned();return ReferenceEquals(old,store.current)&&(npc==CombinedReviewedDeployment.Value.Get(1267).Publishers.Single()&&PublisherContact(old)||npc==CombinedReviewedDeployment.Value.Get(1267).Verifiers.Single()&&VerifierContact(old)||npc==CombinedReviewedDeployment.Value.Get(1268).Verifiers.Single()&&Verifier1268Contact(old)||npc==CombinedReviewedDeployment.Value.Get(1269).Verifiers.Single()&&Verifier1269Contact(old))&&contact;}
   public long LatestSequence{get{Owned();return store.current.StoreRevision;}}
   public bool TryRead(object value,out G.ConfirmedDeath? death){death=null;return false;}
   public G.GuideRootObservation ReadCurrent(){_=Read();return GuideObservation(store.current);}
@@ -156,6 +173,7 @@ public sealed partial class FreshCombatQuestStore
     if(before?.Revision==0&&!IsContact(CombinedReviewedDeployment.Value.Get(1267).Publishers.Single()))return new(G.CommitStatus.Rejected,"","");
     if((before?.Revision is 2 or 3)&&!IsContact(CombinedReviewedDeployment.Value.Get(1267).Verifiers.Single()))return new(G.CommitStatus.Rejected,"","");
     if((before?.Revision is 5 or 6)&&!IsContact(CombinedReviewedDeployment.Value.Get(1268).Verifiers.Single()))return new(G.CommitStatus.Rejected,"","");
+    if(before?.Revision==8&&!IsContact(CombinedReviewedDeployment.Value.Get(1269).Verifiers.Single()))return new(G.CommitStatus.Rejected,"","");
     ValidateCombinedTransaction(old,before,tx,this);var next=partition with{Revision=partition.Revision+1,Transactions=partition.Transactions.Add(new(old.StoreRevision+1,old.AggregateSha256,tx))};
     PublicationAttempted=true;store.Commit(old.Position,old.Inventory,old.Quest,old.Combat,old.KillQuest,reviewedGuides1267:next);return new(G.CommitStatus.Applied,tx.TransactionSha256,tx.AfterSha256);
    }catch(QuestStoreConflictException){return new(G.CommitStatus.Rejected,"","");}catch{store.IsFaulted=true;return new(G.CommitStatus.OutcomeUnknown,"","");}
