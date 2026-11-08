@@ -561,3 +561,29 @@ SpellEffect的部分表现方法把传入time及workTime-appearTime除1000用于
 后续原技能/怪物技能接入应分别证明配置读取、真实拥有者等级、执行器支持和当前目标/资源/生命周期，覆盖未知ID、超等级、派生阶段及过期快照。当前NPC只读查询/组合探针不因能返回配置就获得Host执行权限。
 
 本批 [学习/拥有权静态证据](feature-gaps/learning-boundaries-20261108.json) 核验3份原客户端blob、四值读取和30槽边界，以及当前授予/修饰/执行筛选。未授予或学习技能、编译或执行GS/GUI。
+
+## 第二十三批：怪物AI调度时钟与成功边界
+
+本批限定调度入口及接入契约，不重做技能选择审计，不修改或执行追击/回位候选。以下当前实现仍指本文件固定基线，而非其他开发分支或最新main。
+
+### FG-AITICK-001：原AI间隔是无符号严格比较，不是技能冷却
+
+仓库保留的 [58b392原反汇编](reverse/gs-ai/phase1/evidence/58b392.asm) 在58b3a8取帧，32位减去保存帧，58b3c0以seta判断差值严格大于interval；相等时不执行到期分支。该函数没有把帧换算成毫秒，也没有按技能ID读取冷却。不能用CombatTest的单一CooldownUntilMs替代它，或以每帧调用选择器模拟原调度。
+
+[DetachedBinding](../server/GS/ActiveAiOwnership/Recovered_Ef8DetachedBinding.cs) 保留unchecked uint差值与严格比较；[实际持有根前缀](../server/GS/WalkStep/FiniteHeldCommandPrefix.cs) 同样读取EF8/F14并比较。移植时需分别验证差值等于间隔、超过间隔、32位回绕和有符号模板间隔扩展，不能擅自将负模板值夹为零。本批只核对这些实现/指令，不宣称跑过边界用例。
+
+### FG-AITICK-002：第二次取帧与回调完成不能被一次成功标志吞掉
+
+原58b41b回调之后在58b427再次取帧，58b432保存该第二次值；策略或owner为空时也跳到第二次取帧并返回1。故调度返回1不证明执行了AI回调，更不证明已选技能、命中、扣血或完成整个心跳。
+
+DetachedBinding允许两次帧观察不同；当共同前缀已经返回、第二次帧未知时，[待续写处理](../server/GS/ActiveAiOwnership/Recovered_AiCommonPrefix.cs) 保存pending，ResumeCommonPrefixStampAt58B427仅续写时间戳，不重放回调和先前写入。当前实际持有根前缀则将两处标为StableGlobalFrame并使用同一个sourceFrame，这是有限输入契约，不能据此声称原函数只读一次时钟。
+
+后续主动施法接入应保留“未到期、到期但无回调、回调停在未知边界、回调返回但待时间戳、调度完成、命令消费、技能结算”的区别。重试不能重抽技能、重复入队或重复扣费；不得用动画、一次返回1或被动反击完成来填补这些阶段。
+
+### FG-AITICK-003：真实持有根桥存在，但有限安装不等于任意怪物已启用
+
+[持有根AI安装](../server/GS/NpcFreshConstruction/Recovered_HeldTable5Ai.cs) 明确只接收kind0及三个原模板键0xedacd627/0xeda8b81c/0xeda1e62c，并要求实际KNpc/self身份、两个已知空AI字段和同一registry的存活策略。该有限域对应原表47/49/107，设置vision300与interval9。不能把任意显示名称、移动端ID或另一个AI类型自动映射进这个域。
+
+[安装桥](../server/GS/WalkStep/NewHeldTable5AiBridge.cs)要求独占已注册实际根；共同前缀继续依赖已有目标解析器或原生region/pool生产者，缺失时返回明确边界。该文件注释的“no scene factory or Host enables it”仅是此桥的声明，不作为全仓无其他入口的证明。后续接入应沿所选运行模式证明安装调用者、真实模板、region/pool归属、独立时钟、队列与消费者；只读查询、detached探针以及这个桥本身均不能替代整条实际链。已有有限接入也不能被笼统写成“完全没有AI”。
+
+本批 [调度静态证据](feature-gaps/ai-scheduler-boundaries-20261108.json) 从保留反汇编重新拼接176字节并匹配既有函数pin，核对当前调度、续写和安装边界。未重新取得或执行完整原ELF，未运行AI、战斗、编译或GUI；没有新增运行时资源哈希要求。
