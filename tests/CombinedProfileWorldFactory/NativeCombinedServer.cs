@@ -19,7 +19,9 @@ internal static class NativeCombinedServer
   using(var directory=NewOrdinaryCharacterDirectory.Open(directoryPath,factory))
   {
    using var listener=new TcpListener(IPAddress.Loopback,0);listener.Start();
-   using(var output=new StreamWriter(new FileStream(portFile,FileMode.CreateNew)))output.Write(JsonSerializer.Serialize(new{Port=((IPEndPoint)listener.LocalEndpoint).Port,Identity=CombinedSelectedFrameRoute.IdentitySha256}));
+   string readyFile=portFile+".ready";
+   using(var output=new StreamWriter(new FileStream(readyFile,FileMode.CreateNew)))output.Write(JsonSerializer.Serialize(new{Port=((IPEndPoint)listener.LocalEndpoint).Port,Identity=CombinedSelectedFrameRoute.IdentitySha256}));
+   File.Move(readyFile,portFile,false); // Publish only a complete endpoint; existence is the probe readiness signal.
    using var socket=await listener.AcceptTcpClientAsync(stop.Token);using var stream=socket.GetStream();
    using var selected=await NewCombinedLobbySelection.AcceptAsync(stream,directory,factory,stop.Token)??throw new Exception("native_combined_selection_missing");
    var save=selected.Game.WorldSave;var before=save.Aggregate.Read();if(before.MultiEquipment!.Instance is not null)throw new Exception("ui_weapon_was_pregranted");Console.WriteLine("PASS actual_tcp_creation_enters_with_no_pregranted_item");var p=save.Position with{MapEpoch=save.Position.MapEpoch+1,Revision=save.Position.Revision+1};
@@ -27,6 +29,14 @@ internal static class NativeCombinedServer
    int frames=0;while(await route.ProcessNextAsync(stop.Token))if(++frames>16)throw new Exception("native_frame_budget");
    var final=save.Aggregate.Read();if(final.MultiEquipment!.Locations[0]!="bag:0"||final.MultiEquipment.Moves?.Length!=2||final.MultiEquipment.Instances.Length!=1||final.TotalExperience!=before.TotalExperience||XinWuLin.GenericNewQuest.Policy.Hash(final.ReviewedGuides1267)!=XinWuLin.GenericNewQuest.Policy.Hash(before.ReviewedGuides1267))throw new Exception("native_combined_conservation");
    Console.WriteLine("PASS actual_godot_claim_confirm_and_two_moves_preserve_quests_xp");
+   var projected=CombinedEquipmentService.View(final);if(projected.InstanceId!=final.MultiEquipment!.Instance!.InstanceId)throw new Exception("source_projection_identity");
+   Console.WriteLine("PASS real_owned_source_projection");
+   foreach(var bad in new[]{final.MultiEquipment.Instance with{SourceRowSha256=new string('0',64)},final.MultiEquipment.Instance with{CharacterId="foreign"},final.MultiEquipment.Instance with{InstanceId=new string('0',64)}})
+   {
+    bool rejected=false;try{_=CombinedEquipmentService.View(final with{MultiEquipment=final.MultiEquipment with{Instance=bad}});}catch(InvalidDataException){rejected=true;}
+    if(!rejected)throw new Exception("source_projection_corruption_accepted");Console.WriteLine("PASS corrupt_source_owner_instance_projection_rejected");
+   }
+
   }
   using(var directory=NewOrdinaryCharacterDirectory.Open(directoryPath,factory))
   {

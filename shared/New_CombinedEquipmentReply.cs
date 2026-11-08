@@ -19,7 +19,7 @@ public static partial class NewCombinedEquipmentProtocol
   bool prepared=r.Code==NewCombinedReplyCode.Prepared;
   if(prepared?r.Ticket==Guid.Empty||r.LifetimeMilliseconds!=CapabilityLifetimeMilliseconds:r.Ticket!=Guid.Empty||r.LifetimeMilliseconds!=0)return false;
   if(r.Code is not(NewCombinedReplyCode.Prepared or NewCombinedReplyCode.Committed))return r.State is null;
-  var s=r.State;if(prepared&&s is null)return true;return s is not null&&s.StoreRevision>0&&Hex(s.AggregateSha256)&&Hex(s.InstanceId)&&s.Generation>0&&s.Location is "bag:0" or "worn:2"&&Hex(s.ReceiptSha256);
+  var s=r.State;if(prepared&&s is null)return true;return s is not null&&s.StoreRevision>0&&Hex(s.AggregateSha256)&&Hex(s.InstanceId)&&s.Generation==NewCombinedEquipmentSource.Generation&&s.Location is "bag:0" or "worn:2"&&Hex(s.ReceiptSha256);
  }
  public static byte[] EncodeReply(NewCombinedEquipmentReply reply)
  {

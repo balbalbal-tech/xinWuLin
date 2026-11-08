@@ -7,6 +7,7 @@ using Jianxia2.BusinessHost.SourceItems;
 using Jianxia2.Shared.ConfiguredWorld;
 using XinWuLin.All31ManualLevel.Persistence;
 using G=XinWuLin.GenericNewQuest;
+if(args.Length==5&&args[0]=="--rebind-boundary"){ProfileBoundaryChecks.Run(args[1],args[2],args[3],args[4]);return;}
 if(args.Length==6&&args[0]=="--native-combined-server"){await NativeCombinedServer.Run(args[1],args[2],args[3],args[4],args[5]);return;}
 if(args.Length!=4)throw new ArgumentException("repo baseline fresh-root maps");
 string repo=Path.GetFullPath(args[0]),config=Path.Combine(args[1],"config/new-configured-world"),root=Path.GetFullPath(args[2]);if(Directory.Exists(root))throw new IOException("fresh_only");Directory.CreateDirectory(root);

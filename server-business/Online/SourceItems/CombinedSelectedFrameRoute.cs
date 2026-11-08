@@ -12,7 +12,7 @@ namespace Jianxia2.BusinessHost.SourceItems;
 internal sealed class CombinedSelectedFrameRoute:IDisposable
 {
  static readonly ConditionalWeakTable<Stream,object> joined=new();
- internal static string IdentitySha256=>G.Policy.Hash(new{Version=1,Protocol=NewCombinedEquipmentProtocol.Mode,MapEntry=CombinedMapEntrySession.IdentitySha256,EquipmentPolicy=FreshCombatQuestStore.CombinedEquipmentOperationsPolicySha256,Claim="fixed-source-once-per-character-two-step-root-ticket-v2"});
+ internal static string IdentitySha256=>G.Policy.Hash(new{Version=1,Protocol=NewCombinedEquipmentProtocol.Mode,SourceDisplay=NewCombinedEquipmentSource.IdentitySha256,MapEntry=CombinedMapEntrySession.IdentitySha256,EquipmentPolicy=FreshCombatQuestStore.CombinedEquipmentOperationsPolicySha256,Claim="fixed-source-once-per-character-two-step-root-ticket-v2"});
  readonly Stream stream;readonly CombinedMapEntrySession map;readonly CombinedEquipmentService service;int reading;volatile bool closed;
  CombinedSelectedFrameRoute(Stream stream,CombinedMapEntrySession map){this.stream=stream;this.map=map;service=new(map);}
  internal static async Task<CombinedSelectedFrameRoute?> AcceptSelectedAsync(Stream stream,NewConfiguredManualLevelWorldSave save,NewOrdinaryCharacterSelectionAuthorization authorization,object gate,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,Func<NewConfiguredWorldPosition> position,Func<bool> active,CancellationToken stop)
@@ -33,7 +33,7 @@ internal sealed class CombinedSelectedFrameRoute:IDisposable
     authorized=true;
     try{route=new(stream,map);}catch{map.Dispose();throw;}
     var root=map.ReadCurrent();var p=root.MultiEquipment!;NewCombinedEquipmentView? item=null;
-    if(p.Instance is{} i){var receipt=p.Moves is{} moves&&!moves.IsDefaultOrEmpty?moves[^1]:p.Claim!;item=new(root.StoreRevision,root.AggregateSha256,i.InstanceId,i.Generation,p.Locations[0],receipt.ReceiptSha256);}
+    if(p.Instance is not null)item=CombinedEquipmentService.View(root);
     reply=new(1,NewCombinedEquipmentProtocol.Mode,NewCombinedJoinCode.Accepted,IdentitySha256,new(root.CharacterId,root.ConnectionGeneration,(uint)root.Position.MapId,root.Position.MapEpoch,root.Position.Revision,root.StoreRevision,root.AggregateSha256,item));
    }
   }

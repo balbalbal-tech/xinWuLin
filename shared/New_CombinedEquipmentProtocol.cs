@@ -22,7 +22,7 @@ public static partial class NewCombinedEquipmentProtocol
  public static bool Shape(NewCombinedEquipmentRequest? r)
  {
   if(r is null||r.Version!=Version||r.Mode!=Mode||r.RequestId<1||!Enum.IsDefined(r.Operation)||!Enum.IsDefined(r.Action))return false;
-  if(r.Operation==NewCombinedOperation.Prepare)return r.StoreRevision>=0&&Hex(r.AggregateSha256)&&r.Ticket==Guid.Empty&&(r.Action==NewCombinedAction.Claim?r.InstanceId==""&&r.Generation==0:r.Action is NewCombinedAction.Equip or NewCombinedAction.Unequip&&Hex(r.InstanceId)&&r.Generation>0);
+  if(r.Operation==NewCombinedOperation.Prepare)return r.StoreRevision>=0&&Hex(r.AggregateSha256)&&r.Ticket==Guid.Empty&&(r.Action==NewCombinedAction.Claim?r.InstanceId==""&&r.Generation==0:r.Action is NewCombinedAction.Equip or NewCombinedAction.Unequip&&Hex(r.InstanceId)&&r.Generation==NewCombinedEquipmentSource.Generation);
   return r.Action==NewCombinedAction.None&&r.StoreRevision==-1&&r.AggregateSha256==""&&r.InstanceId==""&&r.Generation==0&&(r.Operation==NewCombinedOperation.Confirm?r.Ticket!=Guid.Empty:r.Ticket==Guid.Empty);
  }
  public static byte[] Encode(NewCombinedEquipmentRequest request)

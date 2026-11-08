@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using Jianxia2.Shared.ConfiguredWorld;
 using Jianxia2.BusinessHost.SourceItems;
 using XinWuLin.All31Combat;
 if(args.Length!=2)throw new ArgumentException("weapon table and equip_shop module");
@@ -17,6 +18,7 @@ foreach(uint seed in new uint[]{0,1,17,uint.MaxValue})foreach(uint time in new u
  var equipped=EquipmentLocationPlanner.Equip(isolated,owner,1,candidate.Id,candidate.Generation,0,null).After;
  var removed=EquipmentLocationPlanner.Unequip(equipped,owner,2,candidate.Id,candidate.Generation,0).After;
  Check(ReferenceEquals(removed.Instances,isolated.Instances)&&removed.Locations[candidate.Id]==new EquipmentPlanBag(0),"real_identity_survives_isolated_equip_unequip");
+ Check(NewCombinedEquipmentSource.Generation==item.Generation&&NewCombinedEquipmentSource.Name==bound.Definition.Name&&NewCombinedEquipmentSource.PhysicalLine==bound.Definition.Line&&NewCombinedEquipmentSource.Detail==bound.Definition.Detail&&NewCombinedEquipmentSource.Particular==bound.Definition.Particular&&NewCombinedEquipmentSource.NativePosition==bound.NativePosition&&NewCombinedEquipmentSource.TableSha256==bound.Definition.SourceSha256&&NewCombinedEquipmentSource.RowSha256==item.SourceRowSha256&&NewCombinedEquipmentSource.PositionSourceSha256==OriginalEquipmentPositions.SourceSha256,"client_display_contract_matches_actual_original_row_and_slot");
  Check(bound.Definition.Name=="水火棍"&&bound.Definition.Line==68&&bound.Definition.Detail==5&&bound.Definition.Particular==29&&bound.Definition.PhysicalDamage==new OriginalAttackRange(18,36),"source_definition_join");
  Reject(()=>TrainingEquipmentSourceBinding.Verify(item,"other",claim,table,positions),"foreign_owner");
  Reject(()=>TrainingEquipmentSourceBinding.Verify(item,owner,new string('b',64),table,positions),"foreign_claim");

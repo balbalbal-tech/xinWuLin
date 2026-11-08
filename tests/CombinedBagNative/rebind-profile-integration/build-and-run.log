@@ -1,0 +1,68 @@
+{"stage": "/workspace/scratch/82170c2f696a/rebind-equipment-native-stage-01", "assets": 135, "bytes": 153321071}
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GenericQuestCore -> /workspace/scratch/82170c2f696a/inventory-armor-work-20261108/server-business/GenericQuestCore/core/bin/Debug/net8.0/GenericNewQuestCore.dll
+  Store -> /workspace/scratch/82170c2f696a/inventory-armor-work-20261108/tests/MultiPartStoreSchema/Store/bin/Debug/net8.0/All31ManualLevelAggregate.dll
+  Test -> /workspace/scratch/82170c2f696a/inventory-armor-work-20261108/tests/CombinedProfileWorldFactory/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.27
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/rebind-equipment-native-stage-01/NativeBag.csproj (in 271 ms).
+  NativeBag -> /workspace/scratch/82170c2f696a/rebind-equipment-native-stage-01/.godot/mono/temp/bin/Debug/NativeBag.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.74
+PASS actual_tcp_creation_enters_with_no_pregranted_item
+PASS actual_godot_claim_confirm_and_two_moves_preserve_quests_xp
+PASS real_owned_source_projection
+PASS corrupt_source_owner_instance_projection_rejected
+PASS corrupt_source_owner_instance_projection_rejected
+PASS corrupt_source_owner_instance_projection_rejected
+PASS actual_godot_move_result_cold_reopen
+PASS native_fresh_item_absent_claim_available
+PASS native_enabled_核验领取
+PASS native_button_in_viewport_核验领取
+PASS claim_prepare_no_optimistic_item
+PASS pending_claim_never_invents_slot_item
+PASS native_enabled_关闭
+PASS native_button_in_viewport_关闭
+PASS claim_cancel_no_item
+PASS native_enabled_核验领取
+PASS native_button_in_viewport_核验领取
+PASS native_enabled_确认本次
+PASS native_button_in_viewport_确认本次
+PASS second_claim_disabled
+PASS native_label_exact_owned_identity
+PASS only_owned_bag_cell_interactive
+PASS slot_full_owned_instance_no_truncation
+PASS native_owned_source_row_identity
+PASS native_enabled_CombinedBagSlot0
+PASS native_button_in_viewport_CombinedBagSlot0
+PASS native_prepare_no_optimistic_equip
+PASS pending_move_disables_both_cells
+PASS native_enabled_确认本次
+PASS native_button_in_viewport_确认本次
+PASS only_owned_weapon_cell_interactive
+PASS native_enabled_CombinedWeaponSlot2
+PASS native_button_in_viewport_CombinedWeaponSlot2
+PASS native_enabled_关闭
+PASS native_button_in_viewport_关闭
+PASS native_close_does_not_unequip
+PASS entry_keyboard_reopens_bag
+PASS cancel_completed_without_pending_ticket
+PASS native_enabled_CombinedWeaponSlot2
+PASS native_button_in_viewport_CombinedWeaponSlot2
+PASS native_enabled_确认本次
+PASS native_button_in_viewport_确认本次
+PASS native_closed
+PASS client_disposal_retires_dispatch
+PASS entry_invalid_session_disabled
+PASS entry_invalid_session_cannot_reopen
+NATIVE_BAG PASS 54; native mouse events, no screenshot claim

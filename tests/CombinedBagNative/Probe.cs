@@ -46,9 +46,12 @@ public partial class Probe:Node
  async Task Wait(Func<bool> ready,string name){for(int i=0;i<600;i++){if(ready())return;await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);}throw new Exception("timeout_"+name);}
  IEnumerable<Node> Desc(Node n){foreach(var c in n.GetChildren()){yield return c;foreach(var x in Desc(c))yield return x;}}
  Button Button(string text)=>Desc(view).OfType<Button>().Single(x=>x.Text==text&&x.GetParent().Name=="CombinedConfirmedActions");
- async Task Click(string text)
+ Button Slot(string name)=>Desc(view).OfType<Button>().Single(x=>x.Name==name);
+ async Task ClickSlot(string name)=>await ClickControl(()=>Slot(name),name);
+ async Task Click(string text)=>await ClickControl(()=>Button(text),text);
+ async Task ClickControl(Func<Button> getButton,string text)
  {
-  await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);var button=Button(text);Check(button.IsVisibleInTree()&&!button.Disabled,"native_enabled_"+text);var point=button.GetGlobalRect().GetCenter();
+  await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);var button=getButton();Check(button.IsVisibleInTree()&&!button.Disabled,"native_enabled_"+text);var point=button.GetGlobalRect().GetCenter();
   Check(GetViewport().GetVisibleRect().HasPoint(point),"native_button_in_viewport_"+text);
   Input.ParseInputEvent(new InputEventMouseMotion{Position=point,GlobalPosition=point});
   Input.ParseInputEvent(new InputEventMouseButton{Position=point,GlobalPosition=point,ButtonIndex=MouseButton.Left,Pressed=true});
@@ -109,15 +112,19 @@ public partial class Probe:Node
    Input.ParseInputEvent(new InputEventKey{Keycode=Key.B,Pressed=false});Input.ParseInputEvent(new InputEventKey{Keycode=Key.B,Pressed=true});await Wait(()=>view.Visible,"entry_B_opens");await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
    Check(Desc(view).OfType<SourcePrefabView>().Single().SourceNodeCount>0,"actual_original_bag_loaded");Check(Button("核验卸下").Disabled&&Button("确认本次").Disabled,"inactive_action_buttons_disabled");
    Check(client.State!.Equipment is null&&!Button("核验领取").Disabled&&Button("核验穿戴").Disabled,"native_fresh_item_absent_claim_available");
-   await Click("核验领取");await Wait(()=>client.CanConfirm&&!Button("确认本次").Disabled,"claim_prepare_cancel");Check(client.State!.Equipment is null,"claim_prepare_no_optimistic_item");await Click("关闭");await Wait(()=>!view.Visible&&!client.CanConfirm,"claim_cancel");
+   await Click("核验领取");await Wait(()=>client.CanConfirm&&!Button("确认本次").Disabled,"claim_prepare_cancel");Check(client.State!.Equipment is null,"claim_prepare_no_optimistic_item");Check(Slot("CombinedBagSlot0").Disabled&&Slot("CombinedWeaponSlot2").Disabled,"pending_claim_never_invents_slot_item");await Click("关闭");await Wait(()=>!view.Visible&&!client.CanConfirm,"claim_cancel");
    Input.ParseInputEvent(new InputEventKey{Keycode=Key.B,Pressed=true});await Wait(()=>view.Visible&&!Button("核验领取").Disabled,"claim_reopen");Check(client.State!.Equipment is null,"claim_cancel_no_item");
    await Click("核验领取");await Wait(()=>client.CanConfirm&&!Button("确认本次").Disabled,"claim_prepare");await Click("确认本次");await Wait(()=>client.State?.Equipment?.Location=="bag:0"&&!Button("核验穿戴").Disabled,"claim_commit");Check(Button("核验领取").Disabled,"second_claim_disabled");
    Check(Desc(view).OfType<Label>().Any(x=>x.Name=="CombinedOwnedDescription"&&x.Text.Contains(client.State!.Equipment!.InstanceId)),"native_label_exact_owned_identity");
-   await Click("核验穿戴");await Wait(()=>client.CanConfirm&&!Button("确认本次").Disabled,"equip_prepare");Check(client.State!.Equipment!.Location=="bag:0","native_prepare_no_optimistic_equip");
+   Check(Slot("CombinedWeaponSlot2").Disabled&&!Slot("CombinedBagSlot0").Disabled,"only_owned_bag_cell_interactive");
+   Check(Slot("CombinedBagSlot0").TooltipText.Contains(client.State!.Equipment!.InstanceId),"slot_full_owned_instance_no_truncation");
+   Check(Slot("CombinedBagSlot0").TooltipText.Contains(NewCombinedEquipmentSource.SourceLabel)&&Slot("CombinedBagSlot0").TooltipText.Contains(NewCombinedEquipmentSource.RowSha256),"native_owned_source_row_identity");
+   await ClickSlot("CombinedBagSlot0");await Wait(()=>client.CanConfirm&&!Button("确认本次").Disabled,"equip_prepare");Check(client.State!.Equipment!.Location=="bag:0","native_prepare_no_optimistic_equip");Check(Slot("CombinedBagSlot0").Disabled&&Slot("CombinedWeaponSlot2").Disabled,"pending_move_disables_both_cells");
    await Click("确认本次");await Wait(()=>client.State?.Equipment?.Location=="worn:2"&&!Button("核验卸下").Disabled,"equip_commit");
-   await Click("核验卸下");await Wait(()=>client.CanConfirm&&!Button("确认本次").Disabled,"unequip_prepare_cancel");await Click("关闭");await Wait(()=>!view.Visible&&!client.CanConfirm,"close_cancels_ticket");Check(client.State!.Equipment!.Location=="worn:2","native_close_does_not_unequip");
+   Check(Slot("CombinedBagSlot0").Disabled&&!Slot("CombinedWeaponSlot2").Disabled,"only_owned_weapon_cell_interactive");
+   await ClickSlot("CombinedWeaponSlot2");await Wait(()=>client.CanConfirm&&!Button("确认本次").Disabled,"unequip_prepare_cancel");await Click("关闭");await Wait(()=>!view.Visible&&!client.CanConfirm,"close_cancels_ticket");Check(client.State!.Equipment!.Location=="worn:2","native_close_does_not_unequip");
    Input.ParseInputEvent(new InputEventKey{Keycode=Key.B,Pressed=true});
-   await Wait(()=>view.Visible,"entry_B_reopens");Check(view.Visible,"entry_keyboard_reopens_bag");await Wait(()=>!Button("核验卸下").Disabled,"cancel_reply_finished_before_next_action");Check(!client.CanConfirm,"cancel_completed_without_pending_ticket");await Click("核验卸下");await Wait(()=>client.CanConfirm&&!Button("确认本次").Disabled,"unequip_prepare");await Click("确认本次");await Wait(()=>client.State?.Equipment?.Location=="bag:0"&&!Button("核验穿戴").Disabled,"unequip_commit");
+   await Wait(()=>view.Visible,"entry_B_reopens");Check(view.Visible,"entry_keyboard_reopens_bag");await Wait(()=>!Button("核验卸下").Disabled,"cancel_reply_finished_before_next_action");Check(!client.CanConfirm,"cancel_completed_without_pending_ticket");await ClickSlot("CombinedWeaponSlot2");await Wait(()=>client.CanConfirm&&!Button("确认本次").Disabled,"unequip_prepare");await Click("确认本次");await Wait(()=>client.State?.Equipment?.Location=="bag:0"&&!Button("核验穿戴").Disabled,"unequip_commit");
    await view.CloseAsync();Check(!view.Visible,"native_closed");client.Dispose();await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
    Check(transport.IsClosed,"client_disposal_retires_dispatch");Check(launch.Disabled,"entry_invalid_session_disabled");Input.ParseInputEvent(new InputEventKey{Keycode=Key.B,Pressed=true});await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);Check(!view.Visible,"entry_invalid_session_cannot_reopen");
    entry.QueueFree();await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
