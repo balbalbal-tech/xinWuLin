@@ -3,7 +3,7 @@ using Jianxia2.Shared.ConfiguredWorld;using Jianxia2.BusinessHost.ConfiguredWorl
 internal static class NativeRebindTaskServer
 {
  sealed class Clock:G.IMonotonicClock{public long Milliseconds=>Environment.TickCount64;}
- internal static async Task Run(string repo,string baseline,string fresh,string maps,string portFile)
+ internal static async Task Run(string repo,string baseline,string fresh,string maps,string portFile,int expectedFrames=3)
  {
   if(Directory.Exists(fresh)||File.Exists(portFile))throw new IOException("fresh_fixture");Directory.CreateDirectory(fresh);
   string config=Path.Combine(baseline,"config/new-configured-world");var startup=NewDefaultGenericQuestStartup.LoadGuides1206And1209(config,Path.Combine(config,"npc-readonly-source.v1.json.gz"));
@@ -17,7 +17,7 @@ internal static class NativeRebindTaskServer
   using var selected=await NewRebindTaskTlsSelection.AcceptAsync(tls,directory,factory,stop.Token)??throw new Exception("selection");var save=selected.Game.WorldSave;
   using var joined=await RebindTaskSelectedMapJoin.AcceptAsync(tls,selected,catalog,population,stop.Token)??throw new Exception("join");var before=save.Aggregate.Read();var bytes=save.Aggregate.ReadCommittedBytes();
   using var channel=await joined.AcceptTaskChannelAsync(catalog,binding,new Clock(),stop.Token);int frames=0;while(await channel.ProcessNextAsync(stop.Token)){if(++frames>8)throw new Exception("frame_budget");if(!save.Aggregate.ReadCommittedBytes().SequenceEqual(bytes)||save.Aggregate.Read().AggregateSha256!=before.AggregateSha256)throw new Exception("read_mutated_root");}
-  if(frames!=3)throw new Exception("readonly_ui_mutated_root_or_frame_count");Console.WriteLine("PASS 3 actual UI task reads preserve exact Store root and bytes");
+  if(frames!=expectedFrames)throw new Exception("readonly_ui_mutated_root_or_frame_count");Console.WriteLine($"PASS {frames} actual UI readonly/rejected/cancel frames preserve exact Store root and bytes");
   selected.Dispose();using var cold=factory.Open(Path.Combine(fresh,"directory","characters",directory.List(directory.Authenticate(new string('a',64))).Rows.Single().SlotId),factory.CreatePolicy("任务控件",3));if(!cold.WorldSave.Aggregate.ReadCommittedBytes().SequenceEqual(bytes))throw new Exception("cold_changed");Console.WriteLine("PASS actual UI read cold root unchanged");
  }
 }

@@ -1,10 +1,10 @@
 import pathlib,shutil,json,hashlib,argparse,xml.etree.ElementTree as E
-p=argparse.ArgumentParser();p.add_argument('stage',type=pathlib.Path);a=p.parse_args();root=pathlib.Path(__file__).resolve().parents[2];here=pathlib.Path(__file__).resolve().parent
+p=argparse.ArgumentParser();p.add_argument('stage',type=pathlib.Path);p.add_argument('--assets',type=pathlib.Path);a=p.parse_args();root=pathlib.Path(__file__).resolve().parents[2];here=pathlib.Path(__file__).resolve().parent
 if a.stage.exists():raise ValueError('fresh_stage_required')
 if shutil.disk_usage(a.stage.parent).free<2*1024**3+256*1024**2:raise ValueError('disk_reserve')
 a.stage.mkdir();(a.stage/'assemblies').mkdir()
 for name in ['project.godot','Probe.tscn']:shutil.copyfile(here/name,a.stage/name)
-for folder in ['ui/source','fonts']:shutil.copytree(root/'client/assets'/folder,a.stage/'assets'/folder,ignore=shutil.ignore_patterns('*.import'))
+for folder in ['ui/source','fonts']:shutil.copytree((a.assets or root/'client/assets')/folder,a.stage/'assets'/folder,ignore=shutil.ignore_patterns('*.import'))
 for name in ['user-data','user-config','user-cache']:(a.stage/name).mkdir();(a.stage/name/'.gdignore').touch()
 source=root/'tests/RebindGuideDialogue/Program.cs';s=source.read_text();i=s.index('string repo=');j=s.index('sealed class Clock:');usings=s[:i];body=s[i:j];tail=s[j:]
 body=body.replace('using var dialogueOwner=new NewRebindGuideDialogueController(selected);','using var dialogueOwner=new NewRebindGuideDialogueController(selected);var view=new NewRebindGuideDialogueView();AddChild(view);view.Bind(dialogueOwner);')
@@ -28,7 +28,7 @@ for el in project.findall('.//Compile'):
  value=el.get('Include');el.set('Include','Probe.cs' if value=='Program.cs' else str((root/'tests/RebindGuideDialogue'/value).resolve()))
 for el in project.findall('.//ProjectReference'):el.set('Include',str((root/'tests/RebindGuideDialogue'/el.get('Include')).resolve()))
 group=E.SubElement(project.getroot(),'ItemGroup')
-for file in ['client/UI/Ui.cs','client/UI/SourceFonts.cs','client/UI/SourceIcons.cs','client/UI/NewRebindGuideDialogueView.cs','client/UI/NewQuest1201ConditionAssets.cs','client/UI/SourceUiResourceAssets.cs','client/World/AssetFile.cs','client/UI/SourcePrefabView*.cs','client/UI/SourceUiPngInput.cs','client/UI/SourceScrollRegion.ButtonDrag.cs']:
+for file in ['client/UI/Ui.cs','client/UI/SourceFonts.cs','client/UI/SourceIcons.cs','client/UI/NewRebindGuideDialogueView*.cs','client/Business/NewRebindTaskSessionLifetime.cs','client/Business/NewRebindTaskFormAdapter.cs','client/UI/NewSourceTaskFormContract.cs','client/UI/NewQuest1201ConditionAssets.cs','client/UI/SourceUiResourceAssets.cs','client/World/AssetFile.cs','client/UI/SourcePrefabView*.cs','client/UI/SourceUiPngInput.cs','client/UI/SourceScrollRegion.ButtonDrag.cs']:
  E.SubElement(group,'Compile',Include=str(root/file))
 project.write(a.stage/'NativeDialogue.csproj',encoding='unicode')
 manifest={'generated_probe_sha256':hashlib.sha256(probe.encode()).hexdigest(),'controller_fixture_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'sources':{str(f.relative_to(root)):hashlib.sha256(f.read_bytes()).hexdigest() for pattern in ['client/Business/NewRebindGuide*.cs','client/UI/NewRebindGuide*.cs'] for f in root.glob(pattern)}}

@@ -1,0 +1,11 @@
+# Optional task-session presentation lifetime
+
+Production `NewRebindTaskSessionLifetime` has one ownership claim per selected client. It serializes panel transitions without opening a connection or adding a reader. Entering dialogue dismisses the read surface and waits for its already-issued read; opening the read surface awaits cancellation of a live dialogue first. Confirmations retain the controller's expected-display and serial reply-ID safeguards. Session disposal is idempotent and retires the client; normal panel switching does not dispose it.
+
+This isolated headless Godot test uses the real production TLS lobby, actual account/directory creation and selection, saved-position MapJoin, explicit task channel, original TaskForm controls and actual Store. The fresh level-one character is not granted task eligibility: an attempted dialogue is rejected by the real authority. Closing that rejected dialogue has no current contact to cancel, sends no frame, and leaves the unique client usable. Reopening inspection succeeds. Duplicate session ownership, stale creation/selection, real mouse inspection and session retirement are checked, and the server cold-opens the root and compares exact bytes.
+
+This fixture does **not** prove positive dialogue cancellation or the original DialogueView integration. Those need the actual eligible character/navigation and fixed NPC native-control fixture. No default registration, equipment authority, GS tasks, XP grant, full Client/Host build or full-scene acceptance is added.
+
+The first executed stage-02 failed an ordinary test assertion that incorrectly expected `Cancelled` after a rejected Begin. The production controller correctly made no request because there was no current contact. The fixture now explicitly asserts the unchanged reply and exact four-frame budget. No production permission or guard was weakened. Stage-01 was prepared but never run.
+
+Use `prepare.py` with a fresh stage and the verified original client asset directory, then `run.sh` under the unchanged shared lock and 120-second/1024-MiB group/768-MiB process guard. Evidence records the executed source and asset hashes, builds, native output and server byte checks.
