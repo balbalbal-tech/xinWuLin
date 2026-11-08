@@ -2119,3 +2119,16 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - 加载器行循环之后还调用72d408及this+2898的b1fbba。本批未展开这两个尾调用，不以七行文本独自证明任意现场manager都恰有七项；有限owner可明确只接受这份已核验映射来建立上述缺项域。真实初始化完整副作用、既有目标记录如何增减以及持有应用/撤销仍是独立接入任务。
 
 差距结论：下一有限护盾准入可以建立有原资源依据的缺项路径，而不是臆设整个规则表为空。原七项映射、1139代码字节与455资源字节核验通过，已共享技能路线。此批不改变原效果持续、注册或死亡行为，也不宣称完整STATE/Host闭合。
+
+
+## 112. 衰减初始化尾另有特殊状态和条件对象加载，不是再次读吸收规则
+
+补核完整[72d408特殊状态加载](feature-gaps/attenuation-initialization-tail-20261108/72d408.asm)、[72dbe6清理](feature-gaps/attenuation-initialization-tail-20261108/72dbe6.asm)及[b1fbba条件对象初始化](feature-gaps/attenuation-initialization-tail-20261108/b1fbba.asm)，三个完整FDE共2612字节，见[SOURCE_PINS](feature-gaps/attenuation-initialization-tail-20261108/SOURCE_PINS.json)。本批展开第111节已明确的尾调用边界，不把其未核实部分伪装成空操作。
+
+- 70ef04行循环后以原this调用72d408，后者先72dbe6，再打开“\settings\skill\special_state_config.txt”。它读取AttributeCount、EventType、TargetType、Time、TimeEnhance及Attribute_%d、Value_%d、Probability_%d、Enhance_%d等字段，建立另外的特殊状态数据；不是再次读取magic_attenuation.txt。
+- 72dbe6精确清理this+08指针数组，非空时释放、置null并将+10计数清0；this+00非空也释放并清null。+08本来为空时不会经过+10清零赋值，不能将其改写成无条件整对象重置并称原等价。它不直接清理+2838衰减map。
+- 72d408在成功取得表且行数>1的路径才继续分配与读取。此处先清旧数组再尝试新装载，失败不能解释成自动保留旧特殊状态配置。其数组及表项构造不等于某NPC已经具有对应效果。
+- 70ef04接着把this+2898传入b1fbba。该函数清子对象+60长20h，处理子对象两个容器，然后登记“if_target_hp_percent_lower”和“if_target_hp_lower_than_me”名称，并写子对象+60/+70两成员处理器及+68/+78零adjustor，最后调用b1fdaa；依据该callee返回非零才使本函数返回1。
+- 这些直接访问落在特殊状态数组或2898条件子对象，并非显示向2838新增172/173。完整传递依赖中的文件读取、容器及b1fdaa仍未全部展开，因此本批只收窄职责，不宣称已穷尽所有间接副作用或证明任意运行manager不变。第111节“固定原七项有限owner”仍是独立且明确的可实现来源域。
+
+差距结论：衰减表、特殊状态配置和条件对象是相邻但不同的数据所有者。后续真实NPC激活应连接正确配置及持有状态，不能把初始化返回或加载特殊状态表当护盾已经应用，也不能把未执行的尾调用删成NEW空壳。证据已共享技能路线；未运行原GS、未改运行组件。

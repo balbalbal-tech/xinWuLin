@@ -1,0 +1,31 @@
+{
+  "scope": "Initialization tail special-state and condition-owner boundaries; not all transitive side effects",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x72d408",
+      "end_exclusive": "0x72dbe6",
+      "bytes": 2014,
+      "sha256": "f0c7d383cef1a200f7b08d65703be1e30ad7085b03771faf26eabf1cdaff309e",
+      "fde_verified": true,
+      "evidence": "../attenuation-initialization-tail-20261108/72d408.asm"
+    },
+    {
+      "entry": "0x72dbe6",
+      "end_exclusive": "0x72dc67",
+      "bytes": 129,
+      "sha256": "cd447e8b3ad0176497d7db1c3e00f4ec1507b3924d0dc5351be7c9fab8446fae",
+      "fde_verified": true,
+      "evidence": "../attenuation-initialization-tail-20261108/72dbe6.asm"
+    },
+    {
+      "entry": "0xb1fbba",
+      "end_exclusive": "0xb1fd8f",
+      "bytes": 469,
+      "sha256": "d188653c5938dd8a57f9a48877bb7e5ede1fee61d74f588b511fb04e5a22204c",
+      "fde_verified": true,
+      "evidence": "../attenuation-initialization-tail-20261108/b1fbba.asm"
+    }
+  ],
+  "status": "PASS"
+}
