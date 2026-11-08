@@ -30,4 +30,30 @@ Reject(()=>NewConfiguredWorldCatalog.CompileWithSourceContracts(Bytes(candidate)
 var missingY=JsonNode.Parse(selection)!;missingY["maps"]![0]!.AsObject().Remove("entryY");Reject(()=>NewConfiguredMapSourceContracts.Compile(System.Text.Encoding.UTF8.GetBytes(missingY.ToJsonString())));
 Reject(()=>NewConfiguredMapSourceContracts.Compile(System.Text.Encoding.UTF8.GetBytes(System.Text.Encoding.UTF8.GetString(selection).Replace("\"version\": 1", "\"version\": 1, \"version\": 1"))));
 var reordered=NewConfiguredMapSourceContracts.Compile(System.Text.Encoding.UTF8.GetBytes(JsonNode.Parse(selection)!.ToJsonString()));Check(reordered.IdentitySha256==contract.IdentitySha256,"format-independent contract identity");Check(Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(Path.Combine(root,"config/configured-world/maps.v1.json"))))==configHash,"production configuration untouched");
+// File integration uses an owned fresh directory. No 518 resource is installed or read.
+string scratch=Path.Combine(Path.GetTempPath(),"map518-contract-loader-"+Guid.NewGuid().ToString("N"));
+Directory.CreateDirectory(scratch);
+try
+{
+ string cfg=Path.Combine(scratch,"maps.json"),sel=Path.Combine(scratch,"source.json"),maps=Path.Combine(scratch,"maps");
+ Directory.CreateDirectory(Path.Combine(maps,c.Maps.Single(r=>r.ClientMapId==1).ResourceName));
+ File.WriteAllBytes(cfg,Bytes(c));File.WriteAllBytes(sel,selection);
+ File.WriteAllBytes(Path.Combine(maps,c.Maps.Single(r=>r.ClientMapId==1).ResourceName,"navigation.json.gz"),nav1);
+ var clientSelection=NewConfiguredMapSourceContracts.Load(sel);
+ var fromFiles=NewConfiguredWorldCatalog.LoadWithSourceContracts(cfg,maps,sel);
+ Check(fromFiles.IdentitySha256==disabled.IdentitySha256,"file and memory catalog match");
+ Check(fromFiles.MapSourceContractIdentity==clientSelection.IdentitySha256,"independent process selection identity");
+ Check(fromFiles.NativeNavigationCount==1&&!Directory.Exists(Path.Combine(maps,"10518_tianlao")),"disabled518 needs no installed assets");
+ Reject(()=>fromFiles.RequirePlayable(518),"configured_world_map_unavailable");
+ Check(NewConfiguredWorldCatalog.Load(cfg,maps,semanticIdentity:true).IdentitySha256==old.IdentitySha256,"legacy loader ignores adjacent selection");
+ Reject(()=>NewConfiguredMapSourceContracts.Load("source.json"),"map_source_contract_absolute_path_required");
+ Reject(()=>NewConfiguredWorldCatalog.LoadWithSourceContracts("maps.json",maps,sel),"configured_world_absolute_paths_required");
+ Reject(()=>NewConfiguredWorldCatalog.LoadWithSourceContracts(cfg,"maps",sel),"configured_world_absolute_paths_required");
+ File.WriteAllBytes(sel,new byte[16385]);Reject(()=>NewConfiguredMapSourceContracts.Load(sel),"map_source_contract_budget");
+ Check(clientSelection.IdentitySha256==contract.IdentitySha256,"loaded contract snapshot survives file replacement");
+ File.WriteAllBytes(sel,Array.Empty<byte>());Reject(()=>NewConfiguredMapSourceContracts.Load(sel),"map_source_contract_budget");
+ File.WriteAllText(sel,"{}");Reject(()=>NewConfiguredWorldCatalog.LoadWithSourceContracts(cfg,maps,sel));
+ bool missing=false;try{NewConfiguredMapSourceContracts.Load(Path.Combine(scratch,"missing.json"));}catch(FileNotFoundException){missing=true;}Check(missing,"missing selection fails closed");
+}
+finally{Directory.Delete(scratch,true);}
 Console.WriteLine(JsonSerializer.Serialize(new{status="PASS_EXPLICIT_SOURCE_CONTRACT_NO_PRODUCTION_ACTIVATION",checks,disabledPlayableMaps=disabled.PlayableMaps.Select(r=>r.ClientMapId),isolatedInMemoryPlayableMaps=joined.PlayableMaps.Select(r=>r.ClientMapId),contractIdentity=contract.IdentitySha256,productionCatalogChanged=false,mapOpened=false}));

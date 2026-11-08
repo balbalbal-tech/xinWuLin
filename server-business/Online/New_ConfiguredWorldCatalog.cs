@@ -38,6 +38,15 @@ public sealed class NewConfiguredWorldCatalog
         return Compile(ReadBounded(configurationPath,MaximumConfigurationBytes),row=>ReadBounded(Path.Combine(root,row.ResourceName,"navigation.json.gz"),MaximumNavigationBytes),
             row=>ReadBounded(Path.Combine(root,row.ResourceName,NewConfiguredRoadProfileRegistry.Require(row.ClientMapId).ArtifactFile),2*1024*1024),use,semanticIdentity);
     }
+    /// <summary>Explicit file-based opt-in. Existing Load never discovers this selection.</summary>
+    public static NewConfiguredWorldCatalog LoadWithSourceContracts(string configurationPath,string mapsDirectory,string sourceContractsPath)
+    {
+        if(!Path.IsPathFullyQualified(configurationPath)||!Path.IsPathFullyQualified(mapsDirectory))throw Bad("absolute_paths_required");
+        var contracts=NewConfiguredMapSourceContracts.Load(sourceContractsPath);
+        string root=Path.GetFullPath(mapsDirectory);
+        return CompileWithSourceContracts(ReadBounded(configurationPath,MaximumConfigurationBytes),
+            row=>ReadBounded(Path.Combine(root,row.ResourceName,"navigation.json.gz"),MaximumNavigationBytes),contracts);
+    }
     /// <summary>Snapshot callback permits a verified local cache without copying large asset bundles.</summary>
     public static NewConfiguredWorldCatalog Compile(ReadOnlyMemory<byte> configuration,Func<NewConfiguredMap,byte[]> readNavigation,Func<NewConfiguredMap,byte[]>? readExperimentalNavigation=null,NewConfiguredWorldNavigationUse use=NewConfiguredWorldNavigationUse.NativeOnly,bool semanticIdentity=false)
         =>CompileCore(configuration,readNavigation,readExperimentalNavigation,use,semanticIdentity,null);

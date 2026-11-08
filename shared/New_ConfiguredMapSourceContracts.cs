@@ -19,6 +19,16 @@ public sealed class NewConfiguredMapSourceContracts
  private readonly MapSource source;
  public string IdentitySha256{get;}
  private NewConfiguredMapSourceContracts(MapSource source,string identity){this.source=source;IdentitySha256=identity;}
+ /// <summary>Explicit local snapshot for either process. Never discovers or creates a contract.</summary>
+ public static NewConfiguredMapSourceContracts Load(string path)
+ {
+  if(!Path.IsPathFullyQualified(path))throw Bad("absolute_path_required");
+  using var file=File.OpenRead(path);
+  if(file.Length is <1 or >16384)throw Bad("budget");
+  var bytes=new byte[(int)file.Length];file.ReadExactly(bytes);
+  if(file.ReadByte()!=-1)throw Bad("file_changed");
+  return Compile(bytes);
+ }
  public static NewConfiguredMapSourceContracts Compile(ReadOnlyMemory<byte> input)
  {
   if(input.Length is <1 or >16384)throw Bad("budget");
