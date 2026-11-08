@@ -3043,3 +3043,15 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - producer更新顺序保留：mode非零先find与end比较，命中后再经4f3770取得值作减法；mode0直接4f3770再加。零增量仍可能走原准入及取/建项流程，不能以value低16为0提前退出而改变缺项行为。
 
 差距结论：技能线已有金额消费组件可据此恢复来源准确的三map持有生产语义，尤其要保留零key准入差异和撤销缺项行为。尚未证明真实NPC曾接受这些效果值、原激活绑定或695自然施法已接通；不默认三map为空，也不将局部存储测试称为Host伤害闭环。已同步技能路线。
+
+## 184. 三map效果已有真实名称与分发表绑定，NPC重置统一清除容器但不能替代撤销（静态与源文件取证）
+
+本批复核[4个完整FDE21585字节](feature-gaps/damage-map-activation-binding-20261108/SOURCE_PINS.json)，含此前709ed0构造体和606ee2重置体；新增[名称/分发表绑定](feature-gaps/damage-map-activation-binding-20261108/HANDLER_BINDINGS.json)、[ELF重定位](feature-gaps/damage-map-activation-binding-20261108/RELOCATIONS.txt)以及[原STATE脚本](feature-gaps/damage-map-activation-binding-20261108/SOURCE_RESOURCE.json)。
+
+- 原category4名称表的369、445、446分别为state_attack_add_spec、state_attack_npc_add_spec、state_attack_player_add_spec。709ed0安装地址this+1728、+1BE8、+1BF8，通过已验证GOT重定位分别绑定729364、729448、729546，紧随的成员函数adjustor均为0。名称索引与真实handler安装相互印证，不再仅凭符号名猜用途。
+- 固定gs原script/skill/少林俗家/诸法空相.lua的STATE条目确实使用state_attack_add_spec，并将damage_factor_z设为154665060。这是原脚本字面值；若最终效果值恰等于它，高16为2360、低16为100。**此条件分解不能证明最终effect+4等于Z**，仍须经过已知STATE系数计算、登记及激活门，也不能将它当作695自身STATE已有此效果。
+- 三map物理地址可从两种基址对应：NPC+9C0/9F0/A20等于attrOwner+800/830/860，因为属性owner位于NPC+1C0。606ee2在607109、60711B、60712D按此顺序调用4f3a26，故这些存储确实属于NPC属性重置生命周期，而不是独立永存配置map。
+- 4f3a26→4f5c86取得树根并先调用4f6242处理子树，正常返回后恢复头部链接、根置空、+28计数归零。这是容器清空路径，不是逐个调用第183节producer的mode非零撤销；不能以逐值减法替代reset，或在reset后重复补撤销导致新状态偏移。4f6242更深节点释放仍为明确依赖，本批不宣布native清理全域恢复。
+- 第183节普通效果撤销保留key、减值且不夹零，与这里重置清空整树不同。真实持有恢复需要区分“撤销一个效果”和“NPC生命周期重置”，并保留其发生时序；分发表已安装只证明可分发，不证明某NPC曾正常通过实际持有/启用门。
+
+差距结论：真实STATE名称→handler→NPC容器→重置入口已有来源链，可直接支持技能线有限存储生产与生命周期边界。尚未闭合原脚本Z到最终效果值、现场NPC激活和695自然调用，不以synthetic初始map或手动设置掩盖这些缺口。已共享技能路线，未执行原GS。
