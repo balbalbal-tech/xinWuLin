@@ -3,7 +3,7 @@ using Jianxia2.Shared;using Jianxia2.Shared.ConfiguredWorld;
 namespace Jianxia2.Client.Business;
 // Explicit opt-in on an already authenticated TLS client stream. Owns the single
 // lobby reader until a one-way handoff; never opens or reconnects a socket itself.
-internal sealed class NewRebindTaskTlsLobbyClient:IDisposable
+internal sealed partial class NewRebindTaskTlsLobbyClient:IDisposable
 {
  internal sealed record Listing(object Owner,string DirectoryId,long Revision,IReadOnlyList<NewCharacterDirectoryRow> Rows);
  static readonly ConditionalWeakTable<Stream,object> readers=new();

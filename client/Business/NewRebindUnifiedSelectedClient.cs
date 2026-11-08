@@ -29,6 +29,7 @@ internal sealed class NewRebindUnifiedSelectedClient:IDisposable
   catch{stream.Dispose();throw;}
  }
  internal Observation Current{get{Require();return current;}}
+ internal string SelectedCharacterId{get{Require();return scope.CharacterId;}}
  internal async Task<NewRebindGuideReply> TaskAsync(Observation expected,NewRebindGuideOperation operation,long entity,CancellationToken stop,int pageIndex=0)
  {
   if(operation is <NewRebindGuideOperation.Begin1267 or >NewRebindGuideOperation.Restore)throw new InvalidOperationException("unified_task_client_action_not_exposed");
