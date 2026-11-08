@@ -1,0 +1,15 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.51,
+  "peak_group_rss_kib": 304420,
+  "peak_process_rss_kib": 163756,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/WorldMapRouteOracle/WorldMapRouteOracle.csproj",
+    "--disable-build-servers",
+    "-v:minimal"
+  ]
+}
