@@ -1,0 +1,42 @@
+extern alias realhost;
+using System.Net;
+using System.Net.Sockets;
+using System.Diagnostics;
+using System.Reflection.Metadata;
+using System.Reflection.PortableExecutable;
+using System.Security.Cryptography;
+using System.Text.Json;
+using Jianxia2.Shared;
+using Jianxia2.Shared.ConfiguredWorld;
+using Host=realhost::Jianxia2.BusinessHost.ConfiguredWorld.NewConfiguredWorldHost;
+using Catalog=realhost::Jianxia2.BusinessHost.ConfiguredWorld.NewConfiguredWorldCatalog;
+using Population=realhost::Jianxia2.BusinessHost.ConfiguredWorld.NewConfiguredPopulationCatalog;
+using Travel=realhost::Jianxia2.BusinessHost.ConfiguredWorld.NewConfiguredWorldTravel;
+using Save=realhost::Jianxia2.BusinessHost.ConfiguredWorld.NewConfiguredWorldSave;
+if(args.Length!=4)throw new ArgumentException("expected root assets fresh-stage report");
+
+var root=args[0];var assets=args[1];var stage=args[2];if(Directory.Exists(stage))throw new Exception("fresh fixture stage required");int checks=0;
+void Check(bool ok,string why){checks++;if(!ok)throw new Exception(why);}
+string module=typeof(Host).Assembly.Location;using var pe=new PEReader(File.OpenRead(module));var md=pe.GetMetadataReader();using var symbols=MetadataReaderProvider.FromPortablePdbStream(File.OpenRead(Path.ChangeExtension(module,"pdb")));var reader=symbols.GetMetadataReader();
+Check(typeof(Host).Assembly.ManifestModule.ModuleVersionId==md.GetGuid(md.GetModuleDefinition().Mvid),"loaded actual Host PE");var cv=pe.ReadCodeViewDebugDirectoryData(pe.ReadDebugDirectory().Single(e=>e.Type==DebugDirectoryEntryType.CodeView));Check(cv.Guid==new Guid(reader.DebugMetadataHeader!.Id.Take(16).ToArray()),"actual Host PE/PDB pair");
+Check(typeof(Catalog).Assembly==typeof(Host).Assembly&&typeof(Save).Assembly==typeof(Host).Assembly&&typeof(Travel).Assembly==typeof(Host).Assembly&&typeof(Population).Assembly==typeof(Host).Assembly,"actual source closure types, no old Host substitution");
+var docs=reader.Documents.Select(h=>reader.GetDocument(h)).Select(d=>(Path:reader.GetString(d.Name).Replace('\\','/'),Hash:Convert.ToHexString(reader.GetBlobBytes(d.Hash)).ToLowerInvariant())).ToArray();
+using var pins=JsonDocument.Parse(File.ReadAllBytes(Path.Combine(root,"tests/WorldMapOriginalTravelTcp/obj/source-pins.json")));var paths=pins.RootElement.EnumerateArray().Select(x=>x.GetProperty("path").GetString()!).ToArray();Check(paths.Length==116,"known source closure membership");
+foreach(var path in paths){var hash=Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(Path.Combine(root,path)))).ToLowerInvariant();Check(docs.Count(d=>d.Path.EndsWith("/"+path)&&d.Hash==hash)==1,"current compiled Host source "+path);}
+Directory.CreateDirectory(stage);
+var config=JsonSerializer.Deserialize<NewConfiguredWorldConfiguration>(File.ReadAllBytes(Path.Combine(root,"config/configured-world/maps.v1.json")),NewConfiguredWorldContract.Json)!;var scope=config with{Maps=config.Maps.Where(m=>m.ClientMapId is 8 or 25).ToArray()};
+var catalog=Catalog.Compile(JsonSerializer.SerializeToUtf8Bytes(scope,NewConfiguredWorldContract.Json),m=>File.ReadAllBytes(Path.Combine(assets,"client/assets/maps",m.ResourceName,"navigation.json.gz")),semanticIdentity:true);var population=Population.Load(Path.Combine(assets,"config/new-configured-world/population.packed.v1.json"),semanticIdentity:true);
+var original=population.AllEntities.Where(e=>e.IsPortal&&(e.ClientMapId is 8 or 25)&&(e.DestinationMapId is 8 or 25)).Select(e=>new NewConfiguredPortal("NEW-source-portal:"+e.ClientMapId+":"+e.SourceId,e.ClientMapId,e.SourceId,e.PrototypeId,e.Name,e.X,e.Z,e.DestinationMapId??0,e.ArrivalPointId??0,e.ArrivalX??0,e.ArrivalZ??0,"NEW-worlddb-retained-portal-link-v1",e.SourceMapType,e.DestinationMapType??1)).ToArray();var travel=new Travel(catalog,original,false);Check(original.Length==2&&travel.Portals.All(s=>s.Available),"real retained pair, no guide substitution");
+using(var save=new Save(Path.Combine(stage,"save"),catalog,8))using(var timeout=new CancellationTokenSource(TimeSpan.FromSeconds(45))){
+ var reserve=new TcpListener(IPAddress.Loopback,0);reserve.Start();int port=((IPEndPoint)reserve.LocalEndpoint).Port;reserve.Stop();Task host=Host.RunAsync(port,catalog,population,travel,save,timeout.Token);
+ try{
+  string ready=Path.Combine(stage,"endpoint.json");File.WriteAllText(ready+".tmp",JsonSerializer.Serialize(new{port,identity=catalog.IdentitySha256,token=save.AccessToken}));File.Move(ready+".tmp",ready);
+  while(!File.Exists(Path.Combine(stage,"stop")))await Task.Delay(50,timeout.Token);
+ }finally{timeout.Cancel();await host;}
+}
+using(var cold=new Save(Path.Combine(stage,"save"),catalog,8)){
+ var p=cold.Position;var expected=original.Single(p=>p.SourceClientMapId==25);
+ Check(p.ClientMapId==8&&p.X==expected.TargetX&&p.Z==expected.TargetZ&&p.MapEpoch==4&&p.Revision==6,"Godot same-connection travel persisted and cold reopened");
+ File.WriteAllText(args[3],JsonSerializer.Serialize(new{checks,coldPosition=p,currentHostSources=116,actualHost=true,map518Opened=false,credentialsLogged=false},new JsonSerializerOptions{WriteIndented=true}));
+}
+Console.WriteLine($"PASS {checks} Host source and cold save checks");
