@@ -3017,3 +3017,15 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - 第178节5ffbe0以NPC+74选world，再以NPC+7C选该world的region数组；此次生产端证明二者需要共享同一数组布局与生命周期。仅取得第180节文件、或知道区域文件x/y，仍不能证明当前NPC的74/7C已指向它。
 
 差距结论：已给出真实加载端到状态读取端的地址对应关系，可避免把地图编号、线性region索引、文件坐标和局部格坐标混用。当前仍缺具体运行配置实例、world创建/登记及NPC位置绑定的完整生产链，不将此静态对照表述为已恢复Host地图绑定。已共享技能路线，未执行原GS。
+
+## 182. 原地图名配置确实指向样本，但worldset启用门不能省略（原文件与静态取证）
+
+本批核验[6e7430完整FDE2090字节](feature-gaps/npc-world-config-binding-20261108/SOURCE_PINS.json)、[原路径字符串](feature-gaps/npc-world-config-binding-20261108/STRINGS.json)，并取得[三个固定源文件](feature-gaps/npc-world-config-binding-20261108/SOURCE_RESOURCES.json)。所有原字节保留，以[验证脚本](feature-gaps/npc-world-config-binding-20261108/verify_resources.py)复核来源和条件索引。
+
+- 原maps/map_list.ini的[List]中8013值为GBK路径“世界地图\\栈道战场”，确实对应第180节样本目录。该映射不是由文件名相似或客户端地图编号推断。
+- 同源maps/世界地图/栈道战场.wor的MAIN rect为92,83,158,122。结合第181节6da5a6的inclusive宽高公式，若原接口成功提供这些边界，width=67、height=40；147_Region_S.dat所在v_090对应col55、row7，线性region索引为524。此条件算术不证明任何现场NPC+7C已经等于524。
+- 原maps/worldset_1.ini并无World_8013键。验证按原ASCII键字节查找，未强行把该文件全部解码为GBK，其注释中有非GBK内容。这是“本固定文件未列入”的证据，不是“该地图永远无法加载”或“所有server都未启用”的结论。
+- 6e7430入口持有map_list接口，无现有接口时打开原\\maps\\map_list.ini；另读取servercfg.ini，并以ServerIndex参与选择\\maps\\worldset_%d.ini。随后从WorldList枚举、处理World_键，再将取得的地图标识传给6da5a6。因此目录文件存在与map_list有键，并不能取代worldset及服务端选择条件。
+- 调用6da5a6之前，6e7430用循环world槽索引定位根数组、步长C70，并将该槽索引写world+08；传给6da5a6的地图标识则来自World_键。地图标识8013与运行world槽索引不是天然相等。之后还检查6da5a6返回值，失败有独立日志/流程，不能仅记录尝试就宣称world已激活。
+
+差距结论：原资源路径和条件region索引已闭合到配置样本，但实际启用配置、world槽登记及NPC+74/+7C生产仍缺运行证据。技能组件应接受明确绑定来源，不能默认为world8013或把未启用的样本当现场NPC地图。已共享技能线，未改配置、未执行原GS。
