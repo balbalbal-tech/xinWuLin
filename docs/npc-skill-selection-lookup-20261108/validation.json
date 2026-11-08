@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "checks": 46019,
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "sdk": "8.0.427",
+  "runtime": "8.0.33",
+  "hostBuild": "Reused the prior successful isolated full Release Host build; did not build or start Host in this probe. Four selector/reference/behavior/configuration sources and configuration coverage bytes matched this checkout.",
+  "bindings": [
+    {
+      "path": "tools/npc-skill-selection-lookup/Program.cs",
+      "sha256": "081cc2af0bb63288f52cb29b21d5f681dbde25eb81f2c78566698f035aeecaa8"
+    },
+    {
+      "path": "tools/npc-skill-selection-lookup/NpcSkillSelectionLookup.csproj",
+      "sha256": "8055d49fb0e202aa153297bff1f0f137b6e6168e08ae77b3147e90eb35b822c3"
+    },
+    {
+      "path": "server-business/Online/SourceMonsterSkillSelectionPolicy.cs",
+      "sha256": "2ee00fcd4b755b759f0d907a7bd2e001742358087f5d5f29f854bb01cf39caac"
+    },
+    {
+      "path": "server-business/Online/SourceMonsterSkillReferences.cs",
+      "sha256": "44c708ddec595b551e43e57b8cd66b7c3b3fe0f2c5437fecdf3815a3fa99377d"
+    },
+    {
+      "path": "server-business/Online/SourceMonsterBehaviorConfiguration.cs",
+      "sha256": "a43fc40d0927ee23cb5cfc3bbed32581a4eb569e4b6486abffca7dda0a6912fe"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/SourceSkillConfiguration.cs",
+      "sha256": "32035f7d84494b3b96b8c4f0b771525329cce6b7c6ff8c72be4db64162f2d83a"
+    },
+    {
+      "path": "server/GS/SkillLookupAdmission/Recovered_Mode0ManagerMetadata.cs",
+      "sha256": "9c895950295e8890546b4f05d460d6d6c9a8c33917f217dfc500c7264bedf02e"
+    },
+    {
+      "path": "server/GS/SkillLookupAdmission/Recovered_Mode0SkillLookupAdmission.cs",
+      "sha256": "a29f08652bffbcd4e9d4fa990e48704a3d21f27d7e4e9c3bc3da596a741d87ab"
+    },
+    {
+      "path": "tools/npc-skill-selection-lookup/bin/Release/net8.0/NpcSkillSelectionLookup.dll",
+      "sha256": "384e5f8ff869d95dc91747a4818936b6d31e56119a19f30f508187f0598385a8"
+    },
+    {
+      "path": "tools/npc-skill-selection-lookup/bin/Release/net8.0/Jianxia2.BusinessHost.dll",
+      "sha256": "9a563c34657eff7dd46b8fcf36e5cb5bad6f617175cbc5270f2550f69d3060be"
+    },
+    {
+      "path": "tools/npc-skill-selection-lookup/bin/Release/net8.0/Jianxia2.Shared.dll",
+      "sha256": "c9a2d91bfc8dab2618e158b4b8df71af4efa51680ef872ec8ee7f2ace198252b"
+    },
+    {
+      "path": "tools/npc-skill-selection-lookup/bin/Release/net8.0/GsFoundation.SkillLookupAdmission.dll",
+      "sha256": "ebb4aa1588f5ef98b37b4b859b8d308e95db296acb4c79c9c61e5bbf0b98392f"
+    }
+  ]
+}
