@@ -286,6 +286,42 @@ Reject(()=>{using var wrong=World(world14,true);},"worldsave15_rejects_schema14_
 using(var legacy=World(world14,false,true))Check(legacy.Aggregate.ReadCommittedBytes().SequenceEqual(oldAggregate)&&File.ReadAllBytes(Path.Combine(world14,NewConfiguredManualLevelWorldSave.Marker)).SequenceEqual(oldMarker),"worldsave14_no_migration_after_rejected_open");
 Reject(()=>{using var wrong=World(Path.Combine(work,"conflicting-selector"),true,true);},"worldsave_rejects_multiple_profiles");
 Check(!Directory.Exists(Path.Combine(work,"conflicting-selector")),"conflicting_selector_creates_no_root");
+var multipartFactory=new NewMultiPartCharacterWorldRootFactory(catalog,25,Path.Combine(config,"quest1201-new-policy.v1.json"),Path.Combine(config,"all31-monster-registry.v1.json"),population.IdentitySha256,startup.NpcSource.IdentitySha256,startup);
+var legacyFactory=new NewOrdinaryCharacterWorldRootFactory(catalog,25,Path.Combine(config,"quest1201-new-policy.v1.json"),Path.Combine(config,"all31-monster-registry.v1.json"),population.IdentitySha256,startup.NpcSource.IdentitySha256,startup);
+Check(multipartFactory.Identity!=legacyFactory.Identity,"directory_factories_have_distinct_identity");
+Reject(()=>multipartFactory.CreatePolicy("新角色",3),"multipart_directory_does_not_broaden_creation_careers");
+string directoryPath=Path.Combine(work,"multipart-directory");string management=Convert.ToHexString(RandomNumberGenerator.GetBytes(32)).ToLowerInvariant();string selectedId;
+using(var directory=NewOrdinaryCharacterDirectory.CreateFresh(directoryPath,multipartFactory,management))
+{
+ Reject(()=>directory.Authenticate(new string('0',64)),"directory_management_auth_failure");var manager=directory.Authenticate(management);var list=directory.List(manager);
+ var permit=directory.PrepareCreate(manager,list.Revision,Guid.NewGuid(),"多装角色",1);_=directory.ConfirmCreate(manager,permit);list=directory.List(manager);
+ Check(list.Rows.Length==1,"directory_actual_schema15_creation_receipt");
+ var character=list.Rows[0];selectedId=character.CharacterId;var handle=directory.Select(manager,list.Revision,character.SlotId);
+ using var game=directory.OpenGameplay(manager,handle);var save=game.WorldSave;Check(save.Aggregate.IsMultiPartEquipmentProfile&&save.OwnerLease is null,"directory_selection_not_authentication");
+ using var transport=new MemoryStream();using var wrongTransport=new MemoryStream();
+ var authorization=new NewOrdinaryCharacterSelectionAuthorization(directory,manager,game,transport,list,character);
+ Check(!save.AuthorizeDirectorySelection(authorization,wrongTransport,authorization.Result.SelectionId,""),"directory_handoff_wrong_transport");
+ Check(!save.AuthorizeDirectorySelection(authorization,transport,"wrong-selection",""),"directory_handoff_wrong_selection_id");
+ Check(!save.AuthorizeDirectorySelection(authorization,transport,authorization.Result.SelectionId,management),"directory_management_credential_not_world_token");
+ Check(save.OwnerLease is null,"directory_failed_handoffs_do_not_bind");
+ Check(save.AuthorizeDirectorySelection(authorization,transport,authorization.Result.SelectionId,"")&&save.OwnerLease is not null,"directory_actual_one_use_authentication");
+ Check(!save.AuthorizeDirectorySelection(authorization,transport,authorization.Result.SelectionId,""),"directory_handoff_replay_rejected");
+ var store=save.Aggregate;var b=store.Read();var pos=b.Position with{MapEpoch=b.Position.MapEpoch+1,Revision=b.Position.Revision+1};var context=new TrustedCombatContext(b.CharacterId,save.ConnectionGeneration,pos,true);var geometry=new EnteredGeometry();
+ using var journal=store.PrepareMapEntry(save.OwnerLease!,b,()=>context,geometry);var map=CombatMapRegistry.ForMap(registry,(uint)pos.MapId);
+ using var core=WorldCombatCore.CreateFresh(map,map.Monsters.Values.Select(x=>new RuntimeMonsterObservation(x,1,true)).ToArray(),pos.MapEpoch,b.CharacterId,journal,geometry);
+ var claimed=store.ClaimMultiPartTrainingWeapon(save.OwnerLease!,store.Read(),Guid.NewGuid().ToString("N"));
+ using var service=MultiPartEquipmentSessionFactory.Create(new object(),store,save.OwnerLease!,journal,()=>context,()=>directory.IsCurrentGameplay(manager,game,list.DirectoryId,list.Revision,character),MultiPartEquipmentSessionFactory.IdentitySha256,()=>100);
+ var request=prepareWire with{StoreRevision=claimed.StoreRevision,AggregateSha256=claimed.AggregateSha256,InstanceId=claimed.MultiEquipment!.Instance!.InstanceId};
+ var prompt=NewMultiPartEquipmentProtocol.DecodeReply(service.HandleFrame(NewMultiPartEquipmentProtocol.Encode(request)));
+ var response=NewMultiPartEquipmentProtocol.DecodeReply(service.HandleFrame(NewMultiPartEquipmentProtocol.Encode(confirmWire with{RequestId=2,Ticket=prompt.Ticket})));
+ Check(response.Code==NewMultiPartReplyCode.Committed&&store.Read().MultiEquipment!.Locations[0]=="worn:2","directory_auth_map_entry_to_service_actual_move");
+}
+Reject(()=>{using var wrong=NewOrdinaryCharacterDirectory.Open(directoryPath,legacyFactory);},"legacy_factory_cannot_open_multipart_directory");
+using(var reopened=NewOrdinaryCharacterDirectory.Open(directoryPath,multipartFactory))
+{
+ var owner=reopened.Authenticate(management);var list=reopened.List(owner);Check(list.Rows.Length==1&&list.Rows[0].CharacterId==selectedId,"directory_cold_reopen_keeps_owned_character");
+ using var game=reopened.OpenGameplay(owner,reopened.Select(owner,list.Revision,list.Rows[0].SlotId));Check(game.WorldSave.Aggregate.Read().MultiEquipment!.Locations[0]=="worn:2"&&game.WorldSave.OwnerLease is null,"directory_reopen_requires_new_auth_and_preserves_equipment");
+}
 Console.WriteLine($"MULTIPART_STORE_SCHEMA PASS {checks}");
 
 sealed class MoveInjector(QuestStoreFaultPoint point):IQuestStoreFaultInjector

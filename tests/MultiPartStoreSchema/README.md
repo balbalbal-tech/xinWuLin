@@ -178,7 +178,35 @@ schema15, assert unauthorized state and bad-auth refusal without mutation, check
 session-identity marker binding, reject cross-open of schema14/15, preserve legacy
 root bytes after rejection, and reject conflicting selectors before root creation.
 Actual authenticated map session tests remain covered separately in this same run.
-No end-to-end token login, directory selection, TCP route or client UI is claimed.
+The later slice below verifies real directory selection/authorization. Token-file login,
+TCP routing and client UI are still not claimed.
+
+## Opt-in independent character factory and real selection authorization
+
+NewMultiPartCharacterWorldRootFactory implements the existing trusted root factory
+interface for a NEW directory only. Its identity binds schema15/session identity,
+creation domain, start map, catalog, quest deployment and source policies. It uses
+the actual WorldSave selector and verifies empty multi-part genesis. Inspect/Open
+require complete existing roots and exact source/profile/name/career identity.
+It preserves the existing named career1/2 domain; it does not silently enable the
+schema14 CareersV2 policy. The ordinary default factory remains unchanged.
+
+The test now compiles both actual factory sources and uses the real directory's
+Authenticate/PrepareCreate/ConfirmCreate/Select/OpenGameplay APIs. Selection alone
+leaves WorldSave.OwnerLease null. The real one-use SelectionAuthorization rejects
+wrong transport, selection ID and a management credential presented as a world
+credential; only the exact transport/selection with empty token binds the lease.
+Replay rejects. The test then commits actual map entry and creates the scoped
+schema15 service, which performs a framed equipment move. Reopening the directory
+preserves the owned character/equipment but requires fresh gameplay authorization.
+Opening this directory through the legacy factory fails its distinct identity check.
+
+All tests use fresh isolated directories and an ephemeral in-memory test management
+credential. No existing account, world-token file or saved user's credential is read
+or emitted. MemoryStream represents transport identity only, not a socket server.
+Server bootstrap/lobby configuration is not switched to this factory, TCP Host mode
+negotiation/routing and client UI are still absent, and Claim is seeded by trusted
+test setup rather than pretending to implement NPC reward authorization.
 
 The real aggregate decoder still rejects duplicate JSON properties, unknown fields,
 wrong schema/profile/marker identity and bad content hashes. Old profiles reject
@@ -193,7 +221,7 @@ only the original project's existing dependency DLLs. The test process reference
 that newly built assembly and the existing Host dependency metadata; it does NOT
 run the old Store implementation or rebuild/start the Host. No fake Store classes.
 
-201 checks passed (including the original 191): real create/schema15; strict empty ownership; retired lease and
+216 checks passed (including the original 201): real create/schema15; strict empty ownership; retired lease and
 stale root rejection; real durable world update preserving partition; byte-identical
 reopen; history verification; fresh-directory and cross-profile rejection; semantic
 forgeries of instance/location/revision/version/missing partition or required revision/unknown or duplicate
@@ -220,10 +248,11 @@ wrong or consumed ticket, exact expiry boundary, cancellation, intervening durab
 commit, sequence replay, actual equip/unequip, confirmation replay, connection
 retirement, final real Store lease recheck, dispose and cold-reopen conservation.
 
-Original guard120s/group1024/process768MiB: exit0,bounded_failure=null,12.29s;
-peak group714108/process534944KiB. Actual Store, modified WorldSave and real directory/
-authorization dependency sources, service/factory and codecs compiled; all201 checks
-passed in one run. No protection changed and no full Host/Client started.
+Original guard120s/group1024/process768MiB: exit0,bounded_failure=null,11.53s;
+peak group740300/process564240KiB. Actual Store, WorldSave, real directory/authorization,
+both actual root factories, service/map factory and codecs compiled; all216 checks
+passed. Initial compilation found a missing namespace import for NewConfiguredJsonInput;
+fixed that source import and reran unchanged guard. No resource protection triggered. No protection changed and no full Host/Client started.
 
 Run: dotnet run --project tests/MultiPartStoreSchema/Test.csproj
 -p:UseSharedCompilation=false -p:BuildInParallel=false
@@ -233,5 +262,5 @@ Run: dotnet run --project tests/MultiPartStoreSchema/Test.csproj
 Parent e70e56ccfdfdc24f5c773d08501dc0b300519f4b. No full Host/Client build, native UI,
 TCP integration or legacy-player migration. Frozen candidates untouched.
 
-Branch: dot/multipart-worldsave-selector-20261108, stacked on entered-map factory ceb274f2a.
+Branch: dot/multipart-directory-selection-20261108, stacked on WorldSave selector e03e93841.
 Full Host/Client build, native UI and end-to-end player protocol were not run.
