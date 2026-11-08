@@ -1,0 +1,31 @@
+{
+  "scope": "Associated effect removal recursive call boundary; not full allocation or drop behavior",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x60eb36",
+      "end_exclusive": "0x60ec48",
+      "bytes": 274,
+      "sha256": "b4d33d7aff6fc51a765138ea105ee21767a04614714e9b248013e7129aeb1307",
+      "fde_verified": true,
+      "evidence": "../held-effect-associated-removal-20261108/60eb36.asm"
+    },
+    {
+      "entry": "0x60b5cc",
+      "end_exclusive": "0x60b6e7",
+      "bytes": 283,
+      "sha256": "d7c1c62d936aae307d2b0b74a5eb0c7d343884e5672381465ad9f0a3c01f1de1",
+      "fde_verified": true,
+      "evidence": "../held-effect-associated-removal-20261108/60b5cc.asm"
+    },
+    {
+      "entry": "0x60ca9a",
+      "end_exclusive": "0x60ce13",
+      "bytes": 889,
+      "sha256": "908195bfaa428bdc028a02d0f454c5ddea52ae28e5e2886c8a04a167c0fd15c5",
+      "fde_verified": true,
+      "evidence": "../held-effect-associated-removal-20261108/60ca9a.asm"
+    }
+  ],
+  "status": "PASS"
+}
