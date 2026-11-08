@@ -3432,3 +3432,14 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - 6a2804还会重新查NPC及目标，实际类型由skill18选51项跳表，不是上述mode30。类型0/1/5/10/50走6a3714的末栈参0，19走末栈参1，其余类别另有分支；不能把该调用统一当飞弹已创建或伤害命中。
 
 差距结论：已补目标编码转换及类型选择的关键可执行边界；下一6a3714实际生成、完整命中与死亡经验仍待证明。仅静态核验，已共享技能线。
+
+## 214. state7发射布局到池槽创建：返回1不等于生成成功
+
+证据：[三个完整FDE5346字节](feature-gaps/skill-frame-emission-dispatch-20261108/SOURCE_PINS.json)、[五类原跳表20字节](feature-gaps/skill-frame-emission-dispatch-20261108/SHAPE_TABLE.json)、[分支说明](feature-gaps/skill-frame-emission-dispatch-20261108/README.md)。本轮衔接213的6a3714，不把派发视为伤害。
+
+- 6a3714入口vslot18(selector3F,level)<=0或skill84==1时直接返回1，不创建对象。位置来源、方向与skill7C基础点确定后，skill78五类分别进入6a3ef4/6a40fa/6a4252/6a45dc/6a4798。其返回均不检查，仍可能执行道具尾并最终返回1。
+- 6a3ef4重新调用vslot20(selector3F,level,NPC)读count，不能复用入口另一个虚槽结果。间距来自末byte非零时32，否则等级字段1A0；1A4为0时方向+16并仅在signed>63时减64一次。起点偏移为wrap32(-spacing*trunc(count/2))。
+- 每次三角查表乘偏移采用wrap32和算术右移10；坐标负则只增loop index，不增offset。有效点才调用普通6a4a92或特殊6a5590，返回<=0立即停止；成功才增offset。不能把布局改成跳过坏点后继续移动，或虚构成功数量。
+- 普通6a4a92验证skill74模板号、重查NPC，调用6b1606(manager,world,x,y,template20==1)；正索引才取stride120实际槽。之后仍有大量模板/虚字段写入与关联回调，slot60=0/5C=-1后调用e23b26；正常返回为现场slot2C重读，不是早先索引缓存。
+
+差距结论：已将state7路径追到实际池索引及槽初始化边界，下一应恢复6b1606与e23b26的完整契约，再连接现有有限owner。仍未宣称原技能成功生成、碰撞伤害或死亡经验已闭合。已同步技能线，未执行GS或修改冻结入口。
