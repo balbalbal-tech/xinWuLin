@@ -1,0 +1,35 @@
+{
+  "scope": "Static candidate flag production and NPC byte sequence; no native collision or GS execution",
+  "source_provenance": "../missile-region-20261108/SOURCE_PINS.json",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0xe2525c",
+      "end_exclusive": "0xe25d95",
+      "file_offset": "0xa2525c",
+      "bytes": 2873,
+      "sha256": "012d9bcb7396e28d569cf540dbad6199d5e3169915a8f94f20902f8c9edc9430",
+      "fde_verified": true,
+      "evidence": "docs/reverse/gs-ai/phase2/payload/evidence/e2525c.asm"
+    },
+    {
+      "entry": "0x5d764a",
+      "end_exclusive": "0x5d769b",
+      "file_offset": "0x1d764a",
+      "bytes": 81,
+      "sha256": "4c4a377ce64f10f055b2c7a54afea3040f9ef4d918da79a424bbad6f8444727f",
+      "fde_verified": true,
+      "evidence": "docs/feature-gaps/missile-candidate-state-20261108/5d764a.asm"
+    },
+    {
+      "entry": "0x5ce05a",
+      "end_exclusive": "0x5ce0e3",
+      "file_offset": "0x1ce05a",
+      "bytes": 137,
+      "sha256": "207b17368a7e053ca8956983cc8f85a45de22845c69d329119d933f289119c6a",
+      "fde_verified": true,
+      "evidence": "docs/feature-gaps/missile-candidate-state-20261108/5ce05a.asm"
+    }
+  ],
+  "status": "PASS"
+}
