@@ -1,4 +1,4 @@
-foreach(string scenario in new[]{"valid","queued-retire","cancel","owner-retired","task-identity","root-mismatch","character-mismatch","ready-order","duplicate-post-ready","ready-owner-retired"})
+foreach(string scenario in new[]{"valid","queued-retire","cancel","owner-retired","task-identity","root-mismatch","character-mismatch","ready-order","duplicate-post-ready","ready-owner-retired","inspect","inspect-nonce","inspect-id","inspect-root","inspect-unknown","inspect-replay","inspect-cancel","inspect-timeout","inspect-owner-retired","inspect-dispose","inspect-external"})
 {
  active=true;
  using var rsa=RSA.Create(2048);var req=new CertificateRequest("CN=localhost",rsa,HashAlgorithmName.SHA256,RSASignaturePadding.Pkcs1);using var cert=req.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-1),DateTimeOffset.UtcNow.AddHours(1));
@@ -44,6 +44,53 @@ foreach(string scenario in new[]{"valid","queued-retire","cancel","owner-retired
  var ready=await handoff.Ready;
  Check(scenario+" exact pair establishes selected scope",handoff.IsCurrent(ready)&&ready.CharacterId==row.CharacterId&&ready.Map==(uint)actualRoot.Position.MapId&&ready.Epoch==actualRoot.Position.MapEpoch&&ready.StoreRevision==actualRoot.StoreRevision&&ready.RootSha256==actualRoot.AggregateSha256);
  Check(scenario+" copied Ready is not an issued observation",!handoff.IsCurrent(ready with{}));
+ if(scenario.StartsWith("inspect"))
+ {
+  await LocalRejected("copied inspect observation not sent",async()=>{await handoff.InspectTasksAsync(ready with{},stop.Token);});
+  Check("copied inspect preserves owner",handoff.IsCurrent(ready));
+  using(var cancelled=new CancellationTokenSource())
+  {
+   cancelled.Cancel();bool refused=false;try{await handoff.InspectTasksAsync(ready,cancelled.Token);}catch(OperationCanceledException){refused=true;}
+   Check("pre-cancelled Inspect is unsent and preserves owner",refused&&handoff.IsCurrent(ready));
+  }
+  if(scenario=="inspect-external")
+  {
+   var externalStore=selection.Game.WorldSave.Aggregate;var externalRoot=externalStore.Read();var fence=new GuideWorldFence(externalRoot.Position,externalRoot.ConnectionGeneration,true);
+   var upgrade=externalStore.PrepareLevelUpgrade(selection.Game.WorldSave.OwnerLease!,externalRoot,fence);
+   var upgraded=externalStore.ConfirmLevelUpgrade(selection.Game.WorldSave.OwnerLease!,externalRoot,upgrade,fence);
+   Check("explicit test server level upgrade changes root before Inspect",upgraded.DerivedLevel==4&&upgraded.StoreRevision>ready.StoreRevision);
+  }
+  var beforeInspect=selection.Game.WorldSave.Aggregate.ReadCommittedBytes();
+  using var inspectStop=new CancellationTokenSource();var inspect=handoff.InspectTasksAsync(ready,inspectStop.Token);
+  await LocalRejected("single pending Inspect cannot send twice",async()=>{await handoff.InspectTasksAsync(ready,stop.Token);});
+  Check("pending observation disabled",!handoff.IsCurrent(ready));
+  Check("real route consumes explicit Inspect",await route.ProcessNextAsync(stop.Token));
+  await WaitFor(()=>handoff.BufferedPacketCount>0);
+  if(scenario=="inspect-cancel")inspectStop.Cancel();
+  if(scenario=="inspect-owner-retired")active=false;
+  if(scenario=="inspect-dispose")handoff.Dispose();
+  if(scenario=="inspect-timeout")Check("actual request deadline expires without dispatch",await Task.WhenAny(inspect,Task.Delay(TimeSpan.FromSeconds(17)))==inspect);
+  await WaitFor(()=>{handoff.Pump();return inspect.IsCompleted;});
+  Check("Inspect did not change persisted root",beforeInspect.SequenceEqual(selection.Game.WorldSave.Aggregate.ReadCommittedBytes()));
+  if(scenario is "inspect-nonce" or "inspect-id" or "inspect-root" or "inspect-unknown" or "inspect-cancel" or "inspect-timeout" or "inspect-owner-retired" or "inspect-dispose")
+  {
+   bool failed=false;try{await inspect;}catch(Exception e)when(e is InvalidDataException or OperationCanceledException or InvalidOperationException){failed=true;}
+   Check(scenario+" refuses result and retires owner",failed&&!handoff.IsCurrent(ready));continue;
+  }
+  var inspected=await inspect;Check("Inspect advances exact observation only",inspected.Observation.Sequence==1&&handoff.IsCurrent(inspected.Observation)&&!handoff.IsCurrent(ready));
+  if(scenario=="inspect-external")
+  {
+   Check("real changed root returns correlated Rejected",inspected.Code==NewRebindGuideCode.Rejected&&inspected.Tasks.Count==0&&inspected.Observation.StoreRevision>ready.StoreRevision&&inspected.Observation.RootSha256!=ready.RootSha256);
+  }
+  else Check("actual task snapshot retains Active without Restore",inspected.Code==NewRebindGuideCode.TaskState&&inspected.Tasks.Count==3&&inspected.Tasks[0].Phase==NewRebindGuidePhase.Active&&selection.Game.WorldSave.Aggregate.Read().ReviewedGuides1267!.OwnerBindings!.Value.IsEmpty);
+  await LocalRejected("old observation Inspect unsent",async()=>{await handoff.InspectTasksAsync(ready,stop.Token);});
+  if(scenario=="inspect-replay")
+  {
+   await FrameCodec.WriteAsync(serverTls,NewRebindGuideProtocol.ReplyOpcode,serverTls.InspectPayload!,stop.Token);await WaitFor(()=>handoff.BufferedPacketCount>0);handoff.Pump();Check("duplicate Inspect reply retires authority",!handoff.IsCurrent(inspected.Observation));continue;
+  }
+  var next=handoff.InspectTasksAsync(inspected.Observation,stop.Token);Check("second explicit Inspect route",await route.ProcessNextAsync(stop.Token));await WaitFor(()=>{handoff.Pump();return next.IsCompleted;});var second=await next;
+  Check("next valid Inspect uses next sequence",second.Observation.Sequence==2&&second.Code==NewRebindGuideCode.TaskState&&handoff.IsCurrent(second.Observation));continue;
+ }
  if(scenario=="ready-owner-retired"){active=false;handoff.Pump();Check("ready active-owner retirement invalidates observation",!handoff.IsCurrent(ready));continue;}
  if(scenario=="duplicate-post-ready")
  {

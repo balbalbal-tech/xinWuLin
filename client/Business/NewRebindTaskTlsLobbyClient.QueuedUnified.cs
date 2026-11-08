@@ -25,14 +25,39 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
   catch{handoff?.Dispose();if(transferred)stream.Dispose();else Dispose();throw;}
   finally{serial.Release();}
  }
- // This first slice only negotiates Ready. No task, movement, equipment or Main route.
+ // Ready plus explicit read-only task inspection. No mutations or Main route.
  internal sealed class QueuedUnifiedHandoff:IDisposable
  {
-  internal sealed record ReadySnapshot(object Owner,string CharacterId,uint Map,long Epoch,long Connection,long StoreRevision,string RootSha256);
+  internal sealed record ReadySnapshot(object Owner,string CharacterId,uint Map,long Epoch,long Connection,long StoreRevision,string RootSha256,long Sequence=0);
   readonly GameConnection connection=new();readonly Func<bool> active;readonly QueuedSelection selected;
   readonly int generation;readonly CancellationTokenSource deadline;readonly CancellationTokenRegistration cancellation;
   readonly TaskCompletionSource<ReadySnapshot> ready=new(TaskCreationOptions.RunContinuationsAsynchronously);
-  NewRebindGuideReply? taskReady;ReadySnapshot? snapshot;int closed,pumping,joinSent;
+  readonly object stateGate=new();
+  NewRebindGuideReply? taskReady;NewRebindMovementReply? movementReady;ReadySnapshot? snapshot;int closed,pumping,joinSent;long sequence;
+  sealed record Pending(long Id,ReadySnapshot Before,TaskCompletionSource<Inspection> Completion);
+  Pending? pending;
+  internal sealed record Inspection(ReadySnapshot Observation,NewRebindGuideCode Code,IReadOnlyList<NewRebindGuideTaskState> Tasks);
+  internal async Task<Inspection> InspectTasksAsync(ReadySnapshot expected,CancellationToken stop)
+  {
+   Pending request;byte[] bytes;
+   lock(stateGate)
+   {
+    stop.ThrowIfCancellationRequested();
+    if(!IsCurrent(expected)||pending is not null)throw new InvalidOperationException("queued_inspect_stale_or_busy_not_sent");
+    if(taskReady is null||movementReady?.State is null)throw new InvalidOperationException("queued_inspect_not_ready");
+    long id=checked(sequence+1);
+    bytes=NewRebindGuideProtocol.Encode(new(7,NewRebindGuideProtocol.Mode,taskReady.SessionIdentity,taskReady.Nonce,id,NewRebindGuideOperation.InspectTasks,expected.StoreRevision,expected.RootSha256,0,0,0,0,""));
+    request=new(id,expected,new(TaskCreationOptions.RunContinuationsAsynchronously));pending=request;sequence=id;
+   }
+   using var timeout=CancellationTokenSource.CreateLinkedTokenSource(stop,deadline.Token);timeout.CancelAfter(TimeSpan.FromSeconds(15));
+   using var registration=timeout.Token.Register(()=>{lock(stateGate){if(ReferenceEquals(pending,request))Fail(new OperationCanceledException("queued_inspect_cancelled_or_timed_out"));}});
+   try
+   {
+    await connection.SendPacketForGenerationAsync(generation,new(NewRebindGuideProtocol.RequestOpcode,bytes),timeout.Token,outcome=>{if(outcome!=GameConnection.BinaryWriteOutcome.SocketWriteCompleted)Fail(new IOException("queued_inspect_write_not_confirmed:"+outcome));});
+    return await request.Completion.Task;
+   }
+   catch(Exception e){Fail(e);throw;}
+  }
   internal QueuedUnifiedHandoff(NewRebindTaskTlsLobbyClient issuer,CancellationToken stop)
   {
    if(Volatile.Read(ref issuer.state)!=2||issuer.queuedSelection is not{} witness||Interlocked.CompareExchange(ref issuer.queuedIssued,1,0)!=0)throw new InvalidOperationException("queued_unified_not_issued");
@@ -55,7 +80,7 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
    }
    catch(Exception e){Fail(e);throw;}
   }
-  internal bool IsCurrent(ReadySnapshot value)=>Volatile.Read(ref closed)==0&&ReferenceEquals(value,snapshot)&&ReferenceEquals(value.Owner,this)&&active()&&connection.Connected&&connection.IsReceiveGeneration(generation);
+  internal bool IsCurrent(ReadySnapshot value){lock(stateGate)return Volatile.Read(ref closed)==0&&pending is null&&ReferenceEquals(value,snapshot)&&ReferenceEquals(value.Owner,this)&&active()&&connection.Connected&&connection.IsReceiveGeneration(generation);}
   internal void Pump()
   {
    if(Volatile.Read(ref closed)!=0)return;
@@ -68,10 +93,20 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
    catch(Exception e){Fail(e);throw;}
    finally{Volatile.Write(ref pumping,0);}
   }
-  void Receive(Packet packet)
+  void Receive(Packet packet){lock(stateGate)ReceiveLocked(packet);}
+  void ReceiveLocked(Packet packet)
   {
    if(!connection.WasReceivedInGeneration(packet,generation)||Volatile.Read(ref closed)!=0)throw new InvalidDataException("queued_unified_receive_provenance");
-   if(snapshot is not null)throw new InvalidDataException("queued_unified_unexpected_post_ready");
+   if(snapshot is not null)
+   {
+    var request=pending??throw new InvalidDataException("queued_inspect_unsolicited_reply");
+    if(packet.Opcode!=NewRebindGuideProtocol.ReplyOpcode)throw new InvalidDataException("queued_inspect_opcode");
+    var reply=NewRebindGuideProtocol.DecodeReply(packet.Payload);
+    if(reply.SessionIdentity!=taskReady!.SessionIdentity||reply.Nonce!=taskReady.Nonce||reply.RequestId!=request.Id||reply.Code is not (NewRebindGuideCode.TaskState or NewRebindGuideCode.Rejected)||reply.Pages.Length!=0||reply.StoreRevision<request.Before.StoreRevision||reply.StoreRevision==request.Before.StoreRevision&&reply.RootSha256!=request.Before.RootSha256||reply.Code==NewRebindGuideCode.TaskState&&(reply.StoreRevision!=request.Before.StoreRevision||reply.RootSha256!=request.Before.RootSha256))throw new InvalidDataException("queued_inspect_reply_scope_or_outcome");
+    if(!active())throw new InvalidOperationException("queued_inspect_owner_retired");
+    snapshot=request.Before with{Sequence=request.Id,StoreRevision=reply.StoreRevision,RootSha256=reply.RootSha256};pending=null;
+    request.Completion.TrySetResult(new(snapshot,reply.Code,Array.AsReadOnly((reply.Tasks??[]).Select(row=>row with{}).ToArray())));return;
+   }
    if(taskReady is null)
    {
     if(packet.Opcode!=NewRebindGuideProtocol.ReplyOpcode)throw new InvalidDataException("queued_unified_task_ready_order");
@@ -84,10 +119,11 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
    if(move.Version!=1||move.Mode!=NewRebindMovementProtocol.Mode||move.Identity!=selected.Movement||move.RequestId!=0||move.Code!=NewRebindMovementCode.Ready||state is null||state.CharacterId!=selected.Reply.Character.CharacterId||state.StoreRevision!=taskReady.StoreRevision||state.RootSha256!=taskReady.RootSha256)throw new InvalidDataException("queued_unified_ready_scope");
    if(!active())throw new InvalidOperationException("queued_unified_owner_retired");
    // Stop remains the owner lifetime cancellation; only the handshake timer ends.
+   movementReady=move;
    snapshot=new(this,state.CharacterId,state.Map,state.Epoch,state.Connection,state.StoreRevision,state.RootSha256);
    deadline.CancelAfter(Timeout.InfiniteTimeSpan);ready.TrySetResult(snapshot);
   }
-  void Fail(Exception error){if(Interlocked.Exchange(ref closed,1)!=0)return;connection.Dispose();ready.TrySetException(error);}
+  void Fail(Exception error){lock(stateGate){if(Interlocked.Exchange(ref closed,1)!=0)return;connection.Dispose();ready.TrySetException(error);pending?.Completion.TrySetException(error);pending=null;}}
   public void Dispose(){Fail(new ObjectDisposedException(nameof(QueuedUnifiedHandoff)));cancellation.Dispose();deadline.Dispose();}
  }
 }

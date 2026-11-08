@@ -1,3 +1,5 @@
+> Historical Ready-only baseline: commit 67299a885. The current fixture also tests explicit read-only InspectTasks; see docs/qa/task-queued-inspect/README.md. No mutation or Main/Host wiring is exposed.
+
 # Authenticated lobby to one GameConnection: Ready-only phase
 
 ## API and authority
