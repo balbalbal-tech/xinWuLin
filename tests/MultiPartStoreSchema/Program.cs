@@ -15,7 +15,7 @@ var registry=All31Registry.LoadFile(Path.Combine(config,"all31-monster-registry.
 var deployment=NewDefaultGenericQuestStartup.LoadGuides1206And1209(config,Path.Combine(config,"npc-readonly-source.v1.json.gz")).GuideBinding!.Deployment;
 var creation=OrdinaryGenericFreshCreationPolicy.CreateNamed("训练测试",1);var position=new QuestWorldPosition(25,1,1,74.416,0,79.4823);
 int checks=0;void Check(bool v,string n){if(!v)throw new Exception(n);checks++;Console.WriteLine("PASS "+n);}
-void Reject(Action a,string n){try{a();}catch(Exception e)when(e is InvalidDataException or QuestStoreConflictException or JsonException){checks++;Console.WriteLine("PASS "+n);return;}throw new Exception("accepted "+n);}
+void Reject(Action a,string n){try{a();}catch(Exception e)when(e is InvalidDataException or QuestStoreConflictException or QuestStoreFaultedException or IOException or JsonException){checks++;Console.WriteLine("PASS "+n);return;}throw new Exception("accepted "+n);}
 FreshCombatQuestStore Create(string p)=>FreshCombatQuestStore.CreateMultiPartEquipmentGeneric(p,policy,position,registry,deployment,creation);
 FreshCombatQuestStore Open(string p)=>FreshCombatQuestStore.OpenMultiPartEquipmentGeneric(p,policy,registry,deployment,creation);
 string path=Path.Combine(work,"schema15");byte[] saved;
@@ -97,4 +97,51 @@ Corrupt("claim-location",raw=>{var a=JsonNode.Parse(raw)!;a["multiEquipment"]!["
 Corrupt("claim-duplicate-instance",raw=>{var a=JsonNode.Parse(raw)!;a["multiEquipment"]!["instances"]=new JsonArray(issued,issued);return a.ToJsonString();});
 Corrupt("claim-source",raw=>{var a=JsonNode.Parse(raw)!;a["multiEquipment"]!["instance"]!["sourceRowSha256"]=new string('0',64);return a.ToJsonString();});
 Corrupt("claim-revert",raw=>{var a=JsonNode.Parse(raw)!;a["multiEquipment"]=JsonNode.Parse("{\"version\":1,\"revision\":0,\"instances\":[],\"locations\":[]}");return a.ToJsonString();});
+using(var store=Open(path))
+{
+ var before=store.Read();var p=before.MultiEquipment!;var retired=store.BindAuthenticatedOwner(before.CharacterId);var owner=store.BindAuthenticatedOwner(before.CharacterId);int gen=p.Instance!.Generation;
+ Reject(()=>store.EquipMultiPartTrainingWeapon(retired,before,new string('d',32),issued,gen),"equip_retired_lease");
+ Reject(()=>store.EquipMultiPartTrainingWeapon(owner,before,new string('d',32),new string('0',64),gen),"equip_wrong_instance");
+ Reject(()=>store.EquipMultiPartTrainingWeapon(owner,before,new string('d',32),issued,gen+1),"equip_wrong_generation");
+ Reject(()=>store.EquipMultiPartTrainingWeapon(owner,before,p.Claim!.OperationId,issued,gen),"equip_claim_operation_replay");
+ Reject(()=>store.UnequipMultiPartTrainingWeapon(owner,before,new string('d',32),issued,gen),"unequip_unworn");
+ Check(store.Read().StoreRevision==before.StoreRevision,"rejected_moves_no_commit");
+ var worn=store.EquipMultiPartTrainingWeapon(owner,before,new string('d',32),issued,gen);
+ Check(worn.MultiEquipment is{Version:3,Revision:2}&&worn.MultiEquipment.Locations[0]=="worn:2"&&worn.MultiEquipment.Instance==p.Instance&&worn.Inventory.IsEmpty,"actual_equip_conserves_instance_and_legacy_inventory");
+ Reject(()=>store.EquipMultiPartTrainingWeapon(owner,worn,new string('e',32),issued,gen),"equip_already_worn");
+ Reject(()=>store.UnequipMultiPartTrainingWeapon(owner,before,new string('e',32),issued,gen),"unequip_stale_root");
+ var bag=store.UnequipMultiPartTrainingWeapon(owner,worn,new string('e',32),issued,gen);
+ Check(bag.MultiEquipment is{Revision:3}&&bag.MultiEquipment.Locations[0]=="bag:0"&&bag.MultiEquipment.Instance==p.Instance&&bag.MultiEquipment.Claim==p.Claim,"actual_unequip_conserves_source_and_claim");
+ Reject(()=>store.EquipMultiPartTrainingWeapon(owner,bag,new string('d',32),issued,gen),"equip_old_move_replay");
+ var again=store.EquipMultiPartTrainingWeapon(owner,bag,new string('f',32),issued,gen);
+ var moved=store.UpdateWorld(owner,again,again.Position with{Revision=again.Position.Revision+1});
+ Check(moved.MultiEquipment!.Moves!.Value.Length==3&&moved.MultiEquipment.Locations[0]=="worn:2"&&moved.MultiEquipment.Instance==p.Instance,"three_moves_and_world_commit_preserve_owned_identity");claimedBytes=store.ReadCommittedBytes();
+}
+using(var store=Open(path)){Check(store.ReadCommittedBytes().SequenceEqual(claimedBytes)&&store.Read().MultiEquipment!.Locations[0]=="worn:2","worn_cold_reopen_exact_bytes");store.VerifyHistoryBytes();Check(true,"move_history_verified");}
+Corrupt("move-location",raw=>{var a=JsonNode.Parse(raw)!;a["multiEquipment"]!["locations"]=new JsonArray("bag:0");return a.ToJsonString();});
+Corrupt("move-receipt",raw=>{var a=JsonNode.Parse(raw)!;a["multiEquipment"]!["moves"]![0]!["beforeAggregateSha256"]=new string('0',64);return a.ToJsonString();});
+Corrupt("move-missing",raw=>{var a=JsonNode.Parse(raw)!;a["multiEquipment"]!.AsObject().Remove("moves");return a.ToJsonString();});
+Corrupt("move-instance-generation",raw=>{var a=JsonNode.Parse(raw)!;a["multiEquipment"]!["instance"]!["generation"]=2;return a.ToJsonString();});
+foreach(var point in Enum.GetValues<QuestStoreFaultPoint>())
+{
+ string target=Path.Combine(work,"move-fault-"+point);string identity;
+ using(var seed=Create(target)){var b=seed.Read();var owner=seed.BindAuthenticatedOwner(b.CharacterId);identity=seed.ClaimMultiPartTrainingWeapon(owner,b,new string('a',32)).MultiEquipment!.Instance!.InstanceId;}
+ var injector=new MoveInjector(point);
+ using(var store=FreshCombatQuestStore.OpenMultiPartEquipmentGeneric(target,policy,registry,deployment,creation,injector))
+ {
+  var b=store.Read();var owner=store.BindAuthenticatedOwner(b.CharacterId);injector.Armed=true;
+  Reject(()=>store.EquipMultiPartTrainingWeapon(owner,b,new string('b',32),identity,b.MultiEquipment!.Instance!.Generation),"move_fault_not_success_"+point);
+  Check(store.IsFaulted,"move_fault_latches_unknown_"+point);
+  Reject(()=>store.EquipMultiPartTrainingWeapon(owner,b,new string('c',32),identity,b.MultiEquipment!.Instance!.Generation),"move_fault_no_retry_"+point);
+ }
+ using(var recovered=Open(target))
+ {
+  bool published=point is QuestStoreFaultPoint.AfterCommitPublish or QuestStoreFaultPoint.AfterCommitDirectorySync;var b=recovered.Read();var p=b.MultiEquipment!;
+  Check(b.StoreRevision==(published?2:1)&&p.Revision==(published?2:1)&&p.Locations[0]==(published?"worn:2":"bag:0"),"move_recovery_whole_old_or_new_"+point);
+  Check(p.Instance!.InstanceId==identity&&p.Instances.Length==1&&p.Instances[0]==identity&&b.Inventory.IsEmpty,"move_recovery_conserves_one_owned_instance_"+point);
+ }
+}
 Console.WriteLine($"MULTIPART_STORE_SCHEMA PASS {checks}");
+
+sealed class MoveInjector(QuestStoreFaultPoint point):IQuestStoreFaultInjector
+{public bool Armed;public void Hit(QuestStoreFaultPoint actual){if(Armed&&actual==point)throw new IOException("isolated-multipart-move-fault");}}

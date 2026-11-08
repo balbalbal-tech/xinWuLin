@@ -11,17 +11,19 @@ using G=XinWuLin.GenericNewQuest;
 namespace XinWuLin.All31ManualLevel.Persistence;
 
 // Version1 remains the empty bootstrap. Explicit server-only claim advances to version2.
-// This slice admits one source-validated training weapon at bag:0, not arbitrary imports.
+// Version3 adds audited movement of that same weapon between bag:0 and source slot2.
 public sealed record MultiPartEquipmentPartition([property:JsonRequired]int Version,[property:JsonRequired]long Revision,[property:JsonRequired]ImmutableArray<string> Instances,[property:JsonRequired]ImmutableArray<string> Locations)
 {
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public TrainingEquipmentOperation? Claim {get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public OwnedTrainingWeapon? Instance {get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public ImmutableArray<TrainingEquipmentOperation>? Moves {get;init;}
     public static MultiPartEquipmentPartition Fresh=>new(1,0,ImmutableArray<string>.Empty,ImmutableArray<string>.Empty);
 }
 public sealed partial class FreshCombatQuestStore
 {
     public const string MultiPartEquipmentProfile="NEW-all31-multipart-equipment-bootstrap-fresh-v1";
     public static string MultiPartClaimPolicySha256=>Codec.Hash(Bytes(new{Version="NEW-multipart-training-claim-v1",SourceInstancePolicy=NewOwnedTrainingWeaponPolicy.Sha256,Quantity=1,Location="bag:0",Claim="once-per-character",Inventory="independent-instance-register-no-legacy-key",Effects="none"}));
+    public static string MultiPartMovePolicySha256=>Codec.Hash(Bytes(new{Version="NEW-multipart-training-move-v1",SourceInstancePolicy=NewOwnedTrainingWeaponPolicy.Sha256,SourceSlotRule="weapon-detail5-to-equip-position2",Bag="bag:0",Worn="worn:2",Qualification="NEW-training-only-live-owner",Effects="none"}));
     public bool IsMultiPartEquipmentProfile=>marker.Profile==MultiPartEquipmentProfile;
     public static FreshCombatQuestStore CreateMultiPartEquipmentGeneric(string directory,PinnedPolicy policy,QuestWorldPosition position,All31Registry registry,G.Deployment deployment,OrdinaryGenericFreshCreationPolicy creation,TimeProvider? clock=null)
     {ArgumentNullException.ThrowIfNull(creation);RequireGenericRootDeployment(deployment);return CreateInternal(directory,policy,position,registry,clock,false,deployment:deployment,ordinaryLife:true,ordinaryCreation:creation,multiPartEquipment:true);}
@@ -34,13 +36,25 @@ public sealed partial class FreshCombatQuestStore
         var p=aggregate.MultiEquipment;
         if(aggregate.SchemaVersion!=15||aggregate.Equipment is not null||p is null||p.Instances.IsDefault||p.Locations.IsDefault)
             throw Conflict("multipart_equipment_shape");
-        if(p.Version==1&&p.Revision==0&&p.Instances.IsEmpty&&p.Locations.IsEmpty&&p.Claim is null&&p.Instance is null)return;
+        if(p.Version==1&&p.Revision==0&&p.Instances.IsEmpty&&p.Locations.IsEmpty&&p.Claim is null&&p.Instance is null&&p.Moves is null)return;
         var c=p.Claim;
-        if(p.Version!=2||p.Revision!=1||c is null||c.Kind!="MultiClaim"||!Id(c.OperationId)||c.CharacterId!=aggregate.CharacterId||
+        if((p.Version!=2&&p.Version!=3)||c is null||c.Kind!="MultiClaim"||!Id(c.OperationId)||c.CharacterId!=aggregate.CharacterId||
             c.StoreRevision<1||c.StoreRevision>aggregate.StoreRevision||!Hash(c.BeforeAggregateSha256)||c.PolicySha256!=MultiPartClaimPolicySha256||c.ReceiptSha256!=EquipmentReceiptHash(c))
             throw Conflict("multipart_equipment_claim_shape");
         NewOwnedTrainingWeaponPolicy.Validate(p.Instance,aggregate.CharacterId,c.ReceiptSha256);
-        if(p.Instances.Length!=1||p.Instances[0]!=p.Instance!.InstanceId||p.Locations.Length!=1||p.Locations[0]!="bag:0")throw Conflict("multipart_equipment_ownership");
+        bool worn=false;
+        if(p.Version==2){if(p.Revision!=1||p.Moves is not null)throw Conflict("multipart_equipment_v2_shape");}
+        else
+        {
+            if(p.Moves is not{} moves||moves.IsDefaultOrEmpty||moves.Length>MaximumTrainingEquipmentOperations||p.Revision!=1L+moves.Length)throw Conflict("multipart_equipment_moves_shape");
+            var ids=new HashSet<string>(StringComparer.Ordinal){c.OperationId};long last=c.StoreRevision;
+            foreach(var op in moves)
+            {
+                if(op is null||!Id(op.OperationId)||!ids.Add(op.OperationId)||op.Kind!=(worn?"MultiUnequip":"MultiEquip")||op.CharacterId!=aggregate.CharacterId||op.StoreRevision<=last||op.StoreRevision>aggregate.StoreRevision||!Hash(op.BeforeAggregateSha256)||op.PolicySha256!=MultiPartMovePolicySha256||op.ReceiptSha256!=EquipmentReceiptHash(op))throw Conflict("multipart_equipment_move_receipt");
+                worn=!worn;last=op.StoreRevision;
+            }
+        }
+        if(p.Instances.Length!=1||p.Instances[0]!=p.Instance!.InstanceId||p.Locations.Length!=1||p.Locations[0]!=(worn?"worn:2":"bag:0"))throw Conflict("multipart_equipment_ownership");
     }
     // Server-only issuance. Host must authorize the reward/NPC capability before invoking;
     // there is intentionally no player wire command or UI route in this slice.
@@ -57,6 +71,22 @@ public sealed partial class FreshCombatQuestStore
             return Commit(current.Position,current.Inventory,current.Quest,current.Combat,current.KillQuest,multiEquipment:partition);
         }
     }
+    public CombatQuestSnapshot EquipMultiPartTrainingWeapon(AggregateLease owner,CombatQuestSnapshot expected,string operationId,string instanceId,int generation)=>MoveMultiPartTrainingWeapon(owner,expected,operationId,instanceId,generation,true);
+    public CombatQuestSnapshot UnequipMultiPartTrainingWeapon(AggregateLease owner,CombatQuestSnapshot expected,string operationId,string instanceId,int generation)=>MoveMultiPartTrainingWeapon(owner,expected,operationId,instanceId,generation,false);
+    private CombatQuestSnapshot MoveMultiPartTrainingWeapon(AggregateLease owner,CombatQuestSnapshot expected,string operationId,string instanceId,int generation,bool equip)
+    {
+        lock(gate)
+        {
+            RequireLease(owner);CheckExpected(expected);
+            var p=current.MultiEquipment;
+            if(!IsMultiPartEquipmentProfile||current.PlayerLife?.Hp is not >0||p?.Instance is not{} instance||p.Claim is null||instance.InstanceId!=instanceId||instance.Generation!=generation||!Id(operationId)||operationId==p.Claim.OperationId||p.Locations[0]!=(equip?"bag:0":"worn:2"))throw Conflict("multipart_equipment_move_scope");
+            NewOwnedTrainingWeaponPolicy.Validate(instance,current.CharacterId,p.Claim.ReceiptSha256);
+            var moves=p.Moves??ImmutableArray<TrainingEquipmentOperation>.Empty;
+            if(moves.Length>=MaximumTrainingEquipmentOperations||moves.Any(o=>o.OperationId==operationId))throw Conflict("multipart_equipment_move_replay_or_budget");
+            var op=new TrainingEquipmentOperation(operationId,equip?"MultiEquip":"MultiUnequip",current.CharacterId,checked(current.StoreRevision+1),current.AggregateSha256,MultiPartMovePolicySha256,"");op=op with{ReceiptSha256=EquipmentReceiptHash(op)};
+            return Commit(current.Position,current.Inventory,current.Quest,current.Combat,current.KillQuest,multiEquipment:p with{Version=3,Revision=checked(p.Revision+1),Locations=ImmutableArray.Create(equip?"worn:2":"bag:0"),Moves=moves.Add(op)});
+        }
+    }
     private static void ValidateMultiPartEquipmentTransition(Aggregate? before,Aggregate after)
     {
         ValidateMultiPartEquipmentShape(after);if(after.Profile!=MultiPartEquipmentProfile)return;
@@ -64,7 +94,15 @@ public sealed partial class FreshCombatQuestStore
         if(before.CharacterId!=after.CharacterId||before.Profile!=after.Profile||after.StoreRevision!=before.StoreRevision+1)throw Conflict("multipart_equipment_history_scope");
         if(Bytes(before.MultiEquipment).AsSpan().SequenceEqual(Bytes(after.MultiEquipment)))return;
         var c=after.MultiEquipment!.Claim;
-        if(before.MultiEquipment is not{Version:1,Revision:0}||after.MultiEquipment.Version!=2||before.PlayerLife?.Hp is not >0||c is null||c.StoreRevision!=after.StoreRevision||c.BeforeAggregateSha256!=Codec.Hash(Bytes(before)))throw Conflict("multipart_equipment_claim_transition");
+        if(before.PlayerLife?.Hp is not >0)throw Conflict("multipart_equipment_dead_transition");
+        if(before.MultiEquipment is{Version:1,Revision:0})
+        {if(after.MultiEquipment.Version!=2||c is null||c.StoreRevision!=after.StoreRevision||c.BeforeAggregateSha256!=Codec.Hash(Bytes(before)))throw Conflict("multipart_equipment_claim_transition");}
+        else
+        {
+            var b=before.MultiEquipment??throw Conflict("multipart_equipment_predecessor");var p=after.MultiEquipment;var old=b.Moves??ImmutableArray<TrainingEquipmentOperation>.Empty;var moves=p.Moves??ImmutableArray<TrainingEquipmentOperation>.Empty;
+            if(p.Version!=3||p.Revision!=b.Revision+1||p.Claim!=b.Claim||p.Instance!=b.Instance||!p.Instances.SequenceEqual(b.Instances)||moves.Length!=old.Length+1||!moves.Take(old.Length).SequenceEqual(old))throw Conflict("multipart_equipment_move_conservation");
+            var op=moves[^1];if(op.StoreRevision!=after.StoreRevision||op.BeforeAggregateSha256!=Codec.Hash(Bytes(before)))throw Conflict("multipart_equipment_move_root_cas");
+        }
         static string Preserved(Aggregate a){var n=JsonNode.Parse(Bytes(a))!.AsObject();n.Remove("storeRevision");n.Remove("multiEquipment");return n.ToJsonString();}
         if(Preserved(before)!=Preserved(after))throw Conflict("multipart_equipment_atomic_preservation");
     }
