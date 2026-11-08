@@ -1,0 +1,9 @@
+# Actual selected-client dialogue control owner
+
+Fixed dependencies: task v6 state 4b42c363 and inventory client/TaskForm fd59e7c0 (merged, not reimplemented). This component owns original 4/2/1-page acceptance presentations for1267–1269 over the existing selected TLS client. It never starts another reader. The final page exposes a separate explicit Accept step; it never auto-accepts or awards XP.
+
+Displays are exact issued immutable objects, bound to the last admitted reply ID/root and controller owner. Forged copies, old pages, held clicks and pending repeats are rejected locally. The selected client additionally rechecks an expected reply ID after acquiring its serial gate, before allocating a request ID or writing a frame. A queued stale intent raises a distinct definitely-unsent local exception and does not close or retry the client. This prevents an old page ACK from consuming a newer queued Begin's page cache. External replies retire old presentation state.
+
+Normal Close sends scoped Cancel. Closing an in-flight action retires the selected connection rather than resetting uncertain authority. All transport errors/unknown outcomes remain non-retryable. Source story text is unchanged; the final confirmation prompt is explicitly NEW UI wording.
+
+The fixture compiles actual controller/client/service and Store/Core sources. Real TLS, original1207 progress/manual level/navigation and the real three-task chain verify page acknowledgments, separate acceptance, cancellation, same-root reply replacement, queued stale ACK rejection,259 checks and three650 receipts/cold root. No fake player state or second reader is used. This commit alone does not claim Godot rendering or mouse-input validation; that is a separate next slice. Default GameUi/Host registration and equipment permissions remain unchanged.

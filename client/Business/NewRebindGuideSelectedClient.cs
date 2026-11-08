@@ -52,6 +52,12 @@ internal sealed class NewRebindGuideSelectedClient:IDisposable
  internal Task<NewRebindGuideReply> Visit1269Async(CancellationToken stop)=>Request(NewRebindGuideOperation.Visit1269,stop);
  internal Task<NewRebindGuideReply> BeginSubmit1269Async(long entity,CancellationToken stop)=>Request(NewRebindGuideOperation.BeginSubmit1269,stop,entity);
  internal Task<NewRebindGuideReply> Submit1269Async(CancellationToken stop)=>Request(NewRebindGuideOperation.Submit1269,stop);
+ // UI intents capture the last admitted reply before queueing. Recheck only
+ // after acquiring the single-request gate; stale local intents send no frame.
+ internal Task<NewRebindGuideReply> BeginBoundAsync(uint quest,long entity,long expected,CancellationToken stop)=>Request(quest switch{1267=>NewRebindGuideOperation.Begin1267,1268=>NewRebindGuideOperation.Begin1268,1269=>NewRebindGuideOperation.Begin1269,_=>throw new InvalidOperationException("rebind_client_quest")},stop,entity,expectedReply:expected);
+ internal Task<NewRebindGuideReply> AcknowledgeBoundAsync(int page,long expected,CancellationToken stop)=>Request(NewRebindGuideOperation.Acknowledge,stop,pageIndex:page,expectedReply:expected);
+ internal Task<NewRebindGuideReply> AcceptBoundAsync(uint quest,long expected,CancellationToken stop)=>Request(quest switch{1267=>NewRebindGuideOperation.Accept1267,1268=>NewRebindGuideOperation.Accept1268,1269=>NewRebindGuideOperation.Accept1269,_=>throw new InvalidOperationException("rebind_client_quest")},stop,expectedReply:expected);
+ internal Task<NewRebindGuideReply> CancelBoundAsync(long expected,CancellationToken stop)=>Request(NewRebindGuideOperation.Cancel,stop,expectedReply:expected);
  internal sealed record TaskSnapshot(object Owner,long StoreRevision,string RootSha256,IReadOnlyList<NewRebindGuideTaskState> Rows);
  internal async Task<TaskSnapshot> ReadTasksAsync(CancellationToken stop)
  {
@@ -64,12 +70,12 @@ internal sealed class NewRebindGuideSelectedClient:IDisposable
   try{Ready();return ReferenceEquals(snapshot.Owner,this)&&current.StoreRevision==snapshot.StoreRevision&&current.RootSha256==snapshot.RootSha256;}
   catch(ObjectDisposedException){return false;}catch(InvalidOperationException){return false;}
  }
- async Task<NewRebindGuideReply> Request(NewRebindGuideOperation operation,CancellationToken stop,long entity=0,int pageIndex=0)
+ async Task<NewRebindGuideReply> Request(NewRebindGuideOperation operation,CancellationToken stop,long entity=0,int pageIndex=0,long? expectedReply=null)
  {
   await serial.WaitAsync(stop);
   try
   {
-   Ready();var before=current;
+   Ready();var before=current;if(expectedReply is{} expectedId&&expectedId!=before.RequestId)throw new NewRebindGuideStaleIntentException();
    NewRebindGuidePage? page=null;
    if(operation==NewRebindGuideOperation.Acknowledge){if(pageIndex<0||pageIndex>=pages.Length)throw new InvalidOperationException("rebind_client_page_unavailable");page=pages[pageIndex];}
    long id=checked(++sequence);
@@ -101,8 +107,13 @@ internal sealed class NewRebindGuideSelectedClient:IDisposable
    else if(operation is NewRebindGuideOperation.Begin1267 or NewRebindGuideOperation.Begin1268 or NewRebindGuideOperation.Begin1269 or NewRebindGuideOperation.Cancel or NewRebindGuideOperation.Accept1267 or NewRebindGuideOperation.Accept1268 or NewRebindGuideOperation.Accept1269)pages=[];
    Volatile.Write(ref current,reply);return reply;
   }
+  catch(NewRebindGuideStaleIntentException){throw;}
   catch{Dispose();throw;}finally{serial.Release();}
  }
  void Ready(){ObjectDisposedException.ThrowIf(Volatile.Read(ref closed)!=0,this);if(!active())throw new InvalidOperationException("rebind_client_selection_retired");}
  public void Dispose(){if(Interlocked.Exchange(ref closed,1)==0)stream.Dispose();}
 }
+
+// Definite local rejection: raised before sequence allocation or frame write.
+internal sealed class NewRebindGuideStaleIntentException:InvalidOperationException
+{internal NewRebindGuideStaleIntentException():base("rebind_client_stale_unsent_intent"){} }
