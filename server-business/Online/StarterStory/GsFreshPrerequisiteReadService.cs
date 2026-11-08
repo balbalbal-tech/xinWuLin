@@ -16,13 +16,17 @@ internal sealed class GsFreshPrerequisiteReadService
  internal GsFreshPrerequisiteReadService(FreshCombatQuestStore store,byte[] main,byte[] conditions)
  {
   if(!store.IsGsFreshBootstrapProfile||store.StorageSchemaVersion!=17)throw Bad("profile");
+  ValidateSources(main,conditions);
+  this.store=store;var s=store.Read();character=s.CharacterId;rootHash=s.AggregateSha256;RequireFresh(s);
+  Identity=Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(new{Version=1,NewGsPrerequisiteReadProtocol.Mode,Profile=FreshCombatQuestStore.GsFreshBootstrapManifestSha256,Main=StarterPendantRewardContract.MainSha256,Conditions=StarterPendantRewardContract.ConditionSha256,Authority="none-read-only-source-facts",Scope="261-265-explicit-Sex-and-TaskID-only"}))).ToLowerInvariant();
+ }
+ internal static void ValidateSources(byte[] main,byte[] conditions)
+ {
   RequireHash(main,StarterPendantRewardContract.MainSha256);RequireHash(conditions,StarterPendantRewardContract.ConditionSha256);
   var mainRows=Table(main);var conditionRows=Table(conditions);
   foreach(var (task,refs) in new[]{(261,"296&303&822"),(262,"1"),(263,"1"),(264,"297&804&805"),(265,"297&804&806")})
    if(Row(mainRows,1,task)[5]!=refs)throw Bad("main_references");
   if(!Row(conditionRows,0,805).Skip(1).Take(2).SequenceEqual(new[]{"Sex","1"})||!Row(conditionRows,0,806).Skip(1).Take(2).SequenceEqual(new[]{"Sex","2"})||!Row(conditionRows,0,297).Skip(1).Take(3).SequenceEqual(new[]{"TaskID","263","1"})||!Row(conditionRows,0,804).Skip(1).Take(3).SequenceEqual(new[]{"TaskID","263","1"}))throw Bad("predicates");
-  this.store=store;var s=store.Read();character=s.CharacterId;rootHash=s.AggregateSha256;RequireFresh(s);
-  Identity=Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(new{Version=1,NewGsPrerequisiteReadProtocol.Mode,Profile=FreshCombatQuestStore.GsFreshBootstrapManifestSha256,Main=StarterPendantRewardContract.MainSha256,Conditions=StarterPendantRewardContract.ConditionSha256,Authority="none-read-only-source-facts",Scope="261-265-explicit-Sex-and-TaskID-only"}))).ToLowerInvariant();
  }
  internal byte[] Query(ReadOnlySpan<byte> bytes)
  {
