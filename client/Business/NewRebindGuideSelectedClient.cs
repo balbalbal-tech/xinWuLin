@@ -8,8 +8,8 @@ namespace Jianxia2.Client.Business;
 // map/channel handoffs finish. Never attach beside GameConnection's receiver.
 internal sealed class NewRebindGuideSelectedClient:IDisposable
 {
- internal const int ProtocolVersion=5;
- internal const string ProtocolMode="NEW-rebind-guide1267-1269-source-contact-visit-submit-v5";
+ internal const int ProtocolVersion=6;
+ internal const string ProtocolMode="NEW-rebind-guide1267-1269-source-contact-state-v6";
  static readonly ConditionalWeakTable<Stream,object> readers=new();
  readonly Stream stream;readonly string identity,nonce;readonly Func<bool> active;
  readonly SemaphoreSlim serial=new(1,1);long sequence;int closed;
@@ -52,6 +52,18 @@ internal sealed class NewRebindGuideSelectedClient:IDisposable
  internal Task<NewRebindGuideReply> Visit1269Async(CancellationToken stop)=>Request(NewRebindGuideOperation.Visit1269,stop);
  internal Task<NewRebindGuideReply> BeginSubmit1269Async(long entity,CancellationToken stop)=>Request(NewRebindGuideOperation.BeginSubmit1269,stop,entity);
  internal Task<NewRebindGuideReply> Submit1269Async(CancellationToken stop)=>Request(NewRebindGuideOperation.Submit1269,stop);
+ internal sealed record TaskSnapshot(object Owner,long StoreRevision,string RootSha256,IReadOnlyList<NewRebindGuideTaskState> Rows);
+ internal async Task<TaskSnapshot> ReadTasksAsync(CancellationToken stop)
+ {
+  var reply=await Request(NewRebindGuideOperation.InspectTasks,stop);
+  if(reply.Code!=NewRebindGuideCode.TaskState||reply.Tasks is null)throw new InvalidOperationException("rebind_client_read_not_confirmed");
+  return new(this,reply.StoreRevision,reply.RootSha256,Array.AsReadOnly(reply.Tasks.Select(r=>r with{}).ToArray()));
+ }
+ internal bool IsCurrent(TaskSnapshot snapshot)
+ {
+  try{Ready();return ReferenceEquals(snapshot.Owner,this)&&current.StoreRevision==snapshot.StoreRevision&&current.RootSha256==snapshot.RootSha256;}
+  catch(ObjectDisposedException){return false;}catch(InvalidOperationException){return false;}
+ }
  async Task<NewRebindGuideReply> Request(NewRebindGuideOperation operation,CancellationToken stop,long entity=0,int pageIndex=0)
  {
   await serial.WaitAsync(stop);
@@ -69,6 +81,7 @@ internal sealed class NewRebindGuideSelectedClient:IDisposable
    var reply=NewRebindGuideProtocol.DecodeReply(frame.Payload);
    var expected=operation switch{
     NewRebindGuideOperation.Cancel=>NewRebindGuideCode.Cancelled,
+    NewRebindGuideOperation.InspectTasks=>NewRebindGuideCode.TaskState,
     NewRebindGuideOperation.Visit1267 or NewRebindGuideOperation.Visit1268 or NewRebindGuideOperation.Visit1269=>NewRebindGuideCode.Visited,
     NewRebindGuideOperation.Begin1267 or NewRebindGuideOperation.Begin1268 or NewRebindGuideOperation.Begin1269=>NewRebindGuideCode.Pages,
     NewRebindGuideOperation.Acknowledge=>NewRebindGuideCode.Acknowledged,
