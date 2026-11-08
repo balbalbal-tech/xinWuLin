@@ -41,3 +41,24 @@ but actual rendered layout, hover/input, full Client build, Main, Windows launch
 and broad scene tests are **not verified** by this component result. The earlier
 full-Client memory failure and frozen bulk-unequip candidate were not retried.
 This branch follows the armor-description and refusal-explanation branches.
+
+## Follow-up: bag versus equipped weight
+
+The snapshot summary now separates bag and equipped weight after verifying all
+per-item contributions exactly match the authoritative total. The explanatory
+note says that unequipping into the bag does not reduce total weight, matching
+the server's unchanged CurrentWeight calculation. No action is recommended or
+automatically taken, and no item permission or capacity rule changes.
+
+The calculation rejects negative weights and inconsistent totals. Each int × int
+contribution fits long; contributions are compared against the remaining
+server-total budget before accumulation, preventing aggregate overflow even
+with extreme malformed values. A failed reconciliation shows only an unverified
+distribution, retaining the separately labeled authoritative snapshot total.
+
+The expanded **174 assertions passed** on 2026-11-08, including every 0–64 bag
+occupancy with three equipped items, move-to-bag total preservation, stacks,
+zeroes, contradictory totals, negative weights and maximum integer values.
+The same full component source set compiled under the unchanged guard in 7.78s:
+exit 0, no bounded failure, peak group RSS 680820 KiB and process RSS 529288 KiB.
+The original limits and all full-Client/scene/rendering limitations above remain.

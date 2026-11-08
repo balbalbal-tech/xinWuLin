@@ -34,4 +34,20 @@ foreach(int cell in new[]{0,29,30,59,60,63})
     Check(text.Contains(cell<30?"主包 1/30":cell<60?"扩展1页 1/30":"扩展2页 1/4"),"page_boundaries_unchanged");
 }
 Check(!summary.Contains("公斤")&&!summary.Contains("kg")&&!summary.Contains("可领取"),"no_invented_units_or_authorization");
+Check(summary.Contains("袋内 297 · 已装备 70")&&summary.Contains("卸到背包不减总负重"),"verified_bag_equipment_contributions");
+var moved=mixed with{Items=[item,worn with{BagCell=1,EquipmentSlot=0}],InventoryFreeCells=62};
+Check(Describe(moved).Contains("367/1000")&&Describe(moved).Contains("袋内 367 · 已装备 0")&&!Describe(moved).Contains("卸到背包不减总负重"),"moving_equipment_to_bag_preserves_total");
+foreach(var bad in new[]{mixed with{InventoryWeight=366},mixed with{InventoryWeight=368},mixed with{Items=[item with{Weight=-1},worn]},mixed with{Items=[item with{Weight=int.MaxValue,Quantity=int.MaxValue,MaximumStack=int.MaxValue},worn]}})
+    Check(Describe(bad).Contains("负重分布：尚未核验")&&!Describe(bad).Contains("负重分布：袋内"),"inconsistent_or_extreme_contributions_not_invented");
+Check(Describe(empty).Contains("袋内 0 · 已装备 0")&&!Describe(empty).Contains("卸到背包不减总负重"),"verified_zero_distribution");
+for(int count=0;count<=64;count++)
+{
+    var bagItems=Enumerable.Range(0,count).Select(i=>item with{InstanceId=i+1,BagCell=i,Weight=i%8,Quantity=i%99+1}).ToArray();
+    var equippedItems=Enumerable.Range(1,3).Select(slot=>worn with{InstanceId=100+slot,EquipmentSlot=slot,AllowedEquipmentSlot=slot,Weight=slot*10}).ToArray();
+    long bagWeight=bagItems.Sum(i=>(long)i.Weight*i.Quantity),equipmentWeight=equippedItems.Sum(i=>(long)i.Weight*i.Quantity);
+    var current=empty with{Items=bagItems.Concat(equippedItems).ToArray(),InventoryFreeCells=64-count,InventoryWeight=bagWeight+equipmentWeight,InventoryMaximumWeight=100000};
+    string before=JsonSerializer.Serialize(current),text=Describe(current);
+    Check(text.Contains($"袋内 {bagWeight} · 已装备 {equipmentWeight}"),"all_capacity_distribution_"+count);
+    Check(text.Contains($"{bagWeight+equipmentWeight}/100000")&&JsonSerializer.Serialize(current)==before,"server_total_and_snapshot_unchanged_"+count);
+}
 Console.WriteLine($"COMBAT_TEST_INVENTORY_WEIGHT_SUMMARY PASS {checks}");

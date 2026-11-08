@@ -14,6 +14,25 @@ internal static class CombatTestInventorySummary
             ?"快照总负重：尚未核验"
             :$"快照总负重（含已装备）：{s.InventoryWeight}/{s.InventoryMaximumWeight} · "+
                 (s.InventoryWeight==s.InventoryMaximumWeight?"已达负重上限":$"剩余 {s.InventoryMaximumWeight-s.InventoryWeight}");
+        if(s.InventoryMaximumWeight>0&&s.InventoryWeight>=0&&s.InventoryWeight<=s.InventoryMaximumWeight)
+            weight+="\n"+WeightBreakdown(s);
         return $"快照背包：已占 {64-s.InventoryFreeCells}/64 格 · 空余 {s.InventoryFreeCells} 格\n主包 {main}/30 · 扩展1页 {first}/30 · 扩展2页 {last}/4\n"+weight;
     }
+    private static string WeightBreakdown(CombatTestState state)
+    {
+        long bag=0,equipped=0;
+        foreach(var item in state.Items)
+        {
+            if(item.Weight<0)return "负重分布：尚未核验";
+            long contribution=(long)item.Weight*item.Quantity;
+            // ValidInventory already bounds quantity to a positive int. Each
+            // product fits long; the server-total budget prevents sum overflow.
+            if(contribution>state.InventoryWeight-bag-equipped)return "负重分布：尚未核验";
+            if(item.BagCell>=0)bag+=contribution;else equipped+=contribution;
+        }
+        if(bag+equipped!=state.InventoryWeight)return "负重分布：尚未核验";
+        return $"负重分布：袋内 {bag} · 已装备 {equipped}"+
+            (equipped>0?"（卸到背包不减总负重）":"");
+    }
+
 }
