@@ -1,7 +1,7 @@
 namespace Jianxia2.SourceComponents;
 
 // Explicitly reached 5cb819: Amount is NOT the Lua factor or record+44.
-public sealed class DamageTerminalScale
+public sealed partial class DamageTerminalScale
 {
     public long Amount { get; private set; }
     public int FirstScaledLow32 { get; private set; }
