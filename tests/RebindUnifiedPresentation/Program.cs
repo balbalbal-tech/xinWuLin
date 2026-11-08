@@ -83,6 +83,7 @@ async Task Navigate(double x,double z)
  int count=0;while(true){await Task.Delay(250,stop.Token);var step=await Round(()=>selected.MoveAsync(selected.Current,NewRebindMovementOperation.Advance,0,0,stop.Token));if(!step.State!.Moving){Check("server movement reached requested source point",Math.Abs(step.State.X-x)<.001&&Math.Abs(step.State.Z-z)<.001);break;}if(++count>180)throw new Exception("route_steps");}
 }
 async Task<NewRebindGuideReply> Action(NewRebindGuideOperation op,long entity=0)=>await Round(()=>selected.TaskAsync(selected.Current,op,entity,stop.Token));
+var completion=new NewRebindGuideCompletionController(selected);
 foreach(uint quest in new uint[]{1267,1268,1269})
 {
  var source=binding.Require(quest);
@@ -97,11 +98,31 @@ foreach(uint quest in new uint[]{1267,1268,1269})
   var accept=lifetime.Dialogue!;Check("last ACK requires explicit acceptance",accept.Step==NewRebindDialogueStep.Accept);Check("same receiver explicit acceptance",await Round(()=>lifetime.ConfirmDialogueAsync(accept,stop.Token))&&lifetime.LastDialogueOutcome==NewRebindGuideCode.Applied);
  }
  var landmark=source.Quest.Guide!;await Navigate(landmark.X,landmark.Z);
- Check("actual landmark reaches Ready",(await Action(quest switch{1267=>NewRebindGuideOperation.Visit1267,1268=>NewRebindGuideOperation.Visit1268,_=>NewRebindGuideOperation.Visit1269})).Code==NewRebindGuideCode.Visited);
+ var visit=completion.PrepareVisit(quest);
+ Check("completion refuses copied visit without sending",!await completion.ExecuteAsync(visit with{},stop.Token));
+ Check("completion does not confirm a visit",!await completion.ConfirmAsync(visit,stop.Token));
+ Check("actual landmark reaches Ready",await Round(()=>completion.ExecuteAsync(visit,stop.Token))&&completion.LastReply?.Code==NewRebindGuideCode.Visited);
+ Check("completion visit intent is one use",!await completion.ExecuteAsync(visit,stop.Token));
  await Navigate(source.Verifier.X,source.Verifier.Z);
- Check("original NPC submit contact",(await Action(quest switch{1267=>NewRebindGuideOperation.BeginSubmit1267,1268=>NewRebindGuideOperation.BeginSubmit1268,_=>NewRebindGuideOperation.BeginSubmit1269},source.Verifier.Identity.EntityId)).Code==NewRebindGuideCode.SubmitReady);
- var reward=await Action(quest switch{1267=>NewRebindGuideOperation.Submit1267,1268=>NewRebindGuideOperation.Submit1268,_=>NewRebindGuideOperation.Submit1269});
+ var submitContact=completion.PrepareSubmission(quest,source.Verifier.Identity.EntityId);
+ Check("original NPC submit contact",await Round(()=>completion.ExecuteAsync(submitContact,stop.Token))&&completion.LastReply?.Code==NewRebindGuideCode.SubmitReady);
+ var dismissed=completion.Confirmation!;completion.Dismiss();
+ Check("dismissed payout is unsent and connection remains live",!await completion.ConfirmAsync(dismissed,stop.Token)&&ReferenceEquals(selected.Current,dismissed.Observation));
+ submitContact=completion.PrepareSubmission(quest,source.Verifier.Identity.EntityId);
+ Check("explicit submit contact after dismissal",await Round(()=>completion.ExecuteAsync(submitContact,stop.Token)));
+ var staleConfirmation=completion.Confirmation!;
+ await Round(()=>selected.MoveAsync(selected.Current,NewRebindMovementOperation.Read,0,0,stop.Token));
+ Check("same-root movement invalidates payout confirmation",completion.Confirmation is null&&!await completion.ConfirmAsync(staleConfirmation,stop.Token));
+ submitContact=completion.PrepareSubmission(quest,source.Verifier.Identity.EntityId);
+ Check("explicit submit contact after movement",await Round(()=>completion.ExecuteAsync(submitContact,stop.Token)));
+ var confirmation=completion.Confirmation!;
+ Check("contact does not pay reward",store.Read().TotalExperience==70+650*(quest-1267));
+ Check("copied payout confirmation is unsent",!await completion.ConfirmAsync(confirmation with{},stop.Token));
+ Check("generic execute cannot pay reward",!await completion.ExecuteAsync(confirmation,stop.Token));
+ Check("explicit completion confirmation",await Round(()=>completion.ConfirmAsync(confirmation,stop.Token)));
+ var reward=completion.LastReply!;
  Check("actual single-root receipt and 650 reward",reward.Code==NewRebindGuideCode.Submitted&&reward.ReceiptId.Length==64&&store.Read().TotalExperience==70+650*(quest-1266));
+ Check("payout confirmation cannot repeat",!await completion.ConfirmAsync(confirmation,stop.Token));
  Check("no duplicated reward",(await Action(quest switch{1267=>NewRebindGuideOperation.Submit1267,1268=>NewRebindGuideOperation.Submit1268,_=>NewRebindGuideOperation.Submit1269})).Code==NewRebindGuideCode.Rejected);
 }
 await Run(()=>lifetime.ShowTasksAsync(1269,stop.Token));Check("original task adapter displays confirmed receipt",lifetime.Tasks.Current is not null&&lifetime.Tasks.IsCurrent(lifetime.Tasks.Current));
