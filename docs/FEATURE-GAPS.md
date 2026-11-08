@@ -238,3 +238,27 @@
 [地图/返程指南](mobile-map-travel-guide/README.md) 则是只读说明，打开关闭不发传送或移动请求，返回角色列表也不等于回城。它与上述有限门派往返、传送门属于不同模式/入口，不将各份历史文档的能力混合成一个全量当前承诺。关闭条件应在实际选用运行模式上分别验证触发、迁移、重连、旧消息和返程，而非仅看有地图名、标记或菜单。
 
 本批 [旅行静态证据](feature-gaps/travel-boundaries-20261108.json) 核验3份原客户端blob、4个发送函数、车夫窗口实际151路径及当前NEW协议边界；未跑移动、跨图、恢复、GS或GUI，不新增运行时资源哈希检查。
+
+## 第十批：PK模式、切磋及取消路径
+
+仅记录玩家对战入口证据，不修改战斗、怪物AI、技能、资源或运行权限。
+
+### FG-PVP-001：请求存在，不代表取消真正发出
+
+原 [GameSession](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1278-L1300) 的SendDuelRequest创建469、写入目标GUID并调用SendAndDropNetPacket；SendArrestRequest同样发送698。相反SendDuelCancel只调用NetPacket.New(472)，SendArrestCancel只调用NetPacket.New(701)，这两个方法体没有发送调用。它们并非严格空方法，不能误记为“什么也没做”；也不能因方法名Send或创建了包就认定取消已送达。
+
+关闭条件：继续追踪该版本的包工厂副作用、完整调用与接收链，证明取消的实际线路，再实现并验证请求/拒绝/取消/过期/目标离线。这里仅定位两个方法体缺少显式发送，不推断整个客户端不存在别的取消入口，也不声称469或698在当前服务端已经可用。
+
+### FG-PVP-002：PK模式界面限制不能替代服务端敌我规则
+
+原 [PKModeView](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/PKModeView.cs) 从Hero.GetS32Value(17)取当前模式，排除它后列出候选；其中4、5直接使用枚举数值，本批不擅自命名。选择时在地图166提示不能切换，其余路径发送160及sbyte模式，通过AsyncRPCInvokeAndCheck后显示成功。
+
+这只证明客户端筛选、地图条件与请求，不证明服务端所有地图限制、阵营、帮会/队伍关系、误伤、罪恶值或玩家伤害规则。关闭条件应取证服务端模式状态与目标合法性判定，验证绕过客户端限制时仍正确拒绝；不能用界面下拉选项替代权威权限。
+
+### FG-PVP-003：怪物战斗和原PK目录不等于多人对战
+
+固定基线 [README](../README.md) 明确普通启动是单活动角色会话，不是多玩家共享世界。旧 [GameServer.Cast](../server/Commands.cs) 的非UnityCombat分支对攻击目标查_monsters，治疗只允许自身/默认目标；它不构成玩家对玩家攻击实现。此结论限定所读分支，不能覆盖其他战斗入口或否认原版PK来源。
+
+[GS目录](../server/GS/Network/Recovered_ProtocolCatalog.g.cs) 有0x2b的C2S_PK，但 [目录检查器](../server/GS/Network/KProtocolProcess.cs) 的Executed恒为false。它不是客户端160/469与服务端互通证明。关闭差距须分别建立共享世界会话/目标所有权、PK状态和切磋生命周期、权威伤害与断线清理，再做真实双角色链路验证，不应把单角色打怪验收扩张成PVP已完成。
+
+本批 [PK静态证据](feature-gaps/pvp-boundaries-20261108.json) 核验2份原客户端blob、两项真实请求/两项仅建包取消、模式160与地图166边界及当前有限实现。未发送切磋/追捕、切换PK模式或执行战斗、GS、GUI测试。

@@ -1,0 +1,47 @@
+{
+  "scope": "Static source comparison only; no PK, duel, arrest, combat, GS or GUI execution",
+  "target_commit": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+  "source_commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "verified_source_blobs": [
+    {
+      "path": "GameSession.cs",
+      "blob_sha": "25533ad17e459838ba20ece0c2b764f9ce6fb3c1",
+      "bytes": 56694,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs"
+    },
+    {
+      "path": "PKModeView.cs",
+      "blob_sha": "1dcd2253d0f9ed380fd61a6ac995b0e2e3f11e71",
+      "bytes": 1760,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/PKModeView.cs"
+    }
+  ],
+  "verified_explicit_senders": {
+    "SendDuelRequest": 469,
+    "SendArrestRequest": 698
+  },
+  "verified_cancel_factory_only": {
+    "SendDuelCancel": 472,
+    "SendArrestCancel": 701
+  },
+  "pk_mode_opcode": 160,
+  "client_blocked_map": 166,
+  "current_boundary_markers": {
+    "README.md": [
+      "单活动角色会话",
+      "不是多玩家共享世界"
+    ],
+    "server/Commands.cs": [
+      "_monsters.FirstOrDefault(m=>m.Id==request.TargetId)",
+      "request.TargetId!=0&&request.TargetId!=c.Id"
+    ],
+    "server/GS/Network/Recovered_ProtocolCatalog.g.cs": [
+      "new(0x2b",
+      "C2S_PK"
+    ],
+    "server/GS/Network/KProtocolProcess.cs": [
+      "public bool Executed => false"
+    ]
+  },
+  "status": "PASS"
+}
