@@ -1,0 +1,39 @@
+{
+  "scope": "Region NPC expiry consumption and removal ordering; downstream cleanup and pool internals remain bounded",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x6ce6a4",
+      "end_exclusive": "0x6ceffb",
+      "bytes": 2391,
+      "sha256": "43cd72133b19566fdfd7e00bee6d57ecfb9ffb770d2f5fe9097fbacaba3e9a1b",
+      "fde_verified": true,
+      "evidence": "../npc-expiry-region-removal-20261108/6ce6a4.asm"
+    },
+    {
+      "entry": "0x5cf376",
+      "end_exclusive": "0x5cf434",
+      "bytes": 190,
+      "sha256": "b97e8c0363483466e75e808d89fea856e43153f8e9306489a92107f63759a1b8",
+      "fde_verified": true,
+      "evidence": "../npc-expiry-region-removal-20261108/5cf376.asm"
+    },
+    {
+      "entry": "0x4ca324",
+      "end_exclusive": "0x4ca520",
+      "bytes": 508,
+      "sha256": "60f0b30fb11ed129589d17880ecfe5d139e4576b653134fafee77c827fdd910d",
+      "fde_verified": true,
+      "evidence": "../npc-expiry-region-removal-20261108/4ca324.asm"
+    },
+    {
+      "entry": "0x4d5000",
+      "end_exclusive": "0x4d50e9",
+      "bytes": 233,
+      "sha256": "04a4d3ba10313f0fd7f039e0a81d9bdb8f3206dff6ace9818c6ee2571a944743",
+      "fde_verified": true,
+      "evidence": "../npc-expiry-region-removal-20261108/4d5000.asm"
+    }
+  ],
+  "status": "PASS"
+}
