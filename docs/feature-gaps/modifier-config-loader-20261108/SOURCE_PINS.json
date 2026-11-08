@@ -1,0 +1,47 @@
+{
+  "scope": "Original skill_adjust.txt loader, record field mapping and manager initialization call; not live NPC activation",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0xccbcd0",
+      "end_exclusive": "0xccc182",
+      "bytes": 1202,
+      "sha256": "0cd82cae0851fe70ae223e807b5163e26d37ad42e5746a07334966f9c76ced7a",
+      "fde_verified": true,
+      "evidence": "../modifier-config-loader-20261108/ccbcd0.asm"
+    },
+    {
+      "entry": "0xccc202",
+      "end_exclusive": "0xccc29f",
+      "bytes": 157,
+      "sha256": "50b4d3899eac3b575ae8e348c02d2bd9089af78c94475d5846b7d77748e0aa84",
+      "fde_verified": true,
+      "evidence": "../modifier-config-loader-20261108/ccc202.asm"
+    },
+    {
+      "entry": "0xcd2120",
+      "end_exclusive": "0xcd216c",
+      "bytes": 76,
+      "sha256": "a642f6d05b48b455725ecdc1fb937e023b9e1c2e40291fd5f3635a055f6c9880",
+      "fde_verified": true,
+      "evidence": "../modifier-config-loader-20261108/cd2120.asm"
+    },
+    {
+      "entry": "0xcd216c",
+      "end_exclusive": "0xcd21b3",
+      "bytes": 71,
+      "sha256": "c550ea6e6680197852ac781e44e54fc5f36748a638152114f31ec37d88452bce",
+      "fde_verified": true,
+      "evidence": "../modifier-config-loader-20261108/cd216c.asm"
+    },
+    {
+      "entry": "0x6bed0e",
+      "end_exclusive": "0x6c013f",
+      "bytes": 5169,
+      "sha256": "646d5391e88b09a93c62b407db7c52b634918cb65105bfa9f3930f55260a6a26",
+      "fde_verified": true,
+      "evidence": "../modifier-config-loader-20261108/6bed0e.asm"
+    }
+  ],
+  "status": "PASS"
+}

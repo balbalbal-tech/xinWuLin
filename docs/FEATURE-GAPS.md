@@ -1647,3 +1647,23 @@ ccc19c先调用cd21b4查询，再调用cd21da取得比较端；[cd21f4](feature-
 现有独立修正owner能验证record字段累计与读取算术，但本批未恢复全局表的装载和该特殊属性入口的上游调度。即使仓库已有skill_adjust.txt，仍需核实其加载函数、列到字段映射及实际激活条件，才可将某行配置当作NPC有效修正。不能默认真实NPC修正为空，也不能据该入口直接生成伤害或死亡事件。
 
 [来源pin](feature-gaps/modifier-business-dispatch-20261108/SOURCE_PINS.json)固定5个完整FDE共352字节，逐字节对照既有静态解包ELF。本批只增加证据文档，无原GS执行、NPC注册修改或运行接入。
+
+## 81. 修正配置真实加载器：字段来源及初始化返回值不能混同激活成功
+
+### FG-MODLOAD-001：skill_adjust.txt对应0x24字节输入结构
+
+完整 [ccbcd0](feature-gaps/modifier-config-loader-20261108/ccbcd0.asm) 在栈上逐DWORD构造 `\settings\skill\skill_adjust.txt`，交给f5a0d4；返回空则走失败清理。表接口vslot28取得行上界，循环从行2到该上界（含）；每行先清零0x24字节结构。固定的[列名字节](feature-gaps/modifier-config-loader-20261108/FIELD_STRINGS.json)与目标写入地址证明：ID→+00；SkillID字符串经sscanf格式`%d;%d;%d`→+04/+08/+0C；AttriType→+10；AttriContent经ccc202转换→+14；AdjustValue→+18；AdjustPercent→+1C；NeedSync经非零归一化写byte+20。数字接口调用的默认参数是0，返回结果未被逐字段检查；sscanf返回数量也未检查，所以不能擅加“必须恰好三个ID”的原版约束。
+
+### FG-MODLOAD-002：类型决定名称空间，解析失败不会在当前行直接退出
+
+[ccc202](feature-gaps/modifier-config-loader-20261108/ccc202.asm) 对type0调用70f2d4、type1调用6ab3bc，均只接受正返回值；type2调用6ab4f6，接受非负返回值（包括0）；其他type或不满足条件返回-1。本批只固定调用与准入，未把三个名称空间混为同一属性表。
+
+加载器把该返回值照写+14；若为负只调用日志，之后继续读取AdjustValue、AdjustPercent、NeedSync并尝试插入，不会跳过这行。不能以更严格的NEW配置校验冒称原版，也不能据加载成功推出每个记录都可实际应用。
+
+### FG-MODLOAD-003：配置ID是查询键，初始化忽略局部加载返回值
+
+[cd2120](feature-gaps/modifier-config-loader-20261108/cd2120.asm) 将ID复制为pair键，再复制结构的前32字节与+20标志到pair值，随后经 [cd216c](feature-gaps/modifier-config-loader-20261108/cd216c.asm) 调用插入callee。加载器检查返回的成功byte，失败日志后退出并返回0；本批未完整恢复插入树的重复键及异常语义，不擅称覆盖或回滚。已插入行的事务回滚也没有在该加载器中实现。
+
+完整 [6bed0e](feature-gaps/modifier-config-loader-20261108/6bed0e.asm) 在6c00e9取自身+68调用ccbcd0，与前节SkillAdjust查询的子对象偏移吻合；6c00f5紧接着把成功返回寄存器保存值设为1，不检查ccbcd0的返回值。因此外层初始化成功不证明此表已完整加载，更不证明某NPC已经激活某条修正。
+
+[来源pin](feature-gaps/modifier-config-loader-20261108/SOURCE_PINS.json)固定5个完整FDE共6675字节，并核对8个原始字符串。原配置到输入结构的加载路径已找到；特殊属性的实际调度、NPC有效修正集合及伤害死亡完整链仍待恢复。本批没有执行GS或修改运行代码。
