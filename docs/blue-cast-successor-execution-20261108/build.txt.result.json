@@ -1,0 +1,17 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.26,
+  "peak_group_rss_kib": 305820,
+  "peak_process_rss_kib": 160764,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/BlueCastSuccessor/BlueCastSuccessor.csproj",
+    "-c",
+    "Release",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false"
+  ]
+}
