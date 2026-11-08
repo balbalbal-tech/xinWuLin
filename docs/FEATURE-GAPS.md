@@ -2762,3 +2762,17 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - [7257f0 NerfManaReplacePercentDamage](feature-gaps/damage-mana-replacement-20261108/7257f0.asm)对应1E5，但它额外要求value signed>0，否则连写入都跳过。符合门后才按模式加value或其32位负数。不能把三者套为完全相同的生产规则，也不能把非正撤销输入解释为清零。
 
 差距结论：这段有浮点舍入、混合位宽、先算金额后调用资源writer的连续语义。可在明确有限输入和真实属性owner上恢复，但0F真实资源生命周期、生产者注册/配置及后续player关联业务仍未闭合。未把简化比例或合成资源演示宣称为原版695实战，证据已同步技能线。
+
+## 162. 终端概率前的五行矩阵缩放有不同窄化点，不能统一乘系数（静态取证）
+
+本批核验[完整receiver32422字节、49字节原矩阵与三个double常量](feature-gaps/damage-series-terminal-20261108/SOURCE_PINS.json)，范围5cb2f0..5cb7a6，终点接已核验终端概率门。GOT1E8D708的GLOB_DAT实际指向g_SeriesArrib@1E958C0，符号大小49；[原文件初始矩阵](feature-gaps/damage-series-terminal-20261108/g_SeriesArrib.initial.bin)按7×7字节存储。此为文件初值，未证明live进程未改表，不默认任意输入索引有效。
+
+- 先读target9B。等于6才读source143，signed>0则再次读取143，以sign-extend因子乘64位金额（wrap）后signed除100，直接到5cb7a6，不再查矩阵。第二次值可能不同，不能把第一次缓存为倍率。
+- 未走上述覆盖时重新读target9B；若仍6且effectID==9，或仍6且effectID!=9且source102非零，则跳过全部矩阵缩放。target9B!=6不读source102。其余进入5cb3f5。不要把属性9B读值一次缓存覆盖全部后续查询。
+- local318非零时直接读矩阵[row=local31C,col=新读target9B]，unsigned byte作为64位因子乘金额、signed除100后保存完整64位结果。local318为0但local31C非零且它等于新读target9B时，重新读9B查表，同样保存64位商。两路径均不把系数>100特殊处理。
+- local318为0且local31C非零、与目标9B不同时，另一次读取9B查表判断unsigned byte>100。成功时金额先转double保存，再次读取9B并查表，以“((此次系数-100)×0.4+100)×保存金额/100”按原顺序double运算，cvttsd2si转**int32**再sign-extend保存。失败时再次读取9B查表，64位wrap乘、signed除100，但最终5cb69e的cdqe把商低32位重新sign-extend。此路径与前两条完整64位商明显不同。
+- local318==0且local31C==0时读取source9C作为row，再读target9B作为col，保存一个unsigned byte。系数>100则按“((系数-100)×0.6+100)×double(金额)/100”，最后同样int32转换再sign-extend；系数<=100则64位乘除后在5cb79d窄化至signed低32位。此处使用保存系数，不像上一分支再次查表。
+- 原常量13939C0=100.0、13939D0=0.4、13939D8=0.6已按ELF段映射核验。不能把0.4/0.6改成整数百分比、把double中间运算重排，或把cvttsd2si当64位转换；SSE转换越界与舍入环境需有限实现明确支持边界。
+- 矩阵寻址为signextend(row)×7+signextend(col)，指令未做0..6范围检查；原文件49字节不授权读取越界。安全恢复应在访问前拒绝不支持索引，而不是取模、clamp或默认100。local318/31C实际来源、143/102/9C生产与live矩阵装载仍需独立闭合。
+
+差距结论：已经把一个直达终端概率门的重要前段拆成精确路径，但不表示上游所有player资源/关联分支已闭合。技能路线可恢复明确到达5cb2f0的有限组合，保留真实读取次数、浮点/整数宽度及表身份；不能将任意processedAmount直接接HP。证据已共享，无原GS执行。
