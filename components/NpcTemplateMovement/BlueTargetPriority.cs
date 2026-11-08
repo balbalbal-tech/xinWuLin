@@ -1,6 +1,6 @@
 namespace Jianxia2.SourceComponents;
 public readonly record struct BlueTargetSlot(int Index78,int Score84,int Frame90,short Adjustment9C);
-public sealed class BlueTargetPriority
+public sealed partial class BlueTargetPriority
 {
     private readonly BlueTargetSlot[] slots;
     // Complete isolated observation, not an assumed fresh or cleaned live owner.
