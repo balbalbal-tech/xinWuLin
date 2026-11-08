@@ -8,12 +8,13 @@ namespace Jianxia2.Client.Business;
 // map/channel handoffs finish. Never attach beside GameConnection's receiver.
 internal sealed class NewRebindGuideSelectedClient:IDisposable
 {
- internal const int ProtocolVersion=2;
- internal const string ProtocolMode="NEW-rebind-guide1267-source-contact-visit-v2";
+ internal const int ProtocolVersion=3;
+ internal const string ProtocolMode="NEW-rebind-guide1267-source-contact-visit-submit-v3";
  static readonly ConditionalWeakTable<Stream,object> readers=new();
  readonly Stream stream;readonly string identity,nonce;readonly Func<bool> active;
  readonly SemaphoreSlim serial=new(1,1);long sequence;int closed;
  NewRebindGuideReply current;
+ NewRebindGuidePage[] pages=[];
  NewRebindGuideSelectedClient(Stream stream,string identity,Func<bool> active,NewRebindGuideReply ready)
  {this.stream=stream;this.identity=identity;this.active=active;nonce=ready.Nonce;current=ready;}
  internal static async Task<NewRebindGuideSelectedClient> OpenAsync(Stream stream,string expectedIdentity,Func<bool> active,CancellationToken stop)
@@ -36,22 +37,45 @@ internal sealed class NewRebindGuideSelectedClient:IDisposable
  internal NewRebindGuideReply Current{get{Ready();return Volatile.Read(ref current);}}
  internal Task<NewRebindGuideReply> CancelAsync(CancellationToken stop)=>Request(NewRebindGuideOperation.Cancel,stop);
  internal Task<NewRebindGuideReply> VisitAsync(CancellationToken stop)=>Request(NewRebindGuideOperation.Visit1267,stop);
- async Task<NewRebindGuideReply> Request(NewRebindGuideOperation operation,CancellationToken stop)
+ internal Task<NewRebindGuideReply> BeginAsync(long entity,CancellationToken stop)=>Request(NewRebindGuideOperation.Begin1267,stop,entity);
+ internal Task<NewRebindGuideReply> AcknowledgeAsync(int page,CancellationToken stop)=>Request(NewRebindGuideOperation.Acknowledge,stop,pageIndex:page);
+ internal Task<NewRebindGuideReply> AcceptAsync(CancellationToken stop)=>Request(NewRebindGuideOperation.Accept1267,stop);
+ internal Task<NewRebindGuideReply> BeginSubmitAsync(long entity,CancellationToken stop)=>Request(NewRebindGuideOperation.BeginSubmit1267,stop,entity);
+ internal Task<NewRebindGuideReply> SubmitAsync(CancellationToken stop)=>Request(NewRebindGuideOperation.Submit1267,stop);
+ async Task<NewRebindGuideReply> Request(NewRebindGuideOperation operation,CancellationToken stop,long entity=0,int pageIndex=0)
  {
   await serial.WaitAsync(stop);
   try
   {
-   Ready();var before=current;long id=checked(++sequence);
-   var request=new NewRebindGuideRequest(ProtocolVersion,ProtocolMode,identity,nonce,id,operation,before.StoreRevision,before.RootSha256,0,0,0,0,"");
+   Ready();var before=current;
+   NewRebindGuidePage? page=null;
+   if(operation==NewRebindGuideOperation.Acknowledge){if(pageIndex<0||pageIndex>=pages.Length)throw new InvalidOperationException("rebind_client_page_unavailable");page=pages[pageIndex];}
+   long id=checked(++sequence);
+   var request=new NewRebindGuideRequest(ProtocolVersion,ProtocolMode,identity,nonce,id,operation,before.StoreRevision,before.RootSha256,entity,pageIndex,page?.Group??0,page?.Dialogue??0,page?.TextSha256??"");
    using var deadline=CancellationTokenSource.CreateLinkedTokenSource(stop);deadline.CancelAfter(TimeSpan.FromSeconds(15));
    await FrameCodec.WriteAsync(stream,NewRebindGuideProtocol.RequestOpcode,NewRebindGuideProtocol.Encode(request),deadline.Token);
    var frame=await FrameCodec.ReadAsync(stream,deadline.Token);Ready();
    if(frame is null||frame.Opcode!=NewRebindGuideProtocol.ReplyOpcode)throw new InvalidDataException("rebind_client_reply_opcode");
    var reply=NewRebindGuideProtocol.DecodeReply(frame.Payload);
-   var expected=operation==NewRebindGuideOperation.Cancel?NewRebindGuideCode.Cancelled:NewRebindGuideCode.Visited;
-   if(reply.Version!=ProtocolVersion||reply.Mode!=ProtocolMode||reply.SessionIdentity!=identity||reply.Nonce!=nonce||reply.RequestId!=id||reply.Pages.Length!=0||reply.Code!=expected&&reply.Code is not(NewRebindGuideCode.Rejected or NewRebindGuideCode.OutcomeUnknown))throw new InvalidDataException("rebind_client_reply_scope");
+   var expected=operation switch{
+    NewRebindGuideOperation.Cancel=>NewRebindGuideCode.Cancelled,
+    NewRebindGuideOperation.Visit1267=>NewRebindGuideCode.Visited,
+    NewRebindGuideOperation.Begin1267=>NewRebindGuideCode.Pages,
+    NewRebindGuideOperation.Acknowledge=>NewRebindGuideCode.Acknowledged,
+    NewRebindGuideOperation.Accept1267=>NewRebindGuideCode.Applied,
+    NewRebindGuideOperation.BeginSubmit1267=>NewRebindGuideCode.SubmitReady,
+    NewRebindGuideOperation.Submit1267=>NewRebindGuideCode.Submitted,
+    _=>throw new InvalidOperationException("rebind_client_operation")};
+   if(reply.Version!=ProtocolVersion||reply.Mode!=ProtocolMode||reply.SessionIdentity!=identity||reply.Nonce!=nonce||reply.RequestId!=id||reply.Code!=expected&&reply.Code is not(NewRebindGuideCode.Rejected or NewRebindGuideCode.OutcomeUnknown))throw new InvalidDataException("rebind_client_reply_scope");
+   if(reply.Code==NewRebindGuideCode.Pages){if(reply.Pages.Length!=4||reply.Pages.Any(p=>Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(p.Text))).ToLowerInvariant()!=p.TextSha256))throw new InvalidDataException("rebind_client_source_pages");}
+   else if(reply.Pages.Length!=0)throw new InvalidDataException("rebind_client_unexpected_pages");
    if(reply.Code==NewRebindGuideCode.OutcomeUnknown){Dispose();return reply;}
    if(reply.StoreRevision<before.StoreRevision||reply.StoreRevision==before.StoreRevision&&reply.RootSha256!=before.RootSha256)throw new InvalidDataException("rebind_client_root_regression");
+   if(reply.Code==NewRebindGuideCode.Submitted&&reply.StoreRevision<=before.StoreRevision)throw new InvalidDataException("rebind_client_submit_without_commit");
+   // Only Submitted carries the durable receipt. SubmitReady is not a payout;
+   // neither a rejected response nor an unknown outcome is retried here.
+   if(reply.Code==NewRebindGuideCode.Pages)pages=reply.Pages.ToArray();
+   else if(operation is NewRebindGuideOperation.Begin1267 or NewRebindGuideOperation.Cancel or NewRebindGuideOperation.Accept1267)pages=[];
    Volatile.Write(ref current,reply);return reply;
   }
   catch{Dispose();throw;}finally{serial.Release();}
