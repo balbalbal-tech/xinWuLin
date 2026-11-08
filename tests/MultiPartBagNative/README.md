@@ -101,7 +101,7 @@ selection bootstrap and exercises the real Directory over TCP.
 ## Actual authenticated selection stage
 
 The production `NewMultiPartLobbySelection.AcceptAsync` is an explicit, bounded,
-existing-character schema15 entry. It decodes the existing lobby protocol, checks
+schema15 directory entry. It decodes the existing lobby protocol, checks
 strict request sequence/session/directory scope, authenticates through the real
 Directory, and opens the real selected root before issuing an unforgeable
 same-stream SelectionAuthorization. A weak one-shot stream claim prevents two
@@ -109,9 +109,8 @@ lobby readers. The returned selection owns the root lifetime; the caller then
 supplies its authenticated map lifecycle to the existing equipment route.
 
 The current native probe now uses real lobby WireClient Authenticate/Select and
-JoinLobbyDispatchedAsync on its single GameConnection reader. The fixture creates
-one actual named character before listening; the client cannot create one via
-this bounded entry. The server's trusted test-only weapon grant remains explicit
+JoinLobbyDispatchedAsync on its single GameConnection reader. The current client begins with an empty real directory and requests a named
+character through the bounded gateway before selection. The server's trusted test-only weapon grant remains explicit
 and is not exposed as a player request or claimed to be an original NPC reward.
 
 35 native checks and 6 service checks pass, including pre-auth List rejection,
@@ -121,8 +120,38 @@ Both changed source closures compiled with zero warnings/errors. First attempt
 missed the test file's System.Text.Json import and stopped at compile time; the
 import was fixed and the unchanged guard run passed (17.3 seconds).
 
-Creation, selection-retirement recovery, ordinary default Host startup, ordinary
+Selection-retirement recovery, ordinary default Host startup, ordinary
 GameUi mounting, and schema16 are intentionally not enabled here. Unsupported
 recovery authentication is rejected without fabricating a retirement proof;
-creation is rejected before mutation. The gateway only accepts actual schema15
+creation is now enabled only after the expected-factory check below. The gateway only accepts actual schema15
 roots; old saves are not migrated or rewritten into a different profile.
+
+
+## Creation and outcome follow-up
+
+The gateway now requires an actual NewMultiPartCharacterWorldRootFactory and
+checks the Directory's immutable factory identity before reading any request.
+Only this exact schema15 creation policy is available; schema14/16 factories
+cannot use it. Two internal Directory properties expose only that identity and
+its existing write-fault latch, under its original lock; persistence is unchanged.
+
+Create uses the actual PrepareCreate/ConfirmCreate transaction. A committed
+operation owns its original name/career: an exact repeat returns the original
+receipt even with the old request revision; changed payload is rejected. Outcome
+queries use the actual Directory outcome. Confirm failure reports outcome_unknown,
+stops the session, and a faulted Directory cannot serve another request until a
+cold reopen. Pending remains pending, not a success or proof of rollback.
+
+The native probe exercises the actual client's creation adapter/codec from an
+empty directory, then real selection and the existing mouse-driven equipment UI.
+It does not claim mouse testing of the separate character-creation window.
+36 native checks and 13 service checks pass. Additional actual TCP/Directory tests
+cover career3 rejection for schema15, exact-operation idempotence, altered payload
+rejection, outcome/cold-open agreement, and an injected post-root/pre-receipt fault.
+Two preflight checks use an unread empty stream solely to prove factory mismatch
+and a known fault latch reject before reading; authority/creation tests use TCP.
+
+Schema16 coordination remains separate: NPC's fixed f6cb9d6f6 root transactions
+have no new Factory/SessionIdentity/Host registration yet. This gateway does not
+relax schema15 to accept them. Shared Store files were not modified in this slice.
+Default startup and selection-retirement recovery remain unchanged/unavailable.

@@ -3,7 +3,7 @@ using Jianxia2.Shared;
 using Jianxia2.Shared.ConfiguredWorld;
 namespace Jianxia2.BusinessHost.ConfiguredWorld;
 
-// Explicit existing-character entry for schema15, not the default lobby Host.
+// Explicit named-character entry for schema15, not the default lobby Host.
 // Caller serializes directory sessions, owns the stream, and supplies the real
 // authenticated map lifecycle to MultiPartSelectedFrameRoute after this returns.
 internal sealed class NewMultiPartLobbySelection:IDisposable
@@ -13,13 +13,15 @@ internal sealed class NewMultiPartLobbySelection:IDisposable
  internal NewOrdinaryCharacterSelectionAuthorization Authorization{get;}
  NewMultiPartLobbySelection(INewCharacterRootSession game,NewOrdinaryCharacterSelectionAuthorization authorization){Game=game;Authorization=authorization;}
  public void Dispose()=>Game.Dispose();
- internal static async Task<NewMultiPartLobbySelection?> AcceptAsync(Stream stream,NewOrdinaryCharacterDirectory directory,CancellationToken stop)
+ internal static async Task<NewMultiPartLobbySelection?> AcceptAsync(Stream stream,NewOrdinaryCharacterDirectory directory,NewMultiPartCharacterWorldRootFactory expectedFactory,CancellationToken stop)
  {
-  ArgumentNullException.ThrowIfNull(stream);ArgumentNullException.ThrowIfNull(directory);
+  ArgumentNullException.ThrowIfNull(stream);ArgumentNullException.ThrowIfNull(directory);ArgumentNullException.ThrowIfNull(expectedFactory);
+  if(directory.FactoryIdentity!=expectedFactory.Identity)throw new InvalidDataException("multipart_lobby_factory_identity");
+  if(directory.RequiresColdReopen)throw new IOException("multipart_lobby_directory_cold_reopen_required");
   lock(claimed){if(claimed.TryGetValue(stream,out _))throw new InvalidOperationException("multipart_lobby_stream_already_claimed");claimed.Add(stream,new object());}
   NewCharacterManagementLease? owner=null;string? session=null;long last=0;
-  async Task Reply(NewCharacterLobbyRequest r,bool accepted,string code,NewCharacterDirectoryListing? listing=null,NewCharacterLobbySelectionResult? selection=null)
-   =>await FrameCodec.WriteJsonAsync(stream,NewOrdinaryCharacterLobbyProtocol.Result,new NewCharacterLobbyResult(1,NewOrdinaryCharacterLobbyProtocol.Mode,r.RequestId,r.Operation,accepted,code,session,listing,Selection:selection),stop);
+  async Task Reply(NewCharacterLobbyRequest r,bool accepted,string code,NewCharacterDirectoryListing? listing=null,NewCharacterLobbySelectionResult? selection=null,NewCharacterCreationOutcome? creation=null)
+   =>await FrameCodec.WriteJsonAsync(stream,NewOrdinaryCharacterLobbyProtocol.Result,new NewCharacterLobbyResult(1,NewOrdinaryCharacterLobbyProtocol.Mode,r.RequestId,r.Operation,accepted,code,session,listing,Creation:creation,Selection:selection),stop);
   for(int count=0;count<NewOrdinaryCharacterLobbyProtocol.MaximumRequestsPerSession;count++)
   {
    using var deadline=CancellationTokenSource.CreateLinkedTokenSource(stop);deadline.CancelAfter(TimeSpan.FromSeconds(owner is null?15:60));
@@ -40,8 +42,30 @@ internal sealed class NewMultiPartLobbySelection:IDisposable
    var listing=directory.List(owner);
    if(request.DirectoryId!=listing.DirectoryId){await Reply(request,false,"directory_rejected");return null;}
    if(request.Operation==NewCharacterLobbyOperation.List){await Reply(request,true,"listed",listing);continue;}
-   if(request.Operation!=NewCharacterLobbyOperation.Select)
-   {await Reply(request,false,request.Operation==NewCharacterLobbyOperation.ConfirmCreate?"create_rejected":"session_rejected");return null;}
+   if(request.Operation==NewCharacterLobbyOperation.Outcome)
+   {await Reply(request,true,"observed",creation:directory.Outcome(owner,request.OperationId!.Value));continue;}
+   if(request.Operation==NewCharacterLobbyOperation.ConfirmCreate)
+   {
+    NewCharacterCreationPermit permit;
+    try
+    {
+     var existing=directory.Outcome(owner,request.OperationId!.Value);
+     long revision=existing.State==NewOrdinaryCharacterDirectoryContract.NotFound?request.DirectoryRevision!.Value:listing.Revision;
+     permit=directory.PrepareCreate(owner,revision,request.OperationId.Value,request.Name!,request.Career!.Value);
+    }
+    catch(Exception e)when(e is InvalidDataException or ArgumentException or InvalidOperationException)
+    {await Reply(request,false,"create_rejected");continue;}
+    NewCharacterCreationOutcome outcome;
+    try{outcome=directory.ConfirmCreate(owner,permit);}
+    catch(Exception e)when(e is IOException or InvalidDataException or InvalidOperationException)
+    {
+     // A durable rename may already exist. No more directory requests in this run.
+     try{await Reply(request,false,"outcome_unknown");}catch(Exception write)when(write is IOException or OperationCanceledException){}
+     throw new IOException("multipart_lobby_directory_cold_reopen_required",e);
+    }
+    await Reply(request,true,"created",creation:outcome);continue;
+   }
+   if(request.Operation!=NewCharacterLobbyOperation.Select){await Reply(request,false,"session_rejected");return null;}
    INewCharacterRootSession? game=null;NewOrdinaryCharacterSelectionAuthorization authorization;
    try
    {

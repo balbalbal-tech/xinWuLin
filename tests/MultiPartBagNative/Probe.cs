@@ -11,7 +11,7 @@ public partial class Probe:Node
 {
  int checks;NewMultiPartSourceBagView view=null!;GameConnection? network;NewMultiPartConnectionDispatch? dispatch;
  readonly TaskCompletionSource<NewNamedLobbyHandoff> lobbyReady=new(TaskCreationOptions.RunContinuationsAsynchronously);
- NewNamedLobbyWireClient? lobby;readonly object lobbyLease=new();bool selectionRequested;
+ NewNamedLobbyWireClient? lobby;readonly object lobbyLease=new();bool selectionRequested,creationRequested;
  public override void _Process(double delta)
  {
   if(network is null)return;
@@ -23,7 +23,17 @@ public partial class Probe:Node
     {
      if(lobby is null||!lobby.Admit(lobbyLease,packet.Payload))throw new InvalidDataException("probe_lobby_admission");
      if(lobby.AwaitingGameplay is{} handoff)lobbyReady.TrySetResult(handoff);
-     else if(lobby.IsAuthenticated&&!selectionRequested){selectionRequested=true;var selector=lobby.State.Selector;selector.RequestSelect(selector.Current!,selector.Current!.Rows.Single().OpaqueId);}
+     else if(lobby.IsAuthenticated&&!selectionRequested)
+     {
+      var state=lobby.State;
+      if(state.NeedsListing&&state.PendingRead is null)state.RequestList();
+      else
+      {
+       state.ShowSelector();var selector=state.Selector;
+       if(selector.Current!.Rows.Length==1){selectionRequested=true;selector.RequestSelect(selector.Current,selector.Current.Rows.Single().OpaqueId);}
+       else if(!creationRequested){creationRequested=true;state.ShowCreator();state.Creator.RequestCreate(state.Creator.Current!,1,"控件新建");}
+      }
+     }
      else if(!lobby.IsAuthenticated)lobbyReady.TrySetException(new InvalidDataException("probe_lobby_auth_rejected"));
      return;
     }
@@ -75,6 +85,7 @@ public partial class Probe:Node
    var handoff=await lobbyReady.Task.WaitAsync(stop.Token);
    using var transport=new NewMultiPartConnectionDispatch(connection,()=>IsInsideTree(),lobbyLease);dispatch=transport;
    using var client=await NewMultiPartSelectedClient.JoinLobbyDispatchedAsync(lobby,lobbyLease,handoff,transport,endpoint.Identity,stop.Token);
+   Check(creationRequested&&handoff.Character.Name=="控件新建","native_real_creation_before_selection");
    Check(lobby.EnteredMultiPart&&!lobby.EnteredWorld,"actual_lobby_bridge_without_normal_world_admission");
    var entry=new NewMultiPartBagEntry{Name="OptionalEntry",Size=new(1280,720)};AddChild(entry);entry.Bind(client);
    view=entry.GetNode<NewMultiPartSourceBagView>("OptionalMultiPartBag");
