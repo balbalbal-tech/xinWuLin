@@ -2543,3 +2543,15 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - [61999a](feature-gaps/effect-af8-tree-removal-20261108/61999a.asm)完整体先向61bbb8传节点+20的值区域，处理局部allocator后向61bbd6传整个节点，另有异常清理路径。其更深层值析构/分配器callee尚未在本批逐一闭合，因此不宣称已证明值区域无业务副作用或已可直接替换为任意托管字典。原生红黑树重平衡导入身份已核实，不执行原函数。
 
 差距结论：AF8删除的范围/计数、逐项推进顺序及整树头复位已可供后续持有实现对照。Type25运行格式配置、AF8键类型和查找规则、值析构依赖、BE8关联回调仍分别保留证据边界；未把局部树清理宣称成完整695登记删除闭环。基线b40e2c8未改运行行为，证据已共享技能线。
+
+## 145. AF8值析构为内嵌KCustomStateNode清理，不额外撤销效果（静态取证）
+
+本批补第144节值处理依赖，固定11个完整FDE共350字节和32字节[原虚表](feature-gaps/effect-af8-value-destruction-20261108/custom-state-vtable.bin)：[来源清单](feature-gaps/effect-af8-value-destruction-20261108/SOURCE_PINS.json)。未运行原GS或调用原分配器。
+
+- 61999a把树节点+20值区域交[61bbb8](feature-gaps/effect-af8-value-destruction-20261108/61bbb8.asm)，再由[617310](feature-gaps/effect-af8-value-destruction-20261108/617310.asm)给该值+8调用6172a8。因此被析构的内嵌对象位于树节点+28，不是整个树节点，也不是60c60c遍历的KStateNode。名称/类型依据真实虚表符号，不采用objdump最近符号偏移显示的无关BinSTree标签。
+- [6172a8](feature-gaps/effect-af8-value-destruction-20261108/6172a8.asm)先把vptr设为KCustomStateNode虚表+10，再直接调用已固定的4b9c6a基类析构。GOT 1E8CD80的原始字节为0，必须通过R_X86_64_GLOB_DAT重定位识别1C227E0，不能把未重定位零字节当运行时空指针。虚表两个函数入口为6172a8/6172ea；此路径直接调用前者，不调用deleting版本6172ea。
+- 6172a8与4b9c6a内部的释放分支均在EAX写常量0后跳过。基类只重置其vptr；这些函数中没有710bfe、60eb36、侵入链表解绑、网络通知或属性扣回。因此AF8值析构不是“再撤销一次激活效果”，也不会自动完成BE8关联删除。
+- allocator局部构造61bb62经61ce60取得原地址、61ce6e调用无操作叶子61d364；局部析构61bb9e转无操作61ce8c。正常路径最后由[61bbd6](feature-gaps/effect-af8-value-destruction-20261108/61bbd6.asm)把整个原树节点和count1交[61ce96](feature-gaps/effect-af8-value-destruction-20261108/61ce96.asm)，后者忽略count直接调用13543c0。该地址具有free/_ZdlPv/_ZdaPv等符号别名，不应依据某个显示名推断另有数组析构循环。这里只证明调用边界，不重复审计通用内存分配器。
+- 61999a含异常清理出口，正常返回才由上层61c072减计数。有限托管组件若保留内嵌值/节点所有权，必须区分值生命周期、树节点释放与外层效果撤销；不能因为正常析构不改属性就把整个AF8处理直接忽略。
+
+差距结论：AF8值析构的业务副作用边界已收紧，未见原效果撤销重入；但AF8键范围查找全域、Type25文案配置与BE8业务关联递归仍未由本批关闭。基线b40e2c8运行代码未改，新增证据已同步技能路线。

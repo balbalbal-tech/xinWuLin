@@ -1,0 +1,106 @@
+{
+  "scope": "AF8 inline KCustomStateNode destruction and tree-node allocator release; not effect revocation",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x61bb62",
+      "end_exclusive": "0x61bb9d",
+      "bytes": 59,
+      "sha256": "1b0bdf3f4551b6ac04ea38851461709333510bbb12157be37d9a86fd0facfdd0",
+      "fde_verified": true,
+      "evidence": "../effect-af8-value-destruction-20261108/61bb62.asm"
+    },
+    {
+      "entry": "0x61bb9e",
+      "end_exclusive": "0x61bbb8",
+      "bytes": 26,
+      "sha256": "d57e8d8c93161b7087b4cffd62969e3b1d42d6c70abdf688707175c049a45bf3",
+      "fde_verified": true,
+      "evidence": "../effect-af8-value-destruction-20261108/61bb9e.asm"
+    },
+    {
+      "entry": "0x61bbb8",
+      "end_exclusive": "0x61bbd6",
+      "bytes": 30,
+      "sha256": "daf0f16f9e5b9f282b48f4c90f8a4c87726806c0c19cae9945381ddf16937d11",
+      "fde_verified": true,
+      "evidence": "../effect-af8-value-destruction-20261108/61bbb8.asm"
+    },
+    {
+      "entry": "0x61bbd6",
+      "end_exclusive": "0x61bc00",
+      "bytes": 42,
+      "sha256": "0d166ece18568f84b57d38dfbce78fb0e90c86b12a22a8b5c6dc5085e3d9dccd",
+      "fde_verified": true,
+      "evidence": "../effect-af8-value-destruction-20261108/61bbd6.asm"
+    },
+    {
+      "entry": "0x617310",
+      "end_exclusive": "0x61732e",
+      "bytes": 30,
+      "sha256": "5eb8f855678d82c6ccb718c6fa95446a413162f4a7daaa2fda7440e832d4f3ac",
+      "fde_verified": true,
+      "evidence": "../effect-af8-value-destruction-20261108/617310.asm"
+    },
+    {
+      "entry": "0x6172a8",
+      "end_exclusive": "0x6172e9",
+      "bytes": 65,
+      "sha256": "9a645c7cc32d08db7ff26fc822b2b5a733f1e268952662ea7ca4703bf0d247ec",
+      "fde_verified": true,
+      "evidence": "../effect-af8-value-destruction-20261108/6172a8.asm"
+    },
+    {
+      "entry": "0x61ce60",
+      "end_exclusive": "0x61ce6e",
+      "bytes": 14,
+      "sha256": "fd4d82f0ac533aee9dec0b5a439a9a7bc5b56bef555b90813732cdf53a90cdb6",
+      "fde_verified": true,
+      "evidence": "../effect-af8-value-destruction-20261108/61ce60.asm"
+    },
+    {
+      "entry": "0x61ce6e",
+      "end_exclusive": "0x61ce8c",
+      "bytes": 30,
+      "sha256": "b6e7eeb64297078edc5c855d94784855df3206f9aaf62946a3b20243af83ce2f",
+      "fde_verified": true,
+      "evidence": "../effect-af8-value-destruction-20261108/61ce6e.asm"
+    },
+    {
+      "entry": "0x61ce8c",
+      "end_exclusive": "0x61ce96",
+      "bytes": 10,
+      "sha256": "101b438b70c7389090b67c13030bc857d51ed21d89b263c20d1d48d5b931287e",
+      "fde_verified": true,
+      "evidence": "../effect-af8-value-destruction-20261108/61ce8c.asm"
+    },
+    {
+      "entry": "0x61ce96",
+      "end_exclusive": "0x61ceb8",
+      "bytes": 34,
+      "sha256": "e942b5e06172f2368fb050b5d1520f0286a336d354c4185601d7ae7f6e563e3e",
+      "fde_verified": true,
+      "evidence": "../effect-af8-value-destruction-20261108/61ce96.asm"
+    },
+    {
+      "entry": "0x61d364",
+      "end_exclusive": "0x61d36e",
+      "bytes": 10,
+      "sha256": "101b438b70c7389090b67c13030bc857d51ed21d89b263c20d1d48d5b931287e",
+      "fde_verified": true,
+      "evidence": "../effect-af8-value-destruction-20261108/61d364.asm"
+    }
+  ],
+  "status": "PASS",
+  "vtable": {
+    "va": "0x1c227e0",
+    "got_relocation": "0000000001e8cd80  0000028400000006 R_X86_64_GLOB_DAT      0000000001c227e0 _ZTVN13KNpcAttribute16KCustomStateNodeE + 0",
+    "qwords": [
+      "0x0",
+      "0x1c22800",
+      "0x6172a8",
+      "0x6172ea"
+    ],
+    "sha256": "25cc0e43acde86d4e53758198edcf457bf99786683dd40fc83548747248a8b30"
+  }
+}
