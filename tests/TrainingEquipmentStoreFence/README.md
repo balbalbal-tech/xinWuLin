@@ -17,7 +17,7 @@ preserves exact equipment/identity/bytes but rejects the prior Store fence. Map
 entry uses its required test geometry callback; no hit or attack is requested.
 No fake Store or manually fabricated persisted player is used.
 
-11 checks pass. The whole new component compiles against the existing real Release
+10 checks pass. The whole new component compiles against the existing real Release
 Host dependencies (no Host rebuild/launch). Original conservative Store guard:
 120s/group1024/process768 MiB; exit0,bounded_failure=null,5.02s;
 peak group388604/process215924KiB. Two preliminary compile failures (missing existing
