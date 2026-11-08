@@ -162,3 +162,27 @@
 同一契约仍区分客户端uiType筛选与GS Sale编号，且实际扣款、完整物品构造和服务端OpenForm映射没有因此获准。当前OriginalShopPresentationView的确认按钮仍为OriginalShopTransactionBlocked并禁用。原表、布局、静态Sale关系与交易端到端验收必须分别关闭，避免用只读界面完成度代替经济系统完成度。
 
 本批 [商店静态证据](feature-gaps/shop-boundaries-20261108.json) 验证3份来源blob、4个发送函数、回购显示参数及当前只读边界。未购买、出售、回购或执行GS/GUI测试。
+
+## 第七批：帮会权限、容量与宴席依赖边界
+
+本批只读帮会相关来源，仅新增差距文档，不修改社交、技能或任务运行代码。
+
+### FG-GUILD-001：客户端权限请求不是服务端权限检查
+
+原 [GameSession](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs) 包含创建290、邀请294、邀请响应296、申请298、离开302、踢人304、升职306、转让308、解散310以及设置权限329。SendSetGuildPermission写入guildId、byte条目数及每个职位/uint权限值；这证明客户端请求结构，不证明服务端认可调用者身份、职位、位掩码或条目数上限。不能根据客户端可传任意字段就实现无权限验证的服务端操作。
+
+当前 [NEW社交协议](../shared/SocialProtocol.cs) 的SocialState包含好友、小队、邀请和交易，没有帮会状态；此结论仅限该协议，不能扩大为整个仓库没有任何帮会来源。关闭条件须先补对应版本的权威帮会/成员持久化、职位权限判定、邀请生命周期及转让/解散原子性，并核验过期成员与离线操作。不能把NEW小队换标签视为帮会完成。
+
+### FG-GUILD-002：人数上限来自等级表，不从小队容量推断
+
+原 [GuildSimpleData.Load](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GuildSimpleData.cs) 读取GuildInformation及成员数，再按guildInformation.Level查tblGuildLevel，使用peopleupperlimit设置m_memberCountMax。它还读取fundPool、创建时间和guildWarTimes。这是客户端展示数据来源，不证明各等级实际表值、资金变更权限、升级条件或帮战额度执行。
+
+关闭条件须固定真实等级表行、服务端容量与升级规则，分别验证列表展示和加入时的权威上限。不能借用NEW四人队伍或原八人小队容量补默认值，也不能把字段存在当帮会资金/战争业务已完成。
+
+### FG-GUILD-003：GS目录与宴席构造不构成帮会可玩链路
+
+当前 [GS协议目录](../server/GS/Network/Recovered_ProtocolCatalog.g.cs) 有0x48的C2S_NewTongHanlder（保留原拼写），但 [检查器](../server/GS/Network/KProtocolProcess.cs) 的Executed恒为false，目录命中仍是HandlerUnimplemented。没有证据将此编号直接等同于上述客户端290–329；相同帮会概念不是版本或封包兼容证明。
+
+[VerifiedTongFeastDependencyEntries](../server-business/ModernLua/VerifiedTongFeastDependencyEntries.cs) 明确只固定宴席构造依赖；[既有报告](logout-tong-feast-leaves/REPORT.md) 的12项历史检查只证明构造和保留函数引用，未执行logout、宴席、任务变更、relay、原GS或PC50分派。本批未重跑这些检查，不将旧计数作为新通过结果。关闭条件须对真实成员/帮会状态下的业务执行另建证据，不能把Include成功或捕获tf_PlayerLogout引用当帮会功能恢复。
+
+本批 [帮会静态证据](feature-gaps/guild-boundaries-20261108.json) 核验2份原客户端blob、11个请求函数、等级容量引用及当前受限边界。未创建/解散帮会、修改权限、运行宴席、GS或GUI。
