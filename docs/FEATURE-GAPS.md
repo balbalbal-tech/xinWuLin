@@ -36,3 +36,31 @@
 1. `jian2Code` 的TeamMgr、GameSession、ChatSocialHandler读取内容重新计算Git blob，均匹配返回身份。GS聊天配置直接读取匹配；保留的团队Lua资源匹配其已固定blob。
 2. 当前本地相关链接与源码标记检查通过；详细身份记录见 [静态证据](feature-gaps/social-boundaries-20261108.json)。这些是静态检查，不是多人/网络/完整构建通过。
 3. 下一批先补当前普通入口的可达性证据，再实现真实团队池/所有权及原聊天发送链。保持NEW社交实现与原版恢复两条证据链独立，不扩展本轮冻结的技能、NPC及怪物候选。
+
+## 第二批：好友、屏蔽与来源桩边界
+
+本批仍对照同一xinWuLin与jian2Code固定提交，只更新本页与证据；已与背包装备、地图、NPC任务、技能/怪物资料路线核对范围，无文件冲突。没有据此执行社交业务或改动用户关系。
+
+### FG-SOC-004：NEW有向好友不等于原关系记录
+
+[原FriendInfo](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/FriendInfo.cs) 读取关系建立时间、类型及亲密等级；[social_friend](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/social_friend.cs) 序列化characterId、friendId、type、favorability、createTime，并区分temp/formal。类定义不是数据库恢复或服务端行为证明。
+
+当前 [server/Social.cs](../server/Social.cs) 将每个角色的好友存为 `social_friends_v1:<id>` 下的排序ID数组，只允许add/remove，最多100个；[SocialProtocol](../shared/SocialProtocol.cs) 的SocialCharacter仅包含ID、姓名、等级、在线、地图和区域。该NEW路径未携带上述关系类型、创建时间、好感度/亲密字段。本结论仅针对所读实现，不宣称全仓不存在同名字段，也不宣称当前普通BusinessHost入口已经接通该旧GameServer模块。
+
+关闭条件：确认当前普通入口真实拥有者与持久化模型，逐字段找到原版生产者/消费者，再测试临时/正式关系转换、重连和落盘；不能从原客户端字段直接杜撰好感度增长公式或把NEW上限100当作原版上限。
+
+### FG-SOC-005：原客户端屏蔽显示与服务器拒收不能混为一谈
+
+[原Social](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Social.cs) 分开维护好友、屏蔽、仇人等集合；[FriendsForm](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/FriendsForm.cs) 分别显示好友/仇人/屏蔽项。[GameSession](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L815-L879) 使用384查询好友、385查询屏蔽、386查询仇人、389添加屏蔽；Social使用391删除屏蔽。
+
+[ChatSocialHandler.ShowChatMessage](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ChatSocialHandler.cs#L106-L112) 在缓存前检查 `IsIgnore(sender.guid)` 并返回。这证明一个客户端显示/缓存过滤点，**不能证明GS不发送、不投递或不保存消息**。当前NEW SocialState没有屏蔽集合，FriendChange只有add/remove，不能把删除好友当成屏蔽。
+
+关闭条件：独立确定屏蔽的持久化、收发端执行位置及不同频道规则，覆盖加屏蔽、解除、重连、离线、缓存更新。若采用NEW安全规则，应单独标明，不冒称上述客户端过滤已证明原服务端权限。
+
+### FG-SOC-006：好友申请回调存在，但底层发送仍有空桩
+
+原Social.AgreeApplyFriend/RefuseApplyFriend包含成功后刷新逻辑，但同一固定提交的GameSession.SendGetApplyFriendList、SendAgreeApplyFriend、SendRefuseApplyFriend均为空方法；Social.SendApplyFriend只处理不能添加自己的提示，没有完整申请发送。另一方面SendAddFriend确实发送397，不能概括成“好友发送全部为空”或“完整双向申请已实现”。
+
+关闭条件：区分直接添加397与申请/批准流程，补来源服务端证据后再选择恢复路径。NEW有向add/remove已存在，不因此更改为未经证明的双向同意模型。
+
+本批身份、空方法和当前NEW结构静态核验见 [好友/屏蔽证据](feature-gaps/friends-ignore-boundaries-20261108.json)。未运行GS、客户端UI、网络或存档回放，不提升任何旧验收状态。

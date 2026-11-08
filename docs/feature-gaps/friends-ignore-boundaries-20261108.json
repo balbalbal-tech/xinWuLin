@@ -1,0 +1,69 @@
+{
+  "scope": "static read-only source audit; no runtime or full build",
+  "target_commit": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+  "parent_document_commit": "1ef9c5c33996f3da22d7b97f862e88010677b4d1",
+  "source_commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "verified_source_blobs": [
+    {
+      "path": "FriendInfo.cs",
+      "blob_sha": "3ebe77bb4a2b97a028e837f9529408f660886655",
+      "bytes": 280,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/FriendInfo.cs"
+    },
+    {
+      "path": "FriendsForm.cs",
+      "blob_sha": "d7ec01db0fae0c292b6c5094719320d4592791f2",
+      "bytes": 4793,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/FriendsForm.cs"
+    },
+    {
+      "path": "GameSession.cs",
+      "blob_sha": "25533ad17e459838ba20ece0c2b764f9ce6fb3c1",
+      "bytes": 56694,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs"
+    },
+    {
+      "path": "ChatSocialHandler.cs",
+      "blob_sha": "00d4e395ff5fb3952817e4614b67fd57e6ea9d78",
+      "bytes": 4594,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ChatSocialHandler.cs"
+    },
+    {
+      "path": "Social.cs",
+      "blob_sha": "edf3d37554a1c220f2120d7520469550800dbc93",
+      "bytes": 10726,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Social.cs"
+    },
+    {
+      "path": "social_friend.cs",
+      "blob_sha": "3d4699e2e29710342e37412307670a3297c73438",
+      "bytes": 1127,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/social_friend.cs"
+    },
+    {
+      "path": "social_ignore.cs",
+      "blob_sha": "f80451214ea21457c26bc521c9fa7e8be0e7b006",
+      "bytes": 821,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/social_ignore.cs"
+    },
+    {
+      "path": "IgnoreInfo.cs",
+      "blob_sha": "ef64a4af48d986784417da113bd1e30b7138956a",
+      "bytes": 218,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/IgnoreInfo.cs"
+    }
+  ],
+  "verified_empty_methods": [
+    "SendGetApplyFriendList",
+    "SendAgreeApplyFriend",
+    "SendRefuseApplyFriend"
+  ],
+  "checks": [
+    "original display filter before caching",
+    "NEW friend maximum 100",
+    "NEW relation storage ID array key",
+    "NEW add/remove-only mutation",
+    "NEW SocialState has friends but no Ignore collection"
+  ],
+  "status": "PASS"
+}
