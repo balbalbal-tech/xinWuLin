@@ -58,5 +58,6 @@ string badReview=Path.Combine(root,"bad-review.json");File.WriteAllText(badRevie
 Directory.CreateDirectory(Path.Combine(root,"gateway"));
 Directory.CreateDirectory(Path.Combine(root,"old15-gateway"));
 await GatewayChecks.Run(factory,old15,Path.Combine(root,"gateway"),catalog,population);
+await WireChecks.Run(factory,Path.Combine(root,"gateway/create-idempotent"),catalog,population);
 await NativeLobbyCreationChecks.Run(old15,Path.Combine(root,"old15-gateway"));
 Console.WriteLine($"COMBINED_WORLD_FACTORY {checks} PASS; actual factories, WorldSave, Store and Directory; no gameplay route enabled");

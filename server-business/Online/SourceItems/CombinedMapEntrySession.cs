@@ -44,5 +44,9 @@ internal sealed class CombinedMapEntrySession:IDisposable
    catch{Dispose();throw;}
   }
  }
+ internal object Gate=>gate;
+ internal bool IsFaulted=>save.IsFaulted;
+ internal T WithCurrent<T>(Func<FreshCombatQuestStore,AggregateLease,MapJournal,CombatQuestSnapshot,T> action)
+ {lock(gate){var root=ReadCurrent();return action(save.Aggregate,save.OwnerLease!,combat.TalkFamilyOwnedJournal,root);}}
  public void Dispose(){lock(gate){if(closed)return;closed=true;combat.Dispose();}}
 }

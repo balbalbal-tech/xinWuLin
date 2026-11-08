@@ -92,6 +92,8 @@ internal static class GatewayChecks
       if(current.StoreRevision<=before.StoreRevision||current.ConnectionGeneration!=save.ConnectionGeneration||current.Position!=NewConfiguredQuest1201Save.Stored(position)||!current.Maps.ContainsKey((uint)position.ClientMapId))throw new Exception("entry_not_committed_actual_map");
       if(current.TotalExperience!=before.TotalExperience||XinWuLin.GenericNewQuest.Policy.Hash(current.MultiEquipment)!=XinWuLin.GenericNewQuest.Policy.Hash(before.MultiEquipment)||XinWuLin.GenericNewQuest.Policy.Hash(current.ReviewedGuides1267)!=XinWuLin.GenericNewQuest.Policy.Hash(before.ReviewedGuides1267))throw new Exception("entry_changed_gameplay_partitions");
       if(save.AuthorizeDirectorySelection(selected.Authorization,server.GetStream(),selectedReply.Selection.SelectionId,""))throw new Exception("selection_replayed");
+      _=entered.WithCurrent((store,lease,journal,expected)=>store.ClaimCombinedTrainingWeapon(lease,expected,Guid.NewGuid().ToString("N")));
+      Console.WriteLine("PASS trusted_server_claim_before_later_wire_rejoin");
       position=position with{X=position.X+1};Reject(()=>entered.ReadCurrent());position=save.Position;Reject(()=>entered.ReadCurrent());
       active=false;Reject(()=>entered.ReadCurrent());active=true;
       entered.Dispose();Reject(()=>entered.ReadCurrent());
