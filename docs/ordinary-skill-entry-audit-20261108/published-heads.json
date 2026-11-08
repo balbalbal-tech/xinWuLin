@@ -1,0 +1,1273 @@
+{
+  "kind": "ls-remote-heads-snapshot",
+  "captured_date": "2026-11-08",
+  "excluded_without_reading": [
+    "refs/heads/cloud/feature-gaps-lobby-audit-20261108",
+    "refs/heads/cloud/feature-gaps-social-boundaries-20261108"
+  ],
+  "paths": [
+    "client/Business/New_ConfiguredWorldMain.SourceHud.cs",
+    "client/UI/NewConfiguredSourceHudView.cs",
+    "client/Business/New_ConfiguredWorldMain.BasicAttack.cs",
+    "shared/New_ConfiguredAll31CombatProtocol.cs",
+    "server-business/All31Combat/core/TrainingDamagePolicy.cs"
+  ],
+  "heads": [
+    {
+      "commit": "85623550f79e582dd36cf8c60dd59f8f1866d89a",
+      "ref": "refs/heads/checkpoint/config264-mp18-20261022"
+    },
+    {
+      "commit": "9db98405823f2ce645e5c79a566f2a505a27f8e6",
+      "ref": "refs/heads/checkpoint/config265-blade-targets-20261022"
+    },
+    {
+      "commit": "faf4a66c59a0e387e10ec2986788dbfbc9f3cbad",
+      "ref": "refs/heads/checkpoint/config265-gas26-20261022"
+    },
+    {
+      "commit": "7281ca72747325d37fc05e8eaa8174778712d292",
+      "ref": "refs/heads/checkpoint/configured-equipment-dagger-20261023"
+    },
+    {
+      "commit": "3e86cdc4172cd0e06ae74fd786b5cba38cebcdef",
+      "ref": "refs/heads/checkpoint/configured-equipment-v2-20261022"
+    },
+    {
+      "commit": "847d794990001ee0845a037d0448ddfd2702d702",
+      "ref": "refs/heads/checkpoint/gs-map-source-100-105-20261022"
+    },
+    {
+      "commit": "2dfd68d3f3bca035baff9d801ee1ea66f6d53f3a",
+      "ref": "refs/heads/checkpoint/gs-map-source-full-catalog-20261022"
+    },
+    {
+      "commit": "f14ac32779db0beb2ecd6a28d8239b8df52889a9",
+      "ref": "refs/heads/checkpoint/gs-native-loader-audit-20261022"
+    },
+    {
+      "commit": "bdf0091183f321c69267f41ed7d304ebdba9a1e4",
+      "ref": "refs/heads/checkpoint/gs-source-spawn-catalog-20261022"
+    },
+    {
+      "commit": "c7c506cba01190bb28b3c196f7c4c1acfd07fa79",
+      "ref": "refs/heads/checkpoint/gs-source-spawn-selection-20261022"
+    },
+    {
+      "commit": "696533017b521874c0ced195469bef6ddebd6867",
+      "ref": "refs/heads/checkpoint/initial-npc-snapshots-20261022"
+    },
+    {
+      "commit": "6fe79286d7721da64c82983e2592771dd4916a1a",
+      "ref": "refs/heads/checkpoint/item-source-regression-gate-20261022"
+    },
+    {
+      "commit": "cdd431466387a5739febed699c4ef6fb16909be9",
+      "ref": "refs/heads/checkpoint/mobile-blade-keyboard-admission-20261022"
+    },
+    {
+      "commit": "ab162a51e610707a7ef36e7e553cc2fbc0fe67c3",
+      "ref": "refs/heads/checkpoint/ordinary-starter-reserve-20261022"
+    },
+    {
+      "commit": "9d8638094df2a7c772292b4fb64de9be22764f6c",
+      "ref": "refs/heads/checkpoint/portal-walk-unsupported-20261022"
+    },
+    {
+      "commit": "50524ff173ae32acf9f3b5aa2e0873cc426bdc52",
+      "ref": "refs/heads/checkpoint/skill-cost-presentation-20261022"
+    },
+    {
+      "commit": "3fe8b94378d945936f60b35045d360a895e84170",
+      "ref": "refs/heads/checkpoint/source-combat-data-binding-20261022"
+    },
+    {
+      "commit": "cc6adecefa3283fa63e30248bdb96ff19667ae09",
+      "ref": "refs/heads/checkpoint/source-entry-recovery-recipe-20261022"
+    },
+    {
+      "commit": "c5bf05abbca3c7de3ee3942d565efad3d0971d6d",
+      "ref": "refs/heads/checkpoint/source-fixed-npc-body-diagnostic-20261022"
+    },
+    {
+      "commit": "93e56125a4088f49cde1eb4aa1a8dbbba1da6b58",
+      "ref": "refs/heads/checkpoint/source-fixed-npc-configured-body-20261022"
+    },
+    {
+      "commit": "0e53e7674dc209842f36e5c1afbf0f7ee382eb11",
+      "ref": "refs/heads/checkpoint/source-fixed-npc-display-plan-20261022"
+    },
+    {
+      "commit": "011fd6402e3c8a33cbac5ded3e726277b2eced6e",
+      "ref": "refs/heads/checkpoint/source-fixed-npc-seeds-20261022"
+    },
+    {
+      "commit": "31947dfd5a195e5df5105c0d04bb3feacff0fc6a",
+      "ref": "refs/heads/checkpoint/source-fixed-population-input-20261023"
+    },
+    {
+      "commit": "655e5507d2a05b54f78a5cc4a1b91e71d42678ce",
+      "ref": "refs/heads/checkpoint/source-fixed-region-input-20261023"
+    },
+    {
+      "commit": "9fa9edb63a48bc29dbf474739f0880a42c77da61",
+      "ref": "refs/heads/checkpoint/source-icons-lazy-20261023"
+    },
+    {
+      "commit": "9048d95efb9a11e9829c24cad956e7c8e9e72bdc",
+      "ref": "refs/heads/checkpoint/source-large-map-fragments-20261023"
+    },
+    {
+      "commit": "c5b498c560cf87ed8b6ddb2c5c12fb8a6352188d",
+      "ref": "refs/heads/checkpoint/source-legacy-presentation-registration-20261023"
+    },
+    {
+      "commit": "396c837a5926f49cb82ed77743f273ebe89916b5",
+      "ref": "refs/heads/checkpoint/source-map-attachment-fix-20261022"
+    },
+    {
+      "commit": "a28e1027d6c81b3d7e3638355e54e48a4cfb3baa",
+      "ref": "refs/heads/checkpoint/source-movement-diagnostics-20261022"
+    },
+    {
+      "commit": "6cc8dec3a2b6845ff3918daf0b9275a4e7f94ed5",
+      "ref": "refs/heads/checkpoint/source-native-spawn-descriptor-20261022"
+    },
+    {
+      "commit": "b761e6f320a68d0e44b9b3f3cc6c5291931d9bec",
+      "ref": "refs/heads/checkpoint/source-npc-client-20261022"
+    },
+    {
+      "commit": "a1666a4aa663c761a62f086aced0648b0e40c4f0",
+      "ref": "refs/heads/checkpoint/source-npc-visual-capability-20261023"
+    },
+    {
+      "commit": "986b27cc335744c1b70bd1cd9a326a3958cb2a42",
+      "ref": "refs/heads/checkpoint/source-owner-motion-20261023"
+    },
+    {
+      "commit": "cbdb14acb92d47cc243581140cc2878e81ceed06",
+      "ref": "refs/heads/checkpoint/source-population-budget-20261022"
+    },
+    {
+      "commit": "4c83a4768fc818f52fff6fe4c3c0d28083f775cc",
+      "ref": "refs/heads/checkpoint/source-population-data-20261023"
+    },
+    {
+      "commit": "b8b4349b3185818f80bbfdb989290fdacb6bbb1a",
+      "ref": "refs/heads/checkpoint/source-population-runtime-20261023"
+    },
+    {
+      "commit": "721aa2b1a9440f42dc1591f6bb9eb339fa1f3173",
+      "ref": "refs/heads/checkpoint/source-root-damage-parameters-20261023"
+    },
+    {
+      "commit": "fab5c4c8e5bc1d45958a92c4553c6fdcc5f8607b",
+      "ref": "refs/heads/checkpoint/source-root-level-configuration-20261023"
+    },
+    {
+      "commit": "e3b27a475595843d5e6532990895d3fc55905725",
+      "ref": "refs/heads/checkpoint/source-roster-configured-map-gate-20261023"
+    },
+    {
+      "commit": "78f340e793175628d1a0b2868c65accebc508030",
+      "ref": "refs/heads/checkpoint/source-runtime-map-bindings-20261022"
+    },
+    {
+      "commit": "d73bc6bede885bba0d74eeaa23a8c82fcd174d8c",
+      "ref": "refs/heads/checkpoint/source-single-channel-policy-20261023"
+    },
+    {
+      "commit": "7b2c443ed83ad2389ad24d9872b4c9905d814c97",
+      "ref": "refs/heads/checkpoint/source-single-playback-policy-20261023"
+    },
+    {
+      "commit": "dbbb8740c02dd28237e5cfffd59447d2d2f6fff6",
+      "ref": "refs/heads/checkpoint/source-single-presentation-20261023"
+    },
+    {
+      "commit": "dafbb79128ba6550a3c73623ec4d696f1698e01f",
+      "ref": "refs/heads/checkpoint/source-skill-catalog-20261023"
+    },
+    {
+      "commit": "96f53ea4d75495026d362ee7c5cee3e49efd5e25",
+      "ref": "refs/heads/checkpoint/source-skill-cost-level-key-20261023"
+    },
+    {
+      "commit": "402fda7357cad494e8c4b1d5e05e95af6d77fb52",
+      "ref": "refs/heads/checkpoint/source-skill-level-export-20261023"
+    },
+    {
+      "commit": "11ffc84405a481629294a6ffcfeb6b501bd4f7d8",
+      "ref": "refs/heads/checkpoint/source-skill-level-reader-20261023"
+    },
+    {
+      "commit": "9395f09ef2a65842e73092a5b477882df2d4b06d",
+      "ref": "refs/heads/checkpoint/source-skill-presentation-20261023"
+    },
+    {
+      "commit": "ae91012a02cc4a961925de540c4954d76405a14b",
+      "ref": "refs/heads/checkpoint/source-skill-script-index-20261023"
+    },
+    {
+      "commit": "3819fae35d9dcb57482f3630aac573928f7b59c5",
+      "ref": "refs/heads/checkpoint/source-skill-visual-routing-20261023"
+    },
+    {
+      "commit": "fc174c606fb6096ce57813ca66fade4142d76acd",
+      "ref": "refs/heads/checkpoint/source-stationary-roots-20261022"
+    },
+    {
+      "commit": "eb1ed16f8552909296ba07f5de57a1fb2fc1ad77",
+      "ref": "refs/heads/checkpoint/source-subject-index-20261023"
+    },
+    {
+      "commit": "c6f73bb8541260a2a214fb2ab26a58d994f0ed67",
+      "ref": "refs/heads/checkpoint/source-tumo-reader-20261023"
+    },
+    {
+      "commit": "ef684fba85dfa6dc0a4f10b8500a9322dfb35672",
+      "ref": "refs/heads/checkpoint/source-typed-fixed-runtime-20261023"
+    },
+    {
+      "commit": "313b58a569ed36dd07ae23e07f2053ba11015ac2",
+      "ref": "refs/heads/checkpoint/source-visual-adapter-20261022"
+    },
+    {
+      "commit": "bcbdc4c84ab1f262e07f5d823cc4302f752a4a0f",
+      "ref": "refs/heads/checkpoint/source-world-entry-20261022"
+    },
+    {
+      "commit": "a61b559e1cfaaac3ff69ca9b8616b9ec10ba57bd",
+      "ref": "refs/heads/checkpoint/source-world-planning-20261022"
+    },
+    {
+      "commit": "61ed85f31834a0ef0927ec84e163413ecb35dacd",
+      "ref": "refs/heads/checkpoint/static-skill-cost-curves-20261022"
+    },
+    {
+      "commit": "c42d75428390122960308e4941ede4c29e53e9fe",
+      "ref": "refs/heads/checkpoint/task263-equip-cash-20261022"
+    },
+    {
+      "commit": "721aa2b1a9440f42dc1591f6bb9eb339fa1f3173",
+      "ref": "refs/heads/checkpoint/unified-config-development-20261023"
+    },
+    {
+      "commit": "65c8277f844428e9750acfab4ad1149bf865a4cf",
+      "ref": "refs/heads/cloud/ambient-transform-validation-20261108"
+    },
+    {
+      "commit": "39c1cc811bf759a58672c19814bb6d1ad32a256a",
+      "ref": "refs/heads/cloud/configured-minimap-coverage-20261108"
+    },
+    {
+      "commit": "5692cac021a01959db6108d214ad08563c80b1d2",
+      "ref": "refs/heads/cloud/configured-minimap-facing-20261108"
+    },
+    {
+      "commit": "e13efc9517aa09e1f7bab4a694240bde12575a2e",
+      "ref": "refs/heads/cloud/map-bianjing-east-city-travel-20261108"
+    },
+    {
+      "commit": "c7455a4a77363e0d841da3770108d9150909f184",
+      "ref": "refs/heads/cloud/map-bianjing-south-travel-20261108"
+    },
+    {
+      "commit": "bf11491a2b61cc952ee71f68f6de3d6fd7c0189f",
+      "ref": "refs/heads/cloud/map-bianjing-tianbo-travel-20261108"
+    },
+    {
+      "commit": "e0ba41f45dba11c023df1f2c8cf4fcab390b2aa4",
+      "ref": "refs/heads/cloud/map-bianjing-xinghua-travel-20261108"
+    },
+    {
+      "commit": "d7d916899e98e364bdac66588eb56249926d36e0",
+      "ref": "refs/heads/cloud/map-bianjing-yanmen-travel-20261108"
+    },
+    {
+      "commit": "1e70ee728975dbc06d5ea85ed16a9c3ee73d5353",
+      "ref": "refs/heads/cloud/map-chengdu-city-travel-20261108"
+    },
+    {
+      "commit": "3946f1d5d70d8734d2f6c5fb1ed8ab86d309f325",
+      "ref": "refs/heads/cloud/map-chengdu-emei-circuit-20261108"
+    },
+    {
+      "commit": "b7a3f57a0f8abf183ef33f3a2dfb555fff50bfe8",
+      "ref": "refs/heads/cloud/map-chengdu-emei-travel-20261108"
+    },
+    {
+      "commit": "a531285b4cdad63d28ee8d0949139b94c1e71714",
+      "ref": "refs/heads/cloud/map-chengdu-original-images-20261108"
+    },
+    {
+      "commit": "be67848c147fdcf95c0a6271cc94e18484fd7d1f",
+      "ref": "refs/heads/cloud/map-coordinate-current-draft-20261108"
+    },
+    {
+      "commit": "8c1e31936c72fe1476b4228299c8166c8394e824",
+      "ref": "refs/heads/cloud/map-dali-cuiyan-travel-20261108"
+    },
+    {
+      "commit": "3571752441cf3fb58aad119791d522ef66a68684",
+      "ref": "refs/heads/cloud/map-entity-distance-preview-20261108"
+    },
+    {
+      "commit": "a8bec9e89448856cb424d18eeeb7ceeb0f617dc4",
+      "ref": "refs/heads/cloud/map-entity-prototype-search-20261108"
+    },
+    {
+      "commit": "50ffb816678e77df4b6bbb77f28af8067473d718",
+      "ref": "refs/heads/cloud/map-entry-reachability-audit-20261108"
+    },
+    {
+      "commit": "45225065f192f5f1582172d0c8e2053c1d3cccc8",
+      "ref": "refs/heads/cloud/map-experimental-original-images-20261108"
+    },
+    {
+      "commit": "27a47c6fd64bd019187fc6e476d2a38379919c38",
+      "ref": "refs/heads/cloud/map-incoming-portal-reference-20261108"
+    },
+    {
+      "commit": "8515267b2f94577afa944702485d3410fbe02762",
+      "ref": "refs/heads/cloud/map-main-portal-dispatch-20261108"
+    },
+    {
+      "commit": "45c118211d06e38d24d16b742305a1c694b6e05d",
+      "ref": "refs/heads/cloud/map-nearest-portal-list-20261108"
+    },
+    {
+      "commit": "5d70f2742140af1ca813408fb3d2e238932889d9",
+      "ref": "refs/heads/cloud/map-original-portal-admission-20261108"
+    },
+    {
+      "commit": "8597ede266db8ee49dd753d93d42ce5137213f51",
+      "ref": "refs/heads/cloud/map-original-travel-godot-tcp-20261108"
+    },
+    {
+      "commit": "0c360ef051bc1a7c39a02ff0b0849f8a8a2c2830",
+      "ref": "refs/heads/cloud/map-original-travel-reconnect-20261108"
+    },
+    {
+      "commit": "6e90f2f6be941e4cd1975ea89973ae9ccf0bd42d",
+      "ref": "refs/heads/cloud/map-original-travel-save-20261108"
+    },
+    {
+      "commit": "f9531a07ea5bcaae765d26d211d176c56f2734fa",
+      "ref": "refs/heads/cloud/map-original-travel-tcp-20261108"
+    },
+    {
+      "commit": "bdc1db63b27bb66c0b832f00ab51ec51ade47c29",
+      "ref": "refs/heads/cloud/map-portal-destination-filter-20261108"
+    },
+    {
+      "commit": "5c509a621e5788e93e21ba81d2898f2025df8938",
+      "ref": "refs/heads/cloud/map-portal-point-preview-20261108"
+    },
+    {
+      "commit": "2d7c97a56411c490985a79e55632da6d98f49ab9",
+      "ref": "refs/heads/cloud/map-quanzhou-north-travel-20261108"
+    },
+    {
+      "commit": "a04be27345fa977b7880cdefaf72abeb32399bb6",
+      "ref": "refs/heads/cloud/map-route-destination-summary-20261108"
+    },
+    {
+      "commit": "bc10dbbd261dc1eaac5ff29630d02b5091dc2cd3",
+      "ref": "refs/heads/cloud/map-route-distance-recovery-20261108"
+    },
+    {
+      "commit": "50f42c137acb0afbf9011f73b54572492b612ee2",
+      "ref": "refs/heads/cloud/map-route-first-entry-distance-20261108"
+    },
+    {
+      "commit": "8c605924d73fe63a1b0521ecf6ed8e0f14d4baa2",
+      "ref": "refs/heads/cloud/map-route-itinerary-20261108"
+    },
+    {
+      "commit": "3c409d8f57415e63aacd95954bcd1096b2ea5edd",
+      "ref": "refs/heads/cloud/map-route-live-tooltip-20261108"
+    },
+    {
+      "commit": "c4ed035556597beb941119d14f5dfc29e7d7943f",
+      "ref": "refs/heads/cloud/map-shudao-original-images-20261108"
+    },
+    {
+      "commit": "da0e569b517c0f80ca94e16f37f30f162d120e58",
+      "ref": "refs/heads/cloud/map-source-audit-20261108"
+    },
+    {
+      "commit": "8e97af0d2b01cd8a706907514873d5a67f3a1480",
+      "ref": "refs/heads/cloud/map-ui-proximity-native-20261108"
+    },
+    {
+      "commit": "1c83f7ec7903c775f8dde4896f3d2f0acef96b4f",
+      "ref": "refs/heads/cloud/map-unverified-portal-status-20261108"
+    },
+    {
+      "commit": "8ce9789eab1db0f186c28221fc55e9add21742ce",
+      "ref": "refs/heads/cloud/map-xiangyang-wudang-travel-20261108"
+    },
+    {
+      "commit": "591571adf435ab778a4c3e6e59de8ac73eb08509",
+      "ref": "refs/heads/cloud/map-yangzhou-beggars-travel-20261108"
+    },
+    {
+      "commit": "2a21e6915e610b95c4725bcbe07b658e6a7f76fd",
+      "ref": "refs/heads/cloud/map-yangzhou-xinghua-travel-20261108"
+    },
+    {
+      "commit": "2414f280fb83928e906cd88dc542603d9706e17b",
+      "ref": "refs/heads/cloud/map-yanmen-huining-travel-20261108"
+    },
+    {
+      "commit": "bab9f45794349026a86c0828886fbdada70f191b",
+      "ref": "refs/heads/cloud/map-yurong-emei-travel-20261108"
+    },
+    {
+      "commit": "a319c001b60cba1059a581a9edd4e664b5b600b2",
+      "ref": "refs/heads/cloud/map-yurong-wulin-travel-20261108"
+    },
+    {
+      "commit": "f700741770c31ad50daf69dca58c3cbd5406816a",
+      "ref": "refs/heads/cloud/map-zoom-center-20261108"
+    },
+    {
+      "commit": "29dbd5041bdc007ae51d6c6349bbb3ba447c0805",
+      "ref": "refs/heads/cloud/map518-authenticated-host-tcp-20261108"
+    },
+    {
+      "commit": "c2b4d13e8b896e1443fda40c491542d133b05851",
+      "ref": "refs/heads/cloud/map518-authenticated-mount-handoff-20261108"
+    },
+    {
+      "commit": "cbe25c86f2bc43cbd23acbaecb205075e8ad2ebf",
+      "ref": "refs/heads/cloud/map518-client-direction-presentation-20261108"
+    },
+    {
+      "commit": "53e4e042bd5524c13c1e4acb45ece3a2ee138038",
+      "ref": "refs/heads/cloud/map518-client-mount-admission-20261108"
+    },
+    {
+      "commit": "5bc9347e3b59792755bb9381deda180abbe1b9ff",
+      "ref": "refs/heads/cloud/map518-client-navigation-sidecar-20261108"
+    },
+    {
+      "commit": "e64dee052203d8fac4407d3503abd1e7f320f14c",
+      "ref": "refs/heads/cloud/map518-client-static-rendering-20261108"
+    },
+    {
+      "commit": "bbdfc17e452559c48b731826433487dc6cf6dbcc",
+      "ref": "refs/heads/cloud/map518-compatible-map-mount-20261108"
+    },
+    {
+      "commit": "cf2c4fc45d517769dde689138c7aac457d674925",
+      "ref": "refs/heads/cloud/map518-configured-host-source-closure-20261108"
+    },
+    {
+      "commit": "2f85779f48bd4b6ceb20762439c0a3982b5bf01e",
+      "ref": "refs/heads/cloud/map518-direction-dispatch-boundary-20261108"
+    },
+    {
+      "commit": "418a77ae3937262c883914acc13d9ad774fbab03",
+      "ref": "refs/heads/cloud/map518-entry-admission-preflight-20261108"
+    },
+    {
+      "commit": "62c7359e66004941e7cc0d8fdd1aea4477584447",
+      "ref": "refs/heads/cloud/map518-explicit-source-contract-20261108"
+    },
+    {
+      "commit": "924f234ee0b03d00ce30fa5afc46fef88f6fdf72",
+      "ref": "refs/heads/cloud/map518-gltf-resources-20261108"
+    },
+    {
+      "commit": "006e9c107bfa02c07536d410dd20425c3eb289a9",
+      "ref": "refs/heads/cloud/map518-godot-import-probe-20261108"
+    },
+    {
+      "commit": "a178ed869219082a4ded7e3e8551a06435e0e51e",
+      "ref": "refs/heads/cloud/map518-gs-prison-rule-boundaries-20261108"
+    },
+    {
+      "commit": "6b1ed766a7b214aa3a8896b64ba071abd7a9c04e",
+      "ref": "refs/heads/cloud/map518-jailer-actor-scene-20261108"
+    },
+    {
+      "commit": "c0a6a09b20a3329e5c29d90fe72cf28cf5d50728",
+      "ref": "refs/heads/cloud/map518-jailer-actorview-20261108"
+    },
+    {
+      "commit": "c68811bc4d6833c08b5f01a170bc064c57cadcf7",
+      "ref": "refs/heads/cloud/map518-jailer-client-loader-20261108"
+    },
+    {
+      "commit": "cd49c6e80c72c5084a6f69f5671e574d1eca1f15",
+      "ref": "refs/heads/cloud/map518-jailer-model-dependencies-20261108"
+    },
+    {
+      "commit": "940eacff5f49f5c1f83e05e3cb7809667c1984d8",
+      "ref": "refs/heads/cloud/map518-jailer-scene-binding-20261108"
+    },
+    {
+      "commit": "bac55d433f268a243330f1b2549f9496f0e98b96",
+      "ref": "refs/heads/cloud/map518-jailer-skinned-gltf-20261108"
+    },
+    {
+      "commit": "64faa95894de4bf725d7d44368d2a18057b2dc22",
+      "ref": "refs/heads/cloud/map518-jailer-source-assembly-20261108"
+    },
+    {
+      "commit": "3d3d938d14ddf9920031f87bd22dede24077ec0a",
+      "ref": "refs/heads/cloud/map518-jailer-source-boundary-20261108"
+    },
+    {
+      "commit": "19029e4f6cc3afae0f1846c44a29d2158cc100e5",
+      "ref": "refs/heads/cloud/map518-native-save-closure-20261108"
+    },
+    {
+      "commit": "961efe3a2ce226d1c234b59884eceeb98fcdfd95",
+      "ref": "refs/heads/cloud/map518-native-source-recovery-20261108"
+    },
+    {
+      "commit": "9ebbbbce94cf9ba368ee9eba179d4f9e7de41ac8",
+      "ref": "refs/heads/cloud/map518-navigation-connectivity-20261108"
+    },
+    {
+      "commit": "f2db3d177ff887a81c554615bbdc4726357ebb8d",
+      "ref": "refs/heads/cloud/map518-navigation-resource-20261108"
+    },
+    {
+      "commit": "0011d7cd5210a9f62835562798a1623c30de7d05",
+      "ref": "refs/heads/cloud/map518-optional-startup-contract-20261108"
+    },
+    {
+      "commit": "2b48b2652c018f1abb68d727442170351ac79938",
+      "ref": "refs/heads/cloud/map518-original-animations-20261108"
+    },
+    {
+      "commit": "3f2401893f6ddc5b452eefaf85b3ad62d460bc3c",
+      "ref": "refs/heads/cloud/map518-original-entry-evidence-20261108"
+    },
+    {
+      "commit": "0a45c55ff0610ab60d4ed7be2e6aaa838fb592b5",
+      "ref": "refs/heads/cloud/map518-panel-selection-precondition-20261108"
+    },
+    {
+      "commit": "dbc4d5a12580ad92337ca931807c6642411a7e75",
+      "ref": "refs/heads/cloud/map518-production-gate-plan-20261108"
+    },
+    {
+      "commit": "20465291915a58648c0fbeb613ff34015e7cdc16",
+      "ref": "refs/heads/cloud/map518-real-maploader-probe-20261108"
+    },
+    {
+      "commit": "94b34c04cb79c1ef2c22fb25affe9f8a8eddf7e5",
+      "ref": "refs/heads/cloud/map518-render-components-20261108"
+    },
+    {
+      "commit": "7a4796399cac796422793367842651ec1e469519",
+      "ref": "refs/heads/cloud/map518-runtime-dependency-audit-20261108"
+    },
+    {
+      "commit": "702ff3b468fcf2aad2787c70c8ca3418c434554a",
+      "ref": "refs/heads/cloud/map518-shared-startup-identity-20261108"
+    },
+    {
+      "commit": "17a7011fe2def74f3c8340c4a004dc885e1db6ae",
+      "ref": "refs/heads/cloud/map518-source-camera-projection-20261108"
+    },
+    {
+      "commit": "4d75babb42d41a8bb2a97ed2167a8e3eebfa80d6",
+      "ref": "refs/heads/cloud/map518-source-contract-loader-20261108"
+    },
+    {
+      "commit": "079d43fa9920a16ec349abf931ad5dbd8ebcc8dd",
+      "ref": "refs/heads/cloud/map518-source-ground-sidecar-20261108"
+    },
+    {
+      "commit": "c2d0fcca01b34a7e57770554e9757abc6d3e84e2",
+      "ref": "refs/heads/cloud/map518-tcp-identity-gate-20261108"
+    },
+    {
+      "commit": "2a6b27f7613f01f6f990ca3e3891350cee2f31e7",
+      "ref": "refs/heads/cloud/map518-travel-admission-20261108"
+    },
+    {
+      "commit": "3c43b6c804aad79d91a076ff03eca67e91efc97d",
+      "ref": "refs/heads/dot/combined-equipment-claim-ui-20261108"
+    },
+    {
+      "commit": "44eca3826d5dcf4bdb3751cb69a7b29e0069c534",
+      "ref": "refs/heads/dot/combined-equipment-native-bag-20261108"
+    },
+    {
+      "commit": "49df6f2593b4f0f364aa1728243ed69d3ec59224",
+      "ref": "refs/heads/dot/combined-equipment-wire-20261108"
+    },
+    {
+      "commit": "9023825a636c3b7d340c720b40438c19c8fb3151",
+      "ref": "refs/heads/dot/combined-final-quests-integration-20261108"
+    },
+    {
+      "commit": "da85a08cea41f949bdf388dcd2aafa7c038eb410",
+      "ref": "refs/heads/dot/combined-instance-generation-scope-20261108"
+    },
+    {
+      "commit": "3c3afaf7c38584fc0013710cc986b8eaac722108",
+      "ref": "refs/heads/dot/combined-owned-slot-controls-20261108"
+    },
+    {
+      "commit": "720b810160827472f5896ad3410795ba9f6e5ca4",
+      "ref": "refs/heads/dot/combined-profile-lobby-gateway-20261108"
+    },
+    {
+      "commit": "e71a72d7947a38e028b73a160daedb31ea75176c",
+      "ref": "refs/heads/dot/combined-profile-map-entry-20261108"
+    },
+    {
+      "commit": "907a8f5ba9283321ce5e020e4390b63575cdeca5",
+      "ref": "refs/heads/dot/combined-profile-world-factory-20261108"
+    },
+    {
+      "commit": "8cdb414f3bc7940b8b85ba04dcebc470fc02daf4",
+      "ref": "refs/heads/dot/combined-source-identity-display-20261108"
+    },
+    {
+      "commit": "91bebe9c3b545793f7c17e3be2e26ed1ba56ca9d",
+      "ref": "refs/heads/dot/equipment-bound-fault-recovery-20261108"
+    },
+    {
+      "commit": "7d74e625e5e6a81128b321e19f408ac448fe971c",
+      "ref": "refs/heads/dot/equipment-candidate-codec-20261108"
+    },
+    {
+      "commit": "78dd0ced041572d34f7e341ef7e2a92e71296fb0",
+      "ref": "refs/heads/dot/equipment-candidate-receipts-20261108"
+    },
+    {
+      "commit": "b86f5542941b26e420c4281c8db19512ffb328c4",
+      "ref": "refs/heads/dot/equipment-location-plans-20261108"
+    },
+    {
+      "commit": "3192fcbb479ca057bd6051a7eb01b662f556c8a6",
+      "ref": "refs/heads/dot/equipment-opaque-identities-20261108"
+    },
+    {
+      "commit": "f6320e29a835dcd6dda30a9cae390ecd0552cb06",
+      "ref": "refs/heads/dot/equipment-rebind-profile-boundary-20261108"
+    },
+    {
+      "commit": "7ae74a7bba1051c3a0cb619f9698ca1d20fe5a10",
+      "ref": "refs/heads/dot/equipment-source-eligibility-20261108"
+    },
+    {
+      "commit": "e70e56ccfdfdc24f5c773d08501dc0b300519f4b",
+      "ref": "refs/heads/dot/equipment-store-anchored-preview-20261108"
+    },
+    {
+      "commit": "d453e7e870ad75aca2736b6798377402f70717e5",
+      "ref": "refs/heads/dot/gs-authenticated-read-gate-20261108"
+    },
+    {
+      "commit": "47260208d4db451288bf72c8acff5888c10f96c2",
+      "ref": "refs/heads/dot/gs-creation-sex-boundary-20261108"
+    },
+    {
+      "commit": "32309c1884a197d5656eff20d0cf45f540c0e927",
+      "ref": "refs/heads/dot/gs-fresh-partition-bootstrap-20261108"
+    },
+    {
+      "commit": "3f340908e7a488be5b06cb1e03e7df6739a9cc89",
+      "ref": "refs/heads/dot/gs-fresh-prerequisite-read-20261108"
+    },
+    {
+      "commit": "d0f51fead426fb986635879ca335f28a7edde422",
+      "ref": "refs/heads/dot/gs-fresh-profile-store-20261108"
+    },
+    {
+      "commit": "bb7d18647f839f8d9d03fb7fe53a742729cb54d7",
+      "ref": "refs/heads/dot/gs-fresh-read-session-20261108"
+    },
+    {
+      "commit": "1d4d04b9488c7a047d6cf228b873b882b1f794ac",
+      "ref": "refs/heads/dot/gs-prerequisite-registration-audit-20261108"
+    },
+    {
+      "commit": "6aa99148f2096de62d8a659c2b6da9e36d3491bc",
+      "ref": "refs/heads/dot/gs-selected-read-tcp-20261108"
+    },
+    {
+      "commit": "0b89a272ab23b0a215cc7b11b43c0f528a933fa3",
+      "ref": "refs/heads/dot/gs-store-integration-20261108"
+    },
+    {
+      "commit": "4dbd6cd5785392f5b7246c928cd4a7ea9f6b052c",
+      "ref": "refs/heads/dot/inventory-armor-descriptions-20261108"
+    },
+    {
+      "commit": "7923ff6fd3b97eeee00d44b3bfe5e034c208fca6",
+      "ref": "refs/heads/dot/inventory-body-refusal-20261108"
+    },
+    {
+      "commit": "b01e4913994a382290ef238664bc3d6fde188fc5",
+      "ref": "refs/heads/dot/inventory-comparison-20261108"
+    },
+    {
+      "commit": "56f6bcba29bb4b11bcb234b9274a5aeedf50ba20",
+      "ref": "refs/heads/dot/inventory-description-click-focus-20261108"
+    },
+    {
+      "commit": "9bcb5688b07139f569706fa29569a8114572f7bf",
+      "ref": "refs/heads/dot/inventory-detail-line-scroll-20261108"
+    },
+    {
+      "commit": "512654fad5b85717ffd1912b1be5f09d841b1938",
+      "ref": "refs/heads/dot/inventory-equipment-potion-swap-20261108"
+    },
+    {
+      "commit": "a95aaa35093a9331a4fdb1249fac2edb830039e9",
+      "ref": "refs/heads/dot/inventory-potion-reload-regression-20261108"
+    },
+    {
+      "commit": "7a56faf036e2f50549295ee2111fa7906773e448",
+      "ref": "refs/heads/dot/inventory-server-reasons-20261108"
+    },
+    {
+      "commit": "1e7b0d616c970c7305181b2d9264079cb08f922f",
+      "ref": "refs/heads/dot/inventory-sort-reasons-20261108"
+    },
+    {
+      "commit": "34a18d09ecc06f6888950aa28aa28e387b4effa6",
+      "ref": "refs/heads/dot/inventory-source-audit-20261108"
+    },
+    {
+      "commit": "46a067dabf53bc73611352b55a9c54f5c2da65a8",
+      "ref": "refs/heads/dot/inventory-summary-toggle-20261108"
+    },
+    {
+      "commit": "12c94d923efd0a709b8b96aa7962e7016657b6de",
+      "ref": "refs/heads/dot/inventory-weight-breakdown-20261108"
+    },
+    {
+      "commit": "511287aa6ec5f15a762cfcadd6103de20a5c2c91",
+      "ref": "refs/heads/dot/inventory-weight-summary-20261108"
+    },
+    {
+      "commit": "2f9fb5d45b1e5c5ae06c99fceceb32016eb2cf1a",
+      "ref": "refs/heads/dot/multipart-authenticated-selection-20261108"
+    },
+    {
+      "commit": "638e413ab1bda48903508aa0a35184e87bf7f1c7",
+      "ref": "refs/heads/dot/multipart-client-protocol-20261108"
+    },
+    {
+      "commit": "23b1a485c45d861b5e963b0286905c15b76d8ba2",
+      "ref": "refs/heads/dot/multipart-connection-dispatch-20261108"
+    },
+    {
+      "commit": "4675d959dab6ee0ddddc957a875556f58d6b66d5",
+      "ref": "refs/heads/dot/multipart-directory-selection-20261108"
+    },
+    {
+      "commit": "9afdd8786965384e6b855cf61db21d304e4ed22b",
+      "ref": "refs/heads/dot/multipart-dispatched-client-state-20261108"
+    },
+    {
+      "commit": "ceb274f2a46b7c00296bd2813ef21cea9ccb38f6",
+      "ref": "refs/heads/dot/multipart-entered-session-20261108"
+    },
+    {
+      "commit": "1785dfbbddabb2613e8bcf21beca02042e8ef07d",
+      "ref": "refs/heads/dot/multipart-equip-transactions-20261108"
+    },
+    {
+      "commit": "4304702eb8369189165bc24f53460494c6183efe",
+      "ref": "refs/heads/dot/multipart-lobby-creation-20261108"
+    },
+    {
+      "commit": "c770881622eeaca51d5b47a6c1759af0cf6e9408",
+      "ref": "refs/heads/dot/multipart-lobby-handoff-20261108"
+    },
+    {
+      "commit": "e1fbebb7dbe78ae9dd672da85b09bb542b8d285f",
+      "ref": "refs/heads/dot/multipart-lobby-state-bridge-20261108"
+    },
+    {
+      "commit": "ba4ad6e85b58a6124e35a9395a4be4ce2be3ed77",
+      "ref": "refs/heads/dot/multipart-native-bag-probe-20261108"
+    },
+    {
+      "commit": "dfabe323c58cd03dbf5af98ff8176ec44b117d2b",
+      "ref": "refs/heads/dot/multipart-optional-bag-entry-20261108"
+    },
+    {
+      "commit": "b87768dbd50b0114f6a4c63446f1d4d6b4a9141f",
+      "ref": "refs/heads/dot/multipart-reply-service-20261108"
+    },
+    {
+      "commit": "c5b5903423690f021bd0f9f631d3b0c30e0786d7",
+      "ref": "refs/heads/dot/multipart-request-codec-20261108"
+    },
+    {
+      "commit": "c60a5c20aa6e83962f410e95125551d06979405c",
+      "ref": "refs/heads/dot/multipart-route-audit-20261108"
+    },
+    {
+      "commit": "92b9650d3c2206d554ae492adfc6fce4638a6983",
+      "ref": "refs/heads/dot/multipart-selected-join-20261108"
+    },
+    {
+      "commit": "fb4ddc3ca295268cea90eefc05a6291a468e91c9",
+      "ref": "refs/heads/dot/multipart-selected-tcp-route-20261108"
+    },
+    {
+      "commit": "018681604b24b9faff6ef6c738cb4f42190fdc0c",
+      "ref": "refs/heads/dot/multipart-service-entry-20261108"
+    },
+    {
+      "commit": "50442e2338250a16c36d5f380b0689427d9e451c",
+      "ref": "refs/heads/dot/multipart-source-bag-ui-20261108"
+    },
+    {
+      "commit": "b71a7e3afb4fe5c1456bd4a3f961b36d5402d3dc",
+      "ref": "refs/heads/dot/multipart-source-claim-20261108"
+    },
+    {
+      "commit": "1c1ff23b45282a34034dc3010d3575de4b5a44f3",
+      "ref": "refs/heads/dot/multipart-store-schema15-20261108"
+    },
+    {
+      "commit": "e03e938413c1062c15ac3b440ac375c88d9642c8",
+      "ref": "refs/heads/dot/multipart-worldsave-selector-20261108"
+    },
+    {
+      "commit": "c0ab246c208c9299df6a92a4936b097af0d987a3",
+      "ref": "refs/heads/dot/npc-skill-slot-audit-20261108"
+    },
+    {
+      "commit": "cfe55b5e7a2839884f6bfe95e8a86d80c79a904e",
+      "ref": "refs/heads/dot/original-equipment-reader-20261108"
+    },
+    {
+      "commit": "9a0f94aeb2a87bb30459f3c415c4c6ad98f66ae1",
+      "ref": "refs/heads/dot/original-equipment-slots-20261108"
+    },
+    {
+      "commit": "396d83f5a0a16804f652400908e2aaa61e90350f",
+      "ref": "refs/heads/dot/rebind-auth-read-selection-20261108"
+    },
+    {
+      "commit": "3b8e8974b61d0cd6a27d430bff12aeb14e5a5d04",
+      "ref": "refs/heads/dot/rebind-authoritative-movement-20261108"
+    },
+    {
+      "commit": "430fd1a5f7a8b6f0ad0be8f0b72ddf1eaa2ad54a",
+      "ref": "refs/heads/dot/rebind-dialogue-lifetime-integration-20261108"
+    },
+    {
+      "commit": "4e4301ef2750d8e1e87744554adbcb67a298905a",
+      "ref": "refs/heads/dot/rebind-guide1268-client-20261108"
+    },
+    {
+      "commit": "86ff7dad3a9969d280ec0b14890aa493d8db23c1",
+      "ref": "refs/heads/dot/rebind-guide1269-client-20261108"
+    },
+    {
+      "commit": "f4ddb20d5aed057149d019d2e4c91bd4ea974305",
+      "ref": "refs/heads/dot/rebind-level-authority-20261108"
+    },
+    {
+      "commit": "41043d3fa8677d81e5fd4252a51b9c0369742fe9",
+      "ref": "refs/heads/dot/rebind-level-wire-20261108"
+    },
+    {
+      "commit": "658f5d3c581ca89a1d3a2258a73123cf631f8d51",
+      "ref": "refs/heads/dot/rebind-movement-wire-20261108"
+    },
+    {
+      "commit": "296aa4efb3f0af5b049a21f02c20c8735404cab6",
+      "ref": "refs/heads/dot/rebind-read-session-20261108"
+    },
+    {
+      "commit": "f688f4e2457676026c5b96771c77c2b599147073",
+      "ref": "refs/heads/dot/rebind-selected-read-tcp-20261108"
+    },
+    {
+      "commit": "fd59e7c090c1db4e5f16fa705f1952978b87c744",
+      "ref": "refs/heads/dot/rebind-source-task-ui-20261108"
+    },
+    {
+      "commit": "fd10675d85b467e16c28a121ed7db3c1d1e9baec",
+      "ref": "refs/heads/dot/rebind-submit-client-20261108"
+    },
+    {
+      "commit": "ea2e7ef8a8e4b4ffa75b8dd751df62078c5290fc",
+      "ref": "refs/heads/dot/rebind-task-channel-transfer-20261108"
+    },
+    {
+      "commit": "94584e41068873ce9ff79b5581398dead7c28fe8",
+      "ref": "refs/heads/dot/rebind-task-map-tls-20261108"
+    },
+    {
+      "commit": "3a596d29d6cb376dc3befbaa822c76d177585a6d",
+      "ref": "refs/heads/dot/rebind-task-session-lifetime-20261108"
+    },
+    {
+      "commit": "9e3cd372d40aea04779abcf8b92d5b9f67bdfdc6",
+      "ref": "refs/heads/dot/rebind-task-tls-intent-20261108"
+    },
+    {
+      "commit": "c00e6eedd001d8d5be057a0ed38b07e0f2ba8c44",
+      "ref": "refs/heads/dot/rebind-tls-lobby-client-20261108"
+    },
+    {
+      "commit": "137138528e7572a8b90172ee632982c82d642809",
+      "ref": "refs/heads/dot/rebind-tls-selection-20261108"
+    },
+    {
+      "commit": "c69be71270b9768f6543fefd3cd0fe0bf8837302",
+      "ref": "refs/heads/dot/rebind-unified-dispatch-20261108"
+    },
+    {
+      "commit": "987fa84d9ad43d2de3bda0e45650901dd34f96b6",
+      "ref": "refs/heads/dot/rebind-visit-client-20261108"
+    },
+    {
+      "commit": "3d0a791d687d4ed07aae54f539111b62659f6c0e",
+      "ref": "refs/heads/dot/starter-pendant-reward-preconditions-20261108"
+    },
+    {
+      "commit": "eb039c5cf2f76dd878f47ede4bb89b011de8541b",
+      "ref": "refs/heads/dot/starter-pendant-source-binding-20261108"
+    },
+    {
+      "commit": "18f18ff7847704dbdf72500c4bf39e3cd1df305b",
+      "ref": "refs/heads/dot/starter-weapon-source-condition-20261108"
+    },
+    {
+      "commit": "bbb04a029167043b37db968702c4962be6baf4cf",
+      "ref": "refs/heads/dot/training-equipment-bound-command-20261108"
+    },
+    {
+      "commit": "b45b80ecef819f7638a8df20fdc9bc3699b48656",
+      "ref": "refs/heads/dot/training-equipment-source-binding-20261108"
+    },
+    {
+      "commit": "3c429a0b11d2838ebbaea1d74b1027b022af2ff0",
+      "ref": "refs/heads/dot/training-equipment-store-fence-20261108"
+    },
+    {
+      "commit": "027db54fe86ca4e8f3a8692039dd02c29ae7a121",
+      "ref": "refs/heads/guide-task-dialogue-keyboard-20261108"
+    },
+    {
+      "commit": "d4d889b7aec632fd6d8f932ebe5ea1b45fed2aeb",
+      "ref": "refs/heads/guide-task-expiry-reinspection-20261108"
+    },
+    {
+      "commit": "75a2bc881314d73ed55e370df1f56baa61c5c7f5",
+      "ref": "refs/heads/kill-task-expiry-reinspection-20261108"
+    },
+    {
+      "commit": "9681f2f646d55ed0676a0e344e463a7368a228b7",
+      "ref": "refs/heads/kill-task-source-prelude-20261108"
+    },
+    {
+      "commit": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+      "ref": "refs/heads/main"
+    },
+    {
+      "commit": "c21bfdb10305351804fc9ba4b035e36765cff1c3",
+      "ref": "refs/heads/npc-journal-keyboard-20261108"
+    },
+    {
+      "commit": "922a39cf7e4a4946619df94e82fce095b3704964",
+      "ref": "refs/heads/npc-journal-selection-20261108"
+    },
+    {
+      "commit": "a0c79dfcf236f72109bc7b8172616b34408c9b6d",
+      "ref": "refs/heads/npc-option-label-bounds-20261108"
+    },
+    {
+      "commit": "b5552e249bd1d3567fb08050971603b600c3a5ff",
+      "ref": "refs/heads/npc-read-keyboard-20261108"
+    },
+    {
+      "commit": "2046339c32434346b0aa48cd4847fc44b54f963b",
+      "ref": "refs/heads/npc-read-text-keyboard-20261108"
+    },
+    {
+      "commit": "562dfaa970f76a6a1228bd33e6f95f5a580ab985",
+      "ref": "refs/heads/ordinary-task-dialogue-keyboard-20261108"
+    },
+    {
+      "commit": "3853e5cbdbb947ac28f5b9a61049e75a89686395",
+      "ref": "refs/heads/quest-journal-detail-position-20261108"
+    },
+    {
+      "commit": "d236c8392c7942a687f5837ab15402bc399cb6ef",
+      "ref": "refs/heads/quest-journal-keyboard-reading-20261108"
+    },
+    {
+      "commit": "1b61e1f42e66d410ecb95ca263241a3202ed85e0",
+      "ref": "refs/heads/quest-journal-status-list-20261108"
+    },
+    {
+      "commit": "c1e8f39f24e65ac47fa0a04ac43e7242fc2cf0d6",
+      "ref": "refs/heads/source-task-form-keyboard-20261108"
+    },
+    {
+      "commit": "a418b2cffa97d7bb188218cadce4e668a0519d0e",
+      "ref": "refs/heads/talk-task-source-prelude-20261108"
+    },
+    {
+      "commit": "ffaaf849ce3d36a26e594a59a7a95ed3b23ee9b0",
+      "ref": "refs/heads/task-attack-observation-fix-20261108"
+    },
+    {
+      "commit": "3edb25e3ebea1c1eb91cffffe5d5c1588f5bbf7b",
+      "ref": "refs/heads/task-career3-normal-factory-20261108"
+    },
+    {
+      "commit": "c41e019aea600fcc7670ef4fcdc409e26b32c338",
+      "ref": "refs/heads/task-career3-wire-recovery-20261108"
+    },
+    {
+      "commit": "01f06ffae7fa37e971b1acf814fab12f9e213def",
+      "ref": "refs/heads/task-combined-equipment-cas-20261108"
+    },
+    {
+      "commit": "f6cb9d6f6ecbe204b4d38762c49c3e3344ef81f4",
+      "ref": "refs/heads/task-combined-guide-root-journal-20261108"
+    },
+    {
+      "commit": "beeaad33b282ca2f94f9af6c54fed10e0cf6bc71",
+      "ref": "refs/heads/task-combined-guide-submit-ledger-20261108"
+    },
+    {
+      "commit": "bb88f57e5c61f03e56fa6985a2129e47b021a25e",
+      "ref": "refs/heads/task-combined-guide1268-accept-20261108"
+    },
+    {
+      "commit": "019fc48d3706819d4106b3263eb138dd86d450fe",
+      "ref": "refs/heads/task-combined-guide1268-submit-20261108"
+    },
+    {
+      "commit": "339242603617ff4727f458fe1640de0e0c57f103",
+      "ref": "refs/heads/task-combined-guide1268-visit-20261108"
+    },
+    {
+      "commit": "d2bfa0d9f8db58b3df41fca21abc89493895ffd2",
+      "ref": "refs/heads/task-combined-guide1269-accept-20261108"
+    },
+    {
+      "commit": "bbb5837ebd6148707976e43340c43abaee6b617a",
+      "ref": "refs/heads/task-combined-guide1269-submit-20261108"
+    },
+    {
+      "commit": "a4832c2e05cd2197cfd5126ddfa588d7fe292262",
+      "ref": "refs/heads/task-combined-guide1269-visit-20261108"
+    },
+    {
+      "commit": "ea621c989be3f11f0043bae3e6107ac799008fb5",
+      "ref": "refs/heads/task-combined-profile-bootstrap-20261108"
+    },
+    {
+      "commit": "e329c589d61e81915668af6bda16d4530eecf2fc",
+      "ref": "refs/heads/task-deferred-kill-store-review-20261108"
+    },
+    {
+      "commit": "3a534ffbdf73ff0f206523ef22e2a49142276907",
+      "ref": "refs/heads/task-expired-action-reinspection-20261108"
+    },
+    {
+      "commit": "73c1e85123ea2af4c13ec2b9d9fc26218b3b992f",
+      "ref": "refs/heads/task-guide-active-rebind-faults-20261108"
+    },
+    {
+      "commit": "096ceb1500bfed4a74ef55d6182028ba19e39551",
+      "ref": "refs/heads/task-guide-authoritative-contact-20261108"
+    },
+    {
+      "commit": "1fa2ff792814873b20c2f79504b0a46fc3ecf686",
+      "ref": "refs/heads/task-guide-cancel-capabilities-20261108"
+    },
+    {
+      "commit": "cd5f1d6da45366f3c263ab667eaa29920ae84bbe",
+      "ref": "refs/heads/task-guide-chain-cold-submission-20261108"
+    },
+    {
+      "commit": "e1156f429a2915d3d390c761b58e6e5444933c4e",
+      "ref": "refs/heads/task-guide-chain-rebind-20261108"
+    },
+    {
+      "commit": "a5d52deeaf8b21574a94bb4a1a09608d6db997e4",
+      "ref": "refs/heads/task-guide-contact-root-cas-20261108"
+    },
+    {
+      "commit": "906f1363741ccea8f58a878c63ca4450bb17671d",
+      "ref": "refs/heads/task-guide-dialogue-controls-20261108"
+    },
+    {
+      "commit": "7cf2782238fb321ca899d2b618aaa015a9cd361e",
+      "ref": "refs/heads/task-guide-execution-factory-20261108"
+    },
+    {
+      "commit": "3658d887998e8fee2c88ccd764a0b6c9d34d7aa9",
+      "ref": "refs/heads/task-guide-explicit-service-restore-20261108"
+    },
+    {
+      "commit": "1199277e0f82f9500fdac7dfce7a6713671094d4",
+      "ref": "refs/heads/task-guide-lobby-restore-ui-20261108"
+    },
+    {
+      "commit": "b34e24654c0c5d9e4daabd4e1639c99eee1fb7a4",
+      "ref": "refs/heads/task-guide-map-entry-service-20261108"
+    },
+    {
+      "commit": "035354cd63256178f44771a8ca1ca12ecf7e2fc7",
+      "ref": "refs/heads/task-guide-network-requests-20261108"
+    },
+    {
+      "commit": "03148f4343d2f3fa359d6d3172f1ded4d8ee3f04",
+      "ref": "refs/heads/task-guide-network-restore-20261108"
+    },
+    {
+      "commit": "4b42c363dce37e7a7b6304a65759aab90ec1d8e4",
+      "ref": "refs/heads/task-guide-network-state-20261108"
+    },
+    {
+      "commit": "105eeca24d34448e187a254f8cc1bf63c4b52e94",
+      "ref": "refs/heads/task-guide-network-submit-20261108"
+    },
+    {
+      "commit": "a4c15acb8283fb0cae960c31c446cf0ad6cd7c2e",
+      "ref": "refs/heads/task-guide-network-visit-20261108"
+    },
+    {
+      "commit": "8641dee28f9d9e4773f05372ce0087b962e9e602",
+      "ref": "refs/heads/task-guide-rebind-profile-20261108"
+    },
+    {
+      "commit": "db291b95e3a7a178f1ddc19b43733ed7877e8c6e",
+      "ref": "refs/heads/task-guide-restore-client-20261108"
+    },
+    {
+      "commit": "c77170c3d7f434b502a56171d00a2f15f61c9114",
+      "ref": "refs/heads/task-guide-restore-ui-20261108"
+    },
+    {
+      "commit": "b61a70d04849d0d15373a5b64d14320165c80182",
+      "ref": "refs/heads/task-guide-unified-actions-20261108"
+    },
+    {
+      "commit": "a068f73a95fa830d5f503f02ab11266d9325eda3",
+      "ref": "refs/heads/task-guide-unified-ui-exchange-20261108"
+    },
+    {
+      "commit": "aef3904dc1068f3e1de5aa7451324fe186621dac",
+      "ref": "refs/heads/task-guide1267-authoritative-cold-visit-20261108"
+    },
+    {
+      "commit": "f9da0b16376edf5e73f51f8a9815677d726092fd",
+      "ref": "refs/heads/task-guide1267-authoritative-genesis-20261108"
+    },
+    {
+      "commit": "a7aa4bd1d1139ec80caaa4b57c1776c95fec90af",
+      "ref": "refs/heads/task-guide1267-committed-history-20261108"
+    },
+    {
+      "commit": "f30cffaa9f2f1e7f7583415df090fbb0915aa50f",
+      "ref": "refs/heads/task-guide1267-core-admission-20261108"
+    },
+    {
+      "commit": "bb60d26b8ef6dc5903db0ea2a7770c1a89983f39",
+      "ref": "refs/heads/task-guide1267-entered-world-genesis-20261108"
+    },
+    {
+      "commit": "fd6418e5dcc35c4efaa6218962417d0f5db3f9ec",
+      "ref": "refs/heads/task-guide1267-host-source-binding-20261108"
+    },
+    {
+      "commit": "b392e1d25e0eb3c2b82879f5182ce078f2996a60",
+      "ref": "refs/heads/task-guide1267-level-up-accept-20261108"
+    },
+    {
+      "commit": "a8a8e535622b9dbf4134466b361a550dd7b0043f",
+      "ref": "refs/heads/task-guide1267-level-up-visit-20261108"
+    },
+    {
+      "commit": "f43e9903ac94adf9cc47f65da4cf9a63fd86eb9b",
+      "ref": "refs/heads/task-guide1267-live-owner-resume-20261108"
+    },
+    {
+      "commit": "aec8cd2d0a02c9ff83b9ca9f11d57eedfc1d28d9",
+      "ref": "refs/heads/task-guide1267-prepared-store-20261108"
+    },
+    {
+      "commit": "5bb2ef3fe17814f982f8432d624060c20770dcb9",
+      "ref": "refs/heads/task-guide1267-real-landmark-visit-20261108"
+    },
+    {
+      "commit": "06e85ef107810424174d9240b9b32b2034d434f5",
+      "ref": "refs/heads/task-guide1267-real-level-accept-20261108"
+    },
+    {
+      "commit": "b9137a4b86d72dc08c6ab09298e144396c3e2d40",
+      "ref": "refs/heads/task-guide1267-source-review-20261108"
+    },
+    {
+      "commit": "19645ac7c3d783a9ae34ba5ab00bd403499ec12a",
+      "ref": "refs/heads/task-guide1268-level-up-visit-20261108"
+    },
+    {
+      "commit": "f2fb2a84e24d525550ac019594b001dc3d9a07f5",
+      "ref": "refs/heads/task-guide1268-network-20261108"
+    },
+    {
+      "commit": "e70fbaf9c2348018790a5b5e03236a855ef08f47",
+      "ref": "refs/heads/task-guide1269-level-up-visit-20261108"
+    },
+    {
+      "commit": "54bcebc90f810cc52b446d2c51afeddee53f1c23",
+      "ref": "refs/heads/task-guide1269-network-20261108"
+    },
+    {
+      "commit": "181e7d587ac163eb619f836c31e8df650ee1d54f",
+      "ref": "refs/heads/task-kill-cold-recovery-20261108"
+    },
+    {
+      "commit": "21d2ba57e73599e35a93f0010817cc488fad2423",
+      "ref": "refs/heads/task-kill-reconnect-submission-20261108"
+    },
+    {
+      "commit": "e615fa45fb399395c420b1e37ca4a11a3452c4d6",
+      "ref": "refs/heads/task-pendant266-contact-source-20261108"
+    },
+    {
+      "commit": "5d26d0f6d883ec27569e293effe0b8b737bf4fb8",
+      "ref": "refs/heads/task-pendant266-event-lua-fallback-20261108"
+    },
+    {
+      "commit": "1945579b384f8ed2a0f70dfcdd402ef3a85f7e50",
+      "ref": "refs/heads/task-pendant266-isolate-route-audit-20261108"
+    },
+    {
+      "commit": "d6fe71f8e91d5616e247291877e32323444e880a",
+      "ref": "refs/heads/task-pendant266-native-event-boundary-20261108"
+    },
+    {
+      "commit": "56c77cb8df9d788286ae89a1df5572548533b814",
+      "ref": "refs/heads/task-pendant266-source-contract-20261108"
+    },
+    {
+      "commit": "f42439b877cce868cad7b80aae60df3d6fe41d87",
+      "ref": "refs/heads/task-store-continuity-verification-20261108"
+    },
+    {
+      "commit": "1c306b1196562c5f5caac01ca0712b0a7d38479f",
+      "ref": "refs/heads/task-talk1207-journal-navigation-20261108"
+    }
+  ]
+}

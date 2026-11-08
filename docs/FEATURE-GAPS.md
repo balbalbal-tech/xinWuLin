@@ -25,3 +25,7 @@
 ## 已发布但未入main的相关候选
 
 远端独立分支 `cloud/map-unverified-portal-status-20261108` 已发布 [1c83f7ec7903c775f8dde4896f3d2f0acef96b4f](https://github.com/balbalbal-tech/xinWuLin/commit/1c83f7ec7903c775f8dde4896f3d2f0acef96b4f)，区分未核验入口与已确认不可用的文字提示，并将AvailabilityKnown传给行标签/tooltip。已读取其源码和报告；报告记载40项C#断言、4项静态绑定检查，不含Client/Godot/Host验收。本轮未重跑这些测试，也未合并该候选。上述main快照缺口不能解释为全项目尚无此实现；下一步是集成后核验，而非重复开发同一反馈。
+
+## 普通技能入口与来源配置
+
+[普通技能可达审计](ordinary-skill-entry-audit-20261108/README.md)区分已嵌入的2895行来源配置、旧模式已有生活技能页、普通入口实际Attack目标请求。普通wire无SkillId/SkillLevel，不能用配置数量宣称技能体系完成。当前普通伤害已有有界来源算术和NEW输入，按钮“没有原版公式”的提示需要收窄；这不是新增学习授权。已对314个非隔离发布head的五条精确路径查重，未见不同版本，但不排除其他路径/模式或后续提交。
