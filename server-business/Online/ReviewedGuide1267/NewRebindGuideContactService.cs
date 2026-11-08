@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using Jianxia2.Shared.ConfiguredWorld;
 using Jianxia2.BusinessHost.SourceItems;
 using XinWuLin.All31ManualLevel.Persistence;
 using G=XinWuLin.GenericNewQuest;
@@ -56,6 +57,24 @@ internal sealed class NewRebindGuideContactService:IDisposable
  {lock(map.Gate)map.WithCurrent((store,lease,journal,root)=>{Request(id,revision,hash,root);world.Cancel();var source=binding.Require(1269);if(entityId!=source.Verifier.Identity.EntityId)throw new InvalidOperationException("rebind_submit_selected_entity");world.Begin(1269,false,source.Verifier.Identity);return true;});}
  internal G.OperationResult Submit1269(long id,long revision,string hash)
  {lock(map.Gate)return map.WithCurrent((store,lease,journal,root)=>{Request(id,revision,hash,root);var ticket=world.Run(()=>store.PrepareReviewedGuide1269Submit(lease,root));try{return world.Run(()=>store.ConfirmReviewedGuide1267(lease,root,ticket));}finally{world.Cancel();}});}
+ internal NewRebindGuideTaskState[] InspectTasks(long id,long revision,string hash)
+ {
+  lock(map.Gate)return map.WithCurrent((store,lease,journal,root)=>{
+   Request(id,revision,hash,root);
+   // Owner bindings change only the world fence; append-only business state and
+   // reward receipts remain in the last committed business transaction.
+   var entries=root.ReviewedGuides1267!.Transactions;
+   var state=entries.Length==0?null:entries[^1].Transaction.After;
+   return new uint[]{1267,1268,1269}.Select(q=>{
+    var source=binding.Require(q);var task=state?.Quests.SingleOrDefault(t=>t.QuestId==q);
+    if(task is null)return new NewRebindGuideTaskState(q,source.Quest.SourceSha256,source.Title,NewRebindGuidePhase.NotStarted,0,"","");
+    var receipt=state!.Rewards.SingleOrDefault(r=>r.QuestId==q);
+    if(task.SourceSha256!=source.Quest.SourceSha256||receipt is not null&&(receipt.InstanceId!=task.InstanceId||receipt.SourceSha256!=task.SourceSha256))throw new InvalidDataException("rebind_task_display_source");
+    var phase=task.Phase switch{G.QuestPhase.Active=>NewRebindGuidePhase.Active,G.QuestPhase.Ready=>NewRebindGuidePhase.Ready,G.QuestPhase.Completed=>NewRebindGuidePhase.Completed,_=>throw new InvalidDataException("rebind_task_display_phase")};
+    return new NewRebindGuideTaskState(q,task.SourceSha256,source.Title,phase,task.Progress,task.InstanceId,receipt?.ReceiptId??"");
+   }).ToArray();
+  });
+ }
  internal void Cancel(long id,long revision,string hash){lock(map.Gate)map.WithCurrent((store,lease,journal,root)=>{Request(id,revision,hash,root);world.Cancel();return true;});}
  public void Dispose(){lock(map.Gate){closed=true;world.Dispose();}}
 }
