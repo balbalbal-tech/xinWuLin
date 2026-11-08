@@ -44,3 +44,22 @@ No full Client build, scene, pixel, Host transaction, Windows launch or broad
 regression suite ran. This slice builds on the separately committed original
 armor descriptions, but does not include the unsubmitted bulk-unequip UI change.
 No protected operation was retried or guard limit relaxed.
+
+## Follow-up: configured equipment body refusal
+
+The exact `combat_test_item_alias_body_unsupported` code now explains that the
+NEW visual adaptation does not support the current character. It explicitly
+does not claim an original gender or faction restriction. The source is
+`server-business/Online/CombatTestItems/ConfiguredEquipmentBodyPolicy.cs`:
+configured visual aliases check the admitted profile/body and SupportedBodies.
+The inventory projection gives this reason priority over the usual level or
+bag-space reason. No client inference of the character's gender, class or best
+replacement is added, and the server refusal remains in force.
+
+The expanded **99-assertion** component suite passed against all modified
+production code: exit 0, no bounded failure, 7.78 seconds, peak group RSS 672272
+KiB and process RSS 521232 KiB, with exactly the same guard limits. New cases
+cover passing level without bypassing the body refusal, unknown item names,
+priority over a full-bag explanation and exact-code matching. The earlier
+historical catalog-test failure and the unrun full Client/UI checks above
+remain limitations; they are not relabeled as passes by this follow-up.

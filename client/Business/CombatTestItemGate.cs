@@ -67,6 +67,8 @@ internal static class CombatTestItemGate
     {
         switch(item.UnavailableCode)
         {
+            case "combat_test_item_alias_body_unsupported":
+                return "这件装备的 NEW 外观适配尚不支持当前角色，暂不可操作；不代表原版性别或门派限制。";
             case "combat_test_item_actor_dead":
                 return "角色生命状态仍待服务端确认，请重新核验。";
             case "combat_test_item_bag_full":

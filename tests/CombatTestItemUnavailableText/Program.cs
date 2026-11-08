@@ -30,4 +30,12 @@ var full=state with{InventoryFreeCells=0,Items=Enumerable.Range(0,64).Select(i=>
 Check(!CombatTestItemGate.TryIntent(full,1,1,"unequip",0,out _,out var fullReason)&&fullReason.Contains("腾出一格"),"full_bag_exact_instruction");
 var ready=potion with{CanUse=true,UnavailableCode="",CooldownUntilUnixMs=0};
 Check(CombatTestItemGate.TryIntent(state with{Items=[ready]},1,1,"use-potion",0,out var allowed,out var emptyReason)&&allowed.Action=="use-potion"&&emptyReason=="","allowed_path_unchanged");
+var aliasRejected=equipment with{UnavailableCode="combat_test_item_alias_body_unsupported"};
+string aliasText=Refusal(aliasRejected);
+Check(aliasText.Contains("NEW 外观适配")&&aliasText.Contains("尚不支持当前角色")&&aliasText.Contains("不代表原版性别或门派限制"),"alias_refusal_not_invented_original_rule");
+Check(Refusal(aliasRejected,basis:state with{Level=60})==aliasText,"passing_level_does_not_bypass_body_refusal");
+Check(Refusal(aliasRejected with{Name="unknown configured item",Particular=99999})==aliasText,"does_not_guess_gender_from_item_name");
+var aliasWorn=worn with{UnavailableCode=aliasRejected.UnavailableCode};
+Check(!CombatTestItemGate.TryIntent(full with{Items=full.Items.Where(i=>i.InstanceId!=1).Append(aliasWorn).ToArray()},1,1,"unequip",0,out var deniedBody,out var bodyReason)&&deniedBody is null&&bodyReason==aliasText,"server_body_reason_keeps_priority_over_local_bag_full");
+Check(Refusal(equipment with{UnavailableCode="combat_test_item_alias_body_unsupported_future"})=="combat_test_item_alias_body_unsupported_future","only_exact_known_alias_code_translated");
 Console.WriteLine($"COMBAT_TEST_ITEM_UNAVAILABLE_TEXT PASS {checks}");
