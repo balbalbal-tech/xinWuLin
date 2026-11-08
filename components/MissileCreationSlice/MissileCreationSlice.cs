@@ -6,7 +6,7 @@ public readonly record struct CreationResult(CreationBoundary Boundary,int Candi
 
 /// <summary>NEW single-world, alias-key0 creation composition from owned snapshots.
 /// Coordinate conversion/region readiness are observations, not inferred authority.</summary>
-public sealed class MissileCreationSlice
+public sealed partial class MissileCreationSlice
 {
     private readonly MissileIndexOrder indices;
     private readonly MissileRegionMembership membership;

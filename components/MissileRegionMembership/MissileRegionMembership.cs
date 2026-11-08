@@ -68,6 +68,14 @@ public sealed class MissileRegionMembership
         }
         return MissileMigrationOutcome.Migrated;
     }
+    // Finite canonical domain of 6cf252; preflight precedes actual node mutation.
+    public void DetachOwned(int index,int region)
+    {
+        Slot s=slots[index];Region r=regions[region];
+        if(s.Count!=1||s.Region!=region||!ReferenceEquals(s.Node.ManagedOwner,r.List))
+            throw new InvalidOperationException("Canonical attached owner required");
+        s.Node.Recovered_UnlinkAt4f2344();s.Count=unchecked(s.Count-1);s.Region=null;
+    }
     public MissileMembershipSnapshot Inspect(int index)
     {var s=slots[index];return new(s.Index,s.Count,s.Region);}
     public int[] Members(int region)=>regions[region].List.ManagedCopyMembers()
