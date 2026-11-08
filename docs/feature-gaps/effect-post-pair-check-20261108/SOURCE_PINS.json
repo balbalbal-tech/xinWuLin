@@ -1,0 +1,26 @@
+{
+  "scope": "Static sequential receiver/source attribute2 checks and event selection after effect calls; no death transition or event execution claim",
+  "source_provenance": "../missile-region-20261108/SOURCE_PINS.json",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x5b5dfc",
+      "end_exclusive": "0x5b6276",
+      "file_offset": "0x1b5dfc",
+      "bytes": 1146,
+      "sha256": "860021779811a6f950560aa3ad48a8b6c643d024438314d69646e042314657ed",
+      "fde_verified": true,
+      "evidence": "docs/reverse/gs-ai/phase2/payload/evidence/5b5dfc.asm"
+    },
+    {
+      "entry": "0x4b9eee",
+      "end_exclusive": "0x4b9f07",
+      "file_offset": "0xb9eee",
+      "bytes": 25,
+      "sha256": "b8ceebe53189398827fd4d21d93fad7faea2d1bc6d2aa5680005a14a716897f8",
+      "fde_verified": true,
+      "evidence": "docs/feature-gaps/effect-post-pair-check-20261108/4b9eee.asm"
+    }
+  ],
+  "status": "PASS"
+}
