@@ -1,0 +1,81 @@
+{"stage": "/workspace/scratch/82170c2f696a/guide-dialogue-native-source-20261108", "status": "GENERATED_ACTUAL_SOURCE_FIXTURE_NO_DEFAULT_REGISTRATION"}
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/guide-dialogue-native-source-20261108/NativeDialogue.csproj (in 290 ms).
+  2 of 3 projects are up-to-date for restore.
+  GenericQuestCore -> /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/server-business/GenericQuestCore/core/bin/Debug/net8.0/GenericNewQuestCore.dll
+  Store -> /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/tests/MultiPartStoreSchema/Store/bin/Debug/net8.0/All31ManualLevelAggregate.dll
+  NativeDialogue -> /workspace/scratch/82170c2f696a/guide-dialogue-native-source-20261108/.godot/mono/temp/bin/Debug/Jianxia2.BusinessHost.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.45
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 old16 map identity cannot authorize18
+PASS 2 client-like displaced pose cannot enter
+PASS 3 wrong connection cannot consume execution selection
+PASS 4 wrong stream preserves root and no lease
+PASS 5 real selected MapJournal enters source spawn
+PASS 6 actual client adopts TLS ready identity
+PASS 7 actual client verifies response and publishes current
+PASS 8 same route remains live
+PASS 9 client1269 cannot skip authoritative1268 prerequisite
+PASS 10 actual client verifies response and publishes current
+PASS 11 same route remains live
+PASS 12 client1268 cannot skip authoritative1267 prerequisite
+PASS 13 actual client verifies response and publishes current
+PASS 14 same route remains live
+PASS 15 level1 network request cannot create Genesis
+PASS 16 old v2 wire version explicitly rejected
+PASS 17 old v1 wire version explicitly rejected
+PASS 18 duplicate JSON field denied
+PASS 19 unknown client pose denied
+PASS 20 unused reward-like entity on Accept denied
+PASS 21 missing canonical field denied
+PASS 22 native timed position CAS
+PASS 23 actual client verifies response and publishes current
+PASS 24 same route remains live
+PASS 25 explicit cancel response refreshes server movement root without retry
+PASS 26 real root1207 Accept
+PASS 27 native timed position CAS
+PASS 28 actual client verifies response and publishes current
+PASS 29 same route remains live
+PASS 30 explicit cancel response refreshes server movement root without retry
+PASS 31 original1207 complete source dialogue pages available
+PASS 32 real root1207 Talk
+PASS 33 real root1207 Submit
+PASS 34 actual manual level2
+PASS 35 actual manual level3
+PASS 36 actual70 earned30 spent
+PASS 37 actual client verifies response and publishes current
+PASS 38 same route remains live
+PASS 39 actual level3 far network contact rejected
+PASS 40 native timed position CAS
+PASS 41 actual client verifies response and publishes current
+PASS 42 same route remains live
+PASS 43 explicit cancel response refreshes server movement root without retry
+PASS 44 actual client verifies response and publishes current
+PASS 45 same route remains live
+PASS 46 wrong selected entity rejected
+PASS 47 dialogue Begin uses same real reader
+PASS 48 dialogue original pages open
+PASS 49 dialogue Close uses real Cancel
+PASS 50 closed old page cannot ACK
+PASS 51 dialogue Begin uses same real reader
+PASS 52 dialogue explicit reopen
+PASS 53 another same-root reply retires old display
+PASS 54 dialogue Begin uses same real reader
+PASS 55 explicit Begin after other intent
+PASS 56 queued stale ACK is definitely unsent
+PASS 57 dialogue Begin uses same real reader
+PASS 58 client remains usable after unsent stale intent
+PASS 59 dialogue exact original page
+PASS 60 forged copied display cannot send
+System.Exception: pending original control cannot double-send
+   at Probe.<>c__DisplayClass4_0.<Run>g__Check|0(String n, Boolean b) in /workspace/scratch/82170c2f696a/guide-dialogue-native-source-20261108/Probe.cs:line 18
+   at Probe.<>c__DisplayClass4_0.<<Run>g__Dialogue|10>d.MoveNext() in /workspace/scratch/82170c2f696a/guide-dialogue-native-source-20261108/Probe.cs:line 61
+--- End of stack trace from previous location ---
+   at Probe.Run(String[] args) in /workspace/scratch/82170c2f696a/guide-dialogue-native-source-20261108/Probe.cs:line 85
+   at Probe._Ready() in /workspace/scratch/82170c2f696a/guide-dialogue-native-source-20261108/Probe.cs:line 10

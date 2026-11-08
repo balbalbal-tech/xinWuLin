@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 57.19,
+  "peak_group_rss_kib": 714956,
+  "peak_process_rss_kib": 713040,
+  "command": [
+    "bash",
+    "-c",
+    "python3 tests/RebindGuideDialogueNative/prepare.py /workspace/scratch/82170c2f696a/guide-dialogue-native-input-20261108 && bash tests/RebindGuideDialogueNative/run.sh \"$PWD\" /workspace/scratch/82170c2f696a/guide-dialogue-native-input-20261108 /workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0"
+  ]
+}
