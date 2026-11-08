@@ -11,7 +11,7 @@ public sealed partial class HeldEffectActivation
         Action<HeldEffectList,int> remove60c60c,Func<object?> resolveTarget5ffb94,Action<ActivationCall> apply70f8ae)
     {
         if(replacementArgument!=0)throw new NotSupportedException("NEW only the native fifth-argument-zero branch is recovered.");
-        if(busy||Faulted||record.Owned||record.SourceCaptureFaulted||record.ConstructionFaulted||record.TemporaryReleased||(uint)destination>=3)
+        if(busy||Faulted||record.Owned||record.SourceCaptureFaulted||record.ConstructionFaulted||record.TemporaryReleased||record.RetiredByMutexRemoval||(uint)destination>=3)
             throw new InvalidOperationException("NEW valid unpublished record and live non-reentrant owner required.");
         ArgumentNullException.ThrowIfNull(lookup4bb42e);ArgumentNullException.ThrowIfNull(identity4b9eca);
         ArgumentNullException.ThrowIfNull(enumerateMutex6c3d30);ArgumentNullException.ThrowIfNull(type5d7250);
