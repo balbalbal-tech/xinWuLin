@@ -1,0 +1,93 @@
+using System.Text.Json.Nodes;
+using XinWuLin.All31SourceMonsters;
+using XinWuLin.NewQuest1201.Persistence;
+using G=XinWuLin.GenericNewQuest;
+using XinWuLin.NewQuest1201;
+namespace XinWuLin.All31ManualLevel.Persistence;
+public sealed record ReviewedGuideRootEntry(long RootRevision,string BeforeRootSha256,G.QuestTransaction Transaction);
+public sealed partial class FreshCombatQuestStore
+{
+ static readonly Lazy<G.Deployment> CombinedReviewedDeployment=new(()=>{using var f=typeof(FreshCombatQuestStore).Assembly.GetManifestResourceStream("guide1267-admission.json")??throw Conflict("combined_review_resource");using var b=new MemoryStream();f.CopyTo(b);var bytes=b.ToArray();var d=G.Deployment.Load(bytes,G.Policy.HashText(System.Text.Encoding.UTF8.GetString(bytes)),G.ReviewedGuide1267Admission.RegistryIdentity);G.ReviewedGuide1267Admission.Require(d);if(d.Sha256!=CombinedGuideDeploymentSha256)throw Conflict("combined_review_resource_pin");return d;});
+ CombinedGuideSession? combinedSession;
+ public G.Aggregate AttachReviewedGuide1267(AggregateLease owner,CombatQuestSnapshot expected,G.ITrustedWorld world,G.IMonotonicClock clock)
+ {
+  lock(gate){RequireLease(owner);CheckExpected(expected);_=RequireGenericMapOwner(owner);if(!IsCombinedGuideEquipmentProfile||current.DerivedLevel<3||current.PlayerLife?.Hp is not >0||current.ReviewedGuides1267 is not{Revision:0}||combinedSession is not null)throw Conflict("combined_attach_fresh_level3");
+   var s=new CombinedGuideSession(this,owner,world);combinedSession=s;levelOperationBusy=true;
+   try{s.Core=new G.QuestEngine(CombinedReviewedDeployment.Value,s,s,clock,s);return s.Core.ReadAcknowledged();}catch{combinedSession=null;if(s.PublicationAttempted)IsFaulted=true;throw;}finally{levelOperationBusy=false;}}
+ }
+ public G.ContactEvidence PrepareReviewedGuide1267(AggregateLease owner,CombatQuestSnapshot expected)
+ {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{return s.Core!.Prepare(1267,G.ActionKind.Accept,CombinedReviewedDeployment.Value.Get(1267).Publishers.Single());}finally{levelOperationBusy=false;}}}
+ public G.OperationResult ConfirmReviewedGuide1267(AggregateLease owner,CombatQuestSnapshot expected,G.ContactEvidence cap)
+ {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{return s.Core!.Confirm(cap);}finally{levelOperationBusy=false;}}}
+ public G.GuideVisitCapability PrepareReviewedGuide1267Visit(AggregateLease owner,CombatQuestSnapshot expected)
+ {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{return s.Core!.PrepareGuideVisit(1267);}finally{levelOperationBusy=false;}}}
+ public G.OperationResult ConfirmReviewedGuide1267Visit(AggregateLease owner,CombatQuestSnapshot expected,G.GuideVisitCapability cap)
+ {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{return s.Core!.ConfirmGuideVisit(cap);}finally{levelOperationBusy=false;}}}
+ CombinedGuideSession RequireCombinedSession(AggregateLease owner,CombatQuestSnapshot expected)
+ {RequireLease(owner);CheckExpected(expected);_=RequireGenericMapOwner(owner);var s=combinedSession;if(s?.Core is null||!ReferenceEquals(s.Owner,owner))throw Conflict("combined_session_required");return s;}
+ static bool PublisherContact(CombatQuestSnapshot s)=>s.Position.MapId==1&&Math.Pow(s.Position.X-(-27.14739990234375),2)+Math.Pow(s.Position.Y,2)+Math.Pow(s.Position.Z-0.3445959985256195,2)<=2.25;
+ static void ValidateCombinedTransaction(CombatQuestSnapshot root,G.Aggregate? before,G.QuestTransaction tx,G.IGuideRootProofAuthority authority)
+ {
+  var d=CombinedReviewedDeployment.Value;var world=Projection(root);
+  if(root.DerivedLevel<3||root.PlayerLife?.Hp is not >0)throw Conflict("combined_real_level_life");
+  if(before is null)G.GuideOnly1267GenesisRecovery.Transaction(d,tx,world);
+  else if(before.Revision==0){if(!PublisherContact(root))throw Conflict("combined_actual_publisher_position");ValidateCombinedAccept(d,before,tx,world,root.StoreRevision);}
+  else if(before.Revision==1)G.GuideOnly1267VisitRecovery.Transaction(d,before,tx,GuideObservation(root),authority);
+  else throw Conflict("combined_no_submit_or_reward");
+ }
+ static void ValidateCombinedAccept(G.Deployment d,G.Aggregate before,G.QuestTransaction tx,G.WorldContext actual,long floor)
+ {
+  G.GuideOnly1267GenesisRecovery.Snapshot(d,before);var b=before.World;G.RecoveryRules.World(actual);
+  if(actual.CharacterId!=b.CharacterId||actual.Connection!=b.Connection||actual.Epoch<b.Epoch||actual.Epoch==b.Epoch&&(actual.MapId!=b.MapId||actual.PoseRevision<b.PoseRevision)||actual.Level!=b.Level||actual.Career!=b.Career||actual.Sect!=b.Sect||actual.Gender!=b.Gender||actual.Camp!=b.Camp)throw Conflict("combined_accept_actual_world_scope");
+  if(tx.Kind!="Accept"||tx.BeforeRevision!=0||tx.BeforeSha256!=G.Policy.Hash(before)||tx.AfterSha256!=G.Policy.Hash(tx.After)||tx.TransactionSha256!=G.Policy.Hash(tx with{TransactionSha256=""}))throw Conflict("combined_accept_original_hash_chain");
+  // Validation-only projection: actual is derived from the real pre-CAS root.
+  // The original transaction is checked above and is the only object persisted.
+  var projectedBefore=before with{World=actual};var projected=tx with{BeforeSha256=G.Policy.Hash(projectedBefore),TransactionSha256=""};projected=projected with{TransactionSha256=G.Policy.Hash(projected)};
+  G.GuideOnly1267AcceptRecovery.Transaction(d,projectedBefore,projected,actual,floor);
+ }
+ sealed class CombinedGuideSession(FreshCombatQuestStore store,AggregateLease owner,G.ITrustedWorld trusted):G.ITrustedWorld,G.IQuestJournal,G.IConfirmedDeathReader,G.IGuideRootProofAuthority
+ {
+  internal readonly AggregateLease Owner=owner;internal G.QuestEngine? Core;internal bool PublicationAttempted;
+  void Owned(){if(store.disposed||store.IsFaulted||!ReferenceEquals(store.activeLease,Owner)||!ReferenceEquals(store.combinedSession,this))throw Conflict("combined_owner_retired");_=store.RequireGenericMapOwner(Owner);}
+  public G.WorldContext Read(){Owned();var old=store.current;var w=trusted.Read();Owned();if(!ReferenceEquals(old,store.current)||w!=Projection(old))throw Conflict("combined_world_projection");return w;}
+  public bool IsContact(G.NpcIdentity npc){Owned();var old=store.current;bool contact=trusted.IsContact(npc);Owned();return ReferenceEquals(old,store.current)&&npc==CombinedReviewedDeployment.Value.Get(1267).Publishers.Single()&&PublisherContact(old)&&contact;}
+  public long LatestSequence{get{Owned();return store.current.StoreRevision;}}
+  public bool TryRead(object value,out G.ConfirmedDeath? death){death=null;return false;}
+  public G.GuideRootObservation ReadCurrent(){_=Read();return GuideObservation(store.current);}
+  public void RequireDirectPreviousRoot(G.GuideRootObservation o){if(o!=ReadCurrent())throw Conflict("combined_actual_observation");}
+  public void RequireActiveInstance(G.GuideRootObservation o,uint quest,string instance,string source,G.GuideSourceTarget target)
+  {RequireDirectPreviousRoot(o);var s=store.current.ReviewedGuides1267!.Transactions.Last().Transaction.After.Quests.Single();var q=CombinedReviewedDeployment.Value.Get(1267);if(quest!=1267||s.InstanceId!=instance||s.Phase!=G.QuestPhase.Active||s.Progress!=0||source!=q.SourceSha256||target!=q.Guide)throw Conflict("combined_actual_active_instance");}
+  public G.JournalAck Commit(G.QuestTransaction tx)
+  {
+   try{Owned();_=Read();var old=store.current;var partition=old.ReviewedGuides1267!;var before=partition.Transactions.IsEmpty?null:partition.Transactions[^1].Transaction.After;
+    if(before?.Revision==0&&!IsContact(CombinedReviewedDeployment.Value.Get(1267).Publishers.Single()))return new(G.CommitStatus.Rejected,"","");
+    ValidateCombinedTransaction(old,before,tx,this);var next=partition with{Revision=partition.Revision+1,Transactions=partition.Transactions.Add(new(old.StoreRevision+1,old.AggregateSha256,tx))};
+    PublicationAttempted=true;store.Commit(old.Position,old.Inventory,old.Quest,old.Combat,old.KillQuest,reviewedGuides1267:next);return new(G.CommitStatus.Applied,tx.TransactionSha256,tx.AfterSha256);
+   }catch(QuestStoreConflictException){return new(G.CommitStatus.Rejected,"","");}catch{store.IsFaulted=true;return new(G.CommitStatus.OutcomeUnknown,"","");}
+  }
+ }
+ sealed class CombinedHistoricalAuthority(CombatQuestSnapshot root,G.Aggregate before):G.IGuideRootProofAuthority
+ {
+  public G.GuideRootObservation ReadCurrent()=>GuideObservation(root);
+  public void RequireDirectPreviousRoot(G.GuideRootObservation o){if(o!=ReadCurrent())throw Conflict("combined_history_observation");}
+  public void RequireActiveInstance(G.GuideRootObservation o,uint q,string instance,string source,G.GuideSourceTarget target)
+  {RequireDirectPreviousRoot(o);var s=before.Quests.Single();var definition=CombinedReviewedDeployment.Value.Get(1267);if(q!=1267||s.InstanceId!=instance||s.Phase!=G.QuestPhase.Active||s.SourceSha256!=source||source!=definition.SourceSha256||target!=definition.Guide)throw Conflict("combined_history_active");}
+ }
+ static string CombinedPreserved(Aggregate a){var n=System.Text.Json.JsonSerializer.SerializeToNode(a,Json)!.AsObject();n.Remove("storeRevision");n.Remove("reviewedGuides1267");return G.Policy.Hash(n);}
+ static void ValidateCombinedHistory(string directory,Marker marker,PinnedPolicy policy,All31Registry registry,Func<byte[],CommitRecord,CombatQuestSnapshot>? decode)
+ {
+  if(marker.Profile!=CombinedGuideEquipmentProfile)return;if(decode is null)throw Conflict("combined_history_decoder_required");Aggregate? previousWire=null;CombatQuestSnapshot? previous=null;
+  var files=Directory.GetFiles(directory,"commit-*.json").Order(StringComparer.Ordinal);
+  foreach(string file in files)
+  {
+   var record=Parse<CommitRecord>(ReadFile(directory,Path.GetFileName(file),4096));var bytes=ReadFile(directory,record.AggregateFile,MaximumAggregateBytes);if(Codec.Hash(bytes)!=record.AggregateSha256)throw Conflict("combined_history_payload");var wire=Parse<Aggregate>(bytes);var now=decode(bytes,record);var p=now.ReviewedGuides1267!;
+   if(previous is null){if(p.Revision!=0)throw Conflict("combined_genesis_empty");}
+   else if(G.Policy.Hash(p)!=G.Policy.Hash(previous.ReviewedGuides1267))
+   {
+    var old=previous.ReviewedGuides1267!;if(p.Revision!=old.Revision+1||p.Transactions.Length!=old.Transactions.Length+1||G.Policy.Hash(p.Transactions.RemoveAt(p.Transactions.Length-1))!=G.Policy.Hash(old.Transactions)||CombinedPreserved(wire)!=CombinedPreserved(previousWire!))throw Conflict("combined_single_root_preservation");
+    var e=p.Transactions[^1];if(e.RootRevision!=now.StoreRevision||e.BeforeRootSha256!=previous.AggregateSha256)throw Conflict("combined_exact_previous_root");var before=old.Transactions.IsEmpty?null:old.Transactions[^1].Transaction.After;ValidateCombinedTransaction(previous,before,e.Transaction,new CombinedHistoricalAuthority(previous,before!));
+   }
+   previous=now;previousWire=wire;
+  }
+ }
+}
