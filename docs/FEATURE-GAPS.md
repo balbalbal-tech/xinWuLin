@@ -1629,3 +1629,21 @@ ccafbe再调用树插入/再平衡入口；成功返回后cc8e20通过cc963a取�
 上述条件和字段业务生产者尚未全部恢复，本批只固定数值门、写入顺序及调用。特别是原函数没有在这里无条件把负血量夹到0；持有状态可能使其改为1或另一个正值。实际死亡判断还在后续链中，不能提前触发死亡、丢弃原有状态或把这些门全部假定为0。
 
 [来源pin](feature-gaps/damage-attribute-write-20261108/SOURCE_PINS.json) 重新核实两完整FDE共34071字节。证据已同步技能路线；没有运行原GS、修改NPC状态或声称最终扣血/死亡闭环完成。修正参数业务来源仍待另项追溯。
+
+## 80. NPC修正业务入口：SkillAdjust按记录ID查询，再向NPC内嵌owner增删
+
+### FG-MODDISPATCH-001：真实入口绑定NPC+1928，不把传入整数当调整幅度
+
+原ELF精确起址符号 `KSpecialAttribute::SkillAdjust(int, KNpc*, int)` 对应完整 [72f674](feature-gaps/modifier-business-dispatch-20261108/72f674.asm)。NPC指针为空时不调用；非空则把NPC+1928作为owner，将第二参数整数和第四参数整数传给 [cc2a18](feature-gaps/modifier-business-dispatch-20261108/cc2a18.asm)。这闭合了前述cc214e使用的NPC+1928与真实特殊属性入口的归属，但不证明某个NPC已获得该效果，也不证明传入ID等于技能ID。
+
+### FG-MODDISPATCH-002：输入结构来自查询，mode非零执行撤销而非添加
+
+cc2a18读取全局指针槽0x1E8D920所指对象，取其+68，以输入整数调用 [ccc19c](feature-gaps/modifier-business-dispatch-20261108/ccc19c.asm)。查询返回空则返回0，不调用增删。非空时，mode==0调用cc21ce(owner,record)，mode!=0调用cc230c(owner,record)；所选函数返回非零才把外层返回值归一为1。因此不能把该入口做成始终累加，也不能直接拿输入整数充当record+18/+1C的固定量/百分比。
+
+ccc19c先调用cd21b4查询，再调用cd21da取得比较端；[cd21f4](feature-gaps/modifier-business-dispatch-20261108/cd21f4.asm)比较两个迭代器中的指针，等于时返回空。不等时，[cd2216](feature-gaps/modifier-business-dispatch-20261108/cd2216.asm)返回节点+20，随后ccc19c再加4作为record地址。这里只确认查询成功后的地址和失败门；未在本批补齐查询树实现、配置加载器或键的业务命名。
+
+### FG-MODDISPATCH-003：仍不能以合成修正表代替真实激活记录
+
+现有独立修正owner能验证record字段累计与读取算术，但本批未恢复全局表的装载和该特殊属性入口的上游调度。即使仓库已有skill_adjust.txt，仍需核实其加载函数、列到字段映射及实际激活条件，才可将某行配置当作NPC有效修正。不能默认真实NPC修正为空，也不能据该入口直接生成伤害或死亡事件。
+
+[来源pin](feature-gaps/modifier-business-dispatch-20261108/SOURCE_PINS.json)固定5个完整FDE共352字节，逐字节对照既有静态解包ELF。本批只增加证据文档，无原GS执行、NPC注册修改或运行接入。

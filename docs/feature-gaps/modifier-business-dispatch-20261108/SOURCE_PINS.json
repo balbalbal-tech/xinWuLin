@@ -1,0 +1,47 @@
+{
+  "scope": "SkillAdjust NPC +1928 dispatch and record lookup boundary; table loader and live activation not recovered",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x72f674",
+      "end_exclusive": "0x72f6b1",
+      "bytes": 61,
+      "sha256": "ad068b83aef3b6fa7baed6b382a24877bcf108b9e5b29dd7b71e6adddba13b6f",
+      "fde_verified": true,
+      "evidence": "../modifier-business-dispatch-20261108/72f674.asm"
+    },
+    {
+      "entry": "0xcc2a18",
+      "end_exclusive": "0xcc2a9e",
+      "bytes": 134,
+      "sha256": "65b494915158a4e00d35e7eeafc82f7cf485c8b5cdbfca1733d97a6ef4cce7ab",
+      "fde_verified": true,
+      "evidence": "../modifier-business-dispatch-20261108/cc2a18.asm"
+    },
+    {
+      "entry": "0xccc19c",
+      "end_exclusive": "0xccc202",
+      "bytes": 102,
+      "sha256": "f8f86bfbf49c297b77765d38d1fbacf94a749f5cd7151ba625cf19d968b6e5f4",
+      "fde_verified": true,
+      "evidence": "../modifier-business-dispatch-20261108/ccc19c.asm"
+    },
+    {
+      "entry": "0xcd21f4",
+      "end_exclusive": "0xcd2216",
+      "bytes": 34,
+      "sha256": "3b5adda77ff3a4362d1b05cc9a75e202c01d379e7fdf7ac9f8eb8141cf1e9e59",
+      "fde_verified": true,
+      "evidence": "../modifier-business-dispatch-20261108/cd21f4.asm"
+    },
+    {
+      "entry": "0xcd2216",
+      "end_exclusive": "0xcd222b",
+      "bytes": 21,
+      "sha256": "83736b72a7cd0643225bd87000f16b50a78de2e22734a805e7549664ccb44943",
+      "fde_verified": true,
+      "evidence": "../modifier-business-dispatch-20261108/cd2216.asm"
+    }
+  ],
+  "status": "PASS"
+}
