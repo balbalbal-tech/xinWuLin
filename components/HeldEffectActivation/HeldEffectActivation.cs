@@ -3,13 +3,14 @@ public enum HeldEffectList { A98, AC8, B58 }
 public sealed partial class ActivationRecord
 {
     internal bool Owned;
-    public int Skill18 {get;init;} private int level1C; public int Level1C {get=>level1C;init=>level1C=value;}
+    private int skill18; public int Skill18 {get=>skill18;init=>skill18=value;} private int level1C; public int Level1C {get=>level1C;init=>level1C=value;}
     private int identity24,sourceIndex28;
     public int Identity24 {get=>identity24;init=>identity24=value;} public int SourceIndex28 {get=>sourceIndex28;init=>sourceIndex28=value;}
-    private int deadline2C; public int Deadline2C {get=>deadline2C;init=>deadline2C=value;} public byte Count34 {get;init;}
+    private int deadline2C; public int Deadline2C {get=>deadline2C;init=>deadline2C=value;} private byte count34; public byte Count34 {get=>count34;init=>count34=value;}
     public byte Active36 {get;internal set;} private int argument38; public int Argument38 {get=>argument38;init=>argument38=value;}
-    public ReadOnlyMemory<byte> Items3C {get;}
-    public ActivationRecord(ReadOnlySpan<byte> items,byte observedActive36=0){Items3C=items.ToArray();Active36=observedActive36;}
+    private readonly byte[] items3C; public ReadOnlyMemory<byte> Items3C=>items3C;
+    private byte field37; public byte Field37 {get=>field37;init=>field37=value;}
+    public ActivationRecord(ReadOnlySpan<byte> items,byte observedActive36=0){items3C=items.ToArray();Active36=observedActive36;}
 }
 public readonly record struct ActivationCall(ActivationRecord Record,object? Source,int SignedCount,int FinalFlag);
 // Finite owned topology with explicit original dispatch dependency. No NPC pool fabricated.
