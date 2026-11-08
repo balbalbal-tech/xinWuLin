@@ -1,4 +1,7 @@
 using System.Text;
+using System.Net;
+using System.Net.Sockets;
+using Jianxia2.Shared;
 using XinWuLin.All31Combat;
 using Jianxia2.Shared.ConfiguredWorld;
 using Jianxia2.BusinessHost.SourceItems;
@@ -321,6 +324,54 @@ using(var reopened=NewOrdinaryCharacterDirectory.Open(directoryPath,multipartFac
 {
  var owner=reopened.Authenticate(management);var list=reopened.List(owner);Check(list.Rows.Length==1&&list.Rows[0].CharacterId==selectedId,"directory_cold_reopen_keeps_owned_character");
  using var game=reopened.OpenGameplay(owner,reopened.Select(owner,list.Revision,list.Rows[0].SlotId));Check(game.WorldSave.Aggregate.Read().MultiEquipment!.Locations[0]=="worn:2"&&game.WorldSave.OwnerLease is null,"directory_reopen_requires_new_auth_and_preserves_equipment");
+}
+// Real loopback transport; no existing Host listener or default profile is changed.
+using(var directory=NewOrdinaryCharacterDirectory.Open(directoryPath,multipartFactory))
+using(var timeout=new CancellationTokenSource(TimeSpan.FromSeconds(15)))
+{
+ var manager=directory.Authenticate(management);var list=directory.List(manager);var character=list.Rows[0];using var game=directory.OpenGameplay(manager,directory.Select(manager,list.Revision,character.SlotId));var save=game.WorldSave;
+ var listener=new TcpListener(IPAddress.Loopback,0);listener.Start();
+ try
+ {
+  using var client=new TcpClient();var acceptedTask=listener.AcceptTcpClientAsync(timeout.Token);await client.ConnectAsync(IPAddress.Loopback,((IPEndPoint)listener.LocalEndpoint).Port,timeout.Token);using var server=await acceptedTask;
+  using var clientStream=client.GetStream();using var serverStream=server.GetStream();using var wrongStream=new MemoryStream();
+  var authorization=new NewOrdinaryCharacterSelectionAuthorization(directory,manager,game,serverStream,list,character);var gate=new object();bool active=true;int entries=0;
+  TrustedCombatContext live=new(save.Aggregate.Read().CharacterId,0,save.Aggregate.Read().Position,true);MapJournal? journal=null;WorldCombatCore? core=null;
+  MapJournal Enter()
+  {
+   entries++;var b=save.Aggregate.Read();var pos=b.Position with{MapEpoch=b.Position.MapEpoch+1,Revision=b.Position.Revision+1};live=new(b.CharacterId,save.ConnectionGeneration,pos,true);var geometry=new EnteredGeometry();
+   journal=save.Aggregate.PrepareMapEntry(save.OwnerLease!,b,()=>live,geometry);var map=CombatMapRegistry.ForMap(registry,(uint)pos.MapId);
+   core=WorldCombatCore.RestoreCommitted(map,b.CharacterId,pos.MapEpoch,journal,geometry);return journal;
+  }
+  Reject(()=>MultiPartSelectedFrameRoute.Create(serverStream,save,authorization,authorization.Result.SelectionId,"legacy",gate,Enter,()=>live,()=>active),"tcp_route_wrong_mode_before_auth_entry");
+  Reject(()=>MultiPartSelectedFrameRoute.Create(wrongStream,save,authorization,authorization.Result.SelectionId,NewMultiPartEquipmentTransport.Mode,gate,Enter,()=>live,()=>active),"tcp_route_wrong_transport_before_entry");
+  Check(entries==0&&save.OwnerLease is null,"tcp_rejected_negotiation_no_auth_or_entry_write");
+  try
+  {
+   using var route=MultiPartSelectedFrameRoute.Create(serverStream,save,authorization,authorization.Result.SelectionId,NewMultiPartEquipmentTransport.Mode,gate,Enter,()=>live,()=>active,()=>100);
+   Check(entries==1&&save.OwnerLease is not null&&save.Aggregate.Read().ConnectionGeneration==save.ConnectionGeneration,"tcp_route_authorizes_before_real_resume");
+   async Task<NewMultiPartEquipmentReply> Exchange(NewMultiPartEquipmentRequest r)
+   {
+    var serving=route.ProcessNextAsync(timeout.Token);await FrameCodec.WriteAsync(clientStream,NewMultiPartEquipmentTransport.Request,NewMultiPartEquipmentProtocol.Encode(r),timeout.Token);
+    var packet=await FrameCodec.ReadAsync(clientStream,timeout.Token);Check(packet?.Opcode==NewMultiPartEquipmentTransport.Reply,"tcp_reply_dedicated_opcode");Check(await serving,"tcp_route_remains_live");return NewMultiPartEquipmentProtocol.DecodeReply(packet!.Payload);
+   }
+   var b=save.Aggregate.Read();var request=prepareWire with{Action=NewMultiPartAction.Unequip,StoreRevision=b.StoreRevision,AggregateSha256=b.AggregateSha256,InstanceId=b.MultiEquipment!.Instance!.InstanceId};
+   var prompt=await Exchange(request);Check(prompt.Code==NewMultiPartReplyCode.Prepared,"tcp_actual_prepare_reply");
+   var result=await Exchange(confirmWire with{RequestId=2,Ticket=prompt.Ticket});Check(result.Code==NewMultiPartReplyCode.Committed&&result.State!.Location=="bag:0","tcp_actual_authorized_unequip_commit");
+   var replay=await Exchange(confirmWire with{RequestId=3,Ticket=prompt.Ticket});Check(replay.Code==NewMultiPartReplyCode.Rejected,"tcp_replay_denied");
+   active=false;var retired=await Exchange(confirmWire with{RequestId=4,Operation=NewMultiPartOperation.Cancel,Ticket=Guid.Empty});Check(retired.Code==NewMultiPartReplyCode.Rejected,"tcp_retired_session_denied");active=true;
+   byte[] before=save.Aggregate.ReadCommittedBytes();var wrongOpcode=route.ProcessNextAsync(timeout.Token);await FrameCodec.WriteAsync(clientStream,NewTrainingEquipmentProtocol.Request,NewMultiPartEquipmentProtocol.Encode(request with{RequestId=5}),timeout.Token);
+   try{await wrongOpcode;throw new Exception("wrong opcode accepted");}catch(InvalidDataException){Check(true,"tcp_legacy_opcode_not_aliased");}
+   Check(save.Aggregate.ReadCommittedBytes().SequenceEqual(before),"tcp_wrong_opcode_no_mutation");
+   Reject(()=>route.ProcessNextAsync(timeout.Token).GetAwaiter().GetResult(),"tcp_bad_frame_closes_route");
+  }
+  finally{core?.Dispose();journal?.Dispose();}
+ }
+ finally{listener.Stop();}
+}
+using(var reopened=NewOrdinaryCharacterDirectory.Open(directoryPath,multipartFactory))
+{
+ var owner=reopened.Authenticate(management);var list=reopened.List(owner);using var game=reopened.OpenGameplay(owner,reopened.Select(owner,list.Revision,list.Rows[0].SlotId));Check(game.WorldSave.Aggregate.Read().MultiEquipment!.Locations[0]=="bag:0","tcp_committed_state_survives_directory_reopen");
 }
 Console.WriteLine($"MULTIPART_STORE_SCHEMA PASS {checks}");
 

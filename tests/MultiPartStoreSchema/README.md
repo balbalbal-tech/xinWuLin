@@ -208,6 +208,35 @@ Server bootstrap/lobby configuration is not switched to this factory, TCP Host m
 negotiation/routing and client UI are still absent, and Claim is seeded by trusted
 test setup rather than pretending to implement NPC reward authorization.
 
+## Selected-stream TCP frame adapter
+
+MultiPartSelectedFrameRoute adds an opt-in per-stream adapter with dedicated
+request63130/reply63131. Source search found neither opcode in the prior shared or
+Host sources. It does not register them in NewConfiguredWorldHost or start a listener.
+The caller supplies already-decoded negotiation/selection fields, the trusted
+one-use selection authorization, real save, shared lock and map-entry callback.
+Wrong mode/profile/inactive session reject before authorization. The existing
+AuthorizeDirectorySelection binds to this exact stream before map entry is invoked;
+the factory then demands actual committed map ownership and live-pose constraints.
+
+ProcessNextAsync permits one reader, uses existing FrameCodec, accepts only the new
+opcode, and sends strict service reply bytes. EOF, malformed input, I/O failure or
+unknown transaction outcome closes this equipment route. A response-write failure
+after commit is not proof of rollback; callers must reconcile persisted state, not
+blindly retry. The caller retains transport and core/journal lifetime ownership.
+
+A real loopback TCP test uses a server NetworkStream bound to actual directory
+selection authorization, restores the real map journal/core, and exchanges prepared,
+confirmed, replayed and retired-session requests. It rejects schema14 opcode aliasing
+without writes and verifies directory cold reopen of the committed unequip result.
+Wrong stream/mode cannot authorize or invoke map entry. An ephemeral port and a
+15-second test cancellation bound are used; no existing Host or live service runs.
+
+This is NOT the full current lobby/Join handshake: negotiation fields are supplied
+by trusted test composition, not parsed from a new wire login packet. Default Host,
+bootstrap/lobby selection and UI remain unchanged. A future integration must embed
+the adapter in the established join lifecycle without another concurrent reader.
+
 The real aggregate decoder still rejects duplicate JSON properties, unknown fields,
 wrong schema/profile/marker identity and bad content hashes. Old profiles reject
 even an explicit new partition field. A caller cannot pass a new partition into
@@ -221,7 +250,7 @@ only the original project's existing dependency DLLs. The test process reference
 that newly built assembly and the existing Host dependency metadata; it does NOT
 run the old Store implementation or rebuild/start the Host. No fake Store classes.
 
-216 checks passed (including the original 201): real create/schema15; strict empty ownership; retired lease and
+236 checks passed (including the original 216): real create/schema15; strict empty ownership; retired lease and
 stale root rejection; real durable world update preserving partition; byte-identical
 reopen; history verification; fresh-directory and cross-profile rejection; semantic
 forgeries of instance/location/revision/version/missing partition or required revision/unknown or duplicate
@@ -248,11 +277,10 @@ wrong or consumed ticket, exact expiry boundary, cancellation, intervening durab
 commit, sequence replay, actual equip/unequip, confirmation replay, connection
 retirement, final real Store lease recheck, dispose and cold-reopen conservation.
 
-Original guard120s/group1024/process768MiB: exit0,bounded_failure=null,11.53s;
-peak group740300/process564240KiB. Actual Store, WorldSave, real directory/authorization,
-both actual root factories, service/map factory and codecs compiled; all216 checks
-passed. Initial compilation found a missing namespace import for NewConfiguredJsonInput;
-fixed that source import and reran unchanged guard. No resource protection triggered. No protection changed and no full Host/Client started.
+Original guard120s/group1024/process768MiB: exit0,bounded_failure=null,14.54s;
+peak group738080/process558876KiB. Actual Store, WorldSave, real directory/authorization,
+both actual root factories, service/map factory, selected TCP adapter and codecs
+compiled; all236 checks passed. No resource protection triggered. No protection changed and no full Host/Client started.
 
 Run: dotnet run --project tests/MultiPartStoreSchema/Test.csproj
 -p:UseSharedCompilation=false -p:BuildInParallel=false
@@ -262,5 +290,6 @@ Run: dotnet run --project tests/MultiPartStoreSchema/Test.csproj
 Parent e70e56ccfdfdc24f5c773d08501dc0b300519f4b. No full Host/Client build, native UI,
 TCP integration or legacy-player migration. Frozen candidates untouched.
 
-Branch: dot/multipart-directory-selection-20261108, stacked on WorldSave selector e03e93841.
-Full Host/Client build, native UI and end-to-end player protocol were not run.
+Branch: dot/multipart-selected-tcp-route-20261108, stacked on directory selection 4675d959d.
+Full Host/Client build and native UI were not run. The dedicated loopback route was
+verified; the existing complete player login/Host protocol was not.
