@@ -46,6 +46,16 @@ internal sealed class NewRebindGuideContactService:IDisposable
  {lock(map.Gate)map.WithCurrent((store,lease,journal,root)=>{Request(id,revision,hash,root);world.Cancel();var source=binding.Require(1268);if(entityId!=source.Verifier.Identity.EntityId)throw new InvalidOperationException("rebind_submit_selected_entity");world.Begin(1268,false,source.Verifier.Identity);return true;});}
  internal G.OperationResult Submit1268(long id,long revision,string hash)
  {lock(map.Gate)return map.WithCurrent((store,lease,journal,root)=>{Request(id,revision,hash,root);var ticket=world.Run(()=>store.PrepareReviewedGuide1268Submit(lease,root));try{return world.Run(()=>store.ConfirmReviewedGuide1267(lease,root,ticket));}finally{world.Cancel();}});}
+ internal ImmutableArray<NewGuide1267Page> Begin1269(long id,long revision,string hash,long entityId)
+ {lock(map.Gate)return map.WithCurrent((store,lease,journal,root)=>{Request(id,revision,hash,root);world.Cancel();if(!attached)throw new InvalidOperationException("rebind_task_explicit_restore_required");var source=binding.Require(1269);if(entityId!=source.Publisher.Identity.EntityId)throw new InvalidOperationException("rebind_task_selected_entity");world.Begin(1269,true,source.Publisher.Identity);return source.AcceptancePages;});}
+ internal G.OperationResult Accept1269(long id,long revision,string hash)
+ {lock(map.Gate)return map.WithCurrent((store,lease,journal,root)=>{Request(id,revision,hash,root);var ticket=world.Run(()=>store.PrepareReviewedGuide1269(lease,root));try{return world.Run(()=>store.ConfirmReviewedGuide1267(lease,root,ticket));}finally{world.Cancel();}});}
+ internal G.OperationResult Visit1269(long id,long revision,string hash)
+ {lock(map.Gate)return map.WithCurrent((store,lease,journal,root)=>{Request(id,revision,hash,root);world.Cancel();var ticket=world.Run(()=>store.PrepareReviewedGuide1269Visit(lease,root));return world.Run(()=>store.ConfirmReviewedGuide1267Visit(lease,root,ticket));});}
+ internal void BeginSubmit1269(long id,long revision,string hash,long entityId)
+ {lock(map.Gate)map.WithCurrent((store,lease,journal,root)=>{Request(id,revision,hash,root);world.Cancel();var source=binding.Require(1269);if(entityId!=source.Verifier.Identity.EntityId)throw new InvalidOperationException("rebind_submit_selected_entity");world.Begin(1269,false,source.Verifier.Identity);return true;});}
+ internal G.OperationResult Submit1269(long id,long revision,string hash)
+ {lock(map.Gate)return map.WithCurrent((store,lease,journal,root)=>{Request(id,revision,hash,root);var ticket=world.Run(()=>store.PrepareReviewedGuide1269Submit(lease,root));try{return world.Run(()=>store.ConfirmReviewedGuide1267(lease,root,ticket));}finally{world.Cancel();}});}
  internal void Cancel(long id,long revision,string hash){lock(map.Gate)map.WithCurrent((store,lease,journal,root)=>{Request(id,revision,hash,root);world.Cancel();return true;});}
  public void Dispose(){lock(map.Gate){closed=true;world.Dispose();}}
 }
