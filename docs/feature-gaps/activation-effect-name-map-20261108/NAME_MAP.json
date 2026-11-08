@@ -1,0 +1,176 @@
+{
+  "scope": "Exact raw name to ELF table index; no manager key acceptance or effect implementation inferred",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "table_base": "0x13c4040",
+  "table_stride": 64,
+  "loader_search_indices": [
+    0,
+    577
+  ],
+  "resource_blob": "f12f10afa9a4b7ce33ade93136216b41dd969422",
+  "data_rows": 113,
+  "nonempty_effect_slots": 153,
+  "mappings": [
+    {
+      "name": "state_add_damage_num",
+      "index": 81,
+      "occurrences": 9,
+      "va": "0x13c5480",
+      "file_offset": "0xfc5480",
+      "slot_bytes_hex": "73746174655f6164645f64616d6167655f6e756d0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "state_add_damage_percent",
+      "index": 82,
+      "occurrences": 9,
+      "va": "0x13c54c0",
+      "file_offset": "0xfc54c0",
+      "slot_bytes_hex": "73746174655f6164645f64616d6167655f70657263656e7400000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "state_buff_resist",
+      "index": 343,
+      "occurrences": 8,
+      "va": "0x13c9600",
+      "file_offset": "0xfc9600",
+      "slot_bytes_hex": "73746174655f627566665f7265736973740000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "state_burst_dec_rate",
+      "index": 234,
+      "occurrences": 7,
+      "va": "0x13c7ac0",
+      "file_offset": "0xfc7ac0",
+      "slot_bytes_hex": "73746174655f62757273745f6465635f726174650000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "state_burst_enhance_rate",
+      "index": 46,
+      "occurrences": 8,
+      "va": "0x13c4bc0",
+      "file_offset": "0xfc4bc0",
+      "slot_bytes_hex": "73746174655f62757273745f656e68616e63655f7261746500000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "state_confusion",
+      "index": 102,
+      "occurrences": 7,
+      "va": "0x13c59c0",
+      "file_offset": "0xfc59c0",
+      "slot_bytes_hex": "73746174655f636f6e667573696f6e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "state_fetter",
+      "index": 103,
+      "occurrences": 7,
+      "va": "0x13c5a00",
+      "file_offset": "0xfc5a00",
+      "slot_bytes_hex": "73746174655f66657474657200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "state_interval_ignore",
+      "index": 364,
+      "occurrences": 8,
+      "va": "0x13c9b40",
+      "file_offset": "0xfc9b40",
+      "slot_bytes_hex": "73746174655f696e74657276616c5f69676e6f726500000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "state_knockback_when_lose_hp",
+      "index": 300,
+      "occurrences": 4,
+      "va": "0x13c8b40",
+      "file_offset": "0xfc8b40",
+      "slot_bytes_hex": "73746174655f6b6e6f636b6261636b5f7768656e5f6c6f73655f6870000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "state_lock",
+      "index": 126,
+      "occurrences": 7,
+      "va": "0x13c5fc0",
+      "file_offset": "0xfc5fc0",
+      "slot_bytes_hex": "73746174655f6c6f636b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "state_m_attack_percent_dec",
+      "index": 90,
+      "occurrences": 7,
+      "va": "0x13c56c0",
+      "file_offset": "0xfc56c0",
+      "slot_bytes_hex": "73746174655f6d5f61747461636b5f70657263656e745f6465630000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "state_magic_damage_absorb",
+      "index": 371,
+      "occurrences": 8,
+      "va": "0x13c9d00",
+      "file_offset": "0xfc9d00",
+      "slot_bytes_hex": "73746174655f6d616769635f64616d6167655f6162736f7262000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "state_magic_parmor_per_add",
+      "index": 57,
+      "occurrences": 8,
+      "va": "0x13c4e80",
+      "file_offset": "0xfc4e80",
+      "slot_bytes_hex": "73746174655f6d616769635f7061726d6f725f7065725f6164640000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "state_move_speed_percent_add",
+      "index": 67,
+      "occurrences": 12,
+      "va": "0x13c5100",
+      "file_offset": "0xfc5100",
+      "slot_bytes_hex": "73746174655f6d6f76655f73706565645f70657263656e745f616464000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "state_p_attack_percent_dec",
+      "index": 89,
+      "occurrences": 7,
+      "va": "0x13c5680",
+      "file_offset": "0xfc5680",
+      "slot_bytes_hex": "73746174655f705f61747461636b5f70657263656e745f6465630000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "state_physical_damage_absorb",
+      "index": 370,
+      "occurrences": 8,
+      "va": "0x13c9cc0",
+      "file_offset": "0xfc9cc0",
+      "slot_bytes_hex": "73746174655f706879736963616c5f64616d6167655f6162736f7262000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "state_physical_parmor_per_add",
+      "index": 62,
+      "occurrences": 8,
+      "va": "0x13c4fc0",
+      "file_offset": "0xfc4fc0",
+      "slot_bytes_hex": "73746174655f706879736963616c5f7061726d6f725f7065725f6164640000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "state_skill_cast_interval_add",
+      "index": 48,
+      "occurrences": 7,
+      "va": "0x13c4c40",
+      "file_offset": "0xfc4c40",
+      "slot_bytes_hex": "73746174655f736b696c6c5f636173745f696e74657276616c5f6164640000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "state_sleep",
+      "index": 100,
+      "occurrences": 7,
+      "va": "0x13c5940",
+      "file_offset": "0xfc5940",
+      "slot_bytes_hex": "73746174655f736c6565700000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "state_slow",
+      "index": 68,
+      "occurrences": 7,
+      "va": "0x13c5140",
+      "file_offset": "0xfc5140",
+      "slot_bytes_hex": "73746174655f736c6f77000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "status": "PASS"
+}
