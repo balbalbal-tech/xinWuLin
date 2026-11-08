@@ -2,6 +2,7 @@
   <PropertyGroup><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><EnableDefaultCompileItems>false</EnableDefaultCompileItems><ClientRoot>$(MSBuildThisFileDirectory)../../../client</ClientRoot></PropertyGroup>
   <ItemGroup>
     <Compile Include="$(ClientRoot)/UI/ConfiguredWorldMinimapView.cs" Link="ConfiguredWorldMinimapView.cs"/>
+    <Compile Include="$(ClientRoot)/UI/ConfiguredMinimapFacing.cs" Link="ConfiguredMinimapFacing.cs"/>
     <Compile Include="$(ClientRoot)/UI/ConfiguredWorldMinimapProjection.cs" Link="ConfiguredWorldMinimapProjection.cs"/>
     <Compile Include="$(ClientRoot)/UI/OriginalWorldMapLocalMap.cs" Link="OriginalWorldMapLocalMap.cs"/>
     <Compile Include="$(ClientRoot)/UI/Ui.cs" Link="Ui.cs"/>

@@ -1,0 +1,15 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.01,
+  "peak_group_rss_kib": 304888,
+  "peak_process_rss_kib": 160596,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/ConfiguredMinimapFacing/ConfiguredMinimapFacing.csproj",
+    "--disable-build-servers",
+    "-v:minimal"
+  ]
+}
