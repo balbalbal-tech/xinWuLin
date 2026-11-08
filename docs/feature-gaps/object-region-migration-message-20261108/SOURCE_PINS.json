@@ -1,0 +1,46 @@
+{
+  "scope": "Static world object migration message consumer; producer and playable integration not proven",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x6dd280",
+      "end_exclusive": "0x6dd394",
+      "bytes": 276,
+      "sha256": "7ecd38bf48981e0f410904bb1b2aade2af2819e34307e840808fb30fa94cc461",
+      "fde_verified": true,
+      "evidence": "../object-region-migration-message-20261108/6dd280.asm"
+    },
+    {
+      "entry": "0x6d1bc0",
+      "end_exclusive": "0x6d1c1e",
+      "bytes": 94,
+      "sha256": "ca52bec9eda053c96e396d25fe6756d1b606894fd1e59ea62cb0876915c3187d",
+      "fde_verified": true,
+      "evidence": "../object-region-migration-message-20261108/6d1bc0.asm"
+    }
+  ],
+  "status": "PASS",
+  "rechecked_existing": [
+    {
+      "entry": "0x6dcf58",
+      "end": "0x6dd0de",
+      "bytes": 390,
+      "sha256": "0611cd09e98b675b9d7ef20bd655ed23123b318031003c15c9bb0a298fe32bc9",
+      "path": "../missile-release-20261108/6dcf58.asm"
+    },
+    {
+      "entry": "0x6cf32a",
+      "end": "0x6cf4fc",
+      "bytes": 466,
+      "sha256": "f6f211a90572d02613129b57bcd474cf836f55f531f28f2e921ef7f64428a3d9",
+      "path": "../drop-pool-region-internals-20261108/6cf32a.asm"
+    },
+    {
+      "entry": "0x6cf4fc",
+      "end": "0x6cf6c9",
+      "bytes": 461,
+      "sha256": "f11cb92971421cf5981e9c9934d67f7df81f447bfaf54c2a5fb855fb15be117a",
+      "path": "../region-list-release-contracts-20261108/6cf4fc.asm"
+    }
+  ]
+}
