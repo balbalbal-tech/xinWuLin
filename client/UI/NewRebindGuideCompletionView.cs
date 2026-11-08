@@ -2,7 +2,7 @@ using Godot;
 using Jianxia2.Client.Business;
 using Jianxia2.Shared.ConfiguredWorld;
 namespace Jianxia2.Client.UI;
-// NEW optional explicit payout confirmation. Not an original form or default entry.
+// NEW optional arrival/contact checks and separate payout confirmation. No default entry.
 internal sealed partial class NewRebindGuideCompletionView:Control
 {
  NewRebindGuideCompletionController? owner;
@@ -12,17 +12,32 @@ internal sealed partial class NewRebindGuideCompletionView:Control
  public override void _Ready(){Theme=Ui.MakeTheme();Ui.Fill(this);MouseFilter=MouseFilterEnum.Ignore;}
  internal void Bind(NewRebindGuideCompletionController controller,NewRebindGuideCompletionController.Intent expected)
  {
-  if(pending)throw new InvalidOperationException("completion_view_pending");
   if(!ReferenceEquals(controller.Confirmation,expected))throw new InvalidOperationException("completion_view_requires_current_confirmation");
+  Present(controller,expected,true);
+ }
+ internal void BindAction(NewRebindGuideCompletionController controller,NewRebindGuideCompletionController.Intent expected)
+ {
+  if(!controller.IsCurrent(expected)||expected.Operation is not(NewRebindGuideOperation.Visit1267 or NewRebindGuideOperation.Visit1268 or NewRebindGuideOperation.Visit1269 or NewRebindGuideOperation.BeginSubmit1267 or NewRebindGuideOperation.BeginSubmit1268 or NewRebindGuideOperation.BeginSubmit1269))throw new InvalidOperationException("completion_view_requires_current_action");
+  Present(controller,expected,false);
+ }
+ void Present(NewRebindGuideCompletionController controller,NewRebindGuideCompletionController.Intent expected,bool payout)
+ {
+  if(pending)throw new InvalidOperationException("completion_view_pending");
+  bool visit=expected.Operation is NewRebindGuideOperation.Visit1267 or NewRebindGuideOperation.Visit1268 or NewRebindGuideOperation.Visit1269;
   Clear();owner=controller;intent=expected;Show();long own=++generation;
   var box=new VBoxContainer{Name="NewRebindCompletionPanel",Size=new(600,240)};panel=box;AddChild(box);Ui.Anchor(box,LayoutPreset.Center,new(-300,-120),new(600,240));
-  var label=new Label{Name="NewRebindCompletionStatus",Text=$"服务端已核验任务 {expected.Quest} 的提交条件。\n是否确认提交？奖励以服务端回执为准。",AutowrapMode=TextServer.AutowrapMode.WordSmart};status=label;box.AddChild(label);
-  var button=new Button{Name="NewRebindCompletionConfirm",Text="确认提交任务",CustomMinimumSize=new(560,52),MouseFilter=MouseFilterEnum.Stop};confirm=button;box.AddChild(button);
-  var cancel=new Button{Name="NewRebindCompletionCancel",Text="暂不提交",CustomMinimumSize=new(560,52),MouseFilter=MouseFilterEnum.Stop};box.AddChild(cancel);
+  var label=new Label{Name="NewRebindCompletionStatus",Text=payout?$"服务端已核验任务 {expected.Quest} 的提交条件。\n是否确认提交？奖励以服务端回执为准。":visit?$"核验任务 {expected.Quest} 是否已到达原目标位置？\n不自动移动，不提交或发放奖励。":$"核验原NPC是否允许提交任务 {expected.Quest}？\n核验成功后仍需另外确认提交，不自动发奖。",AutowrapMode=TextServer.AutowrapMode.WordSmart};status=label;box.AddChild(label);
+  var button=new Button{Name="NewRebindCompletionConfirm",Text=payout?"确认提交任务":visit?"核验已到达":"核验原NPC提交条件",CustomMinimumSize=new(560,52),MouseFilter=MouseFilterEnum.Stop};confirm=button;box.AddChild(button);
+  var cancel=new Button{Name="NewRebindCompletionCancel",Text=payout?"暂不提交":"暂不核验",CustomMinimumSize=new(560,52),MouseFilter=MouseFilterEnum.Stop};box.AddChild(cancel);
   button.Pressed+=async()=>{
    if(own!=generation||pending||owner is null||intent is null||!owner.IsCurrent(intent))return;
-   pending=true;button.Disabled=true;label.Text="等待服务端回执，请勿重复提交。";var captured=intent;var currentOwner=owner;
-   try{bool applied=await currentOwner.ConfirmAsync(captured,CancellationToken.None);if(own!=generation)return;var reply=currentOwner.LastReply;label.Text=applied&&reply?.Code==NewRebindGuideCode.Submitted?$"提交已确认。\n回执：{reply.ReceiptId}":"提交未确认，请重新核验任务状态。不会自动重试。";intent=null;}
+   pending=true;button.Disabled=true;label.Text="等待服务端确认，请勿重复操作。";var captured=intent;var currentOwner=owner;
+   try{
+    bool applied=payout?await currentOwner.ConfirmAsync(captured,CancellationToken.None):await currentOwner.ExecuteAsync(captured,CancellationToken.None);
+    if(own!=generation)return;var reply=currentOwner.LastReply;
+    if(!payout&&applied&&reply?.Code==NewRebindGuideCode.SubmitReady&&currentOwner.Confirmation is{} next){pending=false;Bind(currentOwner,next);return;}
+    label.Text=applied&&reply?.Code==NewRebindGuideCode.Submitted?$"提交已确认。\n回执：{reply.ReceiptId}":applied&&reply?.Code==NewRebindGuideCode.Visited?"到达记录已确认。尚未提交任务或发放奖励。":"操作未确认，请重新核验任务状态。不会自动重试。";intent=null;
+   }
    catch{if(own==generation){label.Text="结果未确认，请重新核验任务状态。不会自动重试。";intent=null;}}
    finally{if(own==generation)pending=false;}
   };
