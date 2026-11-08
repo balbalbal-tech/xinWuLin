@@ -1,0 +1,19 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.26,
+  "peak_group_rss_kib": 290860,
+  "peak_process_rss_kib": 147152,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/TimedEffectRegistration/TimedEffectRegistration.csproj",
+    "-c",
+    "Release",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false",
+    "--",
+    "docs/buff-level-rules-20261108/skill_mutex.original.ini"
+  ]
+}
