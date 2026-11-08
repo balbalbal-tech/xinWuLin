@@ -1,5 +1,5 @@
 namespace Jianxia2.SourceComponents;
-public enum HeldMovementBoundary { IdentityUnavailable, TemplateUnavailable, SubstepBoundary, ProjectionBoundary, NeighborBoundary, CrossRegionUnsupported, PositionCommitted }
+public enum HeldMovementBoundary { IdentityUnavailable, TemplateUnavailable, SubstepBoundary, ProjectionBoundary, NeighborBoundary, CrossRegionUnsupported, MigrationObservationUnavailable, PositionCommitted }
 public readonly record struct HeldMovementResult(HeldMovementBoundary Boundary,int? NativeSubstepReturn,MissileCellFields? Position);
 public sealed partial class MissileCreationSlice
 {
@@ -7,6 +7,15 @@ public sealed partial class MissileCreationSlice
     public HeldMovementResult MoveHeldSameRegion(int index,ReleaseTemplateObservation? template,
         byte? terrainAl,int checkCollision,byte? collisionAl,int step,int? selector21,
         IReadOnlyDictionary<RegionNeighborKey,int> neighbors)
+        =>MoveHeldCore(index,template,terrainAl,checkCollision,collisionAl,step,selector21,neighbors,false);
+    // NEW finite same-world domain: both regions must be bound and destination currently nonzero.
+    public HeldMovementResult MoveHeldWithBoundMigration(int index,ReleaseTemplateObservation? template,
+        byte? terrainAl,int checkCollision,byte? collisionAl,int step,int? selector21,
+        IReadOnlyDictionary<RegionNeighborKey,int> neighbors)
+        =>MoveHeldCore(index,template,terrainAl,checkCollision,collisionAl,step,selector21,neighbors,true);
+    private HeldMovementResult MoveHeldCore(int index,ReleaseTemplateObservation? template,
+        byte? terrainAl,int checkCollision,byte? collisionAl,int step,int? selector21,
+        IReadOnlyDictionary<RegionNeighborKey,int> neighbors,bool allowMigration)
     {
         RequireLive();ArgumentNullException.ThrowIfNull(neighbors);
         if(index<=0||index>=bodies.Length||Read(bodies[index],0x2c)!=index)
@@ -29,11 +38,25 @@ public sealed partial class MissileCreationSlice
         if(resolution.Boundary!=RegionResolutionBoundary.CommitFieldsBoundary)
             return new(HeldMovementBoundary.NeighborBoundary,resolution.Boundary==RegionResolutionBoundary.ReturnZero?2:null,null);
         var after=resolution.CommitFields!.Value;
-        if(after.Region90!=before.Region90)return new(HeldMovementBoundary.CrossRegionUnsupported,null,null);
-        // Original e27019..e2704d writes precede caller migration. This domain needs no migration.
+        bool migrating=after.Region90!=before.Region90;
+        if(migrating)
+        {
+            if(!allowMigration)return new(HeldMovementBoundary.CrossRegionUnsupported,null,null);
+            if(!readiness.TryGetValue(after.Region90,out bool targetReady))return new(HeldMovementBoundary.MigrationObservationUnavailable,null,null);
+            if(dynamicReadiness.TryGetValue(after.Region90,out var activity))targetReady=activity.AllowsMissileCreation;
+            if(!targetReady)return new(HeldMovementBoundary.MigrationObservationUnavailable,null,null);
+        }
+        // Original e27019..e2704d writes precede caller migration; preflight above is NEW.
         faulted=true;
         Write(b,0x90,after.Region90);Write(b,0x94,after.Cell94);Write(b,0x98,after.Cell98);
         Write(b,0x9c,after.Fraction9c);Write(b,0xa0,after.FractionA0);
+        if(migrating)
+        {
+            membership.RefreshRegionObservation(after.Region90,true); // confirmed immediately above
+            if(membership.Move(index,before.Region90,after.Region90)!=MissileMigrationOutcome.Migrated)
+                throw new InvalidOperationException("Preflighted migration did not complete");
+            Write(b,0x114,membership.Inspect(index).MembershipCount);
+        }
         faulted=false;
         return new(HeldMovementBoundary.PositionCommitted,0,after);
     }

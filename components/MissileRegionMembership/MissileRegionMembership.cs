@@ -35,6 +35,9 @@ public sealed class MissileRegionMembership
         if(index<0)throw new ArgumentOutOfRangeException(nameof(index));
         regions.Add(index,new(observedField1f80Nonzero,limit-1));
     }
+    // NEW explicit observation refresh; does not activate a native region.
+    public void RefreshRegionObservation(int index,bool observedField1f80Nonzero)
+        =>regions[index].Ready=observedField1f80Nonzero;
     public void AddDetachedSlot(int index)
     {
         if(index<=0||index>=limit)throw new ArgumentOutOfRangeException(nameof(index));
