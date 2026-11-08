@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
+ <ItemGroup><Compile Include="../NormalCareer3TaskWire/AttackWaitEvidence.cs" Link="AttackWaitEvidence.cs"/><Reference Include="Jianxia2.Shared"><HintPath>$(VerifiedSharedAssembly)</HintPath></Reference></ItemGroup>
+ <Target Name="RequireVerifiedShared" BeforeTargets="ResolveReferences"><Error Condition="!Exists('$(VerifiedSharedAssembly)')" Text="Supply VerifiedSharedAssembly; this pure test does not build Host or start TCP."/></Target>
+</Project>

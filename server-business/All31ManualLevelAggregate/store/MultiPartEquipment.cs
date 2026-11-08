@@ -31,10 +31,11 @@ public sealed partial class FreshCombatQuestStore
     {ArgumentNullException.ThrowIfNull(creation);RequireGenericRootDeployment(deployment);return OpenInternal(directory,policy,registry,faults,clock,false,deployment:deployment,ordinaryLife:true,ordinaryCreation:creation,multiPartEquipment:true);}
     private static void ValidateMultiPartEquipmentShape(Aggregate aggregate)
     {
-        if(aggregate.Profile!=MultiPartEquipmentProfile)
+        if(aggregate.Profile is not(MultiPartEquipmentProfile or CombinedGuideEquipmentProfile))
         {if(aggregate.MultiEquipment is not null)throw Conflict("multipart_equipment_foreign_profile");return;}
+        if(aggregate.Profile==CombinedGuideEquipmentProfile)ValidateCombinedBootstrap(aggregate);
         var p=aggregate.MultiEquipment;
-        if(aggregate.SchemaVersion!=15||aggregate.Equipment is not null||p is null||p.Instances.IsDefault||p.Locations.IsDefault)
+        if(aggregate.SchemaVersion!=SchemaFor(aggregate.Profile,true)||aggregate.Equipment is not null||p is null||p.Instances.IsDefault||p.Locations.IsDefault)
             throw Conflict("multipart_equipment_shape");
         if(p.Version==1&&p.Revision==0&&p.Instances.IsEmpty&&p.Locations.IsEmpty&&p.Claim is null&&p.Instance is null&&p.Moves is null)return;
         var c=p.Claim;

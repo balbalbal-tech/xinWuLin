@@ -1,0 +1,52 @@
+PASS 1 1205 source prelude retains exact page 1205100 in order
+PASS 2 1205 source prelude retains exact page 1205101 in order
+PASS 3 1205 source prelude retains exact page 1205102 in order
+PASS 4 1205 source prelude retains exact page 1205103 in order
+PASS 5 1205 source prelude retains exact page 1205104 in order
+PASS 6 1205 source prelude retains exact page 1205105 in order
+PASS 7 1205 source prelude retains exact page 1205106 in order
+PASS 8 1205 prelude is not QUEST_DESC, capability, ACK or progress
+PASS 9 1208 source prelude retains exact page 1208100 in order
+PASS 10 1208 source prelude retains exact page 1208101 in order
+PASS 11 1208 source prelude retains exact page 1208102 in order
+PASS 12 1208 source prelude retains exact page 1208103 in order
+PASS 13 1208 source prelude retains exact page 1208104 in order
+PASS 14 1208 source prelude retains exact page 1208105 in order
+PASS 15 1208 source prelude retains exact page 1208106 in order
+PASS 16 1208 prelude is not QUEST_DESC, capability, ACK or progress
+PASS 17 full composite Join/Kill identity distinct from child Talk identity
+PASS 18 Kill never accepts Talk or page ACK intent
+PASS 19 actual Kill reducer consumes granted Accept once
+PASS 20 duplicate callback cannot send or settle pending mutation
+PASS 21 durable Accept unlocks only explicit read, no local kill progress
+PASS 22 only server credited2 progress and available60 displayed separately from earned70
+PASS 23 server Ready3 grants Submit; no client death/credit/ACK operation exists
+PASS 24 single exact Submit200 preserves prior Talk70 and manual spent10 ledger
+PASS 25 old completed Submit cannot replay
+PASS 26 unknown Kill mutation blocks switching to Talk via shared normal owner gate
+PASS 27 unknown Talk Execute blocks Kill inspection until genuine new connection binding
+PASS 28 explicit read retains existing strict monotonic progress validation
+PASS 29 retired read failure/late reply cannot settle newer Kill Execute
+PASS 30 unacknowledged Kill commit never unlocks execution
+PASS 31 invalid identity is rejected before original UI presentation
+PASS 32 invalid target is rejected before original UI presentation
+PASS 33 invalid owner is rejected before original UI presentation
+PASS 34 invalid progress is rejected before original UI presentation
+PASS 35 Kill Execute timeout remains unknown
+PASS 36 readonly timeout permits explicit same-contact retry only
+PASS 37 death or lost ACK admission retires retry and stale callback
+PASS 38 server explicit unknown Kill lock survives rejected reply
+PASS 39 unused Kill Accept expiry retains explicit read without sending
+PASS 40 expired unused Kill display has exact no-send proof
+PASS 41 old expired Accept cannot replace retry or send
+PASS 42 expired Kill action recovers only through explicit new read
+PASS 43 recovered Kill action uses newly granted root
+PASS 44 expired Kill Submit click creates only read affordance
+PASS 45 expired eligibility and reward totals are not presented as current evidence
+PASS 46 fresh Submit after expiry still requires exact durable receipt
+PASS 47 changed map contact does not get expired-action retry
+PASS 48 NPC generation change retires expired-action retry
+PASS 49 issued mutation timeout never takes unused-action recovery path
+PASS 50 invalid prelude presentation bound rejected before display
+PASS 51 invalid prelude presentation bound rejected before display
+PASS TOTAL 51 NORMAL_COMPOSITE_KILL_COORDINATOR; exact reducers/canonical source, synthetic replies, not Main/TCP

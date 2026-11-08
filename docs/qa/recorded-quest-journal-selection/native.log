@@ -1,0 +1,11 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1: explicit row selection drives detail
+PASS 2: pending refresh removes stale detail and navigation
+PASS 3: stale row and disabled destination cannot navigate
+PASS 4: confirmed reordered refresh restores selected identity
+PASS 5: missing selected identity falls back to first current task
+PASS 6: confirmed empty has no selection or navigation
+PASS 7: close and reopen clear prior reading preference
+PASS 8: owner retirement closes view without side effects
+PASS TOTAL 8: original journal widgets, synthetic snapshots; no Main/Host acceptance

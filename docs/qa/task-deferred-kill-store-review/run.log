@@ -1,0 +1,16 @@
+PASS 1 fresh only
+PASS 2 actual source1204 Accept
+PASS 3 actual source1204 Talk
+PASS 4 actual source1204 Submit
+PASS 5 unique source70
+PASS 6 actual1205 Accept
+PASS 7 real Core RuntimeHit 0
+PASS 8 real Core RuntimeHit 1
+PASS 9 real Core RuntimeHit 2
+PASS 10 real Core RuntimeHit 3
+PASS 11 durable death pending generic credit
+PASS 12 dead coordinator deferred no fakeAlive
+PASS 13 same connection already attached Core aliveACK fills missed death
+PASS 14 no second Attach or RootResume
+PASS 15 duplicate reconcile no root or progress
+PASS TOTAL 15 PURE_ACTUAL_STORE_CORE_SAME_CONNECTION_ALIVE_ACK_PERMISSIVE_GEOMETRY_FAKE_CLOCK

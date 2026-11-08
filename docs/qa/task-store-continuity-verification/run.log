@@ -1,0 +1,25 @@
+PASS 1 fresh fixture only
+PASS 2 BOM CRLF formatted source has same semantic binding
+PASS 3 before complete ACK no read
+PASS 4 one Core genesis committed actual root
+PASS 5 duplicate ACK rejected
+PASS 6 same Core cross map25 admitted
+PASS 7 actual Session admits proven current-map prior commit
+PASS 8 Kill Session proven cross-map view
+PASS 9 legacy Kill backend stays same-map strict
+PASS 10 Kill future epoch proof rejected
+PASS 11 Kill altered generic projection rejected
+PASS 12 legacy strict backend does not admit prior map
+PASS 13 future live scope cannot be forged
+PASS 14 altered Generic commit projection cannot prove scope
+PASS 15 old map view read retired
+PASS 16 same connection returns map1
+PASS 17 retired view cannot prove committed scope
+PASS 18 old view Cancel cannot retire new exact capability
+PASS 19 actual HP0 forbids view even live callback true
+PASS 20 dead entry ACK has no capability view
+PASS 21 dead ACK no root publication
+PASS 22 dead reconnect first ACK defers first Attach
+PASS 23 alive revive ACK performs one new-connection RootResume
+PASS 24 accepted quest preserved after dead reconnect revive
+PASS TOTAL 24 PURE_ACTUAL_STORE_COORDINATOR_PERMISSIVE_NAV_NOT_TCP

@@ -1,0 +1,35 @@
+PASS 1 initial Inspect is read-only loading, not unknown execution
+PASS 2 wrong UI action cannot replace granted Accept or forge no-send proof
+PASS 3 Accept consumes server cap and emits exact request once
+PASS 4 old snapshot repeated request sends nothing and cannot settle issued request
+PASS 5 matched durable Accept settles both exact display references
+PASS 6 source page is explicit dialogue, not local progress or reward
+PASS 7 ACK retains exact server page nonce and waits
+PASS 8 duplicate page ACK cannot be issued
+PASS 9 last-page commit offers only explicit Inspect, never automatic Submit
+PASS 10 Ready explicit inspection issues read only, not old root capability
+PASS 11 only matching Submit receipt displays earned70
+PASS 12 committed old Submit cannot replay
+PASS 13 read send failure offers explicit retry without mutating unknown
+PASS 14 explicit read retry remains possible but stays unproved until read terminal
+PASS 15 exact failed readonly request settles its own display only
+PASS 16 Close pending Execute retains unknown across NPC reopen and sends no Cancel
+PASS 17 socket send outcome failure cannot be retried by reopening
+PASS 18 timed-out Execute and late reply do not silently unlock
+PASS 19 map epoch change retires pending mutation without releasing uncertainty
+PASS 20 dead/unACKed owner cannot Inspect or create capability
+PASS 21 invalid server owner is rejected before presentation
+PASS 22 unacknowledged commit cannot settle an issued request
+PASS 23 cap expiry proven before request creation is exact no-send, never uncertain socket outcome
+PASS 24 known-no-send permits new explicit inspection, not old capability reuse
+PASS 25 readonly timeout retains explicit retry at same live contact
+PASS 26 closing exact pending Inspect settles read, not a mutation
+PASS 27 settled old read and retry callback cannot clear newer unknown Execute
+PASS 28 retry panel retires on owner epoch change and blocks old callback
+PASS 29 server unknown lock on Inspect is not treated as safe retry
+PASS 30 old Inspect failure and late reply cannot settle subsequent Execute
+PASS 31 late pending-read reply after Close cannot reopen or mint local action
+PASS 32 same NPC id with changed live generation retires retry and old callback
+Unhandled exception. System.Exception: FAIL idle unused capability expiry retains explicit read without sending
+   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|5(Boolean ok, String label) in /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/tests/NormalTaskReinspectionReview/Program.cs:line 9
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/tests/NormalTaskReinspectionReview/Program.cs:line 45

@@ -1,0 +1,18 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 6.77,
+  "peak_group_rss_kib": 347284,
+  "peak_process_rss_kib": 193024,
+  "command": [
+    "dotnet",
+    "build",
+    "tests/Guide1267PreparedStoreReview",
+    "-c",
+    "Release",
+    "-m:1",
+    "-nodeReuse:false",
+    "/p:UseSharedCompilation=false",
+    "--nologo"
+  ]
+}

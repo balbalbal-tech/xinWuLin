@@ -1,0 +1,25 @@
+PASS 1 full composite Join/Kill identity distinct from child Talk identity
+PASS 2 Kill never accepts Talk or page ACK intent
+PASS 3 actual Kill reducer consumes granted Accept once
+PASS 4 duplicate callback cannot send or settle pending mutation
+PASS 5 durable Accept unlocks only explicit read, no local kill progress
+PASS 6 only server credited2 progress and available60 displayed separately from earned70
+PASS 7 server Ready3 grants Submit; no client death/credit/ACK operation exists
+PASS 8 single exact Submit200 preserves prior Talk70 and manual spent10 ledger
+PASS 9 old completed Submit cannot replay
+PASS 10 unknown Kill mutation blocks switching to Talk via shared normal owner gate
+PASS 11 unknown Talk Execute blocks Kill inspection until genuine new connection binding
+PASS 12 explicit read retains existing strict monotonic progress validation
+PASS 13 retired read failure/late reply cannot settle newer Kill Execute
+PASS 14 unacknowledged Kill commit never unlocks execution
+PASS 15 invalid identity is rejected before original UI presentation
+PASS 16 invalid target is rejected before original UI presentation
+PASS 17 invalid owner is rejected before original UI presentation
+PASS 18 invalid progress is rejected before original UI presentation
+PASS 19 Kill Execute timeout remains unknown
+PASS 20 readonly timeout permits explicit same-contact retry only
+PASS 21 death or lost ACK admission retires retry and stale callback
+PASS 22 server explicit unknown Kill lock survives rejected reply
+Unhandled exception. System.Exception: FAIL unused Kill Accept expiry retains explicit read without sending
+   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|10(Boolean yes, String label) in /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/tests/NormalCompositeKillReview/Program.cs:line 9
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/tests/NormalCompositeKillReview/Program.cs:line 30

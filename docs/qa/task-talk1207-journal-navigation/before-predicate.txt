@@ -1,0 +1,1 @@
+   ((row.QuestId is 1204 or 1206 or 1209)&&row.Category=="Accepted"&&row.Progress==0||(row.QuestId is 1205 or 1208)&&row.Category=="Accepted"&&row.Progress is >=0 and <3||row.Category=="AwaitingSubmit"&&row.Progress==target);

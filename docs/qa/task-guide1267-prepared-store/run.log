@@ -1,0 +1,20 @@
+PASS 1 fresh independent root remains inactive
+PASS 2 exclusive active lease
+PASS 3 create never overwrites existing root
+PASS 4 cold open preserves exact root 0
+PASS 5 cold open preserves exact root 1
+PASS 6 cold open does not rewrite root
+PASS 7 no player pose task or reward manufactured
+PASS 8 missing root never implicitly created
+PASS 9 missing path stays absent
+PASS 10 cold open rejects changed Profile
+PASS 11 cold open rejects changed Phase
+PASS 12 cold open rejects changed BindingIdentity
+PASS 13 cold open rejects changed DeploymentIdentity
+PASS 14 cold open rejects changed NpcIdentity
+PASS 15 cold open rejects changed RootSha256
+PASS 16 never imports an existing foreign save
+PASS 17 foreign open refused before creating lease
+PASS 18 foreign directory untouched
+PASS 19 incomplete publication rejected
+PASS TOTAL 19 REAL_DURABLE_PREACTIVATION_ROOT_NO_QUEST_TRANSACTION_OR_PLAYER_POSE

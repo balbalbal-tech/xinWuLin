@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
+ <ItemGroup><Compile Include="../../client/Business/NewRecordedTaskNavigationIntent.cs" Link="ProductionNavigationIntent.cs"/><Compile Include="../../client/Business/NewRecordedQuestJournalClientState.cs" Link="ProductionJournalState.cs"/><Reference Include="Jianxia2.Shared"><HintPath>$(VerifiedSharedAssembly)</HintPath></Reference></ItemGroup>
+ <Target Name="RequireShared" BeforeTargets="ResolveReferences"><Error Condition="!Exists('$(VerifiedSharedAssembly)')" Text="Supply matching VerifiedSharedAssembly."/></Target>
+</Project>

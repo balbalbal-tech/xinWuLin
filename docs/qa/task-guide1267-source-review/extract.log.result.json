@@ -1,0 +1,16 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 2.26,
+  "peak_group_rss_kib": 107888,
+  "peak_process_rss_kib": 107888,
+  "command": [
+    "python3",
+    "tools/task_sources/review_guide1267.py",
+    "config/new-configured-world/npc-readonly-source.v1.json.gz",
+    "docs/qa/task-guide1267-source-review/source-review.json",
+    "--worlddb",
+    "/workspace/scratch/82170c2f696a/map-original-lfs-20261108/.git/lfs/objects/53/a8/53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "--self-test"
+  ]
+}

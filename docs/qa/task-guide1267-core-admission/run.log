@@ -1,0 +1,40 @@
+PASS 1 independent exact three-task policy
+PASS 2 source1267 identity and public level3 gate
+PASS 3 source1267 exact predecessor
+PASS 4 source1267 original650 reward only
+PASS 5 source1267 exact binary-derived 3D landmark
+PASS 6 source1268 identity and public level3 gate
+PASS 7 source1268 exact predecessor
+PASS 8 source1268 original650 reward only
+PASS 9 source1268 exact binary-derived 3D landmark
+PASS 10 source1269 identity and public level3 gate
+PASS 11 source1269 exact predecessor
+PASS 12 source1269 original650 reward only
+PASS 13 source1269 exact binary-derived 3D landmark
+PASS 14 missing task
+PASS 15 foreign policy
+PASS 16 source hash mutation
+PASS 17 forged reward even with rehashed source
+PASS 18 forged level even with rehashed source
+PASS 19 invented career restriction
+PASS 20 removed predecessor
+PASS 21 invented first prerequisite
+PASS 22 changed dialogue group
+PASS 23 source target substituted
+PASS 24 forged publisher EntityId
+PASS 25 forged publisher PrototypeId
+PASS 26 forged publisher MapId
+PASS 27 swapped NPC roles
+PASS 28 forged landmark X
+PASS 29 forged landmark Y
+PASS 30 forged landmark Z
+PASS 31 forged landmark LandmarkId
+PASS 32 forged landmark MapId
+PASS 33 forged landmark MapType
+PASS 34 forged landmark identity
+PASS 35 forged NPC identity
+PASS 36 rebound registry
+PASS 37 cannot import new chain under legacy policy
+PASS 38 unchanged six-task admission still succeeds
+PASS 39 old recovery contract refuses admission-only chain
+PASS TOTAL 39 REAL_CORE_SOURCE_ADMISSION_ONLY_NO_HOST_STORE_OR_TCP

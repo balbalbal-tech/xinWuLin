@@ -21,6 +21,7 @@ internal sealed class NewDefaultGenericClientCoordinator:INewSourceTaskFormAdapt
  private object displayOwner=new();private long displayRevision;
  private NewTalkFamilyPage? retainedPage;
  private NewSourceTaskFormSnapshot? inspectOrigin,readRetry;
+ private IReadOnlyDictionary<uint,string> sourcePreludes=new Dictionary<uint,string>();
  internal event Action? Changed;
  internal event Action<NewSourceTaskTrackerSnapshot,NewConfiguredEntityState>? InspectionConfirmed;
  internal event Action<uint>? TrackerRetired,TrackerReadRetired;
@@ -33,7 +34,32 @@ internal sealed class NewDefaultGenericClientCoordinator:INewSourceTaskFormAdapt
  {current=context;actor=getActor;send=sender;state=new(context,getActor,monotonicMilliseconds);}
  // Main calls only when loading a genuinely new connection's owned source closure.
  internal void Bind(NewTalkFamilyBindingInput? source)
- {state.Bind(source);opened=null;target=null;displayOwner=new();definitive.Clear();displayRequests=new();definitelyNotSent=new();OutcomeUnknown=false;Notice="";Current=null;Dialogue=null;retainedPage=null;inspectOrigin=readRetry=null;Changed?.Invoke();}
+ {var previews=SourcePreludes(source);state.Bind(source);sourcePreludes=previews;opened=null;target=null;displayOwner=new();definitive.Clear();displayRequests=new();definitelyNotSent=new();OutcomeUnknown=false;Notice="";Current=null;Dialogue=null;retainedPage=null;inspectOrigin=readRetry=null;Changed?.Invoke();}
+ // Optional readonly acceptance text, distinct from the condition pages/ACKs.
+ // The owned NPC catalog has already checked text hashes and source identities.
+ // Only complete normal four-page source groups for this supported pair are shown.
+ private static IReadOnlyDictionary<uint,string> SourcePreludes(NewTalkFamilyBindingInput? source)
+ {
+  var result=new Dictionary<uint,string>();if(source is null)return result;
+  using var npc=System.Text.Json.JsonDocument.Parse(source.NpcJson);
+  using var packet=System.Text.Json.JsonDocument.Parse(source.SourcePacketJson);
+  foreach(var definition in source.Definitions.Where(d=>d.QuestId is 1204 or 1207))
+  {
+   var row=npc.RootElement.GetProperty("npcs").EnumerateArray().Single(n=>n.GetProperty("entityId").GetUInt32()==definition.Publisher.EntityId);
+   var choice=row.GetProperty("choices").EnumerateArray().Single(c=>c.GetProperty("key").GetString()==$"quest:{definition.QuestId}:publisher");
+   uint group=choice.GetProperty("sourceFields").GetProperty("questBeforeDialogues")[0].GetUInt32();
+   var original=packet.RootElement.GetProperty("entries").EnumerateArray().Single(e=>e.GetProperty("questId").GetUInt32()==definition.QuestId);
+   var packetGroup=original.GetProperty("beforeDialogueGroup");
+   if(group==0||packetGroup.ValueKind!=System.Text.Json.JsonValueKind.Number||!packetGroup.TryGetUInt32(out uint packetGroupId)||packetGroupId!=group)continue;
+   var groups=choice.GetProperty("dialogueGroups").EnumerateArray().Where(g=>g.GetProperty("timing").GetString()=="before"&&g.GetProperty("phase").GetString()=="Accept"&&g.GetProperty("index").GetInt32()==0&&g.GetProperty("groupId").GetUInt32()==group&&g.GetProperty("status").GetString()=="PRESENT").ToArray();
+   if(groups.Length!=1)continue;var lines=groups[0].GetProperty("lines").EnumerateArray().ToArray();
+   if(lines.Length!=4||lines.Where((line,i)=>line.GetProperty("dialogueId").GetUInt32()!=group+(uint)i||line.GetProperty("type").GetInt32()!=0||line.GetProperty("who").GetInt32()!=0||line.GetProperty("keep").GetInt32()!=0||line.GetProperty("param").GetInt32()!=0||line.GetProperty("text").ValueKind!=System.Text.Json.JsonValueKind.String).Any())continue;
+   string text="来源接取前言（仅预览，不推进任务）\n"+string.Join("\n\n",lines.Select((line,i)=>$"{i+1}/{lines.Length}  {line.GetProperty("text").GetString()}"));
+   // Missing/oversized optional source never becomes invented or truncated text.
+   if(text.Length<=6000)result.Add(definition.QuestId,text);
+  }
+  return result;
+ }
  internal void Activate(uint questId,NewConfiguredEntityState selected)
  {
   if(OutcomeUnknown){Notice="任务操作结果未确认；请显式重连读取真实存档，不重复提交。";Changed?.Invoke();return;}
@@ -66,7 +92,7 @@ internal sealed class NewDefaultGenericClientCoordinator:INewSourceTaskFormAdapt
   }
   string expected=action switch{NewSourceTaskFormAction.Accept=>"Accept",NewSourceTaskFormAction.Submit=>"Submit",NewSourceTaskFormAction.BeginTalk=>"Talk",_=>""};
   if(state.Capability?.Action!=expected)return;
-  var request=state.Execute();if(request is null){KnownNotSent(snapshot);Close(false);return;}
+  var request=state.Execute();if(request is null){KnownNotSent(snapshot);if(!OfferExpiredActionRead(snapshot))Close(false);else Refresh();return;}
   definitelyNotSent.Remove(snapshot);displayRequests.Add(snapshot,new(request.RequestId));Refresh();Send(request);
  }
  private void KnownNotSent(NewSourceTaskFormSnapshot snapshot)
@@ -118,8 +144,9 @@ internal sealed class NewDefaultGenericClientCoordinator:INewSourceTaskFormAdapt
  internal void Tick()
  {
   if(readRetry is not null){if(!ContactCurrent()){readRetry=null;Refresh();}return;}
-  if(!state.IsOpen)return;var before=state.Pending;state.Tick();
+  if(!state.IsOpen)return;var before=state.Pending;var unusedAction=before is null&&state.Capability is not null?Current:null;state.Tick();
   if(state.IsOpen&&CurrentOwner())return;
+  if(unusedAction is not null&&OfferExpiredActionRead(unusedAction)){Refresh();return;}
   if(before is not null&&Mutating(before))LockUnknown("角色/地图范围变化或任务超时，执行结果未确认；请重连核对。");
   state.Retire();if(before is not null&&!Mutating(before))ReadTerminated(before,"读取范围变化或超时；当前NPC仍有效时可显式重新核验。");Refresh();
  }
@@ -129,6 +156,23 @@ internal sealed class NewDefaultGenericClientCoordinator:INewSourceTaskFormAdapt
   if(pending is{Operation:NewTalkFamilyOperation.Inspect}){definitive.Add(pending.RequestId);TrackerReadRetired?.Invoke(pending.QuestId);}
   if(pending is not null&&Mutating(pending)){LockUnknown("已关闭任务窗口，之前操作结果仍未确认；请重连核对。");state.Retire();Refresh();return;}
   var cancel=notifyServer?state.Close():null;if(!notifyServer)state.Retire();retainedPage=null;Refresh();if(cancel is not null)Send(cancel);
+ }
+ // An unused capability has no uncertain write to settle. Preserve only an
+ // explicit fresh read at the same still-live contact after its lease expires.
+ // Never recycle its token/root, manufacture a receipt, or recover an issued page.
+ private bool OfferExpiredActionRead(NewSourceTaskFormSnapshot snapshot)
+ {
+  if(state.IsOpen||OutcomeUnknown||!ContactCurrent()||!ReferenceEquals(Current,snapshot)||
+     snapshot.Waiting||snapshot.OutcomeUnknown||!snapshot.CanExecute||
+     snapshot.Action is not(NewSourceTaskFormAction.Accept or NewSourceTaskFormAction.Submit or NewSourceTaskFormAction.BeginTalk)||
+     displayRequests.TryGetValue(snapshot,out _))return false;
+  KnownNotSent(snapshot);
+  Notice="任务操作许可已过期，尚未发送操作；请重新核验当前NPC。";
+  readRetry=snapshot with{DisplayRevision=++displayRevision,
+   ConditionText=Notice+"\n上次资格与进度已过期；只有新回复才能提供新的操作许可。",
+   KnownRewardText="重新核验仅发送读取；不接取、不确认对白、不提交、不发奖。",
+   Action=NewSourceTaskFormAction.Inspect,CanExecute=true,Waiting=false,OutcomeUnknown=false};
+  retainedPage=null;inspectOrigin=null;TrackerReadRetired?.Invoke(snapshot.QuestId);return true;
  }
  private void ReadTerminated(NewTalkFamilyRequest request,string message)
  {
@@ -157,6 +201,7 @@ internal sealed class NewDefaultGenericClientCoordinator:INewSourceTaskFormAdapt
   bool waiting=state.Pending is{} pending&&Mutating(pending);
   NewSourceTaskFormAction? action=state.Capability?.Action switch{"Accept"=>NewSourceTaskFormAction.Accept,"Submit"=>NewSourceTaskFormAction.Submit,"Talk"=>NewSourceTaskFormAction.BeginTalk,_=>null};
   string condition=$"来源NPC：{d.Publisher.Name} → {d.Verifier.Name}\n来源条件对白：{d.Pages.Length}页；资格仍由服务端核验。\n"+(state.Snapshot is{} s?$"服务端任务状态：{s.Phase}；当前条件进度 {s.Progress}/1":"正在读取真实角色与NPC的任务状态；尚未执行。");
+  if(sourcePreludes.TryGetValue(d.QuestId,out string? prelude))condition+="\n\n"+prelude;
   string reward=$"来源奖励经验：{d.SourceExperience}（仅提交并获持久化回执才入账）"+(state.Snapshot is{} snap?$"\n同根任务累计已得：{snap.GenericExperience}；同根当前可用：{snap.RootExperience}":"");
   bool inspect=action is null&&state.Snapshot is not null&&state.Pending is null&&state.Page is null&&!OutcomeUnknown&&ContactCurrent();
   if(inspect){action=NewSourceTaskFormAction.Inspect;condition+="\n可显式重新核验当前NPC；本按钮仅发送读取，不自动执行任务。";}

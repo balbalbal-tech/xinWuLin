@@ -1,0 +1,27 @@
+{
+  "formalDllCountVerified": 86,
+  "formalHashesReference": "docs/qa/task-store-continuity-verification/dependency-match.json",
+  "referenceSha256": "9b6e8d1a488c21e874fafb37bd590a5550d853fc107458400e43a98b6950d3b1",
+  "unchangedFormalSourceScopes": [
+    "server-business/Online/CharacterDirectory/NewOrdinaryCharacterWorldRootFactory.cs",
+    "server-business/Online/New_ConfiguredManualLevelWorldSave.cs",
+    "server-business/Online/DefaultGenericQuest/NewDefaultGenericQuestStartup.cs",
+    "server-business/Online/New_ConfiguredManualLevelCombatSession.cs",
+    "server-business/Online/DefaultGenericQuest/NewDefaultGenericQuestHostSession.cs",
+    "server-business/Online/DefaultGenericQuest/NewDefaultGenericQuestCoordinator.cs",
+    "server-business/Online/GenericTalkFamily",
+    "server-business/Online/ManualLevelSessionOnline.cs"
+  ],
+  "comparedTo": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+  "explicitlyRecompiledProjects": [
+    "GenericQuestCore (complete production source)",
+    "QuestStoreDurability (complete production source)",
+    "Guide1267CommittedHistory/Store (complete production Store source plus level resource)",
+    "Guide1267LiveOwnerResume (actual SourceBinding, VisitStore, ColdVisit, ResumeStore and test)"
+  ],
+  "hostNotRecompiledOrStarted": true,
+  "parentProof": "docs/qa/task-guide1267-authoritative-genesis/dependency-proof.json",
+  "formalStoreDllReferenceExcluded": true,
+  "storeSourceBase": "All existing Store sources unchanged from b40e2c8; new CommittedHistoryReader.cs compiled with them.",
+  "formalCoreAndDurabilityDllReferencesExcluded": true
+}

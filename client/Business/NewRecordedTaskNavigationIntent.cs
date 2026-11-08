@@ -24,7 +24,7 @@ public sealed class NewRecordedTaskNavigationIntent(TimeProvider? time=null)
   string primitive=row.QuestId switch{1204 or 1207=>"Talk",1205 or 1208=>"Kill",1206 or 1209=>"Guide",_=>""};
   int target=primitive=="Kill"?3:1;
   return primitive!=""&&row.Primitive==primitive&&row.TargetCount==target&&!row.RewardReceiptVerified&&!row.ExecutionEnabled&&row.DefinitionSourceSha256==source&&
-   ((row.QuestId is 1204 or 1206 or 1209)&&row.Category=="Accepted"&&row.Progress==0||(row.QuestId is 1205 or 1208)&&row.Category=="Accepted"&&row.Progress is >=0 and <3||row.Category=="AwaitingSubmit"&&row.Progress==target);
+   ((row.QuestId is 1204 or 1207 or 1206 or 1209)&&row.Category=="Accepted"&&row.Progress==0||(row.QuestId is 1205 or 1208)&&row.Category=="Accepted"&&row.Progress is >=0 and <3||row.Category=="AwaitingSubmit"&&row.Progress==target);
  }
  static bool SameFact(NewRecordedQuestLogRow actual,NewRecordedQuestLogRow held)=>Row(actual,held.DefinitionSourceSha256)&&actual.QuestId==held.QuestId&&actual.Primitive==held.Primitive&&actual.Category==held.Category&&actual.Progress==held.Progress&&actual.TargetCount==held.TargetCount;
  public void Cancel(){Stage=Phase.None;Owner=null;SelectedFact=null;PortalKey="";ReadId=ReadView=0;Generation=checked(Generation+1);}

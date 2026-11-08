@@ -1,0 +1,25 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1: explicit row selection drives detail
+PASS 2: pending refresh removes stale detail and navigation
+PASS 3: stale row and disabled destination cannot navigate
+PASS 4: confirmed reordered refresh restores selected identity
+PASS 5: missing selected identity falls back to first current task
+PASS 6: confirmed empty has no selection or navigation
+PASS 7: close and reopen clear prior reading preference
+PASS 8: opening initially focuses safe close control
+PASS 9: Tab reaches first confirmed task row
+PASS 10: keyboard focus is not hidden by source empty style override
+PASS 11: Tab reaches next confirmed task row
+PASS 12: focus traversal alone neither selects nor navigates
+PASS 13: Enter explicitly reads focused task without navigation
+PASS 14: destination requires a separate explicit activation
+PASS 15: Tab reaches read-only refresh
+PASS 16: keyboard refresh invokes exactly one read callback
+PASS 17: pending read keeps keyboard focus on safe close
+PASS 18: pending view has only close in Tab cycle and Enter closes it
+PASS 19: Shift Tab cycles backward inside journal
+PASS 20: Enter on destination invokes exactly one explicit navigation callback
+PASS 21: background refresh does not steal focus from another panel
+PASS 22: owner retirement closes view without side effects
+PASS TOTAL 22: original journal widgets, synthetic snapshots; no Main/Host acceptance
