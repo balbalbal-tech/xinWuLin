@@ -13,8 +13,8 @@ using Catalog=realhost::Jianxia2.BusinessHost.ConfiguredWorld.NewConfiguredWorld
 using Population=realhost::Jianxia2.BusinessHost.ConfiguredWorld.NewConfiguredPopulationCatalog;
 using Travel=realhost::Jianxia2.BusinessHost.ConfiguredWorld.NewConfiguredWorldTravel;
 using Save=realhost::Jianxia2.BusinessHost.ConfiguredWorld.NewConfiguredWorldSave;
-if(args.Length is not (4 or 5)||(args.Length==5&&args[4] is not ("--xiangyang-wudang" or "--yangzhou-xinghua" or "--yangzhou-beggars" or "--bianjing-east-yanmen" or "--yanmen-huining" or "--bianjing-south" or "--bianjing-south-xinghua" or "--yurong-wulin" or "--chengdu-emei" or "--quanzhou-north")))throw new ArgumentException("expected root assets fresh-stage report [--xiangyang-wudang|--yangzhou-xinghua|--yangzhou-beggars|--bianjing-east-yanmen|--yanmen-huining|--bianjing-south|--bianjing-south-xinghua|--yurong-wulin|--chengdu-emei|--quanzhou-north]");
-(uint startMap,uint endMap)=args.Length==4?(8u,25u):args[4]=="--xiangyang-wudang"?(22u,36u):args[4]=="--yangzhou-xinghua"?(29u,41u):args[4]=="--yangzhou-beggars"?(29u,34u):args[4]=="--bianjing-east-yanmen"?(14u,86u):args[4]=="--yanmen-huining"?(86u,93u):args[4]=="--bianjing-south"?(12u,39u):args[4]=="--bianjing-south-xinghua"?(39u,41u):args[4]=="--yurong-wulin"?(67u,134u):args[4]=="--chengdu-emei"?(3u,4u):(9u,25u);
+if(args.Length is not (4 or 5)||(args.Length==5&&args[4] is not ("--xiangyang-wudang" or "--yangzhou-xinghua" or "--yangzhou-beggars" or "--bianjing-east-yanmen" or "--yanmen-huining" or "--bianjing-south" or "--bianjing-south-xinghua" or "--yurong-wulin" or "--chengdu-emei" or "--quanzhou-north" or "--chengdu-city")))throw new ArgumentException("expected root assets fresh-stage report [--xiangyang-wudang|--yangzhou-xinghua|--yangzhou-beggars|--bianjing-east-yanmen|--yanmen-huining|--bianjing-south|--bianjing-south-xinghua|--yurong-wulin|--chengdu-emei|--quanzhou-north|--chengdu-city]");
+(uint startMap,uint endMap)=args.Length==4?(8u,25u):args[4]=="--xiangyang-wudang"?(22u,36u):args[4]=="--yangzhou-xinghua"?(29u,41u):args[4]=="--yangzhou-beggars"?(29u,34u):args[4]=="--bianjing-east-yanmen"?(14u,86u):args[4]=="--yanmen-huining"?(86u,93u):args[4]=="--bianjing-south"?(12u,39u):args[4]=="--bianjing-south-xinghua"?(39u,41u):args[4]=="--yurong-wulin"?(67u,134u):args[4]=="--chengdu-emei"?(3u,4u):args[4]=="--quanzhou-north"?(9u,25u):(3u,2u);
 
 var root=args[0];var assets=args[1];var stage=args[2];if(Directory.Exists(stage))throw new Exception("fresh fixture stage required");int checks=0;
 void Check(bool ok,string why){checks++;if(!ok)throw new Exception(why);}
@@ -38,8 +38,9 @@ if(startMap==86)Check(original.Select(p=>p.Key).Order().SequenceEqual(new[]{"NEW
 if(startMap==12)Check(original.Select(p=>p.Key).Order().SequenceEqual(new[]{"NEW-source-portal:12:244","NEW-source-portal:39:314"}),"exact retained Bianjing/South rows");
 if(startMap==39)Check(original.Select(p=>p.Key).Order().SequenceEqual(new[]{"NEW-source-portal:39:316","NEW-source-portal:41:366"}),"exact retained BianjingSouth/Xinghua rows");
 if(startMap==67)Check(original.Select(p=>p.Key).Order().SequenceEqual(new[]{"NEW-source-portal:134:494","NEW-source-portal:67:356"}),"exact retained Yurong/Wulin rows");
-if(startMap==3)Check(original.Select(p=>p.Key).Order().SequenceEqual(new[]{"NEW-source-portal:3:203","NEW-source-portal:4:224"}),"exact retained ChengduSouth/Emei rows");
+if(startMap==3&&endMap==4)Check(original.Select(p=>p.Key).Order().SequenceEqual(new[]{"NEW-source-portal:3:203","NEW-source-portal:4:224"}),"exact retained ChengduSouth/Emei rows");
 if(startMap==9)Check(original.Select(p=>p.Key).Order().SequenceEqual(new[]{"NEW-source-portal:25:282","NEW-source-portal:9:238"}),"exact retained QuanzhouNorth/Quanzhou rows");
+if(startMap==3&&endMap==2)Check(original.Select(p=>p.Key).Order().SequenceEqual(new[]{"NEW-source-portal:2:198","NEW-source-portal:3:201"}),"exact retained ChengduSouth/Chengdu rows");
 using(var save=new Save(Path.Combine(stage,"save"),catalog,startMap))using(var timeout=new CancellationTokenSource(TimeSpan.FromSeconds(45))){
  var reserve=new TcpListener(IPAddress.Loopback,0);reserve.Start();int port=((IPEndPoint)reserve.LocalEndpoint).Port;reserve.Stop();Task host=Host.RunAsync(port,catalog,population,travel,save,timeout.Token);
  try{
