@@ -1,0 +1,26 @@
+{
+  "scope": "Static effect record address calculation and shared flag consumer; no effect or GS execution",
+  "source_provenance": "../missile-region-20261108/SOURCE_PINS.json",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x5d6fac",
+      "end_exclusive": "0x5d7061",
+      "file_offset": "0x1d6fac",
+      "bytes": 181,
+      "sha256": "893a28ee50b17afe29ed67d84c9a360afe74bb0da22c701e6f5b6e5a24795c25",
+      "fde_verified": true,
+      "evidence": "docs/feature-gaps/effect-record-layout-20261108/5d6fac.asm"
+    },
+    {
+      "entry": "0x5c4008",
+      "end_exclusive": "0x5c4904",
+      "file_offset": "0x1c4008",
+      "bytes": 2300,
+      "sha256": "9fed952e25e1b86872b2556b0d0016d34eca85fdbf7d474b229bcd8039642bbb",
+      "fde_verified": true,
+      "evidence": "docs/feature-gaps/effect-record-layout-20261108/5c4008.asm"
+    }
+  ],
+  "status": "PASS"
+}
