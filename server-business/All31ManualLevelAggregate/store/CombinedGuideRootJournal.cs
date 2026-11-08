@@ -150,7 +150,8 @@ public sealed partial class FreshCombatQuestStore
  static void ValidateCombinedAccept(G.Deployment d,G.Aggregate before,G.QuestTransaction tx,G.WorldContext actual,long floor)
  {
   G.GuideOnly1267GenesisRecovery.Snapshot(d,before);var b=before.World;G.RecoveryRules.World(actual);
-  if(actual.CharacterId!=b.CharacterId||actual.Connection!=b.Connection||actual.Epoch<b.Epoch||actual.Epoch==b.Epoch&&(actual.MapId!=b.MapId||actual.PoseRevision<b.PoseRevision)||actual.Level!=b.Level||actual.Career!=b.Career||actual.Sect!=b.Sect||actual.Gender!=b.Gender||actual.Camp!=b.Camp)throw Conflict("combined_accept_actual_world_scope");
+  // Same-root manual upgrades after Genesis do not revoke original NPC eligibility.
+  if(actual.CharacterId!=b.CharacterId||actual.Connection!=b.Connection||actual.Epoch<b.Epoch||actual.Epoch==b.Epoch&&(actual.MapId!=b.MapId||actual.PoseRevision<b.PoseRevision)||actual.Level<b.Level||actual.Career!=b.Career||actual.Sect!=b.Sect||actual.Gender!=b.Gender||actual.Camp!=b.Camp)throw Conflict("combined_accept_actual_world_scope");
   if(tx.Kind!="Accept"||tx.BeforeRevision!=0||tx.BeforeSha256!=G.Policy.Hash(before)||tx.AfterSha256!=G.Policy.Hash(tx.After)||tx.TransactionSha256!=G.Policy.Hash(tx with{TransactionSha256=""}))throw Conflict("combined_accept_original_hash_chain");
   // Validation-only projection: actual is derived from the real pre-CAS root.
   // The original transaction is checked above and is the only object persisted.
