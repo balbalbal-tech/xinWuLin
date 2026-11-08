@@ -1,0 +1,13 @@
+# Schema17 authenticated local read gate
+
+This is an explicit, unregistered server component. Trusted composition supplies one actual already-opened schema17 read session and a64-lowercase-hex SHA256 digest of a random256-bit local credential. Clients cannot choose a root path, creation policy, digest, Store or factory. No credential is generated, saved or sent by production code. Tests use disposable random credentials only and never log them.
+
+Authentication checks a canonical64hex credential in constant time against that configured digest, then issues an in-memory reference bound to the exact transport object. Selection checks the actual root character/hash and consumes the authentication's selection opportunity once. Reads require that exact server-issued selection reference and transport. Successful or failed reauthentication retires previous owner/selection references; closed transports and disposed gates reject reads. A gate owns its read session and releases the actual Store lease on close. Root identifiers and digests are not bearer permissions.
+
+The gate does not issue AggregateLease or authorize task execution. The existing strict query still reports disabled acceptance/completion and zero fresh task history. No profile/schema/source identity changed. Existing14/15/16 routes and defaults remain unchanged. The17 factory is intentionally incompatible with the existing playable directory interface, whose creation model omits Sex and whose selection exposes runnable WorldSave.
+
+Tests compile all actual changed sources and actual Store/Core. They use real fresh creation, close/cold-open, positive/negative credential checks, unissued references, foreign transport/root identity, selection replay, reauthentication revocation, disconnect/close and unchanged cold root identity. MemoryStream supplies transport object identity only: this does NOT demonstrate TCP framing, encryption, account-directory persistence, reconnect or lobby integration. Those remain future separately reviewed work; a credential must not be transmitted over an unprotected network. Original task hook remains unproved and no reward is issued.
+
+Fixed Store dependency remains schema17 branch bb7d18647 (NPC base e70); concurrent NPC Journal-only ticket/CAS changes are intentionally not silently merged during this run. Existing shared lock and unchanged120s/1024MiB group/768MiB process guard are required. No full Host/Client/Godot execution.
+
+Recorded result:19 checks passed,11.03s, group peak490460KiB/process300464KiB, exit0 and no protection trigger. All changed code compiled; real fresh/cold roots were used. Full application acceptance remains untested.
