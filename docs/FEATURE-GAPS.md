@@ -629,3 +629,21 @@ InspectCurrentOriginal701TargetLookup明确是只读诊断：它能核查真实�
 随机适配器在无样本时已经记录一次seed和一次draw尝试，但返回false；处理器停在5b8fcc，不推断输出或清理。此前真实命令已消费、目标前缀已写的事实不能被回滚叙述抹掉。owner只准一次seed/draw，重复调用和跨pair复用会拒绝。后续执行链必须保留这种部分完成边界，不能用0兜底、自动重抽或重新pop来制造成功。该文件5b9155只是本切片结束，不证明之后没有独立续接，也不证明已完成攻击。
 
 本批 [随机边界静态证据](feature-gaps/ai-handler-random-boundaries-20261108.json) 核验保留处理器字节和当前适配/缺样本/写入代码。未运行随机、怪物、技能、编译或完整ELF；历史fixture结果未计作本批测试。
+
+## 第二十六批：目标动作、递归归属与技能许可
+
+本批补目标已找到之后的准入语义，避免把可查目标直接当作可攻击目标；不改AI或技能代码。
+
+### FG-AISTATUS-001：动作5/6不是实体类型5/6，状态false不是最终允许
+
+原 [4d4906](reverse/gs-ai/recursive-predicate-companion/evidence/4d4906.asm) 读取root+140并比较参数；[4d492a](reverse/gs-ai/recursive-predicate-companion/evidence/4d492a.asm) 先比较5，未中才比较6。因此这是动作值判断，不是kind+15C或移动端actor类型。[5d0c1a](reverse/gs-ai/recursive-predicate-companion/evidence/5d0c1a.asm) 在动作5/6时返回0；其他动作再检查属性C1的0x2、(C1&0xC000)==0x4000，仍未命中才读取C2的0x1。这里的数值不应未经其他证据直接命名为无敌、死亡或阵营规则。
+
+当前 [Original701目标准入](../server/GS/WalkStep/Recovered_Native701TargetAdmission.cs) 保留重复动作读和C1/C2短路。即使记录字段名为TargetProtected，也只代表该有限谓词的观察：true停在尚未闭合的5d0f6c许可调用前，false到6a0a55仍没有6a0776最终成功值。不能将false直接转换为“允许攻击”，也不能将true当作整条原攻击规则的最终拒绝。
+
+### FG-AISTATUS-002：归属递归与未知属性不能用默认值消除
+
+原5d0c1a先查E8对应owner，非空时才读目标EC并比较owner UID；相等则递归调用同一谓词，而非继续仅检查本体动作。当前有限持有者在匹配owner的递归点5d0c84明确停止，在未知目标字段时返回相应未知边界。不能跳过owner递归、把未知C1/C2置零，或把没有观察到状态位当作确认为零。
+
+[既有目标准入说明](gs-npc-original701-target-admission/SCOPE.md) 将当前零值追溯到实际reset及同实例存储，未宣称所有怪物/玩家默认零。本批仅审查该说明与当前读取器，不重新执行reset或历史fixture。迁移需先证明状态字段生产者、owner身份和生命周期，再覆盖动作5/6短路、C1遮罩、C2必要读、owner消失/UID不符/递归；未知域必须保留，不由UI目标、目录可查或冷却为零替代。
+
+本批 [目标状态静态证据](feature-gaps/ai-target-status-boundaries-20261108.json) 对三份保留反汇编拼接字节匹配既有pin，核对当前动作/状态/递归边界。未执行状态注入、owner递归、AI、技能或构建。

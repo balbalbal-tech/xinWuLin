@@ -1,0 +1,58 @@
+{
+  "scope": "Static retained instructions and fixed-baseline source only; no status injection, owner recursion, AI, skills or build",
+  "target_commit": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+  "existing_pin_manifest": "docs/gs-npc-original701-target-admission/SOURCE_PINS.json",
+  "verified_instruction_evidence": [
+    {
+      "retained_disassembly": "docs/reverse/gs-ai/recursive-predicate-companion/evidence/4d4906.asm",
+      "bytes": 36,
+      "verified_pin": {
+        "name": "action equality getter",
+        "start": "0x4d4906",
+        "end_exclusive": "0x4d492a",
+        "sha256": "cb399702bc17d4ffbf7bc37f1b5616dd84bed9dd0fbcfb79ed6704602c56a344"
+      }
+    },
+    {
+      "retained_disassembly": "docs/reverse/gs-ai/recursive-predicate-companion/evidence/4d492a.asm",
+      "bytes": 71,
+      "verified_pin": {
+        "name": "action5 or6 short circuit",
+        "start": "0x4d492a",
+        "end_exclusive": "0x4d4971",
+        "sha256": "49909080ad8f4463b6fb13c169c42551ff1f98cfbe150428acb1a521f8cb2250"
+      }
+    },
+    {
+      "retained_disassembly": "docs/reverse/gs-ai/recursive-predicate-companion/evidence/5d0c1a.asm",
+      "bytes": 266,
+      "verified_pin": {
+        "name": "original target status",
+        "start": "0x5d0c1a",
+        "end_exclusive": "0x5d0d24",
+        "sha256": "57c3f72630e65be5c8cc0cd160364009d29f44b527ebe7881db9974fd8dcf939"
+      }
+    }
+  ],
+  "current_boundary_markers": {
+    "server/GS/WalkStep/Recovered_Native701TargetAdmission.cs": [
+      "if(parent is not null)",
+      "if(ownerUid==expected)return Stop(0x5d0c84",
+      "\"TargetActionEquals5\",0x140",
+      "\"TargetActionEquals6\",0x140",
+      "if(action==5)protection=false",
+      "if(action==6)protection=false",
+      "(c1&2)!=0||(c1&0xc000)==0x4000",
+      "0x1c0+4*0xc2)&1",
+      "return Stop(0x6a090f",
+      "return Stop(0x6a0a55",
+      "catch(NewSkillEntryUnknown e)"
+    ]
+  },
+  "limitations": [
+    "Full ELF not reacquired or executed",
+    "Historical reset/fixture not rerun",
+    "Predicate result is not final skill permission"
+  ],
+  "status": "PASS"
+}
