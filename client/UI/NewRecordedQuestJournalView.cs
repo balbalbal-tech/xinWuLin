@@ -8,7 +8,9 @@ public partial class NewRecordedQuestJournalView:Control
  SourcePrefabView? source;Control? grid,template;Button? refresh;
  readonly List<Control> rows=[];
  readonly List<(uint QuestId,Control Marker)> selectionMarkers=[];
- NewRecordedQuestLogReply? shown;long generation;uint? selected;
+ NewRecordedQuestLogReply? shown;long generation;
+ readonly NewRecordedQuestJournalSelection selection=new();
+ uint? selected=>selection.Selected;
  Func<bool> current=()=>false;Func<uint,string> title=_=>"";Action read=()=>{},dismiss=()=>{};
  Func<NewRecordedQuestLogReply,NewRecordedQuestLogRow,bool> canNavigate=(_,_)=>false;
  Action<NewRecordedQuestLogReply,NewRecordedQuestLogRow> navigate=(_,_)=>{};Button? destination;
@@ -43,7 +45,7 @@ public partial class NewRecordedQuestJournalView:Control
   if(refresh is not null)refresh.Disabled=!canRead;
   if(!ReferenceEquals(shown,snapshot))
   {
-   ClearRows();shown=snapshot;selected=null;
+   ClearRows();shown=snapshot;selection.Present(snapshot?.Rows.Select(x=>x.QuestId));
    if(snapshot is not null)
    {
     long own=generation;
@@ -54,9 +56,8 @@ public partial class NewRecordedQuestJournalView:Control
      var text=SourcePrefabView.ChildComponent<Label>(row,"$name")??throw new InvalidDataException("journal_source_row_label");SourcePrefabView.SetSourceText(text,title(item.QuestId));text.TooltipText=title(item.QuestId);
      var buttons=SourcePrefabView.Descendants(row).OfType<Button>().ToArray();foreach(var b in buttons){b.Disabled=true;b.MouseFilter=MouseFilterEnum.Ignore;}
      var button=buttons.FirstOrDefault()??throw new InvalidDataException("journal_source_row_button");button.Name="SourceQuestJournalRow"+item.QuestId;button.Disabled=false;button.MouseFilter=MouseFilterEnum.Stop;
-     button.Pressed+=()=>{if(own!=generation||!IsOpen||!current()||!ReferenceEquals(shown,snapshot))return;selected=item.QuestId;RenderDetail(status);};
+     button.Pressed+=()=>{if(own!=generation||!IsOpen||!current()||!ReferenceEquals(shown,snapshot))return;selection.Select(item.QuestId,snapshot.Rows.Select(x=>x.QuestId));RenderDetail(status);};
     }
-    selected=snapshot.Rows.FirstOrDefault()?.QuestId;
    }
   }
   RenderDetail(status);
@@ -75,6 +76,6 @@ public partial class NewRecordedQuestJournalView:Control
   source.SetText("$questDesc",$"NEW只读记录；不表示当前可接或可提交，仅显式点“前往任务NPC/前往交付NPC/前往任务地点/前往任务怪物”才导航；不会自动核验/接取/对白/提交/发奖；地点到达可能由服务器自然记录任务进度；怪物导航只靠近，不攻击或追击，可能受到反击，已发移动不能回滚。\n{detail}\n{(shown?.Scope is{} s?$"上次确认存档版本 {s.StoreRevision}；仅当前普通1204–1209，不代表原版完整任务系统。":"仅展示服务器确认的已存在记录。")}");
   if(source.Object("$questInfo") is{} info)source.ReflowSourceTable(info);
  }
- public void Retire(){generation++;shown=null;selected=null;ClearRows();grid=null;template=null;refresh=null;destination=null;canNavigate=(_,_)=>false;navigate=(_,_)=>{};current=()=>false;read=()=>{};dismiss=()=>{};if(source is{} old){source=null;old.Hide();RemoveChild(old);old.QueueFree();}Hide();}
- public override void _ExitTree(){generation++;source=null;grid=null;template=null;refresh=null;shown=null;rows.Clear();selectionMarkers.Clear();current=()=>false;read=()=>{};dismiss=()=>{};}
+ public void Retire(){generation++;shown=null;selection.Clear();ClearRows();grid=null;template=null;refresh=null;destination=null;canNavigate=(_,_)=>false;navigate=(_,_)=>{};current=()=>false;read=()=>{};dismiss=()=>{};if(source is{} old){source=null;old.Hide();RemoveChild(old);old.QueueFree();}Hide();}
+ public override void _ExitTree(){generation++;selection.Clear();source=null;grid=null;template=null;refresh=null;shown=null;rows.Clear();selectionMarkers.Clear();current=()=>false;read=()=>{};dismiss=()=>{};}
 }
