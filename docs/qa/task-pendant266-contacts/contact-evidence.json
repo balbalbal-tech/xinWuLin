@@ -1,0 +1,172 @@
+{
+  "classification": "exact-original-gs100-candidate-script-closure-not-runtime-admission",
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "endpoints": {
+    "male": {
+      "task": 266,
+      "phase": "accept",
+      "candidateNotSelected": {
+        "mapKey": "5988037fa7f800370581c30c23d3b12a37655a9c:100",
+        "sourceGsMapId": 100,
+        "sourceLinkStatus": "STRICT_SOURCE_MAP_IMPORTED",
+        "coordinateSpace": "GS-native-source-integer",
+        "displayName": "男装店老板",
+        "fileOffset": 2112,
+        "index": 0,
+        "nativeX": 42870,
+        "nativeY": 96593,
+        "originKey": "gs:100:5196729f6263dbb92d75038e00383a3a3bb5bf4558a8322adba875e55de69414:02aaafaa60a8b3999553c074fbdb18b3a359169249f61be9e7592055a6716bb2:2112:0",
+        "raw72": 0,
+        "raw74": 3,
+        "raw76": 1,
+        "recordSha256": "bb34ac41548ea84e491b1261c993ab1561f7d2817da1c8c04241476028d3f4e4",
+        "runtimeEnabled": false,
+        "script": "\\script\\江南区\\泉州\\npc\\男服装店老板.lua",
+        "scriptKnowledge": "UNKNOWN",
+        "scriptRawHex": "5C7363726970745CBDADC4CFC7F85CC8AAD6DD5C6E70635CC4D0B7FED7B0B5EAC0CFB0E52E6C756100",
+        "sourceSha256": "02aaafaa60a8b3999553c074fbdb18b3a359169249f61be9e7592055a6716bb2",
+        "sourceVirtualPath": "\\maps\\江南区\\泉州\\v_094\\083_Region_S.dat",
+        "template": {
+          "candidateTemplateKeys": [
+            "npcs:914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47:220:387f501afec74765d158686ce8292a911784340b6f2e8c6c451fd4f88ac13444"
+          ],
+          "rawKey": "中原武器店老板",
+          "rawKeyHash": 4243281151,
+          "resolution": "Unique",
+          "selectedTemplateKey": "npcs:914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47:220:387f501afec74765d158686ce8292a911784340b6f2e8c6c451fd4f88ac13444"
+        }
+      },
+      "scriptProof": {
+        "path": "tools/task_sources/pendant266-contact-original/male.lua",
+        "sourcePath": "script/江南区/泉州/npc/男服装店老板.lua",
+        "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+        "sourceUrl": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/%E6%B1%9F%E5%8D%97%E5%8C%BA/%E6%B3%89%E5%B7%9E/npc/%E7%94%B7%E6%9C%8D%E8%A3%85%E5%BA%97%E8%80%81%E6%9D%BF.lua",
+        "gitBlob": "0ebdd49aff0852e04c1c6b16f80b0e22a2e1ec0e",
+        "sha256": "85cb7975f4d8d57c2389bf44318e398854d58ff036e4a22869322564b4147782",
+        "bytes": 236,
+        "encoding": "gb18030",
+        "transportReconstruction": "API UTF8 content re-encoded to GB18030; exact original Git blob verified"
+      },
+      "mainBody": "Sale(42)",
+      "saleIndex": 42,
+      "runtimeAdmitted": false
+    },
+    "female": {
+      "task": 267,
+      "phase": "accept",
+      "candidateNotSelected": {
+        "mapKey": "5988037fa7f800370581c30c23d3b12a37655a9c:100",
+        "sourceGsMapId": 100,
+        "sourceLinkStatus": "STRICT_SOURCE_MAP_IMPORTED",
+        "coordinateSpace": "GS-native-source-integer",
+        "displayName": "女装店老板",
+        "fileOffset": 2112,
+        "index": 0,
+        "nativeX": 47089,
+        "nativeY": 95104,
+        "originKey": "gs:100:668dfb7db9b1706b75cd6f3ea2465c313351bf4cbd95d3d726e9869561bab2a7:c8fe6748cb8cd7cd9b22257ba75cdf6fc857cb06b8b8d009fe9d91a245028e7e:2112:0",
+        "raw72": 0,
+        "raw74": 3,
+        "raw76": 1,
+        "recordSha256": "28ebc8f5a1dd28f8dc9525c9af692947f034a4f23ab61def5ff8a8aaa9337193",
+        "runtimeEnabled": false,
+        "script": "\\script\\江南区\\泉州\\npc\\服装店老板.lua",
+        "scriptKnowledge": "UNKNOWN",
+        "scriptRawHex": "5C7363726970745CBDADC4CFC7F85CC8AAD6DD5C6E70635CB7FED7B0B5EAC0CFB0E52E6C756100",
+        "sourceSha256": "c8fe6748cb8cd7cd9b22257ba75cdf6fc857cb06b8b8d009fe9d91a245028e7e",
+        "sourceVirtualPath": "\\maps\\江南区\\泉州\\v_092\\091_Region_S.dat",
+        "template": {
+          "candidateTemplateKeys": [
+            "npcs:914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47:226:a64737080825886f1b725be42990a84ad0fa909493dc19d0b7784a6c71a87be8"
+          ],
+          "rawKey": "中原绸缎庄老板",
+          "rawKeyHash": 138834290,
+          "resolution": "Unique",
+          "selectedTemplateKey": "npcs:914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47:226:a64737080825886f1b725be42990a84ad0fa909493dc19d0b7784a6c71a87be8"
+        }
+      },
+      "scriptProof": {
+        "path": "tools/task_sources/pendant266-contact-original/female.lua",
+        "sourcePath": "script/江南区/泉州/npc/服装店老板.lua",
+        "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+        "sourceUrl": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/%E6%B1%9F%E5%8D%97%E5%8C%BA/%E6%B3%89%E5%B7%9E/npc/%E6%9C%8D%E8%A3%85%E5%BA%97%E8%80%81%E6%9D%BF.lua",
+        "gitBlob": "1fded9c178978f3c0eabccb991066368fda3d05c",
+        "sha256": "48165cb176459cfb59fbc41a8b7e7d862177c8b209209fe7ff348f109f4cbc4d",
+        "bytes": 241,
+        "encoding": "gb18030",
+        "transportReconstruction": "API UTF8 content re-encoded to GB18030; exact original Git blob verified"
+      },
+      "mainBody": "Sale(34)\r\n\treturn",
+      "saleIndex": 34,
+      "runtimeAdmitted": false
+    },
+    "ornament": {
+      "task": 266,
+      "phase": "finish",
+      "candidateNotSelected": {
+        "mapKey": "5988037fa7f800370581c30c23d3b12a37655a9c:100",
+        "sourceGsMapId": 100,
+        "sourceLinkStatus": "STRICT_SOURCE_MAP_IMPORTED",
+        "coordinateSpace": "GS-native-source-integer",
+        "displayName": "饰品店老板",
+        "fileOffset": 2112,
+        "index": 0,
+        "nativeX": 48739,
+        "nativeY": 93498,
+        "originKey": "gs:100:cb67ca935f09f0d54a94fa8a06ce087c3f583439e0e4d29c3302bc757f8fcb01:be11d004ea4c43422164bb36e4f4739924bf4fad5a3630130a20f1791715c7bc:2112:0",
+        "raw72": 0,
+        "raw74": 3,
+        "raw76": 1,
+        "recordSha256": "b0485be385f606db188c9aa1bfb3db885910754396dc3284b498efa9795ef3d8",
+        "runtimeEnabled": false,
+        "script": "\\script\\江南区\\泉州\\npc\\饰品店老板.lua",
+        "scriptKnowledge": "UNKNOWN",
+        "scriptRawHex": "5C7363726970745CBDADC4CFC7F85CC8AAD6DD5C6E70635CCACEC6B7B5EAC0CFB0E52E6C756100",
+        "sourceSha256": "be11d004ea4c43422164bb36e4f4739924bf4fad5a3630130a20f1791715c7bc",
+        "sourceVirtualPath": "\\maps\\江南区\\泉州\\v_091\\095_Region_S.dat",
+        "template": {
+          "candidateTemplateKeys": [
+            "npcs:914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47:223:ec23d02db941643e51b26c1fb4a8a6e9a0fc84aa7a8b18667da9429c4f08c403"
+          ],
+          "rawKey": "中原玉器老板",
+          "rawKeyHash": 2350784985,
+          "resolution": "Unique",
+          "selectedTemplateKey": "npcs:914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47:223:ec23d02db941643e51b26c1fb4a8a6e9a0fc84aa7a8b18667da9429c4f08c403"
+        }
+      },
+      "scriptProof": {
+        "path": "tools/task_sources/pendant266-contact-original/ornament.lua",
+        "sourcePath": "script/江南区/泉州/npc/饰品店老板.lua",
+        "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+        "sourceUrl": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/%E6%B1%9F%E5%8D%97%E5%8C%BA/%E6%B3%89%E5%B7%9E/npc/%E9%A5%B0%E5%93%81%E5%BA%97%E8%80%81%E6%9D%BF.lua",
+        "gitBlob": "199e2b667120b46e74271a8e00c4fc0fe59205e5",
+        "sha256": "7624d4fb051418482615ea2af1d59c7ac479e4fd862ac4276630e4013edef454",
+        "bytes": 235,
+        "encoding": "gb18030",
+        "transportReconstruction": "API UTF8 content re-encoded to GB18030; exact original Git blob verified"
+      },
+      "mainBody": "Sale(39);",
+      "saleIndex": 39,
+      "runtimeAdmitted": false
+    }
+  },
+  "globalNpcTalkPin": {
+    "path": "server-business/Online/StarterStory/Resources/original/script/task/global_task/npc_talk.lua",
+    "sha256": "ead81f132e327080f33e9c05688397c3a63afa784f8b88c34e343a8961677dfb",
+    "bytes": 2238
+  },
+  "verifiedLuaBranches": {
+    "globalMain": "switch -> target name -> world-map allowlist -> name table -> npc_main -> trigger4000",
+    "npcMain": "task menu from original active/completion/prerequisite/recipient/route checks; nonempty menu returns nil, empty returns1",
+    "explicitOtherBusiness": "GetTargetNpc -> LevelGtask -> GetNpcScript -> SetPlayerScript -> SendScript2VM(main)"
+  },
+  "notProved": [
+    "native engine callback that invokes global npc_talk.lua before or instead of NPC script",
+    "engine interpretation of returned1/nil and any automatic fallback",
+    "selected exact live contact, reachability or authoritative distance in current runtime",
+    "IsNewTaskSystemOpen, actual prerequisite bitmap and task transaction state"
+  ],
+  "executionEnabled": false,
+  "automaticOriginSelection": false,
+  "runtimeRestrictionsChanged": false
+}
