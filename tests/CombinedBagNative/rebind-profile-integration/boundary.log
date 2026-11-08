@@ -1,0 +1,18 @@
+PASS 1 actual18_is_not16_15_or17
+PASS 2 distinct_manifest
+PASS 3 valid_owner_does_not_grant16_claim_on18
+PASS 4 valid_owner_does_not_grant15_claim_on18
+PASS 5 18_rejects16_equip
+PASS 6 18_rejects16_unequip
+PASS 7 all_rejected_equipment_operations_leave18_root_unchanged
+PASS 8 actual16_store_open_rejects18
+PASS 9 old16_factory_cannot_overwrite18
+PASS 10 old16_factory_cannot_inspect18_as_selected_world
+PASS 11 old16_factory_cannot_open18_as_gameplay
+PASS 12 no16_wrapper_or_credentials_manufactured
+PASS 13 all18_files_unchanged_after_cross_profile_attempts
+PASS 14 real18_cold_open_unchanged
+PASS 15 actual16_factory_still_works
+PASS 16 18_store_open_rejects16
+PASS 17 failed18_open_preserves16_empty_equipment
+EQUIPMENT_REBIND_PROFILE_BOUNDARY 17 PASS; actual roots, no18 gameplay factory or equipment grant
