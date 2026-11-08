@@ -1,0 +1,31 @@
+{
+  "scope": "Packed16D team sharing, cached recipients, budget versus applied sum",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x71a4b2",
+      "end_exclusive": "0x71a524",
+      "bytes": 114,
+      "sha256": "c6e638d0ac0fb91ef3a6136ed04546da1329c781e67846c64f7b131da90885ba",
+      "fde_verified": true,
+      "evidence": "../damage-team-share-20261108/71a4b2.asm"
+    },
+    {
+      "entry": "0x53b546",
+      "end_exclusive": "0x53b59e",
+      "bytes": 88,
+      "sha256": "b8641cd4139d2fcf192cc9529530fad41a655a20f99ad31fca902ff8efe0c50a",
+      "fde_verified": true,
+      "evidence": "../damage-team-share-20261108/53b546.asm"
+    },
+    {
+      "entry": "0x5c5d52",
+      "end_exclusive": "0x5cdbf8",
+      "bytes": 32422,
+      "sha256": "32863c9ea565ce983edbc801afe8feba4b13284d6a650b0a70e98f19396410f1",
+      "fde_verified": true,
+      "evidence": "../damage-channel-entry-20261108/5c5d52.asm"
+    }
+  ],
+  "status": "PASS"
+}

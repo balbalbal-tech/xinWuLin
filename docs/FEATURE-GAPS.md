@@ -2811,9 +2811,22 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - [52cf82](feature-gaps/damage-associated-share-20261108/52cf82.asm)用容器begin/end指针差作对应84字节元素计数运算；[52cfbc](feature-gaps/damage-associated-share-20261108/52cfbc.asm)返回begin+84×index，不自带bounds检查。循环每轮重新查询size，比较使用返回低DWORD与int32下标的signed关系，不能默认为固定不可变数组快照。
 - 第一遍读取每条entry+8作为key，经[5d716e](feature-gaps/damage-associated-share-20261108/5d716e.asm)分类，调用者对AL作signed byte扩展。5d716e先52c6da存在判断，存在才52cb32取value+20字节，否则返回-1。0、1各记一组，其他值（包括缺项-1）都记第三组；不能把缺项直接丢弃。原manager两依赖未在本批闭合。
 - 计数结束优先选择有成员的组0，其次组1，否则组2，不是最多数量或随机一组。以signextend(此前16C)×local270的64位wrap乘/signed100，取商低DWORD为剩余分摊预算local190。即使预算0，后续也不提前停止。
-- 第二遍重新读entry+8并重新分类，匹配所选组才再取同index条目的DWORD+0，用global+12A9E8经4bb42e解析收款NPC。对象空则只继续下一个index，**不减少所选组计数、不减少预算，也不重新分组**。不能先过滤所有失效对象再平均分配。
+- 第二遍重新读entry+8并重新分类，匹配所选组才再取同index条目的DWORD+0，用global+12A9E8经4bb42e解析接收伤害的NPC。对象空则只继续下一个index，**不减少所选组计数、不减少预算，也不重新分组**。不能先过滤所有失效对象再平均分配。
 - 对象非空时，以当前signed32预算/当前组计数做idiv得到本次份额。先32位neg份额，再60abe0(该NPC属性owner,2,负份额,mode1)实际写血量。调用返回后才依次预算减份额、组计数减1、原target的local270减signextend(份额)。这是顺序可见的副作用，不能先扣总金额或当作只读分配清单。
 - 随后构造10字节消息：byte35、DWORD=4b9eca(该NPC)、DWORD=本次份额、末byte2，经64844a(global+2950,该NPC,packet,10,100)调用后才递增index。这里只证明生产/调用，不证明实际网络交付。该回调与writer可能影响后续读取，因此不得默默缓存第二遍对象或下标列表。
 - [728e30 DamageApportionmentRateForRevivals](feature-gaps/damage-associated-share-20261108/728e30.asm)是16C真实生产者：value>0才执行；mode0加value后读回，>100才设100；其他模式加负value后读回，负才设0。不是统一clamp任意初值，尤其receiver的非零门不能据此删除负输入路径。
 
 差距结论：有限恢复需要同一持有容器、真实对象解析、属性2写入与通知依赖，不能仅实现一个平均伤害公式。未知live关联生产、可变容器/重复对象、完整HPwriter及下一5cae3c业务均保留边界；本批未把无对象或回调桩当作实际扣血闭环。已同步技能路线。
+
+## 166. 队友分摊16D打包范围与比例，预算扣除不等于实际分发总和（静态取证）
+
+本批核验[三个完整FDE32624字节](feature-gaps/damage-team-share-20261108/SOURCE_PINS.json)，补5cae3c..5cb1bb队友分摊和真实16D生产者，不执行原GS。
+
+- 在local340非空的既有调用域内，5cae3c要求当前local270>0，读target16D非零才继续。取16D低16位作为无符号比例，sign-extend后与金额作64位wrap乘/signed100，取商低DWORD为预算；预算signed<=0跳过。高16位用逻辑右移取得无符号范围，不是signed short，也不是把整个16D当百分比。
+- [53b546](feature-gaps/damage-team-share-20261108/53b546.asm)查询local340+5F28：其byte+8必须恰1，DWORD+0必须signed>0，重新读该ID经global+12A9F0→5414aa查队伍，空则返回0。不是只判断任意非零队伍状态，真实manager存储与装载仍未闭合。
+- 队伍非空后，按index0..7读取team+166+2×index的signed WORD成员ID。ID>0且不等于4dcef4(local340)才继续；成员字段会再次读取用于玩家manager global+12A9E0的4d4f3c查找，再经4e3452取NPC。NPC非空且其16D非零，再用双方NPC+0C经4ca0a4取得距离，signed距离>=0且<=前述高16位范围才保存NPC指针。原码没有额外去重成员或指针。
+- 此处先扫描全部8个槽并缓存合格NPC指针，与第165节一边查找一边扣血不同。若人数0跳过；否则份额=预算/人数的signed32商，仅商==0时改1。之后各成员固定用同一个份额，不逐人重算剩余预算，不补齐最后余数，也不在扣血前重新查成员资格。
+- 每人先60abe0(缓存NPC属性owner,2,32位负份额,mode1)，返回后构造10字节35消息：该NPC的4b9eca身份、DWORD份额、末byte0，经64844a(global+2950,NPC,packet,10,100)调用。所有成员调用结束后才从原local270减signextend(原预算)，不是减“份额×人数”。例如预算1、两成员各得1，原金额只减1；预算5、两成员各得2，原金额减5。不能用守恒分摊算法偷偷修正原行为。
+- [71a4b2 DamageApportionmentRateForTeammate](feature-gaps/damage-team-share-20261108/71a4b2.asm)是真实16D生产者：仅输入value signed>0才执行；mode0以60abe0 mode0覆盖整个打包值，非零mode以mode0清0。它没有分别校验低16位比例或高16位范围，value<=0时连撤销也不执行。不能把它替换成两个独立叠加属性。
+
+差距结论：同一receiver里关联对象分摊与队友分摊是不同生命周期和舍入合同。有限实现须明确缓存指针有效性、实际HPwriter和通知依赖，不能自行去重、补余数或把stub消息视为交付。真实队伍生产及NPC生命周期仍未恢复，证据已共享技能路线。
