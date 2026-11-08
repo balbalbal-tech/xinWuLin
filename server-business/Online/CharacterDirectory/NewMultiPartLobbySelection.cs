@@ -8,7 +8,6 @@ namespace Jianxia2.BusinessHost.ConfiguredWorld;
 // authenticated map lifecycle to MultiPartSelectedFrameRoute after this returns.
 internal sealed class NewMultiPartLobbySelection:IDisposable
 {
- static readonly ConditionalWeakTable<Stream,object> claimed=new();
  internal INewCharacterRootSession Game{get;}
  internal NewOrdinaryCharacterSelectionAuthorization Authorization{get;}
  NewMultiPartLobbySelection(INewCharacterRootSession game,NewOrdinaryCharacterSelectionAuthorization authorization){Game=game;Authorization=authorization;}
@@ -18,7 +17,7 @@ internal sealed class NewMultiPartLobbySelection:IDisposable
   ArgumentNullException.ThrowIfNull(stream);ArgumentNullException.ThrowIfNull(directory);ArgumentNullException.ThrowIfNull(expectedFactory);
   if(directory.FactoryIdentity!=expectedFactory.Identity)throw new InvalidDataException("multipart_lobby_factory_identity");
   if(directory.RequiresColdReopen)throw new IOException("multipart_lobby_directory_cold_reopen_required");
-  lock(claimed){if(claimed.TryGetValue(stream,out _))throw new InvalidOperationException("multipart_lobby_stream_already_claimed");claimed.Add(stream,new object());}
+  NewNamedLobbyStreamClaims.Claim(stream);
   NewCharacterManagementLease? owner=null;string? session=null;long last=0;
   async Task Reply(NewCharacterLobbyRequest r,bool accepted,string code,NewCharacterDirectoryListing? listing=null,NewCharacterLobbySelectionResult? selection=null,NewCharacterCreationOutcome? creation=null)
    =>await FrameCodec.WriteJsonAsync(stream,NewOrdinaryCharacterLobbyProtocol.Result,new NewCharacterLobbyResult(1,NewOrdinaryCharacterLobbyProtocol.Mode,r.RequestId,r.Operation,accepted,code,session,listing,Creation:creation,Selection:selection),stop);
@@ -80,4 +79,13 @@ internal sealed class NewMultiPartLobbySelection:IDisposable
   }
   return null;
  }
+}
+
+// Shared across opt-in profiles: choosing a different profile cannot create a
+// second frame reader for an already-owned transport.
+internal static class NewNamedLobbyStreamClaims
+{
+ static readonly ConditionalWeakTable<Stream,object> claimed=new();
+ internal static void Claim(Stream stream)
+ {lock(claimed){if(claimed.TryGetValue(stream,out _))throw new InvalidOperationException("named_lobby_stream_already_claimed");claimed.Add(stream,new object());}}
 }

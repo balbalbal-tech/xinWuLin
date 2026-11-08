@@ -55,4 +55,8 @@ using(var cold=NewOrdinaryCharacterDirectory.Open(account,factory)){var m=cold.A
 Bad(()=>{using var wrong=NewOrdinaryCharacterDirectory.Open(account,old15);},"old15_directory_factory_pin_rejects_combined");
 // A configuration mismatch must fail before any new root can be created.
 string badReview=Path.Combine(root,"bad-review.json");File.WriteAllText(badReview,"{}");Bad(()=>_=new NewCombinedCharacterWorldRootFactory(catalog,25,policy,registry,population.IdentitySha256,startup.NpcSource.IdentitySha256,startup,badReview),"wrong_reviewed_source_rejected");
+Directory.CreateDirectory(Path.Combine(root,"gateway"));
+Directory.CreateDirectory(Path.Combine(root,"old15-gateway"));
+await GatewayChecks.Run(factory,old15,Path.Combine(root,"gateway"));
+await NativeLobbyCreationChecks.Run(old15,Path.Combine(root,"old15-gateway"));
 Console.WriteLine($"COMBINED_WORLD_FACTORY {checks} PASS; actual factories, WorldSave, Store and Directory; no gameplay route enabled");
