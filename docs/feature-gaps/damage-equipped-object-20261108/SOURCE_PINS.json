@@ -1,0 +1,63 @@
+{
+  "scope": "Equipped-object gated receiver additions, exact type byte and actual effect producers",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x71f098",
+      "end_exclusive": "0x71f103",
+      "bytes": 107,
+      "sha256": "39ff07991fe5485a90e2ac6e6bc69d230167da73f68a09a080d6c063de3af232",
+      "fde_verified": true,
+      "evidence": "../damage-equipped-object-20261108/71f098.asm"
+    },
+    {
+      "entry": "0x71f104",
+      "end_exclusive": "0x71f16f",
+      "bytes": 107,
+      "sha256": "dc288c93e5076eb9dbaa9a424e6338a7e18e239166d31ec1b168ed10160c1d8b",
+      "fde_verified": true,
+      "evidence": "../damage-equipped-object-20261108/71f104.asm"
+    },
+    {
+      "entry": "0x720150",
+      "end_exclusive": "0x7201bb",
+      "bytes": 107,
+      "sha256": "99bf5e712ed42913de96a105fa2683e6a58aaa3a4449652cb5530a6b22159701",
+      "fde_verified": true,
+      "evidence": "../damage-equipped-object-20261108/720150.asm"
+    },
+    {
+      "entry": "0x7201bc",
+      "end_exclusive": "0x720227",
+      "bytes": 107,
+      "sha256": "afdc8efd5777306e982a6a1ef363c9387c50454d80370d308b1fb3865d310c4b",
+      "fde_verified": true,
+      "evidence": "../damage-equipped-object-20261108/7201bc.asm"
+    },
+    {
+      "entry": "0x76997c",
+      "end_exclusive": "0x769a05",
+      "bytes": 137,
+      "sha256": "94ad0bd306ec869752c29206eaa3743a0899c10a7ad3709b38b20ab3761a8dd0",
+      "fde_verified": true,
+      "evidence": "../damage-equipped-object-20261108/76997c.asm"
+    },
+    {
+      "entry": "0x5c5d52",
+      "end_exclusive": "0x5cdbf8",
+      "bytes": 32422,
+      "sha256": "32863c9ea565ce983edbc801afe8feba4b13284d6a650b0a70e98f19396410f1",
+      "fde_verified": true,
+      "evidence": "../damage-channel-entry-20261108/5c5d52.asm"
+    },
+    {
+      "entry": "0x74cf86",
+      "end_exclusive": "0x74cf9e",
+      "bytes": 24,
+      "sha256": "9d3443b5830dce55e3371c1b803db99fcf5a2d26f0c55eb3094fe6fce529fa96",
+      "fde_verified": true,
+      "evidence": "../drop-category-generation-gates-20261108/74cf86.asm"
+    }
+  ],
+  "status": "PASS"
+}

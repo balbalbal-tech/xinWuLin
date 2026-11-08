@@ -2722,3 +2722,17 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - 到达5ca7e6之前，5ca5fe..5ca7e6还有实际装备/对象依赖门：非effect11读取sourceE2/90，任一非零后才经5ffb94、76997c(owner+3A8,2)、4f3e80查找，再按74cf86等修改金额。此链本批未整体恢复，不能以本段清楚就从第157节金额直接跳接两次随机。真实属性生产者存在也不代表其效果ID注册、配置value和实时NPC初值已查明。
 
 差距结论：技能路线可恢复明确到达5ca7e6的有序随机与算术片段，并让三个真实生产者写同一有限属性owner；仍须保留上游装备依赖与下游B4/B3等真实调用边界。证据已同步，未新增Host/AI运行接入或最终伤害完成声明。
+
+## 159. 装备对象门决定额外伤害是否可读，类型取值与属性掩码不能混为NPC类别（静态取证）
+
+本批核验[七个完整FDE、33011字节](feature-gaps/damage-equipped-object-20261108/SOURCE_PINS.json)，补足5ca5fe..5ca7e6及其属性生产者；复用已固定的74cf86，不重复提交。属性编号均十六进制，未执行原GS。
+
+- 先把local260/25C清0。effectID11跳过sourceE2和90读取，因此这两个local保持0，直接离开本段。其他effect先读sourceE2再读90；仅两者都等于0才跳过对象查找，负值仍可进入，不是要求任一正值。
+- 进入后依次5ffb94(source)非空、76997c(返回owner+3A8,2)返回signed>0、global+12A9F8经4f3e80(index)返回非空，才继续。缺任一前置跳5ca7e6，不能自动构造装备对象或默认某个类型。查找callee未整体恢复时，应作为明确依赖，不可把一个任意装备快照冒称真实返回。
+- [76997c](feature-gaps/damage-equipped-object-20261108/76997c.asm)先调用74401a(this+68,0,传入selector)。返回index<=0则0；否则读this+2A0+20×index+8的DWORD，signed<=0仍返回0，正值时重新读同字段作为返回值。原体没有额外容量检查，也不是直接把selector当数组index。74401a真实容器规则及对象生命周期仍未闭合。
+- 74cf86的完整24字节证明它返回对象+62D的**unsigned byte**，不是NPC+15C，也不是装备模板ID。5ca6ff第一次读取该类型==1时，先将saved sourceE2 sign-extend加到local270，再读取targetE1并sign-extend减去，均64位wrap。即便saved E2为0，只要此前由source90开启门且类型1，也会读取/扣减targetE1。
+- 接下来无论第一次类型是否1，都读取source属性33，再第二次调用74cf86。执行32位算术右移source33，移位数取第二次类型的低5位，再与1判断。原CPU将32、64等类型的移位数折回0；不能以类型>=32就直接认为掩码不匹配，也不能缓存第一次类型覆盖第二次读取。
+- 掩码命中后才读source91。仅91==0替换为100，负值不替换；计算wrap32(saved source90×该比例)，signed向零除100后sign-extend，加进当前64位local270。这里没有额外max0，source90也不重读。注意sourceE2/90是早先保存值，而E1/33/91是后到达时读取。
+- [71f098 RangeDamageReduce](feature-gaps/damage-equipped-object-20261108/71f098.asm)生产E1，[71f104 RangeDamageIncrease](feature-gaps/damage-equipped-object-20261108/71f104.asm)生产E2，[720150 AddWeaponDamageV](feature-gaps/damage-equipped-object-20261108/720150.asm)生产90，[7201bc ExertDamagePointP](feature-gaps/damage-equipped-object-20261108/7201bc.asm)生产91。四者mode0均调用60abe0(index,value,mode1)，非零mode先32位neg(value)再加写，无正数门、百分比夹限或写后修正。它们证明业务写入方式，不证明效果注册和值装载已接入NPC。
+
+差距结论：这一段不能用“有武器就加伤害”的临时规则冒充原版。有限恢复可明确分离保存的两个属性、实时对象查询、两次类型读取及后续属性读取；未知容器或实际owner前置仍须停止，不能假定无装备来跳过全部调用。已同步技能路线，尚未宣布装备链或695最终伤害闭合。
