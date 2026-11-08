@@ -14,7 +14,7 @@ internal sealed class NewRebindGuideFrameRoute:IDisposable
  readonly SslStream stream;readonly RebindMapEntrySession map;readonly NewRebindGuideContactService service;
  readonly string nonce=Convert.ToHexString(RandomNumberGenerator.GetBytes(32)).ToLowerInvariant();readonly string identity;
  long watermark;int reading,startState;bool closed;
- internal static string Identity(NewGuide1267SourceBinding binding)=>G.Policy.Hash(new{Version=1,Protocol=NewRebindGuideProtocol.Mode,Map=RebindMapEntrySession.IdentitySha256,Source=binding.Identity,Capabilities="fresh1267-begin-source-pages-accept-cancel;no-rewards-no-equipment"});
+ internal static string Identity(NewGuide1267SourceBinding binding)=>G.Policy.Hash(new{Version=1,Protocol=NewRebindGuideProtocol.Mode,Map=RebindMapEntrySession.IdentitySha256,Source=binding.Identity,Capabilities="fresh1267-begin-source-pages-accept-cancel-visit;no-rewards-no-equipment"});
  internal NewRebindGuideFrameRoute(SslStream stream,RebindMapEntrySession map,NewConfiguredWorldCatalog catalog,NewGuide1267SourceBinding binding,G.IMonotonicClock clock)
  {
   if(!stream.IsServer||!stream.IsAuthenticated||!stream.IsEncrypted)throw new InvalidOperationException("rebind_task_tls");map.RequireTransport(stream);
@@ -22,7 +22,7 @@ internal sealed class NewRebindGuideFrameRoute:IDisposable
   this.stream=stream;this.map=map;identity=Identity(binding);service=new(map,catalog,binding,clock);
  }
  NewRebindGuideReply Reply(long id,NewRebindGuideCode code,NewRebindGuidePage[]? pages=null)
- {if(code==NewRebindGuideCode.OutcomeUnknown)return new(1,NewRebindGuideProtocol.Mode,identity,nonce,id,code,-1,"",Array.Empty<NewRebindGuidePage>());var r=map.ReadCurrent();return new(1,NewRebindGuideProtocol.Mode,identity,nonce,id,code,r.StoreRevision,r.AggregateSha256,pages??Array.Empty<NewRebindGuidePage>());}
+ {if(code==NewRebindGuideCode.OutcomeUnknown)return new(NewRebindGuideProtocol.Version,NewRebindGuideProtocol.Mode,identity,nonce,id,code,-1,"",Array.Empty<NewRebindGuidePage>());var r=map.ReadCurrent();return new(NewRebindGuideProtocol.Version,NewRebindGuideProtocol.Mode,identity,nonce,id,code,r.StoreRevision,r.AggregateSha256,pages??Array.Empty<NewRebindGuidePage>());}
  internal async Task StartAsync(CancellationToken stop)
  {if(Interlocked.CompareExchange(ref startState,1,0)!=0||closed)throw new InvalidOperationException("rebind_task_started");try{await FrameCodec.WriteAsync(stream,NewRebindGuideProtocol.ReplyOpcode,NewRebindGuideProtocol.EncodeReply(Reply(0,NewRebindGuideCode.Ready)),stop);Volatile.Write(ref startState,2);}catch{Dispose();throw;}}
  internal async Task<bool> ProcessNextAsync(CancellationToken stop)
@@ -35,6 +35,7 @@ internal sealed class NewRebindGuideFrameRoute:IDisposable
      switch(request.Operation){case NewRebindGuideOperation.Begin1267:pages=service.Begin1267(request.RequestId,request.StoreRevision,request.RootSha256,request.EntityId).Select(p=>new NewRebindGuidePage(p.GroupId,p.DialogueId,p.Text,p.TextIdentity)).ToArray();code=NewRebindGuideCode.Pages;break;
      case NewRebindGuideOperation.Acknowledge:service.Acknowledge(request.RequestId,request.StoreRevision,request.RootSha256,request.Page,request.Group,request.Dialogue,request.TextSha256);code=NewRebindGuideCode.Acknowledged;break;
      case NewRebindGuideOperation.Accept1267:var result=service.Accept1267(request.RequestId,request.StoreRevision,request.RootSha256);code=result.Status=="Applied"?NewRebindGuideCode.Applied:result.Status=="OutcomeUnknown"?NewRebindGuideCode.OutcomeUnknown:NewRebindGuideCode.Rejected;break;
+     case NewRebindGuideOperation.Visit1267:var visit=service.Visit1267(request.RequestId,request.StoreRevision,request.RootSha256);code=visit.Status=="Applied"?NewRebindGuideCode.Visited:visit.Status=="OutcomeUnknown"?NewRebindGuideCode.OutcomeUnknown:NewRebindGuideCode.Rejected;break;
      default:service.Cancel(request.RequestId,request.StoreRevision,request.RootSha256);code=NewRebindGuideCode.Cancelled;break;}
      reply=Reply(request.RequestId,code,pages);
     }catch(Exception e)when(e is InvalidOperationException or IOException){reply=Reply(request.RequestId,map.IsFaulted?NewRebindGuideCode.OutcomeUnknown:NewRebindGuideCode.Rejected);}

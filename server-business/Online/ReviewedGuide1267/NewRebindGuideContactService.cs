@@ -30,6 +30,8 @@ internal sealed class NewRebindGuideContactService:IDisposable
  {lock(map.Gate)map.WithCurrent((store,lease,journal,root)=>{Request(id,revision,hash,root);world.AcknowledgePage(page,group,dialogue,textHash);return true;});}
  internal G.OperationResult Accept1267(long id,long revision,string hash)
  {lock(map.Gate)return map.WithCurrent((store,lease,journal,root)=>{Request(id,revision,hash,root);var ticket=world.Run(()=>store.PrepareReviewedGuide1267(lease,root));try{return world.Run(()=>store.ConfirmReviewedGuide1267(lease,root,ticket));}finally{world.Cancel();}});}
+ internal G.OperationResult Visit1267(long id,long revision,string hash)
+ {lock(map.Gate)return map.WithCurrent((store,lease,journal,root)=>{Request(id,revision,hash,root);world.Cancel();var ticket=world.Run(()=>store.PrepareReviewedGuide1267Visit(lease,root));return world.Run(()=>store.ConfirmReviewedGuide1267Visit(lease,root,ticket));});}
  internal void Cancel(long id,long revision,string hash){lock(map.Gate)map.WithCurrent((store,lease,journal,root)=>{Request(id,revision,hash,root);world.Cancel();return true;});}
  public void Dispose(){lock(map.Gate){closed=true;world.Dispose();}}
 }

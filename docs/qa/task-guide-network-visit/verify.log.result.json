@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 38.35,
+  "peak_group_rss_kib": 490972,
+  "peak_process_rss_kib": 490972,
+  "command": [
+    "bash",
+    "-c",
+    "dotnet build tests/RebindGuideVisitNetwork/Test.csproj -c Release -m:1 -nodeReuse:false /p:UseSharedCompilation=false /p:HostAssemblyDirectory=\"$HostAssemblyDirectory\" --nologo && dotnet tests/RebindGuideVisitNetwork/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll \"$PWD\" /workspace/scratch/82170c2f696a/guide-network-visit-20261108 nonce"
+  ]
+}
