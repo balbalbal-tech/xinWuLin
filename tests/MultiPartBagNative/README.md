@@ -49,3 +49,23 @@ suite was previously passed; this invocation ran only the new native fixture.
 The optional view is now native-control tested, but no screenshot/pixel appearance
 or default gameplay entry activation is claimed. Branch
  dot/multipart-native-bag-probe-20261108 depends on source UI50442e233.
+
+## Optional client entry
+
+`NewMultiPartBagEntry` is explicitly mounted by a caller only after successful
+schema15 Join, on the Godot main thread and in the scene tree. Call `Bind(joined)`
+once. It creates the visible entry button and handles unmodified, non-repeating
+B key events outside text inputs. The bag starts closed. A retired/resync session
+cannot reopen the bag. Removing the entry closes its panel but does not take
+ownership of the client's stream or install another reader.
+
+This component is not attached to the default lobby or GameUi. The normal lobby
+still needs explicit schema negotiation and lifecycle integration before opting
+in. The native probe mounts the production entry after the genuine selected Join,
+then uses mouse input to open and B to reopen, and checks stale-session rejection.
+
+The entry probe explicitly sets and asserts a 1280×720 logical viewport. Headless
+Godot otherwise supplied a 64×64 dummy window despite the project window settings;
+that made the new corner entry button's center unreachable in the initial probe.
+Earlier bag-only native checks did not establish normal-resolution layout. This
+probe still establishes native geometry/input behavior, not rendered pixels.
