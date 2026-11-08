@@ -438,3 +438,31 @@ SpellEffect的部分表现方法把传入time及workTime-appearTime除1000用于
 [目标信息说明](mobile-combat-target-info/README.md) 明确借原Boss条作NEW有限练习目标展示，不声称原Boss资格或所有生物消费者已恢复；同UID替换不自动继承选中。关闭后续战斗目标链须保留角色/地图/目标creation身份，验证取消、目标死亡、替换和服务器拒绝，不能用地圈或血条的显示验收代替攻击权限/AI选敌验收。
 
 本批 [目标静态证据](feature-gaps/target-boundaries-20261108.json) 核验2份原客户端blob、角度/距离/高度/选择加权、168请求及当前有限表现边界。未自动攻击、调用冻结追击链、编译或运行GS/GUI。
+
+## 第十八批：施法资源、费用来源与扣费准备
+
+只读技能资源边界，不改变扣费、学习、恢复、Gas或冻结候选。
+
+### FG-COST-001：同名Cost表不能直接当每次施法消耗
+
+原 [SpellCost](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellCost.cs) 是auto_spell_cost，字段为Id、spellId、spellLv、costMoney和costExp；它没有MP字段。仅凭名字不能把costMoney当法力，也不能在没有调用者证据时确定该表由学习、升级或施法哪一步消费。
+
+另一原 [SpellLevelInfo](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellLevelInfo.cs) 的spell_level_info才有HP/MP固定值和百分比、PK专用MP字段、Buff/效果位/层数、物品ID/类型/数量及Battle/ShaQi/JuQi/TiLi点数。该序列化类不证明各成本相加顺序、百分比基数、取整、PK条件或实际表值。
+
+关闭条件须把具体技能/等级原行与实际费用调用者绑定，分别确定学习费和施法费、单位与事务时点；不能把所有字段合成单一MP整数或从缺字段推出免费。
+
+### FG-COST-002：准备能力不等于已扣费或任意成本获准
+
+当前 [Registry.MetricMana](../server/GS/WalkStep/NewMobileRuntimeRegistry.MetricMana.cs) 的旧PrepareMetricMana仍只接受cost8；另有命名PrepareTumoDemoMana成本1入口。不能为新增技能直接放宽旧成本门。当前也已存在 [Configured准备入口](../server/GS/WalkStep/FiniteMetricMana.Configured.cs)，先验证ConfiguredSkillManaDebit再进入精确准备，故不能倒退为“当前全部只能使用命名成本”。该入口存在也不是任意外部整数获准的证明。
+
+[既有MP8事务说明](mobile-practice-mana/OWNER.md) 区分准备、同一私有proposal的根/MP扣费、持久化发布、Apply及owner85；准备本身不完成业务事务。[早期MP1说明](mobile-tumo-mana/CONTRACT.md) 是当时独立叶验证，不可用其“尚未live”覆盖后续集成现状，也不可反向把纯fixture当Host事务证明。
+
+关闭每个技能成本差距必须追踪当前真实调用到持久化和状态发送，验证拒绝不扣费、同操作重放不重复扣费、取消策略及不确定写入恢复。不得只用Prepare返回成功标记可玩技能或扣费完成。
+
+### FG-COST-003：测试Gas补充不能替代MP或原恢复规则
+
+[既有Gas补充政策](mobile-blade-gas-supply/HOST.md) 明确是NEW K菜单测试Gas补到10，使用2962/2963，不改变HP/MP，不发85；不是原药物或NPC补给恢复。它与原SpellLevelInfo的多资源字段不能仅凭中文名相似合并，更不能让Gas补充顺带补MP以掩盖技能成本不足。
+
+[UnityRuntime](../server/UnityRuntime.cs) 对SkillUpgrade仍有native_learning_cost_unresolved边界，与施法扣费也是不同事项。后续验收应分别覆盖学习/升级拥有权、施法资源扣除、各资源恢复与UI显示，保留当前有限NEW声明。本批未重跑旧MP/Gas测试，也未更改其授权或运行策略。
+
+本批 [技能费用静态证据](feature-gaps/cost-boundaries-20261108.json) 核验2份原客户端blob、两套费用字段、旧成本门与Configured验证入口及Gas边界。未学习、施法、扣费、补充资源、编译或执行GS/GUI。
