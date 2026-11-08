@@ -39,6 +39,8 @@ public sealed partial class FreshCombatQuestStore
  {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{return s.Core!.PrepareGuideVisit(1267);}finally{levelOperationBusy=false;}}}
  public G.GuideVisitCapability PrepareReviewedGuide1268Visit(AggregateLease owner,CombatQuestSnapshot expected)
  {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{return s.Core!.PrepareGuideVisit(1268);}finally{levelOperationBusy=false;}}}
+ public G.GuideVisitCapability PrepareReviewedGuide1269Visit(AggregateLease owner,CombatQuestSnapshot expected)
+ {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{return s.Core!.PrepareGuideVisit(1269);}finally{levelOperationBusy=false;}}}
  public G.OperationResult ConfirmReviewedGuide1267Visit(AggregateLease owner,CombatQuestSnapshot expected,G.GuideVisitCapability cap)
  {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{return s.Core!.ConfirmGuideVisit(cap);}finally{levelOperationBusy=false;}}}
  CombinedGuideSession RequireCombinedSession(AggregateLease owner,CombatQuestSnapshot expected)
@@ -58,7 +60,8 @@ public sealed partial class FreshCombatQuestStore
   else if(before.Revision==4)ValidateCombined1268Visit(d,before,tx,GuideObservation(root),authority);
   else if(before.Revision==5){if(!Verifier1268Contact(root))throw Conflict("combined1268_actual_verifier_position");ValidateCombined1268Submit(d,before,tx,world);}
   else if(before.Revision==6){if(!Verifier1268Contact(root))throw Conflict("combined1269_actual_publisher_position");ValidateCombined1269Accept(d,before,tx,world,root.StoreRevision);}
-  else throw Conflict("combined1269_visit_not_enabled");
+  else if(before.Revision==7)ValidateCombined1269Visit(d,before,tx,GuideObservation(root),authority);
+  else throw Conflict("combined1269_submit_not_enabled");
  }
  static void ValidateCombined1269Accept(G.Deployment d,G.Aggregate before,G.QuestTransaction tx,G.WorldContext actual,long floor)
  {
@@ -89,9 +92,19 @@ public sealed partial class FreshCombatQuestStore
   var expected=before with{Revision=5,World=w,Quests=before.Quests.SetItem(1,old with{Phase=G.QuestPhase.Ready,Progress=1}),GuideVisits=before.GuideVisits.Add(visit)};
   if(G.Policy.Hash(tx.After)!=G.Policy.Hash(expected))throw Conflict("combined1268_visit_no_reward_or_other_mutation");authority.RequireActiveInstance(observed,1268,old.InstanceId,q.SourceSha256,target);authority.RequireDirectPreviousRoot(observed);
  }
+ static void ValidateCombined1269Visit(G.Deployment d,G.Aggregate before,G.QuestTransaction tx,G.GuideRootObservation observed,G.IGuideRootProofAuthority authority)
+ {
+  var q=d.Get(1269);var target=q.Guide!;var old=before.Quests.Single(x=>x.QuestId==1269);var w=observed.World;var b=before.World;G.RecoveryRules.World(w);G.RecoveryRules.Eligible(q,w,before);
+  if(before.Revision!=7||before.Quests.Length!=3||before.GuideVisits.Length!=2||before.Rewards.Length!=2||before.TotalEarned!=1300||old.Phase!=G.QuestPhase.Active||old.Progress!=0||old.SourceSha256!=q.SourceSha256)throw Conflict("combined1269_visit_active");
+  if(w.CharacterId!=before.CharacterId||w.CharacterId!=b.CharacterId||w.Connection!=b.Connection||w.MapId!=b.MapId||w.Epoch!=b.Epoch||w.PoseRevision<b.PoseRevision||w.Level!=b.Level||w.Career!=b.Career||w.Sect!=b.Sect||w.Gender!=b.Gender||w.Camp!=b.Camp||w.MapId!=target.MapId||observed.StoreRevision<=old.AcceptedDeathFloor||!Hash(observed.AggregateSha256)||!double.IsFinite(observed.X)||!double.IsFinite(observed.Y)||!double.IsFinite(observed.Z)||Math.Pow(observed.X-target.X,2)+Math.Pow(observed.Y-target.Y,2)+Math.Pow(observed.Z-target.Z,2)>2.25)throw Conflict("combined1269_visit_actual_target_scope");
+  if(tx.Kind!="GuideVisit"||tx.TransactionId is not{Length:32}||!tx.TransactionId.All(c=>c is >= '0' and <= '9' or >= 'a' and <= 'f')||tx.BeforeRevision!=7||tx.BeforeSha256!=G.Policy.Hash(before)||tx.AfterSha256!=G.Policy.Hash(tx.After)||tx.TransactionSha256!=G.Policy.Hash(tx with{TransactionSha256=""}))throw Conflict("combined1269_visit_hash_chain");
+  var visit=new G.GuideVisitCompletion(1269,old.InstanceId,q.SourceSha256,target,observed,"");visit=visit with{ReceiptId=G.Policy.Hash(new{Domain="NEW-guide-root-visit-v3-20261029",Deployment=d.Sha256,Completion=visit})};
+  var expected=before with{Revision=8,World=w,Quests=before.Quests.SetItem(2,old with{Phase=G.QuestPhase.Ready,Progress=1}),GuideVisits=before.GuideVisits.Add(visit)};
+  if(G.Policy.Hash(tx.After)!=G.Policy.Hash(expected))throw Conflict("combined1269_visit_no_reward_or_other_mutation");authority.RequireActiveInstance(observed,1269,old.InstanceId,q.SourceSha256,target);authority.RequireDirectPreviousRoot(observed);
+ }
  static void RequireCombinedActive(G.Aggregate before,uint quest,string instance,string source,G.GuideSourceTarget target)
  {
-  if(quest is not(1267 or 1268))throw Conflict("combined_active_quest_not_enabled");var q=CombinedReviewedDeployment.Value.Get(quest);var s=before.Quests.SingleOrDefault(x=>x.QuestId==quest);
+  if(quest is not(1267 or 1268 or 1269))throw Conflict("combined_active_quest_not_enabled");var q=CombinedReviewedDeployment.Value.Get(quest);var s=before.Quests.SingleOrDefault(x=>x.QuestId==quest);
   if(s is null||s.InstanceId!=instance||s.Phase!=G.QuestPhase.Active||s.Progress!=0||s.SourceSha256!=source||source!=q.SourceSha256||target!=q.Guide)throw Conflict("combined_exact_active_source");G.RecoveryRules.Eligible(q,before.World,before);
  }
  // Called only while replaying the complete validated root chain or the acknowledged live Core.
