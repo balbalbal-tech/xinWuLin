@@ -21,6 +21,23 @@ public sealed record OriginalEquipmentRow(OriginalEquipmentFamily Family,int Lin
     public string DiscardRule=>Cells[26];
     public string RepairRule=>Cells[28];
 }
+// Verified, detached source text. No caller-owned byte array or mutable row list survives.
+// Loading a table proves provenance only; each requested row still passes the strict parser.
+public sealed class OriginalEquipmentTable
+{
+    private readonly ImmutableArray<string> lines;
+    public OriginalEquipmentFamily Family { get; }
+    public string SourceSha256 { get; }
+    public int PhysicalLineCount=>lines.Length;
+    internal OriginalEquipmentTable(OriginalEquipmentFamily family,string hash,ImmutableArray<string> sourceLines)
+    {Family=family;SourceSha256=hash;lines=sourceLines;}
+    public OriginalEquipmentRow Read(int line,int detail,int particular)
+    {
+        if(line<2||line>lines.Length)throw new InvalidDataException("original_equipment_line");
+        return OriginalEquipmentSource.Parse(Family,SourceSha256,lines[line-1],line,detail,particular);
+    }
+}
+
 public static class OriginalEquipmentSource
 {
     public const string SourceCommit="5988037fa7f800370581c30c23d3b12a37655a9c";
@@ -36,15 +53,26 @@ public static class OriginalEquipmentSource
     // One-based physical line, including the header. Identity must be explicitly supplied.
     // No grants, instances, slot admission, formula, script or mutable Store is exposed.
     public static OriginalEquipmentRow Read(OriginalEquipmentFamily family,ReadOnlySpan<byte> bytes,int line,int detail,int particular)
+        =>Load(family,bytes).Read(line,detail,particular);
+
+    // A batch caller can authenticate/decode once, then query exact physical lines.
+    // This does not admit unsupported rows: all original row checks remain in Parse.
+    public static OriginalEquipmentTable Load(OriginalEquipmentFamily family,ReadOnlySpan<byte> bytes)
     {
         string hash=Sha256(family);
-        if(bytes.Length is <1 or >4*1024*1024||!Convert.ToHexString(SHA256.HashData(bytes)).Equals(hash,StringComparison.OrdinalIgnoreCase))throw Bad("source_hash");
-        if(line<2)throw Bad("line");
+        if(bytes.Length is <1 or >4*1024*1024)throw Bad("source_hash");
+        byte[] owned=bytes.ToArray();
+        if(!Convert.ToHexString(SHA256.HashData(owned)).Equals(hash,StringComparison.OrdinalIgnoreCase))throw Bad("source_hash");
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
-        string text=Encoding.GetEncoding("gb18030",EncoderFallback.ExceptionFallback,DecoderFallback.ExceptionFallback).GetString(bytes);
-        using var reader=new StringReader(text);string? row=null;
-        for(int index=1;index<=line;index++){row=reader.ReadLine();if(row is null)throw Bad("line");}
-        var cells=row!.Split('\t').ToImmutableArray();
+        string text=Encoding.GetEncoding("gb18030",EncoderFallback.ExceptionFallback,DecoderFallback.ExceptionFallback).GetString(owned);
+        using var reader=new StringReader(text);
+        var lines=ImmutableArray.CreateBuilder<string>();
+        while(reader.ReadLine() is{} row)lines.Add(row);
+        return new(family,hash,lines.ToImmutable());
+    }
+    internal static OriginalEquipmentRow Parse(OriginalEquipmentFamily family,string hash,string row,int line,int detail,int particular)
+    {
+        var cells=row.Split('\t').ToImmutableArray();
         if(cells.Length!=30||string.IsNullOrWhiteSpace(cells[0]))throw Bad("row_shape");
         int genre=Number(cells[1]),actualDetail=Number(cells[2]),actualParticular=Number(cells[3]);
         if(genre!=0||detail!=actualDetail||particular!=actualParticular)throw Bad("row_identity");
