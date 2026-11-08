@@ -1,6 +1,6 @@
 # Versioned combined-task reconnection design
 
-Status: design only; no schema number or profile has been reserved, no runtime entry has been enabled. Base:1fa2ff792814873b20c2f79504b0a46fc3ecf686. Inventory integration is independently merging that base with schema17 tip6aa99148f2096de62d8a659c2b6da9e36d3491bc.
+Status: explicit schema18 minimum implementation validated at Store/Core level, based on the agreed integration0b89a272ab23b0a215cc7b11b43c0f528a933fa3. It does not enable Host/UI routing. Profile NEW-all31-multipart-reviewed-guides-rebind-fresh-v2 is independent of the disabled GS17 profile. The first slice keeps equipment strictly empty and disables equipment actions.
 
 ## Current failure and compatibility boundary
 
@@ -12,13 +12,13 @@ Therefore do not modify existing schema16 roots, auto-upgrade their manifest, lo
 
 ## Proposed explicit fresh-only version boundary
 
-After agreement with the equipment lane, register an explicit new profile whose immutable manifest pins a version2 reviewed namespace and a separate owner-binding policy. Do not choose a schema number until shared registration is coordinated. Keep all old14/15/16/17 entry points, manifests and rejection boundaries unchanged. New roots start in the new format; any future migration is a separate project, not implicit Open behavior.
+The equipment lane agreed on schema18, whose immutable manifest pins a version2 reviewed namespace and a separate owner-binding policy. Keep all old14/15/16/17 entry points, manifests and rejection boundaries unchanged. New roots start in the new format; any future migration is a separate project, not implicit Open behavior.
 
 Version2 separates:
 
 - BusinessTransactions: the original10 ordered Genesis/Accept/Visit/Submit records. Business revision remains0–9. Reward indexes3/6/9 and receipt identity algorithms remain unchanged.
 - OwnerBindings: a bounded append-only list of versioned zero-reward rebind records. Each record binds the exact previous root hash/revision, exact recovered business tip hash, deployment/policy identity, previous acknowledged owner world, new authenticated MapJournal world and a binding receipt hash.
-- PartitionRevision: counts any namespace publication. Business count and binding count are independent; neither can masquerade as the other.
+- PartitionRevision remains the original business transaction count. StoreRevision counts every root publication, including bindings. Binding count is independent; neither can masquerade as a business transaction.
 
 Bounds must be explicit in the manifest and tested before registration. No recycled binding indexes or deletion of historical receipts. A completed chain may be read after rebind but cannot earn again.
 
@@ -49,4 +49,4 @@ Use a newly created profile, actual1207 XP/manual upgrades and real native movem
 - Inject before/after durable publication faults, resolve by cold history, reject rehashed binding/receipt and historical-root substitutions.
 - Old profile suites remain byte-compatible. Verify that old16 Open still rejects the new format and no default Host/UI route has widened.
 
-This design does not claim playable reconnection. Store/profile registration, Core implementation, real transaction tests and Host/transport wiring are still required.
+This slice is a Store/Core recovery path, not a player-facing reconnection route. Executable validation and remaining fault/Active-chain tests are tracked separately; Host/transport wiring is still required.
