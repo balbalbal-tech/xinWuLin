@@ -25,7 +25,7 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
   catch{handoff?.Dispose();if(transferred)stream.Dispose();else Dispose();throw;}
   finally{serial.Release();}
  }
- // Ready plus explicit read-only task inspection. No mutations or Main route.
+ // Ready plus explicit task/movement reads. No mutations or Main route.
  internal sealed class QueuedUnifiedHandoff:IDisposable
  {
   internal sealed record ReadySnapshot(object Owner,string CharacterId,uint Map,long Epoch,long Connection,long StoreRevision,string RootSha256,long Sequence=0);
@@ -33,11 +33,14 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
   readonly int generation;readonly CancellationTokenSource deadline;readonly CancellationTokenRegistration cancellation;
   readonly TaskCompletionSource<ReadySnapshot> ready=new(TaskCreationOptions.RunContinuationsAsynchronously);
   readonly object stateGate=new();
-  NewRebindGuideReply? taskReady;NewRebindMovementReply? movementReady;ReadySnapshot? snapshot;int closed,pumping,joinSent;long sequence;
-  sealed record Pending(long Id,ReadySnapshot Before,TaskCompletionSource<Inspection> Completion);
+  NewRebindGuideReply? taskReady;NewRebindMovementReply? movementReady;NewRebindMovementState? latestMovement;ReadySnapshot? snapshot;int closed,pumping,joinSent;long sequence;
+  sealed record Pending(long Id,ReadySnapshot Before,bool Movement,TaskCompletionSource<object> Completion);
   Pending? pending;
   internal sealed record Inspection(ReadySnapshot Observation,NewRebindGuideCode Code,IReadOnlyList<NewRebindGuideTaskState> Tasks);
-  internal async Task<Inspection> InspectTasksAsync(ReadySnapshot expected,CancellationToken stop)
+  internal sealed record MovementReading(ReadySnapshot Observation,NewRebindMovementCode Code,NewRebindMovementState State);
+  internal async Task<Inspection> InspectTasksAsync(ReadySnapshot expected,CancellationToken stop)=>(Inspection)await ReadAsync(expected,false,stop);
+  internal async Task<MovementReading> ReadMovementAsync(ReadySnapshot expected,CancellationToken stop)=>(MovementReading)await ReadAsync(expected,true,stop);
+  async Task<object> ReadAsync(ReadySnapshot expected,bool movement,CancellationToken stop)
   {
    Pending request;byte[] bytes;
    lock(stateGate)
@@ -46,14 +49,14 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
     if(!IsCurrent(expected)||pending is not null)throw new InvalidOperationException("queued_inspect_stale_or_busy_not_sent");
     if(taskReady is null||movementReady?.State is null)throw new InvalidOperationException("queued_inspect_not_ready");
     long id=checked(sequence+1);
-    bytes=NewRebindGuideProtocol.Encode(new(7,NewRebindGuideProtocol.Mode,taskReady.SessionIdentity,taskReady.Nonce,id,NewRebindGuideOperation.InspectTasks,expected.StoreRevision,expected.RootSha256,0,0,0,0,""));
-    request=new(id,expected,new(TaskCreationOptions.RunContinuationsAsynchronously));pending=request;sequence=id;
+    bytes=movement?NewRebindMovementProtocol.Encode(new NewRebindMovementRequest(1,NewRebindMovementProtocol.Mode,movementReady.Identity,movementReady.Nonce,id,NewRebindMovementOperation.Read,expected.StoreRevision,expected.RootSha256,0,0)):NewRebindGuideProtocol.Encode(new(7,NewRebindGuideProtocol.Mode,taskReady.SessionIdentity,taskReady.Nonce,id,NewRebindGuideOperation.InspectTasks,expected.StoreRevision,expected.RootSha256,0,0,0,0,""));
+    request=new(id,expected,movement,new(TaskCreationOptions.RunContinuationsAsynchronously));pending=request;sequence=id;
    }
    using var timeout=CancellationTokenSource.CreateLinkedTokenSource(stop,deadline.Token);timeout.CancelAfter(TimeSpan.FromSeconds(15));
    using var registration=timeout.Token.Register(()=>{lock(stateGate){if(ReferenceEquals(pending,request))Fail(new OperationCanceledException("queued_inspect_cancelled_or_timed_out"));}});
    try
    {
-    await connection.SendPacketForGenerationAsync(generation,new(NewRebindGuideProtocol.RequestOpcode,bytes),timeout.Token,outcome=>{if(outcome!=GameConnection.BinaryWriteOutcome.SocketWriteCompleted)Fail(new IOException("queued_inspect_write_not_confirmed:"+outcome));});
+    await connection.SendPacketForGenerationAsync(generation,new(movement?NewRebindMovementProtocol.Request:NewRebindGuideProtocol.RequestOpcode,bytes),timeout.Token,outcome=>{if(outcome!=GameConnection.BinaryWriteOutcome.SocketWriteCompleted)Fail(new IOException("queued_inspect_write_not_confirmed:"+outcome));});
     return await request.Completion.Task;
    }
    catch(Exception e){Fail(e);throw;}
@@ -100,12 +103,22 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
    if(snapshot is not null)
    {
     var request=pending??throw new InvalidDataException("queued_inspect_unsolicited_reply");
+    if(request.Movement)
+    {
+     if(packet.Opcode!=NewRebindMovementProtocol.Reply)throw new InvalidDataException("queued_read_movement_opcode");
+     var moveReply=NewRebindMovementProtocol.DecodeReply(packet.Payload);var current=moveReply.State;
+     if(moveReply.Identity!=movementReady!.Identity||moveReply.Nonce!=movementReady.Nonce||moveReply.RequestId!=request.Id||moveReply.Code is not (NewRebindMovementCode.State or NewRebindMovementCode.Rejected)||current is null||current.CharacterId!=snapshot.CharacterId||current.Connection!=snapshot.Connection||current.Map!=snapshot.Map||current.Epoch!=snapshot.Epoch||current.WorldRevision<latestMovement!.WorldRevision||current.StoreRevision<request.Before.StoreRevision||current.StoreRevision==request.Before.StoreRevision&&current.RootSha256!=request.Before.RootSha256)throw new InvalidDataException("queued_read_movement_reply_scope_or_outcome");
+     if(!active())throw new InvalidOperationException("queued_read_movement_owner_retired");
+     latestMovement=current;
+     snapshot=request.Before with{Sequence=request.Id,StoreRevision=current.StoreRevision,RootSha256=current.RootSha256};pending=null;
+     request.Completion.TrySetResult(new MovementReading(snapshot,moveReply.Code,current with{}));return;
+    }
     if(packet.Opcode!=NewRebindGuideProtocol.ReplyOpcode)throw new InvalidDataException("queued_inspect_opcode");
     var reply=NewRebindGuideProtocol.DecodeReply(packet.Payload);
     if(reply.SessionIdentity!=taskReady!.SessionIdentity||reply.Nonce!=taskReady.Nonce||reply.RequestId!=request.Id||reply.Code is not (NewRebindGuideCode.TaskState or NewRebindGuideCode.Rejected)||reply.Pages.Length!=0||reply.StoreRevision<request.Before.StoreRevision||reply.StoreRevision==request.Before.StoreRevision&&reply.RootSha256!=request.Before.RootSha256||reply.Code==NewRebindGuideCode.TaskState&&(reply.StoreRevision!=request.Before.StoreRevision||reply.RootSha256!=request.Before.RootSha256))throw new InvalidDataException("queued_inspect_reply_scope_or_outcome");
     if(!active())throw new InvalidOperationException("queued_inspect_owner_retired");
     snapshot=request.Before with{Sequence=request.Id,StoreRevision=reply.StoreRevision,RootSha256=reply.RootSha256};pending=null;
-    request.Completion.TrySetResult(new(snapshot,reply.Code,Array.AsReadOnly((reply.Tasks??[]).Select(row=>row with{}).ToArray())));return;
+    request.Completion.TrySetResult(new Inspection(snapshot,reply.Code,Array.AsReadOnly((reply.Tasks??[]).Select(row=>row with{}).ToArray())));return;
    }
    if(taskReady is null)
    {
@@ -119,7 +132,7 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
    if(move.Version!=1||move.Mode!=NewRebindMovementProtocol.Mode||move.Identity!=selected.Movement||move.RequestId!=0||move.Code!=NewRebindMovementCode.Ready||state is null||state.CharacterId!=selected.Reply.Character.CharacterId||state.StoreRevision!=taskReady.StoreRevision||state.RootSha256!=taskReady.RootSha256)throw new InvalidDataException("queued_unified_ready_scope");
    if(!active())throw new InvalidOperationException("queued_unified_owner_retired");
    // Stop remains the owner lifetime cancellation; only the handshake timer ends.
-   movementReady=move;
+   movementReady=move;latestMovement=state;
    snapshot=new(this,state.CharacterId,state.Map,state.Epoch,state.Connection,state.StoreRevision,state.RootSha256);
    deadline.CancelAfter(Timeout.InfiniteTimeSpan);ready.TrySetResult(snapshot);
   }

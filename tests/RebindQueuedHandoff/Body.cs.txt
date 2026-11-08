@@ -1,4 +1,4 @@
-foreach(string scenario in new[]{"valid","queued-retire","cancel","owner-retired","task-identity","root-mismatch","character-mismatch","ready-order","duplicate-post-ready","ready-owner-retired","inspect","inspect-nonce","inspect-id","inspect-root","inspect-unknown","inspect-replay","inspect-cancel","inspect-timeout","inspect-owner-retired","inspect-dispose","inspect-external"})
+foreach(string scenario in new[]{"valid","queued-retire","cancel","owner-retired","task-identity","root-mismatch","character-mismatch","ready-order","duplicate-post-ready","ready-owner-retired","inspect","inspect-nonce","inspect-id","inspect-root","inspect-unknown","inspect-replay","inspect-cancel","inspect-timeout","inspect-owner-retired","inspect-dispose","read","read-nonce","read-id","read-scope","read-world","read-root","read-unknown","read-opcode","read-replay","read-cancel","read-world-tracking","inspect-external"})
 {
  active=true;
  using var rsa=RSA.Create(2048);var req=new CertificateRequest("CN=localhost",rsa,HashAlgorithmName.SHA256,RSASignaturePadding.Pkcs1);using var cert=req.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-1),DateTimeOffset.UtcNow.AddHours(1));
@@ -44,6 +44,40 @@ foreach(string scenario in new[]{"valid","queued-retire","cancel","owner-retired
  var ready=await handoff.Ready;
  Check(scenario+" exact pair establishes selected scope",handoff.IsCurrent(ready)&&ready.CharacterId==row.CharacterId&&ready.Map==(uint)actualRoot.Position.MapId&&ready.Epoch==actualRoot.Position.MapEpoch&&ready.StoreRevision==actualRoot.StoreRevision&&ready.RootSha256==actualRoot.AggregateSha256);
  Check(scenario+" copied Ready is not an issued observation",!handoff.IsCurrent(ready with{}));
+ if(scenario.StartsWith("read"))
+ {
+  await LocalRejected("copied movement observation unsent",async()=>{await handoff.ReadMovementAsync(ready with{},stop.Token);});
+  var bytesBefore=selection.Game.WorldSave.Aggregate.ReadCommittedBytes();
+  using var readStop=new CancellationTokenSource();var read=handoff.ReadMovementAsync(ready,readStop.Token);
+  await LocalRejected("Inspect cannot overlap movement pending",async()=>{await handoff.InspectTasksAsync(ready,stop.Token);});
+  await LocalRejected("second movement cannot overlap pending",async()=>{await handoff.ReadMovementAsync(ready,stop.Token);});
+  Check("actual movement Read consumed by sole route",await route.ProcessNextAsync(stop.Token));await WaitFor(()=>handoff.BufferedPacketCount>0);
+  if(scenario=="read-cancel")readStop.Cancel();
+  await WaitFor(()=>{handoff.Pump();return read.IsCompleted;});
+  Check("movement Read leaves committed root unchanged",bytesBefore.SequenceEqual(selection.Game.WorldSave.Aggregate.ReadCommittedBytes()));
+  if(scenario is "read-nonce" or "read-id" or "read-scope" or "read-world" or "read-root" or "read-unknown" or "read-opcode" or "read-cancel")
+  {
+   bool failed=false;try{await read;}catch(Exception e)when(e is InvalidDataException or OperationCanceledException){failed=true;}
+   Check(scenario+" invalid movement result retires owner",failed&&!handoff.IsCurrent(ready));continue;
+  }
+  var reading=await read;Check("movement Read issues current sequence1",reading.Code==NewRebindMovementCode.State&&reading.Observation.Sequence==1&&handoff.IsCurrent(reading.Observation)&&!handoff.IsCurrent(ready)&&!reading.State.Moving);
+  if(scenario=="read-replay")
+  {
+   await FrameCodec.WriteAsync(serverTls,NewRebindMovementProtocol.Reply,serverTls.MovementPayload!,stop.Token);await WaitFor(()=>handoff.BufferedPacketCount>0);handoff.Pump();Check("duplicate movement reply retires owner",!handoff.IsCurrent(reading.Observation));continue;
+  }
+  var inspect=handoff.InspectTasksAsync(reading.Observation,stop.Token);
+  await LocalRejected("movement cannot overlap Inspect pending",async()=>{await handoff.ReadMovementAsync(reading.Observation,stop.Token);});
+  Check("Inspect after Read uses sole route",await route.ProcessNextAsync(stop.Token));await WaitFor(()=>{handoff.Pump();return inspect.IsCompleted;});var inspected=await inspect;
+  Check("Inspect advances shared sequence2 invalidates movement display",inspected.Observation.Sequence==2&&!handoff.IsCurrent(reading.Observation));
+  await LocalRejected("old movement display cannot read",async()=>{await handoff.ReadMovementAsync(reading.Observation,stop.Token);});
+  var next=handoff.ReadMovementAsync(inspected.Observation,stop.Token);Check("explicit Read after Inspect uses sole route",await route.ProcessNextAsync(stop.Token));await WaitFor(()=>{handoff.Pump();return next.IsCompleted;});
+  if(scenario=="read-world-tracking")
+  {
+   bool failed=false;try{await next;}catch(InvalidDataException){failed=true;}Check("world revision cannot regress to original Ready after newer read",failed&&!handoff.IsCurrent(inspected.Observation));continue;
+  }
+  var latest=await next;Check("movement Read advances shared sequence3",latest.Observation.Sequence==3&&handoff.IsCurrent(latest.Observation)&&latest.State.WorldRevision>=reading.State.WorldRevision&&!latest.State.Moving);
+  Check("Read Inspect Read neither restores nor writes",bytesBefore.SequenceEqual(selection.Game.WorldSave.Aggregate.ReadCommittedBytes())&&selection.Game.WorldSave.Aggregate.Read().ReviewedGuides1267!.OwnerBindings!.Value.IsEmpty);continue;
+ }
  if(scenario.StartsWith("inspect"))
  {
   await LocalRejected("copied inspect observation not sent",async()=>{await handoff.InspectTasksAsync(ready with{},stop.Token);});

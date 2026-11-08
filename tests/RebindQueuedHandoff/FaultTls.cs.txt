@@ -1,7 +1,7 @@
 // Test-only corruption of real server Ready frames after real authentication.
 sealed class ReadyFaultTls(Stream inner,string scenario):SslStream(inner,false)
 {
- internal byte[]? TaskPayload,InspectPayload;
+ internal byte[]? TaskPayload,InspectPayload,MovementPayload;int movementReads;
  public override async ValueTask WriteAsync(ReadOnlyMemory<byte> buffer,CancellationToken cancellationToken=default)
  {
   ushort opcode=System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(buffer.Span[2..]);
@@ -24,6 +24,20 @@ sealed class ReadyFaultTls(Stream inner,string scenario):SslStream(inner,false)
   if(opcode==NewRebindMovementProtocol.Reply)
   {
    var movement=NewRebindMovementProtocol.DecodeReply(buffer.Span[4..]);
+   if(movement.Code==NewRebindMovementCode.State)
+   {
+    movementReads++;MovementPayload=buffer[4..].ToArray();
+    movement=scenario switch{
+     "read-nonce"=>movement with{Nonce=new string('f',64)},
+     "read-id"=>movement with{RequestId=movement.RequestId+1},
+     "read-scope"=>movement with{State=movement.State! with{Epoch=movement.State!.Epoch+1}},
+     "read-world"=>movement with{State=movement.State! with{WorldRevision=movement.State!.WorldRevision-1}},
+     "read-root"=>movement with{State=movement.State! with{RootSha256=new string('f',64)}},
+     "read-unknown"=>movement with{Code=NewRebindMovementCode.OutcomeUnknown,State=null},
+     "read-world-tracking" when movementReads==1=>movement with{State=movement.State! with{WorldRevision=movement.State!.WorldRevision+1}},
+     _=>movement};
+    buffer=scenario=="read-opcode"?FrameCodec.Encode(NewRebindGuideProtocol.ReplyOpcode,TaskPayload!):FrameCodec.Encode(opcode,NewRebindMovementProtocol.Encode(movement));
+   }
    if(movement.Code==NewRebindMovementCode.Ready)
    {
     if(scenario=="root-mismatch")buffer=FrameCodec.Encode(opcode,NewRebindMovementProtocol.Encode(movement with{State=movement.State! with{RootSha256=new string('f',64)}}));
