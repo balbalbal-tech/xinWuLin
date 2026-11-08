@@ -1,0 +1,31 @@
+{
+  "scope": "Reached action8 attribution reset and occupancy removal, plus outer world iteration; not full death or clock producer",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x5e2022",
+      "end_exclusive": "0x5e20d1",
+      "bytes": 175,
+      "sha256": "05be9cb1df18fc92e3b2cfcc98379cdddb164533b6becdc0209e3972d58336a1",
+      "fde_verified": true,
+      "evidence": "../death-occupancy-attribution-reset-20261108/5e2022.asm"
+    },
+    {
+      "entry": "0x5ce1e2",
+      "end_exclusive": "0x5ce26c",
+      "bytes": 138,
+      "sha256": "e26a38b499117f9810198458eaaf9f0d8a890c22be0e7ed6d1989b383520d11c",
+      "fde_verified": true,
+      "evidence": "../death-occupancy-attribution-reset-20261108/5ce1e2.asm"
+    },
+    {
+      "entry": "0x6e7f4e",
+      "end_exclusive": "0x6e8743",
+      "bytes": 2037,
+      "sha256": "597f110ddb77aab5bedb71a0ff6aa74315afdc607cc9c8d03ddca10402526a8b",
+      "fde_verified": true,
+      "evidence": "../death-occupancy-attribution-reset-20261108/6e7f4e.asm"
+    }
+  ],
+  "status": "PASS"
+}
