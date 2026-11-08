@@ -63,3 +63,46 @@ cover passing level without bypassing the body refusal, unknown item names,
 priority over a full-bag explanation and exact-code matching. The earlier
 historical catalog-test failure and the unrun full Client/UI checks above
 remain limitations; they are not relabeled as passes by this follow-up.
+
+## Reject malformed equipment snapshots before an intent (2026-11-08)
+
+The shared inventory send gate now rejects genre0 equipment with quantity other
+than1, and rejects any occupied equipment slot whose item genre is not0. These
+are the existing Host item contracts, not a new original-game restriction:
+CombatTestItemPolicy.ValidatePlayer requires worn Quantity1 and exact definition/
+slot binding; source equipment definitions have MaximumStack1, and potion
+definitions have no equipment slot. The client does not repair a bad snapshot,
+change quantities, discard items or override the Host. It requires a new snapshot
+and emits no intent. Legal bag potions can still have multiple doses.
+
+The original code accepted a synthetic genre0 bag item with Quantity2. The new
+regression reproduced this first: the baseline run failed specifically at
+`stacked_bag_equipment_shape_rejected` after existing assertions, exit134,
+bounded_failure=null,7.54s; group684360/process529048KiB. This was an expected
+source assertion failure, not a guard/resource failure or denied execution.
+
+After adding two predicates to ValidInventory, the complete existing fixture
+passes **172 assertions**. Coverage includes bag equipment stacks, worn stacks,
+potions or unknown genres masquerading as worn gear in all five slots, no
+outgoing request and byte-identical DTOs on rejection, valid single worn gear
+in all five slots, legal bag potion quantities1/2/99 and valid unequipped gear.
+The existing rejection text, server-denial priority, body-adapter explanation,
+cooldown and allowed-use checks are retained. The gate still does not impose
+original body/faction rules or change server admission/ownership.
+
+Both runs used the fixture's existing180s/group2048/process1536MiB guard and
+shared runtime lock with its original dotnet command. Final exit0,
+bounded_failure=null,3.26s; group309976/process157048KiB. Guard SHA256 remained
+30bdf1313d7f0460100a000e0bde6880e315e80e3573aa6a571aa0684f614139.
+Before/after resource checks both showed2.7GiB available. The new-tree creation
+had earlier failed for lack of disk space and Git rolled it back; no failed
+checkout was compiled. Work resumed in a clean reused worktree, without any
+additional full checkout or large stage.
+
+Base a95aaa35093a9331a4fdb1249fac2edb830039e9; all-branch ItemGate history showed
+no prior quantity/genre-slot fix. This is production client gating tested through
+the actual linked helper and real Shared project. It is not Host, authenticated
+transport, live UI/Godot or full-scene validation. The pre-existing unrelated
+catalog regression, blocked capacity scene and full Client build were not run.
+No pending capacity/persistence candidate is included. See the two
+invalid-equipment-*-validation.json files for exact run results.

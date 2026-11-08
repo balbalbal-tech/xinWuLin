@@ -1,0 +1,15 @@
+{
+  "exit": 134,
+  "bounded_failure": null,
+  "elapsed_seconds": 7.54,
+  "peak_group_rss_kib": 684360,
+  "peak_process_rss_kib": 529048,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/CombatTestItemUnavailableText/CombatTestItemUnavailableText.csproj",
+    "-p:UseSharedCompilation=false",
+    "-m:1"
+  ]
+}

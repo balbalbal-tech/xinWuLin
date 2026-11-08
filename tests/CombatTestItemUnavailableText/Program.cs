@@ -38,4 +38,31 @@ Check(Refusal(aliasRejected with{Name="unknown configured item",Particular=99999
 var aliasWorn=worn with{UnavailableCode=aliasRejected.UnavailableCode};
 Check(!CombatTestItemGate.TryIntent(full with{Items=full.Items.Where(i=>i.InstanceId!=1).Append(aliasWorn).ToArray()},1,1,"unequip",0,out var deniedBody,out var bodyReason)&&deniedBody is null&&bodyReason==aliasText,"server_body_reason_keeps_priority_over_local_bag_full");
 Check(Refusal(equipment with{UnavailableCode="combat_test_item_alias_body_unsupported_future"})=="combat_test_item_alias_body_unsupported_future","only_exact_known_alias_code_translated");
+// A valid location/count envelope must not turn a stack into one worn instance,
+// or allow a potion/unknown genre to impersonate equipment through server flags.
+void InvalidEquipment(CombatTestItemSnapshot item,string label)
+{
+    var snapshot=state with{Items=[item],InventoryFreeCells=item.BagCell>=0?63:64};
+    string before=JsonSerializer.Serialize(snapshot);
+    Check(!CombatTestItemGate.ValidInventory(snapshot),label+"_shape_rejected");
+    Check(!CombatTestItemGate.TryIntent(snapshot,item.InstanceId,item.Generation,CombatTestItemGate.Action(item),0,out var request,out var reason),label+"_no_intent");
+    Check(request is null&&reason=="背包状态尚未同步",label+"_requires_fresh_snapshot");
+    Check(JsonSerializer.Serialize(snapshot)==before,label+"_snapshot_unchanged");
+}
+var equipReady=equipment with{RequiredLevel=1,Quantity=1,MaximumStack=99,CanEquip=true,UnavailableCode=""};
+InvalidEquipment(equipReady with{Quantity=2},"stacked_bag_equipment");
+foreach(int slot in Enumerable.Range(1,5))
+{
+    var wornReady=equipReady with{BagCell=-1,EquipmentSlot=slot,AllowedEquipmentSlot=slot,CanEquip=false,CanUnequip=true};
+    InvalidEquipment(wornReady with{Quantity=2},"stacked_worn_equipment_"+slot);
+    InvalidEquipment(wornReady with{Genre=1},"worn_potion_"+slot);
+    InvalidEquipment(wornReady with{Genre=2},"worn_unknown_genre_"+slot);
+    Check(CombatTestItemGate.TryIntent(state with{Items=[wornReady],InventoryFreeCells=64},1,1,"unequip",0,out var q,out _)&&q.EquipmentSlot==slot,"valid_single_equipment_"+slot);
+}
+foreach(int quantity in new[]{1,2,99})
+{
+    var stack=ready with{Quantity=quantity};
+    Check(CombatTestItemGate.TryIntent(state with{Items=[stack]},1,1,"use-potion",0,out var q,out _)&&q.ItemInstanceId==1,"valid_bag_potion_stack_"+quantity);
+}
+Check(CombatTestItemGate.TryIntent(state with{Items=[equipReady]},1,1,"equip",0,out var equipIntent,out _)&&equipIntent.EquipmentSlot==2,"valid_bag_equipment_preserved");
 Console.WriteLine($"COMBAT_TEST_ITEM_UNAVAILABLE_TEXT PASS {checks}");

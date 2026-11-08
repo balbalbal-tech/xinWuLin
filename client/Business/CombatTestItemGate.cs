@@ -10,6 +10,7 @@ internal static class CombatTestItemGate
         if(state is not{Enabled:true,PolicyId:CombatTestContract.Policy} s||s.CharacterId==0||s.Generation<=0||s.Items is null||
             s.InventoryFreeCells is <0 or >64||s.Items.Count>69||s.Items.Any(i=>i is null||i.InstanceId<=0||i.Generation<=0||
             i.Quantity<=0||i.MaximumStack<i.Quantity||i.Name is null||i.Name.Length==0||i.BagCell is <-1 or >63||
+            i.Genre==0&&i.Quantity!=1||i.EquipmentSlot>0&&i.Genre!=0||
             i.EquipmentSlot is <0 or >5||i.AllowedEquipmentSlot is <0 or >5||
             (i.BagCell>=0)==(i.EquipmentSlot>0)||i.EquipmentSlot>0&&i.EquipmentSlot!=i.AllowedEquipmentSlot))return false;
         return s.Items.Select(i=>i.InstanceId).Distinct().Count()==s.Items.Count&&
