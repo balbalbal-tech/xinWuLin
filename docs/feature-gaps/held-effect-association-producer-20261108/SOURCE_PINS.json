@@ -1,0 +1,31 @@
+{
+  "scope": "Association producer and direct rule caller; not rule resource loading or acyclic graph proof",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x60eaf8",
+      "end_exclusive": "0x60eb35",
+      "bytes": 61,
+      "sha256": "6257e42ef6bcbe1cf64d23c622c7d4a97f8db7d7d346ff20716d258c51dc7e64",
+      "fde_verified": true,
+      "evidence": "../held-effect-association-producer-20261108/60eaf8.asm"
+    },
+    {
+      "entry": "0x4f5058",
+      "end_exclusive": "0x4f50d2",
+      "bytes": 122,
+      "sha256": "0c920f0de1c5ba791c7431429f53d2c502291db321525bd7688abb826a0f635f",
+      "fde_verified": true,
+      "evidence": "../held-effect-association-producer-20261108/4f5058.asm"
+    },
+    {
+      "entry": "0x868b00",
+      "end_exclusive": "0x86959e",
+      "bytes": 2718,
+      "sha256": "a0b9d41d76090098b29d7fee3ffdafd411ef915731fee6b976e41569fd3ec427",
+      "fde_verified": true,
+      "evidence": "../held-effect-association-producer-20261108/868b00.asm"
+    }
+  ],
+  "status": "PASS"
+}
