@@ -1,4 +1,5 @@
 using XinWuLin.All31ManualLevel.Persistence;
+using XinWuLin.All31Combat;
 using XinWuLin.NewQuest1201.Persistence;
 using Jianxia2.Shared.ConfiguredWorld;
 namespace Jianxia2.BusinessHost.SourceItems;
@@ -51,6 +52,17 @@ internal sealed class CombinedEquipmentService:IDisposable
             return r.Action==CombinedMoveAction.Equip?map.WithCurrent((store,lease,journal,current)=>store.EquipCombinedTrainingWeapon(lease,root,operation,r.InstanceId,r.Generation)):map.WithCurrent((store,lease,journal,current)=>store.UnequipCombinedTrainingWeapon(lease,root,operation,r.InstanceId,r.Generation));
         }
     }
+    // Both initial Join and later replies use the same actual owned-instance check.
+    internal static NewCombinedEquipmentView View(CombatQuestSnapshot root)
+    {
+        var p=root.MultiEquipment??throw new InvalidOperationException("combined_view_partition");
+        var i=p.Instance??throw new InvalidOperationException("combined_view_instance");
+        var claim=p.Claim??throw new InvalidOperationException("combined_view_claim");
+        NewOwnedTrainingWeaponPolicy.Validate(i,root.CharacterId,claim.ReceiptSha256);
+        if(i.SourceRowSha256!=NewCombinedEquipmentSource.RowSha256||NewOwnedTrainingWeaponPolicy.FileSha256!=NewCombinedEquipmentSource.TableSha256||p.Locations.Length!=1||p.Locations[0] is not("bag:0" or "worn:2"))throw new InvalidDataException("combined_display_source_identity");
+        var receipt=p.Moves is{} moves&&!moves.IsDefaultOrEmpty?moves[^1]:claim;
+        return new(root.StoreRevision,root.AggregateSha256,i.InstanceId,i.Generation,p.Locations[0],receipt.ReceiptSha256);
+    }
     // Compiled byte boundary for an authenticated service instance; no global opcode route.
     public byte[] HandleFrame(ReadOnlySpan<byte> frame)
     {
@@ -58,12 +70,6 @@ internal sealed class CombinedEquipmentService:IDisposable
         lock(gate)
         {
             NewCombinedEquipmentReply Reply(NewCombinedReplyCode code,Guid ticket=default,int lifetime=0,NewCombinedEquipmentView? state=null)=>new(1,NewCombinedEquipmentProtocol.Mode,request.RequestId,code,ticket,lifetime,state);
-            static NewCombinedEquipmentView View(CombatQuestSnapshot root)
-            {
-                var p=root.MultiEquipment??throw new InvalidOperationException("combined_view_partition");var i=p.Instance??throw new InvalidOperationException("combined_view_instance");
-                var receipt=p.Moves is{} moves&&!moves.IsDefaultOrEmpty?moves[^1]:p.Claim??throw new InvalidOperationException("combined_view_claim");
-                return new(root.StoreRevision,root.AggregateSha256,i.InstanceId,i.Generation,p.Locations[0],receipt.ReceiptSha256);
-            }
             bool committed=false;
             try
             {

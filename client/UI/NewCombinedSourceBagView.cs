@@ -32,15 +32,15 @@ public partial class NewCombinedSourceBagView:Control
  {
   var shown=controller!.Read();Visible=shown.Open;if(rendered==shown)return;rendered=shown;
   var item=shown.Root?.Equipment;
-  description.Text="独立 schema16 装备测试；尚未启用额外战斗属性。\n"+(item is null?"可领取一件临时训练水火棍，每角色一次。领取需再次确认，不增加额外战斗属性。":$"训练水火棍 × 1\n位置：{(item.Location=="worn:2"?"武器位（原槽位2）":"背包位置0")}\n实例：{item.InstanceId}\n服务端存档版本：{item.StoreRevision}")+"\n\n"+shown.Status;
+  description.Text="独立 schema16 装备测试；尚未启用额外战斗属性。\n"+(item is null?"可领取一件临时训练水火棍，每角色一次。领取需再次确认，不增加额外战斗属性。":$"{NewCombinedEquipmentSource.TrainingName} × 1\n{NewCombinedEquipmentSource.SourceLabel}\n位置：{(item.Location=="worn:2"?"武器位（原槽位2）":"背包位置0")}\n实例：{item.InstanceId}\n服务端存档版本：{item.StoreRevision}")+"\n\n"+shown.Status;
   foreach(var old in slots.GetChildren()){slots.RemoveChild(old);old.QueueFree();}
   // Only confirmed owned locations are interactive. Empty cells are not grants
   // and no other original equipment slots are fabricated by this profile.
   void Slot(string name,string title,string location,bool enabled,NewCombinedAction action)
   {
    bool occupied=item?.Location==location;
-   var b=new Button{Name=name,Text=title+"\n"+(occupied?"训练水火棍":"空"),Disabled=!enabled,
-    CustomMinimumSize=new(214,64),TooltipText=occupied?$"实例：{item!.InstanceId}\n位置：{location}\n存档版本：{item.StoreRevision}\n点击核验，仍需确认本次操作。":"此槽没有服务端已确认实例。"};
+   var b=new Button{Name=name,Text=title+"\n"+(occupied?NewCombinedEquipmentSource.TrainingName:"空"),Disabled=!enabled,
+    CustomMinimumSize=new(214,64),TooltipText=occupied?$"实例：{item!.InstanceId}\n{NewCombinedEquipmentSource.SourceLabel}\n原行hash：{NewCombinedEquipmentSource.RowSha256}\n位置：{location}\n存档版本：{item.StoreRevision}\n点击核验，仍需确认本次操作。":"此槽没有服务端已确认实例。"};
    slots.AddChild(b);
    b.Pressed+=async()=>
    {

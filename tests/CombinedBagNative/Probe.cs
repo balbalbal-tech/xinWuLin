@@ -118,6 +118,7 @@ public partial class Probe:Node
    Check(Desc(view).OfType<Label>().Any(x=>x.Name=="CombinedOwnedDescription"&&x.Text.Contains(client.State!.Equipment!.InstanceId)),"native_label_exact_owned_identity");
    Check(Slot("CombinedWeaponSlot2").Disabled&&!Slot("CombinedBagSlot0").Disabled,"only_owned_bag_cell_interactive");
    Check(Slot("CombinedBagSlot0").TooltipText.Contains(client.State!.Equipment!.InstanceId),"slot_full_owned_instance_no_truncation");
+   Check(Slot("CombinedBagSlot0").TooltipText.Contains(NewCombinedEquipmentSource.SourceLabel)&&Slot("CombinedBagSlot0").TooltipText.Contains(NewCombinedEquipmentSource.RowSha256),"native_owned_source_row_identity");
    await ClickSlot("CombinedBagSlot0");await Wait(()=>client.CanConfirm&&!Button("确认本次").Disabled,"equip_prepare");Check(client.State!.Equipment!.Location=="bag:0","native_prepare_no_optimistic_equip");Check(Slot("CombinedBagSlot0").Disabled&&Slot("CombinedWeaponSlot2").Disabled,"pending_move_disables_both_cells");
    await Click("确认本次");await Wait(()=>client.State?.Equipment?.Location=="worn:2"&&!Button("核验卸下").Disabled,"equip_commit");
    Check(Slot("CombinedBagSlot0").Disabled&&!Slot("CombinedWeaponSlot2").Disabled,"only_owned_weapon_cell_interactive");
