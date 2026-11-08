@@ -3146,3 +3146,15 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - 本地已导入27份Lua未找到此名称，连接器单次代码搜索也未返回匹配；这些只记录本次搜索范围，**不证明原仓库没有使用该效果**。目前未取得能把某份原Lua输出直接关联到368记录的源字节，因此不填写合成Z冒充配置值，也不因已有7292ce就声称695原STATE非空。
 
 差距结论：技能线可将已证明的record44→368准入→接受项与990真实持有组件按明确阶段衔接，但原脚本值来源、共享期限、持有激活和现场NPC仍必须分别满足。该证据补具体ID368的路径，未新增运行包装、未执行原GS。
+
+## 192. 已取得期限效果368真实Lua源，但其packed目标是1022而非695（原资源取证）
+
+第191节有限搜索未找到的原值来源现已通过既有压缩字面量目录定位，再从固定原GS Git blob取得并核验[1509原字节](feature-gaps/duration-effect-original-source-20261108/state-source.original.lua)。[SOURCE_PIN](feature-gaps/duration-effect-original-source-20261108/SOURCE_PIN.json)记录固定提交、精确路径、blob20f811d38d8fc76abfebc55e4473672f68ff04d9、SHA256及原skills.txt对应行；保留GBK/CRLF，不以派生目录内容替代原Lua。
+
+- 原路径script/skill/秘籍武功/惊风瞬雷诀.lua由原技能1034的LvlSetScript直接引用，Type2、MaxLevel10、SubSkill1ID1047。该源STATE依次含state_special_weather_state、state_attack_add_spec、state_skill_cast_interval_dec_spec_1、state_persist_time_add_spec；不是695的STATE。
+- 368项damage_factor_z原字面端点为{{1,66977801},{10,66977882}}。按第188节producer拆包方法，高16均为1022，低16分别9、90。它说明一份真实源确实为368提供packed形状的Z，但尚不是最终record44或已经进入990的观测，不把脚本端点直接声称最终生效增幅。
+- 原skills.txt中1022为御风诀，Type2、MaxLevel6、SubSkill1ID1037；来源技能1034与目标key1022不同。尤其不能因本路线关注695，就把这份原效果改写为目标695或把990[1022]当成990[695]。第190节695映射条件见证与此源配置是两件独立事实。
+- 该脚本Include原skillfunctions.lua，期限基本属性skill_effect_persist_time及skill_display_persist_time端点为{{1,6},{10,15}}。真实helper求值、记录计算、368准入和第187节最终期限必须继续按实际顺序恢复，不能把原Lua数字直接换成新毫秒时长。
+- 此次目录线索还包含九天风雷诀及对应招、惊风瞬雷诀(招)、无双九天风雷诀(招)等脚本；本批只认证上述一份原blob，不宣称这些候选全部已下载或运行。原脚本混合STATE列表的其他三项与相应准入/handler可能影响实际激活，不能只挑368就声称完整1034技能已恢复。
+
+差距结论：期限map现在有可重现原源输入，已交技能线用于真实Lua→记录链核验；它不证明695受到该增益，不证明原技能准入或现场NPC持有。未执行原GS，未修改任何原技能或Host运行规则。
