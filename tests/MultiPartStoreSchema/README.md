@@ -29,8 +29,8 @@ partition preservation. Reopening verifies original source instance integrity an
 location/identity conservation. Existing version1 files open without being rewritten;
 only the explicit claim advances them. This is not a general multi-slot system.
 
-No protocol/UI caller is added. A future Host route must separately validate reward
-or NPC capability before invoking this server-only method. Combat effects, general inventory spending/trade and arbitrary multi-item issuance
+No top-level protocol/UI caller is added. A future Host route must separately validate reward
+or NPC capability before invoking the claim method. Combat effects, general inventory spending/trade and arbitrary multi-item issuance
 remain unimplemented. The earlier candidate location planner is not connected to Store.
 
 ## Version3: authoritative bounded equip/unequip
@@ -52,6 +52,26 @@ original level/faction/body qualification semantics. Source identity and generat
 stats are revalidated by NewOwnedTrainingWeaponPolicy. No arbitrary slot argument
 or second item is accepted, so this is NOT yet general multi-slot swapping.
 
+## Service entry: prepared movement capabilities
+
+The real Host source MultiPartEquipmentService now provides Prepare/Confirm/Cancel
+entrypoints for the new profile, compiled together with the real Store in this test.
+It takes the caller's authenticated Store lease and host synchronization lock, checks
+session liveness, character/connection scope, request sequence, expected root and
+exact instance/generation, and creates a server-captured ten-second one-use ticket.
+Confirm accepts only a ticket, never replacement action/identity/root. It consumes
+the pending ticket before validation, rechecks the current root and expiry, and
+invokes the authoritative Store command with the original lease. Store performs its
+own final lease/CAS checks. Preparing/cancelling causes no durable mutation. No
+reward claim method is exposed by this service; NPC permission cannot be bypassed.
+
+This is an actual compiled and invoked service component, NOT an installed wire
+route. Existing NewTrainingEquipmentSession remains schema14-only and unchanged.
+The schema15 startup/WorldSave selection, top-level TCP opcode registration, shared
+wire encoding, NPC reward capabilities and client UI remain future integration.
+Tests use a controlled clock and explicit session-active callback, not a mock Store;
+production wiring must supply the real connection lifecycle and shared host lock.
+
 The real aggregate decoder still rejects duplicate JSON properties, unknown fields,
 wrong schema/profile/marker identity and bad content hashes. Old profiles reject
 even an explicit new partition field. A caller cannot pass a new partition into
@@ -65,7 +85,7 @@ only the original project's existing dependency DLLs. The test process reference
 that newly built assembly and the existing Host dependency metadata; it does NOT
 run the old Store implementation or rebuild/start the Host. No fake Store classes.
 
-104 checks passed (including the original 51): real create/schema15; strict empty ownership; retired lease and
+122 checks passed (including the original 104): real create/schema15; strict empty ownership; retired lease and
 stale root rejection; real durable world update preserving partition; byte-identical
 reopen; history verification; fresh-directory and cross-profile rejection; semantic
 forgeries of instance/location/revision/version/missing partition or required revision/unknown or duplicate
@@ -87,9 +107,14 @@ prepublication recovers the whole old bag state; postpublication recovers the wh
 new worn state. The faulted Store latches uncertainty and refuses another command.
 Every recovery retains exactly one original instance and no legacy inventory delta.
 
-Original guard120s/group1024/process768MiB: exit0,bounded_failure=null,7.77s;
-peak group419164/process247676KiB. All actual Store sources compiled and all104
-checks passed in one run. No protection changed and no full Host/Client started.
+Service checks cover read-only prepare, unknown action/wrong generation/root,
+wrong or consumed ticket, exact expiry boundary, cancellation, intervening durable
+commit, sequence replay, actual equip/unequip, confirmation replay, connection
+retirement, final real Store lease recheck, dispose and cold-reopen conservation.
+
+Original guard120s/group1024/process768MiB: exit0,bounded_failure=null,8.53s;
+peak group410532/process237028KiB. All actual Store sources plus actual Host service
+source compiled and all122 checks passed in one run. No protection changed and no full Host/Client started.
 
 Run: dotnet run --project tests/MultiPartStoreSchema/Test.csproj
 -p:UseSharedCompilation=false -p:BuildInParallel=false
@@ -99,5 +124,5 @@ Run: dotnet run --project tests/MultiPartStoreSchema/Test.csproj
 Parent e70e56ccfdfdc24f5c773d08501dc0b300519f4b. No full Host/Client build, native UI,
 TCP integration or legacy-player migration. Frozen candidates untouched.
 
-Branch: dot/multipart-equip-transactions-20261108, stacked on source claim b71a7e3af.
+Branch: dot/multipart-service-entry-20261108, stacked on transactions 1785dfbbd.
 Full Host/Client build, native UI and end-to-end player protocol were not run.

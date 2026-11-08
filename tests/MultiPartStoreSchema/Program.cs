@@ -1,4 +1,5 @@
 using System.Text;
+using Jianxia2.BusinessHost.SourceItems;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Security.Cryptography;
@@ -15,7 +16,7 @@ var registry=All31Registry.LoadFile(Path.Combine(config,"all31-monster-registry.
 var deployment=NewDefaultGenericQuestStartup.LoadGuides1206And1209(config,Path.Combine(config,"npc-readonly-source.v1.json.gz")).GuideBinding!.Deployment;
 var creation=OrdinaryGenericFreshCreationPolicy.CreateNamed("训练测试",1);var position=new QuestWorldPosition(25,1,1,74.416,0,79.4823);
 int checks=0;void Check(bool v,string n){if(!v)throw new Exception(n);checks++;Console.WriteLine("PASS "+n);}
-void Reject(Action a,string n){try{a();}catch(Exception e)when(e is InvalidDataException or QuestStoreConflictException or QuestStoreFaultedException or IOException or JsonException){checks++;Console.WriteLine("PASS "+n);return;}throw new Exception("accepted "+n);}
+void Reject(Action a,string n){try{a();}catch(Exception e)when(e is InvalidDataException or QuestStoreConflictException or QuestStoreFaultedException or IOException or JsonException or InvalidOperationException){checks++;Console.WriteLine("PASS "+n);return;}throw new Exception("accepted "+n);}
 FreshCombatQuestStore Create(string p)=>FreshCombatQuestStore.CreateMultiPartEquipmentGeneric(p,policy,position,registry,deployment,creation);
 FreshCombatQuestStore Open(string p)=>FreshCombatQuestStore.OpenMultiPartEquipmentGeneric(p,policy,registry,deployment,creation);
 string path=Path.Combine(work,"schema15");byte[] saved;
@@ -141,6 +142,32 @@ foreach(var point in Enum.GetValues<QuestStoreFaultPoint>())
   Check(p.Instance!.InstanceId==identity&&p.Instances.Length==1&&p.Instances[0]==identity&&b.Inventory.IsEmpty,"move_recovery_conserves_one_owned_instance_"+point);
  }
 }
+string servicePath=Path.Combine(work,"service");
+using(var store=Create(servicePath))
+{
+ var b=store.Read();var lease=store.BindAuthenticatedOwner(b.CharacterId);var claimed=store.ClaimMultiPartTrainingWeapon(lease,b,new string('a',32));long now=100;bool active=true;
+ using var service=new MultiPartEquipmentService(new object(),store,lease,()=>active,()=>now);
+ MultiPartMoveRequest Request(long id,MultiPartMoveAction action){var r=store.Read();return new(id,r.StoreRevision,r.AggregateSha256,r.MultiEquipment!.Instance!.InstanceId,r.MultiEquipment.Instance.Generation,action);}
+ using(var malformed=new MultiPartEquipmentService(new object(),store,lease,()=>active,()=>now))
+ {
+  Reject(()=>malformed.Prepare(Request(1,(MultiPartMoveAction)42)),"service_unknown_action");
+  Reject(()=>malformed.Prepare(Request(2,MultiPartMoveAction.Equip) with{Generation=2}),"service_wrong_generation");
+  Reject(()=>malformed.Prepare(Request(3,MultiPartMoveAction.Equip) with{AggregateSha256=new string('0',64)}),"service_wrong_root_hash");
+ }
+ var original=store.ReadCommittedBytes();var first=service.Prepare(Request(1,MultiPartMoveAction.Equip));Check(store.ReadCommittedBytes().SequenceEqual(original),"service_prepare_is_read_only");
+ Reject(()=>service.Confirm(2,Guid.NewGuid()),"service_wrong_ticket");Reject(()=>service.Confirm(3,first.Token),"service_ticket_consumed_on_failure");
+ var expired=service.Prepare(Request(4,MultiPartMoveAction.Equip));now=expired.ExpiresAtMilliseconds;Reject(()=>service.Confirm(5,expired.Token),"service_expiry_boundary");
+ var cancel=service.Prepare(Request(6,MultiPartMoveAction.Equip));service.Cancel();Reject(()=>service.Confirm(7,cancel.Token),"service_cancel");
+ var stale=service.Prepare(Request(8,MultiPartMoveAction.Equip));var r=store.Read();store.UpdateWorld(lease,r,r.Position with{Revision=r.Position.Revision+1});Reject(()=>service.Confirm(9,stale.Token),"service_intervening_store_commit");
+ Reject(()=>service.Prepare(Request(9,MultiPartMoveAction.Equip)),"service_sequence_replay");
+ var ticket=service.Prepare(Request(10,MultiPartMoveAction.Equip));var worn=service.Confirm(11,ticket.Token);Check(worn.MultiEquipment!.Locations[0]=="worn:2","service_actual_store_equip");
+ Reject(()=>service.Confirm(12,ticket.Token),"service_confirm_replay");
+ var off=service.Prepare(Request(13,MultiPartMoveAction.Unequip));var bag=service.Confirm(14,off.Token);Check(bag.MultiEquipment!.Locations[0]=="bag:0"&&bag.MultiEquipment.Instance==claimed.MultiEquipment!.Instance,"service_actual_store_unequip_conservation");
+ var inactive=service.Prepare(Request(15,MultiPartMoveAction.Equip));active=false;Reject(()=>service.Confirm(16,inactive.Token),"service_retired_connection");active=true;
+ var retired=service.Prepare(Request(17,MultiPartMoveAction.Equip));_=store.BindAuthenticatedOwner(b.CharacterId);Reject(()=>service.Confirm(18,retired.Token),"service_actual_store_lease_recheck");
+ Check(store.Read().MultiEquipment!.Locations[0]=="bag:0","service_denials_preserve_location");service.Dispose();Reject(()=>service.Prepare(Request(19,MultiPartMoveAction.Equip)),"service_disposed");
+}
+using(var reopened=Open(servicePath)){Check(reopened.Read().MultiEquipment!.Locations[0]=="bag:0"&&reopened.Read().MultiEquipment!.Moves!.Value.Length==2,"service_cold_reopen_only_two_confirmed_moves");reopened.VerifyHistoryBytes();}
 Console.WriteLine($"MULTIPART_STORE_SCHEMA PASS {checks}");
 
 sealed class MoveInjector(QuestStoreFaultPoint point):IQuestStoreFaultInjector
