@@ -40,6 +40,9 @@ public sealed partial class FreshCombatQuestStore
  }
  public G.OperationResult ConfirmReviewedGuide1267(AggregateLease owner,CombatQuestSnapshot expected,G.ContactEvidence cap)
  {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{s.RequireContactRoot(cap);return s.Core!.Confirm(cap);}finally{levelOperationBusy=false;}}}
+ // Cancel only transient session evidence; the durable task and equipment root are unchanged.
+ public void CancelReviewedGuide1267(AggregateLease owner,CombatQuestSnapshot expected)
+ {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{s.CancelEvidence();}finally{levelOperationBusy=false;}}}
  public G.GuideVisitCapability PrepareReviewedGuide1267Visit(AggregateLease owner,CombatQuestSnapshot expected)
  {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{return s.Core!.PrepareGuideVisit(1267);}finally{levelOperationBusy=false;}}}
  public G.GuideVisitCapability PrepareReviewedGuide1268Visit(AggregateLease owner,CombatQuestSnapshot expected)
@@ -169,6 +172,7 @@ public sealed partial class FreshCombatQuestStore
    if(!ReferenceEquals(root,store.current))throw Conflict("combined_contact_prepare_root_changed");
    issuedContact=cap;contactRoot=root.AggregateSha256;contactRevision=root.StoreRevision;return cap;
   }
+  internal void CancelEvidence(){Owned();issuedContact=null;contactRoot=null;Core!.CancelContact();}
   internal void RequireContactRoot(G.ContactEvidence cap)
   {
    Owned();var issued=issuedContact;var hash=contactRoot;issuedContact=null;contactRoot=null;
