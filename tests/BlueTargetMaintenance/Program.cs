@@ -49,15 +49,42 @@ foreach(var pair in new[]{(int.MinValue,int.MaxValue),(int.MinValue,int.MaxValue
  f.Candidate.AfterState=()=>f.Owner=new N{Log=f.Log,Index=23};
  p.Maintain5e1db8(f);Check(f.Log.Contains("distance5,23"));
 }
+// Same owner lifecycle: retained modifier survives both cleanup and full target reset.
+{
+ var p=new BlueTargetPriority([new(5,100,0,50),new(6,30,170,-10),new(7,20,170,25)]);var f=new F{Frame=360};
+ p.RunGateReached5b0f9b(f);
+ Check(p.Inspect(0)==new BlueTargetSlot(0,0,0,50)&&p.Select5e1f5c()==6);
+ p.ClearTargets5e20d2();Check(p.Select5e1f5c()==0);
+ p.ApplyDamageTail5e15ca(8,100,0,()=>361);p.ApplyDamageTail5e15ca(9,100,0,()=>361);p.ApplyDamageTail5e15ca(10,100,0,()=>361);
+ Check(p.Select5e1f5c()==10); // 150 beats 125 and 90 after all three are refilled.
+ f.Frame=540;p.RunGateReached5b0f9b(f);Check(p.Select5e1f5c()==10);
+ f.Frame=720;p.RunGateReached5b0f9b(f);Check(p.Select5e1f5c()==0);
+ Check(p.Inspect(0)==new BlueTargetSlot(0,0,361,50));
+ p.ClearTargets5e20d2();Check(p.Inspect(0)==new BlueTargetSlot(0,0,0,50));
+}
+// Reset/repopulate from a lookup dependency: native retains the looked-up object,
+// but rereads this slot's index/timestamp before its later distance call.
+{
+ var p=new BlueTargetPriority([new(5,100,100,17),new(0,0,0,0),new(0,0,0,0)]);var f=new F{Frame=180};
+ f.AfterLookup=()=>{f.AfterLookup=null;p.ClearTargets5e20d2();p.ApplyDamageTail5e15ca(8,100,0,()=>179);p.ApplyDamageTail5e15ca(9,100,0,()=>179);p.ApplyDamageTail5e15ca(10,100,0,()=>179);};
+ p.Maintain5e1db8(f);Check(f.Log.Contains("distance10,9")&&!f.Log.Contains("distance5,9"));
+ Check(p.Inspect(0)==new BlueTargetSlot(10,100,179,17)&&p.Select5e1f5c()==10);
+}
+// Reset during distance does not roll back or resurrect the old slot.
+{
+ var p=new BlueTargetPriority([new(5,100,100,17),new(0,0,0,0),new(0,0,0,0)]);var f=new F{Frame=180,Distance=-1};
+ f.AfterDistance=()=>p.ClearTargets5e20d2();p.Maintain5e1db8(f);
+ Check(p.Inspect(0)==new BlueTargetSlot(0,0,0,17)&&p.Select5e1f5c()==0);
+}
 Console.WriteLine($"PASS {checks} checks; original180-frame reached maintenance gate and same priority owner; no Host tick claim");
 sealed class N:IBlueMaintenanceNpc{
  public int World74{get;set;}=1;public int State;public int Index=9;public Action? AfterState;public List<string> Log=new();public int StateEquals4d4906(int state){Log.Add("state"+state);AfterState?.Invoke();return State==state?1:0;}public int Index4d48bc(){Log.Add("index"+Index);return Index;}
 }
 sealed class F:IBlueTargetMaintenanceCalls{
- public int Frame,Distance=800;public bool Missing;public N Candidate=new(),Owner=new();public List<string> Log=new();public Action? AfterLookup,AfterFrame;
+ public int Frame,Distance=800;public bool Missing;public N Candidate=new(),Owner=new();public List<string> Log=new();public Action? AfterLookup,AfterFrame,AfterDistance;
  public F(){Candidate.Log=Log;Owner.Log=Log;}
  public IBlueMaintenanceNpc? LookupNpc4bb42e(int i){Log.Add("pool"+i);AfterLookup?.Invoke();return Missing?null:Candidate;}
  public IBlueMaintenanceNpc ReadOwnerA8(){Log.Add("owner");return Owner;}
  public int ReadGlobalFrame(){Log.Add("frame");AfterFrame?.Invoke();return Frame;}
- public int Distance4ca0a4(int c,int o){Log.Add($"distance{c},{o}");return Distance;}
+ public int Distance4ca0a4(int c,int o){Log.Add($"distance{c},{o}");AfterDistance?.Invoke();return Distance;}
 }

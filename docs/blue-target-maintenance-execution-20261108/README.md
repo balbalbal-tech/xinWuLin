@@ -21,3 +21,11 @@ No original executable, frozen chase/701 entry, script, constructor or Host was 
 The recovered work was preserved and extended with frame-counter sign-boundary tests, a live timestamp changed by the frame dependency, and an owner replaced during candidate state inspection. The final maintenance suite passed 362 checks in Release with checked arithmetic enabled. It ran under the existing shared runtime lock and unchanged 120-second / 1024-MiB aggregate / 768-MiB per-process guard (3.01 seconds, 306140 KiB aggregate peak, no limit triggered). The initial 357-check recovery probe used direct `dotnet run` before the historical guard was located; the final 362-check verification supersedes that probe and uses the required guard. No original executable or live Host was run.
 
 Existing priority regression also passed 252 checks under the same shared lock and guard (2.76 seconds); see priority-regression.txt and its result receipt.
+
+## Shared-owner lifecycle regression
+
+The maintenance harness now compiles and invokes the same `ClearTargets5e20d2` implementation alongside damage insertion and priority selection. One sequence covers expiring one target, choosing a surviving target, resetting all targets, refilling all three slots with actual damage writes, selecting by the preserved signed modifiers, surviving the next 180-frame gate, and aging out at the later gate. It distinguishes maintenance-retained timestamps from reset-cleared timestamps.
+
+Two dependency-mutation sequences cover reset/repopulation during lookup and reset during distance evaluation. The first requires the maintenance routine to retain the original looked-up candidate but reread the current slot index for distance and current timestamp for age. The second proves clearing does not resurrect old timestamps after a dependency resets the owner. These are explicit component reentrancy fixtures, not evidence that a live Host callback performs such a reset. No scheduler ordering or missing production caller is invented.
+
+The combined suite passed 372 checks under the unchanged shared lock and guard: exit 0, 3.01 seconds, peak aggregate 309580 KiB, peak process 160640 KiB, no guard failure. The lifecycle-regression receipt records the exact final command.
