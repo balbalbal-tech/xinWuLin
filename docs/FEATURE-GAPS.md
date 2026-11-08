@@ -1589,3 +1589,23 @@ cc21ce的非空输入即使全部ID不处理，或类型无效导致cc2b2e每次
 本批固定三函数共1089字节的真实写入链，可供新增有限持有表实现累加与撤销，并让cc2040/cc214e读同一owner。容器分配/初始化helper的完整实现、输入结构的业务生产入口以及真实来源对象+1928的生命周期仍未全部核验；不能据此声称695在游戏中的修正已经正确接入，更不能将合成修改参数冒充原技能/装备状态。
 
 [来源pin](feature-gaps/modifier-accumulation-20261108/SOURCE_PINS.json) 已逐字节核验完整FDE并立即共享技能路线。最终扣血链尚未恢复，本批未改运行代码、没有执行原GS。
+
+## 第七十八批：修正表缺项初值有原始清零与复制链，已有项不重置
+
+### FG-MODNEW-001：不是仅凭语言默认值假定新修正为零
+
+补齐 [cc8e20](feature-gaps/modifier-new-entry-20261108/cc8e20.asm) 的缺项分支。它先查定位结果与键顺序；只有需要插入时才在cc8ebe调用 [cc8900](feature-gaps/modifier-new-entry-20261108/cc8900.asm)，以memset把局部值的16字节清零。随后 [cc9650](feature-gaps/modifier-new-entry-20261108/cc9650.asm) 把4字节键与这16字节值组成20字节键值对象，不是只清零计数或比例一个字段。
+
+已有键分支直接去cc8ef5取得原值地址，不走清零构造。因此累加修正的缺项零初值现在有原始证据，但已有项的+04/+08/+0C不能因再次查找而重置。该结论仅覆盖此缺项插入路径，不证明任何实际NPC修正owner最初为空。
+
+### FG-MODNEW-002：临时零值被复制到新节点，而非停留在栈上
+
+cc8e20把临时键值交给cc9686→cca2c0插入链，插入分支经 [ccafbe](feature-gaps/modifier-new-entry-20261108/ccafbe.asm) 调用 [ccb822](feature-gaps/modifier-new-entry-20261108/ccb822.asm) 建节点。ccb822取新节点+20为值存储位置，并传入原临时键值给 [ccbaf6](feature-gaps/modifier-new-entry-20261108/ccbaf6.asm)。后者经 [45d136](feature-gaps/modifier-new-entry-20261108/45d136.asm) 返回传入存储地址，复制两个QWORD加一个DWORD，合计20字节。
+
+ccafbe再调用树插入/再平衡入口；成功返回后cc8e20通过cc963a取得节点值区，再+4返回16字节payload地址。故成功新建项的payload确实来自上述零值，而非凭现代Dictionary默认行为推测。这里只核实值传递与成功插入路径，不宣称复刻整个红黑树、分配失败或异常展开行为。
+
+### FG-MODNEW-003：有限托管实现与真实来源接入仍有边界
+
+技能路线可以据此在明确的新建托管修正owner中实现缺项四DWORD零初始化、已有项保留及原cc21ce累计；不再需要为每个缺项编造外部初值。原节点内存结构、上游输入来自哪些实际效果/装备、真实source+1928的初始化与回收仍须另外核实。此证据不放宽未恢复入口，也不把修正完成当最终扣血。
+
+[完整来源pin](feature-gaps/modifier-new-entry-20261108/SOURCE_PINS.json) 固定11个函数及插入路径原字节；关键缺项和已有项区别已立即同步技能路线。未运行原GS或修改运行组件。
