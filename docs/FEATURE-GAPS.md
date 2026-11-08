@@ -112,3 +112,29 @@
 当前 [GameUi.Source](../client/UI/GameUi.Source.cs) 与 [GameUi.Adventure](../client/UI/GameUi.Adventure.cs) 的相应初始化路径隐藏$mailMsgHint。这只说明这些HUD路径的显示处理，不证明整个仓库不存在邮箱或所有入口不可达。关闭差距须分别验证实际入口、列表/详情刷新、计数语义与服务端附件事务。
 
 本批 [邮件静态证据](feature-gaps/mail-boundaries-20261108.json) 核验3份原版源码的Git blob身份、六个发送操作和当前目录边界；没有发送邮件、领取附件或运行GS/GUI测试，不提升任何运行验收状态。
+
+## 第五批：仓库容量、游戏内银票与锁状态
+
+本批只读仓库来源，不修改存取、装备、NPC或账号设置；所述Bank是游戏内仓库操作，不是现实银行账户。
+
+### FG-STORAGE-001：35格一页不等于仓库总容量，NEW24槽不等于原版解锁
+
+原 [WarehouseBagForm](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/WarehouseBagForm.cs) 以 `(m_page - 1) * 35` 定位页，以GetBankCapacity判断每格锁定，下一页上限取容量除35向上取整。因此35是该UI页大小，不能据此认定所有角色原版容量固定35。原 [WarehouseForm](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/WarehouseForm.cs) 打开主包、副包、仓库子窗并传递npcGuid，只证明客户端组织与上下文传递，不证明服务端距离或身份校验。
+
+当前 [OrdinaryStoragePolicy](../server-business/Online/OrdinaryStorage/OrdinaryStoragePolicy.cs) 明确为new-ordinary-storage279-24-singleton-v1：Capacity=24，完成279记录及对应任务位共同解锁；Admitted要求数量1、代际1并满足既定来源/归属分支。不能因为UI保留35个原模板格就改业务容量，也不能把NEW解锁当成原任务恢复。[北站说明](NorthStorageNpc/README.md) 已明确旧805开箱链、密码、费用和复活点未恢复；本批仅引用这份历史差异说明，未重新执行其中原GS脚本或历史TCP断言。
+
+关闭条件：另行证明原版容量增长、准入物品、解锁链及服务端NPC约束；保留当前NEW政策标识、归属和收据验证，不能用原UI页数覆盖当前业务规则。
+
+### FG-STORAGE-002：物品存取协议不含原游戏内银票存取
+
+原 [GameSession.BankCurrency](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1500-L1514) 使用496，写入isToBank、ulong chequeNum和objGUID，异步读取整数结果为0才调用回调。WarehouseBagForm显示ChequeType.BankGold；这些证明客户端操作结构，不证明原服务端金额上限、余额原子更新或重试规则。
+
+当前 [OrdinaryStorageProtocol](../shared/OrdinaryStorageProtocol.cs) 明确为NEW2420/2421/2422，Transfer请求携带实例、数量、代际、双revision、session和存入方向；不能将其中Deposit布尔值解释为已实现BankCurrency。当前 [OrdinaryStorage界面](../client/UI/GameUi.OrdinaryStorage.cs) 明确先禁用未恢复的原操作，包括原货币存取，仅开放NEW物品存取。关闭条件应独立取证原货币种类、单位、上下限、余额/仓库更新和错误回包，再评估实现，不能从物品事务成功扩张验收。
+
+### FG-STORAGE-003：Unlocked不是密码解锁证明
+
+原GameSession包含BankUnlock491、BankLock492、BankSetPWD493、BankModifyPWD494、BankClearPWD495。前四者有异步结果处理，ClearPWD只发送；不能将发送动作当成清除成功。WarehouseBagForm.RefreshLockStatus按两个Hero标志显示锁图标，也不能把图标当作服务端权限决定。
+
+当前OrdinaryStorageState中的Unlocked与OrdinaryStoragePolicy的279进度准入相对应，不应推断为上述密码认证状态。OrdinaryStorage界面将密码子窗与$bank隐藏、输入框不可编辑。恢复前须分别明确仓库资格、锁状态、服务端授权及生命周期；禁止为使界面可用而默认接受任意密码或将锁图标改成成功。本批未读取、写入、传送或保存任何实际密码，也未执行任何锁状态变更。
+
+本批 [仓库静态证据](feature-gaps/storage-boundaries-20261108.json) 核验3份来源blob、6个Bank发送函数及NEW容量/准入/界面边界。未跑存取、货币、密码、GS或GUI测试；既有历史验收保持原范围。

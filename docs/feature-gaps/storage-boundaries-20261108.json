@@ -1,0 +1,52 @@
+{
+  "scope": "Static source comparison only; no storage, currency, password, GS or GUI execution",
+  "target_commit": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+  "source_commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "verified_source_blobs": [
+    {
+      "path": "GameSession.cs",
+      "blob_sha": "25533ad17e459838ba20ece0c2b764f9ce6fb3c1",
+      "bytes": 56694,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs"
+    },
+    {
+      "path": "WarehouseForm.cs",
+      "blob_sha": "3ab1d2a342525c30f7f579bcb7b281e944adc05b",
+      "bytes": 1661,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/WarehouseForm.cs"
+    },
+    {
+      "path": "WarehouseBagForm.cs",
+      "blob_sha": "95329a401b43623b8f77924e584685a29b373153",
+      "bytes": 11710,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/WarehouseBagForm.cs"
+    }
+  ],
+  "verified_bank_opcodes": {
+    "BankUnlock": 491,
+    "BankLock": 492,
+    "BankSetPWD": 493,
+    "BankModifyPWD": 494,
+    "BankClearPWD": 495,
+    "BankCurrency": 496
+  },
+  "original_ui_page_size": 35,
+  "current_boundary_markers": {
+    "server-business/Online/OrdinaryStorage/OrdinaryStoragePolicy.cs": [
+      "Capacity=24",
+      "Completions.ContainsKey(279)",
+      "i.Quantity==1&&i.Generation==1",
+      "new-ordinary-storage279-24-singleton-v1"
+    ],
+    "shared/OrdinaryStorageProtocol.cs": [
+      "Open=2420, Transfer=2421, Reply=2422",
+      "NEXT-stage NEW protocol"
+    ],
+    "client/UI/GameUi.OrdinaryStorage.cs": [
+      "including original currency in/out",
+      "input.Editable=false",
+      "\"$ResetPasswordForm?\",\"$bank\""
+    ]
+  },
+  "status": "PASS"
+}
