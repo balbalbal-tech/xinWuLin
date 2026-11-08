@@ -13,10 +13,18 @@ public sealed partial class DamageCountedScaling
         {
             if(!bypass)
             {
-                // Actual null branch at5caa7b. Non-null requires unresolved held effects;
+                // Actual null branch at5caa7b. Non-null must use the held/team continuation;
                 // never treat an unavailable observation as known-null.
                 if(observedOwner340 is not null)
-                    throw new NotSupportedException("Non-null local340 held-effect processing is not recovered.");
+                    throw new NotSupportedException("Non-null local340 must use the held and team continuation.");
+                RestoreResourceAt5cb1bb(target);
+            }
+            ReachedSeriesMatrix=true;
+        }
+        catch{Faulted=true;throw;}
+    }
+    private void RestoreResourceAt5cb1bb(ICountedDamageTarget target)
+    {
                 if(target.ReadAttribute(0xb5)!=0)
                 {
                     int delta=unchecked((int)(unchecked(Amount*(long)target.ReadAttribute(0xb5))/100));
@@ -27,9 +35,6 @@ public sealed partial class DamageCountedScaling
                     if(current>maximum)
                         target.Write60abe0(0xf,target.ReadAttribute(0xe),0);
                 }
-            }
-            ReachedSeriesMatrix=true;
-        }
-        catch{Faulted=true;throw;}
     }
+
 }
