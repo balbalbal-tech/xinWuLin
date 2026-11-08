@@ -1,0 +1,47 @@
+{
+  "checks": 217,
+  "verifiedCurrentHostSources": 116,
+  "hostModuleSha256": "683e8a932661cbaab56a4472c588c09ecc8bebdf30bacf86d2004aa6de034333",
+  "hostModuleMvid": "f4c7853b-dd75-4cf1-bbac-661a6842d5e5",
+  "states": 74,
+  "rosterPages": 25,
+  "legs": [
+    {
+      "Key": "NEW-source-portal:8:234",
+      "SourceClientMapId": 8,
+      "TargetClientMapId": 25,
+      "movementSeconds": 2.4084602,
+      "sourceRevision": 3,
+      "arrival": {
+        "ClientMapId": 25,
+        "RuntimeMapId": 1000025,
+        "MapEpoch": 3,
+        "Revision": 4,
+        "X": 32.959999084472656,
+        "Z": 75.0199966430664
+      }
+    },
+    {
+      "Key": "NEW-source-portal:25:283",
+      "SourceClientMapId": 25,
+      "TargetClientMapId": 8,
+      "movementSeconds": 0.8844816,
+      "sourceRevision": 5,
+      "arrival": {
+        "ClientMapId": 8,
+        "RuntimeMapId": 1000008,
+        "MapEpoch": 4,
+        "Revision": 6,
+        "X": 67.41000366210938,
+        "Z": 7.599999904632568
+      }
+    }
+  ],
+  "actualHostTcp": true,
+  "actualHostMovement": true,
+  "actualWorldSave": true,
+  "coldReopen": true,
+  "credentialsLogged": false,
+  "map518Opened": false,
+  "clientEngineInvoked": false
+}

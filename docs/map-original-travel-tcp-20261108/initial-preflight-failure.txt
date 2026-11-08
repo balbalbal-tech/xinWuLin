@@ -1,0 +1,15 @@
+Established Host dependency hashes verified; actual configured Host source module checked by PDB before startup.
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/map-source-audit-20261108/tests/WorldMapOriginalTravelTcp/WorldMapOriginalTravelTcp.csproj (in 65 ms).
+  WorldMapOriginalTravelTcp -> /workspace/scratch/82170c2f696a/map-source-audit-20261108/tests/WorldMapOriginalTravelTcp/bin/Release/net8.0/WorldMapOriginalTravelTcp.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.94
+Unhandled exception. System.Exception: current compiled Host source server-business/Online/New_ConfiguredWorldCatalog.cs
+   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean ok, String why) in /workspace/scratch/82170c2f696a/map-source-audit-20261108/tests/WorldMapOriginalTravelTcp/Program.cs:line 17
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/map-source-audit-20261108/tests/WorldMapOriginalTravelTcp/Program.cs:line 23
+   at Program.<Main>(String[] args)
+tests/WorldMapOriginalTravelTcp/run.sh: line 14:    65 Aborted                 dotnet "$root/tests/WorldMapOriginalTravelTcp/bin/Release/net8.0/WorldMapOriginalTravelTcp.dll" "$root" /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108 "$1" "$2"
