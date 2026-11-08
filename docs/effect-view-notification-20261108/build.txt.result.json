@@ -1,0 +1,17 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.52,
+  "peak_group_rss_kib": 304320,
+  "peak_process_rss_kib": 157932,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/EffectViewNotification/EffectViewNotification.csproj",
+    "-c",
+    "Release",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false"
+  ]
+}
