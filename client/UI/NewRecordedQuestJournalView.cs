@@ -8,6 +8,7 @@ public partial class NewRecordedQuestJournalView:Control
  SourcePrefabView? source;Control? grid,template;Button? refresh,closeButton;
  readonly List<Control> rows=[];
  readonly List<Button> rowButtons=[];
+ SourceScrollRegion? detailScroll;uint? detailQuest;
  readonly List<(uint QuestId,Control Marker)> selectionMarkers=[];
  NewRecordedQuestLogReply? shown;long generation;
  readonly NewRecordedQuestJournalSelection selection=new();
@@ -34,7 +35,7 @@ public partial class NewRecordedQuestJournalView:Control
    source.SetText("$giveUpBtn","刷新记录");refresh=source.Bind("$giveUpBtn",()=>{if(own==generation&&IsOpen&&current())read();},"SourceQuestJournalRefresh")??throw new InvalidDataException("journal_source_refresh");refresh.MouseFilter=MouseFilterEnum.Stop;refresh.FocusMode=FocusModeEnum.All;refresh.TooltipText="NEW只读刷新；不是原放弃任务，不接取/提交/发奖。";
    closeButton=source.Bind("$closeBtn",()=>{if(own==generation&&IsOpen)dismiss();},"SourceQuestJournalClose")??throw new InvalidDataException("journal_source_close");closeButton.Disabled=false;closeButton.FocusMode=FocusModeEnum.All;
    if(source.Object("Scroll View") is{} left)source.MakePanelScroll(left,"SourceQuestJournalListScroll",true);
-   if(source.Object("$rightScrollView") is{} right)source.MakePanelScroll(right,"SourceQuestJournalDetailScroll",true);
+   if(source.Object("$rightScrollView") is{} right)detailScroll=source.MakePanelScroll(right,"SourceQuestJournalDetailScroll",true);
    Show();Present("Loading",null,false);closeButton.GrabFocus();
   }
   catch{Retire();throw;}
@@ -81,6 +82,7 @@ public partial class NewRecordedQuestJournalView:Control
  void RenderDetail(string status)
  {
   if(source is null)return;var item=shown?.Rows.SingleOrDefault(x=>x.QuestId==selected);
+  bool changedTask=detailQuest!=item?.QuestId;detailQuest=item?.QuestId;
   // The retained row's authored selection marker starts active. Match it to
   // the same selected task that supplies the details, including after refresh.
   foreach(var entry in selectionMarkers)entry.Marker.Visible=entry.QuestId==selected;
@@ -91,7 +93,12 @@ public partial class NewRecordedQuestJournalView:Control
   string detail=shown is null?"未确认不等于空任务或尚未接取。":item is null?"服务器已确认1204–1209范围内没有已记录任务。":$"任务 {item.QuestId} · 已记录进度 {(item.Progress<0?"未知":$"{item.Progress}/{item.TargetCount}")}\n{item.Reason}\n";
   source.SetText("$questDesc",$"NEW只读记录；不表示当前可接或可提交，仅显式点“前往任务NPC/前往交付NPC/前往任务地点/前往任务怪物”才导航；不会自动核验/接取/对白/提交/发奖；地点到达可能由服务器自然记录任务进度；怪物导航只靠近，不攻击或追击，可能受到反击，已发移动不能回滚。\n{detail}\n{(shown?.Scope is{} s?$"上次确认存档版本 {s.StoreRevision}；仅当前普通1204–1209，不代表原版完整任务系统。":"仅展示服务器确认的已存在记录。")}");
   if(source.Object("$questInfo") is{} info)source.ReflowSourceTable(info);
+  if(detailScroll is{} scroll)
+  {
+   scroll.RefreshBounds();
+   if(changedTask&&IsOpen&&ReferenceEquals(detailScroll,scroll))scroll.SetOffset(0);
+  }
  }
- public void Retire(){generation++;shown=null;selection.Clear();ClearRows();grid=null;template=null;refresh=null;closeButton=null;destination=null;canNavigate=(_,_)=>false;navigate=(_,_)=>{};current=()=>false;read=()=>{};dismiss=()=>{};if(source is{} old){source=null;old.Hide();RemoveChild(old);old.QueueFree();}Hide();}
- public override void _ExitTree(){generation++;selection.Clear();source=null;grid=null;template=null;refresh=null;closeButton=null;shown=null;rows.Clear();rowButtons.Clear();selectionMarkers.Clear();current=()=>false;read=()=>{};dismiss=()=>{};}
+ public void Retire(){generation++;shown=null;selection.Clear();ClearRows();detailScroll=null;detailQuest=null;grid=null;template=null;refresh=null;closeButton=null;destination=null;canNavigate=(_,_)=>false;navigate=(_,_)=>{};current=()=>false;read=()=>{};dismiss=()=>{};if(source is{} old){source=null;old.Hide();RemoveChild(old);old.QueueFree();}Hide();}
+ public override void _ExitTree(){generation++;selection.Clear();source=null;detailScroll=null;detailQuest=null;grid=null;template=null;refresh=null;closeButton=null;shown=null;rows.Clear();rowButtons.Clear();selectionMarkers.Clear();current=()=>false;read=()=>{};dismiss=()=>{};}
 }

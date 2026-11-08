@@ -20,7 +20,7 @@ public partial class JournalHarness : Node
         GD.Print($"PASS {++checks}: {label}");
     }
     NewRecordedQuestLogReply Snapshot(params uint[] ids) => new(1, "synthetic-view-fixture", 1, 1, true, "observed-recorded-quests", null,
-        ids.Select(id => new NewRecordedQuestLogRow(id, "Talk", "Accepted", 0, 1, new string('a', 64), false, "fixture")).ToArray());
+        ids.Select(id => new NewRecordedQuestLogRow(id, id is 1205 or 1208 ? "Kill" : id is 1206 or 1209 ? "Guide" : "Talk", "Accepted", 0, id is 1205 or 1208 ? 3 : 1, new string('a', 64), false, "fixture")).ToArray());
     void Open() => view.Open(() => valid, id => $"Quest {id}", () => reads++, () => view.Retire(), (_, _) => true, (_, _) => navigation++);
     async Task Frame() { await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); }
     async Task KeyPress(Key key, bool shift = false)
@@ -83,6 +83,26 @@ public partial class JournalHarness : Node
             AddChild(other); other.GrabFocus();
             view.Present("Confirmed", Snapshot(1204, 1206), true);
             Check(other.HasFocus(), "background refresh does not steal focus from another panel");
+            var longSnapshot = Snapshot(1204, 1205);
+            longSnapshot.Rows[0] = longSnapshot.Rows[0] with { Reason = new string('读', 500) };
+            Check(longSnapshot.Rows.All(NewRecordedQuestLogProtocol.RowShape), "long detail fixture rows satisfy production protocol shape");
+            view.Present("Confirmed", longSnapshot, true);
+            var detailScroll = Nodes(view).OfType<SourceScrollRegion>().Single(x => x.Name == "SourceQuestJournalDetailScroll");
+            detailScroll.RefreshBounds();
+            GD.Print($"DETAIL_METRICS height={detailScroll.Size.Y} max={detailScroll.Maximum}");
+            Check(detailScroll.Maximum > 0, "protocol-sized reason actually overflows original detail viewport");
+            detailScroll.SetOffset(detailScroll.Maximum);
+            Button("SourceQuestJournalRow1205").EmitSignal(Godot.Button.SignalName.Pressed);
+            Check(detailScroll.Offset == 0, "switching task opens new detail at the top");
+            Button("SourceQuestJournalRow1204").EmitSignal(Godot.Button.SignalName.Pressed);
+            detailScroll.SetOffset(100);
+            view.Present("Confirmed", longSnapshot, true);
+            Check(detailScroll.Offset == 100, "ordinary render preserves same-task reading position");
+            Button("SourceQuestJournalRow1204").EmitSignal(Godot.Button.SignalName.Pressed);
+            Check(detailScroll.Offset == 100, "reselecting current task does not reset reading position");
+            detailScroll.SetOffset(detailScroll.Maximum); float oldMaximum = detailScroll.Maximum;
+            view.Present("Confirmed", Snapshot(1204, 1205), true);
+            Check(detailScroll.Maximum < oldMaximum && detailScroll.Offset <= detailScroll.Maximum, "shorter refreshed detail clamps prior scroll to current content");
             valid = false; view.Present("Confirmed", Snapshot(1204), true);
             Check(!view.IsOpen && navigation == 1, "owner retirement closes view without side effects");
             await Frame(); GD.Print($"PASS TOTAL {checks}: original journal widgets, synthetic snapshots; no Main/Host acceptance"); GetTree().Quit();
