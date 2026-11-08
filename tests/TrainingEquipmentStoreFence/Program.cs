@@ -15,7 +15,7 @@ var creation=OrdinaryGenericFreshCreationPolicy.CreateNamed("训练测试",1);va
 var table=File.ReadAllBytes(Path.Combine(args[1],"server-business/Online/CombatTestItems/Resources/original/settings/item/weapon.txt"));
 var positions=OriginalEquipmentPositions.Read(File.ReadAllBytes(Path.Combine(args[1],"server-business/ModernLua/data/player-events/equip-shop/script__equip_shop__equip_shop.lua")));
 int checks=0;void Check(bool ok,string name){if(!ok)throw new Exception(name);checks++;}
-void Reject(Action a,string name){try{a();}catch(Exception e)when(e is InvalidDataException or QuestStoreConflictException or ObjectDisposedException){checks++;return;}throw new Exception(name);}
+void Reject(Action a,string name){try{a();}catch(Exception e)when(e is InvalidDataException or QuestStoreConflictException or QuestStoreFaultedException or IOException or ObjectDisposedException){checks++;return;}throw new Exception(name);}
 TrainingEquipmentStoreFence captured;string identity,hash;byte[] persisted;
 using(var store=FreshCombatQuestStore.CreateTrainingEquipmentGeneric(path,policy,initial,registry,deployment,creation))
 {
@@ -55,6 +55,46 @@ using(var reopened=FreshCombatQuestStore.OpenTrainingEquipmentGeneric(path,polic
  Check(fresh.Equipped&&fresh.Binding.Instance.InstanceId==identity&&fresh.AggregateSha256==hash,"real_reopen_preserves_exact_instance_and_equipped_state");
  Check(reopened.ReadCommittedBytes().SequenceEqual(persisted),"binding_after_reopen_does_not_rewrite_store");
 }
+(AggregateLease Owner,MapJournal Journal,WorldCombatCore Core) Enter(FreshCombatQuestStore store)
+{
+ var b=store.Read();var owner=store.BindAuthenticatedOwner(b.CharacterId);var pos=b.Position with{MapEpoch=b.Position.MapEpoch+1,Revision=b.Position.Revision+1};
+ var context=new TrustedCombatContext(b.CharacterId,b.ConnectionGeneration+1,pos,b.PlayerLife!.Hp>0);var geometry=new Geometry();
+ var journal=store.PrepareMapEntry(owner,b,()=>context,geometry);var map=CombatMapRegistry.ForMap(registry,(uint)pos.MapId);
+ var core=b.Maps.ContainsKey((uint)pos.MapId)?WorldCombatCore.RestoreCommitted(map,b.CharacterId,pos.MapEpoch,journal,geometry):WorldCombatCore.CreateFresh(map,map.Monsters.Values.Select(x=>new RuntimeMonsterObservation(x,1,true)).ToArray(),pos.MapEpoch,b.CharacterId,journal,geometry);
+ return(owner,journal,core);
+}
+foreach(var point in Enum.GetValues<QuestStoreFaultPoint>())
+{
+ string faultPath=path+"-"+point;
+ if(Directory.Exists(faultPath))throw new InvalidDataException("fresh_fault_directory_required");
+ using(var seed=FreshCombatQuestStore.CreateTrainingEquipmentGeneric(faultPath,policy,initial,registry,deployment,creation))
+ {
+  var entered=Enter(seed);using var journal=entered.Journal;using var core=entered.Core;
+  _=seed.ClaimTrainingWeapon(entered.Owner,seed.Read(),Guid.NewGuid().ToString("N"));
+ }
+ var injector=new Injector(point);long beforeRevision;string ownedId,inventoryHash,claimHash;int operations;
+ using(var failing=FreshCombatQuestStore.OpenTrainingEquipmentGeneric(faultPath,policy,registry,deployment,creation,injector))
+ {
+  var entered=Enter(failing);using var journal=entered.Journal;using var core=entered.Core;
+  var before=failing.Read();var fence=TrainingEquipmentStoreFence.Capture(failing,table,positions);
+  beforeRevision=before.StoreRevision;ownedId=fence.Binding.Instance.InstanceId;inventoryHash=before.InventorySha256;claimHash=before.Equipment!.ClaimReceipt!.ReceiptSha256;operations=before.Equipment.Operations.Length;
+  injector.Armed=true;
+  Reject(()=>TrainingEquipmentBoundCommand.Equip(failing,entered.Owner,fence,Guid.NewGuid().ToString("N")),"injected_failure_never_reported_success_"+point);
+  Check(failing.IsFaulted,"real_store_latches_unknown_"+point);
+  Reject(()=>fence.RequireCurrent(failing),"old_fence_cannot_read_unknown_"+point);
+  Reject(()=>TrainingEquipmentBoundCommand.Equip(failing,entered.Owner,fence,Guid.NewGuid().ToString("N")),"no_second_command_on_unknown_store_"+point);
+ }
+ using(var recovered=FreshCombatQuestStore.OpenTrainingEquipmentGeneric(faultPath,policy,registry,deployment,creation))
+ {
+  bool published=point is QuestStoreFaultPoint.AfterCommitPublish or QuestStoreFaultPoint.AfterCommitDirectorySync;
+  var current=recovered.Read();var fence=TrainingEquipmentStoreFence.Capture(recovered,table,positions);
+  Check(current.StoreRevision==beforeRevision+(published?1:0)&&fence.Equipped==published&&current.Equipment!.Operations.Length==operations+(published?1:0),"whole_old_or_new_equipment_commit_"+point);
+  Check(fence.Binding.Instance.InstanceId==ownedId&&current.InventorySha256==inventoryHash&&current.Equipment!.ClaimReceipt!.ReceiptSha256==claimHash,"recovery_preserves_owned_instance_and_claim_"+point);
+ }
+}
 Console.WriteLine($"TRAINING_EQUIPMENT_STORE_FENCE PASS {checks}");
 // Required map-entry test dependency only; no hit/attack is requested in this test.
 sealed class Geometry:IServerHitGeometry{public bool Admits(HitSegment _) => true;}
+
+sealed class Injector(QuestStoreFaultPoint point):IQuestStoreFaultInjector
+{public bool Armed;public void Hit(QuestStoreFaultPoint actual){if(Armed&&actual==point)throw new IOException("isolated-bound-command-fault");}}

@@ -51,3 +51,24 @@ writer. This does not establish account authentication, UI or multi-part adoptio
 Original coordinated guard120s/group1024/process768MiB: exit0/bounded_failure=null,
 4.77s,peak group409628/process240960KiB. No Host/Client rebuild or engine launch.
 Parent3c429a0b11d2838ebbaea1d74b1027b022af2ff0; frozen candidates unchanged.
+
+## Bound-adapter fault recovery gate
+
+Test-only follow-up to bbb04a029167043b37db968702c4962be6baf4cf; no new gameplay
+or production writer. The new adapter is exercised through all seven existing
+QuestStoreFaultPoint values in fresh independent directories. Each actual Equip
+fails outward, the actual Store latches unknown, its old fence cannot read and a
+second command is rejected. After disposal/reopen, pre-publication points recover
+whole old equipment state; AfterCommitPublish/AfterCommitDirectorySync recover the
+whole new state, with exactly one extra operation/revision and identical owned
+instance, inventory and claim receipt. No automatic recovery retry is performed.
+Fault injection uses the Store's existing public test hook, not edited save bytes.
+
+58 total checks passed (16 existing +42 fault checks). Original guard120s/group1024/
+process768MiB: exit0,bounded_failure=null,5.27s; peak387236/220072KiB. Actual current
+Store DLL and newly compiled adapter used; no full Host rebuild/start, UI or TCP.
+This validates the existing single-weapon durable boundary only. Structured next
+step remains a separately versioned multi-slot aggregate plus owned-source binding,
+then Store transaction API/receipt closure, then authenticated protocol and client.
+Do not retrofit extra slots into current training weapon keys or migrate live saves
+based on the candidate in-memory model. All current frozen candidates untouched.
