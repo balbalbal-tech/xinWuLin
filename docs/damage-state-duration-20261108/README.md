@@ -1,0 +1,9 @@
+# Accepted STATE items to duration-dependent registration call
+
+The reached5c58cf continuation now preserves accepted bytes while executing the original duration branches. Zero accepted count stops before dependencies. Saved skill type3/25 selects-1 without touching990. Otherwise the first family/get-or-create read>65534 selects wrap32(INT_MAX-frame). The ordinary branch starts from the shared mutableD4 left by item admission, performs ordered target/source attribute reads, repeats the family/get-or-create query, applies selector22 scaling and selector23 cap, then clamps negative duration to0.
+
+Selector7 is queried even for final zero duration. Only nonzero duration queries selector0, reads target index and calls70f3a4 with the exact stack arguments [duration,1,1,0,sourceIndex,selector7==0,0]. This is the actual STATE call contract, not the separate rule-triggered call whose flags differ. Callback exceptions poison the one-shot continuation without replay.
+
+Tests retain fixed-source admitted item bytes from the preceding component through this duration computation into the exact registration call. They cover both exceptional duration branches, wrap/zero boundaries, changing second990 observation, all selector attribute groups, call order and fault preservation.990 storage, skill getters, attributes, frame and the70f3a4 dependency remain explicit observations. The latter is not replaced by an assertion that registration or activation already happened. This closes the numeric/call-site gap but not the complete native NPC pool, all registration gates, final damage/HP or Host. No frozen entry or original binary execution is used.
+
+Validation: 270 checks passed in 3.26 seconds under unchanged120s/1024MiB/768MiB guard, no guard trigger. Full Host/Client and online combat not run.

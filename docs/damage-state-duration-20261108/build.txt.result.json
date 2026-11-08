@@ -1,0 +1,19 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.26,
+  "peak_group_rss_kib": 342168,
+  "peak_process_rss_kib": 191888,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/DamageStateDuration/DamageStateDuration.csproj",
+    "-c",
+    "Release",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false",
+    "--",
+    "docs/damage-modifier-admission-20261108/magic_attenuation.original.txt"
+  ]
+}
