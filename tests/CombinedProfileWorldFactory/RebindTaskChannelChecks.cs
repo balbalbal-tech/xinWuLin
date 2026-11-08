@@ -29,7 +29,7 @@ internal static class RebindTaskChannelChecks
    var old=Request(1,NewRebindGuideOperation.Cancel) with{Version=1,Mode="NEW-rebind-guide1267-source-contact-v1"};
    var bytes=System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(old,new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web));
    await FrameCodec.WriteAsync(peer,NewRebindGuideProtocol.RequestOpcode,bytes,stop);
-   await Reject(async()=>{await running;},"v1_wire_request_cannot_enter_v3_task_route");return checks;
+   await Reject(async()=>{await running;},"v1_wire_request_cannot_enter_v4_task_route");return checks;
   }
   if(scenario=="join-channel-bad-nonce")
   {
@@ -52,6 +52,7 @@ internal static class RebindTaskChannelChecks
   using(var clear=new MemoryStream())await Reject(async()=>{using var unsafeClient=await NewRebindGuideSelectedClient.OpenAsync(clear,identity,()=>true,stop);},"client_rejects_unprotected_transport");
   bool active=true;using var client=await NewRebindGuideSelectedClient.OpenAsync(peer,identity,()=>active,stop);
   Check(client.Current.Code==NewRebindGuideCode.Ready&&client.Current.StoreRevision==expected.StoreRevision&&client.Current.RootSha256==expected.AggregateSha256,"actual_client_adopts_ready_root");
+  await Reject(()=>{NewRebindGuideProtocol.EncodeReply(client.Current with{Version=3,Mode="NEW-rebind-guide1267-source-contact-visit-submit-v3"});return Task.CompletedTask;},"old_v3_reply_not_silently_upgraded");
   await Reject(()=>{NewRebindGuideProtocol.EncodeReply(client.Current with{Version=2,Mode="NEW-rebind-guide1267-source-contact-visit-v2"});return Task.CompletedTask;},"old_v2_reply_not_silently_upgraded");
   await Reject(()=>{NewRebindGuideProtocol.EncodeReply(client.Current with{Code=NewRebindGuideCode.Submitted,ReceiptId=""});return Task.CompletedTask;},"submitted_requires_real_receipt_shape");
   await Reject(()=>{NewRebindGuideProtocol.EncodeReply(client.Current with{Code=NewRebindGuideCode.SubmitReady,ReceiptId=new string('a',64)});return Task.CompletedTask;},"submit_ready_cannot_carry_reward_receipt");
