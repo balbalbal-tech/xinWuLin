@@ -14,7 +14,7 @@ internal sealed class NewRebindGuideFrameRoute:IDisposable
  readonly SslStream stream;readonly RebindMapEntrySession map;readonly NewRebindGuideContactService service;
  readonly string nonce=Convert.ToHexString(RandomNumberGenerator.GetBytes(32)).ToLowerInvariant();readonly string identity;
  long watermark;int reading,startState;bool closed;
- internal static string Identity(NewGuide1267SourceBinding binding)=>G.Policy.Hash(new{Version=1,Protocol=NewRebindGuideProtocol.Mode,Map=RebindMapEntrySession.IdentitySha256,Source=binding.Identity,Capabilities="fresh1267-1268-begin-source-pages-accept-cancel-visit-original-submit650;no-equipment"});
+ internal static string Identity(NewGuide1267SourceBinding binding)=>G.Policy.Hash(new{Version=1,Protocol=NewRebindGuideProtocol.Mode,Map=RebindMapEntrySession.IdentitySha256,Source=binding.Identity,Capabilities="fresh1267-1269-begin-source-pages-accept-cancel-visit-original-submit650;no-equipment"});
  internal NewRebindGuideFrameRoute(SslStream stream,RebindMapEntrySession map,NewConfiguredWorldCatalog catalog,NewGuide1267SourceBinding binding,G.IMonotonicClock clock)
  {
   if(!stream.IsServer||!stream.IsAuthenticated||!stream.IsEncrypted)throw new InvalidOperationException("rebind_task_tls");map.RequireTransport(stream);
@@ -43,6 +43,11 @@ internal sealed class NewRebindGuideFrameRoute:IDisposable
      case NewRebindGuideOperation.Visit1268:var visit1268=service.Visit1268(request.RequestId,request.StoreRevision,request.RootSha256);code=visit1268.Status=="Applied"?NewRebindGuideCode.Visited:visit1268.Status=="OutcomeUnknown"?NewRebindGuideCode.OutcomeUnknown:NewRebindGuideCode.Rejected;break;
      case NewRebindGuideOperation.BeginSubmit1268:service.BeginSubmit1268(request.RequestId,request.StoreRevision,request.RootSha256,request.EntityId);code=NewRebindGuideCode.SubmitReady;break;
      case NewRebindGuideOperation.Submit1268:var submit1268=service.Submit1268(request.RequestId,request.StoreRevision,request.RootSha256);code=submit1268.Status=="Applied"?NewRebindGuideCode.Submitted:submit1268.Status=="OutcomeUnknown"?NewRebindGuideCode.OutcomeUnknown:NewRebindGuideCode.Rejected;receipt=code==NewRebindGuideCode.Submitted?submit1268.ReceiptId!:"";break;
+     case NewRebindGuideOperation.Begin1269:pages=service.Begin1269(request.RequestId,request.StoreRevision,request.RootSha256,request.EntityId).Select(p=>new NewRebindGuidePage(p.GroupId,p.DialogueId,p.Text,p.TextIdentity)).ToArray();code=NewRebindGuideCode.Pages;break;
+     case NewRebindGuideOperation.Accept1269:var result1269=service.Accept1269(request.RequestId,request.StoreRevision,request.RootSha256);code=result1269.Status=="Applied"?NewRebindGuideCode.Applied:result1269.Status=="OutcomeUnknown"?NewRebindGuideCode.OutcomeUnknown:NewRebindGuideCode.Rejected;break;
+     case NewRebindGuideOperation.Visit1269:var visit1269=service.Visit1269(request.RequestId,request.StoreRevision,request.RootSha256);code=visit1269.Status=="Applied"?NewRebindGuideCode.Visited:visit1269.Status=="OutcomeUnknown"?NewRebindGuideCode.OutcomeUnknown:NewRebindGuideCode.Rejected;break;
+     case NewRebindGuideOperation.BeginSubmit1269:service.BeginSubmit1269(request.RequestId,request.StoreRevision,request.RootSha256,request.EntityId);code=NewRebindGuideCode.SubmitReady;break;
+     case NewRebindGuideOperation.Submit1269:var submit1269=service.Submit1269(request.RequestId,request.StoreRevision,request.RootSha256);code=submit1269.Status=="Applied"?NewRebindGuideCode.Submitted:submit1269.Status=="OutcomeUnknown"?NewRebindGuideCode.OutcomeUnknown:NewRebindGuideCode.Rejected;receipt=code==NewRebindGuideCode.Submitted?submit1269.ReceiptId!:"";break;
      default:service.Cancel(request.RequestId,request.StoreRevision,request.RootSha256);code=NewRebindGuideCode.Cancelled;break;}
      reply=Reply(request.RequestId,code,pages,receipt);
     }catch(Exception e)when(e is InvalidOperationException or IOException){reply=Reply(request.RequestId,map.IsFaulted?NewRebindGuideCode.OutcomeUnknown:NewRebindGuideCode.Rejected);}
