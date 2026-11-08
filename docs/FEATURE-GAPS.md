@@ -2394,3 +2394,15 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - [785520](feature-gaps/drop-item-release-boundary-20261108/785520.asm)也不是任意索引直接free：要求signed索引>0且小于manager+08；按manager+0C做除法/余数定位+18分块结构，再要求f6132e返回非0才调用f6108e。随后4a2734返回0才使manager+14加1，成功路径返回1，其他门返回0。这里未检查分块除数为0，安全有限实现必须显式限制有效manager状态；亦不能把场景对象F4数组直接当作这个物品池。
 
 差距结论：已证明世界对象删除、关联物品业务清理、物品索引归池是不同阶段，且存在主物品未回收而场景对象继续重置的真实路径。可落地的有限实现必须保持这些顺序并明确限制外部关联域，不能无条件宣称“过期删除清理所有物品”。关联链生产者、库存回调和完整拾取转移仍待查证；基线 b40e2c8 未改运行行为，关键边界已共享技能线。
+
+## 133. 效果等级规则的原始skill_mutex配置已取得（原资源取证）
+
+配合技能路线对695效果登记manager+98生产者6c3228的调查，本批固定原始[skill_mutex.ini字节](feature-gaps/skill-mutex-original-source-20261108/skill_mutex.original.ini)及[来源与分组清单](feature-gaps/skill-mutex-original-source-20261108/SOURCE_PINS.json)。来源为balbalbal-tech/gs固定提交5988037fa7f800370581c30c23d3b12a37655a9c的settings/skill/skill_mutex.ini，1495字节，Git blob 8177452fc02c62eae236d09651d10861a7eb377c；按Git blob封装重新计算SHA1吻合，另固定SHA256。原字节与行结束符保持不变，未替换为NEW示例配置。
+
+- 原文件有三个不同section：SkillStateMutex共32组，SkillCDShare共24组，BuffLevelRules仅1组。各section的SkillSet编号分别从0连续开始；合计57个键，不能把不同section同名SkillSet键合并为同一map。
+- BuffLevelRules唯一条目精确为SkillSet0=80,81,83,85,86,87。这是六个配置ID组成的一组，不是六组规则，也不是效果属性编号172/173。原文件本身没有声明这六项在运行manager中已经成功加载或通过技能存在性检查。
+- SkillStateMutex的SkillSet19和SkillSet27均为357,359,362，是两个不同键下的重复内容。原资源审计保留两组，不在取证时自行去重；加载后怎样覆盖或累积需要真实生产者控制流，不能由文本列表推断。
+- SkillStateMutex与SkillCDShare的组内容并不等同。例如两者SkillSet4分别为401,975及401,975,1426；第9组分别为407,992及428,992,1438。不得将互斥规则复制作为冷却共享规则，亦不能因文件名含mutex就把整个文件都当互斥表。
+- 此批清单仅对明确的ASCII分组和十进制列表做静态检查，不模拟原INI读取器、manager+98插入或receiver执行。技能路线正独立核验6c3228的逐组准入和终止条件；真正加载必须保持该条件，不能仅因文件存在就把这些组视为已生效。特别不能用现有技能查询函数的猜测性名称替代其实际返回语义。
+
+差距结论：真实历史配置已经取得，可用于下一步“原配置→准入→持有规则比较”的来源回归，避免继续使用合成BuffLevelRules输入。但完整原GS启动、NPC持有效果登记和最终伤害并未由这份源资源恢复。基线 b40e2c8 未改运行行为，原文件路径、blob及准确列表已交给技能路线，避免重复下载和提取。
