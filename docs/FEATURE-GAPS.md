@@ -2317,3 +2317,16 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - [f62943](feature-gaps/drop-property-template-rng-20261108/f62943.asm)读取地址1E9CDA0的DWORD，[f628b4](feature-gaps/drop-property-template-rng-20261108/f628b4.asm)写同一DWORD。[f628c6](feature-gaps/drop-property-template-rng-20261108/f628c6.asm)输入0直接返回0且不推进状态；非零按32位更新state=state×0xF25+0x7385，再以unsigned除法返回state%range。因此上述相等界值不消耗临时序列，range=0xFFFFFFFF亦不是signed负范围错误。局部生成正常结束恢复原状态，但77aea6此前获取+570种子的消耗仍然存在。
 
 差距结论：掉落属性恢复需要双模板真实持有者、fallback初值、模板名称到对象模板的查询、原时间/随机状态以及按类别的后续生成，不能用静态基础属性预览或一个随机数壳替代。此次把真实+560外观来源和+570种子/局部恢复边界定位出来；其余77c27e/77c9da等类别callee及表装载仍待核实，基线 b40e2c8 未新增可玩掉落。未执行原GS或修改冻结入口，证据已共享技能路线。
+
+## 127. 掉落类别属性的准入、分支与不可省略随机调用（静态取证）
+
+继续第126节，固定[77c27e](feature-gaps/drop-category-generation-gates-20261108/77c27e.asm)、其[77c6ee](feature-gaps/drop-category-generation-gates-20261108/77c6ee.asm)数值依赖、特殊类别[77c9da](feature-gaps/drop-category-generation-gates-20261108/77c9da.asm)以及6个读取/准入叶函数的完整FDE，共3747字节：[核验清单](feature-gaps/drop-category-generation-gates-20261108/SOURCE_PINS.json)。完整函数体已保存供后续实现，本文不将未逐项解释的数值分支称为已恢复。
+
+- [74cf50](feature-gaps/drop-category-generation-gates-20261108/74cf50.asm)和[74cf86](feature-gaps/drop-category-generation-gates-20261108/74cf86.asm)分别读取物品+62C、+62D无符号BYTE，即这里的Genre/Detail。77c27e空对象直接返回，非空先保存全局RNG状态；Genre=0才进入普通类别处理，否则走74d2f2门，通过后调用第126节77c10e，再恢复外层状态。
+- Genre0、Detail107或112首先交给77c9da并直接到恢复尾，不走下面普通分支。其余依次检查[74d1fe](feature-gaps/drop-category-generation-gates-20261108/74d1fe.asm)（Genre0且Detail113..117）、[74d250](feature-gaps/drop-category-generation-gates-20261108/74d250.asm)（Genre0且Detail119..121）、[7552b2](feature-gaps/drop-category-generation-gates-20261108/7552b2.asm)（Genre0且Detail122）；任一为真直接到恢复尾。这些物品不能套用普通装备随机属性公式。非Genre0后置的[74d2f2](feature-gaps/drop-category-generation-gates-20261108/74d2f2.asm)还依赖74d2a2及Particular0..99，不等于无条件成功。
+- 普通分支重新查询0x114字节基表并设置输入seed。基表+B0写目标+70，仅当该值为-1才改为Rand(5)+1。基表+B4经signed除20得到q，77c450调用Rand(wrap32(2q+1))；但其返回EAX在77c455立即被原基表+B4覆盖，最终只把原值低WORD写目标+8A。该调用确实存在且推进临时RNG，不能为了“优化未使用结果”删除，否则后面随机属性序列改变。
+- Detail<=14时，从基表+BC、+C0分别拆算术右移的高16位和掩码低16位。每个非零半段才传77c6ee做变换；低半结果signed大于高半结果时下调到高半，最后以32位左移加法组合，依次写目标+7C、+80。这里既非直接复制原packed范围，也不是简单取两个均匀随机端点；77c6ee完整体已固定，但它的时点/类别门和细分算法须继续保留，不能用泛化rand(min,max)代替。
+- 随后只有Detail100..122或152..154范围继续另一段；之前被准入挡住的类别不会因这个范围检查重新进入。该段以基表+B8低16位及signed高16位分别求q=截零除20，再算wrap32(base-q+Rand(2q+1))写目标+7C、+80。这里与<=14分支的packed写入是不同结构语义，不得因为字段偏移相同便合并公式。
+- 77c9da自身也验证非空、Genre0、Detail107/112；通过后查基表、保存RNG、设置seed，正常尾77cfb2恢复状态。其1513字节完整体可用于下一批特殊类别实现，尚不能将其内分组字段与普通分支等同。77c27e所有已到达的正常退出均经77c6d8恢复原状态，空对象路径除外；此证据不推断异常安全或现场并发所有权。
+
+差距结论：原类别门、字段解释和随机消耗顺序是落地属性生成的必要契约，当前基础属性展示与静态表引用不足以替代。世界登记的实际先后关系仍按第125节执行，不因本批字段取证变成可玩掉落；物品类别数据及77c6ee/77c9da详细业务语义仍待验证接入。基线 b40e2c8 未改动运行代码，已向技能线共享关键随机调用和准入边界。
