@@ -1,0 +1,143 @@
+{
+  "baseline": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+  "kind": "static_documentation_evidence_only",
+  "passed": true,
+  "checks": [
+    {
+      "name": "exact_baseline",
+      "passed": true
+    },
+    {
+      "name": "sha256:server-business/Online/CharacterDirectory/NewOrdinaryCharacterLobbyHost.cs",
+      "passed": true
+    },
+    {
+      "name": "sha256:server-business/Online/CharacterDirectory/NewOrdinaryCharacterSelectionAuthorization.cs",
+      "passed": true
+    },
+    {
+      "name": "sha256:server-business/Online/CharacterDirectory/NewOrdinaryCharacterWorldRootFactory.cs",
+      "passed": true
+    },
+    {
+      "name": "sha256:server-business/Online/New_ConfiguredWorldHost.cs",
+      "passed": true
+    },
+    {
+      "name": "sha256:server-business/Online/New_ConfiguredManualLevelWorldSave.cs",
+      "passed": true
+    },
+    {
+      "name": "sha256:client/Business/NewRecordedTaskNavigationIntent.cs",
+      "passed": true
+    },
+    {
+      "name": "sha256:client/Business/New_ConfiguredWorldMain.TaskNavigation.cs",
+      "passed": true
+    },
+    {
+      "name": "sha256:docs/MOBILE_MAP_SESSION_ISOLATION.md",
+      "passed": true
+    },
+    {
+      "name": "sha256:docs/qa/ordinary-cross-map-task-navigation/README.md",
+      "passed": true
+    },
+    {
+      "name": "sha256:docs/qa/ordinary-cross-map-task-navigation/evidence/source-build-closure.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:docs/qa/ordinary-cross-map-task-navigation/evidence/store-summary.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:docs/qa/ordinary-native-four-map-admission/README.md",
+      "passed": true
+    },
+    {
+      "name": "contains:server-business/Online/CharacterDirectory/NewOrdinaryCharacterLobbyHost.cs:game=directory.OpenGameplay(owner,handle)",
+      "passed": true
+    },
+    {
+      "name": "contains:server-business/Online/CharacterDirectory/NewOrdinaryCharacterLobbyHost.cs:travel,game.WorldSave,handoff",
+      "passed": true
+    },
+    {
+      "name": "contains:server-business/Online/CharacterDirectory/NewOrdinaryCharacterSelectionAuthorization.cs:ReferenceEquals(actual,save)",
+      "passed": true
+    },
+    {
+      "name": "contains:server-business/Online/CharacterDirectory/NewOrdinaryCharacterSelectionAuthorization.cs:ReferenceEquals(actualTransport,transport)",
+      "passed": true
+    },
+    {
+      "name": "contains:server-business/Online/CharacterDirectory/NewOrdinaryCharacterSelectionAuthorization.cs:TimeSpan.FromSeconds(15)",
+      "passed": true
+    },
+    {
+      "name": "contains:server-business/Online/CharacterDirectory/NewOrdinaryCharacterSelectionAuthorization.cs:state.AggregateSha256!=rootHash",
+      "passed": true
+    },
+    {
+      "name": "contains:server-business/Online/CharacterDirectory/NewOrdinaryCharacterSelectionAuthorization.cs:consumed=true",
+      "passed": true
+    },
+    {
+      "name": "contains:server-business/Online/New_ConfiguredWorldHost.cs:manualSave.AuthorizeDirectorySelection(selection,stream,join.DirectorySelectionId,join.AccessToken)",
+      "passed": true
+    },
+    {
+      "name": "contains:server-business/Online/New_ConfiguredManualLevelWorldSave.cs:authorization.Consume(this,transport,selectionId,accessToken)",
+      "passed": true
+    },
+    {
+      "name": "contains:server-business/Online/New_ConfiguredManualLevelWorldSave.cs:Aggregate.BindAuthenticatedOwner(state.CharacterId)",
+      "passed": true
+    },
+    {
+      "name": "contains:server-business/Online/New_ConfiguredManualLevelWorldSave.cs:ConnectionGeneration=checked(state.ConnectionGeneration+1)",
+      "passed": true
+    },
+    {
+      "name": "contains:server-business/Online/New_ConfiguredManualLevelWorldSave.cs:if(OwnerLease is null)throw",
+      "passed": true
+    },
+    {
+      "name": "contains:client/Business/NewRecordedTaskNavigationIntent.cs:ReferenceEquals(a.Transport,b.Transport)",
+      "passed": true
+    },
+    {
+      "name": "contains:client/Business/NewRecordedTaskNavigationIntent.cs:a.Owner.CharacterId==b.Owner.CharacterId",
+      "passed": true
+    },
+    {
+      "name": "contains:client/Business/NewRecordedTaskNavigationIntent.cs:a.Owner.LifeSequence==b.Owner.LifeSequence",
+      "passed": true
+    },
+    {
+      "name": "contains:client/Business/NewRecordedTaskNavigationIntent.cs:next.Owner.MapEpoch!=old.Owner.MapEpoch+1",
+      "passed": true
+    },
+    {
+      "name": "contains:client/Business/NewRecordedTaskNavigationIntent.cs:reply.RequestId!=ReadId",
+      "passed": true
+    },
+    {
+      "name": "contains:client/Business/NewRecordedTaskNavigationIntent.cs:reply.ViewGeneration!=ReadView",
+      "passed": true
+    },
+    {
+      "name": "contains:client/Business/New_ConfiguredWorldMain.TaskNavigation.cs:RecordedQuestJournalContext is not{} owner||!NpcApproachAdmitted",
+      "passed": true
+    },
+    {
+      "name": "contains:client/Business/New_ConfiguredWorldMain.TaskNavigation.cs:taskNavigation.BindRead(request)",
+      "passed": true
+    },
+    {
+      "name": "contains:client/Business/New_ConfiguredWorldMain.TaskNavigation.cs:taskNavigation.AcceptRead(reply)",
+      "passed": true
+    }
+  ]
+}
