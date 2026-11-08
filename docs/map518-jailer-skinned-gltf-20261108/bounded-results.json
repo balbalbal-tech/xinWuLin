@@ -1,0 +1,50 @@
+{
+  "skinned-validation": {
+    "exit": 1,
+    "bounded_failure": null,
+    "elapsed_seconds": 1.5,
+    "peak_group_rss_kib": 112684,
+    "peak_process_rss_kib": 110860,
+    "command": [
+      "bash",
+      "-c",
+      "PYTHONPATH=/workspace/scratch/82170c2f696a/map-bundle-python-20261108 python3 tools/map518-jailer-model-source/validate_gltf.py --lfs-root /workspace/scratch/82170c2f696a/map-original-lfs-20261108/.git/lfs/objects --input /workspace/scratch/82170c2f696a/map518-jailer-skinned-stage-20261108 --output /workspace/scratch/82170c2f696a/map518-jailer-skinned-stage-20261108/numeric-validation.json && node tools/map518-jailer-model-source/validate_gltf.cjs /workspace/scratch/82170c2f696a/map-gltf-validator-20261108/node_modules/gltf-validator /workspace/scratch/82170c2f696a/map518-jailer-skinned-stage-20261108"
+    ]
+  },
+  "skinned-corrected": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 2.76,
+    "peak_group_rss_kib": 115204,
+    "peak_process_rss_kib": 113356,
+    "command": [
+      "bash",
+      "-c",
+      "export PYTHONPATH=/workspace/scratch/82170c2f696a/map-bundle-python-20261108; lfs=/workspace/scratch/82170c2f696a/map-original-lfs-20261108/.git/lfs/objects; stage=/workspace/scratch/82170c2f696a/map518-jailer-skinned-corrected-20261108; python3 tools/map518-jailer-model-source/export_gltf.py --lfs-root \"$lfs\" --output \"$stage\" && python3 tools/map518-jailer-model-source/validate_gltf.py --lfs-root \"$lfs\" --input \"$stage\" --output \"$stage/numeric-validation.json\" && node tools/map518-jailer-model-source/validate_gltf.cjs /workspace/scratch/82170c2f696a/map-gltf-validator-20261108/node_modules/gltf-validator \"$stage\""
+    ]
+  },
+  "skinned-final": {
+    "exit": 1,
+    "bounded_failure": null,
+    "elapsed_seconds": 3.26,
+    "peak_group_rss_kib": 120372,
+    "peak_process_rss_kib": 116600,
+    "command": [
+      "bash",
+      "-c",
+      "export PYTHONPATH=/workspace/scratch/82170c2f696a/map-bundle-python-20261108; lfs=/workspace/scratch/82170c2f696a/map-original-lfs-20261108/.git/lfs/objects; stage=/workspace/scratch/82170c2f696a/map518-jailer-skinned-final-20261108; python3 tools/map518-jailer-model-source/export_gltf.py --lfs-root \"$lfs\" --output \"$stage\" && python3 tools/map518-jailer-model-source/validate_gltf.py --lfs-root \"$lfs\" --input \"$stage\" --output \"$stage/numeric-validation.json\" && node tools/map518-jailer-model-source/validate_gltf.cjs /workspace/scratch/82170c2f696a/map-gltf-validator-20261108/node_modules/gltf-validator \"$stage\" && bash tests/Map518JailerSkin/run_engine.sh \"$stage\""
+    ]
+  },
+  "skinned-godot-preserved": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 0.5,
+    "peak_group_rss_kib": 151748,
+    "peak_process_rss_kib": 149836,
+    "command": [
+      "bash",
+      "tests/Map518JailerSkin/run_engine.sh",
+      "/workspace/scratch/82170c2f696a/map-source-audit-20261108/tests/Map518JailerSkin/resources"
+    ]
+  }
+}

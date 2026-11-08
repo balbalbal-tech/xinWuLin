@@ -1,0 +1,431 @@
+{
+  "status": "EXPORTED_ISOLATED_SKIN_AND_LEGACY_CURVES_NOT_INSTALLED",
+  "models": [
+    {
+      "id": "npc_10092",
+      "vertices": 531,
+      "triangles": 618,
+      "skin_count": 1,
+      "kind": "skinned_prefab",
+      "animations": {
+        "stand": {
+          "duration": 1.8666667938232422,
+          "tracks": 117,
+          "keyframes": 411,
+          "loop": true,
+          "unmatched_paths": []
+        },
+        "relax": {
+          "duration": 2.500000238418579,
+          "tracks": 117,
+          "keyframes": 741,
+          "loop": true,
+          "unmatched_paths": []
+        }
+      },
+      "warnings": [],
+      "buffer_bytes": 87620,
+      "coordinates": "Unity local coordinates reflected in Z; exact source hierarchy and inverse bind matrices, no world placement or weapon attachment",
+      "gltf": "npc_10092.gltf",
+      "source": {
+        "modelId": 4138,
+        "bundleSha256": "3e3150d00924c6a0e1fe1a65057e65aea7cf3403699a23b415404e101abe7c23",
+        "container": "Assets/AssetUse/NPC/npc_10092.prefab",
+        "serializedFiles": [
+          "CAB-42d3e052d030cac146f2a7f915a13e62"
+        ],
+        "objects": {
+          "-8849895499775009929": {
+            "type": "Transform",
+            "rawSha256": "11718ac4d5e9189910ae57800df64fdfec20e4fc8163920c696e4d2d951c2dd3"
+          },
+          "-8782669890347458770": {
+            "type": "Transform",
+            "rawSha256": "23307025cc99f556bafd96eb211d9f75aa5a1500602ae494f61c8f5eed70506a"
+          },
+          "-8053468562234146397": {
+            "type": "Transform",
+            "rawSha256": "8f8cb200a03a7f57b523b6fdeb216e28ef4d9bb897601a28c5f9895791cdb4c9"
+          },
+          "-8013152898258493618": {
+            "type": "Transform",
+            "rawSha256": "4a59f0f1e29208776058fe53dba3cc373782b5d29eaf557d3a0f2358e6f10ea5"
+          },
+          "-6410984355323481846": {
+            "type": "SkinnedMeshRenderer",
+            "rawSha256": "4a6776ac0ee3665fb7b981b7aafe8e62060905571c391be7acac618f1570cb03"
+          },
+          "-6321995098518618837": {
+            "type": "Animation",
+            "rawSha256": "2ede8bd3ba9f0b9ec93bee38d7c1a580628a28a594656463900d5ca79ebd670a"
+          },
+          "-5842263263592741556": {
+            "type": "Transform",
+            "rawSha256": "96e727031e9f8ea69df92561826a0eccafd9c79a458c35b2081c1ae947e76aaf"
+          },
+          "-4653539628217793774": {
+            "type": "Transform",
+            "rawSha256": "8d17c40a5d28aca918e3f95a2902f87faa8bfa15dac72ccdeb87934120c2e936"
+          },
+          "-4431089245034866635": {
+            "type": "Transform",
+            "rawSha256": "0850687f114afa378d7fc7348d1a723d87e9d5283861fbf67c096c4e4a0e3a9f"
+          },
+          "-4118514870847507744": {
+            "type": "AnimationClip",
+            "rawSha256": "c3763c9b36a09521beb0a477bfcbdfc2941786c1ead7e80270e5ad0dbd80c744"
+          },
+          "-3975141245430064083": {
+            "type": "Transform",
+            "rawSha256": "22fef5d709f176c8ef9ceaf00fb2a311445a3026d05a15d7b1298f808fcbe3d5"
+          },
+          "-2647084493882465297": {
+            "type": "Transform",
+            "rawSha256": "aec834deeea5eaca80854ea168ff63a04616a7ac14d04d2c7e8a25f64d8405b4"
+          },
+          "-2609546868457204569": {
+            "type": "Transform",
+            "rawSha256": "6bf17839eaf2ed23c0ae28aa2a381c360af0c1ad268a90ef217b5f0324c7c9a6"
+          },
+          "-2392938918989523975": {
+            "type": "Transform",
+            "rawSha256": "ae006618eaeabddb96c72204b2435e16e9290e96b0eac33a64f26b0e79bba3d9"
+          },
+          "-1453230432925320340": {
+            "type": "Transform",
+            "rawSha256": "6337418a4028f5ba134fe3f6560b21a5f92a887981f78da288d25bebdf797930"
+          },
+          "-1406741523840359887": {
+            "type": "Material",
+            "rawSha256": "f282dfca353434ca640f35e1ae8e57a3470f7a4903ca6f7d078cb2f9c680b401"
+          },
+          "-1056736579382227038": {
+            "type": "Transform",
+            "rawSha256": "bc7729a0243328d72aeea76abc8e5bc5e7d02104c25dcf1f0e065d426ed5f533"
+          },
+          "-637919137287729844": {
+            "type": "Transform",
+            "rawSha256": "0162cac55dd8aad47ba8cdb9f66dfa616bf17d8b036e4bd8d77f1d6a6a4a1430"
+          },
+          "-617960049528579544": {
+            "type": "Transform",
+            "rawSha256": "c1cf7bf967a852b48bd8b343c5437de85e10262354de907fb73b1b67d8daf567"
+          },
+          "-160386151985612945": {
+            "type": "Transform",
+            "rawSha256": "8cbaf06d48e7d7c03336860bbf330411201e3d5bd84cb18d630a6e601225a454"
+          },
+          "640779395114903472": {
+            "type": "Transform",
+            "rawSha256": "a6ddecd910688640c29e7e52c2c6c25312ce96600cdbb9dd391758ef5da32080"
+          },
+          "1290079038956660175": {
+            "type": "Transform",
+            "rawSha256": "068d906ada45acf5264b50a627bf42580566d462a6c3ef63677ad42be9cb38f5"
+          },
+          "1702983429029261673": {
+            "type": "Transform",
+            "rawSha256": "d9cad4abb59912d9c231f77af2353bf33cbe0b42996e1db7a8e9884f6b2ad3ef"
+          },
+          "1802445997400954552": {
+            "type": "Transform",
+            "rawSha256": "01e602bdd723d8e656c321e7e315c8afed5ad2cd822e0e082119083c8a27e932"
+          },
+          "2046556451741702083": {
+            "type": "Transform",
+            "rawSha256": "e0d7d124f0310a263e861bfd6af2d3a149ace257d0dfcd0588b8eaba4354ea4e"
+          },
+          "2889669979846014716": {
+            "type": "Shader",
+            "rawSha256": "3d08dc943006919f3bc77df1b04a4497a16936dfa247baef3b1a0e394069b663"
+          },
+          "3072636228743953477": {
+            "type": "Transform",
+            "rawSha256": "743fa0a62a5b9136f474d5a82c2ea26edc1336ec68a9a1ce14cce24be2cc021a"
+          },
+          "3273210090099685715": {
+            "type": "Transform",
+            "rawSha256": "59fd74b28e2c4d6e00dcfdb07d89557fc864ceb832e7c0f0f0f671c68033ec57"
+          },
+          "3640814508083958121": {
+            "type": "Transform",
+            "rawSha256": "c931d18f55b2599153d7a64cbb328bbdd1e8a51ea95bcdcf4af7b2040710b78e"
+          },
+          "3961347655264613961": {
+            "type": "Transform",
+            "rawSha256": "10258852d6344c02637dc6420620fb9d5e02214abd2e8208ac95106e156f5702"
+          },
+          "4011382307507450227": {
+            "type": "Transform",
+            "rawSha256": "621e10f351788de9ca64a326e0b6cbe568b1d6e464f060581c3429336f957c8c"
+          },
+          "5166344303149708853": {
+            "type": "Transform",
+            "rawSha256": "e1a966c6795bdfb5d82ded70c12284c8b88dd27c2f5df67349e19ed6b36ac24f"
+          },
+          "5312015536939103647": {
+            "type": "Transform",
+            "rawSha256": "25eccfb4880126888c38ada393bd52de3e7b6fea5cab8de8c2f1b1aac578389a"
+          },
+          "5314807846955863282": {
+            "type": "Transform",
+            "rawSha256": "0eab9ca775e36a6f811f8b1fcbebb1b74b9d9734491e04f6641d0db41cab836c"
+          },
+          "5827614636808873552": {
+            "type": "Transform",
+            "rawSha256": "692cbe7931c08a6eb27ed18076462ece2283a3b2287062098de48b00ab691839"
+          },
+          "5968832453891290087": {
+            "type": "Transform",
+            "rawSha256": "e35e09d91d130d6164beaf3f5dfa1b5419b24012fc94322341e7e7f119a77e9a"
+          },
+          "6035852209843654253": {
+            "type": "Transform",
+            "rawSha256": "4475a961573d96423da0add709e29d31c310ec3292a6d363d9f088efbabac43b"
+          },
+          "6088589874390452949": {
+            "type": "Mesh",
+            "rawSha256": "13a116b7869927802342c18b82ad0458d93ff9dba90240f1b3e9235c1db0b0e3"
+          },
+          "6503723060252624054": {
+            "type": "Transform",
+            "rawSha256": "0fa8f17c27d333a5fbed59d0997e1b114e7570c8ed50825953d1b8e4c6721bf9"
+          },
+          "6504436698050362210": {
+            "type": "Transform",
+            "rawSha256": "3581a3f9b6078d987f7254fc29b19126b8cdbcdc9ebfe9477438049e5e7387c5"
+          },
+          "6750167764774436776": {
+            "type": "Transform",
+            "rawSha256": "cc99595b9e0b7c2d92e9aa5ce8ba4d67b6ff006e7d7a735051b0864726d69718"
+          },
+          "6975139327797874804": {
+            "type": "Transform",
+            "rawSha256": "7a0d9cabf88dfb529461d1b2d004d0faf90f594cdc25ef6484c2d1e17b136c35"
+          },
+          "7210839140157736125": {
+            "type": "Transform",
+            "rawSha256": "3ca9eb88857476f80084bf5d940b68a9ea924e5d49fd0c3b144a0166851c9aa7"
+          },
+          "7296797280962342974": {
+            "type": "Transform",
+            "rawSha256": "216e7316d4cab80577a8b96fab5dc5621beb123dea9ea60b26964da29afba9fd"
+          },
+          "7489600294376834126": {
+            "type": "AnimationClip",
+            "rawSha256": "ee2f7fc8a634c1b7af8225aa76c8b12313f1c9957c88006a56aab27fc2082cb2"
+          },
+          "8112709852833498569": {
+            "type": "Transform",
+            "rawSha256": "9d00bc50b5dc199a25c9f8458c957bfe6566198d0d8a1dd51da4e03867901f96"
+          },
+          "8808495801363735695": {
+            "type": "Transform",
+            "rawSha256": "cd7437c1e7e1f9f35b05fcfcf874d9781b0c3da83ff9a085b7c8d9d33ef0fbb9"
+          },
+          "9087447598188141686": {
+            "type": "Transform",
+            "rawSha256": "596fc4372adb6bf7a277e43e5158a5904c2a9da1a54912be5a90b1256b9a0d41"
+          }
+        },
+        "animations": {
+          "stand": {
+            "duration": 1.8666667938232422,
+            "tracks": 117,
+            "keyframes": 411,
+            "loop": true,
+            "unmatched_paths": []
+          },
+          "relax": {
+            "duration": 2.500000238418579,
+            "tracks": 117,
+            "keyframes": 741,
+            "loop": true,
+            "unmatched_paths": []
+          }
+        },
+        "skin": {
+          "rendererPathId": "-6410984355323481846",
+          "meshPathId": "6088589874390452949",
+          "rootBonePathId": "7210839140157736125",
+          "joints": [
+            {
+              "sourceTransformPathId": "-4653539628217793774",
+              "gltfNode": 19
+            },
+            {
+              "sourceTransformPathId": "-637919137287729844",
+              "gltfNode": 21
+            },
+            {
+              "sourceTransformPathId": "-8849895499775009929",
+              "gltfNode": 18
+            },
+            {
+              "sourceTransformPathId": "1702983429029261673",
+              "gltfNode": 17
+            },
+            {
+              "sourceTransformPathId": "-5842263263592741556",
+              "gltfNode": 6
+            },
+            {
+              "sourceTransformPathId": "8808495801363735695",
+              "gltfNode": 7
+            },
+            {
+              "sourceTransformPathId": "7210839140157736125",
+              "gltfNode": 5
+            },
+            {
+              "sourceTransformPathId": "9087447598188141686",
+              "gltfNode": 8
+            },
+            {
+              "sourceTransformPathId": "2046556451741702083",
+              "gltfNode": 12
+            },
+            {
+              "sourceTransformPathId": "-160386151985612945",
+              "gltfNode": 9
+            },
+            {
+              "sourceTransformPathId": "5827614636808873552",
+              "gltfNode": 22
+            },
+            {
+              "sourceTransformPathId": "-2609546868457204569",
+              "gltfNode": 31
+            },
+            {
+              "sourceTransformPathId": "-8013152898258493618",
+              "gltfNode": 28
+            },
+            {
+              "sourceTransformPathId": "-8782669890347458770",
+              "gltfNode": 29
+            },
+            {
+              "sourceTransformPathId": "5312015536939103647",
+              "gltfNode": 23
+            },
+            {
+              "sourceTransformPathId": "5314807846955863282",
+              "gltfNode": 24
+            },
+            {
+              "sourceTransformPathId": "-4431089245034866635",
+              "gltfNode": 32
+            },
+            {
+              "sourceTransformPathId": "1290079038956660175",
+              "gltfNode": 13
+            },
+            {
+              "sourceTransformPathId": "6504436698050362210",
+              "gltfNode": 33
+            },
+            {
+              "sourceTransformPathId": "6750167764774436776",
+              "gltfNode": 14
+            },
+            {
+              "sourceTransformPathId": "5166344303149708853",
+              "gltfNode": 35
+            },
+            {
+              "sourceTransformPathId": "7296797280962342974",
+              "gltfNode": 36
+            },
+            {
+              "sourceTransformPathId": "6975139327797874804",
+              "gltfNode": 38
+            },
+            {
+              "sourceTransformPathId": "6503723060252624054",
+              "gltfNode": 39
+            },
+            {
+              "sourceTransformPathId": "3961347655264613961",
+              "gltfNode": 34
+            },
+            {
+              "sourceTransformPathId": "-1056736579382227038",
+              "gltfNode": 10
+            },
+            {
+              "sourceTransformPathId": "6035852209843654253",
+              "gltfNode": 26
+            },
+            {
+              "sourceTransformPathId": "5968832453891290087",
+              "gltfNode": 15
+            },
+            {
+              "sourceTransformPathId": "3072636228743953477",
+              "gltfNode": 25
+            }
+          ],
+          "maximumWeightNormalization": 0.0,
+          "sourceRendererTransformNode": 41,
+          "identityCarrierNode": 42
+        },
+        "legacyAnimation": {
+          "defaultClip": "stand",
+          "playAutomatically": true,
+          "wrapMode": 0,
+          "clips": [
+            "relax",
+            "stand"
+          ]
+        }
+      }
+    },
+    {
+      "id": "wea_npc_10081_stick",
+      "vertices": 32,
+      "triangles": 24,
+      "skin_count": 0,
+      "kind": "static_prefab",
+      "animations": {},
+      "warnings": [],
+      "buffer_bytes": 1312,
+      "coordinates": "Unity local coordinates reflected in Z; exact source hierarchy and inverse bind matrices, no world placement or weapon attachment",
+      "gltf": "wea_npc_10081_stick.gltf",
+      "source": {
+        "modelId": 3063,
+        "bundleSha256": "8e4550a38ef776521ebd6b3fff87186311efb918c25d7d4f0d2ef906ce52734d",
+        "container": "Assets/AssetUse/Weapon/wea_npc_10081_stick.prefab",
+        "serializedFiles": [
+          "CAB-dacb860de773bf92977f3dfbaf3c6747"
+        ],
+        "objects": {
+          "-5716904099222327698": {
+            "type": "Material",
+            "rawSha256": "a525dbfa41a098bf5493cdc13b4ae11bf9004561649532870d0a8c07f8184f4c"
+          },
+          "-2946452730817913532": {
+            "type": "Transform",
+            "rawSha256": "9ca641c34f5d9de027750d9933b1274ff1c9710d2eb65aa25cee8fc6f210e2c2"
+          },
+          "2889669979846014716": {
+            "type": "Shader",
+            "rawSha256": "3d08dc943006919f3bc77df1b04a4497a16936dfa247baef3b1a0e394069b663"
+          },
+          "2901400613818896809": {
+            "type": "Transform",
+            "rawSha256": "8330e1e8a26eb898b8603fb7b5c313d59d49a2726db5363a2384ce3e82cdc797"
+          },
+          "8645590563035616338": {
+            "type": "Mesh",
+            "rawSha256": "a174dbf18a071d4ab6ab6ad9807544747565132b5b4f43da05d23b973168439f"
+          }
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "weaponAttached": false,
+  "mapOpened": false,
+  "visualAccepted": false
+}
