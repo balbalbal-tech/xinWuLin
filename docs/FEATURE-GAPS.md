@@ -2802,3 +2802,18 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - 同批补齐第163节139来源：[724cfc RandomSeriesAttack](feature-gaps/damage-to-mana-return-20261108/724cfc.asm)在mode0直接60abe0(139,value,mode0)，非零mode直接设置0。没有value正数门，也不是叠加计数；receiver自行用139>0决定是否调用libc rand。不得将其改为重叠效果引用计数或预先夹到7。
 
 差距结论：资源返回、内力代伤与伤害金额是不同持有状态，必须按原顺序处理。当前补上可实现的B5资源写入/重读上限和139生产者，真实0F/0E生命周期、效果注册以及5caa7b后的玩家关联路径仍未闭合。证据已共享技能路线，不宣称原版695实战完成。
+
+## 165. 关联对象分摊先分类再逐个扣血，失效目标不重算分母（静态取证）
+
+本批核验[五个完整FDE32856字节](feature-gaps/damage-associated-share-20261108/SOURCE_PINS.json)，补内力代伤之后5caa7b..5cae3c的关联对象路径。新增四个依赖/生产者434字节，复核完整receiver；不执行原GS。
+
+- local340为空直接跳5cb1bb，不能构造空玩家对象继续。非空时仅当local270>0且52cf82(local340+68C8)非零才继续；再读target16C，非零才进入，负值并未在receiver门排除。失败转5cae3c的另一关联业务，不等于整个receiver返回。
+- [52cf82](feature-gaps/damage-associated-share-20261108/52cf82.asm)用容器begin/end指针差作对应84字节元素计数运算；[52cfbc](feature-gaps/damage-associated-share-20261108/52cfbc.asm)返回begin+84×index，不自带bounds检查。循环每轮重新查询size，比较使用返回低DWORD与int32下标的signed关系，不能默认为固定不可变数组快照。
+- 第一遍读取每条entry+8作为key，经[5d716e](feature-gaps/damage-associated-share-20261108/5d716e.asm)分类，调用者对AL作signed byte扩展。5d716e先52c6da存在判断，存在才52cb32取value+20字节，否则返回-1。0、1各记一组，其他值（包括缺项-1）都记第三组；不能把缺项直接丢弃。原manager两依赖未在本批闭合。
+- 计数结束优先选择有成员的组0，其次组1，否则组2，不是最多数量或随机一组。以signextend(此前16C)×local270的64位wrap乘/signed100，取商低DWORD为剩余分摊预算local190。即使预算0，后续也不提前停止。
+- 第二遍重新读entry+8并重新分类，匹配所选组才再取同index条目的DWORD+0，用global+12A9E8经4bb42e解析收款NPC。对象空则只继续下一个index，**不减少所选组计数、不减少预算，也不重新分组**。不能先过滤所有失效对象再平均分配。
+- 对象非空时，以当前signed32预算/当前组计数做idiv得到本次份额。先32位neg份额，再60abe0(该NPC属性owner,2,负份额,mode1)实际写血量。调用返回后才依次预算减份额、组计数减1、原target的local270减signextend(份额)。这是顺序可见的副作用，不能先扣总金额或当作只读分配清单。
+- 随后构造10字节消息：byte35、DWORD=4b9eca(该NPC)、DWORD=本次份额、末byte2，经64844a(global+2950,该NPC,packet,10,100)调用后才递增index。这里只证明生产/调用，不证明实际网络交付。该回调与writer可能影响后续读取，因此不得默默缓存第二遍对象或下标列表。
+- [728e30 DamageApportionmentRateForRevivals](feature-gaps/damage-associated-share-20261108/728e30.asm)是16C真实生产者：value>0才执行；mode0加value后读回，>100才设100；其他模式加负value后读回，负才设0。不是统一clamp任意初值，尤其receiver的非零门不能据此删除负输入路径。
+
+差距结论：有限恢复需要同一持有容器、真实对象解析、属性2写入与通知依赖，不能仅实现一个平均伤害公式。未知live关联生产、可变容器/重复对象、完整HPwriter及下一5cae3c业务均保留边界；本批未把无对象或回调桩当作实际扣血闭环。已同步技能路线。
