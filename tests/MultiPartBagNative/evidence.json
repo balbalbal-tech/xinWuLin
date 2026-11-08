@@ -1,0 +1,25 @@
+{
+  "kind": "isolated-real-Godot-controls-and-real-Store-TCP",
+  "defaultEntryEnabled": false,
+  "pixelScreenshotVerified": false,
+  "nativeChecks": 19,
+  "serverChecks": 2,
+  "guard": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 10.78,
+    "peak_group_rss_kib": 905544,
+    "peak_process_rss_kib": 530048
+  },
+  "sourceHashes": {
+    "tests/MultiPartBagNative/Probe.cs": "934a902dac9b3fb6b437b458e25253f388f54d95f040cc7a7e13c06eeb58184e",
+    "tests/MultiPartStoreSchema/NativeBagServer.cs": "30dc8cf5993f872f85947e388649acb7e12e393d90ec626e6364c7d5905b5017",
+    "client/UI/NewMultiPartSourceBagView.cs": "aac2ff22d1fcafe226cbf1c212a5c98bc67b1a379267b0f7e22f3c1146bda6b1",
+    "client/Business/NewMultiPartBagController.cs": "85423bde0468a0d0c2e12d7920f8bb319a0aef4e1d56497d83cd2c8e479d44e0",
+    "client/Business/NewMultiPartSelectedClient.cs": "42751e9ca4fb63b047a2d6d0be4825de6cf10f43492ac97feb768ee812f601a1"
+  },
+  "nativeAssemblySha256": "5f842b3290bd9f9b4c297b6175ca3399c132f473c36c633befa181535e084570",
+  "sourcePrefabSha256": "ba11b856835d336ea154c713ab1ec99b2457acc345dc4f0beb4282e2d909f5ce",
+  "guardScriptSha256": "30bdf1313d7f0460100a000e0bde6880e315e80e3573aa6a571aa0684f614139",
+  "firstAttempt": "Probe compile failed on ambiguous Environment name before engine launch; System.Environment qualification fixed without changing guard."
+}

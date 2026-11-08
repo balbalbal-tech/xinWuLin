@@ -14,6 +14,7 @@ using XinWuLin.NewQuest1201;
 using XinWuLin.NewQuest1201.Persistence;
 using XinWuLin.All31ManualLevel.Persistence;
 using XinWuLin.All31SourceMonsters;
+if(args.Length==5&&args[0]=="--native-bag-server"){await NativeBagServer.Run(args[1],args[2],args[3],args[4]);return;}
 if(args.Length!=4)throw new ArgumentException("repository new-test-root old-schema13-fixture maps-directory");
 string config=Path.Combine(args[0],"config/new-configured-world"),work=Path.GetFullPath(args[1]);
 if(Directory.Exists(work))throw new InvalidDataException("fresh_test_root_required");Directory.CreateDirectory(work);

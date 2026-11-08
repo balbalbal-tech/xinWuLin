@@ -23,8 +23,8 @@ loopback TCP into actual selection authorization, map session and Store transact
 It tests close-during-prepare cancellation, retired panel callbacks, separate confirm,
 and conserved equip/unequip results. This is controller interaction verification,
 NOT a claim that native Godot button clicks, rendering/layout, screenshots, focus or
-asset loading were executed. Those remain required before enabling this view in the
-normal client entry. The view is not wired into NewConfiguredWorldMain or the lobby.
+asset loading were executed. The later ../MultiPartBagNative probe now verifies native mouse/button interaction;
+pixel appearance and normal client entry remain unverified. The view is not wired into NewConfiguredWorldMain or the lobby.
 
 Build with the unchanged120s/group1024/process768MiB guard:
 dotnet build tests/MultiPartBagUiCompile/Test.csproj -m:1
@@ -36,4 +36,5 @@ Branch dot/multipart-source-bag-ui-20261108 depends on client protocol638e413ab.
 Validation: actual UI/source-prefab build passed with0 warnings/0 errors in4.26s,
 group393816/process234392KiB peak, original guard unchanged. Actual controller/TCP/
 Store suite passed279 checks in15.29s, group733928/process554748KiB peak, no protection
-trigger. No native rendering or click run was performed.
+trigger. This original compilation run did not execute native input; the subsequent
+MultiPartBagNative fixture passed19 native checks and2 real Store/cold-reopen checks.

@@ -350,3 +350,8 @@ TCP integration or legacy-player migration. Frozen candidates untouched.
 Branch: dot/multipart-source-bag-ui-20261108, stacked on client protocol 638e413ab.
 Full Host/Client build and native UI were not run. The dedicated loopback route was
 verified; the existing complete player login/Host protocol was not.
+
+Native follow-up: ../MultiPartBagNative now verifies the actual optional original bag
+with Godot mouse events and a real directory/Store/TCP fixture (19 native +2 durable
+checks). Its --native-bag-server test mode bypasses the console suite only to serve
+that separate bounded fixture. No default entry or screenshot acceptance is claimed.
