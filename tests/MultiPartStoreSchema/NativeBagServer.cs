@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Net;
 using System.Net.Sockets;
 using System.Security.Cryptography;
@@ -17,20 +18,38 @@ internal static class NativeBagServer
   var catalog=NewConfiguredWorldCatalog.Load(Path.Combine(repository,"config/configured-world/maps.NEW168-170.v1.json"),maps,NewConfiguredWorldNavigationUse.IsolatedMap168And170PointRoadTest,true);
   var population=NewConfiguredPopulationCatalog.Load(Path.Combine(config,"population.packed.v1.json"),true);
   var factory=new NewMultiPartCharacterWorldRootFactory(catalog,25,Path.Combine(config,"quest1201-new-policy.v1.json"),Path.Combine(config,"all31-monster-registry.v1.json"),population.IdentitySha256,startup.NpcSource.IdentitySha256,startup);
-  string credential=Convert.ToHexString(RandomNumberGenerator.GetBytes(32)).ToLowerInvariant();string directoryPath=Path.Combine(fresh,"characters");
+  // Public fixture-only credential for the fresh disposable test directory, never a user credential.
+  string credential=new string('a',64);string directoryPath=Path.Combine(fresh,"characters");
   using(var directory=NewOrdinaryCharacterDirectory.CreateFresh(directoryPath,factory,credential))
   using(var stop=new CancellationTokenSource(TimeSpan.FromSeconds(90)))
   {
    var manager=directory.Authenticate(credential);var listing=directory.List(manager);_=directory.ConfirmCreate(manager,directory.PrepareCreate(manager,listing.Revision,Guid.NewGuid(),"控件测试",1));listing=directory.List(manager);var row=listing.Rows[0];
-   using var game=directory.OpenGameplay(manager,directory.Select(manager,listing.Revision,row.SlotId));var save=game.WorldSave;
+   async Task DeniedPrelude(bool beforeAuthentication)
+   {
+    var probeListener=new TcpListener(IPAddress.Loopback,0);probeListener.Start();
+    try
+    {
+     var accepting=probeListener.AcceptTcpClientAsync(stop.Token);using var requester=new TcpClient();await requester.ConnectAsync(IPAddress.Loopback,((IPEndPoint)probeListener.LocalEndpoint).Port,stop.Token);using var accepted=await accepting;
+     var admission=NewMultiPartLobbySelection.AcceptAsync(accepted.GetStream(),directory,stop.Token);
+     bool duplicateDenied=false;try{_=await NewMultiPartLobbySelection.AcceptAsync(accepted.GetStream(),directory,stop.Token);}catch(InvalidOperationException){duplicateDenied=true;}
+     if(!duplicateDenied)throw new InvalidDataException("native_duplicate_lobby_reader");
+     var request=beforeAuthentication?new NewCharacterLobbyRequest(1,NewOrdinaryCharacterLobbyProtocol.Mode,1,NewCharacterLobbyOperation.List,SessionId:Guid.NewGuid().ToString("N"),DirectoryId:listing.DirectoryId):new NewCharacterLobbyRequest(1,NewOrdinaryCharacterLobbyProtocol.Mode,1,NewCharacterLobbyOperation.Authenticate,Credential:new string('b',64));
+     await FrameCodec.WriteJsonAsync(requester.GetStream(),NewOrdinaryCharacterLobbyProtocol.Request,request,stop.Token);var reply=await FrameCodec.ReadAsync(requester.GetStream(),stop.Token);
+     if(reply?.Opcode!=NewOrdinaryCharacterLobbyProtocol.Result||NewOrdinaryCharacterLobbyProtocol.DecodeResult(reply.Payload).Accepted||await admission is not null)throw new InvalidDataException("native_auth_negative");
+     var after=directory.List(manager);if(after.DirectoryId!=listing.DirectoryId||after.Revision!=listing.Revision||!after.Rows.SequenceEqual(listing.Rows))throw new InvalidDataException("native_auth_mutated_directory");
+     Console.WriteLine(beforeAuthentication?"PASS actual_gate_rejects_preauth_list":"PASS actual_gate_rejects_wrong_credential");
+    }
+    finally{probeListener.Stop();}
+   }
+   await DeniedPrelude(true);await DeniedPrelude(false);Console.WriteLine("PASS actual_gate_rejects_second_reader");
    var listener=new TcpListener(IPAddress.Loopback,0);listener.Start();
    try
    {
-    using(var output=new StreamWriter(new FileStream(portFile,FileMode.CreateNew)))output.Write(((IPEndPoint)listener.LocalEndpoint).Port);
+    using(var output=new StreamWriter(new FileStream(portFile,FileMode.CreateNew)))output.Write(JsonSerializer.Serialize(new{Port=((IPEndPoint)listener.LocalEndpoint).Port,Identity=MultiPartEquipmentSessionFactory.IdentitySha256}));
     using var socket=await listener.AcceptTcpClientAsync(stop.Token);using var stream=socket.GetStream();
-    var authorization=new NewOrdinaryCharacterSelectionAuthorization(directory,manager,game,stream,listing,row);
-    // Test-only bootstrap transports the real lobby selection result; it is not a login shortcut.
-    await FrameCodec.WriteJsonAsync(stream,63127,new{Selection=authorization.Result,Identity=MultiPartEquipmentSessionFactory.IdentitySha256},stop.Token);
+    using var selected=await NewMultiPartLobbySelection.AcceptAsync(stream,directory,stop.Token)??throw new InvalidDataException("native_lobby_not_selected");
+    var save=selected.Game.WorldSave;var authorization=selected.Authorization;
+    Console.WriteLine("PASS actual_directory_auth_and_select_over_tcp");
     var gate=new object();TrustedCombatContext live=new(row.CharacterId,0,save.Aggregate.Read().Position,true);MapJournal? journal=null;WorldCombatCore? core=null;
     MapJournal Enter()
     {

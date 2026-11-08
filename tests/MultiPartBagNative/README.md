@@ -9,9 +9,12 @@ and asset hashes. No fake SourcePrefab, client state or authoritative Store is u
 A separate small .NET fixture reuses the actual Store, WorldSave, independent schema15
 character factory, real directory authentication/selection and map journal/core. It
 performs a trusted test-only weapon grant, then serves the real selected Join and
-movement TCP adapter. A test-only bootstrap passes the real lobby selection result;
-this is not activation of normal lobby selection or NPC reward rules. Credentials
-remain ephemeral in memory and are not read from or printed to token files.
+movement TCP adapter. The current probe sends actual Authenticate and Select frames to the explicit
+NewMultiPartLobbySelection component, which invokes the real Directory and creates
+the same-stream authorization. No selection-receipt bootstrap remains. A public
+fixture-only credential is used solely for a fresh disposable test directory;
+no user credential is read or printed. The port file contains only public port
+and session-policy identity. This does not activate the default Host or NPC grants.
 
 The Godot probe opens the original bag, checks actual native labels and enabled
 controls, and sends mouse motion/press/release events at measured native button
@@ -91,5 +94,35 @@ An initial probe attempted the next click while cancellation was still in flight
 the real UI correctly kept it disabled. The probe now awaits that server response
 before its next action. No guard limits or authorization gates changed.
 
-Normal lobby handoff/Main registration is still not automatic. The test-only
-bootstrap still supplies the genuine selection receipt as documented above.
+Normal lobby handoff/Main registration is still not automatic. The subsequent authenticated-selection stage below removes the test-only
+selection bootstrap and exercises the real Directory over TCP.
+
+
+## Actual authenticated selection stage
+
+The production `NewMultiPartLobbySelection.AcceptAsync` is an explicit, bounded,
+existing-character schema15 entry. It decodes the existing lobby protocol, checks
+strict request sequence/session/directory scope, authenticates through the real
+Directory, and opens the real selected root before issuing an unforgeable
+same-stream SelectionAuthorization. A weak one-shot stream claim prevents two
+lobby readers. The returned selection owns the root lifetime; the caller then
+supplies its authenticated map lifecycle to the existing equipment route.
+
+The current native probe now uses real lobby WireClient Authenticate/Select and
+JoinLobbyDispatchedAsync on its single GameConnection reader. The fixture creates
+one actual named character before listening; the client cannot create one via
+this bounded entry. The server's trusted test-only weapon grant remains explicit
+and is not exposed as a player request or claimed to be an original NPC reward.
+
+35 native checks and 6 service checks pass, including pre-auth List rejection,
+wrong credential rejection, second-reader rejection, real authentication/selection,
+two atomic moves preserving one instance, and actual cold Store reopening.
+Both changed source closures compiled with zero warnings/errors. First attempt
+missed the test file's System.Text.Json import and stopped at compile time; the
+import was fixed and the unchanged guard run passed (17.3 seconds).
+
+Creation, selection-retirement recovery, ordinary default Host startup, ordinary
+GameUi mounting, and schema16 are intentionally not enabled here. Unsupported
+recovery authentication is rejected without fabricating a retirement proof;
+creation is rejected before mutation. The gateway only accepts actual schema15
+roots; old saves are not migrated or rewritten into a different profile.

@@ -2,29 +2,34 @@
   "kind": "isolated-real-Godot-controls-and-real-Store-TCP",
   "defaultEntryEnabled": false,
   "pixelScreenshotVerified": false,
-  "nativeChecks": 34,
-  "serverChecks": 2,
+  "nativeChecks": 35,
+  "serverChecks": 6,
   "guard": {
     "exit": 0,
     "bounded_failure": null,
-    "elapsed_seconds": 11.03,
-    "peak_group_rss_kib": 804220,
-    "peak_process_rss_kib": 506376
+    "elapsed_seconds": 17.3,
+    "peak_group_rss_kib": 915160,
+    "peak_process_rss_kib": 566176
   },
   "sourceHashes": {
-    "tests/MultiPartBagNative/Probe.cs": "fa55ab19875531326991c8e812af3587ec7ba6e55f726f186af4cb3e2fe4be6c",
-    "tests/MultiPartStoreSchema/NativeBagServer.cs": "30dc8cf5993f872f85947e388649acb7e12e393d90ec626e6364c7d5905b5017",
+    "tests/MultiPartBagNative/Probe.cs": "9add7498ad51288ce69eb593ffce2f6ef90b13777539a75b7583f5eb728dc1f8",
+    "tests/MultiPartStoreSchema/NativeBagServer.cs": "d79928488123d85fd763b2180dfd79ea58f53e837bdb908cba57c1fbc50b7ea2",
     "client/UI/NewMultiPartSourceBagView.cs": "aac2ff22d1fcafe226cbf1c212a5c98bc67b1a379267b0f7e22f3c1146bda6b1",
     "client/Business/NewMultiPartBagController.cs": "85423bde0468a0d0c2e12d7920f8bb319a0aef4e1d56497d83cd2c8e479d44e0",
     "client/Business/NewMultiPartSelectedClient.cs": "cbef8c5a1ce4d86eb71c2c34480fd28a5c0a58af21778d4b9bcf1d7d43e47540",
     "client/UI/NewMultiPartBagEntry.cs": "aae18b338ff4df047c3b7d10575710feded5fa9e50a27ab0511bcb43f1b3b5f3",
-    "client/Business/NewMultiPartSelectedClient.Dispatched.cs": "ff41c544657ec28d6c2adf67d38349ba6139c8ca0a97564e81d04101f173eb4d",
-    "client/Business/NewMultiPartConnectionDispatch.cs": "435b9c01e2dd54739f1be15d26545354c3ac8d9e1186b5a66c0a669ec7fe24ff",
+    "client/Business/NewMultiPartSelectedClient.Dispatched.cs": "60f627288425ca4e40b8edf0bb0fae397be2542386e91f4ae167358f90e97389",
+    "client/Business/NewMultiPartConnectionDispatch.cs": "b7e623cef31a016fc7aa95e2b69624ad4457a8ce73f77f940d116914d668206d",
     "client/Networking/GameConnection.cs": "43d892a7baf3608482150ce0999badccd3df6048e83ea2cc0e041fd47313166c",
     "client/Networking/ConnectionMultiPartFence.cs": "e1877f084a771da7e60962bafd91da45b2c9d467d2ef8212e382ab6c04d13596",
-    "client/Networking/ConnectionReceiveDispatcher.cs": "b444e3e19f64e683b6a84285ac026dbc7d7f2c73360bc926516ea7cc3e80d917"
+    "client/Networking/ConnectionReceiveDispatcher.cs": "b444e3e19f64e683b6a84285ac026dbc7d7f2c73360bc926516ea7cc3e80d917",
+    "client/Business/NewMultiPartSelectedClient.Lobby.cs": "c91b77d98b952b29dc7fa666b54ff05554e10827c2fc5b97d13ed3b6a4976b27",
+    "client/Business/New_NamedLobbyWireClient.cs": "bf5203cfea1aad1a060955ad4b2fdcd56c21e75daac5a46dd81088c87a08bedb",
+    "client/Business/New_NamedLobbyWireClient.MultiPart.cs": "9f17492efa3361df2abd9ab95f6c0f94e28a71a362b0f75b700cdbce0157796f",
+    "client/Business/New_NamedLobbyClientState.cs": "c87f55f06a3362b4e5150568ece46993eedd8fbd1db1443990863664d1a29e3e",
+    "server-business/Online/CharacterDirectory/NewMultiPartLobbySelection.cs": "37e0f5e116242219c8ea9ed1cfb54d519afac7ea17673dd5d1aa4b6cc8dfbeb5"
   },
-  "nativeAssemblySha256": "10a9d841177ef0f73789794283892ab37cc234f760de7c1fc1bd33319da9a77f",
+  "nativeAssemblySha256": "b958934d29974683d4614f398daa31b4f6f6ad7d3f5afac4c9664f2ac63a41f0",
   "sourcePrefabSha256": "ba11b856835d336ea154c713ab1ec99b2457acc345dc4f0beb4282e2d909f5ce",
   "guardScriptSha256": "30bdf1313d7f0460100a000e0bde6880e315e80e3573aa6a571aa0684f614139",
   "logicalViewport": [
@@ -39,6 +44,12 @@
   "clientTransport": "actual GameConnection sole ReadLoop and ConnectionReceiveDispatcher",
   "streamRegressionChecks": 279,
   "priorAttemptsThisSlice": [
-    "First single-reader probe clicked while cancellation reply was still pending; UI correctly disabled action. Added wait for cancellation completion, no production gating or guard change."
-  ]
+    "Missing System.Text.Json using in test server caused compile failure before native runtime. Fixed import and passed unchanged guard."
+  ],
+  "selectionBootstrapUsed": false,
+  "actualDirectoryAuthAndSelect": true,
+  "defaultHostEnabled": false,
+  "creationViaGateway": false,
+  "selectionRecoveryViaGateway": false,
+  "schema16Enabled": false
 }
