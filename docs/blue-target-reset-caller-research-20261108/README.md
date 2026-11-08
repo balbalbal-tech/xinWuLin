@@ -30,3 +30,9 @@ Earlier check logs are retained as historical observations. `resume-*` records t
 ## Next useful step
 
 Resolve the independent BlueSharedAi project dependency, then compose the recovered script target writer with periodic cleanup and target selection using one persistent owner, without fabricating a live VM binding.
+
+## NEW same-owner script/maintenance composition
+
+The final fixture now keeps the very same `BlueTargetPriority` instance through the script wrapper reset, script insertion, skipped 359-frame gate, retained target at frame 360, expiry at frame 540, script refill at frame 541, missing-target cleanup at frame 720, and final script reset. Fourteen additional checks verify identity, selection and retained adjustment/timestamp semantics at each boundary. These are synthetic adapter composition checks, not live Lua/Host scheduling or original runtime evidence. No production component was changed for this extension.
+
+The full script fixture passes 393 checks under the unchanged shared lock and 120s/1024MiB/768MiB guard; `guarded-lifecycle.txt.result.json` records the exact invocation and resource results. The separate BlueSharedAi fixture's missing parser reference has since been repaired and its 50 checks passed; see its dependency-maintenance report. This resolves only the previously documented compile blocker, not the full-game validation gap.
