@@ -2736,3 +2736,16 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - [71f098 RangeDamageReduce](feature-gaps/damage-equipped-object-20261108/71f098.asm)生产E1，[71f104 RangeDamageIncrease](feature-gaps/damage-equipped-object-20261108/71f104.asm)生产E2，[720150 AddWeaponDamageV](feature-gaps/damage-equipped-object-20261108/720150.asm)生产90，[7201bc ExertDamagePointP](feature-gaps/damage-equipped-object-20261108/7201bc.asm)生产91。四者mode0均调用60abe0(index,value,mode1)，非零mode先32位neg(value)再加写，无正数门、百分比夹限或写后修正。它们证明业务写入方式，不证明效果注册和值装载已接入NPC。
 
 差距结论：这一段不能用“有武器就加伤害”的临时规则冒充原版。有限恢复可明确分离保存的两个属性、实时对象查询、两次类型读取及后续属性读取；未知容器或实际owner前置仍须停止，不能假定无装备来跳过全部调用。已同步技能路线，尚未宣布装备链或695最终伤害闭合。
+
+## 160. 装备格查询会拒绝相邻重复ID，不能以二维数组直接取值替代（静态取证）
+
+本批核验[74401a与76997c两个完整FDE、358字节](feature-gaps/equipment-grid-anchor-20261108/SOURCE_PINS.json)。新导出[74401a全部221字节](feature-gaps/equipment-grid-anchor-20261108/74401a.asm)，复核第159节137字节调用者，补上技能装备金额门的实际容器读取语义。未执行原GS。
+
+- 74401a(this,x,y)首先检查this+0的格数据指针，空返回-1。然后依次signed验证x>=0、x<this+C、y>=0、y<this+10；失败返回-1。不是缺项一律0，也没有读取目标格后再检查坐标。
+- 有效坐标计算DWORD线性索引i=wrap32(width×y+x)，将i sign-extend后乘4定位数据。先读cell，signed<=0返回0；正数时重新读同cell存为ID。两次读在可变容器模型里不能无条件合成一次。原算式没有分配长度或整数溢出校验，有限恢复若新增安全域须明示，不得伪称原代码已有。
+- 保存ID后，若i>0就读线性前一格data[i-1]；等于ID立即返回-1。这里仅检查i>0，**没有x>0门**，因此x==0且不是首行时也会读上一行末格。不能按通常二维左邻居逻辑擅自加x>0条件。
+- 前一格不相等（或i<=0）后，再判断i>=width；满足才读data[i-width]，等于ID亦返回-1。不相等才返回保存ID。这是先前一线性格、再上一行同列的重复占格排除，不是搜索后续格、取最小ID或去重后随便返回一个值。
+- 76997c在receiver实际调用中传this=owner+3A8，内部以this+68为网格调用74401a(grid,0,2)。因此正常非溢出width>0,height>2时i=2×width；仍会检查前一行末格与前一行首格是否同ID。不能用“武器槽2”直接映射到固定item数组下标来替代这个真实查找。
+- 返回的格ID只有signed>0才用于this+2A0+20×ID+8查询，并且该DWORD必须signed>0，重新读回后才成为上游item manager查询的键。74401a返回-1与0在此调用者都变成0，然而它们在格读取器本身是不同结果；有限组件应保留边界而非全局合并。
+
+差距结论：目前可恢复显式已持有有效网格→锚点ID→条目值的只读组合，但真实网格填充、20字节条目生产、生命周期与item manager有效性仍未闭合。新增安全域不得把错误网格默认当空，正常失败也不能自动创建物品。已共享技能路线，无背包功能修改或Host运行。

@@ -1,0 +1,23 @@
+{
+  "scope": "Grid anchor lookup used by equipped-object query; no owner registration or real inventory contents",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x74401a",
+      "end_exclusive": "0x7440f7",
+      "bytes": 221,
+      "sha256": "dc840fbf612f1be20e7ab955f482343c4b7c3898cf3228e27b0ec5c93716d8aa",
+      "fde_verified": true,
+      "evidence": "../equipment-grid-anchor-20261108/74401a.asm"
+    },
+    {
+      "entry": "0x76997c",
+      "end_exclusive": "0x769a05",
+      "bytes": 137,
+      "sha256": "94ad0bd306ec869752c29206eaa3743a0899c10a7ad3709b38b20ab3761a8dd0",
+      "fde_verified": true,
+      "evidence": "../damage-equipped-object-20261108/76997c.asm"
+    }
+  ],
+  "status": "PASS"
+}
