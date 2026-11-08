@@ -15,6 +15,21 @@ public sealed partial class MissileCreationSlice
     private readonly int world;
     private bool faulted;
     private readonly List<CreationCheckpoint> checkpoints=[];
+    // NEW finite entry for the successful fresh index initialization slice of69540a.
+    // Images are still observed free bodies; this does not implement native construction.
+    public static MissileCreationSlice FromFreshIndexInitialization(int worldId,byte[][] observedFreeBodies)
+    {
+        var initialized=MissileIndexOrder.CreateFresh(observedFreeBodies.Length);
+        var owner=new MissileCreationSlice(worldId,initialized.CopyOrder(),observedFreeBodies);
+        for(int i=owner.bodies.Length-1;i>0;i--)Write(owner.bodies[i],0x110,i);
+        return owner;
+    }
+    // NEW safety restriction: do not reset a pool containing live objects.
+    public void ResetQuiescentIndexCount()
+    {
+        RequireLive();if(indices.ActiveCount!=0)throw new InvalidOperationException("Release every held object before reset");
+        indices.ResetCountOnly();
+    }
     public CreationCheckpoint[] CopyCheckpoints()=>checkpoints.ToArray();
     public MissileCreationSlice(int worldId,int[] observedPermutation,byte[][] observedFreeBodies)
     {

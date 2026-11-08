@@ -17,6 +17,14 @@ public sealed class MissileIndexOrder
         for(int i=0;i<order.Length;i++)reverse[order[i]]=i;
         ActiveCount=activeCount;
     }
+    // f60fc2 changed-capacity successful allocation branch, limited to a fresh owner.
+    public static MissileIndexOrder CreateFresh(int capacity)
+    {
+        if(capacity<1||capacity>65536)throw new ArgumentOutOfRangeException(nameof(capacity));
+        return new(Enumerable.Range(0,capacity).ToArray(),0);
+    }
+    // f61318, also used by f60fc2 when capacity is unchanged. No permutation rewrite.
+    public void ResetCountOnly()=>ActiveCount=0;
     // f61386: any nonzero argument increments count; 69ba00 uses zero (peek only).
     public int ReadNext(int consumeArgument=0)
     {
