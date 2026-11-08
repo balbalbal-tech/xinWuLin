@@ -4,7 +4,7 @@ using Jianxia2.Shared;
 using Jianxia2.Shared.ConfiguredWorld;
 namespace Jianxia2.Client.Business;
 // One receive gate for both negotiated handlers. This first client slice only
-// exposes task inspection/cancel/contact and movement; no automatic ACK/reward.
+// exposes explicit v7 actions and movement; it never automatically ACKs or rewards.
 internal sealed class NewRebindUnifiedSelectedClient:IDisposable
 {
  const string MovementMode="NEW-rebind-explicit-source-movement-v1";
@@ -12,7 +12,7 @@ internal sealed class NewRebindUnifiedSelectedClient:IDisposable
  const string TaskMode="NEW-rebind-guide1267-1269-explicit-restore-v7";
  internal sealed record Observation(object Owner,long Sequence,long StoreRevision,string RootSha256);
  static readonly ConditionalWeakTable<Stream,object> readers=new();readonly SslStream stream;readonly Func<bool> active;readonly SemaphoreSlim serial=new(1,1);
- readonly string taskIdentity,taskNonce,moveIdentity,moveNonce;readonly NewRebindMovementState scope;Observation current;long sequence,worldRevision;int closed;
+ readonly string taskIdentity,taskNonce,moveIdentity,moveNonce;readonly NewRebindMovementState scope;Observation current;long sequence,worldRevision;int closed;NewRebindGuidePage[] pages=[];
  NewRebindUnifiedSelectedClient(SslStream stream,Func<bool> active,NewRebindGuideReply task,NewRebindMovementReply move)
  {this.stream=stream;this.active=active;taskIdentity=task.SessionIdentity;taskNonce=task.Nonce;moveIdentity=move.Identity;moveNonce=move.Nonce;scope=move.State!;worldRevision=scope.WorldRevision;current=new(this,0,scope.StoreRevision,scope.RootSha256);}
  internal static async Task<NewRebindUnifiedSelectedClient> OpenAsync(SslStream stream,string unifiedIdentity,string taskIdentity,string movementIdentity,string selectionId,Func<bool> active,CancellationToken stop)
@@ -29,20 +29,43 @@ internal sealed class NewRebindUnifiedSelectedClient:IDisposable
   catch{stream.Dispose();throw;}
  }
  internal Observation Current{get{Require();return current;}}
- internal async Task<NewRebindGuideReply> TaskAsync(Observation expected,NewRebindGuideOperation operation,long entity,CancellationToken stop)
+ internal async Task<NewRebindGuideReply> TaskAsync(Observation expected,NewRebindGuideOperation operation,long entity,CancellationToken stop,int pageIndex=0)
  {
-  if(operation is not(NewRebindGuideOperation.InspectTasks or NewRebindGuideOperation.Cancel or NewRebindGuideOperation.Begin1267))throw new InvalidOperationException("unified_task_client_action_not_exposed");
+  if(operation is <NewRebindGuideOperation.Begin1267 or >NewRebindGuideOperation.Restore)throw new InvalidOperationException("unified_task_client_action_not_exposed");
   await serial.WaitAsync(stop);
   try
   {
-   Require(expected);long id=checked(++sequence);var r=new NewRebindGuideRequest(TaskVersion,TaskMode,taskIdentity,taskNonce,id,operation,current.StoreRevision,current.RootSha256,entity,0,0,0,"");
+   Require(expected);var before=current;
+   bool contact=operation is NewRebindGuideOperation.Begin1267 or NewRebindGuideOperation.Begin1268 or NewRebindGuideOperation.Begin1269 or NewRebindGuideOperation.BeginSubmit1267 or NewRebindGuideOperation.BeginSubmit1268 or NewRebindGuideOperation.BeginSubmit1269;
+   if(contact?entity<=0:entity!=0)throw new InvalidIntentException();
+   NewRebindGuidePage? page=null;
+   if(operation==NewRebindGuideOperation.Acknowledge){if(pageIndex<0||pageIndex>=pages.Length)throw new InvalidIntentException();page=pages[pageIndex];}
+   else if(pageIndex!=0)throw new InvalidIntentException();
+   long id=checked(++sequence);var r=new NewRebindGuideRequest(TaskVersion,TaskMode,taskIdentity,taskNonce,id,operation,current.StoreRevision,current.RootSha256,entity,pageIndex,page?.Group??0,page?.Dialogue??0,page?.TextSha256??"");
    var packet=await Exchange(NewRebindGuideProtocol.RequestOpcode,NewRebindGuideProtocol.Encode(r),stop);if(packet.Opcode!=NewRebindGuideProtocol.ReplyOpcode)throw new InvalidDataException("unified_task_reply_opcode");var reply=NewRebindGuideProtocol.DecodeReply(packet.Payload);
    if(reply.Version!=TaskVersion||reply.Mode!=TaskMode||reply.SessionIdentity!=taskIdentity||reply.Nonce!=taskNonce||reply.RequestId!=id)throw new InvalidDataException("unified_task_reply_scope");
    if(reply.Code==NewRebindGuideCode.OutcomeUnknown){Dispose();return reply;}
-   var code=operation==NewRebindGuideOperation.InspectTasks?NewRebindGuideCode.TaskState:operation==NewRebindGuideOperation.Cancel?NewRebindGuideCode.Cancelled:NewRebindGuideCode.Pages;
-   if(reply.Code!=code&&reply.Code!=NewRebindGuideCode.Rejected)throw new InvalidDataException("unified_task_reply_action");Adopt(id,reply.StoreRevision,reply.RootSha256);return reply;
+   var code=operation switch{
+    NewRebindGuideOperation.InspectTasks=>NewRebindGuideCode.TaskState,
+    NewRebindGuideOperation.Cancel=>NewRebindGuideCode.Cancelled,
+    NewRebindGuideOperation.Restore=>NewRebindGuideCode.Restored,
+    NewRebindGuideOperation.Acknowledge=>NewRebindGuideCode.Acknowledged,
+    NewRebindGuideOperation.Begin1267 or NewRebindGuideOperation.Begin1268 or NewRebindGuideOperation.Begin1269=>NewRebindGuideCode.Pages,
+    NewRebindGuideOperation.Accept1267 or NewRebindGuideOperation.Accept1268 or NewRebindGuideOperation.Accept1269=>NewRebindGuideCode.Applied,
+    NewRebindGuideOperation.Visit1267 or NewRebindGuideOperation.Visit1268 or NewRebindGuideOperation.Visit1269=>NewRebindGuideCode.Visited,
+    NewRebindGuideOperation.BeginSubmit1267 or NewRebindGuideOperation.BeginSubmit1268 or NewRebindGuideOperation.BeginSubmit1269=>NewRebindGuideCode.SubmitReady,
+    NewRebindGuideOperation.Submit1267 or NewRebindGuideOperation.Submit1268 or NewRebindGuideOperation.Submit1269=>NewRebindGuideCode.Submitted,
+    _=>throw new InvalidDataException("unified_task_operation")};
+   if(reply.Code!=code&&reply.Code!=NewRebindGuideCode.Rejected)throw new InvalidDataException("unified_task_reply_action");
+   if(reply.Code==NewRebindGuideCode.Pages){if(reply.Pages.Length!=(operation switch{NewRebindGuideOperation.Begin1267=>4,NewRebindGuideOperation.Begin1268=>2,NewRebindGuideOperation.Begin1269=>1,_=>0})||reply.Pages.Any(p=>Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(p.Text))).ToLowerInvariant()!=p.TextSha256))throw new InvalidDataException("unified_source_pages");}
+   else if(reply.Pages.Length!=0)throw new InvalidDataException("unified_unexpected_pages");
+   if(reply.Code==NewRebindGuideCode.Submitted&&reply.StoreRevision<=before.StoreRevision)throw new InvalidDataException("unified_submit_without_commit");
+   if(reply.Code==NewRebindGuideCode.Restored&&(reply.StoreRevision!=checked(before.StoreRevision+1)||reply.RootSha256==before.RootSha256))throw new InvalidDataException("unified_restore_without_single_commit");
+   if(reply.Code==NewRebindGuideCode.Pages)pages=reply.Pages.ToArray();
+   else if(contact||operation is NewRebindGuideOperation.Cancel or NewRebindGuideOperation.Restore or NewRebindGuideOperation.Accept1267 or NewRebindGuideOperation.Accept1268 or NewRebindGuideOperation.Accept1269)pages=[];
+   Adopt(id,reply.StoreRevision,reply.RootSha256);return reply;
   }
-  catch(StaleIntentException){throw;}catch{Dispose();throw;}finally{serial.Release();}
+  catch(StaleIntentException){throw;}catch(InvalidIntentException){throw;}catch{Dispose();throw;}finally{serial.Release();}
  }
  internal async Task<NewRebindMovementReply> MoveAsync(Observation expected,NewRebindMovementOperation operation,double x,double z,CancellationToken stop)
  {
@@ -54,7 +77,7 @@ internal sealed class NewRebindUnifiedSelectedClient:IDisposable
    if(reply.Version!=1||reply.Mode!=MovementMode||reply.Identity!=moveIdentity||reply.Nonce!=moveNonce||reply.RequestId!=id)throw new InvalidDataException("unified_move_reply_scope");if(reply.Code==NewRebindMovementCode.OutcomeUnknown){Dispose();return reply;}
    var s=reply.State!;if(s.CharacterId!=scope.CharacterId||s.Connection!=scope.Connection||s.Map!=scope.Map||s.Epoch!=scope.Epoch||s.WorldRevision<worldRevision)throw new InvalidDataException("unified_move_owner");
    bool valid=reply.Code==NewRebindMovementCode.Rejected||(operation switch{NewRebindMovementOperation.Destination=>reply.Code==NewRebindMovementCode.Planned,NewRebindMovementOperation.Advance=>reply.Code is NewRebindMovementCode.Advanced or NewRebindMovementCode.State,NewRebindMovementOperation.Stop=>reply.Code==NewRebindMovementCode.Stopped,NewRebindMovementOperation.Read=>reply.Code==NewRebindMovementCode.State,_=>false});
-   if(!valid||reply.Code==NewRebindMovementCode.Advanced&&(s.StoreRevision<=current.StoreRevision||s.WorldRevision<=worldRevision))throw new InvalidDataException("unified_move_reply_action");Adopt(id,s.StoreRevision,s.RootSha256);worldRevision=s.WorldRevision;return reply;
+   if(!valid||reply.Code==NewRebindMovementCode.Advanced&&(s.StoreRevision<=current.StoreRevision||s.WorldRevision<=worldRevision))throw new InvalidDataException("unified_move_reply_action");pages=[];Adopt(id,s.StoreRevision,s.RootSha256);worldRevision=s.WorldRevision;return reply;
   }
   catch(StaleIntentException){throw;}catch{Dispose();throw;}finally{serial.Release();}
  }
@@ -64,6 +87,7 @@ internal sealed class NewRebindUnifiedSelectedClient:IDisposable
  void Require(){ObjectDisposedException.ThrowIf(Volatile.Read(ref closed)!=0,this);if(!active())throw new InvalidOperationException("unified_owner_retired");}
  void Require(Observation expected){Require();if(!ReferenceEquals(expected,current)||!ReferenceEquals(expected.Owner,this))throw new StaleIntentException();}
  static CancellationTokenSource Deadline(CancellationToken stop){var c=CancellationTokenSource.CreateLinkedTokenSource(stop);c.CancelAfter(TimeSpan.FromSeconds(15));return c;}
+ internal sealed class InvalidIntentException:InvalidOperationException{internal InvalidIntentException():base("unified_invalid_intent_not_sent"){} }
  internal sealed class StaleIntentException:InvalidOperationException{internal StaleIntentException():base("unified_stale_intent_not_sent"){} }
  public void Dispose(){if(Interlocked.Exchange(ref closed,1)==0)stream.Dispose();}
 }
