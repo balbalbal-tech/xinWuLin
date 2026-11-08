@@ -1,0 +1,19 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.01,
+  "peak_group_rss_kib": 301132,
+  "peak_process_rss_kib": 158288,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/MutexViewClear/MutexViewClear.csproj",
+    "-c",
+    "Release",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false",
+    "--",
+    "docs/mutex-view-clear-20261108/view-slot-ids.bin"
+  ]
+}
