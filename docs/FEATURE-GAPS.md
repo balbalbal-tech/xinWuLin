@@ -1709,3 +1709,23 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 伤害路线目前的有限HP桶写入也不能直接跳到死亡：已固定5c5d52在5cca0b后继续读取属性F3并进行其它条件处理。这里没有完成整条死亡/怪物反应链，不应在SkillAdjust或HPwriter尾部自行宣告原版死亡事件发生。
 
 [来源pin](feature-gaps/modifier-effect-dispatch-20261108/SOURCE_PINS.json)重新核验完整4819字节FDE；已将实际handler参数传递边界同步技能路线。没有运行原GS、修改NPC注册或把明确到达地址切片标为完整运行接入。
+
+## 84. SkillAdjust撤销来自效果移除分发，先撤销再摘链
+
+### FG-MODREMOVE-001：真实移除分发把模式设为1，不以负ID或负值替代
+
+完整 [710bfe](feature-gaps/modifier-effect-removal-20261108/710bfe.asm) 在目标NPC非空时设置调用上下文，再按8字节效果项循环。项首有符号WORD须在1..0x281内，处理器非空才继续；710d49读取effect+4。710e4e传目标NPC，710e52传上述值，710e55固定ecx=1，710e5d调用成员处理器。结合546的SkillAdjust绑定，该值仍为修正配置ID，mode1使cc2a18走cc230c减量/引用计数路径。不能使用负ID模拟移除，也不能简单删除整项而绕过同ID的其他累计来源。
+
+该函数在有效项调用前还用60abe0写属性12B；handler调用后继续循环并执行尾部逻辑。本批固定移除分发及参数，不把它等同一个无副作用的map.Remove。
+
+### FG-MODREMOVE-002：持有效果+36控制是否反向应用，清标志发生在调用前
+
+完整 [60c60c](feature-gaps/modifier-effect-removal-20261108/60c60c.asm) 遍历指定链表，具有效果ID/技能映射等匹配条件及额外通知处理，不是无条件清空列表。到达被选中项清理尾段时，60c907先调用60eb36；随后检查effect.byte+36，仅非零才先写0，再将effect+3C作为效果数组、signed byte+34作为数量、+18/+38作为上下文，目标取owner+ A90，在60c982调用710bfe。
+
+因此+36为0的项不执行这次反向效果分发；不能凭链表成员身份假定已经应用，也不能为了方便总是撤销。该调用之前还有匹配和状态操作，本批没有将它们省略后冒称完整原函数恢复。
+
+### FG-MODREMOVE-003：撤销在save-next、unlink和虚清理之前
+
+60c982正常返回后，60c98e通过4f230c保存下一节点，60c99e通过4f2344摘链，再调用当前对象vslot8；随后用已保存next继续遍历。+36清零、撤销分发、save-next、unlink、虚清理的次序不可互换。仅将节点从列表移除不证明SkillAdjust累计已经撤销；也不能把虚清理替换为自行猜测的原对象析构实现。
+
+[来源pin](feature-gaps/modifier-effect-removal-20261108/SOURCE_PINS.json)核实两个完整FDE共1814字节。已把真实撤销调用点与顺序同步技能路线。实际效果获得准入、全部清理依赖和死亡/怪物反应仍未闭合，本批无运行接入。
