@@ -1115,3 +1115,21 @@ Add的+1F7C写入不能类推为Remove也会写；本次Remove完整函数没有
 后续接入应先证明同一真实region owner、对象身份和实际生命周期路径，并继续区分普通Ready、完整创建和移动。不能借本批静态证据重新执行冻结构造/追击入口，也不能把独立overlay组件或shadow移动结果注册为第二份权威占用。若限定有限类型或加入事务/一致性门，应明确为NEW边界而非声称原调用链已有这些保证。
 
 [两函数来源pin](feature-gaps/npc-occupancy-lifecycle-20261108/SOURCE_PINS.json) 共4173字节逐字节匹配原ELF与完整FDE。只读静态对照，无原GS执行、运行接入、构建或NPC创建；已与技能路线共享。
+
+## 第五十三批：移动返回0仍可能恢复坐标并再次生产占用
+
+### FG-MOVERESTORE-001：缺邻区路径不是无副作用拒绝
+
+继续核验完整 [5ffd94](reverse/gs-ai/phase2/payload/evidence/5ffd94.asm)：6001cb检查X处理后的region为负时跳600346；那里只比较region是否精确为-1。等于-1才从局部保存值恢复+7C、+80、+84、+8C、+90，即region、格坐标和两个offset，然后按解析根+15C的kind4=>mode2、其余mode0，于600405调用Add，60040a返回0。不应把该分支扩展成所有负数都恢复，也不能给原函数补出不存在的通用非法region保护。
+
+这个恢复没有还原整个对象。此前5ffeb1调用6005ae写方向，保存旧region/位置发生在其后；该恢复段仅上述五个字段写回。Add返回值也被随后明确写eax=0覆盖。因此“动作结果0”不等于“没有更新方向或占用”，更不是可以任意重放请求的幂等保证。
+
+### FG-MOVERESTORE-002：正常路径的flag门不能搬到恢复Add
+
+新保留的 [5d6ebe](feature-gaps/npc-move-restore-20261108/5d6ebe.asm) 是精确的DWORD +138按传入mask执行AND并返回原结果，不归一化为1。移动前后调用以0x400检测是否为零；其含义不能从函数名猜成通用可移动性。
+
+正常旧格Remove与新格Add各有一次这个门，但600356至600405的恢复路径没有再调用5d6ebe，也不以旧Remove返回值为条件。移植时若加“只在确实Remove成功后补Add”的一致性保护，应明确是NEW策略而非原分支复刻。仅凭这一静态路径，不足以断言实际世界必然能触发占用泄漏或证明哪种输入可达；原前置探测、有效region关系与对象生命周期仍需共同取证。
+
+固定基线 [FiniteWalkStep](../server/GS/WalkStep/FiniteWalkStep.cs) 在越出本region格范围时报告Unsupported，不执行这一跨区恢复尾部。这是明确的有限域，不应为了给飞弹提供“动态占用”而把其shadow结果或上述缺邻区恢复推断当真实现场更新。
+
+[两函数来源pin](feature-gaps/npc-move-restore-20261108/SOURCE_PINS.json) 共2077字节匹配原ELF与完整FDE。无原GS执行、运行链修改或构建；本批与技能路线共享，冻结入口保持不动。

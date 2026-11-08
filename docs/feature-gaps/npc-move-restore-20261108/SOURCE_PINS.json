@@ -1,0 +1,26 @@
+{
+  "scope": "Static missing-neighbor coordinate restore and unconditional restore-Add branch; no live movement or GS execution",
+  "source_provenance": "../missile-region-20261108/SOURCE_PINS.json",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x5d6ebe",
+      "end_exclusive": "0x5d6eda",
+      "file_offset": "0x1d6ebe",
+      "bytes": 28,
+      "sha256": "6b7f2092b6de3586f1a847e3c2f72f8d7b167f7758b9698cb025c9b735786ea4",
+      "fde_verified": true,
+      "evidence": "docs/feature-gaps/npc-move-restore-20261108/5d6ebe.asm"
+    },
+    {
+      "entry": "0x5ffd94",
+      "end_exclusive": "0x600595",
+      "file_offset": "0x1ffd94",
+      "bytes": 2049,
+      "sha256": "9438c9d0000a01e0a6be05cc3536b91c73cfd1ce8979284127d68e8a5519b688",
+      "fde_verified": true,
+      "evidence": "docs/reverse/gs-ai/phase2/payload/evidence/5ffd94.asm"
+    }
+  ],
+  "status": "PASS"
+}
