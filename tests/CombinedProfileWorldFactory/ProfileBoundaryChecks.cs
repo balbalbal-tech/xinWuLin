@@ -53,6 +53,30 @@ internal static class ProfileBoundaryChecks
   using(var game=factory.Open(root16,creation))Check(game.WorldSave.Aggregate.IsCombinedGuideEquipmentProfile&&game.Descriptor==descriptor,"actual16_factory_still_works");
   Reject(()=>{using var wrong=FreshCombatQuestStore.OpenCombinedGuideRebinding(Path.Combine(root16,"aggregate"),policy,registry,normal,reviewed,creation);},"18_store_open_rejects16");
   using(var game=factory.Open(root16,creation))Check(game.WorldSave.Aggregate.Read().MultiEquipment is{Instance:null,Revision:0},"failed18_open_preserves16_empty_equipment");
+  var reader=new CombinedRebindReadSessionFactory(policy,registry,normal,reviewed);
+  Check(CombinedRebindReadSessionFactory.IdentitySha256!=CombinedProfileSessionIdentity.IdentitySha256,"read18_identity_is_not16_session");
+  foreach(int career in new[]{1,2,3})
+  {
+   var selected=OrdinaryGenericFreshCreationPolicy.CreateNamedCareersV2("只读角色"+career,career);
+   string path=Path.Combine(fresh,"read18-"+career);
+   var session=reader.Create(path,NewConfiguredQuest1201Save.Stored(catalog.Entry(25)),selected);
+   var first=session.Read();
+   Check(first.Career==career&&first.Name==selected.Name&&first.StoreRevision==0&&first.TotalExperience==0&&!first.EquipmentEnabled,"fresh_read18_identity_no_equipment_"+career);
+   Reject(()=>reader.Create(path,NewConfiguredQuest1201Save.Stored(catalog.Entry(25)),selected),"cannot_overwrite_read18_"+career);
+   Reject(()=>{using var competing=reader.Open(path,selected);},"read18_exclusive_root_"+career);
+   session.Dispose();session.Dispose();
+   Reject(()=>session.Read(),"closed_read18_revoked_"+career);
+   var wrongName=OrdinaryGenericFreshCreationPolicy.CreateNamedCareersV2("其他角色",career);
+   Reject(()=>{using var wrong=reader.Open(path,wrongName);},"read18_wrong_creation_rejected_"+career);
+   using var cold=reader.Open(path,selected);
+   Check(cold.Read()==first,"cold_read18_same_descriptor_"+career);
+  }
+  string absent=Path.Combine(fresh,"missing-read18");
+  Reject(()=>reader.Open(absent,creation),"read18_open_does_not_create");
+  Check(!Directory.Exists(absent),"missing_read18_remains_absent");
+  Reject(()=>reader.Create("relative",NewConfiguredQuest1201Save.Stored(catalog.Entry(25)),creation),"read18_absolute_path_required");
+  Reject(()=>reader.Open(Path.Combine(root16,"aggregate"),creation),"read18_factory_rejects_actual16");
+  using(var cold=reader.Open(root18,creation))Check(!cold.Read().EquipmentEnabled&&cold.Read().StoreRevision==0,"read18_existing_actual_root_no_capability");
   Console.WriteLine($"EQUIPMENT_REBIND_PROFILE_BOUNDARY {checks} PASS; actual roots, no18 gameplay factory or equipment grant");
  }
 }
