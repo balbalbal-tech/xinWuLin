@@ -26,6 +26,25 @@ internal static class RebindUnifiedChecks
   var postMove=route.ProcessNextAsync(stop.Token);var refreshed=await client.TaskAsync(client.Current,NewRebindGuideOperation.InspectTasks,0,stop.Token);Check(await postMove&&refreshed.RootSha256==moved.State!.RootSha256,"task_handler_accepts_latest_movement_root_without_retry");
   var begin=route.ProcessNextAsync(stop.Token);var denied=await client.TaskAsync(client.Current,NewRebindGuideOperation.Begin1267,binding.Require(1267).Publisher.Identity.EntityId,stop.Token);Check(await begin&&denied.Code==NewRebindGuideCode.Rejected&&world.Aggregate.Read().TotalExperience==0,"combined_channel_does_not_bypass_fresh_level_or_contact");
   var cancel=route.ProcessNextAsync(stop.Token);var cancelled=await client.TaskAsync(client.Current,NewRebindGuideOperation.Cancel,0,stop.Token);Check(await cancel&&cancelled.Code==NewRebindGuideCode.Cancelled,"task_cancel_keeps_same_owner_channel_live");
+  // All newly exposed actions still use this real level-one owner. No fixture
+  // injects task state, levels, pose or receipts to turn denials into success.
+  var unchanged=world.Aggregate.ReadCommittedBytes();var beforeInvalid=client.Current;
+  foreach(var invalidAction in new[]{(NewRebindGuideOperation.Acknowledge,0L,0),(NewRebindGuideOperation.Begin1268,0L,0),(NewRebindGuideOperation.Restore,1L,0),(NewRebindGuideOperation.InspectTasks,0L,1)})
+  {
+   bool local=false;try{await client.TaskAsync(client.Current,invalidAction.Item1,invalidAction.Item2,stop.Token,invalidAction.Item3);}catch(NewRebindUnifiedSelectedClient.InvalidIntentException){local=true;}
+   Check(local&&ReferenceEquals(beforeInvalid,client.Current),"invalid_action_rejected_before_sequence_or_packet_"+invalidAction.Item1);
+  }
+  foreach(var operation in new[]{NewRebindGuideOperation.Begin1268,NewRebindGuideOperation.Begin1269,NewRebindGuideOperation.Accept1267,NewRebindGuideOperation.Accept1268,NewRebindGuideOperation.Accept1269,NewRebindGuideOperation.Visit1267,NewRebindGuideOperation.Visit1268,NewRebindGuideOperation.Visit1269,NewRebindGuideOperation.BeginSubmit1267,NewRebindGuideOperation.BeginSubmit1268,NewRebindGuideOperation.BeginSubmit1269,NewRebindGuideOperation.Submit1267,NewRebindGuideOperation.Submit1268,NewRebindGuideOperation.Submit1269,NewRebindGuideOperation.Restore})
+  {
+   uint quest=operation is NewRebindGuideOperation.Begin1268 or NewRebindGuideOperation.BeginSubmit1268?1268u:operation is NewRebindGuideOperation.Begin1269 or NewRebindGuideOperation.BeginSubmit1269?1269u:1267u;
+   long entity=operation is NewRebindGuideOperation.Begin1268 or NewRebindGuideOperation.Begin1269?binding.Require(quest).Publisher.Identity.EntityId:operation is NewRebindGuideOperation.BeginSubmit1267 or NewRebindGuideOperation.BeginSubmit1268 or NewRebindGuideOperation.BeginSubmit1269?binding.Require(quest).Verifier.Identity.EntityId:0;
+   var servingAction=route.ProcessNextAsync(stop.Token);var response=await client.TaskAsync(client.Current,operation,entity,stop.Token);
+   Check(await servingAction&&response.Code==NewRebindGuideCode.Rejected&&response.ReceiptId==""&&response.Pages.Length==0,"real_authority_denies_unearned_action_"+operation);
+   Check(world.Aggregate.ReadCommittedBytes().SequenceEqual(unchanged),"denied_action_preserves_exact_committed_bytes_"+operation);
+  }
+  var captured=client.Current;var movingRead=route.ProcessNextAsync(stop.Token);var movementRead=client.MoveAsync(captured,NewRebindMovementOperation.Read,0,0,stop.Token);var oldRestore=client.TaskAsync(captured,NewRebindGuideOperation.Restore,0,stop.Token);
+  await movementRead;Check(await movingRead,"movement_read_after_action_denials_remains_usable");bool restoreStale=false;try{await oldRestore;}catch(NewRebindUnifiedSelectedClient.StaleIntentException){restoreStale=true;}
+  Check(restoreStale&&client.Current.Sequence==captured.Sequence+1,"queued_restore_after_same_root_move_read_sends_no_packet");
   var current=world.Aggregate.Read();var bytes=world.Aggregate.ReadCommittedBytes();var invalid=new NewRebindMovementRequest(1,NewRebindMovementProtocol.Mode,RebindMovementFrameRoute.IdentitySha256,cancelled.Nonce,999,NewRebindMovementOperation.Read,current.StoreRevision,current.AggregateSha256,0,0);
   var attack=route.ProcessNextAsync(stop.Token);await FrameCodec.WriteAsync(peer,NewRebindMovementProtocol.Request,NewRebindMovementProtocol.Encode(invalid),stop.Token);bool rejected=false;try{await attack;}catch(System.IO.InvalidDataException){rejected=true;}Check(rejected,"task_nonce_cannot_authorize_movement_and_retires_whole_owner");return(checks,bytes);
  }
