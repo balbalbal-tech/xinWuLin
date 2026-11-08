@@ -1,0 +1,17 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 4.77,
+  "peak_group_rss_kib": 301832,
+  "peak_process_rss_kib": 175500,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/NpcRegionRemoval/NpcRegionRemoval.csproj",
+    "-c",
+    "Release",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false"
+  ]
+}

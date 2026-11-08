@@ -1,7 +1,7 @@
 using Jianxia2.Server.GS.IntrusiveLists;
 namespace Jianxia2.SourceComponents;
 // NEW finite, single-threaded observed owner. No native allocation, construction or pool adapter.
-public sealed class NpcRegionRegistration
+public sealed partial class NpcRegionRegistration
 {
     private sealed class Region(int capacity,int activity)
     {
