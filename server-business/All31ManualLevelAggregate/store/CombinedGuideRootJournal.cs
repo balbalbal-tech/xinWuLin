@@ -19,27 +19,27 @@ public sealed partial class FreshCombatQuestStore
    try{s.Core=new G.QuestEngine(CombinedReviewedDeployment.Value,s,s,clock,s);return s.Core.ReadAcknowledged();}catch{combinedSession=null;if(s.PublicationAttempted)IsFaulted=true;throw;}finally{levelOperationBusy=false;}}
  }
  public G.ContactEvidence PrepareReviewedGuide1267(AggregateLease owner,CombatQuestSnapshot expected)
- {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{return s.Core!.Prepare(1267,G.ActionKind.Accept,CombinedReviewedDeployment.Value.Get(1267).Publishers.Single());}finally{levelOperationBusy=false;}}}
+ {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{return s.PrepareContact(1267,G.ActionKind.Accept,CombinedReviewedDeployment.Value.Get(1267).Publishers.Single());}finally{levelOperationBusy=false;}}}
  public G.ContactEvidence PrepareReviewedGuide1268(AggregateLease owner,CombatQuestSnapshot expected)
- {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{return s.Core!.Prepare(1268,G.ActionKind.Accept,CombinedReviewedDeployment.Value.Get(1268).Publishers.Single());}finally{levelOperationBusy=false;}}}
+ {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{return s.PrepareContact(1268,G.ActionKind.Accept,CombinedReviewedDeployment.Value.Get(1268).Publishers.Single());}finally{levelOperationBusy=false;}}}
  public G.ContactEvidence PrepareReviewedGuide1269(AggregateLease owner,CombatQuestSnapshot expected)
- {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{return s.Core!.Prepare(1269,G.ActionKind.Accept,CombinedReviewedDeployment.Value.Get(1269).Publishers.Single());}finally{levelOperationBusy=false;}}}
+ {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{return s.PrepareContact(1269,G.ActionKind.Accept,CombinedReviewedDeployment.Value.Get(1269).Publishers.Single());}finally{levelOperationBusy=false;}}}
  public G.ContactEvidence PrepareReviewedGuide1268Submit(AggregateLease owner,CombatQuestSnapshot expected)
- {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{return s.Core!.Prepare(1268,G.ActionKind.Submit,CombinedReviewedDeployment.Value.Get(1268).Verifiers.Single());}finally{levelOperationBusy=false;}}}
+ {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{return s.PrepareContact(1268,G.ActionKind.Submit,CombinedReviewedDeployment.Value.Get(1268).Verifiers.Single());}finally{levelOperationBusy=false;}}}
  public ReviewedGuide1268SubmitOutcome? ReadReviewedGuide1268Submit(AggregateLease owner,CombatQuestSnapshot expected,string instanceId)
  {lock(gate){RequireLease(owner);CheckExpected(expected);if(!IsCombinedGuideEquipmentProfile)throw Conflict("combined1268_outcome_profile");var p=current.ReviewedGuides1267!;if(p.Transactions.Length<7)return null;var e=p.Transactions[6];var reward=e.Transaction.After.Rewards.Single(x=>x.QuestId==1268);if(reward.InstanceId!=instanceId)throw Conflict("combined1268_outcome_instance");return new(reward,e.RootRevision,e.BeforeRootSha256,e.Transaction.TransactionSha256);}}
  public G.ContactEvidence PrepareReviewedGuide1269Submit(AggregateLease owner,CombatQuestSnapshot expected)
- {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{return s.Core!.Prepare(1269,G.ActionKind.Submit,CombinedReviewedDeployment.Value.Get(1269).Verifiers.Single());}finally{levelOperationBusy=false;}}}
+ {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{return s.PrepareContact(1269,G.ActionKind.Submit,CombinedReviewedDeployment.Value.Get(1269).Verifiers.Single());}finally{levelOperationBusy=false;}}}
  public ReviewedGuide1269SubmitOutcome? ReadReviewedGuide1269Submit(AggregateLease owner,CombatQuestSnapshot expected,string instanceId)
  {lock(gate){RequireLease(owner);CheckExpected(expected);if(!IsCombinedGuideEquipmentProfile)throw Conflict("combined1269_outcome_profile");var p=current.ReviewedGuides1267!;if(p.Transactions.Length<10)return null;var e=p.Transactions[9];var reward=e.Transaction.After.Rewards.Single(x=>x.QuestId==1269);if(reward.InstanceId!=instanceId)throw Conflict("combined1269_outcome_instance");return new(reward,e.RootRevision,e.BeforeRootSha256,e.Transaction.TransactionSha256);}}
  public G.ContactEvidence PrepareReviewedGuide1267Submit(AggregateLease owner,CombatQuestSnapshot expected)
- {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{return s.Core!.Prepare(1267,G.ActionKind.Submit,CombinedReviewedDeployment.Value.Get(1267).Verifiers.Single());}finally{levelOperationBusy=false;}}}
+ {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{return s.PrepareContact(1267,G.ActionKind.Submit,CombinedReviewedDeployment.Value.Get(1267).Verifiers.Single());}finally{levelOperationBusy=false;}}}
  public ReviewedGuide1267SubmitOutcome? ReadReviewedGuide1267Submit(AggregateLease owner,CombatQuestSnapshot expected,string instanceId)
  {
   lock(gate){RequireLease(owner);CheckExpected(expected);if(!IsCombinedGuideEquipmentProfile)throw Conflict("combined_submit_outcome_profile");var p=current.ReviewedGuides1267!;if(p.Transactions.Length<4)return null;var e=p.Transactions[3];var after=e.Transaction.After;var reward=after.Rewards.Single();if(reward.InstanceId!=instanceId)throw Conflict("combined_submit_outcome_instance");return new(reward,e.RootRevision,e.BeforeRootSha256,e.Transaction.TransactionSha256);}
  }
  public G.OperationResult ConfirmReviewedGuide1267(AggregateLease owner,CombatQuestSnapshot expected,G.ContactEvidence cap)
- {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{return s.Core!.Confirm(cap);}finally{levelOperationBusy=false;}}}
+ {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{s.RequireContactRoot(cap);return s.Core!.Confirm(cap);}finally{levelOperationBusy=false;}}}
  public G.GuideVisitCapability PrepareReviewedGuide1267Visit(AggregateLease owner,CombatQuestSnapshot expected)
  {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{return s.Core!.PrepareGuideVisit(1267);}finally{levelOperationBusy=false;}}}
  public G.GuideVisitCapability PrepareReviewedGuide1268Visit(AggregateLease owner,CombatQuestSnapshot expected)
@@ -161,6 +161,21 @@ public sealed partial class FreshCombatQuestStore
  sealed class CombinedGuideSession(FreshCombatQuestStore store,AggregateLease owner,G.ITrustedWorld trusted):G.ITrustedWorld,G.IQuestJournal,G.IConfirmedDeathReader,G.IGuideRootProofAuthority
  {
   internal readonly AggregateLease Owner=owner;internal G.QuestEngine? Core;internal bool PublicationAttempted;
+  G.ContactEvidence? issuedContact;string? contactRoot;long contactRevision;
+  internal G.ContactEvidence PrepareContact(uint quest,G.ActionKind action,G.NpcIdentity npc)
+  {
+   Owned();issuedContact=null;contactRoot=null;var root=store.current;
+   var cap=Core!.Prepare(quest,action,npc);
+   if(!ReferenceEquals(root,store.current))throw Conflict("combined_contact_prepare_root_changed");
+   issuedContact=cap;contactRoot=root.AggregateSha256;contactRevision=root.StoreRevision;return cap;
+  }
+  internal void RequireContactRoot(G.ContactEvidence cap)
+  {
+   Owned();var issued=issuedContact;var hash=contactRoot;issuedContact=null;contactRoot=null;
+   if(issued is null||!ReferenceEquals(issued,cap)||hash!=store.current.AggregateSha256||contactRevision!=store.current.StoreRevision)
+    throw Conflict("combined_contact_full_root_cas");
+  }
+
   void Owned(){if(store.disposed||store.IsFaulted||!ReferenceEquals(store.activeLease,Owner)||!ReferenceEquals(store.combinedSession,this))throw Conflict("combined_owner_retired");_=store.RequireGenericMapOwner(Owner);}
   public G.WorldContext Read(){Owned();var old=store.current;var w=trusted.Read();Owned();if(!ReferenceEquals(old,store.current)||w!=Projection(old))throw Conflict("combined_world_projection");return w;}
   public bool IsContact(G.NpcIdentity npc){Owned();var old=store.current;bool contact=trusted.IsContact(npc);Owned();return ReferenceEquals(old,store.current)&&(npc==CombinedReviewedDeployment.Value.Get(1267).Publishers.Single()&&PublisherContact(old)||npc==CombinedReviewedDeployment.Value.Get(1267).Verifiers.Single()&&VerifierContact(old)||npc==CombinedReviewedDeployment.Value.Get(1268).Verifiers.Single()&&Verifier1268Contact(old)||npc==CombinedReviewedDeployment.Value.Get(1269).Verifiers.Single()&&Verifier1269Contact(old))&&contact;}
