@@ -32,9 +32,9 @@ public sealed partial class FreshCombatQuestStore
     private static void ValidateMultiPartEquipmentShape(Aggregate aggregate)
     {
         if(aggregate.Profile==GsFreshBootstrapProfile){if(!Bytes(aggregate.MultiEquipment).AsSpan().SequenceEqual(Bytes(MultiPartEquipmentPartition.Fresh)))throw Conflict("gs_fresh_equipment_must_be_empty");return;}
-        if(aggregate.Profile is not(MultiPartEquipmentProfile or CombinedGuideEquipmentProfile))
+        if(aggregate.Profile is not(MultiPartEquipmentProfile or CombinedGuideEquipmentProfile or CombinedGuideRebindProfile))
         {if(aggregate.MultiEquipment is not null)throw Conflict("multipart_equipment_foreign_profile");return;}
-        if(aggregate.Profile==CombinedGuideEquipmentProfile)ValidateCombinedBootstrap(aggregate);
+        if(aggregate.Profile is CombinedGuideEquipmentProfile or CombinedGuideRebindProfile)ValidateCombinedBootstrap(aggregate);
         var p=aggregate.MultiEquipment;
         if(aggregate.SchemaVersion!=SchemaFor(aggregate.Profile,true)||aggregate.Equipment is not null||p is null||p.Instances.IsDefault||p.Locations.IsDefault)
             throw Conflict("multipart_equipment_shape");
@@ -98,7 +98,7 @@ public sealed partial class FreshCombatQuestStore
     }
     private static void ValidateMultiPartEquipmentTransition(Aggregate? before,Aggregate after)
     {
-        ValidateMultiPartEquipmentShape(after);if(after.Profile is not(MultiPartEquipmentProfile or CombinedGuideEquipmentProfile))return;
+        ValidateMultiPartEquipmentShape(after);if(after.Profile is not(MultiPartEquipmentProfile or CombinedGuideEquipmentProfile or CombinedGuideRebindProfile))return;
         if(before is null){if(after.StoreRevision!=0||!Bytes(after.MultiEquipment).AsSpan().SequenceEqual(Bytes(MultiPartEquipmentPartition.Fresh)))throw Conflict("multipart_equipment_genesis");return;}
         if(before.CharacterId!=after.CharacterId||before.Profile!=after.Profile||after.StoreRevision!=before.StoreRevision+1)throw Conflict("multipart_equipment_history_scope");
         if(Bytes(before.MultiEquipment).AsSpan().SequenceEqual(Bytes(after.MultiEquipment)))return;
@@ -117,7 +117,7 @@ public sealed partial class FreshCombatQuestStore
     }
     private static void ValidateMultiPartEquipmentHistory(string directory,Marker marker)
     {
-        if(marker.Profile is not(MultiPartEquipmentProfile or CombinedGuideEquipmentProfile))return;
+        if(marker.Profile is not(MultiPartEquipmentProfile or CombinedGuideEquipmentProfile or CombinedGuideRebindProfile))return;
         Aggregate? previous=null;
         foreach(var path in Directory.EnumerateFiles(directory).Where(p=>CommitPattern.IsMatch(Path.GetFileName(p))).Order(StringComparer.Ordinal))
         {
