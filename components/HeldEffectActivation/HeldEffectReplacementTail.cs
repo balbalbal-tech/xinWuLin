@@ -25,6 +25,21 @@ public sealed partial class HeldEffectActivation
         int activateArgument,object? capturedSource,object? capturedTarget,
         Action<ActivationCall> apply70f8ae,Action<int> writeOwner9c0,
         Action<ActivationRecord> releaseVirtual8,Func<int,int> type5d7250)
+        =>ReplacementCore(held,incoming,activateArgument,capturedSource,capturedTarget,apply70f8ae,writeOwner9c0,releaseVirtual8,type5d7250,null);
+    // Reached60bea7 with the previously resolved target explicitly null. No40-cell/AF8 path.
+    public NewRegistrationStop ReplaceNullTargetReached60bea7(ActivationRecord held,ActivationRecord incoming,
+        int activateArgument,object? capturedSource,object? capturedTarget,
+        Action<DeactivationCall> revoke710bfe,Action<ActivationCall> apply70f8ae,Action<int> writeOwner9c0,
+        Action<ActivationRecord> releaseVirtual8,Func<int,int> type5d7250)
+    {
+        if(capturedTarget is not null)throw new NotSupportedException("Nonnull target requires actual overlapping40-field/AF8/notification predecessors.");
+        ArgumentNullException.ThrowIfNull(revoke710bfe);
+        return ReplacementCore(held,incoming,activateArgument,capturedSource,null,apply70f8ae,writeOwner9c0,releaseVirtual8,type5d7250,revoke710bfe);
+    }
+    private NewRegistrationStop ReplacementCore(ActivationRecord held,ActivationRecord incoming,
+        int activateArgument,object? capturedSource,object? capturedTarget,
+        Action<ActivationCall> apply70f8ae,Action<int> writeOwner9c0,
+        Action<ActivationRecord> releaseVirtual8,Func<int,int> type5d7250,Action<DeactivationCall>? revoke710bfe)
     {
         if(busy||Faulted||!lists[(int)HeldEffectList.B58].Contains(held)||incoming.Owned||incoming.TemporaryReleased||incoming.ConstructionFaulted||incoming.SourceCaptureFaulted||incoming.RetiredByMutexRemoval)
             throw new InvalidOperationException("NEW live held B58 node and unpublished incoming required.");
@@ -33,6 +48,16 @@ public sealed partial class HeldEffectActivation
         busy=true;
         try
         {
+            if(revoke710bfe is not null)
+            {
+                writeOwner9c0(1);
+                if(held.Active36!=0)
+                {
+                    held.Active36=0;
+                    revoke710bfe(new(held,unchecked((sbyte)held.Count34),held.Skill18==incoming.Skill18?0:1,null,0));
+                }
+                _=type5d7250(held.Skill18); // still read before null-target notice gate
+            }
             held.CopyReplacement6164fa(incoming);
             if(CD4!=0&&activateArgument!=0){held.Active36=1;apply70f8ae(new(held,capturedSource,unchecked((sbyte)held.Count34),1));}
             writeOwner9c0(0);

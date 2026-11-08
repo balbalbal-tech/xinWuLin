@@ -23,4 +23,17 @@ foreach(byte badCount in new byte[]{21,128,255}){
  try{p.ContinueB58ReplacementReached60c1b9(a,b,0,null,null,_=>throw new Exception(),_=>throw new Exception(),_=>throw new Exception(),_=>3);}catch(NotSupportedException){denied=true;}
  Check(denied&&a.Level1C==1&&!b.TemporaryReleased&&p.Faulted);
 }
+foreach(bool oldActive in new[]{false,true})foreach(bool incomingActive in new[]{false,true})foreach(bool enable in new[]{false,true})foreach(bool sameId in new[]{false,true}){
+ var p=new HeldEffectActivation();if(enable)p.EnableReached60dbae(_=>null,_=>0,_=>{});
+ var h=new ActivationRecord(new byte[160],oldActive?(byte)1:(byte)0){Skill18=370,Count34=2,Level1C=1};p.AppendObserved(HeldEffectList.B58,h);
+ var n=new ActivationRecord(new byte[160],incomingActive?(byte)1:(byte)0){Skill18=sameId?370:371,Count34=1,Level1C=8};
+ var trace=new List<string>();object source=new();
+ p.ReplaceNullTargetReached60bea7(h,n,1,source,null,c=>{trace.Add("revoke");Check(c.Record==h&&h.Active36==0&&h.Level1C==1&&c.SignedCount==2&&c.Stack10==(sameId?0:1)&&c.Stack18 is null&&c.Stack20==0);},
+ c=>{trace.Add("apply");Check(c.Record==h&&h.Active36==1&&h.Level1C==8&&c.Source==source);},v=>trace.Add("flag"+v),r=>{Check(r==n);trace.Add("release");},id=>{trace.Add("type"+id);return 3;});
+ var expected=new List<string>{"flag1"};if(oldActive)expected.Add("revoke");expected.Add("type370");if(enable)expected.Add("apply");expected.AddRange(new[]{"flag0","release","type"+(sameId?370:371)});
+ Check(trace.SequenceEqual(expected));Check(h.Active36==(enable||incomingActive?1:0));Check(n.TemporaryReleased);
+}
+var rejectOwner=new HeldEffectActivation();var keep=new ActivationRecord(new byte[160]);rejectOwner.AppendObserved(HeldEffectList.B58,keep);bool refused=false;
+try{rejectOwner.ReplaceNullTargetReached60bea7(keep,new(new byte[160]),1,null,new(),_=>throw new Exception(),_=>throw new Exception(),_=>throw new Exception(),_=>throw new Exception(),_=>3);}catch(NotSupportedException){refused=true;}
+Check(refused&&!rejectOwner.Faulted);
 Console.WriteLine($"PASS {checks} checks; in-place reached replacement tail only; predecessors/Host not claimed");
