@@ -60,8 +60,18 @@ Reject("second presentation cannot own same receiver",()=>new NewRebindUnifiedGu
 Check("new unified entry does not auto restore",store.Read().ReviewedGuides1267!.OwnerBindings!.Value.IsEmpty);
 async Task<T> Round<T>(Func<Task<T>> action){var receiving=route.ProcessNextAsync(stop.Token);var result=await action();Check("single actual outer receiver",await receiving);return result;}
 async Task Run(Func<Task> action){var receiving=route.ProcessNextAsync(stop.Token);await action();Check("single actual presentation receiver",await receiving);}
+// Invalid local arguments are never sent and cannot consume the shared sequence.
+var beforeInvalid=selected.Current;var rootBeforeInvalid=store.ReadCommittedBytes();
+foreach(var invalid in new[]{((NewRebindMovementOperation)(-1),0d,0d),((NewRebindMovementOperation)99,0d,0d),(NewRebindMovementOperation.Destination,double.NaN,0d),(NewRebindMovementOperation.Destination,0d,double.PositiveInfinity),(NewRebindMovementOperation.Destination,double.NegativeInfinity,0d),(NewRebindMovementOperation.Advance,1d,0d),(NewRebindMovementOperation.Stop,0d,1d),(NewRebindMovementOperation.Read,1d,1d)})
+{
+ bool rejected=false;
+ try{await selected.MoveAsync(beforeInvalid,invalid.Item1,invalid.Item2,invalid.Item3,stop.Token);}catch(NewRebindUnifiedSelectedClient.InvalidIntentException){rejected=true;}
+ Check("invalid movement rejected locally without retiring receiver",rejected&&ReferenceEquals(selected.Current,beforeInvalid));
+}
+Check("invalid movement preserves committed task root",store.ReadCommittedBytes().SequenceEqual(rootBeforeInvalid));
 var restore=lifetime.PrepareRestore();var captured=selected.Current;
 await Round(()=>selected.MoveAsync(captured,NewRebindMovementOperation.Read,0,0,stop.Token));
+Check("first valid movement consumes exactly one shared sequence",selected.Current.Sequence==beforeInvalid.Sequence+1);
 Check("same root movement read invalidates recovery intent",!lifetime.IsCurrent(restore)&&!await lifetime.RestoreAsync(restore,stop.Token));
 restore=lifetime.PrepareRestore();Check("explicit lifetime restores actual old Active root",await Round(()=>lifetime.RestoreAsync(restore,stop.Token))&&lifetime.LastRestoreOutcome==NewRebindGuideCode.Restored);
 Check("restore does not reward",store.Read().TotalExperience==70&&store.Read().ReviewedGuides1267!.OwnerBindings!.Value.Length==1);

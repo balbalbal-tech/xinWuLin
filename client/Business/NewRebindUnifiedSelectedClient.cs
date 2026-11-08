@@ -73,14 +73,17 @@ internal sealed class NewRebindUnifiedSelectedClient:IDisposable
   await serial.WaitAsync(stop);
   try
   {
-   Require(expected);long id=checked(++sequence);var r=new NewRebindMovementRequest(1,MovementMode,moveIdentity,moveNonce,id,operation,current.StoreRevision,current.RootSha256,x,z);
+   Require(expected);
+   // Definitely-unsent caller mistakes must not retire the shared task receiver.
+   if(!Enum.IsDefined(operation)||!double.IsFinite(x)||!double.IsFinite(z)||operation!=NewRebindMovementOperation.Destination&&(x!=0||z!=0))throw new InvalidIntentException();
+   long id=checked(++sequence);var r=new NewRebindMovementRequest(1,MovementMode,moveIdentity,moveNonce,id,operation,current.StoreRevision,current.RootSha256,x,z);
    var packet=await Exchange(NewRebindMovementProtocol.Request,NewRebindMovementProtocol.Encode(r),stop);if(packet.Opcode!=NewRebindMovementProtocol.Reply)throw new InvalidDataException("unified_move_reply_opcode");var reply=NewRebindMovementProtocol.DecodeReply(packet.Payload);
    if(reply.Version!=1||reply.Mode!=MovementMode||reply.Identity!=moveIdentity||reply.Nonce!=moveNonce||reply.RequestId!=id)throw new InvalidDataException("unified_move_reply_scope");if(reply.Code==NewRebindMovementCode.OutcomeUnknown){Dispose();return reply;}
    var s=reply.State!;if(s.CharacterId!=scope.CharacterId||s.Connection!=scope.Connection||s.Map!=scope.Map||s.Epoch!=scope.Epoch||s.WorldRevision<worldRevision)throw new InvalidDataException("unified_move_owner");
    bool valid=reply.Code==NewRebindMovementCode.Rejected||(operation switch{NewRebindMovementOperation.Destination=>reply.Code==NewRebindMovementCode.Planned,NewRebindMovementOperation.Advance=>reply.Code is NewRebindMovementCode.Advanced or NewRebindMovementCode.State,NewRebindMovementOperation.Stop=>reply.Code==NewRebindMovementCode.Stopped,NewRebindMovementOperation.Read=>reply.Code==NewRebindMovementCode.State,_=>false});
    if(!valid||reply.Code==NewRebindMovementCode.Advanced&&(s.StoreRevision<=current.StoreRevision||s.WorldRevision<=worldRevision))throw new InvalidDataException("unified_move_reply_action");pages=[];Adopt(id,s.StoreRevision,s.RootSha256);worldRevision=s.WorldRevision;return reply;
   }
-  catch(StaleIntentException){throw;}catch{Dispose();throw;}finally{serial.Release();}
+  catch(StaleIntentException){throw;}catch(InvalidIntentException){throw;}catch{Dispose();throw;}finally{serial.Release();}
  }
  async Task<Packet> Exchange(ushort opcode,byte[] bytes,CancellationToken stop)
  {using var deadline=Deadline(stop);await FrameCodec.WriteAsync(stream,opcode,bytes,deadline.Token);var packet=await FrameCodec.ReadAsync(stream,deadline.Token);Require();return packet??throw new EndOfStreamException();}
