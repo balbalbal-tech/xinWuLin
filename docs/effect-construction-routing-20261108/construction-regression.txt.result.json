@@ -1,0 +1,17 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.01,
+  "peak_group_rss_kib": 308880,
+  "peak_process_rss_kib": 161964,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/EffectConstructionFields/EffectConstructionFields.csproj",
+    "-c",
+    "Release",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false"
+  ]
+}

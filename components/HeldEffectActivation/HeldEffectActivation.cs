@@ -21,7 +21,7 @@ public sealed partial class HeldEffectActivation
     public byte CD4 {get;private set;}
     public void AppendObserved(HeldEffectList list,ActivationRecord record)
     {
-        if((uint)list>=3||record.Owned||record.SourceCaptureFaulted||record.ConstructionFaulted||Faulted)throw new InvalidOperationException("NEW valid owner/single membership domain.");
+        if((uint)list>=3||record.Owned||record.SourceCaptureFaulted||record.ConstructionFaulted||record.TemporaryReleased||Faulted)throw new InvalidOperationException("NEW valid owner/single membership domain.");
         lists[(int)list].AddLast(record);record.Owned=true;
     }
     public void EnableReached60dbae(Func<int,object?> lookup4bb42e,Func<object,int> identity4b9eca,Action<ActivationCall> apply70f8ae)
