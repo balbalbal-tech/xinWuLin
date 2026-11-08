@@ -8,6 +8,7 @@ using XinWuLin.All31SourceMonsters;
 namespace XinWuLin.All31ManualLevel.Persistence;
 public sealed record ReviewedGuides1267Partition([property:JsonRequired]string Namespace,[property:JsonRequired]int Version,[property:JsonRequired]long Revision,[property:JsonRequired]string DeploymentSha256,[property:JsonRequired]ImmutableArray<ReviewedGuideRootEntry> Transactions)
 {
+ [JsonIgnore] public long TotalEarned=>Transactions.IsDefaultOrEmpty?0:Transactions[^1].Transaction.After.TotalEarned;
  public static ReviewedGuides1267Partition Fresh=>new("ReviewedGuides1267",1,0,FreshCombatQuestStore.CombinedGuideDeploymentSha256,ImmutableArray<ReviewedGuideRootEntry>.Empty);
 }
 public sealed partial class FreshCombatQuestStore
@@ -23,7 +24,7 @@ public sealed partial class FreshCombatQuestStore
  public static FreshCombatQuestStore OpenCombinedGuideEquipment(string directory,PinnedPolicy policy,All31Registry registry,G.Deployment normal,G.Deployment reviewed,OrdinaryGenericFreshCreationPolicy creation,IQuestStoreFaultInjector? faults=null,TimeProvider? clock=null)
  {RequireCombined(reviewed,creation);G.ReviewedGuideDeployment.Require(normal);return OpenInternal(directory,policy,registry,faults,clock,false,deployment:normal,ordinaryLife:true,ordinaryCreation:creation,multiPartEquipment:true,combinedGuide:true);}
  static bool CombinedPartitionShape(ReviewedGuides1267Partition? p)
- {if(p is null||p.Namespace!="ReviewedGuides1267"||p.Version!=1||p.DeploymentSha256!=CombinedGuideDeploymentSha256||p.Transactions.IsDefault||p.Transactions.Length>3||p.Revision!=p.Transactions.Length)return false;long previous=0;foreach(var e in p.Transactions){if(e is null||e.RootRevision<=previous||!Hash(e.BeforeRootSha256)||e.Transaction is null||e.Transaction.After is null||!e.Transaction.After.Rewards.IsEmpty||e.Transaction.After.TotalEarned!=0||e.Transaction.AfterSha256!=G.Policy.Hash(e.Transaction.After)||e.Transaction.TransactionSha256!=G.Policy.Hash(e.Transaction with{TransactionSha256=""}))return false;previous=e.RootRevision;}return true;}
+ {if(p is null||p.Namespace!="ReviewedGuides1267"||p.Version!=1||p.DeploymentSha256!=CombinedGuideDeploymentSha256||p.Transactions.IsDefault||p.Transactions.Length>4||p.Revision!=p.Transactions.Length)return false;long previous=0;foreach(var e in p.Transactions){if(e is null||e.RootRevision<=previous||!Hash(e.BeforeRootSha256)||e.Transaction is null||e.Transaction.After is null||e.Transaction.After.Rewards.IsDefault||e.Transaction.After.TotalEarned is not(0 or 650)||e.Transaction.AfterSha256!=G.Policy.Hash(e.Transaction.After)||e.Transaction.TransactionSha256!=G.Policy.Hash(e.Transaction with{TransactionSha256=""}))return false;previous=e.RootRevision;}return true;}
  static void ValidateCombinedBootstrap(Aggregate a)
  {
   if(a.Profile!=CombinedGuideEquipmentProfile){if(a.ReviewedGuides1267 is not null)throw Conflict("combined_foreign_profile");return;}
