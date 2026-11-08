@@ -3185,3 +3185,16 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - 第193节728ba6的先前通知仍位于刷新之前：mode0走64844a的29消息，撤销走64a1ae(-1)，返回后才60a824。因此不能把刷新提前后构造通知，不能把二者合并成一个无副作用callback，也不能用不完整29尾部字节生成所谓精确原包。
 
 差距结论：可在明确NPC类别、属性和归属输入域内恢复刷新计算并连接真实writer顺序，不能默认99/9A不变。实际全局基数加载、事件消费者及网络交付仍是外部依赖；本批没有执行原GS、没有修改注册或追击链，已共享技能路线。
+
+## 195. 刷新尾事件是实时观察者遍历，不能把空回调当原消费完成（静态取证）
+
+本批固定[b101da及三个叶子完整FDE236字节](feature-gaps/attribute-refresh-event-dispatch-20261108/SOURCE_PINS.json)，并核验[GOT1e8b248指向g_PlayerEventObserveable](feature-gaps/attribute-refresh-event-dispatch-20261108/RELOCATION.txt)。这是第194节60a824最后的实际调用目标，不是网络包发送成功回执。
+
+- 60a824在写9A、99之后调用5ffb94；非空返回对象再交[4b9edc](feature-gaps/attribute-refresh-event-dispatch-20261108/4b9edc.asm)，后者只读对象+0C DWORD。它不是4b9eca的身份/GUID读取；本调用的事件参数是返回对象索引，不能与原NPC身份或其他归属字段混用。
+- b101da参数为observable、signed事件type、arg2、arg3。对事件1，按type*24选择this+18h的vector。事件编号没有在本体内做范围检查，有限实现不能据此接受任意索引并越界；本调用固定type1、arg2为上述对象索引、arg3为0。
+- [b16368](feature-gaps/attribute-refresh-event-dispatch-20261108/b16368.asm)读取vector end(+8)减begin(+0)，signed右移3得到指针元素数；主循环以返回eax与signed index比较。每次回调后index++并重新读取size，不是进入函数时捕获size的快照循环。
+- [b16392](feature-gaps/attribute-refresh-event-dispatch-20261108/b16392.asm)返回begin+8*index槽地址，主函数读handler指针，再读其vtable槽0并同步调用，参数按(handler,type,arg2,arg3)传递。没有预先复制handler列表、没有去重、没有把空指针跳过的分支，也未检查handler返回值。
+- 因此观察者可能在回调期间改变列表时，后续size和index取值必须按原位置重新读取；移除、追加和重复订阅不能被托管实现默默改成快照/集合语义。这里没有证明回调可以安全任意销毁当前对象，也没有证明实际事件1订阅者为空。
+- 本次全局639F0/639F4位移的原代码交叉引用只确认60a824与5ad3f6读取，尚未找到确切初始化写入。未从静态数据初零或常见移动速度推定基数，也未将读取者当作生产者。下一实际接入仍需这两个基数的来源和事件1注册/虚槽消费者。
+
+差距结论：刷新计算、索引解析、实时事件分发是三个不同步骤，有限owner可恢复分发合同但不得用空订阅模拟真实NPC完成。已共享技能路线；原GS未执行，未触碰冻结注册或追击入口。
