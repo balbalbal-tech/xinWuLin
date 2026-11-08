@@ -19,6 +19,12 @@ var negative=new Owner{Last=0,Interval=-1};C(BlueAiUpdate.Run58b392(negative,()=
 var failed=new Owner{Last=0,Ai=new BlueSharedAi(3,(_,_)=>throw new ApplicationException()),Context=context};bool threw=false;try{BlueAiUpdate.Run58b392(failed,()=>10);}catch(ApplicationException){threw=true;}C(threw&&failed.Last==0);
 // One NPC's AI replacement uses the same global identity, not a new object.
 var slot=new Slot{Ai=registry.LookupObserved(1)};NpcBlueTail.Replace58b1bcMode0(slot,registry.LookupObserved(3));C(ReferenceEquals(slot.Ai,one.Ai));
+// NEW synthetic dependency smoke test: real bounded parser, not a host stub.
+var template=new NpcTemplateRawTable(System.Text.Encoding.ASCII.GetBytes("h\n"+new string('\t',15)+"12;34\t56\n"),false);
+var attack=NpcAttackTemplateSource.ReadReachedRow(template,1);
+C(attack.Physical68==(34<<16)+12);C(attack.Magic6c==56);
+C(!Jianxia2.BusinessHost.SourceMonsterDropCountText.TryParse(new string('1',64),out _));
+C(!Jianxia2.BusinessHost.SourceMonsterDropCountText.TryParse("非ASCII",out _));
 Console.WriteLine($"PASS {n}; seven reached shared AI projections -> initialized identity -> unsigned update gate/actual callback; e09052 and Host unresolved");
 sealed class Owner:IBlueUpdateOwner{public int Last,Interval,AiReads,ContextReads;public IBlueUpdateObject?Ai;public object?Context;public int ReadLastFrame0()=>Last;public int ReadInterval1c()=>Interval;public IBlueUpdateObject?ReadAiA8(){AiReads++;return Ai;}public object?ReadContextB8(){ContextReads++;return Context;}public void WriteLastFrame0(int v)=>Last=v;}
 sealed class Slot:IBlueAiSlot{public IBlueAiObject?Ai;public IBlueAiObject?ReadCurrentA8()=>Ai;public void WriteCurrentA8(IBlueAiObject?v)=>Ai=v;}
