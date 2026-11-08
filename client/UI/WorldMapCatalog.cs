@@ -70,9 +70,7 @@ public sealed class WorldMapCatalog
         // It neither selects a spawn nor grants movement or travel admission.
         if (TryGetEntityQuery(query, out string entityQuery))
         {
-            bool numericQuery = entityQuery.Length > 0 && entityQuery.All(char.IsAsciiDigit);
-            var mapIds = Npcs.Where(x => entityQuery.Length == 0 || x.Name.Contains(entityQuery, StringComparison.OrdinalIgnoreCase) ||
-                (numericQuery && x.SpawnId.ToString(System.Globalization.CultureInfo.InvariantCulture).Contains(entityQuery, StringComparison.Ordinal)))
+            var mapIds = Npcs.Where(x => WorldMapEntityQuery.Matches(x,entityQuery))
                 .Select(x => x.MapId).ToHashSet();
             return Maps.Where(x => mapIds.Contains(x.Id));
         }
@@ -234,5 +232,25 @@ public sealed class WorldMapWindowState
         if (!IsOpen || viewGeneration != ViewGeneration || sourceMapId != SelectedMapId) return null;
         var request = new WorldMapPortalSelection(key, sourceMapId, spawnId, OwnerEpoch);
         return Catalog?.ResolvePortal(request, CurrentMapId, OwnerEpoch) is null ? null : request;
+    }
+}
+
+// NEW read-only explicit prototype lookup. Never substitutes a template ID for
+// a live entity/spawn identity or grants an action capability.
+public static class WorldMapEntityQuery
+{
+    public static bool Matches(WorldMapCatalogNpc row,string query)
+    {
+        int prefix=query.StartsWith("原型:",StringComparison.Ordinal)||query.StartsWith("原型：",StringComparison.Ordinal)?3:
+            query.StartsWith("prototype:",StringComparison.OrdinalIgnoreCase)?10:0;
+        if(prefix!=0)
+        {
+            string id=query[prefix..].Trim();
+            return id.Length>0&&id.All(char.IsAsciiDigit)&&
+                uint.TryParse(id,System.Globalization.NumberStyles.None,System.Globalization.CultureInfo.InvariantCulture,out uint prototype)&&
+                prototype!=0&&row.PrototypeId==prototype;
+        }
+        return query.Length==0||row.Name.Contains(query,StringComparison.OrdinalIgnoreCase)||
+            (query.All(char.IsAsciiDigit)&&row.SpawnId.ToString(System.Globalization.CultureInfo.InvariantCulture).Contains(query,StringComparison.Ordinal));
     }
 }

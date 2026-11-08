@@ -213,7 +213,7 @@ public partial class ConfiguredWorldMapView : Control
         var left = new VBoxContainer {Name="WorldMapDirectoryColumn",CustomMinimumSize=new(compact?0:224,0),
             SizeFlagsHorizontal=compact?SizeFlags.ExpandFill:SizeFlags.Fill,Visible=!compact||!_detail};body.AddChild(left);
         _search = Ui.Input("地图名/编号，或 实体:名称"); _search.Name = "WorldMapSearch"; _search.MaxLength = 64; _search.Text = search; left.AddChild(_search);
-        _search.TooltipText = "NEW：输入实体:名称或出生点ID，查找所在地图；也支持 entity:。实体含 NPC、怪物和传送配置，仅作只读查询。";
+        _search.TooltipText = "NEW：输入实体:名称或出生点ID，查找所在地图；也支持 entity:；实体:原型:4379 精确查原型（不是出生点）。实体含 NPC、怪物和传送配置，仅作只读查询。";
         var routesOnly = new CheckBox { Name = "WorldMapRoutesOnly", Text = "仅看可规划路线", ButtonPressed = _routesOnly };
         routesOnly.TooltipText = "NEW：仅筛目录，在搜索结果中保留当前图及首段已可用的路线目的地。后续连接可能尚未验证；不是服务器通行许可，不会发起移动或传送。";
         routesOnly.Toggled += enabled => { if (!Current(generation)) return; _routesOnly = enabled; FillMapList(); };
