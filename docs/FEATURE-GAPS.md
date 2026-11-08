@@ -755,3 +755,21 @@ readiness当前有限域仍要求type非20、kind非7、action0及实际ExtraSer
 6d9ade若lookup结果>=world+28则输出-2；否则用region表读取+168/+16C作为坐标原点。它在该比较后没有单独的lookup<0检查，本批不为异常域补造原分支。正常路径先减region原点，向零除32得到两格坐标，再将各余量左移10得到两偏移。这些输出恰由6954a6传入的槽+90/+94/+98/+9C/+A0承接，不能用渲染单位浮点坐标直接写入。
 
 真实接入还需region表、原点、world容量及范围生产者；这一步不是障碍检测、目标查找或碰撞命中。生成失败可能保留已清零/已写输出，不能宣称所有失败无写入。[2函数pin](feature-gaps/missile-coordinate-20261108/SOURCE_PINS.json) 共587字节匹配原ELF及FDE；未执行转换、生成、原GS或构建，证据已共享技能路线。
+
+## 第三十三批：飞弹创建所需world区域映射前置
+
+### FG-MWORLD-001：区域数组来自完整矩形，不能由资源文件存在性压缩
+
+重新核验的 [6da5a6 world加载函数](feature-gaps/missile-world-layout-20261108/6da5a6.asm) 从矩形输入建立left/top、width/height与count，先分配并构造全部0x1F88区域槽、在6da9d1保存数组，再按行列赋坐标、自身索引与八邻接。后续才逐槽尝试Region_S读取。因此飞弹创建6954a6和坐标6d9ade需要的是完整world数组映射，不是仅含已找到PAK成员的稀疏列表。
+
+[6cde00坐标赋值](feature-gaps/missile-world-layout-20261108/6cde00.asm) 将region坐标打包至+4，并写+168=X<<9、+16C=Y<<10及八个邻居packed值；邻居数组索引另由world布局写入。不能把packed身份、region数组索引和原点坐标混作一个ID。
+
+当前 [RegionArrayLayout](../server/GS/RegionArrayLayout/Recovered_RegionArrayLayout.cs) 已保留构造、发布、前缀、赋坐标、reset、自身索引、邻接的有限顺序；[RegionTopology](../server/GS/RegionTopology/Recovered_RectangularRegionTopology.cs) 要求所有槽身份由调用方提供、数量完整且互异，验证world/array归属。应复用并证明这些输入，而非另造按资源文件排序的数组或裸object占位后声称原world恢复。
+
+### FG-MWORLD-002：映射存在与region可用状态须分别证明
+
+当前 [RegionConstruction](../server/GS/RegionConstruction/Recovered_RegionConstruction.cs) 构造写+1F80=0；正常坐标赋值不是激活调用。RegionArrayLayout的ArrayPublishedAt6da9d1只是原指针存储检查点，其LayoutBoundaryAt6dac3f也不是完整加载函数返回或world-ready声明。不可仅因槽存在、坐标可解析、邻接完整就给飞弹创建门提供非零region状态。
+
+6954a6仍实际读取69b9ec的+1F80并拒绝0；6dd394异常路径也读取该字段。后续需追踪真实运行模式的激活/退休生产者，并与world、槽、池生命周期绑定。+1F80不是本批定义的永久布尔值，不能用构造后强置1替代来源。缺文件也不能直接推导全部地形、安全碰撞或区域激活状态。
+
+[本批来源pin](feature-gaps/missile-world-layout-20261108/SOURCE_PINS.json) 核验2函数2361字节及9处当前标记。仅静态取证，不加载world、不激活区域、不生成飞弹；当前NEW有限组件与实际Host注册仍分别记账。
