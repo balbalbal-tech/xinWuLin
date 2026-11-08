@@ -4,7 +4,7 @@ namespace Jianxia2.SourceComponents;
 public sealed class DamageModifierMaps : IDamageRawSource
 {
     private readonly Dictionary<int, SortedDictionary<int,int>> maps = new()
-    { [0x9c0]=new(), [0x9f0]=new(), [0xa20]=new() };
+    { [0x990]=new(), [0x9c0]=new(), [0x9f0]=new(), [0xa20]=new() };
     private readonly Func<int,int> readAttribute;
     private readonly Action<int,int,int> writeAttribute;
     public DamageModifierMaps(Func<int,int> readAttribute, Action<int,int,int> writeAttribute)
@@ -19,6 +19,14 @@ public sealed class DamageModifierMaps : IDamageRawSource
         var map=Map(offset);
         if(!map.TryGetValue(key,out int value))map.Add(key,0);
         return value;
+    }
+    public void Apply7292ce(int packedValue,int mode,Func<int,int> exists5d740e)
+    {
+        int key=(int)((uint)packedValue>>16), delta=packedValue&0xffff;
+        if(exists5d740e(key)==0)return;
+        // Unlike the damage maps, removal also obtains/creates the entry.
+        int previous=Read4f3770(0x990,key);
+        Map(0x990)[key]=mode==0?unchecked(previous+delta):unchecked(previous-delta);
     }
     public void Apply729364(int packedValue,int mode,Func<int,int> type5d7250)
         => Apply(0x9c0,packedValue,mode,type5d7250);
