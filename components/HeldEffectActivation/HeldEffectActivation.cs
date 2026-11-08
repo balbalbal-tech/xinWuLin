@@ -12,7 +12,7 @@ public sealed class ActivationRecord
 }
 public readonly record struct ActivationCall(ActivationRecord Record,object? Source,int SignedCount,int FinalFlag);
 // Finite owned topology with explicit original dispatch dependency. No NPC pool fabricated.
-public sealed class HeldEffectActivation
+public sealed partial class HeldEffectActivation
 {
     private readonly LinkedList<ActivationRecord>[] lists=[new(),new(),new()];
     private bool busy;
