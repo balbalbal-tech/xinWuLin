@@ -3496,3 +3496,13 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - 第二库存类别以signed packed>65535才取高16，否则3。B/F真实槽校验后查询实际子ID，原尾明确不执行76a31e消费；类别11走guding.lua两个具名函数及caster1110数量，普通类别才走2/2查询和消费。不能复用第一循环而抹平差异。
 
 差距结论：周期尾部已得有限可达闭合，初次资源及第二库存调用边界已定位。脚本/库存callee与phase1完整执行仍未恢复，已同步技能路线。
+
+## 220. phase1期限与技能后继节拍，蛊虫实际库存脚本
+
+证据：[e2494c完整1902字节](feature-gaps/missile-phase-one-cost-script-20261108/SOURCE_PINS.json)、[固定guding.lua原blob](feature-gaps/missile-phase-one-cost-script-20261108/RESOURCE_PIN.json)、[精确规则](feature-gaps/missile-phase-one-cost-script-20261108/README.md)。
+
+- phase1期限到达或速度耗尽时，模板50非零先e27224，再无条件e275c4(force0)，不是二选一。特定技能20/9门还检查caster移动；BYTE14以signed值改变0C，再byte回绕衰减，不能换unsigned速度公式。
+- 尾selector49/4A正值门后重新调用4A作除数，不能缓存第一次结果。type4另一节拍没有88>0限制，以slot20拆技能/等级、slot5C为source调用6a2804。两套触发顺序及实际可达性必须保留，返回不证明发射成功。
+- 原guding.lua已取7818字节并验证blob：可用蛊虫=背包(2,17,id)+任务2201+id-1；删除优先任务计数，不足再从背包扣差额，DelItem恰1后才清任务/同步。其与外层不足时消费现存量是不同层次，不可合并为单个普通物品扣减。
+
+差距结论：phase1首尾与类别11真实脚本已有来源依据；中段完整运动、6a3260及引擎脚本返回桥接/同步仍未闭合。已共享技能路线，未执行原GS或脚本。
