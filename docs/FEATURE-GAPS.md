@@ -535,3 +535,29 @@ SpellEffect的部分表现方法把传入time及workTime-appearTime除1000用于
 该类是客户端前台状态，不授予服务器技能拥有权，也不证明实例ID或序号的生成/回收规则。后续阶段移植需把未应答、拒绝、接受、阶段推进、收招、终止和作用域退休分别验证，避免动画结束先释放尚未结束的权威根。
 
 本批 [阶段静态证据](feature-gaps/stages-boundaries-20261108.json) 核验4份原客户端blob、193–197分派、196/197字段数与尾部、双身份占用以及当前有限codec拒绝域。未施法、中断、编译或执行GS/GUI。
+
+## 第二十二批：技能拥有、学习条件与执行资格
+
+仅补技能目录接入前必须区分的拥有权层，不改学习规则、装备或技能运行代码。
+
+### FG-LEARN-001：原已学技能不是单一等级字典
+
+原 [SpellState.LoadAllSpellLearnInfos](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellState.cs) 先清缓存，再读ushort数量，每条读取四个uint：技能ID、spellLevel、proficiency、extLevel，并关联原型和SpellStudy。[SpellLearnInfo](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellLearnInfo.cs) 分开保存这些值；不能将extLevel直接加到基础等级或把熟练度当经验消耗而不查原调用者。
+
+原SpellState还将30个技能装备槽与已学字典分开；LoadAllSpellEquipInfos按非零技能ID才读取该槽等级。学会、装入快捷槽和施法执行是不同状态，不能因技能图标进槽就授予技能，也不能把槽位等级反写成权威已学等级。
+
+### FG-LEARN-002：原学习条件字段不能由目录可查替代
+
+原 [SpellStudy](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellStudy.cs) 的auto_spell_study含genreId/fence、studyLevel/maxLevel、studyStatus/userLevel/levelRequire、costType及costSpell/costSpellLevel列表。这里只核对字段，不把名称直接解释为确定的前置公式、消耗顺序或当前实际表值。
+
+当前 [StoredCombatTestPlayer](../server-business/Online/CombatTest/CombatTestModels.cs) 使用Dictionary<int,int> Learned；[CombatTestService](../server-business/Online/CombatTest/CombatTestService.cs) 的NEW learn-all-skills动作在字典为空时把当前目录每项授予1级，且属于RequiresNpc动作。这是明确测试授予路径，不是原逐技能资格/熟练度/额外等级恢复。关闭差距须先取证学习/升级实际调用与原行值，再决定存档结构、前置和同步，不能直接调用客户端LearnOneSpellLearnInfo来完成服务端授权。
+
+### FG-LEARN-003：默认不可执行、展示修饰与最终服务端准入须一起读
+
+当前 [CombatTestCatalog.View](../server-business/Online/CombatTest/CombatTestCatalog.cs) 默认Executable=false并区分派生阶段/未实现执行器；但CombatTestService.ViewSkills/View随后会调用DecorateSkill。只读默认值就说“所有技能不可施放”同样错误。
+
+[CombatTestCombatService](../server-business/Online/CombatTest/CombatTestCombatService.cs) 的实际Executable限定非派生、Type1、TargetType2、DamageType0/1/2及正UseRange，Cast另做当前请求检查。原目录可查、测试已授予、快照显示可执行与实际请求获准四步不能互相代替。派生阶段也不能因learn-all字典有记录就作为独立根施放。
+
+后续原技能/怪物技能接入应分别证明配置读取、真实拥有者等级、执行器支持和当前目标/资源/生命周期，覆盖未知ID、超等级、派生阶段及过期快照。当前NPC只读查询/组合探针不因能返回配置就获得Host执行权限。
+
+本批 [学习/拥有权静态证据](feature-gaps/learning-boundaries-20261108.json) 核验3份原客户端blob、四值读取和30槽边界，以及当前授予/修饰/执行筛选。未授予或学习技能、编译或执行GS/GUI。
