@@ -1,6 +1,6 @@
 using System.Buffers.Binary;
 namespace Jianxia2.SourceComponents;
-public readonly record struct HeldDamageEntry(int NpcIndex, int SkillId);
+public readonly record struct HeldDamageEntry(int NpcIndex, int ClassificationKey);
 public interface IHeldDamageEntries
 {
     int ReadCount52cf82();
@@ -18,7 +18,7 @@ public sealed partial class DamageCountedScaling
     public int? HeldRemainingBudget {get;private set;}
     public int? HeldRemainingCount {get;private set;}
     public void ContinueNonNullHeldAt5caa7b(IHeldDamageEntries owner,Func<int,int> targetAttribute,
-        Func<int,sbyte> skillKind5d716e,Func<int,IHeldDamageNpc?> lookup4bb42e,
+        Func<int,sbyte> classification5d716e,Func<int,IHeldDamageNpc?> lookup4bb42e,
         Action<IHeldDamageNpc,byte[],int> notify64844a)
     {
         if(!ManaCompleted||Faulted||PostManaStarted||HeldStarted)
@@ -35,7 +35,7 @@ public sealed partial class DamageCountedScaling
                     int[] counts=new int[3];
                     for(int i=0;i<owner.ReadCount52cf82();i++)
                     {
-                        int group=Group(skillKind5d716e(owner.ReadEntry52cfbc(i).SkillId));
+                        int group=Group(classification5d716e(owner.ReadEntry52cfbc(i).ClassificationKey));
                         counts[group]=unchecked(counts[group]+1);
                     }
                     int selected=counts[0]>0?0:counts[1]>0?1:2;
@@ -43,7 +43,7 @@ public sealed partial class DamageCountedScaling
                     HeldRemainingBudget=budget;HeldRemainingCount=counts[selected];
                     for(int i=0;i<owner.ReadCount52cf82();i++)
                     {
-                        int group=Group(skillKind5d716e(owner.ReadEntry52cfbc(i).SkillId));
+                        int group=Group(classification5d716e(owner.ReadEntry52cfbc(i).ClassificationKey));
                         if(group!=selected)continue;
                         var npc=lookup4bb42e(owner.ReadEntry52cfbc(i).NpcIndex);
                         if(npc is null)continue; // no rebalancing/count decrement for missing NPC
