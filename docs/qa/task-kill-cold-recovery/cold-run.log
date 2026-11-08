@@ -1,0 +1,22 @@
+PASS 1 cold open 1: existing schema12 validated, no migration
+PASS 2 cold open 1: original fresh Career2 retained
+PASS 3 cold open 1: exact two completed source tasks retained
+PASS 4 cold open 1: original Talk completion/source identity survives
+PASS 5 cold open 1: three-kill completion/source identity survives
+PASS 6 cold open 1: three unique post-accept source deaths preserved
+PASS 7 cold open 1: exactly two unique reward receipts, no duplicate submit reward
+PASS 8 cold open 1: exact original70 reward receipt retained
+PASS 9 cold open 1: exact original200 reward receipt retained
+PASS 10 cold open 1: persisted earned/available270, no local reward synthesis
+PASS 11 cold open 2: existing schema12 validated, no migration
+PASS 12 cold open 2: original fresh Career2 retained
+PASS 13 cold open 2: exact two completed source tasks retained
+PASS 14 cold open 2: original Talk completion/source identity survives
+PASS 15 cold open 2: three-kill completion/source identity survives
+PASS 16 cold open 2: three unique post-accept source deaths preserved
+PASS 17 cold open 2: exactly two unique reward receipts, no duplicate submit reward
+PASS 18 cold open 2: exact original70 reward receipt retained
+PASS 19 cold open 2: exact original200 reward receipt retained
+PASS 20 cold open 2: persisted earned/available270, no local reward synthesis
+PASS 21 second independent open leaves root/revision/character/receipt identities unchanged
+PASS TOTAL 21 ACTUAL_NORMAL_KILL_COLD_RECOVERY; existing TCP fixture, real Store APIs, no Host startup/Main or crash-injection claim
