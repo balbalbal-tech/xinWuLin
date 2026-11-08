@@ -28,15 +28,15 @@ internal sealed partial class NewRebindGuideDialogueView:Control
    button.Position=original.End-new Vector2(460,58);button.Size=new(440,50);
    var label=new Label{Name="NewRebindDialogueConfirmLabel",Text=next.Waiting?"等待服务端确认":next.Step==NewRebindDialogueStep.Page?"确认本页":"接取任务",MouseFilter=MouseFilterEnum.Ignore,HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center};label.AddThemeFontOverride("font",body.GetThemeFont("normal_font"));label.AddThemeFontSizeOverride("font_size",26);button.AddChild(label);caption=label;Ui.Fill(label);
    button.TooltipText=next.Step==NewRebindDialogueStep.Page?"仅确认当前原对白；最后一页后另行确认接取，不发奖励。":"发送接取请求，等待服务端确认；不发奖励。";
-   button.Pressed+=async()=>{if(own!=generation||controller is null||!controller.IsCurrent(next))return;button.Disabled=true;try{await controller.ConfirmAsync(next,CancellationToken.None);}catch{Retire();return;}Refresh();};
+   button.Pressed+=async()=>{if(own!=generation||controller is null||!controller.IsCurrent(next))return;button.Disabled=true;try{await ConfirmBoundAsync(next);}catch{Retire();return;}Refresh();};
    var close=panel.Bind("$closeBtn",()=>{if(own==generation)Close();},"NewRebindDialogueClose")??throw new InvalidDataException("rebind_dialogue_close");close.FocusMode=FocusModeEnum.All;close.GrabFocus();
   }catch{var owner=controller;Retire();owner?.Dispose();throw;}
  }
- internal async void Close(){var owner=controller;Retire();if(owner is not null)try{await owner.CloseAsync(CancellationToken.None);}catch{/* Client already retires uncertain transport; never retry. */}}
+ internal async void Close(){try{await DismissAsync(CancellationToken.None);}catch{/* Unknown transport retires; never retry. */}}
  void RetirePanel(){generation++;shown=null;confirm=null;caption=null;MouseFilter=MouseFilterEnum.Ignore;foreach(var child in GetChildren().OfType<SourcePrefabView>().ToArray()){child.Hide();RemoveChild(child);child.QueueFree();}}
- void Retire(){RetirePanel();controller=null;}
+ void Retire(){RetirePanel();controller=null;lifetime=null;}
  public override void _Process(double delta)=>Refresh();
  public override void _UnhandledKeyInput(InputEvent input){if(IsOpen&&input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape}){Close();GetViewport().SetInputAsHandled();}}
  public override void _Notification(int what){if(what==NotificationApplicationFocusOut&&IsOpen)Close();}
- public override void _ExitTree(){var owner=controller;Retire();owner?.Dispose();}
+ public override void _ExitTree(){var owner=controller;var session=lifetime;Retire();if(session is not null)session.Dispose();else owner?.Dispose();}
 }

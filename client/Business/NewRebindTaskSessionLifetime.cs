@@ -13,6 +13,7 @@ internal sealed class NewRebindTaskSessionLifetime:IDisposable
  internal NewRebindTaskSessionLifetime(NewRebindGuideSelectedClient client)
  {ArgumentNullException.ThrowIfNull(client);lock(owners){if(owners.TryGetValue(client,out _))throw new InvalidOperationException("task_session_already_owned");owners.Add(client,new());}this.client=client;dialogue=new(client);Tasks=new(client);}
  internal NewRebindTaskFormAdapter Tasks{get;}
+ internal NewRebindGuideDialogueController PresentationDialogue{get{Require();return dialogue;}}
  internal NewRebindDialogueDisplay? Dialogue{get{Require();return dialogue.Current;}}
  internal NewRebindGuideCode? LastDialogueOutcome=>dialogue.LastOutcome;
  void Require(){if(Volatile.Read(ref retired)!=0)throw new ObjectDisposedException(nameof(NewRebindTaskSessionLifetime));_=client.Current;}
@@ -40,6 +41,7 @@ internal sealed class NewRebindTaskSessionLifetime:IDisposable
  }
  internal async Task<bool> ConfirmDialogueAsync(NewRebindDialogueDisplay expected,CancellationToken stop)
  {
+  Require();if(!dialogue.IsCurrent(expected))return false;
   await transitions.WaitAsync(stop);
   try{Require();return await dialogue.ConfirmAsync(expected,stop);}
   catch{Dispose();throw;}finally{transitions.Release();}
