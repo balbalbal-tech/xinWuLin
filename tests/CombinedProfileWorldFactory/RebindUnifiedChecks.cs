@@ -8,19 +8,20 @@ using G=XinWuLin.GenericNewQuest;
 internal static class RebindUnifiedChecks
 {
  sealed class Clock:G.IMonotonicClock{public long Milliseconds=>Environment.TickCount64;}
- internal static async Task<(int Checks,byte[] Bytes)> Run(SslStream server,SslStream peer,NewRebindTaskTlsSelection selection,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,NewGuide1267SourceBinding binding,bool level=false)
+ internal static async Task<(int Checks,byte[] Bytes)> Run(SslStream server,SslStream peer,NewRebindTaskTlsSelection selection,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,NewGuide1267SourceBinding binding,bool level=false,bool badLevelNonce=false)
  {
   int checks=0;void Check(bool b,string n){if(!b)throw new Exception(n);Console.WriteLine($"UNIFIED PASS {++checks} {n}");}
   using var stop=new CancellationTokenSource(TimeSpan.FromSeconds(15));var serving=RebindUnifiedFrameRoute.AcceptAsync(server,selection,catalog,population,binding,new Clock(),stop.Token,enableLevel:level);
   using var client=await NewRebindUnifiedSelectedClient.OpenAsync(peer,level?RebindUnifiedFrameRoute.LevelIdentity(binding):RebindUnifiedFrameRoute.Identity(binding),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256,selection.Authorization.Result.SelectionId,()=>true,stop.Token,level?RebindLevelFrameHandler.IdentitySha256:null);
   using var route=await serving;var world=selection.Game.WorldSave;var initial=world.Aggregate.Read();Check(client.Current.RootSha256==initial.AggregateSha256,"both_ready_handlers_share_actual_map_root");
+  string? levelNonce=null;
   if(level)
   {
    var beforeLevel=world.Aggregate.ReadCommittedBytes();var observed=client.Current;
    bool noIntent=false;try{await client.LevelAsync(observed,NewRebindLevelOperation.Confirm,stop.Token);}catch(NewRebindUnifiedSelectedClient.InvalidIntentException){noIntent=true;}
    Check(noIntent&&ReferenceEquals(observed,client.Current),"level_confirm_without_prepare_sends_nothing");
    var preparing=route.ProcessNextAsync(stop.Token);var prep=client.LevelAsync(observed,NewRebindLevelOperation.Prepare,stop.Token);var queuedLevel=client.LevelAsync(observed,NewRebindLevelOperation.Cancel,stop.Token);
-   var rejectedLevel=await prep;Check(await preparing&&rejectedLevel.Code==NewRebindLevelCode.Rejected&&rejectedLevel.Level==1,"fresh_level_cannot_prepare_without_earned_experience");
+   var rejectedLevel=await prep;levelNonce=rejectedLevel.Nonce;Check(await preparing&&rejectedLevel.Code==NewRebindLevelCode.Rejected&&rejectedLevel.Level==1,"fresh_level_cannot_prepare_without_earned_experience");
    bool staleLevel=false;try{await queuedLevel;}catch(NewRebindUnifiedSelectedClient.StaleIntentException){staleLevel=true;}
    Check(staleLevel,"queued_old_level_observation_sends_nothing");
    var cancelling=route.ProcessNextAsync(stop.Token);var cancelledLevel=await client.LevelAsync(client.Current,NewRebindLevelOperation.Cancel,stop.Token);
@@ -61,6 +62,14 @@ internal static class RebindUnifiedChecks
   var captured=client.Current;var movingRead=route.ProcessNextAsync(stop.Token);var movementRead=client.MoveAsync(captured,NewRebindMovementOperation.Read,0,0,stop.Token);var oldRestore=client.TaskAsync(captured,NewRebindGuideOperation.Restore,0,stop.Token);
   await movementRead;Check(await movingRead,"movement_read_after_action_denials_remains_usable");bool restoreStale=false;try{await oldRestore;}catch(NewRebindUnifiedSelectedClient.StaleIntentException){restoreStale=true;}
   Check(restoreStale&&client.Current.Sequence==captured.Sequence+1,"queued_restore_after_same_root_move_read_sends_no_packet");
+  if(level)
+  {
+   var levelRoot=world.Aggregate.Read();var levelBytes=world.Aggregate.ReadCommittedBytes();
+   var attackLevel=new NewRebindLevelRequest(1,NewRebindLevelProtocol.Mode,RebindLevelFrameHandler.IdentitySha256,badLevelNonce?cancelled.Nonce:levelNonce!,badLevelNonce?999:1,NewRebindLevelOperation.Cancel,levelRoot.StoreRevision,levelRoot.AggregateSha256,"");
+   var levelServing=route.ProcessNextAsync(stop.Token);await FrameCodec.WriteAsync(peer,NewRebindLevelProtocol.Request,NewRebindLevelProtocol.Encode(attackLevel),stop.Token);
+   bool retired=false;try{await levelServing;}catch(InvalidDataException){retired=true;}
+   Check(retired,badLevelNonce?"task_nonce_cannot_authorize_level_and_retires_owner":"replayed_level_request_retires_owner");return(checks,levelBytes);
+  }
   var current=world.Aggregate.Read();var bytes=world.Aggregate.ReadCommittedBytes();var invalid=new NewRebindMovementRequest(1,NewRebindMovementProtocol.Mode,RebindMovementFrameRoute.IdentitySha256,cancelled.Nonce,999,NewRebindMovementOperation.Read,current.StoreRevision,current.AggregateSha256,0,0);
   var attack=route.ProcessNextAsync(stop.Token);await FrameCodec.WriteAsync(peer,NewRebindMovementProtocol.Request,NewRebindMovementProtocol.Encode(invalid),stop.Token);bool rejected=false;try{await attack;}catch(System.IO.InvalidDataException){rejected=true;}Check(rejected,"task_nonce_cannot_authorize_movement_and_retires_whole_owner");return(checks,bytes);
  }

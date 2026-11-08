@@ -32,3 +32,9 @@ excluded from Git (it contains test credentials and access tokens).
 2026-11-08 result: 489 actual-source profile/TLS checks passed, exit 0,
 25.33 seconds; peak group RSS 748888 KiB, single process 562912 KiB.
 No guard trigger and no compilation warning/error. Evidence is retained.
+
+Replay/nonce follow-up: 551 checks passed in 26.59 seconds, exit 0, no guard
+trigger (group 765180 KiB, single process 581176 KiB). Two actual Level-channel
+attacks now verify owner retirement and exact cold bytes: a previously used
+request ID and a task-handler nonce supplied to Level. The original v1 movement
+nonce attack remains covered separately. This does not add positive XP coverage.
