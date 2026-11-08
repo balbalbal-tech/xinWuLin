@@ -10,7 +10,7 @@ using XinWuLin.NewQuest1201;
 using XinWuLin.NewQuest1201.Persistence;
 using XinWuLin.All31ManualLevel.Persistence;
 using XinWuLin.All31SourceMonsters;
-if(args.Length!=3)throw new ArgumentException("repository new-test-root old-schema13-fixture");
+if(args.Length!=4)throw new ArgumentException("repository new-test-root old-schema13-fixture maps-directory");
 string config=Path.Combine(args[0],"config/new-configured-world"),work=Path.GetFullPath(args[1]);
 if(Directory.Exists(work))throw new InvalidDataException("fresh_test_root_required");Directory.CreateDirectory(work);
 var policy=PinnedPolicy.Load(File.ReadAllBytes(Path.Combine(config,"quest1201-new-policy.v1.json")));
@@ -266,6 +266,26 @@ using(var store=Create(enteredPath))
  Check(store.Read().MultiEquipment!.Instance==claimed.MultiEquipment!.Instance,"entered_service_conserves_source_instance");
 }
 using(var reopened=Open(enteredPath))Check(reopened.Read().MultiEquipment!.Locations[0]=="worn:2","entered_session_cold_reopen_committed_result");
+var startup=NewDefaultGenericQuestStartup.LoadGuides1206And1209(config,Path.Combine(config,"npc-readonly-source.v1.json.gz"));
+var catalog=NewConfiguredWorldCatalog.Load(Path.Combine(args[0],"config/configured-world/maps.NEW168-170.v1.json"),Path.GetFullPath(args[3]),NewConfiguredWorldNavigationUse.IsolatedMap168And170PointRoadTest,true);
+var population=NewConfiguredPopulationCatalog.Load(Path.Combine(config,"population.packed.v1.json"),true);
+NewConfiguredManualLevelWorldSave World(string path,bool multipart,bool damage=false)=>new(path,catalog,25,Path.Combine(config,"quest1201-new-policy.v1.json"),Path.Combine(config,"all31-monster-registry.v1.json"),population.IdentitySha256,startup.NpcSource.IdentitySha256,startup,creation,trainingDamage:damage,multiPartEquipment:multipart);
+string worldPath=Path.Combine(work,"world15");byte[] worldAggregate,worldMarker;
+using(var save=World(worldPath,true))
+{
+ Check(save.Aggregate.IsMultiPartEquipmentProfile&&save.Aggregate.StorageSchemaVersion==15&&save.OwnerLease is null&&save.ConnectionGeneration==0,"actual_worldsave_selects_schema15_without_authenticating");
+ worldAggregate=save.Aggregate.ReadCommittedBytes();worldMarker=File.ReadAllBytes(Path.Combine(worldPath,NewConfiguredManualLevelWorldSave.Marker));
+ Check(Encoding.UTF8.GetString(worldMarker).Contains(MultiPartEquipmentSessionFactory.IdentitySha256),"worldsave_marker_binds_session_identity");
+ Check(!save.Authorize("not-a-valid-credential")&&save.OwnerLease is null&&save.Aggregate.ReadCommittedBytes().SequenceEqual(worldAggregate),"worldsave_bad_authorization_does_not_bind_or_write");
+}
+using(var reopened=World(worldPath,true))Check(reopened.Aggregate.ReadCommittedBytes().SequenceEqual(worldAggregate)&&File.ReadAllBytes(Path.Combine(worldPath,NewConfiguredManualLevelWorldSave.Marker)).SequenceEqual(worldMarker),"worldsave15_cold_reopen_exact_identity");
+Reject(()=>{using var wrong=World(worldPath,false,true);},"worldsave14_rejects_schema15_root");
+string world14=Path.Combine(work,"world14");byte[] oldMarker,oldAggregate;
+using(var legacy=World(world14,false,true)){oldMarker=File.ReadAllBytes(Path.Combine(world14,NewConfiguredManualLevelWorldSave.Marker));oldAggregate=legacy.Aggregate.ReadCommittedBytes();Check(legacy.Aggregate.StorageSchemaVersion==14&&!Encoding.UTF8.GetString(oldMarker).Contains("sessionIdentity"),"worldsave14_marker_unchanged_shape");}
+Reject(()=>{using var wrong=World(world14,true);},"worldsave15_rejects_schema14_root");
+using(var legacy=World(world14,false,true))Check(legacy.Aggregate.ReadCommittedBytes().SequenceEqual(oldAggregate)&&File.ReadAllBytes(Path.Combine(world14,NewConfiguredManualLevelWorldSave.Marker)).SequenceEqual(oldMarker),"worldsave14_no_migration_after_rejected_open");
+Reject(()=>{using var wrong=World(Path.Combine(work,"conflicting-selector"),true,true);},"worldsave_rejects_multiple_profiles");
+Check(!Directory.Exists(Path.Combine(work,"conflicting-selector")),"conflicting_selector_creates_no_root");
 Console.WriteLine($"MULTIPART_STORE_SCHEMA PASS {checks}");
 
 sealed class MoveInjector(QuestStoreFaultPoint point):IQuestStoreFaultInjector

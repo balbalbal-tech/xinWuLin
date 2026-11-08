@@ -67,8 +67,8 @@ reward claim method is exposed by this service; NPC permission cannot be bypasse
 
 This is an actual compiled and invoked service component, NOT an installed wire
 route. Existing NewTrainingEquipmentSession remains schema14-only and unchanged.
-The schema15 startup/WorldSave selection, top-level TCP opcode registration, shared
-wire encoding, NPC reward capabilities and client UI remain future integration.
+Shared wire encoding and an explicit WorldSave selector are now implemented below.
+Top-level TCP registration, NPC reward capabilities and UI remain future integration.
 Tests use a controlled clock and explicit session-active callback, not a mock Store;
 production wiring must supply the real connection lifecycle and shared host lock.
 
@@ -78,7 +78,7 @@ shared/New_MultiPartEquipmentProtocol.cs defines a distinct version1 mode for
 schema15 Prepare/Confirm/Cancel. It deliberately declares no TCP opcode, does not
 reuse schema14 opcode63065, and has no Claim command or client-supplied owner.
 Transport wiring must select the service from an authenticated connection, never
-from client identity fields. State discovery, startup selection and top-level route registration remain unimplemented.
+from client identity fields. State discovery, default startup wiring and top-level routing remain unimplemented.
 
 The canonical JSON encoder/decoder limits requests to768 bytes and requires all
 fields. Prepare accepts only Equip/Unequip with expected root, full lowercase
@@ -117,8 +117,8 @@ against the real Store; tests replay, cancellation and strict reply validation. 
 real AfterCommitPublish fault verifies OutcomeUnknown, no retry, and cold reopening
 the complete committed worn state. Top-level routing is still intentionally absent:
 adding an opcode alone cannot safely select a schema15 owner, since current normal
-WorldSave/character-directory startup pins schema14. That integration requires an
-explicit new profile selector and authenticated service lifecycle, not opcode reuse.
+character-directory/default startup pins schema14. The explicit WorldSave selector
+implemented below still needs authenticated lifecycle wiring, not opcode reuse.
 
 ## Entered-map session factory and independent identity
 
@@ -147,9 +147,38 @@ dead live context, uncommitted movement and retired journal/connection; old byte
 and source identity remain unchanged. The geometry fixture only satisfies the
 journal dependency; no attack, hit, AI, network listener or Host process runs.
 
-Formal WorldSave/character-directory profile selection and TCP negotiation/route
-registration remain absent. This step supplies a verified post-entry constructor,
+An explicit WorldSave selector is implemented below, but character-directory/default
+startup and TCP remain unchanged. This supplies a verified post-entry constructor,
 not an end-to-end login flow or a usable player UI.
+
+## Explicit real WorldSave selector
+
+The actual NewConfiguredManualLevelWorldSave now accepts an internal explicit
+multiPartEquipment selector on its normal-source constructor. It is mutually
+exclusive with legacy training equipment/damage and requires the existing named
+ordinary creation/deployment rules. Default callers still select12/13/14 exactly
+as before. CareersV2 directory creation remains schema14-only; no directory default
+or existing player root is silently redirected.
+
+The new outer marker has its own schema15/profile and session identity wrapper.
+Existing-root opens compare the exact marker before opening the aggregate. The
+selector calls actual Create/OpenMultiPartEquipmentGeneric, preserving existing
+filesystem/process leases, durability, token authorization and no-import handling.
+No new login shortcut or protocol route is added. Fresh root creation uses existing
+WorldSave credential generation; tests never read or print its credential files.
+
+This validation compiles the actual modified WorldSave together with the unchanged
+real NewOrdinaryCharacterDirectory and NewOrdinaryCharacterSelectionAuthorization
+sources to close concrete-type dependencies. Only duplicate-overlay warning CS0436
+is suppressed in this isolated test, not analyzers or resource controls. No stub
+WorldSave, fake authentication type, source exclusion or complete Host build.
+
+Tests load the real31-map catalog/navigation and source deployment, create/reopen
+schema15, assert unauthorized state and bad-auth refusal without mutation, check
+session-identity marker binding, reject cross-open of schema14/15, preserve legacy
+root bytes after rejection, and reject conflicting selectors before root creation.
+Actual authenticated map session tests remain covered separately in this same run.
+No end-to-end token login, directory selection, TCP route or client UI is claimed.
 
 The real aggregate decoder still rejects duplicate JSON properties, unknown fields,
 wrong schema/profile/marker identity and bad content hashes. Old profiles reject
@@ -164,7 +193,7 @@ only the original project's existing dependency DLLs. The test process reference
 that newly built assembly and the existing Host dependency metadata; it does NOT
 run the old Store implementation or rebuild/start the Host. No fake Store classes.
 
-191 checks passed (including the original 175): real create/schema15; strict empty ownership; retired lease and
+201 checks passed (including the original 191): real create/schema15; strict empty ownership; retired lease and
 stale root rejection; real durable world update preserving partition; byte-identical
 reopen; history verification; fresh-directory and cross-profile rejection; semantic
 forgeries of instance/location/revision/version/missing partition or required revision/unknown or duplicate
@@ -191,17 +220,18 @@ wrong or consumed ticket, exact expiry boundary, cancellation, intervening durab
 commit, sequence replay, actual equip/unequip, confirmation replay, connection
 retirement, final real Store lease recheck, dispose and cold-reopen conservation.
 
-Original guard120s/group1024/process768MiB: exit0,bounded_failure=null,9.53s;
-peak group418884/process240148KiB. All actual Store sources plus actual Host service/
-entered-map factory and shared codecs compiled and all191 checks passed in one run. No protection changed and no full Host/Client started.
+Original guard120s/group1024/process768MiB: exit0,bounded_failure=null,12.29s;
+peak group714108/process534944KiB. Actual Store, modified WorldSave and real directory/
+authorization dependency sources, service/factory and codecs compiled; all201 checks
+passed in one run. No protection changed and no full Host/Client started.
 
 Run: dotnet run --project tests/MultiPartStoreSchema/Test.csproj
 -p:UseSharedCompilation=false -p:BuildInParallel=false
 -p:HostAssemblyDirectory=<validated Host Release dependency directory>
--- <repository with current config> <nonexistent test directory> <isolated old13 fixture>
+-- <repository with current config> <nonexistent test directory> <isolated old13 fixture> <real maps directory>
 
 Parent e70e56ccfdfdc24f5c773d08501dc0b300519f4b. No full Host/Client build, native UI,
 TCP integration or legacy-player migration. Frozen candidates untouched.
 
-Branch: dot/multipart-entered-session-20261108, stacked on audit c60a5c20a and implementation b87768dbd.
+Branch: dot/multipart-worldsave-selector-20261108, stacked on entered-map factory ceb274f2a.
 Full Host/Client build, native UI and end-to-end player protocol were not run.

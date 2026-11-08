@@ -1,5 +1,10 @@
 # Schema15 startup and authenticated routing audit
 
+Historical baseline audit: the later multipart-worldsave-selector slice now adds an
+explicit internal schema15 WorldSave selector with real source-closure validation.
+The baseline evidence below remains unchanged; directory defaults and TCP are still
+not switched.
+
 Status: **not activated**. This change is source evidence and a structural check,
 not a playable feature, compiler pass, authentication proof or TCP test. The latest
 implemented byte service remains b87768dbd. No runtime source or saved data changes.
