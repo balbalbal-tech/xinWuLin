@@ -33,6 +33,8 @@ internal sealed class NewCombinedRebindContactWorld:G.ITrustedWorld,IDisposable
  G.WorldContext G.ITrustedWorld.Read()=>Project(Callback());
  bool G.ITrustedWorld.IsContact(G.NpcIdentity npc)=>Matches(Callback(),npc);
  bool Near(CombatQuestSnapshot root,NewGuide1267Contact n){var p=root.Position;return p.MapId==n.Identity.MapId&&Math.Pow(p.X-n.X,2)+Math.Pow(p.Y-n.Y,2)+Math.Pow(p.Z-n.Z,2)<=2.25&&catalog.ContainsSegment((uint)p.MapId,p.X,p.Z,n.X,n.Z);}
+ internal void RequireSourceContact(uint quest,bool accept,G.NpcIdentity selected)
+ {var root=Current();var source=binding.Require(quest);var npc=accept?source.Publisher:source.Verifier;if(root.DerivedLevel<source.Quest.MinLevel||selected!=npc.Identity||!Near(root,npc))throw new InvalidOperationException("rebind_contact_source_or_distance");}
  internal void Begin(uint quest,bool accept,G.NpcIdentity selected)
  {
   Cancel();var root=Current();var source=binding.Require(quest);var npc=accept?source.Publisher:source.Verifier;
