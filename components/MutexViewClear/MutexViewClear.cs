@@ -1,6 +1,6 @@
 namespace Jianxia2.SourceComponents;
 // Observed owner+B28 ten DWORDs; not inferred from effect membership or visual table rows.
-public sealed class MutexViewClear
+public sealed partial class MutexViewClear
 {
     private readonly int[] slots;
     private bool busy;
