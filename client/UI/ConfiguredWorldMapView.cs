@@ -321,6 +321,8 @@ public partial class ConfiguredWorldMapView : Control
         var portals = catalog.Portals.Where(x => x.SourceMapId == selected.Id).ToArray();
         var npcs = catalog.Npcs.Where(x => x.MapId == selected.Id).ToArray();
         _content.AddChild(Ui.Wrap($"传送连接 {portals.Length} · 来源NPC {npcs.Count(x => x.SourceNpc)} · 怪物 {npcs.Count(x => x.Monster)} · 其他配置 {npcs.Count(x => !x.SourceNpc && !x.Monster)}  |  {Availability(selected.Availability)}", 17, Ui.Muted));
+        string incoming=WorldMapIncomingPortals.Describe(catalog,selected.Id,_experimentalPortalWalk,_experimentalMapSet);
+        if(incoming.Length>0){var incomingLabel=Ui.Wrap(incoming,14,Ui.Muted);incomingLabel.Name="WorldMapIncomingPortals";_content.AddChild(incomingLabel);}
         BuildDetailImage(selected, portals, npcs);
         var portalScroll = new ScrollContainer { CustomMinimumSize = new(0, 70), SizeFlagsVertical = SizeFlags.ExpandFill,
             HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled }; _content.AddChild(portalScroll);
