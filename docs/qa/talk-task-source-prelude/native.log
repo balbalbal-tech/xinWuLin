@@ -1,0 +1,40 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 opening original task only inspects, never accepts
+PASS 2 normal adapter uses retained original TaskForm and actual canonical title
+PASS 3 missing QUEST_DESC is explicit, not synthesized
+PASS 4 actual TaskForm exact acceptance prelude 1204100
+PASS 5 actual TaskForm exact acceptance prelude 1204101
+PASS 6 actual TaskForm exact acceptance prelude 1204102
+PASS 7 actual TaskForm exact acceptance prelude 1204103
+PASS 8 source acceptance preview is not condition ACK or QUEST_DESC
+PASS 9 original scroll contains complete prelude and rewards
+PASS 10 reading prelude end sends no action
+PASS 11 actual authored Accept click issues only one granted capability and locks
+PASS 12 disabled pending action callback cannot duplicate Accept
+PASS 13 confirmed accept permits only explicit read reinspection, never a local next mutation
+PASS 14 original authored action forwards explicit granted BeginTalk
+PASS 15 new source page cannot be acknowledged before a visible frame
+PASS 16 early direct activation cannot bypass visible-frame gate
+PASS 17 actual original DialogueForm shows exact admitted source text
+PASS 18 rendering and waiting frames never automatically ACK
+PASS 19 original page-area click does not acknowledge source text
+PASS 20 new dialogue starts on safe close, never automatic ACK
+PASS 21 page shield remains outside keyboard acknowledgement route
+PASS 22 Tab focuses visible explicit confirmation without sending
+PASS 23 Shift Tab cycles back to explicit confirmation without sending
+PASS 24 visible original confirm sends exact page nonce once
+PASS 25 disabled waiting dialogue callback cannot duplicate ACK
+PASS 26 pending page confirmation returns keyboard focus to close
+PASS 27 last-page durable ACK only shows Ready or explicit reinspection, no automatic Submit or reward
+PASS 28 Submit receipt displays earned and available separately without local grant
+PASS 29 Close and NPC reopen cannot unlock uncertain Execute
+PASS 30 local missing original TaskForm closes presentation and reports resource failure without killing owner view
+PASS 31 restored original resource can reopen and accept newly admitted capability
+PASS 32 invalid protocol owner plus missing art still throws, never becomes local resource notice
+PASS 33 missing original DialogueForm sends no page ACK or Submit and clears only presentation
+PASS 34 unused expired action stays visible as explicit reinspection without sending
+PASS 35 original retry control sends only a fresh inspection after expiry
+PASS 36 fresh server capability replaces expired read prompt without stale UI latch
+PASS 37 actual recovered action uses newly inspected root
+PASS TOTAL 37 NORMAL_GENERIC_ORIGINAL_CONTROLS; synthetic admitted source replies, not TCP/Main
