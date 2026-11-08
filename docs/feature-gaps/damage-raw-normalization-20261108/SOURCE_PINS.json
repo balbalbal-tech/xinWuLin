@@ -1,0 +1,32 @@
+{
+  "scope": "Raw factor mutation, one-shot attribute consumption and pre-defense normalization; not final damage",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x5c5d52",
+      "end_exclusive": "0x5cdbf8",
+      "bytes": 32422,
+      "sha256": "32863c9ea565ce983edbc801afe8feba4b13284d6a650b0a70e98f19396410f1",
+      "fde_verified": true,
+      "evidence": "../damage-channel-entry-20261108/5c5d52.asm"
+    }
+  ],
+  "status": "PASS",
+  "analyzed_ranges": [
+    {
+      "start": "0x5c6353",
+      "end_exclusive": "0x5c6371",
+      "purpose": "record44 to local308"
+    },
+    {
+      "start": "0x5c89f0",
+      "end_exclusive": "0x5c8aa6",
+      "purpose": "attribute169 gated scaling then consume"
+    },
+    {
+      "start": "0x5c8da9",
+      "end_exclusive": "0x5c8e24",
+      "purpose": "effect11 override and local274 normalization"
+    }
+  ]
+}
