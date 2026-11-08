@@ -1,5 +1,7 @@
 # World map client restoration (2026-10-26)
 
+2026-11-08 resource follow-up: [original local images168/170](original-images-168-170-20261108/README.md) adds two pinned source PNGs. The 2026-10-26 counts below describe the earlier 29-image subset; current local-image count is31.
+
 ## Actual source, not a screenshot mockup
 
 - Logic: `balbalbal-tech/jian2Code@28a9d045635b830e32b03ef55364de13c1c4f6d8`.

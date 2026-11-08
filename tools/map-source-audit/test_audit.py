@@ -1,4 +1,5 @@
 import hashlib
+import json
 import pathlib
 import struct
 import tempfile
@@ -77,13 +78,26 @@ class AssetTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'destination'): verify_asset(self.root,self.entry)
 
 class RepositoryTests(unittest.TestCase):
+    def test_experimental_images_retain_exact_upstream_pins(self):
+        root = pathlib.Path(__file__).resolve().parents[2]
+        manifest = json.loads((root/'client/assets/ui/source/worldmap/provenance.json').read_text())
+        self.assertEqual(manifest['sourceRevision'],'10997606fbcb870f23762487239e6a5fa9f7db72')
+        expected = {168:('db6608d0e41d54a8149050c3113a9996cadf6db9',[256,256]),
+                    170:('5cc4e50fd80b2fa3a62adc0498c24796c39a9858',[512,256])}
+        for ident, (blob, dimensions) in expected.items():
+            rows = [row for row in manifest['assets'] if row['destination']==f'client/assets/ui/source/worldmap/local/{ident}.png']
+            self.assertEqual(len(rows),1)
+            self.assertEqual(rows[0]['gitBlob'],blob)
+            self.assertEqual(rows[0]['sourcePath'],f'Assets/OtherAssets/Texture/mapbound/{ident}.png')
+            self.assertEqual(verify_asset(root,rows[0]),dimensions)
+
     def test_actual_committed_source_coverage(self):
         result = audit(pathlib.Path(__file__).resolve().parents[2])
         self.assertEqual(result['status'], 'PASS_STATIC_SOURCE_COVERAGE')
-        self.assertEqual(result['assetCount'],31)
-        self.assertEqual(result['localImageCount'],29)
-        self.assertEqual(result['profiles']['maps.NEW168-170.v1.json']['experimentalMapsMissingSourceImage'],[168,170])
-        self.assertEqual(len(result['logicalPixelSizeDifferenceMapIds']),25)
+        self.assertEqual(result['assetCount'],33)
+        self.assertEqual(result['localImageCount'],31)
+        self.assertEqual(result['profiles']['maps.NEW168-170.v1.json']['experimentalMapsMissingSourceImage'],[])
+        self.assertEqual(len(result['logicalPixelSizeDifferenceMapIds']),27)
         self.assertEqual(len(result['profiles']['maps.v1.json']['mapsWithoutCalibration']),16)
 
 if __name__ == '__main__': unittest.main(verbosity=2)
