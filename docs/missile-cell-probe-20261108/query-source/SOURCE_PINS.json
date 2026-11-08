@@ -1,0 +1,35 @@
+{
+  "scope": "Static missile substep gates and world coordinate probe; no collision or GS execution",
+  "source_provenance": "../missile-region-20261108/SOURCE_PINS.json",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0xe250ba",
+      "end_exclusive": "0xe2525b",
+      "file_offset": "0xa250ba",
+      "bytes": 417,
+      "sha256": "b5d5ac825eb9d57b30409e52f651006448d70ceb1938284dcbdd04bcc2840a51",
+      "fde_verified": true,
+      "evidence": "docs/reverse/gs-ai/phase2/payload/evidence/e250ba.asm"
+    },
+    {
+      "entry": "0xe2494c",
+      "end_exclusive": "0xe250ba",
+      "file_offset": "0xa2494c",
+      "bytes": 1902,
+      "sha256": "5c1a45f3b02825c54ddd1afbff87246c66cc4a4c70773fe742b31f435662677e",
+      "fde_verified": true,
+      "evidence": "docs/reverse/gs-ai/phase2/payload/evidence/e2494c.asm"
+    },
+    {
+      "entry": "0x6d9e28",
+      "end_exclusive": "0x6da05d",
+      "file_offset": "0x2d9e28",
+      "bytes": 565,
+      "sha256": "b434b9941f4a2cec460e21b63780e68a635aaa3b231877ba3955d8883557c8f9",
+      "fde_verified": true,
+      "evidence": "docs/feature-gaps/missile-substep-gates-20261108/6d9e28.asm"
+    }
+  ],
+  "status": "PASS"
+}

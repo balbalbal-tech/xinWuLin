@@ -1,5 +1,5 @@
 namespace Jianxia2.SourceComponents;
-public enum HeldMovementBoundary { IdentityUnavailable, TemplateUnavailable, SubstepBoundary, ProjectionBoundary, NeighborBoundary, CrossRegionUnsupported, MigrationObservationUnavailable, PositionCommitted }
+public enum HeldMovementBoundary { IdentityUnavailable, TerrainQueryUnsupported, TemplateUnavailable, SubstepBoundary, ProjectionBoundary, NeighborBoundary, CrossRegionUnsupported, MigrationObservationUnavailable, PositionCommitted }
 public readonly record struct HeldMovementResult(HeldMovementBoundary Boundary,int? NativeSubstepReturn,MissileCellFields? Position);
 public sealed partial class MissileCreationSlice
 {
