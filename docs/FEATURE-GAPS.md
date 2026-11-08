@@ -2622,10 +2622,25 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 本批完整重核既有5c5d52全部32422字节，仅新增执行链分析与[明确范围清单](feature-gaps/damage-raw-normalization-20261108/SOURCE_PINS.json)，不重复提交同一反汇编。目标是把技能路线的record+44与后续processedAmount之间未闭合之处缩小，不创造无依据捷径。
 
 - 5c6353..5c636b从已选记录+44读DWORD写local308；该local在后续多个分支仍会修改，并非不可变原factor。比如5c8902的布尔上下文与5d72ae结果共同允许wrap32(3×raw)后向零除2；5c8952又按source属性138非零、5d739c映射后Type20决定百分比修正。不能单读+44就认定到达5cb819的金额。
-- 5c89f0首先读source属性C1，仅bit2置位才读169；169非零才进入实际修正。5c8a54再次读取169，按wrap32(raw×wrap32(100+169))再signed向零除100写回local308。第二次读取不能在任意可变属性模型里被无条件缓存成第一次值，非零也不等于正值。
+- 5c89f0首先读source属性C1，仅掩码0x2非零才读169；169非零才进入实际修正。5c8a54再次读取169，按wrap32(raw×wrap32(100+169))再signed向零除100写回local308。第二次读取不能在任意可变属性模型里被无条件缓存成第一次值，非零也不等于正值。
 - 更新raw后，5c8aa1调用60abe0(source属性owner,169,0,mode0)。这是实际清除一次性输入的业务调用，不是只读查询或可省略通知。必须保留“计算写raw→属性清零调用返回→后续修正”的顺序；若有限writer不支持该属性域，应在变更前显式拒绝，不可先写raw再假装清零成功。
 - 其后5c8aa6准备两个键0和5d739c(rawSkillID)，逐键依次查看source+9C0、条件+9F0及+A20容器并对当前raw继续修改。两键可能相同，原循环没有跳过重复键。不同容器还有target+15C类别门，完整lookup与规则生产未在本批闭合，因此不得把缺资料当所有容器为空，也不能把这些修正合成一次百分比乘法。
 - 明确到达5c8da9后，effectID11把local324改为0，其他ID保留此前值。接着计算local274 = wrap32(truncSigned(wrap32(raw×wrap32(100+local324-stack18))/100)-stack30)，结果signed<=0时设1。这里乘法、加减均是32位wrap，除法朝0截断；不能提升到无限精度后再只截一次，也不能把最后减项放到乘法前。
 - 5c8e0e与5c8e19随后分别把64位local270和local268清0，之后才按source13A、selector8上下文等进入防御拆分路径。local274的正数下限并不意味着local270立即等于它。已知后面5c939e或5c9bee等分支才产生local270，且仍有更多修改；本批未把防御与后续概率门整体关闭。
 
 差距结论：后续可验证实现应先保留raw、归一化基数和实际金额三个不同持有字段，并把169消耗作为真实副作用处理。以上只针对明确到达地址的执行语义，不是695整体伤害/AI恢复完成；真实NPC属性生产与完整receiver入口仍需独立核验。已共享技能路线，未执行原GS或更改运行代码。
+
+## 152. 双分量防御才首次生成local270金额，分量限幅不能合并（静态取证）
+
+本批重核[完整5c5d52的FDE及32422字节](feature-gaps/damage-split-defense-20261108/SOURCE_PINS.json)，聚焦5c8e24..5c93c5。复用既有原始反汇编，不重复导出、不执行原GS。以下属性均为十六进制索引，local数字为栈偏移；所有未特别标明的加减乘均按32位wrap，除法按signed向零截断。
+
+- 5c8e39先读source属性13A，signed>0且local314为0或1才走本段；否则跳5c97fc的另一条路径。本批不把另一条路径模拟为同一公式。local314来自技能selector8上下文，并非NPC类别。
+- 进入后再次读取source13A，不能无条件复用准入时的读值。令基数B=local274，P=truncSigned(wrap32(第二次13A×B)/100)。local314==0时part248=P、part24C=wrap32(B-P)；local314==1时两者反过来。原码不把13A夹到0..100，因此不能假定两分量非负。
+- 5c8f23..5c8f55将防御244/240及修正23C/238/234各清0。先后调用4b9eee(source)、条件调用4b9eee(target)；双方结果非零且signed WORD source+D6>target+D6、source+D6的值>79、target的值>74时，23C=min_signed(25,wrap32(3×(sourceLevel-targetLevel)+7))。这里读取的是signed WORD，不是unsigned等级比较。
+- 5c902c重新查询双方4b9eee，不能借用上一组结果。双方非零时依次读source1D6→234、source1D7→238，否则保持这两个初始0。不能把两组4b9eee合并成一次缓存判定。
+- 5c90a2..5c917a依次读target1B、sourceD1，生成def244=truncSigned(wrap32(target1B×wrap32(100-sourceD1-23C-234))/100)；再读target1A、重新读sourceD1，生成def240=truncSigned(wrap32(target1A×wrap32(100-sourceD1-23C-238))/100)。两个sourceD1查询也有原始顺序。
+- 5c9180..5c922c再读target9E，将truncSigned(wrap32(wrap32(target9E×part24C)×wrap32(100-23C-234))/10000)累加进def244；然后读target9D，以part248和238计算对应项累加进def240。这里分母10000且两次乘法各wrap，不能写成浮点百分比，不能用D1替换后两项中本来不存在的D1。
+- 5c922c先检查target+15C==5，再检查source+15C==5。双方均5时，各防御先min_signed(def,truncSigned(wrap32(part×85)/100))，再max_signed(0,结果)。其余类别则先max_signed(0,def)，再min_signed(结果,part)。这两个顺序在负分量/溢出下不同，不能统一成通常的clamp函数；亦不能把4b9eee的结果视为此处+15C类别检查。
+- 5c939e..5c93be按DWORD顺序计算wrap32(part24C-def244+part248-def240)，最终一次sign-extend至64位写local270。不能先把四项提升为64位；该写入没有额外max(1)或max(0)。它随后继续进入1250选择及其他修正，不是最终HP损失，更不能直接跳到5cb819或life bucket。
+
+差距结论：原+44、local308、local274、分量与local270是不同阶段。此段已能支持有明确到达前置、真实读取顺序的有限实现，但13A/D1/1D6/1D7与目标防御等实际生产、另一金额分支和后续变换仍未全部闭合。已同步技能路线，不新增运行代码、NPC注册或Host执行。

@@ -1,0 +1,22 @@
+{
+  "scope": "Conditional split defense production of local270; not final damage",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x5c5d52",
+      "end_exclusive": "0x5cdbf8",
+      "bytes": 32422,
+      "sha256": "32863c9ea565ce983edbc801afe8feba4b13284d6a650b0a70e98f19396410f1",
+      "fde_verified": true,
+      "evidence": "../damage-channel-entry-20261108/5c5d52.asm"
+    }
+  ],
+  "status": "PASS",
+  "analyzed_ranges": [
+    {
+      "start": "0x5c8e24",
+      "end_exclusive": "0x5c93c5",
+      "purpose": "split gate, ordered defense reads and first local270 write"
+    }
+  ]
+}
