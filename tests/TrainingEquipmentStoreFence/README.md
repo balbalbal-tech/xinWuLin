@@ -72,3 +72,30 @@ step remains a separately versioned multi-slot aggregate plus owned-source bindi
 then Store transaction API/receipt closure, then authenticated protocol and client.
 Do not retrofit extra slots into current training weapon keys or migrate live saves
 based on the candidate in-memory model. All current frozen candidates untouched.
+
+## Real-Store anchored candidate preview
+
+TrainingEquipmentCandidateAnchor joins the actual equipped training instance to
+the independent opaque-ID model and operation receipts. Capture requires a current
+verified Store fence and an actually equipped source; no bag cell is guessed for
+an unequipped ordinary inventory item. The initial candidate uses the actual
+character, Store revision, complete instance identity/generation and native slot2.
+The actual aggregate SHA remains separately anchored, not confused with the
+candidate-only snapshot digest. Candidate staging capacity/cells are explicitly
+NEW coordinates, not ordinary backpack coordinates.
+
+PreviewUnequip and ValidatePreview require the same unchanged real Store root.
+They generate/replay the independent receipt and never call a Store mutation.
+A real subsequent commit invalidates the preview. The adapter deliberately has
+no Commit API: mapping candidate cells into the old single-weapon save would be
+an incorrect implicit migration. This is only the one verified real instance,
+not arbitrary multi-part ownership, issuance, admission or gameplay integration.
+
+65 checks pass (58 previous regression +7 anchor-specific checks): real owner/
+revision/root and source identity linkage, candidate replay conservation, no
+persistent-byte/equipped-state change during preview, rejection of un-equipped
+capture, forged digest, out-of-bounds staging cell and stale anchor after a real
+Store commit. Guard120s/group1024/process768MiB unchanged; exit0,
+bounded_failure=null,6.52s; peak389504/220768KiB. No Host/Client build or engine.
+Parent78dd0ced041572d34f7e341ef7e2a92e71296fb0. Existing saves remain unchanged
+except fresh isolated test fixtures; frozen candidates untouched.

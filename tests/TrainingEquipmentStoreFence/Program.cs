@@ -29,6 +29,7 @@ using(var store=FreshCombatQuestStore.CreateTrainingEquipmentGeneric(path,policy
  identity=captured.Binding.Instance.InstanceId;
  Check(captured.StoreRevision==claimed.StoreRevision&&!captured.Equipped&&identity==claimed.Equipment!.Instance!.InstanceId,"actual_owned_snapshot_binding");
  Check(store.ReadCommittedBytes().SequenceEqual(beforeRead),"capture_does_not_write");
+ Reject(()=>TrainingEquipmentCandidateAnchor.CaptureEquipped(store,table,positions,64),"unworn_source_has_no_inferred_bag_cell");
  Reject(()=>TrainingEquipmentBoundCommand.Equip(store,retired,captured,Guid.NewGuid().ToString("N")),"bound_command_rejects_retired_actual_lease");
  Check(store.ReadCommittedBytes().SequenceEqual(beforeRead),"retired_lease_rejection_no_write");
  string equipOperation=Guid.NewGuid().ToString("N");
@@ -36,6 +37,14 @@ using(var store=FreshCombatQuestStore.CreateTrainingEquipmentGeneric(path,policy
  Reject(()=>captured.RequireCurrent(store),"old_fence_rejected_after_real_commit");
  Reject(()=>store.UnequipTrainingWeapon(owner,claimed,Guid.NewGuid().ToString("N")),"real_store_rejects_old_expected_snapshot");
  var fresh=TrainingEquipmentStoreFence.Capture(store,table,positions);fresh.RequireCurrent(store);
+ var anchor=TrainingEquipmentCandidateAnchor.CaptureEquipped(store,table,positions,64);
+ byte[] beforePreview=store.ReadCommittedBytes();
+ var preview=anchor.PreviewUnequip(store,Guid.NewGuid().ToString("N"),63);var staged=anchor.ValidatePreview(store,preview);
+ Check(anchor.Initial.Owner==equipped.CharacterId&&anchor.Initial.Revision==equipped.StoreRevision&&anchor.StoreAggregateSha256==equipped.AggregateSha256,"candidate_bound_to_real_store_owner_revision_root");
+ Check(anchor.Initial.Locations[identity]==new EquipmentPlanWorn(2)&&staged.Locations[identity]==new EquipmentPlanBag(63)&&ReferenceEquals(staged.Instances,anchor.Initial.Instances),"actual_identity_through_candidate_receipt_without_loss");
+ Check(store.ReadCommittedBytes().SequenceEqual(beforePreview)&&store.Read().Equipment!.Equipped,"preview_does_not_write_or_unequip_actual_store");
+ Reject(()=>anchor.ValidatePreview(store,preview with{BeforeSha256=new string('0',64)}),"preview_root_forgery");
+ Reject(()=>anchor.PreviewUnequip(store,Guid.NewGuid().ToString("N"),64),"staging_bounds");
  Check(fresh.Equipped&&fresh.StoreRevision==equipped.StoreRevision&&fresh.Binding.Instance.InstanceId==identity,"new_fence_retains_instance_after_equip");
  Check(fresh.InventorySha256==captured.InventorySha256&&fresh.AggregateSha256!=captured.AggregateSha256,"ownership_constant_aggregate_advances");
  Reject(()=>TrainingEquipmentBoundCommand.Unequip(store,owner,captured,Guid.NewGuid().ToString("N")),"bound_command_rejects_old_fence");
@@ -44,6 +53,7 @@ using(var store=FreshCombatQuestStore.CreateTrainingEquipmentGeneric(path,policy
  Check(store.ReadCommittedBytes().SequenceEqual(beforeRejected),"replay_rejection_no_write");
  var unequipped=TrainingEquipmentBoundCommand.Unequip(store,owner,fresh,Guid.NewGuid().ToString("N"));
  Check(!unequipped.Equipment!.Equipped&&unequipped.InventorySha256==claimed.InventorySha256&&unequipped.Equipment.Instance!.InstanceId==identity,"actual_bound_unequip_conserves_owned_instance");
+ Reject(()=>anchor.ValidatePreview(store,preview),"committed_store_change_invalidates_preview");
  var finalFence=TrainingEquipmentStoreFence.Capture(store,table,positions);
  _=TrainingEquipmentBoundCommand.Equip(store,owner,finalFence,Guid.NewGuid().ToString("N"));
  captured=TrainingEquipmentStoreFence.Capture(store,table,positions);hash=captured.AggregateSha256;persisted=store.ReadCommittedBytes();
