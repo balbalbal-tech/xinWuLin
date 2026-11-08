@@ -1,0 +1,23 @@
+{
+  "scope": "Region object message construction and selective reset/linked cleanup; no claim of delivery or full item destruction",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x7ab79a",
+      "end_exclusive": "0x7ab954",
+      "bytes": 442,
+      "sha256": "db3ec266889f80b3d8ac739109f55221a70841192d4dc7bf5d541d685b93025e",
+      "fde_verified": true,
+      "evidence": "../region-object-notify-reset-20261108/7ab79a.asm"
+    },
+    {
+      "entry": "0x7aa9da",
+      "end_exclusive": "0x7aab65",
+      "bytes": 395,
+      "sha256": "6a71372bdc0d22c9b29729a77e0fd8246aba31daa66a529fbd54f4f88d76b9a2",
+      "fde_verified": true,
+      "evidence": "../region-object-notify-reset-20261108/7aa9da.asm"
+    }
+  ],
+  "status": "PASS"
+}
