@@ -1,0 +1,47 @@
+{
+  "scope": "Actual handlers producing attributes13A/D1/1D6/1D7; not live NPC activation",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x724d66",
+      "end_exclusive": "0x724dd1",
+      "bytes": 107,
+      "sha256": "3244efcd9d75c707c6bff5c879470927426fe6b6a5a36c8e0d2162fbd5809610",
+      "fde_verified": true,
+      "evidence": "../damage-defense-input-producers-20261108/724d66.asm"
+    },
+    {
+      "entry": "0x72050c",
+      "end_exclusive": "0x720609",
+      "bytes": 253,
+      "sha256": "9976a402f862d02fb7ac90ac4af8d6e91696f615b0d89a0d69c155e0fbe54448",
+      "fde_verified": true,
+      "evidence": "../damage-defense-input-producers-20261108/72050c.asm"
+    },
+    {
+      "entry": "0x72fb50",
+      "end_exclusive": "0x72fb92",
+      "bytes": 66,
+      "sha256": "989e336d79f46eb811f0b49f4c68a6b8e76bfd99d975fb345bce61205c76fc86",
+      "fde_verified": true,
+      "evidence": "../damage-defense-input-producers-20261108/72fb50.asm"
+    },
+    {
+      "entry": "0x72fb92",
+      "end_exclusive": "0x72fbd4",
+      "bytes": 66,
+      "sha256": "26d2f4f151873b0ceab27fc769443d6328dacdea7706eb1c354e8a8c18ce0ff6",
+      "fde_verified": true,
+      "evidence": "../damage-defense-input-producers-20261108/72fb92.asm"
+    },
+    {
+      "entry": "0x72efd2",
+      "end_exclusive": "0x72f0de",
+      "bytes": 268,
+      "sha256": "8ce5d9ec229792414fe412870f3ca816f09522f821167eda25e3c5685722ddba",
+      "fde_verified": true,
+      "evidence": "../damage-defense-input-producers-20261108/72efd2.asm"
+    }
+  ],
+  "status": "PASS"
+}

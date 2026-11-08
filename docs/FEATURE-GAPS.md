@@ -2644,3 +2644,15 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - 5c939e..5c93be按DWORD顺序计算wrap32(part24C-def244+part248-def240)，最终一次sign-extend至64位写local270。不能先把四项提升为64位；该写入没有额外max(1)或max(0)。它随后继续进入1250选择及其他修正，不是最终HP损失，更不能直接跳到5cb819或life bucket。
 
 差距结论：原+44、local308、local274、分量与local270是不同阶段。此段已能支持有明确到达前置、真实读取顺序的有限实现，但13A/D1/1D6/1D7与目标防御等实际生产、另一金额分支和后续变换仍未全部闭合。已同步技能路线，不新增运行代码、NPC注册或Host执行。
+
+## 153. 防御拆分的13A与穿透D1/1D6/1D7存在真实效果写入器，撤销并非统一clamp（静态取证）
+
+本批按原ELF动态符号定位业务入口，再独立核验[五个完整FDE、760字节](feature-gaps/damage-defense-input-producers-20261108/SOURCE_PINS.json)。符号只用于定位，以下字段/条件均以指令为准；不把属性编号当效果ID，也不把找到handler等同已完成NPC激活。
+
+- [724d66 AttackTrans](feature-gaps/damage-defense-input-producers-20261108/724d66.asm)直接写NPC+1C0属性owner的13A。模式0调用60abe0(index13A,value,mode1)，模式非0先32位neg输入再以mode1写入。该体没有value正数门、没有0..100限幅，也没有读取后归零。此前receiver的13A>0准入和进入后再次读取因此必须保留；不能因为名称含Trans就自行限定百分比。
+- [72050c IgnorePointDefencePercent](feature-gaps/damage-defense-input-producers-20261108/72050c.asm)先检查输入signed>0，否则完全不写、不读D1。模式0先60abe0(D1,value,mode1)，再4d483a(D1)，只有读回signed>100才60abe0(D1,100,mode0)。模式非0先加32位负输入，再读取D1，只有读回负数才设置0。加法分支不会修复负初值，撤销分支也不会修复高于100的初值；不能把两者替换为统一clamp(current±value,0,100)。
+- [72fb50](feature-gaps/damage-defense-input-producers-20261108/72fb50.asm)和[72fb92](feature-gaps/damage-defense-input-producers-20261108/72fb92.asm)动态符号分别为FUNC_INGORE_PHYSICAL_PARMOR_PER、FUNC_INGORE_MAGIC_PARMOR_PER（保留原拼写）。两者将属性1D6/1D7、原value/NPC/mode和上限100传给[72efd2](feature-gaps/damage-defense-input-producers-20261108/72efd2.asm)，不是直接设置比例，也不是概率随机判断。
+- 72efd2先value>0门。非零mode：60abe0(index,-value,mode1)返回后读属性，负则mode0设置0；零mode：先加value，只有cap>0才读取并判断是否超过cap，超过才设置cap。此处两个真实wrapper固定cap100。所有读取都发生在写入返回后，必须保留真实writer的饱和及副作用，不能预先对旧值算一个最终设置值来替代调用。
+- 这些入口只证明“已有属性owner如何收到一次效果输入”。实际效果ID→函数注册、最终value生产、NPC初值、启停调用及其他写入者尚需单独闭合。尤其13A无本地夹限与D1等单边夹限是不同合同，不支持从正常测试值反推全部属性始终处在0..100。
+
+差距结论：技能线可以用这些真实生产者驱动同一有限属性owner，再让receiver按原顺序读取，避免把整个防御阶段永远建立在外供合成属性上。但仍不能宣布695/怪物实际持有效果或最终伤害链已接通。本批只提交证据与差距说明，无运行代码或GS执行。
