@@ -2041,3 +2041,17 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - 前节空cell默认规则在已产生原始字段项的来源域内仍成立。技能路线提交50d91ab13的4945原行投影明确接受已索引cell bytes与inBounds，不执行文件Load、转换或NPC注册，因此无需把此新门错误地当作其回归失败；应继续保留该有限输入契约。
 
 差距结论：基线 b40e2c8 及当前有限模板投影不能声称完整原文件加载已接入。尚需原初始化配置、具体路径向量及转换实现才能证明某运行路径是否经过转换；本批只定位选择规则，不运行原程序或处理任何用户凭据。已同步技能路线，原文件静态投影与真实装载应分别验收。
+
+
+## 106. 转换路径来自xx_config.ini，转换结果会重写KTab原缓冲
+
+完整[初始化f75e4a](feature-gaps/ktab-decode-config-writeback-20261108/f75e4a.asm)、[转换包装f73a70](feature-gaps/ktab-decode-config-writeback-20261108/f73a70.asm)及[unsigned最小值4a6f4b](feature-gaps/ktab-decode-config-writeback-20261108/4a6f4b.asm)共1558字节已按FDE/原ELF核验，见[SOURCE_PINS](feature-gaps/ktab-decode-config-writeback-20261108/SOURCE_PINS.json)；配置键原字节见[STRINGS](feature-gaps/ktab-decode-config-writeback-20261108/STRINGS.json)。转换后写回代码仍引用第104节完整f5a394，不重复发布。
+
+- f75e4a在栈上构造路径“\settings\xx_config.ini”，以f56b28(path,0,0)取得配置对象并由包装检查是否可用；失败返回0，不到末尾m_bInited=1。当前云端已有文件树未发现同名配置，这不证明原仓库或实际部署不存在该文件，也不能推定运行值。
+- 先通过虚槽50读[Main] Switch，默认参数0；只有该调用返回非零才修改m_bDecodeMode，值恰为1则true，其余false。读取失败不在此分支主动清旧mode。随后读[FilePath_X] Count，默认0，忽略该调用返回值，以输出local作为循环上界。
+- 循环signed i=1..Count，sprintf("%s%d","X_",i)生成键，再通过虚槽48读[FilePath_X]，默认空串、输出容量256。读取成功且首字节非零才将字符串追加到m_vDecodePathVec。此完整函数没有先清vector，也没有去重；不能把重新初始化擅自解释为替换全部旧路径。正常尾部设m_bInited=1并返回1，即使Count为0或未添加路径。
+- f73a70包装不是原文透传：准备固定长度输入后建立处理对象链，以strlen读取传入缓冲长度，交给f77440并通过f774ba终结，结果写入返回string。此处没有采用KTab的显式文件尺寸作为字符串输入长度，因此不能假设嵌入NUL后的原字节仍会进入转换。内部密码处理依赖仍未逐一核验，本批不宣称已经复现算法、填充或异常语义。
+- f5a394在该调用正常返回后，f5a70b起先清零原缓冲的原size字节，再以strncpy复制返回string。复制长度及this+18都取min(low32(string.size),原size)，其unsigned比较由4a6f4b固定。因使用strncpy而非memcpy，转换结果中的NUL也影响写回内容；随后才进入字段扫描。所以转换可以改变TAB、换行、字段长度及数量，不能把转换前cell投影视作转换后的表。
+- 对转换关闭或路径未精确命中的输入，前节原缓冲解析域不变。对开启并命中的实际路径，必须取得相应配置和真实转换结果再验证字段；不得用合成开关证明原模板在现场必然开启或关闭。
+
+差距结论：已把路径选择的上游固定到具体配置节/键与有状态追加规则，并证明转换会写回表缓冲。技能路线可据此明确其原始字段投影的适用范围；真实配置资源、完整转换算法及原版运行装载尚未恢复，未执行原GS或接入Host。
