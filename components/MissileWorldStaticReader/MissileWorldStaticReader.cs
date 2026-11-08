@@ -5,6 +5,7 @@ using Jianxia2.Server.GS.Maps;
 namespace Jianxia2.SourceComponents;
 /// <summary>NEW read-only original-grid source bound to an existing public topology owner.
 /// Never fills live Host arrays, activates regions or substitutes missing overlays.</summary>
+public readonly record struct StaticRegionReadIdentity(int World,int Region,int RegionCount,int SourceMapId,long OriginX,long OriginY);
 public sealed class MissileWorldStaticReader
 {
     private readonly New_MobileWorldRegionOwner world;
@@ -18,6 +19,17 @@ public sealed class MissileWorldStaticReader
         var copy=(byte[])originalPak.Clone();PackageSha256=Convert.ToHexString(SHA256.HashData(copy)).ToLowerInvariant();
         if(!string.Equals(PackageSha256,expectedSha256,StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("Unexpected original grid package");
         _=world.Regions;this.world=world;archive=new(copy);
+    }
+    public StaticRegionReadIdentity DescribeRegion(int regionIndex)
+    {
+        lock(gate)
+        {
+            var regions=world.Regions;
+            if(regionIndex<0||regionIndex>=regions.Count)throw new ArgumentOutOfRangeException(nameof(regionIndex));
+            var r=regions[regionIndex];
+            if(!ReferenceEquals(r.World,world)||r.RegionArrayIndex!=regionIndex)throw new InvalidOperationException("Region identity mismatch");
+            return new(world.WorldIndex,regionIndex,regions.Count,world.Descriptor.MapId,r.OriginX,r.OriginY);
+        }
     }
     public uint? ReadRawCell(int expectedWorldIndex,int regionIndex,int x,int y)
     {
