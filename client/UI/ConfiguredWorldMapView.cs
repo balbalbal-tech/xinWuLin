@@ -43,6 +43,7 @@ public partial class ConfiguredWorldMapView : Control
     private readonly Dictionary<string, Texture2D?> _images = new(StringComparer.Ordinal);
     private bool _detail;
     private bool _routesOnly;
+    private (uint Map,long Epoch,double X,double Z)? _portalNearOrigin;
     private double _zoom = .5;
     private int _npcPage;
     private int _localZoomStep;
@@ -140,7 +141,7 @@ public partial class ConfiguredWorldMapView : Control
     {
         if (IsOpen) return true;
         if (!_state.Open()) return false;
-        _detail = false; _routesOnly = false; _npcPage = 0; _localZoomStep = 0; _npcQuery = ""; _npcKind = WorldMapEntityKind.All; Visible = true; BuildWindow(); OpenChanged?.Invoke(true); return true;
+        _detail = false; _routesOnly = false; _portalNearOrigin=null; _npcPage = 0; _localZoomStep = 0; _npcQuery = ""; _npcKind = WorldMapEntityKind.All; Visible = true; BuildWindow(); OpenChanged?.Invoke(true); return true;
     }
     public void Close()
     {
@@ -320,9 +321,22 @@ public partial class ConfiguredWorldMapView : Control
         var selectedTitle=Ui.Label(selected.Name + "  [" + selected.Id + "]",23,Ui.Gold);
         if(CompactLayout){selectedTitle.ClipText=true;selectedTitle.TextOverrunBehavior=TextServer.OverrunBehavior.TrimEllipsis;selectedTitle.SizeFlagsHorizontal=SizeFlags.ExpandFill;}
         header.AddChild(selectedTitle);
-        var portals = catalog.Portals.Where(x => x.SourceMapId == selected.Id).ToArray();
+        var portals = _portalNearOrigin is{} sortOrigin&&sortOrigin.Map==selected.Id&&sortOrigin.Map==_state.CurrentMapId&&sortOrigin.Epoch==_state.OwnerEpoch
+            ? catalog.PortalsNear(selected.Id,sortOrigin.X,sortOrigin.Z).ToArray()
+            : catalog.Portals.Where(x => x.SourceMapId == selected.Id).ToArray();
         var npcs = catalog.Npcs.Where(x => x.MapId == selected.Id).ToArray();
         _content.AddChild(Ui.Wrap($"传送连接 {portals.Length} · 来源NPC {npcs.Count(x => x.SourceNpc)} · 怪物 {npcs.Count(x => x.Monster)} · 其他配置 {npcs.Count(x => !x.SourceNpc && !x.Monster)}  |  {Availability(selected.Availability)}", 17, Ui.Muted));
+        if(selected.Id==_state.CurrentMapId&&portals.Length>1)
+        {
+            var sort=Ui.Button("按当前位置就近排列入口",()=>
+            {
+                if(!Current(generation)||selected.Id!=_state.CurrentMapId||_state.X is not double x||_state.Z is not double z||!double.IsFinite(x)||!double.IsFinite(z))return;
+                _portalNearOrigin=(selected.Id,_state.OwnerEpoch,x,z);_state.RefreshView();BuildWindow();
+            });
+            sort.Name="WorldMapSortNearbyPortals";
+            sort.TooltipText="NEW：仅按点击时坐标到入口的直线距离排序；移动后可再次点击重排。不代表步行距离、可达性或准入，不自动走路或传送。不可用入口仍保留原禁用状态。";
+            _content.AddChild(sort);
+        }
         BuildDetailImage(selected, portals, npcs);
         var portalScroll = new ScrollContainer { CustomMinimumSize = new(0, 70), SizeFlagsVertical = SizeFlags.ExpandFill,
             HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled }; _content.AddChild(portalScroll);

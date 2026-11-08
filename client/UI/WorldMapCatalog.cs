@@ -53,6 +53,23 @@ public sealed class WorldMapCatalog
                 .GroupBy(p => p.SourceMapId).ToDictionary(g => g.Key, g => g.ToArray()));
     }
     public WorldMapCatalogMap? Find(uint id) => _maps.GetValueOrDefault(id);
+    // NEW explicit display sort, never navigation distance or availability.
+    // Preserve catalog row identities and stable ordering for equal distances.
+    public IReadOnlyList<WorldMapCatalogPortal> PortalsNear(uint mapId,double? x,double? z)
+    {
+        var rows=Portals.Where(p=>p.SourceMapId==mapId);
+        if(x is not double ox||z is not double oz||!double.IsFinite(ox)||!double.IsFinite(oz))return Array.AsReadOnly(rows.ToArray());
+        double Distance(WorldMapCatalogPortal p)
+        {
+            double dx=Math.Abs(p.X-ox),dz=Math.Abs(p.Z-oz),largest=Math.Max(dx,dz);
+            if(!double.IsFinite(largest))return double.PositiveInfinity;
+            if(largest==0)return 0;
+            double ratio=Math.Min(dx,dz)/largest;
+            return largest*Math.Sqrt(1+ratio*ratio);
+        }
+        return Array.AsReadOnly(rows.OrderBy(Distance).ToArray());
+    }
+
     // Parse the existing explicit lookup syntax for read-only presentation.
     // Returning a query neither selects an entity nor grants an action.
     public static bool TryGetEntityQuery(string? text, out string entityQuery)
