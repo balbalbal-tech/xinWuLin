@@ -1989,3 +1989,15 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - 两个已安装处理器的业务语义不在本批恢复；2F空槽仅消除该域的消息变换依赖，不消除接收者过滤、访问预算、global+130B20传输函数及客户端协议处理。
 
 差距结论：基线 b40e2c8 尚未恢复原版网络交付，但现在可为构造域2F通知提供真实“无变换”依据，而非新增虚假回调。下一执行链需要同一全局表初始化状态和真实连接发送入口，不能将空slot返回当消息成功送达。已同步技能路线此限定结论。
+
+
+## 102. 发送函数由启动输入安装，空输入落到不发送的dummy
+
+完整[67b1c8 回调安装](feature-gaps/transport-callback-installation-20261108/67b1c8.asm)232字节及[67b1b2 dummy](feature-gaps/transport-callback-installation-20261108/67b1b2.asm)21字节已按FDE/原字节核验，见[SOURCE_PINS](feature-gaps/transport-callback-installation-20261108/SOURCE_PINS.json)。[真实重定位](feature-gaps/transport-callback-installation-20261108/RELOCATION.txt)将GOT1E8A780绑定到DummyServerSendMsgToClient(int,const void*,int)。
+
+- 67b1c8第二参数非空时直接存入global+130B20；为空时选择上述dummy。第三参数另写global+130B28，不可与发送函数混淆。安装发生在后续资源查找和初始化调用之前。
+- dummy完整体仅接收并保存三个参数，返回0；没有socket、队列、发送callee或其他调用。因此原版也存在“已经调用发送槽但没有实际交付”的明确配置路径，不能将6d1478执行到间接调用作为交付成功判据。
+- 安装后的资源查找6f648c若返回null，记录日志后仍到共同尾部返回1；非null则执行f6794e、虚槽38与f6798e后同样返回1。返回1既不证明实际callback非dummy，也不证明资源查找成功，不能据此生成“网络已就绪”的验收结论。
+- 对实际提供的非空callback，本函数没有内容验证，也不持有其返回值契约。消息2F在构造域无变换，只证明可到安装好的槽；真实网络调用、缓冲生命周期、失败重试与客户端确认仍取决于上游提供的callback实现。
+
+差距结论：当前基线 b40e2c8 尚未恢复原版交付路径。本批将阻塞定位为启动callback来源与实现，而非继续猜2F消息变换器。后续须找到真实安装参数或明确标注NEW传输协议，不允许用dummy返回或一次间接调用冒充原版死亡/移除同步已完成。已同步技能路线此边界。
