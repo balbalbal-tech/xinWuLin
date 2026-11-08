@@ -98,6 +98,12 @@ try
   Check(cold.Authorize(ownedToken)&&cold.AccessToken==ownedToken,"native cold credential remains valid");
  }
  Check(protectedFiles.All(pair=>pair.Value.SequenceEqual(File.ReadAllBytes(Path.Combine(storeRoot,pair.Key)))),"cold open is byte preserving");
+ if(args.Length>2&&args[2].Length>0)
+ {
+  if(!Path.IsPathFullyQualified(args[2]))throw new Exception("receipt path must be absolute");
+  using var receipt=new FileStream(args[2],FileMode.CreateNew,FileAccess.Write,FileShare.None);
+  JsonSerializer.Serialize(receipt,new{catalogIdentity=input.CatalogSha256,legacyIdentity=legacy.CatalogSha256,populationIdentity=input.Population.IdentitySha256,configurationSha256=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(cfg))).ToLowerInvariant(),navigationIdentity=input.NavigationIdentities[1],clientInputSourceSha256=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(Path.Combine(root,"client/Business/New_ConfiguredWorldClientInputs.cs")))).ToLowerInvariant()});
+ }
  Console.WriteLine(JsonSerializer.Serialize(new{status="PASS_NATIVE_SAVE_AUTH_COLD_OPEN_CLOSED518",checks,catalogIdentity=catalog.IdentitySha256,playableMaps=catalog.PlayableMaps.Select(x=>x.ClientMapId),mapOpened=false}));
 }
 finally{Directory.Delete(scratch,true);}

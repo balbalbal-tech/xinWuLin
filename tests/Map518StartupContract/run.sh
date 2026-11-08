@@ -8,4 +8,4 @@ printf '%s  %s\n' 09980b2db14ba79fce3ed092ca97ba3c30e2eaf62d7e540ddd03bca26ebde6
 host=/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0
 python3 tests/Map518StartupContract/prepare.py
 dotnet build tests/Map518StartupContract/Map518StartupContract.csproj -c Release -m:1 /p:BuildInParallel=false /p:UseSharedCompilation=false /p:ClientAssemblyDirectory="$assembly" /p:HostAssemblyDirectory="$host" /p:GodotSharp="$CLOUD_TOOLCHAIN_ROOT/dotnet-home/.nuget/packages/godotsharp/4.6.3/lib/net8.0/GodotSharp.dll"
-dotnet tests/Map518StartupContract/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll "$PWD" /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108
+dotnet tests/Map518StartupContract/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll "$PWD" /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108 "${1:-}"

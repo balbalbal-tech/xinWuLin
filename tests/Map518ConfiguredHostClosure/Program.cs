@@ -19,3 +19,5 @@ foreach(var type in assembly.GetTypes().Where(t=>t.Namespace=="Jianxia2.Business
  foreach(var constructor in type.GetConstructors(flags)){checkedSignatures++;foreach(var parameter in constructor.GetParameters())Check(parameter.ParameterType);}
 }
 Console.WriteLine(JsonSerializer.Serialize(new{status="PASS_ACTUAL_CONFIGURED_HOST_SOURCE_CLOSURE_NOT_STARTED",checkedTypes,checkedSignatures,assemblyMvid=assembly.ManifestModule.ModuleVersionId,hostStarted=false,mapOpened=false}));
+
+if(args.Length==2)await NativeTcpProbe.Run(args[0],args[1]);
