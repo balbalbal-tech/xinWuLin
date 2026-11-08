@@ -1,0 +1,92 @@
+{
+  "method": "read-only immutable map/commit JSON, no Store opening, no token/profile read, no runtime retry",
+  "allDamageMapByteHashesMatch": true,
+  "missReferencedByHashVerifiedCommitCount": 3,
+  "outcomeEnumSource": "server-business/SourceAlignedDamage/core/Contracts.cs:38 (Rejected=0, Miss=1, Hit=2)",
+  "observations": [
+    {
+      "combatRevision": 2,
+      "damage": 25,
+      "hpAfter": 75,
+      "sourceOutcome": 2,
+      "deathRecorded": false
+    },
+    {
+      "combatRevision": 3,
+      "damage": 25,
+      "hpAfter": 50,
+      "sourceOutcome": 2,
+      "deathRecorded": false
+    },
+    {
+      "combatRevision": 4,
+      "damage": 25,
+      "hpAfter": 25,
+      "sourceOutcome": 2,
+      "deathRecorded": false
+    },
+    {
+      "combatRevision": 5,
+      "damage": 25,
+      "hpAfter": 0,
+      "sourceOutcome": 2,
+      "deathRecorded": true
+    },
+    {
+      "combatRevision": 6,
+      "damage": 25,
+      "hpAfter": 75,
+      "sourceOutcome": 2,
+      "deathRecorded": false
+    },
+    {
+      "combatRevision": 7,
+      "damage": 25,
+      "hpAfter": 50,
+      "sourceOutcome": 2,
+      "deathRecorded": false
+    },
+    {
+      "combatRevision": 8,
+      "damage": 25,
+      "hpAfter": 25,
+      "sourceOutcome": 2,
+      "deathRecorded": false
+    },
+    {
+      "combatRevision": 10,
+      "damage": 25,
+      "hpAfter": 0,
+      "sourceOutcome": 2,
+      "deathRecorded": true
+    },
+    {
+      "combatRevision": 11,
+      "damage": 25,
+      "hpAfter": 75,
+      "sourceOutcome": 2,
+      "deathRecorded": false
+    },
+    {
+      "combatRevision": 12,
+      "damage": 25,
+      "hpAfter": 50,
+      "sourceOutcome": 2,
+      "deathRecorded": false
+    },
+    {
+      "combatRevision": 13,
+      "damage": 25,
+      "hpAfter": 25,
+      "sourceOutcome": 2,
+      "deathRecorded": false
+    },
+    {
+      "combatRevision": 14,
+      "damage": 0,
+      "hpAfter": 25,
+      "sourceOutcome": 1,
+      "deathRecorded": false
+    }
+  ]
+}

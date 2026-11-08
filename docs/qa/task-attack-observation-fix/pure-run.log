@@ -1,0 +1,44 @@
+PASS 1 persisted failure shape now completes miss HP25
+PASS 2 lethal hit completes HP0
+PASS 3 nonfixed source hit completes without hardcoded25
+PASS 4 miss cannot claim damage
+PASS 5 hit cannot claim unchanged HP
+PASS 6 full two-page miss accepted
+PASS 7 incomplete health not accepted
+PASS 8 incomplete pose not accepted
+PASS 9 reversed health not accepted
+PASS 10 reversed pose not accepted
+PASS 11 mismatched result rejected 10
+PASS 12 mismatched result rejected 11
+PASS 13 mismatched result rejected 12
+PASS 14 mismatched result rejected 13
+PASS 15 mismatched result rejected 14
+PASS 16 mismatched result rejected 15
+PASS 17 mismatched result rejected 16
+PASS 18 mismatched result rejected 17
+PASS 19 mismatched result rejected 18
+PASS 20 mismatched result rejected 19
+PASS 21 mismatched result rejected 20
+PASS 22 stale or invalid health rejected 21
+PASS 23 stale or invalid health rejected 22
+PASS 24 stale or invalid health rejected 23
+PASS 25 stale or invalid health rejected 24
+PASS 26 stale or invalid health rejected 25
+PASS 27 stale or invalid health rejected 26
+PASS 28 stale or invalid health rejected 27
+PASS 29 stale or invalid health rejected 28
+PASS 30 stale or invalid pose rejected 29
+PASS 31 stale or invalid pose rejected 30
+PASS 32 stale or invalid pose rejected 31
+PASS 33 stale or invalid pose rejected 32
+PASS 34 stale or invalid pose rejected 33
+PASS 35 stale or invalid pose rejected 34
+PASS 36 stale or invalid pose rejected 35
+PASS 37 stale or invalid pose rejected 36
+PASS 38 mixed health pages rejected
+PASS 39 mixed pose owners rejected
+PASS 40 request target mismatch rejected
+PASS 41 missing runtime pose scope rejected
+PASS 42 dead before target rejected
+PASS 43 no snapshot cannot complete
+PASS TOTAL 43 PURE_TEST_WAIT_EVIDENCE_NO_HOST_NO_TCP_NO_STORE_OPEN
