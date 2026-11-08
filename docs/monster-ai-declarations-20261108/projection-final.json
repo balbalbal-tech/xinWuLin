@@ -1,0 +1,976 @@
+{
+  "boundaries": "aiScriptId is an identifier, not an executed script; OutCombatRevive is distinct from spawn Respawn; no attack, chase, cooldown or respawn policy changes.",
+  "coverage": {
+    "maps": 31,
+    "prototypes": 64,
+    "rows": 6097
+  },
+  "kind": "source-declarations-only-not-runtime",
+  "prototypes": [
+    {
+      "binaryPrototypeRowSha256": "da234986a06d409c6cbfdd6adee8bb41d755e503e01294e03729a23abeec3d99",
+      "canonicalDecodedPrototypeSha256": "a88480a699a1a6c3195b8f5625f0c996fd23c6e1bd894c92e5b325fec19fbaee",
+      "declarations": {
+        "aiScriptId": 39,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 60000,
+        "minRespawnTime": 60000,
+        "senseRadius": 6.0,
+        "speedRun": 0.0,
+        "speedWalk": 0.0
+      },
+      "prototypeId": 1073,
+      "sourceOutCombatRevive": false
+    },
+    {
+      "binaryPrototypeRowSha256": "fb4eec64ab60fcb631aa31a60623e571e81fe0d229fa79a4f6de85a59cc9feee",
+      "canonicalDecodedPrototypeSha256": "b5f8e1e399af3dc8fa7cbf585725e6ca425b04b981c17193a3b0ff6e915d4e4c",
+      "declarations": {
+        "aiScriptId": 40,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 60000,
+        "minRespawnTime": 60000,
+        "senseRadius": 6.0,
+        "speedRun": 0.0,
+        "speedWalk": 0.0
+      },
+      "prototypeId": 1074,
+      "sourceOutCombatRevive": false
+    },
+    {
+      "binaryPrototypeRowSha256": "1f20576add3b77d04de9e63c46ce511b9b5b6fa7812534f1e94b66f77d4a3b5b",
+      "canonicalDecodedPrototypeSha256": "e45e990bb2bcf7d4e9010d1c888cbb1465d202c912156f68f24919bfd72276cc",
+      "declarations": {
+        "aiScriptId": 70,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 60000,
+        "minRespawnTime": 60000,
+        "senseRadius": 6.0,
+        "speedRun": 0.0,
+        "speedWalk": 0.0
+      },
+      "prototypeId": 1075,
+      "sourceOutCombatRevive": false
+    },
+    {
+      "binaryPrototypeRowSha256": "37e88f43408aa78fa7feef6f087d746ceae78089f9fc63b56cb5c999fa388527",
+      "canonicalDecodedPrototypeSha256": "54732f34bb47867fab306d499670522c40dbdb4c98ecb2d4318ee7a53cde057e",
+      "declarations": {
+        "aiScriptId": 37,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 60000,
+        "minRespawnTime": 60000,
+        "senseRadius": 6.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 1076,
+      "sourceOutCombatRevive": false
+    },
+    {
+      "binaryPrototypeRowSha256": "e6a367f0845122b8d96f7ab5754e7a662f2073cc963c4ad0a214d11760a188de",
+      "canonicalDecodedPrototypeSha256": "518098e0e9fe7d802de486afff52e09b30aab939f403aa1966fd0d7981d32d20",
+      "declarations": {
+        "aiScriptId": 38,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 60000,
+        "minRespawnTime": 60000,
+        "senseRadius": 6.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.0
+      },
+      "prototypeId": 1077,
+      "sourceOutCombatRevive": false
+    },
+    {
+      "binaryPrototypeRowSha256": "4ab5a75abe12a970a245686671cc957e8bf4e9677ca61e39f9a737b3f263a817",
+      "canonicalDecodedPrototypeSha256": "2556349041727a8d7d36a2c260b3f714f539656da608f814825c9ed494e48b97",
+      "declarations": {
+        "aiScriptId": 41,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 60000,
+        "minRespawnTime": 60000,
+        "senseRadius": 6.0,
+        "speedRun": 0.0,
+        "speedWalk": 0.0
+      },
+      "prototypeId": 1078,
+      "sourceOutCombatRevive": false
+    },
+    {
+      "binaryPrototypeRowSha256": "5777eeb7812880195e709d18f6cdb008dbb030d9a91fe072532ac78f971ef50e",
+      "canonicalDecodedPrototypeSha256": "78f035b688bd8b9181beb75681b3650854cd9c80a369c813ebb7da3990d88a9f",
+      "declarations": {
+        "aiScriptId": 42,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 60000,
+        "minRespawnTime": 60000,
+        "senseRadius": 6.0,
+        "speedRun": 0.0,
+        "speedWalk": 0.0
+      },
+      "prototypeId": 1079,
+      "sourceOutCombatRevive": false
+    },
+    {
+      "binaryPrototypeRowSha256": "03c62bda478b6eaa0c4e658ce54ddafc93ff5159dfc2d37b4577c5ae96f14ad5",
+      "canonicalDecodedPrototypeSha256": "711848f57dfaa9afa9bad1ef63c390e219af487283af4249464ad329cbae3d53",
+      "declarations": {
+        "aiScriptId": 43,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 60000,
+        "minRespawnTime": 60000,
+        "senseRadius": 6.0,
+        "speedRun": 0.0,
+        "speedWalk": 0.0
+      },
+      "prototypeId": 1080,
+      "sourceOutCombatRevive": false
+    },
+    {
+      "binaryPrototypeRowSha256": "6d13625aea564aea244fde58955adf1273337a643ce910db412b85ec3c1f8732",
+      "canonicalDecodedPrototypeSha256": "6fc1979559d213dee2d92138a91d0d70be9809f4999253fe004a8bb17c50dcb2",
+      "declarations": {
+        "aiScriptId": 448,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 0.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 1087,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "b4743e09d23a0a877dd2d454038e20c94c4861e775375c0adca0b683c4922a2f",
+      "canonicalDecodedPrototypeSha256": "1515c973a7413dff3d04166bce5da9516288c1d94650248978deb752f10e45bd",
+      "declarations": {
+        "aiScriptId": 455,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 0.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 1180,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "6a7f18a28313d1a5fe9fa93a57cf911a25d6b1b97d89159e2a427c389e0b29c6",
+      "canonicalDecodedPrototypeSha256": "0a5c2261213819b13184b213adf951b93f7a5c608660794fec5204290d64eded",
+      "declarations": {
+        "aiScriptId": 456,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 0.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 1181,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "36a77f339ac15523cea1f75a162814c094251f43a1d640ab0186c6b12df722d4",
+      "canonicalDecodedPrototypeSha256": "f020c467da2838ab8d63310e9a1648f2b07b8c449cb3a2c4b10271b1a376bb48",
+      "declarations": {
+        "aiScriptId": 0,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 0,
+        "minRespawnTime": 0,
+        "senseRadius": 0.0,
+        "speedRun": 0.0,
+        "speedWalk": 0.0
+      },
+      "prototypeId": 1182,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "76f57d01404e24fada14fdb13d315d0c962dd6419311642575918efc530f8a7f",
+      "canonicalDecodedPrototypeSha256": "a2f61e9edf20e983e299629220ed84ec17c9f8fbc24c219edbceedbaa7ec921a",
+      "declarations": {
+        "aiScriptId": 457,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 2000,
+        "minRespawnTime": 2000,
+        "senseRadius": 0.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 1183,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "3ac6dbaa47238e55d46d44ac9deb42fa211df0f62f6d14d28f3583de454409b8",
+      "canonicalDecodedPrototypeSha256": "907ec91298cf346a596e33d9924fdbfc4c60a1436ea2fc2b77cd3a87a8097c8d",
+      "declarations": {
+        "aiScriptId": 458,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 2000,
+        "minRespawnTime": 2000,
+        "senseRadius": 0.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 1184,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "9bc26dbbe5f0d972b1d8c8afea1fb9236089c1f43ba94dd868ca611913b33364",
+      "canonicalDecodedPrototypeSha256": "1fd149e4029dd0f1a3e587b8317d6758890d3fe6848ae9dc5d913589f1443b5d",
+      "declarations": {
+        "aiScriptId": 459,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 0.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 1185,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "a3b1db6168008d451e64ede89ae69e52b6151919a76bb5b52a8745e24d29332b",
+      "canonicalDecodedPrototypeSha256": "6a96e7b9f9af01a38aa44b1cb2c2b9c4e202d98e7c70339563613295768db3d1",
+      "declarations": {
+        "aiScriptId": 460,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 60000,
+        "minRespawnTime": 60000,
+        "senseRadius": 6.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 1186,
+      "sourceOutCombatRevive": false
+    },
+    {
+      "binaryPrototypeRowSha256": "c270bb3ee2c7f75224cc7d04a266a9f2a74ce3bf2571dd27b6aa58752053c414",
+      "canonicalDecodedPrototypeSha256": "a14eed87bfcaaad57d1754cab709994203d0a2fad7f987c3f4db34b859fef71d",
+      "declarations": {
+        "aiScriptId": 461,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 0.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 1187,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "e6bc9a9abd28364af42971bc459ed6ee45e083e39cf056f6ca2006a15f966608",
+      "canonicalDecodedPrototypeSha256": "8dc93ae9dcbab8d35174eee68a12be2b844340cd1b0b1d967c9f84eed956c7a6",
+      "declarations": {
+        "aiScriptId": 462,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 6.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 1193,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "6519b29fee82bc358b18fb24c932696a03b4456ca8bfec68e6c9f0e8c1a1878e",
+      "canonicalDecodedPrototypeSha256": "9de1b11d1d7e2ee21ce78f673c5fbfe41e8e9d4eaa94d706fd9a7ad2ef239d5a",
+      "declarations": {
+        "aiScriptId": 463,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 0.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 1194,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "70805722d9da6b6c5517416518ba4c2933520dfd4e59cfcdc584a275d1ed7933",
+      "canonicalDecodedPrototypeSha256": "707cd6aac998d2c97683179d5291a4617fe39e4175877d382838eeb4ed55c0d4",
+      "declarations": {
+        "aiScriptId": 464,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 0.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 1195,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "c8c742f2c287b22a2370fcb4dcd76bd47ee8486cc0cf2d943fff5716a05d0834",
+      "canonicalDecodedPrototypeSha256": "9b95593a9494f34c3ce897d6cfc5f7acd3535e61b14bc3196178b1212502d69d",
+      "declarations": {
+        "aiScriptId": 465,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 0.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 1196,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "9bcc9938d5b45a2067ffc943a2b2a6873aa47914e5fed7d0560868b87057a15d",
+      "canonicalDecodedPrototypeSha256": "b785f0c2e7120cc2790ba16db996d55d7c647a3d02812fd1aa52dbe2686fa5ec",
+      "declarations": {
+        "aiScriptId": 467,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 6.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 1212,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "d0c5a8de4f823542f5b376a5a9302adeb3baf3996ee14d22f69bea1b71b312d2",
+      "canonicalDecodedPrototypeSha256": "0db8ac855a3b004296b414a35db910fcc81b58d20f6682119ceff859eaabe2f1",
+      "declarations": {
+        "aiScriptId": 469,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 0.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 1214,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "e897909e943e6dead352ebf5554f695850bcb30b586b48e61eacd4fb56fafe94",
+      "canonicalDecodedPrototypeSha256": "009e8f5dfd1fb394decf15acc4b2b5cda7eadbc87a7a7751bfaf23011394f221",
+      "declarations": {
+        "aiScriptId": 477,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 0.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 1235,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "abae887d886728c90f151e4ad11ac6c28b5e9a1008e72735add653c17645a80d",
+      "canonicalDecodedPrototypeSha256": "fbe4f7488e718bdda08ae999fefbd1fa64c88f6961a665794b9cd32df42fd7b6",
+      "declarations": {
+        "aiScriptId": 478,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 6.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 1236,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "5ab500cb164385260e3bca4deb8de14d6dd97d37c2b59b9d4c998c2df513cdf5",
+      "canonicalDecodedPrototypeSha256": "8b9179997215cd2d7615db7b2b1d34b73d9271695996c235d7d4d597d626c988",
+      "declarations": {
+        "aiScriptId": 0,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 0,
+        "minRespawnTime": 0,
+        "senseRadius": 0.0,
+        "speedRun": 0.0,
+        "speedWalk": 0.0
+      },
+      "prototypeId": 1258,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "8133f43e6c43b465a71f82d07b91d5fb1670adf4e5a8b470044eee2b35dde0dc",
+      "canonicalDecodedPrototypeSha256": "74239e3ccbed35c683f99a3eb40cd40f54d6776eb88143159deed528c75ec202",
+      "declarations": {
+        "aiScriptId": 0,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 0,
+        "minRespawnTime": 0,
+        "senseRadius": 6.0,
+        "speedRun": 0.0,
+        "speedWalk": 0.0
+      },
+      "prototypeId": 1261,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "d494c69ed86b48a20b9a61f61cc998ff791e1cf1d3323a30d6abbe50437c27d5",
+      "canonicalDecodedPrototypeSha256": "cdeaed180df4606f1ceb7222c6bb488449ccac3928fe9400e74750c7a2cb6641",
+      "declarations": {
+        "aiScriptId": 0,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 0,
+        "minRespawnTime": 0,
+        "senseRadius": 0.0,
+        "speedRun": 0.0,
+        "speedWalk": 0.0
+      },
+      "prototypeId": 1262,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "2aa79f42fcdc174d3427e381713db81c93c0f1c41bd7607741b9aaff9ffda87b",
+      "canonicalDecodedPrototypeSha256": "9c3efcdf7e85537a1bf7cbfe6cfb1007fd5f9dde8ed20cbdd57eb7d0d5cb148c",
+      "declarations": {
+        "aiScriptId": 479,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 60000,
+        "minRespawnTime": 60000,
+        "senseRadius": 6.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 1263,
+      "sourceOutCombatRevive": false
+    },
+    {
+      "binaryPrototypeRowSha256": "092a39901f1e024d76deed702a65e11cadffbaa96d1bcaee452d9be14c2d8106",
+      "canonicalDecodedPrototypeSha256": "dcd39497a644fd181cc2764b4298c60ae2bec2461a536b7a3d84922e42cc9223",
+      "declarations": {
+        "aiScriptId": 499,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 0.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 1303,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "65c9a5573580c05ab0c05691b574d332402b2459493c6b50517320e35222877d",
+      "canonicalDecodedPrototypeSha256": "14e1fe822fead314bb4e6e4d69ce161055dbaba0863d5264f5087373631c9845",
+      "declarations": {
+        "aiScriptId": 507,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 0.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 1944,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "952a99a6e6e57a45f1c2e9e983216ab2a85db576c6d73e27629d19931afc1e23",
+      "canonicalDecodedPrototypeSha256": "42f7a1a7b6b15f1feb20b73c9ffd36fb670d1b71b761055670549d249d32e248",
+      "declarations": {
+        "aiScriptId": 508,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 0.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 1945,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "0088dc196e655342bdd5bf1adb6b408c152c378f071587d94eadd281514524c5",
+      "canonicalDecodedPrototypeSha256": "f921148c81ac3300a065c67ba3db604db7f92d46bedf4d5b607ec8861e43d321",
+      "declarations": {
+        "aiScriptId": 509,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 6.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 1946,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "1519a8bb31f76647d72d2195e8ecd2611fac5ed58ad59c6c98cfb8764234d683",
+      "canonicalDecodedPrototypeSha256": "9654565d493abb874e0ee42cf626b62b4671536e2fe6c8fa123f395a6c8eaf2b",
+      "declarations": {
+        "aiScriptId": 510,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 6.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 1947,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "25cca75ffffd4a0c41616bace10c703d8342a7c976dac7b7d0a3c8abdb219c20",
+      "canonicalDecodedPrototypeSha256": "b118c23b88007727a7898e657f974655d08608ff70a7b0e498e06222e23ad36e",
+      "declarations": {
+        "aiScriptId": 511,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 6.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 1948,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "2e31cfacfb34d2100b9fe4514ccb2eb6e933f860720f775af82fa3d180a422c9",
+      "canonicalDecodedPrototypeSha256": "c00112d01a36da75d582f3fd6b1ed03c2e5fa5fa1b9bb2963c42042ec15750b4",
+      "declarations": {
+        "aiScriptId": 512,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 0.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 1949,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "1d919f68a746680d52d2c44e741423eda80021a3c88adf7ee92457eebbef2ce6",
+      "canonicalDecodedPrototypeSha256": "eda04e2d2e718271d0138d14b98e1a9f246b1decdb03d1433c034f6623d3dd8c",
+      "declarations": {
+        "aiScriptId": 513,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 6.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 1950,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "973b239c92a6532161473fbb4a6f75ece940d75ad60401b77f126bc3657277df",
+      "canonicalDecodedPrototypeSha256": "de6aa84648979e5e5637d0a20e2350d5d7c0608e2573d641541f4d9f853d9762",
+      "declarations": {
+        "aiScriptId": 514,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 0.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 1951,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "fe8f77742b901822235cd9301566e1ed7a81881df60d2da401247b372eb933ae",
+      "canonicalDecodedPrototypeSha256": "5dce07f2027339c025ae74883c2fa1db33ec9450685bb0a79d8a35d3590468b7",
+      "declarations": {
+        "aiScriptId": 515,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 0.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 1952,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "f4c94190f044ca55f99305e5e247d1c2d08bfb0a5794a88013394170e2a67931",
+      "canonicalDecodedPrototypeSha256": "db01ba199f689f78c65d6890b9cc6f88c2b54b2cff17bcd7abfd33963b1607e8",
+      "declarations": {
+        "aiScriptId": 516,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 0.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 1953,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "a116c53ecf22572953ef551bc3c209469a7042dbc055d87bca67af972a279a9f",
+      "canonicalDecodedPrototypeSha256": "651386829b442ebf7ac74d52364237c7f59d1ccc0f232468c07f9aed8870181e",
+      "declarations": {
+        "aiScriptId": 517,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 0.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 1954,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "a09fdd62dd32c42351a24e48bbf48bcd082c30e4b484b9050c177107be58579c",
+      "canonicalDecodedPrototypeSha256": "ca09c49d95f8b9e632d98d5806fda6b24ab51abc595f137c8299f1683c4de440",
+      "declarations": {
+        "aiScriptId": 0,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 60000,
+        "minRespawnTime": 60000,
+        "senseRadius": 6.0,
+        "speedRun": 0.0,
+        "speedWalk": 0.0
+      },
+      "prototypeId": 1958,
+      "sourceOutCombatRevive": false
+    },
+    {
+      "binaryPrototypeRowSha256": "bb1c59d43852669fa49edec03f5197c1e2fde2c1c6fd208e75416cef399032ad",
+      "canonicalDecodedPrototypeSha256": "c9d7a660263426d79c43400461f456472e59517716f447d60b500f66d11db5ce",
+      "declarations": {
+        "aiScriptId": 523,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 6.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 1962,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "8c5b8d7b6f6c21b0a55a64120e9d43477b8e90406a9ecddaf8eaa59a47815c3b",
+      "canonicalDecodedPrototypeSha256": "85f8e5330908c949512157fa66a3fa4f4309f619d28fb6ba9383acec02edd4f0",
+      "declarations": {
+        "aiScriptId": 524,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 6.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 1963,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "23e5a2c7ffe5d6bca588d27d59212f1755f97d746dc86d81a859df2c81543d75",
+      "canonicalDecodedPrototypeSha256": "53042a6d8984afae49447e9b88bac62ec71f47fe197ff7dcc8b32659255a130e",
+      "declarations": {
+        "aiScriptId": 567,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 6.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 2006,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "151fcee7d3921d5b998104d565bf4ceb5acaa620c7b95da6b8eb0825fc41d03b",
+      "canonicalDecodedPrototypeSha256": "4fe50a8a3e8d888879f9ecaa2cb54bf02cd7cc31d654159a88d090b071238ef3",
+      "declarations": {
+        "aiScriptId": 568,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 6.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 2007,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "665af2403461c7fd075c3389618246f86684d785dcf0ae578b141fee0784c995",
+      "canonicalDecodedPrototypeSha256": "1a18b7a657d0b061f1b0652d1ca4e65a5440587247899f2bc87b4c0d9dae9cec",
+      "declarations": {
+        "aiScriptId": 569,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 6.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 2008,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "228406c95c1f5d2ac1da293dab7f3d3ee2359ca121a5bb65fbc5dbed0154de93",
+      "canonicalDecodedPrototypeSha256": "203829a79ecfad6c16114b0e7e4ccc548c1593298514b111b615364b3694016b",
+      "declarations": {
+        "aiScriptId": 570,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 6.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 2009,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "7fa284cb89966646d074be20ccf5fe3cfd26482c2e53b13df1f53ad6bcdb261e",
+      "canonicalDecodedPrototypeSha256": "a6c09f7708c036653c4edc3a4cc9524d9c5d92ba9782460c425510b101148ea3",
+      "declarations": {
+        "aiScriptId": 605,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 0.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 2044,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "144bd19438573e5a376d310fc957d32b1f0f142218bca1fbe3e2bb61c75bf127",
+      "canonicalDecodedPrototypeSha256": "4cfbea22c7a5d79737bc8f3b5c21220c51070b7887dba50503269db9c028309b",
+      "declarations": {
+        "aiScriptId": 606,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 0.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 2045,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "70b66837369dfea6845ee6459d5fc2af0f714ec90c6aa7168496228e8cc4d866",
+      "canonicalDecodedPrototypeSha256": "12489faffc3c50ea95d5d539d784e0f7baa9f180794f9911e17603cd13a96f3f",
+      "declarations": {
+        "aiScriptId": 653,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 0.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 2094,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "aca1a5e05580e517e98e9a16c5442d505aef30f64debd869b8f0dae70d4ee7b5",
+      "canonicalDecodedPrototypeSha256": "6a17ee27043825df2661dc52cff54f2f89a5736e6390a234fbb8549d31cfce7e",
+      "declarations": {
+        "aiScriptId": 695,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 0.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 2136,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "be1cce3ae5480dc7c32b3665dadfc67d6648f8bff05be5d846a52e2276bd8eeb",
+      "canonicalDecodedPrototypeSha256": "d0af76e0c283f024ae1f2e1bc352013490b531ec8013c61ddef33c40cbb958ff",
+      "declarations": {
+        "aiScriptId": 732,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 0.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 2173,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "ac2f2461dd75dd9656f014b53c2a57f7c212942f368035204b4988efc56c445d",
+      "canonicalDecodedPrototypeSha256": "475eda8278764ec4cd13f5b3408316f78775400fb1a1e86179d7efceb7b03e99",
+      "declarations": {
+        "aiScriptId": 733,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 6.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 2174,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "df8626e720b6fb0276c8fe73e113e6d137c2831fb3198f570cd9c11ca5fe7fa1",
+      "canonicalDecodedPrototypeSha256": "da1069216dd4a696f879f7ef5fc41ce130538b1abd8d352deebb766ea05b484e",
+      "declarations": {
+        "aiScriptId": 817,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 6.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 2262,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "015710f9bd0c0d64cde42ee04a2ee9f1b7a949e5268e6071c6ac59cab4038c70",
+      "canonicalDecodedPrototypeSha256": "ed18137c047d5a7bc280c7ed1a81f87b0db9cf861f37b501b196d599ecafe4cd",
+      "declarations": {
+        "aiScriptId": 818,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 6.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 2263,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "343d3460997ebb4b09a1d62d76f939b40e4af338447e975eba73b466de0ae0f8",
+      "canonicalDecodedPrototypeSha256": "358c35c8472989a8c570bb4756bc738d3eab039e6fff56d561cdae8a517dae0d",
+      "declarations": {
+        "aiScriptId": 819,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 6.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 2264,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "2134e7c08399aa561a84fdc3e71677dc84e95ff6a50e9042726fb99d12990273",
+      "canonicalDecodedPrototypeSha256": "ab5e3a98216a601645efe3ed21df3f423f1bff14eaf8e677d8f792da8ce9b984",
+      "declarations": {
+        "aiScriptId": 820,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 6.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 2265,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "c9ed1e7eefc022e8c990318496a92652e47f4269a4745cedff4556177f712592",
+      "canonicalDecodedPrototypeSha256": "14480943d90908d8fa79991132e161c9d27cd5cc83b9686552d0458a986f05cc",
+      "declarations": {
+        "aiScriptId": 821,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 6.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 2266,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "9f5e8c9adbbec873c70a0143bedb94aca45b239c07414c29f5abca511a233fba",
+      "canonicalDecodedPrototypeSha256": "f4b832d5e326457d7125d761b0afc916c11f3034fef3f577b366e02ea2ed4f29",
+      "declarations": {
+        "aiScriptId": 822,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 6.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 2267,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "219fb195d2292300757b0428fb18518f20f4649e97a38929764c092102043b39",
+      "canonicalDecodedPrototypeSha256": "039dd13dc7f89d7187b71c12b218c858045073257f9efc27c7f6370b6b052264",
+      "declarations": {
+        "aiScriptId": 823,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 6.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 2268,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "c407cd0cf6b3f2bb19316043ec8fa15c5bc541df3c03a687bbdc69af464ae40e",
+      "canonicalDecodedPrototypeSha256": "fefdac3db31a261f60a1e56a677998590ff205a880d8f25ccc2c976ddd55a95b",
+      "declarations": {
+        "aiScriptId": 824,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 6000,
+        "minRespawnTime": 6000,
+        "senseRadius": 6.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 2269,
+      "sourceOutCombatRevive": true
+    },
+    {
+      "binaryPrototypeRowSha256": "383961657e3dc5f5b8a9a1be131afac9dfd4a1e1793cd0cf3f363dc82c14d692",
+      "canonicalDecodedPrototypeSha256": "1950352f8bf904de169a236975afac22ea5e90350461737f3ff94c6a53b2b393",
+      "declarations": {
+        "aiScriptId": 952,
+        "combatRadius": 12.0,
+        "maxRespawnTime": 60000,
+        "minRespawnTime": 60000,
+        "senseRadius": 6.0,
+        "speedRun": 1.0,
+        "speedWalk": 0.5
+      },
+      "prototypeId": 2500,
+      "sourceOutCombatRevive": false
+    },
+    {
+      "binaryPrototypeRowSha256": "a9d19a08c2a01946f16529af3a47b383a2b390b58f783a03f0b8cb7d1ef2a2f1",
+      "canonicalDecodedPrototypeSha256": "96907bc2174e9228ac83a77b33ef1534375aa6a21d3f346e2fd68a17700edcf2",
+      "declarations": {
+        "aiScriptId": 448,
+        "combatRadius": 0.0,
+        "maxRespawnTime": 60000,
+        "minRespawnTime": 60000,
+        "senseRadius": 0.0,
+        "speedRun": 0.0,
+        "speedWalk": 0.0
+      },
+      "prototypeId": 4316,
+      "sourceOutCombatRevive": false
+    }
+  ],
+  "registryCanonicalSha256": "d3da808bb908b0c0a5b2793a304ebb1b456bb23d9380a7f1bf26809f3273c141",
+  "runtimeEnabled": false,
+  "units": "No conversion inferred for source radius, speed or respawn-time fields.",
+  "version": 1,
+  "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7"
+}
