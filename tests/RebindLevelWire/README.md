@@ -38,3 +38,26 @@ trigger (group 765180 KiB, single process 581176 KiB). Two actual Level-channel
 attacks now verify owner retirement and exact cold bytes: a previously used
 request ID and a task-handler nonce supplied to Level. The original v1 movement
 nonce attack remains covered separately. This does not add positive XP coverage.
+
+## Earned experience through the unified wire
+
+The focused `--rebind-level-earned` fixture now selects a real fresh map1
+character over Directory/TLS, negotiates the production unified Level handler,
+and moves to the original 1207 publisher/verifier using production movement
+Destination/Advance packets and actual server elapsed time. It earns original
+70 XP through the existing server-side 1207 Accept/Talk/Submit authority, then
+uses the production client and Level wire to explicitly Prepare/Confirm level2
+and level3. Exact source costs are10+20, leaving40 XP. It checks unchanged pose,
+one CAS per upgrade, receipt equality, no repeated confirmation, same-root task
+interleaving invalidation, client EOF and exact cold history bytes.
+
+1207 dialogue actions in this fixture are still server-side preparation, not a
+new ordinary-client 1207 route. No XP/pose injection, fabricated level history,
+automatic upgrade, full-scene UI or ordinary startup activation is claimed.
+Truthful cost display and user-facing confirmation UI remain separate work.
+
+Final positive run:186 checks passed,26.35seconds, exit0, group743948KiB,
+process564076KiB, no guard trigger. Earlier retained attempts failed compilation
+(an int/uint fixture selector) and the first stale request after AttachGeneric
+created its real persistent genesis. The fixture now explicitly reads the latest
+root before issuing the first movement request; no failed upgrade is retried.

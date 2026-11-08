@@ -9,6 +9,7 @@ using XinWuLin.All31ManualLevel.Persistence;
 using G=XinWuLin.GenericNewQuest;
 if(args.Length==6&&args[0]=="--native-rebind-lifetime-server"){await NativeRebindTaskServer.Run(args[1],args[2],args[3],args[4],args[5],4);return;}
 if(args.Length==6&&args[0]=="--native-rebind-task-server"){await NativeRebindTaskServer.Run(args[1],args[2],args[3],args[4],args[5]);return;}
+if(args.Length==5&&args[0]=="--rebind-level-earned"){ProfileBoundaryChecks.Run(args[1],args[2],args[3],args[4],true);return;}
 if(args.Length==5&&args[0]=="--rebind-boundary"){ProfileBoundaryChecks.Run(args[1],args[2],args[3],args[4]);return;}
 if(args.Length==6&&args[0]=="--native-combined-server"){await NativeCombinedServer.Run(args[1],args[2],args[3],args[4],args[5]);return;}
 if(args.Length!=4)throw new ArgumentException("repo baseline fresh-root maps");
