@@ -34,7 +34,32 @@
       "bytes": 304,
       "sha256": "f14390455bd0938ff65e6efcf30012d11f8b69587309b244c100efa62c2ba47e",
       "fde_verified": true
+    },
+    {
+      "entry": "0xe2d462",
+      "end_exclusive": "0xe2d492",
+      "file_offset": "0xa2d462",
+      "bytes": 48,
+      "sha256": "10fe27baac92ec8381cd6cda868f3b3bb256df4d852fc622dce0a0c844d26f75",
+      "fde_verified": true,
+      "range_kind": "FDE"
+    },
+    {
+      "entry": "0x44b268",
+      "end_exclusive": "0x44b278",
+      "file_offset": "0x4b268",
+      "bytes": 16,
+      "sha256": "602a187993f9d04a13dbbfc4e8cfaac804dac12fa7ff8066a8a065ae4b29b79d",
+      "fde_verified": false,
+      "range_kind": "PLT entry"
     }
   ],
-  "status": "PASS"
+  "status": "PASS",
+  "memset_relocation": {
+    "plt": "0x44b268",
+    "got": "0x1e8e7d8",
+    "type": "R_X86_64_JUMP_SLOT",
+    "symbol": "memset@GLIBC_2.2.5",
+    "verified_with": "readelf -rW and objdump .plt; no dynamic execution"
+  }
 }
