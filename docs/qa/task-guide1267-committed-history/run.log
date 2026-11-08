@@ -1,0 +1,19 @@
+PASS 1 fresh fixture
+PASS 2 own real fixture authorization
+PASS 3 exact committed current root decoded
+PASS 4 negative revision
+PASS 5 future revision
+PASS 6 wrong root
+PASS 7 noncanonical hash
+PASS 8 real entry publishes new source root
+PASS 9 stale expected fence
+PASS 10 historical root remains exact across real map entry
+PASS 11 read cannot change current source
+PASS 12 altered live tip cannot authenticate historical root
+PASS 13 altered historical payload rejected
+PASS 14 restored isolated negative fixture still authenticates
+PASS 15 foreign owner
+PASS 16 cold real authorization
+PASS 17 cold original policy decoder recovers exact historical root
+PASS 18 cold historical reading grants no XP
+PASS 18 checks; no task reward, TCP, movement spoof, or old-save migration
