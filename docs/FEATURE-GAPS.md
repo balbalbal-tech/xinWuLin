@@ -2080,3 +2080,16 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - 这补齐既有伤害吸收消费者所读172/173的一种真实生产途径。它不同于receiver内部1250决定选哪一种储备，也不同于9B/94的防御与额外量；不能仅凭两个producer存在就宣称具体NPC出生或某技能一定安装该效果。
 
 差距结论：技能路线可把明确已到达这两个handler的输入作用于同一有限属性owner，再由已恢复吸收链消费，避免继续把储备当永远外供的孤立数值。具体效果登记、value原始字段/脚本来源和运行激活/撤销时机仍待后续证据，本批未接入Host或冻结NPC构造路径。已同步技能路线准确门与顺序。
+
+
+## 109. 吸收handler注册与原NPC护盾脚本已定位，脚本系数不等于最终储备
+
+原GS固定提交中[吴胖子护盾脚本](https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/npc技能/吴胖子技能/吴胖子护盾.lua)已存在于已授权源清单，本批保留[1106字节原文件](feature-gaps/absorb-effect-source-binding-20261108/npc-shield.original.lua)，重新核验Git blob6fdae55d72b4c4e7c7214787e750349b7795370a及原tree路径。另重新逐字节核验已有709ed0完整20336字节，不重复复制；见[SOURCE_PINS](feature-gaps/absorb-effect-source-binding-20261108/SOURCE_PINS.json)与[导出重定位](feature-gaps/absorb-effect-source-binding-20261108/RELOCATIONS.txt)。
+
+- 原脚本SKILL_MAGIC_STATE_ATTRIB含state_physical_damage_absorb及state_magic_damage_absorb两项，均配置damage_factor_z点(1,500000)、(20,500000)。基础属性skill_effect_persist_time点为(1,10)、(20,10)。这是实际NPC技能目录中的原字面数据；文件首行注释另称其他技能，不据注释改写文件身份或推定真实NPC装备了此技能。
+- [709ed0完整构造](feature-gaps/modifier-source-binding-20261108/709ed0.asm)在70d74d将PhysicalDamageAbsorb地址写this+1738，+1740写零adjustor；70d76e将MagicDamageAbsorb写this+1748，+1750写零。按已核验分发公式self+(id+1)*16+8，分别对应效果ID172h与173h。结论来自具体槽与导出绑定，不是把字符串表index直接当属性编号。
+- [70f8ae](feature-gaps/modifier-effect-dispatch-20261108/70f8ae.asm)明确到达71076e后的普通handler尾调用读取当前8字节效果项DWORD+4，并在7108ae设mode0；[710bfe](feature-gaps/modifier-effect-removal-20261108/710bfe.asm)在对应移除尾部同样读取effect+4，710e55设mode1。因此这两个注册handler可以进入前节已固定的增加/撤销储备行为，但完整分发的前置上下文写入、条件及后处理不能省略。
+- 原持有清理[60c60c](feature-gaps/modifier-effect-removal-20261108/60c60c.asm)到达选中效果尾段后先60eb36；effect.byte+36非零才先清标记再调用710bfe。登记链上的存在本身不意味着已应用，也不能无条件调用撤销，更不能在剩余储备已被消耗后假设撤销恢复到最初值。
+- **仍缺的关键桥接：** Lua damage_factor_z=500000是计算系数，不是直接证明最终effect+4=500000；persist_time=10也不是已经证明十秒或现场实际持续时间。尚需从该STATE记录计算、成功准入、持有对象+3C效果项写入及实际NPC施放调用逐步闭合。不得把此脚本字面值直接喂producer并宣称真实技能伤害已恢复。
+
+差距结论：已为技能路线补齐真实注册槽与一份原NPC护盾值来源，可为下一段STATE→最终效果值取证提供固定输入。当前有限producer→消耗→撤销组合仍需明确值是合成还是经过原链生成，未接Host、未证明自然AI施放或原持续时间结束。已同步技能路线，避免将独立组件回归升级为完整原技能接入结论。
