@@ -1,0 +1,17 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 2.76,
+  "peak_group_rss_kib": 320248,
+  "peak_process_rss_kib": 172728,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/BlueLinearEmission/BlueLinearEmission.csproj",
+    "-c",
+    "Release",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false"
+  ]
+}
