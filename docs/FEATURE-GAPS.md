@@ -953,3 +953,19 @@ f60f78在旧指针非空时才释放并清头部字段；本批不扩大到任�
 本批对原乘41/移位/减100指令的256个byte输入做Python算术核对，均与byte%100一致；这是静态算术模型核验，不是运行原GS或测试当前游戏。原1440/1441初始化与重置来源仍须绑定正确NPC生命周期，不能拿显式样例值冒充实际对象状态。
 
 [3函数来源pin](feature-gaps/missile-candidate-state-20261108/SOURCE_PINS.json) 共3091字节匹配原ELF/FDE，复用完整scan，仅新增两个小callee。未执行碰撞、AI回调或伤害，已向技能路线共享。
+
+## 第四十四批：候选序列的设置与推进不是同一种计数器
+
+### FG-NSEQ-001：设置+1441总是把抽取游标+1442重置为1
+
+补核 [5d75a8](feature-gaps/npc-sequence-reset-20261108/5d75a8.asm)：保存参数低8位到NPC+1441，然后无条件写+1442=1，不改+1440。即使设置值等于旧值，也会重置游标，不能把它优化成“值未变就不写”。[5d7612](feature-gaps/npc-sequence-reset-20261108/5d7612.asm) 先将另一参数低8位写+1440，再调用5d75a8设置+1441及游标；两个输入截断都属于原字节行为。
+
+[5d75d0](feature-gaps/npc-sequence-reset-20261108/5d75d0.asm) 则先对+1441加1并存回byte，再把新byte交5d75a8。所以+1441在255时会变0并把+1442设1。这与上一批5ce05a每次抽取推进**+1442且255→1**不同，不能用一个统一“非零环形计数器”处理两个字段，也不能假定+1441永远非零。
+
+### FG-NSEQ-002：当前有限初始化入口不是全NPC序列生命周期
+
+固定基线 [Held701TargetPrefix](../server/GS/NpcFreshConstruction/Recovered_Held701TargetPrefix.cs) 在+1441为0时取NPC身份低byte，按原调用点写+1440、+1441=1、+1442=1，再写+1443；代码明确这一分支没有随机调用。另一个[HandlerRandom](../server/GS/NpcFreshConstruction/Recovered_Held701HandlerRandom.cs)使用自己的有界样本来源，不能把两者或上一批候选自身抽取混作同一个RNG。
+
+新候选序列owner可以实现这些已证字节操作，但仍必须证明哪个真实NPC、哪个实际调用点有权设置或推进。当前701有限入口、其他NPC构造、技能执行前缀与碰撞候选读取应分别接线，不能只因字段名相同就重置每个候选，或在每次碰撞前用UID重新播种。本批不修改冻结的追击/回位或其调用入口。
+
+[3函数来源pin](feature-gaps/npc-sequence-reset-20261108/SOURCE_PINS.json) 共162字节匹配原ELF/FDE。仅静态设置/推进边界，未执行原GS、NPC更新、候选抽取或构建；原全部调用者及顺序尚未宣称闭合。

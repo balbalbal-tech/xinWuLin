@@ -1,0 +1,35 @@
+{
+  "scope": "Static NPC byte sequence reset and increment leaves; no NPC or GS execution",
+  "source_provenance": "../missile-region-20261108/SOURCE_PINS.json",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x5d75a8",
+      "end_exclusive": "0x5d75d0",
+      "file_offset": "0x1d75a8",
+      "bytes": 40,
+      "sha256": "78fe39a2395589da6a94548a5dea2309b668e6f36e99563fba6369571c1ef541",
+      "fde_verified": true,
+      "evidence": "docs/feature-gaps/npc-sequence-reset-20261108/5d75a8.asm"
+    },
+    {
+      "entry": "0x5d75d0",
+      "end_exclusive": "0x5d7612",
+      "file_offset": "0x1d75d0",
+      "bytes": 66,
+      "sha256": "2baf1ceef1629f2bd6f78518c7b9352d8de38876b94ef20b2879bf3aa09ac519",
+      "fde_verified": true,
+      "evidence": "docs/feature-gaps/npc-sequence-reset-20261108/5d75d0.asm"
+    },
+    {
+      "entry": "0x5d7612",
+      "end_exclusive": "0x5d764a",
+      "file_offset": "0x1d7612",
+      "bytes": 56,
+      "sha256": "9af603f62877c09fcba0566f12c02ea17211bed0c8d63d21cc0a30a78bc51925",
+      "fde_verified": true,
+      "evidence": "docs/feature-gaps/npc-sequence-reset-20261108/5d7612.asm"
+    }
+  ],
+  "status": "PASS"
+}
