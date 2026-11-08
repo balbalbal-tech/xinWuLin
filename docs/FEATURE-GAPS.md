@@ -212,3 +212,29 @@
 关闭条件：追踪实际资源加载与部署链，补完整字节身份校验和变异负测，覆盖所用行未变而其他字节改变的情况。当前静态哈希匹配只证明本次检查的三份资源，没有运行启动、变异或冷重载测试。本批不改变既有资源、规则或验收记录。
 
 本批 [制作静态证据](feature-gaps/crafting-boundaries-20261108.json) 记录2份原客户端blob、3份当前资源哈希、NEW规则及Row参数未使用的检查，未执行制作、任务、GS或GUI。
+
+## 第九批：车夫、静态出口与有限跨图
+
+本批只读旅行来源，不改地图运行代码、资源校验策略或启动参数。
+
+### FG-TRAVEL-001：车夫窗口名称不能替代实际发送路径
+
+原 [GameSession](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs) 的SendTeleportInstance为151、SendTeleportByCoachman为155，两者均写入objGuid/funcId/tpId；SendTeleportInstances为152，写入transmitID/isByQuest；SendSwitchMapLine为149，写入lineId。函数名称相近不代表这些请求互换。
+
+尤其原 [CarDriverTeleportForm.OnOpen](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CarDriverTeleportForm.cs) 实际调用SendTeleportInstance，即151，不是名称看似更匹配的SendTeleportByCoachman。该窗按NPC entry匹配npc_function，再按funcParam与transmitFolder关联ItemTransmit并取transmitPlace。此事实不证明155死代码，也不证明所有车夫入口都走151；不能仅凭窗口或函数名移植。关闭条件应逐入口核对实际调用、表关联、目的地和服务端校验，避免把传送ID误当地图ID。
+
+原 [NpcTeleportData](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NpcTeleportData.cs) 同时有transmitPlace、funId和mapId，进一步提示这些字段须保留区别；它本身不提供有效目的地或费用规则。
+
+### FG-TRAVEL-002：有限NEW门派往返不是全车夫系统
+
+当前 [FactionTravelProtocol](../shared/FactionTravelProtocol.cs) 明示NEW有限往返2440–2445，政策new-faction-shaolin-roundtrip-v1及to-shaolin/return-departure；不是上述原151/155协议恢复。Ready包含地图、profile、加载token等上下文，注释明确token/Ready不授予所有权，服务器仍复核当前连接。不能把单纯场景加载完成当传送权限成功。
+
+[既有少林客户端说明](shaolin-travel-client.md) 区分ACK丢失后的原操作查询与新请求，静态泉州出口则只显示提示，不替换为少林、不发送旅行Commit。这里保留其历史范围，不重报旧图形验收。关闭原版差距须补完整车夫目的地、费用/等级/任务准入及服务端迁移行为；有限往返可用不能概括31张地图均可旅行。
+
+### FG-TRAVEL-003：自动触发、地图指南与原脚本执行分开
+
+[25↔8传送门说明](mobile-portal-travel/NOTE.md) 明确：权威位置通过移动管线进入半径2后自动启动是NEW临时规则；原静态对象的triggerRadius、playScript16并不证明原触发实现，未声称原Script16已执行。源/目标生命周期和恢复约束不能因来源点位存在而省略。
+
+[地图/返程指南](mobile-map-travel-guide/README.md) 则是只读说明，打开关闭不发传送或移动请求，返回角色列表也不等于回城。它与上述有限门派往返、传送门属于不同模式/入口，不将各份历史文档的能力混合成一个全量当前承诺。关闭条件应在实际选用运行模式上分别验证触发、迁移、重连、旧消息和返程，而非仅看有地图名、标记或菜单。
+
+本批 [旅行静态证据](feature-gaps/travel-boundaries-20261108.json) 核验3份原客户端blob、4个发送函数、车夫窗口实际151路径及当前NEW协议边界；未跑移动、跨图、恢复、GS或GUI，不新增运行时资源哈希检查。
