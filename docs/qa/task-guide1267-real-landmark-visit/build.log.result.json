@@ -1,0 +1,19 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 7.02,
+  "peak_group_rss_kib": 368140,
+  "peak_process_rss_kib": 195376,
+  "command": [
+    "dotnet",
+    "build",
+    "tests/Guide1267RealLandmarkVisit",
+    "-c",
+    "Release",
+    "-m:1",
+    "-nodeReuse:false",
+    "/p:UseSharedCompilation=false",
+    "/p:VerifiedHostAssemblyDirectory=/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0",
+    "--nologo"
+  ]
+}
