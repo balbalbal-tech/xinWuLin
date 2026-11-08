@@ -1,0 +1,17 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.01,
+  "peak_group_rss_kib": 305512,
+  "peak_process_rss_kib": 160592,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/DamageAssociationNotification/DamageAssociationNotification.csproj",
+    "-c",
+    "Release",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false"
+  ]
+}

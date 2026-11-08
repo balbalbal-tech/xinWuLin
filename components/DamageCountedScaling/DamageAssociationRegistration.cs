@@ -27,8 +27,9 @@ public sealed class DamageAssociationList : IHeldDamageEntries
         entries.Add(entry.ToArray());
     }
 }
-public sealed class DamageAssociationRegistration
+public sealed partial class DamageAssociationRegistration
 {
+    private IAssociationNewNpc? boundNpc;
     public bool Started {get;private set;}
     public bool Appended {get;private set;}
     public bool BoundBefore94f5b7 {get;private set;}
@@ -52,6 +53,7 @@ public sealed class DamageAssociationRegistration
             list.Append955efc(entry);Appended=true;
             npc.WriteOwnerIndexE8(source.ReadIndex4d48bc());
             npc.WriteOwnerIdentityEc(source.ReadIdentity4b9eca());
+            boundNpc=npc;
             BoundBefore94f5b7=true;
         }
         catch{Faulted=true;throw;}
