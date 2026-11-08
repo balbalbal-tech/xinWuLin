@@ -2055,3 +2055,15 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - 对转换关闭或路径未精确命中的输入，前节原缓冲解析域不变。对开启并命中的实际路径，必须取得相应配置和真实转换结果再验证字段；不得用合成开关证明原模板在现场必然开启或关闭。
 
 差距结论：已把路径选择的上游固定到具体配置节/键与有状态追加规则，并证明转换会写回表缓冲。技能路线可据此明确其原始字段投影的适用范围；真实配置资源、完整转换算法及原版运行装载尚未恢复，未执行原GS或接入Host。
+
+
+## 107. 找回原xx_config.ini：源配置关闭转换，NPC路径仍在38项列表中
+
+已从[原GS固定提交的settings/xx_config.ini](https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/xx_config.ini)取得1717字节原文件，保留[原始GBK/CRLF字节](feature-gaps/ktab-original-decode-config-20261108/xx_config.original.ini)。Git blob为1b732fe27f3febfd19621116fbdcd190c7f61bcd，固定提交tree为7857f58738cf8ab9cc1715514162e8eb5d423481；通过该tree重新查询确认未截断及目标blob，见[SOURCE_PINS](feature-gaps/ktab-original-decode-config-20261108/SOURCE_PINS.json)。这更新上一节“本地未找到”的暂时阻塞，并非运行部署配置验证。
+
+- 原文件[Main]明确Switch=0；[FilePath_X]明确Count=38，X_1至X_38均存在。X_1为“\settings\npcs.txt”，X_22为“\settings\skill\skill_res.txt”，X_23为“\settings\skill\skills.txt”。路径列入向量与启用转换是两个独立条件，不因NPC在列表内就选择转换。
+- 将此资源与已固定f75e4a/f76124结合：若成功读取该配置且Switch返回成功，m_bDecodeMode被设false；f76124会在遍历路径之前返回0。于是这份配置的正常初始化来源域下，f5a0d4(path,0,0)走f5a394转换标志0的分支，原缓冲直接进入前述两遍字段索引。这个条件式结论不需要猜解码算法，也不应为转换关闭域强行运行转换。
+- 技能路线原npcs文件扫描不再只有无来源的conversionRequired=false假设：现在可以显式引用此原配置，构造“成功装载固定源配置”的有限入口，再连接已恢复的cell与默认值行为。但仍需保留实际配置取得失败、运行中重新加载或覆盖、不同部署文件以及其他加载flag的边界，不把仓库源文件当当前服务器内存状态。
+- 对Switch=1的其他配置，上一节转换包装、strlen输入、截断写回和路径精确匹配证据仍适用，完整转换内部算法尚未复现。本批未声称支持启用转换的任意文件，也未新增网络访问权限、NPC注册或Host运行。
+
+差距结论：原模板加载的一个关键外部输入已真实找回，后续有限实现可优先完成有来源的关闭转换路径，避免无必要地停留在合成开关或伪造转换器。已立即共享技能路线，原文件blob、固定tree和38项完整性核验通过；运行配置与完整战斗接入仍须分别验证。
