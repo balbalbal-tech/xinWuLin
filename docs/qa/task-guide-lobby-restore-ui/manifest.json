@@ -1,0 +1,25 @@
+{
+  "generated_probe_sha256": "9566e14b3ee0b28089944a75f3f128f6964de33ab4769364079ea92f8d9a7474",
+  "fixture_sha256": "1a2702d6ac93f7437d58d66a5503aac6683b431681d4bcad3a5c9ae1aa239c5c",
+  "sources": {
+    "client/UI/Ui.cs": "5410d47bf322df5d7ce5597c2e314963c50d86e08573b2d0edeaa54316f37d05",
+    "client/UI/SourceFonts.cs": "a477f5efc4b84acb906aab4e889fe9a1249e3ed274ff03dee7a86d08a2adef94",
+    "client/UI/SourceIcons.cs": "c6d000c491c08767cd6bb86f76bdfea72b1582af2e25f62239052f186311e4e8",
+    "client/World/AssetFile.cs": "63dd42cbfa9f14d52d6d258e54b4fc52aac71b77f52b1131b698ea9ea206cf31",
+    "client/UI/NewRebindTaskRestoreView.cs": "7769b7e775540704b1ba77966a01295e9f0176aef2d42dd4df2d87d4f652d32d",
+    "client/Business/NewRebindTaskSessionLifetime.Restore.cs": "4503b4612dd5a804acd2948749ce42d1b7ae4c67479bd60e154a7094dbc7f32b",
+    "client/Business/NewRebindTaskSessionLifetime.cs": "3e5b9cef97364e577f9e106e53d03b6a57868bf19d7e4f03a25ff15becf0977b",
+    "client/Business/NewRebindGuideDialogueController.cs": "6518ccff24c0315a212081d4a067fdd57025c62e18cbece1db3f6300336346d0",
+    "client/Business/NewRebindTaskFormAdapter.cs": "49821857af184316e724d522e4776319f4e9f4e01029ca2774ba15c9d33981af",
+    "client/UI/NewSourceTaskFormContract.cs": "43dbc0743dee6c6181246f6c8cebc54e1015287a0ce3d363004e69a45c5f41cf"
+  },
+  "production_lobby_sources": {
+    "client/Business/NewRebindTaskTlsLobbyClient.cs": "bc33ad45469aa8e809db61259f4648916ffea47eec4c62c064f0448acb8a297e",
+    "server-business/Online/CharacterDirectory/NewRebindTaskTlsSelection.cs": "ae0d373bffd2223421165a1dca7eadab5c339491e4afa4ed9748a44df0e04468",
+    "server-business/Online/SourceItems/RebindTaskSelectedMapJoin.cs": "627a973daa84527961cce004a1eecbdf98ead13750bf9d7f2090de36a81bb5a2",
+    "server-business/Online/SourceItems/RebindTaskSelectedMapJoin.TaskChannel.cs": "1755b2b27d83880652489c46d34469384e07c3e2ddb4c7f431d30bb0446568fc",
+    "shared/New_RebindTaskSessionIntent.cs": "389cd4b3127a81a1621094070867c94d0752fc7749f5122d63f863377ca3dea9",
+    "shared/New_RebindTaskMapJoin.cs": "97ea55469742b80034fce960a6c99bec7f61b8521fe3cabf5ea2e2fbed370700",
+    "shared/New_RebindTaskChannelOpen.cs": "df9708697a45a7efbe09befc2e3aa6e9ad5a5ab75a0b75bcff52c7ebc1a78e9b"
+  }
+}
