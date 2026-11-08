@@ -1,0 +1,19 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.26,
+  "peak_group_rss_kib": 311028,
+  "peak_process_rss_kib": 161544,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/DamageSeriesMatrix/DamageSeriesMatrix.csproj",
+    "-c",
+    "Release",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false",
+    "--",
+    "docs/damage-series-matrix-20261108/g_SeriesArrib.initial.bin"
+  ]
+}
