@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 36.36,
+  "peak_group_rss_kib": 506092,
+  "peak_process_rss_kib": 506092,
+  "command": [
+    "bash",
+    "-c",
+    "dotnet build tests/RebindGuideService/Test.csproj -c Release -m:1 -nodeReuse:false /p:UseSharedCompilation=false /p:HostAssemblyDirectory=\"$HostAssemblyDirectory\" --nologo && dotnet tests/RebindGuideService/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll \"$PWD\" /workspace/scratch/82170c2f696a/guide-map-entry-service-20261108"
+  ]
+}
