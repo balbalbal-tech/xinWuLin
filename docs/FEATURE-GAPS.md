@@ -466,3 +466,24 @@ SpellEffect的部分表现方法把传入time及workTime-appearTime除1000用于
 [UnityRuntime](../server/UnityRuntime.cs) 对SkillUpgrade仍有native_learning_cost_unresolved边界，与施法扣费也是不同事项。后续验收应分别覆盖学习/升级拥有权、施法资源扣除、各资源恢复与UI显示，保留当前有限NEW声明。本批未重跑旧MP/Gas测试，也未更改其授权或运行策略。
 
 本批 [技能费用静态证据](feature-gaps/cost-boundaries-20261108.json) 核验2份原客户端blob、两套费用字段、旧成本门与Configured验证入口及Gas边界。未学习、施法、扣费、补充资源、编译或执行GS/GUI。
+
+## 第十九批：CombatTest冷却迁移的实际改动闭包
+
+本批承接FG-CD，不重复原冷却机制介绍；根据技能路线指出的接入问题，独立核对固定基线中的真实状态、重放和消费者。只改文档，不实施迁移。
+
+### FG-CD-003：原(Type,Key)冷却不能仅接客户端容器
+
+重新核对原 [CoolDownMgr](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CoolDownMgr.cs)：AddCoolDown/RemoveCoolDown/GetCoolDown以Type和Key访问m_cooldownMap，GetCoolDownSpell使用Type0。它与下述CombatTest的单一截止时间模型不是同构数据，不能把一个时间值复制到各技能槽就算完成原机制。
+
+实际接入至少跨六处，须同一方案协调：
+
+1. [持久化模型](../server-business/Online/CombatTest/CombatTestCombatModels.cs) 的StoredCombatTestCombat只有一个必填CooldownUntilMs。新增分类/技能储能须明确存档版本和旧数据处理，不能把未知历史自动填成满储能。
+2. [请求准入及普通结算](../server-business/Online/CombatTest/CombatTestCombatService.cs) 在当前截止时间前拒绝，接受后写now+rules.CooldownMs；[原来源主攻击结算](../server-business/Online/CombatTest/CombatTestCombatService.SourcePrimary.cs) 和 [范围结算](../server-business/Online/CombatTest/CombatTestCombatService.Area.cs) 也写同一个字段。不能只改其中一个分支。
+3. [账本重放](../server-business/Online/CombatTest/CombatTestCombatService.Ledger.cs) 以投影截止时间检查历史请求、重新计算截止时间，最终要求actual与projection相等；旅行返回还会清零该字段。运行状态改成多键而重放继续单键，会破坏验证一致性。需要一起决定不同技能/类别及旅行重置语义，不能跳过相等检查。
+4. [共享快照](../shared/CombatTestCombatProtocol.cs) 仅输出ServerTimeMs和一个CooldownUntilMs；服务快照投影也复制这个字段。若新增键与储能，需要有确定的行身份、完整性和接受顺序，不能在客户端临时猜出未发送的状态。
+5. [实际客户端准入](../client/Business/BusinessMain.CombatTestCast.cs) 用该截止时间、ServerTimeMs及经过时间调用RemainingCooldown。UI层变化不能给服务端授予施法权，也不能通过本地计时器生成额外充能。
+6. 回归须覆盖不同技能共享/独立关系、同操作重放、取消/旅行/重连、历史重放相等、缺失/旧快照与资源扣费一致性。具体规则需原服务端证据或明确NEW决定，本批不预设原技能全部独立，也不新增执行权限。
+
+这是CombatTest模式的迁移闭包，不外推到已有七技能Blade冷却或原生GS。原客户端Type/Key资料也尚未证明当前服务端分类、持久化或全部198/199行为。现有共享冷却是已声明NEW政策，不因差距记录就应绕开其拒绝。
+
+本批 [冷却接入静态证据](feature-gaps/cooldown-integration-boundaries-20261108.json) 重新核验原CoolDownMgr blob，并核对7个当前源码文件的字段/调用点及链接；没有构建、修改状态、重放存档或执行施法。

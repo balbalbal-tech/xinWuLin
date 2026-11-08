@@ -1,0 +1,41 @@
+{
+  "scope": "Static migration dependency audit only; no gameplay or persistence changes",
+  "target_commit": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+  "source_commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "verified_source_blob": {
+    "path": "CoolDownMgr.cs",
+    "blob_sha": "7c0801705a24437584d4535ed8aceac25bb2b277",
+    "bytes": 6349,
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CoolDownMgr.cs"
+  },
+  "current_boundary_markers": {
+    "server-business/Online/CombatTest/CombatTestCombatModels.cs": [
+      "[JsonRequired] public long CooldownUntilMs"
+    ],
+    "server-business/Online/CombatTest/CombatTestCombatService.cs": [
+      "if(now<combat.CooldownUntilMs)",
+      "combat.CooldownUntilMs=checked(now+rules.CooldownMs)",
+      "CooldownUntilMs=combat.CooldownUntilMs"
+    ],
+    "server-business/Online/CombatTest/CombatTestCombatService.SourcePrimary.cs": [
+      "combat.CooldownUntilMs=checked(now+rules.CooldownMs)"
+    ],
+    "server-business/Online/CombatTest/CombatTestCombatService.Area.cs": [
+      "combat.CooldownUntilMs=checked(now+rules.CooldownMs)"
+    ],
+    "server-business/Online/CombatTest/CombatTestCombatService.Ledger.cs": [
+      "row.UnixMs>=projection.CooldownUntilMs",
+      "projection.CooldownUntilMs=checked(row.UnixMs+rules.CooldownMs)",
+      "actual.CooldownUntilMs==projection.CooldownUntilMs",
+      "projection.CooldownUntilMs=0"
+    ],
+    "shared/CombatTestCombatProtocol.cs": [
+      "public long CooldownUntilMs",
+      "public long ServerTimeMs"
+    ],
+    "client/Business/BusinessMain.CombatTestCast.cs": [
+      "CombatTestCastFeedback.RemainingCooldown(combat.CooldownUntilMs,combat.ServerTimeMs,elapsed)"
+    ]
+  },
+  "status": "PASS"
+}
