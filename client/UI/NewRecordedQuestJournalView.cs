@@ -49,17 +49,26 @@ public partial class NewRecordedQuestJournalView:Control
   if(refresh is not null)refresh.Disabled=!canRead;
   if(!ReferenceEquals(shown,snapshot))
   {
-   ClearRows();shown=snapshot;selection.Present(snapshot?.Rows.Select(x=>x.QuestId));
+   var displayRows=snapshot?.Rows.OrderBy(x=>NewRecordedQuestJournalPresentation.CategoryRank(x.Category)).ThenBy(x=>x.QuestId).ToArray();
+   ClearRows();shown=snapshot;selection.Present(displayRows?.Select(x=>x.QuestId));
    if(snapshot is not null)
    {
     long own=generation;
-    foreach(var item in snapshot.Rows)
+    foreach(var item in displayRows!)
     {
      var row=source.CloneSubtree(template!,grid!);row.Position=template!.Position+new Vector2(0,rows.Count*52);row.Show();rows.Add(row);
      if(SourcePrefabView.ChildNamed(row,"$SelectOnObj") is{} marker)selectionMarkers.Add((item.QuestId,marker));
-     var text=SourcePrefabView.ChildComponent<Label>(row,"$name")??throw new InvalidDataException("journal_source_row_label");SourcePrefabView.SetSourceText(text,title(item.QuestId));text.TooltipText=title(item.QuestId);
+     var text=SourcePrefabView.ChildComponent<Label>(row,"$name")??throw new InvalidDataException("journal_source_row_label");text.SetMeta("unity_fixed_layout",true);
+     string state=NewRecordedQuestJournalPresentation.CategoryLabel(item.Category);
+     SourcePrefabView.SetSourceText(text,$"[{state}] {title(item.QuestId)}");text.TooltipText=$"记录状态：{state} · {title(item.QuestId)}\n仅上次确认的记录，不表示当前可提交或已获执行权限。";
      var buttons=SourcePrefabView.Descendants(row).OfType<Button>().ToArray();foreach(var b in buttons){b.Disabled=true;b.MouseFilter=MouseFilterEnum.Ignore;}
      var button=buttons.FirstOrDefault()??throw new InvalidDataException("journal_source_row_button");button.Name="SourceQuestJournalRow"+item.QuestId;button.Disabled=false;button.MouseFilter=MouseFilterEnum.Stop;button.FocusMode=FocusModeEnum.All;rowButtons.Add(button);
+     var labelParent=(Control)text.GetParent();
+     var buttonBounds=(labelParent.GetGlobalTransform().AffineInverse()*button.GetGlobalTransform())*new Rect2(Vector2.Zero,button.Size);
+     text.AutowrapMode=TextServer.AutowrapMode.Off;text.ClipText=true;text.TextOverrunBehavior=TextServer.OverrunBehavior.TrimEllipsis;
+     text.HorizontalAlignment=HorizontalAlignment.Left;text.Position=new Vector2(buttonBounds.Position.X+12,text.Position.Y);
+     text.Size=new Vector2(Math.Max(1,buttonBounds.Size.X-24),text.Size.Y);
+     button.TooltipText=text.TooltipText;
      button.Pressed+=()=>{if(own!=generation||!IsOpen||!current()||!ReferenceEquals(shown,snapshot))return;selection.Select(item.QuestId,snapshot.Rows.Select(x=>x.QuestId));RenderDetail(status);UpdateKeyboardFocus(true);};
     }
    }

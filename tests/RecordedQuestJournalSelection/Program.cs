@@ -27,4 +27,12 @@ state.Select(1205, rows);
 state.Present(null);
 state.Clear();
 state.Present(rows); Check(1204, "Retirement during refresh clears preference");
+foreach (var (category, rank, label) in new[] { ("AwaitingSubmit",0,"待提交"), ("Accepted",1,"已接取"), ("UnsupportedOrUnknown",2,"状态未知"), ("Completed",3,"已完成"), ("future",2,"状态未知") })
+{
+    if (NewRecordedQuestJournalPresentation.CategoryRank(category) != rank || NewRecordedQuestJournalPresentation.CategoryLabel(category) != label)
+        throw new Exception($"Wrong recorded presentation: {category}");
+    checks++;
+}
+if (NewRecordedQuestJournalPresentation.CategoryRank(null) != 2 || NewRecordedQuestJournalPresentation.CategoryLabel(null) != "状态未知") throw new Exception("Null category must remain unknown");
+checks++;
 Console.WriteLine($"PASS: {checks} recorded quest journal selection checks");
