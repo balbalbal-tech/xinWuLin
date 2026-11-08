@@ -2014,3 +2014,17 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - 这将死亡/世界移除通知链的阻塞继续前移到真实调用方。7ab79a生成2F、6d1478筛选接收者、650380构造域空slot，以及命令1安装的函数指针是独立条件；其中任何一环可执行都不等价于实际网络交付、客户端移除或掉落奖励完成。
 
 差距结论：基线 b40e2c8 仍未闭合原版死亡/移除网络链。本批提供准确command键与参数契约，不新增伪发送适配器，也不声称完成原版启动。已同步技能路线，下一取证应定位此dispatcher的真实调用方及非空callback实现，而非再次包装空回调。
+
+
+## 104. KTab连续制表符保留零长度字段，整数默认值来自调用者
+
+技能路线需要判定原模板空字段能否使用调用点默认0。本批补齐[加载入口f5a394](feature-gaps/ktab-empty-cell-production-20261108/f5a394.asm)、[两遍协调f5a8ac](feature-gaps/ktab-empty-cell-production-20261108/f5a8ac.asm)、[字段生产f5a90c](feature-gaps/ktab-empty-cell-production-20261108/f5a90c.asm)、[整数读取f5afd8](feature-gaps/ktab-empty-cell-production-20261108/f5afd8.asm)及[原字段读取f5b6f0](feature-gaps/ktab-empty-cell-production-20261108/f5b6f0.asm)。五个完整FDE共2377字节与原ELF逐字节一致，见[SOURCE_PINS](feature-gaps/ktab-empty-cell-production-20261108/SOURCE_PINS.json)；未执行原GS。
+
+- f5a394先调用this虚槽0；读取输入流尺寸，为非空输入分配size+1，要求读取返回尺寸相等，再补末尾NUL。第三参数为0时跳过条件转换段，最终调用f5a8ac处理缓冲；不能将带转换参数的路径都当原文件直接解析。空输入有直接返回1路径，不意味着已产生任何表项。
+- f5a8ac对非空缓冲依次调用f5a90c(mode0)、f5a90c(mode1)，以位与合并结果，**不是第一遍失败便短路**。mode0计算行数与最大列索引+1；mode1用rows*columns*8分配矩形项表并全部清零。每项DWORD偏移、DWORD长度，数据仍在原缓冲中，不以strtok分词。
+- f5a90c在f5aa38记下cell起始偏移，将length初始化0；扫描遇TAB(09)、CR(0D)、LF(0A)或尺寸末尾停止。mode1即使length为0仍在f5aabe/f5aac8写(length,offset)。消费一个TAB后列索引加1再进入下一个cell，所以连续TAB之间的空字段不折叠，后续字段不左移。
+- CR或LF终止当前行；仅CR后紧接LF时额外吞掉LF。短行未写的矩形项保持初始(0,0)，同样具有零长度。尾TAB恰好耗尽文件时在递增列索引前结束，不额外创建EOF后的最后空cell，不能用通用split保留尾空项行为冒充原版列数。这里也不把CRCR或LFLF折叠为一个换行。
+- f5b6f0使用零基行/列：负数或超界返回0；合法项length==0时写输出首字节NUL并返回-1。非空项按容量复制并NUL终止，返回1。f5afd8接收一基行/列，减1后用32字节临时缓冲调用它；仅status==1才atoi，否则写入第四参数的默认整数，最后返回原status。
+- 因此已建立“原空字段生产→length0→status -1→caller默认”的执行证据。默认值并非KTab统一固定0；只有另已核验调用点确实传0时才能得出该字段读取0。非空但非数字字段走atoi，不走默认；返回status和输出数值必须分别保留。具体模板列、虚表绑定及实际原资源投影由技能路线另行固定，本批不借其结论声称全部模板或NPC运行注册已恢复。
+
+差距结论：基线 b40e2c8 对原表读取仍须保留空字段位置、短行零项、返回码与调用点默认值。此批关闭连续TAB是否折叠的关键疑问，已同步技能路线用于有来源的模板默认投影；没有新增Host接入，也未把静态解析证据冒充原服务器运行验证。
