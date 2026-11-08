@@ -1,0 +1,31 @@
+{
+  "scope": "Frame skill target conversion and typed dispatch",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x5d7ab4",
+      "end_exclusive": "0x5d7b3f",
+      "bytes": 139,
+      "sha256": "7f13801a16d153f0f7ee9bbfe4c066cba42405e459ac52f8e39c277afeadfb89",
+      "fde_verified": true,
+      "evidence": "../skill-frame-target-normalization-20261108/5d7ab4.asm"
+    },
+    {
+      "entry": "0x69c222",
+      "end_exclusive": "0x69c817",
+      "bytes": 1525,
+      "sha256": "affb81dc859ff6dc08bb8f9b18bced58823192b90d10e48225adc0feade3e94a",
+      "fde_verified": true,
+      "evidence": "../../reverse/gs-ai/phase2/payload/evidence/69c222.asm"
+    },
+    {
+      "entry": "0x6a2804",
+      "end_exclusive": "0x6a325f",
+      "bytes": 2651,
+      "sha256": "1c65593124e4ba25ddbd99d0e58fffc8260595b488cc5be78cbaf7b2f950d7eb",
+      "fde_verified": true,
+      "evidence": "../../reverse/gs-ai/phase2/payload/evidence/6a2804.asm"
+    }
+  ],
+  "status": "PASS"
+}

@@ -3421,3 +3421,14 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - callee返回0时，caller请求action8，参数仍取**原技能对象**+8，不是替代技能ID；随后仍落到69ca0c读取原技能+2C并处理后续分支，没有当场return。action请求不能等同死亡已经交付或本帧已停止。
 
 差距结论：每帧调用的早门本身有真实资源副作用，必须先于后续效果/飞弹分支恢复；当前仍未证明完整69c818、实际伤害及死亡经验交付。未运行原GS，未触碰冻结代码，已与技能线共享。
+
+## 213. 技能帧目标转换与实际类型分发不能等同命中
+
+证据：[三个完整FDE4315字节](feature-gaps/skill-frame-target-normalization-20261108/SOURCE_PINS.json)、[原51项类型跳表204字节](feature-gaps/skill-frame-target-normalization-20261108/TYPE_TABLE.json)、[完整转换分支说明](feature-gaps/skill-frame-target-normalization-20261108/README.md)。复用已有69c222/6a2804原体，不重复堆放。
+
+- 69c818的十个12byte槽按精确tick触发；旧tick才清active，初始化只写slot0相关字段，不清整个数组。普通路径选中skill ID与原ID相同跳过69c222，否则成功转换才进6a2804；其返回值不作为该循环的成功门。
+- 69c222处理非负坐标、A=-1及A=-2三种输入。mode是skill30，flags在skill9C+160h*level。mode0有位测试，mode2有精确相等，且A=-1时两者也用精确相等；不能统一成一个“flags包含self位”的通用条件。原目标查找可能先发生再被self重写，顺序不能省略。
+- A=-2、mode2没有成功self/关联重写而resolvedIndex>0时，两次调用5d78d2和5d7ab4；mode1一次。5d7ab4由object3C世界索引及90..A0字段调用6d99d0，不直接把原字段当像素。这里保留实际重复读取，不用缓存快照消去。
+- 6a2804还会重新查NPC及目标，实际类型由skill18选51项跳表，不是上述mode30。类型0/1/5/10/50走6a3714的末栈参0，19走末栈参1，其余类别另有分支；不能把该调用统一当飞弹已创建或伤害命中。
+
+差距结论：已补目标编码转换及类型选择的关键可执行边界；下一6a3714实际生成、完整命中与死亡经验仍待证明。仅静态核验，已共享技能线。
