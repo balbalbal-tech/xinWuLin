@@ -2276,3 +2276,16 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - 9061b6在NPC查找后本体直接解引用，没有本批新增的空指针保护；代码恢复应明确有效NPC前置，不能调用未知池索引。该生产器也不在此处检查标志原来是否已置位，因此不能据死亡清标志一侧推断任何重复生产调用都天然幂等。
 
 差距结论：死亡涉及一个有真实生产来源的world按模板记录，计数与更新时间一起维护，而不是自由选择的NPC总数。上游配置9060e8、完整对象准入和掉落生成仍需独立恢复；本批不宣称掉落或Host怪物生命周期闭合。证据已共享技能路线，无原GS执行或运行代码修改。
+
+## 124. 死亡掉落的配置持有、生成尝试、场景对象与归属写入（静态取证）
+
+本批从第123节的死亡计数继续追到真正掉落路径，而非把计数减少当成掉落生成。固定原ELF的9个完整FDE、10733字节逐字核验；[来源及字节边界](feature-gaps/death-drop-generation-registration-20261108/SOURCE_PINS.json)。原GS未执行，基线仍为 b40e2c8。
+
+- 配置生产：[5ad3f6](feature-gaps/death-drop-generation-registration-20261108/5ad3f6.asm)在5ad47f以模板ID调用5f816a，5adbb0把模板+E4写到NPC+1220；仅模板+94首字节非零时，5adbdc调用[5f6c76](feature-gaps/death-drop-generation-registration-20261108/5f6c76.asm)，把返回指针写到NPC+1218。空路径分支在这里没有写零，不能据此伪造重载清空。5f6c76拒绝空指针/空串，对复制后的路径调用f64d1c，再按 g_ItemDropRateBinTree 查询，已有项返回缓存指针；缺项调用[5f682c](feature-gaps/death-drop-generation-registration-20261108/5f682c.asm)，成功才插入，失败返回0。路径转换、INI虚方法和缓存容器仍需各自完整契约。
+- 死亡入口5b6bfe中的5b80b8确实调用[4cbe3a](feature-gaps/death-drop-generation-registration-20261108/4cbe3a.asm)；这仍处于原死亡业务分支内，不是所有死亡无条件调用。到达4cc7ab后取NPC坐标，初始归属候选取函数第四参数；对应角色+178为正时经角色+5F28的53b5bc改选，返回0才回退原候选。再以所选ID解析角色。这里尚不能将53b5bc命名为已恢复的完整队伍分配算法。
+- 4cc855从NPC+1220读低16位作为下界，高16位用算术右移作为signed上界；上界大于下界才调用f628c6(差值)并加下界，否则使用下界。仅NPC+1218非空才循环。每次都重新检查角色非空且[aaa0e8](feature-gaps/death-drop-generation-registration-20261108/aaa0e8.asm)(角色+6838)==0。该叶子返回1的精确条件是对象首DWORD非零且第二DWORD按unsigned大于0x2A30；本批不把该值擅自换算成现实秒数或任意防沉迷策略。
+- 通过门才在4cc932调用[77a4dc](feature-gaps/death-drop-generation-registration-20261108/77a4dc.asm)，传同一NPC world索引+74、坐标、配置指针及所选归属ID。其先调用[77a1fc](feature-gaps/death-drop-generation-registration-20261108/77a1fc.asm)(归属ID,配置,0)。配置为空或角色查找失败返回-1；从配置+8取得随机范围，按配置+28的16字节条目遍历累计+0C权重，候选条件为signed随机值落在累计半开区间。遍历无命中也返回-1，不保证每次尝试生成一个物品。其后779c3a及物品属性处理是实质依赖，不能用一个自增ID替代。
+- 只有77a1fc返回signed正数，77a4dc才调用[77aa3e](feature-gaps/death-drop-generation-registration-20261108/77aa3e.asm)。该函数依次调用world的6ddc12调整坐标、6d9ade产生位置结构、7b36fa产生物品描述，再查询真实物品；非空时以物品+560和这些结构调用 g_ObjSet 的7b1ef6。局部对象索引初值为-1，最终仍为-1则返回0。成功路径按对象步长F4定位，并调用[7ab980](feature-gaps/death-drop-generation-registration-20261108/7ab980.asm)写归属后返回对象索引。7b1ef6内真正区域登记、通知及池分配未由这个调用点单独证明。
+- 7ab980精确写对象+70=传入归属ID；ID非负则+74=0x10E，否则+74=0。本批不将0x10E解释成秒，也不将ID=0等同无主。77a4dc仅在77aa3e返回0时调用779e18(新物品索引,0)尝试清理，非零才走日志。77aa3e允许返回对象索引0与外层把0当失败这一原始边界必须保留，不能预先“修正”为统一bool。779e18的既有证据包含可能保留的条件，故不能把失败清理调用说成物品必定已删除。
+
+差距结论：已找到可复核的“模板配置→死亡分支→有条件随机生成→对象创建调用→归属字段→失败清理调用”真实链，区别于第十三批的客户端拾取结构。完整掉落仍缺前置分支、真实资源装载、779c3a物品生成、7b1ef6区域登记与实际客户端通知等依赖；不宣称Host已恢复原版掉落，也不触碰冻结NPC注册/追击入口。此批只提交来源证据与差距说明，并同步技能路线。
