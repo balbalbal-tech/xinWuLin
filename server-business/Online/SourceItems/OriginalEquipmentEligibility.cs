@@ -24,7 +24,7 @@ public static class OriginalEquipmentEligibility
     // Source-to-instance binding must already be attested by a future authoritative
     // owner adapter. This method is only the isolated candidate plan boundary.
     public static EquipmentLocationPlan EquipCandidate(EquipmentPlanState state,string owner,long revision,
-        long id,int generation,int sourceCell,long expectedTarget,OriginalEquipmentFamily family,
+        string id,int generation,int sourceCell,string? expectedTarget,OriginalEquipmentFamily family,
         ReadOnlySpan<byte> table,int line,int detail,int particular,OriginalEquipmentPositions positions,int actorLevel)
     {
         var result=Evaluate(family,table,line,detail,particular,positions,actorLevel);

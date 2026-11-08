@@ -29,3 +29,28 @@ must join them, bind immutable source identity and independently validate all
 qualifications before invoking/adopting these plans. Future Store adapter must
 recheck owner/CAS, atomically persist locations+receipt, preserve existing grants,
 and prove fault/reconnect/replay boundaries. None of that is claimed here.
+
+## Phase 6: real opaque instance identities
+
+The candidate model now uses canonical 64-character lowercase hex instance IDs,
+matching the real training instance policy, rather than long IDs. Empty target is
+nullable; native position0 is still a valid hat slot. No substring, numeric parse,
+hash reduction, case folding or integer sentinel is used. Only ordinal/default
+string dictionary comparers are accepted. Distinct IDs with identical low64 bits
+remain distinct owners and exchange locations without losing either instance.
+The previous phase3 API in this document is historical; there is no saved model
+migration because this candidate still has no production call site.
+
+TrainingEquipmentSourceBinding.ToCandidateInstance projects the actual validated
+full ID/generation and source-native position. It does not manufacture a bag cell,
+Store revision or authority lease. Qualification checks and plan tests were
+updated together to use the same exact identity type. Parent:
+b45b80ecef819f7638a8df20fdc9bc3699b48656.
+
+Final coordinated regression: planner347 checks (3.01s, peak group300744/process
+156988KiB); qualification158 (3.51s,296096/158408KiB); real binding194 (3.26s,
+334744/187872KiB). All three ran sequentially with the unchanged180s/group2048/
+process1536MiB guard and exited0 with bounded_failure=null. Binding tests also
+carry16 actual policy-created identities through isolated equip/unequip plans;
+the fixture bag location is illustrative, not read from or written to a live Store.
+No full Host/Client build, engine, native UI or durable transaction was run.

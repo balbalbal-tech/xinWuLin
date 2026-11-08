@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Jianxia2.BusinessHost.SourceItems;
 using XinWuLin.All31Combat;
 if(args.Length!=2)throw new ArgumentException("weapon table and equip_shop module");
@@ -10,6 +11,12 @@ foreach(uint seed in new uint[]{0,1,17,uint.MaxValue})foreach(uint time in new u
  var item=NewOwnedTrainingWeaponPolicy.Create(owner,claim,seed,time);
  var bound=TrainingEquipmentSourceBinding.Verify(item,owner,claim,table,positions);
  Check(ReferenceEquals(bound.Instance,item)&&bound.Instance.InstanceId.Length==64&&bound.NativePosition==2,"real_instance_identity_preserved_without_numeric_cast");
+ var candidate=bound.ToCandidateInstance();
+ Check(candidate.Id==item.InstanceId&&candidate.Generation==item.Generation&&candidate.NativePosition==2,"opaque_candidate_preserves_all_identity_characters");
+ var isolated=new EquipmentPlanState(owner,1,1,ImmutableDictionary<string,EquipmentPlanInstance>.Empty.Add(candidate.Id,candidate),ImmutableDictionary<string,EquipmentPlanLocation>.Empty.Add(candidate.Id,new EquipmentPlanBag(0)));
+ var equipped=EquipmentLocationPlanner.Equip(isolated,owner,1,candidate.Id,candidate.Generation,0,null).After;
+ var removed=EquipmentLocationPlanner.Unequip(equipped,owner,2,candidate.Id,candidate.Generation,0).After;
+ Check(ReferenceEquals(removed.Instances,isolated.Instances)&&removed.Locations[candidate.Id]==new EquipmentPlanBag(0),"real_identity_survives_isolated_equip_unequip");
  Check(bound.Definition.Name=="水火棍"&&bound.Definition.Line==68&&bound.Definition.Detail==5&&bound.Definition.Particular==29&&bound.Definition.PhysicalDamage==new OriginalAttackRange(18,36),"source_definition_join");
  Reject(()=>TrainingEquipmentSourceBinding.Verify(item,"other",claim,table,positions),"foreign_owner");
  Reject(()=>TrainingEquipmentSourceBinding.Verify(item,owner,new string('b',64),table,positions),"foreign_claim");

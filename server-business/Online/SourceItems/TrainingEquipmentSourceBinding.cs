@@ -8,6 +8,8 @@ public sealed class TrainingEquipmentSourceBinding
     public OwnedTrainingWeapon Instance {get;}
     public OriginalEquipmentRow Definition {get;}
     public int NativePosition {get;}
+    // Identity projection only: no bag location, owner lease or Store authority inferred.
+    public EquipmentPlanInstance ToCandidateInstance()=>new(Instance.InstanceId,Instance.Generation,NativePosition);
     private TrainingEquipmentSourceBinding(OwnedTrainingWeapon instance,OriginalEquipmentRow definition,int position)
     {Instance=instance;Definition=definition;NativePosition=position;}
     public static TrainingEquipmentSourceBinding Verify(OwnedTrainingWeapon instance,string expectedCharacter,
