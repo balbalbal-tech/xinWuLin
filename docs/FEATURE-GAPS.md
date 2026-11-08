@@ -791,3 +791,21 @@ readiness当前有限域仍要求type非20、kind非7、action0及实际ExtraSer
 这也不同于飞弹6cf16c只修改内嵌节点/计数的路径。新增飞弹成员不会自动证明region被持有。当前文档提供这些真实调用边，尚未恢复+1924来源、所有其他调用者、完整region循环或消息时机；下一接入需逐一闭合，而不是重写区域结构或跳过活动门。
 
 [6函数来源pin](feature-gaps/region-activity-20261108/SOURCE_PINS.json) 共2936字节与原ELF/FDE核验一致。仅静态审计，无激活、倒计时、销毁或原GS执行，证据已共享技能路线。
+
+## 第三十五批：飞弹对象池构造与索引初始化
+
+### FG-MINIT-001：对象构造与可用索引初始化是两条调用
+
+[695168](feature-gaps/missile-pool-init-20261108/695168.asm) 先调用 [4a27ac](feature-gaps/missile-pool-init-20261108/4a27ac.asm) 将索引头指针、容量、活动边界置零，再初始化两张关联表。随后按全局+14容量申请cap*0x120+8字节，保存数组头数量，逐槽调用 [e235a8](feature-gaps/missile-pool-init-20261108/e235a8.asm)，最后发布对象数组基址到+78。这是原对象池正常构造链；不因看到分配调用而声称已取得真实配置容量或执行过构造。
+
+e235a8安装vptr、构造+F8节点、调用e2d462清[8,F8)，并把+2C写-1。它与退休e23670的三处-1写入不同，不能共用一个未经区分的“重置对象”规则。
+
+另一 [69540a](feature-gaps/missile-pool-init-20261108/69540a.asm) 才用全局容量调用索引初始化，并对槽cap-1到1写+110=i，清关联表、写manager+70=1。+110是内嵌节点+18，不能与槽有效身份+2C互换。该函数没有在索引初始化返回后检查成功值；现代安全owner应显式处理分配失败，但应标明NEW保护。
+
+### FG-MINIT-002：同容量重置保留排列，不能每次重建递增ID
+
+[f60fc2](feature-gaps/missile-pool-init-20261108/f60fc2.asm) 若请求容量等于现容量，仅调用 [f61318](feature-gaps/missile-pool-init-20261108/f61318.asm) 把活动边界+0C置0，保留索引排列与反向位置。容量不同时先经 [f60f78](feature-gaps/missile-pool-init-20261108/f60f78.asm) 释放旧索引存储；新分配成功后逐条令两个dword均为i。故只有新分配正常分支具有identity排列，不能把同容量reset后的下一可用ID固定为1。
+
+f60f78在旧指针非空时才释放并清头部字段；本批不扩大到任意损坏状态或原异常展开等价。还需真实容量来源、对象数组与索引容量一致性、节点构造及关联表初始化，才能建立实际池。显式有效排列的NEW组件可继续存在，但不应将传入排列视作原bootstrap已运行。
+
+[7函数来源pin](feature-gaps/missile-pool-init-20261108/SOURCE_PINS.json) 共978字节匹配原ELF/FDE；未运行分配、构造、reset或原GS。构造中的异常清理、完整allocator和全局容量配置仍不在本批关闭范围。
