@@ -141,12 +141,18 @@ public sealed class WorldMapCatalog
             _ when string.IsNullOrWhiteSpace(p.Provenance)=>"目录未标明来源",
             _=>"目录标记："+p.Provenance
         };
-        var labels=new[]{MapLabel(fromMapId)}.Concat(preview.Take(8).Select(p=>MapLabel(p.TargetMapId)));
+        // Keep the destination visible for long routes. The ellipsis describes
+        // omitted intermediate map labels, not a direct traversable connection.
+        IEnumerable<string> destinations=preview.Count<=8
+            ? preview.Select(p=>MapLabel(p.TargetMapId))
+            : preview.Take(4).Select(p=>MapLabel(p.TargetMapId))
+                .Concat(new[]{$"…（省略{preview.Count-8}个中间地图）"})
+                .Concat(preview.TakeLast(4).Select(p=>MapLabel(p.TargetMapId)));
+        var labels=new[]{MapLabel(fromMapId)}.Concat(destinations);
         var first=preview[0];
         int guideCount=preview.Count(p=>p.Provenance=="NEW-configured-map-guide-network-v1");
         int unverifiedCount=preview.Count(p=>!p.AvailabilityKnown);
         return $"NEW 传送路线参考（{preview.Count}段）：{string.Join(" → ",labels)}"+
-            (preview.Count>8?$" → …（其余{preview.Count-8}段）":"")+
             $"\n首段入口：{first.Name} [出生点 {first.SpawnId}] · X {Number(first.X)} / Z {Number(first.Z)}"+
             $"\n首段入口来源：{Origin(first)}"+
             (unverifiedCount>0?$"\n后续 {unverifiedCount} 段尚未在来源地图验证，可能无法通行；仅作路线规划。":"")+
