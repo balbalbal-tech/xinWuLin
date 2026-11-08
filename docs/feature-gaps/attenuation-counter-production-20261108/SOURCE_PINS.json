@@ -1,0 +1,39 @@
+{
+  "scope": "Attenuation counter access and temporary construction; not full container or NPC activation",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x73621c",
+      "end_exclusive": "0x736308",
+      "bytes": 236,
+      "sha256": "06d37dc11ac9795733418cd568046dbf260a985bc5ff2876ec5f2d7fb22c98f0",
+      "fde_verified": true,
+      "evidence": "../attenuation-counter-production-20261108/73621c.asm"
+    },
+    {
+      "entry": "0x735ccc",
+      "end_exclusive": "0x735ce6",
+      "bytes": 26,
+      "sha256": "ce2b21c77a85d99012099e0ddb923b8969f9c6aa1067633f9a39d7a40119816c",
+      "fde_verified": true,
+      "evidence": "../attenuation-counter-production-20261108/735ccc.asm"
+    },
+    {
+      "entry": "0x61662e",
+      "end_exclusive": "0x61664d",
+      "bytes": 31,
+      "sha256": "0790d45d2ad4f4f5d52f72802a7801da0c00a2f32e98bf47801dea539ba7b0ef",
+      "fde_verified": true,
+      "evidence": "../attenuation-counter-production-20261108/61662e.asm"
+    },
+    {
+      "entry": "0x7371a6",
+      "end_exclusive": "0x7371d3",
+      "bytes": 45,
+      "sha256": "b099eda05679549578792dc41c91eb17a49a069e85c04a4aef89f07b146ad90c",
+      "fde_verified": true,
+      "evidence": "../attenuation-counter-production-20261108/7371a6.asm"
+    }
+  ],
+  "status": "PASS"
+}
