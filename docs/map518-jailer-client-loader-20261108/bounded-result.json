@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.77,
+  "peak_group_rss_kib": 328532,
+  "peak_process_rss_kib": 172676,
+  "command": [
+    "bash",
+    "-c",
+    "python3 tests/Map518JailerClientLoader/prepare.py --stage /workspace/scratch/82170c2f696a/map518-jailer-client-loader-stage-20261108 && bash tests/Map518JailerClientLoader/run.sh /workspace/scratch/82170c2f696a/map518-jailer-client-loader-stage-20261108"
+  ]
+}
