@@ -13,8 +13,8 @@ using Catalog=realhost::Jianxia2.BusinessHost.ConfiguredWorld.NewConfiguredWorld
 using Population=realhost::Jianxia2.BusinessHost.ConfiguredWorld.NewConfiguredPopulationCatalog;
 using Travel=realhost::Jianxia2.BusinessHost.ConfiguredWorld.NewConfiguredWorldTravel;
 using Save=realhost::Jianxia2.BusinessHost.ConfiguredWorld.NewConfiguredWorldSave;
-if(args.Length is not (4 or 5)||(args.Length==5&&args[4] is not ("--xiangyang-wudang" or "--yangzhou-xinghua")))throw new ArgumentException("expected root assets fresh-stage report [--xiangyang-wudang|--yangzhou-xinghua]");
-(uint startMap,uint endMap)=args.Length==4?(8u,25u):args[4]=="--xiangyang-wudang"?(22u,36u):(29u,41u);
+if(args.Length is not (4 or 5)||(args.Length==5&&args[4] is not ("--xiangyang-wudang" or "--yangzhou-xinghua" or "--yangzhou-beggars")))throw new ArgumentException("expected root assets fresh-stage report [--xiangyang-wudang|--yangzhou-xinghua|--yangzhou-beggars]");
+(uint startMap,uint endMap)=args.Length==4?(8u,25u):args[4]=="--xiangyang-wudang"?(22u,36u):args[4]=="--yangzhou-xinghua"?(29u,41u):(29u,34u);
 
 var root=args[0];var assets=args[1];var stage=args[2];if(Directory.Exists(stage))throw new Exception("fresh fixture stage required");int checks=0;
 void Check(bool ok,string why){checks++;if(!ok)throw new Exception(why);}
@@ -26,10 +26,12 @@ using var pins=JsonDocument.Parse(File.ReadAllBytes(Path.Combine(root,"tests/Wor
 foreach(var path in paths){var hash=Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(Path.Combine(root,path)))).ToLowerInvariant();Check(docs.Count(d=>d.Path.EndsWith("/"+path)&&d.Hash==hash)==1,"current compiled Host source "+path);}
 Directory.CreateDirectory(stage);
 var config=JsonSerializer.Deserialize<NewConfiguredWorldConfiguration>(File.ReadAllBytes(Path.Combine(root,"config/configured-world/maps.v1.json")),NewConfiguredWorldContract.Json)!;var scope=config with{Maps=config.Maps.Where(m=>m.ClientMapId==startMap||m.ClientMapId==endMap).ToArray()};
+Check(config.Maps.Single(m=>m.ClientMapId==518).Availability!=NewConfiguredWorldContract.NavigationReady,"configured map518 remains unavailable");
 var catalog=Catalog.Compile(JsonSerializer.SerializeToUtf8Bytes(scope,NewConfiguredWorldContract.Json),m=>File.ReadAllBytes(Path.Combine(assets,"client/assets/maps",m.ResourceName,"navigation.json.gz")),semanticIdentity:true);var population=Population.Load(Path.Combine(assets,"config/new-configured-world/population.packed.v1.json"),semanticIdentity:true);
 var original=population.AllEntities.Where(e=>e.IsPortal&&(e.ClientMapId==startMap||e.ClientMapId==endMap)&&(e.DestinationMapId==startMap||e.DestinationMapId==endMap)).Select(e=>new NewConfiguredPortal("NEW-source-portal:"+e.ClientMapId+":"+e.SourceId,e.ClientMapId,e.SourceId,e.PrototypeId,e.Name,e.X,e.Z,e.DestinationMapId??0,e.ArrivalPointId??0,e.ArrivalX??0,e.ArrivalZ??0,"NEW-worlddb-retained-portal-link-v1",e.SourceMapType,e.DestinationMapType??1)).ToArray();var travel=new Travel(catalog,original,false);Check(original.Length==2&&travel.Portals.All(s=>s.Available),"real retained pair, no guide substitution");
 if(startMap==22)Check(original.Select(p=>p.Key).Order().SequenceEqual(new[]{"NEW-source-portal:22:272","NEW-source-portal:36:307"}),"exact retained Xiangyang/Wudang rows");
-if(startMap==29)Check(original.Select(p=>p.Key).Order().SequenceEqual(new[]{"NEW-source-portal:29:293","NEW-source-portal:41:368"}),"exact retained Yangzhou/Xinghua rows");
+if(startMap==29&&endMap==41)Check(original.Select(p=>p.Key).Order().SequenceEqual(new[]{"NEW-source-portal:29:293","NEW-source-portal:41:368"}),"exact retained Yangzhou/Xinghua rows");
+if(startMap==29&&endMap==34)Check(original.Select(p=>p.Key).Order().SequenceEqual(new[]{"NEW-source-portal:29:294","NEW-source-portal:34:304"}),"exact retained Yangzhou/Beggars rows");
 using(var save=new Save(Path.Combine(stage,"save"),catalog,startMap))using(var timeout=new CancellationTokenSource(TimeSpan.FromSeconds(45))){
  var reserve=new TcpListener(IPAddress.Loopback,0);reserve.Start();int port=((IPEndPoint)reserve.LocalEndpoint).Port;reserve.Stop();Task host=Host.RunAsync(port,catalog,population,travel,save,timeout.Token);
  try{
