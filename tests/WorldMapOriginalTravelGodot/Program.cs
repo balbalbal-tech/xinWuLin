@@ -13,8 +13,8 @@ using Catalog=realhost::Jianxia2.BusinessHost.ConfiguredWorld.NewConfiguredWorld
 using Population=realhost::Jianxia2.BusinessHost.ConfiguredWorld.NewConfiguredPopulationCatalog;
 using Travel=realhost::Jianxia2.BusinessHost.ConfiguredWorld.NewConfiguredWorldTravel;
 using Save=realhost::Jianxia2.BusinessHost.ConfiguredWorld.NewConfiguredWorldSave;
-if(args.Length is not (4 or 5)||(args.Length==5&&args[4] is not ("--xiangyang-wudang" or "--yangzhou-xinghua" or "--yangzhou-beggars" or "--bianjing-east-yanmen")))throw new ArgumentException("expected root assets fresh-stage report [--xiangyang-wudang|--yangzhou-xinghua|--yangzhou-beggars|--bianjing-east-yanmen]");
-(uint startMap,uint endMap)=args.Length==4?(8u,25u):args[4]=="--xiangyang-wudang"?(22u,36u):args[4]=="--yangzhou-xinghua"?(29u,41u):args[4]=="--yangzhou-beggars"?(29u,34u):(14u,86u);
+if(args.Length is not (4 or 5)||(args.Length==5&&args[4] is not ("--xiangyang-wudang" or "--yangzhou-xinghua" or "--yangzhou-beggars" or "--bianjing-east-yanmen" or "--yanmen-huining")))throw new ArgumentException("expected root assets fresh-stage report [--xiangyang-wudang|--yangzhou-xinghua|--yangzhou-beggars|--bianjing-east-yanmen|--yanmen-huining]");
+(uint startMap,uint endMap)=args.Length==4?(8u,25u):args[4]=="--xiangyang-wudang"?(22u,36u):args[4]=="--yangzhou-xinghua"?(29u,41u):args[4]=="--yangzhou-beggars"?(29u,34u):args[4]=="--bianjing-east-yanmen"?(14u,86u):(86u,93u);
 
 var root=args[0];var assets=args[1];var stage=args[2];if(Directory.Exists(stage))throw new Exception("fresh fixture stage required");int checks=0;
 void Check(bool ok,string why){checks++;if(!ok)throw new Exception(why);}
@@ -34,6 +34,7 @@ if(startMap==22)Check(original.Select(p=>p.Key).Order().SequenceEqual(new[]{"NEW
 if(startMap==29&&endMap==41)Check(original.Select(p=>p.Key).Order().SequenceEqual(new[]{"NEW-source-portal:29:293","NEW-source-portal:41:368"}),"exact retained Yangzhou/Xinghua rows");
 if(startMap==29&&endMap==34)Check(original.Select(p=>p.Key).Order().SequenceEqual(new[]{"NEW-source-portal:29:294","NEW-source-portal:34:304"}),"exact retained Yangzhou/Beggars rows");
 if(startMap==14)Check(original.Select(p=>p.Key).Order().SequenceEqual(new[]{"NEW-source-portal:14:247","NEW-source-portal:86:406"}),"exact retained BianjingEast/Yanmen rows");
+if(startMap==86)Check(original.Select(p=>p.Key).Order().SequenceEqual(new[]{"NEW-source-portal:86:407","NEW-source-portal:93:417"}),"exact retained Yanmen/Huining rows");
 using(var save=new Save(Path.Combine(stage,"save"),catalog,startMap))using(var timeout=new CancellationTokenSource(TimeSpan.FromSeconds(45))){
  var reserve=new TcpListener(IPAddress.Loopback,0);reserve.Start();int port=((IPEndPoint)reserve.LocalEndpoint).Port;reserve.Stop();Task host=Host.RunAsync(port,catalog,population,travel,save,timeout.Token);
  try{

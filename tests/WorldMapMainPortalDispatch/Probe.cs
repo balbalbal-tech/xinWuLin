@@ -31,7 +31,7 @@ public partial class Probe:Node
   Check(typeof(GameConnection).Assembly==typeof(Probe).Assembly,"current GameConnection compiled in same source module");
   using var endpoint=JsonDocument.Parse(System.IO.File.ReadAllText(System.Environment.GetEnvironmentVariable("MAP_TCP_ENDPOINT")!));
   uint startMap=endpoint.RootElement.GetProperty("startMap").GetUInt32(),endMap=endpoint.RootElement.GetProperty("endMap").GetUInt32();
-  Check((startMap==8&&endMap==25)||(startMap==22&&endMap==36)||(startMap==29&&endMap is 41 or 34)||(startMap==14&&endMap==86),"known independent original portal fixture");
+  Check((startMap==8&&endMap==25)||(startMap==22&&endMap==36)||(startMap==29&&endMap is 41 or 34)||(startMap==14&&endMap==86)||(startMap==86&&endMap==93),"known independent original portal fixture");
   using var connection=new GameConnection();Check(await connection.ConnectAsync("127.0.0.1",endpoint.RootElement.GetProperty("port").GetInt32()),"real GameConnection TCP connect");
   var main=new PortalMainFixture();AddChild(main);main.SetProcess(false);main.SetProcessInput(false);main.SetProcessUnhandledInput(false);
   var type=typeof(NewConfiguredWorldMain);Check(type.Assembly==typeof(Probe).Assembly,"actual current production Main source");
