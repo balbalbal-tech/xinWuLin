@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "source_blob": "965d2b04a914b5aa486dfa7ddb920beb4487b56d",
+  "incoming_numeric_695_references": [],
+  "path": [
+    695
+  ],
+  "next": 695,
+  "sort_called": false,
+  "final_key": 695,
+  "conditions": [
+    "695 source row reaches row-write stage",
+    "no differing initial mapping or other writer",
+    "normal completion of map/vector operations"
+  ],
+  "not_proven": "complete loader admission, all-key sorting, live NPC activation"
+}
