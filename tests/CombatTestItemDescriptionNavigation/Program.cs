@@ -2,6 +2,8 @@ using Godot;
 using Jianxia2.Client.UI;
 int checks=0;
 void Check(bool ok,string name){if(!ok)throw new Exception(name);checks++;}
+Check(CombatTestItemDescriptionScroll.InitialFocusMode(false)==Control.FocusModeEnum.Click,"mouse_open_accepts_click_focus_without_tab_stop");
+Check(CombatTestItemDescriptionScroll.InitialFocusMode(true)==Control.FocusModeEnum.All,"keyboard_open_preserves_full_focus");
 double? Target(Key key,double value,double max=1000,double page=100)=>CombatTestItemDescriptionNavigation.Target(key,value,max,page);
 foreach(var key in new[]{Key.Up,Key.Down,Key.Pageup,Key.Pagedown,Key.Home,Key.End})Check(CombatTestItemDescriptionNavigation.Handles(key),"recognized_navigation");
 foreach(var key in new[]{Key.Left,Key.Right,Key.Enter,Key.Space,Key.Escape,Key.Tab,Key.A})Check(!CombatTestItemDescriptionNavigation.Handles(key)&&Target(key,100) is null,"unrelated_keys_not_navigation");

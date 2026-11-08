@@ -17,7 +17,7 @@ public partial class CombatTestItemDescriptionScroll : ScrollContainer
             Name = "CombatTestItemDescriptionScroll", _tip = tip, _label = label,
             _origin = label.Position, _width = label.Size.X,
             Position = label.Position, Size = label.Size, ZIndex = label.ZIndex,
-            MouseFilter = MouseFilterEnum.Stop, MouseForcePassScrollEvents = false, FocusMode = FocusModeEnum.None,
+            MouseFilter = MouseFilterEnum.Stop, MouseForcePassScrollEvents = false, FocusMode = InitialFocusMode(keyboardOrigin),
             HorizontalScrollMode = ScrollMode.Disabled, VerticalScrollMode = ScrollMode.Auto,
             FollowFocus = false
         };
@@ -28,14 +28,17 @@ public partial class CombatTestItemDescriptionScroll : ScrollContainer
         scroll.GetVScrollBar().FocusMode = FocusModeEnum.None;
         scroll.GetVScrollBar().MouseForcePassScrollEvents = false;
         scroll.UpdateBounds();
-        // Preserve mouse-open behavior. Keyboard-open details retain a local
+        // Do not steal focus on mouse-open. Keyboard-open details retain a local
         // reading focus without enabling inventory actions or background cells.
         if (keyboardOrigin)
         {
-            scroll.FocusMode = FocusModeEnum.All;
             scroll.GrabFocus();
         }
     }
+    // Mouse-open details do not steal focus, but clicking the reading area enables
+    // its existing local navigation. Click mode excludes it from Tab traversal.
+    internal static FocusModeEnum InitialFocusMode(bool keyboardOrigin) =>
+        keyboardOrigin ? FocusModeEnum.All : FocusModeEnum.Click;
     public override void _GuiInput(InputEvent input)
     {
         if (!HasFocus() || !IsVisibleInTree() || IsQueuedForDeletion() ||

@@ -44,3 +44,24 @@ Client compilation and the broad scene suite remain **unverified** for this
 slice. No Godot scene was started and no frozen operation retried. This branch
 follows the compact inventory summary branch; it does not include the frozen
 bulk-unequip candidate.
+
+## Mouse-open reading focus (2026-11-08)
+
+`dot/inventory-description-click-focus-20261108` stacks on equipment/potion
+swap commit `512654fad5b85717ffd1912b1be5f09d841b1938`. Mouse-open descriptions
+now use Godot `FocusMode.Click`: opening does not call GrabFocus, but a click
+inside the description can focus the existing read-only keyboard scroll handler.
+This does not add a Tab stop. Keyboard-open descriptions retain `All` and their
+existing explicit GrabFocus. The label ignores mouse input, the parent handles
+it, and the existing alive/visible/focused/modifier guards remain unchanged.
+No inventory request, action binding, or world input code changes.
+
+The entire modified production ScrollContainer compiles with real Godot and
+previously built Client dependencies (same overlay project, no fake host).
+`dotnet run --project tests/CombatTestItemDescriptionNavigation/CombatTestItemDescriptionNavigation.csproj -p:UseSharedCompilation=false -p:BuildInParallel=false -p:ClientAssemblyDirectory=<existing Client Release directory>`
+passed 781 checks under the unchanged guard: timeout 180 s, total 2048 MiB,
+process 1536 MiB; exit 0, bounded_failure null, 3.51 s, peak group 343468 KiB,
+peak process 195600 KiB. Two new checks verify the actual focus-mode selection;
+779 prior bounded-navigation checks remain passing. This is component compilation
+and policy validation, not native Godot click/focus dispatch or end-to-end QA.
+No full Client build or protected scene execution was retried.
