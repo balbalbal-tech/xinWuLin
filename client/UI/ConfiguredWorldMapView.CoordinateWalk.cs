@@ -31,6 +31,8 @@ public partial class ConfiguredWorldMapView
         var xInput=new LineEdit{Name="WorldMapCoordinateX",Text=_coordinateXDraft,PlaceholderText="X坐标",MaxLength=32,CustomMinimumSize=new(88,0)};row.AddChild(xInput);
         row.AddChild(Ui.Label("Z",16));
         var zInput=new LineEdit{Name="WorldMapCoordinateZ",Text=_coordinateZDraft,PlaceholderText="Z坐标",MaxLength=32,CustomMinimumSize=new(88,0)};row.AddChild(zInput);
+        var useCurrent=new Button{Name="WorldMapCoordinateUseCurrent",Text="填入当前位置",Disabled=true};row.AddChild(useCurrent);
+        useCurrent.TooltipText="NEW：将本机当前呈现坐标填入草稿，不移动；仍需单独点击前往坐标。";
         var submit=new Button{Name="WorldMapCoordinateWalk",Text="前往坐标",Disabled=true};row.AddChild(submit);
         var hint=Ui.Wrap("",14,Ui.Muted);hint.Name="WorldMapCoordinateHint";_content.AddChild(hint);
         _coordinateX=xInput;_coordinateZ=zInput;
@@ -54,12 +56,21 @@ public partial class ConfiguredWorldMapView
         void Refresh()
         {
             if(!CurrentControls())return;
+            useCurrent.Disabled=!WorldMapCoordinateDraft.TryCurrent(_state.CurrentMapId,_state.X,_state.Z,projection,out _,out _);
             bool ownerValid=OwnerPosition();bool valid=Target(out _,out _);submit.Disabled=!ownerValid||!valid;
             hint.Text=!ownerValid?"当前位置尚未确认，不能发送坐标步行。":!valid?"请输入范围内的有限数字（小数点用 .）："+bounds:
                 "NEW：填写后点击前往；输入框内Enter不移动。坐标是请求，不保证可达。";
         }
         xInput.TextChanged+=text=>{if(!CurrentControls())return;_coordinateXDraft=text;armed=null;Refresh();};
         zInput.TextChanged+=text=>{if(!CurrentControls())return;_coordinateZDraft=text;armed=null;Refresh();};
+        useCurrent.Pressed+=()=>
+        {
+            if(!CurrentControls()||!WorldMapCoordinateDraft.TryCurrent(_state.CurrentMapId,_state.X,_state.Z,projection,out string x,out string z))return;
+            armed=null;
+            _coordinateXDraft=x;_coordinateZDraft=z;
+            xInput.Text=x;zInput.Text=z;
+            Refresh();
+        };
         submit.ButtonDown+=()=>armed=CurrentControls()&&!submit.Disabled&&!_coordinateDoubleDown?_pointLocationGeneration:null;
         submit.Pressed+=()=>
         {
