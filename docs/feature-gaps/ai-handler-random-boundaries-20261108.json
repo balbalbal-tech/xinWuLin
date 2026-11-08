@@ -1,0 +1,39 @@
+{
+  "scope": "Static retained handler disassembly and fixed-baseline source only; no RNG, AI, skill, build or ELF execution",
+  "target_commit": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+  "retained_disassembly": "docs/reverse/gs-ai/phase2/payload/evidence/5b880c.asm",
+  "verified_instruction_bytes": 6060,
+  "existing_pin_manifest": "docs/gs-npc-original701-handler-random/SOURCE_PINS.json",
+  "verified_function_pin": {
+    "point": "0x5b880c",
+    "entry": "0x5b880c",
+    "end": "0x5b9fb8",
+    "sha256": "a641b0cd31a800eaf4816d12ecd42006f14b27dafd1170b494fb30ad6ffd11e5"
+  },
+  "external_library_boundary": "PLT symbol labels retained from existing manifest; external GLIBC algorithm and dynamic linker not reverified",
+  "current_boundary_markers": {
+    "server/GS/WalkStep/Recovered_Native701HandlerRandom.cs": [
+      "random.NewSeed(pair,read.Value)",
+      "if(!random.NewDraw(pair,out int raw))return Stop(0x5b8fcc",
+      "signed=unchecked((sbyte)(byte)raw)",
+      "target.SkillType!=0"
+    ],
+    "server/GS/WalkStep/NewOwnedNpcHandlerRand.cs": [
+      "values.Length>1||values.Any(x=>x<0)",
+      "random=new Random(unchecked((int)seed))",
+      "if(!seeded||attempts!=0)",
+      "attempts++;value=0",
+      "if(samples is not null&&samples.Length==0)return false",
+      "random!.NextInt64(0,1L<<31)"
+    ],
+    "server/GS/NpcFreshConstruction/Recovered_Held701HandlerRandom.cs": [
+      "0x1440,unchecked((byte)sample)",
+      "0x1441,1",
+      "0x1442,1",
+      "for(int i=0;i<10;i++)",
+      "0x13c4+0xc+12*i",
+      "0x13a0,0"
+    ]
+  },
+  "status": "PASS"
+}

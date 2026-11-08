@@ -609,3 +609,23 @@ InspectCurrentOriginal701TargetLookup明确是只读诊断：它能核查真实�
 落地优先项是为所选运行模式提供真实邻区/池生产者和退休协议，再贯通解析结果至消费拒绝或后续技能检查。查到目标不代表关系、距离、冷却或技能效果已获准；不能为了通过lookup而借用场景显示对象或跳过Unknown。
 
 本批 [目标解析静态证据](feature-gaps/ai-target-lookup-boundaries-20261108.json) 拼接两份保留反汇编并匹配既有函数pin，核对当前读取、身份及Unsupported边界。未重新取得完整ELF，未运行目标退休、AI、技能或构建；仅新增文档。
+
+## 第二十五批：技能处理器随机源与单次消费
+
+仅补怪物技能执行的随机契约，不改变随机算法、AI或冻结候选。
+
+### FG-AIRNG-001：选择技能的样本不能代替处理器的seed/draw
+
+保留的 [5b880c原处理器反汇编](reverse/gs-ai/phase2/payload/evidence/5b880c.asm) 在5b8fc0独立取帧，随后5b8fc7调用44c198、5b8fcc调用44bee8；既有 [原函数/外部符号pin](gs-npc-original701-handler-random/SOURCE_PINS.json) 将后两入口记录为srand/rand@GLIBC_2.2.5。本批重验处理器6060字节，不重新验证动态链接器或外部GLIBC实现。
+
+当前 [处理器桥](../server/GS/WalkStep/Recovered_Native701HandlerRandom.cs) 将此独立读点适配为已接受CoreFrame，再对专属owner先seed后draw，不复用先前加权选择样本。[NewOwnedNpcHandlerRand](../server/GS/WalkStep/NewOwnedNpcHandlerRand.cs) 的System.Random模式将uint帧位模式映射成int种子，输出非负int32；这是明确NEW算法/隔离状态，不是原GLIBC序列。样本fixture同样只支持零或一个非负样本。相同种子或样本见证不能证明原随机分布、共享状态扰动或自然AI结果一致。
+
+因此后续移植应明确选择器、处理器和伤害等各随机调用点的所有者、顺序、取值域与模式，不把一个全局随机值传遍所有阶段。若采用临时NEW规则，应记录算法差异，不将其标作原算法恢复。
+
+### FG-AIRNG-002：随机输出写入不是命中结果；缺样本不能补零后继续
+
+原处理器在5b8fd1对AL做符号扩展再调用setter。当前 [持有根写入桥](../server/GS/NpcFreshConstruction/Recovered_Held701HandlerRandom.cs) 将样本低字节写1440，并置1441/1442；不会据此写伤害或命中。Type0路径另清13C4头字节、十个记录标志以及13A0，不等于整块记录清零；UID来源1443保持独立。该桥和旧说明中的15次写入属于限定type0切片，不应推广到所有技能类型。
+
+随机适配器在无样本时已经记录一次seed和一次draw尝试，但返回false；处理器停在5b8fcc，不推断输出或清理。此前真实命令已消费、目标前缀已写的事实不能被回滚叙述抹掉。owner只准一次seed/draw，重复调用和跨pair复用会拒绝。后续执行链必须保留这种部分完成边界，不能用0兜底、自动重抽或重新pop来制造成功。该文件5b9155只是本切片结束，不证明之后没有独立续接，也不证明已完成攻击。
+
+本批 [随机边界静态证据](feature-gaps/ai-handler-random-boundaries-20261108.json) 核验保留处理器字节和当前适配/缺样本/写入代码。未运行随机、怪物、技能、编译或完整ELF；历史fixture结果未计作本批测试。
