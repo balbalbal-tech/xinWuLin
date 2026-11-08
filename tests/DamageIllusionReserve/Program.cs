@@ -9,7 +9,7 @@ foreach(int flags in new[]{0,2,4,6,int.MinValue,-1})foreach(int value in new[]{i
  reserve.Set728ad2(value,0);reserve.Set728b3c(80,0);C(fields[0x169]==17&&fields[0x16b]==19);
  log.Clear();reserve.Transition728ba6(0,new byte[]{1,2,3,4},calls);
  C(fields[0xc1]==(flags|2)&&fields[0x169]==((flags&2)==0?value:17));
- C(calls.Packet!.AsSpan(5).SequenceEqual(new byte[]{1,2,3,4})&&calls.Packet[0]==0x29&&BinaryPrimitives.ReadInt32LittleEndian(calls.Packet.AsSpan(1))==123);
+ var packet=calls.Packet??throw new Exception("Missing packet");C(packet.AsSpan(5).SequenceEqual(new byte[]{1,2,3,4})&&packet[0]==0x29&&BinaryPrimitives.ReadInt32LittleEndian(packet.AsSpan(1))==123);
  C(log[^1]=="refresh"&&log[^2]=="send");
  int boost=fields[0x169];var damage=new DamageRawNormalization(2000);damage.RunReached5c89f0(source,()=>6,_=>695,695,11,0,0,0);
  C(damage.Raw308==(boost==0?2000:unchecked(2000*unchecked(100+boost))/100));C(fields[0x169]==0);
