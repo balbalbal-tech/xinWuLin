@@ -1,0 +1,80 @@
+{
+  "scope": "Static source comparison only; no casting, interrupt, build, GS or GUI execution",
+  "target_commit": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+  "source_commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "verified_source_blobs": [
+    {
+      "path": "GameSessionHandler.cs",
+      "blob_sha": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0",
+      "bytes": 162975,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs"
+    },
+    {
+      "path": "SpellStageType.cs",
+      "blob_sha": "fa60d94db14f19de4cbeea32ad5d9e33eacc00b7",
+      "bytes": 80,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellStageType.cs"
+    },
+    {
+      "path": "SpellInterruptBy.cs",
+      "blob_sha": "570961ac7848122969e821395ac5621b6cecf6bf",
+      "bytes": 103,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellInterruptBy.cs"
+    },
+    {
+      "path": "SpellCasting.cs",
+      "blob_sha": "67c81473b3dd46565c9ee5094e91b4c8560db94c",
+      "bytes": 1165,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellCasting.cs"
+    }
+  ],
+  "verified_stage_dispatch": {
+    "193": "Chant",
+    "194": "Channel",
+    "195": "Cast",
+    "196": "Cleanup",
+    "197": "Stop"
+  },
+  "verified_cleanup_stop_layouts": {
+    "Cleanup": [
+      "ObjGUID",
+      "Vector3",
+      "Vector3",
+      "ulong",
+      "uint",
+      "uint",
+      "ObjGUID",
+      "Vector3",
+      "uint",
+      "int",
+      "uint",
+      "int",
+      "float"
+    ],
+    "Stop": [
+      "ObjGUID",
+      "Vector3",
+      "Vector3",
+      "ulong",
+      "uint",
+      "uint",
+      "ObjGUID",
+      "Vector3",
+      "uint",
+      "int",
+      "bool",
+      "int"
+    ]
+  },
+  "current_boundary_markers": {
+    "shared/MobileWorldProtocol/MobileCombatPracticeCodec.cs": [
+      "opcode is not (193 or 194 or 195)",
+      "p.Opcode is not (193 or 194 or 195)"
+    ],
+    "shared/MobileWorldProtocol/MobileSpellStopCodec.cs": [
+      "v.InterruptBy is <0 or >5",
+      "w.Bool(v.IsCanceled);w.I32(v.InterruptBy)"
+    ]
+  },
+  "status": "PASS"
+}

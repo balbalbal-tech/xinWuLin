@@ -511,3 +511,27 @@ SpellEffect的部分表现方法把传入time及workTime-appearTime除1000用于
 因此应把“玩家主攻击恢复了某原算法”与“怪物AI已恢复”分开记录。后续接入需另外建立怪物技能拥有者/选择、目标许可、时间调度、RNG、资源及结算到通知链，不能用即时反击分支补成原AI成功。本批不触碰已冻结的追击/回位入口，不扩大查询组件的玩法能力。
 
 本批 [伤害静态证据](feature-gaps/damage-boundaries-20261108.json) 核验2份原客户端blob、176字段顺序、当前见证/HP边界及NEW反击调用。未运行战斗、伤害、AI、编译、GS或GUI。
+
+## 第二十一批：吟唱、引导、收招与终止包
+
+只记录后续长吟唱/引导技能所需的阶段边界，不改技能时序、怪物AI或冻结候选。
+
+### FG-STAGE-001：Cleanup与Stop不是同一阶段
+
+原 [SpellStageType](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellStageType.cs) 包含Chant、Channel、Cast、Cleanup、Stop。原 [GameSessionHandler](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs) 将193/194/195/196分别映射上述前四阶段，197单独进SpellStop。196与前三阶段一样读取13字段（含AnimationTime/SubSkillId/CastSpeed对应尾部）；197只有12字段，末尾为bool取消标志及int中断原因。不能用同一个阶段包解码器硬读197，也不能把196等同最终取消。
+
+当前 [MobileCombatPracticeCodec](../shared/MobileWorldProtocol/MobileCombatPracticeCodec.cs) 的Encode/DecodeSpellStage显式只接受193/194/195；[MobileSpellStopCodec](../shared/MobileWorldProtocol/MobileSpellStopCodec.cs) 独立处理197。这明确了该有限codec的196缺口，不证明整个仓库都没有收招概念。新增长技能前应决定所选运行域是否需要原196，贯通布局、阶段状态机、消费者与结束回执，不能只扩opcode白名单。
+
+### FG-STAGE-002：中断原因枚举不等于每种中断都已实现
+
+原 [SpellInterruptBy](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellInterruptBy.cs) 顺序为None0、Move1、Injured2、CastSpell3、PassiveStatus4、UseItem5。当前Stop codec限制0–5，是结构有效性，不证明移动、受伤、其他施法、控制状态或用物品都已能触发服务器中断。原197取消标志与中断原因也不能简单压成“成功/失败”一个布尔值。
+
+关闭条件应按具体技能的可取消/可中断规则建立触发原因、权威当前实例、资源/冷却保留、已完成命中和后续段取消的测试，覆盖重复197及旧实例终止；不能看到枚举值存在就补造服务端触发事件。
+
+### FG-STAGE-003：待应答请求同样可能占用施法状态
+
+原 [SpellCasting](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellCasting.cs) 的IsFgSpellCasting在m_spellSN非0或m_spellInstGuid非0时都返回true。SetFgSpellSN与SyncFgSpellCasting分别写请求序号和已同步实例/原型/等级/阶段；Reset同时清两种身份。不能只在收到实例后才阻止新请求，也不能只清实例而遗留待应答序号。
+
+该类是客户端前台状态，不授予服务器技能拥有权，也不证明实例ID或序号的生成/回收规则。后续阶段移植需把未应答、拒绝、接受、阶段推进、收招、终止和作用域退休分别验证，避免动画结束先释放尚未结束的权威根。
+
+本批 [阶段静态证据](feature-gaps/stages-boundaries-20261108.json) 核验4份原客户端blob、193–197分派、196/197字段数与尾部、双身份占用以及当前有限codec拒绝域。未施法、中断、编译或执行GS/GUI。
