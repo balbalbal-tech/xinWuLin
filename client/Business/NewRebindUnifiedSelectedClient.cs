@@ -91,3 +91,37 @@ internal sealed class NewRebindUnifiedSelectedClient:IDisposable
  internal sealed class StaleIntentException:InvalidOperationException{internal StaleIntentException():base("unified_stale_intent_not_sent"){} }
  public void Dispose(){if(Interlocked.Exchange(ref closed,1)==0)stream.Dispose();}
 }
+
+// No stream or ReadAsync exists here. Presentation delegates to the one unified
+// coordinator; movement observations invalidate task controls even at same root.
+internal sealed class NewRebindUnifiedGuideExchange:INewRebindGuideExchange
+{
+ static readonly ConditionalWeakTable<NewRebindUnifiedSelectedClient,object> owners=new();
+ readonly NewRebindUnifiedSelectedClient client;int closed;
+ NewRebindGuideSelectedClient.TaskSnapshot? snapshot;long snapshotSequence;
+ internal NewRebindUnifiedGuideExchange(NewRebindUnifiedSelectedClient client)
+ {ArgumentNullException.ThrowIfNull(client);lock(owners){if(owners.TryGetValue(client,out _))throw new InvalidOperationException("unified_presentation_already_owned");owners.Add(client,new());}this.client=client;}
+ public NewRebindGuideObservation Current{get{Require();var o=client.Current;return new(o.Sequence,o.StoreRevision,o.RootSha256);}}
+ void Require()=>ObjectDisposedException.ThrowIf(Volatile.Read(ref closed)!=0,this);
+ async Task<NewRebindGuideReply> Send(NewRebindGuideOperation op,long expected,CancellationToken stop,long entity=0,int page=0)
+ {
+  Require();var observation=client.Current;if(observation.Sequence!=expected)throw new NewRebindGuideStaleIntentException();
+  try{return await client.TaskAsync(observation,op,entity,stop,page);}
+  catch(NewRebindUnifiedSelectedClient.StaleIntentException){throw new NewRebindGuideStaleIntentException();}
+ }
+ public Task<NewRebindGuideReply> BeginBoundAsync(uint q,long entity,long expected,CancellationToken stop)=>Send(q switch{1267=>NewRebindGuideOperation.Begin1267,1268=>NewRebindGuideOperation.Begin1268,1269=>NewRebindGuideOperation.Begin1269,_=>throw new ArgumentOutOfRangeException(nameof(q))},expected,stop,entity);
+ public Task<NewRebindGuideReply> AcknowledgeBoundAsync(int page,long expected,CancellationToken stop)=>Send(NewRebindGuideOperation.Acknowledge,expected,stop,page:page);
+ public Task<NewRebindGuideReply> AcceptBoundAsync(uint q,long expected,CancellationToken stop)=>Send(q switch{1267=>NewRebindGuideOperation.Accept1267,1268=>NewRebindGuideOperation.Accept1268,1269=>NewRebindGuideOperation.Accept1269,_=>throw new ArgumentOutOfRangeException(nameof(q))},expected,stop);
+ public Task<NewRebindGuideReply> CancelBoundAsync(long expected,CancellationToken stop)=>Send(NewRebindGuideOperation.Cancel,expected,stop);
+ public Task<NewRebindGuideReply> RestoreBoundAsync(long expected,CancellationToken stop)=>Send(NewRebindGuideOperation.Restore,expected,stop);
+ public async Task<NewRebindGuideSelectedClient.TaskSnapshot> ReadTasksAsync(CancellationToken stop)
+ {
+  var reply=await Send(NewRebindGuideOperation.InspectTasks,Current.RequestId,stop);
+  if(reply.Code!=NewRebindGuideCode.TaskState||reply.Tasks is null)throw new InvalidOperationException("unified_task_read_not_confirmed");
+  snapshotSequence=reply.RequestId;
+  return snapshot=new(this,reply.StoreRevision,reply.RootSha256,Array.AsReadOnly(reply.Tasks.Select(r=>r with{}).ToArray()));
+ }
+ public bool IsCurrent(NewRebindGuideSelectedClient.TaskSnapshot value)
+ {try{var o=Current;return ReferenceEquals(value,snapshot)&&ReferenceEquals(value.Owner,this)&&o.RequestId==snapshotSequence&&o.StoreRevision==value.StoreRevision&&o.RootSha256==value.RootSha256;}catch(ObjectDisposedException){return false;}catch(InvalidOperationException){return false;}}
+ public void Dispose(){if(Interlocked.Exchange(ref closed,1)==0)client.Dispose();}
+}

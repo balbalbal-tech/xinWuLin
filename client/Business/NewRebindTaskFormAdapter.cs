@@ -2,7 +2,7 @@ using Jianxia2.Client.UI;
 using Jianxia2.Shared.ConfiguredWorld;
 namespace Jianxia2.Client.Business;
 // Optional readonly presentation bridge. A phase is never an action capability.
-internal sealed class NewRebindTaskFormAdapter(NewRebindGuideSelectedClient client):INewSourceTaskFormAdapter
+internal sealed class NewRebindTaskFormAdapter(INewRebindGuideExchange client):INewSourceTaskFormAdapter
 {
  readonly HashSet<NewSourceTaskFormSnapshot> issuedReads=new(ReferenceEqualityComparer.Instance);
  readonly HashSet<NewSourceTaskFormSnapshot> settled=new(ReferenceEqualityComparer.Instance);

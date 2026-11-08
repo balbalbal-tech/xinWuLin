@@ -9,10 +9,10 @@ internal sealed record NewRebindDialogueDisplay(object Owner,long Revision,uint 
 // reads the stream itself and never manufactures a task or contact capability.
 internal sealed class NewRebindGuideDialogueController:IDisposable
 {
- readonly NewRebindGuideSelectedClient client;readonly object owner=new();
+ readonly INewRebindGuideExchange client;readonly object owner=new();
  ImmutableArray<NewRebindGuidePage> pages=[];NewRebindDialogueDisplay? current;
  long revision,rootRevision,replyId;string rootHash="";bool busy,closed;
- internal NewRebindGuideDialogueController(NewRebindGuideSelectedClient client)=>this.client=client;
+ internal NewRebindGuideDialogueController(INewRebindGuideExchange client)=>this.client=client;
  internal NewRebindDialogueDisplay? Current
  {
   get{if(closed)return null;try{var root=client.Current;if(!busy&&current is not null&&(root.StoreRevision!=rootRevision||root.RootSha256!=rootHash||root.RequestId!=replyId))current=null;}catch{Retire();}return current;}

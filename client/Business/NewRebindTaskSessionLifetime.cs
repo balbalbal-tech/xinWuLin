@@ -5,12 +5,12 @@ namespace Jianxia2.Client.Business;
 // disposal: a live dialogue is cancelled before any task inspection is sent.
 internal sealed partial class NewRebindTaskSessionLifetime:IDisposable
 {
- static readonly ConditionalWeakTable<NewRebindGuideSelectedClient,object> owners=new();
- readonly NewRebindGuideSelectedClient client;
+ static readonly ConditionalWeakTable<INewRebindGuideExchange,object> owners=new();
+ readonly INewRebindGuideExchange client;
  readonly NewRebindGuideDialogueController dialogue;
  readonly SemaphoreSlim transitions=new(1,1);
  int retired;
- internal NewRebindTaskSessionLifetime(NewRebindGuideSelectedClient client)
+ internal NewRebindTaskSessionLifetime(INewRebindGuideExchange client)
  {ArgumentNullException.ThrowIfNull(client);lock(owners){if(owners.TryGetValue(client,out _))throw new InvalidOperationException("task_session_already_owned");owners.Add(client,new());}this.client=client;dialogue=new(client);Tasks=new(client);}
  internal NewRebindTaskFormAdapter Tasks{get;}
  internal NewRebindGuideDialogueController PresentationDialogue{get{Require();return dialogue;}}
