@@ -1,0 +1,31 @@
+{
+  "scope": "Allocation wrapper counter mutation and exact missile field reset",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x6b1606",
+      "end_exclusive": "0x6b1699",
+      "bytes": 147,
+      "sha256": "bb7bc116a30390c3af0f86944b4d07bc47abca685c99c327fa2e16c2e5875615",
+      "fde_verified": true,
+      "evidence": "../../reverse/gs-ai/phase2/payload/evidence/6b1606.asm"
+    },
+    {
+      "entry": "0xe23b26",
+      "end_exclusive": "0xe23b3e",
+      "bytes": 24,
+      "sha256": "0d2d862faf5ebe5de2f36de79945d0bfce5faefd8ebb8eca2ee276013ce28db2",
+      "fde_verified": true,
+      "evidence": "../../reverse/gs-ai/phase2/payload/evidence/e23b26.asm"
+    },
+    {
+      "entry": "0x6954a6",
+      "end_exclusive": "0x69576f",
+      "bytes": 713,
+      "sha256": "e132f7d856c7799543ed2cc48c6a76ffae59aa07b579f13a19151cd85fe8de4f",
+      "fde_verified": true,
+      "evidence": "../missile-pool-create-20261108/6954a6.asm"
+    }
+  ],
+  "status": "PASS"
+}
