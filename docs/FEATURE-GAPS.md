@@ -1667,3 +1667,23 @@ ccc19c先调用cd21b4查询，再调用cd21da取得比较端；[cd21f4](feature-
 完整 [6bed0e](feature-gaps/modifier-config-loader-20261108/6bed0e.asm) 在6c00e9取自身+68调用ccbcd0，与前节SkillAdjust查询的子对象偏移吻合；6c00f5紧接着把成功返回寄存器保存值设为1，不检查ccbcd0的返回值。因此外层初始化成功不证明此表已完整加载，更不证明某NPC已经激活某条修正。
 
 [来源pin](feature-gaps/modifier-config-loader-20261108/SOURCE_PINS.json)固定5个完整FDE共6675字节，并核对8个原始字符串。原配置到输入结构的加载路径已找到；特殊属性的实际调度、NPC有效修正集合及伤害死亡完整链仍待恢复。本批没有执行GS或修改运行代码。
+
+## 82. 原修正表可取得，state_skill_adjust绑定存在但不是NPC激活证明
+
+### FG-MODSOURCE-001：固定原表262行，不能从695缺席推断运行修正为空
+
+已取得原仓库固定commit下的 [skill_adjust.txt原始GBK字节](feature-gaps/modifier-source-binding-20261108/skill_adjust.original.txt)，Git blob为7bcf0f8e340fe4d61ef45ebfdbf21aa517b1f610，10945字节；与此前来源manifest一致。[数据核对](feature-gaps/modifier-source-binding-20261108/DATA_BINDING.json)得到262条数据行、ID无重复；AttriType为0/1/2的行数分别94/90/78。表头附带说明涉及更广类型，不能据该说明扩展已取证ccc202只支持0..2的实现。
+
+按原SkillID列的分号项目精确比较，本快照没有695。这个结果只描述固定表，不排除其他构建、动态调用、既有持有状态或来源差异；不能把独立测试的空modifier当真实NPC已知状态，也不能把262行当全部已经激活。
+
+### FG-MODSOURCE-002：特殊属性546的静态处理器确实是SkillAdjust
+
+完整 [709ed0](feature-gaps/modifier-source-binding-20261108/709ed0.asm) 在70e7c6读取GOT槽1E8B9E8，70e7cd写self+2238，随后把self+2240写0。原ELF重定位明确将该槽指向精确符号`KSpecialAttribute::SkillAdjust(int, KNpc*, int)`，地址72f674；不是按附近无关符号猜测函数。
+
+原名称表13C4040按64字节槽计算，索引546（0x222）的原始名称为state_skill_adjust；处理器布局偏移计算`(546+1)*16+8=0x2238`吻合。原始64字节名称槽与重定位行均保存在上述数据核对中。此证据连接名称与静态安装的处理器，但没有跳过效果应用调度中的状态门，也不证明任何NPC实际执行过该处理器。
+
+### FG-MODSOURCE-003：下一运行缺口仍是实际效果调度和死亡后续
+
+现已具备固定原配置、字段加载和NPC修正owner入口证据。仍需从实际持有效果、参数值与增删模式的生产者追到调用，才能恢复真实有效修正；不能只在组件中手动选一行便声称原版激活闭环。血量桶写入后的死亡、战斗归属及怪物响应也尚未因本批取证而恢复。
+
+[函数来源pin](feature-gaps/modifier-source-binding-20261108/SOURCE_PINS.json)重新核验完整FDE20336字节；原数据blob、名称槽与动态重定位单独核对。本批只提交静态证据和原始配置，不执行原GS或改动NPC运行链。

@@ -1,0 +1,263 @@
+ID	SkillID	AttriType	AttriContent	AdjustValue	AdjustPercent	NeedSync	,ID,技能ID,多个技能用;分隔0技能脚本里SKILL_MAGIC_STATE相关的数值改变，改变后的数值不会超过脚本里设置的最大值；1技能脚本里SKILL_LEVEL相关的改变；2 技能脚本里SKILL_MAGIC_DAMAGE相关的数值改变 改变后的数值不会超过脚本里设置的最大值3技能脚本里SKILL_MAGIC_STATE相关的概率改变；4技能脚本里SKILL_MAGIC_DAMAGE相关的概率改变；5技能脚本里SKILL_MAGIC_STATE相关的数值改变 改变后的数值可以超过脚本里设置的最大值；6技能脚本里SKILL_MAGIC_DAMAGE相关的数值改变 改变后的数值可以超过脚本里设置的最大值；
+1	26;165	0	state_o_defence_point_add		30		
+2	2150	2	damage_life		35		
+3	37;181	0	state_attack_rate_point_add		12		
+4	52;202	2	damage_knockback		50		
+5	72	0	state_poison_damage		20		
+6	84;226	0	imme_life_point_add		20		
+7	327;328	2	damage_life		40		
+8	236	2	damage_life		30		
+9	239	2	damage_life		30		
+10	248;249	2	damage_life		35		
+11	296;205	2	damage_life		12		
+12	749	2	damage_life		35		
+13	741;762	2	damage_knockback		50		
+14	375	0	imme_summon_life_add		30		
+15	377;386;387	0	state_p_attack_percent_add	10			
+16	377;386;387	0	state_m_attack_percent_add	10			
+17	379	2	damage_life		35		
+18	358	0	state_damage_life_when_doskill	20			
+19	1038	2	damage_life		40		
+20	1065;1079	0	state_add_damage_percent	5			
+21	1106	2	damage_life		30		
+22	1095;1110	0	state_add_allability	10			
+23	1192;1193	2	damage_life		30		
+24	1181;1189;1190	0	state_damage_point		50		
+25	1236;1237	0	state_lost_life_per18		40		
+26	1246	2	damage_life		35		
+27	1819	2	damage_life		15		
+28	3001;3002	2	damage_life		25		
+29	55	1	skill_cast_interval	-90		1	
+30	70	1	skill_cast_interval	-18		1	
+31	744	1	skill_cast_interval	-54		1	
+32	1061	1	skill_cast_interval	-72		1	
+33	1140	1	skill_cast_interval	-72		1	
+34	1808	1	skill_effect_persist_time	1		1	
+35	21	0	state_life_max_point_add		50		
+36	45	0	state_life_max_point_add		50		
+37	33	0	state_life_max_point_add		50		
+38	58	0	state_life_max_point_add		50		
+39	75	0	state_life_max_point_add		50		
+40	90	0	state_life_max_point_add		50		
+41	103	0	state_life_max_point_add		50		
+42	114	0	state_life_max_point_add		50		
+43	125	0	state_life_max_point_add		50		
+44	147	0	state_life_max_point_add		50		
+45	720	0	state_life_max_point_add		50		
+46	733	0	state_life_max_point_add		50		
+47	364	0	state_life_max_point_add		50		
+48	347	0	state_life_max_point_add		50		
+49	1017	0	state_life_max_point_add		50		
+50	1053	0	state_life_max_point_add		50		
+51	1083	0	state_life_max_point_add		50		
+52	1131	0	state_life_max_point_add		50		
+53	1165	0	state_life_max_point_add		50		
+54	1217	0	state_life_max_point_add		50		
+55	1872	0	state_life_max_point_add		50		
+56	1885	0	state_life_max_point_add		50		
+57	31	1	skill_cast_interval		-25	1	
+58	42	1	skill_missle_num	2			
+59	67	0	state_poison_damage		15		
+60	70	1	skill_missle_num	3			
+61	76;219;84;226	0	imme_life_point_add		20		
+62	80	1	cost_mana_point		-50		
+63	80	0	state_o_defence_point_add		50		
+64	80	0	state_i_defence_point_add		50		
+65	305	2	damage_life		20		
+66	95	1	skill_cast_interval		-25	1	
+67	97	1	skill_cast_interval		-25	1	
+68	112	1	skill_cast_interval		-15	1	
+69	243	2	damage_life		20		
+70	123	1	skill_missle_num	1			
+71	133	1	skill_cast_interval		-20	1	
+72	139	1	skill_cast_interval		-20	1	
+73	152	1	skill_missle_num	2			
+74	155	1	cost_mana_point		-50		
+75	155	0	state_burst_enhance_rate	3			
+76	158	1	skill_missle_num	2			
+77	738	1	skill_cast_interval		-20	1	
+78	739	1	skill_cast_interval		-20	1	
+79	744	1	skill_missle_num	6			
+80	164;380	0	state_poison_damage		50		
+81	372	1	skill_cast_interval		-50	1	
+82	378;379	0	state_bleeding		50		
+83	359	0	state_buff_resist	2			
+84	361	0	state_lost_life_per18		15		
+85	1024;1039	0	state_lost_life_per18		15		
+86	1061	1	cost_gas_point		-100	1	
+87	1098;1101;1103	2	damage_life		35		
+88	1088;1090	1	skill_cast_interval		-20	1	
+89	1092	1	skill_cast_interval		-25	1	
+90	1127;1106	2	damage_life		10		
+91	1140;1153	1	skill_effect_persist_time	1		1	
+92	1141	1	skill_cast_interval		-20	1	
+93	1157;1158	2	damage_life		20		
+94	1231;1232;1233;1219	2	damage_life		15		
+95	1234;1235	0	state_poison_damage		15		
+96	1223;1238	0	imme_life_point_add		50		
+97	1227	1	skill_cast_interval		-25	1	
+98	1245;1246	2	damage_life		10		
+99	1876	1	skill_cast_interval		-20	1	
+100	1821;1822	1	skill_missle_num	2			
+101	1886;1891;1833;1834;1846;1847;1845	2	damage_life		15		
+102	1893	1	skill_cast_interval		-25	1	
+103	1856;3001;3002	2	damage_life		10		
+104	361	0	state_lost_life_per18_monster		100		
+105	351	0	state_lost_life_per18		100		
+106	361	0	state_lost_life_per18		100		
+107	164;380	0	state_poison_damage		100		
+108	32;501;503;505;507;509;511;513;515;517;518	2	damage_life		100		
+109	57	2	damage_life		100		
+110	44;519	2	damage_life		100		
+111	74;521	2	damage_life		100		
+112	89	0	state_physical_damage_absorb		500		
+113	89	0	state_magic_damage_absorb		500		
+114	102;525;526;527	2	damage_life		100		
+115	113;528	2	damage_life		100		
+116	124;531;532;534;535;537;538;540;541;543	2	damage_life		100		
+117	146;545;546;547;548;549	2	damage_life		100		
+118	159;550;551;552;553;554	2	damage_life		100		
+119	732	2	damage_life		100		
+120	745;556	2	damage_life		100		
+121	557	2	damage_life		100		
+122	774	2	damage_life		100		
+123	1032	2	damage_life		100		
+124	1082	2	damage_life		100		
+125	1096	2	damage_life		100		
+126	1213;1275	2	damage_life		100		
+127	1196;1198	2	damage_life		100		
+128	1276	2	damage_life		100		
+129	1883	2	damage_life		100		
+130	1897;1900	2	damage_life		100		
+131	1434	0	state_skill_cast_interval_dec_spec_1	36		1	
+132	1020;1024;1035;1039	2	damage_life		15		
+133	84;226	0	imme_life_point_add		10		
+134	359	0	state_buff_resist	1			
+135	1821;1822	1	skill_missle_num	1			
+136	2150	2	damage_life		40		
+137	2150	2	damage_life		50		
+138	26;165	0	state_o_defence_point_add		40		
+139	26;165	0	state_o_defence_point_add		50		
+140	37;181	0	state_attack_rate_point_add		15		
+141	37;181	0	state_attack_rate_point_add		20		
+142	52;202	2	damage_knockback		50		
+143	52;202	2	damage_knockback		60		
+144	55	1	skill_cast_interval	-90		1	
+145	55	1	skill_cast_interval	-126		1	
+146	72	0	state_poison_damage		25		
+147	72	0	state_poison_damage		30		
+148	70	1	skill_cast_interval	-18		1	
+149	70	1	skill_cast_interval	-36		1	
+150	84;226	0	imme_life_point_add		30		
+151	84;226	0	imme_life_point_add		40		
+152	327;328	2	damage_life		42		
+153	327;328	2	damage_life		45		
+154	236	2	damage_life		35		
+155	236	2	damage_life		40		
+156	239	2	damage_life		35		
+157	239	2	damage_life		40		
+158	248;249	2	damage_life		35		
+159	248;249	2	damage_life		40		
+160	156	1	skill_cast_interval	-54		1	
+161	156	1	skill_cast_interval	-90		1	
+162	749	2	damage_life		40		
+163	749	2	damage_life		45		
+164	744	1	skill_cast_interval	-72		1	
+165	744	1	skill_cast_interval	-90		1	
+166	741;762	2	damage_knockback		60		
+167	741;762	2	damage_knockback		70		
+168	377;386;387	0	state_p_attack_percent_add	15			
+169	377;386;387	0	state_m_attack_percent_add	15			
+170	377;386;387	0	state_p_attack_percent_add	20			
+171	377;386;387	0	state_m_attack_percent_add	20			
+172	379	2	damage_life		40		
+173	379	2	damage_life		45		
+174	358	0	state_damage_life_when_doskill	20			
+175	358	0	state_damage_life_when_doskill	30			
+176	1038	2	damage_life		42		
+177	1038	2	damage_life		45		
+178	1064	1	skill_effect_persist_time	1		1	
+179	1064	1	skill_effect_persist_time	2		1	
+180	1061	1	skill_cast_interval	-90		1	
+181	1061	1	skill_cast_interval	-126		1	
+182	1106	2	damage_life		35		
+183	1106	2	damage_life		40		
+184	1117	1	skill_effect_persist_time	1		1	
+185	1117	1	skill_effect_persist_time	2		1	
+186	1144;1145	1	skill_effect_persist_time	2		1	
+187	1144;1145	1	skill_effect_persist_time	4		1	
+188	1140	1	skill_cast_interval	-90		1	
+189	1140	1	skill_cast_interval	-108		1	
+190	1192;1193	2	damage_life		32		
+191	1192;1193	2	damage_life		35		
+192	1181;1189;1190	0	state_damage_point		55		
+193	1181;1189;1190	0	state_damage_point		60		
+194	1236;1237	0	state_lost_life_per18		45		
+195	1236;1237	0	state_lost_life_per18		50		
+196	1246	2	damage_life		40		
+197	1246	2	damage_life		45		
+198	1808	1	skill_effect_persist_time	2		1	
+199	1808	1	skill_effect_persist_time	3		1	
+200	1819	2	damage_life		20		
+201	1819	2	damage_life		25		
+202	3001;3002	2	damage_life		30		
+203	3001;3002	2	damage_life		35		
+204	1426;2714	1	skill_effect_persist_time	3		1	
+205	1426;2714	1	skill_effect_persist_time	5		1	
+206	416	1	missle_collide_range_w	2		1	
+207	416	1	missle_collide_range_w	4		1	
+208	1434	0	state_physical_parmor_poi_add	5		1	
+209	1434	0	state_physical_parmor_poi_add	8		1	
+210	1434	0	state_magic_parmor_poi_add	5		1	
+211	1434	0	state_magic_parmor_poi_add	8		1	
+212	2772	0	state_confusion	3		1	
+213	2772	0	state_confusion	5		1	
+214	1444	1	skill_effect_persist_time	1		1	
+215	1444	1	skill_effect_persist_time	2		1	
+216	1452	0	state_receive_half_damage	2		1	
+217	1452	0	state_receive_half_damage	4		1	
+218	1454;2728	1	skill_effect_persist_time	2		1	
+219	1454;2728	1	skill_effect_persist_time	5		1	
+220	1902;2734	1	skill_effect_persist_time	1		1	
+221	1902;2734	1	skill_effect_persist_time	2		1	
+222	1904;2736	1	missle_life_time	36		1	
+223	1904;2736	1	missle_life_time	72		1	
+224	164;380	0	state_poison_damage		15		
+225	164;380	0	state_poison_damage		20		
+226	416	1	missle_collide_range_h	2		1	
+227	416	1	missle_collide_range_h	4		1	
+228	416	1	missle_damage_range_w	2		1	
+229	416	1	missle_damage_range_w	4		1	
+230	416	1	missle_damage_range_h	2		1	
+231	416	1	missle_damage_range_h	4		1	
+232	81;222	0	state_interrupt_rate_dec	2		1	
+233	81;222	0	state_interrupt_rate_dec	5		1	
+239	54;206;207	1	skill_effect_persist_time	1		1	
+240	63	1	skill_missle_num	1		1	
+241	96	0	state_add_qin_persist_time	5		1	
+242	110;239	1	skill_effect_persist_time	1		1	
+245	132;256	0	state_mana_replace_damage_per	10		1	
+246	359	1	cost_mana_point	-10		1	
+247	1024;1039	1	skill_effect_persist_time	1		1	
+248	1140;1153	1	skill_effect_persist_time	1		1	
+251	29;170	2	damage_recovery_delay	20			
+253	54;206;207	1	skill_effect_persist_time	1		1	
+255	39;184;185	1	skill_effect_persist_time	1		1	
+256	1829;1877	1	skill_effect_persist_time	1			
+257	100	1	skill_cast_interval		-25	1	
+258	100;323;324;325	0	state_fetter	1		1	
+260	110;239	1	skill_effect_persist_time	1		1	
+261	115	0	state_weapondam_percent_add	5		1	
+262	154;297	1	skill_effect_persist_time	1		1	
+263	726	0	state_charge_attack_add	10		1	
+265	370	0	state_summon_life_add	10		1	
+266	358;394;395;396	1	skill_effect_persist_time		10	1	
+267	1024;1039	0	state_lost_life_per18		10	1	
+269	1064	1	skill_effect_persist_time	1		1	
+270	1117	1	skill_effect_persist_time	1		1	
+271	1139;1152	0	state_move_damage_life_per18	2		1	
+273	1249	1	skill_effect_persist_time	1		1	
+274	1292	0	state_p_attack_percent_add	10		1	
+275	744	1	skill_missle_num	3			
+276	69	1	skill_missle_num	1		1	
+277	1904;2736	1	missle_life_time	36		1	
