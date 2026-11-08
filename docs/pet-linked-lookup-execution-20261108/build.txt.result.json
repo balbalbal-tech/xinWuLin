@@ -1,0 +1,17 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 2.76,
+  "peak_group_rss_kib": 290680,
+  "peak_process_rss_kib": 150856,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/PetLinkedLookup/PetLinkedLookup.csproj",
+    "-c",
+    "Release",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false"
+  ]
+}
