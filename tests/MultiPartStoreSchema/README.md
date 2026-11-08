@@ -262,6 +262,29 @@ Existing NewOrdinaryCharacterLobbyHost and NewConfiguredWorldHost are NOT redire
 this is an explicitly invoked selected-session lane, not activation of the normal
 client lobby/Join flow. No default listener/configuration or UI has been changed.
 
+## Opt-in actual client protocol component
+
+client/Business/NewMultiPartSelectedClient.cs now implements selected Join and
+Prepare/Confirm/Cancel using the shared FrameCodec and strict request/reply codecs.
+It adopts Join state only when session identity and actual selected character match.
+Each request is sequential and its reply must have the correct opcode/request ID.
+Prepare must preserve the exact displayed root/item; Confirm must advance exactly
+one Store revision while conserving instance/generation and moving to the intended
+location. Only verified committed server state replaces presentation state.
+
+The client does not grant, predict a successful move or retry. Prompt expiry is
+locally enforced and still server-authoritative. Rejection clears trusted state and
+requires resynchronization/rejoin. Uncertain confirmations and I/O failures close
+the client; a sent Confirm failure marks OutcomeUnknown. Disposal cancels pending
+I/O and prevents a late reply from repopulating state. The caller owns the stream.
+
+Tests compile the actual client source (no Godot/UI stub) and connect it over real
+loopback TCP to the selected Join adapter, real directory authentication/map entry
+and Store. They cover adoption of server state, exclusion of parallel readers,
+prepare without optimistic changes, committed unequip, cancellation, prompt expiry,
+retired-session denial/resync and disposal. No existing client lobby or UI is wired
+up and the complete Client project/Godot is not built or launched.
+
 The real aggregate decoder still rejects duplicate JSON properties, unknown fields,
 wrong schema/profile/marker identity and bad content hashes. Old profiles reject
 even an explicit new partition field. A caller cannot pass a new partition into
@@ -275,7 +298,7 @@ only the original project's existing dependency DLLs. The test process reference
 that newly built assembly and the existing Host dependency metadata; it does NOT
 run the old Store implementation or rebuild/start the Host. No fake Store classes.
 
-260 checks passed (including the original 236): real create/schema15; strict empty ownership; retired lease and
+271 checks passed (including the original 260): real create/schema15; strict empty ownership; retired lease and
 stale root rejection; real durable world update preserving partition; byte-identical
 reopen; history verification; fresh-directory and cross-profile rejection; semantic
 forgeries of instance/location/revision/version/missing partition or required revision/unknown or duplicate
@@ -302,10 +325,10 @@ wrong or consumed ticket, exact expiry boundary, cancellation, intervening durab
 commit, sequence replay, actual equip/unequip, confirmation replay, connection
 retirement, final real Store lease recheck, dispose and cold-reopen conservation.
 
-Original guard120s/group1024/process768MiB: exit0,bounded_failure=null,14.8s;
-peak group772984/process594244KiB. Actual Store, WorldSave, real directory/authorization,
-both actual root factories, service/map factory, selected TCP/Join adapter and codecs
-compiled; all260 checks passed. No resource protection triggered. No protection changed and no full Host/Client started.
+Original guard120s/group1024/process768MiB: exit0,bounded_failure=null,16.05s;
+peak group725764/process546660KiB. Actual Store, WorldSave, real directory/authorization,
+root factories, service/map factory, selected TCP/Join adapter, shared codecs and
+actual client protocol source compiled; all271 checks passed. No protection triggered. No protection changed and no full Host/Client started.
 
 Run: dotnet run --project tests/MultiPartStoreSchema/Test.csproj
 -p:UseSharedCompilation=false -p:BuildInParallel=false
@@ -315,6 +338,6 @@ Run: dotnet run --project tests/MultiPartStoreSchema/Test.csproj
 Parent e70e56ccfdfdc24f5c773d08501dc0b300519f4b. No full Host/Client build, native UI,
 TCP integration or legacy-player migration. Frozen candidates untouched.
 
-Branch: dot/multipart-selected-join-20261108, stacked on TCP adapter fb4ddc3ca.
+Branch: dot/multipart-client-protocol-20261108, stacked on selected Join 92b9650d3.
 Full Host/Client build and native UI were not run. The dedicated loopback route was
 verified; the existing complete player login/Host protocol was not.

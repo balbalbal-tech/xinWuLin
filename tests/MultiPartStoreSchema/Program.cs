@@ -1,4 +1,5 @@
 using System.Text;
+using Jianxia2.Client.Business;
 using System.Net;
 using System.Net.Sockets;
 using Jianxia2.Shared;
@@ -413,6 +414,40 @@ using(var timeout=new CancellationTokenSource(TimeSpan.FromSeconds(15)))
    var repeatedJoin=route.ProcessNextAsync(timeout.Token);await FrameCodec.WriteAsync(clientStream,NewMultiPartEquipmentTransport.Join,NewMultiPartEquipmentProtocol.EncodeJoin(joinSample with{SelectionId=authorization.Result.SelectionId}),timeout.Token);
    try{await repeatedJoin;throw new Exception("join accepted inside equipment lane");}catch(InvalidDataException){Check(true,"wire_join_cannot_reenter_established_lane");}
    Reject(()=>NewMultiPartEquipmentProtocol.EncodeJoinReply(accepted.Reply with{State=state with{Equipment=state.Equipment! with{AggregateSha256=new string('0',64)}}}),"join_reply_rejects_mismatched_nested_root");
+  }
+  finally{core?.Dispose();journal?.Dispose();}
+ }
+ finally{listener.Stop();}
+}
+using(var directory=NewOrdinaryCharacterDirectory.Open(directoryPath,multipartFactory))
+using(var timeout=new CancellationTokenSource(TimeSpan.FromSeconds(15)))
+{
+ var manager=directory.Authenticate(management);var list=directory.List(manager);var character=list.Rows[0];using var game=directory.OpenGameplay(manager,directory.Select(manager,list.Revision,character.SlotId));var save=game.WorldSave;
+ var listener=new TcpListener(IPAddress.Loopback,0);listener.Start();
+ try
+ {
+  using var socket=new TcpClient();var acceptedTask=listener.AcceptTcpClientAsync(timeout.Token);await socket.ConnectAsync(IPAddress.Loopback,((IPEndPoint)listener.LocalEndpoint).Port,timeout.Token);using var server=await acceptedTask;
+  using var clientStream=socket.GetStream();using var serverStream=server.GetStream();var authorization=new NewOrdinaryCharacterSelectionAuthorization(directory,manager,game,serverStream,list,character);var gate=new object();bool active=true;long clientTime=100;
+  TrustedCombatContext live=new(save.Aggregate.Read().CharacterId,0,save.Aggregate.Read().Position,true);MapJournal? journal=null;WorldCombatCore? core=null;
+  MapJournal Enter(){var b=save.Aggregate.Read();var pos=b.Position with{MapEpoch=b.Position.MapEpoch+1,Revision=b.Position.Revision+1};live=new(b.CharacterId,save.ConnectionGeneration,pos,true);var geometry=new EnteredGeometry();journal=save.Aggregate.PrepareMapEntry(save.OwnerLease!,b,()=>live,geometry);var map=CombatMapRegistry.ForMap(registry,(uint)pos.MapId);core=WorldCombatCore.RestoreCommitted(map,b.CharacterId,pos.MapEpoch,journal,geometry);return journal;}
+  try
+  {
+   var accepting=MultiPartSelectedFrameRoute.AcceptSelectedAsync(serverStream,save,authorization,gate,Enter,()=>live,()=>active,timeout.Token,()=>100);
+   using var client=await NewMultiPartSelectedClient.JoinAsync(clientStream,authorization.Result,MultiPartEquipmentSessionFactory.IdentitySha256,timeout.Token,()=>clientTime);using var route=await accepting??throw new Exception("client join route missing");
+   Check(client.State!.CharacterId==character.CharacterId&&client.State.Equipment!.Location=="worn:2","actual_client_join_accepts_only_server_owned_state");
+   var preparing=client.PrepareAsync(NewMultiPartAction.Unequip,timeout.Token);
+   Reject(()=>client.PrepareAsync(NewMultiPartAction.Unequip,timeout.Token).GetAwaiter().GetResult(),"client_no_parallel_stream_reader");
+   Check(await route.ProcessNextAsync(timeout.Token)&&await preparing&&client.CanConfirm&&client.State!.Equipment!.Location=="worn:2","client_prepare_no_optimistic_mutation");
+   var confirming=client.ConfirmAsync(timeout.Token);Check(await route.ProcessNextAsync(timeout.Token)&&await confirming&&client.State!.Equipment!.Location=="bag:0"&&client.State.AggregateSha256==save.Aggregate.Read().AggregateSha256,"actual_client_confirm_adopts_real_commit");
+   Reject(()=>client.ConfirmAsync(timeout.Token).GetAwaiter().GetResult(),"client_no_confirm_without_prompt");
+   var toCancel=client.PrepareAsync(NewMultiPartAction.Equip,timeout.Token);_=await route.ProcessNextAsync(timeout.Token);_=await toCancel;
+   var cancel=client.CancelAsync(timeout.Token);Check(await route.ProcessNextAsync(timeout.Token)&&await cancel&&!client.CanConfirm&&save.Aggregate.Read().MultiEquipment!.Locations[0]=="bag:0","client_cancel_no_mutation");
+   var expire=client.PrepareAsync(NewMultiPartAction.Equip,timeout.Token);_=await route.ProcessNextAsync(timeout.Token);_=await expire;clientTime=10100;
+   Reject(()=>client.ConfirmAsync(timeout.Token).GetAwaiter().GetResult(),"client_local_expiry_no_confirm_sent");Check(!client.CanConfirm&&!client.OutcomeUnknown&&save.Aggregate.Read().MultiEquipment!.Locations[0]=="bag:0","client_expiry_preserves_known_state");
+   active=false;var retired=client.PrepareAsync(NewMultiPartAction.Equip,timeout.Token);_=await route.ProcessNextAsync(timeout.Token);
+   Check(!await retired&&client.NeedsResync&&client.State is null&&!client.OutcomeUnknown,"client_rejection_requires_resync_not_local_authority");
+   Reject(()=>client.PrepareAsync(NewMultiPartAction.Equip,timeout.Token).GetAwaiter().GetResult(),"client_no_automatic_retry_after_denial");
+   client.Dispose();Check(client.IsClosed&&!client.CanConfirm&&client.State is null,"client_dispose_clears_presentation_authority");
   }
   finally{core?.Dispose();journal?.Dispose();}
  }
