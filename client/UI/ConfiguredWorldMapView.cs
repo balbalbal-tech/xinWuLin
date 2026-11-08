@@ -324,6 +324,8 @@ public partial class ConfiguredWorldMapView : Control
         BuildDetailImage(selected, portals, npcs);
         var portalScroll = new ScrollContainer { CustomMinimumSize = new(0, 70), SizeFlagsVertical = SizeFlags.ExpandFill,
             HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled }; _content.AddChild(portalScroll);
+        var portalNotice=Ui.Wrap("NEW：定位入口只滚动底图，不移动角色、不传送。",14,Ui.Muted);
+        portalNotice.Name="WorldMapPortalPreviewNotice";_content.AddChild(portalNotice);
         var portalRows = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill }; portalScroll.AddChild(portalRows);
         if (portals.Length == 0) portalRows.AddChild(CompactLayout?Ui.Wrap("当前运行配置未提供此图传送连接。",17,Ui.Muted):Ui.Label("当前运行配置未提供此图传送连接。",17,Ui.Muted));
         foreach (var portal in portals)
@@ -333,6 +335,7 @@ public partial class ConfiguredWorldMapView : Control
             var label = Ui.Wrap($"{portal.Name} → {catalog.Find(portal.TargetMapId)?.Name}\nX {Number(portal.X)} / Z {Number(portal.Z)} · {portal.Provenance}" +
                 (!portal.Available ? " · " + Jianxia2.Client.Business.ConfiguredWorld.NewConfiguredPortalFeedback.Blocked(portal.AvailabilityCode) : ""), 17);
             row.AddChild(label);
+            AddPortalPreview(row,portal,generation,portalNotice);
             var action = Ui.Button(selected.Id == _state.CurrentMapId ? "前往传送NPC" : "需先到达此图", () =>
             {
                 if(!ExperimentalPortalAllowed(portal))return;
