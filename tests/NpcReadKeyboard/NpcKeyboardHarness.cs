@@ -87,9 +87,30 @@ public partial class NpcKeyboardHarness : Node
             Check(!view.IsOpen && reads == 2, "retirement during scroll bounds refresh stops safely");
             view.Close(); await KeyPress(Key.Home);
             Check(!view.IsOpen && reads == 2, "closed menu ignores text-scroll keys");
+            string longOption = new('长', 200);
+            view.Show(Result() with { Choices = [new("service:long", longOption, "service")] }, (key, page) => { reads++; lastKey = key; lastPage = page; },
+                testEntries: [new("LongTestShortcut", longOption + "入口", () => true, () => shortcutCalls++)]);
+            await Frame();
+            var sourceLabel = Nodes(view).OfType<Label>().Single(l => l.Text == "[只读] " + longOption);
+            var sourceButton = Button("NewNpcReadChoice_0");
+            GD.Print($"SOURCE_OPTION_BOUNDS label={sourceLabel.GetGlobalRect()} button={sourceButton.GetGlobalRect()}");
+            Check(sourceLabel.GetGlobalRect().Position.X >= sourceButton.GetGlobalRect().Position.X - .5f && sourceLabel.GetGlobalRect().End.X <= sourceButton.GetGlobalRect().End.X + .5f, "long source option label stays within original button width");
+            var testLabel = Nodes(view).OfType<Label>().Single(l => l.Text == longOption + "入口");
+            var testButton = Button("LongTestShortcut");
+            Check(testLabel.GetGlobalRect().Position.X >= testButton.GetGlobalRect().Position.X - .5f && testLabel.GetGlobalRect().End.X <= testButton.GetGlobalRect().End.X + .5f, "long independent shortcut label stays within its original row");
+            Check(sourceButton.TooltipText.Replace("\n", "").Contains(longOption) && sourceLabel.Text == "[只读] " + longOption, "full source choice text remains in label and tooltip");
+            Check(shortcutCalls == 0 && reads == 2, "text layout performs no read or shortcut action");
+            foreach(var size in new[] { new Vector2I(640, 360), new Vector2I(1280, 720), new Vector2I(1920, 1080) })
+            {
+                GetTree().Root.Size = size; await Frame();
+                Check(sourceLabel.GetGlobalRect().Position.X >= sourceButton.GetGlobalRect().Position.X - .5f && sourceLabel.GetGlobalRect().End.X <= sourceButton.GetGlobalRect().End.X + .5f,
+                    $"original source label remains bounded after viewport resize {size}");
+            }
+            sourceButton.GrabFocus(); await KeyPress(Key.Enter);
+            Check(reads == 3 && lastKey == "service:long" && lastPage == 0 && shortcutCalls == 0, "bounded long label retains exact original read callback");
             bool rejected = false;
             try { Show(Result() with { ExecutionEnabled = true }); } catch (InvalidDataException) { rejected = true; }
-            Check(rejected && !view.IsOpen && reads == 2, "execution-enabled payload remains rejected without callbacks");
+            Check(rejected && !view.IsOpen && reads == 3, "execution-enabled payload remains rejected without callbacks");
             view.Close(); await Frame(); GD.Print($"PASS TOTAL {checks}: original NPC widgets with synthetic read-only results, no Main/Host acceptance"); GetTree().Quit();
         }
         catch (Exception e) { GD.PrintErr(e); GetTree().Quit(1); }

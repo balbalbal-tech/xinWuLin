@@ -95,9 +95,10 @@ public partial class NewConfiguredNpcReadView : Control
                 label.SetMeta("unity_fixed_layout", true);
                 var labelBounds = SourcePrefabView.BoundsIn(label, slot);
                 var buttonBounds = SourcePrefabView.BoundsIn(button, slot);
-                label.Size = new Vector2(Math.Max(1, buttonBounds.End.X - labelBounds.Position.X - 20), label.Size.Y);
+                // Clip first: otherwise Godot clamps Size to the full text minimum width.
                 label.ClipText = true;
                 label.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis;
+                label.Size = new Vector2(Math.Max(1, buttonBounds.End.X - labelBounds.Position.X - 20), label.Size.Y);
                 if (!row.Enabled) label.Modulate = Colors.Gray;
                 button.SetMeta("new_readonly_key", row.Key);
                 button.SetMeta("new_readonly_page", row.Page);
@@ -122,8 +123,8 @@ public partial class NewConfiguredNpcReadView : Control
                 var button=SourcePrefabView.Descendants(slot).OfType<Button>().FirstOrDefault()??throw new InvalidDataException("NEW test entry button unavailable");
                 label.SetMeta("unity_fixed_layout",true);
                 var labelBounds=SourcePrefabView.BoundsIn(label,slot);var buttonBounds=SourcePrefabView.BoundsIn(button,slot);
-                label.Size=new Vector2(Math.Max(1,buttonBounds.End.X-labelBounds.Position.X-20),label.Size.Y);
                 label.ClipText=true;label.TextOverrunBehavior=TextServer.OverrunBehavior.TrimEllipsis;
+                label.Size=new Vector2(Math.Max(1,buttonBounds.End.X-labelBounds.Position.X-20),label.Size.Y);
                 button.Name=entry.Name;tooltipRows.Add((button,entry.Label));button.MouseFilter=MouseFilterEnum.Stop;
                 button.SetMeta("new_test_shortcut",true);button.SetMeta("new_execution_enabled",false);
                 bool Current()=>_model.CanClose(generation)&&!_model.Pending&&entry.Current();
