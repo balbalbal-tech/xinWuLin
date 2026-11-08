@@ -1,0 +1,121 @@
+{
+  "files": [
+    {
+      "path": "server-business/Online/SourceWorldPopulation.cs",
+      "sha256": "cf70584ac74dea88812244b6ff2be8b9533e88aa0559c1461172225815020e0a",
+      "locations": [
+        {
+          "text": "private SourceFixedSharedRegionSession? fixedSession;",
+          "lines": [
+            23
+          ]
+        },
+        {
+          "text": "internal bool UsesSharedFixed=>Startup.FixedPopulation?.MembershipProfile is not null;",
+          "lines": [
+            24
+          ]
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/SourceWorldPopulation.Fixed.cs",
+      "sha256": "c6f899eb9c55b70eb4a9e3c3abf3665c1e198ad675c79ef16ff0e2ff48430601",
+      "locations": [
+        {
+          "text": "if(fixedPlan.MembershipProfile is not null)fixedSession=new(registry,world,WorldEpoch);",
+          "lines": [
+            55
+          ]
+        },
+        {
+          "text": "MobileOrdinaryMapEntry.CreateFixed(admitted,uid,instance,time,registry,world,used,fixedSession)",
+          "lines": [
+            72
+          ]
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/SourceFixedSharedRegionSession.cs",
+      "sha256": "05879292c68c760ff693416c20dbf04bba86cf6bb8f4f739fc30736374d402d5",
+      "locations": [
+        {
+          "text": "internal sealed class SourceFixedSharedRegionSession",
+          "lines": [
+            10
+          ]
+        },
+        {
+          "text": "private readonly NewSourceStationaryRegionOwner owner;",
+          "lines": [
+            14
+          ]
+        },
+        {
+          "text": "new uint?[512],new int?[512]",
+          "lines": [
+            24
+          ]
+        },
+        {
+          "text": "internal WalkWorldSnapshot InspectRegion(int region)",
+          "lines": [
+            81
+          ]
+        },
+        {
+          "text": "return owner.InspectRegion(region);",
+          "lines": [
+            81
+          ]
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/SourceFixedRuntimeFactory.cs",
+      "sha256": "dfa85e4a04191e1b4e358e8b1f97dda6b358a102150a9456d0e772955b0b0921",
+      "locations": [
+        {
+          "text": "if(shared is not null&&(t.SourceKind is null or 4||p.InternalKind!=0))",
+          "lines": [
+            42
+          ]
+        },
+        {
+          "text": "NewSourceStationaryNpcRuntime.CreateShared(",
+          "lines": [
+            50
+          ]
+        }
+      ]
+    },
+    {
+      "path": "components/MissileOwnerSnapshotProbe/MissileOwnerSnapshotProbe.cs",
+      "sha256": "65b176b4fee6e913cebea1ee3ffbf765b1e8382280639709aed2401596a5834a",
+      "locations": [
+        {
+          "text": "public MissileOwnerSnapshotProbe(NewSourceStationaryRegionOwner owner",
+          "lines": [
+            14
+          ]
+        },
+        {
+          "text": ":this(()=>owner.InspectRegion(region),expectedWorld,region)",
+          "lines": [
+            15
+          ]
+        },
+        {
+          "text": "public static MissileOwnerSnapshotProbe FromObservedReader",
+          "lines": [
+            24
+          ]
+        }
+      ]
+    }
+  ],
+  "runtimeExecuted": false,
+  "privateReflectionUsed": false,
+  "registrationAttempted": false
+}
