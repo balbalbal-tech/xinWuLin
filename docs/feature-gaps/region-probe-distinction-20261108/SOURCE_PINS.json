@@ -1,0 +1,26 @@
+{
+  "scope": "Static comparison of distinct region query leaves; no runtime or native execution",
+  "source_provenance": "../missile-region-20261108/SOURCE_PINS.json",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x6cf71c",
+      "end_exclusive": "0x6cf854",
+      "file_offset": "0x2cf71c",
+      "bytes": 312,
+      "sha256": "9221bf46734313740024ff288a39511d273139cda8b798b9ab69420878d852c2",
+      "fde_verified": true,
+      "evidence": "docs/feature-gaps/region-cell-probe-20261108/6cf71c.asm"
+    },
+    {
+      "entry": "0x6cf854",
+      "end_exclusive": "0x6cf9a7",
+      "file_offset": "0x2cf854",
+      "bytes": 339,
+      "sha256": "ebba08c1ee7ff23e31a4936af516d0dba1b65f8f60b1eb25f2e255d4b5a55520",
+      "fde_verified": true,
+      "evidence": "docs/gs-movement-probe/evidence/6cf854.asm"
+    }
+  ],
+  "status": "PASS"
+}
