@@ -9,7 +9,8 @@ def read(p):return (root/p).read_text()
 before=subprocess.check_output(['git','show',baseline+':'+path],cwd=root).decode()
 current=read(path)
 checks={
- 'exactly_one_tooltip_literal_changed':before.count(old)==1 and current==before.replace(old,new),
+ 'only_tooltip_and_title_literals_changed':before.count(old)==1 and current==before.replace(old,new).replace('NEW 徒手 · 非原版技能栏','NEW 普通攻击 · 非原版技能栏'),
+ 'neutral_title_not_invented_equipment_state':'Text="NEW 普通攻击 · 非原版技能栏"' in current and 'NEW 徒手 · 非原版技能栏' not in current,
  'tooltip_bound_to_existing_button':f'TooltipText="{new}"' in current,
  'existing_dispatch_retained':'AttackAll31Monster(entity);RefreshBasicAttackBar();' in current,
  'capture_calls_actual_source_formula':'var r=NewOrdinarySourceDamagePolicy.Resolve(rootHash,target,weapon);' in read('server-business/All31Combat/core/TrainingDamagePolicy.cs'),
