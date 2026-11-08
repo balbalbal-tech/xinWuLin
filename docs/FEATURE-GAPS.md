@@ -1900,3 +1900,16 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - world随后逆序析构区域时调用6e4574，依次对F8、C8、98、68、38、08调用4be8c0。顺序与业务关闭相反，且此体没有直接695770调用；完整4be8c0契约未核验前，不能把析构当已替代上面的对象释放。
 
 差距结论：已固定world关闭→区域动态层重置→NPC脱离/真实飞弹释放→列表析构的原版关联。当前基线 b40e2c8 尚未恢复完整区域关闭；下一运行接入须在同一真实owner上处理列表和pool，保留每类遍历规则及部分失败边界，不能以新建空region或统一清表冒充。此批无运行代码、无原GS执行，已共享技能路线。
+
+
+## 95. 列表析构不释放成员；region68对象有单独解绑、占用减少与索引回收
+
+完整体固定：[4be8c0](feature-gaps/region-list-release-contracts-20261108/4be8c0.asm)、[4b9c6a](feature-gaps/region-list-release-contracts-20261108/4b9c6a.asm)、[7b3520](feature-gaps/region-list-release-contracts-20261108/7b3520.asm)、[6cf4fc](feature-gaps/region-list-release-contracts-20261108/6cf4fc.asm)。[SOURCE_PINS](feature-gaps/region-list-release-contracts-20261108/SOURCE_PINS.json)核验四完整FDE共807字节；去除行尾空格后仍逐字节相符。
+
+- 上一节区域析构调用的4be8c0只对this+18、this依次调用4b9c6a。后者写入vptr，随后常量0分支跳过13543c0。两体没有成员遍历、unlink或对象pool释放，明确不能代替6d1c1e业务清理；托管容器Clear不能因此标为原版等价。
+- region68关闭循环的7b3520按manager+28数组、步长F4寻址对象，先7ab79a(object,0)，随后重读对象+18。signed非负时用对象+14作为world、+18作为region，调用6cf4fc(region,index)。接着7aa9da(object,原第三参数)，最后manager+18调用f6108e回收索引。此体未验证索引范围；前置7ab79a和后置7aa9da尚未恢复，不能跳过它们只执行pool释放。
+- 6cf4fc从region+68首项扫描node+18，首个匹配先4f2344 unlink，再调用节点虚槽8，然后退出扫描。未匹配也继续后面的占用处理，不应把“未找到节点”擅自变成整函数无副作用返回。
+- 后续每次经4f2412重取对象表，以同一F4索引读取+1C/+20；两坐标signed非负才调用6d048c(mode1)，减少1370层。再重读对象+88，signed>0时另调用6d1fac(region,x,y)。后者语义本批未复原，不能用模式0/2移除替代，也不能删去这项副作用。
+- 结合region关闭先清动态平面的顺序，关闭过程仍会执行上述mode1 Remove；其下限行为属于原叶子。region68重新取首循环依赖对象+18及实际链关系正确，异常不一致时是否推进不能靠本体证明，禁止加一个“总能结束”的无证据补丁并称为原版。
+
+差距结论：基线 b40e2c8 与原版完整关闭仍有7ab79a、7aa9da、节点虚析构及6d1fac等依赖。现已证实列表析构、节点解绑、格占用减少和pool索引回收是不同操作；后续技能/AI持有层应分别满足各自契约，不把任一操作当成完整生命周期结束。本批仅文档和静态证据，未改运行链。
