@@ -31,7 +31,7 @@ public partial class Probe:Node
   Check(typeof(GameConnection).Assembly==typeof(Probe).Assembly,"current GameConnection compiled in same source module");
   using var endpoint=JsonDocument.Parse(System.IO.File.ReadAllText(System.Environment.GetEnvironmentVariable("MAP_TCP_ENDPOINT")!));
   uint startMap=endpoint.RootElement.GetProperty("startMap").GetUInt32(),endMap=endpoint.RootElement.GetProperty("endMap").GetUInt32();
-  Check((startMap==8&&endMap==25)||(startMap==22&&endMap==36)||(startMap==29&&endMap is 41 or 34)||(startMap==14&&endMap is 86 or 12)||(startMap==86&&endMap==93)||(startMap==12&&endMap==39)||(startMap==39&&endMap==41)||(startMap==67&&endMap is 134 or 4)||(startMap==3&&endMap is 4 or 2)||(startMap==9&&endMap==25)||(startMap==71&&endMap==37),"known independent original portal fixture");
+  Check((startMap==8&&endMap==25)||(startMap==22&&endMap==36)||(startMap==29&&endMap is 41 or 34)||(startMap==14&&endMap is 86 or 12 or 35)||(startMap==86&&endMap==93)||(startMap==12&&endMap==39)||(startMap==39&&endMap==41)||(startMap==67&&endMap is 134 or 4)||(startMap==3&&endMap is 4 or 2)||(startMap==9&&endMap==25)||(startMap==71&&endMap==37),"known independent original portal fixture");
   uint[] itinerary=endpoint.RootElement.GetProperty("itinerary").EnumerateArray().Select(x=>x.GetUInt32()).ToArray();
   Check(itinerary.SequenceEqual(new uint[]{startMap,endMap,startMap})||itinerary.SequenceEqual(new uint[]{3,2,3,4,3}),"explicit original itinerary only");
   var selectedMaps=itinerary.Distinct().Order().ToArray();
