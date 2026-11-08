@@ -1,0 +1,47 @@
+{
+  "scope": "NPC duration map packed producer, activation binding, consumer key and reset boundary",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x7292ce",
+      "end_exclusive": "0x729364",
+      "bytes": 150,
+      "sha256": "7d7505fdf5df6f36abfecc1230a5f32ab3a84d369ccd1f3c419e59ff2d1f8b27",
+      "fde_verified": true,
+      "evidence": "../state-duration-map-producer-20261108/7292ce.asm"
+    },
+    {
+      "entry": "0x5d740e",
+      "end_exclusive": "0x5d7476",
+      "bytes": 104,
+      "sha256": "6aad4ed13e61b5fb8834168365033cb29cb353526f4059db683c95093b1a7aad",
+      "fde_verified": true,
+      "evidence": "../effect-manager-hook-20261108/5d740e.asm"
+    },
+    {
+      "entry": "0x5d739c",
+      "end_exclusive": "0x5d740e",
+      "bytes": 114,
+      "sha256": "bfef44ddae0a1f5e9127649492ef467fe2dc23e8deb2941bdfb8993735e7aaf7",
+      "fde_verified": true,
+      "evidence": "../effect-mutex-enumeration-20261108/5d739c.asm"
+    },
+    {
+      "entry": "0x709ed0",
+      "end_exclusive": "0x70ee40",
+      "bytes": 20336,
+      "sha256": "ce01ccc6c438828c0bb47d327c79f05e8b5be8a7bca9ec092dc5f1766835a253",
+      "fde_verified": true,
+      "evidence": "../modifier-source-binding-20261108/709ed0.asm"
+    },
+    {
+      "entry": "0x606ee2",
+      "end_exclusive": "0x60731c",
+      "bytes": 1082,
+      "sha256": "0ddde5e17b99db68301001aa7cb7629ad00046958b59114b18ebc8e7c5dc0d71",
+      "fde_verified": true,
+      "evidence": "../npc-reset-before-pool-release-20261108/606ee2.asm"
+    }
+  ],
+  "status": "PASS"
+}

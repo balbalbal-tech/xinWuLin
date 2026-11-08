@@ -3095,3 +3095,16 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - acceptedCount非零但期限为0只跳过提交，不走5c5ce3的零接受数量通知；只有acceptedCount==0才按4b9eee选择8/9并调用5ab1b0。两种失败不能合并成同一提示，也不能把70f3a4未调用理解为全部记录准入失败。
 
 差距结论：可以从明确已完成的值准入继续恢复来源支持的期限计算和参数构造，但仍需真实来源/目标属性、990容器、技能查询和时钟，而非把所有回调填0。原695空STATE不能借此变成持有效果；本批未改运行代码，已同步技能路线。
+
+## 188. 期限990容器的真实生产者与三伤害map撤销规则不同（静态取证）
+
+第187节期限计算读取的来源NPC+990现已定位到[7292ce完整体](feature-gaps/state-duration-map-producer-20261108/7292ce.asm)。本批[五个完整FDE21786字节核验](feature-gaps/state-duration-map-producer-20261108/SOURCE_PINS.json)覆盖生产者、存在门、消费键查找、真实分发绑定和重置入口；不以手动填充期限map代替来源。
+
+- 7292ce导出符号为SkillPersistTimeAddPSpec。原名称表ID368是state_persist_time_add_spec，[原64字节槽及绑定](feature-gaps/state-duration-map-producer-20261108/HANDLER_BINDING.json)与[ELF relocation](feature-gaps/state-duration-map-producer-20261108/RELOCATION.txt)对应：709ed0在70d704读GOT1e8e348，在this+1718安装7292ce并把相邻adjustor设0；1718h=24+368*16。不是把相邻ID369的处理器套过来。
+- 输入DWORD logical右移16取key，先调用5d740e(key)。该函数只检查技能manager+108是否含该key，缺则生产者退出；不调用三伤害map的5d7250类型非负门，也没有key0免检。低16位作为0..65535增量，不能按signed short解释。
+- mode==0以4f3770取得或创建NPC+990[key]后wrap32相加；mode!=0也直接调用同一get/create，再wrap32相减。**撤销没有Contains前置**，因此有效技能key但map缺项时会新建0并减出负值；不能复用第183节三伤害map“缺key撤销无事发生”的语义。零增量仍可创建条目，减到0也不删除，负值不夹零。
+- 消费者第187节使用5d739c(rawSkillID)作为key。5d739c读取manager+198映射value，缺映射返回0；它不返回调用参数本身。故producer高16位需与该映射结果对齐，不能因为原技能ID是695就把990[695]当必然命中，也不能把manager+108存在性误当作+198映射已生产。
+- 生命周期方面，属性owner在NPC+1C0，606ee2的6070ee访问attrOwner+7D0即NPC+990，并于6070f7调用4f3a26整树清空。该调用发生在随后三伤害map清空之前。reset不等于每条效果mode非零撤销，不能在清空后补做撤销而重新制造负值条目。
+- 368是效果名称/分发索引，不是技能ID或期限map key。当前证据固定的是已到达producer的packed值；其STATE记录计算、710f22、实际持有启用仍须各自证明。原695空STATE及当前NPC是否拥有此效果没有因此改变，未推断现场990为空或某具体增量已生效。
+
+差距结论：技能线可恢复独立但语义精确的期限map持有者，并接第187节真实消费，必须保留存在门、撤销可创建、消费键映射与重置时序。与伤害map相邻不代表可共享所有业务规则；已同步此差异，未执行原GS或改冻结入口。
