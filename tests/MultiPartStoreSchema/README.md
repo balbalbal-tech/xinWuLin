@@ -120,6 +120,37 @@ adding an opcode alone cannot safely select a schema15 owner, since current norm
 WorldSave/character-directory startup pins schema14. That integration requires an
 explicit new profile selector and authenticated service lifecycle, not opcode reuse.
 
+## Entered-map session factory and independent identity
+
+MultiPartEquipmentSessionFactory is the trusted composition entry for schema15.
+Its immutable SHA256 identity binds schema/profile, codec mode/version, claim/move
+policy hashes and the exact-pose/one-map-entry lifecycle rule. It is not a password,
+client authentication token or replacement for the outer WorldSave profile marker.
+
+Create requires an already authenticated real AggregateLease and a real MapJournal.
+The Store must affirm IsCurrentMapOwner after its actual combat genesis/resume commit;
+a merely prepared journal, wrong profile, identity, live generation or dead context
+cannot create a session. This factory never calls BindAuthenticatedOwner, generates
+credentials, creates a save, changes schema14 or manufactures a journal.
+
+The callback used by every service operation rechecks the real Store map owner,
+connection activity, original map epoch/generation, trusted live character/alive
+state, and exact live-position equality with the persisted position. Uncommitted
+movement rejects; it does not silently checkpoint pose. Retiring the journal or
+connection invalidates prepared capabilities. Travel/revive requires a freshly
+created service after the new real entry, not adoption of the old service scope.
+
+Tests create a genuine Store MapJournal and WorldCombatCore with the actual registry,
+commit map genesis, then perform framed prepare/confirm against the factory-created
+service. They reject pre-entry creation, legacy profile, wrong identity/generation,
+dead live context, uncommitted movement and retired journal/connection; old bytes
+and source identity remain unchanged. The geometry fixture only satisfies the
+journal dependency; no attack, hit, AI, network listener or Host process runs.
+
+Formal WorldSave/character-directory profile selection and TCP negotiation/route
+registration remain absent. This step supplies a verified post-entry constructor,
+not an end-to-end login flow or a usable player UI.
+
 The real aggregate decoder still rejects duplicate JSON properties, unknown fields,
 wrong schema/profile/marker identity and bad content hashes. Old profiles reject
 even an explicit new partition field. A caller cannot pass a new partition into
@@ -133,7 +164,7 @@ only the original project's existing dependency DLLs. The test process reference
 that newly built assembly and the existing Host dependency metadata; it does NOT
 run the old Store implementation or rebuild/start the Host. No fake Store classes.
 
-175 checks passed (including the original 148): real create/schema15; strict empty ownership; retired lease and
+191 checks passed (including the original 175): real create/schema15; strict empty ownership; retired lease and
 stale root rejection; real durable world update preserving partition; byte-identical
 reopen; history verification; fresh-directory and cross-profile rejection; semantic
 forgeries of instance/location/revision/version/missing partition or required revision/unknown or duplicate
@@ -160,9 +191,9 @@ wrong or consumed ticket, exact expiry boundary, cancellation, intervening durab
 commit, sequence replay, actual equip/unequip, confirmation replay, connection
 retirement, final real Store lease recheck, dispose and cold-reopen conservation.
 
-Original guard120s/group1024/process768MiB: exit0,bounded_failure=null,8.52s;
-peak group403884/process230812KiB. All actual Store sources plus actual Host service
-and shared request/reply codecs compiled and all175 checks passed in one run. No protection changed and no full Host/Client started.
+Original guard120s/group1024/process768MiB: exit0,bounded_failure=null,9.53s;
+peak group418884/process240148KiB. All actual Store sources plus actual Host service/
+entered-map factory and shared codecs compiled and all191 checks passed in one run. No protection changed and no full Host/Client started.
 
 Run: dotnet run --project tests/MultiPartStoreSchema/Test.csproj
 -p:UseSharedCompilation=false -p:BuildInParallel=false
@@ -172,5 +203,5 @@ Run: dotnet run --project tests/MultiPartStoreSchema/Test.csproj
 Parent e70e56ccfdfdc24f5c773d08501dc0b300519f4b. No full Host/Client build, native UI,
 TCP integration or legacy-player migration. Frozen candidates untouched.
 
-Branch: dot/multipart-reply-service-20261108, stacked on request codec c5b590342.
+Branch: dot/multipart-entered-session-20261108, stacked on audit c60a5c20a and implementation b87768dbd.
 Full Host/Client build, native UI and end-to-end player protocol were not run.

@@ -1,4 +1,5 @@
 using System.Text;
+using XinWuLin.All31Combat;
 using Jianxia2.Shared.ConfiguredWorld;
 using Jianxia2.BusinessHost.SourceItems;
 using System.Text.Json;
@@ -229,7 +230,46 @@ using(var store=FreshCombatQuestStore.OpenMultiPartEquipmentGeneric(unknownPath,
  var retry=NewMultiPartEquipmentProtocol.DecodeReply(service.HandleFrame(NewMultiPartEquipmentProtocol.Encode(req with{RequestId=3})));Check(retry.Code==NewMultiPartReplyCode.OutcomeUnknown&&store.IsFaulted,"frame_unknown_latched_no_retry");
 }
 using(var recovered=Open(unknownPath))Check(recovered.Read().MultiEquipment!.Locations[0]=="worn:2","frame_unknown_recovery_whole_committed_state");
+string enteredPath=Path.Combine(work,"entered-session");
+using(var store=Create(enteredPath))
+{
+ var b=store.Read();var lease=store.BindAuthenticatedOwner(b.CharacterId);var pos=b.Position with{MapEpoch=b.Position.MapEpoch+1,Revision=b.Position.Revision+1};
+ var live=new TrustedCombatContext(b.CharacterId,b.ConnectionGeneration+1,pos,true);var geometry=new EnteredGeometry();bool active=true;var gate=new object();
+ using var journal=store.PrepareMapEntry(lease,b,()=>live,geometry);
+ Reject(()=>MultiPartEquipmentSessionFactory.Create(gate,store,lease,journal,()=>live,()=>active,MultiPartEquipmentSessionFactory.IdentitySha256),"factory_rejects_prepared_but_uncommitted_map");
+ var map=CombatMapRegistry.ForMap(registry,(uint)pos.MapId);
+ using var core=WorldCombatCore.CreateFresh(map,map.Monsters.Values.Select(x=>new RuntimeMonsterObservation(x,1,true)).ToArray(),pos.MapEpoch,b.CharacterId,journal,geometry);
+ using(var legacy=FreshCombatQuestStore.OpenTrainingEquipmentGeneric(oldCopy,policy,registry,deployment,creation))
+ {
+  var old=legacy.Read();var oldLease=legacy.BindAuthenticatedOwner(old.CharacterId);var bytes=legacy.ReadCommittedBytes();
+  Reject(()=>MultiPartEquipmentSessionFactory.Create(gate,legacy,oldLease,journal,()=>live,()=>active,MultiPartEquipmentSessionFactory.IdentitySha256),"factory_rejects_legacy_profile_without_migration");
+  Check(legacy.ReadCommittedBytes().SequenceEqual(bytes),"factory_legacy_refusal_preserves_bytes");
+ }
+ Check(store.Read().ConnectionGeneration==live.ConnectionGeneration&&store.IsCurrentMapOwner(lease,journal,b.CharacterId,live.ConnectionGeneration,(uint)pos.MapId,pos.MapEpoch),"factory_test_actual_core_committed_map_owner");
+ Reject(()=>MultiPartEquipmentSessionFactory.Create(gate,store,lease,journal,()=>live,()=>active,new string('0',64)),"factory_wrong_identity");
+ Reject(()=>MultiPartEquipmentSessionFactory.Create(gate,store,lease,journal,()=>live with{ConnectionGeneration=live.ConnectionGeneration+1},()=>active,MultiPartEquipmentSessionFactory.IdentitySha256),"factory_wrong_live_generation");
+ Reject(()=>MultiPartEquipmentSessionFactory.Create(gate,store,lease,journal,()=>live with{Alive=false},()=>active,MultiPartEquipmentSessionFactory.IdentitySha256),"factory_dead_live_context");
+ var claimed=store.ClaimMultiPartTrainingWeapon(lease,store.Read(),new string('a',32));byte[] beforeFactory=store.ReadCommittedBytes();
+ using var service=MultiPartEquipmentSessionFactory.Create(gate,store,lease,journal,()=>live,()=>active,MultiPartEquipmentSessionFactory.IdentitySha256,()=>100);
+ Check(store.ReadCommittedBytes().SequenceEqual(beforeFactory),"factory_creation_does_not_write_or_grant");
+ NewMultiPartEquipmentRequest Req(long id,NewMultiPartAction action){var r=store.Read();return prepareWire with{RequestId=id,Action=action,StoreRevision=r.StoreRevision,AggregateSha256=r.AggregateSha256,InstanceId=r.MultiEquipment!.Instance!.InstanceId};}
+ NewMultiPartEquipmentReply Send(NewMultiPartEquipmentRequest r)=>NewMultiPartEquipmentProtocol.DecodeReply(service.HandleFrame(NewMultiPartEquipmentProtocol.Encode(r)));
+ var ready=Send(Req(1,NewMultiPartAction.Equip));Check(ready.Code==NewMultiPartReplyCode.Prepared,"entered_service_prepares");
+ live=live with{Position=live.Position with{X=live.Position.X+0.1,Revision=live.Position.Revision+1}};
+ Check(Send(confirmWire with{RequestId=2,Ticket=ready.Ticket}).Code==NewMultiPartReplyCode.Rejected&&store.Read().MultiEquipment!.Locations[0]=="bag:0","entered_service_live_uncommitted_pose_rejects_confirm");
+ live=live with{Position=store.Read().Position};var again=Send(Req(3,NewMultiPartAction.Equip));
+ Check(Send(confirmWire with{RequestId=4,Ticket=again.Ticket}).Code==NewMultiPartReplyCode.Committed,"entered_service_real_map_equip");
+ var off=Send(Req(5,NewMultiPartAction.Unequip));active=false;
+ Check(Send(confirmWire with{RequestId=6,Ticket=off.Ticket}).Code==NewMultiPartReplyCode.Rejected,"entered_service_connection_retirement");active=true;
+ journal.Dispose();Check(Send(Req(7,NewMultiPartAction.Unequip)).Code==NewMultiPartReplyCode.Rejected,"entered_service_retired_journal");
+ Reject(()=>MultiPartEquipmentSessionFactory.Create(gate,store,lease,journal,()=>live,()=>active,MultiPartEquipmentSessionFactory.IdentitySha256),"factory_cannot_rebind_retired_map");
+ Check(store.Read().MultiEquipment!.Instance==claimed.MultiEquipment!.Instance,"entered_service_conserves_source_instance");
+}
+using(var reopened=Open(enteredPath))Check(reopened.Read().MultiEquipment!.Locations[0]=="worn:2","entered_session_cold_reopen_committed_result");
 Console.WriteLine($"MULTIPART_STORE_SCHEMA PASS {checks}");
 
 sealed class MoveInjector(QuestStoreFaultPoint point):IQuestStoreFaultInjector
 {public bool Armed;public void Hit(QuestStoreFaultPoint actual){if(Armed&&actual==point)throw new IOException("isolated-multipart-move-fault");}}
+
+// Geometry is the required journal dependency only; no hit, attack or AI is executed.
+sealed class EnteredGeometry:IServerHitGeometry{public bool Admits(HitSegment _) => true;}
