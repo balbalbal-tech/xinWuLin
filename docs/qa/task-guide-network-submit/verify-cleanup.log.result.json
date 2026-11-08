@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 36.86,
+  "peak_group_rss_kib": 476388,
+  "peak_process_rss_kib": 476388,
+  "command": [
+    "bash",
+    "-c",
+    "dotnet build tests/RebindGuideSubmitNetwork/Test.csproj -c Release -m:1 -nodeReuse:false /p:UseSharedCompilation=false /p:HostAssemblyDirectory=\"$HostAssemblyDirectory\" --nologo && dotnet tests/RebindGuideSubmitNetwork/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll \"$PWD\" /workspace/scratch/82170c2f696a/guide-network-submit-cleanup-20261108 replay"
+  ]
+}
