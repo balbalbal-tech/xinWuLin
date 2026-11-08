@@ -88,3 +88,27 @@
 [ordinary-mount-manifest-reuse](qa/ordinary-mount-manifest-reuse/README.md) 的Mount指一次同步表现树装载过程中复用manifest文档，证据是地图/actor表现契约及有限Main观察，**不是骑乘或坐骑养成验收**。查找功能时须区分这个工程术语与骑乘Mounted状态，避免用同名文档误关差距。
 
 本批 [坐骑静态证据](feature-gaps/mount-boundaries-20261108.json) 验证来源字节、六个空方法、647正例及当前两类拒绝边界。没有新跑骑乘、养成、GS或GUI测试，旧表现测试保持原范围。
+
+## 第四批：邮件操作与协议目录边界
+
+本批仍以文首固定提交为基线，只读对照邮件，未修改物品、交易或网络实现。
+
+### FG-MAIL-001：同名邮件不等于协议可互通
+
+原 [GameSession](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L902-L978) 的六个邮件发送函数都使用79，再写入子操作：计数0、列表1、取附件2、查看3、写信4、删除5。另一方面当前 [GS协议目录](../server/GS/Network/Recovered_ProtocolCatalog.g.cs) 记录0x69对应C2S_Mail_Operation。这是两个来源的不同标识，不能仅凭功能同名直接连接；本批未证明版本对应、封包层转换或映射关系。
+
+[目录检查器](../server/GS/Network/KProtocolProcess.cs) 明确Executed恒为false；合法且有目录项的帧返回HandlerUnimplemented。因此目录中存在邮件符号不是邮件处理器已执行的证据。关闭条件须补齐相应版本的请求布局、服务端处理、回包与存储链，并验证实际入口，不可把检查器返回改成成功掩盖缺口。
+
+### FG-MAIL-002：发送成功返回不是附件事务成功
+
+原SendWriteMail依次写入收件人数量及UID、物品数量及id/num、票据数量及type/value、标题和正文；调用SendAndDropNetPacket后直接return true。这只证明客户端构包/发送路径，不能证明投递、服务端接受、物品扣减、重复请求防护或离线持久化。[MailInfo](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MailInfo.cs) 同样只是这些字段的容器。
+
+原SendGetAttchment（原拼写）写入子操作2及传入uint列表；本批不把这些值擅自解释成背包物品ID，也不从发送端推断附件所有权、背包容量或领取原子性。关闭条件应覆盖重复领取、断线重试、容量不足、错误收件人、含附件删除及存储失败；具体处理规则须另有原版服务端依据或明确NEW规则。
+
+### FG-MAIL-003：列表刷新、红点与领取验收须分开
+
+原 [MailHandler](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MailHandler.cs) 收到GET_ATTACHMENT分支即请求列表并派发MAIL_GET_ATTACHMENT事件；这一分支本身没有核验实际背包变化。列表处理先清空缓存，读取inst_mail及senderName，按未查看或有钱且未取附件条件累加mailNewCount。不能只凭刷新事件或红点消失判定附件到账，也不能把该计数简单等同于全部未读邮件。
+
+当前 [GameUi.Source](../client/UI/GameUi.Source.cs) 与 [GameUi.Adventure](../client/UI/GameUi.Adventure.cs) 的相应初始化路径隐藏$mailMsgHint。这只说明这些HUD路径的显示处理，不证明整个仓库不存在邮箱或所有入口不可达。关闭差距须分别验证实际入口、列表/详情刷新、计数语义与服务端附件事务。
+
+本批 [邮件静态证据](feature-gaps/mail-boundaries-20261108.json) 核验3份原版源码的Git blob身份、六个发送操作和当前目录边界；没有发送邮件、领取附件或运行GS/GUI测试，不提升任何运行验收状态。
