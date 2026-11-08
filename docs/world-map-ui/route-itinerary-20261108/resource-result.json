@@ -1,0 +1,15 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.51,
+  "peak_group_rss_kib": 318864,
+  "peak_process_rss_kib": 169080,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/WorldMapRouteItinerary/WorldMapRouteItinerary.csproj",
+    "--disable-build-servers",
+    "-v:minimal"
+  ]
+}

@@ -1,0 +1,52 @@
+using Jianxia2.Client.UI;
+using System.Globalization;
+int checks=0;
+void Check(bool ok,string name){if(!ok)throw new Exception("FAIL "+name);Console.WriteLine($"PASS {++checks}: {name}");}
+WorldMapCatalogMap[] maps=Enumerable.Range(1,11).Select(i=>new WorldMapCatalogMap((uint)i,"地图"+i)).ToArray();
+WorldMapCatalogPortal P(uint from,uint to,uint spawn,bool known=true)=>new($"{from}-{to}-{spawn}",from,spawn,$"入口{spawn}",spawn+.25,-spawn-.75,to,
+    "NEW-worlddb-retained-portal-link-v1",Available:known){AvailabilityKnown=known};
+var first=P(1,2,101);var second=P(2,3,102,false);var third=P(3,4,103);var fourth=P(4,5,104,false);
+var catalog=new WorldMapCatalog("itinerary",maps,[first,second,third,fourth],[]);
+var route=catalog.PreviewPortalRoute(1,5)!;
+Check(route.Count==4&&ReferenceEquals(route[0],first)&&ReferenceEquals(route[1],second),"original exact catalog route identity preserved");
+string text=catalog.DescribePortalRoute(1,5,true);
+Check(text.Contains("首段入口：入口101 [出生点 101]"),"first entry remains explicit");
+Check(text.Contains("首段入口来源：保留的来源传送连接"),"first provenance retained");
+Check(text.Contains("第2段入口（地图2 [2]）：入口102 [出生点 102] · X 102.3 / Z -102.8 → 地图3 [3] · 尚未在来源地图核验"),"second entry has exact source map, NPC, invariant coordinate and destination");
+Check(text.Contains("第3段入口（地图3 [3]）：入口103")&&text.Contains("目录可用，仍需到图复核"),"known future catalog entry still requires arrival recheck");
+Check(text.Contains("第4段入口（地图4 [4]）：入口104"),"fourth entry included");
+Check(!text.Contains("未展开"),"four-step route has no truncation claim");
+Check(text.Contains("后续 2 段尚未在来源地图验证"),"unknown-link warning retained");
+Check(text.Contains("未计算步行距离或费用")&&text.Contains("仍由服务器校验"),"cost, condition and authority boundaries retained");
+Check(catalog.DescribePortalRoute(1,1,true)=="","current map has no itinerary");
+Check(!catalog.DescribePortalRoute(1,5,false).Contains("入口102"),"portal-disabled scope discloses no route entries");
+Check(!catalog.DescribePortalRoute(1,5,true,[1,2,4,5]).Contains("入口102"),"excluded intermediate map prevents itinerary");
+Check(!catalog.DescribePortalRoute(1,999,true).Contains("入口"+102),"unknown destination has no entries");
+var one=new WorldMapCatalog("one",maps,[first],[]).DescribePortalRoute(1,2,true);
+Check(!one.Contains("第2段")&&!one.Contains("未展开"),"one-hop route has no fabricated later entry");
+var longPortals=Enumerable.Range(1,10).Select(i=>P((uint)i,(uint)i+1,(uint)(100+i),i==1)).ToArray();
+var longer=new WorldMapCatalog("long",maps,longPortals,[]);
+var longText=longer.DescribePortalRoute(1,11,true);
+Check(longText.Contains("第4段入口")&&!longText.Contains("第5段入口"),"bounded to three later entry rows");
+Check(longText.Contains("另有 6 段入口未展开"),"remaining entry count exact");
+Check(longText.Contains("其余2段"),"existing overview chain bound retained independently");
+Check(longText.Contains("后续 9 段尚未在来源地图验证"),"hidden unknown links still counted");
+var unavailable=new WorldMapCatalog("blocked",maps,[first,P(2,3,202) with {Available=false}],[]);
+Check(!unavailable.DescribePortalRoute(1,3,true).Contains("入口202"),"known-blocked links excluded");
+var unknownFirst=new WorldMapCatalog("unknown-first",maps,[P(1,2,301,false)],[]);
+Check(unknownFirst.PreviewPortalRoute(1,2) is null&&!unknownFirst.DescribePortalRoute(1,2,true).Contains("入口301"),"unverified first link cannot seed preview");
+var tie=new WorldMapCatalog("tie",maps,[P(1,2,401),P(2,5,402,false),P(1,3,403),P(3,5,404)],[]);
+Check(tie.PreviewPortalRoute(1,5)!.Select(p=>p.SpawnId).SequenceEqual(new uint[]{403,404}),"equal-hop routes retain fewer-unverified preference");
+Check(tie.DescribePortalRoute(1,5,true).Contains("入口404")&&!tie.DescribePortalRoute(1,5,true).Contains("入口402"),"itinerary describes only chosen route");
+var shorter=new WorldMapCatalog("shorter",maps,[P(1,2,501),P(2,5,502,false),P(1,3,503),P(3,4,504),P(4,5,505)],[]);
+Check(shorter.PreviewPortalRoute(1,5)!.Count==2,"hop count still dominates verification preference");
+var before=CultureInfo.CurrentCulture;
+try{CultureInfo.CurrentCulture=CultureInfo.GetCultureInfo("fr-FR");Check(catalog.DescribePortalRoute(1,5,true)==text,"coordinates stable under non-dot locale");}
+finally{CultureInfo.CurrentCulture=before;}
+var state=new WorldMapWindowState();state.SetCatalog(catalog);state.SetLocation(1,0,0,7);state.Open();
+long generation=state.ViewGeneration;catalog.DescribePortalRoute(1,5,true);
+Check(state.ViewGeneration==generation&&state.SelectedMapId==1,"description leaves selection and generations unchanged");
+Check(state.RequestPortal(second.Key,second.SourceMapId,second.SpawnId,generation) is null,"future displayed entry grants no portal request");
+Check(state.RequestPortal(first.Key,first.SourceMapId,first.SpawnId,generation) is not null,"current first portal uses original admission");
+state.Close();Check(state.RequestPortal(first.Key,first.SourceMapId,first.SpawnId,generation) is null,"stale first portal intent stays retired");
+Console.WriteLine($"PASS TOTAL {checks} WORLD_MAP_ROUTE_ITINERARY");

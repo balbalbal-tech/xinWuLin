@@ -1,0 +1,32 @@
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/map-source-audit-20261108/tests/WorldMapRouteItinerary/WorldMapRouteItinerary.csproj (in 82 ms).
+  WorldMapRouteItinerary -> /workspace/scratch/82170c2f696a/map-source-audit-20261108/tests/WorldMapRouteItinerary/bin/Debug/net8.0/WorldMapRouteItinerary.dll
+PASS 1: original exact catalog route identity preserved
+PASS 2: first entry remains explicit
+PASS 3: first provenance retained
+PASS 4: second entry has exact source map, NPC, invariant coordinate and destination
+PASS 5: known future catalog entry still requires arrival recheck
+PASS 6: fourth entry included
+PASS 7: four-step route has no truncation claim
+PASS 8: unknown-link warning retained
+PASS 9: cost, condition and authority boundaries retained
+PASS 10: current map has no itinerary
+PASS 11: portal-disabled scope discloses no route entries
+PASS 12: excluded intermediate map prevents itinerary
+PASS 13: unknown destination has no entries
+PASS 14: one-hop route has no fabricated later entry
+PASS 15: bounded to three later entry rows
+PASS 16: remaining entry count exact
+PASS 17: existing overview chain bound retained independently
+PASS 18: hidden unknown links still counted
+PASS 19: known-blocked links excluded
+PASS 20: unverified first link cannot seed preview
+PASS 21: equal-hop routes retain fewer-unverified preference
+PASS 22: itinerary describes only chosen route
+PASS 23: hop count still dominates verification preference
+PASS 24: coordinates stable under non-dot locale
+PASS 25: description leaves selection and generations unchanged
+PASS 26: future displayed entry grants no portal request
+PASS 27: current first portal uses original admission
+PASS 28: stale first portal intent stays retired
+PASS TOTAL 28 WORLD_MAP_ROUTE_ITINERARY

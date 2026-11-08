@@ -145,10 +145,17 @@ public sealed class WorldMapCatalog
         var first=preview[0];
         int guideCount=preview.Count(p=>p.Provenance=="NEW-configured-map-guide-network-v1");
         int unverifiedCount=preview.Count(p=>!p.AvailabilityKnown);
+        // NEW bounded itinerary text. These are catalog points, not live NPCs
+        // or capabilities; each later map must still reacquire its own admission.
+        string laterEntries=string.Concat(preview.Skip(1).Take(3).Select((p,index)=>
+            $"\n第{index+2}段入口（{MapLabel(p.SourceMapId)}）：{p.Name} [出生点 {p.SpawnId}]"+
+            $" · X {Number(p.X)} / Z {Number(p.Z)} → {MapLabel(p.TargetMapId)}"+
+            (p.AvailabilityKnown?" · 目录可用，仍需到图复核":" · 尚未在来源地图核验")));
+        if(preview.Count>4)laterEntries+=$"\n另有 {preview.Count-4} 段入口未展开；到达相应地图后查看目录并重新核验。";
         return $"NEW 传送路线参考（{preview.Count}段）：{string.Join(" → ",labels)}"+
             (preview.Count>8?$" → …（其余{preview.Count-8}段）":"")+
             $"\n首段入口：{first.Name} [出生点 {first.SpawnId}] · X {Number(first.X)} / Z {Number(first.Z)}"+
-            $"\n首段入口来源：{Origin(first)}"+
+            $"\n首段入口来源：{Origin(first)}"+laterEntries+
             (unverifiedCount>0?$"\n后续 {unverifiedCount} 段尚未在来源地图验证，可能无法通行；仅作路线规划。":"")+
             (guideCount>0?$"\n本路线含 {guideCount}/{preview.Count} 段 NEW 导游连接，不代表原版路线算法。":"")+
             "\n优先选择传送连接段数最少的路线；同段数优先未验证连接更少的路线。未计算步行距离或费用，也未核验其他前置条件。逐段到达入口后仍由服务器校验。";
