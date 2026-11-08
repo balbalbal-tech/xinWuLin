@@ -330,8 +330,10 @@ public partial class ConfiguredWorldMapView : Control
         {
             var row = new HBoxContainer(); portalRows.AddChild(row);
             row.AddChild(Icon("icon_chuansong", new(24, 24)));
+            string availabilityText=Jianxia2.Client.Business.ConfiguredWorld.NewConfiguredPortalFeedback.WorldMapAvailability(
+                portal.Available,portal.AvailabilityKnown,portal.AvailabilityCode);
             var label = Ui.Wrap($"{portal.Name} → {catalog.Find(portal.TargetMapId)?.Name}\nX {Number(portal.X)} / Z {Number(portal.Z)} · {portal.Provenance}" +
-                (!portal.Available ? " · " + Jianxia2.Client.Business.ConfiguredWorld.NewConfiguredPortalFeedback.Blocked(portal.AvailabilityCode) : ""), 17);
+                (availabilityText.Length>0?" · "+availabilityText:""), 17);
             row.AddChild(label);
             var action = Ui.Button(selected.Id == _state.CurrentMapId ? "前往传送NPC" : "需先到达此图", () =>
             {
@@ -343,7 +345,7 @@ public partial class ConfiguredWorldMapView : Control
             action.Name = "WorldMapPortal_" + portal.SpawnId; action.Disabled = !ExperimentalPortalAllowed(portal) || selected.Id != _state.CurrentMapId || !portal.Available;
             action.TooltipText = Jianxia2.Client.Business.ConfiguredWorld.NewConfiguredPortalFeedback.WorldMapActionHint(
                 portal.Available, portal.AvailabilityCode, ExperimentalPortalAllowed(portal),
-                selected.Id == _state.CurrentMapId, _experimentalMapReason); row.AddChild(action);
+                selected.Id == _state.CurrentMapId, _experimentalMapReason, portal.AvailabilityKnown); row.AddChild(action);
         }
         // NEW configuration search only. The original curated NPC table is not restored.
         var npcSearch = Ui.Input("筛选实体名称或出生点ID"); _npcSearch = npcSearch;

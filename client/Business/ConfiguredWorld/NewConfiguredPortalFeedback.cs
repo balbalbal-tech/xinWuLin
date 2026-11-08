@@ -36,11 +36,24 @@ public static class NewConfiguredPortalFeedback
         };
         return reason is null ? "操作未完成：" + code : "传送未完成：" + reason + "。\n诊断码：" + code;
     }
+    // Directory evidence is distinct from a server rejection. Unknown retained
+    // source links must not be presented as verified unavailable destinations.
+    public static string WorldMapAvailability(bool available, bool availabilityKnown, string code)
+    {
+        if(!availabilityKnown)return "待核验：来源连接尚未在其所在地图核验；是否可通行仍未知。";
+        return available?"":Blocked(code);
+    }
     // NEW explanation only. The View retains its own disabled/request gates.
     // Availability diagnostics take priority over local scope or map position.
     public static string WorldMapActionHint(bool available, string code, bool scopeAllowed,
-        bool currentMap, string? scopeReason)
+        bool currentMap, string? scopeReason, bool availabilityKnown = true)
     {
+        if(!availabilityKnown)
+            return WorldMapAvailability(available,false,code)+
+                (!scopeAllowed?"\nNEW：当前范围未开放此传送入口。"+
+                    (string.IsNullOrWhiteSpace(scopeReason)?"":"\n"+scopeReason):
+                 currentMap?"\n请核对本图实际入口；此未核验资料不能发起传送。":
+                    "\n需先到达来源地图核验；此按钮不能跨图寻路或远程传送。");
         if (!available) return Blocked(code) + "\n诊断码：" + code;
         if (!scopeAllowed) return "NEW：当前范围未开放此传送入口。" +
             (string.IsNullOrWhiteSpace(scopeReason) ? "" : "\n" + scopeReason);

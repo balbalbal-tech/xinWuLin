@@ -1,0 +1,15 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.01,
+  "peak_group_rss_kib": 303112,
+  "peak_process_rss_kib": 155660,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/WorldMapPortalStatus/WorldMapPortalStatus.csproj",
+    "--disable-build-servers",
+    "-v:minimal"
+  ]
+}

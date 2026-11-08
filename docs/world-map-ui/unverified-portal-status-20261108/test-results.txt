@@ -1,0 +1,44 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  WorldMapPortalStatus -> /workspace/scratch/82170c2f696a/map-source-audit-20261108/tests/WorldMapPortalStatus/bin/Debug/net8.0/WorldMapPortalStatus.dll
+PASS 1: unknown source evidence clearly labelled
+PASS 2: unknown does not invent a verified rejection
+PASS 3: inconsistent flags still fail closed in presentation
+PASS 4: known rejection retained: target_not_navigable
+PASS 5: available row has no false warning: target_not_navigable
+PASS 6: legacy five-argument feedback unchanged: target_not_navigable
+PASS 7: known rejection retained: source_not_navigable
+PASS 8: available row has no false warning: source_not_navigable
+PASS 9: legacy five-argument feedback unchanged: source_not_navigable
+PASS 10: known rejection retained: target_map_unknown
+PASS 11: available row has no false warning: target_map_unknown
+PASS 12: legacy five-argument feedback unchanged: target_map_unknown
+PASS 13: known rejection retained: source_map_unknown
+PASS 14: available row has no false warning: source_map_unknown
+PASS 15: legacy five-argument feedback unchanged: source_map_unknown
+PASS 16: known rejection retained: source_instance_type_unsupported
+PASS 17: available row has no false warning: source_instance_type_unsupported
+PASS 18: legacy five-argument feedback unchanged: source_instance_type_unsupported
+PASS 19: known rejection retained: target_instance_type_unsupported
+PASS 20: available row has no false warning: target_instance_type_unsupported
+PASS 21: legacy five-argument feedback unchanged: target_instance_type_unsupported
+PASS 22: known rejection retained: <empty>
+PASS 23: available row has no false warning: <empty>
+PASS 24: legacy five-argument feedback unchanged: <empty>
+PASS 25: known rejection retained: custom-code
+PASS 26: available row has no false warning: custom-code
+PASS 27: legacy five-argument feedback unchanged: custom-code
+PASS 28: remote unknown explains next step
+PASS 29: source note not misrepresented as server error
+PASS 30: current unknown remains unavailable for actions
+PASS 31: scope restriction retained with unknown status
+PASS 32: empty scope reason not appended
+PASS 33: known current available action hint retained
+PASS 34: known remote cannot remotely travel
+PASS 35: known scope restriction retained
+PASS 36: unverified future link remains read-only route-planning evidence
+PASS 37: unknown remote cannot become portal action
+PASS 38: arriving does not promote unknown catalog row to available
+PASS 39: unknown first hop cannot seed route
+PASS 40: existing unavailable scene feedback cannot confirm
+PASS TOTAL 40 WORLD_MAP_PORTAL_STATUS
