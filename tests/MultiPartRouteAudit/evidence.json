@@ -1,0 +1,51 @@
+{
+  "kind": "structural-only-not-runtime-verification",
+  "checks": [
+    "world_selector_no_schema15",
+    "named_careers_policy_still_requires_training_damage",
+    "root_factory_explicit_training_damage",
+    "token_auth_binds_only_after_fixed_time_match",
+    "directory_auth_consumes_before_bind",
+    "handoff_scope_transport_root_one_use",
+    "generation_allocated_after_auth",
+    "negotiate_before_authorize_before_worldentry_before_equipment",
+    "legacy_route_still_schema14",
+    "live_legacy_scope_uses_root_pose_life_generation",
+    "legacy_unknown_outcome_stops_host",
+    "candidate_no_opcode_or_claim",
+    "candidate_service_needs_post_entry_generation",
+    "entry_passes_authenticated_generation_to_journal",
+    "entry_commit_persists_generation",
+    "candidate_absent_from_live_host"
+  ],
+  "source_files": {
+    "server-business/Online/New_ConfiguredManualLevelWorldSave.cs": {
+      "sha256": "c6164ae647892e6e1ea02c3611039e16a92bcd85ed796d6a590480536b59f5b6",
+      "bytes": 25134
+    },
+    "server-business/Online/New_ConfiguredWorldHost.cs": {
+      "sha256": "39bbda34754e8ba3f7e5ac70016c6ecdc0cf4b7d58af6798d997024996cde357",
+      "bytes": 90023
+    },
+    "server-business/Online/CharacterDirectory/NewOrdinaryCharacterWorldRootFactory.cs": {
+      "sha256": "0c565ce3a6a089d9718dcbcdae0138406cf88aa5d47733a08cbe733b3a189297",
+      "bytes": 5660
+    },
+    "server-business/Online/CharacterDirectory/NewOrdinaryCharacterSelectionAuthorization.cs": {
+      "sha256": "62f39d32fdbbe97ef9ffe90cd047173997a125f3944eef2e7fdf6694f3da66ff",
+      "bytes": 2390
+    },
+    "server-business/Online/TrainingEquipment/NewTrainingEquipmentSession.cs": {
+      "sha256": "7f267371609bde01274ea4a5b4ca0f31e82ce86920125d3896b2428e21123d15",
+      "bytes": 11614
+    },
+    "server-business/Online/New_ConfiguredManualLevelCombatSession.cs": {
+      "sha256": "15127aa2af03128453a60915197b836bfe87fcd45f5f6eaf17f256a2f5685af3",
+      "bytes": 15993
+    },
+    "server-business/All31ManualLevelAggregate/store/MapJournal.cs": {
+      "sha256": "90dcc6ac3d449e4b939592ae806f5bd9f88d479004cf9c5e2ed4a3d5cf1707d6",
+      "bytes": 15273
+    }
+  }
+}
