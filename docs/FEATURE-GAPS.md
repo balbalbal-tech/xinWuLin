@@ -487,3 +487,27 @@ SpellEffect的部分表现方法把传入time及workTime-appearTime除1000用于
 这是CombatTest模式的迁移闭包，不外推到已有七技能Blade冷却或原生GS。原客户端Type/Key资料也尚未证明当前服务端分类、持久化或全部198/199行为。现有共享冷却是已声明NEW政策，不因差距记录就应绕开其拒绝。
 
 本批 [冷却接入静态证据](feature-gaps/cooldown-integration-boundaries-20261108.json) 重新核验原CoolDownMgr blob，并核对7个当前源码文件的字段/调用点及链接；没有构建、修改状态、重放存档或执行施法。
+
+## 第二十批：伤害通知、命中反馈与反击政策
+
+仅对照结算到客户端反馈的边界，不改命中公式、RNG、怪物AI或冻结追击链。
+
+### FG-DAMAGE-001：176是结算通知，不携带完整施法实例
+
+原 [GameSessionHandler.HandleUnitHurt](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L1288-L1327) 注册为176，依次读取目标GUID、攻击者GUID、int结果、long伤害、long最终HP、uint技能ID。该布局没有请求序号、实例GUID或命中段序号。当前 [MobileCombatPracticeCodec](../shared/MobileWorldProtocol/MobileCombatPracticeCodec.cs) 的MobileUnitHurt保持这六字段；不能私自向原176追加字段再称兼容，也不能由相同技能ID认定是当前施法的命中。
+
+当前 [BladeRootCombat消费者](../client/Networking/MobileBootstrap/MobileBootstrapClient.BladeRootCombat.cs) 通过NEW状态见证绑定已接受根的serial/instance、definition、目标creation和ordinal，再匹配176六字段；零伤害和闪避也消费一次ordinal。该补充是有限新契约，不证明原客户端具有同样见证协议。关闭其他技能差距须按所选模式补足关联、重复/延迟/旧目标消息处理，不以HP变化或计时器制造命中。
+
+### FG-DAMAGE-002：飘字、音效与HP/死亡权威不可合并
+
+原HandleUnitHurt取得目标UnitController后，把CombatLog交给其HealthComponent；还从技能等级原型/施法表选择hurt特效。原 [HealthComponent.OnNetDamage](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/HealthComponent.cs) 内有声音、图标及条件下重选攻击者等表现逻辑。这里不将方法参数名attacker当成实际发送者证据，实际调用传入的是所查目标controller。
+
+当前BladeRoot消费者明确不写HP或死亡，85/171仍各有独立权威；它还明确不假设两次命中间HP连续，因为恢复/85可以插入。因此不能用FinalHp替换全部属性同步、用收到伤害包立即触发死亡或按前后HP差反算本次伤害。关闭条件应分别验证伤害结果、属性同步、死亡生命周期和视觉/声音，覆盖恢复夹入、致死段及乱序拒绝。
+
+### FG-DAMAGE-003：原伤害核心接入不自动恢复怪物反击AI
+
+当前 [CombatTest SourcePrimary](../server-business/Online/CombatTest/CombatTestCombatService.SourcePrimary.cs) 调用Type1PrimaryKernel后独立处理MonsterRetaliates；非致死时仍调用 [CombatTestCombatRules.RetaliationDamage](../server-business/Online/CombatTest/CombatTestCombatRules.cs)。该规则以物攻上下限中值加等级倍数、减外防，并按最小伤害和当前HP夹限，是这个模式的NEW反击政策，不等于怪物原技能选择、施法、追击或原伤害调用链。
+
+因此应把“玩家主攻击恢复了某原算法”与“怪物AI已恢复”分开记录。后续接入需另外建立怪物技能拥有者/选择、目标许可、时间调度、RNG、资源及结算到通知链，不能用即时反击分支补成原AI成功。本批不触碰已冻结的追击/回位入口，不扩大查询组件的玩法能力。
+
+本批 [伤害静态证据](feature-gaps/damage-boundaries-20261108.json) 核验2份原客户端blob、176字段顺序、当前见证/HP边界及NEW反击调用。未运行战斗、伤害、AI、编译、GS或GUI。
