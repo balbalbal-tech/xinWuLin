@@ -6,4 +6,4 @@ Selector7 is queried even for final zero duration. Only nonzero duration queries
 
 Tests retain fixed-source admitted item bytes from the preceding component through this duration computation into the exact registration call. They cover both exceptional duration branches, wrap/zero boundaries, changing second990 observation, all selector attribute groups, call order and fault preservation.990 storage, skill getters, attributes, frame and the70f3a4 dependency remain explicit observations. The latter is not replaced by an assertion that registration or activation already happened. This closes the numeric/call-site gap but not the complete native NPC pool, all registration gates, final damage/HP or Host. No frozen entry or original binary execution is used.
 
-Validation: 270 checks passed in 3.26 seconds under unchanged120s/1024MiB/768MiB guard, no guard trigger. Full Host/Client and online combat not run.
+Validation: 264 checks passed in 3.26 seconds under unchanged120s/1024MiB/768MiB guard, no guard trigger. Full Host/Client and online combat not run.
