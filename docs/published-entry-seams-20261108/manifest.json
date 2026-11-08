@@ -1,0 +1,102 @@
+{
+  "refs": {
+    "main": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+    "task": "ecf31bc8c83309cb0faa9eadab747016f0c05e36",
+    "equipment": "3c43b6c804aad79d91a076ff03eca67e91efc97d",
+    "bag": "44eca3826d5dcf4bdb3751cb69a7b29e0069c534",
+    "map": "1c83f7ec7903c775f8dde4896f3d2f0acef96b4f"
+  },
+  "inputs": [
+    {
+      "ref": "task",
+      "path": "client/Business/NewRebindTaskTlsLobbyClient.Unified.cs",
+      "sha256": "0d3f5445a604b636460a6be2400346bcfe907a8a290cede674556a3b0c12c54a",
+      "terms": [
+        "not equipment",
+        "JoinUnifiedAsync"
+      ]
+    },
+    {
+      "ref": "task",
+      "path": "client/Business/NewRebindUnifiedSelectedClient.cs",
+      "sha256": "d89cca52c09f872432d21666896da2c911f114ca8d8808896c99c0843e9658c5",
+      "terms": [
+        "s.Map!=scope.Map||s.Epoch!=scope.Epoch",
+        "FrameCodec.ReadAsync(stream",
+        "unified_client_reader_claimed"
+      ]
+    },
+    {
+      "ref": "task",
+      "path": "server-business/Online/SourceItems/RebindUnifiedFrameRoute.cs",
+      "sha256": "4f24d595578b461223fdae2881686ca654dc8fe5cf0d14390fb263b2b063fb53",
+      "terms": [
+        "Equipment=false,Upgrade=false",
+        "one-map-one-lease-one-reader",
+        "unified_opcode"
+      ]
+    },
+    {
+      "ref": "task",
+      "path": "shared/New_RebindMovementProtocol.cs",
+      "sha256": "a0b1fb79ae41c71933cc3e399b69242dcf1c2e80e1c5117a9a82e9f0b9b21e49",
+      "terms": [
+        "enum NewRebindMovementOperation{Destination,Advance,Stop,Read}"
+      ]
+    },
+    {
+      "ref": "task",
+      "path": "client/Business/NewCombinedConnectionDispatch.cs",
+      "sha256": "da27eace7ae574850af300381b106a0a285c64dd85917139576ceb1a28c1486e",
+      "terms": [
+        "connection.TryClaimMultiPartDispatch(lease.Generation)",
+        "sole frontend Drain calls TryDispatch"
+      ]
+    },
+    {
+      "ref": "equipment",
+      "path": "tests/CombinedBagNative/CLAIM-V2.md",
+      "sha256": "18dafae40f804eca6e112bfde26edae8e75f6546421af73e0a8885f601dd8a0b",
+      "terms": [
+        "default Host/GameUi remain unchanged",
+        "No pre-grant is performed."
+      ]
+    },
+    {
+      "ref": "task",
+      "path": "docs/qa/task-guide-unified-ui-exchange/README.md",
+      "sha256": "be6729fd89bd3cde1568ff54b4bbcba657f8df5c538bfd096388ddbf1d48df82",
+      "terms": [
+        "Default startup is unchanged.",
+        "All86 pinned dependency DLLs"
+      ]
+    },
+    {
+      "ref": "task",
+      "path": "docs/qa/task-guide-unified-lobby/README.md",
+      "sha256": "e75d1f83575b31e128b3eda846c198c4db7e88bb0ca13078f61b95b7f34bf960",
+      "terms": [
+        "No additional reader",
+        "198 actual production-lobby/native/unified checks"
+      ]
+    },
+    {
+      "ref": "task",
+      "path": "docs/qa/task-guide-completion-native/README.md",
+      "sha256": "a63e27deb6350c8d5da8f9e4ab0e8ce2fef6d84157b2b262f826d8b1f9a80f2f",
+      "terms": [
+        "not dynamically covered",
+        "No full Client"
+      ]
+    },
+    {
+      "ref": "map",
+      "path": "docs/world-map-ui/unverified-portal-status-20261108/README.md",
+      "sha256": "48e083f73c2c27237ed6e0cf4ba192e8b75c6ac62dd12649a6adadeb7ad523b2",
+      "terms": [
+        "40 C# assertions passed",
+        "4 static view-binding checks passed"
+      ]
+    }
+  ]
+}

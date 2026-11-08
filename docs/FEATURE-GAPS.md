@@ -33,3 +33,7 @@
 ## 原版NPC组件接入前的Host映射
 
 [身份、双时钟与生命周期清单](ordinary-npc-adapter-boundaries-20261108/README.md)固定普通Host已有边界：配置PrototypeId不等于当前目标生命；进程TickCount64与持久逻辑毫秒不是同一时钟；恢复保留实例并更换epoch，复活递增generation。原生owner/index/frame/距离需要逐项映射证据，不能仅把组件加入工程就宣称实战接入。现有恢复fixture已定位，本轮仅37项静态检查，无Host运行。
+
+## 已发布候选的实际接入关系
+
+[任务unified、装备与地图衔接审计](published-entry-seams-20261108/README.md)确认任务ecf已经包含装备claim-v2祖先，但同一TLS route明确不协商equipment/upgrade，且movement保持同Map/Epoch；不能把已有代码误称为默认玩家一条链已打通。地图状态候选与任务改动文件无交集仅是静态结果。另列completion取消/失焦/进行中关闭的动态覆盖缺口，供任务路继续验证。
