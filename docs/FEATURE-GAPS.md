@@ -29,3 +29,7 @@
 ## 普通技能入口与来源配置
 
 [普通技能可达审计](ordinary-skill-entry-audit-20261108/README.md)区分已嵌入的2895行来源配置、旧模式已有生活技能页、普通入口实际Attack目标请求。普通wire无SkillId/SkillLevel，不能用配置数量宣称技能体系完成。当前普通伤害已有有界来源算术和NEW输入，按钮“没有原版公式”的提示需要收窄；这不是新增学习授权。已对314个非隔离发布head的五条精确路径查重，未见不同版本，但不排除其他路径/模式或后续提交。
+
+## 原版NPC组件接入前的Host映射
+
+[身份、双时钟与生命周期清单](ordinary-npc-adapter-boundaries-20261108/README.md)固定普通Host已有边界：配置PrototypeId不等于当前目标生命；进程TickCount64与持久逻辑毫秒不是同一时钟；恢复保留实例并更换epoch，复活递增generation。原生owner/index/frame/距离需要逐项映射证据，不能仅把组件加入工程就宣称实战接入。现有恢复fixture已定位，本轮仅37项静态检查，无Host运行。

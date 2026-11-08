@@ -1,0 +1,70 @@
+{
+  "commit": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+  "inputs": {
+    "server-business/Online/New_ConfiguredWorldHost.cs": {
+      "sha256": "39bbda34754e8ba3f7e5ac70016c6ecdc0cf4b7d58af6798d997024996cde357",
+      "expressions": [
+        "long tick=Environment.TickCount64;poses=ordinaryCounter.TickOrdinaryChase(tick);",
+        "damage=ordinaryCounter.TryOrdinaryRetaliation(ordinaryLife,tick)"
+      ]
+    },
+    "server-business/Online/New_ConfiguredManualLevelCombatSession.cs": {
+      "sha256": "15127aa2af03128453a60915197b836bfe87fcd45f5f6eaf17f256a2f5685af3",
+      "expressions": [
+        "e.EntityId==r.EntityId&&e.SourceId==r.SpawnId",
+        "e.SourceRecordSha256==r.BinarySpawnRowSha256",
+        "new OrdinaryScope(save.ConnectionGeneration,p.ClientMapId,p.MapEpoch,s.InstanceId,player.LifeSequence)",
+        "target.Generation!=selected.Generation",
+        "core.Dispose();journal.Dispose();"
+      ]
+    },
+    "server-business/Online/New_ConfiguredManualLevelCombatSession.OrdinaryPose.cs": {
+      "sha256": "7bcf7c53dcca87a85db268d6e8b5f6976f755c3d388010fb3683fa75b45285af",
+      "expressions": [
+        "selected.NextChaseAt=checked(monotonicMilliseconds+OrdinaryChaseTickMilliseconds)",
+        "new(p.ClientMapId,p.MapEpoch,s.InstanceId,target.Identity.EntityId,target.Generation,player.LifeSequence)"
+      ]
+    },
+    "server-business/Online/New_ConfiguredOrdinaryChasePolicy.cs": {
+      "sha256": "63e96e9916da67638d67e1e4537a7a96a8057da25418f9612ae37ea3bc984438",
+      "expressions": [
+        "TickMilliseconds=200",
+        "Speed=2,StopRange=1.2,Leash=12",
+        "Speed*TickMilliseconds/1000d"
+      ]
+    },
+    "server-business/All31Combat/core/Contracts.cs": {
+      "sha256": "5090cf253577f69fefbdd7e3df16999814203432113db4104f4377458fdc5e93",
+      "expressions": [
+        "RespawnMilliseconds=30_000",
+        "string InstanceId,uint MapId,uint RuntimeMapId,long MapEpoch",
+        "p.Generation!=t.Generation||p.TargetRevision!=t.Revision||p.PoseRevision<1"
+      ]
+    },
+    "server-business/All31Combat/core/WorldCombatCore.cs": {
+      "sha256": "e8f699bb701b2a8f864ed2cf8324cb014a2266c9ea7935c2bac919315d1cf0d4",
+      "expressions": [
+        "time.GetElapsedTime(started,time.GetTimestamp()).TotalMilliseconds",
+        "now=checked(logicalTimeFloor+(long)elapsed)",
+        "Generation=t.Generation+1",
+        "ack.Status==JournalStatus.OutcomeUnknown){faulted=true;return false;}"
+      ]
+    },
+    "server-business/All31Combat/core/WorldCombatCore.Restore.cs": {
+      "sha256": "d7638c39d6823c7ed3243827ac5aaab06479f964987d8fadad251975c3384ec1",
+      "expressions": [
+        "logicalTimeFloor=committed.ObservedAtMilliseconds",
+        "Revision=checked(state.Revision+1),MapEpoch=currentEpoch",
+        "Proposal(\"Resume\",after,null,0,null,null,logicalTimeFloor)",
+        "currentEpoch<=s.MapEpoch"
+      ]
+    },
+    "server-business/All31Combat/tests/Program.cs": {
+      "sha256": "39743ffdd2809fbc5780a3a0ebfa28eedd3298413438ab1aac34a0e9ac485741",
+      "expressions": [
+        "restore wrong map and old epoch",
+        "restore Resume "
+      ]
+    }
+  }
+}
