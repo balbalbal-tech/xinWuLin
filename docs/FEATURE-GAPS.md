@@ -1079,3 +1079,21 @@ mode2中心已饱和（Add255）或为空（Remove0）时直接返回0，不触�
 但现有组件本身不证明真实Ready、移动、退出均已接线；原同格Remove再Add、饱和及部分状态也不是代数可逆事务。未满足实际世界资格时，安全有限实现必须继续报告缺失，不伪造空地形/空占用。
 
 [3函数来源pin](feature-gaps/region-occupancy-producers-20261108/SOURCE_PINS.json) 共6673字节匹配原ELF/FDE；未执行原GS、Ready、占格变更或构建。原函数体和可用复用边界已共享技能路线，冻结的追击/回位代码未修改。
+
+## 第五十一批：mode3是覆盖式候选索引足迹，不是byte占用计数
+
+### FG-OWNGRID-001：写入value与清零均不核对旧owner
+
+在上批完整Add/Remove函数中继续核验mode3分支：[6cfab6](feature-gaps/region-occupancy-producers-20261108/6cfab6.asm) 从6d015e开始，按与mode2相同九格顺序，在本region边界裁剪后向+1770+4*(16*y+x)写入传入value。不是加1，不是集合追加，不先检查旧值是否相同，也不在此检查value为正。完成后写region+1F7C=1并返回1。
+
+[6d048c](feature-gaps/region-occupancy-producers-20261108/6d048c.asm) 的6d0b30分支同样逐格裁剪，但直接把这些DWORD写0，函数参数中没有待删除owner索引，分支也未比较旧值。因此两个足迹重叠时，较后Add会覆盖前者；较后Remove也不能按“只删除自己的索引”解释。这个条件式后果不证明实际调用链允许任意重叠，本批不据此宣布原版缺陷或擅自修复。
+
+Add的+1F7C写入不能类推为Remove也会写；本次Remove完整函数没有对应标记写入。+1F7C的消费者和真实mode3调用资格仍未闭合，不以名称猜测刷新调度。
+
+### FG-OWNGRID-002：此层进入候选收集，不等于地形阻挡层
+
+前批 [6d22aa](reverse/gs-ai/phase2/payload/evidence/6d22aa.asm) 额外对象分支会从这份+1770 DWORD索引取NPC，再经对象/状态/关系门加入至多4个候选。它不是+1170/+1570 byte层，6cf71c地形叶子也不直接读取+1770。仅给现有动态byte层赋值，并不能声称该额外候选来源已可用。
+
+当前MovementOccupancy明确不支持mode3，这一限制应继续保留到真实写入者、对象身份和所有权得到证实。若现代owner选择防止覆盖、核对代次或限定不重叠，应标为NEW约束；不要把byte计数、集合或身份安全删除冒称原mode3算法。即使补齐这个DWORD层，候选过滤、rand选择及后续效果仍各有独立门。
+
+[三函数来源pin](feature-gaps/region-owner-footprint-20261108/SOURCE_PINS.json) 共6423字节匹配原ELF/FDE，全部复用已保留证据。未执行mode3、生成NPC、修改占用或运行原GS；共享给技能路线的是准确的未接入边界。

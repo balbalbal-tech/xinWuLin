@@ -1,0 +1,35 @@
+{
+  "scope": "Static mode3 DWORD overwrite footprint and candidate consumer; no mode3 producer registration or GS execution",
+  "source_provenance": "../missile-region-20261108/SOURCE_PINS.json",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x6cfab6",
+      "end_exclusive": "0x6d048b",
+      "file_offset": "0x2cfab6",
+      "bytes": 2517,
+      "sha256": "89f69edf7978dddcf3d8c26459f0368dc84b0791b9e33957c82d66006985ea69",
+      "fde_verified": true,
+      "evidence": "docs/feature-gaps/region-occupancy-producers-20261108/6cfab6.asm"
+    },
+    {
+      "entry": "0x6d048c",
+      "end_exclusive": "0x6d0e58",
+      "file_offset": "0x2d048c",
+      "bytes": 2508,
+      "sha256": "dc005f327be096e2eb350d88e7f42c29c6d95a60de0b0638c1f03b906e0c663c",
+      "fde_verified": true,
+      "evidence": "docs/feature-gaps/region-occupancy-producers-20261108/6d048c.asm"
+    },
+    {
+      "entry": "0x6d22aa",
+      "end_exclusive": "0x6d2820",
+      "file_offset": "0x2d22aa",
+      "bytes": 1398,
+      "sha256": "2fea8ed1c5ab749f3ffe39a6cd2edf405a8c531c456104f2bdbf18c296c728fe",
+      "fde_verified": true,
+      "evidence": "docs/reverse/gs-ai/phase2/payload/evidence/6d22aa.asm"
+    }
+  ],
+  "status": "PASS"
+}
