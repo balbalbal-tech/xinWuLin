@@ -1,4 +1,7 @@
 using System.Text.Json;
+using System.Net;
+using System.Net.Sockets;
+using Jianxia2.Shared;
 using Jianxia2.Shared.ConfiguredWorld;
 using Jianxia2.BusinessHost.ConfiguredWorld;
 using Jianxia2.Client.Business;
@@ -35,6 +38,38 @@ try
   Reject(()=>Parse(a.Concat(new[]{NewConfiguredMapSourceContracts.LaunchOption,"relative.json"}).ToArray()));
   Reject(()=>Parse(Opt(a).Concat(new[]{NewConfiguredNpcReadProtocol.SourceOption,Path.Combine(scratch,"npc.json")}).ToArray()));
  }
- Console.WriteLine(JsonSerializer.Serialize(new{status="PASS_REAL_STARTUP_INPUTS_NO_HOST_OR_MAP_OPEN",checks,catalogIdentity=catalog.IdentitySha256,playableMaps=catalog.PlayableMaps.Select(x=>x.ClientMapId),mapOpened=false}));
+ // Loopback identity-gate probe. It intentionally does not authenticate or grant entry.
+ using var deadline=new CancellationTokenSource(TimeSpan.FromSeconds(10));
+ var listener=new TcpListener(IPAddress.Loopback,0);listener.Start(1);
+ try
+ {
+  int port=((IPEndPoint)listener.LocalEndpoint).Port;
+  var requests=new[]{join,join with{CatalogSha256=legacy.CatalogSha256},join with{CatalogSha256=new string('0',64)},join with{Version=2},join with{Profile="wrong"}};
+  foreach(var request in requests)
+  {
+   var accepted=listener.AcceptTcpClientAsync(deadline.Token).AsTask();
+   using var clientSocket=new TcpClient();await clientSocket.ConnectAsync(IPAddress.Loopback,port,deadline.Token);
+   using var serverSocket=await accepted;
+   await FrameCodec.WriteJsonAsync(clientSocket.GetStream(),NewConfiguredWorldContract.JoinRequest,request,deadline.Token);
+   var packet=await FrameCodec.ReadAsync(serverSocket.GetStream(),deadline.Token);Check(packet?.Opcode==NewConfiguredWorldContract.JoinRequest,"real framed request");
+   var remote=JsonSerializer.Deserialize<NewConfiguredWorldJoinRequest>(packet!.Payload,NewConfiguredWorldContract.Json)!;
+   bool compatible=NewConfiguredWorldIdentityGate.MatchesRequest(remote,catalog.IdentitySha256);
+   Check(compatible==(request==join),"actual production identity gate over TCP");
+   Check(compatible==(remote.Version==1&&remote.Profile==NewConfiguredWorldContract.Profile&&remote.CatalogSha256==catalog.IdentitySha256),"legacy predicate equivalence");
+   // Always deny: this probe has no authentication/save/session authority.
+   await FrameCodec.WriteJsonAsync(serverSocket.GetStream(),NewConfiguredWorldContract.JoinResult,new NewConfiguredWorldJoinResult(false,compatible?"identity_only_no_authority":"profile_or_access_rejected",catalog.IdentitySha256,null),deadline.Token);
+   var response=await FrameCodec.ReadAsync(clientSocket.GetStream(),deadline.Token);Check(response?.Opcode==NewConfiguredWorldContract.JoinResult,"real framed result");
+   var result=JsonSerializer.Deserialize<NewConfiguredWorldJoinResult>(response!.Payload,NewConfiguredWorldContract.Json)!;
+   Check(!NewConfiguredWorldIdentityGate.MatchesResult(result,input.CatalogSha256),"identity success alone cannot mount");
+  }
+ }
+ finally{listener.Stop();}
+ var fixtureResult=new NewConfiguredWorldJoinResult(true,"fixture-only",input.CatalogSha256,catalog.Entry(1));
+ Check(NewConfiguredWorldIdentityGate.MatchesResult(fixtureResult,input.CatalogSha256),"legacy valid result predicate");
+ Check(!NewConfiguredWorldIdentityGate.MatchesResult(fixtureResult with{Accepted=false},input.CatalogSha256),"denied result");
+ Check(!NewConfiguredWorldIdentityGate.MatchesResult(fixtureResult with{Position=null},input.CatalogSha256),"missing position");
+ Check(!NewConfiguredWorldIdentityGate.MatchesResult(fixtureResult with{CatalogSha256=legacy.CatalogSha256},input.CatalogSha256),"wrong server identity");
+ Check(!Directory.Exists(Path.Combine(scratch,"not-created-save")),"TCP probe creates no save");
+ Console.WriteLine(JsonSerializer.Serialize(new{status="PASS_REAL_TCP_IDENTITY_GATE_NO_AUTH_OR_MAP_OPEN",checks,catalogIdentity=catalog.IdentitySha256,playableMaps=catalog.PlayableMaps.Select(x=>x.ClientMapId),mapOpened=false}));
 }
 finally{Directory.Delete(scratch,true);}
