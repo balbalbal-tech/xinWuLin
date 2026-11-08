@@ -12,4 +12,4 @@ print('Established Host dependency hashes verified; actual configured Host sourc
 PY
 python3 "$root/tests/WorldMapOriginalTravelTcp/prepare.py"
 dotnet build "$root/tests/WorldMapOriginalTravelTcp/WorldMapOriginalTravelTcp.csproj" -c Release -m:1 /p:BuildInParallel=false /p:UseSharedCompilation=false /p:HostAssemblyDirectory="$host"
-dotnet "$root/tests/WorldMapOriginalTravelTcp/bin/Release/net8.0/WorldMapOriginalTravelTcp.dll" "$root" /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108 "$1" "$2"
+dotnet "$root/tests/WorldMapOriginalTravelTcp/bin/Release/net8.0/WorldMapOriginalTravelTcp.dll" "$root" /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108 "$1" "$2" "${@:3}"

@@ -1,0 +1,83 @@
+{
+  "checks": 287,
+  "connections": 2,
+  "reconnect": true,
+  "verifiedCurrentHostSources": 116,
+  "hostModuleSha256": "5ffc51778e4b6cdce8a124cd5987d120964c3dc2bc8b4627abb78e1e77c3fc86",
+  "hostModuleMvid": "420c09ba-88e7-4587-9e95-acf5c6e25770",
+  "states": 118,
+  "rosterPages": 50,
+  "legs": [
+    {
+      "connection": 0,
+      "Key": "NEW-source-portal:8:234",
+      "SourceClientMapId": 8,
+      "TargetClientMapId": 25,
+      "movementSeconds": 2.4046936,
+      "sourceRevision": 3,
+      "arrival": {
+        "ClientMapId": 25,
+        "RuntimeMapId": 1000025,
+        "MapEpoch": 3,
+        "Revision": 4,
+        "X": 32.959999084472656,
+        "Z": 75.0199966430664
+      }
+    },
+    {
+      "connection": 0,
+      "Key": "NEW-source-portal:25:283",
+      "SourceClientMapId": 25,
+      "TargetClientMapId": 8,
+      "movementSeconds": 0.8845278,
+      "sourceRevision": 5,
+      "arrival": {
+        "ClientMapId": 8,
+        "RuntimeMapId": 1000008,
+        "MapEpoch": 4,
+        "Revision": 6,
+        "X": 67.41000366210938,
+        "Z": 7.599999904632568
+      }
+    },
+    {
+      "connection": 1,
+      "Key": "NEW-source-portal:8:234",
+      "SourceClientMapId": 8,
+      "TargetClientMapId": 25,
+      "movementSeconds": 0.8334432,
+      "sourceRevision": 8,
+      "arrival": {
+        "ClientMapId": 25,
+        "RuntimeMapId": 1000025,
+        "MapEpoch": 6,
+        "Revision": 9,
+        "X": 32.959999084472656,
+        "Z": 75.0199966430664
+      }
+    },
+    {
+      "connection": 1,
+      "Key": "NEW-source-portal:25:283",
+      "SourceClientMapId": 25,
+      "TargetClientMapId": 8,
+      "movementSeconds": 0.8834468,
+      "sourceRevision": 10,
+      "arrival": {
+        "ClientMapId": 8,
+        "RuntimeMapId": 1000008,
+        "MapEpoch": 7,
+        "Revision": 11,
+        "X": 67.41000366210938,
+        "Z": 7.599999904632568
+      }
+    }
+  ],
+  "actualHostTcp": true,
+  "actualHostMovement": true,
+  "actualWorldSave": true,
+  "coldReopen": true,
+  "credentialsLogged": false,
+  "map518Opened": false,
+  "clientEngineInvoked": false
+}
