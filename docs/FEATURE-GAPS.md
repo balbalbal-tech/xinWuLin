@@ -2867,3 +2867,15 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - 52cb32已有键返回原value，紧接95599e赋值，因此加载遇相同实际key时会执行覆盖路径，不能套用其他模板manager的first-wins规则。此处未证明完整value内嵌容器赋值、异常处理与实时装载时序全部可移植。
 
 差距结论：现在可将关联分摊的0/1/其他组与真实CorpseType列对应，避免使用NPC本体kind或默认组0。真实名称键算法、玩家68C8条目生产/回收与NPC对象绑定仍须继续闭合；只加载这张表不能宣称关联伤害已经在Host运行。已把原表路径、字段写入链及边界共享技能路线。
+
+## 170. 复活分类名称键按原GBK signed byte累计，原表存在重复名称（静态取证）
+
+本批核验[4b306a与f64d1c两个完整FDE430字节](feature-gaps/damage-association-name-key-20261108/SOURCE_PINS.json)，提供[可复现原表名称投影](feature-gaps/damage-association-name-key-20261108/project_names.py)及[结果](feature-gaps/damage-association-name-key-20261108/raw-name-projection.json)。这是读取原始数据后的高层公式核对，不运行或模拟原GS二进制。
+
+- 4b306a输入为空指针或首字节NUL时直接返回0，不执行末尾xor。非空时计数、累计值从0开始；调用者mode0先strcpy至局部缓冲，再f64d1c只把ASCII A-Z加0x20。其他字节不变，不是Unicode casefold，也不是把GBK解码后重新编码UTF-8计算。
+- 循环到首个NUL为止，位置从1起。每个byte按signed int8扩展，与位置作32位乘，加当前累计值后wrap32；若该结果按unsigned32比较>=0x8000000B，减该常数一次。再乘-17并wrap32，继续下一字节。最终xor0x12345678。非零mode使用原输入字节而不复制/小写；原表加载调用的是mode0。
+- 原始175行名称均无内嵌NUL，最长12字节，均能容纳于加载器0x20字节名称缓冲含终止符。因此此固定数据投影无需猜测长名称截断，但仍不证明实际KTab转换配置或原strcpy越界域安全。
+- 对固定GBK原始名称投影得到174个不同键。原文件第40、41行均为“大黄蜂”，名称字节完全相同、key96c53d2a、CorpseType均0。这是重复名称而非发现不同名称的hash碰撞；结合第169节赋值路径，不能将175行直接视为175个唯一映射对象，也不能擅自改为first-wins。
+- 脚本检查固定源blob、空/NUL输入、ASCII大小写一致和高位signed byte示例，并输出全部行号、名称原字节、key及CorpseType。先前手写ASCII预期值录入错误已在本次验证中发现并修正；最终脚本通过，未把失败断言当作已完成验证。
+
+差距结论：名称到分类键的原字节公式已可供技能路线独立实现。原KTab读取与转换、加载成功时序、玩家68C8条目创建/删除以及NPC身份生命周期仍需真实衔接，不能只凭这份投影宣称695关联分摊在游戏中可用。
