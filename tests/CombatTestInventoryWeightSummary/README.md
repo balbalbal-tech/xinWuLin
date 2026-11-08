@@ -62,3 +62,32 @@ zeroes, contradictory totals, negative weights and maximum integer values.
 The same full component source set compiled under the unchanged guard in 7.78s:
 exit 0, no bounded failure, peak group RSS 680820 KiB and process RSS 529288 KiB.
 The original limits and all full-Client/scene/rendering limitations above remain.
+
+## Follow-up: compact/expanded interaction
+
+The capacity panel now opens compactly with bag-cell and total-weight facts.
+The player can click `展开` to inspect page occupancy and verified weight
+breakdown, then `收起` to return. This is a mouse-only local disclosure control;
+it does not take keyboard focus away from item navigation or issue any network,
+sort, use, equip or unequip command. A recreated panel starts compactly rather
+than inheriting a retired panel's state.
+
+The actual Button callback rechecks current view identity, tree visibility and
+whether item details cover the panel. A retired or covered callback cannot
+change disclosure state. The button consumes mouse input. The existing viewport
+and bottom-toolbar placement remain in use; expanded content that cannot fit
+falls back to compact mode so its collapse button is not permanently hidden.
+An extremely small viewport still hides the panel instead of overflowing.
+
+The final full-component compile and **289 pure assertions passed** under the
+unchanged guard: exit 0, no bounded failure, 3.76 seconds, peak group RSS 363148
+KiB and process RSS 205780 KiB. New checks cover compact content, invalid input,
+100 repeated toggles, covered/retired callback rejection, fresh-panel state,
+overflow collapse and re-expansion. The earlier 285-check iteration also passed;
+additional resize handling was then compiled and tested before this final result.
+
+The test executes the production disclosure state and text projection, not
+native mouse clicks or Godot layout. The entire actual UI class and its real
+dependencies compile, but button hit-testing, displayed pixels, viewport resize
+and click propagation have **not** been exercised in a running scene. No frozen
+full-scene operation or full-Client memory-failing build was retried.

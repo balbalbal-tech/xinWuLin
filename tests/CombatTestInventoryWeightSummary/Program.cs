@@ -50,4 +50,22 @@ for(int count=0;count<=64;count++)
     Check(text.Contains($"袋内 {bagWeight} · 已装备 {equipmentWeight}"),"all_capacity_distribution_"+count);
     Check(text.Contains($"{bagWeight+equipmentWeight}/100000")&&JsonSerializer.Serialize(current)==before,"server_total_and_snapshot_unchanged_"+count);
 }
+string compact=CombatTestInventorySummary.Compact(mixed);
+Check(compact.Contains("已占 1/64 格")&&compact.Contains("367/1000")&&!compact.Contains("扩展1页")&&!compact.Contains("负重分布"),"compact_retains_totals_without_details");
+Check(CombatTestInventorySummary.Compact(null)==""&&CombatTestInventorySummary.Compact(empty with{InventoryFreeCells=63})=="","compact_invalid_hidden");
+Check(CombatTestInventorySummary.Compact(empty with{InventoryMaximumWeight=0}).Contains("尚未核验"),"compact_unknown_weight");
+var disclosure=new CombatTestInventorySummaryDisclosure();
+Check(!disclosure.Expanded,"new_panel_starts_compact");
+Check(!disclosure.TryToggle(false,false)&&!disclosure.Expanded,"retired_callback_cannot_expand");
+Check(!disclosure.TryToggle(true,true)&&!disclosure.Expanded,"covered_panel_cannot_expand");
+Check(disclosure.TryToggle(true,false)&&disclosure.Expanded,"live_click_expands");
+Check(!disclosure.TryToggle(false,false)&&disclosure.Expanded,"retired_callback_cannot_collapse");
+Check(!disclosure.TryToggle(true,true)&&disclosure.Expanded,"covered_panel_preserves_disclosure");
+Check(disclosure.TryToggle(true,false)&&!disclosure.Expanded,"second_live_click_collapses");
+for(int i=0;i<100;i++)Check(disclosure.TryToggle(true,false)&&disclosure.Expanded==(i%2==0),"repeated_toggle_"+i);
+Check(!new CombatTestInventorySummaryDisclosure().Expanded,"reopened_panel_does_not_inherit_old_state");
+Check(disclosure.TryToggle(true,false)&&disclosure.Expanded,"expand_before_viewport_fallback");
+disclosure.Collapse();Check(!disclosure.Expanded,"overflow_fallback_compacts");
+disclosure.Collapse();Check(!disclosure.Expanded,"repeated_compact_is_stable");
+Check(disclosure.TryToggle(true,false)&&disclosure.Expanded,"can_expand_again_after_resize");
 Console.WriteLine($"COMBAT_TEST_INVENTORY_WEIGHT_SUMMARY PASS {checks}");
