@@ -53,7 +53,7 @@ public sealed partial class DamageAssociationRegistration
             list.Append955efc(entry);Appended=true;
             npc.WriteOwnerIndexE8(source.ReadIndex4d48bc());
             npc.WriteOwnerIdentityEc(source.ReadIdentity4b9eca());
-            boundNpc=npc;
+            boundNpc=npc;boundSource=source;boundSkill=skillId;boundLevel=level;
             BoundBefore94f5b7=true;
         }
         catch{Faulted=true;throw;}
