@@ -1,0 +1,825 @@
+{
+  "kind": "read-only-gs261-267-registration-preconditions",
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "sourcePins": {
+    "gtask_main.txt": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926",
+    "gtask_condition.txt": "07142c8fc043276b71d4c61b16cfaadc86f86006f7c07672938e90ecc93af025",
+    "gtask_prize.txt": "2d0886728481f1f28d62b1bb35b8ca5f523c975e0767b7e5edfaa85fa951680f"
+  },
+  "executionEnabled": false,
+  "migrationEnabled": false,
+  "tasks": [
+    {
+      "taskId": 261,
+      "main": {
+        "id": 261,
+        "line": 216,
+        "cells": [
+          "拜见野叟",
+          "261",
+          "0",
+          "野叟",
+          "野叟",
+          "296&303&822",
+          "",
+          "241",
+          "243&964",
+          "3;50",
+          "3;50",
+          "-1",
+          "-1",
+          ""
+        ]
+      },
+      "acceptConditions": [
+        {
+          "id": 296,
+          "line": 247,
+          "cells": [
+            "296",
+            "Lv",
+            "1",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": 303,
+          "line": 254,
+          "cells": [
+            "303",
+            "Tv",
+            "3359",
+            "0",
+            "1",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": 822,
+          "line": 772,
+          "cells": [
+            "822",
+            "CheckPlayerRoute",
+            "1",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ],
+      "finishConditions": [],
+      "acceptActions": [
+        {
+          "id": 241,
+          "line": 172,
+          "cells": [
+            "241",
+            "Tv",
+            "3359",
+            "1",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ],
+      "finishActions": [
+        {
+          "id": 243,
+          "line": 174,
+          "cells": [
+            "243",
+            "Exp",
+            "10",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": 964,
+          "line": 844,
+          "cells": [
+            "964",
+            "Stat",
+            "MainTask_New1B",
+            "1",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "taskId": 262,
+      "main": {
+        "id": 262,
+        "line": 217,
+        "cells": [
+          "拜见武器店老板",
+          "262",
+          "0",
+          "野叟",
+          "武器店老板",
+          "1",
+          "",
+          "241",
+          "243&244",
+          "3;50",
+          "3;50",
+          "-1",
+          "-1",
+          ""
+        ]
+      },
+      "acceptConditions": [
+        {
+          "id": 1,
+          "line": 3,
+          "cells": [
+            "1",
+            "ExTask",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "Lv（等级检测，填70表示大于等于70级）",
+            ""
+          ]
+        }
+      ],
+      "finishConditions": [],
+      "acceptActions": [
+        {
+          "id": 241,
+          "line": 172,
+          "cells": [
+            "241",
+            "Tv",
+            "3359",
+            "1",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ],
+      "finishActions": [
+        {
+          "id": 243,
+          "line": 174,
+          "cells": [
+            "243",
+            "Exp",
+            "10",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": 244,
+          "line": 175,
+          "cells": [
+            "244",
+            "Item",
+            "0,0,10015,1,1,-1,-1,-1,-1,-1,-1",
+            "侠少护腕",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "taskId": 263,
+      "main": {
+        "id": 263,
+        "line": 218,
+        "cells": [
+          "第一次装备",
+          "263",
+          "0",
+          "武器店老板",
+          "武器店老板",
+          "1",
+          "7000",
+          "241&657",
+          "243&245&657",
+          "3;50",
+          "3;50",
+          "-1",
+          "-1",
+          ""
+        ]
+      },
+      "acceptConditions": [
+        {
+          "id": 1,
+          "line": 3,
+          "cells": [
+            "1",
+            "ExTask",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "Lv（等级检测，填70表示大于等于70级）",
+            ""
+          ]
+        }
+      ],
+      "finishConditions": [
+        {
+          "id": 7000,
+          "line": 1860,
+          "cells": [
+            "7000",
+            "Equip",
+            "2",
+            "0",
+            "0",
+            "10015",
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ],
+      "acceptActions": [
+        {
+          "id": 241,
+          "line": 172,
+          "cells": [
+            "241",
+            "Tv",
+            "3359",
+            "1",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": 657,
+          "line": 550,
+          "cells": [
+            "657",
+            "Tv",
+            "3378",
+            "0",
+            "1",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ],
+      "finishActions": [
+        {
+          "id": 243,
+          "line": 174,
+          "cells": [
+            "243",
+            "Exp",
+            "10",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": 245,
+          "line": 176,
+          "cells": [
+            "245",
+            "Money",
+            "50",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": 657,
+          "line": 550,
+          "cells": [
+            "657",
+            "Tv",
+            "3378",
+            "0",
+            "1",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "taskId": 264,
+      "main": {
+        "id": 264,
+        "line": 219,
+        "cells": [
+          "拜见男装店老板",
+          "264",
+          "0",
+          "武器店老板",
+          "男装店老板",
+          "297&804&805",
+          "",
+          "241",
+          "253&246",
+          "3;50",
+          "3;50",
+          "-1",
+          "-1",
+          ""
+        ]
+      },
+      "acceptConditions": [
+        {
+          "id": 297,
+          "line": 248,
+          "cells": [
+            "297",
+            "TaskID",
+            "263",
+            "1",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": 804,
+          "line": 754,
+          "cells": [
+            "804",
+            "TaskID",
+            "263",
+            "1",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": 805,
+          "line": 755,
+          "cells": [
+            "805",
+            "Sex",
+            "1",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ],
+      "finishConditions": [],
+      "acceptActions": [
+        {
+          "id": 241,
+          "line": 172,
+          "cells": [
+            "241",
+            "Tv",
+            "3359",
+            "1",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ],
+      "finishActions": [
+        {
+          "id": 253,
+          "line": 184,
+          "cells": [
+            "253",
+            "Item",
+            "2,96,1,1",
+            "新手上衣包",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": 246,
+          "line": 177,
+          "cells": [
+            "246",
+            "Exp",
+            "20",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "taskId": 265,
+      "main": {
+        "id": 265,
+        "line": 220,
+        "cells": [
+          "拜见女装店老板",
+          "265",
+          "0",
+          "武器店老板",
+          "女装店老板",
+          "297&804&806",
+          "",
+          "241",
+          "253&246",
+          "3;50",
+          "3;50",
+          "-1",
+          "-1",
+          ""
+        ]
+      },
+      "acceptConditions": [
+        {
+          "id": 297,
+          "line": 248,
+          "cells": [
+            "297",
+            "TaskID",
+            "263",
+            "1",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": 804,
+          "line": 754,
+          "cells": [
+            "804",
+            "TaskID",
+            "263",
+            "1",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": 806,
+          "line": 756,
+          "cells": [
+            "806",
+            "Sex",
+            "2",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ],
+      "finishConditions": [],
+      "acceptActions": [
+        {
+          "id": 241,
+          "line": 172,
+          "cells": [
+            "241",
+            "Tv",
+            "3359",
+            "1",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ],
+      "finishActions": [
+        {
+          "id": 253,
+          "line": 184,
+          "cells": [
+            "253",
+            "Item",
+            "2,96,1,1",
+            "新手上衣包",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": 246,
+          "line": 177,
+          "cells": [
+            "246",
+            "Exp",
+            "20",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "taskId": 266,
+      "main": {
+        "id": 266,
+        "line": 221,
+        "cells": [
+          "拜见饰品店老板",
+          "266",
+          "0",
+          "男装店老板",
+          "饰品店老板",
+          "298",
+          "",
+          "241",
+          "254&246",
+          "3;50",
+          "3;50",
+          "-1",
+          "-1",
+          ""
+        ]
+      },
+      "acceptConditions": [
+        {
+          "id": 298,
+          "line": 249,
+          "cells": [
+            "298",
+            "TaskID",
+            "264",
+            "1",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ],
+      "finishConditions": [],
+      "acceptActions": [
+        {
+          "id": 241,
+          "line": 172,
+          "cells": [
+            "241",
+            "Tv",
+            "3359",
+            "1",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ],
+      "finishActions": [
+        {
+          "id": 254,
+          "line": 185,
+          "cells": [
+            "254",
+            "Item",
+            "0,102,45,1,1,-1,-1,-1,-1,-1,-1",
+            "新手玉佩",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": 246,
+          "line": 177,
+          "cells": [
+            "246",
+            "Exp",
+            "20",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "taskId": 267,
+      "main": {
+        "id": 267,
+        "line": 222,
+        "cells": [
+          "拜见饰品店老板",
+          "267",
+          "0",
+          "女装店老板",
+          "饰品店老板",
+          "299",
+          "",
+          "241",
+          "254&246",
+          "3;50",
+          "3;50",
+          "-1",
+          "-1",
+          ""
+        ]
+      },
+      "acceptConditions": [
+        {
+          "id": 299,
+          "line": 250,
+          "cells": [
+            "299",
+            "TaskID",
+            "265",
+            "1",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ],
+      "finishConditions": [],
+      "acceptActions": [
+        {
+          "id": 241,
+          "line": 172,
+          "cells": [
+            "241",
+            "Tv",
+            "3359",
+            "1",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ],
+      "finishActions": [
+        {
+          "id": 254,
+          "line": 185,
+          "cells": [
+            "254",
+            "Item",
+            "0,102,45,1,1,-1,-1,-1,-1,-1,-1",
+            "新手玉佩",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": 246,
+          "line": 177,
+          "cells": [
+            "246",
+            "Exp",
+            "20",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ]
+    }
+  ],
+  "blockingContracts": [
+    "Authoritative original Sex1/2 is absent from current schema16 named-career creation; career1/2/3 must not be used as sex.",
+    "Task263 needs exact equipped0/0/10015 from task262, not the current training weapon0/5/29; reward instance and source slot2 need new pinned multi-source policy.",
+    "Task264/265 reward2/96/1 is a package plus20XP, not a direct cloth grant; preserve complete reward without silently executing package contents.",
+    "Preserve both297 and804 TaskID263 conjuncts plus805/806 sex predicate; do not choose a branch by NPC name alone.",
+    "Root must own active/aux, completion bitmap,3359/3378, package/weapon/pendant receipts, cash and aggregate XP; do not import Adventure long IDs or old progress.",
+    "Native event-to-NPC-script evidence does not prove global_task hook admission; no new contact permission.",
+    "New fresh-only manifest/schema and startup capability required; schema16 source/equipment/creation policy must remain immutable."
+  ]
+}
