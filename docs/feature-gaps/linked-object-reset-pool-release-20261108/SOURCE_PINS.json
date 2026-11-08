@@ -1,0 +1,39 @@
+{
+  "scope": "Linked-object selected reset, intrusive unlink and segmented index release; downstream registry cleanup unresolved",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x74ad5a",
+      "end_exclusive": "0x74b022",
+      "bytes": 712,
+      "sha256": "c7e348f5cde9c5f58f683df0457a5da8dfa9fd1c24da037cc009c243ccfd7593",
+      "fde_verified": true,
+      "evidence": "../linked-object-reset-pool-release-20261108/74ad5a.asm"
+    },
+    {
+      "entry": "0x785520",
+      "end_exclusive": "0x785609",
+      "bytes": 233,
+      "sha256": "e990713c77cb6bfb19d0540e1a17ebc020057800064705700195ac896b38b12d",
+      "fde_verified": true,
+      "evidence": "../linked-object-reset-pool-release-20261108/785520.asm"
+    },
+    {
+      "entry": "0xf6132e",
+      "end_exclusive": "0xf61385",
+      "bytes": 87,
+      "sha256": "d083c14eb9c63f7a64280194024d631861773f70f7de22b4cd6ab9b5bf30d9d9",
+      "fde_verified": true,
+      "evidence": "../linked-object-reset-pool-release-20261108/f6132e.asm"
+    },
+    {
+      "entry": "0x4a2734",
+      "end_exclusive": "0x4a2745",
+      "bytes": 17,
+      "sha256": "5f96364033028853ba0094e21e567125dfb68a91bdf7c4cca962a477657bb1f1",
+      "fde_verified": true,
+      "evidence": "../linked-object-reset-pool-release-20261108/4a2734.asm"
+    }
+  ],
+  "status": "PASS"
+}
