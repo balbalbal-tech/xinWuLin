@@ -1,0 +1,12 @@
+{
+  "exit": 134,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.26,
+  "peak_group_rss_kib": 314488,
+  "peak_process_rss_kib": 165964,
+  "command": [
+    "bash",
+    "-c",
+    "source /workspace/scratch/82170c2f696a/cloud-toolchain-20261108/env.sh; dotnet run --project tests/WorldMapRouteFirstEntry/WorldMapRouteFirstEntry.csproj -c Release -m:1 /p:BuildInParallel=false /p:UseSharedCompilation=false"
+  ]
+}

@@ -27,4 +27,12 @@ var merged=C(new[]{P("far",1,1,2,100),P("near",1,2,3,1),P("a",2,3,4,0),P("b",3,4
 Check(merged.PreviewPortalRoute(1,5,null,0,0)![0].Key=="near");
 Check(C(portals.Reverse()).PreviewPortalRoute(1,4,null,0,0)![0].Key=="near");
 Check(c.PreviewPortalRoute(1,4,null,double.MaxValue,double.MaxValue)![0].Key=="far");
+// Finite coordinates must not collapse distinct entry distances after squaring.
+foreach(double scale in new[]{1e200,1e-200}){
+ var numeric=C(new[]{P("numeric-far",1,1,4,2*scale),P("numeric-near",1,2,4,scale)});
+ Check(numeric.PreviewPortalRoute(1,4,null,0,0)![0].Key=="numeric-near");
+ Check(numeric.PortalsNear(1,0,0)[0].Key=="numeric-near");
+ Check(numeric.PreviewPortalRoute(1,4,null,0,0)![0]==numeric.PortalsNear(1,0,0)[0]);
+ Check(numeric.PreviewPortalRoute(1,4)![0].Key=="numeric-far");
+}
 Console.WriteLine($"PASS {checks} checks; actual route source; no movement or admission changes");
