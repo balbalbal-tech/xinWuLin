@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 0.5,
+  "peak_group_rss_kib": 129868,
+  "peak_process_rss_kib": 127936,
+  "command": [
+    "bash",
+    "-c",
+    "python3 tests/Map518JailerSkin/check_assembly_source.py && bash tests/Map518JailerSkin/run_engine.sh /workspace/scratch/82170c2f696a/map-source-audit-20261108/tests/Map518JailerSkin/resources res://assembly_probe.gd"
+  ]
+}
