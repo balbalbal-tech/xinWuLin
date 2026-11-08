@@ -1055,3 +1055,27 @@ f60f78在旧指针非空时才释放并清头部字段；本批不扩大到任�
 该byte不是一个仅供最终返回的装饰输出，也不自动代表HP扣减成功。若在第二、第三通道之间重置，或将每条记录分别复制一个独立byte，就可能改变后续分支。这里只证明该消费者的可观察读写，尚未展开另一通道全部生产者与每条记录的业务效果。
 
 [2函数来源pin](feature-gaps/effect-record-layout-20261108/SOURCE_PINS.json) 共2481字节匹配原ELF/FDE。完整函数体保存不等于所有callee语义已恢复；未执行原GS、属性变更、效果或构建，已共享技能路线。
+
+## 第五十批：动态占用层的实际写入叶子与Ready调用点
+
+### FG-OCCPROD-001：+1170/+1570由计数操作产生，不是永久bool
+
+补取完整 [6cfab6 Add](feature-gaps/region-occupancy-producers-20261108/6cfab6.asm) 与 [6d048c Remove](feature-gaps/region-occupancy-producers-20261108/6d048c.asm)。两者先检查格x在0..15、y在0..31。mode0作用于+1170，mode1作用于+1370，mode2先作用于中心+1170，再处理+1570九格足迹；各byte按增加上限255、减少下限0分别处理，不把重复调用视为幂等。
+
+mode2中心已饱和（Add255）或为空（Remove0）时直接返回0，不触碰足迹；否则先改中心，足迹按(0,+1)、(0,-1)、(0,0)、(+1,+1)、(+1,-1)、(+1,0)、(-1,+1)、(-1,-1)、(-1,0)顺序访问。每格独立裁剪在本region范围内，独立跳过饱和/空值，没有跨邻区补写或全足迹原子预检。Add的value参数在mode0/1/2路径未使用。
+
+因此+1570不是从“这个NPC在此格”直接写1而来，也不能由当前帧空间查询临时生成后冒称原持有计数。mode3是另一种DWORD格索引路径，不在现有有限byte操作支持范围内；不能用mode0替代或把它当无效mode。
+
+### FG-OCCPROD-002：普通Ready先入成员链，再登记占格
+
+复核 [6745d6 Ready](gs-network-first-world-sync-20261013/asm/6745d6.asm) 的普通已到达路径：6746c8先调用6ceffc加入region NPC链；随后读取NPC+15C，恰为4则传mode2，否则mode0，以NPC+80/+84格坐标、+74 world和+7C region调用6cfab6，value=0。67473e返回值在此没有被测试，之后继续67477c→6dd9c4接收者注册。这不是所有NPC出生/所有登录分支的统一入口，也不是仅收到Ready就已保证上述前置成立。
+
+占格参数mode与NPC kind在这一**具体调用点**有映射，不能给全系统直接定义mode=kind。也不能先设region活动非零、把overlay清零，再用这一个调用点证明所有现存NPC已登记；完整entry/exit/移动配对仍需实际owner与来源。
+
+### FG-OCCPROD-003：复用已有叶子，但不能把观测副本当真实世界
+
+固定基线 [MovementOccupancy](../server/GS/MovementOccupancy/Recovered_MovementOccupancy.cs) 已恢复mode0/1/2有限byte操作和相同足迹顺序。其New_OwnedOccupancyState复制三层显式nullable观测；未知不是0，遇到后续未知可能已有前写，不能无条件重试或回滚。应复用这些已证运算，并让飞弹6cf71c读取同一持有层的当前结果，而不是每次重新创建一个全零或孤立快照。
+
+但现有组件本身不证明真实Ready、移动、退出均已接线；原同格Remove再Add、饱和及部分状态也不是代数可逆事务。未满足实际世界资格时，安全有限实现必须继续报告缺失，不伪造空地形/空占用。
+
+[3函数来源pin](feature-gaps/region-occupancy-producers-20261108/SOURCE_PINS.json) 共6673字节匹配原ELF/FDE；未执行原GS、Ready、占格变更或构建。原函数体和可用复用边界已共享技能路线，冻结的追击/回位代码未修改。
