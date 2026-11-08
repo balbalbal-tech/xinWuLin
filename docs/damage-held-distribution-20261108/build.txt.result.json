@@ -1,0 +1,17 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.01,
+  "peak_group_rss_kib": 299948,
+  "peak_process_rss_kib": 151448,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/DamageHeldDistribution/DamageHeldDistribution.csproj",
+    "-c",
+    "Release",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false"
+  ]
+}

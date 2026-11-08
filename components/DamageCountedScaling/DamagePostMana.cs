@@ -6,7 +6,7 @@ public sealed partial class DamageCountedScaling
     public void ContinueTo5cb2f0(object? observedOwner340, ICountedDamageTarget target)
     {
         bool bypass=EquipmentCompleted && NextBoundary==DamageAfterRandom.BypassTo5cb2f0;
-        if(Faulted||PostManaStarted||(!bypass&&!ManaCompleted))
+        if(Faulted||HeldStarted||PostManaStarted||(!bypass&&!ManaCompleted))
             throw new InvalidOperationException("Post-mana boundary not reached or already attempted.");
         PostManaStarted=true;
         try
