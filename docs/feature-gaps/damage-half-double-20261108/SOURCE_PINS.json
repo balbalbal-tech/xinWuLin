@@ -1,0 +1,39 @@
+{
+  "scope": "Sequential half/double probability gates and actual attribute producers; not final damage",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x71ef54",
+      "end_exclusive": "0x71efbf",
+      "bytes": 107,
+      "sha256": "49669bb8b8d9db6e5a3444b111803de5ec3aa5fc42440619a473d6b7a85e6881",
+      "fde_verified": true,
+      "evidence": "../damage-half-double-20261108/71ef54.asm"
+    },
+    {
+      "entry": "0x71efc0",
+      "end_exclusive": "0x71f02b",
+      "bytes": 107,
+      "sha256": "ea82fe970b6e0f26f81f516fa6862dd330d5751614c4d00280274a5fe8e28cfd",
+      "fde_verified": true,
+      "evidence": "../damage-half-double-20261108/71efc0.asm"
+    },
+    {
+      "entry": "0x72b784",
+      "end_exclusive": "0x72b7ef",
+      "bytes": 107,
+      "sha256": "7917cf383993d85e97e67a18c5c5c2999d191c9b04597a79d25d471b45ef34c7",
+      "fde_verified": true,
+      "evidence": "../damage-half-double-20261108/72b784.asm"
+    },
+    {
+      "entry": "0x5c5d52",
+      "end_exclusive": "0x5cdbf8",
+      "bytes": 32422,
+      "sha256": "32863c9ea565ce983edbc801afe8feba4b13284d6a650b0a70e98f19396410f1",
+      "fde_verified": true,
+      "evidence": "../damage-channel-entry-20261108/5c5d52.asm"
+    }
+  ],
+  "status": "PASS"
+}
