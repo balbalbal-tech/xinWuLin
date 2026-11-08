@@ -34,5 +34,5 @@ internal sealed class RebindLevelUpgradeService:IDisposable
  }
  internal void Cancel(){lock(map.Gate){ObjectDisposedException.ThrowIf(closed,this);map.WithCurrent((store,lease,journal,root)=>{CancelCore(store,lease);return true;});}}
  void CancelCore(FreshCombatQuestStore store,AggregateLease lease){if(capability is not null)store.CancelLevelUpgrade(lease);capability=null;pending=null;}
- public void Dispose(){lock(map.Gate){if(closed)return;try{Cancel();}finally{closed=true;capability=null;pending=null;}}}
+ public void Dispose(){lock(map.Gate){if(closed)return;try{if(capability is not null)Cancel();}finally{closed=true;capability=null;pending=null;}}}
 }

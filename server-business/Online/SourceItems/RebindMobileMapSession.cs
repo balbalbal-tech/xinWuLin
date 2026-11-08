@@ -24,6 +24,8 @@ internal sealed class RebindMobileMapSession:IDisposable
  internal CombatQuestSnapshot ReadCurrent(){lock(gate){ObjectDisposedException.ThrowIf(closed,this);return map.ReadCurrent();}}
  internal NewRebindGuideFrameRoute AttachTaskDispatcher(SslStream stream,NewGuide1267SourceBinding binding,G.IMonotonicClock clock)
  {lock(gate){_=ReadCurrent();return new(stream,map,catalog,binding,clock,externalReader:true);}}
+ internal RebindLevelUpgradeService AttachLevelDispatcher(SslStream stream)
+ {lock(gate){_=ReadCurrent();return new(stream,map,RebindLevelUpgradeService.IdentitySha256);}}
  internal bool Moving{get{lock(gate){_=ReadCurrent();return path.Count!=0;}}}
  internal bool RequestDestination(long revision,string rootHash,double x,double z)
  {

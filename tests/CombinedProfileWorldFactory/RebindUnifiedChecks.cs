@@ -8,12 +8,28 @@ using G=XinWuLin.GenericNewQuest;
 internal static class RebindUnifiedChecks
 {
  sealed class Clock:G.IMonotonicClock{public long Milliseconds=>Environment.TickCount64;}
- internal static async Task<(int Checks,byte[] Bytes)> Run(SslStream server,SslStream peer,NewRebindTaskTlsSelection selection,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,NewGuide1267SourceBinding binding)
+ internal static async Task<(int Checks,byte[] Bytes)> Run(SslStream server,SslStream peer,NewRebindTaskTlsSelection selection,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,NewGuide1267SourceBinding binding,bool level=false)
  {
   int checks=0;void Check(bool b,string n){if(!b)throw new Exception(n);Console.WriteLine($"UNIFIED PASS {++checks} {n}");}
-  using var stop=new CancellationTokenSource(TimeSpan.FromSeconds(15));var serving=RebindUnifiedFrameRoute.AcceptAsync(server,selection,catalog,population,binding,new Clock(),stop.Token);
-  using var client=await NewRebindUnifiedSelectedClient.OpenAsync(peer,RebindUnifiedFrameRoute.Identity(binding),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256,selection.Authorization.Result.SelectionId,()=>true,stop.Token);
+  using var stop=new CancellationTokenSource(TimeSpan.FromSeconds(15));var serving=RebindUnifiedFrameRoute.AcceptAsync(server,selection,catalog,population,binding,new Clock(),stop.Token,enableLevel:level);
+  using var client=await NewRebindUnifiedSelectedClient.OpenAsync(peer,level?RebindUnifiedFrameRoute.LevelIdentity(binding):RebindUnifiedFrameRoute.Identity(binding),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256,selection.Authorization.Result.SelectionId,()=>true,stop.Token,level?RebindLevelFrameHandler.IdentitySha256:null);
   using var route=await serving;var world=selection.Game.WorldSave;var initial=world.Aggregate.Read();Check(client.Current.RootSha256==initial.AggregateSha256,"both_ready_handlers_share_actual_map_root");
+  if(level)
+  {
+   var beforeLevel=world.Aggregate.ReadCommittedBytes();var observed=client.Current;
+   bool noIntent=false;try{await client.LevelAsync(observed,NewRebindLevelOperation.Confirm,stop.Token);}catch(NewRebindUnifiedSelectedClient.InvalidIntentException){noIntent=true;}
+   Check(noIntent&&ReferenceEquals(observed,client.Current),"level_confirm_without_prepare_sends_nothing");
+   var preparing=route.ProcessNextAsync(stop.Token);var prep=client.LevelAsync(observed,NewRebindLevelOperation.Prepare,stop.Token);var queuedLevel=client.LevelAsync(observed,NewRebindLevelOperation.Cancel,stop.Token);
+   var rejectedLevel=await prep;Check(await preparing&&rejectedLevel.Code==NewRebindLevelCode.Rejected&&rejectedLevel.Level==1,"fresh_level_cannot_prepare_without_earned_experience");
+   bool staleLevel=false;try{await queuedLevel;}catch(NewRebindUnifiedSelectedClient.StaleIntentException){staleLevel=true;}
+   Check(staleLevel,"queued_old_level_observation_sends_nothing");
+   var cancelling=route.ProcessNextAsync(stop.Token);var cancelledLevel=await client.LevelAsync(client.Current,NewRebindLevelOperation.Cancel,stop.Token);
+   Check(await cancelling&&cancelledLevel.Code==NewRebindLevelCode.Cancelled&&world.Aggregate.ReadCommittedBytes().SequenceEqual(beforeLevel),"level_cancel_and_denial_preserve_exact_root");
+   var sample=new NewRebindLevelRequest(1,NewRebindLevelProtocol.Mode,rejectedLevel.Identity,rejectedLevel.Nonce,1,NewRebindLevelOperation.Prepare,observed.StoreRevision,observed.RootSha256,"");
+   var encodedLevel=NewRebindLevelProtocol.Encode(sample);Check(NewRebindLevelProtocol.DecodeRequest(encodedLevel)==sample,"level_request_canonical_roundtrip");
+   bool unknownField=false;try{NewRebindLevelProtocol.DecodeRequest(System.Text.Encoding.UTF8.GetBytes(System.Text.Encoding.UTF8.GetString(encodedLevel)[..^1]+",\"Experience\":999}"));}catch(System.Text.Json.JsonException){unknownField=true;}catch(InvalidDataException){unknownField=true;}
+   Check(unknownField,"level_client_experience_field_rejected");
+  }
   var pending=route.ProcessNextAsync(stop.Token);bool duplicate=false;try{await route.ProcessNextAsync(stop.Token);}catch(InvalidOperationException){duplicate=true;}Check(duplicate,"one_outer_reader_rejects_second_receive");
   var state=await client.TaskAsync(client.Current,NewRebindGuideOperation.InspectTasks,0,stop.Token);Check(await pending&&state.Code==NewRebindGuideCode.TaskState&&state.Tasks!.All(t=>t.Phase==NewRebindGuidePhase.NotStarted),"same_owner_task_inspection_has_no_accept_permission");
   var position=world.Position;var points=catalog.FindAuthoritativePath(position.ClientMapId,position.X,position.Z,position.X+3,position.Z)??throw new Exception("source_path");var target=points[^1];

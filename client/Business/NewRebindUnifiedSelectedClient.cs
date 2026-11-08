@@ -5,7 +5,7 @@ using Jianxia2.Shared.ConfiguredWorld;
 namespace Jianxia2.Client.Business;
 // One receive gate for both negotiated handlers. This first client slice only
 // exposes explicit v7 actions and movement; it never automatically ACKs or rewards.
-internal sealed class NewRebindUnifiedSelectedClient:IDisposable
+internal sealed partial class NewRebindUnifiedSelectedClient:IDisposable
 {
  const string MovementMode="NEW-rebind-explicit-source-movement-v1";
  const int TaskVersion=7;
@@ -15,16 +15,16 @@ internal sealed class NewRebindUnifiedSelectedClient:IDisposable
  readonly string taskIdentity,taskNonce,moveIdentity,moveNonce;readonly NewRebindMovementState scope;Observation current;long sequence,worldRevision;int closed;NewRebindGuidePage[] pages=[];
  NewRebindUnifiedSelectedClient(SslStream stream,Func<bool> active,NewRebindGuideReply task,NewRebindMovementReply move)
  {this.stream=stream;this.active=active;taskIdentity=task.SessionIdentity;taskNonce=task.Nonce;moveIdentity=move.Identity;moveNonce=move.Nonce;scope=move.State!;worldRevision=scope.WorldRevision;current=new(this,0,scope.StoreRevision,scope.RootSha256);}
- internal static async Task<NewRebindUnifiedSelectedClient> OpenAsync(SslStream stream,string unifiedIdentity,string taskIdentity,string movementIdentity,string selectionId,Func<bool> active,CancellationToken stop)
+ internal static async Task<NewRebindUnifiedSelectedClient> OpenAsync(SslStream stream,string unifiedIdentity,string taskIdentity,string movementIdentity,string selectionId,Func<bool> active,CancellationToken stop,string? levelIdentity=null)
  {
   ArgumentNullException.ThrowIfNull(active);lock(readers){if(readers.TryGetValue(stream,out _))throw new InvalidOperationException("unified_client_reader_claimed");readers.Add(stream,new());}
   try
   {
    if(!stream.IsAuthenticated||!stream.IsEncrypted||stream.IsServer||!active())throw new InvalidOperationException("unified_tls_owner");
-   using var deadline=Deadline(stop);await FrameCodec.WriteAsync(stream,NewRebindUnifiedProtocol.Join,NewRebindUnifiedProtocol.Encode(new(1,NewRebindUnifiedProtocol.Mode,unifiedIdentity,selectionId)),deadline.Token);
+   using var deadline=Deadline(stop);await FrameCodec.WriteAsync(stream,levelIdentity is null?NewRebindUnifiedProtocol.Join:NewRebindUnifiedProtocol.LevelJoin,NewRebindUnifiedProtocol.Encode(new(1,levelIdentity is null?NewRebindUnifiedProtocol.Mode:NewRebindUnifiedProtocol.LevelMode,unifiedIdentity,selectionId)),deadline.Token);
    var first=await FrameCodec.ReadAsync(stream,deadline.Token);if(first?.Opcode!=NewRebindGuideProtocol.ReplyOpcode)throw new InvalidDataException("unified_task_ready");var task=NewRebindGuideProtocol.DecodeReply(first.Payload);
    var second=await FrameCodec.ReadAsync(stream,deadline.Token);if(second?.Opcode!=NewRebindMovementProtocol.Reply)throw new InvalidDataException("unified_movement_ready");var move=NewRebindMovementProtocol.DecodeReply(second.Payload);
-   if(!active()||task.Version!=TaskVersion||task.Mode!=TaskMode||task.SessionIdentity!=taskIdentity||task.Code!=NewRebindGuideCode.Ready||task.RequestId!=0||move.Version!=1||move.Mode!=MovementMode||move.Identity!=movementIdentity||move.Code!=NewRebindMovementCode.Ready||move.RequestId!=0||task.StoreRevision!=move.State!.StoreRevision||task.RootSha256!=move.State.RootSha256)throw new InvalidDataException("unified_ready_scope");return new(stream,active,task,move);
+   if(!active()||task.Version!=TaskVersion||task.Mode!=TaskMode||task.SessionIdentity!=taskIdentity||task.Code!=NewRebindGuideCode.Ready||task.RequestId!=0||move.Version!=1||move.Mode!=MovementMode||move.Identity!=movementIdentity||move.Code!=NewRebindMovementCode.Ready||move.RequestId!=0||task.StoreRevision!=move.State!.StoreRevision||task.RootSha256!=move.State.RootSha256)throw new InvalidDataException("unified_ready_scope");var result=new NewRebindUnifiedSelectedClient(stream,active,task,move);if(levelIdentity is not null)await result.ReadLevelReady(levelIdentity,deadline.Token);return result;
   }
   catch{stream.Dispose();throw;}
  }
