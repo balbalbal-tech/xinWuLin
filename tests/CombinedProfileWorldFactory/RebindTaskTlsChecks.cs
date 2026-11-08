@@ -19,7 +19,7 @@ internal static class RebindTaskTlsChecks
   using var rsa=RSA.Create(2048);var cr=new CertificateRequest("CN=localhost",rsa,HashAlgorithmName.SHA256,RSASignaturePadding.Pkcs1);
   using var certificate=cr.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-1),DateTimeOffset.UtcNow.AddMinutes(5));byte[] pin=certificate.GetCertHash(HashAlgorithmName.SHA256);
   using var stop=new CancellationTokenSource(TimeSpan.FromSeconds(40));
-  foreach(string scenario in new[]{"normal","wrong-credential","wrong-intent","readonly-opcode","join","join-wrong-id","join-wrong-identity","join-channel","join-channel-bad-identity","join-channel-bad-nonce","join-channel-client","join-channel-old-v1"})
+  foreach(string scenario in new[]{"movement-service","normal","wrong-credential","wrong-intent","readonly-opcode","join","join-wrong-id","join-wrong-identity","join-channel","join-channel-bad-identity","join-channel-bad-nonce","join-channel-client","join-channel-old-v1"})
   {
    using var directory=NewOrdinaryCharacterDirectory.CreateFresh(Path.Combine(parent,scenario),factory,credential);
    using var listener=new TcpListener(IPAddress.Loopback,0);listener.Start();using var client=new TcpClient();var accepting=listener.AcceptTcpClientAsync(stop.Token);
@@ -53,6 +53,8 @@ internal static class RebindTaskTlsChecks
    Check(selectedReply.Accepted&&selection is not null&&selection.Game.WorldSave.Aggregate.IsCombinedGuideRebindProfile,"actual18_selected_independent_factory");
    var world=selection!.Game.WorldSave;var original=world.Aggregate.ReadCommittedBytes();
    Check(world.OwnerLease is null,"selection_alone_not_store_authorization");
+   if(scenario=="movement-service")
+   {checks+=await RebindMovementChecks.Run(stream,peer,selection,catalog,population);var movedBytes=world.Aggregate.ReadCommittedBytes();selection.Dispose();using var cold=factory.Open(Path.Combine(parent,scenario,"characters",listing.Listing.Rows[0].SlotId),factory.CreatePolicy("任务角色",3));Check(cold.WorldSave.Aggregate.ReadCommittedBytes().SequenceEqual(movedBytes),"actual_mobile_world_cold_open_exact_bytes");continue;}
    if(scenario.StartsWith("join",StringComparison.Ordinal))
    {
     var before=world.Aggregate.Read();var stored=world.Position;
