@@ -338,3 +338,27 @@
 [共享协议](../shared/Protocol.cs) 使用NEW1252及LootId，而 [UnityRuntime](../server/UnityRuntime.cs) 对Op.Pickup明确返回native_item_effect_host_unavailable。因此旧NEW分支、原381请求和普通入口的具体任务掉落须分别查证。关闭差距须以目标模式验证竞争拾取、防重复、过期边界、背包满和保存失败，不用单次击杀或原表查询代替物品入包验收。
 
 本批 [掉落静态证据](feature-gaps/loot-boundaries-20261108.json) 核验3份原客户端blob、381请求布局、归属/模型字段和当前查询/投影限制。未击杀、拾取、生成物品、运行GS或GUI。
+
+## 第十四批：施法身份与冷却储能
+
+服务技能/战斗后续移植，仅补来源对照，不改其代码或冻结候选。原版查询组件存在不等于已接Host/AI，更不能登记为可玩技能。
+
+### FG-CAST-001：技能ID、请求序号和施法实例不可混用
+
+原 [GameSession.SendSpellCast](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L574-L596) 先FlushAllPathFrags，再发送187：spellID、spellSN、targetGuid、tgtEffPos、SpeedSyncInst及真实位置/方向。中断189则只写ulong spellInstGuid。请求序号、技能ID、目标GUID与已接受施法实例是不同身份，不能以技能ID直接填中断实例，也不能忽略移动上下文。
+
+[当前有限消费者](../client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs) 对188的SpellSerial、Error、InstanceId作关联检查；这个有限客户端入口不是任意原技能已获准的证明。关闭条件须对每个接入技能完整验证请求→接受/拒绝→实例→中断/结束生命周期、旧消息和移动同步，不凭动画播放或配置命中标记原技能恢复。
+
+### FG-CD-001：原客户端冷却包含储能与修正，不是单一截止时间
+
+原 [SpellCooldownInfo](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellCooldownInfo.cs) 读取RecoveryTime、StorageMax、已过时间、MoreCount、CDTime/CDPctTime及ExtraMax/ExtraRecover。Load按本地realtimeSinceStartup毫秒值重建StartTime，负已过时间使用哨兵；Flush按恢复周期增加MoreCount，并限制储能上限。MoreCount达到1时GetRemainder可为0，不能因此推断储能已满。
+
+该客户端恢复时间计算还读取Hero属性14和13，加入百分比/固定修正并夹到非负；最大储能至少1。这些是客户端算法事实，不证明原GS对应属性含义、服务端时钟或重启持久化规则。关闭条件应补原198/199数据来源、各冷却类别、储能消费与恢复权威，再设计逐技能和跨类别测试，不能用统一固定秒数冒充原机制。
+
+### FG-CD-002：两套原客户端冷却容器与NEW冷却须分别追踪
+
+原 [CoolDownMgr](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CoolDownMgr.cs) 同时保留旧m_mapSpell/m_mapItem/category/global容器与三份m_cooldownMap。AddCoolDownFast方法为空；ClearAllCoolDown清的是旧容器，函数体未清m_cooldownMap。这里不直接定性为原游戏缺陷，也不推断其他生命周期没有清理，只提示移植时须核对实际调用链，不能因方法叫ClearAll就假定所有冷却已清空。
+
+当前 [练习冷却说明](mobile-combat-cooldown/README.md) 明确是NEW共享冷却，未恢复原198/199、加速或储能；[七技能来源边界](mobile-blade-cooldown/SOURCE_BOUNDARY.md) 与 [Host政策](mobile-blade-cooldown/HOST.md) 明确1500–8000毫秒是NEW测试分档，原CastInterval时间单位未由该证据确定，取消保留截止时间、MP消耗与冷重启UTC政策也有独立定义。不能把原客户端毫秒计算套到GS CastInterval作未经证明的转换，也不能因修好HUD倒计时就宣称原储能机制完成。
+
+本批 [施法/冷却静态证据](feature-gaps/cast-cooldown-boundaries-20261108.json) 核验3份来源blob、187/189布局、储能修正字段、空快速入口及ClearAll范围，并核对当前有限消费者与NEW声明。未施法、中断、操纵时钟、编译或执行GS/GUI。
