@@ -9,10 +9,10 @@ namespace Jianxia2.BusinessHost.SourceItems;
 internal sealed class RebindMapEntrySession:IDisposable
 {
  internal static string IdentitySha256=>G.Policy.Hash(new{Version=1,Mode="NEW-rebind-task-map-entry-v1",Root=RebindExecutionSessionIdentity.IdentitySha256,Entry="stored-spawn-next-epoch-next-revision",Lifetime="same-connection-map-epoch-life",Capabilities="map-lifecycle-only"});
- readonly object gate;readonly NewConfiguredManualLevelWorldSave save;readonly NewConfiguredManualLevelCombatSession combat;
+ readonly Stream transport;readonly object gate;readonly NewConfiguredManualLevelWorldSave save;readonly NewConfiguredManualLevelCombatSession combat;
  readonly Func<NewConfiguredWorldPosition> position;readonly Func<bool> active;readonly string character;readonly long connection,epoch,life;readonly uint map;bool closed;
- RebindMapEntrySession(object gate,NewConfiguredManualLevelWorldSave save,NewConfiguredManualLevelCombatSession combat,Func<NewConfiguredWorldPosition> position,Func<bool> active)
- {this.gate=gate;this.save=save;this.combat=combat;this.position=position;this.active=active;var root=save.Aggregate.Read();character=root.CharacterId;connection=root.ConnectionGeneration;epoch=root.Position.MapEpoch;map=checked((uint)root.Position.MapId);life=root.PlayerLife!.LifeSequence;}
+ RebindMapEntrySession(Stream transport,object gate,NewConfiguredManualLevelWorldSave save,NewConfiguredManualLevelCombatSession combat,Func<NewConfiguredWorldPosition> position,Func<bool> active)
+ {this.transport=transport;this.gate=gate;this.save=save;this.combat=combat;this.position=position;this.active=active;var root=save.Aggregate.Read();character=root.CharacterId;connection=root.ConnectionGeneration;epoch=root.Position.MapEpoch;map=checked((uint)root.Position.MapId);life=root.PlayerLife!.LifeSequence;}
  internal static RebindMapEntrySession Enter(Stream transport,NewConfiguredManualLevelWorldSave save,NewOrdinaryCharacterSelectionAuthorization authorization,string selectionId,string expectedIdentity,object gate,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,Func<NewConfiguredWorldPosition> position,Func<bool> active)
  {
   ArgumentNullException.ThrowIfNull(transport);ArgumentNullException.ThrowIfNull(save);ArgumentNullException.ThrowIfNull(authorization);ArgumentNullException.ThrowIfNull(gate);ArgumentNullException.ThrowIfNull(catalog);ArgumentNullException.ThrowIfNull(population);ArgumentNullException.ThrowIfNull(position);ArgumentNullException.ThrowIfNull(active);
@@ -26,7 +26,7 @@ internal sealed class RebindMapEntrySession:IDisposable
    // From here failures can follow a durable entry. Caller must report Unknown
    // and cold reopen, never retry Join or fabricate rollback on this stream.
    var combat=new NewConfiguredManualLevelCombatSession(gate,save,catalog,population,position,entry);
-   try{var session=new RebindMapEntrySession(gate,save,combat,position,active);_=session.ReadCurrent();return session;}
+   try{var session=new RebindMapEntrySession(transport,gate,save,combat,position,active);_=session.ReadCurrent();return session;}
    catch{combat.Dispose();throw;}
   }
  }
@@ -44,6 +44,7 @@ internal sealed class RebindMapEntrySession:IDisposable
    catch{Dispose();throw;}
   }
  }
+ internal void RequireTransport(Stream actual){lock(gate){_=ReadCurrent();if(!ReferenceEquals(actual,transport))throw new InvalidOperationException("rebind_map_transport");}}
  internal object Gate=>gate;
  internal bool IsFaulted=>save.IsFaulted;
  internal T WithCurrent<T>(Func<FreshCombatQuestStore,AggregateLease,MapJournal,CombatQuestSnapshot,T> action)
