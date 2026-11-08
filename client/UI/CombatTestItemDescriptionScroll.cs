@@ -45,18 +45,9 @@ public partial class CombatTestItemDescriptionScroll : ScrollContainer
         if (key.IsAction("ui_accept", exactMatch: true)) { AcceptEvent(); return; }
         if (!key.Pressed) return;
         var bar = GetVScrollBar();
-        double last = Math.Max(0, bar.MaxValue - bar.Page);
-        double page = Math.Max(1, bar.Page - 24);
-        double? next = key.Keycode switch
-        {
-            Key.Pagedown => bar.Value + page,
-            Key.Pageup => bar.Value - page,
-            Key.Home => 0,
-            Key.End => last,
-            _ => null
-        };
-        if (next is null) return;
-        bar.Value = Math.Clamp(next.Value, 0, last);
+        if (!CombatTestItemDescriptionNavigation.Handles(key.Keycode)) return;
+        double? target = CombatTestItemDescriptionNavigation.Target(key.Keycode, bar.Value, bar.MaxValue, bar.Page);
+        if (target is { } next) bar.Value = next;
         AcceptEvent(); // Boundaries do not forward navigation to the world.
     }
     public override void _Process(double delta) => UpdateBounds();
@@ -88,5 +79,28 @@ public partial class CombatTestItemDescriptionScroll : ScrollContainer
             if (child is Button button) yield return button;
             foreach (var nested in Buttons(child)) yield return nested;
         }
+    }
+}
+
+// NEW read-only keyboard movement for the original description viewport.
+// No native Godot object is needed to check its bounded numerical behavior.
+internal static class CombatTestItemDescriptionNavigation
+{
+    internal static bool Handles(Key key)=>key is Key.Up or Key.Down or Key.Pageup or Key.Pagedown or Key.Home or Key.End;
+    internal static double? Target(Key key,double current,double maximum,double visible)
+    {
+        if(!Handles(key)||!double.IsFinite(current)||!double.IsFinite(maximum)||!double.IsFinite(visible)||maximum<0||visible<0)return null;
+        double last=Math.Max(0,maximum-visible),page=Math.Max(1,visible-24);
+        double next=key switch
+        {
+            Key.Up=>current-24,
+            Key.Down=>current+24,
+            Key.Pageup=>current-page,
+            Key.Pagedown=>current+page,
+            Key.Home=>0,
+            Key.End=>last,
+            _=>current
+        };
+        return Math.Clamp(next,0,last);
     }
 }
