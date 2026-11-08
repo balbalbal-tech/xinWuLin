@@ -8,7 +8,7 @@ class O:IDamageRawSource {
 class Program {
  static int n;static void Check(bool b){n++;if(!b)throw new Exception("check "+n);}
  static void Main(){var o=new O{Hp=10,Mana=20};
- int Run(int h=10,bool associated=true,int m=20,int result=1)=>BluePeriodicResources.ConsumeReached69f1db(o,h,associated,m,result);
+ int Run(int h=10,bool associated=true,int m=20,int result=1)=>BluePeriodicResources.ConsumeAtCostGateWithoutConversion(o,h,associated,m,result);
  Check(Run()==1&&o.Hp==0&&o.Mana==0);Check(string.Join(",",o.Log)=="r2,w2:-10:1,r15,w15:-20:1");
  o.Log.Clear();o.Hp=2;o.Mana=3;Check(Run()==0&&o.Hp==1&&o.Mana==0);Check(string.Join(",",o.Log)=="r2,w2:1:0,r15,w15:0:0");
  o.Hp=2;o.Mana=30;Check(Run()==0&&o.Mana==10); // HP failure does not skip mana
@@ -18,5 +18,8 @@ class Program {
  o.Hp=20;o.Mana=0;o.AfterWrite=id=>{if(id==2)o.Mana=99;};Check(Run()==1&&o.Mana==79); // read after HP writer
  o.AfterWrite=id=>{if(id==2)throw new InvalidOperationException();};o.Hp=20;o.Mana=20;o.Log.Clear();bool fault=false;try{Run();}catch(InvalidOperationException){fault=true;}Check(fault&&o.Hp==10&&o.Mana==20&&!o.Log.Contains("r15"));
  o.AfterWrite=null;o.Hp=int.MaxValue;o.Mana=int.MaxValue;Check(Run(int.MaxValue,true,int.MaxValue)==1&&o.Hp==0&&o.Mana==0);
+ o.Hp=10;o.Mana=20;o.Log.Clear();Check(BluePeriodicResources.ConsumeReached69f1db(o,-5,true,2,1)==1&&o.Hp==15&&o.Mana==18);
+ Check(string.Join(",",o.Log)=="r2,w2:5:1,r15,w15:-2:1");
+ o.Log.Clear();Check(BluePeriodicResources.ConsumeReached69f1db(o,0,false,0,1)==1&&o.Log.SequenceEqual(new[]{"r2","w2:0:1"}));
  Console.WriteLine($"PASS {n} checks; reached processed-cost mutation only, no full skill-cost or Host claim");}
 }

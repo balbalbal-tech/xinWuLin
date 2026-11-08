@@ -13,6 +13,6 @@ public static class BluePeriodicHpCost
         int percentagePart=firstMaximum>10000?unchecked((secondMaximum/100)*0):unchecked(secondMaximum*0)/100;
         cost=unchecked(cost+percentagePart);
         if(cost>0)cost=unchecked(cost+unchecked(owner.ReadAttribute(0x35)*cost)/100);
-        return BluePeriodicResources.ConsumeReached69f1db(owner,cost,false,0,priorResult);
+        return BluePeriodicResources.ConsumeAtCostGateWithoutConversion(owner,cost,false,0,priorResult);
     }
 }

@@ -7,3 +7,5 @@ The same owner then enters the existing actual HP consumption segment. The expli
 Tests use mutable explicit owner fixtures and synthetic selector outputs. They demonstrate source-order arithmetic and actual writer invocation within that domain, not live NPC configuration, full cost admission, damage or Host integration. No frozen files were modified.
 
 Validation: 16 checks passed,3.01seconds,exit0; unchanged120-second/1024MiB/768MiB guard not triggered.
+
+Gate correction regression: this explicit null-associated domain now calls ConsumeAtCostGateWithoutConversion. Its original positive gate is unchanged; it must not be reused for the post-conversion reached69f1db entry.16checks pass after the API distinction.
