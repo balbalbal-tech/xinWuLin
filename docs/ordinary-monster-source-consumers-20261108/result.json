@@ -1,0 +1,1058 @@
+{
+  "kind": "static_source_consumer_matrix_not_original_ai_admission",
+  "commit": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+  "passed": true,
+  "checks": {
+    "hash:config/new-configured-world/all31-monster-registry.v1.json": true,
+    "hash:server-business/All31MonsterRegistry/config/source-support.json": true,
+    "hash:server-business/All31MonsterRegistry/src/Contracts.cs": true,
+    "hash:server-business/All31MonsterRegistry/tools/generate.py": true,
+    "hash:server-business/All31Combat/core/CombatMapRegistry.cs": true,
+    "hash:server-business/All31Combat/core/WorldCombatCore.cs": true,
+    "hash:server-business/Online/OrdinaryReaction/source-reaction-capabilities.v1.json": true,
+    "hash:server-business/Online/OrdinaryReaction/NewConfiguredOrdinaryReactionSource.cs": true,
+    "hash:server-business/Online/OrdinaryReaction/NewConfiguredOrdinaryProximityPolicy.cs": true,
+    "hash:server-business/Online/OrdinaryReaction/ordinary-retaliation-policy.v1.json": true,
+    "hash:server-business/Online/New_ConfiguredManualLevelCombatSession.Proximity.cs": true,
+    "hash:server-business/Online/New_ConfiguredOrdinaryChasePolicy.cs": true,
+    "hash:docs/qa/ORDINARY_REACTION_20261029.md": true,
+    "prototype_identity_matches_source_support": true,
+    "outcombat_flag_matches_source": true,
+    "bounded_counts": true,
+    "reaction_speed_matches_retained_source": true,
+    "all_eligible_source_run_speed_one": true,
+    "outcombat_false_not_no_respawn": true,
+    "pilot_source_sense_zero": true,
+    "source_ai_fields_not_in_runtime_row": true,
+    "generator_omits_ai_script_and_sense": true,
+    "rows.Where(x=>x.SourceJoinCombat&&!x.SourceUndead)": true,
+    "!s.KeepDirection&&!s.StaticBody&&s.RunSpeed>0": true,
+    "Map=3,Prototype=1183,Model=4058": true,
+    "Detection=6": true,
+    "NewConfiguredOrdinaryReactionSource.Eligible(t.Identity)": true,
+    "target.Hp<=0&&target.Identity.Respawn": true,
+    "Speed=2,StopRange=1.2,Leash=12": true,
+    "do not interpret Unity aiScriptId as a PC GS policy number": true
+  },
+  "eligibility_reason_counts": {
+    "eligible": 6005,
+    "readonly_combat_admission": 9,
+    "keep_direction": 83
+  },
+  "source_prototypes": [
+    {
+      "prototype": 1073,
+      "ai_script_id_raw": 39,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 0.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 60000,
+      "max_respawn_raw": 60000,
+      "outcombat_flag": false,
+      "source_rows": 1
+    },
+    {
+      "prototype": 1074,
+      "ai_script_id_raw": 40,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 0.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 60000,
+      "max_respawn_raw": 60000,
+      "outcombat_flag": false,
+      "source_rows": 1
+    },
+    {
+      "prototype": 1075,
+      "ai_script_id_raw": 70,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 0.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 60000,
+      "max_respawn_raw": 60000,
+      "outcombat_flag": false,
+      "source_rows": 1
+    },
+    {
+      "prototype": 1076,
+      "ai_script_id_raw": 37,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 60000,
+      "max_respawn_raw": 60000,
+      "outcombat_flag": false,
+      "source_rows": 1
+    },
+    {
+      "prototype": 1077,
+      "ai_script_id_raw": 38,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 60000,
+      "max_respawn_raw": 60000,
+      "outcombat_flag": false,
+      "source_rows": 1
+    },
+    {
+      "prototype": 1078,
+      "ai_script_id_raw": 41,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 0.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 60000,
+      "max_respawn_raw": 60000,
+      "outcombat_flag": false,
+      "source_rows": 1
+    },
+    {
+      "prototype": 1079,
+      "ai_script_id_raw": 42,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 0.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 60000,
+      "max_respawn_raw": 60000,
+      "outcombat_flag": false,
+      "source_rows": 1
+    },
+    {
+      "prototype": 1080,
+      "ai_script_id_raw": 43,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 0.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 60000,
+      "max_respawn_raw": 60000,
+      "outcombat_flag": false,
+      "source_rows": 1
+    },
+    {
+      "prototype": 1087,
+      "ai_script_id_raw": 448,
+      "sense_radius_raw": 0.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 210
+    },
+    {
+      "prototype": 1180,
+      "ai_script_id_raw": 455,
+      "sense_radius_raw": 0.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 207
+    },
+    {
+      "prototype": 1181,
+      "ai_script_id_raw": 456,
+      "sense_radius_raw": 0.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 215
+    },
+    {
+      "prototype": 1182,
+      "ai_script_id_raw": 0,
+      "sense_radius_raw": 0.0,
+      "run_speed_raw": 0.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 0,
+      "max_respawn_raw": 0,
+      "outcombat_flag": true,
+      "source_rows": 24
+    },
+    {
+      "prototype": 1183,
+      "ai_script_id_raw": 457,
+      "sense_radius_raw": 0.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 2000,
+      "max_respawn_raw": 2000,
+      "outcombat_flag": true,
+      "source_rows": 163
+    },
+    {
+      "prototype": 1184,
+      "ai_script_id_raw": 458,
+      "sense_radius_raw": 0.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 2000,
+      "max_respawn_raw": 2000,
+      "outcombat_flag": true,
+      "source_rows": 214
+    },
+    {
+      "prototype": 1185,
+      "ai_script_id_raw": 459,
+      "sense_radius_raw": 0.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 575
+    },
+    {
+      "prototype": 1186,
+      "ai_script_id_raw": 460,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 60000,
+      "max_respawn_raw": 60000,
+      "outcombat_flag": false,
+      "source_rows": 1
+    },
+    {
+      "prototype": 1187,
+      "ai_script_id_raw": 461,
+      "sense_radius_raw": 0.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 45
+    },
+    {
+      "prototype": 1193,
+      "ai_script_id_raw": 462,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 43
+    },
+    {
+      "prototype": 1194,
+      "ai_script_id_raw": 463,
+      "sense_radius_raw": 0.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 36
+    },
+    {
+      "prototype": 1195,
+      "ai_script_id_raw": 464,
+      "sense_radius_raw": 0.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 271
+    },
+    {
+      "prototype": 1196,
+      "ai_script_id_raw": 465,
+      "sense_radius_raw": 0.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 122
+    },
+    {
+      "prototype": 1212,
+      "ai_script_id_raw": 467,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 280
+    },
+    {
+      "prototype": 1214,
+      "ai_script_id_raw": 469,
+      "sense_radius_raw": 0.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 536
+    },
+    {
+      "prototype": 1235,
+      "ai_script_id_raw": 477,
+      "sense_radius_raw": 0.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 154
+    },
+    {
+      "prototype": 1236,
+      "ai_script_id_raw": 478,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 824
+    },
+    {
+      "prototype": 1258,
+      "ai_script_id_raw": 0,
+      "sense_radius_raw": 0.0,
+      "run_speed_raw": 0.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 0,
+      "max_respawn_raw": 0,
+      "outcombat_flag": true,
+      "source_rows": 4
+    },
+    {
+      "prototype": 1261,
+      "ai_script_id_raw": 0,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 0.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 0,
+      "max_respawn_raw": 0,
+      "outcombat_flag": true,
+      "source_rows": 7
+    },
+    {
+      "prototype": 1262,
+      "ai_script_id_raw": 0,
+      "sense_radius_raw": 0.0,
+      "run_speed_raw": 0.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 0,
+      "max_respawn_raw": 0,
+      "outcombat_flag": true,
+      "source_rows": 5
+    },
+    {
+      "prototype": 1263,
+      "ai_script_id_raw": 479,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 60000,
+      "max_respawn_raw": 60000,
+      "outcombat_flag": false,
+      "source_rows": 1
+    },
+    {
+      "prototype": 1303,
+      "ai_script_id_raw": 499,
+      "sense_radius_raw": 0.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 135
+    },
+    {
+      "prototype": 1944,
+      "ai_script_id_raw": 507,
+      "sense_radius_raw": 0.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 1
+    },
+    {
+      "prototype": 1945,
+      "ai_script_id_raw": 508,
+      "sense_radius_raw": 0.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 113
+    },
+    {
+      "prototype": 1946,
+      "ai_script_id_raw": 509,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 93
+    },
+    {
+      "prototype": 1947,
+      "ai_script_id_raw": 510,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 392
+    },
+    {
+      "prototype": 1948,
+      "ai_script_id_raw": 511,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 288
+    },
+    {
+      "prototype": 1949,
+      "ai_script_id_raw": 512,
+      "sense_radius_raw": 0.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 1
+    },
+    {
+      "prototype": 1950,
+      "ai_script_id_raw": 513,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 1
+    },
+    {
+      "prototype": 1951,
+      "ai_script_id_raw": 514,
+      "sense_radius_raw": 0.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 150
+    },
+    {
+      "prototype": 1952,
+      "ai_script_id_raw": 515,
+      "sense_radius_raw": 0.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 150
+    },
+    {
+      "prototype": 1953,
+      "ai_script_id_raw": 516,
+      "sense_radius_raw": 0.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 113
+    },
+    {
+      "prototype": 1954,
+      "ai_script_id_raw": 517,
+      "sense_radius_raw": 0.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 97
+    },
+    {
+      "prototype": 1958,
+      "ai_script_id_raw": 0,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 0.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 60000,
+      "max_respawn_raw": 60000,
+      "outcombat_flag": false,
+      "source_rows": 43
+    },
+    {
+      "prototype": 1962,
+      "ai_script_id_raw": 523,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 55
+    },
+    {
+      "prototype": 1963,
+      "ai_script_id_raw": 524,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 70
+    },
+    {
+      "prototype": 2006,
+      "ai_script_id_raw": 567,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 1
+    },
+    {
+      "prototype": 2007,
+      "ai_script_id_raw": 568,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 13
+    },
+    {
+      "prototype": 2008,
+      "ai_script_id_raw": 569,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 11
+    },
+    {
+      "prototype": 2009,
+      "ai_script_id_raw": 570,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 30
+    },
+    {
+      "prototype": 2044,
+      "ai_script_id_raw": 605,
+      "sense_radius_raw": 0.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 1
+    },
+    {
+      "prototype": 2045,
+      "ai_script_id_raw": 606,
+      "sense_radius_raw": 0.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 1
+    },
+    {
+      "prototype": 2094,
+      "ai_script_id_raw": 653,
+      "sense_radius_raw": 0.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 38
+    },
+    {
+      "prototype": 2136,
+      "ai_script_id_raw": 695,
+      "sense_radius_raw": 0.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 10
+    },
+    {
+      "prototype": 2173,
+      "ai_script_id_raw": 732,
+      "sense_radius_raw": 0.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 1
+    },
+    {
+      "prototype": 2174,
+      "ai_script_id_raw": 733,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 50
+    },
+    {
+      "prototype": 2262,
+      "ai_script_id_raw": 817,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 61
+    },
+    {
+      "prototype": 2263,
+      "ai_script_id_raw": 818,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 53
+    },
+    {
+      "prototype": 2264,
+      "ai_script_id_raw": 819,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 38
+    },
+    {
+      "prototype": 2265,
+      "ai_script_id_raw": 820,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 46
+    },
+    {
+      "prototype": 2266,
+      "ai_script_id_raw": 821,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 31
+    },
+    {
+      "prototype": 2267,
+      "ai_script_id_raw": 822,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 25
+    },
+    {
+      "prototype": 2268,
+      "ai_script_id_raw": 823,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 22
+    },
+    {
+      "prototype": 2269,
+      "ai_script_id_raw": 824,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 6000,
+      "max_respawn_raw": 6000,
+      "outcombat_flag": true,
+      "source_rows": 16
+    },
+    {
+      "prototype": 2500,
+      "ai_script_id_raw": 952,
+      "sense_radius_raw": 6.0,
+      "run_speed_raw": 1.0,
+      "combat_radius_raw": 12.0,
+      "min_respawn_raw": 60000,
+      "max_respawn_raw": 60000,
+      "outcombat_flag": false,
+      "source_rows": 1
+    },
+    {
+      "prototype": 4316,
+      "ai_script_id_raw": 448,
+      "sense_radius_raw": 0.0,
+      "run_speed_raw": 0.0,
+      "combat_radius_raw": 0.0,
+      "min_respawn_raw": 60000,
+      "max_respawn_raw": 60000,
+      "outcombat_flag": false,
+      "source_rows": 1
+    }
+  ],
+  "outcombat_false_rows": [
+    {
+      "entity": 100013673,
+      "map": 3,
+      "prototype": 1186,
+      "respawn": false
+    },
+    {
+      "entity": 100028762,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028763,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028767,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028768,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028769,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028770,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028771,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028775,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028776,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028811,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028812,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028813,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028814,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028815,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028816,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028848,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028849,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028850,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028851,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028852,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028853,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028854,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028855,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028856,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028857,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028858,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028859,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028912,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028917,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028918,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028932,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028933,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028934,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028935,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028936,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028962,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028967,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028968,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028969,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028970,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028971,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028975,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100028976,
+      "map": 8,
+      "prototype": 1958,
+      "respawn": true
+    },
+    {
+      "entity": 100036489,
+      "map": 105,
+      "prototype": 2500,
+      "respawn": false
+    },
+    {
+      "entity": 100038253,
+      "map": 14,
+      "prototype": 1263,
+      "respawn": true
+    }
+  ],
+  "retaliation_new_policy": {
+    "version": 1,
+    "mode": "NEW-ordinary-close-retaliation-v1",
+    "damage": 25,
+    "firstDelayMilliseconds": 1000,
+    "cooldownMilliseconds": 1000,
+    "maximumRange": 1.5
+  },
+  "published_path_comparison": {
+    "heads": 320,
+    "paths": [
+      "server-business/All31MonsterRegistry/src/Contracts.cs",
+      "server-business/All31MonsterRegistry/tools/generate.py",
+      "server-business/Online/OrdinaryReaction",
+      "server-business/Online/New_ConfiguredOrdinaryChasePolicy.cs"
+    ],
+    "same_as_main": 260,
+    "absent": 60,
+    "other": 0,
+    "groups": [
+      {
+        "tree": "",
+        "heads": 60,
+        "representative": "85623550f79e582dd36cf8c60dd59f8f1866d89a"
+      },
+      {
+        "tree": "100644 blob a3d6d8ec70ec896cb6a3bacba6fb407580139e89\tserver-business/All31MonsterRegistry/src/Contracts.cs\n100644 blob 8f8cb74ea739b93d65d7169fb9ee72f5bfaf9b64\tserver-business/All31MonsterRegistry/tools/generate.py\n100644 blob 6491be3a2141995e07aadfab699f4e024f127043\tserver-business/Online/New_ConfiguredOrdinaryChasePolicy.cs\n040000 tree 4e72d09c80502c2e1e80cf572be7e2d1c3902ef1\tserver-business/Online/OrdinaryReaction\n",
+        "heads": 260,
+        "representative": "65c8277f844428e9750acfab4ad1149bf865a4cf"
+      }
+    ]
+  }
+}

@@ -41,3 +41,7 @@
 ## 来源取消字段与真正放弃任务
 
 [六任务取消字段投影审计](ordinary-quest-abandonment-gap-20261108/README.md)确认1204–1209保留cost10/ID0，但普通QuestDefinition与ActionKind没有放弃/费用操作；CancelContact仅撤销临时能力，原giveUp按钮明确只读刷新。新查320个非隔离发布head的7种GenericQuestCore tree和7种journal view，结论限定这些路径。成本单位及原规则未验证，不能猜扣费或以删除任务代替恢复。
+
+## 怪物来源字段的实际消费边界
+
+[来源人口到普通Host矩阵](ordinary-monster-source-consumers-20261108/README.md)确认joinCombat/undead/keepDirection等门已经消费；aiScriptId/senseRadius等仍留在完整原型支持记录，未投影为普通调度规则。1183源sense0不等于NEW Detection6；OutCombatRevive=false与Respawn=true可同时存在，不能混用。新审计提供64原型字段及46反例行，仅建议来源诊断/防误映射验证，不开启攻击或猜原版语义。
