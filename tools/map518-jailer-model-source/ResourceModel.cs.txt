@@ -1,0 +1,63 @@
+using System.Collections.Generic;
+
+public class ResourceModel : BinaryHelper.ISerializable
+{
+	public uint Id;
+
+	public string strFile;
+
+	public uint funcParam;
+
+	public string defaultSfx;
+
+	public float defaultScale;
+
+	public List<int> deviation;
+
+	public List<uint> frames;
+
+	public List<uint> combination;
+
+	public uint modelColour;
+
+	public static TableDriverType GetTableDriverType()
+	{
+		return TableDriverType.Hash;
+	}
+
+	public static string GetTableName()
+	{
+		return "auto_resource_model";
+	}
+
+	public ulong GetTableKeyValue()
+	{
+		return Id;
+	}
+
+	public virtual void LoadFromBuffer(NetBuffer buffer)
+	{
+		BinaryHelper.ReadFromBuffer(out Id, buffer);
+		BinaryHelper.ReadFromBuffer(out strFile, buffer);
+		BinaryHelper.ReadFromBuffer(out funcParam, buffer);
+		BinaryHelper.ReadFromBuffer(out defaultSfx, buffer);
+		BinaryHelper.ReadFromBuffer(out defaultScale, buffer);
+		BinaryHelper.SequenceReadFromBuffer(out deviation, buffer);
+		BinaryHelper.SequenceReadFromBuffer(out frames, buffer);
+		BinaryHelper.SequenceReadFromBuffer(out combination, buffer);
+		BinaryHelper.ReadFromBuffer(out modelColour, buffer);
+	}
+
+	public virtual void SaveToBuffer(NetBuffer buffer)
+	{
+		BinaryHelper.WriteToBuffer(Id, buffer);
+		BinaryHelper.WriteToBuffer(strFile, buffer);
+		BinaryHelper.WriteToBuffer(funcParam, buffer);
+		BinaryHelper.WriteToBuffer(defaultSfx, buffer);
+		BinaryHelper.WriteToBuffer(defaultScale, buffer);
+		BinaryHelper.SequenceWriteToBuffer(deviation, buffer);
+		BinaryHelper.SequenceWriteToBuffer(frames, buffer);
+		BinaryHelper.SequenceWriteToBuffer(combination, buffer);
+		BinaryHelper.WriteToBuffer(modelColour, buffer);
+	}
+}

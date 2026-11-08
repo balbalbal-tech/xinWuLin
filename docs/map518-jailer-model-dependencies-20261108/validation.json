@@ -1,0 +1,19 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 1.25,
+  "peak_group_rss_kib": 99288,
+  "peak_process_rss_kib": 99288,
+  "command": [
+    "env",
+    "PYTHONPATH=/workspace/scratch/82170c2f696a/map-bundle-python-20261108",
+    "python3",
+    "tools/map518-jailer-model-source/recover.py",
+    "--worlddb",
+    "/workspace/scratch/82170c2f696a/map-original-lfs-20261108/.git/lfs/objects/53/a8/53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "--lfs-root",
+    "/workspace/scratch/82170c2f696a/map-original-lfs-20261108/.git/lfs/objects",
+    "--output",
+    "docs/map518-jailer-model-dependencies-20261108/source-report.json"
+  ]
+}
