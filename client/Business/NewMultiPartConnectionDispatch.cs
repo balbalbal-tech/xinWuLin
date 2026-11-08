@@ -8,14 +8,16 @@ namespace Jianxia2.Client.Business;
 public sealed class NewMultiPartConnectionDispatch:IDisposable
 {
  sealed record Flight(ushort Reply,long Sequence,string? Identity,TaskCompletionSource<byte[]> Completion);
- readonly GameConnection connection;readonly int generation;readonly Func<bool> active;readonly object gate=new();
+ readonly GameConnection connection;readonly object? lobbyOwner;readonly int generation;readonly Func<bool> active;readonly object gate=new();
  Flight? flight;bool closed,joined,terminal;long sequence;
  public bool IsClosed{get{lock(gate)return closed||terminal;}}
- public NewMultiPartConnectionDispatch(GameConnection connection,Func<bool> active)
+ public bool IsBoundToLobby(object owner)=>lobbyOwner is not null&&ReferenceEquals(lobbyOwner,owner);
+ public bool IsCurrentSession{get{lock(gate)return Current()&&!terminal;}}
+ public NewMultiPartConnectionDispatch(GameConnection connection,Func<bool> active,object? lobbyTransportLease=null)
  {
   ArgumentNullException.ThrowIfNull(connection);ArgumentNullException.ThrowIfNull(active);
   var lease=connection.CaptureReceiveLease();if(!lease.CanDrain||!connection.Connected||!active()||!connection.TryClaimMultiPartDispatch(lease.Generation))throw new InvalidOperationException("multipart_dispatch_live_connection_required");
-  this.connection=connection;this.active=active;generation=lease.Generation;
+  this.connection=connection;this.active=active;lobbyOwner=lobbyTransportLease;generation=lease.Generation;
  }
  bool Current()=>!closed&&active()&&connection.Connected&&connection.IsReceiveGeneration(generation);
  void Retire(){closed=true;flight?.Completion.TrySetException(new IOException("multipart_dispatch_retired_resync_required"));flight=null;}

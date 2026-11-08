@@ -1,0 +1,20 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 12.29,
+  "peak_group_rss_kib": 473648,
+  "peak_process_rss_kib": 283392,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/GsFreshPrerequisiteRead/Test.csproj",
+    "-p:HostAssemblyDirectory=/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false",
+    "--",
+    "/workspace/scratch/82170c2f696a/inventory-armor-work-20261108",
+    "/workspace/scratch/82170c2f696a/inventory-source-audit-20261108/gs-fresh-prerequisite-read-01",
+    "/workspace/scratch/82170c2f696a/npc-journal-selection-20261108/client/assets/maps"
+  ]
+}

@@ -1,5 +1,6 @@
 using Godot;
-using System.Net.Sockets;
+using System.Text.Json;
+using Jianxia2.Client.Networking;
 using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
 using Jianxia2.Shared;
@@ -8,7 +9,39 @@ using Jianxia2.Client.Business;
 using Jianxia2.Client.UI;
 public partial class Probe:Node
 {
- int checks;NewMultiPartSourceBagView view=null!;
+ int checks;NewMultiPartSourceBagView view=null!;GameConnection? network;NewMultiPartConnectionDispatch? dispatch;
+ readonly TaskCompletionSource<NewNamedLobbyHandoff> lobbyReady=new(TaskCreationOptions.RunContinuationsAsynchronously);
+ NewNamedLobbyWireClient? lobby;readonly object lobbyLease=new();bool selectionRequested,creationRequested;
+ public override void _Process(double delta)
+ {
+  if(network is null)return;
+  try
+  {
+   ConnectionReceiveDispatcher.Drain(network,()=>true,packet=>
+   {
+    if(packet.Opcode==NewOrdinaryCharacterLobbyProtocol.Result)
+    {
+     if(lobby is null||!lobby.Admit(lobbyLease,packet.Payload))throw new InvalidDataException("probe_lobby_admission");
+     if(lobby.AwaitingGameplay is{} handoff)lobbyReady.TrySetResult(handoff);
+     else if(lobby.IsAuthenticated&&!selectionRequested)
+     {
+      var state=lobby.State;
+      if(state.NeedsListing&&state.PendingRead is null)state.RequestList();
+      else
+      {
+       state.ShowSelector();var selector=state.Selector;
+       if(selector.Current!.Rows.Length==1){selectionRequested=true;selector.RequestSelect(selector.Current,selector.Current.Rows.Single().OpaqueId);}
+       else if(!creationRequested){creationRequested=true;state.ShowCreator();state.Creator.RequestCreate(state.Creator.Current!,1,"控件新建");}
+      }
+     }
+     else if(!lobby.IsAuthenticated)lobbyReady.TrySetException(new InvalidDataException("probe_lobby_auth_rejected"));
+     return;
+    }
+    if(dispatch?.TryDispatch(packet)!=true)throw new InvalidDataException("probe_unexpected_packet");
+   },()=>{dispatch?.Dispose();lobbyReady.TrySetException(new IOException("probe_connection_closed"));});
+  }
+  catch(Exception e){dispatch?.Dispose();lobbyReady.TrySetException(e);GD.PrintErr(e);GetTree().Quit(1);}
+ }
  void Check(bool value,string name){if(!value)throw new Exception(name);checks++;GD.Print("PASS "+name);}
  async Task Wait(Func<bool> ready,string name){for(int i=0;i<600;i++){if(ready())return;await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);}throw new Exception("timeout_"+name);}
  IEnumerable<Node> Desc(Node n){foreach(var c in n.GetChildren()){yield return c;foreach(var x in Desc(c))yield return x;}}
@@ -34,10 +67,26 @@ public partial class Probe:Node
    Check(GetViewport().GetVisibleRect().Size==new Vector2(1280,720),"native_logical_viewport_1280_720");
    // Bind the running byte-loaded assembly to this freshly built PE, not Assembly.Location.
    using(var f=System.IO.File.OpenRead(ProjectSettings.GlobalizePath("res://.godot/mono/temp/bin/Debug/NativeBag.dll")))using(var pe=new PEReader(f)){var m=pe.GetMetadataReader();Check(m.GetGuid(m.GetModuleDefinition().Mvid)==typeof(NewMultiPartSourceBagView).Assembly.ManifestModule.ModuleVersionId,"actual_compiled_ui_mvid");}
-   string portFile=System.Environment.GetEnvironmentVariable("NATIVE_BAG_PORT_FILE")??throw new Exception("port_path");await Wait(()=>System.IO.File.Exists(portFile),"server_ready");int port=int.Parse(System.IO.File.ReadAllText(portFile));
-   using var socket=new TcpClient();using var stop=new CancellationTokenSource(TimeSpan.FromSeconds(70));await socket.ConnectAsync("127.0.0.1",port,stop.Token);using var stream=socket.GetStream();
-   var packet=await FrameCodec.ReadAsync(stream,stop.Token);if(packet?.Opcode!=63127)throw new Exception("bootstrap");var bootstrap=packet.Json<Bootstrap>();
-   using var client=await NewMultiPartSelectedClient.JoinAsync(stream,bootstrap.Selection,bootstrap.Identity,stop.Token);
+   string portFile=System.Environment.GetEnvironmentVariable("NATIVE_BAG_PORT_FILE")??throw new Exception("port_path");await Wait(()=>System.IO.File.Exists(portFile),"server_ready");var endpoint=JsonSerializer.Deserialize<Endpoint>(System.IO.File.ReadAllText(portFile))??throw new Exception("endpoint");int port=endpoint.Port;
+   using var connection=new GameConnection();network=connection;using var stop=new CancellationTokenSource(TimeSpan.FromSeconds(70));Check(await connection.ConnectAsync("127.0.0.1",port),"actual_single_reader_connection");
+   int receiveGeneration=connection.CaptureReceiveLease().Generation;
+   async Task SendLobby(NewCharacterLobbyRequest request)
+   {
+    try
+    {
+     int written=-1;await connection.SendPacketForGenerationAsync(receiveGeneration,new Packet(NewOrdinaryCharacterLobbyProtocol.Request,JsonSerializer.SerializeToUtf8Bytes(request,NewConfiguredWorldContract.Json)),stop.Token,o=>written=(int)o);
+     if(written!=(int)GameConnection.BinaryWriteOutcome.SocketWriteCompleted)throw new IOException("probe_lobby_send_unconfirmed");
+    }
+    catch(Exception e){lobbyReady.TrySetException(e);}
+   }
+   lobby=new NewNamedLobbyWireClient((owner,request)=>{if(!ReferenceEquals(owner,lobbyLease))throw new InvalidOperationException("probe_lobby_owner");_=SendLobby(request);});
+   // Public fixture-only value for a newly created disposable test directory.
+   lobby.Authenticate(lobbyLease,new string('a',64));
+   var handoff=await lobbyReady.Task.WaitAsync(stop.Token);
+   using var transport=new NewMultiPartConnectionDispatch(connection,()=>IsInsideTree(),lobbyLease);dispatch=transport;
+   using var client=await NewMultiPartSelectedClient.JoinLobbyDispatchedAsync(lobby,lobbyLease,handoff,transport,endpoint.Identity,stop.Token);
+   Check(creationRequested&&handoff.Character.Name=="控件新建","native_real_creation_before_selection");
+   Check(lobby.EnteredMultiPart&&!lobby.EnteredWorld,"actual_lobby_bridge_without_normal_world_admission");
    var entry=new NewMultiPartBagEntry{Name="OptionalEntry",Size=new(1280,720)};AddChild(entry);entry.Bind(client);
    view=entry.GetNode<NewMultiPartSourceBagView>("OptionalMultiPartBag");
    Check(!view.Visible,"entry_does_not_auto_open");
@@ -64,13 +113,14 @@ public partial class Probe:Node
    await Click("确认本次");await Wait(()=>client.State?.Equipment?.Location=="worn:2"&&!Button("核验卸下").Disabled,"equip_commit");
    await Click("核验卸下");await Wait(()=>client.CanConfirm&&!Button("确认本次").Disabled,"unequip_prepare_cancel");await Click("关闭");await Wait(()=>!view.Visible&&!client.CanConfirm,"close_cancels_ticket");Check(client.State!.Equipment!.Location=="worn:2","native_close_does_not_unequip");
    Input.ParseInputEvent(new InputEventKey{Keycode=Key.B,Pressed=true});
-   await Wait(()=>view.Visible,"entry_B_reopens");Check(view.Visible,"entry_keyboard_reopens_bag");await Click("核验卸下");await Wait(()=>client.CanConfirm&&!Button("确认本次").Disabled,"unequip_prepare");await Click("确认本次");await Wait(()=>client.State?.Equipment?.Location=="bag:0"&&!Button("核验穿戴").Disabled,"unequip_commit");
+   await Wait(()=>view.Visible,"entry_B_reopens");Check(view.Visible,"entry_keyboard_reopens_bag");await Wait(()=>!Button("核验卸下").Disabled,"cancel_reply_finished_before_next_action");Check(!client.CanConfirm,"cancel_completed_without_pending_ticket");await Click("核验卸下");await Wait(()=>client.CanConfirm&&!Button("确认本次").Disabled,"unequip_prepare");await Click("确认本次");await Wait(()=>client.State?.Equipment?.Location=="bag:0"&&!Button("核验穿戴").Disabled,"unequip_commit");
    await view.CloseAsync();Check(!view.Visible,"native_closed");client.Dispose();await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
-   Check(launch.Disabled,"entry_invalid_session_disabled");Input.ParseInputEvent(new InputEventKey{Keycode=Key.B,Pressed=true});await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);Check(!view.Visible,"entry_invalid_session_cannot_reopen");
+   Check(transport.IsClosed,"client_disposal_retires_dispatch");Check(launch.Disabled,"entry_invalid_session_disabled");Input.ParseInputEvent(new InputEventKey{Keycode=Key.B,Pressed=true});await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);Check(!view.Visible,"entry_invalid_session_cannot_reopen");
    entry.QueueFree();await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
+   network=null;
    GD.Print("NATIVE_BAG PASS "+checks+"; native mouse events, no screenshot claim");GetTree().Quit(0);
   }
   catch(Exception e){GD.PrintErr("NATIVE_BAG FAIL "+e);GetTree().Quit(1);}
  }
- sealed record Bootstrap(NewCharacterLobbySelectionResult Selection,string Identity);
+ sealed record Endpoint(int Port,string Identity);
 }

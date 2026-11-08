@@ -1,0 +1,48 @@
+using System.Text;using System.Text.Json;using System.Text.Json.Nodes;using System.Security.Cryptography;
+using Jianxia2.BusinessHost.ConfiguredWorld;using Jianxia2.Shared.ConfiguredWorld;using Jianxia2.BusinessHost.Adventure;
+using XinWuLin.All31ManualLevel.Persistence;using XinWuLin.All31SourceMonsters;using XinWuLin.NewQuest1201;using XinWuLin.NewQuest1201.Persistence;
+using G=XinWuLin.GenericNewQuest;
+using Jianxia2.BusinessHost.StarterStory;using Jianxia2.Shared;
+string repo=Path.GetFullPath(args[0]),work=Path.GetFullPath(args[1]),maps=Path.GetFullPath(args[2]),config=Path.Combine(repo,"config/new-configured-world");if(Directory.Exists(work))throw new Exception("fresh_test_directory");Directory.CreateDirectory(work);
+int checks=0;void Check(bool b,string n){if(!b)throw new Exception(n);Console.WriteLine($"PASS {++checks} {n}");}void Reject(Action a,string n){try{a();}catch(Exception e)when(e is InvalidDataException or IOException or InvalidOperationException or JsonException){Check(true,n);return;}throw new Exception("accepted_"+n);}
+var policy=PinnedPolicy.Load(File.ReadAllBytes(Path.Combine(config,"quest1201-new-policy.v1.json")));var registry=All31Registry.LoadFile(Path.Combine(config,"all31-monster-registry.v1.json"));var normal=NewDefaultGenericQuestStartup.LoadGuides1206And1209(config,Path.Combine(config,"npc-readonly-source.v1.json.gz")).GuideBinding!.Deployment;
+var raw=File.ReadAllBytes(Path.Combine(repo,"config/reviewed-task-candidates/guide1267-1269-admission.v1.json"));var reviewed=G.Deployment.Load(raw,G.Policy.HashText(Encoding.UTF8.GetString(raw)),G.ReviewedGuide1267Admission.RegistryIdentity);
+var catalog=NewConfiguredWorldCatalog.Load(Path.Combine(repo,"config/configured-world/maps.NEW168-170.v1.json"),maps,NewConfiguredWorldNavigationUse.IsolatedMap168And170PointRoadTest,true);var position=NewConfiguredQuest1201Save.Stored(catalog.Entry(25));
+var main=File.ReadAllBytes(Path.Combine(repo,"server-business/ModernLua/data/player-events/gtask/gtask_main.txt"));var conditions=File.ReadAllBytes(Path.Combine(repo,"server-business/ModernLua/data/player-events/gtask/gtask_condition.txt"));
+
+
+var factory=new GsFreshReadSessionFactory(policy,registry,normal,reviewed,main,conditions);
+var creation=GsFreshCreationPolicy.Create("认证只读",3,"female",10212,AdventureInitialPolicy.FemaleId,2);
+string path=Path.Combine(work,"root");
+(string Identity,string CharacterId,long Revision,string RootSha256) d;
+using(var first=factory.Create(path,position,creation))d=first.Describe();
+string credential=Convert.ToHexString(RandomNumberGenerator.GetBytes(32)).ToLowerInvariant();
+string hash=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(credential))).ToLowerInvariant();
+var session=factory.Open(path,creation);using var gate=new GsAuthenticatedReadGate(session,hash);
+using var stream=new MemoryStream();using var other=new MemoryStream();
+var request=new NewGsPrerequisiteReadRequest(1,NewGsPrerequisiteReadProtocol.Mode,d.Identity,1,d.CharacterId,0,d.RootSha256,265);byte[] wire=NewGsPrerequisiteReadProtocol.Encode(request);
+Reject(()=>gate.Authenticate(new string('a',64),stream),"wrong_credential");
+Reject(()=>gate.Authenticate("A"+credential[1..],stream),"credential_alias");
+Reject(()=>gate.Query(new GsAuthenticatedReadGate.Selection(),stream,wire),"unissued_selection");
+var owner=gate.Authenticate(credential,stream);
+Reject(()=>gate.Select(new GsAuthenticatedReadGate.Authentication(),stream,d.CharacterId,d.RootSha256),"unissued_owner");
+Reject(()=>gate.Select(owner,other,d.CharacterId,d.RootSha256),"owner_wrong_transport");
+Reject(()=>gate.Select(owner,stream,new string('f',32),d.RootSha256),"wrong_character");
+Reject(()=>gate.Select(owner,stream,d.CharacterId,new string('e',64)),"wrong_root");
+var selected=gate.Select(owner,stream,d.CharacterId,d.RootSha256);
+Reject(()=>gate.Select(owner,stream,d.CharacterId,d.RootSha256),"selection_one_use");
+Reject(()=>gate.Query(selected,other,wire),"query_wrong_transport");
+var reply=NewGsPrerequisiteReadProtocol.DecodeReply(gate.Query(selected,stream,wire));
+Check(reply.SourceSex==2&&reply.SexMatches&&!reply.CanAccept&&!reply.CanFinish&&!reply.ExecutionEnabled,"authenticated_real_root_still_no_task_authority");
+var nextOwner=gate.Authenticate(credential,other);
+Reject(()=>gate.Query(selected,stream,wire),"reauth_revokes_old_selection");
+Reject(()=>gate.Select(owner,stream,d.CharacterId,d.RootSha256),"reauth_revokes_old_owner");
+var next=gate.Select(nextOwner,other,d.CharacterId,d.RootSha256);
+Reject(()=>gate.Authenticate(new string('0',64),stream),"failed_reauth");
+Reject(()=>gate.Query(next,other,wire),"failed_reauth_revokes_selection");
+var finalOwner=gate.Authenticate(credential,stream);var final=gate.Select(finalOwner,stream,d.CharacterId,d.RootSha256);
+Check(gate.Query(final,stream,wire).SequenceEqual(NewGsPrerequisiteReadProtocol.Encode(reply)),"new_auth_same_immutable_reply");
+stream.Dispose();Reject(()=>gate.Query(final,stream,wire),"closed_transport_rejected");
+gate.Dispose();gate.Dispose();Reject(()=>gate.Query(final,other,wire),"closed_gate_rejected");Reject(()=>session.Describe(),"gate_owns_and_closes_store_session");
+using var cold=factory.Open(path,creation);Check(cold.Describe()==d,"cold_root_unchanged_by_all_auth_attempts");
+Console.WriteLine($"GS_AUTHENTICATED_READ_GATE {checks} PASS; local real-root authentication, no registered network/account directory or task capability");

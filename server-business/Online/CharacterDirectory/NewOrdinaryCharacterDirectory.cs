@@ -44,6 +44,8 @@ internal sealed class NewOrdinaryCharacterDirectory:IDisposable
  State state;string stateHash;bool busy,disposed,writeFaulted;NewCharacterManagementLease? manager;NewCharacterCreationPermit? permit;NewTrustedCharacterHandle? selected;Gameplay? active;
  private NewOrdinaryCharacterDirectory(string root,INewCharacterRootFactory factory,FileStream lease,State state,string hash,TimeProvider clock,Action<NewCharacterDirectoryFaultPoint>? faults)
  {this.root=root;this.factory=factory;this.lease=lease;this.state=state;stateHash=hash;this.clock=clock;this.faults=faults;}
+ internal string FactoryIdentity=>Run(()=>factory.Identity);
+ internal bool RequiresColdReopen=>Run(()=>writeFaulted);
  internal static NewOrdinaryCharacterDirectory CreateFresh(string directory,INewCharacterRootFactory factory,string managementCredential,TimeProvider? clock=null,Action<NewCharacterDirectoryFaultPoint>? faults=null)
  {
   ValidateCredential(managementCredential);RequireFactory(factory);string root=Path.GetFullPath(directory);QuestStoreDurability.EnsureSupportedRoot(root);

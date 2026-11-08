@@ -1,17 +1,25 @@
 {
-  "realLoopbackChecks": 24,
+  "realLoopbackChecks": 53,
   "originalReceiveLifecycleChecks": 44,
   "defaultFrontendEnabled": false,
   "hostStoreTestedThisSlice": false,
   "timeoutExercised": false,
   "sourceSha256": {
-    "client/Business/NewMultiPartConnectionDispatch.cs": "435b9c01e2dd54739f1be15d26545354c3ac8d9e1186b5a66c0a669ec7fe24ff",
+    "client/Business/NewMultiPartConnectionDispatch.cs": "b7e623cef31a016fc7aa95e2b69624ad4457a8ce73f77f940d116914d668206d",
     "client/Networking/GameConnection.cs": "43d892a7baf3608482150ce0999badccd3df6048e83ea2cc0e041fd47313166c",
     "client/Networking/ConnectionMultiPartFence.cs": "e1877f084a771da7e60962bafd91da45b2c9d467d2ef8212e382ab6c04d13596",
     "client/Networking/ConnectionGracefulClose.cs": "38718df238f6720416b11479c5bd5a2229652f7fa4750e98470cb20469f71f34",
     "client/Networking/ConnectionReceiveDispatcher.cs": "b444e3e19f64e683b6a84285ac026dbc7d7f2c73360bc926516ea7cc3e80d917",
-    "tests/MultiPartConnectionDispatch/Program.cs": "d4f90dd78cd353800fc2a987a23bbdd54e4f9b6e30804ff41560e9556b8cb0ac",
-    "tests/JsonReceiveLifecycle/Program.cs": "69a83a97406554ef68417b6bf6a5f3a5a71bb97e0dbfd85273d039d2493c6a3c"
+    "tests/MultiPartConnectionDispatch/Program.cs": "6ff5b699425b6da387c4c848335d0e796c40bf94872e505a5f1b80a94d59212b",
+    "tests/JsonReceiveLifecycle/Program.cs": "69a83a97406554ef68417b6bf6a5f3a5a71bb97e0dbfd85273d039d2493c6a3c",
+    "client/Business/NewMultiPartSelectedClient.cs": "cbef8c5a1ce4d86eb71c2c34480fd28a5c0a58af21778d4b9bcf1d7d43e47540",
+    "client/Business/NewMultiPartSelectedClient.Dispatched.cs": "60f627288425ca4e40b8edf0bb0fae397be2542386e91f4ae167358f90e97389",
+    "client/Business/NewMultiPartSelectedClient.Lobby.cs": "c91b77d98b952b29dc7fa666b54ff05554e10827c2fc5b97d13ed3b6a4976b27",
+    "client/Business/New_NamedLobbyWireClient.cs": "bf5203cfea1aad1a060955ad4b2fdcd56c21e75daac5a46dd81088c87a08bedb",
+    "client/Business/New_NamedLobbyWireClient.MultiPart.cs": "9f17492efa3361df2abd9ab95f6c0f94e28a71a362b0f75b700cdbce0157796f"
   },
-  "sharedAssemblySha256": "83ed00589d3daef2eaf12b388e4f73e62302b5b79af1b4e34b7fae500ff5f76d"
+  "sharedAssemblySha256": "83ed00589d3daef2eaf12b388e4f73e62302b5b79af1b4e34b7fae500ff5f76d",
+  "originalReceiveLifecycleChecksNote": "44 checks passed preceding commit; networking code unchanged this slice",
+  "lobbyPeer": "protocol fixtures, not actual production Host or Directory authentication",
+  "nativeGodotRerunThisSlice": false
 }

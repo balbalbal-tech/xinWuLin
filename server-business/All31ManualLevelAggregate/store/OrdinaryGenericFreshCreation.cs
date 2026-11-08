@@ -35,7 +35,7 @@ public sealed partial class FreshCombatQuestStore
  }
  private static bool ValidOrdinaryMarkerCareer(Marker marker)=>marker.OrdinaryCreationPolicyId is null
   ?marker.OrdinaryCreatedCareer is 1 or 2
-  :marker.OrdinaryCreationPolicyId==OrdinaryGenericFreshCreationPolicy.CareersV2PolicyId&&(marker.SchemaVersion==14&&marker.Profile==TrainingDamageProfile||marker.SchemaVersion==16&&marker.Profile==CombinedGuideEquipmentProfile)&&marker.OrdinaryCreatedName is not null&&marker.OrdinaryNamePolicyId==QuestModel.FreshNamedCharacterPolicyId&&marker.OrdinaryCreatedCareer is 1 or 2 or 3;
+  :marker.OrdinaryCreationPolicyId==OrdinaryGenericFreshCreationPolicy.CareersV2PolicyId&&(marker.SchemaVersion==14&&marker.Profile==TrainingDamageProfile||marker.SchemaVersion==16&&marker.Profile==CombinedGuideEquipmentProfile||marker.SchemaVersion==17&&marker.Profile==GsFreshBootstrapProfile)&&marker.OrdinaryCreatedName is not null&&marker.OrdinaryNamePolicyId==QuestModel.FreshNamedCharacterPolicyId&&marker.OrdinaryCreatedCareer is 1 or 2 or 3;
  private static QuestState CreateOrdinarySeed(PinnedPolicy policy,OrdinaryGenericFreshCreationPolicy creation)=>creation.CreationPolicyId==OrdinaryGenericFreshCreationPolicy.CareersV2PolicyId
   ?QuestModel.CreateFreshNamedCareersV2Seed(policy,creation.Name,creation.Career)
   :creation.Named?QuestModel.CreateFreshNamedCharacterSeed(policy,creation.Name,creation.Career):QuestModel.CreateFreshCharacterSeed(policy,creation.Career);

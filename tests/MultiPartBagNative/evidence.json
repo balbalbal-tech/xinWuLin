@@ -2,24 +2,36 @@
   "kind": "isolated-real-Godot-controls-and-real-Store-TCP",
   "defaultEntryEnabled": false,
   "pixelScreenshotVerified": false,
-  "nativeChecks": 31,
-  "serverChecks": 2,
+  "nativeChecks": 36,
+  "serverChecks": 13,
   "guard": {
     "exit": 0,
     "bounded_failure": null,
-    "elapsed_seconds": 17.55,
-    "peak_group_rss_kib": 802548,
-    "peak_process_rss_kib": 508400
+    "elapsed_seconds": 17.31,
+    "peak_group_rss_kib": 911604,
+    "peak_process_rss_kib": 552064
   },
   "sourceHashes": {
-    "tests/MultiPartBagNative/Probe.cs": "323aead98cf12cbc76221ed6b35b7219ccfd94e382320e19644541a91c29f473",
-    "tests/MultiPartStoreSchema/NativeBagServer.cs": "30dc8cf5993f872f85947e388649acb7e12e393d90ec626e6364c7d5905b5017",
+    "tests/MultiPartBagNative/Probe.cs": "1b3e9cd7ecbe3eb13bc5165e9e67084be3d3a7fc448c37e59b33b6912d89919c",
+    "tests/MultiPartStoreSchema/NativeBagServer.cs": "021c7c722092fb111dc15bdf872d551e4b35c6019e47b4f3eeee4b8ab672a02c",
     "client/UI/NewMultiPartSourceBagView.cs": "aac2ff22d1fcafe226cbf1c212a5c98bc67b1a379267b0f7e22f3c1146bda6b1",
     "client/Business/NewMultiPartBagController.cs": "85423bde0468a0d0c2e12d7920f8bb319a0aef4e1d56497d83cd2c8e479d44e0",
-    "client/Business/NewMultiPartSelectedClient.cs": "42751e9ca4fb63b047a2d6d0be4825de6cf10f43492ac97feb768ee812f601a1",
-    "client/UI/NewMultiPartBagEntry.cs": "aae18b338ff4df047c3b7d10575710feded5fa9e50a27ab0511bcb43f1b3b5f3"
+    "client/Business/NewMultiPartSelectedClient.cs": "cbef8c5a1ce4d86eb71c2c34480fd28a5c0a58af21778d4b9bcf1d7d43e47540",
+    "client/UI/NewMultiPartBagEntry.cs": "aae18b338ff4df047c3b7d10575710feded5fa9e50a27ab0511bcb43f1b3b5f3",
+    "client/Business/NewMultiPartSelectedClient.Dispatched.cs": "60f627288425ca4e40b8edf0bb0fae397be2542386e91f4ae167358f90e97389",
+    "client/Business/NewMultiPartConnectionDispatch.cs": "b7e623cef31a016fc7aa95e2b69624ad4457a8ce73f77f940d116914d668206d",
+    "client/Networking/GameConnection.cs": "43d892a7baf3608482150ce0999badccd3df6048e83ea2cc0e041fd47313166c",
+    "client/Networking/ConnectionMultiPartFence.cs": "e1877f084a771da7e60962bafd91da45b2c9d467d2ef8212e382ab6c04d13596",
+    "client/Networking/ConnectionReceiveDispatcher.cs": "b444e3e19f64e683b6a84285ac026dbc7d7f2c73360bc926516ea7cc3e80d917",
+    "client/Business/NewMultiPartSelectedClient.Lobby.cs": "c91b77d98b952b29dc7fa666b54ff05554e10827c2fc5b97d13ed3b6a4976b27",
+    "client/Business/New_NamedLobbyWireClient.cs": "bf5203cfea1aad1a060955ad4b2fdcd56c21e75daac5a46dd81088c87a08bedb",
+    "client/Business/New_NamedLobbyWireClient.MultiPart.cs": "9f17492efa3361df2abd9ab95f6c0f94e28a71a362b0f75b700cdbce0157796f",
+    "client/Business/New_NamedLobbyClientState.cs": "c87f55f06a3362b4e5150568ece46993eedd8fbd1db1443990863664d1a29e3e",
+    "server-business/Online/CharacterDirectory/NewMultiPartLobbySelection.cs": "9854b16a45898e028b7d2edfe9107d0ce7f72fb85533ff454cfce0d98817f6c0",
+    "server-business/Online/CharacterDirectory/NewOrdinaryCharacterDirectory.cs": "cc91b810eeee34dc0e547dbe998d4658d14cbe98c9d46fc7285b0c055e1ce2c4",
+    "tests/MultiPartStoreSchema/NativeLobbyCreationChecks.cs": "84c835b7dd834ac00e37cd76d3fe9c6da7ea2c2a24edb93bb0c5c2610da22fa8"
   },
-  "nativeAssemblySha256": "6e90f0fc59f6592dcec4bbc0abf373b894b12f2716d2b67b88f9e4508fd1b249",
+  "nativeAssemblySha256": "26e4aa751118366254c9a1ca4612700a9a4d4bf7382d44ddfe6f53e3e7bbe382",
   "sourcePrefabSha256": "ba11b856835d336ea154c713ab1ec99b2457acc345dc4f0beb4282e2d909f5ce",
   "guardScriptSha256": "30bdf1313d7f0460100a000e0bde6880e315e80e3573aa6a571aa0684f614139",
   "logicalViewport": [
@@ -30,5 +42,16 @@
   "priorAttempts": [
     "Preparation called with parent instead of client directory; missing DLL caused compile failure, before native runtime. Corrected argument, fresh stage.",
     "Entry assertion failed because headless supplied a 64x64 viewport; two follow-up diagnostic assertions located the mismatch. No guard trigger. Set and asserted explicit 1280x720 logical viewport; final native flow passed."
-  ]
+  ],
+  "clientTransport": "actual GameConnection sole ReadLoop and ConnectionReceiveDispatcher",
+  "streamRegressionChecks": 279,
+  "priorAttemptsThisSlice": [],
+  "selectionBootstrapUsed": false,
+  "actualDirectoryAuthAndSelect": true,
+  "defaultHostEnabled": false,
+  "creationViaGateway": true,
+  "selectionRecoveryViaGateway": false,
+  "schema16Enabled": false,
+  "creationWindowMouseTested": false,
+  "creationAdapterAndTcpTested": true
 }
