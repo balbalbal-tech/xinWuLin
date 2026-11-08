@@ -1,0 +1,233 @@
+{
+  "core_tree_comparison": [
+    {
+      "tree": "040000 tree 2fbeedf1746da1edb066a0b204b92d0bc744cf69\tserver-business/GenericQuestCore/core",
+      "heads": 166,
+      "representative": "65c8277f844428e9750acfab4ad1149bf865a4cf",
+      "matching_paths_lines": [
+        [
+          "65c8277f844428e9750acfab4ad1149bf865a4cf",
+          "server-business/GenericQuestCore/core/Deployment.cs",
+          "28"
+        ]
+      ],
+      "only_schema_inventory": true
+    },
+    {
+      "tree": "040000 tree af4a8c77fcadc0b66f7995373dfa3f9fcccde555\tserver-business/GenericQuestCore/core",
+      "heads": 44,
+      "representative": "3c43b6c804aad79d91a076ff03eca67e91efc97d",
+      "matching_paths_lines": [
+        [
+          "3c43b6c804aad79d91a076ff03eca67e91efc97d",
+          "server-business/GenericQuestCore/core/Deployment.cs",
+          "30"
+        ]
+      ],
+      "only_schema_inventory": true
+    },
+    {
+      "tree": "040000 tree 2443792662429a79efe36995a4dd9702fae6847d\tserver-business/GenericQuestCore/core",
+      "heads": 41,
+      "representative": "f6320e29a835dcd6dda30a9cae390ecd0552cb06",
+      "matching_paths_lines": [
+        [
+          "f6320e29a835dcd6dda30a9cae390ecd0552cb06",
+          "server-business/GenericQuestCore/core/Deployment.cs",
+          "30"
+        ]
+      ],
+      "only_schema_inventory": true
+    },
+    {
+      "tree": "040000 tree 17a234d46f9f7422cddb53682c8237f63b3e4da5\tserver-business/GenericQuestCore/core",
+      "heads": 3,
+      "representative": "aef3904dc1068f3e1de5aa7451324fe186621dac",
+      "matching_paths_lines": [
+        [
+          "aef3904dc1068f3e1de5aa7451324fe186621dac",
+          "server-business/GenericQuestCore/core/Deployment.cs",
+          "30"
+        ]
+      ],
+      "only_schema_inventory": true
+    },
+    {
+      "tree": "040000 tree bdcb6de06f3a7eb29e9325b14a465db67c2c2740\tserver-business/GenericQuestCore/core",
+      "heads": 2,
+      "representative": "f9da0b16376edf5e73f51f8a9815677d726092fd",
+      "matching_paths_lines": [
+        [
+          "f9da0b16376edf5e73f51f8a9815677d726092fd",
+          "server-business/GenericQuestCore/core/Deployment.cs",
+          "30"
+        ]
+      ],
+      "only_schema_inventory": true
+    },
+    {
+      "tree": "040000 tree a95e108535fc2c4ac632f3034da526fa646c9932\tserver-business/GenericQuestCore/core",
+      "heads": 3,
+      "representative": "f30cffaa9f2f1e7f7583415df090fbb0915aa50f",
+      "matching_paths_lines": [
+        [
+          "f30cffaa9f2f1e7f7583415df090fbb0915aa50f",
+          "server-business/GenericQuestCore/core/Deployment.cs",
+          "30"
+        ]
+      ],
+      "only_schema_inventory": true
+    },
+    {
+      "tree": "040000 tree b874fdc23b23f00ab3772f9997f1b83a1f5651b7\tserver-business/GenericQuestCore/core",
+      "heads": 1,
+      "representative": "06e85ef107810424174d9240b9b32b2034d434f5",
+      "matching_paths_lines": [
+        [
+          "06e85ef107810424174d9240b9b32b2034d434f5",
+          "server-business/GenericQuestCore/core/Deployment.cs",
+          "30"
+        ]
+      ],
+      "only_schema_inventory": true
+    }
+  ],
+  "kind": "static_retained_fields_to_runtime_gap_not_abandonment_implementation",
+  "commit": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+  "passed": true,
+  "checks": {
+    "sha256:config/new-configured-world/ordinary-guide1206-1209-source-deployment.v2.json": true,
+    "sha256:server-business/GenericQuestCore/core/Deployment.cs": true,
+    "sha256:server-business/GenericQuestCore/core/Contracts.cs": true,
+    "sha256:server-business/GenericQuestCore/core/QuestEngine.cs": true,
+    "sha256:server-business/All31ManualLevelAggregate/store/GenericRootTransactions.cs": true,
+    "sha256:client/UI/NewRecordedQuestJournalView.cs": true,
+    "sha256:docs/TaskJournal/README.md": true,
+    "retained_source_sha:1204": true,
+    "retained_source_sha:1205": true,
+    "retained_source_sha:1206": true,
+    "retained_source_sha:1207": true,
+    "retained_source_sha:1208": true,
+    "retained_source_sha:1209": true,
+    "six_current_rows": true,
+    "raw_cancel_metadata": true,
+    "model_does_not_project_cancel_cost": true,
+    "cancel_cost_fields_only_in_schema_inventory": true,
+    "repeat_nonzero_rejected": true,
+    "no_abandon_action": true,
+    "no_abandoned_phase": true,
+    "contact_cancel_not_quest_transition": true,
+    "accept_existing_quest_rejected": true,
+    "store_cancel_contact_only": true,
+    "retained_button_is_refresh": true,
+    "prior_journal_scope_acknowledged": true,
+    "core_group_cancel_not_modeled:65c8277f844428e9750acfab4ad1149bf865a4cf": true,
+    "core_group_cancel_not_modeled:3c43b6c804aad79d91a076ff03eca67e91efc97d": true,
+    "core_group_cancel_not_modeled:f6320e29a835dcd6dda30a9cae390ecd0552cb06": true,
+    "core_group_cancel_not_modeled:aef3904dc1068f3e1de5aa7451324fe186621dac": true,
+    "core_group_cancel_not_modeled:f9da0b16376edf5e73f51f8a9815677d726092fd": true,
+    "core_group_cancel_not_modeled:f30cffaa9f2f1e7f7583415df090fbb0915aa50f": true,
+    "core_group_cancel_not_modeled:06e85ef107810424174d9240b9b32b2034d434f5": true,
+    "published_view_refresh_not_abandon:07b632dd6654c36ed1aacc8508b315ac99ca1f5d": true,
+    "published_view_refresh_not_abandon:07b625020554f32e8a895f8b863d3e48278a51c1": true,
+    "published_view_refresh_not_abandon:bf40f4aaeb694c63a6a1a43aa54ec69540e01611": true,
+    "published_view_refresh_not_abandon:4b7241233bf213f83808ffb3758448c1813657a0": true,
+    "published_view_refresh_not_abandon:74f62765291d6a7438f2426ee43ecb767f1393c5": true,
+    "published_view_refresh_not_abandon:d429af151d4d772d12bd91411a37dc41f6b646b1": true,
+    "published_view_refresh_not_abandon:589eb2c6f1dc72b7145825c7523960a436563201": true
+  },
+  "source_rows": [
+    {
+      "quest": 1204,
+      "cancel_cost_raw": 10,
+      "cancel_cost_id_raw": 0,
+      "cant_cancel_flag": false,
+      "repeat_type": 0,
+      "repeat_max": 0
+    },
+    {
+      "quest": 1205,
+      "cancel_cost_raw": 10,
+      "cancel_cost_id_raw": 0,
+      "cant_cancel_flag": false,
+      "repeat_type": 0,
+      "repeat_max": 0
+    },
+    {
+      "quest": 1206,
+      "cancel_cost_raw": 10,
+      "cancel_cost_id_raw": 0,
+      "cant_cancel_flag": false,
+      "repeat_type": 0,
+      "repeat_max": 0
+    },
+    {
+      "quest": 1207,
+      "cancel_cost_raw": 10,
+      "cancel_cost_id_raw": 0,
+      "cant_cancel_flag": false,
+      "repeat_type": 0,
+      "repeat_max": 0
+    },
+    {
+      "quest": 1208,
+      "cancel_cost_raw": 10,
+      "cancel_cost_id_raw": 0,
+      "cant_cancel_flag": false,
+      "repeat_type": 0,
+      "repeat_max": 0
+    },
+    {
+      "quest": 1209,
+      "cancel_cost_raw": 10,
+      "cancel_cost_id_raw": 0,
+      "cant_cancel_flag": false,
+      "repeat_type": 0,
+      "repeat_max": 0
+    }
+  ],
+  "archived_head_path_groups": [
+    {
+      "tree": "",
+      "heads": 60
+    },
+    {
+      "tree": "100644 blob 07b625020554f32e8a895f8b863d3e48278a51c1\tclient/UI/NewRecordedQuestJournalView.cs\n100644 blob b6afd4957622185ee6a90ef6caff9cfbc6f9a69b\tserver-business/GenericQuestCore/core/Contracts.cs\n100644 blob a813b8343c8d601e1c9f21aefd7792d1d030e973\tserver-business/GenericQuestCore/core/QuestEngine.cs\n",
+      "heads": 96
+    },
+    {
+      "tree": "100644 blob 07b632dd6654c36ed1aacc8508b315ac99ca1f5d\tclient/UI/NewRecordedQuestJournalView.cs\n100644 blob b6afd4957622185ee6a90ef6caff9cfbc6f9a69b\tserver-business/GenericQuestCore/core/Contracts.cs\n100644 blob a813b8343c8d601e1c9f21aefd7792d1d030e973\tserver-business/GenericQuestCore/core/QuestEngine.cs\n",
+      "heads": 140
+    },
+    {
+      "tree": "100644 blob 4b7241233bf213f83808ffb3758448c1813657a0\tclient/UI/NewRecordedQuestJournalView.cs\n100644 blob b6afd4957622185ee6a90ef6caff9cfbc6f9a69b\tserver-business/GenericQuestCore/core/Contracts.cs\n100644 blob a813b8343c8d601e1c9f21aefd7792d1d030e973\tserver-business/GenericQuestCore/core/QuestEngine.cs\n",
+      "heads": 3
+    },
+    {
+      "tree": "100644 blob 589eb2c6f1dc72b7145825c7523960a436563201\tclient/UI/NewRecordedQuestJournalView.cs\n100644 blob b6afd4957622185ee6a90ef6caff9cfbc6f9a69b\tserver-business/GenericQuestCore/core/Contracts.cs\n100644 blob a813b8343c8d601e1c9f21aefd7792d1d030e973\tserver-business/GenericQuestCore/core/QuestEngine.cs\n",
+      "heads": 1
+    },
+    {
+      "tree": "100644 blob 74f62765291d6a7438f2426ee43ecb767f1393c5\tclient/UI/NewRecordedQuestJournalView.cs\n100644 blob b6afd4957622185ee6a90ef6caff9cfbc6f9a69b\tserver-business/GenericQuestCore/core/Contracts.cs\n100644 blob a813b8343c8d601e1c9f21aefd7792d1d030e973\tserver-business/GenericQuestCore/core/QuestEngine.cs\n",
+      "heads": 1
+    },
+    {
+      "tree": "100644 blob bf40f4aaeb694c63a6a1a43aa54ec69540e01611\tclient/UI/NewRecordedQuestJournalView.cs\n100644 blob b6afd4957622185ee6a90ef6caff9cfbc6f9a69b\tserver-business/GenericQuestCore/core/Contracts.cs\n100644 blob a813b8343c8d601e1c9f21aefd7792d1d030e973\tserver-business/GenericQuestCore/core/QuestEngine.cs\n",
+      "heads": 18
+    },
+    {
+      "tree": "100644 blob d429af151d4d772d12bd91411a37dc41f6b646b1\tclient/UI/NewRecordedQuestJournalView.cs\n100644 blob b6afd4957622185ee6a90ef6caff9cfbc6f9a69b\tserver-business/GenericQuestCore/core/Contracts.cs\n100644 blob a813b8343c8d601e1c9f21aefd7792d1d030e973\tserver-business/GenericQuestCore/core/QuestEngine.cs\n",
+      "heads": 1
+    }
+  ],
+  "comparison_scope": {
+    "paths": [
+      "server-business/GenericQuestCore/core/Contracts.cs",
+      "server-business/GenericQuestCore/core/QuestEngine.cs",
+      "client/UI/NewRecordedQuestJournalView.cs"
+    ],
+    "heads": 320,
+    "same_as_main": 140,
+    "note": "Exact archived paths only; no claim about other original task systems or later changes."
+  }
+}

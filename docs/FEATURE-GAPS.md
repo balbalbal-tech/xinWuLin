@@ -37,3 +37,7 @@
 ## 已发布候选的实际接入关系
 
 [任务unified、装备与地图衔接审计](published-entry-seams-20261108/README.md)确认任务ecf已经包含装备claim-v2祖先，但同一TLS route明确不协商equipment/upgrade，且movement保持同Map/Epoch；不能把已有代码误称为默认玩家一条链已打通。地图状态候选与任务改动文件无交集仅是静态结果。另列completion取消/失焦/进行中关闭的动态覆盖缺口，供任务路继续验证。
+
+## 来源取消字段与真正放弃任务
+
+[六任务取消字段投影审计](ordinary-quest-abandonment-gap-20261108/README.md)确认1204–1209保留cost10/ID0，但普通QuestDefinition与ActionKind没有放弃/费用操作；CancelContact仅撤销临时能力，原giveUp按钮明确只读刷新。新查320个非隔离发布head的7种GenericQuestCore tree和7种journal view，结论限定这些路径。成本单位及原规则未验证，不能猜扣费或以删除任务代替恢复。
