@@ -2683,3 +2683,16 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - 5ca0b3检查effectID11并跳过接下来项；其他effect读取source+D6的signed WORD及source属性B1，按32位wrap乘、signed除100、sign-extend后加进64位local270。其后仍有targetAA/43等路径，所以本批覆盖结果仍不等于终端概率门输入。
 
 差距结论：两个真实效果写入器可连接到有限持有属性模型，再按原门的读取和随机顺序消费；真实effect注册/激活、随机owner和后续金额变换仍未闭合。不得把“忽略防御”简化成永久布尔值、固定概率成功或直接满额扣血。已同步技能线，无运行代码修改。
+
+## 156. 次数型增减伤先改金额再消耗，真实效果生产是覆盖而非累加（静态取证）
+
+本批核验[四个完整FDE、32737字节](feature-gaps/damage-counted-scaling-20261108/SOURCE_PINS.json)，新增三个真实属性生产者315字节，复核完整receiver32422字节。聚焦5ca10c..5ca2e9；属性编号均十六进制，未运行原GS。
+
+- 第一段5ca10c先读target属性AA，仅signed>0才读43。计算wrap32(100+43)，sign-extend为64位，与当前local270作64位wrap乘，再signed向零除100并写回local270。只有写回之后才调用60abe0(target属性owner,AA,-1,mode1)。无论缩放后的金额是否为0/负数，只要此前门成功仍消耗一次；不能因为没有有效伤害而跳过扣次数。
+- 第二段5ca1b3读取target1DD，仅signed>0才再次读取1DD。以第二次值计算wrap32(100-value)，sign-extend后与当时金额作64位wrap乘、signed除100写回。此段没有消耗1DD，没有限定百分比<=100，也没有事后max0/1。第一次读用于门，第二次用于数值，两次不能在任意可变模型里直接合并。
+- 第三段5ca23a才读targetA9，signed>0时读取42，按wrap32(100-42)的sign-extended64位因子乘当前金额、signed除100。写回之后调用60abe0(A9,-1,mode1)。因此真实次序是AA门/43/金额写回/AA消费→1DD门/重读/金额写回→A9门/42/金额写回/A9消费。三次分别截断，不能合成一个百分比再只除一次，不能先缓存所有输入，更不能先扣次数后判断是否应用。
+- [71a808 AddDamageNum](feature-gaps/damage-counted-scaling-20261108/71a808.asm)写AA，[71a6ca ReduceDamageNum](feature-gaps/damage-counted-scaling-20261108/71a6ca.asm)写A9，[71a79e ReduceDamagePercentWithoutNumberLimit](feature-gaps/damage-counted-scaling-20261108/71a79e.asm)写1DD。三者模式0均调用60abe0(index,value,mode0)直接覆盖；模式非0调用60abe0(index,0,mode0)清除。它们不是mode1累加/减回输入，撤销也不是恢复旧值。
+- 三个生产者均无value正数门、无本地限幅或写后读取。因此次数的非负性不是这些handler提供的全域保证；receiver仍需保留signed>0判断。调用真实writer可能另有饱和/副作用，应复用其受支持语义，不把这三个handler误套到已恢复的13A/DA增量模型。
+- 5ca2e9后才按effectID10/12/13选择下一属性差值业务；本批不越过该分支，不把此时local270视为终端概率门或最终扣血金额。生产者的真实效果注册和值来源、43/42来源与live NPC状态仍需独立核验。
+
+差距结论：这是有实际次数消耗的连续状态变化，不是三个只读缩放函数。有限恢复应持有同一目标属性owner与金额，保留每个写回及消费顺序；未知writer域必须在执行前显式停止，不能部分写金额后假装消耗成功。已同步技能线，无Host/AI实际运行接入声明。
