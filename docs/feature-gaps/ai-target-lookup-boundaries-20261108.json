@@ -1,0 +1,43 @@
+{
+  "scope": "Static retained disassembly and fixed-baseline current code only; no target retirement, AI, skill or build execution",
+  "target_commit": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+  "existing_pin_manifest": "docs/gs-npc-original701-target-resolution/SOURCE_PINS.json",
+  "verified_instruction_evidence": [
+    {
+      "retained_disassembly": "docs/reverse/gs-ai/region-uid-companion/evidence/64140a.asm",
+      "bytes": 484,
+      "function_pin": {
+        "point": "0x64140a",
+        "entry": "0x64140a",
+        "end": "0x6415ee",
+        "sha256": "427235202ca60a0e9e8c1f11f1564d416ae105393c8aaa46c684fa987e4dfd8d"
+      }
+    },
+    {
+      "retained_disassembly": "docs/reverse/gs-ai/region-uid-companion/evidence/6418f8.asm",
+      "bytes": 259,
+      "function_pin": {
+        "point": "0x6418f8",
+        "entry": "0x6418f8",
+        "end": "0x6419fb",
+        "sha256": "f6a789e650a743e4f5ac26a11c82e6c09309dff94c36f9e09e313e1d811e6fbb"
+      }
+    }
+  ],
+  "current_boundary_markers": {
+    "server/GS/WalkStep/Recovered_Native701TargetResolution.cs": [
+      "sourceRoot.ReadKnownDword(0x12f0)!=3",
+      "0x12f4,4))!=-1",
+      "world!=100||currentRegion!=0",
+      "if(neighbor>=0)return Stop(false",
+      "ExactNpcPoolRelookup",
+      "Target Player lifetime outside actual owned pair.",
+      "Actual normal/kind4/eight-neighbor lookup returned0; caller maps it to return0.",
+      "InspectCurrentOriginal701TargetLookup",
+      "This does not resume",
+      "entry.Player.Read(8,4)!=uid"
+    ]
+  },
+  "boundary": "Managed identity checks are NEW adaptations; diagnostic caller rejection mapping is not execution of that return; complete ELF not reacquired",
+  "status": "PASS"
+}

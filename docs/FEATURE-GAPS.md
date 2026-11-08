@@ -587,3 +587,25 @@ DetachedBinding允许两次帧观察不同；当共同前缀已经返回、第�
 [安装桥](../server/GS/WalkStep/NewHeldTable5AiBridge.cs)要求独占已注册实际根；共同前缀继续依赖已有目标解析器或原生region/pool生产者，缺失时返回明确边界。该文件注释的“no scene factory or Host enables it”仅是此桥的声明，不作为全仓无其他入口的证明。后续接入应沿所选运行模式证明安装调用者、真实模板、region/pool归属、独立时钟、队列与消费者；只读查询、detached探针以及这个桥本身均不能替代整条实际链。已有有限接入也不能被笼统写成“完全没有AI”。
 
 本批 [调度静态证据](feature-gaps/ai-scheduler-boundaries-20261108.json) 从保留反汇编重新拼接176字节并匹配既有函数pin，核对当前调度、续写和安装边界。未重新取得或执行完整原ELF，未运行AI、战斗、编译或GUI；没有新增运行时资源哈希要求。
+
+## 第二十四批：怪物命令目标重查与区域搜索闭包
+
+仅审计实际施法消费前的目标解析，不修改冻结追击、队列或目标生命周期。
+
+### FG-AIUID-001：选中时的UID不是消费时的目标根授权
+
+原 [64140a区域UID查询](reverse/gs-ai/region-uid-companion/evidence/64140a.asm) 对负world/region返回0，依次查询当前region的普通链、kind4链，再遍历八个邻区；找到正索引后提前返回。[6418f8链查询](reverse/gs-ai/region-uid-companion/evidence/6418f8.asm) 按链节点索引查询对应池，再比较实体UID，返回匹配节点索引，并非遍历一个任意Host对象列表。这里是UID查找，不是最近敌人、视线或射程筛选。
+
+当前 [Original701目标解析](../server/GS/WalkStep/Recovered_Native701TargetResolution.cs) 从已经接纳的当前command3读取12F4=-1模式和12F8 UID，读取本根world/region，解析后再通过NPC池核对正索引对应的实际目标；玩家目标还核对Player池、保留槽、backing、UID及NPC绑定。这些CLR身份/所有权检查是NEW持有者适配，不是原生指针布局或原创建代次协议的直接证明。
+
+因此后续主动技能消费不能直接沿用选择阶段缓存的对象、按UID新建替身，或将网络actor type1直接当作原kind5。需要在消费阶段重新证明目标仍属于对应region/池和生命周期，覆盖选择后退出、卸载、索引复用及旧命令。上述异常覆盖是迁移验收要求，不是本批已执行测试。
+
+### FG-AIUID-002：未知邻区与确认无目标必须保持不同结果
+
+当前同一解析器仅覆盖world100/region0及有限真实链。普通链查无匹配后，要求kind4链确为空，再读取八个邻区索引；若存在非负邻区，返回Unsupported而非“没有目标”。全部已知空域才形成Supported、索引0以及调用者return0映射。不能用空集合代替未知区域，不能把越域或身份失败当成原本正常未命中。
+
+InspectCurrentOriginal701TargetLookup明确是只读诊断：它能核查真实当前命令的目标，但不继续挂起处理器、不再次pop，也不执行拒绝返回。旧 [目标解析验收说明](gs-npc-original701-target-resolution/SCOPE.md) 已将目标退休后的诊断失败与原调用者实际执行区分；本批没有重跑该历史验收。文件尾5b8fb6停点只是此切片边界，不表示后续独立续接全部缺失。
+
+落地优先项是为所选运行模式提供真实邻区/池生产者和退休协议，再贯通解析结果至消费拒绝或后续技能检查。查到目标不代表关系、距离、冷却或技能效果已获准；不能为了通过lookup而借用场景显示对象或跳过Unknown。
+
+本批 [目标解析静态证据](feature-gaps/ai-target-lookup-boundaries-20261108.json) 拼接两份保留反汇编并匹配既有函数pin，核对当前读取、身份及Unsupported边界。未重新取得完整ELF，未运行目标退休、AI、技能或构建；仅新增文档。
