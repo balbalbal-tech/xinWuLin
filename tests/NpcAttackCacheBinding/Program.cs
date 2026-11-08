@@ -16,6 +16,20 @@ Check(changed.N[0x1814]==-32768+7);Check(changed.N[0x1810]==1+7);
 Check(changed.N[0x180c]==-32768+7);Check(changed.N[0x1824]==1+7);
 var partial=new Owner(1,2){Fail=true};try{NpcAttackCacheBinding.BindReached5ad8b8(partial);throw new Exception("missing failure");}catch(InvalidOperationException){}
 Check(partial.N.ContainsKey(0x1814));Check(!partial.N.ContainsKey(0x1810));Check(!partial.A.ContainsKey(0x20));
+var fixture=new NpcTemplateRawTable(System.Text.Encoding.ASCII.GetBytes("h\n"+new string('\t',15)+"12;34\t56\n"),false);
+var pair=NpcAttackTemplateSource.ReadReachedRow(fixture,1);Check(pair.Physical68==(34<<16)+12);Check(pair.Magic6c==56);
+var bytes=File.ReadAllBytes("server-business/Online/CombatTestMap/Resources/npcs.original.txt");
+Check(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)).ToLowerInvariant()=="914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47");
+var table=new NpcTemplateRawTable(bytes,false);Check(table.RowCount==4953);
+for(int row=1;row<table.RowCount;row++){
+ var parsed=NpcAttackTemplateSource.ReadReachedRow(table,row);
+ var real=new Owner(parsed.Physical68,parsed.Magic6c);
+ NpcAttackCacheBinding.BindReached5ad8b8(real);NpcNonPlayerAttackRefresh.Run60877cNonKind5(real);
+ Check(real.A[0x7c]==unchecked((parsed.Physical68>>16)*100)/100);
+ Check(real.A[0x78]==(parsed.Physical68&65535));
+ Check(real.A[0x84]==unchecked((parsed.Magic6c>>16)*100)/100);
+ Check(real.A[0x80]==(parsed.Magic6c&65535));
+}
 Console.WriteLine($"PASS {checks} checks");
 class Owner(int physical,int magic):INpcAttackCacheBinding,INonPlayerAttackOwner,INonPlayerAttackNpc{
  public Dictionary<int,int>N=new(){{0x15c,0}},A=new();public List<string>Trace=new();public bool Dynamic,Fail;int reads;
