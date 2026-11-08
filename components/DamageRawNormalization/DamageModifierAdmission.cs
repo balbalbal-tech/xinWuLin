@@ -16,13 +16,14 @@ public sealed class DamageModifierAdmission
             throw new NotSupportedException("NEW fixed-source domain rejects changed or incomplete rule resources.");
         return new();
     }
+    public bool IsMissingModifierRule(int effectId) => effectId is 368 or 369 or 445 or 446;
     public bool Admit710f22(int effectId,bool targetPresent,ref int value,ref int duration)
     {
-        if(effectId!=369&&effectId!=445&&effectId!=446)
-            throw new NotSupportedException("Only the three proven general-tail paths.");
+        if(effectId!=368&&effectId!=369&&effectId!=445&&effectId!=446)
+            throw new NotSupportedException("Only the four proven general-tail paths.");
         // Managed ref arguments supply the original non-null value/time pointers.
         if(!targetPresent)return false;
-        // All three skip the countermeasure branches. The fixed source has no rule
+        // All four skip the countermeasure branches. The fixed source has no rule
         // for them. The tail preserves both values and succeeds for every duration.
         return true;
     }

@@ -7,9 +7,9 @@ public static class DamageModifierStateValue
     public static int Prepare(int effectId,int processedRecord44,int stack18,
         Func<int> selector6,Func<int,int> receiverAttribute)
     {
-        if(effectId==369)return processedRecord44;
+        if(effectId==368||effectId==369)return processedRecord44;
         if(effectId!=445&&effectId!=446)
-            throw new NotSupportedException("Only the three proven modifier effect IDs.");
+            throw new NotSupportedException("Only the four proven modifier effect IDs.");
         int attribute=selector6() switch
         {8 or 9=>0x4e,10 or 11=>0x4f,12 or 13=>0x4b,_=>-1};
         if(attribute>=0)
