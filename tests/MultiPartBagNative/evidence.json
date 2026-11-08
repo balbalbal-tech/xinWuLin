@@ -2,24 +2,29 @@
   "kind": "isolated-real-Godot-controls-and-real-Store-TCP",
   "defaultEntryEnabled": false,
   "pixelScreenshotVerified": false,
-  "nativeChecks": 31,
+  "nativeChecks": 34,
   "serverChecks": 2,
   "guard": {
     "exit": 0,
     "bounded_failure": null,
-    "elapsed_seconds": 17.55,
-    "peak_group_rss_kib": 802548,
-    "peak_process_rss_kib": 508400
+    "elapsed_seconds": 11.03,
+    "peak_group_rss_kib": 804220,
+    "peak_process_rss_kib": 506376
   },
   "sourceHashes": {
-    "tests/MultiPartBagNative/Probe.cs": "323aead98cf12cbc76221ed6b35b7219ccfd94e382320e19644541a91c29f473",
+    "tests/MultiPartBagNative/Probe.cs": "fa55ab19875531326991c8e812af3587ec7ba6e55f726f186af4cb3e2fe4be6c",
     "tests/MultiPartStoreSchema/NativeBagServer.cs": "30dc8cf5993f872f85947e388649acb7e12e393d90ec626e6364c7d5905b5017",
     "client/UI/NewMultiPartSourceBagView.cs": "aac2ff22d1fcafe226cbf1c212a5c98bc67b1a379267b0f7e22f3c1146bda6b1",
     "client/Business/NewMultiPartBagController.cs": "85423bde0468a0d0c2e12d7920f8bb319a0aef4e1d56497d83cd2c8e479d44e0",
-    "client/Business/NewMultiPartSelectedClient.cs": "42751e9ca4fb63b047a2d6d0be4825de6cf10f43492ac97feb768ee812f601a1",
-    "client/UI/NewMultiPartBagEntry.cs": "aae18b338ff4df047c3b7d10575710feded5fa9e50a27ab0511bcb43f1b3b5f3"
+    "client/Business/NewMultiPartSelectedClient.cs": "cbef8c5a1ce4d86eb71c2c34480fd28a5c0a58af21778d4b9bcf1d7d43e47540",
+    "client/UI/NewMultiPartBagEntry.cs": "aae18b338ff4df047c3b7d10575710feded5fa9e50a27ab0511bcb43f1b3b5f3",
+    "client/Business/NewMultiPartSelectedClient.Dispatched.cs": "ff41c544657ec28d6c2adf67d38349ba6139c8ca0a97564e81d04101f173eb4d",
+    "client/Business/NewMultiPartConnectionDispatch.cs": "435b9c01e2dd54739f1be15d26545354c3ac8d9e1186b5a66c0a669ec7fe24ff",
+    "client/Networking/GameConnection.cs": "43d892a7baf3608482150ce0999badccd3df6048e83ea2cc0e041fd47313166c",
+    "client/Networking/ConnectionMultiPartFence.cs": "e1877f084a771da7e60962bafd91da45b2c9d467d2ef8212e382ab6c04d13596",
+    "client/Networking/ConnectionReceiveDispatcher.cs": "b444e3e19f64e683b6a84285ac026dbc7d7f2c73360bc926516ea7cc3e80d917"
   },
-  "nativeAssemblySha256": "6e90f0fc59f6592dcec4bbc0abf373b894b12f2716d2b67b88f9e4508fd1b249",
+  "nativeAssemblySha256": "10a9d841177ef0f73789794283892ab37cc234f760de7c1fc1bd33319da9a77f",
   "sourcePrefabSha256": "ba11b856835d336ea154c713ab1ec99b2457acc345dc4f0beb4282e2d909f5ce",
   "guardScriptSha256": "30bdf1313d7f0460100a000e0bde6880e315e80e3573aa6a571aa0684f614139",
   "logicalViewport": [
@@ -30,5 +35,10 @@
   "priorAttempts": [
     "Preparation called with parent instead of client directory; missing DLL caused compile failure, before native runtime. Corrected argument, fresh stage.",
     "Entry assertion failed because headless supplied a 64x64 viewport; two follow-up diagnostic assertions located the mismatch. No guard trigger. Set and asserted explicit 1280x720 logical viewport; final native flow passed."
+  ],
+  "clientTransport": "actual GameConnection sole ReadLoop and ConnectionReceiveDispatcher",
+  "streamRegressionChecks": 279,
+  "priorAttemptsThisSlice": [
+    "First single-reader probe clicked while cancellation reply was still pending; UI correctly disabled action. Added wait for cancellation completion, no production gating or guard change."
   ]
 }

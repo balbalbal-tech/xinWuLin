@@ -45,3 +45,14 @@ All 44 original lifecycle checks pass. It intentionally avoids an unnecessary
 Host project reference; no Host functionality or substitute host is involved.
 Both projects run serially under the original lock and unchanged
 120-second/1024-MiB total/768-MiB process guard. No Godot or full Client/Host build.
+
+### Unified client state follow-up
+
+JoinDispatchedAsync now feeds the existing equipment state machine through this
+adapter, without a second reader. The same client still offers the exclusive
+Stream entry for non-GameConnection callers. The component includes the real
+state class and its dispatched partial; 30 loopback checks now include accepted
+state adoption and terminal OutcomeUnknown preservation. The earlier 44-check
+receiver regression remains historical evidence from the preceding commit;
+receiver code did not change in this follow-up. Actual Godot/Store integration
+is recorded separately in tests/MultiPartBagNative.

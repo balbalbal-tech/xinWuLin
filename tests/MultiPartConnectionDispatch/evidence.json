@@ -1,5 +1,5 @@
 {
-  "realLoopbackChecks": 24,
+  "realLoopbackChecks": 30,
   "originalReceiveLifecycleChecks": 44,
   "defaultFrontendEnabled": false,
   "hostStoreTestedThisSlice": false,
@@ -10,8 +10,11 @@
     "client/Networking/ConnectionMultiPartFence.cs": "e1877f084a771da7e60962bafd91da45b2c9d467d2ef8212e382ab6c04d13596",
     "client/Networking/ConnectionGracefulClose.cs": "38718df238f6720416b11479c5bd5a2229652f7fa4750e98470cb20469f71f34",
     "client/Networking/ConnectionReceiveDispatcher.cs": "b444e3e19f64e683b6a84285ac026dbc7d7f2c73360bc926516ea7cc3e80d917",
-    "tests/MultiPartConnectionDispatch/Program.cs": "d4f90dd78cd353800fc2a987a23bbdd54e4f9b6e30804ff41560e9556b8cb0ac",
-    "tests/JsonReceiveLifecycle/Program.cs": "69a83a97406554ef68417b6bf6a5f3a5a71bb97e0dbfd85273d039d2493c6a3c"
+    "tests/MultiPartConnectionDispatch/Program.cs": "99503ca952ddf96d2c52250b5b984d89c9b2c6e7c175577686962ff13160e321",
+    "tests/JsonReceiveLifecycle/Program.cs": "69a83a97406554ef68417b6bf6a5f3a5a71bb97e0dbfd85273d039d2493c6a3c",
+    "client/Business/NewMultiPartSelectedClient.cs": "cbef8c5a1ce4d86eb71c2c34480fd28a5c0a58af21778d4b9bcf1d7d43e47540",
+    "client/Business/NewMultiPartSelectedClient.Dispatched.cs": "ff41c544657ec28d6c2adf67d38349ba6139c8ca0a97564e81d04101f173eb4d"
   },
-  "sharedAssemblySha256": "83ed00589d3daef2eaf12b388e4f73e62302b5b79af1b4e34b7fae500ff5f76d"
+  "sharedAssemblySha256": "83ed00589d3daef2eaf12b388e4f73e62302b5b79af1b4e34b7fae500ff5f76d",
+  "originalReceiveLifecycleChecksNote": "44 checks passed preceding commit; networking code unchanged this slice"
 }

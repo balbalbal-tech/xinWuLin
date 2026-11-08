@@ -37,4 +37,14 @@ Check(oldWrite==GameConnection.BinaryWriteOutcome.NotConnected&&!peer2.GetStream
 var freshJoin=fresh.JoinAsync(Join(),stop.Token);_=await FrameCodec.ReadAsync(peer2.GetStream(),stop.Token);await FrameCodec.WriteAsync(peer2.GetStream(),NewMultiPartEquipmentTransport.JoinReply,Joined(),stop.Token);await Until(()=>!connection.Incoming.IsEmpty);Drain(connection,fresh);_=await freshJoin;
 using var cancelToken=new CancellationTokenSource();var pending=fresh.RequestAsync(Cancel(1),cancelToken.Token);_=await FrameCodec.ReadAsync(peer2.GetStream(),stop.Token);cancelToken.Cancel();await Bad(async()=>_=await pending,"cancellation_retires_pending_no_retry");Check(fresh.IsClosed&&connection.Connected,"adapter_retirement_does_not_close_replacement_transport");
 await FrameCodec.WriteAsync(peer2.GetStream(),NewMultiPartEquipmentTransport.Reply,Cancelled(1),stop.Token);await Until(()=>!connection.Incoming.IsEmpty);Drain(connection,fresh);Check(fresh.IsClosed,"late_reply_does_not_revive_adapter");
+// The same client state machine must preserve explicit Unknown through a terminal dispatcher.
+var(third,peer3)=await Open(connection);using var listener3=third;using var scope3=peer3;using var stateDispatch=new NewMultiPartConnectionDispatch(connection,()=>true);
+var selection=new NewCharacterLobbySelectionResult(Guid.NewGuid().ToString("N"),Guid.NewGuid().ToString("N"),1,new(Guid.NewGuid().ToString("N"),"owner","角色",1,NewOrdinaryCharacterDirectoryContract.NamePolicyId));
+var clientJoin=NewMultiPartSelectedClient.JoinDispatchedAsync(stateDispatch,selection,identity,stop.Token);
+_=await FrameCodec.ReadAsync(peer3.GetStream(),stop.Token);await FrameCodec.WriteAsync(peer3.GetStream(),NewMultiPartEquipmentTransport.JoinReply,Joined(),stop.Token);await Until(()=>!connection.Incoming.IsEmpty);Drain(connection,stateDispatch);using var stateClient=await clientJoin;
+Check(stateClient.State?.CharacterId=="owner"&&!stateClient.IsClosed,"shared_state_adopts_dispatched_join");
+var unknown=stateClient.CancelAsync(stop.Token);_=await FrameCodec.ReadAsync(peer3.GetStream(),stop.Token);
+await FrameCodec.WriteAsync(peer3.GetStream(),NewMultiPartEquipmentTransport.Reply,NewMultiPartEquipmentProtocol.EncodeReply(new(1,NewMultiPartEquipmentProtocol.Mode,1,NewMultiPartReplyCode.OutcomeUnknown,Guid.Empty,0,null)),stop.Token);await Until(()=>!connection.Incoming.IsEmpty);Drain(connection,stateDispatch);
+Check(!await unknown&&stateClient.OutcomeUnknown&&stateClient.NeedsResync&&stateClient.State is null&&stateClient.IsClosed,"explicit_unknown_survives_terminal_dispatch_without_false_success");
+Check(!stateClient.CanConfirm,"retired_dispatched_state_cannot_confirm");
 Console.WriteLine($"MULTIPART_CONNECTION_DISPATCH {checks} PASS; real loopback GameConnection reader and dispatch, no Host/GameUi activation");

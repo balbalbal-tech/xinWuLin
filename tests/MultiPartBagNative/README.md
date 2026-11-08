@@ -69,3 +69,27 @@ Godot otherwise supplied a 64×64 dummy window despite the project window settin
 that made the new corner entry button's center unreachable in the initial probe.
 Earlier bag-only native checks did not establish normal-resolution layout. This
 probe still establishes native geometry/input behavior, not rendered pixels.
+
+## Unified state over the single connection reader
+
+The current native probe uses actual GameConnection.ConnectAsync and its sole
+ReadLoop. The normal ConnectionReceiveDispatcher drains packets on the Godot
+thread into NewMultiPartConnectionDispatch. JoinDispatchedAsync then creates the
+same NewMultiPartSelectedClient consumed by the existing bag controller/view.
+Neither the state client nor the bag starts a second stream reader. Client
+retirement disposes its adapter but does not close a replacement connection.
+
+Both transport entries use the same Join/root/item/receipt validation and
+prepare/confirm/cancel state transitions. The legacy explicit Stream entry is
+retained for exclusive-reader callers and passed all 279 prior Store/client
+checks after this refactor. Never use that entry on GameConnection's stream.
+The single-reader probe now passes 34 native checks and two actual Store/cold-open
+checks. A separate actual loopback component checks an explicit OutcomeUnknown
+reply remains unknown after the dispatcher becomes terminal (30 total checks).
+
+An initial probe attempted the next click while cancellation was still in flight:
+the real UI correctly kept it disabled. The probe now awaits that server response
+before its next action. No guard limits or authorization gates changed.
+
+Normal lobby handoff/Main registration is still not automatic. The test-only
+bootstrap still supplies the genuine selection receipt as documented above.
