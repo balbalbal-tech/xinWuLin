@@ -1,0 +1,233 @@
+PASS 1 actual18_is_not16_15_or17
+PASS 2 distinct_manifest
+PASS 3 valid_owner_does_not_grant16_claim_on18
+PASS 4 valid_owner_does_not_grant15_claim_on18
+PASS 5 18_rejects16_equip
+PASS 6 18_rejects16_unequip
+PASS 7 all_rejected_equipment_operations_leave18_root_unchanged
+PASS 8 actual16_store_open_rejects18
+PASS 9 old16_factory_cannot_overwrite18
+PASS 10 old16_factory_cannot_inspect18_as_selected_world
+PASS 11 old16_factory_cannot_open18_as_gameplay
+PASS 12 no16_wrapper_or_credentials_manufactured
+PASS 13 all18_files_unchanged_after_cross_profile_attempts
+PASS 14 real18_cold_open_unchanged
+PASS 15 actual16_factory_still_works
+PASS 16 18_store_open_rejects16
+PASS 17 failed18_open_preserves16_empty_equipment
+PASS 18 read18_identity_is_not16_session
+PASS 19 fresh_read18_identity_no_equipment_1
+PASS 20 cannot_overwrite_read18_1
+PASS 21 read18_exclusive_root_1
+PASS 22 closed_read18_revoked_1
+PASS 23 read18_wrong_creation_rejected_1
+PASS 24 cold_read18_same_descriptor_1
+PASS 25 fresh_read18_identity_no_equipment_2
+PASS 26 cannot_overwrite_read18_2
+PASS 27 read18_exclusive_root_2
+PASS 28 closed_read18_revoked_2
+PASS 29 read18_wrong_creation_rejected_2
+PASS 30 cold_read18_same_descriptor_2
+PASS 31 fresh_read18_identity_no_equipment_3
+PASS 32 cannot_overwrite_read18_3
+PASS 33 read18_exclusive_root_3
+PASS 34 closed_read18_revoked_3
+PASS 35 read18_wrong_creation_rejected_3
+PASS 36 cold_read18_same_descriptor_3
+PASS 37 read18_open_does_not_create
+PASS 38 missing_read18_remains_absent
+PASS 39 read18_absolute_path_required
+PASS 40 read18_factory_rejects_actual16
+PASS 41 read18_existing_actual_root_no_capability
+AUTH PASS 1 invalid_digest_rejected
+AUTH PASS 2 invalid_credential_rejected
+AUTH PASS 3 other_stream_cannot_select
+AUTH PASS 4 invented_owner_rejected
+AUTH PASS 5 foreign_character_rejected
+AUTH PASS 6 foreign_root_rejected
+AUTH PASS 7 actual18_read_identity_no_equipment
+AUTH PASS 8 selection_one_use
+AUTH PASS 9 invented_selection_rejected
+AUTH PASS 10 foreign_stream_read_rejected
+AUTH PASS 11 reauth_retires_previous_selection
+AUTH PASS 12 reauth_retires_previous_owner
+AUTH PASS 13 wrong_credential_rejected
+AUTH PASS 14 failed_reauth_also_retires_selection
+AUTH PASS 15 closed_transport_rejected
+AUTH PASS 16 closed_gate_rejected
+AUTH PASS 17 gate_dispose_releases_owned_session
+AUTH PASS 18 authentication_did_not_mutate_actual_root
+TCP PASS 1 foreign_stream_not_claimed
+TCP PASS 2 second_reader_owner_rejected
+TCP PASS 3 concurrent_reader_rejected
+TCP PASS 4 actual_tcp_frame_processed
+TCP PASS 5 actual_tcp_reply_opcode
+TCP PASS 6 actual_root_descriptor_never_grants_actions
+TCP PASS 7 codec_rejects_equipment_grant
+TCP PASS 8 codec_rejects_task_grant
+TCP PASS 9 increasing_request_same_reader
+TCP PASS 10 next_reply_matches_request
+TCP PASS 11 eof_closes_route
+TCP PASS 12 route_disposes_actual_root_session
+TCP PASS 13 actual_root_unchanged_normal
+TCP PASS 14 foreign_stream_not_claimed
+TCP PASS 15 second_reader_owner_rejected
+TCP PASS 16 concurrent_reader_rejected
+TCP PASS 17 invalid_frame_closes_wrong-opcode
+TCP PASS 18 route_disposes_actual_root_session
+TCP PASS 19 actual_root_unchanged_wrong-opcode
+TCP PASS 20 foreign_stream_not_claimed
+TCP PASS 21 second_reader_owner_rejected
+TCP PASS 22 concurrent_reader_rejected
+TCP PASS 23 actual_tcp_frame_processed
+TCP PASS 24 actual_tcp_reply_opcode
+TCP PASS 25 actual_root_descriptor_never_grants_actions
+TCP PASS 26 codec_rejects_equipment_grant
+TCP PASS 27 codec_rejects_task_grant
+TCP PASS 28 replay_closes_route
+TCP PASS 29 route_disposes_actual_root_session
+TCP PASS 30 actual_root_unchanged_replay
+TCP PASS 31 foreign_stream_not_claimed
+TCP PASS 32 second_reader_owner_rejected
+TCP PASS 33 concurrent_reader_rejected
+TCP PASS 34 invalid_frame_closes_retired
+TCP PASS 35 route_disposes_actual_root_session
+TCP PASS 36 actual_root_unchanged_retired
+TCP PASS 37 foreign_stream_not_claimed
+TCP PASS 38 second_reader_owner_rejected
+TCP PASS 39 concurrent_reader_rejected
+TCP PASS 40 invalid_frame_closes_foreign-root
+TCP PASS 41 route_disposes_actual_root_session
+TCP PASS 42 actual_root_unchanged_foreign-root
+TCP PASS 43 foreign_stream_not_claimed
+TCP PASS 44 second_reader_owner_rejected
+TCP PASS 45 concurrent_reader_rejected
+TCP PASS 46 invalid_frame_closes_wrong-identity
+TCP PASS 47 route_disposes_actual_root_session
+TCP PASS 48 actual_root_unchanged_wrong-identity
+TCP PASS 49 foreign_stream_not_claimed
+TCP PASS 50 second_reader_owner_rejected
+TCP PASS 51 concurrent_reader_rejected
+TCP PASS 52 invalid_frame_closes_revision
+TCP PASS 53 route_disposes_actual_root_session
+TCP PASS 54 actual_root_unchanged_revision
+TCP PASS 55 foreign_stream_not_claimed
+TCP PASS 56 second_reader_owner_rejected
+TCP PASS 57 concurrent_reader_rejected
+TCP PASS 58 invalid_frame_closes_malformed
+TCP PASS 59 route_disposes_actual_root_session
+TCP PASS 60 actual_root_unchanged_malformed
+TLS PASS 1 cleartext_stream_rejected_before_read
+TLS PASS 2 real_loopback_authenticated_tls_normal
+TLS PASS 3 tls_login_selection_ack
+TLS PASS 4 tls_selected_actual_root_no_action_grant
+TLS PASS 5 same_tls_stream_read_route_handoff
+TLS PASS 6 real_tls_descriptor_reply
+TLS PASS 7 tls_login_cannot_reclaim_stream
+TLS PASS 8 tls_failure_or_close_releases_root
+TLS PASS 9 tls_root_unchanged_normal
+TLS PASS 10 real_loopback_authenticated_tls_wrong-credential
+TLS PASS 11 tls_rejects_wrong-credential
+TLS PASS 12 tls_failure_or_close_releases_root
+TLS PASS 13 tls_root_unchanged_wrong-credential
+TLS PASS 14 real_loopback_authenticated_tls_wrong-root
+TLS PASS 15 tls_rejects_wrong-root
+TLS PASS 16 tls_failure_or_close_releases_root
+TLS PASS 17 tls_root_unchanged_wrong-root
+TLS PASS 18 real_loopback_authenticated_tls_wrong-profile
+TLS PASS 19 tls_rejects_wrong-profile
+TLS PASS 20 tls_failure_or_close_releases_root
+TLS PASS 21 tls_root_unchanged_wrong-profile
+TLS PASS 22 real_loopback_authenticated_tls_wrong-opcode
+TLS PASS 23 tls_rejects_wrong-opcode
+TLS PASS 24 tls_failure_or_close_releases_root
+TLS PASS 25 tls_root_unchanged_wrong-opcode
+TASK TLS PASS 1 intent_cannot_grant_equipment
+TASK TLS PASS 2 intent_cannot_expand_task_scope
+TASK TLS PASS 3 join_cannot_supply_client_pose
+TASK TLS PASS 4 task_entry_rejects_cleartext
+TASK TLS PASS 5 task_entry_rejects_old16_directory
+TASK TLS PASS 6 explicit_task_intent_ack
+TASK TLS PASS 7 actual18_directory_authenticated
+TASK TLS PASS 8 actual18_fresh_character_created_over_tls
+TASK TLS PASS 9 actual18_character_listed
+TASK TLS PASS 10 actual18_selected_independent_factory
+TASK TLS PASS 11 selection_alone_not_store_authorization
+TASK TLS PASS 12 foreign_transport_cannot_consume
+TASK TLS PASS 13 no_token_fallback
+TASK TLS PASS 14 actual_same_tls_one_use_owner_bound
+TASK TLS PASS 15 selection_replay_rejected
+TASK TLS PASS 16 authorization_no_root_reward_equipment_mutation
+TASK TLS PASS 17 explicit_task_intent_ack
+TASK TLS PASS 18 actual_directory_rejects_wrong_credential
+TASK TLS PASS 19 no_implicit_upgrade_wrong-intent
+TASK TLS PASS 20 no_implicit_upgrade_readonly-opcode
+TASK TLS PASS 21 explicit_task_intent_ack
+TASK TLS PASS 22 actual18_directory_authenticated
+TASK TLS PASS 23 actual18_fresh_character_created_over_tls
+TASK TLS PASS 24 actual18_character_listed
+TASK TLS PASS 25 actual18_selected_independent_factory
+TASK TLS PASS 26 selection_alone_not_store_authorization
+TASK TLS PASS 27 actual_task_join_reply
+TASK TLS PASS 28 actual_tls_task_map_entry
+TASK TLS PASS 29 real_map_owner_epoch_revision_advance
+TASK TLS PASS 30 entry_pose_only_from_server_saved_root
+TASK TLS PASS 31 reply_matches_actual_map_root_no_actions
+TASK TLS PASS 32 map_entry_no_xp_or_equipment_grant
+TASK TLS PASS 33 closed_map_lifecycle_revoked
+TASK TLS PASS 34 accepted_join_cold_root_matches_wire
+TASK TLS PASS 35 explicit_task_intent_ack
+TASK TLS PASS 36 actual18_directory_authenticated
+TASK TLS PASS 37 actual18_fresh_character_created_over_tls
+TASK TLS PASS 38 actual18_character_listed
+TASK TLS PASS 39 actual18_selected_independent_factory
+TASK TLS PASS 40 selection_alone_not_store_authorization
+TASK TLS PASS 41 actual_task_join_reply
+TASK TLS PASS 42 invalid_join_rejected_join-wrong-id
+TASK TLS PASS 43 rejected_join_cold_root_unchanged
+TASK TLS PASS 44 explicit_task_intent_ack
+TASK TLS PASS 45 actual18_directory_authenticated
+TASK TLS PASS 46 actual18_fresh_character_created_over_tls
+TASK TLS PASS 47 actual18_character_listed
+TASK TLS PASS 48 actual18_selected_independent_factory
+TASK TLS PASS 49 selection_alone_not_store_authorization
+TASK TLS PASS 50 actual_task_join_reply
+TASK TLS PASS 51 invalid_join_rejected_join-wrong-identity
+TASK TLS PASS 52 rejected_join_cold_root_unchanged
+TASK TLS PASS 53 explicit_task_intent_ack
+TASK TLS PASS 54 actual18_directory_authenticated
+TASK TLS PASS 55 actual18_fresh_character_created_over_tls
+TASK TLS PASS 56 actual18_character_listed
+TASK TLS PASS 57 actual18_selected_independent_factory
+TASK TLS PASS 58 selection_alone_not_store_authorization
+TASK TLS PASS 59 actual_task_join_reply
+TASK TLS PASS 60 actual_tls_task_map_entry
+TASK TLS PASS 61 real_map_owner_epoch_revision_advance
+TASK TLS PASS 62 entry_pose_only_from_server_saved_root
+TASK TLS PASS 63 reply_matches_actual_map_root_no_actions
+TASK TLS PASS 64 map_entry_no_xp_or_equipment_grant
+CHANNEL PASS 1 actual_task_ready_opcode
+CHANNEL PASS 2 nonce_ready_matches_actual_map_root
+CHANNEL PASS 3 join_state_access_retired_after_transfer
+CHANNEL PASS 4 only_one_task_channel_transfer
+CHANNEL PASS 5 same_reader_processed_task_frame
+CHANNEL PASS 6 task_reply_opcode
+CHANNEL PASS 7 real_service_cancel_no_root_mutation
+CHANNEL PASS 8 same_reader_processed_task_frame
+CHANNEL PASS 9 task_reply_opcode
+CHANNEL PASS 10 real_service_stale_root_cas_rejected
+CHANNEL PASS 11 same_reader_processed_task_frame
+CHANNEL PASS 12 task_reply_opcode
+CHANNEL PASS 13 fresh_level1_cannot_bypass_real_contact_qualification
+Unhandled exception. System.IO.InvalidDataException: rebind_task_nonce_or_replay
+   at Jianxia2.BusinessHost.ConfiguredWorld.NewRebindGuideFrameRoute.ProcessNextAsync(CancellationToken stop) in /workspace/scratch/82170c2f696a/inventory-armor-work-20261108/server-business/Online/ReviewedGuide1267/NewRebindGuideFrameRoute.cs:line 33
+   at Jianxia2.BusinessHost.SourceItems.RebindTaskSelectedMapJoin.TaskChannel.ProcessNextAsync(CancellationToken stop) in /workspace/scratch/82170c2f696a/inventory-armor-work-20261108/server-business/Online/SourceItems/RebindTaskSelectedMapJoin.TaskChannel.cs:line 36
+   at RebindTaskChannelChecks.<>c__DisplayClass1_0.<<Run>b__7>d.MoveNext() in /workspace/scratch/82170c2f696a/inventory-armor-work-20261108/tests/CombinedProfileWorldFactory/RebindTaskChannelChecks.cs:line 33
+--- End of stack trace from previous location ---
+   at RebindTaskChannelChecks.<>c__DisplayClass1_0.<<Run>g__Reject|1>d.MoveNext() in /workspace/scratch/82170c2f696a/inventory-armor-work-20261108/tests/CombinedProfileWorldFactory/RebindTaskChannelChecks.cs:line 9
+--- End of stack trace from previous location ---
+   at RebindTaskChannelChecks.Run(RebindTaskSelectedMapJoin joined, Stream peer, NewConfiguredWorldCatalog catalog, NewGuide1267SourceBinding binding, CombatQuestSnapshot expected, String scenario, CancellationToken stop) in /workspace/scratch/82170c2f696a/inventory-armor-work-20261108/tests/CombinedProfileWorldFactory/RebindTaskChannelChecks.cs:line 33
+   at RebindTaskTlsChecks.Run(NewRebindCharacterWorldRootFactory factory, NewCombinedCharacterWorldRootFactory old16, String parent, NewConfiguredWorldCatalog catalog, NewConfiguredPopulationCatalog population, NewGuide1267SourceBinding binding) in /workspace/scratch/82170c2f696a/inventory-armor-work-20261108/tests/CombinedProfileWorldFactory/RebindTaskTlsChecks.cs:line 74
+   at ProfileBoundaryChecks.Run(String repo, String baseline, String fresh, String maps) in /workspace/scratch/82170c2f696a/inventory-armor-work-20261108/tests/CombinedProfileWorldFactory/ProfileBoundaryChecks.cs:line 84
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/inventory-armor-work-20261108/tests/CombinedProfileWorldFactory/Program.cs:line 10
+   at Program.<Main>(String[] args)

@@ -3,7 +3,7 @@ using System.Security.Cryptography;using System.Security.Cryptography.X509Certif
 using Jianxia2.Shared;using Jianxia2.Shared.ConfiguredWorld;using Jianxia2.BusinessHost.ConfiguredWorld;
 internal static class RebindTaskTlsChecks
 {
- internal static async Task<int> Run(NewRebindCharacterWorldRootFactory factory,NewCombinedCharacterWorldRootFactory old16,string parent,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population)
+ internal static async Task<int> Run(NewRebindCharacterWorldRootFactory factory,NewCombinedCharacterWorldRootFactory old16,string parent,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,NewGuide1267SourceBinding binding)
  {
   if(Directory.Exists(parent))throw new IOException("fresh_tls_directory_parent");Directory.CreateDirectory(parent);
   int checks=0;void Check(bool b,string n){if(!b)throw new Exception(n);Console.WriteLine($"TASK TLS PASS {++checks} {n}");}
@@ -19,7 +19,7 @@ internal static class RebindTaskTlsChecks
   using var rsa=RSA.Create(2048);var cr=new CertificateRequest("CN=localhost",rsa,HashAlgorithmName.SHA256,RSASignaturePadding.Pkcs1);
   using var certificate=cr.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-1),DateTimeOffset.UtcNow.AddMinutes(5));byte[] pin=certificate.GetCertHash(HashAlgorithmName.SHA256);
   using var stop=new CancellationTokenSource(TimeSpan.FromSeconds(40));
-  foreach(string scenario in new[]{"normal","wrong-credential","wrong-intent","readonly-opcode","join","join-wrong-id","join-wrong-identity"})
+  foreach(string scenario in new[]{"normal","wrong-credential","wrong-intent","readonly-opcode","join","join-wrong-id","join-wrong-identity","join-channel","join-channel-bad-identity","join-channel-bad-nonce"})
   {
    using var directory=NewOrdinaryCharacterDirectory.CreateFresh(Path.Combine(parent,scenario),factory,credential);
    using var listener=new TcpListener(IPAddress.Loopback,0);listener.Start();using var client=new TcpClient();var accepting=listener.AcceptTcpClientAsync(stop.Token);
@@ -61,7 +61,7 @@ internal static class RebindTaskTlsChecks
     await FrameCodec.WriteAsync(peer,NewRebindTaskMapJoinProtocol.Request,NewRebindTaskMapJoinProtocol.Encode(join),stop.Token);
     var joined=await joining;var frame=await FrameCodec.ReadAsync(peer,stop.Token);
     Check(frame?.Opcode==NewRebindTaskMapJoinProtocol.Reply,"actual_task_join_reply");var reply=NewRebindTaskMapJoinProtocol.DecodeReply(frame!.Payload);
-    if(scenario!="join"){
+    if(scenario is "join-wrong-id" or "join-wrong-identity"){
      Check(joined is null&&reply.Code==NewRebindTaskMapJoinCode.Rejected&&reply.State is null,"invalid_join_rejected_"+scenario);
      using var cold=factory.Open(Path.Combine(parent,scenario,"characters",listing.Listing.Rows[0].SlotId),factory.CreatePolicy("任务角色",3));
      Check(cold.WorldSave.Aggregate.ReadCommittedBytes().SequenceEqual(original),"rejected_join_cold_root_unchanged");continue;}
@@ -71,6 +71,7 @@ internal static class RebindTaskTlsChecks
     Check(world.Position.X==stored.X&&world.Position.Z==stored.Z&&world.Position.ClientMapId==stored.ClientMapId,"entry_pose_only_from_server_saved_root");
     Check(reply.State!.StoreRevision==now.StoreRevision&&reply.State.RootSha256==now.AggregateSha256&&!reply.State.EquipmentEnabled&&!reply.State.TaskRouteEnabled,"reply_matches_actual_map_root_no_actions");
     Check(now.TotalExperience==before.TotalExperience&&now.MultiEquipment?.Instance is null,"map_entry_no_xp_or_equipment_grant");
+    if(scenario.StartsWith("join-channel",StringComparison.Ordinal))checks+=await RebindTaskChannelChecks.Run(joined,peer,catalog,binding,now,scenario,stop.Token);
     joined.Dispose();await Reject(()=>{joined.ReadCurrent();return Task.CompletedTask;},"closed_map_lifecycle_revoked");
     using(var cold=factory.Open(Path.Combine(parent,scenario,"characters",listing.Listing.Rows[0].SlotId),factory.CreatePolicy("任务角色",3)))Check(cold.WorldSave.Aggregate.Read().AggregateSha256==now.AggregateSha256&&cold.WorldSave.Aggregate.Read().Position==now.Position,"accepted_join_cold_root_matches_wire");continue;
    }

@@ -10,13 +10,13 @@ namespace Jianxia2.BusinessHost.SourceItems;
 
 // Takes ownership after the TLS lobby reader has returned. Position comes solely
 // from the selected saved root. No task/equipment request loop is installed here.
-internal sealed class RebindTaskSelectedMapJoin:IDisposable
+internal sealed partial class RebindTaskSelectedMapJoin:IDisposable
 {
  static readonly ConditionalWeakTable<Stream,object> claims=new();
  internal static string IdentitySha256=>G.Policy.Hash(new{Version=1,Protocol=NewRebindTaskMapJoinProtocol.Mode,Entry=RebindMapEntrySession.IdentitySha256,Position="server-stored-next-epoch-revision",Equipment=false,TaskRoute=false});
- readonly Stream stream;readonly NewRebindTaskTlsSelection selection;readonly RebindMapEntrySession map;readonly Action retire;int closed;
+ readonly Stream stream;readonly NewRebindTaskTlsSelection selection;readonly RebindMapEntrySession map;readonly Action retire;int closed;int taskTransfer;
  RebindTaskSelectedMapJoin(Stream stream,NewRebindTaskTlsSelection selection,RebindMapEntrySession map,Action retire){this.stream=stream;this.selection=selection;this.map=map;this.retire=retire;}
- internal CombatQuestSnapshot ReadCurrent(){ObjectDisposedException.ThrowIf(Volatile.Read(ref closed)!=0,this);return map.ReadCurrent();}
+ internal CombatQuestSnapshot ReadCurrent(){ObjectDisposedException.ThrowIf(Volatile.Read(ref closed)!=0,this);if(Volatile.Read(ref taskTransfer)!=0)throw new InvalidOperationException("rebind_join_reader_transferred");return map.ReadCurrent();}
  internal static async Task<RebindTaskSelectedMapJoin?> AcceptAsync(Stream stream,NewRebindTaskTlsSelection selection,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,CancellationToken stop)
  {
   RebindTaskSelectedMapJoin? result=null;var save=selection.Game.WorldSave;bool active=true;

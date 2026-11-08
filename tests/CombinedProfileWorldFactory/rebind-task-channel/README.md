@@ -1,0 +1,11 @@
+# Explicit single-reader transfer from TLS map Join to reviewed task channel
+
+The schema18 Join acknowledges a map lifecycle with task/equipment routes disabled. A separate63148 request must explicitly name the fixed reviewed-task route identity before the server constructs that route and sends its Ready/nonce. No request contains a pose, level, source item or reward. Equipment remains disabled.
+
+Transfer is one-way and single-use. The Join cannot read state or accept another channel once transfer starts. The returned wrapper exposes only the real task route's ProcessNext/Dispose and owns the previous Join/root/stream lifetime; it does not expose MapJournal, Store or lease. There is no second GameConnection reader. Failure or exit disposes the task route, map, selected world and TLS stream.
+
+This optional integration does not register a default Host/UI route, silently upgrade read-only authentication, or bypass real contact/level/phase checks. At the current fixed server-owned spawn, the integrated fresh level1 test must reject1267 acceptance. No pose or XP is fabricated to make that pass. The NPC lane independently validates its full level3 original-NPC acceptance path. Movement and recovery composition remain separate work.
+
+Fixed dependency merge d284db52 combines Join94584e410 with NPC task protocol v1 commit035354cd. This slice changes only the Join transfer wrapper, channel-open codec and integration tests, not the NPC task service/route or Store. Later v2 Visit work is intentionally not merged into these v1 results.
+
+Validation:259 total checks pass (63 new end-to-end channel/teardown/cold-root checks plus196 earlier checks),14.05s exit0; group peak746892KiB/process570848KiB under unchanged120s/1024MiB/768MiB guard/shared lock. The first run reached the correct replay rejection but the fixture's negative-test catch omitted InvalidDataException; it failed normally, with no guard trigger. Only that test catch was corrected. Both logs remain. Actual source compiled includes Store/Core, binding/contact service/frame route and TLS/Join lifecycle; no full Host/Client build or default entry was used. The integrated fresh character stays level1 and gains no quest/reward/equipment. NPC's separate successful level3 acceptance tests are inherited evidence, not claimed as this TLS prefix's positive acceptance run.
