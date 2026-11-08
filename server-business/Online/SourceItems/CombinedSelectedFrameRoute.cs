@@ -8,11 +8,11 @@ using G=XinWuLin.GenericNewQuest;
 namespace Jianxia2.BusinessHost.SourceItems;
 
 // Optional schema16 Join and movement route. The lobby reader has returned before
-// this adapter takes the stream. No claim/reward opcode and no default registration.
+// this adapter takes the stream. No arbitrary item/reward opcode and no default registration.
 internal sealed class CombinedSelectedFrameRoute:IDisposable
 {
  static readonly ConditionalWeakTable<Stream,object> joined=new();
- internal static string IdentitySha256=>G.Policy.Hash(new{Version=1,Protocol=NewCombinedEquipmentProtocol.Mode,MapEntry=CombinedMapEntrySession.IdentitySha256,EquipmentPolicy=FreshCombatQuestStore.CombinedEquipmentOperationsPolicySha256,Claim="server-only"});
+ internal static string IdentitySha256=>G.Policy.Hash(new{Version=1,Protocol=NewCombinedEquipmentProtocol.Mode,MapEntry=CombinedMapEntrySession.IdentitySha256,EquipmentPolicy=FreshCombatQuestStore.CombinedEquipmentOperationsPolicySha256,Claim="fixed-source-once-per-character-two-step-root-ticket-v2"});
  readonly Stream stream;readonly CombinedMapEntrySession map;readonly CombinedEquipmentService service;int reading;volatile bool closed;
  CombinedSelectedFrameRoute(Stream stream,CombinedMapEntrySession map){this.stream=stream;this.map=map;service=new(map);}
  internal static async Task<CombinedSelectedFrameRoute?> AcceptSelectedAsync(Stream stream,NewConfiguredManualLevelWorldSave save,NewOrdinaryCharacterSelectionAuthorization authorization,object gate,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,Func<NewConfiguredWorldPosition> position,Func<bool> active,CancellationToken stop)

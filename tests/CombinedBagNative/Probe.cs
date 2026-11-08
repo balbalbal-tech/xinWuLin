@@ -31,7 +31,7 @@ public partial class Probe:Node
       {
        state.ShowSelector();var selector=state.Selector;
        if(selector.Current!.Rows.Length==1){selectionRequested=true;selector.RequestSelect(selector.Current,selector.Current.Rows.Single().OpaqueId);}
-       else if(!creationRequested){creationRequested=true;state.ShowCreator();state.Creator.RequestCreate(state.Creator.Current!,1,"控件新建");}
+       else if(!creationRequested){creationRequested=true;state.ShowCreator();state.Creator.RequestCreate(state.Creator.Current!,3,"控件新建");}
       }
      }
      else if(!lobby.IsAuthenticated)lobbyReady.TrySetException(new InvalidDataException("probe_lobby_auth_rejected"));
@@ -85,7 +85,7 @@ public partial class Probe:Node
    var handoff=await lobbyReady.Task.WaitAsync(stop.Token);
    using var transport=new NewCombinedConnectionDispatch(connection,()=>IsInsideTree(),lobbyLease);dispatch=transport;
    using var client=await NewCombinedSelectedClient.JoinLobbyDispatchedAsync(lobby,lobbyLease,handoff,transport,endpoint.Identity,stop.Token);
-   Check(!creationRequested&&handoff.Character.Name=="组合控件","native_real_existing_combined_character_selection");
+   Check(creationRequested&&handoff.Character.Name=="控件新建","native_real_combined_creation_before_selection");
    Check(lobby.EnteredCombined&&!lobby.EnteredMultiPart&&!lobby.EnteredWorld,"actual_lobby_bridge_without_normal_world_admission");
    var entry=new NewCombinedBagEntry{Name="OptionalEntry",Size=new(1280,720)};AddChild(entry);entry.Bind(client);
    view=entry.GetNode<NewCombinedSourceBagView>("OptionalCombinedBag");
@@ -108,6 +108,10 @@ public partial class Probe:Node
    Input.ParseInputEvent(new InputEventKey{Keycode=Key.B,Pressed=true});await Wait(()=>!view.Visible,"entry_B_closes");Check(!view.Visible,"entry_keyboard_closes_bag");
    Input.ParseInputEvent(new InputEventKey{Keycode=Key.B,Pressed=false});Input.ParseInputEvent(new InputEventKey{Keycode=Key.B,Pressed=true});await Wait(()=>view.Visible,"entry_B_opens");await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
    Check(Desc(view).OfType<SourcePrefabView>().Single().SourceNodeCount>0,"actual_original_bag_loaded");Check(Button("核验卸下").Disabled&&Button("确认本次").Disabled,"inactive_action_buttons_disabled");
+   Check(client.State!.Equipment is null&&!Button("核验领取").Disabled&&Button("核验穿戴").Disabled,"native_fresh_item_absent_claim_available");
+   await Click("核验领取");await Wait(()=>client.CanConfirm&&!Button("确认本次").Disabled,"claim_prepare_cancel");Check(client.State!.Equipment is null,"claim_prepare_no_optimistic_item");await Click("关闭");await Wait(()=>!view.Visible&&!client.CanConfirm,"claim_cancel");
+   Input.ParseInputEvent(new InputEventKey{Keycode=Key.B,Pressed=true});await Wait(()=>view.Visible&&!Button("核验领取").Disabled,"claim_reopen");Check(client.State!.Equipment is null,"claim_cancel_no_item");
+   await Click("核验领取");await Wait(()=>client.CanConfirm&&!Button("确认本次").Disabled,"claim_prepare");await Click("确认本次");await Wait(()=>client.State?.Equipment?.Location=="bag:0"&&!Button("核验穿戴").Disabled,"claim_commit");Check(Button("核验领取").Disabled,"second_claim_disabled");
    Check(Desc(view).OfType<Label>().Any(x=>x.Name=="CombinedOwnedDescription"&&x.Text.Contains(client.State!.Equipment!.InstanceId)),"native_label_exact_owned_identity");
    await Click("核验穿戴");await Wait(()=>client.CanConfirm&&!Button("确认本次").Disabled,"equip_prepare");Check(client.State!.Equipment!.Location=="bag:0","native_prepare_no_optimistic_equip");
    await Click("确认本次");await Wait(()=>client.State?.Equipment?.Location=="worn:2"&&!Button("核验卸下").Disabled,"equip_commit");

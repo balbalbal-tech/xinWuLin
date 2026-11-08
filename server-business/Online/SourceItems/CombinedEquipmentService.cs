@@ -3,12 +3,13 @@ using XinWuLin.NewQuest1201.Persistence;
 using Jianxia2.Shared.ConfiguredWorld;
 namespace Jianxia2.BusinessHost.SourceItems;
 
-public enum CombinedMoveAction { Equip, Unequip }
+public enum CombinedMoveAction { Equip, Unequip, Claim }
 public sealed record CombinedMoveRequest(long RequestId,long StoreRevision,string AggregateSha256,string InstanceId,int Generation,CombinedMoveAction Action);
 public sealed record CombinedMoveTicket(Guid Token,long ExpiresAtMilliseconds);
 
 // Server-side service entry, not registered with a TCP opcode. The caller owns the
-// authenticated lease and shared host lock; NPC reward issuance is deliberately absent.
+// authenticated map capability and shared host lock. Claim is a fixed-source,
+// once-per-character training item, not an NPC reward or arbitrary item grant.
 internal sealed class CombinedEquipmentService:IDisposable
 {
     readonly object gate;readonly CombinedMapEntrySession map;
@@ -34,7 +35,7 @@ internal sealed class CombinedEquipmentService:IDisposable
         {
             pending=null;var root=Capture();Sequence(request.RequestId);
             var p=root.MultiEquipment;var i=p?.Instance;
-            if(!Enum.IsDefined(request.Action)||root.StoreRevision!=request.StoreRevision||root.AggregateSha256!=request.AggregateSha256||i is null||i.InstanceId!=request.InstanceId||i.Generation!=request.Generation||p!.Locations[0]!=(request.Action==CombinedMoveAction.Equip?"bag:0":"worn:2"))throw new InvalidOperationException("combined_service_request");
+            if(!Enum.IsDefined(request.Action)||root.StoreRevision!=request.StoreRevision||root.AggregateSha256!=request.AggregateSha256||(request.Action==CombinedMoveAction.Claim?p is not{Version:1,Revision:0,Instance:null,Claim:null}||request.InstanceId!=""||request.Generation!=0:i is null||i.InstanceId!=request.InstanceId||i.Generation!=request.Generation||p!.Locations[0]!=(request.Action==CombinedMoveAction.Equip?"bag:0":"worn:2")))throw new InvalidOperationException("combined_service_request");
             var ticket=new CombinedMoveTicket(Guid.NewGuid(),checked(Now()+NewCombinedEquipmentProtocol.CapabilityLifetimeMilliseconds));pending=new(ticket,request,root);return ticket;
         }
     }
@@ -46,6 +47,7 @@ internal sealed class CombinedEquipmentService:IDisposable
             var cap=pending;pending=null;var root=Capture();Sequence(requestId);
             if(cap is null||ticket==Guid.Empty||ticket!=cap.Ticket.Token||Now()>=cap.Ticket.ExpiresAtMilliseconds||!ReferenceEquals(root,cap.Root))throw new InvalidOperationException("combined_service_ticket");
             string operation=Guid.NewGuid().ToString("N");var r=cap.Request;
+            if(r.Action==CombinedMoveAction.Claim)return map.WithCurrent((store,lease,journal,current)=>store.ClaimCombinedTrainingWeapon(lease,root,operation));
             return r.Action==CombinedMoveAction.Equip?map.WithCurrent((store,lease,journal,current)=>store.EquipCombinedTrainingWeapon(lease,root,operation,r.InstanceId,r.Generation)):map.WithCurrent((store,lease,journal,current)=>store.UnequipCombinedTrainingWeapon(lease,root,operation,r.InstanceId,r.Generation));
         }
     }
@@ -68,8 +70,8 @@ internal sealed class CombinedEquipmentService:IDisposable
                 NewCombinedEquipmentReply reply;
                 if(request.Operation==NewCombinedOperation.Prepare)
                 {
-                    var ticket=Prepare(new(request.RequestId,request.StoreRevision,request.AggregateSha256,request.InstanceId,request.Generation,request.Action==NewCombinedAction.Equip?CombinedMoveAction.Equip:CombinedMoveAction.Unequip));
-                    reply=Reply(NewCombinedReplyCode.Prepared,ticket.Token,NewCombinedEquipmentProtocol.CapabilityLifetimeMilliseconds,View(Capture()));
+                    var ticket=Prepare(new(request.RequestId,request.StoreRevision,request.AggregateSha256,request.InstanceId,request.Generation,request.Action==NewCombinedAction.Claim?CombinedMoveAction.Claim:request.Action==NewCombinedAction.Equip?CombinedMoveAction.Equip:CombinedMoveAction.Unequip));
+                    reply=Reply(NewCombinedReplyCode.Prepared,ticket.Token,NewCombinedEquipmentProtocol.CapabilityLifetimeMilliseconds,request.Action==NewCombinedAction.Claim?null:View(Capture()));
                 }
                 else if(request.Operation==NewCombinedOperation.Confirm)
                 {

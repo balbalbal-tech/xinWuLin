@@ -1,5 +1,8 @@
 # Opt-in schema16 wire Join and equipment movement
 
+Historical v1 movement-only slice. The later explicit fixed-item claim mode v2
+is documented in ../CombinedBagNative/CLAIM-V2.md; no silent v1 fallback exists.
+
 Fixed dependencies: map entrye71a72d7947a38e028b73a160daedb31ea75176c and
 NPC shared Store CAS01f06ffae7fa37e971b1acf814fab12f9e213def. No Store source
 is modified here. Default Host and UI are not enabled or changed.

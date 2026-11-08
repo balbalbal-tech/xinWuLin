@@ -58,9 +58,9 @@ public sealed partial class NewCombinedSelectedClient:IDisposable
   Enter();bool sent=false;
   try
   {
-   var state=Current();var item=state.Equipment??throw new InvalidOperationException("combined_client_no_owned_item");
-   if(action is not(NewCombinedAction.Equip or NewCombinedAction.Unequip)||item.Location!=(action==NewCombinedAction.Equip?"bag:0":"worn:2"))throw new InvalidOperationException("combined_client_action");
-   prepared=null;var request=new NewCombinedEquipmentRequest(1,NewCombinedEquipmentProtocol.Mode,checked(++sequence),NewCombinedOperation.Prepare,action,state.StoreRevision,state.AggregateSha256,item.InstanceId,item.Generation,Guid.Empty);
+   var state=Current();var item=state.Equipment;
+   if(action==NewCombinedAction.Claim?item is not null:action is not(NewCombinedAction.Equip or NewCombinedAction.Unequip)||item is null||item.Location!=(action==NewCombinedAction.Equip?"bag:0":"worn:2"))throw new InvalidOperationException("combined_client_action");
+   prepared=null;var request=new NewCombinedEquipmentRequest(1,NewCombinedEquipmentProtocol.Mode,checked(++sequence),NewCombinedOperation.Prepare,action,state.StoreRevision,state.AggregateSha256,item?.InstanceId??"",item?.Generation??0,Guid.Empty);
    sent=true;var reply=await Exchange(request,cancellation);if(Denied(reply))return false;if(IsClosed)throw new ObjectDisposedException(nameof(NewCombinedSelectedClient));
    if(reply.Code!=NewCombinedReplyCode.Prepared||reply.State!=item)throw new InvalidDataException("combined_client_prepare_scope");
    prepared=reply;preparedAction=action;expires=checked(Now()+reply.LifetimeMilliseconds);return true;
@@ -77,8 +77,8 @@ public sealed partial class NewCombinedSelectedClient:IDisposable
    if(Now()>=expires)throw new InvalidOperationException("combined_client_prompt_expired");
    var request=new NewCombinedEquipmentRequest(1,NewCombinedEquipmentProtocol.Mode,checked(++sequence),NewCombinedOperation.Confirm,NewCombinedAction.None,-1,"","",0,cap.Ticket);
    sent=true;confirmInFlight=true;var reply=await Exchange(request,cancellation);if(Denied(reply))return false;if(IsClosed)throw new ObjectDisposedException(nameof(NewCombinedSelectedClient));
-   var after=reply.State;var before=state.Equipment!;
-   if(reply.Code!=NewCombinedReplyCode.Committed||after is null||after.StoreRevision!=checked(state.StoreRevision+1)||after.AggregateSha256==state.AggregateSha256||after.InstanceId!=before.InstanceId||after.Generation!=before.Generation||after.ReceiptSha256==before.ReceiptSha256||after.Location!=(preparedAction==NewCombinedAction.Equip?"worn:2":"bag:0"))throw new InvalidDataException("combined_client_commit_scope");
+   var after=reply.State;var before=state.Equipment;
+   if(reply.Code!=NewCombinedReplyCode.Committed||after is null||after.StoreRevision!=checked(state.StoreRevision+1)||after.AggregateSha256==state.AggregateSha256||(preparedAction==NewCombinedAction.Claim?before is not null:before is null||after.InstanceId!=before.InstanceId||after.Generation!=before.Generation||after.ReceiptSha256==before.ReceiptSha256)||after.Location!=(preparedAction==NewCombinedAction.Equip?"worn:2":"bag:0"))throw new InvalidDataException("combined_client_commit_scope");
    State=state with{StoreRevision=after.StoreRevision,AggregateSha256=after.AggregateSha256,Equipment=after};return true;
   }
   catch{if(sent)Failed(true);throw;}

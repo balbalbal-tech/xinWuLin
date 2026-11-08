@@ -31,13 +31,14 @@ public partial class NewCombinedSourceBagView:Control
  {
   var shown=controller!.Read();Visible=shown.Open;if(rendered==shown)return;rendered=shown;
   var item=shown.Root?.Equipment;
-  description.Text="独立 schema16 装备测试；尚未启用额外战斗属性。\n"+(item is null?"没有已确认的可操作装备。":$"训练水火棍 × 1\n位置：{(item.Location=="worn:2"?"武器位（原槽位2）":"背包位置0")}\n实例：{item.InstanceId}\n服务端存档版本：{item.StoreRevision}")+"\n\n"+shown.Status;
+  description.Text="独立 schema16 装备测试；尚未启用额外战斗属性。\n"+(item is null?"可领取一件临时训练水火棍，每角色一次。领取需再次确认，不增加额外战斗属性。":$"训练水火棍 × 1\n位置：{(item.Location=="worn:2"?"武器位（原槽位2）":"背包位置0")}\n实例：{item.InstanceId}\n服务端存档版本：{item.StoreRevision}")+"\n\n"+shown.Status;
   foreach(var old in actions.GetChildren()){actions.RemoveChild(old);old.QueueFree();}
   void Button(string text,bool enabled,Func<Task> callback)
   {
    var b=new Button{Text=text,Disabled=!enabled};actions.AddChild(b);
    b.Pressed+=async()=>{if(!GodotObject.IsInstanceValid(this)||IsQueuedForDeletion()||!IsVisibleInTree()||!GodotObject.IsInstanceValid(b)||b.IsQueuedForDeletion()||b.Disabled)return;await callback();if(GodotObject.IsInstanceValid(this)&&!IsQueuedForDeletion())Render();};
   }
+  Button("核验领取",shown.CanClaim,async()=>{_=await controller.PrepareAsync(shown,NewCombinedAction.Claim,lifetime.Token);});
   Button("核验穿戴",shown.CanEquip,async()=>{_=await controller.PrepareAsync(shown,NewCombinedAction.Equip,lifetime.Token);});
   Button("核验卸下",shown.CanUnequip,async()=>{_=await controller.PrepareAsync(shown,NewCombinedAction.Unequip,lifetime.Token);});
   Button("确认本次",shown.CanConfirm,async()=>{_=await controller.ConfirmAsync(shown,lifetime.Token);});

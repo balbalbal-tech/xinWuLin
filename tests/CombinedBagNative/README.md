@@ -1,5 +1,8 @@
 # Optional schema16 original-bag UI integration
 
+Historical movement-only evidence below. The current fixture and fixed-item
+claim capability are documented in CLAIM-V2.md with separate verified evidence.
+
 Fixed parents:49df6f2593b4f0f364aa1728243ed69d3ec59224 and NPC Store
 019fc48d3706819d4106b3263eb138dd86d450fe. No Store source or default entry
 is changed. This is an explicitly mounted alternative after a real schema16

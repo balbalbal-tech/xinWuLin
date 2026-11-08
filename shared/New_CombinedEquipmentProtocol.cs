@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 namespace Jianxia2.Shared.ConfiguredWorld;
 
 public enum NewCombinedOperation:byte { Prepare,Confirm,Cancel }
-public enum NewCombinedAction:byte { None,Equip,Unequip }
+public enum NewCombinedAction:byte { None,Equip,Unequip,Claim }
 public sealed record NewCombinedEquipmentRequest(
  [property:JsonRequired]int Version,[property:JsonRequired]string Mode,
  [property:JsonRequired]long RequestId,[property:JsonRequired]NewCombinedOperation Operation,
@@ -16,13 +16,13 @@ public sealed record NewCombinedEquipmentRequest(
 public static partial class NewCombinedEquipmentProtocol
 {
  public const int Version=1,MaximumRequestBytes=768;
- public const string Mode="NEW-combined-owned-movement-v1";
+ public const string Mode="NEW-combined-owned-claim-movement-v2";
  static readonly JsonSerializerOptions Json=new(JsonSerializerDefaults.Web){UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,NumberHandling=JsonNumberHandling.Strict,MaxDepth=4};
  static bool Hex(string? value)=>value is{Length:64}&&value.All(c=>c is >= '0' and <= '9' or >= 'a' and <= 'f');
  public static bool Shape(NewCombinedEquipmentRequest? r)
  {
   if(r is null||r.Version!=Version||r.Mode!=Mode||r.RequestId<1||!Enum.IsDefined(r.Operation)||!Enum.IsDefined(r.Action))return false;
-  if(r.Operation==NewCombinedOperation.Prepare)return r.Action is NewCombinedAction.Equip or NewCombinedAction.Unequip&&r.StoreRevision>=0&&Hex(r.AggregateSha256)&&Hex(r.InstanceId)&&r.Generation>0&&r.Ticket==Guid.Empty;
+  if(r.Operation==NewCombinedOperation.Prepare)return r.StoreRevision>=0&&Hex(r.AggregateSha256)&&r.Ticket==Guid.Empty&&(r.Action==NewCombinedAction.Claim?r.InstanceId==""&&r.Generation==0:r.Action is NewCombinedAction.Equip or NewCombinedAction.Unequip&&Hex(r.InstanceId)&&r.Generation>0);
   return r.Action==NewCombinedAction.None&&r.StoreRevision==-1&&r.AggregateSha256==""&&r.InstanceId==""&&r.Generation==0&&(r.Operation==NewCombinedOperation.Confirm?r.Ticket!=Guid.Empty:r.Ticket==Guid.Empty);
  }
  public static byte[] Encode(NewCombinedEquipmentRequest request)

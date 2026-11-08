@@ -14,6 +14,7 @@ internal static class WireChecks
   var canonical=NewCombinedEquipmentProtocol.Encode(valid);Check(NewCombinedEquipmentProtocol.Decode(canonical)==valid,"canonical_request_roundtrip");
   foreach(var invalid in new[]{System.Text.Encoding.UTF8.GetBytes(" "+System.Text.Encoding.UTF8.GetString(canonical)),System.Text.Encoding.UTF8.GetBytes(System.Text.Encoding.UTF8.GetString(canonical).Replace("combined","multipart")),new byte[769],System.Text.Encoding.UTF8.GetBytes("{}")})
   {bool rejected=false;try{_=NewCombinedEquipmentProtocol.Decode(invalid);}catch(Exception e)when(e is InvalidDataException or System.Text.Json.JsonException){rejected=true;}Check(rejected,"malformed_request_rejected");}
+  Check(!NewCombinedEquipmentProtocol.Shape(new(1,NewCombinedEquipmentProtocol.Mode,1,NewCombinedOperation.Prepare,NewCombinedAction.Claim,1,new string('a',64),new string('b',64),1,Guid.Empty)),"claim_cannot_supply_item_identity");
   // A wrong profile identity is rejected before the selection can authorize a root.
   foreach(bool wrongIdentity in new[]{true,false})
   {
@@ -52,6 +53,7 @@ internal static class WireChecks
    var replay=await Round(Confirm(prepared.Ticket));Check(replay.Code==NewCombinedReplyCode.Rejected,"ticket_replay_rejected");
    var stale=await Round(Prepare(NewCombinedAction.Equip));Check(stale.Code==NewCombinedReplyCode.Rejected,"stale_root_rejected");view=equipped.State!;
    var takeoff=await Round(Prepare(NewCombinedAction.Unequip));Check(takeoff.Code==NewCombinedReplyCode.Prepared,"prepare_unequip");var bag=await Round(Confirm(takeoff.Ticket));Check(bag.Code==NewCombinedReplyCode.Committed&&bag.State?.Location=="bag:0"&&bag.State.InstanceId==view.InstanceId&&bag.State.Generation==view.Generation,"commit_unequip_instance_conserved");
+   view=bag.State!;var repeatClaim=await Round(new(1,NewCombinedEquipmentProtocol.Mode,++sequence,NewCombinedOperation.Prepare,NewCombinedAction.Claim,view.StoreRevision,view.AggregateSha256,"",0,Guid.Empty));Check(repeatClaim.Code==NewCombinedReplyCode.Rejected,"second_claim_rejected_authoritatively");
    client.Close();await serving;
   }
   using var cold=NewOrdinaryCharacterDirectory.Open(path,factory);var owner=cold.Authenticate(new string('a',64));var l=cold.List(owner);using var game=cold.OpenGameplay(owner,cold.Select(owner,l.Revision,l.Rows.Single().SlotId));var root=game.WorldSave.Aggregate.Read();Check(root.MultiEquipment!.Moves!.Value.Length==2&&root.MultiEquipment.Locations[0]=="bag:0","cold_store_preserves_wire_moves");
