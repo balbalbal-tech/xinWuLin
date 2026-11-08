@@ -13,3 +13,17 @@ assert '!Current(generation)||!GodotObject.IsInstanceValid(row)||!row.IsVisibleI
 assert '_state.RequestPortal(portal.Key, portal.SourceMapId, portal.SpawnId, generation)' in main
 assert 'AddPortalDestinationFilter(catalog,portalScroll,portalFilterRows,generation)' in main
 print('PASS 9 static binding checks (not engine execution)')
+
+# Resize lifetime contract; these are source assertions, not native focus events.
+assert 'private LineEdit? _portalDestinationSearch;' in s
+assert '_portalDestinationSearch=input;' in s
+assert 'input.FocusExited+=()=>QueuePendingResize(generation);' in s
+focus=main[main.index('private bool SearchHasFocus()'):main.index('private bool Current(long generation)')]
+assert '_portalDestinationSearch?.HasFocus()==true' in focus
+cleanup=main[main.index('private void ClearWindow()'):main.index('private bool SearchHasFocus()')]
+assert '_portalDestinationSearch=null;' in cleanup
+assert 'if(SearchHasFocus()){_pendingResizeGeneration=_state.ViewGeneration;return;}' in main
+assert 'if(SearchHasFocus()){_pendingResizeGeneration=generation;return;}' in main
+assert 'if(!Current(generation)' in main
+assert 'input.Text=""' in s and 'Text=' not in s[s.index('var input='):s.index('input.CustomMinimumSize=')]
+print('PASS 9 additional static resize/focus contracts; no engine-event acceptance')

@@ -3,6 +3,7 @@ namespace Jianxia2.Client.UI;
 
 public partial class ConfiguredWorldMapView
 {
+    private LineEdit? _portalDestinationSearch;
     private void AddPortalDestinationFilter(WorldMapCatalog catalog,ScrollContainer scroll,
         IReadOnlyList<(Control Row,WorldMapCatalogPortal Portal)> rows,long generation)
     {
@@ -11,6 +12,8 @@ public partial class ConfiguredWorldMapView
         _content.MoveChild(controls,scroll.GetIndex());
         var input=Ui.Input("筛选传送目的地名称或编号");input.Name="WorldMapPortalDestinationFilter";input.MaxLength=64;
         input.CustomMinimumSize=new(240,0);controls.AddChild(input);
+        _portalDestinationSearch=input;
+        input.FocusExited+=()=>QueuePendingResize(generation);
         input.TooltipText="NEW：只筛下方传送入口列表，目标地图名称或编号包含匹配。不会移动、传送或取消已接受的请求；底图标记不变。";
         var count=Ui.Label("",14,Ui.Muted);count.Name="WorldMapPortalFilterCount";
         bool CurrentFilter()=>Current(generation)&&_detail&&GodotObject.IsInstanceValid(controls)&&controls.IsInsideTree();

@@ -156,7 +156,7 @@ public partial class ConfiguredWorldMapView : Control
     private void ClearWindow()
     {
         _pointPointer=null;_mapPanPointer=null;_dispatchingPoint=null;_walkRequestMarker=null;_mapFacingIndicator=null;
-        _coordinateX=null;_coordinateZ=null;_coordinateRefresh=null;_coordinateDoubleDown=false;
+        _coordinateX=null;_coordinateZ=null;_coordinateRefresh=null;_coordinateDoubleDown=false;_portalDestinationSearch=null;
         _pendingResizeGeneration=null;_pendingResizeQueued=false;_resizeButtons=0;_resizeTouches.Clear();_resizeKeys.Clear();
         _npcRowsGeneration++; // Retire removed row callbacks before native cleanup.
         if (_window is { } window && GodotObject.IsInstanceValid(window))
@@ -174,6 +174,7 @@ public partial class ConfiguredWorldMapView : Control
         _ownedTextures.Clear(); _images.Clear();
     }
     private bool SearchHasFocus() => _search?.HasFocus() == true || _npcSearch?.HasFocus() == true ||
+        _portalDestinationSearch?.HasFocus()==true ||
         _coordinateX?.HasFocus()==true || _coordinateZ?.HasFocus()==true;
     private bool Current(long generation) => IsOpen && generation == _state.ViewGeneration;
     // NEW single-column navigation at narrow logical viewport widths.
