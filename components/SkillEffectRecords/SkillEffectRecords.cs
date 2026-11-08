@@ -1,7 +1,7 @@
 using System.Buffers.Binary;
 namespace Jianxia2.SourceComponents;
 // Finite 6a7396 writer + 5d6f4c/5d6fac readers. Not a SkillManager or native skill constructor.
-public sealed class SkillEffectRecords
+public sealed partial class SkillEffectRecords
 {
     private readonly byte[] image;
     private readonly byte[][] names;
