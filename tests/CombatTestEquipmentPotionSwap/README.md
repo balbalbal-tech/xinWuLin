@@ -64,3 +64,25 @@ scene suite ran. The existing service's durable transaction envelope is
 unchanged but has not been newly exercised here. The slice follows
 9bcb5688b (item-description navigation) and its preceding inventory branches.
 It neither changes nor retries the frozen bulk-unequip candidate.
+
+## Reload and exhaustion regression (2026-11-08)
+
+This test-only slice stacks on `56f6bcba29bb4b11bcb234b9274a5aeedf50ba20`.
+It adds no gameplay feature and changes no runtime policy. The tested reachable
+path is equipment/potion swap, actual potion use, real OnlineState JSON codec
+round-trip with BusinessStore.Json, further uses until the moved stack is empty,
+rejection of an old instance request, and another codec round-trip. Each accepted
+use is followed by the original ValidatePlayer. The stack releases exactly its
+cell and consumed weight, retains its issuance/consumption history, leaves worn
+equipment unchanged, and does not reappear after deserialization. HP is reduced
+between uses to model independent combat damage; original cooldown intervals
+are observed. All actual production definitions and policy sources are reused.
+
+147 checks passed under the unchanged 180-second, 2048-MiB group, 1536-MiB process
+guard: exit 0, bounded_failure null, 7.52 seconds; group peak 758288 KiB,
+process peak 589336 KiB. The same project/command above was used with existing
+real Host Release dependencies. No fake host, reduced production limits or
+modified guard was used. This is actual item-policy/codec regression coverage,
+NOT durable file save, Store rollback, authenticated service restart, TCP,
+native UI, full Host/Client build, or full-scene acceptance. The fixture is a
+valid item-domain owner, not a globally validated player world.

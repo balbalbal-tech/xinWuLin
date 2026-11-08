@@ -64,4 +64,35 @@ test.Receipts.Add(new(){OperationId=useOp,Action="use-potion",AcceptedUnixMs=200
 Check(p.Inventory.Items[potion.InstanceId].Quantity==quantity-1&&test.Items!.Uses.Count==uses+1&&test.Items.Issued[potion.InstanceId].TotalConsumed==1,"only_actual_use_consumes_one_dose");
 Check(Json(p.Inventory.BagSlots)==slots&&p.Hp==100,"use_preserves_swapped_positions_and_applies_original_healing");
 CombatTestItemPolicy.ValidatePlayer(p,test,60);Check(true,"source_grant_swap_use_ledger_closes");
+// Actual stored-model codec round trip, not a durable Store transaction.
+string saved=Json(state),savedInventory=Json(p.Inventory),savedLedger=Json(test.Items);
+state=JsonSerializer.Deserialize<OnlineState>(saved,BusinessStore.Json)!;
+p=state.AdventurePlayers[1];test=state.CombatTestWorld!.Players[1];
+Check(Json(p.Inventory)==savedInventory&&Json(test.Items)==savedLedger,"real_storage_codec_preserves_swapped_inventory_and_ledger");
+CombatTestItemPolicy.ValidatePlayer(p,test,60);Check(true,"reloaded_item_domain_validates");
+int movedCell=p.Inventory.BagSlots.IndexOf(potion.InstanceId),remaining=p.Inventory.Items[potion.InstanceId].Quantity;
+int cellsBeforeDrain=p.Inventory.FreeCells,consumedBeforeDrain=test.Items!.Issued[potion.InstanceId].TotalConsumed;
+long weightBeforeDrain=p.Inventory.CurrentWeight,itemWeight=p.Inventory.Items[potion.InstanceId].Weight;
+string wornBeforeDrain=Json(p.Inventory.Equipment);
+for(int dose=0;dose<remaining;dose++)
+{
+    p.Hp=50; // Independent combat damage between accepted uses, not inventory authority.
+    long now=2000L+(dose+1L)*CombatTestItemPolicy.PotionCooldownMs;
+    string operation=Nonce();
+    Check(policy.Apply(state,1,"use-potion",potion.InstanceId,potion.Generation,0,operation,now)==null,"reloaded_stack_next_dose_accepted");
+    test.Receipts.Add(new(){OperationId=operation,Action="use-potion",AcceptedUnixMs=now});
+    CombatTestItemPolicy.ValidatePlayer(p,test,60);
+}
+Check(!p.Inventory.Items.ContainsKey(potion.InstanceId)&&p.Inventory.BagSlots[movedCell]==0,"last_dose_removes_moved_stack_and_releases_exact_cell");
+Check(p.Inventory.FreeCells==cellsBeforeDrain+1&&p.Inventory.CurrentWeight==weightBeforeDrain-itemWeight*remaining,"last_dose_releases_one_cell_and_exact_consumed_weight");
+Check(test.Items!.Issued[potion.InstanceId].TotalConsumed==consumedBeforeDrain+remaining&&Json(p.Inventory.Equipment)==wornBeforeDrain,"draining_stack_preserves_issuance_and_worn_equipment");
+string exhaustedInventory=Json(p.Inventory),exhaustedLedger=Json(test.Items);
+long afterDrain=2000L+(remaining+1L)*CombatTestItemPolicy.PotionCooldownMs;
+p.Hp=50;
+Check(policy.Apply(state,1,"use-potion",potion.InstanceId,potion.Generation,0,Nonce(),afterDrain)=="combat_test_item_not_in_bag","stale_consumed_stack_cannot_be_used_again");
+Check(Json(p.Inventory)==exhaustedInventory&&Json(test.Items)==exhaustedLedger,"stale_use_preserves_exhausted_inventory_and_accounting");
+string exhausted=Json(state);
+var restored=JsonSerializer.Deserialize<OnlineState>(exhausted,BusinessStore.Json)!;
+CombatTestItemPolicy.ValidatePlayer(restored.AdventurePlayers[1],restored.CombatTestWorld!.Players[1],60);
+Check(!restored.AdventurePlayers[1].Inventory.Items.ContainsKey(potion.InstanceId)&&restored.AdventurePlayers[1].Inventory.BagSlots[movedCell]==0,"reload_does_not_resurrect_consumed_stack");
 Console.WriteLine($"COMBAT_TEST_EQUIPMENT_POTION_SWAP PASS {checks}");
