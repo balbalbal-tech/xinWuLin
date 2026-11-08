@@ -350,7 +350,7 @@ public partial class NewConfiguredWorldMain:Node
         bool Allowed(uint id)=>playable.Contains(id)&&(options?.CombatEnabled!=true||id==1)&&FieldMapAllowed(id);
         var ids=configuration!.Maps.Select(m=>m.ClientMapId).ToHashSet();
         var detail=new Dictionary<string,WorldMapCatalogPortal>(StringComparer.Ordinal);
-        foreach(var e in populationInfo!.Configuration.Entities.Where(e=>e.IsPortal&&e.DestinationMapId is not null&&ids.Contains(e.DestinationMapId.Value)))
+        foreach(var e in populationInfo!.Configuration.Entities.Where(e=>ids.Contains(e.ClientMapId)&&e.IsPortal&&e.DestinationMapId is not null&&ids.Contains(e.DestinationMapId.Value)))
         {
             string key="NEW-source-portal:"+e.ClientMapId+":"+e.SourceId;
             detail[key]=new(key,e.ClientMapId,e.SourceId,e.Name,e.X,e.Z,e.DestinationMapId!.Value,e.PlacementPolicy,false,"只读资料；当前地图尚未接入此传送点"){AvailabilityKnown=!Allowed(e.ClientMapId)||!Allowed(e.DestinationMapId.Value)||e.SourceMapType!=1||(e.DestinationMapType??1)!=1};
@@ -361,12 +361,12 @@ public partial class NewConfiguredWorldMain:Node
             string key=$"NEW-guide:{source.ClientMapId}:{target.ClientMapId}";
             detail[key]=new(key,source.ClientMapId,0xE0000000u+source.ClientMapId,"四海传送使",NewConfiguredWorldNavigationPolicy.ConfiguredEntry(source).X,NewConfiguredWorldNavigationPolicy.ConfiguredEntry(source).Z,target.ClientMapId,"NEW-configured-map-guide-network-v1",false,"需先进入来源地图");
         }
-        foreach(var s in portals.Where(s=>ids.Contains(s.Portal.TargetClientMapId)))
+        foreach(var s in portals.Where(s=>ids.Contains(s.Portal.SourceClientMapId)&&ids.Contains(s.Portal.TargetClientMapId)))
         {var p=s.Portal;detail[p.Key]=new(p.Key,p.SourceClientMapId,p.SpawnId,p.Name,p.X,p.Z,p.TargetClientMapId,p.Rule,s.Available&&options?.CombatEnabled!=true,options?.CombatEnabled==true?"NEW战斗固定地图1；跨图请使用原只读模式":s.Code);}
         return new WorldMapCatalog(catalogHash,
             configuration.Maps.Select(m=>new WorldMapCatalogMap(m.ClientMapId,m.DisplayName,0,SourceTalkFamilyEnabled?(m.ClientMapId==1?"NEW来源对白任务族：当前配置源地图1，跨图关闭":"本次任务族测试仅开放源地图1；其他已接入地图请使用普通模式，不代表资源缺失"):options?.FieldAiEnabled==true?(FieldMapAllowed(m.ClientMapId)?ActiveFieldMapRestrictionNotice:"当前NEW野外配置未包含此图；仅配置参考"):options?.CombatEnabled==true&&m.ClientMapId!=1?"当前NEW战斗实验未接入；请用原31图只读模式":Allowed(m.ClientMapId)?(m.ExperimentalNavigation is null?"NEW 已接入（原GS映射未恢复）":$"NEW{m.ClientMapId} 隔离点角色实验；radius=0，非原NavMesh，未恢复高度/动态阻挡"):m.ExperimentalNavigation is not null?$"NEW {m.ClientMapId}源道路点角色候选；非原NavMesh，待引擎验收（未接入）":"当前资源集未匹配；配置参考（未接入）")),
             detail.Values,
-            populationInfo.Configuration.Entities.Select(e=>new WorldMapCatalogNpc(e.ClientMapId,e.SourceId,e.Name,e.X,e.Z,e.IsMonster,e.IsPortal?"传送点；缺少目的地时不可通行":"模型未确认时用无赖占位",SourceNpc:e.IsNpc,EntityId:e.EntityId,PrototypeId:e.PrototypeId,SourceRecordSha256:e.SourceRecordSha256)));
+            populationInfo.Configuration.Entities.Where(e=>ids.Contains(e.ClientMapId)).Select(e=>new WorldMapCatalogNpc(e.ClientMapId,e.SourceId,e.Name,e.X,e.Z,e.IsMonster,e.IsPortal?"传送点；缺少目的地时不可通行":"模型未确认时用无赖占位",SourceNpc:e.IsNpc,EntityId:e.EntityId,PrototypeId:e.PrototypeId,SourceRecordSha256:e.SourceRecordSha256)));
     }
     private void SelectPortal(WorldMapPortalSelection selection)
     {
