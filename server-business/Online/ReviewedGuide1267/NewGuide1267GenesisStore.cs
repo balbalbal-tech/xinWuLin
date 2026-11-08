@@ -11,6 +11,7 @@ internal sealed class NewGuide1267GenesisStore : G.ITrustedWorld,G.IQuestJournal
  internal const string Profile="NEW-guide1267-authoritative-empty-genesis-v1-20261108";
  sealed record Entry(int Version,string Profile,string BindingIdentity,string SourceRootIdentity,long SourceRevision,G.QuestTransaction Transaction,string Identity);
  readonly NewConfiguredManualLevelWorldSave source;readonly object owner;readonly long connection;readonly S.CombatQuestSnapshot expected;readonly NewGuide1267SourceBinding binding;readonly string directory;readonly FileStream lease;bool used,disposed;
+ NewConfiguredManualLevelCombatSession? enteredCombat;
  internal G.QuestTransaction? Published{get;private set;}
  private NewGuide1267GenesisStore(string directory,NewGuide1267SourceBinding binding,NewConfiguredManualLevelWorldSave source,S.CombatQuestSnapshot expected,FileStream lease)
  {(this.directory,this.binding,this.source,this.expected,this.lease)=(directory,binding,source,expected,lease);owner=source.OwnerLease!;connection=source.ConnectionGeneration;}
@@ -24,8 +25,23 @@ internal sealed class NewGuide1267GenesisStore : G.ITrustedWorld,G.IQuestJournal
   var lease=D.OpenFile(Path.Combine(directory,"owner.lease"),FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);
   try{if(Directory.EnumerateFileSystemEntries(directory).Any(p=>Path.GetFileName(p)!="owner.lease"))throw Bad("creation_race");return new(directory,binding,source,actual,lease);}catch{lease.Dispose();throw;}
  }
+ // Explicit entered-world path. The journal must be the actual live MapJournal
+ // owned by this same authenticated save, never a supplied map/epoch DTO.
+ internal static NewGuide1267GenesisStore CreateEntered(string directory,NewGuide1267SourceBinding binding,NewConfiguredManualLevelWorldSave source,NewConfiguredManualLevelCombatSession combat)
+ {
+  RequireEntered(source,combat);var result=Create(directory,binding,source);
+  try{result.enteredCombat=combat;result.Current();return result;}catch{result.Dispose();throw;}
+ }
+ static void RequireEntered(NewConfiguredManualLevelWorldSave source,NewConfiguredManualLevelCombatSession combat)
+ {
+  ArgumentNullException.ThrowIfNull(source);ArgumentNullException.ThrowIfNull(combat);
+  var actual=source.Aggregate.Read();var journal=combat.TalkFamilyOwnedJournal;
+  if(combat.IsFaulted||source.OwnerLease is null||actual.ConnectionGeneration!=source.ConnectionGeneration||!source.Aggregate.IsCurrentMapOwner(source.OwnerLease,journal,actual.CharacterId,source.ConnectionGeneration,(uint)actual.Position.MapId,actual.Position.MapEpoch))throw Bad("actual_entered_map_owner_required");
+ }
+ internal static G.QuestTransaction ReadColdEntered(string directory,NewGuide1267SourceBinding binding,NewConfiguredManualLevelWorldSave source,NewConfiguredManualLevelCombatSession combat)
+ {RequireEntered(source,combat);var tx=ReadCold(directory,binding,source);RequireEntered(source,combat);return tx;}
  static G.WorldContext Project(S.CombatQuestSnapshot root,long connection)=>new(root.CharacterId,connection,(uint)root.Position.MapId,root.Position.MapEpoch,root.Position.Revision,root.DerivedLevel,root.Quest.Genesis.CareerEnum,root.Quest.Genesis.Sect,0,0,root.PlayerLife!.Hp>0);
- void Current(){ObjectDisposedException.ThrowIf(disposed,this);if(!ReferenceEquals(source.OwnerLease,owner)||source.ConnectionGeneration!=connection||source.Aggregate.Read().AggregateSha256!=expected.AggregateSha256)throw Bad("source_root_changed");}
+ void Current(){ObjectDisposedException.ThrowIf(disposed,this);if(enteredCombat is not null)RequireEntered(source,enteredCombat);if(!ReferenceEquals(source.OwnerLease,owner)||source.ConnectionGeneration!=connection||source.Aggregate.Read().AggregateSha256!=expected.AggregateSha256)throw Bad("source_root_changed");}
  public G.WorldContext Read(){Current();return Project(expected,connection);}
  public bool IsContact(G.NpcIdentity npc)=>false; // No contact/visit authority in this slice.
  public long LatestSequence{get{Current();return expected.StoreRevision;}}
