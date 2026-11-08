@@ -15,7 +15,7 @@ python3 "$root/tests/WorldMapMainPortalDispatch/prepare.py" --stage "$stage"
 dotnet build "$root/tests/WorldMapOriginalTravelGodot/WorldMapOriginalTravelGodot.csproj" -c Release -m:1 /p:BuildInParallel=false /p:UseSharedCompilation=false /p:HostAssemblyDirectory="$host"
 export XDG_DATA_HOME="$stage/user-data" XDG_CONFIG_HOME="$stage/user-config" XDG_CACHE_HOME="$stage/user-cache"
 dotnet build "$stage/Map518ClientMountAdmission.csproj" -c Debug -m:1 /p:BuildInParallel=false /p:UseSharedCompilation=false
-dotnet "$root/tests/WorldMapOriginalTravelGodot/bin/Release/net8.0/WorldMapOriginalTravelGodot.dll" "$root" /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108 "$fixture" "$report" &
+dotnet "$root/tests/WorldMapOriginalTravelGodot/bin/Release/net8.0/WorldMapOriginalTravelGodot.dll" "$root" /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108 "$fixture" "$report" "${@:4}" &
 pid=$!
 trap 'if kill -0 "$pid" 2>/dev/null; then touch "$fixture/stop"; wait "$pid" || true; fi' EXIT
 for i in $(seq 1 100); do test -f "$fixture/endpoint.json" && break; kill -0 "$pid" 2>/dev/null || { wait "$pid"; exit 1; }; sleep .05; done
