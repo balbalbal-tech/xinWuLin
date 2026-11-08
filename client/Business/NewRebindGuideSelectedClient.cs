@@ -8,8 +8,8 @@ namespace Jianxia2.Client.Business;
 // map/channel handoffs finish. Never attach beside GameConnection's receiver.
 internal sealed class NewRebindGuideSelectedClient:IDisposable
 {
- internal const int ProtocolVersion=4;
- internal const string ProtocolMode="NEW-rebind-guide1267-1268-source-contact-visit-submit-v4";
+ internal const int ProtocolVersion=5;
+ internal const string ProtocolMode="NEW-rebind-guide1267-1269-source-contact-visit-submit-v5";
  static readonly ConditionalWeakTable<Stream,object> readers=new();
  readonly Stream stream;readonly string identity,nonce;readonly Func<bool> active;
  readonly SemaphoreSlim serial=new(1,1);long sequence;int closed;
@@ -47,6 +47,11 @@ internal sealed class NewRebindGuideSelectedClient:IDisposable
  internal Task<NewRebindGuideReply> Visit1268Async(CancellationToken stop)=>Request(NewRebindGuideOperation.Visit1268,stop);
  internal Task<NewRebindGuideReply> BeginSubmit1268Async(long entity,CancellationToken stop)=>Request(NewRebindGuideOperation.BeginSubmit1268,stop,entity);
  internal Task<NewRebindGuideReply> Submit1268Async(CancellationToken stop)=>Request(NewRebindGuideOperation.Submit1268,stop);
+ internal Task<NewRebindGuideReply> Begin1269Async(long entity,CancellationToken stop)=>Request(NewRebindGuideOperation.Begin1269,stop,entity);
+ internal Task<NewRebindGuideReply> Accept1269Async(CancellationToken stop)=>Request(NewRebindGuideOperation.Accept1269,stop);
+ internal Task<NewRebindGuideReply> Visit1269Async(CancellationToken stop)=>Request(NewRebindGuideOperation.Visit1269,stop);
+ internal Task<NewRebindGuideReply> BeginSubmit1269Async(long entity,CancellationToken stop)=>Request(NewRebindGuideOperation.BeginSubmit1269,stop,entity);
+ internal Task<NewRebindGuideReply> Submit1269Async(CancellationToken stop)=>Request(NewRebindGuideOperation.Submit1269,stop);
  async Task<NewRebindGuideReply> Request(NewRebindGuideOperation operation,CancellationToken stop,long entity=0,int pageIndex=0)
  {
   await serial.WaitAsync(stop);
@@ -64,15 +69,15 @@ internal sealed class NewRebindGuideSelectedClient:IDisposable
    var reply=NewRebindGuideProtocol.DecodeReply(frame.Payload);
    var expected=operation switch{
     NewRebindGuideOperation.Cancel=>NewRebindGuideCode.Cancelled,
-    NewRebindGuideOperation.Visit1267 or NewRebindGuideOperation.Visit1268=>NewRebindGuideCode.Visited,
-    NewRebindGuideOperation.Begin1267 or NewRebindGuideOperation.Begin1268=>NewRebindGuideCode.Pages,
+    NewRebindGuideOperation.Visit1267 or NewRebindGuideOperation.Visit1268 or NewRebindGuideOperation.Visit1269=>NewRebindGuideCode.Visited,
+    NewRebindGuideOperation.Begin1267 or NewRebindGuideOperation.Begin1268 or NewRebindGuideOperation.Begin1269=>NewRebindGuideCode.Pages,
     NewRebindGuideOperation.Acknowledge=>NewRebindGuideCode.Acknowledged,
-    NewRebindGuideOperation.Accept1267 or NewRebindGuideOperation.Accept1268=>NewRebindGuideCode.Applied,
-    NewRebindGuideOperation.BeginSubmit1267 or NewRebindGuideOperation.BeginSubmit1268=>NewRebindGuideCode.SubmitReady,
-    NewRebindGuideOperation.Submit1267 or NewRebindGuideOperation.Submit1268=>NewRebindGuideCode.Submitted,
+    NewRebindGuideOperation.Accept1267 or NewRebindGuideOperation.Accept1268 or NewRebindGuideOperation.Accept1269=>NewRebindGuideCode.Applied,
+    NewRebindGuideOperation.BeginSubmit1267 or NewRebindGuideOperation.BeginSubmit1268 or NewRebindGuideOperation.BeginSubmit1269=>NewRebindGuideCode.SubmitReady,
+    NewRebindGuideOperation.Submit1267 or NewRebindGuideOperation.Submit1268 or NewRebindGuideOperation.Submit1269=>NewRebindGuideCode.Submitted,
     _=>throw new InvalidOperationException("rebind_client_operation")};
    if(reply.Version!=ProtocolVersion||reply.Mode!=ProtocolMode||reply.SessionIdentity!=identity||reply.Nonce!=nonce||reply.RequestId!=id||reply.Code!=expected&&reply.Code is not(NewRebindGuideCode.Rejected or NewRebindGuideCode.OutcomeUnknown))throw new InvalidDataException("rebind_client_reply_scope");
-   if(reply.Code==NewRebindGuideCode.Pages){if(reply.Pages.Length!=(operation==NewRebindGuideOperation.Begin1268?2:4)||reply.Pages.Any(p=>Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(p.Text))).ToLowerInvariant()!=p.TextSha256))throw new InvalidDataException("rebind_client_source_pages");}
+   if(reply.Code==NewRebindGuideCode.Pages){if(reply.Pages.Length!=(operation switch{NewRebindGuideOperation.Begin1267=>4,NewRebindGuideOperation.Begin1268=>2,NewRebindGuideOperation.Begin1269=>1,_=>0})||reply.Pages.Any(p=>Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(p.Text))).ToLowerInvariant()!=p.TextSha256))throw new InvalidDataException("rebind_client_source_pages");}
    else if(reply.Pages.Length!=0)throw new InvalidDataException("rebind_client_unexpected_pages");
    if(reply.Code==NewRebindGuideCode.OutcomeUnknown){Dispose();return reply;}
    if(reply.StoreRevision<before.StoreRevision||reply.StoreRevision==before.StoreRevision&&reply.RootSha256!=before.RootSha256)throw new InvalidDataException("rebind_client_root_regression");
@@ -80,7 +85,7 @@ internal sealed class NewRebindGuideSelectedClient:IDisposable
    // Only Submitted carries the durable receipt. SubmitReady is not a payout;
    // neither a rejected response nor an unknown outcome is retried here.
    if(reply.Code==NewRebindGuideCode.Pages)pages=reply.Pages.ToArray();
-   else if(operation is NewRebindGuideOperation.Begin1267 or NewRebindGuideOperation.Begin1268 or NewRebindGuideOperation.Cancel or NewRebindGuideOperation.Accept1267 or NewRebindGuideOperation.Accept1268)pages=[];
+   else if(operation is NewRebindGuideOperation.Begin1267 or NewRebindGuideOperation.Begin1268 or NewRebindGuideOperation.Begin1269 or NewRebindGuideOperation.Cancel or NewRebindGuideOperation.Accept1267 or NewRebindGuideOperation.Accept1268 or NewRebindGuideOperation.Accept1269)pages=[];
    Volatile.Write(ref current,reply);return reply;
   }
   catch{Dispose();throw;}finally{serial.Release();}
