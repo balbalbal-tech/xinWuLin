@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 namespace Jianxia2.Client.Business;
 // Optional single-client presentation owner. Panel switching is not connection
 // disposal: a live dialogue is cancelled before any task inspection is sent.
-internal sealed class NewRebindTaskSessionLifetime:IDisposable
+internal sealed partial class NewRebindTaskSessionLifetime:IDisposable
 {
  static readonly ConditionalWeakTable<NewRebindGuideSelectedClient,object> owners=new();
  readonly NewRebindGuideSelectedClient client;
