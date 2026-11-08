@@ -1,0 +1,31 @@
+{
+  "imports": [
+    {
+      "plt": "0x44b208",
+      "file_offset": "0x4b208",
+      "bytes_hex": "ff259a35a401",
+      "got": "0x1e8e7a8",
+      "relocation": "0000000001e8e7a8  0000004900000007 R_X86_64_JUMP_SLOT     0000000000000000 strtok@GLIBC_2.2.5 + 0"
+    },
+    {
+      "plt": "0x44b298",
+      "file_offset": "0x4b298",
+      "bytes_hex": "ff255235a401",
+      "got": "0x1e8e7f0",
+      "relocation": "0000000001e8e7f0  0000005200000007 R_X86_64_JUMP_SLOT     0000000000000000 atoi@GLIBC_2.2.5 + 0"
+    },
+    {
+      "plt": "0x44bc18",
+      "file_offset": "0x4bc18",
+      "bytes_hex": "ff259230a401",
+      "got": "0x1e8ecb0",
+      "relocation": "0000000001e8ecb0  000000ef00000007 R_X86_64_JUMP_SLOT     0000000000000000 strcmp@GLIBC_2.2.5 + 0"
+    }
+  ],
+  "delimiter": {
+    "va": "0x13b43cc",
+    "file_offset": "0xfb43cc",
+    "bytes_hex": "2c00"
+  },
+  "status": "PASS"
+}
