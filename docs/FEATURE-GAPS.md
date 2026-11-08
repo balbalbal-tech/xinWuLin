@@ -1769,3 +1769,25 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 该路径固定的是请求入队及副作用，不是队列消费者执行、动作完成、死亡归属结算或怪物AI已恢复。下一步须核实消费函数与动作分派，而不是在HP降零时绕过此链直接删除NPC。
 
 [来源pin](feature-gaps/damage-reaction-enqueue-20261108/SOURCE_PINS.json)核验四个完整FDE共842字节，已同步技能路线。未运行原GS、改动冻结追击/回位或新增运行入口。
+
+## 87. 动作消费者先准入再复制与出队，失败不总是保留队首
+
+### FG-ACTIONPOP-001：实际消费者5af3cc连接NPC+144C队列
+
+完整 [5af3cc](feature-gaps/damage-action-consumption-20261108/5af3cc.asm) 先对NPC+144C调用 [5daa8e](feature-gaps/damage-action-consumption-20261108/5daa8e.asm)。该peek在signed count(+78)>0时返回24*head(+79)槽，否则空，不自行改变队列。非空时调用5ae9ee；仅返回非零才把当前槽24字节复制到NPC+12F0，再调用5daacc出队。随后复制+12F0到+1308，再调用5ae43e。
+
+5ae43e返回0时直接结束后续处理，但队列项已被移除，不能为了保证成功而保留队首或自动重放。通过之后还会复制到+1320并进入更多动作/广播分支；本批不把copy或pop解释为完整动作成功。
+
+### FG-ACTIONPOP-002：准入本身可以消费失败项，不是纯predicate
+
+完整 [5ae9ee](feature-gaps/damage-action-consumption-20261108/5ae9ee.asm) 包含多个直接调用5daacc后返回0的分支。一个明确实例是动作3、参数+0C低16位经5d7250返回20、目标属性A8具有bit2时，5aeb93先出队，再返回0。因此外层未进入成功路径并不证明队列没变；将该函数包装为无副作用检查会误保留本来应被丢弃的项。
+
+另有动作8/9和0x12分支先调用5ab1b0再返回1，可见准入也可能调用其他行为。当前未恢复这些callee，不能仅按返回bool重建全部语义或执行次数。
+
+### FG-ACTIONPOP-003：pop只清动作DWORD，并非清空24字节记录
+
+[5daacc](feature-gaps/damage-action-consumption-20261108/5daacc.asm) 在signed count>0时仅把当前head槽首DWORD写0，再调用 [5dab44](feature-gaps/damage-action-consumption-20261108/5dab44.asm) 推进head，最后count减1。规范head0..4域中按5环绕；原始byte算术和signed检查不提供任意损坏输入的安全保证。余下20字节保留，不能声称pop把整个槽清零。
+
+该消费者确实接上前节入队缓冲，但准入依赖、5ae43e及最终动作执行、死亡判定仍待恢复。仅出队不会完成死亡、掉落或怪物AI反应；当前不能将其接成NEW即时销毁替代原链。
+
+[来源pin](feature-gaps/damage-action-consumption-20261108/SOURCE_PINS.json)核实5个完整FDE共4629字节，已同步技能路线。全程静态取证，无原GS执行或冻结运行入口改动。

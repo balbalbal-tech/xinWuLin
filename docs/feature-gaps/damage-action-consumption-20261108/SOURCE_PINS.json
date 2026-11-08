@@ -1,0 +1,47 @@
+{
+  "scope": "Action consumer peek, destructive admission and pop-before-next-stage order; not full action or death",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x5af3cc",
+      "end_exclusive": "0x5afb19",
+      "bytes": 1869,
+      "sha256": "4f104e2e86b74b56f219bb0e6f5512342e078a649b70ab922766ae38fbea5758",
+      "fde_verified": true,
+      "evidence": "../damage-action-consumption-20261108/5af3cc.asm"
+    },
+    {
+      "entry": "0x5ae9ee",
+      "end_exclusive": "0x5af3cc",
+      "bytes": 2526,
+      "sha256": "f5aedcd0bf9146cb9912e76cbaac35165d5227f2355965888291bcfd32dec098",
+      "fde_verified": true,
+      "evidence": "../damage-action-consumption-20261108/5ae9ee.asm"
+    },
+    {
+      "entry": "0x5daa8e",
+      "end_exclusive": "0x5daacc",
+      "bytes": 62,
+      "sha256": "eb474d33615540af85f9862c3e433057ef4b5224bc32c51bec6dbf64f78eef87",
+      "fde_verified": true,
+      "evidence": "../damage-action-consumption-20261108/5daa8e.asm"
+    },
+    {
+      "entry": "0x5daacc",
+      "end_exclusive": "0x5dab2a",
+      "bytes": 94,
+      "sha256": "e2738f7d192e5990c976635eaa80e2e05941798b314250ae40e3a3769d371574",
+      "fde_verified": true,
+      "evidence": "../damage-action-consumption-20261108/5daacc.asm"
+    },
+    {
+      "entry": "0x5dab44",
+      "end_exclusive": "0x5dab92",
+      "bytes": 78,
+      "sha256": "e5d9c74731c22cb1a28248fda536fb1c55831f5da187f9db56c3b6d61d644dd5",
+      "fde_verified": true,
+      "evidence": "../damage-action-consumption-20261108/5dab44.asm"
+    }
+  ],
+  "status": "PASS"
+}
