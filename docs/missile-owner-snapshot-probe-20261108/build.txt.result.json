@@ -1,0 +1,17 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 4.01,
+  "peak_group_rss_kib": 335116,
+  "peak_process_rss_kib": 182256,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/MissileOwnerSnapshotProbe/MissileOwnerSnapshotProbe.csproj",
+    "-c",
+    "Release",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false"
+  ]
+}
