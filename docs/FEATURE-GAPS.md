@@ -667,3 +667,15 @@ InspectCurrentOriginal701TargetLookup明确是只读诊断：它能核查真实�
 后续优先闭合实际属性生产者、替换匹配后的完整调用和177状态变化，再增加新技能运行域。需要覆盖零/非匹配/匹配替换、非零默认、等级边界与后续失败的已提交写入；这些是下一步测试要求，不是本批运行结果。
 
 本批 [当前技能准入静态证据](feature-gaps/ai-current-admission-boundaries-20261108.json) 重组原准入函数字节匹配既有pin，核对当前字段宽度、替换停止和177边界；未执行准入、属性注入、AI、技能或构建。
+
+## 第二十八批：技能队列消费与成功记录
+
+### FG-AIQUEUE-001：C复制、pop、D复制与执行成功必须分开
+
+原 [5af3cc命令消费](reverse/gs-ai/phase2/payload/evidence/5af3cc.asm) 先peek并调用readiness。通过后依次将三个qword复制到当前记录C（12F0/12F8/1300），在5af456调用pop，再复制到出队记录D（1308/1310/1318）。这不是“先执行成功再移除”，也不是一次不可分割的原生事务。
+
+当前 [701消费者](../server/GS/WalkStep/Recovered_Native701ConsumerPrefix.cs) 保留上述顺序及每步实际持有根视图核对，随后清158并派发command3；成功记录S与action140不是此段写入。它还用真实同心跳的ReachedCommandBoundary消费令牌，不接受调用者声称“已就绪”。因此FIFO已经空、C/D相等、ReadinessReturned=true、Popped=true或已进入5b880c，都不能当作技能执行成功的证据。
+
+readiness当前有限域仍要求type非20、kind非7、action0及实际ExtraSeries的bit4清零；未知或特殊分支在pop前停住。进入复制/pop后发生失败则可能已有提交写入，现消费者保留前缀并设置故障锁，不回滚、重排队或重放。扩展技能时应把未出队失败与出队后失败分开记录，再追踪同一命令到最终返回、S更新、动作与效果；不能为了重试把旧C重新入队或仅看队列计数补偿。
+
+本批只核验固定基线的有限消费者与原函数指令顺序，未执行队列、故障注入或技能。[消费静态证据](feature-gaps/ai-command-consumption-boundaries-20261108.json) 匹配既有5af3cc函数pin并核对当前复制/pop顺序；不把历史fixture计入本批测试，不修改任何运行代码。

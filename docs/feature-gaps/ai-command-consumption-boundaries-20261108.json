@@ -1,0 +1,32 @@
+{
+  "scope": "Static source/retained disassembly only; no queue, fault injection, skill, build or ELF execution",
+  "target_commit": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+  "retained_disassembly": "docs/reverse/gs-ai/phase2/payload/evidence/5af3cc.asm",
+  "verified_instruction_bytes": 1869,
+  "existing_pin_manifest": "docs/gs-npc-original701-consumer-prefix/SOURCE_PINS.json",
+  "verified_function_pin": {
+    "point": "0x5af3cc",
+    "entry": "0x5af3cc",
+    "fde_end": "0x5afb19",
+    "sha256": "4f104e2e86b74b56f219bb0e6f5512342e078a649b70ab922766ae38fbea5758"
+  },
+  "current_file": "server/GS/WalkStep/Recovered_Native701ConsumerPrefix.cs",
+  "verified_ordered_markers": [
+    "CopyQword(true,0,0x5af42c",
+    "CopyQword(true,1,0x5af437",
+    "CopyQword(true,2,0x5af442",
+    "if(!state.Queue.Recovered_TryPopRaw",
+    "CopyQword(false,0,0x5af46a",
+    "CopyQword(false,1,0x5af478",
+    "CopyQword(false,2,0x5af486"
+  ],
+  "boundary_markers": [
+    "reached.Consume(owner,state,frame)",
+    "if(type==20)",
+    "if(kind==7)",
+    "if(action!=0)",
+    "if((extra&4)!=0)",
+    "catch{newOriginal701ConsumerFaulted=true;throw;}"
+  ],
+  "status": "PASS"
+}
