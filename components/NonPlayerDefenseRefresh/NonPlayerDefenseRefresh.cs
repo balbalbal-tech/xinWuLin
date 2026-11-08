@@ -2,7 +2,7 @@ namespace Jianxia2.SourceComponents;
 public readonly record struct DefenseNpcObservation(int Kind15C,int Base181C,short Base1820,ushort Packed1822);
 
 // Explicitly reached609bce AFTER the preceding5ffb94 lookup completed.
-public sealed class NonPlayerDefenseRefresh
+public sealed partial class NonPlayerDefenseRefresh
 {
     private readonly int[] words;
     public NonPlayerDefenseRefresh(ReadOnlySpan<int> completeObservedAttributes)

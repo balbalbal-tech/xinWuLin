@@ -1,0 +1,19 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 2.76,
+  "peak_group_rss_kib": 297676,
+  "peak_process_rss_kib": 158140,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/DefendSeriesWrite/DefendSeriesWrite.csproj",
+    "-c",
+    "Release",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false",
+    "--",
+    "docs/defend-series-loader-20261108/source-fields.json"
+  ]
+}
