@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 4.52,
+  "peak_group_rss_kib": 344540,
+  "peak_process_rss_kib": 240440,
+  "command": [
+    "bash",
+    "-c",
+    "python3 tests/Map518JailerActorView/prepare.py --stage /workspace/scratch/82170c2f696a/map518-jailer-actorview-stage-20261108 && bash tests/Map518JailerActorView/run.sh /workspace/scratch/82170c2f696a/map518-jailer-actorview-stage-20261108"
+  ]
+}
