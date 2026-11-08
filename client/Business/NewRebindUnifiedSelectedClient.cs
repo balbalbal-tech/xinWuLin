@@ -17,7 +17,7 @@ internal sealed class NewRebindUnifiedSelectedClient:IDisposable
  {this.stream=stream;this.active=active;taskIdentity=task.SessionIdentity;taskNonce=task.Nonce;moveIdentity=move.Identity;moveNonce=move.Nonce;scope=move.State!;worldRevision=scope.WorldRevision;current=new(this,0,scope.StoreRevision,scope.RootSha256);}
  internal static async Task<NewRebindUnifiedSelectedClient> OpenAsync(SslStream stream,string unifiedIdentity,string taskIdentity,string movementIdentity,string selectionId,Func<bool> active,CancellationToken stop)
  {
-  ArgumentNullException.ThrowIfNull(active);lock(readers){if(readers.TryGetValue(stream,out _))throw new InvalidOperationException("unified_client_reader_claimed");readers.Add(stream,new());}
+  ArgumentNullException.ThrowIfNull(active);ClaimReader(stream);
   try
   {
    if(!stream.IsAuthenticated||!stream.IsEncrypted||stream.IsServer||!active())throw new InvalidOperationException("unified_tls_owner");
@@ -28,6 +28,7 @@ internal sealed class NewRebindUnifiedSelectedClient:IDisposable
   }
   catch{stream.Dispose();throw;}
  }
+ internal static void ClaimReader(Stream stream){lock(readers){if(readers.TryGetValue(stream,out _))throw new InvalidOperationException("unified_client_reader_claimed");readers.Add(stream,new());}}
  internal Observation Current{get{Require();return current;}}
  internal string SelectedCharacterId{get{Require();return scope.CharacterId;}}
  internal async Task<NewRebindGuideReply> TaskAsync(Observation expected,NewRebindGuideOperation operation,long entity,CancellationToken stop,int pageIndex=0)

@@ -1,0 +1,93 @@
+using Jianxia2.Client.Networking;
+using Jianxia2.Shared;
+using Jianxia2.Shared.ConfiguredWorld;
+namespace Jianxia2.Client.Business;
+internal sealed partial class NewRebindTaskTlsLobbyClient
+{
+ // Only an actual, validated Select reply can populate this private witness.
+ sealed record QueuedSelection(NewCharacterLobbySelectionResult Reply,string Unified,string Task,string Movement);
+ QueuedSelection? queuedSelection;int queuedIssued;
+ internal async Task<QueuedUnifiedHandoff> BeginQueuedUnifiedAsync(Listing expected,NewCharacterDirectoryRow character,string unifiedIdentity,string taskIdentity,string movementIdentity,CancellationToken stop)
+ {
+  await serial.WaitAsync(stop);QueuedUnifiedHandoff? handoff=null;bool transferred=false;
+  try
+  {
+   Require(expected);if(!listing.Rows.Any(row=>ReferenceEquals(row,character)))throw new StaleListingException();
+   using var deadline=Deadline(stop);
+   var selected=await Round(new(1,NewOrdinaryCharacterLobbyProtocol.Mode,++sequence,NewCharacterLobbyOperation.Select,SessionId:session,DirectoryId:listing.DirectoryId,DirectoryRevision:listing.Revision,SlotId:character.SlotId),deadline.Token);
+   if(!selected.Accepted||selected.Selection is not{} selection||selection.DirectoryId!=listing.DirectoryId||selection.DirectoryRevision!=listing.Revision||selection.Character!=character)throw new InvalidDataException("queued_unified_selection_mismatch");
+   Ready();stop.ThrowIfCancellationRequested();
+   queuedSelection=new(selection,unifiedIdentity,taskIdentity,movementIdentity);
+   if(Interlocked.CompareExchange(ref state,2,0)!=0)throw new ObjectDisposedException(nameof(NewRebindTaskTlsLobbyClient));
+   transferred=true;handoff=new(this,stop);await handoff.SendJoinAsync();return handoff;
+  }
+  catch(StaleListingException){throw;}
+  catch{handoff?.Dispose();if(transferred)stream.Dispose();else Dispose();throw;}
+  finally{serial.Release();}
+ }
+ // This first slice only negotiates Ready. No task, movement, equipment or Main route.
+ internal sealed class QueuedUnifiedHandoff:IDisposable
+ {
+  internal sealed record ReadySnapshot(object Owner,string CharacterId,uint Map,long Epoch,long Connection,long StoreRevision,string RootSha256);
+  readonly GameConnection connection=new();readonly Func<bool> active;readonly QueuedSelection selected;
+  readonly int generation;readonly CancellationTokenSource deadline;readonly CancellationTokenRegistration cancellation;
+  readonly TaskCompletionSource<ReadySnapshot> ready=new(TaskCreationOptions.RunContinuationsAsynchronously);
+  NewRebindGuideReply? taskReady;ReadySnapshot? snapshot;int closed,pumping,joinSent;
+  internal QueuedUnifiedHandoff(NewRebindTaskTlsLobbyClient issuer,CancellationToken stop)
+  {
+   if(Volatile.Read(ref issuer.state)!=2||issuer.queuedSelection is not{} witness||Interlocked.CompareExchange(ref issuer.queuedIssued,1,0)!=0)throw new InvalidOperationException("queued_unified_not_issued");
+   selected=witness;active=issuer.active;
+   if(!issuer.stream.IsAuthenticated||!issuer.stream.IsEncrypted||issuer.stream.IsServer||!active())throw new InvalidOperationException("queued_unified_tls_owner");
+   NewRebindUnifiedSelectedClient.ClaimReader(issuer.stream);
+   connection.AttachOwnedStream(issuer.stream);generation=connection.CaptureReceiveLease().Generation;
+   deadline=CancellationTokenSource.CreateLinkedTokenSource(stop);deadline.CancelAfter(TimeSpan.FromSeconds(15));
+   cancellation=deadline.Token.Register(()=>Fail(new OperationCanceledException("queued_unified_cancelled_or_timed_out")));
+  }
+  internal Task<ReadySnapshot> Ready=>ready.Task;
+  internal int BufferedPacketCount=>connection.Incoming.Count;
+  internal async Task SendJoinAsync()
+  {
+   if(Interlocked.CompareExchange(ref joinSent,1,0)!=0)throw new InvalidOperationException("queued_unified_join_already_sent");
+   try
+   {
+    var join=new NewRebindUnifiedJoin(1,NewRebindUnifiedProtocol.Mode,selected.Unified,selected.Reply.SelectionId);
+    await connection.SendPacketForGenerationAsync(generation,new(NewRebindUnifiedProtocol.Join,NewRebindUnifiedProtocol.Encode(join)),deadline.Token,outcome=>{if(outcome!=GameConnection.BinaryWriteOutcome.SocketWriteCompleted)Fail(new IOException("queued_unified_join_not_confirmed:"+outcome));});
+   }
+   catch(Exception e){Fail(e);throw;}
+  }
+  internal bool IsCurrent(ReadySnapshot value)=>Volatile.Read(ref closed)==0&&ReferenceEquals(value,snapshot)&&ReferenceEquals(value.Owner,this)&&active()&&connection.Connected&&connection.IsReceiveGeneration(generation);
+  internal void Pump()
+  {
+   if(Volatile.Read(ref closed)!=0)return;
+   if(Interlocked.CompareExchange(ref pumping,1,0)!=0){Fail(new InvalidOperationException("queued_unified_concurrent_dispatch"));return;}
+   try
+   {
+    if(!active()||!connection.Connected||!connection.IsReceiveGeneration(generation)){Fail(new InvalidOperationException("queued_unified_owner_retired"));return;}
+    ConnectionReceiveDispatcher.Drain(connection,()=>Volatile.Read(ref closed)==0&&active()&&connection.IsReceiveGeneration(generation),Receive,()=>Fail(new EndOfStreamException("queued_unified_closed")),4,e=>Fail(e),e=>e is InvalidDataException or InvalidOperationException or OperationCanceledException or System.Text.Json.JsonException);
+   }
+   catch(Exception e){Fail(e);throw;}
+   finally{Volatile.Write(ref pumping,0);}
+  }
+  void Receive(Packet packet)
+  {
+   if(!connection.WasReceivedInGeneration(packet,generation)||Volatile.Read(ref closed)!=0)throw new InvalidDataException("queued_unified_receive_provenance");
+   if(snapshot is not null)throw new InvalidDataException("queued_unified_unexpected_post_ready");
+   if(taskReady is null)
+   {
+    if(packet.Opcode!=NewRebindGuideProtocol.ReplyOpcode)throw new InvalidDataException("queued_unified_task_ready_order");
+    var reply=NewRebindGuideProtocol.DecodeReply(packet.Payload);
+    if(reply.Version!=7||reply.Mode!=NewRebindGuideProtocol.Mode||reply.SessionIdentity!=selected.Task||reply.RequestId!=0||reply.Code!=NewRebindGuideCode.Ready||reply.Pages.Length!=0)throw new InvalidDataException("queued_unified_task_ready_scope");
+    taskReady=reply;return;
+   }
+   if(packet.Opcode!=NewRebindMovementProtocol.Reply)throw new InvalidDataException("queued_unified_movement_ready_order");
+   var move=NewRebindMovementProtocol.DecodeReply(packet.Payload);var state=move.State;
+   if(move.Version!=1||move.Mode!=NewRebindMovementProtocol.Mode||move.Identity!=selected.Movement||move.RequestId!=0||move.Code!=NewRebindMovementCode.Ready||state is null||state.CharacterId!=selected.Reply.Character.CharacterId||state.StoreRevision!=taskReady.StoreRevision||state.RootSha256!=taskReady.RootSha256)throw new InvalidDataException("queued_unified_ready_scope");
+   if(!active())throw new InvalidOperationException("queued_unified_owner_retired");
+   // Stop remains the owner lifetime cancellation; only the handshake timer ends.
+   snapshot=new(this,state.CharacterId,state.Map,state.Epoch,state.Connection,state.StoreRevision,state.RootSha256);
+   deadline.CancelAfter(Timeout.InfiniteTimeSpan);ready.TrySetResult(snapshot);
+  }
+  void Fail(Exception error){if(Interlocked.Exchange(ref closed,1)!=0)return;connection.Dispose();ready.TrySetException(error);}
+  public void Dispose(){Fail(new ObjectDisposedException(nameof(QueuedUnifiedHandoff)));cancellation.Dispose();deadline.Dispose();}
+ }
+}

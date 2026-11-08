@@ -1,0 +1,60 @@
+foreach(string scenario in new[]{"valid","queued-retire","cancel","owner-retired","task-identity","root-mismatch","character-mismatch","ready-order","duplicate-post-ready","ready-owner-retired"})
+{
+ active=true;
+ using var rsa=RSA.Create(2048);var req=new CertificateRequest("CN=localhost",rsa,HashAlgorithmName.SHA256,RSASignaturePadding.Pkcs1);using var cert=req.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-1),DateTimeOffset.UtcNow.AddHours(1));
+ using var listener=new TcpListener(IPAddress.Loopback,0);listener.Start();var accepting=listener.AcceptTcpClientAsync();using var tcp=new TcpClient();await tcp.ConnectAsync(IPAddress.Loopback,((IPEndPoint)listener.LocalEndpoint).Port);using var server=await accepting;
+ using var serverTls=new ReadyFaultTls(server.GetStream(),scenario);using var clientTls=new SslStream(tcp.GetStream(),false,(_,c,_,_)=>c?.GetCertHashString()==cert.GetCertHashString());
+ await Task.WhenAll(serverTls.AuthenticateAsServerAsync(new SslServerAuthenticationOptions{ServerCertificate=cert}),clientTls.AuthenticateAsClientAsync(new SslClientAuthenticationOptions{TargetHost="localhost"}));
+ using var stop=new CancellationTokenSource(TimeSpan.FromSeconds(15));using var clientStop=CancellationTokenSource.CreateLinkedTokenSource(stop.Token);
+ async Task<(NewRebindTaskTlsSelection Selection,RebindUnifiedFrameRoute Route)> Accept()
+ {
+  var selection=await NewRebindTaskTlsSelection.AcceptAsync(serverTls,directory,factory,stop.Token)??throw new Exception("selection_missing");
+  try{return(selection,await RebindUnifiedFrameRoute.AcceptAsync(serverTls,selection,catalog,population,binding,clock,stop.Token));}catch{selection.Dispose();throw;}
+ }
+ var serving=Accept();using var lobby=await NewRebindTaskTlsLobbyClient.OpenAsync(clientTls,factory.Identity,new string('a',64),()=>active,clientStop.Token);
+ var issued=lobby.Current;var row=issued.Rows.Single();
+ async Task LocalRejected(string name,Func<Task> action)
+ {bool rejected=false;try{await action();}catch(InvalidOperationException){rejected=true;}Check(scenario+" "+name,rejected);}
+ if(scenario=="valid")
+ {
+  Reject("unissued handoff cannot mint authenticated witness",()=>new NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff(lobby,clientStop.Token));
+  await LocalRejected("copied listing is unsent",async()=>{await lobby.BeginQueuedUnifiedAsync(issued with{},row,RebindUnifiedFrameRoute.Identity(binding),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256,clientStop.Token);});
+  await LocalRejected("copied row is unsent",async()=>{await lobby.BeginQueuedUnifiedAsync(issued,row with{},RebindUnifiedFrameRoute.Identity(binding),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256,clientStop.Token);});
+  Check("local rejected listings preserve issued instance",ReferenceEquals(lobby.Current,issued));
+ }
+ using var handoff=await lobby.BeginQueuedUnifiedAsync(issued,row,RebindUnifiedFrameRoute.Identity(binding),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256,clientStop.Token);
+ var acceptedPair=await serving;using var selection=acceptedPair.Selection;using var route=acceptedPair.Route;
+ var actualRoot=selection.Game.WorldSave.Aggregate.Read();
+ Check(scenario+" real authenticated character selected",actualRoot.CharacterId==row.CharacterId);
+ Check(scenario+" Join does not restore or reward",actualRoot.TotalExperience==70&&actualRoot.SpentExperience==30&&actualRoot.ReviewedGuides1267!.OwnerBindings!.Value.IsEmpty&&G.Policy.Hash(actualRoot.ReviewedGuides1267.Transactions)==business);
+ async Task WaitFor(Func<bool> condition){while(!condition()){stop.Token.ThrowIfCancellationRequested();await Task.Delay(1,stop.Token);}}
+ if(scenario is "queued-retire" or "cancel" or "owner-retired")
+ {
+  await WaitFor(()=>handoff.BufferedPacketCount==2);Check(scenario+" both real Ready frames queued before retirement",!handoff.Ready.IsCompleted);
+  if(scenario=="queued-retire")handoff.Dispose();else if(scenario=="cancel")clientStop.Cancel();else active=false;
+  handoff.Pump();bool failed=false;try{await handoff.Ready;}catch(Exception e)when(e is OperationCanceledException or InvalidOperationException){failed=true;}
+  Check(scenario+" old queued generation cannot become Ready",failed&&handoff.BufferedPacketCount==0);continue;
+ }
+ await WaitFor(()=>{handoff.Pump();return handoff.Ready.IsCompleted;});
+ if(scenario is "task-identity" or "root-mismatch" or "character-mismatch" or "ready-order")
+ {
+  bool rejected=false;try{await handoff.Ready;}catch(InvalidDataException){rejected=true;}
+  Check(scenario+" bad correlated Ready retires owner",rejected&&handoff.BufferedPacketCount==0);continue;
+ }
+ var ready=await handoff.Ready;
+ Check(scenario+" exact pair establishes selected scope",handoff.IsCurrent(ready)&&ready.CharacterId==row.CharacterId&&ready.Map==(uint)actualRoot.Position.MapId&&ready.Epoch==actualRoot.Position.MapEpoch&&ready.StoreRevision==actualRoot.StoreRevision&&ready.RootSha256==actualRoot.AggregateSha256);
+ Check(scenario+" copied Ready is not an issued observation",!handoff.IsCurrent(ready with{}));
+ if(scenario=="ready-owner-retired"){active=false;handoff.Pump();Check("ready active-owner retirement invalidates observation",!handoff.IsCurrent(ready));continue;}
+ if(scenario=="duplicate-post-ready")
+ {
+  await FrameCodec.WriteAsync(serverTls,NewRebindGuideProtocol.ReplyOpcode,serverTls.TaskPayload!,stop.Token);await WaitFor(()=>handoff.BufferedPacketCount>0);handoff.Pump();Check("replayed Ready cannot preserve established authority",!handoff.IsCurrent(ready));continue;
+ }
+ lobby.Dispose();Check("disposed transferred lobby preserves queued owner",handoff.IsCurrent(ready));Reject("transferred lobby cannot read",()=>{_=lobby.Current;});
+ Reject("handoff witness is one use",()=>new NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff(lobby,clientStop.Token));
+ await LocalRejected("Join cannot replay",handoff.SendJoinAsync);
+ await LocalRejected("old direct receiver cannot attach",async()=>{await NewRebindUnifiedSelectedClient.OpenAsync(clientTls,RebindUnifiedFrameRoute.Identity(binding),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256,selection.Authorization.Result.SelectionId,()=>active,stop.Token);});
+ using(var duplicate=new Jianxia2.Client.Networking.GameConnection())Reject("second GameConnection cannot own same TLS stream",()=>duplicate.AttachOwnedStream(clientTls));
+ await LocalRejected("transferred lobby cannot select again",async()=>{await lobby.BeginQueuedUnifiedAsync(issued,row,RebindUnifiedFrameRoute.Identity(binding),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256,stop.Token);});
+ Check("all local replay refusals preserve sole queued owner",handoff.IsCurrent(ready));clientStop.Cancel();Check("ready lifetime cancellation retires current owner",!handoff.IsCurrent(ready));handoff.Dispose();Check("disposing handoff retires Ready observation",!handoff.IsCurrent(ready));
+}
+Console.WriteLine($"PASS TOTAL {checks} ACTUAL_TLS_LOBBY_GAMECONNECTION_READY_HANDOFF");
