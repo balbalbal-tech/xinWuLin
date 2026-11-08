@@ -64,3 +64,27 @@
 关闭条件：区分直接添加397与申请/批准流程，补来源服务端证据后再选择恢复路径。NEW有向add/remove已存在，不因此更改为未经证明的双向同意模型。
 
 本批身份、空方法和当前NEW结构静态核验见 [好友/屏蔽证据](feature-gaps/friends-ignore-boundaries-20261108.json)。未运行GS、客户端UI、网络或存档回放，不提升任何旧验收状态。
+
+## 第三批：坐骑、养成与同名Mount边界
+
+继续使用上述固定源码基线，仅补证据，不修改坐骑规则、装备、移动或技能。范围不涉及其他开发路线的运行文件。
+
+### FG-MOUNT-001：NEW起始坐骑不是原坐骑所有权/经济恢复
+
+[当前GameServer.Mount](../server/Commands.cs) 明确采用NEW规则“每个拥有的角色有起始马”，拒绝死亡角色后保存Mounted布尔值；MoveSpeed按配置的MountSpeedMultiplier计算。[共享协议](../shared/Protocol.cs) 的Mount=1260、MountRequest仅包含Mounted；而 [UnityRuntime](../server/UnityRuntime.cs) 对该操作仍返回 `native_mount_ownership_unresolved`。这些是不同模式的实际代码边界，不能把NEW可切换骑乘等同于原生模式已恢复所有权，也不能据此确认当前普通BusinessHost入口可骑乘。
+
+[jian2Code.ItemMountPrototype](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ItemMountPrototype.cs) 序列化itemTypeID、moveSpeed、itemModeId、durable等字段；[MountStrengthenup](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MountStrengthenup.cs) 包含强化前后目标、职业、不同材料及数量列表。数据类不提供实际表行、消耗事务或服务端计算证明。关闭差距须补真实物品归属、配置值及服务端交易/耐久规则，不从字段名发明玩法。
+
+### FG-MOUNT-002：养成发送部分为空，但不能概括全部为空
+
+同一固定 [GameSession](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs) 中，SendMountUpdateName、SendMountDomesticatio、SendMountSkillUpgrade、SendMountUnbind、SendMountForgetSkill、SendMountSkillUnlock六个方法为空；不能把界面调用这些方法当作请求已经发出。
+
+反例是 [MountForgeForm.RealSend](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MountForgeForm.cs#L114-L132)，确实构造647请求并调用AsyncRPCInvoke。因此应逐功能恢复并记录，而非笼统说“所有坐骑功能都无网络代码”。本批只确认代码路径存在，未证明647服务端处理、回包、材料扣除或UI可达。
+
+### FG-MOUNT-003：GS有限步行域与表现树Mount都不能充当骑乘验收
+
+[WalkDispatcher.ClearMode](../server/GS/WalkDispatch/WalkDispatcher.cs) 在相应0x100骑乘标志分支明确拒绝 `Mounted mode helper outside finite on-foot domain` / `Mounted speed branch unsupported after mode clear`。这是所读有限适配器范围，不应通过清标志、改倍速或替换成功返回掩盖未恢复分支；也不能扩大成“全部GS骑乘源码不存在”。关闭条件是补该调用链所需真实状态、所有权、速度和模式转换，再分别测试步行/骑乘及退出生命周期。
+
+[ordinary-mount-manifest-reuse](qa/ordinary-mount-manifest-reuse/README.md) 的Mount指一次同步表现树装载过程中复用manifest文档，证据是地图/actor表现契约及有限Main观察，**不是骑乘或坐骑养成验收**。查找功能时须区分这个工程术语与骑乘Mounted状态，避免用同名文档误关差距。
+
+本批 [坐骑静态证据](feature-gaps/mount-boundaries-20261108.json) 验证来源字节、六个空方法、647正例及当前两类拒绝边界。没有新跑骑乘、养成、GS或GUI测试，旧表现测试保持原范围。
