@@ -72,6 +72,28 @@ wire encoding, NPC reward capabilities and client UI remain future integration.
 Tests use a controlled clock and explicit session-active callback, not a mock Store;
 production wiring must supply the real connection lifecycle and shared host lock.
 
+## Shared request codec (not an installed route)
+
+shared/New_MultiPartEquipmentProtocol.cs defines a distinct version1 mode for
+schema15 Prepare/Confirm/Cancel. It deliberately declares no TCP opcode, does not
+reuse schema14 opcode63065, and has no Claim command or client-supplied owner.
+Transport wiring must select the service from an authenticated connection, never
+from client identity fields. Reply serialization, state discovery, startup selection
+and route registration are still unimplemented.
+
+The canonical JSON encoder/decoder limits requests to768 bytes and requires all
+fields. Prepare accepts only Equip/Unequip with expected root, full lowercase
+64-hex instance identity and positive generation. Confirm accepts only a ticket;
+Cancel carries no action/root/instance/ticket. Version/mode/enum validation, numeric
+strictness and exact canonical re-encoding reject duplicate, unknown, missing,
+case-aliased, reordered or extra data rather than assigning ambiguous meaning.
+Clients must use the shared encoder, not pretty-printed or reordered JSON.
+
+The isolated test compiles this actual shared source and actual service source,
+round-trips all request variants, rejects malformed/ambiguous inputs, then decodes
+a request and invokes the real service and Store, including durable cold reopen.
+The mapping is explicit test wiring, NOT a production TCP dispatcher or network test.
+
 The real aggregate decoder still rejects duplicate JSON properties, unknown fields,
 wrong schema/profile/marker identity and bad content hashes. Old profiles reject
 even an explicit new partition field. A caller cannot pass a new partition into
@@ -85,7 +107,7 @@ only the original project's existing dependency DLLs. The test process reference
 that newly built assembly and the existing Host dependency metadata; it does NOT
 run the old Store implementation or rebuild/start the Host. No fake Store classes.
 
-122 checks passed (including the original 104): real create/schema15; strict empty ownership; retired lease and
+148 checks passed (including the original 122): real create/schema15; strict empty ownership; retired lease and
 stale root rejection; real durable world update preserving partition; byte-identical
 reopen; history verification; fresh-directory and cross-profile rejection; semantic
 forgeries of instance/location/revision/version/missing partition or required revision/unknown or duplicate
@@ -112,9 +134,9 @@ wrong or consumed ticket, exact expiry boundary, cancellation, intervening durab
 commit, sequence replay, actual equip/unequip, confirmation replay, connection
 retirement, final real Store lease recheck, dispose and cold-reopen conservation.
 
-Original guard120s/group1024/process768MiB: exit0,bounded_failure=null,8.53s;
-peak group410532/process237028KiB. All actual Store sources plus actual Host service
-source compiled and all122 checks passed in one run. No protection changed and no full Host/Client started.
+Original guard120s/group1024/process768MiB: exit0,bounded_failure=null,8.28s;
+peak group426392/process252492KiB. All actual Store sources plus actual Host service
+and shared request codec compiled and all148 checks passed in one run. No protection changed and no full Host/Client started.
 
 Run: dotnet run --project tests/MultiPartStoreSchema/Test.csproj
 -p:UseSharedCompilation=false -p:BuildInParallel=false
@@ -124,5 +146,5 @@ Run: dotnet run --project tests/MultiPartStoreSchema/Test.csproj
 Parent e70e56ccfdfdc24f5c773d08501dc0b300519f4b. No full Host/Client build, native UI,
 TCP integration or legacy-player migration. Frozen candidates untouched.
 
-Branch: dot/multipart-service-entry-20261108, stacked on transactions 1785dfbbd.
+Branch: dot/multipart-request-codec-20261108, stacked on service 018681604.
 Full Host/Client build, native UI and end-to-end player protocol were not run.

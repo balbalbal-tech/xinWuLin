@@ -1,4 +1,5 @@
 using System.Text;
+using Jianxia2.Shared.ConfiguredWorld;
 using Jianxia2.BusinessHost.SourceItems;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -168,6 +169,28 @@ using(var store=Create(servicePath))
  Check(store.Read().MultiEquipment!.Locations[0]=="bag:0","service_denials_preserve_location");service.Dispose();Reject(()=>service.Prepare(Request(19,MultiPartMoveAction.Equip)),"service_disposed");
 }
 using(var reopened=Open(servicePath)){Check(reopened.Read().MultiEquipment!.Locations[0]=="bag:0"&&reopened.Read().MultiEquipment!.Moves!.Value.Length==2,"service_cold_reopen_only_two_confirmed_moves");reopened.VerifyHistoryBytes();}
+var prepareWire=new NewMultiPartEquipmentRequest(1,NewMultiPartEquipmentProtocol.Mode,1,NewMultiPartOperation.Prepare,NewMultiPartAction.Equip,1,new string('a',64),new string('b',64),1,Guid.Empty);
+var confirmWire=prepareWire with{Operation=NewMultiPartOperation.Confirm,Action=NewMultiPartAction.None,StoreRevision=-1,AggregateSha256="",InstanceId="",Generation=0,Ticket=Guid.NewGuid()};
+foreach(var wire in new[]{prepareWire,prepareWire with{Action=NewMultiPartAction.Unequip},confirmWire,confirmWire with{Operation=NewMultiPartOperation.Cancel,Ticket=Guid.Empty}})
+ Check(NewMultiPartEquipmentProtocol.Decode(NewMultiPartEquipmentProtocol.Encode(wire))==wire,"wire_roundtrip_"+wire.Operation+wire.Action);
+byte[] canonical=NewMultiPartEquipmentProtocol.Encode(prepareWire);string json=Encoding.UTF8.GetString(canonical);
+foreach(var invalid in new[]{json+" ",json.Replace("\"version\":1","\"version\":1,\"version\":1"),json.Replace("\"version\":1,",""),json.Replace("\"version\":1","\"version\":1,\"extra\":true"),json.Replace("\"generation\":1","\"generation\":1.0"),json.Replace("\"version\":1","\"Version\":1")})
+ Reject(()=>NewMultiPartEquipmentProtocol.Decode(Encoding.UTF8.GetBytes(invalid)),"wire_rejects_ambiguous_json");
+Reject(()=>NewMultiPartEquipmentProtocol.Decode(new byte[769]),"wire_size_bound");Reject(()=>NewMultiPartEquipmentProtocol.Decode(canonical.AsSpan(0,canonical.Length-1)),"wire_truncation");
+foreach(var invalid in new[]{prepareWire with{Version=2},prepareWire with{Mode="legacy"},prepareWire with{RequestId=0},prepareWire with{Operation=(NewMultiPartOperation)99},prepareWire with{Action=NewMultiPartAction.None},prepareWire with{Generation=0},prepareWire with{InstanceId=new string('A',64)},prepareWire with{StoreRevision=-1},prepareWire with{Ticket=Guid.NewGuid()},confirmWire with{InstanceId=new string('a',64)},confirmWire with{Action=NewMultiPartAction.Equip},confirmWire with{Ticket=Guid.Empty}})
+ Reject(()=>NewMultiPartEquipmentProtocol.Encode(invalid),"wire_rejects_payload_shape");
+string wirePath=Path.Combine(work,"decoded-service");
+using(var store=Create(wirePath))
+{
+ var initial=store.Read();var lease=store.BindAuthenticatedOwner(initial.CharacterId);var root=store.ClaimMultiPartTrainingWeapon(lease,initial,new string('a',32));
+ using var service=new MultiPartEquipmentService(new object(),store,lease,()=>true,()=>100);
+ var request=prepareWire with{StoreRevision=root.StoreRevision,AggregateSha256=root.AggregateSha256,InstanceId=root.MultiEquipment!.Instance!.InstanceId,Generation=root.MultiEquipment.Instance.Generation};
+ var decoded=NewMultiPartEquipmentProtocol.Decode(NewMultiPartEquipmentProtocol.Encode(request));
+ var prompt=service.Prepare(new(decoded.RequestId,decoded.StoreRevision,decoded.AggregateSha256,decoded.InstanceId,decoded.Generation,decoded.Action==NewMultiPartAction.Equip?MultiPartMoveAction.Equip:MultiPartMoveAction.Unequip));
+ var confirm=NewMultiPartEquipmentProtocol.Decode(NewMultiPartEquipmentProtocol.Encode(confirmWire with{RequestId=2,Ticket=prompt.Token}));
+ var worn=service.Confirm(confirm.RequestId,confirm.Ticket);Check(worn.MultiEquipment!.Locations[0]=="worn:2"&&worn.MultiEquipment.Instance==root.MultiEquipment.Instance,"decoded_request_to_real_service_to_store");
+}
+using(var reopened=Open(wirePath))Check(reopened.Read().MultiEquipment!.Locations[0]=="worn:2","decoded_service_cold_reopen");
 Console.WriteLine($"MULTIPART_STORE_SCHEMA PASS {checks}");
 
 sealed class MoveInjector(QuestStoreFaultPoint point):IQuestStoreFaultInjector
