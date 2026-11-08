@@ -1,0 +1,31 @@
+{
+  "scope": "NPC reset ordering before pool release, not complete cleanup recovery",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x5a998c",
+      "end_exclusive": "0x5aa093",
+      "bytes": 1799,
+      "sha256": "d3944011a0708e609b4d17dae548906e91e9b21902136faeec6f7432e8840e80",
+      "fde_verified": true,
+      "evidence": "../npc-reset-before-pool-release-20261108/5a998c.asm"
+    },
+    {
+      "entry": "0x606ee2",
+      "end_exclusive": "0x60731c",
+      "bytes": 1082,
+      "sha256": "0ddde5e17b99db68301001aa7cb7629ad00046958b59114b18ebc8e7c5dc0d71",
+      "fde_verified": true,
+      "evidence": "../npc-reset-before-pool-release-20261108/606ee2.asm"
+    },
+    {
+      "entry": "0x5ffada",
+      "end_exclusive": "0x5ffb94",
+      "bytes": 186,
+      "sha256": "538ed73359689c0601737852c3b17dacb5bbee084c871f6226cc989fbb4574c7",
+      "fde_verified": true,
+      "evidence": "../npc-reset-before-pool-release-20261108/5ffada.asm"
+    }
+  ],
+  "status": "PASS"
+}
