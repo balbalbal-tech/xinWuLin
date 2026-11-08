@@ -1,0 +1,10 @@
+import argparse,gzip,hashlib,json,pathlib,subprocess,sys
+ROOT=pathlib.Path(__file__).resolve().parents[2];HERE=pathlib.Path(__file__).resolve().parent
+p=argparse.ArgumentParser();p.add_argument('--stage',type=pathlib.Path,required=True);p.add_argument('--assemblies',type=pathlib.Path,required=True);a=p.parse_args()
+subprocess.run([sys.executable,str(ROOT/'tests/Map518RealLoader/prepare.py'),'--stage',str(a.stage),'--assemblies',str(a.assemblies)],check=True)
+render=HERE/'resources/rendering.json.gz';(a.stage/'assets/maps/10518_tianlao/rendering.json.gz').write_bytes(render.read_bytes())
+mp=a.stage/'assets/maps/10518_tianlao/map.json';m=json.loads(mp.read_text());m['status']='SOURCE_ROOT_SPRITE_ANIMATIONS_NOT_INSTALLED_NOT_OPEN';m['limitations']=['Five single-state root-sprite clips only; no gameplay or full Animator VM.','Headless resource probe, not visual acceptance or map admission.'];mp.write_text(json.dumps(m,ensure_ascii=False,sort_keys=True)+'\n')
+source=json.loads((ROOT/'docs/map518-render-components-20261108/render.source.json').read_text());(a.stage/'texture-pixels.json').write_text(json.dumps({k:v['decodedRgbaSha256'] for k,v in source['textures'].items()}))
+s=(a.stage/'Probe.cs').read_text();s=s.replace('loader.UnloadMap();Check(loader.GetChildCount()', 'InspectAnimations(loader);loader.UnloadMap();Check(loader.GetChildCount()');s=s.replace('animationPlayback=false','animationPlayback=true').replace('PASS_REAL_MAPLOADER_ISOLATED_NOT_OPEN','PASS_REAL_MAPLOADER_SOURCE_ANIMATIONS_NOT_OPEN')
+method=(HERE/'InspectAnimations.cs.txt').read_text();s=s.replace(' public void Run(){',method+'\n public void Run(){');(a.stage/'Probe.cs').write_text(s)
+r=json.loads((a.stage/'receipt.json').read_text());r['resourceHashes']={str(f.relative_to(a.stage)):hashlib.sha256(f.read_bytes()).hexdigest() for f in (a.stage/'assets').rglob('*') if f.is_file()};r['animationEvidenceSha256']=hashlib.sha256((HERE/'resources/animation-source.json').read_bytes()).hexdigest();(a.stage/'receipt.json').write_text(json.dumps(r,indent=2)+'\n')

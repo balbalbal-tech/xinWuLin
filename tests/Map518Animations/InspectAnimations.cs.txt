@@ -1,0 +1,21 @@
+ void InspectAnimations(MapLoader loader){
+  byte[] zipped=Godot.FileAccess.GetFileAsBytes("res://assets/maps/10518_tianlao/rendering.json.gz");using var doc=Jianxia2.Shared.NewMapBundleIdentityContract.ParseSidecar(zipped);var root=doc.RootElement;
+  using var pixels=JsonDocument.Parse(Godot.FileAccess.GetFileAsString("res://texture-pixels.json"));
+  var draws=root.GetProperty("draws").EnumerateArray().Select((x,i)=>(Draw:x,Index:i)).Where(x=>x.Draw.TryGetProperty("animation",out _)).ToArray();Check(draws.Length==55,"all55 original Animator bindings");
+  var times=new SortedSet<double>{0,2.5};
+  foreach(var c in root.GetProperty("animations").EnumerateObject()){
+   double duration=c.Value.GetProperty("duration").GetSingle();var fs=c.Value.GetProperty("frames").EnumerateArray().ToArray();
+   for(int i=0;i<fs.Length;i++){double start=fs[i].GetProperty("time").GetSingle(),end=i+1<fs.Length?fs[i+1].GetProperty("time").GetSingle():duration;times.Add((start+end)/2);times.Add(duration+(start+end)/2);}
+  }
+  var textureHashes=new Dictionary<ulong,string>();double previous=0,elapsed=0;int samples=0;
+  foreach(double target in times){double delta=target-previous;loader._Process(delta);elapsed+=delta;previous=target;
+   foreach(var pair in draws){var draw=pair.Draw;var clip=root.GetProperty("animations").GetProperty(draw.GetProperty("animation").GetString()!);double time=elapsed*clip.GetProperty("speed").GetSingle();double duration=clip.GetProperty("duration").GetSingle();time%=duration;
+    var fs=clip.GetProperty("frames").EnumerateArray().ToArray();int frame=0;for(int i=1;i<fs.Length&&fs[i].GetProperty("time").GetSingle()<=time;i++)frame=i;
+    var expected=root.GetProperty("meshes").GetProperty(fs[frame].GetProperty("sprite").GetString()!);var node=loader.GetNode<MeshInstance3D>("Source_"+draw.GetProperty("id").GetInt64()+"_"+pair.Index);
+    byte[] raw=Convert.FromBase64String(expected.GetProperty("vertices").GetString()!);float[] v=new float[raw.Length/4];Buffer.BlockCopy(raw,0,v,0,raw.Length);var actual=node.Mesh.SurfaceGetArrays(0)[(int)Mesh.ArrayType.Vertex].AsVector3Array();Check(actual.Length==v.Length/3,"animated vertex count");for(int i=0;i<actual.Length;i++)Check(actual[i]==new Vector3(v[i*3],v[i*3+1],-v[i*3+2]),"actual frame geometry");
+    var tex=(Texture2D)((ShaderMaterial)node.Mesh.SurfaceGetMaterial(0)).GetShaderParameter("source_texture").AsGodotObject();ulong id=tex.GetInstanceId();if(!textureHashes.TryGetValue(id,out string? hash)){using var image=tex.GetImage();hash=Convert.ToHexString(SHA256.HashData(image.GetData())).ToLowerInvariant();textureHashes[id]=hash;}
+    Check(hash==pixels.RootElement.GetProperty(expected.GetProperty("texture").GetString()!).GetString(),"actual source frame texture pixels");samples++;
+   }
+  }
+  GD.Print("ANIMATION_SOURCE_PLAYBACK samples="+samples+" times="+times.Count+" controllers=5 instances=55");
+ }
