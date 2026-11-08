@@ -21,8 +21,13 @@ name summarization and snapshot immutability. Run with:
 .NET 8.0.427 MSBuild entry point, but stopped in NuGet RestoreTask with MSB4018:
 `System.IO.IOException ... 'NuGet-Migrations'` during named mutex creation.
 A private TMPDIR did not resolve the same environment failure. Therefore the
-19 C# assertions are authored but **not executed**, and no compile pass is claimed.
+initial build did not execute the assertions. The environment owner subsequently
+restored the normal runtime-directory configuration (`XDG_RUNTIME_DIR`). With
+that supported configuration, the documented `dotnet run` command compiled the
+real Shared project and linked production helpers and **passed all 19 checks**.
+No compiler warnings or errors were emitted. The initial failed attempts are
+not counted as passes.
 No Godot scene, Main, server, save mutation, Windows or pixel validation ran.
 The previously blocked broad scene suite was not retried or replaced with a
-smaller scene run. This branch requires working-toolchain and UI validation
+smaller scene run. The complete Client build and UI validation are still required
 before being described as release-ready.
