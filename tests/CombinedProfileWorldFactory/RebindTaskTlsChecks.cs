@@ -3,13 +3,14 @@ using System.Security.Cryptography;using System.Security.Cryptography.X509Certif
 using Jianxia2.Shared;using Jianxia2.Shared.ConfiguredWorld;using Jianxia2.BusinessHost.ConfiguredWorld;
 internal static class RebindTaskTlsChecks
 {
- internal static async Task<int> Run(NewRebindCharacterWorldRootFactory factory,NewCombinedCharacterWorldRootFactory old16,string parent)
+ internal static async Task<int> Run(NewRebindCharacterWorldRootFactory factory,NewCombinedCharacterWorldRootFactory old16,string parent,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population)
  {
   if(Directory.Exists(parent))throw new IOException("fresh_tls_directory_parent");Directory.CreateDirectory(parent);
   int checks=0;void Check(bool b,string n){if(!b)throw new Exception(n);Console.WriteLine($"TASK TLS PASS {++checks} {n}");}
   async Task Reject(Func<Task> a,string n){try{await a();}catch(Exception e)when(e is InvalidDataException or IOException or InvalidOperationException){Check(true,n);return;}throw new Exception("accepted_"+n);}
   await Reject(()=>{NewRebindTaskSessionIntentProtocol.Encode(new(1,NewRebindTaskSessionIntentProtocol.Mode,factory.Identity,NewRebindTaskSessionIntentProtocol.Capability,true));return Task.CompletedTask;},"intent_cannot_grant_equipment");
   await Reject(()=>{NewRebindTaskSessionIntentProtocol.Encode(new(1,NewRebindTaskSessionIntentProtocol.Mode,factory.Identity,"all-actions",false));return Task.CompletedTask;},"intent_cannot_expand_task_scope");
+  await Reject(()=>{var canonical=System.Text.Encoding.UTF8.GetString(NewRebindTaskMapJoinProtocol.Encode(new NewRebindTaskMapJoin(1,NewRebindTaskMapJoinProtocol.Mode,new string('a',64),new string('b',32))));NewRebindTaskMapJoinProtocol.DecodeRequest(System.Text.Encoding.UTF8.GetBytes(canonical[..^1]+",\"Position\":{\"X\":1}}"));return Task.CompletedTask;},"join_cannot_supply_client_pose");
   string credential=Convert.ToHexString(RandomNumberGenerator.GetBytes(32)).ToLowerInvariant();
   using(var directory=NewOrdinaryCharacterDirectory.CreateFresh(Path.Combine(parent,"clear"),factory,credential))
   using(var clear=new MemoryStream())await Reject(async()=>{using var selected=await NewRebindTaskTlsSelection.AcceptAsync(clear,directory,factory,CancellationToken.None);},"task_entry_rejects_cleartext");
@@ -18,7 +19,7 @@ internal static class RebindTaskTlsChecks
   using var rsa=RSA.Create(2048);var cr=new CertificateRequest("CN=localhost",rsa,HashAlgorithmName.SHA256,RSASignaturePadding.Pkcs1);
   using var certificate=cr.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-1),DateTimeOffset.UtcNow.AddMinutes(5));byte[] pin=certificate.GetCertHash(HashAlgorithmName.SHA256);
   using var stop=new CancellationTokenSource(TimeSpan.FromSeconds(40));
-  foreach(string scenario in new[]{"normal","wrong-credential","wrong-intent","readonly-opcode"})
+  foreach(string scenario in new[]{"normal","wrong-credential","wrong-intent","readonly-opcode","join","join-wrong-id","join-wrong-identity"})
   {
    using var directory=NewOrdinaryCharacterDirectory.CreateFresh(Path.Combine(parent,scenario),factory,credential);
    using var listener=new TcpListener(IPAddress.Loopback,0);listener.Start();using var client=new TcpClient();var accepting=listener.AcceptTcpClientAsync(stop.Token);
@@ -52,6 +53,28 @@ internal static class RebindTaskTlsChecks
    Check(selectedReply.Accepted&&selection is not null&&selection.Game.WorldSave.Aggregate.IsCombinedGuideRebindProfile,"actual18_selected_independent_factory");
    var world=selection!.Game.WorldSave;var original=world.Aggregate.ReadCommittedBytes();
    Check(world.OwnerLease is null,"selection_alone_not_store_authorization");
+   if(scenario.StartsWith("join",StringComparison.Ordinal))
+   {
+    var before=world.Aggregate.Read();var stored=world.Position;
+    var joining=Jianxia2.BusinessHost.SourceItems.RebindTaskSelectedMapJoin.AcceptAsync(stream,selection,catalog,population,stop.Token);
+    var join=new NewRebindTaskMapJoin(1,NewRebindTaskMapJoinProtocol.Mode,scenario=="join-wrong-identity"?new string('a',64):Jianxia2.BusinessHost.SourceItems.RebindTaskSelectedMapJoin.IdentitySha256,scenario=="join-wrong-id"?new string('f',32):selectedReply.Selection!.SelectionId);
+    await FrameCodec.WriteAsync(peer,NewRebindTaskMapJoinProtocol.Request,NewRebindTaskMapJoinProtocol.Encode(join),stop.Token);
+    var joined=await joining;var frame=await FrameCodec.ReadAsync(peer,stop.Token);
+    Check(frame?.Opcode==NewRebindTaskMapJoinProtocol.Reply,"actual_task_join_reply");var reply=NewRebindTaskMapJoinProtocol.DecodeReply(frame!.Payload);
+    if(scenario!="join"){
+     Check(joined is null&&reply.Code==NewRebindTaskMapJoinCode.Rejected&&reply.State is null,"invalid_join_rejected_"+scenario);
+     using var cold=factory.Open(Path.Combine(parent,scenario,"characters",listing.Listing.Rows[0].SlotId),factory.CreatePolicy("任务角色",3));
+     Check(cold.WorldSave.Aggregate.ReadCommittedBytes().SequenceEqual(original),"rejected_join_cold_root_unchanged");continue;}
+    Check(joined is not null&&reply.Code==NewRebindTaskMapJoinCode.Accepted,"actual_tls_task_map_entry");
+    var now=joined!.ReadCurrent();
+    Check(now.CharacterId==before.CharacterId&&now.ConnectionGeneration>before.ConnectionGeneration&&now.Position.MapEpoch==stored.MapEpoch+1&&now.Position.Revision==stored.Revision+1,"real_map_owner_epoch_revision_advance");
+    Check(world.Position.X==stored.X&&world.Position.Z==stored.Z&&world.Position.ClientMapId==stored.ClientMapId,"entry_pose_only_from_server_saved_root");
+    Check(reply.State!.StoreRevision==now.StoreRevision&&reply.State.RootSha256==now.AggregateSha256&&!reply.State.EquipmentEnabled&&!reply.State.TaskRouteEnabled,"reply_matches_actual_map_root_no_actions");
+    Check(now.TotalExperience==before.TotalExperience&&now.MultiEquipment?.Instance is null,"map_entry_no_xp_or_equipment_grant");
+    joined.Dispose();await Reject(()=>{joined.ReadCurrent();return Task.CompletedTask;},"closed_map_lifecycle_revoked");
+    using(var cold=factory.Open(Path.Combine(parent,scenario,"characters",listing.Listing.Rows[0].SlotId),factory.CreatePolicy("任务角色",3)))Check(cold.WorldSave.Aggregate.Read().AggregateSha256==now.AggregateSha256&&cold.WorldSave.Aggregate.Read().Position==now.Position,"accepted_join_cold_root_matches_wire");continue;
+   }
+
    Check(!world.AuthorizeDirectorySelection(selection.Authorization,peer,selectedReply.Selection!.SelectionId,""),"foreign_transport_cannot_consume");
    Check(!world.AuthorizeDirectorySelection(selection.Authorization,stream,selectedReply.Selection.SelectionId,"unexpected-token"),"no_token_fallback");
    Check(world.AuthorizeDirectorySelection(selection.Authorization,stream,selectedReply.Selection.SelectionId,"")&&world.OwnerLease is not null,"actual_same_tls_one_use_owner_bound");

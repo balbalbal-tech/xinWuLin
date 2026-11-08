@@ -81,7 +81,7 @@ internal static class ProfileBoundaryChecks
   checks+=RebindTcpChecks.Run(reader,root18,creation).GetAwaiter().GetResult();
   checks+=RebindTlsChecks.Run(reader,root18,creation).GetAwaiter().GetResult();
   var executionFactory=new NewRebindCharacterWorldRootFactory(catalog,25,policyFile,registryFile,population.IdentitySha256,startup.NpcSource.IdentitySha256,startup,reviewFile);
-  checks+=RebindTaskTlsChecks.Run(executionFactory,factory,Path.Combine(fresh,"task-tls")).GetAwaiter().GetResult();
-  Console.WriteLine($"EQUIPMENT_REBIND_PROFILE_BOUNDARY {checks} PASS; actual roots; no18 map entry, task execution or equipment grant");
+  checks+=RebindTaskTlsChecks.Run(executionFactory,factory,Path.Combine(fresh,"task-tls"),catalog,population).GetAwaiter().GetResult();
+  Console.WriteLine($"EQUIPMENT_REBIND_PROFILE_BOUNDARY {checks} PASS; actual roots and optional18 map entry; no task execution or equipment grant");
  }
 }
