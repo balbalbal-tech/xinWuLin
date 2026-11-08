@@ -154,6 +154,13 @@ public partial class NewConfiguredWorldMain:Node
         camera.Position=hero.Position+new Vector3(0,14.001f,0);
         noStateSeconds+=delta;
         if(noStateSeconds>.3&&!map.UsesExperimentalPointRoad)hero.UpdateState(map.RenderConfiguredActorPosition(position.X,position.Z),false,PlayerHealthHeroDead);
+        TickPortalTravel();
+    }
+    // Keep the existing post-frame admission and contact checks together. Called
+    // only after the normal ready/owner gates above; this does not grant entry.
+    private void TickPortalTravel()
+    {
+        if(position is null)return;
         if(FieldPortalTravelAllowed&&pendingPortal is{ } key&&!travelSent&&commandRevision is null&&queuedMove is null&&(options?.FieldAiV4Enabled!=true||manualLevel.CanEnterWorld))
         {
             var p=portals.FirstOrDefault(s=>s.Portal.Key==key&&s.Available)?.Portal;
