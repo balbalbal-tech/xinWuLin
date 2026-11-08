@@ -11,6 +11,7 @@ public sealed partial class MissileCreationSlice
     private readonly MissileIndexOrder indices;
     private readonly MissileRegionMembership membership;
     private readonly Dictionary<int,bool> readiness=[];
+    private readonly Dictionary<int,RegionActivityCounter> dynamicReadiness=[];
     private readonly byte[][] bodies;
     private readonly int world;
     private bool faulted;
@@ -53,6 +54,13 @@ public sealed partial class MissileCreationSlice
         RequireLive();if(region<0||readiness.ContainsKey(region))throw new ArgumentException("Unique nonnegative region required");
         membership.AddRegion(region,observed1f80Nonzero);readiness.Add(region,observed1f80Nonzero);
     }
+    // NEW shared finite field owner; each create re-reads its current value.
+    public void BindRegionActivity(int region,RegionActivityCounter activity)
+    {
+        RequireLive();ArgumentNullException.ThrowIfNull(activity);
+        BindRegionObservation(region,activity.AllowsMissileCreation);
+        dynamicReadiness.Add(region,activity);
+    }
     public CreationResult CreateFromCoordinateObservation(MissileCellFields? observedOutputs)
     {
         RequireLive();checkpoints.Clear();int index=indices.ReadNext();
@@ -66,7 +74,7 @@ public sealed partial class MissileCreationSlice
         CreationBoundary boundary;
         if(p.Region90<0)boundary=CreationBoundary.NativeRejectedRegion;
         else if(!readiness.TryGetValue(p.Region90,out bool ready))boundary=CreationBoundary.RegionObservationMissing;
-        else if(!ready)boundary=CreationBoundary.NativeRejectedRegion;
+        else if(!(dynamicReadiness.TryGetValue(p.Region90,out var activity)?activity.AllowsMissileCreation:ready))boundary=CreationBoundary.NativeRejectedRegion;
         else
         {
             Write(body,0x2c,index);Write(body,0x3c,world);

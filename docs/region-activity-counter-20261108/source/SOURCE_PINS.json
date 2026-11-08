@@ -1,0 +1,56 @@
+{
+  "scope": "Static activity/caller evidence only; no region activation, countdown, cleanup or original GS execution",
+  "source_provenance": "../missile-region-20261108/SOURCE_PINS.json",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x5d6e20",
+      "end_exclusive": "0x5d6e60",
+      "file_offset": "0x1d6e20",
+      "bytes": 64,
+      "sha256": "5320878d25f9e6965fba608cf2390dc08b090dfe83eea498f29363854850efff",
+      "fde_verified": true
+    },
+    {
+      "entry": "0x5d6e60",
+      "end_exclusive": "0x5d6ebd",
+      "file_offset": "0x1d6e60",
+      "bytes": 93,
+      "sha256": "137fe1946ba7a4497519c56e297073873d9f79326c93ee035ad321188a19eb6f",
+      "fde_verified": true
+    },
+    {
+      "entry": "0x6ce6a4",
+      "end_exclusive": "0x6ceffb",
+      "file_offset": "0x2ce6a4",
+      "bytes": 2391,
+      "sha256": "43cd72133b19566fdfd7e00bee6d57ecfb9ffb770d2f5fe9097fbacaba3e9a1b",
+      "fde_verified": true
+    },
+    {
+      "entry": "0x6ceffc",
+      "end_exclusive": "0x6cf0d2",
+      "file_offset": "0x2ceffc",
+      "bytes": 214,
+      "sha256": "5bf4150c6d86018724ff0d2f270a3b4739c36f45f044d1a5a287b71e49669b37",
+      "fde_verified": true
+    },
+    {
+      "entry": "0x6cf0d2",
+      "end_exclusive": "0x6cf16b",
+      "file_offset": "0x2cf0d2",
+      "bytes": 153,
+      "sha256": "c7849ff062a210c117506e1b7ebce1cc7f77c6376d84b0d07f9c48bafc93601a",
+      "fde_verified": true
+    },
+    {
+      "entry": "0x6d8688",
+      "end_exclusive": "0x6d869d",
+      "file_offset": "0x2d8688",
+      "bytes": 21,
+      "sha256": "04a4780e924b1402f79f42c1fcdbe904220829422f6a9c0e19244c85ee692dce",
+      "fde_verified": true
+    }
+  ],
+  "status": "PASS"
+}
