@@ -285,6 +285,15 @@ prepare without optimistic changes, committed unequip, cancellation, prompt expi
 retired-session denial/resync and disposal. No existing client lobby or UI is wired
 up and the complete Client project/Godot is not built or launched.
 
+## Original bag interaction/controller slice
+
+The optional NewMultiPartSourceBagView and NewMultiPartBagController now connect
+this client protocol to a projection inside LegacyRoleBagForm. This test exercises
+the actual controller over the real TCP/Store chain, including cancellation of late
+preparation after panel close, stale button/view generations and confirmed moves.
+See ../MultiPartBagUiCompile/README.md for the separate actual UI source compilation
+and explicit remaining native-rendering/click/default-entry boundaries.
+
 The real aggregate decoder still rejects duplicate JSON properties, unknown fields,
 wrong schema/profile/marker identity and bad content hashes. Old profiles reject
 even an explicit new partition field. A caller cannot pass a new partition into
@@ -298,7 +307,7 @@ only the original project's existing dependency DLLs. The test process reference
 that newly built assembly and the existing Host dependency metadata; it does NOT
 run the old Store implementation or rebuild/start the Host. No fake Store classes.
 
-271 checks passed (including the original 260): real create/schema15; strict empty ownership; retired lease and
+279 checks passed (including the original 271): real create/schema15; strict empty ownership; retired lease and
 stale root rejection; real durable world update preserving partition; byte-identical
 reopen; history verification; fresh-directory and cross-profile rejection; semantic
 forgeries of instance/location/revision/version/missing partition or required revision/unknown or duplicate
@@ -325,10 +334,10 @@ wrong or consumed ticket, exact expiry boundary, cancellation, intervening durab
 commit, sequence replay, actual equip/unequip, confirmation replay, connection
 retirement, final real Store lease recheck, dispose and cold-reopen conservation.
 
-Original guard120s/group1024/process768MiB: exit0,bounded_failure=null,16.05s;
-peak group725764/process546660KiB. Actual Store, WorldSave, real directory/authorization,
-root factories, service/map factory, selected TCP/Join adapter, shared codecs and
-actual client protocol source compiled; all271 checks passed. No protection triggered. No protection changed and no full Host/Client started.
+Original guard120s/group1024/process768MiB: exit0,bounded_failure=null,15.29s;
+peak group733928/process554748KiB. Actual Store, WorldSave, directory/authorization,
+root factories, service/map factory, TCP/Join, shared codecs and actual client protocol/
+bag controller compiled; all279 checks passed. No protection triggered. No protection changed and no full Host/Client started.
 
 Run: dotnet run --project tests/MultiPartStoreSchema/Test.csproj
 -p:UseSharedCompilation=false -p:BuildInParallel=false
@@ -338,6 +347,6 @@ Run: dotnet run --project tests/MultiPartStoreSchema/Test.csproj
 Parent e70e56ccfdfdc24f5c773d08501dc0b300519f4b. No full Host/Client build, native UI,
 TCP integration or legacy-player migration. Frozen candidates untouched.
 
-Branch: dot/multipart-client-protocol-20261108, stacked on selected Join 92b9650d3.
+Branch: dot/multipart-source-bag-ui-20261108, stacked on client protocol 638e413ab.
 Full Host/Client build and native UI were not run. The dedicated loopback route was
 verified; the existing complete player login/Host protocol was not.
