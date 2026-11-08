@@ -1,0 +1,23 @@
+{
+  "scope": "Notification type getter and index map; raw Type normalization is in existing verified loader",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x5d7250",
+      "end_exclusive": "0x5d72ae",
+      "bytes": 94,
+      "sha256": "0eb55919878e4a3004c2c72668208b418fa1a927deba28ec0e21f37852fb3ca2",
+      "fde_verified": true,
+      "evidence": "../view-state-type-origin-20261108/5d7250.asm"
+    },
+    {
+      "entry": "0x5d7476",
+      "end_exclusive": "0x5d74e8",
+      "bytes": 114,
+      "sha256": "0a991e2a35cf86a5e04df6fd96b3feea9e13b172a3dff9049fa8142a68704897",
+      "fde_verified": true,
+      "evidence": "../view-state-type-origin-20261108/5d7476.asm"
+    }
+  ],
+  "status": "PASS"
+}
