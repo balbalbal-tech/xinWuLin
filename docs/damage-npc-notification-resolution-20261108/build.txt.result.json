@@ -1,0 +1,17 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.51,
+  "peak_group_rss_kib": 317500,
+  "peak_process_rss_kib": 168368,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/DamageNpcNotificationResolution/DamageNpcNotificationResolution.csproj",
+    "-c",
+    "Release",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false"
+  ]
+}
