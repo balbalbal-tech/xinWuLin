@@ -1,0 +1,12 @@
+<Project Sdk="Godot.NET.Sdk/4.6.3">
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><EnableDefaultCompileItems>false</EnableDefaultCompileItems><ClientRoot>$(MSBuildThisFileDirectory)../../../client</ClientRoot></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(ClientRoot)/UI/ConfiguredWorldMinimapView.cs" Link="ConfiguredWorldMinimapView.cs"/>
+    <Compile Include="$(ClientRoot)/UI/ConfiguredWorldMinimapProjection.cs" Link="ConfiguredWorldMinimapProjection.cs"/>
+    <Compile Include="$(ClientRoot)/UI/OriginalWorldMapLocalMap.cs" Link="OriginalWorldMapLocalMap.cs"/>
+    <Compile Include="$(ClientRoot)/UI/Ui.cs" Link="Ui.cs"/>
+    <Compile Include="$(ClientRoot)/UI/SourceFonts.cs" Link="SourceFonts.cs"/>
+    <Compile Include="$(ClientRoot)/UI/SourceIcons.cs" Link="SourceIcons.cs"/>
+    <Compile Include="$(ClientRoot)/World/AssetFile.cs" Link="AssetFile.cs"/>
+  </ItemGroup>
+</Project>

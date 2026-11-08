@@ -28,7 +28,7 @@ public partial class ConfiguredWorldMinimapView : Control
     public void BindOwner(uint map,long epoch,ulong actor)
     {
         RetireOwner();
-        if(actor==0||picture is null||marker is null||MobileMinimapMap.Resolve(map) is not{} entry||
+        if(actor==0||picture is null||marker is null||ConfiguredWorldMinimapMap.Resolve(map) is not{} entry||
             !Godot.FileAccess.FileExists(entry.TexturePath)||!Godot.FileAccess.FileExists("res://assets/ui/source_icons.png"))return;
         try
         {
@@ -47,7 +47,7 @@ public partial class ConfiguredWorldMinimapView : Control
         if(owner is not{} current||current!=(map,epoch,actor))return;
         Visible=false;
         if(crop is null||texture is null||marker is null||caption is null||
-            MobileMinimapProjection.Project(map,x,z,true) is not{} view)return;
+            ConfiguredWorldMinimapProjection.Project(map,x,z,true) is not{} view)return;
         var scale=texture.GetSize()/new Vector2(view.Map.Width,view.Map.Height);
         crop.Region=new Rect2(new Vector2((float)view.CropX,(float)view.CropY)*scale,new Vector2(246,206)*scale);
         marker.Position=new Vector2((float)view.MarkerX,(float)view.MarkerY)-marker.Size/2;

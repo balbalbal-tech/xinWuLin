@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs"/>
+    <Compile Include="../../client/UI/ConfiguredWorldMinimapProjection.cs" Link="ConfiguredWorldMinimapProjection.cs"/>
+    <Compile Include="../../client/UI/OriginalWorldMapLocalMap.cs" Link="OriginalWorldMapLocalMap.cs"/>
+    <Compile Include="../../client/UI/MobileMinimapProjection.cs" Link="MobileMinimapProjection.cs"/>
+  </ItemGroup>
+</Project>
