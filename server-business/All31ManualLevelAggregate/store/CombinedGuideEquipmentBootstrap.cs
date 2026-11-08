@@ -28,6 +28,6 @@ public sealed partial class FreshCombatQuestStore
  static void ValidateCombinedBootstrap(Aggregate a)
  {
   if(a.Profile!=CombinedGuideEquipmentProfile){if(a.ReviewedGuides1267 is not null)throw Conflict("combined_foreign_profile");return;}
-  if(a.SchemaVersion!=16||!CombinedPartitionShape(a.ReviewedGuides1267)||G.Policy.Hash(a.MultiEquipment)!=G.Policy.Hash(MultiPartEquipmentPartition.Fresh)||a.Equipment is not null)throw Conflict("combined_bootstrap_empty_partitions");
+  if(a.SchemaVersion!=16||!CombinedPartitionShape(a.ReviewedGuides1267)||a.Equipment is not null)throw Conflict("combined_bootstrap_empty_partitions");
  }
 }
