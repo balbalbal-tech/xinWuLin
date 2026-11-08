@@ -1,0 +1,53 @@
+{
+  "scope": "Static source comparison only; no missile collision, damage, build, GS or GUI execution",
+  "target_commit": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+  "source_commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "verified_source_blobs": [
+    {
+      "path": "SpellEffect.cs",
+      "blob_sha": "86886e3e2f676af58a433ad26fe806e01923392c",
+      "bytes": 24145,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellEffect.cs"
+    },
+    {
+      "path": "SpellMissileInfo.cs",
+      "blob_sha": "44c94c04075527747e72a1a9a972336cb7b26e41",
+      "bytes": 3062,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellMissileInfo.cs"
+    }
+  ],
+  "verified_missile_fields": [
+    "spellCastID",
+    "spellMissiles",
+    "instKey",
+    "instGroup",
+    "instType",
+    "instArgs",
+    "instSfx",
+    "attachName",
+    "deferTime",
+    "delayTime",
+    "buffIndex",
+    "anchorType",
+    "isDirDisable",
+    "isSync"
+  ],
+  "verified_visual_arrival_tolerance": 0.001,
+  "verified_async_cancel_branch": true,
+  "current_boundary_markers": {
+    "server-business/Online/ActiveSkills/StationaryMissileLifecycle.cs": [
+      "Existing NEW accepted-Core clock",
+      "Wait, Activate, ProbeCollision, Retire",
+      "if (frame == activated) return Action.Wait;"
+    ],
+    "docs/skills/STATIONARY_MISSILE_LIFECYCLE.md": [
+      "roots 38, 39 and 41",
+      "not the native per-missile visit clock"
+    ],
+    "docs/mobile-root-basic-hit-feedback/README.md": [
+      "sound routing only",
+      "actual176"
+    ]
+  },
+  "status": "PASS"
+}

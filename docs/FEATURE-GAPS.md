@@ -388,3 +388,29 @@ BuffDataInfo.FromPacket先将收到的surplustime复制到durationOld；SetSurpl
 后续技能/怪物控制效果应分别补服务器施加/移除、实例与目标生命周期、权威移动限制和表现同步。客户端能消费aura13不证明怪物技能已能施加定身，也不能从“没有属性通知”推断状态未变。
 
 本批 [Buff静态证据](feature-gaps/buff-boundaries-20261108.json) 核验3份来源blob、基础读取字段、时钟转换及原/现路径暂停边界。未施加或驱散Buff、运行移动、战斗、GS或GUI。
+
+## 第十六批：飞行物表现与权威碰撞生命周期
+
+仅补技能/怪物远程攻击移植所需边界，不修改技能代码、碰撞、伤害或资源策略。
+
+### FG-MISSILE-001：原客户端飞行到达不等于服务器命中
+
+原 [SpellEffect.Update](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellEffect.cs) 通过Vector3.MoveTowards按mSpeed×Time.deltaTime移动特效；非返回路径距离目标不超过0.001时把mTimeToLife设0，时间耗尽则将表现状态设-1。所读方法不执行服务器碰撞、目标筛选或伤害计算。因此不能用客户端特效到达/消失驱动权威伤害，也不能把视觉容差0.001当GS命中半径。
+
+PlayFollowMultiSfx在该调用中保存目标当时位置；PlayLineMissileSfx可设置返回起点，Update在相应时间后把目标换为初始点。这里描述这些方法体，不据此断言所有原跟踪弹都不追踪，也不扩展为服务器回旋弹规则。关闭条件应按具体原技能的真实调用/更新链核对轨迹、目标跟踪、碰撞时点及服务端实例。
+
+### FG-MISSILE-002：阶段、资源、锚点与延迟是不同维度
+
+原 [SpellMissileInfo](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellMissileInfo.cs) 以spellCastID为键，持有阶段列表及每阶段instMissiles；单条记录包含instKey/group/type/args、instSfx、attachName、deferTime/delayTime、buffIndex、anchorType、isDirDisable和isSync。字段存在不证明任意instType、buffIndex或参数串已可执行，也不能以资源名唯一确定权威技能或子操作。
+
+SpellEffect的部分表现方法把传入time及workTime-appearTime除1000用于延迟/寿命，但此处不能证明GS技能表时间单位，更不能直接替代当前服务端帧时钟。异步资源加载还需核验取消后回调、对象退休、目标消失和复用；原PlayLineMissileSfx加载回调会检查m_curSpellState==-1并销毁，这是一个实际清理点，而非所有特效路径均安全的完整证明。
+
+### FG-MISSILE-003：现有静止弹生命周期决定器不授予碰撞或伤害
+
+当前 [StationaryMissileLifecycle](../server-business/Online/ActiveSkills/StationaryMissileLifecycle.cs) 明示NEW accepted-Core时钟，只有Wait/Activate/ProbeCollision/Retire决定，不注册技能、不取得目标权限、不消费RNG或执行子技能。未激活时先看delay，激活同帧等待；已记录碰撞同帧等待、下一帧退休。不能看到ProbeCollision返回值就把它当已经命中。
+
+[既有生命周期说明](skills/STATIONARY_MISSILE_LIFECYCLE.md) 限定根38/39/41的现有包装，不是原生逐弹visit时钟，未接NextSkill、Buff或新子操作。[普攻命中反馈说明](mobile-root-basic-hit-feedback/README.md) 则要求实际176及当前根/目标身份，且声明声音路由不等于原命中粒子恢复。这两类历史验收不能合并成“全部飞行物已可玩”。
+
+后续远程技能应分别闭合原配置→运行实例、生命周期→碰撞/筛选、伤害→176、表现→清理四条链，并覆盖早取消、加载晚到、目标退休和重复命中序号。此批不重跑旧检查或更改其验收范围。
+
+本批 [飞行物静态证据](feature-gaps/missile-boundaries-20261108.json) 核验2份原客户端blob、视觉移动/退休、异步取消分支及当前生命周期有限接口。未执行碰撞、伤害、编译、GS或GUI。
