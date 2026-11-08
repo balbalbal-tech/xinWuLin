@@ -15,7 +15,7 @@ public partial class NewConfiguredWorldMain
     {
         basicAttackBar=new PanelContainer{Name="ConfiguredBasicAttackBar",Theme=theme,AnchorLeft=.5f,AnchorRight=.5f,AnchorTop=1,AnchorBottom=1,OffsetLeft=-105,OffsetRight=105,OffsetTop=-108,OffsetBottom=-12,Visible=false,MouseFilter=Control.MouseFilterEnum.Stop};canvas.AddChild(basicAttackBar);
         var box=new VBoxContainer();basicAttackBar.AddChild(box);box.AddChild(new Label{Text="NEW 徒手 · 非原版技能栏",HorizontalAlignment=HorizontalAlignment.Center});
-        basicAttackButton=new Button{Name="ConfiguredBasicAttackSlot",Text="普通攻击 [1]",CustomMinimumSize=new Vector2(200,34),Disabled=true,TooltipText="复用当前服务端普通攻击；先点击怪物选择并攻击。没有技能学习、装备授予或原版公式。"};box.AddChild(basicAttackButton);basicAttackButton.Pressed+=AttackSelectedBasicTarget;
+        basicAttackButton=new Button{Name="ConfiguredBasicAttackSlot",Text="普通攻击 [1]",CustomMinimumSize=new Vector2(200,34),Disabled=true,TooltipText="NEW普通攻击：先点击怪物选择并攻击。伤害采用已接入的部分来源公式，部分输入仍为NEW。此入口不提供技能学习或装备技能。"};box.AddChild(basicAttackButton);basicAttackButton.Pressed+=AttackSelectedBasicTarget;
         basicAttackNotice=new Label{Name="ConfiguredBasicAttackNotice",Text="先点击怪物选择并攻击",HorizontalAlignment=HorizontalAlignment.Center};box.AddChild(basicAttackNotice);
     }
     private void RememberBasicAttackTarget(NewConfiguredAll31Attack issued)
