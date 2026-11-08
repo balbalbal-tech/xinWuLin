@@ -1365,3 +1365,19 @@ b17630结果含bit4时，调用该槽对象虚槽+18并递减条目WORD +20；�
 本工作树按文件名查找未找到skill_activation表，不能据此断言原仓库或PAK内也不存在。下一步需要从已授权原版来源找到表本体，核对编码、行/列和loader实际接受范围，再接同一manager owner；缺表时不要制造全零记录或声明已闭合效果后规则链。
 
 [两函数来源pin](feature-gaps/effect-rule-loader-20261108/SOURCE_PINS.json) 共5701字节匹配原ELF与完整FDE，12处字符串逐字节固定。无原GS执行、外部文件下载或运行数据修改，已同步技能路线。
+
+## 第六十七批：找回原始skill_activation表，原始键数不等于有效键数
+
+### FG-ACTIVATIONRESOURCE-001：原资源已定位并保留原字节
+
+通过已授权GitHub读取gs固定提交5988037fa7f800370581c30c23d3b12a37655a9c的完整非截断tree，找到settings/skill/skill_activation.txt，blob为f12f10afa9a4b7ce33ade93136216b41dd969422。下载后验证Git blob身份与9496字节长度，保留 [原表](feature-gaps/skill-activation-resource-20261108/skill_activation.original.txt) 和 [来源pin](feature-gaps/skill-activation-resource-20261108/SOURCE_PINS.json)。本次查找解除上批本地缺文件限制，没有运行原GS。
+
+以GB18030解码仅作表格检查，原字节未改。表有23列、113个数据行，无全空数据行；Initiative分布为1共65行、0共48行，MagicTarget分布为0共65行、1共48行。原始条件三槽与触发两槽合计415个非空ID/等级对、42个不同对、12个不同ID；这些是文本统计，不是原loader接受结果。
+
+### FG-ACTIVATIONRESOURCE-002：内部编号进入位图，必须先核实接受条件
+
+6c1886在ConditionSkillID读取失败时结束该槽序列；读取成功但manager无ID或等级不合法时跳过该槽继续后续槽。有效ID/level对才分配或复用+2E8内部编号。随后6c1efa起按编号除8定位byte、余8置位，写入+320的当前行四字节区域；触发侧对应+328。消费者6c2ae6对接收者+B88的四个byte逐个与条件mask相交，并要求各byte包含全部所需位，而不是“任意一个技能匹配就通过”。
+
+原表42个不同文本对不能直接宣称映射产生42个有效编号，更不能据此宣布原版越界：仍需与同提交skill manager数据的ID接受及MaxExpandLevel逐项核对。另一方面，也不能未经验证把全部原始对直接塞进一个32位mask，或用取模32掩盖超域。现代有限owner应先证明有效编号域和来源一致，不将原表存在等同规则已经加载、执行或造成伤害。
+
+本批仅恢复配置资源和明确位图接入要求，未修改任何运行数据加载入口。原表内容、来源与边界已共享技能路线；此前5701字节loader/consumer证据保持不变。
