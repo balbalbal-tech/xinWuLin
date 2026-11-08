@@ -2656,3 +2656,17 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - 这些入口只证明“已有属性owner如何收到一次效果输入”。实际效果ID→函数注册、最终value生产、NPC初值、启停调用及其他写入者尚需单独闭合。尤其13A无本地夹限与D1等单边夹限是不同合同，不支持从正常测试值反推全部属性始终处在0..100。
 
 差距结论：技能线可以用这些真实生产者驱动同一有限属性owner，再让receiver按原顺序读取，避免把整个防御阶段永远建立在外供合成属性上。但仍不能宣布695/怪物实际持有效果或最终伤害链已接通。本批只提交证据与差距说明，无运行代码或GS执行。
+
+## 154. 非拆分金额路径按selector8选择防御，其他值不等于物理分支（静态取证）
+
+本批复核[5c5d52完整32422字节](feature-gaps/damage-single-defense-20261108/SOURCE_PINS.json)，补充5c97fc..5c9c09与后续独立金额门。复用已有反汇编，未运行原程序。以下属性索引为十六进制；加减乘均32位wrap，signed除法向零截断。
+
+- 本段从前述13A/selector8双分量准入失败到达5c97fc，并非只在13A==0时到达。先清local20C/208/204/200。两组4b9eee查询和signed WORD+D6等级条件与第152节对应：第一组决定等级修正L=local208，第二组重新查询，双方非零才依次source1D6→local200、source1D7→local204。不能省略第二组查询，不能从原模板直接填此刻属性值。
+- 5c9971判local314。值0依次读取target1B、sourceD1、target9E；值1则依次target1A、sourceD1、target9D。令B=local274，K分别为local200或204，T为所选1B/1A，R为9E/9D。local20C先得到truncSigned(wrap32(T×wrap32(100-D1-L-K))/100)，再累加truncSigned(wrap32(wrap32(R×B)×wrap32(100-L-K))/10000)。比例项不减D1，两个部分的分母不同。
+- local314既非0也非1时5c9b1c将local20C明确设0；不读取上述T/D1/R，也不擅自回退到某类防御。前面等级和1D6/1D7查询已经发生，不应反过来把整个分支提前返回。
+- 5c9b26先检查target+15C，再条件检查source+15C。双方5时def=max_signed(0,min_signed(def,truncSigned(wrap32(85×B)/100)))；否则def=min_signed(max_signed(0,def),B)。这里的顺序来自实际比较/写回，不能因正常B为正就删除溢出语义。
+- 5c9bee先DWORD减B-def，再sign-extend写64位local270。此段没有最后max(1)。随后5c9c09对target1250的选择是另一副作用，已由技能路线独立恢复，不应在计算函数中自动重置或跳过随机消耗。
+- 5c9c5c之后还存在独立local268计算资格，并非无条件与local270合并。仅local314为0/1才读target属性EF；EF==0免随机进入下一检查，EF>0必须调用4d4a00(EF)成功，EF<0直接不进入。接着按顺序调用skill虚槽10(selector6)，signed返回<=7才调用虚槽20(selector3,原stack10,target)，其signed返回<=1999才进入5c9d26。不是把所有这些结果先读出再做布尔合并；负返回也没有本段额外下界拒绝。
+- 后续5c9d26开始读取target48/47和46/45，并可能用source防御生产local268。本批没有把local268叫作最终反伤或未经消费者证据直接扣任一NPC血量，也没有把上述资格成功当整个receiver成功。
+
+差距结论：现已区分双分量/单分量金额生产、未知selector值和独立local268资格。可按明确到达地址及真实查询接口实现有限切片；尚缺的实时属性来源、虚槽真实返回与后续变换仍须继续闭合。已同步技能路线，不修改运行代码，不声称695最终伤害完成。
