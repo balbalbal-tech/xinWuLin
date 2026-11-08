@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 51.15,
+  "peak_group_rss_kib": 575016,
+  "peak_process_rss_kib": 575016,
+  "command": [
+    "bash",
+    "-c",
+    "dotnet build tests/RebindGuideStateClient/Test.csproj -c Release -m:1 -nodeReuse:false /p:UseSharedCompilation=false /p:HostAssemblyDirectory=\"$HostAssemblyDirectory\" --nologo && dotnet tests/RebindGuideStateClient/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll \"$PWD\" /workspace/scratch/82170c2f696a/inventory-source-audit-20261108/rebind-guide-state-client-root-01 /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/client/assets/maps"
+  ]
+}
