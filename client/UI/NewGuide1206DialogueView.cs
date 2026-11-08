@@ -9,7 +9,7 @@ internal sealed partial class NewGuide1206DialogueView:Control
  private const string ConfirmTooltip="逐页确认原来源对白；只有第七页获服务端确认后才接取，不会直接发奖。";
  private NewGuide1206DialogueDisplay? display;
  private NewGuide1206ClientCoordinator? owner;
- private Button? confirm;private RichTextLabel? body;private ulong mounted;private long generation;
+ private Button? confirm,close;private RichTextLabel? body;private ulong mounted;private long generation;
  internal bool IsOpen=>display is not null;
  public override void _Ready(){Ui.Fill(this);MouseFilter=MouseFilterEnum.Ignore;}
  internal void Show(NewGuide1206DialogueDisplay? value,NewGuide1206ClientCoordinator controller)
@@ -26,7 +26,7 @@ internal sealed partial class NewGuide1206DialogueView:Control
   {
    NewQuest1201ConditionAssets.Ensure();var panel=SourcePrefabView.Create(this,"LegacyDialogueForm",true);panel.Name="NewGuide1206Dialogue";panel.ShowRoot();panel.SetLegacyLayerOffset(1000);MouseFilter=MouseFilterEnum.Stop;
    body=panel.SetRichText("$connectLbl",$"{value.Title} · 来源接取对白 {value.Page.Index+1}/{value.Page.Count}\n\n{value.Page.Text}","NpcName","PlayerName")??throw Missing("text");body.Name="NewGuide1206DialogueText";
-   if(panel.Bind("$closeBtn",()=>{if(own==generation)Close();},"NewGuide1206DialogueClose") is null)throw Missing("close");
+   if((close=panel.Bind("$closeBtn",()=>{if(own==generation)Close();},"NewGuide1206DialogueClose")) is null)throw Missing("close");
    confirm=panel.Component<Button>("$clicksBtn")??throw Missing("confirm");confirm.Name="NewGuide1206DialogueAcknowledge";confirm.MouseFilter=MouseFilterEnum.Stop;confirm.TooltipText=ConfirmTooltip;
    var original=new Rect2(confirm.Position,confirm.Size);
    // Preserve the authored page hit area without treating text clicks as an ACK or Close.
@@ -46,7 +46,7 @@ internal sealed partial class NewGuide1206DialogueView:Control
    confirm.Position=original.End-new Vector2(460,58);confirm.Size=new(440,50);
    var label=new Label{Name="NewGuide1206DialogueConfirmLabel",Text="确认本页（七页后接取）",MouseFilter=MouseFilterEnum.Ignore,HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center};label.AddThemeFontOverride("font",body.GetThemeFont("normal_font"));label.AddThemeFontSizeOverride("font_size",26);confirm.AddChild(label);Ui.Fill(label);
    BindConfirm(own);
-   mounted=Engine.GetProcessFrames();confirm.Disabled=true;
+   mounted=Engine.GetProcessFrames();confirm.Disabled=true;UpdateKeyboardControls();close!.GrabFocus();
   }
   catch(Exception error){Retire();if(NewSourceTaskFormResourceException.IsLocalResource(error))throw new NewSourceTaskFormResourceException("DialogueForm",error);throw;}
  }
@@ -63,7 +63,7 @@ internal sealed partial class NewGuide1206DialogueView:Control
      !GodotObject.IsInstanceValid(text)||button.IsQueuedForDeletion()||text.IsQueuedForDeletion()||
      !IsVisibleInTree()||!button.IsVisibleInTree()||!text.IsVisibleInTree()||
      !controller.IsDialogueCurrent(value))return false;
-  display=value;button.Disabled=true;return true;
+  display=value;button.Disabled=true;UpdateKeyboardControls();return true;
  }
  // A newly admitted consecutive page may share only the non-interactive frame/text.
  // Replace both actionable controls: a held old press must never release into the new page.
@@ -89,9 +89,9 @@ internal sealed partial class NewGuide1206DialogueView:Control
   try
   {
    confirm=ReplacePageButton(panel,oldConfirm);
-   var close=ReplacePageButton(panel,oldClose);close.Pressed+=()=>{if(own==generation)Close();};
+   close=ReplacePageButton(panel,oldClose);close.Pressed+=()=>{if(own==generation)Close();};
    if(!ReferenceEquals(panel.SetRichText("$connectLbl",$"{value.Title} · 来源接取对白 {value.Page.Index+1}/{value.Page.Count}\n\n{value.Page.Text}","NpcName","PlayerName"),text))throw Missing("retained_text");
-   BindConfirm(own);mounted=Engine.GetProcessFrames();confirm.Disabled=true;return true;
+   BindConfirm(own);mounted=Engine.GetProcessFrames();confirm.Disabled=true;UpdateKeyboardControls();close!.GrabFocus();return true;
   }
   catch(Exception error){Retire();if(NewSourceTaskFormResourceException.IsLocalResource(error))throw new NewSourceTaskFormResourceException("DialogueForm",error);throw;}
  }
@@ -134,7 +134,7 @@ internal sealed partial class NewGuide1206DialogueView:Control
   {
    if(!Mounted())return;
    // Retire an open popup and any held press on every geometry change.
-   bool wasVisible=button.Visible;button.Hide();Update();if(wasVisible&&Mounted())button.Show();
+   bool wasVisible=button.Visible,hadFocus=button.HasFocus();button.Hide();Update();if(wasVisible&&Mounted()){button.Show();if(hadFocus&&!button.Disabled)button.GrabFocus();}
   }
   button.MouseEntered+=Update;viewport.SizeChanged+=Resize;bool subscribed=true;
   button.TreeExiting+=()=>{if(!subscribed)return;subscribed=false;if(GodotObject.IsInstanceValid(viewport))viewport.SizeChanged-=Resize;};
@@ -160,17 +160,29 @@ internal sealed partial class NewGuide1206DialogueView:Control
   confirm!.Pressed+=()=>
   {
    if(own!=generation||display is not{} shown||owner is not{} coordinator||shown.Waiting||confirm?.Disabled!=false||!IsVisibleInTree()||!confirm.IsVisibleInTree()||Engine.GetProcessFrames()<=mounted||!coordinator.IsDialogueCurrent(shown))return;
-   confirm.Disabled=true;coordinator.Acknowledge(shown);
+   confirm.Disabled=true;UpdateKeyboardControls();coordinator.Acknowledge(shown);
   };
  }
  internal void Retire()
- {generation++;display=null;owner=null;confirm=null;body=null;MouseFilter=MouseFilterEnum.Ignore;foreach(var child in GetChildren().OfType<SourcePrefabView>().ToArray()){child.Hide();RemoveChild(child);child.QueueFree();}}
+ {generation++;display=null;owner=null;confirm=null;close=null;body=null;MouseFilter=MouseFilterEnum.Ignore;foreach(var child in GetChildren().OfType<SourcePrefabView>().ToArray()){child.Hide();RemoveChild(child);child.QueueFree();}}
  private void Close(){var controller=owner;Retire();controller?.Close();}
  public override void _Process(double delta)
  {
   if(display is not{} page||owner is not{} controller)return;
   if(!controller.IsDialogueCurrent(page)){Retire();return;}
   if(confirm is not null)confirm.Disabled=page.Waiting||Engine.GetProcessFrames()<=mounted||body?.IsVisibleInTree()!=true;
+  UpdateKeyboardControls();
+ }
+ private void UpdateKeyboardControls()
+ {
+  var focused=GetViewport().GuiGetFocusOwner();bool hadFocus=focused is not null&&IsAncestorOf(focused);
+  var buttons=new[]{confirm,close}.OfType<Button>().Where(b=>GodotObject.IsInstanceValid(b)&&!b.Disabled&&b.IsVisibleInTree()).ToArray();
+  for(int i=0;i<buttons.Length;i++)
+  {
+   var button=buttons[i];button.FocusMode=FocusModeEnum.All;button.RemoveThemeStyleboxOverride("focus");
+   button.FocusNext=button.GetPathTo(buttons[(i+1)%buttons.Length]);button.FocusPrevious=button.GetPathTo(buttons[(i+buttons.Length-1)%buttons.Length]);
+  }
+  if(hadFocus&&!buttons.Any(b=>b==focused))close?.GrabFocus();
  }
  public override void _Notification(int what){if(what==NotificationApplicationFocusOut&&IsOpen)Close();}
  public override void _UnhandledKeyInput(InputEvent e){if(IsOpen&&e is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape}){Close();GetViewport().SetInputAsHandled();}}
