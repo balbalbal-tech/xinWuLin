@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 51.41,
+  "peak_group_rss_kib": 575760,
+  "peak_process_rss_kib": 575760,
+  "command": [
+    "bash",
+    "-c",
+    "dotnet build tests/RebindGuideDialogue/Test.csproj -c Release -m:1 -nodeReuse:false /p:UseSharedCompilation=false /p:HostAssemblyDirectory=\"$HostAssemblyDirectory\" --nologo && dotnet tests/RebindGuideDialogue/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll \"$PWD\" /workspace/scratch/82170c2f696a/guide-dialogue-controller-20261108 \"$PWD/client/assets/maps\""
+  ]
+}
