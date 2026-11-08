@@ -1,5 +1,5 @@
 namespace Jianxia2.SourceComponents;
-public sealed class NpcDefendTemplateLookup
+public sealed partial class NpcDefendTemplateLookup
 {
     private readonly Dictionary<uint,byte> fields=new();
     private readonly byte fallback4C;
