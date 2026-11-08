@@ -2830,3 +2830,16 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - [71a4b2 DamageApportionmentRateForTeammate](feature-gaps/damage-team-share-20261108/71a4b2.asm)是真实16D生产者：仅输入value signed>0才执行；mode0以60abe0 mode0覆盖整个打包值，非零mode以mode0清0。它没有分别校验低16位比例或高16位范围，value<=0时连撤销也不执行。不能把它替换成两个独立叠加属性。
 
 差距结论：同一receiver里关联对象分摊与队友分摊是不同生命周期和舍入合同。有限实现须明确缓存指针有效性、实际HPwriter和通知依赖，不能自行去重、补余数或把stub消息视为交付。真实队伍生产及NPC生命周期仍未恢复，证据已共享技能路线。
+
+## 167. 队友距离检查重查NPC池，扣血仍用此前缓存对象（静态集成核验）
+
+本批复核[两个完整FDE32878字节](feature-gaps/damage-team-distance-binding-20261108/SOURCE_PINS.json)，复用现有[Distance companion](reverse/gs-ai/distance-companion/README.md)，不重复声称恢复新距离函数。重点是第166节队友筛选与已有距离组件之间尚未闭合的真实对象绑定。
+
+- 5cb02c先读取此前candidate NPC+0C，再读receiver target+0C，作为4ca0a4的第二/第一索引参数；并不直接传两个已持有NPC对象。4ca0a4依次两次读取全局root及root+12A9E8，各自调用4bb42e解析索引，即使索引相同也不合并查询。
+- 两次解析皆非空才比较两个新对象+74；不同返回-1。任一解析为空则跳过world比较，但接下来仍解引用+7C，**没有空对象返回-1的保护分支**。有限实现应明示有效对象域或Unsupported，不能把故障路径伪装成原版正常“不在范围”。先前candidate非空也不能证明两次新解析永远非空。
+- 同+7C区域路径按原顺序读取格坐标与分数，轴差为wrap32((cellA-cellB)<<5)+SAR10(wrap32(fracA-fracB))，不是先分别截断两边分数再相减。平方和仍32位wrap，之后signed int转float，再转double送外部sqrt，最后cvttsd2si转int。不能用无限精度平方或普通双精度欧氏距离替换全部语义。
+- 不同+7C区域调用5ffc8a两次取得世界位置，其字段/区域数据另行读取，不能复用前面world与region比较的快照。既有companion已经保留这些读取依赖；44b538仅已证明导入sqrt@GLIBC_2.2.5，并未恢复历史libm实现、运行浮点状态或异常行为。
+- 5cb058对返回值signed<0直接拒绝，再signed比较高16位范围；合格后5cb077存入待扣血数组的仍是进入距离函数之前保存的candidate指针。**距离函数重新解析对象，不返回对象供替换缓存。** 如果对象池发生变化，不能擅自把被测量的对象与最后扣血对象强制合为同一快照，也不能宣称生命周期已证明稳定。
+- 同一个receiver里5c783c、5c7aba及5c80dd的距离调用随后仅用signed `>200` 排除，没有本段的负值检查。这些前置效果门不能被统一成“0<=距离<=200”的通用辅助函数；已证跨world返回-1在该单独比较上会通过，但不代表后续效果一定执行，其他准入仍要按各路径核实。
+
+差距结论：可复用已有原距离组件，但真实NPC池重查、缓存指针寿命与外部sqrt仍须明确绑定。此处补的是receiver调用域和对象身份差异，不是新造第二套距离算法，更不是队友分摊已接入Host。已同步技能路线；没有编译或执行原GS。
