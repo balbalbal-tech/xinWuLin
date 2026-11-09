@@ -10,10 +10,10 @@ internal sealed class NewRebindQueuedSessionCoordinator:IDisposable,INewRebindTa
  NewRebindTaskFormAdapter? tasks;NewRebindTaskSessionLifetime? guide;readonly bool enableGuide;int closed;
  NewRebindQueuedSessionCoordinator(NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff handoff,bool enableGuide)
  {this.handoff=handoff;this.enableGuide=enableGuide;Ready=InitializeAsync();}
- internal static async Task<NewRebindQueuedSessionCoordinator> SelectAsync(NewRebindTaskTlsLobbyClient lobby,NewRebindTaskTlsLobbyClient.Listing listing,NewCharacterDirectoryRow character,string unifiedIdentity,string taskIdentity,string movementIdentity,CancellationToken stop,bool enableGuide=false)
+ internal static async Task<NewRebindQueuedSessionCoordinator> SelectAsync(NewRebindTaskTlsLobbyClient lobby,NewRebindTaskTlsLobbyClient.Listing listing,NewCharacterDirectoryRow character,string unifiedIdentity,string taskIdentity,string movementIdentity,CancellationToken stop,bool enableGuide=false,string? npcIdentity=null)
  {
   ArgumentNullException.ThrowIfNull(lobby);
-  var handoff=await lobby.BeginQueuedUnifiedAsync(listing,character,unifiedIdentity,taskIdentity,movementIdentity,stop);
+  var handoff=await lobby.BeginQueuedUnifiedAsync(listing,character,unifiedIdentity,taskIdentity,movementIdentity,stop,npcIdentity);
   return new(handoff,enableGuide);
  }
  internal Task<NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.ReadySnapshot> Ready{get;}
@@ -44,6 +44,15 @@ internal sealed class NewRebindQueuedSessionCoordinator:IDisposable,INewRebindTa
    await display.ShowAsync(quest,stop);
   }
   finally{presentations.Release();}
+ }
+ internal NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.NpcCandidatesSnapshot NpcCandidates
+ {get{lock(gate){ObjectDisposedException.ThrowIf(closed!=0,this);return handoff.NpcCandidates;}}}
+ internal bool IsCurrent(NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.NpcCandidatesSnapshot candidates,NewRebindNpcCandidate row)
+ {if(candidates is null||row is null||Volatile.Read(ref closed)!=0)return false;try{return handoff.IsCurrent(candidates)&&candidates.Rows.Any(value=>ReferenceEquals(value,row));}catch{Dispose();throw;}}
+ internal Task<bool> BeginNpcGuideAsync(NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.NpcCandidatesSnapshot candidates,NewRebindNpcCandidate row,CancellationToken stop,Func<bool>? presentationCurrent=null)
+ {
+  stop.ThrowIfCancellationRequested();if(!IsCurrent(candidates,row))return Task.FromResult(false);
+  return GuideSession.BeginDialogueAsync(row.Quest,row.Entity.EntityId,stop,()=>IsCurrent(candidates,row)&&(presentationCurrent is null||presentationCurrent()));
  }
  internal bool IsCurrent(NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.ReadySnapshot value)
  {if(Volatile.Read(ref closed)!=0)return false;try{return handoff.IsCurrent(value);}catch{Dispose();throw;}}

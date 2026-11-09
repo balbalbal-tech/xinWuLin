@@ -10,9 +10,9 @@ internal sealed partial class NewRebindQueuedSessionRoot:Node
  NewRebindQueuedSessionRoot(){}
  NewRebindQueuedSessionCoordinator coordinator=null!;bool retired,showTaskSelector,selectorMounted;NewRebindTaskSelectorView? selector;
  internal Exception? Failure{get;private set;}
- internal static async Task<NewRebindQueuedSessionRoot> SelectAsync(NewRebindTaskTlsLobbyClient lobby,NewRebindTaskTlsLobbyClient.Listing listing,NewCharacterDirectoryRow character,string unifiedIdentity,string taskIdentity,string movementIdentity,CancellationToken stop,bool showTaskSelector=false,bool enableGuide=false)
+ internal static async Task<NewRebindQueuedSessionRoot> SelectAsync(NewRebindTaskTlsLobbyClient lobby,NewRebindTaskTlsLobbyClient.Listing listing,NewCharacterDirectoryRow character,string unifiedIdentity,string taskIdentity,string movementIdentity,CancellationToken stop,bool showTaskSelector=false,bool enableGuide=false,string? npcIdentity=null)
  {
-  var owner=await NewRebindQueuedSessionCoordinator.SelectAsync(lobby,listing,character,unifiedIdentity,taskIdentity,movementIdentity,stop,enableGuide);
+  var owner=await NewRebindQueuedSessionCoordinator.SelectAsync(lobby,listing,character,unifiedIdentity,taskIdentity,movementIdentity,stop,enableGuide,npcIdentity);
   return new(){coordinator=owner,showTaskSelector=showTaskSelector};
  }
  internal Task<NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.ReadySnapshot> SelectionReady=>coordinator.Ready;

@@ -1,12 +1,19 @@
 using Godot;
 using Jianxia2.Client.UI;
+using Jianxia2.Shared.ConfiguredWorld;
 namespace Jianxia2.Client.Business;
 internal sealed partial class NewRebindQueuedSessionRoot
 {
  NewRebindGuideDialogueView? guideView;long guideGeneration;bool guideOpening;
  // The caller supplies its selected NPC identity. The server authoritatively
  // checks quest/source/contact; this is not a default world Actor hook.
- internal async Task<bool> OpenGuideAsync(uint quest,long selectedEntity,CancellationToken stop)
+ internal NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.NpcCandidatesSnapshot NpcCandidates=>coordinator.NpcCandidates;
+ internal bool IsCurrent(NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.NpcCandidatesSnapshot candidates,NewRebindNpcCandidate row)=>!retired&&coordinator.IsCurrent(candidates,row);
+ internal Task<bool> OpenNpcGuideAsync(NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.NpcCandidatesSnapshot candidates,NewRebindNpcCandidate row,CancellationToken stop)
+  =>OpenGuideCoreAsync((session,current)=>coordinator.BeginNpcGuideAsync(candidates,row,stop,current));
+ internal Task<bool> OpenGuideAsync(uint quest,long selectedEntity,CancellationToken stop)
+  =>OpenGuideCoreAsync((session,current)=>session.BeginDialogueAsync(quest,selectedEntity,stop,current));
+ async Task<bool> OpenGuideCoreAsync(Func<NewRebindTaskSessionLifetime,Func<bool>,Task<bool>> begin)
  {
   if(guideOpening)throw new InvalidOperationException("queued_root_guide_open_pending");
   if(retired||!IsInsideTree()||IsQueuedForDeletion())return false;
@@ -14,7 +21,7 @@ internal sealed partial class NewRebindQueuedSessionRoot
   bool Current()=>GodotObject.IsInstanceValid(this)&&!retired&&!coordinator.IsRetired&&IsInsideTree()&&!IsQueuedForDeletion()&&guideGeneration==generation;
   try
   {
-   bool opened=await session.BeginDialogueAsync(quest,selectedEntity,stop,Current);
+   bool opened=await begin(session,Current);
    if(!opened||!Current())return false;
    if(guideView is null||!GodotObject.IsInstanceValid(guideView)){guideView=new(){Name="NewRebindQueuedGuideDialogue"};AddChild(guideView);}
    guideView.Bind(session);return true;
