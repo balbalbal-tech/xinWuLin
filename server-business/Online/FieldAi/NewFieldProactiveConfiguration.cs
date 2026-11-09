@@ -27,7 +27,7 @@ internal sealed class NewFieldProactiveConfiguration
  }
  internal void BindBundle(NewMapScopedFieldPolicyBundle owned,NewFieldPlayerHealthConfiguration health)
  {
-  if(!Enabled||bundle is not null||!owned.Enabled||!health.Enabled||!health.IsMapOwned||!health.WindupImpactEnabled)throw new InvalidDataException("NEW_proactive_v4_owned_windup_health_required");
+  if(!Enabled||bundle is not null||!owned.Enabled||!health.Enabled||!health.IsMapOwned||!health.WindupImpactEnabled||health.HitInterruptEnabled)throw new InvalidDataException("NEW_proactive_v4_owned_windup_health_required");
   health.RequireBundle(owned);var m=owned.RequireMap(93);var eligible=m.Actors.Values.Where(s=>s.Identity.PrototypeId==2009&&s.Source.ModelId==4343&&s.Rule.MotionKind=="NEW-Chase"&&s.Rule.Attack is not null).ToArray();
   if(eligible.Length==0||eligible.Any(s=>Options.Vision>s.Rule.LeashRange))throw new InvalidDataException("NEW_proactive_canonical_scope");bundle=owned;
  }

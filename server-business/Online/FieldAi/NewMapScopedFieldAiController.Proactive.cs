@@ -30,7 +30,7 @@ internal sealed partial class NewMapScopedFieldAiController
         s.Target.Identity.PrototypeId==2009&&s.Selection.Rule.SourceModelId==4343&&s.Selection.Rule.MotionKind=="NEW-Chase"&&
         policySet.Actors.TryGetValue(s.Target.Identity.EntityId,out var canonical)&&ReferenceEquals(canonical.Rule,s.Selection.Rule)&&
         ReferenceEquals(canonical.Source,s.Selection.Source)&&Eligible(s.Target.Identity);
-    static void ClearAggro(Slot s){s.LastHit=-1;s.AcquiredAt=-1;s.AggroLife=-1;s.AggroSource=NewFieldAggroSource.None;}
+    static void ClearAggro(Slot s){s.ProtectNextWindup=false;s.LastHit=-1;s.AcquiredAt=-1;s.AggroLife=-1;s.AggroSource=NewFieldAggroSource.None;}
     bool HasAggro(Slot s,long now)
     {
         long at=s.AggroSource==NewFieldAggroSource.PlayerHit?s.LastHit:s.AggroSource==NewFieldAggroSource.NewProactiveAcquisition?s.AcquiredAt:-1;

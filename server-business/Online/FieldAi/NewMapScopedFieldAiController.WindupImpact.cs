@@ -2,17 +2,18 @@ namespace Jianxia2.BusinessHost.ConfiguredWorld;
 
 // Explicitly configured NEW windup-impact timing. Instant remains the default; not original GS timing.
 // Existing source-policy windup is a NEW duration, not a recovered GS server event offset.
-internal sealed record NewFieldWindupImpactOptions(bool Enabled=false);
+internal sealed record NewFieldWindupImpactOptions(bool Enabled=false,bool InterruptOnHit=false);
 internal sealed partial class NewMapScopedFieldAiController
 {
     internal sealed class WindupIntent
     {
         internal readonly NewFieldAiStrike Start;
         internal readonly long PlayerLife,Due;
-        internal WindupIntent(NewFieldAiStrike start,long playerLife,long due){Start=start;PlayerLife=playerLife;Due=due;}
+        internal readonly bool ProtectedFromHit;
+        internal WindupIntent(NewFieldAiStrike start,long playerLife,long due,bool protectedFromHit=false){Start=start;PlayerLife=playerLife;Due=due;ProtectedFromHit=protectedFromHit;}
     }
     readonly Dictionary<uint,WindupIntent> windups=new();
-    Func<long>? windupLife;bool beginningWindup;
+    Func<long>? windupLife;bool beginningWindup,interruptOnHit;
     internal void EnableWindupImpact(object authorityGate,NewFieldWindupImpactOptions options,Func<long> trustedAuthorityLife)
     {
         ArgumentNullException.ThrowIfNull(options);ArgumentNullException.ThrowIfNull(trustedAuthorityLife);
@@ -21,7 +22,7 @@ internal sealed partial class NewMapScopedFieldAiController
             if(!ReferenceEquals(authorityGate,gate)||!options.Enabled||retired||busy||windupLife is not null||slots.Values.Any(s=>s.Pending is not null||s.LastStrike>=0))
                 throw new InvalidOperationException("NEW_windup_explicit_once_before_combat");
             if(trustedAuthorityLife()<1)throw new InvalidOperationException("NEW_windup_live_health_required");
-            windupLife=trustedAuthorityLife;
+            windupLife=trustedAuthorityLife;interruptOnHit=options.InterruptOnHit;
         }
     }
     internal bool TryBeginWindup(StrikePermit permit,Action<NewFieldAiStrike,NewMapScopedFieldPolicySelection> startCue,out WindupIntent? intent)
@@ -38,8 +39,10 @@ internal sealed partial class NewMapScopedFieldAiController
                 {
                     long life=windupLife();var rule=selected.Rule.Attack;
                     if(life<1||rule is null||context.ConsumedAtMilliseconds is not long consumed)throw new InvalidOperationException("NEW_windup_exact_health_source");
-                    created=new(context,life,checked(consumed+rule.WindupMilliseconds));
+                    var slot=slots[context.EntityId];
+                    created=new(context,life,checked(consumed+rule.WindupMilliseconds),interruptOnHit&&slot.ProtectNextWindup);
                     windups.Add(context.EntityId,created);
+                    slot.ProtectNextWindup=false; // Consume protection only after this exact intent was installed.
                     startCue(context,selected); // No HP writer; consumed short permit is never kept alive.
                 });
                 intent=created;return accepted&&created is not null;
@@ -73,6 +76,15 @@ internal sealed partial class NewMapScopedFieldAiController
             catch{Retire();throw;}
             finally{busy=false;}
         }
+    }
+    // Called only after this controller's real Core committed positive same-life HP loss.
+    // At/after Due the hit cannot rewind impact ordering; existing cooldown is never refunded.
+    private void InterruptPendingWindup(Slot slot,long now)
+    {
+        if(!interruptOnHit||!windups.TryGetValue(slot.Target.Identity.EntityId,out var intent)||
+            intent.ProtectedFromHit||now>=intent.Due||intent.Start.Generation!=slot.Target.Generation||
+            intent.PlayerLife!=ReadProactiveLife()||retired)return;
+        if(windups.Remove(slot.Target.Identity.EntityId))slot.ProtectNextWindup=true;
     }
     internal WindupIntent[] PendingWindupIntents()
     {lock(gate)return retired||busy?[]:windups.Values.OrderBy(x=>x.Start.EntityId).ToArray();}

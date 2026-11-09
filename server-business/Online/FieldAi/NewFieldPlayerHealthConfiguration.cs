@@ -8,8 +8,10 @@ internal sealed class NewFieldPlayerHealthConfiguration
 {
  internal const int MaximumBytes=4096;
  internal const string InstantTiming="NEW-instant-current-contact-not-original-windup",WindupTiming="NEW-source-policy-windup-current-contact-impact";
+ internal const string InterruptTiming="NEW-source-policy-windup-hit-interrupt-protect-next";
+ internal bool HitInterruptEnabled{get;}
  internal bool WindupImpactEnabled{get;}
- internal string ContactTimingNotice=>WindupImpactEnabled?"NEW source-policy windup start cue; delayed impact rechecks current owner/life/range, not original GS timing":"immediate current-contact damage, not an original formula or windup";
+ internal string ContactTimingNotice=>HitInterruptEnabled?"NEW positive hit interrupts pending windup; next windup protected, not original GS timing":WindupImpactEnabled?"NEW source-policy windup start cue; delayed impact rechecks current owner/life/range, not original GS timing":"immediate current-contact damage, not an original formula or windup";
  internal sealed record PrototypeDamage(uint PrototypeId,uint SourceModelId,int Damage);
  readonly IReadOnlyDictionary<uint,PrototypeDamage> damageRules;
  NewMapScopedFieldPolicyBundle? ownedBundle;
@@ -28,8 +30,8 @@ internal sealed class NewFieldPlayerHealthConfiguration
  internal bool Enabled{get;}
  internal bool IsMapOwned{get;}
  internal string Mode=>IsMapOwned?NewConfiguredMapOwnedPlayerHealthProtocol.Mode:NewConfiguredPlayerHealthProtocol.Mode;
- private NewFieldPlayerHealthConfiguration(bool enabled,bool mapOwned,Dictionary<uint,PrototypeDamage> rules,bool windupImpact)
- {Enabled=enabled;IsMapOwned=mapOwned;WindupImpactEnabled=windupImpact;damageRules=new ReadOnlyDictionary<uint,PrototypeDamage>(new Dictionary<uint,PrototypeDamage>(rules));}
+ private NewFieldPlayerHealthConfiguration(bool enabled,bool mapOwned,Dictionary<uint,PrototypeDamage> rules,bool windupImpact,bool hitInterrupt=false)
+ {Enabled=enabled;IsMapOwned=mapOwned;WindupImpactEnabled=windupImpact;HitInterruptEnabled=hitInterrupt;damageRules=new ReadOnlyDictionary<uint,PrototypeDamage>(new Dictionary<uint,PrototypeDamage>(rules));}
  // Numeric lookup only; execution authority still requires this controller's exact slot-owned permit.
  internal int MapOwnedDamage(uint prototypeId,uint sourceModelId)
  {
@@ -62,7 +64,7 @@ internal sealed class NewFieldPlayerHealthConfiguration
   Keys(root,mapOwned?[..common.Where(k=>k!="contactDamage"),"prototypeDamageRules","travel"]:common);
   // Map-owned damage has exactly one configuration source: the complete table.
   // The separate map3 policy retains its own currently fixed contactDamage field.
-  if(root.GetProperty("enabled").ValueKind is not (JsonValueKind.True or JsonValueKind.False)||root.GetProperty("version").GetInt32()!=(mapOwned?2:1)||root.GetProperty("profile").GetString()!=(mapOwned?NewConfiguredMapOwnedPlayerHealthProtocol.Mode:NewConfiguredPlayerHealthProtocol.Mode)||root.GetProperty("maximumHp").GetInt32()!=100||mapOwned&&root.GetProperty("travel").GetString()!="NEW-preserve-health-owned-map-transfer"||!mapOwned&&root.GetProperty("contactDamage").GetInt32()!=10||!(root.GetProperty("damageTiming").GetString()==InstantTiming||mapOwned&&root.GetProperty("damageTiming").GetString()==WindupTiming)||root.GetProperty("reconnect").GetString()!="NEW-full-health-no-XP-item-loss"||root.GetProperty("revive").GetString()!=(mapOwned?"NEW-explicit-current-death-owned-map-entry":"NEW-explicit-current-death-map3-entry"))throw new InvalidDataException("player_health_config_policy");
+  if(root.GetProperty("enabled").ValueKind is not (JsonValueKind.True or JsonValueKind.False)||root.GetProperty("version").GetInt32()!=(mapOwned?2:1)||root.GetProperty("profile").GetString()!=(mapOwned?NewConfiguredMapOwnedPlayerHealthProtocol.Mode:NewConfiguredPlayerHealthProtocol.Mode)||root.GetProperty("maximumHp").GetInt32()!=100||mapOwned&&root.GetProperty("travel").GetString()!="NEW-preserve-health-owned-map-transfer"||!mapOwned&&root.GetProperty("contactDamage").GetInt32()!=10||!(root.GetProperty("damageTiming").GetString()==InstantTiming||mapOwned&&(root.GetProperty("damageTiming").GetString()==WindupTiming||root.GetProperty("damageTiming").GetString()==InterruptTiming))||root.GetProperty("reconnect").GetString()!="NEW-full-health-no-XP-item-loss"||root.GetProperty("revive").GetString()!=(mapOwned?"NEW-explicit-current-death-owned-map-entry":"NEW-explicit-current-death-map3-entry"))throw new InvalidDataException("player_health_config_policy");
   var rules=new Dictionary<uint,PrototypeDamage>();
   if(mapOwned)
   {
@@ -78,6 +80,6 @@ internal sealed class NewFieldPlayerHealthConfiguration
    // Exact selected-bundle closure is checked against the canonical registry-bound policy
    // before creating a directory/lease/token. Parsing alone grants no map or damage authority.
   }
-  return new(root.GetProperty("enabled").GetBoolean(),mapOwned,rules,root.GetProperty("damageTiming").GetString()==WindupTiming);
+  return new(root.GetProperty("enabled").GetBoolean(),mapOwned,rules,root.GetProperty("damageTiming").GetString() is WindupTiming or InterruptTiming,root.GetProperty("damageTiming").GetString()==InterruptTiming);
  }
 }

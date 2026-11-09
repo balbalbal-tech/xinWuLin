@@ -1,0 +1,137 @@
+{
+  "closure-baseline": {
+    "guard": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 5.03,
+      "peak_group_rss_kib": 539904,
+      "peak_process_rss_kib": 392372,
+      "command": [
+        "bash",
+        "-c",
+        "set -e; dotnet build tests/FieldWindupInterruptHostClosure/FieldWindupInterruptHostClosure.csproj -c Release -m:1 -p:UseSharedCompilation=false -v:q; dotnet tests/FieldWindupInterruptHostClosure/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll"
+      ]
+    },
+    "passLines": [
+      "{\"status\":\"PASS_ACTUAL_CONFIGURED_HOST_SOURCE_CLOSURE_NOT_STARTED\",\"checkedTypes\":489,\"checkedSignatures\":6877,\"assemblyMvid\":\"3809448e-1e85-4234-83c8-8b0aec5e4ec9\",\"hostStarted\":false,\"mapOpened\":false}"
+    ],
+    "logSha256": "ee53d9529c3d76d4e9ca6a10c398fe43fd55184e699a84f5fcb5c1b5b732d16a"
+  },
+  "first-implementation": {
+    "guard": {
+      "exit": -6,
+      "bounded_failure": null,
+      "elapsed_seconds": 5.27,
+      "peak_group_rss_kib": 545588,
+      "peak_process_rss_kib": 399224,
+      "command": [
+        "bash",
+        "-c",
+        "set -e; dotnet build tests/FieldWindupInterruptHostClosure/FieldWindupInterruptHostClosure.csproj -c Release -m:1 -p:UseSharedCompilation=false -v:q; dotnet tests/FieldWindupInterruptHostClosure/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll"
+      ]
+    },
+    "passLines": [
+      "{\"status\":\"PASS_ACTUAL_CONFIGURED_HOST_SOURCE_CLOSURE_NOT_STARTED\",\"checkedTypes\":489,\"checkedSignatures\":6887,\"assemblyMvid\":\"d33ce58c-4890-4bbc-8a95-d9f773836513\",\"hostStarted\":false,\"mapOpened\":false}"
+    ],
+    "logSha256": "46b69d90c120edf5e457b63f1b84ef8a019b8913761104cbf8ab2e4561b396dd",
+    "failure": "Fixture PathTooLongException before Core tests: used map object, corrected to ResourceName; no production workaround."
+  },
+  "navigation-fixed": {
+    "guard": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 5.02,
+      "peak_group_rss_kib": 542176,
+      "peak_process_rss_kib": 395636,
+      "command": [
+        "bash",
+        "-c",
+        "set -e; dotnet build tests/FieldWindupInterruptHostClosure/FieldWindupInterruptHostClosure.csproj -c Release -m:1 -p:UseSharedCompilation=false -v:q; dotnet tests/FieldWindupInterruptHostClosure/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll"
+      ]
+    },
+    "passLines": [
+      "{\"status\":\"PASS_ACTUAL_CONFIGURED_HOST_SOURCE_CLOSURE_NOT_STARTED\",\"checkedTypes\":489,\"checkedSignatures\":6887,\"assemblyMvid\":\"c54516b3-a62c-46e6-abbb-b369b8fc5d42\",\"hostStarted\":false,\"mapOpened\":false}",
+      "PASS 30 real config/Core/journal/controller/health checks"
+    ],
+    "logSha256": "bc2e9d0d23ed5f53ba9591657652537ca25d97a3a60b5abbd5285034c198249e"
+  },
+  "remaining": {
+    "guard": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 5.77,
+      "peak_group_rss_kib": 535504,
+      "peak_process_rss_kib": 381692,
+      "command": [
+        "python",
+        "tests/FieldWindupInterruptHostClosure/budget_run.py",
+        "bash",
+        "-c",
+        "set -e; dotnet build tests/FieldWindupInterruptHostClosure/FieldWindupInterruptHostClosure.csproj -c Release -m:1 -p:UseSharedCompilation=false -v:q; dotnet tests/FieldWindupInterruptHostClosure/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll remaining"
+      ]
+    },
+    "passLines": [
+      "{\"status\":\"PASS_ACTUAL_CONFIGURED_HOST_SOURCE_CLOSURE_NOT_STARTED\",\"checkedTypes\":489,\"checkedSignatures\":6887,\"assemblyMvid\":\"66c58322-abc5-4a95-8b13-d3907a48d433\",\"hostStarted\":false,\"mapOpened\":false}",
+      "PASS remaining case clock, cumulative checks=5",
+      "PASS remaining case life, cumulative checks=10",
+      "PASS remaining case protection, cumulative checks=21",
+      "PASS remaining case respawn, cumulative checks=31",
+      "PASS remaining case transfer, cumulative checks=294",
+      "PASS 294 remaining real lifecycle checks"
+    ],
+    "logSha256": "144f1802a366fe2c37006bd2cd9245771bde69dd097fa625a4dfd030b8466526"
+  },
+  "final-isolation": {
+    "guard": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 5.77,
+      "peak_group_rss_kib": 549572,
+      "peak_process_rss_kib": 393476,
+      "command": [
+        "python",
+        "tests/FieldWindupInterruptHostClosure/budget_run.py",
+        "bash",
+        "-c",
+        "set -e; dotnet build tests/FieldWindupInterruptHostClosure/FieldWindupInterruptHostClosure.csproj -c Release -m:1 -p:UseSharedCompilation=false -v:q; dotnet tests/FieldWindupInterruptHostClosure/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll final"
+      ]
+    },
+    "passLines": [
+      "{\"status\":\"PASS_ACTUAL_CONFIGURED_HOST_SOURCE_CLOSURE_NOT_STARTED\",\"checkedTypes\":489,\"checkedSignatures\":6887,\"assemblyMvid\":\"ab18a919-cbf6-4c89-9db0-b096d51ba69a\",\"hostStarted\":false,\"mapOpened\":false}",
+      "PASS remaining case clock, cumulative checks=193",
+      "PASS remaining case life, cumulative checks=379",
+      "PASS 379 remaining real lifecycle checks"
+    ],
+    "logSha256": "084885c66a01aa554342224615e0f42bbab14e2184cf4e9ac6ca34b56477d5e8"
+  },
+  "finalProductionSha256": {
+    "server-business/Online/FieldAi/NewFieldPlayerHealthConfiguration.cs": "600bbb5779fc68d9b629b3056a816056aa8102e76dfcdd3c9894d786367451ee",
+    "server-business/Online/FieldAi/NewMapScopedPlayerHealthAuthority.cs": "d8db7c05c8401f74ffa35e4c72b2e31403e41701f28424e426245924d1c8fb6a",
+    "server-business/Online/FieldAi/NewMapScopedFieldAiController.cs": "b5e53f94909730720b3c52a3b97927d6607372b87b5f60d4e6d6dc8fbd725f5a",
+    "server-business/Online/FieldAi/NewMapScopedFieldAiController.Proactive.cs": "0d89dd4714ca3de2af75e39845a7a96d32071c77f718df69b84143918073f4a8",
+    "server-business/Online/FieldAi/NewMapScopedFieldAiController.WindupImpact.cs": "597365355a84c591be3738b65cd38a92fe5f32e22b38d5c70ed54527cc58e62d",
+    "server-business/Online/FieldAi/NewFieldProactiveConfiguration.cs": "aee024b93065743c4f26111076d6d4badf137094447c97a5ee71d7aebb85f539"
+  },
+  "finalCumulativeMonitoredBytes": 11501518,
+  "final-binding": {
+    "guard": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 5.02,
+      "peak_group_rss_kib": 546224,
+      "peak_process_rss_kib": 391524,
+      "command": [
+        "python",
+        "tests/FieldWindupInterruptHostClosure/budget_run.py",
+        "bash",
+        "-c",
+        "set -e; dotnet build tests/FieldWindupInterruptHostClosure/FieldWindupInterruptHostClosure.csproj -c Release -m:1 -p:UseSharedCompilation=false -v:q; dotnet tests/FieldWindupInterruptHostClosure/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll binding"
+      ]
+    },
+    "passLines": [
+      "{\"status\":\"PASS_ACTUAL_CONFIGURED_HOST_SOURCE_CLOSURE_NOT_STARTED\",\"checkedTypes\":489,\"checkedSignatures\":6887,\"assemblyMvid\":\"ffb69256-dd0e-41eb-8cc7-9175eaee935f\",\"hostStarted\":false,\"mapOpened\":false}",
+      "PASS 3 actual proactive server Bind checks, no journal"
+    ],
+    "logSha256": "b073ef899e1bd8f5cfbae6018aa33836e9c33fd3c3fab45ab6b8872b9b5ee041"
+  }
+}

@@ -21,6 +21,7 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
         internal long PoseRevision=1,LastHit=-1,LastStrike=-1;
         internal NewFieldAiMode Mode=target.Hp<=0?NewFieldAiMode.Dead:walkable?NewFieldAiMode.Idle:NewFieldAiMode.DisabledNoNavigation;
         internal StrikePermit? Pending;
+        internal bool ProtectNextWindup;
         internal NewFieldAggroSource AggroSource;internal long AcquiredAt=-1,AggroLife=-1;
     }
     private readonly object gate,lease;
@@ -120,11 +121,16 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
             if(field&&expectedRuntimePoseRevision is null or <1)return new("Rejected:runtime_pose_required");
             if(intent.MapId!=mapId||intent.MapEpoch!=mapEpoch||intent.WorldRevision!=frame.Position.Revision)
                 return new("Rejected:scope");
+            var beforeTarget=slot.Target;
             AttackOutcome result;
             try{busy=true;result=field?core.AttackAtRuntimePose(owner,intent,expectedRuntimePoseRevision!.Value):core.Attack(owner,intent);}finally{busy=false;}
             if(result.Code=="Committed")
             {
                 if(!Synchronize())return result;
+                if(interruptOnHit&&result.Damage>0&&slot.Target.Hp>0&&slot.Target.Generation==beforeTarget.Generation&&
+                    ReferenceEquals(slot.Target.Identity,beforeTarget.Identity)&&beforeTarget.Hp-slot.Target.Hp==result.Damage&&Clock(out long hitAt))
+                    InterruptPendingWindup(slot,hitAt);
+                if(retired)return result; // Core already committed; never revive retired AI or retry the hit.
                 if(slot.Target.Hp>0&&slot.Settings is not null){slot.LastHit=now;slot.AcquiredAt=now;slot.AggroSource=NewFieldAggroSource.PlayerHit;SetMode(slot,NewFieldAiMode.Chasing);}
             }
             return result;
