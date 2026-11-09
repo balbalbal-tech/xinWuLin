@@ -381,6 +381,8 @@ public partial class ConfiguredWorldMapView : Control
         BuildDetailImage(selected, portals, npcs);
         var portalScroll = new ScrollContainer { CustomMinimumSize = new(0, 70), SizeFlagsVertical = SizeFlags.ExpandFill,
             HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled }; _content.AddChild(portalScroll);
+        var portalNotice=Ui.Wrap("NEW：定位入口只滚动底图，不移动角色、不传送。",14,Ui.Muted);
+        portalNotice.Name="WorldMapPortalPreviewNotice";_content.AddChild(portalNotice);
         var portalRows = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill }; portalScroll.AddChild(portalRows);
         if (portals.Length == 0) portalRows.AddChild(CompactLayout?Ui.Wrap("当前运行配置未提供此图传送连接。",17,Ui.Muted):Ui.Label("当前运行配置未提供此图传送连接。",17,Ui.Muted));
         var portalFilterRows=new List<(Control Row,WorldMapCatalogPortal Portal)>();
@@ -408,6 +410,7 @@ public partial class ConfiguredWorldMapView : Control
             locate.SizeFlagsVertical=SizeFlags.ShrinkBegin;
             locate.TooltipText="NEW：只滚动底图查看静态入口位置，保留缩放；不走路或传送，不代表入口已可用。缺少底图校准或坐标越界时不可定位。";
             row.AddChild(locate);
+            AddPortalPreview(row,portal,generation,portalNotice);
             var action = Ui.Button(selected.Id == _state.CurrentMapId ? "前往传送NPC" : "需先到达此图", () =>
             {
                 if(!Current(generation)||!GodotObject.IsInstanceValid(row)||!row.IsVisibleInTree()||!ExperimentalPortalAllowed(portal))return;
