@@ -21,6 +21,35 @@ now=10101;Check(controller.Read().Status==expired.Status,"after_deadline_status_
 Check(await controller.PrepareAsync(controller.Read(),NewCombinedAction.Claim,CancellationToken.None),"new_prepare_after_expiry");Check(controller.Read().CanConfirm&&controller.Read().Status.Contains("请确认"),"new_ticket_restores_prompt");
 Check(!await controller.ConfirmAsync(controller.Read(),CancellationToken.None),"synthetic_unknown_reply_rejected");Check(controller.Read().Status.Contains("结果未知")&&!controller.Read().CanClaim,"unknown_priority_over_expiry");
 client.Dispose();Check(controller.Read().Status.Contains("结果未知"),"unknown_priority_after_disposal");
+// Exercise the real close/reopen path used by NewCombinedSourceBagView.
+now=20000;
+var reopenedInput=FrameCodec.Encode(NewCombinedEquipmentTransport.JoinReply,NewCombinedEquipmentProtocol.EncodeJoinReply(new(1,NewCombinedEquipmentProtocol.Mode,NewCombinedJoinCode.Accepted,hash,root)))
+ .Concat(Reply(1,NewCombinedReplyCode.Prepared)).Concat(Reply(2,NewCombinedReplyCode.Cancelled)).Concat(Reply(3,NewCombinedReplyCode.Prepared)).ToArray();
+using var reopenStream=new FrameStream(reopenedInput);
+using var reopenClient=await NewCombinedSelectedClient.JoinAsync(reopenStream,new(id,"fixture-directory",1,new("slot","fixture-character","测试",1,"fixture-policy")),hash,CancellationToken.None,()=>now);
+var reopenRoot=reopenClient.State;var reopenController=new NewCombinedBagController(reopenClient);reopenController.Open();
+Check(await reopenController.PrepareAsync(reopenController.Read(),NewCombinedAction.Claim,CancellationToken.None),"reopen_fixture_prepared");
+reopenController.Open();var pending=reopenController.Read();
+Check(pending.CanConfirm&&pending.Status.Contains("请确认"),"repeated_open_keeps_live_confirmation");
+long beforeCancel=reopenStream.Sent.Length;
+await reopenController.CloseAsync(CancellationToken.None);
+Check(!reopenController.Read().Open&&!reopenClient.CanConfirm&&reopenStream.Sent.Length>beforeCancel,"close_cancels_live_ticket");
+reopenController.Open();var reopened=reopenController.Read();
+Check(reopened.CanClaim&&!reopened.CanConfirm&&reopened.PendingAction==NewCombinedAction.None,"reopen_has_no_pending_confirmation");
+Check(!reopened.Status.Contains("请确认")&&!reopened.Status.Contains("服务端已核验"),"cancelled_reopen_does_not_request_confirmation");
+long afterCancel=reopenStream.Sent.Length;
+Check(!await reopenController.ConfirmAsync(pending,CancellationToken.None)&&!await reopenController.PrepareAsync(pending,NewCombinedAction.Claim,CancellationToken.None),"preclose_display_rejected_after_reopen");
+Check(reopenStream.Sent.Length==afterCancel&&ReferenceEquals(reopenClient.State,reopenRoot),"reopen_old_actions_preserve_wire_and_root");
+Check(await reopenController.PrepareAsync(reopened,NewCombinedAction.Claim,CancellationToken.None),"reopened_new_prepare_works");
+now=30000;var expiredBeforeClose=reopenController.Read();
+Check(!expiredBeforeClose.CanConfirm&&expiredBeforeClose.Status.Contains("重新核验"),"second_ticket_expiry_observed");
+long expiredBytes=reopenStream.Sent.Length;
+await reopenController.CloseAsync(CancellationToken.None);reopenController.Open();
+var expiredReopened=reopenController.Read();
+Check(expiredReopened.CanClaim&&!expiredReopened.CanConfirm&&!expiredReopened.Status.Contains("请确认"),"expired_reopen_does_not_request_confirmation");
+Check(!await reopenController.ConfirmAsync(expiredBeforeClose,CancellationToken.None)&&reopenStream.Sent.Length==expiredBytes,"expired_close_and_reopen_send_nothing");
+reopenClient.Dispose();reopenController.Open();
+Check(reopenController.Read().Status.Contains("会话已失效")&&!reopenController.Read().CanClaim,"retired_session_priority_after_reopen");
 Console.WriteLine($"PASS {checks} actual Controller/SelectedClient contracts; synthetic FrameCodec peer, no Host/scene");
 sealed class FrameStream(byte[] input):Stream
 {

@@ -6,9 +6,10 @@ public sealed record NewCombinedBagDisplay(long Version,NewCombinedJoinState? Ro
 // this panel generation and exact verified client root, not just an item label.
 public sealed class NewCombinedBagController
 {
- readonly NewCombinedSelectedClient client;long version;bool open,busy;string status="仅展示服务端已确认装备；穿脱需要再次确认。";NewCombinedAction action;
+ const string IdleStatus="仅展示服务端已确认装备；穿脱需要再次确认。";
+ readonly NewCombinedSelectedClient client;long version;bool open,busy;string status=IdleStatus;NewCombinedAction action;
  public NewCombinedBagController(NewCombinedSelectedClient client){ArgumentNullException.ThrowIfNull(client);this.client=client;}
- public void Open(){open=true;version=checked(version+1);}
+ public void Open(){if(!open&&!busy&&action==NewCombinedAction.None&&!client.CanConfirm)status=IdleStatus;open=true;version=checked(version+1);}
  public NewCombinedBagDisplay Read()
  {
   var root=client.State;bool ready=open&&!busy&&!client.IsClosed&&!client.NeedsResync&&root is not null;

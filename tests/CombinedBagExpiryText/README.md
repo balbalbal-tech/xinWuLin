@@ -21,3 +21,17 @@ After separately authorized removal of an unused installer restored disk headroo
 - Current run and original failing baseline logs are retained under evidence/.
 
 This is a text-only controller fix, not a change to tickets, authority, persistence, protocol, or temporary NEW rules. These component results do not claim authenticated Host, native scene, full online acceptance, or a clean full-client build.
+
+
+## Close/reopen prompt lifecycle, 2026-11-09
+
+The same actual controller is opened and closed by `NewCombinedSourceBagView`. A prepared action followed by successful Close/Cancel previously retained the old “please confirm” status on reopening even though the ticket was gone and the claim action was enabled. An expired ticket followed by close/reopen had the same stale text. The component reproduced the first failure at `cancelled_reopen_does_not_request_confirmation` on baseline 1ddb3a6d3; the original 14 expiry assertions remained intact and passed before the new failure.
+
+The minimal fix restores the initial neutral status only when opening a closed, non-busy controller with no pending action or confirmable ticket. Repeated Open with a live ticket retains its confirmation prompt. Session retirement and unknown-outcome text still have priority. No cancel, prepare, confirm, wire, lifetime, item or authority logic changes.
+
+All 26 component assertions passed with the same unchanged resource guard and shared lock. New coverage includes close/cancel and reopen, stale pre-close display rejection without send or root mutation, preparing a new ticket, expiry then close/reopen without additional wire messages, repeated Open with a valid ticket, and retired-session priority.
+
+- Baseline reproduction: ordinary assertion failure, bounded_failure null, 8.53 seconds; logs in evidence/lifecycle-baseline-1ddb/.
+- Candidate: exit 0, bounded_failure null, 4.01 seconds; peak group 300916 KiB/process 161704 KiB; logs in evidence/lifecycle-fixed/.
+- Candidate disk before/minimum/after: 2495111168 / 2484350976 / 2494779392 bytes. Shared-filesystem usage briefly changed by about 10.3 MiB, above the preliminary <1 MiB estimate but within the unchanged 128 MiB guard budget and above the original preflight/stop/reserve limits. No limit was relaxed.
+- Offline restore and incremental build passed with zero warnings/errors. This does not replace the separately blocked full Client build or establish Host, native UI, rendered-screen or online acceptance.
