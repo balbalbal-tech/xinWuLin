@@ -47,3 +47,5 @@ queued对白传输：[3e1ce929](https://github.com/balbalbal-tech/xinWuLin/commi
 候选消费：[28db3581](https://github.com/balbalbal-tech/xinWuLin/commit/28db3581af31793a21b1b4999eb3360918359413)将同owner原快照/row经原guide串行入口消费，锁后失效拒绝；29/29/23为pre-null版本，最终legacy24验证null拒绝不伤合法owner，72源身份一致。root两文件仅静态，非Actor点击/原生入口重验，默认null与受限scene阻碍不变。
 
 实际NPC拾取：[6bd4ee52](https://github.com/balbalbal-tech/xinWuLin/commit/6bd4ee5272d86e8678cbca52c8ac1b119889c00c)为68条真实三模型/Camera/CPU蒙皮AABB/PushInput检查，唯一adapter源码身份核验；fixture row非TLS来源，root/guide仅静态。sourceXYZ翻Z非sourceGround正式地图，非像素/Main/TLS整链，不与历史48/64/66相加。
+
+二进制兼容修复：[98cbf1f1](https://github.com/balbalbal-tech/xinWuLin/commit/98cbf1f160312572bf860141424e4ed1436c3fa4)恢复四参Split ABI，固定旧caller在旧/未修/修后三依赖实证，ApiCompat及新五参四项回归通过；不改变wire默认形状。非实际Host业务或联合root/scene验收，组合内存风险仍在。

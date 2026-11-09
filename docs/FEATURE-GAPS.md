@@ -3656,3 +3656,11 @@ Root两个文件本批仅静态薄转发，未编译或执行原生目标；既�
 该域从固定技能供体f10627e的251真实源/47 Actor partial闭包source-link任务唯一adapter，实际PDB核身份，无旧Client DLL或stub；供体资源未改、未发布资源。fixture原row/current/select为受控输入，不是认证TLS快照。退休后pending完成仅释放清理，未单独断言continuation返回。小夹具归档须在原供体位置重放，不是任务树新目录可独立构建项目。
 
 Root显式Mount及同snapshot→OpenNpcGuideAsync的guide接线本批只静态核查，默认不自动挂载；没有TLS→root→Actor→对白联合执行。显示使用来源XYZ翻Z与heading，未用sourceGround，场景负责visual transform，非正式地图地面对齐。AABB不是三角形/碰撞器等价或像素验收；未验普通Main、登录scene或完整Client。此项解除真实三NPC模型/相机拾取前置，既有scene资源阻碍及整链接入缺口仍在。
+
+### 联合接入前置修复：保留四参Split二进制契约
+
+固定提交 `98cbf1f160312572bf860141424e4ed1436c3fa4`，来源 `tests/FieldPresentationAbi/README.md`。只读联合闭包核查发现真实ABI缺陷：新增optional第五参数只兼容重新编译的源码，旧Host PE调用的四参CLR方法已不存在；旧Shared又缺新Actor所需windup类型，不能靠回退替代。现恢复精确public static四参Split，转调五参null；五参改为显式参数，未改编码、校验或玩法。
+
+最终固定caller仅针对旧Shared编译一次，三个独立进程分别验证旧依赖成功、未修新版MissingMethodException、修后新版成功；执行前复核同一caller DLL hash并输出实际依赖Location/MVID/SHA。旧/修后四参wire摘要相同且无windups。SDK ApiCompat旧→修后通过，独立新caller四项检查覆盖四参/显式null等字节、非空五参保留、编解码及非法remaining拒绝。前两夹具装载/引用解析失败完整保留，最终abi-03退出0；非把历史失败计作成功。
+
+该修复关闭实测二进制方法缺失，不是实际旧Host业务会话、联合TLS→root→NPC点击、登录scene或完整Client验收。新Shared输出独立，未覆盖既有Actor供体。联合目标的源闭包和进程内存余量仍未通过，原guard/scene阻碍不因ApiCompat或小caller通过而解除。

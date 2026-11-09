@@ -4,6 +4,12 @@
   "scope": "Fixed Git blobs and ancestry only; no historical tests rerun",
   "sources": [
     {
+      "commit": "98cbf1f160312572bf860141424e4ed1436c3fa4",
+      "path": "tests/FieldPresentationAbi/README.md",
+      "sha256": "38ab75784459ac273ec77ce53ad8e19f371682ef770929c12f6832dccb47c943",
+      "not_ancestor_of_main": true
+    },
+    {
       "commit": "6bd4ee5272d86e8678cbca52c8ac1b119889c00c",
       "path": "tests/RebindNpcActorSelection/README.md",
       "sha256": "ecd43bcc52bf838f17706d0f0aed85f397021173c4455a286b46fbfee83af487",
