@@ -1,0 +1,18 @@
+{
+  "exit": 1,
+  "bounded_failure": null,
+  "elapsed_seconds": 9.05,
+  "peak_group_rss_kib": 718124,
+  "peak_process_rss_kib": 549380,
+  "command": [
+    "python",
+    "tests/RebindNpcOnlineGuide/budget_run.py",
+    "bash",
+    "tests/RebindQueuedSessionCoordinator/run.sh",
+    "/workspace/scratch/82170c2f696a/npc-journal-selection-20261108",
+    "/workspace/scratch/82170c2f696a/rebind-task-lifetime-native-stage-04",
+    "/workspace/scratch/82170c2f696a/npc-journal-selection-20261108/docs/qa/rebind-npc-online-guide-20261109",
+    "native-r3.log",
+    "/workspace/scratch/82170c2f696a/rebind-task-lifetime-native-stage-04/npc-online-guide-r3-fresh-20261109"
+  ]
+}
