@@ -15,6 +15,7 @@ internal sealed class NewRebindTaskFormAdapter(INewRebindTaskReadSource client):
  {
   if(questId is <1267 or >1269)throw new ArgumentOutOfRangeException(nameof(questId));
   if(!Pending.IsCompleted)throw new InvalidOperationException("task_read_pending");
+  stop.ThrowIfCancellationRequested();
   quest=questId;generation++;return Pending=Refresh(null,generation,stop);
  }
  public bool IsCurrent(NewSourceTaskFormSnapshot value)=>ReferenceEquals(Current,value)&&facts is not null&&client.IsCurrent(facts);
