@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "checks": 7758,
+  "canonicalRows": 1245,
+  "sourceLookupQueriesPerFullProjection": 2490,
+  "oldPredicateEvaluationsPerFullProjection": 3100050,
+  "newBucketPredicateEvaluationsPerFullProjection": 2490,
+  "newCountBasis": "One immutable canonical member per bucket; deterministic structure, not instrumented service execution",
+  "coldIndexTicks": 2180733,
+  "stopwatchFrequency": 1000000000,
+  "wireSubsetRows": 733,
+  "wireSubsetBytes": 11728,
+  "wireSubsetSha256": [
+    "f0a22306ae4398d2a5dfd974f12177217139d7f440b938938be0cb483dfdf012",
+    "2b183486b86b8a992e35dcd8ba7f9ff4fdd4d4f45a3e7aaa9aba08cf61247004"
+  ],
+  "trials": [
+    {
+      "trial": 0,
+      "oldMs": 134.5374,
+      "newMs": 1.3183
+    },
+    {
+      "trial": 1,
+      "oldMs": 119.5652,
+      "newMs": 1.4065
+    },
+    {
+      "trial": 2,
+      "oldMs": 72.1049,
+      "newMs": 1.3042
+    },
+    {
+      "trial": 3,
+      "oldMs": 46.4229,
+      "newMs": 1.6871
+    },
+    {
+      "trial": 4,
+      "oldMs": 47.9243,
+      "newMs": 0.7191
+    }
+  ],
+  "fullRawCatalogWire": "Both old/new reject derived_stage_only before Host decoration; no full decorated wire claim",
+  "benchmarkBoundary": "Component source lookup only; no Host decorator, service, network, default BAT, gameplay or AI runtime executed",
+  "timingIsAcceptanceGate": false,
+  "originalGsExecuted": false
+}

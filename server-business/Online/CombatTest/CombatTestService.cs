@@ -73,7 +73,7 @@ internal sealed partial class CombatTestService
         if ((learned?.Count ?? 0) > CombatTestSkillSyncCodec.MaximumCount)
             throw new InvalidDataException("combat_test_skill_capacity");
         return (learned ?? []).OrderBy(x => x.Key)
-            .Select(x => CombatTestCatalog.View(CombatTestCatalog.Definitions.Single(s => s.SkillId == x.Key), x.Value))
+            .Select(x => CombatTestCatalog.View(CombatTestCatalog.Single(x.Key), x.Value))
             .Select(s => DecorateSkill?.Invoke(state, caller.CharacterId, s) ?? s).ToArray();
     }
     internal CombatTestState? View(CombatTestCaller caller, int page = 0, bool skillsDetached = false)
@@ -84,7 +84,7 @@ internal sealed partial class CombatTestService
         int count = row?.Learned.Count ?? 0, pages = skillsDetached ? 1 : Math.Max(1, (count + pageSize - 1) / pageSize);
         if (page >= pages) return null;
         var skills = skillsDetached ? Array.Empty<CombatTestSkillSnapshot>() : (row?.Learned ?? []).OrderBy(x => x.Key).Skip(page * pageSize).Take(pageSize)
-            .Select(x => CombatTestCatalog.View(CombatTestCatalog.Definitions.Single(s => s.SkillId == x.Key), x.Value))
+            .Select(x => CombatTestCatalog.View(CombatTestCatalog.Single(x.Key), x.Value))
             .Select(s => DecorateSkill?.Invoke(state, caller.CharacterId, s) ?? s).ToArray();
         bool menuValid = menus.TryGetValue(caller.PeerId, out var menu) && menu.CharacterId == caller.CharacterId && menu.Generation == caller.Generation &&
             menu.Expires > Now && menu.ActorRevision == a.Revision && menu.PlayerRevision == p.Revision && contact(caller) is null;

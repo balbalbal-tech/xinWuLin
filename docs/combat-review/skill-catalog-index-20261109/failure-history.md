@@ -1,0 +1,5 @@
+# Same-target fixture failures
+
+- first: compile zero warnings/errors, then failed before assertions because Private=false excluded Shared from deps.json. Original log and full project/run.sh are preserved. No resource guard fired. The first Test PE/PDB were overwritten by the same-target rebuild before a preservation instruction arrived; their original bytes/hashes cannot be attested retrospectively.
+- copylocal: compile zero warnings/errors; real Shared loaded and PE/PDB/source checks and source projection checks executed, but full raw Catalog.View encoding was correctly rejected for derived_stage_only. This fixture had incorrectly treated an undecorated view as the decorated Host stream. Full Test PE/PDB/deps/runtimeconfig and test source are preserved in preserved-copylocal with hashes. No resource guard fired.
+- Final fixture keeps the full raw-vector rejection as an exact old/new comparison and encodes only unchanged nonderived raw views. It does not duplicate or fake the Host decorator. Full1245 exact JSON checks remain.

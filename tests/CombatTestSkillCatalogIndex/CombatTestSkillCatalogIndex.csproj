@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems><UseSharedCompilation>false</UseSharedCompilation><BuildInParallel>false</BuildInParallel>
+    <SourceRoot Condition="'$(SourceRoot)' == ''">$(MSBuildThisFileDirectory)../..</SourceRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs"/>
+    <Compile Include="$(SourceRoot)/server-business/Online/CombatTest/CombatTestCatalog.cs"/>
+    <Compile Include="$(SourceRoot)/server-business/Online/CombatTest/CombatTestSkillSourceIndex.cs"/>
+    <Compile Include="$(SourceRoot)/server-business/Online/CombatTest/CombatTestCatalog.Generated.cs"/>
+    <Reference Include="Jianxia2.Shared"><HintPath>$(SharedAssemblyDirectory)/Jianxia2.Shared.dll</HintPath><Private>true</Private></Reference>
+  </ItemGroup>
+  <Target Name="RequireExplicitShared" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(SharedAssemblyDirectory)' == '' or !Exists('$(SharedAssemblyDirectory)/Jianxia2.Shared.dll') or !Exists('$(SharedAssemblyDirectory)/Jianxia2.Shared.pdb')" Text="Provide an explicit already-built Shared DLL/PDB pair. This test never builds Host or Shared."/>
+  </Target>
+</Project>
