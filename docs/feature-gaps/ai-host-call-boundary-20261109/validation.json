@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "commit": "710af630ef354a3cf90cfd9ee37242e4e6072072",
+  "scope": "Static explicit C# references only; no build or runtime",
+  "sources": [
+    {
+      "path": "server/GS/WalkStep/NewNativeTable5PairWorld.cs",
+      "sha256": "a8ef6aa9fdbc8b803af7402a99bdaecfee9c48e412bc8c6696dc582c16c8c202"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldHost.cs",
+      "sha256": "39bbda34754e8ba3f7e5ac70016c6ecdc0cf4b7d58af6798d997024996cde357"
+    },
+    {
+      "path": "server-business/Online/FieldAi/NewConfiguredMapScopedFieldCombatSession.cs",
+      "sha256": "a3655a2a3bf93d937a1d9d1de7ce6767455e5df0e6f216f506e57f87f01547ff"
+    },
+    {
+      "path": "server-business/Online/FieldAi/NewMapScopedFieldAiController.cs",
+      "sha256": "c77db30358d8e2c2f0af077bba2b807a68c8fd8c5397daee874cc823ed18c0bd"
+    },
+    {
+      "path": "server-business/Online/FieldAi/NewMapScopedFieldSkillDispatch.cs",
+      "sha256": "fe5f3255d0b04e555ff911d9073a21b6cbb149a1827f728140fa94557bcac18f"
+    },
+    {
+      "path": "server-business/Online/FieldAi/NewFieldMonsterSkillDispatch.cs",
+      "sha256": "0afeda4ac9eb2a01bcc355f1de4305a666b918a524a7291659d233ba8291609b"
+    },
+    {
+      "path": "server-business/Online/FieldAi/NewMapScopedPlayerHealthAuthority.cs",
+      "sha256": "ed01f90ef4731db5cfe7615cf73cbfc95dabd4ea62a32293b5a9120ba6adafb7"
+    }
+  ],
+  "factory_references": [
+    "710af630ef354a3cf90cfd9ee37242e4e6072072:server/GS/WalkStep/NewNativeTable5PairWorld.cs:23:    public static NativeTable5PairWorld NewCreateNativeTable5Pair(MetricNavigation navigation,",
+    "710af630ef354a3cf90cfd9ee37242e4e6072072:server/GS/WalkStep/NewNativeTable5PairWorld.cs:29:    public static NativeTable5PairWorld NewCreateNativeTable5PairWithOriginalSettings(MetricNavigation navigation,",
+    "710af630ef354a3cf90cfd9ee37242e4e6072072:tests/GsNativeChaseSettings/Program.cs:13:using var before=NewMobileRuntimeRegistry.NewCreateNativeTable5PairWithOriginalSettings(nav,input,NewSourceTable5TemplateCapability.FromOriginal(OriginalTable5Human.Dipi),85001,620,1100,settings);",
+    "710af630ef354a3cf90cfd9ee37242e4e6072072:tests/GsNativeChaseSettings/Program.cs:24:using var expiry=NewMobileRuntimeRegistry.NewCreateNativeTable5PairWithOriginalSettings(nav,input with{CharacterId=\"22\"},NewSourceTable5TemplateCapability.FromOriginal(OriginalTable5Human.Dipi),85002,620,1100,settings);",
+    "710af630ef354a3cf90cfd9ee37242e4e6072072:tests/GsNativeChaseSettings/Program.cs:33:using var old=NewMobileRuntimeRegistry.NewCreateNativeTable5Pair(nav,input with{CharacterId=\"23\"},NewSourceTable5TemplateCapability.FromOriginal(OriginalTable5Human.Dipi),85003,620,1100);",
+    "710af630ef354a3cf90cfd9ee37242e4e6072072:tests/GsNativeExistingTarget/Program.cs:11:using var pair=NewMobileRuntimeRegistry.NewCreateNativeTable5Pair(nav,input,NewSourceTable5TemplateCapability.FromOriginal(OriginalTable5Human.Dipi),84001,620,1100);",
+    "710af630ef354a3cf90cfd9ee37242e4e6072072:tests/GsNativeExistingTarget/Program.cs:22:using var loss=NewMobileRuntimeRegistry.NewCreateNativeTable5Pair(nav,input with{CharacterId=\"18\"},NewSourceTable5TemplateCapability.FromOriginal(OriginalTable5Human.Dipi),84002,620,1100);",
+    "710af630ef354a3cf90cfd9ee37242e4e6072072:tests/GsNativeTable5RegionSearch/Program.cs:19:var pair=NewMobileRuntimeRegistry.NewCreateNativeTable5Pair(nav,input,template,83001,620,1100);",
+    "710af630ef354a3cf90cfd9ee37242e4e6072072:tests/GsNativeTable5RegionSearch/Program.cs:44:using var far=NewMobileRuntimeRegistry.NewCreateNativeTable5Pair(nav,input with{CharacterId=\"8\"},template,83002,950,1100);",
+    "710af630ef354a3cf90cfd9ee37242e4e6072072:tests/GsNpcOriginal701Command/Program.cs:11:using var pair=NewMobileRuntimeRegistry.NewCreateNativeTable5PairWithOriginalSettings(nav,input,template,85301,620,1100,settings);",
+    "710af630ef354a3cf90cfd9ee37242e4e6072072:tests/GsNpcOriginal701Command/Program.cs:39:using var old=NewMobileRuntimeRegistry.NewCreateNativeTable5PairWithOriginalSettings(nav,input with{CharacterId=\"42\"},template,85302,620,1100,settings);",
+    "710af630ef354a3cf90cfd9ee37242e4e6072072:tests/GsNpcOriginal701CommonReturn/Program.cs:12:using var pair=NewMobileRuntimeRegistry.NewCreateNativeTable5PairWithOriginalSettings(nav,input,template,85401,620,1100,settings);",
+    "710af630ef354a3cf90cfd9ee37242e4e6072072:tests/GsNpcOriginal701CommonReturn/Program.cs:40:using var lost=NewMobileRuntimeRegistry.NewCreateNativeTable5PairWithOriginalSettings(nav,input with{CharacterId=\"52\"},template,85402,620,1100,settings);",
+    "710af630ef354a3cf90cfd9ee37242e4e6072072:tests/GsNpcOriginal701CommonReturn/Program.cs:46:using var old=NewMobileRuntimeRegistry.NewCreateNativeTable5PairWithOriginalSettings(nav,input with{CharacterId=\"53\"},template,85403,620,1100,settings);",
+    "710af630ef354a3cf90cfd9ee37242e4e6072072:tests/GsNpcOriginal701ConsumerPrefix/Program.cs:11:using var pair=NewMobileRuntimeRegistry.NewCreateNativeTable5PairWithOriginalSettings(nav,input,template,85501,620,1100,settings);",
+    "710af630ef354a3cf90cfd9ee37242e4e6072072:tests/GsNpcOriginal701ConsumerPrefix/Program.cs:40:using var old=NewMobileRuntimeRegistry.NewCreateNativeTable5PairWithOriginalSettings(nav,input with{CharacterId=\"62\"},template,85502,620,1100,settings);",
+    "710af630ef354a3cf90cfd9ee37242e4e6072072:tests/GsNpcOriginal701Cooldown/Program.cs:12:NewMobileRuntimeRegistry.NativeTable5PairWorld Make(string id,uint uid)=>NewMobileRuntimeRegistry.NewCreateNativeTable5PairWithOriginalSettings(nav,input with{CharacterId=id},template,uid,620,1100,settings);",
+    "710af630ef354a3cf90cfd9ee37242e4e6072072:tests/GsNpcOriginal701CurrentAdmission/Program.cs:11:using var pair=NewMobileRuntimeRegistry.NewCreateNativeTable5PairWithOriginalSettings(nav,input,template,85601,620,1100,settings);",
+    "710af630ef354a3cf90cfd9ee37242e4e6072072:tests/GsNpcOriginal701CurrentAdmission/Program.cs:47:using var old=NewMobileRuntimeRegistry.NewCreateNativeTable5PairWithOriginalSettings(nav,input with{CharacterId=\"64\"},template,85602,620,1100,settings);",
+    "710af630ef354a3cf90cfd9ee37242e4e6072072:tests/GsNpcOriginal701HandlerRandom/Program.cs:11:NewMobileRuntimeRegistry.NativeTable5PairWorld Make(string id,uint uid)=>NewMobileRuntimeRegistry.NewCreateNativeTable5PairWithOriginalSettings(nav,input with{CharacterId=id},template,uid,620,1100,settings);",
+    "710af630ef354a3cf90cfd9ee37242e4e6072072:tests/GsNpcOriginal701Selection/Program.cs:12:using var pair=NewMobileRuntimeRegistry.NewCreateNativeTable5PairWithOriginalSettings(nav,input,template,85201,620,1100,settings);",
+    "710af630ef354a3cf90cfd9ee37242e4e6072072:tests/GsNpcOriginal701Selection/Program.cs:39:using var missing=NewMobileRuntimeRegistry.NewCreateNativeTable5PairWithOriginalSettings(nav,input with{CharacterId=\"32\"},template,85202,620,1100,settings);",
+    "710af630ef354a3cf90cfd9ee37242e4e6072072:tests/GsNpcOriginal701Selection/Program.cs:46:using var old=NewMobileRuntimeRegistry.NewCreateNativeTable5PairWithOriginalSettings(nav,input with{CharacterId=\"33\"},template,85203,620,1100,settings);",
+    "710af630ef354a3cf90cfd9ee37242e4e6072072:tests/GsNpcOriginal701TargetAdmission/Program.cs:12:NewMobileRuntimeRegistry.NativeTable5PairWorld Make(string id,uint uid)=>NewMobileRuntimeRegistry.NewCreateNativeTable5PairWithOriginalSettings(nav,input with{CharacterId=id},template,uid,620,1100,settings);",
+    "710af630ef354a3cf90cfd9ee37242e4e6072072:tests/GsNpcOriginal701TargetResolution/Program.cs:11:using var pair=NewMobileRuntimeRegistry.NewCreateNativeTable5PairWithOriginalSettings(nav,input,template,85701,620,1100,settings);",
+    "710af630ef354a3cf90cfd9ee37242e4e6072072:tests/GsNpcOriginal701TargetResolution/Program.cs:50:using var lost=NewMobileRuntimeRegistry.NewCreateNativeTable5PairWithOriginalSettings(nav,input with{CharacterId=\"66\"},template,85702,620,1100,settings);",
+    "710af630ef354a3cf90cfd9ee37242e4e6072072:tests/GsNpcOriginalSkill701/Program.cs:14:using var pair=NewMobileRuntimeRegistry.NewCreateNativeTable5PairWithOriginalSettings(nav,input,template,85101,620,1100,NewOriginalNpcAiSettings.FromOriginal());",
+    "710af630ef354a3cf90cfd9ee37242e4e6072072:tests/GsNpcOriginalSkill701/Program.cs:38:using var old=NewMobileRuntimeRegistry.NewCreateNativeTable5Pair(nav,input with{CharacterId=\"22\"},template,85102,620,1100);"
+  ],
+  "business_explicit_references": []
+}
