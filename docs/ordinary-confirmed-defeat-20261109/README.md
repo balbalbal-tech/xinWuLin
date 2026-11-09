@@ -1,0 +1,9 @@
+# NEW confirmed ordinary defeat feedback
+
+An outgoing All31 hit that already produced a successful correlated death cue now shows the same exact damage number followed by ` · 击倒`. This is a NEW presentation choice, not a recovered original effect, critical hit, skill implementation, kill reward or experience grant. It adds no extra queue entry and changes no gameplay state.
+
+The existing All31MotionState requires an issued request against a living target, a matching Committed result, and a complete snapshot with exact checkpoint/revision, generation and LifeId. Only that cue's Death, zero ServerHp and strictly positive damage enable the suffix. Miss remains separate. A dead snapshot alone, rejected request, duplicate snapshot, mismatched/new life or different connection cannot produce a new defeat cue. The adapter retains its existing current-world, current-life and actor identity closure; stale queued entries retire normally. Incoming damage and ordinary hit formatting remain unchanged. Existing 32-entry cap, delay, lifetime and font settings are unchanged.
+
+Validation: 57 source-linked real All31MotionState/queue assertions plus 52 existing queue assertions and three static adapter contracts passed. Fixture uses synthetic requests/results/full snapshots with the real map36 registry (930 candidates) via verified read-only assemblies, without copying them. Exact hashes are in result.json. Two lightweight builds passed with zero warnings/errors. Original shared lock/120-second/1024MiB aggregate/768MiB process guard: 6.53 seconds, peak group326868KiB/process182688KiB. No guard failure.
+
+No full Client build, live server/TCP or Godot rendering was performed. In particular glyph appearance, placement and clipping of the added suffix remain unverified; component success is not visual acceptance. Server/shared, frozen701 and denied chase/return code are unchanged.

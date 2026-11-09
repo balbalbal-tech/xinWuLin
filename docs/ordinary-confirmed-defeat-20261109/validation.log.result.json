@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 6.53,
+  "peak_group_rss_kib": 326868,
+  "peak_process_rss_kib": 182688,
+  "command": [
+    "bash",
+    "-c",
+    "set -e; dotnet build tests/ConfiguredConfirmedDefeat/Defeat.csproj -m:1 -p:UseSharedCompilation=false -v:q; dotnet tests/ConfiguredConfirmedDefeat/bin/Debug/net8.0/Defeat.dll /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/client/.godot/mono/temp/bin/Release \"$PWD/config/new-configured-world/all31-monster-registry.v1.json\"; dotnet build tests/ConfiguredCombatNumbers/ConfiguredCombatNumbers.csproj --configfile tests/ConfiguredConfirmedDefeat/NuGet.Config -m:1 -p:UseSharedCompilation=false -v:q; dotnet tests/ConfiguredCombatNumbers/bin/Debug/net8.0/ConfiguredCombatNumbers.dll; python tests/ConfiguredConfirmedDefeat/check.py"
+  ]
+}

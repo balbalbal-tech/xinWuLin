@@ -49,7 +49,7 @@ public partial class NewConfiguredWorldMain
             all31NumberScope == scope && all31Client.InstanceId == scope.InstanceId &&
             all31Client.Published.TryGetValue(cue.EntityId, out var current) && current.Generation == cue.Generation &&
             current.LifeId == cue.LifeId && ReferenceEquals(presentation?.ResolveCombatNumberTarget(scope.MapEpoch, cue.EntityId), target);
-        bool shown = cue.Miss ? Numbers().ShowMiss(target, currentOwner) : Numbers().Show(target, damage, false, currentOwner);
+        bool shown = cue.Miss ? Numbers().ShowMiss(target, currentOwner) : Numbers().Show(target, damage, false, currentOwner, confirmedDefeat:cue.Death && cue.ServerHp==0 && damage>0);
         if (shown) { SetMeta("combat_number_outcome", cue.Miss ? "miss" : "hit"); SetMeta("combat_number_outgoing", damage); SetMeta("combat_number_request", cue.RequestSequence); }
     }
     private void ObserveFixedNumberIssued(NewConfiguredCombatAttack request)
