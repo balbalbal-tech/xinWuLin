@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 10.29,
+  "peak_group_rss_kib": 603440,
+  "peak_process_rss_kib": 457480,
+  "command": [
+    "bash",
+    "-c",
+    "set -e; dotnet build shared/Jianxia2.Shared.csproj -c Release -m:1 -p:UseSharedCompilation=false -p:OutputPath=\"$PWD/tests/WindupPresentationIntegration/shared-output\" --configfile tests/WindupPresentationIntegration/NuGet.Config -v:q; dotnet build tests/WindupPresentationIntegration/WindupPresentationIntegration.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/WindupPresentationIntegration/NuGet.Config -v:q"
+  ]
+}

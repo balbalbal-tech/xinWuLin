@@ -228,6 +228,7 @@
     <Compile Include="/workspace/scratch/82170c2f696a/npc-skill-slot-audit-publication-20261108/client/World/ActorView.NewFieldAiV2.cs" />
     <Compile Include="/workspace/scratch/82170c2f696a/npc-skill-slot-audit-publication-20261108/client/World/ActorView.NewFieldAiV3.cs" />
     <Compile Include="/workspace/scratch/82170c2f696a/npc-skill-slot-audit-publication-20261108/client/World/ActorView.NewFieldAiV4.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/npc-skill-slot-audit-publication-20261108/client/World/ActorView.NewFieldWindupPresentation.cs" />
     <Compile Include="/workspace/scratch/82170c2f696a/npc-skill-slot-audit-publication-20261108/client/World/ActorView.NewPlayerHealth.cs" />
     <Compile Include="/workspace/scratch/82170c2f696a/npc-skill-slot-audit-publication-20261108/client/World/ActorView.NewTrainingWeaponAppearance.cs" />
     <Compile Include="/workspace/scratch/82170c2f696a/npc-skill-slot-audit-publication-20261108/client/World/ActorView.NewWorldSourceMotion.cs" />
@@ -257,8 +258,9 @@
     <Compile Include="/workspace/scratch/82170c2f696a/npc-skill-slot-audit-publication-20261108/client/World/SourceModelLoader.cs" />
     <Compile Include="/workspace/scratch/82170c2f696a/npc-skill-slot-audit-publication-20261108/client/World/SourceRenderOrder.cs" />
     <Compile Include="Probe.cs" />
+    <Compile Include="WindupProbe.cs" />
     <Reference Include="Jianxia2.Shared">
-      <HintPath>../../shared/bin/Release/net8.0/Jianxia2.Shared.dll</HintPath>
+      <HintPath>/workspace/scratch/82170c2f696a/npc-skill-slot-audit-publication-20261108/tests/WindupPresentationIntegration/shared-output/Jianxia2.Shared.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="MobileWorldProtocol">

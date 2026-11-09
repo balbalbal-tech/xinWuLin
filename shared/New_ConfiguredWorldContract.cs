@@ -39,6 +39,7 @@ public sealed record NewConfiguredPortalStatus(NewConfiguredPortal Portal,bool A
 public sealed record NewConfiguredWorldJoinRequest(int Version,string Profile,string Account,string CharacterName,string CatalogSha256,string AccessToken,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? NpcSourceSha256=null,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? QuestPolicySha256=null,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? CombatMode=null,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? CombatRegistrySha256=null,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? GuideMode=null,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? GuidePolicyId=null,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? ManualLevelMode=null)
 {
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? WindupFeedbackMode { get; init; }
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? WindupPresentationMode { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? FieldAiMode { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? FieldAiPolicyIdentity { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? NpcStatusMode { get; init; }
@@ -64,6 +65,7 @@ public sealed record NewConfiguredWorldJoinResult(bool Accepted,string Code,stri
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public long? OrdinaryPlayerLifeConnectionGeneration { get; init; }
 
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? WindupFeedbackMode { get; init; }
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? WindupPresentationMode { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? FieldAiMode { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? FieldAiPolicyIdentity { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? NpcStatusMode { get; init; }

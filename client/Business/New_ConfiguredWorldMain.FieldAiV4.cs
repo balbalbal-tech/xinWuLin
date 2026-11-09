@@ -70,24 +70,29 @@ public partial class NewConfiguredWorldMain
   if((value.PlayerHealthMode??"")!=(PlayerHealthEnabled?NewConfiguredMapOwnedPlayerHealthProtocol.Mode:"")||fieldAiV4Bundle is null||value.FieldAiMode!=NewConfiguredMapScopedFieldPresentation.Mode||value.FieldAiPolicyIdentity!=fieldAiV4Bundle.Identity||value.FieldAiConnectionGeneration is null or <=0||value.Position is null||!FieldMapAllowed(value.Position.ClientMapId))throw new InvalidDataException("field_map_scoped_join_policy_not_mutual");fieldAiServerGeneration=value.FieldAiConnectionGeneration.Value;
  }
  private NewFieldMapScopedScope? CurrentFieldAiV4Scope=>options?.FieldAiV4Enabled==true&&fieldAiV4Policy is not null&&fieldAiServerGeneration>0&&ready&&combatJoined&&!travelSent&&position?.ClientMapId==fieldAiV4Policy.MapId&&all31Client.HasPublished&&all31Client.Ready&&all31Client.InstanceId.Length==32?new(fieldAiServerGeneration,position.ClientMapId,position.RuntimeMapId,position.MapEpoch,all31Client.InstanceId,fieldAiV4Policy.Identity):null;
+ private long fieldWindupPlayerLife;
  private void ObserveFieldAiV4Health()
  {
+  if(windupPresentationNegotiated&&!PlayerHealthAllowsAction){ClearFieldAiV4Map();return;}
   if(CurrentFieldAiV4Scope is not{} scope||fieldAiV4Policy is null){ClearFieldAiV4Map();return;}
-  if(fieldAiV4Scope!=scope){ClearFieldAiV4Map();fieldAiV4.Bind(generation,scope,fieldAiV4Policy);fieldAiV4Scope=scope;}
+  long currentPlayerLife=windupPresentationNegotiated?playerHealth.State?.LifeSequence??0:0;
+  if(fieldAiV4Scope!=scope||fieldWindupPlayerLife!=currentPlayerLife){ClearFieldAiV4Map();fieldAiV4.Bind(generation,scope,fieldAiV4Policy,windupPresentationNegotiated,currentPlayerLife);fieldAiV4Scope=scope;fieldWindupPlayerLife=currentPlayerLife;}
   fieldAiV4.ObserveHealth(generation,scope,all31Client.Published.Values.Select(x=>new NewFieldMapScopedLife(x.EntityId,x.Generation,x.TargetRevision,x.Hp>0)).ToArray());
   foreach(var pair in fieldAiV4Actors.ToArray()){if(!GodotObject.IsInstanceValid(pair.Value)||pair.Value.IsQueuedForDeletion()){fieldAiV4Actors.Remove(pair.Key);continue;}if(!all31Client.Published.TryGetValue(pair.Key,out var life)){pair.Value.CancelNewFieldAiV4Presentation();fieldAiV4Actors.Remove(pair.Key);continue;}pair.Value.ReconcileNewFieldAiV4Health(scope,life.Generation,life.TargetRevision,life.Hp>0);}
  }
  private void TickFieldAiV4()
  {
   if(!PlayerHealthAllowsAction||CurrentFieldAiV4Scope is not{} scope||position is null){if(fieldAiV4Scope is not null)ClearFieldAiV4Map();return;}
-  if(fieldAiV4Scope!=scope)ObserveFieldAiV4Health();if(fieldAiV4Scope!=scope)return;double now=FieldAiNow;
-  foreach(var pair in fieldAiV4Actors.ToArray()){if(!GodotObject.IsInstanceValid(pair.Value)||pair.Value.IsQueuedForDeletion()){fieldAiV4Actors.Remove(pair.Key);continue;}if(!all31Client.Published.TryGetValue(pair.Key,out var life)||!fieldAiV4.TryPose(generation,scope,pair.Key,life.Generation,life.TargetRevision,now,out _))pair.Value.CancelNewFieldAiV4Presentation();}
+  if(fieldAiV4Scope!=scope||windupPresentationNegotiated&&fieldWindupPlayerLife!=(playerHealth.State?.LifeSequence??0))ObserveFieldAiV4Health();if(fieldAiV4Scope!=scope)return;double now=FieldAiNow;
+  foreach(var pair in fieldAiV4Actors.ToArray()){if(!GodotObject.IsInstanceValid(pair.Value)||pair.Value.IsQueuedForDeletion()){fieldAiV4Actors.Remove(pair.Key);continue;}if(!all31Client.Published.TryGetValue(pair.Key,out var life)||!fieldAiV4.TryPose(generation,scope,pair.Key,life.Generation,life.TargetRevision,now,out _)){if(windupPresentationNegotiated)pair.Value.SuspendNewFieldWindupPresentation(scope,fieldWindupPlayerLife,now);else pair.Value.CancelNewFieldAiV4Presentation();}else if(windupPresentationNegotiated)pair.Value.AdvanceNewFieldWindupPresentation(scope,fieldWindupPlayerLife,now);}
   if(fieldAiV4PollAt>=0&&now-fieldAiV4PollAt<100)return;var poll=fieldAiV4.BeginPoll(generation,scope,position.Revision,now);if(poll is not null){fieldAiV4PollAt=now;_=connection.SendAsync(NewConfiguredMapScopedFieldPresentation.PollOpcode,poll);}
  }
  private void AcceptFieldAiV4Part(ReadOnlyMemory<byte> raw)
  {
   if(options?.FieldAiV4Enabled!=true||fieldAiServerGeneration<1||fieldAiV4Policy is null)throw new InvalidDataException("field_map_scoped_part_without_negotiation");
-  if(!PlayerHealthAllowsAction||CurrentFieldAiV4Scope is not{} scope||fieldAiV4Scope!=scope||position is null||presentation is null||map is null){_=NewConfiguredMapScopedFieldPresentation.Decode(raw);return;} // stale/dead presentation is ignored, malformed wire is not
+  var decoded=NewConfiguredMapScopedFieldPresentation.Decode(raw);if((decoded.Windups is not null)!=windupPresentationNegotiated)throw new InvalidDataException("windup_presentation_frame_not_mutual");
+  if(!PlayerHealthAllowsAction||CurrentFieldAiV4Scope is not{} scope||fieldAiV4Scope!=scope||position is null||presentation is null||map is null)return; // stale/dead presentation is ignored, malformed wire is not
+  if(windupPresentationNegotiated&&fieldWindupPlayerLife!=(playerHealth.State?.LifeSequence??0)){ClearFieldAiV4Map();return;}
   var batch=fieldAiV4.Accept(generation,scope,position.Revision,raw,FieldAiNow);if(batch is null)return; // no actor movement before every owned-member part / full source identity closes
   foreach(var pose in batch.Poses)
   {
@@ -100,7 +105,8 @@ public partial class NewConfiguredWorldMain
    try{if(actor.ApplyNewFieldAiV4Pose(scope,MapScopedWireActor(selection.Presentation),source,pose,map.RenderConfiguredActorPosition(pose.X,pose.Z)))fieldAiV4Actors[pose.EntityId]=actor;}
    catch(Exception e)when(e is InvalidDataException or InvalidOperationException){actor.CancelNewFieldAiV4Presentation();SetMeta("field_map_scoped_visual_fallback",e.GetType().Name);}
   }
-  foreach(var cue in batch.Cues)if(fieldAiV4Actors.TryGetValue(cue.EntityId,out var actor)&&GodotObject.IsInstanceValid(actor)&&!actor.IsQueuedForDeletion())try{actor.PlayNewFieldAiV4Attack(scope,cue,map.RenderConfiguredActorPosition(position.X,position.Z));}catch(Exception e)when(e is InvalidDataException or InvalidOperationException){actor.CancelNewFieldAiV4Presentation();SetMeta("field_map_scoped_visual_fallback",e.GetType().Name);}
+  foreach(var cue in batch.Cues)if(fieldAiV4Actors.TryGetValue(cue.EntityId,out var actor)&&GodotObject.IsInstanceValid(actor)&&!actor.IsQueuedForDeletion())try{if(windupPresentationNegotiated)actor.PlayNewFieldWindupStart(scope,fieldWindupPlayerLife,cue,batch.Windups?.SingleOrDefault(w=>w.EntityId==cue.EntityId),FieldAiNow,map.RenderConfiguredActorPosition(position.X,position.Z));else actor.PlayNewFieldAiV4Attack(scope,cue,map.RenderConfiguredActorPosition(position.X,position.Z));}catch(Exception e)when(e is InvalidDataException or InvalidOperationException){actor.CancelNewFieldAiV4Presentation();SetMeta("field_map_scoped_visual_fallback",e.GetType().Name);}
+  if(windupPresentationNegotiated&&batch.Windups is{} facts)foreach(var actor in fieldAiV4Actors.Values)actor.AcceptNewFieldWindupPresentation(scope,fieldWindupPlayerLife,facts.SingleOrDefault(w=>w.EntityId==actor.EntityId),FieldAiNow);
  }
  private bool FieldAiV4AttackPose(uint entity,out long? revision)
  {
@@ -109,5 +115,5 @@ public partial class NewConfiguredWorldMain
   if(CurrentFieldAiV4Scope is not{} scope||fieldAiV4Scope!=scope||!all31Client.Published.TryGetValue(entity,out var life)||!fieldAiV4.TryPose(generation,scope,entity,life.Generation,life.TargetRevision,FieldAiNow,out long current))return false;revision=current;return true;
  }
  private void ClearFieldAiV4Map()
- {foreach(var actor in fieldAiV4Actors.Values)if(GodotObject.IsInstanceValid(actor)&&!actor.IsQueuedForDeletion())actor.CancelNewFieldAiV4Presentation();fieldAiV4Actors.Clear();fieldAiV4.Clear();fieldAiV4Scope=null;fieldAiV4PollAt=-1;}
+ {foreach(var actor in fieldAiV4Actors.Values)if(GodotObject.IsInstanceValid(actor)&&!actor.IsQueuedForDeletion())actor.CancelNewFieldAiV4Presentation();fieldAiV4Actors.Clear();fieldAiV4.Clear();fieldAiV4Scope=null;fieldAiV4PollAt=-1;fieldWindupPlayerLife=0;}
 }

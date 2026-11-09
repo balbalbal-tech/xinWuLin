@@ -15,3 +15,7 @@ Original shared runtime.lock and 120s / 1024MiB group / 768MiB process guard wer
 ## Reproduction boundaries
 
 Run prepare.py from this checkout to regenerate the explicit project and source pins. Use the existing cloud toolchain env and cached NuGet configuration. The assets symlink resolves to ../../client/assets. Release dependency DLL symlinks resolve to the exact donor-pins entries; Debug is a symlink to Release. Build with -c Release -m:1 -p:UseSharedCompilation=false. Run Godot headless at this project with workspace XDG directories and require `PASS actual ActorView` in its fresh log. Use fresh log names, preserve previous evidence, enforce the original lock/guard/2.25GiB startup check and the coordinated 20MiB fixture limit. Do not treat this as permission to retry the old full Client failure.
+
+## Later same-intent extension
+
+The original 46-source/249-closure results above are fixed to commit 93227dc. The current fixture is extended to 47 Actor files/250-source closure and an actual WindupProbe; its separate current evidence, isolated Shared output, authorized atlas materialization, and production isolated-model-root usage are documented in ../WindupPresentationIntegration/README.md. Historical donor/output hashes in this baseline's results.json remain historical, not current-output assertions. No original logs were removed.

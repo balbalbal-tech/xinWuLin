@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 6.52,
+  "peak_group_rss_kib": 564736,
+  "peak_process_rss_kib": 419148,
+  "command": [
+    "bash",
+    "-c",
+    "set -e; dotnet build tests/WindupPresentationIntegration/WindupPresentationIntegration.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/WindupPresentationIntegration/NuGet.Config -v:q; dotnet tests/WindupPresentationIntegration/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll frames"
+  ]
+}

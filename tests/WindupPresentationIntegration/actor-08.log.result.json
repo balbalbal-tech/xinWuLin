@@ -1,0 +1,14 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 14.07,
+  "peak_group_rss_kib": 641888,
+  "peak_process_rss_kib": 482704,
+  "command": [
+    "python",
+    "tests/WindupPresentationIntegration/budget_run.py",
+    "bash",
+    "-c",
+    "set -e; dotnet build shared/Jianxia2.Shared.csproj -c Release -m:1 -p:UseSharedCompilation=false -p:OutputPath=\"$PWD/tests/WindupPresentationIntegration/shared-output\" --configfile tests/WindupPresentationIntegration/NuGet.Config -v:q; dotnet build tests/ActorViewThinBaseline/ActorViewThinBaseline.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/ActorViewThinBaseline/NuGet.Config -v:q; export XDG_DATA_HOME=\"$PWD/tests/ActorViewThinBaseline/user-data\" XDG_CONFIG_HOME=\"$PWD/tests/ActorViewThinBaseline/user-config\" XDG_CACHE_HOME=\"$PWD/tests/ActorViewThinBaseline/user-cache\"; \"$GODOT_MONO\" --headless --path tests/ActorViewThinBaseline --quit-after 120"
+  ]
+}

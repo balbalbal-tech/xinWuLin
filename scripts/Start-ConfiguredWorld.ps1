@@ -32,6 +32,7 @@ param(
     [string]$FieldAiConfiguration = '',
     [switch]$PlayerHealth,
     [switch]$WindupFeedback,
+    [switch]$WindupPresentation,
     [string]$PlayerHealthConfiguration = '',
     [switch]$FieldProactive,
     [string]$FieldProactiveConfiguration = ''
@@ -254,6 +255,7 @@ if ($FieldAiV4) {
 }
 # Player health is a second explicit NEW opt-in; neither FieldAi nor NpcStatus implies it.
 $PlayerHealthServerArguments = @()
+if ($WindupPresentation -and (-not $FieldAiV4 -or -not $PlayerHealth)) { throw '-WindupPresentation requires explicit -FieldAiV4 and -PlayerHealth.' }
 if ($WindupFeedback -and (-not $FieldAiV4 -or -not $PlayerHealth)) { throw '-WindupFeedback requires explicit -FieldAiV4 and -PlayerHealth.' }
 $PlayerHealthClientArguments = @()
 if ($PSBoundParameters.ContainsKey('PlayerHealthConfiguration') -and -not $PlayerHealth) { throw '-PlayerHealthConfiguration requires explicit -PlayerHealth.' }
@@ -279,6 +281,11 @@ if ($PlayerHealth) {
     }
     $PlayerHealthServerArguments = @('--configured-world-player-health',$healthMode,'--configured-world-player-health-config',$PlayerHealthConfiguration)
     $PlayerHealthClientArguments = @('--configured-world-player-health',$healthMode)
+    if ($WindupPresentation) {
+        $timing = $healthConfig.PSObject.Properties['damageTiming']
+        if ($null -eq $timing -or $timing.Value -cne 'NEW-source-policy-windup-hit-interrupt-protect-next') { throw '-WindupPresentation requires explicit hit-interrupt health configuration.' }
+        $PlayerHealthClientArguments += @('--configured-world-windup-presentation','NEW-field-windup-presentation-v1')
+    }
     if ($WindupFeedback) {
         $timing = $healthConfig.PSObject.Properties['damageTiming']
         if ($null -eq $timing -or $timing.Value -cne 'NEW-source-policy-windup-hit-interrupt-protect-next') { throw '-WindupFeedback requires the explicit hit-interrupt health configuration.' }

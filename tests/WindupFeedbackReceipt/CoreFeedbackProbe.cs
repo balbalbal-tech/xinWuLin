@@ -39,18 +39,18 @@ static class CoreFeedbackProbe
   }
   Console.WriteLine($"PASS {checks} real Core/controller/health feedback checks; not Host TCP session");
  }
- sealed class Fixture:IDisposable
+ internal sealed class Fixture:IDisposable
  {
   internal readonly Clock Time=new();internal readonly object Gate=new();internal readonly NewMapScopedFieldAiController Ai;internal readonly NewMapScopedPlayerHealthAuthority Health;internal readonly uint Id;
   readonly FreshCombatQuestStore store;readonly MapJournal journal;readonly WorldCombatCore core;NewConfiguredWorldPosition position;long sequence;
   readonly All31Registry registry;readonly NewMapScopedFieldPolicyBundle bundle;readonly NewConfiguredWorldCatalog catalog;readonly AggregateLease lease;readonly string character;readonly NewFieldPlayerHealthConfiguration healthPolicy;
-  internal Fixture(string name,All31Registry registry,NewMapScopedFieldPolicyBundle bundle,NewConfiguredWorldCatalog catalog,string timing)
+  internal Fixture(string name,All31Registry registry,NewMapScopedFieldPolicyBundle bundle,NewConfiguredWorldCatalog catalog,string timing,string? runtimeRoot=null)
   {
    this.registry=registry;this.bundle=bundle;this.catalog=catalog;
    var member=bundle.RequireMap(9);var selected=member.Actors.Values.First(a=>a.Rule.Attack is not null&&catalog.Contains(9,a.Identity.X,a.Identity.Z));Id=selected.Identity.EntityId;
    var policy=PinnedPolicy.Load(File.ReadAllBytes("config/new-configured-world/quest1201-new-policy.v1.json"));
    var initial=new QuestWorldPosition(9,1,1,selected.Identity.X,0,selected.Identity.Z);
-   store=FreshCombatQuestStore.CreateRuntimeMapFields(Path.GetFullPath("tests/WindupFeedbackReceipt/runtime/"+name),policy,initial,registry,bundle.Domain,Time);
+   store=FreshCombatQuestStore.CreateRuntimeMapFields(Path.GetFullPath(Path.Combine(runtimeRoot??"tests/WindupFeedbackReceipt/runtime",name)),policy,initial,registry,bundle.Domain,Time);
    var root=store.Read();character=root.CharacterId;lease=store.BindAuthenticatedOwner(root.CharacterId);position=new(9,1000009,2,2,initial.X,initial.Z);
    var geometry=new Geometry(catalog);var poses=new NewMapScopedFieldRuntimePoseSource(Gate);
    journal=store.PrepareRuntimeFieldMapEntry(lease,root,()=>new(root.CharacterId,1,new(9,2,2,position.X,0,position.Z),true),geometry,poses);
@@ -70,7 +70,7 @@ static class CoreFeedbackProbe
   internal void AssertNoProtection()=>Check(!ProtectionPending(),"no unconsumed protection");
   internal void LoseAggro(){Time.Now+=100000;Ai.Tick();Check(!ProtectionPending(),"expired target clears unused protection");}
   internal void Respawn(){Time.Now+=NewCombatPolicy.RespawnMilliseconds;Check(core.Tick(2).Code=="Committed","real persisted respawn");Ai.Tick();Check(core.Snapshot().Targets.Single(t=>t.Identity.EntityId==Id).Generation==2,"new monster generation");AssertNoProtection();}
-  internal void Transfer()
+  internal void Transfer(bool projectionChecks=false)
   {
    lock(Gate)
    {
@@ -89,6 +89,8 @@ static class CoreFeedbackProbe
     Check(message.State.Hp==100&&message.State.Scope.MapId==39&&message.State.LifeSequence==1,"actual transfer preserves health and life");
     Check((bool)typeof(NewMapScopedFieldAiController).GetField("interruptOnHit",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)!.GetValue(nextAi)!,"new authority carries actual interrupt configuration");
     Check(nextAi.PendingWindupIntents().Length==0,"no old intent moved to new controller");
+    if(projectionChecks){Check(!Ai.TryObserveWindupPresentation(out _),"retired source projection is failure");Check(nextAi.TryObserveWindupPresentation(out var observed)&&observed.Length==0,"new authority successful empty projection");typeof(NewMapScopedFieldAiController).GetField("windupLife",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)!.SetValue(nextAi,(Func<long>)(()=>throw new InvalidOperationException("injected projection life failure")));Check(!nextAi.TryObserveWindupPresentation(out _)&&nextAi.IsRetired,"life callback failure retires and never sends empty cancellation");}
+
     var slots=(System.Collections.IDictionary)typeof(NewMapScopedFieldAiController).GetField("slots",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)!.GetValue(nextAi)!;
     foreach(var value in slots.Values){Check(!(bool)value!.GetType().GetField("ProtectNextWindup",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)!.GetValue(value)!,"no old protection in any target slot");}
    }
