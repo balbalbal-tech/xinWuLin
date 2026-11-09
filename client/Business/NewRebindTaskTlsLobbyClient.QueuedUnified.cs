@@ -72,6 +72,7 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
    cancellation=deadline.Token.Register(()=>Fail(new OperationCanceledException("queued_unified_cancelled_or_timed_out")));
   }
   internal Task<ReadySnapshot> Ready=>ready.Task;
+  internal bool IsRetired=>Volatile.Read(ref closed)!=0;
   internal ReadySnapshot CurrentObservation
   {
    get{lock(stateGate){if(snapshot is null||!IsCurrent(snapshot))throw new InvalidOperationException("queued_observation_not_current");return snapshot;}}

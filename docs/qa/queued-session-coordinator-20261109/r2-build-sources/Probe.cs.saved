@@ -1,0 +1,67 @@
+using Godot;
+using Jianxia2.Client.Business;
+using System.Net;using System.Net.Sockets;using System.Net.Security;using System.Security.Cryptography.X509Certificates;using Jianxia2.Shared;
+using System.Diagnostics;using System.Text;using System.Text.Json;using System.Text.Json.Nodes;using System.Security.Cryptography;
+using Jianxia2.BusinessHost.ConfiguredWorld;using Jianxia2.Shared.ConfiguredWorld;
+using XinWuLin.All31Combat;using XinWuLin.All31ManualLevel.Persistence;using XinWuLin.All31SourceMonsters;using XinWuLin.NewQuest1201;using XinWuLin.NewQuest1201.Persistence;
+using G=XinWuLin.GenericNewQuest;
+using Jianxia2.BusinessHost.SourceItems;
+public partial class Probe:Node
+{
+ public override async void _Ready(){try{await Run(new[]{System.Environment.GetEnvironmentVariable("COORDINATOR_REPO")!,System.Environment.GetEnvironmentVariable("COORDINATOR_FRESH")!});GetTree().Quit();}catch(Exception error){GD.PrintErr(error);GetTree().Quit(1);}}
+ async Task Run(string[] args){
+string repo=Path.GetFullPath(args[0]),fresh=Path.GetFullPath(args[1]),config=Path.Combine(repo,"config/new-configured-world");if(Directory.Exists(fresh))throw new Exception("fresh required");Directory.CreateDirectory(fresh);
+int checks=0;void Check(string n,bool b){if(!b)throw new Exception(n);Console.WriteLine($"PASS {++checks} {n}");}void Reject(string n,Action a){try{a();}catch(Exception e)when(e is InvalidDataException or InvalidOperationException or IOException){Check(n,true);return;}throw new Exception("accepted "+n);}
+var policy=PinnedPolicy.Load(File.ReadAllBytes(Path.Combine(config,"quest1201-new-policy.v1.json")));var registry=All31Registry.LoadFile(Path.Combine(config,"all31-monster-registry.v1.json"));var startup=NewDefaultGenericQuestStartup.LoadGuides1206And1209(config,Path.Combine(config,"npc-readonly-source.v1.json.gz"));var normal=startup.GuideBinding!.Deployment;
+var binding=NewGuide1267SourceBinding.Compile(File.ReadAllBytes(Path.Combine(repo,"config/reviewed-task-candidates/guide1267-1269-admission.v1.json")),File.ReadAllBytes(Path.Combine(config,"npc-readonly-source.v1.json.gz")));var reviewed=binding.Deployment;
+var catalog=NewConfiguredWorldCatalog.Load(Path.Combine(repo,"config/configured-world/maps.NEW168-170.v1.json"),Path.Combine(repo,"client/assets/maps"),NewConfiguredWorldNavigationUse.IsolatedMap168And170PointRoadTest,true);
+var population=NewConfiguredPopulationCatalog.Load(Path.Combine(config,"population.packed.v1.json"),true);
+var factory=new NewRebindCharacterWorldRootFactory(catalog,1,Path.Combine(config,"quest1201-new-policy.v1.json"),Path.Combine(config,"all31-monster-registry.v1.json"),population.IdentitySha256,startup.NpcSource.IdentitySha256,startup,Path.Combine(repo,"config/reviewed-task-candidates/guide1267-1269-admission.v1.json"));
+string credential=Convert.ToHexString(RandomNumberGenerator.GetBytes(32)).ToLowerInvariant();
+using var directory=NewOrdinaryCharacterDirectory.CreateFresh(Path.Combine(fresh,"directory"),factory,credential);var manager=directory.Authenticate(credential);var list=directory.List(manager);_=directory.ConfirmCreate(manager,directory.PrepareCreate(manager,list.Revision,Guid.NewGuid(),"协调根",3));bool active=true,ownerThrows=false;var clock=new Clock();
+foreach(string scenario in new[]{"normal","retire-before-ready","owner-retired","dispose-pending","throwing-owner","throwing-display"})
+{
+ active=true;ownerThrows=false;using var rsa=RSA.Create(2048);var request=new CertificateRequest("CN=localhost",rsa,HashAlgorithmName.SHA256,RSASignaturePadding.Pkcs1);using var cert=request.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-1),DateTimeOffset.UtcNow.AddMinutes(5));
+ using var listener=new TcpListener(IPAddress.Loopback,0);listener.Start();var accepting=listener.AcceptTcpClientAsync();using var tcp=new TcpClient();await tcp.ConnectAsync(IPAddress.Loopback,((IPEndPoint)listener.LocalEndpoint).Port);using var server=await accepting;
+ using var serverTls=new SslStream(server.GetStream(),false);using var clientTls=new SslStream(tcp.GetStream(),false,(_,c,_,_)=>c?.GetCertHashString()==cert.GetCertHashString());
+ await Task.WhenAll(serverTls.AuthenticateAsServerAsync(new SslServerAuthenticationOptions{ServerCertificate=cert}),clientTls.AuthenticateAsClientAsync(new SslClientAuthenticationOptions{TargetHost="localhost"}));
+ using var stop=new CancellationTokenSource(TimeSpan.FromSeconds(15));
+ async Task<(NewRebindTaskTlsSelection Selection,RebindUnifiedFrameRoute Route)> Accept(){var selection=await NewRebindTaskTlsSelection.AcceptAsync(serverTls,directory,factory,stop.Token)??throw new Exception("missing selection");try{return(selection,await RebindUnifiedFrameRoute.AcceptAsync(serverTls,selection,catalog,population,binding,clock,stop.Token));}catch{selection.Dispose();throw;}}
+ var serving=Accept();using var lobby=await NewRebindTaskTlsLobbyClient.OpenAsync(clientTls,factory.Identity,credential,()=>ownerThrows?throw new InvalidOperationException("fixture_owner_failure"):active,stop.Token);var issued=lobby.Current;var row=issued.Rows.Single();
+ async Task LocalRejected(string label,Func<Task> operation){bool refused=false;try{await operation();}catch(InvalidOperationException){refused=true;}Check(scenario+" "+label,refused);}
+ await LocalRejected("copied listing cannot create coordinator",async()=>{var invalid=await NewRebindQueuedSessionRoot.SelectAsync(lobby,issued with{},row,RebindUnifiedFrameRoute.Identity(binding),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256,stop.Token);});
+ Check(scenario+" failed selection leaves authenticated lobby live",ReferenceEquals(lobby.Current,issued));
+ await LocalRejected("copied row cannot create coordinator",async()=>{var invalid=await NewRebindQueuedSessionRoot.SelectAsync(lobby,issued,row with{},RebindUnifiedFrameRoute.Identity(binding),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256,stop.Token);});
+ var root=await NewRebindQueuedSessionRoot.SelectAsync(lobby,issued,row,RebindUnifiedFrameRoute.Identity(binding),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256,stop.Token);
+ Reject(scenario+" Tasks unavailable before Pump-ready",()=>{_=root.Tasks;});AddChild(root);var accepted=await serving;using var selection=accepted.Selection;using var route=accepted.Route;var initial=selection.Game.WorldSave.Aggregate.ReadCommittedBytes();
+ if(scenario=="retire-before-ready"){root.Retire();bool failed=false;try{await root.SelectionReady;}catch(Exception e)when(e is ObjectDisposedException or OperationCanceledException){failed=true;}Check("retired readiness never exposes task capability",failed);root.QueueFree();Reject("retired Tasks inaccessible",()=>{_=root.Tasks;});continue;}
+ async Task Until(Func<bool> done){while(!done()){stop.Token.ThrowIfCancellationRequested();await Task.Delay(1,stop.Token);}}
+ await Until(()=>root.SelectionReady.IsCompleted);var ready=await root.SelectionReady;Check(scenario+" selected authenticated scope only",root.IsCurrent(ready)&&ready.CharacterId==row.CharacterId&&ready.Map==(uint)selection.Game.WorldSave.Position.MapId);
+ Check(scenario+" copied scope rejected",!root.IsCurrent(ready with{}));lobby.Dispose();Check(scenario+" retiring transferred lobby preserves root",root.IsCurrent(ready));
+ await LocalRejected("second selection cannot mint another root",async()=>{var other=await NewRebindQueuedSessionRoot.SelectAsync(lobby,issued,row,RebindUnifiedFrameRoute.Identity(binding),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256,stop.Token);});
+ using(var duplicate=new Jianxia2.Client.Networking.GameConnection())Reject(scenario+" no second receiver can own stream",()=>duplicate.AttachOwnedStream(clientTls));
+ var adapter=root.Tasks;var read=adapter.ShowAsync(1267,stop.Token);
+ if(scenario=="dispose-pending"){root.Retire();await read;Check("pending disposal clears display without reopening",adapter.Current is null&&read.IsCompleted);root.QueueFree();Reject("disposed root denies adapter reacquire",()=>{_=root.Tasks;});continue;}
+ var processed=route.ProcessNextAsync(stop.Token);await Until(()=>read.IsCompleted);await read;Check(scenario+" server consumed actual readonly request",await processed);Check(scenario+" real readonly task visible",adapter.Current?.QuestId==1267&&adapter.IsCurrent(adapter.Current));
+ Check(scenario+" Inspect preserves exact Store bytes",selection.Game.WorldSave.Aggregate.ReadCommittedBytes().SequenceEqual(initial));
+ if(scenario=="owner-retired"){active=false;await Task.Delay(50,stop.Token);Check("owner loss retires actual current UI",adapter.Current is null&&!root.IsCurrent(ready));Reject("owner loss retires published capability",()=>{_=root.Tasks;});}
+ else if(scenario=="throwing-owner"){ownerThrows=true;await Task.Delay(50,stop.Token);Check("owner callback failure closes scope and receiver",root.Failure is not null&&!root.IsCurrent(ready)&&!clientTls.CanRead);}
+ else if(scenario=="throwing-display"){adapter.Changed+=()=>throw new InvalidOperationException("fixture_ui_failure");root.Retire();root.Retire();Check("UI failure cannot skip handoff disposal",root.Failure is not null&&!clientTls.CanRead&&adapter.Current is null);}
+ else{root.Retire();root.Retire();Check("normal root exit idempotently retires UI",adapter.Current is null);}
+ root.QueueFree();await Task.Delay(20,stop.Token);
+}
+Console.WriteLine($"PASS TOTAL {checks} REAL_TLS_SELECTION_SINGLE_RECEIVER_COORDINATOR_NO_DEFAULT_HOST_ENTRY");
+
+}
+}
+sealed class Clock:G.IMonotonicClock{public long Milliseconds=>Environment.TickCount64;}
+sealed class World(NewConfiguredWorldCatalog catalog):G.ITrustedWorld
+{
+ CombatQuestSnapshot current=null!;G.NpcIdentity? npc;double x,y,z;internal bool Enabled=true;internal void Refresh(CombatQuestSnapshot s)=>current=s;internal void Set(G.NpcIdentity n,double a,double b,double c){npc=n;x=a;y=b;z=c;}
+ public G.WorldContext Read()=>new(current.CharacterId,current.ConnectionGeneration,(uint)current.Position.MapId,current.Position.MapEpoch,current.Position.Revision,current.DerivedLevel,current.Quest.Genesis.CareerEnum,current.Quest.Genesis.Sect,0,0,current.PlayerLife!.Hp>0);
+ public bool IsContact(G.NpcIdentity n){var p=current.Position;return Enabled&&n==npc&&n.MapId==p.MapId&&Math.Pow(p.X-x,2)+Math.Pow(p.Y-y,2)+Math.Pow(p.Z-z,2)<=2.25&&catalog.ContainsSegment((uint)p.MapId,p.X,p.Z,x,z);}
+}
+sealed class Geometry(NewConfiguredWorldCatalog catalog,Func<NewConfiguredWorldPosition> position):IServerHitGeometry,IServerOrdinaryMovementGeometry
+{public bool Admits(HitSegment s){var p=position();return s.MapId==p.ClientMapId&&s.MapEpoch==p.MapEpoch&&s.OwnerX==p.X&&s.OwnerZ==p.Z&&catalog.ContainsSegment(s.MapId,s.OwnerX,s.OwnerZ,s.TargetX,s.TargetZ);}public bool AdmitsOrdinaryStep(HitSegment s){var p=position();return s.MapId==p.ClientMapId&&s.MapEpoch==p.MapEpoch&&catalog.ContainsSegment(s.MapId,s.OwnerX,s.OwnerZ,s.TargetX,s.TargetZ);}}
+
+sealed class ContactClock:G.IMonotonicClock{internal long Value=Environment.TickCount64;public long Milliseconds=>Value;}
