@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 6.77,
+  "peak_group_rss_kib": 405836,
+  "peak_process_rss_kib": 247652,
+  "command": [
+    "bash",
+    "-c",
+    "set -e; python3 tests/WorldMapPortalFilter/check_binding.py; dotnet run --project tests/WorldMapPortalFilter/WorldMapPortalFilter.csproj -p:BuildInParallel=false -p:UseSharedCompilation=false -- config/configured-world/maps.v1.json; dotnet build tests/WorldMapPortalFilter/ViewCompile/ViewCompile.csproj -m:1 -p:BuildInParallel=false -p:UseSharedCompilation=false"
+  ]
+}

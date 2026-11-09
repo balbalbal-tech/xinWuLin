@@ -171,7 +171,7 @@ public partial class ConfiguredWorldMapView : Control
     {
         _submitUniqueMapSearch=null;
         _pointPointer=null;_mapPanPointer=null;_dispatchingPoint=null;_walkRequestMarker=null;_mapFacingIndicator=null;
-        _coordinateX=null;_coordinateZ=null;_coordinateRefresh=null;_coordinateDoubleDown=false;
+        _coordinateX=null;_coordinateZ=null;_coordinateRefresh=null;_coordinateDoubleDown=false;_portalDestinationSearch=null;
         _pendingResizeGeneration=null;_pendingResizeQueued=false;_resizeButtons=0;_resizeTouches.Clear();_resizeKeys.Clear();
         _npcRowsGeneration++; // Retire removed row callbacks before native cleanup.
         if (_window is { } window && GodotObject.IsInstanceValid(window))
@@ -189,6 +189,7 @@ public partial class ConfiguredWorldMapView : Control
         _ownedTextures.Clear(); _images.Clear();
     }
     private bool SearchHasFocus() => _search?.HasFocus() == true || _npcSearch?.HasFocus() == true ||
+        _portalDestinationSearch?.HasFocus()==true ||
         _coordinateX?.HasFocus()==true || _coordinateZ?.HasFocus()==true;
     private bool Current(long generation) => IsOpen && generation == _state.ViewGeneration;
     // NEW single-column navigation at narrow logical viewport widths.
@@ -380,9 +381,10 @@ public partial class ConfiguredWorldMapView : Control
             HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled }; _content.AddChild(portalScroll);
         var portalRows = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill }; portalScroll.AddChild(portalRows);
         if (portals.Length == 0) portalRows.AddChild(CompactLayout?Ui.Wrap("当前运行配置未提供此图传送连接。",17,Ui.Muted):Ui.Label("当前运行配置未提供此图传送连接。",17,Ui.Muted));
+        var portalFilterRows=new List<(Control Row,WorldMapCatalogPortal Portal)>();
         foreach (var portal in portals)
         {
-            var row = new HBoxContainer(); portalRows.AddChild(row);
+            var row = new HBoxContainer(); portalRows.AddChild(row);portalFilterRows.Add((row,portal));
             row.AddChild(Icon("icon_chuansong", new(24, 24)));
             var label = Ui.Wrap($"{portal.Name} → {catalog.Find(portal.TargetMapId)?.Name}\nX {Number(portal.X)} / Z {Number(portal.Z)} · {portal.Provenance}" +
                 (!portal.Available ? " · " + Jianxia2.Client.Business.ConfiguredWorld.NewConfiguredPortalFeedback.Blocked(portal.AvailabilityCode) : ""), 17);
@@ -406,7 +408,7 @@ public partial class ConfiguredWorldMapView : Control
             row.AddChild(locate);
             var action = Ui.Button(selected.Id == _state.CurrentMapId ? "前往传送NPC" : "需先到达此图", () =>
             {
-                if(!ExperimentalPortalAllowed(portal))return;
+                if(!Current(generation)||!GodotObject.IsInstanceValid(row)||!row.IsVisibleInTree()||!ExperimentalPortalAllowed(portal))return;
                 if (_state.RequestPortal(portal.Key, portal.SourceMapId, portal.SpawnId, generation) is { } request)
                     PortalWalkRequested?.Invoke(request);
             });
@@ -416,6 +418,7 @@ public partial class ConfiguredWorldMapView : Control
                 portal.Available, portal.AvailabilityCode, ExperimentalPortalAllowed(portal),
                 selected.Id == _state.CurrentMapId, _experimentalMapReason); row.AddChild(action);
         }
+        AddPortalDestinationFilter(catalog,portalScroll,portalFilterRows,generation);
         // NEW configuration search only. The original curated NPC table is not restored.
         var npcSearch = Ui.Input("筛选实体名称或出生点ID"); _npcSearch = npcSearch;
         npcSearch.Name = "WorldMapEntitySearch"; npcSearch.MaxLength = 64; npcSearch.Text = _npcQuery;
