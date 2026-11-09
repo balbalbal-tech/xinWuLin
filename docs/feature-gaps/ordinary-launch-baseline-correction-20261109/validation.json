@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "baseline": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+  "scope": "static published-source and historical-evidence check only",
+  "runtime_or_historical_tests_rerun": false,
+  "windows_bat_executed": false,
+  "default_parent": "runtime/characters-ordinary-instance-damage-fresh-v3",
+  "child_namespace": "ordinary-training-damage-careers-v3-guides1206-1209",
+  "deployment_quest_ids": [
+    1204,
+    1205,
+    1206,
+    1207,
+    1208,
+    1209
+  ],
+  "historical_completed_quest_ids": [
+    1207,
+    1208,
+    1209
+  ],
+  "published_blobs": [
+    {
+      "path": "client.bat",
+      "git_blob": "f12cbf3d6d36526ad2ea82b7b8cbeaf842f87dc3",
+      "sha256": "b96768f63bf894a7686fb562a70e7168c63ea8c0562eb2381a0a515fe0eea163"
+    },
+    {
+      "path": "server.bat",
+      "git_blob": "6a1bc20fb86878623bcb8c7b9cb4e754d42f01aa",
+      "sha256": "26d1c32d0c73735d6b7eee488ff0bdd410480dabb0c3fd1cd97f10bd7384482a"
+    },
+    {
+      "path": "scripts/Start-ConfiguredWorld.ps1",
+      "git_blob": "285592ecf9550f2c758e552205afff6ee20c95b0",
+      "sha256": "742ba2b01a933c0b548e24642983c77403e2456c2d95a726aae9d84039c42703"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldEntry.cs",
+      "git_blob": "1a14a77ad2dc511647f69790b4bf07ee69902c6d",
+      "sha256": "4e855dca3c8a068bdf9270cd57cedb0ded55d30d5ccd7c5067d9d0d028876918"
+    },
+    {
+      "path": "server-business/Online/DefaultGenericQuest/NewDefaultGenericQuestStartup.cs",
+      "git_blob": "8158d1b8d13397eaa733aade722d7c2939ef2372",
+      "sha256": "747f6b54a807a3d584d398dcf2ae1f06507a85f897c24d2a214277c47997a241"
+    },
+    {
+      "path": "config/new-configured-world/ordinary-guide1206-1209-source-deployment.v2.json",
+      "git_blob": "1059b2e641f126cfd7d976093784eaed2cc995b7",
+      "sha256": "7e9548997e3870c3849c5ad6e790675248557cddb8e4e1066f7a16a6eeec221a"
+    },
+    {
+      "path": "docs/qa/ordinary-guide1209-six-task/evidence/final-complete-state.json",
+      "git_blob": "60118372dfb54f6cd305e462415d56810e8e1f28",
+      "sha256": "35ab7ba4b8ae0bc667d3b8b3f186ec8a4aa42d5fd73f22319ffe68e76edc3bac"
+    },
+    {
+      "path": "docs/qa/ordinary-guide1209-six-task/README.md",
+      "git_blob": "3f7f9832bdf7681d94f23abf25279c5c7aa2ab55",
+      "sha256": "286b95b61a7059055ade0bf4647ee98fa63fd56fffe6632b7057fdc46f8a598f"
+    }
+  ]
+}

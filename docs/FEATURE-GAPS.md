@@ -4,7 +4,7 @@
 
 ## 基线必须分开
 
-- 当前普通启动入口与可玩边界以 [README](../README.md) 为准：31张已接入地图、NEW职业1/2、单活动角色会话。地图配置存在不代表全部玩法或模型恢复。
+- 当前普通启动入口与可玩边界须同时核对[两BAT与服务器启动链](feature-gaps/ordinary-launch-baseline-correction-20261109/README.md)及[README](../README.md)：已发布b40e2c878的默认训练域是NEW职业1/2/3、独立六任务子命名空间、单活动角色会话。此前本页“职业1/2”引用了过时README，现更正；旧1206验收不充当当前全量回归。31张地图配置也不代表全部玩法、职业能力或模型恢复。
 - [FEATURE_MATRIX](FEATURE_MATRIX.md) 与 [SOURCE_FEATURE_BASELINE](SOURCE_FEATURE_BASELINE.md) 包含29地图、四角色槽、四人小队等较早NEW发布口径。它们记录另一发布范围，不能直接当作当前普通入口已接通的证明；本次不删改其历史证据。
 - `jianxia2` Unity基线 `10997606fbcb870f23762487239e6a5fa9f7db72` 的桩/未迁移结论，不能扩展成“所有原版来源都没有该系统”。本次实际读取的 `jian2Code` 基线为 `28a9d045635b830e32b03ef55364de13c1c4f6d8`，其中存在更完整的组队与聊天客户端代码。
 - GS参考基线为 `5988037fa7f800370581c30c23d3b12a37655a9c`。客户端与GS的版本、ID及端到端协议兼容性仍需逐项证明，不因名称相同而默认互通。
