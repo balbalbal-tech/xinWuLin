@@ -3700,3 +3700,19 @@ NPC在线组合当前证据断点与唯一Shared要求见已发布分支索引�
 - **Root菜单接线已合入，但复用的是原实测证据。** `4a1f63de1` 的 [Root菜单说明](../tests/MainRootVerifierMenu/README.md) 与 [当前源等价映射](../tests/MainRootVerifierMenu/current-main-equivalence/README.md) 区分原352输入normal95/cancelled94与本次静态合入：351生产编译源、659原manifest路径及既有输出均映射吻合；原Store77bf/Corefa41没有换成后续cf47/Core1448供体，也没有新跑main。Root只接受自身原EntityGroup引用、共享唯一GuideSession/Tasks，拒绝外来或复制group；菜单替换/关闭/Root退出分别受代际和拥有者约束。
 
 **剩余缺口。** 已提交Root.RoleMenu显式传入 `openPublisher:null`，Publisher以及Verifier1268/1269仍禁用；Verifier1267才可分步准备和确认交付。Root菜单实测通过直接调用OpenRoleMenu，不是Actor射线点击，也没有证明自动接近、原版自动到访或普通Main登录入口。独立组件的Publisher分支不能替Root补上未提供的回调。角色Actor、Publisher对白与手动到访的其他历史/本地结果须分别合入和证明来源，不拼成一次完整UI流程；NEW协议/显式确认安全规则仍不等于原版GS任务全链恢复。
+
+### FG-GUIDE-001：1267–1269是PlayExplorer条件，不能把Guide泛称自动完成
+
+固定原客户端仍为 `jian2Code@28a9d045635b830e32b03ef55364de13c1c4f6d8`。[QuestConditionType](../tools/WorldQuestExecutionSource/source-chain-review/sources/QuestConditionType.cs) 的数值8为PlayExplorer，[QuestObjType](../tools/WorldQuestExecutionSource/source-chain-review/sources/QuestObjType.cs) 的数值1为Guide。[当前保留原行](../config/reviewed-task-candidates/guide1267-1269-admission.v1.json) 的三个任务均为conditionType8、conditionArgs[1]，conditionIds分别为8/7/6；isAutoAccept与isAutoSubmit均false。这些字段描述条件、接取与交付，不证明进度事件是自动或手动，也不证明GS运行该条件。
+
+原 [QuestLog.RunExecuteQuest](../tools/WorldQuestExecutionSource/source-chain-review/sources/QuestLog.cs) 在PlayExplorer+Guide分支调用SendPlayExplorer(ObjGUID_NULL)；CanShowTooltipButton4Condition先用Hero.GetInGuideArea(conditionIds)决定该条件按钮可用。[GameSession](../tools/WorldQuestExecutionSource/source-chain-review/sources/GameSession.cs) 的SendPlayExplorer发送363并只写targetGuid；另SendEnterQuestGuide发送122并写objGuid和questTypeID。**363、122与NEW Visit1267不是同一请求**，不能仅凭Guide名称、位置接近或到访按钮就互换，也不能把这段条件按钮执行路径说成已证明的自动触发器。它仍未证明完整UI调用链、服务端363处理、广播或进度落盘。
+
+此前本页“原版自动到访触发未恢复”应读为未恢复原触发链，而不是断言原版必定自动完成；本次发现的确切依据是上述原客户端按钮资格和363发送路径。后续移植应先追调用RunExecuteQuest的真实UI事件、363服务端解码/当前角色与区域校验、以及任务条件进度生产者，再决定恢复哪条交互。不要把发送122或任何客户端完成布尔当成权威凭据。
+
+### FG-GUIDE-002：原客户端3D范围是有据的，NEW权威事务仍需单列
+
+[原Hero.GetInGuideArea/IsInGuideArea](mobile-world-protocol-20261014/source-contract/source/Hero.cs) 遍历landmark，核MAPID与TID，对Controller.PositionReal与原XYZ作三维距离平方比较；range未指定时为1.5，距离恰好等于阈值可通过。这补足客户端区域资格的直接来源，但不证明原GS使用同一阈值或相同回执机制，不能改述为无来源的数值，也不能外推原服务端实现已经恢复。
+
+当前 [GuideRootProof](../server-business/GenericQuestCore/core/GuideRootProof.cs) 明确标NEW：读取真实Store当前owner/root/pose，校Active实例、任务与目标source、直接前根和生命，3D平方距离不超过2.25，产生同owner/原引用/单次且10000ms到期的能力；消费前后重读并在提交前复核到期。[GuideVisitEngine](../server-business/GenericQuestCore/core/GuideVisitEngine.cs) 只将Active0改为Ready1并写GuideVisit回执，不发XP。[Visit1267服务](../server-business/Online/ReviewedGuide1267/NewRebindGuideContactService.cs) 在当前map gate下接显式请求并准备/确认事务。三维1.5来自原客户端资格，但把它放进这套NEW权威Store能力与事务链是重建决定，不是原363处理器移植；后续显式Submit的650须与Visit零奖励分开验收。
+
+**本批静态身份核验。** 三条sourceJson的SHA256逐条匹配保留sourceSha256。QuestLog、GameSession、QuestConditionType、QuestDef、QuestObjType按既有[source-pins](../tools/WorldQuestExecutionSource/source-chain-review/source-pins.json)验证：前四个当前checkout为LF，首次原字节直比未匹配，随后仅在内存重建原CRLF，五文件长度/SHA256/Git blob均匹配；未改来源文件，也不声称checkout字节原样匹配。Hero原文件SHA256与[来源索引](mobile-world-protocol-20261014/source-contract/source-index.json)及manifest一致。以上仅重新检查本地保留证据，未重新抓远端、运行原客户端/GS、构建或执行main测试；原奖励概率、取消费用与全任务解释器等仍未由此恢复。
