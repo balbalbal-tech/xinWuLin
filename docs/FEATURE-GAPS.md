@@ -3664,3 +3664,11 @@ Root显式Mount及同snapshot→OpenNpcGuideAsync的guide接线本批只静态�
 最终固定caller仅针对旧Shared编译一次，三个独立进程分别验证旧依赖成功、未修新版MissingMethodException、修后新版成功；执行前复核同一caller DLL hash并输出实际依赖Location/MVID/SHA。旧/修后四参wire摘要相同且无windups。SDK ApiCompat旧→修后通过，独立新caller四项检查覆盖四参/显式null等字节、非空五参保留、编解码及非法remaining拒绝。前两夹具装载/引用解析失败完整保留，最终abi-03退出0；非把历史失败计作成功。
 
 该修复关闭实测二进制方法缺失，不是实际旧Host业务会话、联合TLS→root→NPC点击、登录scene或完整Client验收。新Shared输出独立，未覆盖既有Actor供体。联合目标的源闭包和进程内存余量仍未通过，原guard/scene阻碍不因ApiCompat或小caller通过而解除。
+
+### NEW定向蓄力候选：缺的是权威方向事实，不是再调数值
+
+固定已发布源码98cbf1f的 `shared/New_FieldWindupPresentation.cs` 只有同intent/cue、life/revision及elapsed/remaining，无起手origin或瞄准向量；`client/World/ActorView.NewFieldAiV4.cs` 的起手仍 `FacePoint(target)`。因此现协议不能证明客户端收到的朝向就是服务器起手锁定方向。普通当前位置/当前pose也不能倒推出历史瞄准事实。
+
+拟实施的是默认隔离的NEW定向攻击，不称原版锥形技能恢复。必须先证明：成功起手同intent冻结权威origin/方向，Actor起手及hurt后恢复与命中使用同一事实；零向量语义、半角边界与原距离/导航/life门一致；新profile精确协商新模式并要求方向，旧profile/旧wire不受扩字段影响；同intent方向不可漂移、过期/换life不能复活或延寿。现有四参ABI修复须保持。上述为候选验收清单，尚无新规则实现/运行结果；不可先把ContactEligible加角度门而让展示继续朝当前玩家。
+
+NPC在线组合当前证据断点与唯一Shared要求见已发布分支索引的“当前联合验收断点”；历史段落的未接/已验范围按各自固定提交读取，不将前置成果相加为联合成功。

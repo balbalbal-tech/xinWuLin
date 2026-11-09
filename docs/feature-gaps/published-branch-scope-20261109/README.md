@@ -1,6 +1,6 @@
 # 已发布分支不等于普通 main 已集成（2026-11-09）
 
-本索引只交叉核对现有提交和验收范围，不新增原版结论，也不重新运行历史测试。`git ls-remote` 本轮确认 main 仍为 `b40e2c87871573553ad2340f415fc12a3b67d7a2`；下列分支发布记录均不是该 main 的祖先；下述旧提交保留为各自验证范围，后续发布不把旧结果重标为新源码验收。提交发布、源码包含与普通入口实际接入必须分开。
+本索引只交叉核对现有提交和验收范围，不新增原版结论，也不重新运行历史测试。初次建立本索引时 `git ls-remote` 确认的 main 基线为 `b40e2c87871573553ad2340f415fc12a3b67d7a2`；下列分支发布记录均不是该 main 的祖先；下述旧提交保留为各自验证范围，后续发布不把旧结果重标为新源码验收。提交发布、源码包含与普通入口实际接入必须分开。
 
 - **Q 单次近身选敌**：[`710af630e`](https://github.com/balbalbal-tech/xinWuLin/commit/710af630ef354a3cf90cfd9ee37242e4e6072072)，`dot/npc-skill-slot-audit-20261108`。该提交 `docs/ordinary-nearest-attack-20261109/README.md` 记录72条源码链接组件断言、10条选敌静态契约和11条既有tooltip契约。NEW规则只发一次显式攻击，不追击或逐帧重选；源码中的Godot handler只有静态检查，未完整编译Client或在线验收。不是原版技能/怪物AI恢复，也未关闭原弹体归属/到期缺口。
 - **装备晚到取消故障**：[`6bd2c643f`](https://github.com/balbalbal-tech/xinWuLin/commit/6bd2c643ffd129f141282c73828f7c845f9f2fbf)，`dot/equipment-expired-prompt-20261109`。`tests/CombinedBagExpiryText` 的71条结果使用实际 `NewCombinedBagController`/`NewCombinedSelectedClient` 与合成FrameCodec对端；`shared/New_CombinedEquipmentProtocol.cs` 明确是schema16 NEW组合契约。它不是默认TrainingEquipment路径的验收。Rejected、OutcomeUnknown、EOF、IOException不被解释成取消或物品事务已成功；测试不是实际Host、真实网络故障或原生UI验收。另有独立默认装备持久化回归 [`2c97a14c3`](https://github.com/balbalbal-tech/xinWuLin/commit/2c97a14c3d77dc68985fdf5990df8f2637d593fb)，远端 `dot/equipment-bag-persistence-20261108`：`tests/CombatTestNpc/EQUIPMENT_BAG_PERSISTENCE.md` 记录5份真实测试源码对86个经来源身份核对的生产DLL运行完整quick，465断言通过，含持久化faults；实际进程内服务/Store验证不等于新构建完整Host。capacity源码虽编译保留但未运行，TCP、Godot、fullClient未验收；这不把前述schema16的71条重标成默认路径。
@@ -49,3 +49,9 @@ queued对白传输：[3e1ce929](https://github.com/balbalbal-tech/xinWuLin/commi
 实际NPC拾取：[6bd4ee52](https://github.com/balbalbal-tech/xinWuLin/commit/6bd4ee5272d86e8678cbca52c8ac1b119889c00c)为68条真实三模型/Camera/CPU蒙皮AABB/PushInput检查，唯一adapter源码身份核验；fixture row非TLS来源，root/guide仅静态。sourceXYZ翻Z非sourceGround正式地图，非像素/Main/TLS整链，不与历史48/64/66相加。
 
 二进制兼容修复：[98cbf1f1](https://github.com/balbalbal-tech/xinWuLin/commit/98cbf1f160312572bf860141424e4ed1436c3fa4)恢复四参Split ABI，固定旧caller在旧/未修/修后三依赖实证，ApiCompat及新五参四项回归通过；不改变wire默认形状。非实际Host业务或联合root/scene验收，组合内存风险仍在。
+
+## 当前联合验收断点（计划，不是已通过）
+
+来源供给40b7 → 同owner消费28db → 独立Actor拾取6bd4与旧root原生6e286是分域证据；98cb只修四参ABI。待验入口是实际TLS第三Ready原snapshot/row → root.MountNpcActors → 真实Camera/PushInput → 原guide Begin，不能用fixture row或外部entity参数替代点击。随后若关闭并通过原API重开再Accept，须分列为第二流程，不称一次点击直接完成接取。
+
+联合依赖必须唯一：ABI修后Shared SHA256 `5f888f9446d5173a81b25baf28f4d0db11705bb9a88a99353352ecdb6e0176e9`（98cb results固定），不能同时装旧Host Shared或旧Actor Shared；实际运行还须核装载身份与任务GameConnection的单receiver版本。静态API兼容不证明整链业务或内存余量。原root峰值749292KiB仅余37140KiB至768MiB线；联合未验，不以资产文件大小推定运行上界。受限登录scene是另一失败目标，不能被此独立组合替代验收。

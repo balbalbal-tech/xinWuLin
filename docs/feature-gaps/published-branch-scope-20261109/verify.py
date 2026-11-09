@@ -1,6 +1,9 @@
 import subprocess,json,hashlib,pathlib
 base='b40e2c87871573553ad2340f415fc12a3b67d7a2'
 rows=[
+('98cbf1f160312572bf860141424e4ed1436c3fa4', 'shared/New_FieldWindupPresentation.cs', ['NEW-field-windup-presentation-v1', 'StartCueSequence', 'RemainingMilliseconds']),
+('98cbf1f160312572bf860141424e4ed1436c3fa4', 'client/World/ActorView.NewFieldAiV4.cs', ['FacePoint(target)']),
+('98cbf1f160312572bf860141424e4ed1436c3fa4', 'tests/FieldPresentationAbi/results.json', ['5f888f9446d5173a81b25baf28f4d0db11705bb9a88a99353352ecdb6e0176e9']),
 ('98cbf1f160312572bf860141424e4ed1436c3fa4', 'tests/FieldPresentationAbi/README.md', ['three fresh processes', 'without recompiling the caller', 'MissingMethodException', 'not execution of the real old Host', 'four-argument versus explicit-null byte equality']),
 ('6bd4ee5272d86e8678cbca52c8ac1b119889c00c', 'tests/RebindNpcActorSelection/README.md', ['actor-04 final68', 'SubViewport.PushInput', 'not negotiated TLS authority', 'not triangle/collider', 'not a standalone project']),
 ('6bd4ee5272d86e8678cbca52c8ac1b119889c00c', 'docs/qa/rebind-npc-actor-selection-20261109/README.md', ['statically reviewed only', 'source-ground adjustment', 'not called automatically']),
