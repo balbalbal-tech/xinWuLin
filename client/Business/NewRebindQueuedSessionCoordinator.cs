@@ -3,7 +3,7 @@ namespace Jianxia2.Client.Business;
 // First composition step: consumes an actually authenticated lobby selection,
 // owns its one-way queued handoff and its sole Pump. No socket/login credentials,
 // alternate reader or default Host/Main registration. Guide capability is explicit opt-in.
-internal sealed class NewRebindQueuedSessionCoordinator:IDisposable,INewRebindTaskPresentation
+internal sealed partial class NewRebindQueuedSessionCoordinator:IDisposable,INewRebindTaskPresentation
 {
  readonly NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff handoff;readonly object gate=new();
  readonly SemaphoreSlim presentations=new(1,1);

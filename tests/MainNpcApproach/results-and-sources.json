@@ -1,0 +1,1360 @@
+{
+  "base": "6b7c2dee183be7d1355b01655c60dc3c47915027",
+  "compile": {
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/Program.cs": "cccec7eaf6d9b084836c8c3e3b1657d58c4b59f10917261fa16501219d4f2a05",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewRebindGuideCompletionController.cs": "8a93a8d2c51a44500a3c3c7b4a9b930c57ce7806b93d88411e37822fc9f309aa",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/SourceItems/CombinedEquipmentService.cs": "42f89653bbeadc609659200fb2498f3a9ac7bad46bfe6a940dc6d3c0e406df08",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/SourceItems/CombinedSelectedFrameRoute.cs": "6da3a6fc64c5d997102a0b05f6423600eeb792b882870a3db082346fbf091d2e",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_CombinedRebindLoginProtocol.cs": "1e11a53b9264f82ae66ec8388934db2179bffcea5e7737cc29f519c7a8c7e49b",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_CombinedEquipmentTransport.cs": "13ab579f98802ee2d7680c806e9e10a12403b4d110438b51ae532c6fa623f948",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_CombinedEquipmentSource.cs": "49562aa80258c67dd46c7901000ad62509aeaad22176a2ec55330aa822ffeed7",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_CombinedSelectionJoin.cs": "3bd8a1a8be73404286ff2f9f85ea9d46568837ed1f181659bedae131d23bbb13",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_CombinedEquipmentReply.cs": "7c363a6e7a6c4e784936f9066888cce9f82540e35e159f1adb64a66e6cf8043e",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_CombinedEquipmentProtocol.cs": "65cebda94fe3a9acabd793c03bc88cd6c242fd303f4b93984e5bcfa5e59bc1ab",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_CombinedRebindReadProtocol.cs": "e6816aee51003221d258f20d6a8546481dab2e51955f680ffad34868abd7c212",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/SourceItems/CombinedMapEntrySession.cs": "e67d93eb56f3c31f9197169a85029acf07d3cfbb0df0dbb1fef02a3771254016",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/New_ConfiguredManualLevelCombatSession.OrdinaryPose.cs": "7bcf7c53dcca87a85db268d6e8b5f6976f755c3d388010fb3683fa75b45285af",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/New_ConfiguredManualLevelCombatSession.cs": "15127aa2af03128453a60915197b836bfe87fcd45f5f6eaf17f256a2f5685af3",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/New_ConfiguredManualLevelCombatSession.Proximity.cs": "70178a25c133b262dfca6273c04d56f03ae3f37e040011425b4ffcb01181bdb0",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/New_ConfiguredManualLevelCombatSession.Warning.cs": "2eb01500b1bddfc31988bab9021a43629dd368c6ff16c5153f75ef28df7b2b2c",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/CharacterDirectory/NewCombinedLobbySelection.cs": "9b1d242a1c79ea90fea5a2cd0b8528bd79c365ec435ebeef9aa3cb4fe7a3e5f8",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/SourceItems/CombinedProfileSessionIdentity.cs": "76b6c992cfb3cb2d30025a9efbd01f423bf6df4ccb1d1546e04748577d64377c",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/CharacterDirectory/NewCombinedCharacterWorldRootFactory.cs": "0b03961fcb17f4596e3441cba045220666dde0b0ef5130d6b2e966c54d82cfe5",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/CharacterDirectory/NewMultiPartLobbySelection.cs": "c2a82bfb8b272791f9fd04669ec012d8bff46bef7c8beea6f340018f96ef21ca",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewMultiPartBagController.cs": "ca5f282abf7b57f7c285a4ee6ca0748903dba3b14bc75b9553ac97d1b2654cc2",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewMultiPartSelectedClient.cs": "cbef8c5a1ce4d86eb71c2c34480fd28a5c0a58af21778d4b9bcf1d7d43e47540",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_MultiPartSelectionJoin.cs": "7a24721737b3d224cad4e717a6dc9f4338387040a8a06f789ed18aefb0fa8ac2",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_MultiPartEquipmentTransport.cs": "3ddfddc0870381bb5ed398fa7fa0e05298dc3a21056ff44acbf8ad149d6b0ce4",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/SourceItems/MultiPartSelectedFrameRoute.cs": "7f2f0451410751e0d68e7142dbd55921cb8be84129d26e41109a065bd1909a07",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/CharacterDirectory/NewMultiPartCharacterWorldRootFactory.cs": "52053b32c1bcedd63391ed31d3d0ec7aa48cd68d76adaa3dd4431a303691677c",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/CharacterDirectory/NewOrdinaryCharacterWorldRootFactory.cs": "0c565ce3a6a089d9718dcbcdae0138406cf88aa5d47733a08cbe733b3a189297",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/New_ConfiguredManualLevelWorldSave.cs": "1ecf651b32c1b4647a7f72bd76235cc76114b7aa4e3d821dc969f01abe2560c8",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/CharacterDirectory/NewOrdinaryCharacterDirectory.cs": "cc91b810eeee34dc0e547dbe998d4658d14cbe98c9d46fc7285b0c055e1ce2c4",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/CharacterDirectory/NewOrdinaryCharacterSelectionAuthorization.cs": "62f39d32fdbbe97ef9ffe90cd047173997a125f3944eef2e7fdf6694f3da66ff",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_MultiPartEquipmentProtocol.cs": "0a9cd204ef7384b8216d5315682426fe079fbc71b2035c1ae066963891b811af",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_MultiPartEquipmentReply.cs": "a50842140bf341edf19349c9a631617a8bf34f09ea34e35669478b5cba0225d8",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/SourceItems/MultiPartEquipmentService.cs": "1f5b5ae5488910823d4eb8a2746d76d5739b5e4e61deeec895ca0b183da021ca",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/SourceItems/MultiPartEquipmentSessionFactory.cs": "0b2c330677521c2bc5898c8e60ae6d0189fa732a1d7e6de13c23793a610c80d3",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/CharacterDirectory/NewRebindCharacterWorldRootFactory.cs": "6f559ca4bd503e19af378c66f5c74051c0964f76852413c02c46897d78012020",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/SourceItems/RebindExecutionSessionIdentity.cs": "f691a395975f8248e3a394d201a3ef95aa8d04c5ee91883256f6e295196a8466",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/SourceItems/RebindMapEntrySession.cs": "98cc49c84c2b009031635d3288d3cb35176aa1240c56d8a30706a6aa8c94e394",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/ReviewedGuide1267/NewRebindGuideContactService.cs": "170ffe24440b318a2a766b7059bcad4dae7295d0faeb0ca5d79489d27986ff53",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/ReviewedGuide1267/NewCombinedRebindContactWorld.cs": "f700272786b94a7574d76c7ad5b2839fea95e840b3197eebd58f66f05d603dc0",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/ReviewedGuide1267/NewGuide1267SourceBinding.cs": "3f6da55557dfde446caa57c9854aed8fd86568429f44db2146ea4b6ff0f29830",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_RebindGuideProtocol.cs": "a1411585fac1b048646deff4c68be74ff02b0ed4e0359f28664abf74e1b9d6d4",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/ReviewedGuide1267/NewRebindGuideFrameRoute.cs": "40895fafc84688b46d2192d732cf03fa6488a7f4a94e106bb27c4bebe36ea8c6",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewRebindGuideSelectedClient.cs": "f2569759120abefaf1b31ebe55be4648a0a24107b3f21c25e9473b247e0fd6a4",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewRebindUnifiedSelectedClient.cs": "fae3610939c2613f805bc7c2536088e3f6fa08aa68859cad61e4008165b149f5",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewRebindGuideDialogueController.cs": "c954137c7706c1cd0413afbac94f534e431676c07b9f4266ac844cee501d5ce2",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewRebindTaskSessionLifetime.cs": "cc4f63de81bfcd2bfc29410ecf24060d8100316b7358774843722c8c02204996",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewRebindTaskSessionLifetime.Restore.cs": "4503b4612dd5a804acd2948749ce42d1b7ae4c67479bd60e154a7094dbc7f32b",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewRebindTaskFormAdapter.cs": "e3ab77b1f492a413dc9072208f307f9a72a31d8977bf6d7cd4583f93f173de1d",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/UI/NewSourceTaskFormContract.cs": "43dbc0743dee6c6181246f6c8cebc54e1015287a0ce3d363004e69a45c5f41cf",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/CharacterDirectory/NewRebindTaskTlsSelection.cs": "ae0d373bffd2223421165a1dca7eadab5c339491e4afa4ed9748a44df0e04468",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/SourceItems/RebindMobileMapSession.cs": "7f1bb738f14ae40090ba13c83beceb32600145a72573c509172db85776974916",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/SourceItems/RebindMovementFrameRoute.cs": "6e4ae59fe01407daae07455afd0aec2737e51ca1351511701cb9b556ed80d12f",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/SourceItems/RebindUnifiedFrameRoute.cs": "8de9aa3acbe34f25d164886a59fb839c4143b2bb310076fe0f404109cd107ce0",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_RebindTaskSessionIntent.cs": "389cd4b3127a81a1621094070867c94d0752fc7749f5122d63f863377ca3dea9",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_RebindMovementProtocol.cs": "a0b1fb79ae41c71933cc3e399b69242dcf1c2e80e1c5117a9a82e9f0b9b21e49",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_RebindUnifiedJoin.cs": "bb8449b0bdc8813aa293b6447990e2c4973fd62772b859700f1a272e0e8c17d2",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewRebindQueuedGuideExchange.cs": "1acde3211fa5d3c110cbf383a1e29c3154226815994ed257a145d515c2c731fc",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewRebindQueuedSessionCoordinator.cs": "2c07fb93e0f0c98117f88fc52b1eebae2e89f6914a142fa0dde948691b38be8b",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/INewRebindTaskPresentation.cs": "dc63b87a276183b207a1675f4f5cd0c42a5214a2900e247f53a90b4b196d02cf",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewRebindTaskTlsLobbyClient.cs": "68f29fa24f403b71b5034902ca50d883e9a0e87603237a83f9dae33f3a4bffc3",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewRebindTaskTlsLobbyClient.QueuedUnified.cs": "17471a35e050e340f3209b58a3b57791b9f85a4940efec02a835fbd621913d80",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewRebindTaskTlsLobbyClient.QueuedGuide.cs": "aeb9fc7c030d7ffe11c40971f3364e54db1e37c04fd055bd5ccb011541012c17",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_RebindTaskMapJoin.cs": "97ea55469742b80034fce960a6c99bec7f61b8521fe3cabf5ea2e2fbed370700",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_RebindTaskChannelOpen.cs": "df9708697a45a7efbe09befc2e3aa6e9ad5a5ab75a0b75bcff52c7ebc1a78e9b",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Networking/GameConnection.cs": "43d892a7baf3608482150ce0999badccd3df6048e83ea2cc0e041fd47313166c",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Networking/ConnectionGracefulClose.cs": "38718df238f6720416b11479c5bd5a2229652f7fa4750e98470cb20469f71f34",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Networking/ConnectionMultiPartFence.cs": "e1877f084a771da7e60962bafd91da45b2c9d467d2ef8212e382ab6c04d13596",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Networking/ConnectionReceiveDispatcher.cs": "b444e3e19f64e683b6a84285ac026dbc7d7f2c73360bc926516ea7cc3e80d917",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_RebindNpcCandidates.cs": "16a8372d6275532876beea986527d8409dcd9283f0e599b94055ef06be8391d2",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/SourceItems/RebindNpcCandidates.cs": "b4bfdbfb1e6257801c7782dcf2338722b342379737119108d7d232fd069f6927",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/SourceItems/NewRebindUnifiedHostEntry.cs": "4bc27dd85cf56bcce632edd357fe276e53badbee4f63792c661700ee1f4abbc3",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewRebindTaskTlsLobbyClient.QueuedNpc.cs": "5fb705cd8014b02bb131cd7347db694b7400881d263b5774cc7011f2fb0a3b08",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewRebindUnifiedSelectedClient.Level.cs": "1c9ca1f3f9cee0d9594f64d3dbd7f1a0d2b8b34bfa3a7a4d13051368d1e58c39",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_RebindLevelProtocol.cs": "70433904529eb8b7bf377de06f76b4704c4ed592d2ef763bf364970dcc4f4b93",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/SourceItems/RebindLevelUpgradeService.cs": "3bd216959850a10769dd483f8c679847919a6decb6f0b7ad113cf173eca49a7d",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/SourceItems/RebindLevelFrameHandler.cs": "8abfc5ee3f9a363bd2394ba6ec1dc11c7c00618688e6ac9546d1a95c5445f139",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/New_ConfiguredWorldCatalog.cs": "5719bea135deb10c5522496346b6ba9929fef1cb87863e942c3e6c9fafbcb788",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewRebindQueuedSessionCoordinator.Approach.cs": "818cb3f57e5424a89fab41402ba1c04ec06aa8d025bf5cd9493f2d9942527459"
+  },
+  "inputs": {
+    "base_main": "6b7c2dee183be7d1355b01655c60dc3c47915027",
+    "source": {
+      "shared/New_RebindTaskSessionIntent.cs": {
+        "base": "389cd4b3127a81a1621094070867c94d0752fc7749f5122d63f863377ca3dea9",
+        "compiled": "389cd4b3127a81a1621094070867c94d0752fc7749f5122d63f863377ca3dea9"
+      },
+      "shared/New_RebindGuideProtocol.cs": {
+        "base": "a1411585fac1b048646deff4c68be74ff02b0ed4e0359f28664abf74e1b9d6d4",
+        "compiled": "a1411585fac1b048646deff4c68be74ff02b0ed4e0359f28664abf74e1b9d6d4"
+      },
+      "shared/New_RebindNpcCandidates.cs": {
+        "base": "16a8372d6275532876beea986527d8409dcd9283f0e599b94055ef06be8391d2",
+        "compiled": "16a8372d6275532876beea986527d8409dcd9283f0e599b94055ef06be8391d2"
+      },
+      "shared/New_MultiPartSelectionJoin.cs": {
+        "base": "7a24721737b3d224cad4e717a6dc9f4338387040a8a06f789ed18aefb0fa8ac2",
+        "compiled": "7a24721737b3d224cad4e717a6dc9f4338387040a8a06f789ed18aefb0fa8ac2"
+      },
+      "shared/New_MultiPartEquipmentReply.cs": {
+        "base": "a50842140bf341edf19349c9a631617a8bf34f09ea34e35669478b5cba0225d8",
+        "compiled": "a50842140bf341edf19349c9a631617a8bf34f09ea34e35669478b5cba0225d8"
+      },
+      "shared/New_RebindLevelProtocol.cs": {
+        "base": "70433904529eb8b7bf377de06f76b4704c4ed592d2ef763bf364970dcc4f4b93",
+        "compiled": "70433904529eb8b7bf377de06f76b4704c4ed592d2ef763bf364970dcc4f4b93"
+      },
+      "shared/New_CombinedRebindLoginProtocol.cs": {
+        "base": "1e11a53b9264f82ae66ec8388934db2179bffcea5e7737cc29f519c7a8c7e49b",
+        "compiled": "1e11a53b9264f82ae66ec8388934db2179bffcea5e7737cc29f519c7a8c7e49b"
+      },
+      "shared/New_CombinedEquipmentTransport.cs": {
+        "base": "13ab579f98802ee2d7680c806e9e10a12403b4d110438b51ae532c6fa623f948",
+        "compiled": "13ab579f98802ee2d7680c806e9e10a12403b4d110438b51ae532c6fa623f948"
+      },
+      "shared/New_RebindTaskMapJoin.cs": {
+        "base": "97ea55469742b80034fce960a6c99bec7f61b8521fe3cabf5ea2e2fbed370700",
+        "compiled": "97ea55469742b80034fce960a6c99bec7f61b8521fe3cabf5ea2e2fbed370700"
+      },
+      "shared/New_RebindMovementProtocol.cs": {
+        "base": "a0b1fb79ae41c71933cc3e399b69242dcf1c2e80e1c5117a9a82e9f0b9b21e49",
+        "compiled": "a0b1fb79ae41c71933cc3e399b69242dcf1c2e80e1c5117a9a82e9f0b9b21e49"
+      },
+      "shared/New_CombinedEquipmentSource.cs": {
+        "base": "49562aa80258c67dd46c7901000ad62509aeaad22176a2ec55330aa822ffeed7",
+        "compiled": "49562aa80258c67dd46c7901000ad62509aeaad22176a2ec55330aa822ffeed7"
+      },
+      "shared/New_MultiPartEquipmentTransport.cs": {
+        "base": "3ddfddc0870381bb5ed398fa7fa0e05298dc3a21056ff44acbf8ad149d6b0ce4",
+        "compiled": "3ddfddc0870381bb5ed398fa7fa0e05298dc3a21056ff44acbf8ad149d6b0ce4"
+      },
+      "shared/New_CombinedSelectionJoin.cs": {
+        "base": "3bd8a1a8be73404286ff2f9f85ea9d46568837ed1f181659bedae131d23bbb13",
+        "compiled": "3bd8a1a8be73404286ff2f9f85ea9d46568837ed1f181659bedae131d23bbb13"
+      },
+      "shared/New_CombinedEquipmentReply.cs": {
+        "base": "7c363a6e7a6c4e784936f9066888cce9f82540e35e159f1adb64a66e6cf8043e",
+        "compiled": "7c363a6e7a6c4e784936f9066888cce9f82540e35e159f1adb64a66e6cf8043e"
+      },
+      "shared/New_CombinedEquipmentProtocol.cs": {
+        "base": "65cebda94fe3a9acabd793c03bc88cd6c242fd303f4b93984e5bcfa5e59bc1ab",
+        "compiled": "65cebda94fe3a9acabd793c03bc88cd6c242fd303f4b93984e5bcfa5e59bc1ab"
+      },
+      "shared/New_MultiPartEquipmentProtocol.cs": {
+        "base": "0a9cd204ef7384b8216d5315682426fe079fbc71b2035c1ae066963891b811af",
+        "compiled": "0a9cd204ef7384b8216d5315682426fe079fbc71b2035c1ae066963891b811af"
+      },
+      "shared/New_RebindTaskChannelOpen.cs": {
+        "base": "df9708697a45a7efbe09befc2e3aa6e9ad5a5ab75a0b75bcff52c7ebc1a78e9b",
+        "compiled": "df9708697a45a7efbe09befc2e3aa6e9ad5a5ab75a0b75bcff52c7ebc1a78e9b"
+      },
+      "shared/New_CombinedRebindReadProtocol.cs": {
+        "base": "e6816aee51003221d258f20d6a8546481dab2e51955f680ffad34868abd7c212",
+        "compiled": "e6816aee51003221d258f20d6a8546481dab2e51955f680ffad34868abd7c212"
+      },
+      "shared/New_RebindUnifiedJoin.cs": {
+        "base": "bb8449b0bdc8813aa293b6447990e2c4973fd62772b859700f1a272e0e8c17d2",
+        "compiled": "bb8449b0bdc8813aa293b6447990e2c4973fd62772b859700f1a272e0e8c17d2"
+      },
+      "config/reviewed-task-candidates/guide1267-1269-admission.v1.json": {
+        "base": "ee2e4a96a0fa0174b2afa232849cee602252f98e08c0118bdccd482283398ff5",
+        "compiled": "ee2e4a96a0fa0174b2afa232849cee602252f98e08c0118bdccd482283398ff5"
+      },
+      "server-business/Online/New_ConfiguredManualLevelWorldSave.cs": {
+        "base": "1ecf651b32c1b4647a7f72bd76235cc76114b7aa4e3d821dc969f01abe2560c8",
+        "compiled": "1ecf651b32c1b4647a7f72bd76235cc76114b7aa4e3d821dc969f01abe2560c8"
+      },
+      "server-business/Online/New_ConfiguredManualLevelCombatSession.OrdinaryPose.cs": {
+        "base": "7bcf7c53dcca87a85db268d6e8b5f6976f755c3d388010fb3683fa75b45285af",
+        "compiled": "7bcf7c53dcca87a85db268d6e8b5f6976f755c3d388010fb3683fa75b45285af"
+      },
+      "server-business/Online/New_ConfiguredManualLevelCombatSession.cs": {
+        "base": "15127aa2af03128453a60915197b836bfe87fcd45f5f6eaf17f256a2f5685af3",
+        "compiled": "15127aa2af03128453a60915197b836bfe87fcd45f5f6eaf17f256a2f5685af3"
+      },
+      "server-business/Online/New_ConfiguredWorldCatalog.cs": {
+        "base": "5719bea135deb10c5522496346b6ba9929fef1cb87863e942c3e6c9fafbcb788",
+        "compiled": "5719bea135deb10c5522496346b6ba9929fef1cb87863e942c3e6c9fafbcb788"
+      },
+      "server-business/Online/New_ConfiguredManualLevelCombatSession.Proximity.cs": {
+        "base": "70178a25c133b262dfca6273c04d56f03ae3f37e040011425b4ffcb01181bdb0",
+        "compiled": "70178a25c133b262dfca6273c04d56f03ae3f37e040011425b4ffcb01181bdb0"
+      },
+      "server-business/Online/New_ConfiguredManualLevelCombatSession.Warning.cs": {
+        "base": "2eb01500b1bddfc31988bab9021a43629dd368c6ff16c5153f75ef28df7b2b2c",
+        "compiled": "2eb01500b1bddfc31988bab9021a43629dd368c6ff16c5153f75ef28df7b2b2c"
+      },
+      "server-business/Online/ReviewedGuide1267/NewRebindGuideFrameRoute.cs": {
+        "base": "40895fafc84688b46d2192d732cf03fa6488a7f4a94e106bb27c4bebe36ea8c6",
+        "compiled": "40895fafc84688b46d2192d732cf03fa6488a7f4a94e106bb27c4bebe36ea8c6"
+      },
+      "server-business/Online/ReviewedGuide1267/NewGuide1267SourceBinding.cs": {
+        "base": "3f6da55557dfde446caa57c9854aed8fd86568429f44db2146ea4b6ff0f29830",
+        "compiled": "3f6da55557dfde446caa57c9854aed8fd86568429f44db2146ea4b6ff0f29830"
+      },
+      "server-business/Online/ReviewedGuide1267/NewRebindGuideContactService.cs": {
+        "base": "170ffe24440b318a2a766b7059bcad4dae7295d0faeb0ca5d79489d27986ff53",
+        "compiled": "170ffe24440b318a2a766b7059bcad4dae7295d0faeb0ca5d79489d27986ff53"
+      },
+      "server-business/Online/ReviewedGuide1267/NewCombinedRebindContactWorld.cs": {
+        "base": "f700272786b94a7574d76c7ad5b2839fea95e840b3197eebd58f66f05d603dc0",
+        "compiled": "f700272786b94a7574d76c7ad5b2839fea95e840b3197eebd58f66f05d603dc0"
+      },
+      "server-business/Online/SourceItems/CombinedProfileSessionIdentity.cs": {
+        "base": "76b6c992cfb3cb2d30025a9efbd01f423bf6df4ccb1d1546e04748577d64377c",
+        "compiled": "76b6c992cfb3cb2d30025a9efbd01f423bf6df4ccb1d1546e04748577d64377c"
+      },
+      "server-business/Online/SourceItems/RebindNpcCandidates.cs": {
+        "base": "b4bfdbfb1e6257801c7782dcf2338722b342379737119108d7d232fd069f6927",
+        "compiled": "b4bfdbfb1e6257801c7782dcf2338722b342379737119108d7d232fd069f6927"
+      },
+      "server-business/Online/SourceItems/CombinedEquipmentService.cs": {
+        "base": "42f89653bbeadc609659200fb2498f3a9ac7bad46bfe6a940dc6d3c0e406df08",
+        "compiled": "42f89653bbeadc609659200fb2498f3a9ac7bad46bfe6a940dc6d3c0e406df08"
+      },
+      "server-business/Online/SourceItems/CombinedMapEntrySession.cs": {
+        "base": "e67d93eb56f3c31f9197169a85029acf07d3cfbb0df0dbb1fef02a3771254016",
+        "compiled": "e67d93eb56f3c31f9197169a85029acf07d3cfbb0df0dbb1fef02a3771254016"
+      },
+      "server-business/Online/SourceItems/CombinedSelectedFrameRoute.cs": {
+        "base": "6da3a6fc64c5d997102a0b05f6423600eeb792b882870a3db082346fbf091d2e",
+        "compiled": "6da3a6fc64c5d997102a0b05f6423600eeb792b882870a3db082346fbf091d2e"
+      },
+      "server-business/Online/SourceItems/RebindUnifiedFrameRoute.cs": {
+        "base": "8de9aa3acbe34f25d164886a59fb839c4143b2bb310076fe0f404109cd107ce0",
+        "compiled": "8de9aa3acbe34f25d164886a59fb839c4143b2bb310076fe0f404109cd107ce0"
+      },
+      "server-business/Online/SourceItems/RebindLevelUpgradeService.cs": {
+        "base": "3bd216959850a10769dd483f8c679847919a6decb6f0b7ad113cf173eca49a7d",
+        "compiled": "3bd216959850a10769dd483f8c679847919a6decb6f0b7ad113cf173eca49a7d"
+      },
+      "server-business/Online/SourceItems/NewRebindUnifiedHostEntry.cs": {
+        "base": "4bc27dd85cf56bcce632edd357fe276e53badbee4f63792c661700ee1f4abbc3",
+        "compiled": "4bc27dd85cf56bcce632edd357fe276e53badbee4f63792c661700ee1f4abbc3"
+      },
+      "server-business/Online/SourceItems/RebindExecutionSessionIdentity.cs": {
+        "base": "f691a395975f8248e3a394d201a3ef95aa8d04c5ee91883256f6e295196a8466",
+        "compiled": "f691a395975f8248e3a394d201a3ef95aa8d04c5ee91883256f6e295196a8466"
+      },
+      "server-business/Online/SourceItems/RebindMobileMapSession.cs": {
+        "base": "7f1bb738f14ae40090ba13c83beceb32600145a72573c509172db85776974916",
+        "compiled": "7f1bb738f14ae40090ba13c83beceb32600145a72573c509172db85776974916"
+      },
+      "server-business/Online/SourceItems/MultiPartEquipmentService.cs": {
+        "base": "1f5b5ae5488910823d4eb8a2746d76d5739b5e4e61deeec895ca0b183da021ca",
+        "compiled": "1f5b5ae5488910823d4eb8a2746d76d5739b5e4e61deeec895ca0b183da021ca"
+      },
+      "server-business/Online/SourceItems/RebindLevelFrameHandler.cs": {
+        "base": "8abfc5ee3f9a363bd2394ba6ec1dc11c7c00618688e6ac9546d1a95c5445f139",
+        "compiled": "8abfc5ee3f9a363bd2394ba6ec1dc11c7c00618688e6ac9546d1a95c5445f139"
+      },
+      "server-business/Online/SourceItems/RebindMovementFrameRoute.cs": {
+        "base": "6e4ae59fe01407daae07455afd0aec2737e51ca1351511701cb9b556ed80d12f",
+        "compiled": "6e4ae59fe01407daae07455afd0aec2737e51ca1351511701cb9b556ed80d12f"
+      },
+      "server-business/Online/SourceItems/MultiPartEquipmentSessionFactory.cs": {
+        "base": "0b2c330677521c2bc5898c8e60ae6d0189fa732a1d7e6de13c23793a610c80d3",
+        "compiled": "0b2c330677521c2bc5898c8e60ae6d0189fa732a1d7e6de13c23793a610c80d3"
+      },
+      "server-business/Online/SourceItems/RebindMapEntrySession.cs": {
+        "base": "98cc49c84c2b009031635d3288d3cb35176aa1240c56d8a30706a6aa8c94e394",
+        "compiled": "98cc49c84c2b009031635d3288d3cb35176aa1240c56d8a30706a6aa8c94e394"
+      },
+      "server-business/Online/SourceItems/MultiPartSelectedFrameRoute.cs": {
+        "base": "7f2f0451410751e0d68e7142dbd55921cb8be84129d26e41109a065bd1909a07",
+        "compiled": "7f2f0451410751e0d68e7142dbd55921cb8be84129d26e41109a065bd1909a07"
+      },
+      "server-business/Online/CharacterDirectory/NewCombinedLobbySelection.cs": {
+        "base": "9b1d242a1c79ea90fea5a2cd0b8528bd79c365ec435ebeef9aa3cb4fe7a3e5f8",
+        "compiled": "9b1d242a1c79ea90fea5a2cd0b8528bd79c365ec435ebeef9aa3cb4fe7a3e5f8"
+      },
+      "server-business/Online/CharacterDirectory/NewOrdinaryCharacterWorldRootFactory.cs": {
+        "base": "0c565ce3a6a089d9718dcbcdae0138406cf88aa5d47733a08cbe733b3a189297",
+        "compiled": "0c565ce3a6a089d9718dcbcdae0138406cf88aa5d47733a08cbe733b3a189297"
+      },
+      "server-business/Online/CharacterDirectory/NewMultiPartCharacterWorldRootFactory.cs": {
+        "base": "52053b32c1bcedd63391ed31d3d0ec7aa48cd68d76adaa3dd4431a303691677c",
+        "compiled": "52053b32c1bcedd63391ed31d3d0ec7aa48cd68d76adaa3dd4431a303691677c"
+      },
+      "server-business/Online/CharacterDirectory/NewOrdinaryCharacterDirectory.cs": {
+        "base": "cc91b810eeee34dc0e547dbe998d4658d14cbe98c9d46fc7285b0c055e1ce2c4",
+        "compiled": "cc91b810eeee34dc0e547dbe998d4658d14cbe98c9d46fc7285b0c055e1ce2c4"
+      },
+      "server-business/Online/CharacterDirectory/NewCombinedCharacterWorldRootFactory.cs": {
+        "base": "0b03961fcb17f4596e3441cba045220666dde0b0ef5130d6b2e966c54d82cfe5",
+        "compiled": "0b03961fcb17f4596e3441cba045220666dde0b0ef5130d6b2e966c54d82cfe5"
+      },
+      "server-business/Online/CharacterDirectory/NewRebindTaskTlsSelection.cs": {
+        "base": "ae0d373bffd2223421165a1dca7eadab5c339491e4afa4ed9748a44df0e04468",
+        "compiled": "ae0d373bffd2223421165a1dca7eadab5c339491e4afa4ed9748a44df0e04468"
+      },
+      "server-business/Online/CharacterDirectory/NewRebindCharacterWorldRootFactory.cs": {
+        "base": "6f559ca4bd503e19af378c66f5c74051c0964f76852413c02c46897d78012020",
+        "compiled": "6f559ca4bd503e19af378c66f5c74051c0964f76852413c02c46897d78012020"
+      },
+      "server-business/Online/CharacterDirectory/NewMultiPartLobbySelection.cs": {
+        "base": "c2a82bfb8b272791f9fd04669ec012d8bff46bef7c8beea6f340018f96ef21ca",
+        "compiled": "c2a82bfb8b272791f9fd04669ec012d8bff46bef7c8beea6f340018f96ef21ca"
+      },
+      "server-business/Online/CharacterDirectory/NewOrdinaryCharacterSelectionAuthorization.cs": {
+        "base": "62f39d32fdbbe97ef9ffe90cd047173997a125f3944eef2e7fdf6694f3da66ff",
+        "compiled": "62f39d32fdbbe97ef9ffe90cd047173997a125f3944eef2e7fdf6694f3da66ff"
+      },
+      "server-business/GenericQuestCore/core/Contracts.cs": {
+        "base": "24d8eae8c7f38a6f044f0d59be5746e934c720c5eeb4f9d2da3ace397bc99739",
+        "compiled": "24d8eae8c7f38a6f044f0d59be5746e934c720c5eeb4f9d2da3ace397bc99739"
+      },
+      "server-business/GenericQuestCore/core/GuideOnly1267VisitRecovery.cs": {
+        "base": "f9b6ab51163c499db03b38733e9df0908e376f99b644bc51e3bf2ac5c02cab53",
+        "compiled": "f9b6ab51163c499db03b38733e9df0908e376f99b644bc51e3bf2ac5c02cab53"
+      },
+      "server-business/GenericQuestCore/core/GenericQuestCore.csproj": {
+        "base": "f5fa39a9cd916430bdc6272e9ed4630670800687f63a52163a0ca57b79112d0f",
+        "compiled": "f5fa39a9cd916430bdc6272e9ed4630670800687f63a52163a0ca57b79112d0f"
+      },
+      "server-business/GenericQuestCore/core/RootDeathCredit.cs": {
+        "base": "db5ba7cdaca1cc18826718141ee40018652b3c6a2eed7d2cb7921e95726578da",
+        "compiled": "db5ba7cdaca1cc18826718141ee40018652b3c6a2eed7d2cb7921e95726578da"
+      },
+      "server-business/GenericQuestCore/core/GuideRootRecovery.cs": {
+        "base": "f5b3811de9c325f9ce48abe9d5c430849eaf3bca1eb8e91b9540666a5439719c",
+        "compiled": "f5b3811de9c325f9ce48abe9d5c430849eaf3bca1eb8e91b9540666a5439719c"
+      },
+      "server-business/GenericQuestCore/core/KillRootRecoveryRules.cs": {
+        "base": "8330821eeb3324e69f868fd0294239459b92199c6151aeb9da855fadee1d70a8",
+        "compiled": "8330821eeb3324e69f868fd0294239459b92199c6151aeb9da855fadee1d70a8"
+      },
+      "server-business/GenericQuestCore/core/QuestEngine.cs": {
+        "base": "75b85e30f8051de35a892af4dd2a458e0f24b1e8150acc53f1006cfd4a608421",
+        "compiled": "75b85e30f8051de35a892af4dd2a458e0f24b1e8150acc53f1006cfd4a608421"
+      },
+      "server-business/GenericQuestCore/core/ReviewedGuideDeployment.cs": {
+        "base": "7c14bfccd36d70cee9f6edb1f9b63949a44a2653f027cb2cd4b15c79fb9c6332",
+        "compiled": "7c14bfccd36d70cee9f6edb1f9b63949a44a2653f027cb2cd4b15c79fb9c6332"
+      },
+      "server-business/GenericQuestCore/core/GuideVisitEngine.cs": {
+        "base": "d80d80294312f475494b063e974c937e7f955390ceb20bc41952b371b7f9979a",
+        "compiled": "d80d80294312f475494b063e974c937e7f955390ceb20bc41952b371b7f9979a"
+      },
+      "server-business/GenericQuestCore/core/Recovery.cs": {
+        "base": "cd7a5c4531611e7f3f0a4faccea7e7c1259ca555bd99e088d84a80651f5b0219",
+        "compiled": "cd7a5c4531611e7f3f0a4faccea7e7c1259ca555bd99e088d84a80651f5b0219"
+      },
+      "server-business/GenericQuestCore/core/GuideOnly1267Resume.cs": {
+        "base": "54882570fe03b80b9a6fde12bfc145f362c986fdfe1f560de0744fa42b37784f",
+        "compiled": "54882570fe03b80b9a6fde12bfc145f362c986fdfe1f560de0744fa42b37784f"
+      },
+      "server-business/GenericQuestCore/core/RootRecovery.cs": {
+        "base": "3a0624fd2bbf1c3f0d83d8768aa6aa98cf00a96e4036f5666288f89eaa86b6db",
+        "compiled": "3a0624fd2bbf1c3f0d83d8768aa6aa98cf00a96e4036f5666288f89eaa86b6db"
+      },
+      "server-business/GenericQuestCore/core/ReviewedGuide1267Admission.cs": {
+        "base": "f83907f36b97f8afa8915838f14854587b7346f584ef7608f267d60555461e8d",
+        "compiled": "f83907f36b97f8afa8915838f14854587b7346f584ef7608f267d60555461e8d"
+      },
+      "server-business/GenericQuestCore/core/GuideRootProof.cs": {
+        "base": "ec5dc1b47ee3cea6955fa77860ada66605bb0dbf4f414d73525a1cd783e95c38",
+        "compiled": "ec5dc1b47ee3cea6955fa77860ada66605bb0dbf4f414d73525a1cd783e95c38"
+      },
+      "server-business/GenericQuestCore/core/Deployment.cs": {
+        "base": "f8b0c7a2d8d5df711cd166d78e4d2174d12536e63c9c32e92f2fd79a42db251c",
+        "compiled": "f8b0c7a2d8d5df711cd166d78e4d2174d12536e63c9c32e92f2fd79a42db251c"
+      },
+      "server-business/GenericQuestCore/core/ReviewedGuideBoundResume.cs": {
+        "base": "09e7d33002dde26abd37e1a75b5d7becf5860edbe4d4283806ea92ff3bc0efc1",
+        "compiled": "09e7d33002dde26abd37e1a75b5d7becf5860edbe4d4283806ea92ff3bc0efc1"
+      },
+      "server-business/GenericQuestCore/core/GuideOnly1267AcceptRecovery.cs": {
+        "base": "24d9c565e726b1d02f9f794bf2f038be93174e218a57349978566d7ded409525",
+        "compiled": "24d9c565e726b1d02f9f794bf2f038be93174e218a57349978566d7ded409525"
+      },
+      "server-business/GenericQuestCore/core/GuideOnly1267GenesisRecovery.cs": {
+        "base": "bf2aebeab0aa1ef0e1aa080fa03b320178bad0a78a031bf365de03e66965f77d",
+        "compiled": "bf2aebeab0aa1ef0e1aa080fa03b320178bad0a78a031bf365de03e66965f77d"
+      },
+      "server-business/All31ManualLevelAggregate/config/auto_paly_levelinfo.decoded.bin": {
+        "base": "7966e93cca571e0a9601e0bf4e669813dd67a7eb2e27c0eb5bec4a2eaef415b9",
+        "compiled": "7966e93cca571e0a9601e0bf4e669813dd67a7eb2e27c0eb5bec4a2eaef415b9"
+      },
+      "server-business/All31ManualLevelAggregate/store/RootDeathHistory.cs": {
+        "base": "5327a39b5ba6dc06cb24a28d8a6f10d86efa0191ccad51e618699cd6fb0ddd1e",
+        "compiled": "5327a39b5ba6dc06cb24a28d8a6f10d86efa0191ccad51e618699cd6fb0ddd1e"
+      },
+      "server-business/All31ManualLevelAggregate/store/Contracts.cs": {
+        "base": "f9ab7fe41caca320f5d22dc7a6778bc31deb2259dd5db16be6db1f9170cf51f6",
+        "compiled": "f9ab7fe41caca320f5d22dc7a6778bc31deb2259dd5db16be6db1f9170cf51f6"
+      },
+      "server-business/All31ManualLevelAggregate/store/CombinedGuideRootJournal.cs": {
+        "base": "cc7fdfa81a20a214e0941948f657a325d160827b7d91faeb21a65972fc4201c2",
+        "compiled": "cc7fdfa81a20a214e0941948f657a325d160827b7d91faeb21a65972fc4201c2"
+      },
+      "server-business/All31ManualLevelAggregate/store/CombinedGuide1267VisitValidation.cs": {
+        "base": "aea543af49811b08bcb72aad1f351d22f9d6c1cb5037cebbf76db3a3a2ccc8a7",
+        "compiled": "aea543af49811b08bcb72aad1f351d22f9d6c1cb5037cebbf76db3a3a2ccc8a7"
+      },
+      "server-business/All31ManualLevelAggregate/store/MapPolicySet.cs": {
+        "base": "5a86190e438fcdf2292b3c8979418f3095fb68908682b465cc22acbc8450ce45",
+        "compiled": "5a86190e438fcdf2292b3c8979418f3095fb68908682b465cc22acbc8450ce45"
+      },
+      "server-business/All31ManualLevelAggregate/store/Quest1203Contracts.cs": {
+        "base": "0baaa851d5c91c47d807b6dab12cfe8857f3f64564c8424467c92848df6e0565",
+        "compiled": "0baaa851d5c91c47d807b6dab12cfe8857f3f64564c8424467c92848df6e0565"
+      },
+      "server-business/All31ManualLevelAggregate/store/All31CombatAggregate.csproj": {
+        "base": "c2a583a785e57e29d0504f656f8fa3b8447cc2e1c9638be63b0b95c9117301ad",
+        "compiled": "c2a583a785e57e29d0504f656f8fa3b8447cc2e1c9638be63b0b95c9117301ad"
+      },
+      "server-business/All31ManualLevelAggregate/store/OrdinaryGenericFreshCreation.cs": {
+        "base": "8b97163085e8e295ebdee93455fbcd87c4547e40d4e1546dcf192fbba6a584c3",
+        "compiled": "8b97163085e8e295ebdee93455fbcd87c4547e40d4e1546dcf192fbba6a584c3"
+      },
+      "server-business/All31ManualLevelAggregate/store/CombatTransactions.cs": {
+        "base": "b9dc6f716488d0f087374944ce4040fb197494ac7dfe383aea971ead8599e0da",
+        "compiled": "b9dc6f716488d0f087374944ce4040fb197494ac7dfe383aea971ead8599e0da"
+      },
+      "server-business/All31ManualLevelAggregate/store/MapJournal.cs": {
+        "base": "90dcc6ac3d449e4b939592ae806f5bd9f88d479004cf9c5e2ed4a3d5cf1707d6",
+        "compiled": "90dcc6ac3d449e4b939592ae806f5bd9f88d479004cf9c5e2ed4a3d5cf1707d6"
+      },
+      "server-business/All31ManualLevelAggregate/store/OrdinaryPlayerLife.cs": {
+        "base": "1471abea4fbbca8a4946086c0f554c6eacca972ca680b1ac7a7aadd70fb42230",
+        "compiled": "1471abea4fbbca8a4946086c0f554c6eacca972ca680b1ac7a7aadd70fb42230"
+      },
+      "server-business/All31ManualLevelAggregate/store/LevelTransactions.cs": {
+        "base": "2f5a2e42cb7e42bc08d03071f42687477b0366d5592d3f69d04a40fafe540bea",
+        "compiled": "2f5a2e42cb7e42bc08d03071f42687477b0366d5592d3f69d04a40fafe540bea"
+      },
+      "server-business/All31ManualLevelAggregate/store/GenericCareer2TestProfile.cs": {
+        "base": "0b6066e3dd58f95ed76741ed69059c49870402fe6f3a6f4157c918f580bb3516",
+        "compiled": "0b6066e3dd58f95ed76741ed69059c49870402fe6f3a6f4157c918f580bb3516"
+      },
+      "server-business/All31ManualLevelAggregate/store/Quest1201StoreView.cs": {
+        "base": "a215576d7ed3c782b553ca9b10be5722b696a6fe052ac2e86eeab823116e672b",
+        "compiled": "a215576d7ed3c782b553ca9b10be5722b696a6fe052ac2e86eeab823116e672b"
+      },
+      "server-business/All31ManualLevelAggregate/store/TrainingDamage.cs": {
+        "base": "91b17e8db964ec85cca1ec0c71c79726536cf0f47b951472841519bffd218e8d",
+        "compiled": "91b17e8db964ec85cca1ec0c71c79726536cf0f47b951472841519bffd218e8d"
+      },
+      "server-business/All31ManualLevelAggregate/store/CombinedGuideOwnerRebind.cs": {
+        "base": "5dc31d38bac1dc5f7732c63937587d078ef558f18ab189affe7ea5b23bb318b9",
+        "compiled": "5dc31d38bac1dc5f7732c63937587d078ef558f18ab189affe7ea5b23bb318b9"
+      },
+      "server-business/All31ManualLevelAggregate/store/TrainingEquipment.cs": {
+        "base": "d1afd60666bc172824de315fd69039dc30942dbbb96a801553862a579ffdab73",
+        "compiled": "d1afd60666bc172824de315fd69039dc30942dbbb96a801553862a579ffdab73"
+      },
+      "server-business/All31ManualLevelAggregate/store/FreshCombatQuestStore.cs": {
+        "base": "cb0d53983bb44bb8f5eb7ee4210b543e1f59c37213b43b38ed978fbaaffcb1fa",
+        "compiled": "cb0d53983bb44bb8f5eb7ee4210b543e1f59c37213b43b38ed978fbaaffcb1fa"
+      },
+      "server-business/All31ManualLevelAggregate/store/GenericRootTransactions.cs": {
+        "base": "49eef99edb9d0dbf1883122ec81920b88133a406f0d00a29c1dc7f94f77f41cb",
+        "compiled": "49eef99edb9d0dbf1883122ec81920b88133a406f0d00a29c1dc7f94f77f41cb"
+      },
+      "server-business/All31ManualLevelAggregate/store/OrdinaryTargetPoses.cs": {
+        "base": "ce90f43f7d3e2e22529ee7548a43357fa38e7a177a7c860c2590aa13829ee13a",
+        "compiled": "ce90f43f7d3e2e22529ee7548a43357fa38e7a177a7c860c2590aa13829ee13a"
+      },
+      "server-business/All31ManualLevelAggregate/store/Quest1203Transactions.cs": {
+        "base": "7d2d024f16ea5f357644499ede0ca64d3c211a0e11ceeda893b4a84db0f47ad6",
+        "compiled": "7d2d024f16ea5f357644499ede0ca64d3c211a0e11ceeda893b4a84db0f47ad6"
+      },
+      "server-business/All31ManualLevelAggregate/store/GsFreshBootstrapProfile.cs": {
+        "base": "e1f04f29fe71d7f46ed218f58e44dcb29d0c047a29bc386db5c9e7fc26997b32",
+        "compiled": "e1f04f29fe71d7f46ed218f58e44dcb29d0c047a29bc386db5c9e7fc26997b32"
+      },
+      "server-business/All31ManualLevelAggregate/store/CommittedHistoryReader.cs": {
+        "base": "0ebfd42f85f29b29e3fab7a73886258f35a76424730df751401f94772b2e831e",
+        "compiled": "0ebfd42f85f29b29e3fab7a73886258f35a76424730df751401f94772b2e831e"
+      },
+      "server-business/All31ManualLevelAggregate/store/MultiPartEquipment.cs": {
+        "base": "7f6ae335dd55514907970abd9dea882658da7778cda20966d3f0560a7aa4ee4f",
+        "compiled": "7f6ae335dd55514907970abd9dea882658da7778cda20966d3f0560a7aa4ee4f"
+      },
+      "server-business/All31ManualLevelAggregate/store/CombinedGuideEquipmentBootstrap.cs": {
+        "base": "5afaae8d5c6297f8a29aaafdf8ccd55bd062f72555a0240abfae60b7fef47462",
+        "compiled": "5afaae8d5c6297f8a29aaafdf8ccd55bd062f72555a0240abfae60b7fef47462"
+      },
+      "server-business/All31ManualLevelAggregate/store/Quest1202Submit.cs": {
+        "base": "7b76266282c06a48ec96c85a353226bfa30f7c193f0f694a94bf70a1e1296f73",
+        "compiled": "7b76266282c06a48ec96c85a353226bfa30f7c193f0f694a94bf70a1e1296f73"
+      },
+      "server-business/All31ManualLevelAggregate/store/GenericGuideRootTransactions.cs": {
+        "base": "2030e063b1dd9580e470bdca46d91d474da95b1fae71d5d791a60af4ba7ad402",
+        "compiled": "2030e063b1dd9580e470bdca46d91d474da95b1fae71d5d791a60af4ba7ad402"
+      },
+      "server-business/All31ManualLevelAggregate/store/StorageIdentity.cs": {
+        "base": "617277fbcc39df0d1a93a593f5d96e4c1a85b05483d0be227fa2f88eee5d22a8",
+        "compiled": "617277fbcc39df0d1a93a593f5d96e4c1a85b05483d0be227fa2f88eee5d22a8"
+      },
+      "server-business/All31ManualLevelAggregate/store/GenericTalkFamilyFreshProfile.cs": {
+        "base": "649c51c98c2e98e07aefa3a56b64e2eb705626e9eb95415f7fbcab3649fb64ac",
+        "compiled": "649c51c98c2e98e07aefa3a56b64e2eb705626e9eb95415f7fbcab3649fb64ac"
+      },
+      "tests/MultiPartStoreSchema/Store/Store.csproj": {
+        "base": "3f955cc3ee375dd7961d264705b2022cb12ba0eb68b32ea8ac2d9d6560f5b783",
+        "compiled": "3f955cc3ee375dd7961d264705b2022cb12ba0eb68b32ea8ac2d9d6560f5b783"
+      },
+      "client/UI/NewSourceTaskFormContract.cs": {
+        "base": "43dbc0743dee6c6181246f6c8cebc54e1015287a0ce3d363004e69a45c5f41cf",
+        "compiled": "43dbc0743dee6c6181246f6c8cebc54e1015287a0ce3d363004e69a45c5f41cf"
+      },
+      "client/Networking/ConnectionGracefulClose.cs": {
+        "base": "38718df238f6720416b11479c5bd5a2229652f7fa4750e98470cb20469f71f34",
+        "compiled": "38718df238f6720416b11479c5bd5a2229652f7fa4750e98470cb20469f71f34"
+      },
+      "client/Networking/GameConnection.cs": {
+        "base": "43d892a7baf3608482150ce0999badccd3df6048e83ea2cc0e041fd47313166c",
+        "compiled": "43d892a7baf3608482150ce0999badccd3df6048e83ea2cc0e041fd47313166c"
+      },
+      "client/Networking/ConnectionMultiPartFence.cs": {
+        "base": "e1877f084a771da7e60962bafd91da45b2c9d467d2ef8212e382ab6c04d13596",
+        "compiled": "e1877f084a771da7e60962bafd91da45b2c9d467d2ef8212e382ab6c04d13596"
+      },
+      "client/Networking/ConnectionReceiveDispatcher.cs": {
+        "base": "b444e3e19f64e683b6a84285ac026dbc7d7f2c73360bc926516ea7cc3e80d917",
+        "compiled": "b444e3e19f64e683b6a84285ac026dbc7d7f2c73360bc926516ea7cc3e80d917"
+      },
+      "client/Business/NewRebindTaskTlsLobbyClient.QueuedUnified.cs": {
+        "base": "17471a35e050e340f3209b58a3b57791b9f85a4940efec02a835fbd621913d80",
+        "compiled": "17471a35e050e340f3209b58a3b57791b9f85a4940efec02a835fbd621913d80"
+      },
+      "client/Business/NewRebindGuideCompletionController.cs": {
+        "base": "8a93a8d2c51a44500a3c3c7b4a9b930c57ce7806b93d88411e37822fc9f309aa",
+        "compiled": "8a93a8d2c51a44500a3c3c7b4a9b930c57ce7806b93d88411e37822fc9f309aa"
+      },
+      "client/Business/NewRebindTaskFormAdapter.cs": {
+        "base": "e3ab77b1f492a413dc9072208f307f9a72a31d8977bf6d7cd4583f93f173de1d",
+        "compiled": "e3ab77b1f492a413dc9072208f307f9a72a31d8977bf6d7cd4583f93f173de1d"
+      },
+      "client/Business/NewRebindTaskTlsLobbyClient.QueuedNpc.cs": {
+        "base": "5fb705cd8014b02bb131cd7347db694b7400881d263b5774cc7011f2fb0a3b08",
+        "compiled": "5fb705cd8014b02bb131cd7347db694b7400881d263b5774cc7011f2fb0a3b08"
+      },
+      "client/Business/NewRebindGuideSelectedClient.cs": {
+        "base": "f2569759120abefaf1b31ebe55be4648a0a24107b3f21c25e9473b247e0fd6a4",
+        "compiled": "f2569759120abefaf1b31ebe55be4648a0a24107b3f21c25e9473b247e0fd6a4"
+      },
+      "client/Business/NewRebindUnifiedSelectedClient.cs": {
+        "base": "fae3610939c2613f805bc7c2536088e3f6fa08aa68859cad61e4008165b149f5",
+        "compiled": "fae3610939c2613f805bc7c2536088e3f6fa08aa68859cad61e4008165b149f5"
+      },
+      "client/Business/NewRebindTaskSessionLifetime.Restore.cs": {
+        "base": "4503b4612dd5a804acd2948749ce42d1b7ae4c67479bd60e154a7094dbc7f32b",
+        "compiled": "4503b4612dd5a804acd2948749ce42d1b7ae4c67479bd60e154a7094dbc7f32b"
+      },
+      "client/Business/NewRebindTaskTlsLobbyClient.cs": {
+        "base": "68f29fa24f403b71b5034902ca50d883e9a0e87603237a83f9dae33f3a4bffc3",
+        "compiled": "68f29fa24f403b71b5034902ca50d883e9a0e87603237a83f9dae33f3a4bffc3"
+      },
+      "client/Business/NewRebindGuideDialogueController.cs": {
+        "base": "c954137c7706c1cd0413afbac94f534e431676c07b9f4266ac844cee501d5ce2",
+        "compiled": "c954137c7706c1cd0413afbac94f534e431676c07b9f4266ac844cee501d5ce2"
+      },
+      "client/Business/NewRebindQueuedSessionCoordinator.cs": {
+        "base": "fa21bc8f5f0df16bbc7bf086e75cb3ce0e53715e8385bfe148df54d922d38708",
+        "compiled": "2c07fb93e0f0c98117f88fc52b1eebae2e89f6914a142fa0dde948691b38be8b"
+      },
+      "client/Business/NewRebindQueuedSessionCoordinator.Approach.cs": {
+        "base": null,
+        "compiled": "818cb3f57e5424a89fab41402ba1c04ec06aa8d025bf5cd9493f2d9942527459"
+      },
+      "client/Business/NewMultiPartBagController.cs": {
+        "base": "ca5f282abf7b57f7c285a4ee6ca0748903dba3b14bc75b9553ac97d1b2654cc2",
+        "compiled": "ca5f282abf7b57f7c285a4ee6ca0748903dba3b14bc75b9553ac97d1b2654cc2"
+      },
+      "client/Business/NewRebindUnifiedSelectedClient.Level.cs": {
+        "base": "1c9ca1f3f9cee0d9594f64d3dbd7f1a0d2b8b34bfa3a7a4d13051368d1e58c39",
+        "compiled": "1c9ca1f3f9cee0d9594f64d3dbd7f1a0d2b8b34bfa3a7a4d13051368d1e58c39"
+      },
+      "client/Business/NewRebindTaskTlsLobbyClient.QueuedGuide.cs": {
+        "base": "aeb9fc7c030d7ffe11c40971f3364e54db1e37c04fd055bd5ccb011541012c17",
+        "compiled": "aeb9fc7c030d7ffe11c40971f3364e54db1e37c04fd055bd5ccb011541012c17"
+      },
+      "client/Business/INewRebindTaskPresentation.cs": {
+        "base": "dc63b87a276183b207a1675f4f5cd0c42a5214a2900e247f53a90b4b196d02cf",
+        "compiled": "dc63b87a276183b207a1675f4f5cd0c42a5214a2900e247f53a90b4b196d02cf"
+      },
+      "client/Business/NewRebindTaskSessionLifetime.cs": {
+        "base": "8bff1e894da9f2553d11e4be8709ad8a238afa5b4dadc35ad652f6a5b15f7773",
+        "compiled": "cc4f63de81bfcd2bfc29410ecf24060d8100316b7358774843722c8c02204996"
+      },
+      "client/Business/NewMultiPartSelectedClient.cs": {
+        "base": "cbef8c5a1ce4d86eb71c2c34480fd28a5c0a58af21778d4b9bcf1d7d43e47540",
+        "compiled": "cbef8c5a1ce4d86eb71c2c34480fd28a5c0a58af21778d4b9bcf1d7d43e47540"
+      },
+      "client/Business/NewRebindQueuedGuideExchange.cs": {
+        "base": "1acde3211fa5d3c110cbf383a1e29c3154226815994ed257a145d515c2c731fc",
+        "compiled": "1acde3211fa5d3c110cbf383a1e29c3154226815994ed257a145d515c2c731fc"
+      }
+    },
+    "shared": {
+      "path": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/map-options-union/build/Jianxia2.Shared/bin/Debug/net8.0/Jianxia2.Shared.dll",
+      "sha256": "ba093232b3f5a71df671d9f96d8e4ecc23b254cdbc748f3baca3f6a1842961e6"
+    },
+    "files": {
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/prefix.txt": "739e848f02e0507cafe1016867d14af924137d21eb9ef97852bb78e1127b072d",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/Test.csproj": "b280bea128f130d19c1b1eb9713b35970f3a436f7b8565d4d76bbe560d4080bb",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/suffix.txt": "e1150b316501eb2460bb532fba999e57ad635c91d20dc32f6206deb391927a00",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/OutPaths.props": "eabe5947a535db927febf3250d60247b2916f755aeed69791976ae886cad2f56",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/Body.cs.txt": "2aa497590d0ea0c8dafab736b3b3ceb4ece5b2d6b28fd9ecff9960a06509592e",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/Program.cs": "cccec7eaf6d9b084836c8c3e3b1657d58c4b59f10917261fa16501219d4f2a05",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/owner_run.py": "0533ad17a9efb80ffb1464521a4ccb4970feb0c0713887e2af667f9d65510b8b",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_RebindTaskSessionIntent.cs": "389cd4b3127a81a1621094070867c94d0752fc7749f5122d63f863377ca3dea9",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_RebindGuideProtocol.cs": "a1411585fac1b048646deff4c68be74ff02b0ed4e0359f28664abf74e1b9d6d4",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_RebindNpcCandidates.cs": "16a8372d6275532876beea986527d8409dcd9283f0e599b94055ef06be8391d2",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_MultiPartSelectionJoin.cs": "7a24721737b3d224cad4e717a6dc9f4338387040a8a06f789ed18aefb0fa8ac2",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_MultiPartEquipmentReply.cs": "a50842140bf341edf19349c9a631617a8bf34f09ea34e35669478b5cba0225d8",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_RebindLevelProtocol.cs": "70433904529eb8b7bf377de06f76b4704c4ed592d2ef763bf364970dcc4f4b93",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_CombinedRebindLoginProtocol.cs": "1e11a53b9264f82ae66ec8388934db2179bffcea5e7737cc29f519c7a8c7e49b",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_CombinedEquipmentTransport.cs": "13ab579f98802ee2d7680c806e9e10a12403b4d110438b51ae532c6fa623f948",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_RebindTaskMapJoin.cs": "97ea55469742b80034fce960a6c99bec7f61b8521fe3cabf5ea2e2fbed370700",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_RebindMovementProtocol.cs": "a0b1fb79ae41c71933cc3e399b69242dcf1c2e80e1c5117a9a82e9f0b9b21e49",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_CombinedEquipmentSource.cs": "49562aa80258c67dd46c7901000ad62509aeaad22176a2ec55330aa822ffeed7",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_MultiPartEquipmentTransport.cs": "3ddfddc0870381bb5ed398fa7fa0e05298dc3a21056ff44acbf8ad149d6b0ce4",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_CombinedSelectionJoin.cs": "3bd8a1a8be73404286ff2f9f85ea9d46568837ed1f181659bedae131d23bbb13",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_CombinedEquipmentReply.cs": "7c363a6e7a6c4e784936f9066888cce9f82540e35e159f1adb64a66e6cf8043e",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_CombinedEquipmentProtocol.cs": "65cebda94fe3a9acabd793c03bc88cd6c242fd303f4b93984e5bcfa5e59bc1ab",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_MultiPartEquipmentProtocol.cs": "0a9cd204ef7384b8216d5315682426fe079fbc71b2035c1ae066963891b811af",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_RebindTaskChannelOpen.cs": "df9708697a45a7efbe09befc2e3aa6e9ad5a5ab75a0b75bcff52c7ebc1a78e9b",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_CombinedRebindReadProtocol.cs": "e6816aee51003221d258f20d6a8546481dab2e51955f680ffad34868abd7c212",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/shared/New_RebindUnifiedJoin.cs": "bb8449b0bdc8813aa293b6447990e2c4973fd62772b859700f1a272e0e8c17d2",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/config/reviewed-task-candidates/guide1267-1269-admission.v1.json": "ee2e4a96a0fa0174b2afa232849cee602252f98e08c0118bdccd482283398ff5",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/New_ConfiguredManualLevelWorldSave.cs": "1ecf651b32c1b4647a7f72bd76235cc76114b7aa4e3d821dc969f01abe2560c8",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/New_ConfiguredManualLevelCombatSession.OrdinaryPose.cs": "7bcf7c53dcca87a85db268d6e8b5f6976f755c3d388010fb3683fa75b45285af",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/New_ConfiguredManualLevelCombatSession.cs": "15127aa2af03128453a60915197b836bfe87fcd45f5f6eaf17f256a2f5685af3",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/New_ConfiguredWorldCatalog.cs": "5719bea135deb10c5522496346b6ba9929fef1cb87863e942c3e6c9fafbcb788",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/New_ConfiguredManualLevelCombatSession.Proximity.cs": "70178a25c133b262dfca6273c04d56f03ae3f37e040011425b4ffcb01181bdb0",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/New_ConfiguredManualLevelCombatSession.Warning.cs": "2eb01500b1bddfc31988bab9021a43629dd368c6ff16c5153f75ef28df7b2b2c",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/ReviewedGuide1267/NewRebindGuideFrameRoute.cs": "40895fafc84688b46d2192d732cf03fa6488a7f4a94e106bb27c4bebe36ea8c6",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/ReviewedGuide1267/NewGuide1267SourceBinding.cs": "3f6da55557dfde446caa57c9854aed8fd86568429f44db2146ea4b6ff0f29830",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/ReviewedGuide1267/NewRebindGuideContactService.cs": "170ffe24440b318a2a766b7059bcad4dae7295d0faeb0ca5d79489d27986ff53",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/ReviewedGuide1267/NewCombinedRebindContactWorld.cs": "f700272786b94a7574d76c7ad5b2839fea95e840b3197eebd58f66f05d603dc0",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/SourceItems/CombinedProfileSessionIdentity.cs": "76b6c992cfb3cb2d30025a9efbd01f423bf6df4ccb1d1546e04748577d64377c",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/SourceItems/RebindNpcCandidates.cs": "b4bfdbfb1e6257801c7782dcf2338722b342379737119108d7d232fd069f6927",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/SourceItems/CombinedEquipmentService.cs": "42f89653bbeadc609659200fb2498f3a9ac7bad46bfe6a940dc6d3c0e406df08",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/SourceItems/CombinedMapEntrySession.cs": "e67d93eb56f3c31f9197169a85029acf07d3cfbb0df0dbb1fef02a3771254016",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/SourceItems/CombinedSelectedFrameRoute.cs": "6da3a6fc64c5d997102a0b05f6423600eeb792b882870a3db082346fbf091d2e",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/SourceItems/RebindUnifiedFrameRoute.cs": "8de9aa3acbe34f25d164886a59fb839c4143b2bb310076fe0f404109cd107ce0",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/SourceItems/RebindLevelUpgradeService.cs": "3bd216959850a10769dd483f8c679847919a6decb6f0b7ad113cf173eca49a7d",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/SourceItems/NewRebindUnifiedHostEntry.cs": "4bc27dd85cf56bcce632edd357fe276e53badbee4f63792c661700ee1f4abbc3",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/SourceItems/RebindExecutionSessionIdentity.cs": "f691a395975f8248e3a394d201a3ef95aa8d04c5ee91883256f6e295196a8466",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/SourceItems/RebindMobileMapSession.cs": "7f1bb738f14ae40090ba13c83beceb32600145a72573c509172db85776974916",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/SourceItems/MultiPartEquipmentService.cs": "1f5b5ae5488910823d4eb8a2746d76d5739b5e4e61deeec895ca0b183da021ca",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/SourceItems/RebindLevelFrameHandler.cs": "8abfc5ee3f9a363bd2394ba6ec1dc11c7c00618688e6ac9546d1a95c5445f139",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/SourceItems/RebindMovementFrameRoute.cs": "6e4ae59fe01407daae07455afd0aec2737e51ca1351511701cb9b556ed80d12f",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/SourceItems/MultiPartEquipmentSessionFactory.cs": "0b2c330677521c2bc5898c8e60ae6d0189fa732a1d7e6de13c23793a610c80d3",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/SourceItems/RebindMapEntrySession.cs": "98cc49c84c2b009031635d3288d3cb35176aa1240c56d8a30706a6aa8c94e394",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/SourceItems/MultiPartSelectedFrameRoute.cs": "7f2f0451410751e0d68e7142dbd55921cb8be84129d26e41109a065bd1909a07",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/CharacterDirectory/NewCombinedLobbySelection.cs": "9b1d242a1c79ea90fea5a2cd0b8528bd79c365ec435ebeef9aa3cb4fe7a3e5f8",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/CharacterDirectory/NewOrdinaryCharacterWorldRootFactory.cs": "0c565ce3a6a089d9718dcbcdae0138406cf88aa5d47733a08cbe733b3a189297",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/CharacterDirectory/NewMultiPartCharacterWorldRootFactory.cs": "52053b32c1bcedd63391ed31d3d0ec7aa48cd68d76adaa3dd4431a303691677c",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/CharacterDirectory/NewOrdinaryCharacterDirectory.cs": "cc91b810eeee34dc0e547dbe998d4658d14cbe98c9d46fc7285b0c055e1ce2c4",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/CharacterDirectory/NewCombinedCharacterWorldRootFactory.cs": "0b03961fcb17f4596e3441cba045220666dde0b0ef5130d6b2e966c54d82cfe5",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/CharacterDirectory/NewRebindTaskTlsSelection.cs": "ae0d373bffd2223421165a1dca7eadab5c339491e4afa4ed9748a44df0e04468",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/CharacterDirectory/NewRebindCharacterWorldRootFactory.cs": "6f559ca4bd503e19af378c66f5c74051c0964f76852413c02c46897d78012020",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/CharacterDirectory/NewMultiPartLobbySelection.cs": "c2a82bfb8b272791f9fd04669ec012d8bff46bef7c8beea6f340018f96ef21ca",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/Online/CharacterDirectory/NewOrdinaryCharacterSelectionAuthorization.cs": "62f39d32fdbbe97ef9ffe90cd047173997a125f3944eef2e7fdf6694f3da66ff",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/GenericQuestCore/core/Contracts.cs": "24d8eae8c7f38a6f044f0d59be5746e934c720c5eeb4f9d2da3ace397bc99739",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/GenericQuestCore/core/GuideOnly1267VisitRecovery.cs": "f9b6ab51163c499db03b38733e9df0908e376f99b644bc51e3bf2ac5c02cab53",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/GenericQuestCore/core/GenericQuestCore.csproj": "f5fa39a9cd916430bdc6272e9ed4630670800687f63a52163a0ca57b79112d0f",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/GenericQuestCore/core/RootDeathCredit.cs": "db5ba7cdaca1cc18826718141ee40018652b3c6a2eed7d2cb7921e95726578da",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/GenericQuestCore/core/GuideRootRecovery.cs": "f5b3811de9c325f9ce48abe9d5c430849eaf3bca1eb8e91b9540666a5439719c",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/GenericQuestCore/core/KillRootRecoveryRules.cs": "8330821eeb3324e69f868fd0294239459b92199c6151aeb9da855fadee1d70a8",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/GenericQuestCore/core/QuestEngine.cs": "75b85e30f8051de35a892af4dd2a458e0f24b1e8150acc53f1006cfd4a608421",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/GenericQuestCore/core/ReviewedGuideDeployment.cs": "7c14bfccd36d70cee9f6edb1f9b63949a44a2653f027cb2cd4b15c79fb9c6332",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/GenericQuestCore/core/GuideVisitEngine.cs": "d80d80294312f475494b063e974c937e7f955390ceb20bc41952b371b7f9979a",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/GenericQuestCore/core/Recovery.cs": "cd7a5c4531611e7f3f0a4faccea7e7c1259ca555bd99e088d84a80651f5b0219",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/GenericQuestCore/core/GuideOnly1267Resume.cs": "54882570fe03b80b9a6fde12bfc145f362c986fdfe1f560de0744fa42b37784f",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/GenericQuestCore/core/RootRecovery.cs": "3a0624fd2bbf1c3f0d83d8768aa6aa98cf00a96e4036f5666288f89eaa86b6db",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/GenericQuestCore/core/ReviewedGuide1267Admission.cs": "f83907f36b97f8afa8915838f14854587b7346f584ef7608f267d60555461e8d",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/GenericQuestCore/core/GuideRootProof.cs": "ec5dc1b47ee3cea6955fa77860ada66605bb0dbf4f414d73525a1cd783e95c38",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/GenericQuestCore/core/Deployment.cs": "f8b0c7a2d8d5df711cd166d78e4d2174d12536e63c9c32e92f2fd79a42db251c",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/GenericQuestCore/core/ReviewedGuideBoundResume.cs": "09e7d33002dde26abd37e1a75b5d7becf5860edbe4d4283806ea92ff3bc0efc1",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/GenericQuestCore/core/GuideOnly1267AcceptRecovery.cs": "24d9c565e726b1d02f9f794bf2f038be93174e218a57349978566d7ded409525",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/GenericQuestCore/core/GuideOnly1267GenesisRecovery.cs": "bf2aebeab0aa1ef0e1aa080fa03b320178bad0a78a031bf365de03e66965f77d",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/All31ManualLevelAggregate/config/auto_paly_levelinfo.decoded.bin": "7966e93cca571e0a9601e0bf4e669813dd67a7eb2e27c0eb5bec4a2eaef415b9",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/All31ManualLevelAggregate/store/RootDeathHistory.cs": "5327a39b5ba6dc06cb24a28d8a6f10d86efa0191ccad51e618699cd6fb0ddd1e",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/All31ManualLevelAggregate/store/Contracts.cs": "f9ab7fe41caca320f5d22dc7a6778bc31deb2259dd5db16be6db1f9170cf51f6",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/All31ManualLevelAggregate/store/CombinedGuideRootJournal.cs": "cc7fdfa81a20a214e0941948f657a325d160827b7d91faeb21a65972fc4201c2",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/All31ManualLevelAggregate/store/CombinedGuide1267VisitValidation.cs": "aea543af49811b08bcb72aad1f351d22f9d6c1cb5037cebbf76db3a3a2ccc8a7",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/All31ManualLevelAggregate/store/MapPolicySet.cs": "5a86190e438fcdf2292b3c8979418f3095fb68908682b465cc22acbc8450ce45",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/All31ManualLevelAggregate/store/Quest1203Contracts.cs": "0baaa851d5c91c47d807b6dab12cfe8857f3f64564c8424467c92848df6e0565",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/All31ManualLevelAggregate/store/All31CombatAggregate.csproj": "c2a583a785e57e29d0504f656f8fa3b8447cc2e1c9638be63b0b95c9117301ad",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/All31ManualLevelAggregate/store/OrdinaryGenericFreshCreation.cs": "8b97163085e8e295ebdee93455fbcd87c4547e40d4e1546dcf192fbba6a584c3",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/All31ManualLevelAggregate/store/CombatTransactions.cs": "b9dc6f716488d0f087374944ce4040fb197494ac7dfe383aea971ead8599e0da",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/All31ManualLevelAggregate/store/MapJournal.cs": "90dcc6ac3d449e4b939592ae806f5bd9f88d479004cf9c5e2ed4a3d5cf1707d6",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/All31ManualLevelAggregate/store/OrdinaryPlayerLife.cs": "1471abea4fbbca8a4946086c0f554c6eacca972ca680b1ac7a7aadd70fb42230",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/All31ManualLevelAggregate/store/LevelTransactions.cs": "2f5a2e42cb7e42bc08d03071f42687477b0366d5592d3f69d04a40fafe540bea",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/All31ManualLevelAggregate/store/GenericCareer2TestProfile.cs": "0b6066e3dd58f95ed76741ed69059c49870402fe6f3a6f4157c918f580bb3516",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/All31ManualLevelAggregate/store/Quest1201StoreView.cs": "a215576d7ed3c782b553ca9b10be5722b696a6fe052ac2e86eeab823116e672b",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/All31ManualLevelAggregate/store/TrainingDamage.cs": "91b17e8db964ec85cca1ec0c71c79726536cf0f47b951472841519bffd218e8d",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/All31ManualLevelAggregate/store/CombinedGuideOwnerRebind.cs": "5dc31d38bac1dc5f7732c63937587d078ef558f18ab189affe7ea5b23bb318b9",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/All31ManualLevelAggregate/store/TrainingEquipment.cs": "d1afd60666bc172824de315fd69039dc30942dbbb96a801553862a579ffdab73",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/All31ManualLevelAggregate/store/FreshCombatQuestStore.cs": "cb0d53983bb44bb8f5eb7ee4210b543e1f59c37213b43b38ed978fbaaffcb1fa",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/All31ManualLevelAggregate/store/GenericRootTransactions.cs": "49eef99edb9d0dbf1883122ec81920b88133a406f0d00a29c1dc7f94f77f41cb",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/All31ManualLevelAggregate/store/OrdinaryTargetPoses.cs": "ce90f43f7d3e2e22529ee7548a43357fa38e7a177a7c860c2590aa13829ee13a",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/All31ManualLevelAggregate/store/Quest1203Transactions.cs": "7d2d024f16ea5f357644499ede0ca64d3c211a0e11ceeda893b4a84db0f47ad6",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/All31ManualLevelAggregate/store/GsFreshBootstrapProfile.cs": "e1f04f29fe71d7f46ed218f58e44dcb29d0c047a29bc386db5c9e7fc26997b32",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/All31ManualLevelAggregate/store/CommittedHistoryReader.cs": "0ebfd42f85f29b29e3fab7a73886258f35a76424730df751401f94772b2e831e",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/All31ManualLevelAggregate/store/MultiPartEquipment.cs": "7f6ae335dd55514907970abd9dea882658da7778cda20966d3f0560a7aa4ee4f",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/All31ManualLevelAggregate/store/CombinedGuideEquipmentBootstrap.cs": "5afaae8d5c6297f8a29aaafdf8ccd55bd062f72555a0240abfae60b7fef47462",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/All31ManualLevelAggregate/store/Quest1202Submit.cs": "7b76266282c06a48ec96c85a353226bfa30f7c193f0f694a94bf70a1e1296f73",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/All31ManualLevelAggregate/store/GenericGuideRootTransactions.cs": "2030e063b1dd9580e470bdca46d91d474da95b1fae71d5d791a60af4ba7ad402",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/All31ManualLevelAggregate/store/StorageIdentity.cs": "617277fbcc39df0d1a93a593f5d96e4c1a85b05483d0be227fa2f88eee5d22a8",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/server-business/All31ManualLevelAggregate/store/GenericTalkFamilyFreshProfile.cs": "649c51c98c2e98e07aefa3a56b64e2eb705626e9eb95415f7fbcab3649fb64ac",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/tests/MultiPartStoreSchema/Store/Store.csproj": "3f955cc3ee375dd7961d264705b2022cb12ba0eb68b32ea8ac2d9d6560f5b783",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/UI/NewSourceTaskFormContract.cs": "43dbc0743dee6c6181246f6c8cebc54e1015287a0ce3d363004e69a45c5f41cf",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Networking/ConnectionGracefulClose.cs": "38718df238f6720416b11479c5bd5a2229652f7fa4750e98470cb20469f71f34",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Networking/GameConnection.cs": "43d892a7baf3608482150ce0999badccd3df6048e83ea2cc0e041fd47313166c",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Networking/ConnectionMultiPartFence.cs": "e1877f084a771da7e60962bafd91da45b2c9d467d2ef8212e382ab6c04d13596",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Networking/ConnectionReceiveDispatcher.cs": "b444e3e19f64e683b6a84285ac026dbc7d7f2c73360bc926516ea7cc3e80d917",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewRebindTaskTlsLobbyClient.QueuedUnified.cs": "17471a35e050e340f3209b58a3b57791b9f85a4940efec02a835fbd621913d80",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewRebindGuideCompletionController.cs": "8a93a8d2c51a44500a3c3c7b4a9b930c57ce7806b93d88411e37822fc9f309aa",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewRebindTaskFormAdapter.cs": "e3ab77b1f492a413dc9072208f307f9a72a31d8977bf6d7cd4583f93f173de1d",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewRebindTaskTlsLobbyClient.QueuedNpc.cs": "5fb705cd8014b02bb131cd7347db694b7400881d263b5774cc7011f2fb0a3b08",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewRebindGuideSelectedClient.cs": "f2569759120abefaf1b31ebe55be4648a0a24107b3f21c25e9473b247e0fd6a4",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewRebindUnifiedSelectedClient.cs": "fae3610939c2613f805bc7c2536088e3f6fa08aa68859cad61e4008165b149f5",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewRebindTaskSessionLifetime.Restore.cs": "4503b4612dd5a804acd2948749ce42d1b7ae4c67479bd60e154a7094dbc7f32b",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewRebindTaskTlsLobbyClient.cs": "68f29fa24f403b71b5034902ca50d883e9a0e87603237a83f9dae33f3a4bffc3",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewRebindGuideDialogueController.cs": "c954137c7706c1cd0413afbac94f534e431676c07b9f4266ac844cee501d5ce2",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewRebindQueuedSessionCoordinator.cs": "2c07fb93e0f0c98117f88fc52b1eebae2e89f6914a142fa0dde948691b38be8b",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewMultiPartBagController.cs": "ca5f282abf7b57f7c285a4ee6ca0748903dba3b14bc75b9553ac97d1b2654cc2",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewRebindUnifiedSelectedClient.Level.cs": "1c9ca1f3f9cee0d9594f64d3dbd7f1a0d2b8b34bfa3a7a4d13051368d1e58c39",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewRebindTaskTlsLobbyClient.QueuedGuide.cs": "aeb9fc7c030d7ffe11c40971f3364e54db1e37c04fd055bd5ccb011541012c17",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/INewRebindTaskPresentation.cs": "dc63b87a276183b207a1675f4f5cd0c42a5214a2900e247f53a90b4b196d02cf",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewRebindTaskSessionLifetime.cs": "cc4f63de81bfcd2bfc29410ecf24060d8100316b7358774843722c8c02204996",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewMultiPartSelectedClient.cs": "cbef8c5a1ce4d86eb71c2c34480fd28a5c0a58af21778d4b9bcf1d7d43e47540",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewRebindQueuedGuideExchange.cs": "1acde3211fa5d3c110cbf383a1e29c3154226815994ed257a145d515c2c731fc",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/source/client/Business/NewRebindQueuedSessionCoordinator.Approach.cs": "818cb3f57e5424a89fab41402ba1c04ec06aa8d025bf5cd9493f2d9942527459"
+    },
+    "deps": {
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/QuestStoreDurability.dll": "6567ab78d46a76383feddbd0104daf52eb966cf54ecd444c8400c20d8bb1f738",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.RegionTopology.dll": "01a85efc2686d8276aeeb5a53d413686569fd151f40bf23059c23dde183f113e",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.IndexedAttributeHelpers.dll": "17992729a8a1045fa2fde4864ecbe6dd3b32bd20159ead3061e6e1adb27f4e16",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/QuestAuthority.dll": "2d8099aab018d6ffc14699335a8b828606d3c34eea60ad5f997744de44ff581b",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Jianxia2.MobileWorldRegions.dll": "155fd53b9ca64f6396acc537ef8fb2807c8ad729b6324664dd5652f8c20ca2d8",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.InplaceAttributeCallers.dll": "3c1e6a7f232df4c4a0ded4d07cd498b369455ea6d44491cc8eae5ccf06c0f0a5",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.RegionReceivers.dll": "dfa1b4301770c72ce84098b9be0ff4599f48283f1c9b0c6f41e11ed6ccde5a32",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.IntrusiveLists.dll": "80e95255e36f818fc9b148e1228a6332b8944ca85e492eefe8337da738079251",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/All31MonsterRegistry.dll": "f7438378b042c24a4fe80689140d128e950cd491c09d5fae3e5497d2dbb2c1e8",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.EventCenterStatistics.dll": "820bcc3301a693e1b03683ffc86286a94049dfc424871a8a16890bf3e0a7c8a4",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.MovementOccupancy.dll": "3df2449f9bd371580766566f4499a55a246af411a171882a14281c90e3d5b62f",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.ScalarPairAttributeHelpers.dll": "02fe1359e2dfce3f78a277336ec7ac96b0e8cc68f5f14f988c84a92892adfa16",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerBaseRecordSource.dll": "7e2d3cf8a1e94289329aa5013e54b2efb45bbd5a0ddb5a24bca50f93b3019aaa",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/New.GsSourceSpawnCatalog.dll": "87f139e0066c2118a82b564757f175954954aaeb791e15e25308641fa48749ee",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.NpcLateChildren.dll": "8746811f406b35bcaa037c810e374af525dacb11cecfd0fa814c7016c1404a7f",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/CombatQuestAggregate1203.dll": "10a92c83c8d7f7cf7323b89ce9ab9848dcd46b5da46aad407adc843df13d768b",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.SendBuffer.dll": "70d79ff5cbef868ebd37d7608fca8afb488ef6a62177e3394fe5940741dc41f9",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.NpcFreshConstruction.dll": "6dcb1eac6be71eb213d388b62ea0423e594cf38ef45cce0304758fd9e81f80b4",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.ActiveEnemySearch.dll": "6e0da521241e0f955b911267b68fdb4f45cdbbbbea9edda2ea306fb2303f6fb8",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.Slot9AttributeCaller.dll": "72d7f47ade86c42417a118c3119f44f536076edaaaf436f8dc9cde830a39893e",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.AttributePackets.dll": "cb8caf3920b94b1a35706d88ff9a1643bed47ae832cd597c61dad643184b846c",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.SourceFrameClock.dll": "c29f25b30da7386fda2bd68232246ea37df478e30832a16356811f588628b0e9",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.WalkDispatch.dll": "973388bdd3623801b78b66fb66208221fdaafa8fc31e7d19b80e9a7c2a660a2d",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/CombatQuestAggregate.dll": "234afeefdc341a97ab4916f23d8faa7a6d92f148103af782b1c30fb3d5172cc3",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.WorldSetTime24.dll": "14aaa740ed43065f0597b0cca79e873e2af30732f55b9a768d0e82099cbfd6f1",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.AllocationArithmetic.dll": "c5ca4c2dad25ad346f7b66b38cb8a6e9b38cbdbb968726e714aa7784475cd2f9",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.RelationVectorBinding.dll": "cba16bf29e1a93757798b5b57e307c31f9315b9f1a6ca29b6d0a5bfcec1678f8",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.MovementProbe.dll": "198b7f0ab41121a9b18ea4ca10fe0a64a57f4445c58d8ced9111ea58c0a89935",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Recovered.GsConfiguration.dll": "52db11e182104e0b11539c06181c377206842069616ee8944e1951a116da2d3a",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerLocalQueueConsumer.dll": "537873597b0813389880a634bbd5bca9b4c8b230766966a7891c256eb075e7fc",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.CharacterConstruction.dll": "b45fce95944bb9c21b227293ea08af26b4abb5792ba99fd6263006af0861de57",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.MobileRegionSampling.dll": "ec02eb649e22e1be5cb38b6b9dbf3ea495e82d0f039e41a01f4977ed770ca331",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/NewManualLevelLedger.dll": "fe8bbd86addd4286cca835a9cd3014c4095b3ab7b525ee3710c23e1873fe1e62",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Recovered.SystemTimeTask.dll": "d156ac8fd86b8455e66b0fc2aff2549d99a9580069daba15d74eed4d0a4afc49",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.CheckerDrain.dll": "175a9e7456f41ce425596fb9f53943412168d6190eed2099fc713d9a2ab32ee5",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/MobileAttributeProtocol.dll": "bc1b8b329fa20f4442edfeae564f5bbda10b931ce9f5b8c3e69db54bfa8f8126",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.Slot0AttributeCaller.dll": "63e6162abf1a4e032b27bbe83895cbbc4447c95761b37e86384455732809d5a2",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Recovered.GsPak.dll": "cbbd85b86bf854635f33424c156b522dd0a364ebc4bda0248e62db87bde1769d",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GuideAuthority1203.dll": "ebb03d65e83deee5f7bf5cbf05b723f1e5bd210fd77f7872c0a6c375dd47fa99",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/MobileWorldProtocol.dll": "6034ed8f5ba9f18f3b95a47d51a0f803e9f0b7443ec4a8b728c4bd05ff2cd9d2",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.NpcConstructionPrerequisites.dll": "027c16deefd0a4d2047a4f39ee93ea3fa90789a5114f8516b6adf0e9ee62acf6",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.ActiveAiOwnership.dll": "1e1c791e272c7bd173194185cd39ec53c42e87d63b6349b10a8de4b1c978e6d9",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.Lifecycle.dll": "c8a69a936e7ffb62971cfa52053cc8b31f4bcebede1dd4c6eb7e060c600d7659",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerBaseAttributes.dll": "52676cda53cf2d5428086ae3a292f7035d210198315fa3045b981f6959a390dd",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.AttributeConstruction.dll": "15efac5a9ecef7b8a138d7030ec7a4c56bfca1c89dc83e37d27a3a24a81e54cd",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.ActorInitialization.dll": "e506269f6c044fbdf1aa65dd22c2ba5b1467db8063720a9a0784216111a9ce17",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerPreCheckerLeaves.dll": "9e22f0137bf05dff361c7014c8db20382839589d27d2df228df009be87ed066e",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Recovered.GsFiles.dll": "238b134da1a36910384e5bf4f457c34f23f4f3cf4667aeff2b2943487b7e1081",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Quest1201FrozenModel.dll": "ffaa96d29534d04e8871e75769041be6d953c4b4c2ca90f43ec9f237148d6f41",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Jianxia2.MobileSourceMovementOrder.dll": "85dbe6d9c141a84e62e591993ba06716fefcf65ab5fcb0b587bdbb0daa4a558b",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Admission1228.dll": "d01c2c85af022f316ee71484e20d051bbefe515681315a2464b6b493642868a0",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Recovered.GsWorldSlotAllocation.dll": "80da96fa7db373da68eeb1b9c9f1f54bf8a01d89722848554664010d669c613f",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/WorldCombatCore.dll": "64953353d8eb86b6994de9f83193b723f3a6185ccebbaa3f49193428c2717175",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Jianxia2.SourceMapDefinitions.dll": "e781a052d380023664cf19ab977bfca4cadb75656c3fb49a47be1853b28ed8df",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.CheckerRouting.dll": "afb3580d5761cc348a7b033a46595812a301027b98eb788be5e59087820281d2",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.dll": "85bdfa6e9d38354dd7cdcfceb67e393e5b064827ad283d291fde562e76b5e0fe",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.WalkStep.dll": "3a4ded3544169ecf06dce067a563ac2ae5f35fe982c4ff9034ac2bb8ba161930",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Recovered.GsRegionGrid.dll": "893d63ccbf2ce10d00073ab0a2d604990acb978fecb8c3d111807089514f80d1",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Jianxia2.MobileMetric.dll": "a5aaa61c0ff17b9e7f2739755aa81da218411297605f3a3271ba823248ab6add",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.HeartbeatMaintenance.dll": "76ebb548140afd9e45fe9bd30cb930f0fc7a6a68440af162b2599e45e46d9d35",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.NativeSkill701.dll": "bef7cf9cab3ca35863fe3a6918e91de58da10a661d2898def5a2e9b2664be4b1",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.NpcChild1240.dll": "40f3814e62b02085a5e9e269ec04bc4c9eca3c6868f0c3e466275649aaebd896",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerCallbackBinding.dll": "531f2db4bf97b7007fc16d67564e05c69d844c8c940e752bae7b216235436add",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.PassiveRegeneration1228.dll": "0d0f1fcb4e7aad387bc1684d34ff199511d3c9e4ff2fc4f069d0fed5343c18e9",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Recovered.GsMaps.dll": "4a2105ca80464d62bbbdb311d4dbd1deff9e335ed2ff251b686230e9ea8e4643",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.SourceLoop.dll": "1ca371aa9e1bce21dc55be72ddad745feb0efc926167bd7cd5dee27e18a9447a",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Jianxia2.BusinessScripts.dll": "3f8dd6ad9b68bfe7da8c85c2ecd675592b272e432c3a2c6e8ab55cc72da97481",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerZeroAttackSource.dll": "ce08a7503a68e45d28f26733363f4ce3e5bd116b668dfce67ad229abf5dbe108",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.ActorSubobjects.dll": "1f5fe4f378423e6bbca7c687e950f37b4cc199a5ab70c7066def1eb93fb7b86b",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.EquipmentAttackSource.dll": "f9f519d1c46fc60c4f744f844201796a59735f309251cbb44473d2c6dd550d74",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.Ef8ManagedStorage.dll": "04b3777077c116f9e1452fe3a3b1a9adbc91c36ff55293327b6add3b84a2bced",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.NpcChild1388.dll": "dfb10e7c8c90cfd9c9f94d4fc6c91853ea521a1f442cccc11cd08a041dd314e2",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.CheckerComposition.dll": "cf2e93eb6aa01786a2b9df413def54b2a78b5ff85c0034694cdcdb36e79c9cb9",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/All31CombatAggregate.dll": "00559da47d8c88b161473c0a15b705fb9967ab975d085422f188850fadde1765",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/All31Combat.dll": "a3edcbc39cc86a6e66147b1299313a07b783556d2ae5c8bb7922bf12e6ce1a76",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.dll": "9a563c34657eff7dd46b8fcf36e5cb5bad6f617175cbc5270f2550f69d3060be",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerTaskSetter.dll": "873fd505b35f2002a6dec04feb923244a91441d1cf03dc86a2504eb0f6bef2b5",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerTaskStateBinding.dll": "b826902fa08a4e6d67bd9faf3296de2824f226a7b89e105aaeb552d8f7476e07",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/CombatHealthReplication.dll": "eacf1a6b495653441e67ea8495b4aac65f9b7c83f12e9c16e52dd6f7fc0110b5",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.NpcChild14d8.dll": "cb1e2b539d37526f7d444eff449149cd39b4d91b4735298bee9f196fde3dda60",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.ActorCommands.dll": "e751c0caddcd62e74d8f2d36c7454da1a988d5e7c352615d7a0c4062f385d526",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/QuestStore.dll": "361e08564b1a381ba416b227bfd747a985e5873edcffca32bf85f3066fbe35c3",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.AttributeFreshReset.dll": "d8e3cca0c3533c46ea80c72ba37503d9649f72e050507392a6d83ac58bb193af"
+    },
+    "base": "6b7c2dee183be7d1355b01655c60dc3c47915027",
+    "metadata_note": "Runtime guard used files/deps/shared hashes, all unchanged. Historical base_main/source explanatory fields inherited from d170 template were corrected after execution by git show 6b7. Original execution manifest is preserved."
+  },
+  "outputs": {
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/obj/project.assets.json": "8fa20669e39ae858b45b3227c0804bfd830505d76a6078091c72d465cb5e5a11",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/obj/Test.csproj.nuget.g.props": "1073c6ed294e53c27a3b2f1c3a38bdf07b2f755ccae722b46e3927c006ab7daf",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/obj/Test.csproj.nuget.dgspec.json": "97371dd2eadb0151b6907126c2b7f6a8bf207003d07cf3d8960ec6492578c786",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/obj/project.nuget.cache": "9d1acc5d4abbe6999bbdd30f23b97dea8000b38735997d7e430e586842c30a2e",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/obj/Test.csproj.nuget.g.targets": "b14461e0cb1be3f77fcf9fe2fdd62889325ca92523d0f606980ed59eb5c4aa1c",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/obj/Debug/net8.0/Test.AssemblyInfoInputs.cache": "8a4c249e800e6a6ad0b1b5578b24ea1f677143e5cd775c9567aae698f6376cd3",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/obj/Debug/net8.0/Test.csproj.FileListAbsolute.txt": "297e2c2598c17bcc47d93c15c6782176d1d747612047013ad3931f0d7fb3d518",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/obj/Debug/net8.0/Jianxia2.BusinessHost.Tests.pdb": "5463cb1ca312ef46134ce78c6b05c48b90978a62420adc405b5e8cc916c3f968",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/obj/Debug/net8.0/Test.genruntimeconfig.cache": "ba796f7ddd9540edab72db1d1b6bd04c5ca60822386acf11a5c9bbbc743ef42a",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/obj/Debug/net8.0/Test.csproj.Up2Date": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/obj/Debug/net8.0/Test.AssemblyInfo.cs": "9342d80517ceccaa787fa1653c92a29546c7b8ca94bc4f82ddc3d79d73df4445",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/obj/Debug/net8.0/Test.assets.cache": "80bcda5aaf9714b747f258c3b862e2b6fa4991a98fd6da71cba4497767721ed8",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/obj/Debug/net8.0/apphost": "e86773594a6394cc61a86d0f4a63a95d4d985693134ba7fa66239cae4172223b",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/obj/Debug/net8.0/Test.csproj.AssemblyReference.cache": "415302079a7ac66e59c16187afba4cd417f8885f7285bde9e9ce08cff222c114",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/obj/Debug/net8.0/Test.GlobalUsings.g.cs": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/obj/Debug/net8.0/Test.csproj.CoreCompileInputs.cache": "ce8b3819647c15bbac05c4fcd1884731f6cc91904cb1f1949990223bae73a829",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/obj/Debug/net8.0/Test.GeneratedMSBuildEditorConfig.editorconfig": "684f323406b6a82bfd34fb8a8353b73bc34936a21ed97faa40f27ce8e61a8043",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/obj/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll": "c84d32ff793893cea9ebe00ba6e7fee64418ab16ff8ed92d27a044cb59b416db",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/obj/Debug/net8.0/refint/Jianxia2.BusinessHost.Tests.dll": "f9469817adbf67b85ee5d23386c3078ba5ffab8aa3376d3a32a564444aa69e01",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/obj/Debug/net8.0/ref/Jianxia2.BusinessHost.Tests.dll": "f9469817adbf67b85ee5d23386c3078ba5ffab8aa3376d3a32a564444aa69e01",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/QuestStoreDurability.dll": "6567ab78d46a76383feddbd0104daf52eb966cf54ecd444c8400c20d8bb1f738",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.RegionTopology.dll": "01a85efc2686d8276aeeb5a53d413686569fd151f40bf23059c23dde183f113e",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Jianxia2.MobileWorldRegions.pdb": "c568bd85e7e585e2238d2439509f6e1aeb7991979a95e262106b4bebc87a004e",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.IndexedAttributeHelpers.dll": "17992729a8a1045fa2fde4864ecbe6dd3b32bd20159ead3061e6e1adb27f4e16",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/QuestAuthority.dll": "2d8099aab018d6ffc14699335a8b828606d3c34eea60ad5f997744de44ff581b",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Jianxia2.MobileWorldRegions.dll": "155fd53b9ca64f6396acc537ef8fb2807c8ad729b6324664dd5652f8c20ca2d8",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.InplaceAttributeCallers.dll": "3c1e6a7f232df4c4a0ded4d07cd498b369455ea6d44491cc8eae5ccf06c0f0a5",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Jianxia2.Shared.pdb": "0240c26196cd03b0dbd17bd91cb9ccb2d2890d3634ebb3346a47e2a215b11170",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.RegionReceivers.dll": "dfa1b4301770c72ce84098b9be0ff4599f48283f1c9b0c6f41e11ed6ccde5a32",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.AttributeFreshReset.pdb": "65765b036e82b2a9d24e510ba8e82ee76ffb9017831cfe13713ab16725114498",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.IntrusiveLists.dll": "80e95255e36f818fc9b148e1228a6332b8944ca85e492eefe8337da738079251",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/All31MonsterRegistry.dll": "f7438378b042c24a4fe80689140d128e950cd491c09d5fae3e5497d2dbb2c1e8",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.EventCenterStatistics.dll": "820bcc3301a693e1b03683ffc86286a94049dfc424871a8a16890bf3e0a7c8a4",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.MovementOccupancy.dll": "3df2449f9bd371580766566f4499a55a246af411a171882a14281c90e3d5b62f",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/MobileWorldProtocol.pdb": "ea8ab3a109dab43d18eff2e293492f7a11cd59eeabca5ede7434c1f481409659",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.ScalarPairAttributeHelpers.dll": "02fe1359e2dfce3f78a277336ec7ac96b0e8cc68f5f14f988c84a92892adfa16",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.PlayerBaseRecordSource.dll": "7e2d3cf8a1e94289329aa5013e54b2efb45bbd5a0ddb5a24bca50f93b3019aaa",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/New.GsSourceSpawnCatalog.dll": "87f139e0066c2118a82b564757f175954954aaeb791e15e25308641fa48749ee",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.NpcLateChildren.dll": "8746811f406b35bcaa037c810e374af525dacb11cecfd0fa814c7016c1404a7f",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.PlayerLocalQueueConsumer.pdb": "d0f86cf8d8d469ddb67782af1c2fd56a748ac999fc2587d72c6d85aed7ebcde1",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.MovementOccupancy.pdb": "054be9adbd68227d7122bc2cef657eb21e7bbca902380f60a8cc5650e5dd52ae",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/CombatQuestAggregate1203.dll": "10a92c83c8d7f7cf7323b89ce9ab9848dcd46b5da46aad407adc843df13d768b",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.SendBuffer.dll": "70d79ff5cbef868ebd37d7608fca8afb488ef6a62177e3394fe5940741dc41f9",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GuideAuthority1203.pdb": "311af5cba5613cd19213d0a7ffa719169da6a21a59408becbeff6e553c2ff05b",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.NpcFreshConstruction.dll": "6dcb1eac6be71eb213d388b62ea0423e594cf38ef45cce0304758fd9e81f80b4",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/All31ManualLevelAggregate.dll": "9fafd9e252921f1a6dabff4f004b58b2689ec74a5a21a66f794d6e5d11ef3def",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.runtimeconfig.json": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.ActiveEnemySearch.dll": "6e0da521241e0f955b911267b68fdb4f45cdbbbbea9edda2ea306fb2303f6fb8",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.Slot9AttributeCaller.dll": "72d7f47ade86c42417a118c3119f44f536076edaaaf436f8dc9cde830a39893e",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.WalkDispatch.pdb": "80cb336a4d22bf0b78a798c58e4606aea1b5eea045bc5e1af818f92412f0f0dd",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.AttributePackets.dll": "cb8caf3920b94b1a35706d88ff9a1643bed47ae832cd597c61dad643184b846c",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.pdb": "5463cb1ca312ef46134ce78c6b05c48b90978a62420adc405b5e8cc916c3f968",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.SourceFrameClock.dll": "c29f25b30da7386fda2bd68232246ea37df478e30832a16356811f588628b0e9",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.RegionReceivers.pdb": "920974039bd24bbfff9b3c464ddc2b55d98e66f62ba26cbdb0280260cac280f8",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.WalkDispatch.dll": "973388bdd3623801b78b66fb66208221fdaafa8fc31e7d19b80e9a7c2a660a2d",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/CombatQuestAggregate.dll": "234afeefdc341a97ab4916f23d8faa7a6d92f148103af782b1c30fb3d5172cc3",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.EventCenterStatistics.pdb": "e149f90d9f2c58f7242336b9246a4169393195b6d08aa018bc5a0f5086b33469",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.WorldSetTime24.dll": "14aaa740ed43065f0597b0cca79e873e2af30732f55b9a768d0e82099cbfd6f1",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.AllocationArithmetic.dll": "c5ca4c2dad25ad346f7b66b38cb8a6e9b38cbdbb968726e714aa7784475cd2f9",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/CombatHealthReplication.pdb": "1a93f21bac97454ed9e518280527efe3bbc5d1495145ea911a6a0d392d3d6a25",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.Slot0AttributeCaller.pdb": "57cab0a94df216fa0057b3d1cd2d06bb940a33cd190674d40c9f4c53ad1d23c9",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.RelationVectorBinding.dll": "cba16bf29e1a93757798b5b57e307c31f9315b9f1a6ca29b6d0a5bfcec1678f8",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Jianxia2.Shared.dll": "ba093232b3f5a71df671d9f96d8e4ecc23b254cdbc748f3baca3f6a1842961e6",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.MovementProbe.dll": "198b7f0ab41121a9b18ea4ca10fe0a64a57f4445c58d8ced9111ea58c0a89935",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Recovered.GsConfiguration.dll": "52db11e182104e0b11539c06181c377206842069616ee8944e1951a116da2d3a",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.PlayerLocalQueueConsumer.dll": "537873597b0813389880a634bbd5bca9b4c8b230766966a7891c256eb075e7fc",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.CharacterConstruction.dll": "b45fce95944bb9c21b227293ea08af26b4abb5792ba99fd6263006af0861de57",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.pdb": "0abd54b0c871eb488500b7e47ac265c19d25386f0592aa1454848f35f94041c7",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Recovered.GsRegionGrid.pdb": "cbdd3f4d7adc3d3604533ba5561c07d53accba48aef3ff79d333d14ac1df2aa0",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.MobileRegionSampling.pdb": "9bb4ba0b841f0eab65e0c545f705ccd0a2e00384e77fd584de728e612727917f",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.PlayerBaseAttributes.pdb": "9c5b1915114bba9cb4772125378f267f426c5936fc17445b6db414af74f33894",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests": "e86773594a6394cc61a86d0f4a63a95d4d985693134ba7fa66239cae4172223b",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.ActorInitialization.pdb": "e9cc9a022de46f9dee3395b41831b826a7954d6728f0289042df9981981d8743",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.MobileRegionSampling.dll": "ec02eb649e22e1be5cb38b6b9dbf3ea495e82d0f039e41a01f4977ed770ca331",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/CombatQuestAggregate.pdb": "a4259e5ab80ea8af2c9b3d0b02ae621954e6910d2c879334a6c324e6a70a2a4e",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/NewManualLevelLedger.dll": "fe8bbd86addd4286cca835a9cd3014c4095b3ab7b525ee3710c23e1873fe1e62",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.RegionTopology.pdb": "d94480157ab17f4507de987ee87a80c297696fddf9c43665fd8f308ecdbf9604",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.NpcFreshConstruction.pdb": "63c335823310e84c6d45891c43a58072bceaface36bb51dcb49bb37d87f2d0c9",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Recovered.SystemTimeTask.dll": "d156ac8fd86b8455e66b0fc2aff2549d99a9580069daba15d74eed4d0a4afc49",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.CharacterConstruction.pdb": "c5f6f01d1b79f4cd55bc8e8d3e0783423b811d2a706152ffeafe571d06f40d55",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.CheckerDrain.dll": "175a9e7456f41ce425596fb9f53943412168d6190eed2099fc713d9a2ab32ee5",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.CheckerRouting.pdb": "92e186cdd3213d64a9875005d30fda6dcbbe4cd356d9fad4d51a51b21d56aa98",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/New.GsSourceSpawnCatalog.pdb": "45e879bf374b5468f6f17e79c57ee22df703fb7ec8c675f2c60c3d5af7ec205e",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.IntrusiveLists.pdb": "6e7d0bd9f90e60093ffe0b2527288f68299ee7acfea253758bd92330b6e341a5",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/MobileAttributeProtocol.dll": "bc1b8b329fa20f4442edfeae564f5bbda10b931ce9f5b8c3e69db54bfa8f8126",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/QuestAuthority.pdb": "2c015441c4b10c9aaf5f7a46e88abbf12a554b19b044acafa4439a1ab5fd2fbb",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.Ef8ManagedStorage.pdb": "caf172ac1876a509ec1ff0e50c15a01c8e7e883feacfc2cee4f0dbd920476c30",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.CheckerDrain.pdb": "1eae8f2b9c9f11cb1309e95e1917e1c1b013113cae3831c7b81deb14936943ac",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Admission1228.pdb": "34645d8ec0ba53891bf334320e73bccc62e2db4c8d6b03103c5930e4bd4226e7",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Jianxia2.BusinessHost.pdb": "e44f9670c5860761a03cd523ce1053673d2491e097e11db682459e4a66fe5487",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.PlayerBaseRecordSource.pdb": "0e375790490d18ae1ba211029ebd0f6a52a5aa38ea0ad4c44efe72ffa379a25a",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/All31ManualLevelAggregate.pdb": "c54898e1ad175a40e29e423f2ff2341bce5e8a19a60fad157cda17e3b4f6427d",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.Slot0AttributeCaller.dll": "63e6162abf1a4e032b27bbe83895cbbc4447c95761b37e86384455732809d5a2",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Recovered.GsWorldSlotAllocation.pdb": "aa66298cc1baeaecdb371162662445b7402ef8c3ea4161a13c7920f1eb68b6c0",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Recovered.GsPak.dll": "cbbd85b86bf854635f33424c156b522dd0a364ebc4bda0248e62db87bde1769d",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.SendBuffer.pdb": "1cc5512a2bb4bd8527d3cf8c6c61a495f53bfc4ab3674ccc763d0040971e2795",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GuideAuthority1203.dll": "ebb03d65e83deee5f7bf5cbf05b723f1e5bd210fd77f7872c0a6c375dd47fa99",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/NewManualLevelLedger.pdb": "2c62fd1eb307790a6491d2e4000ed05da0ef958a5909394fa2fd3297c05e97f7",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.deps.json": "e9ea326d59f62ea82802f84c14ae5ee2e5ea2cb39053c66e2bb4b478f0a2d2e2",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/MobileWorldProtocol.dll": "6034ed8f5ba9f18f3b95a47d51a0f803e9f0b7443ec4a8b728c4bd05ff2cd9d2",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.NpcConstructionPrerequisites.dll": "027c16deefd0a4d2047a4f39ee93ea3fa90789a5114f8516b6adf0e9ee62acf6",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Quest1201FrozenModel.pdb": "aa6bd02fa9a013955a16b6c17abbea15b7cd180e085e1d48456838722a46e646",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.ActiveAiOwnership.dll": "1e1c791e272c7bd173194185cd39ec53c42e87d63b6349b10a8de4b1c978e6d9",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.Lifecycle.dll": "c8a69a936e7ffb62971cfa52053cc8b31f4bcebede1dd4c6eb7e060c600d7659",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.PlayerBaseAttributes.dll": "52676cda53cf2d5428086ae3a292f7035d210198315fa3045b981f6959a390dd",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/CombatQuestAggregate1203.pdb": "4cac396d1f0b841c970e5f9ab4c01b488ccb982beef8520b1a117405f5a5cc97",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.AttributeConstruction.dll": "15efac5a9ecef7b8a138d7030ec7a4c56bfca1c89dc83e37d27a3a24a81e54cd",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.ActorInitialization.dll": "e506269f6c044fbdf1aa65dd22c2ba5b1467db8063720a9a0784216111a9ce17",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.NpcConstructionPrerequisites.pdb": "07866e77444f2e2434c9e0c463df65e7a2c26db5130dbbd802165f3948619229",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GenericNewQuestCore.dll": "9affc083ba4c6aa27c28911c2b9e9099cf0eeb455a45277092b0502172b0e832",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.WalkStep.pdb": "003957484d9bcfaaa2a0009763505bd703d252eeb091009b3af075e570ec3948",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.PlayerPreCheckerLeaves.dll": "9e22f0137bf05dff361c7014c8db20382839589d27d2df228df009be87ed066e",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/QuestStoreDurability.pdb": "7a2e2ec3d456d472941b93571a28e7e88acc23d950d9b5342148702cc6a59de7",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/All31MonsterRegistry.pdb": "6a7e2de669caf2e743888b58cd51177008e68965a1b1f9bccc3088a803874301",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.ActiveAiOwnership.pdb": "a11d4e144e2b9cb15a84f1c77834e6a9cb4ad2a296b0ac0bc310f5266a9f0780",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Recovered.GsFiles.dll": "238b134da1a36910384e5bf4f457c34f23f4f3cf4667aeff2b2943487b7e1081",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.PlayerZeroAttackSource.pdb": "03fbed9ec38a1c91e4ba3fd95eb5097e113e8c5fd72c0c73bde30ca3d950ee8d",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Quest1201FrozenModel.dll": "ffaa96d29534d04e8871e75769041be6d953c4b4c2ca90f43ec9f237148d6f41",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GenericNewQuestCore.pdb": "7284bfe378c3f0f24d32ea083827f61dfca8488f33bedadaaf986645fd97878c",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/WorldCombatCore.pdb": "ddadc83321b57cb2db004d4e92c4cd4f8f4bbaf5d4e0ea661ae3444f956fc5bd",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/All31CombatAggregate.pdb": "8769da077838acbcabe603ab99010ff3ff146c9ec348c793b0e1e9eca27f4c8b",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.MovementProbe.pdb": "c90297c7cb97413eec9303ba986a770cd766fb1099c150a8bc3d3851f1193df0",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.SourceLoop.pdb": "6470dc84fec17b5816ca395cd26445dbd2780f836551762da3152d0c076cc5d2",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.HeartbeatMaintenance.pdb": "c2ebeec2ee6d3671481200e5efb8f651750afb7f489960a4ac72bc0d50ff9906",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Jianxia2.MobileSourceMovementOrder.dll": "85dbe6d9c141a84e62e591993ba06716fefcf65ab5fcb0b587bdbb0daa4a558b",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Admission1228.dll": "d01c2c85af022f316ee71484e20d051bbefe515681315a2464b6b493642868a0",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.InplaceAttributeCallers.pdb": "74ba2503cbb01b23d30eeaf47c4ac5dec3142751cdc550559cb8de85cc616942",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Recovered.GsWorldSlotAllocation.dll": "80da96fa7db373da68eeb1b9c9f1f54bf8a01d89722848554664010d669c613f",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.PlayerCallbackBinding.pdb": "73f21fc18018cae9d9ea679a4d8e5adc1574d5a2dfdffd31f6babd745775a463",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/WorldCombatCore.dll": "64953353d8eb86b6994de9f83193b723f3a6185ccebbaa3f49193428c2717175",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.Slot9AttributeCaller.pdb": "3aa7c3ff925901754e71972ac3eb98ed31dc43c62abbbcb883570caffa9fbbb9",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Jianxia2.SourceMapDefinitions.dll": "e781a052d380023664cf19ab977bfca4cadb75656c3fb49a47be1853b28ed8df",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.CheckerRouting.dll": "afb3580d5761cc348a7b033a46595812a301027b98eb788be5e59087820281d2",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.RelationVectorBinding.pdb": "52d46384454a4c29878a9017df5119bfd3e0f4bc6f6c20b38ebcfa9a620364d2",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Jianxia2.BusinessScripts.pdb": "1bb232d9b5ece24947f4621aec655b41bbcabdddc75baa9efdd809f3e80a309f",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.dll": "85bdfa6e9d38354dd7cdcfceb67e393e5b064827ad283d291fde562e76b5e0fe",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.Lifecycle.pdb": "5ec3e99d9fe0eef19c821e1d7cff1caff7d25a6f43437cbe34bb313da5e44e45",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.AllocationArithmetic.pdb": "bba2f937f61d55a2403d99607ef104640c69bebfafbc435dda275d73d0592cb8",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.WalkStep.dll": "3a4ded3544169ecf06dce067a563ac2ae5f35fe982c4ff9034ac2bb8ba161930",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Recovered.GsRegionGrid.dll": "893d63ccbf2ce10d00073ab0a2d604990acb978fecb8c3d111807089514f80d1",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Jianxia2.MobileMetric.dll": "a5aaa61c0ff17b9e7f2739755aa81da218411297605f3a3271ba823248ab6add",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.PlayerPreCheckerLeaves.pdb": "4a2e4a99c276b7eec19f912f4901c7d2c0dba3c36fb8e0e53a577a771134b003",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.AttributeConstruction.pdb": "f8917f0630b02c2e9e3b2f75274230006fdbf1560fbc35d0c8349a8e1a2c2e08",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.HeartbeatMaintenance.dll": "76ebb548140afd9e45fe9bd30cb930f0fc7a6a68440af162b2599e45e46d9d35",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.NativeSkill701.dll": "bef7cf9cab3ca35863fe3a6918e91de58da10a661d2898def5a2e9b2664be4b1",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.NpcChild1240.dll": "40f3814e62b02085a5e9e269ec04bc4c9eca3c6868f0c3e466275649aaebd896",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.PlayerCallbackBinding.dll": "531f2db4bf97b7007fc16d67564e05c69d844c8c940e752bae7b216235436add",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.ActiveEnemySearch.pdb": "3cd6163cf87b4d03c6e13ad26647321103d0e0d3f8435a55d28f5dc627c04944",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.NpcChild1388.pdb": "55b5701ac9b5f1631b503ec5a28eb1f8e8216b3e8ea0adcd7965525c3aad1510",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Recovered.SystemTimeTask.pdb": "2ad4e8b67f924986d082d57c3552a358c7d542151fa61722d03ed2c062e5bc9f",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.NativeSkill701.pdb": "d95da257a38b636d35e55565b6f11dc3d4d4675f6c8e7b1e3d9e0d97cacc51ab",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.PassiveRegeneration1228.dll": "0d0f1fcb4e7aad387bc1684d34ff199511d3c9e4ff2fc4f069d0fed5343c18e9",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.WorldSetTime24.pdb": "a1e0142678038e60f2d18317fae25889604032c17be02fea6d0545a11caa0071",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Recovered.GsMaps.pdb": "233093020071c8dbd2e5f01eb5e2bf13daa96950c0b0513c2161b0f6d004415e",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.NpcChild14d8.pdb": "e98da606562b6c26dd307751ef678b674048ca2d67ad713fe007408bd9dfa39b",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.NpcLateChildren.pdb": "4df8cdb8c9edd1c80a4cee8d689c2387a94de2842afc39ce555743711c2db65f",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.CheckerComposition.pdb": "eee6d798fcd56c4080f290dd02a827fbbfa20bdac831276210c0fe3040bdc8f4",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Recovered.GsMaps.dll": "4a2105ca80464d62bbbdb311d4dbd1deff9e335ed2ff251b686230e9ea8e4643",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Jianxia2.MobileSourceMovementOrder.pdb": "c332bf127a231cea5e30311e5ef11f28c5e0c10f599d3b098a1e2e496fb1362e",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.SourceLoop.dll": "1ca371aa9e1bce21dc55be72ddad745feb0efc926167bd7cd5dee27e18a9447a",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Jianxia2.BusinessScripts.dll": "3f8dd6ad9b68bfe7da8c85c2ecd675592b272e432c3a2c6e8ab55cc72da97481",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.PlayerTaskSetter.pdb": "efe151e4efc1b9792f567f56f14ddc30b40307ddc5cb719f35f1210fa6a53f59",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.PlayerZeroAttackSource.dll": "ce08a7503a68e45d28f26733363f4ce3e5bd116b668dfce67ad229abf5dbe108",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.ActorSubobjects.dll": "1f5fe4f378423e6bbca7c687e950f37b4cc199a5ab70c7066def1eb93fb7b86b",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Jianxia2.MobileMetric.pdb": "39dff5e0859ba4ec2344a4c366be5394f85c79578d8f8e5c554f8c42904c8340",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Recovered.GsPak.pdb": "ce5cf2d8d205f8245ba4bd7ab00c5618c68f6100f21dd760ecfddf9818c3b0c4",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.PlayerTaskStateBinding.pdb": "76691fd5d60df62e18047ac2be141ef2606d6fb32a266bb4709735d7d1bea926",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/MobileAttributeProtocol.pdb": "e511abbd95bf72f1bb90dfd2d804c7c969b52217186ebd006432fe268601b8fe",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.EquipmentAttackSource.dll": "f9f519d1c46fc60c4f744f844201796a59735f309251cbb44473d2c6dd550d74",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll": "c84d32ff793893cea9ebe00ba6e7fee64418ab16ff8ed92d27a044cb59b416db",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.Ef8ManagedStorage.dll": "04b3777077c116f9e1452fe3a3b1a9adbc91c36ff55293327b6add3b84a2bced",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Recovered.GsConfiguration.pdb": "3acadbaaf411b7e2cec870b0796b6945cd421b2099a695045cb990fd34ae3cb0",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.NpcChild1388.dll": "dfb10e7c8c90cfd9c9f94d4fc6c91853ea521a1f442cccc11cd08a041dd314e2",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.AttributePackets.pdb": "1460710aff2d845bf1b7b0c359046b256b1ec6c45db723c91718c5687df9da4f",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.EquipmentAttackSource.pdb": "4d348bc5007b5d4d45f304385586142b3ce417b6bc10eb730b9eb04b6c3c6959",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.SourceFrameClock.pdb": "6f56eb7848e320f9ecfb375a288f2cf6d5847c4cea71df7d95b96701de22406c",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.ActorSubobjects.pdb": "136be5350852168ba934f9a9bf07aa20bb53c15b7ac6752d63f6ec22aabf84eb",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.CheckerComposition.dll": "cf2e93eb6aa01786a2b9df413def54b2a78b5ff85c0034694cdcdb36e79c9cb9",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.NpcChild1240.pdb": "76f39025a0463181c78903ceae095bb91b3295a5ec6feb24fa0bd60fafa7bc2a",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/All31CombatAggregate.dll": "00559da47d8c88b161473c0a15b705fb9967ab975d085422f188850fadde1765",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Recovered.GsFiles.pdb": "f80a4ab7e2d181fd81b8a84291823e35ed25586419104a2be3a1cebb0e26d177",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/All31Combat.dll": "a3edcbc39cc86a6e66147b1299313a07b783556d2ae5c8bb7922bf12e6ce1a76",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.IndexedAttributeHelpers.pdb": "4ae1c47d7f1049fc3125d5c477ca0b63cde0e39bf07b1d10962476d5e3730e6e",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.ScalarPairAttributeHelpers.pdb": "37fb4891f0d5ed320a336b2480a4209aae3c07716175358e58d22e9d62815ab8",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Jianxia2.SourceMapDefinitions.pdb": "a96218c0715a9cd538a54ca2589deccf706821c188c06198d4082718776f05d7",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/Jianxia2.BusinessHost.dll": "9a563c34657eff7dd46b8fcf36e5cb5bad6f617175cbc5270f2550f69d3060be",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.PlayerTaskSetter.dll": "873fd505b35f2002a6dec04feb923244a91441d1cf03dc86a2504eb0f6bef2b5",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.PassiveRegeneration1228.pdb": "31bbd430c92494e95323deee16bbe20b1fc552ef69363ba768ba8485ed3dfb15",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/QuestStore.pdb": "15beb01a76889be60662b267fb7224cd7a40a26b1fc1f8a5a98fc502fec9dbef",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.ActorCommands.pdb": "ec82e06b01035980beec1847ce80944e117fff3b2a068c564548b53ff0d522f3",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.PlayerTaskStateBinding.dll": "b826902fa08a4e6d67bd9faf3296de2824f226a7b89e105aaeb552d8f7476e07",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/CombatHealthReplication.dll": "eacf1a6b495653441e67ea8495b4aac65f9b7c83f12e9c16e52dd6f7fc0110b5",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/All31Combat.pdb": "b78352ae980872dad0fbe52d1d02560a526a9bb8799ca1a943e4cd26471c9a3e",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.NpcChild14d8.dll": "cb1e2b539d37526f7d444eff449149cd39b4d91b4735298bee9f196fde3dda60",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.ActorCommands.dll": "e751c0caddcd62e74d8f2d36c7454da1a988d5e7c352615d7a0c4062f385d526",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/QuestStore.dll": "361e08564b1a381ba416b227bfd747a985e5873edcffca32bf85f3066fbe35c3",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Test/bin/Debug/net8.0/GsFoundation.AttributeFreshReset.dll": "d8e3cca0c3533c46ea80c72ba37503d9649f72e050507392a6d83ac58bb193af",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/obj/project.assets.json": "edca101c4a4bfe0618653244661ab75b91e6edc5c89f114412ca55cc05da7d7d",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/obj/Store.csproj.nuget.g.props": "1073c6ed294e53c27a3b2f1c3a38bdf07b2f755ccae722b46e3927c006ab7daf",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/obj/Store.csproj.nuget.g.targets": "b14461e0cb1be3f77fcf9fe2fdd62889325ca92523d0f606980ed59eb5c4aa1c",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/obj/project.nuget.cache": "3576865660185a039c3ff61458041562064441f74f6004d2d4909751b2b0eca4",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/obj/Store.csproj.nuget.dgspec.json": "01b5e5cc2f23a09e45b39a2b20c3c906c0dba6c5f56d62f210d89224294a328a",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/obj/Debug/net8.0/Store.AssemblyInfoInputs.cache": "e0a928d37e536727c115a6ee8cba3c4b8da8e1c7e498bf4079f1a3589578c041",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/obj/Debug/net8.0/Store.assets.cache": "3636bc40f54e417b2286537c2c82df76e1daa31460838e63b8fc9a8efc13d1ae",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/obj/Debug/net8.0/All31ManualLevelAggregate.dll": "9fafd9e252921f1a6dabff4f004b58b2689ec74a5a21a66f794d6e5d11ef3def",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/obj/Debug/net8.0/Store.csproj.AssemblyReference.cache": "3196779bbb58899d9abef4452df63e75efca8114d35ee96ebe5600af51f584b6",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/obj/Debug/net8.0/Store.GeneratedMSBuildEditorConfig.editorconfig": "90bcb326020fe2a05eb2e05ad845675280b25d08b81385ce5df3e3e925f8fd46",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/obj/Debug/net8.0/All31ManualLevelAggregate.pdb": "c54898e1ad175a40e29e423f2ff2341bce5e8a19a60fad157cda17e3b4f6427d",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/obj/Debug/net8.0/Store.GlobalUsings.g.cs": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/obj/Debug/net8.0/Store.csproj.CoreCompileInputs.cache": "61705a52e0752392d2cdefa9421c2f9aab6048bedf2f781527d56a9d482a188a",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/obj/Debug/net8.0/Store.AssemblyInfo.cs": "46df41c752e35a956752b75a46cef7ae4efce112ee989a14c1c2f3d8960e5f71",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/obj/Debug/net8.0/Store.csproj.FileListAbsolute.txt": "f92573b4f5293a781753f7b9fa6b91e22f7b11eabf9bc85b4d7776db1526d0de",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/obj/Debug/net8.0/Store.csproj.Up2Date": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/obj/Debug/net8.0/refint/All31ManualLevelAggregate.dll": "b0b475c50169004a4eae8ea30467f66c7351c75d49020237c9c8301aad0f686b",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/obj/Debug/net8.0/ref/All31ManualLevelAggregate.dll": "b0b475c50169004a4eae8ea30467f66c7351c75d49020237c9c8301aad0f686b",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/bin/Debug/net8.0/QuestStoreDurability.dll": "6567ab78d46a76383feddbd0104daf52eb966cf54ecd444c8400c20d8bb1f738",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/bin/Debug/net8.0/QuestAuthority.dll": "2d8099aab018d6ffc14699335a8b828606d3c34eea60ad5f997744de44ff581b",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/bin/Debug/net8.0/All31MonsterRegistry.dll": "f7438378b042c24a4fe80689140d128e950cd491c09d5fae3e5497d2dbb2c1e8",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/bin/Debug/net8.0/All31ManualLevelAggregate.dll": "9fafd9e252921f1a6dabff4f004b58b2689ec74a5a21a66f794d6e5d11ef3def",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/bin/Debug/net8.0/NewManualLevelLedger.dll": "fe8bbd86addd4286cca835a9cd3014c4095b3ab7b525ee3710c23e1873fe1e62",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/bin/Debug/net8.0/QuestAuthority.pdb": "2c015441c4b10c9aaf5f7a46e88abbf12a554b19b044acafa4439a1ab5fd2fbb",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/bin/Debug/net8.0/All31ManualLevelAggregate.pdb": "c54898e1ad175a40e29e423f2ff2341bce5e8a19a60fad157cda17e3b4f6427d",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/bin/Debug/net8.0/NewManualLevelLedger.pdb": "2c62fd1eb307790a6491d2e4000ed05da0ef958a5909394fa2fd3297c05e97f7",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/bin/Debug/net8.0/Quest1201FrozenModel.pdb": "aa6bd02fa9a013955a16b6c17abbea15b7cd180e085e1d48456838722a46e646",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/bin/Debug/net8.0/GenericNewQuestCore.dll": "9affc083ba4c6aa27c28911c2b9e9099cf0eeb455a45277092b0502172b0e832",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/bin/Debug/net8.0/QuestStoreDurability.pdb": "7a2e2ec3d456d472941b93571a28e7e88acc23d950d9b5342148702cc6a59de7",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/bin/Debug/net8.0/All31MonsterRegistry.pdb": "6a7e2de669caf2e743888b58cd51177008e68965a1b1f9bccc3088a803874301",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/bin/Debug/net8.0/Quest1201FrozenModel.dll": "ffaa96d29534d04e8871e75769041be6d953c4b4c2ca90f43ec9f237148d6f41",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/bin/Debug/net8.0/GenericNewQuestCore.pdb": "7284bfe378c3f0f24d32ea083827f61dfca8488f33bedadaaf986645fd97878c",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/bin/Debug/net8.0/All31ManualLevelAggregate.deps.json": "2e7537551d814b8381f8bc7712f21ee0e5545d4680073414a2d9f89780392a6f",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/bin/Debug/net8.0/All31Combat.dll": "a3edcbc39cc86a6e66147b1299313a07b783556d2ae5c8bb7922bf12e6ce1a76",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/bin/Debug/net8.0/QuestStore.pdb": "15beb01a76889be60662b267fb7224cd7a40a26b1fc1f8a5a98fc502fec9dbef",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/bin/Debug/net8.0/All31Combat.pdb": "b78352ae980872dad0fbe52d1d02560a526a9bb8799ca1a943e4cd26471c9a3e",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/Store/bin/Debug/net8.0/QuestStore.dll": "361e08564b1a381ba416b227bfd747a985e5873edcffca32bf85f3066fbe35c3",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/GenericQuestCore/obj/project.assets.json": "918417977e2a6573008875d51df787b57ba3a631bb77a5007e3c9362663e0322",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/GenericQuestCore/obj/project.nuget.cache": "f6a3c750d70f0adba11f102e528183294fdb7e2d8fac05fddde2b495c4cc303d",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/GenericQuestCore/obj/GenericQuestCore.csproj.nuget.g.props": "1073c6ed294e53c27a3b2f1c3a38bdf07b2f755ccae722b46e3927c006ab7daf",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/GenericQuestCore/obj/GenericQuestCore.csproj.nuget.g.targets": "b14461e0cb1be3f77fcf9fe2fdd62889325ca92523d0f606980ed59eb5c4aa1c",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/GenericQuestCore/obj/GenericQuestCore.csproj.nuget.dgspec.json": "d2f95056d0b906ea38032d2b64f5826af257e95dc3d2cf44c517b16f2963baad",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/GenericQuestCore/obj/Debug/net8.0/GenericQuestCore.csproj.FileListAbsolute.txt": "d8c1a352fe38d18a054b1196b2a1ecdbb84d11669de6bce176bca49114fa8b28",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/GenericQuestCore/obj/Debug/net8.0/GenericQuestCore.GeneratedMSBuildEditorConfig.editorconfig": "e3a974e516d3a67130cce432ae79bc5ece8bd2c2b57327b2ace298cbc99b52f5",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/GenericQuestCore/obj/Debug/net8.0/GenericQuestCore.csproj.CoreCompileInputs.cache": "c4bac62714d2f55e37e94143a4069db59ea25a47bc28a7b8a91bea9d5cc7d997",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/GenericQuestCore/obj/Debug/net8.0/GenericQuestCore.AssemblyInfoInputs.cache": "ca9fd11f5da3f0b000532bb1ba32bebe56987856df13c28e0b51bdec81c98bfa",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/GenericQuestCore/obj/Debug/net8.0/GenericQuestCore.AssemblyInfo.cs": "b4c102f3875fdf0ba22eb5c9dd35c82676211edb4d0729ac21a78308ab3fdaec",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/GenericQuestCore/obj/Debug/net8.0/GenericNewQuestCore.dll": "9affc083ba4c6aa27c28911c2b9e9099cf0eeb455a45277092b0502172b0e832",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/GenericQuestCore/obj/Debug/net8.0/GenericNewQuestCore.pdb": "7284bfe378c3f0f24d32ea083827f61dfca8488f33bedadaaf986645fd97878c",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/GenericQuestCore/obj/Debug/net8.0/GenericQuestCore.GlobalUsings.g.cs": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/GenericQuestCore/obj/Debug/net8.0/GenericQuestCore.assets.cache": "3380c547037d110878d47931533938fc18c0843be3fd02c488b6c9745fc75a5f",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/GenericQuestCore/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/GenericQuestCore/obj/Debug/net8.0/refint/GenericNewQuestCore.dll": "ee9bd70367ca8954be4aec3fa98ff20b41844157cbcc1914aa71212d23ad0bfa",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/GenericQuestCore/obj/Debug/net8.0/ref/GenericNewQuestCore.dll": "ee9bd70367ca8954be4aec3fa98ff20b41844157cbcc1914aa71212d23ad0bfa",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/GenericQuestCore/bin/Debug/net8.0/GenericNewQuestCore.dll": "9affc083ba4c6aa27c28911c2b9e9099cf0eeb455a45277092b0502172b0e832",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/GenericQuestCore/bin/Debug/net8.0/GenericNewQuestCore.pdb": "7284bfe378c3f0f24d32ea083827f61dfca8488f33bedadaaf986645fd97878c",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/build/GenericQuestCore/bin/Debug/net8.0/GenericNewQuestCore.deps.json": "b06d689351d3df932971c1831321f749d11368f1bd34eaaf693856394a7f03be"
+  },
+  "results": {
+    "normal-01": {
+      "guard": {
+        "exit": 1,
+        "bounded_failure": null,
+        "elapsed_seconds": 11.31,
+        "peak_group_rss_kib": 474128,
+        "peak_process_rss_kib": 298632,
+        "command": [
+          "bash",
+          "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/run.sh",
+          "normal",
+          "normal-01"
+        ]
+      },
+      "disk": {
+        "free_before": 2436456448,
+        "minimum_free": 2434478080,
+        "peak_output_bytes": 3039232,
+        "peak_tmp_bytes": 0,
+        "peak_total_bytes": 3039232,
+        "limits": {
+          "preflight": 2415919104,
+          "disk_stop": 2281701376,
+          "total_output": 12582912,
+          "build_logs": 12582912,
+          "tmp": 12582912
+        },
+        "exit": 1,
+        "free_after": 2434473984,
+        "final_sizes": [
+          3043328,
+          0
+        ]
+      },
+      "log_sha256": "71a8ced3223577901d3e5253b0ecda8f4556d1157c3530537d9b946b16498f59",
+      "pass_total": []
+    },
+    "normal-02": {
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 35.39,
+        "peak_group_rss_kib": 571880,
+        "peak_process_rss_kib": 569948,
+        "command": [
+          "bash",
+          "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/run.sh",
+          "normal",
+          "normal-02"
+        ]
+      },
+      "disk": {
+        "free_before": 2433417216,
+        "minimum_free": 2429845504,
+        "peak_output_bytes": 5988352,
+        "peak_tmp_bytes": 0,
+        "peak_total_bytes": 5988352,
+        "limits": {
+          "preflight": 2415919104,
+          "disk_stop": 2281701376,
+          "total_output": 12582912,
+          "build_logs": 12582912,
+          "tmp": 12582912
+        },
+        "exit": 0,
+        "free_after": 2429841408,
+        "final_sizes": [
+          5992448,
+          0
+        ]
+      },
+      "log_sha256": "4ac8a394f8431033ec71c8bce6d42c1b462def2b823849dd344bbfaaa13998ba",
+      "pass_total": [
+        "PASS TOTAL 29 REAL_BOUNDED_NPC_APPROACH normal"
+      ]
+    },
+    "cancel-01": {
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 30.87,
+        "peak_group_rss_kib": 568892,
+        "peak_process_rss_kib": 566960,
+        "command": [
+          "bash",
+          "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/run.sh",
+          "cancel",
+          "cancel-01"
+        ]
+      },
+      "disk": {
+        "free_before": 2429829120,
+        "minimum_free": 2429218816,
+        "peak_output_bytes": 6586368,
+        "peak_tmp_bytes": 0,
+        "peak_total_bytes": 6586368,
+        "limits": {
+          "preflight": 2415919104,
+          "disk_stop": 2281701376,
+          "total_output": 12582912,
+          "build_logs": 12582912,
+          "tmp": 12582912
+        },
+        "exit": 0,
+        "free_after": 2429214720,
+        "final_sizes": [
+          6590464,
+          0
+        ]
+      },
+      "log_sha256": "646f0a681332eb879c1008adde9c604966982a8141fb3289144f7a208c34985b",
+      "pass_total": [
+        "PASS TOTAL 29 REAL_BOUNDED_NPC_APPROACH cancel"
+      ]
+    },
+    "display-01": {
+      "guard": {
+        "exit": 1,
+        "bounded_failure": null,
+        "elapsed_seconds": 0.25,
+        "peak_group_rss_kib": 636,
+        "peak_process_rss_kib": 636,
+        "command": [
+          "bash",
+          "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/run.sh",
+          "display",
+          "display-01"
+        ]
+      },
+      "disk": {
+        "free_before": 2429095936,
+        "minimum_free": 2429091840,
+        "peak_output_bytes": 6709248,
+        "peak_tmp_bytes": 0,
+        "peak_total_bytes": 6709248,
+        "limits": {
+          "preflight": 2415919104,
+          "disk_stop": 2281701376,
+          "total_output": 12582912,
+          "build_logs": 12582912,
+          "tmp": 12582912
+        },
+        "exit": 1,
+        "free_after": 2429087744,
+        "final_sizes": [
+          6713344,
+          0
+        ]
+      },
+      "log_sha256": "5d75cb531814db713a659039fc4f6abdfb4ad11b94901a8b9f419a0725876208",
+      "pass_total": []
+    },
+    "display-02": {
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 33.1,
+        "peak_group_rss_kib": 540548,
+        "peak_process_rss_kib": 538616,
+        "command": [
+          "bash",
+          "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/run.sh",
+          "display",
+          "display-02"
+        ]
+      },
+      "disk": {
+        "free_before": 2429001728,
+        "minimum_free": 2428383232,
+        "peak_output_bytes": 7389184,
+        "peak_tmp_bytes": 0,
+        "peak_total_bytes": 7389184,
+        "limits": {
+          "preflight": 2415919104,
+          "disk_stop": 2281701376,
+          "total_output": 12582912,
+          "build_logs": 12582912,
+          "tmp": 12582912
+        },
+        "exit": 0,
+        "free_after": 2428383232,
+        "final_sizes": [
+          7393280,
+          0
+        ]
+      },
+      "log_sha256": "7d3408bf0a547aae57e9c29033dc94c6e39ec3c1468258fd59d1cd6a15a61dd1",
+      "pass_total": [
+        "PASS TOTAL 29 REAL_BOUNDED_NPC_APPROACH display"
+      ]
+    },
+    "near-01": {
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 31.35,
+        "peak_group_rss_kib": 573560,
+        "peak_process_rss_kib": 571628,
+        "command": [
+          "bash",
+          "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/run.sh",
+          "near",
+          "near-01"
+        ]
+      },
+      "disk": {
+        "free_before": 2428379136,
+        "minimum_free": 2427351040,
+        "peak_output_bytes": 7987200,
+        "peak_tmp_bytes": 0,
+        "peak_total_bytes": 7987200,
+        "limits": {
+          "preflight": 2415919104,
+          "disk_stop": 2281701376,
+          "total_output": 12582912,
+          "build_logs": 12582912,
+          "tmp": 12582912
+        },
+        "exit": 0,
+        "free_after": 2427351040,
+        "final_sizes": [
+          7991296,
+          0
+        ]
+      },
+      "log_sha256": "9a366f21ee741a4790c1d0e97c8609e9e996433d466ba7f90673ca3e3890a126",
+      "pass_total": [
+        "PASS TOTAL 30 REAL_BOUNDED_NPC_APPROACH near"
+      ]
+    },
+    "normal-03": {
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 32.1,
+        "peak_group_rss_kib": 564352,
+        "peak_process_rss_kib": 562420,
+        "command": [
+          "bash",
+          "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-approach-test/run.sh",
+          "normal",
+          "normal-03"
+        ]
+      },
+      "disk": {
+        "free_before": 2427346944,
+        "minimum_free": 2426687488,
+        "peak_output_bytes": 8634368,
+        "peak_tmp_bytes": 0,
+        "peak_total_bytes": 8634368,
+        "limits": {
+          "preflight": 2415919104,
+          "disk_stop": 2281701376,
+          "total_output": 12582912,
+          "build_logs": 12582912,
+          "tmp": 12582912
+        },
+        "exit": 0,
+        "free_after": 2426683392,
+        "final_sizes": [
+          8638464,
+          0
+        ]
+      },
+      "log_sha256": "a7a2a1e866fe0fc6ce2ce1aeb2492ac1d3cf674adf5cf3c17042db1bfe6f982d",
+      "pass_total": [
+        "PASS TOTAL 31 REAL_BOUNDED_NPC_APPROACH normal"
+      ]
+    }
+  },
+  "production": {
+    "client/Business/NewRebindQueuedSessionCoordinator.cs": "2c07fb93e0f0c98117f88fc52b1eebae2e89f6914a142fa0dde948691b38be8b",
+    "client/Business/NewRebindQueuedSessionCoordinator.Approach.cs": "818cb3f57e5424a89fab41402ba1c04ec06aa8d025bf5cd9493f2d9942527459",
+    "client/Business/NewRebindTaskSessionLifetime.cs": "cc4f63de81bfcd2bfc29410ecf24060d8100316b7358774843722c8c02204996"
+  },
+  "fixture_final_sha256": "cccec7eaf6d9b084836c8c3e3b1657d58c4b59f10917261fa16501219d4f2a05",
+  "baseline_fixture_sha256": "eaaee86423c00a5b1590f69e9401ebd20ad8cc307030f142474c3242603892e1",
+  "test_source_scope": "Cancel29 and normal02 use prior fixture; final fixture only adds normal serialization assertions, production unchanged."
+}

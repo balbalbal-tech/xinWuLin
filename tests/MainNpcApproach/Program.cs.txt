@@ -1,0 +1,99 @@
+using Jianxia2.Client.Business;
+using System.Net;using System.Net.Sockets;using System.Net.Security;using System.Security.Cryptography.X509Certificates;using Jianxia2.Shared;
+using System.Diagnostics;using System.Text;using System.Text.Json;using System.Text.Json.Nodes;using System.Security.Cryptography;
+using Jianxia2.BusinessHost.ConfiguredWorld;using Jianxia2.Shared.ConfiguredWorld;
+using XinWuLin.All31Combat;using XinWuLin.All31ManualLevel.Persistence;using XinWuLin.All31SourceMonsters;using XinWuLin.NewQuest1201;using XinWuLin.NewQuest1201.Persistence;
+using G=XinWuLin.GenericNewQuest;
+using Jianxia2.BusinessHost.SourceItems;
+string repo=Path.GetFullPath(args[0]),fresh=Path.GetFullPath(args[1]),config=Path.Combine(repo,"config/new-configured-world");if(Directory.Exists(fresh))throw new Exception("fresh required");Directory.CreateDirectory(fresh);
+int checks=0;void Check(string n,bool b){if(!b)throw new Exception(n);Console.WriteLine($"PASS {++checks} {n}");}void Reject(string n,Action a){try{a();}catch(Exception e)when(e is InvalidDataException or InvalidOperationException or IOException){Check(n,true);return;}throw new Exception("accepted "+n);}
+var policy=PinnedPolicy.Load(File.ReadAllBytes(Path.Combine(config,"quest1201-new-policy.v1.json")));var registry=All31Registry.LoadFile(Path.Combine(config,"all31-monster-registry.v1.json"));var startup=NewDefaultGenericQuestStartup.LoadGuides1206And1209(config,Path.Combine(config,"npc-readonly-source.v1.json.gz"));var normal=startup.GuideBinding!.Deployment;
+var binding=NewGuide1267SourceBinding.Compile(File.ReadAllBytes(Path.Combine(repo,"config/reviewed-task-candidates/guide1267-1269-admission.v1.json")),File.ReadAllBytes(Path.Combine(config,"npc-readonly-source.v1.json.gz")));var reviewed=binding.Deployment;
+var catalog=NewConfiguredWorldCatalog.Load(Path.Combine(repo,"config/configured-world/maps.NEW168-170.v1.json"),Path.Combine(repo,"client/assets/maps"),NewConfiguredWorldNavigationUse.IsolatedMap168And170PointRoadTest,true);
+var population=NewConfiguredPopulationCatalog.Load(Path.Combine(config,"population.packed.v1.json"),true);
+var factory=new NewRebindCharacterWorldRootFactory(catalog,1,Path.Combine(config,"quest1201-new-policy.v1.json"),Path.Combine(config,"all31-monster-registry.v1.json"),population.IdentitySha256,startup.NpcSource.IdentitySha256,startup,Path.Combine(repo,"config/reviewed-task-candidates/guide1267-1269-admission.v1.json"));
+using var directory=NewOrdinaryCharacterDirectory.CreateFresh(Path.Combine(fresh,"directory"),factory,new string('a',64));var manager=directory.Authenticate(new string('a',64));var listing=directory.List(manager);_=directory.ConfirmCreate(manager,directory.PrepareCreate(manager,listing.Revision,Guid.NewGuid(),"任务服务",3));listing=directory.List(manager);using var game=directory.OpenGameplay(manager,directory.Select(manager,listing.Revision,listing.Rows.Single().SlotId));using var transport=new MemoryStream();using var wrongTransport=new MemoryStream();var authorization=new NewOrdinaryCharacterSelectionAuthorization(directory,manager,game,transport,listing,listing.Rows.Single());var save=game.WorldSave;var store=save.Aggregate;var beforeEntry=store.Read();var p=save.Position with{MapEpoch=save.Position.MapEpoch+1,Revision=save.Position.Revision+1};bool active=true;object gate=new();
+Reject("old16 map identity cannot authorize18",()=>RebindMapEntrySession.Enter(transport,save,authorization,authorization.Result.SelectionId,CombinedMapEntrySession.IdentitySha256,gate,catalog,population,()=>p,()=>active));Reject("client-like displaced pose cannot enter",()=>RebindMapEntrySession.Enter(transport,save,authorization,authorization.Result.SelectionId,RebindMapEntrySession.IdentitySha256,gate,catalog,population,()=>p with{X=p.X+1},()=>active));
+Reject("wrong connection cannot consume execution selection",()=>RebindMapEntrySession.Enter(wrongTransport,save,authorization,authorization.Result.SelectionId,RebindMapEntrySession.IdentitySha256,gate,catalog,population,()=>p,()=>active));Check("wrong stream preserves root and no lease",store.Read().AggregateSha256==beforeEntry.AggregateSha256&&save.OwnerLease is null);
+using var entered=RebindMapEntrySession.Enter(transport,save,authorization,authorization.Result.SelectionId,RebindMapEntrySession.IdentitySha256,gate,catalog,population,()=>p,()=>active);var lease=save.OwnerLease!;Check("real selected MapJournal enters source spawn",entered.ReadCurrent().ConnectionGeneration==beforeEntry.ConnectionGeneration+1&&store.Read().Position.MapId==1&&store.Read().StoreRevision>beforeEntry.StoreRevision);
+var clock=new Clock();using var service=new NewRebindGuideContactService(entered,catalog,binding,clock);var rootBeforeRequest=store.Read();Reject("level1 request cannot create guide genesis",()=>service.Begin1267(1,rootBeforeRequest.StoreRevision,rootBeforeRequest.AggregateSha256,binding.Require(1267).Publisher.Identity.EntityId));Check("rejected low level leaves actual root exact",store.Read().AggregateSha256==rootBeforeRequest.AggregateSha256);
+var world=new World(catalog);world.Refresh(store.Read());string equipment=G.Policy.Hash(store.Read().MultiEquipment);store.AttachGeneric(lease,store.Read(),world,clock);
+async Task Move(double x,double z)
+{
+ var route=catalog.FindAuthoritativePath(p.ClientMapId,p.X,p.Z,x,z)??throw new Exception("native route");var points=new Queue<NewConfiguredWorldPathPoint>(route);p=p with{Revision=p.Revision+1};double last=Stopwatch.GetTimestamp()/(double)Stopwatch.Frequency;int steps=0;
+ while(points.Count>0){await Task.Delay(25);double now=Stopwatch.GetTimestamp()/(double)Stopwatch.Frequency,remaining=Math.Min(.25,Math.Max(0,now-last))*NewConfiguredWorldContract.Speed;last=now;
+ while(points.TryPeek(out var target)&&remaining>0){double dx=target.X-p.X,dz=target.Z-p.Z,d=Math.Sqrt(dx*dx+dz*dz);double x1=d<=remaining?target.X:p.X+dx/d*remaining,z1=d<=remaining?target.Z:p.Z+dz/d*remaining;if(!catalog.TryResolveMovementStep(p.ClientMapId,p.X,p.Z,x1,z1,out var step))throw new Exception("native step");p=p with{X=step.X,Z=step.Z};steps++;if(d<=remaining){remaining-=d;points.Dequeue();}else remaining=0;}}
+ store.UpdateWorld(lease,store.Read(),NewConfiguredQuest1201Save.Stored(p));world.Refresh(store.Read());Check("native timed position CAS",steps>0);
+}
+void NormalAction(G.ActionKind action,G.NpcIdentity npc)
+{world.Refresh(store.Read());var cap=store.PrepareGeneric(lease,store.Read(),1207,action,npc);world.Refresh(store.Read());var result=store.ConfirmGeneric(lease,store.Read(),cap);Check("real root1207 "+action,result.Status=="Applied");}
+var talk=startup.Binding.Get(1207);world.Set(talk.Publisher.Identity,talk.Publisher.X,talk.Publisher.Y,talk.Publisher.Z);await Move(talk.Publisher.X,talk.Publisher.Z);NormalAction(G.ActionKind.Accept,talk.Publisher.Identity);
+await Move(talk.Verifier.X,talk.Verifier.Z);world.Set(talk.Verifier.Identity,talk.Verifier.X,talk.Verifier.Y,talk.Verifier.Z);
+Check("original1207 complete source dialogue pages available",talk.Pages.Length>0&&talk.Pages.All(page=>page.TextSha256==G.Policy.HashText(page.Text)));NormalAction(G.ActionKind.Talk,talk.Verifier.Identity);NormalAction(G.ActionKind.Submit,talk.Verifier.Identity);
+for(int level=2;level<=3;level++){var s=store.Read();var fence=new GuideWorldFence(s.Position,s.ConnectionGeneration,true);var cap=store.PrepareLevelUpgrade(lease,s,fence);var upgraded=store.ConfirmLevelUpgrade(lease,s,cap,fence);Check("actual manual level"+level,upgraded.DerivedLevel==level);}
+Check("actual70 earned30 spent",store.Read().TotalExperience==70&&store.Read().SpentExperience==30);
+var pub=binding.Require(1267).Publisher;
+string scenario=Environment.GetEnvironmentVariable("MOVE_CASE")??"normal";
+await Move(pub.X+(scenario=="near"?.2:-4),pub.Z);
+service.Dispose();entered.Dispose();game.Dispose();
+using var rsa=RSA.Create(2048);var req=new CertificateRequest("CN=localhost",rsa,HashAlgorithmName.SHA256,RSASignaturePadding.Pkcs1);using var cert=req.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-1),DateTimeOffset.UtcNow.AddHours(1));
+using var listener=new TcpListener(IPAddress.Loopback,0);listener.Start();var accepting=listener.AcceptTcpClientAsync();using var tcp=new TcpClient();await tcp.ConnectAsync(IPAddress.Loopback,((IPEndPoint)listener.LocalEndpoint).Port);using var server=await accepting;
+using var serverTls=new ApproachTls(server.GetStream());using var clientTls=new SslStream(tcp.GetStream(),false,(_,c,_,_)=>c?.GetCertHashString()==cert.GetCertHashString());await Task.WhenAll(serverTls.AuthenticateAsServerAsync(new SslServerAuthenticationOptions{ServerCertificate=cert}),clientTls.AuthenticateAsClientAsync(new SslClientAuthenticationOptions{TargetHost="localhost"}));using var stop=new CancellationTokenSource(TimeSpan.FromSeconds(20));
+async Task<(NewRebindTaskTlsSelection Selection,RebindUnifiedFrameRoute Route)> Accept(){var selected=await NewRebindTaskTlsSelection.AcceptAsync(serverTls,directory,factory,stop.Token)??throw new Exception("selection");try{return(selected,await RebindUnifiedFrameRoute.AcceptAsync(serverTls,selected,catalog,population,binding,clock,stop.Token,true));}catch{selected.Dispose();throw;}}
+var opening=Accept();using var lobby=await NewRebindTaskTlsLobbyClient.OpenAsync(clientTls,factory.Identity,new string('a',64),()=>active,stop.Token);var choices=lobby.Current;using var coordinator=await NewRebindQueuedSessionCoordinator.SelectAsync(lobby,choices,choices.Rows.Single(),RebindUnifiedFrameRoute.IdentityWithNpc(binding,population),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256,stop.Token,true,RebindNpcCandidates.Identity(population,binding));var accepted=await opening;using var selection=accepted.Selection;using var route=accepted.Route;
+async Task PumpUntil(Task t){while(!t.IsCompleted){coordinator.Pump();stop.Token.ThrowIfCancellationRequested();await Task.Delay(1,stop.Token);}coordinator.Pump();await t;}
+await PumpUntil(coordinator.Ready);var ready=await coordinator.Ready;var candidates=coordinator.NpcCandidates;var npc=candidates.Rows.Single(x=>x.Quest==1267);
+Check("actual negotiated row same character map epoch",candidates.Character==ready.CharacterId&&candidates.Map==ready.Map&&candidates.Epoch==ready.Epoch&&coordinator.IsCurrent(candidates,npc));
+var builtStore=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../Store/bin/Debug/net8.0/All31ManualLevelAggregate.dll"));Check("actual current Store output",SHA256.HashData(File.ReadAllBytes(builtStore)).SequenceEqual(SHA256.HashData(File.ReadAllBytes(typeof(FreshCombatQuestStore).Assembly.Location))));
+async Task Serve(){try{while(await route.ProcessNextAsync(stop.Token)){} }catch(Exception e)when(e is OperationCanceledException or IOException or ObjectDisposedException){}}
+var serving=Serve();
+// Test setup accesses the actual private handoff solely to establish an already
+// moving path. Production Approach owns its original coordinator and sole reader.
+var handoff=(NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff)typeof(NewRebindQueuedSessionCoordinator).GetField("handoff",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance)!.GetValue(coordinator)!;
+if(scenario=="near"){var planning=handoff.MoveAsync(handoff.CurrentObservation,NewRebindMovementOperation.Destination,npc.Entity.X+4,npc.Entity.Z,stop.Token);await PumpUntil(planning);Check("near fixture has preexisting authoritative path",(await planning).State.Moving);}
+var before=selection.Game.WorldSave.Aggregate.Read();double Distance(CombatQuestSnapshot r)=>Math.Pow(r.Position.X-npc.Entity.X,2)+Math.Pow(r.Position.Y-npc.Entity.Y,2)+Math.Pow(r.Position.Z-npc.Entity.Z,2);
+Check("fixture actual distance matches case",scenario=="near"?Distance(before)<=2.25:Distance(before)>2.25);
+using var cancel=new CancellationTokenSource();bool shown=true;
+Task? queuedRead=null;bool queuedWasPending=false,queuedEnteredAfterPages=false;
+serverTls.AfterAdvance=()=>{if(scenario=="normal"&&queuedRead is null){queuedRead=((INewRebindTaskPresentation)coordinator).ShowTasksAsync(1267,stop.Token,()=>{queuedEnteredAfterPages=serverTls.Events.Contains("Pages");return false;});queuedWasPending=!queuedRead.IsCompleted;}if(scenario=="cancel")cancel.Cancel();if(scenario=="display")shown=false;};
+var begin=coordinator.ApproachNpcGuideAsync(candidates,npc,cancel.Token,()=>shown);
+Check("duplicate target rejected while approach owns transition",!await coordinator.ApproachNpcGuideAsync(candidates,npc,stop.Token));
+Check("new target rejected instead of stealing path",!await coordinator.ApproachNpcGuideAsync(candidates,candidates.Rows.Single(x=>x.Quest==1268),stop.Token));
+await PumpUntil(begin);var result=await begin;var after=selection.Game.WorldSave.Aggregate.Read();
+Check("all movements retain source Y",after.Position.Y==before.Position.Y);Check("approach does not award XP",after.TotalExperience==before.TotalExperience&&after.SpentExperience==before.SpentExperience);
+Check("confirmed Stop received",serverTls.Events.Contains("Stopped"));
+if(scenario is "cancel" or "display"){
+ Check("retired intent does not Begin",!result&&!serverTls.Events.Contains("Pages")&&coordinator.GuideSession.Dialogue is null);
+ Check("completed Advance persists before intent cancellation",serverTls.Events.Contains("Advanced")&&after.Position.Revision>before.Position.Revision&&after.StoreRevision>before.StoreRevision);
+ Check("intent cancellation preserves legitimate connection",coordinator.IsCurrent(candidates,npc)&&!coordinator.IsRetired);
+ await PumpUntil(((INewRebindTaskPresentation)coordinator).ShowTasksAsync(1267,stop.Token,null));Check("same owner still reads after cancellation",coordinator.Tasks.Current is not null);
+}else{
+ Check("authoritative Begin succeeds after Stop",result&&coordinator.GuideSession.Dialogue is{QuestId:1267,PageCount:4}&&serverTls.Events.IndexOf("Stopped")<serverTls.Events.IndexOf("Pages"));
+ Check("actual server three dimensional contact",Distance(after)<=2.25&&catalog.ContainsSegment((uint)after.Position.MapId,after.Position.X,after.Position.Z,npc.Entity.X,npc.Entity.Z));
+ Check("normal approach actually moved or near preserved position",scenario=="near"?after.Position==before.Position:after.Position.Revision>before.Position.Revision&&serverTls.Events.Contains("Advanced"));
+ await PumpUntil(coordinator.GuideSession.CloseDialogueAsync(stop.Token));Check("close retains same owner",coordinator.IsCurrent(candidates,npc));
+}
+if(scenario=="normal"){Check("guide transition request queues during Advance",queuedRead is not null&&queuedWasPending);await queuedRead!;Check("queued presentation enters only after authoritative Begin",queuedEnteredAfterPages);}
+Console.WriteLine("EVENTS "+string.Join(",",serverTls.Events));coordinator.Dispose();try{await serving;}catch(Exception e)when(e is IOException or OperationCanceledException or ObjectDisposedException){}Console.WriteLine($"PASS TOTAL {checks} REAL_BOUNDED_NPC_APPROACH {scenario}");
+sealed class Clock:G.IMonotonicClock{public long Milliseconds=>Environment.TickCount64;}
+sealed class World(NewConfiguredWorldCatalog catalog):G.ITrustedWorld
+{
+ CombatQuestSnapshot current=null!;G.NpcIdentity? npc;double x,y,z;internal bool Enabled=true;internal void Refresh(CombatQuestSnapshot s)=>current=s;internal void Set(G.NpcIdentity n,double a,double b,double c){npc=n;x=a;y=b;z=c;}
+ public G.WorldContext Read()=>new(current.CharacterId,current.ConnectionGeneration,(uint)current.Position.MapId,current.Position.MapEpoch,current.Position.Revision,current.DerivedLevel,current.Quest.Genesis.CareerEnum,current.Quest.Genesis.Sect,0,0,current.PlayerLife!.Hp>0);
+ public bool IsContact(G.NpcIdentity n){var p=current.Position;return Enabled&&n==npc&&n.MapId==p.MapId&&Math.Pow(p.X-x,2)+Math.Pow(p.Y-y,2)+Math.Pow(p.Z-z,2)<=2.25&&catalog.ContainsSegment((uint)p.MapId,p.X,p.Z,x,z);}
+}
+sealed class Geometry(NewConfiguredWorldCatalog catalog,Func<NewConfiguredWorldPosition> position):IServerHitGeometry,IServerOrdinaryMovementGeometry
+{public bool Admits(HitSegment s){var p=position();return s.MapId==p.ClientMapId&&s.MapEpoch==p.MapEpoch&&s.OwnerX==p.X&&s.OwnerZ==p.Z&&catalog.ContainsSegment(s.MapId,s.OwnerX,s.OwnerZ,s.TargetX,s.TargetZ);}public bool AdmitsOrdinaryStep(HitSegment s){var p=position();return s.MapId==p.ClientMapId&&s.MapEpoch==p.MapEpoch&&catalog.ContainsSegment(s.MapId,s.OwnerX,s.OwnerZ,s.TargetX,s.TargetZ);}}
+
+sealed class ContactClock:G.IMonotonicClock{internal long Value=Environment.TickCount64;public long Milliseconds=>Value;}
+sealed class ApproachTls(Stream stream):SslStream(stream,false)
+{
+ internal readonly List<string> Events=new();internal Action? AfterAdvance;
+ public override async ValueTask WriteAsync(ReadOnlyMemory<byte> bytes,CancellationToken stop=default)
+ {
+  ushort op=System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(bytes.Span[2..]);
+  if(op==NewRebindMovementProtocol.Reply){var r=NewRebindMovementProtocol.DecodeReply(bytes.Span[4..]);Events.Add(r.Code.ToString());if(r.Code==NewRebindMovementCode.Advanced){AfterAdvance?.Invoke();await Task.Delay(20,stop);}}
+  if(op==NewRebindGuideProtocol.ReplyOpcode)Events.Add(NewRebindGuideProtocol.DecodeReply(bytes.Span[4..]).Code.ToString());
+  await base.WriteAsync(bytes,stop);
+ }
+}
