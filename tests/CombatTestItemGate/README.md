@@ -119,7 +119,9 @@ guard and runtime lock were used with tighter 60s / 768MiB group / 512MiB proces
 and 10MiB total-output limits; original disk preflight/stop thresholds were kept.
 
 Safe run logs, initial failure, input hashes and the focused wrapper are retained
-in `evidence/equipment-shape-20261109/`. The wrapper compiled the current gate and
+in `evidence/equipment-shape-20261109/`; `first-01.log.txt` and
+`corrected-02.log.txt` are byte-identical tracked copies of the retained original
+`.log` files (the repository ignores `.log`). The wrapper compiled the current gate and
 three test sources against a previously built Shared DLL. Both relevant Shared
 protocol source files match the current checkout byte-for-byte, but Shared was
 not rebuilt, and this is not a full repository-layout project rebuild. The staged

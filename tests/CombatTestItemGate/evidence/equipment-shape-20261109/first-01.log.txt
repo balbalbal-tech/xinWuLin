@@ -1,0 +1,51 @@
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/equipment-shape-validation-20261109/EquipmentShape.csproj (in 87 ms).
+  EquipmentShape -> /workspace/scratch/82170c2f696a/equipment-shape-validation-20261109/bin/Debug/net8.0/EquipmentShape.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.59
+PASS two_owned_items_real_bag_capacity
+PASS fresh_empty_bag
+PASS server_allowed_equipment
+PASS exact_instance_generation_slot
+PASS helper_does_not_invent_nonce_cas_or_combat_fields
+PASS stale_item_generation
+PASS unknown_item
+PASS equipment_cannot_use
+PASS bag_item_cannot_unequip
+PASS required_level
+PASS dead_actor_no_equipment
+PASS explicit_server_equipment_denial
+PASS potion_allowed_with_missing_mana
+PASS potion_has_no_equipment_slot
+PASS full_resources_do_not_use
+PASS dead_actor_uses_return_instead
+PASS explicit_server_potion_denial
+PASS cooldown_before_deadline
+PASS cooldown_exact_boundary
+PASS negative_clock
+PASS equipped_item_outside_bag
+PASS server_allowed_unequip
+PASS unequip_exact_existing_slot
+PASS server_unequip_denial
+PASS reject_inventory_shape_24
+PASS reject_inventory_shape_25
+PASS reject_inventory_shape_26
+PASS reject_inventory_shape_27
+PASS reject_inventory_shape_28
+PASS reject_inventory_shape_29
+PASS reject_inventory_shape_30
+PASS reject_inventory_shape_31
+PASS reject_inventory_shape_32
+PASS reject_inventory_shape_33
+PASS full_bag_with_equipped_item
+PASS full_bag_cannot_unequip
+COMBAT_TEST_ITEM_GATE PASS 36
+Unhandled exception. System.Exception: actual_pinned_gs_catalog_bytes
+   at InventoryBoundaryChecks.<>c__DisplayClass0_0.<Run>g__Check|0(Boolean value, String label) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/CombatTestItemGate/InventoryBoundaryChecks.cs:line 15
+   at InventoryBoundaryChecks.Run() in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/CombatTestItemGate/InventoryBoundaryChecks.cs:line 17
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/CombatTestItemGate/Program.cs:line 43
+/workspace/scratch/82170c2f696a/equipment-shape-validation-20261109/run.sh: line 7:    57 Aborted                 dotnet /workspace/scratch/82170c2f696a/equipment-shape-validation-20261109/bin/Debug/net8.0/EquipmentShape.dll
