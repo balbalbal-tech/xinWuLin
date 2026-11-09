@@ -387,6 +387,23 @@ public partial class ConfiguredWorldMapView : Control
             var label = Ui.Wrap($"{portal.Name} → {catalog.Find(portal.TargetMapId)?.Name}\nX {Number(portal.X)} / Z {Number(portal.Z)} · {portal.Provenance}" +
                 (!portal.Available ? " · " + Jianxia2.Client.Business.ConfiguredWorld.NewConfiguredPortalFeedback.Blocked(portal.AvailabilityCode) : ""), 17);
             row.AddChild(label);
+            bool CanLocatePortal()=>_detailImageMap is{} map&&map.MapId==selected.Id&&
+                WorldMapLocalZoom.TryCenter(map,portal.X,portal.Z,1,1,1,1,out _);
+            var locate=Ui.Button("底图定位入口",()=>
+            {
+                if(!Current(generation)||!ReferenceEquals(catalog,_state.Catalog)||selected.Id!=_state.SelectedMapId||
+                    !ExperimentalMapAllowed(selected.Id)||!CanLocatePortal()||_detailImageScroll is not{} scroll||
+                    !GodotObject.IsInstanceValid(scroll)||!scroll.IsInsideTree())return;
+                if(!WorldMapLocalZoom.TryCenter(_detailImageMap,portal.X,portal.Z,_detailImageSize.X,_detailImageSize.Y,
+                    scroll.GetHScrollBar().Page,scroll.GetVScrollBar().Page,out var target))return;
+                scroll.ScrollHorizontal=(int)target.Horizontal;scroll.ScrollVertical=(int)target.Vertical;
+                for(Node? parent=scroll.GetParent();parent is not null;parent=parent.GetParent())
+                    if(parent is ScrollContainer outer)outer.EnsureControlVisible(scroll);
+            });
+            locate.Name="WorldMapLocatePortal_"+portal.SpawnId;locate.Disabled=!CanLocatePortal();
+            locate.SizeFlagsVertical=SizeFlags.ShrinkBegin;
+            locate.TooltipText="NEW：只滚动底图查看静态入口位置，保留缩放；不走路或传送，不代表入口已可用。缺少底图校准或坐标越界时不可定位。";
+            row.AddChild(locate);
             var action = Ui.Button(selected.Id == _state.CurrentMapId ? "前往传送NPC" : "需先到达此图", () =>
             {
                 if(!ExperimentalPortalAllowed(portal))return;
