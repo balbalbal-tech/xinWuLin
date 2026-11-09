@@ -9,7 +9,10 @@ def read(p):return (root/p).read_text()
 before=subprocess.check_output(['git','show',baseline+':'+path],cwd=root).decode()
 current=read(path)
 checks={
- 'only_tooltip_and_title_literals_changed':before.count(old)==1 and current==before.replace(old,new).replace('NEW 徒手 · 非原版技能栏','NEW 普通攻击 · 非原版技能栏'),
+ 'target_text_reads_current_published_row':'allowed?NewConfiguredBasicAttackTargetText.Format(all31Client.Published[entity])' in current,
+ 'target_text_keeps_selection_gate':'bool selected=TryResolveBasicAttackTarget(out uint entity);bool allowed=selected&&BasicAttackInputAllowed(entity);' in current,
+ 'target_text_refreshes_every_process':'TickClickAttack();RefreshBasicAttackBar();' in read('client/Business/New_ConfiguredWorldMain.cs'),
+ 'only_tooltip_title_and_published_target_text_changed':before.count(old)==1 and current==before.replace(old,new).replace('NEW 徒手 · 非原版技能栏','NEW 普通攻击 · 非原版技能栏').replace('allowed?$"当前目标 {entity}"','allowed?NewConfiguredBasicAttackTargetText.Format(all31Client.Published[entity])'),
  'neutral_title_not_invented_equipment_state':'Text="NEW 普通攻击 · 非原版技能栏"' in current and 'NEW 徒手 · 非原版技能栏' not in current,
  'tooltip_bound_to_existing_button':f'TooltipText="{new}"' in current,
  'existing_dispatch_retained':'AttackAll31Monster(entity);RefreshBasicAttackBar();' in current,

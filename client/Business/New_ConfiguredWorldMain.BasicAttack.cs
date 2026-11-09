@@ -35,7 +35,7 @@ public partial class NewConfiguredWorldMain
         basicAttackBar.Visible=options?.All31CombatEnabled==true&&connection.Connected&&ready&&
             BasicAttackOwner is not null&&PlayerHealthAllowsAction&&!BasicAttackModalOpen;
         bool selected=TryResolveBasicAttackTarget(out uint entity);bool allowed=selected&&BasicAttackInputAllowed(entity);basicAttackButton.Disabled=!allowed;
-        basicAttackNotice.Text=PlayerHealthHeroDead?"角色已倒下；选择已清除":!selected?"先点击怪物选择并攻击":all31Client.AttackPending||all31Client.WaitingForHealth?"等待服务器确认；不会连发":allowed?$"当前目标 {entity}":"当前不可攻击；不会排队";
+        basicAttackNotice.Text=PlayerHealthHeroDead?"角色已倒下；选择已清除":!selected?"先点击怪物选择并攻击":all31Client.AttackPending||all31Client.WaitingForHealth?"等待服务器确认；不会连发":allowed?NewConfiguredBasicAttackTargetText.Format(all31Client.Published[entity]):"当前不可攻击；不会排队";
     }
     private void AttackSelectedBasicTarget()
     {

@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.76,
+  "peak_group_rss_kib": 291144,
+  "peak_process_rss_kib": 157040,
+  "command": [
+    "bash",
+    "-c",
+    "python tests/ConfiguredBasicAttackTargetText/prepare.py && dotnet restore tests/ConfiguredBasicAttackTargetText/TargetText.csproj --configfile tests/ConfiguredBasicAttackTargetText/NuGet.Config --disable-parallel && dotnet run --no-restore --project tests/ConfiguredBasicAttackTargetText/TargetText.csproj -p:UseSharedCompilation=false -p:BuildInParallel=false -m:1 && python tests/ConfiguredBasicAttackTooltip/check.py"
+  ]
+}

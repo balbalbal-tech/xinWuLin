@@ -1,0 +1,38 @@
+using Jianxia2.Client.Business;
+using Jianxia2.Shared.ConfiguredWorld;
+int checks=0;
+void Check(NewConfiguredAll31HealthRow row,string expected){if(NewConfiguredBasicAttackTargetText.Format(row)!=expected)throw new Exception(expected);checks++;}
+var first=new NewConfiguredAll31HealthRow(17,1,"instance:17:1",1,100,100);
+Check(first,"目标 17 · 气血 100/100");
+Check(first with {Hp=65,TargetRevision=2},"目标 17 · 气血 65/100");
+Check(first with {Hp=100,TargetRevision=3},"目标 17 · 气血 100/100");
+Check(first with {EntityId=18,Hp=40,MaxHp=80},"目标 18 · 气血 40/80");
+Check(first,"目标 17 · 气血 100/100");
+Check(first with {Hp=1,MaxHp=int.MaxValue},"目标 17 · 气血 1/2147483647");
+var instance=new string('a',32);
+var owner=new NewAll31ClientScope(1,1,1000001,1,1,instance);
+var selection=new NewConfiguredBasicAttackSelection();
+var rows=new Dictionary<uint,NewConfiguredAll31HealthRow>();
+rows[17]=first with {LifeId=$"{instance}:17:1"};
+rows[18]=new(18,1,$"{instance}:18:1",1,40,80);
+string? View(NewAll31ClientScope? scope,bool alive=true,bool connected=true)=>selection.TryResolve(scope,instance,rows,connected,alive,out var id)?NewConfiguredBasicAttackTargetText.Format(rows[id]):null;
+void Expect(string? actual,string? expected){if(actual!=expected)throw new Exception($"expected {expected??"no target"}, got {actual}");checks++;}
+void Capture(uint id,long seq=1)=>selection.CaptureIssued(owner,instance,new(1,seq,1,1,1,id,1,1));
+Expect(View(owner),null);
+Capture(17);Expect(View(owner),"目标 17 · 气血 100/100");
+rows[17]=rows[17] with {Hp=65,TargetRevision=2};Expect(View(owner),"目标 17 · 气血 65/100");
+Capture(18,2);Expect(View(owner),"目标 18 · 气血 40/80");
+rows[17]=rows[17] with {Hp=20};Expect(View(owner),"目标 18 · 气血 40/80");
+rows[18]=rows[18] with {Hp=0};Expect(View(owner),null);
+rows[18]=rows[18] with {Hp=40};Expect(View(owner),null);
+Capture(17,3);Expect(View(owner with {MapEpoch=2}),null);Expect(View(owner),null);
+Capture(17,4);Expect(View(owner,false),null);Expect(View(owner),null);
+Capture(17,5);rows[17]=rows[17] with {Generation=2,LifeId=$"{instance}:17:2"};Expect(View(owner),null);
+rows[17]=first with {LifeId=$"{instance}:17:1"};
+Capture(17,6);Expect(View(owner,connected:false),null);Expect(View(owner),null);
+Capture(17,7);Expect(View(owner with {ConnectionGeneration=2}),null);Expect(View(owner),null);
+Capture(17,8);rows.Remove(17);Expect(View(owner),null);
+rows[17]=first with {LifeId=$"{instance}:17:1"};Expect(View(owner),null);
+Capture(17,9);rows[17]=rows[17] with {LifeId="mismatched life"};Expect(View(owner),null);
+rows[17]=first with {LifeId=$"{instance}:17:1"};Expect(View(owner),null);
+Console.WriteLine($"PASS {checks} source-linked target-health text cases; not a Client/Godot/Host run");
