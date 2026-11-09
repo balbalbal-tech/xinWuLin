@@ -9,16 +9,16 @@ internal sealed partial class NewRebindQueuedSessionRoot
  // checks quest/source/contact; this is not a default world Actor hook.
  internal NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.NpcCandidatesSnapshot NpcCandidates=>coordinator.NpcCandidates;
  internal bool IsCurrent(NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.NpcCandidatesSnapshot candidates,NewRebindNpcCandidate row)=>!retired&&coordinator.IsCurrent(candidates,row);
- internal Task<bool> OpenNpcGuideAsync(NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.NpcCandidatesSnapshot candidates,NewRebindNpcCandidate row,CancellationToken stop)
-  =>OpenGuideCoreAsync((session,current)=>coordinator.BeginNpcGuideAsync(candidates,row,stop,current));
+ internal Task<bool> OpenNpcGuideAsync(NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.NpcCandidatesSnapshot candidates,NewRebindNpcCandidate row,CancellationToken stop,Func<bool>? presentationCurrent=null)
+  =>OpenGuideCoreAsync((session,current)=>coordinator.BeginNpcGuideAsync(candidates,row,stop,current),presentationCurrent);
  internal Task<bool> OpenGuideAsync(uint quest,long selectedEntity,CancellationToken stop)
   =>OpenGuideCoreAsync((session,current)=>session.BeginDialogueAsync(quest,selectedEntity,stop,current));
- async Task<bool> OpenGuideCoreAsync(Func<NewRebindTaskSessionLifetime,Func<bool>,Task<bool>> begin)
+ async Task<bool> OpenGuideCoreAsync(Func<NewRebindTaskSessionLifetime,Func<bool>,Task<bool>> begin,Func<bool>? presentationCurrent=null)
  {
   if(guideOpening)throw new InvalidOperationException("queued_root_guide_open_pending");
   if(retired||!IsInsideTree()||IsQueuedForDeletion())return false;
   var session=coordinator.GuideSession;long generation=++guideGeneration;guideOpening=true;
-  bool Current()=>GodotObject.IsInstanceValid(this)&&!retired&&!coordinator.IsRetired&&IsInsideTree()&&!IsQueuedForDeletion()&&guideGeneration==generation;
+  bool Current()=>GodotObject.IsInstanceValid(this)&&!retired&&!coordinator.IsRetired&&IsInsideTree()&&!IsQueuedForDeletion()&&guideGeneration==generation&&(presentationCurrent?.Invoke()??true);
   try
   {
    bool opened=await begin(session,Current);

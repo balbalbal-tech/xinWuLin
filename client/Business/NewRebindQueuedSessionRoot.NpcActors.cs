@@ -12,8 +12,9 @@ internal sealed partial class NewRebindQueuedSessionRoot
   _=coordinator.GuideSession;var snapshot=coordinator.NpcCandidates;
   var entries=snapshot.Rows.Select(row=>new NewRebindNpcActorSelection.Entry(row,row.Entity.EntityId,row.Entity.PrototypeId,row.Entity.ModelId,row.Entity.Name,new((float)row.Entity.X,(float)row.Entity.Y,(float)row.Entity.Z),(float)row.Entity.Heading)).ToArray();
   var display=new NewRebindNpcActorSelection{Name="NewRebindPublisherActors"};npcActors=display;
-  bool Current(object row)=>GodotObject.IsInstanceValid(this)&&!retired&&IsInsideTree()&&!IsQueuedForDeletion()&&ReferenceEquals(npcActors,display)&&row is NewRebindNpcCandidate candidate&&coordinator.IsCurrent(snapshot,candidate);
-  try{AddChild(display);display.Mount(entries,Current,row=>Current(row)?OpenNpcGuideAsync(snapshot,(NewRebindNpcCandidate)row,CancellationToken.None):Task.FromResult(false));}
+  bool DisplayCurrent()=>GodotObject.IsInstanceValid(display)&&display.IsPresentationAlive&&ReferenceEquals(npcActors,display);
+  bool Current(object row)=>GodotObject.IsInstanceValid(this)&&!retired&&IsInsideTree()&&!IsQueuedForDeletion()&&DisplayCurrent()&&row is NewRebindNpcCandidate candidate&&coordinator.IsCurrent(snapshot,candidate);
+  try{AddChild(display);display.Mount(entries,Current,row=>Current(row)?OpenNpcGuideAsync(snapshot,(NewRebindNpcCandidate)row,CancellationToken.None,DisplayCurrent):Task.FromResult(false));}
   catch{RetireNpcActors();throw;}
  }
  void RetireNpcActors()

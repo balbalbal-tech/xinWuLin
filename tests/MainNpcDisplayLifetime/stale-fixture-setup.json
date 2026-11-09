@@ -1,0 +1,6 @@
+{
+  "retire-01": "normal67 only; copy2 historical mtime caused incremental stale Probe",
+  "remove-01": "normal67 only; same setup",
+  "dll_sha256": "dd43cf5a76925e921c3585256db7a46c600dc393766765c9e0fd5f76dc5f7a7e",
+  "remedy": "write new Probe with current mtime and add runtime MVID/PDB source SHA assertions; guard unchanged"
+}

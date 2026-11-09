@@ -11,6 +11,7 @@ internal sealed partial class NewRebindNpcActorSelection:Node3D
  internal sealed record Entry(object Reference,uint EntityId,uint PrototypeId,uint ModelId,string Name,Vector3 SourcePosition,float Heading);
  readonly List<(Entry Row,ActorView Actor)> actors=new();
  Func<object,bool>? current;Func<object,Task<bool>>? select;bool mounted,retired,selecting;
+ internal bool IsPresentationAlive=>!retired&&IsInsideTree()&&!IsQueuedForDeletion();
  internal Exception? Failure{get;private set;}
  internal static string ModelPath(uint prototype,uint model)
  {

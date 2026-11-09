@@ -1,0 +1,2000 @@
+{
+  "base_main": "19025a0de1c6591a08623d20d02cff1c05706c1b",
+  "sources_and_project_resources": {
+    "client/Business/INewRebindTaskPresentation.cs": {
+      "base": "dc63b87a276183b207a1675f4f5cd0c42a5214a2900e247f53a90b4b196d02cf",
+      "compiled": "dc63b87a276183b207a1675f4f5cd0c42a5214a2900e247f53a90b4b196d02cf",
+      "patched": false
+    },
+    "client/Business/NewMultiPartBagController.cs": {
+      "base": "ca5f282abf7b57f7c285a4ee6ca0748903dba3b14bc75b9553ac97d1b2654cc2",
+      "compiled": "ca5f282abf7b57f7c285a4ee6ca0748903dba3b14bc75b9553ac97d1b2654cc2",
+      "patched": false
+    },
+    "client/Business/NewMultiPartSelectedClient.cs": {
+      "base": "cbef8c5a1ce4d86eb71c2c34480fd28a5c0a58af21778d4b9bcf1d7d43e47540",
+      "compiled": "cbef8c5a1ce4d86eb71c2c34480fd28a5c0a58af21778d4b9bcf1d7d43e47540",
+      "patched": false
+    },
+    "client/Business/NewRebindGuideCompletionController.cs": {
+      "base": "8a93a8d2c51a44500a3c3c7b4a9b930c57ce7806b93d88411e37822fc9f309aa",
+      "compiled": "8a93a8d2c51a44500a3c3c7b4a9b930c57ce7806b93d88411e37822fc9f309aa",
+      "patched": false
+    },
+    "client/Business/NewRebindGuideDialogueController.cs": {
+      "base": "c954137c7706c1cd0413afbac94f534e431676c07b9f4266ac844cee501d5ce2",
+      "compiled": "c954137c7706c1cd0413afbac94f534e431676c07b9f4266ac844cee501d5ce2",
+      "patched": false
+    },
+    "client/Business/NewRebindGuideSelectedClient.cs": {
+      "base": "f2569759120abefaf1b31ebe55be4648a0a24107b3f21c25e9473b247e0fd6a4",
+      "compiled": "f2569759120abefaf1b31ebe55be4648a0a24107b3f21c25e9473b247e0fd6a4",
+      "patched": false
+    },
+    "client/Business/NewRebindNpcActorSelection.cs": {
+      "base": "6b76e1fa2ae04654135ae05b0cae68a59a4713d2125b1a51fe4d4634ad179134",
+      "compiled": "9a48bd800a8feaef191b4a93ece41e933ef371ffab76be11d6d863950fe3191f",
+      "patched": true
+    },
+    "client/Business/NewRebindQueuedGuideExchange.cs": {
+      "base": "1acde3211fa5d3c110cbf383a1e29c3154226815994ed257a145d515c2c731fc",
+      "compiled": "1acde3211fa5d3c110cbf383a1e29c3154226815994ed257a145d515c2c731fc",
+      "patched": false
+    },
+    "client/Business/NewRebindQueuedSessionCoordinator.cs": {
+      "base": "fa21bc8f5f0df16bbc7bf086e75cb3ce0e53715e8385bfe148df54d922d38708",
+      "compiled": "fa21bc8f5f0df16bbc7bf086e75cb3ce0e53715e8385bfe148df54d922d38708",
+      "patched": false
+    },
+    "client/Business/NewRebindQueuedSessionRoot.Guide.cs": {
+      "base": "49ff6db4c9dcc6c4b0e6467a7788c1e18b6a338148130b94c6f790f2b5acea68",
+      "compiled": "7cc1fdbf71b24580a6d72fe3b40d84dc73db1376f28eb6ca03aa15485d7a5c62",
+      "patched": true
+    },
+    "client/Business/NewRebindQueuedSessionRoot.NpcActors.cs": {
+      "base": "583090160431ae54198d19d24c438e0d0e3ab908d3a53d15f4fd7153c7438e39",
+      "compiled": "a003dd88480dc67462ee0f6c5dde4b2556a51d84cb4d135d0400639ce7e0d61a",
+      "patched": true
+    },
+    "client/Business/NewRebindTaskFormAdapter.cs": {
+      "base": "e3ab77b1f492a413dc9072208f307f9a72a31d8977bf6d7cd4583f93f173de1d",
+      "compiled": "e3ab77b1f492a413dc9072208f307f9a72a31d8977bf6d7cd4583f93f173de1d",
+      "patched": false
+    },
+    "client/Business/NewRebindTaskSessionLifetime.Restore.cs": {
+      "base": "4503b4612dd5a804acd2948749ce42d1b7ae4c67479bd60e154a7094dbc7f32b",
+      "compiled": "4503b4612dd5a804acd2948749ce42d1b7ae4c67479bd60e154a7094dbc7f32b",
+      "patched": false
+    },
+    "client/Business/NewRebindTaskSessionLifetime.cs": {
+      "base": "8bff1e894da9f2553d11e4be8709ad8a238afa5b4dadc35ad652f6a5b15f7773",
+      "compiled": "8bff1e894da9f2553d11e4be8709ad8a238afa5b4dadc35ad652f6a5b15f7773",
+      "patched": false
+    },
+    "client/Business/NewRebindTaskTlsLobbyClient.QueuedGuide.cs": {
+      "base": "aeb9fc7c030d7ffe11c40971f3364e54db1e37c04fd055bd5ccb011541012c17",
+      "compiled": "aeb9fc7c030d7ffe11c40971f3364e54db1e37c04fd055bd5ccb011541012c17",
+      "patched": false
+    },
+    "client/Business/NewRebindTaskTlsLobbyClient.QueuedNpc.cs": {
+      "base": "5fb705cd8014b02bb131cd7347db694b7400881d263b5774cc7011f2fb0a3b08",
+      "compiled": "5fb705cd8014b02bb131cd7347db694b7400881d263b5774cc7011f2fb0a3b08",
+      "patched": false
+    },
+    "client/Business/NewRebindTaskTlsLobbyClient.QueuedUnified.cs": {
+      "base": "2bcfc0d22c495c47d8226159eadf97da99c7803d82e8893629322548fe71d050",
+      "compiled": "2bcfc0d22c495c47d8226159eadf97da99c7803d82e8893629322548fe71d050",
+      "patched": false
+    },
+    "client/Business/NewRebindTaskTlsLobbyClient.cs": {
+      "base": "68f29fa24f403b71b5034902ca50d883e9a0e87603237a83f9dae33f3a4bffc3",
+      "compiled": "68f29fa24f403b71b5034902ca50d883e9a0e87603237a83f9dae33f3a4bffc3",
+      "patched": false
+    },
+    "client/Business/NewRebindUnifiedSelectedClient.cs": {
+      "base": "fae3610939c2613f805bc7c2536088e3f6fa08aa68859cad61e4008165b149f5",
+      "compiled": "fae3610939c2613f805bc7c2536088e3f6fa08aa68859cad61e4008165b149f5",
+      "patched": false
+    },
+    "client/Networking/ConnectionGracefulClose.cs": {
+      "base": "38718df238f6720416b11479c5bd5a2229652f7fa4750e98470cb20469f71f34",
+      "compiled": "38718df238f6720416b11479c5bd5a2229652f7fa4750e98470cb20469f71f34",
+      "patched": false
+    },
+    "client/Networking/ConnectionMultiPartFence.cs": {
+      "base": "e1877f084a771da7e60962bafd91da45b2c9d467d2ef8212e382ab6c04d13596",
+      "compiled": "e1877f084a771da7e60962bafd91da45b2c9d467d2ef8212e382ab6c04d13596",
+      "patched": false
+    },
+    "client/Networking/ConnectionReceiveDispatcher.cs": {
+      "base": "b444e3e19f64e683b6a84285ac026dbc7d7f2c73360bc926516ea7cc3e80d917",
+      "compiled": "b444e3e19f64e683b6a84285ac026dbc7d7f2c73360bc926516ea7cc3e80d917",
+      "patched": false
+    },
+    "client/Networking/GameConnection.cs": {
+      "base": "43d892a7baf3608482150ce0999badccd3df6048e83ea2cc0e041fd47313166c",
+      "compiled": "43d892a7baf3608482150ce0999badccd3df6048e83ea2cc0e041fd47313166c",
+      "patched": false
+    },
+    "client/UI/NewQuest1201ConditionAssets.cs": {
+      "base": "677b0e4918bec4082502a5adbbff7b3aa4539669dffdd6e55dec9dbef082f842",
+      "compiled": "677b0e4918bec4082502a5adbbff7b3aa4539669dffdd6e55dec9dbef082f842",
+      "patched": false
+    },
+    "client/UI/NewRebindGuideDialogueView.Lifetime.cs": {
+      "base": "ac51bb451883a033996ca50e5598433fc70995e7ccbf7e26b17f0458b55c7442",
+      "compiled": "ac51bb451883a033996ca50e5598433fc70995e7ccbf7e26b17f0458b55c7442",
+      "patched": false
+    },
+    "client/UI/NewRebindGuideDialogueView.cs": {
+      "base": "78e9501e30833f74513e688f8e8034a8963ff25c6f812cc3a0ce48b134645386",
+      "compiled": "78e9501e30833f74513e688f8e8034a8963ff25c6f812cc3a0ce48b134645386",
+      "patched": false
+    },
+    "client/UI/NewRebindSourceTaskEntry.cs": {
+      "base": "cafd6485b07e15fd04db36c7aba7835d023445a34c46423beff2cefe3d9d7cce",
+      "compiled": "cafd6485b07e15fd04db36c7aba7835d023445a34c46423beff2cefe3d9d7cce",
+      "patched": false
+    },
+    "client/UI/NewRebindTaskSelectorView.cs": {
+      "base": "170d3a01af05608d901f0fe1c7fab1f7868fb30b8e2bb157b8250694793a9984",
+      "compiled": "170d3a01af05608d901f0fe1c7fab1f7868fb30b8e2bb157b8250694793a9984",
+      "patched": false
+    },
+    "client/UI/NewSourceTaskFormContract.cs": {
+      "base": "43dbc0743dee6c6181246f6c8cebc54e1015287a0ce3d363004e69a45c5f41cf",
+      "compiled": "43dbc0743dee6c6181246f6c8cebc54e1015287a0ce3d363004e69a45c5f41cf",
+      "patched": false
+    },
+    "client/UI/NewSourceTaskFormView.cs": {
+      "base": "a658ec95df76d6a5063b8f6faeb095376e500e634c91bae0c30965bbcca7c10f",
+      "compiled": "a658ec95df76d6a5063b8f6faeb095376e500e634c91bae0c30965bbcca7c10f",
+      "patched": false
+    },
+    "client/UI/SourceFonts.cs": {
+      "base": "a477f5efc4b84acb906aab4e889fe9a1249e3ed274ff03dee7a86d08a2adef94",
+      "compiled": "a477f5efc4b84acb906aab4e889fe9a1249e3ed274ff03dee7a86d08a2adef94",
+      "patched": false
+    },
+    "client/UI/SourceIcons.cs": {
+      "base": "c6d000c491c08767cd6bb86f76bdfea72b1582af2e25f62239052f186311e4e8",
+      "compiled": "c6d000c491c08767cd6bb86f76bdfea72b1582af2e25f62239052f186311e4e8",
+      "patched": false
+    },
+    "client/UI/SourcePrefabView.Construction.cs": {
+      "base": "e4b072c9c95ab5ab3fa2bac8a2757752ca6f4021b6fed3607c215f72f4a4ff8e",
+      "compiled": "e4b072c9c95ab5ab3fa2bac8a2757752ca6f4021b6fed3607c215f72f4a4ff8e",
+      "patched": false
+    },
+    "client/UI/SourcePrefabView.Layout.cs": {
+      "base": "1fa289fe1cef307517dc4a40ea0edd5460e7bf53b775ee206469cb1e6a573779",
+      "compiled": "1fa289fe1cef307517dc4a40ea0edd5460e7bf53b775ee206469cb1e6a573779",
+      "patched": false
+    },
+    "client/UI/SourcePrefabView.cs": {
+      "base": "fa7c618280706853db0427ad877e7949f69f79fbcaec886d961f23772471145b",
+      "compiled": "fa7c618280706853db0427ad877e7949f69f79fbcaec886d961f23772471145b",
+      "patched": false
+    },
+    "client/UI/SourceScrollRegion.ButtonDrag.cs": {
+      "base": "bba0bc1caf489f4f8ad4a23a6976cadca7d3db0dfd5821fe4ac269fd0198b4aa",
+      "compiled": "bba0bc1caf489f4f8ad4a23a6976cadca7d3db0dfd5821fe4ac269fd0198b4aa",
+      "patched": false
+    },
+    "client/UI/SourceUiPngInput.cs": {
+      "base": "9907e5254db7f281c4cd21fb5fea62d830cfd16d8ff423a8eb2d372f9497ef53",
+      "compiled": "9907e5254db7f281c4cd21fb5fea62d830cfd16d8ff423a8eb2d372f9497ef53",
+      "patched": false
+    },
+    "client/UI/SourceUiResourceAssets.cs": {
+      "base": "3361d8462e7f87336306bfc027fc3c98936ae8171ab8fd9b0f1b34e88dbce6bb",
+      "compiled": "3361d8462e7f87336306bfc027fc3c98936ae8171ab8fd9b0f1b34e88dbce6bb",
+      "patched": false
+    },
+    "client/UI/Ui.cs": {
+      "base": "5410d47bf322df5d7ce5597c2e314963c50d86e08573b2d0edeaa54316f37d05",
+      "compiled": "5410d47bf322df5d7ce5597c2e314963c50d86e08573b2d0edeaa54316f37d05",
+      "patched": false
+    },
+    "client/World/AssetFile.cs": {
+      "base": "63dd42cbfa9f14d52d6d258e54b4fc52aac71b77f52b1131b698ea9ea206cf31",
+      "compiled": "63dd42cbfa9f14d52d6d258e54b4fc52aac71b77f52b1131b698ea9ea206cf31",
+      "patched": false
+    },
+    "server-business/Online/CharacterDirectory/NewCombinedCharacterWorldRootFactory.cs": {
+      "base": "0b03961fcb17f4596e3441cba045220666dde0b0ef5130d6b2e966c54d82cfe5",
+      "compiled": "0b03961fcb17f4596e3441cba045220666dde0b0ef5130d6b2e966c54d82cfe5",
+      "patched": false
+    },
+    "server-business/Online/CharacterDirectory/NewCombinedLobbySelection.cs": {
+      "base": "9b1d242a1c79ea90fea5a2cd0b8528bd79c365ec435ebeef9aa3cb4fe7a3e5f8",
+      "compiled": "9b1d242a1c79ea90fea5a2cd0b8528bd79c365ec435ebeef9aa3cb4fe7a3e5f8",
+      "patched": false
+    },
+    "server-business/Online/CharacterDirectory/NewMultiPartCharacterWorldRootFactory.cs": {
+      "base": "52053b32c1bcedd63391ed31d3d0ec7aa48cd68d76adaa3dd4431a303691677c",
+      "compiled": "52053b32c1bcedd63391ed31d3d0ec7aa48cd68d76adaa3dd4431a303691677c",
+      "patched": false
+    },
+    "server-business/Online/CharacterDirectory/NewMultiPartLobbySelection.cs": {
+      "base": "c2a82bfb8b272791f9fd04669ec012d8bff46bef7c8beea6f340018f96ef21ca",
+      "compiled": "c2a82bfb8b272791f9fd04669ec012d8bff46bef7c8beea6f340018f96ef21ca",
+      "patched": false
+    },
+    "server-business/Online/CharacterDirectory/NewOrdinaryCharacterDirectory.cs": {
+      "base": "cc91b810eeee34dc0e547dbe998d4658d14cbe98c9d46fc7285b0c055e1ce2c4",
+      "compiled": "cc91b810eeee34dc0e547dbe998d4658d14cbe98c9d46fc7285b0c055e1ce2c4",
+      "patched": false
+    },
+    "server-business/Online/CharacterDirectory/NewOrdinaryCharacterSelectionAuthorization.cs": {
+      "base": "62f39d32fdbbe97ef9ffe90cd047173997a125f3944eef2e7fdf6694f3da66ff",
+      "compiled": "62f39d32fdbbe97ef9ffe90cd047173997a125f3944eef2e7fdf6694f3da66ff",
+      "patched": false
+    },
+    "server-business/Online/CharacterDirectory/NewOrdinaryCharacterWorldRootFactory.cs": {
+      "base": "0c565ce3a6a089d9718dcbcdae0138406cf88aa5d47733a08cbe733b3a189297",
+      "compiled": "0c565ce3a6a089d9718dcbcdae0138406cf88aa5d47733a08cbe733b3a189297",
+      "patched": false
+    },
+    "server-business/Online/CharacterDirectory/NewRebindCharacterWorldRootFactory.cs": {
+      "base": "6f559ca4bd503e19af378c66f5c74051c0964f76852413c02c46897d78012020",
+      "compiled": "6f559ca4bd503e19af378c66f5c74051c0964f76852413c02c46897d78012020",
+      "patched": false
+    },
+    "server-business/Online/CharacterDirectory/NewRebindTaskTlsSelection.cs": {
+      "base": "ae0d373bffd2223421165a1dca7eadab5c339491e4afa4ed9748a44df0e04468",
+      "compiled": "ae0d373bffd2223421165a1dca7eadab5c339491e4afa4ed9748a44df0e04468",
+      "patched": false
+    },
+    "server-business/Online/New_ConfiguredManualLevelCombatSession.OrdinaryPose.cs": {
+      "base": "7bcf7c53dcca87a85db268d6e8b5f6976f755c3d388010fb3683fa75b45285af",
+      "compiled": "7bcf7c53dcca87a85db268d6e8b5f6976f755c3d388010fb3683fa75b45285af",
+      "patched": false
+    },
+    "server-business/Online/New_ConfiguredManualLevelCombatSession.Proximity.cs": {
+      "base": "70178a25c133b262dfca6273c04d56f03ae3f37e040011425b4ffcb01181bdb0",
+      "compiled": "70178a25c133b262dfca6273c04d56f03ae3f37e040011425b4ffcb01181bdb0",
+      "patched": false
+    },
+    "server-business/Online/New_ConfiguredManualLevelCombatSession.Warning.cs": {
+      "base": "2eb01500b1bddfc31988bab9021a43629dd368c6ff16c5153f75ef28df7b2b2c",
+      "compiled": "2eb01500b1bddfc31988bab9021a43629dd368c6ff16c5153f75ef28df7b2b2c",
+      "patched": false
+    },
+    "server-business/Online/New_ConfiguredManualLevelCombatSession.cs": {
+      "base": "15127aa2af03128453a60915197b836bfe87fcd45f5f6eaf17f256a2f5685af3",
+      "compiled": "15127aa2af03128453a60915197b836bfe87fcd45f5f6eaf17f256a2f5685af3",
+      "patched": false
+    },
+    "server-business/Online/New_ConfiguredManualLevelWorldSave.cs": {
+      "base": "1ecf651b32c1b4647a7f72bd76235cc76114b7aa4e3d821dc969f01abe2560c8",
+      "compiled": "1ecf651b32c1b4647a7f72bd76235cc76114b7aa4e3d821dc969f01abe2560c8",
+      "patched": false
+    },
+    "server-business/Online/ReviewedGuide1267/NewCombinedRebindContactWorld.cs": {
+      "base": "f700272786b94a7574d76c7ad5b2839fea95e840b3197eebd58f66f05d603dc0",
+      "compiled": "f700272786b94a7574d76c7ad5b2839fea95e840b3197eebd58f66f05d603dc0",
+      "patched": false
+    },
+    "server-business/Online/ReviewedGuide1267/NewGuide1267SourceBinding.cs": {
+      "base": "3f6da55557dfde446caa57c9854aed8fd86568429f44db2146ea4b6ff0f29830",
+      "compiled": "3f6da55557dfde446caa57c9854aed8fd86568429f44db2146ea4b6ff0f29830",
+      "patched": false
+    },
+    "server-business/Online/ReviewedGuide1267/NewRebindGuideContactService.cs": {
+      "base": "170ffe24440b318a2a766b7059bcad4dae7295d0faeb0ca5d79489d27986ff53",
+      "compiled": "170ffe24440b318a2a766b7059bcad4dae7295d0faeb0ca5d79489d27986ff53",
+      "patched": false
+    },
+    "server-business/Online/ReviewedGuide1267/NewRebindGuideFrameRoute.cs": {
+      "base": "40895fafc84688b46d2192d732cf03fa6488a7f4a94e106bb27c4bebe36ea8c6",
+      "compiled": "40895fafc84688b46d2192d732cf03fa6488a7f4a94e106bb27c4bebe36ea8c6",
+      "patched": false
+    },
+    "server-business/Online/SourceItems/CombinedEquipmentService.cs": {
+      "base": "42f89653bbeadc609659200fb2498f3a9ac7bad46bfe6a940dc6d3c0e406df08",
+      "compiled": "42f89653bbeadc609659200fb2498f3a9ac7bad46bfe6a940dc6d3c0e406df08",
+      "patched": false
+    },
+    "server-business/Online/SourceItems/CombinedMapEntrySession.cs": {
+      "base": "e67d93eb56f3c31f9197169a85029acf07d3cfbb0df0dbb1fef02a3771254016",
+      "compiled": "e67d93eb56f3c31f9197169a85029acf07d3cfbb0df0dbb1fef02a3771254016",
+      "patched": false
+    },
+    "server-business/Online/SourceItems/CombinedProfileSessionIdentity.cs": {
+      "base": "76b6c992cfb3cb2d30025a9efbd01f423bf6df4ccb1d1546e04748577d64377c",
+      "compiled": "76b6c992cfb3cb2d30025a9efbd01f423bf6df4ccb1d1546e04748577d64377c",
+      "patched": false
+    },
+    "server-business/Online/SourceItems/CombinedSelectedFrameRoute.cs": {
+      "base": "6da3a6fc64c5d997102a0b05f6423600eeb792b882870a3db082346fbf091d2e",
+      "compiled": "6da3a6fc64c5d997102a0b05f6423600eeb792b882870a3db082346fbf091d2e",
+      "patched": false
+    },
+    "server-business/Online/SourceItems/MultiPartEquipmentService.cs": {
+      "base": "1f5b5ae5488910823d4eb8a2746d76d5739b5e4e61deeec895ca0b183da021ca",
+      "compiled": "1f5b5ae5488910823d4eb8a2746d76d5739b5e4e61deeec895ca0b183da021ca",
+      "patched": false
+    },
+    "server-business/Online/SourceItems/MultiPartEquipmentSessionFactory.cs": {
+      "base": "0b2c330677521c2bc5898c8e60ae6d0189fa732a1d7e6de13c23793a610c80d3",
+      "compiled": "0b2c330677521c2bc5898c8e60ae6d0189fa732a1d7e6de13c23793a610c80d3",
+      "patched": false
+    },
+    "server-business/Online/SourceItems/MultiPartSelectedFrameRoute.cs": {
+      "base": "7f2f0451410751e0d68e7142dbd55921cb8be84129d26e41109a065bd1909a07",
+      "compiled": "7f2f0451410751e0d68e7142dbd55921cb8be84129d26e41109a065bd1909a07",
+      "patched": false
+    },
+    "server-business/Online/SourceItems/NewRebindUnifiedHostEntry.cs": {
+      "base": "4bc27dd85cf56bcce632edd357fe276e53badbee4f63792c661700ee1f4abbc3",
+      "compiled": "4bc27dd85cf56bcce632edd357fe276e53badbee4f63792c661700ee1f4abbc3",
+      "patched": false
+    },
+    "server-business/Online/SourceItems/NewRebindUnifiedHostLaunch.cs": {
+      "base": "630466acf5f19eb72ff50bcd754a34ca4182a44ff44054680a3891ca22d4c638",
+      "compiled": "630466acf5f19eb72ff50bcd754a34ca4182a44ff44054680a3891ca22d4c638",
+      "patched": false
+    },
+    "server-business/Online/SourceItems/RebindExecutionSessionIdentity.cs": {
+      "base": "f691a395975f8248e3a394d201a3ef95aa8d04c5ee91883256f6e295196a8466",
+      "compiled": "f691a395975f8248e3a394d201a3ef95aa8d04c5ee91883256f6e295196a8466",
+      "patched": false
+    },
+    "server-business/Online/SourceItems/RebindMapEntrySession.cs": {
+      "base": "98cc49c84c2b009031635d3288d3cb35176aa1240c56d8a30706a6aa8c94e394",
+      "compiled": "98cc49c84c2b009031635d3288d3cb35176aa1240c56d8a30706a6aa8c94e394",
+      "patched": false
+    },
+    "server-business/Online/SourceItems/RebindMobileMapSession.cs": {
+      "base": "7f1bb738f14ae40090ba13c83beceb32600145a72573c509172db85776974916",
+      "compiled": "7f1bb738f14ae40090ba13c83beceb32600145a72573c509172db85776974916",
+      "patched": false
+    },
+    "server-business/Online/SourceItems/RebindMovementFrameRoute.cs": {
+      "base": "6e4ae59fe01407daae07455afd0aec2737e51ca1351511701cb9b556ed80d12f",
+      "compiled": "6e4ae59fe01407daae07455afd0aec2737e51ca1351511701cb9b556ed80d12f",
+      "patched": false
+    },
+    "server-business/Online/SourceItems/RebindNpcCandidates.cs": {
+      "base": "b4bfdbfb1e6257801c7782dcf2338722b342379737119108d7d232fd069f6927",
+      "compiled": "b4bfdbfb1e6257801c7782dcf2338722b342379737119108d7d232fd069f6927",
+      "patched": false
+    },
+    "server-business/Online/SourceItems/RebindUnifiedFrameRoute.cs": {
+      "base": "8de9aa3acbe34f25d164886a59fb839c4143b2bb310076fe0f404109cd107ce0",
+      "compiled": "8de9aa3acbe34f25d164886a59fb839c4143b2bb310076fe0f404109cd107ce0",
+      "patched": false
+    },
+    "shared/New_CombinedEquipmentProtocol.cs": {
+      "base": "65cebda94fe3a9acabd793c03bc88cd6c242fd303f4b93984e5bcfa5e59bc1ab",
+      "compiled": "65cebda94fe3a9acabd793c03bc88cd6c242fd303f4b93984e5bcfa5e59bc1ab",
+      "patched": false
+    },
+    "shared/New_CombinedEquipmentReply.cs": {
+      "base": "7c363a6e7a6c4e784936f9066888cce9f82540e35e159f1adb64a66e6cf8043e",
+      "compiled": "7c363a6e7a6c4e784936f9066888cce9f82540e35e159f1adb64a66e6cf8043e",
+      "patched": false
+    },
+    "shared/New_CombinedEquipmentSource.cs": {
+      "base": "49562aa80258c67dd46c7901000ad62509aeaad22176a2ec55330aa822ffeed7",
+      "compiled": "49562aa80258c67dd46c7901000ad62509aeaad22176a2ec55330aa822ffeed7",
+      "patched": false
+    },
+    "shared/New_CombinedEquipmentTransport.cs": {
+      "base": "13ab579f98802ee2d7680c806e9e10a12403b4d110438b51ae532c6fa623f948",
+      "compiled": "13ab579f98802ee2d7680c806e9e10a12403b4d110438b51ae532c6fa623f948",
+      "patched": false
+    },
+    "shared/New_CombinedRebindLoginProtocol.cs": {
+      "base": "1e11a53b9264f82ae66ec8388934db2179bffcea5e7737cc29f519c7a8c7e49b",
+      "compiled": "1e11a53b9264f82ae66ec8388934db2179bffcea5e7737cc29f519c7a8c7e49b",
+      "patched": false
+    },
+    "shared/New_CombinedRebindReadProtocol.cs": {
+      "base": "e6816aee51003221d258f20d6a8546481dab2e51955f680ffad34868abd7c212",
+      "compiled": "e6816aee51003221d258f20d6a8546481dab2e51955f680ffad34868abd7c212",
+      "patched": false
+    },
+    "shared/New_CombinedSelectionJoin.cs": {
+      "base": "3bd8a1a8be73404286ff2f9f85ea9d46568837ed1f181659bedae131d23bbb13",
+      "compiled": "3bd8a1a8be73404286ff2f9f85ea9d46568837ed1f181659bedae131d23bbb13",
+      "patched": false
+    },
+    "shared/New_MultiPartEquipmentProtocol.cs": {
+      "base": "0a9cd204ef7384b8216d5315682426fe079fbc71b2035c1ae066963891b811af",
+      "compiled": "0a9cd204ef7384b8216d5315682426fe079fbc71b2035c1ae066963891b811af",
+      "patched": false
+    },
+    "shared/New_MultiPartEquipmentReply.cs": {
+      "base": "a50842140bf341edf19349c9a631617a8bf34f09ea34e35669478b5cba0225d8",
+      "compiled": "a50842140bf341edf19349c9a631617a8bf34f09ea34e35669478b5cba0225d8",
+      "patched": false
+    },
+    "shared/New_MultiPartEquipmentTransport.cs": {
+      "base": "3ddfddc0870381bb5ed398fa7fa0e05298dc3a21056ff44acbf8ad149d6b0ce4",
+      "compiled": "3ddfddc0870381bb5ed398fa7fa0e05298dc3a21056ff44acbf8ad149d6b0ce4",
+      "patched": false
+    },
+    "shared/New_MultiPartSelectionJoin.cs": {
+      "base": "7a24721737b3d224cad4e717a6dc9f4338387040a8a06f789ed18aefb0fa8ac2",
+      "compiled": "7a24721737b3d224cad4e717a6dc9f4338387040a8a06f789ed18aefb0fa8ac2",
+      "patched": false
+    },
+    "shared/New_RebindGuideProtocol.cs": {
+      "base": "a1411585fac1b048646deff4c68be74ff02b0ed4e0359f28664abf74e1b9d6d4",
+      "compiled": "a1411585fac1b048646deff4c68be74ff02b0ed4e0359f28664abf74e1b9d6d4",
+      "patched": false
+    },
+    "shared/New_RebindMovementProtocol.cs": {
+      "base": "a0b1fb79ae41c71933cc3e399b69242dcf1c2e80e1c5117a9a82e9f0b9b21e49",
+      "compiled": "a0b1fb79ae41c71933cc3e399b69242dcf1c2e80e1c5117a9a82e9f0b9b21e49",
+      "patched": false
+    },
+    "shared/New_RebindNpcCandidates.cs": {
+      "base": "16a8372d6275532876beea986527d8409dcd9283f0e599b94055ef06be8391d2",
+      "compiled": "16a8372d6275532876beea986527d8409dcd9283f0e599b94055ef06be8391d2",
+      "patched": false
+    },
+    "shared/New_RebindTaskChannelOpen.cs": {
+      "base": "df9708697a45a7efbe09befc2e3aa6e9ad5a5ab75a0b75bcff52c7ebc1a78e9b",
+      "compiled": "df9708697a45a7efbe09befc2e3aa6e9ad5a5ab75a0b75bcff52c7ebc1a78e9b",
+      "patched": false
+    },
+    "shared/New_RebindTaskMapJoin.cs": {
+      "base": "97ea55469742b80034fce960a6c99bec7f61b8521fe3cabf5ea2e2fbed370700",
+      "compiled": "97ea55469742b80034fce960a6c99bec7f61b8521fe3cabf5ea2e2fbed370700",
+      "patched": false
+    },
+    "shared/New_RebindTaskSessionIntent.cs": {
+      "base": "389cd4b3127a81a1621094070867c94d0752fc7749f5122d63f863377ca3dea9",
+      "compiled": "389cd4b3127a81a1621094070867c94d0752fc7749f5122d63f863377ca3dea9",
+      "patched": false
+    },
+    "shared/New_RebindUnifiedJoin.cs": {
+      "base": "bb8449b0bdc8813aa293b6447990e2c4973fd62772b859700f1a272e0e8c17d2",
+      "compiled": "bb8449b0bdc8813aa293b6447990e2c4973fd62772b859700f1a272e0e8c17d2",
+      "patched": false
+    },
+    "client/Business/AdventureAvatarAssets.cs": {
+      "base": "d87b2b299551d3c7bb3a2c78c23f5abacb5314c73fdb9adaca7df5791b3cc1a2",
+      "compiled": "d87b2b299551d3c7bb3a2c78c23f5abacb5314c73fdb9adaca7df5791b3cc1a2",
+      "patched": false
+    },
+    "client/Business/All31/NewAll31ClientMapRegistry.cs": {
+      "base": "690b596c3c651e9ae22d84808bb68b60be3053149ed135c80778976ac3bbf579",
+      "compiled": "690b596c3c651e9ae22d84808bb68b60be3053149ed135c80778976ac3bbf579",
+      "patched": false
+    },
+    "client/Business/All31MotionState.cs": {
+      "base": "ef5143c9ae7e1ce87c9c298040bd25f2965108a90550aa0742904cb5f2b5a487",
+      "compiled": "ef5143c9ae7e1ce87c9c298040bd25f2965108a90550aa0742904cb5f2b5a487",
+      "patched": false
+    },
+    "client/Business/CombatTestClothingAppearance.cs": {
+      "base": "09819f819314db4b8d5aef387b00e2abff62b5fbce5b3508aaba09855401b332",
+      "compiled": "09819f819314db4b8d5aef387b00e2abff62b5fbce5b3508aaba09855401b332",
+      "patched": false
+    },
+    "client/Business/CombatTestEquipmentAppearance.cs": {
+      "base": "f2ab8dd645c980bf82b57cc6cc2f4ff7e3a56af7ad73868698082f199bd54870",
+      "compiled": "f2ab8dd645c980bf82b57cc6cc2f4ff7e3a56af7ad73868698082f199bd54870",
+      "patched": false
+    },
+    "client/Business/CombatTestItemGate.cs": {
+      "base": "7968fefbdc6f9901789b9a01978a8ad8a12fb27442ddb64d53a7a1f528ec1f13",
+      "compiled": "7968fefbdc6f9901789b9a01978a8ad8a12fb27442ddb64d53a7a1f528ec1f13",
+      "patched": false
+    },
+    "client/Business/ConfiguredWeaponAppearance.cs": {
+      "base": "441cf5063dda58b314ff71aea8b9da4cb0d382eb16953810acee7cfcd34e6975",
+      "compiled": "441cf5063dda58b314ff71aea8b9da4cb0d382eb16953810acee7cfcd34e6975",
+      "patched": false
+    },
+    "client/Business/ConfiguredWorld/NewConfiguredPresentationPolicy.cs": {
+      "base": "16bff5220e84aa23b13f027e60e3bf4549c165abef7f486a27c37bc754971237",
+      "compiled": "16bff5220e84aa23b13f027e60e3bf4549c165abef7f486a27c37bc754971237",
+      "patched": false
+    },
+    "client/Business/FieldAi/NewFieldAiPresentationState.cs": {
+      "base": "1f9068eec60938b0d32e1cdbc2d0acdd64648b40c374c599c722f014534bd82a",
+      "compiled": "1f9068eec60938b0d32e1cdbc2d0acdd64648b40c374c599c722f014534bd82a",
+      "patched": false
+    },
+    "client/Business/FieldAi/NewFieldMapScopedClientMapIdentity.cs": {
+      "base": "4344fd320d82100ddde0aef1968530c4e3b2ed140663cc1c0d1c44dc4401b1d8",
+      "compiled": "4344fd320d82100ddde0aef1968530c4e3b2ed140663cc1c0d1c44dc4401b1d8",
+      "patched": false
+    },
+    "client/Business/FieldAi/NewFieldV3ClientMapIdentity.cs": {
+      "base": "fc5e63305c1d82f422741667d4c9e390598781929925e059a1dba8201538a618",
+      "compiled": "fc5e63305c1d82f422741667d4c9e390598781929925e059a1dba8201538a618",
+      "patched": false
+    },
+    "client/Business/FieldAi/NewFieldV3PolicySet.cs": {
+      "base": "60414df1d8b2ec1e2529b14c8f354157854cb9c53d913fc6dca04f16d60f2231",
+      "compiled": "60414df1d8b2ec1e2529b14c8f354157854cb9c53d913fc6dca04f16d60f2231",
+      "patched": false
+    },
+    "client/Business/FieldAi/NewMapScopedFieldPolicyBundle.cs": {
+      "base": "2804984532612cc3da2be3f64048656e91fb07c1d1c77418f1865f48c5c45678",
+      "compiled": "2804984532612cc3da2be3f64048656e91fb07c1d1c77418f1865f48c5c45678",
+      "patched": false
+    },
+    "client/Business/FieldAi/NewMapScopedFieldPolicySet.cs": {
+      "base": "db70ab08a476f92ef5c972234fe155dd88e3fb0a3579fb446386f16c14ddd380",
+      "compiled": "db70ab08a476f92ef5c972234fe155dd88e3fb0a3579fb446386f16c14ddd380",
+      "patched": false
+    },
+    "client/Business/MobileBootstrapAssets.ConfiguredCatalog.cs": {
+      "base": "3e0eafd4551edc4a4e858c02d0d216a27148e94a8d23f6b45afafd9c109e2ffb",
+      "compiled": "3e0eafd4551edc4a4e858c02d0d216a27148e94a8d23f6b45afafd9c109e2ffb",
+      "patched": false
+    },
+    "client/Business/MobileBootstrapAssets.MountManifest.cs": {
+      "base": "57c9843d50503cbc5362dcedb47aad272d7026b955ee091a7d7cd50cc6a434d6",
+      "compiled": "57c9843d50503cbc5362dcedb47aad272d7026b955ee091a7d7cd50cc6a434d6",
+      "patched": false
+    },
+    "client/Business/MobileBootstrapAssets.NpcPropSockets.cs": {
+      "base": "539466c1d517e145d99e8f52bb5c4de182ce69c4d2daa1954a993a9986c1d3de",
+      "compiled": "539466c1d517e145d99e8f52bb5c4de182ce69c4d2daa1954a993a9986c1d3de",
+      "patched": false
+    },
+    "client/Business/MobileBootstrapAssets.Rabbits.cs": {
+      "base": "f186515dcd311e4dc800e9cf9a693c583f11ef8c3a899ff16c0155b7f00eef82",
+      "compiled": "f186515dcd311e4dc800e9cf9a693c583f11ef8c3a899ff16c0155b7f00eef82",
+      "patched": false
+    },
+    "client/Business/MobileBootstrapAssets.SourceWorld.cs": {
+      "base": "9c208cc7b9ce94874c9cff1b06d5a66054f597998ac59a6a5878d8e35192a77d",
+      "compiled": "9c208cc7b9ce94874c9cff1b06d5a66054f597998ac59a6a5878d8e35192a77d",
+      "patched": false
+    },
+    "client/Business/MobileBootstrapAssets.cs": {
+      "base": "8fcd784c2c0c3d41d5c709266732922db1d8bcad955ab60a1738006890a0ebb9",
+      "compiled": "8fcd784c2c0c3d41d5c709266732922db1d8bcad955ab60a1738006890a0ebb9",
+      "patched": false
+    },
+    "client/Business/NewAll31DeathInteractionGate.cs": {
+      "base": "854b035a3cb30bd46ae503e01d3f51378f55cdd5cbdcba5741ff91617c4c90e8",
+      "compiled": "854b035a3cb30bd46ae503e01d3f51378f55cdd5cbdcba5741ff91617c4c90e8",
+      "patched": false
+    },
+    "client/Business/NewOrdinaryMonsterPoseClientState.cs": {
+      "base": "56793527765929b2b097ccbe9f31d2b43d21e9ae6c33c05a6870d6528e9932c8",
+      "compiled": "56793527765929b2b097ccbe9f31d2b43d21e9ae6c33c05a6870d6528e9932c8",
+      "patched": false
+    },
+    "client/Business/NewTaskNpcVisualCatalog.cs": {
+      "base": "8e5e814115a09bee40c2cabe7ef015fe637761962e3c4b033bbf224df0df6dbe",
+      "compiled": "8e5e814115a09bee40c2cabe7ef015fe637761962e3c4b033bbf224df0df6dbe",
+      "patched": false
+    },
+    "client/Business/NewWorldCombatMotionState.cs": {
+      "base": "fc9b78f519d696f305794a589a116c3dd1815ccee7b19f5b89732b60065ae8f0",
+      "compiled": "fc9b78f519d696f305794a589a116c3dd1815ccee7b19f5b89732b60065ae8f0",
+      "patched": false
+    },
+    "client/Business/NewWorldCorpseWindow.cs": {
+      "base": "47cf1165c03cdc1b4c29057e4938ab45d954ad257ab33a5106b2559be87687b6",
+      "compiled": "47cf1165c03cdc1b4c29057e4938ab45d954ad257ab33a5106b2559be87687b6",
+      "patched": false
+    },
+    "client/Business/NewWorldImportedMotionContract.cs": {
+      "base": "da4fcebf448ae3a5bff552445d8165ef97e2e45530c50d17985498f8dc50aff9",
+      "compiled": "da4fcebf448ae3a5bff552445d8165ef97e2e45530c50d17985498f8dc50aff9",
+      "patched": false
+    },
+    "client/Business/TrainingAssets.cs": {
+      "base": "df19a48dd565240c25b0d8811de75dcbd78083a5d62dca05307e04f1c8fcb9b9",
+      "compiled": "df19a48dd565240c25b0d8811de75dcbd78083a5d62dca05307e04f1c8fcb9b9",
+      "patched": false
+    },
+    "client/Networking/ConnectionKeepalive.cs": {
+      "base": "5edf54114056df93e8647616f7461b59366fd6e4e3f9107a6f5a876f2e8cf387",
+      "compiled": "5edf54114056df93e8647616f7461b59366fd6e4e3f9107a6f5a876f2e8cf387",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileAttributeState.cs": {
+      "base": "7728d7894735a65df39ee8fc4c976070ea7d3005aa00dbd65170f98023116a2a",
+      "compiled": "7728d7894735a65df39ee8fc4c976070ea7d3005aa00dbd65170f98023116a2a",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.AggregatedQi.cs": {
+      "base": "4943033d2be5417febc7f4dcbf39178bdbe5bd43c00cad0ff42a284695c85cbc",
+      "compiled": "4943033d2be5417febc7f4dcbf39178bdbe5bd43c00cad0ff42a284695c85cbc",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.Announcements.cs": {
+      "base": "a2b4818c3e7dfc4d49676a76e812b05fd94debabc3c0b751f9e4341397d4631f",
+      "compiled": "a2b4818c3e7dfc4d49676a76e812b05fd94debabc3c0b751f9e4341397d4631f",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.AuthenticationTransaction.cs": {
+      "base": "604ce4a23467f14ab8aebe7397b6ee80848e93bee886dbeba3483d0bebd073db",
+      "compiled": "604ce4a23467f14ab8aebe7397b6ee80848e93bee886dbeba3483d0bebd073db",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.BasicAttack.cs": {
+      "base": "a3ff65c9559831e2d90538deaa32fb80068e622200863588c0080ab7cf9b50f8",
+      "compiled": "a3ff65c9559831e2d90538deaa32fb80068e622200863588c0080ab7cf9b50f8",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.BladeCooldown.cs": {
+      "base": "80228d77982e3007b7ffe2c1760f1aacfc7ad1db2949c235ce4617580d505f39",
+      "compiled": "80228d77982e3007b7ffe2c1760f1aacfc7ad1db2949c235ce4617580d505f39",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.BladeEnemyCombat.cs": {
+      "base": "cbbf8883f127a577f37b798539ce19e059b96a51a2e3801b4fdf57a10a8f899e",
+      "compiled": "cbbf8883f127a577f37b798539ce19e059b96a51a2e3801b4fdf57a10a8f899e",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.BladeGasSupply.cs": {
+      "base": "bf3c9ea44c239b651f4da4bebabf49dd37bb8f3548defa6ae5f7e42e25e9c1f1",
+      "compiled": "bf3c9ea44c239b651f4da4bebabf49dd37bb8f3548defa6ae5f7e42e25e9c1f1",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.BladeObserver.cs": {
+      "base": "d80e555dc6354e02bb27c4790df35200c5f43803a6e5856119fc03d3dca479c9",
+      "compiled": "d80e555dc6354e02bb27c4790df35200c5f43803a6e5856119fc03d3dca479c9",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.BladeRootCombat.cs": {
+      "base": "dba45dc81d16befda0bfa311406645080efd57904fd350fd91a13dc605b234f8",
+      "compiled": "dba45dc81d16befda0bfa311406645080efd57904fd350fd91a13dc605b234f8",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.BladeRootEndurance.cs": {
+      "base": "662766bf0eac5a83190acb902e21c373693b52fe72bd2ce6116a01e35ca126e5",
+      "compiled": "662766bf0eac5a83190acb902e21c373693b52fe72bd2ce6116a01e35ca126e5",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.BladeRootField.cs": {
+      "base": "949e763a5e01753ae3c9f6b2e3b9548aa3cb85153feeef32050497e448366b0e",
+      "compiled": "949e763a5e01753ae3c9f6b2e3b9548aa3cb85153feeef32050497e448366b0e",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.Chanyuan.cs": {
+      "base": "5d72ad225ea03d5dc64742664e1dd926f584b33b5f388cdb1b6a9ba905107b86",
+      "compiled": "5d72ad225ea03d5dc64742664e1dd926f584b33b5f388cdb1b6a9ba905107b86",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.Chase.cs": {
+      "base": "7c214a9ead3d2bed650c37cd078e79e0f458e4c244795185f356904a93094937",
+      "compiled": "7c214a9ead3d2bed650c37cd078e79e0f458e4c244795185f356904a93094937",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatCooldown.cs": {
+      "base": "c51a83d9cb8987462e3bb66e91bef24d47cc2b4a807ebb9409c310b4fb7522f6",
+      "compiled": "c51a83d9cb8987462e3bb66e91bef24d47cc2b4a807ebb9409c310b4fb7522f6",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs": {
+      "base": "49ef4314904ecf2db561f69870e4b8f29ba162d3d3b47c17cf73ab0906e67845",
+      "compiled": "49ef4314904ecf2db561f69870e4b8f29ba162d3d3b47c17cf73ab0906e67845",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.ConfiguredEquipment.cs": {
+      "base": "7e34076cb240123372463eed5123ee07e3da1b6fa66aad938a6236bc91d6ed1f",
+      "compiled": "7e34076cb240123372463eed5123ee07e3da1b6fa66aad938a6236bc91d6ed1f",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.ConfiguredEquipmentCombat.cs": {
+      "base": "eb45501c82e8217208b34b8d4e1c859cb0981e7cd939c7014a164ee924ed8d04",
+      "compiled": "eb45501c82e8217208b34b8d4e1c859cb0981e7cd939c7014a164ee924ed8d04",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.ConfiguredMedicineV3.cs": {
+      "base": "7bffb81b9314540c4e5076c50ec6bc27a5a3ca8cdc2bd2e108e4873dd600096e",
+      "compiled": "7bffb81b9314540c4e5076c50ec6bc27a5a3ca8cdc2bd2e108e4873dd600096e",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.DaxumiWindow.cs": {
+      "base": "8761ffbe5f696956561292c335b0c53dc5ee15feee5dab8639e258a44bb733a9",
+      "compiled": "8761ffbe5f696956561292c335b0c53dc5ee15feee5dab8639e258a44bb733a9",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.DensityChase.cs": {
+      "base": "cd7bdcb6427c5a857630a900f397bb8e6a0bbb8e7d730c3165ac65127415c671",
+      "compiled": "cd7bdcb6427c5a857630a900f397bb8e6a0bbb8e7d730c3165ac65127415c671",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.EquipmentInspection.cs": {
+      "base": "4559c22a011da09b78540bc980f3c043851870581535928041b03b1fafbe651a",
+      "compiled": "4559c22a011da09b78540bc980f3c043851870581535928041b03b1fafbe651a",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.FemaleEquipment.cs": {
+      "base": "9f2eb391353b20fc0947b91eb46604dee91883d2793f5eed3ecfd1923d4f1c84",
+      "compiled": "9f2eb391353b20fc0947b91eb46604dee91883d2793f5eed3ecfd1923d4f1c84",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.FemaleProfile.cs": {
+      "base": "aca94c475905857c280741b62ca90e202223391bff6aeaace7fc01ff8165bfc6",
+      "compiled": "aca94c475905857c280741b62ca90e202223391bff6aeaace7fc01ff8165bfc6",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.FixedShopPreview.cs": {
+      "base": "09770afc874c60804814f327e07314cb0da7cddb76e7e7c31c573664a67ed239",
+      "compiled": "09770afc874c60804814f327e07314cb0da7cddb76e7e7c31c573664a67ed239",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.FixedTasks.cs": {
+      "base": "98d7e06faa541cae797384582dd442520cb10734cd710083dfccf2f17da73357",
+      "compiled": "98d7e06faa541cae797384582dd442520cb10734cd710083dfccf2f17da73357",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.FixedTextPreview.cs": {
+      "base": "06b1f4729312a459f1b8671d4dd1041b63137110c8c258f3d46a5cd37abcf3ba",
+      "compiled": "06b1f4729312a459f1b8671d4dd1041b63137110c8c258f3d46a5cd37abcf3ba",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.FuhuTiming.cs": {
+      "base": "d11ada2e9ca11b4e8bdd7a4e0266d31e485d9370568fd5722275284123f0eff7",
+      "compiled": "d11ada2e9ca11b4e8bdd7a4e0266d31e485d9370568fd5722275284123f0eff7",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.HeroLife.cs": {
+      "base": "e3346c3ef022c472df550dff9a228a0fd37e2d398c2582baf571e568ef88d3ff",
+      "compiled": "e3346c3ef022c472df550dff9a228a0fd37e2d398c2582baf571e568ef88d3ff",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.IronSpear.cs": {
+      "base": "8cca1380e71e8b48d998384356b2a6c667cc9f0f559a6e86ee4e0a1b05f56ded",
+      "compiled": "8cca1380e71e8b48d998384356b2a6c667cc9f0f559a6e86ee4e0a1b05f56ded",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.JiayeTiming.cs": {
+      "base": "a11d0325b34da84d3d25d2fca142aace15d0a18bb879e445c199588680e20fc6",
+      "compiled": "a11d0325b34da84d3d25d2fca142aace15d0a18bb879e445c199588680e20fc6",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.LethalRetaliation.cs": {
+      "base": "90ff0ecf9f87a92410787d6de45e23326a4a3e994e5c166b1b023dd837eab311",
+      "compiled": "90ff0ecf9f87a92410787d6de45e23326a4a3e994e5c166b1b023dd837eab311",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.LifeSkills.cs": {
+      "base": "77a25e163fa83f4c0322a8399abb8694a0007ce6ab0db027991192c8e3c47687",
+      "compiled": "77a25e163fa83f4c0322a8399abb8694a0007ce6ab0db027991192c8e3c47687",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.LuohanStop.cs": {
+      "base": "a41714bfb6a5feb13d72f2cb58ec4b48cfd45b722e6ca0befa974c424845d262",
+      "compiled": "a41714bfb6a5feb13d72f2cb58ec4b48cfd45b722e6ca0befa974c424845d262",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.LuohanTiming.cs": {
+      "base": "cb5fccd1c9565c13b181ce8b01d5241d13139f1e70b89d708f7fecf88b9083b6",
+      "compiled": "cb5fccd1c9565c13b181ce8b01d5241d13139f1e70b89d708f7fecf88b9083b6",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.ManualLevelUp.cs": {
+      "base": "98d0296e1c41a7eed12f18c148050dfbb6bfa43c3c845a40accc5f00fddb9aa4",
+      "compiled": "98d0296e1c41a7eed12f18c148050dfbb6bfa43c3c845a40accc5f00fddb9aa4",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.MapTravelGuide.cs": {
+      "base": "77b5df583ff526fd0a4cea7ad13ff3cffdd561c6fc61af03c0d789fffe7f6823",
+      "compiled": "77b5df583ff526fd0a4cea7ad13ff3cffdd561c6fc61af03c0d789fffe7f6823",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.Medicine.cs": {
+      "base": "9598645f057372bf4448dec71fd85cebe8f5709424aca529fb8499f939658574",
+      "compiled": "9598645f057372bf4448dec71fd85cebe8f5709424aca529fb8499f939658574",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.MedicineShortcut.cs": {
+      "base": "6de7ff435e351fd3991063bf7cf304fa31c453fe4091bbd363c289128868241d",
+      "compiled": "6de7ff435e351fd3991063bf7cf304fa31c453fe4091bbd363c289128868241d",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.MovementCompletion.cs": {
+      "base": "6e2dd820bff9c175e9a9af023d8cef79be6c860e4354d767fae8e0e90a501c84",
+      "compiled": "6e2dd820bff9c175e9a9af023d8cef79be6c860e4354d767fae8e0e90a501c84",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.MultiCornerPath.cs": {
+      "base": "d313e4956265b04baeac30d2de0701a4d03b481ff990cc6fec395533558a8cf6",
+      "compiled": "d313e4956265b04baeac30d2de0701a4d03b481ff990cc6fec395533558a8cf6",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.NpcDialogue.cs": {
+      "base": "7ccccab47e975f96f83001ce40eef0a74d7340130af16b15e1b62e139f749dfd",
+      "compiled": "7ccccab47e975f96f83001ce40eef0a74d7340130af16b15e1b62e139f749dfd",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.PracticeCastReply.cs": {
+      "base": "a272cae37def310c5da4163bb260494649207faa690f5caa66bb376a2381d0d0",
+      "compiled": "a272cae37def310c5da4163bb260494649207faa690f5caa66bb376a2381d0d0",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.RegisteredTargets.cs": {
+      "base": "64503334a06f73e8b828ad7889429252a0bcf4dfd69b1a2d5edad4b7f6159a3c",
+      "compiled": "64503334a06f73e8b828ad7889429252a0bcf4dfd69b1a2d5edad4b7f6159a3c",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.RemoteCombatPreview.cs": {
+      "base": "f13937286ba56a3fd2024e6b1aae35cea48817546bb32ac367461163eb408e66",
+      "compiled": "f13937286ba56a3fd2024e6b1aae35cea48817546bb32ac367461163eb408e66",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.RemotePlayerLife.cs": {
+      "base": "5eecccd8bcf79d29a3b9ddf3e141413b297b2fa5cc81e07772cabe0219c4b35d",
+      "compiled": "5eecccd8bcf79d29a3b9ddf3e141413b297b2fa5cc81e07772cabe0219c4b35d",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.RootChant.cs": {
+      "base": "1fc041f3fc0e8184856b81b5ac05875cef234d9f5d702379f618a7a0c9fb7969",
+      "compiled": "1fc041f3fc0e8184856b81b5ac05875cef234d9f5d702379f618a7a0c9fb7969",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.RootMedicine.cs": {
+      "base": "980059b7ffce07721b2f4048f74041ee9bfeb5fb2e1a633036cde9b1de99df15",
+      "compiled": "980059b7ffce07721b2f4048f74041ee9bfeb5fb2e1a633036cde9b1de99df15",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.RootProtection.cs": {
+      "base": "8ef50fe78703c3fe1289290d98d60477c64145b40191aac1f6d742a3a87acc66",
+      "compiled": "8ef50fe78703c3fe1289290d98d60477c64145b40191aac1f6d742a3a87acc66",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.RootWeapons.cs": {
+      "base": "03e717d082c5c1a625c9547d9e1161e34cb5715ded5bd8cc60a89f76a549a989",
+      "compiled": "03e717d082c5c1a625c9547d9e1161e34cb5715ded5bd8cc60a89f76a549a989",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.SelfSupport.cs": {
+      "base": "f4d4fdf9e45d4073d56a4f8a51d6c5476d7c96afb62d121de5decb5aaf01cd09",
+      "compiled": "f4d4fdf9e45d4073d56a4f8a51d6c5476d7c96afb62d121de5decb5aaf01cd09",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.SelfSupportVisuals.cs": {
+      "base": "0a31587ad0bc4f60ad539b0b610912adcfebd63c108a07738be83df30146a9b5",
+      "compiled": "0a31587ad0bc4f60ad539b0b610912adcfebd63c108a07738be83df30146a9b5",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.SourceMovementDiagnostics.cs": {
+      "base": "0a453c9a0da59792413cb9df13728f260b9a94da0c3eba36585493af583d999b",
+      "compiled": "0a453c9a0da59792413cb9df13728f260b9a94da0c3eba36585493af583d999b",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.SourceOwnerMotion.cs": {
+      "base": "7f01ffb47f30823da212db56f0590c763889b773b3104a39aeb4e5d43fbdad59",
+      "compiled": "7f01ffb47f30823da212db56f0590c763889b773b3104a39aeb4e5d43fbdad59",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.SourceWorld.cs": {
+      "base": "85f5878107a9054e18bb9849963e2323fa10701fc49a334f760878d4c8984f14",
+      "compiled": "85f5878107a9054e18bb9849963e2323fa10701fc49a334f760878d4c8984f14",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.Starter261.cs": {
+      "base": "0ff3b19dd444cbe6c3fa2c860df7816e5f4a4d4cd941e5dfe0f013d11ded6ba3",
+      "compiled": "0ff3b19dd444cbe6c3fa2c860df7816e5f4a4d4cd941e5dfe0f013d11ded6ba3",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.TaskFlowV2.cs": {
+      "base": "53a10bbe224725681ebddc01bf132d1c0184aa4cb847ae23990f1e35242be5ac",
+      "compiled": "53a10bbe224725681ebddc01bf132d1c0184aa4cb847ae23990f1e35242be5ac",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.TaskNotifications.cs": {
+      "base": "b8de121e7863f6d1586f7e58fd2aab828efdc4e2c0d438fb952aa079dccce200",
+      "compiled": "b8de121e7863f6d1586f7e58fd2aab828efdc4e2c0d438fb952aa079dccce200",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.TestPreparation.cs": {
+      "base": "5aae10118ba02ea15588d29fa888419809e3a4df5467f74f09cb32858494276c",
+      "compiled": "5aae10118ba02ea15588d29fa888419809e3a4df5467f74f09cb32858494276c",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.TestSupply.cs": {
+      "base": "7e65aa443a33545f76941b31476c45aee030d22a4ba8a57be62433cb1225529f",
+      "compiled": "7e65aa443a33545f76941b31476c45aee030d22a4ba8a57be62433cb1225529f",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.TumoDemo.cs": {
+      "base": "cb6b5be6c80f2e656b76243fc0ecd89806afe4edbbb2dcb870598d623368eb23",
+      "compiled": "cb6b5be6c80f2e656b76243fc0ecd89806afe4edbbb2dcb870598d623368eb23",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.TumoRetirement.cs": {
+      "base": "313711e5bc4f15cdeb045e3d82a8773907adff273f5d405c7fa8df278ff4bf2d",
+      "compiled": "313711e5bc4f15cdeb045e3d82a8773907adff273f5d405c7fa8df278ff4bf2d",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.Wander.cs": {
+      "base": "6c500b307fd10cb7742debdd5e24e25fcd46755715ecef222e8a07dde85cc251",
+      "compiled": "6c500b307fd10cb7742debdd5e24e25fcd46755715ecef222e8a07dde85cc251",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.Wuxiang.cs": {
+      "base": "596fd830445c1c8f38175e7abe60ef50b68ff1b6f2012cbd49b4aa252c80820c",
+      "compiled": "596fd830445c1c8f38175e7abe60ef50b68ff1b6f2012cbd49b4aa252c80820c",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.WuxiangObserver.cs": {
+      "base": "6b56fcf39817a41b4acc46e1342cdf8e0385db4f64f40431c07f32804f3278f4",
+      "compiled": "6b56fcf39817a41b4acc46e1342cdf8e0385db4f64f40431c07f32804f3278f4",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.WuxiangVisuals.cs": {
+      "base": "49261bddd2105d48f133abde88c2cd79222d0f22ff1246eaa467200f9c9506ea",
+      "compiled": "49261bddd2105d48f133abde88c2cd79222d0f22ff1246eaa467200f9c9506ea",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.cs": {
+      "base": "a5a4770692edde25a12b1568c1e7cbdf25aa4a9b607c9e0eec5a7412c3596156",
+      "compiled": "a5a4770692edde25a12b1568c1e7cbdf25aa4a9b607c9e0eec5a7412c3596156",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileBootstrapPresentation.cs": {
+      "base": "ab22e87faa032dfda58cfd10efeb33fc285f5a969d4262ef1f59c9221ae16a4f",
+      "compiled": "ab22e87faa032dfda58cfd10efeb33fc285f5a969d4262ef1f59c9221ae16a4f",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileEquipmentCombatLaunchOptions.cs": {
+      "base": "18efdd1541fd09a87478b7c27dcd5c14fe2f28f9d8d617c946e1b8b1b6e5da3d",
+      "compiled": "18efdd1541fd09a87478b7c27dcd5c14fe2f28f9d8d617c946e1b8b1b6e5da3d",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileEquipmentState.ConfiguredEquipment.cs": {
+      "base": "65f69c4319bf7b17cec294c9a2c1091fe8e89df298425043ed1090920a7f4cf3",
+      "compiled": "65f69c4319bf7b17cec294c9a2c1091fe8e89df298425043ed1090920a7f4cf3",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileEquipmentState.Female.cs": {
+      "base": "003a0a78ec7384d92c43d2657782c5a16895f60281f55e4dec27cd5e8c45004a",
+      "compiled": "003a0a78ec7384d92c43d2657782c5a16895f60281f55e4dec27cd5e8c45004a",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileEquipmentState.RootWeapons.cs": {
+      "base": "2d74b8e9b7526fd365bbe75e7ad64f7d83e4e70da9d45c20b57572cccc9c9a8b",
+      "compiled": "2d74b8e9b7526fd365bbe75e7ad64f7d83e4e70da9d45c20b57572cccc9c9a8b",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileEquipmentState.Tumo.cs": {
+      "base": "742196edca0bacdf573ac73b8c12d7c75d10de8b98cb405f8a0d2a9c5c9b0dc4",
+      "compiled": "742196edca0bacdf573ac73b8c12d7c75d10de8b98cb405f8a0d2a9c5c9b0dc4",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileFixedShopPreviewConfiguration.cs": {
+      "base": "5fbebed0759341386e4235589fbeb7a5457ca676fbe3ba83ecadc3beb1d352d8",
+      "compiled": "5fbebed0759341386e4235589fbeb7a5457ca676fbe3ba83ecadc3beb1d352d8",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileFixedShopPreviewLaunchOptions.cs": {
+      "base": "11e9a5fd7da1e2db2ef9f81216867eb19930e2737629b9f6aaa22f65bfd126fd",
+      "compiled": "11e9a5fd7da1e2db2ef9f81216867eb19930e2737629b9f6aaa22f65bfd126fd",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileFixedShopPreviewState.cs": {
+      "base": "79bfb4eee847f5c9bb91576382036bd2f2835b9ebbfeb7107fd7300609aa5a7e",
+      "compiled": "79bfb4eee847f5c9bb91576382036bd2f2835b9ebbfeb7107fd7300609aa5a7e",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileFixedTextPreviewConfiguration.cs": {
+      "base": "a8ab6ab4d9a64be6df8b3e764b70b6d26b0264f4d5f861a17f924385e4f07d4c",
+      "compiled": "a8ab6ab4d9a64be6df8b3e764b70b6d26b0264f4d5f861a17f924385e4f07d4c",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileFixedTextPreviewLaunchOptions.cs": {
+      "base": "d54301c73b591eb4a8deb30e6b46a13e6d90c4d920bb3249580c9024220a3574",
+      "compiled": "d54301c73b591eb4a8deb30e6b46a13e6d90c4d920bb3249580c9024220a3574",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileFixedTextPreviewState.cs": {
+      "base": "47dd9417ff156f59616b77ed5caf323fe8620bc08a23d8848bedcb33df2ba695",
+      "compiled": "47dd9417ff156f59616b77ed5caf323fe8620bc08a23d8848bedcb33df2ba695",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileFuhuMpFeedback.cs": {
+      "base": "2950a1e687a248bbc9a1d6e7c30372d36be1cf404d68ac1ebc0753f2606db851",
+      "compiled": "2950a1e687a248bbc9a1d6e7c30372d36be1cf404d68ac1ebc0753f2606db851",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileIronSpearContactLifetime.cs": {
+      "base": "4c76cabac335e3a6d96352ad385cdc07d95fbc4e9d00be67b5165c128e302f2f",
+      "compiled": "4c76cabac335e3a6d96352ad385cdc07d95fbc4e9d00be67b5165c128e302f2f",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileManualLevelUpLaunchOptions.cs": {
+      "base": "232ebdf3d6da8af5cf559823f975635f1306815a35492fd19073f6c356399029",
+      "compiled": "232ebdf3d6da8af5cf559823f975635f1306815a35492fd19073f6c356399029",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileOnePathState.cs": {
+      "base": "9ed0e29d614e4f873952e89e7935aeb8a5a98c950e3db9a1be40a9ece8ace06c",
+      "compiled": "9ed0e29d614e4f873952e89e7935aeb8a5a98c950e3db9a1be40a9ece8ace06c",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileRepeatedPathState.cs": {
+      "base": "0b2e0b29b1351f91f4145a2d9fc62005ba3255dc30a393c49285097c4981ab23",
+      "compiled": "0b2e0b29b1351f91f4145a2d9fc62005ba3255dc30a393c49285097c4981ab23",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileRootWeaponPairBuffer.cs": {
+      "base": "8f36f45992356e03dbd6df1b679635663dea3e2769d4829812e5dd2659b4c545",
+      "compiled": "8f36f45992356e03dbd6df1b679635663dea3e2769d4829812e5dd2659b4c545",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileSourceFixedLaunchOptions.cs": {
+      "base": "1c489cccbc99e31c8dd9e01d5a2327e5a1276a0061205175ae989f95c0c74369",
+      "compiled": "1c489cccbc99e31c8dd9e01d5a2327e5a1276a0061205175ae989f95c0c74369",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileSourceWorldLaunchOptions.cs": {
+      "base": "acd143c1bceb8b8d00807b52930c38728a15cf48133aaa5dd5388daa27942887",
+      "compiled": "acd143c1bceb8b8d00807b52930c38728a15cf48133aaa5dd5388daa27942887",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileStarter261LaunchOptions.cs": {
+      "base": "a45dc8c48f8b4fc73104e265f532c45c07a0d551814b25371dc621cfe73d39a2",
+      "compiled": "a45dc8c48f8b4fc73104e265f532c45c07a0d551814b25371dc621cfe73d39a2",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileStarter261SessionLifetime.cs": {
+      "base": "f2ea6b088921f879d3e539ed7538d25bf46a5663921f12ea2e71d74e6f73005e",
+      "compiled": "f2ea6b088921f879d3e539ed7538d25bf46a5663921f12ea2e71d74e6f73005e",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/MobileTestSupplyFeedback.cs": {
+      "base": "695a5187a31c7e3e4c45a6334b7c7bd04094b54b74b9dcd9c83ee7e5efdad7d8",
+      "compiled": "695a5187a31c7e3e4c45a6334b7c7bd04094b54b74b9dcd9c83ee7e5efdad7d8",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/ReceivedRootChantProgress.cs": {
+      "base": "c597be0aae83a0f712ca6168d1ecbb9f9caddc4e3c26bd81a24cd0b0d3d83b89",
+      "compiled": "c597be0aae83a0f712ca6168d1ecbb9f9caddc4e3c26bd81a24cd0b0d3d83b89",
+      "patched": false
+    },
+    "client/Networking/MobileBootstrap/ReceivedRootProtection.cs": {
+      "base": "36cfda22e0882aea80399545f4c82219a9c6a1c5996d5526e8176cf1bcdf2ccc",
+      "compiled": "36cfda22e0882aea80399545f4c82219a9c6a1c5996d5526e8176cf1bcdf2ccc",
+      "patched": false
+    },
+    "client/Networking/OrdinaryObjects/ISourceNpcPresentation.cs": {
+      "base": "43a05f2ca8f0ca9e55f1322465dfd979892d5e8ad4ad48ab999b74153b6494e1",
+      "compiled": "43a05f2ca8f0ca9e55f1322465dfd979892d5e8ad4ad48ab999b74153b6494e1",
+      "patched": false
+    },
+    "client/Networking/OrdinaryObjects/New_DecodedOrdinaryRegistry.cs": {
+      "base": "ec351c001c0f75c842ef7120f017234812735ae6fbf049a41a7f5b8d53dc2a83",
+      "compiled": "ec351c001c0f75c842ef7120f017234812735ae6fbf049a41a7f5b8d53dc2a83",
+      "patched": false
+    },
+    "client/Networking/OrdinaryObjects/New_OrdinaryRenderProjection.cs": {
+      "base": "e989be32c286075ae8bd2ea88d98e5e826186ff8132e7e789f67ebeb9f124fa2",
+      "compiled": "e989be32c286075ae8bd2ea88d98e5e826186ff8132e7e789f67ebeb9f124fa2",
+      "patched": false
+    },
+    "client/Networking/OrdinaryObjects/Recovered_OrdinaryObjectReceiver.cs": {
+      "base": "43429b05ebc6ae5e565da1134afb22e136a1a137b73645a4241e02eb5faf952e",
+      "compiled": "43429b05ebc6ae5e565da1134afb22e136a1a137b73645a4241e02eb5faf952e",
+      "patched": false
+    },
+    "client/Networking/OrdinaryObjects/SourceFixedRoster.cs": {
+      "base": "b9e3259a0586feed8d4529b2057940771cf6fcd8214e50e150006aeeb0a09e67",
+      "compiled": "b9e3259a0586feed8d4529b2057940771cf6fcd8214e50e150006aeeb0a09e67",
+      "patched": false
+    },
+    "client/Networking/OrdinaryObjects/SourceNpcRoster.cs": {
+      "base": "178d8a773501cf3f4b5148f431d1331611e96665b5d9bb6cd02b8938a2d6ee76",
+      "compiled": "178d8a773501cf3f4b5148f431d1331611e96665b5d9bb6cd02b8938a2d6ee76",
+      "patched": false
+    },
+    "client/QA/ActorView.Menu25Smoke.cs": {
+      "base": "46bda23ef242e7b9cdd9416644b9b2351d74e223b058d4dca1f3a7647d1abf98",
+      "compiled": "46bda23ef242e7b9cdd9416644b9b2351d74e223b058d4dca1f3a7647d1abf98",
+      "patched": false
+    },
+    "client/QA/ActorView.NpcFacingProbe.cs": {
+      "base": "e153b2a5f9d4ed412fa55ecd58e62389d430e8bdefbf269bcc8ffc70551f5842",
+      "compiled": "e153b2a5f9d4ed412fa55ecd58e62389d430e8bdefbf269bcc8ffc70551f5842",
+      "patched": false
+    },
+    "client/QA/ActorView.ResyncProbe.cs": {
+      "base": "488b511e429ea441464bdfc34dac9f6afa6227683764b97d74c23f3826f914c0",
+      "compiled": "488b511e429ea441464bdfc34dac9f6afa6227683764b97d74c23f3826f914c0",
+      "patched": false
+    },
+    "client/SkillVisual/ActorView.ActiveSkill.cs": {
+      "base": "076ab1527f5ed2d445f20c4a92f83425a21268c2f3381a93e3fd3031f3e25cf1",
+      "compiled": "076ab1527f5ed2d445f20c4a92f83425a21268c2f3381a93e3fd3031f3e25cf1",
+      "patched": false
+    },
+    "client/SkillVisual/ActorView.Fuhu.cs": {
+      "base": "df6c17267e19f030e04737a06c3e22546b4db64dd0718e55657f4dcee0b6f672",
+      "compiled": "df6c17267e19f030e04737a06c3e22546b4db64dd0718e55657f4dcee0b6f672",
+      "patched": false
+    },
+    "client/SkillVisual/ActorView.SkillVisual.cs": {
+      "base": "e93f989a3df2309d59d952378a9165d547c7525937e1e98bb27baf8962d4778c",
+      "compiled": "e93f989a3df2309d59d952378a9165d547c7525937e1e98bb27baf8962d4778c",
+      "patched": false
+    },
+    "client/SkillVisual/ActorView.Weituo.cs": {
+      "base": "5769e13aeb5f63699d93bded52c00cd38b45ed611ddd55a9ff4280405bd6387d",
+      "compiled": "5769e13aeb5f63699d93bded52c00cd38b45ed611ddd55a9ff4280405bd6387d",
+      "patched": false
+    },
+    "client/SkillVisual/ActorView.Wenshu.cs": {
+      "base": "cad5cecf05cdf6e41a33f406ec6b7e89edecfbcb0188a1ce11d36d700b174369",
+      "compiled": "cad5cecf05cdf6e41a33f406ec6b7e89edecfbcb0188a1ce11d36d700b174369",
+      "patched": false
+    },
+    "client/SkillVisual/ActorView.Zhanmo.cs": {
+      "base": "b87a7e95bd70151ad4f0eab75fb9a56bbb0884bea6f59f952064e5c0585b9caa",
+      "compiled": "b87a7e95bd70151ad4f0eab75fb9a56bbb0884bea6f59f952064e5c0585b9caa",
+      "patched": false
+    },
+    "client/SkillVisual/BladeBasic/BladeBasicPresentationProfile.cs": {
+      "base": "ce0b1f5785b7e3bceae0a355419a8df2376a50d7bb0c858aa85a12f4d3fde3fc",
+      "compiled": "ce0b1f5785b7e3bceae0a355419a8df2376a50d7bb0c858aa85a12f4d3fde3fc",
+      "patched": false
+    },
+    "client/SkillVisual/Configuration/LegacyPresentationCatalog.cs": {
+      "base": "1bddfa853e96c28bba4c35261aef0ae174f6a2e5269d3df4ef5175157938844f",
+      "compiled": "1bddfa853e96c28bba4c35261aef0ae174f6a2e5269d3df4ef5175157938844f",
+      "patched": false
+    },
+    "client/SkillVisual/Damo/DamoPresentationProfile.cs": {
+      "base": "4c0db8a478289393de497465a17ef4708323c29ea260d52e78e4c8231f7f5b7d",
+      "compiled": "4c0db8a478289393de497465a17ef4708323c29ea260d52e78e4c8231f7f5b7d",
+      "patched": false
+    },
+    "client/SkillVisual/Daxumi/DaxumiPresentationProfile.cs": {
+      "base": "f0b6a57940091baf407567697082f87057918f67fa346fe41e265cc1a855a73a",
+      "compiled": "f0b6a57940091baf407567697082f87057918f67fa346fe41e265cc1a855a73a",
+      "patched": false
+    },
+    "client/SkillVisual/Fengmo/FengmoPresentationProfile.cs": {
+      "base": "4819b0ccf89c6a9d4834fd2c142fce86c30dd6db02259893cc742818b13f6467",
+      "compiled": "4819b0ccf89c6a9d4834fd2c142fce86c30dd6db02259893cc742818b13f6467",
+      "patched": false
+    },
+    "client/SkillVisual/Fuhu/FuhuSourceAnimation.cs": {
+      "base": "94efaa060a302705bfa5f46d1b7ab0dd9823212c917c73c29babf0d0500b6201",
+      "compiled": "94efaa060a302705bfa5f46d1b7ab0dd9823212c917c73c29babf0d0500b6201",
+      "patched": false
+    },
+    "client/SkillVisual/Fuhu/FuhuSourceData.cs": {
+      "base": "9f64b9c06179c808c89b3eefc6814f68121ec776ae3e5f1dee2608d9ce18c3b5",
+      "compiled": "9f64b9c06179c808c89b3eefc6814f68121ec776ae3e5f1dee2608d9ce18c3b5",
+      "patched": false
+    },
+    "client/SkillVisual/Indra/IndraPresentationProfile.cs": {
+      "base": "d3e569aec3788e4a67a83fb616c1c6c217b3fb7413aff5908d40d9696db2d5f8",
+      "compiled": "d3e569aec3788e4a67a83fb616c1c6c217b3fb7413aff5908d40d9696db2d5f8",
+      "patched": false
+    },
+    "client/SkillVisual/JiayeSourceAnimation.cs": {
+      "base": "372e5d99804de21f0c966f31690c6a92adec93c42fcfe200b93dbe6abbf95c2a",
+      "compiled": "372e5d99804de21f0c966f31690c6a92adec93c42fcfe200b93dbe6abbf95c2a",
+      "patched": false
+    },
+    "client/SkillVisual/JiayeSourceData.cs": {
+      "base": "78112a0c6099e9944fe632497ca130180e556e59cac935f3e8eed0c447d8de5a",
+      "compiled": "78112a0c6099e9944fe632497ca130180e556e59cac935f3e8eed0c447d8de5a",
+      "patched": false
+    },
+    "client/SkillVisual/JiayeSourceHashes.cs": {
+      "base": "d078397626178c499d37287ab07ced66b9ad37093140a9c44acc40d4cc4d0509",
+      "compiled": "d078397626178c499d37287ab07ced66b9ad37093140a9c44acc40d4cc4d0509",
+      "patched": false
+    },
+    "client/SkillVisual/Jingang/JingangPresentationProfile.cs": {
+      "base": "431f35d5b13919d49d74da4f412488fa41787f37c8658cc4d76b2e5a7c35d414",
+      "compiled": "431f35d5b13919d49d74da4f412488fa41787f37c8658cc4d76b2e5a7c35d414",
+      "patched": false
+    },
+    "client/SkillVisual/Jinzhong/JinzhongPresentationProfile.cs": {
+      "base": "3919f00f566c0acc7a0e445bd6d44975f2e121d3bd27be71b57adfcb6f4e979e",
+      "compiled": "3919f00f566c0acc7a0e445bd6d44975f2e121d3bd27be71b57adfcb6f4e979e",
+      "patched": false
+    },
+    "client/SkillVisual/Lieyang/LieyangPresentationProfile.cs": {
+      "base": "e26ac4aae9687f607527009013402d48b6832b6bf21bf3af59095554412c9f82",
+      "compiled": "e26ac4aae9687f607527009013402d48b6832b6bf21bf3af59095554412c9f82",
+      "patched": false
+    },
+    "client/SkillVisual/LuohanSourceAnimation.cs": {
+      "base": "28743645d1b12624999aecc422dce3db352e90da842c740526a30b334491b627",
+      "compiled": "28743645d1b12624999aecc422dce3db352e90da842c740526a30b334491b627",
+      "patched": false
+    },
+    "client/SkillVisual/LuohanSourceData.cs": {
+      "base": "b52faafc1088744a1a2531cdae9f09cff99ea91695995cb219c74cea99825b4d",
+      "compiled": "b52faafc1088744a1a2531cdae9f09cff99ea91695995cb219c74cea99825b4d",
+      "patched": false
+    },
+    "client/SkillVisual/LuohanSourceHashes.cs": {
+      "base": "3d1dab5e34f7dde858f6e7082d8877f2a040511ca1b877bdada55ddbb3208a9e",
+      "compiled": "3d1dab5e34f7dde858f6e7082d8877f2a040511ca1b877bdada55ddbb3208a9e",
+      "patched": false
+    },
+    "client/SkillVisual/Meihua/MeihuaPresentationProfile.cs": {
+      "base": "8c9bd9133f4252307722cd2ab80b01f0e1c70e4bf5b34117931e02eca173523d",
+      "compiled": "8c9bd9133f4252307722cd2ab80b01f0e1c70e4bf5b34117931e02eca173523d",
+      "patched": false
+    },
+    "client/SkillVisual/Qilin/QilinPresentationProfile.cs": {
+      "base": "b0f5d08f771d2e2d160d2bff4b649132b01ed5e7d85d9271e92ab868666da358",
+      "compiled": "b0f5d08f771d2e2d160d2bff4b649132b01ed5e7d85d9271e92ab868666da358",
+      "patched": false
+    },
+    "client/SkillVisual/Ranmu/RanmuPresentationProfile.cs": {
+      "base": "230562a57d779848965323d18608e3b3f7336539c6221691c6f1e7d545946777",
+      "compiled": "230562a57d779848965323d18608e3b3f7336539c6221691c6f1e7d545946777",
+      "patched": false
+    },
+    "client/SkillVisual/Shanbeng/ShanbengPresentationProfile.cs": {
+      "base": "c6cec6878b8721167f49e34f8e6ecd5e3cda9bed34c0c693a252806d9e1fe61d",
+      "compiled": "c6cec6878b8721167f49e34f8e6ecd5e3cda9bed34c0c693a252806d9e1fe61d",
+      "patched": false
+    },
+    "client/SkillVisual/Shiduren/ShidurenPresentationProfile.cs": {
+      "base": "a427339f296374c372ce8f4fc5bb21685046fbadd93c6bc77b6d2232e4a470d8",
+      "compiled": "a427339f296374c372ce8f4fc5bb21685046fbadd93c6bc77b6d2232e4a470d8",
+      "patched": false
+    },
+    "client/SkillVisual/Shixue/ShixuePresentationProfile.cs": {
+      "base": "010b17f1df57a15008e7c25ba59619f8677f1121fb799fc3d011928b3bb52a1f",
+      "compiled": "010b17f1df57a15008e7c25ba59619f8677f1121fb799fc3d011928b3bb52a1f",
+      "patched": false
+    },
+    "client/SkillVisual/SourceSingle/SourceSinglePresentationConfiguration.cs": {
+      "base": "a17c2e7a4a27d3bd15bbcf60a7d3ccd134e16b7e5a0bbf5cc40b382bb5068d3b",
+      "compiled": "a17c2e7a4a27d3bd15bbcf60a7d3ccd134e16b7e5a0bbf5cc40b382bb5068d3b",
+      "patched": false
+    },
+    "client/SkillVisual/SourceSingle/SourceSinglePresentationRegistry.cs": {
+      "base": "24ecbb083689b294e37ba855e5a83e78322193ce65f98cb2145810a2c1f98cf1",
+      "compiled": "24ecbb083689b294e37ba855e5a83e78322193ce65f98cb2145810a2c1f98cf1",
+      "patched": false
+    },
+    "client/SkillVisual/StaffBasic/StaffBasicPresentationProfile.cs": {
+      "base": "24a1e782a78f1a2751f1d0d9a9f55409b114d3aed56f84d7412394f2444fb7c0",
+      "compiled": "24a1e782a78f1a2751f1d0d9a9f55409b114d3aed56f84d7412394f2444fb7c0",
+      "patched": false
+    },
+    "client/SkillVisual/Taying/TayingPresentationProfile.cs": {
+      "base": "a0c22f21681453fa6c85b47077f51584048b2859a50901cb7cb5b41f83325188",
+      "compiled": "a0c22f21681453fa6c85b47077f51584048b2859a50901cb7cb5b41f83325188",
+      "patched": false
+    },
+    "client/SkillVisual/Tumo/TumoPresentationProfile.cs": {
+      "base": "b9aeb863b8f79b7b0784abc7228a392439fd98cb04220c8d702ab01289a787f2",
+      "compiled": "b9aeb863b8f79b7b0784abc7228a392439fd98cb04220c8d702ab01289a787f2",
+      "patched": false
+    },
+    "client/SkillVisual/Unarmed/UnarmedSourceData.cs": {
+      "base": "81b3fe89cabb1dfa6461489d5f3aec5f830aaa8fda04ee92ff8cf90673fe66df",
+      "compiled": "81b3fe89cabb1dfa6461489d5f3aec5f830aaa8fda04ee92ff8cf90673fe66df",
+      "patched": false
+    },
+    "client/SkillVisual/UnitySourceCurve.cs": {
+      "base": "a15b57ca86380699eea09a29e01196531f870f80e982e530f6ee7b3472194eac",
+      "compiled": "a15b57ca86380699eea09a29e01196531f870f80e982e530f6ee7b3472194eac",
+      "patched": false
+    },
+    "client/SkillVisual/Weituo/WeituoSourceAnimation.cs": {
+      "base": "d70efc16025373514fd1605df06fbffb623f079f7aee67df728f460b5e08dab6",
+      "compiled": "d70efc16025373514fd1605df06fbffb623f079f7aee67df728f460b5e08dab6",
+      "patched": false
+    },
+    "client/SkillVisual/Weituo/WeituoSourceData.cs": {
+      "base": "5136d65dcf748c69beb94c6291e63ee16174a5156d1afbf49233f45de2378e19",
+      "compiled": "5136d65dcf748c69beb94c6291e63ee16174a5156d1afbf49233f45de2378e19",
+      "patched": false
+    },
+    "client/SkillVisual/Wenshu/WenshuSourceAnimation.cs": {
+      "base": "d71f2b8dba3093efcf929dcd32c7201ff7db377dc127182b933af03145383792",
+      "compiled": "d71f2b8dba3093efcf929dcd32c7201ff7db377dc127182b933af03145383792",
+      "patched": false
+    },
+    "client/SkillVisual/Wenshu/WenshuSourceData.cs": {
+      "base": "b020c6584580de4448a68e585704635d13d13406d251fb3a97c68ae2751b79cb",
+      "compiled": "b020c6584580de4448a68e585704635d13d13406d251fb3a97c68ae2751b79cb",
+      "patched": false
+    },
+    "client/SkillVisual/Wubu/WubuPresentationProfile.cs": {
+      "base": "4ce120c6a69896bda2ab55a36faf06b6f4207ab398f1f7dc775dc76cc036c8a9",
+      "compiled": "4ce120c6a69896bda2ab55a36faf06b6f4207ab398f1f7dc775dc76cc036c8a9",
+      "patched": false
+    },
+    "client/SkillVisual/Wuchang/WuchangPresentationProfile.cs": {
+      "base": "b22d05dd5a08522df5fa154d2f76fe07e5aea0d44abff321bc6bf8a5404bf439",
+      "compiled": "b22d05dd5a08522df5fa154d2f76fe07e5aea0d44abff321bc6bf8a5404bf439",
+      "patched": false
+    },
+    "client/SkillVisual/Wuxiang/WuxiangPresentationProfile.cs": {
+      "base": "d02b5419379721090a6b5aa764d8e7de8097ec79a1ae6351b9180cf9cdba6f73",
+      "compiled": "d02b5419379721090a6b5aa764d8e7de8097ec79a1ae6351b9180cf9cdba6f73",
+      "patched": false
+    },
+    "client/SkillVisual/Wuying/WuyingPresentationProfile.cs": {
+      "base": "450552808bee660fc317bf62b9632dfb31f333807bc5880730af9f45d7712124",
+      "compiled": "450552808bee660fc317bf62b9632dfb31f333807bc5880730af9f45d7712124",
+      "patched": false
+    },
+    "client/SkillVisual/Yangu/YanguPresentationProfile.cs": {
+      "base": "1ce76004937a21803e7e65567add484478f9fd61f5207cbfe063065eec47f3c6",
+      "compiled": "1ce76004937a21803e7e65567add484478f9fd61f5207cbfe063065eec47f3c6",
+      "patched": false
+    },
+    "client/SkillVisual/Yangyan/YangyanPresentationProfile.cs": {
+      "base": "a3b89e85648f491f558a51de232fd39eb15b4a876f20201ec61ec155da45de7b",
+      "compiled": "a3b89e85648f491f558a51de232fd39eb15b4a876f20201ec61ec155da45de7b",
+      "patched": false
+    },
+    "client/SkillVisual/Yulong/YulongPresentationProfile.cs": {
+      "base": "c69eaa8abc986724cba9ee6f6e5f456dd81771e6a052b3217449e8b99de56066",
+      "compiled": "c69eaa8abc986724cba9ee6f6e5f456dd81771e6a052b3217449e8b99de56066",
+      "patched": false
+    },
+    "client/SkillVisual/Zhanmo/ZhanmoSourceAnimation.cs": {
+      "base": "a79a3d91c2c515cfc1c37b7760230aeaa8c8d056b61e7ef631f142243ea31bff",
+      "compiled": "a79a3d91c2c515cfc1c37b7760230aeaa8c8d056b61e7ef631f142243ea31bff",
+      "patched": false
+    },
+    "client/SkillVisual/Zhanmo/ZhanmoSourceData.Gunsao.cs": {
+      "base": "c3d21ac01acb3d8ceafb6520eb34fd707846480ec7ed04f7899c0e6610698f8b",
+      "compiled": "c3d21ac01acb3d8ceafb6520eb34fd707846480ec7ed04f7899c0e6610698f8b",
+      "patched": false
+    },
+    "client/SkillVisual/Zhanmo/ZhanmoSourceData.Indra.cs": {
+      "base": "2104e47a19b215822ace6232bf94ea2183b4967ebec8bdae02afba718cde9bce",
+      "compiled": "2104e47a19b215822ace6232bf94ea2183b4967ebec8bdae02afba718cde9bce",
+      "patched": false
+    },
+    "client/SkillVisual/Zhanmo/ZhanmoSourceData.Jingang.cs": {
+      "base": "5daed2a0322917bd1fabfb76f6cc608a11ad6ef3b439038800c79e3739dc48eb",
+      "compiled": "5daed2a0322917bd1fabfb76f6cc608a11ad6ef3b439038800c79e3739dc48eb",
+      "patched": false
+    },
+    "client/SkillVisual/Zhanmo/ZhanmoSourceData.Jinzhong.cs": {
+      "base": "24bc2b787fc844a1e882466ebedd8b0778db9d7bd86278e2d0835c852ef86ba8",
+      "compiled": "24bc2b787fc844a1e882466ebedd8b0778db9d7bd86278e2d0835c852ef86ba8",
+      "patched": false
+    },
+    "client/SkillVisual/Zhanmo/ZhanmoSourceData.Lieyang.cs": {
+      "base": "f92cacfc4dbca8f3dcb865dc5fe1e7174d7b86c65ff654c387c3e4b2712e0dba",
+      "compiled": "f92cacfc4dbca8f3dcb865dc5fe1e7174d7b86c65ff654c387c3e4b2712e0dba",
+      "patched": false
+    },
+    "client/SkillVisual/Zhanmo/ZhanmoSourceData.Liuhe.cs": {
+      "base": "80a5499cf286f1e4c073113d130a0c8a471ff00daece861348ce42785691910c",
+      "compiled": "80a5499cf286f1e4c073113d130a0c8a471ff00daece861348ce42785691910c",
+      "patched": false
+    },
+    "client/SkillVisual/Zhanmo/ZhanmoSourceData.Meihua.cs": {
+      "base": "ea973f64be54bca484ad4ba0dfd1c9c111db47cfb0611f2999d28dddbdfbd89d",
+      "compiled": "ea973f64be54bca484ad4ba0dfd1c9c111db47cfb0611f2999d28dddbdfbd89d",
+      "patched": false
+    },
+    "client/SkillVisual/Zhanmo/ZhanmoSourceData.Mingjing.cs": {
+      "base": "838b2fa892b32e32df68ae965e7eca0f3666a565a5573b051457b3e40706c8c0",
+      "compiled": "838b2fa892b32e32df68ae965e7eca0f3666a565a5573b051457b3e40706c8c0",
+      "patched": false
+    },
+    "client/SkillVisual/Zhanmo/ZhanmoSourceData.Qiongtu.cs": {
+      "base": "74d8078c22d65ed92cb1785dd45a692b753b009819b239af11bd485f15d0dcb8",
+      "compiled": "74d8078c22d65ed92cb1785dd45a692b753b009819b239af11bd485f15d0dcb8",
+      "patched": false
+    },
+    "client/SkillVisual/Zhanmo/ZhanmoSourceData.RecoveredUnarmed.cs": {
+      "base": "14be3dbd717b01565bc7aec8297a9b4c3d9cef7e1dd7de59d47a62c9d48c52c6",
+      "compiled": "14be3dbd717b01565bc7aec8297a9b4c3d9cef7e1dd7de59d47a62c9d48c52c6",
+      "patched": false
+    },
+    "client/SkillVisual/Zhanmo/ZhanmoSourceData.RootWeaponPreparation.cs": {
+      "base": "7952d974ae4b3753f17a7b8af648e91a8a1d18d893018abd4f9de106f67d7bda",
+      "compiled": "7952d974ae4b3753f17a7b8af648e91a8a1d18d893018abd4f9de106f67d7bda",
+      "patched": false
+    },
+    "client/SkillVisual/Zhanmo/ZhanmoSourceData.Wuxiang.cs": {
+      "base": "584d46381af5e95b4ae390142786235414b6ba98b6500cd47c3a79404c9464fa",
+      "compiled": "584d46381af5e95b4ae390142786235414b6ba98b6500cd47c3a79404c9464fa",
+      "patched": false
+    },
+    "client/SkillVisual/Zhanmo/ZhanmoSourceData.Wuying.cs": {
+      "base": "71b10bdfab8fcbc640f7902a500ea5be5c35a5ad30d8e918b6bb1e592cd078fa",
+      "compiled": "71b10bdfab8fcbc640f7902a500ea5be5c35a5ad30d8e918b6bb1e592cd078fa",
+      "patched": false
+    },
+    "client/SkillVisual/Zhanmo/ZhanmoSourceData.cs": {
+      "base": "b2b8d09f9488e9b3d4c8efe5f8a8482171a9499299fa94b5e18b62be8335bc09",
+      "compiled": "b2b8d09f9488e9b3d4c8efe5f8a8482171a9499299fa94b5e18b62be8335bc09",
+      "patched": false
+    },
+    "client/World/ActorOverheadHealthBar.cs": {
+      "base": "ff2fc9958ebb73300ac832c93a3b52ed2c2b53f6954b44cd2e85cd48c35b44bd",
+      "compiled": "ff2fc9958ebb73300ac832c93a3b52ed2c2b53f6954b44cd2e85cd48c35b44bd",
+      "patched": false
+    },
+    "client/World/ActorView.All31SourceMotion.cs": {
+      "base": "76812b86b31f7a1b919a44231cea625f2e4309b8610d6ade6d1d5d37d80300e1",
+      "compiled": "76812b86b31f7a1b919a44231cea625f2e4309b8610d6ade6d1d5d37d80300e1",
+      "patched": false
+    },
+    "client/World/ActorView.AuthoritativeMotion.cs": {
+      "base": "34891d240ea6f63e42814075c434bfe4233bb427e70969fd03a7b181c94b3eab",
+      "compiled": "34891d240ea6f63e42814075c434bfe4233bb427e70969fd03a7b181c94b3eab",
+      "patched": false
+    },
+    "client/World/ActorView.ClothingAppearance.cs": {
+      "base": "b3fb95ab042ac49a318f1a82425119fdede920b7133d4bd9834e63415d341ed0",
+      "compiled": "b3fb95ab042ac49a318f1a82425119fdede920b7133d4bd9834e63415d341ed0",
+      "patched": false
+    },
+    "client/World/ActorView.ConfiguredCatalogBody.cs": {
+      "base": "eba75eb35d7fedc10e084c3eb80c2041fbbaed56a04c454e3d6b422670798316",
+      "compiled": "eba75eb35d7fedc10e084c3eb80c2041fbbaed56a04c454e3d6b422670798316",
+      "patched": false
+    },
+    "client/World/ActorView.ConfiguredIdleAnimation.cs": {
+      "base": "f4db9fb6d6cf9e2b7955cad8f720e903ad058dfe985eb99940dc16baec23df12",
+      "compiled": "f4db9fb6d6cf9e2b7955cad8f720e903ad058dfe985eb99940dc16baec23df12",
+      "patched": false
+    },
+    "client/World/ActorView.ConfiguredNpcIdle.cs": {
+      "base": "e4fc234ff4f9b8f887dc3429f00d7703ee4205897816de6ec2ad91c72f8296d5",
+      "compiled": "e4fc234ff4f9b8f887dc3429f00d7703ee4205897816de6ec2ad91c72f8296d5",
+      "patched": false
+    },
+    "client/World/ActorView.ConfiguredNpcProps.cs": {
+      "base": "d3ec982db2d89edd831b103e5a89a0a2784156597e3a3fb5b0be1e75d3d33d3b",
+      "compiled": "d3ec982db2d89edd831b103e5a89a0a2784156597e3a3fb5b0be1e75d3d33d3b",
+      "patched": false
+    },
+    "client/World/ActorView.ConfiguredRabbits.cs": {
+      "base": "361ecabf3b17812b0bd4fe95de535387b0577463a024ee7f9bb8ebf2ad6373a9",
+      "compiled": "361ecabf3b17812b0bd4fe95de535387b0577463a024ee7f9bb8ebf2ad6373a9",
+      "patched": false
+    },
+    "client/World/ActorView.ConfiguredRetained1184.cs": {
+      "base": "156e23fc79bb010385a335814aed6d6d74f341497c0f6c36f7db80046de32977",
+      "compiled": "156e23fc79bb010385a335814aed6d6d74f341497c0f6c36f7db80046de32977",
+      "patched": false
+    },
+    "client/World/ActorView.ConfiguredRetained2006And2007.cs": {
+      "base": "66214e66856dc0e471f23ddcb5da3f5b01789e91e3885186bd7e6b75acded47f",
+      "compiled": "66214e66856dc0e471f23ddcb5da3f5b01789e91e3885186bd7e6b75acded47f",
+      "patched": false
+    },
+    "client/World/ActorView.ConfiguredRetained2008.cs": {
+      "base": "1385ff633160b8ea3c9fa4d2548c10cef85a6ff0f817da3ab5bdc8c5b7cd1ff2",
+      "compiled": "1385ff633160b8ea3c9fa4d2548c10cef85a6ff0f817da3ab5bdc8c5b7cd1ff2",
+      "patched": false
+    },
+    "client/World/ActorView.ConfiguredStaticField.cs": {
+      "base": "c4945ef3f0303328bdedcd69bc8ecbf8094a1200456f6dbedee1b47f35a2abc5",
+      "compiled": "c4945ef3f0303328bdedcd69bc8ecbf8094a1200456f6dbedee1b47f35a2abc5",
+      "patched": false
+    },
+    "client/World/ActorView.ConfiguredVisualStructure.cs": {
+      "base": "d544a2f2a84889521f18172f2c386807e4cb602e0f61900b4de29ff481802b32",
+      "compiled": "d544a2f2a84889521f18172f2c386807e4cb602e0f61900b4de29ff481802b32",
+      "patched": false
+    },
+    "client/World/ActorView.EquipmentAppearance.cs": {
+      "base": "914284cf086a860ee5fc8980056a1ba1c5b74a17ed74911a340ebf051215a2aa",
+      "compiled": "914284cf086a860ee5fc8980056a1ba1c5b74a17ed74911a340ebf051215a2aa",
+      "patched": false
+    },
+    "client/World/ActorView.EquippedLocomotion.cs": {
+      "base": "1f2a5e99eafc0e1ce35ebd92a90504e72e7ed24c081221d6dc0e6317dfc98056",
+      "compiled": "1f2a5e99eafc0e1ce35ebd92a90504e72e7ed24c081221d6dc0e6317dfc98056",
+      "patched": false
+    },
+    "client/World/ActorView.MobileCombat.cs": {
+      "base": "7fcfb4ee187afac09a8277839df496896fa5c24bf37d643b270ca6975a8236fd",
+      "compiled": "7fcfb4ee187afac09a8277839df496896fa5c24bf37d643b270ca6975a8236fd",
+      "patched": false
+    },
+    "client/World/ActorView.MobileCombatRetaliation.cs": {
+      "base": "6ef8c147561d1ad5db204e3ce91b0dfe3a618ccb38b8a6ebcd2cf88aa9081867",
+      "compiled": "6ef8c147561d1ad5db204e3ce91b0dfe3a618ccb38b8a6ebcd2cf88aa9081867",
+      "patched": false
+    },
+    "client/World/ActorView.MobileHeroLife.cs": {
+      "base": "76c5f6300418128d00c30d3c95611f7feb6e027df52a511bcf2429d4025d1812",
+      "compiled": "76c5f6300418128d00c30d3c95611f7feb6e027df52a511bcf2429d4025d1812",
+      "patched": false
+    },
+    "client/World/ActorView.MobileTargetCycle.cs": {
+      "base": "92557e62ff8545f481285616580c497607f5303ac27531d6028bc14e92f21b12",
+      "compiled": "92557e62ff8545f481285616580c497607f5303ac27531d6028bc14e92f21b12",
+      "patched": false
+    },
+    "client/World/ActorView.NewConfiguredCombat.cs": {
+      "base": "e37410049df8e0988b250129b6888d189deb56296218828d245e3d15b3035fa5",
+      "compiled": "e37410049df8e0988b250129b6888d189deb56296218828d245e3d15b3035fa5",
+      "patched": false
+    },
+    "client/World/ActorView.NewFieldAi.cs": {
+      "base": "d8f25d725f09f5e768e7316e67b64da8c04a5a9e568a43ca09531a59b00a5e83",
+      "compiled": "d8f25d725f09f5e768e7316e67b64da8c04a5a9e568a43ca09531a59b00a5e83",
+      "patched": false
+    },
+    "client/World/ActorView.NewFieldAiV2.cs": {
+      "base": "f5d1dff0b96f6954c7b02aa8b0d7785922e3adca9762213bd844fdba6bd65771",
+      "compiled": "f5d1dff0b96f6954c7b02aa8b0d7785922e3adca9762213bd844fdba6bd65771",
+      "patched": false
+    },
+    "client/World/ActorView.NewFieldAiV3.cs": {
+      "base": "091b3b7b34a91be3cdf9599ef5e27c22c6b41487c03261a60591c8e556bcefdf",
+      "compiled": "091b3b7b34a91be3cdf9599ef5e27c22c6b41487c03261a60591c8e556bcefdf",
+      "patched": false
+    },
+    "client/World/ActorView.NewFieldAiV4.cs": {
+      "base": "a2d977cd819d7d44d90364048eba6878c33c035f3e7eee72907572f7658a2890",
+      "compiled": "a2d977cd819d7d44d90364048eba6878c33c035f3e7eee72907572f7658a2890",
+      "patched": false
+    },
+    "client/World/ActorView.NewFieldWindupPresentation.cs": {
+      "base": "98c8a1239385acead4a57ac259c66dfc9c8dd35781cf700ae025c2aa2de32d3c",
+      "compiled": "98c8a1239385acead4a57ac259c66dfc9c8dd35781cf700ae025c2aa2de32d3c",
+      "patched": false
+    },
+    "client/World/ActorView.NewPlayerHealth.cs": {
+      "base": "56b6d33466f91c5ab48a6ce411f4459360fb52f8c7cf2a2de153159b1d9ec7c2",
+      "compiled": "56b6d33466f91c5ab48a6ce411f4459360fb52f8c7cf2a2de153159b1d9ec7c2",
+      "patched": false
+    },
+    "client/World/ActorView.NewTrainingWeaponAppearance.cs": {
+      "base": "f92cfa23388d6ed765f25fbf160c3b9d11f5f03fc68dd20c628c957d668958b8",
+      "compiled": "f92cfa23388d6ed765f25fbf160c3b9d11f5f03fc68dd20c628c957d668958b8",
+      "patched": false
+    },
+    "client/World/ActorView.NewWorldSourceMotion.cs": {
+      "base": "52e094641318ce2420f398448074ceaa5b0d73e92c1dc2b7335a9ca75ef66172",
+      "compiled": "52e094641318ce2420f398448074ceaa5b0d73e92c1dc2b7335a9ca75ef66172",
+      "patched": false
+    },
+    "client/World/ActorView.NpcFacing.cs": {
+      "base": "a1b10c83cc6173b2b1d29db1bd59950dc3f3c7d1af47b41845397318fd2a43d7",
+      "compiled": "a1b10c83cc6173b2b1d29db1bd59950dc3f3c7d1af47b41845397318fd2a43d7",
+      "patched": false
+    },
+    "client/World/ActorView.OrdinaryAttackCue.cs": {
+      "base": "1d4757fc64fc676efb1c6267816284bd3a417ba8ec04b35d3b43261048b7e72b",
+      "compiled": "1d4757fc64fc676efb1c6267816284bd3a417ba8ec04b35d3b43261048b7e72b",
+      "patched": false
+    },
+    "client/World/ActorView.OrdinaryPose.cs": {
+      "base": "cd880376253ca40495ddaca3990de5c70b0ad3b4bcc82514727ab61482ed56ab",
+      "compiled": "cd880376253ca40495ddaca3990de5c70b0ad3b4bcc82514727ab61482ed56ab",
+      "patched": false
+    },
+    "client/World/ActorView.OrdinaryReaction.cs": {
+      "base": "403802a2f34dd5e3360dc1e23e68b2586bad0d0f320dc8071f8d3922a763560d",
+      "compiled": "403802a2f34dd5e3360dc1e23e68b2586bad0d0f320dc8071f8d3922a763560d",
+      "patched": false
+    },
+    "client/World/ActorView.OrdinaryWarning.cs": {
+      "base": "a4c2e8f1de7f21f2efddd18c7efc1b1e665a89161e6671999463e96407410ff3",
+      "compiled": "a4c2e8f1de7f21f2efddd18c7efc1b1e665a89161e6671999463e96407410ff3",
+      "patched": false
+    },
+    "client/World/ActorView.OverheadHealth.cs": {
+      "base": "d9173d06d12a29e3aa1733012e4079995702af0c63d2e6d51413918ede015c1f",
+      "compiled": "d9173d06d12a29e3aa1733012e4079995702af0c63d2e6d51413918ede015c1f",
+      "patched": false
+    },
+    "client/World/ActorView.SkinnedPicking.cs": {
+      "base": "8e325d7e4c3b19c55f6b88f1a7623e31a062845bfd2cdc794e3bca224b1ded6e",
+      "compiled": "8e325d7e4c3b19c55f6b88f1a7623e31a062845bfd2cdc794e3bca224b1ded6e",
+      "patched": false
+    },
+    "client/World/ActorView.SourceMeshPicking.cs": {
+      "base": "512fedc1e860c86a472839e26b1cf06aec607fb338b6802e9a805105fb94a919",
+      "compiled": "512fedc1e860c86a472839e26b1cf06aec607fb338b6802e9a805105fb94a919",
+      "patched": false
+    },
+    "client/World/ActorView.Training.cs": {
+      "base": "c66d05c4706b7c6aa01cd564528db59dd8de86205742ab2c1c9f7f85a6dc208a",
+      "compiled": "c66d05c4706b7c6aa01cd564528db59dd8de86205742ab2c1c9f7f85a6dc208a",
+      "patched": false
+    },
+    "client/World/ActorView.cs": {
+      "base": "ccb7beef58584b1a423cd6728a18c8de5f9b8cd9816efb16ef6b6da6cad68265",
+      "compiled": "ccb7beef58584b1a423cd6728a18c8de5f9b8cd9816efb16ef6b6da6cad68265",
+      "patched": false
+    },
+    "client/World/ActorWindupProgressBar.cs": {
+      "base": "af55e1755de847e08800a1e9ebaa61abb0402403e2ccabdbf5cb320f16129258",
+      "compiled": "af55e1755de847e08800a1e9ebaa61abb0402403e2ccabdbf5cb320f16129258",
+      "patched": false
+    },
+    "client/World/BufferedActorMotion.cs": {
+      "base": "0abcc428acd29d482c2179b03dd0208ec7020ac1c15ea81087e852235037eed9",
+      "compiled": "0abcc428acd29d482c2179b03dd0208ec7020ac1c15ea81087e852235037eed9",
+      "patched": false
+    },
+    "client/World/ConfiguredIdleAnimationBudget.cs": {
+      "base": "a5d4d9af6c325f0085dd5f2c876af7e2a082c1175cfd211148022a075536f365",
+      "compiled": "a5d4d9af6c325f0085dd5f2c876af7e2a082c1175cfd211148022a075536f365",
+      "patched": false
+    },
+    "client/World/ConfiguredIdleEnvelope.cs": {
+      "base": "ac800ac1fe25fb3203f128585b0c9cf4b81fb27a806e2dd1ed8affbd696a2de7",
+      "compiled": "ac800ac1fe25fb3203f128585b0c9cf4b81fb27a806e2dd1ed8affbd696a2de7",
+      "patched": false
+    },
+    "client/World/EquippedLocomotionClips.cs": {
+      "base": "98f2b692096010cca8b964f0462ff285f4894de409ec82f7aa5a2c51c18a18d5",
+      "compiled": "98f2b692096010cca8b964f0462ff285f4894de409ec82f7aa5a2c51c18a18d5",
+      "patched": false
+    },
+    "client/World/NewActorVisualStructure.cs": {
+      "base": "e40d53308625a8c3cf2689dd0189253929cfd1822389f65f5add780c13fcb740",
+      "compiled": "e40d53308625a8c3cf2689dd0189253929cfd1822389f65f5add780c13fcb740",
+      "patched": false
+    },
+    "client/World/NewAuthoritativeMotionState.cs": {
+      "base": "2aa336a205bca424ebe24b07a8111247474cf690f5b6231e4dd2b925dc14aad9",
+      "compiled": "2aa336a205bca424ebe24b07a8111247474cf690f5b6231e4dd2b925dc14aad9",
+      "patched": false
+    },
+    "client/World/NewTrainingWeaponModel.cs": {
+      "base": "fb46bf1bfef1d780905f190d2b466d93ccf722dd8391f1f9f337d72b90e3387f",
+      "compiled": "fb46bf1bfef1d780905f190d2b466d93ccf722dd8391f1f9f337d72b90e3387f",
+      "patched": false
+    },
+    "client/World/NewWorldSourceMotionAssets.cs": {
+      "base": "a67c5539741d054fce0b7c944362a354b71ed0e4e90b014c96706ab3f9cd988b",
+      "compiled": "a67c5539741d054fce0b7c944362a354b71ed0e4e90b014c96706ab3f9cd988b",
+      "patched": false
+    },
+    "client/World/OverheadHealthState.cs": {
+      "base": "4c67967494b77827a8fc08f012601de8a97585fcc1e5025aad77afa279283079",
+      "compiled": "4c67967494b77827a8fc08f012601de8a97585fcc1e5025aad77afa279283079",
+      "patched": false
+    },
+    "client/World/SourceActorBindings.cs": {
+      "base": "0bf80c6bfe3c8de53ae39ba98399e2ebea903208ed438b91821f4c1a308cf323",
+      "compiled": "0bf80c6bfe3c8de53ae39ba98399e2ebea903208ed438b91821f4c1a308cf323",
+      "patched": false
+    },
+    "client/World/SourceEquippedLocomotion.cs": {
+      "base": "3e750f0ff1c754fde4ac0333024d98b4e6478228d36c548e754d6f3b9b154e4f",
+      "compiled": "3e750f0ff1c754fde4ac0333024d98b4e6478228d36c548e754d6f3b9b154e4f",
+      "patched": false
+    },
+    "client/World/SourceMaterials.cs": {
+      "base": "326ff297ec593d35717beed98b078741032a6a553fd99fbeb00ec8f172657541",
+      "compiled": "326ff297ec593d35717beed98b078741032a6a553fd99fbeb00ec8f172657541",
+      "patched": false
+    },
+    "client/World/SourceModelLoader.cs": {
+      "base": "d997a37778aeab55159dc88903a6c68da6bd56a9d3c4ffdc9c3e11ab1fe5611e",
+      "compiled": "d997a37778aeab55159dc88903a6c68da6bd56a9d3c4ffdc9c3e11ab1fe5611e",
+      "patched": false
+    },
+    "client/World/SourceRenderOrder.cs": {
+      "base": "0cabae23d3fac2060250f07bdf4c158d48e7fb6ed7d4095ffa42d606cda5d7e6",
+      "compiled": "0cabae23d3fac2060250f07bdf4c158d48e7fb6ed7d4095ffa42d606cda5d7e6",
+      "patched": false
+    },
+    "client/Business/NewRebindQueuedSessionRoot.cs": {
+      "base": "b1218f18f91b1f68ed36f8724226ed1d9e794a8911889ac47451df7d372662ea",
+      "compiled": "b1218f18f91b1f68ed36f8724226ed1d9e794a8911889ac47451df7d372662ea",
+      "patched": false
+    },
+    "client/Business/NewRebindUnifiedSelectedClient.Level.cs": {
+      "base": "1c9ca1f3f9cee0d9594f64d3dbd7f1a0d2b8b34bfa3a7a4d13051368d1e58c39",
+      "compiled": "1c9ca1f3f9cee0d9594f64d3dbd7f1a0d2b8b34bfa3a7a4d13051368d1e58c39",
+      "patched": false
+    },
+    "shared/New_RebindLevelProtocol.cs": {
+      "base": "70433904529eb8b7bf377de06f76b4704c4ed592d2ef763bf364970dcc4f4b93",
+      "compiled": "70433904529eb8b7bf377de06f76b4704c4ed592d2ef763bf364970dcc4f4b93",
+      "patched": false
+    },
+    "server-business/Online/SourceItems/RebindLevelUpgradeService.cs": {
+      "base": "3bd216959850a10769dd483f8c679847919a6decb6f0b7ad113cf173eca49a7d",
+      "compiled": "3bd216959850a10769dd483f8c679847919a6decb6f0b7ad113cf173eca49a7d",
+      "patched": false
+    },
+    "server-business/Online/SourceItems/RebindLevelFrameHandler.cs": {
+      "base": "8abfc5ee3f9a363bd2394ba6ec1dc11c7c00618688e6ac9546d1a95c5445f139",
+      "compiled": "8abfc5ee3f9a363bd2394ba6ec1dc11c7c00618688e6ac9546d1a95c5445f139",
+      "patched": false
+    },
+    "server-business/All31ManualLevelAggregate/store/All31CombatAggregate.csproj": {
+      "base": "c2a583a785e57e29d0504f656f8fa3b8447cc2e1c9638be63b0b95c9117301ad",
+      "compiled": "c2a583a785e57e29d0504f656f8fa3b8447cc2e1c9638be63b0b95c9117301ad",
+      "patched": false
+    },
+    "server-business/All31ManualLevelAggregate/store/CombatTransactions.cs": {
+      "base": "b9dc6f716488d0f087374944ce4040fb197494ac7dfe383aea971ead8599e0da",
+      "compiled": "b9dc6f716488d0f087374944ce4040fb197494ac7dfe383aea971ead8599e0da",
+      "patched": false
+    },
+    "server-business/All31ManualLevelAggregate/store/CombinedGuide1267VisitValidation.cs": {
+      "base": "aea543af49811b08bcb72aad1f351d22f9d6c1cb5037cebbf76db3a3a2ccc8a7",
+      "compiled": "aea543af49811b08bcb72aad1f351d22f9d6c1cb5037cebbf76db3a3a2ccc8a7",
+      "patched": false
+    },
+    "server-business/All31ManualLevelAggregate/store/CombinedGuideEquipmentBootstrap.cs": {
+      "base": "5afaae8d5c6297f8a29aaafdf8ccd55bd062f72555a0240abfae60b7fef47462",
+      "compiled": "5afaae8d5c6297f8a29aaafdf8ccd55bd062f72555a0240abfae60b7fef47462",
+      "patched": false
+    },
+    "server-business/All31ManualLevelAggregate/store/CombinedGuideOwnerRebind.cs": {
+      "base": "5dc31d38bac1dc5f7732c63937587d078ef558f18ab189affe7ea5b23bb318b9",
+      "compiled": "5dc31d38bac1dc5f7732c63937587d078ef558f18ab189affe7ea5b23bb318b9",
+      "patched": false
+    },
+    "server-business/All31ManualLevelAggregate/store/CombinedGuideRootJournal.cs": {
+      "base": "cc7fdfa81a20a214e0941948f657a325d160827b7d91faeb21a65972fc4201c2",
+      "compiled": "cc7fdfa81a20a214e0941948f657a325d160827b7d91faeb21a65972fc4201c2",
+      "patched": false
+    },
+    "server-business/All31ManualLevelAggregate/store/CommittedHistoryReader.cs": {
+      "base": "0ebfd42f85f29b29e3fab7a73886258f35a76424730df751401f94772b2e831e",
+      "compiled": "0ebfd42f85f29b29e3fab7a73886258f35a76424730df751401f94772b2e831e",
+      "patched": false
+    },
+    "server-business/All31ManualLevelAggregate/store/Contracts.cs": {
+      "base": "f9ab7fe41caca320f5d22dc7a6778bc31deb2259dd5db16be6db1f9170cf51f6",
+      "compiled": "f9ab7fe41caca320f5d22dc7a6778bc31deb2259dd5db16be6db1f9170cf51f6",
+      "patched": false
+    },
+    "server-business/All31ManualLevelAggregate/store/FreshCombatQuestStore.cs": {
+      "base": "cb0d53983bb44bb8f5eb7ee4210b543e1f59c37213b43b38ed978fbaaffcb1fa",
+      "compiled": "cb0d53983bb44bb8f5eb7ee4210b543e1f59c37213b43b38ed978fbaaffcb1fa",
+      "patched": false
+    },
+    "server-business/All31ManualLevelAggregate/store/GenericCareer2TestProfile.cs": {
+      "base": "0b6066e3dd58f95ed76741ed69059c49870402fe6f3a6f4157c918f580bb3516",
+      "compiled": "0b6066e3dd58f95ed76741ed69059c49870402fe6f3a6f4157c918f580bb3516",
+      "patched": false
+    },
+    "server-business/All31ManualLevelAggregate/store/GenericGuideRootTransactions.cs": {
+      "base": "2030e063b1dd9580e470bdca46d91d474da95b1fae71d5d791a60af4ba7ad402",
+      "compiled": "2030e063b1dd9580e470bdca46d91d474da95b1fae71d5d791a60af4ba7ad402",
+      "patched": false
+    },
+    "server-business/All31ManualLevelAggregate/store/GenericRootTransactions.cs": {
+      "base": "49eef99edb9d0dbf1883122ec81920b88133a406f0d00a29c1dc7f94f77f41cb",
+      "compiled": "49eef99edb9d0dbf1883122ec81920b88133a406f0d00a29c1dc7f94f77f41cb",
+      "patched": false
+    },
+    "server-business/All31ManualLevelAggregate/store/GenericTalkFamilyFreshProfile.cs": {
+      "base": "649c51c98c2e98e07aefa3a56b64e2eb705626e9eb95415f7fbcab3649fb64ac",
+      "compiled": "649c51c98c2e98e07aefa3a56b64e2eb705626e9eb95415f7fbcab3649fb64ac",
+      "patched": false
+    },
+    "server-business/All31ManualLevelAggregate/store/GsFreshBootstrapProfile.cs": {
+      "base": "e1f04f29fe71d7f46ed218f58e44dcb29d0c047a29bc386db5c9e7fc26997b32",
+      "compiled": "e1f04f29fe71d7f46ed218f58e44dcb29d0c047a29bc386db5c9e7fc26997b32",
+      "patched": false
+    },
+    "server-business/All31ManualLevelAggregate/store/LevelTransactions.cs": {
+      "base": "2f5a2e42cb7e42bc08d03071f42687477b0366d5592d3f69d04a40fafe540bea",
+      "compiled": "2f5a2e42cb7e42bc08d03071f42687477b0366d5592d3f69d04a40fafe540bea",
+      "patched": false
+    },
+    "server-business/All31ManualLevelAggregate/store/MapJournal.cs": {
+      "base": "90dcc6ac3d449e4b939592ae806f5bd9f88d479004cf9c5e2ed4a3d5cf1707d6",
+      "compiled": "90dcc6ac3d449e4b939592ae806f5bd9f88d479004cf9c5e2ed4a3d5cf1707d6",
+      "patched": false
+    },
+    "server-business/All31ManualLevelAggregate/store/MapPolicySet.cs": {
+      "base": "5a86190e438fcdf2292b3c8979418f3095fb68908682b465cc22acbc8450ce45",
+      "compiled": "5a86190e438fcdf2292b3c8979418f3095fb68908682b465cc22acbc8450ce45",
+      "patched": false
+    },
+    "server-business/All31ManualLevelAggregate/store/MultiPartEquipment.cs": {
+      "base": "7f6ae335dd55514907970abd9dea882658da7778cda20966d3f0560a7aa4ee4f",
+      "compiled": "7f6ae335dd55514907970abd9dea882658da7778cda20966d3f0560a7aa4ee4f",
+      "patched": false
+    },
+    "server-business/All31ManualLevelAggregate/store/OrdinaryGenericFreshCreation.cs": {
+      "base": "8b97163085e8e295ebdee93455fbcd87c4547e40d4e1546dcf192fbba6a584c3",
+      "compiled": "8b97163085e8e295ebdee93455fbcd87c4547e40d4e1546dcf192fbba6a584c3",
+      "patched": false
+    },
+    "server-business/All31ManualLevelAggregate/store/OrdinaryPlayerLife.cs": {
+      "base": "1471abea4fbbca8a4946086c0f554c6eacca972ca680b1ac7a7aadd70fb42230",
+      "compiled": "1471abea4fbbca8a4946086c0f554c6eacca972ca680b1ac7a7aadd70fb42230",
+      "patched": false
+    },
+    "server-business/All31ManualLevelAggregate/store/OrdinaryTargetPoses.cs": {
+      "base": "ce90f43f7d3e2e22529ee7548a43357fa38e7a177a7c860c2590aa13829ee13a",
+      "compiled": "ce90f43f7d3e2e22529ee7548a43357fa38e7a177a7c860c2590aa13829ee13a",
+      "patched": false
+    },
+    "server-business/All31ManualLevelAggregate/store/Quest1201StoreView.cs": {
+      "base": "a215576d7ed3c782b553ca9b10be5722b696a6fe052ac2e86eeab823116e672b",
+      "compiled": "a215576d7ed3c782b553ca9b10be5722b696a6fe052ac2e86eeab823116e672b",
+      "patched": false
+    },
+    "server-business/All31ManualLevelAggregate/store/Quest1202Submit.cs": {
+      "base": "7b76266282c06a48ec96c85a353226bfa30f7c193f0f694a94bf70a1e1296f73",
+      "compiled": "7b76266282c06a48ec96c85a353226bfa30f7c193f0f694a94bf70a1e1296f73",
+      "patched": false
+    },
+    "server-business/All31ManualLevelAggregate/store/Quest1203Contracts.cs": {
+      "base": "0baaa851d5c91c47d807b6dab12cfe8857f3f64564c8424467c92848df6e0565",
+      "compiled": "0baaa851d5c91c47d807b6dab12cfe8857f3f64564c8424467c92848df6e0565",
+      "patched": false
+    },
+    "server-business/All31ManualLevelAggregate/store/Quest1203Transactions.cs": {
+      "base": "7d2d024f16ea5f357644499ede0ca64d3c211a0e11ceeda893b4a84db0f47ad6",
+      "compiled": "7d2d024f16ea5f357644499ede0ca64d3c211a0e11ceeda893b4a84db0f47ad6",
+      "patched": false
+    },
+    "server-business/All31ManualLevelAggregate/store/RootDeathHistory.cs": {
+      "base": "5327a39b5ba6dc06cb24a28d8a6f10d86efa0191ccad51e618699cd6fb0ddd1e",
+      "compiled": "5327a39b5ba6dc06cb24a28d8a6f10d86efa0191ccad51e618699cd6fb0ddd1e",
+      "patched": false
+    },
+    "server-business/All31ManualLevelAggregate/store/StorageIdentity.cs": {
+      "base": "617277fbcc39df0d1a93a593f5d96e4c1a85b05483d0be227fa2f88eee5d22a8",
+      "compiled": "617277fbcc39df0d1a93a593f5d96e4c1a85b05483d0be227fa2f88eee5d22a8",
+      "patched": false
+    },
+    "server-business/All31ManualLevelAggregate/store/TrainingDamage.cs": {
+      "base": "91b17e8db964ec85cca1ec0c71c79726536cf0f47b951472841519bffd218e8d",
+      "compiled": "91b17e8db964ec85cca1ec0c71c79726536cf0f47b951472841519bffd218e8d",
+      "patched": false
+    },
+    "server-business/All31ManualLevelAggregate/store/TrainingEquipment.cs": {
+      "base": "d1afd60666bc172824de315fd69039dc30942dbbb96a801553862a579ffdab73",
+      "compiled": "d1afd60666bc172824de315fd69039dc30942dbbb96a801553862a579ffdab73",
+      "patched": false
+    },
+    "server-business/GenericQuestCore/core/Contracts.cs": {
+      "base": "24d8eae8c7f38a6f044f0d59be5746e934c720c5eeb4f9d2da3ace397bc99739",
+      "compiled": "24d8eae8c7f38a6f044f0d59be5746e934c720c5eeb4f9d2da3ace397bc99739",
+      "patched": false
+    },
+    "server-business/GenericQuestCore/core/Deployment.cs": {
+      "base": "f8b0c7a2d8d5df711cd166d78e4d2174d12536e63c9c32e92f2fd79a42db251c",
+      "compiled": "f8b0c7a2d8d5df711cd166d78e4d2174d12536e63c9c32e92f2fd79a42db251c",
+      "patched": false
+    },
+    "server-business/GenericQuestCore/core/GenericQuestCore.csproj": {
+      "base": "f5fa39a9cd916430bdc6272e9ed4630670800687f63a52163a0ca57b79112d0f",
+      "compiled": "f5fa39a9cd916430bdc6272e9ed4630670800687f63a52163a0ca57b79112d0f",
+      "patched": false
+    },
+    "server-business/GenericQuestCore/core/GuideOnly1267AcceptRecovery.cs": {
+      "base": "24d9c565e726b1d02f9f794bf2f038be93174e218a57349978566d7ded409525",
+      "compiled": "24d9c565e726b1d02f9f794bf2f038be93174e218a57349978566d7ded409525",
+      "patched": false
+    },
+    "server-business/GenericQuestCore/core/GuideOnly1267GenesisRecovery.cs": {
+      "base": "bf2aebeab0aa1ef0e1aa080fa03b320178bad0a78a031bf365de03e66965f77d",
+      "compiled": "bf2aebeab0aa1ef0e1aa080fa03b320178bad0a78a031bf365de03e66965f77d",
+      "patched": false
+    },
+    "server-business/GenericQuestCore/core/GuideOnly1267Resume.cs": {
+      "base": "54882570fe03b80b9a6fde12bfc145f362c986fdfe1f560de0744fa42b37784f",
+      "compiled": "54882570fe03b80b9a6fde12bfc145f362c986fdfe1f560de0744fa42b37784f",
+      "patched": false
+    },
+    "server-business/GenericQuestCore/core/GuideOnly1267VisitRecovery.cs": {
+      "base": "f9b6ab51163c499db03b38733e9df0908e376f99b644bc51e3bf2ac5c02cab53",
+      "compiled": "f9b6ab51163c499db03b38733e9df0908e376f99b644bc51e3bf2ac5c02cab53",
+      "patched": false
+    },
+    "server-business/GenericQuestCore/core/GuideRootProof.cs": {
+      "base": "ec5dc1b47ee3cea6955fa77860ada66605bb0dbf4f414d73525a1cd783e95c38",
+      "compiled": "ec5dc1b47ee3cea6955fa77860ada66605bb0dbf4f414d73525a1cd783e95c38",
+      "patched": false
+    },
+    "server-business/GenericQuestCore/core/GuideRootRecovery.cs": {
+      "base": "f5b3811de9c325f9ce48abe9d5c430849eaf3bca1eb8e91b9540666a5439719c",
+      "compiled": "f5b3811de9c325f9ce48abe9d5c430849eaf3bca1eb8e91b9540666a5439719c",
+      "patched": false
+    },
+    "server-business/GenericQuestCore/core/GuideVisitEngine.cs": {
+      "base": "d80d80294312f475494b063e974c937e7f955390ceb20bc41952b371b7f9979a",
+      "compiled": "d80d80294312f475494b063e974c937e7f955390ceb20bc41952b371b7f9979a",
+      "patched": false
+    },
+    "server-business/GenericQuestCore/core/KillRootRecoveryRules.cs": {
+      "base": "8330821eeb3324e69f868fd0294239459b92199c6151aeb9da855fadee1d70a8",
+      "compiled": "8330821eeb3324e69f868fd0294239459b92199c6151aeb9da855fadee1d70a8",
+      "patched": false
+    },
+    "server-business/GenericQuestCore/core/QuestEngine.cs": {
+      "base": "75b85e30f8051de35a892af4dd2a458e0f24b1e8150acc53f1006cfd4a608421",
+      "compiled": "75b85e30f8051de35a892af4dd2a458e0f24b1e8150acc53f1006cfd4a608421",
+      "patched": false
+    },
+    "server-business/GenericQuestCore/core/Recovery.cs": {
+      "base": "cd7a5c4531611e7f3f0a4faccea7e7c1259ca555bd99e088d84a80651f5b0219",
+      "compiled": "cd7a5c4531611e7f3f0a4faccea7e7c1259ca555bd99e088d84a80651f5b0219",
+      "patched": false
+    },
+    "server-business/GenericQuestCore/core/ReviewedGuide1267Admission.cs": {
+      "base": "f83907f36b97f8afa8915838f14854587b7346f584ef7608f267d60555461e8d",
+      "compiled": "f83907f36b97f8afa8915838f14854587b7346f584ef7608f267d60555461e8d",
+      "patched": false
+    },
+    "server-business/GenericQuestCore/core/ReviewedGuideBoundResume.cs": {
+      "base": "09e7d33002dde26abd37e1a75b5d7becf5860edbe4d4283806ea92ff3bc0efc1",
+      "compiled": "09e7d33002dde26abd37e1a75b5d7becf5860edbe4d4283806ea92ff3bc0efc1",
+      "patched": false
+    },
+    "server-business/GenericQuestCore/core/ReviewedGuideDeployment.cs": {
+      "base": "7c14bfccd36d70cee9f6edb1f9b63949a44a2653f027cb2cd4b15c79fb9c6332",
+      "compiled": "7c14bfccd36d70cee9f6edb1f9b63949a44a2653f027cb2cd4b15c79fb9c6332",
+      "patched": false
+    },
+    "server-business/GenericQuestCore/core/RootDeathCredit.cs": {
+      "base": "db5ba7cdaca1cc18826718141ee40018652b3c6a2eed7d2cb7921e95726578da",
+      "compiled": "db5ba7cdaca1cc18826718141ee40018652b3c6a2eed7d2cb7921e95726578da",
+      "patched": false
+    },
+    "server-business/GenericQuestCore/core/RootRecovery.cs": {
+      "base": "3a0624fd2bbf1c3f0d83d8768aa6aa98cf00a96e4036f5666288f89eaa86b6db",
+      "compiled": "3a0624fd2bbf1c3f0d83d8768aa6aa98cf00a96e4036f5666288f89eaa86b6db",
+      "patched": false
+    },
+    "tests/MultiPartStoreSchema/Store/Store.csproj": {
+      "base": "3f955cc3ee375dd7961d264705b2022cb12ba0eb68b32ea8ac2d9d6560f5b783",
+      "compiled": "3f955cc3ee375dd7961d264705b2022cb12ba0eb68b32ea8ac2d9d6560f5b783",
+      "patched": false
+    },
+    "server-business/All31ManualLevelAggregate/config/auto_paly_levelinfo.decoded.bin": {
+      "base": "7966e93cca571e0a9601e0bf4e669813dd67a7eb2e27c0eb5bec4a2eaef415b9",
+      "compiled": "7966e93cca571e0a9601e0bf4e669813dd67a7eb2e27c0eb5bec4a2eaef415b9",
+      "patched": false
+    },
+    "config/reviewed-task-candidates/guide1267-1269-admission.v1.json": {
+      "base": "ee2e4a96a0fa0174b2afa232849cee602252f98e08c0118bdccd482283398ff5",
+      "compiled": "ee2e4a96a0fa0174b2afa232849cee602252f98e08c0118bdccd482283398ff5",
+      "patched": false
+    },
+    "server-business/Online/New_ConfiguredWorldCatalog.cs": {
+      "base": "5719bea135deb10c5522496346b6ba9929fef1cb87863e942c3e6c9fafbcb788",
+      "compiled": "5719bea135deb10c5522496346b6ba9929fef1cb87863e942c3e6c9fafbcb788",
+      "patched": false
+    }
+  },
+  "native_compile_count": 343,
+  "changed_from_prior_integration": [
+    "client/Business/NewMultiPartBagController.cs",
+    "client/Business/NewRebindNpcActorSelection.cs",
+    "client/Business/NewRebindQueuedSessionRoot.Guide.cs",
+    "client/Business/NewRebindQueuedSessionRoot.NpcActors.cs",
+    "client/Business/NewRebindUnifiedSelectedClient.cs",
+    "server-business/Online/SourceItems/RebindMobileMapSession.cs",
+    "server-business/Online/SourceItems/RebindUnifiedFrameRoute.cs",
+    "shared/New_RebindUnifiedJoin.cs",
+    "client/Business/CombatTestItemGate.cs"
+  ],
+  "added_level_sources": [
+    "client/Business/NewRebindUnifiedSelectedClient.Level.cs",
+    "shared/New_RebindLevelProtocol.cs",
+    "server-business/Online/SourceItems/RebindLevelUpgradeService.cs",
+    "server-business/Online/SourceItems/RebindLevelFrameHandler.cs"
+  ],
+  "unique_shared_hint": "verified main19025 map-options31 donor, not rebuilt by this preparation",
+  "existing_assets_manifest": "/workspace/scratch/82170c2f696a/rebind-task-lifetime-native-stage-04/npc-online-guide-r4-manifest.json",
+  "production_patch_sha256": "a6a4102996d0662ca3cf5e1566f50a0fbb9f2454c845fab7d4273a606c1540c1",
+  "fixture_sha256": {
+    "integration-Probe.cs.txt": "9a3e51d9a02945fb74043d5a6e3a07af4b0ccb1b1d8b7e4d6acf29cf9b68466e",
+    "display-Probe.cs.txt": "2ca9512ae3234a6d6cda07a6ab8085f83975e9cf98ba099f30968394aedf5518"
+  },
+  "previous_preparation_base": "e5953bb5fe1de30114310d132e497db8d4776d89",
+  "changed_after_main19025": [],
+  "shared_donor": {
+    "path": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/map-options-union/build/Jianxia2.Shared/bin/Debug/net8.0/Jianxia2.Shared.dll",
+    "sha256": "ba093232b3f5a71df671d9f96d8e4ecc23b254cdbc748f3baca3f6a1842961e6",
+    "mvid": "b8146a47-abbc-4000-9c81-65c6ed479e25"
+  },
+  "prepared_project_sha256": "c020b4a2098d5d43067224aee774e9ad8d0b5244af31df37876ec942bddfc211",
+  "additional_main_catalog": "Explicit real main19025 source instead of older Host catalog dependency; type closure compile not yet run",
+  "mobile_source_identity": "mobile-source-identity.json:35 source/project files identical to exact matching donor worktree; runtime PDB source assertions added, not yet executed"
+}
