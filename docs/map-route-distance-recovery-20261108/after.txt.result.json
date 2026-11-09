@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 6.02,
+  "peak_group_rss_kib": 317432,
+  "peak_process_rss_kib": 168140,
+  "command": [
+    "bash",
+    "-c",
+    "set -e; source /workspace/scratch/82170c2f696a/cloud-toolchain-20261108/env.sh; dotnet run --project tests/WorldMapRouteFirstEntry/WorldMapRouteFirstEntry.csproj -c Release -m:1 /p:BuildInParallel=false /p:UseSharedCompilation=false; dotnet run --project tests/WorldMapNearbyPortals/WorldMapNearbyPortals.csproj -c Release -m:1 /p:BuildInParallel=false /p:UseSharedCompilation=false"
+  ]
+}

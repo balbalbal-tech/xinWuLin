@@ -59,15 +59,17 @@ public sealed class WorldMapCatalog
     {
         var rows=Portals.Where(p=>p.SourceMapId==mapId);
         if(x is not double ox||z is not double oz||!double.IsFinite(ox)||!double.IsFinite(oz))return Array.AsReadOnly(rows.ToArray());
-        double Distance(WorldMapCatalogPortal p)
-        {
-            double dx=Math.Abs(p.X-ox),dz=Math.Abs(p.Z-oz),largest=Math.Max(dx,dz);
-            if(!double.IsFinite(largest))return double.PositiveInfinity;
-            if(largest==0)return 0;
-            double ratio=Math.Min(dx,dz)/largest;
-            return largest*Math.Sqrt(1+ratio*ratio);
-        }
-        return Array.AsReadOnly(rows.OrderBy(Distance).ToArray());
+        return Array.AsReadOnly(rows.OrderBy(p=>PortalDistance(p,ox,oz)).ToArray());
+    }
+    // Share the scaled hypotenuse across display ordering and route tie-breaking.
+    // Avoid squaring finite deltas into infinity or zero; this is not navigation.
+    private static double PortalDistance(WorldMapCatalogPortal p,double x,double z)
+    {
+        double dx=Math.Abs(p.X-x),dz=Math.Abs(p.Z-z),largest=Math.Max(dx,dz);
+        if(!double.IsFinite(largest))return double.PositiveInfinity;
+        if(largest==0)return 0;
+        double ratio=Math.Min(dx,dz)/largest;
+        return largest*Math.Sqrt(1+ratio*ratio);
     }
 
     // Parse the existing explicit lookup syntax for read-only presentation.
@@ -108,9 +110,7 @@ public sealed class WorldMapCatalog
         double FirstDistance(WorldMapCatalogPortal p)
         {
             if(!originValid)return 0;
-            double dx=p.X-originX!.Value,dz=p.Z-originZ!.Value;
-            double distance=Math.Sqrt(dx*dx+dz*dz);
-            return double.IsFinite(distance)?distance:double.MaxValue;
+            return PortalDistance(p,originX!.Value,originZ!.Value);
         }
         var allowed=allowedMaps?.ToHashSet();
         bool Allowed(uint id)=>_maps.ContainsKey(id)&&(allowed is null||allowed.Contains(id));

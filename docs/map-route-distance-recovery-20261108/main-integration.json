@@ -1,0 +1,48 @@
+{
+  "main_before": "19025a0de1c6591a08623d20d02cff1c05706c1b",
+  "merged_tip": "bc10dbbd261dc1eaac5ff29630d02b5091dc2cd3",
+  "tests": {
+    "WorldMapRouteFirstEntry": 35,
+    "WorldMapNearbyPortals": 20
+  },
+  "source_hashes": {
+    "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/WorldMapCatalog.cs": "6739df89f89d6d71572244ff52412c6b0a7c756df8097711c9a8be0be14f60ae",
+    "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapRouteFirstEntry/WorldMapRouteFirstEntry.csproj": "a285a8160f46ad026d1202a06f80869da52f313427f05e4fc4276f5c431bb98f",
+    "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapRouteFirstEntry/Program.cs": "35f689a9231e17796d0c77fef33dcb3a607805a65eac4fc51598e0f3a3186b83",
+    "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapNearbyPortals/WorldMapNearbyPortals.csproj": "a285a8160f46ad026d1202a06f80869da52f313427f05e4fc4276f5c431bb98f",
+    "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapNearbyPortals/Program.cs": "68ca9d8abc48a2a883b914a5627ceeda81537ce97e01ce8aa5e47d821e48ff8e"
+  },
+  "guard": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 6.02,
+    "peak_group_rss_kib": 316148,
+    "peak_process_rss_kib": 171688,
+    "command": [
+      "bash",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/batch7-route/execute.sh"
+    ]
+  },
+  "disk": {
+    "free_before": 2513395712,
+    "minimum_free": 2512560128,
+    "peak_output_bytes": 774144,
+    "peak_tmp_bytes": 0,
+    "peak_total_bytes": 774144,
+    "limits": {
+      "preflight": 2415919104,
+      "disk_stop": 2281701376,
+      "total_output": 8388608,
+      "build_logs": 8388608,
+      "tmp": 8388608
+    },
+    "exit": 0,
+    "free_after": 2512556032,
+    "final_sizes": [
+      778240,
+      0
+    ]
+  },
+  "log_sha256": "76f82c74fef52ef7cf138a66fa684fcd5336ed2f71d87617b3e7d111af74bcec",
+  "scope": "current merged WorldMapCatalog compiled directly; no Shared, Godot, Main or Host execution"
+}
