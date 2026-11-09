@@ -1,0 +1,21 @@
+# Main Completion lifetime integration
+
+Frozen published main db08d60bd90eaa603b97270220452087223d5948 plus normalized four-file Completion patch54a773dd5d262bc4e13562d54a3e90135f7d94eac6cf03eb65784a0a14264d36. Original candidate dependency: roles/actions and Visit/Submit already on main. This worker did not write main or publish.
+
+Lifetime is deliberately merged, not replaced with the old Completion version: ActionGuard optional presentation predicate remains checked before and after acquiring transitions; the original dialogue observation is rechecked after locking; Completion dismissal remains before confirming. Exchange, Restore and new Completion partial preserve the original private confirmation/reference, generation and in-flight cancellation protections.132 frozen source/project/resource files match the owner's applied current main;82 actual Compile inputs include the complete original fixture. New skill-index CombatTest/BusinessServer files from db08 are outside this specific source/dependency closure, so no required helper was removed or substituted.
+
+All170 original assertions passed on the final identical fixture: normal57/39.13s, cancelled57/36.37s, unknown56/36.37s. Highest group643068KiB/process641136KiB. Original120s/1024MiB group/768MiB process, startup2.25GiB/early-stop2.125GiB/2GiB floor and new independent8MiB cumulative cap remain unchanged. No resource guard triggered. Each mode used a new fresh store and its own startup/lock check.
+
+## Ordinary failed preparation and correction
+
+normal-01 compiled without warnings/errors and passed the two Shared identity checks, then exited134 at the strict Store SHA check. The project loaded the planned new successful Store cf47, but Program still expected historical77bf (and old Corefa41). This was an ordinary fixture identity mismatch, not a business pass or resource failure. Before rebuilding, the exact Program/manifest/PE/PDB were losslessly archived with raw and archive hashes; deps/runtimeconfig and all logs remain. The failed fresh directory is retained. Only the two expected SHA constants were corrected to the already planned successful donors; no assertion or behavior was removed or weakened. Current successful normal is normal-02, not normal-01.
+
+Unique complete Shared61014fef0cbfcd498647a7eaa8278176c9602d2c997d9aaa04ab009ae23f26cf supplies the actual roles DTO. Successful main-roles Store cf47bfe49cac76975683f6c9d1e7ba1939a083e3f102059cfbc8b3fbcea9ef5b and Core14483eed777649bb5c0c2cfc437a6a491371734b036b85a68e9b902e972edc25 are reused, not rebuilt here. Fifty real source/project/resource paths are byte-identical to that successful build and recorded. Output links resolve to those exact successful outputs; the final runtime SHA assertions passed. This fixture does not independently print/assert their MVIDs. Official local dependency metadata and83 pinned dependencies are retained, with no external Host depsfile or old Store substitution.
+
+## Actual scope
+
+Real TLS selection/route and original owner-bound role selection exercise explicit Verifier1267 BeginSubmit, a private exact confirmation, and separate explicit Submit. Held SubmitReady dismissed before delivery cannot expose stale confirmation; later new confirmation is distinct. Held Submitted dismissal only suppresses the old display result: the authoritative receipt and real single reward remain recorded. Confirmation reuse is rejected without a second Submit. Unknown changes the actual already-committed Submitted response code, retires the connection without automatic retry, and does not imply zero reward. Store factory close/reopen preserves the single persisted reward receipt.
+
+No UI/Actor/login/Main, automatic approach, Directory/process restart, all network-failure recovery or complete Host deployment is claimed. The full original normal/cancelled/Unknown business assertions are retained. Current merged Lifetime is genuinely compiled rather than covered by an old DLL or relabelled result.
+
+Final manifest records all post-run unchanged inputs,82 expanded Compile paths,198 outputs and failure history. Failed PE/PDB/input archives stay in the external stage; this deliverable contains only their hash receipts and ordinary text evidence, not binaries or saves. Results include cumulative evidence allocation. No frozen target was retried or repackaged.

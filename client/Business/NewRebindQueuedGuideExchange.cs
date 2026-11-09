@@ -1,7 +1,7 @@
 using Jianxia2.Shared.ConfiguredWorld;
 namespace Jianxia2.Client.Business;
 // A single lifetime claim, shared with readonly sources. Never opens a reader.
-internal sealed class NewRebindQueuedGuideExchange:INewRebindGuideExchange
+internal sealed class NewRebindQueuedGuideExchange:INewRebindGuideExchange,INewRebindCompletionExchange
 {
  readonly NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff client;
  readonly NewRebindQueuedTaskReadSource reads;int closed;
@@ -19,6 +19,12 @@ internal sealed class NewRebindQueuedGuideExchange:INewRebindGuideExchange
  public Task<NewRebindGuideReply> AcknowledgeBoundAsync(int page,long expected,CancellationToken stop)=>Send(expected,stop,o=>client.AcknowledgeDialogueAsync(o,page,stop));
  public Task<NewRebindGuideReply> AcceptBoundAsync(uint q,long expected,CancellationToken stop)=>Send(expected,stop,o=>client.AcceptDialogueAsync(o,q,stop));
  public Task<NewRebindGuideReply> CancelBoundAsync(long expected,CancellationToken stop)=>Send(expected,stop,o=>client.CancelDialogueAsync(o,stop));
+ public bool CanConfirmCompletion(NewRebindGuideObservation expected)
+ {try{var o=client.CurrentObservation;return o.Sequence==expected.RequestId&&o.StoreRevision==expected.StoreRevision&&o.RootSha256==expected.RootSha256;}catch(ObjectDisposedException){return false;}catch(InvalidOperationException){return false;}}
+ public bool IsVerifier1267(NewRebindNpcRoleActions actions,NewRebindNpcRoleActions.Selection selection)
+  =>selection.Row.Quest==1267&&selection.Row.Role==NewRebindNpcRole.Verifier&&actions.IsCurrent(selection)&&client.IsCurrent(selection.Snapshot,selection.Row,NewRebindNpcRole.Verifier,1267);
+ public Task<NewRebindGuideReply> BeginSubmit1267BoundAsync(long entity,long expected,CancellationToken stop)=>Send(expected,stop,o=>client.BeginSubmit1267Async(o,entity,stop));
+ public Task<NewRebindGuideReply> Submit1267BoundAsync(long expected,CancellationToken stop)=>Send(expected,stop,o=>client.Submit1267Async(o,stop));
  public Task<NewRebindGuideReply> RestoreBoundAsync(long expected,CancellationToken stop)=>Send(expected,stop,o=>client.RestoreBoundAsync(o,stop));
  public Task<NewRebindGuideSelectedClient.TaskSnapshot> ReadTasksAsync(CancellationToken stop){Require();return reads.ReadTasksAsync(stop);}
  public bool IsCurrent(NewRebindGuideSelectedClient.TaskSnapshot value)=>Volatile.Read(ref closed)==0&&reads.IsCurrent(value);

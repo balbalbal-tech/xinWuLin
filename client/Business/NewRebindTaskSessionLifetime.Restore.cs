@@ -23,7 +23,7 @@ internal sealed partial class NewRebindTaskSessionLifetime
   await transitions.WaitAsync(stop);
   try
   {
-   Require();if(!IsCurrent(expected))return false;restoreIntent=null;LastRestoreOutcome=null;
+   Require();if(!IsCurrent(expected))return false;restoreIntent=null;LastRestoreOutcome=null;DismissCompletion();
    HideTasks();await Tasks.Pending;Require();
    var reply=await client.RestoreBoundAsync(expected.ReplyId,stop);LastRestoreOutcome=reply.Code;
    if(reply.Code==NewRebindGuideCode.OutcomeUnknown)Dispose();

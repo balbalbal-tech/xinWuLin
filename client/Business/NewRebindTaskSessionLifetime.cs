@@ -26,7 +26,7 @@ internal sealed partial class NewRebindTaskSessionLifetime:IDisposable,INewRebin
   try
   {
    if(presentationCurrent is not null&&!presentationCurrent())return;
-   Require();if(dialogue.Current is not null)await dialogue.CloseAsync(stop);
+   Require();DismissCompletion();if(dialogue.Current is not null)await dialogue.CloseAsync(stop);
    if(presentationCurrent is not null&&!presentationCurrent())return;
    Require();await Tasks.Pending;if(presentationCurrent is not null&&!presentationCurrent())return;Require();await Tasks.ShowAsync(quest,stop);Require();
   }
@@ -38,7 +38,7 @@ internal sealed partial class NewRebindTaskSessionLifetime:IDisposable,INewRebin
   try
   {
    if(presentationCurrent is not null&&!presentationCurrent())return false;
-   Require();HideTasks();await Tasks.Pending;if(presentationCurrent is not null&&!presentationCurrent())return false;Require();
+   Require();DismissCompletion();HideTasks();await Tasks.Pending;if(presentationCurrent is not null&&!presentationCurrent())return false;Require();
    if(dialogue.Current is not null)await dialogue.CloseAsync(stop);
    if(presentationCurrent is not null&&!presentationCurrent())return false;
    Require();if(prepare is not null&&!await prepare())return false;
@@ -53,7 +53,7 @@ internal sealed partial class NewRebindTaskSessionLifetime:IDisposable,INewRebin
   if(!Current())return false;
   Require();if(!dialogue.IsCurrent(expected))return false;
   await transitions.WaitAsync(stop);
-  try{if(!Current())return false;Require();return await dialogue.ConfirmAsync(expected,stop);}
+  try{if(!Current())return false;Require();if(!dialogue.IsCurrent(expected))return false;DismissCompletion();return await dialogue.ConfirmAsync(expected,stop);}
   catch{Dispose();throw;}finally{transitions.Release();}
  }
  internal async Task CloseDialogueAsync(NewRebindDialogueDisplay? expected,CancellationToken stop)
@@ -62,14 +62,14 @@ internal sealed partial class NewRebindTaskSessionLifetime:IDisposable,INewRebin
   try
   {
    if(expected is null||dialogue.Current is not{} current||!ReferenceEquals(expected.Owner,current.Owner)||!ReferenceEquals(expected.Conversation,current.Conversation))return;
-   Require();await dialogue.CloseAsync(stop);Require();
+   Require();DismissCompletion();await dialogue.CloseAsync(stop);Require();
   }
   catch{Dispose();throw;}finally{transitions.Release();}
  }
  internal async Task CloseDialogueAsync(CancellationToken stop)
  {
   await transitions.WaitAsync(stop);
-  try{Require();await dialogue.CloseAsync(stop);Require();}
+  try{Require();DismissCompletion();await dialogue.CloseAsync(stop);Require();}
   catch{Dispose();throw;}finally{transitions.Release();}
  }
  public void Dispose()
