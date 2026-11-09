@@ -5,12 +5,15 @@ namespace Jianxia2.Client.UI;
 internal sealed partial class NewRebindSourceTaskEntry:Control
 {
  public override void _Ready(){Ui.Fill(this);MouseFilter=MouseFilterEnum.Ignore;}
- NewSourceTaskFormView? view;NewRebindTaskFormAdapter? adapter;
+ NewSourceTaskFormView? view;NewRebindTaskFormAdapter? adapter;Label? readError;
  internal void Bind(NewRebindTaskFormAdapter value)
  {
   if(adapter is not null)throw new InvalidOperationException("task_entry_already_bound");
-  adapter=value;view=new();AddChild(view);value.Changed+=Present;Present();
+  adapter=value;view=new();AddChild(view);
+  readError=new(){Name="NewSourceTaskReadError",MouseFilter=MouseFilterEnum.Ignore,Visible=false,AutowrapMode=TextServer.AutowrapMode.WordSmart};
+  AddChild(readError);Ui.Fill(readError);readError.OffsetLeft=24;readError.OffsetTop=24;readError.OffsetRight=-24;readError.OffsetBottom=-24;
+  value.Changed+=Present;Present();
  }
- void Present(){if(!IsInsideTree()||view is null||adapter is null)return;if(adapter.Current is null)view.Close();else view.Show(adapter);}
- public override void _ExitTree(){if(adapter is not null)adapter.Changed-=Present;view?.Close();}
+ void Present(){if(!IsInsideTree()||view is null||adapter is null)return;if(readError is not null){readError.Text=adapter.ReadError??"";readError.Visible=adapter.ReadError is not null;}if(adapter.Current is null)view.Close();else view.Show(adapter);}
+ public override void _ExitTree(){if(adapter is not null)adapter.Changed-=Present;view?.Close();if(readError is not null){readError.Text="";readError.Hide();}}
 }
