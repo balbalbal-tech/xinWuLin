@@ -43,3 +43,5 @@ queued对白传输：[3e1ce929](https://github.com/balbalbal-tech/xinWuLin/commi
 专用原生对白：[6e286c6d](https://github.com/balbalbal-tech/xinWuLin/commit/6e286c6dbe626c1fe0b02987183fd4c6de48c4e2)为显式queued root到原DialogueForm，42原生+30独立pending协议检查；修复ACK等待展示误退休，未放宽发送门。非普通Main、NPC Actor点击或受限登录scene，旧“root原生guide未接”为历史阶段边界。
 
 来源供给前置：[40b7bdf3](https://github.com/balbalbal-tech/xinWuLin/commit/40b7bdf368e079448c64441edf62501561e7bbeb)为显式协商的至多3个publisher快照，72源/8console模式；旧shape而非旧DLL兼容证据，尚无root/Actor点击接线，非完整roster或事务资格。
+
+候选消费：[28db3581](https://github.com/balbalbal-tech/xinWuLin/commit/28db3581af31793a21b1b4999eb3360918359413)将同owner原快照/row经原guide串行入口消费，锁后失效拒绝；29/29/23为pre-null版本，最终legacy24验证null拒绝不伤合法owner，72源身份一致。root两文件仅静态，非Actor点击/原生入口重验，默认null与受限scene阻碍不变。

@@ -3640,3 +3640,11 @@ BasicAttackMissileSource固定prototype74、delay5/life11；DaxumiMissileSource�
 8个独立console模式：enabled17、legacy-shape4、disabled/wrong identity/bad epoch/missing/duplicate/unsolicited各1，72实际编译源前后hash一致，原guard均过。旧兼容仅当前client发送历史字节形状，不是旧DLL互操作；负例使用真实TLS后受控帧变化。重复帧若在有效Ready完成之后到达，不能回滚已完成Task，但退休后候选访问被封锁。旧会话无候选、pending暂时不可选择、同owner已确认读后静态来源仍有效。首次重复using编译失败保留。
 
 此项仅解除handoff来源供给前置，coordinator/root/Actor消费与真实NPC点击尚未接，不接受任意客户端manifest，不跨普通Main协议或借旧地图owner。来源候选存在也不表示NPC接触、任务等级或接取权限已获准。受限登录scene未编译或重跑，既有阻碍保持。
+
+### 同owner NPC候选消费：coordinator闭合、root仅静态
+
+固定提交 `28db3581af31793a21b1b4999eb3360918359413`，来源 `docs/qa/rebind-npc-candidate-selection-20261109/README.md`。显式NpcIdentity透传，默认null不变；coordinator只接受原handoff快照及其中原row引用，并核当前character/connection/map/epoch与pending门。候选Begin复用唯一guide lifetime，在原transition锁内及等待后再核展示有效性；复制值、排队失效或外部owner退休不得发送新Begin或关闭无关对白。null快照/row直接false，不退休合法readonly owner。Begin仍可能持久化Genesis，非只读或自动动作。
+
+真实Host.Open/Serve/TLS的enabled29、queued-invalid29、legacy23对应补null门之前的源码；最终仅null防御变化后legacy-r2实际24检查通过，核null拒绝后合法owner仍可只读请求。旧源/结果保留，最终72直接编译源前后hash一致，原guard均过；不把各阶段合计作一次全量或最终全套重跑。
+
+Root两个文件本批仅静态薄转发，未编译或执行原生目标；既有原生root验收不自动覆盖新候选入口。尚无真实NPC Actor/model/camera点击、默认Main或登录scene接通；3个NPC模型资源目前仅只读核查，未运行加载/拾取，不能借monster Actor基线外推。旧“coordinator/root未消费”为前一提交边界，此次只关闭coordinator真实消费及有限root源码接线；受限scene及遗留IsRetired属性未发布、未重跑，资源阻碍保持。
