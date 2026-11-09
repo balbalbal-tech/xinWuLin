@@ -1,0 +1,17 @@
+{
+  "status": "PURE_FORMATTING_AND_STATIC_BINDING_PASS",
+  "checks": 7283,
+  "maps": 173,
+  "coordinateSamples": 1730,
+  "demonstratedOldFailures": [
+    "map2.X: 0.025405900552868843 previously became 0.025",
+    "map14.Z: 0.003158570034429431 previously became 0.003"
+  ],
+  "productionPartialSha256": "7f4b577b85de616d5390e7a769e5bbcb5bc3531371343ce67028036e3e24e0e5",
+  "sourceMapSha256": "49a09f2a992793f45fb2fb591f235d7b39013573f3e78c00f3c4b05f91cd9992",
+  "limits": [
+    "Native .NET formatting plus exact source-expression binding; not a full Godot View compile.",
+    "Map bounds use the actual linked OriginalWorldMapLocalMap source, not invented limits.",
+    "No Host, authoritative movement, new native UI run or rendered-pixel acceptance."
+  ]
+}
