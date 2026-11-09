@@ -1,0 +1,15 @@
+Established Host dependency hashes verified; actual configured Host source module checked by PDB before startup.
+{"currentSourceFiles": 116, "sourceBytes": 879276, "completeHostBuild": false}
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/map-source-audit-20261108/tests/WorldMapOriginalTravelTcp/VerifiedHost/VerifiedHost.csproj (in 82 ms).
+  Restored /workspace/scratch/82170c2f696a/map-source-audit-20261108/tests/WorldMapOriginalTravelTcp/WorldMapOriginalTravelTcp.csproj (in 91 ms).
+  VerifiedHost -> /workspace/scratch/82170c2f696a/map-source-audit-20261108/tests/WorldMapOriginalTravelTcp/VerifiedHost/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll
+  WorldMapOriginalTravelTcp -> /workspace/scratch/82170c2f696a/map-source-audit-20261108/tests/WorldMapOriginalTravelTcp/bin/Release/net8.0/WorldMapOriginalTravelTcp.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:06.00
+NEW configured world listening 127.0.0.1:41717; local access-token file required; no legacy account or save migration.
+PASS 217 checks, actual Host TCP roundtrip, 74 states, 25 roster pages; credentials not logged

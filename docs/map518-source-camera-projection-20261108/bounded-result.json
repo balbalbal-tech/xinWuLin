@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 1.0,
+  "peak_group_rss_kib": 168956,
+  "peak_process_rss_kib": 167024,
+  "command": [
+    "bash",
+    "-c",
+    "python3 tests/Map518JailerSkin/audit_direction_archive.py --archive /workspace/scratch/82170c2f696a/map518-direction-source/jian2Code-28a9d045.tar.gz --output docs/map518-source-camera-projection-20261108/archive-audit.json && python3 tests/Map518JailerSkin/prepare_camera.py && JAILER_SCENE_GLTF=/workspace/scratch/82170c2f696a/map-source-audit-20261108/tests/Map518EngineResources/resources/tianlao518.gltf bash tests/Map518JailerSkin/run_engine.sh /workspace/scratch/82170c2f696a/map-source-audit-20261108/tests/Map518JailerSkin/resources res://camera_probe.gd"
+  ]
+}

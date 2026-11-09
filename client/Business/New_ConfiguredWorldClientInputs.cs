@@ -55,7 +55,8 @@ public sealed record NewConfiguredWorldClientInputs(NewConfiguredWorldClientOpti
         }
         if(options.All31CombatEnabled)_=XinWuLin.All31SourceMonsters.All31Registry.LoadFile(options.All31CombatRegistry!);
         var navigationIdentities=new Dictionary<uint,string>();
-        if(options.All31CombatEnabled)
+        var sourceContracts=options.SourceContracts is{} selection?NewConfiguredMapSourceContracts.Load(selection):null;
+        if(options.All31CombatEnabled||sourceContracts is not null)
         {
             readNavigation??=ReadNavigationResource;
             foreach(var row in configuration.Maps)
@@ -67,7 +68,7 @@ public sealed record NewConfiguredWorldClientInputs(NewConfiguredWorldClientOpti
                 navigationIdentities.Add(row.ClientMapId,NewConfiguredJsonInput.NavigationIdentity(readNavigation(row,name),!road));
             }
         }
-        return new(options,configuration,population,options.All31CombatEnabled?NewConfiguredJsonInput.CatalogIdentity(bytes,options.NavigationUse,navigationIdentities):Convert.ToHexString(SHA256.HashData(original)).ToLowerInvariant(),source)
+        return new(options,configuration,population,sourceContracts is not null?sourceContracts.CatalogIdentity(bytes,navigationIdentities):options.All31CombatEnabled?NewConfiguredJsonInput.CatalogIdentity(bytes,options.NavigationUse,navigationIdentities):Convert.ToHexString(SHA256.HashData(original)).ToLowerInvariant(),source)
         {DefaultGuide1206=normalGuide,DefaultGenericBinding=normalComposite?.TalkInput,DefaultGenericComposite=normalComposite,KillTaskBinding=killBinding,GenericTalkBinding=genericBinding,TalkFamilyBinding=familyBinding,NavigationIdentities=new System.Collections.ObjectModel.ReadOnlyDictionary<uint,string>(navigationIdentities)};
     }
     private static byte[] ReadOwned(string path,int maximum)

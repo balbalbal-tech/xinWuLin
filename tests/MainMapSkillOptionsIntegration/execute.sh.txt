@@ -1,0 +1,7 @@
+set -eu
+source /workspace/scratch/82170c2f696a/cloud-toolchain-20261108/env.sh
+stage=/workspace/scratch/82170c2f696a/main-integration-validation-20261109/map-options-union
+repo=/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108
+cd "$repo"
+dotnet build "$stage/Test.csproj" -p:DirectoryBuildPropsPath="$stage/OutPaths.props" -m:1 -p:UseSharedCompilation=false --configfile "$repo/tests/ActorViewThinBaseline/NuGet.Config" -v:q
+dotnet "$stage/build/Test/bin/Debug/net8.0/Test.dll"

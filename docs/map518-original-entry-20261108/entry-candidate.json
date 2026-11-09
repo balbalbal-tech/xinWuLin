@@ -1,0 +1,133 @@
+{
+  "status": "VERIFIED_ORIGINAL_TELEPORT_CANDIDATE_NOT_INSTALLED_NOT_OPEN",
+  "clientMapId": 518,
+  "teleportPoint": {
+    "Id": 759,
+    "name": "天牢",
+    "map_id": 518,
+    "map_type": 1,
+    "x": 26.525400161743164,
+    "y": 0.0,
+    "z": 35.26380157470703,
+    "o": 0.0,
+    "r": 0.0,
+    "trait": 0
+  },
+  "mapInfo": {
+    "Id": 518,
+    "type": 1,
+    "subType": 1,
+    "pkFlags": 0,
+    "flags": {
+      "isDungeon": false,
+      "isMainCity": false,
+      "isFastTeleport": false,
+      "isCampHostileMap": false,
+      "cantUseItemExceptMedicine": false,
+      "cantShiTuChuanSong": false,
+      "cantFuQiChuanSong": false,
+      "cantUseJiNengShi": false,
+      "cantUseZhuXieSkill": false,
+      "cantUseZhenPaiSkill": false
+    },
+    "strName": "天牢",
+    "sceneId": 518,
+    "viewing_distance": 8.0,
+    "line_init_num": 1,
+    "min_level": 0,
+    "max_level": 0,
+    "min_player": 0,
+    "max_player": 999,
+    "pop_map_type": 1,
+    "pop_map_id": 2,
+    "pop_pos_x": 42.64350128173828,
+    "pop_pos_y": 0.0,
+    "pop_pos_z": 43.891300201416016,
+    "pop_o": 0.0,
+    "pop_r": 0.0
+  },
+  "sceneInfo": {
+    "sceneId": 518,
+    "strSceneFile": "worlds/maincity/10518_tianlao",
+    "world_min_x": 0.5,
+    "world_min_y": -0.5,
+    "world_min_z": 0.5,
+    "world_max_x": 97.5,
+    "world_max_y": 0.5,
+    "world_max_z": 61.5,
+    "minimap_min_x": 0.49155399203300476,
+    "minimap_min_y": 0.0,
+    "minimap_min_z": 0.5417559742927551,
+    "minimap_max_x": 97.50910186767578,
+    "minimap_max_y": 0.0,
+    "minimap_max_z": 61.4994010925293
+  },
+  "coordinateValidation": {
+    "sourceNavigationPolygonIds": [
+      49
+    ],
+    "sourcePosition": [
+      26.525400161743164,
+      0.0,
+      35.26380157470703
+    ],
+    "godotSourcePosition": [
+      26.525400161743164,
+      0.0,
+      -35.26380157470703
+    ],
+    "navigationSurfaceHeight": 0.009411288425326347,
+    "verticalSurfaceDelta": 0.009411288425326347
+  },
+  "sourceNavigationRawSha256": "6387e13f67887ca515f8aaf0242ae15cc1caa2599fc5bda0d8c4cd4da16fde7f",
+  "sourceWorlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+  "sourceRevision": "80d85636b0cd82bd5f334a2a6a360f507f4abdb7",
+  "schemaRevision": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "tableValidation": [
+    {
+      "name": "map_info",
+      "compression": "deflate",
+      "decodedBytes": 17879,
+      "decodedSha256": "913344f234d22d09a0c703a1517b8008e3b5e49001c2230dd92cdf7708d543f2",
+      "declaredRows": 189,
+      "decodedRows": 189,
+      "duplicateKeys": 0,
+      "unreadBytes": 0
+    },
+    {
+      "name": "scene_info",
+      "compression": "deflate",
+      "decodedBytes": 16528,
+      "decodedSha256": "38fa65f15d7afb1947ac786232227c9249bd0df5c7fef470d0d11dc9367a367d",
+      "declaredRows": 189,
+      "decodedRows": 189,
+      "duplicateKeys": 0,
+      "unreadBytes": 0
+    },
+    {
+      "name": "teleport_point",
+      "compression": "deflate",
+      "decodedBytes": 36303,
+      "decodedSha256": "d8e500b235bb14a0d9ca87f5cabfe75afdefc02dbb2f10fd5090a967bd70c0af",
+      "declaredRows": 652,
+      "decodedRows": 652,
+      "duplicateKeys": 0,
+      "unreadBytes": 0
+    }
+  ],
+  "excludedSameNumberTeleport": {
+    "Id": 518,
+    "name": "古阳洞一层-龙门镇",
+    "map_id": 108,
+    "map_type": 1,
+    "x": 25.743200302124023,
+    "y": 0.0,
+    "z": 54.85169982910156,
+    "o": 180.0,
+    "r": 0.0,
+    "trait": 0
+  },
+  "popFieldsMeaning": "MapInfo518 pop_map_id=2 is an outgoing map2 destination, not an entry to518.",
+  "mapOpened": false,
+  "travelEligibilityVerified": false
+}

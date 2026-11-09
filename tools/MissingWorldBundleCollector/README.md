@@ -1,5 +1,7 @@
 # 缺失8图：本地原 Bundle 只读收集器
 
+> 2026-11-08 进展：天牢518的原场景与共享shader已通过官方Git LFS取回并按本清单验证，原件保存在 `tools/map518-source-recovery/input/`。原生导航来源恢复结果见 `docs/map518-native-source-recovery-20261108/`。这只是12文件中的2文件，不代表全部原包齐备，也不代表地图已开放。下文描述收集器编写时的历史状态；本地收集器仍未进行Windows实跑。
+
 **现在不需要操作或上传。** 此工具仅预备，未联网取回原payload；Windows PowerShell实跑目前 **NOT_RUN**（准备环境没有 PowerShell），跨平台参考测试通过不等于Windows脚本已运行。
 
 ## 以后最小操作：先收518（719,817字节）

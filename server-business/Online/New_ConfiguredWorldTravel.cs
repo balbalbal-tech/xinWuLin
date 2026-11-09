@@ -29,7 +29,7 @@ public sealed class NewConfiguredWorldTravel
             // Click-only travel avoids automatic ping-pong when arriving at a guide.
             foreach(var source in catalog.PlayableMaps)
             foreach(var target in catalog.PlayableMaps)
-                if(source.ClientMapId!=target.ClientMapId)list.Add(new($"NEW-guide:{source.ClientMapId}:{target.ClientMapId}",source.ClientMapId,
+                if(source.ClientMapId!=target.ClientMapId&&!catalog.RequiresTravelAdmission(source.ClientMapId)&&!catalog.RequiresTravelAdmission(target.ClientMapId))list.Add(new($"NEW-guide:{source.ClientMapId}:{target.ClientMapId}",source.ClientMapId,
                     checked(0xE0000000u+source.ClientMapId),0,"四海传送使",catalog.Entry(source.ClientMapId).X,catalog.Entry(source.ClientMapId).Z,target.ClientMapId,0,catalog.Entry(target.ClientMapId).X,catalog.Entry(target.ClientMapId).Z,"NEW-configured-map-guide-network-v1"));
         }
         var index=new Dictionary<string,NewConfiguredPortalStatus>(StringComparer.Ordinal);
@@ -38,7 +38,7 @@ public sealed class NewConfiguredWorldTravel
             if(portal is null||portal.Key is not{Length:>0 and <=160}||portal.Key.Any(char.IsControl)||portal.Name is not{Length:>0 and <=256}||portal.Name.Any(char.IsControl)||portal.SpawnId==0||
                 !NewConfiguredWorldContract.Finite(portal.X)||!NewConfiguredWorldContract.Finite(portal.Z)||!NewConfiguredWorldContract.Finite(portal.TargetX)||!NewConfiguredWorldContract.Finite(portal.TargetZ)||
                 portal.Rule is not{Length:>0 and <=160}||!portal.Rule.StartsWith("NEW-",StringComparison.Ordinal)||portal.Rule.Any(char.IsControl))throw Bad("portal_shape");
-            string code=portal.SourceMapType!=1?"source_instance_type_unsupported":portal.TargetMapType!=1?"target_instance_type_unsupported":catalog.Find(portal.SourceClientMapId) is null?"source_map_unknown":catalog.Find(portal.TargetClientMapId) is null?"target_map_unknown":
+            string code=catalog.RequiresTravelAdmission(portal.SourceClientMapId)||catalog.RequiresTravelAdmission(portal.TargetClientMapId)?NewConfiguredMapSourceContracts.TravelAdmissionPending:portal.SourceMapType!=1?"source_instance_type_unsupported":portal.TargetMapType!=1?"target_instance_type_unsupported":catalog.Find(portal.SourceClientMapId) is null?"source_map_unknown":catalog.Find(portal.TargetClientMapId) is null?"target_map_unknown":
                 !catalog.Contains(portal.SourceClientMapId,portal.X,portal.Z)?"source_not_navigable":!catalog.Contains(portal.TargetClientMapId,portal.TargetX,portal.TargetZ)?"target_not_navigable":"";
             if(!index.TryAdd(portal.Key,new(portal,code.Length==0,code)))throw Bad("portal_duplicate");
         }

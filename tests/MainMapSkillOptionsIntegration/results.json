@@ -1,0 +1,65 @@
+{
+  "scope": "source-linked actual LaunchOptions with current full Shared project; no Host/Main/Godot/PowerShell execution",
+  "assertions": 31,
+  "new_assertions": 21,
+  "published_parser_probes": {
+    "PresentationLaunchProbe": 5,
+    "LaunchProbe": 5
+  },
+  "initial_stopped_output": {
+    "free_before": 2530721792,
+    "minimum_free": 2519408640,
+    "peak_output_bytes": 11309056,
+    "peak_tmp_bytes": 0,
+    "peak_total_bytes": 11309056,
+    "limits": {
+      "preflight": 2415919104,
+      "disk_stop": 2281701376,
+      "total_output": 8388608,
+      "build_logs": 8388608,
+      "tmp": 8388608
+    },
+    "stopped": "disk_or_output_limit",
+    "exit": -15,
+    "free_after": 2519408640,
+    "final_sizes": [
+      11309056,
+      0
+    ]
+  },
+  "approved_retry_guard": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 3.77,
+    "peak_group_rss_kib": 313256,
+    "peak_process_rss_kib": 163072,
+    "command": [
+      "bash",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/map-options-union/execute.sh"
+    ]
+  },
+  "approved_retry_disk": {
+    "free_before": 2518355968,
+    "minimum_free": 2513793024,
+    "peak_output_bytes": 15876096,
+    "peak_tmp_bytes": 0,
+    "peak_total_bytes": 15876096,
+    "limits": {
+      "preflight": 2415919104,
+      "disk_stop": 2281701376,
+      "total_output": 25165824,
+      "build_logs": 25165824,
+      "tmp": 8388608
+    },
+    "exit": 0,
+    "free_after": 2513788928,
+    "final_sizes": [
+      15880192,
+      0
+    ]
+  },
+  "runtime_shared_sha256": "ba093232b3f5a71df671d9f96d8e4ecc23b254cdbc748f3baca3f6a1842961e6",
+  "runtime_shared_mvid": "b8146a47-abbc-4000-9c81-65c6ed479e25",
+  "log_sha256": "9d19f2c542a5045d5815a29490d2c07c6e60be3c709cce3675acc73571390a04",
+  "source_identity_unchanged": true
+}

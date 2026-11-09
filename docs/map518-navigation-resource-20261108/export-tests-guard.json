@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 2.76,
+  "peak_group_rss_kib": 115920,
+  "peak_process_rss_kib": 114116,
+  "command": [
+    "bash",
+    "-c",
+    "python3 map-source-audit-20261108/tools/map518-source-recovery/export_navigation_resource.py --out map-source-audit-20261108/tests/Map518NavigationResource/resources && python3 -m unittest discover -s map-source-audit-20261108/tests/Map518NavigationResource -v"
+  ]
+}

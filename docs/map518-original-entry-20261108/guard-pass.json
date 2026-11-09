@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 0.25,
+  "peak_group_rss_kib": 200,
+  "peak_process_rss_kib": 200,
+  "command": [
+    "bash",
+    "-c",
+    "python3 map-source-audit-20261108/tools/map518-entry-recovery/recover_entry.py --output map-source-audit-20261108/docs/map518-original-entry-20261108/entry-candidate.json && python3 -m unittest discover -s map-source-audit-20261108/tools/map518-entry-recovery -p test_entry.py -v"
+  ]
+}

@@ -1,0 +1,414 @@
+{
+  "status": "ORIGINAL_JAILER_VISUAL_DEPENDENCIES_NOT_INSTALLED",
+  "clientMapId": 518,
+  "spawnId": 46875,
+  "prototypeId": 4379,
+  "prototypeJoinEvidence": "docs/map518-jailer-source-boundary-20261108/source-report.json",
+  "models": [
+    {
+      "Id": 3063,
+      "strFile": "wea_npc_10081_stick",
+      "funcParam": 0,
+      "defaultSfx": null,
+      "defaultScale": 1.0,
+      "deviation": null,
+      "frames": null,
+      "combination": null,
+      "modelColour": 0
+    },
+    {
+      "Id": 4138,
+      "strFile": "npc_10092",
+      "funcParam": 0,
+      "defaultSfx": null,
+      "defaultScale": 1.0,
+      "deviation": null,
+      "frames": null,
+      "combination": null,
+      "modelColour": 0
+    }
+  ],
+  "table": {
+    "name": "auto_resource_model",
+    "storedSha256": "092d16f1cd8cc275ac6ba9473e4020416335e37b992e749e73feff64870eeb7e",
+    "compression": "deflate",
+    "decodedBytes": 58645,
+    "decodedSha256": "ec7e6815c07839f1f761bd021b6960c693b61197bc486c3192ccea88b85c68ce",
+    "declaredRows": 1679,
+    "decodedRows": 1679,
+    "duplicateKeys": 0,
+    "unreadBytes": 0
+  },
+  "bundles": [
+    {
+      "modelId": 3063,
+      "resourceName": "wea_npc_10081_stick",
+      "repository": "balbalbal-tech/jx2Res",
+      "commit": "80d85636b0cd82bd5f334a2a6a360f507f4abdb7",
+      "sha256": "8e4550a38ef776521ebd6b3fff87186311efb918c25d7d4f0d2ef906ce52734d",
+      "bytes": 20315,
+      "container": [
+        "Assets/AssetUse/Weapon/wea_npc_10081_stick.prefab"
+      ],
+      "objectCounts": {
+        "AssetBundle": 1,
+        "GameObject": 2,
+        "Material": 1,
+        "Mesh": 1,
+        "MeshFilter": 1,
+        "MeshRenderer": 1,
+        "Shader": 1,
+        "Texture2D": 1,
+        "Transform": 2
+      },
+      "namedObjects": [
+        {
+          "type": "Material",
+          "pathId": -5716904099222327698,
+          "name": "wea_npc_10081_stick",
+          "vertexCount": null
+        },
+        {
+          "type": "Texture2D",
+          "pathId": -4334971723256209610,
+          "name": "wea_npc_10081_stick",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": 5266616557019538657,
+          "name": "wea_npc_10081_stick",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": 8446603102903022979,
+          "name": "wea_npc_10081_stick",
+          "vertexCount": null
+        },
+        {
+          "type": "Mesh",
+          "pathId": 8645590563035616338,
+          "name": "wea_npc_10081_spear",
+          "vertexCount": 32
+        }
+      ],
+      "externalFiles": [
+        "archive:/CAB-83eed6c78c558b4a21d5ea69a710b8fa/CAB-83eed6c78c558b4a21d5ea69a710b8fa"
+      ]
+    },
+    {
+      "modelId": 4138,
+      "resourceName": "npc_10092",
+      "repository": "balbalbal-tech/jx2Res",
+      "commit": "80d85636b0cd82bd5f334a2a6a360f507f4abdb7",
+      "sha256": "3e3150d00924c6a0e1fe1a65057e65aea7cf3403699a23b415404e101abe7c23",
+      "bytes": 89759,
+      "container": [
+        "Assets/AssetUse/NPC/npc_10092.prefab"
+      ],
+      "objectCounts": {
+        "Animation": 1,
+        "AnimationClip": 2,
+        "AssetBundle": 1,
+        "GameObject": 41,
+        "Material": 1,
+        "Mesh": 1,
+        "Shader": 1,
+        "SkinnedMeshRenderer": 1,
+        "Texture2D": 1,
+        "Transform": 41
+      },
+      "namedObjects": [
+        {
+          "type": "GameObject",
+          "pathId": -9184204645165584082,
+          "name": "Bip001 L Finger0Nub",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": -9080056158919100943,
+          "name": "npc_10092",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": -8591249569120816890,
+          "name": "Bip001 R Finger0",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": -8277489456146557699,
+          "name": "Bip001",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": -8138202602271045917,
+          "name": "Bip001 R Calf",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": -7851170115504417786,
+          "name": "Bip001 L Finger0",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": -7780909055410721052,
+          "name": "Bip001 L Thigh",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": -7266874074813054226,
+          "name": "Bip001 L Finger1Nub",
+          "vertexCount": null
+        },
+        {
+          "type": "SkinnedMeshRenderer",
+          "pathId": -6410984355323481846,
+          "name": null,
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": -6378747372935199880,
+          "name": "Bip001 L UpperArm",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": -6202931707820769028,
+          "name": "Bip001 Spine1",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": -5776039959271005076,
+          "name": "Bip001 Neck",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": -5418890315403540447,
+          "name": "Bip001 Pelvis",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": -5321070581092869687,
+          "name": "Bip001 R Finger1Nub",
+          "vertexCount": null
+        },
+        {
+          "type": "Texture2D",
+          "pathId": -5125571253076719126,
+          "name": "npc_10081",
+          "vertexCount": null
+        },
+        {
+          "type": "AnimationClip",
+          "pathId": -4118514870847507744,
+          "name": "stand",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": -3948788593022996181,
+          "name": "Bip001 R UpperArm",
+          "vertexCount": null
+        },
+        {
+          "type": "Material",
+          "pathId": -1406741523840359887,
+          "name": "npc_10081",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": -1227491460992459214,
+          "name": "Bip001 R Forearm",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": -951308889346449919,
+          "name": "Bip001 L Toe0",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": -613660250782928457,
+          "name": "Bip001 L Forearm",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": -524908931553712889,
+          "name": "Bip001 L Finger11",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": -483108778659964330,
+          "name": "$youshou",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": -473403949226658208,
+          "name": "Bip001 L Finger01",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": -184249500968472476,
+          "name": "Bip001 Spine",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": 492321341837445898,
+          "name": "Bip001 R Thigh",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": 675124564745271158,
+          "name": "Bip001 L Toe0Nub",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": 2128082568475973887,
+          "name": "Bip001 L Calf",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": 2670310040129370454,
+          "name": "Bip001 R Clavicle",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": 4295899639071887421,
+          "name": "Bip001 Footsteps",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": 4578366470847840295,
+          "name": "Bip001 L Finger1",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": 4630521534498116246,
+          "name": "Bip001 R Finger01",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": 5485801096349098986,
+          "name": "Bip001 HeadNub",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": 5700814464184349378,
+          "name": "Bip001 R Finger0Nub",
+          "vertexCount": null
+        },
+        {
+          "type": "Mesh",
+          "pathId": 6088589874390452949,
+          "name": "npc_10081",
+          "vertexCount": 531
+        },
+        {
+          "type": "GameObject",
+          "pathId": 6155561514080058588,
+          "name": "Bip001 R Finger11",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": 6355023487434086561,
+          "name": "Bip001 R Hand",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": 7035016680660955530,
+          "name": "Bip001 L Foot",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": 7219567314053778227,
+          "name": "Bip001 R Toe0Nub",
+          "vertexCount": null
+        },
+        {
+          "type": "AnimationClip",
+          "pathId": 7489600294376834126,
+          "name": "relax",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": 7574515722630474716,
+          "name": "Bip001 R Foot",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": 7792836694487800382,
+          "name": "npc_10081",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": 8374309932664830796,
+          "name": "Bip001 L Hand",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": 8518641133429498417,
+          "name": "Bip001 R Finger1",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": 8569364635367785092,
+          "name": "Bip001 R Toe0",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": 8647651640074226273,
+          "name": "Bip001 L Clavicle",
+          "vertexCount": null
+        },
+        {
+          "type": "GameObject",
+          "pathId": 8784824202163984881,
+          "name": "Bip001 Head",
+          "vertexCount": null
+        }
+      ],
+      "externalFiles": [
+        "archive:/CAB-83eed6c78c558b4a21d5ea69a710b8fa/CAB-83eed6c78c558b4a21d5ea69a710b8fa"
+      ]
+    }
+  ],
+  "visualValidated": false,
+  "serverEligibilityRecovered": false,
+  "mapOpened": false
+}

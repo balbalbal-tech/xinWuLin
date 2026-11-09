@@ -53,6 +53,23 @@ public sealed class WorldMapCatalog
                 .GroupBy(p => p.SourceMapId).ToDictionary(g => g.Key, g => g.ToArray()));
     }
     public WorldMapCatalogMap? Find(uint id) => _maps.GetValueOrDefault(id);
+    // NEW explicit display sort, never navigation distance or availability.
+    // Preserve catalog row identities and stable ordering for equal distances.
+    public IReadOnlyList<WorldMapCatalogPortal> PortalsNear(uint mapId,double? x,double? z)
+    {
+        var rows=Portals.Where(p=>p.SourceMapId==mapId);
+        if(x is not double ox||z is not double oz||!double.IsFinite(ox)||!double.IsFinite(oz))return Array.AsReadOnly(rows.ToArray());
+        double Distance(WorldMapCatalogPortal p)
+        {
+            double dx=Math.Abs(p.X-ox),dz=Math.Abs(p.Z-oz),largest=Math.Max(dx,dz);
+            if(!double.IsFinite(largest))return double.PositiveInfinity;
+            if(largest==0)return 0;
+            double ratio=Math.Min(dx,dz)/largest;
+            return largest*Math.Sqrt(1+ratio*ratio);
+        }
+        return Array.AsReadOnly(rows.OrderBy(Distance).ToArray());
+    }
+
     // Parse the existing explicit lookup syntax for read-only presentation.
     // Returning a query neither selects an entity nor grants an action.
     public static bool TryGetEntityQuery(string? text, out string entityQuery)
@@ -70,9 +87,7 @@ public sealed class WorldMapCatalog
         // It neither selects a spawn nor grants movement or travel admission.
         if (TryGetEntityQuery(query, out string entityQuery))
         {
-            bool numericQuery = entityQuery.Length > 0 && entityQuery.All(char.IsAsciiDigit);
-            var mapIds = Npcs.Where(x => entityQuery.Length == 0 || x.Name.Contains(entityQuery, StringComparison.OrdinalIgnoreCase) ||
-                (numericQuery && x.SpawnId.ToString(System.Globalization.CultureInfo.InvariantCulture).Contains(entityQuery, StringComparison.Ordinal)))
+            var mapIds = Npcs.Where(x => WorldMapEntityQuery.Matches(x,entityQuery))
                 .Select(x => x.MapId).ToHashSet();
             return Maps.Where(x => mapIds.Contains(x.Id));
         }
@@ -85,22 +100,34 @@ public sealed class WorldMapCatalog
     // routes prefer fewer unverified future links. Keep the
     // catalog's exact route records and never synthesize a travel capability.
     public IReadOnlyList<WorldMapCatalogPortal>? PreviewPortalRoute(uint fromMapId,uint toMapId,
-        IReadOnlyCollection<uint>? allowedMaps=null)
+        IReadOnlyCollection<uint>? allowedMaps=null)=>PreviewPortalRoute(fromMapId,toMapId,allowedMaps,null,null);
+    public IReadOnlyList<WorldMapCatalogPortal>? PreviewPortalRoute(uint fromMapId,uint toMapId,
+        IReadOnlyCollection<uint>? allowedMaps,double? originX,double? originZ)
     {
+        bool originValid=originX is double ox&&originZ is double oz&&double.IsFinite(ox)&&double.IsFinite(oz);
+        double FirstDistance(WorldMapCatalogPortal p)
+        {
+            if(!originValid)return 0;
+            double dx=p.X-originX!.Value,dz=p.Z-originZ!.Value;
+            double distance=Math.Sqrt(dx*dx+dz*dz);
+            return double.IsFinite(distance)?distance:double.MaxValue;
+        }
         var allowed=allowedMaps?.ToHashSet();
         bool Allowed(uint id)=>_maps.ContainsKey(id)&&(allowed is null||allowed.Contains(id));
         if(!Allowed(fromMapId)||!Allowed(toMapId))return null;
         if(fromMapId==toMapId)return Array.AsReadOnly(Array.Empty<WorldMapCatalogPortal>());
         // Minimize hops first, then unverified future legs. Stable insertion
         // order preserves deterministic spawn/key tie-breaking for equal costs.
+        // Optional current-map coordinates only break remaining ties by first-entry
+        // straight-line distance; no navigation, cost or travel authority is inferred.
         // Neither priority changes the current-first-leg admission requirement.
-        var best=new Dictionary<uint,(int Hops,int Unknown)>{{fromMapId,(0,0)}};
+        var best=new Dictionary<uint,(int Hops,int Unknown,double Distance)>{{fromMapId,(0,0,0)}};
         var previous=new Dictionary<uint,WorldMapCatalogPortal>();
-        var pending=new PriorityQueue<uint,(int Hops,int Unknown,long Order)>();
-        long order=0;pending.Enqueue(fromMapId,(0,0,order++));
+        var pending=new PriorityQueue<uint,(int Hops,int Unknown,double Distance,long Order)>();
+        long order=0;pending.Enqueue(fromMapId,(0,0,0,order++));
         while(pending.TryDequeue(out uint mapId,out var priority))
         {
-            if(!best.TryGetValue(mapId,out var cost)||cost.Hops!=priority.Hops||cost.Unknown!=priority.Unknown)continue;
+            if(!best.TryGetValue(mapId,out var cost)||cost.Hops!=priority.Hops||cost.Unknown!=priority.Unknown||cost.Distance!=priority.Distance)continue;
             if(mapId==toMapId)
             {
                 var result=new List<WorldMapCatalogPortal>();
@@ -114,11 +141,11 @@ public sealed class WorldMapCatalog
                 // Only observed available current entries can be a first leg.
                 if(mapId==fromMapId&&!route.Available)continue;
                 if(!Allowed(route.TargetMapId))continue;
-                var next=(Hops:cost.Hops+1,Unknown:cost.Unknown+(route.AvailabilityKnown?0:1));
+                var next=(Hops:cost.Hops+1,Unknown:cost.Unknown+(route.AvailabilityKnown?0:1),Distance:mapId==fromMapId?FirstDistance(route):cost.Distance);
                 if(best.TryGetValue(route.TargetMapId,out var prior)&&
-                    (prior.Hops<next.Hops||prior.Hops==next.Hops&&prior.Unknown<=next.Unknown))continue;
+                    (prior.Hops<next.Hops||prior.Hops==next.Hops&&(prior.Unknown<next.Unknown||prior.Unknown==next.Unknown&&prior.Distance<=next.Distance)))continue;
                 best[route.TargetMapId]=next;previous[route.TargetMapId]=route;
-                pending.Enqueue(route.TargetMapId,(next.Hops,next.Unknown,order++));
+                pending.Enqueue(route.TargetMapId,(next.Hops,next.Unknown,next.Distance,order++));
             }
         }
         return null;
@@ -126,11 +153,13 @@ public sealed class WorldMapCatalog
     // NEW text only. The selected-map heading is shown separately by the View.
     // Provenance describes the directory row, not original behavior or access.
     public string DescribePortalRoute(uint fromMapId,uint toMapId,bool portalWalkAllowed,
-        IReadOnlyCollection<uint>? allowedMaps=null)
+        IReadOnlyCollection<uint>? allowedMaps=null)=>DescribePortalRoute(fromMapId,toMapId,portalWalkAllowed,allowedMaps,null,null);
+    public string DescribePortalRoute(uint fromMapId,uint toMapId,bool portalWalkAllowed,
+        IReadOnlyCollection<uint>? allowedMaps,double? originX,double? originZ)
     {
         if(fromMapId==toMapId&&_maps.ContainsKey(fromMapId))return "";
         if(!portalWalkAllowed)return "NEW：当前范围未开放传送入口，未提供跨图路线参考。";
-        var preview=PreviewPortalRoute(fromMapId,toMapId,allowedMaps);
+        var preview=PreviewPortalRoute(fromMapId,toMapId,allowedMaps,originX,originZ);
         if(preview is not{Count:>0})return "NEW：当前目录未给出首段已可用的跨图路线；不代表原版没有路线。";
         string MapLabel(uint id)=>$"{_maps[id].Name} [{id}]";
         string Number(double value)=>value.ToString("0.0",System.Globalization.CultureInfo.InvariantCulture);
@@ -141,17 +170,26 @@ public sealed class WorldMapCatalog
             _ when string.IsNullOrWhiteSpace(p.Provenance)=>"目录未标明来源",
             _=>"目录标记："+p.Provenance
         };
-        var labels=new[]{MapLabel(fromMapId)}.Concat(preview.Take(8).Select(p=>MapLabel(p.TargetMapId)));
+        // Keep the destination visible for long routes. The ellipsis describes
+        // omitted intermediate map labels, not a direct traversable connection.
+        IEnumerable<string> destinations=preview.Count<=8
+            ? preview.Select(p=>MapLabel(p.TargetMapId))
+            : preview.Take(4).Select(p=>MapLabel(p.TargetMapId))
+                .Concat(new[]{$"…（省略{preview.Count-8}个中间地图）"})
+                .Concat(preview.TakeLast(4).Select(p=>MapLabel(p.TargetMapId)));
+        var labels=new[]{MapLabel(fromMapId)}.Concat(destinations);
         var first=preview[0];
         int guideCount=preview.Count(p=>p.Provenance=="NEW-configured-map-guide-network-v1");
         int unverifiedCount=preview.Count(p=>!p.AvailabilityKnown);
         return $"NEW 传送路线参考（{preview.Count}段）：{string.Join(" → ",labels)}"+
-            (preview.Count>8?$" → …（其余{preview.Count-8}段）":"")+
             $"\n首段入口：{first.Name} [出生点 {first.SpawnId}] · X {Number(first.X)} / Z {Number(first.Z)}"+
             $"\n首段入口来源：{Origin(first)}"+
             (unverifiedCount>0?$"\n后续 {unverifiedCount} 段尚未在来源地图验证，可能无法通行；仅作路线规划。":"")+
             (guideCount>0?$"\n本路线含 {guideCount}/{preview.Count} 段 NEW 导游连接，不代表原版路线算法。":"")+
-            "\n优先选择传送连接段数最少的路线；同段数优先未验证连接更少的路线。未计算步行距离或费用，也未核验其他前置条件。逐段到达入口后仍由服务器校验。";
+            "\n优先选择传送连接段数最少的路线；同段数优先未验证连接更少的路线。"+
+            (originX is double ox&&originZ is double oz&&double.IsFinite(ox)&&double.IsFinite(oz)
+                ? "其余相同时优先当前坐标直线更近的首段入口；直线距离不表示可达路线。":"")+
+            "未计算步行距离或费用，也未核验其他前置条件。逐段到达入口后仍由服务器校验。";
     }
     public WorldMapCatalogPortal? ResolvePortal(WorldMapPortalSelection selection, uint currentMapId, long ownerEpoch)
         => selection.OwnerEpoch == ownerEpoch && selection.SourceMapId == currentMapId
@@ -211,5 +249,25 @@ public sealed class WorldMapWindowState
         if (!IsOpen || viewGeneration != ViewGeneration || sourceMapId != SelectedMapId) return null;
         var request = new WorldMapPortalSelection(key, sourceMapId, spawnId, OwnerEpoch);
         return Catalog?.ResolvePortal(request, CurrentMapId, OwnerEpoch) is null ? null : request;
+    }
+}
+
+// NEW read-only explicit prototype lookup. Never substitutes a template ID for
+// a live entity/spawn identity or grants an action capability.
+public static class WorldMapEntityQuery
+{
+    public static bool Matches(WorldMapCatalogNpc row,string query)
+    {
+        int prefix=query.StartsWith("原型:",StringComparison.Ordinal)||query.StartsWith("原型：",StringComparison.Ordinal)?3:
+            query.StartsWith("prototype:",StringComparison.OrdinalIgnoreCase)?10:0;
+        if(prefix!=0)
+        {
+            string id=query[prefix..].Trim();
+            return id.Length>0&&id.All(char.IsAsciiDigit)&&
+                uint.TryParse(id,System.Globalization.NumberStyles.None,System.Globalization.CultureInfo.InvariantCulture,out uint prototype)&&
+                prototype!=0&&row.PrototypeId==prototype;
+        }
+        return query.Length==0||row.Name.Contains(query,StringComparison.OrdinalIgnoreCase)||
+            (query.All(char.IsAsciiDigit)&&row.SpawnId.ToString(System.Globalization.CultureInfo.InvariantCulture).Contains(query,StringComparison.Ordinal));
     }
 }

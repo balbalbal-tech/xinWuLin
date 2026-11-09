@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 0.5,
+  "peak_group_rss_kib": 139848,
+  "peak_process_rss_kib": 137920,
+  "command": [
+    "bash",
+    "-c",
+    "python3 tests/Map518JailerSkin/prepare_direction.py && bash tests/Map518JailerSkin/run_engine.sh /workspace/scratch/82170c2f696a/map-source-audit-20261108/tests/Map518JailerSkin/resources res://direction_probe.gd"
+  ]
+}

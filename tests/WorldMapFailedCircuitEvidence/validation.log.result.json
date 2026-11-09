@@ -1,0 +1,14 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 0.25,
+  "peak_group_rss_kib": 216,
+  "peak_process_rss_kib": 216,
+  "command": [
+    "python3",
+    "tests/WorldMapFailedCircuitEvidence/verify.py",
+    "docs/map-bianjing-tianbo-circuit-20261108",
+    "tests/WorldMapMainPortalDispatch/Probe.cs",
+    "tests/WorldMapFailedCircuitEvidence/report.json"
+  ]
+}

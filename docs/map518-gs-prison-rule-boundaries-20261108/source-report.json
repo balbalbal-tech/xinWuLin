@@ -1,0 +1,142 @@
+{
+  "status": "VERIFIED_SEPARATE_GS_PRISON_RULE_CANDIDATES_NOT_MOBILE_AUTHORITY",
+  "mapping": {
+    "mobileMapId": 518,
+    "mobileTeleportId": 759,
+    "gsOrdinaryMap": 701,
+    "gsNamedTianlaoMap": 702,
+    "cityWarMaps": [
+      730,
+      731,
+      732,
+      733,
+      734
+    ],
+    "equivalentToMobile518": false,
+    "serverDispatch241240Recovered": false,
+    "travelGranted": false
+  },
+  "ordinary": {
+    "entry": [
+      701,
+      1381,
+      3137
+    ],
+    "exit": [
+      200,
+      1397,
+      2658
+    ],
+    "surrenderMenuFormula": "floor(level^3*PK/6)",
+    "surrenderEntryPayment": "Pay(current cash), refund if NewWorld fails",
+    "visitPayment": 10000,
+    "bailPayment": 100000,
+    "callbacksMustNotBeAssumedToRevalidateMenuPredicates": true
+  },
+  "cityWar": {
+    "entry": [
+      1381,
+      3137
+    ],
+    "constants": {
+      "CITYWAR_MAX_STEP": 120,
+      "CITYWAR_STEP_TRIGGER": 261,
+      "CITYWAR_ENTER_PRISON": 263,
+      "CITYWAR_LEAVE_PRISON": 264
+    },
+    "rectBindings": [
+      {
+        "id": 1801,
+        "kind": 3,
+        "map": 730,
+        "callback": "Leave_Map"
+      },
+      {
+        "id": 1802,
+        "kind": 3,
+        "map": 731,
+        "callback": "Leave_Map"
+      },
+      {
+        "id": 1803,
+        "kind": 3,
+        "map": 732,
+        "callback": "Leave_Map"
+      },
+      {
+        "id": 1804,
+        "kind": 3,
+        "map": 733,
+        "callback": "Leave_Map"
+      },
+      {
+        "id": 1805,
+        "kind": 3,
+        "map": 734,
+        "callback": "Leave_Map"
+      },
+      {
+        "id": 1806,
+        "kind": 0,
+        "map": 730,
+        "callback": "Enter_Map"
+      },
+      {
+        "id": 1807,
+        "kind": 0,
+        "map": 731,
+        "callback": "Enter_Map"
+      },
+      {
+        "id": 1808,
+        "kind": 0,
+        "map": 732,
+        "callback": "Enter_Map"
+      },
+      {
+        "id": 1809,
+        "kind": 0,
+        "map": 733,
+        "callback": "Enter_Map"
+      },
+      {
+        "id": 1810,
+        "kind": 0,
+        "map": 734,
+        "callback": "Enter_Map"
+      }
+    ],
+    "timerRawRow": "1109\t0\t14\t\\script\\gongcheng\\prison\\trigger.lua\tOnTimer",
+    "timerUnitsRecovered": false,
+    "exitCheck": "step > 120, not >= 120"
+  },
+  "penaltyHead": {
+    "exit": [
+      200,
+      1373,
+      2700
+    ],
+    "authorityParameter": 1,
+    "entryMapBindingRecovered": false
+  },
+  "gsMapNames": {
+    "701": "大牢",
+    "702": "天牢",
+    "730": "城市牢房一",
+    "731": "城市牢房二",
+    "732": "城市牢房三",
+    "733": "城市牢房四",
+    "734": "城市牢房五"
+  },
+  "mobileOpcodes": {
+    "CMSG_SIMULATE_REPLY": 240,
+    "CMSG_PANEL_PREPARE": 241,
+    "SMSG_ADD_BUTTON": 228,
+    "SMSG_ADD_BUTTON_EX": 237,
+    "SMSG_PANEL_CLEAR": 242
+  },
+  "matchingGsOpcodeDispatchRecovered": false,
+  "prison702NpcBindingRecovered": false,
+  "godPowerPermissionImplementationRecovered": false,
+  "mapOpened": false
+}

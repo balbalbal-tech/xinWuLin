@@ -1,0 +1,65 @@
+{
+  "checks": 29,
+  "portals": [
+    {
+      "Key": "NEW-source-portal:8:234",
+      "SourceClientMapId": 8,
+      "TargetClientMapId": 25,
+      "SpawnId": 234,
+      "TeleportPointId": 163,
+      "pathSteps": 2,
+      "before": {
+        "ClientMapId": 8,
+        "RuntimeMapId": 1000008,
+        "MapEpoch": 1,
+        "Revision": 3,
+        "X": 71.30400085449219,
+        "Z": 4.706500053405762
+      },
+      "after": {
+        "ClientMapId": 25,
+        "RuntimeMapId": 1000025,
+        "MapEpoch": 2,
+        "Revision": 4,
+        "X": 32.959999084472656,
+        "Z": 75.0199966430664
+      },
+      "stateSha256": "8e940381901c79abfc181e467e1a2efeec4aeeb8bee5423d362f36d74b2454b0",
+      "inventoryRetained": true
+    },
+    {
+      "Key": "NEW-source-portal:25:283",
+      "SourceClientMapId": 25,
+      "TargetClientMapId": 8,
+      "SpawnId": 283,
+      "TeleportPointId": 115,
+      "pathSteps": 3,
+      "before": {
+        "ClientMapId": 25,
+        "RuntimeMapId": 1000025,
+        "MapEpoch": 1,
+        "Revision": 4,
+        "X": 30.767099380493164,
+        "Z": 79.61900329589844
+      },
+      "after": {
+        "ClientMapId": 8,
+        "RuntimeMapId": 1000008,
+        "MapEpoch": 2,
+        "Revision": 5,
+        "X": 67.41000366210938,
+        "Z": 7.599999904632568
+      },
+      "stateSha256": "258d1c6cab6a5259a336d7650fd0dea300bfd52afde667cbd4185b683fa44aa7",
+      "inventoryRetained": true
+    }
+  ],
+  "actualWorldSave": true,
+  "coldReopen": true,
+  "networkInvoked": false,
+  "playerSaveRead": false,
+  "fixtureInventoryOnly": true,
+  "hostMovementTimingTested": false,
+  "credentialsLogged": false,
+  "map518Opened": false
+}

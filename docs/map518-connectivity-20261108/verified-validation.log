@@ -1,0 +1,20 @@
+test_shared_boundary_and_reverse_winding (test_clipping.ClipTests.test_shared_boundary_and_reverse_winding) ... ok
+test_whole_segment_not_just_endpoints (test_clipping.ClipTests.test_whole_segment_not_just_endpoints) ... ok
+test_zero_length_and_exterior (test_clipping.ClipTests.test_zero_length_and_exterior) ... ok
+test_source_graph_exact_and_export_deterministic (test_stitch.StitchTests.test_source_graph_exact_and_export_deterministic) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.101s
+
+OK
+{
+  "status": "PASS_EXACT_ENDPOINTS_AND_SOURCE_UNION_NOT_OPEN",
+  "exactEndpointChecksPassed": 300,
+  "exactEndpointChecksFailed": 0,
+  "sourceConnectedPolygons": 301,
+  "paths": 300,
+  "segments": 16289,
+  "spatialTolerance": 1e-05,
+  "mapOpened": false,
+  "entryPoint": null
+}

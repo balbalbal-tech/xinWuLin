@@ -24,6 +24,7 @@ public partial class ConfiguredWorldMapView : Control
     private long _mapRowsGeneration;
     private LineEdit? _search;
     private LineEdit? _npcSearch;
+    private Action? _submitUniqueMapSearch;
     private OptionButton? _npcKindControl;
     private OptionButton? _npcPointPicker;
     private long? _pendingResizeGeneration;
@@ -43,6 +44,7 @@ public partial class ConfiguredWorldMapView : Control
     private readonly Dictionary<string, Texture2D?> _images = new(StringComparer.Ordinal);
     private bool _detail;
     private bool _routesOnly;
+    private (uint Map,long Epoch,double X,double Z)? _portalNearOrigin;
     private double _zoom = .5;
     private int _npcPage;
     private int _localZoomStep;
@@ -140,7 +142,7 @@ public partial class ConfiguredWorldMapView : Control
     {
         if (IsOpen) return true;
         if (!_state.Open()) return false;
-        _detail = false; _routesOnly = false; _npcPage = 0; _localZoomStep = 0; _npcQuery = ""; _npcKind = WorldMapEntityKind.All; Visible = true; BuildWindow(); OpenChanged?.Invoke(true); return true;
+        _detail = false; _routesOnly = false; _portalNearOrigin=null; _npcPage = 0; _localZoomStep = 0; _npcQuery = ""; _npcKind = WorldMapEntityKind.All; Visible = true; BuildWindow(); OpenChanged?.Invoke(true); return true;
     }
     public void Close()
     {
@@ -150,11 +152,24 @@ public partial class ConfiguredWorldMapView : Control
     public void Toggle() { if (IsOpen) Close(); else Open(); }
     public override void _UnhandledKeyInput(InputEvent @event)
     {
+        // NEW unhandled-only search shortcut; native controls/modal UI get first refusal.
+        if(IsOpen&&IsVisibleInTree()&&@event is InputEventKey {Pressed:true,Echo:false,Keycode:Key.F,CtrlPressed:true,AltPressed:false,MetaPressed:false,ShiftPressed:false})
+        {
+            var focus=GetViewport().GuiGetFocusOwner();
+            if(focus is not null&&!IsAncestorOf(focus))return;
+            if(_npcKindControl?.GetPopup().Visible==true||_npcPointPicker?.GetPopup().Visible==true)return;
+            var target=_detail?_npcSearch:_search;
+            if(target is null||!GodotObject.IsInstanceValid(target)||!target.IsInsideTree()||!target.IsVisibleInTree())return;
+            for(Node? parent=target.GetParent();parent is not null;parent=parent.GetParent())
+                if(parent is ScrollContainer scroll)scroll.EnsureControlVisible(target);
+            target.GrabFocus();target.Edit();GetViewport().SetInputAsHandled();return;
+        }
         if (!IsOpen || @event is not InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape }) return;
         Close(); GetViewport().SetInputAsHandled();
     }
     private void ClearWindow()
     {
+        _submitUniqueMapSearch=null;
         _pointPointer=null;_mapPanPointer=null;_dispatchingPoint=null;_walkRequestMarker=null;_mapFacingIndicator=null;
         _coordinateX=null;_coordinateZ=null;_coordinateRefresh=null;_coordinateDoubleDown=false;
         _pendingResizeGeneration=null;_pendingResizeQueued=false;_resizeButtons=0;_resizeTouches.Clear();_resizeKeys.Clear();
@@ -212,8 +227,8 @@ public partial class ConfiguredWorldMapView : Control
         var body = new HBoxContainer { SizeFlagsVertical = SizeFlags.ExpandFill, SizeFlagsHorizontal = SizeFlags.ExpandFill }; column.AddChild(body);
         var left = new VBoxContainer {Name="WorldMapDirectoryColumn",CustomMinimumSize=new(compact?0:224,0),
             SizeFlagsHorizontal=compact?SizeFlags.ExpandFill:SizeFlags.Fill,Visible=!compact||!_detail};body.AddChild(left);
-        _search = Ui.Input("地图名/编号，或 实体:名称"); _search.Name = "WorldMapSearch"; _search.MaxLength = 64; _search.Text = search; left.AddChild(_search);
-        _search.TooltipText = "NEW：输入实体:名称或出生点ID，查找所在地图；也支持 entity:。实体含 NPC、怪物和传送配置，仅作只读查询。";
+        _search = Ui.Input("地图名/编号，或 实体:名称"); _search.Name = "WorldMapSearch"; _search.ClearButtonEnabled = true; _search.MaxLength = 64; _search.Text = search; left.AddChild(_search);
+        _search.TooltipText = "NEW：输入实体:名称或出生点ID，查找所在地图；也支持 entity:；实体:原型:4379 精确查原型（不是出生点）。实体含 NPC、怪物和传送配置，仅作只读查询。";
         var routesOnly = new CheckBox { Name = "WorldMapRoutesOnly", Text = "仅看可规划路线", ButtonPressed = _routesOnly };
         routesOnly.TooltipText = "NEW：仅筛目录，在搜索结果中保留当前图及首段已可用的路线目的地。后续连接可能尚未验证；不是服务器通行许可，不会发起移动或传送。";
         routesOnly.Toggled += enabled => { if (!Current(generation)) return; _routesOnly = enabled; FillMapList(); };
@@ -222,6 +237,11 @@ public partial class ConfiguredWorldMapView : Control
         var listScroll = new ScrollContainer { SizeFlagsVertical = SizeFlags.ExpandFill, HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
         left.AddChild(listScroll); _mapRows = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill }; listScroll.AddChild(_mapRows);
         _search.TextChanged += _ => { if (Current(generation)) FillMapList(); };
+        // NEW Enter opens only one unambiguous read-only directory result.
+        _search.TextSubmitted += text =>
+        {
+            if(Current(generation)&&_search?.Text==text&&!string.IsNullOrWhiteSpace(text))_submitUniqueMapSearch?.Invoke();
+        };
         _search.FocusExited += () => QueuePendingResize(generation);
         FillMapList();
         _content = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill,Visible=!compact||_detail };
@@ -241,7 +261,9 @@ public partial class ConfiguredWorldMapView : Control
     }
     private void FillMapList()
     {
+        _submitUniqueMapSearch=null;
         if (_mapRows is null || _state.Catalog is not { } catalog) return;
+        int resultCount=0;Action? unique=null;
         Ui.Clear(_mapRows); long generation = _state.ViewGeneration;
         // Search replaces only these rows, not the entire map window. Retire
         // queued callbacks from removed rows without invalidating other controls.
@@ -254,16 +276,21 @@ public partial class ConfiguredWorldMapView : Control
             // does not promote a route preview into a movement/travel intent.
             if (_routesOnly && (!ExperimentalMapAllowed(map.Id) || map.Id != _state.CurrentMapId &&
                 (!_experimentalPortalWalk || catalog.PreviewPortalRoute(_state.CurrentMapId, map.Id, _experimentalMapSet) is not { Count: > 0 }))) continue;
-            var button = Ui.Button((map.Id == _state.CurrentMapId ? "● " : "") + map.Name + "  [" + map.Id + "]",
+            var button = WorldMapRouteButton.Create((map.Id == _state.CurrentMapId ? "● " : "") + map.Name + "  [" + map.Id + "]",
                 () => { if (Current(generation) && rowsGeneration == _mapRowsGeneration) SelectDetail(map.Id, detailQuery); }, new(214, 40));
             button.Disabled=!ExperimentalMapAllowed(map.Id);
             button.Name = "WorldMapSelect_" + map.Id; button.Alignment = HorizontalAlignment.Left;
             button.ClipText = true; button.TooltipText = button.Disabled?_experimentalMapReason:map.Name + " · " + Availability(map.Availability); button.AddThemeFontSizeOverride("font_size", 18);
             // NEW read-only route text only; retain the existing item, input and layout.
             if(!button.Disabled&&map.Id!=_state.CurrentMapId)
-                button.TooltipText+="\n\n"+catalog.DescribePortalRoute(_state.CurrentMapId,map.Id,_experimentalPortalWalk,_experimentalMapSet);
+                button.RouteTooltip=()=>Current(generation)&&rowsGeneration==_mapRowsGeneration&&ReferenceEquals(catalog,_state.Catalog)
+                    ? button.TooltipText+"\n\n"+catalog.DescribePortalRoute(_state.CurrentMapId,map.Id,_experimentalPortalWalk,_experimentalMapSet,_state.X,_state.Z)
+                    : button.TooltipText;
+            resultCount++;
+            unique=button.Disabled?null:()=>{if(Current(generation)&&rowsGeneration==_mapRowsGeneration)SelectDetail(map.Id,detailQuery);};
             _mapRows.AddChild(button);
         }
+        _submitUniqueMapSearch=resultCount==1?unique:null;
         if (_mapRows.GetChildCount() == 0) _mapRows.AddChild(Ui.Label(_routesOnly ? "未找到可规划路线地图" : "未找到匹配地图", 17, Ui.Muted));
     }
     private void Select(uint id) => SelectDetail(id, null);
@@ -318,9 +345,36 @@ public partial class ConfiguredWorldMapView : Control
         var selectedTitle=Ui.Label(selected.Name + "  [" + selected.Id + "]",23,Ui.Gold);
         if(CompactLayout){selectedTitle.ClipText=true;selectedTitle.TextOverrunBehavior=TextServer.OverrunBehavior.TrimEllipsis;selectedTitle.SizeFlagsHorizontal=SizeFlags.ExpandFill;}
         header.AddChild(selectedTitle);
-        var portals = catalog.Portals.Where(x => x.SourceMapId == selected.Id).ToArray();
+        if(selected.Id!=_state.CurrentMapId)
+        {
+            // NEW explicit touch-accessible snapshot; never a travel command.
+            var routeText=Ui.Wrap("",14,Ui.Muted);routeText.Name="WorldMapRoutePreviewText";
+            var preview=Ui.Button("查看路线参考",()=>
+            {
+                if(!Current(generation)||!ReferenceEquals(catalog,_state.Catalog)||selected.Id!=_state.SelectedMapId)return;
+                routeText.Text="本次查看（位置变化后可再次点击刷新）\n"+
+                    catalog.DescribePortalRoute(_state.CurrentMapId,selected.Id,_experimentalPortalWalk,_experimentalMapSet,_state.X,_state.Z);
+            });
+            preview.Name="WorldMapShowRoutePreview";
+            preview.TooltipText="NEW：只读查看当前目录的首段入口与路线说明；不会走路或传送，也不保证可达。";
+            _content.AddChild(preview);_content.AddChild(routeText);
+        }
+        var portals = _portalNearOrigin is{} sortOrigin&&sortOrigin.Map==selected.Id&&sortOrigin.Map==_state.CurrentMapId&&sortOrigin.Epoch==_state.OwnerEpoch
+            ? catalog.PortalsNear(selected.Id,sortOrigin.X,sortOrigin.Z).ToArray()
+            : catalog.Portals.Where(x => x.SourceMapId == selected.Id).ToArray();
         var npcs = catalog.Npcs.Where(x => x.MapId == selected.Id).ToArray();
         _content.AddChild(Ui.Wrap($"传送连接 {portals.Length} · 来源NPC {npcs.Count(x => x.SourceNpc)} · 怪物 {npcs.Count(x => x.Monster)} · 其他配置 {npcs.Count(x => !x.SourceNpc && !x.Monster)}  |  {Availability(selected.Availability)}", 17, Ui.Muted));
+        if(selected.Id==_state.CurrentMapId&&portals.Length>1)
+        {
+            var sort=Ui.Button("按当前位置就近排列入口",()=>
+            {
+                if(!Current(generation)||selected.Id!=_state.CurrentMapId||_state.X is not double x||_state.Z is not double z||!double.IsFinite(x)||!double.IsFinite(z))return;
+                _portalNearOrigin=(selected.Id,_state.OwnerEpoch,x,z);_state.RefreshView();BuildWindow();
+            });
+            sort.Name="WorldMapSortNearbyPortals";
+            sort.TooltipText="NEW：仅按点击时坐标到入口的直线距离排序；移动后可再次点击重排。不代表步行距离、可达性或准入，不自动走路或传送。不可用入口仍保留原禁用状态。";
+            _content.AddChild(sort);
+        }
         BuildDetailImage(selected, portals, npcs);
         var portalScroll = new ScrollContainer { CustomMinimumSize = new(0, 70), SizeFlagsVertical = SizeFlags.ExpandFill,
             HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled }; _content.AddChild(portalScroll);
@@ -333,6 +387,23 @@ public partial class ConfiguredWorldMapView : Control
             var label = Ui.Wrap($"{portal.Name} → {catalog.Find(portal.TargetMapId)?.Name}\nX {Number(portal.X)} / Z {Number(portal.Z)} · {portal.Provenance}" +
                 (!portal.Available ? " · " + Jianxia2.Client.Business.ConfiguredWorld.NewConfiguredPortalFeedback.Blocked(portal.AvailabilityCode) : ""), 17);
             row.AddChild(label);
+            bool CanLocatePortal()=>_detailImageMap is{} map&&map.MapId==selected.Id&&
+                WorldMapLocalZoom.TryCenter(map,portal.X,portal.Z,1,1,1,1,out _);
+            var locate=Ui.Button("底图定位入口",()=>
+            {
+                if(!Current(generation)||!ReferenceEquals(catalog,_state.Catalog)||selected.Id!=_state.SelectedMapId||
+                    !ExperimentalMapAllowed(selected.Id)||!CanLocatePortal()||_detailImageScroll is not{} scroll||
+                    !GodotObject.IsInstanceValid(scroll)||!scroll.IsInsideTree())return;
+                if(!WorldMapLocalZoom.TryCenter(_detailImageMap,portal.X,portal.Z,_detailImageSize.X,_detailImageSize.Y,
+                    scroll.GetHScrollBar().Page,scroll.GetVScrollBar().Page,out var target))return;
+                scroll.ScrollHorizontal=(int)target.Horizontal;scroll.ScrollVertical=(int)target.Vertical;
+                for(Node? parent=scroll.GetParent();parent is not null;parent=parent.GetParent())
+                    if(parent is ScrollContainer outer)outer.EnsureControlVisible(scroll);
+            });
+            locate.Name="WorldMapLocatePortal_"+portal.SpawnId;locate.Disabled=!CanLocatePortal();
+            locate.SizeFlagsVertical=SizeFlags.ShrinkBegin;
+            locate.TooltipText="NEW：只滚动底图查看静态入口位置，保留缩放；不走路或传送，不代表入口已可用。缺少底图校准或坐标越界时不可定位。";
+            row.AddChild(locate);
             var action = Ui.Button(selected.Id == _state.CurrentMapId ? "前往传送NPC" : "需先到达此图", () =>
             {
                 if(!ExperimentalPortalAllowed(portal))return;

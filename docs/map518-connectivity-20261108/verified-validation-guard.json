@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 9.27,
+  "peak_group_rss_kib": 13784,
+  "peak_process_rss_kib": 13784,
+  "command": [
+    "bash",
+    "-c",
+    "python3 -m unittest discover -s map-source-audit-20261108/tests/Map518NavigationConnectivity -v && python3 map-source-audit-20261108/tests/Map518NavigationConnectivity/validate_paths.py map518-triangulated-stage-20261108/paths.json"
+  ]
+}

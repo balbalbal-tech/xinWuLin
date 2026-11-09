@@ -1,0 +1,17 @@
+test_shared_boundary_and_reverse_winding (test_clipping.ClipTests.test_shared_boundary_and_reverse_winding) ... ok
+test_whole_segment_not_just_endpoints (test_clipping.ClipTests.test_whole_segment_not_just_endpoints) ... ok
+test_zero_length_and_exterior (test_clipping.ClipTests.test_zero_length_and_exterior) ... ok
+test_source_graph_exact_and_export_deterministic (test_stitch.StitchTests.test_source_graph_exact_and_export_deterministic) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.089s
+
+OK
+Traceback (most recent call last):
+  File "/workspace/scratch/82170c2f696a/map-source-audit-20261108/tests/Map518NavigationConnectivity/validate_paths.py", line 54, in <module>
+    p=argparse.ArgumentParser();p.add_argument('paths',type=pathlib.Path);p.add_argument('--regions-only',action='store_true',help='separate region connectivity metric; does not pass exact endpoint assertions');a=p.parse_args();print(json.dumps(validate(a.paths,a.regions_only),indent=2))
+                                                                                                                                                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/82170c2f696a/map-source-audit-20261108/tests/Map518NavigationConnectivity/validate_paths.py", line 47, in validate
+    assert covered([a[0],a[2]],[b[0],b[2]],polys), ('path outside source union',p['to_polygon'],a,b)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('path outside source union', 78, [21.1500015258789, 0.00941128842532635, -34.6333351135254], [34.1333351135254, 0.00941128842532635, -34.1333351135254])

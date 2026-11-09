@@ -1,0 +1,61 @@
+{
+  "checks": 125,
+  "startMap": 71,
+  "endMap": 37,
+  "itinerary": [
+    71,
+    37,
+    71
+  ],
+  "populationPackedSha256": "527cb607a46e8edd8d1884ee71a72e5a69bd123f56378190941f4078c20a2d54",
+  "navigationSourceHashes": {
+    "37": "f01d39e89eb43c25e4e4f773ae71ce75abae29ec67ad470d10500a830ac94e8c",
+    "71": "9bcdf0efd6140c889c120184167f3bf37468baaf42da94fb84d722a4c33732a2"
+  },
+  "originalPortals": [
+    {
+      "Key": "NEW-source-portal:37:311",
+      "SourceClientMapId": 37,
+      "SpawnId": 311,
+      "PrototypeId": 1195,
+      "Name": "\u7FE0\u70DF-\u5927\u7406",
+      "X": 12.139800071716309,
+      "Z": 93.01239776611328,
+      "TargetClientMapId": 71,
+      "TeleportPointId": 283,
+      "TargetX": 78.58180236816406,
+      "TargetZ": 14.270299911499023,
+      "Rule": "NEW-worlddb-retained-portal-link-v1",
+      "SourceMapType": 1,
+      "TargetMapType": 1
+    },
+    {
+      "Key": "NEW-source-portal:71:374",
+      "SourceClientMapId": 71,
+      "SpawnId": 374,
+      "PrototypeId": 1261,
+      "Name": "\u5927\u7406-\u7FE0\u70DF",
+      "X": 82.79199981689453,
+      "Z": 11.321599960327148,
+      "TargetClientMapId": 37,
+      "TeleportPointId": 191,
+      "TargetX": 16.09000015258789,
+      "TargetZ": 89.8550033569336,
+      "Rule": "NEW-worlddb-retained-portal-link-v1",
+      "SourceMapType": 1,
+      "TargetMapType": 1
+    }
+  ],
+  "coldPosition": {
+    "ClientMapId": 71,
+    "RuntimeMapId": 1000071,
+    "MapEpoch": 4,
+    "Revision": 6,
+    "X": 78.58180236816406,
+    "Z": 14.270299911499023
+  },
+  "currentHostSources": 116,
+  "actualHost": true,
+  "map518Opened": false,
+  "credentialsLogged": false
+}

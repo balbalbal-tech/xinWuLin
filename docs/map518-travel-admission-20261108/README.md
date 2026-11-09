@@ -1,0 +1,15 @@
+# Keep Tianlao travel closed until entry/release eligibility is established
+
+Based on c2b4d13e8b896e1443fda40c491542d133b05851. The original worlddb evidence identifies teleport759/map518 and its source position, but does not establish ordinary prison entry or release eligibility. MapInfo.isFastTeleport is false; pop_map2 coordinates are an outgoing location, not a permission. This change does not invent the original rule or reinterpret min/max-level zero.
+
+A recovered navigation mesh and an explicit source contract must not silently create a travel capability. Previously, NewConfiguredWorldTravel would generate the NEW all-to-all guide network for any future navigation-ready518 row. That would expose synthetic ingress/release as a side effect of resource admission.
+
+The conservative NEW rule is narrow: only when the explicit source contract is selected,518 requires additional travel admission. Server guide generation omits edges touching518; explicit incoming/outgoing portals remain listed but unavailable with original_travel_eligibility_unverified. Prepare rejects them through the existing unavailable-portal gate, before proposing a save mutation. Catalog restrictions retain this guard. No release mechanism or bypass option is added.
+
+The real client Main directory mirrors that constraint: no synthetic518 guide edges, retained source metadata marked known-unavailable, and even a live status advertising availability cannot create a route-preview permission. Original source rows and coordinates remain intact. Existing-map travel and legacy launches remain unchanged; normal maps.v1.json is not modified and518 remains disabled.
+
+Validation uses real Catalog/Travel source with an isolated in-memory navigation candidate for518, not a server launch or persisted configuration. It checks ingress, egress, guide omission, Prepare rejection, retained restrictions, ordinary1→67 travel and legacy graph equivalence. A second headless Godot probe reuses the complete255-file Main closure and real map67 resources, exercises the actual private directory builder with an advertised518 portal, and retains the positive67 mount/full189-map30177-entity regression. The original80-check source-contract suite is also rerun. No visual/display configuration or guard changes are used.
+
+Shared edits are limited to New_ConfiguredMapSourceContracts.cs, server Catalog/Travel and the Main directory builder. These files must be reconciled with other unmerged integration branches. Source contract hashes continue to describe source association, not claimed gameplay authority.
+
+Final verification:14 real Catalog/Travel checks,80 existing source-contract checks and25 actual headless Godot/Main directory plus map67 mount checks passed. All builds:0 warnings/errors; engine:0 errors. Total19.83 seconds, peak aggregate798336 KiB / process632100 KiB, unchanged guard with no trigger. Owned temporary client stages were removed. No Host or map518 engine scene was started by this increment; production configuration hash is recorded unchanged.

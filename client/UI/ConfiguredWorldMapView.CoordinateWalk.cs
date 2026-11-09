@@ -23,8 +23,8 @@ public partial class ConfiguredWorldMapView
         if(_coordinateDraftMap!=projection.MapId||_coordinateDraftEpoch!=owner)
         {
             _coordinateDraftMap=projection.MapId;_coordinateDraftEpoch=owner;
-            _coordinateXDraft=_state.X?.ToString("0.###",CultureInfo.InvariantCulture)??"";
-            _coordinateZDraft=_state.Z?.ToString("0.###",CultureInfo.InvariantCulture)??"";
+            _coordinateXDraft=_state.X?.ToString("R",CultureInfo.InvariantCulture)??"";
+            _coordinateZDraft=_state.Z?.ToString("R",CultureInfo.InvariantCulture)??"";
         }
         var row=new HFlowContainer{Name="WorldMapCoordinateRow",SizeFlagsHorizontal=SizeFlags.ExpandFill};_content.AddChild(row);
         row.AddChild(Ui.Label("X",16));

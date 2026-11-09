@@ -1,0 +1,29 @@
+{
+  "status": "SAVED_FAILURE_EVIDENCE_CONSISTENT_NOT_RUNTIME_PASS",
+  "idealMovementSeconds": 30.122631194044754,
+  "negativeChecks": [
+    "success relabel",
+    "outer guard trigger",
+    "larger deadline",
+    "movement acceleration",
+    "reordered portal",
+    "altered distance",
+    "false final epoch",
+    "missing timeout",
+    "nonfinite elapsed"
+  ],
+  "inputSha256": {
+    "static-timing-analysis.json": "8a6c22f5accf310e027ffdef8b01cc2ae1aeecf37e7ef6955e2307186fafa504",
+    "bounded-result.json": "d51021b67c74e986960bc7482fa57f0997d0654030ffdc9626ca387778d7b632",
+    "failed-position.json": "42e44891eee0f37bd4deacea2b2f90b14c24f3ef2d1950d69eeb26b6dbe51b36",
+    "output.txt": "d26493a5c7b73f5fd81397253844aa3d897de06971bdbb73ee00682944960d0a"
+  },
+  "probeSha256": "2ac4a73e406bf8f880675dcb08ab6996cf68470db05af2895c93fb4f508658a9",
+  "limits": [
+    "No route replay, build, original data re-decode or runtime test.",
+    "Recorded coordinates checked arithmetically, not independently reproven from WorldDB.",
+    "Receipt limits are checked; this is not independent proof of guard enforcement.",
+    "Discrete ticks and missing per-leg timestamps prevent a wall-clock impossibility claim.",
+    "No production defect, full itinerary success or source-heading implementation is established."
+  ]
+}

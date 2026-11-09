@@ -1,0 +1,25 @@
+{
+  "status": "PASS_ACTUAL_MAIN_MOUNT_ADMISSION_NOT_OPEN",
+  "checks": 10,
+  "map518Opened": false,
+  "positiveMapMounted": false,
+  "mainReadyInvoked": false,
+  "visualAcceptance": false,
+  "sourceFiles": 255,
+  "sourceBytes": 1544132,
+  "mainPartialFiles": 47,
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "guard": {
+    "sha256": "30bdf1313d7f0460100a000e0bde6880e315e80e3573aa6a571aa0684f614139",
+    "timeoutSeconds": 60,
+    "totalMiB": 2048,
+    "processMiB": 1024,
+    "exit": 0,
+    "boundedFailure": null,
+    "elapsedSeconds": 10.29,
+    "peakGroupRssKiB": 789852,
+    "peakProcessRssKiB": 625860
+  },
+  "logSha256": "6de45e455e5f84c109a44c8be5d7259e41e5ad4fff8963e57d44d80243bd3ad0"
+}

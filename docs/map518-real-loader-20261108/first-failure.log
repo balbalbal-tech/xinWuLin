@@ -1,0 +1,15 @@
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/map518-real-loader-stage-20261108/Map518RealLoader.csproj (in 4.64 sec).
+  Map518RealLoader -> /workspace/scratch/82170c2f696a/map518-real-loader-stage-20261108/.godot/mono/temp/bin/Debug/Map518RealLoader.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:07.51
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+MAP518_REAL_LOADER_FAILURE System.Exception: real client assembly
+   at Probe.Check(Boolean b, String message) in /workspace/scratch/82170c2f696a/map518-real-loader-stage-20261108/Probe.cs:line 10
+   at Probe.VerifySources(JsonElement receipt) in /workspace/scratch/82170c2f696a/map518-real-loader-stage-20261108/Probe.cs:line 21
+   at Probe.Run() in /workspace/scratch/82170c2f696a/map518-real-loader-stage-20261108/Probe.cs:line 31

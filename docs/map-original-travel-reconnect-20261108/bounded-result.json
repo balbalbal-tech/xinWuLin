@@ -1,0 +1,14 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 13.79,
+  "peak_group_rss_kib": 608092,
+  "peak_process_rss_kib": 453532,
+  "command": [
+    "bash",
+    "tests/WorldMapOriginalTravelTcp/run.sh",
+    "/workspace/scratch/82170c2f696a/map-original-travel-reconnect-fixture-20261108",
+    "/workspace/scratch/82170c2f696a/map-source-audit-20261108/docs/map-original-travel-reconnect-20261108/report.json",
+    "--reconnect"
+  ]
+}

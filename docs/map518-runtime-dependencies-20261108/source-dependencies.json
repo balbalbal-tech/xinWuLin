@@ -1,0 +1,494 @@
+{
+  "sourceCommit": "c2d0fcca01b34a7e57770554e9757abc6d3e84e2",
+  "directCatalogReferenceFiles": 29,
+  "references": [
+    {
+      "path": "server-business/Online/CharacterDirectory/NewOrdinaryCharacterLobbyHost.cs",
+      "sha256": "5aabaf52a26de4ba087ab89ef202da83500819e6eec4209fd48022cc6e2893c3",
+      "references": [
+        {
+          "line": 12,
+          "text": "internal static async Task RunAsync(int port,NewOrdinaryCharacterDirectory directory,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,NewConfiguredWorldTravel travel,NewConfiguredNpcSourceCatalog npcSource,CancellationToken stop)"
+        },
+        {
+          "line": 14,
+          "text": "internal static async Task<bool> RunOwnedAsync(int port,NewOrdinaryCharacterDirectory directory,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,NewConfiguredWorldTravel travel,NewConfiguredNpcSourceCatalog npcSource,CancellationToken stop,bool npcStatusEnabled=false,bool inventoryReadEnabled=false)"
+        },
+        {
+          "line": 31,
+          "text": "static async Task<bool> Serve(Stream stream,NewOrdinaryCharacterDirectory directory,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,NewConfiguredWorldTravel travel,NewConfiguredNpcSourceCatalog npcSource,CancellationToken stop,bool npcStatusEnabled,bool inventoryReadEnabled,NewOrdinaryCharacterSelectionRetirements retirements)"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/CharacterDirectory/NewOrdinaryCharacterWorldRootFactory.cs",
+      "sha256": "0c565ce3a6a089d9718dcbcdae0138406cf88aa5d47733a08cbe733b3a189297",
+      "references": [
+        {
+          "line": 12,
+          "text": "readonly NewConfiguredWorldCatalog catalog;readonly uint start;readonly string policyFile,registryFile,population,npc;"
+        },
+        {
+          "line": 16,
+          "text": "internal NewOrdinaryCharacterWorldRootFactory(NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationIdentity,string npcIdentity,NewDefaultGenericQuestStartup startup,NewConfiguredOrdinaryProximityPolicy? proximity=null)"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/CombatBridge/ConfiguredWorldHitGeometry.cs",
+      "sha256": "1a8beedb45094183d7338196e362eeebf25419e02cdf88d904670e7764de0aca",
+      "references": [
+        {
+          "line": 7,
+          "text": "public sealed class ConfiguredWorldHitGeometry(NewConfiguredWorldCatalog catalog,Func<NewConfiguredWorldPosition?> current):IServerHitGeometry"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/DefaultGenericQuest/NewDefaultGenericQuestHostSession.cs",
+      "sha256": "aae8dcf598bbfc66693c631b45373734702eeb012b3e101ef05978dcbbfd03fe",
+      "references": [
+        {
+          "line": 14,
+          "text": "internal NewDefaultGenericQuestHostSession(object hostGate,NewConfiguredManualLevelWorldSave actualSave,NewTalkFamilyBinding source,NewKillTaskBinding killSource,NewConfiguredWorldCatalog catalog,Func<NewConfiguredWorldPosition> current,Func<NewConfiguredPopulationSnapshot> actualRoster,Func<MapJournal> actualJournal,Func<bool> currentConnection,NewGuide1206Binding? guideSource=null)"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/FieldAi/NewConfiguredFieldCombatSession.cs",
+      "sha256": "dab9ea014560b1cff2005963396954c3d770216b663e9cca30275d578d0b6272",
+      "references": [
+        {
+          "line": 12,
+          "text": "readonly object gate;readonly NewConfiguredManualLevelWorldSave save;readonly NewConfiguredWorldCatalog catalog;"
+        },
+        {
+          "line": 37,
+          "text": "internal NewConfiguredFieldCombatSession(object gate,NewConfiguredManualLevelWorldSave save,NewConfiguredWorldCatalog catalog,"
+        },
+        {
+          "line": 195,
+          "text": "sealed class Geometry(NewConfiguredWorldCatalog catalog,Func<NewConfiguredWorldPosition> position):IServerHitGeometry"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/FieldAi/NewConfiguredFullRosterFieldCombatSession.cs",
+      "sha256": "1f785710129057707a181eb192535835af578657a77c6f9af7a0b423cefba3a0",
+      "references": [
+        {
+          "line": 11,
+          "text": "readonly object gate;readonly NewConfiguredManualLevelWorldSave save;readonly NewConfiguredWorldCatalog catalog;"
+        },
+        {
+          "line": 36,
+          "text": "internal NewConfiguredFullRosterFieldCombatSession(object gate,NewConfiguredManualLevelWorldSave save,NewConfiguredWorldCatalog catalog,"
+        },
+        {
+          "line": 194,
+          "text": "sealed class Geometry(NewConfiguredWorldCatalog catalog,Func<NewConfiguredWorldPosition> position):IServerHitGeometry"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/FieldAi/NewConfiguredMapScopedFieldCombatSession.cs",
+      "sha256": "a3655a2a3bf93d937a1d9d1de7ce6767455e5df0e6f216f506e57f87f01547ff",
+      "references": [
+        {
+          "line": 11,
+          "text": "readonly object gate;readonly NewConfiguredManualLevelWorldSave save;readonly NewConfiguredWorldCatalog catalog;"
+        },
+        {
+          "line": 37,
+          "text": "internal NewConfiguredMapScopedFieldCombatSession(object gate,NewConfiguredManualLevelWorldSave save,NewConfiguredWorldCatalog catalog,"
+        },
+        {
+          "line": 236,
+          "text": "sealed class Geometry(NewConfiguredWorldCatalog catalog,Func<NewConfiguredWorldPosition> position):IServerHitGeometry"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/FieldAi/NewConfiguredPrototypeFieldCombatSession.cs",
+      "sha256": "4da91a995b48da8e6bd9f7314da4f5a9c1366725d5c78f8e721b22f41ecda0b3",
+      "references": [
+        {
+          "line": 11,
+          "text": "readonly object gate;readonly NewConfiguredManualLevelWorldSave save;readonly NewConfiguredWorldCatalog catalog;"
+        },
+        {
+          "line": 36,
+          "text": "internal NewConfiguredPrototypeFieldCombatSession(object gate,NewConfiguredManualLevelWorldSave save,NewConfiguredWorldCatalog catalog,"
+        },
+        {
+          "line": 194,
+          "text": "sealed class Geometry(NewConfiguredWorldCatalog catalog,Func<NewConfiguredWorldPosition> position):IServerHitGeometry"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/FieldAi/NewFieldAiController.cs",
+      "sha256": "272fcb8a596a0f97ccada092692a57585018d94c6bd83588485254ed8ee6fb02",
+      "references": [
+        {
+          "line": 53,
+          "text": "private readonly NewConfiguredWorldCatalog navigation;"
+        },
+        {
+          "line": 69,
+          "text": "NewConfiguredWorldCatalog navigation,object authenticatedOwnerLease,long connectionGeneration,"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/FieldAi/NewFieldPrototypeAiController.cs",
+      "sha256": "4fb5e8c83c37f865d9c28afee9ed1cde7f20ca7d27645f39767edabc8b5c7e5a",
+      "references": [
+        {
+          "line": 28,
+          "text": "private readonly NewConfiguredWorldCatalog navigation;"
+        },
+        {
+          "line": 43,
+          "text": "NewConfiguredWorldCatalog navigation,object authenticatedOwnerLease,long connectionGeneration,"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/FieldAi/NewFieldV3AiController.cs",
+      "sha256": "aeb8c599fe640072a16455fce2628ef18d7a9e5ef59dbef6a3daace5fb88283a",
+      "references": [
+        {
+          "line": 28,
+          "text": "private readonly NewConfiguredWorldCatalog navigation;"
+        },
+        {
+          "line": 43,
+          "text": "NewConfiguredWorldCatalog navigation,object authenticatedOwnerLease,long connectionGeneration,"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/FieldAi/NewMapScopedFieldAiController.cs",
+      "sha256": "c77db30358d8e2c2f0af077bba2b807a68c8fd8c5397daee874cc823ed18c0bd",
+      "references": [
+        {
+          "line": 29,
+          "text": "private readonly NewConfiguredWorldCatalog navigation;"
+        },
+        {
+          "line": 44,
+          "text": "NewConfiguredWorldCatalog navigation,object authenticatedOwnerLease,long connectionGeneration,"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/GenericKillTask/NewTalkKillHostSession.cs",
+      "sha256": "8d76cee795e5c91667bc4157af4a71888cf4bcf68a007881b3e9e5ff8b9917a1",
+      "references": [
+        {
+          "line": 10,
+          "text": "private readonly object gate;private readonly NewConfiguredManualLevelWorldSave save;private readonly AggregateLease lease;private readonly NewTalkKillStartup startup;private readonly NewConfiguredWorldCatalog catalog;"
+        },
+        {
+          "line": 13,
+          "text": "internal NewTalkKillHostSession(object hostGate,NewConfiguredManualLevelWorldSave actualSave,NewTalkKillStartup source,NewConfiguredWorldCatalog nativeCatalog,Func<NewConfiguredWorldPosition> current,Func<NewConfiguredPopulationSnapshot> actualRoster,Func<MapJournal> actualJournal,Func<bool> currentConnection)"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/GenericTalk1204/NewGenericTalk1204Session.cs",
+      "sha256": "b51b19d2f85c272db02134fc898e2a10e24b43250289f47f3ed788afe0f74816",
+      "references": [
+        {
+          "line": 15,
+          "text": "readonly NewGenericTalk1204SourceBinding binding;readonly NewConfiguredWorldCatalog catalog;"
+        },
+        {
+          "line": 21,
+          "text": "internal NewGenericTalk1204Session(object gate,FreshCombatQuestStore store,AggregateLease owner,long connection,NewGenericTalk1204SourceBinding binding,NewConfiguredWorldCatalog catalog,Func<NewConfiguredWorldPosition> position,Func<NewConfiguredPopulationSnapshot> roster,Func<bool> live,G.IMonotonicClock? clock=null)"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/GenericTalkFamily/NewTalkFamilyHostSession.cs",
+      "sha256": "d42212936e394c539df1078a406bd2865f3db9efa9b140b9723b6a7df59a483f",
+      "references": [
+        {
+          "line": 10,
+          "text": "private readonly object gate;private readonly NewConfiguredManualLevelWorldSave save;private readonly AggregateLease lease;private readonly NewTalkFamilyBinding binding;private readonly NewConfiguredWorldCatalog catalog;"
+        },
+        {
+          "line": 13,
+          "text": "internal NewTalkFamilyHostSession(object hostGate,NewConfiguredManualLevelWorldSave actualSave,NewTalkFamilyBinding source,NewConfiguredWorldCatalog nativeCatalog,Func<NewConfiguredWorldPosition> current,Func<NewConfiguredPopulationSnapshot> actualRoster,Func<MapJournal> actualJournal,Func<bool> currentConnection)"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredAll31CombatSession.cs",
+      "sha256": "30d9f09d75a655b929f07fdf914bab958793aebb65c42d022dafc440700705cf",
+      "references": [
+        {
+          "line": 12,
+          "text": "public NewConfiguredAll31CombatSession(object gate,NewConfiguredAll31WorldSave save,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,Func<NewConfiguredWorldPosition> position,NewConfiguredWorldPosition entry)"
+        },
+        {
+          "line": 59,
+          "text": "sealed class Geometry(NewConfiguredWorldCatalog catalog,Func<NewConfiguredWorldPosition> position):IServerHitGeometry"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredAll31WorldSave.cs",
+      "sha256": "794f6506381cbb4eba7423782c07c1bbaaade6f0d4970ceed57c88ef8512061e",
+      "references": [
+        {
+          "line": 18,
+          "text": "private readonly FileStream lease;private readonly string token;private readonly NewConfiguredWorldCatalog catalog;"
+        },
+        {
+          "line": 22,
+          "text": "public NewConfiguredAll31WorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha)"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredCombatSession.cs",
+      "sha256": "e450610bbaa07a1ba007a4c399a1d1cd1d589779efd9a84d5173db6b1d9f251e",
+      "references": [
+        {
+          "line": 13,
+          "text": "public NewConfiguredCombatSession(NewConfiguredCombatWorldSave save,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,Func<NewConfiguredWorldPosition> position,TimeProvider? time=null,object? serializedGate=null)"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredCombatWorldSave.cs",
+      "sha256": "e715e809432336e244d2e0615c29f1caee1e3d7c95988c675b49ccb6aa190783",
+      "references": [
+        {
+          "line": 18,
+          "text": "private readonly FileStream lease;private readonly string token;private readonly NewConfiguredWorldCatalog catalog;"
+        },
+        {
+          "line": 21,
+          "text": "public NewConfiguredCombatWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha)"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredGuideCombatSession.cs",
+      "sha256": "eaf136c615b7beea13aadf04960c3bc7708868ef2d0516c41dd501c4a57b7544",
+      "references": [
+        {
+          "line": 14,
+          "text": "public NewConfiguredGuideCombatSession(NewConfiguredGuideWorldSave save,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,Func<NewConfiguredWorldPosition> position,TimeProvider? time=null,object? serializedGate=null)"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredGuideWorldSave.cs",
+      "sha256": "eeb61196bd9ed16459b7eb04a45c3e8951f61761a3272f2460dc00c61aa17395",
+      "references": [
+        {
+          "line": 18,
+          "text": "private readonly FileStream lease;private readonly string token;private readonly NewConfiguredWorldCatalog catalog;"
+        },
+        {
+          "line": 21,
+          "text": "public NewConfiguredGuideWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha)"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredManualLevelCombatSession.cs",
+      "sha256": "15127aa2af03128453a60915197b836bfe87fcd45f5f6eaf17f256a2f5685af3",
+      "references": [
+        {
+          "line": 9,
+          "text": "readonly NewConfiguredWorldCatalog catalog;"
+        },
+        {
+          "line": 28,
+          "text": "public NewConfiguredManualLevelCombatSession(object gate,NewConfiguredManualLevelWorldSave save,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,Func<NewConfiguredWorldPosition> position,NewConfiguredWorldPosition entry,bool ordinaryWarningEnabled=false)"
+        },
+        {
+          "line": 171,
+          "text": "sealed class Geometry(NewConfiguredWorldCatalog catalog,Func<NewConfiguredWorldPosition> position):IServerHitGeometry,IServerOrdinaryMovementGeometry"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredManualLevelWorldSave.cs",
+      "sha256": "c6164ae647892e6e1ea02c3611039e16a92bcd85ed796d6a590480536b59f5b6",
+      "references": [
+        {
+          "line": 19,
+          "text": "private readonly FileStream lease;private readonly string token;private readonly NewConfiguredWorldCatalog catalog;"
+        },
+        {
+          "line": 43,
+          "text": "public NewConfiguredManualLevelWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha):this(directory,catalog,start,policyFile,registryFile,populationSha,npcSha,false){}"
+        },
+        {
+          "line": 44,
+          "text": "public NewConfiguredManualLevelWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha,bool runtimeField):this(directory,catalog,start,policyFile,registryFile,populationSha,npcSha,runtimeField,null,null){}"
+        },
+        {
+          "line": 45,
+          "text": "internal NewConfiguredManualLevelWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha,NewFieldPrototypeStartup prototype):this(directory,catalog,start,policyFile,registryFile,populationSha,npcSha,true,prototype,null){}"
+        },
+        {
+          "line": 46,
+          "text": "internal NewConfiguredManualLevelWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha,NewFieldV3Startup fullRoster):this(directory,catalog,start,policyFile,registryFile,populationSha,npcSha,true,null,fullRoster){}"
+        },
+        {
+          "line": 47,
+          "text": "internal NewConfiguredManualLevelWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha,NewMapScopedFieldStartup mapScoped,NewFieldPlayerHealthConfiguration? mapHealth=null,NewFieldProactiveConfiguration? proactive=null):this(directory,catalog,start,policyFile,registryFile,populationSha,npcSha,true,null,null,mapScoped,null,mapHealth,proactive:proactive){}"
+        },
+        {
+          "line": 48,
+          "text": "internal NewConfiguredManualLevelWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha,NewGenericTalk1204Startup generic):this(directory,catalog,start,policyFile,registryFile,populationSha,npcSha,false,null,null,null,generic){}"
+        },
+        {
+          "line": 49,
+          "text": "internal NewConfiguredManualLevelWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha,NewTalkFamilyStartup family):this(directory,catalog,start,policyFile,registryFile,populationSha,npcSha,false,null,null,family:family){}"
+        },
+        {
+          "line": 50,
+          "text": "internal NewConfiguredManualLevelWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha,NewTalkKillStartup composite):this(directory,catalog,start,policyFile,registryFile,populationSha,npcSha,false,null,null,composite:composite){}"
+        },
+        {
+          "line": 51,
+          "text": "internal NewConfiguredManualLevelWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha,NewDefaultGenericQuestStartup normal,OrdinaryGenericFreshCreationPolicy? creation=null,NewConfiguredOrdinaryProximityPolicy? proximity=null,bool trainingEquipment=false,bool trainingDamage=false):this(directory,catalog,start,policyFile,registryFile,populationSha,npcSha,false,null,null,normal:normal,normalCreation:creation,trainingEquipment:trainingEquipment,trainingDamage:trainingDamage){OrdinaryProximityPolicy=proximity;}"
+        },
+        {
+          "line": 52,
+          "text": "private NewConfiguredManualLevelWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationSha,string npcSha,bool runtimeField,NewFieldPrototypeStartup? prototype,NewFieldV3Startup? fullRoster,NewMapScopedFieldStartup? mapScoped=null,NewGenericTalk1204Startup? generic=null,NewFieldPlayerHealthConfiguration? mapHealth=null,NewTalkFamilyStartup? family=null,NewTalkKillStartup? composite=null,NewFieldProactiveConfiguration? proactive=null,NewDefaultGenericQuestStartup? normal=null,OrdinaryGenericFreshCreationPolicy? normalCreation=null,bool trainingEquipment=false,bool trainingDamage=false)"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredQuest1201Save.cs",
+      "sha256": "f8de14b3403b2be96f5b4d8af2fe3810189a2439861fe636ed3d325c88bb23d3",
+      "references": [
+        {
+          "line": 18,
+          "text": "private readonly FileStream lease;private readonly string token;private readonly NewConfiguredWorldCatalog catalog;"
+        },
+        {
+          "line": 23,
+          "text": "public NewConfiguredQuest1201Save(string directory,NewConfiguredWorldCatalog catalog,uint start,string policyFile,string populationSha,string npcSha)"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldCatalog.cs",
+      "sha256": "9857f013fa43309aafde60ad18453bf55cf9809ac3b9bf88f3da2e593ad7b801",
+      "references": [
+        {
+          "line": 9,
+          "text": "public sealed class NewConfiguredWorldCatalog"
+        },
+        {
+          "line": 25,
+          "text": "private NewConfiguredWorldCatalog(string identity,string revision,NewConfiguredMap[] maps,Dictionary<uint,NavigationMesh> nav,Dictionary<uint,NewConfiguredWorldRoadNavigationAdapter>? road=null,NewConfiguredWorldNavigationUse use=NewConfiguredWorldNavigationUse.NativeOnly,HashSet<uint>? roadRuntime=null,string? sourceContractIdentity=null)"
+        },
+        {
+          "line": 34,
+          "text": "public static NewConfiguredWorldCatalog Load(string configurationPath,string mapsDirectory,NewConfiguredWorldNavigationUse use=NewConfiguredWorldNavigationUse.NativeOnly,bool semanticIdentity=false)"
+        },
+        {
+          "line": 42,
+          "text": "public static NewConfiguredWorldCatalog LoadWithSourceContracts(string configurationPath,string mapsDirectory,string sourceContractsPath)"
+        },
+        {
+          "line": 51,
+          "text": "public static NewConfiguredWorldCatalog Compile(ReadOnlyMemory<byte> configuration,Func<NewConfiguredMap,byte[]> readNavigation,Func<NewConfiguredMap,byte[]>? readExperimentalNavigation=null,NewConfiguredWorldNavigationUse use=NewConfiguredWorldNavigationUse.NativeOnly,bool semanticIdentity=false)"
+        },
+        {
+          "line": 54,
+          "text": "public static NewConfiguredWorldCatalog CompileWithSourceContracts(ReadOnlyMemory<byte> configuration,Func<NewConfiguredMap,byte[]> readNavigation,NewConfiguredMapSourceContracts sourceContracts)"
+        },
+        {
+          "line": 59,
+          "text": "private static NewConfiguredWorldCatalog CompileCore(ReadOnlyMemory<byte> configuration,Func<NewConfiguredMap,byte[]> readNavigation,Func<NewConfiguredMap,byte[]>? readExperimentalNavigation,NewConfiguredWorldNavigationUse use,bool semanticIdentity,NewConfiguredMapSourceContracts? sourceContracts)"
+        },
+        {
+          "line": 122,
+          "text": "public NewConfiguredWorldCatalog WithPlayableRestriction(IReadOnlySet<uint> allowed)"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldEntry.cs",
+      "sha256": "4d5e6af23924da869d8f6b5599b2185e8a279053de26aa524b0bbe10abce924b",
+      "references": [
+        {
+          "line": 80,
+          "text": "var all=options.SourceContracts is{} sourceContracts?NewConfiguredWorldCatalog.LoadWithSourceContracts(options.Configuration,Path.Combine(options.Assets,\"assets\",\"maps\"),sourceContracts):NewConfiguredWorldCatalog.Load(options.Configuration,Path.Combine(options.Assets,\"assets\",\"maps\"),options.NavigationUse,semanticIdentity:options.All31Registry is not null);"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldHost.cs",
+      "sha256": "3d308bfe407aa197674f4ab070027e572622bf751b067bb0a03dca47b0c9901f",
+      "references": [
+        {
+          "line": 12,
+          "text": "public static Task RunAsync(int port,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,"
+        },
+        {
+          "line": 15,
+          "text": "public static async Task RunAsync(int port,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,"
+        },
+        {
+          "line": 164,
+          "text": "internal static Task ServeSelected(Stream stream,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,"
+        },
+        {
+          "line": 167,
+          "text": "private static async Task Serve(Stream stream,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldSave.cs",
+      "sha256": "35e8037c1cc8f787026478ffeedff1f55367fcbbb0545631e934685a79ca3b9a",
+      "references": [
+        {
+          "line": 13,
+          "text": "private readonly string root;private readonly FileStream lease;private readonly NewConfiguredWorldCatalog catalog;private NewConfiguredWorldSavedCharacter state;"
+        },
+        {
+          "line": 18,
+          "text": "public NewConfiguredWorldSave(string directory,NewConfiguredWorldCatalog catalog,uint start)"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldTravel.cs",
+      "sha256": "a3e04731782cf7798e2313e013ce759da5d6459428a819353bc42311f7fb182d",
+      "references": [
+        {
+          "line": 17,
+          "text": "private readonly NewConfiguredWorldCatalog catalog;"
+        },
+        {
+          "line": 20,
+          "text": "public NewConfiguredWorldTravel(NewConfiguredWorldCatalog catalog,IEnumerable<NewConfiguredPortal> portals,bool includeNewWorldGuides=true)"
+        }
+      ]
+    }
+  ],
+  "boundaries": {
+    "server-business/Online/New_ConfiguredWorldHost.cs": "3d308bfe407aa197674f4ab070027e572622bf751b067bb0a03dca47b0c9901f",
+    "server-business/Online/New_ConfiguredWorldEntry.cs": "4d5e6af23924da869d8f6b5599b2185e8a279053de26aa524b0bbe10abce924b",
+    "client/Business/New_ConfiguredWorldMain.cs": "0d7fc8fbb169445fab6e6e2d5ae8b54ea53945978ce62dbdad0905ad7694e1fd",
+    "client/Business/New_ConfiguredWorldClientInputs.cs": "a43fe6e0387747e48c5aaaad7598e13a1e347e40f90aa1d91ac3667e031022f8",
+    "shared/New_ConfiguredWorldIdentityGate.cs": "40af868b60948886a7a1e5939111848add3029d9da1d3b284f2238de5e6fedc6"
+  },
+  "transitiveSemanticClosureVerified": false,
+  "completeHostBuildRun": false,
+  "clientFullMountRun": false
+}
