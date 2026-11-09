@@ -1,0 +1,19 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.01,
+  "peak_group_rss_kib": 308656,
+  "peak_process_rss_kib": 159352,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/NpcTemplateDefaultCells/NpcTemplateDefaultCells.csproj",
+    "-c",
+    "Release",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false",
+    "--",
+    "docs/npc-template-default-cells-20261108/cells.json"
+  ]
+}

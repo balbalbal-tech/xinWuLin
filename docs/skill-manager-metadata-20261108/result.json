@@ -1,0 +1,882 @@
+{
+  "status": "PASS",
+  "checks": 39747,
+  "originalTableRows": 2896,
+  "acceptedRecords": 2895,
+  "slots": 19808,
+  "dispositions": {
+    "ReturnNullNonPositiveIndex": 13723,
+    "CacheLookupBoundary": 5973,
+    "ReturnNullAboveManagerMaximum": 108,
+    "ReturnNullNonPositiveLevel": 4
+  },
+  "overMaximum": [
+    {
+      "physicalNpcRow": 3098,
+      "slot": 1,
+      "id": 2063,
+      "level": 7,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3526,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3527,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3528,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3529,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3530,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3531,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3532,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3533,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3534,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3535,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3536,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3537,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3538,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3539,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3540,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3541,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3542,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3543,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3544,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3545,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3546,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3547,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3548,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3549,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3550,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3551,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3552,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3553,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3554,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3555,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3556,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3557,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3558,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3559,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3560,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3561,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3562,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3563,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3564,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3565,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3566,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3567,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3568,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3569,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3578,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3895,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3896,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3897,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3898,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3899,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3900,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3901,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3902,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3903,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3904,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3905,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3906,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3907,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3908,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3909,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3910,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3911,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3912,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3913,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3914,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3915,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3916,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3920,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3921,
+      "slot": 1,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3922,
+      "slot": 1,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3923,
+      "slot": 1,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3924,
+      "slot": 1,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3925,
+      "slot": 1,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3926,
+      "slot": 1,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3927,
+      "slot": 1,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3928,
+      "slot": 1,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3929,
+      "slot": 1,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3930,
+      "slot": 1,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3931,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3932,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3933,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3934,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3935,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3936,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3937,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3938,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3939,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3940,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3941,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3942,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3943,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3944,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3945,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3946,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 3950,
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 4018,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 4019,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 4020,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 4136,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 4166,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 4231,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 4232,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 4233,
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "MaxLevelAt2C": 1,
+      "MaxExpandAt30": 1
+    },
+    {
+      "physicalNpcRow": 4680,
+      "slot": 1,
+      "id": 70,
+      "level": 10,
+      "MaxLevelAt2C": 7,
+      "MaxExpandAt30": 7
+    },
+    {
+      "physicalNpcRow": 4680,
+      "slot": 2,
+      "id": 73,
+      "level": 10,
+      "MaxLevelAt2C": 7,
+      "MaxExpandAt30": 7
+    },
+    {
+      "physicalNpcRow": 4681,
+      "slot": 2,
+      "id": 136,
+      "level": 17,
+      "MaxLevelAt2C": 7,
+      "MaxExpandAt30": 7
+    },
+    {
+      "physicalNpcRow": 4681,
+      "slot": 3,
+      "id": 140,
+      "level": 17,
+      "MaxLevelAt2C": 7,
+      "MaxExpandAt30": 7
+    }
+  ],
+  "sourceHash": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+  "npcHash": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+  "scope": "Real KTabFile plus recovered metadata snapshot and conditional admission. No original manager lifetime, cache initialization, Lua, AI selection, Host, client or gameplay."
+}

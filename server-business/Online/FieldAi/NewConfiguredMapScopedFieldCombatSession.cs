@@ -12,9 +12,10 @@ internal sealed class NewConfiguredMapScopedFieldCombatSession:INewConfiguredFie
  readonly Func<NewConfiguredWorldPosition> position;readonly WorldCombatCore core;readonly WorldCombatCore.OwnerHandle owner;
  readonly MapJournal journal;readonly AggregateLease lease;readonly long connection,epoch;readonly string character;
  readonly NewMapScopedFieldRuntimePoseSource poseSource;readonly NewMapScopedFieldPolicySet configuration;readonly TimeProvider time;
- readonly uint mapId;
+ readonly uint mapId;readonly bool windupPresentationEnabled;
  NewConfiguredPopulationSession? acknowledgedRoster;NewMapScopedFieldAiController? ai;NewMapScopedFieldSkillDispatch? dispatch;
  NewMapScopedPlayerHealthAuthority? playerHealth;readonly Queue<NewFieldPlayerContact> playerContacts=new();
+ readonly Dictionary<uint,(NewMapScopedFieldAiController.WindupIntent Intent,long Sequence)> windupCueBindings=new();
  readonly Dictionary<uint,(long Sequence,NewFieldMonsterSkillCue Cue)> cues=new();readonly HashSet<uint> moving=new();
  // Client observation is a recent-presentation fence, never the geometry used for damage.
  const int PublishedPoseWindowMilliseconds=750,MaximumPublishedPosesPerEntity=16;
@@ -35,12 +36,13 @@ internal sealed class NewConfiguredMapScopedFieldCombatSession:INewConfiguredFie
  public string InstanceId=>core.Snapshot().InstanceId;public string MapSubsetSha256=>core.Snapshot().MapSubsetSha256;
  internal bool RosterReady=>acknowledgedRoster is not null&&!acknowledgedRoster.IsClosed&&ai is not null&&!disposed;
  internal NewConfiguredMapScopedFieldCombatSession(object gate,NewConfiguredManualLevelWorldSave save,NewConfiguredWorldCatalog catalog,
-  NewConfiguredPopulationCatalog population,Func<NewConfiguredWorldPosition> position,NewConfiguredWorldPosition entry,TimeProvider? time=null)
+  NewConfiguredPopulationCatalog population,Func<NewConfiguredWorldPosition> position,NewConfiguredWorldPosition entry,TimeProvider? time=null,bool windupPresentationEnabled=false)
  {
   mapId=entry.ClientMapId;
   if(!Monitor.IsEntered(gate))throw new InvalidOperationException("field_session_shared_host_gate_required");
   if(!save.IsRuntimeMapScopedProfile||save.OwnerLease is null||save.ConnectionGeneration<1||entry.ClientMapId!=mapId||catalog.RequirePlayable(mapId).ExperimentalNavigation is not null)throw new InvalidOperationException("field_real_authorized_fresh_profile_required");
   configuration=save.MapScopedFieldConfiguration?.RequireMap(mapId)??throw new InvalidOperationException("field_explicit_configuration_required");if(!configuration.Enabled)throw new InvalidOperationException("field_disabled");
+  if(windupPresentationEnabled&&save.PlayerHealthConfiguration?.HitInterruptEnabled!=true)throw new InvalidOperationException("windup_presentation_session_policy");this.windupPresentationEnabled=windupPresentationEnabled;
   this.gate=gate;this.save=save;this.catalog=catalog;this.position=position;this.time=time??TimeProvider.System;
   lease=save.OwnerLease;connection=save.ConnectionGeneration;epoch=entry.MapEpoch;var previous=save.Aggregate.Read();character=previous.CharacterId;
   bool entering=true;NewConfiguredWorldPosition Current()=>entering?entry:position();
@@ -130,8 +132,8 @@ internal sealed class NewConfiguredMapScopedFieldCombatSession:INewConfiguredFie
    if(target is null||target.Generation!=r.Generation||target.TargetRevision!=r.TargetRevision)return Result("Rejected:life_revision");
    if(r.RuntimePoseRevision>target.PoseRevision||!WasRecentlyPublished(r.EntityId,r.Generation,r.TargetRevision,r.RuntimePoseRevision.Value))return Result("Rejected:runtime_pose_observation");
    // Persist the actual live owner before Core/journal validation; never fake or snap owner coordinates.
-   save.Commit(p);var outcome=ai!.PlayerAttack(new(r.RequestSequence,r.MapId,r.MapEpoch,r.WorldRevision,r.EntityId,r.Generation,r.TargetRevision),target.PoseRevision);
-   return Result(outcome.Code);
+   save.Commit(p);var outcome=ai!.PlayerAttack(new(r.RequestSequence,r.MapId,r.MapEpoch,r.WorldRevision,r.EntityId,r.Generation,r.TargetRevision),target.PoseRevision,out var feedback);
+   return Result(outcome.Code) with{WindupFeedback=feedback};
   }
  }
  // Called once each actual Host movement loop, even while the player's live pose differs from the saved root.
@@ -158,12 +160,14 @@ internal sealed class NewConfiguredMapScopedFieldCombatSession:INewConfiguredFie
      if(playerHealth.TryBeginWindup(permit,out var intent,out var cue))
      {
       cues[pose.EntityId]=(checked(++cueSequence),cue!);
+      if(windupPresentationEnabled)windupCueBindings[pose.EntityId]=(intent!,cueSequence);
       // A configured zero windup can resolve this tick; ordinary positive delay cannot.
       if(playerHealth.TryWindupImpact(intent!,out var contact)&&EnqueuePlayerContact(contact!,false))break;
      }
     }
     else if(playerHealth.TryContact(permit,out var contact)&&EnqueuePlayerContact(contact!,true))break;
    }
+   if(windupPresentationEnabled){var pending=ai.PendingWindupIntents();foreach(var id in windupCueBindings.Keys.ToArray())if(!pending.Any(x=>ReferenceEquals(x,windupCueBindings[id].Intent)))windupCueBindings.Remove(id);}
    Prune(after,position());
   }
  }
@@ -171,7 +175,7 @@ internal sealed class NewConfiguredMapScopedFieldCombatSession:INewConfiguredFie
  bool EnqueuePlayerContact(NewFieldPlayerContact contact,bool publishInstantCue)
  {
   if(playerContacts.Count>=16)throw new InvalidOperationException("player_health_event_budget");playerContacts.Enqueue(contact);
-  if(contact.Died){cues.Clear();published.Clear();moving.Clear();_=ai!.TryObserveHealthOwner(out _);return true;}
+  if(contact.Died){cues.Clear();windupCueBindings.Clear();published.Clear();moving.Clear();_=ai!.TryObserveHealthOwner(out _);return true;}
   if(publishInstantCue)cues[contact.Cue.ServerObservation.EntityId]=(checked(++cueSequence),contact.Cue);
   return false;
  }
@@ -184,20 +188,24 @@ internal sealed class NewConfiguredMapScopedFieldCombatSession:INewConfiguredFie
    if(!current.TryGetValue(id,out var t)||c.InstanceId!=InstanceId||c.MapId!=mapId||c.MapEpoch!=epoch||c.ConnectionGeneration!=connection||c.WorldRevision!=p.Revision||c.Generation!=t.Generation||c.TargetRevision!=t.TargetRevision||c.PoseRevision!=t.PoseRevision||!ai!.TryGetCueAgeMilliseconds(c,out _))cues.Remove(id);
   }
  }
- internal NewFieldMapScopedFramePart[] Poll(NewFieldMapScopedPoll poll)
+ internal NewFieldMapScopedFramePart[] Poll(NewFieldMapScopedPoll poll,bool windupPresentation=false)
  {
   lock(gate)
   {
-   NewConfiguredMapScopedFieldPresentation.Validate(poll);Ready();var p=position();var scope=poll.Scope;
+   NewConfiguredMapScopedFieldPresentation.Validate(poll);Ready();if(windupPresentation!=windupPresentationEnabled)throw new InvalidOperationException("windup_presentation_session_not_mutual");var p=position();var scope=poll.Scope;
    if(poll.RequestId<=lastPoll||scope.ConnectionGeneration!=connection||scope.MapId!=mapId||scope.RuntimeMapId!=p.RuntimeMapId||scope.MapEpoch!=epoch||poll.WorldRevision!=p.Revision||scope.InstanceId!=InstanceId||scope.PolicyIdentity!=configuration.Identity||poll.AfterCueSequence>cueSequence)throw new InvalidOperationException("field_map_scoped_poll_stale_scope");
-   lastPoll=poll.RequestId;var poses=ai!.Snapshot();Prune(poses,p);if(ai.IsRetired)throw new InvalidOperationException("field_owner_retired");
+   lastPoll=poll.RequestId;NewMapScopedFieldAiController.WindupPresentationObservation[]? observed=null;
+   if(windupPresentation){if(save.PlayerHealthConfiguration?.HitInterruptEnabled!=true||!ai!.TryObserveWindupPresentation(out observed))throw new InvalidOperationException("windup_presentation_observation_failed");}
+   var poses=ai!.Snapshot();Prune(poses,p);if(ai.IsRetired)throw new InvalidOperationException("field_owner_retired");
    var wire=poses.Select(t=>{var selected=configuration.Actors[t.EntityId];return new NewFieldMapScopedPose(t.EntityId,selected.Identity.PrototypeId,selected.Identity.ModelId,t.Generation,t.TargetRevision,t.PoseRevision,t.X,t.Z,moving.Contains(t.EntityId),selected.Presentation.MotionKind,selected.Presentation.PresentationKind);}).ToArray();
    var visible=new List<NewFieldMapScopedCue>();foreach(var saved in cues.Values.OrderBy(x=>x.Sequence))
    {
     var c=saved.Cue;if(saved.Sequence<=poll.AfterCueSequence||!ai.TryGetCueAgeMilliseconds(c.ServerObservation,out int age))continue;
     var o=c.ServerObservation;var selected=configuration.Actors[o.EntityId];visible.Add(new(saved.Sequence,o.EntityId,o.Generation,o.TargetRevision,o.PoseRevision,c.DisplaySpellId,c.SourceLevelRecordId,c.Animation,selected.Presentation.PresentationKind,age,c.NewWindupMilliseconds,c.NewRecoveryMilliseconds));
    }
-   var parts=NewConfiguredMapScopedFieldPresentation.Split(poll,checked(++frameSequence),wire,visible);RecordPublished(poses);return parts;
+   NewFieldWindupPresentationRow[]? windups=null;
+   if(observed is not null){windups=observed.Select(o=>{var id=o.Intent.Start.EntityId;if(!windupCueBindings.TryGetValue(id,out var b)||!ReferenceEquals(b.Intent,o.Intent))throw new InvalidOperationException("windup_presentation_start_binding");var pose=wire.Single(x=>x.EntityId==id);if(pose.Generation!=o.Pose.Generation||pose.TargetRevision!=o.Pose.TargetRevision||pose.PoseRevision!=o.Pose.PoseRevision)throw new InvalidOperationException("windup_presentation_atomic_pose");return new NewFieldWindupPresentationRow(id,pose.Generation,pose.TargetRevision,pose.PoseRevision,o.Intent.PlayerLife,o.Intent.IntentId,b.Sequence,o.ElapsedMilliseconds,o.RemainingMilliseconds);}).ToArray();foreach(var id in windupCueBindings.Keys.Except(windups.Select(x=>x.EntityId)).ToArray())windupCueBindings.Remove(id);}
+   var parts=NewConfiguredMapScopedFieldPresentation.Split(poll,checked(++frameSequence),wire,visible,windups);RecordPublished(poses);return parts;
   }
  }
  long PublicationTimestamp()
@@ -232,7 +240,7 @@ internal sealed class NewConfiguredMapScopedFieldCombatSession:INewConfiguredFie
  {
   lock(gate){var targets=core.Snapshot().Targets.ToDictionary(x=>x.Identity.EntityId);int seen=0;var result=source.Select(x=>{if(!targets.TryGetValue(x.Entity.EntityId,out var t))return x;if(!Matches(x.Entity,t.Identity))throw new InvalidDataException("field_roster_identity");seen++;return new NewConfiguredEntityState(x.Entity,t.Generation,t.Hp>0);}).ToArray();if(seen!=targets.Count)throw new InvalidDataException("field_roster_missing");return result;}
  }
- public void Dispose(){lock(gate){if(disposed)return;disposed=true;cues.Clear();moving.Clear();published.Clear();playerContacts.Clear();playerHealth?.Dispose();ai?.Dispose();core.Dispose();journal.Dispose();}}
+ public void Dispose(){lock(gate){if(disposed)return;disposed=true;cues.Clear();windupCueBindings.Clear();moving.Clear();published.Clear();playerContacts.Clear();playerHealth?.Dispose();ai?.Dispose();core.Dispose();journal.Dispose();}}
  sealed class Geometry(NewConfiguredWorldCatalog catalog,Func<NewConfiguredWorldPosition> position):IServerHitGeometry
  {public bool Admits(HitSegment s){var p=position();return p.ClientMapId==s.MapId&&p.RuntimeMapId==1_000_000+s.MapId&&p.MapEpoch==s.MapEpoch&&p.X==s.OwnerX&&p.Z==s.OwnerZ&&catalog.ContainsSegment(s.MapId,s.OwnerX,s.OwnerZ,s.TargetX,s.TargetZ);}}
  bool INewConfiguredFieldRuntimeSession.RosterReady=>RosterReady;

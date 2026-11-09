@@ -1,0 +1,6 @@
+<Project>
+ <UsingTask TaskName="Microsoft.DotNet.ApiCompat.Task.ValidateAssembliesTask" AssemblyFile="/workspace/scratch/82170c2f696a/cloud-toolchain-20261108/dotnet/sdk/8.0.427/Sdks/Microsoft.NET.Sdk/tools/net8.0/Microsoft.DotNet.ApiCompat.Task.dll" />
+ <Target Name="ReadApi">
+ <Microsoft.DotNet.ApiCompat.Task.ValidateAssembliesTask LeftAssemblies="$(Old)" RightAssemblies="$(New)" RoslynAssembliesPath="/workspace/scratch/82170c2f696a/cloud-toolchain-20261108/dotnet/sdk/8.0.427/Roslyn/bincore" RespectInternals="true" EnableStrictMode="false" />
+ </Target>
+</Project>

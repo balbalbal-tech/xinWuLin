@@ -1,0 +1,79 @@
+{
+  "scope": "Static extraction only; never loaded or executed GS",
+  "source_repository": "balbalbal-tech/gs",
+  "source_commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "source_path": "SO2GameSvrD",
+  "source_blob": "dc8bf07d56e203fba4999f2c08d2f87ad8c903cc",
+  "packed_bytes": 4940324,
+  "packed_sha256": "882c89f3d328fbfcabe0d80746c3c6ee122270928dcc71a3c1a4ab5e27dbe884",
+  "decoder": "docs/gs-static-recovery/tools/static_unpack_sample.py",
+  "derived_bytes": 26589960,
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x6dd394",
+      "end_exclusive": "0x6dd501",
+      "file_offset": "0x2dd394",
+      "bytes": 365,
+      "sha256": "ecdba3e9787d5cc59abd9796aef506c800cb8582c177714b70a1b219187d837c",
+      "fde_verified": true
+    },
+    {
+      "entry": "0x6cf16c",
+      "end_exclusive": "0x6cf251",
+      "file_offset": "0x2cf16c",
+      "bytes": 229,
+      "sha256": "bcdcb5a3f9b591cda14fcb07a597d0adc06c6186d35be87aff31da0282534532",
+      "fde_verified": true
+    },
+    {
+      "entry": "0x6cf252",
+      "end_exclusive": "0x6cf329",
+      "file_offset": "0x2cf252",
+      "bytes": 215,
+      "sha256": "bcbacc2b3a1f03ca3ebd9a45e663bcf514cae3957faaac64dba3fdda9588c17d",
+      "fde_verified": true
+    },
+    {
+      "entry": "0x5d78d2",
+      "end_exclusive": "0x5d78e4",
+      "file_offset": "0x1d78d2",
+      "bytes": 18,
+      "sha256": "a0514d7a5e376414ee16fcd91bc3d4d1a1bc92fc8de6fdb6cd95ee9a93babcb3",
+      "fde_verified": true
+    },
+    {
+      "entry": "0x69b9ec",
+      "end_exclusive": "0x69ba00",
+      "file_offset": "0x29b9ec",
+      "bytes": 20,
+      "sha256": "0ff3334e9be3cd24e2cd6518341232dea0012076c81657edb1de1d2853469588",
+      "fde_verified": true
+    },
+    {
+      "entry": "0x6d8590",
+      "end_exclusive": "0x6d85ab",
+      "file_offset": "0x2d8590",
+      "bytes": 27,
+      "sha256": "ed5e0ddf43d68b9a010301b342c6d80a92ccdde3f9a8e7f569fe419f8a1898ce",
+      "fde_verified": true
+    },
+    {
+      "entry": "0x6d85ac",
+      "end_exclusive": "0x6d85c7",
+      "file_offset": "0x2d85ac",
+      "bytes": 27,
+      "sha256": "06406dad3570472dc2a1c64aa7a2c2ae1d926cdb918ec0e21bfa261ac70a69fe",
+      "fde_verified": true
+    },
+    {
+      "entry": "0x6d85f4",
+      "end_exclusive": "0x6d8687",
+      "file_offset": "0x2d85f4",
+      "bytes": 147,
+      "sha256": "615cbcb0f747a5e1ebd47f6d2a03afe45f6e228e7c7ed327530e73ec2c6e80a6",
+      "fde_verified": true
+    }
+  ],
+  "status": "PASS"
+}

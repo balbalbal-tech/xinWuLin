@@ -14,8 +14,8 @@ internal sealed partial class NewConfiguredCombatNumbers : Node
     private ulong lastTick;
     internal int VisibleCount => labels.Values.Count(l => l.Visible);
     public override void _Ready() { ProcessPriority = 110; lastTick = Time.GetTicksMsec(); }
-    internal bool Show(ActorView target, int damage, bool incoming, Func<bool> current) =>
-        queue.Add(target, damage, incoming, () => Valid(target) && current());
+    internal bool Show(ActorView target, int damage, bool incoming, Func<bool> current, bool confirmedDefeat = false) =>
+        queue.Add(target, damage, incoming, () => Valid(target) && current(), confirmedDefeat);
     internal bool ShowMiss(ActorView target, Func<bool> current) =>
         queue.AddMiss(target, () => Valid(target) && current());
     public override void _Process(double delta)

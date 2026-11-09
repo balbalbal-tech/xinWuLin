@@ -1,0 +1,41 @@
+  5a9c25:	c6 80 a0 13 00 00 00 	mov    BYTE PTR [rax+0x13a0],0x0
+  5a9c2c:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  5a9c30:	66 c7 80 a2 13 00 00 	mov    WORD PTR [rax+0x13a2],0x0
+  5a9c37:	00 00
+  5a9c39:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  5a9c3d:	c7 80 a4 13 00 00 00 	mov    DWORD PTR [rax+0x13a4],0x0
+  5a9c44:	00 00 00
+  5a9c47:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  5a9c4b:	48 05 a8 13 00 00    	add    rax,0x13a8
+  5a9c51:	ba 18 00 00 00       	mov    edx,0x18
+  5a9c56:	be 00 00 00 00       	mov    esi,0x0
+  5a9c5b:	48 89 c7             	mov    rdi,rax
+  5a9c5e:	e8 05 16 ea ff       	call   44b268 <memset@plt>
+--
+  5bec59:	8b 80 08 ef 12 00    	mov    eax,DWORD PTR [rax+0x12ef08]
+  5bec5f:	0f af c2             	imul   eax,edx
+  5bec62:	41 8d 04 04          	lea    eax,[r12+rax*1]
+  5bec66:	89 c2                	mov    edx,eax
+  5bec68:	48 8b 45 88          	mov    rax,QWORD PTR [rbp-0x78]
+  5bec6c:	89 90 a4 13 00 00    	mov    DWORD PTR [rax+0x13a4],edx
+  5bec72:	48 83 7d c0 00       	cmp    QWORD PTR [rbp-0x40],0x0
+  5bec77:	75 0e                	jne    5bec87 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x8d3b9>
+  5bec79:	48 8b 45 88          	mov    rax,QWORD PTR [rbp-0x78]
+  5bec7d:	48 89 c7             	mov    rdi,rax
+  5bec80:	e8 77 fa 00 00       	call   5ce6fc <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x9ce2e>
+  5bec85:	eb 04                	jmp    5bec8b <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x8d3bd>
+  5bec87:	48 8b 45 c0          	mov    rax,QWORD PTR [rbp-0x40]
+--
+  6b14dd:	c3                   	ret
+  6b14de:	55                   	push   rbp
+  6b14df:	48 89 e5             	mov    rbp,rsp
+  6b14e2:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+  6b14e6:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  6b14ea:	8b 80 a4 13 00 00    	mov    eax,DWORD PTR [rax+0x13a4]
+  6b14f0:	c9                   	leave
+  6b14f1:	c3                   	ret
+  6b14f2:	55                   	push   rbp
+  6b14f3:	48 89 e5             	mov    rbp,rsp
+  6b14f6:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+  6b14fa:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  6b14fe:	8b 80 5c 01 00 00    	mov    eax,DWORD PTR [rax+0x15c]

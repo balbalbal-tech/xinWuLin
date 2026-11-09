@@ -1,0 +1,28 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "callerSha256": "a891f2243c4c6cedbb169615ac8022ae627fffb86ad33607bc94edeb2b85d46d",
+  "nativeExecuted": false,
+  "ranges": [
+    {
+      "name": "reachedAlternate",
+      "start": "0x6a0a55",
+      "endExclusive": "0x6a0ad6",
+      "bytes": 129,
+      "sha256": "dc88e8b6fa2f9b29fc90eea9140af9544fa8c5a80663f910db55fdebdf4638ea"
+    },
+    {
+      "name": "signedIdGetter",
+      "start": "0x6b15c8",
+      "endExclusive": "0x6b15de",
+      "bytes": 22,
+      "sha256": "03fd173fa992614225668e54c3dc81628ab62517009448fbd5653b3481d7d537"
+    },
+    {
+      "name": "unsignedLevelGetter",
+      "start": "0x6b15de",
+      "endExclusive": "0x6b15f6",
+      "bytes": 24,
+      "sha256": "7db3818b921f6eced707cd131192407a677f4f4ff522f613464aac7a98230f02"
+    }
+  ]
+}

@@ -31,6 +31,8 @@ param(
     [string]$FieldAiPolicy = '',
     [string]$FieldAiConfiguration = '',
     [switch]$PlayerHealth,
+    [switch]$WindupFeedback,
+    [switch]$WindupPresentation,
     [string]$PlayerHealthConfiguration = '',
     [switch]$FieldProactive,
     [string]$FieldProactiveConfiguration = ''
@@ -253,6 +255,8 @@ if ($FieldAiV4) {
 }
 # Player health is a second explicit NEW opt-in; neither FieldAi nor NpcStatus implies it.
 $PlayerHealthServerArguments = @()
+if ($WindupPresentation -and (-not $FieldAiV4 -or -not $PlayerHealth)) { throw '-WindupPresentation requires explicit -FieldAiV4 and -PlayerHealth.' }
+if ($WindupFeedback -and (-not $FieldAiV4 -or -not $PlayerHealth)) { throw '-WindupFeedback requires explicit -FieldAiV4 and -PlayerHealth.' }
 $PlayerHealthClientArguments = @()
 if ($PSBoundParameters.ContainsKey('PlayerHealthConfiguration') -and -not $PlayerHealth) { throw '-PlayerHealthConfiguration requires explicit -PlayerHealth.' }
 if ($PlayerHealth) {
@@ -277,6 +281,16 @@ if ($PlayerHealth) {
     }
     $PlayerHealthServerArguments = @('--configured-world-player-health',$healthMode,'--configured-world-player-health-config',$PlayerHealthConfiguration)
     $PlayerHealthClientArguments = @('--configured-world-player-health',$healthMode)
+    if ($WindupPresentation) {
+        $timing = $healthConfig.PSObject.Properties['damageTiming']
+        if ($null -eq $timing -or $timing.Value -cne 'NEW-source-policy-windup-hit-interrupt-protect-next') { throw '-WindupPresentation requires explicit hit-interrupt health configuration.' }
+        $PlayerHealthClientArguments += @('--configured-world-windup-presentation','NEW-field-windup-presentation-v1')
+    }
+    if ($WindupFeedback) {
+        $timing = $healthConfig.PSObject.Properties['damageTiming']
+        if ($null -eq $timing -or $timing.Value -cne 'NEW-source-policy-windup-hit-interrupt-protect-next') { throw '-WindupFeedback requires the explicit hit-interrupt health configuration.' }
+        $PlayerHealthClientArguments += @('--configured-world-windup-feedback','NEW-field-windup-hit-feedback-v1')
+    }
 }
 # NEW server-only proactive rule. These PowerShell options work through the existing two BATs.
 $ProactiveServerArguments = @()
@@ -286,7 +300,6 @@ if ($FieldProactive) {
     if ([string]::IsNullOrWhiteSpace($SaveDirectory)) { throw '-FieldProactive requires the SAME explicit separate fresh -SaveDirectory on Server and Client. No old root is migrated.' }
     if ([string]::IsNullOrWhiteSpace($FieldProactiveConfiguration)) { throw '-FieldProactive requires a separate enabled NEW JSON copy via -FieldProactiveConfiguration.' }
     $timing = $healthConfig.PSObject.Properties['damageTiming']
-    if ($null -eq $timing -or $timing.Value -cne 'NEW-source-policy-windup-current-contact-impact') { throw '-FieldProactive requires the explicit map-owned windup health configuration.' }
     if (-not [IO.Path]::IsPathRooted($FieldProactiveConfiguration)) { $FieldProactiveConfiguration = Join-Path $Root $FieldProactiveConfiguration }
     $FieldProactiveConfiguration = [IO.Path]::GetFullPath($FieldProactiveConfiguration)
     if (-not (Test-Path -LiteralPath $FieldProactiveConfiguration -PathType Leaf)) { throw "NEW proactive configuration missing: $FieldProactiveConfiguration" }
@@ -296,7 +309,9 @@ if ($FieldProactive) {
     $expectedKeys = @('enabled','intervalMilliseconds','mapId','profile','prototypeId','version','vision')
     $actualKeys = @($proactiveConfig.PSObject.Properties.Name | Sort-Object)
     if (($actualKeys -join ',') -cne ($expectedKeys -join ',')) { throw 'NEW proactive configuration has missing/unknown keys. Typed Host remains authoritative for duplicate/type validation.' }
-    if ($proactiveConfig.enabled -isnot [bool] -or -not $proactiveConfig.enabled -or $proactiveConfig.version -ne 1 -or $proactiveConfig.profile -cne 'NEW-map93-owner-proactive-fresh-v1' -or $proactiveConfig.mapId -ne 93 -or $proactiveConfig.prototypeId -ne 2009) { throw 'NEW proactive requires enabled=true exact map93/prototype2009 configuration.' }
+    if ($proactiveConfig.enabled -isnot [bool] -or -not $proactiveConfig.enabled -or $proactiveConfig.version -ne 1 -or $proactiveConfig.profile -cnotin @('NEW-map93-owner-proactive-fresh-v1','NEW-map93-owner-proactive-interrupt-fresh-v1','NEW-map93-owner-proactive-interrupt-enrage25-fresh-v1') -or $proactiveConfig.mapId -ne 93 -or $proactiveConfig.prototypeId -ne 2009) { throw 'NEW proactive requires enabled=true exact map93/prototype2009 configuration.' }
+    $requiredProactiveTiming = if ($proactiveConfig.profile -cin @('NEW-map93-owner-proactive-interrupt-fresh-v1','NEW-map93-owner-proactive-interrupt-enrage25-fresh-v1')) { 'NEW-source-policy-windup-hit-interrupt-protect-next' } else { 'NEW-source-policy-windup-current-contact-impact' }
+    if ($null -eq $timing -or $timing.Value -cne $requiredProactiveTiming) { throw '-FieldProactive requires the exact health timing paired with its selected fresh profile; no old root is migrated.' }
     $vision = [double]$proactiveConfig.vision
     $interval = [double]$proactiveConfig.intervalMilliseconds
     if ([double]::IsNaN($vision) -or [double]::IsInfinity($vision) -or $vision -le 0 -or $vision -gt 6 -or [double]::IsNaN($interval) -or [double]::IsInfinity($interval) -or $interval -lt 1 -or $interval -gt 60000 -or [Math]::Floor($interval) -ne $interval) { throw 'Invalid NEW proactive vision/interval; no GS unit conversion is implied.' }
@@ -484,9 +499,9 @@ if ($FieldProactive) {
     $envelope = [IO.File]::ReadAllText($proactiveMarker) | ConvertFrom-Json
     $envelopeProfile = $envelope.PSObject.Properties['profile']
     $envelopeConfig = $envelope.PSObject.Properties['configuration']
-    if ($null -eq $envelopeProfile -or $envelopeProfile.Value -cne 'NEW-map93-owner-proactive-fresh-v1' -or $null -eq $envelopeConfig) { throw 'Client SaveDirectory is not the enabled NEW proactive root; use the same Server directory.' }
+    if ($null -eq $envelopeProfile -or $envelopeProfile.Value -cne $proactiveConfig.profile -or $null -eq $envelopeConfig) { throw 'Client SaveDirectory is not the enabled NEW proactive root; use the same Server directory.' }
     $ownedProactive = $envelopeConfig.Value | ConvertFrom-Json
-    if ($ownedProactive.vision -ne $vision -or $ownedProactive.intervalMilliseconds -ne $interval -or -not $ownedProactive.enabled -or $ownedProactive.mapId -ne 93 -or $ownedProactive.prototypeId -ne 2009) { throw 'Client configuration differs from the Server-owned fresh profile. Nothing was rewritten.' }
+    if ($ownedProactive.profile -cne $proactiveConfig.profile -or $ownedProactive.version -ne 1 -or $ownedProactive.vision -ne $vision -or $ownedProactive.intervalMilliseconds -ne $interval -or -not $ownedProactive.enabled -or $ownedProactive.mapId -ne 93 -or $ownedProactive.prototypeId -ne 2009) { throw 'Client configuration differs from the Server-owned fresh profile. Nothing was rewritten.' }
 }
 # No server-only proactive CLI is forwarded to Godot; existing V4/health RPCs remain unchanged.
 if (-not (Test-Path -LiteralPath $token -PathType Leaf)) { throw 'Start the matching NEW configured-world server first. Never point this at an old save.' }

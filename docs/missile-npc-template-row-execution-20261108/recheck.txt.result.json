@@ -1,0 +1,17 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 2.76,
+  "peak_group_rss_kib": 289948,
+  "peak_process_rss_kib": 146240,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/MissileNpcTemplateRow/MissileNpcTemplateRow.csproj",
+    "-c",
+    "Release",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false"
+  ]
+}

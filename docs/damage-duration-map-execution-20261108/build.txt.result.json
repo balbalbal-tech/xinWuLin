@@ -1,0 +1,17 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.01,
+  "peak_group_rss_kib": 310484,
+  "peak_process_rss_kib": 160836,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/DamageDurationMap/DamageDurationMap.csproj",
+    "-c",
+    "Release",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false"
+  ]
+}

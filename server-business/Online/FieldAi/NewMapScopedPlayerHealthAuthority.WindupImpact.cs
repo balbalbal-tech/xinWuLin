@@ -26,7 +26,7 @@ internal sealed partial class NewMapScopedPlayerHealthAuthority
                 bool ok=controller.TryBeginWindup(permit,(context,selected)=>
                 {
                     var rule=selected.Rule.Attack!;var source=selected.Source.Attack!;
-                    result=new(NewMapScopedFieldPolicySet.Profile,context,source.DisplaySpellId,source.SourceLevelRecordId,source.AnimationKey,rule.WindupMilliseconds,rule.RecoveryMilliseconds,rule.CooldownMilliseconds);
+                    result=new(NewMapScopedFieldPolicySet.Profile,context,source.DisplaySpellId,source.SourceLevelRecordId,source.AnimationKey,rule.WindupMilliseconds,rule.RecoveryMilliseconds,context.ConsumedCooldownMilliseconds??rule.CooldownMilliseconds);
                 },out intent);
                 cue=result;return ok&&result is not null;
             }
@@ -53,7 +53,7 @@ internal sealed partial class NewMapScopedPlayerHealthAuthority
                     NewConfiguredMapOwnedPlayerHealthProtocol.Validate(after);
                     var rule=selected.Rule.Attack!;var source=selected.Source.Attack!;
                     // Internal contact correlation only: the Session publishes cue at start, never at impact.
-                    var cue=new NewFieldMonsterSkillCue(NewMapScopedFieldPolicySet.Profile,context,source.DisplaySpellId,source.SourceLevelRecordId,source.AnimationKey,rule.WindupMilliseconds,rule.RecoveryMilliseconds,rule.CooldownMilliseconds);
+                    var cue=new NewFieldMonsterSkillCue(NewMapScopedFieldPolicySet.Profile,context,source.DisplaySpellId,source.SourceLevelRecordId,source.AnimationKey,rule.WindupMilliseconds,rule.RecoveryMilliseconds,context.ConsumedCooldownMilliseconds??rule.CooldownMilliseconds);
                     state=after;result=new(before,after,cue);
                 });
                 contact=result;return hit&&result is not null;

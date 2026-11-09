@@ -1,0 +1,26 @@
+  6a1c27:	c1 f8 14             	sar    eax,0x14
+  6a1c2a:	25 ff 03 00 00       	and    eax,0x3ff
+  6a1c2f:	3b 85 4c ff ff ff    	cmp    eax,DWORD PTR [rbp-0xb4]
+  6a1c35:	74 0a                	je     6a1c41 <_ZN10KMissleSetD1Ev@@Base+0xc94f>
+  6a1c37:	b8 00 00 00 00       	mov    eax,0x0
+  6a1c3c:	e9 b8 0b 00 00       	jmp    6a27f9 <_ZN10KMissleSetD1Ev@@Base+0xd507>
+  6a1c41:	48 8b 05 80 c8 7e 01 	mov    rax,QWORD PTR [rip+0x17ec880]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>
+  6a1c48:	8b 58 1c             	mov    ebx,DWORD PTR [rax+0x1c]
+  6a1c4b:	48 8b 85 38 fe ff ff 	mov    rax,QWORD PTR [rbp-0x1c8]
+  6a1c52:	48 89 c7             	mov    rdi,rax
+  6a1c55:	e8 84 f8 00 00       	call   6b14de <_ZN6KSkill20SprintEffectCallbackEiibiii@@Base+0x76fc>
+  6a1c5a:	39 c3                	cmp    ebx,eax
+  6a1c5c:	0f 9f c0             	setg   al
+  6a1c5f:	84 c0                	test   al,al
+  6a1c61:	74 0a                	je     6a1c6d <_ZN10KMissleSetD1Ev@@Base+0xc97b>
+  6a1c63:	b8 00 00 00 00       	mov    eax,0x0
+  6a1c68:	e9 8c 0b 00 00       	jmp    6a27f9 <_ZN10KMissleSetD1Ev@@Base+0xd507>
+  6a1c6d:	48 8b 85 98 fd ff ff 	mov    rax,QWORD PTR [rbp-0x268]
+  6a1c74:	48 89 85 50 ff ff ff 	mov    QWORD PTR [rbp-0xb0],rax
+  6a1c7b:	8b 85 90 fd ff ff    	mov    eax,DWORD PTR [rbp-0x270]
+  6a1c81:	89 85 58 ff ff ff    	mov    DWORD PTR [rbp-0xa8],eax
+  6a1c87:	8b 85 58 ff ff ff    	mov    eax,DWORD PTR [rbp-0xa8]
+  6a1c8d:	89 85 5c ff ff ff    	mov    DWORD PTR [rbp-0xa4],eax
+  6a1c93:	48 83 bd 40 fe ff ff 	cmp    QWORD PTR [rbp-0x1c0],0x0
+  6a1c9a:	00
+  6a1c9b:	74 1a                	je     6a1cb7 <_ZN10KMissleSetD1Ev@@Base+0xc9c5>

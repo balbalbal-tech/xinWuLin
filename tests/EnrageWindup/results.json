@@ -1,0 +1,74 @@
+{
+  "base": "5cc66a66ecd411fbef6e98c1f87b35c73e9ae663",
+  "source_sha256": {
+    "scripts/Start-ConfiguredWorld.ps1": "26324d1c1f4b07d10274c37c73bb393dbe4f635bc5152be7feb6d7233dc02858",
+    "server-business/Online/FieldAi/NewFieldAiController.cs": "8ad61f94c87d81b9676acd9e853f0aaed2e6b13f4676a99c1a92ae588930ea0e",
+    "server-business/Online/FieldAi/NewFieldProactiveConfiguration.cs": "f6a132b3600ebf84530278a7bfad08370224787d562a49aea2c4eecdd4916b1f",
+    "server-business/Online/FieldAi/NewMapScopedFieldAiController.Proactive.cs": "7d576bcdd9d18ea3272b1f26aa141b08733b5e0ffb3d55afa11606adca416230",
+    "server-business/Online/FieldAi/NewMapScopedFieldAiController.cs": "c42ec90b66625ee69936ce2e897f25943552033711b9d016eef33b20a80c80f7",
+    "server-business/Online/FieldAi/NewMapScopedFieldSkillDispatch.cs": "a3a25f976f0308b30bdc86c413cba3f979e62c97cf779ef24ebd037b78272b44",
+    "server-business/Online/FieldAi/NewMapScopedPlayerHealthAuthority.WindupImpact.cs": "13782a1aa5dc47fa1f8ff04cb8529171d6b6a844e78935847dc0634f3868b744",
+    "server-business/Online/FieldAi/NewMapScopedPlayerHealthAuthority.cs": "a9247b954942311bbcf642dbac72e88aee2994e5e60888447ec3afc4dc6d3b57",
+    "tests/WindupPresentationIntegration/Program.cs": "84eb3918cdd4b54544294cdb979561e94b9d704e34de909cd4ff503d0e42e428",
+    "config/new-configured-world/field-proactive-interrupt-enrage.new.v1.json": "293adc37c08c4f968d5e03743ebd51c3e6ddc4133fc3b9754b7d39933094f2d0"
+  },
+  "test_sha256": {
+    "tests/WindupPresentationIntegration/EnrageCoreProbe.cs": "c39429b51be1111596360ad8718eb8e54443e891490cb8936c907299f444a406",
+    "tests/WindupPresentationIntegration/EnrageTcpProbe.cs": "5a860efa6e6e83a6da43cd37ac5ca30ce3aed2402f14c1355d29a5328ad226d9",
+    "tests/WindupPresentationIntegration/EnrageProfileProbe.cs": "72e6339a168a0bcb64b82e673d7cc9ff90bdf9024198bf437ac674edde661b4d"
+  },
+  "logs": {
+    "config-01.log": "9488e4baafbac1dac36fc03ddb7c5734e2c7c0edc977c9961c71c095278807e3",
+    "core-01.log": "ff2e4de15ef98fa1a742fe4ab4785866bb2bf8f734d47eb79bca5986d4274c23",
+    "tcp-01.log": "dcf920e54152ae62d5ef126f450c4e78eec51e465a4160f8f7e8e5c36d552a40"
+  },
+  "guards": {
+    "tcp-01.log.result.json": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 27.59,
+      "peak_group_rss_kib": 579536,
+      "peak_process_rss_kib": 423596,
+      "command": [
+        "python",
+        "tests/EnrageWindup/budget_run.py",
+        "bash",
+        "tests/EnrageWindup/run-tcp.sh"
+      ]
+    },
+    "core-01.log.result.json": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 7.28,
+      "peak_group_rss_kib": 578144,
+      "peak_process_rss_kib": 420872,
+      "command": [
+        "python",
+        "tests/EnrageWindup/budget_run.py",
+        "bash",
+        "tests/EnrageWindup/run-core.sh"
+      ]
+    },
+    "config-01.log.result.json": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 5.78,
+      "peak_group_rss_kib": 580092,
+      "peak_process_rss_kib": 423856,
+      "command": [
+        "python",
+        "tests/EnrageWindup/budget_run.py",
+        "bash",
+        "tests/EnrageWindup/run-config.sh"
+      ]
+    }
+  },
+  "final_output_sha256": {
+    "tests/WindupPresentationIntegration/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.runtimeconfig.json": "97c9700542b659150b230c3578b29530fd76ab01ec66a92cd16945e0245713df",
+    "tests/WindupPresentationIntegration/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.pdb": "4804f8a0b0bd88a76c0689dd4d67513e499d9d953fedc4bd0d1230916a7904c1",
+    "tests/WindupPresentationIntegration/bin/Release/net8.0/Jianxia2.BusinessHost.Tests": "e86773594a6394cc61a86d0f4a63a95d4d985693134ba7fa66239cae4172223b",
+    "tests/WindupPresentationIntegration/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.deps.json": "98052d974a6294d154acabdd9a02204718f98838f502d4168341da414890ab6f",
+    "tests/WindupPresentationIntegration/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll": "a6173b7e5a4944394df524b691a18940e89224137fb8b396eb2a59844f46c345"
+  },
+  "scope": "Core clock-controlled boundary, real loopback TCP, config matrices separate; not Main/TLS/Actor"
+}

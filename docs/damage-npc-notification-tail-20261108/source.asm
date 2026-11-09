@@ -1,0 +1,219 @@
+  64a2db:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  64a2df:	48 05 c0 01 00 00    	add    rax,0x1c0
+  64a2e5:	be 01 00 00 00       	mov    esi,0x1
+  64a2ea:	48 89 c7             	mov    rdi,rax
+  64a2ed:	e8 48 a5 e8 ff       	call   4d483a
+  64a2f2:	3d 10 27 00 00       	cmp    eax,0x2710
+  64a2f7:	0f 9f c0             	setg   al
+  64a2fa:	84 c0                	test   al,al
+  64a2fc:	74 69                	je     64a367
+  64a2fe:	44 8b 65 c9          	mov    r12d,DWORD PTR [rbp-0x37]
+  64a302:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  64a306:	48 05 c0 01 00 00    	add    rax,0x1c0
+  64a30c:	be 02 00 00 00       	mov    esi,0x2
+  64a311:	48 89 c7             	mov    rdi,rax
+  64a314:	e8 21 a5 e8 ff       	call   4d483a
+  64a319:	89 c3                	mov    ebx,eax
+  64a31b:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  64a31f:	48 05 c0 01 00 00    	add    rax,0x1c0
+  64a325:	be 01 00 00 00       	mov    esi,0x1
+  64a32a:	48 89 c7             	mov    rdi,rax
+  64a32d:	e8 08 a5 e8 ff       	call   4d483a
+  64a332:	89 c1                	mov    ecx,eax
+  64a334:	ba 1f 85 eb 51       	mov    edx,0x51eb851f
+  64a339:	89 c8                	mov    eax,ecx
+  64a33b:	f7 ea                	imul   edx
+  64a33d:	c1 fa 05             	sar    edx,0x5
+  64a340:	89 c8                	mov    eax,ecx
+  64a342:	c1 f8 1f             	sar    eax,0x1f
+  64a345:	89 d1                	mov    ecx,edx
+  64a347:	29 c1                	sub    ecx,eax
+  64a349:	89 4d 98             	mov    DWORD PTR [rbp-0x68],ecx
+  64a34c:	89 da                	mov    edx,ebx
+  64a34e:	89 d0                	mov    eax,edx
+  64a350:	c1 fa 1f             	sar    edx,0x1f
+  64a353:	f7 7d 98             	idiv   DWORD PTR [rbp-0x68]
+  64a356:	25 ff 00 00 00       	and    eax,0xff
+  64a35b:	c1 e0 10             	shl    eax,0x10
+  64a35e:	41 8d 04 04          	lea    eax,[r12+rax*1]
+  64a362:	89 45 c9             	mov    DWORD PTR [rbp-0x37],eax
+  64a365:	eb 75                	jmp    64a3dc
+  64a367:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  64a36b:	48 05 c0 01 00 00    	add    rax,0x1c0
+  64a371:	be 01 00 00 00       	mov    esi,0x1
+  64a376:	48 89 c7             	mov    rdi,rax
+  64a379:	e8 bc a4 e8 ff       	call   4d483a
+  64a37e:	85 c0                	test   eax,eax
+  64a380:	0f 9f c0             	setg   al
+  64a383:	84 c0                	test   al,al
+  64a385:	74 55                	je     64a3dc
+  64a387:	44 8b 65 c9          	mov    r12d,DWORD PTR [rbp-0x37]
+  64a38b:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  64a38f:	48 05 c0 01 00 00    	add    rax,0x1c0
+  64a395:	be 02 00 00 00       	mov    esi,0x2
+  64a39a:	48 89 c7             	mov    rdi,rax
+  64a39d:	e8 98 a4 e8 ff       	call   4d483a
+  64a3a2:	6b d8 64             	imul   ebx,eax,0x64
+  64a3a5:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  64a3a9:	48 05 c0 01 00 00    	add    rax,0x1c0
+  64a3af:	be 01 00 00 00       	mov    esi,0x1
+  64a3b4:	48 89 c7             	mov    rdi,rax
+  64a3b7:	e8 7e a4 e8 ff       	call   4d483a
+  64a3bc:	89 45 9c             	mov    DWORD PTR [rbp-0x64],eax
+  64a3bf:	89 da                	mov    edx,ebx
+  64a3c1:	89 d0                	mov    eax,edx
+  64a3c3:	c1 fa 1f             	sar    edx,0x1f
+  64a3c6:	f7 7d 9c             	idiv   DWORD PTR [rbp-0x64]
+  64a3c9:	89 c1                	mov    ecx,eax
+  64a3cb:	89 c8                	mov    eax,ecx
+  64a3cd:	25 ff 00 00 00       	and    eax,0xff
+  64a3d2:	c1 e0 10             	shl    eax,0x10
+  64a3d5:	41 8d 04 04          	lea    eax,[r12+rax*1]
+  64a3d9:	89 45 c9             	mov    DWORD PTR [rbp-0x37],eax
+  64a3dc:	8b 55 c9             	mov    edx,DWORD PTR [rbp-0x37]
+  64a3df:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  64a3e3:	0f b6 80 94 00 00 00 	movzx  eax,BYTE PTR [rax+0x94]
+  64a3ea:	0f be c0             	movsx  eax,al
+  64a3ed:	83 e0 3f             	and    eax,0x3f
+  64a3f0:	c1 e0 18             	shl    eax,0x18
+  64a3f3:	8d 04 02             	lea    eax,[rdx+rax*1]
+  64a3f6:	89 45 c9             	mov    DWORD PTR [rbp-0x37],eax
+  64a3f9:	8b 5d c9             	mov    ebx,DWORD PTR [rbp-0x37]
+  64a3fc:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  64a400:	be 10 00 00 00       	mov    esi,0x10
+  64a405:	48 89 c7             	mov    rdi,rax
+  64a408:	e8 d5 a4 e8 ff       	call   4d48e2
+  64a40d:	85 c0                	test   eax,eax
+  64a40f:	74 07                	je     64a418
+  64a411:	b8 00 00 00 40       	mov    eax,0x40000000
+  64a416:	eb 05                	jmp    64a41d
+  64a418:	b8 00 00 00 00       	mov    eax,0x0
+  64a41d:	8d 04 03             	lea    eax,[rbx+rax*1]
+  64a420:	89 45 c9             	mov    DWORD PTR [rbp-0x37],eax
+  64a423:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  64a427:	be 10 00 00 00       	mov    esi,0x10
+  64a42c:	48 89 c7             	mov    rdi,rax
+  64a42f:	e8 ae a4 e8 ff       	call   4d48e2
+  64a434:	85 c0                	test   eax,eax
+  64a436:	0f 95 c0             	setne  al
+  64a439:	84 c0                	test   al,al
+  64a43b:	74 16                	je     64a453
+  64a43d:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  64a441:	ba 00 00 00 00       	mov    edx,0x0
+  64a446:	be 10 00 00 00       	mov    esi,0x10
+  64a44b:	48 89 c7             	mov    rdi,rax
+  64a44e:	e8 45 ef f5 ff       	call   5a9398
+  64a453:	66 c7 45 cd 00 00    	mov    WORD PTR [rbp-0x33],0x0
+  64a459:	0f b7 5d cd          	movzx  ebx,WORD PTR [rbp-0x33]
+  64a45d:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  64a461:	48 05 c0 01 00 00    	add    rax,0x1c0
+  64a467:	be 9b 00 00 00       	mov    esi,0x9b
+  64a46c:	48 89 c7             	mov    rdi,rax
+  64a46f:	e8 c6 a3 e8 ff       	call   4d483a
+  64a474:	83 e0 07             	and    eax,0x7
+  64a477:	8d 04 03             	lea    eax,[rbx+rax*1]
+  64a47a:	66 89 45 cd          	mov    WORD PTR [rbp-0x33],ax
+  64a47e:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  64a482:	be 05 00 00 00       	mov    esi,0x5
+  64a487:	48 89 c7             	mov    rdi,rax
+  64a48a:	e8 77 a4 e8 ff       	call   4d4906
+  64a48f:	85 c0                	test   eax,eax
+  64a491:	75 1c                	jne    64a4af
+  64a493:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  64a497:	be 06 00 00 00       	mov    esi,0x6
+  64a49c:	48 89 c7             	mov    rdi,rax
+  64a49f:	e8 62 a4 e8 ff       	call   4d4906
+  64a4a4:	85 c0                	test   eax,eax
+  64a4a6:	75 07                	jne    64a4af
+  64a4a8:	b8 01 00 00 00       	mov    eax,0x1
+  64a4ad:	eb 05                	jmp    64a4b4
+  64a4af:	b8 00 00 00 00       	mov    eax,0x0
+  64a4b4:	84 c0                	test   al,al
+  64a4b6:	74 0b                	je     64a4c3
+  64a4b8:	0f b7 45 cd          	movzx  eax,WORD PTR [rbp-0x33]
+  64a4bc:	83 c0 10             	add    eax,0x10
+  64a4bf:	66 89 45 cd          	mov    WORD PTR [rbp-0x33],ax
+  64a4c3:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  64a4c7:	be 00 80 00 00       	mov    esi,0x8000
+  64a4cc:	48 89 c7             	mov    rdi,rax
+  64a4cf:	e8 0e a4 e8 ff       	call   4d48e2
+  64a4d4:	85 c0                	test   eax,eax
+  64a4d6:	0f 95 c0             	setne  al
+  64a4d9:	84 c0                	test   al,al
+  64a4db:	74 29                	je     64a506
+  64a4dd:	0f b7 45 cd          	movzx  eax,WORD PTR [rbp-0x33]
+  64a4e1:	66 05 00 20          	add    ax,0x2000
+  64a4e5:	66 89 45 cd          	mov    WORD PTR [rbp-0x33],ax
+  64a4e9:	0f b7 55 cd          	movzx  edx,WORD PTR [rbp-0x33]
+  64a4ed:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  64a4f1:	8b 80 3c 13 00 00    	mov    eax,DWORD PTR [rax+0x133c]
+  64a4f7:	83 e0 0f             	and    eax,0xf
+  64a4fa:	c1 e0 08             	shl    eax,0x8
+  64a4fd:	8d 04 02             	lea    eax,[rdx+rax*1]
+  64a500:	66 89 45 cd          	mov    WORD PTR [rbp-0x33],ax
+  64a504:	eb 29                	jmp    64a52f
+  64a506:	0f b7 45 cd          	movzx  eax,WORD PTR [rbp-0x33]
+  64a50a:	66 05 00 10          	add    ax,0x1000
+  64a50e:	66 89 45 cd          	mov    WORD PTR [rbp-0x33],ax
+  64a512:	0f b7 5d cd          	movzx  ebx,WORD PTR [rbp-0x33]
+  64a516:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  64a51a:	48 89 c7             	mov    rdi,rax
+  64a51d:	e8 d6 36 f8 ff       	call   5cdbf8
+  64a522:	83 e0 0f             	and    eax,0xf
+  64a525:	c1 e0 08             	shl    eax,0x8
+  64a528:	8d 04 03             	lea    eax,[rbx+rax*1]
+  64a52b:	66 89 45 cd          	mov    WORD PTR [rbp-0x33],ax
+  64a52f:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  64a533:	be 00 00 20 00       	mov    esi,0x200000
+  64a538:	48 89 c7             	mov    rdi,rax
+  64a53b:	e8 a2 a3 e8 ff       	call   4d48e2
+  64a540:	85 c0                	test   eax,eax
+  64a542:	0f 95 c0             	setne  al
+  64a545:	84 c0                	test   al,al
+  64a547:	74 0b                	je     64a554
+  64a549:	0f b7 45 cd          	movzx  eax,WORD PTR [rbp-0x33]
+  64a54d:	83 c0 40             	add    eax,0x40
+  64a550:	66 89 45 cd          	mov    WORD PTR [rbp-0x33],ax
+  64a554:	48 83 7d e0 00       	cmp    QWORD PTR [rbp-0x20],0x0
+  64a559:	74 1c                	je     64a577
+  64a55b:	48 8b 45 e0          	mov    rax,QWORD PTR [rbp-0x20]
+  64a55f:	be 04 00 00 00       	mov    esi,0x4
+  64a564:	48 89 c7             	mov    rdi,rax
+  64a567:	e8 4c a4 e8 ff       	call   4d49b8
+  64a56c:	85 c0                	test   eax,eax
+  64a56e:	74 07                	je     64a577
+  64a570:	b8 01 00 00 00       	mov    eax,0x1
+  64a575:	eb 05                	jmp    64a57c
+  64a577:	b8 00 00 00 00       	mov    eax,0x0
+  64a57c:	84 c0                	test   al,al
+  64a57e:	74 0b                	je     64a58b
+  64a580:	0f b7 45 cd          	movzx  eax,WORD PTR [rbp-0x33]
+  64a584:	83 c0 08             	add    eax,0x8
+  64a587:	66 89 45 cd          	mov    WORD PTR [rbp-0x33],ax
+  64a58b:	66 c7 45 cf 00 00    	mov    WORD PTR [rbp-0x31],0x0
+  64a591:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  64a595:	48 05 c0 01 00 00    	add    rax,0x1c0
+  64a59b:	be c1 00 00 00       	mov    esi,0xc1
+  64a5a0:	48 89 c7             	mov    rdi,rax
+  64a5a3:	e8 92 a2 e8 ff       	call   4d483a
+  64a5a8:	89 45 ec             	mov    DWORD PTR [rbp-0x14],eax
+  64a5ab:	8b 45 ec             	mov    eax,DWORD PTR [rbp-0x14]
+  64a5ae:	83 e0 02             	and    eax,0x2
+  64a5b1:	85 c0                	test   eax,eax
+  64a5b3:	74 0b                	je     64a5c0
+  64a5b5:	0f b7 45 cf          	movzx  eax,WORD PTR [rbp-0x31]
+  64a5b9:	83 c8 01             	or     eax,0x1
+  64a5bc:	66 89 45 cf          	mov    WORD PTR [rbp-0x31],ax
+  64a5c0:	8b 45 ec             	mov    eax,DWORD PTR [rbp-0x14]
+  64a5c3:	25 00 40 00 00       	and    eax,0x4000
+  64a5c8:	85 c0                	test   eax,eax
+  64a5ca:	74 1d                	je     64a5e9
+  64a5cc:	0f b7 45 cf          	movzx  eax,WORD PTR [rbp-0x31]
+  64a5d0:	89 c3                	mov    ebx,eax
+  64a5d2:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  64a5d6:	48 89 c7             	mov    rdi,rax
+  64a5d9:	e8 46 67 f8 ff       	call   5d0d24
+  64a5de:	83 e0 0f             	and    eax,0xf
+  64a5e1:	01 c0                	add    eax,eax
+  64a5e3:	09 d8                	or     eax,ebx
+  64a5e5:	66 89 45 cf          	mov    WORD PTR [rbp-0x31],ax

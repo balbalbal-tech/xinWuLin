@@ -1,0 +1,25 @@
+{
+  "boundaries": "aiScriptId is an identifier, not an executed script; OutCombatRevive is distinct from spawn Respawn; no attack, chase, cooldown or respawn policy changes.",
+  "entityId": 100013634,
+  "kind": "source-declarations-only-not-runtime",
+  "mapId": 3,
+  "prototype": {
+    "binaryPrototypeRowSha256": "76f57d01404e24fada14fdb13d315d0c962dd6419311642575918efc530f8a7f",
+    "canonicalDecodedPrototypeSha256": "a2f61e9edf20e983e299629220ed84ec17c9f8fbc24c219edbceedbaa7ec921a",
+    "declarations": {
+      "aiScriptId": 457,
+      "combatRadius": 12.0,
+      "maxRespawnTime": 2000,
+      "minRespawnTime": 2000,
+      "senseRadius": 0.0,
+      "speedRun": 1.0,
+      "speedWalk": 0.5
+    },
+    "prototypeId": 1183,
+    "sourceOutCombatRevive": true
+  },
+  "runtimeEnabled": false,
+  "spawnId": 13634,
+  "spawnRespawn": true,
+  "units": "No conversion inferred for source radius, speed or respawn-time fields."
+}

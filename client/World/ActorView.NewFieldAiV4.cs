@@ -14,7 +14,7 @@ public partial class ActorView
   var choice=NewConfiguredPresentationPolicy.Resolve(actualSource);
   if(!AllowsConfiguredFieldModel(actualSource,choice,expected.PresentationKind)&&
      !AllowsConfiguredStaticFieldPose(actualSource,choice,expected.PresentationKind,expected.MotionKind,expected.Attack is null,expected.SourceX,expected.SourceZ))return false;
-  if(_fieldV4Scope!=scope||_fieldV4Generation!=pose.Generation)CancelNewFieldAiV4Presentation();if(_fieldV4Scope==scope&&_fieldV4Generation==pose.Generation&&pose.PoseRevision<_fieldV4PoseRevision)return false;if(_fieldV4RememberedScope!=scope){_fieldV4Cue=0;_fieldV4RememberedScope=scope;}
+  if(_fieldV4Scope!=scope||_fieldV4Generation!=pose.Generation)CancelNewFieldAiV4Presentation(!OwnsNewFieldWindupScope(scope,pose.Generation));if(_fieldV4Scope==scope&&_fieldV4Generation==pose.Generation&&pose.PoseRevision<_fieldV4PoseRevision)return false;if(_fieldV4RememberedScope!=scope){_fieldV4Cue=0;_fieldV4RememberedScope=scope;}
   _fieldV4Scope=scope;_fieldV4Source=expected;_fieldV4Generation=pose.Generation;_fieldV4TargetRevision=pose.TargetRevision;_fieldV4PoseRevision=pose.PoseRevision;
   if(pose.Moving||Position!=renderedPosition)WakeConfiguredIdleAnimation();if(pose.Moving)FacePoint(renderedPosition);UpdateState(renderedPosition,pose.Moving,false,snap:true);
   SetMeta("new_field_v4_source_model",actualSource.ModelId);SetMeta("new_field_v4_motion",expected.MotionKind);SetMeta("new_field_v4_source_attack",expected.Attack?.OriginalConvertedAttack??"None");SetMeta("new_field_v4_presentation",expected.PresentationKind);return true;
@@ -34,7 +34,7 @@ public partial class ActorView
   SetMeta("new_field_v4_display_animation",HasConfiguredRetainedBody()?ConfiguredRetainedRoleSource("attack"):"act_274");SetMeta("new_field_v4_local_model",ModelPath);SetMeta("new_field_v4_presentation",source.PresentationKind);SetMeta("new_field_v4_health_mutation",false);return true;
  }
  internal void ReconcileNewFieldAiV4Health(NewFieldMapScopedScope scope,long generation,long revision,bool alive)
- {if(_fieldV4Scope is not null&&(_fieldV4Scope!=scope||_fieldV4Generation!=generation||_fieldV4TargetRevision!=revision||!alive))CancelNewFieldAiV4Presentation();}
- internal void CancelNewFieldAiV4Presentation()
- {if(_fieldV4AttackClip.Length>0&&_anim is not null&&GodotObject.IsInstanceValid(_anim)&&_anim.CurrentAnimation==_fieldV4AttackClip){WakeConfiguredIdleAnimation();_anim.Stop();_actionTime=Dead?999:0;_playing="";if(!Dead)Play(_moving?"run":"idle");}if(_fieldV4Scope is not null)UpdateState(Position,false,Dead,snap:true);_fieldV4Scope=null;_fieldV4Source=null;_fieldV4Generation=_fieldV4TargetRevision=_fieldV4PoseRevision=0;_fieldV4AttackClip="";}
+ {if(_fieldV4Scope is not null&&(_fieldV4Scope!=scope||_fieldV4Generation!=generation||_fieldV4TargetRevision!=revision||!alive))CancelNewFieldAiV4Presentation(!alive||!OwnsNewFieldWindupScope(scope,generation));}
+ internal void CancelNewFieldAiV4Presentation(bool retireWindup=true)
+ {HideNewWindupProgress();if(retireWindup){_windupVisual=null;_windupNeedsFresh=false;_windupTime=-1;}else _windupNeedsFresh=true;if(_fieldV4AttackClip.Length>0&&_anim is not null&&GodotObject.IsInstanceValid(_anim)&&_anim.CurrentAnimation==_fieldV4AttackClip){WakeConfiguredIdleAnimation();_anim.Stop();_actionTime=Dead?999:0;_playing="";if(!Dead)Play(_moving?"run":"idle");}if(_fieldV4Scope is not null)UpdateState(Position,false,Dead,snap:true);_fieldV4Scope=null;_fieldV4Source=null;_fieldV4Generation=_fieldV4TargetRevision=_fieldV4PoseRevision=0;_fieldV4AttackClip="";}
 }

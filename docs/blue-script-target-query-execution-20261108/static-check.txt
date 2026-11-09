@@ -1,0 +1,14 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "start": "0x9de8f2",
+  "endExclusive": "0x9de9bf",
+  "bytes": 205,
+  "bodySha256": "f4a466498adb809c2ac0af1006f14444a241bdc36108c21a40414d689343bdae",
+  "calls": 6,
+  "originalExecuted": false
+}
+Traceback (most recent call last):
+  File "/workspace/scratch/82170c2f696a/npc-skill-slot-audit-publication-20261108/docs/blue-script-target-query-execution-20261108/verify.py", line 25, in <module>
+    assert read_va(0x1467656,16)==b'GetWhoHitNpcMost\x00' # actual length checked below
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

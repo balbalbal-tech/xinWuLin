@@ -1,0 +1,1494 @@
+{
+  "status": "PASS",
+  "checks": 46019,
+  "rows": 4952,
+  "nonpositiveRows": 1826,
+  "successWitnesses": 5682,
+  "fallbackWitnesses": 1469,
+  "distinctSelectedSlots": 5682,
+  "selectedOverMaximumSlots": 6,
+  "selectedMissingOrOverMaximumSlots": 25,
+  "witnessLookupDispositions": {
+    "CacheLookupBoundary": 7121,
+    "ReturnNullAboveManagerMaximum": 8,
+    "ReturnNullNonPositiveIndex": 22
+  },
+  "diagnostics": [
+    {
+      "line": 3098,
+      "name": "\u6606\u4ED1\u5251\u5C0A\u9996\u5EA7",
+      "slot": 1,
+      "id": 2063,
+      "level": 7,
+      "weights": [
+        60,
+        20,
+        0,
+        20
+      ],
+      "total": 100,
+      "explicitEaxWitness": [
+        0
+      ],
+      "selection": "FirstStrictSuccess",
+      "lookup": "ReturnNullAboveManagerMaximum",
+      "sourcePc": 7079130
+    },
+    {
+      "line": 3578,
+      "name": "\u7EDD\u4E16\u5251\u9B54",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weights": [
+        100,
+        100,
+        0,
+        0
+      ],
+      "total": 200,
+      "explicitEaxWitness": [
+        100,
+        0
+      ],
+      "selection": "FirstStrictSuccess",
+      "lookup": "ReturnNullAboveManagerMaximum",
+      "sourcePc": 7079130
+    },
+    {
+      "line": 4062,
+      "name": "\u5B8B\u57CE\u9632\u5B88\u536B",
+      "slot": 1,
+      "id": 3034,
+      "level": 2,
+      "weights": [
+        100,
+        0,
+        0,
+        0
+      ],
+      "total": 100,
+      "explicitEaxWitness": [
+        0
+      ],
+      "selection": "FirstStrictSuccess",
+      "lookup": "ReturnNullNonPositiveIndex",
+      "sourcePc": 7079065
+    },
+    {
+      "line": 4063,
+      "name": "\u8FBD\u57CE\u9632\u5B88\u536B",
+      "slot": 1,
+      "id": 3034,
+      "level": 2,
+      "weights": [
+        100,
+        0,
+        0,
+        0
+      ],
+      "total": 100,
+      "explicitEaxWitness": [
+        0
+      ],
+      "selection": "FirstStrictSuccess",
+      "lookup": "ReturnNullNonPositiveIndex",
+      "sourcePc": 7079065
+    },
+    {
+      "line": 4588,
+      "name": "\u4FDD\u536B\u5B8B\u5143\u5E05",
+      "slot": 2,
+      "id": 2996,
+      "level": 10,
+      "weights": [
+        70,
+        15,
+        15,
+        0
+      ],
+      "total": 100,
+      "explicitEaxWitness": [
+        70,
+        0
+      ],
+      "selection": "FirstStrictSuccess",
+      "lookup": "ReturnNullNonPositiveIndex",
+      "sourcePc": 7079065
+    },
+    {
+      "line": 4588,
+      "name": "\u4FDD\u536B\u5B8B\u5143\u5E05",
+      "slot": 3,
+      "id": 2997,
+      "level": 10,
+      "weights": [
+        70,
+        15,
+        15,
+        0
+      ],
+      "total": 100,
+      "explicitEaxWitness": [
+        70,
+        15,
+        0
+      ],
+      "selection": "FirstStrictSuccess",
+      "lookup": "ReturnNullNonPositiveIndex",
+      "sourcePc": 7079065
+    },
+    {
+      "line": 4589,
+      "name": "\u4FDD\u536B\u8FBD\u5143\u5E05",
+      "slot": 2,
+      "id": 2996,
+      "level": 10,
+      "weights": [
+        70,
+        15,
+        15,
+        0
+      ],
+      "total": 100,
+      "explicitEaxWitness": [
+        70,
+        0
+      ],
+      "selection": "FirstStrictSuccess",
+      "lookup": "ReturnNullNonPositiveIndex",
+      "sourcePc": 7079065
+    },
+    {
+      "line": 4589,
+      "name": "\u4FDD\u536B\u8FBD\u5143\u5E05",
+      "slot": 3,
+      "id": 2997,
+      "level": 10,
+      "weights": [
+        70,
+        15,
+        15,
+        0
+      ],
+      "total": 100,
+      "explicitEaxWitness": [
+        70,
+        15,
+        0
+      ],
+      "selection": "FirstStrictSuccess",
+      "lookup": "ReturnNullNonPositiveIndex",
+      "sourcePc": 7079065
+    },
+    {
+      "line": 4590,
+      "name": "\u4FDD\u536B\u5B8B\u5143\u5E05\u65B0",
+      "slot": 2,
+      "id": 2996,
+      "level": 10,
+      "weights": [
+        70,
+        15,
+        15,
+        0
+      ],
+      "total": 100,
+      "explicitEaxWitness": [
+        70,
+        0
+      ],
+      "selection": "FirstStrictSuccess",
+      "lookup": "ReturnNullNonPositiveIndex",
+      "sourcePc": 7079065
+    },
+    {
+      "line": 4590,
+      "name": "\u4FDD\u536B\u5B8B\u5143\u5E05\u65B0",
+      "slot": 3,
+      "id": 2997,
+      "level": 10,
+      "weights": [
+        70,
+        15,
+        15,
+        0
+      ],
+      "total": 100,
+      "explicitEaxWitness": [
+        70,
+        15,
+        0
+      ],
+      "selection": "FirstStrictSuccess",
+      "lookup": "ReturnNullNonPositiveIndex",
+      "sourcePc": 7079065
+    },
+    {
+      "line": 4591,
+      "name": "\u4FDD\u536B\u8FBD\u5143\u5E05\u65B0",
+      "slot": 2,
+      "id": 2996,
+      "level": 10,
+      "weights": [
+        70,
+        15,
+        15,
+        0
+      ],
+      "total": 100,
+      "explicitEaxWitness": [
+        70,
+        0
+      ],
+      "selection": "FirstStrictSuccess",
+      "lookup": "ReturnNullNonPositiveIndex",
+      "sourcePc": 7079065
+    },
+    {
+      "line": 4591,
+      "name": "\u4FDD\u536B\u8FBD\u5143\u5E05\u65B0",
+      "slot": 3,
+      "id": 2997,
+      "level": 10,
+      "weights": [
+        70,
+        15,
+        15,
+        0
+      ],
+      "total": 100,
+      "explicitEaxWitness": [
+        70,
+        15,
+        0
+      ],
+      "selection": "FirstStrictSuccess",
+      "lookup": "ReturnNullNonPositiveIndex",
+      "sourcePc": 7079065
+    },
+    {
+      "line": 4680,
+      "name": "\u73A9\u5BB6NPC1",
+      "slot": 1,
+      "id": 70,
+      "level": 10,
+      "weights": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "total": 400,
+      "explicitEaxWitness": [
+        0
+      ],
+      "selection": "FirstStrictSuccess",
+      "lookup": "ReturnNullAboveManagerMaximum",
+      "sourcePc": 7079130
+    },
+    {
+      "line": 4680,
+      "name": "\u73A9\u5BB6NPC1",
+      "slot": 2,
+      "id": 73,
+      "level": 10,
+      "weights": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "total": 400,
+      "explicitEaxWitness": [
+        100,
+        0
+      ],
+      "selection": "FirstStrictSuccess",
+      "lookup": "ReturnNullAboveManagerMaximum",
+      "sourcePc": 7079130
+    },
+    {
+      "line": 4681,
+      "name": "\u73A9\u5BB6NPC2",
+      "slot": 2,
+      "id": 136,
+      "level": 17,
+      "weights": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "total": 400,
+      "explicitEaxWitness": [
+        100,
+        0
+      ],
+      "selection": "FirstStrictSuccess",
+      "lookup": "ReturnNullAboveManagerMaximum",
+      "sourcePc": 7079130
+    },
+    {
+      "line": 4681,
+      "name": "\u73A9\u5BB6NPC2",
+      "slot": 3,
+      "id": 140,
+      "level": 17,
+      "weights": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "total": 400,
+      "explicitEaxWitness": [
+        100,
+        100,
+        0
+      ],
+      "selection": "FirstStrictSuccess",
+      "lookup": "ReturnNullAboveManagerMaximum",
+      "sourcePc": 7079130
+    },
+    {
+      "line": 4787,
+      "name": "BOSS\u964D\u9F99\u5C0A\u8005",
+      "slot": 1,
+      "id": 3020,
+      "level": 2,
+      "weights": [
+        20,
+        10,
+        30,
+        0
+      ],
+      "total": 60,
+      "explicitEaxWitness": [
+        0
+      ],
+      "selection": "FirstStrictSuccess",
+      "lookup": "ReturnNullNonPositiveIndex",
+      "sourcePc": 7079065
+    },
+    {
+      "line": 4787,
+      "name": "BOSS\u964D\u9F99\u5C0A\u8005",
+      "slot": 2,
+      "id": 3018,
+      "level": 3,
+      "weights": [
+        20,
+        10,
+        30,
+        0
+      ],
+      "total": 60,
+      "explicitEaxWitness": [
+        20,
+        0
+      ],
+      "selection": "FirstStrictSuccess",
+      "lookup": "ReturnNullNonPositiveIndex",
+      "sourcePc": 7079065
+    },
+    {
+      "line": 4787,
+      "name": "BOSS\u964D\u9F99\u5C0A\u8005",
+      "slot": 3,
+      "id": 3019,
+      "level": 3,
+      "weights": [
+        20,
+        10,
+        30,
+        0
+      ],
+      "total": 60,
+      "explicitEaxWitness": [
+        20,
+        10,
+        0
+      ],
+      "selection": "FirstStrictSuccess",
+      "lookup": "ReturnNullNonPositiveIndex",
+      "sourcePc": 7079065
+    },
+    {
+      "line": 4800,
+      "name": "\u5723\u8BDE\u96EA\u602A1",
+      "slot": 1,
+      "id": 3016,
+      "level": 1,
+      "weights": [
+        10,
+        5,
+        2,
+        0
+      ],
+      "total": 17,
+      "explicitEaxWitness": [
+        0
+      ],
+      "selection": "FirstStrictSuccess",
+      "lookup": "ReturnNullNonPositiveIndex",
+      "sourcePc": 7079065
+    },
+    {
+      "line": 4800,
+      "name": "\u5723\u8BDE\u96EA\u602A1",
+      "slot": 2,
+      "id": 3017,
+      "level": 1,
+      "weights": [
+        10,
+        5,
+        2,
+        0
+      ],
+      "total": 17,
+      "explicitEaxWitness": [
+        10,
+        0
+      ],
+      "selection": "FirstStrictSuccess",
+      "lookup": "ReturnNullNonPositiveIndex",
+      "sourcePc": 7079065
+    },
+    {
+      "line": 4800,
+      "name": "\u5723\u8BDE\u96EA\u602A1",
+      "slot": 3,
+      "id": 3018,
+      "level": 1,
+      "weights": [
+        10,
+        5,
+        2,
+        0
+      ],
+      "total": 17,
+      "explicitEaxWitness": [
+        10,
+        5,
+        0
+      ],
+      "selection": "FirstStrictSuccess",
+      "lookup": "ReturnNullNonPositiveIndex",
+      "sourcePc": 7079065
+    },
+    {
+      "line": 4801,
+      "name": "\u5723\u8BDE\u96EA\u602A3",
+      "slot": 1,
+      "id": 3016,
+      "level": 2,
+      "weights": [
+        10,
+        5,
+        2,
+        0
+      ],
+      "total": 17,
+      "explicitEaxWitness": [
+        0
+      ],
+      "selection": "FirstStrictSuccess",
+      "lookup": "ReturnNullNonPositiveIndex",
+      "sourcePc": 7079065
+    },
+    {
+      "line": 4801,
+      "name": "\u5723\u8BDE\u96EA\u602A3",
+      "slot": 2,
+      "id": 3017,
+      "level": 2,
+      "weights": [
+        10,
+        5,
+        2,
+        0
+      ],
+      "total": 17,
+      "explicitEaxWitness": [
+        10,
+        0
+      ],
+      "selection": "FirstStrictSuccess",
+      "lookup": "ReturnNullNonPositiveIndex",
+      "sourcePc": 7079065
+    },
+    {
+      "line": 4801,
+      "name": "\u5723\u8BDE\u96EA\u602A3",
+      "slot": 3,
+      "id": 3018,
+      "level": 2,
+      "weights": [
+        10,
+        5,
+        2,
+        0
+      ],
+      "total": 17,
+      "explicitEaxWitness": [
+        10,
+        5,
+        0
+      ],
+      "selection": "FirstStrictSuccess",
+      "lookup": "ReturnNullNonPositiveIndex",
+      "sourcePc": 7079065
+    }
+  ],
+  "unselectedOverMaximum": [
+    {
+      "line": 3526,
+      "name": "\u6D3B\u52A8\u5251\u95E8\u5173\u5B88\u5C06",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3527,
+      "name": "\u6D3B\u52A8\u96C1\u95E8\u5173\u5B88\u5C06",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3528,
+      "name": "\u6D3B\u52A8\u53DB\u6559\u51B0\u5FC3\u4F7F",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3529,
+      "name": "\u6D3B\u52A8\u8700\u4E2D\u6697\u6740\u4F7F",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3530,
+      "name": "\u6D3B\u52A8\u897F\u57DF\u90AA\u7F57\u6C49",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3531,
+      "name": "\u6D3B\u52A8\u795E\u79D8\u90AA\u5251\u4FA0",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3532,
+      "name": "\u6D3B\u52A8\u4E1C\u6D77\u795E\u79D8\u5BA2",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3533,
+      "name": "\u6D3B\u52A8\u53DB\u519B\u62A4\u536B\u7EDF\u9886",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3534,
+      "name": "\u6D3B\u52A8\u5357\u7586\u90AA\u7075\u4F7F",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3535,
+      "name": "\u6D3B\u52A8\u5929\u5C71\u4F2A\u5929\u5E08",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3536,
+      "name": "\u6D3B\u52A8\u9ED1\u98CE\u5BE8\u4E3B",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3537,
+      "name": "\u6D3B\u52A8\u5929\u5E08\u6D1E\u4E3B",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3538,
+      "name": "\u6D3B\u52A8\u91D1\u5149\u6D1E\u4E3B",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3539,
+      "name": "\u6D3B\u52A8\u9F99\u773C\u9996\u9886",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3540,
+      "name": "\u6D3B\u52A8\u9F99\u864E\u6D1E\u4E3B",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3541,
+      "name": "\u6D3B\u52A8\u4E24\u6C34\u6D1E\u4E3B",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3542,
+      "name": "\u6D3B\u52A8\u6E05\u97F3\u6D1E\u4E3B",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3543,
+      "name": "\u6D3B\u52A8\u6E05\u6EAA\u5927\u738B",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3544,
+      "name": "\u6D3B\u52A8\u7965\u4E91\u6D1E\u4E3B",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3545,
+      "name": "\u6D3B\u52A8\u7AF9\u4E1D\u6697\u6740\u4F7F",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3546,
+      "name": "\u6D3B\u52A8\u51B0\u5FC3\u4ED9\u5B50",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3547,
+      "name": "\u6D3B\u52A8\u4E03\u661F\u795E\u4F7F",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3548,
+      "name": "\u6D3B\u52A8\u5BC6\u5BA4\u62A4\u6CD5\u50E7",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3549,
+      "name": "\u6D3B\u52A8\u767D\u6C34\u6D1E\u6D1E\u4E3B",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3550,
+      "name": "\u6D3B\u52A8\u71D5\u5B50\u6D1E\u9996\u9886",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3551,
+      "name": "\u6D3B\u52A8\u65E0\u5E38\u9B3C",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3552,
+      "name": "\u6D3B\u52A8\u53E4\u9633\u6563\u4ED9",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3553,
+      "name": "\u6D3B\u52A8\u9633\u4E2D\u9177\u540F",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3554,
+      "name": "\u6D3B\u52A8\u6210\u90FD\u57CE\u90CA\u6076\u9738",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3555,
+      "name": "\u6D3B\u52A8\u6210\u90FD\u5E9C\u6076\u540F",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3556,
+      "name": "\u6D3B\u52A8\u6210\u90FD\u6D41\u6C13\u5C0F\u5934\u76EE",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3557,
+      "name": "\u6D3B\u52A8\u6C74\u4EAC\u6D41\u6C13\u5C0F\u5934\u76EE",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3558,
+      "name": "\u6D3B\u52A8\u6C74\u4EAC\u57CE\u90CA\u6076\u9738",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3559,
+      "name": "\u6D3B\u52A8\u6C74\u4EAC\u8FD1\u90CA\u52AB\u532A",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3560,
+      "name": "\u6D3B\u52A8\u6CC9\u5DDE\u8FD1\u90CA\u52AB\u532A",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3561,
+      "name": "\u6D3B\u52A8\u6CC9\u5DDE\u5E9C\u6076\u540F",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3562,
+      "name": "\u6D3B\u52A8\u674F\u82B1\u6751\u6751\u9738",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3563,
+      "name": "\u6D3B\u52A8\u9F99\u6CC9\u8349\u5BC7\u9996\u9886",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3564,
+      "name": "\u6D3B\u52A8\u7075\u5B9D\u730E\u6237\u7CBE\u82F1",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3565,
+      "name": "\u6D3B\u52A8\u86A9\u706B\u6559\u5206\u6559\u5934\u76EE",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3566,
+      "name": "\u6D3B\u52A8\u70B9\u82CD\u5C71\u5C71\u8D3C\u5934\u76EE",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3567,
+      "name": "\u6D3B\u52A8\u65E0\u5934\u9B3C",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3568,
+      "name": "\u6D3B\u52A8\u52AB\u9053\u9A6C\u532A",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3569,
+      "name": "\u6D3B\u52A8\u51E4\u7FD4\u55BD\u5570\u5934\u76EE",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3895,
+      "name": "\u5B8C\u989C\u5B97\u5E72",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3896,
+      "name": "\u5B8C\u989C\u5B97\u4EB2",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3897,
+      "name": "\u5B8C\u989C\u5B97\u7FD4",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3898,
+      "name": "\u5973\u771F\u52C7\u58EB1",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3899,
+      "name": "\u5973\u771F\u52C7\u58EB2",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3900,
+      "name": "\u5B8C\u989C\u5B97\u96C4",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3901,
+      "name": "\u6218\u573A\u5B8C\u989C\u5A04\u5BA4",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3902,
+      "name": "\u5B8C\u989C\u94F6\u672F\u53EF",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3903,
+      "name": "\u8036\u5F8B\u65A1\u91CC\u6735",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3904,
+      "name": "\u8427\u4E59\u859B",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3905,
+      "name": "\u8036\u5F8B\u5140\u6B32",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3906,
+      "name": "\u8FBD\u519B\u519B\u7EDF1",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3907,
+      "name": "\u8FBD\u519B\u519B\u7EDF2",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3908,
+      "name": "\u8036\u5F8B\u7AE0\u5974",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3909,
+      "name": "\u8036\u5F8B\u53EA\u9AA8",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3910,
+      "name": "\u8036\u5F8B\u963F\u679C",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3911,
+      "name": "\u62D6\u6EE1\u68B5",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3912,
+      "name": "\u6218\u573A\u548C\u5C1A1",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3913,
+      "name": "\u6218\u573A\u548C\u5C1A2",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3914,
+      "name": "\u8036\u5F8B\u5FB7\u4F11",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3915,
+      "name": "\u8428\u6EE1\u6559\u4F171",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3916,
+      "name": "\u8428\u6EE1\u6559\u4F172",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3920,
+      "name": "\u6218\u573A\u4E2D\u7ACB\u65D7\u5E1C",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3921,
+      "name": "\u7BAD\u58541",
+      "slot": 1,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3922,
+      "name": "\u7BAD\u58542",
+      "slot": 1,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3923,
+      "name": "\u7BAD\u58543",
+      "slot": 1,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3924,
+      "name": "\u7BAD\u58544",
+      "slot": 1,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3925,
+      "name": "\u7BAD\u58545",
+      "slot": 1,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3926,
+      "name": "\u7BAD\u58546",
+      "slot": 1,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3927,
+      "name": "\u7BAD\u58547",
+      "slot": 1,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3928,
+      "name": "\u7BAD\u58548",
+      "slot": 1,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3929,
+      "name": "\u7BAD\u58549",
+      "slot": 1,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3930,
+      "name": "\u7BAD\u585410",
+      "slot": 1,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3931,
+      "name": "\u5973\u771F\u533B\u5E081",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3932,
+      "name": "\u5973\u771F\u533B\u5E082",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3933,
+      "name": "\u8FBD\u519B\u533B\u5E081",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3934,
+      "name": "\u8FBD\u519B\u533B\u5E082",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3935,
+      "name": "\u5973\u771F\u533B\u5E083",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3936,
+      "name": "\u8FBD\u519B\u533B\u5E083",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3937,
+      "name": "\u6218\u573A\u6218\u9A6C",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3938,
+      "name": "\u6218\u573A\u7269\u54C1\u4FDD\u7BA1\u5458",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3939,
+      "name": "\u6BD5\u76F8\u5E94",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3940,
+      "name": "\u65AD\u5BA2\u4E07",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3941,
+      "name": "\u6218\u573A\u94C1\u5320",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3942,
+      "name": "\u6218\u573A\u5973\u771F\u5DE1\u903B",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3943,
+      "name": "\u6218\u573A\u8FBD\u519B\u5DE1\u903B",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3944,
+      "name": "\u8054\u519B\u540E\u8425\u519B\u58EB",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3945,
+      "name": "\u8FBD\u519B\u540E\u8425\u519B\u58EB",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3946,
+      "name": "\u82CF\u4E91\u60F3",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 3950,
+      "name": "\u6218\u8F66",
+      "slot": 2,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 4018,
+      "name": "\u5C0F\u4F19\u4F341",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 4019,
+      "name": "\u5C0F\u4F19\u4F342",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 4020,
+      "name": "\u5C0F\u4F19\u4F343",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 4136,
+      "name": "\u6076\u72FC\u738B",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 4166,
+      "name": "\u5077\u730E\u7684\u730E\u6237",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 4231,
+      "name": "\u6D3B\u52A8\u5367\u9F99\u90AA\u50E7",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 4232,
+      "name": "\u6D3B\u52A8\u5367\u9F99\u673A\u5173\u517D",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    },
+    {
+      "line": 4233,
+      "name": "\u6D3B\u52A8\u4F1A\u5B81\u55BD\u5570\u5934\u76EE",
+      "slot": 4,
+      "id": 1366,
+      "level": 12,
+      "weight": 0,
+      "maximum": 1
+    }
+  ],
+  "negativeWeights": [
+    {
+      "line": 3942,
+      "slot": 3,
+      "id": 2002,
+      "level": 5,
+      "weight": -12,
+      "total": 88
+    },
+    {
+      "line": 3943,
+      "slot": 3,
+      "id": 2002,
+      "level": 5,
+      "weight": -12,
+      "total": 88
+    },
+    {
+      "line": 3950,
+      "slot": 3,
+      "id": 2002,
+      "level": 5,
+      "weight": -12,
+      "total": 88
+    }
+  ],
+  "selectorAssemblySha256": "9a563c34657eff7dd46b8fcf36e5cb5bad6f617175cbc5270f2550f69d3060be",
+  "npcSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+  "skillSha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+  "scope": "Conditional unchanged initial assignments and manager snapshot. Explicit nonnegative EAX witnesses, not actual libc draws or probabilities. Actual C# selector is called; caller gates, live AI, casts and original executable are not."
+}

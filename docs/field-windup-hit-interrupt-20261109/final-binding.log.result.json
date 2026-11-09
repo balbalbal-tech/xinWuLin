@@ -1,0 +1,14 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 5.02,
+  "peak_group_rss_kib": 546224,
+  "peak_process_rss_kib": 391524,
+  "command": [
+    "python",
+    "tests/FieldWindupInterruptHostClosure/budget_run.py",
+    "bash",
+    "-c",
+    "set -e; dotnet build tests/FieldWindupInterruptHostClosure/FieldWindupInterruptHostClosure.csproj -c Release -m:1 -p:UseSharedCompilation=false -v:q; dotnet tests/FieldWindupInterruptHostClosure/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll binding"
+  ]
+}

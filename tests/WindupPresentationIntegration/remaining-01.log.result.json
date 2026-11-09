@@ -1,0 +1,14 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 8.29,
+  "peak_group_rss_kib": 577996,
+  "peak_process_rss_kib": 422660,
+  "command": [
+    "python",
+    "tests/WindupPresentationIntegration/budget_run.py",
+    "bash",
+    "-c",
+    "set -e; dotnet build tests/WindupPresentationIntegration/WindupPresentationIntegration.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/WindupPresentationIntegration/NuGet.Config -v:q; dotnet tests/WindupPresentationIntegration/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll remaining"
+  ]
+}

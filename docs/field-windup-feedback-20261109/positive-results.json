@@ -1,0 +1,201 @@
+{
+  "productionChanged": false,
+  "baseCommit": "d943c4d212e232150720ee5fe2d7991fe6e2e98c",
+  "sourceSha256": {
+    "tests/WindupFeedbackReceipt/PositiveTcpProbe.cs": "6153108ee177f6c9e4e5c8a76a850241b886ca54b603bf1319ff25375b560db3",
+    "tests/WindupFeedbackReceipt/Program.cs": "05344a4b506c836e7db00b7696a6e0f29683f7b2721a465128256c373ddf4f73",
+    "tests/WindupFeedbackReceipt/WindupFeedbackReceipt.csproj": "184844649a5e552dd58e501aa877a13cdde60e4a121e74ff3a7f9917de170d29",
+    "client/Business/All31/NewAll31CombatClientState.cs": "885050060d710ea7e0bf25217b89ac7aafde567b3de930e54ac3d62539728247",
+    "client/Business/FieldAi/NewFieldMapScopedSnapshotAssembler.cs": "4a530156d9e7ced179dcdd3355c93c1f68a4edb964fe52ac6fbc59604358707d",
+    "server-business/Online/New_ConfiguredWorldHost.cs": "ff04d2f1c35524c3cc409f24ddec05d3aca93642ec86ce7d316ce9deae618dbf",
+    "server-business/Online/FieldAi/NewConfiguredMapScopedFieldCombatSession.cs": "e7e4995972951837f8db091c9baacb5a2f5043e012510c0d456877b480289831"
+  },
+  "stages": {
+    "positive-tcp.log": {
+      "rawLogSha256": "9b532fc76eccda84ece30d17ebb07498f63fe9e9eb5ef7492ac5968099d17907",
+      "guard": {
+        "exit": 250,
+        "bounded_failure": null,
+        "elapsed_seconds": 17.32,
+        "peak_group_rss_kib": 606012,
+        "peak_process_rss_kib": 448560,
+        "command": [
+          "python",
+          "tests/WindupFeedbackReceipt/budget_run.py",
+          "bash",
+          "-c",
+          "set -e; dotnet build tests/WindupFeedbackReceipt/WindupFeedbackReceipt.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/WindupFeedbackReceipt/NuGet.Config -v:q; dotnet tests/WindupFeedbackReceipt/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll positive"
+        ]
+      },
+      "evidence": [
+        "PASS 947 actual client state and wire receipt checks; no TCP or Godot process",
+        "PASS 4 actual cached old Shared wire compatibility checks; old DLL MVID 59f8ed93-39d8-44d1-9989-5465b930a3ef; no old server process",
+        "PASS 5 actual client launch parser checks; PowerShell not executed",
+        {
+          "kind": "authoritative_route",
+          "negotiated": true,
+          "entity": 100020882,
+          "distance": 2.1982351993776517,
+          "from": [
+            61.86667251586914,
+            10.666667461395264
+          ],
+          "to": [
+            60.20000076293945,
+            12.100000381469727
+          ]
+        },
+        {
+          "kind": "positive_tcp_receipt",
+          "negotiated": true,
+          "expected": null,
+          "hp": 75,
+          "feedback": null,
+          "worldRevision": 3
+        },
+        {
+          "kind": "positive_tcp_receipt",
+          "negotiated": true,
+          "expected": "Interrupted",
+          "hp": 50,
+          "feedback": {
+            "EntityId": 100020882,
+            "Generation": 1,
+            "PlayerLife": 1,
+            "IntentId": 2,
+            "Outcome": "Interrupted"
+          },
+          "worldRevision": 3
+        },
+        {
+          "kind": "positive_tcp_receipt",
+          "negotiated": true,
+          "expected": "Protected",
+          "hp": 25,
+          "feedback": {
+            "EntityId": 100020882,
+            "Generation": 1,
+            "PlayerLife": 1,
+            "IntentId": 3,
+            "Outcome": "Protected"
+          },
+          "worldRevision": 3
+        },
+        "Unhandled exception. System.IO.InvalidDataException: player_health_owned_bundle_bind_once",
+        "DISK_BUDGET_BYTES 18100633"
+      ]
+    },
+    "positive-tcp-owned-config.log": {
+      "rawLogSha256": "f7a86b37a2dd0225f02001f3a7f6225c4eb9b7e1461a67083e830eeb2d890958",
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 16.82,
+        "peak_group_rss_kib": 568340,
+        "peak_process_rss_kib": 409948,
+        "command": [
+          "python",
+          "tests/WindupFeedbackReceipt/budget_run.py",
+          "bash",
+          "-c",
+          "set -e; dotnet build tests/WindupFeedbackReceipt/WindupFeedbackReceipt.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/WindupFeedbackReceipt/NuGet.Config -v:q; dotnet tests/WindupFeedbackReceipt/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll positive"
+        ]
+      },
+      "evidence": [
+        "PASS 947 actual client state and wire receipt checks; no TCP or Godot process",
+        "PASS 4 actual cached old Shared wire compatibility checks; old DLL MVID 59f8ed93-39d8-44d1-9989-5465b930a3ef; no old server process",
+        "PASS 5 actual client launch parser checks; PowerShell not executed",
+        {
+          "kind": "authoritative_route",
+          "negotiated": true,
+          "entity": 100020882,
+          "distance": 2.1982351993776517,
+          "from": [
+            61.86667251586914,
+            10.666667461395264
+          ],
+          "to": [
+            60.20000076293945,
+            12.100000381469727
+          ]
+        },
+        {
+          "kind": "positive_tcp_receipt",
+          "negotiated": true,
+          "expected": null,
+          "hp": 75,
+          "feedback": null,
+          "worldRevision": 3
+        },
+        {
+          "kind": "positive_tcp_receipt",
+          "negotiated": true,
+          "expected": "Interrupted",
+          "hp": 50,
+          "feedback": {
+            "EntityId": 100020882,
+            "Generation": 1,
+            "PlayerLife": 1,
+            "IntentId": 2,
+            "Outcome": "Interrupted"
+          },
+          "worldRevision": 3
+        },
+        {
+          "kind": "positive_tcp_receipt",
+          "negotiated": true,
+          "expected": "Protected",
+          "hp": 25,
+          "feedback": {
+            "EntityId": 100020882,
+            "Generation": 1,
+            "PlayerLife": 1,
+            "IntentId": 3,
+            "Outcome": "Protected"
+          },
+          "worldRevision": 3
+        },
+        {
+          "kind": "authoritative_route",
+          "negotiated": false,
+          "entity": 100020882,
+          "distance": 2.1982351993776517,
+          "from": [
+            61.86667251586914,
+            10.666667461395264
+          ],
+          "to": [
+            60.20000076293945,
+            12.100000381469727
+          ]
+        },
+        {
+          "kind": "positive_tcp_receipt",
+          "negotiated": false,
+          "expected": null,
+          "hp": 75,
+          "feedback": null,
+          "worldRevision": 3
+        },
+        {
+          "kind": "positive_tcp_receipt",
+          "negotiated": false,
+          "expected": "Interrupted",
+          "hp": 50,
+          "feedback": null,
+          "worldRevision": 3
+        },
+        {
+          "kind": "positive_tcp_receipt",
+          "negotiated": false,
+          "expected": "Protected",
+          "hp": 25,
+          "feedback": null,
+          "worldRevision": 3
+        },
+        "PASS 64 real positive TCP Core/session/wire/client health closure checks; not TLS, Main or animation",
+        "DISK_BUDGET_BYTES 19629303"
+      ]
+    }
+  }
+}

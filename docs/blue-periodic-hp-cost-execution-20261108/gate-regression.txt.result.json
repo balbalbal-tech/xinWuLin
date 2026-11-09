@@ -1,0 +1,17 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 2.76,
+  "peak_group_rss_kib": 340424,
+  "peak_process_rss_kib": 193588,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/BluePeriodicHpCost/BluePeriodicHpCost.csproj",
+    "-c",
+    "Release",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false"
+  ]
+}

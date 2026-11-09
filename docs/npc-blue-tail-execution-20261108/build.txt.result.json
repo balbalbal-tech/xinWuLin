@@ -1,0 +1,17 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.26,
+  "peak_group_rss_kib": 321628,
+  "peak_process_rss_kib": 172044,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/NpcBlueTail/NpcBlueTail.csproj",
+    "-c",
+    "Release",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false"
+  ]
+}

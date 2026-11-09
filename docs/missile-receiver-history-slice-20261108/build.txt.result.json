@@ -1,0 +1,17 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 5.02,
+  "peak_group_rss_kib": 321020,
+  "peak_process_rss_kib": 176024,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/MissileReceiverHistory/MissileReceiverHistory.csproj",
+    "-c",
+    "Release",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false"
+  ]
+}

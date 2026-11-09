@@ -1,0 +1,15 @@
+{
+  "kind": "static_tooltip_and_production_contract_not_ui_runtime",
+  "baseline": "5f3100d4671c51baf77ef8ddb5b7acac71a180d7",
+  "passed": true,
+  "checks": {
+    "exactly_one_tooltip_literal_changed": true,
+    "tooltip_bound_to_existing_button": true,
+    "existing_dispatch_retained": true,
+    "capture_calls_actual_source_formula": true,
+    "source_formula_keeps_new_input_boundary": true,
+    "source_formula_uses_recovered_resolver": true,
+    "no_learned_or_equipped_skill_wire": true
+  },
+  "fileSha256": "8cc503a7f9725cee78394d12e6023896ef902b790363c49513172a41c5b24290"
+}

@@ -1,0 +1,77 @@
+{
+  "base": "f10627e1541555d95cacb5d5ad5ec6de0f1cfbf7",
+  "sources": {
+    "shared/New_ConfiguredMapScopedFieldPresentation.cs": "069a6cd05e7c6a65c3f889e316cc7f27af19b6ab2a76fded7a61e1f76efaba6f",
+    "tests/FieldPresentationAbi/Caller.csproj": "ed075e2efadafca20597327fea7b2773f462d60a4eeb527285ab59c88851ccd4",
+    "tests/FieldPresentationAbi/OldCaller.cs": "6e1eb97b79ad37454cf86d9a621122ad886bdc7bc132073085daddbafff81ca8",
+    "tests/FieldPresentationAbi/NewCaller.csproj": "9126bc4cdf84a5181a10fdc115d08fcdf1f06e652ff8412659b3ea2f22492ff5",
+    "tests/FieldPresentationAbi/NewCaller.cs": "8355b86f4a8fa4c8d1a144b19bfe8379a2562afebd9d1eebf34cf09d8f1d938c",
+    "tests/FieldPresentationAbi/Resolver.cs": "19690a4d25d5d13af6d7627ca28b5da0544a76a4b06579734128f14ca7c644d9",
+    "tests/FieldPresentationAbi/ApiCompat.proj": "61192ab3c95661ba41c171559fa1cdf7f1d2e2a968db6e15a286ac907ea8cbcd",
+    "tests/FieldPresentationAbi/run.sh": "a4cd41e65b267c7e72ce58767c5ff40f9a1cf9de3f5ac0a4f3b3c88d00c24a84",
+    "tests/FieldPresentationAbi/budget_run.py": "82fa25dee93ae64d3c7cf9fff0f9345872e17a54640593ed8cba8c8a02807708"
+  },
+  "assemblies": {
+    "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Jianxia2.Shared.dll": "c9a2d91bfc8dab2618e158b4b8df71af4efa51680ef872ec8ee7f2ace198252b",
+    "tests/WindupPresentationIntegration/shared-output/Jianxia2.Shared.dll": "54630b5a0956a557c4bbe8e2e8e3d4b25d1b442071a5ea7222a380bf7368c13f",
+    "tests/FieldPresentationAbi/shared-output/Jianxia2.Shared.dll": "5f888f9446d5173a81b25baf28f4d0db11705bb9a88a99353352ecdb6e0176e9",
+    "tests/FieldPresentationAbi/shared-output/Jianxia2.Shared.pdb": "1f1aa88334377375c1186bd78f61e470133d4e7da12b4f64d199c886e36e3e31",
+    "tests/FieldPresentationAbi/old-caller-03/Caller.dll": "8aa0d5b4a06c9a8876d4ba00a1e6d0b112ca059cd3d6b956d9be0d511fde6d0d",
+    "tests/FieldPresentationAbi/old-caller-03/Caller.pdb": "2ef13b6b9658a1a61ec6cb0be52c273edb0f196fd59aed9270d342937b8fa260",
+    "tests/FieldPresentationAbi/new-caller-03/NewCaller.dll": "3369e3370809432e3785aaa41850734287d679f482a6b7c97c782adf98716c4c"
+  },
+  "logs": {
+    "abi-02.log": "40240011fcb8dc912f83410eb63798752004e8d7a3fe390515f20e6f920e8511",
+    "abi-03.log": "5c0613c4361bb6c63640d3cb8b5da86f2f683686f8e5138689ad6f6da5aab236",
+    "abi-01.log": "7ff5918f1c9add1ad00e6d74bcd8285b61a37ea2ad6994cb49b3d3eb9bff1356",
+    "fixed-runtime-02.txt": "ce4a8b70cd8f43cd130007f99c45bf24400ec5e6b6b15711d488723feda394b1",
+    "broken-runtime-03.txt": "02a5d2b38ad7b9baa06f11b42b32784e5f544af18d2e837372fb2daac3e91641",
+    "broken-runtime-02.txt": "99fd1503ca0136cb4207897850ea8d0ba2c64eee3e54730c1100d6774becec0c",
+    "old-runtime.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "old-runtime-03.txt": "59757a7f989d65db4ef4f5d5f158ae8848a9610aa0bbe6ad06506d8068459205",
+    "old-runtime-02.txt": "db2da238d6566d40e9094e7e31a12e82b5e193c354759fa24faf19c3d820c972",
+    "fixed-runtime-03.txt": "89f464891824d9146ce36eb1245538a4f85b5a02c19207220ce5db0d5c5700cb"
+  },
+  "guards": {
+    "abi-02.log.result.json": {
+      "exit": 1,
+      "bounded_failure": null,
+      "elapsed_seconds": 13.81,
+      "peak_group_rss_kib": 595288,
+      "peak_process_rss_kib": 441616,
+      "command": [
+        "python",
+        "tests/FieldPresentationAbi/budget_run.py",
+        "bash",
+        "tests/FieldPresentationAbi/run.sh"
+      ]
+    },
+    "abi-01.log.result.json": {
+      "exit": 134,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.01,
+      "peak_group_rss_kib": 300188,
+      "peak_process_rss_kib": 145164,
+      "command": [
+        "python",
+        "tests/FieldPresentationAbi/budget_run.py",
+        "bash",
+        "tests/FieldPresentationAbi/run.sh"
+      ]
+    },
+    "abi-03.log.result.json": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 9.28,
+      "peak_group_rss_kib": 305500,
+      "peak_process_rss_kib": 156812,
+      "command": [
+        "python",
+        "tests/FieldPresentationAbi/budget_run.py",
+        "bash",
+        "tests/FieldPresentationAbi/run.sh"
+      ]
+    }
+  },
+  "budget_bytes": 4665561
+}

@@ -1,0 +1,17 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 2.76,
+  "peak_group_rss_kib": 309856,
+  "peak_process_rss_kib": 163924,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/DamageManaSubstitution/DamageManaSubstitution.csproj",
+    "-c",
+    "Release",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "base": "1aef0c94d5a739922d645e5007dd5d75cd51263b",
+  "source_sha256": {
+    "client/World/ActorWindupProgressBar.cs": "af55e1755de847e08800a1e9ebaa61abb0402403e2ccabdbf5cb320f16129258",
+    "client/World/ActorView.NewFieldWindupPresentation.cs": "98c8a1239385acead4a57ac259c66dfc9c8dd35781cf700ae025c2aa2de32d3c",
+    "client/World/ActorView.NewFieldAiV4.cs": "a2d977cd819d7d44d90364048eba6878c33c035f3e7eee72907572f7658a2890",
+    "tests/ActorViewThinBaseline/WindupProbe.cs": "192a573f17f18bc1e052cdf51b7bd936c3f399b711f6bc9d972c9842ce1adf68",
+    "tests/ActorViewThinBaseline/source-pins.json": "f9dd5990279830be6e18b21c94b0f496cef9c42407d8e6507d1f3ff25a073ce8",
+    "tests/ActorViewThinBaseline/ActorViewThinBaseline.csproj": "2ea9af7a9ace68d11d7c126c24cfafdef9437004fb947bba388d19c43c0dfb78"
+  },
+  "logs": {
+    "actor-01.log": "a9eff8fc42e828b6029dbdeb71984b48cec7e018ece37ef9dbadd8d9065d46f0",
+    "actor-02.log": "ab54aae6a924e53ef0aa8afcd6a1433d850f322bf821ac8022e28ffa11677203"
+  },
+  "guards": {
+    "actor-01.log.result.json": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 8.53,
+      "peak_group_rss_kib": 668816,
+      "peak_process_rss_kib": 508872,
+      "command": [
+        "python",
+        "tests/WindupRemainingBar/budget_run.py",
+        "bash",
+        "tests/WindupRemainingBar/run.sh"
+      ]
+    },
+    "actor-02.log.result.json": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 8.28,
+      "peak_group_rss_kib": 655816,
+      "peak_process_rss_kib": 496888,
+      "command": [
+        "python",
+        "tests/WindupRemainingBar/budget_run.py",
+        "bash",
+        "tests/WindupRemainingBar/run.sh"
+      ]
+    }
+  },
+  "donors_unchanged": {
+    "/workspace/scratch/82170c2f696a/npc-skill-slot-audit-publication-20261108/client/assets/characters/manifest.json": "3d924f93fe26061c061cd96fe5d41f19c6d6d333d3b9860154e76943a8df058a",
+    "/workspace/scratch/82170c2f696a/npc-skill-slot-audit-publication-20261108/client/assets/characters/monster_10001.bin": "aab3139890675e133d9fa625d5950c4492fa6d6523462e4401b84e2d431ea64e",
+    "/workspace/scratch/82170c2f696a/npc-skill-slot-audit-publication-20261108/client/assets/characters/monster_10001.gltf": "a799441ed061f973b86a2d0f72f9cce736b118b49051ea40cb793e66c572cf9b",
+    "/workspace/scratch/82170c2f696a/npc-skill-slot-audit-publication-20261108/client/assets/characters/monster_10019.bin": "fec2d1b1dc74b65c18bfef135df4f671977016364d0e26f8419f03623a326820",
+    "/workspace/scratch/82170c2f696a/npc-skill-slot-audit-publication-20261108/client/assets/characters/monster_10019.gltf": "17332bbdc53ca9d41051d3a4e59034c0b2d017fbf43eed19b361d822e8121fac",
+    "/workspace/scratch/82170c2f696a/npc-skill-slot-audit-publication-20261108/client/assets/characters/textures/071819809122d16a.png": "071819809122d16adbe6aa48a1b02b55ef7e72150247f109357d4242c931723a",
+    "/workspace/scratch/82170c2f696a/npc-skill-slot-audit-publication-20261108/client/assets/characters/textures/83b5327cebe5817c.png": "83b5327cebe5817cd96448e6908dbc015a4fd55f40b5c3ff18553704c850db36",
+    "/workspace/scratch/82170c2f696a/npc-skill-slot-audit-publication-20261108/client/assets/characters/textures/8de1104bbce1fa20.png": "8de1104bbce1fa202606689d72fd4b7acfe83360cce5fb02079094b98481d7c8"
+  },
+  "png_sha256": "9edae7ec1a956039676080ebdb6fc1c44f60b7df4c1ec7500682267c270751ec",
+  "outputs": {
+    "tests/ActorViewThinBaseline/.godot/mono/temp/bin/Release/GodotSharp.dll": "2142e62894176d7340f50581f8b2fe84e36ae64e1a85f1b2bd7737a7e8a5c8ba",
+    "tests/ActorViewThinBaseline/.godot/mono/temp/bin/Release/ActorViewThinBaseline.deps.json": "a1fd3024e7241b802b231ff66c085949980664f51957f204a0c2ffab32dbfac6",
+    "tests/ActorViewThinBaseline/.godot/mono/temp/bin/Release/ActorViewThinBaseline.runtimeconfig.json": "4b4546da4fd9175f86782c08db3492baf602ca67a2a6afe53e20a0d47222ab4f",
+    "tests/ActorViewThinBaseline/.godot/mono/temp/bin/Release/ActorViewThinBaseline.dll": "80596c8753abe967c5796cefef03b4639e1f02228e8bd7c67d0c3cba920af93c",
+    "tests/ActorViewThinBaseline/.godot/mono/temp/bin/Release/ActorViewThinBaseline.pdb": "4bef24c6e7b6209ab9f25d020069ffc3f8c9117b2d605aa7107adbd5b399bba9"
+  }
+}

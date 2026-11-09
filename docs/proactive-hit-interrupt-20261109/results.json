@@ -1,0 +1,231 @@
+{
+  "sourceSha256": {
+    "server-business/Online/FieldAi/NewFieldProactiveConfiguration.cs": "308c9a50630de6d9dd551defb0e4e02f86bb0a62961848fbbc3bf31909510636",
+    "scripts/Start-ConfiguredWorld.ps1": "675ed3443129669f33ba1f36cca2cda9e6e6054a261be06634d38e0570c1f765",
+    "config/new-configured-world/field-proactive-interrupt.new.v1.json": "79ffbff2377726dc1da99d8a73b3bf736fcf311d3d0f7735c6ad77a52e019fc6",
+    "tests/WindupFeedbackReceipt/ProactiveProfileProbe.cs": "8e8dc9b43e0bd8375a5f967769222407a0accb7a631f1bdc3c92bb9da1fe8d43",
+    "tests/WindupFeedbackReceipt/ProactiveTcpProbe.cs": "0f529334968bda7b966500cac6ff0d6c20295b3808a863c175b7c825e5a8cfb9",
+    "server-business/Online/FieldAi/NewMapScopedFieldAiController.cs": "09e93ffc8646e904c9c68343a88712d213e9834669df0d085cfb95bb76c6f32d",
+    "server-business/Online/FieldAi/NewMapScopedFieldAiController.Proactive.cs": "0d89dd4714ca3de2af75e39845a7a96d32071c77f718df69b84143918073f4a8",
+    "server-business/Online/FieldAi/NewMapScopedFieldAiController.WindupImpact.cs": "16af22021e90f47cde95787e26d5d44095489df5fa05fc8abd24beb6aebe206f"
+  },
+  "stages": {
+    "lifecycle-scope.log": {
+      "rawLogSha256": "83bfd9a8d065e7838cf6e96f771a27d1d0b32c83c67118c8ac0968af9d554e65",
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 32.1,
+        "peak_group_rss_kib": 581784,
+        "peak_process_rss_kib": 420852,
+        "command": [
+          "python",
+          "tests/WindupFeedbackReceipt/budget_run.py",
+          "bash",
+          "-c",
+          "set -e; dotnet build tests/WindupFeedbackReceipt/WindupFeedbackReceipt.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/WindupFeedbackReceipt/NuGet.Config -v:q; dotnet tests/WindupFeedbackReceipt/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll proactive-lifecycle"
+        ]
+      },
+      "summary": [
+        {
+          "status": "PASS_ACTUAL_CONFIGURED_HOST_SOURCE_CLOSURE_NOT_STARTED",
+          "checkedTypes": 489,
+          "checkedSignatures": 6894,
+          "assemblyMvid": "e2b25798-dad1-4ff5-af05-a6f738c7b0d1",
+          "hostStarted": false,
+          "mapOpened": false
+        },
+        "PASS 1076 actual client state and wire receipt checks; no TCP or Godot process",
+        "PASS 4 actual cached old Shared wire compatibility checks; old DLL MVID 59f8ed93-39d8-44d1-9989-5465b930a3ef; no old server process",
+        "PASS 5 actual client launch parser checks; PowerShell not executed",
+        {
+          "kind": "authoritative_route",
+          "negotiated": true,
+          "entity": 100035706,
+          "distance": 32.73058372485968,
+          "from": [
+            104.53334426879883,
+            70.40000534057617
+          ],
+          "to": [
+            77.59490203857422,
+            55.34400177001953
+          ]
+        },
+        {
+          "kind": "positive_tcp_receipt",
+          "negotiated": true,
+          "expected": "Interrupted",
+          "hp": 75,
+          "feedback": {
+            "EntityId": 100035706,
+            "Generation": 1,
+            "PlayerLife": 1,
+            "IntentId": 2,
+            "Outcome": "Interrupted"
+          },
+          "worldRevision": 3
+        },
+        {
+          "kind": "positive_tcp_receipt",
+          "negotiated": true,
+          "expected": "Protected",
+          "hp": 50,
+          "feedback": {
+            "EntityId": 100035706,
+            "Generation": 1,
+            "PlayerLife": 1,
+            "IntentId": 3,
+            "Outcome": "Protected"
+          },
+          "worldRevision": 3
+        },
+        {
+          "kind": "actual_proactive_lifecycle",
+          "deathLife": 1,
+          "revivedLife": 2,
+          "finalMap": 9,
+          "hp": 100,
+          "noOldFeedback": true
+        },
+        "PASS 53 real proactive plus interrupt TCP closure checks; not TLS, Main or animation",
+        "DISK_BUDGET_BYTES 20494933"
+      ]
+    },
+    "lifecycle.log": {
+      "rawLogSha256": "c13e198aca336386ac2a6a44c921f940f8f29c314df5dc58aab27d56f3e286e3",
+      "guard": {
+        "exit": 1,
+        "bounded_failure": null,
+        "elapsed_seconds": 5.02,
+        "peak_group_rss_kib": 563832,
+        "peak_process_rss_kib": 403260,
+        "command": [
+          "python",
+          "tests/WindupFeedbackReceipt/budget_run.py",
+          "bash",
+          "-c",
+          "set -e; dotnet build tests/WindupFeedbackReceipt/WindupFeedbackReceipt.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/WindupFeedbackReceipt/NuGet.Config -v:q; dotnet tests/WindupFeedbackReceipt/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll proactive-lifecycle"
+        ]
+      },
+      "summary": [
+        "DISK_BUDGET_BYTES 20035835"
+      ]
+    },
+    "proactive.log": {
+      "rawLogSha256": "1d819b601be6dfe8ce1159c64cc6d97a0852ae4ee9d01f8027fbf29a6262a70e",
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 23.86,
+        "peak_group_rss_kib": 614672,
+        "peak_process_rss_kib": 457552,
+        "command": [
+          "python",
+          "tests/WindupFeedbackReceipt/budget_run.py",
+          "bash",
+          "-c",
+          "set -e; dotnet build tests/WindupFeedbackReceipt/WindupFeedbackReceipt.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/WindupFeedbackReceipt/NuGet.Config -v:q; dotnet tests/WindupFeedbackReceipt/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll proactive"
+        ]
+      },
+      "summary": [
+        {
+          "status": "PASS_ACTUAL_CONFIGURED_HOST_SOURCE_CLOSURE_NOT_STARTED",
+          "checkedTypes": 489,
+          "checkedSignatures": 6894,
+          "assemblyMvid": "bc858e42-02a3-4615-8be4-87dc315ac3f7",
+          "hostStarted": false,
+          "mapOpened": false
+        },
+        "PASS 1076 actual client state and wire receipt checks; no TCP or Godot process",
+        "PASS 4 actual cached old Shared wire compatibility checks; old DLL MVID 59f8ed93-39d8-44d1-9989-5465b930a3ef; no old server process",
+        "PASS 5 actual client launch parser checks; PowerShell not executed",
+        "PASS 12 real proactive profile Bind/preflight matrix checks",
+        {
+          "kind": "authoritative_route",
+          "negotiated": true,
+          "entity": 100035706,
+          "distance": 32.73058372485968,
+          "from": [
+            104.53334426879883,
+            70.40000534057617
+          ],
+          "to": [
+            77.59490203857422,
+            55.34400177001953
+          ]
+        },
+        {
+          "kind": "positive_tcp_receipt",
+          "negotiated": true,
+          "expected": "Interrupted",
+          "hp": 75,
+          "feedback": {
+            "EntityId": 100035706,
+            "Generation": 1,
+            "PlayerLife": 1,
+            "IntentId": 2,
+            "Outcome": "Interrupted"
+          },
+          "worldRevision": 3
+        },
+        {
+          "kind": "positive_tcp_receipt",
+          "negotiated": true,
+          "expected": "Protected",
+          "hp": 50,
+          "feedback": {
+            "EntityId": 100035706,
+            "Generation": 1,
+            "PlayerLife": 1,
+            "IntentId": 3,
+            "Outcome": "Protected"
+          },
+          "worldRevision": 3
+        },
+        "PASS 28 real proactive plus interrupt TCP closure checks; not TLS, Main or animation",
+        "DISK_BUDGET_BYTES 20031103"
+      ]
+    },
+    "profile-identity.log": {
+      "rawLogSha256": "cddc888274d50d5acbcf526a3e6e35826d758863357608f84e91f9001d6dd88d",
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 6.28,
+        "peak_group_rss_kib": 580484,
+        "peak_process_rss_kib": 419396,
+        "command": [
+          "python",
+          "tests/WindupFeedbackReceipt/budget_run.py",
+          "bash",
+          "-c",
+          "set -e; dotnet build tests/WindupFeedbackReceipt/WindupFeedbackReceipt.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/WindupFeedbackReceipt/NuGet.Config -v:q; dotnet tests/WindupFeedbackReceipt/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll proactive-config"
+        ]
+      },
+      "summary": [
+        {
+          "status": "PASS_ACTUAL_CONFIGURED_HOST_SOURCE_CLOSURE_NOT_STARTED",
+          "checkedTypes": 489,
+          "checkedSignatures": 6894,
+          "assemblyMvid": "2a2455df-2f28-4f03-bee8-3b5bc65d394d",
+          "hostStarted": false,
+          "mapOpened": false
+        },
+        "PASS 1076 actual client state and wire receipt checks; no TCP or Godot process",
+        "PASS 4 actual cached old Shared wire compatibility checks; old DLL MVID 59f8ed93-39d8-44d1-9989-5465b930a3ef; no old server process",
+        "PASS 5 actual client launch parser checks; PowerShell not executed",
+        "PASS 8 old byte identity/default/unknown/disabled/inner-profile guards",
+        "DISK_BUDGET_BYTES 20504318"
+      ]
+    }
+  },
+  "notExecuted": [
+    "full Main input/rendering",
+    "PowerShell process",
+    "TLS",
+    "full Client build",
+    "animation synchronization",
+    "late cross-life feedback injection"
+  ]
+}

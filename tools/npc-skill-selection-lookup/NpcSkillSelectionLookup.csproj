@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Jianxia2.BusinessHost"><HintPath>$(HostAssemblyDirectory)/Jianxia2.BusinessHost.dll</HintPath></Reference>
+    <Reference Include="Jianxia2.Shared"><HintPath>$(HostAssemblyDirectory)/Jianxia2.Shared.dll</HintPath></Reference>
+    <ProjectReference Include="../../server/GS/SkillLookupAdmission/GsFoundation.SkillLookupAdmission.csproj" />
+  </ItemGroup>
+  <Target Name="RequireExplicitHost" BeforeTargets="ResolveReferences">
+    <Error Condition="'$(HostAssemblyDirectory)' == '' Or !Exists('$(HostAssemblyDirectory)/Jianxia2.BusinessHost.dll') Or !Exists('$(HostAssemblyDirectory)/Jianxia2.Shared.dll')"
+      Text="Supply HostAssemblyDirectory for the explicitly selected already-built Host/Shared pair. This probe never builds the Host." />
+  </Target>
+</Project>

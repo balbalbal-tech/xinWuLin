@@ -5,15 +5,17 @@ namespace Jianxia2.Client.Business.FieldAi;
 // Complete source closure precedes current-life filtering; partial packets never move actors.
 internal sealed class NewFieldMapScopedSnapshotAssembler
 {
+ private bool windupPresentation;private long playerLife;
  private NewFieldMapScopedScope? scope,remembered;private long local,nextRequest,lastFrame,lastCue;private double lastTime=-1,sentAt;private int pendingBytes;private NewFieldMapScopedPoll? pending;
  private readonly Dictionary<uint,NewFieldMapScopedActor> actors=new();private readonly Dictionary<uint,NewFieldMapScopedLife> lives=new();private readonly Dictionary<uint,NewFieldMapScopedPose> current=new();private readonly Dictionary<uint,double> times=new();private readonly Dictionary<int,NewFieldMapScopedFramePart> parts=new();
- internal void Bind(long generation,NewFieldMapScopedScope value,NewMapScopedFieldPolicySet member)
+ internal void Bind(long generation,NewFieldMapScopedScope value,NewMapScopedFieldPolicySet member,bool windupPresentation=false,long playerLife=0)
  {
   ArgumentNullException.ThrowIfNull(member);NewConfiguredMapScopedFieldPresentation.Validate(value);
   if(generation<1||!member.Enabled||member.MapId!=value.MapId||member.Identity!=value.PolicyIdentity||member.Actors.Count is <1 or >NewConfiguredMapScopedFieldPresentation.MaximumActors)throw new InvalidDataException("field_map_scoped_client_bind");
   var sourceActors=member.Actors.Values.OrderBy(x=>x.Identity.EntityId).Select(x=>{var s=x.Presentation;var a=s.Attack;return new NewFieldMapScopedActor(s.EntityId,s.PrototypeId,s.SourceModelId,s.SourceX,s.SourceZ,s.SourceRespawn,s.MotionKind,s.PresentationKind,a is null?null:new(a.DisplaySpellId,a.SourceLevelRecordId,a.AnimationKey,a.SourceAnimation));}).ToArray();
   if(sourceActors.Length!=member.Actors.Count||sourceActors.Select(x=>x.EntityId).Distinct().Count()!=sourceActors.Length||sourceActors.Count(x=>x.MotionKind=="Static")!=member.StaticActors||sourceActors.Count(x=>x.Attack is not null)!=member.DynamicActors)throw new InvalidDataException("field_map_scoped_classification_closure");foreach(var a in sourceActors)NewConfiguredMapScopedFieldPresentation.Validate(a);
-  Clear();if(remembered!=value||local!=generation){lastFrame=lastCue=0;remembered=value;}local=generation;scope=value;foreach(var a in sourceActors)actors.Add(a.EntityId,a);
+  if(windupPresentation&&playerLife<1)throw new InvalidDataException("windup_presentation_player_life");
+  Clear();this.windupPresentation=windupPresentation;this.playerLife=playerLife;if(remembered!=value||local!=generation){lastFrame=lastCue=0;remembered=value;}local=generation;scope=value;foreach(var a in sourceActors)actors.Add(a.EntityId,a);
  }
  internal void ObserveHealth(long generation,NewFieldMapScopedScope value,IReadOnlyCollection<NewFieldMapScopedLife> admitted)
  {
@@ -38,9 +40,11 @@ internal sealed class NewFieldMapScopedSnapshotAssembler
   // Decode owns strings/arrays and enforces the actual raw length, not a caller supplied estimate.
   var part=NewConfiguredMapScopedFieldPresentation.Decode(raw);if(generation!=local||scope!=value||!Clock(now)||pending is not{} request)return null;if(part.RequestId!=request.RequestId||part.Scope!=value)return null;
   if(now-sentAt>500||part.WorldRevision!=worldRevision||part.WorldRevision!=request.WorldRevision||part.FrameSequence<=lastFrame){RetirePending();return null;}
+  if((part.Windups is not null)!=windupPresentation)throw new InvalidDataException("windup_presentation_not_mutual");
   if(part.TotalActors!=actors.Count||part.PartCount!=NewConfiguredMapScopedFieldPresentation.PartsFor(actors.Count))throw new InvalidDataException("field_map_scoped_member_count_not_wire_grant");
   if(parts.ContainsKey(part.PartIndex)||parts.Values.Any(x=>x.FrameSequence!=part.FrameSequence||x.PartCount!=part.PartCount||x.TotalActors!=part.TotalActors))throw new InvalidDataException("field_map_scoped_part_alias_or_duplicate");pendingBytes=checked(pendingBytes+raw.Length);if(pendingBytes>NewConfiguredMapScopedFieldPresentation.MaximumFrameBytes){RetirePending();throw new InvalidDataException("field_map_scoped_assembled_raw_budget");}
-  parts.Add(part.PartIndex,part);if(parts.Count!=NewConfiguredMapScopedFieldPresentation.PartsFor(actors.Count))return null;var all=parts.OrderBy(x=>x.Key).SelectMany(x=>x.Value.Poses).ToArray();var cues=parts.Values.SelectMany(x=>x.Cues).OrderBy(x=>x.Sequence).ToArray();RetirePending();
+  parts.Add(part.PartIndex,part);if(parts.Count!=NewConfiguredMapScopedFieldPresentation.PartsFor(actors.Count))return null;var all=parts.OrderBy(x=>x.Key).SelectMany(x=>x.Value.Poses).ToArray();var cues=parts.Values.SelectMany(x=>x.Cues).OrderBy(x=>x.Sequence).ToArray();var windups=windupPresentation?parts.Values.SelectMany(x=>x.Windups!).ToArray():null;RetirePending();
+  if(windups is not null&&(windups.Length>actors.Count||windups.Select(x=>x.EntityId).Distinct().Count()!=windups.Length||windups.Select(x=>x.IntentId).Distinct().Count()!=windups.Length||windups.Select(x=>x.StartCueSequence).Distinct().Count()!=windups.Length||windups.Any(x=>x.PlayerLife!=playerLife)))throw new InvalidDataException("windup_presentation_frame_identity");
   if(all.Length!=actors.Count||all.Select(x=>x.EntityId).Distinct().Count()!=actors.Count||!actors.Keys.Order().SequenceEqual(all.Select(x=>x.EntityId))||cues.Length>actors.Count||cues.Select(x=>x.Sequence).Distinct().Count()!=cues.Length)throw new InvalidDataException("field_map_scoped_complete_source_closure");
   var accepted=new Dictionary<uint,NewFieldMapScopedPose>();foreach(var p in all)
   {
@@ -51,11 +55,11 @@ internal sealed class NewFieldMapScopedSnapshotAssembler
   }
   var admittedCues=new List<NewFieldMapScopedCue>();foreach(var c in cues)
   {var source=actors[c.EntityId];var binding=source.Attack;if(binding is null||source.MotionKind!="NEW-Chase"||c.DisplaySpellId!=binding.DisplaySpellId||c.SourceLevelRecordId!=binding.SourceLevelRecordId||c.SourceAnimation!=binding.SourceAnimation||c.PresentationKind!=source.PresentationKind)throw new InvalidDataException("field_map_scoped_cue_source_binding");if(c.Sequence<=lastCue||c.ServerAgeMilliseconds+now-sentAt>250||!accepted.ContainsKey(c.EntityId))continue;admittedCues.Add(c);}
-  foreach(var p in accepted.Values){current[p.EntityId]=p;times[p.EntityId]=now;}lastFrame=part.FrameSequence;if(cues.Length>0)lastCue=Math.Max(lastCue,cues[^1].Sequence);return new(value,accepted.Values.ToArray(),admittedCues.ToArray());
+  foreach(var p in accepted.Values){current[p.EntityId]=p;times[p.EntityId]=now;}lastFrame=part.FrameSequence;if(cues.Length>0)lastCue=Math.Max(lastCue,cues[^1].Sequence);int age=checked((int)Math.Ceiling(now-sentAt));var usable=windups?.Where(w=>accepted.ContainsKey(w.EntityId)&&w.RemainingMilliseconds>age).Select(w=>w with{ElapsedMilliseconds=w.ElapsedMilliseconds+age,RemainingMilliseconds=w.RemainingMilliseconds-age}).ToArray();return new(value,accepted.Values.ToArray(),admittedCues.ToArray()){Windups=usable};
  }
  internal bool TryPose(long generation,NewFieldMapScopedScope value,uint entity,long life,long targetRevision,double now,out long revision)
  {revision=0;if(generation!=local||scope!=value||!Clock(now)||!current.TryGetValue(entity,out var p)||!times.TryGetValue(entity,out var at)||now-at>500||p.Generation!=life||p.TargetRevision!=targetRevision||!lives.TryGetValue(entity,out var h)||!h.Alive)return false;revision=p.PoseRevision;return true;}
  internal bool TryPosition(long generation,NewFieldMapScopedScope value,uint entity,long life,long targetRevision,double now,out double x,out double z)
  {x=z=0;if(!TryPose(generation,value,entity,life,targetRevision,now,out _))return false;var p=current[entity];x=p.X;z=p.Z;return true;}
- internal void Clear(){scope=null;RetirePending();actors.Clear();lives.Clear();current.Clear();times.Clear();lastTime=-1;sentAt=0;}
+ internal void Clear(){windupPresentation=false;playerLife=0;scope=null;RetirePending();actors.Clear();lives.Clear();current.Clear();times.Clear();lastTime=-1;sentAt=0;}
 }

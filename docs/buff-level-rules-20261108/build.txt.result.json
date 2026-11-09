@@ -1,0 +1,19 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.01,
+  "peak_group_rss_kib": 305508,
+  "peak_process_rss_kib": 156336,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/BuffLevelRules/BuffLevelRules.csproj",
+    "-c",
+    "Release",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false",
+    "--",
+    "docs/buff-level-rules-20261108/skill_mutex.original.ini"
+  ]
+}

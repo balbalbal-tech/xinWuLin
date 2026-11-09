@@ -1,0 +1,17 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.01,
+  "peak_group_rss_kib": 297740,
+  "peak_process_rss_kib": 151880,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/HeldEffectStrengthComparison/HeldEffectStrengthComparison.csproj",
+    "-c",
+    "Release",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false"
+  ]
+}

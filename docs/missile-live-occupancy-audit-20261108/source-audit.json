@@ -1,0 +1,183 @@
+{
+  "scope": "source-only bounded integration audit; no original or Host execution",
+  "files": [
+    {
+      "path": "server/GS/WalkStep/NewSourceStationaryRegionOwner.cs",
+      "sha256": "194d2de9581684baf0a15bb3867fb07718c45b6df12d2dd8d63dc70eb636a8b7",
+      "sourceLocations": [
+        {
+          "exactText": "public WalkWorldSnapshot InspectRegion(int region)",
+          "lines": [
+            54
+          ]
+        },
+        {
+          "exactText": "regions[region].World.Capture()",
+          "lines": [
+            55
+          ]
+        },
+        {
+          "exactText": "Recovered_MovementOccupancy.AddAt6cfab6(region.Occupancy,x,y,0,0)",
+          "lines": [
+            118
+          ]
+        },
+        {
+          "exactText": "Recovered_MovementOccupancy.RemoveAt6d048c(region.Occupancy,x,y,0)",
+          "lines": [
+            149
+          ]
+        },
+        {
+          "exactText": "root.ReadKnownDword(0x15c)!=0",
+          "lines": [
+            69,
+            133
+          ]
+        },
+        {
+          "exactText": "root.ReadKnownDword(0x140)!=0",
+          "lines": [
+            69,
+            133
+          ]
+        },
+        {
+          "exactText": "region.Chain.Recovered_AppendAt4d4810(node)",
+          "lines": [
+            115
+          ]
+        },
+        {
+          "exactText": "private readonly object generation=new()",
+          "lines": [
+            18
+          ]
+        },
+        {
+          "exactText": "public sealed class NewSourceStationaryRegionOwner : IDisposable",
+          "lines": [
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "path": "server/GS/WalkStep/OwnedWalkWorld.cs",
+      "sha256": "4c04de2f5853c85283cdb9631987b64971529a7c8fe19f32a7604f6cfc49757f",
+      "sourceLocations": [
+        {
+          "exactText": "sourceOccupancy.CopyPlane(0x1170)",
+          "lines": [
+            51
+          ]
+        },
+        {
+          "exactText": "sourceOccupancy.CopyPlane(0x1370)",
+          "lines": [
+            51
+          ]
+        },
+        {
+          "exactText": "sourceOccupancy.CopyPlane(0x1570)",
+          "lines": [
+            51
+          ]
+        },
+        {
+          "exactText": "Source occupancy can only be mutated through the source leaf.",
+          "lines": [
+            81
+          ]
+        }
+      ]
+    },
+    {
+      "path": "server/GS/WalkStep/WalkStepContracts.cs",
+      "sha256": "cc1ebc0a2ee2502c7d985797dc9c049696a469f99fc4f940a905d67cc1189e68",
+      "sourceLocations": [
+        {
+          "exactText": "public long Revision { get; }",
+          "lines": [
+            20
+          ]
+        },
+        {
+          "exactText": "public string Identity { get; }",
+          "lines": [
+            21
+          ]
+        },
+        {
+          "exactText": "public uint?[] CopyStaticCells()",
+          "lines": [
+            40
+          ]
+        },
+        {
+          "exactText": "public byte?[] CopyOverlay(int plane)",
+          "lines": [
+            49
+          ]
+        }
+      ]
+    },
+    {
+      "path": "server/GS/WalkStep/FiniteWalkStep.cs",
+      "sha256": "5ffde905a0cd65714215682053cded9303103feb1fa20242c3ebe9fa75a39e55",
+      "sourceLocations": [
+        {
+          "exactText": "occupancy=world.CreateShadow()",
+          "lines": [
+            46
+          ]
+        },
+        {
+          "exactText": "Recovered_MovementOccupancy.RemoveAt6d048c(occupancy,old.CellX,old.CellY,0)",
+          "lines": [
+            109
+          ]
+        },
+        {
+          "exactText": "Recovered_MovementOccupancy.AddAt6cfab6(occupancy,location.CellX,location.CellY,0,0)",
+          "lines": [
+            147
+          ]
+        }
+      ]
+    },
+    {
+      "path": "components/MissileMutableRegionTerrain/MissileMutableRegionTerrain.cs",
+      "sha256": "da48bdc9496819ca3bfcfb744687faeb724a6deaccc276d18a98b010d4f72e04",
+      "sourceLocations": [
+        {
+          "exactText": "occupancy=new(observed1170,observed1370,observed1570,provenance)",
+          "lines": [
+            18
+          ]
+        },
+        {
+          "exactText": "private readonly New_OwnedOccupancyState occupancy",
+          "lines": [
+            9
+          ]
+        }
+      ]
+    }
+  ],
+  "registrationTextOrder": [
+    "Recovered_AppendAt4d4810",
+    "pending.ChangeCount(true)",
+    "AddAt6cfab6",
+    "pending.Commit()"
+  ],
+  "retirementTextOrder": [
+    "Recovered_UnlinkAt4f2344",
+    "pending!.ChangeCount(false)",
+    "RemoveAt6d048c",
+    "pending!.Retire()"
+  ],
+  "runtimeVerified": false,
+  "frozenRegistrationAttempted": false
+}

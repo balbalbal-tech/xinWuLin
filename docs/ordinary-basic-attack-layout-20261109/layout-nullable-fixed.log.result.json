@@ -1,0 +1,12 @@
+{
+  "exit": -6,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.01,
+  "peak_group_rss_kib": 336532,
+  "peak_process_rss_kib": 205904,
+  "command": [
+    "bash",
+    "-c",
+    "python tests/ConfiguredBasicAttackLayout/prepare.py && dotnet build tests/ConfiguredBasicAttackLayout/Layout.csproj --no-restore -p:UseSharedCompilation=false -p:BuildInParallel=false -m:1 --nologo && \"$GODOT_MONO\" --headless --path tests/ConfiguredBasicAttackLayout"
+  ]
+}

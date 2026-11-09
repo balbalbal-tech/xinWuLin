@@ -1,0 +1,27 @@
+{
+  "kind": "static_production_contract_not_live_Godot",
+  "checks": {
+    "only_admitted_all31_dispatch_changes": true,
+    "miss_separate": true,
+    "current_life_guard": true
+  },
+  "passed": true,
+  "sha256": {
+    "client/Business/New_ConfiguredWorldMain.CombatNumbers.cs": "900815996bb9cf20a9cffb0910861b00dce7f9eeada297a34cd29c81667d627b",
+    "client/Business/All31MotionState.cs": "ef5143c9ae7e1ce87c9c298040bd25f2965108a90550aa0742904cb5f2b5a487",
+    "client/UI/NewConfiguredCombatNumberQueue.cs": "333a8ff6ee783da934875cf661599cd3ea9cfcea4930319b7f391bfc94437ea2",
+    "client/UI/NewConfiguredCombatNumbers.cs": "5efbb4dc3bbc497495e8be258a95d2f6220a86fc08e0d25fe82d9109d82c56ff",
+    "config/new-configured-world/all31-monster-registry.v1.json": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990"
+  },
+  "sourceCorrelationAssertions": 57,
+  "originalQueueAssertions": 52,
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "beforeFree": 2442989568,
+  "afterFree": 2442240000,
+  "diskGrowth": 749568,
+  "readOnlyAssembliesSha256": {
+    "Jianxia2.Client.dll": "7086544bf443038a0f90f8c365fd491ba61bda0464a45b0131245d930248481d",
+    "Jianxia2.Shared.dll": "83ed00589d3daef2eaf12b388e4f73e62302b5b79af1b4e34b7fae500ff5f76d"
+  }
+}

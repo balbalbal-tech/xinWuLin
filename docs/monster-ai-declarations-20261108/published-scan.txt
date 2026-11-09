@@ -1,0 +1,36 @@
+{
+  "heads": 314,
+  "excluded": [
+    "refs/heads/cloud/feature-gaps-lobby-audit-20261108",
+    "refs/heads/cloud/feature-gaps-social-boundaries-20261108"
+  ],
+  "paths": [
+    "components",
+    "server",
+    "server-business/Online",
+    "docs/reverse/gs-ai",
+    "tools"
+  ],
+  "uniqueSourceBlobs": 3535,
+  "fieldPairHits": [
+    {
+      "blob": "f6c2bef3922d308e42cd8f3d8659e49946402e62",
+      "paths": [
+        "docs/reverse/gs-ai/unity-monster-identity-audit/analyze.py"
+      ]
+    },
+    {
+      "blob": "419a4cea3dbe84d38d69d3307d4dd976254f1569",
+      "paths": [
+        "tools/PopulationTaskAcceptance/schema-root/Assets/Scripts/Assembly-CSharp/Data/CharPrototype.cs"
+      ]
+    },
+    {
+      "blob": "7a01d62aff74e2439f63a45b93263b82f53f8f9e",
+      "paths": [
+        "tools/map518-npc-source/schema/Assets/Scripts/Assembly-CSharp/Data/CharPrototype.cs"
+      ]
+    }
+  ],
+  "scope": "Published snapshot only, known component/server/GS audit source locations; no unpublished work or arbitrary renamed equivalent claim."
+}

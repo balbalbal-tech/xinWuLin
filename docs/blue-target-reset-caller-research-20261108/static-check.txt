@@ -1,0 +1,17 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "target": "0x5e20d2",
+  "directCallCandidates": [
+    {
+      "candidate": "0x9de80f",
+      "fde": [
+        "0x9de76a",
+        "0x9de8f2"
+      ],
+      "verifiedInstruction": true,
+      "bodySha256": "2a65fdd697996eadabd0f4c35c97edfd0cda344e3c98ef65b91637f861558993"
+    }
+  ],
+  "originalExecuted": false,
+  "scope": "Direct rel32 candidates confirmed against whole FDE disassembly; no indirect caller or scheduler claim."
+}

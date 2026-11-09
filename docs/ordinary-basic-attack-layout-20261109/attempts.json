@@ -1,0 +1,61 @@
+{
+  "status": "MEASURED_LAYOUT_DEFECTS",
+  "measurementsCompleted": 12,
+  "firstAttempt": {
+    "compileError": "CS8669 generated code needs explicit #nullable context",
+    "guardResult": {
+      "exit": 1,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.51,
+      "peak_group_rss_kib": 333116,
+      "peak_process_rss_kib": 176716,
+      "command": [
+        "bash",
+        "-c",
+        "python tests/ConfiguredBasicAttackLayout/prepare.py && dotnet build tests/ConfiguredBasicAttackLayout/Layout.csproj --configfile tests/ConfiguredBasicAttackLayout/NuGet.Config -p:UseSharedCompilation=false -p:BuildInParallel=false -m:1 --nologo && \"$GODOT_MONO\" --headless --path tests/ConfiguredBasicAttackLayout"
+      ]
+    }
+  },
+  "secondAttempt": {
+    "compile": "PASS zero warnings/errors",
+    "runtime": "Godot attempted default /home/agent/.local/share/godot data directory; creation denied; engine crashed before script ran",
+    "guardResult": {
+      "exit": -6,
+      "bounded_failure": null,
+      "elapsed_seconds": 3.01,
+      "peak_group_rss_kib": 336532,
+      "peak_process_rss_kib": 205904,
+      "command": [
+        "bash",
+        "-c",
+        "python tests/ConfiguredBasicAttackLayout/prepare.py && dotnet build tests/ConfiguredBasicAttackLayout/Layout.csproj --no-restore -p:UseSharedCompilation=false -p:BuildInParallel=false -m:1 --nologo && \"$GODOT_MONO\" --headless --path tests/ConfiguredBasicAttackLayout"
+      ]
+    }
+  },
+  "freeBefore": 2486730752,
+  "freeAfter": 2486173696,
+  "retiredSharedLock": true,
+  "noFullClientBuild": true,
+  "noEditorImport": true,
+  "noFallbackTheme": true,
+  "standardXdg": {
+    "directoriesVerifiedWithinWritableRoot": true,
+    "isolationSchemeSource": "npc-journal-selection-20261108/tests/RebindTaskLobbyNative/run.sh",
+    "guardResult": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 1.25,
+      "peak_group_rss_kib": 202280,
+      "peak_process_rss_kib": 202280,
+      "command": [
+        "/workspace/scratch/82170c2f696a/cloud-toolchain-20261108/godot/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+        "--headless",
+        "--path",
+        "tests/ConfiguredBasicAttackLayout"
+      ]
+    },
+    "freeBefore": 2485788672,
+    "freeAfter": 2484535296
+  },
+  "insideViewportCount": 0
+}

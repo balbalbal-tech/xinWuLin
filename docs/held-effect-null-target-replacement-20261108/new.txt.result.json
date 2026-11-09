@@ -1,0 +1,17 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.01,
+  "peak_group_rss_kib": 305532,
+  "peak_process_rss_kib": 162672,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/HeldEffectReplacementTail/HeldEffectReplacementTail.csproj",
+    "-c",
+    "Release",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false"
+  ]
+}

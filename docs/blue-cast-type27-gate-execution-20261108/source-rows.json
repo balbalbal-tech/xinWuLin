@@ -1,0 +1,56 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "tableSha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+  "ranges": [
+    {
+      "name": "branch",
+      "start": "0x6a1402",
+      "endExclusive": "0x6a1438",
+      "bytes": 54,
+      "sha256": "20d315fddc0bf20b0c23f2e51f56232b9c60e8d0075752c9bffa8c9d93889a66"
+    },
+    {
+      "name": "association",
+      "start": "0x5ffb94",
+      "endExclusive": "0x5ffbe0",
+      "bytes": 76,
+      "sha256": "2621c70ded49bdee1f2750ac123282f4e804fb9740506ef61cdab03b0df3dd29"
+    },
+    {
+      "name": "callerCapture",
+      "start": "0x6a0ad6",
+      "endExclusive": "0x6a0afa",
+      "bytes": 36,
+      "sha256": "75180b4edb5af6090c4338c0dc1b1f5dc669f0621537dcbe1470a2417f668577"
+    }
+  ],
+  "rows": [
+    {
+      "id": 865,
+      "type": 27,
+      "dispatch": "0x6a1402"
+    },
+    {
+      "id": 866,
+      "type": 27,
+      "dispatch": "0x6a1402"
+    },
+    {
+      "id": 867,
+      "type": 27,
+      "dispatch": "0x6a1402"
+    },
+    {
+      "id": 868,
+      "type": 27,
+      "dispatch": "0x6a1402"
+    },
+    {
+      "id": 869,
+      "type": 27,
+      "dispatch": "0x6a1402"
+    }
+  ],
+  "relatedCoreSha256": "176644f478af8b5aab5814337cacf597352c041064f52acf731b67d0dce98a1e",
+  "nativeExecuted": false
+}

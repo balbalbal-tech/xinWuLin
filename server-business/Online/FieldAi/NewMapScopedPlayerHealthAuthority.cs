@@ -20,7 +20,7 @@ internal sealed partial class NewMapScopedPlayerHealthAuthority:IDisposable
   if(!controller.TryObserveHealthOwner(out var owner)||!owner.Alive||owner.CharacterId!=binding.CharacterId)throw new InvalidOperationException("player_health_live_owner_required");
   controller.BindPolicy(skill);
   state=transferred is null?new(scope,owner.Position.Revision,lifeSequence,1,100,100,"Alive",""):transferred with{Scope=scope,WorldRevision=owner.Position.Revision,Cause=null};NewConfiguredMapOwnedPlayerHealthProtocol.Validate(state);
-  if(policy.WindupImpactEnabled)EnableWindupImpact(new(true));
+  if(policy.WindupImpactEnabled)EnableWindupImpact(new(true,policy.HitInterruptEnabled));
  }
  // Used synchronously by the trusted Host owner provider; it must not recurse into the controller.
  internal bool IsAlive{get{lock(gate)return !retired&&transfer is null&&state.Hp>0;}}
@@ -52,7 +52,7 @@ internal sealed partial class NewMapScopedPlayerHealthAuthority:IDisposable
      var before=state with{WorldRevision=context.WorldRevision,Cause=null};int hp=state.Hp-damage;
      var cause=new NewPlayerHealthDamageCause(damage,context.EntityId,context.Generation,context.TargetRevision,context.PoseRevision);
      var after=state with{WorldRevision=context.WorldRevision,HealthRevision=checked(state.HealthRevision+1),Hp=hp,Phase=hp>0?"Alive":"Dead",DeathNonce=hp>0?"":Guid.NewGuid().ToString("N"),Cause=cause};NewConfiguredMapOwnedPlayerHealthProtocol.Validate(after);
-     var cue=new NewFieldMonsterSkillCue(NewMapScopedFieldPolicySet.Profile,context,source.DisplaySpellId,source.SourceLevelRecordId,source.AnimationKey,rule.WindupMilliseconds,rule.RecoveryMilliseconds,rule.CooldownMilliseconds);
+     var cue=new NewFieldMonsterSkillCue(NewMapScopedFieldPolicySet.Profile,context,source.DisplaySpellId,source.SourceLevelRecordId,source.AnimationKey,rule.WindupMilliseconds,rule.RecoveryMilliseconds,context.ConsumedCooldownMilliseconds??rule.CooldownMilliseconds);
      result=new(before,after,cue);state=after;
     });
     contact=result;return consumed&&result is not null;

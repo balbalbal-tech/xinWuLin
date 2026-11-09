@@ -1,0 +1,19 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 12.55,
+  "peak_group_rss_kib": 357700,
+  "peak_process_rss_kib": 191940,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/MissileLoadedRegionTerrain/MissileLoadedRegionTerrain.csproj",
+    "-c",
+    "Release",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false",
+    "--",
+    "maps_s.pak"
+  ]
+}

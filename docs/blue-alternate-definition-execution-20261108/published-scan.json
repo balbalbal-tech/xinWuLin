@@ -1,0 +1,36 @@
+{
+  "heads": 314,
+  "excluded": [
+    "refs/heads/cloud/feature-gaps-lobby-audit-20261108",
+    "refs/heads/cloud/feature-gaps-social-boundaries-20261108"
+  ],
+  "paths": [
+    "components",
+    "server",
+    "server-business/Online",
+    "docs/reverse/gs-ai"
+  ],
+  "uniqueCSharpBlobs": 2095,
+  "addressHits": [
+    {
+      "blob": "76bb052c64ca4e76e35ae8ca794a7083470df11f",
+      "paths": [
+        "docs/reverse/gs-ai/range-negative-row-portable-20261029-r2/packages/timing-negative-row-fragment-20261029/reused/TimingInteger.cs",
+        "docs/reverse/gs-ai/timing-integer-slot20-portable-20261029/packages/timing-integer-20261029/src/TimingInteger.cs"
+      ]
+    },
+    {
+      "blob": "96b8ce056308d55464b5d89a6dbe5154f61def89",
+      "paths": [
+        "docs/reverse/gs-ai/range-negative-row-portable-20261029-r2/packages/timing-negative-row-fragment-20261029/src/NegativeRow.cs"
+      ]
+    },
+    {
+      "blob": "98a5f3047d3a351811b2d2ad41634046e40c6b6d",
+      "paths": [
+        "docs/reverse/gs-ai/timing-integer-slot20-portable-20261029/packages/timing-integer-20261029/tests/Program.cs"
+      ]
+    }
+  ],
+  "scope": "Published snapshot only, known component/server/GS audit source locations; no unpublished work or arbitrary renamed equivalent claim."
+}

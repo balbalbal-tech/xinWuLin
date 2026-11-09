@@ -1,0 +1,9 @@
+# Original NPC attack text to reached refresh
+
+5f6eec reads 1-based columns16 and17 through KTab string slot38, default `0`, output capacity128. Calls4b3a3a at5f7431/5f748d and writes rbp-558/-554, i.e. template68/6C relative to base rbp-5C0. Sources are existing full `docs/reverse/gs-ai/phase1/evidence/5f6eec.asm` and `docs/source-monster-behavior/drop-count-producer/native-text-parser.asm`. No new script, frozen commit or construction entry was imported.
+
+`NpcAttackTemplateSource` uses the existing raw KTab finite reader and the previously recovered4b3a3a bounded parser rather than a second numeric conversion. Semicolon expressions use shift-and-add, not OR. A scalar stays a scalar DWORD, not a duplicated min/max pair. The inherited NEW safety boundary rejects >63-byte/non-ASCII expressions and atoi overflow rather than reproducing unsafe native copy. Embedded NUL ends the native string. Missing fields use0; present empty fields remain empty and parse0.
+
+Validation checks the original699994-byte NPC resource SHA256914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47, all4952 data rows, then feeds each parsed pair through the reached cache writer/getter sequence and non-kind5 refresh on one held finite object. Attribute writer/getter semantics in this composition are explicit test dependencies, and zero modifiers/kind0 are fixtures, not source-derived live NPC state. Thus this proves real source attack values can traverse the recovered slices; it does not claim complete template admission, all-kind construction, subsequent mutations, live region registration, or Host combat.
+
+Result: 20260 checks passed,3.01s, exit0; unchanged shared lock/resource guard, no trigger. This includes original448 cache/refresh checks, two distinct packed/scalar expectations, resource hash/row count and four output checks per original data row. No engine, Host or original GS was started.

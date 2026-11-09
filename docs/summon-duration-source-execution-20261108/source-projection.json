@@ -1,0 +1,67 @@
+{
+  "skillsBlob": "965d2b04a914b5aa486dfa7ddb920beb4487b56d",
+  "allPhysicalRows": 2896,
+  "exactPersistNameCells": 0,
+  "sources": [
+    {
+      "name": "操尸术",
+      "physicalRow": 356,
+      "id": "367",
+      "maxLevel": "6",
+      "script": "\\script\\skill\\五毒邪侠\\操尸术.lua",
+      "blob": "d529b2eba0e79b5f2acb550dbc1a72609c8270d4",
+      "baseDeclaration": "skill_effect_persist_time {{1,28800},{6,28800}}",
+      "defaultFields": {
+        "DefaultAttrib1": "skill_interrupt_rate",
+        "DefaultValue1": "-55",
+        "DefaultAttrib2": "skill_cast_interval",
+        "DefaultValue2": "54",
+        "DefaultAttrib3": "",
+        "DefaultValue3": "",
+        "DefaultAttrib4": "",
+        "DefaultValue4": ""
+      },
+      "sha256": "ab9750dac01258d1f8d2e999d1a1ffd2c77cbca55bb2d5f6a9ab4e7d68aeb1a7"
+    },
+    {
+      "name": "驭尸术",
+      "physicalRow": 360,
+      "id": "371",
+      "maxLevel": "6",
+      "script": "\\script\\skill\\五毒邪侠\\驭尸术.lua",
+      "blob": "bba6830d1a38a652b1a09321b5e9626f0c6c8c46",
+      "baseDeclaration": "skill_effect_persist_time {{1,28800},{6,28800}}",
+      "defaultFields": {
+        "DefaultAttrib1": "skill_interrupt_rate",
+        "DefaultValue1": "-55",
+        "DefaultAttrib2": "skill_cast_interval",
+        "DefaultValue2": "108",
+        "DefaultAttrib3": "",
+        "DefaultValue3": "",
+        "DefaultAttrib4": "",
+        "DefaultValue4": ""
+      },
+      "sha256": "bf005975a96af5f379ae1de4c142028d416985d49ca601e24e9ba37c363be842"
+    },
+    {
+      "name": "邪灵大法",
+      "physicalRow": 364,
+      "id": "375",
+      "maxLevel": "6",
+      "script": "\\script\\skill\\五毒邪侠\\邪灵大法.lua",
+      "blob": "4c2b7e22083932bf5ec69fb8a0b8820627420c08",
+      "baseDeclaration": "skill_effect_persist_time {{1,28800},{6,28800}}",
+      "defaultFields": {
+        "DefaultAttrib1": "skill_interrupt_rate",
+        "DefaultValue1": "-55",
+        "DefaultAttrib2": "skill_cast_interval",
+        "DefaultValue2": "540",
+        "DefaultAttrib3": "",
+        "DefaultValue3": "",
+        "DefaultAttrib4": "",
+        "DefaultValue4": ""
+      },
+      "sha256": "e10ebf23ff730c8d090dc5caa987230629728b0133f57c9254cd295405454163"
+    }
+  ]
+}

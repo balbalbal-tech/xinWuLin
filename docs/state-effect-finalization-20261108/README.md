@@ -1,0 +1,13 @@
+# Reached absorption STATE finalization tail
+
+This component implements the710f22 general tail712aee..712dff for effects172/173. It receives complete explicit projections of manager2838 rules and targetAC0 counts; it does not infer that live maps are empty. Missing rule skips count processing. Missing count applies a rule only when its minimum is0; existing counts below minimum skip adjustment, otherwise the count is capped to maximum.
+
+Percent interpolation divides the wrapped signed32 endpoint difference by the wrapped count range BEFORE multiplying the count offset. This is not a fractional interpolation. Value and positive-original-duration adjustments use wrapped32 multiplication /100 toward zero. A positive resulting duration is raised to rule+24 minimum if smaller. Original duration<=0 is restored at exit; positive original duration with final<=0 is rejected. Value mutation is preserved even if the final duration gate rejects: rejection is not rollback.
+
+NEW safety: division faults are rejected in a managed preflight; no native invalid pointer/allocator behavior is emulated. Rules/counts are cloned observations, not realNPC activation or manager initialization. The component begins at the reached tail, after earlier710f22 branches and mutations. The separately observed originalDuration must be its entry snapshot, not the latest modified duration.
+
+Tests exercise missing rules/counts, below-minimum, capped count, equal endpoints, divide-first rounding, duration floor, rejection and signed overflow. They compose the prior prepared-value slice into this finalization decision; actual effect registration and its callbacks remain separate. A separately reached producer call demonstrates that an accepted synthetic decision can feed the existing held reserve owner, not that registration has been implemented.
+
+Original source: complete710f22 FDE is pinned in companionb9123666dea094a0602bbd66f9094f8571c15550. Local source-check.json verifies full bytes and implemented tail, and the tail listing is included. No frozen runtime入口 or Host code is changed. No original binary is executed.
+
+Validation:708 managed checks passed in3.01 seconds under unchanged120s/1024MiB/768MiB guard. A separate raw Git-blob/name-map check verifies original magic_attenuation.txt seven keys100/101/102/103/104/68/75, none172/173 (source companionf11db25b401579bdd86c0af0c8ef03fe578c85bb). Thus successfully constructed fixed-source rules with no later additions take the missing-rule tail for absorption, rather than automatically invoking the count map. This is a source-domain finding, not proof that a live manager has no later rules or that earlier710f22 gates always pass. The managed varying-rule tests remain explicitly synthetic.

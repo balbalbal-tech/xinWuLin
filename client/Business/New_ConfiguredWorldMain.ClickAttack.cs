@@ -52,7 +52,7 @@ public partial class NewConfiguredWorldMain
   double dx=position!.X-tx,dz=position.Z-tz;
   // Ordinary native contact also needs the same direct segment as the Host hit geometry.
   // A nearby target across an obstacle follows the existing bounded approach instead.
-  if(dx*dx+dz*dz<=1.5*1.5&&(!ordinaryPoseNegotiated||map!.UsesExperimentalPointRoad||map!.IsNativeOrdinarySegment(position.X,position.Z,tx,tz)))
+  if(dx*dx+dz*dz<=NewConfiguredNearestAttack.Range*NewConfiguredNearestAttack.Range&&(!ordinaryPoseNegotiated||map!.UsesExperimentalPointRoad||map!.IsNativeOrdinarySegment(position.X,position.Z,tx,tz)))
   {
    if(ClickAttackNow<clickAttackNextAt)return;
    AttackAll31Monster(clickAttack.EntityId);return;

@@ -1,0 +1,17 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.01,
+  "peak_group_rss_kib": 303660,
+  "peak_process_rss_kib": 159292,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/Skill370Factor/Skill370Factor.csproj",
+    "-c",
+    "Release",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false"
+  ]
+}

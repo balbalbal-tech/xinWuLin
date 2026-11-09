@@ -1,0 +1,20 @@
+{
+  "original": "gs@5988037fa7f800370581c30c23d3b12a37655a9c:SO2GameSvrD",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "fdes": [
+    {
+      "start": "0x70f7a0",
+      "end_exclusive": "0x70f8ae",
+      "bytes": 270,
+      "sha256": "d19f33e3bf869dd7ebd7e30cca204208213b9fd9838baf09d55f753dd35e31ed"
+    },
+    {
+      "start": "0x64c4f2",
+      "end_exclusive": "0x64c560",
+      "bytes": 110,
+      "sha256": "40af83fa50ce16458dca51d773a8025669176381d37da7b9aac944e15c3b2497"
+    }
+  ],
+  "table_relocation": "0000000001e8e130  0000047a00000006 R_X86_64_GLOB_DAT      000000000274e7a0 g_ViewStateSkillId + 0",
+  "table_storage": "BSS at 274e7a0; live producer not recovered; no zero table assumed"
+}

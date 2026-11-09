@@ -3,7 +3,7 @@ namespace Jianxia2.Client.UI;
 
 // Port of jian2Code BattleTip/BattleTipForm. Values must be admitted server damage;
 // this queue does not calculate attacks, infer criticals, merge hits, or change HP.
-internal sealed record NewConfiguredCombatNumberStyle(string Text, bool Incoming, bool Miss = false)
+internal sealed record NewConfiguredCombatNumberStyle(string Text, bool Incoming, bool Miss = false, bool Defeated = false)
 {
     internal static NewConfiguredCombatNumberStyle Missed() => new("未命中", false, true);
     internal const int FontSize = 48, OutlineSize = 2;
@@ -11,8 +11,8 @@ internal sealed record NewConfiguredCombatNumberStyle(string Text, bool Incoming
     internal string Color => Incoming ? "ff1300" : "ffffff";
     internal double RiseDuration => Incoming ? .1 : .25;
     internal float Rise(double age) => (float)Math.Clamp(age / RiseDuration, 0, 1) * 100;
-    internal static NewConfiguredCombatNumberStyle? Damage(int amount, bool incoming) => amount <= 0 ? null :
-        new(amount.ToString(CultureInfo.InvariantCulture), incoming);
+    internal static NewConfiguredCombatNumberStyle? Damage(int amount, bool incoming, bool defeated = false) => amount <= 0 ? null :
+        new(amount.ToString(CultureInfo.InvariantCulture) + (defeated && !incoming ? " · 击倒" : ""), incoming, false, defeated && !incoming);
 }
 internal sealed class NewConfiguredCombatNumberQueue
 {
@@ -32,10 +32,10 @@ internal sealed class NewConfiguredCombatNumberQueue
     private double batchAge;
     private bool incomingLeft;
     internal IReadOnlyList<Entry> Entries => entries;
-    internal bool Add(object target, int damage, bool incoming, Func<bool> current)
+    internal bool Add(object target, int damage, bool incoming, Func<bool> current, bool confirmedDefeat = false)
     {
         Prune();
-        var style = NewConfiguredCombatNumberStyle.Damage(damage, incoming);
+        var style = NewConfiguredCombatNumberStyle.Damage(damage, incoming, confirmedDefeat);
         if (style is null || !current() || entries.Count >= Maximum) return false;
         entries.Add(new(target, style, current)); return true;
     }
