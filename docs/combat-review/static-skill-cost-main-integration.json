@@ -1,0 +1,703 @@
+{
+  "main_before": "0f302e530ab684619c4b416cc45153bbe029729e",
+  "source_tip": "61ed85f31834a0ef0927ec84e163413ecb35dacd",
+  "unit_tests": 11,
+  "audit": {
+    "mode": "offline static audit; no runtime ability granted",
+    "originalGsCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "helperSha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+    "tableSha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+    "baselineRows": 26,
+    "mpL1Matches": 18,
+    "mpLevelPairs": 78,
+    "skills": [
+      {
+        "sourceSkillId": 24,
+        "maxLevel": 5,
+        "points": [
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            4
+          ]
+        ],
+        "amountsByLevel": [
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "sourceSha256": "3e658e5f23f49ed9092274b4fb9d74ff6e842bc8cc1c71a52fc1be5ab048c635"
+      },
+      {
+        "sourceSkillId": 25,
+        "maxLevel": 5,
+        "points": [
+          [
+            1,
+            3
+          ],
+          [
+            5,
+            4
+          ]
+        ],
+        "amountsByLevel": [
+          3,
+          3,
+          3,
+          3,
+          4
+        ],
+        "sourceSha256": "20c032d633f9c00f843bc8f60a9f09c0a6fd3290b207b7874975631b3e64920e"
+      },
+      {
+        "sourceSkillId": 27,
+        "maxLevel": 7,
+        "points": [
+          [
+            1,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            7,
+            6
+          ]
+        ],
+        "amountsByLevel": [
+          5,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6
+        ],
+        "sourceSha256": "49a0100ca10f8da845e06c433fabceb19348d8d955001ac624852f8323ae0dd0"
+      },
+      {
+        "sourceSkillId": 28,
+        "maxLevel": 7,
+        "points": [
+          [
+            1,
+            6
+          ],
+          [
+            7,
+            6
+          ]
+        ],
+        "amountsByLevel": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "sourceSha256": "c07b30b2f77a523e52b87752901525d85c73d29a29d45def4b1e4e35a9798e3d"
+      },
+      {
+        "sourceSkillId": 31,
+        "maxLevel": 7,
+        "points": [
+          [
+            1,
+            14
+          ],
+          [
+            7,
+            20
+          ]
+        ],
+        "amountsByLevel": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "sourceSha256": "7977e4f4026c0bd01a52caa958c55269dcba25696c2541817a7c013849f54150"
+      },
+      {
+        "sourceSkillId": 46,
+        "maxLevel": 7,
+        "points": [
+          [
+            1,
+            8
+          ],
+          [
+            5,
+            24
+          ],
+          [
+            6,
+            35
+          ],
+          [
+            7,
+            45
+          ]
+        ],
+        "amountsByLevel": [
+          8,
+          12,
+          16,
+          20,
+          24,
+          35,
+          45
+        ],
+        "sourceSha256": "a76284541b281f77dc1cfafa738cca6cce1bf583ed484d9bd47088e2e6a34381"
+      },
+      {
+        "sourceSkillId": 51,
+        "maxLevel": 8,
+        "points": [
+          [
+            1,
+            65
+          ],
+          [
+            8,
+            100
+          ]
+        ],
+        "amountsByLevel": [
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          95,
+          100
+        ],
+        "sourceSha256": "0662677a5e34bf1548cabeb90d3eedcd33402f8534dcdce7b72b72c5484aef78"
+      },
+      {
+        "sourceSkillId": 107,
+        "maxLevel": 5,
+        "points": [
+          [
+            1,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            5
+          ]
+        ],
+        "amountsByLevel": [
+          4,
+          4,
+          4,
+          5,
+          5
+        ],
+        "sourceSha256": "db3a057a4d48863b1c859a74333ae2dd119f557c3b4321b9dc30e66ad27373f1"
+      },
+      {
+        "sourceSkillId": 110,
+        "maxLevel": 6,
+        "points": [
+          [
+            1,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "amountsByLevel": [
+          5,
+          5,
+          5,
+          6,
+          6,
+          6
+        ],
+        "sourceSha256": "a5d3fc78e3962a625fce3357971c9ed6225e639325852a0a714904863c278ed7"
+      },
+      {
+        "sourceSkillId": 116,
+        "maxLevel": 7,
+        "points": [
+          [
+            1,
+            3
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            7,
+            4
+          ]
+        ],
+        "amountsByLevel": [
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4
+        ],
+        "sourceSha256": "60cc4786f6b997cce5efda6b117102cde738b43f499105f0d3e0f9e046cfa7ae"
+      },
+      {
+        "sourceSkillId": 722,
+        "maxLevel": 7,
+        "points": [
+          [
+            1,
+            3
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            7,
+            4
+          ]
+        ],
+        "amountsByLevel": [
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4
+        ],
+        "sourceSha256": "fcaa63b18838132c6bc3f366ad2e344725455de4a0cf0fd0d413a7306f679aac"
+      },
+      {
+        "sourceSkillId": 2336,
+        "maxLevel": 1,
+        "points": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "amountsByLevel": [
+          1
+        ],
+        "sourceSha256": "db176d18f780faa8e734493c157c4e39f784ed158ece78af0ceab67dee979c11"
+      },
+      {
+        "sourceSkillId": 2337,
+        "maxLevel": 1,
+        "points": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "amountsByLevel": [
+          1
+        ],
+        "sourceSha256": "fb77640abdaa522b42373d8d7652ed78c9e76a1e2977e20c658bd0aa29db17b0"
+      },
+      {
+        "sourceSkillId": 2359,
+        "maxLevel": 1,
+        "points": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "amountsByLevel": [
+          1
+        ],
+        "sourceSha256": "9160daae5aa50aefaac59ad0c53cbbba838775eddcdc841da565359af12dde66"
+      },
+      {
+        "sourceSkillId": 2360,
+        "maxLevel": 1,
+        "points": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "amountsByLevel": [
+          1
+        ],
+        "sourceSha256": "d08686628307318c2ac57d4bb2f2ba89624debab0b3f13a9519fe22ecf3f6479"
+      },
+      {
+        "sourceSkillId": 2367,
+        "maxLevel": 1,
+        "points": [
+          [
+            1,
+            10
+          ],
+          [
+            1,
+            10
+          ]
+        ],
+        "amountsByLevel": [
+          10
+        ],
+        "sourceSha256": "4f4c75a2945ab505bcb0d8d55fe3be32fe02e2c4ce68bbd5e6a6106f2b7cef04"
+      },
+      {
+        "sourceSkillId": 2374,
+        "maxLevel": 1,
+        "points": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "amountsByLevel": [
+          1
+        ],
+        "sourceSha256": "e0e64d5ba1be85f44ba79ea52117463f7908ff67c89220e27291c7eae90d2ad7"
+      },
+      {
+        "sourceSkillId": 2458,
+        "maxLevel": 1,
+        "points": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "amountsByLevel": [
+          1
+        ],
+        "sourceSha256": "b7fecbfea4843391fc5cc3abc50127c60cec52b2f41e84c8f981169f0b8be4b3"
+      }
+    ],
+    "excluded": [
+      {
+        "sourceSkillId": 35,
+        "consumerKind": "gas",
+        "reason": "separate table-default resource, not MP curve"
+      },
+      {
+        "sourceSkillId": 36,
+        "consumerKind": "gas",
+        "reason": "separate table-default resource, not MP curve"
+      },
+      {
+        "sourceSkillId": 38,
+        "consumerKind": "gas",
+        "reason": "separate table-default resource, not MP curve"
+      },
+      {
+        "sourceSkillId": 39,
+        "consumerKind": "gas",
+        "reason": "separate table-default resource, not MP curve"
+      },
+      {
+        "sourceSkillId": 41,
+        "consumerKind": "gas",
+        "reason": "separate table-default resource, not MP curve"
+      },
+      {
+        "sourceSkillId": 42,
+        "consumerKind": "gas",
+        "reason": "separate table-default resource, not MP curve"
+      },
+      {
+        "sourceSkillId": 1056,
+        "consumerKind": "aggregated_qi",
+        "reason": "separate table-default resource, not MP curve"
+      },
+      {
+        "sourceSkillId": 2376,
+        "consumerKind": "aggregated_qi",
+        "reason": "separate table-default resource, not MP curve"
+      }
+    ]
+  },
+  "guard": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 0.25,
+    "peak_group_rss_kib": 88,
+    "peak_process_rss_kib": 88,
+    "command": [
+      "bash",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/batch9-static-cost/execute.sh"
+    ]
+  },
+  "disk": {
+    "free_before": 2503327744,
+    "minimum_free": 2503311360,
+    "peak_output_bytes": 24576,
+    "peak_tmp_bytes": 0,
+    "peak_total_bytes": 24576,
+    "limits": {
+      "preflight": 2415919104,
+      "disk_stop": 2281701376,
+      "total_output": 8388608,
+      "build_logs": 8388608,
+      "tmp": 8388608
+    },
+    "exit": 0,
+    "free_after": 2503307264,
+    "final_sizes": [
+      28672,
+      0
+    ]
+  },
+  "test_log_sha256": "e1e8f6225376c7a62a1361aed6b7465a126fc6c7c777a6acddd677c2a810f069",
+  "source_manifest_check": {
+    "source": "61ed85f31834a0ef0927ec84e163413ecb35dacd",
+    "main_head": "7bdb60566f46f3fc46af4de9b6cd96400ea8b035",
+    "patch_sha256": "608711c4852de281624a5d380e5658d1016e399ea8b6e98c2213b6e7bf881f86",
+    "files": [
+      {
+        "path": "tools/static_skill_costs.py",
+        "sha256": "28984b0a3231271ea069430efa199b093e3201b117bc4fabf7b726ff6ac48a9d",
+        "bytes": 8771,
+        "main_exists": false
+      },
+      {
+        "path": "tests/StaticSkillCosts/test_static_skill_costs.py",
+        "sha256": "e09a4b86dfd75b64c4d50675abff94fb84597d4777849e7d19a209918764054e",
+        "bytes": 4366,
+        "main_exists": false
+      },
+      {
+        "path": "docs/combat-review/static-skill-cost-curves.md",
+        "sha256": "e701bd0a1d25c74fcf6dc4e0c4bbe07fc67eb9186c152dff352a0a594e391506",
+        "bytes": 3691,
+        "main_exists": false
+      }
+    ],
+    "canonical_manifest_sha256": "be4f1c3bce68addcb45b3d560d80962013ffed6d9f3b50972cc6f3a93ee67f3c",
+    "expected_manifest_match": true,
+    "inputs": [
+      {
+        "path": "xinwulin-clean-clone-20261108/config/runtime-skill-sources/native/skillfunctions.lua",
+        "length_match": true,
+        "sha_match": true,
+        "blob_match": true
+      },
+      {
+        "path": "xinwulin-clean-clone-20261108/config/runtime-skill-sources/native/skills.txt",
+        "length_match": true,
+        "sha_match": true,
+        "blob_match": true
+      },
+      {
+        "path": "xinwulin-clean-clone-20261108/config/runtime-skill-sources/zhanmo/24.lua",
+        "length_match": true,
+        "sha_match": true,
+        "blob_match": true
+      },
+      {
+        "path": "xinwulin-clean-clone-20261108/config/runtime-skill-sources/fengmo/25.lua",
+        "length_match": true,
+        "sha_match": true,
+        "blob_match": true
+      },
+      {
+        "path": "xinwulin-clean-clone-20261108/config/runtime-skill-sources/ranmu/27.lua",
+        "length_match": true,
+        "sha_match": true,
+        "blob_match": true
+      },
+      {
+        "path": "xinwulin-clean-clone-20261108/config/runtime-skill-sources/wuchang/28.lua",
+        "length_match": true,
+        "sha_match": true,
+        "blob_match": true
+      },
+      {
+        "path": "xinwulin-clean-clone-20261108/config/runtime-skill-sources/damo/31.lua",
+        "length_match": true,
+        "sha_match": true,
+        "blob_match": true
+      },
+      {
+        "path": "xinwulin-clean-clone-20261108/config/runtime-skill-sources/gas/35.lua",
+        "length_match": true,
+        "sha_match": true,
+        "blob_match": true
+      },
+      {
+        "path": "xinwulin-clean-clone-20261108/config/runtime-skill-sources/gas/36.lua",
+        "length_match": true,
+        "sha_match": true,
+        "blob_match": true
+      },
+      {
+        "path": "xinwulin-clean-clone-20261108/config/runtime-skill-sources/gas/38.lua",
+        "length_match": true,
+        "sha_match": true,
+        "blob_match": true
+      },
+      {
+        "path": "xinwulin-clean-clone-20261108/config/runtime-skill-sources/gas/39.lua",
+        "length_match": true,
+        "sha_match": true,
+        "blob_match": true
+      },
+      {
+        "path": "xinwulin-clean-clone-20261108/config/runtime-skill-sources/gas/41.lua",
+        "length_match": true,
+        "sha_match": true,
+        "blob_match": true
+      },
+      {
+        "path": "xinwulin-clean-clone-20261108/config/runtime-skill-sources/wuying/42.lua",
+        "length_match": true,
+        "sha_match": true,
+        "blob_match": true
+      },
+      {
+        "path": "xinwulin-clean-clone-20261108/config/runtime-skill-sources/fuhu/46.lua",
+        "length_match": true,
+        "sha_match": true,
+        "blob_match": true
+      },
+      {
+        "path": "xinwulin-clean-clone-20261108/config/runtime-skill-sources/indra/51.lua",
+        "length_match": true,
+        "sha_match": true,
+        "blob_match": true
+      },
+      {
+        "path": "xinwulin-clean-clone-20261108/config/runtime-skill-sources/bawang/107.lua",
+        "length_match": true,
+        "sha_match": true,
+        "blob_match": true
+      },
+      {
+        "path": "xinwulin-clean-clone-20261108/config/runtime-skill-sources/liuhe/110.lua",
+        "length_match": true,
+        "sha_match": true,
+        "blob_match": true
+      },
+      {
+        "path": "xinwulin-clean-clone-20261108/config/runtime-skill-sources/root-weapons/116.lua",
+        "length_match": true,
+        "sha_match": true,
+        "blob_match": true
+      },
+      {
+        "path": "xinwulin-clean-clone-20261108/config/runtime-skill-sources/root-weapons/722.lua",
+        "length_match": true,
+        "sha_match": true,
+        "blob_match": true
+      },
+      {
+        "path": "xinwulin-clean-clone-20261108/config/runtime-skill-sources/lieyang/1056.lua",
+        "length_match": true,
+        "sha_match": true,
+        "blob_match": true
+      },
+      {
+        "path": "xinwulin-clean-clone-20261108/config/runtime-skill-sources/qiongtu/2336.lua",
+        "length_match": true,
+        "sha_match": true,
+        "blob_match": true
+      },
+      {
+        "path": "xinwulin-clean-clone-20261108/config/runtime-skill-sources/gunsao/2337.lua",
+        "length_match": true,
+        "sha_match": true,
+        "blob_match": true
+      },
+      {
+        "path": "xinwulin-clean-clone-20261108/config/runtime-skill-sources/tumo/2359.lua",
+        "length_match": true,
+        "sha_match": true,
+        "blob_match": true
+      },
+      {
+        "path": "xinwulin-clean-clone-20261108/config/runtime-skill-sources/wubu/2360.lua",
+        "length_match": true,
+        "sha_match": true,
+        "blob_match": true
+      },
+      {
+        "path": "xinwulin-clean-clone-20261108/config/runtime-skill-sources/mingjing/2367.lua",
+        "length_match": true,
+        "sha_match": true,
+        "blob_match": true
+      },
+      {
+        "path": "xinwulin-clean-clone-20261108/config/runtime-skill-sources/meihua/2374.lua",
+        "length_match": true,
+        "sha_match": true,
+        "blob_match": true
+      },
+      {
+        "path": "xinwulin-clean-clone-20261108/config/runtime-skill-sources/jingang/2376.lua",
+        "length_match": true,
+        "sha_match": true,
+        "blob_match": true
+      },
+      {
+        "path": "xinwulin-clean-clone-20261108/config/runtime-skill-sources/yangyan/2458.lua",
+        "length_match": true,
+        "sha_match": true,
+        "blob_match": true
+      }
+    ],
+    "apply_check_exit": 0,
+    "apply_check_stderr": "",
+    "tests_executed": false
+  },
+  "scope": "offline fixed-source arithmetic audit; no Lua, cost activation, level feature, Host or Client execution"
+}
