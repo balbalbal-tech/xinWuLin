@@ -1,0 +1,50 @@
+{
+  "base_main": "fa22bba332f87079801ed615b8ccc10fa809585b",
+  "checks": 210,
+  "actual_compile": 86,
+  "modes": {
+    "normal-01": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 41.38,
+      "peak_group_rss_kib": 713936,
+      "peak_process_rss_kib": 712008,
+      "command": [
+        "bash",
+        "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/main-npc-role-menu-integration/run.sh",
+        "normal",
+        "normal-01"
+      ]
+    },
+    "cancelled-01": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 37.11,
+      "peak_group_rss_kib": 724464,
+      "peak_process_rss_kib": 722536,
+      "command": [
+        "bash",
+        "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/main-npc-role-menu-integration/run.sh",
+        "cancelled",
+        "cancelled-01"
+      ]
+    },
+    "unknown-01": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 36.88,
+      "peak_group_rss_kib": 724764,
+      "peak_process_rss_kib": 722836,
+      "command": [
+        "bash",
+        "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/main-npc-role-menu-integration/run.sh",
+        "unknown",
+        "unknown-01"
+      ]
+    }
+  },
+  "allocated_bytes_before_results": 18243584,
+  "limit_bytes": 25165824,
+  "runtime_lock": "released",
+  "business_reruns": 0
+}

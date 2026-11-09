@@ -1,0 +1,32 @@
+import struct,json,hashlib,pathlib,uuid
+s=pathlib.Path(__file__).resolve().parent;m=json.loads((s/'manifest.json').read_text());p=s/'.godot/mono/temp/bin/Debug/Jianxia2.BusinessHost.Tests.pdb';a=p.read_bytes()
+u16=lambda o:struct.unpack_from('<H',a,o)[0];u32=lambda o:struct.unpack_from('<I',a,o)[0]
+assert a[:4]==b'BSJB';n=u32(12);o=(16+n+3)&~3;count=u16(o+2);o+=4;streams={}
+for _ in range(count):
+ off,size=u32(o),u32(o+4);o+=8;end=a.index(0,o);name=a[o:end].decode();o=(end+4)&~3;streams[name]=a[off:off+size]
+t=streams['#~'];heap=t[6];valid=struct.unpack_from('<Q',t,8)[0];o=24;rows={}
+for i in range(64):
+ if valid>>i&1:rows[i]=struct.unpack_from('<I',t,o)[0];o+=4
+assert not any(k<48 for k in rows),rows
+bs=4 if heap&4 else 2;gs=4 if heap&2 else 2;blob=streams['#Blob'];guid=streams['#GUID']
+def num(data,x):
+ v=data[x]
+ if v<128:return v,x+1
+ if v<192:return ((v&63)<<8)|data[x+1],x+2
+ return ((v&31)<<24)|(data[x+1]<<16)|(data[x+2]<<8)|data[x+3],x+4
+def get(i):
+ n,j=num(blob,i);return blob[j:j+n]
+def ix(z,n):return int.from_bytes(t[z:z+n],'little')
+docs={}
+for _ in range(rows[48]):
+ name,algo,h=ix(o,bs),ix(o+bs,gs),ix(o+bs+gs,bs);o+=2*bs+2*gs
+ raw=get(name);sep=chr(raw[0]);j=1;parts=[]
+ while j<len(raw):
+  k,j=num(raw,j);parts.append(get(k).decode())
+ path=sep.join(parts);docs[path]={'hash':get(h).hex(),'algorithm':str(uuid.UUID(bytes_le=guid[(algo-1)*16:algo*16]))}
+missing=[]
+for path,h in m['actual_compile'].items():
+ if path not in docs or docs[path]['hash']!=h:missing.append(path)
+assert not missing,missing
+report={'pdb':str(p),'pdb_sha256':hashlib.sha256(a).hexdigest(),'source_documents_matched':len(m['actual_compile']),'documents':docs,'note':'Portable PDB static metadata check; three native modes check runtime MVID and complete CodeView ID; separate read-only PE parser checks normalized checksum.'}
+(s/'pdb-source-verification.json').write_text(json.dumps(report,indent=2)+'\n');print('PDB_SHA256 matched',len(m['actual_compile']))

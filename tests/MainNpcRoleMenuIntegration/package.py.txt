@@ -1,0 +1,27 @@
+from pathlib import Path
+import json,hashlib,shutil
+s=Path(__file__).resolve().parent
+assert s.name=='main-npc-role-menu-integration'
+sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+m=json.loads((s/'manifest.json').read_text())
+for k in ['source','actual_compile','files','deps','reused_store_core','godot_references']:
+ for p,h in m[k].items():assert sha(p)==h,(k,p)
+fixture=s/'.godot/mono/temp/bin/Debug/Jianxia2.BusinessHost.Tests.dll';pdb=fixture.with_suffix('.pdb')
+binding=json.loads((s/'pe-pdb-binding.json').read_text())['final'];assert binding['dll_sha256']==sha(fixture) and binding['pdb_sha256']==sha(pdb)
+runs={}
+for tag in ['normal-01','cancelled-01','unknown-01']:
+ guard=json.loads((s/(tag+'.log.result.json')).read_text());disk=json.loads((s/(tag+'.disk.json')).read_text());log=(s/(tag+'.log')).read_text()
+ assert guard['exit']==0 and not guard['bounded_failure'] and disk['exit']==0 and 'stopped' not in disk
+ assert 'PASS 70 ' in log
+ runs[tag]={'guard':guard,'disk':disk,'evidence':{str(s/(tag+ext)):sha(s/(tag+ext)) for ext in ['.log','.log.result.json','.disk.json']}}
+outputs={str(p):sha(p) for p in (s/'.godot').rglob('*') if p.is_file()}
+final={'base_main':m['base_main'],'patch_sha256':'349803b130ec31927851fdaeaa6bd8d0134b955e59656a822df4c22352d13920','actual_compile':m['actual_compile'],'inputs':{k:m[k] for k in ['source','files','deps','reused_store_core','godot_references','shared']},'outputs':outputs,'runs':runs,'audit':{str(s/n):sha(s/n) for n in ['manifest.json','preflight.json','store-core-source-equivalence.json','check_pe_pdb.py','check_pdb.py','pe-pdb-binding.json','pdb-source-verification.json','package.py']}}
+(s/'final-manifest.json').write_text(json.dumps(final,indent=2)+'\n')
+d=s/'deliverable/tests/MainNpcRoleMenuIntegration';d.mkdir(parents=True,exist_ok=True)
+for n in ['Probe.cs','Probe.tscn','RoleMenu.csproj','project.godot','run.sh','owner_run.py','check_pe_pdb.py','check_pdb.py','package.py']:
+ shutil.copyfile(s/n,d/(n+'.txt'))
+for n in ['manifest.json','preflight.json','store-core-source-equivalence.json','pe-pdb-binding.json','pdb-source-verification.json','final-manifest.json']:
+ shutil.copyfile(s/n,d/n)
+for tag in runs:
+ for ext in ['.log','.log.result.json','.disk.json']:shutil.copyfile(s/(tag+ext),d/(tag+ext))
+print(d)

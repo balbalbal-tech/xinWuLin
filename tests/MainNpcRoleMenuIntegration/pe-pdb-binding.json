@@ -1,0 +1,15 @@
+{
+  "specification": "https://github.com/dotnet/runtime/blob/main/docs/design/specs/PE-COFF.md#portable-pdb-checksum",
+  "method": "Read-only raw PE debug directory + Portable PDB stream parsing; no assembly execution",
+  "final": {
+    "dll_sha256": "26232609b72e24e3664a74c1c3a4b230e47bfe2def26a0c1ec601ec2b20d7cec",
+    "pdb_sha256": "0c47b3169554c0d40732a067b0488d712c24ad04328af4280285908e61af4bc3",
+    "complete_pdb_id": "f589bfcbc242714d905238d8a135f9cbf9af85e7",
+    "codeview_guid_bytes": "f589bfcbc242714d905238d8a135f9cb",
+    "debug_entry_stamp": 3884298233,
+    "age": 1,
+    "normalized_pdb_checksum": "f589bfcbc242719d905238d8a135f9cbf9af85e7aacc4508f77456e5c0e7ff02",
+    "full_id_matches": true,
+    "checksum_matches": true
+  }
+}
