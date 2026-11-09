@@ -91,6 +91,19 @@ foreach(string scenario in new[]{"valid","queued-retire","cancel","owner-retired
    Check("refresh settles old display and replaces exact instance",adapter.HasDefinitiveOutcome(last)&&adapter.Current is{} refreshed&&adapter.IsCurrent(refreshed)&&!adapter.IsCurrent(last));
    var raw=source.ReadTasksAsync(stop.Token);Check("read source uses same Inspect owner",await route.ProcessNextAsync(stop.Token));await WaitFor(()=>{handoff.Pump();return raw.IsCompleted;});var facts=await raw;
    Check("copied task snapshot is not authority",source.IsCurrent(facts)&&!source.IsCurrent(facts with{}));
+   var beforeSourceCancel=handoff.CurrentObservation;
+   using(var cancelledSource=new CancellationTokenSource())
+   {
+    cancelledSource.Cancel();bool sourceCancelled=false;try{await source.ReadTasksAsync(cancelledSource.Token);}catch(OperationCanceledException){sourceCancelled=true;}
+    Check("borrowed source precancel preserves exact current facts",sourceCancelled&&source.IsCurrent(facts)&&ReferenceEquals(beforeSourceCancel,handoff.CurrentObservation));
+   }
+   var sourceReading=source.ReadTasksAsync(stop.Token);
+   Check("borrowed source pending read retires old display facts",!source.IsCurrent(facts)&&!sourceReading.IsCompleted);
+   bool sourceBusy=false;try{await source.ReadTasksAsync(stop.Token);}catch(InvalidOperationException e)when(e.Message=="queued_task_read_source_pending"){sourceBusy=true;}
+   Check("borrowed source rejects its own concurrent read without settling first",sourceBusy&&!sourceReading.IsCompleted);
+   Check("borrowed source accepted read uses existing sole route",await route.ProcessNextAsync(stop.Token));await WaitFor(()=>{handoff.Pump();return sourceReading.IsCompleted;});var nextFacts=await sourceReading;
+   Check("borrowed source refusals consume no extra observation sequence",handoff.CurrentObservation.Sequence==beforeSourceCancel.Sequence+1&&source.IsCurrent(nextFacts)&&!source.IsCurrent(facts));
+   Check("borrowed source read and local refusals preserve committed root",bytesBefore.SequenceEqual(selection.Game.WorldSave.Aggregate.ReadCommittedBytes()));
    adapter.Dismiss(adapter.Current!);Check("display dismissal does not close borrowed owner",adapter.Current is null&&handoff.IsCurrent(handoff.CurrentObservation));
    var reopened=adapter.ShowAsync(1267,stop.Token);Check("reopened panel reuses borrowed source",await route.ProcessNextAsync(stop.Token));await WaitFor(()=>{handoff.Pump();return reopened.IsCompleted;});await reopened;
    var beforeClose=adapter.Current!;Check("reopened panel has current explicit read",adapter.IsCurrent(beforeClose));
