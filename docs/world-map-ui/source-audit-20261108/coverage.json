@@ -1,0 +1,3889 @@
+{
+  "status": "PASS_STATIC_SOURCE_COVERAGE",
+  "sourceRevision": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "logicRevision": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "assetCount": 31,
+  "assetBytes": 29874964,
+  "localImageCount": 29,
+  "calibrationCount": 173,
+  "overviewRegionCount": 78,
+  "profiles": {
+    "maps.NEW168-170.v1.json": {
+      "configuredMaps": 189,
+      "nativeMaps": 29,
+      "experimentalMapIds": [
+        168,
+        170
+      ],
+      "usableSourceImageMaps": 29,
+      "mapsMissingSourceImage": [
+        6,
+        10,
+        11,
+        13,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        23,
+        24,
+        26,
+        28,
+        30,
+        31,
+        32,
+        40,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        68,
+        69,
+        70,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        106,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        501,
+        502,
+        503,
+        504,
+        505,
+        506,
+        507,
+        508,
+        509,
+        510,
+        511,
+        512,
+        513,
+        514,
+        515,
+        516,
+        517,
+        518
+      ],
+      "experimentalMapsMissingSourceImage": [
+        168,
+        170
+      ],
+      "mapsWithoutCalibration": [
+        130,
+        131,
+        132,
+        133,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        167,
+        512
+      ],
+      "nativeMapsWithoutOverviewAnchor": [
+        1
+      ]
+    },
+    "maps.NEW168.v1.json": {
+      "configuredMaps": 189,
+      "nativeMaps": 29,
+      "experimentalMapIds": [
+        168
+      ],
+      "usableSourceImageMaps": 29,
+      "mapsMissingSourceImage": [
+        6,
+        10,
+        11,
+        13,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        23,
+        24,
+        26,
+        28,
+        30,
+        31,
+        32,
+        40,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        68,
+        69,
+        70,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        106,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        501,
+        502,
+        503,
+        504,
+        505,
+        506,
+        507,
+        508,
+        509,
+        510,
+        511,
+        512,
+        513,
+        514,
+        515,
+        516,
+        517,
+        518
+      ],
+      "experimentalMapsMissingSourceImage": [
+        168
+      ],
+      "mapsWithoutCalibration": [
+        130,
+        131,
+        132,
+        133,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        167,
+        512
+      ],
+      "nativeMapsWithoutOverviewAnchor": [
+        1
+      ]
+    },
+    "maps.v1.json": {
+      "configuredMaps": 189,
+      "nativeMaps": 29,
+      "experimentalMapIds": [],
+      "usableSourceImageMaps": 29,
+      "mapsMissingSourceImage": [
+        6,
+        10,
+        11,
+        13,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        23,
+        24,
+        26,
+        28,
+        30,
+        31,
+        32,
+        40,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        68,
+        69,
+        70,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        106,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        501,
+        502,
+        503,
+        504,
+        505,
+        506,
+        507,
+        508,
+        509,
+        510,
+        511,
+        512,
+        513,
+        514,
+        515,
+        516,
+        517,
+        518
+      ],
+      "experimentalMapsMissingSourceImage": [],
+      "mapsWithoutCalibration": [
+        130,
+        131,
+        132,
+        133,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        167,
+        512
+      ],
+      "nativeMapsWithoutOverviewAnchor": [
+        1
+      ]
+    }
+  },
+  "logicalPixelSizeDifferenceMapIds": [
+    3,
+    5,
+    8,
+    9,
+    12,
+    14,
+    22,
+    25,
+    27,
+    29,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    41,
+    67,
+    71,
+    86,
+    93,
+    105,
+    107,
+    134
+  ],
+  "baseMapRows": [
+    {
+      "clientMapId": 1,
+      "name": "新手村武林盟",
+      "sceneId": 1,
+      "availability": "NativeNavigationAvailable",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": true,
+      "detailImageReady": true,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1254,
+        896
+      ],
+      "imagePixelSize": [
+        1254,
+        896
+      ],
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 2,
+      "name": "成都",
+      "sceneId": 2,
+      "availability": "NativeNavigationAvailable",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": true,
+      "detailImageReady": true,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1184,
+        672
+      ],
+      "imagePixelSize": [
+        1184,
+        672
+      ],
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 3,
+      "name": "成都府南",
+      "sceneId": 3,
+      "availability": "NativeNavigationAvailable",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": true,
+      "detailImageReady": true,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        672,
+        672
+      ],
+      "imagePixelSize": [
+        448,
+        448
+      ],
+      "logicalAndPixelSizeDiffer": true
+    },
+    {
+      "clientMapId": 4,
+      "name": "峨嵋",
+      "sceneId": 4,
+      "availability": "NativeNavigationAvailable",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": true,
+      "detailImageReady": true,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        992,
+        608
+      ],
+      "imagePixelSize": [
+        992,
+        608
+      ],
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 5,
+      "name": "唐门",
+      "sceneId": 5,
+      "availability": "NativeNavigationAvailable",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": true,
+      "detailImageReady": true,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1152,
+        1008
+      ],
+      "imagePixelSize": [
+        768,
+        672
+      ],
+      "logicalAndPixelSizeDiffer": true
+    },
+    {
+      "clientMapId": 6,
+      "name": "剑阁蜀道",
+      "sceneId": 6,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1120,
+        512
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 7,
+      "name": "少林",
+      "sceneId": 7,
+      "availability": "NativeNavigationAvailable",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": true,
+      "detailImageReady": true,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1120,
+        736
+      ],
+      "imagePixelSize": [
+        1120,
+        736
+      ],
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 8,
+      "name": "泉州府西",
+      "sceneId": 8,
+      "availability": "NativeNavigationAvailable",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": true,
+      "detailImageReady": true,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        720,
+        672
+      ],
+      "imagePixelSize": [
+        480,
+        448
+      ],
+      "logicalAndPixelSizeDiffer": true
+    },
+    {
+      "clientMapId": 9,
+      "name": "泉州府北",
+      "sceneId": 9,
+      "availability": "NativeNavigationAvailable",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": true,
+      "detailImageReady": true,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        816,
+        672
+      ],
+      "imagePixelSize": [
+        544,
+        448
+      ],
+      "logicalAndPixelSizeDiffer": true
+    },
+    {
+      "clientMapId": 10,
+      "name": "成都府西",
+      "sceneId": 10,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        720,
+        720
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 11,
+      "name": "成都府北",
+      "sceneId": 11,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        720,
+        528
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 12,
+      "name": "汴京",
+      "sceneId": 12,
+      "availability": "NativeNavigationAvailable",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": true,
+      "detailImageReady": true,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1248,
+        768
+      ],
+      "imagePixelSize": [
+        1024,
+        1024
+      ],
+      "logicalAndPixelSizeDiffer": true
+    },
+    {
+      "clientMapId": 13,
+      "name": "汴京府西",
+      "sceneId": 13,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        720,
+        720
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 14,
+      "name": "汴京府东",
+      "sceneId": 14,
+      "availability": "NativeNavigationAvailable",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": true,
+      "detailImageReady": true,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1152,
+        1056
+      ],
+      "imagePixelSize": [
+        1024,
+        512
+      ],
+      "logicalAndPixelSizeDiffer": true
+    },
+    {
+      "clientMapId": 15,
+      "name": "二龙山",
+      "sceneId": 15,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1008,
+        816
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 16,
+      "name": "梁山泊",
+      "sceneId": 16,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        816,
+        1056
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 17,
+      "name": "剑门关",
+      "sceneId": 17,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1200,
+        912
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 18,
+      "name": "野猪林",
+      "sceneId": 18,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1024,
+        608
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 19,
+      "name": "江津村",
+      "sceneId": 19,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        912,
+        912
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 20,
+      "name": "丰都",
+      "sceneId": 20,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        960,
+        1008
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 21,
+      "name": "鬼门回廊",
+      "sceneId": 21,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1008,
+        1248
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 22,
+      "name": "襄阳",
+      "sceneId": 22,
+      "availability": "NativeNavigationAvailable",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": true,
+      "detailImageReady": true,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1248,
+        816
+      ],
+      "imagePixelSize": [
+        1024,
+        512
+      ],
+      "logicalAndPixelSizeDiffer": true
+    },
+    {
+      "clientMapId": 23,
+      "name": "武陵山脚",
+      "sceneId": 23,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1104,
+        864
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 24,
+      "name": "武陵山",
+      "sceneId": 24,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1104,
+        864
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 25,
+      "name": "泉州",
+      "sceneId": 25,
+      "availability": "NativeNavigationAvailable",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": true,
+      "detailImageReady": true,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1440,
+        864
+      ],
+      "imagePixelSize": [
+        1024,
+        512
+      ],
+      "logicalAndPixelSizeDiffer": true
+    },
+    {
+      "clientMapId": 26,
+      "name": "暮雪山庄",
+      "sceneId": 26,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1200,
+        768
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 27,
+      "name": "五毒教",
+      "sceneId": 27,
+      "availability": "NativeNavigationAvailable",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": true,
+      "detailImageReady": true,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1296,
+        672
+      ],
+      "imagePixelSize": [
+        1024,
+        512
+      ],
+      "logicalAndPixelSizeDiffer": true
+    },
+    {
+      "clientMapId": 28,
+      "name": "龙泉村",
+      "sceneId": 28,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1008,
+        528
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 29,
+      "name": "扬州",
+      "sceneId": 29,
+      "availability": "NativeNavigationAvailable",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": true,
+      "detailImageReady": true,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1008,
+        528
+      ],
+      "imagePixelSize": [
+        512,
+        256
+      ],
+      "logicalAndPixelSizeDiffer": true
+    },
+    {
+      "clientMapId": 30,
+      "name": "清溪洞",
+      "sceneId": 30,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1248,
+        960
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 31,
+      "name": "苗岭",
+      "sceneId": 31,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1104,
+        960
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 32,
+      "name": "武夷山",
+      "sceneId": 32,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1104,
+        912
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 33,
+      "name": "明教",
+      "sceneId": 33,
+      "availability": "NativeNavigationAvailable",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": true,
+      "detailImageReady": true,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1216,
+        832
+      ],
+      "imagePixelSize": [
+        1024,
+        1024
+      ],
+      "logicalAndPixelSizeDiffer": true
+    },
+    {
+      "clientMapId": 34,
+      "name": "丐帮",
+      "sceneId": 34,
+      "availability": "NativeNavigationAvailable",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": true,
+      "detailImageReady": true,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1104,
+        720
+      ],
+      "imagePixelSize": [
+        512,
+        512
+      ],
+      "logicalAndPixelSizeDiffer": true
+    },
+    {
+      "clientMapId": 35,
+      "name": "天波杨府",
+      "sceneId": 35,
+      "availability": "NativeNavigationAvailable",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": true,
+      "detailImageReady": true,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1792,
+        960
+      ],
+      "imagePixelSize": [
+        2048,
+        1024
+      ],
+      "logicalAndPixelSizeDiffer": true
+    },
+    {
+      "clientMapId": 36,
+      "name": "武当",
+      "sceneId": 36,
+      "availability": "NativeNavigationAvailable",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": true,
+      "detailImageReady": true,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1280,
+        928
+      ],
+      "imagePixelSize": [
+        1024,
+        1024
+      ],
+      "logicalAndPixelSizeDiffer": true
+    },
+    {
+      "clientMapId": 37,
+      "name": "翠烟",
+      "sceneId": 37,
+      "availability": "NativeNavigationAvailable",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": true,
+      "detailImageReady": true,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1344,
+        1152
+      ],
+      "imagePixelSize": [
+        1024,
+        1024
+      ],
+      "logicalAndPixelSizeDiffer": true
+    },
+    {
+      "clientMapId": 38,
+      "name": "昆仑",
+      "sceneId": 38,
+      "availability": "NativeNavigationAvailable",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": true,
+      "detailImageReady": true,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1056,
+        768
+      ],
+      "imagePixelSize": [
+        512,
+        512
+      ],
+      "logicalAndPixelSizeDiffer": true
+    },
+    {
+      "clientMapId": 39,
+      "name": "汴京府南",
+      "sceneId": 39,
+      "availability": "NativeNavigationAvailable",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": true,
+      "detailImageReady": true,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        768,
+        768
+      ],
+      "imagePixelSize": [
+        512,
+        512
+      ],
+      "logicalAndPixelSizeDiffer": true
+    },
+    {
+      "clientMapId": 40,
+      "name": "云梦泽",
+      "sceneId": 40,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        816,
+        816
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 41,
+      "name": "杏花村",
+      "sceneId": 41,
+      "availability": "NativeNavigationAvailable",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": true,
+      "detailImageReady": true,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1094,
+        1036
+      ],
+      "imagePixelSize": [
+        512,
+        512
+      ],
+      "logicalAndPixelSizeDiffer": true
+    },
+    {
+      "clientMapId": 42,
+      "name": "灵宝山",
+      "sceneId": 42,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1152,
+        864
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 43,
+      "name": "乌蒙部",
+      "sceneId": 43,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1008,
+        768
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 44,
+      "name": "冰心洞一层",
+      "sceneId": 44,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1008,
+        720
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 45,
+      "name": "竹丝洞一层",
+      "sceneId": 45,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1008,
+        768
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 46,
+      "name": "罗浮山",
+      "sceneId": 46,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        672,
+        672
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 47,
+      "name": "冰心洞二层",
+      "sceneId": 47,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1008,
+        1008
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 48,
+      "name": "竹丝洞二层",
+      "sceneId": 48,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1104,
+        816
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 49,
+      "name": "金光洞",
+      "sceneId": 49,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1056,
+        912
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 50,
+      "name": "少林密室一层",
+      "sceneId": 50,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1056,
+        668
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 51,
+      "name": "少林密室二层",
+      "sceneId": 51,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1248,
+        624
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 52,
+      "name": "两水洞一层",
+      "sceneId": 52,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1036,
+        842
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 53,
+      "name": "两水洞二层",
+      "sceneId": 53,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        960,
+        816
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 54,
+      "name": "封魔洞一层",
+      "sceneId": 54,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1056,
+        528
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 55,
+      "name": "封魔洞二层",
+      "sceneId": 55,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1056,
+        563
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 56,
+      "name": "燕子洞一层",
+      "sceneId": 56,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1091,
+        739
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 57,
+      "name": "燕子洞二层",
+      "sceneId": 57,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1091,
+        809
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 58,
+      "name": "青城山",
+      "sceneId": 58,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1008,
+        624
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 59,
+      "name": "伏牛山",
+      "sceneId": 59,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1036,
+        1094
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 60,
+      "name": "入门迷宫一层",
+      "sceneId": 60,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1056,
+        1008
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 61,
+      "name": "入门迷宫二层",
+      "sceneId": 61,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1024,
+        1024
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 62,
+      "name": "七星洞一层",
+      "sceneId": 62,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1280,
+        608
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 63,
+      "name": "七星洞二层",
+      "sceneId": 63,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1408,
+        704
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 64,
+      "name": "阳中洞一层",
+      "sceneId": 64,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1104,
+        672
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 65,
+      "name": "阳中洞二层",
+      "sceneId": 65,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1344,
+        416
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 66,
+      "name": "阳中洞三层",
+      "sceneId": 66,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1152,
+        672
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 67,
+      "name": "玉融峰",
+      "sceneId": 67,
+      "availability": "NativeNavigationAvailable",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": true,
+      "detailImageReady": true,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1094,
+        806
+      ],
+      "imagePixelSize": [
+        512,
+        512
+      ],
+      "logicalAndPixelSizeDiffer": true
+    },
+    {
+      "clientMapId": 68,
+      "name": "黑风洞",
+      "sceneId": 68,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1075,
+        652
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 69,
+      "name": "祥云洞",
+      "sceneId": 69,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1056,
+        864
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 70,
+      "name": "紫光阁",
+      "sceneId": 70,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1033,
+        618
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 71,
+      "name": "大理府",
+      "sceneId": 71,
+      "availability": "NativeNavigationAvailable",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": true,
+      "detailImageReady": true,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1094,
+        864
+      ],
+      "imagePixelSize": [
+        512,
+        512
+      ],
+      "logicalAndPixelSizeDiffer": true
+    },
+    {
+      "clientMapId": 72,
+      "name": "点苍山",
+      "sceneId": 72,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1104,
+        864
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 73,
+      "name": "白水洞一层",
+      "sceneId": 73,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1248,
+        816
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 74,
+      "name": "白水洞二层",
+      "sceneId": 74,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1200,
+        864
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 75,
+      "name": "凤眼洞",
+      "sceneId": 75,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1056,
+        720
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 76,
+      "name": "龙虎洞一层",
+      "sceneId": 76,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1056,
+        448
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 77,
+      "name": "龙虎洞二层",
+      "sceneId": 77,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1056,
+        528
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 78,
+      "name": "天师洞一层",
+      "sceneId": 78,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1088,
+        416
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 79,
+      "name": "天师洞二层",
+      "sceneId": 79,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1152,
+        576
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 80,
+      "name": "雪仗地图一",
+      "sceneId": 80,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1000,
+        1000
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 81,
+      "name": "东海海滨一",
+      "sceneId": 81,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1056,
+        816
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 82,
+      "name": "东海海滨二",
+      "sceneId": 82,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1008,
+        624
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 83,
+      "name": "桃花岛",
+      "sceneId": 83,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1024,
+        1177
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 84,
+      "name": "清音洞一层",
+      "sceneId": 84,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1040,
+        832
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 85,
+      "name": "清音洞二层",
+      "sceneId": 85,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1040,
+        873
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 86,
+      "name": "雁门关",
+      "sceneId": 86,
+      "availability": "NativeNavigationAvailable",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": true,
+      "detailImageReady": true,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1152,
+        864
+      ],
+      "imagePixelSize": [
+        1024,
+        512
+      ],
+      "logicalAndPixelSizeDiffer": true
+    },
+    {
+      "clientMapId": 87,
+      "name": "大草原二",
+      "sceneId": 87,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1036,
+        1036
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 88,
+      "name": "大草原一",
+      "sceneId": 88,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1008,
+        816
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 89,
+      "name": "王旗部落",
+      "sceneId": 89,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1008,
+        864
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 90,
+      "name": "西双版纳北部",
+      "sceneId": 90,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1104,
+        864
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 91,
+      "name": "西双版纳南部",
+      "sceneId": 91,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1094,
+        864
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 92,
+      "name": "帮会战场",
+      "sceneId": 92,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1015,
+        1258
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 93,
+      "name": "会宁府",
+      "sceneId": 93,
+      "availability": "NativeNavigationAvailable",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": true,
+      "detailImageReady": true,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1120,
+        704
+      ],
+      "imagePixelSize": [
+        1024,
+        512
+      ],
+      "logicalAndPixelSizeDiffer": true
+    },
+    {
+      "clientMapId": 94,
+      "name": "云中",
+      "sceneId": 94,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1190,
+        883
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 95,
+      "name": "黄龙府",
+      "sceneId": 95,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1020,
+        598
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 96,
+      "name": "断魂谷",
+      "sceneId": 96,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1008,
+        1056
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 97,
+      "name": "圣灵城",
+      "sceneId": 97,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1081,
+        956
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 98,
+      "name": "葬雪城",
+      "sceneId": 98,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1075,
+        921
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 99,
+      "name": "红莲山",
+      "sceneId": 99,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1024,
+        1126
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 100,
+      "name": "天池",
+      "sceneId": 100,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1081,
+        956
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 101,
+      "name": "兴庆",
+      "sceneId": 101,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1184,
+        800
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 102,
+      "name": "药王谷",
+      "sceneId": 102,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1081,
+        748
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 103,
+      "name": "龙眼洞一层",
+      "sceneId": 103,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1020,
+        704
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 104,
+      "name": "龙眼洞二层",
+      "sceneId": 104,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1036,
+        819
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 105,
+      "name": "华山",
+      "sceneId": 105,
+      "availability": "NativeNavigationAvailable",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": true,
+      "detailImageReady": true,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1030,
+        1104
+      ],
+      "imagePixelSize": [
+        512,
+        512
+      ],
+      "logicalAndPixelSizeDiffer": true
+    },
+    {
+      "clientMapId": 106,
+      "name": "紫宸殿",
+      "sceneId": 106,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1088,
+        576
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 107,
+      "name": "凤翔府",
+      "sceneId": 107,
+      "availability": "NativeNavigationAvailable",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": true,
+      "detailImageReady": true,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1075,
+        614
+      ],
+      "imagePixelSize": [
+        1024,
+        512
+      ],
+      "logicalAndPixelSizeDiffer": true
+    },
+    {
+      "clientMapId": 108,
+      "name": "龙门镇",
+      "sceneId": 108,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1036,
+        576
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 109,
+      "name": "凤翔府北",
+      "sceneId": 109,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1030,
+        672
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 110,
+      "name": "凤翔府南",
+      "sceneId": 110,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1030,
+        806
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 111,
+      "name": "古阳洞一层",
+      "sceneId": 111,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1120,
+        608
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 112,
+      "name": "古阳洞二层",
+      "sceneId": 112,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1152,
+        576
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 113,
+      "name": "光明顶",
+      "sceneId": 113,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1152,
+        816
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 114,
+      "name": "秦始皇陵",
+      "sceneId": 114,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1081,
+        832
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 115,
+      "name": "药王洞",
+      "sceneId": 115,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1081,
+        915
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 116,
+      "name": "遥仙洞",
+      "sceneId": 116,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1081,
+        998
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 117,
+      "name": "王母洞一层",
+      "sceneId": 117,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1123,
+        956
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 118,
+      "name": "王母洞二层",
+      "sceneId": 118,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1036,
+        921
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 119,
+      "name": "王母洞三层",
+      "sceneId": 119,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1036,
+        864
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 120,
+      "name": "吴越禁地",
+      "sceneId": 120,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1056,
+        1056
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 121,
+      "name": "烟霞谷",
+      "sceneId": 121,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1030,
+        761
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 122,
+      "name": "天师秘境",
+      "sceneId": 122,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1030,
+        940
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 123,
+      "name": "昆仑顶",
+      "sceneId": 123,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1075,
+        896
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 124,
+      "name": "皇陵墓室一层",
+      "sceneId": 124,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1091,
+        774
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 125,
+      "name": "皇陵墓室二层",
+      "sceneId": 125,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1091,
+        598
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 126,
+      "name": "重明殿郊",
+      "sceneId": 126,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1030,
+        1030
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 127,
+      "name": "卧龙洞一层",
+      "sceneId": 127,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1472,
+        736
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 128,
+      "name": "卧龙洞二层",
+      "sceneId": 128,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1472,
+        736
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 129,
+      "name": "卧龙洞三层",
+      "sceneId": 129,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1472,
+        736
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 130,
+      "name": "太虚幻境",
+      "sceneId": 130,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": false,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": null,
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 131,
+      "name": "太虚幻境",
+      "sceneId": 131,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": false,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": null,
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 132,
+      "name": "太虚幻境",
+      "sceneId": 132,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": false,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": null,
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 133,
+      "name": "太虚幻境",
+      "sceneId": 133,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": false,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": null,
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 134,
+      "name": "武林盟",
+      "sceneId": 134,
+      "availability": "NativeNavigationAvailable",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": true,
+      "detailImageReady": true,
+      "overviewAnchorPresent": true,
+      "logicalSize": [
+        1075,
+        768
+      ],
+      "imagePixelSize": [
+        1024,
+        512
+      ],
+      "logicalAndPixelSizeDiffer": true
+    },
+    {
+      "clientMapId": 135,
+      "name": "少林秘室",
+      "sceneId": 135,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": false,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": null,
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 136,
+      "name": "武当秘室",
+      "sceneId": 136,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": false,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": null,
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 137,
+      "name": "峨嵋秘室",
+      "sceneId": 137,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": false,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": null,
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 138,
+      "name": "唐门秘室",
+      "sceneId": 138,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": false,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": null,
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 139,
+      "name": "杨门秘室",
+      "sceneId": 139,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": false,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": null,
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 140,
+      "name": "五毒秘室",
+      "sceneId": 140,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": false,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": null,
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 141,
+      "name": "明教秘室",
+      "sceneId": 141,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": false,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": null,
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 142,
+      "name": "昆仑秘室",
+      "sceneId": 142,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": false,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": null,
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 143,
+      "name": "丐帮秘室",
+      "sceneId": 143,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": false,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": null,
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 144,
+      "name": "翠烟秘室",
+      "sceneId": 144,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": false,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": null,
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 145,
+      "name": "通天顶",
+      "sceneId": 145,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1033,
+        1196
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 146,
+      "name": "地玄宫",
+      "sceneId": 146,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1036,
+        604
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 147,
+      "name": "梁山",
+      "sceneId": 147,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1024,
+        1740
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 148,
+      "name": "海外孤岛",
+      "sceneId": 148,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1088,
+        960
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 149,
+      "name": "同心阵",
+      "sceneId": 149,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1036,
+        960
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 150,
+      "name": "栈道战场",
+      "sceneId": 150,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1072,
+        640
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 151,
+      "name": "天门阵",
+      "sceneId": 151,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1030,
+        761
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 152,
+      "name": "山门",
+      "sceneId": 152,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1065,
+        1302
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 153,
+      "name": "藏剑阁",
+      "sceneId": 153,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1088,
+        960
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 154,
+      "name": "比武大会会场",
+      "sceneId": 154,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1033,
+        547
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 155,
+      "name": "比武大会准备区",
+      "sceneId": 155,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1033,
+        547
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 156,
+      "name": "比武大会擂台",
+      "sceneId": 156,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1040,
+        640
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 157,
+      "name": "大院",
+      "sceneId": 157,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1075,
+        614
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 158,
+      "name": "后花园",
+      "sceneId": 158,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1075,
+        716
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 159,
+      "name": "连环坞",
+      "sceneId": 159,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1030,
+        537
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 160,
+      "name": "紫竹林",
+      "sceneId": 160,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1094,
+        1094
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 161,
+      "name": "离岛秘境",
+      "sceneId": 161,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1008,
+        1344
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 162,
+      "name": "太一塔",
+      "sceneId": 162,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1184,
+        860
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 163,
+      "name": "坠龙山",
+      "sceneId": 163,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1036,
+        1152
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 164,
+      "name": "剑冢",
+      "sceneId": 164,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1036,
+        806
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 165,
+      "name": "回风寨",
+      "sceneId": 165,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1036,
+        1324
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 166,
+      "name": "大牢",
+      "sceneId": 166,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1033,
+        652
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 167,
+      "name": "夺宝奇兵二层",
+      "sceneId": 167,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": false,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": null,
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 168,
+      "name": "胭脂小筑",
+      "sceneId": 168,
+      "availability": "SourceReferenceConversionFailed",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1056,
+        576
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 169,
+      "name": "天涯海角",
+      "sceneId": 169,
+      "availability": "SourceReferenceConversionFailed",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1008,
+        672
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 170,
+      "name": "洞房花烛",
+      "sceneId": 170,
+      "availability": "SourceReferenceConversionFailed",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1075,
+        716
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 171,
+      "name": "云山之巅",
+      "sceneId": 171,
+      "availability": "SourceReferenceConversionFailed",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1056,
+        768
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 501,
+      "name": "倭寇登录地点一",
+      "sceneId": 501,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1008,
+        624
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 502,
+      "name": "倭寇登录地点二",
+      "sceneId": 502,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1008,
+        624
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 503,
+      "name": "雪山梦境",
+      "sceneId": 503,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1075,
+        921
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 504,
+      "name": "辽帝疑云一",
+      "sceneId": 504,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1024,
+        1126
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 505,
+      "name": "辽帝疑云二",
+      "sceneId": 505,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1075,
+        921
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 506,
+      "name": "桃花障",
+      "sceneId": 506,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1033,
+        979
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 507,
+      "name": "师门首席准备区",
+      "sceneId": 507,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1030,
+        1104
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 508,
+      "name": "师门首席战场",
+      "sceneId": 508,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1030,
+        1104
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 509,
+      "name": "鬼王界",
+      "sceneId": 509,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1152,
+        576
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 510,
+      "name": "始皇陵",
+      "sceneId": 510,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1091,
+        774
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 511,
+      "name": "同心试炼",
+      "sceneId": 511,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1036,
+        960
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 512,
+      "name": "梵天林",
+      "sceneId": 512,
+      "availability": "NotConverted",
+      "experimentalNavigation": false,
+      "calibrationPresent": false,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": null,
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 513,
+      "name": "夺宝奇兵准备",
+      "sceneId": 513,
+      "availability": "SourceReferenceConversionFailed",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1075,
+        896
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 514,
+      "name": "夺宝奇兵一",
+      "sceneId": 514,
+      "availability": "SourceReferenceConversionFailed",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1104,
+        816
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 515,
+      "name": "夺宝奇兵二",
+      "sceneId": 515,
+      "availability": "SourceReferenceConversionFailed",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1056,
+        668
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 516,
+      "name": "夺宝奇兵三",
+      "sceneId": 516,
+      "availability": "SourceReferenceConversionFailed",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1248,
+        816
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 517,
+      "name": "成都攻城战",
+      "sceneId": 517,
+      "availability": "SourceReferenceConversionFailed",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1184,
+        672
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    },
+    {
+      "clientMapId": 518,
+      "name": "天牢",
+      "sceneId": 518,
+      "availability": "SourceReferenceConversionFailed",
+      "experimentalNavigation": false,
+      "calibrationPresent": true,
+      "imagePresent": false,
+      "detailImageReady": false,
+      "overviewAnchorPresent": false,
+      "logicalSize": [
+        1033,
+        652
+      ],
+      "imagePixelSize": null,
+      "logicalAndPixelSizeDiffer": false
+    }
+  ],
+  "inputSha256": {
+    "client/assets/ui/source/worldmap/provenance.json": "248069f78fdc60e8fc0a588097c970a535f31d2c517e7ca8dc7cc6b024c5d062",
+    "client/UI/OriginalWorldMapLocalMap.cs": "49a09f2a992793f45fb2fb591f235d7b39013573f3e78c00f3c4b05f91cd9992",
+    "client/UI/OriginalWorldMapRegions.cs": "49c931ed4861efff248d54eb1e1f62db2f2ee0ecff4712323587f1e6533db778",
+    "config/configured-world/maps.NEW168-170.v1.json": "b4b755eb287ccedc0b648549fd6ba04abad8878fa23351e1b2d42169fbec64a8",
+    "config/configured-world/maps.NEW168.v1.json": "83683fdd4101eea514bc018b15be4e343a79fdb70a20d4a81eb2aa385bda47a2",
+    "config/configured-world/maps.v1.json": "f2a6be522439eaef47282942b33af9a60fbde7a88bd8d4f85780c803835bbe52",
+    "docs/world-map-ui/missing-local-map-resources.json": "45f3c62cbc09e8de12ab2adfadd43271b3788dc12e0e75837e23c0c0e1e49069"
+  },
+  "boundaries": [
+    "No engine, Host, network, save, navigation or GPU execution.",
+    "PNG headers and pinned bytes verified; this is not an independent full pixel decode.",
+    "Source auto_map_setting logical dimensions are distinct from PNG pixel dimensions; differences are recorded, not treated as corruption.",
+    "Provenance is checked against committed manifest pins, not freshly re-fetched upstream source.",
+    "Configured/experimental/native counts are distinct and do not imply original-GS identity or complete playability."
+  ]
+}

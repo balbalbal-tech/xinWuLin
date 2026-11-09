@@ -1,0 +1,41 @@
+{
+  "main_before": "7bdb60566f46f3fc46af4de9b6cd96400ea8b035",
+  "map_image_tip": "c4ed035556597beb941119d14f5dfc29e7d7943f",
+  "changed_source_paths": 27,
+  "blob_mismatches": [],
+  "audit_tests": 18,
+  "current_full_png_decodes": 37,
+  "guard": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 1.0,
+    "peak_group_rss_kib": 22752,
+    "peak_process_rss_kib": 20936,
+    "command": [
+      "bash",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/batch8-images/execute.sh"
+    ]
+  },
+  "disk": {
+    "free_before": 2503970816,
+    "minimum_free": 2503860224,
+    "peak_output_bytes": 122880,
+    "peak_tmp_bytes": 0,
+    "peak_total_bytes": 122880,
+    "limits": {
+      "preflight": 2415919104,
+      "disk_stop": 2281701376,
+      "total_output": 8388608,
+      "build_logs": 8388608,
+      "tmp": 8388608
+    },
+    "exit": 0,
+    "free_after": 2503856128,
+    "final_sizes": [
+      126976,
+      0
+    ]
+  },
+  "log_sha256": "08ca712b5d3e7196ecad2094feeba013f5e80fa1c553f989099a76472d49ae0e",
+  "manifest_sha256": "71eb8008a6eb3aef992f3c0d493b9edfa234aa82caf0bf6f64707b53082231eb"
+}
