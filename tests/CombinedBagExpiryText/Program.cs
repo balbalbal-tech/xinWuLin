@@ -77,6 +77,33 @@ using(var wire=new MemoryStream(pausedStream.Sent.ToArray()))
 }
 Check(!await pausedController.PrepareAsync(originalDisplay,NewCombinedAction.Claim,CancellationToken.None),"old_preclose_display_still_rejected_after_late_reply");
 Check(await pausedController.PrepareAsync(afterLateReply,NewCombinedAction.Claim,CancellationToken.None)&&pausedController.Read().CanConfirm,"new_epoch_prepare_works_after_late_cancel");
+// The same obsolete-panel cancellation path must fail closed without retries.
+foreach(string fault in new[]{"rejected","unknown","eof","io"})
+{
+ byte[] cancelResponse=fault=="rejected"?Reply(2,NewCombinedReplyCode.Rejected):fault=="unknown"?Reply(2,NewCombinedReplyCode.OutcomeUnknown):Array.Empty<byte>();
+ var faultInput=pausedJoin.Concat(Reply(1,NewCombinedReplyCode.Prepared)).Concat(cancelResponse).ToArray();
+ using var faultStream=new PausedFrameStream(faultInput,pausedJoin.Length,fault=="io");
+ using var faultClient=await NewCombinedSelectedClient.JoinAsync(faultStream,new(id,"fixture-directory",1,new("slot","fixture-character","测试",1,"fixture-policy")),hash,CancellationToken.None,()=>now);
+ var faultController=new NewCombinedBagController(faultClient);faultController.Open();var oldFaultDisplay=faultController.Read();
+ Task<bool> oldFaultPrepare=faultController.PrepareAsync(oldFaultDisplay,NewCombinedAction.Claim,CancellationToken.None);
+ await faultStream.Waiting.WaitAsync(TimeSpan.FromSeconds(5));
+ Check(!oldFaultPrepare.IsCompleted&&faultController.Read().Busy,"cancel_"+fault+"_prepare_is_really_waiting");
+ await faultController.CloseAsync(CancellationToken.None);faultController.Open();faultStream.Release();
+ Check(!await oldFaultPrepare,"cancel_"+fault+"_old_prepare_not_accepted");
+ var failedCancel=faultController.Read();
+ Check(faultClient.NeedsResync&&faultClient.State is null,"cancel_"+fault+"_invalidates_confirmed_projection");
+ Check(!failedCancel.Busy&&!failedCancel.CanConfirm&&!failedCancel.CanClaim&&!failedCancel.CanEquip&&!failedCancel.CanUnequip&&failedCancel.PendingAction==NewCombinedAction.None,"cancel_"+fault+"_no_new_panel_write_actions");
+ Check(faultClient.OutcomeUnknown==(fault=="unknown")&&faultClient.IsClosed==(fault!="rejected"),"cancel_"+fault+"_preserves_exact_client_failure_contract");
+ Check(failedCancel.Status.Contains(fault=="unknown"?"结果未知":"会话已失效")&&!failedCancel.Status.Contains("请确认")&&!failedCancel.Status.Contains("已取消"),"cancel_"+fault+"_no_successful_retirement_claim");
+ long bytesAfterFailure=faultStream.Sent.Length;
+ await faultController.CloseAsync(CancellationToken.None);faultController.Open();
+ var reopenedFailure=faultController.Read();
+ Check(!await faultController.ConfirmAsync(oldFaultDisplay,CancellationToken.None)&&!await faultController.ConfirmAsync(reopenedFailure,CancellationToken.None)&&!await faultController.PrepareAsync(reopenedFailure,NewCombinedAction.Claim,CancellationToken.None),"cancel_"+fault+"_old_and_new_display_requests_rejected");
+ Check(faultStream.Sent.Length==bytesAfterFailure&&faultController.Read().Status==failedCancel.Status,"cancel_"+fault+"_reopen_does_not_retry_or_hide_failure");
+ using var faultWire=new MemoryStream(faultStream.Sent.ToArray());var sentOperations=new List<NewCombinedOperation>();Packet? faultFrame;
+ while((faultFrame=await FrameCodec.ReadAsync(faultWire)) is not null)if(faultFrame.Opcode==NewCombinedEquipmentTransport.Request)sentOperations.Add(NewCombinedEquipmentProtocol.Decode(faultFrame.Payload).Operation);
+ Check(sentOperations.SequenceEqual(new[]{NewCombinedOperation.Prepare,NewCombinedOperation.Cancel})&&faultStream.InjectedReadFailures==(fault=="io"?1:0),"cancel_"+fault+"_exactly_one_cancel_and_no_confirm");
+}
 Console.WriteLine($"PASS {checks} actual Controller/SelectedClient contracts; synthetic FrameCodec peer, no Host/scene");
 sealed class FrameStream(byte[] input):Stream
 {
@@ -87,16 +114,18 @@ sealed class FrameStream(byte[] input):Stream
  public override long Seek(long o,SeekOrigin s)=>throw new NotSupportedException();public override void SetLength(long n)=>throw new NotSupportedException();
 }
 
-sealed class PausedFrameStream(byte[] input,int pauseOffset):Stream
+sealed class PausedFrameStream(byte[] input,int pauseOffset,bool throwAtEnd=false):Stream
 {
  readonly MemoryStream received=new(input);
  readonly TaskCompletionSource waiting=new(TaskCreationOptions.RunContinuationsAsynchronously),released=new(TaskCreationOptions.RunContinuationsAsynchronously);
+ public int InjectedReadFailures{get;private set;}
  public MemoryStream Sent{get;}=new();public Task Waiting=>waiting.Task;public void Release()=>released.TrySetResult();
  public override bool CanRead=>true;public override bool CanWrite=>true;public override bool CanSeek=>false;
  public override long Length=>throw new NotSupportedException();public override long Position{get=>throw new NotSupportedException();set=>throw new NotSupportedException();}
  public override async ValueTask<int> ReadAsync(Memory<byte> buffer,CancellationToken cancellationToken=default)
  {
   if(received.Position>=pauseOffset&&!released.Task.IsCompleted){waiting.TrySetResult();await released.Task.WaitAsync(cancellationToken);}
+  if(throwAtEnd&&received.Position==received.Length){InjectedReadFailures++;throw new IOException("synthetic_cancel_read_failure");}
   return received.Read(buffer.Span);
  }
  public override int Read(byte[] b,int o,int c)=>throw new NotSupportedException("async fixture only");

@@ -49,3 +49,19 @@ All original 26 checks and nine asynchronous lifecycle checks passed (35 total).
 - Fixed candidate: exit 0, bounded_failure null, 3.76 seconds, group/process peaks 299856/160936 KiB; evidence/async-fixed/.
 - Fixed disk before/minimum/after: 2458763264 bytes. The unchanged 180-second/2048-MiB-group/1536-MiB-process guard, shared lock, 2.25-GiB preflight, 2.125-GiB early stop and 128-MiB output budget were used.
 - Offline restore and incremental build passed with zero warnings/errors. The separate full Client OOM and unknown-budget CombatTestNpc work remain outside this validation.
+
+
+## Late-ticket cancellation fault contracts, 2026-11-09
+
+This test-only follow-up supplements the preceding successful-Cancel coverage; no production source or protocol changed. The original 35 checks remain and four synthetic peer faults add nine checks each, for 71 passing assertions total. Each case pauses the Prepared response, closes and reopens the real controller, then lets the late response enter the existing Cancel path:
+
+| Cancel outcome | Existing client contract observed | Visible safety state |
+| --- | --- | --- |
+| Rejected reply | NeedsResync; State null; not forced closed; OutcomeUnknown false | Session invalid; all write actions disabled |
+| OutcomeUnknown reply | NeedsResync; State null; closed; OutcomeUnknown true | Outcome unknown; all write actions disabled |
+| EOF after Cancel send | Existing frame-read exception enters Failed(false); State null; NeedsResync and closed; OutcomeUnknown false | Session invalid; all write actions disabled |
+| IOException after Cancel send | Same Failed(false) contract; exactly one injected read exception | Session invalid; all write actions disabled |
+
+All four return false from the obsolete Prepare without adopting a pending action, do not claim successful cancellation, preserve their failure indication after another close/reopen, reject both stale and fresh display requests, and transmit exactly one Prepare and one Cancel with no Confirm or retry. The tests distinguish the Cancel return-false path from the thrown read-failure path and do not reinterpret Cancel failure as a completed item transaction. The peer is synthetic; no real server transaction or network fault is performed.
+
+The unchanged resource guard and shared lock were used once. Offline restore and incremental build had zero warnings/errors. Result: exit 0, bounded_failure null, 8.29 seconds, peak group 673416 KiB/process 537340 KiB. Disk before/minimum/after: 2458357760 / 2458349568 / 2458349568 bytes, within the unchanged preflight, stop and output limits. Exact logs are in evidence/cancel-faults/. These results do not constitute native UI, full Client, authenticated Host or end-to-end acceptance.
