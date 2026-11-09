@@ -1,0 +1,10 @@
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.93
+Unhandled exception. System.InvalidOperationException: EXPECTED_REJECTION:tamper-input-0-at-44071
+   at Program.<>c__DisplayClass0_0.<<Main>$>g__Reject|1(Action action, String name, Type type) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/SourceMapDefinitions/Program.cs:line 17
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/SourceMapDefinitions/Program.cs:line 106
+/workspace/scratch/82170c2f696a/main-integration-validation-20261109/map-definition-input-recovery/execute.sh: line 5:    60 Aborted                 dotnet /workspace/scratch/82170c2f696a/main-integration-validation-20261109/map-definition-input-recovery/bin/Release/net8.0/Test.dll /workspace/scratch/82170c2f696a/main-integration-validation-20261109/map-definition-input-recovery/inputs /workspace/scratch/82170c2f696a/main-integration-validation-20261109/map-definition-input-recovery/result.json

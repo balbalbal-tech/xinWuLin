@@ -1,0 +1,9 @@
+from pathlib import Path
+import json,hashlib
+s=Path('/workspace/scratch/82170c2f696a/main-integration-validation-20261109/map-definition-input-recovery');r=Path('/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108')
+a=json.loads((s/'result-r2.json').read_text());b=json.loads((r/'config/new-source-runtime-map-bindings-v1.json').read_text())
+assert a['planIdentitySha256']==b['definitionPlanIdentitySha256']
+assert a['rejected']==9 and a['checks']==22
+assert not a['runtimeActivated']
+for p,h in json.loads((s/'pins.json').read_text()).items():assert hashlib.sha256(Path(p).read_bytes()).hexdigest()==h,p
+print('PASS current binding plan identity and all input pins unchanged')

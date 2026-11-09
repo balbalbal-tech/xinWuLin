@@ -1,0 +1,98 @@
+{
+  "time": "2026-11-09T19:18:26.068654+00:00",
+  "base_main": "386000dad5e5a8747025ba9e5dc68896dc0c6bbe",
+  "candidate": [
+    {
+      "source": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/map-definition-input-recovery/candidate/tools/gs-map-source-catalog/DEFINITION-WITNESSES-RECOVERY.md",
+      "destination": "tools/gs-map-source-catalog/DEFINITION-WITNESSES-RECOVERY.md",
+      "sha256": "0c7097a1b41fc26d4acd6fbada03f49a7594cd403609353f81c557cc841e5a6a",
+      "status": "new; absent in main"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/map-definition-input-recovery/candidate/tools/gs-map-source-catalog/raw/maps__map_list.ini",
+      "destination": "tools/gs-map-source-catalog/raw/maps__map_list.ini",
+      "sha256": "495d259e88e587948297674aaa9bb00052351a06458aafaf5d7b57cd07148afb",
+      "status": "new; absent in main"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/map-definition-input-recovery/candidate/tools/gs-map-source-catalog/raw/maps__worldset_1.ini",
+      "destination": "tools/gs-map-source-catalog/raw/maps__worldset_1.ini",
+      "sha256": "85273441da2d1a156de82d7869e1a054258ae4831d8163df25ba8c0c7850435d",
+      "status": "new; absent in main"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/map-definition-input-recovery/candidate/tools/gs-map-source-catalog/raw/servercfg.ini",
+      "destination": "tools/gs-map-source-catalog/raw/servercfg.ini",
+      "sha256": "8546c40e0c831407ad6cf0cb3d680c33ddce038189a0898d936160b12f34a40e",
+      "status": "new; absent in main"
+    }
+  ],
+  "evidence": {
+    "final-candidate.json": {
+      "original": "final-candidate.json",
+      "sha256": "e2d00656a5c1a8a315bca46eaba6f1dea26ae82615d719deba8e346a02a3b2f1"
+    },
+    "pins.json": {
+      "original": "pins.json",
+      "sha256": "736350732b666687767a329dab6d793d452dd30ce7e029dacfecb6f0a480c9e8"
+    },
+    "CurrentContract.cs.txt": {
+      "original": "CurrentContract.cs",
+      "sha256": "197ff4992d5c14040a648394e317b6f2c2d7ca83499f541a26d369ea4b050e12"
+    },
+    "Test.csproj.txt": {
+      "original": "Test.csproj",
+      "sha256": "e51a365b2af1c7bf3324239d415ba13bad05ef1afd250a16da200d34b21f4a6d"
+    },
+    "execute.sh.txt": {
+      "original": "execute.sh",
+      "sha256": "3df93212e4f849036e3c3e0354fc8c5cf2601590cd0453eb5f2f28720f31b686"
+    },
+    "verify_current.py.txt": {
+      "original": "verify_current.py",
+      "sha256": "ff234c39b06ed688fa296f8fffd6429eae71ad9627d989d183852a7b0700ab67"
+    },
+    "owner_run-r2.py.txt": {
+      "original": "owner_run-r2.py",
+      "sha256": "86653b183e6ae4985abfb46350727b72df771fccaf86ef6cc1cc1f1b783d3089"
+    },
+    "result-r2.json": {
+      "original": "result-r2.json",
+      "sha256": "2062ad326a9c47f03e8ca6ad64fa7a7b40bf93c9b3af0fae5bc7abaab09268b1"
+    },
+    "complete-r2.log.txt": {
+      "original": "complete-r2.log",
+      "sha256": "6c94081e7658ca3e0647037c8f2fbd28e796e52003aea6f311ba60d9d0cc159a"
+    },
+    "complete-r2.log.result.json": {
+      "original": "complete-r2.log.result.json",
+      "sha256": "fef02fb3000becea9261e726663d991c29e79865fbcdc6d845f4caf997473d49"
+    },
+    "disk-r2.json": {
+      "original": "disk-r2.json",
+      "sha256": "f711cf0a29f57d4ef436e7328854193d73f5509b16d3f1ed262e0a7104795fd8"
+    },
+    "old-test-failure/Test.csproj.txt": {
+      "original": "old-test-failure/Test.csproj",
+      "sha256": "3b14480b8210938d6afa0d02d789c1e87e5ff2d347392c59ad415da1f05b8c69"
+    },
+    "old-test-failure/complete.log.txt": {
+      "original": "old-test-failure/complete.log",
+      "sha256": "ffa47ec8131d58037f4d76bb4ebd77f16e7e4abdb497ccad1e37d3d16ce6690f"
+    },
+    "old-test-failure/complete.log.result.json": {
+      "original": "old-test-failure/complete.log.result.json",
+      "sha256": "58d56b718c45edddb058cab07201323537982468bbe2acf518e166f5398407af"
+    },
+    "old-test-failure/disk.json": {
+      "original": "old-test-failure/disk.json",
+      "sha256": "724bf5afd7c7d1a7f700d4d29eabb8c5cee7f542fe14d89f344c0e0d4d4099b4"
+    },
+    "old-test-failure/execute.sh.txt": {
+      "original": "old-test-failure/execute.sh",
+      "sha256": "e55a354156715b2da1af9e9bdb8159a2d3f8cdeef9bbd8d1248a6600d96e5b29"
+    }
+  },
+  "verification": "Existing current-contract22/9 execution and current compiler/source hash equivalence. Old exact-byte negative failure retained: current contract allows valid variants and records actual identity; semantic variant identity differs from the current binding, but downstream Host/binding execution was not run. Not a new run or old5231/46 suite pass; no runtime activation.",
+  "raw_whitespace": "Exact historical raw bytes preserved including CRLF and trailing whitespace; not normalized because source identity depends on exact bytes."
+}

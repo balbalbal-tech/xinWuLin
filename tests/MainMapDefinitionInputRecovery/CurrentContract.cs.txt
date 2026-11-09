@@ -1,0 +1,22 @@
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Security.Cryptography;
+using Jianxia2.SourceMapDefinitions;
+string root=args[0];byte[][] raw=[File.ReadAllBytes(Path.Combine(root,"raw/maps__map_list.ini")),File.ReadAllBytes(Path.Combine(root,"raw/servercfg.ini")),File.ReadAllBytes(Path.Combine(root,"raw/maps__worldset_1.ini")),File.ReadAllBytes(Path.Combine(root,"effective-map-catalog.json"))];
+int checks=0,rejected=0;void Check(bool b,string n){if(!b)throw new Exception(n);checks++;Console.WriteLine("PASS "+n);}
+SourceMapDefinitionPlan Compile(byte[][] b)=>SourceMapDefinitionCompiler.Compile(new(b[0],b[1],b[2],b[3]));
+byte[][] Copy()=>raw.Select(b=>b.ToArray()).ToArray();
+void Reject(byte[][] b,string n){try{Compile(b);}catch(Exception e)when(e is SourceMapDefinitionException or JsonException){rejected++;Check(true,n);return;}throw new Exception("accepted "+n);}
+var plan=Compile(raw);var binding=JsonNode.Parse(File.ReadAllText(args[1]))!;string expected=binding["definitionPlanIdentitySha256"]!.GetValue<string>();
+Check(plan.Maps.Count==693,"maps693");Check(plan.StemGroups.Count==255,"stems255");Check(plan.ServerSelectedCandidateCount==318,"selected318");Check(plan.IdentitySha256==expected,"current_binding_plan_identity");Check(plan.InputWitnesses.Count==4,"four_witnesses");
+foreach(var prefix in new[]{Encoding.UTF8.GetBytes(" \n"),new byte[]{239,187,191}}){var v=Copy();v[3]=prefix.Concat(v[3]).ToArray();var other=Compile(v);Check(other.IdentitySha256==plan.IdentitySha256,"format_variant_preserves_published_semantics");Check(other.InputWitnesses[3].Sha256!=plan.InputWitnesses[3].Sha256,"format_variant_records_observed_bytes");}
+var changed=Copy();var catalog=JsonNode.Parse(changed[3])!;var first=catalog["maps"]![0]!;first["dynamicCandidatePoints"]=first["dynamicCandidatePoints"]!.GetValue<int>()+1;changed[3]=Encoding.UTF8.GetBytes(catalog.ToJsonString());var altered=Compile(changed);Check(altered.IdentitySha256!=expected,"semantic_variant_not_existing_binding_identity");Check(altered.InputWitnesses[3].Sha256==Convert.ToHexString(SHA256.HashData(changed[3])).ToLowerInvariant(),"semantic_variant_observed_sha");Check(Compile(changed).IdentitySha256==altered.IdentitySha256,"changed_identity_deterministic");
+for(int i=0;i<4;i++){var v=Copy();v[i]=[];Reject(v,"empty_input_"+i);}
+var huge=Copy();huge[1]=new byte[SourceMapDefinitionCompiler.MaximumServerConfigBytes+1];Reject(huge,"server_budget");
+var bad=Copy();bad[3]=Encoding.UTF8.GetBytes("{\"maps\":[],\"maps\":[]}");Reject(bad,"duplicate_json");
+bad=Copy();catalog=JsonNode.Parse(bad[3])!;catalog["maps"]!.AsArray().RemoveAt(0);bad[3]=Encoding.UTF8.GetBytes(catalog.ToJsonString());Reject(bad,"missing_map");
+bad=Copy();catalog=JsonNode.Parse(bad[3])!;catalog["maps"]![0]!["stem"]="wrong_stem";bad[3]=Encoding.UTF8.GetBytes(catalog.ToJsonString());Reject(bad,"map_raw_crosscheck");
+bad=Copy();catalog=JsonNode.Parse(bad[3])!;catalog["maps"]![0]!["selectedByServer1"]=!catalog["maps"]![0]!["selectedByServer1"]!.GetValue<bool>();bad[3]=Encoding.UTF8.GetBytes(catalog.ToJsonString());Reject(bad,"world_selection_crosscheck");
+var mutable=Copy();var snapshot=Compile(mutable);string identity=snapshot.IdentitySha256;mutable[0][0]^=1;Check(snapshot.IdentitySha256==identity&&snapshot.InputWitnesses[0].Sha256==plan.InputWitnesses[0].Sha256,"caller_mutation_cannot_change_snapshot");
+File.WriteAllText(args[2],JsonSerializer.Serialize(new{checks,rejected,planIdentitySha256=plan.IdentitySha256,bindingIdentity=expected,semanticVariantIdentity=altered.IdentitySha256,runtimeActivated=false,oldTest="retained failed; 5231/46 not claimed"},new JsonSerializerOptions{WriteIndented=true}));Console.WriteLine($"PASS TOTAL {checks} current contract, {rejected} structural rejections");

@@ -1,0 +1,6 @@
+set -eu
+source /workspace/scratch/82170c2f696a/cloud-toolchain-20261108/env.sh
+export PYTHONDONTWRITEBYTECODE=1
+dotnet build /workspace/scratch/82170c2f696a/main-integration-validation-20261109/map-definition-input-recovery/Test.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/ActorViewThinBaseline/NuGet.Config -v:q
+dotnet /workspace/scratch/82170c2f696a/main-integration-validation-20261109/map-definition-input-recovery/bin/Release/net8.0/Test.dll /workspace/scratch/82170c2f696a/main-integration-validation-20261109/map-definition-input-recovery/inputs /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/config/new-source-runtime-map-bindings-v1.json /workspace/scratch/82170c2f696a/main-integration-validation-20261109/map-definition-input-recovery/result-r2.json
+python3 /workspace/scratch/82170c2f696a/main-integration-validation-20261109/map-definition-input-recovery/verify_current.py
