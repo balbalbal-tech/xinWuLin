@@ -1,0 +1,13 @@
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/equipment-bag-quick-validation-20261109/Quick.csproj (in 55 ms).
+  Quick -> /workspace/scratch/82170c2f696a/equipment-bag-quick-validation-20261109/out/Jianxia2.BusinessHost.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.43
+Unhandled exception. System.IO.FileNotFoundException: Could not load file or assembly 'Jianxia2.Shared, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'. The system cannot find the file specified.
+
+File name: 'Jianxia2.Shared, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'
+/workspace/scratch/82170c2f696a/equipment-bag-quick-validation-20261109/execute.sh: line 6:    73 Aborted                 dotnet /workspace/scratch/82170c2f696a/equipment-bag-quick-validation-20261109/out/Jianxia2.BusinessHost.Tests.dll /workspace/scratch/82170c2f696a/equipment-bag-quick-validation-20261109/report.json /workspace/scratch/82170c2f696a/equipment-bag-persistence-20261108 quick

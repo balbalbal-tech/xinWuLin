@@ -1,0 +1,5 @@
+QA_STAGE equipment_orders
+QA_STAGE item_atomic_faults
+QA_STAGE equipment_bag_atomic_faults
+QA_STAGE combat_potions_death
+{"status":"passed","phase":"quick","checks":465,"itemIntegrationRan":true,"qaMetrics":{"deathActualCasts":177,"deathReturnFullSnapshotDeltaBytes":1412},"scope":"actual in-process production service/store; not TCP, shared outbound race, Godot, or original native parity"}

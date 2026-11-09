@@ -61,6 +61,7 @@ internal static partial class QaCases
         {
             Console.WriteLine("QA_STAGE equipment_orders"); EquipmentOrders(root);
             Console.WriteLine("QA_STAGE item_atomic_faults"); ItemFaults(root);
+            Console.WriteLine("QA_STAGE equipment_bag_atomic_faults"); EquipmentBagFaults(root);
             Console.WriteLine("QA_STAGE combat_potions_death"); ConsumablesAndDeath(root);
         }
         else if (phase == "capacity")

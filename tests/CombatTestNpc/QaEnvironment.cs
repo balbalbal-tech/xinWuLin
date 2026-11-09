@@ -49,7 +49,7 @@ internal static class QaEnvironment
     {
         var combat = new CombatTestCombatService(Catalog, rules);
         service.ApplyExtraCommand = (state, id, q, now) => CombatTestItemPolicy.Handles(q.Action)
-            ? Items.Apply(state, id, q.Action, q.ItemInstanceId, q.ItemGeneration, q.EquipmentSlot, q.OperationId, now)
+            ? Items.Apply(state, id, q.Action, q.ItemInstanceId, q.ItemGeneration, q.EquipmentSlot, q.OperationId, now, q.BagMove, q.EquipmentBagDrop)
             : combat.Apply(state, id, q, now);
         service.DecorateState = (state, id, view) => view with
         {

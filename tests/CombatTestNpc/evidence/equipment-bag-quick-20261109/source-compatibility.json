@@ -1,0 +1,14 @@
+{
+  "method": "Read-only inspection of matching Portable PDB document SHA256 and PE CodeView identities; generated obj/bin documents excluded. Aggregate manifests observed during forensic inspection; full document manifest was not persisted.",
+  "baseline": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+  "dll_pdb_identity_matches": 86,
+  "distinct_nongenerated_source_documents_matching_candidate": 1619,
+  "source_missing_or_mismatched": 0,
+  "source_manifest_sha256": "d2e988d10a69beb995dad34f3834dffb9e03227d5573a63db8bf140247d00ec4",
+  "actual_dependency_project_files_matching": 86,
+  "project_manifest_sha256": "094a909f24b6751cf5e22d4908e88c40e4508ea7b76ebabe6adeef154d07aa39",
+  "resource_files_matching": 301,
+  "resource_manifest_sha256": "59d6d5da5864482f4f253f434d36a1b6d76450719c28afc5cf8d8ee73d13a61f",
+  "embedded_payloads_found_verbatim": 85,
+  "boundary": "Payload presence check, not a complete CLI resource-name parser. This is cached production binary reuse, not a new full Host build."
+}
