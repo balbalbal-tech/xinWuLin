@@ -376,6 +376,8 @@ public partial class ConfiguredWorldMapView : Control
             sort.TooltipText="NEW：仅按点击时坐标到入口的直线距离排序；移动后可再次点击重排。不代表步行距离、可达性或准入，不自动走路或传送。不可用入口仍保留原禁用状态。";
             _content.AddChild(sort);
         }
+        string incoming=WorldMapIncomingPortals.Describe(catalog,selected.Id,_experimentalPortalWalk,_experimentalMapSet);
+        if(incoming.Length>0){var incomingLabel=Ui.Wrap(incoming,14,Ui.Muted);incomingLabel.Name="WorldMapIncomingPortals";_content.AddChild(incomingLabel);}
         BuildDetailImage(selected, portals, npcs);
         var portalScroll = new ScrollContainer { CustomMinimumSize = new(0, 70), SizeFlagsVertical = SizeFlags.ExpandFill,
             HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled }; _content.AddChild(portalScroll);
