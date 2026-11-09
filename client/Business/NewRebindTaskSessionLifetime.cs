@@ -48,6 +48,16 @@ internal sealed partial class NewRebindTaskSessionLifetime:IDisposable
   try{Require();return await dialogue.ConfirmAsync(expected,stop);}
   catch{Dispose();throw;}finally{transitions.Release();}
  }
+ internal async Task CloseDialogueAsync(NewRebindDialogueDisplay? expected,CancellationToken stop)
+ {
+  await transitions.WaitAsync(stop);
+  try
+  {
+   if(expected is null||dialogue.Current is not{} current||!ReferenceEquals(expected.Owner,current.Owner)||!ReferenceEquals(expected.Conversation,current.Conversation))return;
+   Require();await dialogue.CloseAsync(stop);Require();
+  }
+  catch{Dispose();throw;}finally{transitions.Release();}
+ }
  internal async Task CloseDialogueAsync(CancellationToken stop)
  {
   await transitions.WaitAsync(stop);

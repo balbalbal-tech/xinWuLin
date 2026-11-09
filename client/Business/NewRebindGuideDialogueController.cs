@@ -4,13 +4,15 @@ namespace Jianxia2.Client.Business;
 
 internal enum NewRebindDialogueStep { Page,Accept }
 internal sealed record NewRebindDialogueDisplay(object Owner,long Revision,uint QuestId,
- NewRebindDialogueStep Step,int PageIndex,int PageCount,string Text,bool Waiting);
+ NewRebindDialogueStep Step,int PageIndex,int PageCount,string Text,bool Waiting)
+{internal object Conversation{get;init;}=new();}
 // Optional presentation owner over the existing selected TLS client. It never
 // reads the stream itself and never manufactures a task or contact capability.
 internal sealed class NewRebindGuideDialogueController:IDisposable
 {
  readonly INewRebindGuideExchange client;readonly object owner=new();
  ImmutableArray<NewRebindGuidePage> pages=[];NewRebindDialogueDisplay? current;
+ object conversation=new();
  long revision,rootRevision,replyId;string rootHash="";bool busy,closed;
  internal NewRebindGuideDialogueController(INewRebindGuideExchange client)=>this.client=client;
  internal NewRebindDialogueDisplay? Current
@@ -29,7 +31,7 @@ internal sealed class NewRebindGuideDialogueController:IDisposable
    if(closed)return false;LastOutcome=reply.Code;if(reply.Code==NewRebindGuideCode.OutcomeUnknown){Retire();return false;}
    if(reply.Code!=NewRebindGuideCode.Pages){current=null;return false;}
    pages=reply.Pages.ToImmutableArray();rootRevision=reply.StoreRevision;rootHash=reply.RootSha256;replyId=reply.RequestId;
-   current=new(owner,++revision,quest,NewRebindDialogueStep.Page,0,pages.Length,pages[0].Text,false);return true;
+   conversation=new();current=new(owner,++revision,quest,NewRebindDialogueStep.Page,0,pages.Length,pages[0].Text,false){Conversation=conversation};return true;
   }catch(NewRebindGuideStaleIntentException){current=null;LastOutcome=null;return false;}catch{Retire();throw;}finally{busy=false;}
  }
  internal async Task<bool> ConfirmAsync(NewRebindDialogueDisplay display,CancellationToken stop)
@@ -39,7 +41,7 @@ internal sealed class NewRebindGuideDialogueController:IDisposable
   try{
    var reply=display.Step==NewRebindDialogueStep.Page?await client.AcknowledgeBoundAsync(display.PageIndex,replyId,stop):await client.AcceptBoundAsync(display.QuestId,replyId,stop);
    if(closed)return false;LastOutcome=reply.Code;if(reply.Code==NewRebindGuideCode.OutcomeUnknown){Retire();return false;}rootRevision=reply.StoreRevision;rootHash=reply.RootSha256;replyId=reply.RequestId;
-   if(display.Step==NewRebindDialogueStep.Page&&reply.Code==NewRebindGuideCode.Acknowledged){int next=display.PageIndex+1;current=next<pages.Length?new(owner,++revision,display.QuestId,NewRebindDialogueStep.Page,next,pages.Length,pages[next].Text,false):new(owner,++revision,display.QuestId,NewRebindDialogueStep.Accept,next,pages.Length,"原接取对白已逐页确认。是否接取任务？",false);return true;}
+   if(display.Step==NewRebindDialogueStep.Page&&reply.Code==NewRebindGuideCode.Acknowledged){int next=display.PageIndex+1;current=next<pages.Length?new(owner,++revision,display.QuestId,NewRebindDialogueStep.Page,next,pages.Length,pages[next].Text,false){Conversation=conversation}:new(owner,++revision,display.QuestId,NewRebindDialogueStep.Accept,next,pages.Length,"原接取对白已逐页确认。是否接取任务？",false){Conversation=conversation};return true;}
    current=null;return display.Step==NewRebindDialogueStep.Accept&&reply.Code==NewRebindGuideCode.Applied;
   }catch(NewRebindGuideStaleIntentException){current=null;LastOutcome=null;return false;}catch{Retire();throw;}finally{busy=false;}
  }

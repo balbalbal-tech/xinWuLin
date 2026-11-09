@@ -16,8 +16,8 @@ internal sealed partial class NewRebindGuideDialogueView
  // shared connection; destroying a still-bound view remains a session exit.
  internal async Task DismissAsync(CancellationToken stop)
  {
-  var owner=controller;var session=lifetime;Retire();
-  if(session is not null)await session.CloseDialogueAsync(stop);
+  var owner=controller;var session=lifetime;var expected=shown;Retire();
+  if(session is not null)await session.CloseDialogueAsync(expected,stop);
   else if(owner is not null)await owner.CloseAsync(stop);
  }
 }
