@@ -486,7 +486,7 @@ public partial class ConfiguredWorldMapView : Control
                 var pointRow=visibleNpcs[(int)index-1];
                 bool located=LocateEntityPoint(pointRow,generation,rowsGeneration);
                 npcNotice.Text=located
-                    ? $"NEW 配置点：{pointRow.Name} [{pointRow.SpawnId}] · X {Number(pointRow.X)} / Z {Number(pointRow.Z)}。仅滚图高亮，不表示活体位置或目标锁定。"
+                    ? DescribeEntityPointPreview(pointRow)
                     : "当前底图、配置点或布局不可定位；没有移动、交互或传送。";
                 if(located&&_content?.GetParent() is ScrollContainer details&&_detailImageScroll is{} imageScroll)
                     details.EnsureControlVisible(imageScroll);
@@ -500,7 +500,7 @@ public partial class ConfiguredWorldMapView : Control
                     var pointRow=visibleNpcs[(int)index];
                     npcList.AcceptEvent();
                     npcNotice.Text=LocateEntityPoint(pointRow,generation,rowsGeneration)
-                        ? $"NEW 配置点：{pointRow.Name} [{pointRow.SpawnId}] · X {Number(pointRow.X)} / Z {Number(pointRow.Z)}。仅滚图高亮，不表示活体位置或目标锁定。"
+                        ? DescribeEntityPointPreview(pointRow)
                         : "当前底图、配置点或布局不可定位；没有移动、交互或传送。";
                     return;
                 }

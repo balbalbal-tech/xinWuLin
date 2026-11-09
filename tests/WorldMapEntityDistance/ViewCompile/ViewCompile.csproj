@@ -1,0 +1,21 @@
+<Project Sdk="Godot.NET.Sdk/4.6.3">
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><EnableDefaultCompileItems>false</EnableDefaultCompileItems><ClientRoot>$(MSBuildThisFileDirectory)../../../client</ClientRoot></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(ClientRoot)/UI/ConfiguredWorldMapView*.cs"/>
+    <Compile Include="$(ClientRoot)/UI/WorldMapEntityDistance.cs"/>
+    <Compile Include="$(ClientRoot)/UI/WorldMapCatalog.cs"/>
+    <Compile Include="$(ClientRoot)/UI/WorldMapLocalZoom.cs"/>
+    <Compile Include="$(ClientRoot)/UI/WorldMapEntitySearch.cs"/>
+    <Compile Include="$(ClientRoot)/UI/OriginalWorldMapLocalMap.cs"/>
+    <Compile Include="$(ClientRoot)/UI/OriginalWorldMapRegions.cs"/>
+    <Compile Include="$(ClientRoot)/UI/Ui.cs"/>
+    <Compile Include="$(ClientRoot)/UI/SourceIcons.cs"/>
+    <Compile Include="$(ClientRoot)/UI/SourceFonts.cs"/>
+    <Compile Include="$(ClientRoot)/UI/SourcePrefabView*.cs"/>
+    <Compile Include="$(ClientRoot)/UI/SourceScrollRegion.ButtonDrag.cs"/>
+    <Compile Include="$(ClientRoot)/UI/SourceUiResourceAssets.cs"/>
+    <Compile Include="$(ClientRoot)/UI/SourceUiPngInput.cs"/>
+    <Compile Include="$(ClientRoot)/World/AssetFile.cs"/>
+    <Compile Include="$(ClientRoot)/Business/ConfiguredWorld/NewConfiguredPortalFeedback.cs"/>
+  </ItemGroup>
+</Project>
