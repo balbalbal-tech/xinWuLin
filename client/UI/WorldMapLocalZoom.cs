@@ -21,6 +21,31 @@ public static class WorldMapLocalZoom
         layout=new(width,height,canvasWidth,canvasHeight);return true;
     }
 
+    // NEW display-only normalized viewport center. A fitted axis uses the
+    // image center, not the center of blank space beyond the image.
+    public static bool TryViewportCenter(double canvasWidth,double canvasHeight,double pageWidth,double pageHeight,
+        double horizontal,double vertical,out WorldMapLocalScrollTarget ratio)
+    {
+        ratio=default;
+        if(!ValidExtent(canvasWidth)||!ValidExtent(canvasHeight)||!ValidExtent(pageWidth)||!ValidExtent(pageHeight)||
+            !double.IsFinite(horizontal)||!double.IsFinite(vertical)||horizontal<0||vertical<0||
+            horizontal>Math.Max(0,canvasWidth-pageWidth)||vertical>Math.Max(0,canvasHeight-pageHeight))return false;
+        ratio=new((horizontal+Math.Min(pageWidth,canvasWidth)/2)/canvasWidth,
+            (vertical+Math.Min(pageHeight,canvasHeight)/2)/canvasHeight);return true;
+    }
+
+    public static bool TryRestoreViewportCenter(WorldMapLocalScrollTarget ratio,double canvasWidth,double canvasHeight,
+        double pageWidth,double pageHeight,out WorldMapLocalScrollTarget target)
+    {
+        target=default;
+        if(!ValidExtent(canvasWidth)||!ValidExtent(canvasHeight)||!ValidExtent(pageWidth)||!ValidExtent(pageHeight)||
+            !double.IsFinite(ratio.Horizontal)||!double.IsFinite(ratio.Vertical)||
+            ratio.Horizontal<0||ratio.Horizontal>1||ratio.Vertical<0||ratio.Vertical>1)return false;
+        target=new(Math.Clamp(ratio.Horizontal*canvasWidth-pageWidth/2,0,Math.Max(0,canvasWidth-pageWidth)),
+            Math.Clamp(ratio.Vertical*canvasHeight-pageHeight/2,0,Math.Max(0,canvasHeight-pageHeight)));return true;
+    }
+    private static bool ValidExtent(double value)=>double.IsFinite(value)&&value>0&&value<=int.MaxValue;
+
     // NEW explicit view centering. The caller supplies the actual scroll page
     // sizes after layout; this is not original automatic centering or movement.
     public static bool TryCenter(OriginalWorldMapLocalMap? map,double x,double z,

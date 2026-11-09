@@ -1,0 +1,7 @@
+# f700 zoom and published portal-preview union
+
+Parent main c1d37447 includes preview5c; merge parent f70074177 retains both. Static review confirms old locate, new highlight, filter/draft/incoming and owner guards survive. Zoom restores the shared marker ratio and deferred center only for current generation and exact live scroll.
+
+New independent actual main source validation:46 pure zoom checks, then complete31-source View compilation including both preview sources, zero warnings/errors. Pure3.51s/group342328/process191428KiB,495616B<8MiB; View4.52s/group410824/process254388KiB,897024B<12MiB. Original120/1024/768,shared lock,2.25 startup/2.125 earlystop/2GiB reserve unchanged. All6/31 pins match final sources. No Godot scene/native scroll/fullClient or old harness execution.
+
+The first new runner accidentally retained the old relative stage string. It ran the old pure command and exited0 inside, but the outer wrapper exited125 because the new record did not exist. This is NOT new union acceptance. Its full runner/log/actual record are preserved in misrouted-attempt; old three receipt files were restored byte-for-byte from the immutable23-path recovery package only after saving the new attempt. The path-only correction uses distinct new stages, and final guard commands/records plus input pins are checked. Original historical main-integration evidence remains unchanged and does not claim preview coverage.

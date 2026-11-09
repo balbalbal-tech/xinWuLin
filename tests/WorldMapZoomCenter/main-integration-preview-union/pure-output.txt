@@ -1,0 +1,56 @@
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapZoomCenter/WorldMapZoomCenter.csproj (in 77 ms).
+  WorldMapZoomCenter -> /workspace/scratch/82170c2f696a/main-integration-validation-20261109/map-zoom-preview-union-pure/build/WorldMapZoomCenter/bin/Release/net8.0/WorldMapZoomCenter.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.16
+PASS 1: capture visible center
+PASS 2: zoom preserves normalized center
+PASS 3: round trip center
+PASS 4: fitted image center excludes blank space
+PASS 5: fit to zoom centers newly scrollable image
+PASS 6: edge clamp
+PASS 7: fit reset has no scroll
+PASS 8: new page dimensions used
+PASS 9: invalid canvas NaN
+PASS 10: invalid page NaN
+PASS 11: invalid restore extent NaN
+PASS 12: invalid canvas Infinity
+PASS 13: invalid page Infinity
+PASS 14: invalid restore extent Infinity
+PASS 15: invalid canvas -Infinity
+PASS 16: invalid page -Infinity
+PASS 17: invalid restore extent -Infinity
+PASS 18: invalid canvas 0
+PASS 19: invalid page 0
+PASS 20: invalid restore extent 0
+PASS 21: invalid canvas -1
+PASS 22: invalid page -1
+PASS 23: invalid restore extent -1
+PASS 24: invalid canvas 2147483648
+PASS 25: invalid page 2147483648
+PASS 26: invalid restore extent 2147483648
+PASS 27: invalid scroll NaN
+PASS 28: invalid scroll Infinity
+PASS 29: invalid scroll -1
+PASS 30: invalid scroll 601
+PASS 31: invalid ratio NaN
+PASS 32: invalid ratio -Infinity
+PASS 33: invalid ratio -0.1
+PASS 34: invalid ratio 1.1
+PASS 35: real Quanzhou zoom step 0
+PASS 36: real Quanzhou zoom step 1
+PASS 37: real Quanzhou zoom step 2
+PASS 38: real Quanzhou zoom step 3
+PASS 39: real Quanzhou zoom step 4
+PASS 40: real Quanzhou zoom step 5
+PASS 41: real Quanzhou zoom step 6
+PASS 42: real Quanzhou zoom step 7
+PASS 43: real Quanzhou zoom step 8
+PASS 44: real Quanzhou zoom step 9
+PASS 45: real Quanzhou zoom step 10
+PASS 46: capture remains immutable
+PASS TOTAL 46 WORLD_MAP_ZOOM_CENTER
