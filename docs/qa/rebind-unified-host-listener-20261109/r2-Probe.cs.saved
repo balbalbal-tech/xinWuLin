@@ -1,0 +1,87 @@
+using Godot;
+using Jianxia2.Client.Business;
+using System.Net;using System.Net.Sockets;using System.Net.Security;using System.Security.Cryptography.X509Certificates;using Jianxia2.Shared;
+using System.Diagnostics;using System.Text;using System.Text.Json;using System.Text.Json.Nodes;using System.Security.Cryptography;
+using Jianxia2.BusinessHost.ConfiguredWorld;using Jianxia2.Shared.ConfiguredWorld;
+using XinWuLin.All31Combat;using XinWuLin.All31ManualLevel.Persistence;using XinWuLin.All31SourceMonsters;using XinWuLin.NewQuest1201;using XinWuLin.NewQuest1201.Persistence;
+using G=XinWuLin.GenericNewQuest;
+using Jianxia2.BusinessHost.SourceItems;
+public partial class Probe:Node
+{
+ public override async void _Ready(){try{await Run(new[]{System.Environment.GetEnvironmentVariable("COORDINATOR_REPO")!,System.Environment.GetEnvironmentVariable("COORDINATOR_FRESH")!});GetTree().Quit();}catch(Exception error){GD.PrintErr(error);GetTree().Quit(1);}}
+ async Task Run(string[] args){
+string repo=Path.GetFullPath(args[0]),fresh=Path.GetFullPath(args[1]),config=Path.Combine(repo,"config/new-configured-world");if(Directory.Exists(fresh))throw new Exception("fresh required");Directory.CreateDirectory(fresh);
+int checks=0;void Check(string n,bool b){if(!b)throw new Exception(n);Console.WriteLine($"PASS {++checks} {n}");}void Reject(string n,Action a){try{a();}catch(Exception e)when(e is InvalidDataException or InvalidOperationException or IOException){Check(n,true);return;}throw new Exception("accepted "+n);}
+var policy=PinnedPolicy.Load(File.ReadAllBytes(Path.Combine(config,"quest1201-new-policy.v1.json")));var registry=All31Registry.LoadFile(Path.Combine(config,"all31-monster-registry.v1.json"));var startup=NewDefaultGenericQuestStartup.LoadGuides1206And1209(config,Path.Combine(config,"npc-readonly-source.v1.json.gz"));var normal=startup.GuideBinding!.Deployment;
+var binding=NewGuide1267SourceBinding.Compile(File.ReadAllBytes(Path.Combine(repo,"config/reviewed-task-candidates/guide1267-1269-admission.v1.json")),File.ReadAllBytes(Path.Combine(config,"npc-readonly-source.v1.json.gz")));var reviewed=binding.Deployment;
+var catalog=NewConfiguredWorldCatalog.Load(Path.Combine(repo,"config/configured-world/maps.NEW168-170.v1.json"),Path.Combine(repo,"client/assets/maps"),NewConfiguredWorldNavigationUse.IsolatedMap168And170PointRoadTest,true);
+var population=NewConfiguredPopulationCatalog.Load(Path.Combine(config,"population.packed.v1.json"),true);
+var factory=new NewRebindCharacterWorldRootFactory(catalog,1,Path.Combine(config,"quest1201-new-policy.v1.json"),Path.Combine(config,"all31-monster-registry.v1.json"),population.IdentitySha256,startup.NpcSource.IdentitySha256,startup,Path.Combine(repo,"config/reviewed-task-candidates/guide1267-1269-admission.v1.json"));
+string credential=Convert.ToHexString(System.Security.Cryptography.RandomNumberGenerator.GetBytes(32)).ToLowerInvariant();string domain=Path.Combine(fresh,"directory");
+using(var setup=NewOrdinaryCharacterDirectory.CreateFresh(domain,factory,credential)){var management=setup.Authenticate(credential);var listing=setup.List(management);_=setup.ConfirmCreate(management,setup.PrepareCreate(management,listing.Revision,Guid.NewGuid(),"Host入口",3));}
+var clock=new Clock();
+var deployment=new NewRebindUnifiedHostEntry.Deployment(1,NewRebindUnifiedHostEntry.Mode,domain,factory.Identity,catalog.IdentitySha256,population.IdentitySha256,RebindUnifiedFrameRoute.Identity(binding),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256);
+
+using var rsa=RSA.Create(2048);var request=new CertificateRequest("CN=localhost",rsa,HashAlgorithmName.SHA256,RSASignaturePadding.Pkcs1);using var certificate=request.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-1),DateTimeOffset.UtcNow.AddMinutes(10));
+string certPath=Path.Combine(fresh,"test-only-cert.pem"),keyPath=Path.Combine(fresh,"test-only-key.pem"),deploymentPath=Path.Combine(fresh,"deployment.json"),launchPath=Path.Combine(fresh,"launch.json");
+File.WriteAllText(certPath,certificate.ExportCertificatePem());File.WriteAllText(keyPath,rsa.ExportPkcs8PrivateKeyPem());
+var jsonOptions=new JsonSerializerOptions{PropertyNamingPolicy=JsonNamingPolicy.CamelCase};File.WriteAllText(deploymentPath,JsonSerializer.Serialize(deployment,jsonOptions));
+int Port(){using var probe=new TcpListener(IPAddress.Loopback,0);probe.Start();return ((IPEndPoint)probe.LocalEndpoint).Port;}
+var configuration=new NewRebindUnifiedHostLaunch.Configuration(1,NewRebindUnifiedHostLaunch.Mode,deploymentPath,Path.Combine(repo,"config/configured-world/maps.NEW168-170.v1.json"),Path.Combine(repo,"client/assets/maps"),Path.Combine(config,"population.packed.v1.json"),config,Path.Combine(config,"npc-readonly-source.v1.json.gz"),Path.Combine(repo,"config/reviewed-task-candidates/guide1267-1269-admission.v1.json"),1,NewConfiguredWorldNavigationUse.IsolatedMap168And170PointRoadTest,certPath,keyPath,Port());
+File.WriteAllText(launchPath,"{\"version\":1,\"version\":1}");Reject("duplicate launch JSON refused",()=>NewRebindUnifiedHostLaunch.Load(launchPath));
+string[] launchArgs={NewRebindUnifiedHostLaunch.Option,launchPath};
+void Write(NewRebindUnifiedHostLaunch.Configuration value)=>File.WriteAllText(launchPath,JsonSerializer.Serialize(value,jsonOptions));
+void PortFree(int port){using var probe=new TcpListener(IPAddress.Loopback,port);probe.Start();Check("listener port released",true);}
+Check("default arguments do not select new mode",!NewRebindUnifiedHostLaunch.Requested(Array.Empty<string>()));
+bool mixed=false;try{NewRebindUnifiedHostLaunch.ParseArguments(new[]{NewRebindUnifiedHostLaunch.Option,launchPath,"--port","9001"});}catch(ArgumentException){mixed=true;}Check("mixed legacy options rejected",mixed);
+foreach(string failure in new[]{"missing-path","wrong-identity","missing-key"})
+{
+ var current=configuration with{Port=Port()};Write(failure=="missing-key"?current with{PrivateKeyPem=Path.Combine(fresh,"absent.pem")}:current);
+ File.WriteAllText(deploymentPath,JsonSerializer.Serialize(failure=="wrong-identity"?deployment with{FactoryIdentity=new string('e',64)}:deployment,jsonOptions));
+ bool rejected=false;try{await NewRebindUnifiedHostLaunch.RunAsync(failure=="missing-path"?new[]{NewRebindUnifiedHostLaunch.Option,Path.Combine(fresh,"absent.json")}:launchArgs);}catch(Exception e)when(e is IOException or InvalidDataException){rejected=true;}
+ Check(failure+" fails before listening",rejected);PortFree(current.Port);using var available=NewOrdinaryCharacterDirectory.Open(domain,factory);Check(failure+" leaves existing directory available",available.List(available.Authenticate(credential)).Rows.Length==1);
+}
+File.WriteAllText(deploymentPath,JsonSerializer.Serialize(deployment,jsonOptions));
+foreach(string scenario in new[]{"normal","auth-rejected","cancel-accept","cancel-handshake","invalid-tls","cancel-serve"})
+{
+ var current=configuration with{Port=Port()};Write(current);using var stop=new CancellationTokenSource(TimeSpan.FromSeconds(15));var serving=NewRebindUnifiedHostLaunch.RunAsync(launchArgs,stop.Token);
+ if(serving.IsCompleted)await serving;
+ if(scenario=="cancel-accept"){stop.Cancel();try{await serving;}catch(OperationCanceledException){}Check("actual listener accepts cancellation while waiting",serving.IsCompleted);PortFree(current.Port);using var cold=NewOrdinaryCharacterDirectory.Open(domain,factory);Check("accept cancellation releases directory",cold.List(cold.Authenticate(credential)).Rows.Length==1);continue;}
+ using var tcp=new TcpClient();await tcp.ConnectAsync(IPAddress.Loopback,current.Port,stop.Token);Check(scenario+" actual production listener accepted TCP",tcp.Connected);
+ if(scenario is "cancel-handshake" or "invalid-tls")
+ {
+  if(scenario=="cancel-handshake"){await Task.Delay(15,stop.Token);stop.Cancel();}else{await tcp.GetStream().WriteAsync(Encoding.ASCII.GetBytes("NOT TLS NOT REBIND\r\n"),stop.Token);tcp.Client.Shutdown(SocketShutdown.Send);}
+  bool failed=false;try{await serving;}catch(Exception e)when(e is OperationCanceledException or IOException or System.Security.Authentication.AuthenticationException){failed=true;}
+  Check(scenario+" closes failed handshake without protocol dispatch",failed);PortFree(current.Port);using var cold=NewOrdinaryCharacterDirectory.Open(domain,factory);Check(scenario+" releases directory",cold.List(cold.Authenticate(credential)).Rows.Length==1);continue;
+ }
+ using var clientTls=new SslStream(tcp.GetStream(),false,(_,c,_,_)=>c?.GetCertHashString()==certificate.GetCertHashString());await clientTls.AuthenticateAsClientAsync(new SslClientAuthenticationOptions{TargetHost="localhost"},stop.Token);Check(scenario+" real certificate pinned TLS handshake",clientTls.IsAuthenticated&&clientTls.IsEncrypted);
+ if(scenario=="auth-rejected")
+ {
+  bool rejected=false;try{using var invalid=await NewRebindTaskTlsLobbyClient.OpenAsync(clientTls,deployment.FactoryIdentity,new string('d',64),()=>true,stop.Token);}catch(Exception e)when(e is IOException or InvalidDataException or InvalidOperationException){rejected=true;}
+  try{await serving;}catch(InvalidDataException){}Check("listener rejects wrong credential through actual dispatcher",rejected);PortFree(current.Port);using var cold=NewOrdinaryCharacterDirectory.Open(domain,factory);Check("auth failure releases directory",cold.List(cold.Authenticate(credential)).Rows.Length==1);continue;
+ }
+ using var lobby=await NewRebindTaskTlsLobbyClient.OpenAsync(clientTls,deployment.FactoryIdentity,credential,()=>true,stop.Token);var list=lobby.Current;var row=list.Rows.Single();
+ var root=await NewRebindQueuedSessionRoot.SelectAsync(lobby,list,row,deployment.UnifiedIdentity,deployment.TaskIdentity,deployment.MovementIdentity,stop.Token);AddChild(root);
+ async Task Until(Func<bool> condition){while(!condition()){stop.Token.ThrowIfCancellationRequested();await Task.Delay(1,stop.Token);}}
+ await Until(()=>root.SelectionReady.IsCompleted);var ready=await root.SelectionReady;Check(scenario+" CLI-loaded factory reaches actual selected root",root.IsCurrent(ready)&&ready.CharacterId==row.CharacterId);
+ string aggregate=Path.Combine(domain,"characters",row.SlotId,"aggregate");Dictionary<string,string> Files()=>Directory.GetFiles(aggregate,"*.json").ToDictionary(p=>Path.GetFileName(p)!,p=>Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(p))))!;var before=Files();
+ var read=root.Tasks.ShowAsync(1269,stop.Token);await Until(()=>read.IsCompleted);await read;Check(scenario+" listener dispatches read-only task",root.Tasks.Current is{} display&&display.QuestId==1269&&root.Tasks.IsCurrent(display));Check(scenario+" top-level aggregate JSON unchanged by Inspect",Files().OrderBy(x=>x.Key).SequenceEqual(before.OrderBy(x=>x.Key)));
+ if(scenario=="cancel-serve")stop.Cancel();else RemoveChild(root);
+ try{await serving;}catch(Exception e)when(scenario=="cancel-serve"&&e is OperationCanceledException or IOException){}
+ root.QueueFree();await Task.Delay(20);PortFree(current.Port);using(var cold=NewOrdinaryCharacterDirectory.Open(domain,factory))Check(scenario+" listener completion releases existing directory",cold.List(cold.Authenticate(credential)).Rows.Single().CharacterId==row.CharacterId);
+}
+Console.WriteLine($"PASS TOTAL {checks} ACTUAL_OPT_IN_RUNASYNC_LISTENER_TLS_GODOT_NOT_BUSINESSENTRY_BINARY");
+
+}
+}
+sealed class Clock:G.IMonotonicClock{public long Milliseconds=>System.Environment.TickCount64;}
+sealed class World(NewConfiguredWorldCatalog catalog):G.ITrustedWorld
+{
+ CombatQuestSnapshot current=null!;G.NpcIdentity? npc;double x,y,z;internal bool Enabled=true;internal void Refresh(CombatQuestSnapshot s)=>current=s;internal void Set(G.NpcIdentity n,double a,double b,double c){npc=n;x=a;y=b;z=c;}
+ public G.WorldContext Read()=>new(current.CharacterId,current.ConnectionGeneration,(uint)current.Position.MapId,current.Position.MapEpoch,current.Position.Revision,current.DerivedLevel,current.Quest.Genesis.CareerEnum,current.Quest.Genesis.Sect,0,0,current.PlayerLife!.Hp>0);
+ public bool IsContact(G.NpcIdentity n){var p=current.Position;return Enabled&&n==npc&&n.MapId==p.MapId&&Math.Pow(p.X-x,2)+Math.Pow(p.Y-y,2)+Math.Pow(p.Z-z,2)<=2.25&&catalog.ContainsSegment((uint)p.MapId,p.X,p.Z,x,z);}
+}
+sealed class Geometry(NewConfiguredWorldCatalog catalog,Func<NewConfiguredWorldPosition> position):IServerHitGeometry,IServerOrdinaryMovementGeometry
+{public bool Admits(HitSegment s){var p=position();return s.MapId==p.ClientMapId&&s.MapEpoch==p.MapEpoch&&s.OwnerX==p.X&&s.OwnerZ==p.Z&&catalog.ContainsSegment(s.MapId,s.OwnerX,s.OwnerZ,s.TargetX,s.TargetZ);}public bool AdmitsOrdinaryStep(HitSegment s){var p=position();return s.MapId==p.ClientMapId&&s.MapEpoch==p.MapEpoch&&catalog.ContainsSegment(s.MapId,s.OwnerX,s.OwnerZ,s.TargetX,s.TargetZ);}}
+
+sealed class ContactClock:G.IMonotonicClock{internal long Value=System.Environment.TickCount64;public long Milliseconds=>Value;}
