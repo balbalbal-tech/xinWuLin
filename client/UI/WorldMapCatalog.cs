@@ -179,11 +179,23 @@ public sealed class WorldMapCatalog
                 .Concat(preview.TakeLast(4).Select(p=>MapLabel(p.TargetMapId)));
         var labels=new[]{MapLabel(fromMapId)}.Concat(destinations);
         var first=preview[0];
+        // NEW same-map display measurement only, never total-route length or arrival.
+        // The live tooltip caller supplies current coordinates on every lookup.
+        string entryDistance="";
+        if(originX is double dx&&originZ is double dz&&double.IsFinite(dx)&&double.IsFinite(dz))
+        {
+            double distance=PortalDistance(first,dx,dz);
+            if(double.IsFinite(distance))
+            {
+                string format=distance>0&&distance<0.1||distance>=1e9?"0.###E+0":"0.0";
+                entryDistance=$"\n距首段入口直线约 {distance.ToString(format,System.Globalization.CultureInfo.InvariantCulture)} 坐标单位（不是步行距离，也不是到达证明）。";
+            }
+        }
         int guideCount=preview.Count(p=>p.Provenance=="NEW-configured-map-guide-network-v1");
         int unverifiedCount=preview.Count(p=>!p.AvailabilityKnown);
         return $"NEW 传送路线参考（{preview.Count}段）：{string.Join(" → ",labels)}"+
             $"\n首段入口：{first.Name} [出生点 {first.SpawnId}] · X {Number(first.X)} / Z {Number(first.Z)}"+
-            $"\n首段入口来源：{Origin(first)}"+
+            $"\n首段入口来源：{Origin(first)}"+entryDistance+
             (unverifiedCount>0?$"\n后续 {unverifiedCount} 段尚未在来源地图验证，可能无法通行；仅作路线规划。":"")+
             (guideCount>0?$"\n本路线含 {guideCount}/{preview.Count} 段 NEW 导游连接，不代表原版路线算法。":"")+
             "\n优先选择传送连接段数最少的路线；同段数优先未验证连接更少的路线。"+
