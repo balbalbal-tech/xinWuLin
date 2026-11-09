@@ -1,0 +1,11 @@
+using Jianxia2.Shared.ConfiguredWorld;
+using System.Security.Cryptography;
+var scope=new NewFieldMapScopedScope(1,9,NewConfiguredWorldContract.RuntimeMapId(9),1,new string('a',32),new string('b',64));
+var poll=new NewFieldMapScopedPoll(4,NewConfiguredMapScopedFieldPresentation.Mode,1,scope,1,0);
+var pose=new NewFieldMapScopedPose(1,1185,4058,1,1,1,0,0,false,"NEW-Chase","SourceBoundOriginal");
+var parts=NewConfiguredMapScopedFieldPresentation.Split(poll,1,new[]{pose},Array.Empty<NewFieldMapScopedCue>());
+if(parts.Length!=1)throw new Exception("part_count");
+var bytes=NewConfiguredMapScopedFieldPresentation.Encode(parts[0]);
+if(System.Text.Encoding.UTF8.GetString(bytes).Contains("windups"))throw new Exception("old_wire_extended");
+Console.WriteLine("PASS_OLD_FOUR_PARAMETER_CALL "+Convert.ToHexString(SHA256.HashData(bytes)));
+Console.WriteLine("SHARED_PATH "+typeof(NewFieldMapScopedPoll).Assembly.Location);

@@ -32,7 +32,10 @@ public static class NewConfiguredMapScopedFieldPresentation
  public static NewFieldMapScopedFramePart Decode(ReadOnlyMemory<byte> b){if(b.Length is <1 or >MaximumPartBytes)throw new InvalidDataException("field_map_scoped_raw_budget");using var d=JsonDocument.Parse(b,new JsonDocumentOptions{MaxDepth=12});Unique(d.RootElement);if(d.RootElement.TryGetProperty("windups",out var w)&&w.ValueKind==JsonValueKind.Null)throw new InvalidDataException("windup_null_not_omitted");var p=d.RootElement.Deserialize<NewFieldMapScopedFramePart>(Json)??throw new InvalidDataException("field_map_scoped_null");Validate(p);return p;}
  private static void Unique(JsonElement e){if(e.ValueKind==JsonValueKind.Object){var seen=new HashSet<string>(StringComparer.OrdinalIgnoreCase);foreach(var p in e.EnumerateObject()){if(!seen.Add(p.Name))throw new InvalidDataException("field_map_scoped_duplicate_key");Unique(p.Value);}}else if(e.ValueKind==JsonValueKind.Array)foreach(var x in e.EnumerateArray())Unique(x);}
  public static int PartsFor(int totalActors)=>totalActors is >=1 and <=MaximumActors?(totalActors+ActorsPerPart-1)/ActorsPerPart:throw new InvalidDataException("field_map_scoped_actor_count");
- public static NewFieldMapScopedFramePart[] Split(NewFieldMapScopedPoll request,long frameSequence,IReadOnlyCollection<NewFieldMapScopedPose> poses,IReadOnlyCollection<NewFieldMapScopedCue> cues,IReadOnlyCollection<NewFieldWindupPresentationRow>? windups=null)
+ // Keep the original four-argument metadata signature for already compiled hosts.
+ public static NewFieldMapScopedFramePart[] Split(NewFieldMapScopedPoll request,long frameSequence,IReadOnlyCollection<NewFieldMapScopedPose> poses,IReadOnlyCollection<NewFieldMapScopedCue> cues)
+  =>Split(request,frameSequence,poses,cues,null);
+ public static NewFieldMapScopedFramePart[] Split(NewFieldMapScopedPoll request,long frameSequence,IReadOnlyCollection<NewFieldMapScopedPose> poses,IReadOnlyCollection<NewFieldMapScopedCue> cues,IReadOnlyCollection<NewFieldWindupPresentationRow>? windups)
  {
   Validate(request);if(poses is null||cues is null)throw new InvalidDataException("field_map_scoped_frame_null");
   // Own the enumerated snapshot before splitting; caller collection mutation cannot produce mixed parts.
