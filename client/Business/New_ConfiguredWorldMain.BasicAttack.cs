@@ -44,6 +44,15 @@ public partial class NewConfiguredWorldMain
         // Keep the existing final gate, current world/target/pose versions, sequence and transport.
         AttackAll31Monster(entity);RefreshBasicAttackBar();
     }
+    // NEW explicit selection cancellation only. Already sent requests still reconcile normally.
+    private bool HandleCancelBasicAttackShortcut(InputEvent input)
+    {
+        if(options?.All31CombatEnabled!=true||input is not InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape} key||
+            key.CtrlPressed||key.AltPressed||key.MetaPressed||key.ShiftPressed||BasicAttackTextFocused||BasicAttackModalOpen)return false;
+        CancelClickAttack();ClearBasicAttackSelection();presentation.SelectNewCombatTarget(0);
+        status.Text="NEW 已取消攻击选择；已发送的攻击和步行仍由服务器处理";
+        GetViewport().SetInputAsHandled();return true;
+    }
     private bool HandleBasicAttackShortcut(InputEvent input)
     {
         if(options?.All31CombatEnabled!=true||input is not InputEventKey{Pressed:true,Echo:false} key||key.Keycode is not (Key.Key1 or Key.Kp1)||key.CtrlPressed||key.AltPressed||key.MetaPressed||key.ShiftPressed||BasicAttackTextFocused)return false;

@@ -1,0 +1,41 @@
+{
+  "rawLogSha256": "8046f3cd1208437d06708f14d2c289c4b279b408cea46bd5ef9c9aaf990558c9",
+  "guard": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 12.83,
+    "peak_group_rss_kib": 614056,
+    "peak_process_rss_kib": 457096,
+    "command": [
+      "python",
+      "tests/WindupFeedbackReceipt/budget_run.py",
+      "bash",
+      "-c",
+      "set -e; dotnet build tests/WindupFeedbackReceipt/WindupFeedbackReceipt.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/WindupFeedbackReceipt/NuGet.Config -v:q; dotnet tests/WindupFeedbackReceipt/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll; python tests/WindupFeedbackReceipt/cancel_wiring.py"
+    ]
+  },
+  "summary": [
+    "{\"status\":\"PASS_ACTUAL_CONFIGURED_HOST_SOURCE_CLOSURE_NOT_STARTED\",\"checkedTypes\":489,\"checkedSignatures\":6891,\"assemblyMvid\":\"79f41d6c-43d4-4c65-bb64-3bde343e3f7d\",\"hostStarted\":false,\"mapOpened\":false}",
+    "PASS 1076 actual client state and wire receipt checks; no TCP or Godot process",
+    "PASS 4 actual cached old Shared wire compatibility checks; old DLL MVID 59f8ed93-39d8-44d1-9989-5465b930a3ef; no old server process",
+    "PASS 5 actual client launch parser checks; PowerShell not executed",
+    "{\"kind\": \"static_Main_input_priority_cancel_and_visual_contract_NOT_input_or_renderer_execution\", \"passed\": true, \"handlerSha256\": \"af7b8b2e300f66f3aebc3989658ae0381421e0193f7e8cf3dd67d17c32fa7490\"}",
+    "DISK_BUDGET_BYTES 19690508"
+  ],
+  "sourceSha256": {
+    "client/Business/New_ConfiguredWorldMain.BasicAttack.cs": "9bc598a29e489a258a158beac4c42d4ab12f078f533e95cd67d1d27957e76c88",
+    "client/Business/New_ConfiguredWorldMain.cs": "7c0c368c63a968a9e655d2315f061dc189cf78085179d1fbfbc1d179bb2c1b9d",
+    "client/Business/New_ConfiguredBasicAttackSelection.cs": "7871ebeb52ea58c5677d1f86c81f6f2485d784b6dbd2aec8bb030ebad2b17d39",
+    "client/Business/New_ConfiguredClickAttackIntent.cs": "a27163e52184da6ec33d0310fda161ddecf2df4102b10c73e3953793d5771b44",
+    "client/Business/All31/NewAll31CombatClientState.cs": "885050060d710ea7e0bf25217b89ac7aafde567b3de930e54ac3d62539728247",
+    "client/Business/ConfiguredWorld/NewConfiguredWorldPresentation.Combat.cs": "dea86d28dbcb11b8680173c7fdd09cc608b96b584af989ba735fe8eb4d4a103c",
+    "tests/WindupFeedbackReceipt/ReceiptProbe.cs": "a330bc26c2c3e0f1a03e6f372108b08c2fd5a1ebd4e4658338a02dbb3811e933",
+    "tests/WindupFeedbackReceipt/cancel_wiring.py": "a15480536610f3ad0870aeb3aae37dec6a96dbb01ce79c9dffcdff181f7034d0"
+  },
+  "mainInputExecuted": false,
+  "rendererExecuted": false,
+  "productionChanged": [
+    "client/Business/New_ConfiguredWorldMain.BasicAttack.cs",
+    "client/Business/New_ConfiguredWorldMain.cs"
+  ]
+}

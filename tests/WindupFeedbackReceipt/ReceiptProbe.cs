@@ -56,6 +56,22 @@ static class ReceiptProbe
    var s=State();var r=s.TryAttack(scope,id,1,true,4)!;s.AcceptResult(scope,Result(r,new(id,1,4,12,"Interrupted")),true,4);
    bool rejected=false;try{Publish(s,Snapshot(1,hp));}catch(InvalidDataException){rejected=true;}Check(rejected,"no zero damage or death feedback");
   }
+  // Explicit local cancellation leaves the actual pending transaction intact.
+  foreach(bool resultFirst in new[]{false,true})
+  {
+   var s=State();var r=s.TryAttack(scope,id,1,true,4)!;var result=Result(r,null);
+   var selection=new NewConfiguredBasicAttackSelection();selection.CaptureIssued(scope,instance,r);
+   var click=new NewConfiguredClickAttackIntent();var owner=new NewClickAttackOwner(new object(),1,1,36,1,instance);click.Begin(owner,id,1,100);click.Issued(r.RequestSequence,r.TargetRevision);
+   if(resultFirst){s.AcceptResult(scope,result);click.Result(r.RequestSequence,true);}
+   // These are the real Clear/Cancel methods called by the Main Escape handler.
+   click.Cancel();selection.Clear();
+   Check(!click.Active&&!selection.HasSelection&&s.AttackPending,"cancel selection does not cancel pending or committed network transaction");
+   Check(s.TryAttack(scope,id,1,true,4) is null,"cancel selection cannot bypass pending gate");
+   if(!resultFirst)Check(s.AcceptResult(scope,result),"late actual result after local cancel accepted");
+   Publish(s,after);click.Result(r.RequestSequence,true);
+   Check(s.Ready&&s.Published[id].Hp==75&&!click.Active&&!selection.TryResolve(scope,instance,s.Published,true,true,out _),"late full health persists actual hit without reselect or repeat");
+   Check(!selection.TryResolve(scope with{ConnectionGeneration=2},instance,s.Published,true,true,out _),"new connection does not revive cancelled selection");
+  }
   var old=Result(new(1,1,36,1,1,id,1,1),null);Check(!JsonSerializer.Serialize(old,NewConfiguredWorldContract.Json).Contains("windupFeedback"),"legacy null result shape");
   Console.WriteLine($"PASS {checks} actual client state and wire receipt checks; no TCP or Godot process");
  }
