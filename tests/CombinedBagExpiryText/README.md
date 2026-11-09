@@ -35,3 +35,17 @@ All 26 component assertions passed with the same unchanged resource guard and sh
 - Candidate: exit 0, bounded_failure null, 4.01 seconds; peak group 300916 KiB/process 161704 KiB; logs in evidence/lifecycle-fixed/.
 - Candidate disk before/minimum/after: 2495111168 / 2484350976 / 2494779392 bytes. Shared-filesystem usage briefly changed by about 10.3 MiB, above the preliminary <1 MiB estimate but within the unchanged 128 MiB guard budget and above the original preflight/stop/reserve limits. No limit was relaxed.
 - Offline restore and incremental build passed with zero warnings/errors. This does not replace the separately blocked full Client build or establish Host, native UI, rendered-screen or online acceptance.
+
+
+## Pending Prepare reply across close/reopen, 2026-11-09
+
+A controllable asynchronous FrameStream pauses the real client's Prepared response after its Prepare request is written. Busy correctly prevents another exchange while that response is pending, but closing then reopening the panel made the old code's `!open` test false again. The baseline 8d6cac740 reproduced this at `closed_epoch_prepare_not_adopted_after_reopen`: all prior 26 assertions plus three busy/close checks passed first. This is a normal assertion failure, not a budget or build failure.
+
+The controller now captures its version when starting Prepare and compares it after the awaited result. A closed or changed panel generation follows the already-existing Cancel path and does not adopt the retired action. Already-completed preparation followed by repeated Open still retains its live prompt. Client protocol, server, transaction, nonce and persistence code remain unchanged. The existing Cancel failure/exception handling remains unchanged; this fixture verifies an acknowledged Cancel, not an additional Cancel-failure scenario or automatic successful retirement on an unknown result.
+
+All original 26 checks and nine asynchronous lifecycle checks passed (35 total). The latter verify busy gating, no second request while waiting, retirement on the late response, unchanged owned root, exactly Prepare then Cancel on the synthetic wire, rejection of the old display, and a fresh Prepare in the new panel generation. No native UI or authenticated Host claim is made.
+
+- Baseline reproduction: exit -6, bounded_failure null, 8.29 seconds, group/process peaks 678672/543256 KiB; evidence/async-baseline-8d6c/.
+- Fixed candidate: exit 0, bounded_failure null, 3.76 seconds, group/process peaks 299856/160936 KiB; evidence/async-fixed/.
+- Fixed disk before/minimum/after: 2458763264 bytes. The unchanged 180-second/2048-MiB-group/1536-MiB-process guard, shared lock, 2.25-GiB preflight, 2.125-GiB early stop and 128-MiB output budget were used.
+- Offline restore and incremental build passed with zero warnings/errors. The separate full Client OOM and unknown-budget CombatTestNpc work remain outside this validation.

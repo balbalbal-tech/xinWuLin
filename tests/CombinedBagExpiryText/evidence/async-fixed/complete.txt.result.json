@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.76,
+  "peak_group_rss_kib": 299856,
+  "peak_process_rss_kib": 160936,
+  "command": [
+    "bash",
+    "-c",
+    "dotnet restore tests/CombinedBagExpiryText/Test.csproj --configfile tests/CombatTestItemUnavailableText/NuGet.Config --disable-parallel -p:UseArtifactsOutput=true -p:ArtifactsPath=/workspace/scratch/82170c2f696a/equipment-expiry-validation-20261109/artifacts && dotnet build tests/CombinedBagExpiryText/Test.csproj --no-restore -p:UseArtifactsOutput=true -p:ArtifactsPath=/workspace/scratch/82170c2f696a/equipment-expiry-validation-20261109/artifacts -p:UseSharedCompilation=false -p:BuildInParallel=false -m:1 && dotnet /workspace/scratch/82170c2f696a/equipment-expiry-validation-20261109/artifacts/bin/Test/debug/Test.dll"
+  ]
+}

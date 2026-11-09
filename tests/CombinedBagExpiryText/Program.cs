@@ -50,6 +50,33 @@ Check(expiredReopened.CanClaim&&!expiredReopened.CanConfirm&&!expiredReopened.St
 Check(!await reopenController.ConfirmAsync(expiredBeforeClose,CancellationToken.None)&&reopenStream.Sent.Length==expiredBytes,"expired_close_and_reopen_send_nothing");
 reopenClient.Dispose();reopenController.Open();
 Check(reopenController.Read().Status.Contains("会话已失效")&&!reopenController.Read().CanClaim,"retired_session_priority_after_reopen");
+// Suspend only the server response, after the actual client sent Prepare.
+byte[] pausedJoin=FrameCodec.Encode(NewCombinedEquipmentTransport.JoinReply,NewCombinedEquipmentProtocol.EncodeJoinReply(new(1,NewCombinedEquipmentProtocol.Mode,NewCombinedJoinCode.Accepted,hash,root)));
+var pausedInput=pausedJoin.Concat(Reply(1,NewCombinedReplyCode.Prepared)).Concat(Reply(2,NewCombinedReplyCode.Cancelled)).Concat(Reply(3,NewCombinedReplyCode.Prepared)).ToArray();
+using var pausedStream=new PausedFrameStream(pausedInput,pausedJoin.Length);
+using var pausedClient=await NewCombinedSelectedClient.JoinAsync(pausedStream,new(id,"fixture-directory",1,new("slot","fixture-character","测试",1,"fixture-policy")),hash,CancellationToken.None,()=>now);
+var pausedController=new NewCombinedBagController(pausedClient);pausedController.Open();var originalDisplay=pausedController.Read();var originalRoot=pausedClient.State;
+Task<bool> pendingPrepare=pausedController.PrepareAsync(originalDisplay,NewCombinedAction.Claim,CancellationToken.None);
+await pausedStream.Waiting.WaitAsync(TimeSpan.FromSeconds(5));
+Check(!pendingPrepare.IsCompleted&&pausedController.Read().Busy&&!pausedController.Read().CanClaim&&!pausedController.Read().CanConfirm,"awaited_prepare_busy_fences_actions");
+long beforeBusyClose=pausedStream.Sent.Length;
+await pausedController.CloseAsync(CancellationToken.None);pausedController.Open();
+var busyReopened=pausedController.Read();
+Check(busyReopened.Open&&busyReopened.Busy&&!busyReopened.CanClaim&&!busyReopened.CanConfirm,"close_reopen_during_prepare_remains_busy");
+Check(pausedStream.Sent.Length==beforeBusyClose,"busy_close_does_not_start_second_client_exchange");
+pausedStream.Release();
+Check(!await pendingPrepare,"closed_epoch_prepare_not_adopted_after_reopen");
+var afterLateReply=pausedController.Read();
+Check(afterLateReply.CanClaim&&!afterLateReply.CanConfirm&&afterLateReply.PendingAction==NewCombinedAction.None&&!afterLateReply.Status.Contains("请确认"),"late_prepare_retires_ticket_and_prompt");
+Check(ReferenceEquals(pausedClient.State,originalRoot),"late_prepare_cancel_does_not_mutate_owned_root");
+using(var wire=new MemoryStream(pausedStream.Sent.ToArray()))
+{
+ var requests=new List<NewCombinedOperation>();Packet? frame;
+ while((frame=await FrameCodec.ReadAsync(wire)) is not null)if(frame.Opcode==NewCombinedEquipmentTransport.Request)requests.Add(NewCombinedEquipmentProtocol.Decode(frame.Payload).Operation);
+ Check(requests.SequenceEqual(new[]{NewCombinedOperation.Prepare,NewCombinedOperation.Cancel}),"late_reply_wire_has_prepare_cancel_only");
+}
+Check(!await pausedController.PrepareAsync(originalDisplay,NewCombinedAction.Claim,CancellationToken.None),"old_preclose_display_still_rejected_after_late_reply");
+Check(await pausedController.PrepareAsync(afterLateReply,NewCombinedAction.Claim,CancellationToken.None)&&pausedController.Read().CanConfirm,"new_epoch_prepare_works_after_late_cancel");
 Console.WriteLine($"PASS {checks} actual Controller/SelectedClient contracts; synthetic FrameCodec peer, no Host/scene");
 sealed class FrameStream(byte[] input):Stream
 {
@@ -58,4 +85,23 @@ sealed class FrameStream(byte[] input):Stream
  public override long Length=>throw new NotSupportedException();public override long Position{get=>throw new NotSupportedException();set=>throw new NotSupportedException();}
  public override int Read(byte[] b,int o,int c)=>received.Read(b,o,c);public override void Write(byte[] b,int o,int c)=>Sent.Write(b,o,c);public override void Flush(){}
  public override long Seek(long o,SeekOrigin s)=>throw new NotSupportedException();public override void SetLength(long n)=>throw new NotSupportedException();
+}
+
+sealed class PausedFrameStream(byte[] input,int pauseOffset):Stream
+{
+ readonly MemoryStream received=new(input);
+ readonly TaskCompletionSource waiting=new(TaskCreationOptions.RunContinuationsAsynchronously),released=new(TaskCreationOptions.RunContinuationsAsynchronously);
+ public MemoryStream Sent{get;}=new();public Task Waiting=>waiting.Task;public void Release()=>released.TrySetResult();
+ public override bool CanRead=>true;public override bool CanWrite=>true;public override bool CanSeek=>false;
+ public override long Length=>throw new NotSupportedException();public override long Position{get=>throw new NotSupportedException();set=>throw new NotSupportedException();}
+ public override async ValueTask<int> ReadAsync(Memory<byte> buffer,CancellationToken cancellationToken=default)
+ {
+  if(received.Position>=pauseOffset&&!released.Task.IsCompleted){waiting.TrySetResult();await released.Task.WaitAsync(cancellationToken);}
+  return received.Read(buffer.Span);
+ }
+ public override int Read(byte[] b,int o,int c)=>throw new NotSupportedException("async fixture only");
+ public override void Write(byte[] b,int o,int c)=>Sent.Write(b,o,c);
+ public override ValueTask WriteAsync(ReadOnlyMemory<byte> buffer,CancellationToken cancellationToken=default){cancellationToken.ThrowIfCancellationRequested();Sent.Write(buffer.Span);return ValueTask.CompletedTask;}
+ public override void Flush(){}public override long Seek(long o,SeekOrigin s)=>throw new NotSupportedException();public override void SetLength(long n)=>throw new NotSupportedException();
+ protected override void Dispose(bool disposing){if(disposing){Release();received.Dispose();Sent.Dispose();}base.Dispose(disposing);}
 }
