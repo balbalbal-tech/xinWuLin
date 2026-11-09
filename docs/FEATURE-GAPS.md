@@ -3506,3 +3506,13 @@ handler返回后，7108b8继续检查调用上下文并可能更新目标NPC+AC0
 - 原guding.lua已取7818字节并验证blob：可用蛊虫=背包(2,17,id)+任务2201+id-1；删除优先任务计数，不足再从背包扣差额，DelItem恰1后才清任务/同步。其与外层不足时消费现存量是不同层次，不可合并为单个普通物品扣减。
 
 差距结论：phase1首尾与类别11真实脚本已有来源依据；中段完整运动、6a3260及引擎脚本返回桥接/同步仍未闭合。已共享技能路线，未执行原GS或脚本。
+
+## 221. 原飞弹关联容器与当前 NEW 退休凭据是两份不同契约
+
+证据：[源码对照与精确行号](feature-gaps/missile-owner-association-boundary-20261109/README.md)、[可复核静态校验](feature-gaps/missile-owner-association-boundary-20261109/verify.py)。复用216节6b5190/6b5524及既有4f5058原体，核对三函数连续字节、长度和已存哈希共468字节；未重新取得ELF或重新证明FDE，没有运行原GS或实际玩家路径。
+
+- 原6b5190向caster owner+2E0按skill selector0取得的子容器写入池索引；6b5524先5d739c映射、仅正值才向owner+310插(mappedKey,index)。这两类关联不能合并为一个cast完成标记。4f5058包装按容量分支，空余路径在构造调用后把end增加4；包装没有去重比较，不能据名称自行改为HashSet。更深构造/扩容和释放契约仍须各自证明。
+- 当前StationaryMissileLifecycle明确只对NEW accepted-Core时序作纯决策，不接收native池索引或caster关联容器。MobileOrdinaryRootCastPolicy中的RetiredFrame/RetiredMs及Complete属于有限凭据验证；不能用它们证明原2E0/310登记已经解除或池槽可安全复用。这不是否认已有普通攻击可用，而是限制本次对照的方法和记录能证明什么。
+- 后续原版接入须先补两种容器的真实生产/消费、重复索引与复用、正常及异常释放顺序，再在实际普通玩家owner验证caster/world先退休、旧索引重用和重复退休。当前NEW规则继续保留，不能添加空清理回调后声称原版闭环。
+
+差距结论：补齐“原版已取证”到“当前实际实现”之间的明确边界及下一步验收要求，不以静态文档或组件通过冒充上线。旧npc-linked-tree-release草稿缺少本轮可验证的来源/调用关系，已原样保留且未收入提交。
