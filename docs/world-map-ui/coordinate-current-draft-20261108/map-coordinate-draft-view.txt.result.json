@@ -1,0 +1,15 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.77,
+  "peak_group_rss_kib": 412192,
+  "peak_process_rss_kib": 250388,
+  "command": [
+    "dotnet",
+    "build",
+    "tests/WorldMapCoordinateDraft/ViewCompile/ViewCompile.csproj",
+    "-m:1",
+    "-p:BuildInParallel=false",
+    "-p:UseSharedCompilation=false"
+  ]
+}
