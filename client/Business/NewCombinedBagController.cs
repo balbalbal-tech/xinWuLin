@@ -12,7 +12,7 @@ public sealed class NewCombinedBagController
  public NewCombinedBagDisplay Read()
  {
   var root=client.State;bool ready=open&&!busy&&!client.IsClosed&&!client.NeedsResync&&root is not null;
-  string text=client.OutcomeUnknown?"结果未知，请重新连接核对；不要重复提交。":client.NeedsResync||client.IsClosed?"会话已失效，请重新连接同步。":status;
+  string text=client.OutcomeUnknown?"结果未知，请重新连接核对；不要重复提交。":client.NeedsResync||client.IsClosed?"会话已失效，请重新连接同步。":ready&&action!=NewCombinedAction.None&&!client.CanConfirm?"确认已失效，请重新核验。":status;
   return new(version,root,open,busy,text,ready&&!client.CanConfirm&&root!.Equipment is null,ready&&!client.CanConfirm&&root!.Equipment?.Location=="bag:0",ready&&!client.CanConfirm&&root!.Equipment?.Location=="worn:2",ready&&client.CanConfirm,action);
  }
  bool Current(NewCombinedBagDisplay shown)=>open&&!busy&&shown.Open&&shown.Version==version&&ReferenceEquals(shown.Root,client.State);
