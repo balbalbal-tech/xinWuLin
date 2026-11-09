@@ -11,9 +11,17 @@ from convert_characters import COMMIT, guid_index, unity_docs
 MAPS=(10009,10027,10039,10041,10086)
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def transform(d):
- q=np.array([d['m_LocalRotation'][k] for k in 'xyzw'],float);q/=np.linalg.norm(q);x,y,z,w=q
+ q=np.array([d['m_LocalRotation'][k] for k in 'xyzw'],float)
+ scale=np.array([d['m_LocalScale'][k] for k in 'xyz'],float)
+ position=np.array([d['m_LocalPosition'][k] for k in 'xyz'],float)
+ if not all(np.isfinite(v).all() for v in (q,scale,position)):
+  raise ValueError('Ambient transform rotation, scale and position must be finite')
+ # Scale before normalization to avoid overflow/underflow for finite quaternions.
+ magnitude=np.max(np.abs(q))
+ if magnitude==0:raise ValueError('Ambient transform rotation must have nonzero length')
+ q/=magnitude;q/=np.linalg.norm(q);x,y,z,w=q
  r=np.array([[1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w)],[2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w)],[2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)]])
- m=np.eye(4);m[:3,:3]=r@np.diag([d['m_LocalScale'][k] for k in 'xyz']);m[:3,3]=[d['m_LocalPosition'][k] for k in 'xyz'];return m
+ m=np.eye(4);m[:3,:3]=r@np.diag(scale);m[:3,3]=position;return m
 
 def extract_scene(path,source,guids,audio_root,audio_manifest):
  docs=unity_docs(path);go={i:d for i,(t,d) in docs.items() if t==1};trs={i:d for i,(t,d) in docs.items() if t==4};go_transform={d['m_GameObject']['fileID']:i for i,d in trs.items()}
