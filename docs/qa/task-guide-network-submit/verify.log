@@ -1,0 +1,121 @@
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/tests/RebindGuideSubmitNetwork/Test.csproj (in 104 ms).
+  2 of 3 projects are up-to-date for restore.
+  GenericQuestCore -> /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/server-business/GenericQuestCore/core/bin/Release/net8.0/GenericNewQuestCore.dll
+  Store -> /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/tests/MultiPartStoreSchema/Store/bin/Release/net8.0/All31ManualLevelAggregate.dll
+  Test -> /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/tests/RebindGuideSubmitNetwork/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:09.08
+PASS 1 old16 map identity cannot authorize18
+PASS 2 client-like displaced pose cannot enter
+PASS 3 wrong connection cannot consume execution selection
+PASS 4 wrong stream preserves root and no lease
+PASS 5 real selected MapJournal enters source spawn
+PASS 6 actual TLS route sends independent nonce and identity
+PASS 7 wire reply bound same request nonce identity
+PASS 8 route stays live after normal request
+PASS 9 level1 network request cannot create Genesis
+PASS 10 old v2 wire version explicitly rejected
+PASS 11 old v1 wire version explicitly rejected
+PASS 12 duplicate JSON field denied
+PASS 13 unknown client pose denied
+PASS 14 unused reward-like entity on Accept denied
+PASS 15 missing canonical field denied
+PASS 16 native timed position CAS
+PASS 17 real root1207 Accept
+PASS 18 native timed position CAS
+PASS 19 original1207 complete source dialogue pages available
+PASS 20 real root1207 Talk
+PASS 21 real root1207 Submit
+PASS 22 actual manual level2
+PASS 23 actual manual level3
+PASS 24 actual70 earned30 spent
+PASS 25 wire reply bound same request nonce identity
+PASS 26 route stays live after normal request
+PASS 27 actual level3 far network contact rejected
+PASS 28 native timed position CAS
+PASS 29 wire reply bound same request nonce identity
+PASS 30 route stays live after normal request
+PASS 31 wrong selected entity rejected
+PASS 32 wire reply bound same request nonce identity
+PASS 33 route stays live after normal request
+PASS 34 actual source pages returned over TLS
+PASS 35 wire reply bound same request nonce identity
+PASS 36 route stays live after normal request
+PASS 37 wire Cancel clears contact
+PASS 38 wire reply bound same request nonce identity
+PASS 39 route stays live after normal request
+PASS 40 cancelled contact cannot ACK
+PASS 41 wire reply bound same request nonce identity
+PASS 42 route stays live after normal request
+PASS 43 explicit new contact after Cancel
+PASS 44 wire reply bound same request nonce identity
+PASS 45 route stays live after normal request
+PASS 46 real wire ACK accepted
+PASS 47 wire reply bound same request nonce identity
+PASS 48 route stays live after normal request
+PASS 49 real wire ACK accepted
+PASS 50 wire reply bound same request nonce identity
+PASS 51 route stays live after normal request
+PASS 52 real wire ACK accepted
+PASS 53 wire reply bound same request nonce identity
+PASS 54 route stays live after normal request
+PASS 55 real wire ACK accepted
+PASS 56 wire reply bound same request nonce identity
+PASS 57 route stays live after normal request
+PASS 58 TLS request commits actual1267 Active
+PASS 59 wire reply bound same request nonce identity
+PASS 60 route stays live after normal request
+PASS 61 network cannot visit outside original landmark
+PASS 62 visit target is original landmark8
+PASS 63 native timed position CAS
+PASS 64 wire reply bound same request nonce identity
+PASS 65 route stays live after normal request
+PASS 66 network visit stale root rejected
+PASS 67 wire reply bound same request nonce identity
+PASS 68 route stays live after normal request
+PASS 69 TLS Visit commits original Ready1
+PASS 70 network Visit grants no XP equipment or level mutation
+PASS 71 wire reply bound same request nonce identity
+PASS 72 route stays live after normal request
+PASS 73 fresh request cannot duplicate Visit
+PASS 74 durable visit and prior root history verify
+PASS 75 wire reply bound same request nonce identity
+PASS 76 route stays live after normal request
+PASS 77 network Submit contact rejects original verifier distance
+PASS 78 native timed position CAS
+PASS 79 wire reply bound same request nonce identity
+PASS 80 route stays live after normal request
+PASS 81 network Submit cannot skip contact
+PASS 82 wire reply bound same request nonce identity
+PASS 83 route stays live after normal request
+PASS 84 network Submit rejects wrong selected verifier
+PASS 85 wire reply bound same request nonce identity
+PASS 86 route stays live after normal request
+PASS 87 original verifier explicit contact prepares Submit
+PASS 88 wire reply bound same request nonce identity
+PASS 89 route stays live after normal request
+PASS 90 TLS Submit source650 and Completed atomic
+PASS 91 wire receipt matches durable original reward
+PASS 92 wire reply bound same request nonce identity
+PASS 93 route stays live after normal request
+PASS 94 new request ID cannot double reward
+PASS 95 wire reply bound same request nonce identity
+PASS 96 route stays live after normal request
+PASS 97 Completed cannot reopen payout contact
+PASS 98 replay frame retires actual route
+PASS 99 attack cannot mutate paid-or-task root
+PASS 100 retired map cannot execute
+PASS 101 cold exact committed reward bytes
+PASS 102 cold original payout receipt unchanged
+PASS 103 cold full payout history verifies
+PASS TOTAL 103 ACTUAL_TLS_GUIDE1267_SUBMIT650_replay
+Unhandled exception. System.IO.InvalidDataException: ordinary_character_directory_disposed_or_reentrant
+   at Jianxia2.BusinessHost.ConfiguredWorld.NewOrdinaryCharacterDirectory.Run[T](Func`1 action) in /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/server-business/Online/CharacterDirectory/NewOrdinaryCharacterDirectory.cs:line 172
+   at Jianxia2.BusinessHost.ConfiguredWorld.NewOrdinaryCharacterDirectory.Gameplay.Dispose() in /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/server-business/Online/CharacterDirectory/NewOrdinaryCharacterDirectory.cs:line 139
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/tests/RebindGuideSubmitNetwork/Program.cs:line 55
+   at Program.<Main>(String[] args)

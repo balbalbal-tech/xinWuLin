@@ -10,7 +10,7 @@ internal sealed class NewKillTaskClientOwnedInput
  internal NewKillTaskClientOwnedInput(NewKillTaskBindingInput input)
  {
   ArgumentNullException.ThrowIfNull(input);Composite=input;
-  Kill=new(input.Identity,Array.AsReadOnly(input.KillDefinitions.Select(d=>new NewKillTaskClientDefinition(d.QuestId,d.Title,d.TargetPrototypeId,d.RequiredCount,d.SourceExperience,d.Publisher,d.Verifier)).ToArray()));
+  Kill=new(input.Identity,Array.AsReadOnly(input.KillDefinitions.Select(d=>new NewKillTaskClientDefinition(d.QuestId,d.Title,d.TargetPrototypeId,d.RequiredCount,d.SourceExperience,d.Publisher,d.Verifier){SourceBeforePreview=Preview(d.QuestId)}).ToArray()));
  }
  internal ImmutableArray<NewTalkFamilyDisplayPage> BeforePages(uint questId)
  =>Composite.KillDefinitions.SingleOrDefault(d=>d.QuestId==questId)?.BeforePages??ImmutableArray<NewTalkFamilyDisplayPage>.Empty;

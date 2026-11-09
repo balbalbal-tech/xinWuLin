@@ -1,0 +1,22 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1: open focuses safe original close
+PASS 2: Tab reaches first read-only option without reading
+PASS 3: focus outline is visible instead of empty override
+PASS 4: Enter requests exactly the focused source read
+PASS 5: pending read disables choices and focuses safe close
+PASS 6: repeated pending activation cannot duplicate read
+PASS 7: pending Tab includes original close row only
+PASS 8: pending view closes by Enter
+PASS 9: source choice fixture really overflows original clip
+PASS 10: keyboard focus reveals clipped last choice in original viewport
+PASS 11: cycling back reveals first source choice
+PASS 12: next page preserves exact source paging callback
+PASS 13: same menu rebuild preserves current reading focus
+PASS 14: retired menu callback cannot read
+PASS 15: same menu refresh does not steal another panel focus
+PASS 16: execution placeholder remains disabled
+PASS 17: independent test shortcut is not added to keyboard access
+PASS 18: opening keyboard menu performs no shortcut or extra read
+PASS 19: execution-enabled payload remains rejected without callbacks
+PASS TOTAL 19: original NPC widgets with synthetic read-only results, no Main/Host acceptance

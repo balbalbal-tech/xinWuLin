@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 11.04,
+  "peak_group_rss_kib": 395420,
+  "peak_process_rss_kib": 289144,
+  "command": [
+    "bash",
+    "-c",
+    "dotnet build tests/GsFreshProfileStore/Compatibility.csproj -c Release -m:1 -nodeReuse:false /p:UseSharedCompilation=false /p:HostAssemblyDirectory=\"$HostAssemblyDirectory\" --nologo && dotnet tests/GsFreshProfileStore/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll \"$PWD\" /workspace/scratch/82170c2f696a/rebind-old-profiles-20261108"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.52,
+  "peak_group_rss_kib": 339608,
+  "peak_process_rss_kib": 187468,
+  "command": [
+    "dotnet",
+    "build",
+    "/workspace/scratch/82170c2f696a/npc-host-kill-wire-review-20261108/WireReview.csproj",
+    "-c",
+    "Release",
+    "-m:1",
+    "-nodeReuse:false",
+    "/p:UseSharedCompilation=false",
+    "--nologo"
+  ]
+}

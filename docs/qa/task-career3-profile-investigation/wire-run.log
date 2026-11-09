@@ -1,0 +1,13 @@
+PASS 1 fresh roots only
+NEW configured world listening 127.0.0.1:43573; local access-token file required; no legacy account or save migration.
+PASS 2 unnegotiated ordinary response omits new field
+MANUAL 1 True state
+PASS 3 unnegotiated legacy wire5 projection not physical schema
+PASS 4 unnegotiated ordinary native movement remains usable
+PASS 5 normal handshake no old mode career1
+QUEST 1 Rejected career_gate
+PASS 6 default Career1 source eligibility rejected
+Unhandled exception. System.IO.InvalidDataException: ordinary_fresh_creation_career
+   at XinWuLin.All31ManualLevel.Persistence.OrdinaryGenericFreshCreationPolicy.Create(Int32 career) in /workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/All31ManualLevelAggregate/store/OrdinaryGenericFreshCreation.cs:line 18
+   at Program.Main(String[] args) in /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/tests/NormalGenericKillWireSmoke/Program.cs:line 25
+   at Program.<Main>(String[] args)

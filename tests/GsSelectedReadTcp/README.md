@@ -1,0 +1,11 @@
+# Opt-in schema17 selected read frames
+
+This slice connects the actual17 authenticated local read gate to a dedicated real TCP stream using existing FrameCodec. It reserves63136/63137 only for strict261–265 read requests/replies. It does not register those opcodes in the default Host or ordinary client. Authentication and selection must already have occurred in trusted local composition; no credential, account identifier, root path or factory selection is accepted on this route. Production login transport/encryption and persisted account directory remain unimplemented.
+
+Constructor validates the server-issued selection against the exact transport before claiming its sole reader. Each stream can be claimed once, and overlapping ProcessNext calls reject. The route revalidates selection before reading and again before querying the real root, rejecting reauthentication while a frame was pending. Requests must have strictly increasing IDs. Unknown opcodes, invalid/foreign root requests, retired selection and replay close the route; EOF releases both transport and actual Store session. Each frame has a15-second cancellation deadline. A caller explicitly transfers ownership of stream and gate. No second reader is attached to GameConnection or existing lobby code.
+
+Real loopback tests use the actual Store/Core, read session, credential comparison, server-issued selection and frame codec. Authentication occurs locally with disposable random test credentials, never over unencrypted TCP. Tests exercise all five task IDs, concurrent reader rejection, duplicate adapter rejection, wrong stream, wrong opcode, same-stream reauthentication during pending read, foreign root, replay, EOF, and unchanged cold-open root identity after each scenario. Replies always disable task acceptance/completion/execution. Original GS hook and rewards remain closed.
+
+Fixed dependency d453e7e87; concurrent NPC Journal fixes are not silently merged. Existing shared runtime lock and unchanged120s/1024MiB group/768MiB process guard apply. No full Host/Client/Godot or GUI acceptance is claimed.
+
+Recorded result:44 checks passed in11.29s, group peak490372KiB/process300252KiB, exit0, no guard trigger. All changed sources compiled. Five actual loopback connections were used with real schema17 cold-open sessions; the credentials remained local.

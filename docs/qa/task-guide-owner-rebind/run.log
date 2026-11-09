@@ -1,0 +1,8 @@
+PASS 1 level1 cannot attach guide root
+PASS 2 level gate publishes no quest partition
+Unhandled exception. XinWuLin.NewQuest1201.Persistence.QuestStoreConflictException: connection_generation_must_advance_on_rebind
+   at XinWuLin.All31ManualLevel.Persistence.FreshCombatQuestStore.PrepareMapEntryCore(AggregateLease owner, CombatQuestSnapshot expected, Func`1 context, IServerHitGeometry geometry, IServerRuntimeTargetPose poses) in /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/server-business/All31ManualLevelAggregate/store/MapJournal.cs:line 32
+   at XinWuLin.All31ManualLevel.Persistence.FreshCombatQuestStore.PrepareMapEntry(AggregateLease owner, CombatQuestSnapshot expected, Func`1 context, IServerHitGeometry geometry) in /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/server-business/All31ManualLevelAggregate/store/MapJournal.cs:line 28
+   at Program.<>c__DisplayClass0_0.<<Main>$>g__Enter|3(NewConfiguredWorldPosition entry, WorldCombatCore& core) in /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/tests/CombinedGuideOwnerRebind/Program.cs:line 22
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/tests/CombinedGuideOwnerRebind/Program.cs:line 28
+   at Program.<Main>(String[] args)

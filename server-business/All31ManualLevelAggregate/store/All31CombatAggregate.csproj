@@ -11,4 +11,4 @@
     <ProjectReference Include="../../GenericQuestCore/core/GenericQuestCore.csproj" />
     <EmbeddedResource Include="../config/auto_paly_levelinfo.decoded.bin" LogicalName="level-table.bin" />
   </ItemGroup>
-</Project>
+<ItemGroup><EmbeddedResource Include="../../../config/reviewed-task-candidates/guide1267-1269-admission.v1.json" LogicalName="guide1267-admission.json"/></ItemGroup></Project>

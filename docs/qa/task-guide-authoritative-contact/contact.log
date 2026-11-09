@@ -1,0 +1,26 @@
+PASS 1 new18 open cannot migrate old16
+PASS 2 level1 cannot attach guide root
+PASS 3 level gate publishes no quest partition
+PASS 4 old16 equipment action cannot authorize18
+PASS 5 native timed position CAS
+PASS 6 real root1207 Accept
+PASS 7 native timed position CAS
+PASS 8 original1207 complete source dialogue pages available
+PASS 9 real root1207 Talk
+PASS 10 real root1207 Submit
+PASS 11 actual manual level2
+PASS 12 actual manual level3
+PASS 13 actual70 earned30 spent
+PASS 14 actual distant NPC cannot authorize contact
+PASS 15 native timed position CAS
+PASS 16 forged source identity rejected
+Unhandled exception. XinWuLin.NewQuest1201.Persistence.QuestStoreConflictException: level_callback_reentrancy
+   at XinWuLin.All31ManualLevel.Persistence.FreshCombatQuestStore.Ready() in /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/server-business/All31ManualLevelAggregate/store/FreshCombatQuestStore.cs:line 222
+   at XinWuLin.All31ManualLevel.Persistence.FreshCombatQuestStore.Read() in /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/server-business/All31ManualLevelAggregate/store/FreshCombatQuestStore.cs:line 156
+   at Jianxia2.BusinessHost.ConfiguredWorld.NewCombinedRebindContactWorld.Current() in /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/server-business/Online/ReviewedGuide1267/NewCombinedRebindContactWorld.cs:line 21
+   at Jianxia2.BusinessHost.ConfiguredWorld.NewCombinedRebindContactWorld.Read() in /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/server-business/Online/ReviewedGuide1267/NewCombinedRebindContactWorld.cs:line 25
+   at XinWuLin.All31ManualLevel.Persistence.FreshCombatQuestStore.CombinedGuideSession.Read() in /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/server-business/All31ManualLevelAggregate/store/CombinedGuideRootJournal.cs:line 187
+   at XinWuLin.GenericNewQuest.QuestEngine..ctor(Deployment deployment, ITrustedWorld world, IConfirmedDeathReader deaths, IMonotonicClock clock, IQuestJournal journal) in /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/server-business/GenericQuestCore/core/QuestEngine.cs:line 10
+   at XinWuLin.All31ManualLevel.Persistence.FreshCombatQuestStore.AttachReviewedGuide1267(AggregateLease owner, CombatQuestSnapshot expected, ITrustedWorld world, IMonotonicClock clock) in /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/server-business/All31ManualLevelAggregate/store/CombinedGuideRootJournal.cs:line 19
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/tests/CombinedRebindContact/Program.cs:line 43
+   at Program.<Main>(String[] args)

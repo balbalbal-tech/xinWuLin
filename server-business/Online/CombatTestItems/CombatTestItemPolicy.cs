@@ -229,7 +229,8 @@ internal sealed class CombatTestItemPolicy
         long target=inventory.BagSlots[move.TargetCell];
         if(target!=move.TargetInstanceId)return "combat_test_bag_move_target_changed";
         if(target==0?move.TargetGeneration!=0:!inventory.Items.TryGetValue(target,out var other)||other.Generation!=move.TargetGeneration)return "combat_test_bag_move_target_changed";
-        if(target!=0&&inventory.Items[target].Genre!=0)return "combat_test_bag_move_equipment_only";
+        // NEW whole-stack swap: source stays equipment; a potion target is never merged or consumed.
+        if(target!=0&&inventory.Items[target].Genre is not(0 or 1))return "combat_test_bag_move_target_type_unsupported";
         inventory.BagSlots[move.SourceCell]=target;inventory.BagSlots[move.TargetCell]=id;return null;
     }
     // The existing validated private proposal owns all item records. Only its bag

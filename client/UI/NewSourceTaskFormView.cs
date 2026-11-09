@@ -8,7 +8,8 @@ public partial class NewSourceTaskFormView:Control
 {
     private INewSourceTaskFormAdapter? adapter;
     private NewSourceTaskFormSnapshot? snapshot;
-    private Button? actionButton;
+    private Button? actionButton,keyboardClose;
+    private readonly List<Button> keyboardButtons=[];
     private Action<string>? setActionTooltip;
     private long generation;
     private readonly ConditionalWeakTable<NewSourceTaskFormSnapshot,object> issued=new();
@@ -39,14 +40,17 @@ public partial class NewSourceTaskFormView:Control
             // Unknown item rewards are never synthesized from a title or phase.
             panel.SetVisible("$awardGrid?",false);
             var help=panel.Component<Button>("$helpBtn")??throw Missing("help");help.Disabled=true;
-            foreach(string key in new[]{"$closeBtn","$backBtn"})
-                if(panel.Bind(key,()=>{if(own==generation&&IsOpen)Close();},key=="$closeBtn"?"NewSourceTaskClose":"NewSourceTaskBack") is null)throw Missing(key);
+            foreach(string key in new[]{"$backBtn","$closeBtn"})
+            {
+                var button=panel.Bind(key,()=>{if(own==generation&&IsOpen)Close();},key=="$closeBtn"?"NewSourceTaskClose":"NewSourceTaskBack")??throw Missing(key);
+                keyboardButtons.Add(button);if(key=="$closeBtn")keyboardClose=button;
+            }
             string actionSlot=value.Action==NewSourceTaskFormAction.Accept?"$taskInBtn":"$FinishBtn";
             panel.SetVisible("$taskInBtn",value.Action==NewSourceTaskFormAction.Accept);
             panel.SetVisible("$FinishBtn",value.Action is NewSourceTaskFormAction.Submit or NewSourceTaskFormAction.BeginTalk or NewSourceTaskFormAction.Inspect);
             actionButton=panel.Component<Button>(actionSlot)??throw Missing("action");actionButton.Name="NewSourceTaskAction";actionButton.MouseFilter=MouseFilterEnum.Stop;
             if(panel.At<Label>(actionSlot+"/Label") is{} label)label.Text=value.Action switch{NewSourceTaskFormAction.Accept=>"接取",NewSourceTaskFormAction.Submit=>"提交",NewSourceTaskFormAction.BeginTalk=>"开始对白",NewSourceTaskFormAction.Inspect=>"重新核验",_=>"不可执行"};
-            actionButton.Pressed+=()=>Issue(own);
+            actionButton.Pressed+=()=>Issue(own);keyboardButtons.Insert(0,actionButton);
             float previous=float.NegativeInfinity;
             foreach(string key in new[]{"tasknametitle","tasktargettitle","taskdesctitle","taskprizestitle"})
             {var group=panel.Object(key)??throw Missing(key);var bounds=SourcePrefabView.VisibleWidgetBounds(group);if(group.Position.Y+bounds.Position.Y<previous)group.Position=new(group.Position.X,previous-bounds.Position.Y);previous=group.Position.Y+bounds.End.Y;}
@@ -61,7 +65,7 @@ public partial class NewSourceTaskFormView:Control
             throw;
         }
         // Current owner queries are not local asset failures.
-        RefreshAction();return true;
+        RefreshAction();keyboardClose?.GrabFocus();return true;
     }
     private static void Validate(NewSourceTaskFormSnapshot s)
     {
@@ -71,7 +75,21 @@ public partial class NewSourceTaskFormView:Control
     private bool Current()=>snapshot is{} s&&adapter is{} a&&ReferenceEquals(a.Current,s)&&a.IsCurrent(s);
     private bool Allowed()=>snapshot is{CanExecute:true,Waiting:false,OutcomeUnknown:false,Action:not null} s&&Current()&&!issued.TryGetValue(s,out _)&&!OwnerUnresolved(s.DisplayOwner);
     private void RefreshAction()
-    {if(actionButton is{} button&&GodotObject.IsInstanceValid(button)){button.Disabled=!Allowed();setActionTooltip?.Invoke(button.Disabled?"等待当前服务端能力；结果不明时不重复提交":snapshot?.Action==NewSourceTaskFormAction.Inspect?"重新核验当前NPC：只读取当前角色/任务状态，不接取、不确认对白、不提交、不发奖":"仅发送已准入控制器的意图，等待服务端持久化确认");}}
+    {if(actionButton is{} button&&GodotObject.IsInstanceValid(button)){button.Disabled=!Allowed();setActionTooltip?.Invoke(button.Disabled?"等待当前服务端能力；结果不明时不重复提交":snapshot?.Action==NewSourceTaskFormAction.Inspect?"重新核验当前NPC：只读取当前角色/任务状态，不接取、不确认对白、不提交、不发奖":"仅发送已准入控制器的意图，等待服务端持久化确认");}UpdateKeyboardControls();}
+    // NEW keyboard route to the exact existing guarded callbacks, not a new capability.
+    private void UpdateKeyboardControls()
+    {
+        var focused=GetViewport().GuiGetFocusOwner();
+        bool hadFocus=focused is not null&&IsAncestorOf(focused);
+        var buttons=keyboardButtons.Where(b=>GodotObject.IsInstanceValid(b)&&!b.Disabled&&b.IsVisibleInTree()).ToArray();
+        for(int i=0;i<buttons.Length;i++)
+        {
+            var button=buttons[i];button.FocusMode=FocusModeEnum.All;button.RemoveThemeStyleboxOverride("focus");
+            button.FocusNext=button.GetPathTo(buttons[(i+1)%buttons.Length]);
+            button.FocusPrevious=button.GetPathTo(buttons[(i+buttons.Length-1)%buttons.Length]);
+        }
+        if(hadFocus&&!buttons.Any(b=>b==focused))keyboardClose?.GrabFocus();
+    }
     // Bind only after retained-frame construction. Keep the existing action and all its gates.
     private void BindActionTooltip(Button button,long own)
     {
@@ -92,8 +110,8 @@ public partial class NewSourceTaskFormView:Control
             if(!Mounted())return;
             // Any viewport geometry change retires an open/pending popup, even with unchanged width.
             // Ordinary action-state text updates keep the original visibility/callback behavior.
-            bool wasVisible=button.Visible;button.Hide();Update(raw);
-            if(wasVisible&&Mounted())button.Show();
+            bool wasVisible=button.Visible,hadFocus=button.HasFocus();button.Hide();Update(raw);
+            if(wasVisible&&Mounted()){button.Show();if(hadFocus){if(!button.Disabled)button.GrabFocus();else keyboardClose?.GrabFocus();}}
         }
         setActionTooltip=Update;
         button.MouseEntered+=Hover;viewport.SizeChanged+=Resize;bool subscribed=true;
@@ -151,7 +169,7 @@ public partial class NewSourceTaskFormView:Control
     {
         // Every replacement/close/focus/owner-loss/exit path preserves the old
         // issued request. A new ready snapshot is not a persistence receipt.
-        RememberUnresolved();generation++;snapshot=null;adapter=null;actionButton=null;setActionTooltip=null;MouseFilter=MouseFilterEnum.Ignore;
+        RememberUnresolved();generation++;snapshot=null;adapter=null;actionButton=null;keyboardClose=null;keyboardButtons.Clear();setActionTooltip=null;MouseFilter=MouseFilterEnum.Ignore;
         foreach(var child in GetChildren().OfType<SourcePrefabView>().ToArray()){child.Hide();RemoveChild(child);child.QueueFree();}
     }
     public override void _Process(double delta){if(!IsOpen)return;if(!Current()){Retire();return;}RefreshAction();}

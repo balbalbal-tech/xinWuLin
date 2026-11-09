@@ -1,0 +1,37 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Jianxia2.Shared -> /workspace/scratch/82170c2f696a/equipment-expiry-validation-20261109/artifacts/bin/Jianxia2.Shared/debug/Jianxia2.Shared.dll
+  Test -> /workspace/scratch/82170c2f696a/equipment-expiry-validation-20261109/artifacts/bin/Test/debug/Test.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.58
+PASS fresh_claim_available
+PASS real_client_prepared
+PASS before_deadline_confirm_only
+PASS before_deadline_prompt
+PASS exact_deadline_disables_confirm
+PASS expired_prompt_requests_new_verification
+PASS expired_controller_confirm_denied
+PASS after_deadline_status_stable
+PASS expiry_no_send_or_state_mutation
+PASS new_prepare_after_expiry
+PASS new_ticket_restores_prompt
+PASS synthetic_unknown_reply_rejected
+PASS unknown_priority_over_expiry
+PASS unknown_priority_after_disposal
+PASS reopen_fixture_prepared
+PASS repeated_open_keeps_live_confirmation
+PASS close_cancels_live_ticket
+PASS reopen_has_no_pending_confirmation
+PASS cancelled_reopen_does_not_request_confirmation
+PASS preclose_display_rejected_after_reopen
+PASS reopen_old_actions_preserve_wire_and_root
+PASS reopened_new_prepare_works
+PASS second_ticket_expiry_observed
+PASS expired_reopen_does_not_request_confirmation
+PASS expired_close_and_reopen_send_nothing
+PASS retired_session_priority_after_reopen
+PASS 26 actual Controller/SelectedClient contracts; synthetic FrameCodec peer, no Host/scene

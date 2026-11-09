@@ -1,0 +1,28 @@
+{
+  "base_npc": "1199277e0f82f9500fdac7dfce7a6713671094d4",
+  "base_unified": "c69be71270b9768f6543fefd3cd0fe0bf8837302",
+  "checks": 427,
+  "new_checks": 36,
+  "formal_dlls_rehashed": 86,
+  "full_host_or_client_rebuild": false,
+  "runtime": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 23.83,
+    "peak_group_rss_kib": 751384,
+    "peak_process_rss_kib": 559432,
+    "command": [
+      "bash",
+      "docs/qa/task-guide-unified-actions/run.sh",
+      "/workspace/scratch/82170c2f696a/guide-unified-actions-20261108"
+    ]
+  },
+  "sources": {
+    "client/Business/NewRebindUnifiedSelectedClient.cs": "449e3dc2279aa467f5a3f5318bf0d307e9755b377ecd7886e82e0e1aef01d331",
+    "tests/CombinedProfileWorldFactory/RebindUnifiedChecks.cs": "d31c332da1a2a38984b031562a2d747b7a832efd01827433e87d3d471c8bfd00",
+    "tests/CombinedProfileWorldFactory/Test.csproj": "4a371560231b7ab9ec5e77cc8ab76c4de8d6d87392eb736fd7b501f24312c5ac",
+    "server-business/Online/SourceItems/RebindUnifiedFrameRoute.cs": "4f24d595578b461223fdae2881686ca654dc8fe5cf0d14390fb263b2b063fb53",
+    "shared/New_RebindGuideProtocol.cs": "a1411585fac1b048646deff4c68be74ff02b0ed4e0359f28664abf74e1b9d6d4",
+    "tests/qa/active-click-current/run_bounded.py": "30bdf1313d7f0460100a000e0bde6880e315e80e3573aa6a571aa0684f614139"
+  }
+}

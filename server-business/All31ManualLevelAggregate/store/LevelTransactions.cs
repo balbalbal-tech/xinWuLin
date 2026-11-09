@@ -14,6 +14,8 @@ public sealed record LevelProgress(int DerivedLevel,ImmutableArray<LevelUpgradeR
  [JsonIgnore]public long Spent=>Receipts.Aggregate(0L,(n,r)=>checked(n+r.Cost));
 }
 public sealed class LevelUpgradeAuthorization {
+ // Read-only quote from the same source-cost capability used by Confirm.
+ public long QuotedExperienceCost=>Cost;
  internal readonly string AggregateSha;internal readonly long Revision;internal readonly GuideWorldFence World;internal readonly long Issued;internal readonly int Level;internal readonly long Cost;
  internal LevelUpgradeAuthorization(CombatQuestSnapshot s,GuideWorldFence world,long issued,long cost){AggregateSha=s.AggregateSha256;Revision=s.StoreRevision;World=world;Issued=issued;Level=s.DerivedLevel;Cost=cost;}
 }
@@ -35,7 +37,7 @@ public sealed partial class FreshCombatQuestStore {
   }
  }
  private void CheckLevelWorld(GuideWorldFence world){if(current.PlayerLife?.Hp==0)throw Conflict("ordinary_player_dead_level_capability");if(world is null||!world.Alive||world.ConnectionGeneration<1||world.ConnectionGeneration!=current.ConnectionGeneration||leaseConnectionGeneration!=current.ConnectionGeneration||world.Position!=current.Position)throw Conflict("level_world_owner_scope");}
- private static string RewardLedgerHash(CombatQuestSnapshot s,bool generic=false)=>generic?NewCombatPolicy.Hash(new{Domain="NEW-generic-root-manual-level-earned-v1",s.CharacterId,Quest1201Checkpoint=s.Quest.CheckpointSha256,Quest1201Experience=s.Quest.Experience,Quest1202=s.KillQuest.RewardReceipt,Quest1203=s.GuideQuest.RewardReceipt,Generic=s.GenericRoot?.Transaction.After.Rewards,TotalEarned=s.TotalExperience}):NewCombatPolicy.Hash(new{Domain="NEW-manual-level-earned-from-durable-quest-receipts",s.CharacterId,Quest1201Checkpoint=s.Quest.CheckpointSha256,Quest1201Experience=s.Quest.Experience,Quest1202=s.KillQuest.RewardReceipt,Quest1203=s.GuideQuest.RewardReceipt,TotalEarned=s.TotalExperience});
+ private static string RewardLedgerHash(CombatQuestSnapshot s,bool generic=false)=>s.ReviewedGuides1267 is{TotalEarned:>0}?NewCombatPolicy.Hash(new{Domain="NEW-combined-reviewed-guide-manual-level-earned-v1",s.CharacterId,Quest1201Checkpoint=s.Quest.CheckpointSha256,Quest1201Experience=s.Quest.Experience,Quest1202=s.KillQuest.RewardReceipt,Quest1203=s.GuideQuest.RewardReceipt,Generic=s.GenericRoot?.Transaction.After.Rewards,Reviewed=s.ReviewedGuides1267.Transactions[^1].Transaction.After.Rewards,TotalEarned=s.TotalExperience}):generic?NewCombatPolicy.Hash(new{Domain="NEW-generic-root-manual-level-earned-v1",s.CharacterId,Quest1201Checkpoint=s.Quest.CheckpointSha256,Quest1201Experience=s.Quest.Experience,Quest1202=s.KillQuest.RewardReceipt,Quest1203=s.GuideQuest.RewardReceipt,Generic=s.GenericRoot?.Transaction.After.Rewards,TotalEarned=s.TotalExperience}):NewCombatPolicy.Hash(new{Domain="NEW-manual-level-earned-from-durable-quest-receipts",s.CharacterId,Quest1201Checkpoint=s.Quest.CheckpointSha256,Quest1201Experience=s.Quest.Experience,Quest1202=s.KillQuest.RewardReceipt,Quest1203=s.GuideQuest.RewardReceipt,TotalEarned=s.TotalExperience});
  private static void ValidateLevelProgress(LevelProgress progress,long earned,long revision,string character,bool generic=false) {
   if(progress is null||progress.Receipts.IsDefault||progress.Receipts.Length>119||progress.DerivedLevel!=progress.Receipts.Length+1||progress.DerivedLevel>120)throw Conflict("level_progress_shape");
   int level=1;long spent=0,previousRevision=-1;var ids=new HashSet<string>();

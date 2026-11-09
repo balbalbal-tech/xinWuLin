@@ -1,0 +1,43 @@
+{
+  "merge": "4718ebd2b4b0140e45554ecf9b2e49d74053865a",
+  "parents": [
+    "6aa99148f2096de62d8a659c2b6da9e36d3491bc",
+    "1fa2ff792814873b20c2f79504b0a46fc3ecf686"
+  ],
+  "storeSources": {
+    "server-business/All31ManualLevelAggregate/store/CombatTransactions.cs": "b9dc6f716488d0f087374944ce4040fb197494ac7dfe383aea971ead8599e0da",
+    "server-business/All31ManualLevelAggregate/store/CombinedGuide1267VisitValidation.cs": "aea543af49811b08bcb72aad1f351d22f9d6c1cb5037cebbf76db3a3a2ccc8a7",
+    "server-business/All31ManualLevelAggregate/store/CombinedGuideEquipmentBootstrap.cs": "040b4b8cdd0a16af658b7810718420d6f3eab3f4490e4ee40c8468d32aea1e5b",
+    "server-business/All31ManualLevelAggregate/store/CombinedGuideRootJournal.cs": "7b6346c692fa9ae0e6a06289c06c4aa95f1f4a06815ca223132b8dff1e492185",
+    "server-business/All31ManualLevelAggregate/store/CommittedHistoryReader.cs": "0ebfd42f85f29b29e3fab7a73886258f35a76424730df751401f94772b2e831e",
+    "server-business/All31ManualLevelAggregate/store/Contracts.cs": "f9ab7fe41caca320f5d22dc7a6778bc31deb2259dd5db16be6db1f9170cf51f6",
+    "server-business/All31ManualLevelAggregate/store/FreshCombatQuestStore.cs": "bcbc036fea43113ab66b51997962bbcd11baa128aca9716666046d6b73dfcb8d",
+    "server-business/All31ManualLevelAggregate/store/GenericCareer2TestProfile.cs": "0b6066e3dd58f95ed76741ed69059c49870402fe6f3a6f4157c918f580bb3516",
+    "server-business/All31ManualLevelAggregate/store/GenericGuideRootTransactions.cs": "2030e063b1dd9580e470bdca46d91d474da95b1fae71d5d791a60af4ba7ad402",
+    "server-business/All31ManualLevelAggregate/store/GenericRootTransactions.cs": "49eef99edb9d0dbf1883122ec81920b88133a406f0d00a29c1dc7f94f77f41cb",
+    "server-business/All31ManualLevelAggregate/store/GenericTalkFamilyFreshProfile.cs": "649c51c98c2e98e07aefa3a56b64e2eb705626e9eb95415f7fbcab3649fb64ac",
+    "server-business/All31ManualLevelAggregate/store/GsFreshBootstrapProfile.cs": "e1f04f29fe71d7f46ed218f58e44dcb29d0c047a29bc386db5c9e7fc26997b32",
+    "server-business/All31ManualLevelAggregate/store/LevelTransactions.cs": "88ab1091a577f30e8523ffc126cd540bc9b28488fc2d30815897fd64c4d21eb1",
+    "server-business/All31ManualLevelAggregate/store/MapJournal.cs": "90dcc6ac3d449e4b939592ae806f5bd9f88d479004cf9c5e2ed4a3d5cf1707d6",
+    "server-business/All31ManualLevelAggregate/store/MapPolicySet.cs": "5a86190e438fcdf2292b3c8979418f3095fb68908682b465cc22acbc8450ce45",
+    "server-business/All31ManualLevelAggregate/store/MultiPartEquipment.cs": "1cd2e6c192ea5ae283029bfa6d13ba16e5b4831cfb59c12ed3109c1f0203d074",
+    "server-business/All31ManualLevelAggregate/store/OrdinaryGenericFreshCreation.cs": "6f6d05e1a14510ffff3c05ed8a07355c51346b7788424b5bc7bc262956f1a1f0",
+    "server-business/All31ManualLevelAggregate/store/OrdinaryPlayerLife.cs": "4516df671992f08b77642cd4a5008dc6e5acd34a502f58dc324872b7f650fa12",
+    "server-business/All31ManualLevelAggregate/store/OrdinaryTargetPoses.cs": "ce90f43f7d3e2e22529ee7548a43357fa38e7a177a7c860c2590aa13829ee13a",
+    "server-business/All31ManualLevelAggregate/store/Quest1201StoreView.cs": "a215576d7ed3c782b553ca9b10be5722b696a6fe052ac2e86eeab823116e672b",
+    "server-business/All31ManualLevelAggregate/store/Quest1202Submit.cs": "7b76266282c06a48ec96c85a353226bfa30f7c193f0f694a94bf70a1e1296f73",
+    "server-business/All31ManualLevelAggregate/store/Quest1203Contracts.cs": "0baaa851d5c91c47d807b6dab12cfe8857f3f64564c8424467c92848df6e0565",
+    "server-business/All31ManualLevelAggregate/store/Quest1203Transactions.cs": "7d2d024f16ea5f357644499ede0ca64d3c211a0e11ceeda893b4a84db0f47ad6",
+    "server-business/All31ManualLevelAggregate/store/RootDeathHistory.cs": "5327a39b5ba6dc06cb24a28d8a6f10d86efa0191ccad51e618699cd6fb0ddd1e",
+    "server-business/All31ManualLevelAggregate/store/StorageIdentity.cs": "617277fbcc39df0d1a93a593f5d96e4c1a85b05483d0be227fa2f88eee5d22a8",
+    "server-business/All31ManualLevelAggregate/store/TrainingDamage.cs": "91b17e8db964ec85cca1ec0c71c79726536cf0f47b951472841519bffd218e8d",
+    "server-business/All31ManualLevelAggregate/store/TrainingEquipment.cs": "ed0702c10422ec16af16726718eff35fa2275ef1d8c356a30e57e60796379b86"
+  },
+  "fixtureInputs": {
+    "config/new-configured-world/quest1201-new-policy.v1.json": "84efbffc911021c21bb663d14679bfa3ed72e1648a9c1941c733b285db9b9bb7",
+    "config/new-configured-world/all31-monster-registry.v1.json": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990",
+    "config/new-configured-world/npc-readonly-source.v1.json.gz": "320e81ce58726da1cf4b718ab3a8e5444aaa072380bfa288cc6ede4c60120b10",
+    "config/reviewed-task-candidates/guide1267-1269-admission.v1.json": "ee2e4a96a0fa0174b2afa232849cee602252f98e08c0118bdccd482283398ff5",
+    "config/configured-world/maps.NEW168-170.v1.json": "b4b755eb287ccedc0b648549fd6ba04abad8878fa23351e1b2d42169fbec64a8"
+  }
+}

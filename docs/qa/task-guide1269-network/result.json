@@ -1,0 +1,16 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 51.38,
+  "peak_group_rss_kib": 593676,
+  "peak_process_rss_kib": 593676,
+  "command": [
+    "bash",
+    "-c",
+    "dotnet build tests/RebindGuide1269Network/Test.csproj -c Release -m:1 -nodeReuse:false /p:UseSharedCompilation=false /p:HostAssemblyDirectory=\"$HostAssemblyDirectory\" --nologo && dotnet tests/RebindGuide1269Network/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll \"$PWD\" /workspace/scratch/82170c2f696a/guide1269-network-20261108 replay"
+  ],
+  "checks": 213,
+  "parent": "f2fb2a84e24d525550ac019594b001dc3d9a07f5",
+  "full_host_build": false,
+  "default_enabled": false
+}

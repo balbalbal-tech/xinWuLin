@@ -1,0 +1,111 @@
+{
+  "policyVersion": "NEW-guide1267-1269-admission-only-v1-20261108",
+  "registrySha256": "d226981f9b5a5912cae6f5bb69bec307efd666b0c6dd5b8fa23ab0c89fec2eb0",
+  "quests": [
+    {
+      "sourceJson": "{\"questAfterDialogues\":[0,0,0,0,0],\"questBeforeDialogues\":[1267100,0,0,0,0],\"questCancelCost\":10,\"questCancelCostID\":0,\"questClass\":2,\"questConditions\":[{\"conditionArgs\":[1],\"conditionFlags\":[true,false],\"conditionIds\":[8],\"conditionNum\":1,\"conditionType\":8,\"forNavInfo\":{\"objID\":8,\"objType\":1}}],\"questFlags\":{\"isAnyCondition\":false,\"isAnyReqQuest\":false,\"isAutoAccept\":false,\"isAutoSubmit\":false,\"isCancelFailed\":false,\"isCantAcceptChequeFullable\":false,\"isCantAcceptFullable\":true,\"isCantArchive\":false,\"isCantCancel\":false,\"isCantSfxHint\":false,\"isCantSubmitFullable\":true,\"isCheckOnlyActvtJoinable\":false,\"isCycleRemove\":false,\"isDescForever\":false,\"isEnterSceneAeap\":false,\"isHeadless\":false,\"isHideTracker\":false,\"isLeaveSceneAeap\":false,\"isMapLimitHave\":false,\"isNeedJoinGuild\":false,\"isPendReqQuest\":false,\"isPrivate\":false,\"isReferActvtWhenSubmit\":false,\"isRemoveFailed\":false,\"isShowSubmit\":false,\"isSkippable\":false,\"isStoryMode\":false,\"isWatchStatus\":true},\"questGuider\":{\"objID\":0,\"objType\":0},\"questInitCheques\":null,\"questInitExtra\":{\"scriptArgs\":null,\"scriptIDs\":null},\"questInitItems\":null,\"questLeftId\":3,\"questLimitMapID\":0,\"questLimitMapType\":0,\"questPublisher\":{\"objID\":13548,\"objType\":2},\"questReferActvt\":0,\"questRepeatMax\":0,\"questRepeatType\":0,\"questReqCamp\":0,\"questReqCareer\":0,\"questReqCheques\":null,\"questReqExtra\":{\"scriptArgs\":null,\"scriptIDs\":null},\"questReqGender\":0,\"questReqItems\":null,\"questReqMaxLv\":0,\"questReqMinLv\":3,\"questReqQuestion\":{\"optionId\":1,\"questionId\":0},\"questReqQuests\":null,\"questReqSect\":0,\"questRewardCheques\":[{\"chance\":0.0,\"chequeType\":1,\"chequeValue\":650,\"isExtra\":false}],\"questRewardExtra\":{\"scriptArgs\":null,\"scriptIDs\":null},\"questRewardItems\":null,\"questSameAsID\":0,\"questScripts\":[{\"scriptArgs\":null,\"scriptIDs\":null},{\"scriptArgs\":null,\"scriptIDs\":null},{\"scriptArgs\":null,\"scriptIDs\":null},{\"scriptArgs\":null,\"scriptIDs\":null},{\"scriptArgs\":null,\"scriptIDs\":null}],\"questShow\":0,\"questSkipCost\":0,\"questSkipCostID\":0,\"questSortOrder\":0,\"questSubClass\":0,\"questSubmitRevise\":{\"scriptArgs\":null,\"scriptIDs\":null},\"questSubmitTest\":{\"scriptArgs\":null,\"scriptIDs\":null},\"questTimeMax\":0,\"questTypeID\":1267,\"questVerifier\":{\"objID\":13547,\"objType\":2},\"questWatchPlay\":{\"scriptArgs\":null,\"scriptIDs\":null}}",
+      "sourceSha256": "fdfb2c78a846354bbdf861c707a8f31dc6659194207a1c34eb239a7a67765dbc",
+      "reviewPolicyVersion": "NEW-guide1267-1269-admission-only-v1-20261108",
+      "reviewRegistrySha256": "d226981f9b5a5912cae6f5bb69bec307efd666b0c6dd5b8fa23ab0c89fec2eb0",
+      "publishers": [
+        {
+          "EntityId": 100013548,
+          "SpawnId": 13548,
+          "PrototypeId": 1067,
+          "MapId": 1,
+          "SourceSha256": "67b43b9122fb5dc96479ac8d2cf5a0bc1ae2c7ff412d29c4f8134e122554dc94"
+        }
+      ],
+      "verifiers": [
+        {
+          "EntityId": 100013547,
+          "SpawnId": 13547,
+          "PrototypeId": 1068,
+          "MapId": 1,
+          "SourceSha256": "c269a926463ac52f659fdd710625e6402b5d10f189300bb7a543db8df43e8284"
+        }
+      ],
+      "talkTargets": [],
+      "killTargets": [],
+      "guideTarget": {
+        "LandmarkId": 8,
+        "MapId": 1,
+        "MapType": 1,
+        "SourceIdentity": "ec2172ca93ddc9c5c0d9174ca304d2c5303996323cc9c4cb1f84460240eb3227",
+        "X": -30.892200469970703,
+        "Y": 0.0,
+        "Z": 10.029999732971191
+      }
+    },
+    {
+      "sourceJson": "{\"questAfterDialogues\":[0,0,0,0,0],\"questBeforeDialogues\":[1268100,0,0,0,0],\"questCancelCost\":10,\"questCancelCostID\":0,\"questClass\":2,\"questConditions\":[{\"conditionArgs\":[1],\"conditionFlags\":[true,false],\"conditionIds\":[7],\"conditionNum\":1,\"conditionType\":8,\"forNavInfo\":{\"objID\":7,\"objType\":1}}],\"questFlags\":{\"isAnyCondition\":false,\"isAnyReqQuest\":false,\"isAutoAccept\":false,\"isAutoSubmit\":false,\"isCancelFailed\":false,\"isCantAcceptChequeFullable\":false,\"isCantAcceptFullable\":true,\"isCantArchive\":false,\"isCantCancel\":false,\"isCantSfxHint\":false,\"isCantSubmitFullable\":true,\"isCheckOnlyActvtJoinable\":false,\"isCycleRemove\":false,\"isDescForever\":false,\"isEnterSceneAeap\":false,\"isHeadless\":false,\"isHideTracker\":false,\"isLeaveSceneAeap\":false,\"isMapLimitHave\":false,\"isNeedJoinGuild\":false,\"isPendReqQuest\":false,\"isPrivate\":false,\"isReferActvtWhenSubmit\":false,\"isRemoveFailed\":false,\"isShowSubmit\":false,\"isSkippable\":false,\"isStoryMode\":false,\"isWatchStatus\":true},\"questGuider\":{\"objID\":0,\"objType\":0},\"questInitCheques\":null,\"questInitExtra\":{\"scriptArgs\":null,\"scriptIDs\":null},\"questInitItems\":null,\"questLeftId\":3,\"questLimitMapID\":0,\"questLimitMapType\":0,\"questPublisher\":{\"objID\":13547,\"objType\":2},\"questReferActvt\":0,\"questRepeatMax\":0,\"questRepeatType\":0,\"questReqCamp\":0,\"questReqCareer\":0,\"questReqCheques\":null,\"questReqExtra\":{\"scriptArgs\":null,\"scriptIDs\":null},\"questReqGender\":0,\"questReqItems\":null,\"questReqMaxLv\":0,\"questReqMinLv\":3,\"questReqQuestion\":{\"optionId\":1,\"questionId\":0},\"questReqQuests\":[1267],\"questReqSect\":0,\"questRewardCheques\":[{\"chance\":0.0,\"chequeType\":1,\"chequeValue\":650,\"isExtra\":false}],\"questRewardExtra\":{\"scriptArgs\":null,\"scriptIDs\":null},\"questRewardItems\":null,\"questSameAsID\":0,\"questScripts\":[{\"scriptArgs\":null,\"scriptIDs\":null},{\"scriptArgs\":null,\"scriptIDs\":null},{\"scriptArgs\":null,\"scriptIDs\":null},{\"scriptArgs\":null,\"scriptIDs\":null},{\"scriptArgs\":null,\"scriptIDs\":null}],\"questShow\":0,\"questSkipCost\":0,\"questSkipCostID\":0,\"questSortOrder\":0,\"questSubClass\":0,\"questSubmitRevise\":{\"scriptArgs\":null,\"scriptIDs\":null},\"questSubmitTest\":{\"scriptArgs\":null,\"scriptIDs\":null},\"questTimeMax\":0,\"questTypeID\":1268,\"questVerifier\":{\"objID\":13546,\"objType\":2},\"questWatchPlay\":{\"scriptArgs\":null,\"scriptIDs\":null}}",
+      "sourceSha256": "48e363c21265af49ed7c797c48fe83091fe59ab2318b422f3777ecb5354f52a2",
+      "reviewPolicyVersion": "NEW-guide1267-1269-admission-only-v1-20261108",
+      "reviewRegistrySha256": "d226981f9b5a5912cae6f5bb69bec307efd666b0c6dd5b8fa23ab0c89fec2eb0",
+      "publishers": [
+        {
+          "EntityId": 100013547,
+          "SpawnId": 13547,
+          "PrototypeId": 1068,
+          "MapId": 1,
+          "SourceSha256": "c269a926463ac52f659fdd710625e6402b5d10f189300bb7a543db8df43e8284"
+        }
+      ],
+      "verifiers": [
+        {
+          "EntityId": 100013546,
+          "SpawnId": 13546,
+          "PrototypeId": 1069,
+          "MapId": 1,
+          "SourceSha256": "a1b0503f9c4f95291e0d58ebb2bfda9ea63dffe9005e0c71d0df035e125d8925"
+        }
+      ],
+      "talkTargets": [],
+      "killTargets": [],
+      "guideTarget": {
+        "LandmarkId": 7,
+        "MapId": 1,
+        "MapType": 1,
+        "SourceIdentity": "4235a6eec9f93395bd01517a2574bf1fa8972e998cf4e332fdad298aecefec55",
+        "X": -6.313529968261719,
+        "Y": 0.0,
+        "Z": -2.513279914855957
+      }
+    },
+    {
+      "sourceJson": "{\"questAfterDialogues\":[0,0,0,0,0],\"questBeforeDialogues\":[1269100,0,0,0,0],\"questCancelCost\":10,\"questCancelCostID\":0,\"questClass\":2,\"questConditions\":[{\"conditionArgs\":[1],\"conditionFlags\":[true,false],\"conditionIds\":[6],\"conditionNum\":1,\"conditionType\":8,\"forNavInfo\":{\"objID\":6,\"objType\":1}}],\"questFlags\":{\"isAnyCondition\":false,\"isAnyReqQuest\":false,\"isAutoAccept\":false,\"isAutoSubmit\":false,\"isCancelFailed\":false,\"isCantAcceptChequeFullable\":false,\"isCantAcceptFullable\":true,\"isCantArchive\":false,\"isCantCancel\":false,\"isCantSfxHint\":false,\"isCantSubmitFullable\":true,\"isCheckOnlyActvtJoinable\":false,\"isCycleRemove\":false,\"isDescForever\":false,\"isEnterSceneAeap\":false,\"isHeadless\":false,\"isHideTracker\":false,\"isLeaveSceneAeap\":false,\"isMapLimitHave\":false,\"isNeedJoinGuild\":false,\"isPendReqQuest\":false,\"isPrivate\":false,\"isReferActvtWhenSubmit\":false,\"isRemoveFailed\":false,\"isShowSubmit\":false,\"isSkippable\":false,\"isStoryMode\":false,\"isWatchStatus\":true},\"questGuider\":{\"objID\":0,\"objType\":0},\"questInitCheques\":null,\"questInitExtra\":{\"scriptArgs\":null,\"scriptIDs\":null},\"questInitItems\":null,\"questLeftId\":3,\"questLimitMapID\":0,\"questLimitMapType\":0,\"questPublisher\":{\"objID\":13546,\"objType\":2},\"questReferActvt\":0,\"questRepeatMax\":0,\"questRepeatType\":0,\"questReqCamp\":0,\"questReqCareer\":0,\"questReqCheques\":null,\"questReqExtra\":{\"scriptArgs\":null,\"scriptIDs\":null},\"questReqGender\":0,\"questReqItems\":null,\"questReqMaxLv\":0,\"questReqMinLv\":3,\"questReqQuestion\":{\"optionId\":1,\"questionId\":0},\"questReqQuests\":[1268],\"questReqSect\":0,\"questRewardCheques\":[{\"chance\":0.0,\"chequeType\":1,\"chequeValue\":650,\"isExtra\":false}],\"questRewardExtra\":{\"scriptArgs\":null,\"scriptIDs\":null},\"questRewardItems\":null,\"questSameAsID\":0,\"questScripts\":[{\"scriptArgs\":null,\"scriptIDs\":null},{\"scriptArgs\":null,\"scriptIDs\":null},{\"scriptArgs\":null,\"scriptIDs\":null},{\"scriptArgs\":null,\"scriptIDs\":null},{\"scriptArgs\":null,\"scriptIDs\":null}],\"questShow\":0,\"questSkipCost\":0,\"questSkipCostID\":0,\"questSortOrder\":0,\"questSubClass\":0,\"questSubmitRevise\":{\"scriptArgs\":null,\"scriptIDs\":null},\"questSubmitTest\":{\"scriptArgs\":null,\"scriptIDs\":null},\"questTimeMax\":0,\"questTypeID\":1269,\"questVerifier\":{\"objID\":13545,\"objType\":2},\"questWatchPlay\":{\"scriptArgs\":null,\"scriptIDs\":null}}",
+      "sourceSha256": "7801dcc90b69524f26ff89202d8bbba8129b53f266af3ec27e405ea4c5b7fe55",
+      "reviewPolicyVersion": "NEW-guide1267-1269-admission-only-v1-20261108",
+      "reviewRegistrySha256": "d226981f9b5a5912cae6f5bb69bec307efd666b0c6dd5b8fa23ab0c89fec2eb0",
+      "publishers": [
+        {
+          "EntityId": 100013546,
+          "SpawnId": 13546,
+          "PrototypeId": 1069,
+          "MapId": 1,
+          "SourceSha256": "a1b0503f9c4f95291e0d58ebb2bfda9ea63dffe9005e0c71d0df035e125d8925"
+        }
+      ],
+      "verifiers": [
+        {
+          "EntityId": 100013545,
+          "SpawnId": 13545,
+          "PrototypeId": 1071,
+          "MapId": 1,
+          "SourceSha256": "b6474f12c88cb27926f1c82ac8a662d9c0e99151a4d33b6d0227f8326cb7ea84"
+        }
+      ],
+      "talkTargets": [],
+      "killTargets": [],
+      "guideTarget": {
+        "LandmarkId": 6,
+        "MapId": 1,
+        "MapType": 1,
+        "SourceIdentity": "6c47c10382f1d054e245611ad22d77bbf09306ae55a67af5713a843f1f529e8a",
+        "X": 4.619999885559082,
+        "Y": 0.0,
+        "Z": 17.3700008392334
+      }
+    }
+  ]
+}

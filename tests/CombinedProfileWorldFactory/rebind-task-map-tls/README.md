@@ -1,0 +1,13 @@
+# TLS selected schema18 map-entry handoff
+
+The optional task-directory TLS reader returns before this adapter takes ownership. Reserved63144/63145 accept only a strict identity and one-use selection ID, never client position, level, map epoch, inventory or reward. The adapter requires authenticated encrypted server TLS, pins the independent schema18 MapEntry identity, and derives the entry pose solely from the selected save with the next epoch/world revision.
+
+The actual RebindMapEntrySession consumes the real same-stream directory authorization and establishes the actual CombatSession/MapJournal owner. Replies expose the actual committed root identity/version and explicitly keep equipment and task request routes disabled. The returned lifecycle supports only ReadCurrent/Dispose here. No default Host handler, GameConnection reader, gameplay action or UI is registered.
+
+If entry may already have published a root, the reply is conservatively OutcomeUnknown and the owned map/root/transport are closed; the same stream must not retry Join. A failure before authorization is Rejected with no state. Malformed frames close without issuing a grant. This slice does not add artificial rollback or relax any Store permission. Disposal retires and releases the actual map and selected session.
+
+Tests extend the real TLS account-directory creation/selection with three new connections: valid map entry, wrong selection ID and wrong independent Join identity. The accepted case verifies actual connection/epoch/world revision changes, stored server coordinates, reply root CAS identity, unchanged XP/empty equipment and close revocation. The negative cases do not produce a map capability. Existing read/TLS/profile tests remain included. No full Host/Client, Godot or task execution is claimed.
+
+Fixed integration: merge85301fc2 combines TLS task-directory9e3cd372d with NPC b34e2465 MapEntry/contact-service (parent7cf Factory). NPC MapEntry/Store code is unmodified here. Full TLS task action handling is not registered.
+
+Validation:196 checks pass (33 added map/strict-input/cold-open checks plus163 prior checks),11.80s exit0, group peak743356KiB/process567156KiB, unchanged120s/1024MiB/768MiB guard and runtime lock; no trigger. First build had a test-only overloaded target-typed constructor ambiguity, corrected to an explicit request type. The next run passed193; the final run adds3 actual cold-open checks proving accepted root/hash matches the reply and rejected joins leave exact root bytes unchanged. All logs retained. These runs compile current actual Store/Core, new MapEntry and TLS route source, not a full Host/Client build.

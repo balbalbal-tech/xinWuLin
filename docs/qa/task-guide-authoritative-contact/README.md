@@ -1,0 +1,11 @@
+# Schema18 authoritative NPC contact acceptance
+
+Base e1156f429a2915d3d390c761b58e6e5444933c4e. Adds one optional Online adapter; Store/Core/default Host/profile manifests unchanged.
+
+Actual source compilation3.26s,0 warnings/errors. Real Store/Core/NPC-path test27.07s,34 checks, original120s/1024MiB group/768MiB process guard unchanged and no bounded failure.86 formal DLL hashes were rechecked against the existing continuity dependency manifest. Not a fullClient/Host build or network task-route test.
+
+Fresh18 real1207 earns70XP; actual manual upgrade reaches3; timed server path movement reaches original1267 publisher. The adapter uses an already authorized actual lease/MapJournal, exact pinned source NPC, alive/current connection/map epoch/life,3D radius and navigable contact. Original four pages require sequential exact group/dialogue/text-hash ACKs. Forged NPC, wrong role/predecessor, wrong order/text, cancel, clock rollback, expiry, root CAS change and retired journal are rejected. Correct pages drive the actual same-root Active acceptance, with no XP/equipment mutation.
+
+First runtime contact.log correctly failed at Store's level_callback_reentrancy protection: the initial adapter attempted Store.Read inside ITrustedWorld callback. The corrected adapter's Run scope reads and verifies actual Store/lease/journal BEFORE the command; explicit interface callbacks only read that captured server snapshot. Calls outside Run reject. Store independently checks current owner/world/root CAS and retains its original reentrancy protection. No alternate Store access or disabled check was introduced. Initial compile errors (fixture local-name collision and unused copied fault field) also remain in build.log.
+
+No authenticated client selection or execution capability is created by this adapter. It cannot upgrade inventory's read-only session. Future Host integration must supply its own separately authorized execution lease and serialize adapter/Store commands under the session gate. Current test proves1267 acceptance;1268/1269 integration and verifier Submit contact need separate tests. Radius1.5,10-second contact lifetime and ACK protocol are explicitly NEW interaction policy, not original wire reconstruction. No GS task hook,18 equipment, old-root migration or default-route activation.

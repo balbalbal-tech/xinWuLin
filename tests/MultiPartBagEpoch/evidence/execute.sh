@@ -1,0 +1,9 @@
+set -eu
+source /workspace/scratch/82170c2f696a/cloud-toolchain-20261108/env.sh
+export EXPECTED_TEST_DLL=/workspace/scratch/82170c2f696a/multipart-bag-epoch-validation-20261109/out/Test.dll
+export TMPDIR=/workspace/scratch/82170c2f696a/multipart-bag-epoch-validation-20261109/tmp
+dotnet restore /workspace/scratch/82170c2f696a/inventory-armor-work-20261108/tests/MultiPartBagEpoch/Test.csproj --configfile /workspace/scratch/82170c2f696a/inventory-armor-work-20261108/tests/CombatTestItemUnavailableText/NuGet.Config --disable-parallel -p:BaseIntermediateOutputPath=/workspace/scratch/82170c2f696a/multipart-bag-epoch-validation-20261109/obj/ -p:SharedAssembly=/workspace/scratch/82170c2f696a/equipment-expiry-validation-20261109/artifacts/bin/Test/debug/Jianxia2.Shared.dll
+dotnet build /workspace/scratch/82170c2f696a/inventory-armor-work-20261108/tests/MultiPartBagEpoch/Test.csproj --no-restore -o /workspace/scratch/82170c2f696a/multipart-bag-epoch-validation-20261109/out -p:BaseIntermediateOutputPath=/workspace/scratch/82170c2f696a/multipart-bag-epoch-validation-20261109/obj/ -p:SharedAssembly=/workspace/scratch/82170c2f696a/equipment-expiry-validation-20261109/artifacts/bin/Test/debug/Jianxia2.Shared.dll -p:UseSharedCompilation=false -p:BuildInParallel=false -m:1
+export EXPECTED_TEST_SHA=$(sha256sum /workspace/scratch/82170c2f696a/multipart-bag-epoch-validation-20261109/out/Test.dll | cut -d " " -f1)
+export EXPECTED_SHARED_SHA=1f347411a6f82f84083ebd6803245e167ac2f8dcd20eba6a425397443da18f3c
+dotnet exec --depsfile /workspace/scratch/82170c2f696a/multipart-bag-epoch-validation-20261109/out/runtime.deps.json --runtimeconfig /workspace/scratch/82170c2f696a/multipart-bag-epoch-validation-20261109/out/Test.runtimeconfig.json /workspace/scratch/82170c2f696a/multipart-bag-epoch-validation-20261109/out/Test.dll

@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 27.6,
+  "peak_group_rss_kib": 937144,
+  "peak_process_rss_kib": 564204,
+  "command": [
+    "bash",
+    "-c",
+    "set -e; python3 tests/CombinedBagNative/prepare.py /workspace/scratch/82170c2f696a/owned-slot-native-stage-01 /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/client; bash tests/CombinedBagNative/run.sh \"$PWD\" /workspace/scratch/82170c2f696a/owned-slot-native-stage-01 /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108 /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/client/assets/maps /workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0"
+  ]
+}

@@ -1,0 +1,574 @@
+{
+  "classification": "review-only-original-gs-pendant-task-chain",
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "executionEnabled": false,
+  "sourcePins": {
+    "main": {
+      "path": "server-business/ModernLua/data/player-events/gtask/gtask_main.txt",
+      "sha256": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926",
+      "bytes": 98596
+    },
+    "condition": {
+      "path": "server-business/ModernLua/data/player-events/gtask/gtask_condition.txt",
+      "sha256": "07142c8fc043276b71d4c61b16cfaadc86f86006f7c07672938e90ecc93af025",
+      "bytes": 83139
+    },
+    "prize": {
+      "path": "server-business/ModernLua/data/player-events/gtask/gtask_prize.txt",
+      "sha256": "2d0886728481f1f28d62b1bb35b8ca5f523c975e0767b7e5edfaa85fa951680f",
+      "bytes": 61985
+    },
+    "dialog": {
+      "path": "server-business/ModernLua/data/player-events/gtask/gtask_dialog.txt",
+      "sha256": "32bc47c3e363fb6b984f190d69725f6ae60259c5465fc4dad935127d7034bbea",
+      "bytes": 846291
+    },
+    "ring": {
+      "path": "server-business/Online/CombatTestItems/Resources/original/settings/item/ring.txt",
+      "sha256": "a20dd1585d628da9c5a3eb7ac571a4231221d71338df3e8c821790bba33fd448",
+      "bytes": 481617
+    },
+    "lua": {
+      "path": "server-business/Online/StarterStory/Resources/original/script/task/global_task/gtask_head.lua",
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "bytes": 56090
+    },
+    "contacts": {
+      "path": "config/source-task-authoring/contact-candidates.v1.json.gz",
+      "sha256": "59f6e5136effba5b0086eb05c71567e570c5d0e98ac9a4682d07970793cd3bb7",
+      "bytes": 133116
+    },
+    "provenance": {
+      "path": "server-business/Online/StarterStory/Resources/source-task-provenance.v1.json.gz",
+      "sha256": "cb4bb47b64242be51208542b4fcb65294c42e769729f9fda3e677836f6dd2aff",
+      "bytes": 77515
+    }
+  },
+  "tasks": [
+    {
+      "taskId": 266,
+      "sourceLine": 221,
+      "rawCells": [
+        "拜见饰品店老板",
+        "266",
+        "0",
+        "男装店老板",
+        "饰品店老板",
+        "298",
+        "",
+        "241",
+        "254&246",
+        "3;50",
+        "3;50",
+        "-1",
+        "-1",
+        ""
+      ],
+      "requiredCompletedTask": 264,
+      "completionVariable": 3016,
+      "completionBitOrdinal": 16,
+      "acceptAction": {
+        "prizeRowId": 241,
+        "variable": 3359,
+        "operation": "Add",
+        "amount": 1
+      },
+      "finishRewards": [
+        {
+          "prizeRowId": 254,
+          "sourceArguments": "0,102,45,1,1,-1,-1,-1,-1,-1,-1",
+          "quantity": 1,
+          "nativeTailNotExecuted": [
+            1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "prizeRowId": 246,
+          "experience": 20
+        }
+      ],
+      "contacts": {
+        "accept": {
+          "rawNpcName": "男装店老板",
+          "candidateCount": 15,
+          "sourceMapIds": [
+            100,
+            150,
+            200,
+            300,
+            350,
+            5100,
+            5300,
+            7990,
+            7991,
+            7992,
+            7993,
+            7994,
+            7998,
+            8000,
+            8045
+          ],
+          "gs100CandidatesNotSelected": [
+            {
+              "mapKey": "5988037fa7f800370581c30c23d3b12a37655a9c:100",
+              "sourceGsMapId": 100,
+              "sourceLinkStatus": "STRICT_SOURCE_MAP_IMPORTED",
+              "coordinateSpace": "GS-native-source-integer",
+              "displayName": "男装店老板",
+              "fileOffset": 2112,
+              "index": 0,
+              "nativeX": 42870,
+              "nativeY": 96593,
+              "originKey": "gs:100:5196729f6263dbb92d75038e00383a3a3bb5bf4558a8322adba875e55de69414:02aaafaa60a8b3999553c074fbdb18b3a359169249f61be9e7592055a6716bb2:2112:0",
+              "raw72": 0,
+              "raw74": 3,
+              "raw76": 1,
+              "recordSha256": "bb34ac41548ea84e491b1261c993ab1561f7d2817da1c8c04241476028d3f4e4",
+              "runtimeEnabled": false,
+              "script": "\\script\\江南区\\泉州\\npc\\男服装店老板.lua",
+              "scriptKnowledge": "UNKNOWN",
+              "scriptRawHex": "5C7363726970745CBDADC4CFC7F85CC8AAD6DD5C6E70635CC4D0B7FED7B0B5EAC0CFB0E52E6C756100",
+              "sourceSha256": "02aaafaa60a8b3999553c074fbdb18b3a359169249f61be9e7592055a6716bb2",
+              "sourceVirtualPath": "\\maps\\江南区\\泉州\\v_094\\083_Region_S.dat",
+              "template": {
+                "candidateTemplateKeys": [
+                  "npcs:914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47:220:387f501afec74765d158686ce8292a911784340b6f2e8c6c451fd4f88ac13444"
+                ],
+                "rawKey": "中原武器店老板",
+                "rawKeyHash": 4243281151,
+                "resolution": "Unique",
+                "selectedTemplateKey": "npcs:914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47:220:387f501afec74765d158686ce8292a911784340b6f2e8c6c451fd4f88ac13444"
+              }
+            }
+          ],
+          "selectedOrigin": null,
+          "blockedReasons": [
+            "name_association_only",
+            "source_script_dispatch_not_proved",
+            "explicit_contact_selection_required",
+            "ambiguous_multiple_source_origins"
+          ]
+        },
+        "finish": {
+          "rawNpcName": "饰品店老板",
+          "candidateCount": 15,
+          "sourceMapIds": [
+            100,
+            150,
+            200,
+            300,
+            350,
+            5100,
+            5300,
+            7990,
+            7991,
+            7992,
+            7993,
+            7994,
+            7998,
+            8000,
+            8045
+          ],
+          "gs100CandidatesNotSelected": [
+            {
+              "mapKey": "5988037fa7f800370581c30c23d3b12a37655a9c:100",
+              "sourceGsMapId": 100,
+              "sourceLinkStatus": "STRICT_SOURCE_MAP_IMPORTED",
+              "coordinateSpace": "GS-native-source-integer",
+              "displayName": "饰品店老板",
+              "fileOffset": 2112,
+              "index": 0,
+              "nativeX": 48739,
+              "nativeY": 93498,
+              "originKey": "gs:100:cb67ca935f09f0d54a94fa8a06ce087c3f583439e0e4d29c3302bc757f8fcb01:be11d004ea4c43422164bb36e4f4739924bf4fad5a3630130a20f1791715c7bc:2112:0",
+              "raw72": 0,
+              "raw74": 3,
+              "raw76": 1,
+              "recordSha256": "b0485be385f606db188c9aa1bfb3db885910754396dc3284b498efa9795ef3d8",
+              "runtimeEnabled": false,
+              "script": "\\script\\江南区\\泉州\\npc\\饰品店老板.lua",
+              "scriptKnowledge": "UNKNOWN",
+              "scriptRawHex": "5C7363726970745CBDADC4CFC7F85CC8AAD6DD5C6E70635CCACEC6B7B5EAC0CFB0E52E6C756100",
+              "sourceSha256": "be11d004ea4c43422164bb36e4f4739924bf4fad5a3630130a20f1791715c7bc",
+              "sourceVirtualPath": "\\maps\\江南区\\泉州\\v_091\\095_Region_S.dat",
+              "template": {
+                "candidateTemplateKeys": [
+                  "npcs:914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47:223:ec23d02db941643e51b26c1fb4a8a6e9a0fc84aa7a8b18667da9429c4f08c403"
+                ],
+                "rawKey": "中原玉器老板",
+                "rawKeyHash": 2350784985,
+                "resolution": "Unique",
+                "selectedTemplateKey": "npcs:914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47:223:ec23d02db941643e51b26c1fb4a8a6e9a0fc84aa7a8b18667da9429c4f08c403"
+              }
+            }
+          ],
+          "selectedOrigin": null,
+          "blockedReasons": [
+            "name_association_only",
+            "source_script_dispatch_not_proved",
+            "explicit_contact_selection_required",
+            "ambiguous_multiple_source_origins"
+          ]
+        }
+      },
+      "dialogs": [
+        {
+          "line": 439,
+          "cells": [
+            "266",
+            "get_talk",
+            "<color=green>男装店老板<color>：有了防具防身，若再能装备饰品，既能对大侠有大幅提升，也是大侠身份的象征。相信大侠闯荡江湖，一定能用的上。去找<color=yellow>饰品店老板<color>问问详细情况吧！",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "line": 440,
+          "cells": [
+            "266",
+            "finish_talk",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "taskId": 267,
+      "sourceLine": 222,
+      "rawCells": [
+        "拜见饰品店老板",
+        "267",
+        "0",
+        "女装店老板",
+        "饰品店老板",
+        "299",
+        "",
+        "241",
+        "254&246",
+        "3;50",
+        "3;50",
+        "-1",
+        "-1",
+        ""
+      ],
+      "requiredCompletedTask": 265,
+      "completionVariable": 3016,
+      "completionBitOrdinal": 17,
+      "acceptAction": {
+        "prizeRowId": 241,
+        "variable": 3359,
+        "operation": "Add",
+        "amount": 1
+      },
+      "finishRewards": [
+        {
+          "prizeRowId": 254,
+          "sourceArguments": "0,102,45,1,1,-1,-1,-1,-1,-1,-1",
+          "quantity": 1,
+          "nativeTailNotExecuted": [
+            1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "prizeRowId": 246,
+          "experience": 20
+        }
+      ],
+      "contacts": {
+        "accept": {
+          "rawNpcName": "女装店老板",
+          "candidateCount": 15,
+          "sourceMapIds": [
+            100,
+            150,
+            200,
+            300,
+            350,
+            5100,
+            5300,
+            7990,
+            7991,
+            7992,
+            7993,
+            7994,
+            7998,
+            8000,
+            8045
+          ],
+          "gs100CandidatesNotSelected": [
+            {
+              "mapKey": "5988037fa7f800370581c30c23d3b12a37655a9c:100",
+              "sourceGsMapId": 100,
+              "sourceLinkStatus": "STRICT_SOURCE_MAP_IMPORTED",
+              "coordinateSpace": "GS-native-source-integer",
+              "displayName": "女装店老板",
+              "fileOffset": 2112,
+              "index": 0,
+              "nativeX": 47089,
+              "nativeY": 95104,
+              "originKey": "gs:100:668dfb7db9b1706b75cd6f3ea2465c313351bf4cbd95d3d726e9869561bab2a7:c8fe6748cb8cd7cd9b22257ba75cdf6fc857cb06b8b8d009fe9d91a245028e7e:2112:0",
+              "raw72": 0,
+              "raw74": 3,
+              "raw76": 1,
+              "recordSha256": "28ebc8f5a1dd28f8dc9525c9af692947f034a4f23ab61def5ff8a8aaa9337193",
+              "runtimeEnabled": false,
+              "script": "\\script\\江南区\\泉州\\npc\\服装店老板.lua",
+              "scriptKnowledge": "UNKNOWN",
+              "scriptRawHex": "5C7363726970745CBDADC4CFC7F85CC8AAD6DD5C6E70635CB7FED7B0B5EAC0CFB0E52E6C756100",
+              "sourceSha256": "c8fe6748cb8cd7cd9b22257ba75cdf6fc857cb06b8b8d009fe9d91a245028e7e",
+              "sourceVirtualPath": "\\maps\\江南区\\泉州\\v_092\\091_Region_S.dat",
+              "template": {
+                "candidateTemplateKeys": [
+                  "npcs:914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47:226:a64737080825886f1b725be42990a84ad0fa909493dc19d0b7784a6c71a87be8"
+                ],
+                "rawKey": "中原绸缎庄老板",
+                "rawKeyHash": 138834290,
+                "resolution": "Unique",
+                "selectedTemplateKey": "npcs:914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47:226:a64737080825886f1b725be42990a84ad0fa909493dc19d0b7784a6c71a87be8"
+              }
+            }
+          ],
+          "selectedOrigin": null,
+          "blockedReasons": [
+            "name_association_only",
+            "source_script_dispatch_not_proved",
+            "explicit_contact_selection_required",
+            "ambiguous_multiple_source_origins"
+          ]
+        },
+        "finish": {
+          "rawNpcName": "饰品店老板",
+          "candidateCount": 15,
+          "sourceMapIds": [
+            100,
+            150,
+            200,
+            300,
+            350,
+            5100,
+            5300,
+            7990,
+            7991,
+            7992,
+            7993,
+            7994,
+            7998,
+            8000,
+            8045
+          ],
+          "gs100CandidatesNotSelected": [
+            {
+              "mapKey": "5988037fa7f800370581c30c23d3b12a37655a9c:100",
+              "sourceGsMapId": 100,
+              "sourceLinkStatus": "STRICT_SOURCE_MAP_IMPORTED",
+              "coordinateSpace": "GS-native-source-integer",
+              "displayName": "饰品店老板",
+              "fileOffset": 2112,
+              "index": 0,
+              "nativeX": 48739,
+              "nativeY": 93498,
+              "originKey": "gs:100:cb67ca935f09f0d54a94fa8a06ce087c3f583439e0e4d29c3302bc757f8fcb01:be11d004ea4c43422164bb36e4f4739924bf4fad5a3630130a20f1791715c7bc:2112:0",
+              "raw72": 0,
+              "raw74": 3,
+              "raw76": 1,
+              "recordSha256": "b0485be385f606db188c9aa1bfb3db885910754396dc3284b498efa9795ef3d8",
+              "runtimeEnabled": false,
+              "script": "\\script\\江南区\\泉州\\npc\\饰品店老板.lua",
+              "scriptKnowledge": "UNKNOWN",
+              "scriptRawHex": "5C7363726970745CBDADC4CFC7F85CC8AAD6DD5C6E70635CCACEC6B7B5EAC0CFB0E52E6C756100",
+              "sourceSha256": "be11d004ea4c43422164bb36e4f4739924bf4fad5a3630130a20f1791715c7bc",
+              "sourceVirtualPath": "\\maps\\江南区\\泉州\\v_091\\095_Region_S.dat",
+              "template": {
+                "candidateTemplateKeys": [
+                  "npcs:914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47:223:ec23d02db941643e51b26c1fb4a8a6e9a0fc84aa7a8b18667da9429c4f08c403"
+                ],
+                "rawKey": "中原玉器老板",
+                "rawKeyHash": 2350784985,
+                "resolution": "Unique",
+                "selectedTemplateKey": "npcs:914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47:223:ec23d02db941643e51b26c1fb4a8a6e9a0fc84aa7a8b18667da9429c4f08c403"
+              }
+            }
+          ],
+          "selectedOrigin": null,
+          "blockedReasons": [
+            "name_association_only",
+            "source_script_dispatch_not_proved",
+            "explicit_contact_selection_required",
+            "ambiguous_multiple_source_origins"
+          ]
+        }
+      },
+      "dialogs": [
+        {
+          "line": 441,
+          "cells": [
+            "267",
+            "get_talk",
+            "<color=green>女装店老板<color>：有了防具防身，若再能装备饰品，既能对大侠有大幅提升，也是大侠身份的象征。相信大侠闯荡江湖，一定能用的上。去找<color=yellow>饰品店老板<color>问问详细情况吧！",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "line": 442,
+          "cells": [
+            "267",
+            "finish_talk",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ]
+    }
+  ],
+  "item": {
+    "table": "ring.txt",
+    "physicalLine": 61,
+    "rawCells": [
+      "新手玉佩",
+      "0",
+      "102",
+      "45",
+      "2",
+      "0",
+      "",
+      "20",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "1",
+      "",
+      "",
+      "",
+      "\\image\\item\\ring\\ring_006a1.spr",
+      "\\image\\item\\ring\\ring_006a0.spr",
+      "制作粗劣的玉佩，不似名家手笔",
+      "",
+      "任务物品",
+      "",
+      "1",
+      "0",
+      "0",
+      "",
+      "0",
+      "999"
+    ],
+    "sourceTuple": [
+      0,
+      102,
+      45
+    ],
+    "minimumLevel": 1,
+    "groundDisplayResourceLiteral": "任务物品",
+    "tradeFlag": 0,
+    "dropFlag": 0,
+    "zeroMeansAllowedPerOriginalHeader": true
+  },
+  "blockers": [
+    "GS tasks are not Unity1267-1269 or its rewards",
+    "264/265 prerequisite completion must be proved from authoritative GS bitmap",
+    "15 name-associated NPC candidates per endpoint do not select an exact live origin",
+    "original NPC script dispatch and selected-contact binding not proved",
+    "accept Tv3359 increment, item plus20XP, completion bit and room rules need one real transaction",
+    "item native argument tail and multi-slot ownership require explicit supported policies",
+    "existing explicit fixed-contact runtime is restricted to261-263; no admission changed"
+  ]
+}

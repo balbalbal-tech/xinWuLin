@@ -39,7 +39,7 @@ internal static class CombatTestItemGate
         {
             // Local explanations only after the unchanged gate has rejected.
             // An explicit server reason always retains priority.
-            reason=item.UnavailableCode;
+            reason=UnavailableText(s,item,nowUnixMs);
             if(string.IsNullOrEmpty(reason))
             {
                 reason="服务器尚未允许这项物品操作";
@@ -61,4 +61,40 @@ internal static class CombatTestItemGate
             EquipmentSlot=action=="equip"?item.AllowedEquipmentSlot:action=="unequip"?item.EquipmentSlot:0};
         reason="";return true;
     }
+    // Translate only known server refusals. This never enables an action and
+    // preserves unknown server codes exactly for diagnosis and future policy.
+    private static string UnavailableText(CombatTestState state,CombatTestItemSnapshot item,long nowUnixMs)
+    {
+        switch(item.UnavailableCode)
+        {
+            case "combat_test_item_alias_body_unsupported":
+                return "这件装备的 NEW 外观适配尚不支持当前角色，暂不可操作；不代表原版性别或门派限制。";
+            case "combat_test_item_actor_dead":
+                return "角色生命状态仍待服务端确认，请重新核验。";
+            case "combat_test_item_bag_full":
+                return state.InventoryFreeCells==0?"背包已满，腾出一格后再卸下。":"背包空间仍待服务端确认，请重新核验。";
+            case "combat_test_item_level_required":
+                return state.Level<item.RequiredLevel?$"需要等级 {item.RequiredLevel}，当前等级 {state.Level}。":"装备等级条件仍待服务端确认，请重新核验。";
+            case "combat_test_potion_cooldown":
+                if(item.CooldownUntilUnixMs>nowUnixMs)
+                {
+                    // nowUnixMs was already validated nonnegative. Avoid adding
+                    // 999 to the deadline or duration, including at long.MaxValue.
+                    long remaining=item.CooldownUntilUnixMs-nowUnixMs;
+                    long seconds=remaining/1000+(remaining%1000==0?0:1);
+                    return $"药品仍在冷却中，本次核验还需约 {seconds} 秒。";
+                }
+                return "药品冷却仍待服务端确认，请重新核验。";
+            case "combat_test_potion_resources_full":
+                if(item.HpRestorePercent>0&&item.ManaRestorePercent>0&&state.Hp>=state.MaxHp&&state.Mana>=state.MaxMana)
+                    return "气血与内力已满，无需使用这份药。";
+                if(item.HpRestorePercent>0&&item.ManaRestorePercent<=0&&state.Hp>=state.MaxHp)
+                    return "气血已满，无需使用这份药。";
+                if(item.ManaRestorePercent>0&&item.HpRestorePercent<=0&&state.Mana>=state.MaxMana)
+                    return "内力已满，无需使用这份药。";
+                return "药品恢复状态仍待服务端确认，请重新核验。";
+            default:return item.UnavailableCode;
+        }
+    }
+
 }

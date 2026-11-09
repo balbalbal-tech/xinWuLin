@@ -1,0 +1,32 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Test -> /workspace/scratch/82170c2f696a/multipart-bag-expiry-validation-20261109/out/Test.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.20
+SCHEMA15_EXPIRY_ACTUAL_SOURCE
+IDENTITY test_mvid=1ef45e0b-cce1-4766-bfb3-4b4c6da61ec6 test_sha256=4c69ed688f3c1524cd88b5bb3e4416a530dff76d6719fc075b82f330d4b11539
+IDENTITY shared=/workspace/scratch/82170c2f696a/multipart-bag-expiry-validation-20261109/out/Jianxia2.Shared.dll shared_sha256=1f347411a6f82f84083ebd6803245e167ac2f8dcd20eba6a425397443da18f3c
+PASS prepare_success
+PASS repeat_open_retains_live_ticket
+PASS before_exact_deadline_prompt_live
+PASS exact_deadline_original_admission_unchanged
+PASS exact_deadline_replaces_misleading_prompt
+PASS expired_confirm_not_sent
+PASS expiry_preserves_wire_and_equipment_root
+PASS after_deadline_message_stable
+PASS expired_close_reopen_clears_old_prompt
+PASS expired_close_sends_no_cancel_or_confirm
+PASS fresh_prepare_after_expiry
+PASS new_ticket_prompt_restored
+PASS cancel_close_reopen_clears_old_prompt
+PASS cancel_preserves_equipment_root
+PASS prepare_for_unknown_cancel
+PASS unknown_priority_over_idle_or_expired
+PASS unknown_priority_after_disposal
+PASS session_invalid_priority
+PASS exact_wire_no_confirm_and_no_duplicate_cancel
+PASS 19 schema15 expiry component assertions; synthetic peer, no Host/native UI

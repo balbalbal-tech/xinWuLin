@@ -1,0 +1,20 @@
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/inventory-armor-work-20261108/tests/CombinedBagExpiryText/Test.csproj (in 80 ms).
+  Restored /workspace/scratch/82170c2f696a/inventory-armor-work-20261108/shared/Jianxia2.Shared.csproj (in 2 ms).
+  Jianxia2.Shared -> /workspace/scratch/82170c2f696a/equipment-expiry-validation-20261109/artifacts/bin/Jianxia2.Shared/debug/Jianxia2.Shared.dll
+  Test -> /workspace/scratch/82170c2f696a/equipment-expiry-validation-20261109/artifacts/bin/Test/debug/Test.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:06.74
+PASS fresh_claim_available
+PASS real_client_prepared
+PASS before_deadline_confirm_only
+PASS before_deadline_prompt
+PASS exact_deadline_disables_confirm
+Unhandled exception. System.Exception: expired_prompt_requests_new_verification
+   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean ok, String name) in /workspace/scratch/82170c2f696a/inventory-armor-work-20261108/tests/CombinedBagExpiryText/Program.cs:line 4
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/inventory-armor-work-20261108/tests/CombinedBagExpiryText/Program.cs:line 18
+   at Program.<Main>(String[] args)

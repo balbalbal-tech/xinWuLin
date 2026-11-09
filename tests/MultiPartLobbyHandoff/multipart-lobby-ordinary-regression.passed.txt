@@ -1,0 +1,46 @@
+PASS 1 authentication begins exact stream sequence1
+PASS 2 strict authenticated directory admitted
+PASS 3 exact raw create packet omits management credential after auth
+PASS 4 exact authoritative preConfirm rejection settles only current fresh mutation
+PASS 5 corrected creation receives independent monotonic request
+PASS 6 late first rejection cannot settle later create
+PASS 7 uncertain Confirm keeps mutation and retires stream
+PASS 8 fresh authenticated stream resumes same directory
+PASS 9 new transport/list does not unlock old create
+PASS 10 old transport commit not admitted into new owner
+PASS 11 unknown create only queries exact original operation
+PASS 12 NotFound is not never-sent proof
+PASS 13 Pending does not unlock create
+PASS 14 exact committed receipt reconciles once and demands actual refreshed listing
+PASS 15 duplicate receipt cannot execute twice
+PASS 16 read fresh append-only directory after commit
+PASS 17 selection submits exact opaque slot not name/path
+PASS 18 selected reply is awaiting gameplay not entered or unlocked
+PASS 19 prepared handoff prevents sending further lobby commands on gameplay stream
+PASS 20 different transport cannot consume selected handoff
+PASS 21 management credential cannot become gameplay token
+PASS 22 one-use same-stream join uses selection id and empty access token
+PASS 23 handoff cannot emit second join
+PASS 24 old transport cannot report entry
+PASS 25 wrong actual character cannot complete selection
+PASS 26 already gameplay-admitted exact character retires lobby once
+PASS 27 duplicate gameplay admission cannot reenter
+PASS 28 disconnect clears entered flag and stale join cannot restore it
+PASS 29 new authenticated transport never inherits previous entered state
+PASS 30 authentication begins exact stream sequence1
+PASS 31 strict authenticated directory admitted
+PASS 32 wrong rejection code/action faults transport not mutation success
+PASS 33 authentication begins exact stream sequence1
+PASS 34 strict authenticated directory admitted
+PASS 35 wrong session rejection cannot settle create
+PASS 36 authentication begins exact stream sequence1
+PASS 37 strict authenticated directory admitted
+PASS 38 exact preJoin selection rejection permits new lobby choice
+PASS 39 selected payload cannot replace actual listed character
+PASS 40 authentication begins exact stream sequence1
+PASS 41 strict authenticated directory admitted
+PASS 42 late readonly listing cannot settle following mutation
+PASS 43 authentication begins exact stream sequence1
+PASS 44 strict authenticated directory admitted
+PASS 45 conservative unknown mutation not reset by preConfirm reply classification
+LOBBY_WIRE_CLIENT 45 PASS; actual shared codec, synthetic transport, not Main/TCP/root selection

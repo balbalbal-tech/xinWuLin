@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 16.55,
+  "peak_group_rss_kib": 550652,
+  "peak_process_rss_kib": 550652,
+  "command": [
+    "bash",
+    "-c",
+    "dotnet build tests/RebindExecutionFactory/Test.csproj -c Release -m:1 -nodeReuse:false /p:UseSharedCompilation=false /p:HostAssemblyDirectory=\"$HostAssemblyDirectory\" --nologo && dotnet tests/RebindExecutionFactory/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll \"$PWD\" \"$PWD\" /workspace/scratch/82170c2f696a/guide-execution-factory-20261108 \"$PWD/client/assets/maps\""
+  ]
+}

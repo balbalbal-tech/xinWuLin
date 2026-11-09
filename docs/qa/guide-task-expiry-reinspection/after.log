@@ -1,0 +1,57 @@
+PASS 1 1206 unused Accept expiry retains explicit read without send
+PASS 2 1206 exact unused expired display has no-send proof
+PASS 3 1206 old action callback cannot resend
+PASS 4 1206 recovery sends explicit new inspection only
+PASS 5 1206 new Accept uses fresh root
+PASS 6 1206 original acceptance page 0
+PASS 7 1206 exact page ACK 0
+PASS 8 1206 original acceptance page 1
+PASS 9 1206 exact page ACK 1
+PASS 10 1206 original acceptance page 2
+PASS 11 1206 exact page ACK 2
+PASS 12 1206 original acceptance page 3
+PASS 13 1206 exact page ACK 3
+PASS 14 1206 original acceptance page 4
+PASS 15 1206 exact page ACK 4
+PASS 16 1206 original acceptance page 5
+PASS 17 1206 exact page ACK 5
+PASS 18 1206 original acceptance page 6
+PASS 19 1206 exact page ACK 6
+PASS 20 1206 recovered Accept still needs all seven pages and receipt
+PASS 21 1206 expired Submit click offers read and sends no write
+PASS 22 1206 expired eligibility is not shown as fresh
+PASS 23 1206 recovered Submit uses newly admitted root
+PASS 24 1206 durable completion uses exact original reward
+PASS 25 1206 pending page ACK timeout cannot offer safe expiry retry
+PASS 26 1206 same-owner binding cannot release pending unknown
+PASS 27 1206 changed map prevents expired-action retry
+PASS 28 1206 dead NPC retires retry and old callback
+PASS 29 1209 unused Accept expiry retains explicit read without send
+PASS 30 1209 exact unused expired display has no-send proof
+PASS 31 1209 old action callback cannot resend
+PASS 32 1209 recovery sends explicit new inspection only
+PASS 33 1209 new Accept uses fresh root
+PASS 34 1209 original acceptance page 0
+PASS 35 1209 exact page ACK 0
+PASS 36 1209 original acceptance page 1
+PASS 37 1209 exact page ACK 1
+PASS 38 1209 original acceptance page 2
+PASS 39 1209 exact page ACK 2
+PASS 40 1209 original acceptance page 3
+PASS 41 1209 exact page ACK 3
+PASS 42 1209 original acceptance page 4
+PASS 43 1209 exact page ACK 4
+PASS 44 1209 original acceptance page 5
+PASS 45 1209 exact page ACK 5
+PASS 46 1209 original acceptance page 6
+PASS 47 1209 exact page ACK 6
+PASS 48 1209 recovered Accept still needs all seven pages and receipt
+PASS 49 1209 expired Submit click offers read and sends no write
+PASS 50 1209 expired eligibility is not shown as fresh
+PASS 51 1209 recovered Submit uses newly admitted root
+PASS 52 1209 durable completion uses exact original reward
+PASS 53 1209 pending page ACK timeout cannot offer safe expiry retry
+PASS 54 1209 same-owner binding cannot release pending unknown
+PASS 55 1209 changed map prevents expired-action retry
+PASS 56 1209 dead NPC retires retry and old callback
+PASS TOTAL 56 GUIDE_EXPIRY; actual coordinator/state, canonical two-guide data, synthetic replies; not TCP/Main

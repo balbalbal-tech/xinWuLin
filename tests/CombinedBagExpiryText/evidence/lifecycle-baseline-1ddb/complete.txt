@@ -1,0 +1,32 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Jianxia2.Shared -> /workspace/scratch/82170c2f696a/equipment-expiry-validation-20261109/artifacts/bin/Jianxia2.Shared/debug/Jianxia2.Shared.dll
+  Test -> /workspace/scratch/82170c2f696a/equipment-expiry-validation-20261109/artifacts/bin/Test/debug/Test.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:06.97
+PASS fresh_claim_available
+PASS real_client_prepared
+PASS before_deadline_confirm_only
+PASS before_deadline_prompt
+PASS exact_deadline_disables_confirm
+PASS expired_prompt_requests_new_verification
+PASS expired_controller_confirm_denied
+PASS after_deadline_status_stable
+PASS expiry_no_send_or_state_mutation
+PASS new_prepare_after_expiry
+PASS new_ticket_restores_prompt
+PASS synthetic_unknown_reply_rejected
+PASS unknown_priority_over_expiry
+PASS unknown_priority_after_disposal
+PASS reopen_fixture_prepared
+PASS repeated_open_keeps_live_confirmation
+PASS close_cancels_live_ticket
+PASS reopen_has_no_pending_confirmation
+Unhandled exception. System.Exception: cancelled_reopen_does_not_request_confirmation
+   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean ok, String name) in /workspace/scratch/82170c2f696a/inventory-armor-work-20261108/tests/CombinedBagExpiryText/Program.cs:line 4
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/inventory-armor-work-20261108/tests/CombinedBagExpiryText/Program.cs:line 39
+   at Program.<Main>(String[] args)

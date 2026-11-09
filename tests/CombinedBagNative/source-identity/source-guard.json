@@ -1,0 +1,19 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.26,
+  "peak_group_rss_kib": 346628,
+  "peak_process_rss_kib": 196320,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/TrainingEquipmentSourceBinding/Test.csproj",
+    "-p:HostAssemblyDirectory=/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false",
+    "--",
+    "server-business/Online/CombatTestItems/Resources/original/settings/item/weapon.txt",
+    "server-business/ModernLua/data/player-events/equip-shop/script__equip_shop__equip_shop.lua"
+  ]
+}

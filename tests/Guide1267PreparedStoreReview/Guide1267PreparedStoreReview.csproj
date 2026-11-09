@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
+ <ItemGroup><ProjectReference Include="../../server-business/GenericQuestCore/core/GenericQuestCore.csproj"/><ProjectReference Include="../../server-business/Quest1201/durability/QuestStoreDurability.csproj"/><Compile Include="../../server-business/Online/ReviewedGuide1267/NewGuide1267SourceBinding.cs" Link="NewGuide1267SourceBinding.cs"/><Compile Include="../../server-business/Online/ReviewedGuide1267/NewGuide1267PreparedStore.cs" Link="NewGuide1267PreparedStore.cs"/></ItemGroup>
+</Project>

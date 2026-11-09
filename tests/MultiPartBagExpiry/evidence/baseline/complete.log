@@ -1,0 +1,21 @@
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/inventory-armor-work-20261108/tests/MultiPartBagExpiry/Test.csproj (in 63 ms).
+  Test -> /workspace/scratch/82170c2f696a/multipart-bag-expiry-validation-20261109/out/Test.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.32
+SCHEMA15_EXPIRY_ACTUAL_SOURCE
+IDENTITY test_mvid=f7c987fc-764a-481e-b7ae-cc20ba2dacb1 test_sha256=d1be000bcd2f8aec75ee1b180164fb76a4c7263cf96c040c508ab718458e6720
+IDENTITY shared=/workspace/scratch/82170c2f696a/multipart-bag-expiry-validation-20261109/out/Jianxia2.Shared.dll shared_sha256=1f347411a6f82f84083ebd6803245e167ac2f8dcd20eba6a425397443da18f3c
+PASS prepare_success
+PASS repeat_open_retains_live_ticket
+PASS before_exact_deadline_prompt_live
+PASS exact_deadline_original_admission_unchanged
+Unhandled exception. System.Exception: exact_deadline_replaces_misleading_prompt
+   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean ok, String name) in /workspace/scratch/82170c2f696a/inventory-armor-work-20261108/tests/MultiPartBagExpiry/Program.cs:line 21
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/inventory-armor-work-20261108/tests/MultiPartBagExpiry/Program.cs:line 38
+   at Program.<Main>(String[] args)
+/workspace/scratch/82170c2f696a/multipart-bag-expiry-validation-20261109/execute.sh: line 9:    79 Aborted                 dotnet exec --depsfile /workspace/scratch/82170c2f696a/multipart-bag-expiry-validation-20261109/out/runtime.deps.json --runtimeconfig /workspace/scratch/82170c2f696a/multipart-bag-expiry-validation-20261109/out/Test.runtimeconfig.json /workspace/scratch/82170c2f696a/multipart-bag-expiry-validation-20261109/out/Test.dll

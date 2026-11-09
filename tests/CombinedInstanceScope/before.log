@@ -1,0 +1,18 @@
+PASS 1 confirmed_generation1_roundtrip
+PASS 2 join_generation1_roundtrip
+PASS 3 request_generation1_roundtrip
+PASS 4 unsupported_reply_generation_-1
+PASS 5 unsupported_join_generation_-1
+PASS 6 unsupported_request_generation_-1
+PASS 7 raw_reply_generation_-1
+PASS 8 raw_join_generation_-1
+PASS 9 raw_request_generation_-1
+PASS 10 unsupported_reply_generation_0
+PASS 11 unsupported_join_generation_0
+PASS 12 unsupported_request_generation_0
+PASS 13 raw_reply_generation_0
+PASS 14 raw_join_generation_0
+PASS 15 raw_request_generation_0
+Unhandled exception. System.Exception: accepted_unsupported_reply_generation_2
+   at Program.<>c__DisplayClass0_0.<<Main>$>g__Reject|1(Action action, String n) in /workspace/scratch/82170c2f696a/inventory-armor-work-20261108/tests/CombinedInstanceScope/Program.cs:line 4
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/inventory-armor-work-20261108/tests/CombinedInstanceScope/Program.cs:line 17

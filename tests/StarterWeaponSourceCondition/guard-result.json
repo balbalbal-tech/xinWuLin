@@ -1,0 +1,17 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.26,
+  "peak_group_rss_kib": 316736,
+  "peak_process_rss_kib": 167604,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/StarterWeaponSourceCondition/Test.csproj",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false",
+    "--",
+    "/workspace/scratch/82170c2f696a/inventory-armor-work-20261108"
+  ]
+}

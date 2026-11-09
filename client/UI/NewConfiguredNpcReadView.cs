@@ -23,12 +23,15 @@ public partial class NewConfiguredNpcReadView : Control
     public event Action? Closed;
 
     public override void _Ready() { Ui.Fill(this); MouseFilter = MouseFilterEnum.Ignore; }
-    public override void _ExitTree() { RetireScrollMemory(); _model.Close(); _buttons.Clear(); _testEntries.Clear(); }
+    public override void _ExitTree() { RetireScrollMemory(); _model.Close(); _keyboardClose=null; _buttons.Clear(); _testEntries.Clear(); }
 
     public void Show(NewConfiguredNpcReadResult result, Action<string, int> requestRead, bool quest1201InspectionEnabled = false, bool quest1202InspectionEnabled = false, bool quest1203InspectionEnabled = false, string? statusReasons = null, bool quest1204InspectionEnabled = false, IReadOnlySet<uint>? configuredInspectionQuests = null, IReadOnlyList<NewConfiguredNpcTestEntry>? testEntries = null)
     {
         ArgumentNullException.ThrowIfNull(requestRead);
         // Preserve reading position only for the same accepted menu instance, not a new page or request.
+        var priorFocus=GetViewport().GuiGetFocusOwner();
+        bool hadFocus=priorFocus is not null&&IsAncestorOf(priorFocus);
+        string? focusName=hadFocus?priorFocus!.Name.ToString():null;
         bool preserveScroll = _model.IsOpen && !_model.Pending && ReferenceEquals(_displayedResult, result);
         float? textOffset = preserveScroll ? CurrentScrollOffset(_textScroll) : null;
         float? optionsOffset = preserveScroll ? CurrentScrollOffset(_optionsScroll) : null;
@@ -51,7 +54,7 @@ public partial class NewConfiguredNpcReadView : Control
             panel.ShowRoot();
             panel.SetLegacyLayerOffset(1000);
             panel.Bind("$bgBtn", () => { });
-            if (panel.Bind("$closeBtn", () => { if (_model.CanClose(generation)) Close(); }, "NewNpcReadBackdropClose") is null)
+            if ((_keyboardClose=panel.Bind("$closeBtn", () => { if (_model.CanClose(generation)) Close(); }, "NewNpcReadBackdropClose")) is null)
                 throw new InvalidDataException("NEW NPC original close control is unavailable.");
             var grid = panel.Object("$selectGrid?") ?? throw new InvalidDataException("NEW NPC original choice grid is unavailable.");
             var template = panel.GridTemplate(grid) ?? throw new InvalidDataException("NEW NPC original choice template is unavailable.");
@@ -60,6 +63,7 @@ public partial class NewConfiguredNpcReadView : Control
             var rich = panel.SetRichText("$connectLbl", _model.Body + (testEntries is {Count:>0} ? "\n\nNEW · 已支持的测试入口\n以下为客户端快捷入口，不是原NPC功能。\n派生等级须另行确认；余额不足时服务器拒绝。不是一键60。训练装备仅新模式独立核验与确认，不在此源菜单领取；不提供药品。" : ""), "NpcName", "PlayerName")
                 ?? throw new InvalidDataException("NEW NPC original dialogue label is unavailable.");
             rich.Name = "NewNpcReadBody";
+            rich.TooltipText = "NEW：菜单持有键盘焦点时，PageUp/PageDown滚动正文，Home/End到正文首尾；不翻服务端页，不执行任务。";
             Rect2 original = panel.PanelClip(grid) ?? throw new InvalidDataException("NEW NPC original clip is unavailable.");
             float rowHeight = panel.GridCell(grid).Y;
             if (rowHeight <= 0) throw new InvalidDataException("NEW NPC original row height is invalid.");
@@ -91,9 +95,10 @@ public partial class NewConfiguredNpcReadView : Control
                 label.SetMeta("unity_fixed_layout", true);
                 var labelBounds = SourcePrefabView.BoundsIn(label, slot);
                 var buttonBounds = SourcePrefabView.BoundsIn(button, slot);
-                label.Size = new Vector2(Math.Max(1, buttonBounds.End.X - labelBounds.Position.X - 20), label.Size.Y);
+                // Clip first: otherwise Godot clamps Size to the full text minimum width.
                 label.ClipText = true;
                 label.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis;
+                label.Size = new Vector2(Math.Max(1, buttonBounds.End.X - labelBounds.Position.X - 20), label.Size.Y);
                 if (!row.Enabled) label.Modulate = Colors.Gray;
                 button.SetMeta("new_readonly_key", row.Key);
                 button.SetMeta("new_readonly_page", row.Page);
@@ -118,8 +123,8 @@ public partial class NewConfiguredNpcReadView : Control
                 var button=SourcePrefabView.Descendants(slot).OfType<Button>().FirstOrDefault()??throw new InvalidDataException("NEW test entry button unavailable");
                 label.SetMeta("unity_fixed_layout",true);
                 var labelBounds=SourcePrefabView.BoundsIn(label,slot);var buttonBounds=SourcePrefabView.BoundsIn(button,slot);
-                label.Size=new Vector2(Math.Max(1,buttonBounds.End.X-labelBounds.Position.X-20),label.Size.Y);
                 label.ClipText=true;label.TextOverrunBehavior=TextServer.OverrunBehavior.TrimEllipsis;
+                label.Size=new Vector2(Math.Max(1,buttonBounds.End.X-labelBounds.Position.X-20),label.Size.Y);
                 button.Name=entry.Name;tooltipRows.Add((button,entry.Label));button.MouseFilter=MouseFilterEnum.Stop;
                 button.SetMeta("new_test_shortcut",true);button.SetMeta("new_execution_enabled",false);
                 bool Current()=>_model.CanClose(generation)&&!_model.Pending&&entry.Current();
@@ -150,6 +155,11 @@ public partial class NewConfiguredNpcReadView : Control
             if (optionsOffset is { } savedOptions) optionsScroll.SetOffset(savedOptions);
             if (!RenderCurrent()) return;
             _displayedResult = result; _textScroll = textScroll; _optionsScroll = optionsScroll;
+            foreach(var item in _buttons)
+                item.Button.FocusEntered+=()=>{if(_model.CanClose(generation))RevealKeyboardChoice(item.Button);};
+            UpdateKeyboardChoices(false);
+            if(!preserveScroll||hadFocus)
+                (_buttons.Select(x=>x.Button).FirstOrDefault(b=>preserveScroll&&b.Name.ToString()==focusName&&!b.Disabled)??_keyboardClose)?.GrabFocus();
         }
         catch (Exception error)
         {
@@ -204,9 +214,11 @@ public partial class NewConfiguredNpcReadView : Control
 
     public void SetPending(bool pending)
     {
+        bool hadFocus=GetViewport().GuiGetFocusOwner() is{} focused&&IsAncestorOf(focused);
         _model.SetPending(pending);
         foreach (var item in _buttons)
             if (GodotObject.IsInstanceValid(item.Button)) item.Button.Disabled = !item.Enabled || pending && !item.Closes;
+        UpdateKeyboardChoices(hadFocus);
     }
     public void Close()
     {
@@ -216,7 +228,7 @@ public partial class NewConfiguredNpcReadView : Control
     private void ClearPanel()
     {
         RetireScrollMemory();
-        _buttons.Clear();_testEntries.Clear();
+        _keyboardClose=null;_buttons.Clear();_testEntries.Clear();
         foreach (var child in GetChildren().OfType<SourcePrefabView>().ToArray())
         { child.Hide(); RemoveChild(child); child.QueueFree(); }
     }
