@@ -1,0 +1,23 @@
+{
+  "old_log_sha256_exactly_restored": "c77ffc321338bff2a56a29d92a3700e216d0fbab673835608ea5d03031f6b56a",
+  "source": "npc-role-actions-test/final-manifest.json; independent original deliverable results-and-sources.json retained",
+  "guard_and_disk": "semantic original objects restored from manifest; formatting not asserted identical",
+  "wrong_attempt": "stopped before build at existing fresh guard, no business or outputs modified",
+  "files": {
+    "actions-01.log": {
+      "original_expected_sha256": "c77ffc321338bff2a56a29d92a3700e216d0fbab673835608ea5d03031f6b56a",
+      "restored_current_sha256": "c77ffc321338bff2a56a29d92a3700e216d0fbab673835608ea5d03031f6b56a",
+      "byte_claim": "exact original"
+    },
+    "actions-01.log.result.json": {
+      "original_expected_sha256": null,
+      "restored_current_sha256": "fdaf042100ac4bdd5c95998cc7419dd0d1e18a5b0a6f5a01e448e93dec56ad73",
+      "byte_claim": "Original raw hash/whitespace unavailable; historical bytes not claimed restored. Original object equals both independent saved copies."
+    },
+    "actions-01.disk.json": {
+      "original_expected_sha256": null,
+      "restored_current_sha256": "6c5ffb66152dd0b2c2fa8de5b6a3cd7f0858d0b1f8e133604e4d70d5e3d1376e",
+      "byte_claim": "Original raw hash/whitespace unavailable; historical bytes not claimed restored. Original object equals both independent saved copies."
+    }
+  }
+}

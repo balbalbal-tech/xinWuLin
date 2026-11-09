@@ -10,6 +10,7 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
    internal NpcRolesSnapshot(object owner,NewRebindNpcRoles value){Owner=owner;Character=value.CharacterId;Connection=value.Connection;Map=value.Map;Epoch=value.Epoch;Identity=value.Identity;Rows=Array.AsReadOnly(value.Rows.Select(row=>row with{Entity=row.Entity with{}}).ToArray());}
    internal object Owner{get;}internal string Character{get;}internal long Connection{get;}internal uint Map{get;}internal long Epoch{get;}internal string Identity{get;}internal IReadOnlyList<NewRebindNpcRoleCandidate> Rows{get;}
   }
+  internal NewRebindNpcRoleActions CreateRoleActions()=>new(this,NpcRoles);
   NpcRolesSnapshot? npcRoles;
   internal NpcRolesSnapshot NpcRoles{get{lock(stateGate){if(npcRoles is null||!IsCurrent(npcRoles))throw new InvalidOperationException("queued_npc_roles_not_current");return npcRoles;}}}
   internal bool IsCurrent(NpcRolesSnapshot? value)
