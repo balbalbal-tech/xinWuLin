@@ -1,0 +1,32 @@
+from pathlib import Path
+import importlib.util,sys,hashlib,json
+s=Path(__file__).parent;b=s.parents[1];r=b/'xinwulin-clean-clone-20261108';source=s/'candidate/tools/gs-map-source-catalog'
+sys.path.insert(0,str(r/'tools/source-population-config'))
+spec=importlib.util.spec_from_file_location('compiler',r/'tools/source-population-config/compile.py');c=importlib.util.module_from_spec(spec);spec.loader.exec_module(c)
+h=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+binding=r/'config/new-source-runtime-map-bindings-v1.json'
+before={str(p):h(p) for p in [r/'tools/source-population-config/compile.py',r/'tools/source-population-config/map_fragments.py',binding,*source.iterdir()]}
+try:c.compile_catalog(r/'tools/gs-map-source-catalog',binding)
+except FileNotFoundError as e:(s/'missing-before.json').write_text(json.dumps({'exception':type(e).__name__,'path':e.filename,'message':str(e)},indent=2))
+else:raise AssertionError('missing dependency unexpectedly exists')
+negative=s/'negative';negative.mkdir();name='effective-map-catalog.json';(negative/name).write_bytes(b'changed')
+try:c.read_pinned(negative,name,[])
+except ValueError as e:assert str(e)=='input_blob:'+name
+else:raise AssertionError('byte corruption accepted')
+(negative/name).unlink();(negative/name).symlink_to(source/name)
+try:c.read_pinned(negative,name,[])
+except ValueError as e:assert str(e)=='symlink_input:'+name
+else:raise AssertionError('symlink accepted')
+data=c.compile_catalog(source,binding);cov=data['coverage']
+for key,value in {'mapsConfigured':693,'server1SelectedMaps':318,'dynamicDeclarations':547,'dynamicRecords':461,'dynamicCandidatePoints':32933,'templateKeys':399,'runtimeMapsActivatedByCompiler':0,'fixedRecordsMaterialized':48}.items():assert cov[key]==value,(key,cov[key])
+assert all(not m['activatesWorld'] for m in data['maps'])
+receipt=c.write_catalog(data,s/'generated');manifest=json.loads((s/'generated/source-populations-v1.manifest.json').read_text())
+for row in manifest['mapShards']+manifest['templateShards']:
+ p=s/'generated'/row['path'];assert p.stat().st_size==row['bytes'] and h(p)==row['sha256'] and row['bytes']<=128*1024
+canonical=r/'config/source-populations-v1';diff=[]
+for p in (s/'generated').iterdir():
+ old=canonical/p.name
+ if not old.exists() or h(p)!=h(old):diff.append({'name':p.name,'generated':h(p),'canonical':h(old) if old.exists() else None})
+assert before=={k:h(Path(k)) for k in before}
+(s/'result.json').write_text(json.dumps({'scope':'default compiler regeneration only; no runtime activation','coverage':cov,'receipt':receipt,'canonical_differences':diff,'negative_cases':['missing_real_dependency','byte_corruption','symlink_input'],'input_pins':before},indent=2))
+print('PASS default compile and shard integrity',cov,'canonical differences',len(diff))

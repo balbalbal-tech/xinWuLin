@@ -1,0 +1,119 @@
+{
+  "time": "2026-11-09T19:16:47.937727+00:00",
+  "base_main": "98f184f5abf544c91b1e08961ba7cba8f5596f61",
+  "candidate": [
+    {
+      "source": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/catalog-default-recovery/candidate/tools/gs-map-source-catalog/DEFAULT-INPUTS-RECOVERY.md",
+      "destination": "tools/gs-map-source-catalog/DEFAULT-INPUTS-RECOVERY.md",
+      "sha256": "96e43a98031deafd86341a4025c24f9f809b7fc33830bc2e1e3f1b78ee43e190",
+      "status": "new; absent in main"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/catalog-default-recovery/candidate/tools/gs-map-source-catalog/all-dynamic-spawn-records.json.gz",
+      "destination": "tools/gs-map-source-catalog/all-dynamic-spawn-records.json.gz",
+      "sha256": "35c5c17c29974bc26627cc9ec31e23bf3e2b27b0b7c171b71a0db17a1cd50da5",
+      "status": "new; absent in main"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/catalog-default-recovery/candidate/tools/gs-map-source-catalog/configured-dynamic-spawns.json.gz",
+      "destination": "tools/gs-map-source-catalog/configured-dynamic-spawns.json.gz",
+      "sha256": "c60f5d566479422063096b6d27cbe337422f424c48a157517d47b3a12ae9e82c",
+      "status": "new; absent in main"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/catalog-default-recovery/candidate/tools/gs-map-source-catalog/effective-map-catalog.json",
+      "destination": "tools/gs-map-source-catalog/effective-map-catalog.json",
+      "sha256": "9c5780cdadd60d61f1ae73d0e45e06e809a4cbe7f066dc7a131711295c6bec25",
+      "status": "new; absent in main"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/catalog-default-recovery/candidate/tools/gs-map-source-catalog/priority-fixed-npcs.json",
+      "destination": "tools/gs-map-source-catalog/priority-fixed-npcs.json",
+      "sha256": "ffbde721cad478d8016daaea31b18614c195f06a7d4b6e097e7b37fc7ee80ae4",
+      "status": "new; absent in main"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/catalog-default-recovery/candidate/tools/gs-map-source-catalog/source-manifest.json",
+      "destination": "tools/gs-map-source-catalog/source-manifest.json",
+      "sha256": "e7768f1947dedf7617cc943519ad3b5320a21044d63ef461022d464914c34807",
+      "status": "new; absent in main"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/catalog-default-recovery/candidate/tools/gs-map-source-catalog/source-npc-template-joins.json.gz",
+      "destination": "tools/gs-map-source-catalog/source-npc-template-joins.json.gz",
+      "sha256": "17f5e2388ad814cfa0cb3f5660effb7fb52bd51340f3a7780ab3c2041cad4460",
+      "status": "new; absent in main"
+    }
+  ],
+  "evidence": {
+    "source-receipt.json": {
+      "original": "source-receipt.json",
+      "sha256": "771d3c6146ab31ba4a12aa34e8273e47ceff1ca6d9fb947fcfa77df8aa27d661"
+    },
+    "final-candidate.json": {
+      "original": "final-candidate.json",
+      "sha256": "2724f2f92e1a5aa995d4f4a61aba98fa19dee79fd93d73cb2dee221e60d6cbc4"
+    },
+    "verify.py.txt": {
+      "original": "verify.py",
+      "sha256": "e18627cc8eb2339d0a801d0f5245f8e66d0ab702179c27426f1fd12acf689958"
+    },
+    "execute.sh.txt": {
+      "original": "execute.sh",
+      "sha256": "6788ec9bd6b9b25225ee3b2429fbaeb06576bc9aa4aa25e748e1b1848b3f513e"
+    },
+    "owner_run-r2.py.txt": {
+      "original": "owner_run-r2.py",
+      "sha256": "5fa21ceb1bce64bb2331a4f4b87395da2ed6057fbbae835e02c183c23bda6970"
+    },
+    "result-r2.json": {
+      "original": "result-r2.json",
+      "sha256": "39603191633e3f9440742d5d89fc2122637c04f7657c06f9e05d6e430f9488b3"
+    },
+    "missing-before-r2.json": {
+      "original": "missing-before-r2.json",
+      "sha256": "a34356bf668f9be6b8fc11243021f3c16c67d4907e1f8811664b00770edc892c"
+    },
+    "complete-r2.log.txt": {
+      "original": "complete-r2.log",
+      "sha256": "89861b911fd831d2bce90204bba049db49072a6eddaa8b803703cf0476601055"
+    },
+    "complete-r2.log.result.json": {
+      "original": "complete-r2.log.result.json",
+      "sha256": "e48c4a80b61bc83d617a449315fcbe353cd34e3ff2785b3f9f796ca6afc888fb"
+    },
+    "disk-r2.json": {
+      "original": "disk-r2.json",
+      "sha256": "d1a41928741867f1d42d2670e26511030812a0092d624b48be07aa8f0c87be9c"
+    },
+    "initial-evidence/complete.log.txt": {
+      "original": "initial-evidence/complete.log",
+      "sha256": "89861b911fd831d2bce90204bba049db49072a6eddaa8b803703cf0476601055"
+    },
+    "initial-evidence/complete.log.result.json": {
+      "original": "initial-evidence/complete.log.result.json",
+      "sha256": "c399b2b19e4cb0f19128a593102c956a68c66abb281cb1cc385d072e1bbaa1e2"
+    },
+    "initial-evidence/disk.json": {
+      "original": "initial-evidence/disk.json",
+      "sha256": "cfaad24cb07bd1c52b755451d3956828d0dfc33b2d4e5fcdef6bdc1f1d5d1ea1"
+    },
+    "initial-evidence/missing-before.json": {
+      "original": "initial-evidence/missing-before.json",
+      "sha256": "a34356bf668f9be6b8fc11243021f3c16c67d4907e1f8811664b00770edc892c"
+    },
+    "initial-evidence/owner_run.py.txt": {
+      "original": "initial-evidence/owner_run.py",
+      "sha256": "3dcfd4c8fa1f1b84af5c8bd7e3f5e7b842b51c8a0a1d581d800a79f0087226fb"
+    },
+    "initial-evidence/result.json": {
+      "original": "initial-evidence/result.json",
+      "sha256": "2d9c30681d6c6330804b00aa031fe283344e747dd27262bb7afe182b6440d027"
+    },
+    "initial-evidence/verify.py.txt": {
+      "original": "initial-evidence/verify.py",
+      "sha256": "440c4520e36a3fd361ef4962e03d9e3ffd28135a9eaadea105f25a77ad1f7d31"
+    }
+  },
+  "verification": "Existing successful r2 real43-output canonical comparison plus current production/input hash equivalence. Not a new execution, full catalog restoration, runtime activation or full CI."
+}

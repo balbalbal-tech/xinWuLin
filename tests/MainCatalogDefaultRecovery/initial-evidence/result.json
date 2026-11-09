@@ -1,0 +1,52 @@
+{
+  "scope": "default compiler regeneration only; no runtime activation",
+  "coverage": {
+    "mapsConfigured": 693,
+    "server1SelectedMaps": 318,
+    "dynamicDeclarations": 547,
+    "dynamicRecords": 461,
+    "dynamicCandidatePoints": 32933,
+    "fixedRecordsReportedBySource": 3814,
+    "fixedRecordsMaterialized": 48,
+    "unresolvedRegionsReportedBySource": 8692,
+    "templateKeys": 399,
+    "runtimeMapsActivatedByCompiler": 0
+  },
+  "receipt": {
+    "schemaVersion": 1,
+    "configurationFile": "source-populations-v1.manifest.json",
+    "bytes": 7481,
+    "sha256": "4bb777e83005f23b111945040520c7d5a61298d512fca49bf9c0b87e61cc0424",
+    "shards": 42,
+    "coverage": {
+      "mapsConfigured": 693,
+      "server1SelectedMaps": 318,
+      "dynamicDeclarations": 547,
+      "dynamicRecords": 461,
+      "dynamicCandidatePoints": 32933,
+      "fixedRecordsReportedBySource": 3814,
+      "fixedRecordsMaterialized": 48,
+      "unresolvedRegionsReportedBySource": 8692,
+      "templateKeys": 399,
+      "runtimeMapsActivatedByCompiler": 0
+    },
+    "gameplayAcceptanceRun": false
+  },
+  "canonical_differences": [],
+  "negative_cases": [
+    "missing_real_dependency",
+    "byte_corruption",
+    "symlink_input"
+  ],
+  "input_pins": {
+    "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tools/source-population-config/compile.py": "9f8dc4a31813a50f770448a89001521525e9e6be17ff50555a2cef75a96743a1",
+    "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tools/source-population-config/map_fragments.py": "58669c33ba1b1d241265e7a324cf1dc109ba257397813c25ea14657e52b522fc",
+    "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/config/new-source-runtime-map-bindings-v1.json": "b552c642cb3c46e07643f4a7e45aea117c491ff8a63f1b9616f5872abe1ea107",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/catalog-default-recovery/candidate/tools/gs-map-source-catalog/effective-map-catalog.json": "9c5780cdadd60d61f1ae73d0e45e06e809a4cbe7f066dc7a131711295c6bec25",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/catalog-default-recovery/candidate/tools/gs-map-source-catalog/all-dynamic-spawn-records.json.gz": "35c5c17c29974bc26627cc9ec31e23bf3e2b27b0b7c171b71a0db17a1cd50da5",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/catalog-default-recovery/candidate/tools/gs-map-source-catalog/configured-dynamic-spawns.json.gz": "c60f5d566479422063096b6d27cbe337422f424c48a157517d47b3a12ae9e82c",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/catalog-default-recovery/candidate/tools/gs-map-source-catalog/source-npc-template-joins.json.gz": "17f5e2388ad814cfa0cb3f5660effb7fb52bd51340f3a7780ab3c2041cad4460",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/catalog-default-recovery/candidate/tools/gs-map-source-catalog/source-manifest.json": "e7768f1947dedf7617cc943519ad3b5320a21044d63ef461022d464914c34807",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/catalog-default-recovery/candidate/tools/gs-map-source-catalog/priority-fixed-npcs.json": "ffbde721cad478d8016daaea31b18614c195f06a7d4b6e097e7b37fc7ee80ae4"
+  }
+}
