@@ -24,6 +24,7 @@ public partial class ConfiguredWorldMapView : Control
     private long _mapRowsGeneration;
     private LineEdit? _search;
     private LineEdit? _npcSearch;
+    private Action? _submitUniqueMapSearch;
     private OptionButton? _npcKindControl;
     private OptionButton? _npcPointPicker;
     private long? _pendingResizeGeneration;
@@ -161,13 +162,14 @@ public partial class ConfiguredWorldMapView : Control
             if(target is null||!GodotObject.IsInstanceValid(target)||!target.IsInsideTree()||!target.IsVisibleInTree())return;
             for(Node? parent=target.GetParent();parent is not null;parent=parent.GetParent())
                 if(parent is ScrollContainer scroll)scroll.EnsureControlVisible(target);
-            target.GrabFocus();GetViewport().SetInputAsHandled();return;
+            target.GrabFocus();target.Edit();GetViewport().SetInputAsHandled();return;
         }
         if (!IsOpen || @event is not InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape }) return;
         Close(); GetViewport().SetInputAsHandled();
     }
     private void ClearWindow()
     {
+        _submitUniqueMapSearch=null;
         _pointPointer=null;_mapPanPointer=null;_dispatchingPoint=null;_walkRequestMarker=null;_mapFacingIndicator=null;
         _coordinateX=null;_coordinateZ=null;_coordinateRefresh=null;_coordinateDoubleDown=false;
         _pendingResizeGeneration=null;_pendingResizeQueued=false;_resizeButtons=0;_resizeTouches.Clear();_resizeKeys.Clear();
@@ -235,6 +237,11 @@ public partial class ConfiguredWorldMapView : Control
         var listScroll = new ScrollContainer { SizeFlagsVertical = SizeFlags.ExpandFill, HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
         left.AddChild(listScroll); _mapRows = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill }; listScroll.AddChild(_mapRows);
         _search.TextChanged += _ => { if (Current(generation)) FillMapList(); };
+        // NEW Enter opens only one unambiguous read-only directory result.
+        _search.TextSubmitted += text =>
+        {
+            if(Current(generation)&&_search?.Text==text&&!string.IsNullOrWhiteSpace(text))_submitUniqueMapSearch?.Invoke();
+        };
         _search.FocusExited += () => QueuePendingResize(generation);
         FillMapList();
         _content = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill,Visible=!compact||_detail };
@@ -254,7 +261,9 @@ public partial class ConfiguredWorldMapView : Control
     }
     private void FillMapList()
     {
+        _submitUniqueMapSearch=null;
         if (_mapRows is null || _state.Catalog is not { } catalog) return;
+        int resultCount=0;Action? unique=null;
         Ui.Clear(_mapRows); long generation = _state.ViewGeneration;
         // Search replaces only these rows, not the entire map window. Retire
         // queued callbacks from removed rows without invalidating other controls.
@@ -277,8 +286,11 @@ public partial class ConfiguredWorldMapView : Control
                 button.RouteTooltip=()=>Current(generation)&&rowsGeneration==_mapRowsGeneration&&ReferenceEquals(catalog,_state.Catalog)
                     ? button.TooltipText+"\n\n"+catalog.DescribePortalRoute(_state.CurrentMapId,map.Id,_experimentalPortalWalk,_experimentalMapSet,_state.X,_state.Z)
                     : button.TooltipText;
+            resultCount++;
+            unique=button.Disabled?null:()=>{if(Current(generation)&&rowsGeneration==_mapRowsGeneration)SelectDetail(map.Id,detailQuery);};
             _mapRows.AddChild(button);
         }
+        _submitUniqueMapSearch=resultCount==1?unique:null;
         if (_mapRows.GetChildCount() == 0) _mapRows.AddChild(Ui.Label(_routesOnly ? "未找到可规划路线地图" : "未找到匹配地图", 17, Ui.Muted));
     }
     private void Select(uint id) => SelectDetail(id, null);
