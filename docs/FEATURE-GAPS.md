@@ -3547,3 +3547,9 @@ BasicAttackMissileSource固定prototype74、delay5/life11；DaxumiMissileSource�
 **ff9后续验收：保护蓄力的显示与结算仍需同实例核对。** 同一ff9提交的 `NewConfiguredMapScopedFieldCombatSession.cs:179–184` 按TargetRevision变化清理起手cue；客户端 `New_ConfiguredWorldMain.FieldAiV4.cs:73–78` 将health revision送入 `ActorView.NewFieldAiV4.cs:36–39`，后者在revision变化时取消V4展示；该ActorView的`:25–32` 又让当前hurt/death收据或training播放优先，消费并丢弃冲突起手cue。相比之下，服务端 `NewMapScopedFieldAiController.WindupImpact.cs` 对ProtectedFromHit的intent保留后续到期结算。这些展示门并不区分“本次受击真正取消intent”与“受保护intent继续”，因此可能出现受保护蓄力仍结算但起手显示已停的脱节。这里仅是[固定版本静态调用链风险](feature-gaps/protected-windup-visual-boundary-20261109/validation.json)，不是在线复现或原版行为证明，也不声称必须采用某种新协议。
 
 后续接入须让同一intent的服务端事实与客户端owner/life/cue生命周期对齐，不能用HP变化、缺少新cue或播放动画推断结算状态。待验收：保护蓄力挨打仍恰好结算且展示说明不误导；真正打断不再结算；Due同刻不追回；hurt/death优先后不重播旧cue；乱序/重复包、旧scope/generation/revision、换图/死亡/重生不能恢复退休展示或影响新intent。上述均为待验收项，本轮未运行。
+
+**后续进展d943：同次受击文字回执，不是动画同步修复。** 已发布 [d943c4d212e232150720ee5fe2d7991fe6e2e98c](https://github.com/balbalbal-tech/xinWuLin/commit/d943c4d212e232150720ee5fe2d7991fe6e2e98c) 在显式V4新interrupt规则下新增可选 `-WindupFeedback`，经Join精确请求/echo双向协商才发送Interrupted/Protected扩展；Host唯一结果发送点对未协商连接清字段。默认省略字段保持旧形状，旧严格Disallow端不支持显式新能力，失败不自动降级，不能以可选字段宣称后向兼容。
+
+反馈由同Core正伤害、同intent产生，不公开Due/原始时钟。客户端先核请求、scope、目标generation及玩家LifeSequence，再由完整HP证明同一存活目标生命正下降后单次显示“本次”结果；受保护不保证未来命中。死亡、复活、transfer、连接退休只撤销显示资格，保留必要权威HP对账；合法中间同revision快照不清未完成关联。原起手cue不重播，上述视觉/结算同步风险仍未关闭。
+
+[该提交验收说明](https://github.com/balbalbal-tech/xinWuLin/blob/d943c4d212e232150720ee5fe2d7991fe6e2e98c/docs/field-windup-feedback-20261109/README.md)分域记录947客户端状态、4旧Shared真实解析、5启动参数解析、14真实Core/controller/health、41实际RunAsync TCP协商/拒绝回包、9真实HeaderStatusLabel尺寸测量、8静态接线契约；不是合计一次全量。TCP未覆盖正伤害反馈，旧DLL解析不是旧服务器进程，Label不是完整Main；完整Client、动画同步、PowerShell执行仍未验收。首次360宽截行及配置/编译失败保留为独立阶段，缩短文案后9测量通过，未放宽原2行限制。本轮[静态校验](feature-gaps/windup-feedback-receipt-scope-20261109/validation.json)只核固定已发布生产哈希、guard记录和分域摘要，不重跑测试或将未发布原始日志当远端证据。
