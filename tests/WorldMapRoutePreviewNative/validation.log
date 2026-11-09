@@ -1,0 +1,18 @@
+{"currentSourceFiles": 21, "freshStage": "/workspace/scratch/82170c2f696a/map-route-preview-thin-stage-20261109", "baseUnchanged": true}
+{'phase': 'prepared', 'immutableBaseByteIdentical': True, 'actualAllocatedFileBytes': 311296, 'logicalFileBytes': 242055, 'freeBytes': 2774999040}
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/map-route-preview-thin-stage-20261109/Map518ClientMountAdmission.csproj (in 8.11 sec).
+  Map518ClientMountAdmission -> /workspace/scratch/82170c2f696a/map-route-preview-thin-stage-20261109/.godot/mono/temp/bin/Debug/Map518ClientMountAdmission.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:12.08
+{'phase': 'built', 'immutableBaseByteIdentical': True, 'actualAllocatedFileBytes': 1294336, 'logicalFileBytes': 23810805, 'freeBytes': 2773954560}
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+System.Exception: scope blocks route preview admission claim
+   at Probe.Check(Boolean value, String label) in /workspace/scratch/82170c2f696a/map-route-preview-thin-stage-20261109/Probe.cs:line 11
+   at Probe._Ready() in /workspace/scratch/82170c2f696a/map-route-preview-thin-stage-20261109/Probe.cs:line 65
+{'phase': 'ran', 'immutableBaseByteIdentical': True, 'actualAllocatedFileBytes': 2523136, 'logicalFileBytes': 24944029, 'freeBytes': 2772705280}

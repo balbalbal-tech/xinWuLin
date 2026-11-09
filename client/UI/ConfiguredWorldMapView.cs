@@ -345,6 +345,20 @@ public partial class ConfiguredWorldMapView : Control
         var selectedTitle=Ui.Label(selected.Name + "  [" + selected.Id + "]",23,Ui.Gold);
         if(CompactLayout){selectedTitle.ClipText=true;selectedTitle.TextOverrunBehavior=TextServer.OverrunBehavior.TrimEllipsis;selectedTitle.SizeFlagsHorizontal=SizeFlags.ExpandFill;}
         header.AddChild(selectedTitle);
+        if(selected.Id!=_state.CurrentMapId)
+        {
+            // NEW explicit touch-accessible snapshot; never a travel command.
+            var routeText=Ui.Wrap("",14,Ui.Muted);routeText.Name="WorldMapRoutePreviewText";
+            var preview=Ui.Button("查看路线参考",()=>
+            {
+                if(!Current(generation)||!ReferenceEquals(catalog,_state.Catalog)||selected.Id!=_state.SelectedMapId)return;
+                routeText.Text="本次查看（位置变化后可再次点击刷新）\n"+
+                    catalog.DescribePortalRoute(_state.CurrentMapId,selected.Id,_experimentalPortalWalk,_experimentalMapSet,_state.X,_state.Z);
+            });
+            preview.Name="WorldMapShowRoutePreview";
+            preview.TooltipText="NEW：只读查看当前目录的首段入口与路线说明；不会走路或传送，也不保证可达。";
+            _content.AddChild(preview);_content.AddChild(routeText);
+        }
         var portals = _portalNearOrigin is{} sortOrigin&&sortOrigin.Map==selected.Id&&sortOrigin.Map==_state.CurrentMapId&&sortOrigin.Epoch==_state.OwnerEpoch
             ? catalog.PortalsNear(selected.Id,sortOrigin.X,sortOrigin.Z).ToArray()
             : catalog.Portals.Where(x => x.SourceMapId == selected.Id).ToArray();
