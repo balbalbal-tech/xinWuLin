@@ -27,3 +27,5 @@
 接入前置后续：[551cfcf5](https://github.com/balbalbal-tech/xinWuLin/commit/551cfcf54a88b536a2fa2f6a7b2dd35be9e2f1d6)完成真实选择到唯一Godot queued root，6TLS/73检查，默认Host/Main/selector尚未接；[93227dc6](https://github.com/balbalbal-tech/xinWuLin/commit/93227dc698a219fe022f92ebae79b807e60afba5)完成249真实源码/46Actor partial及真实模型五动作thin基线，非V4同intent动画/TCP/Main。两项仅解除各自前置，具体后续缺口见FEATURE-GAPS，测试域不累加。
 
 最新有限接入：[22cfdbe8](https://github.com/balbalbal-tech/xinWuLin/commit/22cfdbe84c4be2570eda8427f77fd3d0c9387437)为默认关闭的同intent动画能力，TCP/真实Actor分域且Main静态、默认500ms恢复未保证；[47b515f5](https://github.com/balbalbal-tech/xinWuLin/commit/47b515f50fc869b32b0ec0669bb0b3b376456571)为43项实测的显式单会话TLS监听入口，完整BusinessEntry分派仍静态、真实部署/Main/selector未完成。详细边界见FEATURE-GAPS后续条目，不累加分域计数。
+
+后续接入修正：[efa0ccca](https://github.com/balbalbal-tech/xinWuLin/commit/efa0cccad634397b213a565ccd3a94133a728cbc)以41条真实Actor检查验证同intent更早deadline只向前相位修正，Main/TCP/PS未重跑；[3ac034f4](https://github.com/balbalbal-tech/xinWuLin/commit/3ac034f4d248ee5833c0547f0658f62999000976)将真实只读selector显式挂到唯一queued root，26鼠标与5/5/7生命周期分域，非默认Main/完整guide。前述“selector尚未接”保留为旧提交边界，本提交仅关闭专用root挂载缺口。

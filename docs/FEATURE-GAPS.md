@@ -3580,3 +3580,9 @@ BasicAttackMissileSource固定prototype74、delay5/life11；DaxumiMissileSource�
 **任务真实opt-in监听入口（47b515f5）。** [47b515f50fc869b32b0ec0669bb0b3b376456571](https://github.com/balbalbal-tech/xinWuLin/commit/47b515f50fc869b32b0ec0669bb0b3b376456571) 接续1f3f588f生产dispatcher，以显式JSON重建真实factory/catalog/population/binding和部署identity，Open既有schema18目录、读取操作者现有证书/key，单会话IPv4 loopback TLS后进入原selection/unified单reader。navigationUse必须显式提供；不自动建账号/存档/证书，不跨接默认MobileBootstrap协议。43项实际RunAsync监听→TLS→Godot queued root→只读task1269及失败/取消清理验证通过，BusinessEntry一行分派仅静态，未重建/执行完整BusinessEntry二进制。Inspect只证明aggregate顶层JSON名称/hash不变，Open仍有lease/元数据活动。详见[固定入口验收](https://github.com/balbalbal-tech/xinWuLin/blob/47b515f50fc869b32b0ec0669bb0b3b376456571/docs/qa/rebind-unified-host-listener-20261109/README.md)。
 
 该入口不是已部署真实服务或持续多会话listener；证书信任/真实凭据仍由操作者配置，Main/三任务selector尚未接线。queued source只有实际Inspect/Read，后续selector可抽窄只读presentation接口；不能伪造完整guide exchange来声称对白/接取/提交已接通。两项已独立核远端发布，但仍不是main集成；本轮文档只核固定来源。
+
+### 已发布接入增量：同意图相位收紧与专用任务选择器
+
+- 技能固定提交 `efa0cccad634397b213a565ccd3a94133a728cbc`（`tests/WindupPhaseCorrection/README.md`）：新完整同intent事实严格缩短deadline时，实际Actor可在同scope/generation、存活完整HP与当前动画归属成立后向前Seek；普通Tick/同deadline不Seek、不倒退、不延寿、不抢hurt。41条真实Actor检查为原33加8，不是TCP/Main组合验收。2000ms DTO验证恢复，500ms只验证到期，仍不保证默认短蓄力必然恢复；Main/TCP/PowerShell本批未重跑。这是NEW表现策略，不补写原版GS时序。
+- 任务固定提交 `3ac034f4d248ee5833c0547f0658f62999000976`（`docs/qa/rebind-queued-task-selector-20261109/README.md`）：现有认证queued root通过默认false的显式showTaskSelector，在真实Ready后唯一挂载原三任务选择器。窄接口仅Tasks/ShowTasksAsync；旧lifetime转发原对白关闭方法，queued owner使用同一实际只读source串行Inspect，不伪造guide exchange或另建reader。真实CLI监听/TLS/Godot鼠标26检查与独立生命周期5/5/7检查分域；1280×720、aggregate顶层JSON哈希不变不等于全部目录无活动。Ready前退出、owner丢失和默认关闭均实测；完整对白回归未重跑。
+- 以上解除的是同intent更早截止相位偏移和专用root到只读selector的具体缺口；普通Main登录/装备协议未接，完整guide写能力未接，独立显式客户端启动场景仍待实现。固定map/epoch外部owner仍须在身份/地图更换时退休root。测试失败/历史版本保留，不将分域计数累加为一次全量。

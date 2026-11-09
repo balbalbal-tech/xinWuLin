@@ -1,6 +1,8 @@
 import subprocess,json,hashlib,pathlib
 base='b40e2c87871573553ad2340f415fc12a3b67d7a2'
 rows=[
+('efa0cccad634397b213a565ccd3a94133a728cbc', 'tests/WindupPhaseCorrection/README.md', ['41 assertions', '2000 ms DTO', 'Main/TCP/PowerShell were not rerun']),
+('3ac034f4d248ee5833c0547f0658f62999000976', 'docs/qa/rebind-queued-task-selector-20261109/README.md', ['Native mouse interaction: 26 checks', '5 + 5 + 7 checks', 'NOT default Main', '82 actual source hashes']),
 ('22cfdbe84c4be2570eda8427f77fd3d0c9387437','tests/WindupPresentationIntegration/README.md',['2000ms presentation DTO','1067 checks','171 checks','Positive TCP was not rerun','static Main evidence']),
 ('47b515f50fc869b32b0ec0669bb0b3b376456571','docs/qa/rebind-unified-host-listener-20261109/README.md',['43 checks','missing navigationUse','NOT rebuilt or launched','top-level']),
 ('551cfcf54a88b536a2fa2f6a7b2dd35be9e2f1d6','docs/qa/queued-session-coordinator-20261109/README.md',['Final73 checks','six real loopback TLS','fixed-character/map/epoch','no default Host dispatch']),

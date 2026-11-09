@@ -4,6 +4,18 @@
   "scope": "Fixed Git blobs and ancestry only; no historical tests rerun",
   "sources": [
     {
+      "commit": "efa0cccad634397b213a565ccd3a94133a728cbc",
+      "path": "tests/WindupPhaseCorrection/README.md",
+      "sha256": "21c07750feb6e2e510892a45c02ae39d4d608407af1186071c69af4af18c68af",
+      "not_ancestor_of_main": true
+    },
+    {
+      "commit": "3ac034f4d248ee5833c0547f0658f62999000976",
+      "path": "docs/qa/rebind-queued-task-selector-20261109/README.md",
+      "sha256": "1de2fe57f3915fd8a0eccbfa17e889277dd5278044990adea40156fa01fab270",
+      "not_ancestor_of_main": true
+    },
+    {
       "commit": "22cfdbe84c4be2570eda8427f77fd3d0c9387437",
       "path": "tests/WindupPresentationIntegration/README.md",
       "sha256": "9fa36f30d819c59ee87401c7ff93a9e217dff8727b1b3407e2067bf57c55f386",
