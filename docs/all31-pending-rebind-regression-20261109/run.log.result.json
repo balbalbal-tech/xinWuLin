@@ -1,0 +1,12 @@
+{
+  "exit": 134,
+  "bounded_failure": null,
+  "elapsed_seconds": 4.01,
+  "peak_group_rss_kib": 314920,
+  "peak_process_rss_kib": 181888,
+  "command": [
+    "bash",
+    "-c",
+    "dotnet restore tests/All31PendingRebindRegression/Regression.csproj --configfile tests/All31PendingRebindRegression/NuGet.Config --disable-parallel && dotnet run --no-restore --project tests/All31PendingRebindRegression/Regression.csproj -p:UseSharedCompilation=false -p:BuildInParallel=false -m:1 -- /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/client/.godot/mono/temp/bin/Release \"$PWD/config/new-configured-world/all31-monster-registry.v1.json\""
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "firstAttempt": {
+    "status": "COMPILED_BUT_NO_STATE_ASSERTIONS_RUN",
+    "reason": "dotnet run passed -m:1 as an extra application argument; strict two-argument Main rejected it",
+    "runtimeError": "System.ArgumentException: verified assembly directory and real registry required",
+    "guardResultFile": "run.log.result.json"
+  },
+  "retry": {
+    "change": "invoke already compiled Regression.dll directly with exactly two arguments",
+    "productionOrAssertionsChanged": false,
+    "guardUnchanged": true,
+    "resultFile": "result.json"
+  },
+  "resources": {
+    "freeBefore": 2458189824,
+    "freeAfter": 2457755648,
+    "incrementBytes": 434176,
+    "maximumNewOutputBudgetBytes": 1048576,
+    "diskReserveBytes": 2147483648
+  }
+}
