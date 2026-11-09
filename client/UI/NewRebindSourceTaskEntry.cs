@@ -27,7 +27,7 @@ internal sealed partial class NewRebindSourceTaskEntry:Control
    owners.Remove(adapter!);
    // Retire this presentation generation even when the network read made its
    // previous facts stale. The connection and the in-flight read remain owned elsewhere.
-   if(adapter!.Current is{} current)adapter.Dismiss(current);
+   adapter!.RetirePresentation();
    view?.Close();
   }
   else view?.RetirePresentation(); // A later entry may now own the same exact display.

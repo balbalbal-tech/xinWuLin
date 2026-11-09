@@ -1,0 +1,26 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  NativeTask -> /workspace/scratch/82170c2f696a/rebind-task-lifetime-native-stage-04/.godot/mono/temp/bin/Debug/NativeTask.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.04
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 unbound entry exits without an adapter
+PASS 2 False initial read genuinely pending without snapshot
+PASS 3 False initial late success reproduces old behavior and is retired by fix
+PASS 4 False exiting presentation does not cancel or duplicate read
+PASS 5 False explicit later open succeeds
+PASS 6 False displayed state still retires on exit
+PASS 7 True initial read genuinely pending without snapshot
+PASS 8 True initial late success reproduces old behavior and is retired by fix
+PASS 9 True exiting presentation does not cancel or duplicate read
+PASS 10 True explicit later open succeeds
+PASS 11 True displayed state still retires on exit
+PASS 12 old entry initial-read exit cannot retire newer registered owner
+PASS 13 departed initial-read failure cannot publish an obsolete error
+PASS 14 ordinary Dismiss still refuses foreign snapshot
+PASS TOTAL 14 ACTUAL_GODOT_INITIAL_READ_EXIT_CONTROLLED_SOURCE_NOT_TLS

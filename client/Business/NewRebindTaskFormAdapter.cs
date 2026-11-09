@@ -25,7 +25,8 @@ internal sealed class NewRebindTaskFormAdapter(INewRebindTaskReadSource client):
   if(action!=NewSourceTaskFormAction.Inspect||!IsCurrent(value)||!value.CanExecute||!Pending.IsCompleted)throw new InvalidOperationException("task_read_not_current");
   issuedReads.GetValue(value,static _=>new object());Pending=Refresh(value,generation,CancellationToken.None);
  }
- public void Dismiss(NewSourceTaskFormSnapshot value){if(!ReferenceEquals(Current,value))return;generation++;Current=null;Changed?.Invoke();}
+ public void Dismiss(NewSourceTaskFormSnapshot value){if(!ReferenceEquals(Current,value))return;RetirePresentation();}
+ internal void RetirePresentation(){generation++;Current=null;Changed?.Invoke();}
  async Task Refresh(NewSourceTaskFormSnapshot? issued,long own,CancellationToken stop)
  {
   if(Current is{} old){Current=old with{DisplayRevision=++display,CanExecute=false,Waiting=true};Changed?.Invoke();}
