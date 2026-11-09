@@ -1,0 +1,13 @@
+PASS 1 initial feedback hidden
+PASS 2 feedback neither captures input nor fabricates actions
+PASS 3 actual adapter read error displayed exactly
+PASS 4 failed records not shown
+PASS 5 long feedback wraps with margins
+PASS 6 successful explicit reopen clears old error
+PASS 7 reopen displays actual requested task
+PASS 8 later failure resurfaces feedback
+PASS 9 exit clears feedback
+PASS 10 exit unsubscribes late changes
+PASS 11 detached entry ignores changes
+PASS 12 single bind admission preserved
+PASS TOTAL 12 ACTUAL_ADAPTER_AND_ENTRY_NON_RENDERING_FEEDBACK

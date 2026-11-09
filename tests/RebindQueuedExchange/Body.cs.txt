@@ -1,0 +1,40 @@
+service.Dispose();entered.Dispose();game.Dispose();
+string scenario=Environment.GetEnvironmentVariable("EXCHANGE_CASE")??"exchange";
+ active=true;using var rsa=RSA.Create(2048);var req=new CertificateRequest("CN=localhost",rsa,HashAlgorithmName.SHA256,RSASignaturePadding.Pkcs1);using var cert=req.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-1),DateTimeOffset.UtcNow.AddHours(1));
+ using var listener=new TcpListener(IPAddress.Loopback,0);listener.Start();var accepting=listener.AcceptTcpClientAsync();using var tcp=new TcpClient();await tcp.ConnectAsync(IPAddress.Loopback,((IPEndPoint)listener.LocalEndpoint).Port);using var server=await accepting;
+ using var serverTls=new SslStream(server.GetStream(),false);using var clientTls=new SslStream(tcp.GetStream(),false,(_,c,_,_)=>c?.GetCertHashString()==cert.GetCertHashString());await Task.WhenAll(serverTls.AuthenticateAsServerAsync(new SslServerAuthenticationOptions{ServerCertificate=cert}),clientTls.AuthenticateAsClientAsync(new SslClientAuthenticationOptions{TargetHost="localhost"}));
+ using var stop=new CancellationTokenSource(TimeSpan.FromSeconds(15));
+ async Task<(NewRebindTaskTlsSelection Selection,RebindUnifiedFrameRoute Route)> Accept(){var selected=await NewRebindTaskTlsSelection.AcceptAsync(serverTls,directory,factory,stop.Token)??throw new Exception("no selection");try{return(selected,await RebindUnifiedFrameRoute.AcceptAsync(serverTls,selected,catalog,population,binding,clock,stop.Token));}catch{selected.Dispose();throw;}}
+var acceptingRoute=Accept();using var lobby=await NewRebindTaskTlsLobbyClient.OpenAsync(clientTls,factory.Identity,new string('a',64),()=>active,stop.Token);var listing2=lobby.Current;var row=listing2.Rows.Single();
+NewRebindQueuedSessionCoordinator? coordinator=null;NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff? handoff=null;
+if(scenario.StartsWith("coordinator"))coordinator=await NewRebindQueuedSessionCoordinator.SelectAsync(lobby,listing2,row,RebindUnifiedFrameRoute.Identity(binding),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256,stop.Token,enableGuide:scenario=="coordinator-guide");
+else handoff=await lobby.BeginQueuedUnifiedAsync(listing2,row,RebindUnifiedFrameRoute.Identity(binding),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256,stop.Token);
+var pair=await acceptingRoute;using var selection=pair.Selection;using var route=pair.Route;
+void Pump(){if(coordinator is not null)coordinator.Pump();else handoff!.Pump();}
+async Task PumpUntil(Task task){while(!task.IsCompleted){Pump();stop.Token.ThrowIfCancellationRequested();await Task.Delay(1,stop.Token);}Pump();await task;}
+await PumpUntil(coordinator is not null?coordinator.Ready:handoff!.Ready);
+async Task Round(Func<Task> action){var process=route.ProcessNextAsync(stop.Token);var call=action();await PumpUntil(call);Check("real server handles queued action",await process);}
+try{
+if(scenario=="readonly"){
+var source=new NewRebindQueuedTaskReadSource(handoff!);Reject("readonly forbids guide claim",()=>new NewRebindQueuedGuideExchange(handoff!));Reject("readonly forbids duplicate readonly",()=>new NewRebindQueuedTaskReadSource(handoff!));
+var processing=route.ProcessNextAsync(stop.Token);var read=source.ReadTasksAsync(stop.Token);await PumpUntil(read);Check("claim rejection preserves legitimate readonly connection",await processing&&source.IsCurrent(await read));
+}else if(scenario=="coordinator-readonly"){
+Reject("default coordinator exposes no guide",()=>_=coordinator!.GuideSession);await Round(()=>((INewRebindTaskPresentation)coordinator!).ShowTasksAsync(1267,stop.Token,null));Check("default coordinator keeps one live Tasks adapter",coordinator!.Tasks.Current is not null&&!coordinator.IsRetired);
+}else{
+NewRebindQueuedGuideExchange? exchange=null;NewRebindTaskSessionLifetime lifetime;
+if(coordinator is null){exchange=new(handoff!);Reject("exchange forbids readonly claim",()=>new NewRebindQueuedTaskReadSource(handoff!));Reject("exchange forbids second exchange",()=>new NewRebindQueuedGuideExchange(handoff!));lifetime=new(exchange);Reject("exchange forbids second lifetime",()=>new NewRebindTaskSessionLifetime(exchange));}
+else{lifetime=coordinator.GuideSession;Check("guide coordinator shares exactly lifetime Tasks",ReferenceEquals(coordinator.Tasks,lifetime.Tasks));}
+try{
+await Round(async()=>Check("real lifetime begins original guide pages",await lifetime.BeginDialogueAsync(1267,pub.Identity.EntityId,stop.Token)));
+for(int i=0;i<4;i++){var display=lifetime.Dialogue!;Check("ordered page exposed "+i,display.PageIndex==i&&display.Step==NewRebindDialogueStep.Page);await Round(async()=>Check("real lifetime ACK "+i,await lifetime.ConfirmDialogueAsync(display,stop.Token)));}
+var accept=lifetime.Dialogue!;Check("all ACKs expose explicit acceptance",accept.Step==NewRebindDialogueStep.Accept);await Round(async()=>Check("lifetime accepts genuine transaction",await lifetime.ConfirmDialogueAsync(accept,stop.Token)));
+Check("authoritative store Active with no reward",selection.Game.WorldSave.Aggregate.Read().ReviewedGuides1267!.Transactions.Last().Transaction.After.Quests.Single().Phase==G.QuestPhase.Active&&selection.Game.WorldSave.Aggregate.Read().TotalExperience==70);
+await Round(()=>coordinator is null?lifetime.ShowTasksAsync(1267,stop.Token):((INewRebindTaskPresentation)coordinator).ShowTasksAsync(1267,stop.Token,null));Check("same lifetime presents accepted task",lifetime.Tasks.Current is not null);
+if(exchange is not null){var before=exchange.Current;await Round(async()=>{await exchange.CancelBoundAsync(before.RequestId,stop.Token);});bool stale=false;try{await exchange.CancelBoundAsync(before.RequestId,stop.Token);}catch(NewRebindGuideStaleIntentException){stale=true;}Check("exchange translates stale reply id before sending",stale);}
+}finally{lifetime.Dispose();}
+if(coordinator is not null)coordinator.Pump();
+Check("guide disposal retires unique connection",coordinator is null?handoff!.IsRetired:coordinator.IsRetired);
+if(handoff is not null)Reject("retired claim never becomes reusable",()=>new NewRebindQueuedTaskReadSource(handoff));
+}
+}finally{coordinator?.Dispose();handoff?.Dispose();}
+Console.WriteLine($"PASS TOTAL {checks} REAL_QUEUED_EXCHANGE {scenario}");

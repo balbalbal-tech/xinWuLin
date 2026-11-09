@@ -1,0 +1,37 @@
+PASS 1 strong baseline retains all 512 ended request snapshots
+PASS 2 weak implementation releases all 512 ended request snapshots
+PASS 3 False null keeps legacy never-issued behavior
+PASS 4 False record same-value clone is value equal but distinct
+PASS 5 False issued exact request pending
+PASS 6 False equal clone retains never-issued semantics
+PASS 7 False foreign owner retains never-issued semantics
+PASS 8 False completed reference is settled
+PASS 9 False equal clone still not-issued after completion
+PASS 10 False/False pending async retains request after dismissal
+PASS 11 finish/False exact request settled after success or caught failure
+PASS 12 False/False finished historical request retention
+PASS 13 False/True pending async retains request after dismissal
+PASS 14 finish/True exact request settled after success or caught failure
+PASS 15 False/True finished historical request retention
+PASS 16 False existing Changed reentry admits two independent pending reads
+PASS 17 False both exact issued references remain unresolved
+PASS 18 False finishing nested read does not settle outer
+PASS 19 False failed outer read settles only its own remaining reference
+PASS 20 True null keeps legacy never-issued behavior
+PASS 21 True record same-value clone is value equal but distinct
+PASS 22 True issued exact request pending
+PASS 23 True equal clone retains never-issued semantics
+PASS 24 True foreign owner retains never-issued semantics
+PASS 25 True completed reference is settled
+PASS 26 True equal clone still not-issued after completion
+PASS 27 True/False pending async retains request after dismissal
+PASS 28 finish/False exact request settled after success or caught failure
+PASS 29 True/False finished historical request retention
+PASS 30 True/True pending async retains request after dismissal
+PASS 31 finish/True exact request settled after success or caught failure
+PASS 32 True/True finished historical request retention
+PASS 33 True existing Changed reentry admits two independent pending reads
+PASS 34 True both exact issued references remain unresolved
+PASS 35 True finishing nested read does not settle outer
+PASS 36 True failed outer read settles only its own remaining reference
+PASS TOTAL 36 WEAK_TASK_READ_RETENTION_NO_NETWORK_OR_SAVES

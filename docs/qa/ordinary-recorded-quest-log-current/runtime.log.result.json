@@ -1,0 +1,15 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.26,
+  "peak_group_rss_kib": 317232,
+  "peak_process_rss_kib": 167644,
+  "command": [
+    "dotnet",
+    "run",
+    "--project",
+    "tests/RecordedQuestJournalCurrent/Test.csproj",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false"
+  ]
+}

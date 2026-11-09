@@ -1,0 +1,13 @@
+# Task presentation on the unified connection
+
+Recovered from `b61a70d04` with the existing in-progress presentation exchange. The original task dialogue, read adapter and session lifetime now accept `INewRebindGuideExchange`. The standalone task client retains its transport; the unified adapter delegates every request to the existing one-reader coordinator and its exact observation fence. No stream is read by the adapter. Duplicate ownership of the unified presentation is rejected, and lifetime disposal closes the same connection.
+
+The actual encrypted-loopback integration passed **182 checks**: an authentically prepared Active1267 character is cold-selected through directory authentication, explicitly restored, inspected through the original adapter, moved with Destination/Advance server packets, and completes original1267/1268/1269 acceptance pages, visits and submissions. Each reward is650, duplicated submission is rejected, final2020 total/30 spent/equipment and cold history verify. Same-root movement invalidates restore intents, dialogue objects and read snapshots. Held ACK objects cannot be reused. This is a business-layer integration, not rendered Godot or full default-client acceptance.
+
+Preparation earns70XP through the real1207 and spends30 through actual manual upgrades before reopening; no new wire earning or upgrade action is supplied. Default startup is unchanged. The standalone task client must never be attached beside the unified reader. No source task policy, reward value, contact distance, equipment permission or original UI asset is changed.
+
+Runtime: exit0,47.89seconds,709292KiB peak group/547756KiB process. The unchanged120-second/1024MiB group/768MiB process guard and shared runtime lock were used. All86 pinned dependency DLLs were rehashed successfully. The changed source closure compiled; full Host/Client and full-scene rendering are not claimed. An earlier direct invocation of the inherited run script was manually stopped and is excluded from evidence because the wrapper had not been applied.
+
+Reproduce using the shared runtime lock around `tests/qa/active-click-current/run_bounded.py --timeout 120 --total-mib 1024 --process-mib 768 --log <log> -- bash docs/qa/task-guide-unified-ui-exchange/run.sh <fresh-root>`. The script uses the verified cloud toolchain and formal Host dependency directory. Never relax the wrapper or run competing fixtures under another lock.
+
+Compatibility regression: the unchanged standalone actual-TLS dialogue fixture passed259 checks,51.90seconds,504140KiB peak group/process,zero build warnings/errors,exit0,no guard trigger. This verifies that the interface bridge preserves the existing standalone action path.

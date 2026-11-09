@@ -1,0 +1,23 @@
+// Negative-only mutation of replies after real credential/selection/route admission.
+sealed class GuideFaultTls(Stream stream,string scenario,NewRebindGuidePage[] pages):SslStream(stream,false)
+{
+ public override async ValueTask WriteAsync(ReadOnlyMemory<byte> bytes,CancellationToken stop=default)
+ {
+  ushort opcode=System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(bytes.Span[2..]);
+  if(opcode==NewRebindGuideProtocol.ReplyOpcode)
+  {
+   var reply=NewRebindGuideProtocol.DecodeReply(bytes.Span[4..]);
+   if(reply.RequestId>0)
+   {
+    reply=scenario switch{
+     "nonce"=>reply with{Nonce=new string('f',64)},
+     "id"=>reply with{RequestId=reply.RequestId+1},
+     "unknown"=>reply with{Code=NewRebindGuideCode.OutcomeUnknown,StoreRevision=-1,RootSha256="",Pages=[]},
+     "pages-hash"=>reply with{Code=NewRebindGuideCode.Pages,Pages=pages.Select((p,i)=>i==0?p with{TextSha256=new string('f',64)}:p).ToArray()},
+     "cancel-rejected"=>reply with{Code=NewRebindGuideCode.Rejected},_=>reply};
+    bytes=FrameCodec.Encode(opcode,NewRebindGuideProtocol.EncodeReply(reply));
+   }
+  }
+  await base.WriteAsync(bytes,stop);
+ }
+}

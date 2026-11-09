@@ -1,0 +1,25 @@
+PASS 1 False first precancel exact behavior
+PASS 2 False first precancel UI notification and false reconnect error
+PASS 3 False first precancel source entry count
+PASS 4 False cancelled switch outcome
+PASS 5 False cancelled switch preserves existing exact display only after fix
+PASS 6 False cancelled switch never calls source after fix
+PASS 7 False cancelled switch avoids Waiting and reconnect error after fix
+PASS 8 False cancelled switch does not leave pending task
+PASS 9 False explicit later selection succeeds
+PASS 10 False invalid quest keeps existing validation precedence
+PASS 11 False existing pending request keeps priority over cancellation
+PASS 12 False refused second call leaves first intact
+PASS 13 True first precancel exact behavior
+PASS 14 True first precancel UI notification and false reconnect error
+PASS 15 True first precancel source entry count
+PASS 16 True cancelled switch outcome
+PASS 17 True cancelled switch preserves existing exact display only after fix
+PASS 18 True cancelled switch never calls source after fix
+PASS 19 True cancelled switch avoids Waiting and reconnect error after fix
+PASS 20 True cancelled switch does not leave pending task
+PASS 21 True explicit later selection succeeds
+PASS 22 True invalid quest keeps existing validation precedence
+PASS 23 True existing pending request keeps priority over cancellation
+PASS 24 True refused second call leaves first intact
+PASS TOTAL 24 CANCELLED_TASK_OPEN_STATE_NO_NETWORK_OR_SAVES

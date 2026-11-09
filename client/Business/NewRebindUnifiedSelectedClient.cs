@@ -17,7 +17,7 @@ internal sealed partial class NewRebindUnifiedSelectedClient:IDisposable
  {this.stream=stream;this.active=active;taskIdentity=task.SessionIdentity;taskNonce=task.Nonce;moveIdentity=move.Identity;moveNonce=move.Nonce;scope=move.State!;worldRevision=scope.WorldRevision;current=new(this,0,scope.StoreRevision,scope.RootSha256);}
  internal static async Task<NewRebindUnifiedSelectedClient> OpenAsync(SslStream stream,string unifiedIdentity,string taskIdentity,string movementIdentity,string selectionId,Func<bool> active,CancellationToken stop,string? levelIdentity=null)
  {
-  ArgumentNullException.ThrowIfNull(active);lock(readers){if(readers.TryGetValue(stream,out _))throw new InvalidOperationException("unified_client_reader_claimed");readers.Add(stream,new());}
+  ArgumentNullException.ThrowIfNull(active);ClaimReader(stream);
   try
   {
    if(!stream.IsAuthenticated||!stream.IsEncrypted||stream.IsServer||!active())throw new InvalidOperationException("unified_tls_owner");
@@ -28,7 +28,9 @@ internal sealed partial class NewRebindUnifiedSelectedClient:IDisposable
   }
   catch{stream.Dispose();throw;}
  }
+ internal static void ClaimReader(Stream stream){lock(readers){if(readers.TryGetValue(stream,out _))throw new InvalidOperationException("unified_client_reader_claimed");readers.Add(stream,new());}}
  internal Observation Current{get{Require();return current;}}
+ internal string SelectedCharacterId{get{Require();return scope.CharacterId;}}
  internal async Task<NewRebindGuideReply> TaskAsync(Observation expected,NewRebindGuideOperation operation,long entity,CancellationToken stop,int pageIndex=0)
  {
   if(operation is <NewRebindGuideOperation.Begin1267 or >NewRebindGuideOperation.Restore)throw new InvalidOperationException("unified_task_client_action_not_exposed");
@@ -72,14 +74,17 @@ internal sealed partial class NewRebindUnifiedSelectedClient:IDisposable
   await serial.WaitAsync(stop);
   try
   {
-   Require(expected);long id=checked(++sequence);var r=new NewRebindMovementRequest(1,MovementMode,moveIdentity,moveNonce,id,operation,current.StoreRevision,current.RootSha256,x,z);
+   Require(expected);
+   // Definitely-unsent caller mistakes must not retire the shared task receiver.
+   if(!Enum.IsDefined(operation)||!double.IsFinite(x)||!double.IsFinite(z)||operation!=NewRebindMovementOperation.Destination&&(x!=0||z!=0))throw new InvalidIntentException();
+   long id=checked(++sequence);var r=new NewRebindMovementRequest(1,MovementMode,moveIdentity,moveNonce,id,operation,current.StoreRevision,current.RootSha256,x,z);
    var packet=await Exchange(NewRebindMovementProtocol.Request,NewRebindMovementProtocol.Encode(r),stop);if(packet.Opcode!=NewRebindMovementProtocol.Reply)throw new InvalidDataException("unified_move_reply_opcode");var reply=NewRebindMovementProtocol.DecodeReply(packet.Payload);
    if(reply.Version!=1||reply.Mode!=MovementMode||reply.Identity!=moveIdentity||reply.Nonce!=moveNonce||reply.RequestId!=id)throw new InvalidDataException("unified_move_reply_scope");if(reply.Code==NewRebindMovementCode.OutcomeUnknown){Dispose();return reply;}
    var s=reply.State!;if(s.CharacterId!=scope.CharacterId||s.Connection!=scope.Connection||s.Map!=scope.Map||s.Epoch!=scope.Epoch||s.WorldRevision<worldRevision)throw new InvalidDataException("unified_move_owner");
    bool valid=reply.Code==NewRebindMovementCode.Rejected||(operation switch{NewRebindMovementOperation.Destination=>reply.Code==NewRebindMovementCode.Planned,NewRebindMovementOperation.Advance=>reply.Code is NewRebindMovementCode.Advanced or NewRebindMovementCode.State,NewRebindMovementOperation.Stop=>reply.Code==NewRebindMovementCode.Stopped,NewRebindMovementOperation.Read=>reply.Code==NewRebindMovementCode.State,_=>false});
    if(!valid||reply.Code==NewRebindMovementCode.Advanced&&(s.StoreRevision<=current.StoreRevision||s.WorldRevision<=worldRevision))throw new InvalidDataException("unified_move_reply_action");pages=[];Adopt(id,s.StoreRevision,s.RootSha256);worldRevision=s.WorldRevision;return reply;
   }
-  catch(StaleIntentException){throw;}catch{Dispose();throw;}finally{serial.Release();}
+  catch(StaleIntentException){throw;}catch(InvalidIntentException){throw;}catch{Dispose();throw;}finally{serial.Release();}
  }
  async Task<Packet> Exchange(ushort opcode,byte[] bytes,CancellationToken stop)
  {using var deadline=Deadline(stop);await FrameCodec.WriteAsync(stream,opcode,bytes,deadline.Token);var packet=await FrameCodec.ReadAsync(stream,deadline.Token);Require();return packet??throw new EndOfStreamException();}
@@ -90,4 +95,38 @@ internal sealed partial class NewRebindUnifiedSelectedClient:IDisposable
  internal sealed class InvalidIntentException:InvalidOperationException{internal InvalidIntentException():base("unified_invalid_intent_not_sent"){} }
  internal sealed class StaleIntentException:InvalidOperationException{internal StaleIntentException():base("unified_stale_intent_not_sent"){} }
  public void Dispose(){if(Interlocked.Exchange(ref closed,1)==0)stream.Dispose();}
+}
+
+// No stream or ReadAsync exists here. Presentation delegates to the one unified
+// coordinator; movement observations invalidate task controls even at same root.
+internal sealed class NewRebindUnifiedGuideExchange:INewRebindGuideExchange
+{
+ static readonly ConditionalWeakTable<NewRebindUnifiedSelectedClient,object> owners=new();
+ readonly NewRebindUnifiedSelectedClient client;int closed;
+ NewRebindGuideSelectedClient.TaskSnapshot? snapshot;long snapshotSequence;
+ internal NewRebindUnifiedGuideExchange(NewRebindUnifiedSelectedClient client)
+ {ArgumentNullException.ThrowIfNull(client);lock(owners){if(owners.TryGetValue(client,out _))throw new InvalidOperationException("unified_presentation_already_owned");owners.Add(client,new());}this.client=client;}
+ public NewRebindGuideObservation Current{get{Require();var o=client.Current;return new(o.Sequence,o.StoreRevision,o.RootSha256);}}
+ void Require()=>ObjectDisposedException.ThrowIf(Volatile.Read(ref closed)!=0,this);
+ async Task<NewRebindGuideReply> Send(NewRebindGuideOperation op,long expected,CancellationToken stop,long entity=0,int page=0)
+ {
+  Require();var observation=client.Current;if(observation.Sequence!=expected)throw new NewRebindGuideStaleIntentException();
+  try{return await client.TaskAsync(observation,op,entity,stop,page);}
+  catch(NewRebindUnifiedSelectedClient.StaleIntentException){throw new NewRebindGuideStaleIntentException();}
+ }
+ public Task<NewRebindGuideReply> BeginBoundAsync(uint q,long entity,long expected,CancellationToken stop)=>Send(q switch{1267=>NewRebindGuideOperation.Begin1267,1268=>NewRebindGuideOperation.Begin1268,1269=>NewRebindGuideOperation.Begin1269,_=>throw new ArgumentOutOfRangeException(nameof(q))},expected,stop,entity);
+ public Task<NewRebindGuideReply> AcknowledgeBoundAsync(int page,long expected,CancellationToken stop)=>Send(NewRebindGuideOperation.Acknowledge,expected,stop,page:page);
+ public Task<NewRebindGuideReply> AcceptBoundAsync(uint q,long expected,CancellationToken stop)=>Send(q switch{1267=>NewRebindGuideOperation.Accept1267,1268=>NewRebindGuideOperation.Accept1268,1269=>NewRebindGuideOperation.Accept1269,_=>throw new ArgumentOutOfRangeException(nameof(q))},expected,stop);
+ public Task<NewRebindGuideReply> CancelBoundAsync(long expected,CancellationToken stop)=>Send(NewRebindGuideOperation.Cancel,expected,stop);
+ public Task<NewRebindGuideReply> RestoreBoundAsync(long expected,CancellationToken stop)=>Send(NewRebindGuideOperation.Restore,expected,stop);
+ public async Task<NewRebindGuideSelectedClient.TaskSnapshot> ReadTasksAsync(CancellationToken stop)
+ {
+  var reply=await Send(NewRebindGuideOperation.InspectTasks,Current.RequestId,stop);
+  if(reply.Code!=NewRebindGuideCode.TaskState||reply.Tasks is null)throw new InvalidOperationException("unified_task_read_not_confirmed");
+  snapshotSequence=reply.RequestId;
+  return snapshot=new(this,reply.StoreRevision,reply.RootSha256,Array.AsReadOnly(reply.Tasks.Select(r=>r with{}).ToArray()));
+ }
+ public bool IsCurrent(NewRebindGuideSelectedClient.TaskSnapshot value)
+ {try{var o=Current;return ReferenceEquals(value,snapshot)&&ReferenceEquals(value.Owner,this)&&o.RequestId==snapshotSequence&&o.StoreRevision==value.StoreRevision&&o.RootSha256==value.RootSha256;}catch(ObjectDisposedException){return false;}catch(InvalidOperationException){return false;}}
+ public void Dispose(){if(Interlocked.Exchange(ref closed,1)==0)client.Dispose();}
 }

@@ -1,0 +1,25 @@
+{
+  "base": "b6b27e9d8019b3b0ea3ede8c1be53e7b8d1aab48",
+  "checks": 192,
+  "dependency_dlls_verified": 86,
+  "dependency_manifest": "../task-guide-unified-ui-exchange/dependencies.json",
+  "sources": {
+    "client/Business/NewRebindUnifiedSelectedClient.cs": "d89cca52c09f872432d21666896da2c911f114ca8d8808896c99c0843e9658c5",
+    "tests/RebindUnifiedPresentation/Program.cs": "613ca05114f201fe89369a27609ff4172ee8e56c7e4a1e06f61a9894aac8b9b7",
+    "tests/RebindUnifiedPresentation/Test.csproj": "25a1dbef432cf6b5878dbe58337185c10da484b4f426d645f0c21aa3b153eefa",
+    "tests/qa/active-click-current/run_bounded.py": "30bdf1313d7f0460100a000e0bde6880e315e80e3573aa6a571aa0684f614139",
+    "docs/qa/task-guide-unified-ui-exchange/run.sh": "3b457c9f9210c37d5a8dff670fb3afd5bdb0b40b0df4b037077542e94c273c0e"
+  },
+  "runtime": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 54.67,
+    "peak_group_rss_kib": 754724,
+    "peak_process_rss_kib": 573860,
+    "command": [
+      "bash",
+      "docs/qa/task-guide-unified-ui-exchange/run.sh",
+      "/workspace/scratch/82170c2f696a/task-guide-unsent-movement-run-20261108"
+    ]
+  }
+}

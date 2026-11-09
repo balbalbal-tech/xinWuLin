@@ -1,0 +1,9 @@
+# Optional task entry pre-tree binding
+
+A caller may bind an already-read adapter before adding the entry to the scene. Bind calls Present, but Present correctly refuses to render outside the tree. Previously _Ready only initialized layout, so the available task stayed blank until a later Changed notification. The one-line change replays Present after layout initialization. It does not issue a read, subscribe a second time, change the adapter, write a save or register Main.
+
+Ten focused assertions compile the actual entry and adapter, reusing explicit non-rendering Godot doubles from RebindTaskReadErrorFeedback. They cover successful and failed pre-tree binding, mount replay, no extra reads, repeated Ready without duplicate subscriptions, exit unsubscribe, recovery after mounted error, and the existing Ready-before-Bind path. This is lifecycle logic validation, not native Godot scene/render/asset acceptance. Native visual acceptance remains outstanding. Dependencies are the existing stage closure, not independently re-audited DLLs.
+
+Original stage, runtime.lock and guard reused without changes:120s/1024MiB group/768MiB process; original2.25GiB free-space gate passed. Previous Program.cs/Test.csproj/manifest.json retained with hashes in before-task-entry-mount-20261109. All compile-source hashes checked after execution. Exit0,10 checks,8.28s, no bounded failure, peak474760/299936KiB. Before free2424778752B; after free2424696832B (shared filesystem). New source/evidence/snapshot small, existing build outputs reused; no new stage/assets/saves or old-result deletion.
+
+Reproduce after preparing from the prior stage: python tests/RebindTaskEntryMount/prepare.py STAGE, then original bounded guard around bash tests/RebindTaskReadErrorFeedback/run.sh STAGE under the shared runtime lock. Preparation refuses an existing snapshot and enforces the unchanged disk gate.

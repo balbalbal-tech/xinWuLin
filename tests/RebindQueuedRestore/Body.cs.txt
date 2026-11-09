@@ -1,0 +1,36 @@
+var oldOwnerRoot=store.Read();
+service.Dispose();entered.Dispose();game.Dispose();directory.Dispose();
+using var reopenedDirectory=NewOrdinaryCharacterDirectory.Open(Path.Combine(fresh,"directory"),factory);
+Check("production Directory.Open reopens persisted identity",!ReferenceEquals(directory,reopenedDirectory));
+string scenario=Environment.GetEnvironmentVariable("RESTORE_CASE")??"normal";
+ active=true;using var rsa=RSA.Create(2048);var req=new CertificateRequest("CN=localhost",rsa,HashAlgorithmName.SHA256,RSASignaturePadding.Pkcs1);using var cert=req.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-1),DateTimeOffset.UtcNow.AddHours(1));
+ using var listener=new TcpListener(IPAddress.Loopback,0);listener.Start();var accepting=listener.AcceptTcpClientAsync();using var tcp=new TcpClient();await tcp.ConnectAsync(IPAddress.Loopback,((IPEndPoint)listener.LocalEndpoint).Port);using var server=await accepting;
+ using var serverTls=new RestoreFaultTls(server.GetStream(),scenario);using var clientTls=new SslStream(tcp.GetStream(),false,(_,c,_,_)=>c?.GetCertHashString()==cert.GetCertHashString());await Task.WhenAll(serverTls.AuthenticateAsServerAsync(new SslServerAuthenticationOptions{ServerCertificate=cert}),clientTls.AuthenticateAsClientAsync(new SslClientAuthenticationOptions{TargetHost="localhost"}));
+ using var stop=new CancellationTokenSource(TimeSpan.FromSeconds(15));
+ async Task<(NewRebindTaskTlsSelection Selection,RebindUnifiedFrameRoute Route)> Accept(){var selected=await NewRebindTaskTlsSelection.AcceptAsync(serverTls,reopenedDirectory,factory,stop.Token)??throw new Exception("no selection");try{return(selected,await RebindUnifiedFrameRoute.AcceptAsync(serverTls,selected,catalog,population,binding,clock,stop.Token));}catch{selected.Dispose();throw;}}
+ var acceptingRoute=Accept();using var lobby=await NewRebindTaskTlsLobbyClient.OpenAsync(clientTls,factory.Identity,new string('a',64),()=>active,stop.Token);var listing2=lobby.Current;var row=listing2.Rows.Single();using var handoff=await lobby.BeginQueuedUnifiedAsync(listing2,row,RebindUnifiedFrameRoute.Identity(binding),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256,stop.Token);var acceptedPair=await acceptingRoute;using var selection=acceptedPair.Selection;using var route=acceptedPair.Route;
+ async Task PumpUntil(Task task){while(!task.IsCompleted){handoff.Pump();stop.Token.ThrowIfCancellationRequested();await Task.Delay(1,stop.Token);}handoff.Pump();}
+ await PumpUntil(handoff.Ready);var observed=await handoff.Ready;Check(scenario+" actual TLS selected owner",observed.CharacterId==row.CharacterId);
+ async Task LocalReject(string label,Func<Task> call){bool no=false;try{await call();}catch(Exception e)when(e is ArgumentException or InvalidOperationException){no=true;}Check(label,no);}
+
+Check("reselected owner advances map epoch and connection",observed.CharacterId==oldOwnerRoot.CharacterId&&observed.Map==oldOwnerRoot.Position.MapId&&observed.Epoch==oldOwnerRoot.Position.MapEpoch+1&&observed.Connection>oldOwnerRoot.ConnectionGeneration);
+Reject("disposed old map owner cannot read",()=>entered.ReadCurrent());
+var beforeRestore=selection.Game.WorldSave.Aggregate.Read();serverTls.Before=handoff.CurrentObservation;
+var savedBusiness=G.Policy.Hash(beforeRestore.ReviewedGuides1267!.Transactions);
+var savedEquipment=G.Policy.Hash(beforeRestore.MultiEquipment);
+var expected=handoff.CurrentObservation;
+await LocalReject("copied Restore snapshot is unsent",async()=>{await handoff.RestoreBoundAsync(expected with{},stop.Token);});
+var processing=route.ProcessNextAsync(stop.Token);var restoring=handoff.RestoreBoundAsync(expected,stop.Token);
+await LocalReject("pending Restore cannot repeat",async()=>{await handoff.RestoreBoundAsync(expected,stop.Token);});
+await PumpUntil(restoring);Exception? error=null;NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.GuideReading? outcome=null;try{outcome=await restoring;}catch(Exception e){error=e;}Check("actual route processes Restore",await processing);
+var afterRestore=selection.Game.WorldSave.Aggregate.Read();
+Check("Restore appends one owner binding and one root commit",afterRestore.StoreRevision==beforeRestore.StoreRevision+1&&afterRestore.AggregateSha256!=beforeRestore.AggregateSha256&&afterRestore.ReviewedGuides1267!.OwnerBindings!.Value.Length==beforeRestore.ReviewedGuides1267.OwnerBindings!.Value.Length+1);
+Check("Restore preserves business transaction bytes and equipment rewards",G.Policy.Hash(afterRestore.ReviewedGuides1267!.Transactions)==savedBusiness&&G.Policy.Hash(afterRestore.MultiEquipment)==savedEquipment&&afterRestore.TotalExperience==beforeRestore.TotalExperience);
+Check("Restore preserves current position map epoch and life",afterRestore.Position==beforeRestore.Position&&afterRestore.PlayerLife==beforeRestore.PlayerLife&&afterRestore.ConnectionGeneration==beforeRestore.ConnectionGeneration);
+if(scenario=="normal"){
+Check("Restored matches actual authoritative root",error is null&&outcome!.Reply.Code==NewRebindGuideCode.Restored&&outcome.Observation.RootSha256==afterRestore.AggregateSha256);
+await LocalReject("old snapshot Restore is unsent",async()=>{await handoff.RestoreBoundAsync(expected,stop.Token);});
+var reading=route.ProcessNextAsync(stop.Token);var read=handoff.InspectTasksAsync(handoff.CurrentObservation,stop.Token);await PumpUntil(read);Check("post Restore actual Inspect remains Active",(await read).Tasks.Single(t=>t.QuestId==1267).Phase==NewRebindGuidePhase.Active&&await reading);
+var committed=selection.Game.WorldSave.Aggregate.ReadCommittedBytes();var repeating=route.ProcessNextAsync(stop.Token);var repeat=handoff.RestoreBoundAsync(handoff.CurrentObservation,stop.Token);await PumpUntil(repeat);Check("already attached Restore is rejected without another commit",(await repeat).Reply.Code==NewRebindGuideCode.Rejected&&await repeating&&selection.Game.WorldSave.Aggregate.ReadCommittedBytes().SequenceEqual(committed));
+}else{Check("committed Unknown retires and remains unconfirmed",error is NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.GuideOutcomeUnknownException&&handoff.IsRetired);var committed=selection.Game.WorldSave.Aggregate.ReadCommittedBytes();bool denied=false;try{await handoff.RestoreBoundAsync(expected,stop.Token);}catch(InvalidOperationException){denied=true;}Check("Unknown cannot retry or append binding",denied&&selection.Game.WorldSave.Aggregate.ReadCommittedBytes().SequenceEqual(committed));}
+Console.WriteLine($"PASS TOTAL {checks} REAL_QUEUED_RESTORE {scenario}");

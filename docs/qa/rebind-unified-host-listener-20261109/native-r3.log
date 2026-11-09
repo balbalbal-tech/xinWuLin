@@ -1,0 +1,46 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 duplicate launch JSON refused
+PASS 2 explicit navigation use required even when NativeOnly is zero
+PASS 3 default arguments do not select new mode
+PASS 4 mixed legacy options rejected
+PASS 5 missing-path fails before listening
+PASS 6 listener port released
+PASS 7 missing-path leaves existing directory available
+PASS 8 wrong-identity fails before listening
+PASS 9 listener port released
+PASS 10 wrong-identity leaves existing directory available
+PASS 11 missing-key fails before listening
+PASS 12 listener port released
+PASS 13 missing-key leaves existing directory available
+PASS 14 normal actual production listener accepted TCP
+PASS 15 normal real certificate pinned TLS handshake
+PASS 16 normal CLI-loaded factory reaches actual selected root
+PASS 17 normal listener dispatches read-only task
+PASS 18 normal top-level aggregate JSON unchanged by Inspect
+PASS 19 listener port released
+PASS 20 normal listener completion releases existing directory
+PASS 21 auth-rejected actual production listener accepted TCP
+PASS 22 auth-rejected real certificate pinned TLS handshake
+PASS 23 listener rejects wrong credential through actual dispatcher
+PASS 24 listener port released
+PASS 25 auth failure releases directory
+PASS 26 actual listener accepts cancellation while waiting
+PASS 27 listener port released
+PASS 28 accept cancellation releases directory
+PASS 29 cancel-handshake actual production listener accepted TCP
+PASS 30 cancel-handshake closes failed handshake without protocol dispatch
+PASS 31 listener port released
+PASS 32 cancel-handshake releases directory
+PASS 33 invalid-tls actual production listener accepted TCP
+PASS 34 invalid-tls closes failed handshake without protocol dispatch
+PASS 35 listener port released
+PASS 36 invalid-tls releases directory
+PASS 37 cancel-serve actual production listener accepted TCP
+PASS 38 cancel-serve real certificate pinned TLS handshake
+PASS 39 cancel-serve CLI-loaded factory reaches actual selected root
+PASS 40 cancel-serve listener dispatches read-only task
+PASS 41 cancel-serve top-level aggregate JSON unchanged by Inspect
+PASS 42 listener port released
+PASS 43 cancel-serve listener completion releases existing directory
+PASS TOTAL 43 ACTUAL_OPT_IN_RUNASYNC_LISTENER_TLS_GODOT_NOT_BUSINESSENTRY_BINARY

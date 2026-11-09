@@ -1,0 +1,24 @@
+service.Dispose();entered.Dispose();game.Dispose();
+string scenario=Environment.GetEnvironmentVariable("ACCEPT_CASE")??"normal";
+ active=true;using var rsa=RSA.Create(2048);var req=new CertificateRequest("CN=localhost",rsa,HashAlgorithmName.SHA256,RSASignaturePadding.Pkcs1);using var cert=req.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-1),DateTimeOffset.UtcNow.AddHours(1));
+ using var listener=new TcpListener(IPAddress.Loopback,0);listener.Start();var accepting=listener.AcceptTcpClientAsync();using var tcp=new TcpClient();await tcp.ConnectAsync(IPAddress.Loopback,((IPEndPoint)listener.LocalEndpoint).Port);using var server=await accepting;
+ using var serverTls=new SslStream(server.GetStream(),false);using var clientTls=new SslStream(tcp.GetStream(),false,(_,c,_,_)=>c?.GetCertHashString()==cert.GetCertHashString());await Task.WhenAll(serverTls.AuthenticateAsServerAsync(new SslServerAuthenticationOptions{ServerCertificate=cert}),clientTls.AuthenticateAsClientAsync(new SslClientAuthenticationOptions{TargetHost="localhost"}));
+ using var stop=new CancellationTokenSource(TimeSpan.FromSeconds(15));
+ async Task<(NewRebindTaskTlsSelection Selection,RebindUnifiedFrameRoute Route)> Accept(){var selected=await NewRebindTaskTlsSelection.AcceptAsync(serverTls,directory,factory,stop.Token)??throw new Exception("no selection");try{return(selected,await RebindUnifiedFrameRoute.AcceptAsync(serverTls,selected,catalog,population,binding,clock,stop.Token));}catch{selected.Dispose();throw;}}
+ var acceptingRoute=Accept();using var lobby=await NewRebindTaskTlsLobbyClient.OpenAsync(clientTls,factory.Identity,new string('a',64),()=>active,stop.Token);var listing2=lobby.Current;var row=listing2.Rows.Single();using var handoff=await lobby.BeginQueuedUnifiedAsync(listing2,row,RebindUnifiedFrameRoute.Identity(binding),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256,stop.Token);var acceptedPair=await acceptingRoute;using var selection=acceptedPair.Selection;using var route=acceptedPair.Route;
+ async Task PumpUntil(Task task){while(!task.IsCompleted){handoff.Pump();stop.Token.ThrowIfCancellationRequested();await Task.Delay(1,stop.Token);}handoff.Pump();}
+ await PumpUntil(handoff.Ready);var observed=await handoff.Ready;Check(scenario+" actual TLS selected owner",observed.CharacterId==row.CharacterId);
+
+using var exchange=new NewRebindQueuedGuideExchange(handoff);using var lifetime=new NewRebindTaskSessionLifetime(exchange);
+var starting=lifetime.BeginDialogueAsync(1267,pub.Identity.EntityId,stop.Token);var waitingBegin=exchange.Current;Check("pending Begin keeps confirmed display facts readable",waitingBegin.RequestId==observed.Sequence&&!handoff.IsCurrent(observed)&&lifetime.Dialogue is null&&!handoff.IsRetired);
+var startingRoute=route.ProcessNextAsync(stop.Token);await PumpUntil(starting);Check("actual Begin completes after pending display read",await starting&&await startingRoute);
+var display=lifetime.Dialogue!;var beforeAck=handoff.CurrentObservation;var acknowledging=lifetime.ConfirmDialogueAsync(display,stop.Token);
+Check("pending ACK exposes Waiting display without retirement",lifetime.Dialogue is{Waiting:true}&&exchange.Current.RequestId==beforeAck.Sequence&&!handoff.IsRetired);
+async Task BusyReject(string label,Func<Task> action){bool refused=false;try{await action();}catch(InvalidOperationException){refused=true;}Check(label,refused&&!handoff.IsRetired&&exchange.Current.RequestId==beforeAck.Sequence);}
+await BusyReject("pending display snapshot cannot send another Begin",async()=>{await exchange.BeginBoundAsync(1267,pub.Identity.EntityId,beforeAck.Sequence,stop.Token);});
+await BusyReject("pending display snapshot cannot send Accept",async()=>{await exchange.AcceptBoundAsync(1267,beforeAck.Sequence,stop.Token);});
+await BusyReject("pending display snapshot cannot Inspect",async()=>{await exchange.ReadTasksAsync(stop.Token);});
+var ackRoute=route.ProcessNextAsync(stop.Token);await PumpUntil(acknowledging);Check("actual ACK progresses to next source page",await acknowledging&&await ackRoute&&lifetime.Dialogue is{Waiting:false,PageIndex:1});
+Check("completed ACK invalidates prior send snapshot",!handoff.IsCurrent(beforeAck)&&exchange.Current.RequestId>beforeAck.Sequence);
+active=false;bool denied=false;try{_=exchange.Current;}catch(InvalidOperationException){denied=true;}Check("display getter still rejects retired external owner",denied);handoff.Pump();Check("owner loss retires actual receiver",handoff.IsRetired);
+Console.WriteLine($"PASS TOTAL {checks} REAL_QUEUED_PENDING_DISPLAY_SEND_SEPARATION");

@@ -1,0 +1,41 @@
+service.Dispose();entered.Dispose();game.Dispose();
+foreach(string scenario in new[]{"normal","nonce","id","unknown","pages-hash","cancel-rejected","owner-retired"})
+{
+ active=true;using var rsa=RSA.Create(2048);var req=new CertificateRequest("CN=localhost",rsa,HashAlgorithmName.SHA256,RSASignaturePadding.Pkcs1);using var cert=req.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-1),DateTimeOffset.UtcNow.AddHours(1));
+ using var listener=new TcpListener(IPAddress.Loopback,0);listener.Start();var accepting=listener.AcceptTcpClientAsync();using var tcp=new TcpClient();await tcp.ConnectAsync(IPAddress.Loopback,((IPEndPoint)listener.LocalEndpoint).Port);using var server=await accepting;
+ using var serverTls=new GuideFaultTls(server.GetStream(),scenario,binding.Require(1267).AcceptancePages.Select(p=>new NewRebindGuidePage(p.GroupId,p.DialogueId,p.Text,p.TextIdentity)).ToArray());using var clientTls=new SslStream(tcp.GetStream(),false,(_,c,_,_)=>c?.GetCertHashString()==cert.GetCertHashString());await Task.WhenAll(serverTls.AuthenticateAsServerAsync(new SslServerAuthenticationOptions{ServerCertificate=cert}),clientTls.AuthenticateAsClientAsync(new SslClientAuthenticationOptions{TargetHost="localhost"}));
+ using var stop=new CancellationTokenSource(TimeSpan.FromSeconds(15));
+ async Task<(NewRebindTaskTlsSelection Selection,RebindUnifiedFrameRoute Route)> Accept(){var selected=await NewRebindTaskTlsSelection.AcceptAsync(serverTls,directory,factory,stop.Token)??throw new Exception("no selection");try{return(selected,await RebindUnifiedFrameRoute.AcceptAsync(serverTls,selected,catalog,population,binding,clock,stop.Token));}catch{selected.Dispose();throw;}}
+ var acceptingRoute=Accept();using var lobby=await NewRebindTaskTlsLobbyClient.OpenAsync(clientTls,factory.Identity,new string('a',64),()=>active,stop.Token);var listing2=lobby.Current;var row=listing2.Rows.Single();using var handoff=await lobby.BeginQueuedUnifiedAsync(listing2,row,RebindUnifiedFrameRoute.Identity(binding),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256,stop.Token);var acceptedPair=await acceptingRoute;using var selection=acceptedPair.Selection;using var route=acceptedPair.Route;
+ async Task PumpUntil(Task task){while(!task.IsCompleted){handoff.Pump();stop.Token.ThrowIfCancellationRequested();await Task.Delay(1,stop.Token);}handoff.Pump();}
+ await PumpUntil(handoff.Ready);var observed=await handoff.Ready;Check(scenario+" actual TLS selected owner",observed.CharacterId==row.CharacterId);
+ async Task LocalReject(string label,Func<Task> call){bool no=false;try{await call();}catch(Exception e)when(e is ArgumentException or InvalidOperationException){no=true;}Check(label,no&&handoff.IsCurrent(handoff.CurrentObservation));}
+ if(scenario=="normal")
+ {
+  await LocalReject("ACK without issued pages rejected locally",async()=>{await handoff.AcknowledgeDialogueAsync(observed,0,stop.Token);});
+  await LocalReject("copied observation cannot Begin",async()=>{await handoff.BeginDialogueAsync(observed with{},1267,pub.Identity.EntityId,stop.Token);});
+  await LocalReject("unknown quest rejected locally",async()=>{await handoff.BeginDialogueAsync(observed,999,pub.Identity.EntityId,stop.Token);});
+  var before=selection.Game.WorldSave.Aggregate.Read();var serving=route.ProcessNextAsync(stop.Token);var begin=handoff.BeginDialogueAsync(observed,1267,pub.Identity.EntityId,stop.Token);await PumpUntil(begin);var opened=await begin;Check("real route kept live",await serving);
+  Check("real Begin yields four exact source pages",opened.Reply.Code==NewRebindGuideCode.Pages&&opened.Reply.Pages.Length==4&&opened.Reply.Pages[0].Text==binding.Require(1267).AcceptancePages[0].Text);
+  var after=selection.Game.WorldSave.Aggregate.Read();Check("Begin explicitly commits Genesis only",after.ReviewedGuides1267!.Revision==1&&after.StoreRevision>before.StoreRevision&&after.TotalExperience==before.TotalExperience&&after.ReviewedGuides1267.Transactions.Single().Transaction.After.Quests.Length==0);
+  // Caller mutation must not corrupt the private ACK source.
+  opened.Reply.Pages[0]=opened.Reply.Pages[0] with{TextSha256=new string('f',64)};
+  var bytesBeforeAck=selection.Game.WorldSave.Aggregate.ReadCommittedBytes();
+  for(int i=0;i<4;i++){var processing=route.ProcessNextAsync(stop.Token);var ack=handoff.AcknowledgeDialogueAsync(handoff.CurrentObservation,i,stop.Token);await PumpUntil(ack);Check("actual ordered source ACK "+i,(await ack).Reply.Code==NewRebindGuideCode.Acknowledged&&await processing);}
+  Check("ACKs do not accept or reward",selection.Game.WorldSave.Aggregate.ReadCommittedBytes().SequenceEqual(bytesBeforeAck));
+  var cancelling=route.ProcessNextAsync(stop.Token);var cancel=handoff.CancelDialogueAsync(handoff.CurrentObservation,stop.Token);await PumpUntil(cancel);Check("real Cancel confirmed",(await cancel).Reply.Code==NewRebindGuideCode.Cancelled&&await cancelling);
+  await LocalReject("Cancel invalidates issued pages",async()=>{await handoff.AcknowledgeDialogueAsync(handoff.CurrentObservation,0,stop.Token);});
+  var againProcess=route.ProcessNextAsync(stop.Token);var again=handoff.BeginDialogueAsync(handoff.CurrentObservation,1267,pub.Identity.EntityId,stop.Token);await PumpUntil(again);Check("same live owner can Begin again",(await again).Reply.Code==NewRebindGuideCode.Pages&&await againProcess);
+  var moving=route.ProcessNextAsync(stop.Token);var movement=handoff.ReadMovementAsync(handoff.CurrentObservation,stop.Token);await PumpUntil(movement);Check("Movement.Read stays on same single receiver",(await movement).Code==NewRebindMovementCode.State&&await moving);await LocalReject("Movement.Read retires prior page source",async()=>{await handoff.AcknowledgeDialogueAsync(handoff.CurrentObservation,0,stop.Token);});
+  var reopenedProcess=route.ProcessNextAsync(stop.Token);var reopened=handoff.BeginDialogueAsync(handoff.CurrentObservation,1267,pub.Identity.EntityId,stop.Token);await PumpUntil(reopened);Check("guide resumes legitimately after movement observation",(await reopened).Reply.Code==NewRebindGuideCode.Pages&&await reopenedProcess);
+  var inspecting=route.ProcessNextAsync(stop.Token);var inspect=handoff.InspectTasksAsync(handoff.CurrentObservation,stop.Token);await PumpUntil(inspect);Check("Inspect remains live after guide",(await inspect).Code==NewRebindGuideCode.TaskState&&await inspecting);await LocalReject("Inspect retires prior page source",async()=>{await handoff.AcknowledgeDialogueAsync(handoff.CurrentObservation,0,stop.Token);});
+  foreach(uint quest in new uint[]{1268,1269}){var gatedProcess=route.ProcessNextAsync(stop.Token);var gated=handoff.BeginDialogueAsync(handoff.CurrentObservation,quest,binding.Require(quest).Publisher.Identity.EntityId,stop.Token);await PumpUntil(gated);Check("actual later guide prerequisites remain enforced "+quest,(await gated).Reply.Code==NewRebindGuideCode.Rejected&&await gatedProcess&&handoff.IsCurrent(handoff.CurrentObservation));}
+  continue;
+ }
+ var process=route.ProcessNextAsync(stop.Token);Task<NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.GuideReading> action=scenario=="cancel-rejected"?handoff.CancelDialogueAsync(observed,stop.Token):handoff.BeginDialogueAsync(observed,1267,pub.Identity.EntityId,stop.Token);
+ if(scenario=="owner-retired"){while(handoff.BufferedPacketCount==0){stop.Token.ThrowIfCancellationRequested();await Task.Delay(1,stop.Token);}active=false;}
+ await PumpUntil(action);Exception? failure=null;try{await action;}catch(Exception error){failure=error;}await process;
+ Check(scenario+" invalid or retired reply fails request",failure is not null);Check(scenario+" receiver and page capability retired",handoff.IsRetired&&!handoff.IsCurrent(observed));
+ if(scenario=="unknown")Check("unknown has explicit non-definitive exception",failure is NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.GuideOutcomeUnknownException);
+}
+Console.WriteLine($"PASS TOTAL {checks} REAL_QUEUED_GUIDE_ROUTE_WITH_LABELLED_NEGATIVE_TLS_CORRUPTION_NO_SCENE");

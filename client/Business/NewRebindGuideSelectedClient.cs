@@ -6,8 +6,16 @@ namespace Jianxia2.Client.Business;
 
 // Optional dedicated task-channel client, started only after the TLS lobby and
 // map/channel handoffs finish. Never attach beside GameConnection's receiver.
-internal sealed class NewRebindGuideSelectedClient:IDisposable
+internal sealed class NewRebindGuideSelectedClient:INewRebindGuideExchange
 {
+ NewRebindGuideObservation INewRebindGuideExchange.Current {get{var r=Current;return new(r.RequestId,r.StoreRevision,r.RootSha256);}}
+ Task<NewRebindGuideReply> INewRebindGuideExchange.BeginBoundAsync(uint q,long e,long x,CancellationToken s)=>BeginBoundAsync(q,e,x,s);
+ Task<NewRebindGuideReply> INewRebindGuideExchange.AcknowledgeBoundAsync(int p,long x,CancellationToken s)=>AcknowledgeBoundAsync(p,x,s);
+ Task<NewRebindGuideReply> INewRebindGuideExchange.AcceptBoundAsync(uint q,long x,CancellationToken s)=>AcceptBoundAsync(q,x,s);
+ Task<NewRebindGuideReply> INewRebindGuideExchange.CancelBoundAsync(long x,CancellationToken s)=>CancelBoundAsync(x,s);
+ Task<NewRebindGuideReply> INewRebindGuideExchange.RestoreBoundAsync(long x,CancellationToken s)=>RestoreBoundAsync(x,s);
+ Task<TaskSnapshot> INewRebindTaskReadSource.ReadTasksAsync(CancellationToken s)=>ReadTasksAsync(s);
+ bool INewRebindTaskReadSource.IsCurrent(TaskSnapshot s)=>IsCurrent(s);
  internal const int ProtocolVersion=7;
  internal const string ProtocolMode="NEW-rebind-guide1267-1269-explicit-restore-v7";
  static readonly ConditionalWeakTable<Stream,object> readers=new();
@@ -121,3 +129,21 @@ internal sealed class NewRebindGuideSelectedClient:IDisposable
 // Definite local rejection: raised before sequence allocation or frame write.
 internal sealed class NewRebindGuideStaleIntentException:InvalidOperationException
 {internal NewRebindGuideStaleIntentException():base("rebind_client_stale_unsent_intent"){} }
+
+// Presentation exchanges carry real observation fences, never a second receiver.
+internal sealed record NewRebindGuideObservation(long RequestId,long StoreRevision,string RootSha256);
+// Read-only presentation capability; it does not own or dispose the transport.
+internal interface INewRebindTaskReadSource
+{
+ Task<NewRebindGuideSelectedClient.TaskSnapshot> ReadTasksAsync(CancellationToken stop);
+ bool IsCurrent(NewRebindGuideSelectedClient.TaskSnapshot snapshot);
+}
+internal interface INewRebindGuideExchange:INewRebindTaskReadSource,IDisposable
+{
+ NewRebindGuideObservation Current{get;}
+ Task<NewRebindGuideReply> BeginBoundAsync(uint quest,long entity,long expected,CancellationToken stop);
+ Task<NewRebindGuideReply> AcknowledgeBoundAsync(int page,long expected,CancellationToken stop);
+ Task<NewRebindGuideReply> AcceptBoundAsync(uint quest,long expected,CancellationToken stop);
+ Task<NewRebindGuideReply> CancelBoundAsync(long expected,CancellationToken stop);
+ Task<NewRebindGuideReply> RestoreBoundAsync(long expected,CancellationToken stop);
+}

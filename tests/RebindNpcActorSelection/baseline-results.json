@@ -1,0 +1,24 @@
+{
+  "stage": "independent actual NPC Actor resource/camera baseline; owner adapter pending",
+  "checks": 48,
+  "sources": {
+    "tests/ActorViewThinBaseline/NpcPickProbe.cs": "1217568ac019783521cfba6758b40531e565ea427b86a02571378ae19668c42e",
+    "tests/ActorViewThinBaseline/Probe.cs": "91d1a2a5fb93f15b743f57c82dec36db5c6513713692f03979d979e1c063b940",
+    "tests/ActorViewThinBaseline/ActorViewThinBaseline.csproj": "2490759a7b12c77b0adecc24d7c401bbe18720eb6b88bd97fb14cf5dd5219a9d",
+    "tests/ActorViewThinBaseline/prepare.py": "a619da76549cbf17627b58d87d047b7d235a996841b1724a6db1adf3e1ab9f18"
+  },
+  "guard": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 9.05,
+    "peak_group_rss_kib": 645592,
+    "peak_process_rss_kib": 494820,
+    "command": [
+      "bash",
+      "-c",
+      "set -e; dotnet build tests/ActorViewThinBaseline/ActorViewThinBaseline.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/ActorViewThinBaseline/NuGet.Config -v:q; export NPC_PICK_PROBE=1 XDG_DATA_HOME=\"$PWD/tests/ActorViewThinBaseline/user-data\" XDG_CONFIG_HOME=\"$PWD/tests/ActorViewThinBaseline/user-config\" XDG_CACHE_HOME=\"$PWD/tests/ActorViewThinBaseline/user-cache\"; \"$GODOT_MONO\" --headless --path tests/ActorViewThinBaseline --quit-after 120"
+    ]
+  },
+  "log_sha256": "9350c0ef751aab05ec2ee03877521a4bde4cb6472323428bda3f52c5ffabbfba",
+  "scope": "Actual Camera3D and CPU skin bounds, not pixels, candidate owner, root, TLS or full Client."
+}

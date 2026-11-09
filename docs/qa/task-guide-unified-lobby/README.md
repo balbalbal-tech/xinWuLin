@@ -1,0 +1,11 @@
+# Production TLS lobby to unified native task controls
+
+The optional production lobby now offers a separate `JoinUnifiedAsync` handoff. It consumes the same reference-exact issued listing and row, sends real authenticated selection, verifies directory/revision/character and selection ID, then opens the existing unified task/movement client on that same encrypted stream. The negotiated character identity must match the selected row. Only after successful ready validation does the lobby relinquish ownership. Dispose after handoff cannot close the new receiver; failed or uncertain handoff retires the stream without retry. No additional reader, socket, account permission, equipment action or default-entry registration is introduced.
+
+This native fixture replaces the previous hand-encoded selection prefix with `NewRebindTaskTlsLobbyClient.OpenAsync` and `JoinUnifiedAsync`. Copied listings and copied rows are locally rejected while the original issued listing stays usable. The actual server waits for the eventual valid selection. After handoff, lobby reads fail, lobby disposal preserves the sole receiver, and the prepared character completes the same explicit recovery, original TaskForm display, original mouse-driven1268/1269 dialogue and acceptance, server-authoritative movement, three submissions and cold history checks.
+
+The character is prepared through real1207/70XP/manual level3 and original1267 acceptance before cold selection. This does not add wire XP earning, manual upgrades, native visit/submit controls, general six-task journal coverage or full default production entry. Original values and rules remain unchanged; no cross-lane merge or full Host/Client rebuild is claimed.
+
+Prepare with `python3 tests/RebindUnifiedLobbyNative/prepare.py <fresh-stage> <verified-client-assets>`, then run `tests/RebindDialogueLifetimeNative/run.sh <repo> <stage> <formal-host-dlls> <maps>` under the same shared runtime lock and120s/1024MiB group/768MiB process guard. The source manifest pins the actual generated fixture and production lobby files.
+
+Validation:198 actual production-lobby/native/unified checks passed;65.73seconds;peak group718036KiB/process716116KiB;exit0,0warnings/errors,no guard trigger. Shared runtime lock released on completion.

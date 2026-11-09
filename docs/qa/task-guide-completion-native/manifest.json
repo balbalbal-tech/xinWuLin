@@ -1,0 +1,45 @@
+{
+  "base_fixture_sha256": "e9cbb424daa8e39c20e9bc6f00e1e6fa992b5768a921a0fb018ecf266fba30aa",
+  "generated_probe_sha256": "86738aa5f9d6b068cd90be6d5e8b6d3433bc0a5ce9fe913204ae632d9d9fed63",
+  "sources": {
+    "client/Business/NewRebindGuideCompletionController.cs": "8a93a8d2c51a44500a3c3c7b4a9b930c57ce7806b93d88411e37822fc9f309aa",
+    "client/Business/NewRebindTaskFormAdapter.cs": "9420965baa24ee4f86fcf9e79877882858013b2f68b5605ac24134bdb0bdab0c",
+    "client/Business/NewRebindGuideSelectedClient.cs": "bc4b811c0c5374a06d81463e054070e760be3243e522848d89da1f2a0a0f8b3d",
+    "client/Business/NewRebindUnifiedSelectedClient.cs": "d89cca52c09f872432d21666896da2c911f114ca8d8808896c99c0843e9658c5",
+    "client/Business/NewRebindTaskSessionLifetime.Restore.cs": "4503b4612dd5a804acd2948749ce42d1b7ae4c67479bd60e154a7094dbc7f32b",
+    "client/Business/NewRebindTaskTlsLobbyClient.cs": "68f29fa24f403b71b5034902ca50d883e9a0e87603237a83f9dae33f3a4bffc3",
+    "client/Business/NewRebindGuideDialogueController.cs": "e440dfa9f25bc92fd2fef01a4e396ac3e04d4968cb7d385475c41213aa071888",
+    "client/Business/NewRebindTaskTlsLobbyClient.Unified.cs": "0d3f5445a604b636460a6be2400346bcfe907a8a290cede674556a3b0c12c54a",
+    "client/Business/NewRebindMovementSelectedClient.cs": "a1d8555ce803cb3536a36c9b8de4e3c4d52105c8ca3c412e740a78b88f97947e",
+    "client/Business/NewRebindTaskSessionLifetime.cs": "da81e4e6c88437538ff3b13673ddd3e57bae49efc9fa64be46208c7e29fa2459",
+    "client/UI/NewRebindTaskRestoreView.cs": "7769b7e775540704b1ba77966a01295e9f0176aef2d42dd4df2d87d4f652d32d",
+    "client/UI/NewRebindGuideDialogueView.cs": "78e9501e30833f74513e688f8e8034a8963ff25c6f812cc3a0ce48b134645386",
+    "client/UI/NewRebindSourceTaskEntry.cs": "f65249513ca4d27485b60d33300b5dfbd2e1c95a1e3b76f0750cc6e30c6e1b71",
+    "client/UI/NewRebindGuideDialogueView.Lifetime.cs": "114afba48738876ab0586619c8a2ccbc4d2169c81102be1845fc9f956b49c9ba",
+    "client/UI/NewRebindGuideCompletionView.cs": "6bd141e064f0c30ee01902d94d27905f3a71bded11404242b5ed6074257e26c1",
+    "tests/RebindCompletionNative/prepare.py": "7b45ee9965b7e3df0277839bee40e49493e061534215e0b657ee1a5d794dc341",
+    "tests/RebindUnifiedPresentationNative/prepare.py": "f393c78e71cfe22b8f33a67c66141568b2f559fdcb89450d86f63b2e5db947bd",
+    "tests/RebindDialogueLifetimeNative/run.sh": "b64bdc58a5705a71ac1858f37d38579e5b922b42c1f4a30960f17888df2ca40d",
+    "tests/qa/active-click-current/run_bounded.py": "30bdf1313d7f0460100a000e0bde6880e315e80e3573aa6a571aa0684f614139"
+  },
+  "base": "a068f73a95fa830d5f503f02ab11266d9325eda3",
+  "remote_refs_inspected": 316,
+  "prior_native_asset_files_matched": 135,
+  "dependency_dlls_verified": 86,
+  "checks": 260,
+  "runtime": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 58.68,
+    "peak_group_rss_kib": 784904,
+    "peak_process_rss_kib": 782984,
+    "command": [
+      "bash",
+      "tests/RebindDialogueLifetimeNative/run.sh",
+      "/workspace/scratch/82170c2f696a/npc-journal-selection-20261108",
+      "/workspace/scratch/82170c2f696a/task-guide-completion-native-stage-04-20261108",
+      "/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0",
+      "/workspace/scratch/82170c2f696a/npc-journal-selection-20261108/client/assets/maps"
+    ]
+  }
+}

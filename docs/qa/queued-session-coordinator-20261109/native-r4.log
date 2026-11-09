@@ -1,0 +1,76 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 normal copied listing cannot create coordinator
+PASS 2 normal failed selection leaves authenticated lobby live
+PASS 3 normal copied row cannot create coordinator
+PASS 4 normal Tasks unavailable before Pump-ready
+PASS 5 normal selected authenticated scope only
+PASS 6 normal copied scope rejected
+PASS 7 normal retiring transferred lobby preserves root
+PASS 8 normal second selection cannot mint another root
+PASS 9 normal no second receiver can own stream
+PASS 10 normal server consumed actual readonly request
+PASS 11 normal real readonly task visible
+PASS 12 normal Inspect preserves exact Store bytes
+PASS 13 real ExitTree retires UI and receiver
+PASS 14 exited root denies Tasks
+PASS 15 retired node reattach cannot resume scope
+PASS 16 retire-before-ready copied listing cannot create coordinator
+PASS 17 retire-before-ready failed selection leaves authenticated lobby live
+PASS 18 retire-before-ready copied row cannot create coordinator
+PASS 19 retire-before-ready Tasks unavailable before Pump-ready
+PASS 20 real buffered Ready not published before first frame
+PASS 21 retired readiness never exposes task capability
+PASS 22 retired Tasks inaccessible
+PASS 23 owner-retired copied listing cannot create coordinator
+PASS 24 owner-retired failed selection leaves authenticated lobby live
+PASS 25 owner-retired copied row cannot create coordinator
+PASS 26 owner-retired Tasks unavailable before Pump-ready
+PASS 27 owner-retired selected authenticated scope only
+PASS 28 owner-retired copied scope rejected
+PASS 29 owner-retired retiring transferred lobby preserves root
+PASS 30 owner-retired second selection cannot mint another root
+PASS 31 owner-retired no second receiver can own stream
+PASS 32 owner-retired server consumed actual readonly request
+PASS 33 owner-retired real readonly task visible
+PASS 34 owner-retired Inspect preserves exact Store bytes
+PASS 35 owner loss retires actual current UI
+PASS 36 owner loss retires published capability
+PASS 37 dispose-pending copied listing cannot create coordinator
+PASS 38 dispose-pending failed selection leaves authenticated lobby live
+PASS 39 dispose-pending copied row cannot create coordinator
+PASS 40 dispose-pending Tasks unavailable before Pump-ready
+PASS 41 dispose-pending selected authenticated scope only
+PASS 42 dispose-pending copied scope rejected
+PASS 43 dispose-pending retiring transferred lobby preserves root
+PASS 44 dispose-pending second selection cannot mint another root
+PASS 45 dispose-pending no second receiver can own stream
+PASS 46 pending disposal clears display without reopening
+PASS 47 disposed root denies adapter reacquire
+PASS 48 throwing-owner copied listing cannot create coordinator
+PASS 49 throwing-owner failed selection leaves authenticated lobby live
+PASS 50 throwing-owner copied row cannot create coordinator
+PASS 51 throwing-owner Tasks unavailable before Pump-ready
+PASS 52 throwing-owner selected authenticated scope only
+PASS 53 throwing-owner copied scope rejected
+PASS 54 throwing-owner retiring transferred lobby preserves root
+PASS 55 throwing-owner second selection cannot mint another root
+PASS 56 throwing-owner no second receiver can own stream
+PASS 57 throwing-owner server consumed actual readonly request
+PASS 58 throwing-owner real readonly task visible
+PASS 59 throwing-owner Inspect preserves exact Store bytes
+PASS 60 owner callback failure closes scope and receiver
+PASS 61 throwing-display copied listing cannot create coordinator
+PASS 62 throwing-display failed selection leaves authenticated lobby live
+PASS 63 throwing-display copied row cannot create coordinator
+PASS 64 throwing-display Tasks unavailable before Pump-ready
+PASS 65 throwing-display selected authenticated scope only
+PASS 66 throwing-display copied scope rejected
+PASS 67 throwing-display retiring transferred lobby preserves root
+PASS 68 throwing-display second selection cannot mint another root
+PASS 69 throwing-display no second receiver can own stream
+PASS 70 throwing-display server consumed actual readonly request
+PASS 71 throwing-display real readonly task visible
+PASS 72 throwing-display Inspect preserves exact Store bytes
+PASS 73 UI failure cannot skip handoff disposal
+PASS TOTAL 73 REAL_TLS_SELECTION_SINGLE_RECEIVER_COORDINATOR_NO_DEFAULT_HOST_ENTRY

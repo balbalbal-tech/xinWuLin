@@ -21,3 +21,7 @@ Two Session QA compilation failures (wrong namespace, then int/uint mismatch) ar
 ## Reproduction
 
 The six `tests/` files preserve actual executed Program/project bytes. They depend on the original QA relative overlay paths, matching DLLs and, for Host tests, separately provided complete legal fixture arguments. They are not standalone clean-checkout projects. Safe evidence includes original source/binary/result hashes; raw saves, private-character Main probes, credentials, original resource payloads and archive file lists are excluded. All UI/font assets used here already existed at pinned repository revisions and were restored into the cloud subset, not invented. Repository CI status is separate from these local checks.
+
+## Current-source compatibility note (2026-11-08)
+
+The107-check client-state result above is historical five-definition evidence, not a current-source pass. Current v2 production requires six definitions1204–1209. The separate clean-checkout `tests/RecordedQuestJournalCurrent` suite now records126 synthetic checks against actual current client/codec sources; see `docs/qa/ordinary-recorded-quest-log-current`. It does not enlarge the historical actual-gameplay coverage of empty and Active1204.

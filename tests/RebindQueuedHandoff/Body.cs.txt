@@ -1,0 +1,183 @@
+foreach(string scenario in new[]{"valid","queued-retire","cancel","owner-retired","task-identity","root-mismatch","character-mismatch","ready-order","duplicate-post-ready","ready-owner-retired","inspect","inspect-nonce","inspect-id","inspect-root","inspect-unknown","inspect-replay","inspect-cancel","inspect-timeout","inspect-owner-retired","inspect-dispose","read","read-nonce","read-id","read-scope","read-world","read-root","read-unknown","read-opcode","read-replay","read-cancel","read-world-tracking","inspect-external"})
+{
+ active=true;
+ using var rsa=RSA.Create(2048);var req=new CertificateRequest("CN=localhost",rsa,HashAlgorithmName.SHA256,RSASignaturePadding.Pkcs1);using var cert=req.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-1),DateTimeOffset.UtcNow.AddHours(1));
+ using var listener=new TcpListener(IPAddress.Loopback,0);listener.Start();var accepting=listener.AcceptTcpClientAsync();using var tcp=new TcpClient();await tcp.ConnectAsync(IPAddress.Loopback,((IPEndPoint)listener.LocalEndpoint).Port);using var server=await accepting;
+ using var serverTls=new ReadyFaultTls(server.GetStream(),scenario);using var clientTls=new SslStream(tcp.GetStream(),false,(_,c,_,_)=>c?.GetCertHashString()==cert.GetCertHashString());
+ await Task.WhenAll(serverTls.AuthenticateAsServerAsync(new SslServerAuthenticationOptions{ServerCertificate=cert}),clientTls.AuthenticateAsClientAsync(new SslClientAuthenticationOptions{TargetHost="localhost"}));
+ using var stop=new CancellationTokenSource(TimeSpan.FromSeconds(15));using var clientStop=CancellationTokenSource.CreateLinkedTokenSource(stop.Token);
+ async Task<(NewRebindTaskTlsSelection Selection,RebindUnifiedFrameRoute Route)> Accept()
+ {
+  var selection=await NewRebindTaskTlsSelection.AcceptAsync(serverTls,directory,factory,stop.Token)??throw new Exception("selection_missing");
+  try{return(selection,await RebindUnifiedFrameRoute.AcceptAsync(serverTls,selection,catalog,population,binding,clock,stop.Token));}catch{selection.Dispose();throw;}
+ }
+ var serving=Accept();using var lobby=await NewRebindTaskTlsLobbyClient.OpenAsync(clientTls,factory.Identity,new string('a',64),()=>active,clientStop.Token);
+ var issued=lobby.Current;var row=issued.Rows.Single();
+ async Task LocalRejected(string name,Func<Task> action)
+ {bool rejected=false;try{await action();}catch(InvalidOperationException){rejected=true;}Check(scenario+" "+name,rejected);}
+ if(scenario=="valid")
+ {
+  Reject("unissued handoff cannot mint authenticated witness",()=>new NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff(lobby,clientStop.Token));
+  await LocalRejected("copied listing is unsent",async()=>{await lobby.BeginQueuedUnifiedAsync(issued with{},row,RebindUnifiedFrameRoute.Identity(binding),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256,clientStop.Token);});
+  await LocalRejected("copied row is unsent",async()=>{await lobby.BeginQueuedUnifiedAsync(issued,row with{},RebindUnifiedFrameRoute.Identity(binding),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256,clientStop.Token);});
+  Check("local rejected listings preserve issued instance",ReferenceEquals(lobby.Current,issued));
+ }
+ using var handoff=await lobby.BeginQueuedUnifiedAsync(issued,row,RebindUnifiedFrameRoute.Identity(binding),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256,clientStop.Token);
+ var acceptedPair=await serving;using var selection=acceptedPair.Selection;using var route=acceptedPair.Route;
+ var actualRoot=selection.Game.WorldSave.Aggregate.Read();
+ Check(scenario+" real authenticated character selected",actualRoot.CharacterId==row.CharacterId);
+ Check(scenario+" Join does not restore or reward",actualRoot.TotalExperience==70&&actualRoot.SpentExperience==30&&actualRoot.ReviewedGuides1267!.OwnerBindings!.Value.IsEmpty&&G.Policy.Hash(actualRoot.ReviewedGuides1267.Transactions)==business);
+ async Task WaitFor(Func<bool> condition){while(!condition()){stop.Token.ThrowIfCancellationRequested();await Task.Delay(1,stop.Token);}}
+ if(scenario is "queued-retire" or "cancel" or "owner-retired")
+ {
+  await WaitFor(()=>handoff.BufferedPacketCount==2);Check(scenario+" both real Ready frames queued before retirement",!handoff.Ready.IsCompleted);
+  if(scenario=="queued-retire")handoff.Dispose();else if(scenario=="cancel")clientStop.Cancel();else active=false;
+  handoff.Pump();bool failed=false;try{await handoff.Ready;}catch(Exception e)when(e is OperationCanceledException or InvalidOperationException){failed=true;}
+  Check(scenario+" old queued generation cannot become Ready",failed&&handoff.BufferedPacketCount==0);continue;
+ }
+ await WaitFor(()=>{handoff.Pump();return handoff.Ready.IsCompleted;});
+ if(scenario is "task-identity" or "root-mismatch" or "character-mismatch" or "ready-order")
+ {
+  bool rejected=false;try{await handoff.Ready;}catch(InvalidDataException){rejected=true;}
+  Check(scenario+" bad correlated Ready retires owner",rejected&&handoff.BufferedPacketCount==0);continue;
+ }
+ var ready=await handoff.Ready;
+ Check(scenario+" exact pair establishes selected scope",handoff.IsCurrent(ready)&&ready.CharacterId==row.CharacterId&&ready.Map==(uint)actualRoot.Position.MapId&&ready.Epoch==actualRoot.Position.MapEpoch&&ready.StoreRevision==actualRoot.StoreRevision&&ready.RootSha256==actualRoot.AggregateSha256);
+ Check(scenario+" copied Ready is not an issued observation",!handoff.IsCurrent(ready with{}));
+ if(scenario.StartsWith("read"))
+ {
+  await LocalRejected("copied movement observation unsent",async()=>{await handoff.ReadMovementAsync(ready with{},stop.Token);});
+  var bytesBefore=selection.Game.WorldSave.Aggregate.ReadCommittedBytes();
+  using var readStop=new CancellationTokenSource();var read=handoff.ReadMovementAsync(ready,readStop.Token);
+  await LocalRejected("Inspect cannot overlap movement pending",async()=>{await handoff.InspectTasksAsync(ready,stop.Token);});
+  await LocalRejected("second movement cannot overlap pending",async()=>{await handoff.ReadMovementAsync(ready,stop.Token);});
+  Check("actual movement Read consumed by sole route",await route.ProcessNextAsync(stop.Token));await WaitFor(()=>handoff.BufferedPacketCount>0);
+  if(scenario=="read-cancel")readStop.Cancel();
+  await WaitFor(()=>{handoff.Pump();return read.IsCompleted;});
+  Check("movement Read leaves committed root unchanged",bytesBefore.SequenceEqual(selection.Game.WorldSave.Aggregate.ReadCommittedBytes()));
+  if(scenario is "read-nonce" or "read-id" or "read-scope" or "read-world" or "read-root" or "read-unknown" or "read-opcode" or "read-cancel")
+  {
+   bool failed=false;try{await read;}catch(Exception e)when(e is InvalidDataException or OperationCanceledException){failed=true;}
+   Check(scenario+" invalid movement result retires owner",failed&&!handoff.IsCurrent(ready));continue;
+  }
+  var reading=await read;Check("movement Read issues current sequence1",reading.Code==NewRebindMovementCode.State&&reading.Observation.Sequence==1&&handoff.IsCurrent(reading.Observation)&&!handoff.IsCurrent(ready)&&!reading.State.Moving);
+  if(scenario=="read-replay")
+  {
+   await FrameCodec.WriteAsync(serverTls,NewRebindMovementProtocol.Reply,serverTls.MovementPayload!,stop.Token);await WaitFor(()=>handoff.BufferedPacketCount>0);handoff.Pump();Check("duplicate movement reply retires owner",!handoff.IsCurrent(reading.Observation));continue;
+  }
+  var inspect=handoff.InspectTasksAsync(reading.Observation,stop.Token);
+  await LocalRejected("movement cannot overlap Inspect pending",async()=>{await handoff.ReadMovementAsync(reading.Observation,stop.Token);});
+  Check("Inspect after Read uses sole route",await route.ProcessNextAsync(stop.Token));await WaitFor(()=>{handoff.Pump();return inspect.IsCompleted;});var inspected=await inspect;
+  Check("Inspect advances shared sequence2 invalidates movement display",inspected.Observation.Sequence==2&&!handoff.IsCurrent(reading.Observation));
+  await LocalRejected("old movement display cannot read",async()=>{await handoff.ReadMovementAsync(reading.Observation,stop.Token);});
+  var next=handoff.ReadMovementAsync(inspected.Observation,stop.Token);Check("explicit Read after Inspect uses sole route",await route.ProcessNextAsync(stop.Token));await WaitFor(()=>{handoff.Pump();return next.IsCompleted;});
+  if(scenario=="read-world-tracking")
+  {
+   bool failed=false;try{await next;}catch(InvalidDataException){failed=true;}Check("world revision cannot regress to original Ready after newer read",failed&&!handoff.IsCurrent(inspected.Observation));continue;
+  }
+  var latest=await next;Check("movement Read advances shared sequence3",latest.Observation.Sequence==3&&handoff.IsCurrent(latest.Observation)&&latest.State.WorldRevision>=reading.State.WorldRevision&&!latest.State.Moving);
+  Check("Read Inspect Read neither restores nor writes",bytesBefore.SequenceEqual(selection.Game.WorldSave.Aggregate.ReadCommittedBytes())&&selection.Game.WorldSave.Aggregate.Read().ReviewedGuides1267!.OwnerBindings!.Value.IsEmpty);
+  if(scenario=="read")
+  {
+   var source=new NewRebindQueuedTaskReadSource(handoff);
+   Reject("second read bridge rejected without closing owner",()=>new NewRebindQueuedTaskReadSource(handoff));Check("duplicate bridge preserves current owner",handoff.IsCurrent(latest.Observation));
+   var adapter=new NewRebindTaskFormAdapter(source);var showing=adapter.ShowAsync(1267,stop.Token);
+   Check("original adapter Inspect dispatched on existing owner",await route.ProcessNextAsync(stop.Token));await WaitFor(()=>{handoff.Pump();return showing.IsCompleted;});await showing;
+   var displayed=adapter.Current!;Check("queued bridge original adapter shows real Active",displayed is{QuestId:1267,CanExecute:true,Action:Jianxia2.Client.UI.NewSourceTaskFormAction.Inspect}&&displayed.ConditionText.Contains("已接取")&&adapter.IsCurrent(displayed));
+   var moving=handoff.ReadMovementAsync(handoff.CurrentObservation,stop.Token);Check("pending Read invalidates task display",!adapter.IsCurrent(displayed));Check("Read beside borrowed adapter uses sole route",await route.ProcessNextAsync(stop.Token));await WaitFor(()=>{handoff.Pump();return moving.IsCompleted;});await moving;Check("completed Read keeps old task display invalid",!adapter.IsCurrent(displayed));
+   var selectedTask=adapter.ShowAsync(1269,stop.Token);Check("explicit task selection sends Inspect",await route.ProcessNextAsync(stop.Token));await WaitFor(()=>{handoff.Pump();return selectedTask.IsCompleted;});await selectedTask;
+   var last=adapter.Current!;Check("new selected task has only readonly authority",last is{QuestId:1269,Action:Jianxia2.Client.UI.NewSourceTaskFormAction.Inspect}&&adapter.IsCurrent(last)&&!adapter.IsCurrent(displayed));
+   adapter.Request(last,Jianxia2.Client.UI.NewSourceTaskFormAction.Inspect);Check("original adapter refresh sends one Inspect",await route.ProcessNextAsync(stop.Token));await WaitFor(()=>{handoff.Pump();return adapter.Pending.IsCompleted;});await adapter.Pending;
+   Check("refresh settles old display and replaces exact instance",adapter.HasDefinitiveOutcome(last)&&adapter.Current is{} refreshed&&adapter.IsCurrent(refreshed)&&!adapter.IsCurrent(last));
+   var raw=source.ReadTasksAsync(stop.Token);Check("read source uses same Inspect owner",await route.ProcessNextAsync(stop.Token));await WaitFor(()=>{handoff.Pump();return raw.IsCompleted;});var facts=await raw;
+   Check("copied task snapshot is not authority",source.IsCurrent(facts)&&!source.IsCurrent(facts with{}));
+   var beforeSourceCancel=handoff.CurrentObservation;
+   using(var cancelledSource=new CancellationTokenSource())
+   {
+    cancelledSource.Cancel();bool sourceCancelled=false;try{await source.ReadTasksAsync(cancelledSource.Token);}catch(OperationCanceledException){sourceCancelled=true;}
+    Check("borrowed source precancel preserves exact current facts",sourceCancelled&&source.IsCurrent(facts)&&ReferenceEquals(beforeSourceCancel,handoff.CurrentObservation));
+   }
+   var sourceReading=source.ReadTasksAsync(stop.Token);
+   Check("borrowed source pending read retires old display facts",!source.IsCurrent(facts)&&!sourceReading.IsCompleted);
+   bool sourceBusy=false;try{await source.ReadTasksAsync(stop.Token);}catch(InvalidOperationException e)when(e.Message=="queued_task_read_source_pending"){sourceBusy=true;}
+   Check("borrowed source rejects its own concurrent read without settling first",sourceBusy&&!sourceReading.IsCompleted);
+   Check("borrowed source accepted read uses existing sole route",await route.ProcessNextAsync(stop.Token));await WaitFor(()=>{handoff.Pump();return sourceReading.IsCompleted;});var nextFacts=await sourceReading;
+   Check("borrowed source refusals consume no extra observation sequence",handoff.CurrentObservation.Sequence==beforeSourceCancel.Sequence+1&&source.IsCurrent(nextFacts)&&!source.IsCurrent(facts));
+   Check("borrowed source read and local refusals preserve committed root",bytesBefore.SequenceEqual(selection.Game.WorldSave.Aggregate.ReadCommittedBytes()));
+   adapter.Dismiss(adapter.Current!);Check("display dismissal does not close borrowed owner",adapter.Current is null&&handoff.IsCurrent(handoff.CurrentObservation));
+   var reopened=adapter.ShowAsync(1267,stop.Token);Check("reopened panel reuses borrowed source",await route.ProcessNextAsync(stop.Token));await WaitFor(()=>{handoff.Pump();return reopened.IsCompleted;});await reopened;
+   var beforeClose=adapter.Current!;Check("reopened panel has current explicit read",adapter.IsCurrent(beforeClose));
+   adapter.Request(beforeClose,Jianxia2.Client.UI.NewSourceTaskFormAction.Inspect);var waiting=adapter.Current!;
+   Check("pending refresh exposes waiting display without authority",waiting.Waiting&&!waiting.CanExecute&&!adapter.IsCurrent(waiting));
+   adapter.Dismiss(waiting);Check("closing pending panel clears display without closing owner",adapter.Current is null&&!adapter.Pending.IsCompleted);
+   Check("closed panel late reply consumed by existing route",await route.ProcessNextAsync(stop.Token));await WaitFor(()=>{handoff.Pump();return adapter.Pending.IsCompleted;});await adapter.Pending;
+   Check("late reply cannot resurrect dismissed panel",adapter.Current is null&&adapter.ReadError is null&&adapter.HasDefinitiveOutcome(beforeClose));
+   var afterClose=handoff.CurrentObservation;Check("late reply keeps authenticated owner current",handoff.IsCurrent(afterClose));
+   var explicitReopen=adapter.ShowAsync(1269,stop.Token);Check("explicit reopen sends one existing-owner Inspect",await route.ProcessNextAsync(stop.Token));await WaitFor(()=>{handoff.Pump();return explicitReopen.IsCompleted;});await explicitReopen;
+   Check("explicit reopen after late reply succeeds without new source",adapter.Current is{QuestId:1269} reopenedCurrent&&adapter.IsCurrent(reopenedCurrent)&&handoff.CurrentObservation.Sequence==afterClose.Sequence+1);
+   Check("close and reopen do not restore or write saved root",bytesBefore.SequenceEqual(selection.Game.WorldSave.Aggregate.ReadCommittedBytes())&&selection.Game.WorldSave.Aggregate.Read().ReviewedGuides1267!.OwnerBindings!.Value.IsEmpty);
+   handoff.Dispose();Check("owner disposal invalidates borrowed task facts and reopened display",!source.IsCurrent(facts)&&!adapter.IsCurrent(adapter.Current!));
+  }
+  continue;
+ }
+ if(scenario.StartsWith("inspect"))
+ {
+  await LocalRejected("copied inspect observation not sent",async()=>{await handoff.InspectTasksAsync(ready with{},stop.Token);});
+  Check("copied inspect preserves owner",handoff.IsCurrent(ready));
+  using(var cancelled=new CancellationTokenSource())
+  {
+   cancelled.Cancel();bool refused=false;try{await handoff.InspectTasksAsync(ready,cancelled.Token);}catch(OperationCanceledException){refused=true;}
+   Check("pre-cancelled Inspect is unsent and preserves owner",refused&&handoff.IsCurrent(ready));
+  }
+  if(scenario=="inspect-external")
+  {
+   var externalStore=selection.Game.WorldSave.Aggregate;var externalRoot=externalStore.Read();var fence=new GuideWorldFence(externalRoot.Position,externalRoot.ConnectionGeneration,true);
+   var upgrade=externalStore.PrepareLevelUpgrade(selection.Game.WorldSave.OwnerLease!,externalRoot,fence);
+   var upgraded=externalStore.ConfirmLevelUpgrade(selection.Game.WorldSave.OwnerLease!,externalRoot,upgrade,fence);
+   Check("explicit test server level upgrade changes root before Inspect",upgraded.DerivedLevel==4&&upgraded.StoreRevision>ready.StoreRevision);
+  }
+  var beforeInspect=selection.Game.WorldSave.Aggregate.ReadCommittedBytes();
+  using var inspectStop=new CancellationTokenSource();var inspect=handoff.InspectTasksAsync(ready,inspectStop.Token);
+  await LocalRejected("single pending Inspect cannot send twice",async()=>{await handoff.InspectTasksAsync(ready,stop.Token);});
+  Check("pending observation disabled",!handoff.IsCurrent(ready));
+  Check("real route consumes explicit Inspect",await route.ProcessNextAsync(stop.Token));
+  await WaitFor(()=>handoff.BufferedPacketCount>0);
+  if(scenario=="inspect-cancel")inspectStop.Cancel();
+  if(scenario=="inspect-owner-retired")active=false;
+  if(scenario=="inspect-dispose")handoff.Dispose();
+  if(scenario=="inspect-timeout")Check("actual request deadline expires without dispatch",await Task.WhenAny(inspect,Task.Delay(TimeSpan.FromSeconds(17)))==inspect);
+  await WaitFor(()=>{handoff.Pump();return inspect.IsCompleted;});
+  Check("Inspect did not change persisted root",beforeInspect.SequenceEqual(selection.Game.WorldSave.Aggregate.ReadCommittedBytes()));
+  if(scenario is "inspect-nonce" or "inspect-id" or "inspect-root" or "inspect-unknown" or "inspect-cancel" or "inspect-timeout" or "inspect-owner-retired" or "inspect-dispose")
+  {
+   bool failed=false;try{await inspect;}catch(Exception e)when(e is InvalidDataException or OperationCanceledException or InvalidOperationException){failed=true;}
+   Check(scenario+" refuses result and retires owner",failed&&!handoff.IsCurrent(ready));continue;
+  }
+  var inspected=await inspect;Check("Inspect advances exact observation only",inspected.Observation.Sequence==1&&handoff.IsCurrent(inspected.Observation)&&!handoff.IsCurrent(ready));
+  if(scenario=="inspect-external")
+  {
+   Check("real changed root returns correlated Rejected",inspected.Code==NewRebindGuideCode.Rejected&&inspected.Tasks.Count==0&&inspected.Observation.StoreRevision>ready.StoreRevision&&inspected.Observation.RootSha256!=ready.RootSha256);
+  }
+  else Check("actual task snapshot retains Active without Restore",inspected.Code==NewRebindGuideCode.TaskState&&inspected.Tasks.Count==3&&inspected.Tasks[0].Phase==NewRebindGuidePhase.Active&&selection.Game.WorldSave.Aggregate.Read().ReviewedGuides1267!.OwnerBindings!.Value.IsEmpty);
+  await LocalRejected("old observation Inspect unsent",async()=>{await handoff.InspectTasksAsync(ready,stop.Token);});
+  if(scenario=="inspect-replay")
+  {
+   await FrameCodec.WriteAsync(serverTls,NewRebindGuideProtocol.ReplyOpcode,serverTls.InspectPayload!,stop.Token);await WaitFor(()=>handoff.BufferedPacketCount>0);handoff.Pump();Check("duplicate Inspect reply retires authority",!handoff.IsCurrent(inspected.Observation));continue;
+  }
+  var next=handoff.InspectTasksAsync(inspected.Observation,stop.Token);Check("second explicit Inspect route",await route.ProcessNextAsync(stop.Token));await WaitFor(()=>{handoff.Pump();return next.IsCompleted;});var second=await next;
+  Check("next valid Inspect uses next sequence",second.Observation.Sequence==2&&second.Code==NewRebindGuideCode.TaskState&&handoff.IsCurrent(second.Observation));continue;
+ }
+ if(scenario=="ready-owner-retired"){active=false;handoff.Pump();Check("ready active-owner retirement invalidates observation",!handoff.IsCurrent(ready));continue;}
+ if(scenario=="duplicate-post-ready")
+ {
+  await FrameCodec.WriteAsync(serverTls,NewRebindGuideProtocol.ReplyOpcode,serverTls.TaskPayload!,stop.Token);await WaitFor(()=>handoff.BufferedPacketCount>0);handoff.Pump();Check("replayed Ready cannot preserve established authority",!handoff.IsCurrent(ready));continue;
+ }
+ lobby.Dispose();Check("disposed transferred lobby preserves queued owner",handoff.IsCurrent(ready));Reject("transferred lobby cannot read",()=>{_=lobby.Current;});
+ Reject("handoff witness is one use",()=>new NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff(lobby,clientStop.Token));
+ await LocalRejected("Join cannot replay",handoff.SendJoinAsync);
+ await LocalRejected("old direct receiver cannot attach",async()=>{await NewRebindUnifiedSelectedClient.OpenAsync(clientTls,RebindUnifiedFrameRoute.Identity(binding),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256,selection.Authorization.Result.SelectionId,()=>active,stop.Token);});
+ using(var duplicate=new Jianxia2.Client.Networking.GameConnection())Reject("second GameConnection cannot own same TLS stream",()=>duplicate.AttachOwnedStream(clientTls));
+ await LocalRejected("transferred lobby cannot select again",async()=>{await lobby.BeginQueuedUnifiedAsync(issued,row,RebindUnifiedFrameRoute.Identity(binding),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256,stop.Token);});
+ Check("all local replay refusals preserve sole queued owner",handoff.IsCurrent(ready));clientStop.Cancel();Check("ready lifetime cancellation retires current owner",!handoff.IsCurrent(ready));handoff.Dispose();Check("disposing handoff retires Ready observation",!handoff.IsCurrent(ready));
+}
+Console.WriteLine($"PASS TOTAL {checks} ACTUAL_TLS_LOBBY_GAMECONNECTION_READY_HANDOFF");

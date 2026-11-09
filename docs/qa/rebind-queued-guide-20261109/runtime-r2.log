@@ -1,0 +1,52 @@
+PASS 1 old16 map identity cannot authorize18
+PASS 2 client-like displaced pose cannot enter
+PASS 3 wrong connection cannot consume execution selection
+PASS 4 wrong stream preserves root and no lease
+PASS 5 real selected MapJournal enters source spawn
+PASS 6 level1 request cannot create guide genesis
+PASS 7 rejected low level leaves actual root exact
+PASS 8 native timed position CAS
+PASS 9 real root1207 Accept
+PASS 10 native timed position CAS
+PASS 11 original1207 complete source dialogue pages available
+PASS 12 real root1207 Talk
+PASS 13 real root1207 Submit
+PASS 14 actual manual level2
+PASS 15 actual manual level3
+PASS 16 actual70 earned30 spent
+PASS 17 actual level3 far NPC request denied
+PASS 18 native timed position CAS
+PASS 19 client wrong entity cannot create genesis
+PASS 20 normal actual TLS selected owner
+PASS 21 ACK without issued pages rejected locally
+PASS 22 copied observation cannot Begin
+PASS 23 unknown quest rejected locally
+PASS 24 real route kept live
+PASS 25 real Begin yields four exact source pages
+PASS 26 Begin explicitly commits Genesis only
+PASS 27 actual ordered source ACK 0
+PASS 28 actual ordered source ACK 1
+PASS 29 actual ordered source ACK 2
+PASS 30 actual ordered source ACK 3
+PASS 31 ACKs do not accept or reward
+PASS 32 real Cancel confirmed
+PASS 33 Cancel invalidates issued pages
+PASS 34 same live owner can Begin again
+PASS 35 Inspect remains live after guide
+PASS 36 Inspect retires prior page source
+PASS 37 nonce actual TLS selected owner
+PASS 38 nonce invalid or retired reply fails request
+PASS 39 nonce receiver and page capability retired
+PASS 40 id actual TLS selected owner
+PASS 41 id invalid or retired reply fails request
+PASS 42 id receiver and page capability retired
+PASS 43 unknown actual TLS selected owner
+Unhandled exception. Jianxia2.Client.Business.NewRebindTaskTlsLobbyClient+QueuedUnifiedHandoff+GuideOutcomeUnknownException: queued_guide_outcome_unknown_reconnect_and_inspect
+   at Jianxia2.Client.Business.NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.ReceiveGuideReply(Packet packet, Pending request) in /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/client/Business/NewRebindTaskTlsLobbyClient.QueuedGuide.cs:line 48
+   at Jianxia2.Client.Business.NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.ReceiveLocked(Packet packet) in /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/client/Business/NewRebindTaskTlsLobbyClient.QueuedUnified.cs:line 111
+   at Jianxia2.Client.Business.NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.Receive(Packet packet) in /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/client/Business/NewRebindTaskTlsLobbyClient.QueuedUnified.cs:line 104
+   at Jianxia2.Client.Networking.ConnectionReceiveDispatcher.Drain(GameConnection connection, Func`1 currentOwner, Action`1 dispatch, Action closed, Nullable`1 maximumPackets, Action`1 rejected, Func`2 rejectException) in /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/client/Networking/ConnectionReceiveDispatcher.cs:line 39
+   at Jianxia2.Client.Business.NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.Pump() in /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/client/Business/NewRebindTaskTlsLobbyClient.QueuedUnified.cs:line 99
+--- End of stack trace from previous location ---
+   at Jianxia2.Client.Business.NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.GuideAsync(ReadySnapshot expected, NewRebindGuideOperation operation, Int64 entity, Int32 index, CancellationToken stop) in /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/client/Business/NewRebindTaskTlsLobbyClient.QueuedGuide.cs:line 39
+   at Program.<Main>(String[] args)

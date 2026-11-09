@@ -1,0 +1,67 @@
+using Jianxia2.BusinessHost.SourceItems;
+using System.Net;using System.Net.Sockets;using System.Net.Security;using System.Security.Authentication;
+using System.Security.Cryptography;using System.Security.Cryptography.X509Certificates;
+using Jianxia2.Shared;using Jianxia2.Shared.ConfiguredWorld;using Jianxia2.BusinessHost.ConfiguredWorld;
+internal static class LevelFixture {
+ sealed class Clock:XinWuLin.GenericNewQuest.IMonotonicClock{public long Milliseconds=>Environment.TickCount64;}
+ internal static async Task Run(string parent,NewRebindCharacterWorldRootFactory factory,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,NewGuide1267SourceBinding binding,string requested){
+ int checks=0;void Check(bool b,string n){if(!b)throw new Exception(n);Console.WriteLine($"TASK TLS PASS {++checks} {n}");}
+ async Task Reject(Func<Task> a,string n){try{await a();}catch(Exception e)when(e is InvalidDataException or IOException or InvalidOperationException){Check(true,n);return;}throw new Exception("accepted_"+n);}
+ string credential=Convert.ToHexString(RandomNumberGenerator.GetBytes(32)).ToLowerInvariant();
+ using var rsa=RSA.Create(2048);var cr=new CertificateRequest("CN=localhost",rsa,HashAlgorithmName.SHA256,RSASignaturePadding.Pkcs1);using var certificate=cr.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-1),DateTimeOffset.UtcNow.AddMinutes(5));byte[] pin=certificate.GetCertHash(HashAlgorithmName.SHA256);
+ using var stop=new CancellationTokenSource(TimeSpan.FromSeconds(40));
+ foreach(string scenario in new[]{requested}){
+   using var directory=NewOrdinaryCharacterDirectory.CreateFresh(Path.Combine(parent,scenario),factory,credential);
+   using var listener=new TcpListener(IPAddress.Loopback,0);listener.Start();using var client=new TcpClient();var accepting=listener.AcceptTcpClientAsync(stop.Token);
+   await client.ConnectAsync(IPAddress.Loopback,((IPEndPoint)listener.LocalEndpoint).Port,stop.Token);using var server=await accepting;listener.Stop();
+   using var stream=new SslStream(server.GetStream(),false);using var peer=new SslStream(client.GetStream(),false,(_,cert,_,_)=>cert is not null&&CryptographicOperations.FixedTimeEquals(cert.GetCertHash(HashAlgorithmName.SHA256),pin));
+   await Task.WhenAll(stream.AuthenticateAsServerAsync(new SslServerAuthenticationOptions{ServerCertificate=certificate,EnabledSslProtocols=SslProtocols.Tls12|SslProtocols.Tls13},stop.Token),peer.AuthenticateAsClientAsync(new SslClientAuthenticationOptions{TargetHost="localhost",EnabledSslProtocols=SslProtocols.Tls12|SslProtocols.Tls13},stop.Token));
+   var serving=NewRebindTaskTlsSelection.AcceptAsync(stream,directory,factory,stop.Token);
+   var intent=new NewRebindTaskSessionIntent(1,NewRebindTaskSessionIntentProtocol.Mode,factory.Identity,NewRebindTaskSessionIntentProtocol.Capability,false);
+   await FrameCodec.WriteAsync(peer,scenario=="readonly-opcode"?NewCombinedRebindLoginProtocol.Request:NewRebindTaskSessionIntentProtocol.Request,NewRebindTaskSessionIntentProtocol.Encode(intent),stop.Token);
+   if(scenario is "wrong-intent" or "readonly-opcode")
+   {await Reject(async()=>{using var selected=await serving;},"no_implicit_upgrade_"+scenario);continue;}
+   var ack=await FrameCodec.ReadAsync(peer,stop.Token);Check(ack?.Opcode==NewRebindTaskSessionIntentProtocol.Acknowledgement&&NewRebindTaskSessionIntentProtocol.Decode(ack!.Payload)==intent,"explicit_task_intent_ack");
+   long sequence=0;string? session=null,id=null;long revision=0;
+   async Task<NewCharacterLobbyResult> Round(NewCharacterLobbyOperation op,string? slot=null)
+   {
+    string wrong=credential[0]=='0'?'1'+credential[1..]:'0'+credential[1..];
+    var request=new NewCharacterLobbyRequest(1,NewOrdinaryCharacterLobbyProtocol.Mode,++sequence,op,
+     Credential:op==NewCharacterLobbyOperation.Authenticate?(scenario=="wrong-credential"?wrong:credential):null,
+     SessionId:op==NewCharacterLobbyOperation.Authenticate?null:session,DirectoryId:op==NewCharacterLobbyOperation.Authenticate?null:id,
+     DirectoryRevision:op is NewCharacterLobbyOperation.ConfirmCreate or NewCharacterLobbyOperation.Select?revision:null,
+     OperationId:op==NewCharacterLobbyOperation.ConfirmCreate?Guid.NewGuid():null,Name:op==NewCharacterLobbyOperation.ConfirmCreate?"任务角色":null,Career:op==NewCharacterLobbyOperation.ConfirmCreate?3:null,SlotId:slot);
+    await FrameCodec.WriteJsonAsync(peer,NewOrdinaryCharacterLobbyProtocol.Request,request,stop.Token);var p=await FrameCodec.ReadAsync(peer,stop.Token);
+    if(p?.Opcode!=NewOrdinaryCharacterLobbyProtocol.Result)throw new Exception("task_lobby_reply");return NewOrdinaryCharacterLobbyProtocol.DecodeResult(p.Payload);
+   }
+   var auth=await Round(NewCharacterLobbyOperation.Authenticate);
+   if(scenario=="wrong-credential"){Check(!auth.Accepted&&await serving is null,"actual_directory_rejects_wrong_credential");continue;}
+   Check(auth.Accepted&&auth.Listing?.Rows.Length==0,"actual18_directory_authenticated");session=auth.SessionId;id=auth.Listing!.DirectoryId;revision=auth.Listing.Revision;
+   var created=await Round(NewCharacterLobbyOperation.ConfirmCreate);Check(created.Accepted&&created.Creation?.State=="Committed","actual18_fresh_character_created_over_tls");
+   var listing=await Round(NewCharacterLobbyOperation.List);Check(listing.Accepted&&listing.Listing!.Rows.Length==1,"actual18_character_listed");revision=listing.Listing!.Revision;
+   var selectedReply=await Round(NewCharacterLobbyOperation.Select,listing.Listing.Rows[0].SlotId);using var selection=await serving;
+   Check(selectedReply.Accepted&&selection is not null&&selection.Game.WorldSave.Aggregate.IsCombinedGuideRebindProfile,"actual18_selected_independent_factory");
+   var world=selection!.Game.WorldSave;var original=world.Aggregate.ReadCommittedBytes();
+   Check(world.OwnerLease is null,"selection_alone_not_store_authorization");
+
+   if(scenario=="level-both-flags"){
+    var acceptingBoth=RebindUnifiedFrameRoute.AcceptAsync(stream,selection,catalog,population,binding,new Clock(),stop.Token,enableNpcCandidates:true,enableLevel:true);
+    await FrameCodec.WriteAsync(peer,NewRebindUnifiedProtocol.LevelJoin,NewRebindUnifiedProtocol.Encode(new(1,NewRebindUnifiedProtocol.LevelMode,RebindUnifiedFrameRoute.LevelIdentity(binding),selection.Authorization.Result.SelectionId)),stop.Token);
+    bool exact=false;try{using var unexpected=await acceptingBoth;}catch(InvalidOperationException e)when(e.Message=="unified_level_npc_combination_unsupported"){exact=true;}
+    Check(exact,"both_flags_rejected_by_exact_server_contract");
+    var response=await FrameCodec.ReadAsync(peer,stop.Token);Check(response is null,"both_flags_emit_no_ready_before_stream_retirement");
+    Check(world.OwnerLease is null,"both_flags_never_bind_map_owner");
+    using var cold=factory.Open(Path.Combine(parent,scenario,"characters",listing.Listing.Rows[0].SlotId),factory.CreatePolicy("任务角色",3));
+    Check(cold.WorldSave.Aggregate.ReadCommittedBytes().SequenceEqual(original),"both_flags_preserve_exact_cold_root");cold.WorldSave.Aggregate.VerifyHistoryBytes();
+   }else if(scenario=="level-earned"){
+
+    var result=await RebindLevelEarnedChecks.Run(stream,peer,selection,catalog,population,binding);checks+=result.Checks;
+    using var cold=factory.Open(Path.Combine(parent,scenario,"characters",listing.Listing.Rows[0].SlotId),factory.CreatePolicy("任务角色",3));
+    Check(cold.WorldSave.Aggregate.ReadCommittedBytes().SequenceEqual(result.Bytes),"earned_level_exact_cold_root");cold.WorldSave.Aggregate.VerifyHistoryBytes();Check(cold.WorldSave.Aggregate.Read().DerivedLevel==3&&cold.WorldSave.Aggregate.Read().SpentExperience==30,"earned_level_cold_source_cost_history");
+   }else{
+    var result=await RebindUnifiedChecks.Run(stream,peer,selection,catalog,population,binding,true,scenario=="level-bad-nonce");checks+=result.Checks;
+    using var cold=factory.Open(Path.Combine(parent,scenario,"characters",listing.Listing.Rows[0].SlotId),factory.CreatePolicy("任务角色",3));Check(cold.WorldSave.Aggregate.ReadCommittedBytes().SequenceEqual(result.Bytes),"unified_retirement_preserves_exact_cold_root");
+   }
+   Console.WriteLine($"PASS TOTAL {checks} MAIN_LEVEL_UNION {scenario}");
+
+}}}

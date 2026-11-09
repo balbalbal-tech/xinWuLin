@@ -1,0 +1,11 @@
+# Retire the first pending readonly task display
+
+This covers a different state from the previous entry-exit fix: the first ShowAsync is pending and Current has never existed. The899da8b6e entry only dismissed a non-null Current, so entry exit left the display generation active. A late successful reply restored Current, and a late failed reply could publish an obsolete ReadError.
+
+The readonly adapter now exposes an internal presentation-retirement method that increments only its display generation and clears Current. Existing Dismiss retains its exact-reference guard and delegates to that same behavior. Latest registered entry exit invokes the method even without a snapshot. It neither cancels nor disposes the in-flight read/connection, changes authority, writes saves, changes Pending or registers Main. The weak latest-entry ownership check remains intact.
+
+Real Godot4.6.3 Mono native entry/form lifecycle, with a controlled pending source. Exact899da8b6e entry source renamed only provides the old comparison.14 checks passed: unbound exit, true initial Current=null pending state, old/fixed late-success comparison, read completion without cancellation/duplication, legal reopen, already displayed exit, newer-owner preservation, obsolete failure silence, and ordinary foreign-snapshot Dismiss refusal. This is not a TLS regression or full Client acceptance.
+
+Original stage04 and assets reused. Previous Probe/project/final manifest retained as .saved files with hashes under before-initial-read-exit-20261109. Original server/native logs and asset/assembly hashes remain unchanged; all compiled sources verified after run. Existing dependency DLLs are not independently re-audited. Original runtime.lock,120s/1024MiB group/768MiB process guard and2.25GiB preparation gate preserved. Exit0,14 checks,5.77s, peak402396/350984KiB, no bounded failure,0 build warnings/errors. Final free2772541440B. No new assets/Store roots or old evidence deletion; reused outputs remain within coordinated8MiB increment.
+
+Reproduce preparation using tests/RebindTaskInitialReadExitNative/prepare.py STAGE, then original bounded guard around tests/RebindTaskExitNative/run.sh REPO STAGE OUTPUT under the shared lock. Snapshot name must be fresh. The old TLS server is not launched.

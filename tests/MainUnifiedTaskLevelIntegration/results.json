@@ -1,0 +1,575 @@
+{
+  "scope": "real-source console TLS union; not full Host, Client, scene or deployment",
+  "input_heads": [
+    "609119141d160f12377fe5c0af3a1a541323502f",
+    "6bd4ee5272d86e8678cbca52c8ac1b119889c00c"
+  ],
+  "successes": [
+    {
+      "mode": "legacy-r5",
+      "assertions": 7,
+      "reported_totals": [
+        "PASS TOTAL 7 NPC_CANDIDATES legacy"
+      ],
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 10.29,
+        "peak_group_rss_kib": 523088,
+        "peak_process_rss_kib": 521124,
+        "command": [
+          "bash",
+          "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/task-union-test/run-r4.sh",
+          "legacy",
+          "legacy-r5"
+        ]
+      },
+      "disk": {
+        "free_before": 2557304832,
+        "minimum_free": 2556612608,
+        "peak_output_bytes": 4681728,
+        "peak_tmp_bytes": 0,
+        "peak_total_bytes": 4681728,
+        "limits": {
+          "preflight": 2415919104,
+          "disk_stop": 2281701376,
+          "total_output": 16777216,
+          "build_logs": 16777216,
+          "tmp": 16777216
+        },
+        "exit": 0,
+        "free_after": 2556608512,
+        "final_sizes": [
+          4685824,
+          0
+        ]
+      },
+      "log_sha256": "e9a1363a481c5c54fae825b1006563d7ad0a2038955cb0f3583970b4b67cadc9"
+    },
+    {
+      "mode": "enabled",
+      "assertions": 20,
+      "reported_totals": [
+        "PASS TOTAL 20 NPC_CANDIDATES enabled"
+      ],
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 7.03,
+        "peak_group_rss_kib": 529996,
+        "peak_process_rss_kib": 528032,
+        "command": [
+          "bash",
+          "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/task-union-test/run-r4.sh",
+          "enabled",
+          "enabled"
+        ]
+      },
+      "disk": {
+        "free_before": 2556604416,
+        "minimum_free": 2556317696,
+        "peak_output_bytes": 4952064,
+        "peak_tmp_bytes": 0,
+        "peak_total_bytes": 4952064,
+        "limits": {
+          "preflight": 2415919104,
+          "disk_stop": 2281701376,
+          "total_output": 16777216,
+          "build_logs": 16777216,
+          "tmp": 16777216
+        },
+        "exit": 0,
+        "free_after": 2556313600,
+        "final_sizes": [
+          4956160,
+          0
+        ]
+      },
+      "log_sha256": "dc6cd4ad9dc95cdec1c0b2e207cbd64edfe678c8dd4370d9b264af8066e42501"
+    },
+    {
+      "mode": "level",
+      "assertions": 65,
+      "reported_totals": [
+        "PASS TOTAL 62 MAIN_LEVEL_UNION level"
+      ],
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 7.53,
+        "peak_group_rss_kib": 574268,
+        "peak_process_rss_kib": 572308,
+        "command": [
+          "bash",
+          "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/task-union-test/run-r4.sh",
+          "level",
+          "level"
+        ]
+      },
+      "disk": {
+        "free_before": 2556309504,
+        "minimum_free": 2556014592,
+        "peak_output_bytes": 5234688,
+        "peak_tmp_bytes": 0,
+        "peak_total_bytes": 5234688,
+        "limits": {
+          "preflight": 2415919104,
+          "disk_stop": 2281701376,
+          "total_output": 16777216,
+          "build_logs": 16777216,
+          "tmp": 16777216
+        },
+        "exit": 0,
+        "free_after": 2556010496,
+        "final_sizes": [
+          5238784,
+          0
+        ]
+      },
+      "log_sha256": "3271f9a56460b0d8f0c4c6ebd44a77cac5ba1a3d62585d65c7d57f6a0e5248a3"
+    },
+    {
+      "mode": "level-bad-nonce",
+      "assertions": 65,
+      "reported_totals": [
+        "PASS TOTAL 62 MAIN_LEVEL_UNION level-bad-nonce"
+      ],
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 7.53,
+        "peak_group_rss_kib": 547460,
+        "peak_process_rss_kib": 545492,
+        "command": [
+          "bash",
+          "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/task-union-test/run-r4.sh",
+          "level-bad-nonce",
+          "level-bad-nonce"
+        ]
+      },
+      "disk": {
+        "free_before": 2556006400,
+        "minimum_free": 2555711488,
+        "peak_output_bytes": 5517312,
+        "peak_tmp_bytes": 0,
+        "peak_total_bytes": 5517312,
+        "limits": {
+          "preflight": 2415919104,
+          "disk_stop": 2281701376,
+          "total_output": 16777216,
+          "build_logs": 16777216,
+          "tmp": 16777216
+        },
+        "exit": 0,
+        "free_after": 2555707392,
+        "final_sizes": [
+          5521408,
+          0
+        ]
+      },
+      "log_sha256": "19fec8ecbbe9c980994c0064a0a0537792f20b72a1c896bae9333fb11b871e2c"
+    },
+    {
+      "mode": "level-earned",
+      "assertions": 49,
+      "reported_totals": [
+        "PASS TOTAL 46 MAIN_LEVEL_UNION level-earned"
+      ],
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 24.08,
+        "peak_group_rss_kib": 555228,
+        "peak_process_rss_kib": 553264,
+        "command": [
+          "bash",
+          "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/task-union-test/run-r4.sh",
+          "level-earned",
+          "level-earned"
+        ]
+      },
+      "disk": {
+        "free_before": 2555703296,
+        "minimum_free": 2554724352,
+        "peak_output_bytes": 6467584,
+        "peak_tmp_bytes": 0,
+        "peak_total_bytes": 6467584,
+        "limits": {
+          "preflight": 2415919104,
+          "disk_stop": 2281701376,
+          "total_output": 16777216,
+          "build_logs": 16777216,
+          "tmp": 16777216
+        },
+        "exit": 0,
+        "free_after": 2554720256,
+        "final_sizes": [
+          6471680,
+          0
+        ]
+      },
+      "log_sha256": "ef107f1bcd5dbfc7645dceab5b21162cfd3d1e773fef70e06f9c94c312e52448"
+    },
+    {
+      "mode": "disabled",
+      "assertions": 4,
+      "reported_totals": [
+        "PASS TOTAL 4 NPC_CANDIDATES disabled"
+      ],
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 6.79,
+        "peak_group_rss_kib": 523660,
+        "peak_process_rss_kib": 521696,
+        "command": [
+          "bash",
+          "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/task-union-test/run-r4.sh",
+          "disabled",
+          "disabled"
+        ]
+      },
+      "disk": {
+        "free_before": 2554716160,
+        "minimum_free": 2554658816,
+        "peak_output_bytes": 6512640,
+        "peak_tmp_bytes": 0,
+        "peak_total_bytes": 6512640,
+        "limits": {
+          "preflight": 2415919104,
+          "disk_stop": 2281701376,
+          "total_output": 16777216,
+          "build_logs": 16777216,
+          "tmp": 16777216
+        },
+        "exit": 0,
+        "free_after": 2554654720,
+        "final_sizes": [
+          6516736,
+          0
+        ]
+      },
+      "log_sha256": "8e18b1b4d15b9c8b384e87319a970f9ae798d7b84bec49fd1eec9f4bfd3064eb"
+    },
+    {
+      "mode": "wrong",
+      "assertions": 4,
+      "reported_totals": [
+        "PASS TOTAL 4 NPC_CANDIDATES wrong"
+      ],
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 7.28,
+        "peak_group_rss_kib": 504480,
+        "peak_process_rss_kib": 502516,
+        "command": [
+          "bash",
+          "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/task-union-test/run-r4.sh",
+          "wrong",
+          "wrong"
+        ]
+      },
+      "disk": {
+        "free_before": 2554650624,
+        "minimum_free": 2554593280,
+        "peak_output_bytes": 6557696,
+        "peak_tmp_bytes": 0,
+        "peak_total_bytes": 6557696,
+        "limits": {
+          "preflight": 2415919104,
+          "disk_stop": 2281701376,
+          "total_output": 16777216,
+          "build_logs": 16777216,
+          "tmp": 16777216
+        },
+        "exit": 0,
+        "free_after": 2554589184,
+        "final_sizes": [
+          6561792,
+          0
+        ]
+      },
+      "log_sha256": "2c9a29234d639267dc38c43e846c63a4e72a54ad700bb3277a7f325c10a82ae7"
+    },
+    {
+      "mode": "bad-epoch",
+      "assertions": 4,
+      "reported_totals": [
+        "PASS TOTAL 4 NPC_CANDIDATES bad-epoch"
+      ],
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 7.27,
+        "peak_group_rss_kib": 548764,
+        "peak_process_rss_kib": 546800,
+        "command": [
+          "bash",
+          "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/task-union-test/run-r4.sh",
+          "bad-epoch",
+          "bad-epoch"
+        ]
+      },
+      "disk": {
+        "free_before": 2554585088,
+        "minimum_free": 2554302464,
+        "peak_output_bytes": 6828032,
+        "peak_tmp_bytes": 0,
+        "peak_total_bytes": 6828032,
+        "limits": {
+          "preflight": 2415919104,
+          "disk_stop": 2281701376,
+          "total_output": 16777216,
+          "build_logs": 16777216,
+          "tmp": 16777216
+        },
+        "exit": 0,
+        "free_after": 2554298368,
+        "final_sizes": [
+          6832128,
+          0
+        ]
+      },
+      "log_sha256": "3b7bc57e0e59f5201d2aaa24148dc616cae966cd221fa705a927419f34367ba5"
+    },
+    {
+      "mode": "missing",
+      "assertions": 4,
+      "reported_totals": [
+        "PASS TOTAL 4 NPC_CANDIDATES missing"
+      ],
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 21.82,
+        "peak_group_rss_kib": 543400,
+        "peak_process_rss_kib": 541436,
+        "command": [
+          "bash",
+          "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/task-union-test/run-r4.sh",
+          "missing",
+          "missing"
+        ]
+      },
+      "disk": {
+        "free_before": 2554294272,
+        "minimum_free": 2554007552,
+        "peak_output_bytes": 7098368,
+        "peak_tmp_bytes": 0,
+        "peak_total_bytes": 7098368,
+        "limits": {
+          "preflight": 2415919104,
+          "disk_stop": 2281701376,
+          "total_output": 16777216,
+          "build_logs": 16777216,
+          "tmp": 16777216
+        },
+        "exit": 0,
+        "free_after": 2554007552,
+        "final_sizes": [
+          7102464,
+          0
+        ]
+      },
+      "log_sha256": "6aadf9b13cadd829e86b24c66e425466472230e4693f0939d73d2066ab61e3d5"
+    },
+    {
+      "mode": "duplicate",
+      "assertions": 4,
+      "reported_totals": [
+        "PASS TOTAL 4 NPC_CANDIDATES duplicate"
+      ],
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 7.02,
+        "peak_group_rss_kib": 548844,
+        "peak_process_rss_kib": 546880,
+        "command": [
+          "bash",
+          "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/task-union-test/run-r4.sh",
+          "duplicate",
+          "duplicate"
+        ]
+      },
+      "disk": {
+        "free_before": 2554003456,
+        "minimum_free": 2553720832,
+        "peak_output_bytes": 7368704,
+        "peak_tmp_bytes": 0,
+        "peak_total_bytes": 7368704,
+        "limits": {
+          "preflight": 2415919104,
+          "disk_stop": 2281701376,
+          "total_output": 16777216,
+          "build_logs": 16777216,
+          "tmp": 16777216
+        },
+        "exit": 0,
+        "free_after": 2553716736,
+        "final_sizes": [
+          7372800,
+          0
+        ]
+      },
+      "log_sha256": "cd2015f771100e4201396d994353d92de1642e9421695ec2dd52037e007b93fe"
+    },
+    {
+      "mode": "unsolicited",
+      "assertions": 4,
+      "reported_totals": [
+        "PASS TOTAL 4 NPC_CANDIDATES unsolicited"
+      ],
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 6.77,
+        "peak_group_rss_kib": 545912,
+        "peak_process_rss_kib": 543948,
+        "command": [
+          "bash",
+          "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/task-union-test/run-r4.sh",
+          "unsolicited",
+          "unsolicited"
+        ]
+      },
+      "disk": {
+        "free_before": 2553712640,
+        "minimum_free": 2553430016,
+        "peak_output_bytes": 7639040,
+        "peak_tmp_bytes": 0,
+        "peak_total_bytes": 7639040,
+        "limits": {
+          "preflight": 2415919104,
+          "disk_stop": 2281701376,
+          "total_output": 16777216,
+          "build_logs": 16777216,
+          "tmp": 16777216
+        },
+        "exit": 0,
+        "free_after": 2553425920,
+        "final_sizes": [
+          7643136,
+          0
+        ]
+      },
+      "log_sha256": "acb40bfa99afa75d1719abadce5e5dbb59423303b961b93e2820d51cb058f800"
+    },
+    {
+      "mode": "level-both-flags",
+      "assertions": 13,
+      "reported_totals": [
+        "PASS TOTAL 10 MAIN_LEVEL_UNION level-both-flags"
+      ],
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 9.53,
+        "peak_group_rss_kib": 507104,
+        "peak_process_rss_kib": 495556,
+        "command": [
+          "bash",
+          "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/task-union-test/run-r6.sh",
+          "level-both-flags",
+          "level-both-flags"
+        ]
+      },
+      "disk": {
+        "free_before": 2553352192,
+        "minimum_free": 2553290752,
+        "peak_output_bytes": 7757824,
+        "peak_tmp_bytes": 0,
+        "peak_total_bytes": 7757824,
+        "limits": {
+          "preflight": 2415919104,
+          "disk_stop": 2281701376,
+          "total_output": 16777216,
+          "build_logs": 16777216,
+          "tmp": 16777216
+        },
+        "exit": 0,
+        "free_after": 2553290752,
+        "final_sizes": [
+          7757824,
+          0
+        ]
+      },
+      "log_sha256": "b5f9e05c5bd0d1f958015ec04b79949da1a741485d2ec5d0af8bb60825768a47"
+    }
+  ],
+  "failed_setup_attempts": [
+    {
+      "attempt": "legacy",
+      "reason": "dotnet run did not follow relocated output",
+      "guard": {
+        "exit": 1,
+        "bounded_failure": null,
+        "elapsed_seconds": 10.05,
+        "peak_group_rss_kib": 554616,
+        "peak_process_rss_kib": 353248,
+        "command": [
+          "bash",
+          "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/task-union-test/run.sh",
+          "legacy"
+        ]
+      },
+      "log_sha256": "2ccf9656b49329471c24b0bd8f171b86766ed7199db1fba0e1d211b133303cef"
+    },
+    {
+      "attempt": "legacy-r2",
+      "reason": "Private=false omitted runtime dependency declarations",
+      "guard": {
+        "exit": 134,
+        "bounded_failure": null,
+        "elapsed_seconds": 2.01,
+        "peak_group_rss_kib": 158264,
+        "peak_process_rss_kib": 156308,
+        "command": [
+          "bash",
+          "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/task-union-test/run-r2.sh",
+          "legacy"
+        ]
+      },
+      "log_sha256": "9b05e4c9db7440c671afb0c33398f711b3b5957ba4917e23aaafd555c2cdbf12"
+    },
+    {
+      "attempt": "legacy-r3",
+      "reason": "external Host deps loaded a Store differing from this build; strict identity assertion stopped before scenario, failing location was not printed",
+      "guard": {
+        "exit": 134,
+        "bounded_failure": null,
+        "elapsed_seconds": 2.01,
+        "peak_group_rss_kib": 150844,
+        "peak_process_rss_kib": 148884,
+        "command": [
+          "bash",
+          "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/task-union-test/run-r3.sh",
+          "legacy"
+        ]
+      },
+      "log_sha256": "eec51748087b161525ace440f219b92933ca8457d99a18b7a11dd625a6977650"
+    },
+    {
+      "attempt": "legacy-r4",
+      "reason": "wildcard explicit Private=false still overrode the default",
+      "guard": {
+        "exit": 134,
+        "bounded_failure": null,
+        "elapsed_seconds": 11.8,
+        "peak_group_rss_kib": 520444,
+        "peak_process_rss_kib": 343888,
+        "command": [
+          "bash",
+          "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/task-union-test/run-r4.sh",
+          "legacy",
+          "legacy-r4"
+        ]
+      },
+      "log_sha256": "1ecca636d7c8da5f927893cc567de63662ea33f5740f1a91a2b998fba05d2bf7"
+    }
+  ],
+  "assertions_total": 243,
+  "test_source_change": "First eleven modes use LevelFixture.cs before added level-both-flags branch. Last mode uses final fixture; original branches unchanged. Production unchanged across all twelve.",
+  "historical_fixture_sha256": "20772228b054ff016dd0cea9f2a73915a8152e6b89b78442b7237399ae8d801f"
+}

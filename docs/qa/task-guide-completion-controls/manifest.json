@@ -1,0 +1,25 @@
+{
+  "base": "0f768e7fcde8dbeba7c79655ab487274ec11ab1c",
+  "checks": 237,
+  "dependency_dlls_verified": 86,
+  "sources": {
+    "client/Business/NewRebindGuideCompletionController.cs": "8a93a8d2c51a44500a3c3c7b4a9b930c57ce7806b93d88411e37822fc9f309aa",
+    "client/Business/NewRebindUnifiedSelectedClient.cs": "d89cca52c09f872432d21666896da2c911f114ca8d8808896c99c0843e9658c5",
+    "tests/RebindUnifiedPresentation/Program.cs": "e9cbb424daa8e39c20e9bc6f00e1e6fa992b5768a921a0fb018ecf266fba30aa",
+    "tests/RebindUnifiedPresentation/Test.csproj": "da48cbe165d6b29e35174827519811b078cdb2a3df303b8c5847630983ddabbe",
+    "tests/qa/active-click-current/run_bounded.py": "30bdf1313d7f0460100a000e0bde6880e315e80e3573aa6a571aa0684f614139",
+    "docs/qa/task-guide-unified-ui-exchange/run.sh": "3b457c9f9210c37d5a8dff670fb3afd5bdb0b40b0df4b037077542e94c273c0e"
+  },
+  "runtime": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 50.41,
+    "peak_group_rss_kib": 767388,
+    "peak_process_rss_kib": 586276,
+    "command": [
+      "bash",
+      "docs/qa/task-guide-unified-ui-exchange/run.sh",
+      "/workspace/scratch/82170c2f696a/task-guide-completion-controls-run-20261108"
+    ]
+  }
+}

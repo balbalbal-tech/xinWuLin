@@ -1,0 +1,27 @@
+{
+  "base": "b61a70d04",
+  "checks": 182,
+  "dependency_dlls_verified": 86,
+  "sources": {
+    "client/Business/NewRebindGuideDialogueController.cs": "e440dfa9f25bc92fd2fef01a4e396ac3e04d4968cb7d385475c41213aa071888",
+    "client/Business/NewRebindGuideSelectedClient.cs": "bc4b811c0c5374a06d81463e054070e760be3243e522848d89da1f2a0a0f8b3d",
+    "client/Business/NewRebindTaskFormAdapter.cs": "9420965baa24ee4f86fcf9e79877882858013b2f68b5605ac24134bdb0bdab0c",
+    "client/Business/NewRebindTaskSessionLifetime.cs": "da81e4e6c88437538ff3b13673ddd3e57bae49efc9fa64be46208c7e29fa2459",
+    "client/Business/NewRebindUnifiedSelectedClient.cs": "116c0e44906a89653dab5148a33b965857758a660b2c06f924f8bf1a29d78c37",
+    "tests/RebindUnifiedPresentation/Program.cs": "ffb2310bb71ea0d1b3f825c951e091f9f9803730d90adad7d8b3d960edf950de",
+    "tests/RebindUnifiedPresentation/Test.csproj": "25a1dbef432cf6b5878dbe58337185c10da484b4f426d645f0c21aa3b153eefa",
+    "tests/qa/active-click-current/run_bounded.py": "30bdf1313d7f0460100a000e0bde6880e315e80e3573aa6a571aa0684f614139"
+  },
+  "runtime": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 47.89,
+    "peak_group_rss_kib": 709292,
+    "peak_process_rss_kib": 547756,
+    "command": [
+      "bash",
+      "docs/qa/task-guide-unified-ui-exchange/run.sh",
+      "/workspace/scratch/82170c2f696a/task-gameplay-recovery-20261108/presentation-guarded-run"
+    ]
+  }
+}

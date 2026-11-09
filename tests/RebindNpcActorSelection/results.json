@@ -1,0 +1,87 @@
+{
+  "base": "f10627e1541555d95cacb5d5ad5ec6de0f1cfbf7",
+  "final_checks": 68,
+  "prior_checks": [
+    48,
+    64,
+    66
+  ],
+  "sources": {
+    "tests/ActorViewThinBaseline/NpcPickProbe.cs": "55ac642e5886baf3e2fc1858c98597f5b02a2dcbf913488c3c2f7721dbef9964",
+    "tests/ActorViewThinBaseline/Probe.cs": "91d1a2a5fb93f15b743f57c82dec36db5c6513713692f03979d979e1c063b940",
+    "tests/ActorViewThinBaseline/ActorViewThinBaseline.csproj": "27117f3be370dd63307d1633bd30edc2f44c3273ac3c3e324ff82470eefde0a8",
+    "tests/ActorViewThinBaseline/prepare.py": "8610b459c695841d0918f100a679dfcfbb051b4d72335a73eaf9cf2e37134e45",
+    "tests/ActorViewThinBaseline/source-pins.json": "f9dd5990279830be6e18b21c94b0f496cef9c42407d8e6507d1f3ff25a073ce8",
+    "/workspace/scratch/82170c2f696a/npc-journal-selection-20261108/client/Business/NewRebindNpcActorSelection.cs": "6b76e1fa2ae04654135ae05b0cae68a59a4713d2125b1a51fe4d4634ad179134"
+  },
+  "outputs": {
+    "tests/ActorViewThinBaseline/.godot/mono/temp/bin/Release/GodotSharp.dll": "2142e62894176d7340f50581f8b2fe84e36ae64e1a85f1b2bd7737a7e8a5c8ba",
+    "tests/ActorViewThinBaseline/.godot/mono/temp/bin/Release/ActorViewThinBaseline.deps.json": "a1fd3024e7241b802b231ff66c085949980664f51957f204a0c2ffab32dbfac6",
+    "tests/ActorViewThinBaseline/.godot/mono/temp/bin/Release/Jianxia2.Shared.dll": "54630b5a0956a557c4bbe8e2e8e3d4b25d1b442071a5ea7222a380bf7368c13f",
+    "tests/ActorViewThinBaseline/.godot/mono/temp/bin/Release/MobileAttributeProtocol.dll": "e2226513e95676c07a9feae926a65afd2aeda268051eff9054c165499bba8230",
+    "tests/ActorViewThinBaseline/.godot/mono/temp/bin/Release/MobileWorldProtocol.dll": "c02ed4ba62b90d5afcd3db48bc3960124aefce91cd51e013aa484d649a444855",
+    "tests/ActorViewThinBaseline/.godot/mono/temp/bin/Release/ActorViewThinBaseline.runtimeconfig.json": "4b4546da4fd9175f86782c08db3492baf602ca67a2a6afe53e20a0d47222ab4f",
+    "tests/ActorViewThinBaseline/.godot/mono/temp/bin/Release/ActorViewThinBaseline.dll": "00fee5fe33e4361524e2055b61c948413f7ab64931b2821b7ab7bafeda466531",
+    "tests/ActorViewThinBaseline/.godot/mono/temp/bin/Release/ActorViewThinBaseline.pdb": "0b3a98e37ea4db5154a28dc5c4ed420cdd5893b968c1fd2506032ef3db73f73c"
+  },
+  "logs": {
+    "actor-01.log": "9350c0ef751aab05ec2ee03877521a4bde4cb6472323428bda3f52c5ffabbfba",
+    "actor-02.log": "e9ea1c8bc6bb48557a286c52292086cdb6ba405aeb87f95e981c918020fed34e",
+    "actor-03.log": "b43c399b96d95c25860dd1e1a8f225f6d3f5c57dc6441f0da10cf844cd028afd",
+    "actor-04.log": "a65482b373eebc6d5b101130b025585d24963fb6256d255b61c5c3ccdef33379"
+  },
+  "guards": {
+    "actor-01.log": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 9.05,
+      "peak_group_rss_kib": 645592,
+      "peak_process_rss_kib": 494820,
+      "command": [
+        "bash",
+        "-c",
+        "set -e; dotnet build tests/ActorViewThinBaseline/ActorViewThinBaseline.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/ActorViewThinBaseline/NuGet.Config -v:q; export NPC_PICK_PROBE=1 XDG_DATA_HOME=\"$PWD/tests/ActorViewThinBaseline/user-data\" XDG_CONFIG_HOME=\"$PWD/tests/ActorViewThinBaseline/user-config\" XDG_CACHE_HOME=\"$PWD/tests/ActorViewThinBaseline/user-cache\"; \"$GODOT_MONO\" --headless --path tests/ActorViewThinBaseline --quit-after 120"
+      ]
+    },
+    "actor-02.log": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 8.29,
+      "peak_group_rss_kib": 660176,
+      "peak_process_rss_kib": 511180,
+      "command": [
+        "bash",
+        "-c",
+        "set -e; dotnet build tests/ActorViewThinBaseline/ActorViewThinBaseline.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/ActorViewThinBaseline/NuGet.Config -v:q; export NPC_PICK_PROBE=1 XDG_DATA_HOME=\"$PWD/tests/ActorViewThinBaseline/user-data\" XDG_CONFIG_HOME=\"$PWD/tests/ActorViewThinBaseline/user-config\" XDG_CACHE_HOME=\"$PWD/tests/ActorViewThinBaseline/user-cache\"; \"$GODOT_MONO\" --headless --path tests/ActorViewThinBaseline --quit-after 120"
+      ]
+    },
+    "actor-03.log": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 8.03,
+      "peak_group_rss_kib": 641940,
+      "peak_process_rss_kib": 492632,
+      "command": [
+        "bash",
+        "-c",
+        "set -e; dotnet build tests/ActorViewThinBaseline/ActorViewThinBaseline.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/ActorViewThinBaseline/NuGet.Config -v:q; export NPC_PICK_PROBE=1 XDG_DATA_HOME=\"$PWD/tests/ActorViewThinBaseline/user-data\" XDG_CONFIG_HOME=\"$PWD/tests/ActorViewThinBaseline/user-config\" XDG_CACHE_HOME=\"$PWD/tests/ActorViewThinBaseline/user-cache\"; \"$GODOT_MONO\" --headless --path tests/ActorViewThinBaseline --quit-after 120"
+      ]
+    },
+    "actor-04.log": {
+      "exit": 0,
+      "bounded_failure": null,
+      "elapsed_seconds": 8.55,
+      "peak_group_rss_kib": 653948,
+      "peak_process_rss_kib": 494668,
+      "command": [
+        "python",
+        "tests/WindupRemainingBar/budget_run.py",
+        "bash",
+        "-c",
+        "set -e; dotnet build tests/ActorViewThinBaseline/ActorViewThinBaseline.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/ActorViewThinBaseline/NuGet.Config -v:q; export NPC_PICK_PROBE=1 XDG_DATA_HOME=\"$PWD/tests/ActorViewThinBaseline/user-data\" XDG_CONFIG_HOME=\"$PWD/tests/ActorViewThinBaseline/user-config\" XDG_CACHE_HOME=\"$PWD/tests/ActorViewThinBaseline/user-cache\"; \"$GODOT_MONO\" --headless --path tests/ActorViewThinBaseline --quit-after 120"
+      ]
+    }
+  },
+  "conservative_prior_bar_baseline_growth_bytes": 373940,
+  "scope": "Real Actor models, CPU-skinned AABB, Camera3D, production adapter and SubViewport.PushInput. Opaque fixture row references, not real root/TLS authority; no pixels."
+}

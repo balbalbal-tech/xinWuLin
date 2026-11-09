@@ -1,0 +1,35 @@
+PASS 1 strong baseline retains all 512 ended request snapshots
+PASS 2 weak implementation releases all 512 ended request snapshots
+PASS 3 False record same-value clone is value equal but distinct
+PASS 4 False issued exact request pending
+PASS 5 False equal clone retains never-issued semantics
+PASS 6 False foreign owner retains never-issued semantics
+PASS 7 False completed reference is settled
+PASS 8 False equal clone still not-issued after completion
+PASS 9 False/False pending async retains request after dismissal
+PASS 10 finish/False exact request settled after success or caught failure
+PASS 11 False/False finished historical request retention
+PASS 12 False/True pending async retains request after dismissal
+PASS 13 finish/True exact request settled after success or caught failure
+PASS 14 False/True finished historical request retention
+PASS 15 False existing Changed reentry admits two independent pending reads
+PASS 16 False both exact issued references remain unresolved
+PASS 17 False finishing nested read does not settle outer
+PASS 18 False failed outer read settles only its own remaining reference
+PASS 19 True record same-value clone is value equal but distinct
+PASS 20 True issued exact request pending
+PASS 21 True equal clone retains never-issued semantics
+PASS 22 True foreign owner retains never-issued semantics
+PASS 23 True completed reference is settled
+PASS 24 True equal clone still not-issued after completion
+PASS 25 True/False pending async retains request after dismissal
+PASS 26 finish/False exact request settled after success or caught failure
+PASS 27 True/False finished historical request retention
+PASS 28 True/True pending async retains request after dismissal
+PASS 29 finish/True exact request settled after success or caught failure
+PASS 30 True/True finished historical request retention
+PASS 31 True existing Changed reentry admits two independent pending reads
+PASS 32 True both exact issued references remain unresolved
+PASS 33 True finishing nested read does not settle outer
+PASS 34 True failed outer read settles only its own remaining reference
+PASS TOTAL 34 WEAK_TASK_READ_RETENTION_NO_NETWORK_OR_SAVES

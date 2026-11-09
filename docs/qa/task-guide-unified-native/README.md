@@ -1,0 +1,9 @@
+# Original controls on the unified task/movement connection
+
+This fixture compiles the actual original DialogueForm and TaskForm source closure against the unified presentation exchange. It derives the real encrypted directory-selection and three-guide movement fixture, not a mock exchange. Preparation retains real1207,70XP/manual level3 and original1267 acceptance before cold reopening.
+
+The same unified receiver explicitly restores Active1267, mounts the original read form, invalidates stale UI after movement, and drives original1268/1269 pages and separate acceptance through native mouse input. It dismisses a live original dialogue via actual Cancel, frees and recreates the detached view, and confirms the connection remains usable. Duplicate page input is rejected. Visits/submissions remain explicit packet calls in the fixture; this does not claim native visit/submit controls or default production entry. All three payouts and cold exact-root/history assertions remain in the base fixture.
+
+Generate a fresh stage with `python3 tests/RebindUnifiedPresentationNative/prepare.py <fresh-stage> <verified-client-assets>`. Run the existing `tests/RebindDialogueLifetimeNative/run.sh <repo> <stage> <formal-host-dlls> <maps>` under the unchanged shared runtime lock and120-second/1024MiB group/768MiB process guard. Do not reuse a populated save stage or change the resource limits. The generated manifest pins fixture and production presentation sources. This is headless native input validation, not visual acceptance of the full Client/Host.
+
+Validation: actual native unified fixture passed the checks recorded in runtime.log, exit0,60.67seconds,783808KiB peak group/781888KiB process. Build: zero warnings/errors. Shared lock and unchanged120s/1024MiB/768MiB guard; no guard trigger. No production implementation or rule change was required after the preceding exchange integration.

@@ -1,0 +1,19 @@
+// Negative-only after the actual server has executed its acceptance transaction.
+sealed class AcceptFaultTls(Stream stream,string scenario):SslStream(stream,false)
+{
+ internal NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.ReadySnapshot? Before;
+ public override async ValueTask WriteAsync(ReadOnlyMemory<byte> bytes,CancellationToken stop=default)
+ {
+  ushort opcode=System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(bytes.Span[2..]);
+  if(opcode==NewRebindGuideProtocol.ReplyOpcode)
+  {
+   var reply=NewRebindGuideProtocol.DecodeReply(bytes.Span[4..]);
+   if(reply.Code==NewRebindGuideCode.Applied)
+   {
+    reply=scenario switch{"unknown"=>reply with{Code=NewRebindGuideCode.OutcomeUnknown,StoreRevision=-1,RootSha256=""},"bad-applied"=>reply with{StoreRevision=Before!.StoreRevision,RootSha256=Before.RootSha256},_=>reply};
+    bytes=FrameCodec.Encode(opcode,NewRebindGuideProtocol.EncodeReply(reply));
+   }
+  }
+  await base.WriteAsync(bytes,stop);
+ }
+}

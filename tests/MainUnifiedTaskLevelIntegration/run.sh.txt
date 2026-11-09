@@ -1,0 +1,24 @@
+#!/bin/bash
+set -euo pipefail
+source /workspace/scratch/82170c2f696a/cloud-toolchain-20261108/env.sh
+stage=/workspace/scratch/82170c2f696a/main-integration-validation-20261109/task-union-test
+repo=/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108
+mode="$1"; fresh="$stage/fresh-${2:-$mode}"
+[[ ! -e "$fresh" && ! -L "$fresh" ]]
+cd "$repo"
+case "$mode" in
+ legacy|enabled|disabled|wrong|bad-epoch|missing|duplicate|unsolicited) export NPC_CASE="$mode"; unset UNION_CASE;;
+ level|level-bad-nonce|level-earned|level-both-flags) export UNION_CASE="$mode"; unset NPC_CASE;;
+ *) exit 2;;
+esac
+python - "$stage" <<'PY'
+from pathlib import Path
+import json,sys,hashlib,shutil
+s=Path(sys.argv[1]);m=json.loads((s/'manifest-before.json').read_text());assert shutil.disk_usage(s).free>=2415919104
+for group in ['sources','host_dependencies','project_inputs','project_resources']:
+ for p,h in m[group].items():assert hashlib.sha256(Path(p).read_bytes()).hexdigest()==h,p
+assert hashlib.sha256((s/'Test.csproj').read_bytes()).hexdigest()==m['project_sha256']
+assert hashlib.sha256((s/'OutPaths.props').read_bytes()).hexdigest()==m['output_props_sha256']
+PY
+dotnet build -p:DirectoryBuildPropsPath="$stage/OutPaths.props" "$stage/Test.csproj" -p:HostAssemblyDirectory=/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0 -p:UseSharedCompilation=false -p:BuildInParallel=false
+dotnet "$stage/build/Test/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll" "$repo" "$fresh" "$repo/client/assets/maps"
