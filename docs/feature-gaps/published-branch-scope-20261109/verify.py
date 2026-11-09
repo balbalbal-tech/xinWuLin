@@ -1,0 +1,19 @@
+import subprocess,json,hashlib,pathlib
+base='b40e2c87871573553ad2340f415fc12a3b67d7a2'
+rows=[
+('710af630ef354a3cf90cfd9ee37242e4e6072072','docs/ordinary-nearest-attack-20261109/README.md',['72','No full Client']),
+('6bd2c643ffd129f141282c73828f7c845f9f2fbf','tests/CombinedBagExpiryText/evidence/cancel-faults/complete.txt',['PASS 71','synthetic FrameCodec peer']),
+('6bd2c643ffd129f141282c73828f7c845f9f2fbf','shared/New_CombinedEquipmentProtocol.cs',['schema16','NEW-combined-owned-claim-movement-v2']),
+('8885cb585e16e6a44ad6cdadb852bd7079e3c3bd','docs/qa/task-weak-retention-tls-20261109/README.md',['389','32','not a complete production Main/Host']),
+('8885cb585e16e6a44ad6cdadb852bd7079e3c3bd','client/Business/NewRebindTaskFormAdapter.cs',['Optional readonly','action!=NewSourceTaskFormAction.Inspect','client.ReadTasksAsync']),
+('04dcee46a1468c85658895cf72e5bfc07b9a8f5a','tests/WorldMapInitialCoordinateDraft/README.md',['7,283','173','1,730','not new native UI acceptance'])]
+out=[]
+for c,p,need in rows:
+ r=subprocess.run(['git','merge-base','--is-ancestor',c,base]);assert r.returncode==1
+ b=subprocess.check_output(['git','show',f'{c}:{p}']);s=b.decode()
+ assert all(x in s for x in need),(c,p)
+ out.append(dict(commit=c,path=p,sha256=hashlib.sha256(b).hexdigest(),not_ancestor_of_main=True))
+assert subprocess.check_output(['git','rev-parse','04dcee46a^'],text=True).strip()=='cbef6ded540fee3389c7535366e840a1d311444d'
+result=dict(status='PASS',main=base,scope='Fixed Git blobs and ancestry only; no historical tests rerun',sources=out)
+pathlib.Path(__file__).with_name('validation.json').write_text(json.dumps(result,indent=2)+'\n')
+print('PASS: six fixed source/evidence blobs; four branches outside main; exact old UI parent')

@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "main": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+  "scope": "Fixed Git blobs and ancestry only; no historical tests rerun",
+  "sources": [
+    {
+      "commit": "710af630ef354a3cf90cfd9ee37242e4e6072072",
+      "path": "docs/ordinary-nearest-attack-20261109/README.md",
+      "sha256": "189c8d71166831f5149b07fab039b3dc04f049f6be145020820a4c336801483f",
+      "not_ancestor_of_main": true
+    },
+    {
+      "commit": "6bd2c643ffd129f141282c73828f7c845f9f2fbf",
+      "path": "tests/CombinedBagExpiryText/evidence/cancel-faults/complete.txt",
+      "sha256": "5da887b6a924bf1e4d0c2af8e96b75d192e792932094f890a399a8bb97075750",
+      "not_ancestor_of_main": true
+    },
+    {
+      "commit": "6bd2c643ffd129f141282c73828f7c845f9f2fbf",
+      "path": "shared/New_CombinedEquipmentProtocol.cs",
+      "sha256": "65cebda94fe3a9acabd793c03bc88cd6c242fd303f4b93984e5bcfa5e59bc1ab",
+      "not_ancestor_of_main": true
+    },
+    {
+      "commit": "8885cb585e16e6a44ad6cdadb852bd7079e3c3bd",
+      "path": "docs/qa/task-weak-retention-tls-20261109/README.md",
+      "sha256": "00687f42f35610a00f01f01e7e38bfa5ba295a3b52a8a05459b7626777c63088",
+      "not_ancestor_of_main": true
+    },
+    {
+      "commit": "8885cb585e16e6a44ad6cdadb852bd7079e3c3bd",
+      "path": "client/Business/NewRebindTaskFormAdapter.cs",
+      "sha256": "622c96e0d8c9de9f918f8f79a77b39e4bddb5fa5cdedb4d4282e2687eb6605b3",
+      "not_ancestor_of_main": true
+    },
+    {
+      "commit": "04dcee46a1468c85658895cf72e5bfc07b9a8f5a",
+      "path": "tests/WorldMapInitialCoordinateDraft/README.md",
+      "sha256": "c0f0c8e76f0a98a94fd69e5f1b34c4a0d3e9c670a51bc42c45b86d7199f8a1bd",
+      "not_ancestor_of_main": true
+    }
+  ]
+}
