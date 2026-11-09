@@ -2,12 +2,12 @@ using Jianxia2.Client.Business;
 namespace Jianxia2.Client.UI;
 internal sealed partial class NewRebindGuideDialogueView
 {
- NewRebindTaskSessionLifetime? lifetime;
- internal void Bind(NewRebindTaskSessionLifetime session)
+ NewRebindTaskSessionLifetime? lifetime;Func<bool>? presentationCurrent;
+ internal void Bind(NewRebindTaskSessionLifetime session,Func<bool>? current=null)
  {
   var owner=session.PresentationDialogue;
   if(controller is{} previous&&!ReferenceEquals(previous,owner)){if(lifetime is{} prior)prior.Dispose();else previous.Dispose();}
-  Retire();lifetime=session;controller=owner;Refresh();
+  Retire();lifetime=session;controller=owner;presentationCurrent=current;Refresh();
  }
  Task<bool> ConfirmBoundAsync(NewRebindDialogueDisplay display)=>lifetime is{} session
   ?session.ConfirmDialogueAsync(display,CancellationToken.None)

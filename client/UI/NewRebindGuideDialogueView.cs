@@ -11,6 +11,14 @@ internal sealed partial class NewRebindGuideDialogueView:Control
  internal void Bind(NewRebindGuideDialogueController owner){if(controller is{} previous&&!ReferenceEquals(previous,owner))previous.Dispose();Retire();controller=owner;Refresh();}
  void Refresh()
  {
+  // A previous view can remain bound after its panel closes. Retire that
+  // exact presentation when its intent expires, without disposing the session
+  // or discarding an already-issued authoritative Begin acknowledgement.
+  if(presentationCurrent is{} currentIntent)
+  {
+   bool valid;try{valid=currentIntent();}catch{valid=false;}
+   if(!valid){Retire();return;}
+  }
   var next=controller?.Current;if(ReferenceEquals(next,shown))return;
   // Waiting retains the exact frame but disables the consumed control. The next
   // actionable page still replaces its button and captured generation.
@@ -34,7 +42,7 @@ internal sealed partial class NewRebindGuideDialogueView:Control
  }
  internal async void Close(){try{await DismissAsync(CancellationToken.None);}catch{/* Unknown transport retires; never retry. */}}
  void RetirePanel(){generation++;shown=null;confirm=null;caption=null;MouseFilter=MouseFilterEnum.Ignore;foreach(var child in GetChildren().OfType<SourcePrefabView>().ToArray()){child.Hide();RemoveChild(child);child.QueueFree();}}
- void Retire(){RetirePanel();controller=null;lifetime=null;}
+ void Retire(){RetirePanel();controller=null;lifetime=null;presentationCurrent=null;}
  public override void _Process(double delta)=>Refresh();
  public override void _UnhandledKeyInput(InputEvent input){if(IsOpen&&input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape}){Close();GetViewport().SetInputAsHandled();}}
  public override void _Notification(int what){if(what==NotificationApplicationFocusOut&&IsOpen)Close();}

@@ -26,7 +26,7 @@ internal sealed partial class NewRebindQueuedSessionRoot
    bool opened=await begin(session,Current);
    if(!opened||!Current())return false;
    if(guideView is null||!GodotObject.IsInstanceValid(guideView)){guideView=new(){Name="NewRebindQueuedGuideDialogue"};AddChild(guideView);}
-   guideView.Bind(session);return true;
+   guideView.Bind(session,Current);return true;
   }
   catch(Exception error){Failure??=error;Retire();throw;}
   finally{guideOpening=false;}

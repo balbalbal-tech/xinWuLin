@@ -1,0 +1,13 @@
+#!/bin/bash
+set -euo pipefail
+R=/workspace/scratch/82170c2f696a
+P="$R/main-integration-validation-20261109/late-pages-display-preparation"
+export TMPDIR="$P/tmp"
+mkdir -p "$TMPDIR"
+python - "$P" <<'VERIFY'
+import json,pathlib,hashlib,sys
+m=json.loads((pathlib.Path(sys.argv[1])/'execution-manifest.json').read_text())
+for kind in ['files','references']:
+ for p,h in m[kind].items():assert hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()==h,p
+VERIFY
+bash "$R/xinwulin-clean-clone-20261108/tests/RebindTaskExitNative/run.sh" "$R/xinwulin-clean-clone-20261108" "$R/rebind-task-lifetime-native-stage-04" "$P" "$2-native.log"

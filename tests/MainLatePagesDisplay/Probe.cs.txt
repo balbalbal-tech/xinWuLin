@@ -1,0 +1,66 @@
+using Godot;using Jianxia2.Client.Business;using Jianxia2.Client.UI;using Jianxia2.Shared.ConfiguredWorld;
+using System.Reflection.Metadata;using System.Reflection.PortableExecutable;using System.Security.Cryptography;
+public partial class Probe:Node
+{
+ int checks;void Check(bool b,string n){if(!b)throw new Exception(n);GD.Print($"PASS {++checks} {n}");}
+ async Task Frame(){await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);}
+ public override async void _Ready()
+ {
+  try
+  {
+   var path=ProjectSettings.GlobalizePath("res://.godot/mono/temp/bin/Debug/Jianxia2.BusinessHost.Tests.dll");
+   using(var pe=new PEReader(File.OpenRead(path)))using(var pdb=MetadataReaderProvider.FromPortablePdbStream(File.OpenRead(Path.ChangeExtension(path,".pdb"))))
+   {var md=pe.GetMetadataReader();var pd=pdb.GetMetadataReader();var cv=pe.ReadCodeViewDebugDirectoryData(pe.ReadDebugDirectory().Single(x=>x.Type==DebugDirectoryEntryType.CodeView));Check(typeof(Probe).Assembly.ManifestModule.ModuleVersionId==md.GetGuid(md.GetModuleDefinition().Mvid)&&cv.Guid==new Guid(pd.DebugMetadataHeader!.Id.AsSpan(0,16)),"actual loaded fixture and PDB identity");
+    foreach(var name in new[]{"Probe.cs","NewRebindGuideDialogueView.cs","NewRebindGuideDialogueView.Lifetime.cs","NewRebindGuideDialogueController.cs","NewRebindTaskSessionLifetime.cs","BaselineView.cs","BaselineView.Lifetime.cs"}){var doc=pd.Documents.Select(x=>pd.GetDocument(x)).Single(x=>Path.GetFileName(pd.GetString(x.Name))==name);Check(pd.GetBlobBytes(doc.Hash).SequenceEqual(SHA256.HashData(File.ReadAllBytes(pd.GetString(doc.Name)))),"actual PDB source "+name);}
+   }
+   foreach(bool fix in new[]{false,true})
+   {
+    var exchange=new Exchange();using var life=new NewRebindTaskSessionLifetime(exchange);
+    await life.BeginDialogueAsync(1267,1,default);long generation=1;bool cancelled=false;int oldCalls=0;
+    bool OldCurrent(){oldCalls++;return generation==1&&!cancelled;}
+    Control view=fix?new NewRebindGuideDialogueView():new BaselineView();AddChild(view);
+    if(fix)((NewRebindGuideDialogueView)view).Bind(life,OldCurrent);else ((BaselineView)view).Bind(life);
+    await Frame();Check(view.GetChildCount()>0,$"{fix} actual source DialogueForm initially visible");
+    // The lifetime close is the same operation used before a task inspection.
+    // It clears the panel without DismissAsync detaching the bound view.
+    await life.CloseDialogueAsync(default);await Frame();
+    Check(fix?!((NewRebindGuideDialogueView)view).IsOpen:!((BaselineView)view).IsOpen,$"{fix} prior view panel closes");
+    var controllerField=view.GetType().GetField("controller",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance)!;
+    Check(controllerField.GetValue(view) is not null,$"{fix} prior hidden view is still bound before new intent");
+    generation=2;exchange.Hold=true;var begin=life.BeginDialogueAsync(1267,1,default);Check(!begin.IsCompleted,$"{fix} real controller awaits held Begin result");cancelled=true;await Frame();
+    exchange.FinishBegin();Check(await begin,$"{fix} already issued Begin confirmation is retained");await Frame();await Frame();
+    bool visible=fix?((NewRebindGuideDialogueView)view).IsOpen:((BaselineView)view).IsOpen;
+    Check(fix?!visible:visible,$"{fix} baseline late Pages resurrects old view; fixed presentation stays detached");
+    Check(life.Dialogue is{QuestId:1267,PageCount:2}&&exchange.Current.StoreRevision==2&&exchange.Current.RootSha256==new string('b',64),$"{fix} confirmed page/root facts are not discarded");
+    Check(exchange.Events.SequenceEqual(new[]{"Begin","Cancel","Begin"})&&exchange.Disposes==0,$"{fix} display cancellation sends no extra protocol action or Dispose");
+    if(fix)
+    {
+     var fixedView=(NewRebindGuideDialogueView)view;int retiredCalls=oldCalls;generation=1;cancelled=false;await Frame();Check(!fixedView.IsOpen&&oldCalls==retiredCalls,"expired binding remains permanently detached even if old predicate becomes true");
+     await life.CloseDialogueAsync(default);exchange.Hold=false;await life.BeginDialogueAsync(1267,1,default);generation=3;bool newCurrent=true;fixedView.Bind(life,()=>generation==3&&newCurrent);await Frame();Check(fixedView.IsOpen,"explicit new binding shows a legitimate later conversation");
+     cancelled=true;await Frame();Check(fixedView.IsOpen&&exchange.Disposes==0,"old intent cancellation cannot detach a new binding");
+     newCurrent=false;await Frame();Check(!fixedView.IsOpen&&life.Dialogue is not null&&exchange.Disposes==0,"current guard false detaches only presentation");
+     int throws=0;fixedView.Bind(life,()=>{throws++;throw new InvalidOperationException("fixture owner guard");});await Frame();await Frame();Check(!fixedView.IsOpen&&throws==1&&life.Dialogue is not null&&exchange.Disposes==0,"throwing guard permanently detaches without harming confirmed state");
+     fixedView.Bind(life);await Frame();Check(fixedView.IsOpen,"legacy null guard bind stays compatible");
+    }
+    view.QueueFree();await Frame();
+   }
+   GD.Print($"PASS TOTAL {checks} REAL_VIEW_LATE_PAGES_CONTROLLED_EXCHANGE_NOT_TLS_OR_ACTOR");GetTree().Quit();
+  }
+  catch(Exception error){GD.PrintErr(error);GetTree().Quit(1);}
+ }
+ sealed class Exchange:INewRebindGuideExchange
+ {
+  internal readonly List<string> Events=[];internal bool Hold;internal int Disposes;TaskCompletionSource<NewRebindGuideReply>? waiting;long sequence;
+  public NewRebindGuideObservation Current{get;private set;}=new(0,1,new string('a',64));
+  NewRebindGuideReply Reply(NewRebindGuideCode code,bool confirmed=false){Current=new(++sequence,confirmed?2:Current.StoreRevision,confirmed?new string('b',64):Current.RootSha256);return new(1,"controlled","controlled","controlled",sequence,code,Current.StoreRevision,Current.RootSha256,code==NewRebindGuideCode.Pages?[new(1,1,"page one",new string('c',64)),new(1,2,"page two",new string('d',64))]:[]);}
+  public Task<NewRebindGuideReply> BeginBoundAsync(uint quest,long entity,long expected,CancellationToken stop){Events.Add("Begin");if(Hold){waiting=new(TaskCreationOptions.RunContinuationsAsynchronously);return waiting.Task;}return Task.FromResult(Reply(NewRebindGuideCode.Pages));}
+  internal void FinishBegin(){var pending=waiting!;waiting=null;pending.SetResult(Reply(NewRebindGuideCode.Pages,true));}
+  public Task<NewRebindGuideReply> CancelBoundAsync(long expected,CancellationToken stop){Events.Add("Cancel");return Task.FromResult(Reply(NewRebindGuideCode.Cancelled));}
+  public Task<NewRebindGuideReply> AcknowledgeBoundAsync(int page,long expected,CancellationToken stop)=>throw new Exception("unexpected ACK");
+  public Task<NewRebindGuideReply> AcceptBoundAsync(uint quest,long expected,CancellationToken stop)=>throw new Exception("unexpected Accept");
+  public Task<NewRebindGuideReply> RestoreBoundAsync(long expected,CancellationToken stop)=>throw new Exception("unexpected Restore");
+  public Task<NewRebindGuideSelectedClient.TaskSnapshot> ReadTasksAsync(CancellationToken stop)=>throw new Exception("unexpected Inspect");
+  public bool IsCurrent(NewRebindGuideSelectedClient.TaskSnapshot snapshot)=>false;
+  public void Dispose()=>Disposes++;
+ }
+}
