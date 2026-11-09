@@ -1,7 +1,7 @@
 namespace Jianxia2.BusinessHost.ConfiguredWorld;
 // NEW modern single-owner experiment, not restored GS AI. No production registration.
 internal enum NewFieldAggroSource { None, PlayerHit, NewProactiveAcquisition }
-internal sealed record NewFieldProactiveOptions(bool Enabled=false,double Vision=6,int IntervalMilliseconds=250)
+internal sealed record NewFieldProactiveOptions(bool Enabled=false,double Vision=6,int IntervalMilliseconds=250,bool EnrageAtQuarterHealth=false)
 {
     internal void Validate()
     {if(!double.IsFinite(Vision)||Vision<=0||Vision>6||IntervalMilliseconds is <1 or >60_000)throw new InvalidDataException("NEW_proactive_options");}
@@ -20,6 +20,7 @@ internal sealed partial class NewMapScopedFieldAiController
                 throw new InvalidOperationException("NEW_proactive_exact_fresh_binding");
             if(options.Enabled&&(windupLife is null||mapId!=93||!slots.Values.Any(SourceSenseAdmitted)||slots.Values.Where(SourceSenseAdmitted).Any(s=>s.Settings is null||options.Vision>s.Settings.Leash)))
                 throw new InvalidDataException("NEW_proactive_source_scope");
+            if(options.EnrageAtQuarterHealth&&(!options.Enabled||!interruptOnHit||slots.Values.Where(SourceSenseAdmitted).Any(s=>s.Settings!.StrikeCooldownMilliseconds!=1500||s.Selection.Rule.Attack!.WindupMilliseconds!=500)))throw new InvalidDataException("NEW_enrage_exact_scope_timing");
             proactive=options;
         }
     }

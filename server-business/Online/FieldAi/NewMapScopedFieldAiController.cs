@@ -21,7 +21,7 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
         internal long PoseRevision=1,LastHit=-1,LastStrike=-1;
         internal NewFieldAiMode Mode=target.Hp<=0?NewFieldAiMode.Dead:walkable?NewFieldAiMode.Idle:NewFieldAiMode.DisabledNoNavigation;
         internal StrikePermit? Pending;
-        internal bool ProtectNextWindup;
+        internal bool ProtectNextWindup;internal int LockedStrikeCooldown;
         internal NewFieldAggroSource AggroSource;internal long AcquiredAt=-1,AggroLife=-1;
     }
     private readonly object gate,lease;
@@ -229,14 +229,16 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
                 c.WorldRevision!=p.Revision||c.OwnerX!=p.X||c.OwnerZ!=p.Z||c.Generation!=slot.Target.Generation||
                 c.TargetRevision!=slot.Target.Revision||c.PoseRevision!=slot.PoseRevision||c.X!=slot.X||c.Z!=slot.Z||
                 c.PolicyId!=policySet.Identity||!ReferenceEquals(c.SourceIdentity,slot.Selection.Identity))return false;
-            slot.LastStrike=now;
-            try{busy=true;dispatch(c with{ConsumedAtMilliseconds=now},slot.Selection);return true;}
+            // NEW enrage is sampled only at actual consumption. Never rewrite an owed cooldown on damage.
+            int? interval=proactive.EnrageAtQuarterHealth&&SourceSenseAdmitted(slot)?(slot.Target.Hp<=NewCombatPolicy.MaximumHp/4?1000:slot.Settings!.StrikeCooldownMilliseconds):null;
+            slot.LastStrike=now;slot.LockedStrikeCooldown=interval??0;
+            try{busy=true;dispatch(c with{ConsumedAtMilliseconds=now,ConsumedCooldownMilliseconds=interval},slot.Selection);return true;}
             catch{Retire();throw;}
             finally{busy=false;}
         }
     }
     private bool StrikeEligible(Slot slot,NewFieldAiOwner frame,long now)=>slot.Settings is not null&&!windups.ContainsKey(slot.Target.Identity.EntityId)&&
-        (slot.LastStrike<0||now-slot.LastStrike>=slot.Settings!.StrikeCooldownMilliseconds)&&ContactEligible(slot,frame,now);
+        (slot.LastStrike<0||now-slot.LastStrike>=(slot.LockedStrikeCooldown>0?slot.LockedStrikeCooldown:slot.Settings!.StrikeCooldownMilliseconds))&&ContactEligible(slot,frame,now);
     private bool ContactEligible(Slot slot,NewFieldAiOwner frame,long now)=>slot.Settings is {} settings&&slot.Mode==NewFieldAiMode.Chasing&&slot.Target.Hp>0&&
         HasAggro(slot,now)&&
         Distance(slot.X,slot.Z,slot.Target.Identity.X,slot.Target.Identity.Z)<=settings.Leash&&
@@ -259,7 +261,7 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
             if(!core.UpdateOwner(owner,mapId,mapEpoch,p.Revision,p.X,p.Z,frame.Alive)&&
                 !core.RefreshOwnerPose(owner,mapId,mapEpoch,p.Revision,p.X,p.Z,frame.Alive)){Retire();return false;}
             lastWorldRevision=p.Revision;
-            if(!frame.Alive){windups.Clear();foreach(var s in slots.Values){s.Pending=null;ClearAggro(s);if(s.Mode is NewFieldAiMode.Chasing or NewFieldAiMode.Blocked)SetMode(s,NewFieldAiMode.Returning);}return !requireAlive;}
+            if(!frame.Alive){windups.Clear();foreach(var s in slots.Values){s.Pending=null;s.LockedStrikeCooldown=0;ClearAggro(s);if(s.Mode is NewFieldAiMode.Chasing or NewFieldAiMode.Blocked)SetMode(s,NewFieldAiMode.Returning);}return !requireAlive;}
             return true;
         }
         catch{Retire();return false;}
@@ -277,10 +279,10 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
                 if(!targets.TryGetValue(slot.Target.Identity.EntityId,out var t)||!ReferenceEquals(t.Identity,slot.Selection.Identity)||t.Identity!=slot.Target.Identity||t.Generation<slot.Target.Generation||t.Revision<slot.Target.Revision){Retire();return false;}
                 if(t.Generation!=slot.Target.Generation)
                 {
-                    windups.Remove(t.Identity.EntityId);slot.X=t.Identity.X;slot.Z=t.Identity.Z;ClearAggro(slot);slot.LastStrike=-1;
+                    windups.Remove(t.Identity.EntityId);slot.X=t.Identity.X;slot.Z=t.Identity.Z;ClearAggro(slot);slot.LastStrike=-1;slot.LockedStrikeCooldown=0;
                     slot.Mode=t.Hp>0?(navigation.Contains(mapId,slot.X,slot.Z)?NewFieldAiMode.Idle:NewFieldAiMode.DisabledNoNavigation):NewFieldAiMode.Dead;Bump(slot);
                 }
-                else if(t.Hp<=0&&slot.Mode!=NewFieldAiMode.Dead){windups.Remove(t.Identity.EntityId);ClearAggro(slot);SetMode(slot,NewFieldAiMode.Dead);}
+                else if(t.Hp<=0&&slot.Mode!=NewFieldAiMode.Dead){windups.Remove(t.Identity.EntityId);ClearAggro(slot);slot.LockedStrikeCooldown=0;SetMode(slot,NewFieldAiMode.Dead);}
                 if(t.Revision!=slot.Target.Revision)slot.Pending=null;slot.Target=t;
             }
             return true;
@@ -316,6 +318,6 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
     private static double Distance(double x,double z,double a,double b)=>Math.Sqrt((x-a)*(x-a)+(z-b)*(z-b));
     private static void Bump(Slot s){if(s.Settings is not null)s.PoseRevision=checked(s.PoseRevision+1);s.Pending=null;}
     private static void SetMode(Slot s,NewFieldAiMode mode){if(s.Mode!=mode){s.Mode=mode;Bump(s);}}
-    private void Retire(){retired=true;windups.Clear();foreach(var s in slots.Values){s.Mode=NewFieldAiMode.Retired;s.Pending=null;ClearAggro(s);}}
+    private void Retire(){retired=true;windups.Clear();foreach(var s in slots.Values){s.Mode=NewFieldAiMode.Retired;s.Pending=null;s.LockedStrikeCooldown=0;ClearAggro(s);}}
     public void Dispose(){lock(gate){if(busy)throw new InvalidOperationException("NEW_field_ai_reentrant_dispose");Retire();}}
 }

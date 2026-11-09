@@ -52,7 +52,7 @@ internal sealed partial class NewMapScopedPlayerHealthAuthority:IDisposable
      var before=state with{WorldRevision=context.WorldRevision,Cause=null};int hp=state.Hp-damage;
      var cause=new NewPlayerHealthDamageCause(damage,context.EntityId,context.Generation,context.TargetRevision,context.PoseRevision);
      var after=state with{WorldRevision=context.WorldRevision,HealthRevision=checked(state.HealthRevision+1),Hp=hp,Phase=hp>0?"Alive":"Dead",DeathNonce=hp>0?"":Guid.NewGuid().ToString("N"),Cause=cause};NewConfiguredMapOwnedPlayerHealthProtocol.Validate(after);
-     var cue=new NewFieldMonsterSkillCue(NewMapScopedFieldPolicySet.Profile,context,source.DisplaySpellId,source.SourceLevelRecordId,source.AnimationKey,rule.WindupMilliseconds,rule.RecoveryMilliseconds,rule.CooldownMilliseconds);
+     var cue=new NewFieldMonsterSkillCue(NewMapScopedFieldPolicySet.Profile,context,source.DisplaySpellId,source.SourceLevelRecordId,source.AnimationKey,rule.WindupMilliseconds,rule.RecoveryMilliseconds,context.ConsumedCooldownMilliseconds??rule.CooldownMilliseconds);
      result=new(before,after,cue);state=after;
     });
     contact=result;return consumed&&result is not null;

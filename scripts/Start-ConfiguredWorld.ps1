@@ -309,8 +309,8 @@ if ($FieldProactive) {
     $expectedKeys = @('enabled','intervalMilliseconds','mapId','profile','prototypeId','version','vision')
     $actualKeys = @($proactiveConfig.PSObject.Properties.Name | Sort-Object)
     if (($actualKeys -join ',') -cne ($expectedKeys -join ',')) { throw 'NEW proactive configuration has missing/unknown keys. Typed Host remains authoritative for duplicate/type validation.' }
-    if ($proactiveConfig.enabled -isnot [bool] -or -not $proactiveConfig.enabled -or $proactiveConfig.version -ne 1 -or $proactiveConfig.profile -cnotin @('NEW-map93-owner-proactive-fresh-v1','NEW-map93-owner-proactive-interrupt-fresh-v1') -or $proactiveConfig.mapId -ne 93 -or $proactiveConfig.prototypeId -ne 2009) { throw 'NEW proactive requires enabled=true exact map93/prototype2009 configuration.' }
-    $requiredProactiveTiming = if ($proactiveConfig.profile -ceq 'NEW-map93-owner-proactive-interrupt-fresh-v1') { 'NEW-source-policy-windup-hit-interrupt-protect-next' } else { 'NEW-source-policy-windup-current-contact-impact' }
+    if ($proactiveConfig.enabled -isnot [bool] -or -not $proactiveConfig.enabled -or $proactiveConfig.version -ne 1 -or $proactiveConfig.profile -cnotin @('NEW-map93-owner-proactive-fresh-v1','NEW-map93-owner-proactive-interrupt-fresh-v1','NEW-map93-owner-proactive-interrupt-enrage25-fresh-v1') -or $proactiveConfig.mapId -ne 93 -or $proactiveConfig.prototypeId -ne 2009) { throw 'NEW proactive requires enabled=true exact map93/prototype2009 configuration.' }
+    $requiredProactiveTiming = if ($proactiveConfig.profile -cin @('NEW-map93-owner-proactive-interrupt-fresh-v1','NEW-map93-owner-proactive-interrupt-enrage25-fresh-v1')) { 'NEW-source-policy-windup-hit-interrupt-protect-next' } else { 'NEW-source-policy-windup-current-contact-impact' }
     if ($null -eq $timing -or $timing.Value -cne $requiredProactiveTiming) { throw '-FieldProactive requires the exact health timing paired with its selected fresh profile; no old root is migrated.' }
     $vision = [double]$proactiveConfig.vision
     $interval = [double]$proactiveConfig.intervalMilliseconds
