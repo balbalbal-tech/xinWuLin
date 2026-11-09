@@ -1,6 +1,10 @@
 import subprocess,json,hashlib,pathlib
 base='b40e2c87871573553ad2340f415fc12a3b67d7a2'
 rows=[
+('0c71daa8cb77492d48bc771fbcff20de4c5c4b55','docs/attack-selection-cancel-20261109/README.md',['1,076','129 additional','static input/renderer','no TCP scenario was rerun']),
+('29211d1ca5ddd29c816cebf4786f4daf80fda3dc','docs/qa/task-selector-native-20261109/README.md',['30 client checks','exactly4 readonly frames','NOT asserted as real-TLS','1280x720','No protocol expansion']),
+('34f9135fe104fd7e2c5dfb5ad3a8968cc6bb9542','tests/MultiPartBagExpiry/README.md',['19 actual schema15','synthetic','not native Godot','not prior49/71']),
+('aa59ff1327e4c91413f250e6affce3e3a611f554','tests/WorldMapPortalLocateNative/README.md',['64 checks','events remain zero','synthetic','No rendered-pixel']),
 ('0ae2ca57973a2e3366f082e0fffd84662cf0b449','tests/WorldMapCoordinateBoundaryNative/README.md',['21 source files','PE/PDB','84 checks passed','not Main']),
 ('2c97a14c3d77dc68985fdf5990df8f2637d593fb','tests/CombatTestNpc/EQUIPMENT_BAG_PERSISTENCE.md',['465 assertions','86 authentic','capacity was NOT run','does not validate TCP']),
 ('710af630ef354a3cf90cfd9ee37242e4e6072072','docs/ordinary-nearest-attack-20261109/README.md',['72','No full Client']),
@@ -18,4 +22,4 @@ for c,p,need in rows:
 assert subprocess.check_output(['git','rev-parse','04dcee46a^'],text=True).strip()=='cbef6ded540fee3389c7535366e840a1d311444d'
 result=dict(status='PASS',main=base,scope='Fixed Git blobs and ancestry only; no historical tests rerun',sources=out)
 pathlib.Path(__file__).with_name('validation.json').write_text(json.dumps(result,indent=2)+'\n')
-print('PASS: eight fixed source/evidence blobs; six commits outside main; exact old UI parent')
+print(f'PASS: {len(rows)} fixed source/evidence blobs; all outside main; exact old UI parent')

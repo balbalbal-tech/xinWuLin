@@ -1,12 +1,23 @@
 # 已发布分支不等于普通 main 已集成（2026-11-09）
 
-本索引只交叉核对现有提交和验收范围，不新增原版结论，也不重新运行历史测试。`git ls-remote` 本轮确认 main 仍为 `b40e2c87871573553ad2340f415fc12a3b67d7a2`；下列分支发布记录均不是该 main 的祖先；地图tip已从04dc推进到0ae，新增装备持久化2c97，旧提交保留为各自验证范围。提交发布、源码包含与普通入口实际接入必须分开。
+本索引只交叉核对现有提交和验收范围，不新增原版结论，也不重新运行历史测试。`git ls-remote` 本轮确认 main 仍为 `b40e2c87871573553ad2340f415fc12a3b67d7a2`；下列分支发布记录均不是该 main 的祖先；下述旧提交保留为各自验证范围，后续发布不把旧结果重标为新源码验收。提交发布、源码包含与普通入口实际接入必须分开。
 
 - **Q 单次近身选敌**：[`710af630e`](https://github.com/balbalbal-tech/xinWuLin/commit/710af630ef354a3cf90cfd9ee37242e4e6072072)，`dot/npc-skill-slot-audit-20261108`。该提交 `docs/ordinary-nearest-attack-20261109/README.md` 记录72条源码链接组件断言、10条选敌静态契约和11条既有tooltip契约。NEW规则只发一次显式攻击，不追击或逐帧重选；源码中的Godot handler只有静态检查，未完整编译Client或在线验收。不是原版技能/怪物AI恢复，也未关闭原弹体归属/到期缺口。
 - **装备晚到取消故障**：[`6bd2c643f`](https://github.com/balbalbal-tech/xinWuLin/commit/6bd2c643ffd129f141282c73828f7c845f9f2fbf)，`dot/equipment-expired-prompt-20261109`。`tests/CombinedBagExpiryText` 的71条结果使用实际 `NewCombinedBagController`/`NewCombinedSelectedClient` 与合成FrameCodec对端；`shared/New_CombinedEquipmentProtocol.cs` 明确是schema16 NEW组合契约。它不是默认TrainingEquipment路径的验收。Rejected、OutcomeUnknown、EOF、IOException不被解释成取消或物品事务已成功；测试不是实际Host、真实网络故障或原生UI验收。另有独立默认装备持久化回归 [`2c97a14c3`](https://github.com/balbalbal-tech/xinWuLin/commit/2c97a14c3d77dc68985fdf5990df8f2637d593fb)，远端 `dot/equipment-bag-persistence-20261108`：`tests/CombatTestNpc/EQUIPMENT_BAG_PERSISTENCE.md` 记录5份真实测试源码对86个经来源身份核对的生产DLL运行完整quick，465断言通过，含持久化faults；实际进程内服务/Store验证不等于新构建完整Host。capacity源码虽编译保留但未运行，TCP、Godot、fullClient未验收；这不把前述schema16的71条重标成默认路径。
 - **任务弱引用与TLS**：[`8885cb585`](https://github.com/balbalbal-tech/xinWuLin/commit/8885cb585e16e6a44ad6cdadb852bd7079e3c3bd)，`task-guide-unified-ui-exchange-20261108`。`docs/qa/task-weak-retention-tls-20261109` 记录389检查/32真实loopback TLS场景，验证生产 `bc5971aa2` 的关联组件组合；独立36条GC试验另计。`NewRebindTaskFormAdapter` 是read-only展示桥，只接受Inspect并调用ReadTasksAsync，阶段不是操作许可；不能从这轮结果推导面板接取/领奖，更不是完整生产Main/Host或原生客户端验收。此限定针对该适配器，不否定其他明确授权的任务写操作路径。
-- **地图初始坐标R格式**：[`04dcee46a`](https://github.com/balbalbal-tech/xinWuLin/commit/04dcee46a1468c85658895cf72e5bfc07b9a8f5a)，`cloud/map-bianjing-tianbo-travel-20261108`。两处初始输入从三位小数改为 invariant `R`；`tests/WorldMapInitialCoordinateDraft` 记录173地图/1730样本/7283检查，是实际地图数据源码链接的纯C#格式及静态绑定验证。父提交 `cbef6ded540fee3389c7535366e840a1d311444d` 的60条原生UI结果属于旧源码，不作为这次改动的原生UI证据；该04dc提交没有新增Godot输入、Host或移动验收。后续同分支远端tip [`0ae2ca579`](https://github.com/balbalbal-tech/xinWuLin/commit/0ae2ca57973a2e3366f082e0fffd84662cf0b449) 的 `tests/WorldMapCoordinateBoundaryNative/README.md` 则记录针对当前R代码重新编译21份源码、运行时核验PE/MVID、PE/PDB配对与全部文档哈希，保留旧60条并加24条真实地图边界输入检查，共84条实际View原生输入通过。新增证据覆盖初始文本、长度、按钮、原生点击与同步请求归属，仍不含Main、Host/服务器移动、整画面或四段旅行验收。
+- **地图初始坐标R格式**：[`04dcee46a`](https://github.com/balbalbal-tech/xinWuLin/commit/04dcee46a1468c85658895cf72e5bfc07b9a8f5a)，`cloud/map-bianjing-tianbo-travel-20261108`。两处初始输入从三位小数改为 invariant `R`；`tests/WorldMapInitialCoordinateDraft` 记录173地图/1730样本/7283检查，是实际地图数据源码链接的纯C#格式及静态绑定验证。父提交 `cbef6ded540fee3389c7535366e840a1d311444d` 的60条原生UI结果属于旧源码，不作为这次改动的原生UI证据；该04dc提交没有新增Godot输入、Host或移动验收。后续同分支提交 [`0ae2ca579`](https://github.com/balbalbal-tech/xinWuLin/commit/0ae2ca57973a2e3366f082e0fffd84662cf0b449) 的 `tests/WorldMapCoordinateBoundaryNative/README.md` 则记录针对当前R代码重新编译21份源码、运行时核验PE/MVID、PE/PDB配对与全部文档哈希，保留旧60条并加24条真实地图边界输入检查，共84条实际View原生输入通过。新增证据覆盖初始文本、长度、按钮、原生点击与同步请求归属，仍不含Main、Host/服务器移动、整画面或四段旅行验收。
 
 `cloud/map-arrival-heading-design-20261108` 远端仍为 `ba3194aff6959004f3b6e1540beaa3acad31b028`。同名本地分支后续提交不纳入本索引的已发布成果。以上均不能用“已推送”替代合并、普通入口组合回归或原版完整支持。
 
 `verify.py` 只校验固定Git对象、证据文本、main祖先边界和来源摘要；`validation.json` 保存结果。远端tip为本轮读取时快照，不保证以后不变。无构建、启动配置或存档修改。
+
+## 本批增量：局部取消、只读选择与定位
+
+以下固定提交均已发布但不在上述main基线中；只关闭各自实测的小边界，不新增原版行为结论。
+
+- **Esc取消本地攻击选择**：[0c71daa8](https://github.com/balbalbal-tech/xinWuLin/commit/0c71daa8cb77492d48bc771fbcff20de4c5c4b55)，来源 `docs/attack-selection-cancel-20261109/README.md`。清click意图/selection及高亮，不撤销已发攻击、HP对账或步行；旧模态/传送取消优先。129条新增状态断言与947条既有检查组成1076条组件运行；Main按键/renderer只做静态接线核查，未执行Main/视觉验收，也未重跑TCP。
+- **1267–1269只读任务选择器**：[29211d1c](https://github.com/balbalbal-tech/xinWuLin/commit/29211d1ca5ddd29c816cebf4786f4daf80fda3dc)，来源 `docs/qa/task-selector-native-20261109/README.md`。经原session串行入口关闭对白、等待Pending后Inspect；默认null有效性回调保持旧调用，失效排队正常返回且不关闭新owner对白。30项客户端检查分含真实Godot/TLS四次选择及受控exchange对白/排队场景，后者不冒充TLS正向对白；服务端另核4只读帧及Store字节/冷重开不变。布局只验1280×720，opt-in非Main，无接取/提交/发奖写入。
+- **schema15到期提示**：[34f9135f](https://github.com/balbalbal-tech/xinWuLin/commit/34f9135fe104fd7e2c5dfb5ad3a8968cc6bb9542)，来源 `tests/MultiPartBagExpiry/README.md`。实际SelectedClient/controller、合成FrameCodec对端和受控时钟19条组件检查；到期提示与重开状态修正不改变CanConfirm/事务。不是原生Godot、默认TrainingEquipment、schema16或真实服务器事务，未重跑49/71套件。
+- **地图入口底图定位**：[aa59ff13](https://github.com/balbalbal-tech/xinWuLin/commit/aa59ff1327e4c91413f250e6affce3e3a611f554)，来源 `tests/WorldMapPortalLocateNative/README.md`。64条实际View原生检查使用现有map25/8图片与标定，定位保留缩放；导航事件始终0。入口目录行是合成边界夹具，不证明这些入口属于原版数据；不移动/传送，不含渲染像素或权威移动验收。
+
+本增量由同目录静态校验脚本核固定README字节与main祖先边界，不重跑任何组件、Godot或TLS测试。

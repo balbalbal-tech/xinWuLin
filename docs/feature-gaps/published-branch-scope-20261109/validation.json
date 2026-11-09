@@ -4,6 +4,30 @@
   "scope": "Fixed Git blobs and ancestry only; no historical tests rerun",
   "sources": [
     {
+      "commit": "0c71daa8cb77492d48bc771fbcff20de4c5c4b55",
+      "path": "docs/attack-selection-cancel-20261109/README.md",
+      "sha256": "5e3222f661fd02063ed993031b883715624a39e5e2ee806021f1e4e0719b4f0a",
+      "not_ancestor_of_main": true
+    },
+    {
+      "commit": "29211d1ca5ddd29c816cebf4786f4daf80fda3dc",
+      "path": "docs/qa/task-selector-native-20261109/README.md",
+      "sha256": "e0997dbb1a029abd485282a10f63deebfaf460c1c8851b417ef61ba9c0b04a4f",
+      "not_ancestor_of_main": true
+    },
+    {
+      "commit": "34f9135fe104fd7e2c5dfb5ad3a8968cc6bb9542",
+      "path": "tests/MultiPartBagExpiry/README.md",
+      "sha256": "18f42876429690c48546053700953ae86b2b99986e9e437c411b3dcd0778839f",
+      "not_ancestor_of_main": true
+    },
+    {
+      "commit": "aa59ff1327e4c91413f250e6affce3e3a611f554",
+      "path": "tests/WorldMapPortalLocateNative/README.md",
+      "sha256": "eef5a8400b30a594410c59fe8df3da0a78fe2322abe74e09ef1739b8a64ce00d",
+      "not_ancestor_of_main": true
+    },
+    {
       "commit": "0ae2ca57973a2e3366f082e0fffd84662cf0b449",
       "path": "tests/WorldMapCoordinateBoundaryNative/README.md",
       "sha256": "8686727f59ed2a235cb21d4652fd2101b8d599e27afc553b11060187b4d7bf89",

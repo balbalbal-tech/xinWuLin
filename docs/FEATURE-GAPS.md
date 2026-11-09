@@ -4,7 +4,7 @@
 
 ## 基线必须分开
 
-本轮已推分支的[简短验证范围索引](feature-gaps/published-branch-scope-20261109/README.md)将Q单次选敌、schema16装备组件、只读任务桥/TLS与地图R格式测试分别列明；所列分支提交均尚非main b40e2c878的祖先；新增地图84条当前源码原生View与装备465条实际Store quick仍各有验收边界，旧UI验收不冒充新源码验收。
+本轮已推分支的[简短验证范围索引](feature-gaps/published-branch-scope-20261109/README.md)将Q单次选敌、schema16装备组件、只读任务桥/TLS与地图R格式测试分别列明；所列分支提交均尚非main b40e2c878的祖先；新增地图84条当前源码原生View与装备465条实际Store quick仍各有验收边界，旧UI验收不冒充新源码验收。本批索引另列Esc取消的129新增状态检查、只读任务选择器30项分域验证、schema15到期19组件及底图入口定位64原生检查；Main/视觉、真实事务和原版数据边界仍按各条保留。
 
 - 当前普通启动入口与可玩边界须同时核对[两BAT与服务器启动链](feature-gaps/ordinary-launch-baseline-correction-20261109/README.md)及[README](../README.md)：已发布b40e2c878的默认训练域是NEW职业1/2/3、独立六任务子命名空间、单活动角色会话。此前本页“职业1/2”引用了过时README，现更正；旧1206验收不充当当前全量回归。31张地图配置也不代表全部玩法、职业能力或模型恢复。
 - [FEATURE_MATRIX](FEATURE_MATRIX.md) 与 [SOURCE_FEATURE_BASELINE](SOURCE_FEATURE_BASELINE.md) 包含29地图、四角色槽、四人小队等较早NEW发布口径。它们记录另一发布范围，不能直接当作当前普通入口已接通的证明；本次不删改其历史证据。
