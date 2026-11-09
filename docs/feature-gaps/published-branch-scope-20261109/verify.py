@@ -1,6 +1,8 @@
 import subprocess,json,hashlib,pathlib
 base='b40e2c87871573553ad2340f415fc12a3b67d7a2'
 rows=[
+('22cfdbe84c4be2570eda8427f77fd3d0c9387437','tests/WindupPresentationIntegration/README.md',['2000ms presentation DTO','1067 checks','171 checks','Positive TCP was not rerun','static Main evidence']),
+('47b515f50fc869b32b0ec0669bb0b3b376456571','docs/qa/rebind-unified-host-listener-20261109/README.md',['43 checks','missing navigationUse','NOT rebuilt or launched','top-level']),
 ('551cfcf54a88b536a2fa2f6a7b2dd35be9e2f1d6','docs/qa/queued-session-coordinator-20261109/README.md',['Final73 checks','six real loopback TLS','fixed-character/map/epoch','no default Host dispatch']),
 ('93227dc698a219fe022f92ebae79b807e60afba5','tests/ActorViewThinBaseline/README.md',['249 actual','46 ActorView','130/130/126/126/126','NOT Main','no stubs']),
 ('95faaca32cfc71dbc6ab4458315bcac1393d1797','docs/proactive-hit-interrupt-20261109/README.md',['53 actual Loopback TCP','12 actual','eight extra','not executed','not recovered GS AI']),

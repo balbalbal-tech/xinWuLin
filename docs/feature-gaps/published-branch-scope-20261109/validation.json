@@ -4,6 +4,18 @@
   "scope": "Fixed Git blobs and ancestry only; no historical tests rerun",
   "sources": [
     {
+      "commit": "22cfdbe84c4be2570eda8427f77fd3d0c9387437",
+      "path": "tests/WindupPresentationIntegration/README.md",
+      "sha256": "9fa36f30d819c59ee87401c7ff93a9e217dff8727b1b3407e2067bf57c55f386",
+      "not_ancestor_of_main": true
+    },
+    {
+      "commit": "47b515f50fc869b32b0ec0669bb0b3b376456571",
+      "path": "docs/qa/rebind-unified-host-listener-20261109/README.md",
+      "sha256": "360cdd93b573926ec9bb5afdb0e1db726d6eea187c0eea481d6137e08764a233",
+      "not_ancestor_of_main": true
+    },
+    {
       "commit": "551cfcf54a88b536a2fa2f6a7b2dd35be9e2f1d6",
       "path": "docs/qa/queued-session-coordinator-20261109/README.md",
       "sha256": "8ba433ec4fd757610203f44484b9dc21ad350a91d8f63c6a63df13e491320dca",

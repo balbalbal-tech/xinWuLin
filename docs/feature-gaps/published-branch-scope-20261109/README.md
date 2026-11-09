@@ -25,3 +25,5 @@
 后续同批固定来源：技能[95faaca3](https://github.com/balbalbal-tech/xinWuLin/commit/95faaca32cfc71dbc6ab4458315bcac1393d1797)新增默认关闭的独立NEW主动感知/打断组合，53真实TCP、12Bind/Preflight、8身份分域，非Main/动画/TLS；任务[40284c7e](https://github.com/balbalbal-tech/xinWuLin/commit/40284c7ef40abac477f6079e608001d2096bb5d2)修复排队旧对白关闭误关新对白，17真实Form受控exchange，非TLS/Main。具体隔离与未验边界见[FEATURE-GAPS后续条目](../../FEATURE-GAPS.md)，不将旧阶段结果累加为全量。
 
 接入前置后续：[551cfcf5](https://github.com/balbalbal-tech/xinWuLin/commit/551cfcf54a88b536a2fa2f6a7b2dd35be9e2f1d6)完成真实选择到唯一Godot queued root，6TLS/73检查，默认Host/Main/selector尚未接；[93227dc6](https://github.com/balbalbal-tech/xinWuLin/commit/93227dc698a219fe022f92ebae79b807e60afba5)完成249真实源码/46Actor partial及真实模型五动作thin基线，非V4同intent动画/TCP/Main。两项仅解除各自前置，具体后续缺口见FEATURE-GAPS，测试域不累加。
+
+最新有限接入：[22cfdbe8](https://github.com/balbalbal-tech/xinWuLin/commit/22cfdbe84c4be2570eda8427f77fd3d0c9387437)为默认关闭的同intent动画能力，TCP/真实Actor分域且Main静态、默认500ms恢复未保证；[47b515f5](https://github.com/balbalbal-tech/xinWuLin/commit/47b515f50fc869b32b0ec0669bb0b3b376456571)为43项实测的显式单会话TLS监听入口，完整BusinessEntry分派仍静态、真实部署/Main/selector未完成。详细边界见FEATURE-GAPS后续条目，不累加分域计数。
