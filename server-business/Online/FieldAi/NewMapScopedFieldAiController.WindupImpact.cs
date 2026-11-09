@@ -62,7 +62,7 @@ internal sealed partial class NewMapScopedFieldAiController
                 !windups.TryGetValue(intent.Start.EntityId,out var current)||!ReferenceEquals(current,intent))return false;
             if(now<intent.Due)return false; // A harmless early poll does not cancel the pending event.
             windups.Remove(intent.Start.EntityId); // Every due attempt consumes/cancels the intent, even a miss.
-            if(now-intent.Due>250||!slots.TryGetValue(intent.Start.EntityId,out var slot)||
+            if(!NewFieldWindupImpactWindow.CanImpact(now,intent.Due)||!slots.TryGetValue(intent.Start.EntityId,out var slot)||
                 slot.Target.Generation!=intent.Start.Generation||!ReferenceEquals(slot.Target.Identity,intent.Start.SourceIdentity)||
                 !ContactEligible(slot,frame,now))return false;
             try
@@ -93,5 +93,5 @@ internal sealed partial class NewMapScopedFieldAiController
     internal WindupIntent[] PendingWindupIntents()
     {lock(gate)return retired||busy?[]:windups.Values.OrderBy(x=>x.Start.EntityId).ToArray();}
     void ExpireWindups(long now)
-    {foreach(var id in windups.Where(x=>now-x.Value.Due>250).Select(x=>x.Key).ToArray())windups.Remove(id);}
+    {foreach(var id in windups.Where(x=>NewFieldWindupImpactWindow.IsExpired(now,x.Value.Due)).Select(x=>x.Key).ToArray())windups.Remove(id);}
 }
