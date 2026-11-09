@@ -36,7 +36,9 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
   readonly object stateGate=new();
   NewRebindGuideReply? taskReady;NewRebindMovementReply? movementReady;NewRebindMovementState? latestMovement;ReadySnapshot? snapshot;int closed,pumping,joinSent;long sequence;
   sealed record Pending(long Id,ReadySnapshot Before,bool Movement,TaskCompletionSource<object> Completion,NewRebindGuideOperation? Guide=null,int GuidePage=-1);
-  Pending? pending;
+  Pending? pending;int presentationClaimed;
+  internal void ClaimPresentation()
+  {lock(stateGate){_=CurrentObservation;if(presentationClaimed!=0)throw new InvalidOperationException("queued_presentation_already_owned");presentationClaimed=1;}}
   internal sealed record Inspection(ReadySnapshot Observation,NewRebindGuideCode Code,IReadOnlyList<NewRebindGuideTaskState> Tasks);
   internal sealed record MovementReading(ReadySnapshot Observation,NewRebindMovementCode Code,NewRebindMovementState State);
   internal async Task<Inspection> InspectTasksAsync(ReadySnapshot expected,CancellationToken stop)=>(Inspection)await ReadAsync(expected,false,stop);
@@ -151,14 +153,13 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
 // Borrows one queued owner. No reader, Pump, mutation methods or transport disposal.
 internal sealed class NewRebindQueuedTaskReadSource:INewRebindTaskReadSource
 {
- static readonly System.Runtime.CompilerServices.ConditionalWeakTable<NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff,object> owners=new();
  readonly NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff client;
  NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.ReadySnapshot? observation;
  NewRebindGuideSelectedClient.TaskSnapshot? snapshot;int reading;
  internal NewRebindQueuedTaskReadSource(NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff client)
  {
   ArgumentNullException.ThrowIfNull(client);_=client.CurrentObservation;
-  lock(owners){if(owners.TryGetValue(client,out _))throw new InvalidOperationException("queued_task_read_source_already_owned");owners.Add(client,new());}
+  client.ClaimPresentation();
   this.client=client;
  }
  public async Task<NewRebindGuideSelectedClient.TaskSnapshot> ReadTasksAsync(CancellationToken stop)
