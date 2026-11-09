@@ -1,0 +1,20 @@
+using Jianxia2.Shared.ConfiguredWorld;
+using System.Security.Cryptography;
+using System.Text;
+var assembly=typeof(NewRebindUnifiedJoin).Assembly;
+Console.WriteLine($"LOADED {assembly.Location} {assembly.ManifestModule.ModuleVersionId} {Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(assembly.Location)))}");
+int checks=0;
+void Check(bool ok,string label){if(!ok)throw new Exception(label);checks++;Console.WriteLine("PASS "+label);}
+void Reject(Action a,string label){try{a();}catch(InvalidDataException){Check(true,label);return;}throw new Exception(label);}
+string p=new('a',64),b=new('b',64),id=new('c',32);
+Check(typeof(NewRebindNpcRoles).Assembly==assembly,"role_type_in_distribution_shared");
+var v=new NewRebindNpcRoles(2,NewRebindNpcRolesProtocol.Mode,NewRebindNpcRolesProtocol.Identity(p,b),id,p,b,id,1,1,1,1,p,[]);
+Check(v.Identity!=NewRebindNpcCandidatesProtocol.Identity(p,b),"distinct_v2_identity");
+var bytes=NewRebindNpcRolesProtocol.Encode(v);
+Check(NewRebindNpcRolesProtocol.Encode(NewRebindNpcRolesProtocol.Decode(bytes)).SequenceEqual(bytes),"v2_roundtrip");
+Reject(()=>NewRebindNpcRolesProtocol.Encode(v with{Version=1}),"wrong_version");
+Reject(()=>NewRebindNpcRolesProtocol.Encode(v with{Identity=NewRebindNpcCandidatesProtocol.Identity(p,b)}),"v1_identity_rejected");
+Reject(()=>NewRebindNpcRolesProtocol.Encode(v with{Connection=0}),"scope_rejected");
+Reject(()=>NewRebindNpcRolesProtocol.Decode(Encoding.UTF8.GetBytes(" ").Concat(bytes).ToArray()),"noncanonical_rejected");
+Reject(()=>NewRebindNpcRolesProtocol.Decode(new byte[NewRebindNpcRolesProtocol.MaximumBytes+1]),"budget_rejected");
+Console.WriteLine("TOTAL "+checks);

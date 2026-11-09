@@ -1,0 +1,44 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  OldCaller -> /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/OldCaller/bin/Release/net8.0/OldCaller.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.63
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  NewCaller -> /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/NewCaller/bin/Release/net8.0/NewCaller.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.86
+LOADED /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/OldCaller/bin/Release/net8.0/Jianxia2.Shared.dll b8146a47-abbc-4000-9c81-65c6ed479e25 BA093232B3F5A71DF671D9F96D8E4ECC23B254CDBC748F3BACA3F6A1842961E6
+PASS legacy_null_wire
+PASS legacy_join_roundtrip
+PASS v1_roundtrip
+PASS level_npc_reject
+PASS old_four_parameter_split
+WIRE FA3AFB5DABDBC8D059C0079E23E2267D2B5DF680D9EB5FA17E3728D034167943
+TOTAL 5
+LOADED /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/runtime/Jianxia2.Shared.dll 1f690030-b057-4c23-a13b-6c64dbe26692 61014FEF0CBFCD498647A7EAA8278176C9602D2C997D9AAA04AB009AE23F26CF
+PASS legacy_null_wire
+PASS legacy_join_roundtrip
+PASS v1_roundtrip
+PASS level_npc_reject
+PASS old_four_parameter_split
+WIRE FA3AFB5DABDBC8D059C0079E23E2267D2B5DF680D9EB5FA17E3728D034167943
+TOTAL 5
+LOADED /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/NewCaller/bin/Release/net8.0/Jianxia2.Shared.dll 1f690030-b057-4c23-a13b-6c64dbe26692 61014FEF0CBFCD498647A7EAA8278176C9602D2C997D9AAA04AB009AE23F26CF
+PASS role_type_in_distribution_shared
+PASS distinct_v2_identity
+PASS v2_roundtrip
+PASS wrong_version
+PASS v1_identity_rejected
+PASS scope_rejected
+PASS noncanonical_rejected
+PASS budget_rejected
+TOTAL 8

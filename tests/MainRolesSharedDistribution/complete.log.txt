@@ -1,0 +1,40 @@
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/shared/Jianxia2.Shared.csproj (in 83 ms).
+  Jianxia2.Shared -> /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/build/Jianxia2.Shared/bin/Release/net8.0/Jianxia2.Shared.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:07.78
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/OldCaller/OldCaller.csproj (in 83 ms).
+  OldCaller -> /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/OldCaller/bin/Release/net8.0/OldCaller.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.05
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/NewCaller/NewCaller.csproj (in 80 ms).
+  NewCaller -> /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/NewCaller/bin/Release/net8.0/NewCaller.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.21
+LOADED /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/OldCaller/bin/Release/net8.0/Jianxia2.Shared.dll b8146a47-abbc-4000-9c81-65c6ed479e25 BA093232B3F5A71DF671D9F96D8E4ECC23B254CDBC748F3BACA3F6A1842961E6
+PASS legacy_null_wire
+PASS legacy_join_roundtrip
+PASS v1_roundtrip
+PASS level_npc_reject
+Unhandled exception. System.IO.InvalidDataException: field_map_scoped_scope
+   at Jianxia2.Shared.ConfiguredWorld.NewConfiguredMapScopedFieldPresentation.Validate(NewFieldMapScopedScope s) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/shared/New_ConfiguredMapScopedFieldPresentation.cs:line 18
+   at Jianxia2.Shared.ConfiguredWorld.NewConfiguredMapScopedFieldPresentation.Validate(NewFieldMapScopedPoll p) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/shared/New_ConfiguredMapScopedFieldPresentation.cs:line 22
+   at Jianxia2.Shared.ConfiguredWorld.NewConfiguredMapScopedFieldPresentation.Split(NewFieldMapScopedPoll request, Int64 frameSequence, IReadOnlyCollection`1 poses, IReadOnlyCollection`1 cues, IReadOnlyCollection`1 windups) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/shared/New_ConfiguredMapScopedFieldPresentation.cs:line 40
+   at Jianxia2.Shared.ConfiguredWorld.NewConfiguredMapScopedFieldPresentation.Split(NewFieldMapScopedPoll request, Int64 frameSequence, IReadOnlyCollection`1 poses, IReadOnlyCollection`1 cues) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/shared/New_ConfiguredMapScopedFieldPresentation.cs:line 37
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/OldCaller/Program.cs:line 19
+/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/execute.sh: line 9:   174 Aborted                 dotnet /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/OldCaller/bin/Release/net8.0/OldCaller.dll
+       175 Done                    | tee /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/old-baseline.txt

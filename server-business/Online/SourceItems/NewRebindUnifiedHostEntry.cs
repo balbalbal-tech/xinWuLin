@@ -28,7 +28,8 @@ internal sealed class NewRebindUnifiedHostEntry:IDisposable
  internal static NewRebindUnifiedHostEntry Open(Deployment deployment,NewRebindCharacterWorldRootFactory factory,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,NewGuide1267SourceBinding binding,G.IMonotonicClock clock)
  {
   ArgumentNullException.ThrowIfNull(deployment);ArgumentNullException.ThrowIfNull(factory);ArgumentNullException.ThrowIfNull(catalog);ArgumentNullException.ThrowIfNull(population);ArgumentNullException.ThrowIfNull(binding);ArgumentNullException.ThrowIfNull(clock);
-  var expected=new PublicContract(1,Mode,factory.Identity,catalog.IdentitySha256,population.IdentitySha256,deployment.NpcIdentity is null?RebindUnifiedFrameRoute.Identity(binding):RebindUnifiedFrameRoute.IdentityWithNpc(binding,population),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256,deployment.NpcIdentity is null?null:RebindNpcCandidates.Identity(population,binding));
+  bool roles=deployment.NpcIdentity==RebindNpcRoles.Identity(population,binding);
+  var expected=new PublicContract(1,Mode,factory.Identity,catalog.IdentitySha256,population.IdentitySha256,deployment.NpcIdentity is null?RebindUnifiedFrameRoute.Identity(binding):roles?RebindUnifiedFrameRoute.IdentityWithRoles(binding,population):RebindUnifiedFrameRoute.IdentityWithNpc(binding,population),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256,deployment.NpcIdentity is null?null:roles?RebindNpcRoles.Identity(population,binding):RebindNpcCandidates.Identity(population,binding));
   var supplied=new PublicContract(deployment.Version,deployment.Mode,deployment.FactoryIdentity,deployment.CatalogIdentity,deployment.PopulationIdentity,deployment.UnifiedIdentity,deployment.TaskIdentity,deployment.MovementIdentity,deployment.NpcIdentity);
   if(supplied!=expected||!factory.MatchesTaskRuntime(catalog,population,binding))throw new InvalidDataException("rebind_host_deployment_identity");
   if(string.IsNullOrWhiteSpace(deployment.DirectoryPath)||!Path.IsPathFullyQualified(deployment.DirectoryPath)||!Directory.Exists(deployment.DirectoryPath))throw new InvalidDataException("rebind_host_existing_absolute_directory_required");
@@ -47,7 +48,7 @@ internal sealed class NewRebindUnifiedHostEntry:IDisposable
    if(directory.RequiresColdReopen)throw new InvalidOperationException("rebind_host_directory_cold_reopen_required");
    using var selection=await NewRebindTaskTlsSelection.AcceptAsync(stream,directory,factory,stop);
    if(selection is null)return;
-   using var route=await RebindUnifiedFrameRoute.AcceptAsync(stream,selection,catalog,population,binding,clock,stop,Contract.NpcIdentity is not null);
+   using var route=await RebindUnifiedFrameRoute.AcceptAsync(stream,selection,catalog,population,binding,clock,stop,Contract.NpcIdentity is null?RebindNpcCapability.None:Contract.NpcIdentity==RebindNpcRoles.Identity(population,binding)?RebindNpcCapability.RolesV2:RebindNpcCapability.PublishersV1);
    while(await route.ProcessNextAsync(stop)){}
   }
   finally{Dispose();}

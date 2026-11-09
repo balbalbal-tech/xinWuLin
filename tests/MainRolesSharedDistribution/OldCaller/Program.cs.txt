@@ -1,0 +1,21 @@
+using Jianxia2.Shared.ConfiguredWorld;
+using System.Security.Cryptography;
+using System.Text;
+var assembly=typeof(NewRebindUnifiedJoin).Assembly;
+Console.WriteLine($"LOADED {assembly.Location} {assembly.ManifestModule.ModuleVersionId} {Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(assembly.Location)))}");
+int checks=0;
+void Check(bool ok,string label){if(!ok)throw new Exception(label);checks++;Console.WriteLine("PASS "+label);}
+void Reject(Action a,string label){try{a();}catch(InvalidDataException){Check(true,label);return;}throw new Exception(label);}
+string p=new('a',64),b=new('b',64),id=new('c',32);
+var join=new NewRebindUnifiedJoin(1,NewRebindUnifiedProtocol.Mode,p,id);
+var bytes=NewRebindUnifiedProtocol.Encode(join);
+Check(!Encoding.UTF8.GetString(bytes).Contains("NpcIdentity"),"legacy_null_wire");
+Check(NewRebindUnifiedProtocol.Decode(bytes)==join,"legacy_join_roundtrip");
+var npc=new NewRebindNpcCandidates(1,NewRebindNpcCandidatesProtocol.Mode,NewRebindNpcCandidatesProtocol.Identity(p,b),id,p,b,id,1,1,1,1,p,[]);
+var npcBytes=NewRebindNpcCandidatesProtocol.Encode(npc);
+Check(NewRebindNpcCandidatesProtocol.Encode(NewRebindNpcCandidatesProtocol.Decode(npcBytes)).SequenceEqual(npcBytes),"v1_roundtrip");
+Reject(()=>NewRebindUnifiedProtocol.Encode(join with{Mode=NewRebindUnifiedProtocol.LevelMode,NpcIdentity=p}),"level_npc_reject");
+var req=new NewFieldMapScopedPoll(4,NewConfiguredMapScopedFieldPresentation.Mode,1,new(1,1,NewConfiguredWorldContract.RuntimeMapId(1),1,id,p),1,0);
+Check(NewConfiguredMapScopedFieldPresentation.Split(req,1,new[]{new NewFieldMapScopedPose(1,1,1,1,1,1,0,0,false,"Static","SourceBoundOriginal")},Array.Empty<NewFieldMapScopedCue>()).Length==1,"old_four_parameter_split");
+Console.WriteLine("WIRE "+Convert.ToHexString(SHA256.HashData(bytes.Concat(npcBytes).ToArray())));
+Console.WriteLine("TOTAL "+checks);

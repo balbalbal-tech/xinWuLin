@@ -1,0 +1,13 @@
+#!/bin/bash
+set -euo pipefail
+source /workspace/scratch/82170c2f696a/cloud-toolchain-20261108/env.sh
+export TMPDIR=/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/tmp
+dotnet build /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/shared/Jianxia2.Shared.csproj -c Release -m:1 -p:UseSharedCompilation=false -p:DirectoryBuildPropsPath=/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/Output.props -p:CustomAfterMicrosoftCommonTargets=/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/Role.targets --configfile /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/ActorViewThinBaseline/NuGet.Config -v:minimal
+for caller in OldCaller NewCaller; do
+ dotnet build /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/$caller/$caller.csproj -c Release -m:1 -p:UseSharedCompilation=false -p:CreateSymbolicLinksForCopyLocalIfPossible=true --configfile /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/ActorViewThinBaseline/NuGet.Config -v:minimal
+done
+dotnet /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/OldCaller/bin/Release/net8.0/OldCaller.dll | tee /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/old-baseline.txt
+python3 /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/runtime.py
+dotnet /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/runtime/OldCaller.dll | tee /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/old-on-new.txt
+diff <(grep '^WIRE ' /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/old-baseline.txt) <(grep '^WIRE ' /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/old-on-new.txt)
+dotnet /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/NewCaller/bin/Release/net8.0/NewCaller.dll | tee /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/new-distribution.txt

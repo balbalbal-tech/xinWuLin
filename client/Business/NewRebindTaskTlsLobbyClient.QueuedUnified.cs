@@ -5,9 +5,13 @@ namespace Jianxia2.Client.Business;
 internal sealed partial class NewRebindTaskTlsLobbyClient
 {
  // Only an actual, validated Select reply can populate this private witness.
- sealed record QueuedSelection(NewCharacterLobbySelectionResult Reply,string Unified,string Task,string Movement,string? NpcIdentity);
+ sealed record QueuedSelection(NewCharacterLobbySelectionResult Reply,string Unified,string Task,string Movement,string? NpcIdentity,bool Roles);
  QueuedSelection? queuedSelection;int queuedIssued;
- internal async Task<QueuedUnifiedHandoff> BeginQueuedUnifiedAsync(Listing expected,NewCharacterDirectoryRow character,string unifiedIdentity,string taskIdentity,string movementIdentity,CancellationToken stop,string? npcIdentity=null)
+ internal Task<QueuedUnifiedHandoff> BeginQueuedUnifiedAsync(Listing expected,NewCharacterDirectoryRow character,string unifiedIdentity,string taskIdentity,string movementIdentity,CancellationToken stop,string? npcIdentity=null)
+  =>BeginQueuedCoreAsync(expected,character,unifiedIdentity,taskIdentity,movementIdentity,stop,npcIdentity,false);
+ internal Task<QueuedUnifiedHandoff> BeginQueuedRolesAsync(Listing expected,NewCharacterDirectoryRow character,string unifiedIdentity,string taskIdentity,string movementIdentity,CancellationToken stop,string roleIdentity)
+ {ArgumentException.ThrowIfNullOrWhiteSpace(roleIdentity);return BeginQueuedCoreAsync(expected,character,unifiedIdentity,taskIdentity,movementIdentity,stop,roleIdentity,true);}
+ async Task<QueuedUnifiedHandoff> BeginQueuedCoreAsync(Listing expected,NewCharacterDirectoryRow character,string unifiedIdentity,string taskIdentity,string movementIdentity,CancellationToken stop,string? npcIdentity,bool roles)
  {
   await serial.WaitAsync(stop);QueuedUnifiedHandoff? handoff=null;bool transferred=false;
   try
@@ -17,7 +21,7 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
    var selected=await Round(new(1,NewOrdinaryCharacterLobbyProtocol.Mode,++sequence,NewCharacterLobbyOperation.Select,SessionId:session,DirectoryId:listing.DirectoryId,DirectoryRevision:listing.Revision,SlotId:character.SlotId),deadline.Token);
    if(!selected.Accepted||selected.Selection is not{} selection||selection.DirectoryId!=listing.DirectoryId||selection.DirectoryRevision!=listing.Revision||selection.Character!=character)throw new InvalidDataException("queued_unified_selection_mismatch");
    Ready();stop.ThrowIfCancellationRequested();
-   queuedSelection=new(selection,unifiedIdentity,taskIdentity,movementIdentity,npcIdentity);
+   queuedSelection=new(selection,unifiedIdentity,taskIdentity,movementIdentity,npcIdentity,roles);
    if(Interlocked.CompareExchange(ref state,2,0)!=0)throw new ObjectDisposedException(nameof(NewRebindTaskTlsLobbyClient));
    transferred=true;handoff=new(this,stop);await handoff.SendJoinAsync();return handoff;
   }
@@ -169,7 +173,7 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
     if(reply.Version!=7||reply.Mode!=NewRebindGuideProtocol.Mode||reply.SessionIdentity!=selected.Task||reply.RequestId!=0||reply.Code!=NewRebindGuideCode.Ready||reply.Pages.Length!=0)throw new InvalidDataException("queued_unified_task_ready_scope");
     taskReady=reply;return;
    }
-   if(movementReady is not null){ReceiveNpcReady(packet);return;}
+   if(movementReady is not null){if(selected.Roles)ReceiveNpcRolesReady(packet);else ReceiveNpcReady(packet);return;}
    if(packet.Opcode!=NewRebindMovementProtocol.Reply)throw new InvalidDataException("queued_unified_movement_ready_order");
    var move=NewRebindMovementProtocol.DecodeReply(packet.Payload);var state=move.State;
    if(move.Version!=1||move.Mode!=NewRebindMovementProtocol.Mode||move.Identity!=selected.Movement||move.RequestId!=0||move.Code!=NewRebindMovementCode.Ready||state is null||state.CharacterId!=selected.Reply.Character.CharacterId||state.StoreRevision!=taskReady.StoreRevision||state.RootSha256!=taskReady.RootSha256)throw new InvalidDataException("queued_unified_ready_scope");

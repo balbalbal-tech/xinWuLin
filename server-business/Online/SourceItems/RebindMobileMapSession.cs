@@ -28,6 +28,8 @@ internal sealed class RebindMobileMapSession:IDisposable
  {lock(gate){_=ReadCurrent();return new(stream,map,RebindLevelUpgradeService.IdentitySha256);}}
  internal NewRebindNpcCandidates ReadNpcCandidates(string selection,NewConfiguredPopulationCatalog population,NewGuide1267SourceBinding binding)
  {lock(gate)return map.WithCurrent((store,lease,journal,root)=>RebindNpcCandidates.Build(root,selection,population,binding));}
+ internal NewRebindNpcRoles ReadNpcRoles(string selection,NewConfiguredPopulationCatalog population,NewGuide1267SourceBinding binding)
+ {lock(gate)return map.WithCurrent((store,lease,journal,root)=>RebindNpcRoles.Build(root,selection,population,binding));}
  internal bool Moving{get{lock(gate){_=ReadCurrent();return path.Count!=0;}}}
  internal bool RequestDestination(long revision,string rootHash,double x,double z)
  {

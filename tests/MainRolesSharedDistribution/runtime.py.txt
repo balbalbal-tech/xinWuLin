@@ -1,0 +1,5 @@
+from pathlib import Path
+import shutil
+s=Path('/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution');d=s/'runtime';d.mkdir()
+for name in ['OldCaller.dll','OldCaller.deps.json','OldCaller.runtimeconfig.json']:shutil.copyfile(s/'OldCaller/bin/Release/net8.0'/name,d/name)
+(d/'Jianxia2.Shared.dll').symlink_to(Path('/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/build/Jianxia2.Shared/bin/Release/net8.0/Jianxia2.Shared.dll'))

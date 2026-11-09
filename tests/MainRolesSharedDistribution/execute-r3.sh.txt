@@ -1,0 +1,12 @@
+#!/bin/bash
+set -euo pipefail
+source /workspace/scratch/82170c2f696a/cloud-toolchain-20261108/env.sh
+export TMPDIR=/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/tmp
+for caller in OldCaller NewCaller; do
+ dotnet build /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/$caller/$caller.csproj -c Release -m:1 -p:UseSharedCompilation=false -p:CreateSymbolicLinksForCopyLocalIfPossible=true --configfile /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/ActorViewThinBaseline/NuGet.Config -v:minimal
+done
+dotnet /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/OldCaller/bin/Release/net8.0/OldCaller.dll | tee /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/old-baseline-r3.txt
+python3 /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/runtime.py
+dotnet /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/runtime/OldCaller.dll | tee /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/old-on-new-r3.txt
+diff <(grep '^WIRE ' /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/old-baseline-r3.txt) <(grep '^WIRE ' /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/old-on-new-r3.txt)
+dotnet /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/NewCaller/bin/Release/net8.0/NewCaller.dll | tee /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/new-distribution-r3.txt
