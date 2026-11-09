@@ -92,7 +92,18 @@ foreach(string scenario in new[]{"valid","queued-retire","cancel","owner-retired
    var raw=source.ReadTasksAsync(stop.Token);Check("read source uses same Inspect owner",await route.ProcessNextAsync(stop.Token));await WaitFor(()=>{handoff.Pump();return raw.IsCompleted;});var facts=await raw;
    Check("copied task snapshot is not authority",source.IsCurrent(facts)&&!source.IsCurrent(facts with{}));
    adapter.Dismiss(adapter.Current!);Check("display dismissal does not close borrowed owner",adapter.Current is null&&handoff.IsCurrent(handoff.CurrentObservation));
-   handoff.Dispose();Check("owner disposal invalidates borrowed task facts",!source.IsCurrent(facts));
+   var reopened=adapter.ShowAsync(1267,stop.Token);Check("reopened panel reuses borrowed source",await route.ProcessNextAsync(stop.Token));await WaitFor(()=>{handoff.Pump();return reopened.IsCompleted;});await reopened;
+   var beforeClose=adapter.Current!;Check("reopened panel has current explicit read",adapter.IsCurrent(beforeClose));
+   adapter.Request(beforeClose,Jianxia2.Client.UI.NewSourceTaskFormAction.Inspect);var waiting=adapter.Current!;
+   Check("pending refresh exposes waiting display without authority",waiting.Waiting&&!waiting.CanExecute&&!adapter.IsCurrent(waiting));
+   adapter.Dismiss(waiting);Check("closing pending panel clears display without closing owner",adapter.Current is null&&!adapter.Pending.IsCompleted);
+   Check("closed panel late reply consumed by existing route",await route.ProcessNextAsync(stop.Token));await WaitFor(()=>{handoff.Pump();return adapter.Pending.IsCompleted;});await adapter.Pending;
+   Check("late reply cannot resurrect dismissed panel",adapter.Current is null&&adapter.ReadError is null&&adapter.HasDefinitiveOutcome(beforeClose));
+   var afterClose=handoff.CurrentObservation;Check("late reply keeps authenticated owner current",handoff.IsCurrent(afterClose));
+   var explicitReopen=adapter.ShowAsync(1269,stop.Token);Check("explicit reopen sends one existing-owner Inspect",await route.ProcessNextAsync(stop.Token));await WaitFor(()=>{handoff.Pump();return explicitReopen.IsCompleted;});await explicitReopen;
+   Check("explicit reopen after late reply succeeds without new source",adapter.Current is{QuestId:1269} reopenedCurrent&&adapter.IsCurrent(reopenedCurrent)&&handoff.CurrentObservation.Sequence==afterClose.Sequence+1);
+   Check("close and reopen do not restore or write saved root",bytesBefore.SequenceEqual(selection.Game.WorldSave.Aggregate.ReadCommittedBytes())&&selection.Game.WorldSave.Aggregate.Read().ReviewedGuides1267!.OwnerBindings!.Value.IsEmpty);
+   handoff.Dispose();Check("owner disposal invalidates borrowed task facts and reopened display",!source.IsCurrent(facts)&&!adapter.IsCurrent(adapter.Current!));
   }
   continue;
  }
