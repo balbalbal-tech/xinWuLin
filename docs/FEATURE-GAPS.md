@@ -3543,3 +3543,7 @@ BasicAttackMissileSource固定prototype74、delay5/life11；DaxumiMissileSource�
 本轮仅对固定提交做[静态来源/已发布guard记录及阶段核验](feature-gaps/new-windup-interrupt-scope-20261109/validation.json)，[校验脚本](feature-gaps/new-windup-interrupt-scope-20261109/verify.py)不执行构建或重跑历史测试。
 
 上述提交发布了results摘要及guard JSON；原始.log留在运行工作区，未包含于该Git提交。本轮不将摘要中的原始日志哈希当作远端原始日志逐字复核。
+
+**ff9后续验收：保护蓄力的显示与结算仍需同实例核对。** 同一ff9提交的 `NewConfiguredMapScopedFieldCombatSession.cs:179–184` 按TargetRevision变化清理起手cue；客户端 `New_ConfiguredWorldMain.FieldAiV4.cs:73–78` 将health revision送入 `ActorView.NewFieldAiV4.cs:36–39`，后者在revision变化时取消V4展示；该ActorView的`:25–32` 又让当前hurt/death收据或training播放优先，消费并丢弃冲突起手cue。相比之下，服务端 `NewMapScopedFieldAiController.WindupImpact.cs` 对ProtectedFromHit的intent保留后续到期结算。这些展示门并不区分“本次受击真正取消intent”与“受保护intent继续”，因此可能出现受保护蓄力仍结算但起手显示已停的脱节。这里仅是[固定版本静态调用链风险](feature-gaps/protected-windup-visual-boundary-20261109/validation.json)，不是在线复现或原版行为证明，也不声称必须采用某种新协议。
+
+后续接入须让同一intent的服务端事实与客户端owner/life/cue生命周期对齐，不能用HP变化、缺少新cue或播放动画推断结算状态。待验收：保护蓄力挨打仍恰好结算且展示说明不误导；真正打断不再结算；Due同刻不追回；hurt/death优先后不重播旧cue；乱序/重复包、旧scope/generation/revision、换图/死亡/重生不能恢复退休展示或影响新intent。上述均为待验收项，本轮未运行。
