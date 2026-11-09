@@ -25,7 +25,7 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
   catch{handoff?.Dispose();if(transferred)stream.Dispose();else Dispose();throw;}
   finally{serial.Release();}
  }
- // One queued receiver: reads plus explicit guide Begin/ACK/Cancel/Accept. Begin/Accept may
+ // One queued receiver: reads plus explicit guide Begin/ACK/Cancel/Accept/Restore. Begin/Accept/Restore may
  // persist quest state; no Submit or automatic/default Main actions.
  internal sealed partial class QueuedUnifiedHandoff:IDisposable
  {
