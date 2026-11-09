@@ -35,7 +35,7 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
   readonly TaskCompletionSource<ReadySnapshot> ready=new(TaskCreationOptions.RunContinuationsAsynchronously);
   readonly object stateGate=new();
   NewRebindGuideReply? taskReady;NewRebindMovementReply? movementReady;NewRebindMovementState? latestMovement;ReadySnapshot? snapshot;int closed,pumping,joinSent;long sequence;
-  sealed record Pending(long Id,ReadySnapshot Before,bool Movement,TaskCompletionSource<object> Completion,NewRebindGuideOperation? Guide=null,int GuidePage=-1);
+  sealed record Pending(long Id,ReadySnapshot Before,bool Movement,TaskCompletionSource<object> Completion,NewRebindGuideOperation? Guide=null,int GuidePage=-1,NewRebindMovementOperation Move=NewRebindMovementOperation.Read);
   Pending? pending;int presentationClaimed;
   internal void ClaimPresentation()
   {lock(stateGate){_=CurrentObservation;if(presentationClaimed!=0)throw new InvalidOperationException("queued_presentation_already_owned");presentationClaimed=1;}}
@@ -43,7 +43,14 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
   internal sealed record MovementReading(ReadySnapshot Observation,NewRebindMovementCode Code,NewRebindMovementState State);
   internal async Task<Inspection> InspectTasksAsync(ReadySnapshot expected,CancellationToken stop)=>(Inspection)await ReadAsync(expected,false,stop);
   internal async Task<MovementReading> ReadMovementAsync(ReadySnapshot expected,CancellationToken stop)=>(MovementReading)await ReadAsync(expected,true,stop);
-  async Task<object> ReadAsync(ReadySnapshot expected,bool movement,CancellationToken stop)
+  // Explicit commands only. Advance may durably commit a new MapJournal position.
+  // No automatic movement loop, retry, or NPC interaction is initiated here.
+  internal async Task<MovementReading> MoveAsync(ReadySnapshot expected,NewRebindMovementOperation operation,double x,double z,CancellationToken stop)
+  {
+   if(operation is not (NewRebindMovementOperation.Destination or NewRebindMovementOperation.Advance or NewRebindMovementOperation.Stop))throw new ArgumentOutOfRangeException(nameof(operation));
+   return (MovementReading)await ReadAsync(expected,true,stop,operation,x,z);
+  }
+  async Task<object> ReadAsync(ReadySnapshot expected,bool movement,CancellationToken stop,NewRebindMovementOperation operation=NewRebindMovementOperation.Read,double x=0,double z=0)
   {
    Pending request;byte[] bytes;
    lock(stateGate)
@@ -52,8 +59,8 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
     if(!IsCurrent(expected)||pending is not null)throw new InvalidOperationException("queued_inspect_stale_or_busy_not_sent");
     if(taskReady is null||movementReady?.State is null)throw new InvalidOperationException("queued_inspect_not_ready");
     long id=checked(sequence+1);
-    bytes=movement?NewRebindMovementProtocol.Encode(new NewRebindMovementRequest(1,NewRebindMovementProtocol.Mode,movementReady.Identity,movementReady.Nonce,id,NewRebindMovementOperation.Read,expected.StoreRevision,expected.RootSha256,0,0)):NewRebindGuideProtocol.Encode(new(7,NewRebindGuideProtocol.Mode,taskReady.SessionIdentity,taskReady.Nonce,id,NewRebindGuideOperation.InspectTasks,expected.StoreRevision,expected.RootSha256,0,0,0,0,""));
-    RetireGuidePages();request=new(id,expected,movement,new(TaskCreationOptions.RunContinuationsAsynchronously));pending=request;sequence=id;
+    bytes=movement?NewRebindMovementProtocol.Encode(new NewRebindMovementRequest(1,NewRebindMovementProtocol.Mode,movementReady.Identity,movementReady.Nonce,id,operation,expected.StoreRevision,expected.RootSha256,x,z)):NewRebindGuideProtocol.Encode(new(7,NewRebindGuideProtocol.Mode,taskReady.SessionIdentity,taskReady.Nonce,id,NewRebindGuideOperation.InspectTasks,expected.StoreRevision,expected.RootSha256,0,0,0,0,""));
+    RetireGuidePages();request=new(id,expected,movement,new(TaskCreationOptions.RunContinuationsAsynchronously),Move:operation);pending=request;sequence=id;
    }
    using var timeout=CancellationTokenSource.CreateLinkedTokenSource(stop,deadline.Token);timeout.CancelAfter(TimeSpan.FromSeconds(15));
    using var registration=timeout.Token.Register(()=>{lock(stateGate){if(ReferenceEquals(pending,request))Fail(new OperationCanceledException("queued_inspect_cancelled_or_timed_out"));}});
@@ -64,6 +71,14 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
    }
    catch(Exception e){Fail(e);throw;}
   }
+  static bool MovementCodeMatches(NewRebindMovementOperation operation,NewRebindMovementCode code)=>code==NewRebindMovementCode.Rejected||(operation switch
+  {
+   NewRebindMovementOperation.Read=>code==NewRebindMovementCode.State,
+   NewRebindMovementOperation.Destination=>code==NewRebindMovementCode.Planned,
+   NewRebindMovementOperation.Advance=>code is NewRebindMovementCode.Advanced or NewRebindMovementCode.State,
+   NewRebindMovementOperation.Stop=>code==NewRebindMovementCode.Stopped,
+   _=>false
+  });
   internal QueuedUnifiedHandoff(NewRebindTaskTlsLobbyClient issuer,CancellationToken stop)
   {
    if(Volatile.Read(ref issuer.state)!=2||issuer.queuedSelection is not{} witness||Interlocked.CompareExchange(ref issuer.queuedIssued,1,0)!=0)throw new InvalidOperationException("queued_unified_not_issued");
@@ -122,7 +137,19 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
     {
      if(packet.Opcode!=NewRebindMovementProtocol.Reply)throw new InvalidDataException("queued_read_movement_opcode");
      var moveReply=NewRebindMovementProtocol.DecodeReply(packet.Payload);var current=moveReply.State;
-     if(moveReply.Identity!=movementReady!.Identity||moveReply.Nonce!=movementReady.Nonce||moveReply.RequestId!=request.Id||moveReply.Code is not (NewRebindMovementCode.State or NewRebindMovementCode.Rejected)||current is null||current.CharacterId!=snapshot.CharacterId||current.Connection!=snapshot.Connection||current.Map!=snapshot.Map||current.Epoch!=snapshot.Epoch||current.WorldRevision<latestMovement!.WorldRevision||current.StoreRevision<request.Before.StoreRevision||current.StoreRevision==request.Before.StoreRevision&&current.RootSha256!=request.Before.RootSha256)throw new InvalidDataException("queued_read_movement_reply_scope_or_outcome");
+     if(moveReply.Identity!=movementReady!.Identity||moveReply.Nonce!=movementReady.Nonce||moveReply.RequestId!=request.Id)throw new InvalidDataException("queued_movement_reply_identity_mismatch");
+     if(moveReply.Code==NewRebindMovementCode.OutcomeUnknown)throw new InvalidDataException("queued_movement_outcome_unknown_no_retry");
+     if(moveReply.Identity!=movementReady!.Identity||moveReply.Nonce!=movementReady.Nonce||moveReply.RequestId!=request.Id||!MovementCodeMatches(request.Move,moveReply.Code)||current is null||current.CharacterId!=snapshot.CharacterId||current.Connection!=snapshot.Connection||current.Map!=snapshot.Map||current.Epoch!=snapshot.Epoch||current.WorldRevision<latestMovement!.WorldRevision||current.StoreRevision<request.Before.StoreRevision||current.StoreRevision==request.Before.StoreRevision&&current.RootSha256!=request.Before.RootSha256)throw new InvalidDataException("queued_read_movement_reply_scope_or_outcome");
+     if(request.Move!=NewRebindMovementOperation.Read&&moveReply.Code!=NewRebindMovementCode.Rejected)
+     {
+      bool advanced=moveReply.Code==NewRebindMovementCode.Advanced;
+      if(advanced)
+      {
+       if(latestMovement.WorldRevision==long.MaxValue||request.Before.StoreRevision==long.MaxValue||current.WorldRevision!=latestMovement.WorldRevision+1||current.StoreRevision!=request.Before.StoreRevision+1||current.RootSha256==request.Before.RootSha256||current.Y!=latestMovement.Y||(current.X==latestMovement.X&&current.Z==latestMovement.Z))throw new InvalidDataException("queued_movement_advance_commit_mismatch");
+      }
+      else if(current.WorldRevision!=latestMovement.WorldRevision||current.StoreRevision!=request.Before.StoreRevision||current.RootSha256!=request.Before.RootSha256||current.X!=latestMovement.X||current.Y!=latestMovement.Y||current.Z!=latestMovement.Z)throw new InvalidDataException("queued_movement_noncommit_changed_root_or_pose");
+      if(moveReply.Code==NewRebindMovementCode.Stopped&&current.Moving)throw new InvalidDataException("queued_movement_stop_still_moving");
+     }
      if(!active())throw new InvalidOperationException("queued_read_movement_owner_retired");
      latestMovement=current;
      snapshot=request.Before with{Sequence=request.Id,StoreRevision=current.StoreRevision,RootSha256=current.RootSha256};pending=null;
