@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 8.54,
+  "peak_group_rss_kib": 643112,
+  "peak_process_rss_kib": 477980,
+  "command": [
+    "bash",
+    "-c",
+    "set -e; dotnet build tests/ActorViewThinBaseline/ActorViewThinBaseline.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/ActorViewThinBaseline/NuGet.Config -v:q; test $(du -sb tests/ActorViewThinBaseline | cut -f1) -lt 20971520; export XDG_DATA_HOME=\"$PWD/tests/ActorViewThinBaseline/user-data\" XDG_CONFIG_HOME=\"$PWD/tests/ActorViewThinBaseline/user-config\" XDG_CACHE_HOME=\"$PWD/tests/ActorViewThinBaseline/user-cache\"; \"$GODOT_MONO\" --headless --path tests/ActorViewThinBaseline --quit-after 120"
+  ]
+}

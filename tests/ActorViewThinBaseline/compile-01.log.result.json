@@ -1,0 +1,19 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 7.78,
+  "peak_group_rss_kib": 638416,
+  "peak_process_rss_kib": 487092,
+  "command": [
+    "dotnet",
+    "build",
+    "tests/ActorViewThinBaseline/ActorViewThinBaseline.csproj",
+    "-c",
+    "Release",
+    "-m:1",
+    "-p:UseSharedCompilation=false",
+    "--configfile",
+    "tests/ActorViewThinBaseline/NuGet.Config",
+    "-v:q"
+  ]
+}

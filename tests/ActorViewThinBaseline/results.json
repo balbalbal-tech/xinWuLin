@@ -1,0 +1,108 @@
+{
+  "scope": "actual ActorView integration baseline only; not Main/TCP/V4 animation",
+  "productionSources": 249,
+  "actorSources": 46,
+  "roles": {
+    "idle": 130,
+    "run": 130,
+    "attack": 126,
+    "hurt": 126,
+    "death": 126
+  },
+  "donorsUnchanged": true,
+  "logs": {
+    "baseline-01.log": {
+      "sha256": "37a627192fd923cabc0723d827fecd3f01a95e0cbd695024586d32d0d0ed67af",
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 9.29,
+        "peak_group_rss_kib": 653172,
+        "peak_process_rss_kib": 488296,
+        "command": [
+          "bash",
+          "-c",
+          "set -e; dotnet build tests/ActorViewThinBaseline/ActorViewThinBaseline.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/ActorViewThinBaseline/NuGet.Config -v:q; test $(du -sb tests/ActorViewThinBaseline | cut -f1) -lt 20971520; export XDG_DATA_HOME=\"$PWD/tests/ActorViewThinBaseline/user-data\" XDG_CONFIG_HOME=\"$PWD/tests/ActorViewThinBaseline/user-config\" XDG_CACHE_HOME=\"$PWD/tests/ActorViewThinBaseline/user-cache\"; \"$GODOT_MONO\" --headless --path tests/ActorViewThinBaseline --quit-after 120"
+        ]
+      }
+    },
+    "baseline-02.log": {
+      "sha256": "27abfcb630b64e5eeaeac2664b4e28b8e29e3e4b9314cf4b06f0c272c6451d19",
+      "guard": {
+        "exit": 1,
+        "bounded_failure": null,
+        "elapsed_seconds": 0.5,
+        "peak_group_rss_kib": 155924,
+        "peak_process_rss_kib": 155924,
+        "command": [
+          "bash",
+          "-c",
+          "export XDG_DATA_HOME=\"$PWD/tests/ActorViewThinBaseline/user-data\" XDG_CONFIG_HOME=\"$PWD/tests/ActorViewThinBaseline/user-config\" XDG_CACHE_HOME=\"$PWD/tests/ActorViewThinBaseline/user-cache\"; \"$GODOT_MONO\" --headless --path tests/ActorViewThinBaseline --quit-after 120"
+        ]
+      }
+    },
+    "baseline-04.log": {
+      "sha256": "ca8354fccdb37605f24ab8d8aedd961a31f2162d436ac56abe4d9d48876b28f1",
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 8.54,
+        "peak_group_rss_kib": 643112,
+        "peak_process_rss_kib": 477980,
+        "command": [
+          "bash",
+          "-c",
+          "set -e; dotnet build tests/ActorViewThinBaseline/ActorViewThinBaseline.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/ActorViewThinBaseline/NuGet.Config -v:q; test $(du -sb tests/ActorViewThinBaseline | cut -f1) -lt 20971520; export XDG_DATA_HOME=\"$PWD/tests/ActorViewThinBaseline/user-data\" XDG_CONFIG_HOME=\"$PWD/tests/ActorViewThinBaseline/user-config\" XDG_CACHE_HOME=\"$PWD/tests/ActorViewThinBaseline/user-cache\"; \"$GODOT_MONO\" --headless --path tests/ActorViewThinBaseline --quit-after 120"
+        ]
+      }
+    },
+    "compile-01.log": {
+      "sha256": "b98480026a08cb51480dcf24cd7e612473572637eb72e2035affa1a5abce034e",
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 7.78,
+        "peak_group_rss_kib": 638416,
+        "peak_process_rss_kib": 487092,
+        "command": [
+          "dotnet",
+          "build",
+          "tests/ActorViewThinBaseline/ActorViewThinBaseline.csproj",
+          "-c",
+          "Release",
+          "-m:1",
+          "-p:UseSharedCompilation=false",
+          "--configfile",
+          "tests/ActorViewThinBaseline/NuGet.Config",
+          "-v:q"
+        ]
+      }
+    },
+    "baseline-03.log": {
+      "sha256": "68dd9fc4040ded567f91835def0cb3d3c43b08642690aa6c102d9833922d8758",
+      "guard": {
+        "exit": 1,
+        "bounded_failure": null,
+        "elapsed_seconds": 9.29,
+        "peak_group_rss_kib": 650256,
+        "peak_process_rss_kib": 485488,
+        "command": [
+          "bash",
+          "-c",
+          "set -e; dotnet build tests/ActorViewThinBaseline/ActorViewThinBaseline.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/ActorViewThinBaseline/NuGet.Config -v:q; test $(du -sb tests/ActorViewThinBaseline | cut -f1) -lt 20971520; export XDG_DATA_HOME=\"$PWD/tests/ActorViewThinBaseline/user-data\" XDG_CONFIG_HOME=\"$PWD/tests/ActorViewThinBaseline/user-config\" XDG_CACHE_HOME=\"$PWD/tests/ActorViewThinBaseline/user-cache\"; \"$GODOT_MONO\" --headless --path tests/ActorViewThinBaseline --quit-after 120"
+        ]
+      }
+    }
+  },
+  "outputs": {
+    "ActorViewThinBaseline.deps.json": "a1fd3024e7241b802b231ff66c085949980664f51957f204a0c2ffab32dbfac6",
+    "ActorViewThinBaseline.dll": "bf609362a4e9186004a6447a53fd7a4b49755b96e50f85e829ae21e3120546bb",
+    "ActorViewThinBaseline.pdb": "5ae02628cc152f6a6e66847d3ad4892109f998cd79b82e7a2b3b067fffcf9a28",
+    "ActorViewThinBaseline.runtimeconfig.json": "4b4546da4fd9175f86782c08db3492baf602ca67a2a6afe53e20a0d47222ab4f",
+    "GodotSharp.dll": "2142e62894176d7340f50581f8b2fe84e36ae64e1a85f1b2bd7737a7e8a5c8ba",
+    "Jianxia2.Shared.dll": "24974a873ca8c8f7aa482dcb1997ebd8d6d318c56269ba012aeb478e9b24a42d",
+    "MobileAttributeProtocol.dll": "e2226513e95676c07a9feae926a65afd2aeda268051eff9054c165499bba8230",
+    "MobileWorldProtocol.dll": "c02ed4ba62b90d5afcd3db48bc3960124aefce91cd51e013aa484d649a444855"
+  },
+  "debugResolvesToSameRelease": true
+}
