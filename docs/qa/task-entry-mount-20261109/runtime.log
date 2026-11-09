@@ -1,0 +1,11 @@
+PASS 1 pre-tree bind does not render
+PASS 2 mount replays already completed selection
+PASS 3 mount neither rereads nor changes exact current
+PASS 4 ready does not register duplicate Changed subscribers
+PASS 5 exit remains unsubscribed
+PASS 6 pre-tree failed binding remains silent
+PASS 7 mount replays existing error without another request
+PASS 8 mounted failure can transition to current display
+PASS 9 unbound ready safe
+PASS 10 ready-before-bind path remains immediate
+PASS TOTAL 10 ACTUAL_ENTRY_PRETREE_BIND_MOUNT_NON_RENDERING

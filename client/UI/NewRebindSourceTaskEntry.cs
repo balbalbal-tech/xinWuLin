@@ -4,7 +4,7 @@ namespace Jianxia2.Client.UI;
 // Explicit opt-in, read-only retained original TaskForm. No Main registration.
 internal sealed partial class NewRebindSourceTaskEntry:Control
 {
- public override void _Ready(){Ui.Fill(this);MouseFilter=MouseFilterEnum.Ignore;}
+ public override void _Ready(){Ui.Fill(this);MouseFilter=MouseFilterEnum.Ignore;Present();}
  NewSourceTaskFormView? view;NewRebindTaskFormAdapter? adapter;Label? readError;
  internal void Bind(NewRebindTaskFormAdapter value)
  {
