@@ -1,0 +1,39 @@
+string credential=Convert.ToHexString(System.Security.Cryptography.RandomNumberGenerator.GetBytes(32)).ToLowerInvariant();string domain=Path.Combine(fresh,"directory");
+using(var setup=NewOrdinaryCharacterDirectory.CreateFresh(domain,factory,credential)){var management=setup.Authenticate(credential);var listing=setup.List(management);_=setup.ConfirmCreate(management,setup.PrepareCreate(management,listing.Revision,Guid.NewGuid(),"Host入口",3));}
+var clock=new Clock();
+var deployment=new NewRebindUnifiedHostEntry.Deployment(1,NewRebindUnifiedHostEntry.Mode,domain,factory.Identity,catalog.IdentitySha256,population.IdentitySha256,RebindUnifiedFrameRoute.Identity(binding),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256);
+
+using var rsa=RSA.Create(2048);var request=new CertificateRequest("CN=localhost",rsa,HashAlgorithmName.SHA256,RSASignaturePadding.Pkcs1);using var certificate=request.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-1),DateTimeOffset.UtcNow.AddMinutes(10));
+string certPath=Path.Combine(fresh,"test-only-cert.pem"),keyPath=Path.Combine(fresh,"test-only-key.pem"),deploymentPath=Path.Combine(fresh,"deployment.json"),launchPath=Path.Combine(fresh,"launch.json");
+File.WriteAllText(certPath,certificate.ExportCertificatePem());File.WriteAllText(keyPath,rsa.ExportPkcs8PrivateKeyPem());
+var jsonOptions=new JsonSerializerOptions{PropertyNamingPolicy=JsonNamingPolicy.CamelCase};File.WriteAllText(deploymentPath,JsonSerializer.Serialize(deployment,jsonOptions));
+int Port(){using var probe=new TcpListener(IPAddress.Loopback,0);probe.Start();return ((IPEndPoint)probe.LocalEndpoint).Port;}
+var configuration=new NewRebindUnifiedHostLaunch.Configuration(1,NewRebindUnifiedHostLaunch.Mode,deploymentPath,Path.Combine(repo,"config/configured-world/maps.NEW168-170.v1.json"),Path.Combine(repo,"client/assets/maps"),Path.Combine(config,"population.packed.v1.json"),config,Path.Combine(config,"npc-readonly-source.v1.json.gz"),Path.Combine(repo,"config/reviewed-task-candidates/guide1267-1269-admission.v1.json"),1,NewConfiguredWorldNavigationUse.IsolatedMap168And170PointRoadTest,certPath,keyPath,Port());
+File.WriteAllText(launchPath,JsonSerializer.Serialize(configuration,jsonOptions));
+string[] launchArgs={NewRebindUnifiedHostLaunch.Option,launchPath};
+GetTree().Root.ContentScaleSize=new(1280,720);GetTree().Root.ContentScaleMode=Window.ContentScaleModeEnum.CanvasItems;GetTree().Root.Size=new(1280,720);
+using var stop=new CancellationTokenSource(TimeSpan.FromSeconds(30));var serving=NewRebindUnifiedHostLaunch.RunAsync(launchArgs,stop.Token);using var tcp=new TcpClient();await tcp.ConnectAsync(IPAddress.Loopback,configuration.Port,stop.Token);using var tls=new SslStream(tcp.GetStream(),false,(_,c,_,_)=>c?.GetCertHashString()==certificate.GetCertHashString());await tls.AuthenticateAsClientAsync(new SslClientAuthenticationOptions{TargetHost="localhost"},stop.Token);
+bool active=true;string scenario=System.Environment.GetEnvironmentVariable("SELECTOR_BOUNDARY")??throw new Exception("boundary required");
+using var lobby=await NewRebindTaskTlsLobbyClient.OpenAsync(tls,deployment.FactoryIdentity,credential,()=>active,stop.Token);var list=lobby.Current;var row=list.Rows.Single();
+var root=await NewRebindQueuedSessionRoot.SelectAsync(lobby,list,row,deployment.UnifiedIdentity,deployment.TaskIdentity,deployment.MovementIdentity,stop.Token,showTaskSelector:scenario!="default");
+Reject("tasks unavailable before real Ready",()=>{_=root.Tasks;});Check("no UI before root mount",root.GetChildCount()==0);AddChild(root);
+IEnumerable<Node> Desc(Node node){foreach(Node child in node.GetChildren()){yield return child;foreach(var nested in Desc(child))yield return nested;}}
+async Task Until(Func<bool> condition){while(!condition()){stop.Token.ThrowIfCancellationRequested();await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);}}
+if(scenario=="before-ready")
+{
+ RemoveChild(root);try{await root.SelectionReady;}catch(ObjectDisposedException){}Check("Ready-before-exit failure is observed",root.SelectionReady.IsFaulted);AddChild(root);await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);Check("retired pending root never mounts UI",root.GetChildCount()==0);root.QueueFree();
+}
+else
+{
+ await Until(()=>root.SelectionReady.IsCompleted);var ready=await root.SelectionReady;var adapter=root.Tasks;
+ if(scenario=="default")
+ {await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);Check("default root does not opt into UI",root.GetChildCount()==0);var read=adapter.ShowAsync(1267,stop.Token);await Until(()=>read.IsCompleted);await read;Check("default root existing readonly API still works",adapter.Current?.QuestId==1267);RemoveChild(root);root.QueueFree();}
+ else
+ {
+  await Until(()=>Desc(root).Any(n=>n.Name=="NewRebindReadonlyTaskSelector"));var button=Desc(root).OfType<Button>().Single(b=>b.Name=="NewRebindTaskSelect1268");button.EmitSignal(Button.SignalName.Pressed);var pending=adapter.Pending;Check("real mounted selector starts pending read",!pending.IsCompleted);active=false;
+  await Until(()=>pending.IsCompleted);await pending;await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);Check("owner loss retires pending display",adapter.Current is null);Check("owner loss removes mounted UI",!Desc(root).Any(n=>n.Name=="NewRebindReadonlyTaskSelector"));Check("old Ready no longer current",!root.IsCurrent(ready));root.QueueFree();
+ }
+}
+try{await serving;}catch(Exception e)when(e is IOException or OperationCanceledException){}
+using(var cold=NewOrdinaryCharacterDirectory.Open(domain,factory))Check("boundary releases owned directory",cold.List(cold.Authenticate(credential)).Rows.Single().CharacterId==row.CharacterId);
+Console.WriteLine($"PASS TOTAL {checks} REAL_LISTENER_ROOT_BOUNDARY {scenario}");

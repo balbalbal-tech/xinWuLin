@@ -2,13 +2,14 @@ using Godot;
 using Jianxia2.Client.Business;
 namespace Jianxia2.Client.UI;
 // NEW opt-in selector for the existing three protocol tasks, not a task journal.
-// Every selection uses the session's dialogue-close/serial-read coordinator.
+// Every selection uses its owner's serial presentation capability. A guide
+// lifetime closes dialogue first; a queued readonly owner never invents one.
 internal sealed partial class NewRebindTaskSelectorView:Control
 {
- NewRebindTaskSessionLifetime? session;NewRebindSourceTaskEntry? entry;
+ INewRebindTaskPresentation? session;NewRebindSourceTaskEntry? entry;
  readonly List<Button> choices=[];Label? status;bool busy,retired;
  public override void _Ready(){Ui.Fill(this);Theme=Ui.MakeTheme();MouseFilter=MouseFilterEnum.Ignore;}
- internal void Bind(NewRebindTaskSessionLifetime value)
+ internal void Bind(INewRebindTaskPresentation value)
  {
   ArgumentNullException.ThrowIfNull(value);
   if(session is not null||retired)throw new InvalidOperationException("task_selector_already_bound_or_retired");
