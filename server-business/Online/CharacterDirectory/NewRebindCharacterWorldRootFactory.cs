@@ -14,6 +14,7 @@ internal sealed class NewRebindCharacterWorldRootFactory:INewCharacterRootFactor
  readonly XinWuLin.GenericNewQuest.Deployment reviewed;
  readonly NewDefaultGenericQuestStartup startup;readonly NewConfiguredOrdinaryProximityPolicy? proximity;
  public string Identity{get;}
+ internal bool MatchesTaskRuntime(NewConfiguredWorldCatalog candidate,NewConfiguredPopulationCatalog population,NewGuide1267SourceBinding source)=>catalog.IdentitySha256==candidate.IdentitySha256&&this.population==population.IdentitySha256&&reviewed.Sha256==source.Deployment.Sha256;
  public OrdinaryGenericFreshCreationPolicy CreatePolicy(string name,int career)=>OrdinaryGenericFreshCreationPolicy.CreateNamedCareersV2(name,career);
  internal NewRebindCharacterWorldRootFactory(NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationIdentity,string npcIdentity,NewDefaultGenericQuestStartup startup,string reviewedFile,NewConfiguredOrdinaryProximityPolicy? proximity=null)
  {

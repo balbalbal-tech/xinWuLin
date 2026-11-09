@@ -1,0 +1,37 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 strict deployment round trip
+PASS 2 wrong mode refused
+PASS 3 wrong factory refused
+PASS 4 wrong catalog refused
+PASS 5 wrong task refused
+PASS 6 missing identity refused
+PASS 7 relative path refused
+PASS 8 missing directory refused without bootstrap
+PASS 9 missing deployment does not create directory
+PASS 10 duplicate JSON property refused
+PASS 11 credentials not allowed in deployment
+PASS 12 normal public contract excludes private directory and credentials
+PASS 13 normal unauthed TLS refused before takeover
+PASS 14 normal client-direction TLS refused without closing it
+PASS 15 normal concurrent Serve refused preserving owner
+PASS 16 normal production Host dispatch reaches selected root
+PASS 17 normal real Host serves readonly selected task
+PASS 18 normal readonly committed files unchanged
+PASS 19 normal normal/cancel teardown closes owned TLS
+PASS 20 normal existing directory cold opens after dispatcher
+PASS 21 normal cold data still byte-identical
+PASS 22 authentication-rejected public contract excludes private directory and credentials
+PASS 23 authentication-rejected unauthed TLS refused before takeover
+PASS 24 authentication-rejected client-direction TLS refused without closing it
+PASS 25 authentication-rejected concurrent Serve refused preserving owner
+PASS 26 authentication-rejected real protocol rejection closes owned stream
+PASS 27 authentication-rejected failed session releases directory lease
+PASS 28 intent-identity-rejected public contract excludes private directory and credentials
+PASS 29 intent-identity-rejected unauthed TLS refused before takeover
+PASS 30 intent-identity-rejected client-direction TLS refused without closing it
+PASS 31 intent-identity-rejected concurrent Serve refused preserving owner
+System.IO.InvalidDataException: task_lobby_intent_mismatch
+   at Jianxia2.Client.Business.NewRebindTaskTlsLobbyClient.OpenAsync(SslStream stream, String factoryIdentity, String credential, Func`1 active, CancellationToken stop) in /workspace/scratch/82170c2f696a/npc-journal-selection-20261108/client/Business/NewRebindTaskTlsLobbyClient.cs:line 25
+   at Probe.Run(String[] args) in /workspace/scratch/82170c2f696a/rebind-task-lifetime-native-stage-04/Probe.cs:line 45
+   at Probe._Ready() in /workspace/scratch/82170c2f696a/rebind-task-lifetime-native-stage-04/Probe.cs:line 11

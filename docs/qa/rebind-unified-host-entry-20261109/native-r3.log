@@ -1,0 +1,48 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 strict deployment round trip
+PASS 2 wrong mode refused
+PASS 3 wrong factory refused
+PASS 4 wrong catalog refused
+PASS 5 wrong task refused
+PASS 6 missing identity refused
+PASS 7 relative path refused
+PASS 8 missing directory refused without bootstrap
+PASS 9 missing deployment does not create directory
+PASS 10 duplicate JSON property refused
+PASS 11 credentials not allowed in deployment
+PASS 12 factory internally bound to wrong population refused
+PASS 13 all rejected configs left directory lease available
+PASS 14 normal public contract excludes private directory and credentials
+PASS 15 normal unauthed TLS refused before takeover
+PASS 16 normal client-direction TLS refused without closing it
+PASS 17 normal concurrent Serve refused preserving owner
+PASS 18 normal production Host dispatch reaches selected root
+PASS 19 normal real Host serves readonly selected task
+PASS 20 normal readonly committed files unchanged
+PASS 21 normal normal/cancel teardown closes owned TLS
+PASS 22 normal existing directory cold opens after dispatcher
+PASS 23 normal cold data still byte-identical
+PASS 24 authentication-rejected public contract excludes private directory and credentials
+PASS 25 authentication-rejected unauthed TLS refused before takeover
+PASS 26 authentication-rejected client-direction TLS refused without closing it
+PASS 27 authentication-rejected concurrent Serve refused preserving owner
+PASS 28 authentication-rejected real protocol rejection closes owned stream
+PASS 29 authentication-rejected failed session releases directory lease
+PASS 30 intent-identity-rejected public contract excludes private directory and credentials
+PASS 31 intent-identity-rejected unauthed TLS refused before takeover
+PASS 32 intent-identity-rejected client-direction TLS refused without closing it
+PASS 33 intent-identity-rejected concurrent Serve refused preserving owner
+PASS 34 intent-identity-rejected real protocol rejection closes owned stream
+PASS 35 intent-identity-rejected failed session releases directory lease
+PASS 36 cancel public contract excludes private directory and credentials
+PASS 37 cancel unauthed TLS refused before takeover
+PASS 38 cancel client-direction TLS refused without closing it
+PASS 39 cancel concurrent Serve refused preserving owner
+PASS 40 cancel production Host dispatch reaches selected root
+PASS 41 cancel real Host serves readonly selected task
+PASS 42 cancel readonly committed files unchanged
+PASS 43 cancel normal/cancel teardown closes owned TLS
+PASS 44 cancel existing directory cold opens after dispatcher
+PASS 45 cancel cold data still byte-identical
+PASS TOTAL 45 REAL_GODOT_TLS_EXISTING_DIRECTORY_HOST_DISPATCH_NO_DEFAULT_LISTENER
