@@ -3614,3 +3614,11 @@ BasicAttackMissileSource固定prototype74、delay5/life11；DaxumiMissileSource�
 - Restore最终39/37检查分别为生产Directory关闭并Open同持久根后真实TLS重选、正常一次恢复和实际commit后篡改Unknown；核业务/位置/life不变、旧owner退休及已attached拒绝。旧同Directory实例35/38仅为重选结果；首次真冷开39检查后fixture重复Dispose退出134，不算成功，后续修正夹具后退出0。66直接编译源身份不等于所有依赖全量证明；未验64绑定耗尽、自动恢复、exchange适配器或UI/Main。此前“Restore未接”为历史提交边界，此次仅关闭显式传输与真实冷开缺口。
 - 技能固定提交 `f10627e1541555d95cacb5d5ad5ec6de0f1cfbf7`，来源 `tests/WindupRemainingBar/README.md`：NEW蓝色头顶剩余条仅依既有已协商、成功起手的同intent lease出现，复用真实HP Control的相机投影/位置/缩放。默认未协商不创建条；hurt/缺新事实/完整空集/到期/生命或归属失效隐藏，Control另核同帧HP revision/generation/pose。隐藏不证明服务器已取消，条不表示保护、攻击范围或必中，不改协议/伤害/动画时序。
 - 剩余条最终60条实际Actor对象/Camera3D投影/Control几何检查（既有41加19）；旧50为历史同生产源码初验。headless中手动推进回调，非像素或_Draw渲染验收，非完整Main/TCP联测；2000ms DTO恢复与500ms仅到期边界保留。两项均不解决独立启动scene原进程guard失败，未重试或混入该候选。
+
+### queued唯一展示归属：显式guide组合而非原生入口完成
+
+固定提交 `b8207ce622b0bea52b917bf1abd450831668a902`，来源 `docs/qa/rebind-queued-exchange-20261109/README.md`。readonly source与guide exchange改为共享handoff内永久单向claim，失败构造不关闭合法owner，不释放重领，不另建reader。coordinator新增默认false的enableGuide：旧路径仍唯一readonly Tasks；显式guide路径创建一个真实NewRebindTaskSessionLifetime并复用其Tasks，切面板仍走原取消对白/串行流程。exchange转发已发布Begin/ACK/Accept/Cancel/Restore，不伪造完整guide或自动动作；该能力可写Genesis/接取/绑定，不能统称只读。
+
+四个独立console真实TLS模式为direct exchange46、guide coordinator41（最终r2实查Pump后退休）、readonly22、readonly coordinator22，含重复前置，不相加作独立功能数。双向claim拒绝后合法owner继续工作，Tasks引用同一对象，退休不可重领；默认模式夹具显式传false，默认值由源码声明核对。68直接Compile源前后一致；初始coordinator退休弱断言及补验均保留。Restore本轮未重测，仍引用d0614abf真实冷开证据。
+
+本次关闭独占exchange/lifetime组合缺口，未给Godot root接原生guide、未接默认Main或受限登录scene；纯业务/展示数据契约测试不是渲染UI验收。原scene资源guard失败仍在，不因console组合通过而解除。

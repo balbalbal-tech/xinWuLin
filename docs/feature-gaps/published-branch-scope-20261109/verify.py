@@ -1,6 +1,8 @@
 import subprocess,json,hashlib,pathlib
 base='b40e2c87871573553ad2340f415fc12a3b67d7a2'
 rows=[
+('b8207ce622b0bea52b917bf1abd450831668a902', 'docs/qa/rebind-queued-exchange-20261109/README.md', ['permanent, single presentation claim', 'enableGuide=false', 'PASS TOTAL 46', 'PASS TOTAL 41', 'All68 actual Compile', 'No rendered UI acceptance']),
+
 ('d0614abf6e0c14f928bcb4923ffdd65e38098ebc', 'docs/qa/rebind-queued-restore-20261109/README.md', ['**39 checks**', '**37 checks**', 'exited134', 'not automatic recovery of unknown Accept', 'Restore is a durable write']),
 ('f10627e1541555d95cacb5d5ad5ec6de0f1cfbf7', 'tests/WindupRemainingBar/README.md', ['60 actual assertions', 'Default unnegotiated paths never create', 'No rendered pixels', '500ms case demonstrates expiry']),
 

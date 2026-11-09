@@ -4,6 +4,12 @@
   "scope": "Fixed Git blobs and ancestry only; no historical tests rerun",
   "sources": [
     {
+      "commit": "b8207ce622b0bea52b917bf1abd450831668a902",
+      "path": "docs/qa/rebind-queued-exchange-20261109/README.md",
+      "sha256": "fed9c1d65395d5829ca4fe3a652729d73ae419de0f9796985c2b7ca87d3111ac",
+      "not_ancestor_of_main": true
+    },
+    {
       "commit": "d0614abf6e0c14f928bcb4923ffdd65e38098ebc",
       "path": "docs/qa/rebind-queued-restore-20261109/README.md",
       "sha256": "a2b55b148f1dea7fd848c4d0fb36634e79dbb20b6274cc80f1178154824b168a",
