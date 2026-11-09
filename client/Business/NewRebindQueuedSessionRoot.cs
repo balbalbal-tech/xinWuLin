@@ -36,7 +36,7 @@ internal sealed partial class NewRebindQueuedSessionRoot:Node
  {
   if(retired)return;retired=true;
   try{coordinator.Dispose();}catch(Exception error){Failure??=error;}
-  finally{try{RetireNpcActors();}finally{RetireGuideView();if(selector is not null&&GodotObject.IsInstanceValid(selector)){selector.Hide();selector.QueueFree();}selector=null;}}
+  finally{try{RetireNpcActors();}finally{try{RetireGuideView();}finally{try{RetireRoleMenu();}finally{if(selector is not null&&GodotObject.IsInstanceValid(selector)){selector.Hide();selector.QueueFree();}selector=null;}}}}
  }
  public override void _ExitTree()=>Retire();
 }

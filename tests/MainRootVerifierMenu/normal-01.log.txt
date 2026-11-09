@@ -1,0 +1,116 @@
+INPUT_SHA_OK compile=352 actor=47 root=5; NEW ROOT MENU PROBE
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/main-integration-validation-20261109/root-role-menu-test/RootRoleMenu.csproj (in 309 ms).
+  RootRoleMenu -> /workspace/scratch/82170c2f696a/main-integration-validation-20261109/root-role-menu-test/.godot/mono/temp/bin/Debug/Jianxia2.BusinessHost.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:12.17
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 actual runtime MVID Jianxia2.BusinessHost.Tests
+PASS 2 runtime PE GUID Stamp and age match complete portable PDB ID
+PASS 3 runtime PE binds normalized portable PDB checksum
+PASS 4 actual loaded PDB source Probe.cs
+PASS 5 actual loaded PDB source NewRebindQueuedSessionRoot.cs
+PASS 6 actual loaded PDB source NewRebindQueuedSessionRoot.Roles.cs
+PASS 7 actual loaded PDB source NewRebindQueuedSessionCoordinator.Roles.cs
+PASS 8 actual loaded PDB source NewRebindNpcRoleMenu.cs
+PASS 9 actual loaded PDB source NewRebindTaskSessionLifetime.cs
+PASS 10 actual loaded PDB source NewRebindTaskSessionLifetime.Completion.cs
+PASS 11 actual loaded PDB source NewRebindQueuedSessionRoot.RoleMenu.cs
+PASS 12 actual new Shared holds Role codec exactly once
+PASS 13 actual runtime MVID Jianxia2.Shared
+PASS 14 exact successful roles Shared loaded
+PASS 15 actual runtime MVID All31ManualLevelAggregate
+PASS 16 exact successful Store donor loaded
+PASS 17 actual runtime MVID GenericNewQuestCore
+PASS 18 exact successful Core donor loaded
+PASS 19 actual planned viewport1280x720
+PASS 20 old16 map identity cannot authorize18
+PASS 21 client-like displaced pose cannot enter
+PASS 22 wrong connection cannot consume execution selection
+PASS 23 wrong stream preserves root and no lease
+PASS 24 real selected MapJournal enters source spawn
+PASS 25 level1 request cannot create guide genesis
+PASS 26 rejected low level leaves actual root exact
+PASS 27 native timed position CAS
+PASS 28 real root1207 Accept
+PASS 29 native timed position CAS
+PASS 30 original1207 complete source dialogue pages available
+PASS 31 real root1207 Talk
+PASS 32 real root1207 Submit
+PASS 33 actual manual level2
+PASS 34 actual manual level3
+PASS 35 actual70 earned30 spent
+PASS 36 native timed position CAS
+PASS 37 root only Pump completed roles with no child UI
+PASS 38 root owns unique same Tasks and lifetime
+PASS 39 actual roles retain same owner
+PASS 40 real source Begin
+PASS 41 real source ACK 0
+PASS 42 real source ACK 1
+PASS 43 real source ACK 2
+PASS 44 real source ACK 3
+PASS 45 real Accept
+PASS 46 confirmed source-target Stop
+PASS 47 actual source guide3d target
+TARGET -30.892200469970703 0 10.029999732971191 DIST2 0
+PASS 48 Visited exact root increment
+PASS 49 Visit awards no experience
+PASS 50 Visit preserves actual position
+PASS 51 old observation rejected locally
+PASS 52 duplicate rejected without second transaction
+PASS 53 same owner inspects after duplicate
+PASS 54 authoritative Inspect Ready progress1
+PASS 55 persisted Visit has no reward records
+PASS 56 publisher is not verifier authority
+PASS 57 verifier Stop confirmed
+PASS 58 explicit root opens original group
+PASS 59 real source SimHei loaded without fallback
+PASS 60 actual Button and Label inherit original font
+PASS 61 actual inherited font sizes22
+PASS 62 two explicit roles on one actual entity
+PASS 63 separate confirm initially hidden
+PASS 64 Publisher visibly disabled instead of v1 conversion
+GEOMETRY Role1268Publisher visible=True tree=True rect=(32, 94), (459, 31) viewport=(0, 0), (1280, 720) menu=(32, 32), (459, 200) window=(1280, 720)
+PASS 65 visible button inside viewport Role1268Publisher
+PASS 66 disabled Publisher causes no submit preparation or root change
+PASS 67 foreign and copied group preserve active menu
+PASS 68 root can show unsupported original source group
+PASS 69 other Verifier explicitly disabled 1268
+PASS 70 root can show unsupported original source group
+PASS 71 other Verifier explicitly disabled 1269
+PASS 72 explicit root opens original group
+GEOMETRY Role1267Verifier visible=True tree=True rect=(32, 59), (459, 31) viewport=(0, 0), (1280, 720) menu=(32, 32), (459, 200) window=(1280, 720)
+PASS 73 visible button inside viewport Role1267Verifier
+PASS 74 explicit root opens original group
+PASS 75 new Bind ignores late old Ready
+GEOMETRY Role1267Verifier visible=True tree=True rect=(32, 59), (459, 31) viewport=(0, 0), (1280, 720) menu=(32, 32), (459, 200) window=(1280, 720)
+PASS 76 visible button inside viewport Role1267Verifier
+PASS 77 Verifier explicit operation shows independent confirmation
+GEOMETRY RoleMenuClose visible=True tree=True rect=(32, 217), (459, 31) viewport=(0, 0), (1280, 720) menu=(32, 32), (459, 216) window=(1280, 720)
+PASS 78 visible button inside viewport RoleMenuClose
+PASS 79 close dismisses exact confirmation without closing root owner
+PASS 80 explicit root opens original group
+GEOMETRY Role1267Verifier visible=True tree=True rect=(32, 59), (459, 31) viewport=(0, 0), (1280, 720) menu=(32, 32), (459, 200) window=(1280, 720)
+PASS 81 visible button inside viewport Role1267Verifier
+PASS 82 fresh explicit verifier restores confirmation
+GEOMETRY RoleMenuConfirm visible=True tree=True rect=(32, 182), (459, 31) viewport=(0, 0), (1280, 720) menu=(32, 32), (459, 216) window=(1280, 720)
+PASS 83 visible button inside viewport RoleMenuConfirm
+PASS 84 single source reward650 and completed task
+PASS 85 one Submit root commit
+PASS 86 confirmed receipt is authoritative
+PASS 87 actual UI reports completion and consumes confirm
+GEOMETRY RoleMenuClose visible=True tree=True rect=(32, 181), (459, 31) viewport=(0, 0), (1280, 720) menu=(32, 32), (459, 200) window=(1280, 720)
+PASS 88 visible button inside viewport RoleMenuClose
+PASS 89 close after receipt preserves owner
+PASS 90 root still reads after menu close
+PASS 91 explicit root opens original group
+PASS 92 root has only its role menu not Actor or old selector
+PASS 93 actual root ExitTree retires menu and sole owner
+PASS 94 server closes without deadline
+PASS 95 cold Store preserves single reward receipt bytes
+PASS TOTAL 95 REAL_ROOT_VERIFIER_MENU_TLS normal

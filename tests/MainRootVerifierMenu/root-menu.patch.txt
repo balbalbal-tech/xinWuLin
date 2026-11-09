@@ -1,0 +1,68 @@
+--- /dev/null
++++ b/client/Business/NewRebindQueuedSessionRoot.RoleMenu.cs
+@@ -0,0 +1,36 @@
++using Godot;
++using Jianxia2.Client.UI;
++namespace Jianxia2.Client.Business;
++internal sealed partial class NewRebindQueuedSessionRoot
++{
++ NewRebindNpcRoleMenu? roleMenu;long roleMenuGeneration;
++ // Explicit roles-v2 entity choice. Only Verifier 1267 is enabled here;
++ // Publisher is deliberately unbound rather than reinterpreted as a v1 row.
++ internal bool OpenRoleMenu(NewRebindNpcRoleActions.EntityGroup? group)
++ {
++  if(group is null||retired||coordinator.IsRetired||!IsInsideTree()||IsQueuedForDeletion()||!SelectionReady.IsCompletedSuccessfully)return false;
++  var actions=coordinator.RoleActions;
++  if(!actions.Groups.Any(candidate=>ReferenceEquals(candidate,group)))return false;
++  RetireRoleMenu();long generation=++roleMenuGeneration;
++  var menu=new NewRebindNpcRoleMenu{Name="NewRebindRolesMenu",Position=new(32,32)};
++  bool Current()=>GodotObject.IsInstanceValid(this)&&!retired&&!coordinator.IsRetired&&IsInsideTree()&&!IsQueuedForDeletion()&&roleMenuGeneration==generation&&ReferenceEquals(roleMenu,menu)&&ReferenceEquals(coordinator.RoleActions,actions);
++  try
++  {
++   roleMenu=menu;AddChild(menu);
++   menu.Bind(actions,group,coordinator.GuideSession,Current,openPublisher:null);
++   return true;
++  }
++  catch
++  {
++   if(ReferenceEquals(roleMenu,menu))RetireRoleMenu();
++   else if(GodotObject.IsInstanceValid(menu)){menu.Retire();menu.QueueFree();}
++   throw;
++  }
++ }
++ void RetireRoleMenu()
++ {
++  ++roleMenuGeneration;var menu=roleMenu;roleMenu=null;
++  if(menu is null||!GodotObject.IsInstanceValid(menu))return;
++  try{menu.Retire();}finally{menu.QueueFree();}
++ }
++}
+--- a/client/Business/NewRebindQueuedSessionRoot.cs
++++ b/client/Business/NewRebindQueuedSessionRoot.cs
+@@ -36,7 +36,7 @@
+  {
+   if(retired)return;retired=true;
+   try{coordinator.Dispose();}catch(Exception error){Failure??=error;}
+-  finally{try{RetireNpcActors();}finally{RetireGuideView();if(selector is not null&&GodotObject.IsInstanceValid(selector)){selector.Hide();selector.QueueFree();}selector=null;}}
++  finally{try{RetireNpcActors();}finally{try{RetireGuideView();}finally{try{RetireRoleMenu();}finally{if(selector is not null&&GodotObject.IsInstanceValid(selector)){selector.Hide();selector.QueueFree();}selector=null;}}}}
+  }
+  public override void _ExitTree()=>Retire();
+ }
+--- a/client/Business/NewRebindTaskSessionLifetime.cs
++++ b/client/Business/NewRebindTaskSessionLifetime.cs
+@@ -47,11 +47,13 @@
+   }
+   catch{Dispose();throw;}finally{transitions.Release();}
+  }
+- internal async Task<bool> ConfirmDialogueAsync(NewRebindDialogueDisplay expected,CancellationToken stop)
++ internal async Task<bool> ConfirmDialogueAsync(NewRebindDialogueDisplay expected,CancellationToken stop,Func<bool>? presentationCurrent=null)
+  {
++  bool Current(){try{return presentationCurrent?.Invoke()??true;}catch{return false;}}
++  if(!Current())return false;
+   Require();if(!dialogue.IsCurrent(expected))return false;
+   await transitions.WaitAsync(stop);
+-  try{Require();if(!dialogue.IsCurrent(expected))return false;DismissCompletion();return await dialogue.ConfirmAsync(expected,stop);}
++  try{if(!Current())return false;Require();if(!dialogue.IsCurrent(expected))return false;DismissCompletion();return await dialogue.ConfirmAsync(expected,stop);}
+   catch{Dispose();throw;}finally{transitions.Release();}
+  }
+  internal async Task CloseDialogueAsync(NewRebindDialogueDisplay? expected,CancellationToken stop)
