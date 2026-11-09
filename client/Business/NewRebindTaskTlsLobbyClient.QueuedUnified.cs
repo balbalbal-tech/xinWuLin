@@ -25,8 +25,9 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
   catch{handoff?.Dispose();if(transferred)stream.Dispose();else Dispose();throw;}
   finally{serial.Release();}
  }
- // Ready plus explicit task/movement reads. No mutations or Main route.
- internal sealed class QueuedUnifiedHandoff:IDisposable
+ // One queued receiver: reads plus explicit guide Begin/ACK/Cancel. Begin may
+ // persist Genesis; no Accept/Submit or automatic/default Main actions.
+ internal sealed partial class QueuedUnifiedHandoff:IDisposable
  {
   internal sealed record ReadySnapshot(object Owner,string CharacterId,uint Map,long Epoch,long Connection,long StoreRevision,string RootSha256,long Sequence=0);
   readonly GameConnection connection=new();readonly Func<bool> active;readonly QueuedSelection selected;
@@ -34,7 +35,7 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
   readonly TaskCompletionSource<ReadySnapshot> ready=new(TaskCreationOptions.RunContinuationsAsynchronously);
   readonly object stateGate=new();
   NewRebindGuideReply? taskReady;NewRebindMovementReply? movementReady;NewRebindMovementState? latestMovement;ReadySnapshot? snapshot;int closed,pumping,joinSent;long sequence;
-  sealed record Pending(long Id,ReadySnapshot Before,bool Movement,TaskCompletionSource<object> Completion);
+  sealed record Pending(long Id,ReadySnapshot Before,bool Movement,TaskCompletionSource<object> Completion,NewRebindGuideOperation? Guide=null);
   Pending? pending;
   internal sealed record Inspection(ReadySnapshot Observation,NewRebindGuideCode Code,IReadOnlyList<NewRebindGuideTaskState> Tasks);
   internal sealed record MovementReading(ReadySnapshot Observation,NewRebindMovementCode Code,NewRebindMovementState State);
@@ -50,7 +51,7 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
     if(taskReady is null||movementReady?.State is null)throw new InvalidOperationException("queued_inspect_not_ready");
     long id=checked(sequence+1);
     bytes=movement?NewRebindMovementProtocol.Encode(new NewRebindMovementRequest(1,NewRebindMovementProtocol.Mode,movementReady.Identity,movementReady.Nonce,id,NewRebindMovementOperation.Read,expected.StoreRevision,expected.RootSha256,0,0)):NewRebindGuideProtocol.Encode(new(7,NewRebindGuideProtocol.Mode,taskReady.SessionIdentity,taskReady.Nonce,id,NewRebindGuideOperation.InspectTasks,expected.StoreRevision,expected.RootSha256,0,0,0,0,""));
-    request=new(id,expected,movement,new(TaskCreationOptions.RunContinuationsAsynchronously));pending=request;sequence=id;
+    guidePages=[];request=new(id,expected,movement,new(TaskCreationOptions.RunContinuationsAsynchronously));pending=request;sequence=id;
    }
    using var timeout=CancellationTokenSource.CreateLinkedTokenSource(stop,deadline.Token);timeout.CancelAfter(TimeSpan.FromSeconds(15));
    using var registration=timeout.Token.Register(()=>{lock(stateGate){if(ReferenceEquals(pending,request))Fail(new OperationCanceledException("queued_inspect_cancelled_or_timed_out"));}});
@@ -96,7 +97,7 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
    try
    {
     if(!active()||!connection.Connected||!connection.IsReceiveGeneration(generation)){Fail(new InvalidOperationException("queued_unified_owner_retired"));return;}
-    ConnectionReceiveDispatcher.Drain(connection,()=>Volatile.Read(ref closed)==0&&active()&&connection.IsReceiveGeneration(generation),Receive,()=>Fail(new EndOfStreamException("queued_unified_closed")),4,e=>Fail(e),e=>e is InvalidDataException or InvalidOperationException or OperationCanceledException or System.Text.Json.JsonException);
+    ConnectionReceiveDispatcher.Drain(connection,()=>Volatile.Read(ref closed)==0&&active()&&connection.IsReceiveGeneration(generation),Receive,()=>Fail(new EndOfStreamException("queued_unified_closed")),4,e=>Fail(e),e=>e is InvalidDataException or InvalidOperationException or OperationCanceledException or System.Text.Json.JsonException or GuideOutcomeUnknownException);
    }
    catch(Exception e){Fail(e);throw;}
    finally{Volatile.Write(ref pumping,0);}
@@ -108,6 +109,7 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
    if(snapshot is not null)
    {
     var request=pending??throw new InvalidDataException("queued_inspect_unsolicited_reply");
+    if(request.Guide is not null){ReceiveGuideReply(packet,request);return;}
     if(request.Movement)
     {
      if(packet.Opcode!=NewRebindMovementProtocol.Reply)throw new InvalidDataException("queued_read_movement_opcode");
@@ -141,8 +143,8 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
    snapshot=new(this,state.CharacterId,state.Map,state.Epoch,state.Connection,state.StoreRevision,state.RootSha256);
    deadline.CancelAfter(Timeout.InfiniteTimeSpan);ready.TrySetResult(snapshot);
   }
-  void Fail(Exception error){lock(stateGate){if(Interlocked.Exchange(ref closed,1)!=0)return;connection.Dispose();ready.TrySetException(error);pending?.Completion.TrySetException(error);pending=null;}}
-  public void Dispose(){Fail(new ObjectDisposedException(nameof(QueuedUnifiedHandoff)));cancellation.Dispose();deadline.Dispose();}
+  void Fail(Exception error){lock(stateGate){if(Interlocked.Exchange(ref closed,1)!=0)return;guidePages=[];try{connection.Dispose();}finally{ready.TrySetException(error);pending?.Completion.TrySetException(error);pending=null;}}}
+  public void Dispose(){try{Fail(new ObjectDisposedException(nameof(QueuedUnifiedHandoff)));}finally{try{cancellation.Dispose();}finally{deadline.Dispose();}}}
  }
 }
 
