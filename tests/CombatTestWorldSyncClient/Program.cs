@@ -89,4 +89,40 @@ if(args.Length==2)
     Check(bs.Revision==a.Revision&&bs.PlayerRevision==a.PlayerRevision&&bs.ActorRevision==a.ActorRevision,"real_host_cooldown_no_revision_change");
     Check(bs.Items.Any(i=>!i.CanUse&&a.Items.Any(n=>n.InstanceId==i.InstanceId&&(n.CanUse!=i.CanUse||n.UnavailableCode!=i.UnavailableCode)&&n.CooldownUntilUnixMs==i.CooldownUntilUnixMs)),"real_host_natural_expiry_qualification");
 }
+// Equipment cache must never cross a character-generation boundary, even when
+// its item hash happens to be identical. No network, nonce or scene is simulated.
+var equipmentOwner=new CombatTestWorldSyncBuffer.Owner(1,new(1,3,7,1,"equipment-session","equipment-map",100,10025));
+var equipmentState=beforeCooldown;
+var equipmentReply=Full(equipmentState);
+var equipmentBuffer=new CombatTestWorldSyncBuffer();
+Check(equipmentBuffer.TryPrepare(equipmentOwner,equipmentReply,out var equipmentCandidate),"equipment_generation_old_full_prepared");
+equipmentBuffer.Commit(equipmentCandidate);
+var nextOwner=equipmentOwner with{View=equipmentOwner.View with{CharacterGeneration=2}};
+var nextState=equipmentState with{Generation=2};
+Check(equipmentBuffer.Request(nextOwner).InventoryHash=="","equipment_generation_new_owner_no_old_hash");
+Check(!equipmentBuffer.TryPrepare(nextOwner,equipmentReply,out _),"equipment_generation_old_full_denied");
+Check(!equipmentBuffer.TryPrepare(nextOwner,Unchanged(equipmentReply),out _),"equipment_generation_old_unchanged_denied");
+Check(!equipmentBuffer.TryPrepare(nextOwner,Unchanged(Full(nextState)),out _),"equipment_generation_new_owner_requires_full_even_identical_items");
+Check(equipmentBuffer.Request(equipmentOwner).InventoryHash==equipmentReply.WorldSync!.Inventory.Hash,"equipment_generation_rejections_do_not_publish");
+Check(equipmentBuffer.TryPrepare(nextOwner,Full(nextState),out equipmentCandidate),"equipment_generation_new_full_prepared");
+equipmentBuffer.Commit(equipmentCandidate);
+Check(equipmentBuffer.Request(equipmentOwner).InventoryHash=="","equipment_generation_old_owner_retired_after_new_commit");
+Check(!equipmentBuffer.TryPrepare(nextOwner,equipmentReply,out _),"equipment_generation_late_old_full_denied_after_commit");
+Check(equipmentBuffer.TryPrepare(nextOwner,Unchanged(Full(nextState)),out equipmentCandidate)&&equipmentCandidate.State.Items.Single(i=>i.InstanceId==2).EquipmentSlot==2,
+ "equipment_generation_new_unchanged_retains_confirmed_worn_instance");
+// Saved death and revival are authoritative snapshots, not local HP edits used
+// to authorize a real request. Mutation pending/unknown handling lives elsewhere.
+var deadEquipment=nextState with{Hp=0,ActorRevision=6,PlayerRevision=6,Revision=6,
+ Items=nextState.Items.Select(i=>i with{CanEquip=false,CanUnequip=false,CanUse=false,UnavailableCode="combat_test_item_actor_dead"}).ToArray()};
+Check(equipmentBuffer.TryPrepare(nextOwner,Full(deadEquipment),out equipmentCandidate),"equipment_saved_death_snapshot_prepared");
+equipmentBuffer.Commit(equipmentCandidate);
+Check(!CombatTestItemGate.TryIntent(equipmentCandidate.State,2,1,"unequip",1000,out _,out _),"equipment_saved_death_blocks_unequip");
+Check(!CombatTestItemGate.TryIntent(equipmentCandidate.State,1,1,"use-potion",1000,out _,out _),"equipment_saved_death_blocks_potion");
+var aliveEquipment=nextState with{ActorRevision=7,PlayerRevision=7,Revision=7};
+Check(equipmentBuffer.TryPrepare(nextOwner,Full(aliveEquipment),out equipmentCandidate),"equipment_saved_revival_snapshot_prepared");
+equipmentBuffer.Commit(equipmentCandidate);
+Check(CombatTestItemGate.TryIntent(equipmentCandidate.State,2,1,"unequip",1000,out _,out _),"equipment_saved_revival_allows_authorized_unequip");
+equipmentBuffer.Clear();
+Check(equipmentBuffer.Request(nextOwner).InventoryHash==""&&!equipmentBuffer.TryPrepare(nextOwner,Unchanged(Full(aliveEquipment)),out _),
+ "equipment_disconnect_clear_requires_fresh_full");
 Console.WriteLine($"PASS {checks} WorldSync client contracts");

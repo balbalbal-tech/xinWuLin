@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 4.27,
+  "peak_group_rss_kib": 334728,
+  "peak_process_rss_kib": 199588,
+  "command": [
+    "bash",
+    "-c",
+    "dotnet restore tests/CombatTestWorldSyncClient/CombatTestWorldSyncClient.csproj --configfile tests/CombatTestItemUnavailableText/NuGet.Config --disable-parallel && dotnet run --no-restore --project tests/CombatTestWorldSyncClient/CombatTestWorldSyncClient.csproj -p:UseSharedCompilation=false -p:BuildInParallel=false -m:1"
+  ]
+}
