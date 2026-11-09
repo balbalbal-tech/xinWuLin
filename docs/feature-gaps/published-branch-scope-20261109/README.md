@@ -21,3 +21,5 @@
 - **地图入口底图定位**：[aa59ff13](https://github.com/balbalbal-tech/xinWuLin/commit/aa59ff1327e4c91413f250e6affce3e3a611f554)，来源 `tests/WorldMapPortalLocateNative/README.md`。64条实际View原生检查使用现有map25/8图片与标定，定位保留缩放；导航事件始终0。入口目录行是合成边界夹具，不证明这些入口属于原版数据；不移动/传送，不含渲染像素或权威移动验收。
 
 本增量由同目录静态校验脚本核固定README字节与main祖先边界，不重跑任何组件、Godot或TLS测试。
+
+后续同批固定来源：技能[95faaca3](https://github.com/balbalbal-tech/xinWuLin/commit/95faaca32cfc71dbc6ab4458315bcac1393d1797)新增默认关闭的独立NEW主动感知/打断组合，53真实TCP、12Bind/Preflight、8身份分域，非Main/动画/TLS；任务[40284c7e](https://github.com/balbalbal-tech/xinWuLin/commit/40284c7ef40abac477f6079e608001d2096bb5d2)修复排队旧对白关闭误关新对白，17真实Form受控exchange，非TLS/Main。具体隔离与未验边界见[FEATURE-GAPS后续条目](../../FEATURE-GAPS.md)，不将旧阶段结果累加为全量。

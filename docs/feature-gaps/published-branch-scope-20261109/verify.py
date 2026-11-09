@@ -1,6 +1,8 @@
 import subprocess,json,hashlib,pathlib
 base='b40e2c87871573553ad2340f415fc12a3b67d7a2'
 rows=[
+('95faaca32cfc71dbc6ab4458315bcac1393d1797','docs/proactive-hit-interrupt-20261109/README.md',['53 actual Loopback TCP','12 actual','eight extra','not executed','not recovered GS AI']),
+('40284c7ef40abac477f6079e608001d2096bb5d2','docs/qa/dialogue-dismiss-owner-native-20261109/README.md',['17 actual Godot','controlled exchange','no main client entry','Conversation identity']),
 ('0c71daa8cb77492d48bc771fbcff20de4c5c4b55','docs/attack-selection-cancel-20261109/README.md',['1,076','129 additional','static input/renderer','no TCP scenario was rerun']),
 ('29211d1ca5ddd29c816cebf4786f4daf80fda3dc','docs/qa/task-selector-native-20261109/README.md',['30 client checks','exactly4 readonly frames','NOT asserted as real-TLS','1280x720','No protocol expansion']),
 ('34f9135fe104fd7e2c5dfb5ad3a8968cc6bb9542','tests/MultiPartBagExpiry/README.md',['19 actual schema15','synthetic','not native Godot','not prior49/71']),
