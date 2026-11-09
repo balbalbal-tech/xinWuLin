@@ -38,10 +38,11 @@ namespace Jianxia2.BusinessHost
     {
         private sealed class RootEnemyEngagement(MobileOrdinaryMapEntry npc){public readonly Peer Peer=new();public MobileOrdinaryMapEntry Npc=npc;public object NpcCreation=npc.CreationIdentity;}
         private readonly object _gate=new();private Maps? _mobileOrdinaryMaps=new();private Core? _mobileCore=new();private RootEnemyEngagement? _mobileRootEnemyEngagement;
-        private bool AllBusinessSaved=true,_unpublishedRecoveryRequired,_mobileRootEnemyChaseRequired,Paused;private int Published;
+        private bool AllBusinessSaved=true,_unpublishedRecoveryRequired,_mobileRootEnemyChaseRequired,Paused,Fettered,_disposed;private int Published;
         private void EnterMobileGlobalRecovery()=>_unpublishedRecoveryRequired=true;
         private void PublishMobileRootEnemyChaseWalk(object notice)=>Published++;
         private bool IsRootEnemyControlPaused(MobileOrdinaryMapEntry npc)=>Paused;
+        private bool IsRootEnemyFettered(MobileOrdinaryMapEntry npc)=>Fettered;
         public static void Probe()
         {
             int checks=0;void Check(bool ok,string label){if(!ok)throw new Exception(label);checks++;Console.WriteLine("PASS "+label);}
@@ -71,6 +72,16 @@ namespace Jianxia2.BusinessHost
             h=Fresh();h._mobileRootEnemyReturnHome!.Plans=4;Tick(h);Check(h._mobileRootEnemyReturnHome is null,"plan budget exhausted retires");
             h=Fresh();h.AllBusinessSaved=false;Tick(h);Check(h._mobileRootEnemyReturnHome is null,"unsaved state stops return");
             h=new();n=new();h._mobileOrdinaryMaps!.Entry=n;var legacy=new RootEnemyEngagement(n);legacy.Peer.BladeRootEnemyChaseAccepted=false;h.BeginRootEnemyReturnHome(legacy);Check(h._mobileRootEnemyReturnHome is null,"legacy stationary capability unchanged");
+            h=Fresh();n=h._mobileOrdinaryMaps!.Entry!;Tick(h);h.Fettered=true;Tick(h);
+            Check(n.Creature.Queue.PendingCount==0&&n.Creature.Stops==1&&h._mobileRootEnemyReturnHome is not null,"fetter independently stops FIFO without losing return intent");
+            h.Fettered=false;h._mobileCore!.Frame=5;Tick(h);Check(n.Creature.Plans==1,"fetter does not reset replan throttle");
+            h._mobileCore.Frame=6;Tick(h);Check(n.Creature.Plans==2,"fresh frame resumes after fetter release");
+            h=Fresh();h.Fettered=true;h._mobileCore!.Frame=400;Tick(h);Check(h._mobileRootEnemyReturnHome is null,"fetter cannot extend total return deadline");
+            h=new();h._disposed=true;n=new();h._mobileOrdinaryMaps!.Entry=n;h.BeginRootEnemyReturnHome(new(n));
+            Check(h._mobileRootEnemyReturnHome is null&&n.Creature.Plans==0,"disposed server cannot start return");
+            h=Fresh();h._unpublishedRecoveryRequired=true;Tick(h);Check(h._mobileRootEnemyReturnHome is null,"unpublished recovery retires return");
+            h=Fresh();n=h._mobileOrdinaryMaps!.Entry!;n.Creature.Queue.CurrentToken=new();Tick(h);Check(n.Creature.Plans==0,"current FIFO token prevents duplicate route");
+            h=Fresh();n=h._mobileOrdinaryMaps!.Entry!;n.Creature.Queue.RouteToken=new();Tick(h);Check(n.Creature.Plans==0,"route FIFO token prevents duplicate route");
             Check(new BusinessServer()._mobileRootEnemyReturnHome is null,"cold construction has no route replay");
             Console.WriteLine($"PASS {checks} scheduler-adapter checks; no live navigation or TCP claim");
         }
