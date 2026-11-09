@@ -3607,3 +3607,10 @@ BasicAttackMissileSource固定prototype74、delay5/life11；DaxumiMissileSource�
 - 狂暴验证分域：43条真实Core/authority/controller受控时钟边界；67条真实loopback TCP，合法移动/三击后观测周期约1513/1528/1527→1009ms（非精确服务器时钟），死亡nonce复活Life2、guide93→9；配置21+10检查。monster死亡/换代清锁实测，Host复活/transfer创建新controller及旧对象释放由实际调用链和生命周期结果共同限定；未注入晚包，也未验证新life重新感知。Main/完整Client/PS执行/TLS/Actor动画未验，不把分域数累加为一次全量。
 - 任务固定提交 `6d74fb701dcf4fd8f0ca6790cdd1692b3c694d49`，来源 `docs/qa/rebind-queued-accept-20261109/README.md`：显式Accept只允许当前owner/当前snapshot/同quest最近Begin全部顺序ACK后发送，发送前消费能力。Applied必须对应实际root+1与新hash；未知或坏回执退休、不自动重试。这是防重复提交能力，不是通用事务幂等恢复。
 - 接取验证三个独立真实TLS事务案例52/50/50检查，含重复前置检查，不是152独立行为。实际1267 Active一次持久提交且不发奖励；另外两例均在真实commit后篡改成OutcomeUnknown或坏Applied，客户端退休而服务端事务仍在。1268/1269成功接取、UI/默认Main、Submit/Visit/Restore及未知结果自动对账未接。既有scene进程guard阻碍未关闭，失败候选未混入这两项发布。
+
+### 后续有限闭合：显式OwnerBinding Restore与同intent剩余条
+
+- 任务固定提交 `d0614abf6e0c14f928bcb4923ffdd65e38098ebc`，来源 `docs/qa/rebind-queued-restore-20261109/README.md`：同一queued接收者增加显式RestoreBoundAsync，当前snapshot/root、既有Genesis、真实map owner和服务未attached仍由服务端检查；Restored必须root+1且hash变化，发送前清页，未知结果退休不重试。追加的是持久OwnerBinding，保留任务业务/奖励，**不是只读或未知Accept自动恢复**。
+- Restore最终39/37检查分别为生产Directory关闭并Open同持久根后真实TLS重选、正常一次恢复和实际commit后篡改Unknown；核业务/位置/life不变、旧owner退休及已attached拒绝。旧同Directory实例35/38仅为重选结果；首次真冷开39检查后fixture重复Dispose退出134，不算成功，后续修正夹具后退出0。66直接编译源身份不等于所有依赖全量证明；未验64绑定耗尽、自动恢复、exchange适配器或UI/Main。此前“Restore未接”为历史提交边界，此次仅关闭显式传输与真实冷开缺口。
+- 技能固定提交 `f10627e1541555d95cacb5d5ad5ec6de0f1cfbf7`，来源 `tests/WindupRemainingBar/README.md`：NEW蓝色头顶剩余条仅依既有已协商、成功起手的同intent lease出现，复用真实HP Control的相机投影/位置/缩放。默认未协商不创建条；hurt/缺新事实/完整空集/到期/生命或归属失效隐藏，Control另核同帧HP revision/generation/pose。隐藏不证明服务器已取消，条不表示保护、攻击范围或必中，不改协议/伤害/动画时序。
+- 剩余条最终60条实际Actor对象/Camera3D投影/Control几何检查（既有41加19）；旧50为历史同生产源码初验。headless中手动推进回调，非像素或_Draw渲染验收，非完整Main/TCP联测；2000ms DTO恢复与500ms仅到期边界保留。两项均不解决独立启动scene原进程guard失败，未重试或混入该候选。

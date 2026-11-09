@@ -4,6 +4,18 @@
   "scope": "Fixed Git blobs and ancestry only; no historical tests rerun",
   "sources": [
     {
+      "commit": "d0614abf6e0c14f928bcb4923ffdd65e38098ebc",
+      "path": "docs/qa/rebind-queued-restore-20261109/README.md",
+      "sha256": "a2b55b148f1dea7fd848c4d0fb36634e79dbb20b6274cc80f1178154824b168a",
+      "not_ancestor_of_main": true
+    },
+    {
+      "commit": "f10627e1541555d95cacb5d5ad5ec6de0f1cfbf7",
+      "path": "tests/WindupRemainingBar/README.md",
+      "sha256": "c55a7046b9ab6a0aff3ad6636c023adc8c79be4af6dd6201af7d21004be9ee93",
+      "not_ancestor_of_main": true
+    },
+    {
       "commit": "1aef0c94d5a739922d645e5007dd5d75cd51263b",
       "path": "tests/EnrageWindup/README.md",
       "sha256": "c6d240210f213ef94d235626e160d63bee5764c4f8b4b7c06e9a5bc0ae0a5ad3",

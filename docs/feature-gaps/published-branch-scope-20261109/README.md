@@ -35,3 +35,5 @@
 queued对白传输：[3e1ce929](https://github.com/balbalbal-tech/xinWuLin/commit/3e1ce9292e5de767375fa6d1d7452e934b45aef5)新增显式Begin/ACK/Cancel，60检查/7TLS含1267真实Genesis与六受控负例；1268/9仅前置拒绝。Begin非只读，未新增Accept/Submit或UI调用，独立scene原guard阻碍未关闭。
 
 新增实际能力：[1aef0c94](https://github.com/balbalbal-tech/xinWuLin/commit/1aef0c94d5a739922d645e5007dd5d75cd51263b)为默认关闭独立NEW低血狂暴，43 Core/67 TCP/21+10配置分域，非原版/Main/Actor；[6d74fb70](https://github.com/balbalbal-tech/xinWuLin/commit/6d74fb701dcf4fd8f0ca6790cdd1692b3c694d49)为queued显式单次Accept，52/50/50真实事务分域，非通用幂等恢复/UI/Restore。旧条目“Accept未做”为旧提交边界，不覆盖此次有限传输接入。
+
+后续有限闭合：[d0614abf](https://github.com/balbalbal-tech/xinWuLin/commit/d0614abf6e0c14f928bcb4923ffdd65e38098ebc)为显式持久OwnerBinding Restore，39/37真Directory冷开TLS检查，非未知Accept自动恢复/UI；[f10627e1](https://github.com/balbalbal-tech/xinWuLin/commit/f10627e1541555d95cacb5d5ad5ec6de0f1cfbf7)为已协商同intent NEW头顶剩余条，60实际Actor/Control投影检查，非像素/Main/TCP。默认无条，scene原guard阻碍仍在。
