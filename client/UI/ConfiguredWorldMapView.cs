@@ -151,6 +151,18 @@ public partial class ConfiguredWorldMapView : Control
     public void Toggle() { if (IsOpen) Close(); else Open(); }
     public override void _UnhandledKeyInput(InputEvent @event)
     {
+        // NEW unhandled-only search shortcut; native controls/modal UI get first refusal.
+        if(IsOpen&&IsVisibleInTree()&&@event is InputEventKey {Pressed:true,Echo:false,Keycode:Key.F,CtrlPressed:true,AltPressed:false,MetaPressed:false,ShiftPressed:false})
+        {
+            var focus=GetViewport().GuiGetFocusOwner();
+            if(focus is not null&&!IsAncestorOf(focus))return;
+            if(_npcKindControl?.GetPopup().Visible==true||_npcPointPicker?.GetPopup().Visible==true)return;
+            var target=_detail?_npcSearch:_search;
+            if(target is null||!GodotObject.IsInstanceValid(target)||!target.IsInsideTree()||!target.IsVisibleInTree())return;
+            for(Node? parent=target.GetParent();parent is not null;parent=parent.GetParent())
+                if(parent is ScrollContainer scroll)scroll.EnsureControlVisible(target);
+            target.GrabFocus();GetViewport().SetInputAsHandled();return;
+        }
         if (!IsOpen || @event is not InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape }) return;
         Close(); GetViewport().SetInputAsHandled();
     }
