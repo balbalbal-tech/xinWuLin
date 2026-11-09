@@ -5,6 +5,11 @@ namespace Jianxia2.Client.World;
 public partial class ActorView
 {
  private sealed record WindupVisual(NewFieldMapScopedScope Scope,long Generation,long PlayerLife,long IntentId,long Cue,int Duration,string Clip,double Deadline,long TargetRevision,long PoseRevision);
+ private ActorWindupProgressBar? _windupProgress;
+ internal bool HasCurrentWindupProgress=>_windupVisual is{} w&&!_windupNeedsFresh&&!WindupReceiptPlaying()&&_newConfiguredCombatLife==w.Generation&&_fieldV4Scope==w.Scope&&_fieldV4Generation==w.Generation&&_fieldV4TargetRevision==w.TargetRevision&&_fieldV4PoseRevision==w.PoseRevision&&_overheadHealth?.State is{} hp&&hp.Generation==w.Generation&&hp.Revision==w.TargetRevision&&hp.Hp>0;
+ private void HideNewWindupProgress()=>_windupProgress?.SetRemaining(0);
+ private void ShowNewWindupProgress(double remaining,int duration)
+ {if(_windupProgress is null){_windupProgress=new(this);AddChild(_windupProgress);}_windupProgress.SetRemaining(Math.Clamp(remaining/duration,0,1));}
  private WindupVisual? _windupVisual;private bool _windupNeedsFresh;private double _windupTime=-1;
  internal bool PlayNewFieldWindupStart(NewFieldMapScopedScope scope,long playerLife,NewFieldMapScopedCue cue,NewFieldWindupPresentationRow? fact,double now,Vector3 target)
  {
@@ -51,6 +56,7 @@ public partial class ActorView
  }
  internal void AdvanceNewFieldWindupPresentation(NewFieldMapScopedScope scope,long playerLife,double now)
  {
+  HideNewWindupProgress();
   if(_windupVisual is not{} w)return;
   if(!double.IsFinite(now)||now<_windupTime||now>=w.Deadline||w.Scope!=scope||w.PlayerLife!=playerLife||Dead||!IsInsideTree()||IsQueuedForDeletion()||_newConfiguredCombatLife!=w.Generation){CancelNewFieldAiV4Presentation();return;}_windupTime=now;
   if(WindupReceiptPlaying()){_windupNeedsFresh=true;return;}
@@ -59,6 +65,6 @@ public partial class ActorView
   double remaining=w.Deadline-now,phase=Math.Clamp(1-remaining/w.Duration,0,1);float speed=(float)(animation.Length*1000/w.Duration);
   // NEW display timing: original clip mapped onto confirmed windup duration, never damage authority.
   if(_anim.CurrentAnimation!=w.Clip||!_anim.IsPlaying()){_anim.Play(w.Clip,0,speed);_anim.Seek(animation.Length*phase,true);}
-  _fieldV4AttackClip=w.Clip;_actionTime=remaining/1000;_playing="attack";_playingSpeed=speed;
+  _fieldV4AttackClip=w.Clip;_actionTime=remaining/1000;_playing="attack";_playingSpeed=speed;ShowNewWindupProgress(remaining,w.Duration);
  }
 }
