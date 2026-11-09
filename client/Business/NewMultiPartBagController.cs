@@ -19,8 +19,8 @@ public sealed class NewMultiPartBagController
  public async Task<bool> PrepareAsync(NewMultiPartBagDisplay shown,NewMultiPartAction requested,CancellationToken cancellation)
  {
   if(!Current(shown))return false;var current=Read();if(requested==NewMultiPartAction.Equip?!current.CanEquip:requested!=NewMultiPartAction.Unequip||!current.CanUnequip)return false;
-  busy=true;version=checked(version+1);
-  try{bool accepted=await client.PrepareAsync(requested,cancellation);if(accepted&&!open){_=await client.CancelAsync(cancellation);accepted=false;}action=accepted?requested:NewMultiPartAction.None;status=accepted?"服务端已核验，请确认本次穿脱。":"操作未获确认，请重新同步。";return accepted;}
+  busy=true;version=checked(version+1);long preparationVersion=version;
+  try{bool accepted=await client.PrepareAsync(requested,cancellation);if(accepted&&(!open||version!=preparationVersion)){_=await client.CancelAsync(cancellation);accepted=false;}action=accepted?requested:NewMultiPartAction.None;status=accepted?"服务端已核验，请确认本次穿脱。":"操作未获确认，请重新同步。";return accepted;}
   catch{status="操作未完成，请核对会话状态。";return false;}
   finally{busy=false;version=checked(version+1);}
  }

@@ -1,0 +1,18 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Test -> /workspace/scratch/82170c2f696a/multipart-bag-epoch-validation-20261109/out/Test.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.39
+SCHEMA15_EPOCH_ACTUAL_SOURCE
+PASS awaited_prepare_busy_fences_actions
+PASS close_reopen_during_prepare_remains_busy
+PASS busy_close_does_not_start_second_client_exchange
+Unhandled exception. System.Exception: closed_epoch_prepare_not_adopted_after_reopen
+   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean ok, String name) in /workspace/scratch/82170c2f696a/inventory-armor-work-20261108/tests/MultiPartBagEpoch/Program.cs:line 6
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/inventory-armor-work-20261108/tests/MultiPartBagEpoch/Program.cs:line 26
+   at Program.<Main>(String[] args)
+/workspace/scratch/82170c2f696a/multipart-bag-epoch-validation-20261109/execute.sh: line 7:    78 Aborted                 dotnet exec --depsfile /workspace/scratch/82170c2f696a/multipart-bag-epoch-validation-20261109/out/runtime.deps.json --runtimeconfig /workspace/scratch/82170c2f696a/multipart-bag-epoch-validation-20261109/out/Test.runtimeconfig.json /workspace/scratch/82170c2f696a/multipart-bag-epoch-validation-20261109/out/Test.dll
