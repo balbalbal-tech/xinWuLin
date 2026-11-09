@@ -6,13 +6,14 @@ public sealed record NewMultiPartBagDisplay(long Version,NewMultiPartJoinState? 
 // this panel generation and exact verified client root, not just an item label.
 public sealed class NewMultiPartBagController
 {
- readonly NewMultiPartSelectedClient client;long version;bool open,busy;string status="仅展示服务端已确认装备；穿脱需要再次确认。";NewMultiPartAction action;
+ const string IdleStatus="仅展示服务端已确认装备；穿脱需要再次确认。";
+ readonly NewMultiPartSelectedClient client;long version;bool open,busy;string status=IdleStatus;NewMultiPartAction action;
  public NewMultiPartBagController(NewMultiPartSelectedClient client){ArgumentNullException.ThrowIfNull(client);this.client=client;}
- public void Open(){open=true;version=checked(version+1);}
+ public void Open(){if(!open&&!busy&&action==NewMultiPartAction.None&&!client.CanConfirm)status=IdleStatus;open=true;version=checked(version+1);}
  public NewMultiPartBagDisplay Read()
  {
   var root=client.State;bool ready=open&&!busy&&!client.IsClosed&&!client.NeedsResync&&root?.Equipment is not null;
-  string text=client.OutcomeUnknown?"结果未知，请重新连接核对；不要重复提交。":client.NeedsResync||client.IsClosed?"会话已失效，请重新连接同步。":status;
+  string text=client.OutcomeUnknown?"结果未知，请重新连接核对；不要重复提交。":client.NeedsResync||client.IsClosed?"会话已失效，请重新连接同步。":ready&&action!=NewMultiPartAction.None&&!client.CanConfirm?"确认已失效，请重新核验。":status;
   return new(version,root,open,busy,text,ready&&!client.CanConfirm&&root!.Equipment!.Location=="bag:0",ready&&!client.CanConfirm&&root!.Equipment!.Location=="worn:2",ready&&client.CanConfirm,action);
  }
  bool Current(NewMultiPartBagDisplay shown)=>open&&!busy&&shown.Open&&shown.Version==version&&ReferenceEquals(shown.Root,client.State);
