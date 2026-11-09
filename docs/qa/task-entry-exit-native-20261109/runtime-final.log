@@ -1,0 +1,33 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  NativeTask -> /workspace/scratch/82170c2f696a/rebind-task-lifetime-native-stage-04/.godot/mono/temp/bin/Debug/NativeTask.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.15
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 False real original form and inspect enabled
+PASS 2 False real form retires stale facts while read pending
+PASS 3 False exit generation differs from baseline
+PASS 4 False late read cannot revive departed fixed entry
+PASS 5 False read still settles without cancellation
+PASS 6 False legitimate later open succeeds
+PASS 7 True real original form and inspect enabled
+PASS 8 True real form retires stale facts while read pending
+PASS 9 True exit generation differs from baseline
+PASS 10 True late read cannot revive departed fixed entry
+PASS 11 True read still settles without cancellation
+PASS 12 True legitimate later open succeeds
+PASS 13 handoff retires old surface without dismissing shared display
+PASS 14 obsolete entry Escape cannot dismiss current owner
+PASS 15 old QueueFree cannot dismiss new owner exact snapshot
+PASS 16 current owner QueueFree retires pending display
+PASS 17 shared-owner late read stays retired
+PASS 18 repeated old exit preserves later pre-tree owner
+PASS 19 latest pre-tree owner mounts authoritative state
+PASS 20 latest owner exit dismisses its exact display
+PASS 21 already exited owner cannot clear newer registration
+PASS TOTAL 21 ACTUAL_GODOT_ENTRY_EXIT_CONTROLLED_READ_SOURCE_NOT_TLS

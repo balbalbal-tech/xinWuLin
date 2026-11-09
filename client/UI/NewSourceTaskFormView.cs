@@ -165,6 +165,8 @@ public partial class NewSourceTaskFormView:Control
         if(requests.Count!=0)return true;
         unresolvedOwners.Remove(owner);return false;
     }
+    // Retire an obsolete presentation without dismissing another entry's current owner.
+    internal void RetirePresentation()=>Retire();
     private void Retire()
     {
         // Every replacement/close/focus/owner-loss/exit path preserves the old
