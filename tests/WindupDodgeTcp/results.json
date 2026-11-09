@@ -1,0 +1,26 @@
+{
+  "base": "efa0cccad634397b213a565ccd3a94133a728cbc",
+  "growth_bytes": 1230957,
+  "sources": {
+    "tests/WindupPresentationIntegration/DodgeTcpProbe.cs": "2ca80f51d9b5041cd36011c0cdb94dabd153fa60bb933f109ed755243d8dac96",
+    "tests/WindupPresentationIntegration/Program.cs": "68b106e87db2d738de3faa085ef0812c0e18f0aa3dd274ad1bd2c320c42c7b89",
+    "tests/WindupPresentationIntegration/SourceClosure.props": "f1ebb86f8b8e469a9180a6ed49a72b6c451847539a93dd37c0e332803e0f9e2b"
+  },
+  "logs": {
+    "tcp-03.log": "a7155ceb2c97de8726666f67107d641d68dd6a72c91dcbc71fbf6e65024614da",
+    "tcp-02.log": "02f0fd73cd9d5f259014d2273e763befabe2978e22fed919c16ac311a0cd64d5",
+    "tcp-01.log": "627084c673668894e5b54225a20ad40525f67bf611546992c5b2d9f3c756a664"
+  },
+  "guard": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 10.29,
+    "peak_group_rss_kib": 564276,
+    "peak_process_rss_kib": 419712,
+    "command": [
+      "bash",
+      "tests/WindupDodgeTcp/run.sh"
+    ]
+  },
+  "scope": "actual loopback TCP, no Main/Actor/TLS"
+}

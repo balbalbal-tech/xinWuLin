@@ -1,0 +1,15 @@
+# Default 500ms windup: legal TCP movement dodge
+
+No production behavior changes. Adds a regression to the existing real configured Host source-closure fixture. Real RunAsync loopback TCP, access token, Join capability echo, roster ACK, production client health state and complete frame assembler are used; no forged positions, results, clocks or callbacks. The original map9 policy is enabled without changing its 500ms windup, 1.5 contact radius or movement speeds.
+
+The test follows the native 2.198235m route to entity100020882, performs one real positive attack to establish aggro, then receives exact intent1. It sends MoveRequest along the validated reverse route, waits for actual destination State, and only then polls at the new world revision. Final run arrival: 407.9228ms after receiving the intent, less than its conservatively RTT-adjusted 469ms remaining. The observation continues to 788.6633ms (past sampled due plus 300ms). Same playerLife1 stays HP100/healthRevision1 throughout the ordered health-message stream and completed frame polls; a successful complete snapshot no longer contains intent1. Absence alone is not treated as proof of no damage.
+
+A legal return Move then observes intent2 with a newer cue, same monster generation and same player life. HP remains100 until a real ContactDamage from that entity/generation changes it once to90/revision2; the next complete snapshot retires intent2. This demonstrates the existing current-contact gate and retirement, not a newly invented dodge/AI rule. No late old impact was observed before the replacement. Damage receipts do not carry an intent ID, so assignment to replacement uses the ordered observed timeline, same entity/generation, no earlier damage and new pending intent; it is not an explicit wire intent-ID proof.
+
+## Runs and limitations
+
+- tcp-01: compile succeeded, but fixture polled before the move State arrived and production rejected stale scope. Preserved log/save; no scope gate relaxed.
+- tcp-02: 274 checks passed after correct State ordering; precise arrival number was not logged, though the before-deadline assertion passed.
+- tcp-03 final: 281 checks passed, including looped per-part assertions, not281 independent scenarios. Adds exact arrival timing and damage generation check. 10.29s, group564276KiB/process419712KiB; original120s/1024MiB/768MiB guard, shared runtime.lock, original2.25GiB startup check. Each Host fixture has its own30s cancellation deadline and fresh save; finally cancels and awaits Host. No surviving fixture process observed.
+
+Cumulative output growth before final metadata1,230,957B, below3MiB. All earlier saves/logs retained; only test code, hashes, summaries and guard files committed. No token/save/DLL/raw network log/assets uploaded. This is actual TCP, notTLS or Main/Actor integration. It establishes one legal default-policy dodge route, not universal timing under arbitrary latency or all maps. Tests of failures do not count as gameplay passes; production source remains unchanged.
