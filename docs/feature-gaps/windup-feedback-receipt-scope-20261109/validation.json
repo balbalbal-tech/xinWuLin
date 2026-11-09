@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "commit": "d943c4d212e232150720ee5fe2d7991fe6e2e98c",
+  "scope": "Fixed published Git blobs/guard summaries only; no tests rerun",
+  "counts_by_scope": [
+    947,
+    4,
+    5,
+    14,
+    41,
+    9,
+    8
+  ],
+  "single_aggregate_run": false,
+  "sources": [
+    {
+      "path": "client/Business/All31/NewAll31CombatClientState.cs",
+      "sha256": "885050060d710ea7e0bf25217b89ac7aafde567b3de930e54ac3d62539728247"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldLaunchOptions.cs",
+      "sha256": "806c56036b4cf4de11eb9725cdfc0a979047eb250a2a1a6ddf7df24a48d9d9fc"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.All31.cs",
+      "sha256": "ef9d5bb484c5a7f85866f4d40542f6efc133e9111970c43dc8b927c58cb556ff"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.PlayerHealth.cs",
+      "sha256": "c1bfe52f112469e70ed4fea6aa638c8d74602ec78005bcf871e90ace29c0c3fa"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.cs",
+      "sha256": "85acd1f77eeb1c0464684e9ee94add23bd8bda5518c855813184f773767b3d57"
+    },
+    {
+      "path": "scripts/Start-ConfiguredWorld.ps1",
+      "sha256": "689478c03b8bc75fa69d8fdb5e46ca55b1620e28bda912418a652898c6c707c9"
+    },
+    {
+      "path": "server-business/Online/FieldAi/NewConfiguredMapScopedFieldCombatSession.cs",
+      "sha256": "e7e4995972951837f8db091c9baacb5a2f5043e012510c0d456877b480289831"
+    },
+    {
+      "path": "server-business/Online/FieldAi/NewMapScopedFieldAiController.WindupImpact.cs",
+      "sha256": "16af22021e90f47cde95787e26d5d44095489df5fa05fc8abd24beb6aebe206f"
+    },
+    {
+      "path": "server-business/Online/FieldAi/NewMapScopedFieldAiController.cs",
+      "sha256": "09e93ffc8646e904c9c68343a88712d213e9834669df0d085cfb95bb76c6f32d"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldHost.cs",
+      "sha256": "ff04d2f1c35524c3cc409f24ddec05d3aca93642ec86ce7d316ce9deae618dbf"
+    },
+    {
+      "path": "shared/New_ConfiguredAll31CombatProtocol.cs",
+      "sha256": "3496572f7b748b2ed04e979fff6e620e7861364f02c41ada987fb52a334cf09a"
+    },
+    {
+      "path": "shared/New_ConfiguredWorldContract.cs",
+      "sha256": "2b3c06a2c4012566a2126eaa5a9f4a0cbb51f23d07eb9fa745ca613b98188a5e"
+    },
+    {
+      "path": "shared/New_FieldWindupFeedback.cs",
+      "sha256": "08e3c62c106b50a410d44c9b0e1804ce09ffd8df33eaccecf70b9c4b42822cc0"
+    }
+  ],
+  "notRun": [
+    "positive-damage feedback through TCP",
+    "old server process",
+    "full Client build/Main",
+    "animation synchronization",
+    "PowerShell execution"
+  ]
+}

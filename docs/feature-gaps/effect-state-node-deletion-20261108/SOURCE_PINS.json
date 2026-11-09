@@ -1,0 +1,59 @@
+{
+  "scope": "KStateNode virtual deleting destructor binding, not effect revocation or container removal",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x735dca",
+      "end_exclusive": "0x735e0b",
+      "bytes": 65,
+      "sha256": "9e3652b7563adfd99c7f9f8f130f8900c3be7c572450458c3c8084b62649785d",
+      "fde_verified": true,
+      "evidence": "../effect-state-node-deletion-20261108/735dca.asm"
+    },
+    {
+      "entry": "0x735e0c",
+      "end_exclusive": "0x735e32",
+      "bytes": 38,
+      "sha256": "66d3a3394bb61baa23f038758a8640203301d2207a5f9a86c42172e9e896ca46",
+      "fde_verified": true,
+      "evidence": "../effect-state-node-deletion-20261108/735e0c.asm"
+    },
+    {
+      "entry": "0x4b9c6a",
+      "end_exclusive": "0x4b9c9f",
+      "bytes": 53,
+      "sha256": "31acd891ec60fa22a120a6ed11ecfb1c89501c724676c4ea2fbadc4fbd69f455",
+      "fde_verified": true,
+      "evidence": "../effect-state-node-deletion-20261108/4b9c6a.asm"
+    }
+  ],
+  "status": "PASS",
+  "vtable": {
+    "symbol": "_ZTV10KStateNode",
+    "address": "0x1c22dc0",
+    "got": "0x1e8b168",
+    "bytes": 32,
+    "sha256": "169a05767dad979fcf730f6684b07564ea60af7e637d3cec5339f07784fa018d",
+    "qwords": [
+      "0x0",
+      "0x1c22de0",
+      "0x735dca",
+      "0x735e0c"
+    ],
+    "constructor_stores_address_point": "vtable+0x10"
+  },
+  "allocator_target": {
+    "address": "0x13543c0",
+    "symbols": [
+      "free",
+      "_ZdlPv",
+      "_ZdaPv"
+    ],
+    "scope": "Dynamic symbol aliases verified; allocator internals not emulated."
+  },
+  "rechecked_routing": {
+    "path": "../effect-application-routing-20261108/70f3a4.asm",
+    "bytes": 1019,
+    "sha256": "5a3aeb5b8fab1b0e6435135179c81da303c2855410004507f389cf1da1389ee1"
+  }
+}

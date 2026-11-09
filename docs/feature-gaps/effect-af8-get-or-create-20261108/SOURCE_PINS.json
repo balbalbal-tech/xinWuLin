@@ -1,0 +1,71 @@
+{
+  "scope": "AF8 actual writer and existing-key reuse gate; hinted insertion implementation remains separate",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x60f24a",
+      "end_exclusive": "0x60f54b",
+      "bytes": 769,
+      "sha256": "6587afc9c4ae7efbfd71cb5085b9aaab8f438e69e7c1c9d886bc9a374c908249",
+      "fde_verified": true,
+      "evidence": "../effect-af8-get-or-create-20261108/60f24a.asm"
+    },
+    {
+      "entry": "0x61732e",
+      "end_exclusive": "0x6174e3",
+      "bytes": 437,
+      "sha256": "1762d67a98ff840220fbe3c22ffbd57325eda8522266c981a2f0c4d1f7863a50",
+      "fde_verified": true,
+      "evidence": "../effect-af8-get-or-create-20261108/61732e.asm"
+    },
+    {
+      "entry": "0x618952",
+      "end_exclusive": "0x618977",
+      "bytes": 37,
+      "sha256": "ad7a47d4d964257b2674a247d0628c678ed6df833a835f3b746238f561e5b3b7",
+      "fde_verified": true,
+      "evidence": "../effect-af8-get-or-create-20261108/618952.asm"
+    },
+    {
+      "entry": "0x61a62c",
+      "end_exclusive": "0x61a67f",
+      "bytes": 83,
+      "sha256": "b2b6afa3aef1ae0b7e15df10ae3e8c8aa66b1bff95581afa9470d05e3ea53afd",
+      "fde_verified": true,
+      "evidence": "../effect-af8-get-or-create-20261108/61a62c.asm"
+    },
+    {
+      "entry": "0x618992",
+      "end_exclusive": "0x6189a7",
+      "bytes": 21,
+      "sha256": "83736b72a7cd0643225bd87000f16b50a78de2e22734a805e7549664ccb44943",
+      "fde_verified": true,
+      "evidence": "../effect-af8-get-or-create-20261108/618992.asm"
+    },
+    {
+      "entry": "0x61727c",
+      "end_exclusive": "0x6172a8",
+      "bytes": 44,
+      "sha256": "fb125686538e502781e7a4631f336f069a2361ae28fd7b642b198b5611141c83",
+      "fde_verified": true,
+      "evidence": "../effect-af8-get-or-create-20261108/61727c.asm"
+    },
+    {
+      "entry": "0x618a80",
+      "end_exclusive": "0x618ab9",
+      "bytes": 57,
+      "sha256": "420567ea824e444bafc6f5b0f8d2f4041f89ce1cbbafd0ea31fec486673dd4fe",
+      "fde_verified": true,
+      "evidence": "../effect-af8-get-or-create-20261108/618a80.asm"
+    },
+    {
+      "entry": "0x618aba",
+      "end_exclusive": "0x618afa",
+      "bytes": 64,
+      "sha256": "27bb02f4679c467acac60b1aaa14a02911ba6cc87ecd2331c4c28b1cc69615ea",
+      "fde_verified": true,
+      "evidence": "../effect-af8-get-or-create-20261108/618aba.asm"
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,20 @@
+{
+  "scope": "Fresh KStateNode fields and actual source NPC ownership of DC condition; not full activation",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x7359c0",
+      "end_exclusive": "0x735a9e",
+      "bytes": 222,
+      "sha256": "1f66ac1201e3ac5c192f510b1f665bb2551cca9416baa796049050a1547d7ad1",
+      "fde_verified": true,
+      "evidence": "../effect-source-npc-construction-20261108/7359c0.asm"
+    }
+  ],
+  "status": "PASS",
+  "rechecked_routing": {
+    "path": "../effect-application-routing-20261108/70f3a4.asm",
+    "bytes": 1019,
+    "sha256": "5a3aeb5b8fab1b0e6435135179c81da303c2855410004507f389cf1da1389ee1"
+  }
+}

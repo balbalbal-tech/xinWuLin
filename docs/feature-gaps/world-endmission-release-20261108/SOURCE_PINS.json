@@ -1,0 +1,23 @@
+{
+  "scope": "World EndMission callback ordering and subsequent resource release; not runnable cleanup or resolved region destructors",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x6dd7ac",
+      "end_exclusive": "0x6dd9c4",
+      "bytes": 536,
+      "sha256": "83647168ebe82880190a5188f4b1d20c616c7b2500f891a71ae3d81d7887adf9",
+      "fde_verified": true,
+      "evidence": "../world-endmission-release-20261108/6dd7ac.asm"
+    },
+    {
+      "entry": "0x6d8bac",
+      "end_exclusive": "0x6d8f02",
+      "bytes": 854,
+      "sha256": "e5e5efe3008720b300c11c34fde08a67472e573bb037256bf05c2da02b3d2002",
+      "fde_verified": true,
+      "evidence": "../world-endmission-release-20261108/6d8bac.asm"
+    }
+  ],
+  "status": "PASS"
+}

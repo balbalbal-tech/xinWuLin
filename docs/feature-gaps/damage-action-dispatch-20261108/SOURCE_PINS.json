@@ -1,0 +1,31 @@
+{
+  "scope": "Action jump table and effectful action10/11 handlers; not full death or ongoing reaction",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x5ae43e",
+      "end_exclusive": "0x5ae881",
+      "bytes": 1091,
+      "sha256": "a085d96ccbdd901c600c13f56d0d4689941b3ff0318baeab0f97952cd4871127",
+      "fde_verified": true,
+      "evidence": "../damage-action-dispatch-20261108/5ae43e.asm"
+    },
+    {
+      "entry": "0x5ba33e",
+      "end_exclusive": "0x5ba3ad",
+      "bytes": 111,
+      "sha256": "9bb4b0ccd4d9858c203402b21a4c96a10341f344b1226bba58ace1da367309a2",
+      "fde_verified": true,
+      "evidence": "../damage-action-dispatch-20261108/5ba33e.asm"
+    },
+    {
+      "entry": "0x5ba3ae",
+      "end_exclusive": "0x5ba45f",
+      "bytes": 177,
+      "sha256": "96abf128274290a17957da0004b4068bf985dce33bfc83b4a0df015f76f96c17",
+      "fde_verified": true,
+      "evidence": "../damage-action-dispatch-20261108/5ba3ae.asm"
+    }
+  ],
+  "status": "PASS"
+}

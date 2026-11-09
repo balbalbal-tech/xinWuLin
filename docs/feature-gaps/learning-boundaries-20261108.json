@@ -1,0 +1,55 @@
+{
+  "scope": "Static source comparison only; no skill grant, learning, build, GS or GUI execution",
+  "target_commit": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+  "source_commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "verified_source_blobs": [
+    {
+      "path": "SpellLearnInfo.cs",
+      "blob_sha": "c21676dcb823763a5fe8c1b5eef967e7208b3d41",
+      "bytes": 190,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellLearnInfo.cs"
+    },
+    {
+      "path": "SpellState.cs",
+      "blob_sha": "b001c568ca526c4edd63f8081a09316660c0fc59",
+      "bytes": 6124,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellState.cs"
+    },
+    {
+      "path": "SpellStudy.cs",
+      "blob_sha": "c6d16518e30df5972ace285067b08d44fea0aa34",
+      "bytes": 2064,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellStudy.cs"
+    }
+  ],
+  "verified_learned_uint_fields": 4,
+  "verified_equipped_skill_slots": 30,
+  "verified_study_fields": [
+    "studyLevel",
+    "maxLevel",
+    "studyStatus",
+    "userLevel",
+    "levelRequire",
+    "costType",
+    "costSpell",
+    "costSpellLevel"
+  ],
+  "current_boundary_markers": {
+    "server-business/Online/CombatTest/CombatTestModels.cs": [
+      "Dictionary<int, int> Learned"
+    ],
+    "server-business/Online/CombatTest/CombatTestService.cs": [
+      "foreach (var skill in CombatTestCatalog.Definitions) t.Learned.Add(skill.SkillId, 1)",
+      "DecorateSkill?.Invoke(state, caller.CharacterId, s)"
+    ],
+    "server-business/Online/CombatTest/CombatTestCatalog.cs": [
+      "Executable = false",
+      "combat_test_derived_stage_only"
+    ],
+    "server-business/Online/CombatTest/CombatTestCombatService.cs": [
+      "!s.IsDerived&&s.Type==1&&s.TargetType==2&&s.DamageType is 0 or 1 or 2&&s.UseRange>0",
+      "combat_test_skill_family_not_implemented"
+    ]
+  },
+  "status": "PASS"
+}

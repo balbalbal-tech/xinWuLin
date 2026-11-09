@@ -1,0 +1,46 @@
+{
+  "scope": "Static retained disassembly/current source audit only; no runtime, build, ELF execution or frozen candidate operation",
+  "target_commit": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+  "source_evidence": {
+    "retained_disassembly": "docs/reverse/gs-ai/phase1/evidence/58b392.asm",
+    "pin_manifest": "docs/gs-active-ai-ownership/SOURCE_PINS.json",
+    "function_pin": {
+      "entry": "0x58b392",
+      "fde_end_exclusive": "0x58b442",
+      "file_offset": "0x18b392",
+      "bytes": 176,
+      "sha256": "9be478bab8f5a97b5943ff59447f2dbaf617e3e6fdbdb52cee7d11fbb6b25bb8"
+    },
+    "verification": "Reassembled retained instruction bytes match preexisting pin; complete ELF not reacquired or executed"
+  },
+  "current_boundary_markers": {
+    "server/GS/ActiveAiOwnership/Recovered_Ef8DetachedBinding.cs": [
+      "unchecked(frameAt58B3A8.Value - stamp) <= interval",
+      "stamp = frameAt58B427.Value",
+      "CommonStampPending",
+      "unchecked((uint)(int)signedTemplate7E)"
+    ],
+    "server/GS/ActiveAiOwnership/Recovered_AiCommonPrefix.cs": [
+      "ResumeCommonPrefixStampAt58B427",
+      "stamp = frameAt58B427.Value; commonPending = null;"
+    ],
+    "server/GS/WalkStep/FiniteHeldCommandPrefix.cs": [
+      "unchecked(sourceFrame-stamp)>period",
+      "Mark(0x58b427,\"StableGlobalFrame\",0x1c,sourceFrame)",
+      "heldRoot.NewWriteTimerStampAt58b432(owner,sourceFrame)"
+    ],
+    "server/GS/NpcFreshConstruction/Recovered_HeldTable5Ai.cs": [
+      "0xedacd627 or 0xeda8b81c or 0xeda1e62c",
+      "kind!=0",
+      "IsKnownNull(0xfa0)",
+      "IsKnownNull(0xfa8)",
+      "NewFiniteScalar(owner,0xf14,4,9)"
+    ],
+    "server/GS/WalkStep/NewHeldTable5AiBridge.cs": [
+      "RequireLiveHeldBinding()",
+      "No actual held region existing-target resolver is bound.",
+      "No actual owned native region/pool producer is bound."
+    ]
+  },
+  "status": "PASS"
+}

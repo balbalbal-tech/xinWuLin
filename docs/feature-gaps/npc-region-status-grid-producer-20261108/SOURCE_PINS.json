@@ -1,0 +1,39 @@
+{
+  "scope": "Region 970 status grid sparse stream producer and bounded cell write",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x6ce362",
+      "end_exclusive": "0x6ce4aa",
+      "bytes": 328,
+      "sha256": "a512728347aaaf1311f0a70f8251f5e97474baa56be6419c8ca1c0272b237a63",
+      "fde_verified": true,
+      "evidence": "../npc-region-status-grid-producer-20261108/6ce362.asm"
+    },
+    {
+      "entry": "0x6d2230",
+      "end_exclusive": "0x6d225a",
+      "bytes": 42,
+      "sha256": "f63c27e391e0f7a2ec8a9f7bc69164149e6cc4bd4b80d3abc7b2b588bb5258c9",
+      "fde_verified": true,
+      "evidence": "../npc-region-status-grid-producer-20261108/6d2230.asm"
+    },
+    {
+      "entry": "0x6d225a",
+      "end_exclusive": "0x6d22aa",
+      "bytes": 80,
+      "sha256": "953f84da7fe1c6eebd10d8ff433758ac3d552c5a8929152d451422112e8b343a",
+      "fde_verified": true,
+      "evidence": "../npc-region-status-grid-producer-20261108/6d225a.asm"
+    },
+    {
+      "entry": "0x6cdf44",
+      "end_exclusive": "0x6ce2e7",
+      "bytes": 931,
+      "sha256": "0f9937090c729af9ae6127d2500a1b5c6652a103dbaf891e4d040056b4a06c46",
+      "fde_verified": true,
+      "evidence": "../npc-region-status-grid-producer-20261108/6cdf44.asm"
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,24 @@
+{
+  "scope": "Static binary coordinate audit only; no original GS, coordinate execution or build",
+  "source_provenance": "../missile-region-20261108/SOURCE_PINS.json",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x6d9ade",
+      "end_exclusive": "0x6d9c9d",
+      "file_offset": "0x2d9ade",
+      "bytes": 447,
+      "sha256": "d7faa10f0ef3f98286928506de51db03c9dc4ce4e1a65b1d9adb961eaf2677f7",
+      "fde_verified": true
+    },
+    {
+      "entry": "0x6dd720",
+      "end_exclusive": "0x6dd7ac",
+      "file_offset": "0x2dd720",
+      "bytes": 140,
+      "sha256": "1dcb17c1fcef486177e67b44bcfc1b086ee2db42030c3a478e3df24b6b16751f",
+      "fde_verified": true
+    }
+  ],
+  "status": "PASS"
+}

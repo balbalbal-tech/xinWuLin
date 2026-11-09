@@ -1,0 +1,98 @@
+{
+  "scope": "AF8 unsigned DWORD comparator and equal_range lookup; insertion uniqueness not established",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x619ee6",
+      "end_exclusive": "0x61a0ea",
+      "bytes": 516,
+      "sha256": "3956a8d717651ec98b3142d4c9b2eb6411976dba5ca6a10e84e5e7ac3ad769cf",
+      "fde_verified": true,
+      "evidence": "../effect-af8-key-range-20261108/619ee6.asm"
+    },
+    {
+      "entry": "0x45d3a8",
+      "end_exclusive": "0x45d3cb",
+      "bytes": 35,
+      "sha256": "38682aa472f463bee901b1e57028c9a3aa63061970ae05435756f452c23548b0",
+      "fde_verified": true,
+      "evidence": "../effect-af8-key-range-20261108/45d3a8.asm"
+    },
+    {
+      "entry": "0x61be96",
+      "end_exclusive": "0x61bec2",
+      "bytes": 44,
+      "sha256": "924bef52855234c6fb5e854dda0b63c5fc326d1f8b365f938da6d897e22b2598",
+      "fde_verified": true,
+      "evidence": "../effect-af8-key-range-20261108/61be96.asm"
+    },
+    {
+      "entry": "0x61bec2",
+      "end_exclusive": "0x61bf51",
+      "bytes": 143,
+      "sha256": "6a33b43e91545cf36d0a513c33a35aa32d1801aa59e81fb48a16de06563d0ff4",
+      "fde_verified": true,
+      "evidence": "../effect-af8-key-range-20261108/61bec2.asm"
+    },
+    {
+      "entry": "0x61a554",
+      "end_exclusive": "0x61a5e6",
+      "bytes": 146,
+      "sha256": "87bec500a88f293ec5730ada23e29edf3c16ad99ba571c4fcc944a7e087c7f46",
+      "fde_verified": true,
+      "evidence": "../effect-af8-key-range-20261108/61a554.asm"
+    },
+    {
+      "entry": "0x61bf52",
+      "end_exclusive": "0x61bf81",
+      "bytes": 47,
+      "sha256": "76e1c2584bef8c3c5b29934421e9692d3a8a974d17dcf6268813faf3833b66eb",
+      "fde_verified": true,
+      "evidence": "../effect-af8-key-range-20261108/61bf52.asm"
+    },
+    {
+      "entry": "0x61cf8e",
+      "end_exclusive": "0x61cfa0",
+      "bytes": 18,
+      "sha256": "114709badf785a833eaaa6feb0709f0a94c3f26db0271b267c0700a52c886c21",
+      "fde_verified": true,
+      "evidence": "../effect-af8-key-range-20261108/61cf8e.asm"
+    },
+    {
+      "entry": "0x61c23a",
+      "end_exclusive": "0x61c24c",
+      "bytes": 18,
+      "sha256": "edd8cead24f93287c0f9ec77cb83cc5a52efd258d386c7c44cbd4e1ed1586d21",
+      "fde_verified": true,
+      "evidence": "../effect-af8-key-range-20261108/61c23a.asm"
+    }
+  ],
+  "status": "PASS",
+  "unsigned_boundary_witnesses": [
+    {
+      "lhs": "0x0",
+      "rhs": "0xffffffff",
+      "setb": 1
+    },
+    {
+      "lhs": "0x7fffffff",
+      "rhs": "0x80000000",
+      "setb": 1
+    },
+    {
+      "lhs": "0xffffffff",
+      "rhs": "0x0",
+      "setb": 0
+    },
+    {
+      "lhs": "0x80000000",
+      "rhs": "0x7fffffff",
+      "setb": 0
+    },
+    {
+      "lhs": "0x2b7",
+      "rhs": "0x2b7",
+      "setb": 0
+    }
+  ]
+}

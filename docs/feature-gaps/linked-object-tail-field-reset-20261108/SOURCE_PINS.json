@@ -1,0 +1,23 @@
+{
+  "scope": "Exact object-local reset ranges of two manager-dispatched callees; no global deregistration established",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0xc5391e",
+      "end_exclusive": "0xc539da",
+      "bytes": 188,
+      "sha256": "085d3f74971cf08a52cbf6982cee1387c585336a1b87d56b4ef839b965fb10be",
+      "fde_verified": true,
+      "evidence": "../linked-object-tail-field-reset-20261108/c5391e.asm"
+    },
+    {
+      "entry": "0xd3b14c",
+      "end_exclusive": "0xd3b1b2",
+      "bytes": 102,
+      "sha256": "d0f51c2c44c1f8b3fc5fbabe5b7f482d5677fba8afbe8b4cb532f5cc53c7b990",
+      "fde_verified": true,
+      "evidence": "../linked-object-tail-field-reset-20261108/d3b14c.asm"
+    }
+  ],
+  "status": "PASS"
+}

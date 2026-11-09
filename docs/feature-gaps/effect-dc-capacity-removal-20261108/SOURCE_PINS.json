@@ -1,0 +1,23 @@
+{
+  "scope": "DC-marked effect capacity gate and deletion lookup; not full registration or native callbacks",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x60b3c6",
+      "end_exclusive": "0x60b4ae",
+      "bytes": 232,
+      "sha256": "6919604fd6fa5c486bf339ccd1d6a1ccdf289b8f40f4311f8bde569a68d5db31",
+      "fde_verified": true,
+      "evidence": "../effect-dc-capacity-removal-20261108/60b3c6.asm"
+    },
+    {
+      "entry": "0x60ca00",
+      "end_exclusive": "0x60ca9a",
+      "bytes": 154,
+      "sha256": "8e036e926bb45457c2d832c3c3a4e19693b859d1b890faa6c3b4ce3eb3cfcc9e",
+      "fde_verified": true,
+      "evidence": "../effect-dc-capacity-removal-20261108/60ca00.asm"
+    }
+  ],
+  "status": "PASS"
+}

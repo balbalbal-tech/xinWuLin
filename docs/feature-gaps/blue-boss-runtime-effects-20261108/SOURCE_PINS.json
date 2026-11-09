@@ -1,0 +1,47 @@
+{
+  "scope": "Blue boss post-speed attribute writes and AI replacement dependencies",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x801316",
+      "end_exclusive": "0x80132a",
+      "bytes": 20,
+      "sha256": "93dc565e7a790483b3677814bdbbc549c6081e7208193674e053d5f458993606",
+      "fde_verified": true,
+      "evidence": "../blue-boss-runtime-effects-20261108/801316.asm"
+    },
+    {
+      "entry": "0x5e173c",
+      "end_exclusive": "0x5e1756",
+      "bytes": 26,
+      "sha256": "614d6b33a3c67d37fb9b7520d20fba39f0519a5d461c2c1a0646d3bceb8fb1b8",
+      "fde_verified": true,
+      "evidence": "../blue-boss-runtime-effects-20261108/5e173c.asm"
+    },
+    {
+      "entry": "0x4f2eee",
+      "end_exclusive": "0x4f2f19",
+      "bytes": 43,
+      "sha256": "b23314f6c7539a5f8ee22c80ce61df1fd4e1e0cb252e4bf9041d304330b2bc7f",
+      "fde_verified": true,
+      "evidence": "../blue-boss-runtime-effects-20261108/4f2eee.asm"
+    },
+    {
+      "entry": "0x58b1bc",
+      "end_exclusive": "0x58b22a",
+      "bytes": 110,
+      "sha256": "1aa230a2cd97ae44e0f4202e53e388de0fe835598e40168a2a82fe62db475f0b",
+      "fde_verified": true,
+      "evidence": "../blue-boss-runtime-effects-20261108/58b1bc.asm"
+    },
+    {
+      "entry": "0x9061b6",
+      "end_exclusive": "0x906870",
+      "bytes": 1722,
+      "sha256": "230ef7f762220f0303cf62ab28586bcdc1ea966af4fa1c3f4f518e04f89ada82",
+      "fde_verified": true,
+      "evidence": "../npc-speed-template-producer-20261108/9061b6.asm"
+    }
+  ],
+  "status": "PASS"
+}

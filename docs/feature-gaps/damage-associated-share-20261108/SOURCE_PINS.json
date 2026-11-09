@@ -1,0 +1,47 @@
+{
+  "scope": "Associated recipient priority sharing, writer-before-bookkeeping order and 16C producer",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x52cf82",
+      "end_exclusive": "0x52cfbc",
+      "bytes": 58,
+      "sha256": "2153cb229b6347589f45e568e521279722d2f1ed8d0df9245ed2cb61ff626196",
+      "fde_verified": true,
+      "evidence": "../damage-associated-share-20261108/52cf82.asm"
+    },
+    {
+      "entry": "0x52cfbc",
+      "end_exclusive": "0x52cfee",
+      "bytes": 50,
+      "sha256": "dbb8556afdfc20e8be5d2ec98ec17d04f13e7a5776a724ccbd8ec60abb10f64a",
+      "fde_verified": true,
+      "evidence": "../damage-associated-share-20261108/52cfbc.asm"
+    },
+    {
+      "entry": "0x5d716e",
+      "end_exclusive": "0x5d71b7",
+      "bytes": 73,
+      "sha256": "4fdcf1530693c77cb41cdaa999bcc6116f745b9980f48549134c0640906c1023",
+      "fde_verified": true,
+      "evidence": "../damage-associated-share-20261108/5d716e.asm"
+    },
+    {
+      "entry": "0x728e30",
+      "end_exclusive": "0x728f2d",
+      "bytes": 253,
+      "sha256": "e5c2a89da09f765d1d32d6b90f59e8d8a9912d9788b31a4ddd2d4417d536b2aa",
+      "fde_verified": true,
+      "evidence": "../damage-associated-share-20261108/728e30.asm"
+    },
+    {
+      "entry": "0x5c5d52",
+      "end_exclusive": "0x5cdbf8",
+      "bytes": 32422,
+      "sha256": "32863c9ea565ce983edbc801afe8feba4b13284d6a650b0a70e98f19396410f1",
+      "fde_verified": true,
+      "evidence": "../damage-channel-entry-20261108/5c5d52.asm"
+    }
+  ],
+  "status": "PASS"
+}

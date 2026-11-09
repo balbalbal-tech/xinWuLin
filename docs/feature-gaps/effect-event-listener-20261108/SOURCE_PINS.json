@@ -1,0 +1,35 @@
+{
+  "scope": "Static post-effect event listener entry and three-slot dispatch; callback execution semantics remain unresolved",
+  "source_provenance": "../missile-region-20261108/SOURCE_PINS.json",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x5b5dfc",
+      "end_exclusive": "0x5b6276",
+      "file_offset": "0x1b5dfc",
+      "bytes": 1146,
+      "sha256": "860021779811a6f950560aa3ad48a8b6c643d024438314d69646e042314657ed",
+      "fde_verified": true,
+      "evidence": "docs/reverse/gs-ai/phase2/payload/evidence/5b5dfc.asm"
+    },
+    {
+      "entry": "0xb17e64",
+      "end_exclusive": "0xb18363",
+      "file_offset": "0x717e64",
+      "bytes": 1279,
+      "sha256": "3906cd7b459f802dc444f745dfdda8807fb788444c1d16339f0eeb067c2d383e",
+      "fde_verified": true,
+      "evidence": "docs/feature-gaps/effect-event-listener-20261108/b17e64.asm"
+    },
+    {
+      "entry": "0xb1ead6",
+      "end_exclusive": "0xb1eaf1",
+      "file_offset": "0x71ead6",
+      "bytes": 27,
+      "sha256": "c8ea4ddce8d83f18b7671851b22dd9d4100b9b115b45a4d7076baab59f6d5292",
+      "fde_verified": true,
+      "evidence": "docs/feature-gaps/effect-event-listener-20261108/b1ead6.asm"
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,23 @@
+{
+  "scope": "Three skill effect record producer and tokenizer imports; no real skill text admission inferred",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x6a6200",
+      "end_exclusive": "0x6a7145",
+      "bytes": 3909,
+      "sha256": "4fee61e3bbf0c879ad973a6105d5a10bc2f8412486f2697768c5121d9b0a9582",
+      "fde_verified": true,
+      "evidence": "../../reverse/gs-ai/phase2/payload/evidence/6a6200.asm"
+    },
+    {
+      "entry": "0x6a7396",
+      "end_exclusive": "0x6a7765",
+      "bytes": 975,
+      "sha256": "f01847f55541940672672ef386e62ba21656eed784571c05f1813cd20e76ec11",
+      "fde_verified": true,
+      "evidence": "../../reverse/gs-ai/phase2/payload/evidence/6a7396.asm"
+    }
+  ],
+  "status": "PASS"
+}

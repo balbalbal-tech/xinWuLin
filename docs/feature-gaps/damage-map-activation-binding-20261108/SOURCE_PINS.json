@@ -1,0 +1,39 @@
+{
+  "scope": "Three damage effect handler bindings and NPC reset lifecycle",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x4f3a26",
+      "end_exclusive": "0x4f3a40",
+      "bytes": 26,
+      "sha256": "3d8bb337d980d96c3ba17d63e104537a597013844676f6f1711e5d171fa53df5",
+      "fde_verified": true,
+      "evidence": "../damage-map-activation-binding-20261108/4f3a26.asm"
+    },
+    {
+      "entry": "0x4f5c86",
+      "end_exclusive": "0x4f5d13",
+      "bytes": 141,
+      "sha256": "615aeb4aa0dedb3591e3fe1d5577bcf7071076f3a7972f64fe280b5538b12cfc",
+      "fde_verified": true,
+      "evidence": "../damage-map-activation-binding-20261108/4f5c86.asm"
+    },
+    {
+      "entry": "0x709ed0",
+      "end_exclusive": "0x70ee40",
+      "bytes": 20336,
+      "sha256": "ce01ccc6c438828c0bb47d327c79f05e8b5be8a7bca9ec092dc5f1766835a253",
+      "fde_verified": true,
+      "evidence": "../modifier-source-binding-20261108/709ed0.asm"
+    },
+    {
+      "entry": "0x606ee2",
+      "end_exclusive": "0x60731c",
+      "bytes": 1082,
+      "sha256": "0ddde5e17b99db68301001aa7cb7629ad00046958b59114b18ebc8e7c5dc0d71",
+      "fde_verified": true,
+      "evidence": "../npc-reset-before-pool-release-20261108/606ee2.asm"
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,23 @@
+{
+  "scope": "Full damage channel and factor materializer; only entry and in-place writes analyzed, not complete damage behavior",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x5c5d52",
+      "end_exclusive": "0x5cdbf8",
+      "bytes": 32422,
+      "sha256": "32863c9ea565ce983edbc801afe8feba4b13284d6a650b0a70e98f19396410f1",
+      "fde_verified": true,
+      "evidence": "../damage-channel-entry-20261108/5c5d52.asm"
+    },
+    {
+      "entry": "0x5b5670",
+      "end_exclusive": "0x5b5dfc",
+      "bytes": 1932,
+      "sha256": "afb0f8ef170c78d3cf9dbdf27f548bdc119ba30a18e5e4da8051624e12e24578",
+      "fde_verified": true,
+      "evidence": "../../reverse/gs-ai/phase2/payload/evidence/5b5670.asm"
+    }
+  ],
+  "status": "PASS"
+}

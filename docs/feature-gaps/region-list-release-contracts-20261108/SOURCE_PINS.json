@@ -1,0 +1,39 @@
+{
+  "scope": "List sentinel destructor and region68 object release ordering; not complete object callback/reset implementation",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x4be8c0",
+      "end_exclusive": "0x4be8ea",
+      "bytes": 42,
+      "sha256": "f012c8dfb7bca96f4277b39bade745a49611d30f72cd6eb669fd1c2b8bf73f72",
+      "fde_verified": true,
+      "evidence": "../region-list-release-contracts-20261108/4be8c0.asm"
+    },
+    {
+      "entry": "0x4b9c6a",
+      "end_exclusive": "0x4b9c9f",
+      "bytes": 53,
+      "sha256": "31acd891ec60fa22a120a6ed11ecfb1c89501c724676c4ea2fbadc4fbd69f455",
+      "fde_verified": true,
+      "evidence": "../region-list-release-contracts-20261108/4b9c6a.asm"
+    },
+    {
+      "entry": "0x7b3520",
+      "end_exclusive": "0x7b361b",
+      "bytes": 251,
+      "sha256": "57a970835a069f82448954fde45a2dd018eb0702bb58eaaa7b2017967aa269af",
+      "fde_verified": true,
+      "evidence": "../region-list-release-contracts-20261108/7b3520.asm"
+    },
+    {
+      "entry": "0x6cf4fc",
+      "end_exclusive": "0x6cf6c9",
+      "bytes": 461,
+      "sha256": "f11cb92971421cf5981e9c9934d67f7df81f447bfaf54c2a5fb855fb15be117a",
+      "fde_verified": true,
+      "evidence": "../region-list-release-contracts-20261108/6cf4fc.asm"
+    }
+  ],
+  "status": "PASS"
+}

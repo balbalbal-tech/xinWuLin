@@ -1,0 +1,39 @@
+{
+  "scope": "Scene object reset and conditional linked item pool release; external inventory and callback behavior remain unrecovered",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x7aa9da",
+      "end_exclusive": "0x7aab65",
+      "bytes": 395,
+      "sha256": "6a71372bdc0d22c9b29729a77e0fd8246aba31daa66a529fbd54f4f88d76b9a2",
+      "fde_verified": true,
+      "evidence": "../drop-item-release-boundary-20261108/7aa9da.asm"
+    },
+    {
+      "entry": "0x779e18",
+      "end_exclusive": "0x77a1b2",
+      "bytes": 922,
+      "sha256": "ac7dbb72804ed4e260409922fd0d3a7223f3440273e72017d32f3d3e016cf740",
+      "fde_verified": true,
+      "evidence": "../drop-item-release-boundary-20261108/779e18.asm"
+    },
+    {
+      "entry": "0x785520",
+      "end_exclusive": "0x785609",
+      "bytes": 233,
+      "sha256": "e990713c77cb6bfb19d0540e1a17ebc020057800064705700195ac896b38b12d",
+      "fde_verified": true,
+      "evidence": "../drop-item-release-boundary-20261108/785520.asm"
+    },
+    {
+      "entry": "0x7b1ae0",
+      "end_exclusive": "0x7b1b41",
+      "bytes": 97,
+      "sha256": "be7fcd3874a0d23c3feb84e47422a769610523c04b20106a6d446ece1248cd1f",
+      "fde_verified": true,
+      "evidence": "../drop-item-release-boundary-20261108/7b1ae0.asm"
+    }
+  ],
+  "status": "PASS"
+}

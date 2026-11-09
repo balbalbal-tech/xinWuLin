@@ -1,0 +1,26 @@
+{
+  "scope": "Static skill target level and relation normalization gates; downstream category and owner relations remain independent",
+  "source_provenance": "../missile-region-20261108/SOURCE_PINS.json",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0xe25d96",
+      "end_exclusive": "0xe26cbe",
+      "file_offset": "0xa25d96",
+      "bytes": 3880,
+      "sha256": "f147d230c7db5ad5aeb0a580d557ec13d36674ce7f5086806e61fbf50c7f04df",
+      "fde_verified": true,
+      "evidence": "docs/feature-gaps/missile-apply-entry-20261108/e25d96.asm"
+    },
+    {
+      "entry": "0x69e64c",
+      "end_exclusive": "0x69ea1b",
+      "file_offset": "0x29e64c",
+      "bytes": 975,
+      "sha256": "3170805569d53d65d978da86715eb400d60ebb9008456ac793189c7c4a286c19",
+      "fde_verified": true,
+      "evidence": "docs/feature-gaps/skill-target-relation-20261108/69e64c.asm"
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,49 @@
+{
+  "scope": "Static source comparison only; no travel, resource-policy change, GS or GUI execution",
+  "target_commit": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+  "source_commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "verified_source_blobs": [
+    {
+      "path": "GameSession.cs",
+      "blob_sha": "25533ad17e459838ba20ece0c2b764f9ce6fb3c1",
+      "bytes": 56694,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs"
+    },
+    {
+      "path": "CarDriverTeleportForm.cs",
+      "blob_sha": "69e31568aee20360940f190c9d485e6756019ca2",
+      "bytes": 1652,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CarDriverTeleportForm.cs"
+    },
+    {
+      "path": "NpcTeleportData.cs",
+      "blob_sha": "1549d17f49b84bcb696d28e54dd4c4539a029f51",
+      "bytes": 193,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NpcTeleportData.cs"
+    }
+  ],
+  "verified_sender_opcodes": {
+    "SendTeleportInstance": 151,
+    "SendTeleportByCoachman": 155,
+    "SendTeleportInstances": 152,
+    "SendSwitchMapLine": 149
+  },
+  "verified_car_driver_sender": "SendTeleportInstance (151), not inferred from class name",
+  "current_boundary_markers": {
+    "shared/FactionTravelProtocol.cs": [
+      "NEW finite round-trip wire contract",
+      "new-faction-shaolin-roundtrip-v1",
+      "StateRequest = 2440",
+      "Changed = 2445"
+    ],
+    "docs/mobile-portal-travel/NOTE.md": [
+      "NEW temporary gameplay rule",
+      "does not claim original Script16"
+    ],
+    "docs/mobile-map-travel-guide/README.md": [
+      "Opening/closing this guide sends no",
+      "never described as returning to town"
+    ]
+  },
+  "status": "PASS"
+}

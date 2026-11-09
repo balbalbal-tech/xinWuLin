@@ -1,0 +1,42 @@
+{
+  "scope": "Static binary/current source audit only; no world loading, activation, missile creation or build",
+  "source_provenance": "../missile-region-20261108/SOURCE_PINS.json",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "target_commit": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+  "functions": [
+    {
+      "entry": "0x6da5a6",
+      "end_exclusive": "0x6dad9b",
+      "file_offset": "0x2da5a6",
+      "bytes": 2037,
+      "sha256": "56bf0660bfc2ee0ce6d9aed5e7fbce012bc506462bbef4abf0f19c455f980ca4",
+      "fde_verified": true
+    },
+    {
+      "entry": "0x6cde00",
+      "end_exclusive": "0x6cdf44",
+      "file_offset": "0x2cde00",
+      "bytes": 324,
+      "sha256": "08ce854ef0f38574c1c18d519c8920e65246ff7330a700df8de87eeeec42fc28",
+      "fde_verified": true
+    }
+  ],
+  "current_boundary_markers": {
+    "server/GS/RegionConstruction/Recovered_RegionConstruction.cs": [
+      "WriteDword(0x1f80, 0",
+      "WriteDword(0x168",
+      "WriteDword(0x16c"
+    ],
+    "server/GS/RegionArrayLayout/Recovered_RegionArrayLayout.cs": [
+      "ArrayPublishedAt6da9d1",
+      "LayoutBoundaryAt6dac3f",
+      "WidthAt20 = Rect.Width; HeightAt24 = Rect.Height; CountAt28 = Rect.Count"
+    ],
+    "server/GS/RegionTopology/Recovered_RectangularRegionTopology.cs": [
+      "explicitlyOwnedRegionSlots.Count != rect.Count",
+      "region identities must be distinct",
+      "foreign world identity"
+    ]
+  },
+  "status": "PASS"
+}

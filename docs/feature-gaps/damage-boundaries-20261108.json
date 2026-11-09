@@ -1,0 +1,66 @@
+{
+  "scope": "Static source comparison only; no combat, damage, AI, build, GS or GUI execution",
+  "target_commit": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+  "source_commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "verified_source_blobs": [
+    {
+      "path": "GameSessionHandler.cs",
+      "blob_sha": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0",
+      "bytes": 162975,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs"
+    },
+    {
+      "path": "HealthComponent.cs",
+      "blob_sha": "0cc33c42a9bad6f498bb74c7e5c49265f55f2c94",
+      "bytes": 7940,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/HealthComponent.cs"
+    }
+  ],
+  "verified_176_fields": [
+    [
+      "ObjGUID",
+      "arg"
+    ],
+    [
+      "ObjGUID",
+      "arg2"
+    ],
+    [
+      "int",
+      "value"
+    ],
+    [
+      "long",
+      "value2"
+    ],
+    [
+      "long",
+      "value3"
+    ],
+    [
+      "uint",
+      "value4"
+    ]
+  ],
+  "current_boundary_markers": {
+    "shared/MobileWorldProtocol/MobileCombatPracticeCodec.cs": [
+      "DecodeUnitHurt",
+      "r.Guid(),r.Guid(),r.I32(),r.I64(),r.I64(),r.U32()"
+    ],
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.BladeRootCombat.cs": [
+      "Original176 has no serial",
+      "Zero and dodge also consume exactly once",
+      "No HP/death write",
+      "hurt.Damage != witness.Damage || hurt.FinalHp != witness.HpAfter"
+    ],
+    "server-business/Online/CombatTest/CombatTestCombatService.SourcePrimary.cs": [
+      "Type1PrimaryKernel.Resolve",
+      "else if(rules.MonsterRetaliates)",
+      "rules.RetaliationDamage"
+    ],
+    "server-business/Online/CombatTest/CombatTestCombatRules.cs": [
+      "(physicalMin+physicalMax)/2+level*policy.LevelMultiplier-outerDefense"
+    ]
+  },
+  "status": "PASS"
+}

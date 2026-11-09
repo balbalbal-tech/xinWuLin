@@ -1,0 +1,23 @@
+{
+  "scope": "Transport callback installation or dummy fallback; actual non-null callback provenance and delivery not recovered",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x67b1c8",
+      "end_exclusive": "0x67b2b0",
+      "bytes": 232,
+      "sha256": "b90d33017145260249d16b2028ae9db5b33aa7ff7136a9489f1eb673afa141b9",
+      "fde_verified": true,
+      "evidence": "../transport-callback-installation-20261108/67b1c8.asm"
+    },
+    {
+      "entry": "0x67b1b2",
+      "end_exclusive": "0x67b1c7",
+      "bytes": 21,
+      "sha256": "740b815d793f92d875a0d831e6702044cee5ad416ca26944e17fc22e13841acc",
+      "fde_verified": true,
+      "evidence": "../transport-callback-installation-20261108/67b1b2.asm"
+    }
+  ],
+  "status": "PASS"
+}

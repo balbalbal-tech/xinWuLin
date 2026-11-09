@@ -1,0 +1,23 @@
+{
+  "scope": "Condition state source loader; not runtime NPC activation",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0xb1fdaa",
+      "end_exclusive": "0xb202f2",
+      "bytes": 1352,
+      "sha256": "f167fed969174e143266877c78274f7771758e190121010d5cfef4115f69db8a",
+      "fde_verified": true,
+      "evidence": "../condition-state-loader-20261108/b1fdaa.asm"
+    },
+    {
+      "entry": "0xb20358",
+      "end_exclusive": "0xb2047c",
+      "bytes": 292,
+      "sha256": "0e7954387220504ffef3410cf03a21cca1925ec76005c235b74be9af2c26ba68",
+      "fde_verified": true,
+      "evidence": "../condition-state-loader-20261108/b20358.asm"
+    }
+  ],
+  "status": "PASS"
+}

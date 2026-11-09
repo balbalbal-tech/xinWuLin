@@ -1,0 +1,23 @@
+{
+  "scope": "Effect record construction and signed time dispatch; no callee semantics or live execution inferred",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x70f3a4",
+      "end_exclusive": "0x70f79f",
+      "bytes": 1019,
+      "sha256": "5a3aeb5b8fab1b0e6435135179c81da303c2855410004507f389cf1da1389ee1",
+      "fde_verified": true,
+      "evidence": "../effect-application-routing-20261108/70f3a4.asm"
+    },
+    {
+      "entry": "0x6c2ae6",
+      "end_exclusive": "0x6c3228",
+      "bytes": 1858,
+      "sha256": "2a88a9f3a567d4ba8ffe765fa18e44c1f6c513ab3f1b7cfb4fe811fb7e5802fd",
+      "fde_verified": true,
+      "evidence": "../effect-manager-hook-20261108/6c2ae6.asm"
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,39 @@
+{
+  "scope": "Defense bypass gate, exact RNG consumption and two effect producers; not final damage",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x71eccc",
+      "end_exclusive": "0x71ed37",
+      "bytes": 107,
+      "sha256": "c891921ef54bc073c39479c1095df7b441041554623b0ad696616e051be5adea",
+      "fde_verified": true,
+      "evidence": "../damage-defense-bypass-20261108/71eccc.asm"
+    },
+    {
+      "entry": "0x71f02c",
+      "end_exclusive": "0x71f097",
+      "bytes": 107,
+      "sha256": "058dd25fb6bee3842548ae4ebfe5cd24d50ebb67a0b7054047e95f9ef77198c9",
+      "fde_verified": true,
+      "evidence": "../damage-defense-bypass-20261108/71f02c.asm"
+    },
+    {
+      "entry": "0x5c5d52",
+      "end_exclusive": "0x5cdbf8",
+      "bytes": 32422,
+      "sha256": "32863c9ea565ce983edbc801afe8feba4b13284d6a650b0a70e98f19396410f1",
+      "fde_verified": true,
+      "evidence": "../damage-channel-entry-20261108/5c5d52.asm"
+    },
+    {
+      "entry": "0x4d4a00",
+      "end_exclusive": "0x4d4a20",
+      "bytes": 32,
+      "sha256": "e984d08b6c867a672e94caf1f08ad7981f867e51d69900e6b8da8671ec5e5360",
+      "fde_verified": true,
+      "evidence": "../damage-terminal-probability-gate-20261108/4d4a00.asm"
+    }
+  ],
+  "status": "PASS"
+}

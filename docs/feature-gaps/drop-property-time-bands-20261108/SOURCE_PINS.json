@@ -1,0 +1,75 @@
+{
+  "scope": "Static creation-time gate and weighted property constants; no original server execution",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x74d12c",
+      "end_exclusive": "0x74d146",
+      "bytes": 26,
+      "sha256": "8e62797cd911385fa91aa243a27e93a235fe65297754f02b7a688a1bcfccb8ff",
+      "fde_verified": true,
+      "evidence": "../drop-property-time-bands-20261108/74d12c.asm"
+    },
+    {
+      "entry": "0x74d146",
+      "end_exclusive": "0x74d15a",
+      "bytes": 20,
+      "sha256": "decb3337105222647b92bdfa7a569298312ca1006c9a2f3679efeba7bef2a952",
+      "fde_verified": true,
+      "evidence": "../drop-property-time-bands-20261108/74d146.asm"
+    }
+  ],
+  "status": "PASS",
+  "rechecked_existing_function": {
+    "entry": "0x77c6ee",
+    "bytes": 747,
+    "sha256": "5b8473d221e07fda624e99ec11ef422a0e791a1a53ffebdc7a3b04e68ddaef3a"
+  },
+  "data": [
+    {
+      "address": "0x13edac0",
+      "bytes": 60,
+      "sha256": "9344ba95a012332749e571aea0b87d3878d58b3c6f650b9a40fc0ef0e508b91e",
+      "file": "weighted-bands.bin",
+      "decoded": [
+        50,
+        -10,
+        0,
+        35,
+        0,
+        4,
+        10,
+        4,
+        7,
+        4,
+        7,
+        9,
+        1,
+        9,
+        10
+      ]
+    },
+    {
+      "address": "0x13eee40",
+      "bytes": 24,
+      "sha256": "42d5283f51311467e1d3d92a34b476c5a5ab9f7e7db6722be5795b8f853c2bce",
+      "file": "double-constants.bin",
+      "decoded": [
+        2.0,
+        100.0,
+        -100.0
+      ]
+    }
+  ],
+  "static_ticket_check": {
+    "tickets": 100,
+    "hits": [
+      50,
+      35,
+      10,
+      4,
+      1
+    ],
+    "scope": "Enumerates explicit weighted interval tickets, not original RNG execution or observed drop probabilities."
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "scope": "Damage-reaction action enqueue gates and five-slot buffer; not action consumption or death completion",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x5aca52",
+      "end_exclusive": "0x5acce2",
+      "bytes": 656,
+      "sha256": "721a7fa1430049e125f537f71ff8f7c25deeec5f7974210da06d29e6de0d4858",
+      "fde_verified": true,
+      "evidence": "../damage-reaction-enqueue-20261108/5aca52.asm"
+    },
+    {
+      "entry": "0x5daa0c",
+      "end_exclusive": "0x5daa8e",
+      "bytes": 130,
+      "sha256": "8a0922ce805da48fd0e31e6a8804d88b78ee172f2cf5eb7bf506275ed1daa6af",
+      "fde_verified": true,
+      "evidence": "../damage-reaction-enqueue-20261108/5daa0c.asm"
+    },
+    {
+      "entry": "0x5dab2a",
+      "end_exclusive": "0x5dab44",
+      "bytes": 26,
+      "sha256": "ca3ce7063a33796698057a5a3c6a6df7c2b26d5c3f35c90fdfafd1121ef3a9c8",
+      "fde_verified": true,
+      "evidence": "../damage-reaction-enqueue-20261108/5dab2a.asm"
+    },
+    {
+      "entry": "0x5cdf62",
+      "end_exclusive": "0x5cdf80",
+      "bytes": 30,
+      "sha256": "1f1331de0d2ff98db46a9811056ae6fe93b521456a1a5516ad87bf062608fd14",
+      "fde_verified": true,
+      "evidence": "../damage-reaction-enqueue-20261108/5cdf62.asm"
+    }
+  ],
+  "status": "PASS"
+}

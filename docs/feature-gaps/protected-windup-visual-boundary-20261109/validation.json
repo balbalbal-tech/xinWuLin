@@ -1,0 +1,100 @@
+{
+  "status": "PASS",
+  "commit": "ff9cb58defe6715dafcc8ad3f86873bf86f8749c",
+  "scope": "Static same-commit call-chain anchors only; no online reproduction or test run",
+  "sources": [
+    {
+      "path": "server-business/Online/FieldAi/NewConfiguredMapScopedFieldCombatSession.cs",
+      "sha256": "a3655a2a3bf93d937a1d9d1de7ce6767455e5df0e6f216f506e57f87f01547ff",
+      "anchors": [
+        {
+          "text": "c.TargetRevision!=t.TargetRevision",
+          "lines": [
+            184
+          ]
+        },
+        {
+          "text": "cues.Remove(id)",
+          "lines": [
+            184
+          ]
+        },
+        {
+          "text": "TryWindupImpact",
+          "lines": [
+            149,
+            162
+          ]
+        }
+      ]
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.FieldAiV4.cs",
+      "sha256": "893843e456359e19c7fda15291335a1b851478cc1efeb80fd54fb36a06bb0854",
+      "anchors": [
+        {
+          "text": "ReconcileNewFieldAiV4Health(scope,life.Generation,life.TargetRevision,life.Hp>0)",
+          "lines": [
+            78
+          ]
+        },
+        {
+          "text": "PlayNewFieldAiV4Attack",
+          "lines": [
+            103
+          ]
+        }
+      ]
+    },
+    {
+      "path": "client/World/ActorView.NewFieldAiV4.cs",
+      "sha256": "fb328f90c085c9fed49aab970dcfaa15256fdf4259dec71a6e22795c39c95dca",
+      "anchors": [
+        {
+          "text": "_fieldV4TargetRevision!=revision",
+          "lines": [
+            37
+          ]
+        },
+        {
+          "text": "CancelNewFieldAiV4Presentation",
+          "lines": [
+            17,
+            37,
+            38
+          ]
+        },
+        {
+          "text": "active_receipt_or_training_owner",
+          "lines": [
+            30
+          ]
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/FieldAi/NewMapScopedFieldAiController.WindupImpact.cs",
+      "sha256": "597365355a84c591be3738b65cd38a92fe5f32e22b38d5c70ed54527cc58e62d",
+      "anchors": [
+        {
+          "text": "intent.ProtectedFromHit",
+          "lines": [
+            85
+          ]
+        },
+        {
+          "text": "now>=intent.Due",
+          "lines": [
+            85
+          ]
+        },
+        {
+          "text": "impact(observation,slot.Selection)",
+          "lines": [
+            74
+          ]
+        }
+      ]
+    }
+  ]
+}

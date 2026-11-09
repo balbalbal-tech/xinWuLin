@@ -1,0 +1,23 @@
+{
+  "scope": "Action8 complete body, selected early exits and reached tail; world region/list scheduling order. Not complete death implementation",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x5b6bfe",
+      "end_exclusive": "0x5b880c",
+      "bytes": 7182,
+      "sha256": "3d31a48ce53b19d3b0f963a86707d43b9fa824e560b9e723c7bfb9b77e18db1a",
+      "fde_verified": true,
+      "evidence": "../npc-death-action-world-order-20261108/5b6bfe.asm"
+    },
+    {
+      "entry": "0x6d9762",
+      "end_exclusive": "0x6d9964",
+      "bytes": 514,
+      "sha256": "1deaf3e4e2b9c464feff1a195508a807ca0fce9a19e9959504df95ba2916bbd4",
+      "fde_verified": true,
+      "evidence": "../npc-death-action-world-order-20261108/6d9762.asm"
+    }
+  ],
+  "status": "PASS"
+}

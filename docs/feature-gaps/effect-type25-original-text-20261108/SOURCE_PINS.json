@@ -1,0 +1,41 @@
+{
+  "scope": "Original Type25 format resource and physical-row loader, not live startup or network delivery",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0xfa0143",
+      "end_exclusive": "0xfa02f9",
+      "bytes": 438,
+      "sha256": "fec838413c45da01e189f69be6ee76f5ee8a928836024c7269c29df14dfbd753",
+      "fde_verified": true,
+      "evidence": "../effect-type25-original-text-20261108/fa0143.asm"
+    },
+    {
+      "entry": "0xfa004c",
+      "end_exclusive": "0xfa0143",
+      "bytes": 247,
+      "sha256": "8f82765b8bb89bf0e0649231508d1182c7e4a404306113ab1d6ff3d9a913fd02",
+      "fde_verified": true,
+      "evidence": "../effect-type25-original-text-20261108/fa004c.asm"
+    }
+  ],
+  "status": "PASS",
+  "source": {
+    "repo": "balbalbal-tech/gs",
+    "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "path": "settings/StringTable.txt",
+    "blob": "ffd0f036573cb6561005b301d4463553f74d9b2b",
+    "bytes": 108915,
+    "sha256": "ece55578d86bd22aba54ccd78663c47b61f643781b14356b02d16864a1ff5f52",
+    "rows": 2906
+  },
+  "format": {
+    "slot": 569,
+    "offset": "0x23900",
+    "physical_row": 570,
+    "name": "LOC_G_Skills_107",
+    "bytes_hex": "2564bcb620a1b02573a1b1",
+    "gb18030_display": "%d级 “%s”",
+    "escape_conversion_changes_bytes": false
+  }
+}

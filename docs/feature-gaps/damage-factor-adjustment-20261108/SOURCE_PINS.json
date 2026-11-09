@@ -1,0 +1,31 @@
+{
+  "scope": "Nested modifier lookup and signed 32-bit factor correction, not final HP deduction",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0xcc214e",
+      "end_exclusive": "0xcc21ce",
+      "bytes": 128,
+      "sha256": "5eda7faef21e88c8b3a526107cc9a906ae14d7360cae0e9dbd3c25909a7ad44f",
+      "fde_verified": true,
+      "evidence": "../../reverse/gs-ai/phase2/payload/evidence/cc214e.asm"
+    },
+    {
+      "entry": "0xcc2040",
+      "end_exclusive": "0xcc214d",
+      "bytes": 269,
+      "sha256": "7bf3af8509ae04b49b07a2e4f2898b094dde0a6611a0932f810ca123a9190795",
+      "fde_verified": true,
+      "evidence": "../../reverse/gs-ai/phase2/payload/evidence/cc2040.asm"
+    },
+    {
+      "entry": "0x5b5670",
+      "end_exclusive": "0x5b5dfc",
+      "bytes": 1932,
+      "sha256": "afb0f8ef170c78d3cf9dbdf27f548bdc119ba30a18e5e4da8051624e12e24578",
+      "fde_verified": true,
+      "evidence": "../../reverse/gs-ai/phase2/payload/evidence/5b5670.asm"
+    }
+  ],
+  "status": "PASS"
+}

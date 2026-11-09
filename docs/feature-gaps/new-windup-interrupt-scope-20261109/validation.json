@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "commit": "ff9cb58defe6715dafcc8ad3f86873bf86f8749c",
+  "scope": "Fixed Git blobs and recorded stage evidence only; no tests rerun",
+  "stage_checks": [
+    30,
+    294,
+    379,
+    3
+  ],
+  "single_aggregate_run": false,
+  "sources": [
+    {
+      "path": "server-business/Online/FieldAi/NewFieldPlayerHealthConfiguration.cs",
+      "sha256": "600bbb5779fc68d9b629b3056a816056aa8102e76dfcdd3c9894d786367451ee"
+    },
+    {
+      "path": "server-business/Online/FieldAi/NewMapScopedPlayerHealthAuthority.cs",
+      "sha256": "d8db7c05c8401f74ffa35e4c72b2e31403e41701f28424e426245924d1c8fb6a"
+    },
+    {
+      "path": "server-business/Online/FieldAi/NewMapScopedFieldAiController.cs",
+      "sha256": "b5e53f94909730720b3c52a3b97927d6607372b87b5f60d4e6d6dc8fbd725f5a"
+    },
+    {
+      "path": "server-business/Online/FieldAi/NewMapScopedFieldAiController.Proactive.cs",
+      "sha256": "0d89dd4714ca3de2af75e39845a7a96d32071c77f718df69b84143918073f4a8"
+    },
+    {
+      "path": "server-business/Online/FieldAi/NewMapScopedFieldAiController.WindupImpact.cs",
+      "sha256": "597365355a84c591be3738b65cd38a92fe5f32e22b38d5c70ed54527cc58e62d"
+    },
+    {
+      "path": "server-business/Online/FieldAi/NewFieldProactiveConfiguration.cs",
+      "sha256": "aee024b93065743c4f26111076d6d4badf137094447c97a5ee71d7aebb85f539"
+    },
+    {
+      "path": "docs/field-windup-hit-interrupt-20261109/closure-baseline.log.result.json",
+      "sha256": "457c6b4b00ea02b7b9ca641b319c1de4862c25ff66bd235f1a675d50e7b9d4ca",
+      "raw_log_sha256_recorded_only": "ee53d9529c3d76d4e9ca6a10c398fe43fd55184e699a84f5fcb5c1b5b732d16a"
+    },
+    {
+      "path": "docs/field-windup-hit-interrupt-20261109/first-implementation.log.result.json",
+      "sha256": "eee257dd51119e2a7ebeedad2ce5eb375bc1affb97cd79bc5239a97d6ac6e68c",
+      "raw_log_sha256_recorded_only": "46b69d90c120edf5e457b63f1b84ef8a019b8913761104cbf8ab2e4561b396dd"
+    },
+    {
+      "path": "docs/field-windup-hit-interrupt-20261109/navigation-fixed.log.result.json",
+      "sha256": "db41fe38b398517e967f241e55827b49979b1b03b66fdb96c6cf85f29c33087d",
+      "raw_log_sha256_recorded_only": "bc2e9d0d23ed5f53ba9591657652537ca25d97a3a60b5abbd5285034c198249e"
+    },
+    {
+      "path": "docs/field-windup-hit-interrupt-20261109/remaining.log.result.json",
+      "sha256": "046476c9f976f2f6906e0f3c28e127401e68917f34be8c3ed88e08d68e3931cc",
+      "raw_log_sha256_recorded_only": "144f1802a366fe2c37006bd2cd9245771bde69dd097fa625a4dfd030b8466526"
+    },
+    {
+      "path": "docs/field-windup-hit-interrupt-20261109/final-isolation.log.result.json",
+      "sha256": "eadbdf94faa68062908516a44f24ae548523dceaaf4111b309310617097773fd",
+      "raw_log_sha256_recorded_only": "084885c66a01aa554342224615e0f42bbab14e2184cf4e9ac6ca34b56477d5e8"
+    },
+    {
+      "path": "docs/field-windup-hit-interrupt-20261109/final-binding.log.result.json",
+      "sha256": "d0a356c112e9a7024f854a0ae7c71b3c1833a8c3141ce04f9d5d178e704a19be",
+      "raw_log_sha256_recorded_only": "b073ef899e1bd8f5cfbae6018aa33836e9c33fd3c3fab45ab6b8872b9b5ee041"
+    }
+  ]
+}

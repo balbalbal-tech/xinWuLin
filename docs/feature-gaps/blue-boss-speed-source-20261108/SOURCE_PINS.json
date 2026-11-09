@@ -1,0 +1,23 @@
+{
+  "scope": "Blue boss speed modifier source and nearest qualifying level selection",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x90555c",
+      "end_exclusive": "0x905e49",
+      "bytes": 2285,
+      "sha256": "a2ce3cc10ec07d9cfb25052b9416a63a4b7945ada124c530b6fb323c971bbca1",
+      "fde_verified": true,
+      "evidence": "../blue-boss-speed-source-20261108/90555c.asm"
+    },
+    {
+      "entry": "0x9060e8",
+      "end_exclusive": "0x9061b5",
+      "bytes": 205,
+      "sha256": "ab132f937fa6b923e5574cba8187539ea97bd0dd538ed769c2087bfae6b276bf",
+      "fde_verified": true,
+      "evidence": "../blue-boss-speed-source-20261108/9060e8.asm"
+    }
+  ],
+  "status": "PASS"
+}

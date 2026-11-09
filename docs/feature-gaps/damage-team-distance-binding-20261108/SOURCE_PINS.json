@@ -1,0 +1,23 @@
+{
+  "scope": "Reused distance implementation and receiver call-site binding; repeated pool resolution is not cached candidate identity; no runtime execution",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x4ca0a4",
+      "end_exclusive": "0x4ca26c",
+      "bytes": 456,
+      "sha256": "cd8aae261add05fbc20359047f4244e6aba83af65d5b04616d9160d379e261f2",
+      "fde_verified": true,
+      "evidence": "../../reverse/gs-ai/distance-companion/evidence/4ca0a4.asm"
+    },
+    {
+      "entry": "0x5c5d52",
+      "end_exclusive": "0x5cdbf8",
+      "bytes": 32422,
+      "sha256": "32863c9ea565ce983edbc801afe8feba4b13284d6a650b0a70e98f19396410f1",
+      "fde_verified": true,
+      "evidence": "../damage-channel-entry-20261108/5c5d52.asm"
+    }
+  ],
+  "status": "PASS"
+}

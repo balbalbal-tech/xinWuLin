@@ -1,0 +1,47 @@
+{
+  "scope": "Original mutex vector enumeration and type-specific key selection; producer loading and callbacks not claimed restored",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x6c3d30",
+      "end_exclusive": "0x6c3e76",
+      "bytes": 326,
+      "sha256": "1250ee3862b84302350eeca4c45a19e90853396b88463e0cbfddf36fb2824bf3",
+      "fde_verified": true,
+      "evidence": "../effect-mutex-enumeration-20261108/6c3d30.asm"
+    },
+    {
+      "entry": "0x5d739c",
+      "end_exclusive": "0x5d740e",
+      "bytes": 114,
+      "sha256": "bfef44ddae0a1f5e9127649492ef467fe2dc23e8deb2941bdfb8993735e7aaf7",
+      "fde_verified": true,
+      "evidence": "../effect-mutex-enumeration-20261108/5d739c.asm"
+    },
+    {
+      "entry": "0x4d4db8",
+      "end_exclusive": "0x4d4de1",
+      "bytes": 41,
+      "sha256": "18dc20728eea4842dbbe7c66795dcfce44d39aca61588b658e79ec1388f589a9",
+      "fde_verified": true,
+      "evidence": "../effect-mutex-enumeration-20261108/4d4db8.asm"
+    },
+    {
+      "entry": "0x4d4de2",
+      "end_exclusive": "0x4d4e02",
+      "bytes": 32,
+      "sha256": "0479fe15fbaf042cc5f0226e1e1e7c313ee63833f0468142138b85e56aba7a49",
+      "fde_verified": true,
+      "evidence": "../effect-mutex-enumeration-20261108/4d4de2.asm"
+    }
+  ],
+  "status": "PASS",
+  "original_resource_crosscheck": {
+    "source": "../skill-mutex-original-source-20261108/SOURCE_PINS.json",
+    "git_blob": "8177452fc02c62eae236d09651d10861a7eb377c",
+    "section": "SkillStateMutex",
+    "groups": 32,
+    "contains_695": false,
+    "limitation": "Text membership does not alone prove successfully initialized manager+288."
+  }
+}

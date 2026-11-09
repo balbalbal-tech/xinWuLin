@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "scope": "static existing-byte-pin and current-code boundary check",
+  "elf_or_fde_reverified": false,
+  "runtime_or_integration_test": false,
+  "original_functions": [
+    {
+      "entry": "0x6b5190",
+      "bytes": 157,
+      "sha256": "e6749637640734f03e9f8cf3ec3d246b5d29f5674aa0baef5f92e97c35b832a7"
+    },
+    {
+      "entry": "0x6b5524",
+      "bytes": 189,
+      "sha256": "4897f423ed6a4917ab58b232c494c635b3f7e787846644520a75d7b54135af2c"
+    },
+    {
+      "entry": "0x4f5058",
+      "bytes": 122,
+      "sha256": "0c920f0de1c5ba791c7431429f53d2c502291db321525bd7688abb826a0f635f"
+    }
+  ],
+  "current_files": [
+    {
+      "path": "server-business/Online/ActiveSkills/StationaryMissileLifecycle.cs",
+      "sha256": "d83ffc11c08cf540c79891b8f38f8132a5f6ccbeaca7969b83e54711a8aaf5e1",
+      "anchor_checks": 4
+    },
+    {
+      "path": "server-business/Online/MobileOrdinaryRootCastPolicy.cs",
+      "sha256": "e9bae509fe15b187d3cd49a80c09cf6c8e1dacf5d82c98d7eca7a5c57bda1ff4",
+      "anchor_checks": 4
+    }
+  ]
+}

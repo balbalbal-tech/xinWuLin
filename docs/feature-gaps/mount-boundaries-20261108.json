@@ -1,0 +1,58 @@
+{
+  "scope": "static source comparison only; no mount runtime, economy, GS or GUI tests",
+  "target_commit": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+  "source_commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "verified_source_blobs": [
+    {
+      "path": "GameSession.cs",
+      "blob_sha": "25533ad17e459838ba20ece0c2b764f9ce6fb3c1",
+      "bytes": 56694,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs"
+    },
+    {
+      "path": "MountStrengthenup.cs",
+      "blob_sha": "83846720d462545d0914bed94b73dee7e6eae363",
+      "bytes": 2335,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MountStrengthenup.cs"
+    },
+    {
+      "path": "ItemMountPrototype.cs",
+      "blob_sha": "a7b3b68d8e164d8f84458e45a5c3d854efabe8c0",
+      "bytes": 1213,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ItemMountPrototype.cs"
+    },
+    {
+      "path": "MountForgeForm.cs",
+      "blob_sha": "02ef5d1c5d5db40c8ffdf09905f10a34f7c1bc60",
+      "bytes": 17714,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MountForgeForm.cs"
+    }
+  ],
+  "verified_empty_methods": [
+    "SendMountUpdateName",
+    "SendMountDomesticatio",
+    "SendMountSkillUpgrade",
+    "SendMountUnbind",
+    "SendMountForgetSkill",
+    "SendMountSkillUnlock"
+  ],
+  "verified_positive_sender": "MountForgeForm.RealSend: opcode 647 plus AsyncRPCInvoke",
+  "current_boundary_markers": {
+    "server/Commands.cs": [
+      "every owned character has a starter horse",
+      "Rules.MountSpeedMultiplier"
+    ],
+    "server/UnityRuntime.cs": [
+      "native_mount_ownership_unresolved"
+    ],
+    "server/GS/WalkDispatch/WalkDispatcher.cs": [
+      "Mounted mode helper outside finite on-foot domain",
+      "Mounted speed branch unsupported after mode clear"
+    ],
+    "docs/qa/ordinary-mount-manifest-reuse/README.md": [
+      "synchronous presentation Mount",
+      "not pure function time"
+    ]
+  },
+  "status": "PASS"
+}

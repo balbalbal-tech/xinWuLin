@@ -1,0 +1,59 @@
+{
+  "scope": "Mutex removal zero-mode view notification and ten source slot IDs; not verified delivery",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x64c560",
+      "end_exclusive": "0x64c611",
+      "bytes": 177,
+      "sha256": "b136579cfc4986e31951760e7053a2f7480cb9df6c69104cdf877785bc14c317",
+      "fde_verified": true,
+      "evidence": "../effect-mutex-view-clear-20261108/64c560.asm"
+    }
+  ],
+  "status": "PASS",
+  "table": {
+    "address": "0x139e1c0",
+    "bytes": 40,
+    "sha256": "93e380e48f81954319198b48739dec636e3848091109ed8c425eb4a7b44b9387",
+    "values": [
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163
+    ]
+  },
+  "rechecked_functions": [
+    {
+      "entry": "0x60c60c",
+      "bytes": 1011,
+      "sha256": "0c17cd584b87d1aca2b539d6ea415f6e962c22f5ffc694aec7a656f2066da140",
+      "repository_evidence": "feature-gaps/effect-mutex-held-removal-20261108/60c60c.asm"
+    },
+    {
+      "entry": "0x64c4f2",
+      "bytes": 110,
+      "sha256": "40af83fa50ce16458dca51d773a8025669176381d37da7b9aac944e15c3b2497",
+      "repository_evidence": "effect-view-notification-20261108/64c4f2.asm"
+    }
+  ],
+  "expected_zero_mode_packets": [
+    "4d9a0000000000",
+    "4d9b0000000000",
+    "4d9c0000000000",
+    "4d9d0000000000",
+    "4d9e0000000000",
+    "4d9f0000000000",
+    "4da00000000000",
+    "4da10000000000",
+    "4da20000000000",
+    "4da30000000000"
+  ],
+  "packet_scope": "Explicit static packing from original table and zero-mode call arguments, not native execution or network delivery"
+}

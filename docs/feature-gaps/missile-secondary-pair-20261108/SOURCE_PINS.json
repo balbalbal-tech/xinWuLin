@@ -1,0 +1,26 @@
+{
+  "scope": "Static missile optional secondary skill pair through SysV stack arguments and receiver admission; no damage outcome",
+  "source_provenance": "../missile-region-20261108/SOURCE_PINS.json",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0xe25d96",
+      "end_exclusive": "0xe26cbe",
+      "file_offset": "0xa25d96",
+      "bytes": 3880,
+      "sha256": "f147d230c7db5ad5aeb0a580d557ec13d36674ce7f5086806e61fbf50c7f04df",
+      "fde_verified": true,
+      "evidence": "docs/feature-gaps/missile-apply-entry-20261108/e25d96.asm"
+    },
+    {
+      "entry": "0x5b4484",
+      "end_exclusive": "0x5b55b6",
+      "file_offset": "0x1b4484",
+      "bytes": 4402,
+      "sha256": "89a57fa5037754404b2e108ddd6a68b3d1a4335f12d2886a46756fc6ee32cd85",
+      "fde_verified": true,
+      "evidence": "docs/reverse/gs-ai/phase2/payload/evidence/5b4484.asm"
+    }
+  ],
+  "status": "PASS"
+}

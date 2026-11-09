@@ -1,0 +1,23 @@
+{
+  "scope": "First matching rule, trigger mode distinction, target and effect field offsets; no execution or accepted key reconstruction",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x6c1886",
+      "end_exclusive": "0x6c2789",
+      "bytes": 3843,
+      "sha256": "430871c2aefc14a276da59ccc8131731d272ffaaa31d77ebb62ae07b3c57d084",
+      "fde_verified": true,
+      "evidence": "../effect-rule-loader-20261108/6c1886.asm"
+    },
+    {
+      "entry": "0x6c2ae6",
+      "end_exclusive": "0x6c3228",
+      "bytes": 1858,
+      "sha256": "2a88a9f3a567d4ba8ffe765fa18e44c1f6c513ab3f1b7cfb4fe811fb7e5802fd",
+      "fde_verified": true,
+      "evidence": "../effect-manager-hook-20261108/6c2ae6.asm"
+    }
+  ],
+  "status": "PASS"
+}

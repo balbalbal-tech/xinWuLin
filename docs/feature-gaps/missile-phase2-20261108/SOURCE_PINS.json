@@ -1,0 +1,26 @@
+{
+  "scope": "Static phase2 entry and successor; no collision, damage, AI callback or GS execution",
+  "source_provenance": "../missile-region-20261108/SOURCE_PINS.json",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0xe27224",
+      "end_exclusive": "0xe272c7",
+      "file_offset": "0xa27224",
+      "bytes": 163,
+      "sha256": "4eed40883dcfe64d9383bd4ba80af2b49e0b27774d1602db205f7591bac48b6e",
+      "fde_verified": true,
+      "evidence": "docs/reverse/gs-ai/phase2/payload/evidence/e27224.asm"
+    },
+    {
+      "entry": "0xe272c8",
+      "end_exclusive": "0xe275c3",
+      "file_offset": "0xa272c8",
+      "bytes": 763,
+      "sha256": "c372ab63e9dc6dae74489f322efa049306fe09c9b35bde75d434546ee8d205c2",
+      "fde_verified": true,
+      "evidence": "docs/feature-gaps/missile-phase2-20261108/e272c8.asm"
+    }
+  ],
+  "status": "PASS"
+}

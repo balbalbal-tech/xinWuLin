@@ -1,0 +1,31 @@
+{
+  "scope": "Decode configuration producer and transformation wrapper; no live config or cryptographic equivalence claimed",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0xf75e4a",
+      "end_exclusive": "0xf760e6",
+      "bytes": 668,
+      "sha256": "2ad613a6879133332e32e3c47708d3f1ceb61fda16710ab1f0cc8aa5fbfb4c81",
+      "fde_verified": true,
+      "evidence": "../ktab-decode-config-writeback-20261108/f75e4a.asm"
+    },
+    {
+      "entry": "0xf73a70",
+      "end_exclusive": "0xf73dc2",
+      "bytes": 850,
+      "sha256": "4122ef98960efc00b101aac38aec0e29e82c23c08060e169de2a2fee17f2e382",
+      "fde_verified": true,
+      "evidence": "../ktab-decode-config-writeback-20261108/f73a70.asm"
+    },
+    {
+      "entry": "0x4a6f4b",
+      "end_exclusive": "0x4a6f73",
+      "bytes": 40,
+      "sha256": "c617deaadb83160d6483a505e05afbe017ed122b7ae322fd36c9137dc954ea27",
+      "fde_verified": true,
+      "evidence": "../ktab-decode-config-writeback-20261108/4a6f4b.asm"
+    }
+  ],
+  "status": "PASS"
+}

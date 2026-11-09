@@ -1,0 +1,31 @@
+{
+  "scope": "Frame emission layout and downstream allocation boundary",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x6a3714",
+      "end_exclusive": "0x6a3ef4",
+      "bytes": 2016,
+      "sha256": "33b52d4163a612fa197724a56256b034e97feecee3ef9f851c788fe80e04d8ff",
+      "fde_verified": true,
+      "evidence": "../../reverse/gs-ai/phase2/payload/evidence/6a3714.asm"
+    },
+    {
+      "entry": "0x6a3ef4",
+      "end_exclusive": "0x6a40f9",
+      "bytes": 517,
+      "sha256": "f49d2d5ca528508dadc5f7cd352f507ce59ea10d59b46cc239e81d047ad2b9f5",
+      "fde_verified": true,
+      "evidence": "../skill-frame-emission-dispatch-20261108/6a3ef4.asm"
+    },
+    {
+      "entry": "0x6a4a92",
+      "end_exclusive": "0x6a558f",
+      "bytes": 2813,
+      "sha256": "2c6d3472c025fe1a93613590fe447d0bb6e3f72ad70e7ab822f8d3850a6f78dd",
+      "fde_verified": true,
+      "evidence": "../../reverse/gs-ai/phase2/payload/evidence/6a4a92.asm"
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,23 @@
+{
+  "scope": "Region shutdown ordering and owned missile release call; region list destructor calls, not full runtime shutdown",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x6d1c1e",
+      "end_exclusive": "0x6d1f41",
+      "bytes": 803,
+      "sha256": "416c44750561a7d51ce367f306532fda0c32cdcb2c0a4e4e3c08ee86d7aa71f4",
+      "fde_verified": true,
+      "evidence": "../region-shutdown-owned-release-20261108/6d1c1e.asm"
+    },
+    {
+      "entry": "0x6e4574",
+      "end_exclusive": "0x6e45e8",
+      "bytes": 116,
+      "sha256": "2e2ed790c41db74dfffdad855ada41bec36ee9f867386c057042361441797c60",
+      "fde_verified": true,
+      "evidence": "../region-shutdown-owned-release-20261108/6e4574.asm"
+    }
+  ],
+  "status": "PASS"
+}

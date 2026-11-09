@@ -1,0 +1,23 @@
+{
+  "scope": "Expiry branch and death-called list clear; not complete effect lifetime or drop logic",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x60cfde",
+      "end_exclusive": "0x60d976",
+      "bytes": 2456,
+      "sha256": "40620e54a1e6bf69da1e8c9dfdcd51e08d4061e82fade919f938ba8d66d9ed20",
+      "fde_verified": true,
+      "evidence": "../held-effect-expiry-death-removal-20261108/60cfde.asm"
+    },
+    {
+      "entry": "0x60df58",
+      "end_exclusive": "0x60e0a4",
+      "bytes": 332,
+      "sha256": "27cf7a96ed060def642757274b2fd8d789095f74526dca32f85b42cdabbc00d3",
+      "fde_verified": true,
+      "evidence": "../held-effect-expiry-death-removal-20261108/60df58.asm"
+    }
+  ],
+  "status": "PASS"
+}

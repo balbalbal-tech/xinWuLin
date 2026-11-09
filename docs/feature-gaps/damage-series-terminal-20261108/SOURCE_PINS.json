@@ -1,0 +1,52 @@
+{
+  "scope": "Series matrix scaling immediately before terminal probability gate",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x5c5d52",
+      "end_exclusive": "0x5cdbf8",
+      "bytes": 32422,
+      "sha256": "32863c9ea565ce983edbc801afe8feba4b13284d6a650b0a70e98f19396410f1",
+      "fde_verified": true,
+      "evidence": "../damage-channel-entry-20261108/5c5d52.asm"
+    }
+  ],
+  "status": "PASS",
+  "data": [
+    {
+      "va": "0x1e958c0",
+      "file_offset": 25778368,
+      "bytes": 49,
+      "bytes_hex": "644b4b4b4b4b007d4b96643264327d324b646496327d64644b9632327d9664324b64327d643296644b32967d7d7d7d7d4b",
+      "sha256": "a168e13f64f82d1e2dc5f97fe8cdc65c28c9f80e73ccfa48a73a4d7e7539af94"
+    },
+    {
+      "va": "0x13939c0",
+      "file_offset": 16333248,
+      "bytes": 8,
+      "bytes_hex": "0000000000005940",
+      "sha256": "00754a39f7de30495780d4c6242f680316f56bf4bf735c3681b3ac1d14f1512e"
+    },
+    {
+      "va": "0x13939d0",
+      "file_offset": 16333264,
+      "bytes": 8,
+      "bytes_hex": "9a9999999999d93f",
+      "sha256": "76ac2cde7665454a2feeeb3ff8bf3c4b85272509b98228dbc1e8f7a8c979a647"
+    },
+    {
+      "va": "0x13939d8",
+      "file_offset": 16333272,
+      "bytes": 8,
+      "bytes_hex": "333333333333e33f",
+      "sha256": "b1da31546cd297bcd5da4fbd8be82b3165142193d2474d11c62ff86f9279ad46"
+    }
+  ],
+  "relocation": {
+    "got": "0x1e8d708",
+    "type": "R_X86_64_GLOB_DAT",
+    "symbol": "g_SeriesArrib",
+    "symbol_va": "0x1e958c0",
+    "symbol_size": 49
+  }
+}

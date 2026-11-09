@@ -1,0 +1,31 @@
+{
+  "scope": "Physical and magic damage absorb reserve producers; activation inputs and live NPC registration not recovered",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x729644",
+      "end_exclusive": "0x7296fb",
+      "bytes": 183,
+      "sha256": "938a10e437663cb79fff39ca264242e84a39bf53f7352428c2b7a78a404ed7a6",
+      "fde_verified": true,
+      "evidence": "../absorb-reserve-producers-20261108/729644.asm"
+    },
+    {
+      "entry": "0x7296fc",
+      "end_exclusive": "0x7297b3",
+      "bytes": 183,
+      "sha256": "e7599b85e515c2b8ac37c3b18e93fa7fd25607873d50d1ba52e81309bbdde2ef",
+      "fde_verified": true,
+      "evidence": "../absorb-reserve-producers-20261108/7296fc.asm"
+    },
+    {
+      "entry": "0x4d483a",
+      "end_exclusive": "0x4d4854",
+      "bytes": 26,
+      "sha256": "82885a8e06e02d61f0d929ff2d18eafde4cb5070e638e99f966669fd8a718ef4",
+      "fde_verified": true,
+      "evidence": "../absorb-reserve-producers-20261108/4d483a.asm"
+    }
+  ],
+  "status": "PASS"
+}

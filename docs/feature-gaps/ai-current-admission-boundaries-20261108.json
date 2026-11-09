@@ -1,0 +1,32 @@
+{
+  "scope": "Static retained instruction and fixed-baseline source audit; no admission, attribute injection, AI, skill or build execution",
+  "target_commit": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+  "retained_disassembly": "docs/reverse/gs-ai/phase2/payload/evidence/5bfcb6.asm",
+  "instruction_bytes": 4869,
+  "existing_pin_manifest": "docs/gs-npc-original701-current-admission/SOURCE_PINS.json",
+  "verified_function_pin": {
+    "point": "0x5bfcb6",
+    "entry": "0x5bfcb6",
+    "end": "0x5c0fbb",
+    "sha256": "67c2b8eb07acda72a41a11856b71f80229e9510ee03e01d45ccb96151501e8fa"
+  },
+  "current_boundary_markers": {
+    "server/GS/NpcFreshConstruction/Recovered_Held701CurrentAdmission.cs": [
+      "Write(0x5bfcde,0x1394,2,0)",
+      "Write(0x5bfcee,0x1396,1,0)",
+      "effective=(int)actualEffective",
+      "for(int i=0;i<4;i++)",
+      "a!=0&&b!=0&&((a&0xffff)==(uint)id||(a>>16)==(uint)id)",
+      "return Stop(0x5c00f4",
+      "if(defaultSkill!=0)"
+    ],
+    "server/GS/WalkStep/Recovered_Native701CurrentAdmission.cs": [
+      "id=packed&0xffff,level=(packed>>16)&0xff",
+      "if(accumulation.Value>0)return Stop(0x5b8903",
+      "id=unchecked((short)currentId);level=unchecked((sbyte)currentLevel)",
+      "!ReferenceEquals(skill,consumer.Skill)"
+    ]
+  },
+  "limitation": "Complete ELF not reacquired; effective byte is not executed skill level; admission return is not action success",
+  "status": "PASS"
+}

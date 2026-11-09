@@ -1,0 +1,103 @@
+{
+  "scope": "Exact DWORD find and sorting dependencies; conditional 695 self-loop bypasses sort",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x6bc11a",
+      "end_exclusive": "0x6bc2e8",
+      "bytes": 462,
+      "sha256": "57bd2fb0ab0739d1838ca0d5bcf7bad48b1749ed03a801e294ef08174c09db66",
+      "fde_verified": true,
+      "evidence": "../skill-duration-key-algorithms-20261108/6bc11a.asm"
+    },
+    {
+      "entry": "0x6cb2a8",
+      "end_exclusive": "0x6cb410",
+      "bytes": 360,
+      "sha256": "1119202546b54c4dc204a778c0d1c67b56df4520d981bfcaf370547a1bd3bfea",
+      "fde_verified": true,
+      "evidence": "../skill-duration-key-algorithms-20261108/6cb2a8.asm"
+    },
+    {
+      "entry": "0x6cb410",
+      "end_exclusive": "0x6cb4c5",
+      "bytes": 181,
+      "sha256": "5cf6c62e3dfc2ec85fec2d2ec61f66e3c69a395337b55bcc7cde84779d2b7278",
+      "fde_verified": true,
+      "evidence": "../skill-duration-key-algorithms-20261108/6cb410.asm"
+    },
+    {
+      "entry": "0x6cc4e2",
+      "end_exclusive": "0x6cc5ef",
+      "bytes": 269,
+      "sha256": "07ac78da72c04ddd25c80bb8ff11c43529683dc52357a33a93acf012d6e3b2dc",
+      "fde_verified": true,
+      "evidence": "../skill-duration-key-algorithms-20261108/6cc4e2.asm"
+    },
+    {
+      "entry": "0x6cc5ef",
+      "end_exclusive": "0x6cc653",
+      "bytes": 100,
+      "sha256": "efbbece3acdd0e028a99b99fc778db93f425d3093ad4a6d10a2d3cdd950b7c8c",
+      "fde_verified": true,
+      "evidence": "../skill-duration-key-algorithms-20261108/6cc5ef.asm"
+    },
+    {
+      "entry": "0x4fb836",
+      "end_exclusive": "0x4fb847",
+      "bytes": 17,
+      "sha256": "5b2ce8485dd07c9ef4ec52fe9ab9cb6129232901c9a37493ecd132a3c33db2db",
+      "fde_verified": true,
+      "evidence": "../skill-duration-key-algorithms-20261108/4fb836.asm"
+    },
+    {
+      "entry": "0x4fbff0",
+      "end_exclusive": "0x4fc010",
+      "bytes": 32,
+      "sha256": "e1e5b2237c260cd7a3df1a1f3322bcfcc6840d42acec5508d261fe3303363652",
+      "fde_verified": true,
+      "evidence": "../skill-duration-key-algorithms-20261108/4fbff0.asm"
+    },
+    {
+      "entry": "0x4fb912",
+      "end_exclusive": "0x4fb958",
+      "bytes": 70,
+      "sha256": "1c2dbd0777f20ae7357c86348a2c0cf2f9fab5ca8c2f82d39258dccc5a5d9d37",
+      "fde_verified": true,
+      "evidence": "../skill-duration-key-algorithms-20261108/4fb912.asm"
+    },
+    {
+      "entry": "0x6cb262",
+      "end_exclusive": "0x6cb2a8",
+      "bytes": 70,
+      "sha256": "3369b7f76a5e3e47af0a5b9c9d6f9dd5bc7b713bf095897d8fa19c4239408d62",
+      "fde_verified": true,
+      "evidence": "../skill-duration-key-algorithms-20261108/6cb262.asm"
+    },
+    {
+      "entry": "0x4f84fa",
+      "end_exclusive": "0x4f8508",
+      "bytes": 14,
+      "sha256": "fd4d82f0ac533aee9dec0b5a439a9a7bc5b56bef555b90813732cdf53a90cdb6",
+      "fde_verified": true,
+      "evidence": "../skill-duration-key-algorithms-20261108/4f84fa.asm"
+    },
+    {
+      "entry": "0x4f82ea",
+      "end_exclusive": "0x4f8306",
+      "bytes": 28,
+      "sha256": "4e64896907382512bd1c9234d1369f6dae7dd5d1c5d440a3c3b1609715fc0564",
+      "fde_verified": true,
+      "evidence": "../skill-duration-key-algorithms-20261108/4f82ea.asm"
+    },
+    {
+      "entry": "0x6ccffa",
+      "end_exclusive": "0x6cd01d",
+      "bytes": 35,
+      "sha256": "9e5ecd0bcffac7c0eddc6e1bf3c2df10086db81bdf99910005279963d6e23f04",
+      "fde_verified": true,
+      "evidence": "../skill-duration-key-algorithms-20261108/6ccffa.asm"
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,23 @@
+{
+  "scope": "STATE scaling and mutable admission boundary; not complete activation or final shield amount",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x5c4904",
+      "end_exclusive": "0x5c5d51",
+      "bytes": 5197,
+      "sha256": "638f25f3ead865f31e9fad8b3f7959af46dcbfc99fc65f3fccac301d71121a4a",
+      "fde_verified": true,
+      "evidence": "../state-effect-finalization-boundary-20261108/5c4904.asm"
+    },
+    {
+      "entry": "0x710f22",
+      "end_exclusive": "0x712dff",
+      "bytes": 7901,
+      "sha256": "364ecd5491eeb8a4a7382a892330a9bd1a3a35762e04e27e461314b309fd1bd3",
+      "fde_verified": true,
+      "evidence": "../state-effect-finalization-boundary-20261108/710f22.asm"
+    }
+  ],
+  "status": "PASS"
+}

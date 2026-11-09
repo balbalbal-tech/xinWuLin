@@ -1,0 +1,23 @@
+{
+  "scope": "Linked object cleanup gates and packet member-function dispatch; not guaranteed release, packet identity, or transport delivery",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x779e18",
+      "end_exclusive": "0x77a1b2",
+      "bytes": 922,
+      "sha256": "ac7dbb72804ed4e260409922fd0d3a7223f3440273e72017d32f3d3e016cf740",
+      "fde_verified": true,
+      "evidence": "../linked-release-message-dispatch-20261108/779e18.asm"
+    },
+    {
+      "entry": "0x650380",
+      "end_exclusive": "0x650457",
+      "bytes": 215,
+      "sha256": "bacf01b4bca889fbfea3aa9c68c798bb0ea7ef01fbde6d2fa7d63f0988af98e6",
+      "fde_verified": true,
+      "evidence": "../linked-release-message-dispatch-20261108/650380.asm"
+    }
+  ],
+  "status": "PASS"
+}

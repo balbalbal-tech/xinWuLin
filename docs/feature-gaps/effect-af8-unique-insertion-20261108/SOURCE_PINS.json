@@ -1,0 +1,84 @@
+{
+  "scope": "AF8 hinted and fallback unique-insert decision; allocation/copy descendants not fully recovered",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x61a6a6",
+      "end_exclusive": "0x61ab66",
+      "bytes": 1216,
+      "sha256": "54a090a8367cd046983497e71208ed2763f8985ead4e131ec1caf73749775ec6",
+      "fde_verified": true,
+      "evidence": "../effect-af8-unique-insertion-20261108/61a6a6.asm"
+    },
+    {
+      "entry": "0x61c342",
+      "end_exclusive": "0x61c5b3",
+      "bytes": 625,
+      "sha256": "772453605c183a3d8bbff3b5e6b87008128b0a4484034402ac689fa5d25f5640",
+      "fde_verified": true,
+      "evidence": "../effect-af8-unique-insertion-20261108/61c342.asm"
+    },
+    {
+      "entry": "0x61c25e",
+      "end_exclusive": "0x61c341",
+      "bytes": 227,
+      "sha256": "0f8a5b892ee7c518f705ab788b626dc1aa7b4dc880e5e6b6922fb4666c821bde",
+      "fde_verified": true,
+      "evidence": "../effect-af8-unique-insertion-20261108/61c25e.asm"
+    },
+    {
+      "entry": "0x61a5e6",
+      "end_exclusive": "0x61a612",
+      "bytes": 44,
+      "sha256": "d3cdddf5f3b5b846eaade131e0db63163816712b4657198595ff45590910bf83",
+      "fde_verified": true,
+      "evidence": "../effect-af8-unique-insertion-20261108/61a5e6.asm"
+    },
+    {
+      "entry": "0x61c5c6",
+      "end_exclusive": "0x61c5ee",
+      "bytes": 40,
+      "sha256": "25ce7efc89180ca5fa229a736a55cec3bba0a60aff95d7dfb2fda4423bbb1b13",
+      "fde_verified": true,
+      "evidence": "../effect-af8-unique-insertion-20261108/61c5c6.asm"
+    },
+    {
+      "entry": "0x61c600",
+      "end_exclusive": "0x61c628",
+      "bytes": 40,
+      "sha256": "6c62e0649791345d6f1b1fb7f01948ed99ca80d76bf9667ccafb4313e30354b2",
+      "fde_verified": true,
+      "evidence": "../effect-af8-unique-insertion-20261108/61c600.asm"
+    },
+    {
+      "entry": "0x61c5ee",
+      "end_exclusive": "0x61c600",
+      "bytes": 18,
+      "sha256": "84a296c6ef89c2dc2b69bbb4de0b1fcecf4e191a29ddfc796dcdea47a7673e72",
+      "fde_verified": true,
+      "evidence": "../effect-af8-unique-insertion-20261108/61c5ee.asm"
+    },
+    {
+      "entry": "0x61d10a",
+      "end_exclusive": "0x61d138",
+      "bytes": 46,
+      "sha256": "becaef48f9740f6c170d98a7114a314a00672327c03d5d769bcb9787f8a6f038",
+      "fde_verified": true,
+      "evidence": "../effect-af8-unique-insertion-20261108/61d10a.asm"
+    },
+    {
+      "entry": "0x61d138",
+      "end_exclusive": "0x61d160",
+      "bytes": 40,
+      "sha256": "756bf9d8a0a04dc1bfbc793c880f41ac12db7e8a4d4c85d8d2230cd01fb5134b",
+      "fde_verified": true,
+      "evidence": "../effect-af8-unique-insertion-20261108/61d138.asm"
+    }
+  ],
+  "status": "PASS",
+  "verified_imports": [
+    "0000000001e8e928  0000007b00000007 R_X86_64_JUMP_SLOT     0000000000000000 _ZSt18_Rb_tree_decrementPSt18_Rb_tree_node_base@GLIBCXX_3.4 + 0",
+    "0000000001e8eea0  0000013100000007 R_X86_64_JUMP_SLOT     0000000000000000 _ZSt18_Rb_tree_decrementPKSt18_Rb_tree_node_base@GLIBCXX_3.4 + 0",
+    "0000000001e8eed0  0000013700000007 R_X86_64_JUMP_SLOT     0000000000000000 _ZSt29_Rb_tree_insert_and_rebalancebPSt18_Rb_tree_node_baseS0_RS_@GLIBCXX_3.4 + 0"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "scope": "Static AI event source qualification versus original payload; no callback or GS execution",
+  "source_provenance": "../missile-region-20261108/SOURCE_PINS.json",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x58ba7e",
+      "end_exclusive": "0x58bcad",
+      "file_offset": "0x18ba7e",
+      "bytes": 559,
+      "sha256": "a9c3dcbd6d1513c54f07ae64bcfccd5145d94dbf224c3d303cd1bd48a594f7a0",
+      "fde_verified": true,
+      "evidence": "docs/reverse/gs-ai/phase2/payload/evidence/58ba7e.asm"
+    }
+  ],
+  "status": "PASS"
+}

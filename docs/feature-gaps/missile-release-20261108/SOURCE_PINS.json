@@ -1,0 +1,65 @@
+{
+  "scope": "Static binary evidence only; no original GS or cleanup execution",
+  "source_provenance": "../missile-region-20261108/SOURCE_PINS.json",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x6dcf58",
+      "end_exclusive": "0x6dd0de",
+      "file_offset": "0x2dcf58",
+      "bytes": 390,
+      "sha256": "0611cd09e98b675b9d7ef20bd655ed23123b318031003c15c9bb0a298fe32bc9",
+      "fde_verified": true
+    },
+    {
+      "entry": "0x695770",
+      "end_exclusive": "0x695b54",
+      "file_offset": "0x295770",
+      "bytes": 996,
+      "sha256": "a8644b82e9833f4c37590467791a83f0420344fcd6b2c793e984966e6e4bdfd9",
+      "fde_verified": true
+    },
+    {
+      "entry": "0xe23670",
+      "end_exclusive": "0xe236ae",
+      "file_offset": "0xa23670",
+      "bytes": 62,
+      "sha256": "1f66a747d3c2f9173d6036ee658e173e9eaf83db42a41e1a2535ca8788a41bdf",
+      "fde_verified": true
+    },
+    {
+      "entry": "0xf6108e",
+      "end_exclusive": "0xf611be",
+      "file_offset": "0xb6108e",
+      "bytes": 304,
+      "sha256": "f14390455bd0938ff65e6efcf30012d11f8b69587309b244c100efa62c2ba47e",
+      "fde_verified": true
+    },
+    {
+      "entry": "0xe2d462",
+      "end_exclusive": "0xe2d492",
+      "file_offset": "0xa2d462",
+      "bytes": 48,
+      "sha256": "10fe27baac92ec8381cd6cda868f3b3bb256df4d852fc622dce0a0c844d26f75",
+      "fde_verified": true,
+      "range_kind": "FDE"
+    },
+    {
+      "entry": "0x44b268",
+      "end_exclusive": "0x44b278",
+      "file_offset": "0x4b268",
+      "bytes": 16,
+      "sha256": "602a187993f9d04a13dbbfc4e8cfaac804dac12fa7ff8066a8a065ae4b29b79d",
+      "fde_verified": false,
+      "range_kind": "PLT entry"
+    }
+  ],
+  "status": "PASS",
+  "memset_relocation": {
+    "plt": "0x44b268",
+    "got": "0x1e8e7d8",
+    "type": "R_X86_64_JUMP_SLOT",
+    "symbol": "memset@GLIBC_2.2.5",
+    "verified_with": "readelf -rW and objdump .plt; no dynamic execution"
+  }
+}

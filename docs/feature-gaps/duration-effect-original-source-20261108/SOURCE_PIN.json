@@ -1,0 +1,59 @@
+{
+  "repository": "balbalbal-tech/gs",
+  "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "path": "script/skill/秘籍武功/惊风瞬雷诀.lua",
+  "git_blob": "20f811d38d8fc76abfebc55e4473672f68ff04d9",
+  "bytes": 1509,
+  "sha256": "0dfaaf98084d80f48d1b999b00f936a95cac3ba14f160e3383b6cddd960e9582",
+  "literal_Z_endpoints": [
+    {
+      "level": 1,
+      "value": 66977801,
+      "high16": 1022,
+      "low16": 9
+    },
+    {
+      "level": 10,
+      "value": 66977882,
+      "high16": 1022,
+      "low16": 90
+    }
+  ],
+  "boundary": "raw Lua literals only, not final record44 or live activation",
+  "skill_rows": [
+    {
+      "ID": "695",
+      "Name": "万剑归宗",
+      "MaxLevel": "20",
+      "Type": "1",
+      "FollowingSkillID": "",
+      "NextSkillID": "696",
+      "SubSkill1ID": "",
+      "SubSkill2ID": "",
+      "LvlSetScript": "\\script\\skill\\npc技能\\万剑归宗.lua"
+    },
+    {
+      "ID": "1022",
+      "Name": "御风诀",
+      "MaxLevel": "6",
+      "Type": "2",
+      "FollowingSkillID": "",
+      "NextSkillID": "",
+      "SubSkill1ID": "1037",
+      "SubSkill2ID": "",
+      "LvlSetScript": "\\script\\skill\\昆仑天师\\御风诀.lua"
+    },
+    {
+      "ID": "1034",
+      "Name": "惊风瞬雷诀",
+      "MaxLevel": "10",
+      "Type": "2",
+      "FollowingSkillID": "",
+      "NextSkillID": "",
+      "SubSkill1ID": "1047",
+      "SubSkill2ID": "",
+      "LvlSetScript": "\\script\\skill\\秘籍武功\\惊风瞬雷诀.lua"
+    }
+  ],
+  "source_table_blob": "965d2b04a914b5aa486dfa7ddb920beb4487b56d"
+}

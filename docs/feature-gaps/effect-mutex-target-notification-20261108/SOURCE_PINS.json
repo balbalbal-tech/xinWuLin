@@ -1,0 +1,64 @@
+{
+  "scope": "Type25 mutex-removal target text notification and AF8 wrapper; runtime format and downstream tree internals not recovered",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x61664e",
+      "end_exclusive": "0x6166da",
+      "bytes": 140,
+      "sha256": "141d0d13f0d1f37b71413e17a72f0092510c6ce792f02cc87480de2a9b6d05a3",
+      "fde_verified": true,
+      "evidence": "../effect-mutex-target-notification-20261108/61664e.asm"
+    },
+    {
+      "entry": "0x64e25a",
+      "end_exclusive": "0x64e315",
+      "bytes": 187,
+      "sha256": "27a6f475ac3da98359be9ea54a5da3a66ab19c87e14ac0d61fa869812c99caa0",
+      "fde_verified": true,
+      "evidence": "../effect-mutex-target-notification-20261108/64e25a.asm"
+    },
+    {
+      "entry": "0x616f2e",
+      "end_exclusive": "0x616f53",
+      "bytes": 37,
+      "sha256": "62356d35a9d61d846a57ff1b91036554fb39daf320623cc2fd07460ef535da8e",
+      "fde_verified": true,
+      "evidence": "../effect-mutex-target-notification-20261108/616f2e.asm"
+    },
+    {
+      "entry": "0x618180",
+      "end_exclusive": "0x618203",
+      "bytes": 131,
+      "sha256": "d0ee699832098baa27202e662c129845a194bd55428b15b5aa65ef772320dcea",
+      "fde_verified": true,
+      "evidence": "../effect-mutex-target-notification-20261108/618180.asm"
+    }
+  ],
+  "status": "PASS",
+  "plt_relocations": {
+    "1e8e890": "0000000001e8e890  0000006700000007 R_X86_64_JUMP_SLOT     0000000000000000 strlen@GLIBC_2.2.5 + 0",
+    "1e8e898": "0000000001e8e898  0000006800000007 R_X86_64_JUMP_SLOT     0000000000000000 strcpy@GLIBC_2.2.5 + 0",
+    "1e8ee80": "0000000001e8ee80  0000012b00000007 R_X86_64_JUMP_SLOT     0000000000000000 sprintf@GLIBC_2.2.5 + 0"
+  },
+  "synthetic_packet_checks": [
+    {
+      "input_hex": "",
+      "packet_hex": "51070000003b0000",
+      "callback_bytes": 8,
+      "not_original_format_text": true
+    },
+    {
+      "input_hex": "313a74657374",
+      "packet_hex": "510d0000003b00313a7465737400",
+      "callback_bytes": 14,
+      "not_original_format_text": true
+    },
+    {
+      "input_hex": "d5e6",
+      "packet_hex": "51090000003b00d5e600",
+      "callback_bytes": 10,
+      "not_original_format_text": true
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "scope": "Ordered AA/1DD/A9 receiver scaling, counter consumption and real set/clear producers",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x71a6ca",
+      "end_exclusive": "0x71a733",
+      "bytes": 105,
+      "sha256": "3a526c0737bf5721f474130ff8fe6fd1f25a9f0c52f37a823fe2813b44d9c941",
+      "fde_verified": true,
+      "evidence": "../damage-counted-scaling-20261108/71a6ca.asm"
+    },
+    {
+      "entry": "0x71a79e",
+      "end_exclusive": "0x71a807",
+      "bytes": 105,
+      "sha256": "d92dc0b5e72a789298ace68666bc1de7b3c568df11e7ccb3f8364200ebe7fd67",
+      "fde_verified": true,
+      "evidence": "../damage-counted-scaling-20261108/71a79e.asm"
+    },
+    {
+      "entry": "0x71a808",
+      "end_exclusive": "0x71a871",
+      "bytes": 105,
+      "sha256": "709797679abc69ec0693be7d7702416c215e29470d2c159c845b8aa7c0bdc62e",
+      "fde_verified": true,
+      "evidence": "../damage-counted-scaling-20261108/71a808.asm"
+    },
+    {
+      "entry": "0x5c5d52",
+      "end_exclusive": "0x5cdbf8",
+      "bytes": 32422,
+      "sha256": "32863c9ea565ce983edbc801afe8feba4b13284d6a650b0a70e98f19396410f1",
+      "fde_verified": true,
+      "evidence": "../damage-channel-entry-20261108/5c5d52.asm"
+    }
+  ],
+  "status": "PASS"
+}

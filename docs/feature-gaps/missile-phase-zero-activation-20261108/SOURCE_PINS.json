@@ -1,0 +1,31 @@
+{
+  "scope": "Phase zero gates and conditional phase-one writer",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0xe23b3e",
+      "end_exclusive": "0xe23cf4",
+      "bytes": 438,
+      "sha256": "fb47d182ad4c5442d75604e3480424e1c41eee5829e10ac10bec6311789c9b57",
+      "fde_verified": true,
+      "evidence": "../../reverse/gs-ai/phase2/payload/evidence/e23b3e.asm"
+    },
+    {
+      "entry": "0xe23cf4",
+      "end_exclusive": "0xe24485",
+      "bytes": 1937,
+      "sha256": "ba8e338bb92b02175c65a5b2a2ae8372d208fd2f30d3b0f2d8c1d95b7f98d8bf",
+      "fde_verified": true,
+      "evidence": "../../reverse/gs-ai/phase2/payload/evidence/e23cf4.asm"
+    },
+    {
+      "entry": "0xe24486",
+      "end_exclusive": "0xe2494c",
+      "bytes": 1222,
+      "sha256": "1baec7bce5277af51bdf768d5ed854e64ea796487195239ef94e630ab2d8561f",
+      "fde_verified": true,
+      "evidence": "../../reverse/gs-ai/phase2/payload/evidence/e24486.asm"
+    }
+  ],
+  "status": "PASS"
+}

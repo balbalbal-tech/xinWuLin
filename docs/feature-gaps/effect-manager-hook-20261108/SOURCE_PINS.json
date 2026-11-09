@@ -1,0 +1,35 @@
+{
+  "scope": "Static manager post-effect hook entry gates and zero-pair distinction; rule evaluation and mutation semantics remain partial",
+  "source_provenance": "../missile-region-20261108/SOURCE_PINS.json",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x5b5dfc",
+      "end_exclusive": "0x5b6276",
+      "file_offset": "0x1b5dfc",
+      "bytes": 1146,
+      "sha256": "860021779811a6f950560aa3ad48a8b6c643d024438314d69646e042314657ed",
+      "fde_verified": true,
+      "evidence": "docs/reverse/gs-ai/phase2/payload/evidence/5b5dfc.asm"
+    },
+    {
+      "entry": "0x6c2ae6",
+      "end_exclusive": "0x6c3228",
+      "file_offset": "0x2c2ae6",
+      "bytes": 1858,
+      "sha256": "2a88a9f3a567d4ba8ffe765fa18e44c1f6c513ab3f1b7cfb4fe811fb7e5802fd",
+      "fde_verified": true,
+      "evidence": "docs/feature-gaps/effect-manager-hook-20261108/6c2ae6.asm"
+    },
+    {
+      "entry": "0x5d740e",
+      "end_exclusive": "0x5d7476",
+      "file_offset": "0x1d740e",
+      "bytes": 104,
+      "sha256": "6aad4ed13e61b5fb8834168365033cb29cb353526f4059db683c95093b1a7aad",
+      "fde_verified": true,
+      "evidence": "docs/feature-gaps/effect-manager-hook-20261108/5d740e.asm"
+    }
+  ],
+  "status": "PASS"
+}

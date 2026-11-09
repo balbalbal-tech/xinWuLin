@@ -1,0 +1,39 @@
+{
+  "scope": "Skill198 row writes and post-row normalization dependency boundary",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x6cac93",
+      "end_exclusive": "0x6cad12",
+      "bytes": 127,
+      "sha256": "5b215f12b2f327068fc0001e455aa2d4bd01a0052f2c32cf4dd12f72d073a1da",
+      "fde_verified": true,
+      "evidence": "../skill-duration-key-normalization-20261108/6cac93.asm"
+    },
+    {
+      "entry": "0x6cac4a",
+      "end_exclusive": "0x6cac93",
+      "bytes": 73,
+      "sha256": "0d8cc39bb8faf04d9ccdde6d87843d0d32a5950dffa8a29b7e42a49d2086bb17",
+      "fde_verified": true,
+      "evidence": "../skill-duration-key-normalization-20261108/6cac4a.asm"
+    },
+    {
+      "entry": "0x6bb95b",
+      "end_exclusive": "0x6bb99d",
+      "bytes": 66,
+      "sha256": "c376fcb9a0dff1c62ace017781eb0cb2b9a3d95f499914023a50e2b9531c222f",
+      "fde_verified": true,
+      "evidence": "../skill-duration-key-normalization-20261108/6bb95b.asm"
+    },
+    {
+      "entry": "0x6bed0e",
+      "end_exclusive": "0x6c013f",
+      "bytes": 5169,
+      "sha256": "646d5391e88b09a93c62b407db7c52b634918cb65105bfa9f3930f55260a6a26",
+      "fde_verified": true,
+      "evidence": "../modifier-config-loader-20261108/6bed0e.asm"
+    }
+  ],
+  "status": "PASS"
+}

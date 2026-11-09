@@ -1,0 +1,23 @@
+{
+  "scope": "Direct callers bracket attribute recalculation with held effect toggles; no expiry claim",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x5a94c2",
+      "end_exclusive": "0x5a95d7",
+      "bytes": 277,
+      "sha256": "569e2968303ab18dfdc853e98cd7d4b8f371797fde31f2046a9ce47f6e417f27",
+      "fde_verified": true,
+      "evidence": "../held-effect-recalculation-callers-20261108/5a94c2.asm"
+    },
+    {
+      "entry": "0x5a95d8",
+      "end_exclusive": "0x5a9843",
+      "bytes": 619,
+      "sha256": "006027ce0fc5c3a950d3dd38a167043ba18b40a91fa68f2ada163631ffbdf5ee",
+      "fde_verified": true,
+      "evidence": "../held-effect-recalculation-callers-20261108/5a95d8.asm"
+    }
+  ],
+  "status": "PASS"
+}

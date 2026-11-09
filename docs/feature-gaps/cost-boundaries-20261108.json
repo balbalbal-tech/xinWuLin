@@ -1,0 +1,59 @@
+{
+  "scope": "Static source comparison only; no learning, cast, debit, refill, build, GS or GUI execution",
+  "target_commit": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+  "source_commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "verified_source_blobs": [
+    {
+      "path": "SpellCost.cs",
+      "blob_sha": "4bf077066652de0fd361dd7090e82b890822a60b",
+      "bytes": 1038,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellCost.cs"
+    },
+    {
+      "path": "SpellLevelInfo.cs",
+      "blob_sha": "5372de4c2cba0cb665766a7202dd0c6f93cc9cd8",
+      "bytes": 5574,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellLevelInfo.cs"
+    }
+  ],
+  "verified_level_cost_fields": [
+    "spellCostHP",
+    "spellCostHPPct",
+    "spellCostMP",
+    "spellCostMPPct",
+    "spellCostMPPK",
+    "spellCostMPPctPK",
+    "spellCostBuffID",
+    "spellCostBuffEIdx",
+    "spellCostBuffNum",
+    "spellCostItemID",
+    "spellCostItemType",
+    "spellCostItemNum",
+    "spellCostBattlePoint",
+    "spellCostShaQiPoint",
+    "spellCostJuQiPoint",
+    "spellCostTiLiPoint"
+  ],
+  "current_boundary_markers": {
+    "server/GS/WalkStep/NewMobileRuntimeRegistry.MetricMana.cs": [
+      "if(cost!=8)",
+      "PrepareTumoDemoMana"
+    ],
+    "server/GS/WalkStep/FiniteMetricMana.Configured.cs": [
+      "debit.Validate()",
+      "checked(mp-debit.Cost)"
+    ],
+    "docs/mobile-practice-mana/OWNER.md": [
+      "atomic existing wholeWrite/publication",
+      "ApplyMetricMana"
+    ],
+    "docs/mobile-blade-gas-supply/HOST.md": [
+      "refill only test Gas to10",
+      "no85 is emitted"
+    ],
+    "server/UnityRuntime.cs": [
+      "native_learning_cost_unresolved"
+    ]
+  },
+  "status": "PASS"
+}

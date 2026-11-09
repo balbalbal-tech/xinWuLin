@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "sections": 6,
+  "second_segment_absolute": 2100,
+  "second_segment_bytes": 52,
+  "records": [
+    {
+      "x": 7,
+      "y": 18,
+      "run": 1,
+      "code": "04B1F882",
+      "accepted": true
+    },
+    {
+      "x": 8,
+      "y": 28,
+      "run": 1,
+      "code": "EF114D73",
+      "accepted": true
+    },
+    {
+      "x": 7,
+      "y": 29,
+      "run": 3,
+      "code": "EF114D73",
+      "accepted": true
+    },
+    {
+      "x": 8,
+      "y": 30,
+      "run": 3,
+      "code": "EF114D73",
+      "accepted": true
+    },
+    {
+      "x": 7,
+      "y": 31,
+      "run": 5,
+      "code": "EF114D73",
+      "accepted": true
+    }
+  ],
+  "nonzero_cells": 13,
+  "mapped_nonzero_status_cells": 0,
+  "code_counts": {
+    "00000000": 499,
+    "04B1F882": 1,
+    "EF114D73": 12
+  },
+  "scope": "Static one-file decode; not GS execution, live NPC or transport validation"
+}

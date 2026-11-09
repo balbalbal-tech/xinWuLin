@@ -1,0 +1,31 @@
+{
+  "scope": "NPC illusion reserve producers; notification and refresh remain explicit dependencies",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x728ad2",
+      "end_exclusive": "0x728b3b",
+      "bytes": 105,
+      "sha256": "9cc2b3e9c58d71d6d170fcaf601dbd7c23da5359e5668186c07606eff178c516",
+      "fde_verified": true,
+      "evidence": "../damage-illusion-reserve-producers-20261108/728ad2.asm"
+    },
+    {
+      "entry": "0x728b3c",
+      "end_exclusive": "0x728ba5",
+      "bytes": 105,
+      "sha256": "671e1509079666a0d1a0ab788765c2cf40f91a950370cffcf67435c0eccaaea7",
+      "fde_verified": true,
+      "evidence": "../damage-illusion-reserve-producers-20261108/728b3c.asm"
+    },
+    {
+      "entry": "0x728ba6",
+      "end_exclusive": "0x728d64",
+      "bytes": 446,
+      "sha256": "60dbf76b60d964af99ede7a1a50c20a842c57a40cac7914f0caa003f3d933af1",
+      "fde_verified": true,
+      "evidence": "../damage-illusion-reserve-producers-20261108/728ba6.asm"
+    }
+  ],
+  "status": "PASS"
+}

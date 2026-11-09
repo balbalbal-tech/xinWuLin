@@ -1,0 +1,17 @@
+{
+  "scope": "Static region cell shape and layered return codes; no terrain loading or GS execution",
+  "source_provenance": "../missile-region-20261108/SOURCE_PINS.json",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x6cf71c",
+      "end_exclusive": "0x6cf854",
+      "file_offset": "0x2cf71c",
+      "bytes": 312,
+      "sha256": "9221bf46734313740024ff288a39511d273139cda8b798b9ab69420878d852c2",
+      "fde_verified": true,
+      "evidence": "docs/feature-gaps/region-cell-probe-20261108/6cf71c.asm"
+    }
+  ],
+  "status": "PASS"
+}

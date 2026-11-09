@@ -1,0 +1,31 @@
+{
+  "scope": "Modifier accumulation and subtraction producer bodies; source input ownership and runtime integration unresolved",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0xcc21ce",
+      "end_exclusive": "0xcc230b",
+      "bytes": 317,
+      "sha256": "b104040b234fd394a755a30c88756ce93f0e78e1c0b640b158b42a18efaae5ef",
+      "fde_verified": true,
+      "evidence": "../modifier-accumulation-20261108/cc21ce.asm"
+    },
+    {
+      "entry": "0xcc230c",
+      "end_exclusive": "0xcc25ad",
+      "bytes": 673,
+      "sha256": "7006fc04b9533d070f100c92518d5aea601cc43936829612f1de8ad51310a403",
+      "fde_verified": true,
+      "evidence": "../modifier-accumulation-20261108/cc230c.asm"
+    },
+    {
+      "entry": "0xcc2b2e",
+      "end_exclusive": "0xcc2b91",
+      "bytes": 99,
+      "sha256": "bcc4a3627b513f4e74a81e5e44107c5020745885e3d5b3d4fb77eef625fc67c0",
+      "fde_verified": true,
+      "evidence": "../modifier-accumulation-20261108/cc2b2e.asm"
+    }
+  ],
+  "status": "PASS"
+}

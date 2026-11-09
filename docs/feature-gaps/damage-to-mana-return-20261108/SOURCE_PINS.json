@@ -1,0 +1,31 @@
+{
+  "scope": "Damage-to-mana write and cap ordering, plus actual B5 and random-series139 producers",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x71ae6c",
+      "end_exclusive": "0x71aed7",
+      "bytes": 107,
+      "sha256": "05831373b0b0a997fa30908b92694d71ecab5942cfb4118d49753551411dcb89",
+      "fde_verified": true,
+      "evidence": "../damage-to-mana-return-20261108/71ae6c.asm"
+    },
+    {
+      "entry": "0x724cfc",
+      "end_exclusive": "0x724d65",
+      "bytes": 105,
+      "sha256": "618533e03d1b97a9a72c023c3ed739806b6398db4b369d85173365699e4eba57",
+      "fde_verified": true,
+      "evidence": "../damage-to-mana-return-20261108/724cfc.asm"
+    },
+    {
+      "entry": "0x5c5d52",
+      "end_exclusive": "0x5cdbf8",
+      "bytes": 32422,
+      "sha256": "32863c9ea565ce983edbc801afe8feba4b13284d6a650b0a70e98f19396410f1",
+      "fde_verified": true,
+      "evidence": "../damage-channel-entry-20261108/5c5d52.asm"
+    }
+  ],
+  "status": "PASS"
+}

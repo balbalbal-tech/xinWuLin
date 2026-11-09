@@ -1,0 +1,40 @@
+{
+  "scope": "SkillStateMutex section builds ordered unique neighbor vectors after original ID admission and mapping; not full live manager startup",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x6c3228",
+      "end_exclusive": "0x6c3b52",
+      "bytes": 2346,
+      "sha256": "c132040899063c15596ed6e5f1eff8ef175cfe9f33d74595da3f2fb13c458961",
+      "fde_verified": true,
+      "evidence": "../effect-mutex-rule-build-20261108/6c3228.asm"
+    },
+    {
+      "entry": "0x6bb95b",
+      "end_exclusive": "0x6bb99d",
+      "bytes": 66,
+      "sha256": "c376fcb9a0dff1c62ace017781eb0cb2b9a3d95f499914023a50e2b9531c222f",
+      "fde_verified": true,
+      "evidence": "../effect-mutex-rule-build-20261108/6bb95b.asm"
+    },
+    {
+      "entry": "0x6bc11a",
+      "end_exclusive": "0x6bc2e8",
+      "bytes": 462,
+      "sha256": "57bd2fb0ab0739d1838ca0d5bcf7bad48b1749ed03a801e294ef08174c09db66",
+      "fde_verified": true,
+      "evidence": "../effect-mutex-rule-build-20261108/6bc11a.asm"
+    },
+    {
+      "entry": "0x4f5389",
+      "end_exclusive": "0x4f53c5",
+      "bytes": 60,
+      "sha256": "ff722c7671a9ae9e178903b1a13d1310adce7560097cbda6211746dc2b906130",
+      "fde_verified": true,
+      "evidence": "../effect-mutex-rule-build-20261108/4f5389.asm"
+    }
+  ],
+  "status": "PASS",
+  "source_ini": "../skill-mutex-original-source-20261108/skill_mutex.original.ini"
+}

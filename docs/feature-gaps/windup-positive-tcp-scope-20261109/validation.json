@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "commit": "c878427aec185fb908e21c7e3956e9b82b001cc9",
+  "scope": "Published source hashes, guard records and 64-check TCP summary only; no rerun",
+  "productionChanged": false,
+  "receipts": [
+    {
+      "kind": "positive_tcp_receipt",
+      "negotiated": true,
+      "expected": null,
+      "hp": 75,
+      "feedback": null,
+      "worldRevision": 3
+    },
+    {
+      "kind": "positive_tcp_receipt",
+      "negotiated": true,
+      "expected": "Interrupted",
+      "hp": 50,
+      "feedback": {
+        "EntityId": 100020882,
+        "Generation": 1,
+        "PlayerLife": 1,
+        "IntentId": 2,
+        "Outcome": "Interrupted"
+      },
+      "worldRevision": 3
+    },
+    {
+      "kind": "positive_tcp_receipt",
+      "negotiated": true,
+      "expected": "Protected",
+      "hp": 25,
+      "feedback": {
+        "EntityId": 100020882,
+        "Generation": 1,
+        "PlayerLife": 1,
+        "IntentId": 3,
+        "Outcome": "Protected"
+      },
+      "worldRevision": 3
+    },
+    {
+      "kind": "positive_tcp_receipt",
+      "negotiated": false,
+      "expected": null,
+      "hp": 75,
+      "feedback": null,
+      "worldRevision": 3
+    },
+    {
+      "kind": "positive_tcp_receipt",
+      "negotiated": false,
+      "expected": "Interrupted",
+      "hp": 50,
+      "feedback": null,
+      "worldRevision": 3
+    },
+    {
+      "kind": "positive_tcp_receipt",
+      "negotiated": false,
+      "expected": "Protected",
+      "hp": 25,
+      "feedback": null,
+      "worldRevision": 3
+    }
+  ],
+  "remaining": [
+    "full Client/Main",
+    "animation synchronization",
+    "TLS",
+    "old server process",
+    "PowerShell execution"
+  ]
+}

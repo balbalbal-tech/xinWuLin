@@ -1,0 +1,48 @@
+{
+  "scope": "Static source comparison only; no trade, multiplayer, GS or GUI execution",
+  "target_commit": "b40e2c87871573553ad2340f415fc12a3b67d7a2",
+  "source_commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "verified_source_blobs": [
+    {
+      "path": "GameSession.cs",
+      "blob_sha": "25533ad17e459838ba20ece0c2b764f9ce6fb3c1",
+      "bytes": 56694,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs"
+    },
+    {
+      "path": "TradingForm.cs",
+      "blob_sha": "11361029137a4e19aa4bee9b9cb16ae641243d98",
+      "bytes": 3665,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/TradingForm.cs"
+    }
+  ],
+  "verified_sender_opcodes": {
+    "SendTradingApply": 457,
+    "SendTransactionSync": 460,
+    "SendTradingLock": 462,
+    "SendTradingConfirm": 464,
+    "SendTradingCancel": 466
+  },
+  "verified_conditional_close_cancel": true,
+  "current_boundary_markers": {
+    "server/Social.cs": [
+      "SocialMaximumTradeItems=8",
+      "SocialTradeRange=6",
+      "trade_same_account",
+      "trade.Revision++;trade.FromConfirmed=false;trade.ToConfirmed=false",
+      "if(request.Revision!=trade.Revision)"
+    ],
+    "shared/SocialProtocol.cs": [
+      "TradeInvite=1830",
+      "TradeUpdate=1835"
+    ],
+    "server/UnityRuntime.cs": [
+      "native_trade_host_unavailable"
+    ],
+    "README.md": [
+      "单活动角色会话",
+      "不是多玩家共享世界"
+    ]
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,26 @@
+{
+  "scope": "Independent instruction arithmetic check, not GS execution or owner lookup test",
+  "division_cases": 15,
+  "correction_cases": 1125,
+  "examples": [
+    {
+      "value": -101,
+      "percent": 0,
+      "add": 0,
+      "result": -101
+    },
+    {
+      "value": 1,
+      "percent": -101,
+      "add": 0,
+      "result": 0
+    },
+    {
+      "value": 2147483647,
+      "percent": 100,
+      "add": 0,
+      "result": -2
+    }
+  ],
+  "status": "PASS"
+}

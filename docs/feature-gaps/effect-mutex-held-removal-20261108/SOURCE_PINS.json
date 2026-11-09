@@ -1,0 +1,15 @@
+{
+  "scope": "Mutex removal predicate and ordered callbacks, revoke, unlink and destruction; external effects remain explicit",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x60c60c",
+      "end_exclusive": "0x60c9ff",
+      "bytes": 1011,
+      "sha256": "0c17cd584b87d1aca2b539d6ea415f6e962c22f5ffc694aec7a656f2066da140",
+      "fde_verified": true,
+      "evidence": "../effect-mutex-held-removal-20261108/60c60c.asm"
+    }
+  ],
+  "status": "PASS"
+}

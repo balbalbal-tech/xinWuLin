@@ -1,0 +1,31 @@
+{
+  "scope": "State7 periodic resource gate and alternate skill field getters",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x69ea1c",
+      "end_exclusive": "0x69fffb",
+      "bytes": 5599,
+      "sha256": "d16663014c5ce9ca5d41705b2e1d4a7f3537f20d238a1b45866d98adba060650",
+      "fde_verified": true,
+      "evidence": "../skill-frame-periodic-gate-20261108/69ea1c.asm"
+    },
+    {
+      "entry": "0x6b15c8",
+      "end_exclusive": "0x6b15de",
+      "bytes": 22,
+      "sha256": "03fd173fa992614225668e54c3dc81628ab62517009448fbd5653b3481d7d537",
+      "fde_verified": true,
+      "evidence": "../skill-frame-periodic-gate-20261108/6b15c8.asm"
+    },
+    {
+      "entry": "0x6b15de",
+      "end_exclusive": "0x6b15f6",
+      "bytes": 24,
+      "sha256": "7db3818b921f6eced707cd131192407a677f4f4ff522f613464aac7a98230f02",
+      "fde_verified": true,
+      "evidence": "../skill-frame-periodic-gate-20261108/6b15de.asm"
+    }
+  ],
+  "status": "PASS"
+}

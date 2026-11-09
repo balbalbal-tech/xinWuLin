@@ -1,0 +1,23 @@
+{
+  "scope": "CorpseType table loader and assignment into classification map; name-key transform and live objects not recovered",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x94ca38",
+      "end_exclusive": "0x94d580",
+      "bytes": 2888,
+      "sha256": "4fe4ec6d4372636584619110a2147e996764dbe4b4635061cd44fa59f08dc6a1",
+      "fde_verified": true,
+      "evidence": "../damage-association-class-producer-20261108/94ca38.asm"
+    },
+    {
+      "entry": "0x95599e",
+      "end_exclusive": "0x955c80",
+      "bytes": 738,
+      "sha256": "8621f5e334c5bbfdb198e2571100fec26bc345b43f8431a8903f662029b63a5b",
+      "fde_verified": true,
+      "evidence": "../damage-association-class-producer-20261108/95599e.asm"
+    }
+  ],
+  "status": "PASS"
+}

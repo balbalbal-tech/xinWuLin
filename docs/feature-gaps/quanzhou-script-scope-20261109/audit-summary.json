@@ -1,0 +1,107 @@
+{
+  "conclusion": "FX binding for Script16/373 remains unproven; do not select a visually similar FX",
+  "worlddb": {
+    "sha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "bytes": 3607550,
+    "indexedBlocks": 197,
+    "scriptableTablePresent": false
+  },
+  "sobjScriptCounts": {
+    "16": 306,
+    "373": 12
+  },
+  "quanzhouSpawnIds": [
+    281,
+    282,
+    283
+  ],
+  "quanzhouScriptIds": [
+    16
+  ],
+  "script373Scope": "12 non-Quanzhou transfer prototypes (Yunzhong, Duanhungu, Tianchi, Yaowanggu)",
+  "scriptBundle": {
+    "sha256": "ececaca03d542ecc22567c10d0bbfa2f3489487cfa1593a25ac63ed18b9ca1e3",
+    "bytes": 60611,
+    "decompressedBytes": 640739,
+    "scripts": 907,
+    "allUnderSkills": true,
+    "fullEof": true
+  },
+  "luaBundle": {
+    "sha256": "df0aef2a23042b2bb0e378206b902a08a658b578abd83d34e82e006cef88ad3f",
+    "bytes": 11328,
+    "textAssets": [
+      {
+        "name": "SpellLevelArgs.lua",
+        "bytes": 12834
+      },
+      {
+        "name": "NetBuffer.lua",
+        "bytes": 6329
+      },
+      {
+        "name": "RunScriptArgs.lua",
+        "bytes": 8585
+      },
+      {
+        "name": "Base.lua",
+        "bytes": 1468
+      },
+      {
+        "name": "AttrName.lua",
+        "bytes": 12401
+      },
+      {
+        "name": "GetDBEntry.lua",
+        "bytes": 476
+      },
+      {
+        "name": "main.lua",
+        "bytes": 168
+      }
+    ]
+  },
+  "codeBlobsVerified": {
+    "ScriptType.cs": {
+      "gitBlob": "cc1e17d099e2da45b1048051253928e7e60b06fc",
+      "sha256": "f4b4901c5b5eedc65c6c6c7abfe2dbcdcfc735bc24e2e08174da20fdbd8f6bbf"
+    },
+    "ScriptDBEntry.cs": {
+      "gitBlob": "edf0598f80cf418cfebd08262a74b10f2e30c227",
+      "sha256": "b1a63f2db4ce7f5b92397c3faa0bb03e3fb00087818c6459285b0ef27aa9cc23"
+    },
+    "Locatable.cs": {
+      "gitBlob": "18478bd30a30904e594bb28b6b3617e08c233482",
+      "sha256": "033593894ccf0d34dd05ff18bc33381042cbb010b919ddaffa1fb7c49628e4ab"
+    },
+    "LuaMgr.cs": {
+      "gitBlob": "520f26b4b60ff229488a9f5e25bb00b024eb3540",
+      "sha256": "af04f08293330658fbd5630a16fc2547a4d45944205dab5b8bc5945fa9d17593"
+    },
+    "StaticObjectController.cs": {
+      "gitBlob": "631700553218462d09a1caa2f2ca806b5492c02d",
+      "sha256": "2104ffae1ca0bec1a9129a52aa6bc3725379b9347d8c0db1d2f6a688ccfd5e9a"
+    },
+    "Scriptable.cs": {
+      "gitBlob": "8b7075c27c9ba00ff32fd1356b79e623d2f0bc02",
+      "sha256": "b36f01593a1a2888b94a95c2643d8442a415b6daab38aa4e3413951455cdb1f7"
+    },
+    "StaticObject.cs": {
+      "gitBlob": "d094cb37d21e8d742175777117e6ade65a9b6be1",
+      "sha256": "5f037d13a37ed971e074cc8b0232005493ed5643a5b9551e47e40cd9fd923aa5"
+    },
+    "LocatableController.cs": {
+      "gitBlob": "bdef043e361d3e4ff89591176e7ec8520f0e5c48",
+      "sha256": "72a2060968fae9432dc1164d46cc10980194a5b02498aba0ba94e7e81ff17321"
+    },
+    "StaticObjectSpawn.cs": {
+      "gitBlob": "ea7d3acf6ca4d059beaa8026d6ee8ba427efd8a2",
+      "sha256": "8cb54f2c12951666bfbafdc91d20ac7463530836e0dc4ad85632d56adb410182"
+    },
+    "SObjPrototype.cs": {
+      "gitBlob": "4e4eea6f3f53170b70641f63dbf6807a94ef5841",
+      "sha256": "2c6a36046ea0cbf00850f63fe1a31247bf455e2b9d9e8a80e5828e4713f48164"
+    }
+  },
+  "execution": "Static read/decode only; no original Lua/C# execution, native run, production edits or commits."
+}

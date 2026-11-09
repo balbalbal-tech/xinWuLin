@@ -1,0 +1,23 @@
+{
+  "scope": "Held effect enable-disable traversal; not full NPC lifetime or caller recovery",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x60d976",
+      "end_exclusive": "0x60dbae",
+      "bytes": 568,
+      "sha256": "c3857963277e6170b49b6152e426bb4467a653b7950383a29506ed32ffbee5c6",
+      "fde_verified": true,
+      "evidence": "../held-effect-enable-disable-20261108/60d976.asm"
+    },
+    {
+      "entry": "0x60dbae",
+      "end_exclusive": "0x60df57",
+      "bytes": 937,
+      "sha256": "441312dcec7e8a28c344af5cd8de052ee9f8dac4a0c8a81ace75ead895f738bb",
+      "fde_verified": true,
+      "evidence": "../held-effect-enable-disable-20261108/60dbae.asm"
+    }
+  ],
+  "status": "PASS"
+}

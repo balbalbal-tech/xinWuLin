@@ -1,0 +1,31 @@
+{
+  "scope": "NPC update counter, non-positive HP action enqueue, state11 completion and state6 entry; not complete death or world scheduler",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x5aa094",
+      "end_exclusive": "0x5aaec5",
+      "bytes": 3633,
+      "sha256": "5da3bc77a4cc01f1dc6d8477fda86ee3d2b77644895f50b07108309cd96a999b",
+      "fde_verified": true,
+      "evidence": "../npc-update-death-admission-20261108/5aa094.asm"
+    },
+    {
+      "entry": "0x5bf056",
+      "end_exclusive": "0x5bf085",
+      "bytes": 47,
+      "sha256": "1c36c330ebddb8df46f19c9b6f837758b312f600271fbd8c4666208f04e80dbc",
+      "fde_verified": true,
+      "evidence": "../npc-update-death-admission-20261108/5bf056.asm"
+    },
+    {
+      "entry": "0x5ba0e0",
+      "end_exclusive": "0x5ba33e",
+      "bytes": 606,
+      "sha256": "a20b4638583cc8f5dc6f091859dc327f398834e8839d6ba37839cb4916cd9454",
+      "fde_verified": true,
+      "evidence": "../npc-update-death-admission-20261108/5ba0e0.asm"
+    }
+  ],
+  "status": "PASS"
+}

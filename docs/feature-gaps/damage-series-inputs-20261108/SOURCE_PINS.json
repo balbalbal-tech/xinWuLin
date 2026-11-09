@@ -1,0 +1,38 @@
+{
+  "scope": "Series input selectors, libc rand PLT binding and two effect producers",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x7212f8",
+      "end_exclusive": "0x72135a",
+      "bytes": 98,
+      "sha256": "3c03a72970a42d6a74d2e4b20bc017b68acfa4e400a0351db955844cb7559a50",
+      "fde_verified": true,
+      "evidence": "../damage-series-inputs-20261108/7212f8.asm"
+    },
+    {
+      "entry": "0x72687c",
+      "end_exclusive": "0x726933",
+      "bytes": 183,
+      "sha256": "44540c7f29bcba2e3314f60e7f4ae55fdfdcc575f19b4a761cb2fc257fc9c824",
+      "fde_verified": true,
+      "evidence": "../damage-series-inputs-20261108/72687c.asm"
+    },
+    {
+      "entry": "0x5c5d52",
+      "end_exclusive": "0x5cdbf8",
+      "bytes": 32422,
+      "sha256": "32863c9ea565ce983edbc801afe8feba4b13284d6a650b0a70e98f19396410f1",
+      "fde_verified": true,
+      "evidence": "../damage-channel-entry-20261108/5c5d52.asm"
+    }
+  ],
+  "status": "PASS",
+  "random_plt": {
+    "va": "0x44bee8",
+    "bytes_hex": "ff252a2fa4016814010000e9a0eeffff",
+    "jump_slot": "0x1e8ee18",
+    "binding": "rand@GLIBC_2.2.5",
+    "relocation": "R_X86_64_JUMP_SLOT"
+  }
+}

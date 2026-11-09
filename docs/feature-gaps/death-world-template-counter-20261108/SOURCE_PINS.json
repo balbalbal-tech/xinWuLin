@@ -1,0 +1,47 @@
+{
+  "scope": "Conditional per-world template counter production and death decrement; not general spawn/drop implementation",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x5d78e4",
+      "end_exclusive": "0x5d79cf",
+      "bytes": 235,
+      "sha256": "f42276411dcc8eca31736f10c47d7624e1cc06601847996a578308995dfce280",
+      "fde_verified": true,
+      "evidence": "../death-world-template-counter-20261108/5d78e4.asm"
+    },
+    {
+      "entry": "0x5d79d0",
+      "end_exclusive": "0x5d7a66",
+      "bytes": 150,
+      "sha256": "1b3a5ecb35373eb602e0224a33431f8e4fc80b446f3ed10371d80ce156306511",
+      "fde_verified": true,
+      "evidence": "../death-world-template-counter-20261108/5d79d0.asm"
+    },
+    {
+      "entry": "0x9061b6",
+      "end_exclusive": "0x906870",
+      "bytes": 1722,
+      "sha256": "230ef7f762220f0303cf62ab28586bcdc1ea966af4fa1c3f4f518e04f89ada82",
+      "fde_verified": true,
+      "evidence": "../death-world-template-counter-20261108/9061b6.asm"
+    },
+    {
+      "entry": "0x4d48ce",
+      "end_exclusive": "0x4d48e2",
+      "bytes": 20,
+      "sha256": "23782b364ce25d1adae8fa61a5795f7fd5719b98c1b12d15535841266eddf425",
+      "fde_verified": true,
+      "evidence": "../death-world-template-counter-20261108/4d48ce.asm"
+    },
+    {
+      "entry": "0x4d48e2",
+      "end_exclusive": "0x4d4906",
+      "bytes": 36,
+      "sha256": "31692a1a011085ce3e8f3bdd701cc9386aed0c58722cb99b3ecd0c5d1f9f36ca",
+      "fde_verified": true,
+      "evidence": "../death-world-template-counter-20261108/4d48e2.asm"
+    }
+  ],
+  "status": "PASS"
+}

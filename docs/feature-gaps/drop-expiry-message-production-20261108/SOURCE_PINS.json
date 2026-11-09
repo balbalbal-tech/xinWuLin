@@ -1,0 +1,55 @@
+{
+  "scope": "Static object lifetime expiry and actual world queue producer; not immediate deletion",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x7aae08",
+      "end_exclusive": "0x7aafd0",
+      "bytes": 456,
+      "sha256": "14efec0d20fd2ca9fd22f3196ae0b630744849c92af63cc6f2f69f4ab116a308",
+      "fde_verified": true,
+      "evidence": "../drop-expiry-message-production-20261108/7aae08.asm"
+    },
+    {
+      "entry": "0x7ab9fa",
+      "end_exclusive": "0x7aba66",
+      "bytes": 108,
+      "sha256": "c9f91f4ba483c46aa5266ecf08d9f5a100165025d86bbc3434345f7c46977adf",
+      "fde_verified": true,
+      "evidence": "../drop-expiry-message-production-20261108/7ab9fa.asm"
+    }
+  ],
+  "status": "PASS",
+  "rechecked_existing": [
+    {
+      "entry": "0x6ce6a4",
+      "bytes": 2391,
+      "sha256": "43cd72133b19566fdfd7e00bee6d57ecfb9ffb770d2f5fe9097fbacaba3e9a1b",
+      "path": "../region-activity-20261108/6ce6a4.asm"
+    },
+    {
+      "entry": "0x6dcf58",
+      "bytes": 390,
+      "sha256": "0611cd09e98b675b9d7ef20bd655ed23123b318031003c15c9bb0a298fe32bc9",
+      "path": "../missile-release-20261108/6dcf58.asm"
+    }
+  ],
+  "switch": {
+    "address": "0x13f5300",
+    "bytes": 40,
+    "sha256": "134a19a24e123b405deb24943d0ab74fa1c1efc01c3eaceff3faffa83b2c87cc",
+    "file": "kind-switch.bin",
+    "targets": [
+      "0x7aafce",
+      "0x7aae57",
+      "0x7aaea2",
+      "0x7aaf15",
+      "0x7aafce",
+      "0x7aafce",
+      "0x7aafce",
+      "0x7aafce",
+      "0x7aafce",
+      "0x7aaf81"
+    ]
+  }
+}

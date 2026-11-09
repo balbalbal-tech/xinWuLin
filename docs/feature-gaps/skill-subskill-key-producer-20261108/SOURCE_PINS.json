@@ -1,0 +1,71 @@
+{
+  "scope": "SubSkill1/2 map producer and exact source row 695; conditional source projection, not live loading",
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": "0x6166da",
+      "end_exclusive": "0x61674c",
+      "bytes": 114,
+      "sha256": "797dfc31bfcfda661585b3702edafb722c980fdac5e738c28eb4e0983ee7d2ed",
+      "fde_verified": true,
+      "evidence": "../skill-subskill-key-producer-20261108/6166da.asm"
+    },
+    {
+      "entry": "0x6cabd4",
+      "end_exclusive": "0x6cac30",
+      "bytes": 92,
+      "sha256": "45cf2308ec62105c2ab4e26ecd7d43df1ce6d6074e8c7e948212b76373ef2158",
+      "fde_verified": true,
+      "evidence": "../skill-subskill-key-producer-20261108/6cabd4.asm"
+    }
+  ],
+  "status": "PASS",
+  "existing_producer": {
+    "path": "../modifier-config-loader-20261108/6bed0e.asm",
+    "bytes": 5169,
+    "sha256": "646d5391e88b09a93c62b407db7c52b634918cb65105bfa9f3930f55260a6a26"
+  },
+  "field_strings": [
+    {
+      "address": "0x13c1e45",
+      "hex": "537562536b696c6c31494400",
+      "text": "SubSkill1ID"
+    },
+    {
+      "address": "0x13c1e51",
+      "hex": "537562536b696c6c32494400",
+      "text": "SubSkill2ID"
+    },
+    {
+      "address": "0x13c1e5d",
+      "hex": "4e657874536b696c6c494400",
+      "text": "NextSkillID"
+    },
+    {
+      "address": "0x13c1e69",
+      "hex": "466f6c6c6f77696e67536b696c6c494400",
+      "text": "FollowingSkillID"
+    }
+  ],
+  "source": {
+    "repo": "balbalbal-tech/gs",
+    "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "path": "settings/skill/skills.txt",
+    "local": "../../../config/runtime-skill-sources/native/skills.txt",
+    "bytes": 470245,
+    "git_blob": "965d2b04a914b5aa486dfa7ddb920beb4487b56d",
+    "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+    "selected_rows": [
+      {
+        "ID": "695",
+        "Name": "万剑归宗",
+        "Type": "1",
+        "SubSkill1ID": "",
+        "SubSkill2ID": "",
+        "NextSkillID": "696",
+        "FollowingSkillID": ""
+      }
+    ],
+    "rows_referring_to_695_via_SubSkill1_or_2": []
+  }
+}

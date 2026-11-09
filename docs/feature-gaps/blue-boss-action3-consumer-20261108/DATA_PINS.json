@@ -1,0 +1,41 @@
+[
+  {
+    "va": "0x13c1fd8",
+    "file_offset": "0xfc1fd8",
+    "raw_hex": "5c7363726970745c676c6f62616c5c736b696c6c5f70726f636573735f63616c6c6261636b5f732e6c756100",
+    "text": "\\script\\global\\skill_process_callback_s.lua"
+  },
+  {
+    "va": "0x13c20c2",
+    "file_offset": "0xfc20c2",
+    "raw_hex": "506c61796572496e64657800",
+    "text": "PlayerIndex"
+  },
+  {
+    "va": "0x13c20ce",
+    "file_offset": "0xfc20ce",
+    "raw_hex": "64646400",
+    "text": "ddd"
+  },
+  {
+    "va": "0x13c20d2",
+    "file_offset": "0xfc20d2",
+    "raw_hex": "6f6e5f736b696c6c00",
+    "text": "on_skill"
+  },
+  {
+    "state": 7,
+    "va": "0x1c22630",
+    "raw_hex": "98ea5b00000000000000000000000000",
+    "function": "0x5bea98",
+    "adjustor": 0
+  },
+  {
+    "event": 0,
+    "va": "0x13c1c60",
+    "raw_hex": "646f5f736b696c6c5f6275727374000000000000000000000000000000000000",
+    "text": "do_skill_burst",
+    "got": "0x1e8c620",
+    "symbol": "_ZN13KSkillManager45ms_szSkillProcessScriptCallbackEventFunctionsE"
+  }
+]
