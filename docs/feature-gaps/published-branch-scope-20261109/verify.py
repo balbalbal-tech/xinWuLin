@@ -1,6 +1,7 @@
 import subprocess,json,hashlib,pathlib
 base='b40e2c87871573553ad2340f415fc12a3b67d7a2'
 rows=[
+('5cc66a66ecd411fbef6e98c1f87b35c73e9ae663', 'tests/WindupDodgeTcp/README.md', ['407.9228ms', '281 checks', 'do not carry an intent ID', 'notTLS or Main/Actor']),
 ('efa0cccad634397b213a565ccd3a94133a728cbc', 'tests/WindupPhaseCorrection/README.md', ['41 assertions', '2000 ms DTO', 'Main/TCP/PowerShell were not rerun']),
 ('3ac034f4d248ee5833c0547f0658f62999000976', 'docs/qa/rebind-queued-task-selector-20261109/README.md', ['Native mouse interaction: 26 checks', '5 + 5 + 7 checks', 'NOT default Main', '82 actual source hashes']),
 ('22cfdbe84c4be2570eda8427f77fd3d0c9387437','tests/WindupPresentationIntegration/README.md',['2000ms presentation DTO','1067 checks','171 checks','Positive TCP was not rerun','static Main evidence']),
