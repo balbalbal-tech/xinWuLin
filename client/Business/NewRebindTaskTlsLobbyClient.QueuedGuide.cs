@@ -18,6 +18,8 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
   internal Task<GuideReading> CancelDialogueAsync(ReadySnapshot expected,CancellationToken stop)=>GuideAsync(expected,NewRebindGuideOperation.Cancel,0,0,stop);
   internal Task<GuideReading> AcceptDialogueAsync(ReadySnapshot expected,uint quest,CancellationToken stop)
    =>GuideAsync(expected,quest switch{1267=>NewRebindGuideOperation.Accept1267,1268=>NewRebindGuideOperation.Accept1268,1269=>NewRebindGuideOperation.Accept1269,_=>throw new ArgumentOutOfRangeException(nameof(quest))},0,0,stop);
+  // Explicit progress transaction: server validates the accepted instance and actual visit position.
+  internal Task<GuideReading> Visit1267Async(ReadySnapshot expected,CancellationToken stop)=>GuideAsync(expected,NewRebindGuideOperation.Visit1267,0,0,stop);
   internal Task<GuideReading> RestoreBoundAsync(ReadySnapshot expected,CancellationToken stop)=>GuideAsync(expected,NewRebindGuideOperation.Restore,0,0,stop);
   async Task<GuideReading> GuideAsync(ReadySnapshot expected,NewRebindGuideOperation operation,long entity,int index,CancellationToken stop)
   {
@@ -34,7 +36,7 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
     if(acceptingQuest!=0&&(guideQuest!=acceptingQuest||guidePages.Length==0||guideNextPage!=guidePages.Length))throw new InvalidOperationException("queued_guide_accept_unacknowledged_or_other_quest_not_sent");
     long id=checked(sequence+1);
     bytes=NewRebindGuideProtocol.Encode(new(NewRebindGuideProtocol.Version,NewRebindGuideProtocol.Mode,taskReady!.SessionIdentity,taskReady.Nonce,id,operation,expected.StoreRevision,expected.RootSha256,entity,index,page?.Group??0,page?.Dialogue??0,page?.TextSha256??""));
-    if(begin||operation is NewRebindGuideOperation.Cancel or NewRebindGuideOperation.Restore||acceptingQuest!=0)RetireGuidePages();
+    if(begin||operation is NewRebindGuideOperation.Cancel or NewRebindGuideOperation.Restore or NewRebindGuideOperation.Visit1267||acceptingQuest!=0)RetireGuidePages();
     request=new(id,expected,false,new(TaskCreationOptions.RunContinuationsAsynchronously),operation,index);pending=request;sequence=id;
    }
    using var timeout=CancellationTokenSource.CreateLinkedTokenSource(stop,deadline.Token);timeout.CancelAfter(TimeSpan.FromSeconds(15));
@@ -54,10 +56,10 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
    if(reply.Code==NewRebindGuideCode.OutcomeUnknown)throw new GuideOutcomeUnknownException();
    if(reply.StoreRevision<request.Before.StoreRevision||reply.StoreRevision==request.Before.StoreRevision&&reply.RootSha256!=request.Before.RootSha256)throw new InvalidDataException("queued_guide_reply_root_regression");
    var operation=request.Guide!.Value;
-   var expectedCode=operation switch{NewRebindGuideOperation.Restore=>NewRebindGuideCode.Restored,NewRebindGuideOperation.Acknowledge=>NewRebindGuideCode.Acknowledged,NewRebindGuideOperation.Cancel=>NewRebindGuideCode.Cancelled,NewRebindGuideOperation.Accept1267 or NewRebindGuideOperation.Accept1268 or NewRebindGuideOperation.Accept1269=>NewRebindGuideCode.Applied,_=>NewRebindGuideCode.Pages};
+   var expectedCode=operation switch{NewRebindGuideOperation.Visit1267=>NewRebindGuideCode.Visited,NewRebindGuideOperation.Restore=>NewRebindGuideCode.Restored,NewRebindGuideOperation.Acknowledge=>NewRebindGuideCode.Acknowledged,NewRebindGuideOperation.Cancel=>NewRebindGuideCode.Cancelled,NewRebindGuideOperation.Accept1267 or NewRebindGuideOperation.Accept1268 or NewRebindGuideOperation.Accept1269=>NewRebindGuideCode.Applied,_=>NewRebindGuideCode.Pages};
    if(reply.Code!=expectedCode&&reply.Code!=NewRebindGuideCode.Rejected)throw new InvalidDataException("queued_guide_reply_action");
    if(operation==NewRebindGuideOperation.Cancel&&reply.Code!=NewRebindGuideCode.Cancelled)throw new InvalidOperationException("queued_guide_cancel_not_confirmed");
-   if(reply.Code is NewRebindGuideCode.Applied or NewRebindGuideCode.Restored&&(reply.StoreRevision!=checked(request.Before.StoreRevision+1)||reply.RootSha256==request.Before.RootSha256))throw new InvalidDataException("queued_guide_accept_commit_mismatch");
+   if(reply.Code is NewRebindGuideCode.Applied or NewRebindGuideCode.Restored or NewRebindGuideCode.Visited&&(reply.StoreRevision!=checked(request.Before.StoreRevision+1)||reply.RootSha256==request.Before.RootSha256))throw new InvalidDataException("queued_guide_accept_commit_mismatch");
    if(reply.Code==NewRebindGuideCode.Acknowledged&&(reply.StoreRevision!=request.Before.StoreRevision||reply.RootSha256!=request.Before.RootSha256))throw new InvalidDataException("queued_guide_ack_changed_root");
    if(reply.Code==NewRebindGuideCode.Pages)
    {
