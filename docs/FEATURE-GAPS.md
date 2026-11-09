@@ -3622,3 +3622,13 @@ BasicAttackMissileSource固定prototype74、delay5/life11；DaxumiMissileSource�
 四个独立console真实TLS模式为direct exchange46、guide coordinator41（最终r2实查Pump后退休）、readonly22、readonly coordinator22，含重复前置，不相加作独立功能数。双向claim拒绝后合法owner继续工作，Tasks引用同一对象，退休不可重领；默认模式夹具显式传false，默认值由源码声明核对。68直接Compile源前后一致；初始coordinator退休弱断言及补验均保留。Restore本轮未重测，仍引用d0614abf真实冷开证据。
 
 本次关闭独占exchange/lifetime组合缺口，未给Godot root接原生guide、未接默认Main或受限登录scene；纯业务/展示数据契约测试不是渲染UI验收。原scene资源guard失败仍在，不因console组合通过而解除。
+
+### 专用queued root的原生接取对白：已验证的入口范围
+
+固定提交 `6e286c6dbe626c1fe0b02987183fd4c6de48c4e2`，来源 `docs/qa/rebind-queued-root-guide-20261109/README.md`。默认false的显式guide root从已认证lobby开始，调用者提供所选quest/NPC entity，真实服务端继续校验来源/接触/等级/任务。唯一root/coordinator/lifetime挂载原DialogueForm，异步开始前后校验root generation/在树/未退休；退场关闭自己拥有的展示和连接。未新增普通Main或Actor NPC鼠标选择入口。
+
+本轮揭示并修正真实兼容缺陷：ACK等待时DialogueController读取exchange.Current，原queued getter拒pending导致错误退休。新增只供展示的ConfirmedObservation允许读取最后已确认事实，仍校owner/active/连接代次；发送仍走原CurrentObservation和精确snapshot/pending门，不授予并发操作权限。原生首轮27检查后失败保留，不算成功。
+
+最终原生42检查通过真实TLS/源NPC接触、Close后重开、四次原对白鼠标ACK和单独Accept、持久Active无奖励及RemoveChild退休，1280×720。独立console30检查覆盖pending可读但Begin/Accept/Inspect不能发送、完成后旧snapshot失效及owner失效；不是42+30独立行为全量。88/68实际编译源前后hash一致，console初始unused helper编译失败亦保留。原guard未改。
+
+此项只关闭专用root原生接取对白组合缺口；未验同时任务selector面板、窄屏、完整1268/1269进程、默认Main或登录scene。受限登录scene/config/tscn及其遗留IsRetired属性未编入或发布，原内存阻碍没有解除。另NEW同类援助仍只读评估，尚无通过现有路线保护且运行位置可区分的实证场景，生产未改，不列为已实现AI能力。

@@ -39,3 +39,5 @@ queued对白传输：[3e1ce929](https://github.com/balbalbal-tech/xinWuLin/commi
 后续有限闭合：[d0614abf](https://github.com/balbalbal-tech/xinWuLin/commit/d0614abf6e0c14f928bcb4923ffdd65e38098ebc)为显式持久OwnerBinding Restore，39/37真Directory冷开TLS检查，非未知Accept自动恢复/UI；[f10627e1](https://github.com/balbalbal-tech/xinWuLin/commit/f10627e1541555d95cacb5d5ad5ec6de0f1cfbf7)为已协商同intent NEW头顶剩余条，60实际Actor/Control投影检查，非像素/Main/TCP。默认无条，scene原guard阻碍仍在。
 
 独占展示组合：[b8207ce6](https://github.com/balbalbal-tech/xinWuLin/commit/b8207ce622b0bea52b917bf1abd450831668a902)使readonly/guide共享永久handoff claim，显式guide复用唯一lifetime/Tasks；46/41/22/22四console模式分域，默认false保持，未接root原生guide/Main/受限登录scene。
+
+专用原生对白：[6e286c6d](https://github.com/balbalbal-tech/xinWuLin/commit/6e286c6dbe626c1fe0b02987183fd4c6de48c4e2)为显式queued root到原DialogueForm，42原生+30独立pending协议检查；修复ACK等待展示误退休，未放宽发送门。非普通Main、NPC Actor点击或受限登录scene，旧“root原生guide未接”为历史阶段边界。
