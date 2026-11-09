@@ -1,0 +1,28 @@
+service.Dispose();entered.Dispose();game.Dispose();
+active=true;using var rsa=RSA.Create(2048);var req=new CertificateRequest("CN=localhost",rsa,HashAlgorithmName.SHA256,RSASignaturePadding.Pkcs1);using var cert=req.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-1),DateTimeOffset.UtcNow.AddHours(1));
+using var listener=new TcpListener(IPAddress.Loopback,0);listener.Start();var accepting=listener.AcceptTcpClientAsync();using var tcp=new TcpClient();await tcp.ConnectAsync(IPAddress.Loopback,((IPEndPoint)listener.LocalEndpoint).Port);using var server=await accepting;
+using var serverTls=new SslStream(server.GetStream(),false);using var clientTls=new SslStream(tcp.GetStream(),false,(_,c,_,_)=>c?.GetCertHashString()==cert.GetCertHashString());await Task.WhenAll(serverTls.AuthenticateAsServerAsync(new SslServerAuthenticationOptions{ServerCertificate=cert}),clientTls.AuthenticateAsClientAsync(new SslClientAuthenticationOptions{TargetHost="localhost"}));
+using var stop=new CancellationTokenSource(TimeSpan.FromSeconds(35));
+async Task<(NewRebindTaskTlsSelection Selection,RebindUnifiedFrameRoute Route)> Accept(){var selected=await NewRebindTaskTlsSelection.AcceptAsync(serverTls,directory,factory,stop.Token)??throw new Exception("no selection");try{return(selected,await RebindUnifiedFrameRoute.AcceptAsync(serverTls,selected,catalog,population,binding,clock,stop.Token));}catch{selected.Dispose();throw;}}
+var acceptingRoute=Accept();using var lobby=await NewRebindTaskTlsLobbyClient.OpenAsync(clientTls,factory.Identity,new string('a',64),()=>active,stop.Token);var listing2=lobby.Current;var row=listing2.Rows.Single();
+var root=await NewRebindQueuedSessionRoot.SelectAsync(lobby,listing2,row,RebindUnifiedFrameRoute.Identity(binding),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256,stop.Token,enableGuide:true);var pair=await acceptingRoute;using var selectedGame=pair.Selection;using var route=pair.Route;
+GetTree().Root.ContentScaleSize=new(1280,720);GetTree().Root.ContentScaleMode=Window.ContentScaleModeEnum.CanvasItems;GetTree().Root.Size=new(1280,720);
+AddChild(root);
+async Task Until(Func<bool> condition){while(!condition()){stop.Token.ThrowIfCancellationRequested();await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);}}
+IEnumerable<Node> Desc(Node node){foreach(Node child in node.GetChildren()){yield return child;foreach(var nested in Desc(child))yield return nested;}}
+await Until(()=>root.SelectionReady.IsCompleted);var ready=await root.SelectionReady;Check("actual ready root owns real character",ready.CharacterId==row.CharacterId&&root.IsCurrent(ready));
+async Task Serve(){try{while(await route.ProcessNextAsync(stop.Token)){} }catch(Exception e)when(e is OperationCanceledException or IOException or ObjectDisposedException){}}
+var serving=Serve();
+Check("real selected NPC source accepted by server",await root.OpenGuideAsync(1267,pub.Identity.EntityId,stop.Token));
+await Until(()=>Desc(root).OfType<NewRebindGuideDialogueView>().Single().IsOpen);
+var view=Desc(root).OfType<NewRebindGuideDialogueView>().Single();
+Check("only one guide view and no implicit selector",Desc(root).OfType<NewRebindGuideDialogueView>().Count()==1&&!Desc(root).OfType<NewRebindTaskSelectorView>().Any());
+await view.DismissAsync(stop.Token);Check("explicit close preserves root connection",!view.IsOpen&&root.Failure is null);
+Check("same root can reopen source dialogue",await root.OpenGuideAsync(1267,pub.Identity.EntityId,stop.Token));
+async Task Click(Button button){await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);Check("real dialogue button visible enabled",button.IsVisibleInTree()&&!button.Disabled);var pos=button.GetGlobalRect().GetCenter();Check("button in 1280x720 viewport",GetViewport().GetVisibleRect().HasPoint(pos));Input.ParseInputEvent(new InputEventMouseMotion{Position=pos,GlobalPosition=pos});Input.ParseInputEvent(new InputEventMouseButton{Position=pos,GlobalPosition=pos,ButtonIndex=MouseButton.Left,Pressed=true});await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);Input.ParseInputEvent(new InputEventMouseButton{Position=pos,GlobalPosition=pos,ButtonIndex=MouseButton.Left,Pressed=false});}
+for(int i=0;i<5;i++){
+await Until(()=>{if(!GodotObject.IsInstanceValid(view))throw new InvalidOperationException("guide_view_retired_during_wait",root.Failure);return Desc(view).OfType<Button>().Any(b=>b.Name=="NewRebindDialogueConfirm"&&!b.Disabled);});var button=Desc(view).OfType<Button>().Single(b=>b.Name=="NewRebindDialogueConfirm");await Click(button);await Until(()=>!GodotObject.IsInstanceValid(button)||!button.IsInsideTree());Check("actual mouse completed page or accept "+i,true);
+}
+var state=selectedGame.Game.WorldSave.Aggregate.Read();Check("real explicit Accept persists Active without rewards",state.ReviewedGuides1267!.Transactions.Last().Transaction.After.Quests.Single().Phase==G.QuestPhase.Active&&state.TotalExperience==70);
+var tasks=root.Tasks;RemoveChild(root);await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);Check("actual root exit retires display and snapshot",tasks.Current is null&&!root.IsCurrent(ready));Check("retired root rejects old NPC selection",!await root.OpenGuideAsync(1267,pub.Identity.EntityId,stop.Token));root.QueueFree();stop.Cancel();await serving;
+Console.WriteLine($"PASS TOTAL {checks} REAL_QUEUED_ROOT_GUIDE_NATIVE_NOT_LOGIN_SCENE");

@@ -80,6 +80,12 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
   {
    get{lock(stateGate){if(snapshot is null||!IsCurrent(snapshot))throw new InvalidOperationException("queued_observation_not_current");return snapshot;}}
   }
+  // Display-only last confirmed facts remain readable while an action waits.
+  // This does not make the snapshot eligible to send another action.
+  internal ReadySnapshot ConfirmedObservation
+  {
+   get{lock(stateGate){if(closed!=0||snapshot is null||!ReferenceEquals(snapshot.Owner,this)||!active()||!connection.Connected||!connection.IsReceiveGeneration(generation))throw new InvalidOperationException("queued_confirmed_observation_retired");return snapshot;}}
+  }
   internal int BufferedPacketCount=>connection.Incoming.Count;
   internal async Task SendJoinAsync()
   {

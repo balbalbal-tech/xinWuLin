@@ -1,0 +1,41 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 old16 map identity cannot authorize18
+PASS 2 client-like displaced pose cannot enter
+PASS 3 wrong connection cannot consume execution selection
+PASS 4 wrong stream preserves root and no lease
+PASS 5 real selected MapJournal enters source spawn
+PASS 6 level1 request cannot create guide genesis
+PASS 7 rejected low level leaves actual root exact
+PASS 8 native timed position CAS
+PASS 9 real root1207 Accept
+PASS 10 native timed position CAS
+PASS 11 original1207 complete source dialogue pages available
+PASS 12 real root1207 Talk
+PASS 13 real root1207 Submit
+PASS 14 actual manual level2
+PASS 15 actual manual level3
+PASS 16 actual70 earned30 spent
+PASS 17 actual level3 far NPC request denied
+PASS 18 native timed position CAS
+PASS 19 client wrong entity cannot create genesis
+PASS 20 actual ready root owns real character
+PASS 21 real selected NPC source accepted by server
+PASS 22 only one guide view and no implicit selector
+PASS 23 explicit close preserves root connection
+PASS 24 same root can reopen source dialogue
+PASS 25 real dialogue button visible enabled
+PASS 26 button in 1280x720 viewport
+PASS 27 actual mouse completed page or accept 0
+System.ObjectDisposedException: Cannot access a disposed object.
+Object name: 'Jianxia2.Client.UI.NewRebindGuideDialogueView'.
+   at Godot.GodotObject.GetPtr(GodotObject instance) in /root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/GodotObject.base.cs:line 93
+   at Godot.Node.GetChildren(Boolean includeInternal) in /root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:line 883
+   at Probe.<Run>g__Desc|1_16(Node node)+MoveNext() in /workspace/scratch/82170c2f696a/rebind-task-lifetime-native-stage-04/Probe.cs:line 52
+   at System.Linq.Enumerable.OfTypeIterator[TResult](IEnumerable source)+MoveNext()
+   at System.Linq.Enumerable.Any[TSource](IEnumerable`1 source, Func`2 predicate)
+   at Probe.<>c__DisplayClass1_0.<Run>b__28() in /workspace/scratch/82170c2f696a/rebind-task-lifetime-native-stage-04/Probe.cs:line 64
+   at Probe.<>c__DisplayClass1_0.<<Run>g__Until|15>d.MoveNext() in /workspace/scratch/82170c2f696a/rebind-task-lifetime-native-stage-04/Probe.cs:line 51
+--- End of stack trace from previous location ---
+   at Probe.Run(String[] args) in /workspace/scratch/82170c2f696a/rebind-task-lifetime-native-stage-04/Probe.cs:line 64
+   at Probe._Ready() in /workspace/scratch/82170c2f696a/rebind-task-lifetime-native-stage-04/Probe.cs:line 12

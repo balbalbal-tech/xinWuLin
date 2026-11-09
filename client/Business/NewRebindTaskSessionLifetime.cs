@@ -32,13 +32,15 @@ internal sealed partial class NewRebindTaskSessionLifetime:IDisposable,INewRebin
   }
   catch{Dispose();throw;}finally{transitions.Release();}
  }
- internal async Task<bool> BeginDialogueAsync(uint quest,long entity,CancellationToken stop)
+ internal async Task<bool> BeginDialogueAsync(uint quest,long entity,CancellationToken stop,Func<bool>? presentationCurrent=null)
  {
   await transitions.WaitAsync(stop);
   try
   {
-   Require();HideTasks();await Tasks.Pending;Require();
+   if(presentationCurrent is not null&&!presentationCurrent())return false;
+   Require();HideTasks();await Tasks.Pending;if(presentationCurrent is not null&&!presentationCurrent())return false;Require();
    if(dialogue.Current is not null)await dialogue.CloseAsync(stop);
+   if(presentationCurrent is not null&&!presentationCurrent())return false;
    Require();return await dialogue.BeginAsync(quest,entity,stop);
   }
   catch{Dispose();throw;}finally{transitions.Release();}

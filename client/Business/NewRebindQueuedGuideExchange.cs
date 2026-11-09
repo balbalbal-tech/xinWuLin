@@ -8,7 +8,7 @@ internal sealed class NewRebindQueuedGuideExchange:INewRebindGuideExchange
  internal NewRebindQueuedGuideExchange(NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff client)
  {ArgumentNullException.ThrowIfNull(client);reads=new(client);this.client=client;}
  void Require()=>ObjectDisposedException.ThrowIf(Volatile.Read(ref closed)!=0,this);
- public NewRebindGuideObservation Current{get{Require();var o=client.CurrentObservation;return new(o.Sequence,o.StoreRevision,o.RootSha256);}}
+ public NewRebindGuideObservation Current{get{Require();var o=client.ConfirmedObservation;return new(o.Sequence,o.StoreRevision,o.RootSha256);}}
  async Task<NewRebindGuideReply> Send(long expected,CancellationToken stop,Func<NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.ReadySnapshot,Task<NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.GuideReading>> action)
  {
   Require();stop.ThrowIfCancellationRequested();var observation=client.CurrentObservation;
