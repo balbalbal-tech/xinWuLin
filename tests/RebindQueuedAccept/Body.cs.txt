@@ -1,0 +1,48 @@
+service.Dispose();entered.Dispose();game.Dispose();
+string scenario=Environment.GetEnvironmentVariable("ACCEPT_CASE")??"normal";
+ active=true;using var rsa=RSA.Create(2048);var req=new CertificateRequest("CN=localhost",rsa,HashAlgorithmName.SHA256,RSASignaturePadding.Pkcs1);using var cert=req.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-1),DateTimeOffset.UtcNow.AddHours(1));
+ using var listener=new TcpListener(IPAddress.Loopback,0);listener.Start();var accepting=listener.AcceptTcpClientAsync();using var tcp=new TcpClient();await tcp.ConnectAsync(IPAddress.Loopback,((IPEndPoint)listener.LocalEndpoint).Port);using var server=await accepting;
+ using var serverTls=new AcceptFaultTls(server.GetStream(),scenario);using var clientTls=new SslStream(tcp.GetStream(),false,(_,c,_,_)=>c?.GetCertHashString()==cert.GetCertHashString());await Task.WhenAll(serverTls.AuthenticateAsServerAsync(new SslServerAuthenticationOptions{ServerCertificate=cert}),clientTls.AuthenticateAsClientAsync(new SslClientAuthenticationOptions{TargetHost="localhost"}));
+ using var stop=new CancellationTokenSource(TimeSpan.FromSeconds(15));
+ async Task<(NewRebindTaskTlsSelection Selection,RebindUnifiedFrameRoute Route)> Accept(){var selected=await NewRebindTaskTlsSelection.AcceptAsync(serverTls,directory,factory,stop.Token)??throw new Exception("no selection");try{return(selected,await RebindUnifiedFrameRoute.AcceptAsync(serverTls,selected,catalog,population,binding,clock,stop.Token));}catch{selected.Dispose();throw;}}
+ var acceptingRoute=Accept();using var lobby=await NewRebindTaskTlsLobbyClient.OpenAsync(clientTls,factory.Identity,new string('a',64),()=>active,stop.Token);var listing2=lobby.Current;var row=listing2.Rows.Single();using var handoff=await lobby.BeginQueuedUnifiedAsync(listing2,row,RebindUnifiedFrameRoute.Identity(binding),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256,stop.Token);var acceptedPair=await acceptingRoute;using var selection=acceptedPair.Selection;using var route=acceptedPair.Route;
+ async Task PumpUntil(Task task){while(!task.IsCompleted){handoff.Pump();stop.Token.ThrowIfCancellationRequested();await Task.Delay(1,stop.Token);}handoff.Pump();}
+ await PumpUntil(handoff.Ready);var observed=await handoff.Ready;Check(scenario+" actual TLS selected owner",observed.CharacterId==row.CharacterId);
+ async Task LocalReject(string label,Func<Task> call){bool no=false;try{await call();}catch(Exception e)when(e is ArgumentException or InvalidOperationException){no=true;}Check(label,no&&handoff.IsCurrent(handoff.CurrentObservation));}
+
+await LocalReject("Accept before Begin is unsent",async()=>{await handoff.AcceptDialogueAsync(observed,1267,stop.Token);});
+async Task<NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.GuideReading> Round(Func<Task<NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.GuideReading>> action){var serving=route.ProcessNextAsync(stop.Token);var call=action();await PumpUntil(call);var result=await call;Check("real route handles sequential guide action",await serving);return result;}
+var begin=await Round(()=>handoff.BeginDialogueAsync(handoff.CurrentObservation,1267,pub.Identity.EntityId,stop.Token));Check("real Begin supplies four source pages",begin.Reply.Code==NewRebindGuideCode.Pages&&begin.Reply.Pages.Length==4);
+await LocalReject("Accept without all ACKs is unsent",async()=>{await handoff.AcceptDialogueAsync(handoff.CurrentObservation,1267,stop.Token);});
+await LocalReject("ACK cannot skip source page",async()=>{await handoff.AcknowledgeDialogueAsync(handoff.CurrentObservation,1,stop.Token);});
+for(int i=0;i<4;i++)
+{
+ var ack=await Round(()=>handoff.AcknowledgeDialogueAsync(handoff.CurrentObservation,i,stop.Token));Check("ordered original page ACK "+i,ack.Reply.Code==NewRebindGuideCode.Acknowledged);
+ await LocalReject("ACK replay is locally unsent "+i,async()=>{await handoff.AcknowledgeDialogueAsync(handoff.CurrentObservation,i,stop.Token);});
+ if(i<3)await LocalReject("partial ACK cannot authorize Accept "+i,async()=>{await handoff.AcceptDialogueAsync(handoff.CurrentObservation,1267,stop.Token);});
+}
+await LocalReject("other quest cannot consume this Begin",async()=>{await handoff.AcceptDialogueAsync(handoff.CurrentObservation,1268,stop.Token);});
+await LocalReject("copied observation cannot Accept",async()=>{await handoff.AcceptDialogueAsync(handoff.CurrentObservation with{},1267,stop.Token);});
+var beforeAccept=selection.Game.WorldSave.Aggregate.Read();var expected=handoff.CurrentObservation;serverTls.Before=expected;
+var process=route.ProcessNextAsync(stop.Token);var acceptance=handoff.AcceptDialogueAsync(expected,1267,stop.Token);bool doubleRejected=false;try{await handoff.AcceptDialogueAsync(expected,1267,stop.Token);}catch(InvalidOperationException){doubleRejected=true;}Check("pending Accept cannot be submitted twice",doubleRejected);
+await PumpUntil(acceptance);Exception? failure=null;NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.GuideReading? result=null;try{result=await acceptance;}catch(Exception error){failure=error;}Check("server processes exactly the single acceptance",await process);
+var afterAccept=selection.Game.WorldSave.Aggregate.Read();var transaction=afterAccept.ReviewedGuides1267!.Transactions.Last().Transaction;
+Check("real store contains exactly one Active1267 acceptance",afterAccept.ReviewedGuides1267.Revision==2&&afterAccept.ReviewedGuides1267.Transactions.Length==2&&transaction.After.Quests.Single() is{QuestId:1267,Phase:G.QuestPhase.Active});
+Check("acceptance is one authoritative root commit",afterAccept.StoreRevision==beforeAccept.StoreRevision+1&&afterAccept.AggregateSha256!=beforeAccept.AggregateSha256);
+Check("acceptance grants no reward experience or equipment",afterAccept.TotalExperience==beforeAccept.TotalExperience&&transaction.After.Rewards.Length==0&&G.Policy.Hash(afterAccept.MultiEquipment)==G.Policy.Hash(beforeAccept.MultiEquipment));
+if(scenario=="normal")
+{
+ Check("client correlates Applied to committed root",failure is null&&result!.Reply.Code==NewRebindGuideCode.Applied&&result.Observation.StoreRevision==afterAccept.StoreRevision&&result.Observation.RootSha256==afterAccept.AggregateSha256);
+ var committed=selection.Game.WorldSave.Aggregate.ReadCommittedBytes();
+ await LocalReject("consumed Accept cannot be retried at new snapshot",async()=>{await handoff.AcceptDialogueAsync(handoff.CurrentObservation,1267,stop.Token);});await LocalReject("old snapshot replay is unsent",async()=>{await handoff.AcceptDialogueAsync(expected,1267,stop.Token);});
+ Check("local replays cannot add another transaction",selection.Game.WorldSave.Aggregate.ReadCommittedBytes().SequenceEqual(committed));
+ var reading=route.ProcessNextAsync(stop.Token);var inspect=handoff.InspectTasksAsync(handoff.CurrentObservation,stop.Token);await PumpUntil(inspect);Check("real Inspect exposes accepted Active",(await inspect).Tasks.Single(t=>t.QuestId==1267).Phase==NewRebindGuidePhase.Active&&await reading);
+}
+else
+{
+ Check("unconfirmed reply retires receiver",failure is not null&&handoff.IsRetired&&!handoff.IsCurrent(expected));
+ if(scenario=="unknown")Check("unknown remains explicitly non-definitive despite actual commit",failure is NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.GuideOutcomeUnknownException);
+ else Check("Applied without corresponding root change rejected",failure is InvalidDataException);
+ var committed=selection.Game.WorldSave.Aggregate.ReadCommittedBytes();bool rejected=false;try{await handoff.AcceptDialogueAsync(expected,1267,stop.Token);}catch(InvalidOperationException){rejected=true;}Check("retired unknown action is never auto-retried",rejected&&selection.Game.WorldSave.Aggregate.ReadCommittedBytes().SequenceEqual(committed));
+}
+Console.WriteLine($"PASS TOTAL {checks} REAL_QUEUED_ACCEPT_TRANSACTION {scenario}");
