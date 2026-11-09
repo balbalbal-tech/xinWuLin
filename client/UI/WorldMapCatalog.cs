@@ -93,6 +93,18 @@ public sealed class WorldMapCatalog
                 .Select(x => x.MapId).ToHashSet();
             return Maps.Where(x => mapIds.Contains(x.Id));
         }
+        // NEW explicit exact map ID syntax; malformed prefixed input stays empty.
+        // Never reinterpret a typed ID as an entity, travel capability or name.
+        int mapPrefix=query.StartsWith("地图:",StringComparison.Ordinal)||query.StartsWith("地图：",StringComparison.Ordinal)?3:
+            query.StartsWith("map:",StringComparison.OrdinalIgnoreCase)?4:0;
+        if(mapPrefix!=0)
+        {
+            string id=query[mapPrefix..].Trim();
+            if(id.Length==0||!id.All(char.IsAsciiDigit)||
+                !uint.TryParse(id,System.Globalization.NumberStyles.None,System.Globalization.CultureInfo.InvariantCulture,out uint exact)||exact==0)
+                return Array.Empty<WorldMapCatalogMap>();
+            return Maps.Where(x=>x.Id==exact);
+        }
         bool numericMapQuery = query.Length is > 0 and <= 10 && query.All(char.IsAsciiDigit);
         return Maps.Where(x => query.Length == 0 || x.Name.Contains(query, StringComparison.OrdinalIgnoreCase) ||
             (numericMapQuery && x.Id.ToString(System.Globalization.CultureInfo.InvariantCulture).Contains(query, StringComparison.Ordinal)));
