@@ -1,0 +1,47 @@
+using Godot;using Jianxia2.Client.Business;using Jianxia2.Client.UI;using Jianxia2.Shared.ConfiguredWorld;
+using System.Reflection;using System.Reflection.Metadata;using System.Reflection.PortableExecutable;using System.Security.Cryptography;
+public partial class Probe:Node
+{
+ int checks;void Check(bool b,string n){if(!b)throw new Exception(n);GD.Print($"PASS {++checks} {n}");}
+ async Task Frame(){await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);}
+ Button ButtonOf(Control v)=>(Button)v.GetType().GetField("confirm",BindingFlags.NonPublic|BindingFlags.Instance)!.GetValue(v)!;
+ void Bind(Control v,NewRebindTaskSessionLifetime s,Func<bool>? g){if(v is NewRebindGuideDialogueView f)f.Bind(s,g);else ((BaselineView)v).Bind(s,g);}
+ bool Open(Control v)=>v is NewRebindGuideDialogueView f?f.IsOpen:((BaselineView)v).IsOpen;
+ public override async void _Ready(){try{
+ var path=ProjectSettings.GlobalizePath("res://.godot/mono/temp/bin/Debug/Jianxia2.BusinessHost.Tests.dll");
+ using(var pe=new PEReader(File.OpenRead(path)))using(var pdb=MetadataReaderProvider.FromPortablePdbStream(File.OpenRead(Path.ChangeExtension(path,".pdb")))){var md=pe.GetMetadataReader();var pd=pdb.GetMetadataReader();Check(typeof(Probe).Assembly.ManifestModule.ModuleVersionId==md.GetGuid(md.GetModuleDefinition().Mvid),"actual loaded fixture MVID");foreach(var name in new[]{"Probe.cs","NewRebindGuideDialogueView.cs","NewRebindGuideDialogueView.Lifetime.cs","NewRebindTaskSessionLifetime.cs","BaselineView.cs","BaselineView.Lifetime.cs"}){var d=pd.Documents.Select(h=>pd.GetDocument(h)).Single(d=>Path.GetFileName(pd.GetString(d.Name))==name);Check(pd.GetBlobBytes(d.Hash).SequenceEqual(SHA256.HashData(File.ReadAllBytes(pd.GetString(d.Name)))),"PDB source "+name);}}
+ foreach(bool fix in new[]{false,true})foreach(bool accept in new[]{false,true}){
+ var e=new Exchange();using var life=new NewRebindTaskSessionLifetime(e);await life.BeginDialogueAsync(1267,1,default);
+ if(accept)await life.ConfirmDialogueAsync(life.Dialogue!,default);
+ Control v=fix?new NewRebindGuideDialogueView():new BaselineView();AddChild(v);bool current=true;Bind(v,life,()=>current);await Frame();var button=ButtonOf(v);int before=e.Actions;
+ Check(Open(v)&&life.Dialogue!.Step==(accept?NewRebindDialogueStep.Accept:NewRebindDialogueStep.Page),$"{fix}/{accept} actual actionable form");
+ current=false;button.EmitSignal(Godot.Button.SignalName.Pressed); // no process frame between invalidation and signal
+ Check(e.Actions==before+(fix?0:1),$"{fix}/{accept} same-frame stale action baseline sends, fixed rejects");
+ if(fix)Check(!Open(v)&&life.Dialogue is not null&&e.Disposes==0,"fixed rejection detaches only presentation");
+ v.QueueFree();await Frame();}
+ // The actual transition semaphore is held solely to deterministically queue the real View callback.
+ foreach(bool replace in new[]{false,true}){
+ var e=new Exchange();using var life=new NewRebindTaskSessionLifetime(e);await life.BeginDialogueAsync(1267,1,default);var v=new NewRebindGuideDialogueView();AddChild(v);bool old=true;v.Bind(life,()=>old);await Frame();
+ var gate=(SemaphoreSlim)typeof(NewRebindTaskSessionLifetime).GetField("transitions",BindingFlags.NonPublic|BindingFlags.Instance)!.GetValue(life)!;
+ await gate.WaitAsync();int before=e.Actions;ButtonOf(v).EmitSignal(Godot.Button.SignalName.Pressed);Check(e.Actions==before,"confirmation waits on actual transition");old=false;if(replace)v.Bind(life,()=>true);gate.Release();await Frame();await Frame();
+ Check(e.Actions==before&&e.Disposes==0,"queued stale confirmation emits no ACK and preserves session");Check(v.IsOpen==replace,"old queued callback cannot detach replacement binding");
+ if(replace){ButtonOf(v).EmitSignal(Godot.Button.SignalName.Pressed);await Frame();Check(e.Actions==before+1&&life.Dialogue!.Step==NewRebindDialogueStep.Accept,"new binding valid ACK still works");}
+ v.QueueFree();await Frame();}
+ {
+ var e=new Exchange();using var life=new NewRebindTaskSessionLifetime(e);await life.BeginDialogueAsync(1267,1,default);var v=new NewRebindGuideDialogueView();AddChild(v);bool fail=false;v.Bind(life,()=>fail?throw new Exception("guard"):true);await Frame();int before=e.Actions;fail=true;ButtonOf(v).EmitSignal(Godot.Button.SignalName.Pressed);Check(e.Actions==before&&!v.IsOpen&&e.Disposes==0,"throwing action guard rejects without protocol or dispose");v.Bind(life);ButtonOf(v).EmitSignal(Godot.Button.SignalName.Pressed);await Frame();Check(e.Actions==before+1,"null guard retains valid ACK");bool current=true;v.Bind(life,()=>current);current=false;await v.DismissAsync(default);Check(e.Actions==before+1&&!v.IsOpen&&life.Dialogue is not null,"expired dismiss detaches without Cancel");v.QueueFree();await Frame();}
+ {
+ var oldExchange=new Exchange{HoldAck=true};using var oldLife=new NewRebindTaskSessionLifetime(oldExchange);await oldLife.BeginDialogueAsync(1267,1,default);var v=new NewRebindGuideDialogueView();AddChild(v);v.Bind(oldLife);await Frame();ButtonOf(v).EmitSignal(Godot.Button.SignalName.Pressed);Check(oldExchange.AckWaiting is not null,"old real confirmation is awaiting exchange");
+ var newExchange=new Exchange();using var newLife=new NewRebindTaskSessionLifetime(newExchange);await newLife.BeginDialogueAsync(1267,1,default);v.Bind(newLife);Check(v.IsOpen,"new lifetime binding replaces old pending presentation");oldExchange.AckWaiting!.SetException(new InvalidDataException("old ACK transport failure"));await Frame();await Frame();Check(v.IsOpen&&newLife.Dialogue is not null&&newExchange.Disposes==0,"old awaited failure cannot detach or dispose new binding");ButtonOf(v).EmitSignal(Godot.Button.SignalName.Pressed);await Frame();Check(newLife.Dialogue!.Step==NewRebindDialogueStep.Accept,"replacement binding remains actionable after old failure");v.QueueFree();await Frame();
+ }
+ GD.Print($"PASS TOTAL {checks} REAL_VIEW_ACTION_GUARD_CONTROLLED_EXCHANGE_NOT_TLS");GetTree().Quit();}catch(Exception e){GD.PrintErr(e);GetTree().Quit(1);}}
+ sealed class Exchange:INewRebindGuideExchange{
+ internal int Actions,Disposes;internal bool HoldAck;internal TaskCompletionSource<NewRebindGuideReply>? AckWaiting;long id;public NewRebindGuideObservation Current{get;private set;}=new(0,1,new string('a',64));
+ NewRebindGuideReply Reply(NewRebindGuideCode code){Actions++;Current=new(++id,code==NewRebindGuideCode.Applied?2:1,code==NewRebindGuideCode.Applied?new string('b',64):new string('a',64));return new(1,"test","test","test",id,code,Current.StoreRevision,Current.RootSha256,code==NewRebindGuideCode.Pages?[new(1,1,"page",new string('c',64))]:[]);}
+ public Task<NewRebindGuideReply> BeginBoundAsync(uint q,long n,long e,CancellationToken s)=>Task.FromResult(Reply(NewRebindGuideCode.Pages));
+ public Task<NewRebindGuideReply> AcknowledgeBoundAsync(int p,long e,CancellationToken s){if(HoldAck){Actions++;AckWaiting=new(TaskCreationOptions.RunContinuationsAsynchronously);return AckWaiting.Task;}return Task.FromResult(Reply(NewRebindGuideCode.Acknowledged));}
+ public Task<NewRebindGuideReply> AcceptBoundAsync(uint q,long e,CancellationToken s)=>Task.FromResult(Reply(NewRebindGuideCode.Applied));
+ public Task<NewRebindGuideReply> CancelBoundAsync(long e,CancellationToken s)=>Task.FromResult(Reply(NewRebindGuideCode.Cancelled));
+ public Task<NewRebindGuideReply> RestoreBoundAsync(long e,CancellationToken s)=>throw new Exception("unexpected Restore");
+ public Task<NewRebindGuideSelectedClient.TaskSnapshot> ReadTasksAsync(CancellationToken s)=>throw new Exception("unexpected Inspect");public bool IsCurrent(NewRebindGuideSelectedClient.TaskSnapshot s)=>false;public void Dispose()=>Disposes++;
+ }
+}

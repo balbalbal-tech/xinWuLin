@@ -9,16 +9,18 @@ internal sealed partial class NewRebindGuideDialogueView:Control
  internal bool IsOpen=>shown is not null;
  public override void _Ready(){Ui.Fill(this);MouseFilter=MouseFilterEnum.Ignore;}
  internal void Bind(NewRebindGuideDialogueController owner){if(controller is{} previous&&!ReferenceEquals(previous,owner))previous.Dispose();Retire();controller=owner;Refresh();}
- void Refresh()
+ bool KeepPresentationCurrent()
  {
-  // A previous view can remain bound after its panel closes. Retire that
-  // exact presentation when its intent expires, without disposing the session
-  // or discarding an already-issued authoritative Begin acknowledgement.
   if(presentationCurrent is{} currentIntent)
   {
    bool valid;try{valid=currentIntent();}catch{valid=false;}
-   if(!valid){Retire();return;}
+   if(!valid){Retire();return false;}
   }
+  return controller is not null;
+ }
+ void Refresh()
+ {
+  if(!KeepPresentationCurrent())return;
   var next=controller?.Current;if(ReferenceEquals(next,shown))return;
   // Waiting retains the exact frame but disables the consumed control. The next
   // actionable page still replaces its button and captured generation.
@@ -36,7 +38,7 @@ internal sealed partial class NewRebindGuideDialogueView:Control
    button.Position=original.End-new Vector2(460,58);button.Size=new(440,50);
    var label=new Label{Name="NewRebindDialogueConfirmLabel",Text=next.Waiting?"等待服务端确认":next.Step==NewRebindDialogueStep.Page?"确认本页":"接取任务",MouseFilter=MouseFilterEnum.Ignore,HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center};label.AddThemeFontOverride("font",body.GetThemeFont("normal_font"));label.AddThemeFontSizeOverride("font_size",26);button.AddChild(label);caption=label;Ui.Fill(label);
    button.TooltipText=next.Step==NewRebindDialogueStep.Page?"仅确认当前原对白；最后一页后另行确认接取，不发奖励。":"发送接取请求，等待服务端确认；不发奖励。";
-   button.Pressed+=async()=>{if(own!=generation||controller is null||!controller.IsCurrent(next))return;button.Disabled=true;try{await ConfirmBoundAsync(next);}catch{Retire();return;}Refresh();};
+   button.Pressed+=async()=>{if(own!=generation||!KeepPresentationCurrent()||controller is null||!controller.IsCurrent(next))return;var boundController=controller;var boundLifetime=lifetime;bool SameBinding()=>own==generation&&ReferenceEquals(controller,boundController)&&ReferenceEquals(lifetime,boundLifetime);button.Disabled=true;try{await ConfirmBoundAsync(next);}catch{if(SameBinding())Retire();return;}if(SameBinding())Refresh();};
    var close=panel.Bind("$closeBtn",()=>{if(own==generation)Close();},"NewRebindDialogueClose")??throw new InvalidDataException("rebind_dialogue_close");close.FocusMode=FocusModeEnum.All;close.GrabFocus();
   }catch{var owner=controller;Retire();owner?.Dispose();throw;}
  }

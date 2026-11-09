@@ -47,11 +47,13 @@ internal sealed partial class NewRebindTaskSessionLifetime:IDisposable,INewRebin
   }
   catch{Dispose();throw;}finally{transitions.Release();}
  }
- internal async Task<bool> ConfirmDialogueAsync(NewRebindDialogueDisplay expected,CancellationToken stop)
+ internal async Task<bool> ConfirmDialogueAsync(NewRebindDialogueDisplay expected,CancellationToken stop,Func<bool>? presentationCurrent=null)
  {
+  bool Current(){try{return presentationCurrent?.Invoke()??true;}catch{return false;}}
+  if(!Current())return false;
   Require();if(!dialogue.IsCurrent(expected))return false;
   await transitions.WaitAsync(stop);
-  try{Require();return await dialogue.ConfirmAsync(expected,stop);}
+  try{if(!Current())return false;Require();return await dialogue.ConfirmAsync(expected,stop);}
   catch{Dispose();throw;}finally{transitions.Release();}
  }
  internal async Task CloseDialogueAsync(NewRebindDialogueDisplay? expected,CancellationToken stop)

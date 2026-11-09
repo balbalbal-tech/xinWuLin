@@ -1,0 +1,150 @@
+{
+  "base": "153022340fa997fe64f188e251cb7d87e473fa72 + locally validated late-pages.patch",
+  "patch_sha256": "b8917884fd82b66636a640802799b7cddc384f5aa17629e91c577cb9137a045e",
+  "execution_inputs": {
+    "files": {
+      "/workspace/scratch/82170c2f696a/rebind-task-lifetime-native-stage-04/Probe.cs": "b2459b3a43b609e93c67c0596fafc3f57994aa708e7749d74535b76cb1e2b54a",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/source/client/UI/NewSourceTaskFormView.cs": "a658ec95df76d6a5063b8f6faeb095376e500e634c91bae0c30965bbcca7c10f",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/source/client/UI/NewSourceTaskFormContract.cs": "43dbc0743dee6c6181246f6c8cebc54e1015287a0ce3d363004e69a45c5f41cf",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/source/client/UI/NewRebindSourceTaskEntry.cs": "cafd6485b07e15fd04db36c7aba7835d023445a34c46423beff2cefe3d9d7cce",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/source/client/UI/SourceUiResourceAssets.cs": "3361d8462e7f87336306bfc027fc3c98936ae8171ab8fd9b0f1b34e88dbce6bb",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/source/client/World/AssetFile.cs": "63dd42cbfa9f14d52d6d258e54b4fc52aac71b77f52b1131b698ea9ea206cf31",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/source/client/UI/SourcePrefabView.Layout.cs": "1fa289fe1cef307517dc4a40ea0edd5460e7bf53b775ee206469cb1e6a573779",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/source/client/UI/SourcePrefabView.cs": "fa7c618280706853db0427ad877e7949f69f79fbcaec886d961f23772471145b",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/source/client/UI/SourcePrefabView.Construction.cs": "e4b072c9c95ab5ab3fa2bac8a2757752ca6f4021b6fed3607c215f72f4a4ff8e",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/source/client/UI/SourceUiPngInput.cs": "9907e5254db7f281c4cd21fb5fea62d830cfd16d8ff423a8eb2d372f9497ef53",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/source/client/UI/SourceScrollRegion.ButtonDrag.cs": "bba0bc1caf489f4f8ad4a23a6976cadca7d3db0dfd5821fe4ac269fd0198b4aa",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/source/client/Business/NewRebindTaskTlsLobbyClient.cs": "68f29fa24f403b71b5034902ca50d883e9a0e87603237a83f9dae33f3a4bffc3",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/source/client/Business/NewRebindTaskFormAdapter.cs": "e3ab77b1f492a413dc9072208f307f9a72a31d8977bf6d7cd4583f93f173de1d",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/source/client/Business/NewRebindGuideSelectedClient.cs": "f2569759120abefaf1b31ebe55be4648a0a24107b3f21c25e9473b247e0fd6a4",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/source/shared/New_RebindTaskSessionIntent.cs": "389cd4b3127a81a1621094070867c94d0752fc7749f5122d63f863377ca3dea9",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/source/shared/New_RebindGuideProtocol.cs": "a1411585fac1b048646deff4c68be74ff02b0ed4e0359f28664abf74e1b9d6d4",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/source/shared/New_RebindTaskMapJoin.cs": "97ea55469742b80034fce960a6c99bec7f61b8521fe3cabf5ea2e2fbed370700",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/source/shared/New_RebindMovementProtocol.cs": "a0b1fb79ae41c71933cc3e399b69242dcf1c2e80e1c5117a9a82e9f0b9b21e49",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/source/shared/New_RebindTaskChannelOpen.cs": "df9708697a45a7efbe09befc2e3aa6e9ad5a5ab75a0b75bcff52c7ebc1a78e9b",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/source/shared/New_RebindUnifiedJoin.cs": "bb8449b0bdc8813aa293b6447990e2c4973fd62772b859700f1a272e0e8c17d2",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/source/shared/New_CombinedRebindLoginProtocol.cs": "1e11a53b9264f82ae66ec8388934db2179bffcea5e7737cc29f519c7a8c7e49b",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/source/client/Business/NewRebindTaskSessionLifetime.cs": "45b0f055247fbe258dd65506c6debff15a34904e4f68f67415b39fd9bc7aed1f",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/source/client/Business/NewRebindGuideDialogueController.cs": "c954137c7706c1cd0413afbac94f534e431676c07b9f4266ac844cee501d5ce2",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/source/client/UI/NewRebindTaskSelectorView.cs": "170d3a01af05608d901f0fe1c7fab1f7868fb30b8e2bb157b8250694793a9984",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/source/client/UI/NewRebindGuideDialogueView.cs": "fc71f46e8379ed06e0ecca78ba65d24b96af7766ff3fbf5547eb82d27c3b14f2",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/source/client/UI/NewRebindGuideDialogueView.Lifetime.cs": "dc64aef790631d4aa085bab9ee9a12c16a9aba570e138efe5aeaf5b0409525f7",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/source/client/UI/NewQuest1201ConditionAssets.cs": "677b0e4918bec4082502a5adbbff7b3aa4539669dffdd6e55dec9dbef082f842",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/source/client/Business/INewRebindTaskPresentation.cs": "dc63b87a276183b207a1675f4f5cd0c42a5214a2900e247f53a90b4b196d02cf",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/baseline/BaselineView.cs": "91b6d36b7466c550590f3a09d9afa714476836588491d2a84f5dcecc52fc351d",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/baseline/BaselineView.Lifetime.cs": "ff0ee75733b25d0db03dbb33dbb4891664a0ad7c5f4f5f24833c335d33dbf31f",
+      "/workspace/scratch/82170c2f696a/rebind-task-lifetime-native-stage-04/NativeTask.csproj": "0bba0f2955441433bb53cd5b4a61a47d963979e6a775862b37869cc42e32fbd8",
+      "/workspace/scratch/82170c2f696a/rebind-task-lifetime-native-stage-04/project.godot": "d22800316fc221ab64e96eede82a7817423d2d885a8ebf638c3dfc1aa645962d",
+      "/workspace/scratch/82170c2f696a/rebind-task-lifetime-native-stage-04/Probe.tscn": "1699a74ac6e216f6aa1b4faf9944639aad0a2265cdcb22e08308bb8e73dd839e"
+    },
+    "references": {
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/map-options-union/build/Jianxia2.Shared/bin/Debug/net8.0/Jianxia2.Shared.dll": "ba093232b3f5a71df671d9f96d8e4ecc23b254cdbc748f3baca3f6a1842961e6",
+      "/workspace/scratch/82170c2f696a/map-coordinate-native-thin-stage-r2-20261109/assemblies/MobileWorldProtocol.dll": "c02ed4ba62b90d5afcd3db48bc3960124aefce91cd51e013aa484d649a444855",
+      "/workspace/scratch/82170c2f696a/map-coordinate-native-thin-stage-r2-20261109/assemblies/MobileAttributeProtocol.dll": "e2226513e95676c07a9feae926a65afd2aeda268051eff9054c165499bba8230",
+      "/workspace/scratch/82170c2f696a/rebind-task-lifetime-native-stage-04/assemblies/Jianxia2.Client.dll": "7086544bf443038a0f90f8c365fd491ba61bda0464a45b0131245d930248481d"
+    }
+  },
+  "after_inputs_equal": true,
+  "outputs": {
+    "/workspace/scratch/82170c2f696a/rebind-task-lifetime-native-stage-04/.godot/mono/temp/bin/Debug/Jianxia2.Shared.pdb": "0240c26196cd03b0dbd17bd91cb9ccb2d2890d3634ebb3346a47e2a215b11170",
+    "/workspace/scratch/82170c2f696a/rebind-task-lifetime-native-stage-04/.godot/mono/temp/bin/Debug/Jianxia2.BusinessHost.Tests.pdb": "99278771a0434f505a63a27355c48599c27eb5f3e82da4d47ca35dd912b1495b",
+    "/workspace/scratch/82170c2f696a/rebind-task-lifetime-native-stage-04/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll": "ba093232b3f5a71df671d9f96d8e4ecc23b254cdbc748f3baca3f6a1842961e6",
+    "/workspace/scratch/82170c2f696a/rebind-task-lifetime-native-stage-04/.godot/mono/temp/bin/Debug/MobileAttributeProtocol.dll": "e2226513e95676c07a9feae926a65afd2aeda268051eff9054c165499bba8230",
+    "/workspace/scratch/82170c2f696a/rebind-task-lifetime-native-stage-04/.godot/mono/temp/bin/Debug/Jianxia2.BusinessHost.Tests.deps.json": "439789b814ae43249218035ee2b982970799df3cda66ecb917ebb3735fa2632d",
+    "/workspace/scratch/82170c2f696a/rebind-task-lifetime-native-stage-04/.godot/mono/temp/bin/Debug/MobileWorldProtocol.dll": "c02ed4ba62b90d5afcd3db48bc3960124aefce91cd51e013aa484d649a444855",
+    "/workspace/scratch/82170c2f696a/rebind-task-lifetime-native-stage-04/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll": "7086544bf443038a0f90f8c365fd491ba61bda0464a45b0131245d930248481d",
+    "/workspace/scratch/82170c2f696a/rebind-task-lifetime-native-stage-04/.godot/mono/temp/bin/Debug/Jianxia2.BusinessHost.Tests.dll": "8d082500d011509dfe794c70fbd223bb2b18a74fce085d950356462a5e4e9506",
+    "/workspace/scratch/82170c2f696a/rebind-task-lifetime-native-stage-04/.godot/mono/temp/bin/Debug/Jianxia2.Client.pdb": "a0a932e1ded6244b71dd7bed1b9667c4a3d056040df0a4fc2eb1e6320ad0853b"
+  },
+  "preserved_30": {
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/preserved-30/Probe.cs": "70eceb5ecabe1df2c5da17d5e9d7e2b7a2c832421474e059b3d1e91028a16264",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/preserved-30/NativeTask.csproj": "2b8eac04867b3cc0766e9758c5c4a17f33ae9ed16278ea99a56127c95d6e454d",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/preserved-30/project.godot": "d22800316fc221ab64e96eede82a7817423d2d885a8ebf638c3dfc1aa645962d",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/preserved-30/Probe.tscn": "1699a74ac6e216f6aa1b4faf9944639aad0a2265cdcb22e08308bb8e73dd839e",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/preserved-30/.godot/mono/temp/bin/Debug/Jianxia2.BusinessHost.Tests.pdb": "b30e14d25f3de8bffae240b7388fc84dbae34bb9c1c130fd95c77c574dabcf20",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/preserved-30/.godot/mono/temp/bin/Debug/Jianxia2.BusinessHost.Tests.dll": "865177f094cfebea093c35e1416e82a4609615ed8c434c917f2bed7300f5cfcd"
+  },
+  "history": {
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/action-01-sources/Jianxia2.BusinessHost.Tests.pdb": "f61656fb5d83571ff1c8e7072262eb7125c8e0ae0f66793de6722ef3d762d06e",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/action-01-sources/execution-manifest.json": "b99fc5829502737e4f8d8b8241c65b354434fc9b12907b5eea75e89c4f885a38",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/action-01-sources/Probe.cs.prepared": "40a3bcd2a2713eb1168d39a4c9b4b3e741c607749063965d74517643887907ee",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/action-01-sources/Jianxia2.BusinessHost.Tests.dll": "032a4b68b98625fe09832ccc0b71dfd2ca4132c34cf1a854cb72fc5b04ea3da2",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/action-01-sources/source/client/UI/NewRebindGuideDialogueView.cs": "2daf74b471b6a3a83b27191ca0e8261290899bd469367488db986a5cc7fe722b"
+  },
+  "runs": {
+    "action-01": {
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 5.52,
+        "peak_group_rss_kib": 415744,
+        "peak_process_rss_kib": 344048,
+        "command": [
+          "bash",
+          "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/execute.sh",
+          "component",
+          "action-01"
+        ]
+      },
+      "disk": {
+        "free_before": 2490912768,
+        "minimum_free": 2490847232,
+        "peak_output_bytes": 892928,
+        "peak_tmp_bytes": 36864,
+        "peak_total_bytes": 921600,
+        "limits": {
+          "preflight": 2415919104,
+          "disk_stop": 2281701376,
+          "total_output": 12582912,
+          "build_logs": 12582912,
+          "tmp": 12582912
+        },
+        "exit": 0,
+        "free_after": 2490871808,
+        "final_sizes": [
+          897024,
+          0
+        ]
+      },
+      "native_log_sha256": "623f2559e9bd017468ce5c3629b8070fc443ea5c5a70b974426bea762d6148c7",
+      "native_log": "Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org\n\nPASS 1 actual loaded fixture MVID\nPASS 2 PDB source Probe.cs\nPASS 3 PDB source NewRebindGuideDialogueView.cs\nPASS 4 PDB source NewRebindGuideDialogueView.Lifetime.cs\nPASS 5 PDB source NewRebindTaskSessionLifetime.cs\nPASS 6 PDB source BaselineView.cs\nPASS 7 PDB source BaselineView.Lifetime.cs\nPASS 8 False/False actual actionable form\nPASS 9 False/False same-frame stale action baseline sends, fixed rejects\nPASS 10 False/True actual actionable form\nPASS 11 False/True same-frame stale action baseline sends, fixed rejects\nPASS 12 True/False actual actionable form\nPASS 13 True/False same-frame stale action baseline sends, fixed rejects\nPASS 14 fixed rejection detaches only presentation\nPASS 15 True/True actual actionable form\nPASS 16 True/True same-frame stale action baseline sends, fixed rejects\nPASS 17 fixed rejection detaches only presentation\nPASS 18 confirmation waits on actual transition\nPASS 19 queued stale confirmation emits no ACK and preserves session\nPASS 20 old queued callback cannot detach replacement binding\nPASS 21 confirmation waits on actual transition\nPASS 22 queued stale confirmation emits no ACK and preserves session\nPASS 23 old queued callback cannot detach replacement binding\nPASS 24 new binding valid ACK still works\nPASS 25 throwing action guard rejects without protocol or dispose\nPASS 26 null guard retains valid ACK\nPASS 27 expired dismiss detaches without Cancel\nPASS TOTAL 27 REAL_VIEW_ACTION_GUARD_CONTROLLED_EXCHANGE_NOT_TLS\n"
+    },
+    "action-02": {
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 5.27,
+        "peak_group_rss_kib": 409124,
+        "peak_process_rss_kib": 342968,
+        "command": [
+          "bash",
+          "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/dialogue-confirm-guard-preparation/execute.sh",
+          "component",
+          "action-02"
+        ]
+      },
+      "disk": {
+        "free_before": 2483781632,
+        "minimum_free": 2483724288,
+        "peak_output_bytes": 1339392,
+        "peak_tmp_bytes": 36864,
+        "peak_total_bytes": 1363968,
+        "limits": {
+          "preflight": 2415919104,
+          "disk_stop": 2281701376,
+          "total_output": 12582912,
+          "build_logs": 12582912,
+          "tmp": 12582912
+        },
+        "exit": 0,
+        "free_after": 2483740672,
+        "final_sizes": [
+          1343488,
+          0
+        ]
+      },
+      "native_log_sha256": "ff478a7b16cddece2bd3550005fb909cb802591badaff4169d28b15f963a86d9",
+      "native_log": "Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org\n\nPASS 1 actual loaded fixture MVID\nPASS 2 PDB source Probe.cs\nPASS 3 PDB source NewRebindGuideDialogueView.cs\nPASS 4 PDB source NewRebindGuideDialogueView.Lifetime.cs\nPASS 5 PDB source NewRebindTaskSessionLifetime.cs\nPASS 6 PDB source BaselineView.cs\nPASS 7 PDB source BaselineView.Lifetime.cs\nPASS 8 False/False actual actionable form\nPASS 9 False/False same-frame stale action baseline sends, fixed rejects\nPASS 10 False/True actual actionable form\nPASS 11 False/True same-frame stale action baseline sends, fixed rejects\nPASS 12 True/False actual actionable form\nPASS 13 True/False same-frame stale action baseline sends, fixed rejects\nPASS 14 fixed rejection detaches only presentation\nPASS 15 True/True actual actionable form\nPASS 16 True/True same-frame stale action baseline sends, fixed rejects\nPASS 17 fixed rejection detaches only presentation\nPASS 18 confirmation waits on actual transition\nPASS 19 queued stale confirmation emits no ACK and preserves session\nPASS 20 old queued callback cannot detach replacement binding\nPASS 21 confirmation waits on actual transition\nPASS 22 queued stale confirmation emits no ACK and preserves session\nPASS 23 old queued callback cannot detach replacement binding\nPASS 24 new binding valid ACK still works\nPASS 25 throwing action guard rejects without protocol or dispose\nPASS 26 null guard retains valid ACK\nPASS 27 expired dismiss detaches without Cancel\nPASS 28 old real confirmation is awaiting exchange\nPASS 29 new lifetime binding replaces old pending presentation\nPASS 30 old awaited failure cannot detach or dispose new binding\nPASS 31 replacement binding remains actionable after old failure\nPASS TOTAL 31 REAL_VIEW_ACTION_GUARD_CONTROLLED_EXCHANGE_NOT_TLS\n"
+    }
+  }
+}
