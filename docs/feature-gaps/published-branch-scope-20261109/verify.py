@@ -1,6 +1,8 @@
 import subprocess,json,hashlib,pathlib
 base='b40e2c87871573553ad2340f415fc12a3b67d7a2'
 rows=[
+('40b7bdf368e079448c64441edf62501561e7bbeb', 'docs/qa/rebind-queued-npc-candidates-20261109/README.md', ['At most3 candidates and60KiB', 'not** a separately built old client', 'All72 actual Compile', 'coordinator/root/Actor wiring is not added', 'PASS TOTAL 17']),
+
 ('6e286c6dbe626c1fe0b02987183fd4c6de48c4e2', 'docs/qa/rebind-queued-root-guide-20261109/README.md', ['Native r2:42 checks', 'console r2:30 checks', 'No Actor NPC mouse-selection', 'All sends still obtain CurrentObservation', 'Native88 and console68']),
 
 ('b8207ce622b0bea52b917bf1abd450831668a902', 'docs/qa/rebind-queued-exchange-20261109/README.md', ['permanent, single presentation claim', 'enableGuide=false', 'PASS TOTAL 46', 'PASS TOTAL 41', 'All68 actual Compile', 'No rendered UI acceptance']),

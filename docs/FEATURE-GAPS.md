@@ -3632,3 +3632,11 @@ BasicAttackMissileSource固定prototype74、delay5/life11；DaxumiMissileSource�
 最终原生42检查通过真实TLS/源NPC接触、Close后重开、四次原对白鼠标ACK和单独Accept、持久Active无奖励及RemoveChild退休，1280×720。独立console30检查覆盖pending可读但Begin/Accept/Inspect不能发送、完成后旧snapshot失效及owner失效；不是42+30独立行为全量。88/68实际编译源前后hash一致，console初始unused helper编译失败亦保留。原guard未改。
 
 此项只关闭专用root原生接取对白组合缺口；未验同时任务selector面板、窄屏、完整1268/1269进程、默认Main或登录scene。受限登录scene/config/tscn及其遗留IsRetired属性未编入或发布，原内存阻碍没有解除。另NEW同类援助仍只读评估，尚无通过现有路线保护且运行位置可区分的实证场景，生产未改，不列为已实现AI能力。
+
+### NPC实体来源前置：协商的三publisher，不是Actor点击
+
+固定提交 `40b7bdf368e079448c64441edf62501561e7bbeb`，来源 `docs/qa/rebind-queued-npc-candidates-20261109/README.md`。真实Host部署显式NpcIdentity、Join精确请求后增加第三Ready；默认null省略保持旧四字段canonical及TaskReady/MovementReady两帧。服务端在当前map owner gate内，将真实population与1267–1269 publisher的实体/source/prototype/hash/name/XYZ交叉核对，返回至多3条、60KiB以内的完整来源元数据与character/connection/map/epoch/root/selection身份。客户端等待精确第三Ready才发布私有owner/ref只读快照；不是完整roster、运行generation或事务授权。
+
+8个独立console模式：enabled17、legacy-shape4、disabled/wrong identity/bad epoch/missing/duplicate/unsolicited各1，72实际编译源前后hash一致，原guard均过。旧兼容仅当前client发送历史字节形状，不是旧DLL互操作；负例使用真实TLS后受控帧变化。重复帧若在有效Ready完成之后到达，不能回滚已完成Task，但退休后候选访问被封锁。旧会话无候选、pending暂时不可选择、同owner已确认读后静态来源仍有效。首次重复using编译失败保留。
+
+此项仅解除handoff来源供给前置，coordinator/root/Actor消费与真实NPC点击尚未接，不接受任意客户端manifest，不跨普通Main协议或借旧地图owner。来源候选存在也不表示NPC接触、任务等级或接取权限已获准。受限登录scene未编译或重跑，既有阻碍保持。

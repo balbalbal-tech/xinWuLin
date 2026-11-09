@@ -41,3 +41,5 @@ queued对白传输：[3e1ce929](https://github.com/balbalbal-tech/xinWuLin/commi
 独占展示组合：[b8207ce6](https://github.com/balbalbal-tech/xinWuLin/commit/b8207ce622b0bea52b917bf1abd450831668a902)使readonly/guide共享永久handoff claim，显式guide复用唯一lifetime/Tasks；46/41/22/22四console模式分域，默认false保持，未接root原生guide/Main/受限登录scene。
 
 专用原生对白：[6e286c6d](https://github.com/balbalbal-tech/xinWuLin/commit/6e286c6dbe626c1fe0b02987183fd4c6de48c4e2)为显式queued root到原DialogueForm，42原生+30独立pending协议检查；修复ACK等待展示误退休，未放宽发送门。非普通Main、NPC Actor点击或受限登录scene，旧“root原生guide未接”为历史阶段边界。
+
+来源供给前置：[40b7bdf3](https://github.com/balbalbal-tech/xinWuLin/commit/40b7bdf368e079448c64441edf62501561e7bbeb)为显式协商的至多3个publisher快照，72源/8console模式；旧shape而非旧DLL兼容证据，尚无root/Actor点击接线，非完整roster或事务资格。
