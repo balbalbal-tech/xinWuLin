@@ -41,4 +41,5 @@ Check(CombatTestItemGate.ValidInventory(full),"full_bag_with_equipped_item");
 Check(!CombatTestItemGate.TryIntent(full,1,1,"unequip",1000,out _,out _),"full_bag_cannot_unequip");
 Console.WriteLine("COMBAT_TEST_ITEM_GATE PASS "+checks);
 int additional=InventoryBoundaryChecks.Run();
-Console.WriteLine("COMBAT_TEST_ITEM_REVIEW PASS "+(checks+additional));
+int shapes=EquipmentShapeChecks.Run();
+Console.WriteLine("COMBAT_TEST_ITEM_REVIEW PASS "+(checks+additional+shapes));

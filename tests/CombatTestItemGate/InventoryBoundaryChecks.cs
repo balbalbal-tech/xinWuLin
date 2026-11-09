@@ -14,7 +14,9 @@ internal static class InventoryBoundaryChecks
         void Check(bool value,string label)
         {if(!value)throw new Exception(label);checks++;Console.WriteLine("PASS boundary_"+label);}
         byte[] bytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"catalog.json"));
-        Check(Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()=="206486df4b0c80d19e5304e88b106dfe1c23fb1684fed915233e90f5c38a7649","actual_pinned_gs_catalog_bytes");
+        // 6915b8f2e added NEW default-loadout metadata without changing source item rows.
+        // Pin the current complete catalog, matching CombatTestItemPins.CatalogSha256.
+        Check(Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()=="63492b902dad38ff09a3b216af76b70b7a5c08e60554e15bdebf2469276f355d","actual_pinned_gs_catalog_bytes");
         using var doc=JsonDocument.Parse(bytes);
         var definitions=doc.RootElement.GetProperty("items").EnumerateArray().ToArray();
         CombatTestItemSnapshot Source(JsonElement d,long id,int cell)

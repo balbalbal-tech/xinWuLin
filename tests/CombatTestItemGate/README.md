@@ -81,3 +81,48 @@ Actual original-control retirement; Saved=false or late-reply reconciliation;
 same-nonce replay and persistence failures; consumption reflected into the UI;
 weapon changes affecting the final skill cast gate; authenticated NPC grant,
 field combat, potion use and return; visual/pixel acceptance and restart recovery.
+
+## Follow-up: reject malformed worn-item snapshots (2026-11-09)
+
+The NEW client gate now requires each occupied equipment slot to contain genre
+0 equipment with quantity 1. Previously its location checks alone accepted a
+potion or a multi-unit stack placed outside the bag with a matching slot; a
+`CanUnequip` flag could then produce an unequip intent. The whole malformed
+snapshot now fails closed, including attempts to act on another, valid bag row.
+No snapshot is repaired or mutated locally and no new server permission exists.
+
+This mirrors existing Host invariants, not newly reconstructed original GS
+behavior: `CombatTestItemPolicy.Equip` rejects potions and
+`ValidatePlayer` requires worn quantity 1 before checking catalog binding.
+Original item provenance remains the pinned catalog's source commit and table
+hashes; this client validation does not execute original code or prove full
+original inventory semantics.
+
+`EquipmentShapeChecks` covers all five occupied slots, four invalid genres and
+two invalid stack sizes per slot, valid one-unit unequip, rejection of equip,
+unequip and potion-use intents on malformed snapshots, and no local mutation.
+
+The first focused run compiled with zero warnings/errors and passed the 36
+baseline checks, then failed the historical catalog SHA assertion before the new
+checks ran. Investigation traced the difference to commit `6915b8f2e`: it appended
+`newDefaultLoadout` metadata without changing the source item rows. The test now
+pins the current complete catalog SHA `63492b902dad38ff09a3b216af76b70b7a5c08e60554e15bdebf2469276f355d`,
+matching production `CombatTestItemPins`; the old SHA remains in historical
+acceptance evidence. No source-catalog assertion has been removed. The initial
+failure is retained separately; it was not a memory, timeout or disk-limit stop.
+
+The corrected focused run passed **317 assertions** (36 baseline, 121 source
+boundaries, 160 worn-shape assertions), with zero warnings/errors. It completed
+in 3.26 seconds, peak group RSS 320632 KiB, peak process RSS 173524 KiB, and no
+bounded failure. Minimum disk free was 2425204736 bytes. The unchanged original
+guard and runtime lock were used with tighter 60s / 768MiB group / 512MiB process
+and 10MiB total-output limits; original disk preflight/stop thresholds were kept.
+
+Safe run logs, initial failure, input hashes and the focused wrapper are retained
+in `evidence/equipment-shape-20261109/`. The wrapper compiled the current gate and
+three test sources against a previously built Shared DLL. Both relevant Shared
+protocol source files match the current checkout byte-for-byte, but Shared was
+not rebuilt, and this is not a full repository-layout project rebuild. The staged
+wrapper uses explicit local paths and is evidence, not a portable clean-checkout
+launcher. No Host, Godot, transport, save, native UI, rendering or original binary
+was executed. Earlier acceptance files retain their historical revision scope.
