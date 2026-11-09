@@ -1,0 +1,45 @@
+{
+  "status": "complete compile-only; no assembly, Probe or scene execution",
+  "compile_count": 349,
+  "root_partials": 4,
+  "actor_partials": 47,
+  "warnings": 0,
+  "errors": 0,
+  "guard": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 18.35,
+    "peak_group_rss_kib": 790088,
+    "peak_process_rss_kib": 601656,
+    "command": [
+      "bash",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-root-compile-test/run.sh",
+      "build",
+      "build-01"
+    ]
+  },
+  "disk": {
+    "free_before": 2565910528,
+    "minimum_free": 2550833152,
+    "peak_output_bytes": 14561280,
+    "peak_tmp_bytes": 0,
+    "peak_total_bytes": 14561280,
+    "limits": {
+      "preflight": 2415919104,
+      "disk_stop": 2281701376,
+      "total_output": 25165824,
+      "build_logs": 25165824,
+      "tmp": 25165824
+    },
+    "exit": 0,
+    "free_after": 2550829056,
+    "final_sizes": [
+      14565376,
+      0
+    ]
+  },
+  "patch_sha256": "4ea5bad3ec0a02c7f5442f84b658127e88bfb54692483d26709f0495083c00d5",
+  "base_scope": "Successful NPC click-approach 344-source baseline plus reviewed roles/actions/coordinator inputs; not blanket latest-main compilation.",
+  "shared_sha256": "61014fef0cbfcd498647a7eaa8278176c9602d2c997d9aaa04ab009ae23f26cf",
+  "final_stage_plus_preparation_bytes": 15454208
+}

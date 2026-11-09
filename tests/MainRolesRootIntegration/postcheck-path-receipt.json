@@ -1,0 +1,23 @@
+{
+  "mistaken_command": "python main-integration-validation-20261109/main-roles-root-lifecycle/check_pdb.py",
+  "mistaken_relative_anchor": "s=b/'roles-root-lifecycle-test'",
+  "observed_old_result": "PDB_SHA256 matched349; not a new target result",
+  "old_report": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-root-lifecycle-test/pdb-source-verification.json",
+  "old_preexisting_manifest_sha256": "86d5ea1549af487588c2c403e5878dceb4fdf729a973be3f7e772da4698a5c15",
+  "old_after_invocation_sha256": "86d5ea1549af487588c2c403e5878dceb4fdf729a973be3f7e772da4698a5c15",
+  "identical_old_report_bytes": true,
+  "corrected_anchor": "s=b/'main-roles-root-lifecycle'",
+  "new_report": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/main-roles-root-lifecycle/pdb-source-verification.json",
+  "new_report_sha256": "ba51f872048c4b8cada2d9a4e7a8f0c0a9a9fc0a8b640890f3f4fec0f446d01d",
+  "new_matched_compile_inputs": 350,
+  "no_build_or_native_rerun": true,
+  "second_helper_error": {
+    "wrong_expression": "p.with_suffix('.dll') with p='Jianxia2.BusinessHost.Tests' removed .Tests",
+    "actual_wrong_file": "Jianxia2.BusinessHost.dll (existing dependency, not test)",
+    "preserved_report": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/main-roles-root-lifecycle/postcheck-wrong-basename-pe-pdb.json",
+    "correction": "Path(str(p)+'.dll') and Path(str(p)+'.pdb')",
+    "new_actual_dll_sha256": "372151ab22ff2a7070ff28ccf0cfab2bc6fd6d96ab41a00b56e00835a7bcb933",
+    "new_actual_pdb_sha256": "1595d88cf771a23266da5510b92e1a4eb8b25de488f2fbde7b49e4111a0c4f01",
+    "no_binary_changed_or_business_rerun": true
+  }
+}

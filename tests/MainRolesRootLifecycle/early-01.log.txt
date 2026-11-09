@@ -1,0 +1,37 @@
+INPUT_SHA_OK compile=349 actor=47 root=4; NEW ROOT LIFECYCLE PROBE
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  RootRoles -> /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-root-lifecycle-test/.godot/mono/temp/bin/Debug/Jianxia2.BusinessHost.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.17
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 actual runtime MVID Jianxia2.BusinessHost.Tests
+PASS 2 runtime PE CodeView matches portable PDB ID
+PASS 3 runtime PE binds normalized portable PDB checksum
+PASS 4 actual loaded PDB source Probe.cs
+PASS 5 actual loaded PDB source NewRebindQueuedSessionRoot.cs
+PASS 6 actual loaded PDB source NewRebindQueuedSessionRoot.Roles.cs
+PASS 7 actual loaded PDB source NewRebindQueuedSessionCoordinator.Roles.cs
+PASS 8 actual new Shared holds Role codec exactly once
+PASS 9 actual runtime MVID Jianxia2.Shared
+PASS 10 exact successful roles Shared loaded
+PASS 11 actual runtime MVID All31ManualLevelAggregate
+PASS 12 exact successful Store donor loaded
+PASS 13 actual runtime MVID GenericNewQuestCore
+PASS 14 exact successful Core donor loaded
+PASS 15 actual new root before mount has no children
+PASS 16 before Ready has no exposed role actions
+PASS 17 root actually mounted
+PASS 18 no Pump Ready before first tree frame
+PASS 19 actual early ExitTree retires sole owner
+PASS 20 early Ready cannot publish ghost
+PASS 21 early role actions unavailable
+PASS 22 early Tasks unavailable
+PASS 23 remount cannot resurrect retired owner or mount UI
+PASS 24 owned server ends after real ExitTree without deadline
+PASS TOTAL 24 ROOT_ROLES_LIFECYCLE early

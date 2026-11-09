@@ -1,0 +1,734 @@
+<Project Sdk="Godot.NET.Sdk/4.6.3">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>$(NoWarn);CS0436</NoWarn>
+    <AssemblySearchPaths>{HintPathFromItem};{RawFileName};{TargetFrameworkDirectory}</AssemblySearchPaths>
+  </PropertyGroup>
+  <ItemGroup />
+  <ItemGroup />
+  <ItemGroup />
+  <ItemGroup />
+  <ItemGroup />
+  <ItemGroup />
+  <ItemGroup />
+  <ItemGroup />
+  <ItemGroup />
+  <ItemGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/assets/config/source-skill-presentation-v1.json" LogicalName="Jianxia2.Client.SourceSkillPresentation.v1.json" />
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/assets/config/source-single-presentation-v1.json" LogicalName="Jianxia2.Client.SourceSinglePresentation.v1.json" />
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/assets/config/source-skill-visual-routes-v1.json" LogicalName="Jianxia2.Client.SourceSkillVisualRoutes.v1.json" />
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/assets/config/legacy-presentation-registration-v1.json" LogicalName="Jianxia2.Client.LegacyPresentationRegistration.v1.json" />
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/Data/EquipmentAppearance.v1.json" LogicalName="Jianxia2.Client.EquipmentAppearance.v1.json" />
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/Data/EquipmentLocomotion.v1.json" LogicalName="Jianxia2.Client.EquipmentLocomotion.v1.json" />
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/Data/ConsumableIcons.v1.json" LogicalName="Jianxia2.Client.ConsumableIcons.v1.json" />
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/Data/OriginalPrototypeVisuals.v1.json" LogicalName="Jianxia2.Client.OriginalPrototypeVisuals.v1.json" />
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/assets/characters/manifest.json" LogicalName="Jianxia2.Client.OriginalCharacterManifest.json" />
+    <EmbeddedResource Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/config/source-map-resource-chain/catalog.v1.json.gz" LogicalName="Jianxia2.Client.OriginalResourceChain.v1.json.gz" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/INewRebindTaskPresentation.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/NewMultiPartBagController.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/NewMultiPartSelectedClient.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/NewRebindGuideCompletionController.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/NewRebindGuideDialogueController.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/NewRebindGuideSelectedClient.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/NewRebindNpcActorSelection.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/NewRebindQueuedGuideExchange.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/NewRebindQueuedSessionRoot.Guide.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/NewRebindQueuedSessionRoot.NpcActors.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/NewRebindTaskFormAdapter.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/NewRebindTaskSessionLifetime.Restore.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/NewRebindTaskSessionLifetime.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/NewRebindTaskTlsLobbyClient.QueuedGuide.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/NewRebindTaskTlsLobbyClient.QueuedNpc.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/NewRebindTaskTlsLobbyClient.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/NewRebindUnifiedSelectedClient.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/ConnectionGracefulClose.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/ConnectionMultiPartFence.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/ConnectionReceiveDispatcher.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/GameConnection.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/UI/NewQuest1201ConditionAssets.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/UI/NewRebindGuideDialogueView.Lifetime.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/UI/NewRebindGuideDialogueView.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/UI/NewRebindSourceTaskEntry.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/UI/NewRebindTaskSelectorView.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/UI/NewSourceTaskFormContract.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/UI/NewSourceTaskFormView.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/UI/SourceFonts.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/UI/SourceIcons.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/UI/SourcePrefabView.Construction.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/UI/SourcePrefabView.Layout.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/UI/SourcePrefabView.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/UI/SourceScrollRegion.ButtonDrag.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/UI/SourceUiPngInput.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/UI/SourceUiResourceAssets.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/UI/Ui.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/AssetFile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/CharacterDirectory/NewCombinedCharacterWorldRootFactory.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/CharacterDirectory/NewCombinedLobbySelection.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/CharacterDirectory/NewMultiPartCharacterWorldRootFactory.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/CharacterDirectory/NewMultiPartLobbySelection.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/CharacterDirectory/NewOrdinaryCharacterDirectory.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/CharacterDirectory/NewOrdinaryCharacterSelectionAuthorization.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/CharacterDirectory/NewOrdinaryCharacterWorldRootFactory.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/CharacterDirectory/NewRebindCharacterWorldRootFactory.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/CharacterDirectory/NewRebindTaskTlsSelection.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/New_ConfiguredManualLevelCombatSession.OrdinaryPose.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/New_ConfiguredManualLevelCombatSession.Proximity.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/New_ConfiguredManualLevelCombatSession.Warning.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/New_ConfiguredManualLevelCombatSession.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/New_ConfiguredManualLevelWorldSave.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/ReviewedGuide1267/NewCombinedRebindContactWorld.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/ReviewedGuide1267/NewGuide1267SourceBinding.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/ReviewedGuide1267/NewRebindGuideContactService.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/ReviewedGuide1267/NewRebindGuideFrameRoute.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/SourceItems/CombinedEquipmentService.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/SourceItems/CombinedMapEntrySession.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/SourceItems/CombinedProfileSessionIdentity.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/SourceItems/CombinedSelectedFrameRoute.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/SourceItems/MultiPartEquipmentService.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/SourceItems/MultiPartEquipmentSessionFactory.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/SourceItems/MultiPartSelectedFrameRoute.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/SourceItems/NewRebindUnifiedHostLaunch.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/SourceItems/RebindExecutionSessionIdentity.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/SourceItems/RebindMapEntrySession.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/SourceItems/RebindMovementFrameRoute.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/SourceItems/RebindNpcCandidates.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/shared/New_CombinedEquipmentProtocol.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/shared/New_CombinedEquipmentReply.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/shared/New_CombinedEquipmentSource.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/shared/New_CombinedEquipmentTransport.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/shared/New_CombinedRebindLoginProtocol.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/shared/New_CombinedRebindReadProtocol.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/shared/New_CombinedSelectionJoin.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/shared/New_MultiPartEquipmentProtocol.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/shared/New_MultiPartEquipmentReply.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/shared/New_MultiPartEquipmentTransport.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/shared/New_MultiPartSelectionJoin.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/shared/New_RebindGuideProtocol.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/shared/New_RebindMovementProtocol.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/shared/New_RebindNpcCandidates.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/shared/New_RebindTaskChannelOpen.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/shared/New_RebindTaskMapJoin.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/shared/New_RebindTaskSessionIntent.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/shared/New_RebindUnifiedJoin.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/AdventureAvatarAssets.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/All31/NewAll31ClientMapRegistry.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/All31MotionState.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/CombatTestClothingAppearance.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/CombatTestEquipmentAppearance.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/CombatTestItemGate.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/ConfiguredWeaponAppearance.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/ConfiguredWorld/NewConfiguredPresentationPolicy.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/FieldAi/NewFieldAiPresentationState.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/FieldAi/NewFieldMapScopedClientMapIdentity.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/FieldAi/NewFieldV3ClientMapIdentity.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/FieldAi/NewFieldV3PolicySet.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/FieldAi/NewMapScopedFieldPolicyBundle.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/FieldAi/NewMapScopedFieldPolicySet.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/MobileBootstrapAssets.ConfiguredCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/MobileBootstrapAssets.MountManifest.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/MobileBootstrapAssets.NpcPropSockets.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/MobileBootstrapAssets.Rabbits.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/MobileBootstrapAssets.SourceWorld.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/MobileBootstrapAssets.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/NewAll31DeathInteractionGate.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/NewOrdinaryMonsterPoseClientState.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/NewTaskNpcVisualCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/NewWorldCombatMotionState.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/NewWorldCorpseWindow.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/NewWorldImportedMotionContract.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/TrainingAssets.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/ConnectionKeepalive.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileAttributeState.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.AggregatedQi.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.Announcements.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.AuthenticationTransaction.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.BasicAttack.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.BladeCooldown.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.BladeEnemyCombat.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.BladeGasSupply.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.BladeObserver.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.BladeRootCombat.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.BladeRootEndurance.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.BladeRootField.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.Chanyuan.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.Chase.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.CombatCooldown.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.ConfiguredEquipment.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.ConfiguredEquipmentCombat.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.ConfiguredMedicineV3.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.DaxumiWindow.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.DensityChase.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.EquipmentInspection.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.FemaleEquipment.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.FemaleProfile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.FixedShopPreview.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.FixedTasks.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.FixedTextPreview.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.FuhuTiming.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.HeroLife.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.IronSpear.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.JiayeTiming.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.LethalRetaliation.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.LifeSkills.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.LuohanStop.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.LuohanTiming.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.ManualLevelUp.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.MapTravelGuide.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.Medicine.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.MedicineShortcut.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.MovementCompletion.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.MultiCornerPath.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.NpcDialogue.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.PracticeCastReply.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.RegisteredTargets.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.RemoteCombatPreview.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.RemotePlayerLife.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.RootChant.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.RootMedicine.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.RootProtection.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.RootWeapons.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.SelfSupport.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.SelfSupportVisuals.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.SourceMovementDiagnostics.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.SourceOwnerMotion.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.SourceWorld.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.Starter261.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.TaskFlowV2.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.TaskNotifications.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.TestPreparation.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.TestSupply.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.TumoDemo.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.TumoRetirement.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.Wander.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.Wuxiang.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.WuxiangObserver.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.WuxiangVisuals.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapClient.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileBootstrapPresentation.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileEquipmentCombatLaunchOptions.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileEquipmentState.ConfiguredEquipment.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileEquipmentState.Female.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileEquipmentState.RootWeapons.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileEquipmentState.Tumo.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileFixedShopPreviewConfiguration.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileFixedShopPreviewLaunchOptions.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileFixedShopPreviewState.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileFixedTextPreviewConfiguration.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileFixedTextPreviewLaunchOptions.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileFixedTextPreviewState.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileFuhuMpFeedback.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileIronSpearContactLifetime.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileManualLevelUpLaunchOptions.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileOnePathState.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileRepeatedPathState.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileRootWeaponPairBuffer.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileSourceFixedLaunchOptions.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileSourceWorldLaunchOptions.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileStarter261LaunchOptions.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileStarter261SessionLifetime.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/MobileTestSupplyFeedback.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/ReceivedRootChantProgress.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/MobileBootstrap/ReceivedRootProtection.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/OrdinaryObjects/ISourceNpcPresentation.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/OrdinaryObjects/New_DecodedOrdinaryRegistry.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/OrdinaryObjects/New_OrdinaryRenderProjection.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/OrdinaryObjects/Recovered_OrdinaryObjectReceiver.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/OrdinaryObjects/SourceFixedRoster.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Networking/OrdinaryObjects/SourceNpcRoster.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/QA/ActorView.Menu25Smoke.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/QA/ActorView.NpcFacingProbe.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/QA/ActorView.ResyncProbe.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/ActorView.ActiveSkill.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/ActorView.Fuhu.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/ActorView.SkillVisual.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/ActorView.Weituo.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/ActorView.Wenshu.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/ActorView.Zhanmo.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/BladeBasic/BladeBasicPresentationProfile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Configuration/LegacyPresentationCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Damo/DamoPresentationProfile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Daxumi/DaxumiPresentationProfile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Fengmo/FengmoPresentationProfile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Fuhu/FuhuSourceAnimation.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Fuhu/FuhuSourceData.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Indra/IndraPresentationProfile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/JiayeSourceAnimation.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/JiayeSourceData.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/JiayeSourceHashes.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Jingang/JingangPresentationProfile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Jinzhong/JinzhongPresentationProfile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Lieyang/LieyangPresentationProfile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/LuohanSourceAnimation.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/LuohanSourceData.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/LuohanSourceHashes.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Meihua/MeihuaPresentationProfile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Qilin/QilinPresentationProfile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Ranmu/RanmuPresentationProfile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Shanbeng/ShanbengPresentationProfile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Shiduren/ShidurenPresentationProfile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Shixue/ShixuePresentationProfile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/SourceSingle/SourceSinglePresentationConfiguration.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/SourceSingle/SourceSinglePresentationRegistry.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/StaffBasic/StaffBasicPresentationProfile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Taying/TayingPresentationProfile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Tumo/TumoPresentationProfile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Unarmed/UnarmedSourceData.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/UnitySourceCurve.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Weituo/WeituoSourceAnimation.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Weituo/WeituoSourceData.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Wenshu/WenshuSourceAnimation.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Wenshu/WenshuSourceData.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Wubu/WubuPresentationProfile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Wuchang/WuchangPresentationProfile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Wuxiang/WuxiangPresentationProfile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Wuying/WuyingPresentationProfile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Yangu/YanguPresentationProfile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Yangyan/YangyanPresentationProfile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Yulong/YulongPresentationProfile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Zhanmo/ZhanmoSourceAnimation.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Zhanmo/ZhanmoSourceData.Gunsao.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Zhanmo/ZhanmoSourceData.Indra.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Zhanmo/ZhanmoSourceData.Jingang.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Zhanmo/ZhanmoSourceData.Jinzhong.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Zhanmo/ZhanmoSourceData.Lieyang.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Zhanmo/ZhanmoSourceData.Liuhe.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Zhanmo/ZhanmoSourceData.Meihua.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Zhanmo/ZhanmoSourceData.Mingjing.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Zhanmo/ZhanmoSourceData.Qiongtu.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Zhanmo/ZhanmoSourceData.RecoveredUnarmed.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Zhanmo/ZhanmoSourceData.RootWeaponPreparation.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Zhanmo/ZhanmoSourceData.Wuxiang.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Zhanmo/ZhanmoSourceData.Wuying.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/SkillVisual/Zhanmo/ZhanmoSourceData.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorOverheadHealthBar.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.All31SourceMotion.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.AuthoritativeMotion.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.ClothingAppearance.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.ConfiguredCatalogBody.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.ConfiguredIdleAnimation.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.ConfiguredNpcIdle.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.ConfiguredNpcProps.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.ConfiguredRabbits.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.ConfiguredRetained1184.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.ConfiguredRetained2006And2007.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.ConfiguredRetained2008.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.ConfiguredStaticField.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.ConfiguredVisualStructure.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.EquipmentAppearance.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.EquippedLocomotion.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.MobileCombat.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.MobileCombatRetaliation.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.MobileHeroLife.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.MobileTargetCycle.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.NewConfiguredCombat.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.NewFieldAi.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.NewFieldAiV2.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.NewFieldAiV3.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.NewFieldAiV4.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.NewFieldWindupPresentation.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.NewPlayerHealth.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.NewTrainingWeaponAppearance.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.NewWorldSourceMotion.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.NpcFacing.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.OrdinaryAttackCue.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.OrdinaryPose.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.OrdinaryReaction.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.OrdinaryWarning.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.OverheadHealth.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.SkinnedPicking.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.SourceMeshPicking.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.Training.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorView.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ActorWindupProgressBar.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/BufferedActorMotion.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ConfiguredIdleAnimationBudget.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/ConfiguredIdleEnvelope.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/EquippedLocomotionClips.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/NewActorVisualStructure.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/NewAuthoritativeMotionState.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/NewTrainingWeaponModel.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/NewWorldSourceMotionAssets.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/OverheadHealthState.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/SourceActorBindings.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/SourceEquippedLocomotion.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/SourceMaterials.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/SourceModelLoader.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/World/SourceRenderOrder.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/NewRebindQueuedSessionRoot.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/NewRebindUnifiedSelectedClient.Level.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/shared/New_RebindLevelProtocol.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/SourceItems/RebindLevelUpgradeService.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/SourceItems/RebindLevelFrameHandler.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/server-business/Online/New_ConfiguredWorldCatalog.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/source/client/Business/NewRebindQueuedSessionCoordinator.Approach.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-roles-preparation/source/server-business/Online/SourceItems/RebindUnifiedFrameRoute.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-roles-preparation/source/server-business/Online/SourceItems/NewRebindUnifiedHostEntry.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-roles-preparation/source/server-business/Online/SourceItems/RebindMobileMapSession.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-roles-preparation/source/server-business/Online/SourceItems/RebindNpcRoles.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-roles-preparation/source/client/Business/NewRebindTaskTlsLobbyClient.QueuedUnified.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-role-actions-preparation/source/client/Business/NewRebindTaskTlsLobbyClient.QueuedNpcRoles.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-role-actions-preparation/source/client/Business/NewRebindNpcRoleActions.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-coordinator-preparation/source/client/Business/NewRebindQueuedSessionCoordinator.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-coordinator-preparation/source/client/Business/NewRebindQueuedSessionCoordinator.Roles.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-root-preparation/source/client/Business/NewRebindQueuedSessionRoot.Roles.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-click-approach-preparation/Probe.cs.prepared" />
+    <Reference Include="QuestStoreDurability">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/QuestStoreDurability.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.RegionTopology">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.RegionTopology.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.IndexedAttributeHelpers">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.IndexedAttributeHelpers.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="QuestAuthority">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/QuestAuthority.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Jianxia2.MobileWorldRegions">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Jianxia2.MobileWorldRegions.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.InplaceAttributeCallers">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.InplaceAttributeCallers.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.RegionReceivers">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.RegionReceivers.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.IntrusiveLists">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.IntrusiveLists.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="All31MonsterRegistry">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/All31MonsterRegistry.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.EventCenterStatistics">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.EventCenterStatistics.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.MovementOccupancy">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.MovementOccupancy.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.ScalarPairAttributeHelpers">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.ScalarPairAttributeHelpers.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerBaseRecordSource">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerBaseRecordSource.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="New.GsSourceSpawnCatalog">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/New.GsSourceSpawnCatalog.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.NpcLateChildren">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.NpcLateChildren.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="CombatQuestAggregate1203">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/CombatQuestAggregate1203.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.SendBuffer">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.SendBuffer.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.NpcFreshConstruction">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.NpcFreshConstruction.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.ActiveEnemySearch">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.ActiveEnemySearch.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.Slot9AttributeCaller">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.Slot9AttributeCaller.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.AttributePackets">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.AttributePackets.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.SourceFrameClock">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.SourceFrameClock.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.WalkDispatch">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.WalkDispatch.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="CombatQuestAggregate">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/CombatQuestAggregate.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.WorldSetTime24">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.WorldSetTime24.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.AllocationArithmetic">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.AllocationArithmetic.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.RelationVectorBinding">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.RelationVectorBinding.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.MovementProbe">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.MovementProbe.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Recovered.GsConfiguration">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Recovered.GsConfiguration.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerLocalQueueConsumer">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerLocalQueueConsumer.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.CharacterConstruction">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.CharacterConstruction.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.MobileRegionSampling">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.MobileRegionSampling.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="NewManualLevelLedger">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/NewManualLevelLedger.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Recovered.SystemTimeTask">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Recovered.SystemTimeTask.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.CheckerDrain">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.CheckerDrain.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.Slot0AttributeCaller">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.Slot0AttributeCaller.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Recovered.GsPak">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Recovered.GsPak.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GuideAuthority1203">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GuideAuthority1203.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.NpcConstructionPrerequisites">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.NpcConstructionPrerequisites.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.ActiveAiOwnership">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.ActiveAiOwnership.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.Lifecycle">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.Lifecycle.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerBaseAttributes">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerBaseAttributes.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.AttributeConstruction">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.AttributeConstruction.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.ActorInitialization">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.ActorInitialization.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerPreCheckerLeaves">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerPreCheckerLeaves.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Recovered.GsFiles">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Recovered.GsFiles.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Quest1201FrozenModel">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Quest1201FrozenModel.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Jianxia2.MobileSourceMovementOrder">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Jianxia2.MobileSourceMovementOrder.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Admission1228">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Admission1228.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Recovered.GsWorldSlotAllocation">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Recovered.GsWorldSlotAllocation.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="WorldCombatCore">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/WorldCombatCore.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Jianxia2.SourceMapDefinitions">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Jianxia2.SourceMapDefinitions.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.CheckerRouting">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.CheckerRouting.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerPreCheckerCallbacks">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.WalkStep">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.WalkStep.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Recovered.GsRegionGrid">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Recovered.GsRegionGrid.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Jianxia2.MobileMetric">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Jianxia2.MobileMetric.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.HeartbeatMaintenance">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.HeartbeatMaintenance.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.NativeSkill701">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.NativeSkill701.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.NpcChild1240">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.NpcChild1240.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerCallbackBinding">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerCallbackBinding.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.PassiveRegeneration1228">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.PassiveRegeneration1228.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Recovered.GsMaps">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Recovered.GsMaps.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.SourceLoop">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.SourceLoop.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Jianxia2.BusinessScripts">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Jianxia2.BusinessScripts.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerZeroAttackSource">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerZeroAttackSource.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.ActorSubobjects">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.ActorSubobjects.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.EquipmentAttackSource">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.EquipmentAttackSource.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.Ef8ManagedStorage">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.Ef8ManagedStorage.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.NpcChild1388">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.NpcChild1388.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.CheckerComposition">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.CheckerComposition.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="All31CombatAggregate">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/All31CombatAggregate.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="All31Combat">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/All31Combat.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Jianxia2.BusinessHost">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerTaskSetter">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerTaskSetter.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerTaskStateBinding">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerTaskStateBinding.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="CombatHealthReplication">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/CombatHealthReplication.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.NpcChild14d8">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.NpcChild14d8.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.ActorCommands">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.ActorCommands.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="QuestStore">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/QuestStore.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GsFoundation.AttributeFreshReset">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.AttributeFreshReset.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Jianxia2.Shared">
+      <HintPath>/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-shared-distribution/build/Jianxia2.Shared/bin/Release/net8.0/Jianxia2.Shared.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="All31ManualLevelAggregate">
+      <HintPath>/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-roles-test/build/Store/bin/Debug/net8.0/All31ManualLevelAggregate.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GenericNewQuestCore">
+      <HintPath>/workspace/scratch/82170c2f696a/main-integration-validation-20261109/npc-roles-test/build/GenericQuestCore/obj/Debug/net8.0/GenericNewQuestCore.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="MobileWorldProtocol">
+      <HintPath>/workspace/scratch/82170c2f696a/map-coordinate-native-thin-stage-r2-20261109/assemblies/MobileWorldProtocol.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="MobileAttributeProtocol">
+      <HintPath>/workspace/scratch/82170c2f696a/map-coordinate-native-thin-stage-r2-20261109/assemblies/MobileAttributeProtocol.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

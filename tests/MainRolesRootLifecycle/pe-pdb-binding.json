@@ -1,0 +1,26 @@
+{
+  "specification": "https://github.com/dotnet/runtime/blob/main/docs/design/specs/PE-COFF.md#portable-pdb-checksum",
+  "method": "Read-only raw PE debug directory + Portable PDB stream parsing; no assembly execution",
+  "final": {
+    "dll_sha256": "9a563c34657eff7dd46b8fcf36e5cb5bad6f617175cbc5270f2550f69d3060be",
+    "pdb_sha256": "e44f9670c5860761a03cd523ce1053673d2491e097e11db682459e4a66fe5487",
+    "complete_pdb_id": "bb40bcb6d4b3c8498ce3ca2ee1127ed322975e8b",
+    "codeview_guid_bytes": "bb40bcb6d4b3c8498ce3ca2ee1127ed3",
+    "debug_entry_stamp": 2338232098,
+    "age": 1,
+    "normalized_pdb_checksum": "bb40bcb6d4b3c8994ce3ca2ee1127ed322975e0b21cb41ab7f30c172063f63f1",
+    "full_id_matches": true,
+    "checksum_matches": true
+  },
+  "normal03": {
+    "dll_sha256": "2d52f2058b86b438c253e31125255ac4f472352cba8f2a2e43b9f7ad7bcb0723",
+    "pdb_sha256": "61daa5d666c75b11a6d39b45741f1732ed7bfe876ec6800142cd1ea275d40d8e",
+    "complete_pdb_id": "f045e6d1ce441e4bb1c66b24921469be5091e3c6",
+    "codeview_guid_bytes": "f045e6d1ce441e4bb1c66b24921469be",
+    "debug_entry_stamp": 3336802640,
+    "age": 1,
+    "normalized_pdb_checksum": "f045e6d1ce441e4bb1c66b24921469be5091e3c6ad4d77e848f8fab643bbdeba",
+    "full_id_matches": true,
+    "checksum_matches": true
+  }
+}

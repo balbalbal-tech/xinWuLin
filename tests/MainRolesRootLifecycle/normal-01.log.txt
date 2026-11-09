@@ -1,0 +1,14 @@
+INPUT_SHA_OK compile=349 actor=47 root=4; NEW ROOT LIFECYCLE PROBE
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-root-lifecycle-test/RootRoles.csproj (in 328 ms).
+/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-root-lifecycle-test/Probe.cs(16,747): error CS1002: ; expected [/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-root-lifecycle-test/RootRoles.csproj]
+/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-root-lifecycle-test/Probe.cs(16,747): error CS1513: } expected [/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-root-lifecycle-test/RootRoles.csproj]
+
+Build FAILED.
+
+/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-root-lifecycle-test/Probe.cs(16,747): error CS1002: ; expected [/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-root-lifecycle-test/RootRoles.csproj]
+/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-root-lifecycle-test/Probe.cs(16,747): error CS1513: } expected [/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-root-lifecycle-test/RootRoles.csproj]
+    0 Warning(s)
+    2 Error(s)
+
+Time Elapsed 00:00:02.15

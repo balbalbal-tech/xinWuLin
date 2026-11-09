@@ -1,0 +1,25 @@
+from pathlib import Path
+import struct,json,hashlib,gzip
+s=Path(__file__).resolve().parent
+sha=lambda b:hashlib.sha256(b).hexdigest()
+def audit(pe,pdb):
+ off=struct.unpack_from('<I',pe,0x3c)[0];nsec=struct.unpack_from('<H',pe,off+6)[0];optsize=struct.unpack_from('<H',pe,off+20)[0];opt=off+24;magic=struct.unpack_from('<H',pe,opt)[0];dd=opt+(112 if magic==0x20b else 96);rva,size=struct.unpack_from('<II',pe,dd+6*8);sec=opt+optsize
+ def raw(rva):
+  for j in range(nsec):
+   vsize,va,rsize,rptr=struct.unpack_from('<IIII',pe,sec+j*40+8)
+   if va<=rva<va+max(vsize,rsize):return rptr+rva-va
+  raise AssertionError('RVA')
+ dbg=raw(rva);cv=None;cs=None
+ for pos in range(dbg,dbg+size,28):
+  _,stamp,_,_,typ,n,_,ptr=struct.unpack_from('<IIHHIIII',pe,pos)
+  if typ==2:cv=(pe[ptr:ptr+n],stamp)
+  if typ==19:cs=pe[ptr:ptr+n]
+ assert cv and cs and cv[0][:4]==b'RSDS'
+ a=bytearray(pdb);o=(16+struct.unpack_from('<I',a,12)[0]+3)&~3;cnt=struct.unpack_from('<H',a,o+2)[0];o+=4;idOff=None
+ for _ in range(cnt):
+  st,sz=struct.unpack_from('<II',a,o);o+=8;e=a.index(0,o);name=bytes(a[o:e]);o=(e+4)&~3
+  if name==b'#Pdb':idOff=st
+ assert idOff is not None;pid=bytes(a[idOff:idOff+20]);assert pid==cv[0][4:20]+struct.pack('<I',cv[1]);assert struct.unpack_from('<I',cv[0],20)[0]==1
+ a[idOff:idOff+20]=bytes(20);algorithm,expected=cs.split(b'\0',1);assert algorithm==b'SHA256' and hashlib.sha256(a).digest()==expected
+ return {'dll_sha256':sha(pe),'pdb_sha256':sha(pdb),'complete_pdb_id':pid.hex(),'codeview_guid_bytes':cv[0][4:20].hex(),'debug_entry_stamp':cv[1],'age':1,'normalized_pdb_checksum':sha(a),'full_id_matches':True,'checksum_matches':True}
+p=s/'.godot/mono/temp/bin/Debug/Jianxia2.BusinessHost.Tests';old=s/'normal-03-preserved';r={'specification':'https://github.com/dotnet/runtime/blob/main/docs/design/specs/PE-COFF.md#portable-pdb-checksum','method':'Read-only raw PE debug directory + Portable PDB stream parsing; no assembly execution','final':audit(p.with_suffix('.dll').read_bytes(),p.with_suffix('.pdb').read_bytes()),'normal03':audit(gzip.decompress((old/'Jianxia2.BusinessHost.Tests.dll.gz').read_bytes()),gzip.decompress((old/'Jianxia2.BusinessHost.Tests.pdb.gz').read_bytes()))};(s/'pe-pdb-binding.json').write_text(json.dumps(r,indent=2)+'\n');print(json.dumps(r,indent=2))

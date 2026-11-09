@@ -1,0 +1,18 @@
+INPUT_SHA_OK compile=349 actor=47 root=4; NEW ROOT LIFECYCLE PROBE
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-root-lifecycle-test/Probe.cs(69,20): error CS0246: The type or namespace name 'G' could not be found (are you missing a using directive or an assembly reference?) [/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-root-lifecycle-test/RootRoles.csproj]
+/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-root-lifecycle-test/Probe.cs(1,28): error CS0246: The type or namespace name 'Node' could not be found (are you missing a using directive or an assembly reference?) [/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-root-lifecycle-test/RootRoles.csproj]
+/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-root-lifecycle-test/Probe.cs(70,64): error CS0246: The type or namespace name 'SslStream' could not be found (are you missing a using directive or an assembly reference?) [/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-root-lifecycle-test/RootRoles.csproj]
+/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-root-lifecycle-test/Probe.cs(72,35): error CS0246: The type or namespace name 'NewRebindNpcRoles' could not be found (are you missing a using directive or an assembly reference?) [/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-root-lifecycle-test/RootRoles.csproj]
+
+Build FAILED.
+
+/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-root-lifecycle-test/Probe.cs(69,20): error CS0246: The type or namespace name 'G' could not be found (are you missing a using directive or an assembly reference?) [/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-root-lifecycle-test/RootRoles.csproj]
+/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-root-lifecycle-test/Probe.cs(1,28): error CS0246: The type or namespace name 'Node' could not be found (are you missing a using directive or an assembly reference?) [/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-root-lifecycle-test/RootRoles.csproj]
+/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-root-lifecycle-test/Probe.cs(70,64): error CS0246: The type or namespace name 'SslStream' could not be found (are you missing a using directive or an assembly reference?) [/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-root-lifecycle-test/RootRoles.csproj]
+/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-root-lifecycle-test/Probe.cs(72,35): error CS0246: The type or namespace name 'NewRebindNpcRoles' could not be found (are you missing a using directive or an assembly reference?) [/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-root-lifecycle-test/RootRoles.csproj]
+    0 Warning(s)
+    4 Error(s)
+
+Time Elapsed 00:00:03.71
