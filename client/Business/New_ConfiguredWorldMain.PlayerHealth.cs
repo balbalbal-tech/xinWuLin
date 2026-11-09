@@ -22,11 +22,14 @@ public partial class NewConfiguredWorldMain
  private string FieldMapRestrictionNotice=>PlayerHealthEnabled?"NEW map3实验：会话生命100 / 接触伤害10；跨图已禁用":"NEW map3实验：跨图已禁用；当前测试未启用受伤";
  private void CreatePlayerHealthView(CanvasLayer canvas,Theme? theme)
  {CreateOrdinaryPlayerLifeView(canvas,theme);playerHealthView=new();canvas.AddChild(playerHealthView);playerHealthView.Configure(theme,RequestPlayerRevive);}
+ private bool windupFeedbackNegotiated;
  private void RetirePlayerHealthSession()
- {RetireOrdinaryPlayerLifeSession();playerHealthTransferNegotiated=false;playerHealthRosterAck.Clear();playerHealth.Invalidate();playerHealthAwaitingReviveEntry=false;playerHealthView?.Present(false,null,false,false,false);}
+ {all31Client.RetireWindupFeedback();RetireOrdinaryPlayerLifeSession();windupFeedbackNegotiated=false;playerHealthTransferNegotiated=false;playerHealthRosterAck.Clear();playerHealth.Invalidate();playerHealthAwaitingReviveEntry=false;playerHealthView?.Present(false,null,false,false,false);}
  private void AdmitPlayerHealthJoin(NewConfiguredWorldJoinResult joined)
  {
   AdmitOrdinaryPlayerLifeJoin(joined);
+  if(joined.WindupFeedbackMode!=(options?.WindupFeedbackEnabled==true?NewFieldWindupFeedback.Mode:null))throw new InvalidDataException("windup_feedback_join_not_mutual");
+  windupFeedbackNegotiated=options?.WindupFeedbackEnabled==true;
   bool wanted=PlayerHealthEnabled;
   if((joined.PlayerHealthMode??"")!=(wanted?ExpectedPlayerHealthMode:""))throw new InvalidDataException("player_health_join_not_mutually_negotiated");
   if(joined.PlayerHealthTransferEnabled!=(PlayerHealthTransferRequested?(bool?)true:null))throw new InvalidDataException("player_health_transfer_join_not_mutual");
@@ -53,6 +56,7 @@ public partial class NewConfiguredWorldMain
  }
  private void RetirePlayerGameplayForDeath()
  {
+  all31Client.RetireWindupFeedback();
   RetireTaskTracker();defaultGenericView?.Invalidate(false);defaultKillView?.Invalidate(false);defaultGuide1206View?.Invalidate(false);
   CancelNpcApproach();
   ClearBasicAttackSelection();
@@ -64,6 +68,7 @@ public partial class NewConfiguredWorldMain
  {
   if(!PlayerHealthEnabled||!playerHealth.Active)throw new InvalidDataException("player_health_without_negotiation");
   bool wasDead=playerHealth.IsDead;var update=playerHealth.Accept(generation,message);if(update is null)return;
+  if(update.Revived||update.Transferred)all31Client.RetireWindupFeedback();
   if(update.Revived){playerHealthAwaitingReviveEntry=true;playerHealthEntryWaitAt=FieldAiNow;}
   if(update.Transferred)playerHealthEntryWaitAt=FieldAiNow;
   if(update.State.Hp==0&&!wasDead)RetirePlayerGameplayForDeath();
@@ -81,7 +86,7 @@ public partial class NewConfiguredWorldMain
   if(position is null||fieldAiV4Bundle is null||!fieldAiV4Bundle.Maps.TryGetValue(portal.TargetClientMapId,out var target)||!playerHealth.CanBeginTransfer(generation,connection,position.Revision,portal,target))return false;
   if(!BeginFieldManualTravel())return false;
   if(!playerHealth.BeginTransfer(generation,connection,position.Revision,portal,target))throw new InvalidDataException("player_health_transfer_arm_race");
-  playerHealthEntryWaitAt=FieldAiNow;RefreshPlayerHealthView();return true;
+  all31Client.RetireWindupFeedback();playerHealthEntryWaitAt=FieldAiNow;RefreshPlayerHealthView();return true;
  }
  private void ObservePlayerHealthPosition(NewConfiguredWorldPosition value)
  {if(PlayerHealthTransferEnabled)playerHealth.ObserveTransferPosition(generation,connection,value);}

@@ -1,0 +1,21 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.76,
+  "peak_group_rss_kib": 333836,
+  "peak_process_rss_kib": 175836,
+  "command": [
+    "python",
+    "tests/WindupFeedbackReceipt/budget_run.py",
+    "dotnet",
+    "build",
+    "tests/WindupFeedbackReceipt/Layout/Layout.csproj",
+    "-c",
+    "Debug",
+    "-m:1",
+    "-p:UseSharedCompilation=false",
+    "--configfile",
+    "tests/WindupFeedbackReceipt/Layout/NuGet.Config",
+    "-v:q"
+  ]
+}

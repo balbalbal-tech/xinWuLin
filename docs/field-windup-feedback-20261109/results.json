@@ -1,0 +1,364 @@
+{
+  "productionSha256": {
+    "client/Business/All31/NewAll31CombatClientState.cs": "885050060d710ea7e0bf25217b89ac7aafde567b3de930e54ac3d62539728247",
+    "client/Business/New_ConfiguredWorldLaunchOptions.cs": "806c56036b4cf4de11eb9725cdfc0a979047eb250a2a1a6ddf7df24a48d9d9fc",
+    "client/Business/New_ConfiguredWorldMain.All31.cs": "ef9d5bb484c5a7f85866f4d40542f6efc133e9111970c43dc8b927c58cb556ff",
+    "client/Business/New_ConfiguredWorldMain.PlayerHealth.cs": "c1bfe52f112469e70ed4fea6aa638c8d74602ec78005bcf871e90ace29c0c3fa",
+    "client/Business/New_ConfiguredWorldMain.cs": "85acd1f77eeb1c0464684e9ee94add23bd8bda5518c855813184f773767b3d57",
+    "scripts/Start-ConfiguredWorld.ps1": "689478c03b8bc75fa69d8fdb5e46ca55b1620e28bda912418a652898c6c707c9",
+    "server-business/Online/FieldAi/NewConfiguredMapScopedFieldCombatSession.cs": "e7e4995972951837f8db091c9baacb5a2f5043e012510c0d456877b480289831",
+    "server-business/Online/FieldAi/NewMapScopedFieldAiController.WindupImpact.cs": "16af22021e90f47cde95787e26d5d44095489df5fa05fc8abd24beb6aebe206f",
+    "server-business/Online/FieldAi/NewMapScopedFieldAiController.cs": "09e93ffc8646e904c9c68343a88712d213e9834669df0d085cfb95bb76c6f32d",
+    "server-business/Online/New_ConfiguredWorldHost.cs": "ff04d2f1c35524c3cc409f24ddec05d3aca93642ec86ce7d316ce9deae618dbf",
+    "shared/New_ConfiguredAll31CombatProtocol.cs": "3496572f7b748b2ed04e979fff6e620e7861364f02c41ada987fb52a334cf09a",
+    "shared/New_ConfiguredWorldContract.cs": "2b3c06a2c4012566a2126eaa5a9f4a0cbb51f23d07eb9fa745ca613b98188a5e",
+    "shared/New_FieldWindupFeedback.cs": "08e3c62c106b50a410d44c9b0e1804ce09ffd8df33eaccecf70b9c4b42822cc0"
+  },
+  "stages": {
+    "client-lifecycle.log": {
+      "sha256": "e121e3145cf0b7e8264582a261f7c0cff1fdca2d91507108ae27e3597c6e44b9",
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 6.28,
+        "peak_group_rss_kib": 563184,
+        "peak_process_rss_kib": 407004,
+        "command": [
+          "python",
+          "tests/WindupFeedbackReceipt/budget_run.py",
+          "bash",
+          "-c",
+          "set -e; dotnet build tests/WindupFeedbackReceipt/WindupFeedbackReceipt.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/WindupFeedbackReceipt/NuGet.Config -v:q; dotnet tests/WindupFeedbackReceipt/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll"
+        ]
+      },
+      "summary": [
+        "{\"status\":\"PASS_ACTUAL_CONFIGURED_HOST_SOURCE_CLOSURE_NOT_STARTED\",\"checkedTypes\":489,\"checkedSignatures\":6891,\"assemblyMvid\":\"97690017-fa50-4bed-b06f-c762647c2381\",\"hostStarted\":false,\"mapOpened\":false}",
+        "PASS 947 actual client state and wire receipt checks; no TCP or Godot process",
+        "DISK_BUDGET_BYTES 13630138"
+      ]
+    },
+    "client-receipt-absolute.log": {
+      "sha256": "9fce220304d8425401245e388cd70c6ce3aadba899a6a2acbc6f15861aaad499",
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 7.03,
+        "peak_group_rss_kib": 573736,
+        "peak_process_rss_kib": 417668,
+        "command": [
+          "python",
+          "tests/WindupFeedbackReceipt/budget_run.py",
+          "bash",
+          "-c",
+          "set -e; dotnet build tests/WindupFeedbackReceipt/WindupFeedbackReceipt.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/WindupFeedbackReceipt/NuGet.Config -v:q; dotnet tests/WindupFeedbackReceipt/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll"
+        ]
+      },
+      "summary": [
+        "{\"status\":\"PASS_ACTUAL_CONFIGURED_HOST_SOURCE_CLOSURE_NOT_STARTED\",\"checkedTypes\":489,\"checkedSignatures\":6891,\"assemblyMvid\":\"8eb4faef-93a6-4675-b90c-2f2062460684\",\"hostStarted\":false,\"mapOpened\":false}",
+        "PASS 821 actual client state and wire receipt checks; no TCP or Godot process",
+        "DISK_BUDGET_BYTES 13627229"
+      ]
+    },
+    "client-receipt.log": {
+      "sha256": "e2ffc88d4cfa5d4a858bc27235754a0be28a3275c4d8b4ed8f142db76e566e6a",
+      "guard": {
+        "exit": 250,
+        "bounded_failure": null,
+        "elapsed_seconds": 5.02,
+        "peak_group_rss_kib": 564636,
+        "peak_process_rss_kib": 407848,
+        "command": [
+          "python",
+          "tests/WindupFeedbackReceipt/budget_run.py",
+          "bash",
+          "-c",
+          "set -e; dotnet build tests/WindupFeedbackReceipt/WindupFeedbackReceipt.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/WindupFeedbackReceipt/NuGet.Config -v:q; dotnet tests/WindupFeedbackReceipt/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll"
+        ]
+      },
+      "summary": [
+        "{\"status\":\"PASS_ACTUAL_CONFIGURED_HOST_SOURCE_CLOSURE_NOT_STARTED\",\"checkedTypes\":489,\"checkedSignatures\":6891,\"assemblyMvid\":\"79fe7e3d-a0cb-4bf7-8692-b5e5420e7202\",\"hostStarted\":false,\"mapOpened\":false}",
+        "Unhandled exception. System.IO.InvalidDataException: all31_absolute_regular_file",
+        "DISK_BUDGET_BYTES 13626324"
+      ]
+    },
+    "closure-complete.log": {
+      "sha256": "9355373f1808324a02e6b1269731c686033bfb56bfdbe3f60dca0070e415a60f",
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 5.03,
+        "peak_group_rss_kib": 553704,
+        "peak_process_rss_kib": 397160,
+        "command": [
+          "python",
+          "tests/WindupFeedbackReceipt/budget_run.py",
+          "bash",
+          "-c",
+          "set -e; dotnet build tests/WindupFeedbackReceipt/WindupFeedbackReceipt.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/WindupFeedbackReceipt/NuGet.Config -v:q; dotnet tests/WindupFeedbackReceipt/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll"
+        ]
+      },
+      "summary": [
+        "{\"status\":\"PASS_ACTUAL_CONFIGURED_HOST_SOURCE_CLOSURE_NOT_STARTED\",\"checkedTypes\":489,\"checkedSignatures\":6891,\"assemblyMvid\":\"7ba98c7f-c821-440d-a370-707a3e7a9157\",\"hostStarted\":false,\"mapOpened\":false}",
+        "DISK_BUDGET_BYTES 13607066"
+      ]
+    },
+    "closure-dependencies.log": {
+      "sha256": "fda47087cac9b85440e90250fca0e667e9096708c1ef9d6a1058d2bc5a9f8497",
+      "guard": {
+        "exit": 1,
+        "bounded_failure": null,
+        "elapsed_seconds": 4.78,
+        "peak_group_rss_kib": 526288,
+        "peak_process_rss_kib": 369376,
+        "command": [
+          "python",
+          "tests/WindupFeedbackReceipt/budget_run.py",
+          "bash",
+          "-c",
+          "set -e; dotnet build tests/WindupFeedbackReceipt/WindupFeedbackReceipt.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/WindupFeedbackReceipt/NuGet.Config -v:q; dotnet tests/WindupFeedbackReceipt/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll"
+        ]
+      },
+      "summary": [
+        "DISK_BUDGET_BYTES 10544879"
+      ]
+    },
+    "closure.log": {
+      "sha256": "fbe3c3612d92d8f9dd8e90361d0781fb92116db7c451f9f5da43cc23ce59902e",
+      "guard": {
+        "exit": 1,
+        "bounded_failure": null,
+        "elapsed_seconds": 7.29,
+        "peak_group_rss_kib": 592776,
+        "peak_process_rss_kib": 433908,
+        "command": [
+          "python",
+          "tests/WindupFeedbackReceipt/budget_run.py",
+          "bash",
+          "-c",
+          "set -e; dotnet build tests/WindupFeedbackReceipt/WindupFeedbackReceipt.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/WindupFeedbackReceipt/NuGet.Config -v:q; dotnet tests/WindupFeedbackReceipt/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll"
+        ]
+      },
+      "summary": [
+        "DISK_BUDGET_BYTES 10543227"
+      ]
+    },
+    "core-wire.log": {
+      "sha256": "b7c19c52c607cfc383be27d484b030824eadc757d361049510b37adb5ad4b9da",
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 6.78,
+        "peak_group_rss_kib": 560700,
+        "peak_process_rss_kib": 404364,
+        "command": [
+          "python",
+          "tests/WindupFeedbackReceipt/budget_run.py",
+          "bash",
+          "-c",
+          "set -e; dotnet build tests/WindupFeedbackReceipt/WindupFeedbackReceipt.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/WindupFeedbackReceipt/NuGet.Config -v:q; dotnet tests/WindupFeedbackReceipt/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll core"
+        ]
+      },
+      "summary": [
+        "{\"status\":\"PASS_ACTUAL_CONFIGURED_HOST_SOURCE_CLOSURE_NOT_STARTED\",\"checkedTypes\":489,\"checkedSignatures\":6891,\"assemblyMvid\":\"86b2fe0b-ae6a-498e-a2c8-43d260708076\",\"hostStarted\":false,\"mapOpened\":false}",
+        "PASS 947 actual client state and wire receipt checks; no TCP or Godot process",
+        "PASS 4 actual cached old Shared wire compatibility checks; old DLL MVID 59f8ed93-39d8-44d1-9989-5465b930a3ef; no old server process",
+        "PASS 14 real Core/controller/health feedback checks; not Host TCP session",
+        "DISK_BUDGET_BYTES 15198687"
+      ]
+    },
+    "final-client-wire-launch.log": {
+      "sha256": "fe26516b696c4471f6f9b71d7add0e10ba8ec4728f1b007515730e042fd0f6d4",
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 12.57,
+        "peak_group_rss_kib": 601572,
+        "peak_process_rss_kib": 445224,
+        "command": [
+          "python",
+          "tests/WindupFeedbackReceipt/budget_run.py",
+          "bash",
+          "-c",
+          "set -e; dotnet build tests/WindupFeedbackReceipt/WindupFeedbackReceipt.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/WindupFeedbackReceipt/NuGet.Config -v:q; dotnet tests/WindupFeedbackReceipt/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll"
+        ]
+      },
+      "summary": [
+        "{\"status\":\"PASS_ACTUAL_CONFIGURED_HOST_SOURCE_CLOSURE_NOT_STARTED\",\"checkedTypes\":489,\"checkedSignatures\":6891,\"assemblyMvid\":\"f362c248-9ed9-4b7b-931e-bfb609dbe30b\",\"hostStarted\":false,\"mapOpened\":false}",
+        "PASS 947 actual client state and wire receipt checks; no TCP or Godot process",
+        "PASS 4 actual cached old Shared wire compatibility checks; old DLL MVID 59f8ed93-39d8-44d1-9989-5465b930a3ef; no old server process",
+        "PASS 5 actual client launch parser checks; PowerShell not executed",
+        "DISK_BUDGET_BYTES 17218703"
+      ]
+    },
+    "label-build.log": {
+      "sha256": "e4d42e08786834ce372721b3ce1a35c7bf5595b4bedc267b67ff06eeaaffbfe7",
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 3.76,
+        "peak_group_rss_kib": 333836,
+        "peak_process_rss_kib": 175836,
+        "command": [
+          "python",
+          "tests/WindupFeedbackReceipt/budget_run.py",
+          "dotnet",
+          "build",
+          "tests/WindupFeedbackReceipt/Layout/Layout.csproj",
+          "-c",
+          "Debug",
+          "-m:1",
+          "-p:UseSharedCompilation=false",
+          "--configfile",
+          "tests/WindupFeedbackReceipt/Layout/NuGet.Config",
+          "-v:q"
+        ]
+      },
+      "summary": [
+        "DISK_BUDGET_BYTES 16019831"
+      ]
+    },
+    "label-concise.log": {
+      "sha256": "933f841ebd2f711a7d5c658ad207e7d6da119c09657e02e42838d3fca2638672",
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 4.51,
+        "peak_group_rss_kib": 328592,
+        "peak_process_rss_kib": 198572,
+        "command": [
+          "python",
+          "tests/WindupFeedbackReceipt/budget_run.py",
+          "bash",
+          "-c",
+          "set -e; dotnet build tests/WindupFeedbackReceipt/Layout/Layout.csproj -c Debug -m:1 -p:UseSharedCompilation=false --configfile tests/WindupFeedbackReceipt/Layout/NuGet.Config -v:q; \"$GODOT_MONO\" --headless --path \"$PWD/tests/WindupFeedbackReceipt/Layout\""
+        ]
+      },
+      "summary": [
+        "{\"kind\":\"actual_header_label_and_theme_not_Main\",\"passed\":true,\"measurements\":[{\"width\":1280,\"outcome\":\"Protected\",\"text\":\"NEW \\u672C\\u6B21\\u672A\\u6253\\u65AD\\uFF08\\u84C4\\u529B\\u53D7\\u4FDD\\u62A4\\uFF09\",\"lines\":1,\"visible\":1,\"complete\":true,\"inside\":true,\"size\":[680,21]},{\"width\":1280,\"outcome\":\"Interrupted\",\"text\":\"NEW \\u672C\\u6B21\\u547D\\u4E2D\\u5DF2\\u6253\\u65AD\\u602A\\u7269\\u84C4\\u529B\",\"lines\":1,\"visible\":1,\"complete\":true,\"inside\":true,\"size\":[680,21]},{\"width\":1280,\"outcome\":\"cleared\",\"text\":\"\",\"lines\":1,\"visible\":1,\"complete\":true,\"inside\":true,\"size\":[680,21]},{\"width\":640,\"outcome\":\"Protected\",\"text\":\"NEW \\u672C\\u6B21\\u672A\\u6253\\u65AD\\uFF08\\u84C4\\u529B\\u53D7\\u4FDD\\u62A4\\uFF09\",\"lines\":1,\"visible\":1,\"complete\":true,\"inside\":true,\"size\":[328,21]},{\"width\":640,\"outcome\":\"Interrupted\",\"text\":\"NEW \\u672C\\u6B21\\u547D\\u4E2D\\u5DF2\\u6253\\u65AD\\u602A\\u7269\\u84C4\\u529B\",\"lines\":1,\"visible\":1,\"complete\":true,\"inside\":true,\"size\":[328,21]},{\"width\":640,\"outcome\":\"cleared\",\"text\":\"\",\"lines\":1,\"visible\":1,\"complete\":true,\"inside\":true,\"size\":[328,21]},{\"width\":360,\"outcome\":\"Protected\",\"text\":\"NEW \\u672C\\u6B21\\u672A\\u6253\\u65AD\\uFF08\\u84C4\\u529B\\u53D7\\u4FDD\\u62A4\\uFF09\",\"lines\":2,\"visible\":2,\"complete\":true,\"inside\":true,\"size\":[174,45]},{\"width\":360,\"outcome\":\"Interrupted\",\"text\":\"NEW \\u672C\\u6B21\\u547D\\u4E2D\\u5DF2\\u6253\\u65AD\\u602A\\u7269\\u84C4\\u529B\",\"lines\":2,\"visible\":2,\"complete\":true,\"inside\":true,\"size\":[174,45]},{\"width\":360,\"outcome\":\"cleared\",\"text\":\"\",\"lines\":1,\"visible\":1,\"complete\":true,\"inside\":true,\"size\":[174,21]}]}",
+        "DISK_BUDGET_BYTES 17159783"
+      ]
+    },
+    "label-layout.log": {
+      "sha256": "c581f8ec821ba70cfb16e8957ad3b74c834c22fbe7177d4a33dd2aff72f06346",
+      "guard": {
+        "exit": 2,
+        "bounded_failure": null,
+        "elapsed_seconds": 1.25,
+        "peak_group_rss_kib": 212540,
+        "peak_process_rss_kib": 203208,
+        "command": [
+          "python",
+          "tests/WindupFeedbackReceipt/budget_run.py",
+          "/workspace/scratch/82170c2f696a/cloud-toolchain-20261108/godot/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/82170c2f696a/npc-skill-slot-audit-publication-20261108/tests/WindupFeedbackReceipt/Layout"
+        ]
+      },
+      "summary": [
+        "{\"kind\":\"actual_header_label_and_theme_not_Main\",\"passed\":false,\"measurements\":[{\"width\":1280,\"outcome\":\"Protected\",\"text\":\"NEW \\u672C\\u6B21\\u672A\\u6253\\u65AD\\uFF1A\\u602A\\u7269\\u84C4\\u529B\\u53D7\\u4FDD\\u62A4\\uFF0C\\u4ECD\\u53EF\\u8EB2\\u907F\",\"lines\":1,\"visible\":1,\"complete\":true,\"inside\":true,\"size\":[680,21]},{\"width\":1280,\"outcome\":\"Interrupted\",\"text\":\"NEW \\u672C\\u6B21\\u547D\\u4E2D\\u5DF2\\u6253\\u65AD\\u602A\\u7269\\u84C4\\u529B\",\"lines\":1,\"visible\":1,\"complete\":true,\"inside\":true,\"size\":[680,21]},{\"width\":1280,\"outcome\":\"cleared\",\"text\":\"\",\"lines\":1,\"visible\":1,\"complete\":true,\"inside\":true,\"size\":[680,21]},{\"width\":640,\"outcome\":\"Protected\",\"text\":\"NEW \\u672C\\u6B21\\u672A\\u6253\\u65AD\\uFF1A\\u602A\\u7269\\u84C4\\u529B\\u53D7\\u4FDD\\u62A4\\uFF0C\\u4ECD\\u53EF\\u8EB2\\u907F\",\"lines\":2,\"visible\":2,\"complete\":true,\"inside\":true,\"size\":[328,45]},{\"width\":640,\"outcome\":\"Interrupted\",\"text\":\"NEW \\u672C\\u6B21\\u547D\\u4E2D\\u5DF2\\u6253\\u65AD\\u602A\\u7269\\u84C4\\u529B\",\"lines\":1,\"visible\":1,\"complete\":true,\"inside\":true,\"size\":[328,21]},{\"width\":640,\"outcome\":\"cleared\",\"text\":\"\",\"lines\":1,\"visible\":1,\"complete\":true,\"inside\":true,\"size\":[328,21]},{\"width\":360,\"outcome\":\"Protected\",\"text\":\"NEW \\u672C\\u6B21\\u672A\\u6253\\u65AD\\uFF1A\\u602A\\u7269\\u84C4\\u529B\\u53D7\\u4FDD\\u62A4\\uFF0C\\u4ECD\\u53EF\\u8EB2\\u907F\",\"lines\":3,\"visible\":2,\"complete\":false,\"inside\":true,\"size\":[174,45]},{\"width\":360,\"outcome\":\"Interrupted\",\"text\":\"NEW \\u672C\\u6B21\\u547D\\u4E2D\\u5DF2\\u6253\\u65AD\\u602A\\u7269\\u84C4\\u529B\",\"lines\":2,\"visible\":2,\"complete\":true,\"inside\":true,\"size\":[174,45]},{\"width\":360,\"outcome\":\"cleared\",\"text\":\"\",\"lines\":1,\"visible\":1,\"complete\":true,\"inside\":true,\"size\":[174,21]}]}",
+        "DISK_BUDGET_BYTES 17155933"
+      ]
+    },
+    "serve-configured.log": {
+      "sha256": "2c2467311cf257208d02ca2e5cdb9f1c11756f1e2af7beb9a60fd97154f560e4",
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 8.79,
+        "peak_group_rss_kib": 576756,
+        "peak_process_rss_kib": 416776,
+        "command": [
+          "python",
+          "tests/WindupFeedbackReceipt/budget_run.py",
+          "bash",
+          "-c",
+          "set -e; dotnet build tests/WindupFeedbackReceipt/WindupFeedbackReceipt.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/WindupFeedbackReceipt/NuGet.Config -v:q; dotnet tests/WindupFeedbackReceipt/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll serve"
+        ]
+      },
+      "summary": [
+        "{\"status\":\"PASS_ACTUAL_CONFIGURED_HOST_SOURCE_CLOSURE_NOT_STARTED\",\"checkedTypes\":489,\"checkedSignatures\":6891,\"assemblyMvid\":\"2850dab3-cc8c-4080-8b17-b51c0abd67fe\",\"hostStarted\":false,\"mapOpened\":false}",
+        "PASS 947 actual client state and wire receipt checks; no TCP or Godot process",
+        "PASS 4 actual cached old Shared wire compatibility checks; old DLL MVID 59f8ed93-39d8-44d1-9989-5465b930a3ef; no old server process",
+        "PASS 41 real Loopback TCP Serve negotiation checks; no TLS and no client Main",
+        "DISK_BUDGET_BYTES 15811920"
+      ]
+    },
+    "serve-standard.log": {
+      "sha256": "7c7e71de0862654270471708f267662ed4cd1fa895ec40ed3a3c68247eda0cdd",
+      "guard": {
+        "exit": 250,
+        "bounded_failure": null,
+        "elapsed_seconds": 8.53,
+        "peak_group_rss_kib": 572764,
+        "peak_process_rss_kib": 413092,
+        "command": [
+          "python",
+          "tests/WindupFeedbackReceipt/budget_run.py",
+          "bash",
+          "-c",
+          "set -e; dotnet build tests/WindupFeedbackReceipt/WindupFeedbackReceipt.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/WindupFeedbackReceipt/NuGet.Config -v:q; dotnet tests/WindupFeedbackReceipt/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll serve"
+        ]
+      },
+      "summary": [
+        "{\"status\":\"PASS_ACTUAL_CONFIGURED_HOST_SOURCE_CLOSURE_NOT_STARTED\",\"checkedTypes\":489,\"checkedSignatures\":6891,\"assemblyMvid\":\"7f17b06c-0af6-49e6-a61c-4508d75c9e08\",\"hostStarted\":false,\"mapOpened\":false}",
+        "PASS 947 actual client state and wire receipt checks; no TCP or Godot process",
+        "PASS 4 actual cached old Shared wire compatibility checks; old DLL MVID 59f8ed93-39d8-44d1-9989-5465b930a3ef; no old server process",
+        "Unhandled exception. System.Exception: actual authorized field join accepted: profile_or_access_rejected",
+        "DISK_BUDGET_BYTES 15232229"
+      ]
+    },
+    "serve.log": {
+      "sha256": "6ae79c0af04934382d360acecb5c8e050a3d4c7fde542bf613a532f812d61525",
+      "guard": {
+        "exit": 250,
+        "bounded_failure": null,
+        "elapsed_seconds": 8.55,
+        "peak_group_rss_kib": 579052,
+        "peak_process_rss_kib": 419404,
+        "command": [
+          "python",
+          "tests/WindupFeedbackReceipt/budget_run.py",
+          "bash",
+          "-c",
+          "set -e; dotnet build tests/WindupFeedbackReceipt/WindupFeedbackReceipt.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/WindupFeedbackReceipt/NuGet.Config -v:q; dotnet tests/WindupFeedbackReceipt/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll serve"
+        ]
+      },
+      "summary": [
+        "{\"status\":\"PASS_ACTUAL_CONFIGURED_HOST_SOURCE_CLOSURE_NOT_STARTED\",\"checkedTypes\":489,\"checkedSignatures\":6891,\"assemblyMvid\":\"aeaad535-e128-4a7d-9b24-e77fa5f8a6a6\",\"hostStarted\":false,\"mapOpened\":false}",
+        "PASS 947 actual client state and wire receipt checks; no TCP or Godot process",
+        "PASS 4 actual cached old Shared wire compatibility checks; old DLL MVID 59f8ed93-39d8-44d1-9989-5465b930a3ef; no old server process",
+        "Unhandled exception. System.IO.InvalidDataException: all31_exact_catalog_population_scope:catalogHistoricalId=b4b755eb287ccedc0b648549fd6ba04abad8878fa23351e1b2d42169fbec64a8;catalogContentIdentity=f2a6be522439eaef47282942b33af9a60fbde7a88bd8d4f85780c803835bbe52;populationHistoricalId=0cc8f13dd07f5bd1923fb9e1c5cc66f4f0c826708b14b8110aab26b4933f9816;populationContentIdentity=0cc8f13dd07f5bd1923fb9e1c5cc66f4f0c826708b14b8110aab26b4933f9816;mapIdsExpected=[1,2,3,4,5,7,8,9,12,14,22,25,27,29,33,34,35,36,37,38,39,41,67,71,86,93,105,107,134,168,170];mapIdsActual=[1,2,3,4,5,7,8,9,12,14,22,25,27,29,33,34,35,36,37,38,39,41,67,71,86,93,105,107,134];missingMapIds=[168,170];extraMapIds=[]",
+        "DISK_BUDGET_BYTES 15221730"
+      ]
+    },
+    "static-wiring.log": {
+      "sha256": "10733efe33a1c8661c540ae0ff425d10c1819a53b1e25b371e8645852b38abd7",
+      "guard": {
+        "exit": 0,
+        "bounded_failure": null,
+        "elapsed_seconds": 0.25,
+        "peak_group_rss_kib": 88,
+        "peak_process_rss_kib": 88,
+        "command": [
+          "python",
+          "tests/WindupFeedbackReceipt/budget_run.py",
+          "python",
+          "tests/WindupFeedbackReceipt/wiring.py"
+        ]
+      },
+      "summary": [
+        "{\"kind\": \"static_source_contract_NOT_positive_damage_TCP_or_Main\", \"checks\": 8, \"files\": {\"server-business/Online/FieldAi/NewConfiguredMapScopedFieldCombatSession.cs\": \"e7e4995972951837f8db091c9baacb5a2f5043e012510c0d456877b480289831\", \"server-business/Online/New_ConfiguredWorldHost.cs\": \"ff04d2f1c35524c3cc409f24ddec05d3aca93642ec86ce7d316ce9deae618dbf\", \"client/Business/New_ConfiguredWorldMain.cs\": \"85acd1f77eeb1c0464684e9ee94add23bd8bda5518c855813184f773767b3d57\", \"client/Business/New_ConfiguredWorldMain.PlayerHealth.cs\": \"c1bfe52f112469e70ed4fea6aa638c8d74602ec78005bcf871e90ace29c0c3fa\", \"client/Business/New_ConfiguredWorldMain.All31.cs\": \"ef9d5bb484c5a7f85866f4d40542f6efc133e9111970c43dc8b927c58cb556ff\", \"scripts/Start-ConfiguredWorld.ps1\": \"689478c03b8bc75fa69d8fdb5e46ca55b1620e28bda912418a652898c6c707c9\"}}",
+        "DISK_BUDGET_BYTES 17229422"
+      ]
+    }
+  },
+  "notRun": [
+    "positive-damage feedback through TCP",
+    "old server process",
+    "full Client build/Main",
+    "animation synchronization",
+    "PowerShell execution"
+  ],
+  "rawLogsPublished": false
+}

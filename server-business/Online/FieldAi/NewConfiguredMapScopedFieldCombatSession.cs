@@ -130,8 +130,8 @@ internal sealed class NewConfiguredMapScopedFieldCombatSession:INewConfiguredFie
    if(target is null||target.Generation!=r.Generation||target.TargetRevision!=r.TargetRevision)return Result("Rejected:life_revision");
    if(r.RuntimePoseRevision>target.PoseRevision||!WasRecentlyPublished(r.EntityId,r.Generation,r.TargetRevision,r.RuntimePoseRevision.Value))return Result("Rejected:runtime_pose_observation");
    // Persist the actual live owner before Core/journal validation; never fake or snap owner coordinates.
-   save.Commit(p);var outcome=ai!.PlayerAttack(new(r.RequestSequence,r.MapId,r.MapEpoch,r.WorldRevision,r.EntityId,r.Generation,r.TargetRevision),target.PoseRevision);
-   return Result(outcome.Code);
+   save.Commit(p);var outcome=ai!.PlayerAttack(new(r.RequestSequence,r.MapId,r.MapEpoch,r.WorldRevision,r.EntityId,r.Generation,r.TargetRevision),target.PoseRevision,out var feedback);
+   return Result(outcome.Code) with{WindupFeedback=feedback};
   }
  }
  // Called once each actual Host movement loop, even while the player's live pose differs from the saved root.

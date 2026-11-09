@@ -1,0 +1,14 @@
+{
+  "exit": 250,
+  "bounded_failure": null,
+  "elapsed_seconds": 8.55,
+  "peak_group_rss_kib": 579052,
+  "peak_process_rss_kib": 419404,
+  "command": [
+    "python",
+    "tests/WindupFeedbackReceipt/budget_run.py",
+    "bash",
+    "-c",
+    "set -e; dotnet build tests/WindupFeedbackReceipt/WindupFeedbackReceipt.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/WindupFeedbackReceipt/NuGet.Config -v:q; dotnet tests/WindupFeedbackReceipt/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll serve"
+  ]
+}

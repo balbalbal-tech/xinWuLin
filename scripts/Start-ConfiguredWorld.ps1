@@ -31,6 +31,7 @@ param(
     [string]$FieldAiPolicy = '',
     [string]$FieldAiConfiguration = '',
     [switch]$PlayerHealth,
+    [switch]$WindupFeedback,
     [string]$PlayerHealthConfiguration = '',
     [switch]$FieldProactive,
     [string]$FieldProactiveConfiguration = ''
@@ -253,6 +254,7 @@ if ($FieldAiV4) {
 }
 # Player health is a second explicit NEW opt-in; neither FieldAi nor NpcStatus implies it.
 $PlayerHealthServerArguments = @()
+if ($WindupFeedback -and (-not $FieldAiV4 -or -not $PlayerHealth)) { throw '-WindupFeedback requires explicit -FieldAiV4 and -PlayerHealth.' }
 $PlayerHealthClientArguments = @()
 if ($PSBoundParameters.ContainsKey('PlayerHealthConfiguration') -and -not $PlayerHealth) { throw '-PlayerHealthConfiguration requires explicit -PlayerHealth.' }
 if ($PlayerHealth) {
@@ -277,6 +279,11 @@ if ($PlayerHealth) {
     }
     $PlayerHealthServerArguments = @('--configured-world-player-health',$healthMode,'--configured-world-player-health-config',$PlayerHealthConfiguration)
     $PlayerHealthClientArguments = @('--configured-world-player-health',$healthMode)
+    if ($WindupFeedback) {
+        $timing = $healthConfig.PSObject.Properties['damageTiming']
+        if ($null -eq $timing -or $timing.Value -cne 'NEW-source-policy-windup-hit-interrupt-protect-next') { throw '-WindupFeedback requires the explicit hit-interrupt health configuration.' }
+        $PlayerHealthClientArguments += @('--configured-world-windup-feedback','NEW-field-windup-hit-feedback-v1')
+    }
 }
 # NEW server-only proactive rule. These PowerShell options work through the existing two BATs.
 $ProactiveServerArguments = @()

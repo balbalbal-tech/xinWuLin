@@ -108,8 +108,10 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
         return new(instanceId,mapId,mapEpoch,actual.Identity.EntityId,actual.Generation,actual.Revision,1,actual.Identity.X,actual.Identity.Z);
     }
     // Only a real successful Core call may record PlayerHit aggro. A serialized/fabricated AttackOutcome is never accepted.
-    internal AttackOutcome PlayerAttack(AttackIntent intent,long? expectedRuntimePoseRevision=null)
+    internal AttackOutcome PlayerAttack(AttackIntent intent,long? expectedRuntimePoseRevision=null)=>PlayerAttack(intent,expectedRuntimePoseRevision,out _);
+    internal AttackOutcome PlayerAttack(AttackIntent intent,long? expectedRuntimePoseRevision,out NewFieldWindupHitFeedback? feedback)
     {
+        feedback=null;
         lock(gate)
         {
             if(!Clock(out long now)||!TryOwner(true,out var frame)||!Synchronize())return new("Rejected:NEW_ai_owner_or_life");
@@ -129,7 +131,7 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
                 if(!Synchronize())return result;
                 if(interruptOnHit&&result.Damage>0&&slot.Target.Hp>0&&slot.Target.Generation==beforeTarget.Generation&&
                     ReferenceEquals(slot.Target.Identity,beforeTarget.Identity)&&beforeTarget.Hp-slot.Target.Hp==result.Damage&&Clock(out long hitAt))
-                    InterruptPendingWindup(slot,hitAt);
+                    feedback=InterruptPendingWindup(slot,hitAt);
                 if(retired)return result; // Core already committed; never revive retired AI or retry the hit.
                 if(slot.Target.Hp>0&&slot.Settings is not null){slot.LastHit=now;slot.AcquiredAt=now;slot.AggroSource=NewFieldAggroSource.PlayerHit;SetMode(slot,NewFieldAiMode.Chasing);}
             }
