@@ -1,0 +1,15 @@
+#!/bin/bash
+set -euo pipefail
+source /workspace/scratch/82170c2f696a/cloud-toolchain-20261108/env.sh
+export TMPDIR=/workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/tmp
+dotnet /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/runtime-r2-baseline/Runner.dll NullReferenceException | tee /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/r2-baseline.txt
+grep -F "B4B92B2B496009A88400868698FADD01B62EE744B414F9DDBC63634C8B5C9A4F" /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/r2-baseline.txt
+dotnet /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/runtime-r2-unfixed/Runner.dll MissingMethodException | tee /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/r2-unfixed.txt
+grep -F "DE8E521D57370E919BF3FB88865DA596AAB6EE80DFEAE9E07132AA064BF485CD" /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/r2-unfixed.txt
+dotnet /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/runtime-r2-fixed/Runner.dll NullReferenceException | tee /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/r2-fixed.txt
+grep -F "14280BFA790EE108EF4A0A72019F5DB1E8D0C7EBBA4D4473CB3ABC291ED94E6D" /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/r2-fixed.txt
+for name in ConfiguredMinimapFacing ConfiguredMinimapCoverage; do
+ dotnet build /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/fixed/source/tests/$name/$name.csproj -c Release -m:1 -p:UseSharedCompilation=false -v:minimal
+ dotnet /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/fixed/source/tests/$name/bin/Release/net8.0/$name.dll /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108
+done
+python3 -B /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/fixed/source/tests/ConfiguredMinimapFacing/check_binding.py

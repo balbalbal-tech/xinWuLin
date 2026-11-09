@@ -1,0 +1,37 @@
+{
+  "time": "2026-11-09T19:23:32.579601+00:00",
+  "base_main": "2a098be7655a9358df61632d344af6e8144840f6",
+  "merged_public_tip": "5692cac021a01959db6108d214ad08563c80b1d2",
+  "covered_parent": "39c1cc811bf759a58672c19814bb6d1ad32a256a",
+  "production": [
+    {
+      "source": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/candidate/client/Business/New_ConfiguredWorldMain.Minimap.cs",
+      "destination": "client/Business/New_ConfiguredWorldMain.Minimap.cs",
+      "candidate_sha256": "36f7ffa71c802aa498bad1a70c20b12cd35238e5d31a83fe8a535740862486b0",
+      "pre_merge_sha256": "394324a27e8c99b821459438a12abf5f43062a22163dd8e8ab04bd30893e4192",
+      "current_merged_sha256": "36f7ffa71c802aa498bad1a70c20b12cd35238e5d31a83fe8a535740862486b0"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/candidate/client/UI/ConfiguredMinimapFacing.cs",
+      "destination": "client/UI/ConfiguredMinimapFacing.cs",
+      "candidate_sha256": "f0f180c5ffea96ad5e62280d0e43c4dee95efaf2fb6e82e0b1840fa7c9722cd9",
+      "pre_merge_sha256": null,
+      "current_merged_sha256": "f0f180c5ffea96ad5e62280d0e43c4dee95efaf2fb6e82e0b1840fa7c9722cd9"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/candidate/client/UI/ConfiguredWorldMinimapProjection.cs",
+      "destination": "client/UI/ConfiguredWorldMinimapProjection.cs",
+      "candidate_sha256": "18a319e63276d0fccaa334ccd281a6b83fb87ac1da7ed39e751532895c5410cb",
+      "pre_merge_sha256": null,
+      "current_merged_sha256": "18a319e63276d0fccaa334ccd281a6b83fb87ac1da7ed39e751532895c5410cb"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/candidate/client/UI/ConfiguredWorldMinimapView.cs",
+      "destination": "client/UI/ConfiguredWorldMinimapView.cs",
+      "candidate_sha256": "1fa2e80b244146de5c4e608a0e2e7f0bae1b4ee5884baae5651d145974023795",
+      "pre_merge_sha256": "92372e39a27b597f6b3340f62f3fd6dbc8ceb6bb4b8b478da7ead641d8932a85",
+      "current_merged_sha256": "1fa2e80b244146de5c4e608a0e2e7f0bae1b4ee5884baae5651d145974023795"
+    }
+  ],
+  "scope": "Actual public merge preserves24 original paths/history; only extra production delta is explicit old5param Present overload forwarding null to nonoptional6param. All4 final production files equal validated candidate. Existing4018/6401/8 component and same-old-caller ABI evidence retained, not a new runtime or native Main validation."
+}

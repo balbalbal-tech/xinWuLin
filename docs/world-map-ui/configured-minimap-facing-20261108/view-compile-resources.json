@@ -1,0 +1,16 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.01,
+  "peak_group_rss_kib": 330380,
+  "peak_process_rss_kib": 182908,
+  "command": [
+    "dotnet",
+    "build",
+    "tests/ConfiguredMinimapCoverage/ViewCompile/ViewCompile.csproj",
+    "-m:1",
+    "/p:BuildInParallel=false",
+    "/p:UseSharedCompilation=false",
+    "-v:minimal"
+  ]
+}

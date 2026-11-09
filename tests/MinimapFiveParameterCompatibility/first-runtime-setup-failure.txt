@@ -1,0 +1,54 @@
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/baseline/View.csproj (in 6.92 sec).
+  View -> /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/baseline/.godot/mono/temp/bin/Release/MinimapCompatibility.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:11.19
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/unfixed/View.csproj (in 350 ms).
+  View -> /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/unfixed/.godot/mono/temp/bin/Release/MinimapCompatibility.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.68
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/fixed/View.csproj (in 324 ms).
+  View -> /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/fixed/.godot/mono/temp/bin/Release/MinimapCompatibility.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.64
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/caller/Caller.csproj (in 77 ms).
+  Caller -> /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/caller/bin/Release/net8.0/OldCaller.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.66
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/runner/Runner.csproj (in 101 ms).
+  Runner -> /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/runner/bin/Release/net8.0/Runner.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.68
+VIEW /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/runner/bin/Release/net8.0/MinimapCompatibility.dll d9eed56b-ba79-4a80-851c-9fa13b0890a0 B4B92B2B496009A88400868698FADD01B62EE744B414F9DDBC63634C8B5C9A4F
+System.NullReferenceException
+PASS SAME_OLD_CALLER NullReferenceException
+VIEW /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/runner/bin/Release/net8.0/MinimapCompatibility.dll d9eed56b-ba79-4a80-851c-9fa13b0890a0 B4B92B2B496009A88400868698FADD01B62EE744B414F9DDBC63634C8B5C9A4F
+System.NullReferenceException
+Unhandled exception. System.NullReferenceException: Object reference not set to an instance of an object.
+   at OldCaller.Run() in /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/caller/OldCaller.cs:line 1
+   at Program.Main(String[] args) in /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/runner/Program.cs:line 1
+/workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/execute.sh: line 10:   268 Aborted                 dotnet /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/runtime-$mode/Runner.dll "$expect"

@@ -1,0 +1,12 @@
+--- a/client/UI/ConfiguredWorldMinimapView.cs
++++ b/client/UI/ConfiguredWorldMinimapView.cs
+@@ -48,7 +48,8 @@
+         catch(Exception e)when(e is IOException or InvalidDataException or UnauthorizedAccessException or ArgumentException)
+         {RetireOwner();}
+     }
+-    public void Present(uint map,long epoch,ulong actor,double x,double z,float? renderedYaw=null)
++    public void Present(uint map,long epoch,ulong actor,double x,double z) => Present(map,epoch,actor,x,z,null);
++    public void Present(uint map,long epoch,ulong actor,double x,double z,float? renderedYaw)
+     {
+         if(owner is not{} current||current!=(map,epoch,actor))return;
+         Visible=false;

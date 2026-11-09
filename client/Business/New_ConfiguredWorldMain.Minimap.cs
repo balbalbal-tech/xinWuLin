@@ -18,6 +18,6 @@ public partial class NewConfiguredWorldMain
             mapFacingMountedMap!=p.ClientMapId||hero is null||!GodotObject.IsInstanceValid(hero)||
             hero.IsQueuedForDeletion()||!hero.IsInsideTree()||world is null||!GodotObject.IsInstanceValid(world)||
             world.IsQueuedForDeletion()||!world.IsInsideTree()||!world.IsAncestorOf(hero))return;
-        explorerMinimap.Present(p.ClientMapId,p.MapEpoch,hero.GetInstanceId(),hero.Position.X,-hero.Position.Z);
+        explorerMinimap.Present(p.ClientMapId,p.MapEpoch,hero.GetInstanceId(),hero.Position.X,-hero.Position.Z,hero.DisplayHeadingRadians);
     }
 }

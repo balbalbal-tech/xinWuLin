@@ -1,0 +1,41 @@
+VIEW /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/runtime-r2-baseline/MinimapCompatibility.dll d9eed56b-ba79-4a80-851c-9fa13b0890a0 B4B92B2B496009A88400868698FADD01B62EE744B414F9DDBC63634C8B5C9A4F
+System.NullReferenceException
+PASS SAME_OLD_CALLER NullReferenceException
+VIEW /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/runtime-r2-baseline/MinimapCompatibility.dll d9eed56b-ba79-4a80-851c-9fa13b0890a0 B4B92B2B496009A88400868698FADD01B62EE744B414F9DDBC63634C8B5C9A4F
+VIEW /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/runtime-r2-unfixed/MinimapCompatibility.dll eb4eeaa7-6eda-48a9-9131-8c8753df0f8b DE8E521D57370E919BF3FB88865DA596AAB6EE80DFEAE9E07132AA064BF485CD
+System.MissingMethodException
+PASS SAME_OLD_CALLER MissingMethodException
+VIEW /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/runtime-r2-unfixed/MinimapCompatibility.dll eb4eeaa7-6eda-48a9-9131-8c8753df0f8b DE8E521D57370E919BF3FB88865DA596AAB6EE80DFEAE9E07132AA064BF485CD
+VIEW /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/runtime-r2-fixed/MinimapCompatibility.dll 62b84bc4-b231-4710-a1d2-5786caeb35ea 14280BFA790EE108EF4A0A72019F5DB1E8D0C7EBBA4D4473CB3ABC291ED94E6D
+System.NullReferenceException
+PASS SAME_OLD_CALLER NullReferenceException
+VIEW /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/runtime-r2-fixed/MinimapCompatibility.dll 62b84bc4-b231-4710-a1d2-5786caeb35ea 14280BFA790EE108EF4A0A72019F5DB1E8D0C7EBBA4D4473CB3ABC291ED94E6D
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/fixed/source/tests/ConfiguredMinimapFacing/ConfiguredMinimapFacing.csproj (in 68 ms).
+  ConfiguredMinimapFacing -> /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/fixed/source/tests/ConfiguredMinimapFacing/bin/Release/net8.0/ConfiguredMinimapFacing.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.81
+PASS TOTAL 4018 CONFIGURED_MINIMAP_FACING; pure display projection only
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/fixed/source/tests/ConfiguredMinimapCoverage/ConfiguredMinimapCoverage.csproj (in 77 ms).
+  ConfiguredMinimapCoverage -> /workspace/scratch/82170c2f696a/main-integration-validation-20261109/minimap-facing-abi/fixed/source/tests/ConfiguredMinimapCoverage/bin/Release/net8.0/ConfiguredMinimapCoverage.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.15
+PASS TOTAL 6401 CONFIGURED_MINIMAP_COVERAGE; 173 calibrated maps; 35 materialized source images; no engine or movement
+PASS STATIC: actual actor heading source
+PASS STATIC: no inferred velocity or target heading
+PASS STATIC: existing actor/map/epoch ownership
+PASS STATIC: unknown projected heading hides indicator
+PASS STATIC: owner retirement hides indicator
+PASS STATIC: indicator inherits clipped marker
+PASS STATIC: no new input action
+PASS STATIC: existing main visibility fences
+PASS TOTAL 8 MINIMAP_FACING_BINDING; no Godot run

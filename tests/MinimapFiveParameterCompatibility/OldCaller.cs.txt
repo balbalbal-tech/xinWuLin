@@ -1,0 +1,1 @@
+using System.Runtime.CompilerServices;using Jianxia2.Client.UI; public static class OldCaller {[MethodImpl(MethodImplOptions.NoInlining)] public static void Run(){ConfiguredWorldMinimapView value=null!;value.Present(1,2,3,4,5);}}
