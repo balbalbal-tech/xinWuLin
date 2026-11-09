@@ -4,6 +4,18 @@
   "scope": "Fixed Git blobs and ancestry only; no historical tests rerun",
   "sources": [
     {
+      "commit": "551cfcf54a88b536a2fa2f6a7b2dd35be9e2f1d6",
+      "path": "docs/qa/queued-session-coordinator-20261109/README.md",
+      "sha256": "8ba433ec4fd757610203f44484b9dc21ad350a91d8f63c6a63df13e491320dca",
+      "not_ancestor_of_main": true
+    },
+    {
+      "commit": "93227dc698a219fe022f92ebae79b807e60afba5",
+      "path": "tests/ActorViewThinBaseline/README.md",
+      "sha256": "8e84ef43a468a73396950e870346f9517295867f7480ab5ed0d289bf8f1d7733",
+      "not_ancestor_of_main": true
+    },
+    {
       "commit": "95faaca32cfc71dbc6ab4458315bcac1393d1797",
       "path": "docs/proactive-hit-interrupt-20261109/README.md",
       "sha256": "06bdf16fa3383c81d1fb8cb76f82b799a6b85e722f7e175cf53d8b85b5f98775",

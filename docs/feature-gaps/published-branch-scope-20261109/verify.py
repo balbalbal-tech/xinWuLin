@@ -1,6 +1,8 @@
 import subprocess,json,hashlib,pathlib
 base='b40e2c87871573553ad2340f415fc12a3b67d7a2'
 rows=[
+('551cfcf54a88b536a2fa2f6a7b2dd35be9e2f1d6','docs/qa/queued-session-coordinator-20261109/README.md',['Final73 checks','six real loopback TLS','fixed-character/map/epoch','no default Host dispatch']),
+('93227dc698a219fe022f92ebae79b807e60afba5','tests/ActorViewThinBaseline/README.md',['249 actual','46 ActorView','130/130/126/126/126','NOT Main','no stubs']),
 ('95faaca32cfc71dbc6ab4458315bcac1393d1797','docs/proactive-hit-interrupt-20261109/README.md',['53 actual Loopback TCP','12 actual','eight extra','not executed','not recovered GS AI']),
 ('40284c7ef40abac477f6079e608001d2096bb5d2','docs/qa/dialogue-dismiss-owner-native-20261109/README.md',['17 actual Godot','controlled exchange','no main client entry','Conversation identity']),
 ('0c71daa8cb77492d48bc771fbcff20de4c5c4b55','docs/attack-selection-cancel-20261109/README.md',['1,076','129 additional','static input/renderer','no TCP scenario was rerun']),
