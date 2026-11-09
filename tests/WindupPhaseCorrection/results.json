@@ -1,0 +1,44 @@
+{
+  "base": "22cfdbe84c4be2570eda8427f77fd3d0c9387437",
+  "production_and_test_sha256": {
+    "client/World/ActorView.NewFieldWindupPresentation.cs": "efc602e9c985058ea87a26373385d7eb254d1dedc658e7d2d715a95b5953073d",
+    "tests/ActorViewThinBaseline/WindupProbe.cs": "858e56a1543d5364c5305adb0aa6158461fb53521073d8a4b8384adfa2c3b1c9",
+    "tests/ActorViewThinBaseline/source-pins.json": "7bb74057314a14c025a218730b239ccfa233d43f50008382e63f179457f28f87"
+  },
+  "logs": {
+    "actor-01.log": "7c0b0f06091153459181d0eea73f2a2a6992ac5b308283eea107826ec8776dd5",
+    "actor-02.log": "92073fa1519f37ba08a5698e294db1fb234b482e547a17ffef67f84e783428df"
+  },
+  "final_guard": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 8.04,
+    "peak_group_rss_kib": 628200,
+    "peak_process_rss_kib": 478780,
+    "command": [
+      "bash",
+      "tests/WindupPhaseCorrection/run.sh"
+    ]
+  },
+  "actual_actor_checks": 41,
+  "new_checks": 8,
+  "growth_before_final_metadata_bytes": 4394,
+  "scope": "Actual ActorView / AnimationPlayer; not Main, TCP or full Client",
+  "model_donors_unchanged": {
+    "/workspace/scratch/82170c2f696a/npc-skill-slot-audit-publication-20261108/client/assets/characters/manifest.json": "3d924f93fe26061c061cd96fe5d41f19c6d6d333d3b9860154e76943a8df058a",
+    "/workspace/scratch/82170c2f696a/npc-skill-slot-audit-publication-20261108/client/assets/characters/monster_10001.bin": "aab3139890675e133d9fa625d5950c4492fa6d6523462e4401b84e2d431ea64e",
+    "/workspace/scratch/82170c2f696a/npc-skill-slot-audit-publication-20261108/client/assets/characters/monster_10001.gltf": "a799441ed061f973b86a2d0f72f9cce736b118b49051ea40cb793e66c572cf9b",
+    "/workspace/scratch/82170c2f696a/npc-skill-slot-audit-publication-20261108/client/assets/characters/monster_10019.bin": "fec2d1b1dc74b65c18bfef135df4f671977016364d0e26f8419f03623a326820",
+    "/workspace/scratch/82170c2f696a/npc-skill-slot-audit-publication-20261108/client/assets/characters/monster_10019.gltf": "17332bbdc53ca9d41051d3a4e59034c0b2d017fbf43eed19b361d822e8121fac",
+    "/workspace/scratch/82170c2f696a/npc-skill-slot-audit-publication-20261108/client/assets/characters/textures/071819809122d16a.png": "071819809122d16adbe6aa48a1b02b55ef7e72150247f109357d4242c931723a",
+    "/workspace/scratch/82170c2f696a/npc-skill-slot-audit-publication-20261108/client/assets/characters/textures/83b5327cebe5817c.png": "83b5327cebe5817cd96448e6908dbc015a4fd55f40b5c3ff18553704c850db36",
+    "/workspace/scratch/82170c2f696a/npc-skill-slot-audit-publication-20261108/client/assets/characters/textures/8de1104bbce1fa20.png": "8de1104bbce1fa202606689d72fd4b7acfe83360cce5fb02079094b98481d7c8"
+  },
+  "actor_output_sha256": {
+    "tests/ActorViewThinBaseline/.godot/mono/temp/bin/Release/GodotSharp.dll": "2142e62894176d7340f50581f8b2fe84e36ae64e1a85f1b2bd7737a7e8a5c8ba",
+    "tests/ActorViewThinBaseline/.godot/mono/temp/bin/Release/ActorViewThinBaseline.deps.json": "a1fd3024e7241b802b231ff66c085949980664f51957f204a0c2ffab32dbfac6",
+    "tests/ActorViewThinBaseline/.godot/mono/temp/bin/Release/ActorViewThinBaseline.runtimeconfig.json": "4b4546da4fd9175f86782c08db3492baf602ca67a2a6afe53e20a0d47222ab4f",
+    "tests/ActorViewThinBaseline/.godot/mono/temp/bin/Release/ActorViewThinBaseline.dll": "42d3764c0b6227b6cba0b1739e10fd75c9912e55a08cff665f5d8bc8c2511eea",
+    "tests/ActorViewThinBaseline/.godot/mono/temp/bin/Release/ActorViewThinBaseline.pdb": "cc4db3be461381a2de6c2099068f37806ea6e1ac578aacf81821c300e88ddc9b"
+  }
+}

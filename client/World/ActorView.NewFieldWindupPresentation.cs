@@ -37,7 +37,17 @@ public partial class ActorView
   if(fact is null){CancelNewFieldAiV4Presentation();return;}NewFieldWindupPresentation.Validate(fact);
   if(w.Scope!=scope||w.PlayerLife!=playerLife||fact.PlayerLife!=playerLife||fact.EntityId!=EntityId||fact.Generation!=w.Generation||fact.IntentId!=w.IntentId||fact.StartCueSequence!=w.Cue||fact.ElapsedMilliseconds+fact.RemainingMilliseconds!=w.Duration||!double.IsFinite(now)||now<_windupTime||now>=w.Deadline){CancelNewFieldAiV4Presentation();return;}
   // Use the earlier bound only. Network jitter or a malformed newer duration cannot extend life.
-  _windupVisual=w with{Deadline=Math.Min(w.Deadline,now+fact.RemainingMilliseconds),TargetRevision=fact.TargetRevision,PoseRevision=fact.PoseRevision};_windupNeedsFresh=WindupReceiptPlaying();AdvanceNewFieldWindupPresentation(scope,playerLife,now);
+  double deadline=Math.Min(w.Deadline,now+fact.RemainingMilliseconds);
+  _windupVisual=w with{Deadline=deadline,TargetRevision=fact.TargetRevision,PoseRevision=fact.PoseRevision};_windupNeedsFresh=WindupReceiptPlaying();AdvanceNewFieldWindupPresentation(scope,playerLife,now);
+  // Only a newly tightened authoritative bound corrects an already playing clip.
+  // Normal frame processing and duplicate snapshots never seek; never rewind a clip
+  // that AnimationPlayer has already advanced, or steal a hurt/training owner.
+  if(deadline<w.Deadline&&_windupVisual is{} current&&!_windupNeedsFresh&&!WindupReceiptPlaying()&&_fieldV4Scope==scope&&_fieldV4Generation==current.Generation&&_fieldV4TargetRevision==current.TargetRevision&&_fieldV4PoseRevision==current.PoseRevision&&_overheadHealth?.State is{} hp&&hp.Generation==current.Generation&&hp.Revision==current.TargetRevision&&hp.Hp>0&&_anim is not null&&_anim.CurrentAnimation==current.Clip&&_anim.IsPlaying())
+  {
+   var animation=_anim.GetAnimation(current.Clip);
+   double phase=animation.Length*Math.Clamp(1-(current.Deadline-now)/current.Duration,0,1);
+   if(phase>_anim.CurrentAnimationPosition)_anim.Seek(phase,true);
+  }
  }
  internal void AdvanceNewFieldWindupPresentation(NewFieldMapScopedScope scope,long playerLife,double now)
  {

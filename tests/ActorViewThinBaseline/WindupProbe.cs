@@ -38,6 +38,20 @@ static class WindupProbe
   Check(!actor.PlayNewFieldWindupStart(scope,1,cue,fact,3801,Vector3.One),"same consumed cue cannot replay");
   Check(actor.ApplyNewFieldAiV4Pose(scope,source,row,pose,Vector3.Zero),"current pose before new life boundary");cue=cue with{Sequence=4};fact=fact with{IntentId=4,StartCueSequence=4};Check(actor.PlayNewFieldWindupStart(scope,1,cue,fact,4000,Vector3.One),"new exact cue after refused older sequence");actor.AdvanceNewFieldWindupPresentation(scope,2,4001);Check(player.CurrentAnimation!=attack||!player.IsPlaying(),"player life change retires real playback");actor.AcceptNewFieldWindupPresentation(scope,1,fact,4002);Check(player.CurrentAnimation!=attack||!player.IsPlaying(),"late previous player life cannot restore");
   Check(actor.ApplyNewFieldAiV4Pose(scope,source,row,pose,Vector3.Zero),"current pose before malformed duration");cue=cue with{Sequence=5};fact=fact with{IntentId=5,StartCueSequence=5};Check(actor.PlayNewFieldWindupStart(scope,1,cue,fact,5000,Vector3.One),"new exact fifth cue");actor.AcceptNewFieldWindupPresentation(scope,1,fact with{RemainingMilliseconds=2100},5001);Check(player.CurrentAnimation!=attack||!player.IsPlaying(),"changed intent duration cannot extend animation");
+  Check(actor.ApplyNewFieldAiV4Pose(scope,source,row,pose,Vector3.Zero),"phase correction current pose");cue=cue with{Sequence=6};fact=fact with{IntentId=6,StartCueSequence=6};Check(actor.PlayNewFieldWindupStart(scope,1,cue,fact,6000,Vector3.One),"phase correction exact start");
+  player.Advance(.05);double before=player.CurrentAnimationPosition;
+  actor.AcceptNewFieldWindupPresentation(scope,1,fact with{ElapsedMilliseconds=800,RemainingMilliseconds=1200},6100);
+  Check(player.CurrentAnimationPosition>=attackLength*.399&&player.CurrentAnimationPosition>before,"earlier same-intent deadline advances real clip phase");
+  double corrected=player.CurrentAnimationPosition;actor.AdvanceNewFieldWindupPresentation(scope,1,6110);
+  Check(player.CurrentAnimationPosition==corrected,"normal Tick does not add Seek or double advance");
+  actor.AcceptNewFieldWindupPresentation(scope,1,fact with{ElapsedMilliseconds=810,RemainingMilliseconds=1190},6110);
+  Check(player.CurrentAnimationPosition==corrected,"equal deadline snapshot does not repeatedly Seek");
+  player.Seek(attackLength*.8,true);double ahead=player.CurrentAnimationPosition;
+  actor.AcceptNewFieldWindupPresentation(scope,1,fact with{ElapsedMilliseconds=1000,RemainingMilliseconds=1000},6200);
+  Check(player.CurrentAnimationPosition==ahead,"tightened deadline cannot rewind already advanced clip");
+  actor.AcceptNewFieldWindupPresentation(scope,1,fact with{ElapsedMilliseconds=100,RemainingMilliseconds=1900},6210);
+  Check(player.CurrentAnimationPosition==ahead,"late longer remaining cannot rewind or extend bound");
+  actor.AdvanceNewFieldWindupPresentation(scope,1,7200);Check(player.CurrentAnimation!=attack||!player.IsPlaying(),"tightest deadline still retires clip");
   actor.QueueFree();GD.Print("PASS_WINDUP_ACTOR "+checks+" actual model/HP/pose/AnimationPlayer, DTO fixture not TCP/Main; 2000ms resume and 500ms expiry");
  }
 }
