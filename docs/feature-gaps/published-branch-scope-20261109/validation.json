@@ -4,6 +4,18 @@
   "scope": "Fixed Git blobs and ancestry only; no historical tests rerun",
   "sources": [
     {
+      "commit": "0ae2ca57973a2e3366f082e0fffd84662cf0b449",
+      "path": "tests/WorldMapCoordinateBoundaryNative/README.md",
+      "sha256": "8686727f59ed2a235cb21d4652fd2101b8d599e27afc553b11060187b4d7bf89",
+      "not_ancestor_of_main": true
+    },
+    {
+      "commit": "2c97a14c3d77dc68985fdf5990df8f2637d593fb",
+      "path": "tests/CombatTestNpc/EQUIPMENT_BAG_PERSISTENCE.md",
+      "sha256": "f740b2d2e76495e52c9ecdea6be4e60f790a4749959752297d74440689c0dd80",
+      "not_ancestor_of_main": true
+    },
+    {
       "commit": "710af630ef354a3cf90cfd9ee37242e4e6072072",
       "path": "docs/ordinary-nearest-attack-20261109/README.md",
       "sha256": "189c8d71166831f5149b07fab039b3dc04f049f6be145020820a4c336801483f",

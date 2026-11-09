@@ -1,6 +1,8 @@
 import subprocess,json,hashlib,pathlib
 base='b40e2c87871573553ad2340f415fc12a3b67d7a2'
 rows=[
+('0ae2ca57973a2e3366f082e0fffd84662cf0b449','tests/WorldMapCoordinateBoundaryNative/README.md',['21 source files','PE/PDB','84 checks passed','not Main']),
+('2c97a14c3d77dc68985fdf5990df8f2637d593fb','tests/CombatTestNpc/EQUIPMENT_BAG_PERSISTENCE.md',['465 assertions','86 authentic','capacity was NOT run','does not validate TCP']),
 ('710af630ef354a3cf90cfd9ee37242e4e6072072','docs/ordinary-nearest-attack-20261109/README.md',['72','No full Client']),
 ('6bd2c643ffd129f141282c73828f7c845f9f2fbf','tests/CombinedBagExpiryText/evidence/cancel-faults/complete.txt',['PASS 71','synthetic FrameCodec peer']),
 ('6bd2c643ffd129f141282c73828f7c845f9f2fbf','shared/New_CombinedEquipmentProtocol.cs',['schema16','NEW-combined-owned-claim-movement-v2']),
@@ -16,4 +18,4 @@ for c,p,need in rows:
 assert subprocess.check_output(['git','rev-parse','04dcee46a^'],text=True).strip()=='cbef6ded540fee3389c7535366e840a1d311444d'
 result=dict(status='PASS',main=base,scope='Fixed Git blobs and ancestry only; no historical tests rerun',sources=out)
 pathlib.Path(__file__).with_name('validation.json').write_text(json.dumps(result,indent=2)+'\n')
-print('PASS: six fixed source/evidence blobs; four branches outside main; exact old UI parent')
+print('PASS: eight fixed source/evidence blobs; six commits outside main; exact old UI parent')
