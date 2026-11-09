@@ -1,0 +1,57 @@
+{
+  "sourceLinkedAssertions": 72,
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "staticResults": [
+    {
+      "kind": "static_not_online",
+      "passed": true,
+      "checks": {
+        "same_existing_server_range": true,
+        "old_click_only_constant_factored": true,
+        "explicit_q_only": true,
+        "modifiers_focus_rejected": true,
+        "owner_ready_movement_gates": true,
+        "per_target_current_health_pose_geometry": true,
+        "no_new_loop": true,
+        "existing_single_attack_dispatch": true,
+        "handler_before_unchanged_one": true,
+        "modal_and_death_gate_in_shared_admission": true
+      },
+      "sha256": {
+        "client/Business/New_ConfiguredWorldMain.NearestAttack.cs": "524104c6c921fffe24e19ced9baf04207d0f2d69126d6ae9f97efca69c6acfea",
+        "client/Business/New_ConfiguredNearestAttack.cs": "c5bc835066528e7549ab2fecad14e3844d2fec57f158c5d8ff5b5f4645db3986",
+        "client/Business/New_ConfiguredWorldMain.cs": "13752482cc70c868fcbd451e2b89c0c0f7b4137077b834417503d38a120433b9",
+        "client/Business/New_ConfiguredWorldMain.BasicAttack.cs": "0c2fe31cc662353eee2a14997911be0b5a1052f65ea49e1c975dbbde1e686a97",
+        "client/Business/New_ConfiguredWorldMain.ClickAttack.cs": "2c2054ade78905cff78bcce0f7233e1dc278e1f976b5743e2b6647559e37ff01",
+        "client/Business/New_ConfiguredWorldMain.GuideDestination.cs": "ba9fb8f2dd8f4ad10f4ce5e255096e246d19908c7081645c2e109e2f67329b78",
+        "server-business/All31Combat/core/Contracts.cs": "5090cf253577f69fefbdd7e3df16999814203432113db4104f4377458fdc5e93"
+      }
+    },
+    {
+      "kind": "static_tooltip_and_production_contract_not_ui_runtime",
+      "baseline": "5f3100d4671c51baf77ef8ddb5b7acac71a180d7",
+      "passed": true,
+      "checks": {
+        "target_text_reads_current_published_row": true,
+        "target_text_keeps_selection_gate": true,
+        "target_text_refreshes_every_process": true,
+        "only_documented_text_and_three_layout_properties_changed": true,
+        "neutral_title_not_invented_equipment_state": true,
+        "tooltip_bound_to_existing_button": true,
+        "existing_dispatch_retained": true,
+        "capture_calls_actual_source_formula": true,
+        "source_formula_keeps_new_input_boundary": true,
+        "source_formula_uses_recovered_resolver": true,
+        "no_learned_or_equipped_skill_wire": true
+      },
+      "fileSha256": "0c2fe31cc662353eee2a14997911be0b5a1052f65ea49e1c975dbbde1e686a97"
+    }
+  ],
+  "diskBefore": 2448310272,
+  "diskAfter": 2447941632,
+  "fullClientBuild": false,
+  "liveGodotInputTest": false,
+  "serverOrSharedChanges": false,
+  "diskGrowth": 368640
+}

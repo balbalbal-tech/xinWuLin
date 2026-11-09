@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "bounded_failure": null,
+  "elapsed_seconds": 3.01,
+  "peak_group_rss_kib": 303620,
+  "peak_process_rss_kib": 155164,
+  "command": [
+    "bash",
+    "-c",
+    "set -e; dotnet build tests/ConfiguredNearestAttack/Nearest.csproj -m:1 -p:UseSharedCompilation=false -v:q; dotnet tests/ConfiguredNearestAttack/bin/Debug/net8.0/Nearest.dll; python tests/ConfiguredNearestAttack/check.py; python tests/ConfiguredBasicAttackTooltip/check.py"
+  ]
+}

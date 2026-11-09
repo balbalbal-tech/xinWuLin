@@ -415,6 +415,7 @@ public partial class NewConfiguredWorldMain:Node
         if(worldMap.IsOpen){if(input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape}){worldMap.Close();GetViewport().SetInputAsHandled();}return;}
         if(input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape}&&NewConfiguredPortalFeedback.CanCancelIntent(pendingPortal is not null,travelSent))
         {pendingPortal=null;queuedMove=null;presentation.RefreshPortalFeedback(null,false);status.Text="已取消传送意图；已发送的步行仍由服务器处理，不会自动传送";GetViewport().SetInputAsHandled();return;}
+        if(HandleNearestBasicAttackShortcut(input))return;
         if(HandleBasicAttackShortcut(input))return;
         if(input is not InputEventMouseButton{Pressed:true,ButtonIndex:MouseButton.Left} click)return;
         if(presentation.TryPickPortal(camera,click.Position,out var key))
