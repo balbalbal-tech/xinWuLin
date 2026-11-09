@@ -16,3 +16,9 @@ small and long health labels, and cleared selection text. It emits measured cont
 booleans rather than equating successful execution with a layout pass. It uses the
 real production theme and exact extracted constructor, but does not instantiate Main
 or perform network, gameplay or pixel acceptance.
+
+The current probe also checks long→short→cleared on one retained control at width360.
+Every measurement records panel containment, complete text and visible/total line
+counts. It exits2 if any containment/completeness check fails. Initial evidence used
+a measurement-only probe; preserve its recorded failures and original method hashes.
+Current preparation writes inputs-current.json rather than overwriting inputs.json.

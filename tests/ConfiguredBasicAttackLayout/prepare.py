@@ -16,4 +16,4 @@ if target.exists():assert os.path.samefile(font,target)
 else:os.link(font,target)
 assert os.path.samefile(font,target)
 paths=['client/UI/Ui.cs','client/UI/SourceFonts.cs','client/UI/SourceIcons.cs','client/World/AssetFile.cs','client/Business/New_ConfiguredBasicAttackTargetText.cs','client/Business/New_ConfiguredWorldMain.BasicAttack.cs','shared/New_ConfiguredAll31CombatProtocol.cs']
-(repo/'docs/ordinary-basic-attack-layout-20261109/inputs.json').write_text(json.dumps({'sourceSha256':{p:hashlib.sha256((repo/p).read_bytes()).hexdigest() for p in paths},'methodSha256':hashlib.sha256(method.encode()).hexdigest(),'fontSha256':hashlib.sha256(font.read_bytes()).hexdigest(),'fontReadOnlyHardlink':True,'notMainOrHost':True},indent=2)+'\n')
+(repo/'docs/ordinary-basic-attack-layout-20261109/inputs-current.json').write_text(json.dumps({'sourceSha256':{p:hashlib.sha256((repo/p).read_bytes()).hexdigest() for p in paths},'methodSha256':hashlib.sha256(method.encode()).hexdigest(),'fontSha256':hashlib.sha256(font.read_bytes()).hexdigest(),'fontReadOnlyHardlink':True,'notMainOrHost':True},indent=2)+'\n')

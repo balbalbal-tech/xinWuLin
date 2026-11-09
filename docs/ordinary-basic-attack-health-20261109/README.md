@@ -26,3 +26,10 @@ original skill system or a claim that monster AI is fully integrated.
 Publication is held locally pending the coordinator's review of seven pre-existing
 unpublished ancestors. No alternative history or destination is used to bypass that
 review. Frozen source components and previously denied AI publication remain untouched.
+
+
+Follow-up: actual-theme/extracted-control layout testing found and corrected overflow
+using three layout properties. See ../ordinary-basic-attack-layout-20261109/README.md
+for15 passed measurements and all retained failures. This does not add full Main or
+online acceptance. The original eight-commit endpoint was approved and pushed at
+fb8eb6698; later layout evidence/fixes were held local outside that exact endpoint.

@@ -13,10 +13,10 @@ public partial class NewConfiguredWorldMain
     private NewAll31ClientScope? BasicAttackOwner=>all31Scope is{} owner&&position is{} current&&owner.ConnectionGeneration==generation&&owner.MapId==current.ClientMapId&&owner.MapEpoch==current.MapEpoch?owner:null;
     private void CreateBasicAttackBar(CanvasLayer canvas,Theme? theme)
     {
-        basicAttackBar=new PanelContainer{Name="ConfiguredBasicAttackBar",Theme=theme,AnchorLeft=.5f,AnchorRight=.5f,AnchorTop=1,AnchorBottom=1,OffsetLeft=-105,OffsetRight=105,OffsetTop=-108,OffsetBottom=-12,Visible=false,MouseFilter=Control.MouseFilterEnum.Stop};canvas.AddChild(basicAttackBar);
+        basicAttackBar=new PanelContainer{Name="ConfiguredBasicAttackBar",Theme=theme,AnchorLeft=.5f,AnchorRight=.5f,AnchorTop=1,AnchorBottom=1,OffsetLeft=-105,OffsetRight=105,OffsetTop=-108,OffsetBottom=-12,GrowHorizontal=Control.GrowDirection.Both,GrowVertical=Control.GrowDirection.Begin,Visible=false,MouseFilter=Control.MouseFilterEnum.Stop};canvas.AddChild(basicAttackBar);
         var box=new VBoxContainer();basicAttackBar.AddChild(box);box.AddChild(new Label{Text="NEW 普通攻击 · 非原版技能栏",HorizontalAlignment=HorizontalAlignment.Center});
         basicAttackButton=new Button{Name="ConfiguredBasicAttackSlot",Text="普通攻击 [1]",CustomMinimumSize=new Vector2(200,34),Disabled=true,TooltipText="NEW普通攻击：先点击怪物选择并攻击。伤害采用已接入的部分来源公式，部分输入仍为NEW。此入口不提供技能学习或装备技能。"};box.AddChild(basicAttackButton);basicAttackButton.Pressed+=AttackSelectedBasicTarget;
-        basicAttackNotice=new Label{Name="ConfiguredBasicAttackNotice",Text="先点击怪物选择并攻击",HorizontalAlignment=HorizontalAlignment.Center};box.AddChild(basicAttackNotice);
+        basicAttackNotice=new Label{Name="ConfiguredBasicAttackNotice",Text="先点击怪物选择并攻击",HorizontalAlignment=HorizontalAlignment.Center,AutowrapMode=TextServer.AutowrapMode.WordSmart};box.AddChild(basicAttackNotice);
     }
     private void RememberBasicAttackTarget(NewConfiguredAll31Attack issued)
     {if(BasicAttackOwner is{} owner)basicAttackSelection.CaptureIssued(owner,all31Client.InstanceId,issued);RefreshBasicAttackBar();}
