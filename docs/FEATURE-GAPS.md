@@ -3530,3 +3530,16 @@ BasicAttackMissileSource固定prototype74、delay5/life11；DaxumiMissileSource�
 ## 原AI组件到Host的接入边界补核（710af630）
 
 [固定提交调用链核查](feature-gaps/ai-host-call-boundary-20261109/README.md)确认：Table5有限pair已有实际筛选与四字段写入，但两工厂的显式调用仍只来自tests；实际Host条件field路径走NEW毫秒控制器、permit及cue/可选health。首个缺口是认证会话到原pair/上下文的显式构造绑定，不是缺一条筛选函数或伤害调用。来源组件、测试调用与Host接入分别计证；不据此开启701或旧追击/回位。下一步可先补无写入模式合同回归，原伤害接入仍需完整owner/帧源/池/身份适配证据。
+
+## NEW显式V4受击打断：新增玩法不关闭原版受击差距
+
+已发布技能分支提交 [ff9cb58defe6715dafcc8ad3f86873bf86f8749c](https://github.com/balbalbal-tech/xinWuLin/commit/ff9cb58defe6715dafcc8ad3f86873bf86f8749c) 增加可选 `NEW-source-policy-windup-hit-interrupt-protect-next`。这不是main b40e2c878已集成，也不改变上节固定710af630原AI/Host接入核查。详见该提交的 [规则及验证记录](https://github.com/balbalbal-tech/xinWuLin/blob/ff9cb58defe6715dafcc8ad3f86873bf86f8749c/docs/field-windup-hit-interrupt-20261109/README.md)。
+
+- **新增有限规则：** 实际Core提交正伤害后，只对存活、同generation/identity且前后HP差等于该伤害的目标检查当前windup；提交后现场时钟严格 `now<Due`、同玩家life且未受保护才取消该精确intent。保留原攻击冷却，不撤销已提交伤害，不追回已到期命中。下一次成功安装的windup免于此类打断，但仍受伤、可死亡/超时/失去接触；保护仅在Add成功后消费，不因失败permit消耗。仇恨清理、死亡、换代、退休清未用保护，transfer不迁移旧intent/保护。
+- **入口与隔离：** 必须经既有显式V4和独立启用的map-owned health配置；Parse→health authority共同构造（包括AdoptTransfer）→controller真实传参，session仍使用既有windup调度。默认JSON和启动脚本不改；旧instant/旧windup不读新增提交后时钟。FieldProactive启动器仍拒新timing，真实服务器BindBundle也新增拒绝，不能绕过脚本组合。提交后clock/life异常只退役AI并返回原已提交结果，不恢复追击或重做伤害。
+- **实际证据分阶段：** 114份真实ConfiguredWorld/bridge源码闭合集引用86个核哈希依赖。30项覆盖配置、真实Core/持久journal/controller/health、取消/保护/冷却及Due；294项覆盖故障、保护、死亡重生与实际transfer；随后379项验证最终选项隔离及clock/life退役；最后3项验证服务器组合门旧windup允许、instant/interrupt拒绝。它们是源码演进中的独立阶段，不是最终源码一次706项全量回归。首次导航夹具失败记录保留，修正不涉及生产绕过；成功零伤害在该固定25伤害域不可达，未伪造成功Core零伤害试验。
+- **未证明项：** 这是实际源码闭合集/组件集成，不是完整Host进程、TCP、Main/Godot输入或视觉同步。既有起手动画可能在服务端取消后继续；未新增网络取消cue。FG-STAGE-002的Injured=2、FG-AIHIT及86–90节原队列/状态证据仍不能推出本规则或免疫时长。原701、原Table5与旧被拒追击/回位不接通，原版受击映射未关闭。
+
+本轮仅对固定提交做[静态来源/已发布guard记录及阶段核验](feature-gaps/new-windup-interrupt-scope-20261109/validation.json)，[校验脚本](feature-gaps/new-windup-interrupt-scope-20261109/verify.py)不执行构建或重跑历史测试。
+
+上述提交发布了results摘要及guard JSON；原始.log留在运行工作区，未包含于该Git提交。本轮不将摘要中的原始日志哈希当作远端原始日志逐字复核。
