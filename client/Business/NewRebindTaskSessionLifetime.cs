@@ -18,13 +18,15 @@ internal sealed partial class NewRebindTaskSessionLifetime:IDisposable
  internal NewRebindGuideCode? LastDialogueOutcome=>dialogue.LastOutcome;
  void Require(){if(Volatile.Read(ref retired)!=0)throw new ObjectDisposedException(nameof(NewRebindTaskSessionLifetime));_=client.Current;}
  void HideTasks(){if(Tasks.Current is{} display)Tasks.Dismiss(display);}
- internal async Task ShowTasksAsync(uint quest,CancellationToken stop)
+ internal async Task ShowTasksAsync(uint quest,CancellationToken stop,Func<bool>? presentationCurrent=null)
  {
   await transitions.WaitAsync(stop);
   try
   {
+   if(presentationCurrent is not null&&!presentationCurrent())return;
    Require();if(dialogue.Current is not null)await dialogue.CloseAsync(stop);
-   Require();await Tasks.Pending;Require();await Tasks.ShowAsync(quest,stop);Require();
+   if(presentationCurrent is not null&&!presentationCurrent())return;
+   Require();await Tasks.Pending;if(presentationCurrent is not null&&!presentationCurrent())return;Require();await Tasks.ShowAsync(quest,stop);Require();
   }
   catch{Dispose();throw;}finally{transitions.Release();}
  }

@@ -7,6 +7,8 @@ internal sealed partial class NewRebindSourceTaskEntry:Control
  public override void _Ready(){Ui.Fill(this);MouseFilter=MouseFilterEnum.Ignore;Present();}
  static readonly System.Runtime.CompilerServices.ConditionalWeakTable<NewRebindTaskFormAdapter,WeakReference<NewRebindSourceTaskEntry>> owners=new();
  bool OwnsDisplay()=>adapter is not null&&owners.TryGetValue(adapter,out var owner)&&owner.TryGetTarget(out var entry)&&ReferenceEquals(entry,this);
+ internal bool IsDisplayOwner=>OwnsDisplay();
+ internal float FeedbackTop{get;init;}=24;
  NewSourceTaskFormView? view;NewRebindTaskFormAdapter? adapter;Label? readError;
  internal void Bind(NewRebindTaskFormAdapter value)
  {
@@ -15,7 +17,7 @@ internal sealed partial class NewRebindSourceTaskEntry:Control
   owners.Remove(value);owners.Add(value,new(this));
   adapter=value;view=new();AddChild(view);
   readError=new(){Name="NewSourceTaskReadError",MouseFilter=MouseFilterEnum.Ignore,Visible=false,AutowrapMode=TextServer.AutowrapMode.WordSmart};
-  AddChild(readError);Ui.Fill(readError);readError.OffsetLeft=24;readError.OffsetTop=24;readError.OffsetRight=-24;readError.OffsetBottom=-24;
+  AddChild(readError);Ui.Fill(readError);readError.OffsetLeft=24;readError.OffsetTop=FeedbackTop;readError.OffsetRight=-24;readError.OffsetBottom=-24;
   value.Changed+=Present;Present();
  }
  void Present(){if(!IsInsideTree()||view is null||adapter is null||!OwnsDisplay())return;if(readError is not null){readError.Text=adapter.ReadError??"";readError.Visible=adapter.ReadError is not null;}if(adapter.Current is null)view.Close();else view.Show(adapter);}
