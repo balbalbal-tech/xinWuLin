@@ -10,7 +10,10 @@ internal sealed partial class NewRebindQueuedSessionRoot
  {
   if(group is null||retired||coordinator.IsRetired||!IsInsideTree()||IsQueuedForDeletion()||!SelectionReady.IsCompletedSuccessfully)return false;
   var actions=coordinator.RoleActions;
-  if(!actions.Groups.Any(candidate=>ReferenceEquals(candidate,group)))return false;
+  // Reject an expired original source before dismissing the existing menu.
+  // Pending alone must still permit explicit menu replacement: late replies
+  // remain fenced by the menu generation and the original action capability.
+  if(!actions.IsSourceAlive(group))return false;
   RetireRoleMenu();long generation=++roleMenuGeneration;
   var menu=new NewRebindNpcRoleMenu{Name="NewRebindRolesMenu",Position=new(32,32)};
   bool Current()=>GodotObject.IsInstanceValid(this)&&!retired&&!coordinator.IsRetired&&IsInsideTree()&&!IsQueuedForDeletion()&&roleMenuGeneration==generation&&ReferenceEquals(roleMenu,menu)&&ReferenceEquals(coordinator.RoleActions,actions);

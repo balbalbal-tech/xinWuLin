@@ -1,0 +1,13 @@
+// Planned insertion only. Not compiled or executed.
+// Insert immediately after the existing "root retains one original Actor
+// display and menu only" assertion, before RemoveChild(root). No await/frame
+// occurs between retiring actions and checking direct API admission.
+var sourceMenu=menu;
+var sourceChildren=root.GetChildCount();
+Check("retired-source test keeps root and coordinator live",root.IsInsideTree()&&!root.IsQueuedForDeletion()&&!coordinator.IsRetired&&!handoff.IsRetired&&actions.IsSourceAlive(group));
+actions.Retire();
+Check("original group remains listed but source retired",actions.Groups.Any(g=>ReferenceEquals(g,group))&&!actions.IsSourceAlive(group));
+Check("direct Root declines retired original source",!root.OpenRoleMenu(group));
+Check("declined source preserves existing menu and child count",root.GetChildCount()==sourceChildren&&ReferenceEquals(sourceMenu,root.GetChildren().OfType<NewRebindNpcRoleMenu>().Single(m=>!m.IsQueuedForDeletion()))&&!sourceMenu.IsQueuedForDeletion()&&sourceMenu.Visible);
+// Continue all existing ExitTree, server completion, and cold Store checks.
+// Preserve the earlier held SubmitReady BindMenu assertion unchanged.

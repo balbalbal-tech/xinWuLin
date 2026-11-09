@@ -1,0 +1,33 @@
+{
+  "status": "first_run_passed",
+  "checks": 115,
+  "existing_assertions_preserved": 111,
+  "added_assertions": 4,
+  "compile_sources": 353,
+  "production_sources": 352,
+  "base_main": "95eba63825257b53c25ca734119f00a63ea83ec5",
+  "production_change": "client/Business/NewRebindQueuedSessionRoot.RoleMenu.cs",
+  "production_sha256": "80a82535093b61f5874a2546fa859bbe2eaa0e43484b77da7ed46912b11d847f",
+  "guard": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 51.15,
+    "peak_group_rss_kib": 886692,
+    "peak_process_rss_kib": 757028,
+    "command": [
+      "bash",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/role-menu-source-admission-20261109/run.sh",
+      "normal",
+      "normal-01"
+    ]
+  },
+  "input_hashes_postrun_matched": 467,
+  "pdb_documents_matched": 353,
+  "runtime_binary_sha256": "b4fbf03b69804d7ed68e9942d767e1c936db42301ae566327add3c8a788fc058",
+  "runtime_pdb_sha256": "af591fe8427342182ad5c162d6f9f70aada86fc088f68f6fb44d837004e96134",
+  "preparation_allocated_bytes": 233472,
+  "runtime_final_allocated_bytes": 16883712,
+  "runtime_free_after": 2402926592,
+  "shared_runtime_lock_available_after": true,
+  "resource_links": "Five original immutable donor assets. Same bytes/font/model/viewport; no copied asset payloads or runtime reduction."
+}
