@@ -1,0 +1,21 @@
+# Borrowed queued task read source for the original adapter
+
+Local-only successor to 0089ae2d4. All history containing 67299a885 remains frozen for publication. This is a production-source component bridge, not native buttons, Main or a production Host entry.
+
+INewRebindTaskReadSource contains only ReadTasksAsync and IsCurrent(TaskSnapshot). It deliberately has no Dispose, Current observation, dialogue, Restore, acceptance or submission operation. The existing INewRebindGuideExchange inherits the read interface and retains its previous full operations and IDisposable. The direct client's two explicit read implementations now name the declaring read interface; the unified exchange's public implicit implementations remain unchanged. The original nested TaskSnapshot type is preserved. NewRebindTaskFormAdapter now requires only this smaller capability; all other adapter behavior is unchanged.
+
+The queued owner exposes its current reference-exact observation only while idle/current. NewRebindQueuedTaskReadSource borrows that owner, claims one read-source instance and delegates explicit reads to InspectTasksAsync. It never reads the stream, calls Pump, disposes the connection, or provides fake mutation methods. Duplicate bridge construction does not close the live owner. The ConditionalWeakTable claim lasts for the entire owner lifetime and has no release operation: the optional host must retain the same bridge, and panels must reuse it when reopened rather than discard it and construct another. The returned task rows are copied into a read-only collection and tied to the exact successful observation. Rejected or a response whose observation has already been superseded cannot produce a current task display. No automatic retry is added.
+
+The source and adapter do not own the frame loop: the existing fixture's sole Pump advances GameConnection replies. Panel dismissal only dismisses local display state. The actual session owner must be disposed at session exit. New code does not connect BusinessMain's existing Drain or add any UI event handler.
+
+## Actual added coverage
+
+In the same authenticated TLS/directory-selection/dual-Ready fixture, the production original adapter now displays real Active1267 through the queued read source, selects1269, and performs its explicit refresh. Assertions cover duplicate bridge refusal without closing the owner, cross-request display invalidation while movement Read is pending and after it completes, exact replacement/settlement of refresh snapshots, copied TaskSnapshot refusal, dismissal preserving the owner, and disposal of the owner invalidating borrowed task facts. Existing 32-case handoff/Inspect/movement checks remain included. The production direct and unified implementations compile in this unchanged closure; this does not claim their complete prior native behavior was rerun. Rejected-through-bridge behavior is source-reviewed here, not a new dynamic bridge-specific case.
+
+## Reuse and remaining validation
+
+Reuses stage task-queued-inspect-stage-03-20261108 without new project or assets. before-read-bridge preserves the old Program.cs/Test.csproj/manifest and hashes; previous snapshots, save roots and logs remain. read-bridge-fresh-root was required not to exist. The original prepare reserve and 120-second/1024MiB group/768MiB process guard and shared runtime lock are unchanged. Inside-lock preflight free space was2,418,880,512 bytes; additional peak budget remained96MiB, with disk sampled against2.125GiB before the2GiB hard reserve.
+
+Not covered: actual native mouse/keyboard controls, original TaskForm native rendering/close lifecycle after the interface change, new task-selection buttons, Main/ordinary launcher, production Host registration, movement mutations, cross-map ownership, or task acceptance/submission. Those require their original authorized native/source fixture closures and resource checks. No standalone UI replacement is introduced to avoid them.
+
+Final result: 373 checks/32 actual TLS cases passed, exit0, 78.52 seconds, peak group757520KiB/process573188KiB, no guard trigger. End free space2,411,008,000 bytes, with all samples above2.125GiB. All86 pinned dependencies, final source hashes, preserved pre-reuse evidence hashes and byte-identical project closure verified. No native or Main acceptance is claimed.

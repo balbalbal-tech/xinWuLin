@@ -72,6 +72,10 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
    cancellation=deadline.Token.Register(()=>Fail(new OperationCanceledException("queued_unified_cancelled_or_timed_out")));
   }
   internal Task<ReadySnapshot> Ready=>ready.Task;
+  internal ReadySnapshot CurrentObservation
+  {
+   get{lock(stateGate){if(snapshot is null||!IsCurrent(snapshot))throw new InvalidOperationException("queued_observation_not_current");return snapshot;}}
+  }
   internal int BufferedPacketCount=>connection.Incoming.Count;
   internal async Task SendJoinAsync()
   {
@@ -139,4 +143,32 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
   void Fail(Exception error){lock(stateGate){if(Interlocked.Exchange(ref closed,1)!=0)return;connection.Dispose();ready.TrySetException(error);pending?.Completion.TrySetException(error);pending=null;}}
   public void Dispose(){Fail(new ObjectDisposedException(nameof(QueuedUnifiedHandoff)));cancellation.Dispose();deadline.Dispose();}
  }
+}
+
+// Borrows one queued owner. No reader, Pump, mutation methods or transport disposal.
+internal sealed class NewRebindQueuedTaskReadSource:INewRebindTaskReadSource
+{
+ static readonly System.Runtime.CompilerServices.ConditionalWeakTable<NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff,object> owners=new();
+ readonly NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff client;
+ NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.ReadySnapshot? observation;
+ NewRebindGuideSelectedClient.TaskSnapshot? snapshot;int reading;
+ internal NewRebindQueuedTaskReadSource(NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff client)
+ {
+  ArgumentNullException.ThrowIfNull(client);_=client.CurrentObservation;
+  lock(owners){if(owners.TryGetValue(client,out _))throw new InvalidOperationException("queued_task_read_source_already_owned");owners.Add(client,new());}
+  this.client=client;
+ }
+ public async Task<NewRebindGuideSelectedClient.TaskSnapshot> ReadTasksAsync(CancellationToken stop)
+ {
+  if(Interlocked.CompareExchange(ref reading,1,0)!=0)throw new InvalidOperationException("queued_task_read_source_pending");
+  try
+  {
+   var expected=client.CurrentObservation;var reply=await client.InspectTasksAsync(expected,stop);
+   if(reply.Code!=NewRebindGuideCode.TaskState||!client.IsCurrent(reply.Observation))throw new InvalidOperationException("queued_task_read_not_confirmed");
+   observation=reply.Observation;
+   return snapshot=new(this,observation.StoreRevision,observation.RootSha256,Array.AsReadOnly(reply.Tasks.Select(row=>row with{}).ToArray()));
+  }
+  finally{Volatile.Write(ref reading,0);}
+ }
+ public bool IsCurrent(NewRebindGuideSelectedClient.TaskSnapshot value)=>Volatile.Read(ref reading)==0&&ReferenceEquals(value,snapshot)&&ReferenceEquals(value.Owner,this)&&observation is not null&&client.IsCurrent(observation);
 }

@@ -14,8 +14,8 @@ internal sealed class NewRebindGuideSelectedClient:INewRebindGuideExchange
  Task<NewRebindGuideReply> INewRebindGuideExchange.AcceptBoundAsync(uint q,long x,CancellationToken s)=>AcceptBoundAsync(q,x,s);
  Task<NewRebindGuideReply> INewRebindGuideExchange.CancelBoundAsync(long x,CancellationToken s)=>CancelBoundAsync(x,s);
  Task<NewRebindGuideReply> INewRebindGuideExchange.RestoreBoundAsync(long x,CancellationToken s)=>RestoreBoundAsync(x,s);
- Task<TaskSnapshot> INewRebindGuideExchange.ReadTasksAsync(CancellationToken s)=>ReadTasksAsync(s);
- bool INewRebindGuideExchange.IsCurrent(TaskSnapshot s)=>IsCurrent(s);
+ Task<TaskSnapshot> INewRebindTaskReadSource.ReadTasksAsync(CancellationToken s)=>ReadTasksAsync(s);
+ bool INewRebindTaskReadSource.IsCurrent(TaskSnapshot s)=>IsCurrent(s);
  internal const int ProtocolVersion=7;
  internal const string ProtocolMode="NEW-rebind-guide1267-1269-explicit-restore-v7";
  static readonly ConditionalWeakTable<Stream,object> readers=new();
@@ -132,7 +132,13 @@ internal sealed class NewRebindGuideStaleIntentException:InvalidOperationExcepti
 
 // Presentation exchanges carry real observation fences, never a second receiver.
 internal sealed record NewRebindGuideObservation(long RequestId,long StoreRevision,string RootSha256);
-internal interface INewRebindGuideExchange:IDisposable
+// Read-only presentation capability; it does not own or dispose the transport.
+internal interface INewRebindTaskReadSource
+{
+ Task<NewRebindGuideSelectedClient.TaskSnapshot> ReadTasksAsync(CancellationToken stop);
+ bool IsCurrent(NewRebindGuideSelectedClient.TaskSnapshot snapshot);
+}
+internal interface INewRebindGuideExchange:INewRebindTaskReadSource,IDisposable
 {
  NewRebindGuideObservation Current{get;}
  Task<NewRebindGuideReply> BeginBoundAsync(uint quest,long entity,long expected,CancellationToken stop);
@@ -140,6 +146,4 @@ internal interface INewRebindGuideExchange:IDisposable
  Task<NewRebindGuideReply> AcceptBoundAsync(uint quest,long expected,CancellationToken stop);
  Task<NewRebindGuideReply> CancelBoundAsync(long expected,CancellationToken stop);
  Task<NewRebindGuideReply> RestoreBoundAsync(long expected,CancellationToken stop);
- Task<NewRebindGuideSelectedClient.TaskSnapshot> ReadTasksAsync(CancellationToken stop);
- bool IsCurrent(NewRebindGuideSelectedClient.TaskSnapshot snapshot);
 }

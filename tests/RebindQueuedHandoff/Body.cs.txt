@@ -76,7 +76,25 @@ foreach(string scenario in new[]{"valid","queued-retire","cancel","owner-retired
    bool failed=false;try{await next;}catch(InvalidDataException){failed=true;}Check("world revision cannot regress to original Ready after newer read",failed&&!handoff.IsCurrent(inspected.Observation));continue;
   }
   var latest=await next;Check("movement Read advances shared sequence3",latest.Observation.Sequence==3&&handoff.IsCurrent(latest.Observation)&&latest.State.WorldRevision>=reading.State.WorldRevision&&!latest.State.Moving);
-  Check("Read Inspect Read neither restores nor writes",bytesBefore.SequenceEqual(selection.Game.WorldSave.Aggregate.ReadCommittedBytes())&&selection.Game.WorldSave.Aggregate.Read().ReviewedGuides1267!.OwnerBindings!.Value.IsEmpty);continue;
+  Check("Read Inspect Read neither restores nor writes",bytesBefore.SequenceEqual(selection.Game.WorldSave.Aggregate.ReadCommittedBytes())&&selection.Game.WorldSave.Aggregate.Read().ReviewedGuides1267!.OwnerBindings!.Value.IsEmpty);
+  if(scenario=="read")
+  {
+   var source=new NewRebindQueuedTaskReadSource(handoff);
+   Reject("second read bridge rejected without closing owner",()=>new NewRebindQueuedTaskReadSource(handoff));Check("duplicate bridge preserves current owner",handoff.IsCurrent(latest.Observation));
+   var adapter=new NewRebindTaskFormAdapter(source);var showing=adapter.ShowAsync(1267,stop.Token);
+   Check("original adapter Inspect dispatched on existing owner",await route.ProcessNextAsync(stop.Token));await WaitFor(()=>{handoff.Pump();return showing.IsCompleted;});await showing;
+   var displayed=adapter.Current!;Check("queued bridge original adapter shows real Active",displayed is{QuestId:1267,CanExecute:true,Action:Jianxia2.Client.UI.NewSourceTaskFormAction.Inspect}&&displayed.ConditionText.Contains("已接取")&&adapter.IsCurrent(displayed));
+   var moving=handoff.ReadMovementAsync(handoff.CurrentObservation,stop.Token);Check("pending Read invalidates task display",!adapter.IsCurrent(displayed));Check("Read beside borrowed adapter uses sole route",await route.ProcessNextAsync(stop.Token));await WaitFor(()=>{handoff.Pump();return moving.IsCompleted;});await moving;Check("completed Read keeps old task display invalid",!adapter.IsCurrent(displayed));
+   var selectedTask=adapter.ShowAsync(1269,stop.Token);Check("explicit task selection sends Inspect",await route.ProcessNextAsync(stop.Token));await WaitFor(()=>{handoff.Pump();return selectedTask.IsCompleted;});await selectedTask;
+   var last=adapter.Current!;Check("new selected task has only readonly authority",last is{QuestId:1269,Action:Jianxia2.Client.UI.NewSourceTaskFormAction.Inspect}&&adapter.IsCurrent(last)&&!adapter.IsCurrent(displayed));
+   adapter.Request(last,Jianxia2.Client.UI.NewSourceTaskFormAction.Inspect);Check("original adapter refresh sends one Inspect",await route.ProcessNextAsync(stop.Token));await WaitFor(()=>{handoff.Pump();return adapter.Pending.IsCompleted;});await adapter.Pending;
+   Check("refresh settles old display and replaces exact instance",adapter.HasDefinitiveOutcome(last)&&adapter.Current is{} refreshed&&adapter.IsCurrent(refreshed)&&!adapter.IsCurrent(last));
+   var raw=source.ReadTasksAsync(stop.Token);Check("read source uses same Inspect owner",await route.ProcessNextAsync(stop.Token));await WaitFor(()=>{handoff.Pump();return raw.IsCompleted;});var facts=await raw;
+   Check("copied task snapshot is not authority",source.IsCurrent(facts)&&!source.IsCurrent(facts with{}));
+   adapter.Dismiss(adapter.Current!);Check("display dismissal does not close borrowed owner",adapter.Current is null&&handoff.IsCurrent(handoff.CurrentObservation));
+   handoff.Dispose();Check("owner disposal invalidates borrowed task facts",!source.IsCurrent(facts));
+  }
+  continue;
  }
  if(scenario.StartsWith("inspect"))
  {

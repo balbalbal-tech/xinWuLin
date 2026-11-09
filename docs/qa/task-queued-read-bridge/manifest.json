@@ -1,0 +1,48 @@
+{
+  "base_fixture_sha256": "e9cbb424daa8e39c20e9bc6f00e1e6fa992b5768a921a0fb018ecf266fba30aa",
+  "generated_program_sha256": "ade022dcc9d9a9d20a48b23eba8c6a5e2a3865acfc7da45e10473e36bcb69af8",
+  "sources": {
+    "client/Business/NewRebindTaskTlsLobbyClient.cs": "68f29fa24f403b71b5034902ca50d883e9a0e87603237a83f9dae33f3a4bffc3",
+    "client/Business/NewRebindTaskTlsLobbyClient.QueuedUnified.cs": "bffb9064182e951cc41fc2c6edda09ff74eba48daac1fb9cba4bf73856af76d2",
+    "shared/New_RebindTaskMapJoin.cs": "97ea55469742b80034fce960a6c99bec7f61b8521fe3cabf5ea2e2fbed370700",
+    "shared/New_RebindTaskChannelOpen.cs": "df9708697a45a7efbe09befc2e3aa6e9ad5a5ab75a0b75bcff52c7ebc1a78e9b",
+    "client/Networking/GameConnection.cs": "43d892a7baf3608482150ce0999badccd3df6048e83ea2cc0e041fd47313166c",
+    "client/Networking/ConnectionGracefulClose.cs": "38718df238f6720416b11479c5bd5a2229652f7fa4750e98470cb20469f71f34",
+    "client/Networking/ConnectionMultiPartFence.cs": "e1877f084a771da7e60962bafd91da45b2c9d467d2ef8212e382ab6c04d13596",
+    "client/Networking/ConnectionReceiveDispatcher.cs": "b444e3e19f64e683b6a84285ac026dbc7d7f2c73360bc926516ea7cc3e80d917",
+    "client/Business/NewRebindUnifiedSelectedClient.cs": "920c03a38c77faaec3fae3c3aacc4f00055ff4715c9b7b395b8df01faa253ab4",
+    "client/Business/NewRebindGuideSelectedClient.cs": "f2569759120abefaf1b31ebe55be4648a0a24107b3f21c25e9473b247e0fd6a4",
+    "client/Business/NewRebindTaskFormAdapter.cs": "4bb026be1253dfe3f7aeb91827a3426ee4f50479820bd95fd634c0d7adfb7efe",
+    "tests/RebindQueuedHandoff/Body.cs.txt": "4c4288f911929c434b77890517ff3700f1aff14a04db881c5863359760b5cf0f",
+    "tests/RebindQueuedHandoff/FaultTls.cs.txt": "bc9b0f87bf28aecbad26121824d590c2ec8d4fb7117570cc290cb530aa50ac3a",
+    "tests/RebindQueuedHandoff/prepare.py": "9145f8b756d9f7d120eb4d8308809c2cc27b4c5a361c538c3b1d9e1d03767be0",
+    "tests/RebindQueuedHandoff/run.sh": "5081a22a1b823ea93cf68ab46150436b4ea466ba59d29097ec951182df3b9b2e",
+    "tests/qa/active-click-current/run_bounded.py": "30bdf1313d7f0460100a000e0bde6880e315e80e3573aa6a571aa0684f614139"
+  },
+  "base": "0089ae2d470df2018d0177af11dfd20c6b89a0e5",
+  "checks": 373,
+  "scenarios": 32,
+  "runtime": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 78.52,
+    "peak_group_rss_kib": 757520,
+    "peak_process_rss_kib": 573188,
+    "command": [
+      "bash",
+      "tests/RebindQueuedHandoff/run.sh",
+      "/workspace/scratch/82170c2f696a/task-queued-inspect-stage-03-20261108",
+      "/workspace/scratch/82170c2f696a/task-queued-inspect-stage-03-20261108/read-bridge-fresh-root"
+    ]
+  },
+  "dependency_dlls_verified": 86,
+  "disk_free_bytes_before": 2418880512,
+  "disk_free_bytes_after": 2411008000,
+  "evidence_snapshot_sha256": {
+    "Test.csproj": "a16532d52a6c4a176862f45bb924ab5b1d0050f9298946efd5a958559d48c677",
+    "manifest.json": "16b30bfa52ba2b9f66fd09a83c72fc977714b0d42eaccdea9aec30ee13c74fb4",
+    "Program.cs": "d7ef5696ec4ccbff0eb761bdf40c5be02dfed39ee5d9b4e63940becab06619eb"
+  },
+  "project_closure_unchanged": true,
+  "publication": "frozen; local only"
+}
