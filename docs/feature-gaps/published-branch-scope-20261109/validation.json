@@ -4,6 +4,12 @@
   "scope": "Fixed Git blobs and ancestry only; no historical tests rerun",
   "sources": [
     {
+      "commit": "3e1ce9292e5de767375fa6d1d7452e934b45aef5",
+      "path": "docs/qa/rebind-queued-guide-20261109/README.md",
+      "sha256": "b038f0174365a6fc6975c2d3e779612fbc8fe35ae9ecf2c25fb43ff667adfdc3",
+      "not_ancestor_of_main": true
+    },
+    {
       "commit": "5cc66a66ecd411fbef6e98c1f87b35c73e9ae663",
       "path": "tests/WindupDodgeTcp/README.md",
       "sha256": "1917db71f2497080942f00fb29a7e4a9750037244839eb3871005d51a352f837",

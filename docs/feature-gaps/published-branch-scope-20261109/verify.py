@@ -1,6 +1,7 @@
 import subprocess,json,hashlib,pathlib
 base='b40e2c87871573553ad2340f415fc12a3b67d7a2'
 rows=[
+('3e1ce9292e5de767375fa6d1d7452e934b45aef5', 'docs/qa/rebind-queued-guide-20261109/README.md', ['60 checks, seven TLS sessions', 'Begin is **not readonly**', 'Actual1268/1269 requests remain rejected', 'No scene or default Main', '66 explicit Compile-input']),
 ('5cc66a66ecd411fbef6e98c1f87b35c73e9ae663', 'tests/WindupDodgeTcp/README.md', ['407.9228ms', '281 checks', 'do not carry an intent ID', 'notTLS or Main/Actor']),
 ('efa0cccad634397b213a565ccd3a94133a728cbc', 'tests/WindupPhaseCorrection/README.md', ['41 assertions', '2000 ms DTO', 'Main/TCP/PowerShell were not rerun']),
 ('3ac034f4d248ee5833c0547f0658f62999000976', 'docs/qa/rebind-queued-task-selector-20261109/README.md', ['Native mouse interaction: 26 checks', '5 + 5 + 7 checks', 'NOT default Main', '82 actual source hashes']),

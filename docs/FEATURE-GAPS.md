@@ -3592,3 +3592,11 @@ BasicAttackMissileSource固定prototype74、delay5/life11；DaxumiMissileSource�
 - 已发布 `5cc66a66ecd411fbef6e98c1f87b35c73e9ae663`，固定来源 `tests/WindupDodgeTcp/README.md`：无生产规则变更，真实loopback TCP/访问token/Join/rosterACK/合法Move及State后完整帧，验证默认500ms蓄力的一条map9躲避路线。281条含逐分片检查，不是281场景；到达407.9228ms小于保守剩余469ms，观察至788.6633ms同life保持HP100/revision1、完整集合退休intent1；合法返近观察同generation新intent2后HP90/revision2。伤害包没有intentId，归因仅基于有序时间线，不是显式intent-ID命中回执。首轮fixture提前poll触stale-scope失败保留，后两轮通过且未放松scope；非TLS/Main/Actor联合验收，不保证任意延迟或所有地图可躲避，也不证明原版AI规则。
 - **独立任务客户端启动scene仍未完成且未发布。** 当前任务已发布边界仍是`3ac034f4d`专用root/selector。后续候选首轮编译通过，真实场景仅10项部分检查后，原768MiB进程guard因789168KiB峰值停止（group791092KiB，16.57s）；任务表单成功未确认，错hostname/系统不信任/错凭据三负例未执行。停止后的归属门、逐项资源清理及退场提示修正仅静态，未重验。不得以部分检查称登录到任务完整接通；未重跑、拆suite、换stage或调guard。
 - 内存来源尚未实证归因。静态字体缓存按路径，同字节不同路径可能产生独立FontFile，是待核的真实资源复用问题而非已证明的峰值成因；不得通过移除实际UI依赖或替换假表单把失败目标改为更窄验收。完整默认Main、正式部署证书/信任、完整guide仍不由这轮关闭。
+
+### queued对白传输第一切片：已发布但未自动接UI
+
+固定提交 `3e1ce9292e5de767375fa6d1d7452e934b45aef5`，来源 `docs/qa/rebind-queued-guide-20261109/README.md`。原认证handoff在同一GameConnection/receive lease/Pump中增加显式Begin1267/1268/1269、ACK及Cancel；Pending精确标记动作，当前snapshot/owner与私有复制页限制ACK，Inspect/Movement.Read/Cancel使旧页失效。页text SHA只证明服务端返回字节一致，不是额外原版内容溯源；Cancel拒绝和OutcomeUnknown退休连接、不自动重试。
+
+独立console夹具60检查/7真实TLS会话：真实任务1207前置、升3及合法移动后，1267 Begin持久化Genesis，四页ACK、Cancel、再Begin及读操作失效实际通过。**Begin不是只读**，Genesis也不是接取或奖励；1268/1269本轮只验证实际前置拒绝。另六会话为认证选角后的受控回包篡改或owner失效负例，不冒充六个成功任务流程。37.12s，group769620/process587288KiB，原guard无失败；66直接Compile输入不代表全部传递依赖身份，Dispose抛异常分支仅静态保证。原编译失败、r2异常分类失败及r3历史成功均保留。
+
+本次只关闭queued传输缺少Begin/ACK/Cancel的有限缺口，未新增Accept/Visit/Submit/Restore接入，未让scene或默认Main自动调用。此前独立启动scene的进程内存guard阻碍仍未关闭；本次是不同的既有console协议目标，不是场景重试、降格替代或原生UI成功。scene/config/tscn及其root accessor候选未混入此提交。
