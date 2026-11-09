@@ -23,6 +23,11 @@ internal sealed class NewRebindNpcRoleActions
   Groups=Array.AsReadOnly(snapshot.Rows.GroupBy(row=>row.Entity.EntityId).OrderBy(group=>group.Key).Select(group=>new EntityGroup(this,group.Key,Array.AsReadOnly(group.ToArray()))).ToArray());
  }
  internal IReadOnlyList<EntityGroup> Groups{get;}
+ // A render-lifetime gate only; action selection below still rejects Pending.
+ internal bool IsSourceAlive(EntityGroup? group)
+ {lock(gate)return !retired&&group is not null&&ReferenceEquals(group.Owner,this)&&Groups.Any(candidate=>ReferenceEquals(candidate,group))&&handoff.IsRoleSourceAlive(snapshot);}
+ internal bool CanChoose(EntityGroup? group)
+ {lock(gate)return IsSourceAlive(group)&&handoff.IsCurrent(snapshot);}
  internal bool TrySelect(EntityGroup? group,NewRebindNpcRoleCandidate? row,out Selection? value)
  {
   lock(gate)

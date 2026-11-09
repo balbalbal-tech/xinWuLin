@@ -1,0 +1,12 @@
+#!/bin/bash
+set -euo pipefail
+source /workspace/scratch/82170c2f696a/cloud-toolchain-20261108/env.sh
+s=/workspace/scratch/82170c2f696a/main-integration-validation-20261109/role-actors-compile-test
+python - "$s" <<'VERIFY'
+import pathlib,json,hashlib,sys
+m=json.loads((pathlib.Path(sys.argv[1])/'manifest.json').read_text())
+for key in ['compile','embedded_actual_paths','planned_references']:
+ for p,h in m[key].items(): assert hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()==h,p
+print('INPUT_SHA_OK compile=353 actor=47 root=6; build only, no execution')
+VERIFY
+dotnet build "$s/RoleActors.csproj" -m:1 -p:DirectoryBuildPropsPath="$s/OutPaths.props" -p:UseSharedCompilation=false -p:BuildInParallel=false -v:minimal

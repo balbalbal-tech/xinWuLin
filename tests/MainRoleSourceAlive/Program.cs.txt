@@ -1,0 +1,83 @@
+using Jianxia2.Client.Business;
+using System.Net;using System.Net.Sockets;using System.Net.Security;using System.Security.Cryptography.X509Certificates;using Jianxia2.Shared;
+using System.Diagnostics;using System.Text;using System.Text.Json;using System.Text.Json.Nodes;using System.Security.Cryptography;
+using Jianxia2.BusinessHost.ConfiguredWorld;using Jianxia2.Shared.ConfiguredWorld;
+using XinWuLin.All31Combat;using XinWuLin.All31ManualLevel.Persistence;using XinWuLin.All31SourceMonsters;using XinWuLin.NewQuest1201;using XinWuLin.NewQuest1201.Persistence;
+using G=XinWuLin.GenericNewQuest;
+using Jianxia2.BusinessHost.SourceItems;
+
+string repo=Path.GetFullPath(args[0]),fresh=Path.GetFullPath(args[1]),config=Path.Combine(repo,"config/new-configured-world"),scenario=Environment.GetEnvironmentVariable("MOVE_CASE")!;
+if(Directory.Exists(fresh))throw new Exception("fresh required");Directory.CreateDirectory(fresh);
+int checks=0;void Check(string name,bool ok){if(!ok)throw new Exception(name);Console.WriteLine($"PASS {++checks} {name}");}
+async Task RejectAsync(string name,Func<Task> send){try{await send();}catch(InvalidOperationException){Check(name,true);return;}throw new Exception("accepted "+name);}
+var policy=PinnedPolicy.Load(File.ReadAllBytes(Path.Combine(config,"quest1201-new-policy.v1.json")));var registry=All31Registry.LoadFile(Path.Combine(config,"all31-monster-registry.v1.json"));var startup=NewDefaultGenericQuestStartup.LoadGuides1206And1209(config,Path.Combine(config,"npc-readonly-source.v1.json.gz"));var normal=startup.GuideBinding!.Deployment;
+var binding=NewGuide1267SourceBinding.Compile(File.ReadAllBytes(Path.Combine(repo,"config/reviewed-task-candidates/guide1267-1269-admission.v1.json")),File.ReadAllBytes(Path.Combine(config,"npc-readonly-source.v1.json.gz")));var reviewed=binding.Deployment;
+var catalog=NewConfiguredWorldCatalog.Load(Path.Combine(repo,"config/configured-world/maps.NEW168-170.v1.json"),Path.Combine(repo,"client/assets/maps"),NewConfiguredWorldNavigationUse.IsolatedMap168And170PointRoadTest,true);
+var population=NewConfiguredPopulationCatalog.Load(Path.Combine(config,"population.packed.v1.json"),true);
+var factory=new NewRebindCharacterWorldRootFactory(catalog,1,Path.Combine(config,"quest1201-new-policy.v1.json"),Path.Combine(config,"all31-monster-registry.v1.json"),population.IdentitySha256,startup.NpcSource.IdentitySha256,startup,Path.Combine(repo,"config/reviewed-task-candidates/guide1267-1269-admission.v1.json"));
+
+ string domain=Path.Combine(fresh,"directory");using(var setup=NewOrdinaryCharacterDirectory.CreateFresh(domain,factory,new string('a',64))){var manager=setup.Authenticate(new string('a',64));var initialList=setup.List(manager);_=setup.ConfirmCreate(manager,setup.PrepareCreate(manager,initialList.Revision,Guid.NewGuid(),"协调根",3));}
+ var clock=new Clock();string identity=RebindNpcRoles.Identity(population,binding);
+ var deployment=new NewRebindUnifiedHostEntry.Deployment(1,NewRebindUnifiedHostEntry.Mode,domain,factory.Identity,catalog.IdentitySha256,population.IdentitySha256,RebindUnifiedFrameRoute.IdentityWithRoles(binding,population),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256,identity);
+
+Check("new Shared role codec unique",typeof(NewRebindNpcRoles).Assembly==typeof(NewConfiguredEntity).Assembly&&typeof(NewRebindNpcRoles).Assembly!=typeof(NewRebindQueuedSessionCoordinator).Assembly);
+Check("actual successful new Shared",Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(typeof(NewRebindNpcRoles).Assembly.Location))).ToLowerInvariant()=="61014fef0cbfcd498647a7eaa8278176c9602d2c997d9aaa04ab009ae23f26cf");
+Check("actual successful Store donor",Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(typeof(FreshCombatQuestStore).Assembly.Location))).ToLowerInvariant()=="77bf11fac28960feda1a6824692fc5547f997aadb7a02d8968c787f76e93fb97");
+Check("actual successful Core donor",Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(typeof(G.Policy).Assembly.Location))).ToLowerInvariant()=="fa41bb0296d8ae89567ec08bd7da9f67e2b606036ee074eb5a372947657d6a16");
+async Task<(NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.ReadySnapshot Ready,NewRebindNpcRoleActions Actions,NewRebindNpcRoleActions.EntityGroup Group)> RunSession()
+{
+ using var host=NewRebindUnifiedHostEntry.Open(deployment,factory,catalog,population,binding,clock);
+ using var rsa=RSA.Create(2048);var request=new CertificateRequest("CN=localhost",rsa,HashAlgorithmName.SHA256,RSASignaturePadding.Pkcs1);using var cert=request.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-1),DateTimeOffset.UtcNow.AddHours(1));using var listener=new TcpListener(IPAddress.Loopback,0);listener.Start();var accepting=listener.AcceptTcpClientAsync();using var tcp=new TcpClient();await tcp.ConnectAsync(IPAddress.Loopback,((IPEndPoint)listener.LocalEndpoint).Port);using var server=await accepting;
+ using var serverTls=new HeldTls(server.GetStream());using var clientTls=new SslStream(tcp.GetStream(),false,(_,c,_,_)=>c?.GetCertHashString()==cert.GetCertHashString());await Task.WhenAll(serverTls.AuthenticateAsServerAsync(new SslServerAuthenticationOptions{ServerCertificate=cert}),clientTls.AuthenticateAsClientAsync(new SslClientAuthenticationOptions{TargetHost="localhost"}));using var stop=new CancellationTokenSource(TimeSpan.FromSeconds(15));
+ var serving=host.ServeAsync(serverTls,stop.Token);bool active=true,throwOwner=false;int throwAt=0,ownerReads=0;bool Active(){if(throwOwner||(throwAt>0&&++ownerReads==throwAt))throw new InvalidOperationException("fixture_owner_error");return active;}using var lobby=await NewRebindTaskTlsLobbyClient.OpenAsync(clientTls,factory.Identity,new string('a',64),Active,stop.Token);var list=lobby.Current;var row=list.Rows.Single();
+ using var coordinator=await NewRebindQueuedSessionCoordinator.SelectRolesAsync(lobby,list,row,RebindUnifiedFrameRoute.IdentityWithRoles(binding,population),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256,identity,stop.Token);
+ var handoff=(NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff)typeof(NewRebindQueuedSessionCoordinator).GetField("handoff",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)!.GetValue(coordinator)!;
+ async Task Pump(Task task){while(!task.IsCompleted){coordinator.Pump();stop.Token.ThrowIfCancellationRequested();await Task.Delay(1,stop.Token);}coordinator.Pump();await task;}
+ await Pump(coordinator.Ready);var ready=await coordinator.Ready;var snapshot=coordinator.NpcRoles;var actions=coordinator.RoleActions;var group=actions.Groups[0];var source=group.Rows[0];
+ Check("original group source alive and selectable",actions.IsSourceAlive(group)&&actions.CanChoose(group)&&actions.TrySelect(group,source,out _));actions.TrySelect(group,source,out var selected);
+ Check("foreign copied null sources do not retire real owner",!actions.IsSourceAlive(null)&&!actions.IsSourceAlive(new NewRebindNpcRoleActions.EntityGroup(actions,group.Entity,group.Rows))&&!actions.IsSourceAlive(new NewRebindNpcRoleActions.EntityGroup(new object(),group.Entity,group.Rows))&&actions.IsSourceAlive(group));
+ var original=handoff.CurrentObservation;var reading=handoff.InspectTasksAsync(original,stop.Token);await Pump(serverTls.Held.Task);
+ Check("real TaskState reply held while pending",!reading.IsCompleted&&serverTls.Inspections==1);
+ Check("pending retains display source only",actions.IsSourceAlive(group)&&handoff.IsRoleSourceAlive(snapshot)&&!actions.CanChoose(group)&&!actions.IsCurrent(selected)&&!actions.TrySelect(group,source,out _));
+ await RejectAsync("second real inspection rejected while pending",()=>handoff.InspectTasksAsync(original,stop.Token));Check("no extra inspection while pending",serverTls.Inspections==1);
+ if(scenario=="owner"){
+  active=false;Check("owner false permanently retires source",!actions.IsSourceAlive(group));active=true;
+  Check("owner true cannot resurrect old source",!actions.IsSourceAlive(group)&&!actions.CanChoose(group)&&!actions.TrySelect(group,source,out _));
+ }else if(scenario=="second-throw"){
+  throwAt=2;ownerReads=0;bool threw=false;try{_=actions.CanChoose(group);}catch(InvalidOperationException e)when(e.Message=="fixture_owner_error"){threw=true;}finally{throwAt=0;}
+  Check("later action owner check latches before propagation",threw&&ownerReads==2&&!actions.IsSourceAlive(group)&&!actions.CanChoose(group)&&!actions.TrySelect(group,source,out _));
+ }else if(scenario=="throw"){
+  throwOwner=true;bool threw=false;try{_=actions.IsSourceAlive(group);}catch(InvalidOperationException e)when(e.Message=="fixture_owner_error"){threw=true;}finally{throwOwner=false;}
+  Check("owner exception latched before propagation",threw&&!actions.IsSourceAlive(group)&&!actions.CanChoose(group)&&!actions.TrySelect(group,source,out _));
+ }
+ serverTls.Release.TrySetResult();await Pump(reading);Check("actual first reply reconciled without extra reader",reading.IsCompletedSuccessfully&&!handoff.IsRetired);
+ if(scenario is "owner" or "throw" or "second-throw")Check("settled reply cannot revive invalid source",!actions.IsSourceAlive(group)&&!actions.CanChoose(group)&&!actions.IsCurrent(selected));
+ else{
+  Check("ordinary pending completion restores source selection",actions.IsSourceAlive(group)&&actions.CanChoose(group)&&actions.IsCurrent(selected)&&actions.TrySelect(group,source,out _));
+  if(scenario=="scope"){
+   serverTls.BadMovement=true;var movement=handoff.ReadMovementAsync(handoff.CurrentObservation,stop.Token);bool failed=false;try{await Pump(movement);}catch(InvalidDataException){failed=true;}
+   Check("real movement reply with wrong epoch retires owner",failed&&handoff.IsRetired&&serverTls.ScopeMutations==1);
+   Check("scope failure permanently invalidates role provenance",!actions.IsSourceAlive(group)&&!actions.CanChoose(group)&&!actions.TrySelect(group,source,out _));
+  }
+ }
+ coordinator.Dispose();Check("retired owner never reopens source",!actions.IsSourceAlive(group)&&!actions.CanChoose(group)&&!actions.TrySelect(group,source,out _));
+ try{await serving;}catch(Exception e)when((e is IOException or InvalidOperationException)&&!stop.IsCancellationRequested){}Check("owned TLS closes before deadline",serving.IsCompleted&&!stop.IsCancellationRequested);
+ return(ready,actions,group);
+}
+var first=await RunSession();if(scenario=="reselect"){
+ var second=await RunSession();Check("real cold directory reopen selects same character and map",first.Ready.CharacterId==second.Ready.CharacterId&&first.Ready.Map==second.Ready.Map);
+ Check("real reselection uses later connection and map epoch",second.Ready.Connection>first.Ready.Connection&&second.Ready.Epoch>first.Ready.Epoch);
+ Check("new authoritative scope cannot revive retained old group",!first.Actions.IsSourceAlive(first.Group)&&!first.Actions.CanChoose(first.Group));
+}
+Console.WriteLine($"PASS TOTAL {checks} ROLE_SOURCE_ALIVE {scenario}");
+sealed class Clock:G.IMonotonicClock{public long Milliseconds=>Environment.TickCount64;}
+sealed class HeldTls(Stream stream):SslStream(stream,false)
+{
+ internal readonly TaskCompletionSource Held=new(TaskCreationOptions.RunContinuationsAsynchronously),Release=new(TaskCreationOptions.RunContinuationsAsynchronously);internal int Inspections,ScopeMutations;internal bool BadMovement;
+ public override async ValueTask WriteAsync(ReadOnlyMemory<byte> bytes,CancellationToken stop=default){
+  ushort opcode=System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(bytes.Span[2..]);
+  if(opcode==NewRebindGuideProtocol.ReplyOpcode){var reply=NewRebindGuideProtocol.DecodeReply(bytes.Span[4..]);if(reply.Code==NewRebindGuideCode.TaskState){Inspections++;Held.TrySetResult();await Release.Task.WaitAsync(stop);}}
+  if(opcode==NewRebindMovementProtocol.Reply&&BadMovement){var reply=NewRebindMovementProtocol.DecodeReply(bytes.Span[4..]);if(reply.Code==NewRebindMovementCode.State){bytes=FrameCodec.Encode(opcode,NewRebindMovementProtocol.Encode(reply with{State=reply.State! with{Epoch=reply.State!.Epoch+1}}));ScopeMutations++;}}
+  await base.WriteAsync(bytes,stop);
+ }
+}

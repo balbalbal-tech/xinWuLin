@@ -1,0 +1,84 @@
+--- a/client/Business/NewRebindNpcRoleActions.cs
++++ b/client/Business/NewRebindNpcRoleActions.cs
+@@ -23,6 +23,11 @@
+   Groups=Array.AsReadOnly(snapshot.Rows.GroupBy(row=>row.Entity.EntityId).OrderBy(group=>group.Key).Select(group=>new EntityGroup(this,group.Key,Array.AsReadOnly(group.ToArray()))).ToArray());
+  }
+  internal IReadOnlyList<EntityGroup> Groups{get;}
++ // A render-lifetime gate only; action selection below still rejects Pending.
++ internal bool IsSourceAlive(EntityGroup? group)
++ {lock(gate)return !retired&&group is not null&&ReferenceEquals(group.Owner,this)&&Groups.Any(candidate=>ReferenceEquals(candidate,group))&&handoff.IsRoleSourceAlive(snapshot);}
++ internal bool CanChoose(EntityGroup? group)
++ {lock(gate)return IsSourceAlive(group)&&handoff.IsCurrent(snapshot);}
+  internal bool TrySelect(EntityGroup? group,NewRebindNpcRoleCandidate? row,out Selection? value)
+  {
+   lock(gate)
+--- /dev/null
++++ b/client/Business/NewRebindQueuedSessionRoot.RoleActors.cs
+@@ -0,0 +1,37 @@
++using Godot;
++namespace Jianxia2.Client.Business;
++internal sealed partial class NewRebindQueuedSessionRoot
++{
++ // The caller explicitly selects original groups. No implicit filtering of
++ // unsupported models and no downgrade from roles-v2 to publisher-v1.
++ internal void MountRoleActors(IReadOnlyList<NewRebindNpcRoleActions.EntityGroup> groups)
++ {
++  ArgumentNullException.ThrowIfNull(groups);
++  if(retired||!IsInsideTree()||IsQueuedForDeletion()||npcActors is not null)throw new InvalidOperationException("queued_role_actor_mount");
++  var actions=coordinator.RoleActions;var chosen=groups.ToArray();
++  if(chosen.Length<1)throw new InvalidDataException("queued_role_actor_count");
++  var unique=new HashSet<uint>();
++  foreach(var group in chosen)
++  {
++   if(group is null||!actions.IsSourceAlive(group)||!unique.Add(group.Entity))throw new InvalidDataException("queued_role_actor_group");
++   var entity=group.Rows[0].Entity;
++   try{_=NewRebindNpcActorSelection.ModelPath(entity.PrototypeId,entity.ModelId);}
++   catch(InvalidDataException error){throw new InvalidDataException($"queued_role_actor_unsupported entity={entity.EntityId} prototype={entity.PrototypeId} model={entity.ModelId}",error);}
++  }
++  if(chosen.Length>3)throw new InvalidDataException("queued_role_actor_count");
++  var entries=chosen.Select(group=>{var entity=group.Rows[0].Entity;return new NewRebindNpcActorSelection.Entry(group,entity.EntityId,entity.PrototypeId,entity.ModelId,entity.Name,new((float)entity.X,(float)entity.Y,(float)entity.Z),(float)entity.Heading);}).ToArray();
++  var display=new NewRebindNpcActorSelection{Name="NewRebindRoleActors"};
++  bool Current(object value)=>GodotObject.IsInstanceValid(this)&&!retired&&!coordinator.IsRetired&&IsInsideTree()&&!IsQueuedForDeletion()&&GodotObject.IsInstanceValid(display)&&display.IsPresentationAlive&&ReferenceEquals(npcActors,display)&&value is NewRebindNpcRoleActions.EntityGroup group&&chosen.Any(candidate=>ReferenceEquals(candidate,group))&&actions.IsSourceAlive(group);
++  Task<bool> Select(object value,CancellationToken stop)
++  {
++   if(stop.IsCancellationRequested||!Current(value))return Task.FromResult(false);
++   var group=(NewRebindNpcRoleActions.EntityGroup)value;
++   // A busy session is not an expired Actor source. Decline this click without
++   // retiring the display; opening a menu does not issue Begin/Submit itself.
++   if(!actions.CanChoose(group))return Task.FromResult(false);
++   return Task.FromResult(OpenRoleMenu(group));
++  }
++  try{npcActors=display;AddChild(display);display.Mount(entries,Current,Select);}
++  catch{RetireNpcActors();throw;}
++ }
++}
+--- a/client/Business/NewRebindTaskTlsLobbyClient.QueuedNpcRoles.cs
++++ b/client/Business/NewRebindTaskTlsLobbyClient.QueuedNpcRoles.cs
+@@ -11,10 +11,25 @@
+    internal object Owner{get;}internal string Character{get;}internal long Connection{get;}internal uint Map{get;}internal long Epoch{get;}internal string Identity{get;}internal IReadOnlyList<NewRebindNpcRoleCandidate> Rows{get;}
+   }
+   internal NewRebindNpcRoleActions CreateRoleActions()=>new(this,NpcRoles);
+-  NpcRolesSnapshot? npcRoles;
++  NpcRolesSnapshot? npcRoles;bool npcRoleSourceRetired;
++  // Display provenance only. Pending is intentionally not a send permission.
++  internal bool IsRoleSourceAlive(NpcRolesSnapshot? value)
++  {
++   lock(stateGate)
++   {
++    if(value is null||!ReferenceEquals(value,npcRoles)||!ReferenceEquals(value.Owner,this)||npcRoleSourceRetired)return false;
++    try
++    {
++     bool valid=closed==0&&snapshot is not null&&ReferenceEquals(snapshot.Owner,this)&&active()&&connection.Connected&&connection.IsReceiveGeneration(generation)&&value.Character==snapshot.CharacterId&&value.Connection==snapshot.Connection&&value.Map==snapshot.Map&&value.Epoch==snapshot.Epoch;
++     if(!valid)npcRoleSourceRetired=true;
++     return valid;
++    }
++    catch{npcRoleSourceRetired=true;throw;}
++   }
++  }
+   internal NpcRolesSnapshot NpcRoles{get{lock(stateGate){if(npcRoles is null||!IsCurrent(npcRoles))throw new InvalidOperationException("queued_npc_roles_not_current");return npcRoles;}}}
+   internal bool IsCurrent(NpcRolesSnapshot? value)
+-  {lock(stateGate)return value is not null&&ReferenceEquals(value,npcRoles)&&ReferenceEquals(value.Owner,this)&&snapshot is not null&&IsCurrent(snapshot)&&value.Character==snapshot.CharacterId&&value.Connection==snapshot.Connection&&value.Map==snapshot.Map&&value.Epoch==snapshot.Epoch;}
++  {lock(stateGate)return IsRoleSourceAlive(value)&&pending is null;}
+   internal bool IsCurrent(NpcRolesSnapshot? value,NewRebindNpcRoleCandidate? row,NewRebindNpcRole requiredRole,uint quest)
+   {lock(stateGate)return value is not null&&row is not null&&IsCurrent(value)&&row.Role==requiredRole&&row.Quest==quest&&value.Rows.Any(candidate=>ReferenceEquals(candidate,row));}
+   void ReceiveNpcRolesReady(Packet packet)

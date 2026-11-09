@@ -1,0 +1,26 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Test -> /workspace/scratch/82170c2f696a/main-integration-validation-20261109/role-source-alive-test/build/Test/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.09
+PASS 1 new Shared role codec unique
+PASS 2 actual successful new Shared
+PASS 3 actual successful Store donor
+PASS 4 actual successful Core donor
+PASS 5 original group source alive and selectable
+PASS 6 foreign copied null sources do not retire real owner
+PASS 7 real TaskState reply held while pending
+PASS 8 pending retains display source only
+PASS 9 second real inspection rejected while pending
+PASS 10 no extra inspection while pending
+PASS 11 owner false permanently retires source
+PASS 12 owner true cannot resurrect old source
+PASS 13 actual first reply reconciled without extra reader
+PASS 14 settled reply cannot revive invalid source
+PASS 15 retired owner never reopens source
+PASS 16 owned TLS closes before deadline
+PASS TOTAL 16 ROLE_SOURCE_ALIVE owner

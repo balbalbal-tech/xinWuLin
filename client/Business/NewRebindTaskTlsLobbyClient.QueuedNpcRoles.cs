@@ -11,10 +11,25 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
    internal object Owner{get;}internal string Character{get;}internal long Connection{get;}internal uint Map{get;}internal long Epoch{get;}internal string Identity{get;}internal IReadOnlyList<NewRebindNpcRoleCandidate> Rows{get;}
   }
   internal NewRebindNpcRoleActions CreateRoleActions()=>new(this,NpcRoles);
-  NpcRolesSnapshot? npcRoles;
+  NpcRolesSnapshot? npcRoles;bool npcRoleSourceRetired;
+  // Display provenance only. Pending is intentionally not a send permission.
+  internal bool IsRoleSourceAlive(NpcRolesSnapshot? value)
+  {
+   lock(stateGate)
+   {
+    if(value is null||!ReferenceEquals(value,npcRoles)||!ReferenceEquals(value.Owner,this)||npcRoleSourceRetired)return false;
+    try
+    {
+     bool valid=closed==0&&snapshot is not null&&ReferenceEquals(snapshot.Owner,this)&&active()&&connection.Connected&&connection.IsReceiveGeneration(generation)&&value.Character==snapshot.CharacterId&&value.Connection==snapshot.Connection&&value.Map==snapshot.Map&&value.Epoch==snapshot.Epoch;
+     if(!valid)npcRoleSourceRetired=true;
+     return valid;
+    }
+    catch{npcRoleSourceRetired=true;throw;}
+   }
+  }
   internal NpcRolesSnapshot NpcRoles{get{lock(stateGate){if(npcRoles is null||!IsCurrent(npcRoles))throw new InvalidOperationException("queued_npc_roles_not_current");return npcRoles;}}}
   internal bool IsCurrent(NpcRolesSnapshot? value)
-  {lock(stateGate)return value is not null&&ReferenceEquals(value,npcRoles)&&ReferenceEquals(value.Owner,this)&&snapshot is not null&&IsCurrent(snapshot)&&value.Character==snapshot.CharacterId&&value.Connection==snapshot.Connection&&value.Map==snapshot.Map&&value.Epoch==snapshot.Epoch;}
+  {lock(stateGate)return IsRoleSourceAlive(value)&&pending is null;}
   internal bool IsCurrent(NpcRolesSnapshot? value,NewRebindNpcRoleCandidate? row,NewRebindNpcRole requiredRole,uint quest)
   {lock(stateGate)return value is not null&&row is not null&&IsCurrent(value)&&row.Role==requiredRole&&row.Quest==quest&&value.Rows.Any(candidate=>ReferenceEquals(candidate,row));}
   void ReceiveNpcRolesReady(Packet packet)

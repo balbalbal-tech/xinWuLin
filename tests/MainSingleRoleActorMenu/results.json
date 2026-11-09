@@ -1,0 +1,25 @@
+{
+  "checks": 111,
+  "mode": "normal-01",
+  "compile": 353,
+  "actor_partials": 47,
+  "root_partials": 6,
+  "input_paths": 465,
+  "output_paths": 173,
+  "allocated_before_results": 29478912,
+  "budget": 33554432,
+  "free": 2446946304,
+  "guard": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 46.89,
+    "peak_group_rss_kib": 835592,
+    "peak_process_rss_kib": 761496,
+    "command": [
+      "bash",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/role-actor-menu-test/run.sh",
+      "normal",
+      "normal-01"
+    ]
+  }
+}
