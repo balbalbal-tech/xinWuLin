@@ -1,0 +1,17 @@
+{
+  "checks": 19,
+  "final_exit": 0,
+  "engine_errors": false,
+  "source_pins_still_match": true,
+  "both_stage_file_bytes": 9138988,
+  "free_bytes_after": 2629447680,
+  "bridge_validation": "static only",
+  "tls_epoch_validation": "not run; owner predicate fixture",
+  "assembly_sha256": "76afd45568034da933cd9dfaccbd278916b7ad477707757b09e0e9725191b458",
+  "regression_history": [
+    "r1 startup user directory failure before Probe",
+    "r2 18 assertions passed but engine disconnect errors, not accepted as clean",
+    "r3 duplicate preserved Probe file compile failure before native",
+    "r4 explicit compile list, subscription ownership fix, 19 clean checks"
+  ]
+}
