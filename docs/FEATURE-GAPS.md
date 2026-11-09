@@ -3672,3 +3672,16 @@ Root显式Mount及同snapshot→OpenNpcGuideAsync的guide接线本批只静态�
 拟实施的是默认隔离的NEW定向攻击，不称原版锥形技能恢复。必须先证明：成功起手同intent冻结权威origin/方向，Actor起手及hurt后恢复与命中使用同一事实；零向量语义、半角边界与原距离/导航/life门一致；新profile精确协商新模式并要求方向，旧profile/旧wire不受扩字段影响；同intent方向不可漂移、过期/换life不能复活或延寿。现有四参ABI修复须保持。上述为候选验收清单，尚无新规则实现/运行结果；不可先把ContactEligible加角度门而让展示继续朝当前玩家。
 
 NPC在线组合当前证据断点与唯一Shared要求见已发布分支索引的“当前联合验收断点”；历史段落的未接/已验范围按各自固定提交读取，不将前置成果相加为联合成功。
+
+
+### main增量核对：对白展示失效与1267到访、交付（2026-11-09）
+
+以下更新当前集成状态；前文各固定提交的“尚未接入”保留为历史验收边界，不代表这些能力在当前main仍全部缺失。
+
+- **对白展示与动作失效保护已入main。** `cfb1b5ea81f9e5806445785d2bae72bec9ad0391` 保留已确认事实，但让失效展示永久解绑，防止晚到Pages重新打开旧面板；`14b7dcb3cb0ca857a4e9ef53684185fb37567ea6` 在按钮发送前和串行锁后复核展示代际，并隔离旧await异常对新Bind的影响。依据 [LatePages](../tests/MainLatePagesDisplay/README.md) 的30项与 [ActionGuard](../tests/MainDialogueActionGuard/README.md) 的31项真实View/controller组件证据及各自main输入等价核验；不是本次main重新运行。Root传入展示guard仍属静态接线，不把两组件结果相加为TLS或完整客户端验收。
+- **显式到访协议已入main。** `6155a50bad659f207d93d88c0f51ed00cb321b57` 增加queued Visit1267；服务器核当前owner、已接取Active0和真实目标接触，单次提交GuideVisit使任务Ready1，零奖励。[新main复验](../tests/MainQueuedVisitIntegration/README.md) 使用包含ActionGuard Lifetime的完整78源、新构建Store/Core，normal36与提交后Unknown32分别通过。Unknown退休且不自动重试；冷核是Store关闭重开，不是Directory或进程重启。
+- **显式交付协议已入main。** `98f184f5abf544c91b1e08961ba7cba8f5596f61` 在Visit基础上加入BeginSubmit1267与单次Submit。必须由真实Verifier准备，并持有原snapshot引用的一次性能力；复制、Inspect后旧能力及重复提交被拒。[新main复验](../tests/MainQueuedSubmitIntegration/README.md) 的78源normal46/Unknown45证明Completed、单次原奖励650及持久receipt；Unknown测试只篡改真实提交后的回包，不能扩为所有断网恢复或通用幂等恢复。该批不是UI或Host.Open部署验收。
+
+**尚未合入main的角色/UI链。** roles-v2来源、显式角色选择、Root菜单、单NPC拾取、Publisher对白与NEW手动到访按钮仍为独立本地候选，不能因上面的Visit/Submit协议发布而称界面已上线。本地Publisher目标81项包含真实原对白四次ACK及明确Accept；手动到访UI目标74项的Accept由实际API预置，移动为协议夹具，不能拼成一次“接取→移动→到访→领奖”的完整UI验收。普通Main登录入口、受限独立登录scene及原版自动到访触发均未由这些结果补齐。
+
+**NEW定向蓄力仍未通过当前main整合验收。** 前述设计清单之后已有本地实现与分域证据，但不得标为当前main完成。最近一次独立48MiB批准尝试因Godot无法加载场景引用的 `res://Probe.cs`，实际Actor Probe未执行且无PASS标记；守卫进程exit0不等于通过，后续TCP未运行。该目标保持停止，不借历史Actor/TCP结果替代，也未改变原版规则恢复结论。
