@@ -3648,3 +3648,11 @@ BasicAttackMissileSource固定prototype74、delay5/life11；DaxumiMissileSource�
 真实Host.Open/Serve/TLS的enabled29、queued-invalid29、legacy23对应补null门之前的源码；最终仅null防御变化后legacy-r2实际24检查通过，核null拒绝后合法owner仍可只读请求。旧源/结果保留，最终72直接编译源前后hash一致，原guard均过；不把各阶段合计作一次全量或最终全套重跑。
 
 Root两个文件本批仅静态薄转发，未编译或执行原生目标；既有原生root验收不自动覆盖新候选入口。尚无真实NPC Actor/model/camera点击、默认Main或登录scene接通；3个NPC模型资源目前仅只读核查，未运行加载/拾取，不能借monster Actor基线外推。旧“coordinator/root未消费”为前一提交边界，此次只关闭coordinator真实消费及有限root源码接线；受限scene及遗留IsRetired属性未发布、未重跑，资源阻碍保持。
+
+### 实际NPC模型与拾取闭合：独立原生域，非TLS整链
+
+固定提交 `6bd4ee5272d86e8678cbca52c8ac1b119889c00c`，来源 `docs/qa/rebind-npc-actor-selection-20261109/README.md`、`tests/RebindNpcActorSelection/README.md`。唯一生产适配器实际加载三publisher模型4024/4066/4067，用Camera3D射线与当前CPU蒙皮mesh AABB选最近原row引用；真实SubViewport.PushInput分派左键，非只调用模拟选择函数。原生最终68检查涵盖三模型两idle相位、同ray两真实命中最近选择、pose/heading、失效/隐藏/死亡/屏外/背后、pending重复和退休拒绝。48/64/66为重叠历史阶段，不累加。8.55s、group653948/process494668KiB，原guard通过。
+
+该域从固定技能供体f10627e的251真实源/47 Actor partial闭包source-link任务唯一adapter，实际PDB核身份，无旧Client DLL或stub；供体资源未改、未发布资源。fixture原row/current/select为受控输入，不是认证TLS快照。退休后pending完成仅释放清理，未单独断言continuation返回。小夹具归档须在原供体位置重放，不是任务树新目录可独立构建项目。
+
+Root显式Mount及同snapshot→OpenNpcGuideAsync的guide接线本批只静态核查，默认不自动挂载；没有TLS→root→Actor→对白联合执行。显示使用来源XYZ翻Z与heading，未用sourceGround，场景负责visual transform，非正式地图地面对齐。AABB不是三角形/碰撞器等价或像素验收；未验普通Main、登录scene或完整Client。此项解除真实三NPC模型/相机拾取前置，既有scene资源阻碍及整链接入缺口仍在。

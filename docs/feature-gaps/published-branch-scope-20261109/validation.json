@@ -4,6 +4,18 @@
   "scope": "Fixed Git blobs and ancestry only; no historical tests rerun",
   "sources": [
     {
+      "commit": "6bd4ee5272d86e8678cbca52c8ac1b119889c00c",
+      "path": "tests/RebindNpcActorSelection/README.md",
+      "sha256": "ecd43bcc52bf838f17706d0f0aed85f397021173c4455a286b46fbfee83af487",
+      "not_ancestor_of_main": true
+    },
+    {
+      "commit": "6bd4ee5272d86e8678cbca52c8ac1b119889c00c",
+      "path": "docs/qa/rebind-npc-actor-selection-20261109/README.md",
+      "sha256": "b58aac432681973ebf6d6b722723e876690695933a84618a872ee80b8ca03521",
+      "not_ancestor_of_main": true
+    },
+    {
       "commit": "28db3581af31793a21b1b4999eb3360918359413",
       "path": "docs/qa/rebind-npc-candidate-selection-20261109/README.md",
       "sha256": "6e6aedd18579e07b4ebaa148501c024e210edc8da9b2b139e1ec6fa9079be5d5",

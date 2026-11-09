@@ -45,3 +45,5 @@ queued对白传输：[3e1ce929](https://github.com/balbalbal-tech/xinWuLin/commi
 来源供给前置：[40b7bdf3](https://github.com/balbalbal-tech/xinWuLin/commit/40b7bdf368e079448c64441edf62501561e7bbeb)为显式协商的至多3个publisher快照，72源/8console模式；旧shape而非旧DLL兼容证据，尚无root/Actor点击接线，非完整roster或事务资格。
 
 候选消费：[28db3581](https://github.com/balbalbal-tech/xinWuLin/commit/28db3581af31793a21b1b4999eb3360918359413)将同owner原快照/row经原guide串行入口消费，锁后失效拒绝；29/29/23为pre-null版本，最终legacy24验证null拒绝不伤合法owner，72源身份一致。root两文件仅静态，非Actor点击/原生入口重验，默认null与受限scene阻碍不变。
+
+实际NPC拾取：[6bd4ee52](https://github.com/balbalbal-tech/xinWuLin/commit/6bd4ee5272d86e8678cbca52c8ac1b119889c00c)为68条真实三模型/Camera/CPU蒙皮AABB/PushInput检查，唯一adapter源码身份核验；fixture row非TLS来源，root/guide仅静态。sourceXYZ翻Z非sourceGround正式地图，非像素/Main/TLS整链，不与历史48/64/66相加。
