@@ -3600,3 +3600,10 @@ BasicAttackMissileSource固定prototype74、delay5/life11；DaxumiMissileSource�
 独立console夹具60检查/7真实TLS会话：真实任务1207前置、升3及合法移动后，1267 Begin持久化Genesis，四页ACK、Cancel、再Begin及读操作失效实际通过。**Begin不是只读**，Genesis也不是接取或奖励；1268/1269本轮只验证实际前置拒绝。另六会话为认证选角后的受控回包篡改或owner失效负例，不冒充六个成功任务流程。37.12s，group769620/process587288KiB，原guard无失败；66直接Compile输入不代表全部传递依赖身份，Dispose抛异常分支仅静态保证。原编译失败、r2异常分类失败及r3历史成功均保留。
 
 本次只关闭queued传输缺少Begin/ACK/Cancel的有限缺口，未新增Accept/Visit/Submit/Restore接入，未让scene或默认Main自动调用。此前独立启动scene的进程内存guard阻碍仍未关闭；本次是不同的既有console协议目标，不是场景重试、降格替代或原生UI成功。scene/config/tscn及其root accessor候选未混入此提交。
+
+### 后续实际能力：NEW低血狂暴与queued单次接取
+
+- 技能固定提交 `1aef0c94d5a739922d645e5007dd5d75cd51263b`，来源 `tests/EnrageWindup/README.md`：默认关闭、独立fresh-root profile `NEW-map93-owner-proactive-interrupt-enrage25-fresh-v1`，仅map93/prototype2009/model4343。实际攻击permit消费时，权威HP≤25将后续周期锁为1000ms，否则1500ms；降血不提前缩短已欠的旧周期，打断不退冷却。500ms蓄力、伤害/范围/导航/保护不变，内部context/cue同锁值，wire没有新增冷却字段。旧profile/canonical不变，跨root拒绝，无旧存档迁移。此为NEW临时玩法，**不是原版GS狂暴恢复**。
+- 狂暴验证分域：43条真实Core/authority/controller受控时钟边界；67条真实loopback TCP，合法移动/三击后观测周期约1513/1528/1527→1009ms（非精确服务器时钟），死亡nonce复活Life2、guide93→9；配置21+10检查。monster死亡/换代清锁实测，Host复活/transfer创建新controller及旧对象释放由实际调用链和生命周期结果共同限定；未注入晚包，也未验证新life重新感知。Main/完整Client/PS执行/TLS/Actor动画未验，不把分域数累加为一次全量。
+- 任务固定提交 `6d74fb701dcf4fd8f0ca6790cdd1692b3c694d49`，来源 `docs/qa/rebind-queued-accept-20261109/README.md`：显式Accept只允许当前owner/当前snapshot/同quest最近Begin全部顺序ACK后发送，发送前消费能力。Applied必须对应实际root+1与新hash；未知或坏回执退休、不自动重试。这是防重复提交能力，不是通用事务幂等恢复。
+- 接取验证三个独立真实TLS事务案例52/50/50检查，含重复前置检查，不是152独立行为。实际1267 Active一次持久提交且不发奖励；另外两例均在真实commit后篡改成OutcomeUnknown或坏Applied，客户端退休而服务端事务仍在。1268/1269成功接取、UI/默认Main、Submit/Visit/Restore及未知结果自动对账未接。既有scene进程guard阻碍未关闭，失败候选未混入这两项发布。

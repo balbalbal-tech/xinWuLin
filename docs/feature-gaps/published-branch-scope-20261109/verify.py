@@ -1,6 +1,9 @@
 import subprocess,json,hashlib,pathlib
 base='b40e2c87871573553ad2340f415fc12a3b67d7a2'
 rows=[
+('1aef0c94d5a739922d645e5007dd5d75cd51263b', 'tests/EnrageWindup/README.md', ['core-01:43', 'tcp-01:67', '21 real Bind/preflight', 'PowerShell was not executed', 'not an original GS']),
+('6d74fb701dcf4fd8f0ca6790cdd1692b3c694d49', 'docs/qa/rebind-queued-accept-20261109/README.md', ['normal: 52 checks', 'unknown: 50 checks', 'bad-applied: 50 checks', 'not** a general idempotent', 'Positive acceptance of1268/1269']),
+
 ('3e1ce9292e5de767375fa6d1d7452e934b45aef5', 'docs/qa/rebind-queued-guide-20261109/README.md', ['60 checks, seven TLS sessions', 'Begin is **not readonly**', 'Actual1268/1269 requests remain rejected', 'No scene or default Main', '66 explicit Compile-input']),
 ('5cc66a66ecd411fbef6e98c1f87b35c73e9ae663', 'tests/WindupDodgeTcp/README.md', ['407.9228ms', '281 checks', 'do not carry an intent ID', 'notTLS or Main/Actor']),
 ('efa0cccad634397b213a565ccd3a94133a728cbc', 'tests/WindupPhaseCorrection/README.md', ['41 assertions', '2000 ms DTO', 'Main/TCP/PowerShell were not rerun']),

@@ -4,6 +4,18 @@
   "scope": "Fixed Git blobs and ancestry only; no historical tests rerun",
   "sources": [
     {
+      "commit": "1aef0c94d5a739922d645e5007dd5d75cd51263b",
+      "path": "tests/EnrageWindup/README.md",
+      "sha256": "c6d240210f213ef94d235626e160d63bee5764c4f8b4b7c06e9a5bc0ae0a5ad3",
+      "not_ancestor_of_main": true
+    },
+    {
+      "commit": "6d74fb701dcf4fd8f0ca6790cdd1692b3c694d49",
+      "path": "docs/qa/rebind-queued-accept-20261109/README.md",
+      "sha256": "14dcc021ac5147c8a0325c1ca693df182bf3443fc84ccfcf7598bc4f4e1d039e",
+      "not_ancestor_of_main": true
+    },
+    {
       "commit": "3e1ce9292e5de767375fa6d1d7452e934b45aef5",
       "path": "docs/qa/rebind-queued-guide-20261109/README.md",
       "sha256": "b038f0174365a6fc6975c2d3e779612fbc8fe35ae9ecf2c25fb43ff667adfdc3",

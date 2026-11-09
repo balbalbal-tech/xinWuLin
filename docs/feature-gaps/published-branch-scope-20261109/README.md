@@ -33,3 +33,5 @@
 躲避回归：[5cc66a66](https://github.com/balbalbal-tech/xinWuLin/commit/5cc66a66ecd411fbef6e98c1f87b35c73e9ae663)新增默认500ms合法移动躲避的281条真实TCP检查（含分片循环），生产未改、非Main/Actor/TLS；伤害归因是时间线而非wire intentId。任务独立启动scene因原进程guard中止，未发布且不计为3ac034f4的新完成能力，详见FEATURE-GAPS阻碍条目。
 
 queued对白传输：[3e1ce929](https://github.com/balbalbal-tech/xinWuLin/commit/3e1ce9292e5de767375fa6d1d7452e934b45aef5)新增显式Begin/ACK/Cancel，60检查/7TLS含1267真实Genesis与六受控负例；1268/9仅前置拒绝。Begin非只读，未新增Accept/Submit或UI调用，独立scene原guard阻碍未关闭。
+
+新增实际能力：[1aef0c94](https://github.com/balbalbal-tech/xinWuLin/commit/1aef0c94d5a739922d645e5007dd5d75cd51263b)为默认关闭独立NEW低血狂暴，43 Core/67 TCP/21+10配置分域，非原版/Main/Actor；[6d74fb70](https://github.com/balbalbal-tech/xinWuLin/commit/6d74fb701dcf4fd8f0ca6790cdd1692b3c694d49)为queued显式单次Accept，52/50/50真实事务分域，非通用幂等恢复/UI/Restore。旧条目“Accept未做”为旧提交边界，不覆盖此次有限传输接入。
