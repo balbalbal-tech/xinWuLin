@@ -10,7 +10,7 @@ internal sealed partial class NewRebindNpcActorSelection:Node3D
 {
  internal sealed record Entry(object Reference,uint EntityId,uint PrototypeId,uint ModelId,string Name,Vector3 SourcePosition,float Heading);
  readonly List<(Entry Row,ActorView Actor)> actors=new();
- Func<object,bool>? current;Func<object,Task<bool>>? select;bool mounted,retired,selecting;
+ Func<object,bool>? current;Func<object,CancellationToken,Task<bool>>? select;bool mounted,retired,selecting;CancellationTokenSource? selectionStop;
  internal bool IsPresentationAlive=>!retired&&IsInsideTree()&&!IsQueuedForDeletion();
  internal Exception? Failure{get;private set;}
  internal static string ModelPath(uint prototype,uint model)
@@ -26,6 +26,8 @@ internal sealed partial class NewRebindNpcActorSelection:Node3D
   return "res://assets/characters/"+resource+".gltf";
  }
  internal void Mount(IReadOnlyList<Entry> entries,Func<object,bool> ownerCurrent,Func<object,Task<bool>> onSelect,SourceModelLoader? loader=null)
+ {ArgumentNullException.ThrowIfNull(onSelect);Mount(entries,ownerCurrent,(row,_)=>onSelect(row),loader);}
+ internal void Mount(IReadOnlyList<Entry> entries,Func<object,bool> ownerCurrent,Func<object,CancellationToken,Task<bool>> onSelect,SourceModelLoader? loader=null)
  {
   if(mounted||retired||!IsInsideTree()||IsQueuedForDeletion())throw new InvalidOperationException("queued_npc_display_mount");
   ArgumentNullException.ThrowIfNull(entries);ArgumentNullException.ThrowIfNull(ownerCurrent);ArgumentNullException.ThrowIfNull(onSelect);
@@ -66,12 +68,13 @@ internal sealed partial class NewRebindNpcActorSelection:Node3D
  internal async Task<bool> SelectAtAsync(Camera3D camera,Vector2 screen)
  {
   if(!TryPick(camera,screen,out var reference))return false;
-  selecting=true;
-  try{if(retired||!current!(reference!))return false;bool opened=await select!(reference!);return opened&&!retired&&current!(reference!);}
-  finally{selecting=false;}
+  selecting=true;using var intent=new CancellationTokenSource();selectionStop=intent;
+  try{if(retired||!current!(reference!))return false;bool opened=await select!(reference!,intent.Token);return opened&&!intent.IsCancellationRequested&&!retired&&current!(reference!);}
+  finally{if(ReferenceEquals(selectionStop,intent))selectionStop=null;selecting=false;}
  }
  public override async void _UnhandledInput(InputEvent input)
  {
+  if(input is InputEventMouseButton{ButtonIndex:MouseButton.Right,Pressed:true}&&selecting){CancelSelection();GetViewport().SetInputAsHandled();return;}
   if(input is not InputEventMouseButton{ButtonIndex:MouseButton.Left,Pressed:true} mouse)return;
   try
   {
@@ -81,9 +84,12 @@ internal sealed partial class NewRebindNpcActorSelection:Node3D
   }
   catch(Exception error){Failure=error;Retire();}
  }
+ // Intent cancellation only: the coordinator settles a sent durable command
+ // before stopping its still-current path. Never cancels the socket/receiver.
+ internal void CancelSelection()=>selectionStop?.Cancel();
  internal void Retire()
  {
-  if(retired)return;retired=true;Visible=false;current=null;select=null;
+  if(retired)return;retired=true;CancelSelection();Visible=false;current=null;select=null;
   foreach(var (_,actor) in actors)if(GodotObject.IsInstanceValid(actor)){actor.Hide();actor.GetParent()?.RemoveChild(actor);actor.QueueFree();}
   actors.Clear();
  }

@@ -11,6 +11,8 @@ internal sealed partial class NewRebindQueuedSessionRoot
  internal bool IsCurrent(NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.NpcCandidatesSnapshot candidates,NewRebindNpcCandidate row)=>!retired&&coordinator.IsCurrent(candidates,row);
  internal Task<bool> OpenNpcGuideAsync(NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.NpcCandidatesSnapshot candidates,NewRebindNpcCandidate row,CancellationToken stop,Func<bool>? presentationCurrent=null)
   =>OpenGuideCoreAsync((session,current)=>coordinator.BeginNpcGuideAsync(candidates,row,stop,current),presentationCurrent);
+ internal Task<bool> ApproachNpcGuideAsync(NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff.NpcCandidatesSnapshot candidates,NewRebindNpcCandidate row,CancellationToken stop,Func<bool>? presentationCurrent=null)
+  =>OpenGuideCoreAsync((session,current)=>coordinator.ApproachNpcGuideAsync(candidates,row,stop,current),()=>!stop.IsCancellationRequested&&(presentationCurrent?.Invoke()??true));
  internal Task<bool> OpenGuideAsync(uint quest,long selectedEntity,CancellationToken stop)
   =>OpenGuideCoreAsync((session,current)=>session.BeginDialogueAsync(quest,selectedEntity,stop,current));
  async Task<bool> OpenGuideCoreAsync(Func<NewRebindTaskSessionLifetime,Func<bool>,Task<bool>> begin,Func<bool>? presentationCurrent=null)
