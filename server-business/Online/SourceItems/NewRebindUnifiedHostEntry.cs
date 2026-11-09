@@ -9,8 +9,8 @@ namespace Jianxia2.BusinessHost.SourceItems;
 internal sealed class NewRebindUnifiedHostEntry:IDisposable
 {
  internal const string Mode="NEW-rebind-unified-host-existing-directory-v1";
- internal sealed record Deployment(int Version,string Mode,string DirectoryPath,string FactoryIdentity,string CatalogIdentity,string PopulationIdentity,string UnifiedIdentity,string TaskIdentity,string MovementIdentity);
- internal sealed record PublicContract(int Version,string Mode,string FactoryIdentity,string CatalogIdentity,string PopulationIdentity,string UnifiedIdentity,string TaskIdentity,string MovementIdentity);
+ internal sealed record Deployment(int Version,string Mode,string DirectoryPath,string FactoryIdentity,string CatalogIdentity,string PopulationIdentity,string UnifiedIdentity,string TaskIdentity,string MovementIdentity,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? NpcIdentity=null);
+ internal sealed record PublicContract(int Version,string Mode,string FactoryIdentity,string CatalogIdentity,string PopulationIdentity,string UnifiedIdentity,string TaskIdentity,string MovementIdentity,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? NpcIdentity=null);
  readonly NewOrdinaryCharacterDirectory directory;readonly NewRebindCharacterWorldRootFactory factory;
  readonly NewConfiguredWorldCatalog catalog;readonly NewConfiguredPopulationCatalog population;readonly NewGuide1267SourceBinding binding;readonly G.IMonotonicClock clock;
  readonly object gate=new();SslStream? owned;int state;
@@ -28,8 +28,8 @@ internal sealed class NewRebindUnifiedHostEntry:IDisposable
  internal static NewRebindUnifiedHostEntry Open(Deployment deployment,NewRebindCharacterWorldRootFactory factory,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,NewGuide1267SourceBinding binding,G.IMonotonicClock clock)
  {
   ArgumentNullException.ThrowIfNull(deployment);ArgumentNullException.ThrowIfNull(factory);ArgumentNullException.ThrowIfNull(catalog);ArgumentNullException.ThrowIfNull(population);ArgumentNullException.ThrowIfNull(binding);ArgumentNullException.ThrowIfNull(clock);
-  var expected=new PublicContract(1,Mode,factory.Identity,catalog.IdentitySha256,population.IdentitySha256,RebindUnifiedFrameRoute.Identity(binding),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256);
-  var supplied=new PublicContract(deployment.Version,deployment.Mode,deployment.FactoryIdentity,deployment.CatalogIdentity,deployment.PopulationIdentity,deployment.UnifiedIdentity,deployment.TaskIdentity,deployment.MovementIdentity);
+  var expected=new PublicContract(1,Mode,factory.Identity,catalog.IdentitySha256,population.IdentitySha256,deployment.NpcIdentity is null?RebindUnifiedFrameRoute.Identity(binding):RebindUnifiedFrameRoute.IdentityWithNpc(binding,population),NewRebindGuideFrameRoute.Identity(binding),RebindMovementFrameRoute.IdentitySha256,deployment.NpcIdentity is null?null:RebindNpcCandidates.Identity(population,binding));
+  var supplied=new PublicContract(deployment.Version,deployment.Mode,deployment.FactoryIdentity,deployment.CatalogIdentity,deployment.PopulationIdentity,deployment.UnifiedIdentity,deployment.TaskIdentity,deployment.MovementIdentity,deployment.NpcIdentity);
   if(supplied!=expected||!factory.MatchesTaskRuntime(catalog,population,binding))throw new InvalidDataException("rebind_host_deployment_identity");
   if(string.IsNullOrWhiteSpace(deployment.DirectoryPath)||!Path.IsPathFullyQualified(deployment.DirectoryPath)||!Directory.Exists(deployment.DirectoryPath))throw new InvalidDataException("rebind_host_existing_absolute_directory_required");
   for(string? path=Path.GetFullPath(deployment.DirectoryPath);path is not null;path=Path.GetDirectoryName(path))if((File.GetAttributes(path)&FileAttributes.ReparsePoint)!=0)throw new InvalidDataException("rebind_host_directory_link");
@@ -47,7 +47,7 @@ internal sealed class NewRebindUnifiedHostEntry:IDisposable
    if(directory.RequiresColdReopen)throw new InvalidOperationException("rebind_host_directory_cold_reopen_required");
    using var selection=await NewRebindTaskTlsSelection.AcceptAsync(stream,directory,factory,stop);
    if(selection is null)return;
-   using var route=await RebindUnifiedFrameRoute.AcceptAsync(stream,selection,catalog,population,binding,clock,stop);
+   using var route=await RebindUnifiedFrameRoute.AcceptAsync(stream,selection,catalog,population,binding,clock,stop,Contract.NpcIdentity is not null);
    while(await route.ProcessNextAsync(stop)){}
   }
   finally{Dispose();}

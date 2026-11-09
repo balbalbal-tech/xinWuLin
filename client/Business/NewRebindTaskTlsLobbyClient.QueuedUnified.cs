@@ -5,9 +5,9 @@ namespace Jianxia2.Client.Business;
 internal sealed partial class NewRebindTaskTlsLobbyClient
 {
  // Only an actual, validated Select reply can populate this private witness.
- sealed record QueuedSelection(NewCharacterLobbySelectionResult Reply,string Unified,string Task,string Movement);
+ sealed record QueuedSelection(NewCharacterLobbySelectionResult Reply,string Unified,string Task,string Movement,string? NpcIdentity);
  QueuedSelection? queuedSelection;int queuedIssued;
- internal async Task<QueuedUnifiedHandoff> BeginQueuedUnifiedAsync(Listing expected,NewCharacterDirectoryRow character,string unifiedIdentity,string taskIdentity,string movementIdentity,CancellationToken stop)
+ internal async Task<QueuedUnifiedHandoff> BeginQueuedUnifiedAsync(Listing expected,NewCharacterDirectoryRow character,string unifiedIdentity,string taskIdentity,string movementIdentity,CancellationToken stop,string? npcIdentity=null)
  {
   await serial.WaitAsync(stop);QueuedUnifiedHandoff? handoff=null;bool transferred=false;
   try
@@ -17,7 +17,7 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
    var selected=await Round(new(1,NewOrdinaryCharacterLobbyProtocol.Mode,++sequence,NewCharacterLobbyOperation.Select,SessionId:session,DirectoryId:listing.DirectoryId,DirectoryRevision:listing.Revision,SlotId:character.SlotId),deadline.Token);
    if(!selected.Accepted||selected.Selection is not{} selection||selection.DirectoryId!=listing.DirectoryId||selection.DirectoryRevision!=listing.Revision||selection.Character!=character)throw new InvalidDataException("queued_unified_selection_mismatch");
    Ready();stop.ThrowIfCancellationRequested();
-   queuedSelection=new(selection,unifiedIdentity,taskIdentity,movementIdentity);
+   queuedSelection=new(selection,unifiedIdentity,taskIdentity,movementIdentity,npcIdentity);
    if(Interlocked.CompareExchange(ref state,2,0)!=0)throw new ObjectDisposedException(nameof(NewRebindTaskTlsLobbyClient));
    transferred=true;handoff=new(this,stop);await handoff.SendJoinAsync();return handoff;
   }
@@ -92,7 +92,7 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
    if(Interlocked.CompareExchange(ref joinSent,1,0)!=0)throw new InvalidOperationException("queued_unified_join_already_sent");
    try
    {
-    var join=new NewRebindUnifiedJoin(1,NewRebindUnifiedProtocol.Mode,selected.Unified,selected.Reply.SelectionId);
+    var join=new NewRebindUnifiedJoin(1,NewRebindUnifiedProtocol.Mode,selected.Unified,selected.Reply.SelectionId,selected.NpcIdentity);
     await connection.SendPacketForGenerationAsync(generation,new(NewRebindUnifiedProtocol.Join,NewRebindUnifiedProtocol.Encode(join)),deadline.Token,outcome=>{if(outcome!=GameConnection.BinaryWriteOutcome.SocketWriteCompleted)Fail(new IOException("queued_unified_join_not_confirmed:"+outcome));});
    }
    catch(Exception e){Fail(e);throw;}
@@ -142,12 +142,18 @@ internal sealed partial class NewRebindTaskTlsLobbyClient
     if(reply.Version!=7||reply.Mode!=NewRebindGuideProtocol.Mode||reply.SessionIdentity!=selected.Task||reply.RequestId!=0||reply.Code!=NewRebindGuideCode.Ready||reply.Pages.Length!=0)throw new InvalidDataException("queued_unified_task_ready_scope");
     taskReady=reply;return;
    }
+   if(movementReady is not null){ReceiveNpcReady(packet);return;}
    if(packet.Opcode!=NewRebindMovementProtocol.Reply)throw new InvalidDataException("queued_unified_movement_ready_order");
    var move=NewRebindMovementProtocol.DecodeReply(packet.Payload);var state=move.State;
    if(move.Version!=1||move.Mode!=NewRebindMovementProtocol.Mode||move.Identity!=selected.Movement||move.RequestId!=0||move.Code!=NewRebindMovementCode.Ready||state is null||state.CharacterId!=selected.Reply.Character.CharacterId||state.StoreRevision!=taskReady.StoreRevision||state.RootSha256!=taskReady.RootSha256)throw new InvalidDataException("queued_unified_ready_scope");
    if(!active())throw new InvalidOperationException("queued_unified_owner_retired");
    // Stop remains the owner lifetime cancellation; only the handshake timer ends.
    movementReady=move;latestMovement=state;
+   if(selected.NpcIdentity is not null)return;
+   CompleteReady(state);
+  }
+  void CompleteReady(NewRebindMovementState state)
+  {
    snapshot=new(this,state.CharacterId,state.Map,state.Epoch,state.Connection,state.StoreRevision,state.RootSha256);
    deadline.CancelAfter(Timeout.InfiniteTimeSpan);ready.TrySetResult(snapshot);
   }

@@ -24,6 +24,8 @@ internal sealed class RebindMobileMapSession:IDisposable
  internal CombatQuestSnapshot ReadCurrent(){lock(gate){ObjectDisposedException.ThrowIf(closed,this);return map.ReadCurrent();}}
  internal NewRebindGuideFrameRoute AttachTaskDispatcher(SslStream stream,NewGuide1267SourceBinding binding,G.IMonotonicClock clock)
  {lock(gate){_=ReadCurrent();return new(stream,map,catalog,binding,clock,externalReader:true);}}
+ internal NewRebindNpcCandidates ReadNpcCandidates(string selection,NewConfiguredPopulationCatalog population,NewGuide1267SourceBinding binding)
+ {lock(gate)return map.WithCurrent((store,lease,journal,root)=>RebindNpcCandidates.Build(root,selection,population,binding));}
  internal bool Moving{get{lock(gate){_=ReadCurrent();return path.Count!=0;}}}
  internal bool RequestDestination(long revision,string rootHash,double x,double z)
  {
