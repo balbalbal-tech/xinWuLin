@@ -3682,6 +3682,10 @@ NPC在线组合当前证据断点与唯一Shared要求见已发布分支索引�
 - **显式到访协议已入main。** `6155a50bad659f207d93d88c0f51ed00cb321b57` 增加queued Visit1267；服务器核当前owner、已接取Active0和真实目标接触，单次提交GuideVisit使任务Ready1，零奖励。[新main复验](../tests/MainQueuedVisitIntegration/README.md) 使用包含ActionGuard Lifetime的完整78源、新构建Store/Core，normal36与提交后Unknown32分别通过。Unknown退休且不自动重试；冷核是Store关闭重开，不是Directory或进程重启。
 - **显式交付协议已入main。** `98f184f5abf544c91b1e08961ba7cba8f5596f61` 在Visit基础上加入BeginSubmit1267与单次Submit。必须由真实Verifier准备，并持有原snapshot引用的一次性能力；复制、Inspect后旧能力及重复提交被拒。[新main复验](../tests/MainQueuedSubmitIntegration/README.md) 的78源normal46/Unknown45证明Completed、单次原奖励650及持久receipt；Unknown测试只篡改真实提交后的回包，不能扩为所有断网恢复或通用幂等恢复。该批不是UI或Host.Open部署验收。
 
-**尚未合入main的角色/UI链。** roles-v2来源、显式角色选择、Root菜单、单NPC拾取、Publisher对白与NEW手动到访按钮仍为独立本地候选，不能因上面的Visit/Submit协议发布而称界面已上线。本地Publisher目标81项包含真实原对白四次ACK及明确Accept；手动到访UI目标74项的Accept由实际API预置，移动为协议夹具，不能拼成一次“接取→移动→到访→领奖”的完整UI验收。普通Main登录入口、受限独立登录scene及原版自动到访触发均未由这些结果补齐。
+**角色协议、动作选择与Completion已入main，UI链仍待合入。** `e101a93e3f2e16d79aadb0226d4c004607fa481a` 的 [roles新main复验](../tests/MainNpcRolesIntegration/README.md) 使用真实Shared角色类型、80编译输入和七模式68项，证明六角色/四实体来源及协商、原引用与owner边界；不是四模型或UI验收。`6d3fc75ac851b9898cde4f2d4235063056c88e64` 的 [动作选择复验](../tests/MainNpcActionsIntegration/README.md) 以81输入通过43项，保留原group/row引用，选择本身不发送Begin或Submit。`6a9688ab5806b82cd1f58d5e22f6d69ddf9efe0a` 的 [Completion复验](../tests/MainQueuedCompletionIntegration/README.md) 以82输入通过57/57/56项，真实编译保留ActionGuard的合成Lifetime；Verifier准备与确认提交分离，取消展示不撤销已提交奖励，未知回包退休不重试。三批均为组件/真实TLS范围，不是界面入口完成。
+
+Coordinator、Root角色接线、菜单、角色Actor、Publisher对白与NEW手动到访按钮仍为独立本地候选。本地Publisher目标81项包含真实原对白四次ACK及明确Accept；手动到访UI目标74项的Accept由实际API预置，移动为协议夹具，不能拼成一次“接取→移动→到访→领奖”的完整UI验收。普通Main登录入口、受限独立登录scene及原版自动到访触发均未由这些结果补齐。
+
+**来源工具缺失输入已恢复，不等于运行地图验收。** `386000dad5e5a8747025ba9e5dc68896dc0c6bbe` 恢复固定公开输入，原默认compiler可再生成43个与当前canonical逐字一致的文件，沿用 [恢复验证证据](../tests/MainCatalogDefaultRecovery/publication-scope.json)，不是本次文档更新重新运行。`4a8e89597db1f303b9be3ac9a211500f305524cf` 恢复三个原始地图定义见证文件；[当前契约说明](../tools/gs-map-source-catalog/DEFINITION-WITNESSES-RECOVERY.md) 的22检查含9结构拒绝，旧拒绝所有字节变化的断言失败仍保留，不声称旧5231/46套件或Host启动、地图激活通过。
 
 **NEW定向蓄力仍未通过当前main整合验收。** 前述设计清单之后已有本地实现与分域证据，但不得标为当前main完成。最近一次独立48MiB批准尝试因Godot无法加载场景引用的 `res://Probe.cs`，实际Actor Probe未执行且无PASS标记；守卫进程exit0不等于通过，后续TCP未运行。该目标保持停止，不借历史Actor/TCP结果替代，也未改变原版规则恢复结论。
