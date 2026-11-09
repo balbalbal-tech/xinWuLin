@@ -1,0 +1,17 @@
+#!/bin/bash
+set -euo pipefail
+source /workspace/scratch/82170c2f696a/cloud-toolchain-20261108/env.sh
+s=/workspace/scratch/82170c2f696a/main-integration-validation-20261109/roles-coordinator-test
+repo=/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108
+export MOVE_CASE="$1"; fresh="$s/fresh-$2"
+[[ ! -e "$fresh" ]]
+python - "$s" <<'PY'
+import pathlib,json,hashlib,sys
+s=pathlib.Path(sys.argv[1]);m=json.loads((s/'manifest.json').read_text())
+for k in ['files','deps','reused_store_core','actual_compile']:
+ for p,h in m[k].items():assert hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()==h,p
+assert hashlib.sha256(pathlib.Path(m['shared']['path']).read_bytes()).hexdigest()==m['shared']['sha256']
+PY
+dotnet build "$s/Test.csproj" -m:1 -p:DirectoryBuildPropsPath="$s/OutPaths.props" -p:HostAssemblyDirectory=/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0 -p:UseSharedCompilation=false -p:BuildInParallel=false -v:minimal
+cd "$repo"
+dotnet "$s/build/Test/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll" "$repo" "$fresh" "$repo/client/assets/maps"

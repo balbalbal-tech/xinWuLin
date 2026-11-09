@@ -7,9 +7,9 @@ internal sealed partial class NewRebindQueuedSessionCoordinator:IDisposable,INew
 {
  readonly NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff handoff;readonly object gate=new();
  readonly SemaphoreSlim presentations=new(1,1);
- NewRebindTaskFormAdapter? tasks;NewRebindTaskSessionLifetime? guide;readonly bool enableGuide;int closed;
- NewRebindQueuedSessionCoordinator(NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff handoff,bool enableGuide)
- {this.handoff=handoff;this.enableGuide=enableGuide;Ready=InitializeAsync();}
+ NewRebindTaskFormAdapter? tasks;NewRebindTaskSessionLifetime? guide;readonly bool enableGuide,enableNpcRoles;NewRebindNpcRoleActions? npcRoleActions;int closed;
+ NewRebindQueuedSessionCoordinator(NewRebindTaskTlsLobbyClient.QueuedUnifiedHandoff handoff,bool enableGuide,bool enableNpcRoles=false)
+ {this.handoff=handoff;this.enableGuide=enableGuide;this.enableNpcRoles=enableNpcRoles;Ready=InitializeAsync();}
  internal static async Task<NewRebindQueuedSessionCoordinator> SelectAsync(NewRebindTaskTlsLobbyClient lobby,NewRebindTaskTlsLobbyClient.Listing listing,NewCharacterDirectoryRow character,string unifiedIdentity,string taskIdentity,string movementIdentity,CancellationToken stop,bool enableGuide=false,string? npcIdentity=null)
  {
   ArgumentNullException.ThrowIfNull(lobby);
@@ -22,7 +22,7 @@ internal sealed partial class NewRebindQueuedSessionCoordinator:IDisposable,INew
   try
   {
    var ready=await handoff.Ready;
-   lock(gate){ObjectDisposedException.ThrowIf(closed!=0,this);if(enableGuide){guide=new(new NewRebindQueuedGuideExchange(handoff));tasks=guide.Tasks;}else tasks=new(new NewRebindQueuedTaskReadSource(handoff));}
+   lock(gate){ObjectDisposedException.ThrowIf(closed!=0,this);if(enableGuide){guide=new(new NewRebindQueuedGuideExchange(handoff));tasks=guide.Tasks;}else tasks=new(new NewRebindQueuedTaskReadSource(handoff));if(enableNpcRoles)npcRoleActions=handoff.CreateRoleActions();}
    return ready;
   }
   catch{Dispose();throw;}
@@ -66,6 +66,6 @@ internal sealed partial class NewRebindQueuedSessionCoordinator:IDisposable,INew
  {
   NewRebindTaskFormAdapter? display;
   lock(gate){if(Interlocked.Exchange(ref closed,1)!=0)return;display=tasks;}
-  try{display?.RetirePresentation();}finally{try{guide?.Dispose();}finally{handoff.Dispose();}}
+  try{npcRoleActions?.Retire();}finally{try{display?.RetirePresentation();}finally{try{guide?.Dispose();}finally{handoff.Dispose();}}}
  }
 }
