@@ -28,7 +28,7 @@ public partial class NewConfiguredSourceInventoryView
  {
   // NEW display-only tools, not the original inventory arrange/split commands.
   var bar=new HBoxContainer{Name="ReadonlyInventoryFilter",MouseFilter=MouseFilterEnum.Stop};body.AddChild(bar);
-  inventoryQuery=new LineEdit{Name="ReadonlyInventorySearch",PlaceholderText="搜索名称或库存键",MaxLength=128,ClearButtonEnabled=true,KeepEditingOnTextSubmit=true,SizeFlagsHorizontal=SizeFlags.ExpandFill,CustomMinimumSize=new(176,32),TooltipText="NEW只读搜索（Ctrl+F，Enter查看唯一结果）；按已验证名称或原始库存键匹配，不改变库存"};bar.AddChild(inventoryQuery);
+  inventoryQuery=new LineEdit{Name="ReadonlyInventorySearch",PlaceholderText="搜索名称或库存键",MaxLength=128,ClearButtonEnabled=true,KeepEditingOnTextSubmit=true,SizeFlagsHorizontal=SizeFlags.ExpandFill,CustomMinimumSize=new(120,32),TooltipText="NEW只读搜索（Ctrl+F，Enter查看唯一结果）；按已验证名称或原始库存键匹配，不改变库存"};bar.AddChild(inventoryQuery);
   inventoryCategory=new OptionButton{Name="ReadonlyInventoryCategory",CustomMinimumSize=new(136,32),TooltipText="NEW只读来源分类；数字直接来自已验证目录，未映射键单独保留，不推测用途或操作权限"};bar.AddChild(inventoryCategory);
   inventoryCategory.AddItem("全部分类");inventoryCategory.AddItem("未映射");
   inventorySourceClasses=NewMobileItemDirectory.Entries.Values.Where(entry=>entry is{SourcePrototypeAndIconJoinVerified:true,Metadata:not null}).Select(entry=>entry.Metadata!.Class).Distinct().Order().ToArray();
@@ -40,6 +40,13 @@ public partial class NewConfiguredSourceInventoryView
   };
   inventoryOrder=new OptionButton{Name="ReadonlyInventoryOrder",CustomMinimumSize=new(112,32),TooltipText="仅改变显示顺序，不整理或移动服务器物品"};bar.AddChild(inventoryOrder);
   inventoryOrder.AddItem("原顺序",0);inventoryOrder.AddItem("数量↓",1);inventoryOrder.AddItem("数量↑",2);
+  // NEW local display reset. Never refreshes or mutates the admitted inventory.
+  var reset=new Button{Name="ReadonlyInventoryResetFilter",Text="重置",CustomMinimumSize=new(56,32),TooltipText="清除只读搜索、分类和排序，返回首页；不发送请求"};bar.AddChild(reset);
+  reset.Pressed+=()=>
+  {
+   if(!IsVisibleInTree()||!source.IsVisibleInTree()||state.Display(current()) is null)return;
+   page=0;ResetInventoryFilter();Render();
+  };
   inventoryQuery.TextChanged+=text=>
   {
    string value=text.Trim();if(value==inventoryFilter)return;

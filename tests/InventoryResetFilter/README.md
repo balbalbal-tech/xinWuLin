@@ -1,0 +1,11 @@
+# NEW local inventory filter reset
+
+Adds one local Reset button to clear query/category/quantity ordering and return to first page. Existing name/raw-key/numeric-ID search is not duplicated. The query minimum width changes176→120 while preserving horizontal expansion so the reset56/category136/order112 plus gaps fit the existing narrow bar. No refresh, network request, item mutation, permission or server protocol is added. Outer/source visibility and current-owner display guards reject retired reset callbacks.
+
+Corrected reset-filter-02 passed85: prior75 plus10 covering established combined filters, actual960×540 reset/query geometry, physical reset clearing all controls and returning all65 rows, physical reset from final page to first, zero extra requests, hidden outer/source and owner replacement rejection. Filter setup uses explicit native TextChanged and ItemSelected signals; only reset/pagination clicks are physical viewport mouse dispatch. No OS/GPU/fullMain/live-server validation claim.
+
+First reset-filter-01 passed75 but failed the combined-filter fixture precondition before clicking Reset. Godot4.6.3 LineEdit.Text does not emit TextChanged; the fixture omitted that signal while explicitly emitting category/order signals. Corrected probe changes only both query assignments to emit TextChanged and adds a diagnostic; same85 assertions and both override source bytes. Original failed Probe/pins/PE/PDB identity and logs are retained.
+
+Exact tested Filter SHA514cf00d786bc259a202f7daebf2c79641544b4059031918366e0eb17a85458e. Explicit compiled-overrides-project uses this Filter override and the separately tested NGUIDetails override3d50bb7683ed3ec0ca368c11ef1d3576b47fcb8aa78da3eae1b8f392a22ea3d3;17 other production sources remain real. At run time formal Filter/Details remained frozen and50 pins were checked. Production Filter must be byte-identical to tested candidate when applied; publication of another item is not implied.
+
+Exit0/no bounded failure10.54s,peak group390472/process359796KiB,cumulative47,583,232B under original48MiB. Original90s/group1024/process768MiB/disk/runtime.lock protections unchanged. All history/formal frozen hashes rechecked; lock reacquired/released. All previous failures and successful identities retained. Text-only package.
