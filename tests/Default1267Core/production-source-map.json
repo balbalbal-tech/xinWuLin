@@ -1,0 +1,156 @@
+{
+  "candidate_only": true,
+  "publication_must_use_full_source_not_patch_only": true,
+  "changes": [
+    {
+      "kind": "replace-production-source",
+      "target": "server-business/All31ManualLevelAggregate/store/CombinedGuideEquipmentBootstrap.cs",
+      "full_source": "quest-default1267-core-preparation-20261110/runtime/first01/overlays/CombinedGuideEquipmentBootstrap.cs",
+      "full_source_sha256": "caaeef99ed1fa861afd52fd8979b7e8c8222590a939731136a9f22dc8f1c2fd7",
+      "bytes": 4945,
+      "review_patch": "quest-default1267-core-preparation-20261110/patches/CombinedGuideEquipmentBootstrap.cs.patch",
+      "review_patch_sha256": "cb0b028f6f4015283ae556833d3180c81b1a89f4c7a0b85dfa7d75a5934ead95",
+      "expected_base_sha256": "5afaae8d5c6297f8a29aaafdf8ccd55bd062f72555a0240abfae60b7fef47462",
+      "observed_formal_sha256": "5afaae8d5c6297f8a29aaafdf8ccd55bd062f72555a0240abfae60b7fef47462",
+      "precondition": "BASE_MATCH"
+    },
+    {
+      "kind": "replace-production-source",
+      "target": "server-business/All31ManualLevelAggregate/store/CombinedGuideOwnerRebind.cs",
+      "full_source": "quest-default1267-core-preparation-20261110/runtime/first01/overlays/CombinedGuideOwnerRebind.cs",
+      "full_source_sha256": "3c8ce4b12c95f12688e00a20ec14dd63a456e20870ea1b78fb17f26e2984cf77",
+      "bytes": 10291,
+      "review_patch": "quest-default1267-core-preparation-20261110/patches/CombinedGuideOwnerRebind.cs.patch",
+      "review_patch_sha256": "6ec5c25a4873d2b9b56f8b16e2f95df283417173e71538a3693879757c4291e6",
+      "expected_base_sha256": "5dc31d38bac1dc5f7732c63937587d078ef558f18ab189affe7ea5b23bb318b9",
+      "observed_formal_sha256": "5dc31d38bac1dc5f7732c63937587d078ef558f18ab189affe7ea5b23bb318b9",
+      "precondition": "BASE_MATCH"
+    },
+    {
+      "kind": "replace-production-source",
+      "target": "server-business/All31ManualLevelAggregate/store/CombinedGuideRootJournal.cs",
+      "full_source": "quest-default1267-core-preparation-20261110/runtime/first01/overlays/CombinedGuideRootJournal.cs",
+      "full_source_sha256": "681da53a14773690e046ee538760271be4c9ea30ecdd3ce4521a9d4c858651cb",
+      "bytes": 34399,
+      "review_patch": "quest-default1267-core-preparation-20261110/patches/CombinedGuideRootJournal.cs.patch",
+      "review_patch_sha256": "f7075264f5c0650cc1de44188a0196632edb7316ed85cd907bc82f0c75dadf68",
+      "expected_base_sha256": "cc7fdfa81a20a214e0941948f657a325d160827b7d91faeb21a65972fc4201c2",
+      "observed_formal_sha256": "cc7fdfa81a20a214e0941948f657a325d160827b7d91faeb21a65972fc4201c2",
+      "precondition": "BASE_MATCH"
+    },
+    {
+      "kind": "replace-production-source",
+      "target": "server-business/All31ManualLevelAggregate/store/FreshCombatQuestStore.cs",
+      "full_source": "quest-default1267-core-preparation-20261110/runtime/first01/overlays/FreshCombatQuestStore.cs",
+      "full_source_sha256": "3252bf0cb5e6ff770e57a4ef1c28325ff52a4e23c3f52e2855a7363be5acd7b2",
+      "bytes": 58134,
+      "review_patch": "quest-default1267-core-preparation-20261110/patches/FreshCombatQuestStore.cs.patch",
+      "review_patch_sha256": "42427a61fdc2930e7a609014904e35bc03ac048db39729b6e3811ffc51f1ea75",
+      "expected_base_sha256": "764acb89e340de539f3e93c577ef3a0081d7ffbde66a23b8b33492dd16b9fc89",
+      "observed_formal_sha256": "764acb89e340de539f3e93c577ef3a0081d7ffbde66a23b8b33492dd16b9fc89",
+      "precondition": "BASE_MATCH"
+    },
+    {
+      "kind": "replace-production-source",
+      "target": "server-business/All31ManualLevelAggregate/store/OrdinaryGenericFreshCreation.cs",
+      "full_source": "quest-default1267-core-preparation-20261110/runtime/first01/overlays/OrdinaryGenericFreshCreation.cs",
+      "full_source_sha256": "d5031d8f06eb2fb6a80ebacdc4e804d3be554fbf2c7e93976f42d5db999264fd",
+      "bytes": 4927,
+      "review_patch": "quest-default1267-core-preparation-20261110/patches/OrdinaryGenericFreshCreation.cs.patch",
+      "review_patch_sha256": "78a33e1852f0364dfd1cdba5062c82850386ef45d84be587a1e07c9170d60f07",
+      "expected_base_sha256": "8b97163085e8e295ebdee93455fbcd87c4547e40d4e1546dcf192fbba6a584c3",
+      "observed_formal_sha256": "8b97163085e8e295ebdee93455fbcd87c4547e40d4e1546dcf192fbba6a584c3",
+      "precondition": "BASE_MATCH"
+    },
+    {
+      "kind": "replace-production-source",
+      "target": "server-business/All31ManualLevelAggregate/store/OrdinaryPlayerLife.cs",
+      "full_source": "quest-default1267-core-preparation-20261110/runtime/first01/overlays/OrdinaryPlayerLife.cs",
+      "full_source_sha256": "58e7d57b463fa813a830c9c681d5110ed18bc0de29cf5eceaccb39f45b9fe446",
+      "bytes": 9801,
+      "review_patch": "quest-default1267-core-preparation-20261110/patches/OrdinaryPlayerLife.cs.patch",
+      "review_patch_sha256": "76bfc9153dcf60f4817f71c0568dc4e5756e3ac3a465d97be94155f39543ffb6",
+      "expected_base_sha256": "1471abea4fbbca8a4946086c0f554c6eacca972ca680b1ac7a7aadd70fb42230",
+      "observed_formal_sha256": "1471abea4fbbca8a4946086c0f554c6eacca972ca680b1ac7a7aadd70fb42230",
+      "precondition": "BASE_MATCH"
+    },
+    {
+      "kind": "replace-production-source",
+      "target": "server-business/All31ManualLevelAggregate/store/RootDeathHistory.cs",
+      "full_source": "quest-default1267-core-preparation-20261110/runtime/first01/overlays/RootDeathHistory.cs",
+      "full_source_sha256": "523f6b4bf729883c599991f53437260587e28dda7740ac548c8c01556ed65fef",
+      "bytes": 7492,
+      "review_patch": "quest-default1267-core-preparation-20261110/patches/RootDeathHistory.cs.patch",
+      "review_patch_sha256": "f9c39ebc0a5bed170062567bbc69a71c531b248e8d2719efc0a142897905f5d1",
+      "expected_base_sha256": "5327a39b5ba6dc06cb24a28d8a6f10d86efa0191ccad51e618699cd6fb0ddd1e",
+      "observed_formal_sha256": "5327a39b5ba6dc06cb24a28d8a6f10d86efa0191ccad51e618699cd6fb0ddd1e",
+      "precondition": "BASE_MATCH"
+    },
+    {
+      "kind": "replace-production-source",
+      "target": "server-business/All31ManualLevelAggregate/store/TrainingDamage.cs",
+      "full_source": "quest-default1267-core-preparation-20261110/runtime/first01/overlays/TrainingDamage.cs",
+      "full_source_sha256": "5f67959953f0532e21df5428cde9e95bb816db6058ee8ea938fabd8a6aad9ed4",
+      "bytes": 14306,
+      "review_patch": "quest-default1267-core-preparation-20261110/patches/TrainingDamage.cs.patch",
+      "review_patch_sha256": "9c1f8c17e3a5ca69bbb85013b0a76b0d180e8ce85ae3e9a7efc9c03210bc6408",
+      "expected_base_sha256": "91b17e8db964ec85cca1ec0c71c79726536cf0f47b951472841519bffd218e8d",
+      "observed_formal_sha256": "91b17e8db964ec85cca1ec0c71c79726536cf0f47b951472841519bffd218e8d",
+      "precondition": "BASE_MATCH"
+    },
+    {
+      "kind": "replace-production-source",
+      "target": "server-business/All31ManualLevelAggregate/store/TrainingEquipment.cs",
+      "full_source": "quest-default1267-core-preparation-20261110/runtime/first01/overlays/TrainingEquipment.cs",
+      "full_source_sha256": "7a05e5a00a9101f90d8440ecf6d18ff0d13dc62929e5ac5e95d57873afc3050d",
+      "bytes": 10797,
+      "review_patch": "quest-default1267-core-preparation-20261110/patches/TrainingEquipment.cs.patch",
+      "review_patch_sha256": "413d4010db7ef4be52ac9687a1579a9b0b5ebb426783fb57aaf813c3dd9a16ad",
+      "expected_base_sha256": "d1afd60666bc172824de315fd69039dc30942dbbb96a801553862a579ffdab73",
+      "observed_formal_sha256": "d1afd60666bc172824de315fd69039dc30942dbbb96a801553862a579ffdab73",
+      "precondition": "BASE_MATCH"
+    },
+    {
+      "kind": "new-production-source-compiled-not-routed",
+      "target": "server-business/All31ManualLevelAggregate/store/Default1267Fresh.cs",
+      "full_source": "quest-default1267-core-preparation-20261110/candidates/Default1267Fresh.cs",
+      "full_source_sha256": "572b284d939e5eb87b4efafdbaed88cdc8f3b500aeaa1eb2b859f1cdad70e545",
+      "bytes": 4127,
+      "expected_base_sha256": null,
+      "observed_formal_sha256": null,
+      "precondition": "ABSENT"
+    },
+    {
+      "kind": "new-production-source-compiled-not-routed",
+      "target": "shared/New_Default1267Protocol.cs",
+      "full_source": "quest-default1267-core-preparation-20261110/candidates/New_Default1267Protocol.cs",
+      "full_source_sha256": "5f78bbe35098381b00a54d7ccd4b4f83ed6c60fc985dcdf34935afd8ab17685b",
+      "bytes": 4042,
+      "expected_base_sha256": null,
+      "observed_formal_sha256": null,
+      "precondition": "ABSENT"
+    },
+    {
+      "kind": "new-production-source-compiled-not-routed",
+      "target": "shared/New_Default1267Reply.cs",
+      "full_source": "quest-default1267-core-preparation-20261110/fixture/NewDefault1267Reply.cs",
+      "full_source_sha256": "a34c9b6f19e06257512796a618e8e6b05d9da53677051d794dcc7897128bc5b1",
+      "bytes": 4933,
+      "expected_base_sha256": null,
+      "observed_formal_sha256": null,
+      "precondition": "ABSENT"
+    },
+    {
+      "kind": "new-production-source-compiled-not-routed",
+      "target": "server-business/Online/ReviewedGuide1267/NewDefault1267ContactWorld.cs",
+      "full_source": "quest-default1267-core-preparation-20261110/fixture/NewDefault1267ContactWorld.cs",
+      "full_source_sha256": "7ecd5c2257bfcdc4bbb54033aa4c8abb322914e03c175d850182c3cff1649913",
+      "bytes": 5678,
+      "expected_base_sha256": null,
+      "observed_formal_sha256": null,
+      "precondition": "ABSENT"
+    }
+  ],
+  "application_atomicity": "all13 sources one atomic commit; modified9 require new Default1267Fresh partial",
+  "new_source_registration": "compiled by existing SDK default glob immediately; not Host routed or default started"
+}

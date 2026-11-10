@@ -46,9 +46,9 @@ public sealed partial class FreshCombatQuestStore
  public G.GuideVisitCapability PrepareReviewedGuide1267Visit(AggregateLease owner,CombatQuestSnapshot expected)
  {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{return s.Core!.PrepareGuideVisit(1267);}finally{levelOperationBusy=false;}}}
  public G.GuideVisitCapability PrepareReviewedGuide1268Visit(AggregateLease owner,CombatQuestSnapshot expected)
- {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{return s.Core!.PrepareGuideVisit(1268);}finally{levelOperationBusy=false;}}}
+ {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{if(IsDefault1267Profile)throw Conflict("default1267_only_quest");return s.Core!.PrepareGuideVisit(1268);}finally{levelOperationBusy=false;}}}
  public G.GuideVisitCapability PrepareReviewedGuide1269Visit(AggregateLease owner,CombatQuestSnapshot expected)
- {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{return s.Core!.PrepareGuideVisit(1269);}finally{levelOperationBusy=false;}}}
+ {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{if(IsDefault1267Profile)throw Conflict("default1267_only_quest");return s.Core!.PrepareGuideVisit(1269);}finally{levelOperationBusy=false;}}}
  public G.OperationResult ConfirmReviewedGuide1267Visit(AggregateLease owner,CombatQuestSnapshot expected,G.GuideVisitCapability cap)
  {lock(gate){var s=RequireCombinedSession(owner,expected);levelOperationBusy=true;try{return s.Core!.ConfirmGuideVisit(cap);}finally{levelOperationBusy=false;}}}
  CombinedGuideSession RequireCombinedSession(AggregateLease owner,CombatQuestSnapshot expected)
@@ -170,7 +170,7 @@ public sealed partial class FreshCombatQuestStore
   G.ContactEvidence? issuedContact;string? contactRoot;long contactRevision;
   internal G.ContactEvidence PrepareContact(uint quest,G.ActionKind action,G.NpcIdentity npc)
   {
-   Owned();issuedContact=null;contactRoot=null;var root=store.current;
+   Owned();if(store.IsDefault1267Profile&&quest!=1267)throw Conflict("default1267_only_quest");issuedContact=null;contactRoot=null;var root=store.current;
    var cap=Core!.Prepare(quest,action,npc);
    if(!ReferenceEquals(root,store.current))throw Conflict("combined_contact_prepare_root_changed");
    issuedContact=cap;contactRoot=root.AggregateSha256;contactRevision=root.StoreRevision;return cap;
@@ -194,7 +194,7 @@ public sealed partial class FreshCombatQuestStore
   {RequireDirectPreviousRoot(o);RequireCombinedActive(store.current.ReviewedGuides1267!.Transactions.Last().Transaction.After,quest,instance,source,target);}
   public G.JournalAck Commit(G.QuestTransaction tx)
   {
-   try{Owned();_=Read();var old=store.current;var partition=old.ReviewedGuides1267!;var before=EffectiveReviewedState(partition);
+   try{Owned();_=Read();var old=store.current;var partition=old.ReviewedGuides1267!;var before=EffectiveReviewedState(partition);if(store.IsDefault1267Profile&&(partition.Revision>=4||tx.After.Quests.Any(q=>q.QuestId!=1267)||tx.After.Rewards.Any(r=>r.QuestId!=1267)))return new(G.CommitStatus.Rejected,"","");
     if(before?.Revision==0&&!IsContact(CombinedReviewedDeployment.Value.Get(1267).Publishers.Single()))return new(G.CommitStatus.Rejected,"","");
     if((before?.Revision is 2 or 3)&&!IsContact(CombinedReviewedDeployment.Value.Get(1267).Verifiers.Single()))return new(G.CommitStatus.Rejected,"","");
     if((before?.Revision is 5 or 6)&&!IsContact(CombinedReviewedDeployment.Value.Get(1268).Verifiers.Single()))return new(G.CommitStatus.Rejected,"","");
@@ -214,7 +214,7 @@ public sealed partial class FreshCombatQuestStore
  static string CombinedPreserved(Aggregate a){var n=System.Text.Json.JsonSerializer.SerializeToNode(a,Json)!.AsObject();n.Remove("storeRevision");n.Remove("reviewedGuides1267");return G.Policy.Hash(n);}
  static void ValidateCombinedHistory(string directory,Marker marker,PinnedPolicy policy,All31Registry registry,Func<byte[],CommitRecord,CombatQuestSnapshot>? decode)
  {
-  if(marker.Profile is not(CombinedGuideEquipmentProfile or CombinedGuideRebindProfile))return;if(decode is null)throw Conflict("combined_history_decoder_required");Aggregate? previousWire=null;CombatQuestSnapshot? previous=null;
+  if(marker.Profile is not(Default1267Profile or CombinedGuideEquipmentProfile or CombinedGuideRebindProfile))return;if(decode is null)throw Conflict("combined_history_decoder_required");Aggregate? previousWire=null;CombatQuestSnapshot? previous=null;
   var files=Directory.GetFiles(directory,"commit-*.json").Order(StringComparer.Ordinal);
   foreach(string file in files)
   {

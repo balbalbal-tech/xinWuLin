@@ -16,7 +16,7 @@ public sealed partial class FreshCombatQuestStore
  public const int MaximumReviewedOwnerBindings=64;
  public static string CombinedGuideRebindManifestSha256=>G.Policy.Hash(new{Version=2,Profile=CombinedGuideRebindProfile,Schema=18,BaseManifest=CombinedGuideEquipmentManifestSha256,QuestVersion=2,OwnerBinding=G.QuestEngine.ReviewedGuideOwnerBindingVersion,MaximumReviewedOwnerBindings,BusinessTransactions=10,Migration="none-fresh-only",EquipmentActions="disabled-in-first-rebind-slice"});
  public bool IsCombinedGuideRebindProfile=>marker.Profile==CombinedGuideRebindProfile;
- bool IsCombinedReviewedRuntimeProfile=>IsCombinedGuideEquipmentProfile||IsCombinedGuideRebindProfile;
+ bool IsCombinedReviewedRuntimeProfile=>IsDefault1267Profile||IsCombinedGuideEquipmentProfile||IsCombinedGuideRebindProfile;
  static ReviewedGuides1267Partition FreshRebindingGuides=>ReviewedGuides1267Partition.Fresh with{Version=2,OwnerBindings=ImmutableArray<ReviewedGuideOwnerBinding>.Empty};
  public static FreshCombatQuestStore CreateCombinedGuideRebinding(string directory,PinnedPolicy policy,QuestWorldPosition position,All31Registry registry,G.Deployment normal,G.Deployment reviewed,OrdinaryGenericFreshCreationPolicy creation,TimeProvider? clock=null)
  {RequireCombined(reviewed,creation);G.ReviewedGuideDeployment.Require(normal);return CreateInternal(directory,policy,position,registry,clock,false,deployment:normal,ordinaryLife:true,ordinaryCreation:creation,multiPartEquipment:true,combinedGuide:true,guideRebind:true);}

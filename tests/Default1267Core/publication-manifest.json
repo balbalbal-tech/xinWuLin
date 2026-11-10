@@ -1,0 +1,210 @@
+{
+  "candidate_only_no_formal_or_git_writes": true,
+  "schema": 22,
+  "wire_request": 63075,
+  "wire_response": 63076,
+  "source_count": 13,
+  "test_evidence_count": 6,
+  "metadata_count_excluding_manifest": 5,
+  "total_paths_including_this_manifest": 25,
+  "manifest_target": "tests/Default1267Core/publication-manifest.json",
+  "approved_runtime_manifest_sha256": "ba7edf57cf4bda067d9016607119b7e6b790887b3d05b7e34a08c28a06b8cb42",
+  "files": [
+    {
+      "kind": "replace-production-source",
+      "source": "quest-default1267-core-preparation-20261110/runtime/first01/overlays/CombinedGuideEquipmentBootstrap.cs",
+      "target": "server-business/All31ManualLevelAggregate/store/CombinedGuideEquipmentBootstrap.cs",
+      "sha256": "caaeef99ed1fa861afd52fd8979b7e8c8222590a939731136a9f22dc8f1c2fd7",
+      "bytes": 4945,
+      "expected_base_sha256": "5afaae8d5c6297f8a29aaafdf8ccd55bd062f72555a0240abfae60b7fef47462",
+      "precondition": "BASE_MATCH"
+    },
+    {
+      "kind": "replace-production-source",
+      "source": "quest-default1267-core-preparation-20261110/runtime/first01/overlays/CombinedGuideOwnerRebind.cs",
+      "target": "server-business/All31ManualLevelAggregate/store/CombinedGuideOwnerRebind.cs",
+      "sha256": "3c8ce4b12c95f12688e00a20ec14dd63a456e20870ea1b78fb17f26e2984cf77",
+      "bytes": 10291,
+      "expected_base_sha256": "5dc31d38bac1dc5f7732c63937587d078ef558f18ab189affe7ea5b23bb318b9",
+      "precondition": "BASE_MATCH"
+    },
+    {
+      "kind": "replace-production-source",
+      "source": "quest-default1267-core-preparation-20261110/runtime/first01/overlays/CombinedGuideRootJournal.cs",
+      "target": "server-business/All31ManualLevelAggregate/store/CombinedGuideRootJournal.cs",
+      "sha256": "681da53a14773690e046ee538760271be4c9ea30ecdd3ce4521a9d4c858651cb",
+      "bytes": 34399,
+      "expected_base_sha256": "cc7fdfa81a20a214e0941948f657a325d160827b7d91faeb21a65972fc4201c2",
+      "precondition": "BASE_MATCH"
+    },
+    {
+      "kind": "replace-production-source",
+      "source": "quest-default1267-core-preparation-20261110/runtime/first01/overlays/FreshCombatQuestStore.cs",
+      "target": "server-business/All31ManualLevelAggregate/store/FreshCombatQuestStore.cs",
+      "sha256": "3252bf0cb5e6ff770e57a4ef1c28325ff52a4e23c3f52e2855a7363be5acd7b2",
+      "bytes": 58134,
+      "expected_base_sha256": "764acb89e340de539f3e93c577ef3a0081d7ffbde66a23b8b33492dd16b9fc89",
+      "precondition": "BASE_MATCH"
+    },
+    {
+      "kind": "replace-production-source",
+      "source": "quest-default1267-core-preparation-20261110/runtime/first01/overlays/OrdinaryGenericFreshCreation.cs",
+      "target": "server-business/All31ManualLevelAggregate/store/OrdinaryGenericFreshCreation.cs",
+      "sha256": "d5031d8f06eb2fb6a80ebacdc4e804d3be554fbf2c7e93976f42d5db999264fd",
+      "bytes": 4927,
+      "expected_base_sha256": "8b97163085e8e295ebdee93455fbcd87c4547e40d4e1546dcf192fbba6a584c3",
+      "precondition": "BASE_MATCH"
+    },
+    {
+      "kind": "replace-production-source",
+      "source": "quest-default1267-core-preparation-20261110/runtime/first01/overlays/OrdinaryPlayerLife.cs",
+      "target": "server-business/All31ManualLevelAggregate/store/OrdinaryPlayerLife.cs",
+      "sha256": "58e7d57b463fa813a830c9c681d5110ed18bc0de29cf5eceaccb39f45b9fe446",
+      "bytes": 9801,
+      "expected_base_sha256": "1471abea4fbbca8a4946086c0f554c6eacca972ca680b1ac7a7aadd70fb42230",
+      "precondition": "BASE_MATCH"
+    },
+    {
+      "kind": "replace-production-source",
+      "source": "quest-default1267-core-preparation-20261110/runtime/first01/overlays/RootDeathHistory.cs",
+      "target": "server-business/All31ManualLevelAggregate/store/RootDeathHistory.cs",
+      "sha256": "523f6b4bf729883c599991f53437260587e28dda7740ac548c8c01556ed65fef",
+      "bytes": 7492,
+      "expected_base_sha256": "5327a39b5ba6dc06cb24a28d8a6f10d86efa0191ccad51e618699cd6fb0ddd1e",
+      "precondition": "BASE_MATCH"
+    },
+    {
+      "kind": "replace-production-source",
+      "source": "quest-default1267-core-preparation-20261110/runtime/first01/overlays/TrainingDamage.cs",
+      "target": "server-business/All31ManualLevelAggregate/store/TrainingDamage.cs",
+      "sha256": "5f67959953f0532e21df5428cde9e95bb816db6058ee8ea938fabd8a6aad9ed4",
+      "bytes": 14306,
+      "expected_base_sha256": "91b17e8db964ec85cca1ec0c71c79726536cf0f47b951472841519bffd218e8d",
+      "precondition": "BASE_MATCH"
+    },
+    {
+      "kind": "replace-production-source",
+      "source": "quest-default1267-core-preparation-20261110/runtime/first01/overlays/TrainingEquipment.cs",
+      "target": "server-business/All31ManualLevelAggregate/store/TrainingEquipment.cs",
+      "sha256": "7a05e5a00a9101f90d8440ecf6d18ff0d13dc62929e5ac5e95d57873afc3050d",
+      "bytes": 10797,
+      "expected_base_sha256": "d1afd60666bc172824de315fd69039dc30942dbbb96a801553862a579ffdab73",
+      "precondition": "BASE_MATCH"
+    },
+    {
+      "kind": "new-production-source-compiled-not-routed",
+      "source": "quest-default1267-core-preparation-20261110/candidates/Default1267Fresh.cs",
+      "target": "server-business/All31ManualLevelAggregate/store/Default1267Fresh.cs",
+      "sha256": "572b284d939e5eb87b4efafdbaed88cdc8f3b500aeaa1eb2b859f1cdad70e545",
+      "bytes": 4127,
+      "expected_base_sha256": null,
+      "precondition": "ABSENT"
+    },
+    {
+      "kind": "new-production-source-compiled-not-routed",
+      "source": "quest-default1267-core-preparation-20261110/candidates/New_Default1267Protocol.cs",
+      "target": "shared/New_Default1267Protocol.cs",
+      "sha256": "5f78bbe35098381b00a54d7ccd4b4f83ed6c60fc985dcdf34935afd8ab17685b",
+      "bytes": 4042,
+      "expected_base_sha256": null,
+      "precondition": "ABSENT"
+    },
+    {
+      "kind": "new-production-source-compiled-not-routed",
+      "source": "quest-default1267-core-preparation-20261110/fixture/NewDefault1267Reply.cs",
+      "target": "shared/New_Default1267Reply.cs",
+      "sha256": "a34c9b6f19e06257512796a618e8e6b05d9da53677051d794dcc7897128bc5b1",
+      "bytes": 4933,
+      "expected_base_sha256": null,
+      "precondition": "ABSENT"
+    },
+    {
+      "kind": "new-production-source-compiled-not-routed",
+      "source": "quest-default1267-core-preparation-20261110/fixture/NewDefault1267ContactWorld.cs",
+      "target": "server-business/Online/ReviewedGuide1267/NewDefault1267ContactWorld.cs",
+      "sha256": "7ecd5c2257bfcdc4bbb54033aa4c8abb322914e03c175d850182c3cff1649913",
+      "bytes": 5678,
+      "expected_base_sha256": null,
+      "precondition": "ABSENT"
+    },
+    {
+      "kind": "test-source",
+      "source": "quest-default1267-core-preparation-20261110/fixture/Program.cs",
+      "target": "tests/Default1267Core/evidence/Program.cs",
+      "sha256": "1496d6b9f0c383293a7d52d6a7de37525e4522f347355add749f711c55c4286e",
+      "bytes": 14285
+    },
+    {
+      "kind": "test-source",
+      "source": "quest-default1267-core-preparation-20261110/candidates/Default1267CoreChecks.cs",
+      "target": "tests/Default1267Core/evidence/CoreChecks.cs",
+      "sha256": "345962c7c614413bf812cda89503c437ea3d9751a0821f8e0081eb0637ff4980",
+      "bytes": 4685
+    },
+    {
+      "kind": "test-source",
+      "source": "quest-default1267-core-preparation-20261110/fixture/SourceIdentity.cs",
+      "target": "tests/Default1267Core/evidence/SourceIdentity.cs",
+      "sha256": "060ded3363b8fb8b5902fe7a000562a111c2a65500d64345dab22f6f495c4a2d",
+      "bytes": 4392
+    },
+    {
+      "kind": "verified-log",
+      "source": "quest-default1267-core-preparation-20261110/runtime/first01/step0.log",
+      "target": "tests/Default1267Core/evidence/build.log",
+      "sha256": "8d5b66df5264fb415288b79d464d2454324e0e2d877e43e5d668fcf494f9b9b3",
+      "bytes": 4181
+    },
+    {
+      "kind": "verified-log",
+      "source": "quest-default1267-core-preparation-20261110/runtime/first01/step1.log",
+      "target": "tests/Default1267Core/evidence/checks46.log",
+      "sha256": "b823f4d6e256a8f766061fd5380a42268660b36727bdca1fa7c3efef044a8c17",
+      "bytes": 1903
+    },
+    {
+      "kind": "guard-result",
+      "source": "quest-default1267-core-preparation-20261110/first01.result.json",
+      "target": "tests/Default1267Core/evidence/first01-result.json",
+      "sha256": "9a8920b217f2aa8219a1bfabf2c55b4eca77b1c989a3ba9fedff34e148fa04d1",
+      "bytes": 1658
+    },
+    {
+      "kind": "metadata",
+      "source": "quest-default1267-core-publication-20261110/HOST-NEXT.md",
+      "target": "tests/Default1267Core/HOST-NEXT.md",
+      "sha256": "8c9e4b029bb8d466afc90abfa2aa2dee459e0ec9c9fad564e14c3a649a631808",
+      "bytes": 3637
+    },
+    {
+      "kind": "metadata",
+      "source": "quest-default1267-core-publication-20261110/README.md",
+      "target": "tests/Default1267Core/README.md",
+      "sha256": "ffe81a7b6e6311b599c3c31886215dc56a29a9e27bbffeeb3c3389ed40e2e86f",
+      "bytes": 5036
+    },
+    {
+      "kind": "metadata",
+      "source": "quest-default1267-core-publication-20261110/evidence-source-map.json",
+      "target": "tests/Default1267Core/evidence-source-map.json",
+      "sha256": "ffe760c24cac378b85d9afea1dc8fe15bf893fd6338d889ea9985be5cb697920",
+      "bytes": 2095
+    },
+    {
+      "kind": "metadata",
+      "source": "quest-default1267-core-publication-20261110/production-source-map.json",
+      "target": "tests/Default1267Core/production-source-map.json",
+      "sha256": "25f4216aff2387a1725e896749f52238ff0c38b9cff3a3084ed4dad27e299ab5",
+      "bytes": 9607
+    },
+    {
+      "kind": "metadata",
+      "source": "quest-default1267-core-publication-20261110/verified-assembly-summary.json",
+      "target": "tests/Default1267Core/verified-assembly-summary.json",
+      "sha256": "9d4a70eeb1d9b51abfc9022f9e4dfb51486c307aceb6777a982dedee0d83755c",
+      "bytes": 4020
+    }
+  ],
+  "application_atomicity": "all13 production sources in one atomic commit",
+  "normal_project_status": "SDK glob auto-compile; complete formal Host/client build not performed; no runtime/default enablement"
+}

@@ -1,0 +1,55 @@
+{
+  "standalone_runner": false,
+  "excluded": [
+    "private Store roots",
+    "credentials",
+    "all DLL/PDB/native binaries",
+    "CLI caches",
+    "full runtime tree"
+  ],
+  "utf8_files": [
+    {
+      "kind": "test-source",
+      "source": "quest-default1267-core-preparation-20261110/fixture/Program.cs",
+      "target": "tests/Default1267Core/evidence/Program.cs",
+      "sha256": "1496d6b9f0c383293a7d52d6a7de37525e4522f347355add749f711c55c4286e",
+      "bytes": 14285
+    },
+    {
+      "kind": "test-source",
+      "source": "quest-default1267-core-preparation-20261110/candidates/Default1267CoreChecks.cs",
+      "target": "tests/Default1267Core/evidence/CoreChecks.cs",
+      "sha256": "345962c7c614413bf812cda89503c437ea3d9751a0821f8e0081eb0637ff4980",
+      "bytes": 4685
+    },
+    {
+      "kind": "test-source",
+      "source": "quest-default1267-core-preparation-20261110/fixture/SourceIdentity.cs",
+      "target": "tests/Default1267Core/evidence/SourceIdentity.cs",
+      "sha256": "060ded3363b8fb8b5902fe7a000562a111c2a65500d64345dab22f6f495c4a2d",
+      "bytes": 4392
+    },
+    {
+      "kind": "verified-log",
+      "source": "quest-default1267-core-preparation-20261110/runtime/first01/step0.log",
+      "target": "tests/Default1267Core/evidence/build.log",
+      "sha256": "8d5b66df5264fb415288b79d464d2454324e0e2d877e43e5d668fcf494f9b9b3",
+      "bytes": 4181
+    },
+    {
+      "kind": "verified-log",
+      "source": "quest-default1267-core-preparation-20261110/runtime/first01/step1.log",
+      "target": "tests/Default1267Core/evidence/checks46.log",
+      "sha256": "b823f4d6e256a8f766061fd5380a42268660b36727bdca1fa7c3efef044a8c17",
+      "bytes": 1903
+    },
+    {
+      "kind": "guard-result",
+      "source": "quest-default1267-core-preparation-20261110/first01.result.json",
+      "target": "tests/Default1267Core/evidence/first01-result.json",
+      "sha256": "9a8920b217f2aa8219a1bfabf2c55b4eca77b1c989a3ba9fedff34e148fa04d1",
+      "bytes": 1658
+    }
+  ],
+  "local_preservation_sha256": "55a1581f9264fceb8256d547d6d59dd721f7238348ddae121868ca3455344203"
+}

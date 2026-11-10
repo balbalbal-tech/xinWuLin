@@ -12,8 +12,9 @@ public sealed partial class FreshCombatQuestStore
  public const string TrainingDamageProfile="NEW-all31-ordinary-instance-damage-fresh-v3";
  public static string TrainingDamagePolicySha256=>NewTrainingDamagePolicy.Sha256;
  public static string TrainingDamageCombatPolicySha256=>NewCombatPolicy.Hash(new{OrdinaryPoseCombatPolicySha256,TrainingDamagePolicySha256,Proof="same-predecessor-root-equipment-v1",Recovery="adjacent-root-exact-delta-v1"});
- public bool IsTrainingDamageProfile=>marker.Profile==TrainingDamageProfile;
- private static bool HasTrainingEquipmentProfile(string profile)=>profile is TrainingEquipmentProfile or TrainingDamageProfile;
+ private static bool HasTrainingDamageProfile(string profile)=>profile is TrainingDamageProfile or Default1267Profile;
+ public bool IsTrainingDamageProfile=>HasTrainingDamageProfile(marker.Profile);
+ private static bool HasTrainingEquipmentProfile(string profile)=>profile is Default1267Profile or TrainingEquipmentProfile or TrainingDamageProfile;
  public int CurrentTrainingBaseDamage {get{lock(gate){Ready();if(!IsTrainingDamageProfile)throw Conflict("training_damage_profile");return TrainingBaseDamage(current.Equipment,current.Inventory);}}}
  public XinWuLin.All31Combat.InstanceSource.AttackPair CurrentTrainingAttackRange {get{lock(gate){Ready();if(!IsTrainingDamageProfile)throw Conflict("training_damage_profile");_=TrainingBaseDamage(current.Equipment,current.Inventory);return current.Equipment!.Equipped?NewOwnedTrainingWeaponPolicy.Attack(current.Equipment.Instance!):new(25,25);}}}
  public static FreshCombatQuestStore CreateTrainingDamageGeneric(string directory,PinnedPolicy policy,QuestWorldPosition position,All31Registry registry,G.Deployment deployment,OrdinaryGenericFreshCreationPolicy creation,TimeProvider? clock=null)
@@ -55,7 +56,7 @@ public sealed partial class FreshCombatQuestStore
  }
  private static int ValidateHistoricalDamageBinding(Aggregate before,CombatMutation p)
  {
-  if(before.Profile!=TrainingDamageProfile||before.SchemaVersion!=14||p.Kind!="Damage"||!NewTrainingDamagePolicy.MutationShape(p,true))throw Conflict("training_damage_history_profile");
+  if(!HasTrainingDamageProfile(before.Profile)||before.SchemaVersion!=SchemaFor(before.Profile,true)||p.Kind!="Damage"||!NewTrainingDamagePolicy.MutationShape(p,true))throw Conflict("training_damage_history_profile");
   ValidateEquipmentShape(before);var b=p.DamageBinding!;
   if(b.BeforeStoreRevision!=before.StoreRevision||b.BeforeAggregateSha256!=Codec.Hash(Bytes(before))||b.EquipmentSha256!=Codec.Hash(Bytes(before.Equipment))||!SameSourceDamageBinding(b,before.Equipment,before.Inventory,p.After.Targets.Single(t=>t.Identity.EntityId==p.EntityId) with{Hp=checked(p.After.Targets.Single(t=>t.Identity.EntityId==p.EntityId).Hp+p.Damage),Revision=p.After.Targets.Single(t=>t.Identity.EntityId==p.EntityId).Revision-1,DiedAtMilliseconds=null}))throw Conflict("training_damage_history_same_root");
   return b.BaseDamage;
@@ -68,13 +69,13 @@ public sealed partial class FreshCombatQuestStore
  // One ordered fold, never HP division. Every changed map is validated against its immediate predecessor.
  private static void ValidateTrainingDamageHistory(string directory,Marker marker,All31Registry registry,PinnedPolicy policy)
  {
-  if(marker.Profile!=TrainingDamageProfile)return;
+  if(!HasTrainingDamageProfile(marker.Profile))return;
   Aggregate? before=null;var maps=new Dictionary<uint,CombatMutation>();long sequence=0;string previousQuestCheckpoint="";
   foreach(var path in Directory.EnumerateFiles(directory).Where(p=>CommitPattern.IsMatch(Path.GetFileName(p))).Order(StringComparer.Ordinal))
   {
    var record=Parse<CommitRecord>(ReadFile(directory,Path.GetFileName(path),4096));var raw=ReadFile(directory,record.AggregateFile,MaximumAggregateBytes);
    if(record.Sequence!=sequence++||Codec.Hash(raw)!=record.AggregateSha256)throw Conflict("training_damage_history_root_hash");var after=Parse<Aggregate>(raw);
-   if(after.Profile!=TrainingDamageProfile||after.SchemaVersion!=14||after.StoreRevision!=record.Sequence||after.CharacterId!=marker.CharacterId)throw Conflict("training_damage_history_root_scope");
+   if(after.Profile!=marker.Profile||after.SchemaVersion!=SchemaFor(marker.Profile,true)||after.StoreRevision!=record.Sequence||after.CharacterId!=marker.CharacterId)throw Conflict("training_damage_history_root_scope");
    ValidateEquipmentShape(after);
    if(before is null){if(after.StoreRevision!=0||after.MapHashes.Count!=0)throw Conflict("training_damage_history_genesis");before=after;previousQuestCheckpoint=record.QuestCheckpointSha256;continue;}
    if(before.MapHashes.Keys.Except(after.MapHashes.Keys).Any())throw Conflict("training_damage_history_map_removed");

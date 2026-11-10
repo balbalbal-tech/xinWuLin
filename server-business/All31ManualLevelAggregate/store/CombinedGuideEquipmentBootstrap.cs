@@ -28,6 +28,7 @@ public sealed partial class FreshCombatQuestStore
  {if(p is null||p.Namespace!="ReviewedGuides1267"||(p.Version!=1||p.OwnerBindings is not null)||p.DeploymentSha256!=CombinedGuideDeploymentSha256||p.Transactions.IsDefault||p.Transactions.Length>10||p.Revision!=p.Transactions.Length)return false;long previous=0;foreach(var e in p.Transactions){if(e is null||e.RootRevision<=previous||!Hash(e.BeforeRootSha256)||e.Transaction is null||e.Transaction.After is null||e.Transaction.After.Rewards.IsDefault||e.Transaction.After.TotalEarned is not(0 or 650 or 1300 or 1950)||e.Transaction.AfterSha256!=G.Policy.Hash(e.Transaction.After)||e.Transaction.TransactionSha256!=G.Policy.Hash(e.Transaction with{TransactionSha256=""}))return false;previous=e.RootRevision;}return true;}
  static void ValidateCombinedBootstrap(Aggregate a)
  {
+  if(a.Profile==Default1267Profile){ValidateDefault1267Partition(a);return;}
   if(a.Profile==CombinedGuideRebindProfile){ValidateRebindingPartition(a);return;}
   if(a.Profile==GsFreshBootstrapProfile){if(!Bytes(a.ReviewedGuides1267).AsSpan().SequenceEqual(Bytes(ReviewedGuides1267Partition.Fresh)))throw Conflict("gs_fresh_reviewed_must_be_empty");return;}
   if(a.Profile!=CombinedGuideEquipmentProfile){if(a.ReviewedGuides1267 is not null)throw Conflict("combined_foreign_profile");return;}
