@@ -1,0 +1,9 @@
+# NEW training equipment damage presentation
+
+First bounded native run passed 26 checks, zero compiler warnings/errors. Native Godot component target compiles the actual View, four UI/asset dependencies and current standalone New_TrainingEquipmentProtocol.cs. No reused Shared DLL, full Client build, Host, persistence, actual Main scene, mouse hit-testing or pixel acceptance is claimed.
+
+Schema14 producer: server-business/Online/TrainingEquipment/NewTrainingEquipmentSession.cs Capture supplies CurrentTrainingAttackRange; TrainingDamage.cs returns (25,25) when unequipped. Distinct endpoints represent a high-exclusive input interval, not guaranteed damage. This change preserves ClaimLabel and all action permissions, callbacks and ownership fences.
+
+Passed 26 checks: legal current snapshots, protocol notice, unknown state, neutral claim label, fixed/interval input, removal of obsolete midpoint claim, version/equipment facts, actual native disabled/retired/hidden callbacks. Eight further checks use actual root-window resize to 1280x720 and 480x640, wait eight layout frames, and assert measured viewport size, automatic view fill, transformed panel bounds and enabled Close bounds. No hand-assigned View.Size. Previous text-only Probe and 19-pin manifest are preserved in stage/pre-run-text-only; the archived text-only version was never run. Prior ClaimLabel12 evidence stays unchanged and does not validate this newer View.
+
+Executed once in the granted exclusive window: 90s, group1024MiB/process768MiB, <=20MiB output, original guard, runtime.lock and disk thresholds. First run 4.27s, group RSS 363308 KiB/process 206696 KiB, final stage size 1638400 bytes. Original raw log retained externally, byte-identical .log.txt copy in evidence/current-20261109. All 19 prepared inputs were unchanged through execution, then this README was updated with the result. Lock was reacquired and released after completion.
