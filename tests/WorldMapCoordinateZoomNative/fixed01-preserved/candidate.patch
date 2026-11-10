@@ -1,0 +1,16 @@
+--- a/client/UI/ConfiguredWorldMapView.cs
++++ b/client/UI/ConfiguredWorldMapView.cs
+@@ -642,6 +642,13 @@
+     {
+         // Native typing can precede its deferred TextChanged signal.
+         if(_npcSearch is{} input)_npcQuery=input.Text;
++        // Preserve only this live owner/map's editable draft, not a movement target.
++        if(IsOpen&&_detail&&_state.SelectedMapId==_state.CurrentMapId&&
++            _coordinateDraftMap==_state.CurrentMapId&&_coordinateDraftEpoch==_state.OwnerEpoch&&
++            _coordinateX is{} x&&_coordinateZ is{} z&&
++            GodotObject.IsInstanceValid(x)&&GodotObject.IsInstanceValid(z)&&
++            x.IsInsideTree()&&z.IsInsideTree()&&x.IsVisibleInTree()&&z.IsVisibleInTree())
++        { _coordinateXDraft=x.Text;_coordinateZDraft=z.Text; }
+         var point=_detailEntityPointRatio;long generation=_state.ViewGeneration;
+         WorldMapLocalScrollTarget? center=null;
+         if(_detailImageScroll is{} old&&GodotObject.IsInstanceValid(old)&&old.IsInsideTree()&&
