@@ -133,11 +133,11 @@ public partial class NewConfiguredSourceInventoryView
   {
    detail.SetVisible("$btnGrid?",true);detail.SetText("$name","NEW 装备页");
    var action=detail.At<Button>("$pitchPoint/$btnGrid?/template")??throw new InvalidDataException("source_item_details_action_template_missing");
-   action.Name="ReadonlyItemTrainingEquipment";action.Disabled=false;action.TooltipText="读取这一件训练武器的服务端状态；不会自动装备或确认";
+   action.Name="ReadonlyItemTrainingEquipment";action.Disabled=TrainingOutcomeBlocked;action.TooltipText="读取这一件训练武器的服务端状态；不会自动装备或确认";
    action.Pressed+=()=>
    {
     var actual=current();var shown=state.Display(actual);
-    if(!IsVisibleInTree()||!state.IsOpen||own!=detailGeneration||detail is null||!detail.IsVisibleInTree()||actual is null||detailOwner is null||!SameIconOwner(detailOwner,actual)||page!=detailPage||!ReferenceEquals(shown,detailSnapshot)||!ReferenceEquals(shown,snapshot)||!trainingEnabled()||!NewTrainingEquipmentInventoryEntry.CanOpen(state.Status,shown,key))return;
+    if(!IsVisibleInTree()||TrainingOutcomeBlocked||!state.IsOpen||own!=detailGeneration||detail is null||!detail.IsVisibleInTree()||actual is null||detailOwner is null||!SameIconOwner(detailOwner,actual)||page!=detailPage||!ReferenceEquals(shown,detailSnapshot)||!ReferenceEquals(shown,snapshot)||!trainingEnabled()||!NewTrainingEquipmentInventoryEntry.CanOpen(state.Status,shown,key))return;
     trainingOpen?.Invoke();
    };
   }
@@ -147,7 +147,7 @@ public partial class NewConfiguredSourceInventoryView
   var openingFocus=GetViewport().GuiGetFocusOwner();
   detailReturnFocus=ReferenceEquals(openingFocus,inventoryQuery)||openingFocus is Button&&ReferenceEquals(openingFocus.GetParent(),detailRows)?openingFocus:null;
   detailReturnRowGeneration=rowGeneration;
-  source.Hide();
+  source.Hide();if(TrainingOutcomeBlocked)PresentTrainingOutcomeUnknownDetail();
  }
  private void ReleaseDetailIcon()
  {

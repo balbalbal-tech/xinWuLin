@@ -17,12 +17,18 @@ public partial class NewConfiguredSourceInventoryView : Control
  private Func<NewTrainingEquipmentSnapshot?> trainingSnapshot=()=>null;
  private Action? trainingOpen;
  private bool trainingEntryNotice;
+ private Func<bool> trainingOutcomeUnknown=()=>false;
+ private bool TrainingOutcomeBlocked=>trainingEntryNotice||trainingOutcomeUnknown();
  private const string TrainingEntryUnknownNotice="训练装备结果未知，请重新连接后核对，勿重复操作。";
  public void ShowTrainingOutcomeUnknown()
  {
-  trainingEntryNotice=true;Render();
+  trainingEntryNotice=true;Render();PresentTrainingOutcomeUnknownDetail();
+ }
+ private void PresentTrainingOutcomeUnknownDetail()
+ {
   if(detail is{} tip&&tip.At<Button>("$pitchPoint/$btnGrid?/template") is{} action&&action.Name=="ReadonlyItemTrainingEquipment")
   {
+   action.Disabled=true;
    if(tip.Component<Label>("$itemFlagInfo") is{} label)
    {
     // This notice owns only the source flag's 319x24 rectangle. The source
@@ -38,7 +44,7 @@ public partial class NewConfiguredSourceInventoryView : Control
    }
   }
  }
- public void ConfigureTraining(Func<bool> enabled,Func<NewTrainingEquipmentSnapshot?> snapshot,Action open){trainingEnabled=enabled;trainingSnapshot=snapshot;trainingOpen=open;}
+ public void ConfigureTraining(Func<bool> enabled,Func<NewTrainingEquipmentSnapshot?> snapshot,Action open,Func<bool>? outcomeUnknown=null){trainingEnabled=enabled;trainingSnapshot=snapshot;trainingOpen=open;trainingOutcomeUnknown=outcomeUnknown??(()=>false);}
  private static bool EquipmentMatches(NewInventoryReadSnapshot bag,NewTrainingEquipmentSnapshot equipment)=>bag.Scope.CharacterId==equipment.Owner.CharacterId&&bag.Scope.ConnectionGeneration==equipment.Owner.Connection&&bag.Scope.MapId==equipment.Owner.Map&&bag.Scope.MapEpoch==equipment.Owner.Epoch&&bag.Scope.WorldRevision==equipment.Owner.WorldRevision&&bag.Scope.StoreRevision==equipment.StoreRevision&&bag.Scope.AggregateSha256==equipment.AggregateSha256&&bag.Scope.InventorySha256==equipment.InventorySha256;
 
  private readonly List<NewConfiguredInventorySourceIcon> rowIcons=[];
@@ -77,7 +83,7 @@ public partial class NewConfiguredSourceInventoryView : Control
   var buttons=new HBoxContainer();body.AddChild(buttons);
   first=new Button{Name="ReadonlyInventoryFirstPage",Text="首页",TooltipText="NEW只读首页；不移动库存"};previous=new Button{Text="上一页"};next=new Button{Text="下一页"};last=new Button{Name="ReadonlyInventoryLastPage",Text="末页",TooltipText="NEW只读末页；不移动库存"};refresh=new Button{Text="刷新（只读）"};
   foreach(var b in new[]{first,previous,next,last,refresh}){b.MouseFilter=MouseFilterEnum.Stop;buttons.AddChild(b);}
-  training=new Button{Name="ReadonlyInventoryTrainingEquipment",Text="NEW · 这一件训练武器的装备登记",MouseFilter=MouseFilterEnum.Stop,Visible=false};body.AddChild(training);training.Pressed+=()=>{var bag=state.Display(current());if(IsVisibleInTree()&&trainingEnabled()&&NewTrainingEquipmentInventoryEntry.CanOpen(state.Status,bag))trainingOpen?.Invoke();};
+  training=new Button{Name="ReadonlyInventoryTrainingEquipment",Text="NEW · 这一件训练武器的装备登记",MouseFilter=MouseFilterEnum.Stop,Visible=false};body.AddChild(training);training.Pressed+=()=>{var bag=state.Display(current());if(IsVisibleInTree()&&!TrainingOutcomeBlocked&&trainingEnabled()&&NewTrainingEquipmentInventoryEntry.CanOpen(state.Status,bag))trainingOpen?.Invoke();};
   first.Pressed+=()=>{if(!IsVisibleInTree()||!source.IsVisibleInTree()||state.Display(current()) is null)return;page=0;Render();};
   last.Pressed+=()=>{if(!IsVisibleInTree()||!source.IsVisibleInTree()||state.Display(current()) is not{} snapshot)return;page=Math.Max(0,(InventoryDisplayEntries(snapshot).Length-1)/PageSize);Render();};
   // Retired/hidden bag callbacks cannot reopen the view or move its page.
@@ -94,9 +100,10 @@ public partial class NewConfiguredSourceInventoryView : Control
   var owner=current();var snapshot=state.Display(owner);
   Visible=state.IsOpen;if(!Visible){ClearInventoryFilterProjection();ReleaseIcons();ClearDetailRows();return;}
   refresh.Disabled=state.Loading;
-  var equipped=trainingSnapshot();training.Visible=trainingEnabled();training.Disabled=!NewTrainingEquipmentInventoryEntry.CanOpen(state.Status,snapshot);
+  if(trainingOutcomeUnknown())trainingEntryNotice=true;
+  var equipped=trainingSnapshot();training.Visible=trainingEnabled();training.Disabled=TrainingOutcomeBlocked||!NewTrainingEquipmentInventoryEntry.CanOpen(state.Status,snapshot);training.TooltipText=TrainingOutcomeBlocked?TrainingEntryUnknownNotice:"读取这一件训练武器的状态；不自动领取或装备";
   string progress=state.Status switch{"Loading"=>state.ExpectedPages is{} expected?$"同步中（已收到 {state.ReceivedPages}/{expected} 个分片；完整分页验证前不确认库存）":"同步中（等待分片；完整分页验证前不确认库存）","Rejected"=>"同步被拒绝","TimedOut"=>"同步超时","AwaitingWorld"=>"等待当前世界状态确认",_=>""};
-  if(snapshot is null){ClearInventoryFilterProjection();PresentDetailRows(owner,null);ReleaseIcons();status.Text=progress.Length>0?progress:"库存未同步";rows.Text="";rows.TooltipText="";first.Disabled=true;previous.Disabled=true;next.Disabled=true;last.Disabled=true;return;}
+  if(snapshot is null){ClearInventoryFilterProjection();PresentDetailRows(owner,null);ReleaseIcons();status.Text=progress.Length>0?progress:"库存未同步";if(TrainingOutcomeBlocked)status.Text+="\n"+TrainingEntryUnknownNotice;rows.Text="";rows.TooltipText="";first.Disabled=true;previous.Disabled=true;next.Disabled=true;last.Disabled=true;return;}
   var entries=InventoryDisplayEntries(snapshot);int count=entries.Length;int pages=Math.Max(1,(count+PageSize-1)/PageSize);page=Math.Clamp(page,0,pages-1);
   var visibleRows=entries.Skip(page*PageSize).Take(PageSize).Select(e=>NewConfiguredInventoryItemProjection.FromConfirmedRow(e.RawKey,e.Quantity)).ToArray();
   int mapped=visibleRows.Count(e=>e.HasVerifiedDirectoryEntry);
@@ -107,7 +114,7 @@ public partial class NewConfiguredSourceInventoryView : Control
   PresentIcons(owner!,visibleRows);
   PresentDetailRows(owner,snapshot);
   if(detailResourceNotice.Length>0)status.Text+="\n"+detailResourceNotice;
-  if(trainingEntryNotice)status.Text+="\n"+TrainingEntryUnknownNotice;
+  if(TrainingOutcomeBlocked){status.Text+="\n"+TrainingEntryUnknownNotice;PresentTrainingOutcomeUnknownDetail();}
   first.Disabled=page==0;previous.Disabled=page==0;next.Disabled=page+1>=pages;last.Disabled=page+1>=pages;
  }
  private static bool SameIconOwner(NewInventoryClientOwner a,NewInventoryClientOwner b)=>ReferenceEquals(a.Transport,b.Transport)&&a.LocalGeneration==b.LocalGeneration&&a.ReceiveGeneration==b.ReceiveGeneration&&a.Source.CharacterId==b.Source.CharacterId&&a.Source.ConnectionGeneration==b.Source.ConnectionGeneration&&a.Source.MapId==b.Source.MapId&&a.Source.MapEpoch==b.Source.MapEpoch;
