@@ -1,0 +1,9 @@
+# Pointer hold deactivation supplement
+
+59 checks passed on first attempt, four native input scenarios: mouse held/no deactivation stays deferred; application deactivation permits the pending rebuild; touch held/no deactivation stays deferred; application deactivation permits it. Each preserves an actively edited input until focus moves away. Subsequent pointer release cleanup also leaves movement/NPC/portal counters at zero.
+
+This is a supplement to resize-focus-retirement-20261110 PASS65. It uses the same exact candidate PointWalk partial, changes no production code, and does not rewrite the frozen65 package. All33 source inputs and all99 files in the prior publication manifest remained identical after execution. Mouse/touch events enter via Viewport.PushInput; deactivation is explicitly injected via Node.Notification. No OS event-delivery, full Main/server or pixel acceptance is claimed; no physical touch device was used.
+
+Original guard60s/group768MiB/process512MiB; same cumulative32MiB covers BOTH the prior fixture directory (including all preserved failures/PE/PDB) and this supplement. First execution exit0, 7.02s, group416664KiB/process256416KiB, combined peak5,816,320B. Disk preflight2415919104B/stop2281701376B unchanged; no limit trigger. Shared lock independently reacquired/released. Build0 warnings/errors. Source and donor assets verified before/after; PE/PDB and loaded module source identities checked by Probe.
+
+Publication excludes assets, binaries, caches, player saves and credentials. Local compiled artifacts remain preserved; their hashes are provided. Logs include internal build paths. Exact absolute-source project is a historical evidence fixture, not a portable clean-clone runner. Its32-source basis is frozen in the prior65 package, and candidate PointWalk remains at that package's override path. Recreate and verify a separate matching fixture before any future rerun; do not overwrite historical attempts.
