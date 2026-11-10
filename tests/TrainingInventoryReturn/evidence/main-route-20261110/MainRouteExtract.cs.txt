@@ -1,0 +1,66 @@
+using Jianxia2.Shared.ConfiguredWorld;
+using Jianxia2.Client.Business.Inventory;
+using Jianxia2.Client.UI;
+namespace Jianxia2.Client.Business;
+// Test-only peripheral spies around verbatim production Main methods below.
+public partial class NewConfiguredWorldMain
+{
+ public sealed class ModalSpy { public bool IsOpen; public void Close(){IsOpen=false;} }
+ public sealed class InventoryViewSpy { readonly Action open;public InventoryViewSpy(Action value){open=value;}public void Open()=>open(); }
+ readonly NewTrainingEquipmentClientState trainingEquipment;
+ readonly NewConfiguredInventoryReadClientState inventoryState=new();
+ NewTrainingEquipmentView? trainingEquipmentView;
+ public long? trainingEquipmentNpcGeneration;
+ long inventoryWindowGeneration;
+ InventoryViewSpy? inventoryView;
+ public NewTrainingEquipmentClientContext? Context;
+ public NewInventoryClientOwner? Owner;
+ NewTrainingEquipmentClientContext? TrainingEquipmentContext=>Context;
+ NewInventoryClientOwner? InventoryOwner=>Owner;
+ public bool InventoryOpen,CharacterOpen,RecordedQuestJournalOpen,GenericTalkOpen;
+ public bool HudAvailable=true;
+ bool SourceHudVisible=>HudAvailable&&!trainingEquipment.IsOpen;
+ public object? commandRevision,queuedMove,pendingPortal;
+ public ModalSpy worldMap=new(),npcView=new(),manualLevel=new(),questClient=new(),quest1202=new(),guide1203=new();
+ public readonly List<string> Events=[];
+ public int CancelCount,FreshReadCount,MutationCount;
+ public bool FreshInventoryPending=>inventoryState.Loading;
+ public NewConfiguredWorldMain(NewTrainingEquipmentClientState state,NewTrainingEquipmentClientContext c){trainingEquipment=state;Context=c;Owner=new(c.Transport,c.LocalGeneration,c.ReceiveGeneration,new(c.Owner.CharacterId,c.Owner.Connection,c.Owner.Map,c.Owner.Epoch,c.Owner.WorldRevision));trainingEquipmentView=null;trainingEquipmentNpcGeneration=null;}
+ public bool Allowed()=>CanReturnTrainingEquipmentToInventory(Context);
+ public void InvokeActualReturn()=>ReturnTrainingEquipmentToInventory();
+ void SendTrainingEquipment(NewTrainingEquipmentRequest request){Events.Add("send:"+request.Operation);if(request.Operation==NewTrainingEquipmentOperation.Cancel)CancelCount++;else MutationCount++;}
+ void CancelClickAttack()=>Events.Add("cancel-click");
+ void CancelNpcApproach()=>Events.Add("cancel-approach");
+ void ClearBasicAttackSelection()=>Events.Add("clear-selection");
+ void CloseNpc(){Events.Add("close-npc");npcView.Close();}
+ void EnsureInventoryView(){Events.Add("ensure-inventory");inventoryView??=new(()=>Events.Add("open-inventory-view"));}
+ Task RefreshInventoryRequest(){Events.Add("fresh-inventory-read");if(Owner is not null&&inventoryState.Refresh(Owner) is not null)FreshReadCount++;return Task.CompletedTask;}
+
+// BEGIN VERBATIM TRAINING MAIN
+ private bool CanReturnTrainingEquipmentToInventory(NewTrainingEquipmentClientContext? c)
+ {
+  if(c is null||!trainingEquipment.CanReturnToInventory(c)||TrainingEquipmentContext!=c||InventoryOwner is not{} owner||
+   InventoryOpen||CharacterOpen||RecordedQuestJournalOpen||worldMap.IsOpen||npcView.IsOpen||manualLevel.IsOpen||questClient.IsOpen||quest1202.IsOpen||guide1203.IsOpen||GenericTalkOpen||commandRevision is not null||queuedMove is not null)return false;
+  return owner.Source.CharacterId==c.Owner.CharacterId&&owner.Source.ConnectionGeneration==c.Owner.Connection&&owner.Source.MapId==c.Owner.Map&&owner.Source.MapEpoch==c.Owner.Epoch&&owner.Source.WorldRevision==c.Owner.WorldRevision;
+ }
+ private void ReturnTrainingEquipmentToInventory()
+ {
+  if(!CanReturnTrainingEquipmentToInventory(TrainingEquipmentContext))return;
+  // Preserve existing Cancel semantics, then explicit OpenInventory performs a fresh read.
+  CloseTrainingEquipment();OpenInventory();
+ }
+ private void CloseTrainingEquipment(bool notify=true)
+ {
+  trainingEquipmentNpcGeneration=null;var request=trainingEquipment.Close(TrainingEquipmentContext,notify);trainingEquipmentView?.Retire();if(request is not null)SendTrainingEquipment(request);
+ }
+// END VERBATIM TRAINING MAIN
+// BEGIN VERBATIM INVENTORY MAIN
+ private void OpenInventory()
+ {
+  if(!SourceHudVisible||InventoryOwner is not{} owner)return;
+  CancelClickAttack();CancelNpcApproach();ClearBasicAttackSelection();queuedMove=null;pendingPortal=null;
+  // An accepted server movement may finish: a read is not a stop/commit command.
+  CloseNpc();worldMap.Close();EnsureInventoryView();inventoryWindowGeneration=checked(inventoryWindowGeneration+1);inventoryState.Activate(owner,NewConfiguredInventoryRead.Mode);inventoryView!.Open();_ =RefreshInventoryRequest();
+ }
+// END VERBATIM INVENTORY MAIN
+}

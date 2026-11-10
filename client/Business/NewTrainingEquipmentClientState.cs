@@ -42,6 +42,8 @@ public sealed class NewTrainingEquipmentClientState
  private void RetirePrompt(){prompt=null;preparation=null;preparationSnapshot=null;}
  public NewTrainingEquipmentSnapshot? Display(NewTrainingEquipmentClientContext? current)=>Current(current)&&Last is{} s&&s.Owner==current!.Owner?s:null;
  public bool CanConfirm(NewTrainingEquipmentClientContext? current)=>IsOpen&&Current(current)&&shown==current&&!Pending&&!OutcomeUnknown&&prompt is{} p&&preparation is{} f&&f.Request.Owner==current!.Owner&&Display(current) is{} s&&preparationSnapshot is{} basis&&s.StoreRevision==basis.StoreRevision&&s.AggregateSha256==basis.AggregateSha256&&Elapsed(f.At)<p.ExpiresAfterMilliseconds;
+ // Explicit read-only navigation is unavailable until this exact view has settled.
+ public bool CanReturnToInventory(NewTrainingEquipmentClientContext? current)=>IsOpen&&Current(current)&&shown==current&&!Pending&&!MutationPending&&!OutcomeUnknown&&prompt is null&&preparation is null&&Display(current) is not null;
  private double Elapsed(long at){try{double t=clock.GetElapsedTime(at,clock.GetTimestamp()).TotalMilliseconds;return double.IsFinite(t)&&t>=0?t:double.PositiveInfinity;}catch{return double.PositiveInfinity;}}
  private NewTrainingEquipmentRequest Issue(NewTrainingEquipmentClientContext c,NewTrainingEquipmentOperation operation,NewTrainingEquipmentAction action=NewTrainingEquipmentAction.None,long revision=-1,string sha="",Guid ticket=default,uint npc=0)
  {

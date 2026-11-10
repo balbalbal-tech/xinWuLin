@@ -1,0 +1,9 @@
+# Narrow execution of verbatim production Main routes
+
+main-route-01 passed86: original31 plus55 route checks. Complete CanReturnTrainingEquipmentToInventory, ReturnTrainingEquipmentToInventory, CloseTrainingEquipment and OpenInventory bodies are copied byte-for-byte from pinned production files, then compiled in a minimum partial shell. verify_extract.py checks source-span and SHA equality before build; no manually rewritten route implementation. The three production changes remained identical to first31.
+
+Actual State and InventoryReadState execute. Tests execute the real helper and return/close/open method bodies to verify existing Cancel occurs before InventoryView.Open and a single fresh read, repeated invocation has no effect,19 Main modal/movement/owner conditions block all route effects, and6 state phases (read/prepare/ticket/confirm/unknown/fault) block the route. Exact production context getters, network Send, inventory View and full async RefreshInventoryRequest are peripheral spies, clearly marked in MainRouteExtract.cs.txt. Refresh spy invokes real InventoryState.Refresh. This is narrow extracted-method execution, not full Main scene/build/network/persistence validation.
+
+Original31 Probe/project/runner/pins/PE/PDB retained independently. New Probe and extracted shell are .cs.txt in this package to avoid accidental duplicate compilation; to reproduce86 in the isolated target, replace original Probe and add the extracted Main partial explicitly. The top-level portable original31 harness stays historical.
+
+Exit0/no bounded failure,4.51s,peak group356384/process215132KiB;final15,634,432B<original16MiB.24 pinned inputs and original31 preserved identities rechecked after run; runtime.lock reacquired/released. Original90s/group1024/process768MiB and disk thresholds unchanged. Runner reuses existing font only after its exact SHA matches, never overwrites or deletes old outputs. No budget/path change.

@@ -58,6 +58,19 @@ public partial class NewConfiguredWorldMain
   if(trainingEquipmentView is null){trainingEquipmentView=new(){Name="ConfiguredTrainingEquipment"};inventoryCanvas.AddChild(trainingEquipmentView);}
   RefreshTrainingEquipment();SendTrainingEquipment(request);
  }
+ // A deliberate return, never a shortcut around unknown-result or preparation locks.
+ private bool CanReturnTrainingEquipmentToInventory(NewTrainingEquipmentClientContext? c)
+ {
+  if(c is null||!trainingEquipment.CanReturnToInventory(c)||TrainingEquipmentContext!=c||InventoryOwner is not{} owner||
+   InventoryOpen||CharacterOpen||RecordedQuestJournalOpen||worldMap.IsOpen||npcView.IsOpen||manualLevel.IsOpen||questClient.IsOpen||quest1202.IsOpen||guide1203.IsOpen||GenericTalkOpen||commandRevision is not null||queuedMove is not null)return false;
+  return owner.Source.CharacterId==c.Owner.CharacterId&&owner.Source.ConnectionGeneration==c.Owner.Connection&&owner.Source.MapId==c.Owner.Map&&owner.Source.MapEpoch==c.Owner.Epoch&&owner.Source.WorldRevision==c.Owner.WorldRevision;
+ }
+ private void ReturnTrainingEquipmentToInventory()
+ {
+  if(!CanReturnTrainingEquipmentToInventory(TrainingEquipmentContext))return;
+  // Preserve existing Cancel semantics, then explicit OpenInventory performs a fresh read.
+  CloseTrainingEquipment();OpenInventory();
+ }
  private void CloseTrainingEquipment(bool notify=true)
  {
   trainingEquipmentNpcGeneration=null;var request=trainingEquipment.Close(TrainingEquipmentContext,notify);trainingEquipmentView?.Retire();if(request is not null)SendTrainingEquipment(request);
@@ -78,7 +91,7 @@ public partial class NewConfiguredWorldMain
    trainingEquipment.CanPrepare(c,NewTrainingEquipmentAction.Claim,TrainingClaimContact()),trainingEquipment.CanPrepare(c,NewTrainingEquipmentAction.Equip,false),trainingEquipment.CanPrepare(c,NewTrainingEquipmentAction.Unequip,false),trainingEquipment.CanConfirm(c),trainingEquipment.PromptAction,
    ()=>{if(Current()&&c is not null&&trainingEquipment.Read(c) is{} request)SendTrainingEquipment(request);},
    action=>{if(Current()&&c is not null&&trainingEquipment.Prepare(c,action,TrainingClaimContact(),NewTrainingEquipmentProtocol.TrainingNpcEntity) is{} request)SendTrainingEquipment(request);},
-   ()=>{if(Current()&&c is not null&&trainingEquipment.Confirm(c,own) is{} request)SendTrainingEquipment(request);},()=>{if(Current())CloseTrainingEquipment();});
+   ()=>{if(Current()&&c is not null&&trainingEquipment.Confirm(c,own) is{} request)SendTrainingEquipment(request);},()=>{if(Current())CloseTrainingEquipment();},CanReturnTrainingEquipmentToInventory(c),()=>{if(Current())ReturnTrainingEquipmentToInventory();});
  }
  private async void SendTrainingEquipment(NewTrainingEquipmentRequest request)
  {

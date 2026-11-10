@@ -1,0 +1,21 @@
+{
+  "training_source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/Business/New_ConfiguredWorldMain.TrainingEquipment.cs",
+  "training_sha256": "8f100632f1db036309aa1603041f2b987d241007d35d5fce5105c884b517f529",
+  "training_span_sha256": "de100a73a4db0ef75b10ee38ecb2b728d6cbf5a8ee931dae0082dd28f4b5ae7b",
+  "inventory_source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/Business/New_ConfiguredWorldMain.Inventory.cs",
+  "inventory_sha256": "debbaf8bea31fedcdc773f430604888617fdfd6bd8d13419b3013b579b2ee56a",
+  "inventory_span_sha256": "f4c541e54d932d2e71ff634ca338ab04fe54a00a356556abf06d29a0b5292dd9",
+  "includes": [
+    "CanReturnTrainingEquipmentToInventory",
+    "ReturnTrainingEquipmentToInventory",
+    "CloseTrainingEquipment",
+    "OpenInventory"
+  ],
+  "not_executed": [
+    "Main owner getters",
+    "full Main scene",
+    "network send",
+    "InventoryView",
+    "full RefreshInventoryRequest"
+  ]
+}
