@@ -1,0 +1,18 @@
+# Source slot/requirement actual Details native plan (not started)
+
+Independent new feature: two source-only projection helpers (slot65, requirements61) in actual confirmed inventory Details. It contains NO explicit-refresh candidate, MainHarness, read-refresh action, or paused-refresh test. Old48MiB fragment and paused48MiB refresh histories untouched. No target directory/Probe/build/cache created yet.
+
+## Source closure
+24 exact production/candidate files,172550 bytes, in source-closure.json. View is frozen root-readout candidate, Details is requirements61 atop slot65 atop readout; actual State/Filter/projection/SourcePrefab/icon components unchanged. RootReadout helper supplies existing delegate dependencies but training snapshot supplier remains absent: this test is source metadata, not another dual-root readout result. One Shared reference plus its PDB required; Godot installed SDK is a read-only dependency, all project bin/obj/.godot/cache/temp/logs remain inside bounded target. Probe will add one source. No Main callback spy claims complete Main; original action gate is statically preserved and no training action capability configured.
+
+## Full resource closure and initial budget
+19 exact assets verified SHA in resource-closure.json: original bag/details16 prefab/fonts/atlases plus all three remaining item atlas2/3/4. This covers all25 icons, including34925, unlike old fallback-only coverage. Assets logical54740851B, allocated54779904B (~52.24MiB). Three added atlases5558272+6172672+5853184 allocated. No resource omitted because a specific row is initially hidden.
+
+Propose first budget64MiB=67108864B. Assets54779904 + conservative native cache6000000 + build bin/obj/Shared DLL/PDB2500000 + preparation262144 + log/evidence1000000 =64542048B, leaving2566816B. Existing earlier native cache observed4874240, so this includes headroom but not an unbounded full import. Original90s1024MiB total/768MiB per-processRSS and disk reserve/serial lock. Prepare<=256KiB excludes read-only external source/assets (not copied until inside guard). If actual allocation exceeds limits, stop and preserve. No auto cap increase, deletion or migration. Need approval for first64MiB target before creation/runtime.
+
+## Actual proposed matrix
+Actual Root960x540, actual source prefab bag+Details, actual State synthetic legal confirmed snapshot containing25 canonical rows sorted correctly. Use distinct aggregate SHA for distinct revisions. Do not claim real Store producer or TCP. Physical mouse selects each actual row via query or paging; do not invoke private OpenDetail. Verify each opened detail contains source name, slot projection, source-level/career text, disclaimer, and exact raw code where present. Check text Label is wrapping inside scroll content; verify longest1005 description and nonzero-career rows can scroll to trailing disclaimer at960 width. Actual render keeps source strings plain, no BBCode/placeholder interpretation.
+
+Close/reopen same item; filter retained; owner change while detail open must retire it, clear old rows; capture actual Callable BEFORE node disposal then invoke it after retirement to prove no old open/send. Do not EmitSignal on freed node. Rebind fresh synthetic owner with actual State activation and valid new request scope, not silently reuse old-owner snapshot. Test loading and nonconfirmed stage do not expose source detail; unknown opaque key gets fallback and no invented slot or requirements. Count refresh/open action invocations at boundary; no equip/use/claim requests exist in fixture.
+
+Validation counts will be finalized with Probe, not claimed now. Pure65/61 remain separate from native execution. Full Main/server eligibility/original runtime remain untested by this target.
