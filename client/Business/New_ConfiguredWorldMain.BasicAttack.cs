@@ -22,25 +22,27 @@ public partial class NewConfiguredWorldMain
     {if(BasicAttackOwner is{} owner)basicAttackSelection.CaptureIssued(owner,all31Client.InstanceId,issued);RefreshBasicAttackBar();}
     private void ClearBasicAttackSelection(){basicAttackSelection.Clear();RefreshBasicAttackBar();}
     private bool TryResolveBasicAttackTarget(out uint entity)=>basicAttackSelection.TryResolve(BasicAttackOwner,all31Client.InstanceId,all31Client.Published,connection.Connected,!PlayerHealthHeroDead,out entity);
-    private bool BasicAttackInputAllowed(uint entity)
+    private bool BasicAttackInputAllowed(uint entity)=>BasicAttackGateSnapshot(entity).Allows;
+    private NewConfiguredBasicAttackGate BasicAttackGateSnapshot(uint entity)
     {
         bool world=BasicAttackOwner is not null&&all31MapRegistry is not null&&presentation is not null;
         return new NewConfiguredBasicAttackGate(options?.All31CombatEnabled==true,connection.Connected,ready,PlayerHealthAllowsAction,world,
             all31MapRegistry?.Candidates.ContainsKey(entity)==true,all31Client.Ready,BasicAttackTextFocused,travelSent||commandRevision is not null||queuedMove is not null,
-            BasicAttackModalOpen,npcClient.Pending is not null,world&&RuntimeAttackPose(entity,out _)).Allows;
+            BasicAttackModalOpen,npcClient.Pending is not null,world&&RuntimeAttackPose(entity,out _));
     }
     private void RefreshBasicAttackBar()
     {
         if(basicAttackBar is null||basicAttackButton is null||basicAttackNotice is null||!GodotObject.IsInstanceValid(basicAttackBar)||!GodotObject.IsInstanceValid(basicAttackButton)||!GodotObject.IsInstanceValid(basicAttackNotice))return;
         basicAttackBar.Visible=options?.All31CombatEnabled==true&&connection.Connected&&ready&&
             BasicAttackOwner is not null&&PlayerHealthAllowsAction&&!BasicAttackModalOpen;
-        bool selected=TryResolveBasicAttackTarget(out uint entity);bool allowed=selected&&BasicAttackInputAllowed(entity);basicAttackButton.Disabled=!allowed;
-        basicAttackNotice.Text=PlayerHealthHeroDead?"角色已倒下；选择已清除":!selected?"T 选择目标，1 普攻；也可点击怪物":all31Client.AttackPending||all31Client.WaitingForHealth?"等待服务器确认；不会连发":allowed?NewConfiguredBasicAttackTargetText.Format(all31Client.Published[entity]):"当前不可攻击；不会排队";
+        bool selected=TryResolveBasicAttackTarget(out uint entity);var gate=selected?BasicAttackGateSnapshot(entity):default;bool allowed=selected&&gate.Allows;basicAttackButton.Disabled=!allowed;
+        basicAttackButton.TooltipText=selected?NewConfiguredBasicAttackUnavailableText.Describe(gate.Reason)+"；不会排队或自动重试":"T 选择目标，1 普攻；此入口不是原版技能栏";
+        basicAttackNotice.Text=PlayerHealthHeroDead?"角色已倒下；选择已清除":!selected?"T 选择目标，1 普攻；也可点击怪物":gate.Reason==NewConfiguredBasicAttackUnavailableReason.CombatNotReady&&(all31Client.AttackPending||all31Client.WaitingForHealth)?"等待服务器确认；不会连发":allowed?NewConfiguredBasicAttackTargetText.Format(all31Client.Published[entity]):NewConfiguredBasicAttackUnavailableText.Describe(gate.Reason)+"；不会排队";
     }
     private void AttackSelectedBasicTarget()
     {
         if(!TryResolveBasicAttackTarget(out uint entity)){status.Text="NEW普通攻击：没有当前生命的目标，请按 T 选择或重新点击怪物";RefreshBasicAttackBar();return;}
-        if(!BasicAttackInputAllowed(entity)){status.Text="NEW普通攻击：输入/地图/目标状态尚未就绪；未发送，也不会自动重试";RefreshBasicAttackBar();return;}
+        var gate=BasicAttackGateSnapshot(entity);if(!gate.Allows){status.Text="NEW普通攻击："+NewConfiguredBasicAttackUnavailableText.Describe(gate.Reason)+"；未发送，也不会自动重试";RefreshBasicAttackBar();return;}
         // Keep the existing final gate, current world/target/pose versions, sequence and transport.
         AttackAll31Monster(entity);RefreshBasicAttackBar();
     }

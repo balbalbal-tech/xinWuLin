@@ -1,0 +1,110 @@
+{
+  "status": "first PASS15 native checks including exhaustive4096 gate equivalence; not full Main/TCP",
+  "checks": 15,
+  "exhaustive_gate_combinations": 4096,
+  "compiled_source_documents": 13,
+  "production_files": [
+    {
+      "path": "client/Business/New_ConfiguredBasicAttackSelection.cs",
+      "baseline_sha256": "c570ae37c4fd619b3d592e3757683f7822e8dff120ec16f8d2795b99bdf5fdbd",
+      "candidate": "tests/BasicAttackUnavailableHint/Candidates/New_ConfiguredBasicAttackSelection.cs",
+      "candidate_sha256": "268eb9cc54dc7c193ca45d5992719de05205a9265dc77084d73794feceb0880d"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.BasicAttack.cs",
+      "baseline_sha256": "8a5beaa978ce309a70ab8bf4edda330827afcc10c6a9e0b38066677c60042919",
+      "candidate": "tests/BasicAttackUnavailableHint/Candidates/New_ConfiguredWorldMain.BasicAttack.cs",
+      "candidate_sha256": "819de2f3ecd9372f65df50c24e12b393424faf61855a8269f0ff255a5513b71a"
+    }
+  ],
+  "text_files": [
+    {
+      "path": "tests/BasicAttackUnavailableHint/Candidates/New_ConfiguredBasicAttackSelection.cs",
+      "sha256": "268eb9cc54dc7c193ca45d5992719de05205a9265dc77084d73794feceb0880d"
+    },
+    {
+      "path": "tests/BasicAttackUnavailableHint/Candidates/New_ConfiguredWorldMain.BasicAttack.cs",
+      "sha256": "819de2f3ecd9372f65df50c24e12b393424faf61855a8269f0ff255a5513b71a"
+    },
+    {
+      "path": "tests/BasicAttackUnavailableHint/FixtureContext.cs",
+      "sha256": "0798ce47f992b7d6a7b53bba8e4fbc6a7f0b50174faef5161ae92699745b366b"
+    },
+    {
+      "path": "tests/BasicAttackUnavailableHint/Hint.csproj",
+      "sha256": "9cd1d9007e5746136bd77f78e274b70ab2d32d7792615dba3d7c5ba79f94fc28"
+    },
+    {
+      "path": "tests/BasicAttackUnavailableHint/HintProbe.cs",
+      "sha256": "cc8c33eb5c0fde3c3bf4df8a7091395bbaccb4269e77c8a3345b9301ff51ad98"
+    },
+    {
+      "path": "tests/BasicAttackUnavailableHint/Main.tscn",
+      "sha256": "46768cd119a2719b639eca31da3937602a2b496439e3880307e188deddf92edc"
+    },
+    {
+      "path": "tests/BasicAttackUnavailableHint/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "tests/BasicAttackUnavailableHint/README.md",
+      "sha256": "256d83d9b60e4b0dab43cf5153a8558d187b49c9cc881fd95f617148a4b984ee"
+    },
+    {
+      "path": "tests/BasicAttackUnavailableHint/SourceIdentity.cs",
+      "sha256": "cd0a14e8b5d74f2aed0a2f9bd48c4ba6471d24749217bb63819a6913c4939c57"
+    },
+    {
+      "path": "tests/BasicAttackUnavailableHint/candidate-pins.json",
+      "sha256": "b519cb396a53b0f6ca6da6e282dc600c8101f6ea8e46a3a673bc3d961168dafd"
+    },
+    {
+      "path": "tests/BasicAttackUnavailableHint/compiled-sources.json",
+      "sha256": "5b151c20264ae29ac99ef474ad8a165e5bb398dad5bdabf2f41a0ff48522585d"
+    },
+    {
+      "path": "tests/BasicAttackUnavailableHint/engine-first.log",
+      "sha256": "9e36ace5d50f394bf4dc7bc64a43ff52005e5e1bb7dffa66f24f08f80c8e98d1"
+    },
+    {
+      "path": "tests/BasicAttackUnavailableHint/first.disk.json",
+      "sha256": "3b88a6ec2d666f89cbfa76368c10e758bc0a659678f899f908bfed93fcedb607"
+    },
+    {
+      "path": "tests/BasicAttackUnavailableHint/first.log",
+      "sha256": "45280ad174ff7ca2e3bb58aae12bf7fb3ea1fdd7a7a6cb61e395e810fb00ef45"
+    },
+    {
+      "path": "tests/BasicAttackUnavailableHint/first.log.result.json",
+      "sha256": "4f8a61bebb215234110990f496ad8e109e084147110b4850710b5846fd4ef711"
+    },
+    {
+      "path": "tests/BasicAttackUnavailableHint/input-pins.json",
+      "sha256": "6f81e0486347f15b60daf9402f14406258765bb590acba43663ed61ae50c23d6"
+    },
+    {
+      "path": "tests/BasicAttackUnavailableHint/owner_run.py",
+      "sha256": "56043e838be67af893d0041db5b8c51cb380ba557dc36486e669ae347e6fb5a9"
+    },
+    {
+      "path": "tests/BasicAttackUnavailableHint/project.godot",
+      "sha256": "e6134e4eaacbd66b419faa276a5f4e9553520129cdbd8e377b91a3d90dcd20a9"
+    },
+    {
+      "path": "tests/BasicAttackUnavailableHint/result-review.md",
+      "sha256": "ac53940a2b7b453f33d888cc0d51e182b9bce37b2eb23bb3334cda85d070bfd6"
+    },
+    {
+      "path": "tests/BasicAttackUnavailableHint/run.sh",
+      "sha256": "93fa09f1c3e168a1530e5bb9cec55643a0a4bb2a987d738f4ad833129d59512b"
+    },
+    {
+      "path": "tests/BasicAttackUnavailableHint/runtime-identity-path.json",
+      "sha256": "764cf8f6984a4999ffc778e40874d0fb4ffe2980e592f25cbc51cbdd2c87bc77"
+    },
+    {
+      "path": "tests/BasicAttackUnavailableHint/verify_inputs.py",
+      "sha256": "64fe87cd5d081ef0625eee26263a15cafda02150dbca06b36447e49feec874dd"
+    }
+  ]
+}
