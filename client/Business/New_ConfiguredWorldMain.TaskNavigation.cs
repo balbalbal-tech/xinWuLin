@@ -83,7 +83,17 @@ public partial class NewConfiguredWorldMain
  void TickRecordedTaskNavigation()
  {
   if(!taskNavigation.Active)return;
-  if(TaskNavigationLifecycle is not{} lifecycle||!taskNavigation.Tick(lifecycle)){CancelRecordedTaskNavigation();status.Text="NEW任务导航已结束：身份/生命/范围变化或60秒期限已到；不追加步骤，已启动的原传送流程仍继续。";return;}
+  var stopReason=NewRecordedTaskNavigationIntent.StopReason.ScopeChanged;
+  if(TaskNavigationLifecycle is not{} lifecycle||!taskNavigation.Tick(lifecycle,out stopReason))
+  {
+   CancelRecordedTaskNavigation();
+   status.Text=(stopReason switch
+   {
+    NewRecordedTaskNavigationIntent.StopReason.DeadlineExpired=>"NEW任务导航：60秒期限已到，已停止本地续行。",
+    NewRecordedTaskNavigationIntent.StopReason.ClockUnconfirmed=>"NEW任务导航：计时未确认，已停止本地续行。",
+    _=>"NEW任务导航：当前角色、生命或地图范围已变化，已停止本地续行。"
+   })+"已发送的移动或原传送流程仍继续，不撤回、不自动重试。";return;
+  }
   if(taskNavigation.Stage==NewRecordedTaskNavigationIntent.Phase.GuideApproach)
   {if(!travelSent&&pendingPortal!=taskNavigation.PortalKey)CancelRecordedTaskNavigation();return;}
   if(taskNavigation.Stage is NewRecordedTaskNavigationIntent.Phase.TravelStarted or NewRecordedTaskNavigationIntent.Phase.TravelAttempted)return;

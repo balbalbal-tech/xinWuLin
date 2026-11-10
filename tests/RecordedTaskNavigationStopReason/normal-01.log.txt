@@ -1,0 +1,150 @@
+ALL_INPUT_PINS_MATCH; actual Intent+ClientState+Program; Main static only
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/main-integration-validation-20261109/recorded-navigation-stop-reason-20261109/NavigationStop.csproj (in 64 ms).
+  NavigationStop -> /workspace/scratch/82170c2f696a/main-integration-validation-20261109/recorded-navigation-stop-reason-20261109/build/NavigationStop/bin/Debug/net8.0/NavigationStop.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.47
+PASS 1 canonical career3 source matches existing exact Main NPC resolver
+PASS 2 accepted source1207 can navigate to its task NPC
+PASS 3 ineligible or foreign recorded row refused 2
+PASS 4 ineligible or foreign recorded row refused 3
+PASS 5 ineligible or foreign recorded row refused 4
+PASS 6 ineligible or foreign recorded row refused 5
+PASS 7 ineligible or foreign recorded row refused 6
+PASS 8 ineligible or foreign recorded row refused 7
+PASS 9 ineligible or foreign recorded row refused 8
+PASS 10 ineligible or foreign recorded row refused 9
+PASS 11 existing1207 submission navigation preserved
+PASS 12 existing1204 accepted shape preserved
+PASS 13 same-map click starts read-only navigation intent
+PASS 14 fresh journal read required before approach
+PASS 15 matching fresh1207 fact admits existing NPC approach
+PASS 16 talk navigation grants no attack or guide action
+PASS 17 explicit cancel retires continuation
+PASS 18 untrusted or duplicate start refused 17
+PASS 19 untrusted or duplicate start refused 18
+PASS 20 untrusted or duplicate start refused 19
+PASS 21 untrusted or duplicate start refused 20
+PASS 22 new explicit start binds read
+PASS 23 changed task fact stops continuation, never submits
+PASS 24 start lifecycle case 23
+PASS 25 owner or life change cancels 24
+PASS 26 start lifecycle case 25
+PASS 27 owner or life change cancels 26
+PASS 28 start lifecycle case 27
+PASS 29 owner or life change cancels 28
+PASS 30 start lifecycle case 29
+PASS 31 owner or life change cancels 30
+PASS 32 cross-map requires existing portal
+PASS 33 cross-map starts ordinary guide approach
+PASS 34 existing travel intent order preserved
+PASS 35 arrival still requires new entry read
+PASS 36 fresh post-travel proof permits source NPC approach
+PASS 37 deadline case starts
+PASS 38 unchanged exact60-second deadline
+PASS 39 original bool Tick CLR signature remains available
+PASS 40 reason fixture start: start instant
+PASS 41 exact reason and original continuation outcome: start instant
+PASS 42 same single cancellation generation: start instant
+PASS 43 stop removes continuation authority: start instant
+PASS 44 old bool caller has identical outcome: start instant
+PASS 45 reason fixture start: one millisecond before deadline
+PASS 46 exact reason and original continuation outcome: one millisecond before deadline
+PASS 47 same single cancellation generation: one millisecond before deadline
+PASS 48 stop removes continuation authority: one millisecond before deadline
+PASS 49 old bool caller has identical outcome: one millisecond before deadline
+PASS 50 reason fixture start: exact deadline
+PASS 51 exact reason and original continuation outcome: exact deadline
+PASS 52 same single cancellation generation: exact deadline
+PASS 53 stop removes continuation authority: exact deadline
+PASS 54 old bool caller has identical outcome: exact deadline
+PASS 55 already stopped does not cancel again: exact deadline
+PASS 56 reason fixture start: after deadline
+PASS 57 exact reason and original continuation outcome: after deadline
+PASS 58 same single cancellation generation: after deadline
+PASS 59 stop removes continuation authority: after deadline
+PASS 60 old bool caller has identical outcome: after deadline
+PASS 61 already stopped does not cancel again: after deadline
+PASS 62 reason fixture start: backward monotonic time
+PASS 63 exact reason and original continuation outcome: backward monotonic time
+PASS 64 same single cancellation generation: backward monotonic time
+PASS 65 stop removes continuation authority: backward monotonic time
+PASS 66 old bool caller has identical outcome: backward monotonic time
+PASS 67 already stopped does not cancel again: backward monotonic time
+PASS 68 reason fixture start: scope component 67
+PASS 69 exact reason and original continuation outcome: scope component 67
+PASS 70 same single cancellation generation: scope component 67
+PASS 71 stop removes continuation authority: scope component 67
+PASS 72 old bool caller has identical outcome: scope component 67
+PASS 73 already stopped does not cancel again: scope component 67
+PASS 74 reason fixture start: scope component 73
+PASS 75 exact reason and original continuation outcome: scope component 73
+PASS 76 same single cancellation generation: scope component 73
+PASS 77 stop removes continuation authority: scope component 73
+PASS 78 old bool caller has identical outcome: scope component 73
+PASS 79 already stopped does not cancel again: scope component 73
+PASS 80 reason fixture start: scope component 79
+PASS 81 exact reason and original continuation outcome: scope component 79
+PASS 82 same single cancellation generation: scope component 79
+PASS 83 stop removes continuation authority: scope component 79
+PASS 84 old bool caller has identical outcome: scope component 79
+PASS 85 already stopped does not cancel again: scope component 79
+PASS 86 reason fixture start: scope component 85
+PASS 87 exact reason and original continuation outcome: scope component 85
+PASS 88 same single cancellation generation: scope component 85
+PASS 89 stop removes continuation authority: scope component 85
+PASS 90 old bool caller has identical outcome: scope component 85
+PASS 91 already stopped does not cancel again: scope component 85
+PASS 92 reason fixture start: scope component 91
+PASS 93 exact reason and original continuation outcome: scope component 91
+PASS 94 same single cancellation generation: scope component 91
+PASS 95 stop removes continuation authority: scope component 91
+PASS 96 old bool caller has identical outcome: scope component 91
+PASS 97 already stopped does not cancel again: scope component 91
+PASS 98 reason fixture start: scope component 97
+PASS 99 exact reason and original continuation outcome: scope component 97
+PASS 100 same single cancellation generation: scope component 97
+PASS 101 stop removes continuation authority: scope component 97
+PASS 102 old bool caller has identical outcome: scope component 97
+PASS 103 already stopped does not cancel again: scope component 97
+PASS 104 reason fixture start: scope component 103
+PASS 105 exact reason and original continuation outcome: scope component 103
+PASS 106 same single cancellation generation: scope component 103
+PASS 107 stop removes continuation authority: scope component 103
+PASS 108 old bool caller has identical outcome: scope component 103
+PASS 109 already stopped does not cancel again: scope component 103
+PASS 110 reason fixture start: scope component 109
+PASS 111 exact reason and original continuation outcome: scope component 109
+PASS 112 same single cancellation generation: scope component 109
+PASS 113 stop removes continuation authority: scope component 109
+PASS 114 old bool caller has identical outcome: scope component 109
+PASS 115 already stopped does not cancel again: scope component 109
+PASS 116 reason fixture start: scope component 115
+PASS 117 exact reason and original continuation outcome: scope component 115
+PASS 118 same single cancellation generation: scope component 115
+PASS 119 stop removes continuation authority: scope component 115
+PASS 120 old bool caller has identical outcome: scope component 115
+PASS 121 already stopped does not cancel again: scope component 115
+PASS 122 reason fixture start: newer world revision remains allowed
+PASS 123 exact reason and original continuation outcome: newer world revision remains allowed
+PASS 124 same single cancellation generation: newer world revision remains allowed
+PASS 125 stop removes continuation authority: newer world revision remains allowed
+PASS 126 old bool caller has identical outcome: newer world revision remains allowed
+PASS 127 reason fixture start: deadline precedes simultaneous foreign owner
+PASS 128 exact reason and original continuation outcome: deadline precedes simultaneous foreign owner
+PASS 129 same single cancellation generation: deadline precedes simultaneous foreign owner
+PASS 130 stop removes continuation authority: deadline precedes simultaneous foreign owner
+PASS 131 old bool caller has identical outcome: deadline precedes simultaneous foreign owner
+PASS 132 already stopped does not cancel again: deadline precedes simultaneous foreign owner
+PASS 133 reason fixture start: clock precedes simultaneous foreign owner
+PASS 134 exact reason and original continuation outcome: clock precedes simultaneous foreign owner
+PASS 135 same single cancellation generation: clock precedes simultaneous foreign owner
+PASS 136 stop removes continuation authority: clock precedes simultaneous foreign owner
+PASS 137 old bool caller has identical outcome: clock precedes simultaneous foreign owner
+PASS 138 already stopped does not cancel again: clock precedes simultaneous foreign owner
+PASS 139 never-started reason has no side effects
+PASS TOTAL 139 ACTUAL_CLIENT_SOURCE_CANONICAL1207_NO_HOST_NO_TCP_NO_GODOT_MAIN

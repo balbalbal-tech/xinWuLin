@@ -33,10 +33,18 @@ public sealed class NewRecordedTaskNavigationIntent(TimeProvider? time=null)
   Cancel();if(!reply.Accepted||reply.ExecutionEnabled||reply.Scope is not{} scope||!NewRecordedQuestJournalClientState.SameEntry(owner,owner with{Owner=scope.Owner})||scope.Owner.WorldRevision>owner.Owner.WorldRevision||scope.DeploymentSha256!=deployment||reply.Rows.Count(x=>x.QuestId==selectedQuestId)!=1||reply.Rows.Count(x=>x.QuestId==selectedQuestId&&Row(x,source))!=1||owner.Owner.MapId!=1&&string.IsNullOrEmpty(portal))return false;
   SelectedFact=reply.Rows.Single(x=>x.QuestId==selectedQuestId);Owner=owner;DefinitionSha=source;DeploymentSha=deployment;PortalKey=portal;started=clock.GetTimestamp();Stage=owner.Owner.MapId==1?Phase.AwaitEntry:Phase.GuideApproach;return true;
  }
- public bool Tick(NewRecordedQuestJournalContext current)
+ // Feedback only. The order matches the original stop predicate; no new
+ // continuation capability or remembered authority is created by this reason.
+ public enum StopReason { None, NotActive, ClockUnconfirmed, DeadlineExpired, ScopeChanged }
+ public bool Tick(NewRecordedQuestJournalContext current)=>Tick(current,out _);
+ public bool Tick(NewRecordedQuestJournalContext current,out StopReason reason)
  {
+  reason=StopReason.NotActive;
   if(!Active||Owner is not{} owner)return false;double age=clock.GetElapsedTime(started,clock.GetTimestamp()).TotalMilliseconds;
-  if(!double.IsFinite(age)||age<0||age>=DeadlineMilliseconds||!Stable(owner,current)||owner.Owner.MapId!=current.Owner.MapId||owner.Owner.MapEpoch!=current.Owner.MapEpoch||current.Owner.WorldRevision<owner.Owner.WorldRevision){Cancel();return false;}return true;
+  reason=!double.IsFinite(age)||age<0?StopReason.ClockUnconfirmed:
+   age>=DeadlineMilliseconds?StopReason.DeadlineExpired:
+   !Stable(owner,current)||owner.Owner.MapId!=current.Owner.MapId||owner.Owner.MapEpoch!=current.Owner.MapEpoch||current.Owner.WorldRevision<owner.Owner.WorldRevision?StopReason.ScopeChanged:StopReason.None;
+  if(reason!=StopReason.None){Cancel();return false;}return true;
  }
  public bool BeginTravel(NewConfiguredWorldTravelRequest request)
  {

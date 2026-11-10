@@ -1,0 +1,16 @@
+#!/bin/bash
+set -euo pipefail
+source /workspace/scratch/82170c2f696a/cloud-toolchain-20261108/env.sh
+s=/workspace/scratch/82170c2f696a/main-integration-validation-20261109/recorded-navigation-stop-reason-20261109
+export TMPDIR="$s/tmp"
+mkdir -p "$TMPDIR"
+[[ ! -e "$s/started-$2" ]]; touch "$s/started-$2"
+python - "$s" <<'VERIFY'
+import pathlib,json,hashlib,sys
+m=json.loads((pathlib.Path(sys.argv[1])/'manifest.json').read_text())
+for kind in ['sources','references','configuration','static_main','inputs']:
+ for p,h in m[kind].items():assert hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()==h,p
+print('ALL_INPUT_PINS_MATCH; actual Intent+ClientState+Program; Main static only')
+VERIFY
+dotnet build "$s/NavigationStop.csproj" -m:1 -p:DirectoryBuildPropsPath="$s/OutPaths.props" -p:UseSharedCompilation=false -p:BuildInParallel=false -v:minimal
+dotnet "$s/build/NavigationStop/bin/Debug/net8.0/NavigationStop.dll" "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/config/new-configured-world"
