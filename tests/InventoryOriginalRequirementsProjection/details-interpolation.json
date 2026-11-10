@@ -1,0 +1,8 @@
+{
+  "base": "/workspace/scratch/82170c2f696a/inventory-source-slot-preparation-20261110/Details.candidate.cs.txt",
+  "baseSha256": "745b9fcf31751e9e4dcb71f2a8f4f54c79a4323cbd38acaac72d0477d0297162",
+  "afterSha256": "2fd974e6bfd7be44621582b089961d5236f3d3871936d1da3ed1898c5c53f365",
+  "old": "{NewInventoryOriginalSlotProjection.Describe(key)}\\n{originalDescription}",
+  "new": "{NewInventoryOriginalSlotProjection.Describe(key)}\\n{NewInventoryOriginalRequirementsProjection.Describe(key)}\\n{originalDescription}",
+  "scope": "only exact interpolation; never overwrite other candidate changes"
+}

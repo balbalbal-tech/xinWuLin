@@ -1,0 +1,21 @@
+# Equipment requirement authority audit (read-only, no runtime)
+
+## Mobile25 original prototype fields
+Exact retained source-records.json contains itemReqLevel/Gender/Sect/Career/SizeID/QuestID. Of22 items with original attach mapping,17 weapon/mount rows require level1 and5 secondary rows level0. All25 have Gender/Sect/SizeID/QuestID=0. Nonzero Career only1004=2097152,1014=4194304,34901=4194304,34925=8192. Three rows with no original attachment are also retained, not mislabeled equipment. No strength/dexterity/vitality requirement field is present in these item_prototype rows; absence is not evidence of an original server rule being absent.
+
+## Original client consumers are not interchangeable
+Pinned Item.cs GetRequireLevel returns itemReqLevel; IsPassUseLimit compares level, tests nonzero career via Utils.BIT_ISSET(proto.itemReqCareer,(int)Hero.Career), then nonzero gender equality. This is the use path called by CanUse, which additionally requires canUse flag and map/status/special gates.
+Pinned ItemStorage.cs:928–936 CheckCanEquip instead compares career==0 OR career==(uint)owner.Career plus level. EquipItem:693–711 forwards SendEquipItem and a mount side request in another category. This direct equality does not match the bit test for values above; we cannot silently replace either original code or treat either as authoritative original server admission. No verified semantic career-name mapping is claimed here.
+
+## Original GS is a separate source lineage
+OriginalEquipmentSource.cs binds GS5988037 tables with genre/detail/particular and physical lines, not mobile itemTypeID. It exposes source cells15 sex,16 body,17 faction,27 route/school. The existing original native static audit follows0x763f18 and loader/constructor widths, body-minus-one, signed16/actor signed8, extra detail8/10 sex gates and final CanEquip script. It explicitly is a partial recovered subset, not a whole authoritative predicate. Existing typed restriction view is not live equipment admission. Do not join all22 mobile IDs to GS rows by name or assume mobile Career mask==GS route.
+
+## Current actual policies
+Default schema14 NewTrainingEquipmentSession binds authenticated lease/current root, life/map/connection, read/prepare/confirm ticket, claim contact and currently owned fixed1009. FreshCombatQuestStore.TrainingEquipment checks fresh policy, life>0, root CAS, once Claim, one owned quantity, equipped state and operation replay budget. It does not execute mobile itemReqCareer/Gender/Level/Size/Sect predicates.1009's mobile source requirements are level1 and all other fields0, but that observation is not a generic equip grant or proof every original gate is implemented.
+
+CombatTestFillEmpty is another explicit CombatTest workflow, not schema14 source-details. Its client requires valid inventory/live player plus server CanEquip AND genre0 AND bag/unequipped AND level>=RequiredLevel. Actual CombatTestItemPolicy.View computes server CanEquip from item location, level, death, configured body compatibility. Existing Current details does not claim all raw mobile sources are equippable. No direct current auto-fill privilege bug was found in this audit; the two modules must not be merged by slot metadata.
+
+## Small deliverable candidate, not yet implemented
+Add optional read-only OriginalRequirements metadata to verified MobileItemDirectory, populated exactly from retained25 source rows. In source details render source minimum-level and raw nonzero career restriction code (say original career restriction code, not a current class or equip-permission judgment). Zero means source field unset, NOT unrestricted current use. Gender/size/sect/quest can remain raw/unset evidence rather than imply current eligibility. For this25 set no extra attribute requirement should be invented.
+
+Prefer label “原版要求资料：等级1；职业限制原始值2097152（当前资格仍由服务端决定）” rather than “可装备/职业XX可用”. Never feed these fields into auto-fill, training action gate, actor stats or schema. A pure test can compare all25 source requirements and four nonzero career rows; detail integration must be exact hunk over pending source-slot/readout dependencies. No production change or test target has been created. If raw codes are too poor a player experience, defer UI until original career-name source is separately closed; retain this accurate audit meanwhile.
