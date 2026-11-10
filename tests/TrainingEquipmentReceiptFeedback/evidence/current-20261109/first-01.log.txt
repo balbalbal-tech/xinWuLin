@@ -1,0 +1,77 @@
+RECEIPT_FEEDBACK_INPUT_SHA_OK
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/training-equipment-receipt-feedback-validation-20261109/Feedback.csproj (in 81 ms).
+  Feedback -> /workspace/scratch/82170c2f696a/training-equipment-receipt-feedback-validation-20261109/bin/Debug/net8.0/Feedback.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.49
+PASS Claim_read_not_completion
+PASS Claim_prepare_request_not_completion
+PASS Claim_prepared_not_completion
+PASS Claim_confirm_pending_not_completion
+PASS Claim_matched_receipt_admitted
+PASS Claim_exact_action_feedback
+PASS Claim_authority_and_pending_preserved
+PASS Claim_duplicate_receipt_ignored
+PASS Equip_read_not_completion
+PASS Equip_prepare_request_not_completion
+PASS Equip_prepared_not_completion
+PASS Equip_confirm_pending_not_completion
+PASS Equip_matched_receipt_admitted
+PASS Equip_exact_action_feedback
+PASS Equip_authority_and_pending_preserved
+PASS Equip_duplicate_receipt_ignored
+PASS Unequip_read_not_completion
+PASS Unequip_prepare_request_not_completion
+PASS Unequip_prepared_not_completion
+PASS Unequip_confirm_pending_not_completion
+PASS Unequip_matched_receipt_admitted
+PASS Unequip_exact_action_feedback
+PASS Unequip_authority_and_pending_preserved
+PASS Unequip_duplicate_receipt_ignored
+PASS Claim_read_not_completion
+PASS Claim_prepare_request_not_completion
+PASS Claim_prepared_not_completion
+PASS Claim_confirm_pending_not_completion
+PASS unknown_before_late_False
+PASS late_receipt_keeps_unknown_False
+PASS Claim_read_not_completion
+PASS Claim_prepare_request_not_completion
+PASS Claim_prepared_not_completion
+PASS Claim_confirm_pending_not_completion
+PASS unknown_before_late_True
+PASS late_receipt_keeps_unknown_True
+PASS Equip_read_not_completion
+PASS Equip_prepare_request_not_completion
+PASS Equip_prepared_not_completion
+PASS Equip_confirm_pending_not_completion
+PASS rejection_not_success
+PASS Claim_read_not_completion
+PASS Claim_prepare_request_not_completion
+PASS Claim_prepared_not_completion
+PASS Claim_confirm_pending_not_completion
+PASS foreign_session_ignored
+PASS Equip_read_not_completion
+PASS Equip_prepare_request_not_completion
+PASS Equip_prepared_not_completion
+PASS Equip_confirm_pending_not_completion
+PASS invalid_owner_cannot_report_success
+PASS Equip_read_not_completion
+PASS Equip_prepare_request_not_completion
+PASS Equip_prepared_not_completion
+PASS Equip_confirm_pending_not_completion
+PASS invalid_revision_cannot_report_success
+PASS Equip_read_not_completion
+PASS Equip_prepare_request_not_completion
+PASS Equip_prepared_not_completion
+PASS Equip_confirm_pending_not_completion
+PASS invalid_receipt_cannot_report_success
+PASS Equip_read_not_completion
+PASS Equip_prepare_request_not_completion
+PASS Equip_prepared_not_completion
+PASS Equip_confirm_pending_not_completion
+PASS invalid_conservation_cannot_report_success
+TRAINING_EQUIPMENT_RECEIPT_FEEDBACK PASS 66

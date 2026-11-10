@@ -1,0 +1,15 @@
+--- a/client/Business/NewTrainingEquipmentClientState.cs
++++ b/client/Business/NewTrainingEquipmentClientState.cs
+@@ -154,7 +154,11 @@
+   if(!OutcomeUnknown&&!MutationPending&&NewTrainingEquipmentAppearanceState.SameEntry(f.Context,c)&&s.Owner.WorldRevision<=c.Owner.WorldRevision)
+    VerifiedSnapshot=new(checked(++verifiedSequence),f.Context,f.Request.Operation,s);
+   if(f.Request.Owner==c.Owner&&(Last is null||s.StoreRevision>=Last.StoreRevision))Last=s;
+-  Status=OutcomeUnknown?"已收到迟到回执；仍须重新连接读取最终状态，本会话禁止重发":f.Request.Operation==NewTrainingEquipmentOperation.Prepare?(CanConfirm(c)?"核验已通过（可能已保存当前位置，不是领取或装备）；请及时确认，到期后需重新读取":"核验回复已失效；请重新读取后再核验"):f.Request.Operation==NewTrainingEquipmentOperation.Confirm?"装备信息已保存；NEW基础伤害以服务端确认值为准，非原GS公式":"服务端已确认（不是实时属性）";
++  Status=OutcomeUnknown?"已收到迟到回执；仍须重新连接读取最终状态，本会话禁止重发":f.Request.Operation==NewTrainingEquipmentOperation.Prepare?(CanConfirm(c)?"核验已通过（可能已保存当前位置，不是领取或装备）；请及时确认，到期后需重新读取":"核验回复已失效；请重新读取后再核验"):f.Request.Operation==NewTrainingEquipmentOperation.Confirm?(f.Request.Action switch{
++   NewTrainingEquipmentAction.Claim=>"水火棍已领取并保存；尚未装备。",
++   NewTrainingEquipmentAction.Equip=>"已装备这件水火棍并保存；总持有仍为1。",
++   NewTrainingEquipmentAction.Unequip=>"已卸下水火棍并保存；总持有仍为1。",
++   _=>throw new InvalidDataException("training_client_confirm_action")})+"攻击输入与最终伤害以服务端确认为准，可能未命中。":"服务端已确认（不是实时属性）";
+   return visible;
+  }
+ }
