@@ -52,6 +52,6 @@ public partial class NewConfiguredWorldMain
     }
     public override void _Notification(int what)
     {
-        if(what==NotificationWMWindowFocusOut||what==NotificationWMCloseRequest){CancelClickAttack();CancelNpcApproach();CancelSourceMotion();}
+        if(what==NotificationWMWindowFocusOut||what==NotificationApplicationFocusOut||what==NotificationWMCloseRequest){CancelClickAttack();CancelNpcApproach();CancelSourceMotion();}
     }
 }
