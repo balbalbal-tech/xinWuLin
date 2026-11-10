@@ -1,0 +1,62 @@
+using Jianxia2.BusinessHost.ConfiguredWorld;
+using Jianxia2.Shared.ConfiguredWorld;
+using Jianxia2.Client.Business;
+using Jianxia2.Client.Business.Inventory;
+using XinWuLin.All31ManualLevel.Persistence;
+static class Probe
+{
+ static int checks;static void Check(bool v,string n){if(!v)throw new Exception(n);Console.WriteLine("PASS "+(++checks)+" "+n);}
+ internal static void Run()
+ {
+  string config=Path.GetFullPath("config/new-configured-world");
+  var catalog=NewConfiguredWorldCatalog.Load(Path.GetFullPath("config/configured-world/maps.NEW168-170.v1.json"),Path.GetFullPath("client/assets/maps"),NewConfiguredWorldNavigationUse.IsolatedMap168And170PointRoadTest,true);
+  var population=NewConfiguredPopulationCatalog.Load(Path.Combine(config,"population.packed.v1.json"),true);
+  var startup=NewDefaultGenericQuestStartup.LoadGuides1206And1209(config,Path.Combine(config,"npc-readonly-source.v1.json.gz"));
+  var factory=new NewOrdinaryCharacterWorldRootFactory(catalog,25,Path.Combine(config,"quest1201-new-policy.v1.json"),Path.Combine(config,"all31-monster-registry.v1.json"),population.IdentitySha256,startup.NpcSource.IdentitySha256,startup);
+  string credential=Guid.NewGuid().ToString("N")+Guid.NewGuid().ToString("N");
+  Directory.CreateDirectory(Path.GetFullPath("../inventory-training-producer-validation-20261110/runtime"));
+  using var directory=NewOrdinaryCharacterDirectory.CreateFresh(Path.GetFullPath("../inventory-training-producer-validation-20261110/runtime/directory2"),factory,credential);var management=directory.Authenticate(credential);
+  var initial=directory.List(management);var created=directory.ConfirmCreate(management,directory.PrepareCreate(management,initial.Revision,Guid.NewGuid(),"装备核验",1));var listing=directory.List(management);var character=created.Character!;
+  using var game=directory.OpenGameplay(management,directory.Select(management,listing.Revision,character.SlotId));var save=game.WorldSave;using var transport=new MemoryStream();
+  var authorization=new NewOrdinaryCharacterSelectionAuthorization(directory,management,game,transport,listing,character);
+  Check(save.AuthorizeDirectorySelection(authorization,transport,authorization.Result.SelectionId,""),"actual directory same-stream authority");
+  Check(save.Aggregate.StorageSchemaVersion==14&&save.Position.ClientMapId==25,"actual default schema14 map25");
+  var position=save.Position with{MapEpoch=checked(save.Position.MapEpoch+1),Revision=checked(save.Position.Revision+1)};var gate=new object();bool active=true;
+  using var combat=new NewConfiguredManualLevelCombatSession(gate,save,catalog,population,()=>position,position);
+  using var actors=NewConfiguredPopulationSession.Create(population,25,position.MapEpoch);
+  using var life=new NewConfiguredOrdinaryPlayerLifeSession(gate,save,()=>position,()=>combat.InstanceId,()=>combat.OrdinaryLifeCheckpoint,()=>active);
+  using var server=new NewTrainingEquipmentSession(gate,save,()=>position,()=>life.Snapshot(),()=>actors.Snapshot(),()=>active,startup.NpcSource);
+  var c=new NewTrainingEquipmentClientContext(transport,1,1,new(save.Aggregate.Read().CharacterId,save.ConnectionGeneration,position.ClientMapId,position.MapEpoch,position.Revision,life.Snapshot().LifeSequence));
+  var client=new NewTrainingEquipmentClientState();client.Authenticate(c,NewTrainingEquipmentProtocol.PolicySha256);
+  NewTrainingEquipmentReply Exchange(NewTrainingEquipmentRequest q){var decoded=NewTrainingEquipmentProtocol.DecodeRequest(NewTrainingEquipmentProtocol.EncodeRequest(q));var reply=server.Handle(decoded);var wire=NewTrainingEquipmentProtocol.EncodeReply(reply);Check(client.Receive(NewTrainingEquipmentProtocol.DecodeReply(wire),c),"actual server reply admitted by client");return reply;}
+  Check(Exchange(client.Open(c)!).Accepted,"real Capture initial Read");
+  var before=save.Aggregate.Read();Check(!client.Display(c)!.Claimed,"fresh root unclaimed");
+  var npc=actors.Snapshot().Entities.Single(x=>x.Entity.EntityId==NewTrainingEquipmentProtocol.TrainingNpcEntity).Entity;
+  // Trusted position fixture only, not navigation/Host movement evidence.
+  position=position with{X=npc.X+NewTrainingEquipmentProtocol.TrainingNpcContactDistance+1,Z=npc.Z};
+  Check(!Exchange(client.Prepare(c,NewTrainingEquipmentAction.Claim,true,npc.EntityId)!).Accepted,"real server rejects distant Claim");
+  Check(ReferenceEquals(before,save.Aggregate.Read()),"distant Claim did not write");
+  position=position with{X=npc.X,Z=npc.Z};
+  void Act(NewTrainingEquipmentAction action)
+  {
+   var prepared=Exchange(client.Prepare(c,action,true,npc.EntityId)!);Check(prepared.Accepted&&prepared.Prompt is not null&&client.CanConfirm(c),"real Prepare prompt "+action);
+   var root=save.Aggregate.Read();var committed=Exchange(client.Confirm(c,client.ViewGeneration)!);Check(committed.Accepted&&committed.Code=="committed","real Confirm "+action);
+   Check(save.Aggregate.Read().StoreRevision==root.StoreRevision+1&&save.Aggregate.Read().Equipment!.LastOperationReceipt!.Kind==action.ToString(),"actual operation persisted once "+action);
+  }
+  using var adapter=((INewConfiguredInventoryReaderFactory)combat).CreateInventoryReader(gate,()=>new(save.Aggregate.Read().CharacterId,save.ConnectionGeneration,active,position));
+  using var reader=new NewConfiguredInventoryReadSession(gate,adapter,true);
+  var owner=new NewInventoryClientOwner(transport,1,1,new(c.Owner.CharacterId,c.Owner.Connection,c.Owner.Map,c.Owner.Epoch,c.Owner.WorldRevision));var inventory=new NewConfiguredInventoryReadClientState();inventory.Activate(owner,NewConfiguredInventoryRead.Mode);
+  void ReadJoined(bool equipped)
+  {
+   var root=save.Aggregate.Read();Check(Exchange(client.Read(c)!).Accepted,"actual Capture fresh read");var request=inventory.Refresh(owner)!;
+   foreach(var frame in reader.Read(gate,request))Check(inventory.Receive(new(transport,1,1),owner,true,frame),"actual inventory producer frame admitted");
+   var gear=client.Display(c)!;var joined=NewTrainingInventoryRootReadout.Join(inventory.Status,inventory.Display(owner),gear,NewTrainingEquipmentProtocol.RawKey,false,false,false);
+   Check(joined is not null&&joined.Equipped==equipped,"real dual producer same-root join");Check(gear.BaseDamage==save.Aggregate.CurrentTrainingBaseDamage&&gear.SourceWeaponMinimum==save.Aggregate.CurrentTrainingAttackRange.Minimum&&gear.SourceWeaponMaximum==save.Aggregate.CurrentTrainingAttackRange.Maximum,"actual Capture attack getters");
+   Check(gear.LastOperationReceiptSha256==root.Equipment!.LastOperationReceipt!.ReceiptSha256,"actual Capture last receipt");Check(ReferenceEquals(root,save.Aggregate.Read()),"both real reads never mutate root");
+  }
+  Act(NewTrainingEquipmentAction.Claim);ReadJoined(false);Act(NewTrainingEquipmentAction.Equip);ReadJoined(true);Act(NewTrainingEquipmentAction.Unequip);ReadJoined(false);
+  active=false;Check(!Exchange(client.Read(c)!).Accepted,"retired actual producer rejects read");
+  var stale=inventory.Refresh(owner)!;var denied=reader.Read(gate,stale);Check(denied.All(b=>NewConfiguredInventoryRead.DecodeReply(b).Status=="Rejected"),"retired inventory producer rejects read");
+  Console.WriteLine("TRAINING_REAL_PRODUCERS PASS "+checks);
+ }
+}

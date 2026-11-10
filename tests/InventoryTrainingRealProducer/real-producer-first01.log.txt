@@ -1,0 +1,16 @@
+REAL_PRODUCER_PINNED_INPUTS_OK
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/inventory-training-producer-validation-20261110/Producer.csproj (in 68 ms).
+  Producer -> /workspace/scratch/82170c2f696a/inventory-training-producer-validation-20261110/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.90
+Unhandled exception. System.IO.InvalidDataException: ordinary_character_directory_existing_durable_parent_required
+   at Jianxia2.BusinessHost.ConfiguredWorld.NewOrdinaryCharacterDirectory.CreateFresh(String directory, INewCharacterRootFactory factory, String managementCredential, TimeProvider clock, Action`1 faults) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/server-business/Online/CharacterDirectory/NewOrdinaryCharacterDirectory.cs:line 52
+   at Probe.Run() in /workspace/scratch/82170c2f696a/inventory-training-producer-validation-20261110/Probe.cs:line 17
+   at Program.Run(String current) in /workspace/scratch/82170c2f696a/inventory-training-producer-validation-20261110/Program.cs:line 9
+   at Program.Main() in /workspace/scratch/82170c2f696a/inventory-training-producer-validation-20261110/Program.cs:line 6
+/workspace/scratch/82170c2f696a/inventory-training-producer-validation-20261110/run.sh: line 9:    60 Aborted                 dotnet "/workspace/scratch/82170c2f696a/inventory-training-producer-validation-20261110/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll"

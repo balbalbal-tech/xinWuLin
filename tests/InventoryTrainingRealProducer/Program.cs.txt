@@ -1,0 +1,10 @@
+using System.Runtime.Loader;
+static class Program {
+static void Main(){
+string current="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/ConfiguredPreparedStrikeCurrentOwner/bin/Release/net8.0",host="/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0";
+AssemblyLoadContext.Default.Resolving+=(_,name)=>{string path=Path.Combine(name.Name is "All31ManualLevelAggregate" or "GenericNewQuestCore"?current:host,name.Name+".dll");if(!File.Exists(path))throw new FileNotFoundException("pinned_dependency_required_no_fallback",path);return AssemblyLoadContext.Default.LoadFromAssemblyPath(path);};
+Run(current);
+}
+[System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+static void Run(string current){foreach(var a in new[]{typeof(XinWuLin.All31ManualLevel.Persistence.FreshCombatQuestStore).Assembly,typeof(XinWuLin.GenericNewQuest.Deployment).Assembly})if(Path.GetDirectoryName(a.Location)!=current)throw new Exception("new_current_assembly_required");Probe.Run();}
+}

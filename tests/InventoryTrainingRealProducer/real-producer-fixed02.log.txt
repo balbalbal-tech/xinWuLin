@@ -1,0 +1,58 @@
+REAL_PRODUCER_PINNED_INPUTS_OK
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Producer -> /workspace/scratch/82170c2f696a/inventory-training-producer-validation-20261110/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.84
+PASS 1 actual directory same-stream authority
+PASS 2 actual default schema14 map25
+PASS 3 actual server reply admitted by client
+PASS 4 real Capture initial Read
+PASS 5 fresh root unclaimed
+PASS 6 actual server reply admitted by client
+PASS 7 real server rejects distant Claim
+PASS 8 distant Claim did not write
+PASS 9 actual server reply admitted by client
+PASS 10 real Prepare prompt Claim
+PASS 11 actual server reply admitted by client
+PASS 12 real Confirm Claim
+PASS 13 actual operation persisted once Claim
+PASS 14 actual server reply admitted by client
+PASS 15 actual Capture fresh read
+PASS 16 actual inventory producer frame admitted
+PASS 17 real dual producer same-root join
+PASS 18 actual Capture attack getters
+PASS 19 actual Capture last receipt
+PASS 20 both real reads never mutate root
+PASS 21 actual server reply admitted by client
+PASS 22 real Prepare prompt Equip
+PASS 23 actual server reply admitted by client
+PASS 24 real Confirm Equip
+PASS 25 actual operation persisted once Equip
+PASS 26 actual server reply admitted by client
+PASS 27 actual Capture fresh read
+PASS 28 actual inventory producer frame admitted
+PASS 29 real dual producer same-root join
+PASS 30 actual Capture attack getters
+PASS 31 actual Capture last receipt
+PASS 32 both real reads never mutate root
+PASS 33 actual server reply admitted by client
+PASS 34 real Prepare prompt Unequip
+PASS 35 actual server reply admitted by client
+PASS 36 real Confirm Unequip
+PASS 37 actual operation persisted once Unequip
+PASS 38 actual server reply admitted by client
+PASS 39 actual Capture fresh read
+PASS 40 actual inventory producer frame admitted
+PASS 41 real dual producer same-root join
+PASS 42 actual Capture attack getters
+PASS 43 actual Capture last receipt
+PASS 44 both real reads never mutate root
+PASS 45 actual server reply admitted by client
+PASS 46 retired actual producer rejects read
+PASS 47 retired inventory producer rejects read
+TRAINING_REAL_PRODUCERS PASS 47
