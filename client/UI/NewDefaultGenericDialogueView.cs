@@ -40,7 +40,7 @@ internal sealed partial class NewDefaultGenericDialogueView:Control
    foreach(string state in new[]{"normal","hover","pressed","disabled","focus","hover_pressed"})
    {using var style=new StyleBoxEmpty();pageShield.AddThemeStyleboxOverride(state,style);}
    confirm.Position=original.End-new Vector2(460,58);confirm.Size=new(440,50);
-   var label=new Label{Name="NewDefaultGenericDialogueConfirmLabel",Text="确认本页（不直接发奖）",MouseFilter=MouseFilterEnum.Ignore,HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center};label.AddThemeFontOverride("font",body.GetThemeFont("normal_font"));label.AddThemeFontSizeOverride("font_size",26);confirm.AddChild(label);Ui.Fill(label);
+   var label=new Label{Name="NewDefaultGenericDialogueConfirmLabel",Text=value.Waiting?"等待服务器确认本页":"确认本页（不直接发奖）",MouseFilter=MouseFilterEnum.Ignore,HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center};label.AddThemeFontOverride("font",body.GetThemeFont("normal_font"));label.AddThemeFontSizeOverride("font_size",26);confirm.AddChild(label);Ui.Fill(label);
    confirm.Pressed+=()=>
    {
     if(own!=generation||display is not{} shown||owner is not{} coordinator||shown.Waiting||confirm?.Disabled!=false||!IsVisibleInTree()||!confirm.IsVisibleInTree()||Engine.GetProcessFrames()<=mounted||!coordinator.IsDialogueCurrent(shown))return;

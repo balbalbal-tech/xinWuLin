@@ -1,0 +1,79 @@
+ALL_INPUT_PINS_OK; two fault-injection JSON files are independent regular copies; main resource hashes checked
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/main-integration-validation-20261109/ordinary-dialogue-wait-feedback-20261109/NormalGenericHarness.csproj (in 4.7 sec).
+  NormalGenericHarness -> /workspace/scratch/82170c2f696a/main-integration-validation-20261109/ordinary-dialogue-wait-feedback-20261109/.godot/mono/temp/bin/Debug/NormalGenericHarness.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:08.19
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 actual current source type compiled in fixture: NewDefaultGenericDialogueView
+PASS 2 actual current source type compiled in fixture: NewDefaultGenericClientCoordinator
+PASS 3 actual current source type compiled in fixture: NewTalkFamilyClientState
+PASS 4 actual current source type compiled in fixture: NewDefaultGenericClientView
+PASS 5 actual current source type compiled in fixture: SourcePrefabView
+PASS 6 loaded identity matches manifest PE: NormalGenericHarness
+PASS 7 complete PDB identity matches: NormalGenericHarness
+PASS 8 normalized PDB checksum matches: NormalGenericHarness
+PASS 9 actual compiled source: NewSourceTaskFormView.cs
+PASS 10 actual compiled source: NewDefaultGenericDialogueView.cs
+PASS 11 actual compiled source: New_DefaultGenericClientView.cs
+PASS 12 actual compiled source: New_DefaultGenericClientCoordinator.cs
+PASS 13 actual compiled source: New_TalkFamilyClientState.cs
+PASS 14 actual compiled source: SourcePrefabView.cs
+PASS 15 actual compiled source: SourcePrefabView.Layout.cs
+PASS 16 actual compiled source: SourcePrefabView.Construction.cs
+PASS 17 actual compiled source: SourceScrollRegion.ButtonDrag.cs
+PASS 18 actual compiled source: SourceUiPngInput.cs
+PASS 19 actual compiled source: New_SourceTaskTrackerContract.cs
+PASS 20 actual compiled source: NormalGenericHarness.cs
+RUNTIME_IDENTITY NormalGenericHarness, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null PE=/workspace/scratch/82170c2f696a/main-integration-validation-20261109/ordinary-dialogue-wait-feedback-20261109/.godot/mono/temp/bin/Debug/NormalGenericHarness.dll SHA256=c90ede2a05a1c73ed140b8000066dab04f612c5dd9aef2ae5457000f3072d655; loaded MVID matched fixed PE/PDB, not loaded-memory hashing
+PASS 21 loaded identity matches manifest PE: Jianxia2.Shared
+PASS 22 fixed dependency SHA matches
+PASS 23 complete PDB identity matches: Jianxia2.Shared
+PASS 24 normalized PDB checksum matches: Jianxia2.Shared
+RUNTIME_IDENTITY Jianxia2.Shared, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null PE=/workspace/scratch/82170c2f696a/main-integration-validation-20261109/ordinary-dialogue-wait-feedback-20261109/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll SHA256=61014fef0cbfcd498647a7eaa8278176c9602d2c997d9aaa04ab009ae23f26cf; loaded MVID matched fixed PE/PDB, not loaded-memory hashing
+PASS 25 opening original task only inspects, never accepts
+PASS 26 normal adapter uses retained original TaskForm and actual canonical title
+PASS 27 missing QUEST_DESC is explicit, not synthesized
+PASS 28 actual TaskForm exact acceptance prelude 1204100
+PASS 29 actual TaskForm exact acceptance prelude 1204101
+PASS 30 actual TaskForm exact acceptance prelude 1204102
+PASS 31 actual TaskForm exact acceptance prelude 1204103
+PASS 32 source acceptance preview is not condition ACK or QUEST_DESC
+PASS 33 original scroll contains complete prelude and rewards
+PASS 34 reading prelude end sends no action
+PASS 35 actual authored Accept click issues only one granted capability and locks
+PASS 36 disabled pending action callback cannot duplicate Accept
+PASS 37 confirmed accept permits only explicit read reinspection, never a local next mutation
+PASS 38 original authored action forwards explicit granted BeginTalk
+PASS 39 new source page cannot be acknowledged before a visible frame
+PASS 40 early direct activation cannot bypass visible-frame gate
+PASS 41 actual original DialogueForm shows exact admitted source text
+PASS 42 admitted actionable page keeps explicit confirmation label
+PASS 43 rendering and waiting frames never automatically ACK
+PASS 44 original page-area click does not acknowledge source text
+PASS 45 new dialogue starts on safe close, never automatic ACK
+PASS 46 page shield remains outside keyboard acknowledgement route
+PASS 47 Tab focuses visible explicit confirmation without sending
+PASS 48 Shift Tab cycles back to explicit confirmation without sending
+PASS 49 visible original confirm sends exact page nonce once
+PASS 50 disabled waiting dialogue callback cannot duplicate ACK
+PASS 51 pending page confirmation returns keyboard focus to close
+PASS 52 actual pending ACK displays wait feedback without enabling or resending
+PASS 53 last-page durable ACK only shows Ready or explicit reinspection, no automatic Submit or reward
+PASS 54 confirmed Ready retires pending feedback without automatic task action
+PASS 55 Submit receipt displays earned and available separately without local grant
+PASS 56 Close and NPC reopen cannot unlock uncertain Execute
+PASS 57 local missing original TaskForm closes presentation and reports resource failure without killing owner view
+PASS 58 restored original resource can reopen and accept newly admitted capability
+PASS 59 invalid protocol owner plus missing art still throws, never becomes local resource notice
+PASS 60 missing original DialogueForm sends no page ACK or Submit and clears only presentation
+PASS 61 unused expired action stays visible as explicit reinspection without sending
+PASS 62 original retry control sends only a fresh inspection after expiry
+PASS 63 fresh server capability replaces expired read prompt without stale UI latch
+PASS 64 actual recovered action uses newly inspected root
+PASS TOTAL 64 NORMAL_GENERIC_ORIGINAL_CONTROLS; synthetic admitted source replies, not TCP/Main
