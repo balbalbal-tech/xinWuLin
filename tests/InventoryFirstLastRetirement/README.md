@@ -1,0 +1,9 @@
+# Inventory first/last source-visibility retirement
+
+Production change adds only source.IsVisibleInTree guards to first/last callbacks, matching previous/next. No protocol, network, inventory, permission or snapshot semantics change. An outer-visible inventory whose original source form is hidden by actual ItemTips must not have its page changed by stale bag callbacks.
+
+Baseline60 passed including four assertions: physical row click opens real details, then old last callback closes detail and jumps to6/6; physical final-page row click reopens detail, then old first callback closes it and jumps to1/6. This established the real path, not a hypothetical callback issue. Candidate64 passed prior56 plus eight checks: same physical detail entry, hidden first/last preserve detail and page, physical visible first/last still work without requests, hidden outer and retired-owner callbacks cannot reopen.
+
+Exact candidate View SHA e9db81a263d90a9e2ce09a630a38f520970079d1f0d81c8a9d651cc84a221335. Probe9f92500eb19fdb4e1df15a49ec1b511c48fb53bbc4f5e6a2fbce0e907e714822. Native test includes the separately prepared original-description sources pinned in prepared-inputs.json; only the View two-guard delta belongs to this change. No claim that the separate source-description work is already published.
+
+Exit0/no bounded failure,9.28s,peak group388756/process376424KiB,cumulative46,346,240B<48MiB. Original90s/group1024/process768MiB/disk thresholds/runtime.lock unchanged.48 pins and all historical20/34/42/description56/baseline preserved identities rechecked; lock reacquired/released. Failure evidence from earlier independent fixtures remains untouched. No fullMain/OS/GPU/live-server validation claim. Text only; exact Probe saved as.cs.txt so it is not accidentally compiled with another harness.
