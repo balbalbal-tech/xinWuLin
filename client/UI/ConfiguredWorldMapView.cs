@@ -169,7 +169,7 @@ public partial class ConfiguredWorldMapView : Control
     }
     private void ClearWindow()
     {
-        ClearRuntimeMonsterSelection();_runtimeMonsterNotice=null;
+        ClearRuntimeMonsterSelection();_runtimeMonsterNotice=null;_runtimeSnapshotPoint=null;_runtimeSnapshotActions=null;
         _submitUniqueMapSearch=null;
         _pointPointer=null;_mapPanPointer=null;_dispatchingPoint=null;_walkRequestMarker=null;_mapFacingIndicator=null;
         _coordinateX=null;_coordinateZ=null;_coordinateRefresh=null;_coordinateDoubleDown=false;_portalDestinationSearch=null;
@@ -406,6 +406,7 @@ public partial class ConfiguredWorldMapView : Control
         BuildDetailImage(selected, portals, npcs);
         _runtimeMonsterNotice=Ui.Wrap("",14,Ui.Jade);_runtimeMonsterNotice.Name="WorldMapRuntimeMonsterNotice";
         _runtimeMonsterNotice.Visible=false;_content.AddChild(_runtimeMonsterNotice);
+        _runtimeSnapshotActions=new HFlowContainer{Name="WorldMapRuntimeSnapshotActions"};_content.AddChild(_runtimeSnapshotActions);
         var portalScroll = new ScrollContainer { CustomMinimumSize = new(0, 70), SizeFlagsVertical = SizeFlags.ExpandFill,
             HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled }; _content.AddChild(portalScroll);
         var portalNotice=Ui.Wrap("NEW：定位入口只滚动底图，不移动角色、不传送。",14,Ui.Muted);
@@ -720,6 +721,7 @@ public partial class ConfiguredWorldMapView : Control
             BorderWidthLeft=2,BorderWidthTop=2,BorderWidthRight=2,BorderWidthBottom=2,
             CornerRadiusTopLeft=12,CornerRadiusTopRight=12,CornerRadiusBottomLeft=12,CornerRadiusBottomRight=12});
         holder.AddChild(preview);_detailEntityPreview=preview;
+        if(selected.Id==_state.CurrentMapId)CreateRuntimeSnapshotPoint(holder);
         if (selected.Id == _state.CurrentMapId)
         {
             _currentMarker = Icon("icon_zishen", new(20, 20)); holder.AddChild(_currentMarker);
