@@ -1,0 +1,17 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  WorldMapResizeFocusRetirementNative -> /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapResizeFocusRetirementNative/.godot/mono/temp/bin/Debug/WorldMapResizeFocusRetirementNative.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.50
+SOURCE_AND_ORIGINAL_ASSET_PINS_UNCHANGED
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+{"checks":37,"rebuiltAfterFocusLoss":false,"requests":0,"notificationInjected":true,"osFocusDeliveryTested":false,"nativeKeyboard":true,"fullMain":false}
+System.Exception: pending resize must not remain blocked by pre-deactivation held Enter
+   at Probe.Check(Boolean value, String label) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapResizeFocusRetirementNative/Probe.cs:line 9
+   at Probe._Ready() in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapResizeFocusRetirementNative/Probe.cs:line 42
+SOURCE_AND_ORIGINAL_ASSET_PINS_UNCHANGED

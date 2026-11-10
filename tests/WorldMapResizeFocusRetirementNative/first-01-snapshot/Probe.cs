@@ -1,0 +1,45 @@
+using Godot;
+using Jianxia2.Client.UI;
+using System.Text.Json;
+using System.Reflection.Metadata;
+using System.Reflection.PortableExecutable;
+public partial class Probe:Node
+{
+ ConfiguredWorldMapView view=null!;int checks,requests;
+ void Check(bool value,string label){checks++;if(!value)throw new Exception(label);}
+ static IEnumerable<Node> Nodes(Node n){yield return n;foreach(var c in n.GetChildren())foreach(var p in Nodes(c))yield return p;}
+ T Find<T>(string name)where T:Node=>Nodes(view).OfType<T>().Single(n=>n.Name==name);
+ async Task Frames(){for(int i=0;i<3;i++)await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);}
+ public override async void _Ready(){try{
+  var module=ProjectSettings.GlobalizePath("res://.godot/mono/temp/bin/Debug/WorldMapResizeFocusRetirementNative");
+  using var pe=new PEReader(File.OpenRead(module+".dll"));
+  var metadata=pe.GetMetadataReader();
+  Check(typeof(Probe).Assembly.ManifestModule.ModuleVersionId==metadata.GetGuid(metadata.GetModuleDefinition().Mvid),"loaded PE identity");
+  using var pdb=MetadataReaderProvider.FromPortablePdbStream(File.OpenRead(module+".pdb"));var reader=pdb.GetMetadataReader();
+  var docs=reader.Documents.Select(h=>reader.GetDocument(h)).Select(d=>(Path:reader.GetString(d.Name).Replace('\\','/'),Hash:Convert.ToHexString(reader.GetBlobBytes(d.Hash)).ToLowerInvariant())).ToArray();
+  var cv=pe.ReadCodeViewDebugDirectoryData(pe.ReadDebugDirectory().Single(e=>e.Type==DebugDirectoryEntryType.CodeView));
+  Check(cv.Guid==new Guid(reader.DebugMetadataHeader!.Id.Take(16).ToArray()),"PDB paired with PE");
+  using var pins=JsonDocument.Parse(File.ReadAllText(ProjectSettings.GlobalizePath("res://source-pins.json")));
+  foreach(var p in pins.RootElement.EnumerateObject())Check(docs.Any(d=>d.Path==p.Name&&d.Hash==p.Value.GetString()),"compiled pin "+p.Name);
+  GetTree().Root.Size=new(1920,1080);GetTree().Root.ContentScaleSize=new(1920,1080);GetTree().Root.ContentScaleMode=Window.ContentScaleModeEnum.CanvasItems;
+  var canvas=new CanvasLayer();AddChild(canvas);view=new();canvas.AddChild(view);
+  view.PointWalkRequested+=_=>requests++;view.NpcWalkRequested+=_=>requests++;view.PortalWalkRequested+=_=>requests++;
+  view.SetCatalog(new WorldMapCatalog("resize-focus",[new(2,"成都"),new(14,"汴京")],[],[]));view.SetLocation(2,50,50,7);
+  Check(view.Open(),"open");await Frames();
+  var before=Find<LineEdit>("WorldMapSearch");before.GrabFocus();before.Edit();await Frames();
+  GetViewport().PushInput(new InputEventKey{Keycode=Key.Enter,PhysicalKeycode=Key.Enter,Pressed=true},true);await Frames();
+  before.GrabFocus();before.Edit();await Frames();
+  GetTree().Root.Size=new(560,1080);GetTree().Root.ContentScaleSize=new(560,1080);await Frames();
+  Check(ReferenceEquals(before,Find<LineEdit>("WorldMapSearch")),"passive resize preserves focused input");
+  // Explicit notification models deactivation without a delivered key-up; it does not claim OS behavior.
+  view.Notification(Node.NotificationApplicationFocusOut);await Frames();
+  Find<CheckBox>("WorldMapRoutesOnly").GrabFocus();await Frames();
+  GetViewport().PushInput(new InputEventMouseMotion{Position=new(10,10),GlobalPosition=new(10,10),ButtonMask=0},true);await Frames();
+  bool rebuilt=!ReferenceEquals(before,Find<LineEdit>("WorldMapSearch"));
+  var result=new{checks,rebuiltAfterFocusLoss=rebuilt,requests,notificationInjected=true,osFocusDeliveryTested=false,nativeKeyboard=true,fullMain=false};
+  File.WriteAllText(ProjectSettings.GlobalizePath("res://observation.json"),JsonSerializer.Serialize(result)+"\n");GD.Print(JsonSerializer.Serialize(result));
+  Check(requests==0,"resize focus causes no gameplay request");
+  Check(rebuilt,"pending resize must not remain blocked by pre-deactivation held Enter");
+  File.WriteAllText(ProjectSettings.GlobalizePath("res://PASS.json"),JsonSerializer.Serialize(new{checks,requests})+"\n");GetTree().Quit(0);
+ }catch(Exception e){GD.PrintErr(e);GetTree().Quit(1);}}
+}

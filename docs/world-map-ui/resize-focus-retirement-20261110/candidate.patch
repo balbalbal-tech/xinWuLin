@@ -1,0 +1,17 @@
+--- a/client/UI/ConfiguredWorldMapView.PointWalk.cs
++++ b/client/UI/ConfiguredWorldMapView.PointWalk.cs
+@@ -30,7 +30,13 @@
+     public override void _Notification(int what)
+     {
+         if(what==NotificationApplicationFocusOut||what==NotificationWMWindowFocusOut)
+-        {_pointLocationGeneration++;_dispatchingPoint=null;}
++        {
++            _pointLocationGeneration++;_dispatchingPoint=null;
++            // Deactivation retires holds whose release may never reach this window.
++            // Keep the existing focus, popup and generation gates for the rebuild.
++            _resizeButtons=0;_resizeTouches.Clear();_resizeKeys.Clear();
++            if(_pendingResizeGeneration is long generation)QueuePendingResize(generation);
++        }
+     }
+     private void TrackPointPointer(InputEvent input)=>_pointPointer?.Invoke(input);
+ 
