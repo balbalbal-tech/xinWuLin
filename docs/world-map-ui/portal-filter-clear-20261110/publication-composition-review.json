@@ -1,0 +1,12 @@
+{
+  "step": "07-portal-filter106",
+  "scope": "PortalFilter fixed03 PASS106,8 combinations,0requests; original baseline/compile failure/fixture timing failure retained",
+  "formal_before": {
+    "client/UI/ConfiguredWorldMapView.PortalFilter.cs": "6ffa554e828a14ccfb4d51df5f65d9b58308f618038e8a37986c6b534a3840ba"
+  },
+  "formal_after": {
+    "client/UI/ConfiguredWorldMapView.PortalFilter.cs": "6be4d670807cf0c3d349db04853753942c8c149b801feb8a1f19ba36ceeabe80"
+  },
+  "static_composition_only": "Main preserves already-published client52; this is not a new fullMain runtime",
+  "excluded": "no Outcome229/Coordinate356/PortalSort113/ExplicitHelper442"
+}

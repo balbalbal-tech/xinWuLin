@@ -1,0 +1,18 @@
+40_SOURCE_AND_ASSET_PINS_UNCHANGED
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  WorldMapRuntimePointNative -> /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalFilterResetNative/.godot/mono/temp/bin/Debug/WorldMapRuntimePointNative.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.50
+40_SOURCE_AND_ASSET_PINS_UNCHANGED
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+RESET_OBSERVATION width=1920 scenario=partial text=[] resetDisabled=True row10=True row11=True count=[显示 2/2 条连接]
+RESET_OBSERVATION width=1920 scenario=none text=[] resetDisabled=True row10=True row11=True count=[显示 2/2 条连接]
+System.Exception: stale clear cannot change replacement filter
+   at Probe.Check(Boolean yes, String why) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalFilterResetNative/Probe.cs:line 9
+   at Probe._Ready() in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalFilterResetNative/Probe.cs:line 45

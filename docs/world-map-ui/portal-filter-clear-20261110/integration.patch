@@ -1,0 +1,14 @@
+--- a/client/UI/ConfiguredWorldMapView.PortalFilter.cs
++++ b/client/UI/ConfiguredWorldMapView.PortalFilter.cs
+@@ -17,7 +17,10 @@
+         input.TooltipText="NEW：只筛下方传送入口列表，目标地图名称或编号包含匹配。不会移动、传送或取消已接受的请求；底图标记不变。";
+         var count=Ui.Label("",14,Ui.Muted);count.Name="WorldMapPortalFilterCount";
+         bool CurrentFilter()=>Current(generation)&&_detail&&GodotObject.IsInstanceValid(controls)&&controls.IsInsideTree();
+-        var reset=Ui.Button("清空",()=>{if(CurrentFilter())input.Text="";});reset.Name="WorldMapPortalFilterReset";
++        // Same presentation defaults as Ui.Button; assign before binding the Refresh closure.
++        var reset=new Button{Text="清空",CustomMinimumSize=new(0,46),MouseDefaultCursorShape=Control.CursorShape.PointingHand};
++        reset.Name="WorldMapPortalFilterReset";
++        reset.Pressed+=()=>{if(CurrentFilter()){input.Text="";Refresh();}};
+         controls.AddChild(reset);controls.AddChild(count);
+         void Refresh()
+         {
