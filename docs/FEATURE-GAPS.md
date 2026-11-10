@@ -3871,4 +3871,18 @@ roles-v2的Root/Coordinator与另一个显式loopback TLS服务模式相配，�
 
 ### 普通任务等待反馈发布补记
 
-[真实TaskWaiting74](../tests/OrdinaryTaskPendingFeedback/README.md)已发布于babcf829：25身份及49业务检查，实际state.Execute消费Capability后coordinator给出Waiting=true/Action=null，原动作按钮隐藏，真实View条件区显示等待且不自动重试；1280/960宽度的字体与scroll几何通过。准入上下文和回复为夹具，不能称Host持久化或完整Main运行。后续JournalRead目标仍停在准备检查：256KiB准备断言遇286720字节，尚未运行guard或业务断言，不是运行触限或验证通过。
+[真实TaskWaiting74](../tests/OrdinaryTaskPendingFeedback/README.md)已发布于babcf829：25身份及49业务检查，实际state.Execute消费Capability后coordinator给出Waiting=true/Action=null，原动作按钮隐藏，真实View条件区显示等待且不自动重试；1280/960宽度的字体与scroll几何通过。准入上下文和回复为夹具，不能称Host持久化或完整Main运行。后续JournalRead目标曾在准备检查因256KiB预算遇286720字节停止，该首次失败保留；随后经用户明确批准仅将准备预算提高到384KiB，原准备步骤重验通过，正式48MiB/120s/RSS/disk保护不变。normal01已实际通过前84项后在物理刷新断言失败，并非资源触限；后续诊断尚未运行，该候选仍未发布，不能将前84项称为完整目标通过。
+
+
+### FG-QUEST-FAILED-001：原132失败事件与NEW三阶段状态分开
+
+原[Handler](mobile-world-protocol-20261014/source-contract/source/GameSessionHandler.cs)第3623/4474行将132交给[QuestStorage](mobile-world-protocol-20261014/source-contract/source/QuestStorage.cs)第268–277行：读uint任务标识，任务存在才按位OR失败位2、发QUEST_FAILED，再触发AutoQuest的Failed步骤；[QuestLog](../tools/WorldQuestExecutionSource/source-chain-review/sources/QuestLog.cs)第251–255行先以失败状态阻止IsFinished，第1100行选择失败文案。这证明明确失败消息的客户端迁移，不证明失败由时间到期、放弃或哪项服务端规则产生。当前[QuestPhase](../server-business/GenericQuestCore/core/Contracts.cs)仅Active/Ready/Completed，没有失败迁移；Talk/Kill/Guide恢复校验拒绝未定义枚举。[普通日志投影](../server-business/Online/New_RecordedQuestLogSession.cs)对不匹配阶段/进度/回执直接抛错，Session返回Accepted=false、unsupported_or_unknown及空rows，不伪造Failed行；虽然[协议](../shared/New_RecordedQuestLogProtocol.cs)允许Progress=-1且无奖励回执的UnsupportedOrUnknown形状，该投影没有以它承接原失败位。后续若新增失败支持，须独立明确触发、持久记录与UI消费，不能用10秒日志快照或60秒导航超时代替原132来源。本轮只读核查，未实施或重跑。
+
+
+### FG-ITEM-DESC-001：原物品说明已有来源，默认背包详情尚未映射
+
+保留的[原文字源码](../tools/PopulationTaskAcceptance/runtime-source-v1/evidence/text-stage-sources.json)中，TextMgr.GetItemDesc第176–179行调用DBMgr.GetText(itemTypeID, STRING_TEXT_TYPE.ITEM_DESC)，枚举ITEM_DESC为24；本轮按Git blob格式重算TextMgr.cs为`2256e4fcea9b972b06941f97a19c2974b80f598c`、STRING_TEXT_TYPE.cs为`bce16437a6dff653e0a08054c87d4d1fc2112027`，均与保留标识吻合。[25条目录来源](../components/ConfiguredMobileItemDirectory/source-records.json)均有非空中文descriptionText，全部stringID等于`(24UL << 32) + itemTypeID`；[导出器](../tools/export_unity_native_data.py)第166行也使用ITEM_DESC而非ITEM_NAME。[解码来源记录](../components/ConfiguredMobileItemDirectory/source-decode-provenance.json)保留worlddb与string_text_list身份，此次未重新解码原表，不能将键关系检查称为原客户端显示验收。
+
+真实默认[InventoryOwner链](../client/Business/New_ConfiguredWorldMain.Inventory.cs)要求普通角色存活、库存协商、连接/receive lease、当前角色与map epoch等条件，OpenInventory经state.Activate与只读刷新交给[详情View](../client/UI/NewConfiguredSourceInventoryView.Details.cs)；OpenDetail已校验Confirmed快照、当前owner、页及行代际。现有[目录Metadata](../components/ConfiguredMobileItemDirectory/New_MobileItemDirectory.cs)仅携带名称、叠加和三类编号，[Projection](../client/Business/Inventory/NewConfiguredInventoryItemProjection.cs)因此只生成来源分类说明，详情仍明确写“未接入原物品描述/耐久/售价/装备属性”。这里是已有原文未接入当前详情，不是缺少默认拥有者；不是提出新增物品授予或原物品交易恢复。
+
+可执行最小切片交装备路线：只为精确25个既有目录成员带入原中文说明，并显示在已确认详情；未知库存键、缺说明和未确认状态继续明确回退，不根据原文推导使用/装备/出售权限。最小验收需核25条键与文字身份、Confirmed及owner退休/刷新/换页隔离、长中文可滚动和缺失回退，以及打开/关闭详情不发送物品操作。原说明里的玩法叙述不证明当前规则已实现，应标为原版资料；耐久、售价、当前装备属性仍未接入。本节是静态差距与后续验收建议，尚无本功能运行测试或完整客户端验收。
