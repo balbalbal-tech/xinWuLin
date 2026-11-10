@@ -1,0 +1,44 @@
+[
+  {
+    "path": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/Business/New_ConfiguredWorldMain.SourceHud.cs",
+    "sha256": "b4476e9918debb8c127ff86e1be3bbcfba8bbf62f62918eded590f40116d7cb7",
+    "start": " private bool SourceHudVisible=>",
+    "end": " private void CreateSourceHud",
+    "text": " private bool SourceHudVisible=>!RecordedQuestJournalOpen&&!TrainingEquipmentOpen&&!CharacterOpen&&!InventoryOpen&&!exiting&&connection.Connected&&ready&&position is{} p&&mountedEpoch==p.MapEpoch&&!travelSent&&\n  !worldMap.IsOpen&&!npcView.IsOpen&&!manualLevel.IsOpen&&!questClient.IsOpen&&!quest1202.IsOpen&&!guide1203.IsOpen&&!GenericTalkOpen;\n"
+  },
+  {
+    "path": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/Business/New_ConfiguredWorldMain.DefaultGeneric.cs",
+    "sha256": "8648eec9e68c86e51a89b9f7474e08819c9bb3f5651dd24111220f6f01e0e02d",
+    "start": " private NewTalkFamilyClientContext? DefaultGenericContext",
+    "end": " private void CreateDefaultGeneric",
+    "text": " private NewTalkFamilyClientContext? DefaultGenericContext\n {\n  get\n  {\n   if(!defaultGenericNegotiated||defaultGenericBinding is null||!connection.Connected||!combatJoined||guideServerGeneration<=0||position is not{} p||\n    !OrdinaryLifeWorldCurrent||ordinaryLife.State is not{} life||manualLevel.AuthenticatedCharacterId is not{} character||character!=life.Scope.CharacterId||life.Scope.ConnectionGeneration!=guideServerGeneration)return null;\n   var lease=connection.CaptureReceiveLease();\n   bool allowed=!DefaultGenericMutationUnknown&&lease.CanDrain&&ready&&mountedEpoch==p.MapEpoch&&!travelSent&&ordinaryLife.CanAct&&all31Client.HasPublished&&all31Client.Ready&&\n    all31Scope?.ConnectionGeneration==generation&&all31Scope.MapId==p.ClientMapId&&all31Scope.MapEpoch==p.MapEpoch&&commandRevision is null&&queuedMove is null&&\n    !RecordedQuestJournalOpen&&!TrainingEquipmentOpen&&!CharacterOpen&&!worldMap.IsOpen&&!npcView.IsOpen&&npcClient.Pending is null&&!questClient.IsOpen&&!quest1202.IsOpen&&!guide1203.IsOpen&&!manualLevel.IsOpen&&\n    genericTalk?.IsOpen!=true&&talkFamilyView?.IsOpen!=true&&killTaskView?.IsOpen!=true;\n   return new(connection,lease.Generation,character,guideServerGeneration,p,allowed)\n   {PlayerDisplayName=CurrentLobbyCharacter is{} named&&named.CharacterId==character?named.Name:null};\n  }\n }\n"
+  },
+  {
+    "path": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/Business/New_ConfiguredWorldMain.Lobby.cs",
+    "sha256": "2ff3b1fc6c6e23ef63430eca708739f404a815c45369287ca62a31e7a112f327",
+    "start": " private NewCharacterDirectoryRow? CurrentLobbyCharacter=>",
+    "end": " private string? CurrentLobbyCharacterName",
+    "text": " private NewCharacterDirectoryRow? CurrentLobbyCharacter=>LobbyCurrent&&lobbyWire?.EnteredWorld==true&&lobbyAdmittedCharacter is{} row&&ordinaryLifeCharacter==row.CharacterId?row:null;\n"
+  },
+  {
+    "path": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/Business/New_ConfiguredWorldMain.Lobby.cs",
+    "sha256": "2ff3b1fc6c6e23ef63430eca708739f404a815c45369287ca62a31e7a112f327",
+    "start": " private bool LobbyCurrent=>",
+    "end": "\n",
+    "text": " private bool LobbyCurrent=>!gracefulExitStarted&&options?.OrdinaryLobbyEnabled==true&&lobbyLease is not null&&ReferenceEquals(connection,lobbyTransport)&&generation==lobbyGeneration&&connection.Connected&&connection.IsReceiveGeneration(lobbyReceiveGeneration)&&!exiting;"
+  },
+  {
+    "path": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/Business/New_ConfiguredWorldMain.OrdinaryPlayerLife.cs",
+    "sha256": "d1c5523e6e35d0cb9b05db43ff63cd6d65ec958d580fd755f9fd6e0b9b704fd7",
+    "start": " private bool OrdinaryLifeOwnerCurrent",
+    "end": " private bool OrdinaryPlayerLifeAllowsAction",
+    "text": " private bool OrdinaryLifeOwnerCurrent\n {get{var lease=connection.CaptureReceiveLease();return !exiting&&connection.Connected&&lease.CanDrain&&ordinaryLife.Matches(generation,connection,lease.Generation);}}\n private bool OrdinaryLifeWorldCurrent=>OrdinaryLifeOwnerCurrent&&ready&&position is{} p&&mountedEpoch==p.MapEpoch&&\n  all31Scope?.ConnectionGeneration==generation&&all31Scope.MapEpoch==p.MapEpoch&&all31Client.HasPublished&&\n  ordinaryLifeAckEpoch==p.MapEpoch&&ordinaryLifeAckCount>0&&ordinaryLifeAckPages.Count==ordinaryLifeAckCount&&\n  ordinaryLife.State is{} s&&s.Scope.MapId==p.ClientMapId&&s.Scope.RuntimeMapId==p.RuntimeMapId&&s.Scope.MapEpoch==p.MapEpoch&&\n  s.Scope.InstanceId==all31Client.InstanceId&&s.WorldRevision<=p.Revision;\n"
+  },
+  {
+    "path": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/Business/New_TalkFamilyClientState.cs",
+    "sha256": "b0646286cfbe1bc54a1e88d8de8e59552540e33b80af68eef480a1d3d0b115d4",
+    "start": "internal sealed record NewTalkFamilyClientContext(object Transport,int TransportGeneration,string CharacterId,long ConnectionGeneration,NewConfiguredWorldPosition Position,bool CanInteract)",
+    "end": "internal sealed record NewTalkFamilyClientPresentation",
+    "text": "internal sealed record NewTalkFamilyClientContext(object Transport,int TransportGeneration,string CharacterId,long ConnectionGeneration,NewConfiguredWorldPosition Position,bool CanInteract)\n{\n // Display-only admitted character name. Never serialized or used for task authority.\n internal string? PlayerDisplayName{get;init;}\n}\n"
+  }
+]

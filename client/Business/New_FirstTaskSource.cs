@@ -6,10 +6,10 @@ using Jianxia2.Shared.ConfiguredWorld;
 namespace Jianxia2.Client.Business;
 
 // NEW source discovery, never current quest eligibility or a capability.
-internal sealed record NewFirstTaskSource(int Career,uint QuestId,string Title,string NpcName,uint MapId,double X,double Z,string QuestSourceSha256)
+internal sealed record NewFirstTaskSource(int Career,uint QuestId,string Title,string NpcName,uint MapId,double X,double Z,string QuestSourceSha256,uint SpawnId,uint EntityId,uint PrototypeId,string NpcSourceSha256)
 {
  internal string Caption=>$"主线起点（来源） · 任务 {QuestId}\n新手村武林盟 · {NpcName}";
- internal string Help=>$"{Title}\n职业来源任务 {QuestId}；来源最低等级 1。\n地图 {MapId} 新手村武林盟 · {NpcName}\n来源坐标 X {X.ToString("0.####",CultureInfo.InvariantCulture)} / Z {Z.ToString("0.####",CultureInfo.InvariantCulture)}\n仅来源指引，不表示当前可接或尚未接取。\n点击只打开世界地图；请自行使用既有入口前往，抵达后由服务器核验，再手动接取。";
+ internal string Help=>$"{Title}\n职业来源任务 {QuestId}；来源最低等级 1。\n地图 {MapId} 新手村武林盟 · {NpcName}\n来源坐标 X {X.ToString("0.####",CultureInfo.InvariantCulture)} / Z {Z.ToString("0.####",CultureInfo.InvariantCulture)}\n仅来源指引，不表示当前可接或尚未接取。\n点击只定位世界地图来源点，不自动走近或传送；请自行使用既有入口前往，抵达后由服务器核验，再手动接取。";
  internal static NewFirstTaskSource? Read(NewTalkFamilyBindingInput? binding,int career)
  {
   if(binding is null||career is not(1 or 2 or 3))return null;
@@ -34,7 +34,7 @@ internal sealed record NewFirstTaskSource(int Career,uint QuestId,string Title,s
   // additionally bind all displayed source coordinates to the compiled anchor.
   var position=npc.GetProperty("sourcePosition");
   if(npc.GetProperty("spawnId").GetUInt32()!=anchor.SpawnId||npc.GetProperty("prototypeId").GetUInt32()!=anchor.PrototypeId||npc.GetProperty("mapId").GetUInt32()!=anchor.MapId||npc.GetProperty("sourceRecordSha256").GetString()!=anchor.SourceSha256||npc.GetProperty("name").GetString()!=anchor.Name||position.GetProperty("x").GetDouble()!=anchor.X||position.GetProperty("y").GetDouble()!=anchor.Y||position.GetProperty("z").GetDouble()!=anchor.Z||position.GetProperty("heading").GetDouble()!=anchor.Heading)return null;
-  return new(career,quest,title,anchor.Name,anchor.MapId,anchor.X,anchor.Z,source);
+  return new(career,quest,title,anchor.Name,anchor.MapId,anchor.X,anchor.Z,source,anchor.SpawnId,anchor.EntityId,anchor.PrototypeId,anchor.SourceSha256);
  }
 }
 internal sealed record NewFirstTaskSourceOwner(object Transport,int LocalGeneration,int ReceiveGeneration,long ServerGeneration,string CharacterId,int Career,object Binding,long MapEpoch)

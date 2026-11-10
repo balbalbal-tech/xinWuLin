@@ -1,0 +1,36 @@
+--- original512/Probe.cs
++++ retry640/Probe.cs
+@@ -26,6 +26,7 @@
+    File.ReadAllBytes(Path.Combine(config,"talk-kill-source-dialogue.v1.json"))).FourTaskPresentation.TalkInput;
+  }
+  public override async void _Ready(){try{
++  GD.Print("RETRY640_STAGE probe-enter");
+   string module=ProjectSettings.GlobalizePath("res://.godot/mono/temp/bin/Debug/WorldMapRuntimePointNative");
+   using var pe=new PEReader(File.OpenRead(module+".dll"));var md=pe.GetMetadataReader();
+   Check(GetType().Assembly.ManifestModule.ModuleVersionId==md.GetGuid(md.GetModuleDefinition().Mvid),"loaded probe PE");
+@@ -37,13 +38,17 @@
+   string shared=deps.RootElement.EnumerateObject().Single(x=>x.Name.EndsWith(".dll")).Name;
+   using var spe=new PEReader(File.OpenRead(shared));var smd=spe.GetMetadataReader();
+   Check(typeof(NewGuide1206BindingInput).Assembly.ManifestModule.ModuleVersionId==smd.GetGuid(smd.GetModuleDefinition().Mvid),"actual loaded pinned Shared identity");
++  GD.Print("RETRY640_STAGE exact-dependencies-verified before-production-binding-compile");
+   var binding=Load();
++  GD.Print("RETRY640_STAGE production-binding-compile-complete");
+   var faults=new[]{"transport","receive","local","server","character","career","binding","catalog","map","epoch","life","dead","lifeowner","unknown","move","command","travel","ready","journal","training","character-ui","inventory","npc","npcpending","manual","quest","quest1202","guide","talk","family","kill","published","ack","lease","hp"};
+   var cases=new List<(int Width,int Career,string Phase,string Fault)>();
+   foreach(int width in new[]{1280,960})foreach(int career in new[]{1,2,3})cases.Add((width,career,"positive",""));
+   foreach(string fault in faults){if(fault!="life")cases.Add((1280,2,"before",fault));cases.Add((960,2,"deferred",fault));}
++  int stageCase=0;
+   foreach(var c in cases)
+   {
++   stageCase++;if(stageCase<=6||stageCase%10==0)GD.Print($"RETRY640_STAGE case-start {stageCase}/{cases.Count} width={c.Width} career={c.Career} phase={c.Phase} fault={c.Fault}");
+    GetWindow().Size=new(c.Width,720);await Frames();var canvas=new CanvasLayer();AddChild(canvas);map=new();canvas.AddChild(map);
+    map.PointWalkRequested+=_=>requests++;map.NpcWalkRequested+=_=>requests++;map.PortalWalkRequested+=_=>requests++;
+    var source=NewFirstTaskSource.Read(binding,c.Career)!;Check(source is not null,"actual career source compiled");
+@@ -70,6 +75,7 @@
+    else Check(map.IsOpen&&!highlight,"deferred true owner/action blocker denies positioning "+c.Fault);
+    Check(requests==0,"HUD to source point emits zero gameplay request");canvas.Free();await Frames();
+   }
++  GD.Print($"RETRY640_STAGE all-cases-complete checks={checks} requests={requests}");
+   File.WriteAllText(ProjectSettings.GlobalizePath("res://PASS.json"),JsonSerializer.Serialize(new{checks,requests,combinations=cases.Count,scope="actual HUD/Read/Main caller + verbatim gates + SourcePoint API; container/transport/life fixtures; not fullMain/socket/server"})+"\n");GetTree().Quit();
+  }catch(Exception e){GD.PrintErr(e);GetTree().Quit(1);}}
+ }

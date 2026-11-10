@@ -1,0 +1,7 @@
+ private bool SourceHudVisible=>!RecordedQuestJournalOpen&&!TrainingEquipmentOpen&&!CharacterOpen&&!InventoryOpen&&!exiting&&connection.Connected&&ready&&position is{} p&&mountedEpoch==p.MapEpoch&&!travelSent&&
+  !worldMap.IsOpen&&!npcView.IsOpen&&!manualLevel.IsOpen&&!questClient.IsOpen&&!quest1202.IsOpen&&!guide1203.IsOpen&&!GenericTalkOpen;
+
+   bool allowed=!DefaultGenericMutationUnknown&&lease.CanDrain&&ready&&mountedEpoch==p.MapEpoch&&!travelSent&&ordinaryLife.CanAct&&all31Client.HasPublished&&all31Client.Ready&&
+    all31Scope?.ConnectionGeneration==generation&&all31Scope.MapId==p.ClientMapId&&all31Scope.MapEpoch==p.MapEpoch&&commandRevision is null&&queuedMove is null&&
+    !RecordedQuestJournalOpen&&!TrainingEquipmentOpen&&!CharacterOpen&&!worldMap.IsOpen&&!npcView.IsOpen&&npcClient.Pending is null&&!questClient.IsOpen&&!quest1202.IsOpen&&!guide1203.IsOpen&&!manualLevel.IsOpen&&
+    genericTalk?.IsOpen!=true&&talkFamilyView?.IsOpen!=true&&killTaskView?.IsOpen!=true;

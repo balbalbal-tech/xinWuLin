@@ -1,0 +1,14 @@
+{
+  "step": "06-first-task522",
+  "scope": "FirstTaskSourcePoint authorized retry640 PASS522,75 combinations,0requests; original512 RSS failure preserved; fixture containers not fullMain/server",
+  "formal_before": {
+    "client/Business/New_ConfiguredWorldMain.FirstTaskSource.cs": "fbfa6a5baca7a3ffc4a5238ce88c5a0db751f91ebf503dde17b4df98eb822a58",
+    "client/Business/New_FirstTaskSource.cs": "3537052b9dc7bac7602289dc245556c0bc014ed5faf2ddd543a4e1b2368df96c"
+  },
+  "formal_after": {
+    "client/Business/New_ConfiguredWorldMain.FirstTaskSource.cs": "3d06468716a4267290d617cffc91b8a46eb6bc234ecc6f13cfd8f9cf4afee5a8",
+    "client/Business/New_FirstTaskSource.cs": "86270c734d421a3f5f46462662407dea00bfbdc979b0f27900830eed861c19de"
+  },
+  "static_composition_only": "Main preserves already-published client52; this is not a new fullMain runtime",
+  "excluded": "no Outcome229/Coordinate356/PortalSort113/ExplicitHelper442"
+}
