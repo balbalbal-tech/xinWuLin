@@ -1,0 +1,8 @@
+config_version=5
+[application]
+config/name="Coordinate source bounds View probe"
+run/main_scene="res://Probe.tscn"
+[dotnet]
+project/assembly_name="WorldMapCoordinateBoundsNative"
+[rendering]
+renderer/rendering_method="gl_compatibility"

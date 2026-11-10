@@ -37,7 +37,7 @@ public partial class ConfiguredWorldMapView
         var hint=Ui.Wrap("",14,Ui.Muted);hint.Name="WorldMapCoordinateHint";_content.AddChild(hint);
         _coordinateX=xInput;_coordinateZ=zInput;
         xInput.FocusExited+=()=>QueuePendingResize(generation);zInput.FocusExited+=()=>QueuePendingResize(generation);
-        string bounds=$"X {Number(projection.MinX)}～{Number(projection.MaxX)} / Z {Number(projection.MinZ)}～{Number(projection.MaxZ)}";
+        string bounds=WorldMapCoordinateBounds.Describe(projection);
         xInput.TooltipText=zInput.TooltipText="NEW当前地图坐标；小数点用 .，可用科学记数法。范围："+bounds+"。输入框Enter仅结束编辑，不发起步行。";
         submit.TooltipText="NEW显式坐标步行请求；由服务器寻路，可拒绝。不会自动传送或执行任务。";
         long? armed=null;
