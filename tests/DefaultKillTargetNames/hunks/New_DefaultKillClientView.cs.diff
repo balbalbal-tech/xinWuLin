@@ -1,0 +1,11 @@
+--- a/client/Business/New_DefaultKillClientView.cs
++++ b/client/Business/New_DefaultKillClientView.cs
+@@ -15,7 +15,7 @@
+  {send=sender;status=notice;coordinator=new(context,actor,r=>_=Send(r));coordinator.Changed+=Render;}
+  internal void ConfigureTracker(Action<NewSourceTaskTrackerSnapshot,NewConfiguredEntityState> confirmed,Action<uint> completed,Action<uint> readRetired)
+  {if(coordinator is null)throw new InvalidOperationException("tracker_before_coordinator");coordinator.InspectionConfirmed+=confirmed;coordinator.TrackerRetired+=completed;coordinator.TrackerReadRetired+=readRetired;}
+- internal void Bind(NewKillTaskClientBinding? input)=>coordinator?.Bind(input);
++ internal void Bind(NewKillTaskClientBinding? input,NewKillTaskTargetNames? names=null)=>coordinator?.Bind(input,names);
+  internal void Activate(uint quest,NewConfiguredEntityState npc)=>coordinator?.Activate(quest,npc);
+  internal void Receive(NewKillTaskReply reply)=>coordinator?.Receive(reply); // protocol failure propagates to Main, not resource catch
+  internal void Invalidate(bool notifyServer=true)=>coordinator?.Close(notifyServer);

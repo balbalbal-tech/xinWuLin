@@ -1,0 +1,62 @@
+[
+  {
+    "destination": "client/Business/New_KillTaskTargetNames.cs",
+    "base_sha256": null,
+    "candidate_sha256": "db0e52eb33543bda2f6493a773ee7ac98506d1f8a5fb6657d55f77fd8967d5f1",
+    "hunks": [
+      {
+        "before": "",
+        "after": "using Jianxia2.Shared.ConfiguredWorld;\nnamespace Jianxia2.Client.Business;\n\n// Read-only names from the already-loaded population projection, not kill eligibility.\n// Scoped to one binding; no entity/source array is retained and no request is sent.\ninternal sealed class NewKillTaskTargetNames\n{\n private readonly Dictionary<(uint Map,uint Prototype),string?> names=[];\n internal static NewKillTaskTargetNames From(IEnumerable<NewConfiguredEntity>? entities)\n {\n  var result=new NewKillTaskTargetNames();\n  if(entities is null)return result;\n  foreach(var row in entities)\n  {\n   // Prototype IDs overlap across Monster and Portal records. Never merge roles.\n   if(row.Role!=\"Monster\"||row.ClientMapId==0||row.PrototypeId==0)continue;\n   var key=(row.ClientMapId,row.PrototypeId);\n   string? name=row.SourceTable==\"creature_spawn\"&&ValidName(row.Name)?row.Name:null;\n   if(result.names.TryGetValue(key,out var previous))\n   {if(!StringComparer.Ordinal.Equals(previous,name))result.names[key]=null;}\n   else result.names.Add(key,name);\n  }\n  return result;\n }\n private static bool ValidName(string? name)=>!string.IsNullOrWhiteSpace(name)&&name.Length<=128&&name.All(c=>!char.IsControl(c));\n internal string Describe(uint map,uint prototype)=>names.TryGetValue((map,prototype),out var name)&&name is not null?$\"{name}（原型 {prototype}）\":$\"原型 {prototype}\";\n}\n"
+      }
+    ]
+  },
+  {
+    "destination": "client/Business/New_DefaultKillClientCoordinator.cs",
+    "base_sha256": "6308474c6ab5c18cd83fcb14b6e781b95cb664e0c81525169b0c506930688bfe",
+    "candidate_sha256": "ae87583e610baa35467b5fca1daad428d14f32e970b72bacaebdbd4d479f9b51",
+    "hunks": [
+      {
+        "before": "",
+        "after": " private NewKillTaskTargetNames? targetNames;\n"
+      },
+      {
+        "before": " internal void Bind(NewKillTaskClientBinding? source)\n {state.Bind(source);opened=null;target=null;displayOwner=new();definitive.Clear();displayRequests=new();definitelyNotSent=new();OutcomeUnknown=false;Notice=\"\";Current=null;inspectOrigin=readRetry=null;Changed?.Invoke();}\n",
+        "after": " internal void Bind(NewKillTaskClientBinding? source,NewKillTaskTargetNames? names=null)\n {state.Bind(source);targetNames=source is null?null:names;opened=null;target=null;displayOwner=new();definitive.Clear();displayRequests=new();definitelyNotSent=new();OutcomeUnknown=false;Notice=\"\";Current=null;inspectOrigin=readRetry=null;Changed?.Invoke();}\n"
+      },
+      {
+        "before": "    InspectionConfirmed?.Invoke(new(displayOwner,displayRevision,d.QuestId,confirmed.Phase,d.Title,$\"击败原型 {d.TargetPrototypeId}：{confirmed.CreditedCount}/{confirmed.RequiredCount}；核验NPC：{d.Verifier.Name}。\"),npc);\n",
+        "after": "    InspectionConfirmed?.Invoke(new(displayOwner,displayRevision,d.QuestId,confirmed.Phase,d.Title,$\"击败{TargetText(d.TargetPrototypeId)}：{confirmed.CreditedCount}/{confirmed.RequiredCount}；核验NPC：{d.Verifier.Name}。\"),npc);\n"
+      },
+      {
+        "before": "",
+        "after": " private string TargetText(uint prototype)=>targetNames?.Describe(target?.Entity.ClientMapId??0,prototype)??$\"原型 {prototype}\";\n"
+      },
+      {
+        "before": "  string condition=$\"来源NPC：{d.Publisher.Name} → {d.Verifier.Name}\\n来源击杀条件：原型 {d.TargetPrototypeId} × {d.RequiredCount}；进度仅由服务端记录。\\n\"+(state.Snapshot is{} s?$\"服务端任务状态：{s.Phase}；实际击杀进度 {s.CreditedCount}/{s.RequiredCount}\":\"正在读取真实角色与NPC的任务状态；尚未执行。\");\n",
+        "after": "  string condition=$\"来源NPC：{d.Publisher.Name} → {d.Verifier.Name}\\n来源击杀条件：{TargetText(d.TargetPrototypeId)} × {d.RequiredCount}；进度仅由服务端记录。\\n\"+(state.Snapshot is{} s?$\"服务端任务状态：{s.Phase}；实际击杀进度 {s.CreditedCount}/{s.RequiredCount}\":\"正在读取真实角色与NPC的任务状态；尚未执行。\");\n"
+      }
+    ]
+  },
+  {
+    "destination": "client/Business/New_DefaultKillClientView.cs",
+    "base_sha256": "030eb386b2799f2a391e2aaa7b57e57fab8356378e792eca2a80b8d875307abe",
+    "candidate_sha256": "541915b3de48209ca9469a51e7b6bcfd32f2484eddfd7f23026baa3b3e470b6d",
+    "hunks": [
+      {
+        "before": " internal void Bind(NewKillTaskClientBinding? input)=>coordinator?.Bind(input);\n",
+        "after": " internal void Bind(NewKillTaskClientBinding? input,NewKillTaskTargetNames? names=null)=>coordinator?.Bind(input,names);\n"
+      }
+    ]
+  },
+  {
+    "destination": "client/Business/New_ConfiguredWorldMain.DefaultGeneric.cs",
+    "base_sha256": "8648eec9e68c86e51a89b9f7474e08819c9bb3f5651dd24111220f6f01e0e02d",
+    "candidate_sha256": "281f5217417044938370d8e0ee9abbf04e67bb103af38ba5953d57c1c05d9a9a",
+    "hunks": [
+      {
+        "before": " {if(guideInput is not null&&guideInput.FourTaskPresentation.Identity!=input?.Identity)throw new InvalidDataException(\"default_guide1206_projection_identity\");BindDefaultGuide1206(guideInput);RetireTaskTracker();defaultGenericNegotiated=false;defaultComposite=input is null?null:new(input);defaultGenericBinding=defaultComposite?.Talk;defaultGenericView.Bind(defaultGenericBinding);defaultKillOpenedOwner=null;defaultKillView.Bind(defaultComposite?.Kill);}\n",
+        "after": " {if(guideInput is not null&&guideInput.FourTaskPresentation.Identity!=input?.Identity)throw new InvalidDataException(\"default_guide1206_projection_identity\");BindDefaultGuide1206(guideInput);RetireTaskTracker();defaultGenericNegotiated=false;defaultComposite=input is null?null:new(input);defaultGenericBinding=defaultComposite?.Talk;defaultGenericView.Bind(defaultGenericBinding);defaultKillOpenedOwner=null;defaultKillView.Bind(defaultComposite?.Kill,input is null?null:NewKillTaskTargetNames.From(populationInfo?.Configuration.Entities));}\n"
+      }
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "formal_bases_all_match_now": true,
+  "main_loader": {
+    "path": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/Business/New_ConfiguredWorldMain.cs",
+    "sha256": "d393dc86811accd80a651903d01f346aef269abd2de39471b6029ee2d160cc2d",
+    "fact": "populationInfo assigned from validated inputs before BindDefaultGeneric"
+  },
+  "excluded_unpublished": [
+    "KillGuideContinuation",
+    "KillGuideSubmitStatus"
+  ],
+  "shared_test_donor": "CurrentSharedIdentity303 eafd7cb0d3c22cd602e94e6da76bde5a8cb028ff936813e9ca95823d33b94cdc",
+  "instructions": "Apply only exact listed hunks against matching bases; if coordinator changes first, stop and re-review, never whole-file overwrite unpublished/future changes. Native test compiles3 new client files; Main Bind single call is static review only."
+}

@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "restore": {
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/default-kill-target-names-20261110/NamesHarness.csproj": {}
+  },
+  "projects": {
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/default-kill-target-names-20261110/NamesHarness.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/default-kill-target-names-20261110/NamesHarness.csproj",
+        "projectName": "NamesHarness",
+        "projectPath": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/default-kill-target-names-20261110/NamesHarness.csproj",
+        "packagesPath": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/default-kill-target-names-20261110/nuget-packages",
+        "outputPath": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/default-kill-target-names-20261110/build/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/default-kill-target-names-20261110/NuGet.Config",
+          "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/default-kill-target-names-20261110/cli-home/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/workspace/scratch/82170c2f696a/cloud-toolchain-20261108/dotnet/sdk/8.0.427/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

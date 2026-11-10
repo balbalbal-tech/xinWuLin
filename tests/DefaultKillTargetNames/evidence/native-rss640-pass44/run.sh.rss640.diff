@@ -1,0 +1,17 @@
+--- fixed01/run.sh
++++ rss640/run.sh
+@@ -2,12 +2,13 @@
+ set -euo pipefail
+ source /workspace/scratch/82170c2f696a/cloud-toolchain-20261108/env.sh
+ s=/workspace/scratch/82170c2f696a/main-integration-validation-20261109/default-kill-target-names-native-20261110
+-[[ "$1" == fixed01 && "$2" == names-native-fixed01 && "$(pwd -P)" == "$s" ]]
++[[ "$1" == rss640 && "$2" == names-native-rss640-first01 && "$(pwd -P)" == "$s" ]]
+ [[ -f "$s/reserved-$2" && ! -e "$s/started-$2" ]]; touch "$s/started-$2"
+ export TMPDIR="$s/tmp" TRACKER_MANIFEST="$s/manifest.json"
+ export DOTNET_CLI_HOME="$s/cli-home" NUGET_PACKAGES="$s/nuget-packages" NUGET_HTTP_CACHE_PATH="$s/nuget-http" NUGET_PLUGINS_CACHE_PATH="$s/nuget-plugins" NUGET_SCRATCH="$s/nuget-scratch"
+ export HOME="$s/home" XDG_RUNTIME_DIR="$s/runtime-dir" TEMP="$s/tmp" TMP="$s/tmp"
+ export XDG_DATA_HOME="$s/user-data" XDG_CONFIG_HOME="$s/user-config" XDG_CACHE_HOME="$s/user-cache"
++export DOTNET_GCHeapHardLimit=0x18000000 # Keep384MiB: shared RSS guard otherwise derives480MiB from process640.
+ export DOTNET_GENERATE_ASPNET_CERTIFICATE=false
+ export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE=true
+ python - <<'CHECKENV'

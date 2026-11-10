@@ -13,6 +13,7 @@ internal sealed class NewDefaultKillClientCoordinator:INewSourceTaskFormAdapter,
  private readonly Action<NewKillTaskRequest> send;
  private readonly NewKillTaskClientState state;
  private readonly HashSet<long> definitive=[];
+ private NewKillTaskTargetNames? targetNames;
  private ConditionalWeakTable<NewSourceTaskFormSnapshot,Issued> displayRequests=new();
  private ConditionalWeakTable<NewSourceTaskFormSnapshot,object> definitelyNotSent=new();
  private NewKillTaskClientContext? opened;
@@ -38,8 +39,8 @@ internal sealed class NewDefaultKillClientCoordinator:INewSourceTaskFormAdapter,
  internal NewDefaultKillClientCoordinator(Func<NewKillTaskClientContext?> context,Func<uint,NewConfiguredEntityState?> getActor,Action<NewKillTaskRequest> sender,Func<long>? monotonicMilliseconds=null)
  {current=context;actor=getActor;send=sender;state=new(context,getActor,monotonicMilliseconds);}
  // Main calls only when loading a genuinely new connection's owned source closure.
- internal void Bind(NewKillTaskClientBinding? source)
- {state.Bind(source);opened=null;target=null;displayOwner=new();definitive.Clear();displayRequests=new();definitelyNotSent=new();OutcomeUnknown=false;Notice="";Current=null;inspectOrigin=readRetry=null;Changed?.Invoke();}
+ internal void Bind(NewKillTaskClientBinding? source,NewKillTaskTargetNames? names=null)
+ {state.Bind(source);targetNames=source is null?null:names;opened=null;target=null;displayOwner=new();definitive.Clear();displayRequests=new();definitelyNotSent=new();OutcomeUnknown=false;Notice="";Current=null;inspectOrigin=readRetry=null;Changed?.Invoke();}
  internal void Activate(uint questId,NewConfiguredEntityState selected)
  {
   if(OutcomeUnknown){Notice="任务操作结果未确认；请显式重连读取真实存档，不重复提交。";Changed?.Invoke();return;}
@@ -111,7 +112,7 @@ internal sealed class NewDefaultKillClientCoordinator:INewSourceTaskFormAdapter,
    // Export only after the actual typed reducer admitted the exact Inspect. Never
    // treat HP/death, rendering, an unsolicited packet or a mutation as a fresh read.
    if(!uncertain&&issued.Operation==NewKillTaskOperation.Inspect&&reply.Status is "Snapshot" or "Capability"&&state.Snapshot is{Phase:"Active" or "Ready"} confirmed&&state.Definition is{} d&&CurrentOwner()&&target is{} npc)
-    InspectionConfirmed?.Invoke(new(displayOwner,displayRevision,d.QuestId,confirmed.Phase,d.Title,$"击败原型 {d.TargetPrototypeId}：{confirmed.CreditedCount}/{confirmed.RequiredCount}；核验NPC：{d.Verifier.Name}。"),npc);
+    InspectionConfirmed?.Invoke(new(displayOwner,displayRevision,d.QuestId,confirmed.Phase,d.Title,$"击败{TargetText(d.TargetPrototypeId)}：{confirmed.CreditedCount}/{confirmed.RequiredCount}；核验NPC：{d.Verifier.Name}。"),npc);
    if(!uncertain&&issued.Operation==NewKillTaskOperation.Inspect&&reply.Status is "Snapshot" or "Capability"&&state.Snapshot is{} observed&&observed.Phase is not("Active" or "Ready"))TrackerRetired?.Invoke(observed.QuestId);
    if(!uncertain&&reply.Status=="Committed"&&state.Snapshot is{Phase:"Completed"} completed)TrackerRetired?.Invoke(completed.QuestId);
   }
@@ -170,6 +171,7 @@ internal sealed class NewDefaultKillClientCoordinator:INewSourceTaskFormAdapter,
  private static bool Mutating(NewKillTaskRequest r)=>r.Operation==NewKillTaskOperation.Execute;
  private void Send(NewKillTaskRequest request)
  {try{send(request);}catch{SendFailed(request.RequestId);throw;}}
+ private string TargetText(uint prototype)=>targetNames?.Describe(target?.Entity.ClientMapId??0,prototype)??$"原型 {prototype}";
  private void Refresh()
  {
   Current=null;continuationSnapshot=null;
@@ -178,7 +180,7 @@ internal sealed class NewDefaultKillClientCoordinator:INewSourceTaskFormAdapter,
   var presentation=state.Presentation();if(!state.IsOpen){Changed?.Invoke();return;}
   bool waiting=state.Pending is{} pending&&Mutating(pending);
   NewSourceTaskFormAction? action=state.Capability?.Action switch{"Accept"=>NewSourceTaskFormAction.Accept,"Submit"=>NewSourceTaskFormAction.Submit,_=>null};
-  string condition=$"来源NPC：{d.Publisher.Name} → {d.Verifier.Name}\n来源击杀条件：原型 {d.TargetPrototypeId} × {d.RequiredCount}；进度仅由服务端记录。\n"+(state.Snapshot is{} s?$"服务端任务状态：{s.Phase}；实际击杀进度 {s.CreditedCount}/{s.RequiredCount}":"正在读取真实角色与NPC的任务状态；尚未执行。");
+  string condition=$"来源NPC：{d.Publisher.Name} → {d.Verifier.Name}\n来源击杀条件：{TargetText(d.TargetPrototypeId)} × {d.RequiredCount}；进度仅由服务端记录。\n"+(state.Snapshot is{} s?$"服务端任务状态：{s.Phase}；实际击杀进度 {s.CreditedCount}/{s.RequiredCount}":"正在读取真实角色与NPC的任务状态；尚未执行。");
   if(d.SourceBeforePreview.Length>0)condition+="\n\n"+d.SourceBeforePreview;
   if(state.Pending is{Operation:NewKillTaskOperation.Execute,Action:"Submit"})
    condition="正在等待提交结果：任务完成和奖励入账尚未确认。\n下方经验为上次确认值；不会自动重试。\n\n"+condition;

@@ -1,0 +1,36 @@
+{
+  "stages": [
+    "bfa48c262 continuation",
+    "458ff2105 submit status",
+    "names exact stage"
+  ],
+  "production": [
+    {
+      "target": "client/Business/New_KillTaskTargetNames.cs",
+      "actual_base_sha256": null,
+      "result_sha256": "db0e52eb33543bda2f6493a773ee7ac98506d1f8a5fb6657d55f77fd8967d5f1",
+      "matches_original_tested_candidate": true
+    },
+    {
+      "target": "client/Business/New_DefaultKillClientCoordinator.cs",
+      "actual_base_sha256": "81f6ef06e021d261cfe45f1d40ef85da1220696750b0753430febc7a664c86b3",
+      "result_sha256": "53204df0765ebd773809a7529eca4e101c0eb9893cc3774857951dc2d925c3f9",
+      "matches_original_tested_candidate": false
+    },
+    {
+      "target": "client/Business/New_DefaultKillClientView.cs",
+      "actual_base_sha256": "f8f6aa6f7712c448aa61192eefde385ccd5884f98c84915bc2394023ec34a6c9",
+      "result_sha256": "22b47009abd385745ae6db514ee8095ed914056ae1774a88a6b4813a657f1927",
+      "matches_original_tested_candidate": false
+    },
+    {
+      "target": "client/Business/New_ConfiguredWorldMain.DefaultGeneric.cs",
+      "actual_base_sha256": "8648eec9e68c86e51a89b9f7474e08819c9bb3f5651dd24111220f6f01e0e02d",
+      "result_sha256": "281f5217417044938370d8e0ee9abbf04e67bb103af38ba5953d57c1c05d9a9a",
+      "matches_original_tested_candidate": true
+    }
+  ],
+  "retained_standalone_manifest": "publication-manifest.json remains immutable historical candidate hashes",
+  "runtime": "Standalone pure20/native44; final composed candidates separately passed combination110;3 Main partial methods static,not fullMain/Host/TCP",
+  "no_other_production": "Only four names-stage production files"
+}

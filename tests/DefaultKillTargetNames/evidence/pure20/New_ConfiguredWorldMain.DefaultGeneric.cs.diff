@@ -1,0 +1,11 @@
+--- base/New_ConfiguredWorldMain.DefaultGeneric.cs
++++ candidate/New_ConfiguredWorldMain.DefaultGeneric.cs
+@@ -31,7 +31,7 @@
+   defaultGenericView.ConfigureContinuation(DefaultTaskContinuationCurrent,OpenDefaultTaskContinuation);
+  }
+  private void BindDefaultGeneric(NewKillTaskBindingInput? input,NewGuide1206BindingInput? guideInput)
+- {if(guideInput is not null&&guideInput.FourTaskPresentation.Identity!=input?.Identity)throw new InvalidDataException("default_guide1206_projection_identity");BindDefaultGuide1206(guideInput);RetireTaskTracker();defaultGenericNegotiated=false;defaultComposite=input is null?null:new(input);defaultGenericBinding=defaultComposite?.Talk;defaultGenericView.Bind(defaultGenericBinding);defaultKillOpenedOwner=null;defaultKillView.Bind(defaultComposite?.Kill);}
++ {if(guideInput is not null&&guideInput.FourTaskPresentation.Identity!=input?.Identity)throw new InvalidDataException("default_guide1206_projection_identity");BindDefaultGuide1206(guideInput);RetireTaskTracker();defaultGenericNegotiated=false;defaultComposite=input is null?null:new(input);defaultGenericBinding=defaultComposite?.Talk;defaultGenericView.Bind(defaultGenericBinding);defaultKillOpenedOwner=null;defaultKillView.Bind(defaultComposite?.Kill,input is null?null:NewKillTaskTargetNames.From(populationInfo?.Configuration.Entities));}
+  private void AdmitDefaultGenericJoin(NewConfiguredWorldJoinResult join)
+  {
+   string expected=DefaultGenericOwnedIdentity??"";

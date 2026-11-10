@@ -1,0 +1,11 @@
+--- first/run.sh
++++ fixed01/run.sh
+@@ -2,7 +2,7 @@
+ set -euo pipefail
+ source /workspace/scratch/82170c2f696a/cloud-toolchain-20261108/env.sh
+ s=/workspace/scratch/82170c2f696a/main-integration-validation-20261109/default-kill-target-names-native-20261110
+-[[ "$1" == first && "$2" == names-native-first01 && "$(pwd -P)" == "$s" ]]
++[[ "$1" == fixed01 && "$2" == names-native-fixed01 && "$(pwd -P)" == "$s" ]]
+ [[ -f "$s/reserved-$2" && ! -e "$s/started-$2" ]]; touch "$s/started-$2"
+ export TMPDIR="$s/tmp" TRACKER_MANIFEST="$s/manifest.json"
+ export DOTNET_CLI_HOME="$s/cli-home" NUGET_PACKAGES="$s/nuget-packages" NUGET_HTTP_CACHE_PATH="$s/nuget-http" NUGET_PLUGINS_CACHE_PATH="$s/nuget-plugins" NUGET_SCRATCH="$s/nuget-scratch"

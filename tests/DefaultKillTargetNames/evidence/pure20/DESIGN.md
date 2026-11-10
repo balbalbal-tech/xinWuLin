@@ -1,0 +1,4 @@
+# NEW readable kill target names (not yet run)
+Default kill quests 1205/1208 display prototype 1087 only. The loaded population has 210 Monster rows named 天阴死卫 on map 1 and a distinct Portal with the same prototype ID. Index only Monster names by map/prototype, reject ambiguous/invalid labels, keep the prototype ID and exact old fallback. Copy only keys/names once per new Bind; do not change shared binding identities or save/protocol contracts. The source label is not authority or live spawn evidence.
+
+Candidate scope: client helper, coordinator presentation strings, View Bind passthrough, existing Main Bind supplies already-loaded population. No runtime granted or performed. Need pure helper actual-source test and later real coordinator/native closure; do not equate helper checks with full Main.

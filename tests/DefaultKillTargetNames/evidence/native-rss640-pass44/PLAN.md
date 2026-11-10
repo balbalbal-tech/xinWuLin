@@ -1,0 +1,8 @@
+# Default 1205/1208 source monster names, actual native chain
+Pure helper20 passed separately, frozen unchanged. This new target compiles actual View Configure/Bind/Activate/Receive plus coordinator/reducer/owned converter and retained TaskForm; the fixture supplies explicit owned context/transport reply, not Main/Host/TCP. New Main Bind hunk remains static integration, not compiled here.
+
+44 planned behavior assertions: measured1280x720 and960x600; default1205/1208 pending source label; no tracker without admitted Inspect reply; admitted Active1/3 form/tracker; no rendering requests; real pointer on1280 and focusedEnter on960 issue only existing Inspect; close; rebind without labels clears old name. Source naming is neither live-spawn evidence nor attack eligibility, and uses the currently inspected NPC map (no cross-map task claim).
+
+21 actual client/fixture sources plus only fixed Shared303. Shared267 PDB documents all current-byte SHA equal; PE/PDB GUID/Age/Stamp/checksum verified statically, actual loaded MVID and same checks required during fixture. No Shared315 or old87 DLL set. Godot4.6.3 vendor packages pinned; engine Debug runtime not claimed source-identical to Release API package.
+
+Preparation256KiB; approved initial output48MiB cumulative including every local package/cache/HOME/XDG runtime/TMP/TEMP file;60s/768MiB group/512MiB process/384MiB managed heap;disk2GiB/original lock. Seven resource links27,601,410 logical bytes readonly; vendor4 archives3,333,285 and expanded22,725,786 bytes count output; Shared copy4,073,508 bytes count output. No runtime authorized yet. Exact first/names-native-first01 only after parent grant.

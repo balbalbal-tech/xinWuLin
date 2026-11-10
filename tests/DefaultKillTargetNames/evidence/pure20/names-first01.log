@@ -1,0 +1,62 @@
+BOUNDED_CACHE HOME /workspace/scratch/82170c2f696a/main-integration-validation-20261109/default-kill-target-names-20261110/home
+BOUNDED_CACHE TMPDIR /workspace/scratch/82170c2f696a/main-integration-validation-20261109/default-kill-target-names-20261110/tmp
+BOUNDED_CACHE TMP /workspace/scratch/82170c2f696a/main-integration-validation-20261109/default-kill-target-names-20261110/tmp
+BOUNDED_CACHE TEMP /workspace/scratch/82170c2f696a/main-integration-validation-20261109/default-kill-target-names-20261110/tmp
+BOUNDED_CACHE DOTNET_CLI_HOME /workspace/scratch/82170c2f696a/main-integration-validation-20261109/default-kill-target-names-20261110/cli-home
+BOUNDED_CACHE NUGET_PACKAGES /workspace/scratch/82170c2f696a/main-integration-validation-20261109/default-kill-target-names-20261110/nuget-packages
+BOUNDED_CACHE NUGET_HTTP_CACHE_PATH /workspace/scratch/82170c2f696a/main-integration-validation-20261109/default-kill-target-names-20261110/nuget-http
+BOUNDED_CACHE NUGET_PLUGINS_CACHE_PATH /workspace/scratch/82170c2f696a/main-integration-validation-20261109/default-kill-target-names-20261110/nuget-plugins
+BOUNDED_CACHE NUGET_SCRATCH /workspace/scratch/82170c2f696a/main-integration-validation-20261109/default-kill-target-names-20261110/nuget-scratch
+BOUNDED_CACHE XDG_DATA_HOME /workspace/scratch/82170c2f696a/main-integration-validation-20261109/default-kill-target-names-20261110/user-data
+BOUNDED_CACHE XDG_CONFIG_HOME /workspace/scratch/82170c2f696a/main-integration-validation-20261109/default-kill-target-names-20261110/user-config
+BOUNDED_CACHE XDG_CACHE_HOME /workspace/scratch/82170c2f696a/main-integration-validation-20261109/default-kill-target-names-20261110/user-cache
+BOUNDED_CACHE XDG_RUNTIME_DIR /workspace/scratch/82170c2f696a/main-integration-validation-20261109/default-kill-target-names-20261110/runtime-dir
+ACTUAL_MANAGED_HEAP_BYTES 402653184
+ALL_SOURCE_AND_PREPARATION_PINS_MATCH
+
+Welcome to .NET 8.0!
+---------------------
+SDK Version: 8.0.427
+
+----------------
+Installed an ASP.NET Core HTTPS development certificate.
+To trust the certificate, view the instructions: https://aka.ms/dotnet-https-linux
+
+----------------
+Write your first app: https://aka.ms/dotnet-hello-world
+Find out what's new: https://aka.ms/dotnet-whats-new
+Explore documentation: https://aka.ms/dotnet-docs
+Report issues and find source on GitHub: https://github.com/dotnet/core
+Use 'dotnet --help' to see available commands or visit: https://aka.ms/dotnet-cli
+--------------------------------------------------------------------------------------
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/main-integration-validation-20261109/default-kill-target-names-20261110/NamesHarness.csproj (in 66 ms).
+  NamesHarness -> /workspace/scratch/82170c2f696a/main-integration-validation-20261109/default-kill-target-names-20261110/build/out/NamesHarness.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.37
+ACTUAL_NAME_HELPER_AND_POPULATION_CONTRACT_PDB_VERIFIED; no coordinator/Main/UI
+PASS 1: null projection old fallback
+PASS 2: name and identifier preserved
+PASS 3: map isolated
+PASS 4: portal cannot supply name
+PASS 5: unknown prototype fallback
+PASS 6: copied projection no source array retained
+PASS 7: invalid label fails closed
+PASS 8: invalid label fails closed
+PASS 9: invalid label fails closed
+PASS 10: invalid label fails closed
+PASS 11: ambiguous name stays rejected
+PASS 12: bad source label blocks ambiguity
+PASS 13: zero map rejected
+PASS 14: zero prototype rejected
+PASS 15: actual compressed SHA
+PASS 16: actual decoded bytes
+PASS 17: actual decoded SHA
+PASS 18: actual retained monster source label
+PASS 19: actual portal collision excluded
+PASS 20: actual source rows not live spawn assertion
+ALL 20 PASS; helper only, not Main/coordinator/UI

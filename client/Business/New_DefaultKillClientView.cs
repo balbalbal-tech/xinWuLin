@@ -17,7 +17,7 @@ internal sealed partial class NewDefaultKillClientView:Control
  {if(coordinator is null)throw new InvalidOperationException("continuation_before_coordinator");coordinator.ConfigureContinuation(allowed,open);}
  internal void ConfigureTracker(Action<NewSourceTaskTrackerSnapshot,NewConfiguredEntityState> confirmed,Action<uint> completed,Action<uint> readRetired)
  {if(coordinator is null)throw new InvalidOperationException("tracker_before_coordinator");coordinator.InspectionConfirmed+=confirmed;coordinator.TrackerRetired+=completed;coordinator.TrackerReadRetired+=readRetired;}
- internal void Bind(NewKillTaskClientBinding? input)=>coordinator?.Bind(input);
+ internal void Bind(NewKillTaskClientBinding? input,NewKillTaskTargetNames? names=null)=>coordinator?.Bind(input,names);
  internal void Activate(uint quest,NewConfiguredEntityState npc)=>coordinator?.Activate(quest,npc);
  internal void Receive(NewKillTaskReply reply)=>coordinator?.Receive(reply); // protocol failure propagates to Main, not resource catch
  internal void Invalidate(bool notifyServer=true)=>coordinator?.Close(notifyServer);

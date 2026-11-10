@@ -1,0 +1,24 @@
+{
+  "input": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/config/new-configured-world/population.packed.v1.json",
+  "sha256": "527cb607a46e8edd8d1884ee71a72e5a69bd123f56378190941f4078c20a2d54",
+  "decodedBytes": 20819379,
+  "decodedSha256": "0cc8f13dd07f5bd1923fb9e1c5cc66f4f0c826708b14b8110aab26b4933f9816",
+  "prototype": 1087,
+  "groups": [
+    {
+      "map": 1,
+      "role": "Monster",
+      "name": "天阴死卫",
+      "sourceTable": "creature_spawn",
+      "count": 210
+    },
+    {
+      "map": 3,
+      "role": "Portal",
+      "name": "成都府南-成都",
+      "sourceTable": "staticobject_spawn",
+      "count": 1
+    }
+  ],
+  "scope": "readonly source analysis; no product runtime"
+}
