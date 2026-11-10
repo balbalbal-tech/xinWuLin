@@ -1,0 +1,121 @@
+{
+  "status": "isolated route+codec; first79 PASS;63 source documents verified;63071/63072 reserved not Host registered",
+  "checks": 79,
+  "compiled_source_documents": 63,
+  "production_files": [
+    {
+      "path": "server-business/Online/New_ConfiguredPreparedStrikeRoute.cs",
+      "candidate": "tests/ConfiguredPreparedStrikeRoute/Candidates/New_ConfiguredPreparedStrikeRoute.cs",
+      "baseline_sha256": null,
+      "candidate_sha256": "bc868f6f794a0e3a933f71f8c4fdbb1ab282e1219de4e136d826b612c65ac382"
+    },
+    {
+      "path": "shared/New_ConfiguredPreparedStrikeRouteProtocol.cs",
+      "candidate": "tests/ConfiguredPreparedStrikeRoute/Candidates/New_ConfiguredPreparedStrikeRouteProtocol.cs",
+      "baseline_sha256": null,
+      "candidate_sha256": "d02d615ffcc2e308fdabd17283f7ca0a7ae38aaa5f602ab93c47cc3fe0acfd57"
+    }
+  ],
+  "text_files": [
+    {
+      "path": "tests/ConfiguredPreparedStrikeRoute/Candidates/New_ConfiguredPreparedStrikeRoute.cs",
+      "sha256": "bc868f6f794a0e3a933f71f8c4fdbb1ab282e1219de4e136d826b612c65ac382"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeRoute/Candidates/New_ConfiguredPreparedStrikeRouteProtocol.cs",
+      "sha256": "d02d615ffcc2e308fdabd17283f7ca0a7ae38aaa5f602ab93c47cc3fe0acfd57"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeRoute/Closure.cs",
+      "sha256": "76790ef0d1b8e765e85bc14e30947acdb0ba064b0af3af19c86239999a044d21"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeRoute/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeRoute/Probe.cs",
+      "sha256": "254fedf26a437873fceaaa148c23de76b18d199db3aa1e4c283fe5a5432299b6"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeRoute/Program.cs",
+      "sha256": "dd606243029c519f972d7ab0cc13d33a2b46107606d2301ed35af87ff7858961"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeRoute/README.md",
+      "sha256": "9390e27e6abeaa4423aae049e4a2fa4ddcb94c634f8712a52cfd9092e82d348f"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeRoute/Route.csproj",
+      "sha256": "be7a74534b81261304bb3e8c2bb499377077dfd82ae8a171da9a3ef54cb78af2"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeRoute/closure.json",
+      "sha256": "bdea4ef949de141a1706a451eae031def32693bfeaccd23b9ac05cf968c1571a"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeRoute/first.disk.json",
+      "sha256": "01a6e0501ecf72bca618be0f0c34d9dc6cb34214df507b16a43d43577bd1319a"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeRoute/first.log",
+      "sha256": "6a0ce6e2d6837982b698e2e8666d9c6fcacb28e7b03b32320bed6c3f239b3727"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeRoute/first.log.result.json",
+      "sha256": "ac5e2c92e4a370b26308d22db1aa947fc58560db82be04757fe740c0fc7493e0"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeRoute/host-pins.json",
+      "sha256": "b6806146e68b10a36c59427c9c620733d40a88ee1224448ac8f5e5bb0ff8943d"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeRoute/owner_run.py",
+      "sha256": "08326f05a364104a4f198758b662a52a54224ede2540ff5df32b7608c55ef154"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeRoute/result-review.md",
+      "sha256": "2fa765d3791b4d2e426545eefa655464c4c1101d33efeaf75755942455f42253"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeRoute/retained-output-pins.json",
+      "sha256": "3fce66bf50e475908b244671734f3f7c73c874d4421c3a33c7719a948f9b2705"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeRoute/reused-output-pins.json",
+      "sha256": "1b11f7a68650cb414657eccc027c9d9b429f588fe6c5a29abb303d297e9ba4d0"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeRoute/run.sh",
+      "sha256": "9a6d20dde047848dd211dac9af5b51ff5b7816c0c94094661728b27057e871b3"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeRoute/source-pins.json",
+      "sha256": "1f9b15a6c29366178943612ddb668848dbff50132a2ead6fa7de9ac46b4eabdc"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeRoute/static-review-before-retirement-fix/Candidates/New_ConfiguredPreparedStrikeRoute.cs",
+      "sha256": "85296ec706c502b2f26f00f31733200aaaad58d76b264336209c050595141c97"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeRoute/static-review-before-retirement-fix/Candidates/New_ConfiguredPreparedStrikeRouteProtocol.cs",
+      "sha256": "d02d615ffcc2e308fdabd17283f7ca0a7ae38aaa5f602ab93c47cc3fe0acfd57"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeRoute/static-review-before-retirement-fix/Probe.cs",
+      "sha256": "69280540eba2fd038fa5b5bba1219e562be61b4a122818761c6e837a21099a70"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeRoute/test-pins.json",
+      "sha256": "43eeba54954a9aec0e14120de78a8fa0acbf581aa9b6464f6e6b2d239f0f9d13"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeRoute/verify_inputs.py",
+      "sha256": "807be4cbef17c9e85dd698423d4d02d5c457eb04bf467f8c0b365872a326a406"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeRoute/wire-identifier-audit.json",
+      "sha256": "8af68d8870f2eba7a92911a2c1d0db774cbee860db52d8f9210a107174e9e4f4"
+    }
+  ]
+}

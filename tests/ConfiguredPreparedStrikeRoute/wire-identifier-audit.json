@@ -1,0 +1,225 @@
+{
+  "scope": "all shared/New*.cs const ushort declarations; no new wire opcode assigned by route package",
+  "declarations": [
+    {
+      "path": "shared/New_CombinedEquipmentTransport.cs",
+      "line": 5,
+      "declaration": "public const ushort Join=63132,JoinReply=63133;"
+    },
+    {
+      "path": "shared/New_CombinedEquipmentTransport.cs",
+      "line": 6,
+      "declaration": "public const ushort Request=63134,Reply=63135;"
+    },
+    {
+      "path": "shared/New_CombinedRebindLoginProtocol.cs",
+      "line": 9,
+      "declaration": "public const ushort Request=63140,Reply=63141;"
+    },
+    {
+      "path": "shared/New_CombinedRebindReadProtocol.cs",
+      "line": 9,
+      "declaration": "public const ushort Request=63138,Reply=63139;"
+    },
+    {
+      "path": "shared/New_ConfiguredAll31CombatProtocol.cs",
+      "line": 6,
+      "declaration": "public const ushort Attack=63028,HealthPage=63029,Result=63030;"
+    },
+    {
+      "path": "shared/New_ConfiguredCombatProtocol.cs",
+      "line": 8,
+      "declaration": "public const ushort Attack=63017,HealthPage=63018,Result=63019,Quest1202Action=63020,Quest1202Result=63021;"
+    },
+    {
+      "path": "shared/New_ConfiguredFieldAiProtocol.cs",
+      "line": 10,
+      "declaration": "public const ushort Poll=63039,Frame=63040; // 63037/38 belong to the independent NPC status proposal."
+    },
+    {
+      "path": "shared/New_ConfiguredFieldPresentationV2.cs",
+      "line": 12,
+      "declaration": "public const ushort PollOpcode=63039,FrameOpcode=63040;"
+    },
+    {
+      "path": "shared/New_ConfiguredFieldPresentationV3.cs",
+      "line": 11,
+      "declaration": "public const ushort PollOpcode=63039,FrameOpcode=63040;"
+    },
+    {
+      "path": "shared/New_ConfiguredGuide1203Protocol.cs",
+      "line": 8,
+      "declaration": "public const ushort Action=63022,Reply=63023,ReservedState=63024;public const int RequestBytes=46;"
+    },
+    {
+      "path": "shared/New_ConfiguredGuide1206Protocol.cs",
+      "line": 11,
+      "declaration": "public const ushort Request=63061,Reply=63062;"
+    },
+    {
+      "path": "shared/New_ConfiguredInventoryReadProtocol.cs",
+      "line": 12,
+      "declaration": "public const ushort Request=63051,Reply=63052;"
+    },
+    {
+      "path": "shared/New_ConfiguredKillTaskTransport.cs",
+      "line": 6,
+      "declaration": "public const ushort Request=63047,Reply=63048;"
+    },
+    {
+      "path": "shared/New_ConfiguredManualLevelProtocol.cs",
+      "line": 5,
+      "declaration": "public const ushort Action=63031,Reply=63032,State=63033;"
+    },
+    {
+      "path": "shared/New_ConfiguredMapOwnedPlayerHealthProtocol.cs",
+      "line": 12,
+      "declaration": "public const ushort ReviveRequest=63041,StateReply=63042;"
+    },
+    {
+      "path": "shared/New_ConfiguredMapScopedFieldPresentation.cs",
+      "line": 12,
+      "declaration": "public const ushort PollOpcode=63039,FrameOpcode=63040;"
+    },
+    {
+      "path": "shared/New_ConfiguredNpcReadProtocol.cs",
+      "line": 7,
+      "declaration": "public const ushort Open=63008,Read=63009,Result=63010;"
+    },
+    {
+      "path": "shared/New_ConfiguredOrdinaryMotionTransport.cs",
+      "line": 10,
+      "declaration": "public const ushort Frame=63058;"
+    },
+    {
+      "path": "shared/New_ConfiguredOrdinaryPlayerLifeProtocol.cs",
+      "line": 9,
+      "declaration": "public const ushort Read=63054,Revive=63055,State=63056;"
+    },
+    {
+      "path": "shared/New_ConfiguredOrdinaryPoseProtocol.cs",
+      "line": 9,
+      "declaration": "public const ushort State=63057;"
+    },
+    {
+      "path": "shared/New_ConfiguredOrdinaryReactionProtocol.cs",
+      "line": 5,
+      "declaration": "public const ushort Facing=63053;"
+    },
+    {
+      "path": "shared/New_ConfiguredOrdinaryWarningProtocol.cs",
+      "line": 9,
+      "declaration": "public const ushort State=63063,Request=63064;"
+    },
+    {
+      "path": "shared/New_ConfiguredPlayerHealthProtocol.cs",
+      "line": 9,
+      "declaration": "public const ushort ReviveRequest=63041,StateReply=63042;"
+    },
+    {
+      "path": "shared/New_ConfiguredQuest1201Protocol.cs",
+      "line": 10,
+      "declaration": "public const ushort Inspect=63011,Execute=63012,BeginTalk=63013,Acknowledge=63014,Cancel=63015,Result=63016;"
+    },
+    {
+      "path": "shared/New_ConfiguredTalkFamilyProtocol.cs",
+      "line": 11,
+      "declaration": "public const ushort Request=63045,Reply=63046;"
+    },
+    {
+      "path": "shared/New_ConfiguredWorldContract.cs",
+      "line": 10,
+      "declaration": "public const ushort JoinRequest=63000,JoinResult=63001,MoveRequest=63002,State=63003,TravelRequest=63004,Rejected=63005,Roster=63006;"
+    },
+    {
+      "path": "shared/New_ConfiguredWorldEntryProtocol.cs",
+      "line": 6,
+      "declaration": "public const ushort RosterAck=63007;"
+    },
+    {
+      "path": "shared/New_ConfiguredWorldStopProtocol.cs",
+      "line": 5,
+      "declaration": "public const ushort Request=63069,Result=63070;"
+    },
+    {
+      "path": "shared/New_GenericTalk1204Protocol.cs",
+      "line": 9,
+      "declaration": "public const ushort Request=63043,Reply=63044;"
+    },
+    {
+      "path": "shared/New_GsReadTransport.cs",
+      "line": 6,
+      "declaration": "public const ushort Request=63136,Reply=63137;"
+    },
+    {
+      "path": "shared/New_MultiPartEquipmentTransport.cs",
+      "line": 5,
+      "declaration": "public const ushort Join=63128,JoinReply=63129;"
+    },
+    {
+      "path": "shared/New_MultiPartEquipmentTransport.cs",
+      "line": 6,
+      "declaration": "public const ushort Request=63130,Reply=63131;"
+    },
+    {
+      "path": "shared/New_NpcQuestStatusProtocol.cs",
+      "line": 5,
+      "declaration": "public const ushort Request=63037,Reply=63038;"
+    },
+    {
+      "path": "shared/New_OrdinaryCharacterLobbyProtocol.cs",
+      "line": 33,
+      "declaration": "public const ushort Request=63059,Result=63060;"
+    },
+    {
+      "path": "shared/New_RebindGuideProtocol.cs",
+      "line": 16,
+      "declaration": "public const ushort RequestOpcode=63146,ReplyOpcode=63147;"
+    },
+    {
+      "path": "shared/New_RebindLevelProtocol.cs",
+      "line": 10,
+      "declaration": "public const ushort Request=63154,Reply=63155;"
+    },
+    {
+      "path": "shared/New_RebindMovementProtocol.cs",
+      "line": 12,
+      "declaration": "public const ushort Request=63150,Reply=63151,Join=63152;"
+    },
+    {
+      "path": "shared/New_RebindNpcCandidates.cs",
+      "line": 9,
+      "declaration": "public const ushort Ready=63154;public const int MaximumBytes=60*1024,MaximumRows=3;"
+    },
+    {
+      "path": "shared/New_RebindTaskChannelOpen.cs",
+      "line": 8,
+      "declaration": "public const ushort Request=63148;"
+    },
+    {
+      "path": "shared/New_RebindTaskMapJoin.cs",
+      "line": 10,
+      "declaration": "public const ushort Request=63144,Reply=63145;"
+    },
+    {
+      "path": "shared/New_RebindTaskSessionIntent.cs",
+      "line": 8,
+      "declaration": "public const ushort Request=63142,Acknowledgement=63143;"
+    },
+    {
+      "path": "shared/New_RebindUnifiedJoin.cs",
+      "line": 7,
+      "declaration": "public const ushort Join=63153,LevelJoin=63156;"
+    },
+    {
+      "path": "shared/New_RecordedQuestLogProtocol.cs",
+      "line": 9,
+      "declaration": "public const ushort Request=63067,Reply=63068;"
+    },
+    {
+      "path": "shared/New_TrainingEquipmentProtocol.cs",
+      "line": 10,
+      "declaration": "public const ushort Request=63065,Reply=63066;"
+    }
+  ]
+}

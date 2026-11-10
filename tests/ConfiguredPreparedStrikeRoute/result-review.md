@@ -1,0 +1,13 @@
+# Verified route-component result
+
+first completed exit0: **79 checks passed**, build0 warnings/0 errors. The79 includes real directory fixture admission checks, not79 network/gameplay scenarios. Separately **63 compiled-source documents** passed actual PE/MVID/portable-PDB SHA verification:18 current owner/route sources plus45 sources from the reused verified Store/Generic binaries. No recompile/re-execution of prior frozen69/31 targets.
+
+Elapsed12.79s; peak group582160KiB/process580248KiB; guarded final target4,128,768 allocated bytes; minimum free10,471,108,608 bytes. Original16MiB/120s/1024MiB/768MiB and disk/lock guards unchanged; no bounded failure. All current source/test/fixed/reused-output pins passed before/after and after tool return. Shared runtime.lock was reacquired nonblocking and released.
+
+The static retirement race was corrected before any runtime, with its unexecuted original draft preserved. Runtime verifies callback retirement during Open, Prepare and due observation causes no store mutation, blocks further use and emits no committed event. Once actual store publication has begun, successful settlement remains Committed and a publication exception remains OutcomeUnknown, not fabricated Cancelled; a retired route emits no outgoing event. Latest request replay reads actual current terminal rather than stale cached Preparing.
+
+Additional checks cover server opt-out, explicit client opening and mode/version/scope reply, roster acknowledgement, forged positive connection scope, byte/depth budgets, duplicate and unknown JSON fields, cancel-after-Read retirement, once-only terminal event, and shared real authoritative settlement. Genuine current default14 directory creation/same-stream one-use authorization is used; controlled map9 entry remains a fixture boundary, not verified travel routing.
+
+Production candidates are only the two new route/codec files. They depend on the separately verified prepared-owner foundation. Coordinator reserved63071/63072; this package defines those constants but **does not register a Host handler**, launch Host/Client, enable defaults, or supply UI. The future Host must check the ordinary attack gate BEFORE ClearPath/interactions, advance independently of stationary Tick, bind roster ACK and actual session lifetime, and preserve the existing committed reconciliation/Health/Progress/State/reaction sequence. Original187/2140, learned skills, MP/gas and original skill cooldown are not implemented.
+
+Publication is explicit text only. Runtime saves/credentials, binaries, obj/tmp and source assets remain local and preserved, not included in the whitelist.
