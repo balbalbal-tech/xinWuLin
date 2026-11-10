@@ -241,7 +241,13 @@ public partial class ConfiguredWorldMapView : Control
         // NEW Enter opens only one unambiguous read-only directory result.
         _search.TextSubmitted += text =>
         {
-            if(Current(generation)&&_search?.Text==text&&!string.IsNullOrWhiteSpace(text))_submitUniqueMapSearch?.Invoke();
+            if(Current(generation)&&_search?.Text==text&&!string.IsNullOrWhiteSpace(text))
+            {
+                // Native TextSubmitted may precede the deferred TextChanged signal.
+                // Recompute using the submitted current query and existing scope filters.
+                FillMapList();
+                _submitUniqueMapSearch?.Invoke();
+            }
         };
         _search.FocusExited += () => QueuePendingResize(generation);
         FillMapList();
