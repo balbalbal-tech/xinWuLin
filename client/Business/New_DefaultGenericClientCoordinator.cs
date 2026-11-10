@@ -229,6 +229,8 @@ internal sealed class NewDefaultGenericClientCoordinator:INewSourceTaskFormAdapt
   bool waiting=state.Pending is{} pending&&Mutating(pending);
   NewSourceTaskFormAction? action=state.Capability?.Action switch{"Accept"=>NewSourceTaskFormAction.Accept,"Submit"=>NewSourceTaskFormAction.Submit,"Talk"=>NewSourceTaskFormAction.BeginTalk,_=>null};
   string condition=$"来源NPC：{d.Publisher.Name} → {d.Verifier.Name}\n来源条件对白：{d.Pages.Length}页；资格仍由服务端核验。\n"+(state.Snapshot is{} s?$"服务端任务状态：{s.Phase}；当前条件进度 {s.Progress}/1":"正在读取真实角色与NPC的任务状态；尚未执行。");
+  if(state.Pending is{Operation:NewTalkFamilyOperation.Execute,Action:"Submit"})
+   condition="正在等待提交结果：任务完成和奖励入账尚未确认。\n下方经验为上次确认值；不会自动重试。\n\n"+condition;
   if(sourcePreludes.TryGetValue(d.QuestId,out string? prelude))condition+="\n\n"+prelude;
   string reward=$"来源奖励经验：{d.SourceExperience}（仅提交并获持久化回执才入账）"+(state.Snapshot is{} snap?$"\n同根任务累计已得：{snap.GenericExperience}；同根当前可用：{snap.RootExperience}":"");
   bool inspect=action is null&&state.Snapshot is not null&&state.Pending is null&&state.Page is null&&!OutcomeUnknown&&ContactCurrent();

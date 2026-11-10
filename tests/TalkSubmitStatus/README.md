@@ -1,0 +1,9 @@
+# Default Talk Submit pending status
+
+One isolated production candidate: NewDefaultGenericClientCoordinator.Refresh adds explicit text only when actual pending operation is Execute/Submit. It says completion and reward credit are unconfirmed and displayed experience is last confirmed. No protocol/qualification/ACK/reward/send/state transition change. Existing source70 reward and continuation behavior remain unchanged. apply-plan.json pins base/after; no source applied by this package.
+
+Native first171 PASS = existing131 regression plus40 new assertions (two careers1204/1207 × four outcomes × five checks). Real coordinator/state/View/TaskForm, synthetic admitted source replies and transport/menu spies. Pending Submit must retain priorXP0 and display unconfirmed completion/reward text, reject duplicate stale callback; late durable success removes pending notice and displays70, definitive rejection ends wait without retry, send failure locks unknown, changed owner ignores old success. Not full Main/TCP/OS client acceptance.
+
+13 source documents verified through fixed output PE/MVID/PDB,87DLL/85PDB fixed inputs,11 resources. Two independent template copies support existing fault cases; nine readonly resource links are pinned to absolute donors. All input/donor/restored-template hashes checked after run.42.62s,group/process551324/549396KiB,total39202816B under original48MiB120s1024/768 guard,no guard failure. Runtime lock independently reacquired/released.
+
+Original raw logs remain unmodified in cloud target; .log.txt are byte-identical publication copies. first-preserved contains source/manifests/logs plus PE/PDB in cloud; publication copies text/index only. No binaries/resources/saves/credentials. Previous task target/failure artifacts remain untouched. This target starts in its own directory and asserts runner/embedded run.sh/props directory before opening lock/log.
