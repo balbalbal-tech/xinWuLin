@@ -1,0 +1,164 @@
+using System.Collections.Generic;
+
+public class SpellLevelInfo : BinaryHelper.ISerializable
+{
+	public uint spellLevelID;
+
+	public uint spellID;
+
+	public uint spellCastID;
+
+	public uint spellLimitLevel;
+
+	public float spellCastDistMin;
+
+	public float spellCastDistMax;
+
+	public float spellCastAngleLeft;
+
+	public float spellCastAngleRight;
+
+	public readonly uint[] spellStageTime;
+
+	public List<float> spellPassiveArgs;
+
+	public float spellPassiveChance;
+
+	public uint spellPassiveInterval;
+
+	public uint spellEvalScore;
+
+	public uint spellCostHP;
+
+	public float spellCostHPPct;
+
+	public uint spellCostMP;
+
+	public float spellCostMPPct;
+
+	public uint spellCostMPPK;
+
+	public float spellCostMPPctPK;
+
+	public uint spellCostBuffID;
+
+	public uint spellCostBuffEIdx;
+
+	public uint spellCostBuffNum;
+
+	public uint spellCostItemID;
+
+	public List<uint> spellCostItemType;
+
+	public uint spellCostItemNum;
+
+	public uint spellCostBattlePoint;
+
+	public uint spellCostShaQiPoint;
+
+	public uint spellCostJuQiPoint;
+
+	public uint spellCostTiLiPoint;
+
+	public uint spellCDCount;
+
+	public uint spellCDTime;
+
+	public uint spellGroupCDTime;
+
+	public string spellDetailArgs;
+
+	public SpellLevelInfo()
+	{
+		spellStageTime = new uint[4];
+	}
+
+	public static TableDriverType GetTableDriverType()
+	{
+		return TableDriverType.Hash;
+	}
+
+	public static string GetTableName()
+	{
+		return "spell_level_info";
+	}
+
+	public ulong GetTableKeyValue()
+	{
+		return spellLevelID;
+	}
+
+	public virtual void LoadFromBuffer(NetBuffer buffer)
+	{
+		BinaryHelper.ReadFromBuffer(out spellLevelID, buffer);
+		BinaryHelper.ReadFromBuffer(out spellID, buffer);
+		BinaryHelper.ReadFromBuffer(out spellCastID, buffer);
+		BinaryHelper.ReadFromBuffer(out spellLimitLevel, buffer);
+		BinaryHelper.ReadFromBuffer(out spellCastDistMin, buffer);
+		BinaryHelper.ReadFromBuffer(out spellCastDistMax, buffer);
+		BinaryHelper.ReadFromBuffer(out spellCastAngleLeft, buffer);
+		BinaryHelper.ReadFromBuffer(out spellCastAngleRight, buffer);
+		BinaryHelper.ArrayReadFromBuffer(spellStageTime, buffer);
+		BinaryHelper.SequenceReadFromBuffer(out spellPassiveArgs, buffer);
+		BinaryHelper.ReadFromBuffer(out spellPassiveChance, buffer);
+		BinaryHelper.ReadFromBuffer(out spellPassiveInterval, buffer);
+		BinaryHelper.ReadFromBuffer(out spellEvalScore, buffer);
+		BinaryHelper.ReadFromBuffer(out spellCostHP, buffer);
+		BinaryHelper.ReadFromBuffer(out spellCostHPPct, buffer);
+		BinaryHelper.ReadFromBuffer(out spellCostMP, buffer);
+		BinaryHelper.ReadFromBuffer(out spellCostMPPct, buffer);
+		BinaryHelper.ReadFromBuffer(out spellCostMPPK, buffer);
+		BinaryHelper.ReadFromBuffer(out spellCostMPPctPK, buffer);
+		BinaryHelper.ReadFromBuffer(out spellCostBuffID, buffer);
+		BinaryHelper.ReadFromBuffer(out spellCostBuffEIdx, buffer);
+		BinaryHelper.ReadFromBuffer(out spellCostBuffNum, buffer);
+		BinaryHelper.ReadFromBuffer(out spellCostItemID, buffer);
+		BinaryHelper.SequenceReadFromBuffer(out spellCostItemType, buffer);
+		BinaryHelper.ReadFromBuffer(out spellCostItemNum, buffer);
+		BinaryHelper.ReadFromBuffer(out spellCostBattlePoint, buffer);
+		BinaryHelper.ReadFromBuffer(out spellCostShaQiPoint, buffer);
+		BinaryHelper.ReadFromBuffer(out spellCostJuQiPoint, buffer);
+		BinaryHelper.ReadFromBuffer(out spellCostTiLiPoint, buffer);
+		BinaryHelper.ReadFromBuffer(out spellCDCount, buffer);
+		BinaryHelper.ReadFromBuffer(out spellCDTime, buffer);
+		BinaryHelper.ReadFromBuffer(out spellGroupCDTime, buffer);
+		BinaryHelper.ReadFromBuffer(out spellDetailArgs, buffer);
+	}
+
+	public virtual void SaveToBuffer(NetBuffer buffer)
+	{
+		BinaryHelper.WriteToBuffer(spellLevelID, buffer);
+		BinaryHelper.WriteToBuffer(spellID, buffer);
+		BinaryHelper.WriteToBuffer(spellCastID, buffer);
+		BinaryHelper.WriteToBuffer(spellLimitLevel, buffer);
+		BinaryHelper.WriteToBuffer(spellCastDistMin, buffer);
+		BinaryHelper.WriteToBuffer(spellCastDistMax, buffer);
+		BinaryHelper.WriteToBuffer(spellCastAngleLeft, buffer);
+		BinaryHelper.WriteToBuffer(spellCastAngleRight, buffer);
+		BinaryHelper.ArrayWriteToBuffer(spellStageTime, buffer);
+		BinaryHelper.SequenceWriteToBuffer(spellPassiveArgs, buffer);
+		BinaryHelper.WriteToBuffer(spellPassiveChance, buffer);
+		BinaryHelper.WriteToBuffer(spellPassiveInterval, buffer);
+		BinaryHelper.WriteToBuffer(spellEvalScore, buffer);
+		BinaryHelper.WriteToBuffer(spellCostHP, buffer);
+		BinaryHelper.WriteToBuffer(spellCostHPPct, buffer);
+		BinaryHelper.WriteToBuffer(spellCostMP, buffer);
+		BinaryHelper.WriteToBuffer(spellCostMPPct, buffer);
+		BinaryHelper.WriteToBuffer(spellCostMPPK, buffer);
+		BinaryHelper.WriteToBuffer(spellCostMPPctPK, buffer);
+		BinaryHelper.WriteToBuffer(spellCostBuffID, buffer);
+		BinaryHelper.WriteToBuffer(spellCostBuffEIdx, buffer);
+		BinaryHelper.WriteToBuffer(spellCostBuffNum, buffer);
+		BinaryHelper.WriteToBuffer(spellCostItemID, buffer);
+		BinaryHelper.SequenceWriteToBuffer(spellCostItemType, buffer);
+		BinaryHelper.WriteToBuffer(spellCostItemNum, buffer);
+		BinaryHelper.WriteToBuffer(spellCostBattlePoint, buffer);
+		BinaryHelper.WriteToBuffer(spellCostShaQiPoint, buffer);
+		BinaryHelper.WriteToBuffer(spellCostJuQiPoint, buffer);
+		BinaryHelper.WriteToBuffer(spellCostTiLiPoint, buffer);
+		BinaryHelper.WriteToBuffer(spellCDCount, buffer);
+		BinaryHelper.WriteToBuffer(spellCDTime, buffer);
+		BinaryHelper.WriteToBuffer(spellGroupCDTime, buffer);
+		BinaryHelper.WriteToBuffer(spellDetailArgs, buffer);
+	}
+}

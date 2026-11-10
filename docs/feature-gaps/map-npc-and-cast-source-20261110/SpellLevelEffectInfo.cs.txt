@@ -1,0 +1,194 @@
+using System.Collections.Generic;
+
+public class SpellLevelEffectInfo : BinaryHelper.ISerializable
+{
+	public class Flags : BinaryHelper.ISerializable
+	{
+		public bool isResumable;
+
+		public bool isDeadResumable;
+
+		public bool isSync2Client;
+
+		public bool isSync2AllClient;
+
+		public bool isPausable;
+
+		public bool isTargetDeadable;
+
+		public bool isExcludeCaster;
+
+		public bool isOnlyCreature;
+
+		public bool isOverlayTime;
+
+		public bool isOfflineRemove;
+
+		public bool isSubSkillDisable;
+
+		public bool isOutAttack;
+
+		public bool isReferActive;
+
+		public bool isReferSpell;
+
+		public bool isPassiveReq;
+
+		public bool isMissile;
+
+		public bool isDtor;
+
+		public virtual void LoadFromBuffer(NetBuffer buffer)
+		{
+			BinaryHelper.ReadFromBuffer(out isResumable, buffer);
+			BinaryHelper.ReadFromBuffer(out isDeadResumable, buffer);
+			BinaryHelper.ReadFromBuffer(out isSync2Client, buffer);
+			BinaryHelper.ReadFromBuffer(out isSync2AllClient, buffer);
+			BinaryHelper.ReadFromBuffer(out isPausable, buffer);
+			BinaryHelper.ReadFromBuffer(out isTargetDeadable, buffer);
+			BinaryHelper.ReadFromBuffer(out isExcludeCaster, buffer);
+			BinaryHelper.ReadFromBuffer(out isOnlyCreature, buffer);
+			BinaryHelper.ReadFromBuffer(out isOverlayTime, buffer);
+			BinaryHelper.ReadFromBuffer(out isOfflineRemove, buffer);
+			BinaryHelper.ReadFromBuffer(out isSubSkillDisable, buffer);
+			BinaryHelper.ReadFromBuffer(out isOutAttack, buffer);
+			BinaryHelper.ReadFromBuffer(out isReferActive, buffer);
+			BinaryHelper.ReadFromBuffer(out isReferSpell, buffer);
+			BinaryHelper.ReadFromBuffer(out isPassiveReq, buffer);
+			BinaryHelper.ReadFromBuffer(out isMissile, buffer);
+			BinaryHelper.ReadFromBuffer(out isDtor, buffer);
+		}
+
+		public virtual void SaveToBuffer(NetBuffer buffer)
+		{
+			BinaryHelper.WriteToBuffer(isResumable, buffer);
+			BinaryHelper.WriteToBuffer(isDeadResumable, buffer);
+			BinaryHelper.WriteToBuffer(isSync2Client, buffer);
+			BinaryHelper.WriteToBuffer(isSync2AllClient, buffer);
+			BinaryHelper.WriteToBuffer(isPausable, buffer);
+			BinaryHelper.WriteToBuffer(isTargetDeadable, buffer);
+			BinaryHelper.WriteToBuffer(isExcludeCaster, buffer);
+			BinaryHelper.WriteToBuffer(isOnlyCreature, buffer);
+			BinaryHelper.WriteToBuffer(isOverlayTime, buffer);
+			BinaryHelper.WriteToBuffer(isOfflineRemove, buffer);
+			BinaryHelper.WriteToBuffer(isSubSkillDisable, buffer);
+			BinaryHelper.WriteToBuffer(isOutAttack, buffer);
+			BinaryHelper.WriteToBuffer(isReferActive, buffer);
+			BinaryHelper.WriteToBuffer(isReferSpell, buffer);
+			BinaryHelper.WriteToBuffer(isPassiveReq, buffer);
+			BinaryHelper.WriteToBuffer(isMissile, buffer);
+			BinaryHelper.WriteToBuffer(isDtor, buffer);
+		}
+	}
+
+	public uint spellLevelEffectID;
+
+	public uint spellID;
+
+	public uint spellLevelID;
+
+	public string spellEffectSfx;
+
+	public Flags spellEffectFlags;
+
+	public uint spellEffectIconId;
+
+	public byte spellEffectFuncType;
+
+	public byte spellStageTrigger;
+
+	public uint spellDelayTrigger;
+
+	public byte spellSelectType;
+
+	public byte spellSelectMode;
+
+	public List<float> spellSelectArgs;
+
+	public uint spellSelectNumber;
+
+	public uint spellDelayEffective;
+
+	public float spellEffectiveChance;
+
+	public uint spellEffectMaxCount;
+
+	public uint spellEffectInterrupts;
+
+	public uint spellEffectLabels;
+
+	public uint spellEffectStyle;
+
+	public uint spellEffectType;
+
+	public string spellEffectArgs;
+
+	public string spellEffectDescArgs;
+
+	public static TableDriverType GetTableDriverType()
+	{
+		return TableDriverType.Hash;
+	}
+
+	public static string GetTableName()
+	{
+		return "spell_level_effect_info";
+	}
+
+	public ulong GetTableKeyValue()
+	{
+		return spellLevelEffectID;
+	}
+
+	public virtual void LoadFromBuffer(NetBuffer buffer)
+	{
+		BinaryHelper.ReadFromBuffer(out spellLevelEffectID, buffer);
+		BinaryHelper.ReadFromBuffer(out spellID, buffer);
+		BinaryHelper.ReadFromBuffer(out spellLevelID, buffer);
+		BinaryHelper.ReadFromBuffer(out spellEffectSfx, buffer);
+		BinaryHelper.LoadFromBuffer<Flags>(out spellEffectFlags, buffer);
+		BinaryHelper.ReadFromBuffer(out spellEffectIconId, buffer);
+		BinaryHelper.ReadFromBuffer(out spellEffectFuncType, buffer);
+		BinaryHelper.ReadFromBuffer(out spellStageTrigger, buffer);
+		BinaryHelper.ReadFromBuffer(out spellDelayTrigger, buffer);
+		BinaryHelper.ReadFromBuffer(out spellSelectType, buffer);
+		BinaryHelper.ReadFromBuffer(out spellSelectMode, buffer);
+		BinaryHelper.SequenceReadFromBuffer(out spellSelectArgs, buffer);
+		BinaryHelper.ReadFromBuffer(out spellSelectNumber, buffer);
+		BinaryHelper.ReadFromBuffer(out spellDelayEffective, buffer);
+		BinaryHelper.ReadFromBuffer(out spellEffectiveChance, buffer);
+		BinaryHelper.ReadFromBuffer(out spellEffectMaxCount, buffer);
+		BinaryHelper.ReadFromBuffer(out spellEffectInterrupts, buffer);
+		BinaryHelper.ReadFromBuffer(out spellEffectLabels, buffer);
+		BinaryHelper.ReadFromBuffer(out spellEffectStyle, buffer);
+		BinaryHelper.ReadFromBuffer(out spellEffectType, buffer);
+		BinaryHelper.ReadFromBuffer(out spellEffectArgs, buffer);
+		BinaryHelper.ReadFromBuffer(out spellEffectDescArgs, buffer);
+	}
+
+	public virtual void SaveToBuffer(NetBuffer buffer)
+	{
+		BinaryHelper.WriteToBuffer(spellLevelEffectID, buffer);
+		BinaryHelper.WriteToBuffer(spellID, buffer);
+		BinaryHelper.WriteToBuffer(spellLevelID, buffer);
+		BinaryHelper.WriteToBuffer(spellEffectSfx, buffer);
+		BinaryHelper.SaveToBuffer(spellEffectFlags, buffer);
+		BinaryHelper.WriteToBuffer(spellEffectIconId, buffer);
+		BinaryHelper.WriteToBuffer(spellEffectFuncType, buffer);
+		BinaryHelper.WriteToBuffer(spellStageTrigger, buffer);
+		BinaryHelper.WriteToBuffer(spellDelayTrigger, buffer);
+		BinaryHelper.WriteToBuffer(spellSelectType, buffer);
+		BinaryHelper.WriteToBuffer(spellSelectMode, buffer);
+		BinaryHelper.SequenceWriteToBuffer(spellSelectArgs, buffer);
+		BinaryHelper.WriteToBuffer(spellSelectNumber, buffer);
+		BinaryHelper.WriteToBuffer(spellDelayEffective, buffer);
+		BinaryHelper.WriteToBuffer(spellEffectiveChance, buffer);
+		BinaryHelper.WriteToBuffer(spellEffectMaxCount, buffer);
+		BinaryHelper.WriteToBuffer(spellEffectInterrupts, buffer);
+		BinaryHelper.WriteToBuffer(spellEffectLabels, buffer);
+		BinaryHelper.WriteToBuffer(spellEffectStyle, buffer);
+		BinaryHelper.WriteToBuffer(spellEffectType, buffer);
+		BinaryHelper.WriteToBuffer(spellEffectArgs, buffer);
+		BinaryHelper.WriteToBuffer(spellEffectDescArgs, buffer);
+	}
+}

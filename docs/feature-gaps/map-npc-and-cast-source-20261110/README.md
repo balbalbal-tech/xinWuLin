@@ -1,0 +1,11 @@
+# MapNpcshow与NPC11971显示来源补证
+
+现有云Git LFS对象取得固定jx2Res@80d85636b0cd82bd5f334a2a6a360f507f4abdb7的vn.adnx.jx2/assets/worlddb.bin，3607550B，SHA53a80b38…与payload Git blob22b373891bba6da3b49a31d6336fca6cc62c2e0b精确核实。此前普通命名文件查无，不等于LFS对象不存在。media读取404/0字节未使用；二进制不重新提交。四schema来自固定jianxia2@10997606fbcb870f23762487239e6a5fa9f7db72，均匹配既有catalogue SHA及原Git blob。
+
+既有声明schema reader仅静态解析四表，stored/decodedSHA、行数、duplicate0/unread0均与catalogue吻合。仅输出NPC754行与cast11971/level11989/effect1832三行，无Unity/GS/Lua/C#执行。唯一首跑0.5s，峰组/进程27372KiB，累计4026368B；初始8MiB/120s/1024MiB组/768MiB进程、原磁盘阈值/runtime.lock不变。证据复制首次因MapNpcshow identity命名不同停止，原解析成功不受影响；核对文件名后完成复制，没有重跑解析。
+
+## 地图
+原RoleMapForm左列表按spawn.map_id及非placeholder筛选，再用spawn.entry读CharPrototype.isShowMinimap和MapNpcshow.Id/show，名字取GetCharName，顺序取inorder。表mapid不是该调用链关联键。所保留68NPC导出范围，Map25有51候选；两个例子见map25-join-examples，其中spawn22611/entry1138实际地图25而表mapid2。51不是全图总体结论。可新增独立原版精选只读视图，仍需真实catalog owner、未知来源回退及原动作权限，不替换全配置目录或授予寻路权限。
+
+## 战斗
+cast11971的soundGo/missileSoundGo/spellSoundCatalog/spellNameSfx均null，sfxGo/Ready/Missile也null；spellHurtSfx为sfx_npc_skill06_hit|1。effect1832关联11971/11989且spellEffectSfx=null，不能推测施法音。后续追原HealthComponent的defender $hit子节点1、对应资源及当前受击owner；当前Main未有相应声音owner，旧GameAudio.Combat固定jian.ogg非该来源。不新增声音、效果或伤害公式，不称UI已移植。

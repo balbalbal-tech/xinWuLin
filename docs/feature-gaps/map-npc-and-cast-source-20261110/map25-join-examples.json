@@ -1,0 +1,76 @@
+{
+  "scope": "Existing68 NPC export only; not complete map population",
+  "inputPath": "server/data/unity_npcs.json",
+  "inputSha256": "2baf1987c56ad70e17e33201a828c6d32bf3b6bfb9f10ef9206f152a972c8686",
+  "selectedCount": 51,
+  "examples": [
+    {
+      "spawn": {
+        "spawnId": 22611,
+        "flags": {
+          "isRespawn": true,
+          "isPlaceholder": false
+        },
+        "entry": 1138,
+        "level": 0,
+        "round": 0,
+        "map_id": 25,
+        "map_type": 1,
+        "x": 77.80000305175781,
+        "y": 0.0,
+        "z": 53.099998474121094,
+        "o": 180.0,
+        "idleType": 0,
+        "wayPointId": 0,
+        "stageIndex": 0,
+        "trait": 0
+      },
+      "prototype": {
+        "charTypeId": 1138,
+        "isShowMinimap": true
+      },
+      "mapNpcshow": {
+        "Id": 1138,
+        "name": "门派接引人",
+        "mapid": 2,
+        "inorder": 29,
+        "show": true
+      },
+      "name": "门派接引人"
+    },
+    {
+      "spawn": {
+        "spawnId": 24830,
+        "flags": {
+          "isRespawn": true,
+          "isPlaceholder": false
+        },
+        "entry": 1468,
+        "level": 0,
+        "round": 0,
+        "map_id": 25,
+        "map_type": 1,
+        "x": 26.392900466918945,
+        "y": 0.0,
+        "z": 52.9202995300293,
+        "o": 180.0,
+        "idleType": 0,
+        "wayPointId": 0,
+        "stageIndex": 0,
+        "trait": 0
+      },
+      "prototype": {
+        "charTypeId": 1468,
+        "isShowMinimap": true
+      },
+      "mapNpcshow": {
+        "Id": 1468,
+        "name": "周斌举",
+        "mapid": 25,
+        "inorder": 35,
+        "show": true
+      },
+      "name": "周斌举"
+    }
+  ]
+}

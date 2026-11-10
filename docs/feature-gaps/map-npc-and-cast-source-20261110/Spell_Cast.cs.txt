@@ -1,0 +1,145 @@
+public class Spell_Cast : BinaryHelper.ISerializable
+{
+	public uint id;
+
+	public string castName;
+
+	public uint casterType;
+
+	public string animIdChant;
+
+	public string animIdGo;
+
+	public string sfxReady;
+
+	public string sfxGo;
+
+	public string sfxMissile;
+
+	public uint sfxMissileSpeed;
+
+	public uint sfxMissileType;
+
+	public string sfxMissileHit;
+
+	public uint targetType;
+
+	public uint readyTime;
+
+	public uint chantTime;
+
+	public uint channelTime;
+
+	public uint goTime;
+
+	public string soundGo;
+
+	public string missileSoundGo;
+
+	public uint spellHintType;
+
+	public uint spellHintRange;
+
+	public string spellHintSfx;
+
+	public string spellHurtSfx;
+
+	public string spellSoundCatalog;
+
+	public string spellNameSfx;
+
+	public string UiSfxMisse;
+
+	public string UiSfxAction;
+
+	public string UiSpecial;
+
+	public string UiXianJin;
+
+	public uint shadowSign;
+
+	public uint ProgressStage;
+
+	public static TableDriverType GetTableDriverType()
+	{
+		return TableDriverType.Hash;
+	}
+
+	public static string GetTableName()
+	{
+		return "auto_Spell_Cast";
+	}
+
+	public ulong GetTableKeyValue()
+	{
+		return id;
+	}
+
+	public virtual void LoadFromBuffer(NetBuffer buffer)
+	{
+		BinaryHelper.ReadFromBuffer(out id, buffer);
+		BinaryHelper.ReadFromBuffer(out castName, buffer);
+		BinaryHelper.ReadFromBuffer(out casterType, buffer);
+		BinaryHelper.ReadFromBuffer(out animIdChant, buffer);
+		BinaryHelper.ReadFromBuffer(out animIdGo, buffer);
+		BinaryHelper.ReadFromBuffer(out sfxReady, buffer);
+		BinaryHelper.ReadFromBuffer(out sfxGo, buffer);
+		BinaryHelper.ReadFromBuffer(out sfxMissile, buffer);
+		BinaryHelper.ReadFromBuffer(out sfxMissileSpeed, buffer);
+		BinaryHelper.ReadFromBuffer(out sfxMissileType, buffer);
+		BinaryHelper.ReadFromBuffer(out sfxMissileHit, buffer);
+		BinaryHelper.ReadFromBuffer(out targetType, buffer);
+		BinaryHelper.ReadFromBuffer(out readyTime, buffer);
+		BinaryHelper.ReadFromBuffer(out chantTime, buffer);
+		BinaryHelper.ReadFromBuffer(out channelTime, buffer);
+		BinaryHelper.ReadFromBuffer(out goTime, buffer);
+		BinaryHelper.ReadFromBuffer(out soundGo, buffer);
+		BinaryHelper.ReadFromBuffer(out missileSoundGo, buffer);
+		BinaryHelper.ReadFromBuffer(out spellHintType, buffer);
+		BinaryHelper.ReadFromBuffer(out spellHintRange, buffer);
+		BinaryHelper.ReadFromBuffer(out spellHintSfx, buffer);
+		BinaryHelper.ReadFromBuffer(out spellHurtSfx, buffer);
+		BinaryHelper.ReadFromBuffer(out spellSoundCatalog, buffer);
+		BinaryHelper.ReadFromBuffer(out spellNameSfx, buffer);
+		BinaryHelper.ReadFromBuffer(out UiSfxMisse, buffer);
+		BinaryHelper.ReadFromBuffer(out UiSfxAction, buffer);
+		BinaryHelper.ReadFromBuffer(out UiSpecial, buffer);
+		BinaryHelper.ReadFromBuffer(out UiXianJin, buffer);
+		BinaryHelper.ReadFromBuffer(out shadowSign, buffer);
+		BinaryHelper.ReadFromBuffer(out ProgressStage, buffer);
+	}
+
+	public virtual void SaveToBuffer(NetBuffer buffer)
+	{
+		BinaryHelper.WriteToBuffer(id, buffer);
+		BinaryHelper.WriteToBuffer(castName, buffer);
+		BinaryHelper.WriteToBuffer(casterType, buffer);
+		BinaryHelper.WriteToBuffer(animIdChant, buffer);
+		BinaryHelper.WriteToBuffer(animIdGo, buffer);
+		BinaryHelper.WriteToBuffer(sfxReady, buffer);
+		BinaryHelper.WriteToBuffer(sfxGo, buffer);
+		BinaryHelper.WriteToBuffer(sfxMissile, buffer);
+		BinaryHelper.WriteToBuffer(sfxMissileSpeed, buffer);
+		BinaryHelper.WriteToBuffer(sfxMissileType, buffer);
+		BinaryHelper.WriteToBuffer(sfxMissileHit, buffer);
+		BinaryHelper.WriteToBuffer(targetType, buffer);
+		BinaryHelper.WriteToBuffer(readyTime, buffer);
+		BinaryHelper.WriteToBuffer(chantTime, buffer);
+		BinaryHelper.WriteToBuffer(channelTime, buffer);
+		BinaryHelper.WriteToBuffer(goTime, buffer);
+		BinaryHelper.WriteToBuffer(soundGo, buffer);
+		BinaryHelper.WriteToBuffer(missileSoundGo, buffer);
+		BinaryHelper.WriteToBuffer(spellHintType, buffer);
+		BinaryHelper.WriteToBuffer(spellHintRange, buffer);
+		BinaryHelper.WriteToBuffer(spellHintSfx, buffer);
+		BinaryHelper.WriteToBuffer(spellHurtSfx, buffer);
+		BinaryHelper.WriteToBuffer(spellSoundCatalog, buffer);
+		BinaryHelper.WriteToBuffer(spellNameSfx, buffer);
+		BinaryHelper.WriteToBuffer(UiSfxMisse, buffer);
+		BinaryHelper.WriteToBuffer(UiSfxAction, buffer);
+		BinaryHelper.WriteToBuffer(UiSpecial, buffer);
+		BinaryHelper.WriteToBuffer(UiXianJin, buffer);
+		BinaryHelper.WriteToBuffer(shadowSign, buffer);
+		BinaryHelper.WriteToBuffer(ProgressStage, buffer);
+	}
+}
