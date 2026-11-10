@@ -1,0 +1,20 @@
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapEntityDirectoryBridgeNative/WorldMapEntityDirectoryBridgeNative.csproj (in 297 ms).
+  WorldMapEntityDirectoryBridgeNative -> /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapEntityDirectoryBridgeNative/.godot/mono/temp/bin/Debug/WorldMapEntityDirectoryBridgeNative.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.72
+SOURCE_AND_ORIGINAL_ASSET_PINS_UNCHANGED
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+System.ObjectDisposedException: Cannot access a disposed object.
+Object name: 'Godot.LineEdit'.
+   at Godot.GodotObject.GetPtr(GodotObject instance) in /root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/GodotObject.base.cs:line 93
+   at Godot.LineEdit.GetText() in /root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/LineEdit.cs:line 1047
+   at Godot.LineEdit.get_Text() in /root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/LineEdit.cs:line 241
+   at Probe.Type(LineEdit field, String value, Action beforeFrames) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapEntityDirectoryBridgeNative/Probe.cs:line 57
+   at Probe._Ready() in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapEntityDirectoryBridgeNative/Probe.cs:line 96
+SOURCE_AND_ORIGINAL_ASSET_PINS_UNCHANGED

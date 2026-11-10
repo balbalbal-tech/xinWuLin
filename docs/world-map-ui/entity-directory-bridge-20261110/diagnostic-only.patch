@@ -1,0 +1,48 @@
+--- first-01/Probe.cs
++++ diagnostic/Probe.cs
+@@ -48,13 +48,23 @@
+   int before=requests.Count;action.EmitSignal(Button.SignalName.Pressed);Check(requests.Count==before,"even direct unknown callback cannot bypass admission");
+   records.Add(new{spawn,remote,scope,text,hint,disabled=action.Disabled});
+  }
++ readonly List<object> timing=[];
++ void TraceInput(string stage,LineEdit field)
++ {
++  object? Private(string name)=>typeof(ConfiguredWorldMapView).GetField(name,System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)?.GetValue(view);
++  var state=(WorldMapWindowState)Private("_state")!;
++  bool valid=GodotObject.IsInstanceValid(field);
++  timing.Add(new{stage,checks,valid,inTree=valid&&field.IsInsideTree(),queued=valid&&field.IsQueuedForDeletion(),text=valid?field.Text:null,fieldIdentity=valid?field.GetInstanceId():0,currentInputSame=ReferenceEquals(field,Private("_search")),selected=state.SelectedMapId,current=state.CurrentMapId,owner=state.OwnerEpoch,generation=state.ViewGeneration,mapRowsGeneration=Private("_mapRowsGeneration")?.ToString(),focus=GetViewport().GuiGetFocusOwner()?.GetPath().ToString()});
++  string trace=JsonSerializer.Serialize(timing,new JsonSerializerOptions{WriteIndented=true});File.WriteAllText(ProjectSettings.GlobalizePath("res://diagnostic-timing.json"),trace);GD.Print(JsonSerializer.Serialize(timing[^1]));
++ }
+  async Task Type(LineEdit field,string value,Action? beforeFrames=null)
+  {
+-  await Click(field);field.SelectAll();
++  TraceInput("before_focus",field);field.TextChanged+=_=>TraceInput("text_changed_after_original_handler",field);
++  await Click(field);TraceInput("after_native_focus",field);field.SelectAll();
+   GetViewport().PushInput(new InputEventKey{Keycode=Key.Backspace,Pressed=true},true);
+   GetViewport().PushInput(new InputEventKey{Keycode=Key.Backspace,Pressed=false},true);
+   foreach(char ch in value){GetViewport().PushInput(new InputEventKey{Unicode=ch,Pressed=true},true);GetViewport().PushInput(new InputEventKey{Unicode=ch,Pressed=false},true);}
+-  beforeFrames?.Invoke();await Frames();Check(field.Text==value,"native keyboard input preserved: "+value);
++  TraceInput("after_keys_before_callback",field);beforeFrames?.Invoke();TraceInput("after_old_callback",field);await Frames();TraceInput("after_frames",field);Check(field.Text==value,"native keyboard input preserved: "+value);
+  }
+  uint[] Directory()=>Nodes(view).OfType<Button>().Where(x=>x.Name.ToString().StartsWith("WorldMapSelect_")).Select(x=>uint.Parse(x.Name.ToString()[15..])).Order().ToArray();
+  async Task SearchInputs()
+@@ -74,7 +84,7 @@
+   Check(requests.Count==0&&npcRequests==0,"typing and role changes dispatch no actions");
+  }
+  public override async void _Ready(){try{
+-  using var receipt=JsonDocument.Parse(File.ReadAllText(ProjectSettings.GlobalizePath("res://receipt.json")));
++  using var receipt=JsonDocument.Parse(File.ReadAllText(ProjectSettings.GlobalizePath("res://diagnostic-receipt.json")));
+   string module=ProjectSettings.GlobalizePath("res://.godot/mono/temp/bin/Debug/WorldMapEntityDirectoryBridgeNative");
+   using var pe=new PEReader(File.OpenRead(module+".dll"));var metadata=pe.GetMetadataReader();
+   Check(typeof(Probe).Assembly.ManifestModule.ModuleVersionId==metadata.GetGuid(metadata.GetModuleDefinition().Mvid),"loaded PE identity");
+@@ -108,8 +118,8 @@
+    Check(!view.IsOpen&&state.OwnerEpoch==epoch&&requests.Count==0&&npcRequests==0,"previous-owner directory callback remains retired");
+   }
+   view.Free();canvas.Free();
+-  File.WriteAllText(ProjectSettings.GlobalizePath("res://native-text.json"),JsonSerializer.Serialize(records,new JsonSerializerOptions{WriteIndented=true}));
++  File.WriteAllText(ProjectSettings.GlobalizePath("res://diagnostic-native-text.json"),JsonSerializer.Serialize(records,new JsonSerializerOptions{WriteIndented=true}));
+   var result=new{checks,currentSourceFiles=receipt.RootElement.GetProperty("currentSources").EnumerateObject().Count(),controlledCatalog=true,currentSourceOverrides=true,nativePointer=true,mainInvoked=false,serverInvoked=false,visualAccepted=false,portalRequests=requests.Count};
+-  File.WriteAllText(ProjectSettings.GlobalizePath("res://PASS.json"),JsonSerializer.Serialize(result));GD.Print(JsonSerializer.Serialize(result));GetTree().Quit(0);
++  File.WriteAllText(ProjectSettings.GlobalizePath("res://diagnostic-PASS.json"),JsonSerializer.Serialize(result));GD.Print(JsonSerializer.Serialize(result));GetTree().Quit(0);
+  }catch(Exception e){GD.PrintErr(e);GetTree().Quit(1);}}
+ }

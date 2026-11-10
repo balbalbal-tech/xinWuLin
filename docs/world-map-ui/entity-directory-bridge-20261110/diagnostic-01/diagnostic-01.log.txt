@@ -1,0 +1,26 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  WorldMapEntityDirectoryBridgeNative -> /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapEntityDirectoryBridgeNative/.godot/mono/temp/bin/Debug/WorldMapEntityDirectoryBridgeNative.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.47
+SOURCE_AND_ORIGINAL_ASSET_PINS_UNCHANGED
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+{"stage":"before_focus","checks":37,"valid":true,"inTree":true,"queued":false,"text":"","fieldIdentity":27699185149,"currentInputSame":true,"selected":2,"current":2,"owner":8,"generation":5,"mapRowsGeneration":"1","focus":null}
+{"stage":"after_native_focus","checks":38,"valid":true,"inTree":true,"queued":false,"text":"","fieldIdentity":27699185149,"currentInputSame":true,"selected":2,"current":2,"owner":8,"generation":5,"mapRowsGeneration":"1","focus":"/root/Probe/@CanvasLayer@2/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@5/WorldMapPanel/@MarginContainer@6/@VBoxContainer@7/@HBoxContainer@16/WorldMapDirectoryColumn/WorldMapSearch"}
+{"stage":"after_keys_before_callback","checks":38,"valid":true,"inTree":true,"queued":false,"text":"\u5B9E\u4F53:#123","fieldIdentity":27699185149,"currentInputSame":true,"selected":2,"current":2,"owner":8,"generation":5,"mapRowsGeneration":"1","focus":"/root/Probe/@CanvasLayer@2/ConfiguredWorldMap/WorldMapWindow/@MarginContainer@5/WorldMapPanel/@MarginContainer@6/@VBoxContainer@7/@HBoxContainer@16/WorldMapDirectoryColumn/WorldMapSearch"}
+{"stage":"after_old_callback","checks":38,"valid":true,"inTree":false,"queued":false,"text":"\u5B9E\u4F53:#123","fieldIdentity":27699185149,"currentInputSame":false,"selected":14,"current":2,"owner":8,"generation":7,"mapRowsGeneration":"2","focus":null}
+{"stage":"text_changed_after_original_handler","checks":38,"valid":true,"inTree":false,"queued":false,"text":"\u5B9E\u4F53:#123","fieldIdentity":27699185149,"currentInputSame":false,"selected":14,"current":2,"owner":8,"generation":7,"mapRowsGeneration":"2","focus":null}
+{"stage":"after_frames","checks":38,"valid":false,"inTree":false,"queued":false,"text":null,"fieldIdentity":0,"currentInputSame":false,"selected":14,"current":2,"owner":8,"generation":7,"mapRowsGeneration":"2","focus":null}
+System.ObjectDisposedException: Cannot access a disposed object.
+Object name: 'Godot.LineEdit'.
+   at Godot.GodotObject.GetPtr(GodotObject instance) in /root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/GodotObject.base.cs:line 93
+   at Godot.LineEdit.GetText() in /root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/LineEdit.cs:line 1047
+   at Godot.LineEdit.get_Text() in /root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/LineEdit.cs:line 241
+   at Probe.Type(LineEdit field, String value, Action beforeFrames) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapEntityDirectoryBridgeNative/Probe.cs:line 67
+   at Probe._Ready() in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapEntityDirectoryBridgeNative/Probe.cs:line 106
+SOURCE_AND_ORIGINAL_ASSET_PINS_UNCHANGED
