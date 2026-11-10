@@ -1,0 +1,7 @@
+# 原伤害提示下游源码补证
+
+只读取得 balbalbal-tech/jian2Code 固定提交28a9d045635b830e32b03ef55364de13c1c4f6d8的MessageManager.cs、BattleTipForm.cs、BattleTip.cs。三份identity.json记录路径、URL、Git blob、字节和SHA256，全部现场重算Git blob吻合。BattleTip初次UTF-8响应字节未吻合，未使用；改读base64取得10123字节原始内容后吻合。其余两份原响应CRLF字节吻合。无运行原Unity/GS、无生产修改、无凭据或存档。
+
+MessageManager.PopBattleTip创建BattleTipForm信息并送入AddTips；BattleTipForm.GetTipStr给出类型/子技能色码及绝对数值文本，CreateInfo保留follow target/lifetime/delay/offset；BattleTip.EnableBattleTip合并基础寿命和传入寿命，设置UILabel颜色、描边、字号及动画。BattleTip.GetLifeTime为0.5秒，字号按(type-5)<=1分支43否则48，描边距离2。颜色包含Dodge黑、PlayerDodge/BeAttack红、其他白底色；BattleTipForm文本另有FF1300、ffd800、24F33D等内嵌颜色，不能把其中任一个单独当最终颜色。
+
+当前MobileCombatNumberQueue已明确以有界NEW队列适配其中result1/2，字号43/48、描边2、寿命0.5，并注明NGUI底色与文本色相乘。不能把这些重新当作待恢复的新功能。原HealthComponent完整result映射也不授予当前普通NEW协议未携带的暴击/致命结果；本次补证不是完整原UI运行、像素比对或当前Main整链验证。

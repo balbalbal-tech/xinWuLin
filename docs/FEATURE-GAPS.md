@@ -3864,14 +3864,14 @@ roles-v2的Root/Coordinator与另一个显式loopback TLS服务模式相配，�
 
 ### FG-COMBAT-FEEDBACK-001：原伤害事件字段不等于NEW快照净扣血
 
-原[GameSessionHandler](mobile-world-protocol-20261014/source-contract/source/GameSessionHandler.cs)第1288–1324行的176依次读取受击者GUID、攻击者GUID、int结果、long伤害、long最终HP及uint技能ID，构建CombatLog；取得受击者controller后，先查技能等级sciInfo的hurtSfx，再以tblSpellCast后备，交给HealthComponent.OnNetDamage。177在第1330行没有技能字段并传空Sfx；178把收到值装成result13，174则把另一个ulong值取负后装入damage。不能混用这些包的符号或把最终HP差值当原事件金额。现有保留材料未找到HealthComponent显示实现，颜色、暴击映射、字体及播放时序仍不能据此恢复。
+原[GameSessionHandler](mobile-world-protocol-20261014/source-contract/source/GameSessionHandler.cs)第1288–1324行的176依次读取受击者GUID、攻击者GUID、int结果、long伤害、long最终HP及uint技能ID，构建CombatLog；取得受击者controller后，先查技能等级sciInfo的hurtSfx，再以tblSpellCast后备，交给HealthComponent.OnNetDamage。177在第1330行没有技能字段并传空Sfx；178把收到值装成result13，174则把另一个ulong值取负后装入damage。不能混用这些包的符号或把最终HP差值当原事件金额。此前“未找到HealthComponent显示实现”的结论现更正：实际保留[HealthComponent.cs](../client/SkillVisual/OriginalCode/HealthComponent.cs.txt)，7940字节，现场SHA256为`f6433a3c3d5e114e33559549de9e37eee4a561dc854724ca661051995ba23947`、Git blob为`0cc33c42a9bad6f498bb74c7e5c49265f55f2c94`，均与[原代码manifest](../client/SkillVisual/OriginalCode/manifest.json)吻合。其OnNetDamage第184–195行把原attackResult映射为BattleTipType，包含2普通、4Fatal、7Bounce、1Dodge、3CriticalStrike、13Recover、14Resist、15FunnySport，并按本地角色是否为受击者区分若干类型；第208–214行把damage转为int，与当前HP比较限幅后调用PopBattleTip。这是原消费代码证据，不是当前NEW协议已经携带原result或当前UI已移植。随后只读取得同一原commit的[MessageManager、BattleTipForm与BattleTip](feature-gaps/battle-tip-source-review-20261110/README.md)，三份Git blob分别为`864799415bbcdb4d2c04b5bee1d9401ec8212058`、`733724014fc098645eb02d7b9b90c250796fcf4a`、`6b3377e964c95c47d2862a65eded9af8e2cb2a91`，完整SHA及路径见各identity.json，均现场吻合。现已可查文本色码、UILabel底色、字号43/48、描边2、基础寿命0.5秒与延迟消费源码，不能再笼统称下游字体颜色缺失；仍未执行原UI或完成当前Main整链验证。[当前队列](../client/SkillVisual/MobileCombatNumberQueue.cs)已有result1/2的有限样式适配，不将它重新算作新增恢复。
 
-当前[Configured飘字](../client/Business/New_ConfiguredWorldMain.CombatNumbers.cs)第28–53行在request/result关联和完整权威快照准入后取攻击前HP减确认HP，是NEW关联净扣血展示，不是原176解码。玩家受击则分别使用ordinary proof.Damage及field cause.Damage，并检查当前world/life展示归属。后续可独立验证这些明确证明与展示的关系，但不得为任意HP变动生成伤害事件、补猜暴击枚举或把已有飘字重新标作原版恢复。本轮只读静态核查，未执行Main或原客户端。
+当前[Configured飘字](../client/Business/New_ConfiguredWorldMain.CombatNumbers.cs)第28–53行在request/result关联和完整权威快照准入后取攻击前HP减确认HP，是NEW关联净扣血展示，不是原176解码。玩家受击则分别使用ordinary proof.Damage及field cause.Damage，并检查当前world/life展示归属。后续可独立验证这些明确证明与展示的关系，但不得为任意HP变动生成伤害事件，也不能在缺少原result的NEW协议上猜暴击/致命，或把已有飘字重新标作原版恢复。本轮只读静态核查，未执行Main或原客户端。
 
 
 ### 普通任务等待反馈发布补记
 
-[真实TaskWaiting74](../tests/OrdinaryTaskPendingFeedback/README.md)已发布于babcf829：25身份及49业务检查，实际state.Execute消费Capability后coordinator给出Waiting=true/Action=null，原动作按钮隐藏，真实View条件区显示等待且不自动重试；1280/960宽度的字体与scroll几何通过。准入上下文和回复为夹具，不能称Host持久化或完整Main运行。后续JournalRead目标曾在准备检查因256KiB预算遇286720字节停止，该首次失败保留；随后经用户明确批准仅将准备预算提高到384KiB，原准备步骤重验通过，正式48MiB/120s/RSS/disk保护不变。normal01已实际通过前84项后在物理刷新断言失败，并非资源触限；后续诊断尚未运行，该候选仍未发布，不能将前84项称为完整目标通过。
+[真实TaskWaiting74](../tests/OrdinaryTaskPendingFeedback/README.md)已发布于babcf829：25身份及49业务检查，实际state.Execute消费Capability后coordinator给出Waiting=true/Action=null，原动作按钮隐藏，真实View条件区显示等待且不自动重试；1280/960宽度的字体与scroll几何通过。准入上下文和回复为夹具，不能称Host持久化或完整Main运行。后续JournalRead目标曾在准备检查因256KiB预算遇286720字节停止，该首次失败保留；随后经用户明确批准仅将准备预算提高到384KiB，原准备步骤重验通过，正式48MiB/120s/RSS/disk保护不变。normal01已实际通过前84项后在物理刷新断言失败，并非资源触限；该阶段后续诊断尚未运行、候选未发布，不能将前84项称为完整目标通过；随后阶段见下方本轮状态补记。
 
 
 ### FG-QUEST-FAILED-001：原132失败事件与NEW三阶段状态分开
@@ -3879,10 +3879,32 @@ roles-v2的Root/Coordinator与另一个显式loopback TLS服务模式相配，�
 原[Handler](mobile-world-protocol-20261014/source-contract/source/GameSessionHandler.cs)第3623/4474行将132交给[QuestStorage](mobile-world-protocol-20261014/source-contract/source/QuestStorage.cs)第268–277行：读uint任务标识，任务存在才按位OR失败位2、发QUEST_FAILED，再触发AutoQuest的Failed步骤；[QuestLog](../tools/WorldQuestExecutionSource/source-chain-review/sources/QuestLog.cs)第251–255行先以失败状态阻止IsFinished，第1100行选择失败文案。这证明明确失败消息的客户端迁移，不证明失败由时间到期、放弃或哪项服务端规则产生。当前[QuestPhase](../server-business/GenericQuestCore/core/Contracts.cs)仅Active/Ready/Completed，没有失败迁移；Talk/Kill/Guide恢复校验拒绝未定义枚举。[普通日志投影](../server-business/Online/New_RecordedQuestLogSession.cs)对不匹配阶段/进度/回执直接抛错，Session返回Accepted=false、unsupported_or_unknown及空rows，不伪造Failed行；虽然[协议](../shared/New_RecordedQuestLogProtocol.cs)允许Progress=-1且无奖励回执的UnsupportedOrUnknown形状，该投影没有以它承接原失败位。后续若新增失败支持，须独立明确触发、持久记录与UI消费，不能用10秒日志快照或60秒导航超时代替原132来源。本轮只读核查，未实施或重跑。
 
 
-### FG-ITEM-DESC-001：原物品说明已有来源，默认背包详情尚未映射
+### FG-ITEM-DESC-001：原物品说明来源与后续25项详情接线
 
 保留的[原文字源码](../tools/PopulationTaskAcceptance/runtime-source-v1/evidence/text-stage-sources.json)中，TextMgr.GetItemDesc第176–179行调用DBMgr.GetText(itemTypeID, STRING_TEXT_TYPE.ITEM_DESC)，枚举ITEM_DESC为24；本轮按Git blob格式重算TextMgr.cs为`2256e4fcea9b972b06941f97a19c2974b80f598c`、STRING_TEXT_TYPE.cs为`bce16437a6dff653e0a08054c87d4d1fc2112027`，均与保留标识吻合。[25条目录来源](../components/ConfiguredMobileItemDirectory/source-records.json)均有非空中文descriptionText，全部stringID等于`(24UL << 32) + itemTypeID`；[导出器](../tools/export_unity_native_data.py)第166行也使用ITEM_DESC而非ITEM_NAME。[解码来源记录](../components/ConfiguredMobileItemDirectory/source-decode-provenance.json)保留worlddb与string_text_list身份，此次未重新解码原表，不能将键关系检查称为原客户端显示验收。
 
-真实默认[InventoryOwner链](../client/Business/New_ConfiguredWorldMain.Inventory.cs)要求普通角色存活、库存协商、连接/receive lease、当前角色与map epoch等条件，OpenInventory经state.Activate与只读刷新交给[详情View](../client/UI/NewConfiguredSourceInventoryView.Details.cs)；OpenDetail已校验Confirmed快照、当前owner、页及行代际。现有[目录Metadata](../components/ConfiguredMobileItemDirectory/New_MobileItemDirectory.cs)仅携带名称、叠加和三类编号，[Projection](../client/Business/Inventory/NewConfiguredInventoryItemProjection.cs)因此只生成来源分类说明，详情仍明确写“未接入原物品描述/耐久/售价/装备属性”。这里是已有原文未接入当前详情，不是缺少默认拥有者；不是提出新增物品授予或原物品交易恢复。
+真实默认[InventoryOwner链](../client/Business/New_ConfiguredWorldMain.Inventory.cs)要求普通角色存活、库存协商、连接/receive lease、当前角色与map epoch等条件，OpenInventory经state.Activate与只读刷新交给[详情View](../client/UI/NewConfiguredSourceInventoryView.Details.cs)；OpenDetail已校验Confirmed快照、当前owner、页及行代际。本节首次静态审计时的[目录Metadata](../components/ConfiguredMobileItemDirectory/New_MobileItemDirectory.cs)仅携带名称、叠加和三类编号，[Projection](../client/Business/Inventory/NewConfiguredInventoryItemProjection.cs)因此只生成来源分类说明，详情仍明确写“未接入原物品描述/耐久/售价/装备属性”。这里是已有原文未接入当前详情，不是缺少默认拥有者；不是提出新增物品授予或原物品交易恢复。
 
-可执行最小切片交装备路线：只为精确25个既有目录成员带入原中文说明，并显示在已确认详情；未知库存键、缺说明和未确认状态继续明确回退，不根据原文推导使用/装备/出售权限。最小验收需核25条键与文字身份、Confirmed及owner退休/刷新/换页隔离、长中文可滚动和缺失回退，以及打开/关闭详情不发送物品操作。原说明里的玩法叙述不证明当前规则已实现，应标为原版资料；耐久、售价、当前装备属性仍未接入。本节是静态差距与后续验收建议，尚无本功能运行测试或完整客户端验收。
+当时交装备路线的最小切片为：只为精确25个既有目录成员带入原中文说明，并显示在已确认详情；未知库存键、缺说明和未确认状态继续明确回退，不根据原文推导使用/装备/出售权限。最小验收需核25条键与文字身份、Confirmed及owner退休/刷新/换页隔离、长中文可滚动和缺失回退，以及打开/关闭详情不发送物品操作。原说明里的玩法叙述不证明当前规则已实现，应标为原版资料；耐久、售价、当前装备属性仍未接入。以上保留首次静态差距及当时验收建议。随后25项原说明已接入默认背包详情并提交main于2c58686e1，纯投影138项与原生详情56项通过；这关闭的是精确25项说明显示缺口，不是耐久、售价、装备属性、使用/装备权限或完整客户端验收。
+
+
+### FG-FIELD-CUE-OWNER-001：当前技能呈现拥有者不能用旧fallback报告替代
+
+[本轮独立静态审计](feature-gaps/field-cue-owner-review-20261110/README.md)及[12份输入SHA](feature-gaps/field-cue-owner-review-20261110/source-pins.json)对照实际显式opt-in的NewConfiguredMapScopedFieldCombatSession→NewMapScopedFieldAiController→SkillDispatch/PlayerHealthAuthority链。SkillDispatch消费当前controller permit并校验source/policy身份，再从Source.Attack产生DisplaySpellId、SourceLevelRecordId和AnimationKey；当前ActorView.NewFieldAiV4另核scope、life、revision、pose、sequence和显示来源，再选实际owned retained attack role或获准的Wulai fallback。它不是把OriginalConvertedAttack作为任意加载路径，也不从显示技能号获得伤害权限。
+
+保留原表11971/等级记录11989/act与2009 cover的[0,433,566,0]时序有来源，但不能替代NEW调度时长、真实技能等级或GS701归属。旧map93/2009验收报告的“其余25个fallback”只描述当时范围：当前2006/2007/2008已有专用owned绑定，attack分别act_123/act_122/act_244，2009为act_183；map3的1186/4061及1187/4101也已有五角色manifest和通用catalog契约，attack为act_271/act_266。因此不能把这些再列为尚未接线的新移植成果。此处只核静态链与资源记录，没有新跑场景，不宣称每个运行实例均无fallback或完整客户端通过。
+
+音效/FX仍未闭合：原Spell_Cast的soundGo、missileSoundGo与spellSoundCatalog是独立字段，不能由act、11989或某个effect编号推断。现有473条unity_skills选择导出未含11971，本轮的原表摘要也未含完整cast行；后续需精确cast/effect行、资源及原消费时点/位置证据，再接当前owned消费者。不猜Sfx一定表示声音，不以没有新功能候选为由改现有AI策略。
+
+
+### 本轮针对性验证与真实入口状态补记（截至2026-11-10本次协调核验）
+
+普通受伤飘字/死亡退役组合已由协调器核实提交main：38项通过，生产仅将既有死亡退役方法原样移至partial，保留两次夹具失败，不改变行为或顺序；前述差距文档已提交于dd246。普通任务真实View.Send异步生命周期89项提交已由协调器核实远端bdc9，仍是针对性组合范围，不是完整客户端验收。
+
+JournalRead后续fixed01通过92项真实View+state原生组件检查；normal01及diagnostic均在前84项后物理刷新失败并保留，失败定位为actualRoot仅64×64及遗留Other面板遮挡，修复夹具尺寸为1280×720并在最后对应断言后退休Other，实际鼠标点击通过。但普通Main在Unavailable/TimedOut时先关闭日志再return，不会显示该候选View文案，不能把组件92称为普通入口已可达的原地超时刷新功能。该View候选已按SHA保全并恢复HEAD，不发布；后续保持关闭/显式重开的Main提示改进已通过37项（18身份、19真实Refresh/Close+state/HEAD View），仅窄外围owner夹具，非完整Main/TCP；随后已核实提交main于32ed5584b，仍不扩大为完整Main/TCP验收。
+
+装备[隐藏翻页回调42项](../tests/InventoryFragmentNative/evidence/hidden-page-20261110/README.md)已在局部验证通过：corrected-baseline36复现隐藏previous/next旧信号重新显示背包并翻页，候选仅给两回调补外层/source可见及当前owner显示门禁；42为原34加8项，覆盖隐藏/可见/source隐藏/owner退休/未确认。初次新增rev6构成非法SHA的夹具失败也保留，修为合法rev1后才复现；该42候选曾在本地d604推送时被拒，保留该历史；随后经用户批准已核实d604在远端main，不再处于待确认状态。FG-ITEM-DESC-001的原说明纯投影已在原8MiB guard下用2.76秒通过138项，覆盖25条原文键身份、未知/畸形键、[FFFF00]及长度边界；随后Details原生56项亦通过，连同25原说明接线已提交main于2c58686e1；138与56分别标明各自范围，不相加为完整客户端通过。
+
+地图鼠标/触摸补证59项已通过，仅扩四场景的组件输入与注入通知，不是操作系统窗口验收；既有65项补丁未因该补证改变。此后远端核验确认65项失焦修复83a921及59项补证9d79608b0均已在main，不再处于待发布状态。
+
+本节截至2026-11-10本次发布前远端复核补记：显式opt-in怪物接触停步62项为992982fcd（不自动启用、不改伤害/冷却/前摇/协议/存档）；任务日志本地隐藏已完成60项为c63ea22e6（不发请求）；背包首末页旧回调保护64项为6b556a724；地图缩放保留最新实体查询127项为e608e4839（不改寻路）。上述与25说明2c58686e1、Main提示32ed5584b、地图补证9d79608b0均已分别提交main。仍保留各目标首次失败、夹具/注入及完整Main/在线/OS未验边界；不把未来待做事项列作这些提交的成果。

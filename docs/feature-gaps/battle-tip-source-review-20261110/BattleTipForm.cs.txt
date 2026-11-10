@@ -1,0 +1,290 @@
+using System;
+using System.Collections.Generic;
+using CodeShare;
+using UnityEngine;
+
+public class BattleTipForm : Form
+{
+	public class BattleTipsInfo
+	{
+		public BattleTipType m_type;
+
+		public int m_valueNum;
+
+		public int subskillid;
+
+		public GameObject m_followTgt;
+
+		public BattleTipOffetType offsettype;
+
+		public float Delaytime;
+
+		public float Lifetime;
+
+		public string GetTipStr()
+		{
+			switch (m_type)
+			{
+			case BattleTipType.Dodge:
+				return "[1A1A1A]" + TextMgr.GetText4UI(Text4UI.BattleTips_Dodge) + "[-]";
+			case BattleTipType.PlayerDodge:
+				return "[FF1300]" + TextMgr.GetText4UI(Text4UI.BattleTips_Dodge) + "[-]";
+			case BattleTipType.BeAttack:
+				return "[FF1300]" + Math.Abs(m_valueNum) + "[-]";
+			case BattleTipType.BeCriticalStrike:
+			case BattleTipType.BeFatal:
+				return "[ffd800]" + Math.Abs(m_valueNum) + "[-]";
+			case BattleTipType.Recover:
+				return "[24F33D]" + Math.Abs(m_valueNum) + "[-]";
+			case BattleTipType.RecoverBlue:
+				return "[0000FF]" + Math.Abs(m_valueNum) + "[-]";
+			default:
+				if (subskillid == 0)
+				{
+					return "[FFFFFF]" + Math.Abs(m_valueNum) + "[-]";
+				}
+				if (subskillid == 1)
+				{
+					return "[FFFF33]" + Math.Abs(m_valueNum) + "[-]";
+				}
+				if (subskillid == 2)
+				{
+					return "[00FFFF]" + Math.Abs(m_valueNum) + "[-]";
+				}
+				if (subskillid == 3)
+				{
+					return "[EF4FB8]" + Math.Abs(m_valueNum) + "[-]";
+				}
+				return "[FFFFFF]" + Math.Abs(m_valueNum) + "[-]";
+			}
+		}
+
+		public bool IsEnable()
+		{
+			return true;
+		}
+	}
+
+	public GameObject m_template;
+
+	private float m_interval = 0.1f;
+
+	private float m_mutiDis = 30f;
+
+	private float m_offset_x_left = -30f;
+
+	private float m_offset_x_right = 30f;
+
+	private Dictionary<BattleTipType, List<BattleTipsInfo>> m_waitingBattleTips = new Dictionary<BattleTipType, List<BattleTipsInfo>>();
+
+	private Queue<BattleTip> m_inactiveTipsPools = new Queue<BattleTip>();
+
+	private bool m_beAttSwicth;
+
+	private Dictionary<GameObject, List<string>> m_tempTipsStr = new Dictionary<GameObject, List<string>>();
+
+	private Dictionary<GameObject, List<float>> m_tempTipsDelay = new Dictionary<GameObject, List<float>>();
+
+	private Dictionary<GameObject, List<float>> m_tempLifeDelay = new Dictionary<GameObject, List<float>>();
+
+	private Dictionary<GameObject, List<BattleTipOffetType>> m_tempOffSetType = new Dictionary<GameObject, List<BattleTipOffetType>>();
+
+	public override FormType GetFormType()
+	{
+		return FormType.FORM_TYPE_SDMB_BATTLE_TIP_FORM;
+	}
+
+	protected override void OnOpen()
+	{
+		isPlayOpenMusic = false;
+		base.OnOpen();
+		m_template.SetActive(false);
+		InvokeRepeating(ShowBattleTips, m_interval);
+	}
+
+	protected override void OnClose()
+	{
+		base.OnClose();
+		StopAllCoroutines();
+	}
+
+	private void ShowBattleTips()
+	{
+		//IL_027f: Unknown result type (might be due to invalid IL or missing references)
+		float num = 0f;
+		foreach (KeyValuePair<BattleTipType, List<BattleTipsInfo>> waitingBattleTip in m_waitingBattleTips)
+		{
+			if (waitingBattleTip.Value.Count == 0)
+			{
+				continue;
+			}
+			m_tempTipsStr.Clear();
+			m_tempTipsDelay.Clear();
+			m_tempLifeDelay.Clear();
+			m_tempOffSetType.Clear();
+			int num2 = 0;
+			foreach (BattleTipsInfo item in waitingBattleTip.Value)
+			{
+				if (!m_tempTipsStr.TryGetValue(item.m_followTgt, out var value))
+				{
+					value = new List<string>();
+					m_tempTipsStr.Add(item.m_followTgt, value);
+					num2 = 0;
+				}
+				if (!m_tempTipsDelay.TryGetValue(item.m_followTgt, out var value2))
+				{
+					value2 = new List<float>();
+					m_tempTipsDelay.Add(item.m_followTgt, value2);
+					num2 = 0;
+				}
+				if (!m_tempLifeDelay.TryGetValue(item.m_followTgt, out var value3))
+				{
+					value3 = new List<float>();
+					m_tempLifeDelay.Add(item.m_followTgt, value3);
+					num2 = 0;
+				}
+				if (!m_tempOffSetType.TryGetValue(item.m_followTgt, out var value4))
+				{
+					value4 = new List<BattleTipOffetType>();
+					m_tempOffSetType.Add(item.m_followTgt, value4);
+					num2 = 0;
+				}
+				num2++;
+				value.Add(item.GetTipStr());
+				value2.Add((float)num2 * 0.1f + item.Delaytime);
+				value3.Add(item.Lifetime);
+				value4.Add(item.offsettype);
+			}
+			foreach (KeyValuePair<GameObject, List<string>> item2 in m_tempTipsStr)
+			{
+				for (int i = 0; i < item2.Value.Count; i++)
+				{
+					if (waitingBattleTip.Key == BattleTipType.BeAttack)
+					{
+						num = (m_beAttSwicth ? m_offset_x_left : m_offset_x_right);
+						m_beAttSwicth = !m_beAttSwicth;
+					}
+					else
+					{
+						num = ((i % 2 == 0) ? m_offset_x_left : m_offset_x_right);
+					}
+					if (m_tempOffSetType[item2.Key][i] == BattleTipOffetType.Left)
+					{
+						num = m_offset_x_left;
+					}
+					if (m_tempOffSetType[item2.Key][i] == BattleTipOffetType.Right)
+					{
+						num = m_offset_x_right;
+					}
+					BattleTip battleTip = ShowBattleTip(item2.Key, waitingBattleTip.Key, item2.Value[i], new Vector3(num, m_mutiDis * (float)i), m_tempTipsDelay[item2.Key][i], m_tempLifeDelay[item2.Key][i]);
+					if (!battleTip.gameObject.activeSelf)
+					{
+						battleTip.gameObject.SetActive(true);
+					}
+				}
+			}
+			m_tempTipsDelay.Clear();
+			m_tempTipsStr.Clear();
+			m_tempLifeDelay.Clear();
+			m_tempOffSetType.Clear();
+			waitingBattleTip.Value.Clear();
+		}
+	}
+
+	private void RefreshUIPosByTarget(BattleTip init, GameObject followTgt, Vector3 offset)
+	{
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0078: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+		if (!((Object)(object)followTgt == (Object)null) && !((Object)(object)Camera.main == (Object)null) && !((Object)(object)FormManager.Instance.GetUiCamera() == (Object)null))
+		{
+			Vector3 val = Camera.main.WorldToViewportPoint(followTgt.transform.position);
+			Vector3 position = FormManager.Instance.GetUiCamera().ViewportToWorldPoint(val);
+			init.transform.position = position;
+			Transform obj = init.transform;
+			obj.localPosition += offset + new Vector3(0f, 150f, 0f);
+			init.m_showText.text = string.Empty;
+		}
+	}
+
+	public BattleTip ShowBattleTip(GameObject followTgt, BattleTipType type, string content, Vector3 offset, float delaytime, float lifetime)
+	{
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		BattleTip theBT = null;
+		if (m_inactiveTipsPools.Count > 0)
+		{
+			theBT = m_inactiveTipsPools.Dequeue();
+		}
+		else
+		{
+			GameObject val = NGUITools.AddChild(base.gameObject, m_template);
+			theBT = val.AddComponent<FormBehaviour>().Associate(new BattleTip()) as BattleTip;
+		}
+		Tools.DelayToInvokeDo(delegate
+		{
+			//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0076: Unknown result type (might be due to invalid IL or missing references)
+			if (!((Object)(object)followTgt == (Object)null))
+			{
+				RefreshUIPosByTarget(theBT, followTgt, offset);
+				theBT.EnableBattleTip(followTgt, offset, type, content, lifetime, RemoveBattleTip);
+				theBT.gameObject.transform.localScale = Vector3.one;
+			}
+		}, delaytime);
+		return theBT;
+	}
+
+	public void RemoveBattleTip(BattleTip battleTip)
+	{
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		battleTip.gameObject.SetActive(false);
+		battleTip.gameObject.transform.localPosition = Vector3.zero;
+		battleTip.gameObject.transform.localScale = Vector3.zero;
+		battleTip.SetAllWidgetDepth(0);
+		m_inactiveTipsPools.Enqueue(battleTip);
+	}
+
+	public void AddTips(BattleTipsInfo info)
+	{
+		if (info.IsEnable())
+		{
+			AddNewBattleTips(info);
+		}
+	}
+
+	private void AddNewBattleTips(BattleTipsInfo info)
+	{
+		if (!m_waitingBattleTips.TryGetValue(info.m_type, out var value))
+		{
+			value = new List<BattleTipsInfo>();
+			m_waitingBattleTips.Add(info.m_type, value);
+		}
+		value.Add(info);
+	}
+
+	public static BattleTipsInfo CreateInfo(UnitController uc, BattleTipType type, int value, int subskid = -1, float lifetime = 0f, float delaytime = 0f, BattleTipOffetType oftype = BattleTipOffetType.None)
+	{
+		return new BattleTipsInfo
+		{
+			m_followTgt = uc.gameObject,
+			m_valueNum = value,
+			m_type = type,
+			subskillid = subskid,
+			Lifetime = lifetime,
+			Delaytime = delaytime,
+			offsettype = oftype
+		};
+	}
+}

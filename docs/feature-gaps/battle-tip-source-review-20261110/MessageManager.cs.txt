@@ -1,0 +1,250 @@
+using System.Collections.Generic;
+using CodeShare;
+using UnityEngine;
+
+public class MessageManager
+{
+	private static MessageManager smbm = new MessageManager();
+
+	private BattleTipForm ht;
+
+	private Dictionary<ObjGUID, List<BattleTipForm.BattleTipsInfo>> mBattleTipsInfos = new Dictionary<ObjGUID, List<BattleTipForm.BattleTipsInfo>>();
+
+	public static MessageManager Instance => smbm;
+
+	public void ShowErrorFormat(string format, params object[] args)
+	{
+		ShowError(StringBuilderManager.Format(format, args));
+	}
+
+	public void ShowError(string error)
+	{
+		Debug.LogError((object)error);
+	}
+
+	public void ShowErrorAsync(string error)
+	{
+		Debug.LogError((object)error);
+	}
+
+	private MessageBox PushMsgBoxByBoxArgs(MessageBox.MessageBoxArg args)
+	{
+		Form form = UIMainLayer.Instance.TopForm();
+		if (form != null && form.name == "MessageBox")
+		{
+			(form as MessageBox).SetMsgBoxArgs(args);
+		}
+		else
+		{
+			form = UIMainLayer.Instance.PushForm("MessageBox", new FormParamter(args), isRepeat: false, iScheckCanclose: false);
+		}
+		return form as MessageBox;
+	}
+
+	public MessageBox PopMsgBox(string des, string b1str, Response b1listener, CDButtonData cdData = null, bool canClose = true)
+	{
+		MessageBox.MessageBoxArg messageBoxArg = new MessageBox.MessageBoxArg();
+		messageBoxArg.type = MessageBox.MessageBoxType.ONE_BTN;
+		messageBoxArg.des = des;
+		messageBoxArg.b1str = b1str;
+		messageBoxArg.b1listener = b1listener;
+		messageBoxArg.cdData = cdData;
+		messageBoxArg.canClose = canClose;
+		return PushMsgBoxByBoxArgs(messageBoxArg);
+	}
+
+	public MessageBox PopMsgBox(string des, string b1str, Response b1listener, Response onCloselistener, CDButtonData cdData = null, bool canClose = true)
+	{
+		MessageBox.MessageBoxArg messageBoxArg = new MessageBox.MessageBoxArg();
+		messageBoxArg.type = MessageBox.MessageBoxType.ONE_BTN;
+		messageBoxArg.des = des;
+		messageBoxArg.b1str = b1str;
+		messageBoxArg.b1listener = b1listener;
+		messageBoxArg.cdData = cdData;
+		messageBoxArg.canClose = canClose;
+		return PushMsgBoxByBoxArgs(messageBoxArg);
+	}
+
+	public MessageBox PopMsgBox(string des, string b1str, Response b1listener, string b2str, Response b2listener, MessageData msgData = null, CDButtonData cdData = null, bool leftCownDown = true, bool canClose = true)
+	{
+		MessageBox.MessageBoxArg messageBoxArg = new MessageBox.MessageBoxArg();
+		messageBoxArg.type = MessageBox.MessageBoxType.TWO_BTN;
+		messageBoxArg.des = des;
+		messageBoxArg.b1str = b1str;
+		messageBoxArg.b1listener = b1listener;
+		messageBoxArg.b2str = b2str;
+		messageBoxArg.b2listener = b2listener;
+		messageBoxArg.data = msgData;
+		messageBoxArg.cdData = cdData;
+		messageBoxArg.leftCownDown = leftCownDown;
+		messageBoxArg.canClose = canClose;
+		return PushMsgBoxByBoxArgs(messageBoxArg);
+	}
+
+	public MessageBox PopMsgBox(string des, string b1str, Response b1listener, string b2str, Response b2listener, Response onCloselistener, MessageData msgData = null, CDButtonData cdData = null, bool leftCownDown = true, bool canClose = true)
+	{
+		MessageBox.MessageBoxArg messageBoxArg = new MessageBox.MessageBoxArg();
+		messageBoxArg.type = MessageBox.MessageBoxType.TWO_BTN;
+		messageBoxArg.des = des;
+		messageBoxArg.b1str = b1str;
+		messageBoxArg.b1listener = b1listener;
+		messageBoxArg.b2str = b2str;
+		messageBoxArg.b2listener = b2listener;
+		messageBoxArg.data = msgData;
+		messageBoxArg.cdData = cdData;
+		messageBoxArg.leftCownDown = leftCownDown;
+		messageBoxArg.canClose = canClose;
+		return PushMsgBoxByBoxArgs(messageBoxArg);
+	}
+
+	public MessageBox PopSngxMsgBox(string des, string b1str, Response b1listener, string b2str, Response b2listener, MessageData msgData = null, MessageBox.DontPromptType dontPromptType = MessageBox.DontPromptType.DONT_PROMPT_NONE, CDButtonData cdData = null, bool leftCownDown = true, bool canClose = true)
+	{
+		if (dontPromptType != MessageBox.DontPromptType.DONT_PROMPT_NONE && !GameSetting.Instance.CheckNeedPrompt(dontPromptType))
+		{
+			b1listener?.Invoke(null);
+			return null;
+		}
+		MessageBox.MessageBoxArg messageBoxArg = new MessageBox.MessageBoxArg();
+		messageBoxArg.type = MessageBox.MessageBoxType.TWO_BTN;
+		messageBoxArg.des = des;
+		messageBoxArg.b1str = b1str;
+		messageBoxArg.b1listener = b1listener;
+		messageBoxArg.b2str = b2str;
+		messageBoxArg.b2listener = b2listener;
+		messageBoxArg.data = msgData;
+		messageBoxArg.cdData = cdData;
+		messageBoxArg.leftCownDown = leftCownDown;
+		messageBoxArg.bDontPromptType = dontPromptType;
+		messageBoxArg.canClose = canClose;
+		return PushMsgBoxByBoxArgs(messageBoxArg);
+	}
+
+	public MessageBox PopSngxMsgBox(string des, string b1str, Response b1listener, MessageData msgData = null, MessageBox.DontPromptType dontPromptType = MessageBox.DontPromptType.DONT_PROMPT_NONE, CDButtonData cdData = null, bool canClose = true)
+	{
+		MessageBox.MessageBoxArg messageBoxArg = new MessageBox.MessageBoxArg();
+		messageBoxArg.type = MessageBox.MessageBoxType.ONE_BTN;
+		messageBoxArg.des = des;
+		messageBoxArg.b1str = b1str;
+		messageBoxArg.b1listener = b1listener;
+		messageBoxArg.cdData = cdData;
+		messageBoxArg.bDontPromptType = dontPromptType;
+		messageBoxArg.canClose = canClose;
+		return PushMsgBoxByBoxArgs(messageBoxArg);
+	}
+
+	public MessageBox PopMsgBoxTop(string des, string b1str, Response b1listener, CDButtonData cdData = null, bool canClose = true)
+	{
+		MessageBox.MessageBoxArg messageBoxArg = new MessageBox.MessageBoxArg();
+		messageBoxArg.type = MessageBox.MessageBoxType.ONE_BTN;
+		messageBoxArg.des = des;
+		messageBoxArg.b1str = b1str;
+		messageBoxArg.b1listener = b1listener;
+		messageBoxArg.cdData = cdData;
+		messageBoxArg.canClose = canClose;
+		return PushMsgBoxByBoxArgs(messageBoxArg);
+	}
+
+	public MessageBox PopMsgBoxTop(string des, string b1str, Response b1listener, string b2str, Response b2listener, MessageData msgData = null, CDButtonData cdData = null, bool leftCownDown = true, bool canClose = true)
+	{
+		MessageBox.MessageBoxArg messageBoxArg = new MessageBox.MessageBoxArg();
+		messageBoxArg.type = MessageBox.MessageBoxType.TWO_BTN;
+		messageBoxArg.des = des;
+		messageBoxArg.b1str = b1str;
+		messageBoxArg.b1listener = b1listener;
+		messageBoxArg.b2str = b2str;
+		messageBoxArg.b2listener = b2listener;
+		messageBoxArg.data = msgData;
+		messageBoxArg.cdData = cdData;
+		messageBoxArg.leftCownDown = leftCownDown;
+		messageBoxArg.canClose = canClose;
+		return PushMsgBoxByBoxArgs(messageBoxArg);
+	}
+
+	public MessageBox PopMsgBoxWithSprite(string des, string b1str, Response b1listener, string b2str, Response b2listener, MessageData msgData = null, CDButtonData cdData = null, bool leftCownDown = true, bool canClose = true)
+	{
+		MessageBox.MessageBoxArg messageBoxArg = new MessageBox.MessageBoxArg();
+		messageBoxArg.type = MessageBox.MessageBoxType.TWO_BTN_WITH_SPRITE;
+		messageBoxArg.des = des;
+		messageBoxArg.b1str = b1str;
+		messageBoxArg.b1listener = b1listener;
+		messageBoxArg.b2str = b2str;
+		messageBoxArg.b2listener = b2listener;
+		messageBoxArg.data = msgData;
+		messageBoxArg.cdData = cdData;
+		messageBoxArg.leftCownDown = leftCownDown;
+		messageBoxArg.canClose = canClose;
+		return PushMsgBoxByBoxArgs(messageBoxArg);
+	}
+
+	public MessageBox PopMsgBoxStyleMap(string des, string b1str, Response b1listener, bool canClose = true)
+	{
+		MessageBox.MessageBoxArg messageBoxArg = new MessageBox.MessageBoxArg();
+		messageBoxArg.type = MessageBox.MessageBoxType.MAP;
+		messageBoxArg.des = des;
+		messageBoxArg.b1str = b1str;
+		messageBoxArg.b1listener = b1listener;
+		messageBoxArg.canClose = canClose;
+		return PushMsgBoxByBoxArgs(messageBoxArg);
+	}
+
+	public MessageBox PopMsgBoxNoneBtn(string des)
+	{
+		MessageBox.MessageBoxArg messageBoxArg = new MessageBox.MessageBoxArg();
+		messageBoxArg.type = MessageBox.MessageBoxType.NONE_BTN;
+		messageBoxArg.des = des;
+		messageBoxArg.canClose = true;
+		return PushMsgBoxByBoxArgs(messageBoxArg);
+	}
+
+	public void BattleTipsFlush(ObjGUID guid)
+	{
+		List<BattleTipForm.BattleTipsInfo> value = null;
+		if (mBattleTipsInfos.TryGetValue(guid, out value))
+		{
+			ht = UIMainLayer.Instance.GetFormFromStack(FormType.FORM_TYPE_SDMB_BATTLE_TIP_FORM) as BattleTipForm;
+			if (ht == null)
+			{
+				ht = UIMainLayer.Instance.PushForm("BattleTipForm", null, isRepeat: false, iScheckCanclose: false) as BattleTipForm;
+			}
+			mBattleTipsInfos.Remove(guid);
+		}
+	}
+
+	public void PopBattleTip(BattleTipType type, int value, UnitController uc, int subskillid = -1, float lifetime = 0f, float delaytime = 0f, BattleTipOffetType ofsettype = BattleTipOffetType.None)
+	{
+		ObjGUID guid = uc.Guid;
+		List<BattleTipForm.BattleTipsInfo> value2 = null;
+		if (!mBattleTipsInfos.TryGetValue(guid, out value2))
+		{
+			value2 = new List<BattleTipForm.BattleTipsInfo>();
+			mBattleTipsInfos[guid] = value2;
+		}
+		mBattleTipsInfos[guid].Add(BattleTipForm.CreateInfo(uc, type, value, subskillid, lifetime, delaytime, ofsettype));
+		ht = UIMainLayer.Instance.GetFormFromStack(FormType.FORM_TYPE_SDMB_BATTLE_TIP_FORM) as BattleTipForm;
+		if (ht == null)
+		{
+			ht = UIMainLayer.Instance.PushForm("BattleTipForm", null, isRepeat: false, iScheckCanclose: false) as BattleTipForm;
+		}
+		ht.AddTips(BattleTipForm.CreateInfo(uc, type, value, subskillid, lifetime, delaytime, ofsettype));
+	}
+
+	public MessageBox PopMsgBoxWithConfirm(string descStr, Response confirmListener = null, Response closeListener = null)
+	{
+		return PopMsgBox(descStr, TextMgr.GetText4UI(Text4UI.Common_Confirm), confirmListener, closeListener);
+	}
+
+	public MessageBox PopMsgBoxWithConfirmCancel(string descStr, Response confirmListener = null, Response cancelListener = null, Response closeListener = null)
+	{
+		return PopMsgBox(descStr, TextMgr.GetText4UI(Text4UI.Common_Cancel), cancelListener, TextMgr.GetText4UI(Text4UI.Common_Confirm), confirmListener, closeListener);
+	}
+
+	public MessageBox PopMsgBoxWithConfirm(Text4UI descId, Response confirmListener = null, Response closeListener = null)
+	{
+		return PopMsgBoxWithConfirm(TextMgr.GetText4UI(descId), confirmListener, closeListener);
+	}
+
+	public MessageBox PopMsgBoxWithConfirmCancel(Text4UI descId, Response confirmListener = null, Response cancelListener = null, Response closeListener = null)
+	{
+		return PopMsgBoxWithConfirmCancel(TextMgr.GetText4UI(descId), confirmListener, cancelListener, closeListener);
+	}
+}

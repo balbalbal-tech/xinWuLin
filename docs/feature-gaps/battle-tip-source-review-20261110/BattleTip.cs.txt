@@ -1,0 +1,278 @@
+using System;
+using CodeShare;
+using UnityEngine;
+
+public class BattleTip : MonoNode
+{
+	private class TipsScaleAniInfo
+	{
+		public float m_startScale;
+
+		public float m_endScale;
+
+		public AnimationCurve m_curve;
+
+		public float m_lifeTime;
+
+		public float m_startTime;
+	}
+
+	private class TipsMoveAniInfo
+	{
+		public Vector3 m_startOffset;
+
+		public Vector3 m_endOffset;
+
+		public AnimationCurve m_curve;
+
+		public float m_lifeTime;
+
+		public float m_startTime;
+	}
+
+	public GameObject m_showObj;
+
+	public UILabel m_showText;
+
+	private bool m_running;
+
+	private float m_startTime;
+
+	private float m_lifeTime;
+
+	private GameObject m_followObj;
+
+	private TipsScaleAniInfo m_scaleInfo;
+
+	private TipsMoveAniInfo m_moveInfo;
+
+	private Action<BattleTip> m_onFinish;
+
+	private Vector3 m_baseOffset;
+
+	protected override void OnInitialize()
+	{
+		base.OnInitialize();
+		m_showObj = UnityHelper.Find(base.gameObject, "$showObj");
+		m_showText = UnityHelper.Find(base.gameObject, "$showText").GetComponent<UILabel>();
+		m_showText.text = string.Empty;
+	}
+
+	public void EnableBattleTip(GameObject followObj, Vector3 baseOffset, BattleTipType type, string showTxt, float lifetime, Action<BattleTip> onFinish)
+	{
+		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
+		m_running = true;
+		m_followObj = followObj;
+		m_baseOffset = baseOffset;
+		m_showText.text = showTxt;
+		m_startTime = Time.realtimeSinceStartup;
+		m_onFinish = onFinish;
+		m_lifeTime = GetLifeTime(type) + lifetime;
+		m_showText.effectStyle = GetTextEffectStyle(type);
+		m_showText.effectColor = GetTextEffectColor(type);
+		m_showText.effectDistance = GetTextEffectDistance(type);
+		m_showText.color = GetTextColor(type);
+		m_showText.fontSize = GetTextSize(type);
+		StartScaleAnim(GetScaleAni(type, lifetime));
+		StartMoveAniInfo(GetMoveAni(type, lifetime));
+	}
+
+	private void Update()
+	{
+		if (m_running)
+		{
+			RefreshUIPosByTarget();
+			UpdateScaleAnim();
+			UpdateMoveAnim();
+			if (Time.realtimeSinceStartup - m_startTime >= m_lifeTime)
+			{
+				m_onFinish?.Invoke(this);
+				m_running = false;
+			}
+		}
+	}
+
+	private void StartScaleAnim(TipsScaleAniInfo aniInfo)
+	{
+		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
+		m_showObj.transform.localScale = aniInfo.m_startScale * Vector3.one;
+		m_scaleInfo = aniInfo;
+		m_scaleInfo.m_startTime = Time.realtimeSinceStartup;
+	}
+
+	private void StartMoveAniInfo(TipsMoveAniInfo aniInfo)
+	{
+		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+		m_showObj.transform.localPosition = aniInfo.m_startOffset;
+		m_moveInfo = aniInfo;
+		m_moveInfo.m_startTime = Time.realtimeSinceStartup;
+	}
+
+	public void SetAllWidgetDepth(int depth)
+	{
+	}
+
+	private void RefreshUIPosByTarget()
+	{
+		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
+		if (!((Object)(object)m_followObj == (Object)null) && !((Object)(object)Camera.main == (Object)null) && !((Object)(object)FormManager.Instance.GetUiCamera() == (Object)null))
+		{
+			Vector3 val = Camera.main.WorldToViewportPoint(m_followObj.transform.position);
+			Vector3 position = FormManager.Instance.GetUiCamera().ViewportToWorldPoint(val);
+			base.transform.position = position;
+			_ = base.transform.localPosition;
+			Transform obj = base.transform;
+			obj.localPosition += m_baseOffset + new Vector3(0f, 150f, 0f);
+		}
+	}
+
+	private void UpdateScaleAnim()
+	{
+		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
+		if (m_scaleInfo != null && m_scaleInfo.m_curve != null)
+		{
+			float num = Math.Min(Time.realtimeSinceStartup - m_scaleInfo.m_startTime, m_scaleInfo.m_lifeTime);
+			m_showObj.transform.localScale = (m_scaleInfo.m_startScale + m_scaleInfo.m_curve.Evaluate(num / m_scaleInfo.m_lifeTime) * (m_scaleInfo.m_endScale - m_scaleInfo.m_startScale)) * Vector3.one;
+		}
+	}
+
+	private void UpdateMoveAnim()
+	{
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0086: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008b: Unknown result type (might be due to invalid IL or missing references)
+		if (m_moveInfo != null && m_moveInfo.m_curve != null)
+		{
+			float num = Math.Min(Time.realtimeSinceStartup - m_moveInfo.m_startTime, m_moveInfo.m_lifeTime);
+			m_showObj.transform.localPosition = m_moveInfo.m_startOffset + m_moveInfo.m_curve.Evaluate(num / m_moveInfo.m_lifeTime) * (m_moveInfo.m_endOffset - m_moveInfo.m_startOffset);
+		}
+	}
+
+	private static float GetLifeTime(BattleTipType type)
+	{
+		return 0.5f;
+	}
+
+	private static UILabel.Effect GetTextEffectStyle(BattleTipType type)
+	{
+		return UILabel.Effect.Outline;
+	}
+
+	private static Color GetTextEffectColor(BattleTipType type)
+	{
+		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		if ((uint)(type - 5) <= 1u)
+		{
+			return Color.white;
+		}
+		return Color.black;
+	}
+
+	private static Vector2 GetTextEffectDistance(BattleTipType type)
+	{
+		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
+		return Vector2.one * 2f;
+	}
+
+	private static Color GetTextColor(BattleTipType type)
+	{
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+		return (Color)(type switch
+		{
+			BattleTipType.Dodge => Color.black, 
+			BattleTipType.PlayerDodge => Color.red, 
+			BattleTipType.BeAttack => Color.red, 
+			_ => Color.white, 
+		});
+	}
+
+	private static int GetTextSize(BattleTipType type)
+	{
+		if ((uint)(type - 5) <= 1u)
+		{
+			return 43;
+		}
+		return 48;
+	}
+
+	private static TipsScaleAniInfo GetScaleAni(BattleTipType type, float lifetime = 0f)
+	{
+		return new TipsScaleAniInfo
+		{
+			m_startScale = 1f,
+			m_endScale = 1f,
+			m_lifeTime = 1f + lifetime,
+			m_curve = null
+		};
+	}
+
+	private static TipsMoveAniInfo GetMoveAni(BattleTipType type, float lifetime = 0f)
+	{
+		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00df: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		switch (type)
+		{
+		case BattleTipType.PlayerDodge:
+		case BattleTipType.Dodge:
+			return new TipsMoveAniInfo
+			{
+				m_startOffset = new Vector3(-20f, 0f, 0f),
+				m_endOffset = new Vector3(-20f, 100f, 0f),
+				m_lifeTime = 0.1f + lifetime,
+				m_curve = AnimationCurve.Linear(0f, 0f, 1f, 1f)
+			};
+		case BattleTipType.BeAttack:
+			return new TipsMoveAniInfo
+			{
+				m_startOffset = new Vector3(0f, 0f, 0f),
+				m_endOffset = new Vector3(0f, 100f, 0f),
+				m_lifeTime = 0.1f + lifetime,
+				m_curve = AnimationCurve.Linear(0f, 0f, 1f, 1f)
+			};
+		default:
+			return new TipsMoveAniInfo
+			{
+				m_startOffset = Vector3.zero,
+				m_endOffset = new Vector3(0f, 100f, 0f),
+				m_lifeTime = 0.25f + lifetime,
+				m_curve = AnimationCurve.Linear(0f, 0f, 1f, 1f)
+			};
+		}
+	}
+}
