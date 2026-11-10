@@ -228,7 +228,7 @@ public partial class ConfiguredWorldMapView : Control
         _location = Ui.Label("", compact?16:18); _location.SizeFlagsHorizontal = SizeFlags.ExpandFill; _location.ClipText = true; _location.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis; header.AddChild(_location);
         long generation = _state.ViewGeneration;
         actions.AddChild(Ui.Button("当前位置", () => { if (!Current(generation)) return; Select(_state.CurrentMapId); }));
-        actions.AddChild(Ui.Button("刷新", () => { if (!Current(generation)) return; _currentMapContext=null; _state.SetCatalog(catalog); BuildWindow(); }));
+        actions.AddChild(Ui.Button("刷新", () => { if (!Current(generation)) return; _currentMapContext=null; PreserveExplicitLocalDrafts(generation,catalog); _state.SetCatalog(catalog); BuildWindow(); }));
         var close = Ui.Button("关闭 ×", () => { if (Current(generation)) Close(); }); close.Name = "WorldMapClose"; actions.AddChild(close);
         if(_currentMapContext is not null&&(!_detail||_state.SelectedMapId!=_state.CurrentMapId))
         {
@@ -398,10 +398,7 @@ public partial class ConfiguredWorldMapView : Control
             var sort=Ui.Button("按当前位置就近排列入口",()=>
             {
                 if(!Current(generation)||selected.Id!=_state.CurrentMapId||_state.X is not double x||_state.Z is not double z||!double.IsFinite(x)||!double.IsFinite(z))return;
-                // Sorting portals must not discard a newer native entity-query draft.
-                if(_npcSearch is{} input&&GodotObject.IsInstanceValid(input)&&input.IsInsideTree()&&
-                    input.IsVisibleInTree()&&input.Text!=_npcQuery)
-                { _npcQuery=input.Text;_npcPage=0; }
+                PreserveExplicitLocalDrafts(generation,catalog);
                 _portalNearOrigin=(selected.Id,_state.OwnerEpoch,x,z);_state.RefreshView();BuildWindow();
             });
             sort.Name="WorldMapSortNearbyPortals";
@@ -642,18 +639,10 @@ public partial class ConfiguredWorldMapView : Control
     }
     // NEW: explicit zoom keeps the visible image center and validated static
     // outline. No locate, movement, or travel request is issued.
-    private void RebuildLocalZoom()
+    private void RebuildLocalZoom(long generation,WorldMapCatalog? catalog)
     {
-        // Native typing can precede its deferred TextChanged signal.
-        if(_npcSearch is{} input)_npcQuery=input.Text;
-        // Preserve only this live owner/map's editable draft, not a movement target.
-        if(IsOpen&&_detail&&_state.SelectedMapId==_state.CurrentMapId&&
-            _coordinateDraftMap==_state.CurrentMapId&&_coordinateDraftEpoch==_state.OwnerEpoch&&
-            _coordinateX is{} x&&_coordinateZ is{} z&&
-            GodotObject.IsInstanceValid(x)&&GodotObject.IsInstanceValid(z)&&
-            x.IsInsideTree()&&z.IsInsideTree()&&x.IsVisibleInTree()&&z.IsVisibleInTree())
-        { _coordinateXDraft=x.Text;_coordinateZDraft=z.Text; }
-        var point=_detailEntityPointRatio;long generation=_state.ViewGeneration;
+        PreserveExplicitLocalDrafts(generation,catalog);
+        var point=_detailEntityPointRatio;
         WorldMapLocalScrollTarget? center=null;
         if(_detailImageScroll is{} old&&GodotObject.IsInstanceValid(old)&&old.IsInsideTree()&&
             WorldMapLocalZoom.TryViewportCenter(_detailImageSize.X,_detailImageSize.Y,
@@ -685,18 +674,18 @@ public partial class ConfiguredWorldMapView : Control
             _content.AddChild(Ui.Wrap($"当前资源集未匹配区域地图图片或坐标校准（配置{selected.Id}）。下方连接与实体列表仅供配置参考。", 16, Ui.Muted)); return;
         }
         if (!WorldMapLocalZoom.TryLayout(projection, 560, DetailImageHeight, _localZoomStep, out var layout)) return;
-        long generation = _state.ViewGeneration;
+        long generation = _state.ViewGeneration;var catalog=_state.Catalog;
         Container zoomBar;
         if(CompactLayout){zoomBar=new HFlowContainer();_content.AddChild(zoomBar);}
         else zoomBar=Ui.Row(_content);
-        var zoomOut = Ui.Button("−", () => { if (!Current(generation)) return; _localZoomStep = WorldMapLocalZoom.Shift(_localZoomStep, -1); RebuildLocalZoom(); });
+        var zoomOut = Ui.Button("−", () => { if (!Current(generation)) return; _localZoomStep = WorldMapLocalZoom.Shift(_localZoomStep, -1); RebuildLocalZoom(generation,catalog); });
         zoomOut.Name = "WorldMapLocalZoomOut"; zoomOut.Disabled = _localZoomStep <= 0; zoomBar.AddChild(zoomOut);
         var zoomLabel = Ui.Label($"底图 {100 + _localZoomStep * 10}%", 16, Ui.Muted);
         zoomLabel.TooltipText = "NEW：相对适配尺寸放大，尽量保留当前视野中心；边缘按底图范围收拢。保留原图逻辑比例和坐标。重新选择地图或打开窗口恢复适配；不改变移动或传送规则。";
         zoomBar.AddChild(zoomLabel);
-        var zoomIn = Ui.Button("＋", () => { if (!Current(generation)) return; _localZoomStep = WorldMapLocalZoom.Shift(_localZoomStep, 1); RebuildLocalZoom(); });
+        var zoomIn = Ui.Button("＋", () => { if (!Current(generation)) return; _localZoomStep = WorldMapLocalZoom.Shift(_localZoomStep, 1); RebuildLocalZoom(generation,catalog); });
         zoomIn.Name = "WorldMapLocalZoomIn"; zoomIn.Disabled = _localZoomStep >= WorldMapLocalZoom.MaxStep; zoomBar.AddChild(zoomIn);
-        var fit = Ui.Button("适配", () => { if (!Current(generation)) return; _localZoomStep = 0; RebuildLocalZoom(); });
+        var fit = Ui.Button("适配", () => { if (!Current(generation)) return; _localZoomStep = 0; RebuildLocalZoom(generation,catalog); });
         fit.Name = "WorldMapLocalZoomFit"; fit.Disabled = _localZoomStep == 0; zoomBar.AddChild(fit);
         // Bound the image viewport; enlarged canvas dimensions must not become
         // the detail body's minimum dimensions. Lists remain outside this viewport.

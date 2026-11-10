@@ -1,0 +1,424 @@
+{
+  "step": "442",
+  "headAtPreview": "7d6b907ad2ccd9032bf923d7d7ce7efd5692eee3",
+  "dependsOn": "113",
+  "viewBefore": "fcf1e926b93836f7cd2b74f45581c847d24c9260733c06738145d99962ceeb4d",
+  "viewAfter": "666a815e86ecb8355e04f7c9a65881cfd740c5972ec2bd25c7f109fa571dbcae",
+  "patch": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/candidate.patch",
+  "patchSha256": "a2928025a37d0d68f88ed30b948986c4a59dcdfee88128eaf99090edb065f970",
+  "operation": "Exact patch only after beforeSHA; then whitelist text mappings, no other git paths; coordinator only",
+  "excludes": [
+    "229",
+    "ordinary-self-minimap44",
+    "NpcMarkerLayer new preparation"
+  ],
+  "entriesWithoutThisPlan": [
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/receipt.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/receipt.json",
+      "sha256": "fbe87585abde4ccd94f2f0c4a47e6d71955dfa2f14d0fb44da45ce55629d9447"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/fixed01.log.result.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/fixed01.log.result.json",
+      "sha256": "ca1e55c173adffa9fec123a87867b3d4e289877d6dd78fa7a9b7cd151c533677"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/PLAN.md",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/PLAN.md",
+      "sha256": "15316f24f3974a7a87e03865ac0f0a0419c895c02e0718b06f7ee1982b329501"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/Probe.cs",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/Probe.cs",
+      "sha256": "ebc7c6c887df2fedf42086526a5d65cffb7b53cf02e0d30a257d79e7fb01cca1"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/fixed01.started",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/fixed01.started",
+      "sha256": "c9b4cf8912f4a26046fb9860bf820f7e7af2ae94e23a19820113ab4f2247d322"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/first-01.disk.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/first-01.disk.json",
+      "sha256": "32f5fdb5edb2f9bb093953014e8fa8fa0db8c8b723d3bd275fa68fc6f4eddcf1"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/input-pins.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/input-pins.json",
+      "sha256": "cf357a105a8e9c57f6caf67b34fc613bdbd7b984209d1493f29895c9598a81bf"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/first-01.started",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/first-01.started",
+      "sha256": "c9b4cf8912f4a26046fb9860bf820f7e7af2ae94e23a19820113ab4f2247d322"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/candidate-input-pins.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/candidate-input-pins.json",
+      "sha256": "91be3dff70a98eafcac50316c8e23f52624babe46306cf9994428dda1237fd90"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/candidate.patch",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/candidate.patch",
+      "sha256": "a2928025a37d0d68f88ed30b948986c4a59dcdfee88128eaf99090edb065f970"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/project.godot",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/project.godot",
+      "sha256": "a1fa281f17131d2da8292a7ff3f8f1beb9cff501176b963f4e4efd2c7a6824ca"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/first-01.log.result.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/first-01.log.result.json",
+      "sha256": "aca09a0f5d6c2bbccc4c37d607b3527813c3ffae0bd08cb44507c2433682611c"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/PASS.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/PASS.json",
+      "sha256": "2adcf523b13f0f7d140954af84fd3cc06e2774297fc1c6ad484030d47d1f109c"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/prepare.py",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/prepare.py",
+      "sha256": "45fd7e0fef4df7ede478a189155656e543e85f83dafa31e59e077190fcb3506c"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/WorldMapExplicitDraftRebuildNative.csproj",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/WorldMapExplicitDraftRebuildNative.csproj",
+      "sha256": "ff58a43ad8e11e22d560bd7c934f94b6d2d2557837c5f021bb5c9530b9b3db8a"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/source-pins.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/source-pins.json",
+      "sha256": "1820aa4a835be6f608afeaffa4059ca9078024b3425d1731cf6c60c23ceb9300"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/docs/world-map-ui/explicit-draft-rebuild-20261110/historical-logs/fixed01.log.txt",
+      "destination": "docs/world-map-ui/explicit-draft-rebuild-20261110/historical-logs/fixed01.log.txt",
+      "sha256": "c894a98d12a1abb5cdb53664b5779af7850b45cfaa9278e2dc5ba0467f4d1cfe"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/docs/world-map-ui/explicit-draft-rebuild-20261110/historical-logs/first-01.log.txt",
+      "destination": "docs/world-map-ui/explicit-draft-rebuild-20261110/historical-logs/first-01.log.txt",
+      "sha256": "63cf19c23a928a601c1f5948be4a6ff0274aa0094de9ef6fc66b297432c0a2d4"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/Probe.tscn",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/Probe.tscn",
+      "sha256": "1699a74ac6e216f6aa1b4faf9944639aad0a2265cdcb22e08308bb8e73dd839e"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/candidate.receipt.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/candidate.receipt.json",
+      "sha256": "230fd390390fa7b1bb74953486fe45c0e1f3a171e647f168b1bbe011e24f386c"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/run.sh",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/run.sh",
+      "sha256": "affa048541293754adbb07dadccf0ec6e311c1f20970f7ae0d2143161b91c9a1"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/fixed01.disk.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/fixed01.disk.json",
+      "sha256": "308cb4dcc4daacc4c4ed723c5c90a09e65776a2648cb3bcf55566edadd44e29c"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/observation.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/observation.json",
+      "sha256": "4d6edb4b53ddb934323b1eb50a269102417907066b8c2ba221ae36ed9d65b6b9"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/first-01-preserved/receipt.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/first-01-preserved/receipt.json",
+      "sha256": "fbe87585abde4ccd94f2f0c4a47e6d71955dfa2f14d0fb44da45ce55629d9447"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/first-01-preserved/PLAN.md",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/first-01-preserved/PLAN.md",
+      "sha256": "15316f24f3974a7a87e03865ac0f0a0419c895c02e0718b06f7ee1982b329501"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/first-01-preserved/Probe.cs",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/first-01-preserved/Probe.cs",
+      "sha256": "654fb50177cd6ee0fe2e5f6db201fec6a2a1cc884577516568b797c5367573bb"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/first-01-preserved/first-01.disk.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/first-01-preserved/first-01.disk.json",
+      "sha256": "32f5fdb5edb2f9bb093953014e8fa8fa0db8c8b723d3bd275fa68fc6f4eddcf1"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/first-01-preserved/input-pins.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/first-01-preserved/input-pins.json",
+      "sha256": "cf357a105a8e9c57f6caf67b34fc613bdbd7b984209d1493f29895c9598a81bf"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/first-01-preserved/first-01.started",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/first-01-preserved/first-01.started",
+      "sha256": "c9b4cf8912f4a26046fb9860bf820f7e7af2ae94e23a19820113ab4f2247d322"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/first-01-preserved/project.godot",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/first-01-preserved/project.godot",
+      "sha256": "a1fa281f17131d2da8292a7ff3f8f1beb9cff501176b963f4e4efd2c7a6824ca"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/first-01-preserved/first-01.log.result.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/first-01-preserved/first-01.log.result.json",
+      "sha256": "aca09a0f5d6c2bbccc4c37d607b3527813c3ffae0bd08cb44507c2433682611c"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/first-01-preserved/prepare.py",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/first-01-preserved/prepare.py",
+      "sha256": "8ca2557ffd9f5648989d156f265782262ef5a7faa9d44a3826bc7a22dfc022b6"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/first-01-preserved/WorldMapExplicitDraftRebuildNative.csproj",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/first-01-preserved/WorldMapExplicitDraftRebuildNative.csproj",
+      "sha256": "a23159eaeab4951a6b60a8c20af8aeb54a3cb67c0ae0f9c555fe5d3cda22bee3"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/first-01-preserved/source-pins.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/first-01-preserved/source-pins.json",
+      "sha256": "c640ee67bc2c26a2cc4fad22351a7bdc92e92c4ff7f7135c64ae2e1fe9caae86"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/docs/world-map-ui/explicit-draft-rebuild-20261110/historical-logs/first-01-preserved/first-01.log.txt",
+      "destination": "docs/world-map-ui/explicit-draft-rebuild-20261110/historical-logs/first-01-preserved/first-01.log.txt",
+      "sha256": "63cf19c23a928a601c1f5948be4a6ff0274aa0094de9ef6fc66b297432c0a2d4"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/first-01-preserved/Probe.tscn",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/first-01-preserved/Probe.tscn",
+      "sha256": "1699a74ac6e216f6aa1b4faf9944639aad0a2265cdcb22e08308bb8e73dd839e"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/first-01-preserved/run.sh",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/first-01-preserved/run.sh",
+      "sha256": "affa048541293754adbb07dadccf0ec6e311c1f20970f7ae0d2143161b91c9a1"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/first-01-preserved/preserved-manifest.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/first-01-preserved/preserved-manifest.json",
+      "sha256": "bf37616c8ed8f6cf1532013cbff5e0b613d1c621ca4b29e25b49a5b5811ceaac"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/first-01-preserved/observation.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/first-01-preserved/observation.json",
+      "sha256": "374bdf8493b45dc8cbe52ea4cdcb20b431f3bed931e490a79a7a899e70c5e724"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/receipt.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/receipt.json",
+      "sha256": "fbe87585abde4ccd94f2f0c4a47e6d71955dfa2f14d0fb44da45ce55629d9447"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/fixed01.log.result.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/fixed01.log.result.json",
+      "sha256": "ca1e55c173adffa9fec123a87867b3d4e289877d6dd78fa7a9b7cd151c533677"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/PLAN.md",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/PLAN.md",
+      "sha256": "15316f24f3974a7a87e03865ac0f0a0419c895c02e0718b06f7ee1982b329501"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/Probe.cs",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/Probe.cs",
+      "sha256": "ebc7c6c887df2fedf42086526a5d65cffb7b53cf02e0d30a257d79e7fb01cca1"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/fixed01.started",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/fixed01.started",
+      "sha256": "c9b4cf8912f4a26046fb9860bf820f7e7af2ae94e23a19820113ab4f2247d322"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/first-01.disk.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/first-01.disk.json",
+      "sha256": "32f5fdb5edb2f9bb093953014e8fa8fa0db8c8b723d3bd275fa68fc6f4eddcf1"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/input-pins.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/input-pins.json",
+      "sha256": "cf357a105a8e9c57f6caf67b34fc613bdbd7b984209d1493f29895c9598a81bf"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/first-01.started",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/first-01.started",
+      "sha256": "c9b4cf8912f4a26046fb9860bf820f7e7af2ae94e23a19820113ab4f2247d322"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/candidate-input-pins.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/candidate-input-pins.json",
+      "sha256": "91be3dff70a98eafcac50316c8e23f52624babe46306cf9994428dda1237fd90"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/candidate.patch",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/candidate.patch",
+      "sha256": "a2928025a37d0d68f88ed30b948986c4a59dcdfee88128eaf99090edb065f970"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/project.godot",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/project.godot",
+      "sha256": "a1fa281f17131d2da8292a7ff3f8f1beb9cff501176b963f4e4efd2c7a6824ca"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/first-01.log.result.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/first-01.log.result.json",
+      "sha256": "aca09a0f5d6c2bbccc4c37d607b3527813c3ffae0bd08cb44507c2433682611c"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/PASS.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/PASS.json",
+      "sha256": "2adcf523b13f0f7d140954af84fd3cc06e2774297fc1c6ad484030d47d1f109c"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/prepare.py",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/prepare.py",
+      "sha256": "45fd7e0fef4df7ede478a189155656e543e85f83dafa31e59e077190fcb3506c"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/WorldMapExplicitDraftRebuildNative.csproj",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/WorldMapExplicitDraftRebuildNative.csproj",
+      "sha256": "ff58a43ad8e11e22d560bd7c934f94b6d2d2557837c5f021bb5c9530b9b3db8a"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/source-pins.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/source-pins.json",
+      "sha256": "1820aa4a835be6f608afeaffa4059ca9078024b3425d1731cf6c60c23ceb9300"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/docs/world-map-ui/explicit-draft-rebuild-20261110/historical-logs/fixed01-preserved/fixed01.log.txt",
+      "destination": "docs/world-map-ui/explicit-draft-rebuild-20261110/historical-logs/fixed01-preserved/fixed01.log.txt",
+      "sha256": "c894a98d12a1abb5cdb53664b5779af7850b45cfaa9278e2dc5ba0467f4d1cfe"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/docs/world-map-ui/explicit-draft-rebuild-20261110/historical-logs/fixed01-preserved/first-01.log.txt",
+      "destination": "docs/world-map-ui/explicit-draft-rebuild-20261110/historical-logs/fixed01-preserved/first-01.log.txt",
+      "sha256": "63cf19c23a928a601c1f5948be4a6ff0274aa0094de9ef6fc66b297432c0a2d4"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/Probe.tscn",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/Probe.tscn",
+      "sha256": "1699a74ac6e216f6aa1b4faf9944639aad0a2265cdcb22e08308bb8e73dd839e"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/candidate.receipt.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/candidate.receipt.json",
+      "sha256": "230fd390390fa7b1bb74953486fe45c0e1f3a171e647f168b1bbe011e24f386c"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/run.sh",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/run.sh",
+      "sha256": "affa048541293754adbb07dadccf0ec6e311c1f20970f7ae0d2143161b91c9a1"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/fixed01.disk.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/fixed01.disk.json",
+      "sha256": "308cb4dcc4daacc4c4ed723c5c90a09e65776a2648cb3bcf55566edadd44e29c"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/preserved-manifest.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/preserved-manifest.json",
+      "sha256": "b5f3b8ec8abbdb6afec83e77242c4483799277520cd2dcf5816cd74ebb1b60b5"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/observation.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/fixed01-preserved/observation.json",
+      "sha256": "4d6edb4b53ddb934323b1eb50a269102417907066b8c2ba221ae36ed9d65b6b9"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/pre-explicit-catalog-gate/candidate-input-pins.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/pre-explicit-catalog-gate/candidate-input-pins.json",
+      "sha256": "9817e32feb1739eb3352ff7dd6524982f951d13c4252e06875980d1f21f7cbc7"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/pre-explicit-catalog-gate/candidate.patch",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/pre-explicit-catalog-gate/candidate.patch",
+      "sha256": "1701a9c41fb9e96ca62fdd670da80ce1deea8c4bfe7f25fdbe6af63a701271da"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/pre-explicit-catalog-gate/ConfiguredWorldMapView.cs",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/pre-explicit-catalog-gate/ConfiguredWorldMapView.cs",
+      "sha256": "2c8f0be10e7422704467d21b51d47df8df4a509d00ecb2fa5a094e329752cf2f"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/pre-explicit-catalog-gate/source-pins.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/pre-explicit-catalog-gate/source-pins.json",
+      "sha256": "2cdb6165794d682b58147a7519f44b7af8a75364bbafcf85336b3d25e5c7223f"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/pre-explicit-catalog-gate/ConfiguredWorldMapView.ExplicitDrafts.cs",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/pre-explicit-catalog-gate/ConfiguredWorldMapView.ExplicitDrafts.cs",
+      "sha256": "56246042b96bc6b887da2dae92b813ae136e8a9a8ca09b41b61642a81cb8826d"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/pre-sort-action-observation/Probe.cs",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/pre-sort-action-observation/Probe.cs",
+      "sha256": "535650ec6509e991244073d01f53650414d2a7730d5e82a46b16dc08cc5bf7c1"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/pre-sort-action-observation/candidate-input-pins.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/pre-sort-action-observation/candidate-input-pins.json",
+      "sha256": "911f7062b7bf229f03f112185b718bb15c5392c52cc5fdf257e815132df40d59"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/pre-sort-action-observation/source-pins.json",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/pre-sort-action-observation/source-pins.json",
+      "sha256": "a59325d075d415adefa42eedc93ca91a2cfcbca01e6e3930d61dadc5d1aaa7b4"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/source-basis/ConfiguredWorldMapView.cs",
+      "destination": "tests/WorldMapExplicitDraftRebuildNative/source-basis/ConfiguredWorldMapView.cs",
+      "sha256": "fcf1e926b93836f7cd2b74f45581c847d24c9260733c06738145d99962ceeb4d"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/docs/world-map-ui/explicit-draft-rebuild-20261110/map-explicit-draft-rebuild-owner-run-20261110.py",
+      "destination": "docs/world-map-ui/explicit-draft-rebuild-20261110/map-explicit-draft-rebuild-owner-run-20261110.py",
+      "sha256": "7e5b2eecc5740908a5332ef017d045eb411263b5eb691ffe7fbd4c4c623fa109"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/docs/world-map-ui/explicit-draft-rebuild-20261110/map-explicit-draft-rebuild-fixed01-owner-run-20261110.py",
+      "destination": "docs/world-map-ui/explicit-draft-rebuild-20261110/map-explicit-draft-rebuild-fixed01-owner-run-20261110.py",
+      "sha256": "7d06f4880a103131ca6f7449ca3665077d05d2ddedc5e64c74b467984568c88a"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/docs/world-map-ui/explicit-draft-rebuild-20261110/production-pins.json",
+      "destination": "docs/world-map-ui/explicit-draft-rebuild-20261110/production-pins.json",
+      "sha256": "333063f6a44c13b7a1e809216b30e18d90a5851fbc940d3fad7ca58fa305f3bf"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/docs/world-map-ui/explicit-draft-rebuild-20261110/assembly-pins.json",
+      "destination": "docs/world-map-ui/explicit-draft-rebuild-20261110/assembly-pins.json",
+      "sha256": "7af15dc628c2ad4ab3ce44d6d7fe5bba3795710fdd3d8b2120767167d9429410"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/docs/world-map-ui/explicit-draft-rebuild-20261110/integration.patch",
+      "destination": "docs/world-map-ui/explicit-draft-rebuild-20261110/integration.patch",
+      "sha256": "a2928025a37d0d68f88ed30b948986c4a59dcdfee88128eaf99090edb065f970"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/docs/world-map-ui/explicit-draft-rebuild-20261110/RESULTS.md",
+      "destination": "docs/world-map-ui/explicit-draft-rebuild-20261110/RESULTS.md",
+      "sha256": "346b30d8957da5ffbd84cd660f990cb467e8fa8c31bdd34923ad0c07d62098dd"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/overrides/ConfiguredWorldMapView.cs",
+      "destination": "client/UI/ConfiguredWorldMapView.cs",
+      "sha256": "666a815e86ecb8355e04f7c9a65881cfd740c5972ec2bd25c7f109fa571dbcae",
+      "production": true
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapExplicitDraftRebuildNative/overrides/ConfiguredWorldMapView.ExplicitDrafts.cs",
+      "destination": "client/UI/ConfiguredWorldMapView.ExplicitDrafts.cs",
+      "sha256": "25fdb035b8c1dfdd0af53f8a4cf8c13908114594676fa2927c49f26c1c5c9195",
+      "production": true
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/docs/world-map-ui/explicit-draft-rebuild-20261110/publish-whitelist.json",
+      "destination": "docs/world-map-ui/explicit-draft-rebuild-20261110/publish-whitelist.json",
+      "sha256": "9a3101ed5bb82a38354e2a4499f83824b2ea380df389d650c6cd9008dd0c4aa8"
+    }
+  ]
+}
