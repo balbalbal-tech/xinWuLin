@@ -73,8 +73,9 @@ public partial class NewRecordedQuestJournalView:Control
      var row=source.CloneSubtree(template!,grid!);row.Position=template!.Position+new Vector2(0,rows.Count*52);row.Show();rows.Add(row);
      if(SourcePrefabView.ChildNamed(row,"$SelectOnObj") is{} marker)selectionMarkers.Add((item.QuestId,marker));
      var text=SourcePrefabView.ChildComponent<Label>(row,"$name")??throw new InvalidDataException("journal_source_row_label");text.SetMeta("unity_fixed_layout",true);
-     string state=NewRecordedQuestJournalPresentation.CategoryLabel(item.Category);
-     SourcePrefabView.SetSourceText(text,$"[{state}] {title(item.QuestId)}");text.TooltipText=$"记录状态：{state} · {title(item.QuestId)}\n仅上次确认的记录，不表示当前可提交或已获执行权限。";
+     string state=NewRecordedQuestJournalPresentation.CategoryLabel(item.Category),progress=item.Progress<0?"未知":$"{item.Progress}/{item.TargetCount}";
+     string rowState=item.Category is "Accepted" or "AwaitingSubmit"?$"{state} {progress}":state;
+     SourcePrefabView.SetSourceText(text,$"[{rowState}] {title(item.QuestId)}");text.TooltipText=$"记录状态：{state} · {title(item.QuestId)}\n上次确认进度：{progress}\n仅上次确认的记录，不表示当前可提交或已获执行权限。";
      var buttons=SourcePrefabView.Descendants(row).OfType<Button>().ToArray();foreach(var b in buttons){b.Disabled=true;b.MouseFilter=MouseFilterEnum.Ignore;}
      var button=buttons.FirstOrDefault()??throw new InvalidDataException("journal_source_row_button");button.Name="SourceQuestJournalRow"+item.QuestId;button.Disabled=false;button.MouseFilter=MouseFilterEnum.Stop;button.FocusMode=FocusModeEnum.All;rowButtons.Add(button);
      var labelParent=(Control)text.GetParent();
