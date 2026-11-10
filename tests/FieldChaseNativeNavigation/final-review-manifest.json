@@ -1,0 +1,120 @@
+{
+  "status": "test-only supplement; first compile failed, fixed01 134 checks passed",
+  "production_files": [],
+  "checks": 134,
+  "map_prototype_cases": 12,
+  "unique_prototypes": 11,
+  "uncovered": 0,
+  "controller_sha256": "dbb79a96bd9d5044a48b0ac1cb377cde81688bef75008b9b1b195c21901be6db",
+  "text_files": [
+    {
+      "path": "tests/FieldChaseNativeNavigation/Closure.cs",
+      "sha256": "647063719783796a0c5edf54d908186893ccaa45943881849fc360f57d43750d"
+    },
+    {
+      "path": "tests/FieldChaseNativeNavigation/FieldChaseNativeNavigation.csproj",
+      "sha256": "24ff068af7a23cb1ef198ff5e0040cb020bc9ef80aa4cfabcc2baf3bcf885602"
+    },
+    {
+      "path": "tests/FieldChaseNativeNavigation/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "tests/FieldChaseNativeNavigation/Probe.cs",
+      "sha256": "ed4296eb7620815e3f61ea486b5cd023ad172aee07aabae984fec70b5c945d72"
+    },
+    {
+      "path": "tests/FieldChaseNativeNavigation/Program.cs",
+      "sha256": "022f0e1e8fe33038025d28038fcd72fd6647b4428a84bc7d2e80f2959dbcdb33"
+    },
+    {
+      "path": "tests/FieldChaseNativeNavigation/README.md",
+      "sha256": "1208427d2e769ada380949a32de17aceeec5e17ced041bc92af85cd0fcd7bf97"
+    },
+    {
+      "path": "tests/FieldChaseNativeNavigation/SourceClosure.props",
+      "sha256": "4739b0f1744bdd763f778f3e18f917b23ac53b2a33e175214f5d0bc6db1b6053"
+    },
+    {
+      "path": "tests/FieldChaseNativeNavigation/first.disk.json",
+      "sha256": "4117370f9f13637e3f51abf517f7fb9c1b13a7b179eb09f7a990f5d9c2ca4fb8"
+    },
+    {
+      "path": "tests/FieldChaseNativeNavigation/first.log.result.json",
+      "sha256": "34cf0a55338f44ec0fb540e09e586aae75db88a5e2f5e5efc1ddac2469868748"
+    },
+    {
+      "path": "tests/FieldChaseNativeNavigation/first.log.txt",
+      "sha256": "0f00b796a771f7939336e68052cfc3058799ccdbba5fd29ceeba8997c50865d3"
+    },
+    {
+      "path": "tests/FieldChaseNativeNavigation/fixed01-change.json",
+      "sha256": "e65a662ae56f1f1f289cceba0d0c34be815469662773cd28a333bdc98df2ed03"
+    },
+    {
+      "path": "tests/FieldChaseNativeNavigation/fixed01.disk.json",
+      "sha256": "f4e089ea8abb2e7eaf8850f5c1b58894aba112d527373a1dbb5ab15c08921c18"
+    },
+    {
+      "path": "tests/FieldChaseNativeNavigation/fixed01.log.result.json",
+      "sha256": "ed3256ca05bada0b3a2788b8c080670d951d168fe0e04aa2643883a9e2786761"
+    },
+    {
+      "path": "tests/FieldChaseNativeNavigation/fixed01.log.txt",
+      "sha256": "98bd3f2468860a3b978c677102cd8c899d55a2f2541cf511b095a55269e089df"
+    },
+    {
+      "path": "tests/FieldChaseNativeNavigation/host-pins.json",
+      "sha256": "b6806146e68b10a36c59427c9c620733d40a88ee1224448ac8f5e5bb0ff8943d"
+    },
+    {
+      "path": "tests/FieldChaseNativeNavigation/native-case-evidence.json",
+      "sha256": "c131cdb1d8761520c7786fd99a87ebe3d7871e61dcafbcee8f46f44cbb31dcfb"
+    },
+    {
+      "path": "tests/FieldChaseNativeNavigation/owner_run.py",
+      "sha256": "b7b45f0cdd7a956d6feeb040b26794800f9283580e96aabd0e11fe0e2e8f97c0"
+    },
+    {
+      "path": "tests/FieldChaseNativeNavigation/result-review.md",
+      "sha256": "615137e75dc9f7d414228f92e31b929d64620a8fcca52f5e0a306136e5e930c3"
+    },
+    {
+      "path": "tests/FieldChaseNativeNavigation/retained-output-pins.json",
+      "sha256": "6120cfacf587252d51b6818522682dbd0b3576c18bc77d0cffb343d6da59f691"
+    },
+    {
+      "path": "tests/FieldChaseNativeNavigation/run.sh",
+      "sha256": "ef007e7ead501028fda057fce22fdc66d521aa4a0e7f4419ebd46c4243914398"
+    },
+    {
+      "path": "tests/FieldChaseNativeNavigation/source-pins.json",
+      "sha256": "308a6ba31cf477f26b4652941ad59b7c6ba49b488fe707f0b0778f7bbf8664df"
+    },
+    {
+      "path": "tests/FieldChaseNativeNavigation/test-pins.json",
+      "sha256": "c42c94f8682ee58702ca91ed32e5c85a938c4f865105257d7716f256db6a0cf9"
+    },
+    {
+      "path": "tests/FieldChaseNativeNavigation/verify_inputs.py",
+      "sha256": "2a1a964e9352b6d88981be22871056db4f937887ba2ccc6a8939eadae33763da"
+    },
+    {
+      "path": "tests/FieldChaseNativeNavigation/Candidates/NewMapScopedFieldAiController.cs",
+      "sha256": "dbb79a96bd9d5044a48b0ac1cb377cde81688bef75008b9b1b195c21901be6db"
+    },
+    {
+      "path": "tests/FieldChaseNativeNavigation/first-baseline/Probe.cs",
+      "sha256": "19b43ef160684698edc61d50abc196fdb186e02ac6c60ba9aa2500702cb5341b"
+    },
+    {
+      "path": "tests/FieldChaseNativeNavigation/first-baseline/test-pins.json",
+      "sha256": "cf93e6726d5733e4abbc86e1fee3b537312e32e49485beb21f88467ae47cfbba"
+    },
+    {
+      "path": "tests/FieldChaseNativeNavigation/first-baseline/source-pins.json",
+      "sha256": "308a6ba31cf477f26b4652941ad59b7c6ba49b488fe707f0b0778f7bbf8664df"
+    }
+  ],
+  "excluded": "PE/PDB/bin/obj/runtime journals and first failed artifacts retained locally; no source assets copied or published"
+}

@@ -1,0 +1,31 @@
+{
+  "reason": "first compile CS1503 at fixture QuestWorldPosition int map parameters; no runtime executed",
+  "changed_file": "tests/FieldChaseNativeNavigation/Probe.cs",
+  "before_sha256": "19b43ef160684698edc61d50abc196fdb186e02ac6c60ba9aa2500702cb5341b",
+  "after_sha256": "ed4296eb7620815e3f61ea486b5cd023ad172aee07aabae984fec70b5c945d72",
+  "change": "only two checked((int)map) casts in Probe fixture; map set remains9/39",
+  "production_candidate_sha256": "dbb79a96bd9d5044a48b0ac1cb377cde81688bef75008b9b1b195c21901be6db",
+  "first_evidence_sha256": {
+    "tests/FieldChaseNativeNavigation/first-baseline/Probe.cs": "19b43ef160684698edc61d50abc196fdb186e02ac6c60ba9aa2500702cb5341b",
+    "tests/FieldChaseNativeNavigation/first-baseline/test-pins.json": "cf93e6726d5733e4abbc86e1fee3b537312e32e49485beb21f88467ae47cfbba",
+    "tests/FieldChaseNativeNavigation/first-baseline/first.log.result.json": "34cf0a55338f44ec0fb540e09e586aae75db88a5e2f5e5efc1ddac2469868748",
+    "tests/FieldChaseNativeNavigation/first-baseline/source-pins.json": "308a6ba31cf477f26b4652941ad59b7c6ba49b488fe707f0b0778f7bbf8664df",
+    "tests/FieldChaseNativeNavigation/first-baseline/first.log": "0f00b796a771f7939336e68052cfc3058799ccdbba5fd29ceeba8997c50865d3",
+    "tests/FieldChaseNativeNavigation/first-baseline/first.disk.json": "4117370f9f13637e3f51abf517f7fb9c1b13a7b179eb09f7a990f5d9c2ca4fb8",
+    "tests/FieldChaseNativeNavigation/first-baseline/obj/project.assets.json": "356885feea9f14729df364b2fc502ba4ce13a331e9f8a2e3186fc7ee91647d1c",
+    "tests/FieldChaseNativeNavigation/first-baseline/obj/FieldChaseNativeNavigation.csproj.nuget.dgspec.json": "6707d1ef956080d7550f599e8892bfe738c3be5076199a945a0ed3ff822c0b03",
+    "tests/FieldChaseNativeNavigation/first-baseline/obj/project.nuget.cache": "2f56d6ac93f4ef7cf55192e6a1b45418404814e82a8f146d420d30d6160ffae7",
+    "tests/FieldChaseNativeNavigation/first-baseline/obj/FieldChaseNativeNavigation.csproj.nuget.g.props": "1073c6ed294e53c27a3b2f1c3a38bdf07b2f755ccae722b46e3927c006ab7daf",
+    "tests/FieldChaseNativeNavigation/first-baseline/obj/FieldChaseNativeNavigation.csproj.nuget.g.targets": "b14461e0cb1be3f77fcf9fe2fdd62889325ca92523d0f606980ed59eb5c4aa1c",
+    "tests/FieldChaseNativeNavigation/first-baseline/obj/Release/net8.0/FieldChaseNativeNavigation.AssemblyInfo.cs": "353cc2c56145f8021b9c047a078c8c2be1c14eacaeceed81b1c2251799541e19",
+    "tests/FieldChaseNativeNavigation/first-baseline/obj/Release/net8.0/FieldChaseNativeNavigation.csproj.AssemblyReference.cache": "be180cbeae6fbe6526e4ed8b9d6b541d8470d49c0501d4c3195036551628bbc1",
+    "tests/FieldChaseNativeNavigation/first-baseline/obj/Release/net8.0/FieldChaseNativeNavigation.csproj.FileListAbsolute.txt": "6197ba105d7deff3ed1228572fdc9e2d2b06f8a22f6d1e02162286dc977e1d6a",
+    "tests/FieldChaseNativeNavigation/first-baseline/obj/Release/net8.0/FieldChaseNativeNavigation.GeneratedMSBuildEditorConfig.editorconfig": "a17c16db92d3697499a76523ffe311117fdc5aa802e80b18be0ac3848851221d",
+    "tests/FieldChaseNativeNavigation/first-baseline/obj/Release/net8.0/FieldChaseNativeNavigation.AssemblyInfoInputs.cache": "f606a6dc7e4fed28ed44064726cae9a3c7791d08b7be7116672b958348afae75",
+    "tests/FieldChaseNativeNavigation/first-baseline/obj/Release/net8.0/FieldChaseNativeNavigation.assets.cache": "7315128f1cc6e7f6e149174365a6e3f91c352adf7e897c7c55acd22ddf450fd1",
+    "tests/FieldChaseNativeNavigation/first-baseline/obj/Release/net8.0/FieldChaseNativeNavigation.sourcelink.json": "d9b5b30946fb30045587dfe4deb9a2d6d7109aa0bd55c9e747c65bc1b8ebf2aa",
+    "tests/FieldChaseNativeNavigation/first-baseline/obj/Release/net8.0/FieldChaseNativeNavigation.GlobalUsings.g.cs": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+    "tests/FieldChaseNativeNavigation/first-baseline/obj/Release/net8.0/FieldChaseNativeNavigation.csproj.CoreCompileInputs.cache": "c5033e03be6e110e8f0e9b4131f6ffdd92180c95b523927bc611e66b160a0203",
+    "tests/FieldChaseNativeNavigation/first-baseline/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198"
+  }
+}
