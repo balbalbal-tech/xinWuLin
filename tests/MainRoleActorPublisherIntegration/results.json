@@ -1,0 +1,38 @@
+{
+  "status": "normal02_passed_after_same_target_fixture_correction",
+  "checks": 93,
+  "normal01_passed_prefix_checks": 51,
+  "normal01_failure": "asset_symlink_refused on character manifest, not resource limit",
+  "normal02_existing_85_assertions_preserved": true,
+  "new_actor_assertions": 8,
+  "compile_sources": 354,
+  "actor_partials": 47,
+  "root_partials": 7,
+  "equipment_gate_sha256": "18650ed2d16b0c7a83e258c751e9653dd9c6079c6cd1f9e7e843e63ff3eb8871",
+  "guard": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 38.35,
+    "peak_group_rss_kib": 705488,
+    "peak_process_rss_kib": 703560,
+    "command": [
+      "bash",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/role-actor-publisher-test-20261109/run.sh",
+      "normal",
+      "normal-02"
+    ]
+  },
+  "postrun_input_hashes_matched": 469,
+  "pdb_explicit_sources_matched": 354,
+  "runtime_dll_sha256": "ee5a03caf6735cf2eb4ded3e2c5f5525dd650c69b249b081e45a4efbc243117a",
+  "runtime_pdb_sha256": "40da75c1edcf78479a83acc46d925d03a37e18e6082e1e41b007e7be1b927053",
+  "normal01_preserved_regular_bytes": 7008256,
+  "corrected_character_regular_bytes": 2277376,
+  "runtime_final_cumulative_regular_bytes": 26910720,
+  "runtime_free_after": 11241529344,
+  "shared_runtime_lock_available_after": true,
+  "production_publisher_applied": false,
+  "original_character_manifest_bytes": 1668151,
+  "model_resource_bytes": 600327,
+  "preserved_failed_attempt_path": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/role-actor-publisher-test-20261109/normal-01-preserved"
+}

@@ -37,6 +37,9 @@ internal sealed class NewRebindNpcRoleActions
    value=selected=new(this,snapshot,row);return true;
   }
  }
+ // Selection identity for display lifetime only. Pending is not permission to send.
+ internal bool IsSelectionSourceAlive(Selection? value)
+ {lock(gate)return !retired&&value is not null&&ReferenceEquals(value,selected)&&ReferenceEquals(value.Owner,this)&&ReferenceEquals(value.Snapshot,snapshot)&&handoff.IsRoleSourceAlive(snapshot);}
  internal bool IsCurrent(Selection? value)
  {lock(gate)return !retired&&value is not null&&ReferenceEquals(value,selected)&&ReferenceEquals(value.Owner,this)&&ReferenceEquals(value.Snapshot,snapshot)&&handoff.IsCurrent(snapshot,value.Row,value.Row.Role,value.Row.Quest);}
  internal void Cancel(){lock(gate)selected=null;}

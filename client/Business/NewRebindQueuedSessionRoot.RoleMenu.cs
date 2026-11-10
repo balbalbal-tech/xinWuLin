@@ -4,8 +4,8 @@ namespace Jianxia2.Client.Business;
 internal sealed partial class NewRebindQueuedSessionRoot
 {
  NewRebindNpcRoleMenu? roleMenu;long roleMenuGeneration;
- // Explicit roles-v2 entity choice. Only Verifier 1267 is enabled here;
- // Publisher is deliberately unbound rather than reinterpreted as a v1 row.
+ // Explicit roles-v2 choices. Publisher opens the real source dialogue;
+ // only Verifier1267 completion is enabled. No role is converted to a v1 row.
  internal bool OpenRoleMenu(NewRebindNpcRoleActions.EntityGroup? group)
  {
   if(group is null||retired||coordinator.IsRetired||!IsInsideTree()||IsQueuedForDeletion()||!SelectionReady.IsCompletedSuccessfully)return false;
@@ -20,7 +20,7 @@ internal sealed partial class NewRebindQueuedSessionRoot
   try
   {
    roleMenu=menu;AddChild(menu);
-   menu.Bind(actions,group,coordinator.GuideSession,Current,openPublisher:null);
+   menu.Bind(actions,group,coordinator.GuideSession,Current,openPublisher:null,openPublisherSource:(selection,sendCurrent,presentationCurrent)=>OpenRolePublisherAsync(actions,selection,sendCurrent,presentationCurrent));
    return true;
   }
   catch

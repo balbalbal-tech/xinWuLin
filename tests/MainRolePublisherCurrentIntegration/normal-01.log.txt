@@ -1,0 +1,110 @@
+INPUT_SHA_OK compile=354 actor=47 root=7; NEW ROOT MENU PROBE
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/main-integration-validation-20261109/role-publisher-current-test-20261109/RolePublisher.csproj (in 293 ms).
+  RolePublisher -> /workspace/scratch/82170c2f696a/main-integration-validation-20261109/role-publisher-current-test-20261109/.godot/mono/temp/bin/Debug/Jianxia2.BusinessHost.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:09.51
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 actual runtime MVID Jianxia2.BusinessHost.Tests
+PASS 2 runtime PE GUID Stamp and age match complete portable PDB ID
+PASS 3 runtime PE binds normalized portable PDB checksum
+PASS 4 actual loaded PDB source Probe.cs
+PASS 5 actual loaded PDB source NewRebindQueuedSessionRoot.cs
+PASS 6 actual loaded PDB source NewRebindQueuedSessionRoot.Roles.cs
+PASS 7 actual loaded PDB source NewRebindQueuedSessionCoordinator.Roles.cs
+PASS 8 actual loaded PDB source NewRebindNpcRoleMenu.cs
+PASS 9 actual loaded PDB source NewRebindTaskSessionLifetime.cs
+PASS 10 actual loaded PDB source NewRebindTaskSessionLifetime.Completion.cs
+PASS 11 actual loaded PDB source NewRebindQueuedSessionRoot.RoleMenu.cs
+PASS 12 actual loaded PDB source NewRebindQueuedSessionRoot.RolePublisher.cs
+PASS 13 actual loaded PDB source NewRebindNpcRoleActions.cs
+PASS 14 actual new Shared holds Role codec exactly once
+PASS 15 actual runtime MVID Jianxia2.Shared
+PASS 16 exact successful roles Shared loaded
+PASS 17 actual runtime MVID All31ManualLevelAggregate
+PASS 18 exact successful Store donor loaded
+PASS 19 actual runtime MVID GenericNewQuestCore
+PASS 20 exact successful Core donor loaded
+PASS 21 actual planned viewport1280x720
+PASS 22 old16 map identity cannot authorize18
+PASS 23 client-like displaced pose cannot enter
+PASS 24 wrong connection cannot consume execution selection
+PASS 25 wrong stream preserves root and no lease
+PASS 26 real selected MapJournal enters source spawn
+PASS 27 level1 request cannot create guide genesis
+PASS 28 rejected low level leaves actual root exact
+PASS 29 native timed position CAS
+PASS 30 real root1207 Accept
+PASS 31 native timed position CAS
+PASS 32 original1207 complete source dialogue pages available
+PASS 33 real root1207 Talk
+PASS 34 real root1207 Submit
+PASS 35 actual manual level2
+PASS 36 actual manual level3
+PASS 37 actual70 earned30 spent
+PASS 38 native timed position CAS
+PASS 39 root only Pump completed roles with no child UI
+PASS 40 root owns unique same Tasks and lifetime
+PASS 41 actual roles retain same owner
+PASS 42 root opens original Publisher group
+GEOMETRY Role1267Publisher (32, 59), (420, 31) visible=True
+PASS 43 actual button in1280viewport Role1267Publisher
+PASS 44 real Begin created Genesis before held Pages
+GEOMETRY RoleMenuClose (32, 146), (420, 31) visible=True
+PASS 45 actual button in1280viewport RoleMenuClose
+PASS 46 Close prevents late bound View without undoing Begin
+PASS 47 root opens original Publisher group
+GEOMETRY Role1267Publisher (32, 59), (420, 31) visible=True
+PASS 48 actual button in1280viewport Role1267Publisher
+PASS 49 root opens original Publisher group
+PASS 50 new Bind rejects late old Pages display
+GEOMETRY Role1267Publisher (32, 59), (420, 31) visible=True
+PASS 51 actual button in1280viewport Role1267Publisher
+PASS 52 Publisher actually mounts original DialogueView
+PASS 53 Publisher did not auto Accept
+PASS 54 full menu source font retained
+GEOMETRY NewRebindDialogueConfirm (732.5016, 613.4098), (293.33334, 33.333336) visible=True
+PASS 55 actual button in1280viewport NewRebindDialogueConfirm
+PASS 56 ACK pending keeps exact source View alive
+PASS 57 ACK reply advances same view without permanent detach
+GEOMETRY NewRebindDialogueConfirm (732.5016, 613.4098), (293.33334, 33.333336) visible=True
+PASS 58 actual button in1280viewport NewRebindDialogueConfirm
+PASS 59 explicit real page ACK 1
+GEOMETRY NewRebindDialogueConfirm (732.5016, 613.4098), (293.33334, 33.333336) visible=True
+PASS 60 actual button in1280viewport NewRebindDialogueConfirm
+PASS 61 explicit real page ACK 2
+GEOMETRY NewRebindDialogueConfirm (732.5016, 613.4098), (293.33334, 33.333336) visible=True
+PASS 62 actual button in1280viewport NewRebindDialogueConfirm
+PASS 63 explicit real page ACK 3
+PASS 64 after four ACK distinct Accept UI
+GEOMETRY NewRebindDialogueConfirm (732.5016, 613.4098), (293.33334, 33.333336) visible=True
+PASS 65 actual button in1280viewport NewRebindDialogueConfirm
+PASS 66 one explicit Accept changes root once
+PASS 67 Accept Active with no reward
+PASS 68 accepted dialogue is not still actionable
+PASS 69 actual Publisher contact3d 1268
+PASS 70 root opens original Publisher group
+GEOMETRY Role1268Publisher (32, 94), (420, 31) visible=True
+PASS 71 actual button in1280viewport Role1268Publisher
+PASS 72 exact later Publisher rejected without dialogue or Accept 1268
+PASS 73 actual Publisher contact3d 1269
+PASS 74 root opens original Publisher group
+GEOMETRY Role1269Publisher (32, 94), (420, 31) visible=True
+PASS 75 actual button in1280viewport Role1269Publisher
+PASS 76 exact later Publisher rejected without dialogue or Accept 1269
+GEOMETRY RoleMenuClose (32, 181), (420, 31) visible=True
+PASS 77 actual button in1280viewport RoleMenuClose
+PASS 78 menu Close preserves owner task read
+PASS 79 retired Publisher source test keeps actual owner live
+PASS 80 original Publisher group remains listed after source retirement
+PASS 81 merged Root rejects retired Publisher group
+PASS 82 rejected Publisher source preserves exact menu and children
+PASS 83 RootExit retires unique owner and views
+PASS 84 server closes without deadline
+PASS 85 cold Store retains explicit Accept facts
+PASS TOTAL 85 REAL_ROOT_ROLE_PUBLISHER_UI

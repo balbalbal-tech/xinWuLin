@@ -1,0 +1,37 @@
+{
+  "status": "same_target_fixture_correction_only",
+  "prior_attempt_preserved": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/role-actor-publisher-test-20261109/normal-01-preserved",
+  "changed_inputs": [
+    {
+      "path": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/role-actor-publisher-test-20261109/assets/characters/manifest.json",
+      "original_link_target": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/assets/characters/manifest.json",
+      "sha256": "3d924f93fe26061c061cd96fe5d41f19c6d6d333d3b9860154e76943a8df058a",
+      "regular_allocated_bytes": 1671168
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/role-actor-publisher-test-20261109/assets/characters/npc_10019.gltf",
+      "original_link_target": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/assets/characters/npc_10019.gltf",
+      "sha256": "5f48ddf7590740d5e5c8de69e87ad7ee84177e769d8a1666325a7ce9328ea2df",
+      "regular_allocated_bytes": 151552
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/role-actor-publisher-test-20261109/assets/characters/npc_10019.bin",
+      "original_link_target": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/assets/characters/npc_10019.bin",
+      "sha256": "0e2ef3789e374c3af9ef37b25f4f66c9af6ec78081abc91814ac31856161d176",
+      "regular_allocated_bytes": 376832
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/role-actor-publisher-test-20261109/assets/characters/textures/3af0e08f142a1d8c.png",
+      "original_link_target": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/assets/characters/textures/3af0e08f142a1d8c.png",
+      "sha256": "3af0e08f142a1d8cf1b5f9d19225dd87aa0d4f5ca608e99a81d4de283cec2770",
+      "regular_allocated_bytes": 77824
+    }
+  ],
+  "other_six_assets_unchanged": true,
+  "all_content_pins_unchanged": true,
+  "security_source_sha256": "63dd42cbfa9f14d52d6d258e54b4fc52aac71b77f52b1131b698ea9ea206cf31",
+  "regular_allocated_before_record": 25948160,
+  "guard_budget": 50331648,
+  "independent_next_tag": "normal-02",
+  "no_assertion_change": true
+}

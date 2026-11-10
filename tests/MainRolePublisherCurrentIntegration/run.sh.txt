@@ -1,0 +1,18 @@
+#!/bin/bash
+set -euo pipefail
+source /workspace/scratch/82170c2f696a/cloud-toolchain-20261108/env.sh
+s=/workspace/scratch/82170c2f696a/main-integration-validation-20261109/role-publisher-current-test-20261109
+export TEST_REPO=/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108
+export MOVE_CASE="$1" TEST_FRESH="$s/fresh-$2"
+export XDG_DATA_HOME="$s/user-data" XDG_CONFIG_HOME="$s/user-config" XDG_CACHE_HOME="$s/user-cache" TMPDIR="$s/tmp"
+mkdir -p "$TMPDIR"
+[[ ! -e "$TEST_FRESH" ]]
+python - "$s" <<'VERIFY'
+import pathlib,json,hashlib,sys
+m=json.loads((pathlib.Path(sys.argv[1])/'manifest.json').read_text())
+for key in ['compile','embedded_actual_paths','planned_references','runtime_fixture_inputs','primary_runtime_inputs']:
+ for p,h in m[key].items(): assert hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()==h,p
+print('INPUT_SHA_OK compile=354 actor=47 root=7; NEW ROOT MENU PROBE')
+VERIFY
+dotnet build "$s/RolePublisher.csproj" -m:1 -p:DirectoryBuildPropsPath="$s/OutPaths.props" -p:UseSharedCompilation=false -p:BuildInParallel=false -v:minimal
+"$GODOT_MONO" --headless --max-fps 60 --path "$s"

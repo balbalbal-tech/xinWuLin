@@ -1,0 +1,111 @@
+--- a/client/Business/NewRebindNpcRoleActions.cs
++++ b/client/Business/NewRebindNpcRoleActions.cs
+@@ -37,6 +37,9 @@
+    value=selected=new(this,snapshot,row);return true;
+   }
+  }
++ // Selection identity for display lifetime only. Pending is not permission to send.
++ internal bool IsSelectionSourceAlive(Selection? value)
++ {lock(gate)return !retired&&value is not null&&ReferenceEquals(value,selected)&&ReferenceEquals(value.Owner,this)&&ReferenceEquals(value.Snapshot,snapshot)&&handoff.IsRoleSourceAlive(snapshot);}
+  internal bool IsCurrent(Selection? value)
+  {lock(gate)return !retired&&value is not null&&ReferenceEquals(value,selected)&&ReferenceEquals(value.Owner,this)&&ReferenceEquals(value.Snapshot,snapshot)&&handoff.IsCurrent(snapshot,value.Row,value.Row.Role,value.Row.Quest);}
+  internal void Cancel(){lock(gate)selected=null;}
+--- a/client/UI/NewRebindNpcRoleMenu.cs
++++ b/client/UI/NewRebindNpcRoleMenu.cs
+@@ -7,15 +7,18 @@
+ {
+  NewRebindNpcRoleActions? actions;NewRebindNpcRoleActions.EntityGroup? group;NewRebindTaskSessionLifetime? session;
+  Func<NewRebindNpcRoleActions.Selection,Func<bool>,Task<bool>>? publisher;
++ Func<NewRebindNpcRoleActions.Selection,Func<bool>,Func<bool>,Task<bool>>? publisherSource;
+  Func<bool>? ownerCurrent;NewRebindTaskSessionLifetime.CompletionConfirmation? confirmation;
+  VBoxContainer? content;Label? status;Button? submit;readonly List<Button> choices=[];
+- long generation;bool busy;
++ long generation,intentGeneration;bool busy;
+  internal bool IsBusy=>busy;
+  internal void Bind(NewRebindNpcRoleActions source,NewRebindNpcRoleActions.EntityGroup entity,NewRebindTaskSessionLifetime lifetime,Func<bool> current,Func<NewRebindNpcRoleActions.Selection,Func<bool>,Task<bool>>? openPublisher=null)
++  =>Bind(source,entity,lifetime,current,openPublisher,null);
++ internal void Bind(NewRebindNpcRoleActions source,NewRebindNpcRoleActions.EntityGroup entity,NewRebindTaskSessionLifetime lifetime,Func<bool> current,Func<NewRebindNpcRoleActions.Selection,Func<bool>,Task<bool>>? openPublisher,Func<NewRebindNpcRoleActions.Selection,Func<bool>,Func<bool>,Task<bool>>? openPublisherSource)
+  {
+   ArgumentNullException.ThrowIfNull(current);
+   if(!source.Groups.Any(value=>ReferenceEquals(value,entity)))throw new InvalidOperationException("role_menu_foreign_group");
+-  Retire();actions=source;group=entity;session=lifetime;ownerCurrent=current;publisher=openPublisher;
++  Retire();actions=source;group=entity;session=lifetime;ownerCurrent=current;publisher=openPublisher;publisherSource=openPublisherSource;
+   if(IsInsideTree())Build();
+  }
+  public override void _Ready(){if(actions is not null)Build();else Hide();}
+@@ -33,7 +36,7 @@
+   var own=generation;
+   foreach(var row in group.Rows)
+   {
+-   bool supported=row.Role==NewRebindNpcRole.Publisher?publisher is not null:row.Quest==1267;
++   bool supported=row.Role==NewRebindNpcRole.Publisher?(publisher is not null||publisherSource is not null):row.Quest==1267;
+    var button=new Button{Name=$"Role{row.Quest}{row.Role}",Text=row.Role==NewRebindNpcRole.Publisher?$"任务 {row.Quest} · 查看接取对白":$"任务 {row.Quest} · 交付",Disabled=!supported};
+    if(!supported){button.Text+="（入口尚未接通）";button.TooltipText="此操作尚未接入；不会发送请求。";}
+    content.AddChild(button);if(supported)choices.Add(button);button.Pressed+=()=>Choose(own,row,button,supported);
+@@ -45,11 +48,13 @@
+  async void Choose(long own,NewRebindNpcRoleCandidate row,Button button,bool supported)
+  {
+   if(!supported||busy||!Current(own)||!actions!.TrySelect(group,row,out var selection))return;
++  long intent=++intentGeneration;var source=actions!;
+   var lifetime=session!;var previous=confirmation;if(previous is not null)lifetime.DismissCompletion(previous);confirmation=null;submit?.Hide();busy=true;SetWaiting(true);
+-  bool Valid()=>Current(own)&&actions!.IsCurrent(selection);
++  bool Presentation()=>Current(own)&&intentGeneration==intent&&ReferenceEquals(actions,source)&&source.IsSelectionSourceAlive(selection);
++  bool Valid()=>Presentation()&&source.IsCurrent(selection);
+   try
+   {
+-   bool ok=row.Role==NewRebindNpcRole.Publisher?await publisher!(selection!,Valid):await lifetime.BeginCompletion1267Async(actions,selection!,CancellationToken.None,Valid);
++   bool ok=row.Role==NewRebindNpcRole.Publisher?await (publisherSource is{} bridge?bridge(selection!,Valid,Presentation):publisher!(selection!,Valid)):await lifetime.BeginCompletion1267Async(actions,selection!,CancellationToken.None,Valid);
+    if(!Current(own)||!ReferenceEquals(lifetime,session))return;
+    if(row.Role==NewRebindNpcRole.Verifier&&ok&&(confirmation=lifetime.Completion) is not null){submit!.Show();status!.Text="服务端已确认可交付。请核对后单独确认；确认会提交任务奖励。";}
+    else status!.Text=ok?"服务端已返回接取对白，尚未自动接取。":"服务端未允许该操作，或当前选择已失效。";
+@@ -86,8 +91,8 @@
+  void ClearChildren(){choices.Clear();content=null;status=null;submit=null;foreach(var child in GetChildren()){RemoveChild(child);child.QueueFree();}}
+  internal void Retire()
+  {
+-  generation++;var previous=session;var expected=confirmation;confirmation=null;
+-  actions=null;group=null;session=null;ownerCurrent=null;publisher=null;busy=false;
++  generation++;intentGeneration++;var previous=session;var expected=confirmation;confirmation=null;
++  actions=null;group=null;session=null;ownerCurrent=null;publisher=null;publisherSource=null;busy=false;
+   if(expected is not null)previous?.DismissCompletion(expected);
+   Hide();ClearChildren();
+  }
+--- a/client/Business/NewRebindQueuedSessionRoot.RoleMenu.cs
++++ b/client/Business/NewRebindQueuedSessionRoot.RoleMenu.cs
+@@ -4,8 +4,8 @@
+ internal sealed partial class NewRebindQueuedSessionRoot
+ {
+  NewRebindNpcRoleMenu? roleMenu;long roleMenuGeneration;
+- // Explicit roles-v2 entity choice. Only Verifier 1267 is enabled here;
+- // Publisher is deliberately unbound rather than reinterpreted as a v1 row.
++ // Explicit roles-v2 choices. Publisher opens the real source dialogue;
++ // only Verifier1267 completion is enabled. No role is converted to a v1 row.
+  internal bool OpenRoleMenu(NewRebindNpcRoleActions.EntityGroup? group)
+  {
+   if(group is null||retired||coordinator.IsRetired||!IsInsideTree()||IsQueuedForDeletion()||!SelectionReady.IsCompletedSuccessfully)return false;
+@@ -20,7 +20,7 @@
+   try
+   {
+    roleMenu=menu;AddChild(menu);
+-   menu.Bind(actions,group,coordinator.GuideSession,Current,openPublisher:null);
++   menu.Bind(actions,group,coordinator.GuideSession,Current,openPublisher:null,openPublisherSource:(selection,sendCurrent,presentationCurrent)=>OpenRolePublisherAsync(actions,selection,sendCurrent,presentationCurrent));
+    return true;
+   }
+   catch
+--- /dev/null
++++ b/client/Business/NewRebindQueuedSessionRoot.RolePublisher.cs
+@@ -0,0 +1,15 @@
++using Jianxia2.Shared.ConfiguredWorld;
++namespace Jianxia2.Client.Business;
++internal sealed partial class NewRebindQueuedSessionRoot
++{
++ // Send authority and display lifetime are distinct: a pending ACK must not
++ // detach its own confirmed dialogue, but cannot authorize a second request.
++ internal Task<bool> OpenRolePublisherAsync(NewRebindNpcRoleActions actions,NewRebindNpcRoleActions.Selection selection,Func<bool> sendCurrent,Func<bool> presentationCurrent)
++ {
++  ArgumentNullException.ThrowIfNull(actions);ArgumentNullException.ThrowIfNull(selection);
++  ArgumentNullException.ThrowIfNull(sendCurrent);ArgumentNullException.ThrowIfNull(presentationCurrent);
++  if(retired||coordinator.IsRetired||!ReferenceEquals(actions,coordinator.RoleActions)||!actions.IsCurrent(selection)||selection.Row.Role!=NewRebindNpcRole.Publisher||selection.Row.Quest is not(1267 or 1268 or 1269))return Task.FromResult(false);
++  bool DisplayCurrent()=>presentationCurrent()&&actions.IsSelectionSourceAlive(selection);
++  return OpenGuideCoreAsync((session,current)=>session.BeginDialogueAsync(selection.Row.Quest,selection.Row.Entity.EntityId,CancellationToken.None,()=>current()&&sendCurrent()&&actions.IsCurrent(selection)),DisplayCurrent);
++ }
++}

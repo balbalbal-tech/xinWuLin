@@ -1,0 +1,64 @@
+{
+  "state": "planning_only_not_runtime_manifest",
+  "full_resource_files": {
+    "fonts/simhei.ttf": {
+      "source": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/role-publisher-test/assets/fonts/simhei.ttf",
+      "bytes": 9753388,
+      "sha256": "aa4560dd8fe5645745fed3ffa301c3ca4d6c03cbd738145b613303961ba733b8"
+    },
+    "ui/source/simhei_aa4560dd8f.ttf": {
+      "source": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/role-publisher-test/assets/ui/source/simhei_aa4560dd8f.ttf",
+      "bytes": 9753388,
+      "sha256": "aa4560dd8fe5645745fed3ffa301c3ca4d6c03cbd738145b613303961ba733b8"
+    },
+    "ui/source/LegacyDialogueForm.json": {
+      "source": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/role-publisher-test/assets/ui/source/LegacyDialogueForm.json",
+      "bytes": 22162,
+      "sha256": "5b2b7e78301639bc203cf478f1450c552f927e57a3f6f4a311df9107248b5e11"
+    },
+    "ui/source/UI_BG_2_75b384c0e0.png": {
+      "source": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/role-publisher-test/assets/ui/source/UI_BG_2_75b384c0e0.png",
+      "bytes": 1605098,
+      "sha256": "75b384c0e03de4768326c1387ee1d6d6792f3be92d677dbaaf5af9ee43c3855e"
+    },
+    "ui/source/NPCduihua_bg02_f7a14d2dce.png": {
+      "source": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/role-publisher-test/assets/ui/source/NPCduihua_bg02_f7a14d2dce.png",
+      "bytes": 335508,
+      "sha256": "f7a14d2dce131c14eac519a012fb919dac7988703128851a46d2a7ca853bb828"
+    },
+    "ui/source/UTM CAFETA_115_04d2424978.ttf": {
+      "source": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/role-publisher-test/assets/ui/source/UTM CAFETA_115_04d2424978.ttf",
+      "bytes": 166836,
+      "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8"
+    },
+    "characters/npc_10019.gltf": {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/assets/characters/npc_10019.gltf",
+      "bytes": 150835,
+      "sha256": "5f48ddf7590740d5e5c8de69e87ad7ee84177e769d8a1666325a7ce9328ea2df"
+    },
+    "characters/npc_10019.bin": {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/assets/characters/npc_10019.bin",
+      "bytes": 375436,
+      "sha256": "0e2ef3789e374c3af9ef37b25f4f66c9af6ec78081abc91814ac31856161d176"
+    },
+    "characters/textures/3af0e08f142a1d8c.png": {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/assets/characters/textures/3af0e08f142a1d8c.png",
+      "bytes": 74056,
+      "sha256": "3af0e08f142a1d8cf1b5f9d19225dd87aa0d4f5ca608e99a81d4de283cec2770"
+    },
+    "characters/manifest.json": {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/assets/characters/manifest.json",
+      "bytes": 1668151,
+      "sha256": "3d924f93fe26061c061cd96fe5d41f19c6d6d333d3b9860154e76943a8df058a"
+    }
+  },
+  "additional_model_bytes": 600327,
+  "expected_assertions": 93,
+  "expected_compile_sources": 354,
+  "source_manifest_pending_equipment_gate_validation": true,
+  "estimated_incremental_memory_mib": "Initial8-12MiB estimate omitted complete character-manifest parsing; no static RSS upper bound. Full manifest retained; reapproval of one unchanged-guard run pending.",
+  "guard_budget_bytes": 50331648,
+  "no_animation_or_resource_reduction": true,
+  "additional_resource_bytes_including_manifest": 2268478,
+  "manifest_model_count": 1531
+}

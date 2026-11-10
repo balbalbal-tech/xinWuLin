@@ -1,0 +1,46 @@
+{
+  "status": "failed_fixture_asset_symlink_refused",
+  "assertions_completed": 51,
+  "no_runtime_success_claim": true,
+  "guard": {
+    "exit": 1,
+    "bounded_failure": null,
+    "elapsed_seconds": 40.89,
+    "peak_group_rss_kib": 781352,
+    "peak_process_rss_kib": 703872,
+    "command": [
+      "bash",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/role-actor-publisher-test-20261109/run.sh",
+      "normal",
+      "normal-01"
+    ]
+  },
+  "postfailure_input_hashes_matched": 469,
+  "pdb_explicit_sources_matched": 354,
+  "asset_symlinks": {
+    "assets/characters/npc_10019.gltf": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/assets/characters/npc_10019.gltf",
+    "assets/characters/npc_10019.bin": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/assets/characters/npc_10019.bin",
+    "assets/characters/manifest.json": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/assets/characters/manifest.json",
+    "assets/fonts/simhei.ttf": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/role-publisher-test/assets/fonts/simhei.ttf",
+    "assets/characters/textures/3af0e08f142a1d8c.png": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/assets/characters/textures/3af0e08f142a1d8c.png",
+    "assets/ui/source/simhei_aa4560dd8f.ttf": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/role-publisher-test/assets/ui/source/simhei_aa4560dd8f.ttf",
+    "assets/ui/source/LegacyDialogueForm.json": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/role-publisher-test/assets/ui/source/LegacyDialogueForm.json",
+    "assets/ui/source/UI_BG_2_75b384c0e0.png": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/role-publisher-test/assets/ui/source/UI_BG_2_75b384c0e0.png",
+    "assets/ui/source/NPCduihua_bg02_f7a14d2dce.png": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/role-publisher-test/assets/ui/source/NPCduihua_bg02_f7a14d2dce.png",
+    "assets/ui/source/UTM CAFETA_115_04d2424978.ttf": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/role-publisher-test/assets/ui/source/UTM CAFETA_115_04d2424978.ttf"
+  },
+  "no_retry_performed": true,
+  "lock_available_after": true,
+  "source_security_rule_unchanged": true,
+  "outputs": {
+    "Probe.cs": "7d9970c59987874525df3fbdcb3abe24e7aeb0c2780c760522385cd513697824",
+    "RolePublisher.csproj": "4c3784cb5e63eb4887f12b7a77b1742cd1c919a522c7424935d6791c2430215f",
+    "manifest.json": "dd443aa875a51509923f9ca88c17fbf1bb8583540cf9dbb6c1f9eed092de5220",
+    "normal-01.log": "f245d2a43c59ecb2fa224cecb2c20d17a9b5f9912d237f60eedc654b5d58683e",
+    "normal-01.log.result.json": "4d63679ce098892ff3bef1ceb67f5029232a754c709b33d5f0f3d0095d461714",
+    "normal-01.disk.json": "51792afb9190b23302606ef99c07a7441ad687f9c73c2101acc4ad4eb4d6bb92",
+    "pdb-source-verification.json": "df40ad2443990e15fe0195026341d83fe95d50b5d3311ee0d23cb1d3ee5e2961",
+    ".godot/mono/temp/bin/Debug/Jianxia2.BusinessHost.Tests.dll": "ee5a03caf6735cf2eb4ded3e2c5f5525dd650c69b249b081e45a4efbc243117a",
+    ".godot/mono/temp/bin/Debug/Jianxia2.BusinessHost.Tests.pdb": "40da75c1edcf78479a83acc46d925d03a37e18e6082e1e41b007e7be1b927053"
+  }
+}

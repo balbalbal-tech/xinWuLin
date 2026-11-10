@@ -1,0 +1,35 @@
+{
+  "status": "first_run_passed",
+  "checks": 85,
+  "preserved_original_assertions": 81,
+  "new_retired_source_assertions": 4,
+  "compile_sources": 354,
+  "production_sources": 353,
+  "current_repository_sources": 349,
+  "isolated_override_sources": 4,
+  "base_main_at_execution_preparation": "95eba63825257b53c25ca734119f00a63ea83ec5",
+  "guard": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 47.69,
+    "peak_group_rss_kib": 772436,
+    "peak_process_rss_kib": 763272,
+    "command": [
+      "bash",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/role-publisher-current-test-20261109/run.sh",
+      "normal",
+      "normal-01"
+    ]
+  },
+  "postrun_input_hashes_matched": 465,
+  "pdb_source_documents_matched": 354,
+  "runtime_dll_sha256": "0ab4bea1cbcf68b3f980dc8bdc3411ce4ce9ad75f10748930ccf3925cf9a2270",
+  "runtime_pdb_sha256": "74bbac6b1b64238a9556fa78ff6206af21813dffc16cb3ebe53004d79d13634d",
+  "runtime_final_allocated_bytes": 16838656,
+  "runtime_preparation_allocated_bytes": 225280,
+  "source_preparation_current_allocated_bytes": 143360,
+  "runtime_free_after": 10543824896,
+  "shared_runtime_lock_available_after": true,
+  "repository_base_unchanged_after": true,
+  "production_applied": false
+}
