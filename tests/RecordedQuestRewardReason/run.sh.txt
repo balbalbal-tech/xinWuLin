@@ -1,0 +1,16 @@
+#!/bin/bash
+set -euo pipefail
+source /workspace/scratch/82170c2f696a/cloud-toolchain-20261108/env.sh
+s=/workspace/scratch/82170c2f696a/main-integration-validation-20261109/recorded-reward-reason-20261109
+export TEST_REPO=/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108
+export TMPDIR="$s/tmp"
+mkdir -p "$TMPDIR"
+python - "$s" <<'VERIFY'
+import pathlib,json,hashlib,sys
+m=json.loads((pathlib.Path(sys.argv[1])/'manifest.json').read_text())
+for key in ['sources','references','inputs']:
+ for p,h in m[key].items(): assert hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()==h,p
+print('CURRENT_PROJECTION_CLIENT_SOURCE_PINS_OK explicit_sources=3; no project references or source globs')
+VERIFY
+dotnet build "$s/RecordedReward.csproj" -m:1 -p:DirectoryBuildPropsPath="$s/OutPaths.props" -p:UseSharedCompilation=false -p:BuildInParallel=false -v:minimal
+dotnet "$s/build/RecordedReward/bin/Debug/net8.0/Jianxia2.RecordedRewardProjection.Tests.dll"

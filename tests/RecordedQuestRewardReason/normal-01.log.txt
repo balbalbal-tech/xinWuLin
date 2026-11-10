@@ -1,0 +1,209 @@
+CURRENT_PROJECTION_CLIENT_SOURCE_PINS_OK explicit_sources=3; no project references or source globs
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/main-integration-validation-20261109/recorded-reward-reason-20261109/RecordedReward.csproj (in 63 ms).
+  RecordedReward -> /workspace/scratch/82170c2f696a/main-integration-validation-20261109/recorded-reward-reason-20261109/build/RecordedReward/bin/Debug/net8.0/Jianxia2.RecordedRewardProjection.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.75
+PASS 1 actual changed projection is source compiled in this test
+PASS 2 actual PE binds complete portable PDB identity
+PASS 3 actual PE binds normalized PDB checksum
+PASS 4 actual PDB source Program.cs
+PASS 5 actual PDB source New_RecordedQuestLogSession.cs
+PASS 6 actual PDB source NewRecordedQuestJournalClientState.cs
+PASS 7 actual pinned Shared codec loaded
+PASS 8 actual pinned Store snapshot types loaded
+PASS 9 actual pinned Generic core loaded
+PASS 10 actual six source definitions loaded
+PASS 11 source reward 1204=70
+PASS 12 phase preserved 1204/Active
+PASS 13 receipt flag remains readonly 1204/Active
+PASS 14 only verified completion exposes exact earned amount 1204/Active
+PASS 15 projection leaves supplied facts unchanged 1204/Active
+PASS 16 unchanged wire shape accepts reason 1204/Active
+PASS 17 actual codec and client receive projected row 1204/Active
+PASS 18 current journal display retains exact reason 1204/Active
+PASS 19 phase preserved 1204/Ready
+PASS 20 receipt flag remains readonly 1204/Ready
+PASS 21 only verified completion exposes exact earned amount 1204/Ready
+PASS 22 projection leaves supplied facts unchanged 1204/Ready
+PASS 23 unchanged wire shape accepts reason 1204/Ready
+PASS 24 actual codec and client receive projected row 1204/Ready
+PASS 25 current journal display retains exact reason 1204/Ready
+PASS 26 phase preserved 1204/Completed
+PASS 27 receipt flag remains readonly 1204/Completed
+PASS 28 only verified completion exposes exact earned amount 1204/Completed
+PASS 29 projection leaves supplied facts unchanged 1204/Completed
+PASS 30 unchanged wire shape accepts reason 1204/Completed
+PASS 31 actual codec and client receive projected row 1204/Completed
+PASS 32 current journal display retains exact reason 1204/Completed
+PASS 33 wrong reward amount 1204
+PASS 34 self-consistent but unconfigured reward amount 1204
+PASS 35 forged receipt hash 1204
+PASS 36 duplicate receipt 1204
+PASS 37 completed missing receipt 1204
+PASS 38 foreign receipt instance 1204
+PASS 39 foreign receipt quest 1204
+PASS 40 unfinished state cannot claim paid receipt 1204
+PASS 41 foreign world cannot expose reward 1204
+PASS 42 source reward 1205=200
+PASS 43 phase preserved 1205/Active
+PASS 44 receipt flag remains readonly 1205/Active
+PASS 45 only verified completion exposes exact earned amount 1205/Active
+PASS 46 projection leaves supplied facts unchanged 1205/Active
+PASS 47 unchanged wire shape accepts reason 1205/Active
+PASS 48 actual codec and client receive projected row 1205/Active
+PASS 49 current journal display retains exact reason 1205/Active
+PASS 50 phase preserved 1205/Ready
+PASS 51 receipt flag remains readonly 1205/Ready
+PASS 52 only verified completion exposes exact earned amount 1205/Ready
+PASS 53 projection leaves supplied facts unchanged 1205/Ready
+PASS 54 unchanged wire shape accepts reason 1205/Ready
+PASS 55 actual codec and client receive projected row 1205/Ready
+PASS 56 current journal display retains exact reason 1205/Ready
+PASS 57 phase preserved 1205/Completed
+PASS 58 receipt flag remains readonly 1205/Completed
+PASS 59 only verified completion exposes exact earned amount 1205/Completed
+PASS 60 projection leaves supplied facts unchanged 1205/Completed
+PASS 61 unchanged wire shape accepts reason 1205/Completed
+PASS 62 actual codec and client receive projected row 1205/Completed
+PASS 63 current journal display retains exact reason 1205/Completed
+PASS 64 wrong reward amount 1205
+PASS 65 self-consistent but unconfigured reward amount 1205
+PASS 66 forged receipt hash 1205
+PASS 67 duplicate receipt 1205
+PASS 68 completed missing receipt 1205
+PASS 69 foreign receipt instance 1205
+PASS 70 foreign receipt quest 1205
+PASS 71 unfinished state cannot claim paid receipt 1205
+PASS 72 foreign world cannot expose reward 1205
+PASS 73 source reward 1206=650
+PASS 74 phase preserved 1206/Active
+PASS 75 receipt flag remains readonly 1206/Active
+PASS 76 only verified completion exposes exact earned amount 1206/Active
+PASS 77 projection leaves supplied facts unchanged 1206/Active
+PASS 78 unchanged wire shape accepts reason 1206/Active
+PASS 79 actual codec and client receive projected row 1206/Active
+PASS 80 current journal display retains exact reason 1206/Active
+PASS 81 phase preserved 1206/Ready
+PASS 82 receipt flag remains readonly 1206/Ready
+PASS 83 only verified completion exposes exact earned amount 1206/Ready
+PASS 84 projection leaves supplied facts unchanged 1206/Ready
+PASS 85 unchanged wire shape accepts reason 1206/Ready
+PASS 86 actual codec and client receive projected row 1206/Ready
+PASS 87 current journal display retains exact reason 1206/Ready
+PASS 88 phase preserved 1206/Completed
+PASS 89 receipt flag remains readonly 1206/Completed
+PASS 90 only verified completion exposes exact earned amount 1206/Completed
+PASS 91 projection leaves supplied facts unchanged 1206/Completed
+PASS 92 unchanged wire shape accepts reason 1206/Completed
+PASS 93 actual codec and client receive projected row 1206/Completed
+PASS 94 current journal display retains exact reason 1206/Completed
+PASS 95 wrong reward amount 1206
+PASS 96 self-consistent but unconfigured reward amount 1206
+PASS 97 forged receipt hash 1206
+PASS 98 duplicate receipt 1206
+PASS 99 completed missing receipt 1206
+PASS 100 foreign receipt instance 1206
+PASS 101 foreign receipt quest 1206
+PASS 102 unfinished state cannot claim paid receipt 1206
+PASS 103 foreign world cannot expose reward 1206
+PASS 104 invalid guide evidence cannot expose reward 1206
+PASS 105 source reward 1207=70
+PASS 106 phase preserved 1207/Active
+PASS 107 receipt flag remains readonly 1207/Active
+PASS 108 only verified completion exposes exact earned amount 1207/Active
+PASS 109 projection leaves supplied facts unchanged 1207/Active
+PASS 110 unchanged wire shape accepts reason 1207/Active
+PASS 111 actual codec and client receive projected row 1207/Active
+PASS 112 current journal display retains exact reason 1207/Active
+PASS 113 phase preserved 1207/Ready
+PASS 114 receipt flag remains readonly 1207/Ready
+PASS 115 only verified completion exposes exact earned amount 1207/Ready
+PASS 116 projection leaves supplied facts unchanged 1207/Ready
+PASS 117 unchanged wire shape accepts reason 1207/Ready
+PASS 118 actual codec and client receive projected row 1207/Ready
+PASS 119 current journal display retains exact reason 1207/Ready
+PASS 120 phase preserved 1207/Completed
+PASS 121 receipt flag remains readonly 1207/Completed
+PASS 122 only verified completion exposes exact earned amount 1207/Completed
+PASS 123 projection leaves supplied facts unchanged 1207/Completed
+PASS 124 unchanged wire shape accepts reason 1207/Completed
+PASS 125 actual codec and client receive projected row 1207/Completed
+PASS 126 current journal display retains exact reason 1207/Completed
+PASS 127 wrong reward amount 1207
+PASS 128 self-consistent but unconfigured reward amount 1207
+PASS 129 forged receipt hash 1207
+PASS 130 duplicate receipt 1207
+PASS 131 completed missing receipt 1207
+PASS 132 foreign receipt instance 1207
+PASS 133 foreign receipt quest 1207
+PASS 134 unfinished state cannot claim paid receipt 1207
+PASS 135 foreign world cannot expose reward 1207
+PASS 136 source reward 1208=200
+PASS 137 phase preserved 1208/Active
+PASS 138 receipt flag remains readonly 1208/Active
+PASS 139 only verified completion exposes exact earned amount 1208/Active
+PASS 140 projection leaves supplied facts unchanged 1208/Active
+PASS 141 unchanged wire shape accepts reason 1208/Active
+PASS 142 actual codec and client receive projected row 1208/Active
+PASS 143 current journal display retains exact reason 1208/Active
+PASS 144 phase preserved 1208/Ready
+PASS 145 receipt flag remains readonly 1208/Ready
+PASS 146 only verified completion exposes exact earned amount 1208/Ready
+PASS 147 projection leaves supplied facts unchanged 1208/Ready
+PASS 148 unchanged wire shape accepts reason 1208/Ready
+PASS 149 actual codec and client receive projected row 1208/Ready
+PASS 150 current journal display retains exact reason 1208/Ready
+PASS 151 phase preserved 1208/Completed
+PASS 152 receipt flag remains readonly 1208/Completed
+PASS 153 only verified completion exposes exact earned amount 1208/Completed
+PASS 154 projection leaves supplied facts unchanged 1208/Completed
+PASS 155 unchanged wire shape accepts reason 1208/Completed
+PASS 156 actual codec and client receive projected row 1208/Completed
+PASS 157 current journal display retains exact reason 1208/Completed
+PASS 158 wrong reward amount 1208
+PASS 159 self-consistent but unconfigured reward amount 1208
+PASS 160 forged receipt hash 1208
+PASS 161 duplicate receipt 1208
+PASS 162 completed missing receipt 1208
+PASS 163 foreign receipt instance 1208
+PASS 164 foreign receipt quest 1208
+PASS 165 unfinished state cannot claim paid receipt 1208
+PASS 166 foreign world cannot expose reward 1208
+PASS 167 source reward 1209=650
+PASS 168 phase preserved 1209/Active
+PASS 169 receipt flag remains readonly 1209/Active
+PASS 170 only verified completion exposes exact earned amount 1209/Active
+PASS 171 projection leaves supplied facts unchanged 1209/Active
+PASS 172 unchanged wire shape accepts reason 1209/Active
+PASS 173 actual codec and client receive projected row 1209/Active
+PASS 174 current journal display retains exact reason 1209/Active
+PASS 175 phase preserved 1209/Ready
+PASS 176 receipt flag remains readonly 1209/Ready
+PASS 177 only verified completion exposes exact earned amount 1209/Ready
+PASS 178 projection leaves supplied facts unchanged 1209/Ready
+PASS 179 unchanged wire shape accepts reason 1209/Ready
+PASS 180 actual codec and client receive projected row 1209/Ready
+PASS 181 current journal display retains exact reason 1209/Ready
+PASS 182 phase preserved 1209/Completed
+PASS 183 receipt flag remains readonly 1209/Completed
+PASS 184 only verified completion exposes exact earned amount 1209/Completed
+PASS 185 projection leaves supplied facts unchanged 1209/Completed
+PASS 186 unchanged wire shape accepts reason 1209/Completed
+PASS 187 actual codec and client receive projected row 1209/Completed
+PASS 188 current journal display retains exact reason 1209/Completed
+PASS 189 wrong reward amount 1209
+PASS 190 self-consistent but unconfigured reward amount 1209
+PASS 191 forged receipt hash 1209
+PASS 192 duplicate receipt 1209
+PASS 193 completed missing receipt 1209
+PASS 194 foreign receipt instance 1209
+PASS 195 foreign receipt quest 1209
+PASS 196 unfinished state cannot claim paid receipt 1209
+PASS 197 foreign world cannot expose reward 1209
+PASS 198 invalid guide evidence cannot expose reward 1209
+PASS TOTAL 198 RECORDED_REWARD_REASON_PROJECTION_AND_CLIENT

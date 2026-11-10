@@ -1,0 +1,41 @@
+{
+  "status": "first_run_passed",
+  "checks": 198,
+  "guard": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 3.26,
+    "peak_group_rss_kib": 369336,
+    "peak_process_rss_kib": 215264,
+    "command": [
+      "bash",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/recorded-reward-reason-20261109/run.sh",
+      "normal",
+      "normal-01"
+    ]
+  },
+  "production_path": "server-business/Online/New_RecordedQuestLogSession.cs",
+  "production_sha256": "29b248d44bb5c1fab5421e5f8853e1528c410b8e9d4f89bf3bcdcab003b44dbf",
+  "compiled_explicit_sources": 3,
+  "postrun_pinned_inputs_matched": 95,
+  "phase_cases": 18,
+  "quest_ids": [
+    1204,
+    1205,
+    1206,
+    1207,
+    1208,
+    1209
+  ],
+  "reward_amounts": [
+    70,
+    200,
+    650
+  ],
+  "runtime_dll_sha256": "a859ecba8d02f29835520bc78347da3c2b4063a1927750a635b397903076f769",
+  "runtime_pdb_sha256": "dac62ff8ebaaec4727c574ae3af0d6f817570498d1ad29a16811c5d4ee4e3c46",
+  "runtime_cumulative_allocated_bytes": 598016,
+  "runtime_free_after": 11234652160,
+  "lock_available_after": true,
+  "store_or_native_ui_executed": false
+}

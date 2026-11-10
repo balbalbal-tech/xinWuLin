@@ -33,16 +33,16 @@ public static class NewRecordedQuestLogProjection
      if(v.ReceiptId!=G.Policy.Hash(new{Domain="NEW-guide-root-visit-v3-20261029",Deployment=state.DeploymentSha256,Completion=v with{ReceiptId=""}}))throw Bad();
     }
    }
-   string category;bool receipt=false;
+   string category;bool receipt=false;string reason="NEW已记录任务事实；不表示当前NPC可操作，不授予接取、执行或提交权限。";
    if(q.Phase==G.QuestPhase.Active&&q.Progress>=0&&q.Progress<target&&rewards.Length==0)category="Accepted";
    else if(q.Phase==G.QuestPhase.Ready&&q.Progress==target&&rewards.Length==0)category="AwaitingSubmit";
    else if(q.Phase==G.QuestPhase.Completed&&q.Progress==target&&rewards.Length==1)
    {
     var r=rewards[0];string expected=G.Policy.Hash(new{Domain="NEW-generic-quest-reward",state.CharacterId,d.Id,q.InstanceId,d.SourceSha256,d.Experience,Deployment=state.DeploymentSha256});
-    if(r.QuestId!=q.QuestId||r.InstanceId!=q.InstanceId||r.SourceSha256!=d.SourceSha256||r.Experience!=d.Experience||r.ReceiptId!=expected)throw Bad();category="Completed";receipt=true;
+    if(r.QuestId!=q.QuestId||r.InstanceId!=q.InstanceId||r.SourceSha256!=d.SourceSha256||r.Experience!=d.Experience||r.ReceiptId!=expected)throw Bad();category="Completed";receipt=true;reason+=$" 本次已核奖励经验：{r.Experience}。";
    }
    else throw Bad();
-   rows.Add(new(q.QuestId,primitive,category,q.Progress,target,d.SourceSha256,receipt,"NEW已记录任务事实；不表示当前NPC可操作，不授予接取、执行或提交权限。"));
+   rows.Add(new(q.QuestId,primitive,category,q.Progress,target,d.SourceSha256,receipt,reason));
   }
   if(rows.Any(r=>!NewRecordedQuestLogProtocol.RowShape(r)))throw Bad();return rows.ToArray();
  }
