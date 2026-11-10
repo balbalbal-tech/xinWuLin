@@ -585,6 +585,8 @@ public partial class ConfiguredWorldMapView : Control
     // outline. No locate, movement, or travel request is issued.
     private void RebuildLocalZoom()
     {
+        // Native typing can precede its deferred TextChanged signal.
+        if(_npcSearch is{} input)_npcQuery=input.Text;
         var point=_detailEntityPointRatio;long generation=_state.ViewGeneration;
         WorldMapLocalScrollTarget? center=null;
         if(_detailImageScroll is{} old&&GodotObject.IsInstanceValid(old)&&old.IsInsideTree()&&

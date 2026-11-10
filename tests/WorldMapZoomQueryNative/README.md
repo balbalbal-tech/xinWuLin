@@ -1,0 +1,1 @@
+PASS127 across6 native keyboard/mouse zoom scenarios; production not applied by map worker. Baseline same-frame query loss is preserved in first-01-snapshot. See docs/world-map-ui/zoom-latest-entity-query-20261110/RESULTS.md for exact coverage, failure, source identity, guards and replay limitations.
