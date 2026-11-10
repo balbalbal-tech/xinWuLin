@@ -1,0 +1,20 @@
+#!/bin/bash
+set -euo pipefail
+source /workspace/scratch/82170c2f696a/cloud-toolchain-20261108/env.sh
+s=/workspace/scratch/82170c2f696a/main-integration-validation-20261109/recorded-journal-phase-20261109
+export TMPDIR="$s/tmp" XDG_DATA_HOME="$s/user-data" XDG_CONFIG_HOME="$s/user-config" XDG_CACHE_HOME="$s/user-cache"
+mkdir -p "$TMPDIR"
+[[ ! -e "$s/started-$2" ]]; touch "$s/started-$2"
+python - "$s" <<'VERIFY'
+import pathlib,json,hashlib,sys
+s=pathlib.Path(sys.argv[1]);m=json.loads((s/'manifest.json').read_text())
+for group in ['sources','references','reference_symbols','inputs','helper_sources']:
+ for p,h in m[group].items():assert hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()==h,p
+for resource,v in m['resources'].items():
+ p=s/resource[6:];assert p.is_symlink() and str(p.resolve())==v['path'] and hashlib.sha256(p.read_bytes()).hexdigest()==v['sha256'],resource
+print('ALL_JOURNAL_PHASE_INPUT_PINS_OK; three current production sources; fixed93 dependencies')
+VERIFY
+dotnet build "$s/PhaseMapping.csproj" -m:1 -p:DirectoryBuildPropsPath="$s/OutPaths.props" -p:UseSharedCompilation=false -p:BuildInParallel=false -v:minimal
+dotnet "$s/build/PhaseMapping/bin/Debug/net8.0/PhaseMapping.dll"
+dotnet build "$s/JournalHarness.csproj" -m:1 -p:DirectoryBuildPropsPath="$s/OutPaths.props" -p:UseSharedCompilation=false -p:BuildInParallel=false -v:minimal
+"$GODOT_MONO" --headless --max-fps 60 --path "$s"

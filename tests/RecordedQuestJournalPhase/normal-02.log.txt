@@ -1,0 +1,106 @@
+ALL_JOURNAL_PHASE_INPUT_PINS_OK; three current production sources; fixed93 dependencies
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  PhaseMapping -> /workspace/scratch/82170c2f696a/main-integration-validation-20261109/recorded-journal-phase-20261109/build/PhaseMapping/bin/Debug/net8.0/PhaseMapping.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.79
+PASS: 20 recorded quest journal selection checks
+PASS TOTAL 26: recorded phase mapping and original selection regression
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  JournalHarness -> /workspace/scratch/82170c2f696a/main-integration-validation-20261109/recorded-journal-phase-20261109/.godot/mono/temp/bin/Debug/JournalHarness.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.73
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1: current journal View is compiled in this fixture
+PASS 2: current phase presentation is compiled in this fixture
+PASS 3: current selection is compiled in this fixture
+PASS 4: loaded assembly identity matches manifest PE: NewRecordedQuestJournalView
+PASS 5: manifest PE binds complete PDB ID: NewRecordedQuestJournalView
+PASS 6: manifest PE binds normalized PDB checksum: NewRecordedQuestJournalView
+PASS 7: current native source document: NewRecordedQuestJournalView.cs
+PASS 8: current native source document: NewRecordedQuestJournalPresentation.cs
+PASS 9: current native source document: NewRecordedQuestJournalSelection.cs
+PASS 10: current native source document: JournalHarness.cs
+LOADED_IDENTITY_MATCH Jianxia2.Client.UI.NewRecordedQuestJournalView /workspace/scratch/82170c2f696a/main-integration-validation-20261109/recorded-journal-phase-20261109/.godot/mono/temp/bin/Debug/JournalHarness.dll SHA256=bb8faa08a23c5a387af13f42fd60c0792c598890566d210da0ca3a972fe3f685; runtime MVID matched fixed PE/PDB, not a hash of loaded memory
+PASS 11: loaded assembly identity matches manifest PE: SourcePrefabView
+PASS 12: fixed dependency SHA matches: SourcePrefabView
+PASS 13: manifest PE binds complete PDB ID: SourcePrefabView
+PASS 14: manifest PE binds normalized PDB checksum: SourcePrefabView
+LOADED_IDENTITY_MATCH Jianxia2.Client.UI.SourcePrefabView /workspace/scratch/82170c2f696a/main-integration-validation-20261109/recorded-journal-phase-20261109/.godot/mono/temp/bin/Debug/Jianxia2.BusinessHost.Tests.dll SHA256=ee5a03caf6735cf2eb4ded3e2c5f5525dd650c69b249b081e45a4efbc243117a; runtime MVID matched fixed PE/PDB, not a hash of loaded memory
+PASS 15: loaded assembly identity matches manifest PE: SourceScrollRegion
+PASS 16: fixed dependency SHA matches: SourceScrollRegion
+PASS 17: manifest PE binds complete PDB ID: SourceScrollRegion
+PASS 18: manifest PE binds normalized PDB checksum: SourceScrollRegion
+LOADED_IDENTITY_MATCH Jianxia2.Client.UI.SourceScrollRegion /workspace/scratch/82170c2f696a/main-integration-validation-20261109/recorded-journal-phase-20261109/.godot/mono/temp/bin/Debug/Jianxia2.BusinessHost.Tests.dll SHA256=ee5a03caf6735cf2eb4ded3e2c5f5525dd650c69b249b081e45a4efbc243117a; runtime MVID matched fixed PE/PDB, not a hash of loaded memory
+PASS 19: loaded assembly identity matches manifest PE: NewRecordedQuestLogReply
+PASS 20: fixed dependency SHA matches: NewRecordedQuestLogReply
+PASS 21: manifest PE binds complete PDB ID: NewRecordedQuestLogReply
+PASS 22: manifest PE binds normalized PDB checksum: NewRecordedQuestLogReply
+LOADED_IDENTITY_MATCH Jianxia2.Shared.ConfiguredWorld.NewRecordedQuestLogReply /workspace/scratch/82170c2f696a/main-integration-validation-20261109/recorded-journal-phase-20261109/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll SHA256=61014fef0cbfcd498647a7eaa8278176c9602d2c997d9aaa04ab009ae23f26cf; runtime MVID matched fixed PE/PDB, not a hash of loaded memory
+PASS 23: explicit row selection drives detail
+PASS 24: pending refresh removes stale detail and navigation
+PASS 25: stale row and disabled destination cannot navigate
+PASS 26: confirmed reordered refresh restores selected identity
+PASS 27: missing selected identity falls back to first current task
+PASS 28: confirmed empty has no selection or navigation
+PASS 29: close and reopen clear prior reading preference
+PASS 30: opening initially focuses safe close control
+PASS 31: Tab reaches first confirmed task row
+PASS 32: keyboard focus is not hidden by source empty style override
+PASS 33: Tab reaches next confirmed task row
+PASS 34: focus traversal alone neither selects nor navigates
+PASS 35: Enter explicitly reads focused task without navigation
+PASS 36: destination requires a separate explicit activation
+PASS 37: Tab reaches read-only refresh
+PASS 38: keyboard refresh invokes exactly one read callback
+PASS 39: pending read keeps keyboard focus on safe close
+PASS 40: pending view has only close in Tab cycle and Enter closes it
+PASS 41: Shift Tab cycles backward inside journal
+PASS 42: Enter on destination invokes exactly one explicit navigation callback
+PASS 43: background refresh does not steal focus from another panel
+PASS 44: long detail fixture rows satisfy production protocol shape
+DETAIL_METRICS height=716 max=387.5
+PASS 45: protocol-sized reason actually overflows original detail viewport
+PASS 46: PageDown reads clipped detail locally without navigation or refresh
+PASS 47: PageUp returns to start without underscroll
+PASS 48: End reveals bottom of original task detail
+PASS 49: PageDown at end stays within bounds
+PASS 50: Home returns to task detail start
+PASS 51: modified key does not become a detail scroll
+PASS 52: other panel focus cannot scroll task detail
+PASS 53: invalid owner cannot scroll retained task details
+PASS 54: switching task opens new detail at the top
+PASS 55: ordinary render preserves same-task reading position
+PASS 56: reselecting current task does not reset reading position
+PASS 57: shorter refreshed detail clamps prior scroll to current content
+PASS 58: retirement during bounds refresh ends keyboard operation safely
+PASS 59: mixed-state fixture satisfies production row shape
+PASS 60: recorded pending and accepted tasks precede unknown and completed history
+PASS 61: fresh open initially reads highest priority recorded task
+PASS 62: original list rows expose distinct recorded state labels
+PASS 63: long status and title stay inside original row
+PASS 64: complete recorded status remains visible before clipped source title
+PASS 65: full source title remains in original row tooltip
+PASS 66: explicit completed-task selection survives refreshed priority ordering
+PASS 67: local priority ordering does not mutate confirmed server row order
+PASS 68: local status sorting and selection never issue requests
+PASS 69: detail retains recorded phase alongside navigation: 1206
+PASS 70: detail retains recorded phase alongside navigation: 1205
+PASS 71: detail retains recorded phase alongside navigation: 1207
+PASS 72: detail retains recorded phase alongside navigation: 1204
+PASS 73: phase display grants no new read or navigation action
+PASS 74: pending read clears confirmed phase and reward status
+PASS 75: empty confirmation creates no task phase or reward
+PASS 76: unknown row does not inherit completed detail
+PASS 77: owner retirement closes view without side effects
+PASS TOTAL 77: original journal widgets, synthetic snapshots; no Main/Host acceptance

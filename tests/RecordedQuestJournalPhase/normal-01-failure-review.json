@@ -1,0 +1,49 @@
+{
+  "attempt": "normal-01",
+  "status": "failed fixture diagnostic before View construction; no resource stop",
+  "pure_actual_checks": 26,
+  "native_identity_checks_passed": 3,
+  "native_business_checks_executed": 0,
+  "failure": "Godot-loaded Assembly.Location was empty; added diagnostic File.ReadAllBytes failed before creating View",
+  "input_hashes_post_failure": "all203 match",
+  "guard": {
+    "exit": 1,
+    "bounded_failure": null,
+    "elapsed_seconds": 6.78,
+    "peak_group_rss_kib": 401128,
+    "peak_process_rss_kib": 237120,
+    "command": [
+      "bash",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/recorded-journal-phase-20261109/run.sh",
+      "normal",
+      "normal-01"
+    ]
+  },
+  "disk": {
+    "free_before": 11190861824,
+    "minimum_free": 11152007168,
+    "peak_output_bytes": 38785024,
+    "peak_tmp_bytes": 45056,
+    "peak_total_bytes": 38785024,
+    "limits": {
+      "preflight": 2415919104,
+      "disk_stop": 2281701376,
+      "total_output": 50331648,
+      "build_logs": 50331648,
+      "tmp": 50331648
+    },
+    "exit": 1,
+    "free_after": 11152003072,
+    "final_sizes": [
+      38789120,
+      0
+    ]
+  },
+  "retained_primary_paths": {
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/recorded-journal-phase-20261109/JournalHarness.cs": "540346f8ebb5a0e331de6b784bf6e1f535eee37edbf6fac35672559655d1b164",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/recorded-journal-phase-20261109/manifest.json": "63d8bc58b5ddc3567ff067034f67f75249f49c8a894f1cde4132b9856eacf327",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/recorded-journal-phase-20261109/.godot/mono/temp/bin/Debug/JournalHarness.dll": "8e0c16d06f246b99484f52c394e17df1889d660dcb75e2226c854e7f8d88f61c",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/recorded-journal-phase-20261109/.godot/mono/temp/bin/Debug/JournalHarness.pdb": "f60caa7501d4b0470f0cfa912c1a3adb0b5cf63242ee11ac9bda41ced4f36684",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/recorded-journal-phase-20261109/normal-01.log": "264c64d87a15e0d884f8b50b963a186589196f7268edfb21ddfd34f598fbf200"
+  }
+}
