@@ -28,6 +28,15 @@ def verify_asset(root, entry):
     relative = pathlib.PurePosixPath(entry['destination'])
     require(not relative.is_absolute() and '..' not in relative.parts and
             len(relative.parts)>=6 and relative.parts[:5] == ('client', 'assets', 'ui', 'source', 'worldmap'), 'asset_destination')
+    # A pinned PNG/blob is not enough to prove which original scene it belongs to.
+    # Keep the local destination and retained original mapbound path bound together.
+    if len(relative.parts) > 5 and relative.parts[5] == 'local':
+        scene = relative.stem
+        require(len(relative.parts) == 7 and relative.suffix == '.png' and
+                scene.isascii() and scene.isdigit() and 0 < int(scene) <= 0xffffffff and
+                str(int(scene)) == scene, 'asset_local_scene_identity')
+        require(entry.get('sourcePath') == f'Assets/OtherAssets/Texture/mapbound/{scene}.png',
+                'asset_source_scene_path')
     path = root.joinpath(*relative.parts)
     require(path.resolve().is_relative_to(root.resolve()), 'asset_outside_root')
     data = path.read_bytes()

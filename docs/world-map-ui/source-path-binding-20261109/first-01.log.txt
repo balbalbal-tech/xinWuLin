@@ -1,0 +1,27 @@
+test_changed_byte_count (test_audit.AssetTests.test_changed_byte_count) ... ok
+test_changed_git_blob (test_audit.AssetTests.test_changed_git_blob) ... ok
+test_changed_pixel_dimensions (test_audit.AssetTests.test_changed_pixel_dimensions) ... ok
+test_changed_sha256 (test_audit.AssetTests.test_changed_sha256) ... ok
+test_missing_source_scene_path (test_audit.AssetTests.test_missing_source_scene_path) ... ok
+test_noncanonical_local_scene_identity (test_audit.AssetTests.test_noncanonical_local_scene_identity) ... ok
+test_noncanonical_source_scene_path (test_audit.AssetTests.test_noncanonical_source_scene_path) ... ok
+test_path_escape (test_audit.AssetTests.test_path_escape) ... ok
+test_verified_bytes_and_header (test_audit.AssetTests.test_verified_bytes_and_header) ... ok
+test_wrong_asset_subtree (test_audit.AssetTests.test_wrong_asset_subtree) ... ok
+test_wrong_source_scene_with_valid_bytes (test_audit.AssetTests.test_wrong_source_scene_with_valid_bytes) ... ok
+test_duplicate_identity (test_audit.CalibrationTests.test_duplicate_identity) ... ok
+test_key_identity_disagreement (test_audit.CalibrationTests.test_key_identity_disagreement) ... ok
+test_nonfinite_bounds (test_audit.CalibrationTests.test_nonfinite_bounds) ... ok
+test_reversed_bounds (test_audit.CalibrationTests.test_reversed_bounds) ... ok
+test_unparsed_row_is_not_silently_skipped (test_audit.CalibrationTests.test_unparsed_row_is_not_silently_skipped) ... ok
+test_valid_authored_logical_size (test_audit.CalibrationTests.test_valid_authored_logical_size) ... ok
+test_zero_logical_dimension (test_audit.CalibrationTests.test_zero_logical_dimension) ... ok
+test_actual_committed_source_coverage (test_audit.RepositoryTests.test_actual_committed_source_coverage) ... ok
+test_chengdu_surroundings_exact_source_and_no_navigation_claim (test_audit.RepositoryTests.test_chengdu_surroundings_exact_source_and_no_navigation_claim) ... ok
+test_experimental_images_retain_exact_upstream_pins (test_audit.RepositoryTests.test_experimental_images_retain_exact_upstream_pins) ... ok
+test_shudao_original_image_pins_and_unopened_status (test_audit.RepositoryTests.test_shudao_original_image_pins_and_unopened_status) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.220s
+
+OK

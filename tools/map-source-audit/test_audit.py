@@ -46,12 +46,36 @@ class AssetTests(unittest.TestCase):
         # Header-only synthetic fixture: the audit intentionally does not claim decoding.
         self.data = b'\x89PNG\r\n\x1a\n'+struct.pack('>I',13)+b'IHDR'+struct.pack('>II',1024,512)
         path = self.root/self.destination; path.parent.mkdir(parents=True); path.write_bytes(self.data)
-        self.entry = dict(destination=self.destination, bytes=len(self.data),
+        self.entry = dict(destination=self.destination, sourcePath='Assets/OtherAssets/Texture/mapbound/25.png', bytes=len(self.data),
             sha256=hashlib.sha256(self.data).hexdigest(),
             gitBlob=hashlib.sha1(b'blob '+str(len(self.data)).encode()+b'\0'+self.data).hexdigest(), pixelSize=[1024,512])
 
     def test_verified_bytes_and_header(self):
         self.assertEqual(verify_asset(self.root,self.entry), [1024,512])
+
+    def test_wrong_source_scene_with_valid_bytes(self):
+        self.entry['sourcePath'] = 'Assets/OtherAssets/Texture/mapbound/125.png'
+        with self.assertRaisesRegex(ValueError,'source_scene_path'): verify_asset(self.root,self.entry)
+
+    def test_missing_source_scene_path(self):
+        del self.entry['sourcePath']
+        with self.assertRaisesRegex(ValueError,'source_scene_path'): verify_asset(self.root,self.entry)
+
+    def test_noncanonical_source_scene_path(self):
+        for source in ('assets/OtherAssets/Texture/mapbound/25.png',
+                       'Assets/OtherAssets/Texture/mapbound/025.png',
+                       'Assets/OtherAssets/Texture/mapbound/../mapbound/25.png',
+                       '/Assets/OtherAssets/Texture/mapbound/25.png',
+                       'Assets/OtherAssets/Texture/uitexture/25.png', None):
+            with self.subTest(source=source):
+                self.entry['sourcePath'] = source
+                with self.assertRaisesRegex(ValueError,'source_scene_path'): verify_asset(self.root,self.entry)
+
+    def test_noncanonical_local_scene_identity(self):
+        for name in ('0.png','025.png','-25.png','２５.png','4294967296.png','25.jpg','sub/25.png'):
+            with self.subTest(name=name):
+                self.entry['destination'] = 'client/assets/ui/source/worldmap/local/'+name
+                with self.assertRaisesRegex(ValueError,'local_scene_identity'): verify_asset(self.root,self.entry)
 
     def test_changed_sha256(self):
         self.entry['sha256'] = '0'*64
