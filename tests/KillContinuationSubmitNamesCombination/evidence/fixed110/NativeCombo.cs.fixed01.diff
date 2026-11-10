@@ -1,0 +1,15 @@
+--- preserved/NativeCombo.cs
++++ fixed01/NativeCombo.cs
+@@ -52,7 +52,11 @@
+   int sentBefore=killSent.Count;await Frames();Check(killSent.Count==sentBefore&&guideSent.Count==0&&menus==0,$"{quest} pending render performs no continuation or automatic request");
+   kill.Receive(new(1,NewConfiguredKillTask.Mode,killBinding.Identity,quest,submit.RequestId,"Committed","ok",submit.Scope with{RootRevision=3,RootSha256=Hex('c')},new(quest,"Completed","Kill",0,def.TargetPrototypeId,def.RequiredCount,def.RequiredCount,70+def.SourceExperience,60+def.SourceExperience,2,quest==1205?2:3,Hex('f')),PersistenceAcknowledged:true));await Frames();
+   Check(!Condition(kill).Contains("正在等待提交结果")&&Reward(kill).Contains($"累计已得：{70+def.SourceExperience}"),$"{quest} only committed receipt updates reward");
+-  Check(Condition(kill).Contains("后续任务菜单")&&Nodes(Action(kill)).OfType<Label>().Any(x=>x.Text=="查看后续任务"),$"{quest} merged continuation caption survives name and pending changes");
++  Check(Condition(kill).Contains("后续任务菜单"),$"{quest} merged continuation condition survives name and pending changes");
++  var panel=Nodes(kill).OfType<SourcePrefabView>().Single(x=>x.IsVisibleInTree());
++  var continuationLabel=panel.At<Label>("$FinishBtn/Label");
++  Check(ReferenceEquals(panel.Component<Button>("$FinishBtn"),Action(kill)),$"{quest} exact source finish slot owns current action Button");
++  Check(continuationLabel is not null&&continuationLabel.IsVisibleInTree()&&continuationLabel.Text=="查看后续任务",$"{quest} exact source finish Label is visible with continuation caption");
+   Check(menus==0&&guideSent.Count==0,$"{quest} completed display does not auto open or Inspect Guide");
+   await Activate(Action(kill),keyboard);Check(menus==1&&menuQuest==quest&&menuNpc==npc&&!kill.IsOpen,$"{quest} actual continuation click only invokes same NPC menu spy and retires form");
+   Check(killSent.Count==sentBefore&&guideSent.Count==0,$"{quest} menu click emits no Kill or Guide operation");

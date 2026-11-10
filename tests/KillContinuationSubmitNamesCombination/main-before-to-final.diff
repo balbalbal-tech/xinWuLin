@@ -1,0 +1,207 @@
+--- a/client/Business/New_DefaultKillClientCoordinator.cs
++++ b/client/Business/New_DefaultKillClientCoordinator.cs
+@@ -5,7 +5,7 @@
+ 
+ // Normal-profile adapter around the existing source/scope/page/CAS validator.
+ // No authority, capability, reward or raw owner is created by the renderer.
+-internal sealed class NewDefaultKillClientCoordinator:INewSourceTaskFormAdapter
++internal sealed class NewDefaultKillClientCoordinator:INewSourceTaskFormAdapter,INewSourceTaskContinuationDisplay
+ {
+  private sealed record Issued(long RequestId);
+  private readonly Func<NewKillTaskClientContext?> current;
+@@ -13,12 +13,22 @@
+  private readonly Action<NewKillTaskRequest> send;
+  private readonly NewKillTaskClientState state;
+  private readonly HashSet<long> definitive=[];
++ private NewKillTaskTargetNames? targetNames;
+  private ConditionalWeakTable<NewSourceTaskFormSnapshot,Issued> displayRequests=new();
+  private ConditionalWeakTable<NewSourceTaskFormSnapshot,object> definitelyNotSent=new();
+  private NewKillTaskClientContext? opened;
+  private NewConfiguredEntityState? target;
+  private object displayOwner=new();private long displayRevision;
+  private NewSourceTaskFormSnapshot? inspectOrigin,readRetry;
++ private Func<uint,NewConfiguredEntityState,bool>? continuationAllowed;
++ private Action<uint,NewConfiguredEntityState>? continuationOpen;
++ private NewSourceTaskFormSnapshot? continuationSnapshot;
++ internal void ConfigureContinuation(Func<uint,NewConfiguredEntityState,bool> allowed,Action<uint,NewConfiguredEntityState> open)
++ {continuationAllowed=allowed;continuationOpen=open;}
++ public bool IsContinuation(NewSourceTaskFormSnapshot snapshot)=>ReferenceEquals(snapshot,continuationSnapshot);
++ private bool ContinuationCurrent(NewSourceTaskFormSnapshot snapshot)=>IsCurrent(snapshot)&&IsContinuation(snapshot)&&
++  state.Snapshot is{Phase:"Completed"} completed&&completed.QuestId==snapshot.QuestId&&state.Pending is null&&
++  target is{} npc&&continuationOpen is not null&&continuationAllowed?.Invoke(snapshot.QuestId,npc)==true;
+  internal event Action? Changed;
+  internal event Action<NewSourceTaskTrackerSnapshot,NewConfiguredEntityState>? InspectionConfirmed;
+  internal event Action<uint>? TrackerRetired,TrackerReadRetired;
+@@ -29,8 +39,8 @@
+  internal NewDefaultKillClientCoordinator(Func<NewKillTaskClientContext?> context,Func<uint,NewConfiguredEntityState?> getActor,Action<NewKillTaskRequest> sender,Func<long>? monotonicMilliseconds=null)
+  {current=context;actor=getActor;send=sender;state=new(context,getActor,monotonicMilliseconds);}
+  // Main calls only when loading a genuinely new connection's owned source closure.
+- internal void Bind(NewKillTaskClientBinding? source)
+- {state.Bind(source);opened=null;target=null;displayOwner=new();definitive.Clear();displayRequests=new();definitelyNotSent=new();OutcomeUnknown=false;Notice="";Current=null;inspectOrigin=readRetry=null;Changed?.Invoke();}
++ internal void Bind(NewKillTaskClientBinding? source,NewKillTaskTargetNames? names=null)
++ {state.Bind(source);targetNames=source is null?null:names;opened=null;target=null;displayOwner=new();definitive.Clear();displayRequests=new();definitelyNotSent=new();OutcomeUnknown=false;Notice="";Current=null;inspectOrigin=readRetry=null;Changed?.Invoke();}
+  internal void Activate(uint questId,NewConfiguredEntityState selected)
+  {
+   if(OutcomeUnknown){Notice="任务操作结果未确认；请显式重连读取真实存档，不重复提交。";Changed?.Invoke();return;}
+@@ -53,6 +63,12 @@
+   if(!IsCurrent(snapshot)||!snapshot.CanExecute||state.Pending is not null||snapshot.Action!=action)return;
+   if(action==NewSourceTaskFormAction.Inspect)
+   {
++   if(IsContinuation(snapshot))
++   {
++    if(!ContinuationCurrent(snapshot)||target is not{} npc)return;
++    KnownNotSent(snapshot);continuationOpen!(snapshot.QuestId,npc);return;
++   }
++
+    // A readonly retry is a new explicit server inspection, never an execution
+    // inferred from the old phase or a replacement for an unresolved mutation.
+    var selected=target;if(selected is null)return;inspectOrigin=snapshot;readRetry=null;
+@@ -96,7 +112,7 @@
+    // Export only after the actual typed reducer admitted the exact Inspect. Never
+    // treat HP/death, rendering, an unsolicited packet or a mutation as a fresh read.
+    if(!uncertain&&issued.Operation==NewKillTaskOperation.Inspect&&reply.Status is "Snapshot" or "Capability"&&state.Snapshot is{Phase:"Active" or "Ready"} confirmed&&state.Definition is{} d&&CurrentOwner()&&target is{} npc)
+-    InspectionConfirmed?.Invoke(new(displayOwner,displayRevision,d.QuestId,confirmed.Phase,d.Title,$"击败原型 {d.TargetPrototypeId}：{confirmed.CreditedCount}/{confirmed.RequiredCount}；核验NPC：{d.Verifier.Name}。"),npc);
++    InspectionConfirmed?.Invoke(new(displayOwner,displayRevision,d.QuestId,confirmed.Phase,d.Title,$"击败{TargetText(d.TargetPrototypeId)}：{confirmed.CreditedCount}/{confirmed.RequiredCount}；核验NPC：{d.Verifier.Name}。"),npc);
+    if(!uncertain&&issued.Operation==NewKillTaskOperation.Inspect&&reply.Status is "Snapshot" or "Capability"&&state.Snapshot is{} observed&&observed.Phase is not("Active" or "Ready"))TrackerRetired?.Invoke(observed.QuestId);
+    if(!uncertain&&reply.Status=="Committed"&&state.Snapshot is{Phase:"Completed"} completed)TrackerRetired?.Invoke(completed.QuestId);
+   }
+@@ -155,20 +171,28 @@
+  private static bool Mutating(NewKillTaskRequest r)=>r.Operation==NewKillTaskOperation.Execute;
+  private void Send(NewKillTaskRequest request)
+  {try{send(request);}catch{SendFailed(request.RequestId);throw;}}
++ private string TargetText(uint prototype)=>targetNames?.Describe(target?.Entity.ClientMapId??0,prototype)??$"原型 {prototype}";
+  private void Refresh()
+  {
+-  Current=null;
++  Current=null;continuationSnapshot=null;
+   if(readRetry is{} retry&&!OutcomeUnknown&&ContactCurrent()){Current=retry;Changed?.Invoke();return;}
+   if(!state.IsOpen||state.Definition is not{} d||OutcomeUnknown){Changed?.Invoke();return;}
+   var presentation=state.Presentation();if(!state.IsOpen){Changed?.Invoke();return;}
+   bool waiting=state.Pending is{} pending&&Mutating(pending);
+   NewSourceTaskFormAction? action=state.Capability?.Action switch{"Accept"=>NewSourceTaskFormAction.Accept,"Submit"=>NewSourceTaskFormAction.Submit,_=>null};
+-  string condition=$"来源NPC：{d.Publisher.Name} → {d.Verifier.Name}\n来源击杀条件：原型 {d.TargetPrototypeId} × {d.RequiredCount}；进度仅由服务端记录。\n"+(state.Snapshot is{} s?$"服务端任务状态：{s.Phase}；实际击杀进度 {s.CreditedCount}/{s.RequiredCount}":"正在读取真实角色与NPC的任务状态；尚未执行。");
++  string condition=$"来源NPC：{d.Publisher.Name} → {d.Verifier.Name}\n来源击杀条件：{TargetText(d.TargetPrototypeId)} × {d.RequiredCount}；进度仅由服务端记录。\n"+(state.Snapshot is{} s?$"服务端任务状态：{s.Phase}；实际击杀进度 {s.CreditedCount}/{s.RequiredCount}":"正在读取真实角色与NPC的任务状态；尚未执行。");
+   if(d.SourceBeforePreview.Length>0)condition+="\n\n"+d.SourceBeforePreview;
++  if(state.Pending is{Operation:NewKillTaskOperation.Execute,Action:"Submit"})
++   condition="正在等待提交结果：任务完成和奖励入账尚未确认。\n下方经验为上次确认值；不会自动重试。\n\n"+condition;
+   string reward=$"来源奖励经验：{d.SourceExperience}（仅提交并获持久化回执才入账）"+(state.Snapshot is{} snap?$"\n同根任务累计已得：{snap.GenericExperience}；同根当前可用：{snap.RootExperience}":"");
+   bool inspect=action is null&&state.Snapshot is not null&&state.Pending is null&&!OutcomeUnknown&&ContactCurrent();
+   if(inspect){action=NewSourceTaskFormAction.Inspect;condition+="\n可显式重新核验当前NPC；本按钮仅发送读取，不自动执行任务。";}
+   Current=new(displayOwner,++displayRevision,d.QuestId,d.Title,condition,reward,null,action,(inspect||presentation.CanExecute)&&!waiting&&!OutcomeUnknown,waiting,OutcomeUnknown);
++  if(inspect&&state.Snapshot is{Phase:"Completed"}&&target is{} nextNpc&&continuationOpen is not null&&continuationAllowed?.Invoke(d.QuestId,nextNpc)==true)
++  {
++   Current=Current with{ConditionText=condition+"\n可查看此NPC的后续任务菜单；需再次核验并手动接取，不会自动接取。"};
++   continuationSnapshot=Current;
++  }
+   if(state.Pending is{Operation:NewKillTaskOperation.Inspect}&&inspectOrigin is null)inspectOrigin=Current;
+   if(waiting&&state.Pending is{} request)displayRequests.Add(Current,new(request.RequestId));Changed?.Invoke();
+  }
+--- a/client/Business/New_DefaultKillClientView.cs
++++ b/client/Business/New_DefaultKillClientView.cs
+@@ -13,9 +13,11 @@
+  public override void _Ready(){Ui.Fill(this);MouseFilter=MouseFilterEnum.Ignore;ZIndex=1300;task=new();AddChild(task);}
+  internal void Configure(Func<NewKillTaskRequest,Task> sender,Func<NewKillTaskClientContext?> context,Func<uint,NewConfiguredEntityState?> actor,Action<string> notice)
+  {send=sender;status=notice;coordinator=new(context,actor,r=>_=Send(r));coordinator.Changed+=Render;}
++ internal void ConfigureContinuation(Func<uint,NewConfiguredEntityState,bool> allowed,Action<uint,NewConfiguredEntityState> open)
++ {if(coordinator is null)throw new InvalidOperationException("continuation_before_coordinator");coordinator.ConfigureContinuation(allowed,open);}
+  internal void ConfigureTracker(Action<NewSourceTaskTrackerSnapshot,NewConfiguredEntityState> confirmed,Action<uint> completed,Action<uint> readRetired)
+  {if(coordinator is null)throw new InvalidOperationException("tracker_before_coordinator");coordinator.InspectionConfirmed+=confirmed;coordinator.TrackerRetired+=completed;coordinator.TrackerReadRetired+=readRetired;}
+- internal void Bind(NewKillTaskClientBinding? input)=>coordinator?.Bind(input);
++ internal void Bind(NewKillTaskClientBinding? input,NewKillTaskTargetNames? names=null)=>coordinator?.Bind(input,names);
+  internal void Activate(uint quest,NewConfiguredEntityState npc)=>coordinator?.Activate(quest,npc);
+  internal void Receive(NewKillTaskReply reply)=>coordinator?.Receive(reply); // protocol failure propagates to Main, not resource catch
+  internal void Invalidate(bool notifyServer=true)=>coordinator?.Close(notifyServer);
+--- a/client/Business/New_ConfiguredWorldMain.DefaultKill.cs
++++ b/client/Business/New_ConfiguredWorldMain.DefaultKill.cs
+@@ -15,7 +15,7 @@
+  {if(!DefaultGenericMutationUnknown)return false;status.Text="同一角色的任务操作结果未确认；不能切换任务类型绕过，请显式重连核对。";return true;}
+  private NewKillTaskClientContext? DefaultKillContext=>DefaultGenericContext is{} c?new(c.Transport,c.TransportGeneration,c.CharacterId,c.ConnectionGeneration,c.Position,c.CanInteract):null;
+  private void CreateDefaultKill(CanvasLayer canvas)
+- {defaultKillView=new();canvas.AddChild(defaultKillView);defaultKillView.Configure(request=>GuardBusinessSend(()=>SendDefaultKill(request)),()=>DefaultKillContext,id=>roster.SingleOrDefault(x=>x.Entity.EntityId==id&&x.Entity.IsNpc),message=>status.Text=message);}
++ {defaultKillView=new();canvas.AddChild(defaultKillView);defaultKillView.Configure(request=>GuardBusinessSend(()=>SendDefaultKill(request)),()=>DefaultKillContext,id=>roster.SingleOrDefault(x=>x.Entity.EntityId==id&&x.Entity.IsNpc),message=>status.Text=message);defaultKillView.ConfigureContinuation(DefaultKillContinuationCurrent,OpenDefaultKillContinuation);}
+  private async Task SendDefaultKill(NewKillTaskRequest request)
+  {
+   using var gracefulCallback=TrackGracefulBusinessCallback();
+--- a/client/Business/New_ConfiguredWorldMain.KillContinuation.cs
++++ b/client/Business/New_ConfiguredWorldMain.KillContinuation.cs
+@@ -0,0 +1,28 @@
++using Jianxia2.Shared.ConfiguredWorld;
++namespace Jianxia2.Client.Business;
++public partial class NewConfiguredWorldMain
++{
++ // NEW explicit convenience only. Guide Inspect and Accept remain separate operations.
++ private bool DefaultKillContinuationCurrent(uint completed,NewConfiguredEntityState npc)
++ {
++  uint next=completed switch{1205=>1206,1208=>1209,_=>0};
++  if(next==0||!defaultGenericNegotiated||defaultComposite is null||defaultGuide1206Binding is not{} binding||
++   !ReferenceEquals(defaultComposite.Composite,binding.FourTaskPresentation)||
++   DefaultGenericContext is not{CanInteract:true} context||DefaultGenericMutationUnknown||
++   !PlayerHealthAllowsAction||!ready||npcSource is null||travelSent||commandRevision is not null)return false;
++  var previous=defaultComposite.Composite.KillDefinitions.SingleOrDefault(d=>d.QuestId==completed);
++  var reviewed=NewReviewedGuideTaskPolicy.Require(next);
++  var successor=NewReviewedGuideClientSelection.Resolve(binding,next,reviewed.SourceSha256);
++  if(previous is null||successor is null||reviewed.PrerequisiteId!=completed||
++   previous.CareerMask!=successor.CareerMask||successor.CareerMask!=reviewed.CareerMask||previous.Verifier!=successor.Publisher)return false;
++  var live=roster.SingleOrDefault(x=>x.Entity.EntityId==npc.Entity.EntityId&&x.Entity.IsNpc);
++  if(live is null||!live.Alive||live.Generation!=npc.Generation||live.Entity!=npc.Entity)return false;
++  // Existing source selector also verifies name, coordinates and complete source identity.
++  return NewKillTaskClientAdmission.SelectSource(defaultComposite.Kill,$"quest:{completed}:verifier",live,context.Position.ClientMapId) is not null;
++ }
++ private void OpenDefaultKillContinuation(uint completed,NewConfiguredEntityState npc)
++ {
++  if(!DefaultKillContinuationCurrent(completed,npc))return;
++  OpenNpc(npc.Entity.EntityId);
++ }
++}
+--- a/client/Business/New_Guide1206ClientCoordinator.cs
++++ b/client/Business/New_Guide1206ClientCoordinator.cs
+@@ -180,6 +180,8 @@
+   bool waiting=state.Pending is{} pending&&Mutating(pending);
+   NewSourceTaskFormAction? action=state.Capability?.Action switch{"Accept"=>NewSourceTaskFormAction.Accept,"Submit"=>NewSourceTaskFormAction.Submit,_=>null};
+   string condition=FormattableString.Invariant($"来源NPC：{d.Publisher.Name} → {d.Verifier.Name}\n来源接取对白：{d.BeforePages.Length}页；资格仍由服务端核验。\n任务地点：地图 {d.Target.MapId}，来源地点 {d.Target.LandmarkId}，源坐标 X={d.Target.X:R} / Z={d.Target.Z:R}。\n{(state.Snapshot?.Phase switch {"Active"=>"请自行前往任务地点，到达仍由服务器核验。","Ready"=>$"上次核验已就绪；请到来源提交NPC：{d.Verifier.Name} 显式核验并提交。","Completed"=>"任务已由服务器确认完成；不会重复提交或发奖。",_=>"尚未确认接取；接取后需自行前往任务地点。"})}\n追踪行点击仅回访上次核验NPC，不是任务地点导航，不自动接取或提交。\n")+(state.Snapshot is{} s?$"服务端任务状态：{s.Phase}；当前条件进度 {s.Progress}/1":"正在读取真实角色与NPC的任务状态；尚未执行。");
++  if(state.Pending is{Operation:NewGuide1206Operation.Execute,Action:"Submit"})
++   condition="正在等待提交结果：任务完成和奖励入账尚未确认。\n下方经验为上次确认值；不会自动重试。\n\n"+condition;
+   string reward=$"来源奖励经验：{d.Experience}（仅提交并获持久化回执才入账）"+(state.Snapshot is{} snap?$"\n同根任务累计已得：{snap.GenericExperience}；同根当前可用：{snap.RootExperience}":"");
+   bool inspect=action is null&&state.Snapshot is not null&&state.Pending is null&&state.Page is null&&!OutcomeUnknown&&ContactCurrent();
+   if(inspect){action=NewSourceTaskFormAction.Inspect;condition+="\n可显式重新核验当前NPC；本按钮仅发送读取，不自动执行任务。";}
+--- a/client/Business/New_KillTaskTargetNames.cs
++++ b/client/Business/New_KillTaskTargetNames.cs
+@@ -0,0 +1,27 @@
++using Jianxia2.Shared.ConfiguredWorld;
++namespace Jianxia2.Client.Business;
++
++// Read-only names from the already-loaded population projection, not kill eligibility.
++// Scoped to one binding; no entity/source array is retained and no request is sent.
++internal sealed class NewKillTaskTargetNames
++{
++ private readonly Dictionary<(uint Map,uint Prototype),string?> names=[];
++ internal static NewKillTaskTargetNames From(IEnumerable<NewConfiguredEntity>? entities)
++ {
++  var result=new NewKillTaskTargetNames();
++  if(entities is null)return result;
++  foreach(var row in entities)
++  {
++   // Prototype IDs overlap across Monster and Portal records. Never merge roles.
++   if(row.Role!="Monster"||row.ClientMapId==0||row.PrototypeId==0)continue;
++   var key=(row.ClientMapId,row.PrototypeId);
++   string? name=row.SourceTable=="creature_spawn"&&ValidName(row.Name)?row.Name:null;
++   if(result.names.TryGetValue(key,out var previous))
++   {if(!StringComparer.Ordinal.Equals(previous,name))result.names[key]=null;}
++   else result.names.Add(key,name);
++  }
++  return result;
++ }
++ private static bool ValidName(string? name)=>!string.IsNullOrWhiteSpace(name)&&name.Length<=128&&name.All(c=>!char.IsControl(c));
++ internal string Describe(uint map,uint prototype)=>names.TryGetValue((map,prototype),out var name)&&name is not null?$"{name}（原型 {prototype}）":$"原型 {prototype}";
++}
+--- a/client/Business/New_ConfiguredWorldMain.DefaultGeneric.cs
++++ b/client/Business/New_ConfiguredWorldMain.DefaultGeneric.cs
+@@ -31,7 +31,7 @@
+   defaultGenericView.ConfigureContinuation(DefaultTaskContinuationCurrent,OpenDefaultTaskContinuation);
+  }
+  private void BindDefaultGeneric(NewKillTaskBindingInput? input,NewGuide1206BindingInput? guideInput)
+- {if(guideInput is not null&&guideInput.FourTaskPresentation.Identity!=input?.Identity)throw new InvalidDataException("default_guide1206_projection_identity");BindDefaultGuide1206(guideInput);RetireTaskTracker();defaultGenericNegotiated=false;defaultComposite=input is null?null:new(input);defaultGenericBinding=defaultComposite?.Talk;defaultGenericView.Bind(defaultGenericBinding);defaultKillOpenedOwner=null;defaultKillView.Bind(defaultComposite?.Kill);}
++ {if(guideInput is not null&&guideInput.FourTaskPresentation.Identity!=input?.Identity)throw new InvalidDataException("default_guide1206_projection_identity");BindDefaultGuide1206(guideInput);RetireTaskTracker();defaultGenericNegotiated=false;defaultComposite=input is null?null:new(input);defaultGenericBinding=defaultComposite?.Talk;defaultGenericView.Bind(defaultGenericBinding);defaultKillOpenedOwner=null;defaultKillView.Bind(defaultComposite?.Kill,input is null?null:NewKillTaskTargetNames.From(populationInfo?.Configuration.Entities));}
+  private void AdmitDefaultGenericJoin(NewConfiguredWorldJoinResult join)
+  {
+   string expected=DefaultGenericOwnedIdentity??"";

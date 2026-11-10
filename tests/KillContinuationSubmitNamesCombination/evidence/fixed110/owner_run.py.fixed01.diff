@@ -1,0 +1,27 @@
+--- preserved/owner_run.py
++++ fixed01/owner_run.py
+@@ -1,7 +1,7 @@
+ import pathlib,os,fcntl,subprocess,time,signal,json,sys
+ assert len(sys.argv)==3
+ mode,tag=sys.argv[1:]
+-assert (mode,tag)==('first','combination-first01')
++assert (mode,tag)==('fixed01','combination-fixed01')
+ r=pathlib.Path('/workspace/scratch/82170c2f696a'); s=r/'main-integration-validation-20261109/kill-continuation-submit-names-combination-20261110'
+ assert pathlib.Path(__file__).resolve().parent==s.resolve()
+ assert pathlib.Path.cwd().resolve()==s.resolve()
+@@ -20,9 +20,12 @@
+  for suffix in ('.log','.log.result.json','.disk.json'):
+   assert not (s/(tag+suffix)).exists(), 'prior_output:'+suffix
+  assert not (s/('started-'+tag)).exists(), 'prior_started'
+- assert not (s/'build').exists(), 'prior_build_output'
+- assert not (s/'.godot').exists(), 'prior_native_output'
+- with open(s/('reserved-'+tag),'x') as marker: marker.write('first authorized combination attempt; no retry\n')
++ assert (s/'combination-first01-preserved/preserved-files.json').exists(), 'missing_first_failure'
++ old=json.loads((s/'combination-first01-preserved/preserved-files.json').read_text())
++ import hashlib
++ for rel,h in old.items(): assert hashlib.sha256((s/'combination-first01-preserved'/rel).read_bytes()).hexdigest()==h,rel
++ assert json.loads((s/'combination-first01.log.result.json').read_text())['exit']==1
++ with open(s/('reserved-'+tag),'x') as marker: marker.write('single reviewed fixture-locator correction attempt; no automatic retry\n')
+  rec={'free_before':free(),'minimum_free':free(),'peak_output_bytes':0,'peak_tmp_bytes':0,'peak_total_bytes':0,'limits':{'preflight':2415919104,'disk_stop':2281701376,'total_output':50331648,'build_logs':50331648,'tmp':50331648}}
+  if rec['free_before']<2415919104: rec['stopped']='preflight'; (s/(tag+'.disk.json')).write_text(json.dumps(rec,indent=2)); raise SystemExit(2)
+  guard=r/'inventory-armor-work-20261108/tests/qa/active-click-current/run_bounded.py'
