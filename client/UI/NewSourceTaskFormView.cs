@@ -34,7 +34,7 @@ public partial class NewSourceTaskFormView:Control
             MouseFilter=MouseFilterEnum.Stop;
             panel.SetMeta("new_family_neutral_task",true);panel.SetMeta("quest_id",value.QuestId);
             panel.SetText("$taskName",value.Title);
-            Rich(panel,"$taskTarget",value.ConditionText,"NewSourceTaskCondition");
+            Rich(panel,"$taskTarget",(value.Waiting?"等待服务器确认本次操作。\n不会自动重试。\n\n":"")+value.ConditionText,"NewSourceTaskCondition");
             Rich(panel,"$taskDes",value.SourceDescription??"原任务正文未提供；此处不推测或补写 QUEST_DESC。","NewSourceTaskDescription");
             Rich(panel,"$taskexp",value.KnownRewardText,"NewSourceTaskReward");
             // Unknown item rewards are never synthesized from a title or phase.
