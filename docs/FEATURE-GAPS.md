@@ -3747,7 +3747,7 @@ QuestLog构造将QuestTooltipButton置-1，CanShowTooltipButton拒绝已完成�
 
 ### 2026-11-10发布边界补记：远端main与本地候选分开
 
-截至本次发布核验，远端main已为`5a447c6e7c17484193bfee4d679ebb742e5d45af`。已发布的分项为：地图精确ID36（5b8f5ed）；装备WorldSync生命周期60（21285dd）、补齐资格121（0dfbfbe）、袋内数量3551/组合3672（1abc2a2）、WorldSyncBag20（6d2cab1）、领取提示12（13ca0bc）、伤害展示26（6dd5ceb）、剩余三处四字符串说明/原生12（9029a46）、确认反馈66（bdf4225）；战斗expiry451（9fd9560）、retirement135（9953a9b）、单visit尾61（3da2377）、NEW前摇脱战32（4b043ac）。既有97ac的[RoleMenu来源准入115项](qa/role-menu-source-admission-20261109/PLAN.md)仍包含在内。发布只表示这些限定成果已进入main，不扩大各专项验证范围。后续地图来源22（c37987b）、坐标bounds纯10908/原生272（cf4ac75）、未知入口52+5/原生97（c15d1b8）、hash104（fc8eaf1）及Compact149（294e25a）亦已发布。任务Publisher4源/85及模块内Actor93（72dc57a）、奖励Reason198（f85564b）、Journal纯26/原生77（9f3fb72）、导航停止原因139（1856eaf）、普通对白等待反馈64（5a447c6）也已发布。focus32、hidden64、本页新增差距记录及入口审计仍未发布；发布roles-v2组件不代表普通两BAT已挂载该owner。
+截至本次发布核验，远端main为`babcf829ae8bc6a77adb97607e380a7c8883df6e`。已发布的分项为：地图精确ID36（5b8f5ed）；装备WorldSync生命周期60（21285dd）、补齐资格121（0dfbfbe）、袋内数量3551/组合3672（1abc2a2）、WorldSyncBag20（6d2cab1）、领取提示12（13ca0bc）、伤害展示26（6dd5ceb）、剩余三处四字符串说明/原生12（9029a46）、确认反馈66（bdf4225）；战斗expiry451（9fd9560）、retirement135（9953a9b）、单visit尾61（3da2377）、NEW前摇脱战32（4b043ac）。既有97ac的[RoleMenu来源准入115项](qa/role-menu-source-admission-20261109/PLAN.md)仍包含在内。发布只表示这些限定成果已进入main，不扩大各专项验证范围。后续地图来源22（c37987b）、坐标bounds纯10908/原生272（cf4ac75）、未知入口52+5/原生97（c15d1b8）、hash104（fc8eaf1）及Compact149（294e25a）亦已发布。任务Publisher4源/85及模块内Actor93（72dc57a）、奖励Reason198（f85564b）、Journal纯26/原生77（9f3fb72）、导航停止原因139（1856eaf）、普通对白等待反馈64（5a447c6）也已发布。focus32（7bec08067）、库存接收deadline160（380e8cc）及差距/入口审计（651e90d）已另经发布确认；背包分片48（21752cc0956a89d7f86ec192c3b866a7db61a75d）也已发布，但View仅静态核查；hidden64（a25b63e）、默认T只选目标7源/40项（a3ccbdd）及真实TaskWaiting74（babcf829）也已发布；以下三项补充来源核查；发布roles-v2组件不代表普通两BAT已挂载该owner。
 
 以下只是各自固定输入/适配边界下的新局部证据：[Publisher85](../tests/MainRolePublisherCurrentIntegration/README.md)、[expiry451](combat-review/missile-expiry-dispatch.md)、[retirement135](combat-review/missile-retirement-dispatch.md)、[WorldSync60](../tests/CombatTestWorldSyncClient/EQUIPMENT_LIFECYCLE.md)、[FillEmpty121](../tests/CombatTestFillEmptyGate/README.md)、[袋内数量组合3672](../tests/CombatTestWorldSyncBagQuantity/README.md)、[地图来源绑定22项/37图](world-map-ui/source-path-binding-20261109/README.md)及[173地图bounds纯组件10908/原生272](world-map-ui/coordinate-bounds-roundtrip-20261109/README.md)。这些不是同一次构建、完整Host/网络验收或最新main全量通过；准确源码、依赖与失败保留范围以各专项为准，尚未恢复的原版行为不会因计数相加而完成。
 
@@ -3816,7 +3816,7 @@ ba3b6b4da的领取按钮误导文案及9b4edb63e的WorldSync生命周期测试�
 
 [奖励Reason198项](../tests/RecordedQuestRewardReason/README.md)是3个显式编译源（2生产+Probe）加86个引用DLL的局部验证，不是95个当前源或完整Host；验证实际projection→codec→ClientState，没有打开真实Store、发奖、TLS或原生UI。[装备26项](../tests/TrainingEquipmentDamagePresentation/README.md)使用当前协议及5份UI/资产源，包含正常/窄窗实际几何，未替代旧ClaimLabel12，也不声称Main/像素全验。[地图hash查询104项](world-map-ui/hash-id-recovery-20261109/README.md)为同目标修正夹具后的纯逻辑通过；首轮98项后构造失败仍保留，不是原生控件验收。上述计数互不相加为全量结论。
 
-[FieldWindupDisengage](combat-review/field-windup-disengage.md)的fixed04已通过32项：20生产源+3夹具的实际Compile集合与23份SHA一致，四种真实Core/Journal/controller/health场景覆盖两组时序下仅失接触保留、出leash取消、完整presentation缺席取消、回范围不复活旧意图及冷却不退款/重permit拒绝。79类型/1346签名与3个Shared类型同夹具来源核查通过，但既有CS0436抑制与86个历史SHA引用DLL边界仍在；位置/clock为确定性夹具，仅显式启用V4 field/player-health windup的既有owner可达，未改普通BAT默认设置，不能称全Host、TCP、Godot或两BAT默认服验收。首次缺引用、输入pin拒绝、依赖API不齐及保全.cs被误编译四次失败均保留；只计fixed04的32项，不累加失败组。三个剩余伤害说明已发布，定向展示证据见FG-EQUIP-DISPLAY-002，Main仅静态。当前发布边界以本页5a447c6记录为准；其他待发布补丁不因局部结果自动成为远端main。
+[FieldWindupDisengage](combat-review/field-windup-disengage.md)的fixed04已通过32项：20生产源+3夹具的实际Compile集合与23份SHA一致，四种真实Core/Journal/controller/health场景覆盖两组时序下仅失接触保留、出leash取消、完整presentation缺席取消、回范围不复活旧意图及冷却不退款/重permit拒绝。79类型/1346签名与3个Shared类型同夹具来源核查通过，但既有CS0436抑制与86个历史SHA引用DLL边界仍在；位置/clock为确定性夹具，仅显式启用V4 field/player-health windup的既有owner可达，未改普通BAT默认设置，不能称全Host、TCP、Godot或两BAT默认服验收。首次缺引用、输入pin拒绝、依赖API不齐及保全.cs被误编译四次失败均保留；只计fixed04的32项，不累加失败组。三个剩余伤害说明已发布，定向展示证据见FG-EQUIP-DISPLAY-002，Main仅静态。当前发布边界以本页发布补记及后续确认项为准；其他待发布补丁不因局部结果自动成为远端main。
 
 
 ### 玩家入口与双owner边界
@@ -3845,4 +3845,30 @@ roles-v2的Root/Coordinator与另一个显式loopback TLS服务模式相配，�
 
 保留原[GameSession](mobile-world-protocol-20261014/source-contract/source/GameSession.cs)第608行SendChangeTarget只发168/GUID；[Handler](mobile-world-protocol-20261014/source-contract/source/GameSessionHandler.cs)第1071/4485行的169处理直接返回成功，未证明Tab绑定、排序、视野或循环算法。现有[MobilePracticeTargetCycle](../client/Business/MobilePracticeTargetCycle.cs)按UID升序、同Creation/Life引用定位下一项，是明确NEW；[Mobile调用者](../client/Business/BusinessMain.MobileTargetCycle.cs)另需MobileBootstrap/OrdinaryScope及真实可见性，不能把其owner移作默认Configured。client/Main.cs的Tab最近目标也不属于两BAT实际入口。
 
-默认Configured的[Q快捷键](../client/Business/New_ConfiguredWorldMain.NearestAttack.cs)直接发起近身攻击，1攻击当前选择，不等价“只选目标”。Tab只选仍是未完成的NEW提案，不复用这些攻击路径；A41、B15、geometry14仅为独立隔离阶段，最终集成仍在准备，不能合称完成功能。UI焦点需单独保留：[地图Input](../client/UI/ConfiguredWorldMapView.cs)跟踪Tab按下/释放以处理延迟resize但不吞事件；BasicAttackTextFocused仅覆盖LineEdit/TextEdit，不代表Button/OptionButton无Tab遍历。全局_Input先于GUI会因非重复按键取消点击攻击意图，不能在此新增无条件吞Tab；应在未被GUI处理的输入层并核当前modal/map/owner，M仍是地图键。本项只读审计，不宣称操作系统或原生焦点实测。
+默认Configured的[Q快捷键](../client/Business/New_ConfiguredWorldMain.NearestAttack.cs)直接发起近身攻击，1攻击当前选择，不等价“只选目标”。后续NEW实现已采用T而非Tab，七源修正发布于a3ccbdd并接入默认入口；[组合验证](combat-review/configured-target-cycle-plan.md)fixed02通过40项且无退出告警，A41、B15、geometry14是独立阶段，不相加为完整客户端通过。first场景类型失败及fixed01退出泄漏保留；最终完整Main仅静态，外围transport/owner仍为夹具，不是OS或整服验收。T只退休既有本地攻击/攻击接近意图，不撤回已接受移动、不取消无关NPC/任务导航，不构造攻击请求来选择。Tab仍交给GUI：[地图Input](../client/UI/ConfiguredWorldMapView.cs)跟踪Tab以处理延迟resize但不吞事件；Button/OptionButton焦点遍历不能仅用LineEdit/TextEdit门替代。M仍是地图键，此NEW选择规则没有原版按键或排序来源证明。
+
+
+### FG-BAG-SYNC-001：原物品计数与NEW分片进度不能混作分页确认
+
+同源原[Hero](mobile-world-protocol-20261014/source-contract/source/Hero.cs)第748行调用[ItemStorage](mobile-world-protocol-20261014/source-contract/source/ItemStorage.cs)第156–180行：读取五种容量，再依次装载七类物品数组；每类先清数组，读取ushort物品数量并按slot放入，最后发ITEMSTORAGE_UPGRADE。这里的数量不是网络页数。[Handler](mobile-world-protocol-20261014/source-contract/source/GameSessionHandler.cs)第4447/4457行分别绑定93整理响应与107整理内容；前者只发OnItemHandler，后者经ItemStorage第778行读取类别、重新LoadItems后才发事件。该保留调用链未提供收到页数、分页完整确认或对应UI进度依据，不据此断言原客户端所有路径均无分页。
+
+当前[只读库存State](../client/Business/Inventory/NewConfiguredInventoryReadClientState.cs)的ReceivedPages只是当前请求已接受的唯一分片数；完整组装后ClearPending会清零，随后还可能AwaitingWorld，并非零页失败或已与当前世界确认。[View](../client/UI/NewConfiguredSourceInventoryView.cs)的page/PageSize则是已确认快照的显示分页。当前只读进度提示属于NEW诊断：可以显示已接收分片数，但不能提前确认库存、显示部分组装物品或把本地显示页数当协议总页数。本轮仅静态核查，没有执行原客户端或新增分页事务。
+
+
+### FG-AI-RECOVERY-001：F24==2缺的是可变读取的有序组合，不是重复算术叶子
+
+保留[原汇编](reverse/gs-chase-disengage-boundaries-20261029/original.asm)第633–724行及[来源记录](reverse/gs-chase-disengage-boundaries-20261029/original-evidence.json)覆盖5b0a26..5b0bad：F24等于2才继续；第一次属性1读取决定signed>200000分支，再次读取属性1及config126F80用于计算。大分支先有符号除10000再wrap32乘，小分支先wrap32乘再除10000。5b0b1f以mode1写属性2后，按属性2、属性1顺序重新读取比较；仅严格大于时再次读取属性1，以mode0写属性2，最后清F24。相等不会清标志，不能简化成min封顶后无条件清除。
+
+[既有叶子](reverse/gs-ai/compiled-active-attack2/src/RecoveredAiCategoryLeaves.cs)第32行及[历史算术测试](reverse/gs-ai/phase3/payload/tests/Program.cs)第244–254行已有12000生成向量覆盖固定输入算术，不能把它称为新恢复，也不能拿第二次读取值重新选择分支。[现有控制](reverse/gs-ai/escape-disengage-controls/EscapeDisengageControl.cs)明确仅实现F24==1；本轮全仓C#检索并补查忽略目录，未发现上述完整有序组合。最小后续切片应保留每次读取和mode1/mode0回调及清标志顺序，覆盖跨阈值读变化、写后变化及相等不清；原外层14D0/flags准入、60abe0具体属性效果、实际调用频率仍独立，不等于普通怪物回血或到家恢复。本轮未执行旧测试、原GS或修改生产。
+
+
+### FG-COMBAT-FEEDBACK-001：原伤害事件字段不等于NEW快照净扣血
+
+原[GameSessionHandler](mobile-world-protocol-20261014/source-contract/source/GameSessionHandler.cs)第1288–1324行的176依次读取受击者GUID、攻击者GUID、int结果、long伤害、long最终HP及uint技能ID，构建CombatLog；取得受击者controller后，先查技能等级sciInfo的hurtSfx，再以tblSpellCast后备，交给HealthComponent.OnNetDamage。177在第1330行没有技能字段并传空Sfx；178把收到值装成result13，174则把另一个ulong值取负后装入damage。不能混用这些包的符号或把最终HP差值当原事件金额。现有保留材料未找到HealthComponent显示实现，颜色、暴击映射、字体及播放时序仍不能据此恢复。
+
+当前[Configured飘字](../client/Business/New_ConfiguredWorldMain.CombatNumbers.cs)第28–53行在request/result关联和完整权威快照准入后取攻击前HP减确认HP，是NEW关联净扣血展示，不是原176解码。玩家受击则分别使用ordinary proof.Damage及field cause.Damage，并检查当前world/life展示归属。后续可独立验证这些明确证明与展示的关系，但不得为任意HP变动生成伤害事件、补猜暴击枚举或把已有飘字重新标作原版恢复。本轮只读静态核查，未执行Main或原客户端。
+
+
+### 普通任务等待反馈发布补记
+
+[真实TaskWaiting74](../tests/OrdinaryTaskPendingFeedback/README.md)已发布于babcf829：25身份及49业务检查，实际state.Execute消费Capability后coordinator给出Waiting=true/Action=null，原动作按钮隐藏，真实View条件区显示等待且不自动重试；1280/960宽度的字体与scroll几何通过。准入上下文和回复为夹具，不能称Host持久化或完整Main运行。后续JournalRead目标仍停在准备检查：256KiB准备断言遇286720字节，尚未运行guard或业务断言，不是运行触限或验证通过。
