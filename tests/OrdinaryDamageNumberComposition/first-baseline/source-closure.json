@@ -1,0 +1,49 @@
+{
+  "production": [
+    "server-business/All31MonsterRegistry/src/Contracts.cs",
+    "server-business/All31MonsterRegistry/src/Registry.cs",
+    "client/Business/All31/NewAll31ClientMapRegistry.cs",
+    "client/Business/All31/NewAll31CombatClientState.cs",
+    "client/Business/FieldAi/NewFieldV3PolicySet.cs",
+    "client/Business/FieldAi/NewFieldV3ClientMapIdentity.cs",
+    "client/Business/FieldAi/NewMapScopedFieldPolicySet.cs",
+    "client/Business/FieldAi/NewMapScopedFieldPolicyBundle.cs",
+    "client/Business/FieldAi/NewFieldMapScopedClientMapIdentity.cs",
+    "shared/New_ConfiguredAll31CombatProtocol.cs",
+    "shared/New_FieldWindupFeedback.cs",
+    "shared/New_ConfiguredFieldAiProtocol.cs",
+    "shared/New_ConfiguredFieldPresentationV2.cs",
+    "shared/New_ConfiguredFieldPresentationV3.cs",
+    "shared/New_ConfiguredMapScopedFieldPresentation.cs",
+    "shared/New_FieldWindupPresentation.cs",
+    "shared/New_ConfiguredWorldContract.cs",
+    "shared/New_ConfiguredWorldNavigationPolicy.cs",
+    "shared/New_ConfiguredWorldNavigationUse.cs",
+    "shared/New_ConfiguredRoadProfileRegistry.cs",
+    "shared/SourceRoadRegistry.cs",
+    "client/Business/NewOrdinaryPlayerLifeClientState.cs",
+    "client/Business/New_ConfiguredWorldMain.OrdinaryPlayerLife.cs",
+    "client/Business/New_ConfiguredWorldMain.CombatNumbers.cs",
+    "client/Business/All31MotionState.cs",
+    "client/Business/NewWorldCombatMotionState.cs",
+    "shared/New_ConfiguredOrdinaryPlayerLifeProtocol.cs",
+    "shared/New_ConfiguredCombatProtocol.cs",
+    "shared/New_ConfiguredPlayerHealthProtocol.cs",
+    "shared/New_ConfiguredWorldEntryProtocol.cs",
+    "client/UI/NewConfiguredCombatNumbers.cs",
+    "client/UI/NewConfiguredCombatNumberQueue.cs",
+    "client/UI/SourceFonts.cs",
+    "client/World/AssetFile.cs",
+    "shared/New_ConfiguredPopulationContract.cs"
+  ],
+  "candidate": [
+    "tests/OrdinaryDamageNumberComposition/Candidates/New_ConfiguredWorldMain.DeathRetirement.cs"
+  ],
+  "fixture": [
+    "FixtureContext.cs",
+    "NumberCompositionProbe.cs"
+  ],
+  "static_binding_only": [
+    "tests/OrdinaryDamageNumberComposition/Candidates/New_ConfiguredWorldMain.PlayerHealth.cs"
+  ]
+}

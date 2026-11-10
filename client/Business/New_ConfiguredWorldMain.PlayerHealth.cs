@@ -56,16 +56,6 @@ public partial class NewConfiguredWorldMain
   // Existing position/map renderer remains the only source of displayed coordinates.
   hero.UpdateState(map.RenderConfiguredActorPosition(position.X,position.Z),false,PlayerHealthHeroDead,snap:PlayerHealthHeroDead);
  }
- private void RetirePlayerGameplayForDeath()
- {
-  all31Client.RetireWindupFeedback();
-  RetireTaskTracker();defaultGenericView?.Invalidate(false);defaultKillView?.Invalidate(false);defaultGuide1206View?.Invalidate(false);
-  CancelNpcApproach();
-  ClearBasicAttackSelection();
-  pendingPortal=null;queuedMove=null;commandRevision=null;travelSent=false;worldMap?.Close();CloseReadOnlyNpc();
-  manualLevel?.Cancel(false);guide1203?.Cancel(false);questClient?.Invalidate(false);quest1202?.Invalidate();
-  ClearFieldAiMap();ClearAll31Motion(); // Retire receipt samplers before authoritative death pose.
- }
  private void AcceptPlayerHealth(NewPlayerHealthMessage message)
  {
   if(!PlayerHealthEnabled||!playerHealth.Active)throw new InvalidDataException("player_health_without_negotiation");
