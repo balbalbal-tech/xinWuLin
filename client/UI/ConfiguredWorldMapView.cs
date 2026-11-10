@@ -374,6 +374,14 @@ public partial class ConfiguredWorldMapView : Control
             preview.Name="WorldMapShowRoutePreview";
             preview.TooltipText="NEW：只读查看当前目录的首段入口与路线说明；不会走路或传送，也不保证可达。";
             _content.AddChild(preview);_content.AddChild(routeText);
+            var firstEntry=Ui.Button("查看首段入口底图",()=>
+            {
+                if(!Current(generation)||!ReferenceEquals(catalog,_state.Catalog)||selected.Id!=_state.SelectedMapId)return;
+                ShowRouteFirstEntry(catalog,selected.Id,generation,routeText);
+            });
+            firstEntry.Name="WorldMapRouteFirstEntry";
+            firstEntry.TooltipText="NEW：按点击时当前位置重新计算路线参考，仅切回当前图并定位首段静态入口；不走近或传送，不保证通行。";
+            _content.AddChild(firstEntry);
         }
         var portals = _portalNearOrigin is{} sortOrigin&&sortOrigin.Map==selected.Id&&sortOrigin.Map==_state.CurrentMapId&&sortOrigin.Epoch==_state.OwnerEpoch
             ? catalog.PortalsNear(selected.Id,sortOrigin.X,sortOrigin.Z).ToArray()
