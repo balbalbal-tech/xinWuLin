@@ -1,0 +1,13 @@
+# 默认14装备：权威和可复用字段
+
+2026-11-10只读审计，5份原源SHA/Git blob均现场匹配既有source-index；6份当前源码固定。没有新运行或生产变更。
+
+原ItemStorage:693–721穿/卸只发送GameSession请求；742–751收到物品属性更新后发OnItemPropChanged。Player:87–117从包载可见装备并由装备查询当前武器类型。GameSessionHandler:3297–3307收到重载装备包才按ObjGUID找实际PlayerController、LoadAllEquipItems、ResetAppearce和刷新图标。ObjectProperty:156–200另从创建/更新包读取32/64位属性；不能把装备按钮点击直接当角色属性权威更新。
+
+原Hero:939–954的HP/MP施法准入独立使用SpellLevelInfo固定/百分比成本、当前MaxHP/MaxMP、SpellModifierInfo及ceil。所读链不能证明穿1009即获技能或任意属性加成；原装备引起服务端属性/技能modifier重算的生产链本次未闭合，不作推断。
+
+当前默认schema14不是完全没有装备属性/外观：TrainingEquipment真实聚合Claim/Equip/Unequip原子保存；TrainingDamage每次CaptureDamageBinding都按当前root/instance/owned journal取装备来源。协议已有Equipped、OwnedQuantity、BaseDamage、SourceWeaponMinimum/Maximum、StoreRevision、AggregateSha256、InventorySha256和完整Owner。角色页确实只在已核snapshot/非unknown/pending/fault时读攻击输入；TrainingEquipmentAppearance只从VerifiedSnapshot绑定，退休或未知撤外观，不改变持有与穿戴事实。
+
+下一可实现小项是精确1009详情增加“NEW训练登记/服务端攻击输入”同根呈现：同时核完整owner、StoreRevision、aggregate及inventoryHash；旧快照或确认未决撤数值。原description仅资料，不当实装属性。此呈现原则上可复用现有协议字段，不需要先扩全装备协议；若需要耐久/售价/其他属性/MP/技能增益或其他item权限，则当前协议无对应权威字段，必须新服务端事务与协议，不从原文或多部位schema15孤立模块推定默认可用。
+
+当前受控范围只训练1009、既有来源攻击输入和已接外观。多部位15/combined16/rebind18与另一BusinessMain的CombatTestItems均不等于默认14挂载，不能把独立模块通过当默认装备完成。

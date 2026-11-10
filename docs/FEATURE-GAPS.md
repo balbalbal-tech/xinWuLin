@@ -3908,3 +3908,19 @@ JournalRead后续fixed01通过92项真实View+state原生组件检查；normal01
 地图鼠标/触摸补证59项已通过，仅扩四场景的组件输入与注入通知，不是操作系统窗口验收；既有65项补丁未因该补证改变。此后远端核验确认65项失焦修复83a921及59项补证9d79608b0均已在main，不再处于待发布状态。
 
 本节截至2026-11-10本次发布前远端复核补记：显式opt-in怪物接触停步62项为992982fcd（不自动启用、不改伤害/冷却/前摇/协议/存档）；任务日志本地隐藏已完成60项为c63ea22e6（不发请求）；背包首末页旧回调保护64项为6b556a724；地图缩放保留最新实体查询127项为e608e4839（不改寻路）。上述与25说明2c58686e1、Main提示32ed5584b、地图补证9d79608b0均已分别提交main。仍保留各目标首次失败、夹具/注入及完整Main/在线/OS未验边界；不把未来待做事项列作这些提交的成果。
+
+### 当前发布截点补记：main 9cb360820（2026-11-10）
+
+本次以协调器已逐项核验的远端 main `9cb360820a02abfdb9a6b74ae8c898927a0aed13` 为截止；另只读检查下列提交均为该提交祖先（含本身）。以下是已发布状态补记，不覆盖上述历史失败、当时候选状态或原版缺口依据；未重跑测试，也不把相邻测试计数相加成完整客户端验收。
+
+- 背包分片进度原生20项（`bc4b7dbcab9728866a673163da9384fffad31468`）与窄屏补证34项（`e92bbd3958d480ee5bdb714ea9be76bba89d789b`）均已发布。[20项](../tests/InventoryFragmentNative/README.md)执行真实View/state与原资源，但外围身份/数据为夹具；[34项](../tests/InventoryFragmentNative/evidence/narrow-20261110/README.md)为原20加14，实际960×540鼠标输入覆盖刷新/翻页/关闭及上次确认数据保留，仅补测试。不能将原20当作窄屏实测，也不声称OS/GPU/Main/联机验收。
+- 精确25条原物品说明接线已发布于 `2c58686e1859a519fc202c04b56f1fce4c19b1ab`（[纯138](../tests/InventoryOriginalDescription/README.md)、[原生56](../tests/InventoryOriginalDescription/evidence/native-20261110/README.md)）；后续[复用NGUI去码75](../tests/InventoryDescriptionNgui/README.md)已发布于 `9fe92f009f2d164863d2637dd586c35127c1dd88`。75包含此前64及11项补证，使用既有PlainSourceText显示适配而保留原文；34925图集在该夹具中明确缺失，不能声称验证了其图标，更不新增物品权限、耐久或售价。
+- [本地筛选重置85](../tests/InventoryResetFilter/README.md)已发布于 `199ce040234d0b5b3aa33918443474745a1e5e65`。此前推送被拒的历史保留，随后批准后发布成功；首次75项后失败来自夹具漏发TextChanged，修正后85项通过，失败输入和日志仍保留。重置清查询/类别/排序并回第一页，不刷新服务器或变更物品。960×540真实重置点击不等于系统窗口或完整Main验收。
+- [地图25精选来源](world-map-ui/curated-map25-source-20261110/)及[原生界面](world-map-ui/curated-map25-ui-20261110/RESULTS.md)已发布于 `67f35ccc0b8e7ee024e05b738af8b792bcd70c68`：51个已验证来源成员、纯481项与原生204项分别成立，不相加为685项整客户端检查。只为地图25提供部分原版精选，其他地图不猜隐藏标志；默认仍全部目录。按spawn.entry连接MapNpcshow.Id，不按表mapid误连接，不用表name覆盖角色名称，同序采用明确NEW稳定排序。精选模式左右点击只定位，不走路、不授权传送；原生测试包含物理行点击但选择器/查询通过实际信号驱动，未验OS/完整Main/Host/在线。
+- [任务列表上次确认进度74](../tests/RecordedJournalListProgress/README.md)已发布于 `67cd049416ff4d80f2844ce8e7740bf688b15c07`，包含既有60项和14项补证；显示已接取/待提交的记录进度，未知不显示-1，不能当实时进度或可领奖依据。[导航不可用原因](../tests/RecordedNavigationUnavailableReason/README.md)已发布于本截点 `9cb360820a02abfdb9a6b74ae8c898927a0aed13`：329个来源门控场景产生679项纯断言，另60项原生检查。理由与原布尔准入共享同一Readiness且点击时重核；保持原短路顺序、跨图唯一入口和权限，不新增自动等待或请求。它是NEW解释，不是原版文案恢复；两处完整Main接线仅静态审查，实际View/门控夹具不等于完整Main/TCP/Host运行。
+
+截至该截点，装备返回改动本地`7804`尚未推送，不列入已发布成果。NEW玩家准备单槽仍为未接Host/UI、未默认启用的独立实验候选；first只完成原session baseline3，候选因固定旧Shared缺WindupFeedback而编译失败，尚无候选运行通过结论。后续修正/验证须另记，不能用这些发布项补足其证据。原技能学习、资源消耗、技能栏授权与原技能效果也不因普通攻击或准备状态机而自动恢复。
+
+### 后续发布补记：训练装备返回（main 7804a47c4，2026-11-10）
+
+上述9cb360820截点原文保留。协调器随后核实 `7804a47c4c61c01e720e287779c5b9c089218b50` 已成功发布；此前具体push被拒，经新批准原操作一次重试成功，不再处于待发布状态。[返回只读背包31项](../tests/TrainingInventoryReturn/README.md)验证真实state/native View的明确返回入口，仅在当前owner且已确认、无pending/未知/fault/准备ticket时可用；[窄Main路由86项](../tests/TrainingInventoryReturn/evidence/main-route-20261110/README.md)为原31加55，逐字节提取并执行真实CanReturn/Return/Close/Open方法，保持Cancel→打开背包→一次重新读取的顺序，反复调用及过期回调不额外动作。上下文getter、网络发送、背包View和完整异步刷新外围是明确标注的spy，不是完整Main场景/编译、网络或持久化验收。返回不确认穿戴、不清未知锁、不自动重试，不改原关闭/失焦语义；原31、86及全部早期失败证据均保留。

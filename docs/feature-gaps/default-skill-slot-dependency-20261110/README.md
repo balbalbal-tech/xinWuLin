@@ -1,0 +1,29 @@
+# 下一纵向依赖：默认角色授权技能槽，而非复制技能图标
+
+2026-11-10，main 9cb360820 截点静态审计；不新增运行或发布结论。
+
+## 先纠正默认存储身份
+
+普通 server.bat/client.bat 均传 All31Combat/All31SourceMotion/ManualLevel/CharacterDirectory。Start-ConfiguredWorld.ps1:363 选择 NEW-ordinary-training-careers-lobby-v2，:401明确schema14。New_ConfiguredWorldEntry.cs:113–124 实际创建 NewOrdinaryCharacterWorldRootFactory 并交给目录Host，不是Combined/Rebind工厂；该factory.World传trainingDamage:true。OrdinaryPlayerLife.SchemaFor明确TrainingDamageProfile→14。因此默认不是15/16/17/18。以上是代码选择链，不是本次启动实测或用户既有存档读取。
+
+11为普通生命/姿态基础；14在既有生命、任务和装备基础上有来源伤害绑定。15是独立MultiEquipment分区，16叠加ReviewedGuides1267独立命名空间，17是明确GS fresh身份且当前基本Commit拒绝写入的专用profile，18是reviewed guide owner rebind；这些不是14的可任意互换版本，不能把schema数字升级当技能接通。PreparedStrike第一包只11/14既不证明15–18，也不意味着偏离默认schema。尚缺当前Store/WorldSave编译证据及默认Host/UI接线。
+
+## 原技能栏纵向证据
+
+固定原jian2Code@28a9d045的三份源码原字节SHA及Git blob现场重算匹配原manifest，见pins：
+
+- SpellChoseForm.cs:47–59 选快捷槽发本地UserChangeSpell事件，包含spellId/level/slot；:64–79先从SpellState.allSpellLearnInfos读取已学等级加extLevel，枚举可选择等级，未学则隐藏窗口。:85–115按Hero.SpellPage决定槽，并有第一页首槽轻功限制。不能据此断言服务端已持久化快捷栏。
+- SkillGroupSlot.cs:74–88取SpellMgr的实际SpellPrototype并检查安全区旗标后ManualPressSpell，不是点击静态目录就授予技能。
+- SkillBigItemSlot.cs:90之后显示slotData.canCast、已绑定技能图标/等级；Update按CoolDownMgr读取实际剩余时间。该原UI证据不替代当前服务端许可、资源扣取或冷却事实。
+
+当前OriginalSkillUiProjection仅将Saved且身份精确、唯一的服务器技能映射到原SpellStudy；GameUi.OriginalSkillForm仍明确学习/升级未接。Configured入口早return，不拥有旧Business技能书；其BasicAttack栏明确非原技能栏。因此下一最小纵向依赖是“当前目录角色/生命范围内服务端明确授予的槽状态→Host回执/完整状态→UI真实禁用及倒计时→一次意图”，不是把395原条目导入Default就可施放。
+
+给战斗整合建议：首槽继续标NEW实验、固定policy，不冒称原学会技能。服务端协商只对实际schema14授权owner开放；UI必须从返回的owner/slot状态生成，未协商/旧生命/未知结局不显示可用。准备、结算、取消、结果未知与普通All31门共享；服务端剩余时间只能作显示，不由客户端到期自行扣血/解锁。未来原技能需要另接学习账本与等级能力，原技能效果也需明确来源ID，不借本NEW slot推定。
+
+## 不重建全Host的当前依赖验证路线
+
+已有 tests/MultiPartStoreSchema/Store/Store.csproj 是可复用的窄Store构建模板：当前store全部partial（约332KiB）、当前GenericQuestCore（约120KiB）、两嵌入资源5281/11102B，其他7基础库引用固定DLL；AssemblyName保持All31ManualLevelAggregate。不要直接用生产csproj递归重编全部依赖，也不要遗漏partition validation partial而假称当前Store。
+
+下一单独目标可按该模板在独立输出编译当前Store/GenericCore，然后编译当前WorldSave、当前普通factory及session四partial和PreparedStrike候选，引用固定其余库，排除旧All31ManualLevelAggregate/GenericNewQuestCore重复类型。WorldSave的构造签名/内部类型闭包可由既有CombinedProfileWorldFactory/Test.csproj中的生产Compile项筛出，但不带其全量测试、TCP服务器或客户端；内部类型必须同编译单元或真实可访问程序集，不能用同名假类替代。应以编译错误发现的实际类型依赖最小增加并逐项pin，不盲目把Online全目录加入。
+
+此方案尚未编译，不能保证旧Host与当前Store所有类型立即兼容；已有固定DLL身份差异已造成WindupFeedback首轮编译失败。建议独立准备≤2MiB只放脚本/pins/必要小源，复用只读DLL及资源；正式预算由父协调器预先决定并保持原时间/RSS/磁盘/锁保护，不在当前first/fixed目标中偷偷增加闭包或扩大阈值。目标先证明schema14真实factory创建、装备变化权威重读及未知落盘恢复，再做Host窄路由与UI，不以孤立schema11通过代替默认可用。

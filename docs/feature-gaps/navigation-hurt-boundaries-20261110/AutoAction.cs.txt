@@ -1,0 +1,71 @@
+public class AutoAction
+{
+	public static AutoAction Instance { get; } = new AutoAction();
+
+	public MoveToAction MoveToAction { get; private set; }
+
+	public void PendMoveToAction(MoveToAction moveToAction)
+	{
+		moveToAction.isPending = true;
+		MoveToAction = moveToAction;
+	}
+
+	public void PlanMoveToAction(MoveToAction moveToAction)
+	{
+		MoveToAction = moveToAction;
+	}
+
+	public void RunMoveToAction(MoveToAction moveToAction)
+	{
+		MoveToAction = moveToAction;
+		AutoWayCheck();
+	}
+
+	public void ClearMoveToAction()
+	{
+		MoveToAction = null;
+	}
+
+	public bool AutoWayCheck()
+	{
+		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+		if (MoveToAction == null)
+		{
+			return false;
+		}
+		if (MoveToAction.questNavData.instGuid.TID != GameState.Instance.TID || MoveToAction.questNavData.instGuid.MAPID != GameState.Instance.MAPID)
+		{
+			MoveToAction = null;
+			return false;
+		}
+		if (!AutoWay.Instance.RunAutoFindWay(MoveToAction.questNavData.tgtPos, MoveToAction.questNavData.keepDist))
+		{
+			MoveToAction = null;
+			return false;
+		}
+		return true;
+	}
+
+	public bool IsNeedWaiting()
+	{
+		HeroController controller = Hero.Instance.Controller;
+		if (!controller.IsCastingSpell() || controller.IsCanCastingMove())
+		{
+			return controller.m_TutorialComponent.IsInTutorial;
+		}
+		return true;
+	}
+
+	public void OnExectueMoveToAction(MoveToAction moveToAction)
+	{
+		if (moveToAction.questLog == null)
+		{
+			AutoQuest.Instance.StopAuto();
+			AutoState.Instance.autoCombatState = AutoState.AutoCombatState.Pause;
+		}
+		else
+		{
+			AutoState.Instance.StopAutoCombat();
+		}
+	}
+}
