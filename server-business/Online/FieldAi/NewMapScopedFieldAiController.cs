@@ -168,7 +168,12 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
                 else
                 {
                     double destinationX=chase?frame.Position.X:homeX,destinationZ=chase?frame.Position.Z:homeZ;
-                    if(!TryMove(slot,destinationX,destinationZ,settings.Speed*elapsed/1000d))
+                    double step=settings.Speed*elapsed/1000d;
+                    // NEW contact-spacing rule for this existing opt-in owner. Keep full route
+                    // budget around obstructions; direct visible chase must not step into the player.
+                    if(chase&&navigation.ContainsSegment(mapId,slot.X,slot.Z,destinationX,destinationZ))
+                        step=ContactLimitedStep(step,Distance(slot.X,slot.Z,destinationX,destinationZ),settings.Range);
+                    if(!TryMove(slot,destinationX,destinationZ,step))
                     {ClearAggro(slot);SetMode(slot,NewFieldAiMode.Blocked);}
                     else if(slot.X==homeX&&slot.Z==homeZ&&!chase)SetMode(slot,NewFieldAiMode.Idle);
                     else SetMode(slot,chase?NewFieldAiMode.Chasing:NewFieldAiMode.Returning);
@@ -178,6 +183,10 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
             return initial is null?changed:slots.Count(x=>Pose(x.Value)!=initial[x.Key]);
         }
     }
+    // Tiny NEW inward allowance avoids floating-point stalls just outside exact attack range.
+    // Callers supply the already validated finite policy and bounded movement/owner values.
+    internal static double ContactLimitedStep(double budget,double distance,double range)=>
+        Math.Min(budget,Math.Max(0,distance-(range-Math.Min(0.000001,range/2))));
     private bool TryMove(Slot slot,double tx,double tz,double budget)
     {
         if(slot.Settings is not {} settings)return false;

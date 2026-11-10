@@ -1,0 +1,102 @@
+{
+  "status": "isolated candidate; baseline observed overlap; candidate 62 checks passed; production not applied",
+  "baseline_checks": 2,
+  "candidate_checks": 62,
+  "patch": "tests/FieldChaseContactStop/controller.patch",
+  "patch_sha256": "b12f4b4908580ea4510674d3c237c1932421cacff7909ab9440dc58b3ffee03e",
+  "production_files": [
+    {
+      "path": "server-business/Online/FieldAi/NewMapScopedFieldAiController.cs",
+      "candidate": "tests/FieldChaseContactStop/Candidates/NewMapScopedFieldAiController.cs",
+      "baseline_sha256": "9f8d8f53fdc6485d28ed86a28b56da2a96cb43a78b3f9e985c16f405ca5d8f04",
+      "candidate_sha256": "dbb79a96bd9d5044a48b0ac1cb377cde81688bef75008b9b1b195c21901be6db"
+    }
+  ],
+  "text_files": [
+    {
+      "path": "tests/FieldChaseContactStop/Candidates/NewMapScopedFieldAiController.cs",
+      "sha256": "dbb79a96bd9d5044a48b0ac1cb377cde81688bef75008b9b1b195c21901be6db"
+    },
+    {
+      "path": "tests/FieldChaseContactStop/Closure.cs",
+      "sha256": "647063719783796a0c5edf54d908186893ccaa45943881849fc360f57d43750d"
+    },
+    {
+      "path": "tests/FieldChaseContactStop/FieldChaseContactStop.csproj",
+      "sha256": "24ff068af7a23cb1ef198ff5e0040cb020bc9ef80aa4cfabcc2baf3bcf885602"
+    },
+    {
+      "path": "tests/FieldChaseContactStop/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "tests/FieldChaseContactStop/Probe.cs",
+      "sha256": "ffe4d87470a87b5e7981a4b05c0199f4d19294e9b5b117bf0d747e94c361890f"
+    },
+    {
+      "path": "tests/FieldChaseContactStop/Program.cs",
+      "sha256": "022f0e1e8fe33038025d28038fcd72fd6647b4428a84bc7d2e80f2959dbcdb33"
+    },
+    {
+      "path": "tests/FieldChaseContactStop/README.md",
+      "sha256": "b9f69cb68de4cbf316e82c0d652c5a127cd16cb10ccd2c8e4327a7197a053942"
+    },
+    {
+      "path": "tests/FieldChaseContactStop/SourceClosure.props",
+      "sha256": "0624a417a0557b81dbd7c8736a391718c0199e15c8ea26ec96f808cda839adea"
+    },
+    {
+      "path": "tests/FieldChaseContactStop/baseline-result.json",
+      "sha256": "4a14a366bb9a49e6f5f6ac9e0ca29a2ee507d9776897220e254e186bd104559e"
+    },
+    {
+      "path": "tests/FieldChaseContactStop/candidate-result.json",
+      "sha256": "7808c8acc807c41332d037ded8d740b1f677d217c35e0f1b1c501aa10ad94868"
+    },
+    {
+      "path": "tests/FieldChaseContactStop/controller.patch",
+      "sha256": "b12f4b4908580ea4510674d3c237c1932421cacff7909ab9440dc58b3ffee03e"
+    },
+    {
+      "path": "tests/FieldChaseContactStop/first.disk.json",
+      "sha256": "09e928bb35d73ab6c5e9d5c46760d6eba1fde3681ffd0b9c4ee0066b5fc5019b"
+    },
+    {
+      "path": "tests/FieldChaseContactStop/first.log.result.json",
+      "sha256": "2b9c7891d9f31f8a9601ecddc5a5a89c4d46e4525b0d798b17f2c3119e94c15d"
+    },
+    {
+      "path": "tests/FieldChaseContactStop/first.log.txt",
+      "sha256": "853ab481ff4e0a938ef2c9f2044dd787910f27d527651c54251e8e2d36965602"
+    },
+    {
+      "path": "tests/FieldChaseContactStop/host-pins.json",
+      "sha256": "b6806146e68b10a36c59427c9c620733d40a88ee1224448ac8f5e5bb0ff8943d"
+    },
+    {
+      "path": "tests/FieldChaseContactStop/owner_run.py",
+      "sha256": "8e08add37d0890723e7d1fcf5f189244fda966d2f696f53f4666a9b47138b295"
+    },
+    {
+      "path": "tests/FieldChaseContactStop/result-review.md",
+      "sha256": "fc4a0961ca510498d2e504aa10d99b9b5bd5a4d562d2827f05d5c43c46f5bb98"
+    },
+    {
+      "path": "tests/FieldChaseContactStop/run.sh",
+      "sha256": "d255d6f0877e089d9c84d9f3a26ab1eeff1384957b012e279a4950ca209228fe"
+    },
+    {
+      "path": "tests/FieldChaseContactStop/source-pins.json",
+      "sha256": "c793ac5ff155dfeb349bd64dbd75ac46947b900a833c0a9e1f8ef4479b4955b9"
+    },
+    {
+      "path": "tests/FieldChaseContactStop/test-pins.json",
+      "sha256": "451898f5abb8fe74bad8eec62252dc1b72459e42ab7e9a8113f08260ab125e5a"
+    },
+    {
+      "path": "tests/FieldChaseContactStop/verify_inputs.py",
+      "sha256": "2a1a964e9352b6d88981be22871056db4f937887ba2ccc6a8939eadae33763da"
+    }
+  ],
+  "excluded": "PE/PDB/obj/bin/runtime journals/tmp retained locally, not published; no original scene or full Host claim"
+}

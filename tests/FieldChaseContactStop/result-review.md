@@ -1,0 +1,11 @@
+# NEW contact-spacing result
+
+Old source and candidate executed once each within the same guarded first run. Old source records the near-contact overlap: distance 0.3500000000000014 from a 1.6 initial separation with a 1.25 movement budget, despite attack range 1.5. Its 2 checks are baseline observations, not enhancement checks. Candidate's same example ends at 1.4999990000000025 and passes 62 checks. These counts must not be combined into a 64-check feature claim.
+
+Both compilations: 0 warnings, 0 errors. Real configured source-closure check covers 79 types and 1347 candidate signatures. Current controller/catalog/health/policy classes reside in the newly compiled assembly, not old Host stubs. Unchanged 86 dependency DLL pins and all 20 source/18 preparation inputs rechecked after execution.
+
+Guard exit0, no bounded failure; 11.29 seconds; peak group/process RSS372008/224136KiB; target8,499,200B under16MiB; minimum free10,723,835,904B. Runtime lock independently acquired/released after completion. Baseline and candidate PE/PDB, intermediate outputs and separate runtime journals retained locally with SHA records; no test retry occurred.
+
+Boundary, clock/velocity, moving-player, death-and-home-return, obstacle path and invalid-owner scenarios run against actual controller/Core/journal. Obstacle test uses real navigation polygon/portal code on explicitly synthetic geometry, not original world navigation data. Tiny positive range coverage exercises the exact candidate budget helper, while zero/negative/nonfinite range rejection exercises unchanged policy validation. No TCP, whole Host, Godot scene or default launcher was run. Existing experimental admission is unchanged.
+
+Production change is exactly one controller file. All movement still uses TryMove and validates the entire authoritative path. Direct-line navigation must admit the segment before the new cap applies; obstructed routes and returning movement keep original budgets. Already-in-contact branch and strike gate are unchanged; no attack range expansion, damage/HP, cooldown, windup, protocol or save authority changes. Source pins intentionally retain the pre-application baseline; do not rerun this completed target after applying production.
