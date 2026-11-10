@@ -1,0 +1,184 @@
+{
+  "status": "ready_for_review_not_published",
+  "batch": "send-failure-fence",
+  "atomicSourceCount": 2,
+  "production": [
+    {
+      "destination": "client/Business/New_ConfiguredWorldMain.TrainingEquipment.cs",
+      "formalBase": {
+        "path": "/workspace/scratch/82170c2f696a/training-send-receive-fence-preparation-20261110/FORMAL-BASE.cs",
+        "sha256": "8f100632f1db036309aa1603041f2b987d241007d35d5fce5105c884b517f529",
+        "bytes": 10923
+      },
+      "currentFormal": {
+        "path": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/Business/New_ConfiguredWorldMain.TrainingEquipment.cs",
+        "sha256": "8f100632f1db036309aa1603041f2b987d241007d35d5fce5105c884b517f529",
+        "bytes": 10923
+      },
+      "tested87Base": {
+        "path": "/workspace/scratch/82170c2f696a/training-send-receive-fence-preparation-20261110/BASE-TESTED87.cs",
+        "sha256": "539ff6f6496800f2e8ff3ed2f1db12bdadd11872d405d8a2ed86fb162253db93",
+        "bytes": 10925
+      },
+      "candidate": {
+        "path": "/workspace/scratch/82170c2f696a/training-send-receive-fence-preparation-20261110/New_ConfiguredWorldMain.TrainingEquipment.cs",
+        "sha256": "f27cb859106c76a53ab3e97a7550251d68631eda344232b7752260351f63c877",
+        "bytes": 10981
+      },
+      "orderedHunks": [
+        {
+          "order": 1,
+          "dependency": "unpublished fixed-notice87",
+          "before": "status.Text=\"训练装备连接结果未确认；不会自动重发：\"+e.Message;",
+          "after": "status.Text=NewTrainingSendFailureNotice.Describe(trainingEquipment.OutcomeUnknown);",
+          "afterFullSha256": "539ff6f6496800f2e8ff3ed2f1db12bdadd11872d405d8a2ed86fb162253db93"
+        },
+        {
+          "order": 2,
+          "before": "trainingEquipment.TransportFailed(request.RequestId);trainingEquipmentView?.Retire();status.Text=NewTrainingSendFailureNotice.Describe(trainingEquipment.OutcomeUnknown);",
+          "after": "trainingEquipment.TransportFailed(request.RequestId);if(connection.IsReceiveGeneration(receive.Generation)){trainingEquipmentView?.Retire();status.Text=NewTrainingSendFailureNotice.Describe(trainingEquipment.OutcomeUnknown);}",
+          "afterFullSha256": "f27cb859106c76a53ab3e97a7550251d68631eda344232b7752260351f63c877"
+        }
+      ],
+      "formalBaseAtPreparation": {
+        "path": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/Business/New_ConfiguredWorldMain.TrainingEquipment.cs",
+        "sha256": "8f100632f1db036309aa1603041f2b987d241007d35d5fce5105c884b517f529",
+        "bytes": 10923
+      },
+      "compiledCandidateSha256": "f27cb859106c76a53ab3e97a7550251d68631eda344232b7752260351f63c877",
+      "publicationRule": "Recheck exact formal base/absence at publish; atomically publish all sources in this batch."
+    },
+    {
+      "destination": "client/Business/NewTrainingSendFailureNotice.cs",
+      "source": {
+        "path": "/workspace/scratch/82170c2f696a/training-send-failure-notice-preparation-20261110/NewTrainingSendFailureNotice.cs",
+        "sha256": "7c988a539e8a37978a7ea25faad895570db59ae8bfd273e79c4c8f482c918e84",
+        "bytes": 492
+      },
+      "dependency": "required by87 hunk; must be included if not already present",
+      "formalBaseAtPreparation": null,
+      "compiledCandidateSha256": "7c988a539e8a37978a7ea25faad895570db59ae8bfd273e79c4c8f482c918e84",
+      "publicationRule": "Recheck exact formal base/absence at publish; atomically publish all sources in this batch."
+    }
+  ],
+  "priorFrozenManifest": {
+    "path": "/workspace/scratch/82170c2f696a/training-send-receive-fence-publication-20261110/publication-manifest.json",
+    "sha256": "2b6e1416b841afed345c791abc2e9aac6c5841640643e0d7e0d3e43d9053d6c4",
+    "bytes": 6616
+  },
+  "unifiedCompile": {
+    "result": {
+      "path": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/UnifiedClientDeltaCompile/FIRST-RESULT.json",
+      "sha256": "89fca33e4471e374f0c4a147857378880fc9f4b443747e5a0e6e7e1653d8ca8a",
+      "bytes": 1742
+    },
+    "identity": {
+      "path": "/workspace/scratch/82170c2f696a/unified-client-delta-compile-first01-20261110/IDENTITY-RESULT.json",
+      "sha256": "d41144931fa5cdb16f3ff4d1b39ed14617388744f3fd78235eaf2745ee402877",
+      "bytes": 7291
+    },
+    "contract": {
+      "path": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/UnifiedClientDeltaCompile/INPUT-CONTRACT.json",
+      "sha256": "b2c175ebb4107544aaa18e75e29b34c16d0f9831c597d43da1294a54c39bf694",
+      "bytes": 7177
+    },
+    "preservation4543": {
+      "path": "/workspace/scratch/82170c2f696a/unified-client-delta-compile-first01-20261110/PRESERVED-SHA256.json",
+      "sha256": "f9b22f9ecd72c8728df2c2d2c3cd17409abd6660e32affb418df25ce3d589231",
+      "bytes": 947267
+    },
+    "clientDllSha256": "a0713183bb8f9fb36f3b194b226ec9d28dcbd0605339d7901f49a66c11089ef3",
+    "clientSources": 1518,
+    "scope": "Complete Client compiled with 9 overlays including combat1184 three sources. These two publication batches EXCLUDE combat1184. Separate publication subsets were NOT separately recompiled. No new native or Main gameplay execution.",
+    "warnings": "CS8602 New_ConfiguredWorldMain.BasicAttack.cs(54,57)"
+  },
+  "evidenceReferences": [
+    {
+      "path": "/workspace/scratch/82170c2f696a/training-send-receive-fence-validation-20261110/first01.result.json",
+      "sha256": "d27dcb72e37443e60bb74323bc6c11c0654def96b4770a65bb8bb80401cf7e46",
+      "bytes": 987
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/training-send-receive-fence-validation-20261110/runtime/step0.log",
+      "sha256": "4277943053824085dcfec1c0253ae39917fea3c36ebd8a80ff1679f6f183508f",
+      "bytes": 853
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/training-send-receive-fence-validation-20261110/runtime/step1.log",
+      "sha256": "1751eb23f111399abf2aa5c0dfdc9f6e8b0d6548a14da420a440c709c7198e95",
+      "bytes": 25300
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/training-send-receive-fence-validation-20261110/first01-preserved/sha256.json",
+      "sha256": "6a214a795b60d4ff2abe4f42af5e8a74cea54769a3c3cdf523f6352f692345ae",
+      "bytes": 19853
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/training-send-receive-fence-validation-20261110/first01-preserved/scope.json",
+      "sha256": "f792f4467e57a67c3b849095febc87631b0c619b184283e9ee2e7be43097b153",
+      "bytes": 599
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/training-send-receive-fence-validation-20261110/prepared-inputs.json",
+      "sha256": "a90fe61465cfea34257061cf06d8bccf92cff388093b1d2183a32ea32428ba76",
+      "bytes": 6153
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/training-send-receive-fence-validation-20261110/compiled-sources.json",
+      "sha256": "f64fe689b12c63ab3c011ba031990bd93d1a00482f0f98485bc1420e42cb0b89",
+      "bytes": 1142
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/training-send-receive-fence-validation-20261110/SourceIdentity.cs",
+      "sha256": "9827fe7ca74107e0d30a9d0e6062995cdceb02f600613ced35622413d5525054",
+      "bytes": 4086
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/training-send-receive-fence-validation-20261110/Program.cs",
+      "sha256": "0ee9dc20d31bcf152753e3d7941c5fee7431b63bbe037493ce42fe15b115c583",
+      "bytes": 6020
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/training-send-receive-fence-validation-20261110/Harness.cs",
+      "sha256": "b79a34f3cfd867daf495c34920e4dffd511c3cfd73f52d3035cfe54f6094adc2",
+      "bytes": 2359
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/training-send-receive-fence-preparation-20261110/MainMethods.cs",
+      "sha256": "4763e990c503604111d8e15fc1d7f9c15b946daf867f2393ced4dba78b8eb409",
+      "bytes": 3154
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/training-send-receive-fence-validation-20261110/HARDENING.md",
+      "sha256": "6e5ec1d72c94d86d55394e7875f57d0541c7513616147ab6740979ed2f7131c5",
+      "bytes": 756
+    }
+  ],
+  "prior87Publication": {
+    "path": "/workspace/scratch/82170c2f696a/training-send-failure-notice-validation-20261110/publication-manifest.json",
+    "sha256": "cc148f9580f97efa2335eb5be432867345379059ce4937dfba5df8b695923d14",
+    "bytes": 11502
+  },
+  "additional87Evidence": [
+    {
+      "path": "/workspace/scratch/82170c2f696a/training-send-failure-notice-validation-20261110/RESULT.md",
+      "sha256": "305f2a352d2a0aabd25e18eb7b8a55c1cc57214433f1de0fd6c3990377510009",
+      "bytes": 2831
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/training-send-failure-notice-validation-20261110/first01.log",
+      "sha256": "c11e64e2392e11cc9fd959e4aaa69e321890f25613033eede8e0daec5184f1e9",
+      "bytes": 7444
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/training-send-failure-notice-validation-20261110/first01-preserved/evidence-index.json",
+      "sha256": "820e0bef800cda54640a44890f83a6a206d4ebab2fdfa4468b0264a596d9c875",
+      "bytes": 18169
+    }
+  ],
+  "boundaries": [
+    "87 notice helper is unpublished prerequisite included in same 2-source batch. Ordered formal→87→fence composition and final full SHA are specified.",
+    "406 exact Task-adapted methods plus realState, not Socket/native/Main gameplay. Complete Main now compile verified only.",
+    "TransportFailed preserved before receive UI fence; same-receive generic late catch not solved."
+  ]
+}

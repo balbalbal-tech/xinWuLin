@@ -107,7 +107,7 @@ public partial class NewConfiguredWorldMain
    if(Volatile.Read(ref outcome)!=(int)GameConnection.BinaryWriteOutcome.SocketWriteCompleted||!transport.Connected)throw new IOException("training_equipment_write_unknown");
   }
   catch(Exception e)when(NewConfiguredWorldClientInputs.IsRecoverable(e))
-  {if(gracefulExitStarted)RecordGracefulApplicationFault("admitted_trainingequipment_send_failed:"+e.GetType().Name);if(ReferenceEquals(transport,connection)&&local==generation){trainingEquipment.TransportFailed(request.RequestId);trainingEquipmentView?.Retire();status.Text="训练装备连接结果未确认；不会自动重发："+e.Message;}}
+  {if(gracefulExitStarted)RecordGracefulApplicationFault("admitted_trainingequipment_send_failed:"+e.GetType().Name);if(ReferenceEquals(transport,connection)&&local==generation){trainingEquipment.TransportFailed(request.RequestId);if(connection.IsReceiveGeneration(receive.Generation)){trainingEquipmentView?.Retire();status.Text=NewTrainingSendFailureNotice.Describe(trainingEquipment.OutcomeUnknown);}}}
    }
   catch(Exception gracefulError)
   {if(gracefulExitStarted)RecordGracefulApplicationFault("callback_SendTrainingEquipment_failed:"+gracefulError.GetType().Name);throw;}

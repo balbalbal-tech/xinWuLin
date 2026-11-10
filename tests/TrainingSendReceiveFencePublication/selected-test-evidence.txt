@@ -1,0 +1,74 @@
+PASS actual source PDB identities 10; training-state/receive-fence-main-excerpts required sources; generated docs separately enumerated
+PASS 1 actual await suspended Readcurrent0
+PASS 2 exact realState risk vector unchanged Readcurrent0
+PASS 3 only stale receive presentation gated Readcurrent0
+PASS 4 no resend and callback disposed Readcurrent0
+PASS 5 fixed87 notice retained
+PASS 6 actual await suspended Readcurrent1
+PASS 7 exact realState risk vector unchanged Readcurrent1
+PASS 8 only stale receive presentation gated Readcurrent1
+PASS 9 no resend and callback disposed Readcurrent1
+PASS 10 fixed87 notice retained
+PASS 11 actual await suspended Readcurrent2
+PASS 12 exact realState risk vector unchanged Readcurrent2
+PASS 13 only stale receive presentation gated Readcurrent2
+PASS 14 no resend and callback disposed Readcurrent2
+PASS 15 fixed87 notice retained
+PASS 16 actual await suspended Readreceive0
+PASS 17 exact realState risk vector unchanged Readreceive0
+PASS 18 only stale receive presentation gated Readreceive0
+PASS 19 no resend and callback disposed Readreceive0
+PASS 81 old callback cannot change new authenticated flight
+PASS 82 new flight still admits its own reply
+PASS 88 old callback cannot change new authenticated flight
+PASS 89 new flight still admits its own reply
+PASS 95 old callback cannot change new authenticated flight
+PASS 96 new flight still admits its own reply
+PASS 116 stale UI does not erase unknown mutation
+PASS 122 stale UI does not erase unknown mutation
+PASS 128 stale UI does not erase unknown mutation
+PASS 183 old callback cannot change new authenticated flight
+PASS 184 new flight still admits its own reply
+PASS 190 old callback cannot change new authenticated flight
+PASS 191 new flight still admits its own reply
+PASS 197 old callback cannot change new authenticated flight
+PASS 198 new flight still admits its own reply
+PASS 218 stale UI does not erase unknown mutation
+PASS 224 stale UI does not erase unknown mutation
+PASS 230 stale UI does not erase unknown mutation
+PASS 285 old callback cannot change new authenticated flight
+PASS 286 new flight still admits its own reply
+PASS 292 old callback cannot change new authenticated flight
+PASS 293 new flight still admits its own reply
+PASS 299 old callback cannot change new authenticated flight
+PASS 300 new flight still admits its own reply
+PASS 381 old callback cannot change new authenticated flight
+PASS 382 new flight still admits its own reply
+PASS 388 old callback cannot change new authenticated flight
+PASS 389 new flight still admits its own reply
+PASS 395 old callback cannot change new authenticated flight
+PASS 396 new flight still admits its own reply
+PASS 397 success branch really suspended
+PASS 398 original stale success fence SocketWriteCompleted
+PASS 399 success branch really suspended
+PASS 400 original stale success fence NotConnected
+PASS 401 success branch really suspended
+PASS 402 original stale success fence CancelledBeforeWrite
+PASS 403 success branch really suspended
+PASS 404 original stale success fence WriteFailed
+PASS 405 success branch really suspended
+PASS 406 original stale success fence Closing
+TRAINING_RECEIVE_FENCE_PASS 406; tested87/candidate exactMain excerpts with realState; not fullMain/socket/native; same-receive general stale callback NOT fixed
+
+Original87 summary (historical boundary before unified compile):
+# Training transaction send-failure guidance:87 narrow checks passed
+
+First01 session54693 exit0,3.01s,group317440/process166480KiB,0 warnings/errors,no guard/monitor stop.31pins100de5138b7e4da31c8e50f465e17ae1bccb21e673bb0abb1ec6285b59b33591. Independently reran verify_inputs after execution:31 input identities and old29 wording draft preserved; not an automatic posttrap. Runtime lock actually reacquired/released, no active guard remained.
+
+Production changes only one existing Main.TrainingEquipment catch assignment and a fixed guidance helper. After the unchanged actual TransportFailed call, actual global OutcomeUnknown selects “训练装备操作结果仍未确认，本会话保持锁定。请重新连接后读取最终存档，不要重复领取或装备。” Otherwise “训练装备请求未完成。入口可用后请手动重新打开核对，不会自动重试。” Neither echoes exception.Message nor infers live connection, makes entry available, clears a lock, resends, or promises snapshots cleared. Unknown can precede the current retired Read; the wording does not attribute it to that request.
+
+10 Compile sources: real TrainingClientState/AppearanceState/TrainingProtocol, new helper,6 fixtures. Complete Main file statically pinned. Both baseline and candidate literal SendTrainingEquipment methods are compiled with only reversible async void->Task fixture conversion so the harness can await. This does not verify actual async-void exception propagation, complete Main, GameConnection/TCP, native header geometry, real Store or full client acceptance. Transport/UI/graceful spies and exact Packet/write-outcome bridge are explicit.
+
+87 assertions: real Read/Prepare/Confirm/Cancel flights created through actual State APIs, valid synthetic state/prepared replies, three recoverable exception families, old raw sentinel echo versus fixed notice, exact state/Pending/MutationPending/ViewGeneration equivalence, one send/retirement, unknown stays locked; original transport/local-generation/receive-generation/retired-request behavior, all original outcome×Connected branches without liveness inference; already-unknown retired request, original type-only graceful log and unadmitted zero-send. Existing catch lacks receive-generation check; deliberately unchanged, not claimed fixed. No automatic retry or expanded equipment authority.
+
+Original29 was never run: only its helper wording and pins were preserved before changing “结果未知/已锁定” to “操作结果仍未确认/保持锁定”. Do not count that draft as a failed test. All preservation and runtime bytes stay in original192KiB preparation/8MiB cumulative60s512group384processheap256 limits. No certificate content is read/copied/exported; no real Store created. Old nativeInspectionPage38 remains paused and untouched.
