@@ -1,0 +1,15 @@
+{
+  "two_exact_hunks": [
+    {
+      "old": "    if(retaliators.TryGetValue(r.EntityId,out var manuallyHit)&&manuallyHit.Generation==r.Generation)manuallyHit.ReturnEligible=false;\n",
+      "new": "    if(retaliators.TryGetValue(r.EntityId,out var manuallyHit)&&manuallyHit.Generation==r.Generation)manuallyHit.ReturnEligible=EligibleOrdinaryHitReturn(outcome.Target);\n"
+    },
+    {
+      "old": "     retaliators[target.Identity.EntityId]=new(target.Identity.EntityId,target.Generation,player.LifeSequence,checked(now+NewConfiguredOrdinaryRetaliationPolicy.Current.FirstDelayMilliseconds),checked(now+OrdinaryChaseTickMilliseconds));\n",
+      "new": "     retaliators[target.Identity.EntityId]=new(target.Identity.EntityId,target.Generation,player.LifeSequence,checked(now+NewConfiguredOrdinaryRetaliationPolicy.Current.FirstDelayMilliseconds),checked(now+OrdinaryChaseTickMilliseconds)){ReturnEligible=EligibleOrdinaryHitReturn(target)};\n"
+    }
+  ],
+  "reverse_restores_pre_ai": true,
+  "new_sha256": "c6f9ecd3a432bc39cfe1970c17989f6711849337a05226be9f49c5840f955bf1",
+  "status": "static composition only; not covered by component56"
+}

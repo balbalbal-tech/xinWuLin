@@ -1,0 +1,75 @@
+{
+  "status": "247 component assertions passed; no Host/default activation",
+  "production_candidates": {
+    "status": "isolated uncompiled candidates; no runtime",
+    "base_files": {
+      "server-business/Online/New_ConfiguredManualLevelCombatSession.cs": "ea586e5534b65409b9c7a4fda97ce1829e9ed83ebbafefc5697c0a51e60e94fb",
+      "server-business/Online/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs": "3e8791ac6ac563ec44ae5fdc1c40c2d4f6357fa6f72238c2ba6cfc77a6e4d119",
+      "shared/New_ConfiguredPreparedStrikeProtocol.cs": "d5f3249fc94c8dff014767237f4691778a0ee0d889f468584f6d164e6f43a6df"
+    },
+    "candidates": {
+      "New_ConfiguredManualLevelCombatSession.cs": "c6f9ecd3a432bc39cfe1970c17989f6711849337a05226be9f49c5840f955bf1",
+      "New_ConfiguredObservedPreparedStrikeProtocol.cs": "7d74b7f5896d92505d1563192a9f678e36b82e94e87023d3ee49473fed7bf8c2",
+      "New_ConfiguredManualLevelCombatSession.PreparedStrike.cs": "8d4aee7bf7589120cc66dc12a3d319c8601db8d410ba811d57ec7d74eb99cc73"
+    },
+    "dependencies": [
+      "Watch35 exact Store candidates",
+      "ObservedFinal56 exact Core/Store candidates"
+    ],
+    "mode": "NEW-configured-observed-prepared-ordinary-strike-v2",
+    "schema": 14,
+    "base_reference": "tests/OrdinaryPreparedStrikeComposition/Candidates/New_ConfiguredManualLevelCombatSession.cs",
+    "additional_composition_prerequisites": [
+      "tests/OrdinaryHitReturn/Candidates/New_ConfiguredManualLevelCombatSession.Proximity.cs",
+      "tests/OrdinaryHitReturn/Candidates/New_ConfiguredOrdinaryReturnRoute.cs"
+    ]
+  },
+  "text_files": {
+    "Candidates/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs": "8d4aee7bf7589120cc66dc12a3d319c8601db8d410ba811d57ec7d74eb99cc73",
+    "Candidates/New_ConfiguredManualLevelCombatSession.cs": "c6f9ecd3a432bc39cfe1970c17989f6711849337a05226be9f49c5840f955bf1",
+    "Candidates/New_ConfiguredObservedPreparedStrikeProtocol.cs": "7d74b7f5896d92505d1563192a9f678e36b82e94e87023d3ee49473fed7bf8c2",
+    "Core/Core.csproj": "f92bea305993133a37042f54ff360f8a859508c1dd3d3ff0d2483d9d56bab5fc",
+    "NuGet.Config": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+    "Owner.csproj": "1239e4fafbf8103d8b1c6b3eb968de1238532a88e3f124cd11b1862a611b9c03",
+    "Probe.cs": "826e21ee8d4fde2569b3278b9d8607fa253fde8af0831e49a9195e4cfd5224c0",
+    "Program.cs": "ac099960be1248f8f8299c22c24b8817e418b3f25338375ab32670ad120f5ff9",
+    "README.md": "c50f8a06d964d0f795c6576ade1ed78e329add8be27ae4b400410aa7f1e8a27b",
+    "RESULT.md": "dba6b3f0dd942f225adc74f9b85924b5a1f49e3c28c1ca8e38f2ab4e4c20da3f",
+    "STATIC-BOUNDARIES.md": "71c332ed9e1843a61f2345125943c3fbe521ff9e3a31f31f1723c0376bb82d2e",
+    "SourceIdentity.cs": "706455e3a2d02a7aadcea6049d78abf9207e262f7dc07f20dbe840bf82afb11b",
+    "Store/Store.csproj": "fab186e93f559f01b8c4cbc1791194ff60384604ded969ea06f74a78f73d2d97",
+    "ai-compose-proof.json": "8bce64a60a35587fa821487cd633ffef7776074a48d782738e5a174d061c6f85",
+    "candidate-manifest.json": "c92c6501e8200364db4abeea2c11627f3fedeb2fd6284ade504013cbf20b38ea",
+    "first.disk.json": "bb8e3a5a976758fcb87c10dae479571996c1085c5086710c53f01d586d164b66",
+    "first.log": "4da1a8f2dc6e74cbf850fb568fa7ce9a317a7a1122256d2c6972640dbe16491c",
+    "first.log.result.json": "38c55ce01aa15f913b0ab0563d3b248afd5df03799b178745944e576a471fe35",
+    "first.started": "7c172afd4506248c4d422eacd7cee737e234cb03e6e9e418b0ecb61de346f0f6",
+    "input-pins.json": "e0babd6621e0c87b161dda9f2e6c31830abf259381006b6218acfdc05802519e",
+    "owner-session-from-ea586.patch": "de44c6164955b3d8123aa6d5f407ffbbff987f4a42d92b0ebfc42b442851ab09",
+    "owner_run.py": "ab4a5a0b8dabe948cbaeee2b91ba54a0fa331c6d233f165872fe0a205fcc8777",
+    "pre-ai-compose/Candidates/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs": "75ff81ec24d7f08897d5bb2485d5864d899356e08b1f7d19b44c5c3d3c6187a6",
+    "pre-ai-compose/Candidates/New_ConfiguredManualLevelCombatSession.cs": "7620b13e8ad6e360817ccada00f865c8cc75427965062c42a5bb99b34cd1e19b",
+    "pre-ai-compose/Candidates/New_ConfiguredObservedPreparedStrikeProtocol.cs": "aa3d9dcad610a9d3822b022fb89ddaf1a4b0a496b9a198de715193ff236bfade",
+    "pre-ai-compose/candidate-manifest.json": "5fa9f9a1c6f9c65923c924171bfab99af95db99e1e0ba9b81c58edaf3de5aba5",
+    "pre-external-fault-dispose-review/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs": "b3a4b501fe6c4e6f783ba4742f70136e8b71706190e8c36a6f99082e6a7c2f3e",
+    "pre-external-fault-dispose-review/Probe.cs": "a663e0f6818fcba9e5fc909fccd69d2b0353d8215419fa7de22f6f3058812470",
+    "pre-external-fault-dispose-review/README.md": "76c6f5f5eee406ce9c402fc71ca956bc4921122df218b5ceb9644807556488ae",
+    "pre-external-fault-dispose-review/STATIC-BOUNDARIES.md": "41791792dbf55d286a4a95a535ae30fe4c55e4f55448baf197adba0bd6375d7d",
+    "pre-external-fault-dispose-review/candidate-manifest.json": "9fa6aec2b8648cec3af1e3904ecfdb409184f18bfd2c4989a36aef0afc40f01c",
+    "pre-external-fault-dispose-review/input-pins.json": "fd5615ee5e2de0439154775b19d3a5b866cdc0f3011718428cc03b06068a302d",
+    "pre-null-validation-fix/New_ConfiguredObservedPreparedStrikeProtocol.cs": "aa3d9dcad610a9d3822b022fb89ddaf1a4b0a496b9a198de715193ff236bfade",
+    "pre-null-validation-fix/candidate-manifest.json": "daa511127a8974e2e29922178e4ec7b1bb48d6813c166b4f7812911f1ce33338",
+    "pre-observer-reentry-review/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs": "8b1e28b8928fc19a1bc37d2c5894a391a912c8acd382d57e7b6c104d06ba5bf5",
+    "pre-observer-reentry-review/Probe.cs": "d73728d5e274c339240fafecd5a7bb2d385fc08156361087c264ad4503728266",
+    "pre-observer-reentry-review/candidate-manifest.json": "cac247ecf1c1b98fa74ec52353a2b153fc787c128c4af8b1e13dd9e6f0af4fce",
+    "pre-read-after-due-review/Probe.cs": "17458c3f995a6ec9433619e6321a72740bdd5d6ea90c685b38f4d952d0fbe6a9",
+    "pre-static-retirement-fix/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs": "75ff81ec24d7f08897d5bb2485d5864d899356e08b1f7d19b44c5c3d3c6187a6",
+    "pre-static-retirement-fix/candidate-manifest.json": "9303c6dc1edaca7c4968dbd2fb6960e8288467e02d1223a8483e17105c880c8b",
+    "run.sh": "907019f0fe4c5d8c24d8b111192f7bcbe44fba26cf0a4412baf8bdd761207260",
+    "source-groups.json": "42d408872770554c14206446e2169704f6605d7bbf9f415dbfdefca05c0b19b7",
+    "v1-preservation-proof.json": "3389877d4663ec4f8ba7fb322b7c1eaadeb0b1b527a19bf89ed6be2fc79689f4",
+    "verify_inputs.py": "675ef06bf40ea39c62c1985c6b91bfb64dd91ebebed09f1b8ea4f2806bf38bcd"
+  },
+  "retained_evidence_manifest": "first-preserved/sha256.json",
+  "retained_private_roots_and_binaries_not_publication": true
+}

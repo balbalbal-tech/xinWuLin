@@ -1,0 +1,30 @@
+PASS baseline/candidate current source and fixed Store/dependency identities
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.20
+PASS actual owner source identities 18; MVID=f95ee684-0c52-4dd0-8c60-9960966fcce9; SHA=F183ADCE702169064F428B3C46FA3D48C8FE7AFE128D17D30814EC5FAB98D4E5
+PASS actual store source identities 30; MVID=9a1a48df-ec4a-4109-bf52-b3cae55b2f8d; SHA=AD2E630EE2C85D170E5AAF9100F03F96DAD29DAD18E8295FCED6FC4581796E3D
+PASS actual core source identities 16; MVID=faaaa694-7fb4-4016-9d9a-74e65e546004; SHA=C275711B3E71C3B0D359050A408EBECEEC8CF5C9D9FF58B2248D92D2E806E334
+PASS 1 actual legacy Store schema11, no reflected schema mutation
+PASS 2 actual schema11 rejects v2 opt-in
+PASS 3 schema11 v2 rejection does not observe or write
+PASS 4 schema11 original v1 admission remains supported
+PASS 5 actual fresh default14 directory selection authority
+PASS 6 current actual Store schema14
+PASS 7 actual source map navigation supports bounded test direction; no synthetic mesh
+PASS 8 v2 observer reentrant v1 enable rejected
+PASS 9 explicit observed v2 schema14 owner enables
+PASS 10 v2 observer reentrant v1 enable rejected
+PASS 11 actual current14 v2 starts before clock rollback
+PASS 12 v2 observer reentrant v1 enable rejected
+PASS 13 299ms remains uncommitted before rollback
+PASS 14 monotonic rollback explicitly retires preparation
+PASS 15 rollback retirement publishes no Store or target mutation
+PASS 16 later clock recovery never resumes retired preparation
+PASS 17 retired owner does not accept new preparation after rollback
+PASS 18 read retains cancelled clock terminal
+PASS 18 real legacy admission and clock boundaries; no Host/TCP
+PASS baseline/candidate current source and fixed Store/dependency identities

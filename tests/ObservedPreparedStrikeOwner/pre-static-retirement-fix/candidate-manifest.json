@@ -1,0 +1,24 @@
+{
+  "status": "isolated uncompiled candidates; no runtime",
+  "base_files": {
+    "server-business/Online/New_ConfiguredManualLevelCombatSession.cs": "ea586e5534b65409b9c7a4fda97ce1829e9ed83ebbafefc5697c0a51e60e94fb",
+    "server-business/Online/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs": "3e8791ac6ac563ec44ae5fdc1c40c2d4f6357fa6f72238c2ba6cfc77a6e4d119",
+    "shared/New_ConfiguredPreparedStrikeProtocol.cs": "d5f3249fc94c8dff014767237f4691778a0ee0d889f468584f6d164e6f43a6df"
+  },
+  "candidates": {
+    "New_ConfiguredManualLevelCombatSession.PreparedStrike.cs": "75ff81ec24d7f08897d5bb2485d5864d899356e08b1f7d19b44c5c3d3c6187a6",
+    "New_ConfiguredManualLevelCombatSession.cs": "c6f9ecd3a432bc39cfe1970c17989f6711849337a05226be9f49c5840f955bf1",
+    "New_ConfiguredObservedPreparedStrikeProtocol.cs": "aa3d9dcad610a9d3822b022fb89ddaf1a4b0a496b9a198de715193ff236bfade"
+  },
+  "dependencies": [
+    "Watch35 exact Store candidates",
+    "ObservedFinal56 exact Core/Store candidates"
+  ],
+  "mode": "NEW-configured-observed-prepared-ordinary-strike-v2",
+  "schema": 14,
+  "base_reference": "tests/OrdinaryPreparedStrikeComposition/Candidates/New_ConfiguredManualLevelCombatSession.cs",
+  "additional_composition_prerequisites": [
+    "tests/OrdinaryHitReturn/Candidates/New_ConfiguredManualLevelCombatSession.Proximity.cs",
+    "tests/OrdinaryHitReturn/Candidates/New_ConfiguredOrdinaryReturnRoute.cs"
+  ]
+}

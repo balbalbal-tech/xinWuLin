@@ -1,0 +1,41 @@
+{
+  "status": "101 no-opcode component checks passed; no Host registration",
+  "production_candidates": {
+    "status": "uncompiled isolated no-opcode codec/route",
+    "base": {
+      "server-business/Online/New_ConfiguredPreparedStrikeRoute.cs": "bc868f6f794a0e3a933f71f8c4fdbb1ab282e1219de4e136d826b612c65ac382",
+      "shared/New_ConfiguredPreparedStrikeRouteProtocol.cs": "d02d615ffcc2e308fdabd17283f7ca0a7ae38aaa5f602ab93c47cc3fe0acfd57"
+    },
+    "candidates": {
+      "New_ConfiguredObservedPreparedStrikeRouteProtocol.cs": "0fda4711390b4348b05c484849574f9b36e6fd5e16992c03598208df7cc32433",
+      "New_ConfiguredObservedPreparedStrikeRoute.cs": "ae0cf8b45d9efe874a1ed1b15ddce0e082c3eb21b9e607d634997acfa1518cea"
+    },
+    "changes_to_official_sources": false,
+    "opcode_allocations": [],
+    "depends_on": "exact owner247 plus boundary18; not registered in Host"
+  },
+  "text_files": {
+    "NuGet.Config": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+    "Probe.cs": "dd3421e43077c1b82314488b309d576673b4bcb29568a0e26f746c281b733c8c",
+    "input-pins.json": "6c2d54283dec96dc5e0d21b0e09c5f1d614e2dd1e7ddc068d58d81c0be30c0e4",
+    "first.started": "22bb70b17d846a0b883a3989196d312d0c0fcd8ba8c782efbb71cfd0bc489084",
+    "candidate-manifest.json": "7dd06a34cffc2167549f297670f5c4ed217aa32f58e8fdd9973af1fcb4ae6d13",
+    "SourceIdentity.cs": "8f32cc509cfe906b51cd81d10aa5af9b7412449cad35550b72075de2388b195e",
+    "RESULT.md": "608681101a1ac38beb90fa21424a4dd79126365037d4baeb98db44e96d598618",
+    "Owner.csproj": "d26c1a9b3dc917de735a639d13d8c4c5df390341fe7e4bdda7cbab2c5f77aa86",
+    "first.log.result.json": "ecf31e22379a25a07c43a64a02f2d02f935af1da7316abf6af60066c376f1a7e",
+    "verify_inputs.py": "675ef06bf40ea39c62c1985c6b91bfb64dd91ebebed09f1b8ea4f2806bf38bcd",
+    "first.log": "6d6e9ff9a28450aff688228c35493562b23403070a1cb69f5edb45d0913b4b1a",
+    "Program.cs": "93aee85f5dd739f6859cf16689d71846b20e3b6676c47a7cfd0c369d74849510",
+    "run.sh": "37b639ca1ed4bf6839ae2502bf3b6d9b0da832d5202b2ea2f9ecaef42b8ff2ab",
+    "owner_run.py": "2ec54bd74a057c940c78c5fd04b4f252bbc38c561ae092d0fd02a5af5efc610f",
+    "README.md": "b3b689b3a2b399933786a4066da9b8ea56c6304f23f5926cd17377b729555d11",
+    "first.disk.json": "41904131c4218850c53a2a24af3fe911a9ab7f55409a0248df3b803a5067f051",
+    "source-groups.json": "feeb55466acddf3885110eadb3e6554a6d8771dd85bb04c4b885d6707bad42dd",
+    "Candidates/New_ConfiguredObservedPreparedStrikeRouteProtocol.cs": "0fda4711390b4348b05c484849574f9b36e6fd5e16992c03598208df7cc32433",
+    "Candidates/New_ConfiguredObservedPreparedStrikeRoute.cs": "ae0cf8b45d9efe874a1ed1b15ddce0e082c3eb21b9e607d634997acfa1518cea",
+    "pre-matrix-review/Probe.cs": "be8155e7b20275794b7c67e8b2c300b264409b9e0151f52c135622a988bf70db"
+  },
+  "retained_private_evidence": "first-preserved/sha256.json",
+  "opcode_allocations": []
+}

@@ -1,0 +1,674 @@
+{
+  "status": "explicit whitelist proposal only; no Git writes",
+  "production_count": 3,
+  "evidence_count": 104,
+  "paths_count_excluding_this_manifest": 107,
+  "production": [
+    {
+      "source": "tests/ObservedPreparedStrikeOwner/Candidates/New_ConfiguredManualLevelCombatSession.cs",
+      "destination": "server-business/Online/New_ConfiguredManualLevelCombatSession.cs",
+      "before_sha256": "ea586e5534b65409b9c7a4fda97ce1829e9ed83ebbafefc5697c0a51e60e94fb",
+      "after_sha256": "c6f9ecd3a432bc39cfe1970c17989f6711849337a05226be9f49c5840f955bf1",
+      "operation": "replace_exact_base"
+    },
+    {
+      "source": "tests/ObservedPreparedStrikeOwner/Candidates/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+      "destination": "server-business/Online/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+      "before_sha256": "3e8791ac6ac563ec44ae5fdc1c40c2d4f6357fa6f72238c2ba6cfc77a6e4d119",
+      "after_sha256": "8d4aee7bf7589120cc66dc12a3d319c8601db8d410ba811d57ec7d74eb99cc73",
+      "operation": "replace_exact_base"
+    },
+    {
+      "source": "tests/ObservedPreparedStrikeRoute/Candidates/New_ConfiguredObservedPreparedStrikeRoute.cs",
+      "destination": "server-business/Online/New_ConfiguredObservedPreparedStrikeRoute.cs",
+      "before_sha256": null,
+      "after_sha256": "ae0cf8b45d9efe874a1ed1b15ddce0e082c3eb21b9e607d634997acfa1518cea",
+      "operation": "add_exact_absent"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "tests/ObservedPreparedOwnerBoundaryPreparation/NuGet.Config",
+      "bytes": 74,
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "tests/ObservedPreparedOwnerBoundaryPreparation/Owner.csproj",
+      "bytes": 4822,
+      "sha256": "be7600e03e87dec78354ada6a791a6b76c577350762dc139773e6d766b28bd47"
+    },
+    {
+      "path": "tests/ObservedPreparedOwnerBoundaryPreparation/PLAN.md",
+      "bytes": 1752,
+      "sha256": "e2a93cd9d8f47bc40b04e04b3da6618128e5b69478e2aa77dc378a935b56564e"
+    },
+    {
+      "path": "tests/ObservedPreparedOwnerBoundaryPreparation/Probe.cs",
+      "bytes": 11641,
+      "sha256": "8c700d55f3775e199f7729a80f347c21f0596ff16b4b3bf7fb588a9476952773"
+    },
+    {
+      "path": "tests/ObservedPreparedOwnerBoundaryPreparation/Program.cs",
+      "bytes": 964,
+      "sha256": "93aee85f5dd739f6859cf16689d71846b20e3b6676c47a7cfd0c369d74849510"
+    },
+    {
+      "path": "tests/ObservedPreparedOwnerBoundaryPreparation/RESULT.md",
+      "bytes": 1549,
+      "sha256": "66f8ca8b8c04fdd39b3175fe0b82d601ac0c822e0163b291bb4d488037dccbed"
+    },
+    {
+      "path": "tests/ObservedPreparedOwnerBoundaryPreparation/SourceIdentity.cs",
+      "bytes": 4345,
+      "sha256": "0b1475b200453a10304eea16fd63f2f2debb305d3aefe8832166536c57aed785"
+    },
+    {
+      "path": "tests/ObservedPreparedOwnerBoundaryPreparation/final-review-manifest.json",
+      "bytes": 1620,
+      "sha256": "665cf8d563f698f3c09cce2ed4971af0c34b0a9a413cf4c09a3ff09e511bfde9"
+    },
+    {
+      "path": "tests/ObservedPreparedOwnerBoundaryPreparation/first-preserved/sha256.json",
+      "bytes": 8732,
+      "sha256": "f7bd7a0c1b92e4424a008f653bdddb94bd4a87824a7ed2129790d1da870324d8"
+    },
+    {
+      "path": "tests/ObservedPreparedOwnerBoundaryPreparation/first.disk.json",
+      "bytes": 458,
+      "sha256": "1678950fc083cf9ef6e1634b59e60a4ff90e9cac7acc76d4bf6b3193830ea282"
+    },
+    {
+      "path": "tests/ObservedPreparedOwnerBoundaryPreparation/first.log",
+      "bytes": 1741,
+      "sha256": "eb46230652299fdca9adea5311c7c7ca8d4ff8e9d49de814720918fe0430b993"
+    },
+    {
+      "path": "tests/ObservedPreparedOwnerBoundaryPreparation/first.log.result.json",
+      "bytes": 319,
+      "sha256": "0d2a75fe8f34704617038ec0d48907a360d214c7d306352f9ff504972722c554"
+    },
+    {
+      "path": "tests/ObservedPreparedOwnerBoundaryPreparation/first.started",
+      "bytes": 17,
+      "sha256": "a1bcb9a294007b8bd5db91848a4ec3f0546415a9d4f45471acb990f0b13cead7"
+    },
+    {
+      "path": "tests/ObservedPreparedOwnerBoundaryPreparation/input-pins.json",
+      "bytes": 38707,
+      "sha256": "e7a0fe2be47e2bfb808d2895eb58eef62121be38debf8d64ae067af3e1715361"
+    },
+    {
+      "path": "tests/ObservedPreparedOwnerBoundaryPreparation/owner_run.py",
+      "bytes": 2572,
+      "sha256": "b1139bc78e851336155d596b87d77df9b6cdfc300ad2cf55a9b112b6342b1529"
+    },
+    {
+      "path": "tests/ObservedPreparedOwnerBoundaryPreparation/run.sh",
+      "bytes": 655,
+      "sha256": "93d2780f98c5a3d71116de8b5ca189a674f9328567a46eb4f765ea3b30c5041c"
+    },
+    {
+      "path": "tests/ObservedPreparedOwnerBoundaryPreparation/source-groups.json",
+      "bytes": 8869,
+      "sha256": "42d408872770554c14206446e2169704f6605d7bbf9f415dbfdefca05c0b19b7"
+    },
+    {
+      "path": "tests/ObservedPreparedOwnerBoundaryPreparation/verify_inputs.py",
+      "bytes": 299,
+      "sha256": "675ef06bf40ea39c62c1985c6b91bfb64dd91ebebed09f1b8ea4f2806bf38bcd"
+    },
+    {
+      "path": "tests/ObservedPreparedRouteRetirement/INITIAL-BUDGET-REVIEW.md",
+      "bytes": 1835,
+      "sha256": "46095e579f56796974fcdcaa9c9867e1cdbb17e466b7dc1362d796ae8c129970"
+    },
+    {
+      "path": "tests/ObservedPreparedRouteRetirement/NuGet.Config",
+      "bytes": 74,
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "tests/ObservedPreparedRouteRetirement/Owner.csproj",
+      "bytes": 5326,
+      "sha256": "d26c1a9b3dc917de735a639d13d8c4c5df390341fe7e4bdda7cbab2c5f77aa86"
+    },
+    {
+      "path": "tests/ObservedPreparedRouteRetirement/Probe.cs",
+      "bytes": 12336,
+      "sha256": "e38d9b4e2f726994b055f0c7a5399fbca39b89e6f0102f72af9f5cd0702de0f0"
+    },
+    {
+      "path": "tests/ObservedPreparedRouteRetirement/Program.cs",
+      "bytes": 964,
+      "sha256": "93aee85f5dd739f6859cf16689d71846b20e3b6676c47a7cfd0c369d74849510"
+    },
+    {
+      "path": "tests/ObservedPreparedRouteRetirement/README.md",
+      "bytes": 1510,
+      "sha256": "5daf51720fc6a53a26cc6d583b9bce1c938bc1056b985314f32d31eae05ebcc8"
+    },
+    {
+      "path": "tests/ObservedPreparedRouteRetirement/RESULT.md",
+      "bytes": 1723,
+      "sha256": "fe7d5a9b9ad4f49b8462557132615cd2bea1684a08963a0c934f06802c49f502"
+    },
+    {
+      "path": "tests/ObservedPreparedRouteRetirement/SourceIdentity.cs",
+      "bytes": 4318,
+      "sha256": "6ae44080b3d98edd18851efd456c9b25071983231fd1cbc2d1ed4a1016c0e363"
+    },
+    {
+      "path": "tests/ObservedPreparedRouteRetirement/final-review-manifest.json",
+      "bytes": 1712,
+      "sha256": "2b5872465972ec5c6879035cd050809b06b98884766ba7ff7afe46e94331063a"
+    },
+    {
+      "path": "tests/ObservedPreparedRouteRetirement/first-preserved/sha256.json",
+      "bytes": 16703,
+      "sha256": "26ce04c4162c2e22af1a4423b1644cbeb14ff2aa2a1c4a8039ea2f7a4ae65d74"
+    },
+    {
+      "path": "tests/ObservedPreparedRouteRetirement/first.disk.json",
+      "bytes": 459,
+      "sha256": "fd04956a81e79b18bdee152b6decc7da3757bd50626c790348946fd533fb2f7f"
+    },
+    {
+      "path": "tests/ObservedPreparedRouteRetirement/first.log",
+      "bytes": 4094,
+      "sha256": "ad191565400a90f5df14b10a06473236e9a1851c90a10f574170ec2f23094059"
+    },
+    {
+      "path": "tests/ObservedPreparedRouteRetirement/first.log.result.json",
+      "bytes": 310,
+      "sha256": "93c147a6cfd54b94df6986cd1c0a6fc28dbfc3cae25e77cef0a0480169e75db8"
+    },
+    {
+      "path": "tests/ObservedPreparedRouteRetirement/first.started",
+      "bytes": 18,
+      "sha256": "eaf3863a725f1270f7e3f416c7f63b946c92f96c53bd7646765fa1addbb32b20"
+    },
+    {
+      "path": "tests/ObservedPreparedRouteRetirement/input-pins.json",
+      "bytes": 39462,
+      "sha256": "857639cb8855d590161e54f16adefd346db5ea111c23b9dfa3f41b3e9f8329b3"
+    },
+    {
+      "path": "tests/ObservedPreparedRouteRetirement/owner_run.py",
+      "bytes": 2563,
+      "sha256": "ca9cb90e57587ca4566213e6399e3f1630ac6963d51c0241a03879d9cbcb949d"
+    },
+    {
+      "path": "tests/ObservedPreparedRouteRetirement/run.sh",
+      "bytes": 601,
+      "sha256": "841ce0102ee4dd1b18763b20562d219c25e17c434b4b60cb36e77dc573c4ec9d"
+    },
+    {
+      "path": "tests/ObservedPreparedRouteRetirement/source-groups.json",
+      "bytes": 9316,
+      "sha256": "feeb55466acddf3885110eadb3e6554a6d8771dd85bb04c4b885d6707bad42dd"
+    },
+    {
+      "path": "tests/ObservedPreparedRouteRetirement/verify_inputs.py",
+      "bytes": 299,
+      "sha256": "675ef06bf40ea39c62c1985c6b91bfb64dd91ebebed09f1b8ea4f2806bf38bcd"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/Candidates/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+      "bytes": 26253,
+      "sha256": "8d4aee7bf7589120cc66dc12a3d319c8601db8d410ba811d57ec7d74eb99cc73"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/Candidates/New_ConfiguredManualLevelCombatSession.cs",
+      "bytes": 17195,
+      "sha256": "c6f9ecd3a432bc39cfe1970c17989f6711849337a05226be9f49c5840f955bf1"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/Core/Core.csproj",
+      "bytes": 3068,
+      "sha256": "f92bea305993133a37042f54ff360f8a859508c1dd3d3ff0d2483d9d56bab5fc"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/NuGet.Config",
+      "bytes": 74,
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/Owner.csproj",
+      "bytes": 4210,
+      "sha256": "1239e4fafbf8103d8b1c6b3eb968de1238532a88e3f124cd11b1862a611b9c03"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/Probe.cs",
+      "bytes": 14671,
+      "sha256": "826e21ee8d4fde2569b3278b9d8607fa253fde8af0831e49a9195e4cfd5224c0"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/Program.cs",
+      "bytes": 849,
+      "sha256": "ac099960be1248f8f8299c22c24b8817e418b3f25338375ab32670ad120f5ff9"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/README.md",
+      "bytes": 3451,
+      "sha256": "c50f8a06d964d0f795c6576ade1ed78e329add8be27ae4b400410aa7f1e8a27b"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/RESULT.md",
+      "bytes": 2812,
+      "sha256": "dba6b3f0dd942f225adc74f9b85924b5a1f49e3c28c1ca8e38f2ab4e4c20da3f"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/STATIC-BOUNDARIES.md",
+      "bytes": 2412,
+      "sha256": "71c332ed9e1843a61f2345125943c3fbe521ff9e3a31f31f1723c0376bb82d2e"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/SourceIdentity.cs",
+      "bytes": 4189,
+      "sha256": "706455e3a2d02a7aadcea6049d78abf9207e262f7dc07f20dbe840bf82afb11b"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/Store/Store.csproj",
+      "bytes": 6818,
+      "sha256": "fab186e93f559f01b8c4cbc1791194ff60384604ded969ea06f74a78f73d2d97"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/ai-compose-proof.json",
+      "bytes": 1144,
+      "sha256": "8bce64a60a35587fa821487cd633ffef7776074a48d782738e5a174d061c6f85"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/candidate-manifest.json",
+      "bytes": 1425,
+      "sha256": "c92c6501e8200364db4abeea2c11627f3fedeb2fd6284ade504013cbf20b38ea"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/final-review-manifest.json",
+      "bytes": 6651,
+      "sha256": "8a688a5f2f8b2c540213555368602d5115d079f76e583d805846ae079f8cc04b"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/first-preserved/sha256.json",
+      "bytes": 52168,
+      "sha256": "89958e29d81e3b9857fb13b773b7c7dbeab8ddaae3baf0be5bfc0756b3c05595"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/first.disk.json",
+      "bytes": 459,
+      "sha256": "bb8e3a5a976758fcb87c10dae479571996c1085c5086710c53f01d586d164b66"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/first.log",
+      "bytes": 13449,
+      "sha256": "4da1a8f2dc6e74cbf850fb568fa7ce9a317a7a1122256d2c6972640dbe16491c"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/first.log.result.json",
+      "bytes": 307,
+      "sha256": "38c55ce01aa15f913b0ab0563d3b248afd5df03799b178745944e576a471fe35"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/first.started",
+      "bytes": 18,
+      "sha256": "7c172afd4506248c4d422eacd7cee737e234cb03e6e9e418b0ecb61de346f0f6"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/input-pins.json",
+      "bytes": 41111,
+      "sha256": "e0babd6621e0c87b161dda9f2e6c31830abf259381006b6218acfdc05802519e"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/owner-session-from-ea586.patch",
+      "bytes": 4193,
+      "sha256": "de44c6164955b3d8123aa6d5f407ffbbff987f4a42d92b0ebfc42b442851ab09"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/owner_run.py",
+      "bytes": 2561,
+      "sha256": "ab4a5a0b8dabe948cbaeee2b91ba54a0fa331c6d233f165872fe0a205fcc8777"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/pre-ai-compose/Candidates/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+      "bytes": 25946,
+      "sha256": "75ff81ec24d7f08897d5bb2485d5864d899356e08b1f7d19b44c5c3d3c6187a6"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/pre-ai-compose/Candidates/New_ConfiguredManualLevelCombatSession.cs",
+      "bytes": 17109,
+      "sha256": "7620b13e8ad6e360817ccada00f865c8cc75427965062c42a5bb99b34cd1e19b"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/pre-ai-compose/Candidates/New_ConfiguredObservedPreparedStrikeProtocol.cs",
+      "bytes": 4661,
+      "sha256": "aa3d9dcad610a9d3822b022fb89ddaf1a4b0a496b9a198de715193ff236bfade"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/pre-ai-compose/candidate-manifest.json",
+      "bytes": 1088,
+      "sha256": "5fa9f9a1c6f9c65923c924171bfab99af95db99e1e0ba9b81c58edaf3de5aba5"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/pre-external-fault-dispose-review/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+      "bytes": 26066,
+      "sha256": "b3a4b501fe6c4e6f783ba4742f70136e8b71706190e8c36a6f99082e6a7c2f3e"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/pre-external-fault-dispose-review/Probe.cs",
+      "bytes": 13637,
+      "sha256": "a663e0f6818fcba9e5fc909fccd69d2b0353d8215419fa7de22f6f3058812470"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/pre-external-fault-dispose-review/README.md",
+      "bytes": 2812,
+      "sha256": "76c6f5f5eee406ce9c402fc71ca956bc4921122df218b5ceb9644807556488ae"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/pre-external-fault-dispose-review/STATIC-BOUNDARIES.md",
+      "bytes": 2176,
+      "sha256": "41791792dbf55d286a4a95a535ae30fe4c55e4f55448baf197adba0bd6375d7d"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/pre-external-fault-dispose-review/candidate-manifest.json",
+      "bytes": 1425,
+      "sha256": "9fa6aec2b8648cec3af1e3904ecfdb409184f18bfd2c4989a36aef0afc40f01c"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/pre-external-fault-dispose-review/input-pins.json",
+      "bytes": 39756,
+      "sha256": "fd5615ee5e2de0439154775b19d3a5b866cdc0f3011718428cc03b06068a302d"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/pre-null-validation-fix/New_ConfiguredObservedPreparedStrikeProtocol.cs",
+      "bytes": 4661,
+      "sha256": "aa3d9dcad610a9d3822b022fb89ddaf1a4b0a496b9a198de715193ff236bfade"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/pre-null-validation-fix/candidate-manifest.json",
+      "bytes": 1425,
+      "sha256": "daa511127a8974e2e29922178e4ec7b1bb48d6813c166b4f7812911f1ce33338"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/pre-observer-reentry-review/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+      "bytes": 25976,
+      "sha256": "8b1e28b8928fc19a1bc37d2c5894a391a912c8acd382d57e7b6c104d06ba5bf5"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/pre-observer-reentry-review/Probe.cs",
+      "bytes": 13481,
+      "sha256": "d73728d5e274c339240fafecd5a7bb2d385fc08156361087c264ad4503728266"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/pre-observer-reentry-review/candidate-manifest.json",
+      "bytes": 1425,
+      "sha256": "cac247ecf1c1b98fa74ec52353a2b153fc787c128c4af8b1e13dd9e6f0af4fce"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/pre-read-after-due-review/Probe.cs",
+      "bytes": 13285,
+      "sha256": "17458c3f995a6ec9433619e6321a72740bdd5d6ea90c685b38f4d952d0fbe6a9"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/pre-static-retirement-fix/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+      "bytes": 25946,
+      "sha256": "75ff81ec24d7f08897d5bb2485d5864d899356e08b1f7d19b44c5c3d3c6187a6"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/pre-static-retirement-fix/candidate-manifest.json",
+      "bytes": 1425,
+      "sha256": "9303c6dc1edaca7c4968dbd2fb6960e8288467e02d1223a8483e17105c880c8b"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/run.sh",
+      "bytes": 577,
+      "sha256": "907019f0fe4c5d8c24d8b111192f7bcbe44fba26cf0a4412baf8bdd761207260"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/source-groups.json",
+      "bytes": 8869,
+      "sha256": "42d408872770554c14206446e2169704f6605d7bbf9f415dbfdefca05c0b19b7"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/v1-preservation-proof.json",
+      "bytes": 321,
+      "sha256": "3389877d4663ec4f8ba7fb322b7c1eaadeb0b1b527a19bf89ed6be2fc79689f4"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/verify_inputs.py",
+      "bytes": 299,
+      "sha256": "675ef06bf40ea39c62c1985c6b91bfb64dd91ebebed09f1b8ea4f2806bf38bcd"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeRoute/Candidates/New_ConfiguredObservedPreparedStrikeRoute.cs",
+      "bytes": 4808,
+      "sha256": "ae0cf8b45d9efe874a1ed1b15ddce0e082c3eb21b9e607d634997acfa1518cea"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeRoute/Candidates/New_ConfiguredObservedPreparedStrikeRouteProtocol.cs",
+      "bytes": 3612,
+      "sha256": "0fda4711390b4348b05c484849574f9b36e6fd5e16992c03598208df7cc32433"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeRoute/NuGet.Config",
+      "bytes": 74,
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeRoute/Owner.csproj",
+      "bytes": 5326,
+      "sha256": "d26c1a9b3dc917de735a639d13d8c4c5df390341fe7e4bdda7cbab2c5f77aa86"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeRoute/Probe.cs",
+      "bytes": 17793,
+      "sha256": "dd3421e43077c1b82314488b309d576673b4bcb29568a0e26f746c281b733c8c"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeRoute/Program.cs",
+      "bytes": 964,
+      "sha256": "93aee85f5dd739f6859cf16689d71846b20e3b6676c47a7cfd0c369d74849510"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeRoute/README.md",
+      "bytes": 1733,
+      "sha256": "b3b689b3a2b399933786a4066da9b8ea56c6304f23f5926cd17377b729555d11"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeRoute/RESULT.md",
+      "bytes": 2033,
+      "sha256": "608681101a1ac38beb90fa21424a4dd79126365037d4baeb98db44e96d598618"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeRoute/SourceIdentity.cs",
+      "bytes": 4306,
+      "sha256": "8f32cc509cfe906b51cd81d10aa5af9b7412449cad35550b72075de2388b195e"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeRoute/candidate-manifest.json",
+      "bytes": 750,
+      "sha256": "7dd06a34cffc2167549f297670f5c4ed217aa32f58e8fdd9973af1fcb4ae6d13"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeRoute/final-review-manifest.json",
+      "bytes": 2883,
+      "sha256": "300b1bd480be305f37c21337f3161af1b0dc57202ebe7023af7f47962f4090a4"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeRoute/first-preserved/sha256.json",
+      "bytes": 25398,
+      "sha256": "c3ee58723bb9a0e5cd0292f24d2678f5a7ed85086acf86c32c583d52790ca13f"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeRoute/first.disk.json",
+      "bytes": 459,
+      "sha256": "41904131c4218850c53a2a24af3fe911a9ab7f55409a0248df3b803a5067f051"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeRoute/first.log",
+      "bytes": 6255,
+      "sha256": "6d6e9ff9a28450aff688228c35493562b23403070a1cb69f5edb45d0913b4b1a"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeRoute/first.log.result.json",
+      "bytes": 307,
+      "sha256": "ecf31e22379a25a07c43a64a02f2d02f935af1da7316abf6af60066c376f1a7e"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeRoute/first.started",
+      "bytes": 18,
+      "sha256": "22bb70b17d846a0b883a3989196d312d0c0fcd8ba8c782efbb71cfd0bc489084"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeRoute/input-pins.json",
+      "bytes": 39613,
+      "sha256": "6c2d54283dec96dc5e0d21b0e09c5f1d614e2dd1e7ddc068d58d81c0be30c0e4"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeRoute/owner_run.py",
+      "bytes": 2559,
+      "sha256": "2ec54bd74a057c940c78c5fd04b4f252bbc38c561ae092d0fd02a5af5efc610f"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeRoute/pre-matrix-review/Probe.cs",
+      "bytes": 16352,
+      "sha256": "be8155e7b20275794b7c67e8b2c300b264409b9e0151f52c135622a988bf70db"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeRoute/run.sh",
+      "bytes": 577,
+      "sha256": "37b639ca1ed4bf6839ae2502bf3b6d9b0da832d5202b2ea2f9ecaef42b8ff2ab"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeRoute/source-groups.json",
+      "bytes": 9316,
+      "sha256": "feeb55466acddf3885110eadb3e6554a6d8771dd85bb04c4b885d6707bad42dd"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeRoute/verify_inputs.py",
+      "bytes": 299,
+      "sha256": "675ef06bf40ea39c62c1985c6b91bfb64dd91ebebed09f1b8ea4f2806bf38bcd"
+    }
+  ],
+  "boundary": "247/101/18/52 historical component semantics; older inline v2 protocol/Shared donor contexts, not combined current formal Host or TCP",
+  "excluded": [
+    "currentChase failed target",
+    "Host5 production/candidates other than three Shared contract sources",
+    "Client8 production/candidates",
+    "binaries/private roots/caches/saves"
+  ],
+  "evidence_history": "All selected suite pre-review revisions retained as unrun history, no runtime failures found in these four historical owner suites or Shared315. Earlier Watch/Final API failures already in separately published API7 evidence, not duplicated.",
+  "publication_control_paths": [
+    "tests/ObservedPreparedStage2Publication/owner3-whitelist.json"
+  ],
+  "publication_paths": [
+    "server-business/Online/New_ConfiguredManualLevelCombatSession.cs",
+    "server-business/Online/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+    "server-business/Online/New_ConfiguredObservedPreparedStrikeRoute.cs",
+    "tests/ObservedPreparedOwnerBoundaryPreparation/NuGet.Config",
+    "tests/ObservedPreparedOwnerBoundaryPreparation/Owner.csproj",
+    "tests/ObservedPreparedOwnerBoundaryPreparation/PLAN.md",
+    "tests/ObservedPreparedOwnerBoundaryPreparation/Probe.cs",
+    "tests/ObservedPreparedOwnerBoundaryPreparation/Program.cs",
+    "tests/ObservedPreparedOwnerBoundaryPreparation/RESULT.md",
+    "tests/ObservedPreparedOwnerBoundaryPreparation/SourceIdentity.cs",
+    "tests/ObservedPreparedOwnerBoundaryPreparation/final-review-manifest.json",
+    "tests/ObservedPreparedOwnerBoundaryPreparation/first-preserved/sha256.json",
+    "tests/ObservedPreparedOwnerBoundaryPreparation/first.disk.json",
+    "tests/ObservedPreparedOwnerBoundaryPreparation/first.log",
+    "tests/ObservedPreparedOwnerBoundaryPreparation/first.log.result.json",
+    "tests/ObservedPreparedOwnerBoundaryPreparation/first.started",
+    "tests/ObservedPreparedOwnerBoundaryPreparation/input-pins.json",
+    "tests/ObservedPreparedOwnerBoundaryPreparation/owner_run.py",
+    "tests/ObservedPreparedOwnerBoundaryPreparation/run.sh",
+    "tests/ObservedPreparedOwnerBoundaryPreparation/source-groups.json",
+    "tests/ObservedPreparedOwnerBoundaryPreparation/verify_inputs.py",
+    "tests/ObservedPreparedRouteRetirement/INITIAL-BUDGET-REVIEW.md",
+    "tests/ObservedPreparedRouteRetirement/NuGet.Config",
+    "tests/ObservedPreparedRouteRetirement/Owner.csproj",
+    "tests/ObservedPreparedRouteRetirement/Probe.cs",
+    "tests/ObservedPreparedRouteRetirement/Program.cs",
+    "tests/ObservedPreparedRouteRetirement/README.md",
+    "tests/ObservedPreparedRouteRetirement/RESULT.md",
+    "tests/ObservedPreparedRouteRetirement/SourceIdentity.cs",
+    "tests/ObservedPreparedRouteRetirement/final-review-manifest.json",
+    "tests/ObservedPreparedRouteRetirement/first-preserved/sha256.json",
+    "tests/ObservedPreparedRouteRetirement/first.disk.json",
+    "tests/ObservedPreparedRouteRetirement/first.log",
+    "tests/ObservedPreparedRouteRetirement/first.log.result.json",
+    "tests/ObservedPreparedRouteRetirement/first.started",
+    "tests/ObservedPreparedRouteRetirement/input-pins.json",
+    "tests/ObservedPreparedRouteRetirement/owner_run.py",
+    "tests/ObservedPreparedRouteRetirement/run.sh",
+    "tests/ObservedPreparedRouteRetirement/source-groups.json",
+    "tests/ObservedPreparedRouteRetirement/verify_inputs.py",
+    "tests/ObservedPreparedStrikeOwner/Candidates/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+    "tests/ObservedPreparedStrikeOwner/Candidates/New_ConfiguredManualLevelCombatSession.cs",
+    "tests/ObservedPreparedStrikeOwner/Core/Core.csproj",
+    "tests/ObservedPreparedStrikeOwner/NuGet.Config",
+    "tests/ObservedPreparedStrikeOwner/Owner.csproj",
+    "tests/ObservedPreparedStrikeOwner/Probe.cs",
+    "tests/ObservedPreparedStrikeOwner/Program.cs",
+    "tests/ObservedPreparedStrikeOwner/README.md",
+    "tests/ObservedPreparedStrikeOwner/RESULT.md",
+    "tests/ObservedPreparedStrikeOwner/STATIC-BOUNDARIES.md",
+    "tests/ObservedPreparedStrikeOwner/SourceIdentity.cs",
+    "tests/ObservedPreparedStrikeOwner/Store/Store.csproj",
+    "tests/ObservedPreparedStrikeOwner/ai-compose-proof.json",
+    "tests/ObservedPreparedStrikeOwner/candidate-manifest.json",
+    "tests/ObservedPreparedStrikeOwner/final-review-manifest.json",
+    "tests/ObservedPreparedStrikeOwner/first-preserved/sha256.json",
+    "tests/ObservedPreparedStrikeOwner/first.disk.json",
+    "tests/ObservedPreparedStrikeOwner/first.log",
+    "tests/ObservedPreparedStrikeOwner/first.log.result.json",
+    "tests/ObservedPreparedStrikeOwner/first.started",
+    "tests/ObservedPreparedStrikeOwner/input-pins.json",
+    "tests/ObservedPreparedStrikeOwner/owner-session-from-ea586.patch",
+    "tests/ObservedPreparedStrikeOwner/owner_run.py",
+    "tests/ObservedPreparedStrikeOwner/pre-ai-compose/Candidates/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+    "tests/ObservedPreparedStrikeOwner/pre-ai-compose/Candidates/New_ConfiguredManualLevelCombatSession.cs",
+    "tests/ObservedPreparedStrikeOwner/pre-ai-compose/Candidates/New_ConfiguredObservedPreparedStrikeProtocol.cs",
+    "tests/ObservedPreparedStrikeOwner/pre-ai-compose/candidate-manifest.json",
+    "tests/ObservedPreparedStrikeOwner/pre-external-fault-dispose-review/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+    "tests/ObservedPreparedStrikeOwner/pre-external-fault-dispose-review/Probe.cs",
+    "tests/ObservedPreparedStrikeOwner/pre-external-fault-dispose-review/README.md",
+    "tests/ObservedPreparedStrikeOwner/pre-external-fault-dispose-review/STATIC-BOUNDARIES.md",
+    "tests/ObservedPreparedStrikeOwner/pre-external-fault-dispose-review/candidate-manifest.json",
+    "tests/ObservedPreparedStrikeOwner/pre-external-fault-dispose-review/input-pins.json",
+    "tests/ObservedPreparedStrikeOwner/pre-null-validation-fix/New_ConfiguredObservedPreparedStrikeProtocol.cs",
+    "tests/ObservedPreparedStrikeOwner/pre-null-validation-fix/candidate-manifest.json",
+    "tests/ObservedPreparedStrikeOwner/pre-observer-reentry-review/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+    "tests/ObservedPreparedStrikeOwner/pre-observer-reentry-review/Probe.cs",
+    "tests/ObservedPreparedStrikeOwner/pre-observer-reentry-review/candidate-manifest.json",
+    "tests/ObservedPreparedStrikeOwner/pre-read-after-due-review/Probe.cs",
+    "tests/ObservedPreparedStrikeOwner/pre-static-retirement-fix/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+    "tests/ObservedPreparedStrikeOwner/pre-static-retirement-fix/candidate-manifest.json",
+    "tests/ObservedPreparedStrikeOwner/run.sh",
+    "tests/ObservedPreparedStrikeOwner/source-groups.json",
+    "tests/ObservedPreparedStrikeOwner/v1-preservation-proof.json",
+    "tests/ObservedPreparedStrikeOwner/verify_inputs.py",
+    "tests/ObservedPreparedStrikeRoute/Candidates/New_ConfiguredObservedPreparedStrikeRoute.cs",
+    "tests/ObservedPreparedStrikeRoute/Candidates/New_ConfiguredObservedPreparedStrikeRouteProtocol.cs",
+    "tests/ObservedPreparedStrikeRoute/NuGet.Config",
+    "tests/ObservedPreparedStrikeRoute/Owner.csproj",
+    "tests/ObservedPreparedStrikeRoute/Probe.cs",
+    "tests/ObservedPreparedStrikeRoute/Program.cs",
+    "tests/ObservedPreparedStrikeRoute/README.md",
+    "tests/ObservedPreparedStrikeRoute/RESULT.md",
+    "tests/ObservedPreparedStrikeRoute/SourceIdentity.cs",
+    "tests/ObservedPreparedStrikeRoute/candidate-manifest.json",
+    "tests/ObservedPreparedStrikeRoute/final-review-manifest.json",
+    "tests/ObservedPreparedStrikeRoute/first-preserved/sha256.json",
+    "tests/ObservedPreparedStrikeRoute/first.disk.json",
+    "tests/ObservedPreparedStrikeRoute/first.log",
+    "tests/ObservedPreparedStrikeRoute/first.log.result.json",
+    "tests/ObservedPreparedStrikeRoute/first.started",
+    "tests/ObservedPreparedStrikeRoute/input-pins.json",
+    "tests/ObservedPreparedStrikeRoute/owner_run.py",
+    "tests/ObservedPreparedStrikeRoute/pre-matrix-review/Probe.cs",
+    "tests/ObservedPreparedStrikeRoute/run.sh",
+    "tests/ObservedPreparedStrikeRoute/source-groups.json",
+    "tests/ObservedPreparedStrikeRoute/verify_inputs.py",
+    "tests/ObservedPreparedStage2Publication/owner3-whitelist.json"
+  ],
+  "total_publication_paths_including_manifest": 108,
+  "self_hash_note": "Manifest self path counted; its exact hash is recorded separately in private PACKAGING-RECEIPT.json, not recursively embedded."
+}

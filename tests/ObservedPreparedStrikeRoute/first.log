@@ -1,0 +1,113 @@
+PASS baseline/candidate current source and fixed Store/dependency identities
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.87
+PASS actual owner source identities 21; MVID=3a39e615-de53-43b2-8617-1ae61f188e96; SHA=8E7BA5248D47F37C02CE448F782105C76F1A70A6AB6494E6136157380DC1E16F
+PASS actual store source identities 30; MVID=9a1a48df-ec4a-4109-bf52-b3cae55b2f8d; SHA=AD2E630EE2C85D170E5AAF9100F03F96DAD29DAD18E8295FCED6FC4581796E3D
+PASS actual core source identities 16; MVID=faaaa694-7fb4-4016-9d9a-74e65e546004; SHA=C275711B3E71C3B0D359050A408EBECEEC8CF5C9D9FF58B2248D92D2E806E334
+PASS 1 v2 codec exact Open roundtrip
+PASS 2 exact2048B valid JSON including trailing whitespace accepted
+PASS 3 2049B valid JSON rejected by byte budget
+PASS 4 structurally valid depth11 JSON exceeds codec depth8
+PASS 5 unchanged v1 codec rejects explicit v2 mode
+PASS 6 v2 codec rejects v1 Open, no silent upgrade
+PASS 7 bounded malformed/unknown/duplicate/deep v2 JSON rejected
+PASS 8 bounded malformed/unknown/duplicate/deep v2 JSON rejected
+PASS 9 bounded malformed/unknown/duplicate/deep v2 JSON rejected
+PASS 10 bounded malformed/unknown/duplicate/deep v2 JSON rejected
+PASS 11 bounded malformed/unknown/duplicate/deep v2 JSON rejected
+PASS 12 bounded malformed/unknown/duplicate/deep v2 JSON rejected
+PASS 13 bounded malformed/unknown/duplicate/deep v2 JSON rejected
+PASS 14 actual schema11 route Open rejected
+PASS 15 legacy route denial never mutates root
+PASS 16 actual fresh default14 directory selection authority
+PASS 17 current actual Store schema14
+PASS 18 actual source map navigation supports bounded test direction; no synthetic mesh
+PASS 19 valid Read cannot bypass explicit route Open
+PASS 20 actual schema14 exact v2 route opened
+PASS 21 identical Open replay retained
+PASS 22 nested case-insensitive duplicate rejected
+PASS 23 nested v1 start mode rejected by v2 contract
+PASS 24 route creates actual owner preparation
+PASS 25 exact Prepare replay does not recapture
+PASS 26 same route requestId different contents rejected
+PASS 27 route Read afterdue cannot settle
+PASS 28 Advance returns actual owner terminal event
+PASS 29 Advance commits actual Damage and requests reconciliation once
+PASS 30 repeated Advance never publishes or emits twice
+PASS 31 actual fresh default14 directory selection authority
+PASS 32 current actual Store schema14
+PASS 33 actual source map navigation supports bounded test direction; no synthetic mesh
+PASS 34 valid Read cannot bypass explicit route Open
+PASS 35 actual schema14 exact v2 route opened
+PASS 36 identical Open replay retained
+PASS 37 nested case-insensitive duplicate rejected
+PASS 38 nested v1 start mode rejected by v2 contract
+PASS 39 route creates actual owner preparation
+PASS 40 exact Prepare replay does not recapture
+PASS 41 same route requestId different contents rejected
+PASS 42 route Read afterdue cannot settle
+PASS 43 route late cancel wins before dispatch
+PASS 44 cancel event not duplicated and ordinary request remains usable
+PASS 45 actual fresh default14 directory selection authority
+PASS 46 current actual Store schema14
+PASS 47 actual source map navigation supports bounded test direction; no synthetic mesh
+PASS 48 valid Read cannot bypass explicit route Open
+PASS 49 actual schema14 exact v2 route opened
+PASS 50 identical Open replay retained
+PASS 51 nested case-insensitive duplicate rejected
+PASS 52 nested v1 start mode rejected by v2 contract
+PASS 53 route creates actual owner preparation
+PASS 54 exact Prepare replay does not recapture
+PASS 55 same route requestId different contents rejected
+PASS 56 route Read afterdue cannot settle
+PASS 57 Advance returns actual owner terminal event
+PASS 58 actual publication uncertainty is not committed reconciliation
+PASS 59 unknown terminal emitted once, no retry
+PASS 60 unknown route cannot cancel uncertain outcome
+PASS 61 actual fresh default14 directory selection authority
+PASS 62 current actual Store schema14
+PASS 63 actual source map navigation supports bounded test direction; no synthetic mesh
+PASS 64 valid Read cannot bypass explicit route Open
+PASS 65 actual schema14 exact v2 route opened
+PASS 66 identical Open replay retained
+PASS 67 nested case-insensitive duplicate rejected
+PASS 68 nested v1 start mode rejected by v2 contract
+PASS 69 route creates actual owner preparation
+PASS 70 exact Prepare replay does not recapture
+PASS 71 same route requestId different contents rejected
+PASS 72 route Read afterdue cannot settle
+PASS 73 Advance returns actual owner terminal event
+PASS 74 actual publication uncertainty is not committed reconciliation
+PASS 75 unknown terminal emitted once, no retry
+PASS 76 unknown route cannot cancel uncertain outcome
+PASS 77 actual fresh default14 directory selection authority
+PASS 78 current actual Store schema14
+PASS 79 actual source map navigation supports bounded test direction; no synthetic mesh
+PASS 80 valid Read cannot bypass explicit route Open
+PASS 81 actual schema14 exact v2 route opened
+PASS 82 identical Open replay retained
+PASS 83 nested case-insensitive duplicate rejected
+PASS 84 nested v1 start mode rejected by v2 contract
+PASS 85 route creates actual owner preparation
+PASS 86 exact Prepare replay does not recapture
+PASS 87 same route requestId different contents rejected
+PASS 88 route Read afterdue cannot settle
+PASS 89 retired pending route emits nothing and rejects further input
+PASS 90 retirement cancels pending owner without Store mutation
+PASS 91 actual fresh default14 directory selection authority
+PASS 92 current actual Store schema14
+PASS 93 actual source map navigation supports bounded test direction; no synthetic mesh
+PASS 94 valid Read cannot bypass explicit route Open
+PASS 95 retirement inside Open observer suppresses stale success
+PASS 96 retired Open has no settlement/root mutation
+PASS 97 actual fresh default14 directory selection authority
+PASS 98 current actual Store schema14
+PASS 99 actual source map navigation supports bounded test direction; no synthetic mesh
+PASS 100 valid Read cannot bypass explicit route Open
+PASS 101 server-disabled v2 route never enables owner
+PASS 101 no-opcode v2 route component checks; no Host/TCP registration
+PASS baseline/candidate current source and fixed Store/dependency identities

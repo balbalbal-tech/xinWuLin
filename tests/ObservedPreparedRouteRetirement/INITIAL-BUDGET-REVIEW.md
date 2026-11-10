@@ -1,0 +1,9 @@
+# Initial budget messages crossed; no execution or cap failure
+
+This new independent target was prepared with a proposed12MiB/90s/group1024MiB/process768MiB/private6MiB runner. Before any started marker, build or runtime, the coordinator suggested8MiB/60s/group768MiB/process512MiB/private4MiB and requested feasibility review. These crossed preparation messages did not execute either configuration. After clarification, the coordinator explicitly selected the already-prepared12MiB/90s/group1024MiB/process768MiB/private6MiB as this target's INITIAL budget, preparation128KiB unchanged. This is not a post-failure increase, retry, target move or alteration of route101.
+
+Actual closure: recompile Owner21+3 harness only; read-only frozen247 Core16/Store30 PE/PDB and exact candidates from frozen101. The identical Owner21 scale in101 peaked at454804KiB single-process,3.65MB total,2.43MB private for8 roots. This target plans4 roots.512MiB might suffice but is not guaranteed; the authorized initial768MiB remains unchanged in the prepared wrapper. No Core/Store rebuild or synthetic copied implementation.
+
+No first.started or runtime exists at review. Original disk floors/shared lock remain. All earlier successful/failed targets and their guards remain frozen. Only the coordinator may grant the actual first execution window after independent review.
+
+Coordinator final clarification: retain true Owner21 compilation, do not substitute reflection to reuse the Owner assembly. Use the prepared12/90/1024/768/private6 initial budget; a related actual Owner18 boundary run peaked at525184KiB, slightly above512MiB, so the larger initial process budget preserves the full proof with margin. No target has started and no prior failed budget is changed. Queue after quest and map helper; an actual execution window is still required.
