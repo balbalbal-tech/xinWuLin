@@ -41,8 +41,14 @@ public partial class NewConfiguredWorldMain
  private void RefreshInventory()
  {
   if(!InventoryOpen)return;
-  try{inventoryState.Tick(InventoryOwner);}
+  string priorStatus=status.Text;
+  try{inventoryState.Tick(InventoryOwner);PresentInventoryOwnerRetirement(true,priorStatus);}
   finally{inventoryView?.Render();}
+ }
+ private void PresentInventoryOwnerRetirement(bool wasOpen,string priorStatus)
+ {
+  if(!wasOpen||inventoryState.IsOpen||inventoryState.Status!="Unknown"||exiting||gracefulExitStarted||trainingEquipment.OutcomeUnknown||trainingEquipment.Faulted||status.Text!=priorStatus)return;
+  status.Text="角色或场景状态已变化，已关闭旧背包；请重新打开核对当前库存。";
  }
  private void OpenInventory()
  {
@@ -78,8 +84,9 @@ public partial class NewConfiguredWorldMain
   if(packet.Opcode!=NewConfiguredInventoryRead.Reply){ReceiveKillTaskOrOrdinary(captured,packet);return;}
   if(!inventoryNegotiated||options?.InventoryReadEnabled!=true)throw new InvalidDataException("inventory_reply_not_negotiated");
   // Authentication of the actual captured reader precedes any body decode.
+  bool wasOpen=InventoryOpen;string priorStatus=status.Text;
   var current=InventoryOwner;var lease=connection.CaptureReceiveLease();
   try{inventoryState.Receive(new(captured.Transport,captured.LocalGeneration,captured.ReceiveGeneration),current,connection.Connected&&lease.CanDrain&&connection.IsReceiveGeneration(captured.ReceiveGeneration),packet.Payload);RequestTrainingInventoryRead();}
-  finally{inventoryView?.Render();}
+  finally{PresentInventoryOwnerRetirement(wasOpen,priorStatus);inventoryView?.Render();}
  }
 }

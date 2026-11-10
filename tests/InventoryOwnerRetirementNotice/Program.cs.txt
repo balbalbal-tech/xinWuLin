@@ -1,0 +1,21 @@
+using Jianxia2.Shared;
+using Jianxia2.Shared.ConfiguredWorld;
+using Jianxia2.Client.Business;
+using Jianxia2.Client.Business.Inventory;
+static class Program{
+static int n;static void Check(bool b,string s){if(!b)throw new Exception(s);Console.WriteLine("PASS "+(++n)+" "+s);}
+static (NewConfiguredWorldMain h,NewInventoryClientOwner o) Fresh(){var state=new NewConfiguredInventoryReadClientState();var h=new NewConfiguredWorldMain(state);var o=new NewInventoryClientOwner(h.connection,1,1,new("retirement-owner",1,25,1,1));state.Activate(o,NewConfiguredInventoryRead.Mode);h.InventoryOwner=o;return(h,o);}
+static void Main(){
+foreach(int kind in Enumerable.Range(0,5)){var(h,o)=Fresh();h.InventoryOwner=kind switch{0=>null,1=>o with{Transport=new object()},2=>o with{Source=o.Source with{CharacterId="other"}},3=>o with{Source=o.Source with{MapId=9}},_=>o with{Source=o.Source with{MapEpoch=2}}};h.Tick();Check(!h.inventoryState.IsOpen&&h.status.Text.Contains("已关闭旧背包"),"actual owner retirement gives hint "+kind);int writes=h.status.Writes;h.Tick();Check(h.status.Writes==writes,"retirement hint once "+kind);}
+{var(h,o)=Fresh();h.inventoryState.Retire();h.Tick();Check(h.status.Writes==0,"already closed no retirement hint");}
+{var(h,o)=Fresh();h.InventoryOwner=o with{Source=o.Source with{WorldRevision=2}};h.Tick();Check(h.inventoryState.IsOpen&&h.status.Writes==0,"ordinary world revision not retirement");}
+foreach(bool graceful in new[]{false,true}){var(h,o)=Fresh();h.InventoryOwner=null;h.exiting=!graceful;h.gracefulExitStarted=graceful;h.Tick();Check(!h.inventoryState.IsOpen&&h.status.Writes==0,"exit priority suppresses hint "+graceful);}
+{var(h,o)=Fresh();h.InventoryOwner=null;h.inventoryState.Retire();h.status.Text="新的高优先消息";h.Notice(true,"旧消息");Check(h.status.Text=="新的高优先消息"&&h.status.Writes==1,"changed status not overwritten");}
+foreach(bool unknown in new[]{true,false}){var(h,o)=Fresh();var c=new NewTrainingEquipmentClientContext(h.connection,1,1,new("retirement-owner",1,25,1,1,1));h.trainingEquipment.Authenticate(c,NewTrainingEquipmentProtocol.PolicySha256);var q=h.trainingEquipment.Open(c)!;
+var gear=new NewTrainingEquipmentSnapshot(c.Owner,14,NewTrainingEquipmentProtocol.StorageProfile,NewTrainingEquipmentProtocol.PolicySha256,1,new string('a',64),new string('b',64),NewTrainingEquipmentProtocol.RawKey,1009,1,true,false,new string('c',64),new string('d',64),NewTrainingEquipmentProtocol.DamagePolicySha256,25,25,25);
+if(unknown){h.trainingEquipment.Receive(new(1,NewTrainingEquipmentProtocol.Mode,q.RequestId,true,"state",gear),c);var mutation=h.trainingEquipment.Prepare(c,NewTrainingEquipmentAction.Equip,false,0)!;h.trainingEquipment.TransportFailed(mutation.RequestId);}else{try{h.trainingEquipment.Receive(new(1,NewTrainingEquipmentProtocol.Mode,q.RequestId,true,"state",gear with{BaseDamage=-1}),c);}catch(InvalidDataException){}}
+h.status.Text="结果未知或故障，请重新连接核对";h.InventoryOwner=null;h.Tick();Check(h.status.Writes==1&&(unknown?h.trainingEquipment.OutcomeUnknown:h.trainingEquipment.Faulted),"real unknown fault warning not replaced "+unknown);}
+{var(h,o)=Fresh();var q=h.inventoryState.Refresh(o)!;h.InventoryOwner=o with{Source=o.Source with{MapEpoch=2}};var reply=new NewInventoryReadReply(1,NewConfiguredInventoryRead.Mode,q.RequestId,q.Owner,"Rejected","not_ready");h.Receive(new(h.connection,1,1),new Packet(NewConfiguredInventoryRead.Reply,NewConfiguredInventoryRead.EncodeReply(reply)));Check(!h.inventoryState.IsOpen&&h.status.Text.Contains("已关闭旧背包"),"receive path actual retirement hint");int writes=h.status.Writes;h.Tick();Check(h.status.Writes==writes,"receive followed by Tick not duplicate");}
+{var(h,o)=Fresh();h.Receive(new(h.connection,1,1),new Packet(1,Array.Empty<byte>()));Check(h.status.Writes==0&&h.inventoryState.IsOpen,"unrelated packet not retirement");}
+Console.WriteLine("INVENTORY_OWNER_RETIREMENT PASS "+n);
+}}

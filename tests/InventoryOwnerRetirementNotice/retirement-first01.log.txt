@@ -1,0 +1,32 @@
+RETIREMENT_INPUTS_OK
+THREE_VERBATIM_MAIN_METHODS_OK
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/inventory-owner-retirement-validation-20261110/Retirement.csproj (in 70 ms).
+  Retirement -> /workspace/scratch/82170c2f696a/inventory-owner-retirement-validation-20261110/bin/Debug/net8.0/Retirement.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.69
+PASS 1 actual owner retirement gives hint 0
+PASS 2 retirement hint once 0
+PASS 3 actual owner retirement gives hint 1
+PASS 4 retirement hint once 1
+PASS 5 actual owner retirement gives hint 2
+PASS 6 retirement hint once 2
+PASS 7 actual owner retirement gives hint 3
+PASS 8 retirement hint once 3
+PASS 9 actual owner retirement gives hint 4
+PASS 10 retirement hint once 4
+PASS 11 already closed no retirement hint
+PASS 12 ordinary world revision not retirement
+PASS 13 exit priority suppresses hint False
+PASS 14 exit priority suppresses hint True
+PASS 15 changed status not overwritten
+PASS 16 real unknown fault warning not replaced True
+PASS 17 real unknown fault warning not replaced False
+PASS 18 receive path actual retirement hint
+PASS 19 receive followed by Tick not duplicate
+PASS 20 unrelated packet not retirement
+INVENTORY_OWNER_RETIREMENT PASS 20
