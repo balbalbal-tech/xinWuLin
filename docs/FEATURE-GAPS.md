@@ -1,5 +1,30 @@
 # 原版功能差距：基线与社交链路
 
+## 当前状态索引（2026-11-10，已发布截止 main `a16a684e7`）
+
+先看此索引，再查下方按时间追加的来源记录。**下方旧“当前”、旧拒绝与旧测试状态均保留为历史截点，不自动代表今天。** 本索引不删除历史、失败记录或原始来源；模块通过数不等于完整客户端、线上或原版玩法验收。
+
+### 默认普通双 BAT：当前 schema14
+
+- **战斗与怪物 AI：** 默认角色目录走普通 ManualLevel owner，已有有效命中后的追击/近距反击，以及 map3/1183 的 NEW 主动索敌试点和有限返位；不是纯站桩，也不是 Field V4。实际入口见[启动基线](feature-gaps/ordinary-launch-baseline-correction-20261109/README.md)；本次进一步静态核查见[默认 AI owner](feature-gaps/default-monster-ai-owner-review-20261110/README.md)（本次来源审计包，不算功能发布或运行验收）。
+- **装备/背包：** 25 条原版说明已接入，138 投影＋56 原生详情；[原生分片20及窄屏34](../tests/InventoryFragmentNative/README.md)、[本地筛选重置85](../tests/InventoryResetFilter/README.md)、[结果未知提示100](../tests/InventoryTrainingUnknownEntry/README.md)及[结算后返回背包31/窄Main86](../tests/TrainingInventoryReturn/README.md)已发。参见[说明证据](../tests/InventoryOriginalDescription/README.md)与[默认装备权威边界](feature-gaps/default-equipment-authority-review-20261110/README.md)。说明不是耐久、售价或使用权限；默认实际装备服务仍是训练1009。本批准批[装备登记与攻击输入详情78/130](https://github.com/balbalbal-tech/xinWuLin/commit/99630ddc889be3354dea7861fb661663f6176717)与[真实服务端生产链补证47](https://github.com/balbalbal-tech/xinWuLin/commit/697f4326533a62f7cc9514698b18cf2ba1ce94a5)已分别在 main；仍按各窄组件边界，不算完整客户端验收。
+- **任务：** [上次确认进度74](../tests/RecordedJournalListProgress/README.md)、[导航不可用理由679＋60](../tests/RecordedNavigationUnavailableReason/README.md)、[当前角色名对白114＋255](../tests/OrdinaryDialoguePlayerName/README.md)已发。默认六任务域与独立1267域不能混用；同NPC重选1205/1208原已可达；[便捷续接入口131/115/33](https://github.com/balbalbal-tech/xinWuLin/commit/34007063c458c64eba89c46acd414d2420452c68)已在 main，完成1204/1207后只主动打开同NPC菜单，仍需自己选择后续任务并确认接取，不新增后端资格。
+- **地图：** map25 精选51（481纯/204原生）、菜单键盘98与[返回本图视图151＋178](../tests/WorldMapCurrentContextNative/README.md)已发；[补充精选/同owner地图变化](../tests/WorldMapCurrentContextSupplementNative/README.md)明确边界。此外 `69608ad0b` 的[实体查询 Enter 唯一匹配只读定位259项](../tests/WorldMapEntitySubmitNative/README.md)已发布，0/多个匹配不猜目标；不改变行走或交互权限。本批准批[地图入口只读定位268](https://github.com/balbalbal-tech/xinWuLin/commit/0d63f2dd45c0cf468376f8ad2fe70227f8331735)与[来源点标签481](https://github.com/balbalbal-tech/xinWuLin/commit/a16a684e7e02b3bab6c3a0c5200de0613c9de0d9)已分别在 main。只读目录/视图不授传送、导航或物品权限。
+- **原版差距专线：** `72794d42a` 已发布来源、技能生命周期、装备权威等17文件，阅读入口为[技能接线依赖](feature-gaps/default-skill-slot-dependency-20261110/README.md)、[原技能权威对照](feature-gaps/player-skill-authority-comparison-20261110/README.md)、[导航/受击来源边界](feature-gaps/navigation-hurt-boundaries-20261110/README.md)。不是所有历史差距已关闭。
+
+### 独立 opt-in 与尚未发布
+
+- Field V4 的接触停步62与[实际地图9/39导航134](../tests/FieldChaseNativeNavigation/README.md)是独立显式配置/profile 的 owner，不在默认目录角色上自动启用。默认普通追击已有自己的事务与网络生命周期，不能仅开 flag 就迁入 Field 保存状态。
+- NEW 玩家准备技能的独立 owner69、当前 Store/目录 owner31、route79 检查已报告，但本索引截点**尚未提交，完整 Host 与 TCP 接线未验收**；不代表按键、完整网络或原技能已默认可用。Host first 曾因夹具未赋值字段 `OnObserve` 触发 CS0649（WarningsAsErrors）止于编译，失败记录保留；仅补显式 null 后 fixed01 组件53项通过，含65源 PE/MVID/PDB身份核验和4份完整 C# 候选语法检查。仍未发布，且不是完整 Host 语义编译或 TCP 验收。任务便捷续接原推送拒绝记录保留为历史，获本次具体批准后原操作已成功；发布状态见上方任务项。技能候选不混入本批。
+- 本次来源审计包（不是功能发布/运行验收）： [NEW wire/原技能同步3文件](feature-gaps/prepared-route-wire-source-review-20261110/README.md)、[技能预览不等于获技能2文件](feature-gaps/skill-preview-authority-boundary-20261110/README.md)、[默认 AI 可达性2文件](feature-gaps/default-monster-ai-owner-review-20261110/README.md)。这些是静态审计，不是功能发布或运行验收。
+
+### 仍需分别验收
+
+真实默认 Main 完整构建/系统窗口、端到端网络及持久存档链、原 GS 策略与资源消费者均按各报告单独判断。窄 Main 提取、外围 spy、组件原生输入、独立 profile 或保全源码不能互相替代。历史失败与未完成候选继续保留，不据此重跑已触限目标。
+
+---
+
+
 本页在 xinWuLin `b40e2c87871573553ad2340f415fc12a3b67d7a2` 上进行静态对照。它是持续差距清单的第一批证据，不是全量功能验收，也不改变运行规则。未执行原 GS 二进制、Lua业务函数或客户端GUI；历史报告中的测试计数不作为本轮测试结果。
 
 ## 基线必须分开
