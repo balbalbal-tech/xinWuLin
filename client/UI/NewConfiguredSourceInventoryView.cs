@@ -93,7 +93,7 @@ public partial class NewConfiguredSourceInventoryView : Control
   Visible=state.IsOpen;if(!Visible){ClearInventoryFilterProjection();ReleaseIcons();ClearDetailRows();return;}
   refresh.Disabled=state.Loading;
   var equipped=trainingSnapshot();training.Visible=trainingEnabled();training.Disabled=!NewTrainingEquipmentInventoryEntry.CanOpen(state.Status,snapshot);
-  string progress=state.Status switch{"Loading"=>"同步中（完整分页验证前不确认库存）","Rejected"=>"同步被拒绝","TimedOut"=>"同步超时","AwaitingWorld"=>"等待当前世界状态确认",_=>""};
+  string progress=state.Status switch{"Loading"=>state.ExpectedPages is{} expected?$"同步中（已收到 {state.ReceivedPages}/{expected} 个分片；完整分页验证前不确认库存）":"同步中（等待分片；完整分页验证前不确认库存）","Rejected"=>"同步被拒绝","TimedOut"=>"同步超时","AwaitingWorld"=>"等待当前世界状态确认",_=>""};
   if(snapshot is null){ClearInventoryFilterProjection();PresentDetailRows(owner,null);ReleaseIcons();status.Text=progress.Length>0?progress:"库存未同步";rows.Text="";rows.TooltipText="";first.Disabled=true;previous.Disabled=true;next.Disabled=true;last.Disabled=true;return;}
   var entries=InventoryDisplayEntries(snapshot);int count=entries.Length;int pages=Math.Max(1,(count+PageSize-1)/PageSize);page=Math.Clamp(page,0,pages-1);
   var visibleRows=entries.Skip(page*PageSize).Take(PageSize).Select(e=>NewConfiguredInventoryItemProjection.FromConfirmedRow(e.RawKey,e.Quantity)).ToArray();

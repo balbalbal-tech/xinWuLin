@@ -1,0 +1,59 @@
+INVENTORY_PROGRESS_INPUT_SHA_OK
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/inventory-page-progress-validation-20261110/Progress.csproj (in 83 ms).
+  Progress -> /workspace/scratch/82170c2f696a/inventory-page-progress-validation-20261110/bin/Debug/net8.0/Progress.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.54
+PASS wait_has_no_invented_total_0
+PASS current_fragment_admitted_0_0
+PASS complete_publishes_and_clears_progress_0
+PASS wait_has_no_invented_total_1
+PASS current_fragment_admitted_1_0
+PASS complete_publishes_and_clears_progress_1
+PASS wait_has_no_invented_total_64
+PASS current_fragment_admitted_64_0
+PASS complete_publishes_and_clears_progress_64
+PASS wait_has_no_invented_total_65
+PASS current_fragment_admitted_65_1
+PASS partial_progress_not_inventory_65_1
+PASS current_fragment_admitted_65_0
+PASS complete_publishes_and_clears_progress_65
+PASS wait_has_no_invented_total_129
+PASS current_fragment_admitted_129_2
+PASS partial_progress_not_inventory_129_1
+PASS current_fragment_admitted_129_1
+PASS partial_progress_not_inventory_129_2
+PASS current_fragment_admitted_129_0
+PASS complete_publishes_and_clears_progress_129
+PASS timeout_partial_retains_last_confirmed
+PASS timeout_clears_progress
+PASS timeout_keeps_only_old_snapshot
+PASS reject_partial_retains_last_confirmed
+PASS reject_clears_progress
+PASS reject_keeps_only_old_snapshot
+PASS retire_partial_retains_last_confirmed
+PASS retire_clears_progress
+PASS retire_retired_or_faulted_no_snapshot
+PASS foreign-owner_partial_retains_last_confirmed
+PASS foreign-owner_clears_progress
+PASS foreign-owner_retired_or_faulted_no_snapshot
+PASS mixed-root_partial_retains_last_confirmed
+PASS mixed-root_clears_progress
+PASS mixed-root_retired_or_faulted_no_snapshot
+PASS duplicate_partial_retains_last_confirmed
+PASS duplicate_clears_progress
+PASS duplicate_retired_or_faulted_no_snapshot
+PASS bad-hash_partial_retains_last_confirmed
+PASS bad-hash_clears_progress
+PASS bad-hash_retired_or_faulted_no_snapshot
+PASS foreign_ingress_does_not_change_progress
+PASS foreign_request_does_not_change_progress
+PASS exact_deadline_clears_before_receive_without_tick
+PASS explicit_retry_starts_unknown_total
+PASS complete_future_world_has_no_active_progress
+PASS world_catchup_publishes_verified_snapshot
+INVENTORY_PAGE_PROGRESS PASS 48

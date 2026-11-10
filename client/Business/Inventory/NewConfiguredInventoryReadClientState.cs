@@ -21,6 +21,8 @@ public sealed class NewConfiguredInventoryReadClientState
  public string Status{get;private set;}="Unknown";
  public string Code{get;private set;}="";
  public int ReceivedPages=>pages.Count;
+ // Only current admitted fragments contribute; completion/timeout/retirement clears pages.
+ public int? ExpectedPages=>pending is not null&&pages.Count>0?pages.Values.First().Page!.PartCount:null;
  public NewConfiguredInventoryReadClientState(TimeProvider? clock=null)=>this.clock=clock??TimeProvider.System;
  private static bool Same(NewInventoryClientOwner a,NewInventoryClientOwner b)=>ReferenceEquals(a.Transport,b.Transport)&&a.LocalGeneration==b.LocalGeneration&&a.ReceiveGeneration==b.ReceiveGeneration&&
   a.Source.CharacterId==b.Source.CharacterId&&a.Source.ConnectionGeneration==b.Source.ConnectionGeneration&&a.Source.MapId==b.Source.MapId&&a.Source.MapEpoch==b.Source.MapEpoch;
