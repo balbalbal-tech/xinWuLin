@@ -1,0 +1,29 @@
+{
+  "status": "PASS_POLICY_AND_ACTUAL_MAP_GEOMETRY_ONLY",
+  "baseline_checks": 59,
+  "candidate_checks": 62,
+  "baseline_not_rerun": true,
+  "fixed01_seconds": 3.01,
+  "exit": 0,
+  "bounded_failure": null,
+  "group_rss_kib": 307192,
+  "process_rss_kib": 164052,
+  "first_failure_preserved": "candidate dynamic fixture had not created initial cached path;34 checks then failure; dedicated wall and setup assertion corrected only",
+  "actual_map_witness": {
+    "Variant": 0,
+    "Tick": 19,
+    "X": -41.54071801512612,
+    "Z": -17.82398729040264,
+    "GoalX": -40.242801666259766,
+    "GoalZ": -16.936598000340762,
+    "ActualX": -41.23340462837819,
+    "ActualZ": -17.613876208643827,
+    "DirectX": -41.23340462837819,
+    "DirectZ": -17.613876208643827,
+    "Plans": 1
+  },
+  "production_change": "one chase route file: cached full authoritative segment visible -> forget detour and use existing direct step; preserve nextPlan",
+  "unchanged": "0.4m/200ms,1.2m stop,12m leash,query cooldown,scope,selection,damage,protocol,save schema",
+  "boundary": "actual map geometry and current policy, not Session/Store/Host or original GS restored algorithm; Shared303 fixed identity, NavigationMesh/Protocol source document match, not fresh all267source API tests",
+  "runtime_roots": 0
+}

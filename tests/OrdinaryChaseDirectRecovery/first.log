@@ -1,0 +1,171 @@
+ACTUAL_CACHE HOME=/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryChaseDirectRecovery/cache/home
+ACTUAL_CACHE DOTNET_CLI_HOME=/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryChaseDirectRecovery/cache/dotnet-home
+ACTUAL_CACHE XDG_CACHE_HOME=/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryChaseDirectRecovery/cache/xdg
+ACTUAL_CACHE XDG_RUNTIME_DIR=/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryChaseDirectRecovery/cache/xdg-runtime
+ACTUAL_CACHE XDG_DATA_HOME=/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryChaseDirectRecovery/cache/xdg-data
+ACTUAL_CACHE XDG_CONFIG_HOME=/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryChaseDirectRecovery/cache/xdg-config
+ACTUAL_CACHE NUGET_PACKAGES=/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryChaseDirectRecovery/cache/nuget-packages
+ACTUAL_CACHE NUGET_HTTP_CACHE_PATH=/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryChaseDirectRecovery/cache/nuget-http
+ACTUAL_CACHE NUGET_SCRATCH=/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryChaseDirectRecovery/cache/nuget-scratch
+ACTUAL_CACHE NUGET_PLUGINS_CACHE_PATH=/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryChaseDirectRecovery/cache/nuget-plugins
+ACTUAL_CACHE TMPDIR=/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryChaseDirectRecovery/tmp
+ACTUAL_CACHE TMP=/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryChaseDirectRecovery/tmp
+ACTUAL_CACHE TEMP=/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryChaseDirectRecovery/tmp
+ACTUAL_GUARD_HEAP DOTNET=0x18000000 COMPlus=
+BOUND_TARGET=/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryChaseDirectRecovery CWD=/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108 CACHE_ROOT=/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryChaseDirectRecovery/cache
+PASS direct recovery frozen inputs 32
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.52
+PASS identity exact loaded ChaseBaseline
+PASS identity MVID ChaseBaseline
+PASS identity CodeView identity
+PASS identity normalized PDB checksum
+PASS identity exact5 source+3 generated closure
+PASS identity actual compiled source New_ConfiguredOrdinaryChasePolicy.cs
+PASS identity actual compiled source New_ConfiguredOrdinaryChaseRoute.cs
+PASS identity actual compiled source Program.cs
+PASS identity actual compiled source Probe.cs
+PASS identity actual compiled source Identity.cs
+PASS identity generated source Baseline.GlobalUsings.g.cs
+PASS identity generated source Baseline.AssemblyInfo.cs
+PASS identity generated source .NETCoreApp,Version=v8.0.AssemblyAttributes.cs
+PASS identity exact303 one-copy PE/PDB
+PASS identity exact loaded Jianxia2.Shared
+PASS identity MVID Jianxia2.Shared
+PASS identity CodeView identity
+PASS identity normalized PDB checksum
+PASS identity 303 current Shared264+3 document identity
+PASS identity actual current navigation/type source NavigationMesh.cs
+PASS identity actual current navigation/type source Protocol.cs
+PASS identity exact configured map1 navigation input
+PASS 1 controlled geometry bounded valid step
+PASS 2 controlled geometry bounded valid step
+PASS 3 controlled geometry bounded valid step
+PASS 4 controlled geometry bounded valid step
+PASS 5 blocked full LOS keeps cached route without query
+PASS 6 controlled geometry bounded valid step
+PASS 7 blocked full LOS keeps cached route without query
+PASS 8 controlled geometry bounded valid step
+PASS 9 blocked full LOS keeps cached route without query
+PASS 10 controlled geometry bounded valid step
+PASS 11 blocked full LOS keeps cached route without query
+PASS 12 controlled geometry bounded valid step
+PASS 13 blocked full LOS keeps cached route without query
+PASS 14 controlled geometry bounded valid step
+PASS 15 blocked full LOS keeps cached route without query
+PASS 16 controlled geometry bounded valid step
+PASS 17 blocked full LOS keeps cached route without query
+PASS 18 controlled geometry bounded valid step
+PASS 19 blocked full LOS keeps cached route without query
+PASS 20 controlled geometry bounded valid step
+PASS 21 old cached detour remains despite full LOS (observation, not intended failure)
+PASS 22 LOS recovery makes no FindPath call
+PASS 23 controlled geometry bounded valid step
+PASS 24 controlled geometry bounded valid step
+PASS 25 controlled geometry bounded valid step
+PASS 26 controlled geometry bounded valid step
+PASS 27 controlled geometry bounded valid step
+PASS 28 controlled geometry bounded valid step
+PASS 29 controlled first-visible witness found
+PASS 30 contact stays1.2 without overshoot
+PASS 31 contact remains stopped
+PASS 32 existing leash rejects before navigation
+PASS 33 blocked near contact routes instead of false stop
+PASS 34 pose drift preserves query cooldown
+PASS 35 scope replacement resets path and budget
+PASS 36 reblocking cannot reset1s path query limit
+PASS 37 actual native map1 geometry
+PASS 38 pinned map1 source-to-goal blocked
+PASS 39 map1 authoritative segment and step bound
+PASS 40 map1 authoritative segment and step bound
+PASS 41 map1 authoritative segment and step bound
+PASS 42 map1 authoritative segment and step bound
+PASS 43 map1 authoritative segment and step bound
+PASS 44 map1 authoritative segment and step bound
+PASS 45 map1 authoritative segment and step bound
+PASS 46 map1 authoritative segment and step bound
+PASS 47 map1 authoritative segment and step bound
+PASS 48 map1 authoritative segment and step bound
+PASS 49 map1 authoritative segment and step bound
+PASS 50 map1 authoritative segment and step bound
+PASS 51 map1 authoritative segment and step bound
+PASS 52 map1 authoritative segment and step bound
+PASS 53 map1 authoritative segment and step bound
+PASS 54 map1 authoritative segment and step bound
+PASS 55 map1 authoritative segment and step bound
+PASS 56 map1 authoritative segment and step bound
+PASS 57 map1 authoritative segment and step bound
+PASS 58 map1 authoritative segment and step bound
+PASS 59 bounded map1 search finds actual cached-detour witness; otherwise unverified and stop
+PASS Baseline checks=59
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.41
+PASS identity exact loaded ChaseCandidate
+PASS identity MVID ChaseCandidate
+PASS identity CodeView identity
+PASS identity normalized PDB checksum
+PASS identity exact5 source+3 generated closure
+PASS identity actual compiled source New_ConfiguredOrdinaryChasePolicy.cs
+PASS identity actual compiled source New_ConfiguredOrdinaryChaseRoute.cs
+PASS identity actual compiled source Program.cs
+PASS identity actual compiled source Probe.cs
+PASS identity actual compiled source Identity.cs
+PASS identity generated source Candidate.GlobalUsings.g.cs
+PASS identity generated source Candidate.AssemblyInfo.cs
+PASS identity generated source .NETCoreApp,Version=v8.0.AssemblyAttributes.cs
+PASS identity exact303 one-copy PE/PDB
+PASS identity exact loaded Jianxia2.Shared
+PASS identity MVID Jianxia2.Shared
+PASS identity CodeView identity
+PASS identity normalized PDB checksum
+PASS identity 303 current Shared264+3 document identity
+PASS identity actual current navigation/type source NavigationMesh.cs
+PASS identity actual current navigation/type source Protocol.cs
+PASS identity exact configured map1 navigation input
+PASS 1 controlled geometry bounded valid step
+PASS 2 controlled geometry bounded valid step
+PASS 3 controlled geometry bounded valid step
+PASS 4 controlled geometry bounded valid step
+PASS 5 blocked full LOS keeps cached route without query
+PASS 6 controlled geometry bounded valid step
+PASS 7 blocked full LOS keeps cached route without query
+PASS 8 controlled geometry bounded valid step
+PASS 9 blocked full LOS keeps cached route without query
+PASS 10 controlled geometry bounded valid step
+PASS 11 blocked full LOS keeps cached route without query
+PASS 12 controlled geometry bounded valid step
+PASS 13 blocked full LOS keeps cached route without query
+PASS 14 controlled geometry bounded valid step
+PASS 15 blocked full LOS keeps cached route without query
+PASS 16 controlled geometry bounded valid step
+PASS 17 blocked full LOS keeps cached route without query
+PASS 18 controlled geometry bounded valid step
+PASS 19 blocked full LOS keeps cached route without query
+PASS 20 controlled geometry bounded valid step
+PASS 21 candidate recovers direct at first full LOS
+PASS 22 LOS recovery makes no FindPath call
+PASS 23 controlled geometry bounded valid step
+PASS 24 controlled geometry bounded valid step
+PASS 25 controlled geometry bounded valid step
+PASS 26 controlled first-visible witness found
+PASS 27 candidate and old reach exact same pre-change geometry
+PASS 28 contact stays1.2 without overshoot
+PASS 29 contact remains stopped
+PASS 30 existing leash rejects before navigation
+PASS 31 blocked near contact routes instead of false stop
+PASS 32 pose drift preserves query cooldown
+PASS 33 scope replacement resets path and budget
+PASS 34 reblocking cannot reset1s path query limit
+Unhandled exception. System.Exception: candidate waits rather than replanning before original budget
+   at Probe.Check(Boolean x, String label) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryChaseDirectRecovery/Probe.cs:line 8
+   at Probe.Run(String root, String phase) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryChaseDirectRecovery/Probe.cs:line 61
+   at Program.Main(String[] args) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryChaseDirectRecovery/Program.cs:line 4
+/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryChaseDirectRecovery/run.sh: line 33:   145 Aborted                 dotnet "$TARGET/$phase/bin/Release/net8.0/Chase$phase.dll" "$phase"

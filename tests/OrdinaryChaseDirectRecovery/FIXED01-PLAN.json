@@ -1,0 +1,8 @@
+{
+  "status": "prepared_not_run",
+  "change": "dynamic test wall x1->0.1 only, plus explicit first query/cached .4Z step assertion; production unchanged",
+  "reason": "first0.4X direct step now crosses obstacle; valid detour0,2->3,2->3,0 creates nextPlan1000 at time0. Clear segment at200 drops route, blocked400 must wait without new query.",
+  "baseline": "original59 and realmapVariant0/tick19 immutable; no Baseline build/run; candidate only reads fixed old witnesses",
+  "limits": "same16MiB/60s768group512singleheap384/zero save roots/disklock; single existing303+navigation copy",
+  "permission": "exact fixture preparation only, no runtime granted"
+}

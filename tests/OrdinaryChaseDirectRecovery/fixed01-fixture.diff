@@ -1,0 +1,14 @@
+--- first/Probe.cs
++++ fixed01/Probe.cs
+@@ -52,9 +52,10 @@
+   var changed=q.Next(Scope with{Epoch=2},100,0,0,0,.5,0,0,0,Near,NearPath);Check(changed.Moving&&queries==2,"scope replacement resets path and budget");
+   // Explicit dynamic-query fixture isolates throttle; geometry permission is supplied by the caller.
+   int stage=0,dynamicPlans=0;var dyn=new R();
+-  bool Dynamic(double a,double b,double c,double d)=>stage==1||(stage==0&&Wall(a,b,c,d));
++  bool Dynamic(double a,double b,double c,double d)=>stage==1||(stage==0&&!((Math.Min(a,c)<.1&&Math.Max(a,c)>.1)&&Math.Min(b,d)<1.5));
+   IReadOnlyList<R.Point> DynamicPath(double a,double b,double c,double d){dynamicPlans++;return[new(0,2),new(3,2),new(c,d)];}
+   var d0=dyn.Next(Scope,0,0,0,0,3,0,0,0,Dynamic,DynamicPath);
++  Check(dynamicPlans==1&&!d0.Retire&&d0.Moving&&d0.NeedsNavigation&&d0.X==0&&d0.Z==.4,"dynamic initial blocked step really establishes cached path and original query budget");
+   stage=1;var d1=dyn.Next(Scope,200,d0.X,d0.Z,0,3,0,0,0,Dynamic,DynamicPath);
+   stage=2;var d2=dyn.Next(Scope,400,d1.X,d1.Z,0,3,0,0,0,Dynamic,DynamicPath);
+   Check(dynamicPlans==1,"reblocking cannot reset1s path query limit");

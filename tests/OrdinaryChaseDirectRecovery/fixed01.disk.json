@@ -1,0 +1,29 @@
+{
+  "tag": "fixed01",
+  "target": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryChaseDirectRecovery",
+  "self": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryChaseDirectRecovery/fixed01_owner_run.py",
+  "cwd": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108",
+  "guard": "/workspace/scratch/82170c2f696a/inventory-armor-work-20261108/tests/qa/active-click-current/run_bounded.py",
+  "input_pins_sha256": "eb438f6671cd088f69858c2657ae13a67c036f4eb2befaa1c739cb9525e3d28e",
+  "expected_guard_managed_heap": "0x18000000",
+  "free_before": 9453858816,
+  "minimum_free": 9453809664,
+  "peak_output_bytes": 5783552,
+  "peak_tmp_bytes": 28672,
+  "peak_total_bytes": 5799936,
+  "limits": {
+    "preflight": 2415919104,
+    "disk_stop": 2281701376,
+    "total_output": 16777216,
+    "build_logs": 16777216,
+    "tmp": 16777216,
+    "private_runtime": 0
+  },
+  "peak_runtime_bytes": 0,
+  "exit": 0,
+  "free_after": 9453817856,
+  "final_sizes": [
+    5787648,
+    0
+  ]
+}

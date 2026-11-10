@@ -1,0 +1,34 @@
+{
+  "status": "preparation_not_run",
+  "prep_limit": 262144,
+  "scope": "NEW existing ordinary route only; full visible segment replaces stale detour; no permissions/target selection/damage/leash/timing changes",
+  "stages": "single guarded run: baseline observation succeeds then candidate same scenario; any failure stops both, no automatic retry",
+  "inputs": {
+    "shared303": "Build/bin/Release/net8.0/Jianxia2.Shared.dll + pdb (one runtime copy,4073508 logical B)",
+    "navigation": "client/assets/maps/10001_wulingmeng/navigation.json.gz (106641 B, runtime copy)",
+    "monster": 100013155,
+    "start": [
+      -38.242801666259766,
+      -20.400699615478516
+    ],
+    "goal": [
+      -40.242801666259766,
+      -16.936598000340762
+    ]
+  },
+  "not_covered": [
+    "actual Session/Store integration",
+    "full Host/TCP",
+    "original GS chase semantics",
+    "new actor permissions"
+  ],
+  "source_boundary": "NavigationMesh.cs current SHA exactly matches frozen Shared303; verify PE/PDB and document at runtime. This is geometry, not Host acceptance.",
+  "runtime_limits": {
+    "cumulative": 16777216,
+    "seconds": 60,
+    "group_mib": 768,
+    "process_mib": 512,
+    "heap_mib": 384,
+    "authorized": "initial budget approved, runtime window NOT granted"
+  }
+}

@@ -24,6 +24,9 @@ internal sealed class NewConfiguredOrdinaryChaseRoute
   bool close=Distance(x,z,playerX,playerZ)<=NewConfiguredOrdinaryChasePolicy.StopRange+1e-9;
   if(close&&segment(x,z,playerX,playerZ)){ForgetRoute();return direct with{X=x,Z=z,Moving=false,NeedsNavigation=false};}
   if(route is not null&&(Distance(playerX,playerZ,goalX,goalZ)>GoalTolerance||Distance(x,z,expectedX,expectedZ)>1e-6))ForgetRoute();
+  // NEW: a complete authoritative clear segment supersedes a cached detour.
+  // Keep nextPlan: losing visibility again must not buy another navigation query.
+  if(route is not null&&!close&&segment(x,z,playerX,playerZ)){ForgetRoute();return direct;}
   if(route is null)
   {
    if(!close&&segment(x,z,direct.X,direct.Z))return direct;
