@@ -1,0 +1,16 @@
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalSortQueryNative/WorldMapPortalSortQueryNative.csproj (in 267 ms).
+  WorldMapPortalSortQueryNative -> /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalSortQueryNative/.godot/mono/temp/bin/Debug/WorldMapPortalSortQueryNative.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.72
+SOURCE_AND_ORIGINAL_ASSET_PINS_UNCHANGED
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+System.Exception: portal sorting preserves latest entity query and corresponding result
+   at Probe.Check(Boolean value, String label) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalSortQueryNative/Probe.cs:line 9
+   at Probe._Ready() in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalSortQueryNative/Probe.cs:line 65
+SOURCE_AND_ORIGINAL_ASSET_PINS_UNCHANGED

@@ -398,6 +398,10 @@ public partial class ConfiguredWorldMapView : Control
             var sort=Ui.Button("按当前位置就近排列入口",()=>
             {
                 if(!Current(generation)||selected.Id!=_state.CurrentMapId||_state.X is not double x||_state.Z is not double z||!double.IsFinite(x)||!double.IsFinite(z))return;
+                // Sorting portals must not discard a newer native entity-query draft.
+                if(_npcSearch is{} input&&GodotObject.IsInstanceValid(input)&&input.IsInsideTree()&&
+                    input.IsVisibleInTree()&&input.Text!=_npcQuery)
+                { _npcQuery=input.Text;_npcPage=0; }
                 _portalNearOrigin=(selected.Id,_state.OwnerEpoch,x,z);_state.RefreshView();BuildWindow();
             });
             sort.Name="WorldMapSortNearbyPortals";
