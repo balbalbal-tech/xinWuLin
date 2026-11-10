@@ -1,0 +1,40 @@
+PASS baseline/candidate current source and fixed Store/dependency identities
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.63
+PASS actual owner source identities 17; MVID=001c5317-caa5-4b4e-9d78-dcc4de5662e1; SHA=A45D45B85BCF7E5605B2A1C3F05FACF32AFAEE69E71F33503825192F311F237D
+PASS actual store source identities 29; MVID=35767286-9ae5-4b47-9e81-002348677135; SHA=0F74793DC8DC16DB166A99FA717C38F9DBC48D04A4D2943501B5EB3E21F5776D
+PASS 1 actual fresh default14 directory selection authority
+PASS 2 current actual Store schema14
+PASS 3 actual source map navigation supports bounded test direction; no synthetic mesh
+PASS 4 null opaque token fails closed
+PASS 5 current14 exact owner target capture valid
+PASS 6 successful second capture permanently retires first token
+PASS 7 zero-op pose neither commits nor invalidates
+PASS 8 unrelated real target movement preserves watched target
+PASS 9 unrelated actual training receipt changes root SHA/revision without invalidating target
+PASS 10 two real committed target moves A-B-A permanently invalidate without intermediate sampling
+PASS 11 invalid old token never becomes replacement token
+PASS 12 explicit release retires token
+PASS 13 actual fresh default14 directory selection authority
+PASS 14 current actual Store schema14
+PASS 15 actual source map navigation supports bounded test direction; no synthetic mesh
+PASS 16 committed full owner position revision invalidates even same coordinates
+PASS 17 player actual committed position A-B-A invalidates despite restored coordinates
+PASS 18 explicit conservative nonlethal player damage invalidates full PlayerLife watch
+PASS 19 actual fresh default14 directory selection authority
+PASS 20 current actual Store schema14
+PASS 21 actual source map navigation supports bounded test direction; no synthetic mesh
+PASS 22 actual player death permanently invalidates
+PASS 23 actual fresh default14 directory selection authority
+PASS 24 current actual Store schema14
+PASS 25 actual source map navigation supports bounded test direction; no synthetic mesh
+Unhandled exception. System.InvalidOperationException: talk_family_actual_map_owner_required
+   at Jianxia2.BusinessHost.ConfiguredWorld.NewConfiguredManualLevelCombatSession.get_TalkFamilyOwnedJournal() in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/server-business/Online/New_ConfiguredManualLevelCombatSession.cs:line 13
+   at Probe.Fixture.Valid(OrdinaryTargetWatch watch) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryTargetWatchPrototype/Probe.cs:line 66
+   at Probe.Run(String ignored) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryTargetWatchPrototype/Probe.cs:line 34
+   at Program.Main(String[] args) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryTargetWatchPrototype/Program.cs:line 2
+/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryTargetWatchPrototype/run.sh: line 7:    88 Aborted                 dotnet tests/OrdinaryTargetWatchPrototype/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll candidate

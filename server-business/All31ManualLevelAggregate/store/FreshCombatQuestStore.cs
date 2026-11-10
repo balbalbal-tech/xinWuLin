@@ -212,15 +212,16 @@ public sealed partial class FreshCombatQuestStore : IGuideQuestAggregate
             foreach(var payload in payloads)WriteMapPayload(root,payload.Hash,payload.Bytes,faults);
             WriteSnapshot(root,aggregateHash,bytes,faults);faults?.Hit(QuestStoreFaultPoint.AfterSnapshotDurable);
             PublishCommit(root,next,commitBytes,faults);
+            ObserveOrdinaryTargetWatch(nextState);
             current=nextState;currentBytes=bytes;currentMapHashes=mapHashes;commitHash=Codec.Hash(commitBytes);submitAuthorization=null;guideAuthorization=null;levelAuthorization=null;genericCapability=null;genericGuideCapability=null;return current;
         }
         catch(Exception e)when(e is IOException or UnauthorizedAccessException or InvalidOperationException)
-        {IsFaulted=true;throw new QuestStoreFaultedException("quest_store_commit_outcome_unknown_reopen_required_no_success_ack",e);}
+        {RetireOrdinaryTargetWatch();IsFaulted=true;throw new QuestStoreFaultedException("quest_store_commit_outcome_unknown_reopen_required_no_success_ack",e);}
     }
     private void CheckExpected(CombatQuestSnapshot expected)
     {if(expected is null||expected.CharacterId!=current.CharacterId||expected.StoreRevision!=current.StoreRevision||expected.AggregateSha256!=current.AggregateSha256)throw new QuestStoreConflictException("quest_store_compare_and_swap_conflict");}
-    private void Ready(){if(levelOperationBusy)throw Conflict("level_callback_reentrancy");ObjectDisposedException.ThrowIf(disposed,this);if(IsFaulted)throw new QuestStoreFaultedException("quest_store_fault_latched_dispose_and_reopen");}
-    public void Dispose(){lock(gate){if(levelOperationBusy)throw Conflict("level_callback_reentrancy");if(disposed)return;disposed=true;lease.Dispose();}}
+    private void Ready(){if(levelOperationBusy)throw Conflict("level_callback_reentrancy");ObjectDisposedException.ThrowIf(disposed,this);if(IsFaulted){RetireOrdinaryTargetWatch();throw new QuestStoreFaultedException("quest_store_fault_latched_dispose_and_reopen");}}
+    public void Dispose(){lock(gate){if(levelOperationBusy)throw Conflict("level_callback_reentrancy");if(disposed)return;RetireOrdinaryTargetWatch();disposed=true;lease.Dispose();}}
 
     private static byte[] AggregateBytes(long revision,string id,string name,QuestWorldPosition position,ImmutableSortedDictionary<string,int> inventory,QuestState quest,CombatSnapshot? combat,KillQuestProgress killQuest,GuideQuestProgress guideQuest,ImmutableSortedDictionary<uint,CombatMutation> maps,long connectionGeneration,ImmutableSortedDictionary<uint,string>? mapHashes=null,LevelProgress? levelProgress=null,string profileName=Profile,GenericRootProgress? genericRoot=null,G.Deployment? genericDeployment=null,OrdinaryPlayerLife? playerLife=null,OrdinaryPosePartition? ordinaryPoses=null,TrainingEquipmentState? equipment=null,MultiPartEquipmentPartition? multiEquipment=null,ReviewedGuides1267Partition? reviewedGuides1267=null,GsFreshPartition? gsStarter=null)
     {

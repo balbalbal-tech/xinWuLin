@@ -79,7 +79,13 @@ public sealed partial class WorldCombatCore:IDisposable
     {lock(gate){if(!Writable||owner is null||handle is null||!ReferenceEquals(owner,handle)||map!=state.MapId||epoch!=state.MapEpoch||worldRevision<1||revision!=worldRevision||!CombatMapRegistry.Finite(x)||!CombatMapRegistry.Finite(z))return false;ownerX=x;ownerZ=z;ownerAlive=alive;return true;}}
     public AttackOutcome Attack(OwnerHandle handle,AttackIntent request)=>AttackInternal(handle,request,null);
     public AttackOutcome AttackAtRuntimePose(OwnerHandle handle,AttackIntent request,long expectedPoseRevision)=>AttackInternal(handle,request,expectedPoseRevision);
-    private AttackOutcome AttackInternal(OwnerHandle handle,AttackIntent request,long? expectedPoseRevision)
+    private sealed record ObservedInvocation(ObservedAttackRequest Original,ObservedAttackRequest Settlement,ICombatCommitContext Context);
+    public AttackOutcome AttackObservedAtRuntimePose(OwnerHandle handle,ObservedAttackRequest original,ObservedAttackRequest settlement,ICombatCommitContext context)
+    {
+        if(journal is not IObservedAttackJournal||original is null||settlement is null||context is null||original.Intent is null||original.Intent!=settlement.Intent||original.PoseRevision<1||settlement.PoseRevision<1)return new("Rejected:observed_context_shape");
+        return AttackInternal(handle,settlement.Intent,settlement.PoseRevision,new(original,settlement,context));
+    }
+    private AttackOutcome AttackInternal(OwnerHandle handle,AttackIntent request,long? expectedPoseRevision,ObservedInvocation? observed=null)
     {
         lock(gate)
         {
@@ -120,7 +126,7 @@ public sealed partial class WorldCombatCore:IDisposable
             if(damageBinding is not null){mutation=mutation with{DamageBinding=damageBinding,MutationSha256=""};mutation=mutation with{MutationSha256=NewCombatPolicy.Hash(mutation)};}
             // Allocate the candidate before persistence; it remains private until exact acknowledgement.
             DeathReceipt? receipt=hp==0?new DeathReceipt(mutation,target.Hp):null;
-            if(!Publish(mutation))return new(faulted?"CommitOutcomeUnknown":"Rejected:commit");
+            if(!(observed is null?Publish(mutation):PublishObserved(mutation,observed)))return new(faulted?"CommitOutcomeUnknown":"Rejected:commit");
             lastRequest=request.RequestSequence;
             if(receipt is not null)issued.Add(receipt.DeathId,receipt);
             return new("Committed",damage,afterTarget,receipt){SourceDamageOutcome=damageBinding?.Source?.Resolution.Outcome.ToString().ToLowerInvariant()};
@@ -185,6 +191,15 @@ public sealed partial class WorldCombatCore:IDisposable
     {
         JournalAcknowledgement? ack=null;
         try{inExternalCall=true;ack=journal.Commit(p);}catch{faulted=true;return false;}finally{inExternalCall=false;}
+        if(ack is null||ack.Status==JournalStatus.OutcomeUnknown){faulted=true;return false;}
+        if(ack.Status==JournalStatus.Rejected)return false;
+        if(ack.Status!=JournalStatus.Committed||ack.MutationSha256!=p.MutationSha256||ack.Checkpoint!=p.AfterCheckpoint){faulted=true;return false;}
+        state=p.After;checkpoint=p.AfterCheckpoint;return true;
+    }
+    private bool PublishObserved(CombatMutation p,ObservedInvocation observed)
+    {
+        JournalAcknowledgement? ack=null;
+        try{inExternalCall=true;ack=((IObservedAttackJournal)journal).CommitObserved(this,observed.Original,observed.Settlement,p,observed.Context);}catch{faulted=true;return false;}finally{inExternalCall=false;}
         if(ack is null||ack.Status==JournalStatus.OutcomeUnknown){faulted=true;return false;}
         if(ack.Status==JournalStatus.Rejected)return false;
         if(ack.Status!=JournalStatus.Committed||ack.MutationSha256!=p.MutationSha256||ack.Checkpoint!=p.AfterCheckpoint){faulted=true;return false;}

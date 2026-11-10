@@ -1,0 +1,7 @@
+# First compile failure: minimal preparation only
+
+The sole first attempt stopped at CS0246 in ObservedCommitContext.cs, 0 warnings / 1 error. No probe or runtime root ran. Original 80 files (including Core PE/PDB and all input manifests) are byte-preserved under first-preserved with SHA-256 manifest. Only the missing `using XinWuLin.NewQuest1201.Persistence;` was prepended. The exception is declared in server-business/Quest1201/storage/QuestStoreContracts.cs. Other candidates and Probe are unchanged; 177 current input pins match.
+
+No corrected build or runtime has started. Original guard remains 24 MiB cumulative total/output/tmp, 120 seconds, 1024 MiB group / 768 MiB process, 12 MiB private runtime stop, 512 KiB initial preparation, disk preflight 2415919104 and stop 2281701376 bytes, shared runtime.lock. Preservation occupies roughly 2.05 MiB cumulatively and is not a reset of the runtime budget.
+
+Static lifecycle review: geometry/context/CAS validation still precedes final context consumption; success marks consumed before persistent Commit. Before/after publication faults are unknown, not retry permission. Early rejection may leave a context present and requires explicit owner retirement; the probe checks that path, but production prepared-owner wiring is not yet supplied or validated. This trusted-server interface is not protection against malicious trusted callers or arbitrary reentrant fault injectors. Plain Publish remains unchanged. This review is not a passing test result.

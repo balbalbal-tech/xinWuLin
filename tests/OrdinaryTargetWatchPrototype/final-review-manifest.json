@@ -1,0 +1,312 @@
+{
+  "status": "fixed02 PASS35 Store observation only; not prepared v2; production untouched",
+  "checks": 35,
+  "store_sources": 29,
+  "owner_sources": 17,
+  "harness_documents": 3,
+  "generated_documents": 6,
+  "production_files": [
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/FreshCombatQuestStore.cs",
+      "baseline_sha256": "cb0d53983bb44bb8f5eb7ee4210b543e1f59c37213b43b38ed978fbaaffcb1fa",
+      "candidate": "tests/OrdinaryTargetWatchPrototype/Candidates/FreshCombatQuestStore.cs",
+      "candidate_sha256": "764acb89e340de539f3e93c577ef3a0081d7ffbde66a23b8b33492dd16b9fc89"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/CombatTransactions.cs",
+      "baseline_sha256": "b9dc6f716488d0f087374944ce4040fb197494ac7dfe383aea971ead8599e0da",
+      "candidate": "tests/OrdinaryTargetWatchPrototype/Candidates/CombatTransactions.cs",
+      "candidate_sha256": "5bccdac2a83577ae2054ebfd3374d820de4768b8ff4a9cf48177c872f515b2d6"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/MapJournal.cs",
+      "baseline_sha256": "90dcc6ac3d449e4b939592ae806f5bd9f88d479004cf9c5e2ed4a3d5cf1707d6",
+      "candidate": "tests/OrdinaryTargetWatchPrototype/Candidates/MapJournal.cs",
+      "candidate_sha256": "327ac85816965078e3fa2c3451309d936b2feb32eaad07b0aee0a2223b3fc291"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryTargetWatch.cs",
+      "baseline_sha256": null,
+      "candidate": "tests/OrdinaryTargetWatchPrototype/Candidates/OrdinaryTargetWatch.cs",
+      "candidate_sha256": "ab2aad0601072ef1a9bd93a95b15dfa90c3f74a117be59ad27b4059284718870"
+    }
+  ],
+  "text_files": [
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/Candidates/CombatTransactions.cs",
+      "sha256": "5bccdac2a83577ae2054ebfd3374d820de4768b8ff4a9cf48177c872f515b2d6"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/Candidates/FreshCombatQuestStore.cs",
+      "sha256": "764acb89e340de539f3e93c577ef3a0081d7ffbde66a23b8b33492dd16b9fc89"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/Candidates/MapJournal.cs",
+      "sha256": "327ac85816965078e3fa2c3451309d936b2feb32eaad07b0aee0a2223b3fc291"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/Candidates/OrdinaryTargetWatch.cs",
+      "sha256": "ab2aad0601072ef1a9bd93a95b15dfa90c3f74a117be59ad27b4059284718870"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/CombatTransactions.cs.patch",
+      "sha256": "859767101d059f157e67f6b41ebc68e6129f26a5c5b19479ab5e85317c2d5d1b"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/FreshCombatQuestStore.cs.patch",
+      "sha256": "b97fe73c10c53a424125032256d05a8e03c89e56dd68e908afa0e284a6a0f0ba"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/MapJournal.cs.patch",
+      "sha256": "7f00851ac0bac1e9eb60a3c353ccd0f62465434c91eedd8ba19f43bdcc6a7587"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/Owner.csproj",
+      "sha256": "e5e40ddc596f48cf202bd72d342e79a50708feff972515d8819484ded0db690f"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/Probe.cs",
+      "sha256": "7efc5e8510dd38daf56afafd2cb20f1029bb57baff0178e51d841c356eba43ac"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/Program.cs",
+      "sha256": "237c28db1a7bc304d98307939935b986fd7eabbe4b5f5b6d1b37341c6cfd4d99"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/README.md",
+      "sha256": "49a69a8f6666db97583c44bd5257cfd96c9e010d73f8d8253a2f6eaed2e443b9"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/SourceIdentity.cs",
+      "sha256": "4132346bb6832145389e82f0a6673991c2f84af2cb192ad2f9aa365fcd0f4701"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/Store/Store.csproj",
+      "sha256": "1e7e47e0eda4453fbf9c614f86de7538f88089d2e7a1d9ad56ed2c407b9d75e9"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/candidate-pins.json",
+      "sha256": "79fe8ffaa5db5ed79ea5c41201a2e9f5f909ceda3b8d226eb0c4c794b1160b0c"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/first-inputs/Candidates/CombatTransactions.cs",
+      "sha256": "5bccdac2a83577ae2054ebfd3374d820de4768b8ff4a9cf48177c872f515b2d6"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/first-inputs/Candidates/FreshCombatQuestStore.cs",
+      "sha256": "764acb89e340de539f3e93c577ef3a0081d7ffbde66a23b8b33492dd16b9fc89"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/first-inputs/Candidates/MapJournal.cs",
+      "sha256": "327ac85816965078e3fa2c3451309d936b2feb32eaad07b0aee0a2223b3fc291"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/first-inputs/Candidates/OrdinaryTargetWatch.cs",
+      "sha256": "ab2aad0601072ef1a9bd93a95b15dfa90c3f74a117be59ad27b4059284718870"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/first-inputs/CombatTransactions.cs.patch",
+      "sha256": "859767101d059f157e67f6b41ebc68e6129f26a5c5b19479ab5e85317c2d5d1b"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/first-inputs/FreshCombatQuestStore.cs.patch",
+      "sha256": "b97fe73c10c53a424125032256d05a8e03c89e56dd68e908afa0e284a6a0f0ba"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/first-inputs/MapJournal.cs.patch",
+      "sha256": "7f00851ac0bac1e9eb60a3c353ccd0f62465434c91eedd8ba19f43bdcc6a7587"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/first-inputs/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/first-inputs/Owner.csproj",
+      "sha256": "e5e40ddc596f48cf202bd72d342e79a50708feff972515d8819484ded0db690f"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/first-inputs/Probe.cs",
+      "sha256": "a0533b8ad5c5eec66ceccc38f4d3f2f5bf657a50acbb453580b99e5dadaa0be5"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/first-inputs/Program.cs",
+      "sha256": "237c28db1a7bc304d98307939935b986fd7eabbe4b5f5b6d1b37341c6cfd4d99"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/first-inputs/README.md",
+      "sha256": "49a69a8f6666db97583c44bd5257cfd96c9e010d73f8d8253a2f6eaed2e443b9"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/first-inputs/SourceIdentity.cs",
+      "sha256": "4132346bb6832145389e82f0a6673991c2f84af2cb192ad2f9aa365fcd0f4701"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/first-inputs/Store/Store.csproj",
+      "sha256": "1e7e47e0eda4453fbf9c614f86de7538f88089d2e7a1d9ad56ed2c407b9d75e9"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/first-inputs/candidate-pins.json",
+      "sha256": "79fe8ffaa5db5ed79ea5c41201a2e9f5f909ceda3b8d226eb0c4c794b1160b0c"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/first-inputs/first.disk.json",
+      "sha256": "db88f9b93f5e2a2d9fddb24be543a59bbdceffa310cbef2ae8698229ef6aa7be"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/first-inputs/first.log",
+      "sha256": "410b8ae3f20d9f4a4bb3810691cdcb3996512f1761c6b4a081a1449845557e32"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/first-inputs/first.log.result.json",
+      "sha256": "cb250301abb8c855f2e13b844a70f0ccc9f630ec28418305afe7a0a5cd97cd28"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/first-inputs/input-pins.json",
+      "sha256": "d6ae44b9e494c78f1b5ba5c4b8090ce75bee202af2bda5981eada658193d93ff"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/first-inputs/owner_run.py",
+      "sha256": "2819c062ff2ed53cdb53a28a588cd4ce60a65df05c4f150884a2acdde57db116"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/first-inputs/restore-manifest.json",
+      "sha256": "70b3a72fd41243446230e9946bf187d88383683776b65de5934265f484bb04e6"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/first-inputs/run.sh",
+      "sha256": "9a875f0c934246bb329ee198ea108de00dee29509fbb3302fba08aa13789f73d"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/first-inputs/source-groups.json",
+      "sha256": "5fe1ad7f5c16f9ad937d4d47a6f58ec6139936aa19e6706dd03d8e2e870606fe"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/first-inputs/verify_inputs.py",
+      "sha256": "675ef06bf40ea39c62c1985c6b91bfb64dd91ebebed09f1b8ea4f2806bf38bcd"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/first.disk.json",
+      "sha256": "db88f9b93f5e2a2d9fddb24be543a59bbdceffa310cbef2ae8698229ef6aa7be"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/first.log",
+      "sha256": "410b8ae3f20d9f4a4bb3810691cdcb3996512f1761c6b4a081a1449845557e32"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/first.log.result.json",
+      "sha256": "cb250301abb8c855f2e13b844a70f0ccc9f630ec28418305afe7a0a5cd97cd28"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/fixed01-inputs/Probe.cs",
+      "sha256": "3b2fca3dcb1d8eaa2a966c4818572fdf56c2b356b0d3ebc6f551de114decd70f"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/fixed01-inputs/fixed01.disk.json",
+      "sha256": "358244632a44b47f33b6c0eb5a7ce7c33dfe5beeb0d3b2ecc2dbbbe0af08f9c9"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/fixed01-inputs/fixed01.log",
+      "sha256": "5b7f878d6cbcf5d87b3bf7bcfc1725207832911173062711a9c6ed9981a26faa"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/fixed01-inputs/fixed01.log.result.json",
+      "sha256": "691f893f10883c621c6cb3fb1f14badd0996dbc553459afdd2ab8e71c3d04b4f"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/fixed01-inputs/input-pins.json",
+      "sha256": "6b8b3687a92d5c294e6cbd0a6076ac9541b2804517d6fdf063ba0bf19b649645"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/fixed01-inputs/restore-manifest.json",
+      "sha256": "743f3ec1905f47a152f9857f70d25cd33381acc2790fdb3498ac688a204b172d"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/fixed01.disk.json",
+      "sha256": "358244632a44b47f33b6c0eb5a7ce7c33dfe5beeb0d3b2ecc2dbbbe0af08f9c9"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/fixed01.log",
+      "sha256": "5b7f878d6cbcf5d87b3bf7bcfc1725207832911173062711a9c6ed9981a26faa"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/fixed01.log.result.json",
+      "sha256": "691f893f10883c621c6cb3fb1f14badd0996dbc553459afdd2ab8e71c3d04b4f"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/fixed02.disk.json",
+      "sha256": "96d660ee2d9b0abed1ff8854d4e62448dedf5413d286d39b080ce874867b1f82"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/fixed02.log",
+      "sha256": "7c0a763271045b677f980df0e0195039920160c959ee67337f5b9feebba13d47"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/fixed02.log.result.json",
+      "sha256": "a7de000d51e0238f42c140c2f78206253af90df6f3d9515e7a99768a7bdd8e74"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/input-pins.json",
+      "sha256": "71d01a1f5f1b95053050d29eec2e64d2c0464476cc05f1e07714f0f976103c88"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/owner_run.py",
+      "sha256": "2819c062ff2ed53cdb53a28a588cd4ce60a65df05c4f150884a2acdde57db116"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/pre-identity-inputs/SourceIdentity.cs",
+      "sha256": "20c10c394eba87f01f7ec94674eea6245090d461169cf7a5f679d118ae8282c3"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/pre-identity-inputs/original-input-pins.json",
+      "sha256": "c4438deb72171915cde27c08d827c5939e03f57f9b904d27cc273181e985df07"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/pre-identity-inputs/restore-manifest.json",
+      "sha256": "0d6643004303df7d0c6ec9b5b71d4a114d2d3b4678722330104796d24d71d500"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/pre-review-inputs/Candidates/OrdinaryTargetWatch.cs",
+      "sha256": "c34c24de9c89a8d875bffae74a962c8456d4fc2189daf6eb2a84f30fff803a1b"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/pre-review-inputs/Probe.cs",
+      "sha256": "d9a53caad68c678d9e241bafcea43338ba0664c89015d60c1a052a5ad3cd961f"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/pre-review-inputs/README.md",
+      "sha256": "c90f50d19b9734979d6c22ffffb4f71e1fb586aa53bec0e6a8cc4c1a0e8daedc"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/pre-review-inputs/candidate-pins.json",
+      "sha256": "1b354678a345a7db611690ffff11512440b2493cd9f621075f644d86133be645"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/pre-review-inputs/original-input-pins.json",
+      "sha256": "4ed4219fa3d8ce63e88889b88b5acb820f58d3ee5870271bf44e6006da1b5d66"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/pre-review-inputs/restore-manifest.json",
+      "sha256": "fee4674a47b415263ba7a4dd4eeebe2f2063ba946eb7bba071fdb7925ffea362"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/result-review.md",
+      "sha256": "7d0ba08ff86476ffeba3b47c2d6b07448238c3d6329ca4f56f3b0e8f38aa4e19"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/run.sh",
+      "sha256": "9ce504f4f2756e60f9fc5e2b7f2ff48b680146ddadfbddb031dc5262ddc4b00a"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/source-groups.json",
+      "sha256": "5fe1ad7f5c16f9ad937d4d47a6f58ec6139936aa19e6706dd03d8e2e870606fe"
+    },
+    {
+      "path": "tests/OrdinaryTargetWatchPrototype/verify_inputs.py",
+      "sha256": "675ef06bf40ea39c62c1985c6b91bfb64dd91ebebed09f1b8ea4f2806bf38bcd"
+    }
+  ]
+}
