@@ -1,0 +1,68 @@
+using Godot;
+using System.Reflection.Metadata;
+using Jianxia2.Client.Business;
+using Jianxia2.Client.UI;
+using Jianxia2.Shared.ConfiguredWorld;
+public partial class KillGuideSubmitHarness:Node
+{
+ int checks;void Check(bool b,string t){if(!b)throw new Exception(t);GD.Print($"PASS {++checks} {t}");}
+ string Hex(char c)=>new(c,64);
+ NewConfiguredEntityState Actor(NewTalkFamilyDisplayNpc n)=>new(new(n.EntityId,n.SpawnId,n.MapId,n.PrototypeId,0,n.Name,"Npc",n.X,n.Y,n.Z,n.Heading,"source identity/fixture pose",false,null,null,null,null,"creature_spawn",n.SourceSha256),1,true);
+ public override async void _Ready()
+ {
+  try
+  {
+  using var m=System.Text.Json.JsonDocument.Parse(File.ReadAllText(System.Environment.GetEnvironmentVariable("DIALOGUE_MANIFEST")!));
+  foreach(var asm in new[]{GetType().Assembly,typeof(NewCharacterDirectoryRow).Assembly})
+  {
+   var pinned=m.RootElement.GetProperty("runtime_assemblies").GetProperty(asm.GetName().Name!);string file=pinned.GetProperty("file").GetString()!;
+   using var pe=new System.Reflection.PortableExecutable.PEReader(File.OpenRead(file));var md=pe.GetMetadataReader();
+   Check(asm.FullName==System.Reflection.AssemblyName.GetAssemblyName(file).FullName&&asm.ManifestModule.ModuleVersionId==md.GetGuid(md.GetModuleDefinition().Mvid),"loaded assembly identity matches fixed PE: "+asm.GetName().Name);
+   string sha=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(file))).ToLowerInvariant();
+   if(pinned.TryGetProperty("sha256",out var expected))Check(sha==expected.GetString(),"fixed dependency SHA: "+asm.GetName().Name);
+   using var pp=MetadataReaderProvider.FromPortablePdbStream(File.OpenRead(Path.ChangeExtension(file,".pdb")));var pdb=pp.GetMetadataReader();
+   var entry=pe.ReadDebugDirectory().Single(e=>e.Type==System.Reflection.PortableExecutable.DebugDirectoryEntryType.CodeView);var cv=pe.ReadCodeViewDebugDirectoryData(entry);var id=pdb.DebugMetadataHeader!.Id;
+   Check(cv.Guid==new Guid(id.AsSpan(0,16))&&entry.Stamp==System.Buffers.Binary.BinaryPrimitives.ReadUInt32LittleEndian(id.AsSpan(16,4))&&cv.Age==1,"complete PDB identity: "+asm.GetName().Name);
+   var checksum=pe.ReadPdbChecksumDebugDirectoryData(pe.ReadDebugDirectory().Single(e=>e.Type==System.Reflection.PortableExecutable.DebugDirectoryEntryType.PdbChecksum));var bytes=File.ReadAllBytes(Path.ChangeExtension(file,".pdb"));bytes.AsSpan(pdb.DebugMetadataHeader.IdStartOffset,20).Clear();
+   Check(checksum.AlgorithmName=="SHA256"&&checksum.Checksum.SequenceEqual(System.Security.Cryptography.SHA256.HashData(bytes)),"normalized PDB checksum: "+asm.GetName().Name);
+   if(asm==GetType().Assembly)foreach(var source in m.RootElement.GetProperty("sources").EnumerateObject()){var d=pdb.Documents.Select(h=>pdb.GetDocument(h)).Single(d=>pdb.GetString(d.Name)==source.Name);Check(Convert.ToHexString(pdb.GetBlobBytes(d.Hash)).ToLowerInvariant()==source.Value.GetString(),"actual document "+source.Name);}
+   GD.Print("RUNTIME_FIXED_PE "+asm.FullName+" SHA256="+sha+"; loaded MVID matched PE/PDB, not loaded-memory hashing");
+  }
+   string dir="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/config/new-configured-world";byte[] R(string n)=>File.ReadAllBytes(Path.Combine(dir,n));
+   var binding=NewGuide1206BindingInput.Compile(R("ordinary-guide1206-1209-source-deployment.v2.json"),R("npc-readonly-source.v1.json.gz"),R("talk-family-source-dialogue.v1.json"),R("talk-kill-source-dialogue.v1.json"));
+   var canvas=new CanvasLayer();AddChild(canvas);var form=new NewSourceTaskFormView();canvas.AddChild(form);GetTree().Root.Size=new(1280,720);await Frames();
+   foreach(uint q in new uint[]{1205,1208,1206,1209})
+   {
+    INewSourceTaskFormAdapter adapter;int sends=0;Action requestSubmit;Action retire;
+    if(q is 1205 or 1208)
+    {
+     var owned=new NewKillTaskClientOwnedInput(binding.FourTaskPresentation);var d=binding.FourTaskPresentation.KillDefinitions.Single(d=>d.QuestId==q);var npc=Actor(d.Verifier);NewKillTaskRequest last=null!;
+     NewKillTaskClientContext context=new(new object(),1,"owner",1,new(1,10001,1,1,npc.Entity.X,npc.Entity.Z),true);
+     var a=new NewDefaultKillClientCoordinator(()=>context,id=>id==npc.Entity.EntityId?npc:null,r=>{last=r;sends++;},()=>1);a.Bind(owned.Kill);a.Activate(q,npc);
+     a.Receive(new(1,NewConfiguredKillTask.Mode,owned.Kill.Identity,q,last.RequestId,"Capability","ok",last.Scope with{RootRevision=2,RootSha256=Hex('a')},new(q,"Ready","Kill",0,d.TargetPrototypeId,d.RequiredCount,d.RequiredCount,70,60,2,q==1205?2:3,""),new(q,"Submit",Hex('b'),10000)));
+     adapter=a;requestSubmit=()=>a.Request(a.Current!,NewSourceTaskFormAction.Submit);retire=()=>a.Close(false);
+    }
+    else
+    {
+     var d=binding.RequireGuide(q);var npc=Actor(d.Verifier);NewGuide1206Request last=null!;
+     NewGuide1206ClientContext context=new(new object(),1,"owner",1,new(1,10001,1,1,npc.Entity.X,npc.Entity.Z),true);
+     var a=new NewGuide1206ClientCoordinator(()=>context,id=>id==npc.Entity.EntityId?npc:null,r=>{last=r;sends++;},()=>1);a.Bind(binding,true,binding.Identity);a.Activate(q,npc);
+     a.Receive(new(1,NewConfiguredGuide1206.Mode,binding.Identity,q,last.RequestId,"Capability","ok",last.Scope with{RootRevision=2,RootSha256=Hex('a')},new(q,"Ready",1,270,260,2,q==1206?2:3,""),new(q,"Submit",Hex('b'),10000)));
+     adapter=a;requestSubmit=()=>a.Request(a.Current!,NewSourceTaskFormAction.Submit);retire=()=>a.Close(false);
+    }
+    form.Show(adapter);await Frames();Check(adapter.Current is{Waiting:false,CanExecute:true},"real pre-submit adapter "+q);
+    requestSubmit();form.Show(adapter);await Frames();Check(adapter.Current is{Waiting:true,CanExecute:false},"real pending Submit projection "+q);
+    var condition=Nodes(form).OfType<RichTextLabel>().Single(x=>x.Name=="NewSourceTaskCondition");
+    Check(condition.GetParsedText().Contains("任务完成和奖励入账尚未确认")&&condition.GetParsedText().Contains("下方经验为上次确认值"),"actual TaskForm pending copy "+q);
+    var scroll=Nodes(form).OfType<SourceScrollRegion>().Single(x=>x.Name=="NewSourceTaskTextScroll");scroll.RefreshBounds();Check(scroll.Offset==0,"pending notice starts at top not old scroll "+q);
+    int before=sends;await Frames();Check(sends==before,"rendering sends no task request "+q);
+    var button=Nodes(form).OfType<Button>().Single(x=>x.Name=="NewSourceTaskAction");Check(button.Disabled,"pending action disabled "+q);button.EmitSignal(Godot.Button.SignalName.Pressed);Check(sends==before,"disabled old UI callback cannot duplicate Submit "+q);
+    retire();form.Show(adapter);await Frames();Check(adapter.Current is null,"real pending retirement does not invent result "+q);
+   }
+   form.QueueFree();await Frames();GD.Print($"PASS TOTAL {checks} KILL_GUIDE_SUBMIT_NATIVE; real adapters/state/TaskForm, synthetic replies, no full Main/TCP");GetTree().Quit();
+  }
+  catch(Exception e){GD.PrintErr(e);GetTree().Quit(1);}
+ }
+ static IEnumerable<Node> Nodes(Node n){yield return n;foreach(var c in n.GetChildren())foreach(var x in Nodes(c))yield return x;}
+ async Task Frames(){for(int i=0;i<3;i++)await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);}
+}

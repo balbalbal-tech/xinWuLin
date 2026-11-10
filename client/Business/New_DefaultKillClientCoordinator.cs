@@ -180,6 +180,8 @@ internal sealed class NewDefaultKillClientCoordinator:INewSourceTaskFormAdapter,
   NewSourceTaskFormAction? action=state.Capability?.Action switch{"Accept"=>NewSourceTaskFormAction.Accept,"Submit"=>NewSourceTaskFormAction.Submit,_=>null};
   string condition=$"来源NPC：{d.Publisher.Name} → {d.Verifier.Name}\n来源击杀条件：原型 {d.TargetPrototypeId} × {d.RequiredCount}；进度仅由服务端记录。\n"+(state.Snapshot is{} s?$"服务端任务状态：{s.Phase}；实际击杀进度 {s.CreditedCount}/{s.RequiredCount}":"正在读取真实角色与NPC的任务状态；尚未执行。");
   if(d.SourceBeforePreview.Length>0)condition+="\n\n"+d.SourceBeforePreview;
+  if(state.Pending is{Operation:NewKillTaskOperation.Execute,Action:"Submit"})
+   condition="正在等待提交结果：任务完成和奖励入账尚未确认。\n下方经验为上次确认值；不会自动重试。\n\n"+condition;
   string reward=$"来源奖励经验：{d.SourceExperience}（仅提交并获持久化回执才入账）"+(state.Snapshot is{} snap?$"\n同根任务累计已得：{snap.GenericExperience}；同根当前可用：{snap.RootExperience}":"");
   bool inspect=action is null&&state.Snapshot is not null&&state.Pending is null&&!OutcomeUnknown&&ContactCurrent();
   if(inspect){action=NewSourceTaskFormAction.Inspect;condition+="\n可显式重新核验当前NPC；本按钮仅发送读取，不自动执行任务。";}

@@ -1,0 +1,38 @@
+ALL_PINS_AND_VERBATIM_SOURCE_FRAGMENTS_OK
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/main-integration-validation-20261109/kill-guide-submit-status-pure-20261110/SubmitProof.csproj (in 59 ms).
+  SubmitProof -> /workspace/scratch/82170c2f696a/main-integration-validation-20261109/kill-guide-submit-status-pure-20261110/build/bin/Debug/net8.0/SubmitProof.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.56
+PASS 1 loaded owner source PE
+PASS 2 complete PDB identity
+PASS 3 actual document /workspace/scratch/82170c2f696a/main-integration-validation-20261109/kill-guide-submit-status-pure-20261110/Program.cs
+PASS 4 actual document /workspace/scratch/82170c2f696a/main-integration-validation-20261109/kill-guide-submit-status-review-20261110/candidates/New_DefaultKillClientCoordinator.cs
+PASS 5 actual document /workspace/scratch/82170c2f696a/main-integration-validation-20261109/kill-guide-submit-status-review-20261110/candidates/New_Guide1206ClientCoordinator.cs
+PASS 6 actual document /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/Business/New_KillTaskClientState.cs
+PASS 7 actual document /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/Business/New_KillTaskClientOwnedInput.cs
+PASS 8 actual document /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/Business/New_Guide1206ClientState.cs
+PASS 9 actual document /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/NewSourceTaskFormContract.cs
+PASS 10 actual document /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/NewSourceTaskContinuationDisplay.cs
+PASS 11 actual document /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/New_SourceTaskTrackerContract.cs
+PASS 12 actual loaded Shared name-row type
+PASS 13 Kill1205/commit before submit
+PASS 14 actual pending Submit explanatory state
+PASS 15 pending uses only old confirmed XP
+PASS 16 Kill no duplicate
+PASS 17 only durable committed reply replaces old XP
+PASS 18 Kill outcomes no automatic requests
+PASS 19 Kill1205/reject before submit
+PASS 20 actual pending Submit explanatory state
+PASS 21 pending uses only old confirmed XP
+PASS 22 Kill no duplicate
+Unhandled exception. System.IO.InvalidDataException: kill_task_client_reply_binding_or_shape
+   at Jianxia2.Client.Business.NewKillTaskClientState.Receive(NewKillTaskReply reply) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/Business/New_KillTaskClientState.cs:line 76
+   at Jianxia2.Client.Business.NewDefaultKillClientCoordinator.Receive(NewKillTaskReply reply) in /workspace/scratch/82170c2f696a/main-integration-validation-20261109/kill-guide-submit-status-review-20261110/candidates/New_DefaultKillClientCoordinator.cs:line 99
+   at Program.Kill(NewGuide1206BindingInput binding, UInt32 q, String outcome) in /workspace/scratch/82170c2f696a/main-integration-validation-20261109/kill-guide-submit-status-pure-20261110/Program.cs:line 35
+   at Program.Main() in /workspace/scratch/82170c2f696a/main-integration-validation-20261109/kill-guide-submit-status-pure-20261110/Program.cs:line 21
+/workspace/scratch/82170c2f696a/main-integration-validation-20261109/kill-guide-submit-status-pure-20261110/run.sh: line 16:    66 Aborted                 dotnet "$s/build/bin/Debug/net8.0/SubmitProof.dll"

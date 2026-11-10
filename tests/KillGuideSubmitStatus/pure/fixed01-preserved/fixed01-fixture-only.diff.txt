@@ -1,0 +1,11 @@
+--- first/Program.cs
++++ fixed01/Program.cs
+@@ -32,7 +32,7 @@
+   var old=a.Current!;Check(!old.ConditionText.Contains("正在等待提交结果"),$"Kill{q}/{outcome} before submit");a.Request(old,NewSourceTaskFormAction.Submit);r=sent.Last();Pending(a.Current!,70);int count=sent.Count;a.Request(old,NewSourceTaskFormAction.Submit);Check(sent.Count==count,"Kill no duplicate");
+   var reply=new NewKillTaskReply(1,NewConfiguredKillTask.Mode,input.Identity,q,r.RequestId,"Committed","ok",r.Scope with{RootRevision=3,RootSha256=Hex('c')},Snap("Completed",270),PersistenceAcknowledged:true);
+   if(outcome=="commit"){a.Receive(reply);Done(a.Current!,270);}
+-  if(outcome=="reject"){a.Receive(new(1,NewConfiguredKillTask.Mode,input.Identity,q,r.RequestId,"Rejected","fixture_denied",r.Scope));Check(!a.OutcomeUnknown&&(a.Current is null||!a.Current.Waiting),"Kill definite reject no reward");}
++  if(outcome=="reject"){a.Receive(new(1,NewConfiguredKillTask.Mode,input.Identity,q,r.RequestId,"Rejected","fixture_denied"));Check(a.OutcomeUnknown&&a.Current is null,"Kill Execute rejection retains existing unknown lock");}
+   if(outcome=="unknown"){a.SendFailed(r.RequestId);Check(a.OutcomeUnknown&&a.Current is null,"Kill unknown locked");}
+   if(outcome=="owner"){context=context with{Transport=new object(),TransportGeneration=2};a.Bind(owned.Kill);a.Receive(reply);Check(a.Current is null,"Kill old owner late receipt retired");}
+   if(outcome=="timeout"){clock=40000;a.Tick();Check(a.OutcomeUnknown&&a.Current is null,"Kill timeout unknown locked");}

@@ -1,0 +1,59 @@
+using Jianxia2.Client.Business;
+using Jianxia2.Client.UI;
+using Jianxia2.Shared.ConfiguredWorld;
+using System.Reflection.Metadata;
+public static class Program
+{
+ static int checks;static void Check(bool ok,string text){if(!ok)throw new Exception(text);Console.WriteLine($"PASS {++checks} {text}");}
+ static string Hex(char c)=>new(c,64);
+ static NewConfiguredEntityState Actor(NewTalkFamilyDisplayNpc n)=>new(new(n.EntityId,n.SpawnId,n.MapId,n.PrototypeId,0,n.Name,"Npc",n.X,n.Y,n.Z,n.Heading,"source identity/synthetic pose",false,null,null,null,null,"creature_spawn",n.SourceSha256),1,true);
+ public static void Main()
+ {
+  using var m=System.Text.Json.JsonDocument.Parse(File.ReadAllText(Environment.GetEnvironmentVariable("NAME_OWNER_MANIFEST")!));var asm=typeof(Program).Assembly;
+  using var pe=new System.Reflection.PortableExecutable.PEReader(File.OpenRead(asm.Location));var md=pe.GetMetadataReader();Check(asm.ManifestModule.ModuleVersionId==md.GetGuid(md.GetModuleDefinition().Mvid),"loaded owner source PE");
+  using var pp=MetadataReaderProvider.FromPortablePdbStream(File.OpenRead(Path.ChangeExtension(asm.Location,".pdb")));var pdb=pp.GetMetadataReader();var entry=pe.ReadDebugDirectory().Single(e=>e.Type==System.Reflection.PortableExecutable.DebugDirectoryEntryType.CodeView);var cv=pe.ReadCodeViewDebugDirectoryData(entry);var id=pdb.DebugMetadataHeader!.Id;
+  Check(cv.Guid==new Guid(id.AsSpan(0,16))&&entry.Stamp==System.Buffers.Binary.BinaryPrimitives.ReadUInt32LittleEndian(id.AsSpan(16,4))&&cv.Age==1,"complete PDB identity");
+  foreach(var source in m.RootElement.GetProperty("sources").EnumerateObject()){var d=pdb.Documents.Select(h=>pdb.GetDocument(h)).Single(d=>pdb.GetString(d.Name)==source.Name);Check(Convert.ToHexString(pdb.GetBlobBytes(d.Hash)).ToLowerInvariant()==source.Value.GetString(),"actual document "+source.Name);}
+  var shared=typeof(NewCharacterDirectoryRow).Assembly;Check(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(shared.Location))).ToLowerInvariant()==m.RootElement.GetProperty("references").EnumerateObject().Single().Value.GetString(),"actual loaded Shared name-row type");
+
+  string dir="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/config/new-configured-world";byte[] R(string n)=>File.ReadAllBytes(Path.Combine(dir,n));
+  var binding=NewGuide1206BindingInput.Compile(R("ordinary-guide1206-1209-source-deployment.v2.json"),R("npc-readonly-source.v1.json.gz"),R("talk-family-source-dialogue.v1.json"),R("talk-kill-source-dialogue.v1.json"));
+  foreach(uint q in new uint[]{1205,1208})foreach(string outcome in new[]{"commit","reject","unknown","owner","timeout"})Kill(binding,q,outcome);
+  foreach(uint q in new uint[]{1206,1209})foreach(string outcome in new[]{"commit","reject","unknown","owner","timeout"})Guide(binding,q,outcome);
+  Console.WriteLine($"PASS TOTAL {checks} KILL_GUIDE_SUBMIT_STATUS_REAL_COORDINATORS; synthetic admitted replies/clock/context, not Store/Main");
+ }
+ static void Kill(NewGuide1206BindingInput binding,uint q,string outcome)
+ {
+  var input=binding.FourTaskPresentation;var owned=new NewKillTaskClientOwnedInput(input);var d=input.KillDefinitions.Single(d=>d.QuestId==q);var npc=Actor(d.Verifier);long clock=1;
+  NewKillTaskClientContext context=new(new object(),1,"owner",1,new(1,10001,1,1,npc.Entity.X,npc.Entity.Z),true);List<NewKillTaskRequest> sent=[];
+  var a=new NewDefaultKillClientCoordinator(()=>context,id=>id==npc.Entity.EntityId?npc:null,sent.Add,()=>clock);a.Bind(owned.Kill);a.Activate(q,npc);var r=sent.Last();
+  NewKillTaskSnapshot Snap(string phase,long xp)=>new(q,phase,"Kill",0,d.TargetPrototypeId,d.RequiredCount,d.RequiredCount,xp,xp,2,q==1205?2:3,phase=="Completed"?Hex('f'):"");
+  a.Receive(new(1,NewConfiguredKillTask.Mode,input.Identity,q,r.RequestId,"Capability","ok",r.Scope with{RootRevision=2,RootSha256=Hex('a')},Snap("Ready",70),new(q,"Submit",Hex('b'),10000)));
+  var old=a.Current!;Check(!old.ConditionText.Contains("正在等待提交结果"),$"Kill{q}/{outcome} before submit");a.Request(old,NewSourceTaskFormAction.Submit);r=sent.Last();Pending(a.Current!,70);int count=sent.Count;a.Request(old,NewSourceTaskFormAction.Submit);Check(sent.Count==count,"Kill no duplicate");
+  var reply=new NewKillTaskReply(1,NewConfiguredKillTask.Mode,input.Identity,q,r.RequestId,"Committed","ok",r.Scope with{RootRevision=3,RootSha256=Hex('c')},Snap("Completed",270),PersistenceAcknowledged:true);
+  if(outcome=="commit"){a.Receive(reply);Done(a.Current!,270);}
+  if(outcome=="reject"){a.Receive(new(1,NewConfiguredKillTask.Mode,input.Identity,q,r.RequestId,"Rejected","fixture_denied"));Check(a.OutcomeUnknown&&a.Current is null,"Kill Execute rejection retains existing unknown lock");}
+  if(outcome=="unknown"){a.SendFailed(r.RequestId);Check(a.OutcomeUnknown&&a.Current is null,"Kill unknown locked");}
+  if(outcome=="owner"){context=context with{Transport=new object(),TransportGeneration=2};a.Bind(owned.Kill);a.Receive(reply);Check(a.Current is null,"Kill old owner late receipt retired");}
+  if(outcome=="timeout"){clock=40000;a.Tick();Check(a.OutcomeUnknown&&a.Current is null,"Kill timeout unknown locked");}
+  Check(sent.Count==count,"Kill outcomes no automatic requests");
+ }
+ static void Guide(NewGuide1206BindingInput binding,uint q,string outcome)
+ {
+  var d=binding.RequireGuide(q);var npc=Actor(d.Verifier);long clock=1;
+  NewGuide1206ClientContext context=new(new object(),1,"owner",1,new(1,10001,1,1,npc.Entity.X,npc.Entity.Z),true);List<NewGuide1206Request> sent=[];
+  var a=new NewGuide1206ClientCoordinator(()=>context,id=>id==npc.Entity.EntityId?npc:null,sent.Add,()=>clock);a.Bind(binding,true,binding.Identity);a.Activate(q,npc);var r=sent.Last();
+  NewGuide1206Snapshot Snap(string phase,long xp)=>new(q,phase,1,xp,xp,2,q==1206?2:3,phase=="Completed"?Hex('f'):"");
+  a.Receive(new(1,NewConfiguredGuide1206.Mode,binding.Identity,q,r.RequestId,"Capability","ok",r.Scope with{RootRevision=2,RootSha256=Hex('a')},Snap("Ready",270),new(q,"Submit",Hex('b'),10000)));
+  var old=a.Current!;Check(!old.ConditionText.Contains("正在等待提交结果"),$"Guide{q}/{outcome} before submit");a.Request(old,NewSourceTaskFormAction.Submit);r=sent.Last();Pending(a.Current!,270);int count=sent.Count;a.Request(old,NewSourceTaskFormAction.Submit);Check(sent.Count==count,"Guide no duplicate");
+  var reply=new NewGuide1206Reply(1,NewConfiguredGuide1206.Mode,binding.Identity,q,r.RequestId,"Committed","ok",r.Scope with{RootRevision=3,RootSha256=Hex('c')},Snap("Completed",920),PersistenceAcknowledged:true);
+  if(outcome=="commit"){a.Receive(reply);Done(a.Current!,920);}
+  if(outcome=="reject"){a.Receive(new(1,NewConfiguredGuide1206.Mode,binding.Identity,q,r.RequestId,"Rejected","fixture_denied",r.Scope));Check(!a.OutcomeUnknown&&(a.Current is null||!a.Current.Waiting),"Guide definite reject no reward");}
+  if(outcome=="unknown"){a.SendFailed(r.RequestId);Check(a.OutcomeUnknown&&a.Current is null,"Guide unknown locked");}
+  if(outcome=="owner"){context=context with{Transport=new object(),TransportGeneration=2};a.Bind(binding,true,binding.Identity);a.Receive(reply);Check(a.Current is null,"Guide old owner late receipt retired");}
+  if(outcome=="timeout"){clock=40000;a.Tick();Check(a.OutcomeUnknown&&a.Current is null,"Guide timeout unknown locked");}
+  Check(sent.Count==count,"Guide outcomes no automatic requests");
+ }
+ static void Pending(NewSourceTaskFormSnapshot s,long xp){Check(s.Waiting&&!s.CanExecute&&s.ConditionText.StartsWith("正在等待提交结果")&&s.ConditionText.Contains("下方经验为上次确认值"),"actual pending Submit explanatory state");Check(s.KnownRewardText.Contains($"累计已得：{xp}"),"pending uses only old confirmed XP");}
+ static void Done(NewSourceTaskFormSnapshot s,long xp){Check(!s.Waiting&&!s.ConditionText.Contains("正在等待提交结果")&&s.KnownRewardText.Contains($"累计已得：{xp}"),"only durable committed reply replaces old XP");}
+}

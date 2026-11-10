@@ -180,6 +180,8 @@ internal sealed class NewGuide1206ClientCoordinator:INewSourceTaskFormAdapter
   bool waiting=state.Pending is{} pending&&Mutating(pending);
   NewSourceTaskFormAction? action=state.Capability?.Action switch{"Accept"=>NewSourceTaskFormAction.Accept,"Submit"=>NewSourceTaskFormAction.Submit,_=>null};
   string condition=FormattableString.Invariant($"来源NPC：{d.Publisher.Name} → {d.Verifier.Name}\n来源接取对白：{d.BeforePages.Length}页；资格仍由服务端核验。\n任务地点：地图 {d.Target.MapId}，来源地点 {d.Target.LandmarkId}，源坐标 X={d.Target.X:R} / Z={d.Target.Z:R}。\n{(state.Snapshot?.Phase switch {"Active"=>"请自行前往任务地点，到达仍由服务器核验。","Ready"=>$"上次核验已就绪；请到来源提交NPC：{d.Verifier.Name} 显式核验并提交。","Completed"=>"任务已由服务器确认完成；不会重复提交或发奖。",_=>"尚未确认接取；接取后需自行前往任务地点。"})}\n追踪行点击仅回访上次核验NPC，不是任务地点导航，不自动接取或提交。\n")+(state.Snapshot is{} s?$"服务端任务状态：{s.Phase}；当前条件进度 {s.Progress}/1":"正在读取真实角色与NPC的任务状态；尚未执行。");
+  if(state.Pending is{Operation:NewGuide1206Operation.Execute,Action:"Submit"})
+   condition="正在等待提交结果：任务完成和奖励入账尚未确认。\n下方经验为上次确认值；不会自动重试。\n\n"+condition;
   string reward=$"来源奖励经验：{d.Experience}（仅提交并获持久化回执才入账）"+(state.Snapshot is{} snap?$"\n同根任务累计已得：{snap.GenericExperience}；同根当前可用：{snap.RootExperience}":"");
   bool inspect=action is null&&state.Snapshot is not null&&state.Pending is null&&state.Page is null&&!OutcomeUnknown&&ContactCurrent();
   if(inspect){action=NewSourceTaskFormAction.Inspect;condition+="\n可显式重新核验当前NPC；本按钮仅发送读取，不自动执行任务。";}

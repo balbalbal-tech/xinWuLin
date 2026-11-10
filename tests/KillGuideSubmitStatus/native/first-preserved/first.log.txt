@@ -1,0 +1,69 @@
+ALL_INPUT_PINS_OK; two fault-injection JSON files are independent regular copies; main resource hashes checked
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/main-integration-validation-20261109/kill-guide-submit-status-native-20261110/KillGuideSubmitHarness.csproj (in 259 ms).
+  KillGuideSubmitHarness -> /workspace/scratch/82170c2f696a/main-integration-validation-20261109/kill-guide-submit-status-native-20261110/.godot/mono/temp/bin/Debug/KillGuideSubmitHarness.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.38
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 loaded assembly identity matches fixed PE: KillGuideSubmitHarness
+PASS 2 complete PDB identity: KillGuideSubmitHarness
+PASS 3 normalized PDB checksum: KillGuideSubmitHarness
+PASS 4 actual document /workspace/scratch/82170c2f696a/main-integration-validation-20261109/kill-guide-submit-status-review-20261110/candidates/New_DefaultKillClientCoordinator.cs
+PASS 5 actual document /workspace/scratch/82170c2f696a/main-integration-validation-20261109/kill-guide-submit-status-review-20261110/candidates/New_Guide1206ClientCoordinator.cs
+PASS 6 actual document /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/Business/New_KillTaskClientState.cs
+PASS 7 actual document /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/Business/New_KillTaskClientOwnedInput.cs
+PASS 8 actual document /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/Business/New_Guide1206ClientState.cs
+PASS 9 actual document /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/NewSourceTaskFormContract.cs
+PASS 10 actual document /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/NewSourceTaskContinuationDisplay.cs
+PASS 11 actual document /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/New_SourceTaskTrackerContract.cs
+PASS 12 actual document /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/NewSourceTaskFormView.cs
+PASS 13 actual document /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/SourcePrefabView.cs
+PASS 14 actual document /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/SourcePrefabView.Layout.cs
+PASS 15 actual document /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/SourcePrefabView.Construction.cs
+PASS 16 actual document /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/SourceScrollRegion.ButtonDrag.cs
+PASS 17 actual document /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/SourceUiPngInput.cs
+PASS 18 actual document /workspace/scratch/82170c2f696a/main-integration-validation-20261109/kill-guide-submit-status-native-20261110/KillGuideSubmitHarness.cs
+RUNTIME_FIXED_PE KillGuideSubmitHarness, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null SHA256=85460f9a56a1e55ae4f2a3141a0fe1fa93960c4c3130a76468c26e745b00ba72; loaded MVID matched PE/PDB, not loaded-memory hashing
+PASS 19 loaded assembly identity matches fixed PE: Jianxia2.Shared
+PASS 20 fixed dependency SHA: Jianxia2.Shared
+PASS 21 complete PDB identity: Jianxia2.Shared
+PASS 22 normalized PDB checksum: Jianxia2.Shared
+RUNTIME_FIXED_PE Jianxia2.Shared, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null SHA256=61014fef0cbfcd498647a7eaa8278176c9602d2c997d9aaa04ab009ae23f26cf; loaded MVID matched PE/PDB, not loaded-memory hashing
+PASS 23 real pre-submit adapter 1205
+PASS 24 real pending Submit projection 1205
+PASS 25 actual TaskForm pending copy 1205
+PASS 26 pending notice starts at top not old scroll 1205
+PASS 27 rendering sends no task request 1205
+PASS 28 pending action disabled 1205
+PASS 29 disabled old UI callback cannot duplicate Submit 1205
+PASS 30 real pending retirement does not invent result 1205
+PASS 31 real pre-submit adapter 1208
+PASS 32 real pending Submit projection 1208
+PASS 33 actual TaskForm pending copy 1208
+PASS 34 pending notice starts at top not old scroll 1208
+PASS 35 rendering sends no task request 1208
+PASS 36 pending action disabled 1208
+PASS 37 disabled old UI callback cannot duplicate Submit 1208
+PASS 38 real pending retirement does not invent result 1208
+PASS 39 real pre-submit adapter 1206
+PASS 40 real pending Submit projection 1206
+PASS 41 actual TaskForm pending copy 1206
+PASS 42 pending notice starts at top not old scroll 1206
+PASS 43 rendering sends no task request 1206
+PASS 44 pending action disabled 1206
+PASS 45 disabled old UI callback cannot duplicate Submit 1206
+PASS 46 real pending retirement does not invent result 1206
+PASS 47 real pre-submit adapter 1209
+PASS 48 real pending Submit projection 1209
+PASS 49 actual TaskForm pending copy 1209
+PASS 50 pending notice starts at top not old scroll 1209
+PASS 51 rendering sends no task request 1209
+PASS 52 pending action disabled 1209
+PASS 53 disabled old UI callback cannot duplicate Submit 1209
+PASS 54 real pending retirement does not invent result 1209
+PASS TOTAL 54 KILL_GUIDE_SUBMIT_NATIVE; real adapters/state/TaskForm, synthetic replies, no full Main/TCP
