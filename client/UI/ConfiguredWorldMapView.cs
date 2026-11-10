@@ -445,7 +445,7 @@ public partial class ConfiguredWorldMapView : Control
             }
         }
         AddPortalDestinationFilter(catalog,portalScroll,portalFilterRows,generation);
-        // NEW configuration search only. The original curated NPC table is not restored.
+        // All-configuration default remains NEW; the explicit curated mode restores only a verified map25 subset.
         var npcSearch = Ui.Input("筛选实体名称或出生点ID"); _npcSearch = npcSearch;
         npcSearch.Name = "WorldMapEntitySearch"; npcSearch.MaxLength = 64; npcSearch.Text = _npcQuery;
         npcSearch.TooltipText = "NEW：仅筛当前图配置列表，按名称或出生点ID匹配；#123 精确匹配出生点编号；不改变底图标记、传送入口或动作权限。";
@@ -461,6 +461,9 @@ public partial class ConfiguredWorldMapView : Control
         npcKind.AddItem("来源NPC", (int)WorldMapEntityKind.SourceNpc);
         npcKind.AddItem("怪物", (int)WorldMapEntityKind.Monster);
         npcKind.AddItem("其他配置", (int)WorldMapEntityKind.Other);
+        npcKind.AddItem("原版精选（泉州·只读）", (int)WorldMapEntityKind.Curated);
+        npcKind.SetItemDisabled((int)WorldMapEntityKind.Curated,!WorldMapCuratedNpc.Supported(selected.Id));
+        npcKind.TooltipText+=" 原版精选仅恢复泉州现有导出内已核验子集；其他地图未恢复，不代表原版没有精选。精选左右键只定位，不移动。";
         npcKind.Select((int)_npcKind); npcSearchRow.AddChild(npcKind);
         var npcResults = new VBoxContainer { Name = "WorldMapEntityResults", SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill };
         _content.AddChild(npcResults);
@@ -475,6 +478,7 @@ public partial class ConfiguredWorldMapView : Control
             _npcPointPicker=null;
             Ui.Clear(npcResults);
             var filtered = WorldMapEntitySearch.Find(catalog, selected.Id, _npcQuery, _npcKind);
+            bool curated=_npcKind==WorldMapEntityKind.Curated;
             int pageCount = Math.Max(1, (filtered.Count + NpcPageSize - 1) / NpcPageSize);
             _npcPage = Math.Clamp(_npcPage, 0, pageCount - 1);
             bool CurrentRows() => Current(generation) && rowsGeneration == _npcRowsGeneration;
@@ -493,9 +497,9 @@ public partial class ConfiguredWorldMapView : Control
             foreach (var npc in visibleNpcs)
             {
                 int item = npcList.AddItem($"{(npc.SourceNpc ? "NPC" : npc.Monster ? "怪" : "配置")} · {npc.Name}  [{npc.SpawnId}]   X {Number(npc.X)} / Z {Number(npc.Z)}", SourceIcons.Get(npc.Monster ? "icon_guaiwu" : "icon_npc"));
-                npcList.SetItemTooltip(item, npc.Name + " · " + npc.Presentation + (npc.SourceNpc?"\nNEW：左键本图NPC可走近并打开来源只读菜单；不会自动接取/提交。跨图寻路尚未实现。":"\n只读配置条目；怪物不会自动攻击，传送点请使用上方传送入口。"));
+                npcList.SetItemTooltip(item, npc.Name + " · " + npc.Presentation + (curated?"\n原版精选来源子集：左右键只定位底图，不移动、交互或传送。":npc.SourceNpc?"\nNEW：左键本图NPC可走近并打开来源只读菜单；不会自动接取/提交。跨图寻路尚未实现。":"\n只读配置条目；怪物不会自动攻击，传送点请使用上方传送入口。"));
             }
-            var npcNotice = Ui.Wrap("NEW：右键仅定位底图配置点，不表示活体位置。左键本图NPC可走近；跨图只读，怪物不自动攻击。", 15, Ui.Muted);
+            var npcNotice = Ui.Wrap(curated?$"原版精选来源子集：仅泉州已核验的 {WorldMapCuratedNpc.SourceCandidateCount} 个候选；左右键仅定位，不移动。并非完整原版目录。":"NEW：右键仅定位底图配置点，不表示活体位置。左键本图NPC可走近；跨图只读，怪物不自动攻击。", 15, Ui.Muted);
             npcNotice.Name = "WorldMapNpcActionNotice"; npcResults.AddChild(npcNotice);
             // NEW explicit read-only chooser: selecting here never uses the NPC left-click path.
             var pointPicker = new OptionButton { Name="WorldMapEntityPointPicker", FitToLongestItem=false, ClipText=true,
@@ -520,7 +524,7 @@ public partial class ConfiguredWorldMapView : Control
             };
             npcList.ItemClicked += (index, at, button) =>
             {
-                if(button==(long)MouseButton.Right)
+                if(button==(long)MouseButton.Right||curated&&button==(long)MouseButton.Left)
                 {
                     if(!CurrentRows()||index<0||index>=visibleNpcs.Length)return;
                     var pointRow=visibleNpcs[(int)index];
@@ -546,7 +550,9 @@ public partial class ConfiguredWorldMapView : Control
         }
         npcKind.ItemSelected += index =>
         {
-            if (!Current(generation) || index < 0 || index > 3) return;
+            if (!Current(generation) || index < 0 || index > 4) return;
+            if(index==(int)WorldMapEntityKind.Curated&&!WorldMapCuratedNpc.Supported(selected.Id))
+            {npcKind.Select((int)_npcKind);return;}
             _npcKind = (WorldMapEntityKind)index; _npcPage = 0; FillNpcResults();
         };
         npcSearch.FocusExited += () => QueuePendingResize(generation);

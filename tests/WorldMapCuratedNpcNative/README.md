@@ -1,0 +1,1 @@
+First native PASS204 at1920/560 with exact partial source51. Mode/query control signals are injected, while NPC row clicks are real native mouse input. No popup keyboard/Main/network/pixel claim. See docs/world-map-ui/curated-map25-ui-20261110/RESULTS.md; pure481 is a separate prior stage.

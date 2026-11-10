@@ -1,8 +1,8 @@
 namespace Jianxia2.Client.UI;
 
-// NEW read-only configuration search, not the original curated NPC table or an
+// NEW default configuration search plus explicitly bounded source-curated presentation, never an
 // action capability. Returned rows retain the exact supplied catalog identities.
-public enum WorldMapEntityKind { All=0, SourceNpc=1, Monster=2, Other=3 }
+public enum WorldMapEntityKind { All=0, SourceNpc=1, Monster=2, Other=3, Curated=4 }
 
 public static class WorldMapEntitySearch
 {
@@ -13,8 +13,9 @@ public static class WorldMapEntitySearch
     public static IReadOnlyList<WorldMapCatalogNpc> Find(WorldMapCatalog catalog,uint mapId,string? text,WorldMapEntityKind kind)
     {
         ArgumentNullException.ThrowIfNull(catalog);
-        if(kind is not (WorldMapEntityKind.All or WorldMapEntityKind.SourceNpc or WorldMapEntityKind.Monster or WorldMapEntityKind.Other))
+        if(kind is not (WorldMapEntityKind.All or WorldMapEntityKind.SourceNpc or WorldMapEntityKind.Monster or WorldMapEntityKind.Other or WorldMapEntityKind.Curated))
             throw new ArgumentOutOfRangeException(nameof(kind));
+        if(kind==WorldMapEntityKind.Curated)return WorldMapCuratedNpc.Find(catalog,mapId,text);
         string query=text?.Trim()??"";
         return Array.AsReadOnly(catalog.Npcs.Where(row=>row.MapId==mapId&&
             (kind switch { WorldMapEntityKind.SourceNpc=>row.SourceNpc, WorldMapEntityKind.Monster=>row.Monster,

@@ -1,0 +1,1 @@
+PASS481, source51 map25 partial curated helper; no UI yet. See docs/world-map-ui/curated-map25-source-20261110/RESULTS.md. Current packed map25 NPC65 has all51 exact source candidates. Source rules are display-only and confer no new movement or interaction permission.
