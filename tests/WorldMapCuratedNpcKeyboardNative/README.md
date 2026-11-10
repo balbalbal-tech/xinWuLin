@@ -1,0 +1,1 @@
+arrows01 PASS98 native popup keyboard supplement. Three earlier failed fixture assumptions/routes preserved. Uses supported Up/Down/Enter, actual WindowId and observed WindowInput; no direct mode signals or production changes. Original pure+204+keyboard cumulative32MiB guard. See docs/world-map-ui/curated-popup-keyboard-20261110/RESULTS.md. Not OS/hardware/full Main.

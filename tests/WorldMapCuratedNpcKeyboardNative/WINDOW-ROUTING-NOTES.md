@@ -1,0 +1,7 @@
+# Window-input diagnostic basis (not yet a passed repair)
+
+Official installed Godot4.6.3 GodotSharp.xml documents Viewport.PushInput as propagating Node._Input, Control._GuiInput and subsequent callbacks to child nodes. PopupMenu is itself a Window, not merely a Control child. The observed direct PopupMenu.PushInput End/Enter attempt did not alter popup selection/visibility.
+
+Input.ParseInputEvent feeds a native InputEvent to the game and generates input callbacks; InputEventFromWindow.WindowId identifies the receiving window. Window.GetWindowId returns the runtime ID, and Window.IsEmbedded reports embedding. window01 passes the actual runtime ID and records IDs/embedding plus observed PopupMenu.WindowInput key arrivals. It does not assume a particular OS/window number. Whether this route reaches the popup must be established by the next recorded execution, not the API names alone.
+
+Input.ParseInputEvent explicitly has no OS effect. These are controlled Godot engine keyboard events, not physical hardware/OS keyboard verification. ui_end/ui_home existence is not proof PopupMenu supports them. window01 retains the original Space/End/Home/Enter and assertions; no direct Select/ItemSelected/WindowInput signal emission substitutes for events. If delivery is proved but the navigation key is unsupported, preserve that failed assumption and investigate documented native arrow navigation instead of patching production to satisfy the fixture.
