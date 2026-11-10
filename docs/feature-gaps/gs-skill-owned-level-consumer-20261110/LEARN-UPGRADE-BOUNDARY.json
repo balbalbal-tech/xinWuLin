@@ -1,0 +1,25 @@
+{
+  "functions": [
+    {
+      "name": "LearnSkill",
+      "start": "0xe58b6b",
+      "end": "0xe58d3f",
+      "bytes": 468,
+      "sha256": "f12e60dccecd0e8064def933bf192139f5cb6db1e230e03d07c287b571ce2681",
+      "registration": "0x1899cb0",
+      "pairHex": "5cca5401000000006b8be50000000000"
+    },
+    {
+      "name": "LevelUpSkill",
+      "start": "0xe63883",
+      "end": "0xe63aee",
+      "bytes": 619,
+      "sha256": "50db0ebf4bd277cd18862d686f968205d8a1d7886c9048b3fecb75d6dcc8c19c",
+      "registration": "0x1899cf0",
+      "pairHex": "97ca5401000000008338e60000000000"
+    }
+  ],
+  "newEvidence": "LearnSkill calls same child14d8 installer6b2e4c with (id,1,1,0); on true calls64c6ea with player+2fc,id,1 and pushes numeric1, otherwise common nil helper. LevelUpSkill first requires owned-slot56d5ee, calls6b395a(child,id,1,1); on success it invokes4f24e6 with third arg0, then passes this other byte value to same64c6ea. GetSkillLevel wrapper uses third arg1, so learning-query byte and upgrade-report argument byte are observably different consumers.",
+  "boundary": "64c6ea meaning/protocol not established here; do not call it persistence or wire. Installer player branch6b2e4c and upgrade6b395a complete behavior not recovered by this package. Existing finite NPC nonPlayer701 implementation cannot authorize arbitrary player learning. Lua yeslearn ignores LearnSkill/LevelUp return; this alone does not prove rollback absence inside other subsystems.",
+  "executed": false
+}

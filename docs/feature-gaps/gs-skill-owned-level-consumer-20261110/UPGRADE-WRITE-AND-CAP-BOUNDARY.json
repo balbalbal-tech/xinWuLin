@@ -1,0 +1,21 @@
+{
+  "scope": "One newly authorized complete698B FDE only; installer2577B and downstream84B not expanded. Static only.",
+  "start": "0x6b395a",
+  "end": "0x6b3c14",
+  "bytes": 698,
+  "sha256": "6efa8b8321c218740d549091d3f8c504642a03783b1adff6b1a64aca0e70ac2c",
+  "positiveFacts": [
+    "Resolve same actor from child root index; distinguish optional Player via5ffb94.",
+    "Find existing slot via child+248 lookup. Missing slot falls back to6b2e4c; Lua LevelUp wrapper already separately checks existence.",
+    "Reads52c61e(child,slot,0); flag argumenttrue adds this to requested delta. Lua LevelUp supplies delta1/flag1. Equality succeeds without writer; nonpositive new value calls removal6b385e.",
+    "Positive changed value compares signed cap: nonnullPlayer→6c3fbc(manager,id,Player); nullPlayer→5d71b8(manager,id,0). If cap<newValue it returnsfalse before byte write. These are different cap paths, no universal NPC cap inference.",
+    "At6b3ad8 writes low byte of newValue to child+0x38+8slot (the byte selected by4f24e6(false)). Calls6b57ee afterward; then52c61e(child,slot,1) supplies level to cache lookup.",
+    "Type selector4 value3 triggers additional downstream work after byte write. No all-branches rollback/persistence inference."
+  ],
+  "unknown": [
+    "Actual Player cap calculation and configuration source6c3fbc are not read in this tranche.",
+    "Effective-byte update6b57ee player branch not re-derived; known NPC701 null-Player special case cannot be reused.",
+    "52c61e body not newly inspected. Generic side effects/failures/subsequent callbacks and persistence remain incomplete."
+  ],
+  "migrationAdvice": "Player learning requires explicit owned slot, distinction between stored/base and effective query levels, Player-specific cap evidence, and separate transaction policy. Current NEW prepared ordinary attack does not establish any of those original learning permissions."
+}
