@@ -38,7 +38,7 @@ public partial class NewSourceRoleSelectionView:Control
    }
    if(s.Rows.IsEmpty)template.Visible=false;
    source.Object("Info")!.Position=Vector2.Zero;source.Object("$RoleName")!.Position=new(30,-120);source.Object("$RoleCareer")!.Position=new(30,-55);
-   source.Object("lisu_title")!.Position=new(-300,-340);var title=source.Component<Label>("lisu_title")!;title.Size=new(780,80);title.Position=new(-190,0);title.ClipText=true;title.Text="NEW训练角色 · 固定1011 · 基础25/27\n"+(s.Rows.IsEmpty?"暂无角色；等待可信目录创建入口":s.Notice);title.TooltipText=NewConfiguredCharacterReadSnapshot.TrainingCareerExplanation+"\n"+s.Notice;
+   source.Object("lisu_title")!.Position=new(-300,-340);var title=source.Component<Label>("lisu_title")!;title.Size=new(780,80);title.Position=new(-190,0);title.ClipText=true;title.Text="NEW训练角色 · 固定1011外观\n"+(s.Rows.IsEmpty?"暂无角色；等待可信目录创建入口":s.Notice);title.TooltipText=NewConfiguredCharacterReadSnapshot.TrainingCareerExplanation+"\n"+s.Notice;
    source.Object("$EnterGameBtn")!.Position=new(240,300);source.Object("$ReturnBtn")!.Position=new(-240,300);
    enter=source.Bind("$EnterGameBtn",()=>Select(value,s,own),"SourceRoleEnter")??throw new InvalidDataException("source_role_enter");
    source.Bind("$ReturnBtn",()=>{if(Current(value,s,own)){Clear();value.CancelPresentation(s);}},"SourceRoleBack");

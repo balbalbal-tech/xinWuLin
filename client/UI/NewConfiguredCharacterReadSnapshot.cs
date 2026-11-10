@@ -19,7 +19,7 @@ public sealed record NewCharacterReadOwner(object Transport,int LocalGeneration,
 public sealed record NewConfiguredCharacterReadSnapshot(NewCharacterReadOwner Owner,int Level,
  long Earned,long Spent,long Available,int? Hp,int? MaxHp,NewCharacterTrainingDamageRead? TrainingDamage=null,bool TrainingDamageNegotiated=false,int? TrainingCareer=null)
 {
- public const string TrainingCareerExplanation="NEW训练职业1/2/3：固定1011外观，未装备基础25／武器位已装备水火棍27。\n职业3原意少林武宗；非原建角、性别、属性或技能恢复。";
+ public const string TrainingCareerExplanation="NEW训练职业1/2/3：固定1011外观；攻击输入与装备状态以进入世界后的服务端确认为准，可能未命中。\n职业3原意少林武宗；非原建角、性别、属性或技能恢复。";
  public bool Valid=>Owner is not null&&Owner.Transport is not null&&Owner.LocalGeneration>0&&Owner.ReceiveGeneration>0&&
   !string.IsNullOrWhiteSpace(Owner.CharacterId)&&Owner.CharacterId.Length<=128&&Owner.ServerGeneration>0&&Owner.MapId>0&&Owner.MapEpoch>0&&
   Level is >=1 and <=120&&Earned>=0&&Spent>=0&&Spent<=Earned&&Available==Earned-Spent&&

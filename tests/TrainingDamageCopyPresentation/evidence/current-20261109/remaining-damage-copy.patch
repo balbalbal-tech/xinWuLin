@@ -1,0 +1,33 @@
+--- a/client/Business/New_ConfiguredWorldMain.cs
++++ b/client/Business/New_ConfiguredWorldMain.cs
+@@ -338,7 +338,7 @@
+             var catalog=BuildWorldMapCatalog();
+             worldMap.SetCatalog(catalog);worldMap.SetLocation(position.ClientMapId,position.X,position.Z,position.MapEpoch);
+             worldMap.BindMapFacingOwner(position.ClientMapId,position.MapEpoch,avatar.GetInstanceId());if(ExplorerStopProfile)explorerMinimap?.BindOwner(position.ClientMapId,position.MapEpoch,avatar.GetInstanceId());else explorerMinimap?.RetireOwner();
+-            status.Text=(trainingEquipmentNegotiated?"NEW schema14训练伤害新建存档；空手基础25，水火棍基础27（非加27/非原GS公式） · ":options.KillTaskEnabled?"NEW 来源 Talk + Kill 测试：先完成同根对白前置，再记录普通怪物真实死亡；前言只读，进度仅取服务端 · ":SourceTalkFamilyEnabled?"NEW schema8来源对白任务族；职业由本次fresh配置选择；同根累计获得/可用经验分别显示 · ":options.GenericTalkEnabled?"NEW schema8职业2/源1204新建测试；同根经验与手动升级，不改HP/成长 · ":options.ManualLevelEnabled?"NEW真实schema5手动升级；只同存档回执余额，当前等级读派生账本；不改HP/成长 · ":"")+(options.All31MotionEnabled?"NEW全图来源动作候选；真实完成信号结束尸体；非原战斗时序 · ":"")+(options.SourceMotionEnabled?"NEW来源动作候选；原空手/部分无赖骨骼，回执后同播非原战斗时序 · ":"")+(options.All31CombatEnabled?(trainingEquipmentNegotiated?"NEW全31训练战斗；HP100/基础25或27/750ms，末击不超过剩余HP；只读与复活限制遵循来源 · ":"NEW全31源标记保守战斗；固定HP100/每击25/750ms，9只读实体无HP，禁止复活遵循来源 · "):"")+(options.CombatEnabled?"NEW限图1源怪1087固定战斗；HP100/每击25/750ms，非原版数值 · ":"")+$"{row.DisplayName} · NEW 世界：已接入{playable.Count}图；配置目录{configuration.Maps.Length}条（非实装总数） · 点击行走 / 传送NPC / M世界地图"+(row.ExperimentalNavigation is null?"":$" · NEW{row.ClientMapId} 点角色 radius=0；非原NavMesh；未恢复半径/高度/动态障碍");
++            status.Text=(trainingEquipmentNegotiated?"NEW schema14训练伤害新建存档；攻击输入与装备状态以服务端确认为准，可能未命中 · ":options.KillTaskEnabled?"NEW 来源 Talk + Kill 测试：先完成同根对白前置，再记录普通怪物真实死亡；前言只读，进度仅取服务端 · ":SourceTalkFamilyEnabled?"NEW schema8来源对白任务族；职业由本次fresh配置选择；同根累计获得/可用经验分别显示 · ":options.GenericTalkEnabled?"NEW schema8职业2/源1204新建测试；同根经验与手动升级，不改HP/成长 · ":options.ManualLevelEnabled?"NEW真实schema5手动升级；只同存档回执余额，当前等级读派生账本；不改HP/成长 · ":"")+(options.All31MotionEnabled?"NEW全图来源动作候选；真实完成信号结束尸体；非原战斗时序 · ":"")+(options.SourceMotionEnabled?"NEW来源动作候选；原空手/部分无赖骨骼，回执后同播非原战斗时序 · ":"")+(options.All31CombatEnabled?(trainingEquipmentNegotiated?"NEW全31训练战斗；HP100/750ms，命中与伤害由服务端计算，末击不超过剩余HP；只读与复活限制遵循来源 · ":"NEW全31源标记保守战斗；固定HP100/每击25/750ms，9只读实体无HP，禁止复活遵循来源 · "):"")+(options.CombatEnabled?"NEW限图1源怪1087固定战斗；HP100/每击25/750ms，非原版数值 · ":"")+$"{row.DisplayName} · NEW 世界：已接入{playable.Count}图；配置目录{configuration.Maps.Length}条（非实装总数） · 点击行走 / 传送NPC / M世界地图"+(row.ExperimentalNavigation is null?"":$" · NEW{row.ClientMapId} 点角色 radius=0；非原NavMesh；未恢复半径/高度/动态障碍");
+         }
+         catch{candidate.QueueFree();throw;}
+     }
+--- a/client/UI/New_SourceRoleSelectionView.cs
++++ b/client/UI/New_SourceRoleSelectionView.cs
+@@ -38,7 +38,7 @@
+    }
+    if(s.Rows.IsEmpty)template.Visible=false;
+    source.Object("Info")!.Position=Vector2.Zero;source.Object("$RoleName")!.Position=new(30,-120);source.Object("$RoleCareer")!.Position=new(30,-55);
+-   source.Object("lisu_title")!.Position=new(-300,-340);var title=source.Component<Label>("lisu_title")!;title.Size=new(780,80);title.Position=new(-190,0);title.ClipText=true;title.Text="NEW训练角色 · 固定1011 · 基础25/27\n"+(s.Rows.IsEmpty?"暂无角色；等待可信目录创建入口":s.Notice);title.TooltipText=NewConfiguredCharacterReadSnapshot.TrainingCareerExplanation+"\n"+s.Notice;
++   source.Object("lisu_title")!.Position=new(-300,-340);var title=source.Component<Label>("lisu_title")!;title.Size=new(780,80);title.Position=new(-190,0);title.ClipText=true;title.Text="NEW训练角色 · 固定1011外观\n"+(s.Rows.IsEmpty?"暂无角色；等待可信目录创建入口":s.Notice);title.TooltipText=NewConfiguredCharacterReadSnapshot.TrainingCareerExplanation+"\n"+s.Notice;
+    source.Object("$EnterGameBtn")!.Position=new(240,300);source.Object("$ReturnBtn")!.Position=new(-240,300);
+    enter=source.Bind("$EnterGameBtn",()=>Select(value,s,own),"SourceRoleEnter")??throw new InvalidDataException("source_role_enter");
+    source.Bind("$ReturnBtn",()=>{if(Current(value,s,own)){Clear();value.CancelPresentation(s);}},"SourceRoleBack");
+--- a/client/UI/NewConfiguredCharacterReadSnapshot.cs
++++ b/client/UI/NewConfiguredCharacterReadSnapshot.cs
+@@ -19,7 +19,7 @@
+ public sealed record NewConfiguredCharacterReadSnapshot(NewCharacterReadOwner Owner,int Level,
+  long Earned,long Spent,long Available,int? Hp,int? MaxHp,NewCharacterTrainingDamageRead? TrainingDamage=null,bool TrainingDamageNegotiated=false,int? TrainingCareer=null)
+ {
+- public const string TrainingCareerExplanation="NEW训练职业1/2/3：固定1011外观，未装备基础25／武器位已装备水火棍27。\n职业3原意少林武宗；非原建角、性别、属性或技能恢复。";
++ public const string TrainingCareerExplanation="NEW训练职业1/2/3：固定1011外观；攻击输入与装备状态以进入世界后的服务端确认为准，可能未命中。\n职业3原意少林武宗；非原建角、性别、属性或技能恢复。";
+  public bool Valid=>Owner is not null&&Owner.Transport is not null&&Owner.LocalGeneration>0&&Owner.ReceiveGeneration>0&&
+   !string.IsNullOrWhiteSpace(Owner.CharacterId)&&Owner.CharacterId.Length<=128&&Owner.ServerGeneration>0&&Owner.MapId>0&&Owner.MapEpoch>0&&
+   Level is >=1 and <=120&&Earned>=0&&Spent>=0&&Spent<=Earned&&Available==Earned-Spent&&

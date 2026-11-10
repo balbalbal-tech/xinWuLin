@@ -1,0 +1,33 @@
+DAMAGE_COPY_INPUT_SHA_OK
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/training-damage-copy-validation-20261109/CopyPresentation.csproj (in 187 ms).
+  CopyPresentation -> /workspace/scratch/82170c2f696a/training-damage-copy-validation-20261109/.godot/mono/temp/bin/Debug/CopyPresentation.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.63
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS actual_shared_explanation_no_unadmitted_damage
+PASS actual_original_creator_form
+PASS three_career_tooltips_use_current_explanation
+PASS creator_initial_description_and_tooltip
+PASS creator_name_refresh_uses_same_explanation
+PASS no_create_permission_invented
+PASS actual_original_selector_form
+PASS actual_selector_title_no_damage_promise
+PASS actual_selector_tooltip_current_explanation
+PASS no_selection_permission_invented
+System.IO.InvalidDataException: Missing font file: res://assets/ui/source/UTM CAFETA_98_04d2424978.ttf
+   at Jianxia2.Client.UI.SourceFonts.Load(String sourcePath) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/SourceFonts.cs:line 19
+   at Jianxia2.Client.UI.NewConfiguredSourceCharacterView.EnsureSource() in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/NewConfiguredSourceCharacterView.cs:line 39
+   at Jianxia2.Client.UI.NewConfiguredSourceCharacterView.Open(NewConfiguredCharacterReadSnapshot snapshot, Func`1 equipmentAllowed, Action equipmentOpen) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/NewConfiguredSourceCharacterView.cs:line 43
+   at Probe._Ready() in /workspace/scratch/82170c2f696a/training-damage-copy-validation-20261109/Probe.cs:line 54
+WARNING: 1 RID of type "CanvasItem" was leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2690)
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2663)
+ERROR: 2 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

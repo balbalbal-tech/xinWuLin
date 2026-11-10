@@ -1,0 +1,26 @@
+{
+  "four_literal_changes": 4,
+  "files": [
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.cs",
+      "changed_literals": 2,
+      "all_other_bytes_identical": true
+    },
+    {
+      "path": "client/UI/New_SourceRoleSelectionView.cs",
+      "changed_literals": 1,
+      "all_other_bytes_identical": true
+    },
+    {
+      "path": "client/UI/NewConfiguredCharacterReadSnapshot.cs",
+      "changed_literals": 1,
+      "all_other_bytes_identical": true
+    }
+  ],
+  "five_real_consumer_references": {
+    "client/UI/New_SourceCareerCreationView.cs": 3,
+    "client/UI/New_SourceRoleSelectionView.cs": 1,
+    "client/UI/NewConfiguredSourceCharacterView.cs": 1
+  },
+  "scope": "static bytes only; Main not executed"
+}
