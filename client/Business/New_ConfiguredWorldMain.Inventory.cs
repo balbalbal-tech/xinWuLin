@@ -29,7 +29,7 @@ public partial class NewConfiguredWorldMain
   if(inventoryView is not null)return;
   inventoryView=new(){Name="ConfiguredSourceInventory",ZIndex=3900};inventoryCanvas.AddChild(inventoryView);
   inventoryView.Configure(inventoryState,()=>InventoryOwner,()=>{_ = RefreshInventoryRequest();},()=>{inventoryWindowGeneration=checked(inventoryWindowGeneration+1);status.Text="已关闭只读背包；不会恢复先前追击意图。";});
-  inventoryView.ConfigureTraining(()=>trainingEquipmentNegotiated,()=>trainingEquipment.Display(TrainingEquipmentContext),OpenTrainingEquipmentFromInventory,()=>trainingEquipment.OutcomeUnknown);
+  inventoryView.ConfigureTraining(()=>trainingEquipmentNegotiated,()=>trainingEquipment.OutcomeUnknown||trainingEquipment.Faulted||trainingEquipment.MutationPending?null:trainingEquipment.Display(TrainingEquipmentContext),OpenTrainingEquipmentFromInventory,()=>trainingEquipment.OutcomeUnknown);
  }
  private void AdmitInventoryJoin(NewConfiguredWorldJoinResult join)
  {

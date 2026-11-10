@@ -1,0 +1,37 @@
+using Godot;
+using Jianxia2.Shared.ConfiguredWorld;
+using Jianxia2.Client.Business.Inventory;
+using Jianxia2.Client.UI;
+namespace Jianxia2.Client.Business;
+// Explicit test peripherals around exact production inventory-entry method.
+public partial class NewConfiguredWorldMain
+{
+ readonly NewTrainingEquipmentClientState trainingEquipment;
+ readonly NewConfiguredInventoryReadClientState inventoryState;
+ readonly NewConfiguredSourceInventoryView inventoryView;
+ readonly Label status;
+ bool trainingEquipmentAuthenticated=true;
+ object? commandRevision=null,queuedMove=null;
+ public NewTrainingEquipmentClientContext Context;
+ public NewInventoryClientOwner Owner;
+ NewTrainingEquipmentClientContext? TrainingEquipmentContext=>Context;
+ NewInventoryClientOwner? InventoryOwner=>Owner;
+ bool InventoryOpen=>inventoryState.IsOpen;
+ public int Opens;
+ public NewConfiguredWorldMain(NewTrainingEquipmentClientState eq,NewConfiguredInventoryReadClientState bag,NewConfiguredSourceInventoryView ui,NewTrainingEquipmentClientContext c,NewInventoryClientOwner owner,Label label){trainingEquipment=eq;inventoryState=bag;inventoryView=ui;Context=c;Owner=owner;status=label;}
+ public void InvokeActualEntry()=>OpenTrainingEquipmentFromInventory();
+ void OpenTrainingEquipment(){Opens++;}
+// BEGIN VERBATIM ENTRY
+ private void OpenTrainingEquipmentFromInventory()
+ {
+  if(!InventoryOpen||TrainingEquipmentContext is not{} c||!trainingEquipmentAuthenticated)return;
+  if(trainingEquipment.OutcomeUnknown)
+  {
+   status.Text="训练装备提交结果未知：本会话已锁定。请使用重新连接后读取最终存档，不要重复领取或装备。";
+   inventoryView?.ShowTrainingOutcomeUnknown();return;
+  }
+  if(trainingEquipment.MutationPending||trainingEquipment.Faulted||commandRevision is not null||queuedMove is not null||inventoryState.Display(InventoryOwner) is not{} bag||!NewTrainingEquipmentInventoryEntry.CanOpen(inventoryState.Status,bag)||bag.Scope.CharacterId!=c.Owner.CharacterId||bag.Scope.ConnectionGeneration!=c.Owner.Connection||bag.Scope.MapId!=c.Owner.Map||bag.Scope.MapEpoch!=c.Owner.Epoch||bag.Scope.WorldRevision>c.Owner.WorldRevision)return;
+  inventoryView!.Close();OpenTrainingEquipment();
+ }
+// END VERBATIM ENTRY
+}

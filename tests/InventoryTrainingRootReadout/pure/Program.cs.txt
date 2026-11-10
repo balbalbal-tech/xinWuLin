@@ -1,0 +1,57 @@
+using System.Collections.Immutable;
+using System.Text.Json;
+using System.Security.Cryptography;
+using System.Runtime.Loader;
+using Jianxia2.Shared.ConfiguredWorld;
+using Jianxia2.Client.Business;
+using Jianxia2.Client.Business.Inventory;
+using XinWuLin.All31Combat;
+static class Program
+{
+ static void Main(string[] args)
+ {
+  string host=args[0];AssemblyLoadContext.Default.Resolving+=(_,name)=>{if(name.Name is "All31ManualLevelAggregate" or "GenericNewQuestCore")throw new Exception("no_old_store_load");var path=Path.Combine(host,name.Name+".dll");return File.Exists(path)?AssemblyLoadContext.Default.LoadFromAssemblyPath(path):null;};Cases.Run(args[1]);
+ }
+}
+static class Cases
+{
+ static int checks;static string Sha(byte[] b)=>Convert.ToHexString(SHA256.HashData(b)).ToLowerInvariant();
+ static void Check(bool ok,string n){if(!ok)throw new Exception(n);checks++;Console.WriteLine("PASS "+n);}
+ public static void Run(string manifest)
+ {
+  using var input=JsonDocument.Parse(File.ReadAllText(manifest));var output=new List<object>();string previous="";
+  foreach(var rec in input.RootElement.GetProperty("records").EnumerateArray())
+  {
+   byte[] commitBytes=File.ReadAllBytes(rec.GetProperty("commit_path").GetString()!);using var cj=JsonDocument.Parse(commitBytes);var commit=cj.RootElement;
+   Check(Sha(commitBytes)==rec.GetProperty("commit_sha256").GetString(),"actual_commit_sha_"+commit.GetProperty("sequence"));
+   long sequence=commit.GetProperty("sequence").GetInt64();if(sequence>0)Check(commit.GetProperty("previousCommitSha256").GetString()==previous,"actual_chain_"+sequence);previous=Sha(commitBytes);
+   byte[] aggregateBytes=File.ReadAllBytes(rec.GetProperty("aggregate_path").GetString()!);Check(Sha(aggregateBytes)==commit.GetProperty("aggregateSha256").GetString(),"actual_aggregate_sha_"+sequence);
+   if(sequence<2)continue;using var aj=JsonDocument.Parse(aggregateBytes);var root=aj.RootElement;var eq=root.GetProperty("equipment");var pos=root.GetProperty("position");
+   Check(root.GetProperty("schemaVersion").GetInt32()==14&&root.GetProperty("profile").GetString()==NewTrainingEquipmentProtocol.StorageProfile,"actual_schema14_profile_"+sequence);
+   var instance=eq.GetProperty("instance").Deserialize<OwnedTrainingWeapon>(new JsonSerializerOptions{PropertyNameCaseInsensitive=true})!;
+   NewOwnedTrainingWeaponPolicy.Validate(instance,root.GetProperty("characterId").GetString()!,eq.GetProperty("claimReceipt").GetProperty("receiptSha256").GetString()!);
+   bool equipped=eq.GetProperty("weaponItemKey").ValueKind==JsonValueKind.String;var attack=NewOwnedTrainingWeaponPolicy.Attack(instance);int minimum=equipped?attack.Minimum:25,maximum=equipped?attack.Maximum:25;
+   var transport=new object();var c=new NewTrainingEquipmentClientContext(transport,1,1,new(root.GetProperty("characterId").GetString()!,root.GetProperty("connectionGeneration").GetInt64(),pos.GetProperty("mapId").GetUInt32(),pos.GetProperty("mapEpoch").GetInt64(),pos.GetProperty("revision").GetInt64(),root.GetProperty("playerLife").GetProperty("lifeSequence").GetInt64()));
+   var invOwner=new NewInventoryClientOwner(transport,1,1,new(c.Owner.CharacterId,c.Owner.Connection,c.Owner.Map,c.Owner.Epoch,c.Owner.WorldRevision));var inv=new NewConfiguredInventoryReadClientState();inv.Activate(invOwner,NewConfiguredInventoryRead.Mode);var iq=inv.Refresh(invOwner)!;
+   var rows=root.GetProperty("inventory").EnumerateObject().OrderBy(x=>x.Name,StringComparer.Ordinal).Select(x=>new NewInventoryReadRow(x.Name,x.Value.GetInt32())).ToImmutableArray();string inventorySha=commit.GetProperty("inventorySha256").GetString()!;
+   Check(NewConfiguredInventoryRead.InventorySha256(rows)==inventorySha,"real_store_inventory_hash_equals_codec_"+sequence);
+   var scope=new NewInventoryReadScope(c.Owner.CharacterId,c.Owner.Connection,c.Owner.Map,c.Owner.Epoch,c.Owner.WorldRevision,sequence,Sha(aggregateBytes),inventorySha);
+   var frame=NewConfiguredInventoryRead.EncodeReply(new(1,NewConfiguredInventoryRead.Mode,iq.RequestId,iq.Owner,"Page","ok",scope,new(rows.Length,0,1,rows)));
+   Check(inv.Receive(new(transport,1,1),invOwner,true,frame)&&inv.Status=="Confirmed","actual_inventory_codec_state_"+sequence);
+   var gear=new NewTrainingEquipmentSnapshot(c.Owner,14,NewTrainingEquipmentProtocol.StorageProfile,eq.GetProperty("claimReceipt").GetProperty("policySha256").GetString()!,sequence,Sha(aggregateBytes),inventorySha,NewTrainingEquipmentProtocol.RawKey,1009,rows.Single(x=>x.RawKey==NewTrainingEquipmentProtocol.RawKey).Quantity,true,equipped,eq.GetProperty("claimReceipt").GetProperty("receiptSha256").GetString()!,eq.GetProperty("operations").EnumerateArray().Last().GetProperty("receiptSha256").GetString()!,NewTrainingEquipmentProtocol.DamagePolicySha256,minimum,minimum,maximum);
+   Check(NewTrainingEquipmentProtocol.SnapshotShape(gear),"real_owned_instance_protocol_shape_"+sequence);
+   var state=new NewTrainingEquipmentClientState();state.Authenticate(c,NewTrainingEquipmentProtocol.PolicySha256);var q=state.Open(c)!;var gearFrame=NewTrainingEquipmentProtocol.EncodeReply(new(1,NewTrainingEquipmentProtocol.Mode,q.RequestId,true,"state",gear));
+   Check(state.Receive(NewTrainingEquipmentProtocol.DecodeReply(gearFrame),c),"actual_training_codec_state_"+sequence);
+   var bag=inv.Display(invOwner)!;var facts=NewTrainingInventoryRootReadout.Join(inv.Status,bag,state.Display(c),NewTrainingEquipmentProtocol.RawKey,false,false,false);
+   Check(facts is not null&&facts.Equipped==equipped&&facts.Minimum==minimum&&facts.Maximum==maximum&&facts.StoreRevision==sequence,"real_root_join_"+sequence);
+   Check(facts!.Text.Contains("不是最终伤害")&&facts.Text.Contains("该库存根确认"),"readout_scope_wording_"+sequence);
+   foreach(var changed in new[]{gear with{Owner=gear.Owner with{CharacterId="foreign"}},gear with{Owner=gear.Owner with{Connection=gear.Owner.Connection+1}},gear with{Owner=gear.Owner with{Map=51}},gear with{Owner=gear.Owner with{Epoch=gear.Owner.Epoch+1}},gear with{Owner=gear.Owner with{WorldRevision=gear.Owner.WorldRevision+1}},gear with{StoreRevision=gear.StoreRevision+1},gear with{AggregateSha256=new string('0',64)},gear with{InventorySha256=new string('0',64)},gear with{PolicySha256=new string('0',64)}})
+    Check(NewTrainingInventoryRootReadout.Join("Confirmed",bag,changed,NewTrainingEquipmentProtocol.RawKey,false,false,false) is null,"identity_root_policy_mismatch_"+checks);
+   foreach(var flags in new[]{(true,false,false),(false,true,false),(false,false,true)})Check(NewTrainingInventoryRootReadout.Join("Confirmed",bag,gear,NewTrainingEquipmentProtocol.RawKey,flags.Item1,flags.Item2,flags.Item3) is null,"unsettled_suppresses_"+checks);
+   Check(NewTrainingInventoryRootReadout.Join("Loading",bag,gear,NewTrainingEquipmentProtocol.RawKey,false,false,false) is null,"loading_old_root_suppressed_"+sequence);
+   Check(NewTrainingInventoryRootReadout.Join("Confirmed",bag,gear,"NEW-mobile-item-v1:1001",false,false,false) is null,"not_other_item_authority_"+sequence);
+   output.Add(new{sequence,inventory=Convert.ToBase64String(frame),training=Convert.ToBase64String(gearFrame),minimum,maximum,equipped,aggregateSha256=scope.AggregateSha256,inventorySha256=scope.InventorySha256});
+  }
+  byte[] exported=JsonSerializer.SerializeToUtf8Bytes(output);Check(exported.Length<=65536&&output.Count==3,"bounded_three_real_store_frame_fixtures");File.WriteAllBytes("admitted-read-fixtures.json",exported);Console.WriteLine("TRAINING_ROOT_READOUT PURE PASS "+checks);
+ }
+}

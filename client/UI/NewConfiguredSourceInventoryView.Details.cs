@@ -6,6 +6,9 @@ namespace Jianxia2.Client.UI;
 public partial class NewConfiguredSourceInventoryView
 {
  private Control? detailRows;
+ private Label? detailDescriptionLabel;
+ private string detailDescriptionBase="";
+ private string? detailReadKey;
  private SourcePrefabView? detail;
  private NewInventoryReadSnapshot? rowSnapshot,detailSnapshot;
  private NewInventoryClientOwner? rowOwner,detailOwner;
@@ -20,6 +23,7 @@ public partial class NewConfiguredSourceInventoryView
  private void ExitDetails()
  {
   ReleaseDetailIcon();
+  detailDescriptionLabel=null;detailDescriptionBase="";detailReadKey=null;
   // Children are owned by this node; let Godot tear them down without reparenting
   // controls from inside its tree-exit traversal.
   rowGeneration=checked(rowGeneration+1);detailGeneration=checked(detailGeneration+1);
@@ -32,6 +36,7 @@ public partial class NewConfiguredSourceInventoryView
   var focus=detailReturnFocus;bool returnFocus=restoreFocus&&CanRestoreDetailFocus(focus);
   detailReturnFocus=null;detailReturnRowGeneration=-1;
   ReleaseDetailIcon();
+  detailDescriptionLabel=null;detailDescriptionBase="";detailReadKey=null;
   detailResourceNotice="";
   detailGeneration=checked(detailGeneration+1);detailSnapshot=null;detailOwner=null;detailPage=-1;
   if(detail is{} old){detail=null;RemoveChild(old);old.QueueFree();}
@@ -122,7 +127,9 @@ public partial class NewConfiguredSourceInventoryView
   {
    var parent=(Control)text.GetParent();var at=text.Position;var content=new Control{Name="ReadonlyItemDetailText",Position=at,MouseFilter=MouseFilterEnum.Ignore};parent.AddChild(content);text.Reparent(content,false);text.Position=Vector2.Zero;text.AutowrapMode=TextServer.AutowrapMode.WordSmart;
    string originalDescription=string.IsNullOrWhiteSpace(row.OriginalDescription)?"原版说明暂无已核验资料，不推测。":$"原版资料（不代表当前玩法效果）：\n{SourcePrefabView.PlainSourceText(row.OriginalDescription,"NpcName","PlayerName")}";
-   SourcePrefabView.SetSourceText(text,$"{row.PlainLabel}\n{row.SourceDescription}\n{originalDescription}\n未接入耐久/售价/装备属性，不推测。关闭返回背包。"+(detailResourceNotice.Length>0?"\n"+detailResourceNotice:""));
+   detailDescriptionLabel=text;detailReadKey=key;
+   detailDescriptionBase=$"{row.PlainLabel}\n{row.SourceDescription}\n{originalDescription}\n未接入耐久/售价/装备属性，不推测。关闭返回背包。"+(detailResourceNotice.Length>0?"\n"+detailResourceNotice:"");
+   SourcePrefabView.SetSourceText(text,detailDescriptionBase);
    detail.MakeScroll(parent,new Rect2(at,new Vector2(text.Size.X,220)),content,"ReadonlyItemDetailScroll");
   }
   if(NewMobileItemDirectory.TryResolve(key,out var item)&&item is{SourcePrototypeAndIconJoinVerified:true,Metadata:{} metadata})
@@ -147,7 +154,18 @@ public partial class NewConfiguredSourceInventoryView
   var openingFocus=GetViewport().GuiGetFocusOwner();
   detailReturnFocus=ReferenceEquals(openingFocus,inventoryQuery)||openingFocus is Button&&ReferenceEquals(openingFocus.GetParent(),detailRows)?openingFocus:null;
   detailReturnRowGeneration=rowGeneration;
-  source.Hide();if(TrainingOutcomeBlocked)PresentTrainingOutcomeUnknownDetail();
+  source.Hide();PresentTrainingRootReadout();if(TrainingOutcomeBlocked)PresentTrainingOutcomeUnknownDetail();
+ }
+ // Refresh this read-only join when either snapshot changes, not only when details open.
+ private void PresentTrainingRootReadout()
+ {
+  if(detailDescriptionLabel is not{} text||!GodotObject.IsInstanceValid(text)||text.IsQueuedForDeletion()||detailReadKey!=NewTrainingEquipmentProtocol.RawKey||detail is null)return;
+  var actual=current();var bag=state.Display(actual);
+  bool currentDetail=actual is not null&&detailOwner is not null&&SameIconOwner(actual,detailOwner)&&ReferenceEquals(bag,detailSnapshot)&&page==detailPage&&IsVisibleInTree()&&detail.IsVisibleInTree();
+  // Main's supplier withholds snapshots while unknown/faulted/mutation-pending.
+  var read=currentDetail?NewTrainingInventoryRootReadout.Join(state.Status,bag,trainingSnapshot(),detailReadKey,TrainingOutcomeBlocked,false,false):null;
+  string value=detailDescriptionBase+"\n"+(read?.Text??"NEW 训练登记尚未与该库存根核验；暂不显示装备及攻击输入数值。");
+  if(text.Text!=value)SourcePrefabView.SetSourceText(text,value);
  }
  private void ReleaseDetailIcon()
  {

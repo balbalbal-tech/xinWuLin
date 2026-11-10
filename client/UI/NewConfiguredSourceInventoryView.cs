@@ -113,6 +113,7 @@ public partial class NewConfiguredSourceInventoryView : Control
   rows.TooltipText=string.Join("\n",visibleRows.Select(e=>$"{e.PlainLabel}\n{e.SourceDescription}"));
   PresentIcons(owner!,visibleRows);
   PresentDetailRows(owner,snapshot);
+  PresentTrainingRootReadout();
   if(detailResourceNotice.Length>0)status.Text+="\n"+detailResourceNotice;
   if(TrainingOutcomeBlocked){status.Text+="\n"+TrainingEntryUnknownNotice;PresentTrainingOutcomeUnknownDetail();}
   first.Disabled=page==0;previous.Disabled=page==0;next.Disabled=page+1>=pages;last.Disabled=page+1>=pages;
