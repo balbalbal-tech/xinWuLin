@@ -1,0 +1,292 @@
+{
+  "type": "test-only composition supplement; retains earlier misdirection evidence",
+  "checks": 41,
+  "production_changes": 0,
+  "scope": "27 actual native sources; Main pinned not compiled; synthetic inventory and delegates; no Store/TCP/896 rerun",
+  "text_files": [
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/InventoryReadonlyComposition.csproj",
+      "sha256": "4d2666e6c289278a9a5cebfbef8372ce55f0533591953c9e7a4239ae0e21216f"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/Probe.cs",
+      "sha256": "a43ce0047c7a14552471a784eaa4025e154b0288c3a86377fb5daf2741a25796"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/Probe.tscn",
+      "sha256": "1699a74ac6e216f6aa1b4faf9944639aad0a2265cdcb22e08308bb8e73dd839e"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/SourceIdentity.cs",
+      "sha256": "5f70397f6d322465d2603bafab8b9545ec825a1e62dd0395a77da012f7664333"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/asset-postcheck.json",
+      "sha256": "fe5ad7260ba64404660f4f17d08d42f710b64ccfdfafd6711e6f7c80a8c34ba7"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/compiled-sources.json",
+      "sha256": "48542c7c04e47f7967afd34dd7348f2ada0555206e6068cc39bc1178affa25ff"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/composition-binding-fixed01-preserved/InventoryReadonlyComposition.csproj",
+      "sha256": "4d2666e6c289278a9a5cebfbef8372ce55f0533591953c9e7a4239ae0e21216f"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/composition-binding-fixed01-preserved/InventoryReadonlyComposition.deps.json",
+      "sha256": "a80f73ae03a598bea31b28a38ad09613a61079f735dfb2f1803c208bbac8b315"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/composition-binding-fixed01-preserved/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/composition-binding-fixed01-preserved/Probe.cs",
+      "sha256": "a43ce0047c7a14552471a784eaa4025e154b0288c3a86377fb5daf2741a25796"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/composition-binding-fixed01-preserved/Probe.tscn",
+      "sha256": "1699a74ac6e216f6aa1b4faf9944639aad0a2265cdcb22e08308bb8e73dd839e"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/composition-binding-fixed01-preserved/SourceIdentity.cs",
+      "sha256": "5f70397f6d322465d2603bafab8b9545ec825a1e62dd0395a77da012f7664333"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/composition-binding-fixed01-preserved/asset-postcheck.json",
+      "sha256": "fe5ad7260ba64404660f4f17d08d42f710b64ccfdfafd6711e6f7c80a8c34ba7"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/composition-binding-fixed01-preserved/compiled-sources.json",
+      "sha256": "48542c7c04e47f7967afd34dd7348f2ada0555206e6068cc39bc1178affa25ff"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/composition-binding-fixed01-preserved/composition-binding-fixed01.disk.json",
+      "sha256": "b119b6b3356f4e06f626438af147005761356d352e006afe40de326fabebd794"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/composition-binding-fixed01-preserved/composition-binding-fixed01.log",
+      "sha256": "b21d58c55e27f70b550301151646a21d1b3735658f73a02455286523df855e37"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/composition-binding-fixed01-preserved/composition-binding-fixed01.log.result.json",
+      "sha256": "4c62d246aae523b15ce44be907fe60b815bc9d81f00d228031d135ebad49cd33"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/composition-binding-fixed01-preserved/composition-binding-fixed01.started",
+      "sha256": "8982010e05389264ee2192ca511f3a23b3bf68fdcde83e50f892e82b216d24c5"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/composition-binding-fixed01-preserved/first.started",
+      "sha256": "4d00c086af5f81d957b0267d2dc5ab4e114754a9e18412ae14ba6e54d7fed7e4"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/composition-binding-fixed01-preserved/main-not-compiled.json",
+      "sha256": "78ca8a8ee4fd9112ef6f84fbdba23a4073c63860d119b394554cd580e2e95d53"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/composition-binding-fixed01-preserved/owner_run.py",
+      "sha256": "b2fa96c0d3edc8841e46d19be801c8c26a03428ece4b5e770920802ed384bfb5"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/composition-binding-fixed01-preserved/prepare_assets.py",
+      "sha256": "ec2e488353514066262b287818c37fb0f51e883b63d506f7eebeeefb10ee8ded"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/composition-binding-fixed01-preserved/prepared-inputs.json",
+      "sha256": "0fbb0c44fcbaa9ba854ba5372cadd9b7ed402cacb31a65758a3df09552277d2a"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/composition-binding-fixed01-preserved/project.godot",
+      "sha256": "31a84dd3dd38f1d2cbe556aa31d5904a0a3bce0d559c790c971978284e5efd00"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/composition-binding-fixed01-preserved/resource-closure.json",
+      "sha256": "3aabe3f33142467220a5154c6b6970fe4cf5067408e4ce3db521a766f8a97db2"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/composition-binding-fixed01-preserved/run.sh",
+      "sha256": "9118288d1e2e1c236513dd66ce05395a43d66eb4dd92cefcb47ccb12597f2077"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/composition-binding-fixed01-preserved/runtime-identity-path.json",
+      "sha256": "a375dbb23efdbd6ba029382ce6606899b3cc9831921d54d3c202aec6a41a48a5"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/composition-binding-fixed01-preserved/sha256.json",
+      "sha256": "0b068375b7a1062373cc1660a0c40a53ec3421f868143167d8b39856db305e32"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/composition-binding-fixed01-preserved/verify_assets_after.py",
+      "sha256": "785e3e01eb1d3d4c1f9918da438f47dc38bc7c629206e992798d6e20a121237e"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/composition-binding-fixed01-preserved/verify_sources.py",
+      "sha256": "c0828d300a9d52c8f8dbba2b0577fdf812514c87c4ccfcf70d94813c344521b8"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/composition-binding-fixed01-preserved/verify_target_binding.py",
+      "sha256": "03208fd93c27ffa395b7c651f6db09fb333f05052a5b65bc064cf4efe87ed594"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/composition-binding-fixed01.disk.json",
+      "sha256": "b119b6b3356f4e06f626438af147005761356d352e006afe40de326fabebd794"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/composition-binding-fixed01.log",
+      "sha256": "b21d58c55e27f70b550301151646a21d1b3735658f73a02455286523df855e37"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/composition-binding-fixed01.log.result.json",
+      "sha256": "4c62d246aae523b15ce44be907fe60b815bc9d81f00d228031d135ebad49cd33"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/composition-binding-fixed01.started",
+      "sha256": "8982010e05389264ee2192ca511f3a23b3bf68fdcde83e50f892e82b216d24c5"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/first.started",
+      "sha256": "4d00c086af5f81d957b0267d2dc5ab4e114754a9e18412ae14ba6e54d7fed7e4"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/main-not-compiled.json",
+      "sha256": "78ca8a8ee4fd9112ef6f84fbdba23a4073c63860d119b394554cd580e2e95d53"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/misdirected-first-preserved/OUTCOME.json",
+      "sha256": "af7540a03612549c42e3c905d6156d5eb5927ebd93a5765487af42d9b882a271"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/misdirected-first-preserved/composition-first01.disk.json",
+      "sha256": "b77452c3f6eec3b90f03f9b4e72908cc7e1e05a7a7d79e0fdaa2bc5fa9b56769"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/misdirected-first-preserved/composition-first01.log",
+      "sha256": "9079534ae9cb27c05604de0bbef628d2fca7af0d434ecf6e1e1c298dac35e99a"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/misdirected-first-preserved/composition-first01.log.result.json",
+      "sha256": "0bcf6d4ca77505b23f6c331f57c6f85d25d4ae348b7eee33d457ea998864dca0"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/misdirected-first-preserved/evidence-integrity-audit.json",
+      "sha256": "75bd863554c215e5756b9dcab5ab77cae9d5321d7e8e861d5a599af8ae55e184"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/misdirected-first-preserved/first.started",
+      "sha256": "4d00c086af5f81d957b0267d2dc5ab4e114754a9e18412ae14ba6e54d7fed7e4"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/misdirected-first-preserved/owner_run.py",
+      "sha256": "b73a5e71d758d694e8444eaf32597093eb74297c4ac98d1d83c0da7237de2474"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/misdirected-first-preserved/prepared-inputs.json",
+      "sha256": "02c4ea2ea24fa49f5dbf59821b7ed2cdd7fe855f36786517819aa53c1219fa4e"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/misdirected-first-preserved/run.sh",
+      "sha256": "9118288d1e2e1c236513dd66ce05395a43d66eb4dd92cefcb47ccb12597f2077"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/misdirected-first-preserved/sha256.json",
+      "sha256": "db3afd096100dc24c482e43d46fa1da133ddeeed1aa5c9bb9945152240763ff7"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/owner_run.py",
+      "sha256": "b2fa96c0d3edc8841e46d19be801c8c26a03428ece4b5e770920802ed384bfb5"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/pre-binding-fix-inputs/owner_run.py",
+      "sha256": "b73a5e71d758d694e8444eaf32597093eb74297c4ac98d1d83c0da7237de2474"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/pre-binding-fix-inputs/prepared-inputs.json",
+      "sha256": "02c4ea2ea24fa49f5dbf59821b7ed2cdd7fe855f36786517819aa53c1219fa4e"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/pre-binding-fix-inputs/verify_target_binding.first-draft.py",
+      "sha256": "74524c678a9072faa3f4aabb8c39d94b2ea684c3809c301b56cc2b2fd76dbf8d"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/pre-binding-fix-inputs/verify_target_binding.second-draft.py",
+      "sha256": "8b7c4634110cdb282ec9071bc5b42071631eb25a34ab6926d6c94649c55d2aed"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/prepare_assets.py",
+      "sha256": "ec2e488353514066262b287818c37fb0f51e883b63d506f7eebeeefb10ee8ded"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/prepared-inputs.json",
+      "sha256": "0fbb0c44fcbaa9ba854ba5372cadd9b7ed402cacb31a65758a3df09552277d2a"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/project.godot",
+      "sha256": "31a84dd3dd38f1d2cbe556aa31d5904a0a3bce0d559c790c971978284e5efd00"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/resource-closure.json",
+      "sha256": "3aabe3f33142467220a5154c6b6970fe4cf5067408e4ce3db521a766f8a97db2"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/run.sh",
+      "sha256": "9118288d1e2e1c236513dd66ce05395a43d66eb4dd92cefcb47ccb12597f2077"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/runtime-identity-path.json",
+      "sha256": "a375dbb23efdbd6ba029382ce6606899b3cc9831921d54d3c202aec6a41a48a5"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/verify_assets_after.py",
+      "sha256": "785e3e01eb1d3d4c1f9918da438f47dc38bc7c629206e992798d6e20a121237e"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/verify_sources.py",
+      "sha256": "c0828d300a9d52c8f8dbba2b0577fdf812514c87c4ccfcf70d94813c344521b8"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110/verify_target_binding.py",
+      "sha256": "03208fd93c27ffa395b7c651f6db09fb333f05052a5b65bc064cf4efe87ed594"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-preparation-20261110/NEXT-FEATURE-SOURCE-PLAN.md",
+      "sha256": "baf2a38194a97643517a6bf20ba7fc786b81af0494daf98cccf8f8b55af4d7fa"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-preparation-20261110/READY.md",
+      "sha256": "684956a44825d24fac33b681fbd801623dcd2115b3732cc6a12079aae7437b88"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-preparation-20261110/hardlink-plan-not-adopted/READY.md",
+      "sha256": "d4bdad22ccd93611efaebb4cb5d97bf4dbafc91dd89d93f4111398eba9e1c767"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-preparation-20261110/hardlink-plan-not-adopted/prepare_assets.py",
+      "sha256": "c8d38e78c78930804f14cf6fc31b6b4764978fecfb998bbbc9d28e26033de2c8"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-preparation-20261110/hardlink-plan-not-adopted/prepared-inputs.json",
+      "sha256": "af01e5f1e7eb8214424f2973940e7ed3405af38e93219e4905d3c9731733cb6c"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-preparation-20261110/hardlink-plan-not-adopted/run.sh",
+      "sha256": "de6950201f854febc00b6a9047e26335d780aa797d68bdc8f1e0771dfaa1f6eb"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-preparation-20261110/RESULT.md",
+      "sha256": "cbe40a96f03f408b7b061742f6fd302584ebeb778c3709d13a09e380b12f41a4"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-preparation-20261110/RESULT-before-count-correction.md",
+      "sha256": "613933a8cb529edd6778cb12769384f5835798125deec92e785dc3cfb32d863f"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-readonly-composition-preparation-20261110/publication-manifest-before-count-correction.json",
+      "sha256": "4119273803085aa80487b74e1763633e07996e4933b60cd78170c045f4c1fa1c"
+    }
+  ]
+}

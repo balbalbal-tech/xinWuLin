@@ -1,0 +1,19 @@
+from pathlib import Path
+import json,xml.etree.ElementTree as ET
+T=Path('/workspace/scratch/82170c2f696a/inventory-readonly-composition-validation-20261110').resolve()
+assert Path(__file__).resolve().parent==Path.cwd().resolve()==T
+project=T/'InventoryReadonlyComposition.csproj'
+root=ET.parse(project).getroot()
+sources=[str(Path(e.attrib['Include']).resolve()) for e in root.findall('.//Compile')]
+assert sources==json.loads((T/'compiled-sources.json').read_text())
+for name in ('Probe.cs','SourceIdentity.cs'):assert str(T/name) in sources
+assert root.find('.//AssemblyName').text=='InventoryReadonlyComposition'
+assert not root.findall('.//OutputPath') and not root.findall('.//BaseOutputPath')
+pe=Path(json.loads((T/'runtime-identity-path.json').read_text())['pe']).resolve()
+assert pe==T/'.godot/mono/temp/bin/Debug/InventoryReadonlyComposition.dll'
+run=(T/'run.sh').read_text()
+assert 'dotnet build '+str(project)+' ' in run
+assert '--path '+str(T)+'\n' in run
+for key,sub in [('TMPDIR','tmp'),('XDG_DATA_HOME','user-data'),('XDG_CONFIG_HOME','user-config'),('XDG_CACHE_HOME','user-cache')]:assert key+'='+str(T/sub) in run
+assert 'inventory-filter-callback-retirement-validation-' not in run
+print('TARGET_BINDING_VERIFIED '+json.dumps({'cwd':str(Path.cwd().resolve()),'runner':str(T/'owner_run.py'),'project':str(project),'source_list':str(T/'compiled-sources.json'),'pe':str(pe),'pdb':str(pe.with_suffix('.pdb'))}),flush=True)

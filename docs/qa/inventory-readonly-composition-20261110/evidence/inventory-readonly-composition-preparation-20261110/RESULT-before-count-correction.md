@@ -1,0 +1,13 @@
+# Readonly equipment composition: actual guarded result
+
+## Verified result
+Authorized `first / composition-binding-fixed01`, session54685: **41 native assertions passed**, plus27 required C# source identities verified against loaded PE/PDB. Exit0,7.78seconds; group414288KiB/process411372KiB; no runtime WARNING/ERROR. Build0warnings0errors. Original64MiB cumulative/90s/1024MiB group/768MiB process/disk reserve/shared serial lock retained. Final cumulative after26file PE/PDB/input/log preservation44,523,520bytes.62 frozen inputs match after run.
+All16 resource source/copy SHA and separate-inode checks passed in EXIT postcheck, which records original_exit0. Sources were copied, not hardlinked. No donor repair or write occurred.
+
+## Scope
+True Godot view composition: local exact prototype query, query/category/order generation retirement, same-frame detail-close rebinding, original slot/requirements notes, and sequential readonly training refresh entry. Actual keyboard/Enter and pointer action; synthetic admitted inventory1009/1010/opaque. Initial24 callback assertions retained, then exact query and readonly action checks through41. Two explicit synthetic inventory reads, one readonly delegate, zero equipment operations.
+Main70f3 composition is pinned but **not compiled or invoked**. Guide text and refresh bridge use explicit fixture delegates. Not actual Store/TCP/complete Main, not all25 item native coverage, not default acquisition of1010, and not online/client acceptance. Fault/readout896 target was NOT rerun.
+
+## Earlier misdirected attempt, not a composition result
+Original first.started/session60928 wrapper still contained old filter target literal and actually repeated the previously completed filter24 target as composition-first01. It must not be counted as this composition test. The new target had no assets/build/business log/postcheck then. Error was reported immediately; old/new targets frozen while independent checks established all prior pins and preserved evidence, PE/PDB and original logs unchanged. Three new error-tag outputs were kept, not erased. Eleven incident artifacts plus OUTCOME and integrity audit retained in misdirected-first-preserved.
+With explicit coordinator authorization, only wrapper binding was corrected and independently reviewed: absolute target/self/cwd; project, source list, Godot scene+assembly, SourceIdentity root and PE/PDB; rejects output overrides and duplicate build/tag; exclusive started marker within original lock. Original erroneous input and verifier drafts retained. Only then was the actual new-target run authorized and consumed. This result does not erase or reclassify that operational error.
