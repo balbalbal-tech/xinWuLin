@@ -1,0 +1,1 @@
+Pre-native48-source candidate preserved before first runtime. Never compiled/run. Read-only review found accidental FillMapList runtime Label reset and a separate portal-selection lifecycle concern. Initial authorized revision only removes the accidental FillMapList reset and adds directory-reselect coverage. Pure74 inputs/results remain unchanged.

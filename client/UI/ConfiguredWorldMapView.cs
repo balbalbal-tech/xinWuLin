@@ -169,6 +169,7 @@ public partial class ConfiguredWorldMapView : Control
     }
     private void ClearWindow()
     {
+        ClearRuntimeMonsterSelection();_runtimeMonsterNotice=null;
         _submitUniqueMapSearch=null;
         _pointPointer=null;_mapPanPointer=null;_dispatchingPoint=null;_walkRequestMarker=null;_mapFacingIndicator=null;
         _coordinateX=null;_coordinateZ=null;_coordinateRefresh=null;_coordinateDoubleDown=false;_portalDestinationSearch=null;
@@ -403,6 +404,8 @@ public partial class ConfiguredWorldMapView : Control
         if(incoming.Length>0){var incomingLabel=Ui.Wrap(incoming,14,Ui.Muted);incomingLabel.Name="WorldMapIncomingPortals";_content.AddChild(incomingLabel);}
         var sourceLegend=Ui.Wrap(EntitySourceLegend,14,Ui.Muted);sourceLegend.Name="WorldMapEntitySourceLegend";_content.AddChild(sourceLegend);
         BuildDetailImage(selected, portals, npcs);
+        _runtimeMonsterNotice=Ui.Wrap("",14,Ui.Jade);_runtimeMonsterNotice.Name="WorldMapRuntimeMonsterNotice";
+        _runtimeMonsterNotice.Visible=false;_content.AddChild(_runtimeMonsterNotice);
         var portalScroll = new ScrollContainer { CustomMinimumSize = new(0, 70), SizeFlagsVertical = SizeFlags.ExpandFill,
             HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled }; _content.AddChild(portalScroll);
         var portalNotice=Ui.Wrap("NEW：定位入口只滚动底图，不移动角色、不传送。",14,Ui.Muted);
@@ -433,6 +436,7 @@ public partial class ConfiguredWorldMapView : Control
                     !GodotObject.IsInstanceValid(scroll)||!scroll.IsInsideTree())return;
                 if(!WorldMapLocalZoom.TryCenter(_detailImageMap,portal.X,portal.Z,_detailImageSize.X,_detailImageSize.Y,
                     scroll.GetHScrollBar().Page,scroll.GetVScrollBar().Page,out var target))return;
+                ClearRuntimeMonsterSelection();
                 scroll.ScrollHorizontal=(int)target.Horizontal;scroll.ScrollVertical=(int)target.Vertical;
                 for(Node? parent=scroll.GetParent();parent is not null;parent=parent.GetParent())
                     if(parent is ScrollContainer outer)outer.EnsureControlVisible(scroll);
@@ -466,7 +470,7 @@ public partial class ConfiguredWorldMapView : Control
         // All-configuration default remains NEW; the explicit curated mode restores only a verified map25 subset.
         var npcSearch = Ui.Input("筛选来源点名称或出生点ID"); _npcSearch = npcSearch;
         npcSearch.Name = "WorldMapEntitySearch"; npcSearch.MaxLength = 64; npcSearch.Text = _npcQuery;
-        npcSearch.TooltipText = "NEW：怪物显示来源出生点，NPC/其他显示来源配置点；此图未接入实体运行时位置或生死状态。仅筛当前图配置列表，按名称或出生点ID匹配；#123 精确匹配出生点编号；Enter 仅定位唯一匹配的静态配置点；不移动、交互或传送。筛选不改变底图标记或动作权限。";
+        npcSearch.TooltipText = "NEW：怪物显示来源出生点，NPC/其他显示来源配置点；来源列表不显示实体运行时位置或生死状态；选中本图普通怪物时如有已核验快照将另列。仅筛当前图配置列表，按名称或出生点ID匹配；#123 精确匹配出生点编号；Enter 仅定位唯一匹配的静态配置点；不移动、交互或传送。筛选不改变底图标记或动作权限。";
         Container npcSearchRow;
         if(CompactLayout){npcSearchRow=new VBoxContainer();_content.AddChild(npcSearchRow);}
         else npcSearchRow=Ui.Row(_content);
@@ -490,6 +494,7 @@ public partial class ConfiguredWorldMapView : Control
             if (!Current(generation)) return;
             // Retire old indices before removal. Never interpret an old ItemClicked
             // index against newly filtered rows, even when the same numeric index exists.
+            ClearRuntimeMonsterSelection();
             long rowsGeneration = ++_npcRowsGeneration;
             _detailEntityPointRatio=null;
             if(_detailEntityPreview is{} preview&&GodotObject.IsInstanceValid(preview))preview.Visible=false;
@@ -515,7 +520,7 @@ public partial class ConfiguredWorldMapView : Control
             foreach (var npc in visibleNpcs)
             {
                 int item = npcList.AddItem($"{(npc.SourceNpc ? "NPC" : npc.Monster ? "怪" : "配置")} · {npc.Name}  [{npc.SpawnId}] · {EntitySourcePointLabel(npc)} X {Number(npc.X)} / Z {Number(npc.Z)}", SourceIcons.Get(npc.Monster ? "icon_guaiwu" : "icon_npc"));
-                npcList.SetItemTooltip(item, npc.Name + " · " + EntitySourcePointLabel(npc) + "；未接入运行时位置或生死状态。" + npc.Presentation + (curated?"\n原版精选来源子集：左右键只定位底图，不移动、交互或传送。":npc.SourceNpc?"\nNEW：左键本图NPC可走近并打开来源只读菜单；不会自动接取/提交。跨图寻路尚未实现。":"\n只读配置条目；怪物不会自动攻击，传送点请使用上方传送入口。"));
+                npcList.SetItemTooltip(item, npc.Name + " · " + EntitySourcePointLabel(npc) + "；本来源点不表示运行时位置或生死状态。" + npc.Presentation + (curated?"\n原版精选来源子集：左右键只定位底图，不移动、交互或传送。":npc.SourceNpc?"\nNEW：左键本图NPC可走近并打开来源只读菜单；不会自动接取/提交。跨图寻路尚未实现。":"\n只读配置条目；怪物不会自动攻击，传送点请使用上方传送入口。"));
             }
             var npcNotice = Ui.Wrap(curated?$"原版精选来源子集：仅泉州已核验的 {WorldMapCuratedNpc.SourceCandidateCount} 个候选；左右键仅定位，不移动。并非完整原版目录。":"NEW：右键仅定位底图配置点，不表示活体位置。左键本图NPC可走近；跨图只读，怪物不自动攻击。", 15, Ui.Muted);
             npcNotice.Name = "WorldMapNpcActionNotice"; npcResults.AddChild(npcNotice);
@@ -613,6 +618,7 @@ public partial class ConfiguredWorldMapView : Control
     private bool LocateEntityPoint(WorldMapCatalogNpc row,long generation,long rowsGeneration)
     {
         if(!Current(generation)||rowsGeneration!=_npcRowsGeneration)return false;
+        ClearRuntimeMonsterSelection();
         _detailEntityPointRatio=null;
         if(_detailEntityPreview is{} previous&&GodotObject.IsInstanceValid(previous))previous.Visible=false;
         if(!_detail||_detailImageScroll is not{} scroll||_detailEntityPreview is not{} marker||
@@ -622,7 +628,8 @@ public partial class ConfiguredWorldMapView : Control
             _detailImageSize.X,_detailImageSize.Y,scroll.GetHScrollBar().Page,scroll.GetVScrollBar().Page,_experimentalMapSet,out var target))return false;
         scroll.ScrollHorizontal=(int)target.Horizontal;scroll.ScrollVertical=(int)target.Vertical;
         marker.Position=new Vector2((float)target.X,(float)target.Y)-marker.Size/2;marker.Visible=true;
-        _detailEntityPointRatio=new((float)(target.X/_detailImageSize.X),(float)(target.Y/_detailImageSize.Y));return true;
+        _detailEntityPointRatio=new((float)(target.X/_detailImageSize.X),(float)(target.Y/_detailImageSize.Y));
+        SelectRuntimeMonster(row,generation,rowsGeneration);return true;
     }
     // NEW: explicit zoom keeps the visible image center and validated static
     // outline. No locate, movement, or travel request is issued.
@@ -696,7 +703,7 @@ public partial class ConfiguredWorldMapView : Control
                 var icon = MarkerIcon(npc.Monster ? "icon_guaiwu" : "icon_npc", new(12, 12));
                 icon.Name="WorldMapNpcMarker_"+npc.SpawnId;icon.Position=p-new Vector2(6,6);
                 icon.MouseFilter=MouseFilterEnum.Pass;
-                icon.TooltipText=$"{(npc.Monster?"怪物":"NPC/配置")} · {npc.Name} [{npc.SpawnId}]\nX {Number(npc.X)} / Z {Number(npc.Z)}\n{EntitySourcePointLabel(npc)}；未接入实体运行时位置或生死状态，不能据此判断怪物仍在此处或已死亡；悬停只读。";
+                icon.TooltipText=$"{(npc.Monster?"怪物":"NPC/配置")} · {npc.Name} [{npc.SpawnId}]\nX {Number(npc.X)} / Z {Number(npc.Z)}\n{EntitySourcePointLabel(npc)}；本来源标记不表示运行时位置或生死状态，不能据此判断怪物仍在此处或已死亡；悬停只读。";
                 holder.AddChild(icon);
             }
         foreach (var portal in portals)
