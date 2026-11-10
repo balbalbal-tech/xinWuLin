@@ -1,0 +1,18 @@
+{
+  "scope": "readonly footer source audit baseline actual formal source identity",
+  "source_files": [
+    {
+      "path": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/NewConfiguredSourceInventoryView.cs",
+      "sha256": "cfc23c77be9003101c9cff364f173c6ef1a12f38a0a953cac0bd6ee2cfcc891f"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/NewConfiguredSourceInventoryView.Details.cs",
+      "sha256": "53b798d85e7d73c46481e44e2a3e64ed499bde5db9fa8816988fdf1e8baf0d97"
+    }
+  ],
+  "prior_tests_not_covering_footer": [
+    "inventory-training-refresh-validation-20261110/Probe.cs",
+    "inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/Probe.cs"
+  ],
+  "default_case": "empty and single1009; no1010/acquisition/permission changes"
+}

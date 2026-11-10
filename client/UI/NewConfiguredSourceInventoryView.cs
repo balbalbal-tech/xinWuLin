@@ -94,7 +94,7 @@ public partial class NewConfiguredSourceInventoryView : Control
   // Retired/hidden bag callbacks cannot reopen the view or move its page.
   previous.Pressed+=()=>{if(!IsVisibleInTree()||!source.IsVisibleInTree()||state.Display(current()) is null)return;if(page>0)page--;Render();};
   next.Pressed+=()=>{if(!IsVisibleInTree()||!source.IsVisibleInTree()||state.Display(current()) is null)return;page++;Render();};
-  refresh.Pressed+=()=>{try{if(!Visible||!state.Observe(current())||state.Loading)return;request();}finally{Render();}};
+  refresh.Pressed+=()=>{if(!IsVisibleInTree()||!source.IsVisibleInTree())return;try{if(!state.Observe(current())||state.Loading)return;request();}finally{Render();}};
  }
  public void Open(){trainingEntryNotice=false;ResetInventoryFilter();page=0;Render();}
  public void Close(){ClearDetailRows();state.Retire();Hide();ReleaseIcons();close();}
