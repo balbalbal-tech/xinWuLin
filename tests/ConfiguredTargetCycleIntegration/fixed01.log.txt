@@ -1,0 +1,16 @@
+VERIFIED exact 38 Compile inputs, dependency pins, production baselines and narrow Main/click insertion; no full Main compilation
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.05
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 40 integrated candidate handler/source-click/basic/input/real-All31-state checks; fixture outer Main/transport/render registration, not full Main or OS acceptance
+WARNING: 1 RID of type "CanvasItem" was leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2690)
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2663)
+ERROR: 1 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

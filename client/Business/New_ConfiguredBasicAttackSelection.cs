@@ -17,6 +17,17 @@ internal sealed class NewConfiguredBasicAttackSelection
             issued.EntityId==0||issued.Generation<1||issued.TargetRevision<1)throw new InvalidDataException("basic_attack_issued_owner");
         target=new(owner.ConnectionGeneration,owner.MapId,owner.RuntimeMapId,owner.MapEpoch,instance,issued.EntityId,issued.Generation);
     }
+    // Current publication is supplied by the existing admitted owner.
+    // Source-registry membership remains the caller's selection boundary. No attack DTO is built.
+    internal bool TryCaptureSelection(NewAll31ClientScope? owner,string instance,IReadOnlyDictionary<uint,NewConfiguredAll31HealthRow> published,uint entity,long generation)
+    {
+        if(owner is null||owner.ConnectionGeneration<1||owner.MapId==0||owner.RuntimeMapId==0||owner.MapEpoch<1||owner.EntryWorldRevision<1||
+            instance.Length!=32||instance.Any(c=>c is not (>= '0' and <= '9' or >= 'a' and <= 'f'))||
+            owner.ExpectedInstanceId.Length>0&&owner.ExpectedInstanceId!=instance||entity==0||generation<1||
+            !published.TryGetValue(entity,out var row)||row.EntityId!=entity||row.Generation!=generation||row.TargetRevision<1||
+            row.Hp<=0||row.MaxHp<=0||row.Hp>row.MaxHp||row.LifeId!=$"{instance}:{entity}:{generation}")return false;
+        target=new(owner.ConnectionGeneration,owner.MapId,owner.RuntimeMapId,owner.MapEpoch,instance,entity,generation);return true;
+    }
     internal bool TryResolve(NewAll31ClientScope? owner,string instance,IReadOnlyDictionary<uint,NewConfiguredAll31HealthRow> published,bool connected,bool playerAlive,out uint entity)
     {
         entity=0;if(target is not{} selected)return false;

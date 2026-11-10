@@ -20,7 +20,9 @@ public partial class NewConfiguredWorldMain
   CancelClickAttack();CancelNpcApproach();ClearBasicAttackSelection();pendingPortal=null;
   if(all31MapRegistry?.ReadOnly.ContainsKey(entity)==true){CloseNpc();status.Text=all31MapRegistry.ReadOnlyReason(entity);return;}
   if(!ClickAttackAdmitted||presentation is null||ClickAttackOwner is not{} owner||!all31MapRegistry!.Candidates.ContainsKey(entity)||!all31Client.Published.TryGetValue(entity,out var life)||life.Hp<=0)return;
-  CloseNpc();pendingPortal=null;clickAttack.Begin(owner,entity,life.Generation,ClickAttackNow);presentation.SelectNewCombatTarget(entity);
+  CloseNpc();pendingPortal=null;
+  if(!RememberClickedTargetBeforeApproach(entity,life.Generation,owner))return;
+  clickAttack.Begin(owner,entity,life.Generation,ClickAttackNow);presentation.SelectNewCombatTarget(entity);
   status.Text="正在接近已点击怪物；到普攻距离后按服务器确认连续普攻。新点击/界面/按键取消。";TickClickAttack();
  }
  private bool ClickAttackTargetPosition(uint entity,NewConfiguredAll31HealthRow life,out double x,out double z)

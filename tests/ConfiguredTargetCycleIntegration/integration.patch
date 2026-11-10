@@ -1,0 +1,145 @@
+--- a/client/Business/New_ConfiguredWorldMain.cs
++++ b/client/Business/New_ConfiguredWorldMain.cs
+@@ -424,6 +424,7 @@
+         if(input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape}&&NewConfiguredPortalFeedback.CanCancelIntent(pendingPortal is not null,travelSent))
+         {pendingPortal=null;queuedMove=null;presentation.RefreshPortalFeedback(null,false);status.Text="已取消传送意图；已发送的步行仍由服务器处理，不会自动传送";GetViewport().SetInputAsHandled();return;}
+         if(HandleCancelBasicAttackShortcut(input))return;
++        if(HandleTargetCycleShortcut(input))return;
+         if(HandleNearestBasicAttackShortcut(input))return;
+         if(HandleBasicAttackShortcut(input))return;
+         if(input is not InputEventMouseButton{Pressed:true,ButtonIndex:MouseButton.Left} click)return;
+--- a/client/Business/New_ConfiguredWorldMain.ClickAttack.cs
++++ b/client/Business/New_ConfiguredWorldMain.ClickAttack.cs
+@@ -20,7 +20,9 @@
+   CancelClickAttack();CancelNpcApproach();ClearBasicAttackSelection();pendingPortal=null;
+   if(all31MapRegistry?.ReadOnly.ContainsKey(entity)==true){CloseNpc();status.Text=all31MapRegistry.ReadOnlyReason(entity);return;}
+   if(!ClickAttackAdmitted||presentation is null||ClickAttackOwner is not{} owner||!all31MapRegistry!.Candidates.ContainsKey(entity)||!all31Client.Published.TryGetValue(entity,out var life)||life.Hp<=0)return;
+-  CloseNpc();pendingPortal=null;clickAttack.Begin(owner,entity,life.Generation,ClickAttackNow);presentation.SelectNewCombatTarget(entity);
++  CloseNpc();pendingPortal=null;
++  if(!RememberClickedTargetBeforeApproach(entity,life.Generation,owner))return;
++  clickAttack.Begin(owner,entity,life.Generation,ClickAttackNow);presentation.SelectNewCombatTarget(entity);
+   status.Text="正在接近已点击怪物；到普攻距离后按服务器确认连续普攻。新点击/界面/按键取消。";TickClickAttack();
+  }
+  private bool ClickAttackTargetPosition(uint entity,NewConfiguredAll31HealthRow life,out double x,out double z)
+--- a/client/Business/New_ConfiguredWorldMain.BasicAttack.cs
++++ b/client/Business/New_ConfiguredWorldMain.BasicAttack.cs
+@@ -15,7 +15,7 @@
+     {
+         basicAttackBar=new PanelContainer{Name="ConfiguredBasicAttackBar",Theme=theme,AnchorLeft=.5f,AnchorRight=.5f,AnchorTop=1,AnchorBottom=1,OffsetLeft=-105,OffsetRight=105,OffsetTop=-108,OffsetBottom=-12,GrowHorizontal=Control.GrowDirection.Both,GrowVertical=Control.GrowDirection.Begin,Visible=false,MouseFilter=Control.MouseFilterEnum.Stop};canvas.AddChild(basicAttackBar);
+         var box=new VBoxContainer();basicAttackBar.AddChild(box);box.AddChild(new Label{Text="NEW 普通攻击 · 非原版技能栏",HorizontalAlignment=HorizontalAlignment.Center});
+-        basicAttackButton=new Button{Name="ConfiguredBasicAttackSlot",Text="普通攻击 [1]",CustomMinimumSize=new Vector2(200,34),Disabled=true,TooltipText="NEW普通攻击：先点击怪物选择并攻击。伤害采用已接入的部分来源公式，部分输入仍为NEW。此入口不提供技能学习或装备技能。"};box.AddChild(basicAttackButton);basicAttackButton.Pressed+=AttackSelectedBasicTarget;
++        basicAttackButton=new Button{Name="ConfiguredBasicAttackSlot",Text="普通攻击 [1]",CustomMinimumSize=new Vector2(200,34),Disabled=true,TooltipText="NEW普通攻击：T 只选目标；点击怪物接近并攻击。伤害采用已接入的部分来源公式，部分输入仍为NEW。此入口不提供技能学习或装备技能。"};box.AddChild(basicAttackButton);basicAttackButton.Pressed+=AttackSelectedBasicTarget;
+         basicAttackNotice=new Label{Name="ConfiguredBasicAttackNotice",Text="先点击怪物选择并攻击",HorizontalAlignment=HorizontalAlignment.Center,AutowrapMode=TextServer.AutowrapMode.WordSmart};box.AddChild(basicAttackNotice);
+     }
+     private void RememberBasicAttackTarget(NewConfiguredAll31Attack issued)
+--- a/client/Business/New_ConfiguredBasicAttackSelection.cs
++++ b/client/Business/New_ConfiguredBasicAttackSelection.cs
+@@ -17,6 +17,17 @@
+             issued.EntityId==0||issued.Generation<1||issued.TargetRevision<1)throw new InvalidDataException("basic_attack_issued_owner");
+         target=new(owner.ConnectionGeneration,owner.MapId,owner.RuntimeMapId,owner.MapEpoch,instance,issued.EntityId,issued.Generation);
+     }
++    // Current publication is supplied by the existing admitted owner.
++    // Source-registry membership remains the caller's selection boundary. No attack DTO is built.
++    internal bool TryCaptureSelection(NewAll31ClientScope? owner,string instance,IReadOnlyDictionary<uint,NewConfiguredAll31HealthRow> published,uint entity,long generation)
++    {
++        if(owner is null||owner.ConnectionGeneration<1||owner.MapId==0||owner.RuntimeMapId==0||owner.MapEpoch<1||owner.EntryWorldRevision<1||
++            instance.Length!=32||instance.Any(c=>c is not (>= '0' and <= '9' or >= 'a' and <= 'f'))||
++            owner.ExpectedInstanceId.Length>0&&owner.ExpectedInstanceId!=instance||entity==0||generation<1||
++            !published.TryGetValue(entity,out var row)||row.EntityId!=entity||row.Generation!=generation||row.TargetRevision<1||
++            row.Hp<=0||row.MaxHp<=0||row.Hp>row.MaxHp||row.LifeId!=$"{instance}:{entity}:{generation}")return false;
++        target=new(owner.ConnectionGeneration,owner.MapId,owner.RuntimeMapId,owner.MapEpoch,instance,entity,generation);return true;
++    }
+     internal bool TryResolve(NewAll31ClientScope? owner,string instance,IReadOnlyDictionary<uint,NewConfiguredAll31HealthRow> published,bool connected,bool playerAlive,out uint entity)
+     {
+         entity=0;if(target is not{} selected)return false;
+--- /dev/null
++++ b/client/Business/New_ConfiguredTargetCycleShortcut.cs
+@@ -0,0 +1,9 @@
++using Godot;
++namespace Jianxia2.Client.Business;
++// NEW select-only keyboard convenience; GUI focus and existing Tab traversal take priority.
++internal static class NewConfiguredTargetCycleShortcut
++{
++ internal static bool Matches(InputEvent input,bool worldReady,bool anyGuiFocus,bool modalOpen)=>
++  worldReady&&!anyGuiFocus&&!modalOpen&&input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.T} key&&
++  !key.CtrlPressed&&!key.AltPressed&&!key.MetaPressed&&!key.ShiftPressed;
++}
+--- /dev/null
++++ b/client/Business/ConfiguredWorld/NewConfiguredWorldPresentation.TargetCycle.cs
+@@ -0,0 +1,21 @@
++using Godot;
++namespace Jianxia2.Client.Business.ConfiguredWorld;
++// Selection visibility only. Authenticated source/life admission remains with the Main caller.
++public partial class NewConfiguredWorldPresentation
++{
++ internal bool IsAll31CyclePickable(Camera3D camera,uint entity,long admittedGeneration)
++ {
++  if(!Current||all31Registry is null||!all31Registry.Candidates.ContainsKey(entity)||
++     !_actors.TryGetValue(entity,out var view)||view.Row.Generation!=admittedGeneration||!view.Row.Alive||
++     !GodotObject.IsInstanceValid(view.Actor)||view.Actor.IsQueuedForDeletion()||view.Actor.Dead||
++     !GodotObject.IsInstanceValid(camera)||!camera.IsInsideTree())return false;
++  foreach(var point in view.Actor.MobileTargetCycleMeshPoints())
++  {
++   if(!camera.IsPositionInFrustum(point))continue;
++   var screen=camera.UnprojectPosition(point);
++   if(!screen.IsFinite()||!GetViewport().GetVisibleRect().HasPoint(screen))continue;
++   if(TryPickAll31Monster(camera,screen,out uint picked)&&picked==entity)return true;
++  }
++  return false;
++ }
++}
+--- /dev/null
++++ b/client/Business/New_ConfiguredWorldMain.TargetCycle.cs
+@@ -0,0 +1,52 @@
++using Godot;
++using Jianxia2.Shared.ConfiguredWorld;
++namespace Jianxia2.Client.Business;
++public partial class NewConfiguredWorldMain
++{
++ // NEW T selects only; GUI keeps focus and normal Tab traversal. No command is constructed here.
++ private bool HandleTargetCycleShortcut(InputEvent input)
++ {
++  if(!NewConfiguredTargetCycleShortcut.Matches(input,ClickAttackAdmitted,
++     GetViewport().GuiGetFocusOwner() is not null,BasicAttackModalOpen||sourceHud?.NavigationMenuOpen==true))return false;
++  GetViewport().SetInputAsHandled();
++  if(BasicAttackOwner is not{} owner||ClickAttackOwner is not{} transport||all31MapRegistry is not{} registry||
++     presentation is not{} view||camera is not{} eye||position is not{} at||registry.MapId!=owner.MapId||
++     registry.RuntimeMapId!=owner.RuntimeMapId||view.Epoch!=owner.MapEpoch||!view.Current)return true;
++  var published=all31Client.Published;string instance=all31Client.InstanceId;
++  var choices=new List<MobilePracticeCycleEntry>();
++  foreach(var pair in published)
++  {
++   var hp=pair.Value;
++   if(hp.EntityId!=pair.Key||hp.Generation<1||hp.TargetRevision<1||hp.Hp<=0||hp.MaxHp<=0||hp.Hp>hp.MaxHp||
++      hp.LifeId!=$"{instance}:{pair.Key}:{hp.Generation}"||!registry.Candidates.TryGetValue(pair.Key,out var source)||
++      source.EntityId!=pair.Key||!view.IsAll31CyclePickable(eye,pair.Key,hp.Generation))continue;
++   choices.Add(new(pair.Key,source,hp,true,true,true));
++  }
++  bool selected=basicAttackSelection.TryResolve(owner,instance,published,true,true,out uint previous);
++  var next=MobilePracticeTargetCycle.Next(choices,selected?choices.FirstOrDefault(x=>x.Id==previous):null);
++  // Geometry is only a filter. Commit the local selection only while every captured authority input remains current.
++  if(!ClickAttackAdmitted||GetViewport().GuiGetFocusOwner() is not null||BasicAttackModalOpen||sourceHud?.NavigationMenuOpen==true||
++     BasicAttackOwner!=owner||!SameTargetCycleTransport(transport,ClickAttackOwner)||!ReferenceEquals(position,at)||
++     !ReferenceEquals(all31MapRegistry,registry)||!ReferenceEquals(all31Client.Published,published)||
++     all31Client.InstanceId!=instance||!ReferenceEquals(presentation,view)||!view.Current)return true;
++  CancelClickAttack(); // Only attack approach/repetition. Unrelated NPC/task navigation and accepted paths remain owned elsewhere.
++  if(next is null)
++  {ClearBasicAttackSelection();view.SelectNewCombatTarget(0);status.Text="当前视野没有已确认可选择的存活目标；未发送攻击或移动。";RefreshSourceHud();return true;}
++  if(!published.TryGetValue(next.Id,out var chosen)||!ReferenceEquals(chosen,next.Life)||
++     !registry.Candidates.TryGetValue(next.Id,out var admitted)||!ReferenceEquals(admitted,next.Creation)||
++     !basicAttackSelection.TryCaptureSelection(owner,instance,published,next.Id,chosen.Generation))return true;
++  view.SelectNewCombatTarget(next.Id);RefreshBasicAttackBar();RefreshSourceHud();
++  status.Text=$"已选择目标 {next.Id}；T 切换，1 普攻。只选择不会自动攻击或移动。";return true;
++ }
++ // Clicking already selected this life visually. Capture it before approach so subsequent local cancellation retains the choice.
++ private bool RememberClickedTargetBeforeApproach(uint entity,long life,NewClickAttackOwner expected)
++ {
++  if(BasicAttackOwner is not{} owner||!SameTargetCycleTransport(expected,ClickAttackOwner)||
++     all31MapRegistry is not{} registry||registry.MapId!=owner.MapId||registry.RuntimeMapId!=owner.RuntimeMapId||
++     !registry.Candidates.ContainsKey(entity)||!all31Client.HasPublished)return false;
++  return basicAttackSelection.TryCaptureSelection(owner,all31Client.InstanceId,all31Client.Published,entity,life);
++ }
++ private static bool SameTargetCycleTransport(NewClickAttackOwner a,NewClickAttackOwner? b)=>b is not null&&
++  ReferenceEquals(a.Transport,b.Transport)&&a.LocalGeneration==b.LocalGeneration&&a.ReceiveGeneration==b.ReceiveGeneration&&
++  a.MapId==b.MapId&&a.MapEpoch==b.MapEpoch&&a.InstanceId==b.InstanceId;
++}

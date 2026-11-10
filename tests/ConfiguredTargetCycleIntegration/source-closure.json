@@ -1,0 +1,51 @@
+{
+  "production": [
+    "server-business/All31MonsterRegistry/src/Contracts.cs",
+    "server-business/All31MonsterRegistry/src/Registry.cs",
+    "client/Business/All31/NewAll31ClientMapRegistry.cs",
+    "client/Business/All31/NewAll31CombatClientState.cs",
+    "client/Business/FieldAi/NewFieldV3PolicySet.cs",
+    "client/Business/FieldAi/NewFieldV3ClientMapIdentity.cs",
+    "client/Business/FieldAi/NewMapScopedFieldPolicySet.cs",
+    "client/Business/FieldAi/NewMapScopedFieldPolicyBundle.cs",
+    "client/Business/FieldAi/NewFieldMapScopedClientMapIdentity.cs",
+    "shared/New_ConfiguredAll31CombatProtocol.cs",
+    "shared/New_FieldWindupFeedback.cs",
+    "shared/New_ConfiguredFieldAiProtocol.cs",
+    "shared/New_ConfiguredFieldPresentationV2.cs",
+    "shared/New_ConfiguredFieldPresentationV3.cs",
+    "shared/New_ConfiguredMapScopedFieldPresentation.cs",
+    "shared/New_FieldWindupPresentation.cs",
+    "shared/New_ConfiguredWorldContract.cs",
+    "shared/New_ConfiguredWorldNavigationPolicy.cs",
+    "shared/New_ConfiguredWorldNavigationUse.cs",
+    "shared/New_ConfiguredRoadProfileRegistry.cs",
+    "client/Business/MobilePracticeTargetCycle.cs",
+    "client/Business/New_ConfiguredClickAttackIntent.cs",
+    "client/Business/New_ConfiguredNearestAttack.cs",
+    "client/Business/New_ConfiguredBasicAttackTargetText.cs",
+    "client/Business/New_ConfiguredWorldMain.SourceMotion.cs",
+    "client/Business/ConfiguredWorld/NewConfiguredWorldPresentation.All31.cs",
+    "client/World/ActorView.MobileTargetCycle.cs",
+    "client/World/ActorView.SourceMeshPicking.cs",
+    "client/World/ActorView.SkinnedPicking.cs",
+    "shared/SourceRoadRegistry.cs"
+  ],
+  "candidates": [
+    "tests/ConfiguredTargetCycleIntegration/Candidates/New_ConfiguredWorldMain.ClickAttack.cs",
+    "tests/ConfiguredTargetCycleIntegration/Candidates/New_ConfiguredWorldMain.BasicAttack.cs",
+    "tests/ConfiguredTargetCycleIntegration/Candidates/New_ConfiguredBasicAttackSelection.cs",
+    "tests/ConfiguredTargetCycleIntegration/Candidates/New_ConfiguredTargetCycleShortcut.cs",
+    "tests/ConfiguredTargetCycleIntegration/Candidates/NewConfiguredWorldPresentation.TargetCycle.cs",
+    "tests/ConfiguredTargetCycleIntegration/Candidates/New_ConfiguredWorldMain.TargetCycle.cs"
+  ],
+  "fixture": [
+    "FixtureContext.cs",
+    "IntegrationProbe.cs"
+  ],
+  "static_binding_only": [
+    "Candidates/New_ConfiguredWorldMain.cs"
+  ],
+  "production_count": 30,
+  "candidate_count": 6
+}
