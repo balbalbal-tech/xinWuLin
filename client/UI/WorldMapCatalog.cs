@@ -105,6 +105,8 @@ public sealed class WorldMapCatalog
                 return Array.Empty<WorldMapCatalogMap>();
             return Maps.Where(x=>x.Id==exact);
         }
+        if(query.StartsWith('#'))
+            return WorldMapEntityQuery.TryHashId(query,out uint hashId)?Maps.Where(x=>x.Id==hashId):Array.Empty<WorldMapCatalogMap>();
         bool numericMapQuery = query.Length is > 0 and <= 10 && query.All(char.IsAsciiDigit);
         return Maps.Where(x => query.Length == 0 || x.Name.Contains(query, StringComparison.OrdinalIgnoreCase) ||
             (numericMapQuery && x.Id.ToString(System.Globalization.CultureInfo.InvariantCulture).Contains(query, StringComparison.Ordinal)));
@@ -280,8 +282,18 @@ public sealed class WorldMapWindowState
 // a live entity/spawn identity or grants an action capability.
 public static class WorldMapEntityQuery
 {
+    // NEW read-only exact spawn/map alias recovered from the historical candidate.
+    // Keep its strict ASCII/length rules; malformed explicit input never broadens.
+    internal static bool TryHashId(string query,out uint id)
+    {
+        id=0;
+        var digits=query.AsSpan(1);
+        return digits.Length is >0 and <=10&&digits.IndexOfAnyExceptInRange('0','9')<0&&
+            uint.TryParse(digits,System.Globalization.NumberStyles.None,System.Globalization.CultureInfo.InvariantCulture,out id)&&id!=0;
+    }
     public static bool Matches(WorldMapCatalogNpc row,string query)
     {
+        if(query.StartsWith('#'))return TryHashId(query,out uint spawnId)&&row.SpawnId==spawnId;
         int prefix=query.StartsWith("原型:",StringComparison.Ordinal)||query.StartsWith("原型：",StringComparison.Ordinal)?3:
             query.StartsWith("prototype:",StringComparison.OrdinalIgnoreCase)?10:0;
         if(prefix!=0)

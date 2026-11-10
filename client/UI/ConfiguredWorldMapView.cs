@@ -229,7 +229,7 @@ public partial class ConfiguredWorldMapView : Control
         var left = new VBoxContainer {Name="WorldMapDirectoryColumn",CustomMinimumSize=new(compact?0:224,0),
             SizeFlagsHorizontal=compact?SizeFlags.ExpandFill:SizeFlags.Fill,Visible=!compact||!_detail};body.AddChild(left);
         _search = Ui.Input("地图名/编号，或 实体:名称"); _search.Name = "WorldMapSearch"; _search.ClearButtonEnabled = true; _search.MaxLength = 64; _search.Text = search; left.AddChild(_search);
-        _search.TooltipText = "NEW：地图名/编号默认包含匹配；地图:25 或 map:25 精确查地图编号。输入实体:名称或出生点ID，查找所在地图；也支持 entity:；实体:原型:4379 精确查原型（不是出生点）。实体含 NPC、怪物和传送配置，仅作只读查询。";
+        _search.TooltipText = "NEW：地图名/编号默认包含匹配；地图:25、map:25 或 #25 精确查地图编号；实体:#123 精确查出生点编号。输入实体:名称或出生点ID，查找所在地图；也支持 entity:；实体:原型:4379 精确查原型（不是出生点）。实体含 NPC、怪物和传送配置，仅作只读查询。";
         var routesOnly = new CheckBox { Name = "WorldMapRoutesOnly", Text = "仅看可规划路线", ButtonPressed = _routesOnly };
         routesOnly.TooltipText = "NEW：仅筛目录，在搜索结果中保留当前图及首段已可用的路线目的地。后续连接可能尚未验证；不是服务器通行许可，不会发起移动或传送。";
         routesOnly.Toggled += enabled => { if (!Current(generation)) return; _routesOnly = enabled; FillMapList(); };
@@ -429,7 +429,7 @@ public partial class ConfiguredWorldMapView : Control
         // NEW configuration search only. The original curated NPC table is not restored.
         var npcSearch = Ui.Input("筛选实体名称或出生点ID"); _npcSearch = npcSearch;
         npcSearch.Name = "WorldMapEntitySearch"; npcSearch.MaxLength = 64; npcSearch.Text = _npcQuery;
-        npcSearch.TooltipText = "NEW：仅筛当前图配置列表，按名称或出生点ID匹配；不改变底图标记、传送入口或动作权限。";
+        npcSearch.TooltipText = "NEW：仅筛当前图配置列表，按名称或出生点ID匹配；#123 精确匹配出生点编号；不改变底图标记、传送入口或动作权限。";
         Container npcSearchRow;
         if(CompactLayout){npcSearchRow=new VBoxContainer();_content.AddChild(npcSearchRow);}
         else npcSearchRow=Ui.Row(_content);

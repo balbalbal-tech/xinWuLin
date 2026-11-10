@@ -1,0 +1,11 @@
+--- first-01/Program.cs
++++ fixed-02/Program.cs
+@@ -80,7 +80,7 @@
+ Console.WriteLine($"PASS {modernChecks} WORLD_MAP_EXACT_ID_SEARCH; actual catalog source; no UI or server execution");
+ }
+ 
+-var prototypeRow=new WorldMapCatalogNpc(25,555,"Prototype guard",0,0,SourceNpc:true,PrototypeId:123);
++var prototypeRow=new WorldMapCatalogNpc(25,555,"Prototype guard",0,0,SourceNpc:true,PrototypeId:123,EntityId:1,SourceRecordSha256:new string('a',64));
+ var exactSpawn=new WorldMapCatalogNpc(25,123,"Exact spawn",0,0,Monster:true,PrototypeId:555);
+ var modernCatalog=new WorldMapCatalog("modern-syntax",[new(25,"test")],[],[prototypeRow,exactSpawn]);
+ Check(ReferenceEquals(WorldMapEntitySearch.Find(modernCatalog,25,"#123").Single(),exactSpawn),"hash selects spawn not prototype");
