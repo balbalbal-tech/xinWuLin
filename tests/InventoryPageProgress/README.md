@@ -6,3 +6,5 @@ Passed48 pure state checks using real codec: 0/1/64/65/129 rows, reverse fragmen
 Shared reuse: fixed inventory-armor-work-20261108 Jianxia2.Shared.dll; exact New_ConfiguredInventoryReadProtocol.cs source bytes match current main (d6899135c19eebbb3a6abb0db004c9aec8afd50f4e8a0c471d83d765891ee8ba). FrameCodec and ManualLevel dependencies are in that same assembly. No full Shared rebuild; pin PE and compared sources. This target does not substitute a fake protocol class.
 
 Executed once with original guard/runtime.lock/disk90s/group768/process512MiB/10MiB.3.01s/group303724KiB/process154728KiB,4345856 cumulative stage bytes.14 input pins unchanged and lock reacquired/released. View remains statically reviewed only. Raw logs and PE remain local; .log.txt byte copy and source pins here. Portable project requires applied candidate and may accept pinned SharedAssemblyPath to avoid full Shared rebuild.
+
+Later independent native coverage: [InventoryFragmentNative](../InventoryFragmentNative/README.md) passed20 with actual current View/State/source assets. The48-check run above remains pure-state and did not compile/render View.
