@@ -1,0 +1,35 @@
+INVENTORY_FRAGMENT_NATIVE_INPUT_SHA_OK
+FOUR_VERBATIM_MAIN_METHODS_OK
+16_RESOURCE_IDENTITIES_COPIED_WITHIN_GUARD
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  FragmentNative -> /workspace/scratch/82170c2f696a/inventory-training-refresh-validation-20261110/.godot/mono/temp/bin/Debug/FragmentNative.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.16
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 settled read gate open
+PASS 2 double invocation issues one inventory read
+PASS 3 unrelated reply routed without training read
+PASS 4 valid partial does not issue background
+PASS 5 old transport completion ignored
+PASS 6 valid complete issues one background
+PASS 7 ignored duplicate complete and partial issue no background
+PASS 8 pending training read blocks explicit refresh
+PASS 9 pending gate rejects explicit callback
+PASS 10 pointer opens current item detail
+PASS 11 missing root clearly switches detail action to read
+PASS 12 refresh action inside narrow viewport
+PASS 13 sequential non-atomic boundary with no stale numbers
+PASS 14 pointer refresh retires detail preserves filter starts one read
+PASS 15 retired action cannot resend or open equipment
+System.IO.InvalidDataException: inventory_client_root_regression_or_equivocation
+   at Jianxia2.Client.Business.Inventory.NewConfiguredInventoryReadClientState.Receive(NewInventoryClientIngress captured, NewInventoryClientOwner current, Boolean actualReceiveLeaseCurrent, ReadOnlyMemory`1 body) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/Business/Inventory/NewConfiguredInventoryReadClientState.cs:line 94
+   at Jianxia2.Client.Business.NewConfiguredWorldMain.ReceiveInventoryOrOther(NewKillTaskInboundLease captured, Packet packet) in /workspace/scratch/82170c2f696a/inventory-training-refresh-validation-20261110/MainHarness.cs:line 41
+   at Jianxia2.Client.Business.NewConfiguredWorldMain.Receive(NewKillTaskInboundLease l, Packet p) in /workspace/scratch/82170c2f696a/inventory-training-refresh-validation-20261110/MainHarness.cs:line 16
+   at Probe.<>c__DisplayClass6_0.<_Ready>g__Receive|8(NewInventoryReadReply r, NewKillTaskInboundLease lease) in /workspace/scratch/82170c2f696a/inventory-training-refresh-validation-20261110/Probe.cs:line 24
+   at Probe._Ready() in /workspace/scratch/82170c2f696a/inventory-training-refresh-validation-20261110/Probe.cs:line 35

@@ -18,6 +18,9 @@ public partial class NewConfiguredSourceInventoryView : Control
  private Action? trainingOpen;
  private Func<string> trainingAcquisitionGuide=()=>"";
  public void ConfigureTrainingAcquisitionGuide(Func<string> guide)=>trainingAcquisitionGuide=guide;
+ private Func<string> trainingReadBlock=()=>"读取入口未就绪";
+ private Action? trainingReadRefresh;
+ public void ConfigureTrainingReadRefresh(Func<string> block,Action refresh){trainingReadBlock=block;trainingReadRefresh=refresh;}
  private bool trainingEntryNotice;
  private Func<bool> trainingOutcomeUnknown=()=>false;
  private bool TrainingOutcomeBlocked=>trainingEntryNotice||trainingOutcomeUnknown();

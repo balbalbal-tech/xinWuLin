@@ -1,0 +1,14 @@
+INVENTORY_FRAGMENT_NATIVE_INPUT_SHA_OK
+FOUR_VERBATIM_MAIN_METHODS_OK
+15_RESOURCE_IDENTITIES_COPIED_WITHIN_GUARD
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/inventory-training-refresh-validation-20261110/FragmentNative.csproj (in 188 ms).
+/workspace/scratch/82170c2f696a/inventory-training-refresh-validation-20261110/MainHarness.cs(17,62): error CS8604: Possible null reference argument for parameter 'current' in 'NewInventoryReadRequest? NewConfiguredInventoryReadClientState.Refresh(NewInventoryClientOwner current)'. [/workspace/scratch/82170c2f696a/inventory-training-refresh-validation-20261110/FragmentNative.csproj]
+
+Build FAILED.
+
+/workspace/scratch/82170c2f696a/inventory-training-refresh-validation-20261110/MainHarness.cs(17,62): error CS8604: Possible null reference argument for parameter 'current' in 'NewInventoryReadRequest? NewConfiguredInventoryReadClientState.Refresh(NewInventoryClientOwner current)'. [/workspace/scratch/82170c2f696a/inventory-training-refresh-validation-20261110/FragmentNative.csproj]
+    0 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:03.41

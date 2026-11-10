@@ -1,0 +1,23 @@
+INVENTORY_FRAGMENT_NATIVE_INPUT_SHA_OK
+FOUR_VERBATIM_MAIN_METHODS_OK
+15_RESOURCE_IDENTITIES_COPIED_WITHIN_GUARD
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  FragmentNative -> /workspace/scratch/82170c2f696a/inventory-training-refresh-validation-20261110/.godot/mono/temp/bin/Debug/FragmentNative.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.31
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+System.IO.InvalidDataException: source_ui_png_missing:res://assets/ui/source/UI_Item_d6c2b728b1.png
+   at Jianxia2.Client.UI.SourcePrefabView.Texture(String path) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/SourcePrefabView.cs:line 121
+   at Jianxia2.Client.UI.SourcePrefabView.AddVisual(Control parent, JsonElement e) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/SourcePrefabView.cs:line 140
+   at Jianxia2.Client.UI.SourcePrefabView.<Load>g__Attach|37_0(String id) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/SourcePrefabView.cs:line 72
+   at Jianxia2.Client.UI.SourcePrefabView.Load(String form, String suppliedJson) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/SourcePrefabView.cs:line 74
+   at Jianxia2.Client.UI.SourcePrefabView.CreateCore(Node parent, String form, String json, Boolean exclusiveTextureLifetime) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/SourcePrefabView.Construction.cs:line 21
+   at Jianxia2.Client.UI.SourcePrefabView.Create(Node parent, String form, Boolean exclusiveTextureLifetime) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/SourcePrefabView.cs:line 28
+   at Jianxia2.Client.UI.NewConfiguredSourceInventoryView.Configure(NewConfiguredInventoryReadClientState state, Func`1 current, Action request, Action close) in /workspace/scratch/82170c2f696a/inventory-training-refresh-validation-20261110/View.cs.txt:line 66
+   at Probe._Ready() in /workspace/scratch/82170c2f696a/inventory-training-refresh-validation-20261110/Probe.cs:line 21

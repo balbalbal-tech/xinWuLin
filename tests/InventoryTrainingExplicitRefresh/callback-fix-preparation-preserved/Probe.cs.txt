@@ -1,0 +1,47 @@
+using Godot;
+using System.Collections.Immutable;
+using Jianxia2.Shared;
+using Jianxia2.Shared.ConfiguredWorld;
+using Jianxia2.Client.Business;
+using Jianxia2.Client.Business.Inventory;
+using Jianxia2.Client.UI;
+public partial class Probe:Node
+{
+ int checks;void Check(bool b,string s){if(!b)throw new Exception(s);GD.Print("PASS "+(++checks)+" "+s);}static string H(char c)=>new(c,64);
+ static IEnumerable<Node> Nodes(Node n){yield return n;foreach(var c in n.GetChildren())foreach(var x in Nodes(c))yield return x;}
+ async Task Frames(){for(int i=0;i<4;i++)await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);}
+ async Task Click(Control b){var at=b.GetGlobalRect().GetCenter();Input.ParseInputEvent(new InputEventMouseMotion{Position=at,GlobalPosition=at});Input.ParseInputEvent(new InputEventMouseButton{Position=at,GlobalPosition=at,ButtonIndex=MouseButton.Left,Pressed=true});await Frames();Input.ParseInputEvent(new InputEventMouseButton{Position=at,GlobalPosition=at,ButtonIndex=MouseButton.Left,Pressed=false});await Frames();}
+ public override async void _Ready(){try{
+ GetTree().Root.Size=new(960,540);GetTree().Root.ContentScaleSize=Vector2I.Zero;
+ var conn=new ReadConnectionSpy();var owner=new NewInventoryClientOwner(conn,1,1,new("refresh-owner",1,25,1,1));var context=new NewTrainingEquipmentClientContext(conn,1,1,new("refresh-owner",1,25,1,1,1));
+ var inventory=new NewConfiguredInventoryReadClientState();inventory.Activate(owner,NewConfiguredInventoryRead.Mode);var equipment=new NewTrainingEquipmentClientState();equipment.Authenticate(context,NewTrainingEquipmentProtocol.PolicySha256);
+ NewTrainingEquipmentSnapshot Gear()=>new(context.Owner,14,NewTrainingEquipmentProtocol.StorageProfile,NewTrainingEquipmentProtocol.PolicySha256,1,H('b'),H('c'),NewTrainingEquipmentProtocol.RawKey,1009,1,true,false,H('d'),H('e'),NewTrainingEquipmentProtocol.DamagePolicySha256,25,25,25);
+ var open=equipment.Open(context)!;equipment.Receive(new(1,NewTrainingEquipmentProtocol.Mode,open.RequestId,true,"state",Gear()),context);equipment.Close(context,false);
+ var view=new NewConfiguredSourceInventoryView();AddChild(view);var bridge=new NewConfiguredWorldMain(equipment,inventory,view,conn){InventoryOwner=owner,TrainingEquipmentContext=context};
+ view.Configure(inventory,()=>bridge.InventoryOwner,bridge.Invoke,()=>{});int trainingOpens=0;view.ConfigureTraining(()=>true,()=>equipment.OutcomeUnknown||equipment.Faulted||equipment.MutationPending?null:equipment.Display(context),()=>trainingOpens++,()=>equipment.OutcomeUnknown);view.ConfigureTrainingReadRefresh(bridge.Block,bridge.Invoke);view.Open();
+ var ingress=new NewKillTaskInboundLease(conn,1,1);
+ NewInventoryReadReply[] Pages(NewInventoryReadRequest q){var rows=Enumerable.Range(0,65).Select(i=>new NewInventoryReadRow(i==0?NewTrainingEquipmentProtocol.RawKey:"unknown-"+i,1)).OrderBy(x=>x.RawKey,StringComparer.Ordinal).ToImmutableArray();var scope=new NewInventoryReadScope("refresh-owner",1,25,1,1,q.RequestId,H('a'),NewConfiguredInventoryRead.InventorySha256(rows));return Enumerable.Range(0,2).Select(i=>new NewInventoryReadReply(1,NewConfiguredInventoryRead.Mode,q.RequestId,q.Owner,"Page","ok",scope,new(65,i,2,rows.Skip(i*64).Take(64).ToImmutableArray()))).ToArray();}
+ void Receive(NewInventoryReadReply r,NewKillTaskInboundLease? lease=null)=>bridge.Receive(lease??ingress,new Packet(NewConfiguredInventoryRead.Reply,NewConfiguredInventoryRead.EncodeReply(r)));
+ Check(bridge.Block()=="","settled read gate open");bridge.Invoke();bridge.Invoke();Check(bridge.InventoryRequests==1&&inventory.Loading,"double invocation issues one inventory read");var pages=Pages(bridge.LastInventoryRequest!);
+ bridge.Receive(ingress,new Packet(1,Array.Empty<byte>()));Check(bridge.OtherReplies==1&&bridge.TrainingRequests==0,"unrelated reply routed without training read");
+ Receive(pages[0]);Check(inventory.Loading&&bridge.TrainingRequests==0,"valid partial does not issue background");Receive(pages[1],new(new object(),1,1));Check(inventory.Loading&&bridge.TrainingRequests==0,"old transport completion ignored");
+ Receive(pages[1]);Check(inventory.Status=="Confirmed"&&bridge.TrainingRequests==1,"valid complete issues one background");Receive(pages[1]);Receive(pages[0]);Check(bridge.TrainingRequests==1,"ignored duplicate complete and partial issue no background");
+ Check(bridge.Block().Contains("尚未结束"),"pending training read blocks explicit refresh");bridge.Invoke();Check(bridge.InventoryRequests==1,"pending gate rejects explicit callback");equipment.Receive(new(1,NewTrainingEquipmentProtocol.Mode,bridge.LastTrainingRequest!.RequestId,true,"state",Gear()),context);await Frames();
+ var query=(LineEdit)view.FindChild("ReadonlyInventorySearch",true,false);query.Text="1009";query.EmitSignal(LineEdit.SignalName.TextChanged,query.Text);await Frames();
+ var row=Nodes(view).OfType<Button>().Single(b=>b.Name=="ReadonlyItemDetails0");await Click(row);Check(view.DetailOpen,"pointer opens current item detail");var tip=Nodes(view).OfType<SourcePrefabView>().Single(x=>x.SourcePath=="Assets/Resources/ItemTips.prefab");var action=tip.At<Button>("$pitchPoint/$btnGrid?/template")!;
+ Check(!action.Disabled&&tip.Component<Label>("$name")!.Text=="重新读取背包与训练登记","missing root clearly switches detail action to read");Check(action.IsVisibleInTree()&&GetViewport().GetVisibleRect().Encloses(action.GetGlobalRect()),"refresh action inside narrow viewport");
+ var description=Nodes(tip).Single(n=>n.Name=="ReadonlyItemDetailText").GetChildren().OfType<Label>().Single();Check(description.Text.Contains("跨请求不保证")&&!description.Text.Contains("服务端确认攻击输入："),"sequential non-atomic boundary with no stale numbers");
+ await Click(action);Check(!view.DetailOpen&&query.Text=="1009"&&bridge.InventoryRequests==2,"pointer refresh retires detail preserves filter starts one read");action.EmitSignal(Button.SignalName.Pressed);Check(bridge.InventoryRequests==2&&trainingOpens==0,"retired action cannot resend or open equipment");
+ pages=Pages(bridge.LastInventoryRequest!);Receive(pages[0]);Receive(pages[1]);var currentGear=Gear() with{StoreRevision=pages[0].Scope!.StoreRevision,AggregateSha256=pages[0].Scope!.AggregateSha256,InventorySha256=pages[0].Scope!.InventorySha256};equipment.Receive(new(1,NewTrainingEquipmentProtocol.Mode,bridge.LastTrainingRequest!.RequestId,true,"state",currentGear),context);await Frames();
+ row=Nodes(view).OfType<Button>().Single(b=>b.Name=="ReadonlyItemDetails0");await Click(row);tip=Nodes(view).OfType<SourcePrefabView>().Single(x=>x.SourcePath=="Assets/Resources/ItemTips.prefab");action=tip.At<Button>("$pitchPoint/$btnGrid?/template")!;
+ Check(tip.Component<Label>("$name")!.Text=="NEW 装备页"&&!action.Disabled,"same-root existing training detail entry retained");action.EmitSignal(Button.SignalName.Pressed);Check(trainingOpens==1,"same-root action opens existing training entry only");
+ view.CloseTop();await Frames();var training=(Button)view.FindChild("ReadonlyInventoryTrainingEquipment",true,false);Check(training.IsVisibleInTree(),"bag training entry remains reachable");
+ var faultState=new NewTrainingEquipmentClientState();faultState.Authenticate(context,NewTrainingEquipmentProtocol.PolicySha256);var fq=faultState.Open(context)!;try{faultState.Receive(new(1,NewTrainingEquipmentProtocol.Mode,fq.RequestId,true,"state",Gear() with{BaseDamage=-1}),context);}catch(System.IO.InvalidDataException){}
+ var faultBridge=new NewConfiguredWorldMain(faultState,inventory,view,conn){InventoryOwner=owner,TrainingEquipmentContext=context};Check(faultState.Faulted&&faultBridge.Block().Contains("异常"),"actual fault disables refresh");faultBridge.Invoke();Check(faultBridge.InventoryRequests==0&&faultState.Faulted,"fault callback cannot read or clear fault");
+ bridge.InventoryOwner=owner with{Transport=new object()};Check(bridge.Block().Contains("身份"),"changed owner rejected by actual Main gate");bridge.Invoke();Check(bridge.InventoryRequests==2,"changed owner issues no read");bridge.InventoryOwner=owner;
+ // A real unknown outcome still cannot be cleared by the new read callback.
+ open=equipment.Open(context)!;equipment.Receive(new(1,NewTrainingEquipmentProtocol.Mode,open.RequestId,true,"state",currentGear),context);var prepare=equipment.Prepare(context,NewTrainingEquipmentAction.Equip,false,0)!;equipment.TransportFailed(prepare.RequestId);Check(equipment.OutcomeUnknown&&bridge.Block().Contains("结果未知"),"actual unknown disables refresh");bridge.Invoke();Check(bridge.InventoryRequests==2&&equipment.OutcomeUnknown,"unknown explicit callback neither reads nor clears lock");
+ view.Render();await Frames();row=Nodes(view).OfType<Button>().Single(b=>b.Name=="ReadonlyItemDetails0");await Click(row);tip=Nodes(view).OfType<SourcePrefabView>().Single(x=>x.SourcePath=="Assets/Resources/ItemTips.prefab");Check(tip.At<Button>("$pitchPoint/$btnGrid?/template")!.Disabled,"unknown missing-root detail action disabled");
+ view.QueueFree();await Frames();GD.Print("TRAINING_EXPLICIT_REFRESH PASS "+checks);GetTree().Quit(0);
+ }catch(Exception e){GD.PrintErr(e);GetTree().Quit(1);}}
+}

@@ -145,6 +145,12 @@ public partial class NewConfiguredSourceInventoryView
    {
     var actual=current();var shown=state.Display(actual);
     if(!IsVisibleInTree()||TrainingOutcomeBlocked||!state.IsOpen||own!=detailGeneration||detail is null||!detail.IsVisibleInTree()||actual is null||detailOwner is null||!SameIconOwner(detailOwner,actual)||page!=detailPage||!ReferenceEquals(shown,detailSnapshot)||!ReferenceEquals(shown,snapshot)||!trainingEnabled()||!NewTrainingEquipmentInventoryEntry.CanOpen(state.Status,shown,key))return;
+    if(NewTrainingInventoryRootReadout.Join(state.Status,shown,trainingSnapshot(),key,TrainingOutcomeBlocked,false,false) is null&&trainingReadRefresh is not null)
+    {
+     if(trainingReadBlock().Length!=0)return;
+     // Retire this exact detail generation before the callback; old signals cannot replay it.
+     CloseDetail();trainingReadRefresh();return;
+    }
     trainingOpen?.Invoke();
    };
   }
@@ -165,6 +171,15 @@ public partial class NewConfiguredSourceInventoryView
   // Main's supplier withholds snapshots while unknown/faulted/mutation-pending.
   var read=currentDetail?NewTrainingInventoryRootReadout.Join(state.Status,bag,trainingSnapshot(),detailReadKey,TrainingOutcomeBlocked,false,false):null;
   string value=detailDescriptionBase+"\n"+(read?.Text??"NEW 训练登记尚未与该库存根核验；暂不显示装备及攻击输入数值。");
+  if(read is null&&trainingReadRefresh is not null)
+  {
+   string blocked=trainingReadBlock();
+   value+="\n手动返回当前背包并顺序读取背包、训练登记；跨请求不保证同一存档根，不会自动重试。"+(blocked.Length==0?"":"\n"+blocked);
+   if(detail.At<Button>("$pitchPoint/$btnGrid?/template") is{} action)
+   {detail.SetText("$name","重新读取背包与训练登记");action.Disabled=TrainingOutcomeBlocked||blocked.Length!=0;action.TooltipText="顺序只读，不保证跨请求原子；保留筛选，不操作物品。";}
+  }
+  else if(detail.At<Button>("$pitchPoint/$btnGrid?/template") is{} normal)
+  {detail.SetText("$name","NEW 装备页");normal.Disabled=TrainingOutcomeBlocked;}
   if(text.Text!=value)SourcePrefabView.SetSourceText(text,value);
  }
  private void ReleaseDetailIcon()

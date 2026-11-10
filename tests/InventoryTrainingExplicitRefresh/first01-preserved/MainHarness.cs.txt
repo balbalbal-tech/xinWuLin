@@ -1,0 +1,49 @@
+using Jianxia2.Shared;
+using Jianxia2.Shared.ConfiguredWorld;
+using Jianxia2.Client.Business.Inventory;
+using Jianxia2.Client.UI;
+namespace Jianxia2.Client.Business;
+// Explicit peripheral spies; methods appended below are exact candidate/production text.
+public record NewKillTaskInboundLease(object Transport,long LocalGeneration,long ReceiveGeneration);
+public sealed class ReadConnectionSpy { public bool Connected=true;public long ReceiveGeneration=1; public (bool CanDrain,long Generation) CaptureReceiveLease()=>(true,ReceiveGeneration);public bool IsReceiveGeneration(long n)=>n==ReceiveGeneration; }
+public partial class NewConfiguredWorldMain
+{
+ readonly NewTrainingEquipmentClientState trainingEquipment;readonly NewConfiguredInventoryReadClientState inventoryState;readonly NewConfiguredSourceInventoryView inventoryView;
+ public NewInventoryClientOwner? InventoryOwner;public NewTrainingEquipmentClientContext? TrainingEquipmentContext;public ReadConnectionSpy connection;
+ bool InventoryOpen=>inventoryState.IsOpen;bool trainingEquipmentAuthenticated=true,trainingEquipmentNegotiated=true,inventoryNegotiated=true;sealed record Options(bool InventoryReadEnabled);Options? options=new(true);
+ public int InventoryRequests,TrainingRequests,OtherReplies;public NewInventoryReadRequest? LastInventoryRequest;public NewTrainingEquipmentRequest? LastTrainingRequest;
+ public NewConfiguredWorldMain(NewTrainingEquipmentClientState t,NewConfiguredInventoryReadClientState i,NewConfiguredSourceInventoryView v,ReadConnectionSpy conn){trainingEquipment=t;inventoryState=i;inventoryView=v;connection=conn;}
+ public string Block()=>TrainingInventoryReadBlock();public void Invoke()=>RefreshTrainingInventoryExplicit();public void Receive(NewKillTaskInboundLease l,Packet p)=>ReceiveInventoryOrOther(l,p);
+ Task RefreshInventoryRequest(){var q=inventoryState.Refresh(InventoryOwner);if(q is not null){LastInventoryRequest=q;InventoryRequests++;}return Task.CompletedTask;}
+ void SendTrainingEquipment(NewTrainingEquipmentRequest r){LastTrainingRequest=r;TrainingRequests++;}
+ void ReceiveKillTaskOrOrdinary(NewKillTaskInboundLease l,Packet p){OtherReplies++;}
+ private string TrainingInventoryReadBlock()
+ {
+  if(!InventoryOpen||InventoryOwner is not{} owner||TrainingEquipmentContext is not{} c||!trainingEquipmentAuthenticated||!trainingEquipmentNegotiated)return "当前角色读取入口未就绪";
+  if(!ReferenceEquals(owner.Transport,c.Transport)||owner.LocalGeneration!=c.LocalGeneration||owner.ReceiveGeneration!=c.ReceiveGeneration||owner.Source.CharacterId!=c.Owner.CharacterId||owner.Source.ConnectionGeneration!=c.Owner.Connection||owner.Source.MapId!=c.Owner.Map||owner.Source.MapEpoch!=c.Owner.Epoch||owner.Source.WorldRevision!=c.Owner.WorldRevision)return "角色身份已变化";
+  if(trainingEquipment.OutcomeUnknown)return "结果未知，请重新连接核对；不会重试操作";
+  if(trainingEquipment.Faulted)return "训练状态异常，请重新连接核对";
+  if(trainingEquipment.Pending||trainingEquipment.MutationPending||inventoryState.Loading)return "读取或操作尚未结束，请等待结果";
+  if(trainingEquipment.IsOpen)return "请先关闭训练装备页";
+  return "";
+ }
+ private void RefreshTrainingInventoryExplicit()
+ {
+  if(TrainingInventoryReadBlock().Length!=0)return;
+  _=RefreshInventoryRequest(); // Existing admitted Confirmed callback may issue one ReadBackground.
+ }
+ private void ReceiveInventoryOrOther(NewKillTaskInboundLease captured,Packet packet)
+ {
+  if(packet.Opcode!=NewConfiguredInventoryRead.Reply){ReceiveKillTaskOrOrdinary(captured,packet);return;}
+  if(!inventoryNegotiated||options?.InventoryReadEnabled!=true)throw new InvalidDataException("inventory_reply_not_negotiated");
+  // Authentication of the actual captured reader precedes any body decode.
+  var current=InventoryOwner;var lease=connection.CaptureReceiveLease();
+  try{if(inventoryState.Receive(new(captured.Transport,captured.LocalGeneration,captured.ReceiveGeneration),current,connection.Connected&&lease.CanDrain&&connection.IsReceiveGeneration(captured.ReceiveGeneration),packet.Payload))RequestTrainingInventoryRead();}
+  finally{inventoryView?.Render();}
+ }
+ private void RequestTrainingInventoryRead()
+ {
+  if(!InventoryOpen||inventoryState.Status!="Confirmed"||TrainingEquipmentContext is not{} c||!trainingEquipmentAuthenticated)return;
+  if(trainingEquipment.ReadBackground(c) is{} request)SendTrainingEquipment(request);
+ }
+}
