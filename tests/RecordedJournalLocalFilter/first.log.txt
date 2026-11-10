@@ -1,0 +1,73 @@
+ALL_TRACKER_INPUT_PINS_OK; fault-injection JSON isolated regular copy; no source authority changes
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/main-integration-validation-20261109/recorded-journal-local-filter-20261110/JournalFilterHarness.csproj (in 274 ms).
+  JournalFilterHarness -> /workspace/scratch/82170c2f696a/main-integration-validation-20261109/recorded-journal-local-filter-20261110/.godot/mono/temp/bin/Debug/JournalFilterHarness.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.13
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1: actual source type in fixture: NewConfiguredWorldMain
+PASS 2: actual source type in fixture: NewRecordedQuestJournalClientState
+PASS 3: actual source type in fixture: NewRecordedQuestJournalView
+PASS 4: actual source type in fixture: NewRecordedQuestJournalPresentation
+PASS 5: actual source type in fixture: NewRecordedQuestJournalSelection
+PASS 6: loaded PE identity JournalFilterHarness
+PASS 7: complete PDB identity JournalFilterHarness
+PASS 8: normalized PDB checksum JournalFilterHarness
+PASS 9: actual compiled source NewRecordedQuestJournalView.cs
+PASS 10: actual compiled source NewRecordedQuestJournalPresentation.cs
+PASS 11: actual compiled source NewRecordedQuestJournalSelection.cs
+PASS 12: actual compiled source NewRecordedQuestJournalClientState.cs
+PASS 13: actual compiled source New_ConfiguredWorldMain.TaskJournalRefresh.cs
+PASS 14: actual compiled source JournalFilterHarness.cs
+PASS 15: loaded PE identity Jianxia2.Shared
+PASS 16: fixed dependency SHA
+PASS 17: complete PDB identity Jianxia2.Shared
+PASS 18: normalized PDB checksum Jianxia2.Shared
+PASS 19: fixture admitted readonly flight reaches actual Refresh and native view
+PASS 20: real Refresh before deadline preserves existing loading policy
+PASS 21: actual Refresh timeout invokes real Close and retires view/state
+PASS 22: real Main notice distinguishes timeout
+PASS 23: timeout notice preserves close/reopen and uncertainty with original code
+PASS 24: actual Close cancels navigation once and timeout does not request
+PASS 25: repeated closed Refresh neither retries nor clears status
+PASS 26: explicit fixture reopen creates new flight, not Refresh auto-retry
+PASS 27: late failure cannot close new request
+PASS 28: actual Refresh failed flight closes using unchanged real method
+PASS 29: send failure gets neutral unconfirmed visible notice
+PASS 30: failure notice sends no automatic request
+PASS 31: real codec and state admit negative response
+PASS 32: negative observation closes without inferred empty or retry
+PASS 33: real codec and state admit confirmed empty snapshot
+PASS 34: actual Main Confirmed falls through to real View.Present without close
+PASS 35: only confirmed empty reaches actual journal empty display
+PASS 36: moved real Close(false) retains navigation cancellation option
+PASS 37: owner retirement still takes existing early retire path without fabricated notice/retry
+PASS 38: pending first read disables local filter and starts all
+PASS 39: disabled pending filter callback has no effect or request
+PASS 40: real codec/state admits filter snapshot 9
+PASS 41: default all contains every confirmed category
+PASS 42: filter has real visible viewport geometry
+PASS 43: completed row can be explicitly selected before filtering
+PASS 44: physical filter hides only confirmed Completed, retains unknown and pending-submit
+PASS 45: hidden selected record falls back to current sorted visible selection
+PASS 46: retired old row callback cannot select hidden task or issue request
+PASS 47: local filter does not mutate owner snapshot or trigger cancellation
+PASS 48: keyboard confirmation uses same local filter without network
+PASS 49: pending refresh clears stale rows and disables existing filter
+PASS 50: pending callback cannot change saved filter or duplicate read
+PASS 51: real codec/state admits filter snapshot 10
+PASS 52: all-completed filtered result is not falsely reported as empty server records
+PASS 53: filtered empty cannot navigate or request
+PASS 54: physical switch restores completed records from same confirmed snapshot
+PASS 55: close/reopen resets local reading filter
+PASS 56: retired old filter cannot affect reopened owner
+PASS 57: real codec/state admits filter snapshot 11
+PASS 58: reopened all mode displays verified completion normally
+PASS 59: expired owner filter callback cannot issue request
+PASS 60: real owner retirement still closes filtered view
+PASS TOTAL 60: actual owner notice plus local native journal filter; synthetic owner, no Main/network acceptance

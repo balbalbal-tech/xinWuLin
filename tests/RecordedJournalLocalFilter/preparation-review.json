@@ -1,0 +1,15 @@
+{
+  "scope": "only view local confirmed category filter; main notice production unchanged",
+  "semantics": "hide exactly Category Completed; unknown retained; no eligibility inference",
+  "default": "all; retire/reopen resets",
+  "stale_callbacks": "rowRevision retires rebuilt row callbacks; view generation retires filter callbacks",
+  "resources": "reuse fixed original files through existing symlinks; one isolated159881B JSON copy",
+  "runtime_started": false,
+  "limits": {
+    "prep": 393216,
+    "runtime": 50331648,
+    "seconds": 120,
+    "group": 1024,
+    "process": 768
+  }
+}
