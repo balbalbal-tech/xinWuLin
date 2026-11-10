@@ -1,0 +1,56 @@
+--- a/client/UI/ConfiguredWorldMapView.cs
++++ b/client/UI/ConfiguredWorldMapView.cs
+@@ -457,7 +457,7 @@
+         // All-configuration default remains NEW; the explicit curated mode restores only a verified map25 subset.
+         var npcSearch = Ui.Input("筛选实体名称或出生点ID"); _npcSearch = npcSearch;
+         npcSearch.Name = "WorldMapEntitySearch"; npcSearch.MaxLength = 64; npcSearch.Text = _npcQuery;
+-        npcSearch.TooltipText = "NEW：仅筛当前图配置列表，按名称或出生点ID匹配；#123 精确匹配出生点编号；不改变底图标记、传送入口或动作权限。";
++        npcSearch.TooltipText = "NEW：仅筛当前图配置列表，按名称或出生点ID匹配；#123 精确匹配出生点编号；Enter 仅定位唯一匹配的静态配置点；不移动、交互或传送。筛选不改变底图标记或动作权限。";
+         Container npcSearchRow;
+         if(CompactLayout){npcSearchRow=new VBoxContainer();_content.AddChild(npcSearchRow);}
+         else npcSearchRow=Ui.Row(_content);
+@@ -476,7 +476,7 @@
+         npcKind.Select((int)_npcKind); npcSearchRow.AddChild(npcKind);
+         var npcResults = new VBoxContainer { Name = "WorldMapEntityResults", SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill };
+         _content.AddChild(npcResults);
+-        void FillNpcResults()
++        void FillNpcResults(bool locateUnique = false)
+         {
+             if (!Current(generation)) return;
+             // Retire old indices before removal. Never interpret an old ItemClicked
+@@ -510,6 +510,18 @@
+             }
+             var npcNotice = Ui.Wrap(curated?$"原版精选来源子集：仅泉州已核验的 {WorldMapCuratedNpc.SourceCandidateCount} 个候选；左右键仅定位，不移动。并非完整原版目录。":"NEW：右键仅定位底图配置点，不表示活体位置。左键本图NPC可走近；跨图只读，怪物不自动攻击。", 15, Ui.Muted);
+             npcNotice.Name = "WorldMapNpcActionNotice"; npcResults.AddChild(npcNotice);
++            if(locateUnique)
++            {
++                if(string.IsNullOrWhiteSpace(_npcQuery)||filtered.Count!=1)
++                    npcNotice.Text="请输入可唯一匹配的配置查询后按 Enter；零项或多项不会猜测定位，不移动或传送。";
++                else
++                {
++                    bool located=LocateEntityPoint(filtered[0],generation,rowsGeneration);
++                    npcNotice.Text=located?DescribeEntityPointPreview(filtered[0]):"当前底图、配置点或布局不可定位；没有移动、交互或传送。";
++                    if(located&&_content?.GetParent() is ScrollContainer details&&_detailImageScroll is{} imageScroll)
++                        details.EnsureControlVisible(imageScroll);
++                }
++            }
+             // NEW explicit read-only chooser: selecting here never uses the NPC left-click path.
+             var pointPicker = new OptionButton { Name="WorldMapEntityPointPicker", FitToLongestItem=false, ClipText=true,
+                 SizeFlagsHorizontal=SizeFlags.ExpandFill, Disabled=visibleNpcs.Length==0,
+@@ -567,8 +579,15 @@
+         npcSearch.FocusExited += () => QueuePendingResize(generation);
+         npcSearch.TextChanged += text =>
+         {
+-            if (!Current(generation)) return;
++            // Native TextChanged can arrive after TextSubmitted; the same already-applied
++            // text must not erase explicit location. Never apply a stale notification.
++            if (!Current(generation)||text!=npcSearch.Text||text==_npcQuery) return;
+             _npcQuery = text; _npcPage = 0; FillNpcResults();
++        };
++        npcSearch.TextSubmitted += text =>
++        {
++            if(!Current(generation)||text!=npcSearch.Text)return;
++            _npcQuery=text;_npcPage=0;FillNpcResults(locateUnique:true);
+         };
+         var npcReset = Ui.Button("重置筛选", () =>
+         {
