@@ -1,0 +1,11 @@
+# NEW B opens default readonly bag:18 passed
+
+Actual guarded corrected/fixture-fixed01 session51535 passed18 assertions,exit0/4.51s; peak group321036KiB/process173060KiB,0buildwarnings/errors,no runtimeWARNING/ERROR,no guard limit.28pins match,25successful artifacts inclPE/PDB preserved; cumulative target+prep1,970,176B at preservation, under8MiB. Original60s512group384process/disk/sharedlock unchanged; lock released.
+
+Scope: actual helper and actual new Main partial handler compiled with explicit fixture fields/OpenInventory spy. Five required C# identities (2production+3fixtures). Real Godot B goes through the handler; text and otherGUI focus yield; released/echo/modified/wrong inputs, menu/unavailableHUD/missingowner yield. Already-open bag stays open without reread; no direct request type or equipment operation is added. This is NOT fullMain, actual OpenInventory network/Store or complete client acceptance.
+
+Main79 was only an immutable static input, not compiled. During work an independent SourcePoint hunk made formalMaind393; no formal rollback occurred. The28pin retry names exact preserved79bytes, not refreshedd393. New d393+B proof is publication-stage static composition only: removing the single handler call restores d393byteexact, not a claim d393was runtime-tested. Apply only the call hunk, preserve unrelated Main changes.
+
+History retained: initial128KiB preparation exceeded by4KiB and stopped before runtime; user approved160KiB. Owner wrapper corrected to propagate nonzero exit and lock-internal uniqueness while preserving prior versions. First01 then failed compilation because fixture Ready hid Node.Ready; zero assertions,exit1. User approved only EntryReady fixture rename and references. Original failure and wholeMain79 retained; production candidate unchanged across correction. No automatic rerun and no budget bypass/deletion.
+
+Default behavior is NEW plain B opens-only, Esc/query behavior unchanged. Optional schema15/16 separate bag classes keep their B toggle; they are not mounted in the current defaultMain route. No claim that manually mixing profiles is supported. Existing InventoryOwner includes OrdinaryPlayerLifeAllowsAction; B does not create death access or bypass server capability. Explicit ready-owner spy tests do not validate every original gate internally.
