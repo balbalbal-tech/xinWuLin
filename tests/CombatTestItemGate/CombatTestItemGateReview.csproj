@@ -11,6 +11,8 @@
     <Compile Include="Program.cs" />
     <Compile Include="InventoryBoundaryChecks.cs" />
     <Compile Include="EquipmentShapeChecks.cs" />
+    <Compile Include="BagEquipmentQuantityChecks.cs" />
+    <Compile Include="../../client/Business/CombatTestFillEmptyGate.cs" Link="Production/CombatTestFillEmptyGate.cs" />
     <None Include="../../server-business/Online/CombatTestItems/Resources/catalog.json" Link="catalog.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

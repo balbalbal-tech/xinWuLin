@@ -42,4 +42,5 @@ Check(!CombatTestItemGate.TryIntent(full,1,1,"unequip",1000,out _,out _),"full_b
 Console.WriteLine("COMBAT_TEST_ITEM_GATE PASS "+checks);
 int additional=InventoryBoundaryChecks.Run();
 int shapes=EquipmentShapeChecks.Run();
-Console.WriteLine("COMBAT_TEST_ITEM_REVIEW PASS "+(checks+additional+shapes));
+int bagQuantities=BagEquipmentQuantityChecks.Run();
+Console.WriteLine("COMBAT_TEST_ITEM_REVIEW PASS "+(checks+additional+shapes+bagQuantities));

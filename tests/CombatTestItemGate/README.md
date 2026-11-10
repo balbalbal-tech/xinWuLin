@@ -128,3 +128,38 @@ not rebuilt, and this is not a full repository-layout project rebuild. The stage
 wrapper uses explicit local paths and is evidence, not a portable clean-checkout
 launcher. No Host, Godot, transport, save, native UI, rendering or original binary
 was executed. Earlier acceptance files retain their historical revision scope.
+
+
+## Follow-up candidate: bag equipment cannot be a stack
+
+Status: combined focused source revision PASS, 3551 main + 121 FillEmpty assertions.
+The earlier 317-assertion run applies to its recorded worn-shape-only gate, not
+this additional rule. Historical 861536df7 contained a missing bag-side invariant:
+genre-0 equipment quantity must be one even while still in a bag cell. The current
+minimal integration adds just that invariant while retaining the newer worn-item
+checks and refusal text. No whole historical file or commit was applied.
+
+BagEquipmentQuantityChecks links actual ItemGate and the current FillEmpty gate.
+It passed 3234 additional assertions: 64 cells × 5 allowed slots × quantities
+2/int.MaxValue, verifying whole-snapshot rejection, no equip / bulk fill / unrelated
+potion action, exact resync refusal and immutability. Positive controls preserve
+single equipment even with declared MaximumStack=99, level/server restrictions,
+and valid potion stack quantities 1/2/99. The combined main counter is 3551,
+plus the unchanged separate 121 FillEmpty assertions; all 3672 passed in the new
+run, without relabeling the earlier worn-only or FillEmpty-only evidence. No Host, save, original binary or native drag is involved.
+
+
+The combined first run completed in 5.80 seconds with both compilations reporting
+zero warnings/errors, peak group RSS 312800 KiB and peak process RSS 163224 KiB.
+Exit was 0 with no bounded failure; final artifacts were 8925184 bytes. The
+original guard, runtime lock and disk thresholds were unchanged, with 90s /
+768MiB group / 512MiB process / 10MiB total-output limits. Minimum disk free was
+10519859200 bytes. Current Gate SHA256 is
+18650ed2d16b0c7a83e258c751e9653dd9c6079c6cd1f9e7e843e63ff3eb8871.
+
+`evidence/bag-quantity-20261109/` contains the new transcript, reports, two focused
+wrappers and exact input/assembly hashes. All prepared inputs were checked before
+execution and remained unchanged afterward. Both projects reused the same pinned
+existing Shared DLL; no full Shared/Client/Host rebuild occurred. Explicit local
+paths document the actual run and are not a portable clean-checkout launcher.
+The old 317-assertion and old 121-assertion evidence remains byte-for-byte intact.

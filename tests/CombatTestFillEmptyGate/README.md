@@ -38,3 +38,15 @@ and 4317184 bytes final artifacts. Minimum disk free was 2420891648 bytes.
 No Host, network, save, Godot scene, original executable, renderer or native click
 was exercised. No previous failed or resource-limited test was retried for this
 new target. Source catalog and server policy were not changed.
+
+
+## Later combined gate verification, 2026-11-09
+
+The original evidence above retains its earlier worn-only ItemGate input hash.
+After the separate bag-quantity rule, the exact same 121 FillEmpty assertions
+were rerun against Gate SHA256 18650ed2d16b0c7a83e258c751e9653dd9c6079c6cd1f9e7e843e63ff3eb8871
+and passed. The new combined run also passed 3551 ItemGate checks (3672 total),
+with zero warnings/errors. New evidence is separately retained at
+`../CombatTestItemGate/evidence/bag-quantity-20261109/`; no old evidence was rewritten.
+This remains pure component validation with a pinned reused Shared DLL, not Host,
+persistence, network, native UI or full Client validation.
