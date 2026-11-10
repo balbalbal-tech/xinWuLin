@@ -1,0 +1,22 @@
+{
+  "status": "FAILED_FIXED01_STOP_NO_RETRY",
+  "compiled_sources": 20,
+  "identity_checks": 309,
+  "business_checks": 3,
+  "failure": "ordinary_character_directory_existing_durable_parent_required",
+  "new_roots_created": 0,
+  "cumulative_roots": 1,
+  "guard": {
+    "exit": 134,
+    "bounded_failure": null,
+    "elapsed_seconds": 7.28,
+    "peak_group_rss_kib": 394392,
+    "peak_process_rss_kib": 372772,
+    "command": [
+      "bash",
+      "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/CurrentChaseObservedOwner/fixed01/run.sh"
+    ]
+  },
+  "old254_new13_first91_all_match": true,
+  "lock_reacquired_released": true
+}

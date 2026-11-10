@@ -1,0 +1,743 @@
+{
+  "status": "proposal only no Git operations",
+  "production_count": 0,
+  "evidence_count": 121,
+  "total_publication_paths_including_manifest": 122,
+  "publication_paths": [
+    "tests/CurrentChaseObservedOwner/FIRST-DIAGNOSIS.json",
+    "tests/CurrentChaseObservedOwner/FIRST-RESULT.json",
+    "tests/CurrentChaseObservedOwner/LegacyAliases.cs",
+    "tests/CurrentChaseObservedOwner/NuGet.Config",
+    "tests/CurrentChaseObservedOwner/OwnerCombo.csproj",
+    "tests/CurrentChaseObservedOwner/PLAN.json",
+    "tests/CurrentChaseObservedOwner/Probe.cs",
+    "tests/CurrentChaseObservedOwner/Program.cs",
+    "tests/CurrentChaseObservedOwner/RESULT.md",
+    "tests/CurrentChaseObservedOwner/SourceIdentity.cs",
+    "tests/CurrentChaseObservedOwner/compiled-sources.json",
+    "tests/CurrentChaseObservedOwner/first-preserved-files-sha256.json",
+    "tests/CurrentChaseObservedOwner/first-source-manifest.json",
+    "tests/CurrentChaseObservedOwner/first-source-snapshot/00-New_ConfiguredManualLevelWorldSave.cs",
+    "tests/CurrentChaseObservedOwner/first-source-snapshot/01-NewOrdinaryCharacterDirectory.cs",
+    "tests/CurrentChaseObservedOwner/first-source-snapshot/02-NewOrdinaryCharacterSelectionAuthorization.cs",
+    "tests/CurrentChaseObservedOwner/first-source-snapshot/03-NewOrdinaryCharacterWorldRootFactory.cs",
+    "tests/CurrentChaseObservedOwner/first-source-snapshot/04-MultiPartEquipmentSessionFactory.cs",
+    "tests/CurrentChaseObservedOwner/first-source-snapshot/05-MultiPartEquipmentService.cs",
+    "tests/CurrentChaseObservedOwner/first-source-snapshot/06-CombinedProfileSessionIdentity.cs",
+    "tests/CurrentChaseObservedOwner/first-source-snapshot/07-RebindExecutionSessionIdentity.cs",
+    "tests/CurrentChaseObservedOwner/first-source-snapshot/08-New_ConfiguredManualLevelCombatSession.OrdinaryPose.cs",
+    "tests/CurrentChaseObservedOwner/first-source-snapshot/09-New_ConfiguredManualLevelCombatSession.Proximity.cs",
+    "tests/CurrentChaseObservedOwner/first-source-snapshot/10-New_ConfiguredManualLevelCombatSession.Warning.cs",
+    "tests/CurrentChaseObservedOwner/first-source-snapshot/11-New_ConfiguredManualLevelCombatSession.cs",
+    "tests/CurrentChaseObservedOwner/first-source-snapshot/12-New_ConfiguredOrdinaryReturnRoute.cs",
+    "tests/CurrentChaseObservedOwner/first-source-snapshot/13-New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+    "tests/CurrentChaseObservedOwner/first-source-snapshot/14-New_ConfiguredObservedPreparedStrikeRoute.cs",
+    "tests/CurrentChaseObservedOwner/first-source-snapshot/15-New_ConfiguredOrdinaryChaseRoute.cs",
+    "tests/CurrentChaseObservedOwner/first-source-snapshot/16-Program.cs",
+    "tests/CurrentChaseObservedOwner/first-source-snapshot/17-Probe.cs",
+    "tests/CurrentChaseObservedOwner/first-source-snapshot/18-SourceIdentity.cs",
+    "tests/CurrentChaseObservedOwner/first-source-snapshot/19-LegacyAliases.cs",
+    "tests/CurrentChaseObservedOwner/first.disk.json",
+    "tests/CurrentChaseObservedOwner/first.log",
+    "tests/CurrentChaseObservedOwner/first.log.result.json",
+    "tests/CurrentChaseObservedOwner/first.started",
+    "tests/CurrentChaseObservedOwner/fixed01/FIXED01-PLAN.json",
+    "tests/CurrentChaseObservedOwner/fixed01/OwnerComboFixed01.csproj",
+    "tests/CurrentChaseObservedOwner/fixed01/Probe.cs",
+    "tests/CurrentChaseObservedOwner/fixed01/Probe.diff",
+    "tests/CurrentChaseObservedOwner/fixed01/Program.cs",
+    "tests/CurrentChaseObservedOwner/fixed01/RESULT.json",
+    "tests/CurrentChaseObservedOwner/fixed01/SourceIdentity.cs",
+    "tests/CurrentChaseObservedOwner/fixed01/compiled-sources.json",
+    "tests/CurrentChaseObservedOwner/fixed01/delta-pins.json",
+    "tests/CurrentChaseObservedOwner/fixed01/fixed01.disk.json",
+    "tests/CurrentChaseObservedOwner/fixed01/fixed01.log",
+    "tests/CurrentChaseObservedOwner/fixed01/fixed01.log.result.json",
+    "tests/CurrentChaseObservedOwner/fixed01/fixed01.started",
+    "tests/CurrentChaseObservedOwner/fixed01/host.identity.json",
+    "tests/CurrentChaseObservedOwner/fixed01/owner_run.py",
+    "tests/CurrentChaseObservedOwner/fixed01/preserved-all-sha256.json",
+    "tests/CurrentChaseObservedOwner/fixed01/run.sh",
+    "tests/CurrentChaseObservedOwner/fixed01/source-manifest.json",
+    "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/00-New_ConfiguredManualLevelWorldSave.cs",
+    "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/01-NewOrdinaryCharacterDirectory.cs",
+    "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/02-NewOrdinaryCharacterSelectionAuthorization.cs",
+    "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/03-NewOrdinaryCharacterWorldRootFactory.cs",
+    "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/04-MultiPartEquipmentSessionFactory.cs",
+    "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/05-MultiPartEquipmentService.cs",
+    "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/06-CombinedProfileSessionIdentity.cs",
+    "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/07-RebindExecutionSessionIdentity.cs",
+    "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/08-New_ConfiguredManualLevelCombatSession.OrdinaryPose.cs",
+    "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/09-New_ConfiguredManualLevelCombatSession.Proximity.cs",
+    "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/10-New_ConfiguredManualLevelCombatSession.Warning.cs",
+    "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/11-New_ConfiguredManualLevelCombatSession.cs",
+    "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/12-New_ConfiguredOrdinaryReturnRoute.cs",
+    "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/13-New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+    "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/14-New_ConfiguredObservedPreparedStrikeRoute.cs",
+    "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/15-New_ConfiguredOrdinaryChaseRoute.cs",
+    "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/16-Program.cs",
+    "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/17-Probe.cs",
+    "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/18-SourceIdentity.cs",
+    "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/19-LegacyAliases.cs",
+    "tests/CurrentChaseObservedOwner/fixed01/verify_fixed.py",
+    "tests/CurrentChaseObservedOwner/fixed02/FIXED02-PLAN.json",
+    "tests/CurrentChaseObservedOwner/fixed02/OwnerComboFixed02.csproj",
+    "tests/CurrentChaseObservedOwner/fixed02/Probe.cs",
+    "tests/CurrentChaseObservedOwner/fixed02/Probe.diff",
+    "tests/CurrentChaseObservedOwner/fixed02/RESULT.json",
+    "tests/CurrentChaseObservedOwner/fixed02/SourceIdentity.cs",
+    "tests/CurrentChaseObservedOwner/fixed02/compiled-sources.json",
+    "tests/CurrentChaseObservedOwner/fixed02/delta-pins.json",
+    "tests/CurrentChaseObservedOwner/fixed02/fixed02.disk.json",
+    "tests/CurrentChaseObservedOwner/fixed02/fixed02.log",
+    "tests/CurrentChaseObservedOwner/fixed02/fixed02.log.result.json",
+    "tests/CurrentChaseObservedOwner/fixed02/fixed02.started",
+    "tests/CurrentChaseObservedOwner/fixed02/host.identity.json",
+    "tests/CurrentChaseObservedOwner/fixed02/owner_run.py",
+    "tests/CurrentChaseObservedOwner/fixed02/preserved-all-sha256.json",
+    "tests/CurrentChaseObservedOwner/fixed02/run.sh",
+    "tests/CurrentChaseObservedOwner/fixed02/source-manifest.json",
+    "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/00-New_ConfiguredManualLevelWorldSave.cs",
+    "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/01-NewOrdinaryCharacterDirectory.cs",
+    "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/02-NewOrdinaryCharacterSelectionAuthorization.cs",
+    "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/03-NewOrdinaryCharacterWorldRootFactory.cs",
+    "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/04-MultiPartEquipmentSessionFactory.cs",
+    "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/05-MultiPartEquipmentService.cs",
+    "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/06-CombinedProfileSessionIdentity.cs",
+    "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/07-RebindExecutionSessionIdentity.cs",
+    "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/08-New_ConfiguredManualLevelCombatSession.OrdinaryPose.cs",
+    "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/09-New_ConfiguredManualLevelCombatSession.Proximity.cs",
+    "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/10-New_ConfiguredManualLevelCombatSession.Warning.cs",
+    "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/11-New_ConfiguredManualLevelCombatSession.cs",
+    "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/12-New_ConfiguredOrdinaryReturnRoute.cs",
+    "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/13-New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+    "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/14-New_ConfiguredObservedPreparedStrikeRoute.cs",
+    "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/15-New_ConfiguredOrdinaryChaseRoute.cs",
+    "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/16-Program.cs",
+    "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/17-Probe.cs",
+    "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/18-SourceIdentity.cs",
+    "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/19-LegacyAliases.cs",
+    "tests/CurrentChaseObservedOwner/fixed02/verify_fixed.py",
+    "tests/CurrentChaseObservedOwner/host.identity.json",
+    "tests/CurrentChaseObservedOwner/input-pins.json",
+    "tests/CurrentChaseObservedOwner/legacy-type-sources.json",
+    "tests/CurrentChaseObservedOwner/owner_run.py",
+    "tests/CurrentChaseObservedOwner/reference-map.json",
+    "tests/CurrentChaseObservedOwner/run.sh",
+    "tests/CurrentChaseObservedOwner/verify_inputs.py",
+    "tests/ObservedPreparedStage2Publication/current-chase54-testonly-whitelist.json"
+  ],
+  "publication_control_paths": [
+    "tests/ObservedPreparedStage2Publication/current-chase54-testonly-whitelist.json"
+  ],
+  "evidence": [
+    {
+      "path": "tests/CurrentChaseObservedOwner/FIRST-DIAGNOSIS.json",
+      "bytes": 2085,
+      "sha256": "325037b42230c45c7f151989478f3c1986e99373b7f8de7d00223e970867bb63"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/FIRST-RESULT.json",
+      "bytes": 578,
+      "sha256": "7536d54af5a8796a8849815d22af3ea5b8931f271a2cf19a6692fb159edf9273"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/LegacyAliases.cs",
+      "bytes": 7690,
+      "sha256": "363372ea5e8365c9c7cf3be04a834f2206ee38e08501dbc002ce3bb59ff9bd17"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/NuGet.Config",
+      "bytes": 74,
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/OwnerCombo.csproj",
+      "bytes": 27657,
+      "sha256": "99230f7f08486e30916967d085d4cdc494c14864a65d30ff95ba58f27985d636"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/PLAN.json",
+      "bytes": 1423,
+      "sha256": "84aeb7add6881ade6548df711916c6f0e0ca96261dec8acbcb63245cc2fcb251"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/Probe.cs",
+      "bytes": 11284,
+      "sha256": "d9988017f3a5d50efecc197a2a9067ca6b6f1e3d4839cef5b67c8a9313c1a88b"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/Program.cs",
+      "bytes": 470,
+      "sha256": "d84929899c7425bb5e29800d9f15ff7ab688aca3b3208ad023997097ba03ca23"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/RESULT.md",
+      "bytes": 2534,
+      "sha256": "267b6f8e22edf75263579cd587ee0e2c9bda5e242ce35b59aea6fdef7b66bd36"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/SourceIdentity.cs",
+      "bytes": 5882,
+      "sha256": "8f79991c54596f0040c09e6947eea3864561d712462e97db13aa4a6a4a42124d"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/compiled-sources.json",
+      "bytes": 2753,
+      "sha256": "fe59c8093133139ab6feca1528b613118e6370fc48805310b2b416f37ada920b"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/first-preserved-files-sha256.json",
+      "bytes": 11505,
+      "sha256": "0e38bd061e16d33c083a02b1b29fe0cfd1c464f172a3ea6336077e609112d341"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/first-source-manifest.json",
+      "bytes": 6112,
+      "sha256": "6bd6bed2e11dad9fecf2e75100486b653b34a4f53d21cb5d86f1d559616f3ce3"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/first-source-snapshot/00-New_ConfiguredManualLevelWorldSave.cs",
+      "bytes": 28574,
+      "sha256": "1ecf651b32c1b4647a7f72bd76235cc76114b7aa4e3d821dc969f01abe2560c8"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/first-source-snapshot/01-NewOrdinaryCharacterDirectory.cs",
+      "bytes": 18120,
+      "sha256": "cc91b810eeee34dc0e547dbe998d4658d14cbe98c9d46fc7285b0c055e1ce2c4"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/first-source-snapshot/02-NewOrdinaryCharacterSelectionAuthorization.cs",
+      "bytes": 2390,
+      "sha256": "62f39d32fdbbe97ef9ffe90cd047173997a125f3944eef2e7fdf6694f3da66ff"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/first-source-snapshot/03-NewOrdinaryCharacterWorldRootFactory.cs",
+      "bytes": 5660,
+      "sha256": "0c565ce3a6a089d9718dcbcdae0138406cf88aa5d47733a08cbe733b3a189297"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/first-source-snapshot/04-MultiPartEquipmentSessionFactory.cs",
+      "bytes": 2858,
+      "sha256": "0b2c330677521c2bc5898c8e60ae6d0189fa732a1d7e6de13c23793a610c80d3"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/first-source-snapshot/05-MultiPartEquipmentService.cs",
+      "bytes": 6807,
+      "sha256": "1f5b5ae5488910823d4eb8a2746d76d5739b5e4e61deeec895ca0b183da021ca"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/first-source-snapshot/06-CombinedProfileSessionIdentity.cs",
+      "bytes": 832,
+      "sha256": "76b6c992cfb3cb2d30025a9efbd01f423bf6df4ccb1d1546e04748577d64377c"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/first-source-snapshot/07-RebindExecutionSessionIdentity.cs",
+      "bytes": 848,
+      "sha256": "f691a395975f8248e3a394d201a3ef95aa8d04c5ee91883256f6e295196a8466"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/first-source-snapshot/08-New_ConfiguredManualLevelCombatSession.OrdinaryPose.cs",
+      "bytes": 5685,
+      "sha256": "7bcf7c53dcca87a85db268d6e8b5f6976f755c3d388010fb3683fa75b45285af"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/first-source-snapshot/09-New_ConfiguredManualLevelCombatSession.Proximity.cs",
+      "bytes": 7452,
+      "sha256": "65f94d737249d761f6fb20d55bf9d41312a3600dd25d8fc34244089e75d31701"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/first-source-snapshot/10-New_ConfiguredManualLevelCombatSession.Warning.cs",
+      "bytes": 3832,
+      "sha256": "2eb01500b1bddfc31988bab9021a43629dd368c6ff16c5153f75ef28df7b2b2c"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/first-source-snapshot/11-New_ConfiguredManualLevelCombatSession.cs",
+      "bytes": 17195,
+      "sha256": "c6f9ecd3a432bc39cfe1970c17989f6711849337a05226be9f49c5840f955bf1"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/first-source-snapshot/12-New_ConfiguredOrdinaryReturnRoute.cs",
+      "bytes": 3513,
+      "sha256": "b063823003e2dc558a9473e235490e44db77cc9a06bd749ba25974883fe41dab"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/first-source-snapshot/13-New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+      "bytes": 26253,
+      "sha256": "8d4aee7bf7589120cc66dc12a3d319c8601db8d410ba811d57ec7d74eb99cc73"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/first-source-snapshot/14-New_ConfiguredObservedPreparedStrikeRoute.cs",
+      "bytes": 4808,
+      "sha256": "ae0cf8b45d9efe874a1ed1b15ddce0e082c3eb21b9e607d634997acfa1518cea"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/first-source-snapshot/15-New_ConfiguredOrdinaryChaseRoute.cs",
+      "bytes": 4582,
+      "sha256": "a1a638296ab50841c12c05afd098ce9b17e5fd6f77747a49ec863d88f71c1e15"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/first-source-snapshot/16-Program.cs",
+      "bytes": 470,
+      "sha256": "d84929899c7425bb5e29800d9f15ff7ab688aca3b3208ad023997097ba03ca23"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/first-source-snapshot/17-Probe.cs",
+      "bytes": 11284,
+      "sha256": "d9988017f3a5d50efecc197a2a9067ca6b6f1e3d4839cef5b67c8a9313c1a88b"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/first-source-snapshot/18-SourceIdentity.cs",
+      "bytes": 5882,
+      "sha256": "8f79991c54596f0040c09e6947eea3864561d712462e97db13aa4a6a4a42124d"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/first-source-snapshot/19-LegacyAliases.cs",
+      "bytes": 7690,
+      "sha256": "363372ea5e8365c9c7cf3be04a834f2206ee38e08501dbc002ce3bb59ff9bd17"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/first.disk.json",
+      "bytes": 1036,
+      "sha256": "39f9ec55efdb66e3a85eedaed263096b0f758e7c2e756664d7deed7e5b294f71"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/first.log",
+      "bytes": 80621,
+      "sha256": "c8eb86d455d9c2d1b2fadffed91e926d4161be6a6f09ed6b7e3ef44b1f82e42a"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/first.log.result.json",
+      "bytes": 276,
+      "sha256": "6786871437c96c4d21cca301346b92940a16da459bda5ac27bccfe15e615c07c"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/first.started",
+      "bytes": 583,
+      "sha256": "7a614bd91a506a587c05e82a468159ef218782de95b94fabc3d32e2fed4f3766"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/FIXED01-PLAN.json",
+      "bytes": 1413,
+      "sha256": "65310da0cc16e612614882cdd9ae3fe7f9392fa9613cdbcee02f6159cf8f037b"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/OwnerComboFixed01.csproj",
+      "bytes": 27681,
+      "sha256": "37c20d4f81699f576ac00586046dc38b72a8dce34f4cd2217c1d163a4604252d"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/Probe.cs",
+      "bytes": 12238,
+      "sha256": "08a93997756a6b0d8f55c8229676d045c749e2dcfacfc78fa50730590d5cadfd"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/Probe.diff",
+      "bytes": 7513,
+      "sha256": "7dbe3e18b385385abce4759672c3ae8e38884144fcbe84b621cd2eca13555e23"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/Program.cs",
+      "bytes": 470,
+      "sha256": "d84929899c7425bb5e29800d9f15ff7ab688aca3b3208ad023997097ba03ca23"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/RESULT.json",
+      "bytes": 647,
+      "sha256": "493b02ce61ec3c8decba46bfef776f62d20daf94f98e1b4ad00fa295a2b63017"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/SourceIdentity.cs",
+      "bytes": 6057,
+      "sha256": "0e80924aef3f9bf59b75a22664805b347c3515cc556d3bf2b0f4561acbb09294"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/compiled-sources.json",
+      "bytes": 2777,
+      "sha256": "5edfd6f22c51c19bec0937759ad5c030aef325f4e3e463367f1ef2b76ae3bc2b"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/delta-pins.json",
+      "bytes": 2475,
+      "sha256": "0bc93c6668c2bb8fe6efd1566e278b597dfa8455aa0593eb60f4d5531c0e5da8"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/fixed01.disk.json",
+      "bytes": 1054,
+      "sha256": "5d85f31dabbee19581dd6c94a5ad33d1f2446fd67a25d3b94dabfcf8cc6c4e01"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/fixed01.log",
+      "bytes": 81109,
+      "sha256": "a0a57fb9440ec80a9b15cc152b16bf65bb57ea306944029c243df16934910e65"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/fixed01.log.result.json",
+      "bytes": 284,
+      "sha256": "37ea25ca341f51e7b89c6b32d77b6c1d69ba74f4e9f672da2809d927ccf523b7"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/fixed01.started",
+      "bytes": 601,
+      "sha256": "0818fe12914469b9cbe183f6b5d2c8bbb2d7614793073ee3f9acbcfbf8b33c8c"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/host.identity.json",
+      "bytes": 54322,
+      "sha256": "6b694588e482bf4c0a9639551d121d1a86916a4b70586fcfc757cb07744056fa"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/owner_run.py",
+      "bytes": 4008,
+      "sha256": "8c2b428e668b31e5da143b7e973489c19361c64c07d5d68e79be28fa33ad2160"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/preserved-all-sha256.json",
+      "bytes": 20752,
+      "sha256": "950d380dbe237c1364bf218244c90b604b46fd42a34fe6ec594c41d5028dda54"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/run.sh",
+      "bytes": 2372,
+      "sha256": "aee44f7fa9206964c039d4a9b818926f10803f965f421d90e705b0697c180281"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/source-manifest.json",
+      "bytes": 6016,
+      "sha256": "f4a82f2bbc57f5b24f7c4f492e058df4858368bce91977a15c58696fd44ff1de"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/00-New_ConfiguredManualLevelWorldSave.cs",
+      "bytes": 28574,
+      "sha256": "1ecf651b32c1b4647a7f72bd76235cc76114b7aa4e3d821dc969f01abe2560c8"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/01-NewOrdinaryCharacterDirectory.cs",
+      "bytes": 18120,
+      "sha256": "cc91b810eeee34dc0e547dbe998d4658d14cbe98c9d46fc7285b0c055e1ce2c4"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/02-NewOrdinaryCharacterSelectionAuthorization.cs",
+      "bytes": 2390,
+      "sha256": "62f39d32fdbbe97ef9ffe90cd047173997a125f3944eef2e7fdf6694f3da66ff"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/03-NewOrdinaryCharacterWorldRootFactory.cs",
+      "bytes": 5660,
+      "sha256": "0c565ce3a6a089d9718dcbcdae0138406cf88aa5d47733a08cbe733b3a189297"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/04-MultiPartEquipmentSessionFactory.cs",
+      "bytes": 2858,
+      "sha256": "0b2c330677521c2bc5898c8e60ae6d0189fa732a1d7e6de13c23793a610c80d3"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/05-MultiPartEquipmentService.cs",
+      "bytes": 6807,
+      "sha256": "1f5b5ae5488910823d4eb8a2746d76d5739b5e4e61deeec895ca0b183da021ca"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/06-CombinedProfileSessionIdentity.cs",
+      "bytes": 832,
+      "sha256": "76b6c992cfb3cb2d30025a9efbd01f423bf6df4ccb1d1546e04748577d64377c"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/07-RebindExecutionSessionIdentity.cs",
+      "bytes": 848,
+      "sha256": "f691a395975f8248e3a394d201a3ef95aa8d04c5ee91883256f6e295196a8466"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/08-New_ConfiguredManualLevelCombatSession.OrdinaryPose.cs",
+      "bytes": 5685,
+      "sha256": "7bcf7c53dcca87a85db268d6e8b5f6976f755c3d388010fb3683fa75b45285af"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/09-New_ConfiguredManualLevelCombatSession.Proximity.cs",
+      "bytes": 7452,
+      "sha256": "65f94d737249d761f6fb20d55bf9d41312a3600dd25d8fc34244089e75d31701"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/10-New_ConfiguredManualLevelCombatSession.Warning.cs",
+      "bytes": 3832,
+      "sha256": "2eb01500b1bddfc31988bab9021a43629dd368c6ff16c5153f75ef28df7b2b2c"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/11-New_ConfiguredManualLevelCombatSession.cs",
+      "bytes": 17195,
+      "sha256": "c6f9ecd3a432bc39cfe1970c17989f6711849337a05226be9f49c5840f955bf1"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/12-New_ConfiguredOrdinaryReturnRoute.cs",
+      "bytes": 3513,
+      "sha256": "b063823003e2dc558a9473e235490e44db77cc9a06bd749ba25974883fe41dab"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/13-New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+      "bytes": 26253,
+      "sha256": "8d4aee7bf7589120cc66dc12a3d319c8601db8d410ba811d57ec7d74eb99cc73"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/14-New_ConfiguredObservedPreparedStrikeRoute.cs",
+      "bytes": 4808,
+      "sha256": "ae0cf8b45d9efe874a1ed1b15ddce0e082c3eb21b9e607d634997acfa1518cea"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/15-New_ConfiguredOrdinaryChaseRoute.cs",
+      "bytes": 4582,
+      "sha256": "a1a638296ab50841c12c05afd098ce9b17e5fd6f77747a49ec863d88f71c1e15"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/16-Program.cs",
+      "bytes": 470,
+      "sha256": "d84929899c7425bb5e29800d9f15ff7ab688aca3b3208ad023997097ba03ca23"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/17-Probe.cs",
+      "bytes": 12238,
+      "sha256": "08a93997756a6b0d8f55c8229676d045c749e2dcfacfc78fa50730590d5cadfd"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/18-SourceIdentity.cs",
+      "bytes": 6057,
+      "sha256": "0e80924aef3f9bf59b75a22664805b347c3515cc556d3bf2b0f4561acbb09294"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/source-snapshot/19-LegacyAliases.cs",
+      "bytes": 7690,
+      "sha256": "363372ea5e8365c9c7cf3be04a834f2206ee38e08501dbc002ce3bb59ff9bd17"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed01/verify_fixed.py",
+      "bytes": 470,
+      "sha256": "518bb62e78139d8258ed05d205fdd820c50dbe2f4cfd2281dc1ac7d578bfcdda"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/FIXED02-PLAN.json",
+      "bytes": 931,
+      "sha256": "634f03088497e2e8a2121d6dd7ee0684be90e36aca2e5569495dd1ee46dc21e8"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/OwnerComboFixed02.csproj",
+      "bytes": 27681,
+      "sha256": "955a682c8fc3198f695117259ac62e2baf3a2f073c31044f4553a5d47abb1466"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/Probe.cs",
+      "bytes": 12246,
+      "sha256": "fb21f293b5bfe47aec4699935be1bfbae2796808cc2cf78f115e8f81385eb151"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/Probe.diff",
+      "bytes": 3182,
+      "sha256": "5e1af67459f5df39e52d1ecbe386ba8648b39998061968c0a4b570352fc6e0f1"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/RESULT.json",
+      "bytes": 6975,
+      "sha256": "a4cd98b80f9f310f7cd8b8452c664bdab7ce647b39c435d6aa955e8b3723ce71"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/SourceIdentity.cs",
+      "bytes": 6057,
+      "sha256": "191988de299e1351da83acc22a429d17cb6c9c40292582091c4c693914289ec5"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/compiled-sources.json",
+      "bytes": 2777,
+      "sha256": "e140f27a11f5c3f1887e623bbc942af06e1f079358ca36ff52cae118bee413e1"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/delta-pins.json",
+      "bytes": 2478,
+      "sha256": "428f8edbadd2d4bc7b12e18fb60cfb1fe05d8a4af9f95f6ddafd77111a76dcb4"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/fixed02.disk.json",
+      "bytes": 1053,
+      "sha256": "ee172e4d73f382f12ddfb8452e644b3b5444f4a265253c79372ad43dd75361d0"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/fixed02.log",
+      "bytes": 82745,
+      "sha256": "a8b6dd3536305d09933629d952e520528c5d7969e06d27a1981d171dc4bd2869"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/fixed02.log.result.json",
+      "bytes": 283,
+      "sha256": "1a55c5b956768251fb318f60cd58d7e74c6370dfa3fe8c907f8b587baac6a973"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/fixed02.started",
+      "bytes": 601,
+      "sha256": "e4aee690dd3489d1a57b7bb3a7e911a98352c683ee770c5e5ec20ae11a408e06"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/host.identity.json",
+      "bytes": 54322,
+      "sha256": "0db3c1554e32cabfdf7fbd0ff5bb02316093a3f81764caabc6180c6172d8878a"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/owner_run.py",
+      "bytes": 4008,
+      "sha256": "7f5aab14ced08b52b549072f5388ae10a793de8cb10ac40f967e9586c764436e"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/preserved-all-sha256.json",
+      "bytes": 44070,
+      "sha256": "fc295680b88dc6b01fb240c0cf0ceb688d5c360c945f54f7f388624443c734b6"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/run.sh",
+      "bytes": 2372,
+      "sha256": "82b32bd76895c23911585df849b90eeb34451eab5fa5d2df9cdc30a466b1ba3b"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/source-manifest.json",
+      "bytes": 6016,
+      "sha256": "dbd95ca8bddda19f9906d3c8a658325f312957548fdad40beb697d85c1458686"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/00-New_ConfiguredManualLevelWorldSave.cs",
+      "bytes": 28574,
+      "sha256": "1ecf651b32c1b4647a7f72bd76235cc76114b7aa4e3d821dc969f01abe2560c8"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/01-NewOrdinaryCharacterDirectory.cs",
+      "bytes": 18120,
+      "sha256": "cc91b810eeee34dc0e547dbe998d4658d14cbe98c9d46fc7285b0c055e1ce2c4"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/02-NewOrdinaryCharacterSelectionAuthorization.cs",
+      "bytes": 2390,
+      "sha256": "62f39d32fdbbe97ef9ffe90cd047173997a125f3944eef2e7fdf6694f3da66ff"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/03-NewOrdinaryCharacterWorldRootFactory.cs",
+      "bytes": 5660,
+      "sha256": "0c565ce3a6a089d9718dcbcdae0138406cf88aa5d47733a08cbe733b3a189297"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/04-MultiPartEquipmentSessionFactory.cs",
+      "bytes": 2858,
+      "sha256": "0b2c330677521c2bc5898c8e60ae6d0189fa732a1d7e6de13c23793a610c80d3"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/05-MultiPartEquipmentService.cs",
+      "bytes": 6807,
+      "sha256": "1f5b5ae5488910823d4eb8a2746d76d5739b5e4e61deeec895ca0b183da021ca"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/06-CombinedProfileSessionIdentity.cs",
+      "bytes": 832,
+      "sha256": "76b6c992cfb3cb2d30025a9efbd01f423bf6df4ccb1d1546e04748577d64377c"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/07-RebindExecutionSessionIdentity.cs",
+      "bytes": 848,
+      "sha256": "f691a395975f8248e3a394d201a3ef95aa8d04c5ee91883256f6e295196a8466"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/08-New_ConfiguredManualLevelCombatSession.OrdinaryPose.cs",
+      "bytes": 5685,
+      "sha256": "7bcf7c53dcca87a85db268d6e8b5f6976f755c3d388010fb3683fa75b45285af"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/09-New_ConfiguredManualLevelCombatSession.Proximity.cs",
+      "bytes": 7452,
+      "sha256": "65f94d737249d761f6fb20d55bf9d41312a3600dd25d8fc34244089e75d31701"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/10-New_ConfiguredManualLevelCombatSession.Warning.cs",
+      "bytes": 3832,
+      "sha256": "2eb01500b1bddfc31988bab9021a43629dd368c6ff16c5153f75ef28df7b2b2c"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/11-New_ConfiguredManualLevelCombatSession.cs",
+      "bytes": 17195,
+      "sha256": "c6f9ecd3a432bc39cfe1970c17989f6711849337a05226be9f49c5840f955bf1"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/12-New_ConfiguredOrdinaryReturnRoute.cs",
+      "bytes": 3513,
+      "sha256": "b063823003e2dc558a9473e235490e44db77cc9a06bd749ba25974883fe41dab"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/13-New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+      "bytes": 26253,
+      "sha256": "8d4aee7bf7589120cc66dc12a3d319c8601db8d410ba811d57ec7d74eb99cc73"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/14-New_ConfiguredObservedPreparedStrikeRoute.cs",
+      "bytes": 4808,
+      "sha256": "ae0cf8b45d9efe874a1ed1b15ddce0e082c3eb21b9e607d634997acfa1518cea"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/15-New_ConfiguredOrdinaryChaseRoute.cs",
+      "bytes": 4582,
+      "sha256": "a1a638296ab50841c12c05afd098ce9b17e5fd6f77747a49ec863d88f71c1e15"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/16-Program.cs",
+      "bytes": 470,
+      "sha256": "d84929899c7425bb5e29800d9f15ff7ab688aca3b3208ad023997097ba03ca23"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/17-Probe.cs",
+      "bytes": 12246,
+      "sha256": "fb21f293b5bfe47aec4699935be1bfbae2796808cc2cf78f115e8f81385eb151"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/18-SourceIdentity.cs",
+      "bytes": 6057,
+      "sha256": "191988de299e1351da83acc22a429d17cb6c9c40292582091c4c693914289ec5"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/source-snapshot/19-LegacyAliases.cs",
+      "bytes": 7690,
+      "sha256": "363372ea5e8365c9c7cf3be04a834f2206ee38e08501dbc002ce3bb59ff9bd17"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/fixed02/verify_fixed.py",
+      "bytes": 590,
+      "sha256": "c9a26829eeff6a300b3827e2f3282f0be021fc4cc6fe26a3766a6413821ee746"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/host.identity.json",
+      "bytes": 54252,
+      "sha256": "1894357fa2462f45a50b695d8d90e32d709562abe200acc6b02707da83b1a783"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/input-pins.json",
+      "bytes": 53982,
+      "sha256": "d79debb0decf58102849c779a20d77ca30a518e251f80befce6858eae30606fd"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/legacy-type-sources.json",
+      "bytes": 5948,
+      "sha256": "74f14149657b16b4953ca095cd4a7883c8178094556f700b782d93c58b8e6e03"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/owner_run.py",
+      "bytes": 3755,
+      "sha256": "c088ddc3ffd3dbde9744af5a18013c71ce10aebd8a346b9b852f29261879c4ad"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/reference-map.json",
+      "bytes": 15871,
+      "sha256": "d0d0af07eca841def8abefddc5667e6763d97d4f81d3b6f6611ba0b1ff6abdc8"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/run.sh",
+      "bytes": 2327,
+      "sha256": "8ac4648eee672c44f5c15fb23c506aa432c194908037231162dab7e34d7e6d11"
+    },
+    {
+      "path": "tests/CurrentChaseObservedOwner/verify_inputs.py",
+      "bytes": 302,
+      "sha256": "93539e7ff63f4418749f77282e2a5c011f9f623992940e8a0d610c1fa312e0c8"
+    }
+  ],
+  "result": "fixed02 54business+309identity passed20source; first7then acquisition assumption failed, fixed01 3then missing parent failed; all preserved",
+  "boundaries": "CurrentChase local +15Owner,34legacy aliases with3old helper differences. This is NOT new CurrentHelper25-source target or Host5/Client8/fullHost/TCP. All private roots/PE/PDB/cache excluded.",
+  "self_hash_note": "Exact manifest hash in separate private receipt, avoids self-hash recursion."
+}

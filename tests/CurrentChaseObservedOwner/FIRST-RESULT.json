@@ -1,0 +1,21 @@
+{
+  "status": "FAILED_FIRST_NO_RETRY",
+  "compiled": 20,
+  "identity_checks": 309,
+  "business_checks": 7,
+  "failure": "real Pilot proximity acquired source",
+  "guard": {
+    "exit": 134,
+    "bounded_failure": null,
+    "elapsed_seconds": 8.02,
+    "peak_group_rss_kib": 499540,
+    "peak_process_rss_kib": 497548,
+    "command": [
+      "bash",
+      "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/CurrentChaseObservedOwner/run.sh"
+    ]
+  },
+  "input_pins_post_match": 254,
+  "watch_and_return_not_reached": true,
+  "lock_reacquired_released": true
+}

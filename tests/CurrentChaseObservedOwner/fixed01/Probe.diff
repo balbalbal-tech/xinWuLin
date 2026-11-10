@@ -1,0 +1,43 @@
+--- frozen-first/Probe.cs
++++ fixed01/Probe.cs
+@@ -21,29 +21,32 @@
+   population=NewConfiguredPopulationCatalog.Load(Path.Combine(config,"population.packed.v1.json"),true);startup=NewDefaultGenericQuestStartup.LoadGuides1206And1209(config,Path.Combine(config,"npc-readonly-source.v1.json.gz"));
+   Directory.CreateDirectory(Path.GetFullPath("tests/CurrentChaseObservedOwner/runtime"));
+   using(var f=new Fixture()){
+-   f.FindDirection();f.Move(4);f.Session.TickOrdinaryChase(0);Check(f.Chasing,"real Pilot proximity acquired source");using var route=Open(f);Prepare(f,route);var p=f.Position;var scope=f.Session.ObservedPreparedStrikeScope!;var old=f.Pose;var root=f.Save.Aggregate.Read();int hp=f.Target.Hp;
++   f.FindDirection();f.Session.TickOrdinaryChase(0);Check(f.Chasing,"real Pilot proximity acquired source at home");f.Move(4);using var route=Open(f);Prepare(f,route);var p=f.Position;var scope=f.Session.ObservedPreparedStrikeScope!;var old=f.Pose;var root=f.Save.Aggregate.Read();int hp=f.Target.Hp;
+    var pages=f.Session.TickOrdinaryChase(200);Check(pages.Length>0&&f.Pose!=old&&f.Distance>0,"actual current Route chasing durable pose");Check(f.Save.Aggregate.Read().OrdinaryPoses!.PoseRevision>root.OrdinaryPoses!.PoseRevision&&f.Save.Aggregate.Read().AggregateSha256!=root.AggregateSha256,"chase root and pose revision actually changed");RejectWatch(f,p,scope,hp);
+   }
+   using(var f=new Fixture()){
+-   f.FindDirection();f.Move(4);f.Session.TickOrdinaryChase(0);Check(f.Chasing,"real return predecessor acquired");for(int i=1;i<=20;i++)f.Session.TickOrdinaryChase(i*200);Check(f.Distance>1&&f.Chasing,"bounded actual chase displaced retained source");f.Move(13);using var route=Open(f);Prepare(f,route);var p=f.Position;var scope=f.Session.ObservedPreparedStrikeScope!;double d=f.Distance;var pose=f.Pose;var root=f.Save.Aggregate.Read();int hp=f.Target.Hp;
++   f.FindDirection();f.Session.TickOrdinaryChase(0);Check(f.Chasing,"real return predecessor acquired at home");f.Move(4);for(int i=1;i<=20;i++)f.Session.TickOrdinaryChase(i*200);Check(f.Distance>1&&f.Chasing,"bounded actual chase displaced retained source");f.Move(13);using var route=Open(f);Prepare(f,route);var p=f.Position;var scope=f.Session.ObservedPreparedStrikeScope!;double d=f.Distance;var pose=f.Pose;var root=f.Save.Aggregate.Read();int hp=f.Target.Hp;
+    var pages=f.Session.TickOrdinaryChase(4200);Check(f.Returning&&!f.Chasing&&pages.Length>0,"real lifecycle Chasing to Return");Check(f.Pose!=pose&&f.Distance<d&&f.Distance>0,"real return moves toward home");Check(f.Save.Aggregate.Read().OrdinaryPoses!.PoseRevision>root.OrdinaryPoses!.PoseRevision&&f.Save.Aggregate.Read().AggregateSha256!=root.AggregateSha256,"return durable root/revision changed");RejectWatch(f,p,scope,hp);
+   }
+   using(var f=new Fixture()){
+-   f.Session.TickOrdinaryChase(0);Check(f.Chasing,"real stable source acquired");using var route=Open(f);Prepare(f,route);var pose=f.Pose;var root=f.Save.Aggregate.Read();Check(f.Session.TickOrdinaryChase(200).Length==0&&f.Pose==pose&&f.Save.Aggregate.Read().AggregateSha256==root.AggregateSha256,"no-change actual AI tick preserves target/root");f.Time.Now=300;var s=f.Session.AdvanceObservedPreparedStrike();Check(s?.Phase=="Committed"&&s.AttackResult?.Code=="Committed","stable target real ordinary commit");var after=f.Save.Aggregate.Read().AggregateSha256;Check(f.Session.AdvanceObservedPreparedStrike()==s&&f.Save.Aggregate.Read().AggregateSha256==after,"stable terminal only once");
+-  }
+-  using(var f=new Fixture()){
+-   f.FindDirection();using var route=Open(f);Prepare(f,route);f.Move(.2);f.Time.Now=300;var s=f.Session.AdvanceObservedPreparedStrike();Check(s?.Phase=="Cancelled"&&s.Code=="Cancelled:position","separate real position retirement not counted watch case");
++   f.FindDirection();using var route=Open(f);Prepare(f,route);f.Move(.2);f.Time.Now=300;var cancelled=f.Session.AdvanceObservedPreparedStrike();Check(cancelled?.Phase=="Cancelled"&&cancelled.Code=="Cancelled:position","separate seq1 real position retirement not counted watch case");
++   f.Move(0);f.Session.TickOrdinaryChase(0);Check(f.Chasing,"real stable source acquired after return to source position");Check(f.Target.Hp==100,"cancelled first preparation did not damage target");
++   var request=f.Request() with{PreparationSequence=2,Attack=f.Request().Attack with{RequestSequence=2}};
++   Check(route.Handle(NewConfiguredObservedPreparedStrikeRouteProtocol.Encode(new(1,NewConfiguredObservedPreparedStrikeProtocol.Mode,3,NewObservedPreparedStrikeOperation.Prepare,request,null))).Accepted,"normal fresh seq2 preparation after seq1 retirement, no reset");
++   var pose=f.Pose;var root=f.Save.Aggregate.Read();var position=f.Position;var scope=f.Session.ObservedPreparedStrikeScope;
++   Check(f.Session.TickOrdinaryChase(200).Length==0&&f.Pose==pose&&f.Save.Aggregate.Read().AggregateSha256==root.AggregateSha256,"no-change actual AI tick preserves target/root");Check(f.Position==position&&f.Session.ObservedPreparedStrikeScope==scope,"stable seq2 fixed position and scope");f.Time.Now=600;var state=f.Session.AdvanceObservedPreparedStrike();Check(state?.Phase=="Committed"&&state.AttackResult?.Code=="Committed"&&state.PreparationSequence==2&&state.AttackSequence==2,"stable target seq2 real ordinary commit");var after=f.Save.Aggregate.Read().AggregateSha256;Check(f.Session.AdvanceObservedPreparedStrike()==state&&f.Save.Aggregate.Read().AggregateSha256==after,"stable terminal only once");
+   }
+   Console.WriteLine($"PASS {checks} current Chase observed Owner lifecycle checks; legacy helpers, no fullHost/TCP/cache-branch claim");
+  }
+  sealed class Fixture:IDisposable
+  {
+-  internal readonly string Root=Path.GetFullPath("tests/CurrentChaseObservedOwner/runtime/directory"+(++serial));
++  internal readonly string Root=Path.GetFullPath("tests/CurrentChaseObservedOwner/runtime/fixed01/directory"+(++serial));
+   internal readonly NewOrdinaryCharacterDirectory DirectoryOwner;readonly INewCharacterRootSession game;readonly NewCharacterManagementLease management;readonly NewCharacterDirectoryListing listing;readonly NewCharacterDirectoryRow character;
+   internal readonly NewConfiguredManualLevelWorldSave Save;internal readonly NewConfiguredManualLevelCombatSession Session;internal readonly Clock Time=new();readonly object gate=new();readonly MemoryStream transport=new();internal NewConfiguredWorldPosition Position;readonly WorldCombatCore core;
+   internal Fixture(uint map=3)
+   {
+-   Check(serial<=4,"maximum four private roots");
++   Check(serial<=3,"fixed01 maximum three new roots");
++   Check(Directory.EnumerateDirectories(Path.GetFullPath("tests/CurrentChaseObservedOwner/runtime"),"characters",SearchOption.AllDirectories).Count()<4,"target cumulative maximum four roots before creation");
+    var registry=All31Registry.LoadFile(Path.Combine(config,"all31-monster-registry.v1.json"));target=registry.Monsters[100013604];Check(target.MapId==3&&target.PrototypeId==1183&&target.ModelId==4058&&catalog.Contains(3,target.X,target.Z),"exact map3 source witness");
+    var factory=new NewOrdinaryCharacterWorldRootFactory(catalog,25,Path.Combine(config,"quest1201-new-policy.v1.json"),Path.Combine(config,"all31-monster-registry.v1.json"),population.IdentitySha256,startup.NpcSource.IdentitySha256,startup,NewConfiguredOrdinaryProximityPolicy.Pilot);
+    string credential=Guid.NewGuid().ToString("N")+Guid.NewGuid().ToString("N"); // fresh isolated fixture only; never log/write plaintext

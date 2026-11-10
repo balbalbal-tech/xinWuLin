@@ -1,0 +1,26 @@
+--- frozen-fixed01/Probe.cs
++++ fixed02/Probe.cs
+@@ -19,7 +19,7 @@
+  {
+   catalog=NewConfiguredWorldCatalog.Load(Path.GetFullPath("config/configured-world/maps.NEW168-170.v1.json"),Path.GetFullPath("client/assets/maps"),NewConfiguredWorldNavigationUse.IsolatedMap168And170PointRoadTest,true);
+   population=NewConfiguredPopulationCatalog.Load(Path.Combine(config,"population.packed.v1.json"),true);startup=NewDefaultGenericQuestStartup.LoadGuides1206And1209(config,Path.Combine(config,"npc-readonly-source.v1.json.gz"));
+-  Directory.CreateDirectory(Path.GetFullPath("tests/CurrentChaseObservedOwner/runtime"));
++  Directory.CreateDirectory(Path.GetFullPath("tests/CurrentChaseObservedOwner/runtime/fixed02"));
+   using(var f=new Fixture()){
+    f.FindDirection();f.Session.TickOrdinaryChase(0);Check(f.Chasing,"real Pilot proximity acquired source at home");f.Move(4);using var route=Open(f);Prepare(f,route);var p=f.Position;var scope=f.Session.ObservedPreparedStrikeScope!;var old=f.Pose;var root=f.Save.Aggregate.Read();int hp=f.Target.Hp;
+    var pages=f.Session.TickOrdinaryChase(200);Check(pages.Length>0&&f.Pose!=old&&f.Distance>0,"actual current Route chasing durable pose");Check(f.Save.Aggregate.Read().OrdinaryPoses!.PoseRevision>root.OrdinaryPoses!.PoseRevision&&f.Save.Aggregate.Read().AggregateSha256!=root.AggregateSha256,"chase root and pose revision actually changed");RejectWatch(f,p,scope,hp);
+@@ -40,12 +40,12 @@
+  }
+  sealed class Fixture:IDisposable
+  {
+-  internal readonly string Root=Path.GetFullPath("tests/CurrentChaseObservedOwner/runtime/fixed01/directory"+(++serial));
++  internal readonly string Root=Path.GetFullPath("tests/CurrentChaseObservedOwner/runtime/fixed02/directory"+(++serial));
+   internal readonly NewOrdinaryCharacterDirectory DirectoryOwner;readonly INewCharacterRootSession game;readonly NewCharacterManagementLease management;readonly NewCharacterDirectoryListing listing;readonly NewCharacterDirectoryRow character;
+   internal readonly NewConfiguredManualLevelWorldSave Save;internal readonly NewConfiguredManualLevelCombatSession Session;internal readonly Clock Time=new();readonly object gate=new();readonly MemoryStream transport=new();internal NewConfiguredWorldPosition Position;readonly WorldCombatCore core;
+   internal Fixture(uint map=3)
+   {
+-   Check(serial<=3,"fixed01 maximum three new roots");
++   Check(serial<=3,"fixed02 maximum three new roots");
+    Check(Directory.EnumerateDirectories(Path.GetFullPath("tests/CurrentChaseObservedOwner/runtime"),"characters",SearchOption.AllDirectories).Count()<4,"target cumulative maximum four roots before creation");
+    var registry=All31Registry.LoadFile(Path.Combine(config,"all31-monster-registry.v1.json"));target=registry.Monsters[100013604];Check(target.MapId==3&&target.PrototypeId==1183&&target.ModelId==4058&&catalog.Contains(3,target.X,target.Z),"exact map3 source witness");
+    var factory=new NewOrdinaryCharacterWorldRootFactory(catalog,25,Path.Combine(config,"quest1201-new-policy.v1.json"),Path.Combine(config,"all31-monster-registry.v1.json"),population.IdentitySha256,startup.NpcSource.IdentitySha256,startup,NewConfiguredOrdinaryProximityPolicy.Pilot);

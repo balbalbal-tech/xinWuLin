@@ -1,0 +1,79 @@
+{
+  "status": "read-only hypothesis based on exact distance ordering; no surviving memory proves selected entity; no retry",
+  "facts": [
+    {
+      "storeRevision": 2,
+      "position": {
+        "mapId": 3,
+        "mapEpoch": 2,
+        "revision": 3,
+        "x": 56.24647934032346,
+        "y": 0,
+        "z": 18.231480074534463,
+        "point": {
+          "x": 56.24647934032346,
+          "y": 0,
+          "z": 18.231480074534463,
+          "isFinite": true
+        }
+      },
+      "nearest_geometry_only": [
+        {
+          "entity": 100013605,
+          "distance_squared": 2.8691668536793298
+        },
+        {
+          "entity": 100013606,
+          "distance_squared": 6.126549257804328
+        },
+        {
+          "entity": 100013604,
+          "distance_squared": 15.999999999999991
+        },
+        {
+          "entity": 100013614,
+          "distance_squared": 36.42162558223432
+        }
+      ],
+      "source_sha256": "ba3d68b93e14ca20fe3441a484c6dc6c0f91e5ecb3786d38736b97fe3ec72b54"
+    },
+    {
+      "storeRevision": 1,
+      "position": {
+        "mapId": 3,
+        "mapEpoch": 2,
+        "revision": 2,
+        "x": 52.92060089111328,
+        "y": 0,
+        "z": 16.009199142456055,
+        "point": {
+          "x": 52.92060089111328,
+          "y": 0,
+          "z": 16.009199142456055,
+          "isFinite": true
+        }
+      },
+      "nearest_geometry_only": [
+        {
+          "entity": 100013604,
+          "distance_squared": 0.0
+        },
+        {
+          "entity": 100013606,
+          "distance_squared": 11.672954241992556
+        },
+        {
+          "entity": 100013605,
+          "distance_squared": 20.30838118722386
+        },
+        {
+          "entity": 100013615,
+          "distance_squared": 38.017130687196186
+        }
+      ],
+      "source_sha256": "929aaf565c27801c11da8f2e7f81362ce9d5b5df3c4051217bf5f2068a2b4616"
+    }
+  ],
+  "minimal_fix_proposed": "acquire at exact source home before Move4, only fixture ordering; require real target acquired, no fabricated entry",
+  "runtime_unchanged": true
+}

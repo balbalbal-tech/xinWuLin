@@ -1,0 +1,368 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Admission1228">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Admission1228.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="All31Combat">
+      <HintPath>/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/ObservedPreparedStrikeOwner/bin/Release/net8.0/All31Combat.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="All31CombatAggregate">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/All31CombatAggregate.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="All31ManualLevelAggregate">
+      <HintPath>/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/ObservedPreparedStrikeOwner/bin/Release/net8.0/All31ManualLevelAggregate.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="All31MonsterRegistry">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/All31MonsterRegistry.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="CombatHealthReplication">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/CombatHealthReplication.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="CombatQuestAggregate">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/CombatQuestAggregate.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="CombatQuestAggregate1203">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/CombatQuestAggregate1203.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GenericNewQuestCore">
+      <HintPath>/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/ConfiguredPreparedStrikeCurrentOwner/bin/Release/net8.0/GenericNewQuestCore.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.ActiveAiOwnership">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.ActiveAiOwnership.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.ActiveEnemySearch">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.ActiveEnemySearch.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.ActorCommands">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.ActorCommands.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.ActorInitialization">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.ActorInitialization.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.ActorSubobjects">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.ActorSubobjects.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.AllocationArithmetic">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.AllocationArithmetic.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.AttributeConstruction">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.AttributeConstruction.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.AttributeFreshReset">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.AttributeFreshReset.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.AttributePackets">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.AttributePackets.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.CharacterConstruction">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.CharacterConstruction.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.CheckerComposition">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.CheckerComposition.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.CheckerDrain">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.CheckerDrain.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.CheckerRouting">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.CheckerRouting.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.Ef8ManagedStorage">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.Ef8ManagedStorage.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.EquipmentAttackSource">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.EquipmentAttackSource.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.EventCenterStatistics">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.EventCenterStatistics.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.HeartbeatMaintenance">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.HeartbeatMaintenance.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.IndexedAttributeHelpers">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.IndexedAttributeHelpers.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.InplaceAttributeCallers">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.InplaceAttributeCallers.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.IntrusiveLists">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.IntrusiveLists.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.Lifecycle">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.Lifecycle.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.MobileRegionSampling">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.MobileRegionSampling.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.MovementOccupancy">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.MovementOccupancy.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.MovementProbe">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.MovementProbe.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.NativeSkill701">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.NativeSkill701.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.NpcChild1240">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.NpcChild1240.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.NpcChild1388">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.NpcChild1388.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.NpcChild14d8">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.NpcChild14d8.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.NpcConstructionPrerequisites">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.NpcConstructionPrerequisites.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.NpcFreshConstruction">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.NpcFreshConstruction.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.NpcLateChildren">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.NpcLateChildren.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.PassiveRegeneration1228">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.PassiveRegeneration1228.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerBaseAttributes">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerBaseAttributes.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerBaseRecordSource">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerBaseRecordSource.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerCallbackBinding">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerCallbackBinding.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerLocalQueueConsumer">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerLocalQueueConsumer.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerPreCheckerCallbacks">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerPreCheckerLeaves">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerPreCheckerLeaves.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerTaskSetter">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerTaskSetter.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerTaskStateBinding">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerTaskStateBinding.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.PlayerZeroAttackSource">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.PlayerZeroAttackSource.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.RegionReceivers">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.RegionReceivers.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.RegionTopology">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.RegionTopology.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.RelationVectorBinding">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.RelationVectorBinding.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.ScalarPairAttributeHelpers">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.ScalarPairAttributeHelpers.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.SendBuffer">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.SendBuffer.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.Slot0AttributeCaller">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.Slot0AttributeCaller.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.Slot9AttributeCaller">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.Slot9AttributeCaller.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.SourceFrameClock">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.SourceFrameClock.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.SourceLoop">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.SourceLoop.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.WalkDispatch">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.WalkDispatch.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.WalkStep">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.WalkStep.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GsFoundation.WorldSetTime24">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GsFoundation.WorldSetTime24.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GuideAuthority1203">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/GuideAuthority1203.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Jianxia2.BusinessScripts">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Jianxia2.BusinessScripts.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Jianxia2.MobileMetric">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Jianxia2.MobileMetric.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Jianxia2.MobileSourceMovementOrder">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Jianxia2.MobileSourceMovementOrder.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Jianxia2.MobileWorldRegions">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Jianxia2.MobileWorldRegions.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Jianxia2.Shared">
+      <HintPath>/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/ObservedPreparedSharedIdentity/Build/bin/Release/net8.0/Jianxia2.Shared.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Jianxia2.SourceMapDefinitions">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Jianxia2.SourceMapDefinitions.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="MobileAttributeProtocol">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/MobileAttributeProtocol.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="MobileWorldProtocol">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/MobileWorldProtocol.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="New.GsSourceSpawnCatalog">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/New.GsSourceSpawnCatalog.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="NewManualLevelLedger">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/NewManualLevelLedger.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Quest1201FrozenModel">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Quest1201FrozenModel.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="QuestAuthority">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/QuestAuthority.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="QuestStore">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/QuestStore.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="QuestStoreDurability">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/QuestStoreDurability.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Recovered.GsConfiguration">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Recovered.GsConfiguration.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Recovered.GsFiles">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Recovered.GsFiles.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Recovered.GsMaps">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Recovered.GsMaps.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Recovered.GsPak">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Recovered.GsPak.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Recovered.GsRegionGrid">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Recovered.GsRegionGrid.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Recovered.GsWorldSlotAllocation">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Recovered.GsWorldSlotAllocation.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Recovered.SystemTimeTask">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Recovered.SystemTimeTask.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="WorldCombatCore">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/WorldCombatCore.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Microsoft.CodeAnalysis">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-toolchain-20261108/dotnet/sdk/8.0.427/Roslyn/bincore/Microsoft.CodeAnalysis.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Microsoft.CodeAnalysis.CSharp">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-toolchain-20261108/dotnet/sdk/8.0.427/Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Jianxia2.BusinessHost">
+      <HintPath>/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.dll</HintPath>
+      <Aliases>LegacyHost</Aliases>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+<ItemGroup><Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/server-business/Online/New_ConfiguredManualLevelWorldSave.cs" /><Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/server-business/Online/CharacterDirectory/NewOrdinaryCharacterDirectory.cs" /><Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/server-business/Online/CharacterDirectory/NewOrdinaryCharacterSelectionAuthorization.cs" /><Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/server-business/Online/CharacterDirectory/NewOrdinaryCharacterWorldRootFactory.cs" /><Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/server-business/Online/SourceItems/MultiPartEquipmentSessionFactory.cs" /><Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/server-business/Online/SourceItems/MultiPartEquipmentService.cs" /><Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/server-business/Online/SourceItems/CombinedProfileSessionIdentity.cs" /><Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/server-business/Online/SourceItems/RebindExecutionSessionIdentity.cs" /><Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/server-business/Online/New_ConfiguredManualLevelCombatSession.OrdinaryPose.cs" /><Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryHitReturn/Candidates/New_ConfiguredManualLevelCombatSession.Proximity.cs" /><Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/server-business/Online/New_ConfiguredManualLevelCombatSession.Warning.cs" /><Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/ObservedPreparedStrikeOwner/Candidates/New_ConfiguredManualLevelCombatSession.cs" /><Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryHitReturn/Candidates/New_ConfiguredOrdinaryReturnRoute.cs" /><Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/ObservedPreparedStrikeOwner/Candidates/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs" /><Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/ObservedPreparedStrikeRoute/Candidates/New_ConfiguredObservedPreparedStrikeRoute.cs" /><Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/server-business/Online/New_ConfiguredOrdinaryChaseRoute.cs" /><Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/CurrentChaseObservedOwner/fixed01/Program.cs" /><Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/CurrentChaseObservedOwner/fixed02/Probe.cs" /><Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/CurrentChaseObservedOwner/fixed02/SourceIdentity.cs" /><Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/CurrentChaseObservedOwner/LegacyAliases.cs" /></ItemGroup></Project>
