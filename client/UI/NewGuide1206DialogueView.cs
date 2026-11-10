@@ -25,7 +25,7 @@ internal sealed partial class NewGuide1206DialogueView:Control
   try
   {
    NewQuest1201ConditionAssets.Ensure();var panel=SourcePrefabView.Create(this,"LegacyDialogueForm",true);panel.Name="NewGuide1206Dialogue";panel.ShowRoot();panel.SetLegacyLayerOffset(1000);MouseFilter=MouseFilterEnum.Stop;
-   body=panel.SetRichText("$connectLbl",$"{value.Title} · 来源接取对白 {value.Page.Index+1}/{value.Page.Count}\n\n{value.Page.Text}","NpcName","PlayerName")??throw Missing("text");body.Name="NewGuide1206DialogueText";
+   body=panel.SetRichText("$connectLbl",$"{value.Title} · 来源接取对白 {value.Page.Index+1}/{value.Page.Count}\n\n{value.Page.Text}",value.NpcDisplayName,value.PlayerDisplayName)??throw Missing("text");body.Name="NewGuide1206DialogueText";
    if((close=panel.Bind("$closeBtn",()=>{if(own==generation)Close();},"NewGuide1206DialogueClose")) is null)throw Missing("close");
    confirm=panel.Component<Button>("$clicksBtn")??throw Missing("confirm");confirm.Name="NewGuide1206DialogueAcknowledge";confirm.MouseFilter=MouseFilterEnum.Stop;confirm.TooltipText=ConfirmTooltip;
    var original=new Rect2(confirm.Position,confirm.Size);
@@ -58,7 +58,7 @@ internal sealed partial class NewGuide1206DialogueView:Control
   if(value is not{Waiting:true}||display is not{Waiting:false} previous||
      !ReferenceEquals(owner,controller)||!ReferenceEquals(previous.Owner,value.Owner)||
      !ReferenceEquals(previous.Page,value.Page)||previous.QuestId!=value.QuestId||
-     previous.Title!=value.Title||value.Revision<=previous.Revision||
+     previous.Title!=value.Title||previous.PlayerDisplayName!=value.PlayerDisplayName||previous.NpcDisplayName!=value.NpcDisplayName||value.Revision<=previous.Revision||
      confirm is not{} button||body is not{} text||!GodotObject.IsInstanceValid(button)||
      !GodotObject.IsInstanceValid(text)||button.IsQueuedForDeletion()||text.IsQueuedForDeletion()||
      !IsVisibleInTree()||!button.IsVisibleInTree()||!text.IsVisibleInTree()||
@@ -90,7 +90,7 @@ internal sealed partial class NewGuide1206DialogueView:Control
   {
    confirm=ReplacePageButton(panel,oldConfirm);
    close=ReplacePageButton(panel,oldClose);close.Pressed+=()=>{if(own==generation)Close();};
-   if(!ReferenceEquals(panel.SetRichText("$connectLbl",$"{value.Title} · 来源接取对白 {value.Page.Index+1}/{value.Page.Count}\n\n{value.Page.Text}","NpcName","PlayerName"),text))throw Missing("retained_text");
+   if(!ReferenceEquals(panel.SetRichText("$connectLbl",$"{value.Title} · 来源接取对白 {value.Page.Index+1}/{value.Page.Count}\n\n{value.Page.Text}",value.NpcDisplayName,value.PlayerDisplayName),text))throw Missing("retained_text");
    BindConfirm(own);mounted=Engine.GetProcessFrames();confirm.Disabled=true;UpdateKeyboardControls();close!.GrabFocus();return true;
   }
   catch(Exception error){Retire();if(NewSourceTaskFormResourceException.IsLocalResource(error))throw new NewSourceTaskFormResourceException("DialogueForm",error);throw;}

@@ -6,7 +6,11 @@ namespace Jianxia2.Client.Business;
 // Explicit opt-in Guide1206 adapter around the source/scope/page/CAS validator.
 // No Main/default registration: paired feature gate is disabled unless explicit.
 // No authority, capability, reward or raw owner is created by the renderer.
-internal sealed record NewGuide1206DialogueDisplay(object Owner,long Revision,uint QuestId,string Title,NewGuide1206Page Page,bool Waiting);
+internal sealed record NewGuide1206DialogueDisplay(object Owner,long Revision,uint QuestId,string Title,NewGuide1206Page Page,bool Waiting)
+{
+ internal string PlayerDisplayName{get;init;}="PlayerName";
+ internal string NpcDisplayName{get;init;}="NpcName";
+}
 internal sealed class NewGuide1206ClientCoordinator:INewSourceTaskFormAdapter
 {
  private sealed record Issued(long RequestId);
@@ -50,11 +54,22 @@ internal sealed class NewGuide1206ClientCoordinator:INewSourceTaskFormAdapter
  public bool IsCurrent(NewSourceTaskFormSnapshot snapshot)=>ReferenceEquals(Current,snapshot)&&CurrentOwner();
  public bool HasDefinitiveOutcome(NewSourceTaskFormSnapshot snapshot)=>displayRequests.TryGetValue(snapshot,out var issued)?definitive.Contains(issued.RequestId):definitelyNotSent.TryGetValue(snapshot,out _);
  private bool CurrentOwner()=>IsOpen&&ContactCurrent();
- private bool ContactCurrent()
+ private bool ContactCurrent()=>ContactCurrent(out _);
+ private bool ContactCurrent(out NewGuide1206ClientContext? context)
  {
+  context=null;
   if(OutcomeUnknown||opened is not{} before||target is not{} source||current() is not{} now||!now.CanInteract||
    !ReferenceEquals(now.Transport,before.Transport)||now.TransportGeneration!=before.TransportGeneration||now.CharacterId!=before.CharacterId||now.ConnectionGeneration!=before.ConnectionGeneration||now.Position!=before.Position)return false;
-  return actor(source.Entity.EntityId) is{} live&&live.Alive&&live.Generation==source.Generation&&live.Entity==source.Entity;
+  bool valid=actor(source.Entity.EntityId) is{} live&&live.Alive&&live.Generation==source.Generation&&live.Entity==source.Entity;
+  if(valid)context=now;return valid;
+ }
+ // Display-only projection after the existing contact and source/page validators.
+ private NewGuide1206DialogueDisplay DescribeDialogue(NewGuide1206DisplayDefinition definition,NewGuide1206Page page,bool waiting)
+ {
+  var value=new NewGuide1206DialogueDisplay(displayOwner,++displayRevision,definition.QuestId,definition.Title,page,waiting);
+  if(definition.QuestId is not(1206 or 1209)||!IsOpen||!ContactCurrent(out var context))return value;
+  static string Safe(string? name,string fallback,int maximum)=>string.IsNullOrWhiteSpace(name)||name.Length>maximum||name.Any(char.IsControl)?fallback:name;
+  return value with{PlayerDisplayName=Safe(context?.PlayerDisplayName,"PlayerName",64),NpcDisplayName=Safe(definition.Publisher.Name,"NpcName",256)};
  }
  public void Request(NewSourceTaskFormSnapshot snapshot,NewSourceTaskFormAction action)
  {
@@ -173,9 +188,9 @@ internal sealed class NewGuide1206ClientCoordinator:INewSourceTaskFormAdapter
   if(readRetry is{} retry&&!OutcomeUnknown&&ContactCurrent()){Current=retry;Changed?.Invoke();return;}
   if(!state.IsOpen||state.Definition is not{} d||OutcomeUnknown){Changed?.Invoke();return;}
   if(state.Page is{} page)
-  {retainedPage=page;Dialogue=new(displayOwner,++displayRevision,d.QuestId,d.Title,page,false);Changed?.Invoke();return;}
+  {retainedPage=page;Dialogue=DescribeDialogue(d,page,false);Changed?.Invoke();return;}
   if(state.Pending is{Operation:NewGuide1206Operation.Acknowledge}&&retainedPage is{} waitingPage)
-  {Dialogue=new(displayOwner,++displayRevision,d.QuestId,d.Title,waitingPage,true);Changed?.Invoke();return;}
+  {Dialogue=DescribeDialogue(d,waitingPage,true);Changed?.Invoke();return;}
   var presentation=state.Presentation();if(!state.IsOpen){Changed?.Invoke();return;}
   bool waiting=state.Pending is{} pending&&Mutating(pending);
   NewSourceTaskFormAction? action=state.Capability?.Action switch{"Accept"=>NewSourceTaskFormAction.Accept,"Submit"=>NewSourceTaskFormAction.Submit,_=>null};

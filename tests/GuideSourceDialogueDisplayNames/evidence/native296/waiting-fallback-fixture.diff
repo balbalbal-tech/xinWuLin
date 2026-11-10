@@ -1,0 +1,12 @@
+--- unrun/NativeNames.cs
++++ candidate/NativeNames.cs
+@@ -53,7 +53,8 @@
+    int count=sent.Count;await Activate(button,keyboard);var ack=sent.Last();
+    Check(sent.Count==count+1&&ack.Operation==NewGuide1206Operation.Acknowledge&&ack.PageIndex==i&&ack.CompletionNonce==p.CompletionNonce&&ack.DialogueId==p.DialogueId&&ack.Scope==begin.Scope,$"{quest}/{i} explicit ACK retains source nonce/scope");
+    var waiting=Body(view);Check(Button(view,"NewGuide1206DialogueAcknowledge").Disabled&&waiting.GetMeta("unity_source_text").AsString().Contains(p.Text),$"{quest}/{i} waiting locks button and preserves raw page");
+-   if(p.Text.Contains("PlayerName"))Check(waiting.GetParsedText().Contains(context.PlayerDisplayName??"PlayerName",StringComparison.Ordinal),$"{quest}/{i} current and waiting display name agree");
++   string waitingPlayer=string.IsNullOrWhiteSpace(context.PlayerDisplayName)?"PlayerName":context.PlayerDisplayName!;
++   if(p.Text.Contains("PlayerName"))Check(waiting.GetParsedText().Contains(waitingPlayer,StringComparison.Ordinal),$"{quest}/{i} current and waiting display name agree");
+    int pending=sent.Count;Button(view,"NewGuide1206DialogueAcknowledge").EmitSignal(Godot.Button.SignalName.Pressed);Check(sent.Count==pending,$"{quest}/{i} live waiting signal cannot duplicate ACK");
+    if(fallbackOwner&&i==1)
+    {

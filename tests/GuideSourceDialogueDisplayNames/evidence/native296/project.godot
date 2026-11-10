@@ -1,0 +1,11 @@
+config_version=5
+[application]
+config/name="NEW Guide seven-page display names"
+run/main_scene="res://NativeNames.tscn"
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+[dotnet]
+project/assembly_name="NativeNames"
+[rendering]
+renderer/rendering_method="gl_compatibility"

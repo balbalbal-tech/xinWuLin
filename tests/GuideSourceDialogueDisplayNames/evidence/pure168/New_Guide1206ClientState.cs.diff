@@ -1,0 +1,15 @@
+--- baseline/New_Guide1206ClientState.cs
++++ candidate/New_Guide1206ClientState.cs
+@@ -3,7 +3,11 @@
+ 
+ // Current admitted Main observations, not server authority. Main supplies its real
+ // transport, authenticated Manual state CharacterId, world and alive/ACK gate.
+-internal sealed record NewGuide1206ClientContext(object Transport,int TransportGeneration,string CharacterId,long ConnectionGeneration,NewConfiguredWorldPosition Position,bool CanInteract);
++internal sealed record NewGuide1206ClientContext(object Transport,int TransportGeneration,string CharacterId,long ConnectionGeneration,NewConfiguredWorldPosition Position,bool CanInteract)
++{
++ // Local presentation only; never a request/scope identity or admission condition.
++ internal string? PlayerDisplayName{get;init;}
++}
+ internal sealed record NewGuide1206ClientPresentation(string Title,string Body,string ActionLabel,bool CanExecute,bool CanAcknowledge,bool Waiting);
+ 
+ // Explicit opt-in Guide1206 presentation only. No Core/Store or client Visit.
