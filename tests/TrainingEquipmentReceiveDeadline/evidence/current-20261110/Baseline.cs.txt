@@ -1,0 +1,37 @@
+using Jianxia2.Client.Business;
+using Jianxia2.Shared.ConfiguredWorld;
+static class Program
+{
+ static int checks;
+ static string H(char c)=>new(c,64);
+ static void Check(bool ok,string name){if(!ok)throw new Exception(name);checks++;Console.WriteLine("PASS "+name);}
+ static bool Complete(string s)=>s.StartsWith("水火棍已领取并保存")||s.StartsWith("已装备这件水火棍并保存")||s.StartsWith("已卸下水火棍并保存");
+ sealed class Clock:TimeProvider{long stamp;public override long TimestampFrequency=>1000;public override long GetTimestamp()=>stamp;public void Advance(long milliseconds=30001)=>stamp+=milliseconds;}
+ sealed record Flow(NewTrainingEquipmentClientState State,NewTrainingEquipmentClientContext Context,NewTrainingEquipmentRequest Confirm,NewTrainingEquipmentSnapshot After,Clock Clock);
+ static NewTrainingEquipmentReply Reply(NewTrainingEquipmentRequest q,string code,NewTrainingEquipmentSnapshot state,NewTrainingEquipmentPrompt? prompt=null)=>NewTrainingEquipmentProtocol.DecodeReply(NewTrainingEquipmentProtocol.EncodeReply(new(1,NewTrainingEquipmentProtocol.Mode,q.RequestId,true,code,state,prompt)));
+ static Flow Prepare(NewTrainingEquipmentAction action)
+ {
+  var clock=new Clock();var state=new NewTrainingEquipmentClientState(clock);var c=new NewTrainingEquipmentClientContext(new(),1,1,new("synthetic-owner",1,25,1,1,1));
+  bool owned=action!=NewTrainingEquipmentAction.Claim,equipped=action==NewTrainingEquipmentAction.Unequip;
+  var before=new NewTrainingEquipmentSnapshot(c.Owner,NewTrainingEquipmentProtocol.SchemaVersion,NewTrainingEquipmentProtocol.StorageProfile,NewTrainingEquipmentProtocol.PolicySha256,1,H('a'),H('b'),NewTrainingEquipmentProtocol.RawKey,1009,owned?1:0,owned,equipped,owned?H('c'):"",owned?H('d'):"",NewTrainingEquipmentProtocol.DamagePolicySha256,equipped?43:25,equipped?43:25,equipped?61:25);
+  state.Authenticate(c,NewTrainingEquipmentProtocol.PolicySha256);var read=state.Open(c)!;
+  Check(state.Receive(Reply(read,"state",before),c)&&!Complete(state.Status),action+"_read_not_completion");
+  var prepare=state.Prepare(c,action,true,NewTrainingEquipmentProtocol.TrainingNpcEntity)!;
+  Check(prepare is not null&&!Complete(state.Status),action+"_prepare_request_not_completion");
+  Check(state.Receive(Reply(prepare!,"prepared",before,new(Guid.NewGuid(),action,10000,NewTrainingEquipmentProtocol.Notice)),c)&&state.CanConfirm(c)&&!Complete(state.Status),action+"_prepared_not_completion");
+  var confirm=state.Confirm(c,state.ViewGeneration)!;Check(confirm is not null&&!Complete(state.Status),action+"_confirm_pending_not_completion");
+  bool nextEquipped=action==NewTrainingEquipmentAction.Equip;
+  var after=before with{StoreRevision=2,AggregateSha256=H('e'),InventorySha256=action==NewTrainingEquipmentAction.Claim?H('f'):before.InventorySha256,OwnedQuantity=1,Claimed=true,Equipped=nextEquipped,ClaimReceiptSha256=action==NewTrainingEquipmentAction.Claim?H('1'):before.ClaimReceiptSha256,LastOperationReceiptSha256=H('2'),BaseDamage=nextEquipped?43:25,SourceWeaponMinimum=nextEquipped?43:25,SourceWeaponMaximum=nextEquipped?61:25};
+  return new(state,c,confirm!,after,clock);
+ }
+ static void Main()
+ {
+  var beforeTick=Prepare(NewTrainingEquipmentAction.Equip);beforeTick.Clock.Advance(30000);
+  Check(beforeTick.State.Receive(Reply(beforeTick.Confirm,"committed",beforeTick.After),beforeTick.Context),"baseline_late_receipt_matches");
+  Check(!beforeTick.State.OutcomeUnknown&&Complete(beforeTick.State.Status)&&beforeTick.State.VerifiedSnapshot is not null,"KNOWN_GAP_receive_before_tick_bypasses_deadline");
+  var afterTick=Prepare(NewTrainingEquipmentAction.Equip);afterTick.Clock.Advance(30000);afterTick.State.Tick(afterTick.Context);
+  Check(afterTick.State.OutcomeUnknown,"existing_Tick_enforces_exact_deadline");
+  Check(afterTick.State.Receive(Reply(afterTick.Confirm,"committed",afterTick.After),afterTick.Context)&&afterTick.State.OutcomeUnknown&&!Complete(afterTick.State.Status)&&afterTick.State.Last==afterTick.After&&afterTick.State.VerifiedSnapshot is null,"existing_late_receipt_reconciles_but_remains_locked");
+  Console.WriteLine("TRAINING_EQUIPMENT_RECEIVE_DEADLINE_BASELINE PASS "+checks+" KNOWN_GAP_REPRODUCED");
+ }
+}

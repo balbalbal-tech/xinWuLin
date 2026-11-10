@@ -114,6 +114,10 @@ public sealed class NewTrainingEquipmentClientState
  public bool Receive(NewTrainingEquipmentReply reply,NewTrainingEquipmentClientContext? current)
  {
   if(!Current(current)||!flights.TryGetValue(reply.RequestId,out var f)||!SameSession(f.Context,current!))return false;
+  // The network drain may run before the frame Tick. The same mutation deadline
+  // must hold in either order; still validate and reconcile the late reply below.
+  if((f.Request.Operation is NewTrainingEquipmentOperation.Prepare or NewTrainingEquipmentOperation.Confirm)&&Elapsed(f.At)>=30000)
+  {OutcomeUnknown=true;RetirePrompt();}
   try{return ReceiveCore(reply,current!,f);}catch{Faulted=true;if(f.Request.Operation is NewTrainingEquipmentOperation.Prepare or NewTrainingEquipmentOperation.Confirm)OutcomeUnknown=true;Last=null;RetirePrompt();IsOpen=false;throw;}
  }
  private bool ReceiveCore(NewTrainingEquipmentReply r,NewTrainingEquipmentClientContext c,Flight f)
