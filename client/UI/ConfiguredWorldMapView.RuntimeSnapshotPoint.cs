@@ -11,7 +11,7 @@ public partial class ConfiguredWorldMapView
         var point=new Panel{Name="WorldMapRuntimeSnapshotPoint",Size=new(18,18),MouseFilter=MouseFilterEnum.Ignore,Visible=false};
         point.AddThemeStyleboxOverride("panel",new StyleBoxFlat{BgColor=Colors.Transparent,BorderColor=new Color(0,.9f,1),
             BorderWidthLeft=2,BorderWidthTop=2,BorderWidthRight=2,BorderWidthBottom=2});
-        var caption=Ui.Label("确认快照",12,new Color(0,.9f,1));caption.MouseFilter=MouseFilterEnum.Ignore;caption.Position=new(20,-2);point.AddChild(caption);
+        var caption=Ui.Label("确认快照",12,new Color(0,.9f,1));caption.Name="WorldMapRuntimeSnapshotCaption";caption.MouseFilter=MouseFilterEnum.Ignore;caption.Position=new(20,-2);point.AddChild(caption);
         holder.AddChild(point);_runtimeSnapshotPoint=point;
     }
     private void RetireRuntimeSnapshot()
@@ -28,6 +28,13 @@ public partial class ConfiguredWorldMapView
         {RetireRuntimeSnapshot();return;}
         point.Position=new Vector2((float)((value.X-map.MinX)/(map.MaxX-map.MinX)*_detailImageSize.X),
             (float)((1-(value.Z-map.MinZ)/(map.MaxZ-map.MinZ))*_detailImageSize.Y))-point.Size/2;
+        // Keep only the explanatory caption within the image; never displace the confirmed point.
+        var caption=point.GetNode<Label>("WorldMapRuntimeSnapshotCaption");
+        var minimum=caption.GetCombinedMinimumSize();
+        var absolute=point.Position+new Vector2(20,-2);
+        absolute.X=Mathf.Clamp(absolute.X,0,Mathf.Max(0,_detailImageSize.X-minimum.X));
+        absolute.Y=Mathf.Clamp(absolute.Y,0,Mathf.Max(0,_detailImageSize.Y-minimum.Y));
+        caption.Position=absolute-point.Position;
         point.Visible=true;
         if(_runtimeSnapshotLocate is not null)return;
         long lease=++_runtimeSnapshotLease;long generation=_runtimeMonsterView,rows=_runtimeMonsterRows;

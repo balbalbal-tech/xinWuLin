@@ -31,7 +31,7 @@ public partial class ConfiguredWorldMapView
         bool valid=point is not null&&point.PoseRevision>0&&_detailImageMap is{} map&&
             WorldMapLocalZoom.TryCenter(map,point.X,point.Z,1,1,1,1,out _);
         UpdateRuntimeSnapshot(point,valid);
-        label.Text=_runtimeMonsterIdentity+(valid?$"服务端最近确认位置：X {Number(point!.X)} / Z {Number(point.Z)} · 位姿修订 {point.PoseRevision}。只读快照，不是实时追踪、寻路或攻击许可。来源出生点不变。":
+        label.Text=_runtimeMonsterIdentity+"图例：金色圆框＝来源出生点定位；青色方框＝服务端确认快照。两者都不授予操作权限。\n"+(valid?$"服务端最近确认位置：X {Number(point!.X)} / Z {Number(point.Z)} · 位姿修订 {point.PoseRevision}。只读快照，不是实时追踪、寻路或攻击许可。来源出生点不变。":
             "运行时位置未确认或已失效；仅保留来源出生点，不据此判断怪物当前所在。");
         label.Visible=true;
     }
