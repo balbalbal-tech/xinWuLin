@@ -1,0 +1,14 @@
+--- a/client/Business/New_ConfiguredWorldMain.TaskNavigation.cs
++++ b/client/Business/New_ConfiguredWorldMain.TaskNavigation.cs
+@@ -34,11 +34,6 @@
+    1207 or 1208 when npc is{EntityId:100013422,SpawnId:13422,PrototypeId:1004,SourceSha256:"dca16f42426c2d869d30af10d40f00f0456e2fb669eda83ba31ed2915cb09b65"}=>npc,
+    _=>null
+   };
+- }
+- bool CanNavigateRecordedTask(NewRecordedQuestLogReply reply,NewRecordedQuestLogRow row)
+- {
+-  if(RecordedQuestJournalContext is not{} owner||!ReferenceEquals(recordedQuestLog.Display(owner),reply)||!reply.Rows.Contains(row)||recordedQuestLog.Pending||DefaultGenericMutationUnknown||trainingEquipment.OutcomeUnknown||trainingEquipment.MutationPending||trainingEquipment.Faulted||GenericTalkOpen||questClient.IsOpen||quest1202.IsOpen||guide1203.IsOpen||manualLevel.IsOpen||npcClient.Pending is not null||commandRevision is not null||queuedMove is not null||defaultGuide1206Binding is null)return false;
+-  return (ResolveRecordedTaskNavigationTarget(row,out _) is not null||IsRecordedGuideLandmark(row)||IsRecordedKillTarget(row))&&reply.Scope?.DeploymentSha256==defaultGuide1206Binding.DeploymentIdentity;
+  }
+  void StartRecordedTaskNavigation(NewRecordedQuestLogReply reply,NewRecordedQuestLogRow row)
+  {

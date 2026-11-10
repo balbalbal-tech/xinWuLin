@@ -17,11 +17,12 @@ public partial class NewRecordedQuestJournalView:Control
  Func<bool> current=()=>false;Func<uint,string> title=_=>"";Action read=()=>{},dismiss=()=>{};
  Func<NewRecordedQuestLogReply,NewRecordedQuestLogRow,bool> canNavigate=(_,_)=>false;
  Action<NewRecordedQuestLogReply,NewRecordedQuestLogRow> navigate=(_,_)=>{};Button? destination;
+ Func<NewRecordedQuestLogReply,NewRecordedQuestLogRow,string> unavailableReason=(_,_)=>"";string navigationHelp="";
  public bool IsOpen=>source is not null&&Visible;
  public override void _Ready(){SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);MouseFilter=MouseFilterEnum.Stop;Hide();}
- public void Open(Func<bool> valid,Func<uint,string> name,Action reload,Action close,Func<NewRecordedQuestLogReply,NewRecordedQuestLogRow,bool>? allowed=null,Action<NewRecordedQuestLogReply,NewRecordedQuestLogRow>? go=null)
+ public void Open(Func<bool> valid,Func<uint,string> name,Action reload,Action close,Func<NewRecordedQuestLogReply,NewRecordedQuestLogRow,bool>? allowed=null,Action<NewRecordedQuestLogReply,NewRecordedQuestLogRow>? go=null,Func<NewRecordedQuestLogReply,NewRecordedQuestLogRow,string>? blockedReason=null)
  {
-  Retire();current=valid;title=name;read=reload;dismiss=close;canNavigate=allowed??((_,_)=>false);navigate=go??((_,_)=>{});long own=generation;
+  Retire();current=valid;title=name;read=reload;dismiss=close;canNavigate=allowed??((_,_)=>false);navigate=go??((_,_)=>{});unavailableReason=blockedReason??((_,_)=>"");long own=generation;
   try
   {
    source=SourcePrefabView.Create(this,"LegacyQuestListForm",exclusiveTextureLifetime:true);source.ShowRoot();source.SetLegacyLayerOffset(1500);
@@ -30,6 +31,7 @@ public partial class NewRecordedQuestJournalView:Control
    source.SetVisible("$questInfo",true);
    destination=source.Bind("$questStatus",()=>{var proof=shown;var row=proof?.Rows.SingleOrDefault(x=>x.QuestId==selected);if(own==generation&&IsOpen&&current()&&proof is not null&&row is not null&&canNavigate(proof,row))navigate(proof,row);},"SourceQuestJournalNavigate");
    if(destination is null)throw new InvalidDataException("journal_source_destination");destination.Disabled=true;destination.FocusMode=FocusModeEnum.All;destination.TooltipText="NEW：显式前往1204/1207已接取任务或1204–1209待提交任务的来源NPC；1206/1209已接取任务前往来源地点，到达可能由服务器自然记录进度，仅到达后停止，不自动核验或执行任务。新点击取消后续导航，已启动的行走/原传送流程仍继续，不回滚。";
+   navigationHelp=destination.TooltipText;
    if(source.Object("$questListTable?") is{} table&&source.GridTemplate(table) is{} group)
    {
     if(SourcePrefabView.ChildComponent<Label>(group,"$name") is{} groupLabel)
@@ -123,11 +125,13 @@ public partial class NewRecordedQuestJournalView:Control
   // the same selected task that supplies the details, including after refresh.
   foreach(var entry in selectionMarkers)entry.Marker.Visible=entry.QuestId==selected;
   bool navigable=shown is not null&&item is not null&&canNavigate(shown,item);if(destination is not null)destination.Disabled=!navigable;
+  string blocked=!navigable&&shown is not null&&item is not null?unavailableReason(shown,item):"";
+  if(destination is not null)destination.TooltipText=blocked.Length>0?"暂不能前往："+blocked:navigationHelp;
   string phase=NewRecordedQuestJournalPresentation.RecordedPhase(item?.Category);
   source.SetText("$questName",item is null?"NEW · 已记录任务日志":title(item.QuestId));
   source.SetText("$questStatus",shown is null?status=="Loading"?"正在读取服务端记录":"记录未确认，请显式刷新":item is null?(hideCompleted?"当前筛选无匹配记录":"当前没有已记录任务"):navigable?(item.Category=="AwaitingSubmit"?"前往交付NPC":item.Primitive=="Guide"?"前往任务地点":item.Primitive=="Kill"?"前往任务怪物":"前往任务NPC"):phase);
   string detail=shown is null?"未确认不等于空任务或尚未接取。":item is null?(hideCompleted?"已确认记录中没有未完成任务；切回全部可查看已完成记录。":"服务器已确认1204–1209范围内没有已记录任务。"): $"任务 {item.QuestId} · 上次确认状态：{phase}\n已记录进度 {(item.Progress<0?"未知":$"{item.Progress}/{item.TargetCount}")}\n{item.Reason}\n";
-  source.SetText("$questDesc",$"NEW只读记录；不表示当前可接或可提交，仅显式点“前往任务NPC/前往交付NPC/前往任务地点/前往任务怪物”才导航；不会自动核验/接取/对白/提交/发奖；地点到达可能由服务器自然记录任务进度；怪物导航只靠近，不攻击或追击，可能受到反击，已发移动不能回滚。\n{detail}\n{(shown?.Scope is{} s?$"上次确认存档版本 {s.StoreRevision}；仅当前普通1204–1209，不代表原版完整任务系统。":"仅展示服务器确认的已存在记录。")}");
+  source.SetText("$questDesc",(blocked.Length>0?$"暂不能前往：{blocked}\n":"")+$"NEW只读记录；不表示当前可接或可提交，仅显式点“前往任务NPC/前往交付NPC/前往任务地点/前往任务怪物”才导航；不会自动核验/接取/对白/提交/发奖；地点到达可能由服务器自然记录任务进度；怪物导航只靠近，不攻击或追击，可能受到反击，已发移动不能回滚。\n{detail}\n{(shown?.Scope is{} s?$"上次确认存档版本 {s.StoreRevision}；仅当前普通1204–1209，不代表原版完整任务系统。":"仅展示服务器确认的已存在记录。")}");
   if(source.Object("$questInfo") is{} info)source.ReflowSourceTable(info);
   if(detailScroll is{} scroll)
   {
@@ -135,6 +139,6 @@ public partial class NewRecordedQuestJournalView:Control
    if(changedTask&&IsOpen&&ReferenceEquals(detailScroll,scroll))scroll.SetOffset(0);
   }
  }
- public void Retire(){generation++;shown=null;selection.Clear();ClearRows();detailScroll=null;detailQuest=null;grid=null;template=null;refresh=null;closeButton=null;filterButton=null;hideCompleted=false;filterChanged=false;lastStatus="Unknown";lastCanRead=false;destination=null;canNavigate=(_,_)=>false;navigate=(_,_)=>{};current=()=>false;read=()=>{};dismiss=()=>{};if(source is{} old){source=null;old.Hide();RemoveChild(old);old.QueueFree();}Hide();}
- public override void _ExitTree(){generation++;selection.Clear();source=null;detailScroll=null;detailQuest=null;grid=null;template=null;refresh=null;closeButton=null;shown=null;rows.Clear();rowButtons.Clear();selectionMarkers.Clear();current=()=>false;read=()=>{};dismiss=()=>{};}
+ public void Retire(){generation++;shown=null;selection.Clear();ClearRows();detailScroll=null;detailQuest=null;grid=null;template=null;refresh=null;closeButton=null;filterButton=null;hideCompleted=false;filterChanged=false;lastStatus="Unknown";lastCanRead=false;destination=null;canNavigate=(_,_)=>false;navigate=(_,_)=>{};current=()=>false;read=()=>{};dismiss=()=>{};unavailableReason=(_,_)=>"";navigationHelp="";if(source is{} old){source=null;old.Hide();RemoveChild(old);old.QueueFree();}Hide();}
+ public override void _ExitTree(){generation++;selection.Clear();source=null;detailScroll=null;detailQuest=null;grid=null;template=null;refresh=null;closeButton=null;shown=null;rows.Clear();rowButtons.Clear();selectionMarkers.Clear();current=()=>false;read=()=>{};dismiss=()=>{};unavailableReason=(_,_)=>"";navigationHelp="";}
 }
