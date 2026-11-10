@@ -32,6 +32,7 @@ public partial class NewConfiguredWorldMain
   inventoryView.ConfigureTraining(()=>trainingEquipmentNegotiated,()=>trainingEquipment.OutcomeUnknown||trainingEquipment.Faulted||trainingEquipment.MutationPending?null:trainingEquipment.Display(TrainingEquipmentContext),OpenTrainingEquipmentFromInventory,()=>trainingEquipment.OutcomeUnknown);
   inventoryView.ConfigureTrainingAcquisitionGuide(TrainingInventoryAcquisitionGuide);
   inventoryView.ConfigureTrainingReadRefresh(TrainingInventoryReadBlock,RefreshTrainingInventoryExplicit);
+  inventoryView.ConfigureLevelReadout((owner,key)=>NewInventoryLevelReadout.Describe(owner,CurrentCharacterSnapshot,key));
  }
  private string TrainingInventoryAcquisitionGuide()
  {

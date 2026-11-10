@@ -21,6 +21,8 @@ public partial class NewConfiguredSourceInventoryView : Control
  private Func<string> trainingReadBlock=()=>"读取入口未就绪";
  private Action? trainingReadRefresh;
  public void ConfigureTrainingReadRefresh(Func<string> block,Action refresh){trainingReadBlock=block;trainingReadRefresh=refresh;}
+ private Func<NewInventoryClientOwner,string,string> levelReadout=(_,_)=>"";
+ public void ConfigureLevelReadout(Func<NewInventoryClientOwner,string,string> readout)=>levelReadout=readout??throw new ArgumentNullException(nameof(readout));
  private bool trainingEntryNotice;
  private Func<bool> trainingOutcomeUnknown=()=>false;
  private bool TrainingOutcomeBlocked=>trainingEntryNotice||trainingOutcomeUnknown();

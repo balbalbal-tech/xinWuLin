@@ -1,0 +1,274 @@
+{
+  "status": "ready_for_review_not_published",
+  "batch": "readout",
+  "atomicSourceCount": 4,
+  "production": [
+    {
+      "destination": "client/Business/Inventory/NewInventoryLevelReadout.cs",
+      "base": null,
+      "candidate": {
+        "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-preparation-20261110/NewInventoryLevelReadout.cs",
+        "sha256": "6fde743808ca5f21bc4167101fcab6a73f7c54957bd1a242f2414f8fbbbf4776",
+        "bytes": 1432
+      },
+      "validation": "pure38 + native96 actual compiled helper",
+      "formalBaseAtPreparation": null,
+      "compiledCandidateSha256": "6fde743808ca5f21bc4167101fcab6a73f7c54957bd1a242f2414f8fbbbf4776",
+      "publicationRule": "Recheck exact formal base/absence at publish; atomically publish all sources in this batch."
+    },
+    {
+      "destination": "client/Business/New_ConfiguredWorldMain.Inventory.cs",
+      "base": {
+        "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-preparation-20261110/source-basis/New_ConfiguredWorldMain.Inventory.cs",
+        "sha256": "70f3f6e36c411b431f663a8a1085f312d5030d6b881a4e2b58ceaae03b9250f4",
+        "bytes": 8896
+      },
+      "candidate": {
+        "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-preparation-20261110/New_ConfiguredWorldMain.Inventory.cs",
+        "sha256": "3facf2428081065c4a696b7ceef1ab7188e9b2f22075e1ad43eeb5fecb977ed2",
+        "bytes": 9019
+      },
+      "patch": {
+        "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-preparation-20261110/New_ConfiguredWorldMain.Inventory.cs.patch",
+        "sha256": "667d70aa0b9bcd84b36633f03576fdeea52b455621d9d972b2f2d7d74e0f927a",
+        "bytes": 809
+      },
+      "uniqueHunk": {
+        "path": "client/Business/New_ConfiguredWorldMain.Inventory.cs",
+        "before": "  inventoryView.ConfigureTrainingReadRefresh(TrainingInventoryReadBlock,RefreshTrainingInventoryExplicit);",
+        "after": "  inventoryView.ConfigureTrainingReadRefresh(TrainingInventoryReadBlock,RefreshTrainingInventoryExplicit);\n  inventoryView.ConfigureLevelReadout((owner,key)=>NewInventoryLevelReadout.Describe(owner,CurrentCharacterSnapshot,key));",
+        "baselineSha256": "70f3f6e36c411b431f663a8a1085f312d5030d6b881a4e2b58ceaae03b9250f4",
+        "candidateSha256": "3facf2428081065c4a696b7ceef1ab7188e9b2f22075e1ad43eeb5fecb977ed2"
+      },
+      "validation": "Main hook now unified compile verified; not native executed by pure38/native96",
+      "formalBaseAtPreparation": {
+        "path": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/Business/New_ConfiguredWorldMain.Inventory.cs",
+        "sha256": "70f3f6e36c411b431f663a8a1085f312d5030d6b881a4e2b58ceaae03b9250f4",
+        "bytes": 8896
+      },
+      "compiledCandidateSha256": "3facf2428081065c4a696b7ceef1ab7188e9b2f22075e1ad43eeb5fecb977ed2",
+      "publicationRule": "Recheck exact formal base/absence at publish; atomically publish all sources in this batch."
+    },
+    {
+      "destination": "client/UI/NewConfiguredSourceInventoryView.cs",
+      "base": {
+        "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-preparation-20261110/source-basis/NewConfiguredSourceInventoryView.cs",
+        "sha256": "e128d656b782efe16e6ee5c74f7850393bfbd404349c0e752e201d06128922c6",
+        "bytes": 14713
+      },
+      "candidate": {
+        "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-preparation-20261110/NewConfiguredSourceInventoryView.cs",
+        "sha256": "e3b1bd33a681a91b3ef92735922f925ae74e024cf09b6991a4b8fbaa237db92e",
+        "bytes": 14951
+      },
+      "patch": {
+        "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-preparation-20261110/NewConfiguredSourceInventoryView.cs.patch",
+        "sha256": "00b9a639432c4514a88b5e72edc485233254e6472734ada9e0503355355affe2",
+        "bytes": 776
+      },
+      "uniqueHunk": {
+        "path": "client/UI/NewConfiguredSourceInventoryView.cs",
+        "before": " private bool trainingEntryNotice;",
+        "after": " private Func<NewInventoryClientOwner,string,string> levelReadout=(_,_)=>\"\";\n public void ConfigureLevelReadout(Func<NewInventoryClientOwner,string,string> readout)=>levelReadout=readout??throw new ArgumentNullException(nameof(readout));\n private bool trainingEntryNotice;",
+        "baselineSha256": "e128d656b782efe16e6ee5c74f7850393bfbd404349c0e752e201d06128922c6",
+        "candidateSha256": "e3b1bd33a681a91b3ef92735922f925ae74e024cf09b6991a4b8fbaa237db92e"
+      },
+      "validation": "actual native96 compiled View/Details source PDB verified",
+      "formalBaseAtPreparation": {
+        "path": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/NewConfiguredSourceInventoryView.cs",
+        "sha256": "e128d656b782efe16e6ee5c74f7850393bfbd404349c0e752e201d06128922c6",
+        "bytes": 14713
+      },
+      "compiledCandidateSha256": "e3b1bd33a681a91b3ef92735922f925ae74e024cf09b6991a4b8fbaa237db92e",
+      "publicationRule": "Recheck exact formal base/absence at publish; atomically publish all sources in this batch."
+    },
+    {
+      "destination": "client/UI/NewConfiguredSourceInventoryView.Details.cs",
+      "base": {
+        "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-preparation-20261110/source-basis/NewConfiguredSourceInventoryView.Details.cs",
+        "sha256": "dda78c6ee56ca23517b88b63c9404d73eefba64d879e073698abeb7c35d1cff8",
+        "bytes": 15368
+      },
+      "candidate": {
+        "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-preparation-20261110/NewConfiguredSourceInventoryView.Details.cs",
+        "sha256": "2c62624170b379857f4f6721cbbb8139f8b0c70dcb8c33c712286197079900d9",
+        "bytes": 15395
+      },
+      "patch": {
+        "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-preparation-20261110/NewConfiguredSourceInventoryView.Details.cs.patch",
+        "sha256": "ce274b2c70e8a1f32e05b0b62ffeb34826da6534d4ac6ddbc46dc822e906fb56",
+        "bytes": 1642
+      },
+      "uniqueHunk": {
+        "path": "client/UI/NewConfiguredSourceInventoryView.Details.cs",
+        "before": "{NewInventoryOriginalRequirementsProjection.Describe(key)}\\n{originalDescription}",
+        "after": "{NewInventoryOriginalRequirementsProjection.Describe(key)}\\n{levelReadout(owner,key)}\\n{originalDescription}",
+        "baselineSha256": "dda78c6ee56ca23517b88b63c9404d73eefba64d879e073698abeb7c35d1cff8",
+        "candidateSha256": "2c62624170b379857f4f6721cbbb8139f8b0c70dcb8c33c712286197079900d9"
+      },
+      "validation": "actual native96 compiled View/Details source PDB verified",
+      "formalBaseAtPreparation": {
+        "path": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/NewConfiguredSourceInventoryView.Details.cs",
+        "sha256": "dda78c6ee56ca23517b88b63c9404d73eefba64d879e073698abeb7c35d1cff8",
+        "bytes": 15368
+      },
+      "compiledCandidateSha256": "2c62624170b379857f4f6721cbbb8139f8b0c70dcb8c33c712286197079900d9",
+      "publicationRule": "Recheck exact formal base/absence at publish; atomically publish all sources in this batch."
+    }
+  ],
+  "priorFrozenManifest": {
+    "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-publication-v2-20261110/publication-manifest.json",
+    "sha256": "5ca0dbdcbe9033305f3c830fb52bea573dd199ea0c72d27d89ee9642d1d895cd",
+    "bytes": 13712
+  },
+  "unifiedCompile": {
+    "result": {
+      "path": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/UnifiedClientDeltaCompile/FIRST-RESULT.json",
+      "sha256": "89fca33e4471e374f0c4a147857378880fc9f4b443747e5a0e6e7e1653d8ca8a",
+      "bytes": 1742
+    },
+    "identity": {
+      "path": "/workspace/scratch/82170c2f696a/unified-client-delta-compile-first01-20261110/IDENTITY-RESULT.json",
+      "sha256": "d41144931fa5cdb16f3ff4d1b39ed14617388744f3fd78235eaf2745ee402877",
+      "bytes": 7291
+    },
+    "contract": {
+      "path": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/UnifiedClientDeltaCompile/INPUT-CONTRACT.json",
+      "sha256": "b2c175ebb4107544aaa18e75e29b34c16d0f9831c597d43da1294a54c39bf694",
+      "bytes": 7177
+    },
+    "preservation4543": {
+      "path": "/workspace/scratch/82170c2f696a/unified-client-delta-compile-first01-20261110/PRESERVED-SHA256.json",
+      "sha256": "f9b22f9ecd72c8728df2c2d2c3cd17409abd6660e32affb418df25ce3d589231",
+      "bytes": 947267
+    },
+    "clientDllSha256": "a0713183bb8f9fb36f3b194b226ec9d28dcbd0605339d7901f49a66c11089ef3",
+    "clientSources": 1518,
+    "scope": "Complete Client compiled with 9 overlays including combat1184 three sources. These two publication batches EXCLUDE combat1184. Separate publication subsets were NOT separately recompiled. No new native or Main gameplay execution.",
+    "warnings": "CS8602 New_ConfiguredWorldMain.BasicAttack.cs(54,57)"
+  },
+  "evidenceReferences": [
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-validation-20261110/RESULT.md",
+      "sha256": "6f438e530792e5c87e7dd26409faf82f7cee7123cc04368cd4f7be877a08ad29",
+      "bytes": 1584
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-validation-20261110/first01.log",
+      "sha256": "7576747712ee360c958440225c8a445e503e9cbe1a3ac7963ac1b84f95f83042",
+      "bytes": 4915
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-validation-20261110/first01.log.result.json",
+      "sha256": "44fbc367d4156ae3e312393e4db377e2f8ee2a327384d42b8c71ecca1055e463",
+      "bytes": 284
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-validation-20261110/first01-preserved/sha256.json",
+      "sha256": "c5c54ecb97bb47cb8a5afda59c422b3439c129b634aa2e1077d7dbf2449c2ac3",
+      "bytes": 7593
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-native-20261110/wheelpair01.log",
+      "sha256": "e217ac9b1e94d83eb45085693b042a117a67114bff26b1e770970129891f5c91",
+      "bytes": 473096
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-native-20261110/wheelpair01.log.result.json",
+      "sha256": "5039b6ec14934d06a7fda2016a8956d91172a1896e988d67e3d9b389ac808062",
+      "bytes": 299
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-native-20261110/wheelpair01.disk.json",
+      "sha256": "43dbfc177a63117f3d36da20494bfa831609946af3ccdd864303bf99bd9522ce",
+      "bytes": 396
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-native-20261110/observations.json",
+      "sha256": "2af172c6684f00a3786660f8a6f0f7fd27da806d547aa33d732a985b5894ea0e",
+      "bytes": 3977
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-native-20261110/wheelpair01-preserved/sha256.json",
+      "sha256": "afaebfc262784d3976552dd4709c80b0a9ae29c009f27f4e8363def2d5a7d487",
+      "bytes": 48463
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-native-20261110/wheelpair01-preserved/scope.json",
+      "sha256": "85f1dadfe26e43d5160a4204df86d59726959d66cd297f51ae2f6b658c9e4c34",
+      "bytes": 520
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-native-20261110/wheelpair-inputs.json",
+      "sha256": "1bff1eeab9ca68de0a0752223e17492e96f86ae32f4cd9be2f3b69b3e8c77450",
+      "bytes": 20399
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-native-20261110/compiled-sources.json",
+      "sha256": "686fe200a930567991d7cac5dc8a84d32cdb5f090ef5c02a65684c3beafa8453",
+      "bytes": 3139
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-native-20261110/shared-donor-fixed.json",
+      "sha256": "83da37db1fb7526db88907664c243fc117731210e17da570dd7fcb33b8321ab6",
+      "bytes": 1082
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-native-20261110/copy-closure.json",
+      "sha256": "c438b923cff8df00f8d1d3d3d397f28cee72cd79a3557875841bfd9c54ea93c2",
+      "bytes": 16967
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-native-20261110/copy-postcheck.json",
+      "sha256": "200b5b4923d5dc3e1e4a7e7c5577e6beade543019c06ce68f7e50e430e8db6a5",
+      "bytes": 100
+    }
+  ],
+  "failurePreservationReferences": [
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-native-20261110/first01-preserved/sha256.json",
+      "sha256": "4f2469bb9fc1134585d11ecbf626d2cbc2c69e9f1c1fd96a70a253241cdd85c2",
+      "bytes": 9857
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-native-20261110/fixed01-preserved/sha256.json",
+      "sha256": "443ce957c4a77738d12d452633fc74f814924e2dd714c784c8835c4bc761a2dd",
+      "bytes": 30577
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-native-20261110/fixed02-preserved/sha256.json",
+      "sha256": "5041ef57cfcfc30fe7cf0f872a473add8fce79e3b8ad505a19bb5b6b0d3d1112",
+      "bytes": 30014
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-native-20261110/geometry01-preserved/sha256.json",
+      "sha256": "5e693cf8daaee64220179d870db6342f4d2a4a615673718b77d8e3010d9c6930",
+      "bytes": 32649
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-native-20261110/acceptance01-preserved/sha256.json",
+      "sha256": "dd75666e1dbdb86472e99e1df720c3ee2f75aa28e789f2e39b74ff2aaa1ba9e9",
+      "bytes": 35315
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-native-20261110/route01-preserved/sha256.json",
+      "sha256": "07004c587b10e3831e97e83dd77e1cadefa77855e59dddd6709c637b5208822a",
+      "bytes": 38571
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-native-20261110/passive01-preserved/sha256.json",
+      "sha256": "a5526c8d2aeae9e8ed14dd8c5e68f8dcd17e23d4dfc07fec2c51df977a07e567",
+      "bytes": 42788
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-level-readout-native-20261110/scrollroute01-preserved/sha256.json",
+      "sha256": "07b97d95a9c2e09de5fe0e6e310b144e6a479c76e1c629769765ae16e0d84e16",
+      "bytes": 45497
+    }
+  ],
+  "boundaries": [
+    "Pure38 helper and native96 actual View/Details retained; Main Inventory hook now compile verified only.",
+    "Synthetic admitted providers; no Store/TCP/OS screenshot. Local engine source identity mismatch remains unresolved.",
+    "All 4 sources together; no item authority added."
+  ]
+}
