@@ -1,0 +1,47 @@
+using Jianxia2.Shared.ConfiguredWorld;
+namespace Jianxia2.Client.Business;
+public partial class NewConfiguredWorldMain
+{
+ private sealed class Connection {internal bool Connected=true;internal int Receive=1;internal bool IsReceiveGeneration(int g)=>g==Receive;}
+ private sealed record Options(bool OrdinaryLobbyEnabled,string? QuestPolicy);
+ private sealed class Wire {internal bool EnteredWorld=true;}
+ private sealed record Context(object Transport,int TransportGeneration,long ConnectionGeneration,string CharacterId,NewConfiguredWorldPosition Position,bool CanInteract);
+ private sealed class Map {internal int Opens;internal void Toggle()=>Opens++;}
+ private bool gracefulExitStarted,exiting;private Options? options=new(true,"fixed-policy");private object? lobbyLease=new();private Connection connection=new();private object lobbyTransport;
+ private int generation=1,lobbyGeneration=1,lobbyReceiveGeneration=1;private Wire? lobbyWire=new();private NewCharacterDirectoryRow? lobbyAdmittedCharacter;private string ordinaryLifeCharacter="character";
+ private bool SourceHudVisible=true,PlayerHealthAllowsAction=true,defaultGenericNegotiated=true;
+ private NewTalkFamilyBindingInput? defaultGenericBinding,firstTaskSourceBinding;
+ private Context? DefaultGenericContext;private NewFirstTaskSourceDisplay? firstTaskSourceDisplay;private Map worldMap=new();internal int Cancels,Closes;
+ private void CancelClickAttack()=>Cancels++;private void CloseNpc()=>Closes++;
+ internal NewConfiguredWorldMain(NewTalkFamilyBindingInput binding,int career)
+ {
+  lobbyTransport=connection;defaultGenericBinding=firstTaskSourceBinding=binding;lobbyAdmittedCharacter=new("slot","character","fixture",career,"policy");
+  DefaultGenericContext=new(connection,1,1,"character",new(25,1000025,1,1,0,0),true);
+ }
+ internal NewFirstTaskSourceDisplay? Capture()
+ {var owner=CurrentFirstTaskSourceOwner();var source=NewFirstTaskSource.Read(defaultGenericBinding,lobbyAdmittedCharacter?.Career??0);return firstTaskSourceDisplay=owner is not null&&source is not null?new(owner,source):null;}
+ internal void Click(NewFirstTaskSourceDisplay row)=>OpenFirstTaskSourceMap(row);
+ internal int OpenCount=>worldMap.Opens;
+ internal bool OwnerExists=>CurrentFirstTaskSourceOwner() is not null;
+ internal void Fault(string key)
+ {
+  switch(key)
+  {
+   case "graceful":gracefulExitStarted=true;break;case "exit":exiting=true;break;
+   case "lobby_disabled":options=options! with{OrdinaryLobbyEnabled=false};break;case "lease":lobbyLease=null;break;
+   case "transport":lobbyTransport=new();break;case "local_generation":lobbyGeneration=2;break;
+   case "disconnected":connection.Connected=false;break;case "receive_generation":connection.Receive=2;break;
+   case "not_entered":lobbyWire!.EnteredWorld=false;break;case "no_character":lobbyAdmittedCharacter=null;break;
+   case "life_character":ordinaryLifeCharacter="other";break;case "hud":SourceHudVisible=false;break;
+   case "health":PlayerHealthAllowsAction=false;break;case "negotiation":defaultGenericNegotiated=false;break;
+   case "binding":defaultGenericBinding=null;break;case "context":DefaultGenericContext=null;break;
+   case "interaction":DefaultGenericContext=DefaultGenericContext! with{CanInteract=false};break;
+   case "task_character":DefaultGenericContext=DefaultGenericContext! with{CharacterId="other"};break;
+   case "career":lobbyAdmittedCharacter=lobbyAdmittedCharacter! with{Career=9};break;
+   case "policy":options=options! with{QuestPolicy=null};break;
+   case "map_epoch":DefaultGenericContext=DefaultGenericContext! with{Position=DefaultGenericContext.Position with{MapEpoch=2}};break;
+   case "server_generation":DefaultGenericContext=DefaultGenericContext! with{ConnectionGeneration=2};break;
+   case "replace_display":firstTaskSourceDisplay=null;break;
+  }
+ }
+}

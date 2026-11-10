@@ -1,0 +1,52 @@
+using Jianxia2.Client.Business;
+using Jianxia2.Shared.ConfiguredWorld;
+using System.Reflection.Metadata;
+using System.Text.Json.Nodes;
+using System.IO.Compression;
+public static class Program
+{
+ static int checks;static void Check(bool b,string why){if(!b)throw new Exception(why);checks++;}
+ static readonly string config="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/config/new-configured-world";
+ static NewTalkFamilyBindingInput Load(Action<JsonObject>? change=null)
+ {
+  byte[] npc=File.ReadAllBytes(Path.Combine(config,"npc-readonly-source.v1.json.gz"));
+  if(change is not null)
+  {
+   using var gzip=new GZipStream(new MemoryStream(npc),CompressionMode.Decompress);var node=JsonNode.Parse(gzip)!.AsObject();change(node);
+   using var ms=new MemoryStream();using(var zip=new GZipStream(ms,CompressionLevel.SmallestSize,true)){var b=System.Text.Encoding.UTF8.GetBytes(node.ToJsonString());zip.Write(b);}npc=ms.ToArray();
+  }
+  return NewGuide1206BindingInput.Compile(File.ReadAllBytes(Path.Combine(config,"ordinary-guide1206-1209-source-deployment.v2.json")),npc,File.ReadAllBytes(Path.Combine(config,"talk-family-source-dialogue.v1.json")),File.ReadAllBytes(Path.Combine(config,"talk-kill-source-dialogue.v1.json"))).FourTaskPresentation.TalkInput;
+ }
+ public static void Main()
+ {
+  using var m=System.Text.Json.JsonDocument.Parse(File.ReadAllText(Environment.GetEnvironmentVariable("NAME_OWNER_MANIFEST")!));var asm=typeof(Program).Assembly;
+  using var pe=new System.Reflection.PortableExecutable.PEReader(File.OpenRead(asm.Location));var md=pe.GetMetadataReader();Check(asm.ManifestModule.ModuleVersionId==md.GetGuid(md.GetModuleDefinition().Mvid),"loaded owner source PE");
+  using var pp=MetadataReaderProvider.FromPortablePdbStream(File.OpenRead(Path.ChangeExtension(asm.Location,".pdb")));var pdb=pp.GetMetadataReader();var entry=pe.ReadDebugDirectory().Single(e=>e.Type==System.Reflection.PortableExecutable.DebugDirectoryEntryType.CodeView);var cv=pe.ReadCodeViewDebugDirectoryData(entry);var id=pdb.DebugMetadataHeader!.Id;
+  Check(cv.Guid==new Guid(id.AsSpan(0,16))&&entry.Stamp==System.Buffers.Binary.BinaryPrimitives.ReadUInt32LittleEndian(id.AsSpan(16,4))&&cv.Age==1,"complete PDB identity");
+  foreach(var source in m.RootElement.GetProperty("sources").EnumerateObject()){var d=pdb.Documents.Select(h=>pdb.GetDocument(h)).Single(d=>pdb.GetString(d.Name)==source.Name);Check(Convert.ToHexString(pdb.GetBlobBytes(d.Hash)).ToLowerInvariant()==source.Value.GetString(),"actual document "+source.Name);}
+  var shared=typeof(NewCharacterDirectoryRow).Assembly;Check(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(shared.Location))).ToLowerInvariant()==m.RootElement.GetProperty("references").EnumerateObject().Single().Value.GetString(),"actual loaded Shared name-row type");
+
+
+  var binding=Load();
+  foreach(int career in new[]{1,2,3})
+  {
+   var source=NewFirstTaskSource.Read(binding,career)!;Check(source.QuestId==(career==1?1201u:career==2?1204u:1207u),"actual source career branch");Check(source.MapId==1&&source.NpcName=="少林方丈玄慈"&&source.X==-23.374500274658203&&source.Z==-28.06679916381836,"exact original publisher geometry");
+   Check(source.Help.Contains("不表示当前可接或尚未接取")&&source.Help.Contains("服务器核验"),"source-only no availability assertion");
+   var good=new NewConfiguredWorldMain(binding,career);var row=good.Capture()!;Check(good.OpenCount==0&&good.Cancels==0&&good.Closes==0,"render no action");good.Click(row);Check(good.OpenCount==1&&good.Cancels==1&&good.Closes==1,"exact old map gate body reused");
+   foreach(string fault in new[]{"graceful","exit","lobby_disabled","lease","transport","local_generation","disconnected","receive_generation","not_entered","no_character","life_character","hud","health","negotiation","binding","context","interaction","task_character","career","policy","map_epoch","server_generation","replace_display"})
+   {
+    var owner=new NewConfiguredWorldMain(binding,career);row=owner.Capture()!;owner.Fault(fault);owner.Click(row);bool allows=fault=="policy"&&career!=1;Check(owner.OpenCount==(allows?1:0),"old display gate "+career+fault);
+   }
+  }
+  foreach(int bad in new[]{-1,0,4,9})Check(NewFirstTaskSource.Read(binding,bad) is null,"unknown career hidden");Check(NewFirstTaskSource.Read(null,1) is null,"missing source hidden");
+  foreach(string field in new[]{"questReqMinLv","questReqCareer"})
+  {
+   var changed=Load(root=>{var n=root["npcs"]!.AsArray().Single(n=>n!["entityId"]!.GetValue<uint>()==100013154)!;var c=n["choices"]!.AsArray().Single(c=>c!["key"]!.GetValue<string>()=="quest:1201:publisher")!;c["sourceFields"]![field]=99;});
+   Check(NewFirstTaskSource.Read(changed,1) is null,"typed1201 canonical source mismatch hidden "+field);
+   Check(NewFirstTaskSource.Read(changed,2) is not null,"valid generic branch not relabelled typed1201");
+  }
+  var o=new NewFirstTaskSourceOwner(new(),1,1,1,"character",1,binding,1);Check(o.Same(o with{}),"same immutable owner");
+  foreach(var other in new[]{o with{Transport=new()},o with{LocalGeneration=2},o with{ReceiveGeneration=2},o with{ServerGeneration=2},o with{CharacterId="other"},o with{Career=2},o with{Binding=new()},o with{MapEpoch=2}})Check(!o.Same(other),"owner scope mismatch rejected");
+  Console.WriteLine($"PASS TOTAL {checks} FIRST_TASK_SOURCE_AND_EXACT_MAIN_OWNER; source-only, peripheral connection/map spies, no network/task/teleport");
+ }
+}

@@ -1,0 +1,79 @@
+using Godot;
+using Jianxia2.Client.Business;
+using Jianxia2.Client.UI;
+using Jianxia2.Shared.ConfiguredWorld;
+using System.Reflection.Metadata;
+using System.Text.Json.Nodes;
+using System.IO.Compression;
+public partial class FirstTaskSourceHarness:Node
+{
+ int checks,opens;NewFirstTaskSourceHudView view=null!;
+ void Check(bool b,string t){if(!b)throw new Exception(t);GD.Print($"PASS {++checks} {t}");}
+ static readonly string config="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/config/new-configured-world";
+ static NewTalkFamilyBindingInput Load(Action<JsonObject>? change=null)
+ {
+  byte[] npc=File.ReadAllBytes(Path.Combine(config,"npc-readonly-source.v1.json.gz"));
+  if(change is not null)
+  {
+   using var gzip=new GZipStream(new MemoryStream(npc),CompressionMode.Decompress);var node=JsonNode.Parse(gzip)!.AsObject();change(node);
+   using var ms=new MemoryStream();using(var zip=new GZipStream(ms,CompressionLevel.SmallestSize,true)){var b=System.Text.Encoding.UTF8.GetBytes(node.ToJsonString());zip.Write(b);}npc=ms.ToArray();
+  }
+  return NewGuide1206BindingInput.Compile(File.ReadAllBytes(Path.Combine(config,"ordinary-guide1206-1209-source-deployment.v2.json")),npc,File.ReadAllBytes(Path.Combine(config,"talk-family-source-dialogue.v1.json")),File.ReadAllBytes(Path.Combine(config,"talk-kill-source-dialogue.v1.json"))).FourTaskPresentation.TalkInput;
+ }
+
+ public override async void _Ready()
+ {
+  try
+  {
+  using var m=System.Text.Json.JsonDocument.Parse(File.ReadAllText(System.Environment.GetEnvironmentVariable("NAME_OWNER_MANIFEST")!));
+  foreach(var asm in new[]{GetType().Assembly,typeof(NewCharacterDirectoryRow).Assembly})
+  {
+   var pinned=m.RootElement.GetProperty("runtime_assemblies").GetProperty(asm.GetName().Name!);string file=pinned.GetProperty("file").GetString()!;
+   using var pe=new System.Reflection.PortableExecutable.PEReader(File.OpenRead(file));var md=pe.GetMetadataReader();
+   Check(asm.FullName==System.Reflection.AssemblyName.GetAssemblyName(file).FullName&&asm.ManifestModule.ModuleVersionId==md.GetGuid(md.GetModuleDefinition().Mvid),"loaded assembly identity matches fixed PE: "+asm.GetName().Name);
+   string sha=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(file))).ToLowerInvariant();
+   if(pinned.TryGetProperty("sha256",out var expected))Check(sha==expected.GetString(),"fixed dependency SHA: "+asm.GetName().Name);
+   using var pp=MetadataReaderProvider.FromPortablePdbStream(File.OpenRead(Path.ChangeExtension(file,".pdb")));var pdb=pp.GetMetadataReader();
+   var entry=pe.ReadDebugDirectory().Single(e=>e.Type==System.Reflection.PortableExecutable.DebugDirectoryEntryType.CodeView);var cv=pe.ReadCodeViewDebugDirectoryData(entry);var id=pdb.DebugMetadataHeader!.Id;
+   Check(cv.Guid==new Guid(id.AsSpan(0,16))&&entry.Stamp==System.Buffers.Binary.BinaryPrimitives.ReadUInt32LittleEndian(id.AsSpan(16,4))&&cv.Age==1,"complete PDB identity: "+asm.GetName().Name);
+   var checksum=pe.ReadPdbChecksumDebugDirectoryData(pe.ReadDebugDirectory().Single(e=>e.Type==System.Reflection.PortableExecutable.DebugDirectoryEntryType.PdbChecksum));var bytes=File.ReadAllBytes(Path.ChangeExtension(file,".pdb"));bytes.AsSpan(pdb.DebugMetadataHeader.IdStartOffset,20).Clear();
+   Check(checksum.AlgorithmName=="SHA256"&&checksum.Checksum.SequenceEqual(System.Security.Cryptography.SHA256.HashData(bytes)),"normalized PDB checksum: "+asm.GetName().Name);
+   if(asm==GetType().Assembly)foreach(var source in m.RootElement.GetProperty("sources").EnumerateObject()){var d=pdb.Documents.Select(h=>pdb.GetDocument(h)).Single(d=>pdb.GetString(d.Name)==source.Name);Check(Convert.ToHexString(pdb.GetBlobBytes(d.Hash)).ToLowerInvariant()==source.Value.GetString(),"actual document "+source.Name);}
+   GD.Print("RUNTIME_FIXED_PE "+asm.FullName+" SHA256="+sha+"; loaded MVID matched PE/PDB, not loaded-memory hashing");
+  }
+   var binding=Load();GetTree().Root.Size=new(1280,720);var canvas=new CanvasLayer();AddChild(canvas);view=new();canvas.AddChild(view);
+   var font=new FontFile{Data=File.ReadAllBytes("/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/assets/fonts/simhei.ttf"),AllowSystemFallback=false};view.Theme=new Theme{DefaultFont=font,DefaultFontSize=16};
+   Action<NewFirstTaskSourceDisplay> open=row=>{opens++;view.Present(null,_=>{});};
+   await Frames();var button=view.GetNode<Button>("FirstTaskSourceMap");
+   NewFirstTaskSourceDisplay Display(int career)=>new(new(new(),1,1,1,"character",career,binding,1),NewFirstTaskSource.Read(binding,career)!);
+   foreach(int career in new[]{1,2,3})
+   {
+    var row=Display(career);int before=opens;view.Present(row,open);await Frames();
+    Check(view.IsVisibleInTree()&&!button.Disabled&&button.Text.Contains(row.Source.QuestId.ToString()),"source HUD visible exact career "+career);
+    Check(button.Text.Contains("主线起点（来源）")&&button.Text.Contains("少林方丈玄慈")&&button.TooltipText.Contains("不表示当前可接或尚未接取")&&button.TooltipText.Contains("X -23.3745 / Z -28.0668"),"source-only caption and exact coordinate tooltip");
+    Check(opens==before,"presentation sends no map/task action");
+    GD.Print($"HUD_COORDINATES career={career} windowSize={GetTree().Root.Size} contentScaleSize={GetTree().Root.ContentScaleSize} contentScaleMode={GetTree().Root.ContentScaleMode} viewportVisibleRect={GetViewport().GetVisibleRect()} viewGlobalRect={view.GetGlobalRect()} buttonGlobalRect={button.GetGlobalRect()} viewCanvasTransform={view.GetCanvasTransform()} buttonCanvasTransform={button.GetCanvasTransform()} viewGlobalTransform={view.GetGlobalTransform()} buttonGlobalTransform={button.GetGlobalTransform()}");
+    var rect=button.GetGlobalRect();CheckBounds(button,new(1280,720),"button inside viewport");
+    Check(button.Text.Split('\n').All(line=>font.GetStringSize(line,fontSize:16).X<=rect.Size.X-16),"source caption fits actual font width");
+    await Click(button);Check(opens==before+1&&!view.Visible,"physical click only explicit map callback then HUD retirement");
+   }
+   var old=Display(2);view.Present(old,open);await Frames();var stale=(Callable)button.GetSignalConnectionList(Button.SignalName.Pressed)[0]["callable"];
+   var next=Display(3);view.Present(next,open);await Frames();int count=opens;stale.Call();Check(opens==count,"old career/owner callback cannot invoke current map entry");
+   var current=(Callable)button.GetSignalConnectionList(Button.SignalName.Pressed)[0]["callable"];view.Present(null,open);current.Call();Check(opens==count&&!view.Visible&&button.Disabled,"missing owner hides and retires current callback");
+   GetTree().Root.Size=new(960,600);view.Present(Display(1),open);await Frames();CheckBounds(button,new(960,600),"narrow viewport retains complete entry");await Click(button);Check(opens==count+1,"narrow physical map entry works");
+   view.QueueFree();await Frames();GD.Print($"PASS TOTAL {checks} FIRST_TASK_SOURCE_NATIVE_HUD; actual source/UI, map callback spy; no Main/network/task operations");GetTree().Quit();
+  }
+  catch(Exception e){GD.PrintErr(e);GetTree().Quit(1);}
+ }
+ void CheckBounds(Button button,Vector2I expectedWindow,string label)
+ {
+  var viewport=GetViewport();var window=GetTree().Root;var logical=button.GetCanvasTransform()*button.GetGlobalRect();
+  var final=viewport.GetFinalTransform();var physical=final*logical;var physicalViewport=new Rect2(Vector2.Zero,window.Size);
+  GD.Print($"HUD_BOUNDS expectedWindow={expectedWindow} actualWindow={window.Size} logicalViewport={viewport.GetVisibleRect()} logicalButton={logical} viewportToWindowFinal={final} physicalButton={physical} physicalViewport={physicalViewport}");
+  Check(window.Size==expectedWindow,"actual physical window size "+expectedWindow);
+  Check(viewport.GetVisibleRect().Encloses(logical),label+" (actual logical viewport)");
+  Check(physicalViewport.Encloses(physical),label+" (engine final transform physical window)");
+ }
+ async Task Frames(){for(int i=0;i<3;i++)await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);}
+ async Task Click(Button button){var p=button.GetGlobalRect().GetCenter();GetViewport().PushInput(new InputEventMouseMotion{Position=p,GlobalPosition=p},true);await Frames();GetViewport().PushInput(new InputEventMouseButton{Position=p,GlobalPosition=p,ButtonIndex=MouseButton.Left,Pressed=true},true);await Frames();GetViewport().PushInput(new InputEventMouseButton{Position=p,GlobalPosition=p,ButtonIndex=MouseButton.Left,Pressed=false},true);await Frames();}
+}

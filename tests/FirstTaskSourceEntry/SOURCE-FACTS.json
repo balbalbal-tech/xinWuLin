@@ -1,0 +1,80 @@
+{
+  "firstSourceRows": [
+    {
+      "career": 1,
+      "questId": 1201,
+      "sourceRowSha256": "b3cb3d9424203b2e4c184c5cd356d90418405e48b0b52c09bde8fe9850f80929",
+      "minLevel": 1,
+      "maxLevel": 0,
+      "careerMask": 2,
+      "prerequisites": null,
+      "autoAccept": false,
+      "publisher": {
+        "entityId": 100013154,
+        "spawnId": 13154,
+        "prototypeId": 1001,
+        "mapId": 1,
+        "name": "少林方丈玄慈",
+        "sourceRecordSha256": "e4a721ee756ebbbe4444f0d496f7a4e59c93f8d9a99ad733511f894650228a17",
+        "sourcePosition": {
+          "x": -23.374500274658203,
+          "y": 0.0,
+          "z": -28.06679916381836,
+          "heading": 180.0
+        }
+      }
+    },
+    {
+      "career": 2,
+      "questId": 1204,
+      "sourceRowSha256": "4e36767a93789c4d8ee8530bb8699b30223c6f67e74d1a50fac28a60e0359f35",
+      "minLevel": 1,
+      "maxLevel": 0,
+      "careerMask": 4,
+      "prerequisites": null,
+      "autoAccept": false,
+      "publisher": {
+        "EntityId": 100013154,
+        "MapId": 1,
+        "PrototypeId": 1001,
+        "SourceSha256": "e4a721ee756ebbbe4444f0d496f7a4e59c93f8d9a99ad733511f894650228a17",
+        "SpawnId": 13154
+      }
+    },
+    {
+      "career": 3,
+      "questId": 1207,
+      "sourceRowSha256": "2ea719e5a755cc1f1c5e858fd5b70cbab9cd94c6e0b11c892d9b8a522a98064c",
+      "minLevel": 1,
+      "maxLevel": 0,
+      "careerMask": 8,
+      "prerequisites": null,
+      "autoAccept": false,
+      "publisher": {
+        "EntityId": 100013154,
+        "MapId": 1,
+        "PrototypeId": 1001,
+        "SourceSha256": "e4a721ee756ebbbe4444f0d496f7a4e59c93f8d9a99ad733511f894650228a17",
+        "SpawnId": 13154
+      }
+    }
+  ],
+  "freshMap": 25,
+  "freshMapName": "泉州",
+  "publisherMap": 1,
+  "publisherMapName": "新手村武林盟",
+  "publisherX": -23.374500274658203,
+  "publisherZ": -28.06679916381836,
+  "runtimeAvailabilityNotInferred": true,
+  "sourceFiles": {
+    "client/Business/New_ConfiguredWorldMain.SourceHud.cs": "b4476e9918debb8c127ff86e1be3bbcfba8bbf62f62918eded590f40116d7cb7",
+    "client/Business/New_ConfiguredWorldMain.TaskTracker.cs": "bcdfb6e1377328abdd06c81bdfb512f29e12382081e1944a4f8632958f103254",
+    "client/Business/New_ConfiguredWorldMain.TaskJournal.cs": "e452cfa7a75b7fc29aa00614b7561cb1c7a96c9a91ffdad95aa1884b148c7567",
+    "client/UI/NewRecordedQuestJournalView.cs": "51dd9635d940f4c8983e80f5ad8f46740c806e2aff312764edb3949cfabee16b",
+    "client/Business/New_ConfiguredWorldMain.Lobby.cs": "2ff3b1fc6c6e23ef63430eca708739f404a815c45369287ca62a31e7a112f327",
+    "client/Business/New_ConfiguredWorldMain.WorldMapNpc.cs": "0a3385e9cc2c34e51101d743cef0b2db143808ae24d0a5077528dd1e0e160c52",
+    "client/Business/New_ConfiguredWorldClientInputs.cs": "a43fe6e0387747e48c5aaaad7598e13a1e347e40f90aa1d91ac3667e031022f8",
+    "shared/New_ConfiguredNpcSourceCatalog.cs": "3f5868d31cce734969e21921cab6e4c2a427937bfe626b185088323fd9debb55",
+    "server-business/Online/New_ConfiguredWorldTravel.cs": "5b63c54afcd302db0a219486fbcc39ba2b6d277856026678a0d8e03eb3d00481"
+  }
+}

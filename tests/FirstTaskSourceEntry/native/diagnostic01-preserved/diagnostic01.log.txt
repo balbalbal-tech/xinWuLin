@@ -1,0 +1,31 @@
+ALL_INPUTS_PINNED_NO_NEW_ASSET_COPY
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  FirstTaskSourceHarness -> /workspace/scratch/82170c2f696a/main-integration-validation-20261109/first-task-source-native-20261110/.godot/mono/temp/bin/Debug/FirstTaskSourceHarness.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.81
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 loaded assembly identity matches fixed PE: FirstTaskSourceHarness
+PASS 2 complete PDB identity: FirstTaskSourceHarness
+PASS 3 normalized PDB checksum: FirstTaskSourceHarness
+PASS 4 actual document /workspace/scratch/82170c2f696a/main-integration-validation-20261109/first-task-source-native-20261110/FirstTaskSourceHarness.cs
+PASS 5 actual document /workspace/scratch/82170c2f696a/main-integration-validation-20261109/first-task-source-entry-review-20261110/candidates/New_FirstTaskSource.cs
+PASS 6 actual document /workspace/scratch/82170c2f696a/main-integration-validation-20261109/first-task-source-entry-review-20261110/candidates/New_FirstTaskSourceHudView.cs
+RUNTIME_FIXED_PE FirstTaskSourceHarness, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null SHA256=8184d4ec434297f79e7dc0ecd52ad92f6a6adc5eefe01ef39edeb6be50052e75; loaded MVID matched PE/PDB, not loaded-memory hashing
+PASS 7 loaded assembly identity matches fixed PE: Jianxia2.Shared
+PASS 8 fixed dependency SHA: Jianxia2.Shared
+PASS 9 complete PDB identity: Jianxia2.Shared
+PASS 10 normalized PDB checksum: Jianxia2.Shared
+RUNTIME_FIXED_PE Jianxia2.Shared, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null SHA256=61014fef0cbfcd498647a7eaa8278176c9602d2c997d9aaa04ab009ae23f26cf; loaded MVID matched PE/PDB, not loaded-memory hashing
+PASS 11 source HUD visible exact career 1
+PASS 12 source-only caption and exact coordinate tooltip
+PASS 13 presentation sends no map/task action
+HUD_COORDINATES career=1 windowSize=(1280, 720) contentScaleSize=(1440, 900) contentScaleMode=CanvasItems viewportVisibleRect=(0, 0), (1440, 900) viewGlobalRect=(12, 796), (360, 80) buttonGlobalRect=(12, 796), (360, 80) viewCanvasTransform=[X: (1, 0), Y: (0, 1), O: (0, 0)] buttonCanvasTransform=[X: (1, 0), Y: (0, 1), O: (0, 0)] viewGlobalTransform=[X: (1, 0), Y: (-0, 1), O: (12, 796)] buttonGlobalTransform=[X: (1, 0), Y: (-0, 1), O: (12, 796)]
+System.Exception: button inside viewport
+   at FirstTaskSourceHarness.Check(Boolean b, String t) in /workspace/scratch/82170c2f696a/main-integration-validation-20261109/first-task-source-native-20261110/FirstTaskSourceHarness.cs:line 11
+   at FirstTaskSourceHarness._Ready() in /workspace/scratch/82170c2f696a/main-integration-validation-20261109/first-task-source-native-20261110/FirstTaskSourceHarness.cs:line 56

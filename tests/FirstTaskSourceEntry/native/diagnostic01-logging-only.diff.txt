@@ -1,0 +1,10 @@
+--- fixed02/FirstTaskSourceHarness.cs
++++ diagnostic01/FirstTaskSourceHarness.cs
+@@ -52,6 +52,7 @@
+     Check(view.IsVisibleInTree()&&!button.Disabled&&button.Text.Contains(row.Source.QuestId.ToString()),"source HUD visible exact career "+career);
+     Check(button.Text.Contains("主线起点（来源）")&&button.Text.Contains("少林方丈玄慈")&&button.TooltipText.Contains("不表示当前可接或尚未接取")&&button.TooltipText.Contains("X -23.3745 / Z -28.0668"),"source-only caption and exact coordinate tooltip");
+     Check(opens==before,"presentation sends no map/task action");
++    GD.Print($"HUD_COORDINATES career={career} windowSize={GetTree().Root.Size} contentScaleSize={GetTree().Root.ContentScaleSize} contentScaleMode={GetTree().Root.ContentScaleMode} viewportVisibleRect={GetViewport().GetVisibleRect()} viewGlobalRect={view.GetGlobalRect()} buttonGlobalRect={button.GetGlobalRect()} viewCanvasTransform={view.GetCanvasTransform()} buttonCanvasTransform={button.GetCanvasTransform()} viewGlobalTransform={view.GetGlobalTransform()} buttonGlobalTransform={button.GetGlobalTransform()}");
+     var rect=button.GetGlobalRect();Check(rect.Position.X>=0&&rect.Position.Y>=0&&rect.End.X<=1280&&rect.End.Y<=720,"button inside viewport");
+     Check(button.Text.Split('\n').All(line=>font.GetStringSize(line,fontSize:16).X<=rect.Size.X-16),"source caption fits actual font width");
+     await Click(button);Check(opens==before+1&&!view.Visible,"physical click only explicit map callback then HUD retirement");

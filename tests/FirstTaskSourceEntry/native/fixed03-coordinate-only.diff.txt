@@ -1,0 +1,32 @@
+--- diagnostic01/Probe
++++ fixed03/Probe
+@@ -53,18 +53,27 @@
+     Check(button.Text.Contains("主线起点（来源）")&&button.Text.Contains("少林方丈玄慈")&&button.TooltipText.Contains("不表示当前可接或尚未接取")&&button.TooltipText.Contains("X -23.3745 / Z -28.0668"),"source-only caption and exact coordinate tooltip");
+     Check(opens==before,"presentation sends no map/task action");
+     GD.Print($"HUD_COORDINATES career={career} windowSize={GetTree().Root.Size} contentScaleSize={GetTree().Root.ContentScaleSize} contentScaleMode={GetTree().Root.ContentScaleMode} viewportVisibleRect={GetViewport().GetVisibleRect()} viewGlobalRect={view.GetGlobalRect()} buttonGlobalRect={button.GetGlobalRect()} viewCanvasTransform={view.GetCanvasTransform()} buttonCanvasTransform={button.GetCanvasTransform()} viewGlobalTransform={view.GetGlobalTransform()} buttonGlobalTransform={button.GetGlobalTransform()}");
+-    var rect=button.GetGlobalRect();Check(rect.Position.X>=0&&rect.Position.Y>=0&&rect.End.X<=1280&&rect.End.Y<=720,"button inside viewport");
++    var rect=button.GetGlobalRect();CheckBounds(button,new(1280,720),"button inside viewport");
+     Check(button.Text.Split('\n').All(line=>font.GetStringSize(line,fontSize:16).X<=rect.Size.X-16),"source caption fits actual font width");
+     await Click(button);Check(opens==before+1&&!view.Visible,"physical click only explicit map callback then HUD retirement");
+    }
+    var old=Display(2);view.Present(old,open);await Frames();var stale=(Callable)button.GetSignalConnectionList(Button.SignalName.Pressed)[0]["callable"];
+    var next=Display(3);view.Present(next,open);await Frames();int count=opens;stale.Call();Check(opens==count,"old career/owner callback cannot invoke current map entry");
+    var current=(Callable)button.GetSignalConnectionList(Button.SignalName.Pressed)[0]["callable"];view.Present(null,open);current.Call();Check(opens==count&&!view.Visible&&button.Disabled,"missing owner hides and retires current callback");
+-   GetTree().Root.Size=new(960,600);view.Present(Display(1),open);await Frames();var small=button.GetGlobalRect();Check(small.Position.Y>=0&&small.End.X<=960&&small.End.Y<=600,"narrow viewport retains complete entry");await Click(button);Check(opens==count+1,"narrow physical map entry works");
++   GetTree().Root.Size=new(960,600);view.Present(Display(1),open);await Frames();CheckBounds(button,new(960,600),"narrow viewport retains complete entry");await Click(button);Check(opens==count+1,"narrow physical map entry works");
+    view.QueueFree();await Frames();GD.Print($"PASS TOTAL {checks} FIRST_TASK_SOURCE_NATIVE_HUD; actual source/UI, map callback spy; no Main/network/task operations");GetTree().Quit();
+   }
+   catch(Exception e){GD.PrintErr(e);GetTree().Quit(1);}
+  }
++ void CheckBounds(Button button,Vector2I expectedWindow,string label)
++ {
++  var viewport=GetViewport();var window=GetTree().Root;var logical=button.GetCanvasTransform()*button.GetGlobalRect();
++  var final=viewport.GetFinalTransform();var physical=final*logical;var physicalViewport=new Rect2(Vector2.Zero,window.Size);
++  GD.Print($"HUD_BOUNDS expectedWindow={expectedWindow} actualWindow={window.Size} logicalViewport={viewport.GetVisibleRect()} logicalButton={logical} viewportToWindowFinal={final} physicalButton={physical} physicalViewport={physicalViewport}");
++  Check(window.Size==expectedWindow,"actual physical window size "+expectedWindow);
++  Check(viewport.GetVisibleRect().Encloses(logical),label+" (actual logical viewport)");
++  Check(physicalViewport.Encloses(physical),label+" (engine final transform physical window)");
++ }
+  async Task Frames(){for(int i=0;i<3;i++)await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);}
+  async Task Click(Button button){var p=button.GetGlobalRect().GetCenter();GetViewport().PushInput(new InputEventMouseMotion{Position=p,GlobalPosition=p},true);await Frames();GetViewport().PushInput(new InputEventMouseButton{Position=p,GlobalPosition=p,ButtonIndex=MouseButton.Left,Pressed=true},true);await Frames();GetViewport().PushInput(new InputEventMouseButton{Position=p,GlobalPosition=p,ButtonIndex=MouseButton.Left,Pressed=false},true);await Frames();}
+ }

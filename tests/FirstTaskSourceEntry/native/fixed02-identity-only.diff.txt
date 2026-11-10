@@ -1,0 +1,30 @@
+--- fixed01-preserved/FirstTaskSourceHarness.cs
++++ FirstTaskSourceHarness.cs
+@@ -27,11 +27,18 @@
+   {
+-  using var m=System.Text.Json.JsonDocument.Parse(File.ReadAllText(System.Environment.GetEnvironmentVariable("NAME_OWNER_MANIFEST")!));var asm=GetType().Assembly;
+-  using var pe=new System.Reflection.PortableExecutable.PEReader(File.OpenRead(asm.Location));var md=pe.GetMetadataReader();Check(asm.ManifestModule.ModuleVersionId==md.GetGuid(md.GetModuleDefinition().Mvid),"loaded owner source PE");
+-  using var pp=MetadataReaderProvider.FromPortablePdbStream(File.OpenRead(Path.ChangeExtension(asm.Location,".pdb")));var pdb=pp.GetMetadataReader();var entry=pe.ReadDebugDirectory().Single(e=>e.Type==System.Reflection.PortableExecutable.DebugDirectoryEntryType.CodeView);var cv=pe.ReadCodeViewDebugDirectoryData(entry);var id=pdb.DebugMetadataHeader!.Id;
+-  Check(cv.Guid==new Guid(id.AsSpan(0,16))&&entry.Stamp==System.Buffers.Binary.BinaryPrimitives.ReadUInt32LittleEndian(id.AsSpan(16,4))&&cv.Age==1,"complete PDB identity");
+-  foreach(var source in m.RootElement.GetProperty("sources").EnumerateObject()){var d=pdb.Documents.Select(h=>pdb.GetDocument(h)).Single(d=>pdb.GetString(d.Name)==source.Name);Check(Convert.ToHexString(pdb.GetBlobBytes(d.Hash)).ToLowerInvariant()==source.Value.GetString(),"actual document "+source.Name);}
+-  var shared=typeof(NewCharacterDirectoryRow).Assembly;Check(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(shared.Location))).ToLowerInvariant()==m.RootElement.GetProperty("references").EnumerateObject().Single().Value.GetString(),"actual loaded Shared name-row type");
+-
+-
+-
++  using var m=System.Text.Json.JsonDocument.Parse(File.ReadAllText(System.Environment.GetEnvironmentVariable("NAME_OWNER_MANIFEST")!));
++  foreach(var asm in new[]{GetType().Assembly,typeof(NewCharacterDirectoryRow).Assembly})
++  {
++   var pinned=m.RootElement.GetProperty("runtime_assemblies").GetProperty(asm.GetName().Name!);string file=pinned.GetProperty("file").GetString()!;
++   using var pe=new System.Reflection.PortableExecutable.PEReader(File.OpenRead(file));var md=pe.GetMetadataReader();
++   Check(asm.FullName==System.Reflection.AssemblyName.GetAssemblyName(file).FullName&&asm.ManifestModule.ModuleVersionId==md.GetGuid(md.GetModuleDefinition().Mvid),"loaded assembly identity matches fixed PE: "+asm.GetName().Name);
++   string sha=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(file))).ToLowerInvariant();
++   if(pinned.TryGetProperty("sha256",out var expected))Check(sha==expected.GetString(),"fixed dependency SHA: "+asm.GetName().Name);
++   using var pp=MetadataReaderProvider.FromPortablePdbStream(File.OpenRead(Path.ChangeExtension(file,".pdb")));var pdb=pp.GetMetadataReader();
++   var entry=pe.ReadDebugDirectory().Single(e=>e.Type==System.Reflection.PortableExecutable.DebugDirectoryEntryType.CodeView);var cv=pe.ReadCodeViewDebugDirectoryData(entry);var id=pdb.DebugMetadataHeader!.Id;
++   Check(cv.Guid==new Guid(id.AsSpan(0,16))&&entry.Stamp==System.Buffers.Binary.BinaryPrimitives.ReadUInt32LittleEndian(id.AsSpan(16,4))&&cv.Age==1,"complete PDB identity: "+asm.GetName().Name);
++   var checksum=pe.ReadPdbChecksumDebugDirectoryData(pe.ReadDebugDirectory().Single(e=>e.Type==System.Reflection.PortableExecutable.DebugDirectoryEntryType.PdbChecksum));var bytes=File.ReadAllBytes(Path.ChangeExtension(file,".pdb"));bytes.AsSpan(pdb.DebugMetadataHeader.IdStartOffset,20).Clear();
++   Check(checksum.AlgorithmName=="SHA256"&&checksum.Checksum.SequenceEqual(System.Security.Cryptography.SHA256.HashData(bytes)),"normalized PDB checksum: "+asm.GetName().Name);
++   if(asm==GetType().Assembly)foreach(var source in m.RootElement.GetProperty("sources").EnumerateObject()){var d=pdb.Documents.Select(h=>pdb.GetDocument(h)).Single(d=>pdb.GetString(d.Name)==source.Name);Check(Convert.ToHexString(pdb.GetBlobBytes(d.Hash)).ToLowerInvariant()==source.Value.GetString(),"actual document "+source.Name);}
++   GD.Print("RUNTIME_FIXED_PE "+asm.FullName+" SHA256="+sha+"; loaded MVID matched PE/PDB, not loaded-memory hashing");
++  }
+    var binding=Load();GetTree().Root.Size=new(1280,720);var canvas=new CanvasLayer();AddChild(canvas);view=new();canvas.AddChild(view);

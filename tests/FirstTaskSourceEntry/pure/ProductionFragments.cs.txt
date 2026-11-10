@@ -1,0 +1,21 @@
+using Jianxia2.Shared.ConfiguredWorld;
+namespace Jianxia2.Client.Business;
+public partial class NewConfiguredWorldMain
+{
+ private bool LobbyCurrent=>!gracefulExitStarted&&options?.OrdinaryLobbyEnabled==true&&lobbyLease is not null&&ReferenceEquals(connection,lobbyTransport)&&generation==lobbyGeneration&&connection.Connected&&connection.IsReceiveGeneration(lobbyReceiveGeneration)&&!exiting;
+ private NewCharacterDirectoryRow? CurrentLobbyCharacter=>LobbyCurrent&&lobbyWire?.EnteredWorld==true&&lobbyAdmittedCharacter is{} row&&ordinaryLifeCharacter==row.CharacterId?row:null;
+ private NewFirstTaskSourceOwner? CurrentFirstTaskSourceOwner()
+ {
+  if(!SourceHudVisible||!PlayerHealthAllowsAction||!defaultGenericNegotiated||defaultGenericBinding is not{} binding||
+   CurrentLobbyCharacter is not{} character||DefaultGenericContext is not{CanInteract:true} context||
+   character.CharacterId!=context.CharacterId||character.Career is not(1 or 2 or 3)||character.Career==1&&options?.QuestPolicy is null)return null;
+  return new(context.Transport,generation,context.TransportGeneration,context.ConnectionGeneration,character.CharacterId,character.Career,binding,context.Position.MapEpoch);
+ }
+ private void OpenFirstTaskSourceMap(NewFirstTaskSourceDisplay shown)
+ {
+  if(!ReferenceEquals(firstTaskSourceDisplay,shown)||!shown.Owner.Same(CurrentFirstTaskSourceOwner())||!ReferenceEquals(firstTaskSourceBinding,defaultGenericBinding))return;
+  OpenSourceHudWorldMap();
+ }
+ private void OpenSourceHudWorldMap()
+ {if(SourceHudVisible&&PlayerHealthAllowsAction){CancelClickAttack();CloseNpc();worldMap.Toggle();}}
+}

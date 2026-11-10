@@ -1,0 +1,6 @@
+from pathlib import Path
+import json,hashlib
+s=Path(__file__).parent;m=json.loads((s/'manifest.json').read_text())
+for group in ['sources','references','reference_symbols','inputs','production_sources']:
+ for p,h in m[group].items():assert hashlib.sha256(Path(p).read_bytes()).hexdigest()==h,p
+print('ALL_INPUTS_PINNED_NO_NEW_ASSET_COPY')

@@ -1,0 +1,51 @@
+{
+  "method": "read-only authored transforms and exact source override inspection, not mounted whole-HUD or pixel proof",
+  "source_sha256": {
+    "client/assets/ui/source/LegacyMainWindow.json": "84260ca91b007bc887bc74826312a805f388d5913a2a359b8ddcb25371bf4fc2",
+    "client/assets/ui/source/LegacyTaskTracker.json": "64fe31538298353fd14d03c9b21637fcd813fdb314768d3b9bbf11647ea8852f",
+    "client/UI/SourcePrefabView.cs": "fa7c618280706853db0427ad877e7949f69f79fbcaec886d961f23772471145b",
+    "client/UI/New_SourceTaskTrackerView.cs": "f9d16fd81f8f751d367431bcd8e79c00bbabc818ab24eac0df29fc92a1e89640",
+    "client/UI/NewConfiguredSourceHudView.cs": "bde8b3cc98306b696c957a9a693facd3e4fe46d7ac059c0bbb144b2f158ab1c1",
+    "client/UI/NewConfiguredSourceHudView.Target.cs": "41906affdc0707e3f18b7e399e8bacc56af8632fdcb34bc8f1b1d6ad542fbcc3",
+    "client/Business/New_ConfiguredWorldMain.SourceHud.cs": "b4476e9918debb8c127ff86e1be3bbcfba8bbf62f62918eded590f40116d7cb7",
+    "client/Business/New_ConfiguredWorldMain.cs": "50a400664389930eba1051f2c279d2a7010ea18e41a180188bb131132f375668"
+  },
+  "new_button_rects": {
+    "1280x720": [
+      12,
+      616,
+      372,
+      696
+    ],
+    "960x600": [
+      12,
+      496,
+      372,
+      576
+    ]
+  },
+  "original_evidence": {
+    "canvas": "SourcePrefabView.ResizeCanvas: scale=min(Size.X/1920,Size.Y/1080), canvas.Size=Size/scale",
+    "player_health": "LegacyMainWindow: MainWindow→TopLeft(-960,+540)→PlayerHud; hp slider(200,-145)",
+    "target": "LegacyMainWindow: MainWindow→Top(0,+540)→OtherPlayerHead; retained by SourceHud Target adapter",
+    "tracker": "New_SourceTaskTrackerView overrides template.Position=(162,280), inspect.Position=(-142,-35), inspect.Size=(520,202)",
+    "tracker_approx_fresh_mount_rects": {
+      "1280x720": [
+        13.333,
+        163.333,
+        360,
+        298
+      ],
+      "960x600": [
+        10,
+        122.5,
+        270,
+        223.5
+      ]
+    },
+    "resize_caveat": "These are source-derived fresh-mount rectangles, not runtime measurements; root center anchors may shift during aspect-ratio changes. Even an additional +30px Y at960 after resizing from1280 remains away from the new bottom button.",
+    "other": "RetainOnlySubtrees excludes chat; existing basic/menu/map controls are authored on the right, header diagnostics on right45%."
+  },
+  "conclusion": "No static overlap indication with named health/target/tracker elements; real new-button viewport/font/callback checks still require the prepared native target. No combined-HUD or pixel acceptance claimed.",
+  "owner_boundary": "Actual candidate compares current displayed object and current admitted owner again before calling unchanged original map gate. Pure109 covers source/owner/spies, not entire Main."
+}

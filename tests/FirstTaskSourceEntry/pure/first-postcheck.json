@@ -1,0 +1,39 @@
+{
+  "assertions": 109,
+  "runtime": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 8.28,
+    "peak_group_rss_kib": 335524,
+    "peak_process_rss_kib": 333600,
+    "command": [
+      "bash",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/first-task-source-owner-20261110/run.sh",
+      "normal",
+      "first"
+    ]
+  },
+  "disk": {
+    "free_before": 10448744448,
+    "minimum_free": 10444251136,
+    "peak_output_bytes": 4456448,
+    "peak_tmp_bytes": 32768,
+    "peak_total_bytes": 4456448,
+    "limits": {
+      "preflight": 2415919104,
+      "disk_stop": 2281701376,
+      "total_output": 8388608,
+      "build_logs": 8388608,
+      "tmp": 8388608
+    },
+    "exit": 0,
+    "free_after": 10444247040,
+    "final_sizes": [
+      4460544,
+      0
+    ]
+  },
+  "all_pins_rechecked": true,
+  "runtime_lock_released": true,
+  "boundary": "actual source projection and verbatim Main/Lobby admission fragments, peripheral connection/map spies; not full Main"
+}
