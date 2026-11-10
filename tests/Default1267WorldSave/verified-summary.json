@@ -1,0 +1,91 @@
+{
+  "manifest_sha256": "fe48036abf70437a3c5567c0f5ad735ab3ce1855504b336693a56dca5f858589",
+  "inputs": 470,
+  "preserved_runtime_files": 366,
+  "preservation_sha256": "193c13db01876c28e3a235c924cd0e8230ccf2b5011aaadb383334cbae0c7d6d",
+  "original_source_review_manifest_sha256": "19e0c08d43cb6e26532ef4f00202914df5b337a6beffc133f9173b1c628249ac",
+  "compile_count": 386,
+  "assemblies": [
+    {
+      "name": "All31MonsterRegistry",
+      "pe_sha256": "b9cf11085177543f3593bcc5210559dfc39cd1ca75dd6e4a0d40bf44f68b0e14",
+      "pdb_sha256": "7f578494a9043d145ae275a9b489c48d5b26ca0179fa927635cf56fb042ce453",
+      "pdb_document_count": 5,
+      "embedded_resources": 0
+    },
+    {
+      "name": "All31Combat",
+      "pe_sha256": "120a5605cd21ffb4b09e392087082c4e5bad62d1f7464995c5b905694974f219",
+      "pdb_sha256": "d6099981b61051fd3abcfcb0d5860890011203ad977f1837b4455386183c398f",
+      "pdb_document_count": 19,
+      "embedded_resources": 1
+    },
+    {
+      "name": "GenericNewQuestCore",
+      "pe_sha256": "3852ca480950a624a61b516715003542fdbd8f3b081b9326d5542be5bde2cfac",
+      "pdb_sha256": "1a44d71e32b6991256a54a152f1b8e756f7b0ee17adbf9bdb38643c360d723e3",
+      "pdb_document_count": 20,
+      "embedded_resources": 0
+    },
+    {
+      "name": "NewManualLevelLedger",
+      "pe_sha256": "076bcda0952f1fdec88f32b6d246b7546639a7590cfb97642d484c47f4991e7c",
+      "pdb_sha256": "b007e03efef7e1f48b9fa6e02dfc3bab9f9e902f96358e9dcda384630704db2b",
+      "pdb_document_count": 6,
+      "embedded_resources": 0
+    },
+    {
+      "name": "Quest1201FrozenModel",
+      "pe_sha256": "cc4a640f8df03be1e2e2cb42e04da54fbc76d97b2324c1995cceeadb2d971d6b",
+      "pdb_sha256": "ce8a7ae0e75413938de341d9c9dfcce207862a005275d2d6c02b53d1273de45e",
+      "pdb_document_count": 4,
+      "embedded_resources": 0
+    },
+    {
+      "name": "QuestStoreDurability",
+      "pe_sha256": "72805f446915853b00830ef8d257f3abba702d7e8420ade24452f9549d136aba",
+      "pdb_sha256": "313ae91f03926ef6e89213e9c0e950fa35454e9540fbb60e92617a100c4917ac",
+      "pdb_document_count": 4,
+      "embedded_resources": 0
+    },
+    {
+      "name": "QuestStore",
+      "pe_sha256": "d6b9c4f068458faee47efdc3eb254e6a6964a26d8911f7486c17546e3b6edf02",
+      "pdb_sha256": "ee2ef11f1c72fbeba43f556e616f059a62a28846a8b9cc178ee6ab7ec7bb8410",
+      "pdb_document_count": 5,
+      "embedded_resources": 0
+    },
+    {
+      "name": "QuestAuthority",
+      "pe_sha256": "87f76aeaa1281fa762e535fc51e0aed1e8ed8743fcef875bf55971c8e70946b4",
+      "pdb_sha256": "db8d54f592b2dcf5063fbca3aefcf1b6e8c9a192e6993ce189b8e5451abff800",
+      "pdb_document_count": 4,
+      "embedded_resources": 0
+    },
+    {
+      "name": "All31ManualLevelAggregate",
+      "pe_sha256": "af1add75604034555d98d071da0e24003d064e574920111c74f01b6a8a85483e",
+      "pdb_sha256": "47ae73cb8f850539f5084a48807f49e8a602f822400b5301fcd965831a9298d1",
+      "pdb_document_count": 34,
+      "embedded_resources": 2
+    },
+    {
+      "name": "Jianxia2.Shared",
+      "pe_sha256": "7c35d451231e619f50a19fb5275cbdb2fecd716bcffe843c060a006305b5ee68",
+      "pdb_sha256": "96d4baf70e2ca9864bc3d185fa7f463c47b0547b2b388cce5d3bab4874dcf93a",
+      "pdb_document_count": 271,
+      "embedded_resources": 11
+    },
+    {
+      "name": "Jianxia2.BusinessHost.Tests",
+      "pe_sha256": "91db69a0ade4ac2f14ccff08bb5d11c6406f893ad320dcf269862c4b0ed5ada1",
+      "pdb_sha256": "7bee11d745cceb33fca79e5745e4639985972caf6e63a12d6e0cf99e06fc4c85",
+      "pdb_document_count": 47,
+      "embedded_resources": 0
+    }
+  ],
+  "input_resource_total": 54,
+  "business_checks": 23,
+  "runtime": "first01 only; 46.1205 seconds; exit0; postpins MATCH; no owned remnants; lock reacquired/released",
+  "scope": "real directory/WorldSave authorization, no network Host/gameplay routing"
+}

@@ -1,0 +1,13 @@
+# Schema22 actual WorldSave selected-owner candidate publication
+
+Base commit 43406258247aec55b215124019aff05f2bfc51dd. Four complete production sources must publish atomically: two base-SHA replacements and two absent-path additions in production-source-map.json. No formal files or Git were changed by this package. Default schema14/19 startup, flags and launch factories remain unchanged. No migration or schema18 credential graft.
+
+Depends on the complete13-source schema22 Core/Store/protocol publication at that base. WorldSave's new optional trusted selector depends on the new selector/factory, actual Default1267Fresh Store profile, and real ordinary-directory selection authorization. New sources join the normal Online SDK default Compile glob immediately when published; "not enabled" means no default launcher or network route registration, not exclusion from compilation. Do not publish the two replacements without the two new definitions.
+
+Verified scope: real directory create/authenticate/list/select/open -> WorldSave.AuthorizeDirectorySelection -> actual Consume -> Store.BindAuthenticatedOwner. first01 passed23 checks, strict386 Compile/11 loaded assemblies' PE/PDB/source/resource identity before business, zero build warnings/errors.54 counts all resource/content/external inputs, of which14 are embedded resources.470 inputs and366 runtime evidence files preserved privately, not included wholesale in publication. No private roots, generated credentials, access-token values, binary files or cache content are publication entries.
+
+Verified controls: wrong stream reference/selection/token/save/profile, no rejected-state write, real lease and session generation, once-only authorization, real15-second expiry, gameplay/directory retirement and replacement ownership; actual fresh14 selected/token routes. These are not full old14/18 gameplay regressions. Binding changes session ConnectionGeneration to durable-root+1, not a durable increment by itself. Production caller serialization is retained, not a race-safety test.
+
+Not verified: complete normal Host build or route, real network transport authentication, client UI, network63075/63076 dispatch, actual gameplay1267 accept/visit/submit on this session, or task-bearing cold reconnect. The previous Core46-check result is distinct and not added to23 as if one integrated Host test. No default mode changes are included.
+
+Publication includes four source files plus five selected UTF8 evidence files and metadata. Sources are referenced by exact path/SHA, not duplicated here. Any changed base must stop integration rather than overwrite others' uncommitted work. Frozen first01 inputs/results stay untouched.

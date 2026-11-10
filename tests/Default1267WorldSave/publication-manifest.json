@@ -1,0 +1,128 @@
+{
+  "candidate_only_no_formal_or_git_writes": true,
+  "base_commit": "43406258247aec55b215124019aff05f2bfc51dd",
+  "source_count": 4,
+  "test_evidence_count": 5,
+  "metadata_count_excluding_manifest": 5,
+  "total_paths_including_this_manifest": 15,
+  "manifest_target": "tests/Default1267WorldSave/publication-manifest.json",
+  "runtime_input_manifest_sha256": "fe48036abf70437a3c5567c0f5ad735ab3ce1855504b336693a56dca5f858589",
+  "files": [
+    {
+      "kind": "replace-production-source",
+      "source": "quest-default1267-worldsave-preparation-20261110/candidates/New_ConfiguredManualLevelWorldSave.cs",
+      "target": "server-business/Online/New_ConfiguredManualLevelWorldSave.cs",
+      "sha256": "280e8a41591ef8cf86cb5b6e253587fb10c514599bcfca04dcca3b10d625cf27",
+      "bytes": 29952,
+      "expected_base_sha256": "1ecf651b32c1b4647a7f72bd76235cc76114b7aa4e3d821dc969f01abe2560c8",
+      "precondition": "BASE_MATCH"
+    },
+    {
+      "kind": "replace-production-source",
+      "source": "quest-default1267-worldsave-preparation-20261110/candidates/NewOrdinaryCharacterSelectionAuthorization.cs",
+      "target": "server-business/Online/CharacterDirectory/NewOrdinaryCharacterSelectionAuthorization.cs",
+      "sha256": "00011763d7c494d97ec224efdf71006270ae21625562631663112a2af67d211c",
+      "bytes": 2937,
+      "expected_base_sha256": "62f39d32fdbbe97ef9ffe90cd047173997a125f3944eef2e7fdf6694f3da66ff",
+      "precondition": "BASE_MATCH"
+    },
+    {
+      "kind": "new-production-source",
+      "source": "quest-default1267-worldsave-preparation-20261110/candidates/NewDefault1267WorldSelection.cs",
+      "target": "server-business/Online/ReviewedGuide1267/NewDefault1267WorldSelection.cs",
+      "sha256": "e5a3054607ad17982e398a22b053d0ede2a291234d0aa0db7ec093de32afd271",
+      "bytes": 2247,
+      "expected_base_sha256": null,
+      "precondition": "ABSENT"
+    },
+    {
+      "kind": "new-production-source",
+      "source": "quest-default1267-worldsave-preparation-20261110/candidates/NewDefault1267CharacterWorldRootFactory.cs",
+      "target": "server-business/Online/CharacterDirectory/NewDefault1267CharacterWorldRootFactory.cs",
+      "sha256": "21884b2d3f5464c9653b3a1bfcaef58919a31a206a512d32674f7512b4abd76c",
+      "bytes": 6467,
+      "expected_base_sha256": null,
+      "precondition": "ABSENT"
+    },
+    {
+      "kind": "utf8-test-evidence",
+      "source": "quest-default1267-worldsave-preparation-20261110/fixture/Program.cs",
+      "target": "tests/Default1267WorldSave/evidence/Program.cs",
+      "sha256": "90cbd1424628a4b3a249f56cb42a1c1fb876738148514b5002ab176d1b3197e1",
+      "bytes": 7983,
+      "precondition": "ABSENT"
+    },
+    {
+      "kind": "utf8-test-evidence",
+      "source": "quest-default1267-worldsave-preparation-20261110/fixture/SourceIdentity.cs",
+      "target": "tests/Default1267WorldSave/evidence/SourceIdentity.cs",
+      "sha256": "060ded3363b8fb8b5902fe7a000562a111c2a65500d64345dab22f6f495c4a2d",
+      "bytes": 4392,
+      "precondition": "ABSENT"
+    },
+    {
+      "kind": "utf8-test-evidence",
+      "source": "quest-default1267-worldsave-preparation-20261110/runtime/first01/step0.log",
+      "target": "tests/Default1267WorldSave/evidence/build.log",
+      "sha256": "d843361fd65c4f0794380bde87bf83773609ab599984f1e3a7483846d9058625",
+      "bytes": 4293,
+      "precondition": "ABSENT"
+    },
+    {
+      "kind": "utf8-test-evidence",
+      "source": "quest-default1267-worldsave-preparation-20261110/runtime/first01/step1.log",
+      "target": "tests/Default1267WorldSave/evidence/authorization-checks.log",
+      "sha256": "bfab8a31afff62465031ef2e59f021f14ced2bdea0a3fab1cd6e4f46274224cb",
+      "bytes": 984,
+      "precondition": "ABSENT"
+    },
+    {
+      "kind": "utf8-test-evidence",
+      "source": "quest-default1267-worldsave-preparation-20261110/first01.result.json",
+      "target": "tests/Default1267WorldSave/evidence/guard-result.json",
+      "sha256": "bfa61d114c7d798eea870128fb62ba10af60a6dd196599d9a2bef1a7bc4e99ab",
+      "bytes": 1662,
+      "precondition": "ABSENT"
+    },
+    {
+      "kind": "publication-metadata",
+      "source": "quest-default1267-worldsave-publication-20261110/DISPATCHER-NEXT.md",
+      "target": "tests/Default1267WorldSave/DISPATCHER-NEXT.md",
+      "sha256": "da57259054a86552ae88c511cf63642e693d6accd59394b6bbc3080b7e2ebe9a",
+      "bytes": 3497,
+      "precondition": "ABSENT"
+    },
+    {
+      "kind": "publication-metadata",
+      "source": "quest-default1267-worldsave-publication-20261110/README.md",
+      "target": "tests/Default1267WorldSave/README.md",
+      "sha256": "5896350490b5e529944dc1e16c941c900fab9d1854c4c35d2018f819997a8eb9",
+      "bytes": 2693,
+      "precondition": "ABSENT"
+    },
+    {
+      "kind": "publication-metadata",
+      "source": "quest-default1267-worldsave-publication-20261110/evidence-source-map.json",
+      "target": "tests/Default1267WorldSave/evidence-source-map.json",
+      "sha256": "018fde2bfa7423778d1fbc07d46475285c6c9d5120df5e4a8155541ea605068e",
+      "bytes": 1661,
+      "precondition": "ABSENT"
+    },
+    {
+      "kind": "publication-metadata",
+      "source": "quest-default1267-worldsave-publication-20261110/production-source-map.json",
+      "target": "tests/Default1267WorldSave/production-source-map.json",
+      "sha256": "46facc63707069a9120c3ae3641f4f1381e50e3706444cf392bb0a011e3ced9c",
+      "bytes": 1826,
+      "precondition": "ABSENT"
+    },
+    {
+      "kind": "publication-metadata",
+      "source": "quest-default1267-worldsave-publication-20261110/verified-summary.json",
+      "target": "tests/Default1267WorldSave/verified-summary.json",
+      "sha256": "727fffe0365b137fe684125ea88c8131d723640d1480e1d7379edbb21e56c8ce",
+      "bytes": 3795,
+      "precondition": "ABSENT"
+    }
+  ]
+}

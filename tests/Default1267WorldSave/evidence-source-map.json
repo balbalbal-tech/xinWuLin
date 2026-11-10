@@ -1,0 +1,42 @@
+[
+  {
+    "kind": "utf8-test-evidence",
+    "source": "quest-default1267-worldsave-preparation-20261110/fixture/Program.cs",
+    "target": "tests/Default1267WorldSave/evidence/Program.cs",
+    "sha256": "90cbd1424628a4b3a249f56cb42a1c1fb876738148514b5002ab176d1b3197e1",
+    "bytes": 7983,
+    "precondition": "ABSENT"
+  },
+  {
+    "kind": "utf8-test-evidence",
+    "source": "quest-default1267-worldsave-preparation-20261110/fixture/SourceIdentity.cs",
+    "target": "tests/Default1267WorldSave/evidence/SourceIdentity.cs",
+    "sha256": "060ded3363b8fb8b5902fe7a000562a111c2a65500d64345dab22f6f495c4a2d",
+    "bytes": 4392,
+    "precondition": "ABSENT"
+  },
+  {
+    "kind": "utf8-test-evidence",
+    "source": "quest-default1267-worldsave-preparation-20261110/runtime/first01/step0.log",
+    "target": "tests/Default1267WorldSave/evidence/build.log",
+    "sha256": "d843361fd65c4f0794380bde87bf83773609ab599984f1e3a7483846d9058625",
+    "bytes": 4293,
+    "precondition": "ABSENT"
+  },
+  {
+    "kind": "utf8-test-evidence",
+    "source": "quest-default1267-worldsave-preparation-20261110/runtime/first01/step1.log",
+    "target": "tests/Default1267WorldSave/evidence/authorization-checks.log",
+    "sha256": "bfab8a31afff62465031ef2e59f021f14ced2bdea0a3fab1cd6e4f46274224cb",
+    "bytes": 984,
+    "precondition": "ABSENT"
+  },
+  {
+    "kind": "utf8-test-evidence",
+    "source": "quest-default1267-worldsave-preparation-20261110/first01.result.json",
+    "target": "tests/Default1267WorldSave/evidence/guard-result.json",
+    "sha256": "bfa61d114c7d798eea870128fb62ba10af60a6dd196599d9a2bef1a7bc4e99ab",
+    "bytes": 1662,
+    "precondition": "ABSENT"
+  }
+]

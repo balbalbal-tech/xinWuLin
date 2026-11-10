@@ -1,0 +1,38 @@
+[
+  {
+    "kind": "replace-production-source",
+    "source": "quest-default1267-worldsave-preparation-20261110/candidates/New_ConfiguredManualLevelWorldSave.cs",
+    "target": "server-business/Online/New_ConfiguredManualLevelWorldSave.cs",
+    "sha256": "280e8a41591ef8cf86cb5b6e253587fb10c514599bcfca04dcca3b10d625cf27",
+    "bytes": 29952,
+    "expected_base_sha256": "1ecf651b32c1b4647a7f72bd76235cc76114b7aa4e3d821dc969f01abe2560c8",
+    "precondition": "BASE_MATCH"
+  },
+  {
+    "kind": "replace-production-source",
+    "source": "quest-default1267-worldsave-preparation-20261110/candidates/NewOrdinaryCharacterSelectionAuthorization.cs",
+    "target": "server-business/Online/CharacterDirectory/NewOrdinaryCharacterSelectionAuthorization.cs",
+    "sha256": "00011763d7c494d97ec224efdf71006270ae21625562631663112a2af67d211c",
+    "bytes": 2937,
+    "expected_base_sha256": "62f39d32fdbbe97ef9ffe90cd047173997a125f3944eef2e7fdf6694f3da66ff",
+    "precondition": "BASE_MATCH"
+  },
+  {
+    "kind": "new-production-source",
+    "source": "quest-default1267-worldsave-preparation-20261110/candidates/NewDefault1267WorldSelection.cs",
+    "target": "server-business/Online/ReviewedGuide1267/NewDefault1267WorldSelection.cs",
+    "sha256": "e5a3054607ad17982e398a22b053d0ede2a291234d0aa0db7ec093de32afd271",
+    "bytes": 2247,
+    "expected_base_sha256": null,
+    "precondition": "ABSENT"
+  },
+  {
+    "kind": "new-production-source",
+    "source": "quest-default1267-worldsave-preparation-20261110/candidates/NewDefault1267CharacterWorldRootFactory.cs",
+    "target": "server-business/Online/CharacterDirectory/NewDefault1267CharacterWorldRootFactory.cs",
+    "sha256": "21884b2d3f5464c9653b3a1bfcaef58919a31a206a512d32674f7512b4abd76c",
+    "bytes": 6467,
+    "expected_base_sha256": null,
+    "precondition": "ABSENT"
+  }
+]
