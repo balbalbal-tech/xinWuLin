@@ -1,0 +1,10 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+System.ArgumentException: The value cannot be an empty string. (Parameter 'path')
+   at System.ArgumentException.ThrowNullOrEmptyException(String argument, String paramName)
+   at System.IO.Strategies.FileStreamHelpers.ValidateArguments(String path, FileMode mode, FileAccess access, FileShare share, Int32 bufferSize, FileOptions options, Int64 preallocationSize)
+   at System.IO.File.OpenRead(String path)
+   at SourceIdentity.Verify() in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/ConfiguredPreparedStrikeNative/SourceIdentity.cs:line 11
+   at Jianxia2.Client.Business.NewConfiguredWorldMain.Initialize() in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/ConfiguredPreparedStrikeNative/FixtureContext.cs:line 37
+   at KeyDispatchProbe.Fresh() in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/ConfiguredPreparedStrikeNative/KeyDispatchProbe.cs:line 10
+   at KeyDispatchProbe._Ready() in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/ConfiguredPreparedStrikeNative/KeyDispatchProbe.cs:line 17

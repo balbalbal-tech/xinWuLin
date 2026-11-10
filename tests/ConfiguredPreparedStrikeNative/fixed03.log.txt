@@ -1,0 +1,58 @@
+PASS native actual whole-partial/source/dependency/fixture pins
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.18
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+NATIVE_FIXED_PE ConfiguredPreparedStrikeNative, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null SHA256=a914cbfeca6760ed56746d0caadb128da9b9e607a2710acbd670be9c83a18c16; matched loaded MVID, not loaded-memory hashing
+PASS actual native source PDB identities 14; whole frozen prepared partial included
+PASS 1 actual Open/Accept methods with explicit peripheral auth and transport spies
+PASS 2 default-disabled key sends nothing
+PASS 3 key release sends nothing
+PASS 4 echo sends nothing
+PASS 5 four modifiers send nothing
+PASS 6 real LineEdit consumes digit without prepared send
+PASS 7 real TextEdit consumes digit without prepared send
+PASS 8 real Button focus owns input
+PASS 9 aggregate modal gate sends nothing
+PASS 10 navigation popup gate sends nothing
+PASS 11 default-disabled key sends nothing
+PASS 12 key release sends nothing
+PASS 13 echo sends nothing
+PASS 14 four modifiers send nothing
+PASS 15 real LineEdit consumes digit without prepared send
+PASS 16 real TextEdit consumes digit without prepared send
+PASS 17 real Button focus owns input
+PASS 18 aggregate modal gate sends nothing
+PASS 19 navigation popup gate sends nothing
+PASS 20 no selected target sends nothing
+PASS 21 actual basic gate blocks movement
+PASS 22 actual basic gate blocks pending NPC
+PASS 23 missing current pose sends nothing
+PASS 24 dead owner sends nothing
+PASS 25 not admitted world sends nothing
+PASS 26 cancel without preparation sends nothing
+PASS 27 real engine2 reserves ordinary attack and invokes actual SendPrepared once
+PASS 28 pending acknowledgement rejects duplicate prepare and early cancel
+PASS 29 engine3 sends real cancellation request but retains ordinary lock
+PASS 30 repeated3 while awaiting cancel cannot resend
+PASS 31 actual AcceptPreparedStrike exact Cancelled releases actual ordinary reservation
+PASS 32 actual AcceptPreparedStrike forwards committed to actual ordinary state
+PASS 33 full matching actual health releases committed lock
+PASS 34 changed transport owner cannot send through old negotiation
+PASS 35 changed local owner cannot send through old negotiation
+PASS 36 changed receive owner cannot send through old negotiation
+PASS 37 changed life owner cannot send through old negotiation
+PASS 38 changed epoch owner cannot send through old negotiation
+PASS 39 changed map owner cannot send through old negotiation
+PASS 40 unknown blocks both keys and preserves ordinary reservation
+PASS 41 actual retire does not pretend pending ordinary attack was cancelled
+PASS 42 retired owner cannot send
+PASS 43 actual async SendPrepared failure remains unknown and invokes fail spy
+PASS 44 actual timeout Tick does not auto retry or unlock
+PASS 45 unrelated old shortcuts not hijacked by prepared handler
+PASS 45 native prepared input/partial lifecycle checks; actual whole frozen partial, real states, peripheral auth/transport spies; not complete Main or TCP
+PASS native actual whole-partial/source/dependency/fixture pins

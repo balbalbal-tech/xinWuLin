@@ -1,0 +1,340 @@
+{
+  "status": "native fixed03 PASS45; test-only real frozen partial; peripheral spies; not complete Main or TCP",
+  "checks": 45,
+  "compiled_source_documents": 14,
+  "production_files": [],
+  "text_files": [
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/Bootstrap.cs",
+      "sha256": "baac7191dbe146d66921bebb11c503d9a5550f837ccffddccd2bf10accf8d8f4"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/ConfiguredPreparedStrikeNative.csproj",
+      "sha256": "176160f3d85fb98f0255f49c3db2d477147a9f07a1a98a38f0c6d1654a735c97"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/FixtureContext.cs",
+      "sha256": "a6824ec73e647b67f4b2c0a2370e4d7b04ae74db9f23257ac59a70aa5533d16a"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/KeyDispatchProbe.cs",
+      "sha256": "7fdf5dad2363a7d009433e4a243cfa5f23382fc681a2f1bc18e5c8d84eb86d22"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/Main.tscn",
+      "sha256": "9603d764bbe151597726a1527ce993d7a35937cacfd67091066bdf48337ea8f7"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/README.md",
+      "sha256": "31a93fb7132e8972d96ab2b6d8d7526f27a1c7b7964263acf96358f319bf2c27"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/SourceIdentity.cs",
+      "sha256": "30ed952f9cf1995bc30210a30bd22560e28eb8d1f2d1a868b8d7013e565399ec"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/actual-method-source.json",
+      "sha256": "6248dbf1d098d343b1252cda98f23205174323af598dbb59b21a9ee187cd56ee"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/compiled-sources.json",
+      "sha256": "ac654d7cca6dd453afca483445a2b043a29021b68157ce47e535bcaeaedeb692"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/engine-first.log",
+      "sha256": "160432cc281541ed74f7bdb00ee2b8e368a1f5ad3eca10dbd9d35445a179e99f"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/first-inputs/Bootstrap.cs",
+      "sha256": "baac7191dbe146d66921bebb11c503d9a5550f837ccffddccd2bf10accf8d8f4"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/first-inputs/ConfiguredPreparedStrikeNative.csproj",
+      "sha256": "176160f3d85fb98f0255f49c3db2d477147a9f07a1a98a38f0c6d1654a735c97"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/first-inputs/FixtureContext.cs",
+      "sha256": "0f8eff2b380425c77afd4134ad968629fd8942c6964055997220bbe764244958"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/first-inputs/KeyDispatchProbe.cs",
+      "sha256": "45083efec1462e5fbb869f64313e380c9576f537ab0c05a4d5fd6115b2430022"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/first-inputs/Main.tscn",
+      "sha256": "9603d764bbe151597726a1527ce993d7a35937cacfd67091066bdf48337ea8f7"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/first-inputs/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/first-inputs/README.md",
+      "sha256": "31a93fb7132e8972d96ab2b6d8d7526f27a1c7b7964263acf96358f319bf2c27"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/first-inputs/SourceIdentity.cs",
+      "sha256": "5171bc654c078be0afd6e8f2bb55ef1710234980b2b2b1c24c2eb4dd5caecc39"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/first-inputs/actual-method-source.json",
+      "sha256": "6248dbf1d098d343b1252cda98f23205174323af598dbb59b21a9ee187cd56ee"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/first-inputs/compiled-sources.json",
+      "sha256": "ac654d7cca6dd453afca483445a2b043a29021b68157ce47e535bcaeaedeb692"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/first-inputs/first.disk.json",
+      "sha256": "399aaf49df30168417bc2c033c250f568a95338c94ff899848b130a3b8e6acec"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/first-inputs/first.log",
+      "sha256": "aac0b1cdb2eb03b4526cc0f92d9d5c370737d0e51cb1f07c46317cfd8b8ea669"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/first-inputs/first.log.result.json",
+      "sha256": "11268d43daa7b60da19f4e44c7e5d24871206bc1b2282296a02267ad7369b428"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/first-inputs/input-pins.json",
+      "sha256": "a4c0a7e44eb126030ef564c19dd073faeb091744094ffde804499594176f3e46"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/first-inputs/owner_run.py",
+      "sha256": "ee80fb6f5535f6a7ed541c67af39b91490eba5b3d24a7f0617f9bc232183123c"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/first-inputs/project.godot",
+      "sha256": "24eb4134cd4a9c930316228466f3aa7dce80abbc988b994244b18d8abf42e4d7"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/first-inputs/run.sh",
+      "sha256": "a3ee1a7887fddda8b04204946db258123d9696616a17fcc6bdbdaed9ce818925"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/first-inputs/verify_inputs.py",
+      "sha256": "64fe87cd5d081ef0625eee26263a15cafda02150dbca06b36447e49feec874dd"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/first-preserved-sha.json",
+      "sha256": "bf2a99c3f25dfbdf66ad09312ee0698eaa0ecaa3c05ee1cb39ca8e894c2f3289"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/first.disk.json",
+      "sha256": "399aaf49df30168417bc2c033c250f568a95338c94ff899848b130a3b8e6acec"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/first.log",
+      "sha256": "aac0b1cdb2eb03b4526cc0f92d9d5c370737d0e51cb1f07c46317cfd8b8ea669"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/first.log.result.json",
+      "sha256": "11268d43daa7b60da19f4e44c7e5d24871206bc1b2282296a02267ad7369b428"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed01-inputs/Bootstrap.cs",
+      "sha256": "baac7191dbe146d66921bebb11c503d9a5550f837ccffddccd2bf10accf8d8f4"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed01-inputs/ConfiguredPreparedStrikeNative.csproj",
+      "sha256": "176160f3d85fb98f0255f49c3db2d477147a9f07a1a98a38f0c6d1654a735c97"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed01-inputs/FixtureContext.cs",
+      "sha256": "a6824ec73e647b67f4b2c0a2370e4d7b04ae74db9f23257ac59a70aa5533d16a"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed01-inputs/KeyDispatchProbe.cs",
+      "sha256": "7fdf5dad2363a7d009433e4a243cfa5f23382fc681a2f1bc18e5c8d84eb86d22"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed01-inputs/Main.tscn",
+      "sha256": "9603d764bbe151597726a1527ce993d7a35937cacfd67091066bdf48337ea8f7"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed01-inputs/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed01-inputs/README.md",
+      "sha256": "31a93fb7132e8972d96ab2b6d8d7526f27a1c7b7964263acf96358f319bf2c27"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed01-inputs/SourceIdentity.cs",
+      "sha256": "5171bc654c078be0afd6e8f2bb55ef1710234980b2b2b1c24c2eb4dd5caecc39"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed01-inputs/actual-method-source.json",
+      "sha256": "6248dbf1d098d343b1252cda98f23205174323af598dbb59b21a9ee187cd56ee"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed01-inputs/compiled-sources.json",
+      "sha256": "ac654d7cca6dd453afca483445a2b043a29021b68157ce47e535bcaeaedeb692"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed01-inputs/engine-first.log",
+      "sha256": "5033f4b262a2fa77516f9a24aa14a419226afcf8c8079ee327cfd228edc69d9c"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed01-inputs/first-preserved-sha.json",
+      "sha256": "bf2a99c3f25dfbdf66ad09312ee0698eaa0ecaa3c05ee1cb39ca8e894c2f3289"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed01-inputs/first.disk.json",
+      "sha256": "399aaf49df30168417bc2c033c250f568a95338c94ff899848b130a3b8e6acec"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed01-inputs/first.log",
+      "sha256": "aac0b1cdb2eb03b4526cc0f92d9d5c370737d0e51cb1f07c46317cfd8b8ea669"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed01-inputs/first.log.result.json",
+      "sha256": "11268d43daa7b60da19f4e44c7e5d24871206bc1b2282296a02267ad7369b428"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed01-inputs/fixed01.disk.json",
+      "sha256": "8cc4879ef81e87037ee58a2474fd9cbc34cc11b315469010628c2a7d6d206b47"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed01-inputs/fixed01.log",
+      "sha256": "0563c806b69cd6068892e8589e0ff8664988c3a67bae45c86f8479d259584130"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed01-inputs/fixed01.log.result.json",
+      "sha256": "c10073135b2e9123b03c7739ed699ce2140128161d503ffcba2ad069662b228f"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed01-inputs/input-pins.json",
+      "sha256": "b8b17b08756ea6d6c4a2d495f11591dc2b9483f71de3757ccda1ceb37ae3e71d"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed01-inputs/owner_run.py",
+      "sha256": "ee80fb6f5535f6a7ed541c67af39b91490eba5b3d24a7f0617f9bc232183123c"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed01-inputs/project.godot",
+      "sha256": "24eb4134cd4a9c930316228466f3aa7dce80abbc988b994244b18d8abf42e4d7"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed01-inputs/restore-manifest.json",
+      "sha256": "aa9a5c90cf4822b61f922775672a0ec84577203fbfb3d807fdc5031184ded017"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed01-inputs/run.sh",
+      "sha256": "a3ee1a7887fddda8b04204946db258123d9696616a17fcc6bdbdaed9ce818925"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed01-inputs/verify_inputs.py",
+      "sha256": "64fe87cd5d081ef0625eee26263a15cafda02150dbca06b36447e49feec874dd"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed01-preserved-sha.json",
+      "sha256": "8f829d0734f7e4366558cad8ab15562553eaddbc12f0403ab55b62d7e38e4fd4"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed01.disk.json",
+      "sha256": "8cc4879ef81e87037ee58a2474fd9cbc34cc11b315469010628c2a7d6d206b47"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed01.log",
+      "sha256": "0563c806b69cd6068892e8589e0ff8664988c3a67bae45c86f8479d259584130"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed01.log.result.json",
+      "sha256": "c10073135b2e9123b03c7739ed699ce2140128161d503ffcba2ad069662b228f"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed02-inputs/SourceIdentity.cs",
+      "sha256": "e997554d35408d91dcf7e187ec45fcfeb4e12cc7b6178c6e276d028678a9671e"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed02-inputs/fixed01-preserved-sha.json",
+      "sha256": "8f829d0734f7e4366558cad8ab15562553eaddbc12f0403ab55b62d7e38e4fd4"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed02-inputs/fixed02.disk.json",
+      "sha256": "7dcd819bb5a4a82d413d8a0e9443a907fb98e2600a922e9c2f176be75700c0e3"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed02-inputs/fixed02.log",
+      "sha256": "0f3836113b0d2fd31a48efcc76494d48767cc3003b2ea003fc9472d7962b724e"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed02-inputs/fixed02.log.result.json",
+      "sha256": "ed82cd2099ea3a63a3db42cd05dbc30abc05605c0aba105db3217fd28516d781"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed02-inputs/input-pins.json",
+      "sha256": "846cd62b17c0037057029b0b9c2280b159fc65317e293cfd20a71f2fe4a2c4db"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed02-inputs/restore-manifest.json",
+      "sha256": "7c92100b8408b6be02a690888a5058d591cca7776050acdcc3172d86760eb9f9"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed02-inputs/runtime-identity-path.json",
+      "sha256": "2c562c46bc411dfdf68d5248639f9a46f73b0a98963743293ac26024e4f960df"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed02-preserved-sha.json",
+      "sha256": "58b2180f77d2bd6f179fa1230e4f2544522f65b38b0173c5bc18d0c85dd288d1"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed02.disk.json",
+      "sha256": "7dcd819bb5a4a82d413d8a0e9443a907fb98e2600a922e9c2f176be75700c0e3"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed02.log",
+      "sha256": "0f3836113b0d2fd31a48efcc76494d48767cc3003b2ea003fc9472d7962b724e"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed02.log.result.json",
+      "sha256": "ed82cd2099ea3a63a3db42cd05dbc30abc05605c0aba105db3217fd28516d781"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed03.disk.json",
+      "sha256": "8de6f19c43b7dbfc9c75497bce540a3a9cb841b8056b7fa3ae65cd4dcb28ee9e"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed03.log",
+      "sha256": "42ccae257ab0f9bca6834e6dc5307de957d6daee52c30ee96a2414a45483d481"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/fixed03.log.result.json",
+      "sha256": "3f0a6c135b5699d1ebe008d5544245a7a7842393f6b5db532f389d16e7e497a5"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/input-pins.json",
+      "sha256": "36f5eb453b2ee6a1031cc11daa8a5e3a2f456aa3a8acaa184099cd4c9184e224"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/owner_run.py",
+      "sha256": "ee80fb6f5535f6a7ed541c67af39b91490eba5b3d24a7f0617f9bc232183123c"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/project.godot",
+      "sha256": "24eb4134cd4a9c930316228466f3aa7dce80abbc988b994244b18d8abf42e4d7"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/result-review.md",
+      "sha256": "1e4676706d5e0cc998e4d53e5b3acba054f559879272900e3b352a0e031fc4d8"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/run.sh",
+      "sha256": "a3ee1a7887fddda8b04204946db258123d9696616a17fcc6bdbdaed9ce818925"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/runtime-identity-path.json",
+      "sha256": "2c562c46bc411dfdf68d5248639f9a46f73b0a98963743293ac26024e4f960df"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeNative/verify_inputs.py",
+      "sha256": "64fe87cd5d081ef0625eee26263a15cafda02150dbca06b36447e49feec874dd"
+    }
+  ]
+}
