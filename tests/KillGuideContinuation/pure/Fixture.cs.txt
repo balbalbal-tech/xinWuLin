@@ -1,0 +1,39 @@
+using Jianxia2.Shared.ConfiguredWorld;
+namespace Jianxia2.Client.Business;
+public partial class NewConfiguredWorldMain
+{
+ private sealed record Context(bool CanInteract,NewConfiguredWorldPosition Position);
+ private bool defaultGenericNegotiated=true,DefaultGenericMutationUnknown=false,PlayerHealthAllowsAction=true,ready=true,travelSent=false;
+ private long? commandRevision=null;private object? npcSource=new();
+ private NewGuide1206BindingInput? defaultGuide1206Binding;private NewKillTaskClientOwnedInput? defaultComposite;
+ private Context? DefaultGenericContext;private NewConfiguredEntityState[] roster=[];
+ internal NewConfiguredEntityState CurrentNpc=>roster[0];
+ internal int Opens;private void OpenNpc(uint id){Opens++;}
+ internal static NewConfiguredEntityState Actor(NewTalkFamilyDisplayNpc n)=>new(new(n.EntityId,n.SpawnId,n.MapId,n.PrototypeId,0,n.Name,"Npc",n.X,n.Y,n.Z,n.Heading,"fixture",false,null,null,null,null,"creature_spawn",n.SourceSha256),1,true);
+ internal NewConfiguredWorldMain(NewGuide1206BindingInput input,uint quest,string fault)
+ {
+  defaultGuide1206Binding=input;defaultComposite=new(input.FourTaskPresentation);
+  var d=input.FourTaskPresentation.KillDefinitions.Single(d=>d.QuestId==quest);var npc=Actor(d.Verifier);roster=[npc];DefaultGenericContext=new(true,new(npc.Entity.ClientMapId,10001,1,1,npc.Entity.X,npc.Entity.Z));
+  switch(fault)
+  {
+   case "negotiation":defaultGenericNegotiated=false;break;
+   case "binding":defaultGuide1206Binding=null;break;
+   case "deployment":defaultGuide1206Binding=Program.Reload();break;
+   case "composite":defaultComposite=null;break;
+   case "context":DefaultGenericContext=null;break;
+   case "allowed":DefaultGenericContext=DefaultGenericContext with{CanInteract=false};break;
+   case "unknown":DefaultGenericMutationUnknown=true;break;
+   case "health":PlayerHealthAllowsAction=false;break;
+   case "ready":ready=false;break;
+   case "source":npcSource=null;break;
+   case "travel":travelSent=true;break;
+   case "move":commandRevision=1;break;
+   case "dead":roster=[npc with{Alive=false}];break;
+   case "generation":roster=[npc with{Generation=2}];break;
+   case "wrong_source":roster=[npc with{Entity=npc.Entity with{SourceRecordSha256=new string('a',64)}}];break;
+   case "wrong_map":DefaultGenericContext=DefaultGenericContext with{Position=DefaultGenericContext.Position with{ClientMapId=25}};break;
+  }
+ }
+ internal bool Check(uint quest,NewConfiguredEntityState npc)=>DefaultKillContinuationCurrent(quest,npc);
+ internal void Click(uint quest,NewConfiguredEntityState npc)=>OpenDefaultKillContinuation(quest,npc);
+}

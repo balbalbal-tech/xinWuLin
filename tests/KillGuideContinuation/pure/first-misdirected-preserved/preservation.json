@@ -1,0 +1,45 @@
+{
+  "files": [
+    {
+      "original": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/ordinary-task-continuation-owner-20261110/first.log",
+      "preserved": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/kill-guide-continuation-owner-20261110/first-misdirected-preserved/first.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/ordinary-task-continuation-owner-20261110/first.log.result.json",
+      "preserved": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/kill-guide-continuation-owner-20261110/first-misdirected-preserved/first.log.result.json",
+      "sha256": "b7a89485082bb829ecbc06b8f3ea6e528e3d7f161ce623c9b6c99946d51b5f4c"
+    },
+    {
+      "original": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/ordinary-task-continuation-owner-20261110/first.disk.json",
+      "preserved": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/kill-guide-continuation-owner-20261110/first-misdirected-preserved/first.disk.json",
+      "sha256": "e9d46c925602e3c879de7c244be08ada50227608d6a4bf510440607bd8070a9d"
+    },
+    {
+      "original": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/kill-guide-continuation-owner-20261110/owner_run.py",
+      "preserved": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/kill-guide-continuation-owner-20261110/first-misdirected-preserved/owner_run.py",
+      "sha256": "31cf3b3ba099b0fe1cfaa79aeedb22caabbae13c30c1c41436eb14284253a36f"
+    },
+    {
+      "original": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/kill-guide-continuation-owner-20261110/manifest.json",
+      "preserved": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/kill-guide-continuation-owner-20261110/first-misdirected-preserved/manifest.json",
+      "sha256": "166714414208498656fbefca9a46cd0166b6523e216efb8443e9196f8fbd29f8"
+    },
+    {
+      "original": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/kill-guide-continuation-owner-20261110/run.sh",
+      "preserved": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/kill-guide-continuation-owner-20261110/first-misdirected-preserved/run.sh",
+      "sha256": "ffe4da3a6314a87c06e735e395527566a97a9fa3825a25c0074ae896de8b3251"
+    },
+    {
+      "original": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/kill-guide-continuation-owner-20261110/Program.cs",
+      "preserved": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/kill-guide-continuation-owner-20261110/first-misdirected-preserved/Program.cs",
+      "sha256": "b4c5c6296656fa4d0bf0b902a38cbdafb5395ad12725ca565217ea06e7e5b496"
+    },
+    {
+      "original": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/kill-guide-continuation-owner-20261110/Fixture.cs",
+      "preserved": "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/kill-guide-continuation-owner-20261110/first-misdirected-preserved/Fixture.cs",
+      "sha256": "d55f489cd8fdcb946a882092b2f1377f72d454fea737e9f0da443f7e3553be28"
+    }
+  ],
+  "cause": "relative runner s retained old directory; old started-first guard prevented actual build/test; original three logs restored from verified frozen publication copies"
+}

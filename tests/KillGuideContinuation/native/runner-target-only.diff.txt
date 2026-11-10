@@ -1,0 +1,13 @@
+--- before/owner_run.py
++++ fixed/owner_run.py
+@@ -1,6 +1,9 @@
+ import pathlib,os,fcntl,subprocess,time,signal,json,sys
+ mode=sys.argv[1]; tag=sys.argv[2] if len(sys.argv)>2 else mode
+-r=pathlib.Path('/workspace/scratch/82170c2f696a'); s=r/'main-integration-validation-20261109/ordinary-task-continuation-native-20261110'
++r=pathlib.Path('/workspace/scratch/82170c2f696a'); s=r/'main-integration-validation-20261109/kill-guide-continuation-native-20261110'
++assert pathlib.Path(__file__).resolve().parent==s.resolve(), "runner_target_directory_mismatch"
++assert (s/'run.sh').resolve().parent==s.resolve() and (s/'OutPaths.props').resolve().parent==s.resolve(), "runner_input_directory_mismatch"
++assert str(s) in (s/'run.sh').read_text() and str(s) in (s/'OutPaths.props').read_text(), "runner_embedded_target_mismatch"
+ def free():
+  st=os.statvfs(r); return st.f_bavail*st.f_frsize
+ def sizes():

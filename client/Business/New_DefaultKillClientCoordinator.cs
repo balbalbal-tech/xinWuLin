@@ -5,7 +5,7 @@ namespace Jianxia2.Client.Business;
 
 // Normal-profile adapter around the existing source/scope/page/CAS validator.
 // No authority, capability, reward or raw owner is created by the renderer.
-internal sealed class NewDefaultKillClientCoordinator:INewSourceTaskFormAdapter
+internal sealed class NewDefaultKillClientCoordinator:INewSourceTaskFormAdapter,INewSourceTaskContinuationDisplay
 {
  private sealed record Issued(long RequestId);
  private readonly Func<NewKillTaskClientContext?> current;
@@ -19,6 +19,15 @@ internal sealed class NewDefaultKillClientCoordinator:INewSourceTaskFormAdapter
  private NewConfiguredEntityState? target;
  private object displayOwner=new();private long displayRevision;
  private NewSourceTaskFormSnapshot? inspectOrigin,readRetry;
+ private Func<uint,NewConfiguredEntityState,bool>? continuationAllowed;
+ private Action<uint,NewConfiguredEntityState>? continuationOpen;
+ private NewSourceTaskFormSnapshot? continuationSnapshot;
+ internal void ConfigureContinuation(Func<uint,NewConfiguredEntityState,bool> allowed,Action<uint,NewConfiguredEntityState> open)
+ {continuationAllowed=allowed;continuationOpen=open;}
+ public bool IsContinuation(NewSourceTaskFormSnapshot snapshot)=>ReferenceEquals(snapshot,continuationSnapshot);
+ private bool ContinuationCurrent(NewSourceTaskFormSnapshot snapshot)=>IsCurrent(snapshot)&&IsContinuation(snapshot)&&
+  state.Snapshot is{Phase:"Completed"} completed&&completed.QuestId==snapshot.QuestId&&state.Pending is null&&
+  target is{} npc&&continuationOpen is not null&&continuationAllowed?.Invoke(snapshot.QuestId,npc)==true;
  internal event Action? Changed;
  internal event Action<NewSourceTaskTrackerSnapshot,NewConfiguredEntityState>? InspectionConfirmed;
  internal event Action<uint>? TrackerRetired,TrackerReadRetired;
@@ -53,6 +62,12 @@ internal sealed class NewDefaultKillClientCoordinator:INewSourceTaskFormAdapter
   if(!IsCurrent(snapshot)||!snapshot.CanExecute||state.Pending is not null||snapshot.Action!=action)return;
   if(action==NewSourceTaskFormAction.Inspect)
   {
+   if(IsContinuation(snapshot))
+   {
+    if(!ContinuationCurrent(snapshot)||target is not{} npc)return;
+    KnownNotSent(snapshot);continuationOpen!(snapshot.QuestId,npc);return;
+   }
+
    // A readonly retry is a new explicit server inspection, never an execution
    // inferred from the old phase or a replacement for an unresolved mutation.
    var selected=target;if(selected is null)return;inspectOrigin=snapshot;readRetry=null;
@@ -157,7 +172,7 @@ internal sealed class NewDefaultKillClientCoordinator:INewSourceTaskFormAdapter
  {try{send(request);}catch{SendFailed(request.RequestId);throw;}}
  private void Refresh()
  {
-  Current=null;
+  Current=null;continuationSnapshot=null;
   if(readRetry is{} retry&&!OutcomeUnknown&&ContactCurrent()){Current=retry;Changed?.Invoke();return;}
   if(!state.IsOpen||state.Definition is not{} d||OutcomeUnknown){Changed?.Invoke();return;}
   var presentation=state.Presentation();if(!state.IsOpen){Changed?.Invoke();return;}
@@ -169,6 +184,11 @@ internal sealed class NewDefaultKillClientCoordinator:INewSourceTaskFormAdapter
   bool inspect=action is null&&state.Snapshot is not null&&state.Pending is null&&!OutcomeUnknown&&ContactCurrent();
   if(inspect){action=NewSourceTaskFormAction.Inspect;condition+="\n可显式重新核验当前NPC；本按钮仅发送读取，不自动执行任务。";}
   Current=new(displayOwner,++displayRevision,d.QuestId,d.Title,condition,reward,null,action,(inspect||presentation.CanExecute)&&!waiting&&!OutcomeUnknown,waiting,OutcomeUnknown);
+  if(inspect&&state.Snapshot is{Phase:"Completed"}&&target is{} nextNpc&&continuationOpen is not null&&continuationAllowed?.Invoke(d.QuestId,nextNpc)==true)
+  {
+   Current=Current with{ConditionText=condition+"\n可查看此NPC的后续任务菜单；需再次核验并手动接取，不会自动接取。"};
+   continuationSnapshot=Current;
+  }
   if(state.Pending is{Operation:NewKillTaskOperation.Inspect}&&inspectOrigin is null)inspectOrigin=Current;
   if(waiting&&state.Pending is{} request)displayRequests.Add(Current,new(request.RequestId));Changed?.Invoke();
  }

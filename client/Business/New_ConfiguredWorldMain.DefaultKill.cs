@@ -15,7 +15,7 @@ public partial class NewConfiguredWorldMain
  {if(!DefaultGenericMutationUnknown)return false;status.Text="同一角色的任务操作结果未确认；不能切换任务类型绕过，请显式重连核对。";return true;}
  private NewKillTaskClientContext? DefaultKillContext=>DefaultGenericContext is{} c?new(c.Transport,c.TransportGeneration,c.CharacterId,c.ConnectionGeneration,c.Position,c.CanInteract):null;
  private void CreateDefaultKill(CanvasLayer canvas)
- {defaultKillView=new();canvas.AddChild(defaultKillView);defaultKillView.Configure(request=>GuardBusinessSend(()=>SendDefaultKill(request)),()=>DefaultKillContext,id=>roster.SingleOrDefault(x=>x.Entity.EntityId==id&&x.Entity.IsNpc),message=>status.Text=message);}
+ {defaultKillView=new();canvas.AddChild(defaultKillView);defaultKillView.Configure(request=>GuardBusinessSend(()=>SendDefaultKill(request)),()=>DefaultKillContext,id=>roster.SingleOrDefault(x=>x.Entity.EntityId==id&&x.Entity.IsNpc),message=>status.Text=message);defaultKillView.ConfigureContinuation(DefaultKillContinuationCurrent,OpenDefaultKillContinuation);}
  private async Task SendDefaultKill(NewKillTaskRequest request)
  {
   using var gracefulCallback=TrackGracefulBusinessCallback();
