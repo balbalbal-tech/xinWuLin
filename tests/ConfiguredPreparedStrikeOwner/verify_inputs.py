@@ -1,0 +1,9 @@
+from pathlib import Path
+import json,hashlib
+r=Path(__file__).resolve().parents[2];t=Path(__file__).resolve().parent
+host=Path('/workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/bin/Release/net8.0')
+for p,h in json.loads((t/'host-pins.json').read_text()).items():assert hashlib.sha256((host/p).read_bytes()).hexdigest()==h,p
+for file in ['source-pins.json','test-pins.json']:
+ for p,h in json.loads((t/file).read_text()).items():assert hashlib.sha256((r/p).read_bytes()).hexdigest()==h,p
+for p,h in json.loads((t/'retained-source-pins.json').read_text()).items():assert hashlib.sha256(Path(p).read_bytes()).hexdigest()==h,p
+print('PASS immutable actual source/test/86 dependency/retained source pins')

@@ -1,0 +1,14 @@
+# Verified result
+
+- first: original complete-session baseline **3 checks passed**; candidate build failed with one CS1061 (`WindupFeedback` absent from the pinned retained Shared DLL). No candidate runtime ran. Elapsed9.03s, RSS371652/369740KiB, no bounded failure. Inputs/build outputs independently preserved in first-inputs; original runtime remains.
+- fixed01: **69 candidate checks passed**, build0 warnings/0 errors, clean exit0. Candidate-only run, baseline not repeated. One code-line compatibility correction removed the irrelevant field-feedback member check. All other production candidates and Probe remained byte-identical.
+- fixed01 elapsed9.53s, peak group450808KiB/process448896KiB; final target6,860,800 allocated bytes during guard; minimum free10,545,254,400 bytes. Original 24MiB/120s/1024MiB/768MiB/disk guard unchanged. No bounded failure.
+- Source/input/86 dependency/retained-source pins passed before and after. Shared runtime.lock was reacquired nonblocking and released after completion. first127 preserved-file SHA checks passed before fixed01 and again after it (using independent first-inputs for files that candidate compilation updates).
+
+The 69 includes fixture ownership and assertions, not 69 end-to-end scenarios. Exact trace is fixed01.log. It proves timing299/300ms, cancellation after due before settlement, no duplicate commit, ordinary sequence preservation, existing750ms cooldown gate, current movement/connection/roster/position/life/pose checks, actual equipment change authority, and unknown-outcome retention.
+
+Actual schema14 Claim/Equip during preparation is committed through the real store, then final damage binding is checked against the equipment-after aggregate hash and exact weapon instance. No prepared damage is reused. An independent player-health transaction fault after file publication cannot be cancelled away. The settlement fault cases hit real BeforeCommitPublish and AfterCommitPublish; the latter retains an on-disk Damage25 mutation and targetHP75 while returning OutcomeUnknown. Reentrant ordinary Attack/cancel remain gated during both fault callbacks.
+
+Limits: complete newly compiled session and protocol with pinned retained actual helper binaries; NOT a full current Host/Store build. Only schema11/14 admitted. No Host routing/UI/TCP/default launcher/new player-usable skill, no originalSkillID/MP/FX, no field feedback validation. Current default later schemas require separate closure and integration verification before admission. Production candidates remain isolated; coordinator alone may apply exact manifest.
+
+Publication excludes bin/obj/tmp/runtime, generated access tokens, save contents, and original resource binaries. Failed/successful artifacts remain locally preserved. Text hashes can contain internal build paths and generated fixture file identifiers, not user/player data.

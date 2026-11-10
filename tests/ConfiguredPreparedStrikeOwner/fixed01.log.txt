@@ -1,0 +1,78 @@
+PASS immutable actual source/test/86 dependency/retained source pins
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.67
+PASS 1 complete current session compiled in probe, not retained session
+PASS 2 exact ordinary31 catalog, test contact on actual native map9 source monster
+PASS 3 wrong Host gate fails closed
+PASS 4 server disabled fails closed
+PASS 5 unnegotiated mode fails closed
+PASS 6 explicit exact owner negotiation
+PASS 7 version rejected
+PASS 8 foreign original slot rejected
+PASS 9 zero prepare sequence rejected
+PASS 10 zero pose rejected
+PASS 11 zero life rejected
+PASS 12 contract exact roundtrip
+PASS 13 missing incoming fields fail JSON required
+PASS 14 prepare admitted
+PASS 15 preparation mutates no store or HP
+PASS 16 same prepare replay does not restart timer
+PASS 17 same prepare different attack rejected
+PASS 18 public ordinary blocked during preparation
+PASS 19 299ms not settled
+PASS 20 exact300ms one real authoritative25 damage
+PASS 21 repeat advance no second commit
+PASS 22 late cancel cannot undo committed result
+PASS 23 independent next preparation admitted
+PASS 24 existing core750ms cooldown not bypassed by fake preparation clock
+PASS 25 explicit exact owner negotiation
+PASS 26 cancel wins after due but before settlement
+PASS 27 cancelled due never settles
+PASS 28 cancel and blocked prepare do not consume ordinary attack sequence1
+PASS 29 explicit exact owner negotiation
+PASS 30 due current-owner revalidation: moving
+PASS 31 explicit exact owner negotiation
+PASS 32 due current-owner revalidation: connection
+PASS 33 explicit exact owner negotiation
+PASS 34 due current-owner revalidation: roster
+PASS 35 explicit exact owner negotiation
+PASS 36 due current-owner revalidation: position
+PASS 37 explicit exact owner negotiation
+PASS 38 due current-owner revalidation: death
+PASS 39 explicit exact owner negotiation
+PASS 40 actual dead entry and revive change life sequence
+PASS 41 due current-owner revalidation: life
+PASS 42 explicit exact owner negotiation
+PASS 43 due current-owner revalidation: pose
+PASS 44 explicit exact owner negotiation
+PASS 45 unrelated actual store revision retained; attack rereads authoritative current root
+PASS 46 explicit exact owner negotiation
+PASS 47 actual training equipment changed during preparation still uses owned settlement
+PASS 48 settlement captures current equipped source instance/root, not preparation damage
+PASS 49 explicit exact owner negotiation
+PASS 50 independent store transaction actually faults after publication during preparation
+PASS 51 external published fault cannot become cancelled or retried
+PASS 52 explicit exact owner negotiation
+PASS 53 entry position already durable; Attack save.Commit no-op
+PASS 54 reentrant ordinary remains gated during actual BeforeCommitPublish
+PASS 55 reentrant cancel cannot interrupt settlement
+PASS 56 real persistence exception locks unknown: BeforeCommitPublish
+PASS 57 unknown cannot cancel/retry: BeforeCommitPublish
+PASS 58 read retains unknown terminal
+PASS 59 actual committed file publication boundary: BeforeCommitPublish
+PASS 60 explicit exact owner negotiation
+PASS 61 entry position already durable; Attack save.Commit no-op
+PASS 62 reentrant ordinary remains gated during actual AfterCommitPublish
+PASS 63 reentrant cancel cannot interrupt settlement
+PASS 64 real persistence exception locks unknown: AfterCommitPublish
+PASS 65 unknown cannot cancel/retry: AfterCommitPublish
+PASS 66 read retains unknown terminal
+PASS 67 actual committed file publication boundary: AfterCommitPublish
+PASS 68 unknown after publish is actual durable damage mutation, not position save
+PASS 69 published target75 despite unknown outcome; no automatic retry
+PASS 69 actual prepared strike owner checks; no Host/UI/TCP/default enablement claim
+PASS immutable actual source/test/86 dependency/retained source pins

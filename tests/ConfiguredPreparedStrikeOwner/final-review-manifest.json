@@ -1,0 +1,225 @@
+{
+  "status": "isolated NEW infrastructure; first original baseline3 passed; fixed01 candidate69 passed; production untouched",
+  "baseline_checks": 3,
+  "candidate_checks": 69,
+  "production_files": [
+    {
+      "path": "server-business/Online/New_ConfiguredManualLevelCombatSession.cs",
+      "candidate": "tests/ConfiguredPreparedStrikeOwner/Candidates/New_ConfiguredManualLevelCombatSession.cs",
+      "baseline_sha256": "15127aa2af03128453a60915197b836bfe87fcd45f5f6eaf17f256a2f5685af3",
+      "candidate_sha256": "3698af63689083336a95490ac2b321f171982c963a3b28d2b064543883c09077"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+      "candidate": "tests/ConfiguredPreparedStrikeOwner/Candidates/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+      "baseline_sha256": null,
+      "candidate_sha256": "3e8791ac6ac563ec44ae5fdc1c40c2d4f6357fa6f72238c2ba6cfc77a6e4d119"
+    },
+    {
+      "path": "shared/New_ConfiguredPreparedStrikeProtocol.cs",
+      "candidate": "tests/ConfiguredPreparedStrikeOwner/Candidates/New_ConfiguredPreparedStrikeProtocol.cs",
+      "baseline_sha256": null,
+      "candidate_sha256": "d5f3249fc94c8dff014767237f4691778a0ee0d889f468584f6d164e6f43a6df"
+    }
+  ],
+  "text_files": [
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/BaselineProbe.cs",
+      "sha256": "fdd034a5f6e272618d611d49a4049a8c9cb121746d553c4cbfe5f37bcf219e3a"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/Candidates/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+      "sha256": "3e8791ac6ac563ec44ae5fdc1c40c2d4f6357fa6f72238c2ba6cfc77a6e4d119"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/Candidates/New_ConfiguredManualLevelCombatSession.cs",
+      "sha256": "3698af63689083336a95490ac2b321f171982c963a3b28d2b064543883c09077"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/Candidates/New_ConfiguredPreparedStrikeProtocol.cs",
+      "sha256": "d5f3249fc94c8dff014767237f4691778a0ee0d889f468584f6d164e6f43a6df"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/ConfiguredPreparedStrikeOwner.csproj",
+      "sha256": "822e5e591be98f456c5f99daac59b943954f98bca54c4b5f90a69293cc9d4190"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/Probe.cs",
+      "sha256": "84fc10ba03299e4e46c6885f43ccf95b62f38dcd7fa91a80824403efa961fa69"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/Program.cs",
+      "sha256": "77c551053db9d79441dccbe2d153014aaa7e196b81fa2b054e664b5ba80310c0"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/README.md",
+      "sha256": "76c73ba7d13e3532fa14e8305ced5d5b771732339de46039131f6ee66dc582d3"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/SourceClosure.props",
+      "sha256": "80a731c516a765e1f07eabd8672754f3cf751e69b2e8e2abc6564c05b2417022"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/first-inputs/BaselineProbe.cs",
+      "sha256": "fdd034a5f6e272618d611d49a4049a8c9cb121746d553c4cbfe5f37bcf219e3a"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/first-inputs/Candidates/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+      "sha256": "3e8791ac6ac563ec44ae5fdc1c40c2d4f6357fa6f72238c2ba6cfc77a6e4d119"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/first-inputs/Candidates/New_ConfiguredManualLevelCombatSession.cs",
+      "sha256": "3698af63689083336a95490ac2b321f171982c963a3b28d2b064543883c09077"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/first-inputs/Candidates/New_ConfiguredPreparedStrikeProtocol.cs",
+      "sha256": "6b8933f5e107fd068e00e21259b87e14c19e3b5ec592f162c8e9c904e98fcb65"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/first-inputs/ConfiguredPreparedStrikeOwner.csproj",
+      "sha256": "822e5e591be98f456c5f99daac59b943954f98bca54c4b5f90a69293cc9d4190"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/first-inputs/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/first-inputs/Probe.cs",
+      "sha256": "84fc10ba03299e4e46c6885f43ccf95b62f38dcd7fa91a80824403efa961fa69"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/first-inputs/Program.cs",
+      "sha256": "77c551053db9d79441dccbe2d153014aaa7e196b81fa2b054e664b5ba80310c0"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/first-inputs/README.md",
+      "sha256": "73929de67eeb470a22335e3e9be2ad656e1846b58395c66a46c225056c90429b"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/first-inputs/SourceClosure.props",
+      "sha256": "80a731c516a765e1f07eabd8672754f3cf751e69b2e8e2abc6564c05b2417022"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/first-inputs/host-pins.json",
+      "sha256": "b6806146e68b10a36c59427c9c620733d40a88ee1224448ac8f5e5bb0ff8943d"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/first-inputs/owner_run.py",
+      "sha256": "316cba676f84fede550506b02a65f5544567c50120e44568f3e5f4f656d53c38"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/first-inputs/retained-source-pins.json",
+      "sha256": "fa6c83a1df23752fd9f2114232b89c1cc6cdb89c28bfcfe504fdbddfe9bcf0b4"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/first-inputs/run.sh",
+      "sha256": "19626d0b4b9ff559f112e031af5f8ad15746bcfd097c27bcd1bd946c5c7f30b5"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/first-inputs/session.patch",
+      "sha256": "b0b23f106ce8399423b263885eb59b866121417bad11cd1d6ed6167aead4300b"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/first-inputs/source-pins.json",
+      "sha256": "ea05bfb69831324e7a8a8b5107734a0f46cb91151e6d6ec6e54d198ef3357783"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/first-inputs/test-pins.json",
+      "sha256": "59431b887dea64a6a63e1bab938d39146b3cd1f719c1bd8651f5737d056592be"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/first-inputs/verify_inputs.py",
+      "sha256": "5242054c6636cc18d2198a345c7b90fca378a0e52b96b530ce8a0e7fac570797"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/first-preservation-pins.json",
+      "sha256": "1e103359ff903feb84fc80b72d5452d467964fb16a879a0cb12a95c007dfab52"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/first.disk.json",
+      "sha256": "e993868300beffad6c4395a5c89ccb95711897e4078b5426a2a6b446a47e6285"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/first.log",
+      "sha256": "1693a596227651e0c8daa7e3a1b813c6fb355a3f6e641d2b8219d1569525fd11"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/first.log.result.json",
+      "sha256": "03318be0e55c21298bd34370c8bbbada6ef1603bf7002677ee88bcf877d90982"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/fixed01-change.json",
+      "sha256": "1b01f821a1779b11378f97091ed8403a01fe92b348765afda96e0030c3e382bb"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/fixed01.disk.json",
+      "sha256": "93e681d7e422b2cbb177097b404b30d880e07201ba42b2f776b89fe5a818bf1d"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/fixed01.log",
+      "sha256": "6dea86c8e4a24ae0fcd7ecaafb6e6b73436d9fd5312e55cf45910cfdcf388957"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/fixed01.log.result.json",
+      "sha256": "44110904dc71f792292699ad2532da1c9458adf03ed94f23bba4aae400cc3b9b"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/host-pins.json",
+      "sha256": "b6806146e68b10a36c59427c9c620733d40a88ee1224448ac8f5e5bb0ff8943d"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/owner_run.py",
+      "sha256": "6cb50dcf514c948bdc744fb53361f9ef37d80d0fc878fdf17fb0ba2f36094066"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/result-review.md",
+      "sha256": "9fee7d81221026eb25e7d887d4b333936410914dc1984a7cbd09af39ab1c0572"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/retained-source-pins.json",
+      "sha256": "fa6c83a1df23752fd9f2114232b89c1cc6cdb89c28bfcfe504fdbddfe9bcf0b4"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/run-fixed01.sh",
+      "sha256": "7b5e2ab0908d308dc45ff6c821dc5bbc068dffc459581c78963a1608201e1178"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/run.sh",
+      "sha256": "19626d0b4b9ff559f112e031af5f8ad15746bcfd097c27bcd1bd946c5c7f30b5"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/session.patch",
+      "sha256": "b0b23f106ce8399423b263885eb59b866121417bad11cd1d6ed6167aead4300b"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/source-pins.json",
+      "sha256": "ea05bfb69831324e7a8a8b5107734a0f46cb91151e6d6ec6e54d198ef3357783"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/test-pins.json",
+      "sha256": "1499fa2d83b259dea34dcd9dfc30feaf6f9417ff360633b430154d030a20dfd1"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/verify_inputs.py",
+      "sha256": "5242054c6636cc18d2198a345c7b90fca378a0e52b96b530ce8a0e7fac570797"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/pre-default14-wording/final-review-manifest.json",
+      "sha256": "cfedc6420c36ae15529db5b12081f9cae54fcbdf6bae2716dbd19be3f24db78a"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/pre-default14-wording/publication-text-whitelist.txt",
+      "sha256": "ae5ef7308ea4fb0931411121da888fec0cf4d3a05d883537bc7d48ceb42d6c9a"
+    },
+    {
+      "path": "tests/ConfiguredPreparedStrikeOwner/pre-default14-wording/result-review.md",
+      "sha256": "be5ad3f04287a6d5f690bf4cf97f70ca57dc9863306dc4616544c98ed4038eee"
+    }
+  ],
+  "scope": "schema11/14 only; no Host/UI/TCP/default enablement; retained real helper dependencies; first preserved",
+  "guard": "24MiB/120s/1024MiB/768MiB plus unchanged disk floor/runtime lock"
+}

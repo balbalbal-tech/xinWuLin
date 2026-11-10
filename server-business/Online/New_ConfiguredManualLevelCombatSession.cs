@@ -22,7 +22,7 @@ public sealed partial class NewConfiguredManualLevelCombatSession:INewConfigured
   }
  }
  bool OwnerAlive=>save.Aggregate.Read().PlayerLife is not {Hp:0};
- public bool IsFaulted=>ordinarySchedulerFaulted||core.IsFaulted||save.IsFaulted;
+ public bool IsFaulted=>preparedOutcomeUnknown||ordinarySchedulerFaulted||core.IsFaulted||save.IsFaulted;
  internal string OrdinaryLifeCheckpoint{get{lock(gate)return core.Checkpoint;}}
  public string InstanceId=>core.Snapshot().InstanceId;public string MapSubsetSha256=>core.Snapshot().MapSubsetSha256;
  public NewConfiguredManualLevelCombatSession(object gate,NewConfiguredManualLevelWorldSave save,NewConfiguredWorldCatalog catalog,NewConfiguredPopulationCatalog population,Func<NewConfiguredWorldPosition> position,NewConfiguredWorldPosition entry,bool ordinaryWarningEnabled=false)
@@ -119,6 +119,15 @@ public sealed partial class NewConfiguredManualLevelCombatSession:INewConfigured
  }
  public NewConfiguredAll31AttackResult Attack(NewConfiguredAll31Attack r)
  {
+  lock(gate)
+  {
+   if(IsFaulted)throw new InvalidOperationException("ordinary_scheduler_faulted");
+   if(PreparedStrikeBlocksOrdinaryAttack)return PreparedOrdinaryRejected(r);
+   return AttackOwned(r);
+  }
+ }
+ private NewConfiguredAll31AttackResult AttackOwned(NewConfiguredAll31Attack r)
+ {
   lock(gate){if(IsFaulted)throw new InvalidOperationException("ordinary_scheduler_faulted");pendingReaction=null;var p=position();if(r.Version!=1||r.RequestSequence<=lastRequest||r.RequestSequence<=0)return Result("Rejected:request");lastRequest=r.RequestSequence;
    if(r.MapId!=p.ClientMapId||r.MapEpoch!=p.MapEpoch||r.WorldRevision!=p.Revision)return Result("Rejected:scope");
    if(!OwnerAlive)return Result("Rejected:player_dead");
@@ -167,7 +176,7 @@ public sealed partial class NewConfiguredManualLevelCombatSession:INewConfigured
    if(!targets.TryGetValue(x.Entity.EntityId,out var t))return x;if(!Matches(x.Entity,t.Identity))throw new InvalidDataException("all31_roster_identity");seen++;return new NewConfiguredEntityState(x.Entity,t.Generation,t.Hp>0);
   }).ToArray();if(seen!=targets.Count)throw new InvalidDataException("all31_roster_missing");return result;}
  }
- public void Dispose(){lock(gate){ClearOrdinaryRetaliators();ordinarySchedulerFaulted=true;core.Dispose();journal.Dispose();}}
+ public void Dispose(){lock(gate){RetirePreparedStrike("disposed");ClearOrdinaryRetaliators();ordinarySchedulerFaulted=true;core.Dispose();journal.Dispose();}}
  sealed class Geometry(NewConfiguredWorldCatalog catalog,Func<NewConfiguredWorldPosition> position):IServerHitGeometry,IServerOrdinaryMovementGeometry
  {
   public bool AdmitsOrdinaryStep(HitSegment s){var p=position();return p.ClientMapId==s.MapId&&p.RuntimeMapId==1_000_000+s.MapId&&p.MapEpoch==s.MapEpoch&&catalog.ContainsSegment(s.MapId,s.OwnerX,s.OwnerZ,s.TargetX,s.TargetZ);}
