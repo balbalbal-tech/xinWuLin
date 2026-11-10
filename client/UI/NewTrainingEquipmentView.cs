@@ -35,7 +35,7 @@ public partial class NewTrainingEquipmentView:Control
   long own=generation;
   Button Add(string name,string text,Action action){var b=new Button{Name=name,Text=text};box.AddChild(b);b.Pressed+=()=>{if(own==generation&&GodotObject.IsInstanceValid(this)&&!IsQueuedForDeletion()&&IsVisibleInTree()&&GodotObject.IsInstanceValid(b)&&!b.IsQueuedForDeletion()&&!b.Disabled)action();};return b;}
   read=Add("NewTrainingEquipmentRead","重新读取（不领取）",()=>readAction?.Invoke());
-  claim=Add("NewTrainingEquipmentClaim","核验一次领取水火棍（尚未领取）",()=>prepareAction?.Invoke(NewTrainingEquipmentAction.Claim));
+  claim=Add("NewTrainingEquipmentClaim","核验一次领取水火棍",()=>prepareAction?.Invoke(NewTrainingEquipmentAction.Claim));
   equip=Add("NewTrainingEquipmentEquip","核验装备这一件（不增加物品）",()=>prepareAction?.Invoke(NewTrainingEquipmentAction.Equip));
   unequip=Add("NewTrainingEquipmentUnequip","核验卸下（总持有不变）",()=>prepareAction?.Invoke(NewTrainingEquipmentAction.Unequip));
   confirm=Add("NewTrainingEquipmentConfirm","确认本次操作",()=>confirmAction?.Invoke());

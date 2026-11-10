@@ -1,0 +1,12 @@
+<Project Sdk="Godot.NET.Sdk/4.6.3">
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><UseSharedCompilation>false</UseSharedCompilation><SourceRoot Condition="'$(SourceRoot)'==''">$(MSBuildThisFileDirectory)../..</SourceRoot></PropertyGroup>
+  <ItemGroup Condition="'$(SharedAssemblyPath)'==''"><ProjectReference Include="$(SourceRoot)/shared/Jianxia2.Shared.csproj" /></ItemGroup>
+  <ItemGroup Condition="'$(SharedAssemblyPath)'!=''"><Reference Include="Jianxia2.Shared"><HintPath>$(SharedAssemblyPath)</HintPath></Reference></ItemGroup>
+  <ItemGroup>
+    <Compile Include="$(SourceRoot)/client/UI/NewTrainingEquipmentView.cs" Link="Production/NewTrainingEquipmentView.cs" />
+    <Compile Include="$(SourceRoot)/client/UI/Ui.cs" Link="Production/Ui.cs" />
+    <Compile Include="$(SourceRoot)/client/UI/SourceFonts.cs" Link="Production/SourceFonts.cs" />
+    <Compile Include="$(SourceRoot)/client/UI/SourceIcons.cs" Link="Production/SourceIcons.cs" />
+    <Compile Include="$(SourceRoot)/client/World/AssetFile.cs" Link="Production/AssetFile.cs" />
+  </ItemGroup>
+</Project>

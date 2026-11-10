@@ -1,0 +1,25 @@
+CLAIM_LABEL_INPUT_SHA_OK
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/training-claim-label-current-validation-20261109/ClaimLabel.csproj (in 233 ms).
+  ClaimLabel -> /workspace/scratch/82170c2f696a/training-claim-label-current-validation-20261109/.godot/mono/temp/bin/Debug/ClaimLabel.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.16
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS unknown_state_neutral_claim_label
+PASS unknown_snapshot_remains_disabled
+PASS disabled_unknown_state_no_claim_callback
+PASS claimed_snapshot_has_no_false_unclaimed_label
+PASS claimed_body_and_permissions_preserved
+PASS claimed_disabled_signal_cannot_prepare
+PASS unclaimed_authorized_snapshot_can_prepare
+PASS unclaimed_fact_stays_in_snapshot_body
+PASS retired_button_cannot_invoke_new_delegate
+PASS current_authorized_signal_prepares_once
+PASS retired_view_cannot_prepare
+PASS hidden_view_cannot_prepare
+TRAINING_EQUIPMENT_CLAIM_LABEL PASS 12
