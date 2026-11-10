@@ -123,6 +123,7 @@ public partial class ConfiguredWorldMapView : Control
     public override void _ExitTree() { _currentMapContext=null;_walkRequest=null; _state.Close(); ClearWindow(); PortalWalkRequested = null; NpcWalkRequested = null; PointWalkRequested = null; OpenChanged = null; }
     public void SetCatalog(WorldMapCatalog catalog)
     {
+        BeginSourcePointCatalogBinding();
         bool wasOpen = IsOpen;
         _currentMapContext=null;RetireMapFacingOwner();ClearPointWalkFeedback();ResetCoordinateDraft();
         _state.SetCatalog(catalog);
@@ -133,8 +134,10 @@ public partial class ConfiguredWorldMapView : Control
     {
         bool wasOpen = IsOpen;
         if(mapId!=_state.CurrentMapId||ownerEpoch!=_state.OwnerEpoch){_currentMapContext=null;RetireMapFacingOwner();}
+        if(mapId!=_state.CurrentMapId||ownerEpoch!=_state.OwnerEpoch)ChangeSourcePointLocationOwner();
         RetireInvalidPointLocation(mapId, x, z, ownerEpoch);
         _state.SetLocation(mapId, x, z, ownerEpoch);
+        CompleteSourcePointCatalogBinding();
         if (wasOpen && !IsOpen) { Visible = false; ClearWindow(); OpenChanged?.Invoke(false); }
         else if (IsOpen) UpdateLocation();
     }
@@ -146,6 +149,7 @@ public partial class ConfiguredWorldMapView : Control
     }
     public void Close()
     {
+        RetireSourcePointIntents();
         bool wasOpen = IsOpen; _currentMapContext=null;_walkRequest=null;ResetCoordinateDraft(); _state.Close(); Visible = false; ClearWindow();
         if (wasOpen) OpenChanged?.Invoke(false);
     }

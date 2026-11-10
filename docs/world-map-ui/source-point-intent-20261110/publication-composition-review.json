@@ -1,0 +1,16 @@
+{
+  "step": "04-source-api298",
+  "scope": "SourcePoint first PASS298,52 combinations; fixture live owner predicate, no adapter/fullMain/OS/server",
+  "formal_before": {
+    "client/UI/ConfiguredWorldMapView.cs": "ac506105292fe799effa4713db358f229fef61a2566e2857ee01683a2357601b",
+    "client/Business/New_ConfiguredWorldMain.cs": "79f403ef20623c67120c5a4b432f6d3b55d5c3a74d4900e18774b35aa383213d",
+    "client/UI/ConfiguredWorldMapView.SourcePoint.cs": null
+  },
+  "formal_after": {
+    "client/UI/ConfiguredWorldMapView.cs": "669f32e29910d761fde3754b8e37a9e6e17705d8f50d5b3e8a7b2b20bcbf0da1",
+    "client/Business/New_ConfiguredWorldMain.cs": "d393dc86811accd80a651903d01f346aef269abd2de39471b6029ee2d160cc2d",
+    "client/UI/ConfiguredWorldMapView.SourcePoint.cs": "c53a5c1200c1527d696d55af733d410c9e407521d03c36f4a9f19a1b89de13a6"
+  },
+  "static_composition_only": "Main preserves already-published client52; this is not a new fullMain runtime",
+  "excluded": "no Outcome229/Coordinate356/PortalSort113/ExplicitHelper442"
+}

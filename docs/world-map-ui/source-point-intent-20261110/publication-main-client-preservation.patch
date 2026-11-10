@@ -1,0 +1,10 @@
+--- a/client/Business/New_ConfiguredWorldMain.cs
++++ b/client/Business/New_ConfiguredWorldMain.cs
+@@ -520,6 +520,7 @@
+     }
+     private void ClearWorld(bool preserveTaskNavigation=false)
+     {
++        worldMap?.RetireSourcePointOwner();
+         ClearCombatNumbers();
+         if(!preserveTaskNavigation)CancelRecordedTaskNavigation();
+         RetireOrdinaryWarning();

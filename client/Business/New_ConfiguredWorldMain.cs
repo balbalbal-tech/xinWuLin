@@ -520,6 +520,7 @@ public partial class NewConfiguredWorldMain:Node
     }
     private void ClearWorld(bool preserveTaskNavigation=false)
     {
+        worldMap?.RetireSourcePointOwner();
         ClearCombatNumbers();
         if(!preserveTaskNavigation)CancelRecordedTaskNavigation();
         RetireOrdinaryWarning();
