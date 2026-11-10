@@ -1,0 +1,11 @@
+# Current-map return supplement:178 native checks
+
+Independent supplement to frozen151, no production changes. Requires its exact candidate View+CurrentContext partial and35 pinned compile sources. Does not rewrite original151 evidence or its57-entry manifest.
+
+At1920 and560 logical widths, load pinned server/data/unity_npcs.json, use its map25 source names/spawn/prototype/coordinates,65 export rows and51 helper candidates. Verify all51 in real native ItemList in exact order at each width (102 identity/order assertions). Source RecordSha256 and EntityId fields are synthetic test fixtures, not a claim of server authority; actual production packed population consistency was independently checked in original pure481.
+
+Start currentmap25, set curated mode explicitly, query#22611, zoom3, inspectmap2, then use actual engine mouse on `返回本图视图`. Assert curated kind/query/zoom and exact returned row, no automatic preview; actual left and right row mouse clicks only locate and keep all three gameplay request channels0. Inject old All-mode row callback immediately after switching and departed Curated callback immediately after leaving; neither can issue gameplay actions. Then with sameowner7, currentmap2→25 must retire context and close; injected old return callback must not reopen. No popup-keyboard or fullMain/OS/online acceptance claim.
+
+State transitions/mode setup deliberately use reflection; query TextChanged is explicitly injected. The native event actions in this supplement are return-button and curated-row mouse clicks. PASS.json.scope inherited the earlier151 wording mentioning current-position mouse clicks: that substring is not coverage of this supplement. The original151 did exercise original current-position; here the frozen Probe/PE/PDB provide the actual narrower coverage. Historical PASS.json is preserved unchanged.
+
+First run178 passes, requests0,8.78s, group429436KiB/process269052KiB; original151+supplement combined peak5267456B below unchanged32MiB,60s/group768/process512 and originaldisk guard. All35 source pins and data pin unchanged; original151 all57 whitelist entries unchanged; runtime.lock independently acquired/released. Local compiledPE/PDB and source/report copies preserved. No failure/limit or repeat run.
