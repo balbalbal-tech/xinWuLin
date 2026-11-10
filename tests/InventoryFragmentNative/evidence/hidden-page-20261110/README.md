@@ -1,0 +1,9 @@
+# Hidden inventory pagination callback retirement
+
+Production change is limited to previous/next callbacks in NewConfiguredSourceInventoryView.cs. Both now reject when the outer view or original source form is hidden, or current owner has no displayable admitted snapshot. No network, inventory mutation, item permission, protocol or store change. Local paging of a visible last-confirmed snapshot remains permitted; this does not introduce a new requirement that Status equal Confirmed.
+
+Historical baseline-hidden-01 failed after unchanged34 passed: the new fixture used revision6 and generated invalid aggregate SHA `gg...`; codec rejected it before pagination assertions. This was a fixture error, not production evidence. Its source/PE/PDB/pins and raw failure remain preserved. Corrected-baseline-01 changes only that new revision to1 after state.Activate clears the prior snapshot. It passed36 including2 assertions demonstrating old hidden next/previous signals reopen the view and move page.
+
+Candidate-hidden-01 passed42: unchanged34 plus hidden next/previous cannot reopen/move, visible next/previous remain local, hidden original source form cannot change page, replaced owner cannot reopen, no snapshot cannot fabricate rows. All are actual native View callbacks; original34 includes viewport mouse dispatch at960×540. No fullMain, OS/GPU or live-server claim.
+
+Candidate 6.77s, peak group379100/process320608KiB, cumulative44,515,328B under48MiB. Exit0 and bounded_failure null. Original90s/group1024/process768MiB, disk preflight2415919104/stop2281701376/floor2147483648 and runtime.lock unchanged.46 pins reverified plus all historical preserved hashes; lock reacquired/released. All raw first20/narrow34/baseline/current outputs retained. Text-only publication; Probe.cs.txt is exact candidate harness, not automatically compiled alongside original20 Probe.cs.

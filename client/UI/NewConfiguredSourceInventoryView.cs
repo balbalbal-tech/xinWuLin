@@ -80,7 +80,9 @@ public partial class NewConfiguredSourceInventoryView : Control
   training=new Button{Name="ReadonlyInventoryTrainingEquipment",Text="NEW · 这一件训练武器的装备登记",MouseFilter=MouseFilterEnum.Stop,Visible=false};body.AddChild(training);training.Pressed+=()=>{var bag=state.Display(current());if(IsVisibleInTree()&&trainingEnabled()&&NewTrainingEquipmentInventoryEntry.CanOpen(state.Status,bag))trainingOpen?.Invoke();};
   first.Pressed+=()=>{if(!IsVisibleInTree()||state.Display(current()) is null)return;page=0;Render();};
   last.Pressed+=()=>{if(!IsVisibleInTree()||state.Display(current()) is not{} snapshot)return;page=Math.Max(0,(InventoryDisplayEntries(snapshot).Length-1)/PageSize);Render();};
-  previous.Pressed+=()=>{if(page>0)page--;Render();};next.Pressed+=()=>{page++;Render();};
+  // Retired/hidden bag callbacks cannot reopen the view or move its page.
+  previous.Pressed+=()=>{if(!IsVisibleInTree()||!source.IsVisibleInTree()||state.Display(current()) is null)return;if(page>0)page--;Render();};
+  next.Pressed+=()=>{if(!IsVisibleInTree()||!source.IsVisibleInTree()||state.Display(current()) is null)return;page++;Render();};
   refresh.Pressed+=()=>{try{if(!Visible||!state.Observe(current())||state.Loading)return;request();}finally{Render();}};
  }
  public void Open(){trainingEntryNotice=false;ResetInventoryFilter();page=0;Render();}

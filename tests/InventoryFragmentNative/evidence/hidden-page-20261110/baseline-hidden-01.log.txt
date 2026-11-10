@@ -1,0 +1,50 @@
+INVENTORY_FRAGMENT_NATIVE_INPUT_SHA_OK
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  FragmentNative -> /workspace/scratch/82170c2f696a/inventory-fragment-native-validation-20261110/.godot/mono/temp/bin/Debug/FragmentNative.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.36
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS actual_source_bag_form
+PASS real_refresh_signal_waiting_for_fragments
+PASS unknown_inventory_not_fabricated
+PASS pending_read_disables_refresh
+PASS complete_initial_snapshot_has_no_pending_counter
+PASS real_directory_known_item_rendered
+PASS refresh_labels_retained_snapshot_as_previous
+PASS actual_view_shows_admitted_fragment_progress
+PASS partial_data_never_replaces_visible_old_inventory
+PASS partial_sync_retires_item_detail_actions
+PASS progress_label_inside_actual_normal_viewport
+PASS full_validation_clears_fragment_counter
+PASS only_complete_new_snapshot_changes_visible_rows
+PASS receive_does_not_auto_refresh
+PASS rejected_sync_clears_progress_keeps_previous_label
+PASS real_view_process_timeout_clears_progress
+PASS timeout_preserves_last_confirmed_without_auto_retry
+PASS explicit_retry_starts_without_previous_counter
+PASS owner_retirement_hides_view_and_clears_progress
+PASS retired_hidden_refresh_signal_cannot_request
+PASS actual_narrow_viewport_960x540
+PASS narrow_refresh_geometry
+PASS narrow_physical_refresh_requests_once
+PASS narrow_next_geometry
+PASS narrow_previous_geometry
+PASS narrow_physical_next_is_local_only
+PASS narrow_physical_previous_is_local_only
+PASS narrow_physical_refresh_labels_previous_snapshot
+PASS narrow_fragment_status_geometry
+PASS narrow_partial_progress_does_not_publish
+PASS narrow_disabled_physical_refresh_no_duplicate
+PASS narrow_complete_publishes_without_auto_request
+PASS narrow_original_close_geometry
+PASS narrow_physical_original_close_no_request
+System.IO.InvalidDataException: configured_inventory_wire_reply_shape
+   at Jianxia2.Shared.ConfiguredWorld.NewConfiguredInventoryRead.EncodeReply(NewInventoryReadReply r) in /workspace/scratch/82170c2f696a/inventory-armor-work-20261108/shared/New_ConfiguredInventoryReadProtocol.cs:line 24
+   at Probe.<>c__DisplayClass8_0.<_Ready>g__Receive|5(NewInventoryReadReply p) in /workspace/scratch/82170c2f696a/inventory-fragment-native-validation-20261110/Probe.cs:line 35
+   at Probe._Ready() in /workspace/scratch/82170c2f696a/inventory-fragment-native-validation-20261110/Probe.cs:line 88
