@@ -121,7 +121,7 @@ public partial class NewConfiguredSourceInventoryView
   if(detail.Component<Label>("$itemDes") is{} text)
   {
    var parent=(Control)text.GetParent();var at=text.Position;var content=new Control{Name="ReadonlyItemDetailText",Position=at,MouseFilter=MouseFilterEnum.Ignore};parent.AddChild(content);text.Reparent(content,false);text.Position=Vector2.Zero;text.AutowrapMode=TextServer.AutowrapMode.WordSmart;
-   string originalDescription=string.IsNullOrWhiteSpace(row.OriginalDescription)?"原版说明暂无已核验资料，不推测。":$"原版资料（不代表当前玩法效果）：\n{row.OriginalDescription}";
+   string originalDescription=string.IsNullOrWhiteSpace(row.OriginalDescription)?"原版说明暂无已核验资料，不推测。":$"原版资料（不代表当前玩法效果）：\n{SourcePrefabView.PlainSourceText(row.OriginalDescription,"NpcName","PlayerName")}";
    SourcePrefabView.SetSourceText(text,$"{row.PlainLabel}\n{row.SourceDescription}\n{originalDescription}\n未接入耐久/售价/装备属性，不推测。关闭返回背包。"+(detailResourceNotice.Length>0?"\n"+detailResourceNotice:""));
    detail.MakeScroll(parent,new Rect2(at,new Vector2(text.Size.X,220)),content,"ReadonlyItemDetailScroll");
   }

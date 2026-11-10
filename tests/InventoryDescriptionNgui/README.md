@@ -1,0 +1,9 @@
+# Existing NGUI plain-text adaptation for item reference description
+
+Isolated override candidate passed75 actual native checks: prior64 plus11 verifying existing SourcePrefabView.PlainSourceText six/eight hex and style behavior, literal unknown brackets, preserved placeholder words, then actual pointer-opened34925 description in the explicitly missing-atlas fixture. Display strips [FFFF00] using the existing adapter; original metadata string remains unchanged. Reference-not-current-effect and missing-art messages remain, no requests or grants added, and owner retirement clears details. Unknown BBCode-like strings stay ordinary Label text; this does not enable RichTextLabel or invent a parser.
+
+The34925 atlas is intentionally absent from this bounded target, exercising existing no-art fallback. Do not claim its icon was validated. Original25 descriptions remain exact data. This is only display-layer adaptation of reference text, not a live gameplay effect, item action or protocol change.
+
+Exact tested Details override SHA3d50bb7683ed3ec0ca368c11ef1d3576b47fcb8aa78da3eae1b8f392a22ea3d3. compiled-override-project.csproj.txt explicitly replaces only Details input with that override;18 other current production sources remain real.49 pins include both frozen original source identity and candidate. At run time the production Details source stayed unchanged; it must only be replaced by byte-identical tested candidate after the prior description package is settled. No ambiguous shadowing or automatic glob duplicate.
+
+Exit0/no bounded failure,10.28s,peak group396900/process383060KiB,cumulative46,755,840B under original48MiB. Original90s/group1024/process768MiB/disk/runtime.lock protections unchanged.49 pins, all history and frozen original SHA checked after run; lock reacquired/released. Old20/34/42/56/64 evidence and failures remain preserved. No fullMain/OS/GPU/live-server claim. Text only.
