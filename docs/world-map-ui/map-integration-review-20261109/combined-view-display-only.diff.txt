@@ -1,0 +1,10 @@
+-         _search.TooltipText = "NEW：地图名/编号默认包含匹配；地图:25 或 map:25 精确查地图编号。输入实体:名称或出生点ID，查找所在地图；也支持 entity:；实体:原型:4379 精确查原型（不是出生点）。实体含 NPC、怪物和传送配置，仅作只读查询。";
++         _search.TooltipText = "NEW：地图名/编号默认包含匹配；地图:25、map:25 或 #25 精确查地图编号；实体:#123 精确查出生点编号。输入实体:名称或出生点ID，查找所在地图；也支持 entity:；实体:原型:4379 精确查原型（不是出生点）。实体含 NPC、怪物和传送配置，仅作只读查询。";
++             string availabilityText=Jianxia2.Client.Business.ConfiguredWorld.NewConfiguredPortalFeedback.WorldMapAvailability(
++                 portal.Available,portal.AvailabilityKnown,portal.AvailabilityCode);
+-                 (!portal.Available ? " · " + Jianxia2.Client.Business.ConfiguredWorld.NewConfiguredPortalFeedback.Blocked(portal.AvailabilityCode) : ""), 17);
++                 (availabilityText.Length>0?" · "+availabilityText:""), 17);
+-                 selected.Id == _state.CurrentMapId, _experimentalMapReason); row.AddChild(action);
++                 selected.Id == _state.CurrentMapId, _experimentalMapReason, portal.AvailabilityKnown); row.AddChild(action);
+-         npcSearch.TooltipText = "NEW：仅筛当前图配置列表，按名称或出生点ID匹配；不改变底图标记、传送入口或动作权限。";
++         npcSearch.TooltipText = "NEW：仅筛当前图配置列表，按名称或出生点ID匹配；#123 精确匹配出生点编号；不改变底图标记、传送入口或动作权限。";

@@ -1,0 +1,9 @@
+<Project Sdk="Godot.NET.Sdk/4.6.3"><PropertyGroup><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup><ItemGroup>
+<Compile Include="Probe.cs"/>
+<Compile Include="../../client/UI/ConfiguredWorldMapView*.cs" Exclude="../../client/UI/ConfiguredWorldMapView.cs"/><Compile Include="combined-overrides/ConfiguredWorldMapView.cs"/>
+<Compile Include="../../client/UI/WorldMap*.cs" Exclude="../../client/UI/WorldMapCatalog.cs"/><Compile Include="combined-overrides/WorldMapCatalog.cs"/>
+<Compile Include="../../client/UI/OriginalWorldMap*.cs"/>
+<Compile Include="../../client/UI/Ui.cs"/><Compile Include="../../client/UI/SourceFonts.cs"/><Compile Include="../../client/UI/SourceIcons.cs"/>
+<Compile Include="../../client/UI/SourcePrefabView*.cs"/><Compile Include="../../client/UI/SourceScrollRegion.ButtonDrag.cs"/><Compile Include="../../client/UI/SourceUiPngInput.cs"/><Compile Include="../../client/UI/SourceUiResourceAssets.cs"/>
+<Compile Include="../../client/World/AssetFile.cs"/><Compile Include="../WorldMapPortalEvidenceRecovery/overrides/NewConfiguredPortalFeedback.cs"/>
+</ItemGroup></Project>

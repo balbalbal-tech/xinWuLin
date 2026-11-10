@@ -1,0 +1,129 @@
+{
+  "head": "5b8f5ed605a3cb62c6dfce166d529f539c5ed774",
+  "results": {
+    "unknown_only": {
+      "apply_checks": [
+        {
+          "patch": "docs/world-map-ui/portal-evidence-recovery-20261109/integration.patch",
+          "check_only": true,
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "patch": "docs/world-map-ui/portal-evidence-recovery-20261109/integration.patch",
+          "check_only": false,
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "sha256": {
+        "client/UI/ConfiguredWorldMapView.cs": "d765ce88b3ba2ec26ca402b2a90f1ec4a4e8268163e6aed0efedc5fc8d184477",
+        "client/UI/WorldMapCatalog.cs": "aade15d2930d6acc22dc89c5da0477940c361261192c89208439e8d72b36af78",
+        "client/Business/ConfiguredWorld/NewConfiguredPortalFeedback.cs": "5d6a98a2002b43ddc170f81d9ddf825d65fcec2f5bfb48d7360ce1f7c36f251f",
+        "client/UI/ConfiguredWorldMapView.CoordinateWalk.cs": "79e3923f6d1b7474c3fb2360cccf23badc6fe886acefb3dbfc8df773b46e9747"
+      }
+    },
+    "hash_only": {
+      "apply_checks": [
+        {
+          "patch": "docs/world-map-ui/hash-id-recovery-20261109/integration.patch",
+          "check_only": true,
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "patch": "docs/world-map-ui/hash-id-recovery-20261109/integration.patch",
+          "check_only": false,
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "sha256": {
+        "client/UI/ConfiguredWorldMapView.cs": "68bac391e4e94b034a19f99ae046e91112f5f927016213c8a88aae70113a61b5",
+        "client/UI/WorldMapCatalog.cs": "0468de690aa3d338eec4fe554609766971abb38c9c64ef3a001bdf0bc07344aa",
+        "client/Business/ConfiguredWorld/NewConfiguredPortalFeedback.cs": "0b812bfdb49a7c35475b77b08e8d4cb185a10bbd2175e8dedef1add48d4e9b62",
+        "client/UI/ConfiguredWorldMapView.CoordinateWalk.cs": "79e3923f6d1b7474c3fb2360cccf23badc6fe886acefb3dbfc8df773b46e9747"
+      }
+    },
+    "unknown_then_hash": {
+      "apply_checks": [
+        {
+          "patch": "docs/world-map-ui/portal-evidence-recovery-20261109/integration.patch",
+          "check_only": true,
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "patch": "docs/world-map-ui/portal-evidence-recovery-20261109/integration.patch",
+          "check_only": false,
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "patch": "docs/world-map-ui/hash-id-recovery-20261109/integration.patch",
+          "check_only": true,
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "patch": "docs/world-map-ui/hash-id-recovery-20261109/integration.patch",
+          "check_only": false,
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "sha256": {
+        "client/UI/ConfiguredWorldMapView.cs": "e20412a57139bcf355ea068722363ef978d29500cb53cedee2fe91e9ef1f7617",
+        "client/UI/WorldMapCatalog.cs": "0468de690aa3d338eec4fe554609766971abb38c9c64ef3a001bdf0bc07344aa",
+        "client/Business/ConfiguredWorld/NewConfiguredPortalFeedback.cs": "5d6a98a2002b43ddc170f81d9ddf825d65fcec2f5bfb48d7360ce1f7c36f251f",
+        "client/UI/ConfiguredWorldMapView.CoordinateWalk.cs": "79e3923f6d1b7474c3fb2360cccf23badc6fe886acefb3dbfc8df773b46e9747"
+      },
+      "view_changed_lines_only_display": true
+    },
+    "hash_then_unknown": {
+      "apply_checks": [
+        {
+          "patch": "docs/world-map-ui/hash-id-recovery-20261109/integration.patch",
+          "check_only": true,
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "patch": "docs/world-map-ui/hash-id-recovery-20261109/integration.patch",
+          "check_only": false,
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "patch": "docs/world-map-ui/portal-evidence-recovery-20261109/integration.patch",
+          "check_only": true,
+          "exit": 0,
+          "stderr": ""
+        },
+        {
+          "patch": "docs/world-map-ui/portal-evidence-recovery-20261109/integration.patch",
+          "check_only": false,
+          "exit": 0,
+          "stderr": ""
+        }
+      ],
+      "sha256": {
+        "client/UI/ConfiguredWorldMapView.cs": "e20412a57139bcf355ea068722363ef978d29500cb53cedee2fe91e9ef1f7617",
+        "client/UI/WorldMapCatalog.cs": "0468de690aa3d338eec4fe554609766971abb38c9c64ef3a001bdf0bc07344aa",
+        "client/Business/ConfiguredWorld/NewConfiguredPortalFeedback.cs": "5d6a98a2002b43ddc170f81d9ddf825d65fcec2f5bfb48d7360ce1f7c36f251f",
+        "client/UI/ConfiguredWorldMapView.CoordinateWalk.cs": "79e3923f6d1b7474c3fb2360cccf23badc6fe886acefb3dbfc8df773b46e9747"
+      }
+    }
+  },
+  "bounds_working_candidate": {
+    "client/UI/ConfiguredWorldMapView.CoordinateWalk.cs": "7e8f0ccdbe64af8f97788d773fbcb8bf008066b7939380fca09103cb7cc2f80f",
+    "client/UI/WorldMapCoordinateBounds.cs": "0432adf2357f7d8c2430ef0e57d97caaf22d8187b37c11bf615f9069a2055d34"
+  },
+  "final_production_sha256": {
+    "client/UI/ConfiguredWorldMapView.cs": "e20412a57139bcf355ea068722363ef978d29500cb53cedee2fe91e9ef1f7617",
+    "client/UI/WorldMapCatalog.cs": "0468de690aa3d338eec4fe554609766971abb38c9c64ef3a001bdf0bc07344aa",
+    "client/Business/ConfiguredWorld/NewConfiguredPortalFeedback.cs": "5d6a98a2002b43ddc170f81d9ddf825d65fcec2f5bfb48d7360ce1f7c36f251f",
+    "client/UI/ConfiguredWorldMapView.CoordinateWalk.cs": "7e8f0ccdbe64af8f97788d773fbcb8bf008066b7939380fca09103cb7cc2f80f",
+    "client/UI/WorldMapCoordinateBounds.cs": "0432adf2357f7d8c2430ef0e57d97caaf22d8187b37c11bf615f9069a2055d34"
+  }
+}

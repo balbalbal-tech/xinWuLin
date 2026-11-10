@@ -5,8 +5,13 @@ base=root.parent/'map-current-ui-direct-stage-20261108'
 def sha(p):
  with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 assert shutil.disk_usage(here).free>=2415919104
+expected=json.loads((root/'docs/world-map-ui/map-integration-review-20261109/composition.json').read_text())['final_production_sha256']
+expected['client/UI/ConfiguredWorldMapView.cs']=json.loads((root/'docs/world-map-ui/portal-compact-layout-20261109/source-pins.json').read_text())['compact_view_after']
+for rel,h in expected.items():
+ p=here/'combined-overrides'/Path(rel).name if Path(rel).name in ('ConfiguredWorldMapView.cs','WorldMapCatalog.cs') else here.parent/'WorldMapPortalEvidenceRecovery/overrides/NewConfiguredPortalFeedback.cs' if Path(rel).name=='NewConfiguredPortalFeedback.cs' else root/rel
+ assert sha(p)==h,rel
 if sys.argv[1]=='prepare':
- assert not (here/'receipt.json').exists(),'first run only'
+ assert not (here/'combined-layout-receipt.json').exists(),'first run only'
  passed=json.loads((base/'PASS.json').read_text());assert passed['checks']==42 and passed['actualCurrentView'] and not passed['mainInvoked']
  old=json.loads((base/'receipt.json').read_text())
  for rel,h in old['assetChecksums'].items():assert sha(base/'assets'/rel)==h,rel
@@ -17,13 +22,14 @@ if sys.argv[1]=='prepare':
    p=p.resolve();assert 'Main' not in p.name;current[str(p)]=sha(p)
  assert all(str(p.resolve()) in current for p in (root/'client/UI').glob('ConfiguredWorldMapView*.cs') if p.name!='ConfiguredWorldMapView.cs')
  assert str((root/'client/UI/ConfiguredWorldMapView.cs').resolve()) not in current
- assert str((here.parent/'WorldMapPortalEvidenceRecovery/overrides/ConfiguredWorldMapView.cs').resolve()) in current
- assert all(str(p.resolve()) in current for p in (root/'client/UI').glob('WorldMap*.cs'))
- (here/'assets').symlink_to(base/'assets',target_is_directory=True)
+ assert str((here/'combined-overrides/ConfiguredWorldMapView.cs').resolve()) in current
+ assert all(str(p.resolve()) in current for p in (root/'client/UI').glob('WorldMap*.cs') if p.name!='WorldMapCatalog.cs')
+ assert (here/'assets').resolve()==(base/'assets').resolve()
+ assert str((here/'combined-overrides/WorldMapCatalog.cs').resolve()) in current
  record={'currentSources':current,'fixture':str(base),'fixtureAssets':old['assetChecksums'],'mainInvoked':False,'clientDllReferenced':False}
- (here/'receipt.json').write_text(json.dumps(record,indent=2)+'\n')
+ (here/'combined-layout-receipt.json').write_text(json.dumps(record,indent=2)+'\n')
 else:
- rec=json.loads((here/'receipt.json').read_text())
+ rec=json.loads((here/'combined-layout-receipt.json').read_text())
  for p,h in rec['currentSources'].items():assert sha(Path(p))==h,p
  for rel,h in rec['fixtureAssets'].items():assert sha(base/'assets'/rel)==h,rel
  print('CURRENT_SOURCE_AND_ORIGINAL_ASSET_HASHES_UNCHANGED')

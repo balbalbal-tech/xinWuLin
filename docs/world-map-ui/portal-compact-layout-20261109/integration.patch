@@ -1,0 +1,38 @@
+--- a/client/UI/ConfiguredWorldMapView.cs
++++ b/client/UI/ConfiguredWorldMapView.cs
+@@ -388,13 +388,17 @@
+         var portalFilterRows=new List<(Control Row,WorldMapCatalogPortal Portal)>();
+         foreach (var portal in portals)
+         {
+-            var row = new HBoxContainer(); portalRows.AddChild(row);portalFilterRows.Add((row,portal));
+-            row.AddChild(Icon("icon_chuansong", new(24, 24)));
++            Container row = CompactLayout?new VBoxContainer():new HBoxContainer();
++            row.Name="WorldMapPortalRow_"+portal.SpawnId;
++            portalRows.AddChild(row);portalFilterRows.Add((row,portal));
++            Container description=row;
++            if(CompactLayout){description=new HBoxContainer();row.AddChild(description);}
++            description.AddChild(Icon("icon_chuansong", new(24, 24)));
+             string availabilityText=Jianxia2.Client.Business.ConfiguredWorld.NewConfiguredPortalFeedback.WorldMapAvailability(
+                 portal.Available,portal.AvailabilityKnown,portal.AvailabilityCode);
+             var label = Ui.Wrap($"{portal.Name} → {catalog.Find(portal.TargetMapId)?.Name}\nX {Number(portal.X)} / Z {Number(portal.Z)} · {portal.Provenance}" +
+                 (availabilityText.Length>0?" · "+availabilityText:""), 17);
+-            row.AddChild(label);
++            description.AddChild(label);
+             bool CanLocatePortal()=>_detailImageMap is{} map&&map.MapId==selected.Id&&
+                 WorldMapLocalZoom.TryCenter(map,portal.X,portal.Z,1,1,1,1,out _);
+             var locate=Ui.Button("底图定位入口",()=>
+@@ -424,6 +428,14 @@
+             action.TooltipText = Jianxia2.Client.Business.ConfiguredWorld.NewConfiguredPortalFeedback.WorldMapActionHint(
+                 portal.Available, portal.AvailabilityCode, ExperimentalPortalAllowed(portal),
+                 selected.Id == _state.CurrentMapId, _experimentalMapReason, portal.AvailabilityKnown); row.AddChild(action);
++            if(CompactLayout)
++            {
++                // Keep every original callback bound to the whole filtered row.
++                var buttons=new HFlowContainer();row.AddChild(buttons);
++                locate.Reparent(buttons);
++                row.GetNode<Control>("WorldMapPortalPreview_"+portal.SpawnId).Reparent(buttons);
++                action.Reparent(buttons);
++            }
+         }
+         AddPortalDestinationFilter(catalog,portalScroll,portalFilterRows,generation);
+         // NEW configuration search only. The original curated NPC table is not restored.
