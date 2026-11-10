@@ -1,0 +1,55 @@
+--- current/Probe.cs
++++ initial/Probe.cs
+@@ -44,11 +44,7 @@
+  async Task Mode(bool original)
+  {
+   var choice=Choice();if(choice.ButtonPressed!=original)await Click(choice);
+-  AssertMode(original);
+- }
+- void AssertMode(bool original)
+- {
+-  var choice=Choice();Check(choice.ButtonPressed==original,"actual checkbox state without corrective action");Check(VisibleNpcs()==(original?55:65),"actual SourceNpc marker count55/65");
++  Check(choice.ButtonPressed==original,"actual checkbox state");Check(VisibleNpcs()==(original?55:65),"actual SourceNpc marker count55/65");
+   Check(npc25.All(r=>Marker(r.SpawnId).Visible==(!original||WorldMapNpcMarkerQualification.Matches(r))),"each actual marker reflects exact qualification");
+   Check(Nodes(view).Count(n=>n.Name.ToString().StartsWith("WorldMapPortalMarker_",StringComparison.Ordinal))==3,"three portal icons retained");
+   Check(Nodes(view).OfType<Label>().Count(n=>n.Name.ToString().StartsWith("WorldMapOriginalPortalLabel_",StringComparison.Ordinal)&&n.IsVisibleInTree())==3,"three portal short labels retained");
+@@ -74,7 +70,7 @@
+    Check(npc25.Count(WorldMapNpcMarkerQualification.Matches)==55,"55 exact source marker qualifiers");
+    GetTree().Root.Size=new(1920,1440);GetTree().Root.ContentScaleSize=new(1920,1440);GetTree().Root.ContentScaleMode=Window.ContentScaleModeEnum.CanvasItems;await Frames();Check(GetViewport().GetVisibleRect().Size==new Vector2(1920,1440),"actual wide viewport");
+    var canvas=new CanvasLayer();AddChild(canvas);view=new();canvas.AddChild(view);view.PointWalkRequested+=_=>requests++;view.NpcWalkRequested+=_=>requests++;view.PortalWalkRequested+=_=>requests++;
+-   catalog=new WorldMapCatalog("full65-npc-layer",maps,portals,rows);view.SetCatalog(catalog);view.SetLocation(25,51,42,7);Check(view.Open(),"open");await Frames();await Select(25);AssertMode(false);Record("actual-default65");
++   catalog=new WorldMapCatalog("full65-npc-layer",maps,portals,rows);view.SetCatalog(catalog);view.SetLocation(25,51,42,7);Check(view.Open(),"open");await Frames();await Select(25);await Mode(false);Record("actual-default65");
+    Check(WorldMapCuratedNpc.Find(catalog,25).Count==51,"curated51 independent of55 marker qualification");
+    await Query("#24838");var list=Find<ItemList>("WorldMapNpcList");Check(list.ItemCount==1&&list.GetItemText(0).Contains("[24838]"),"actual excluded NPC directory row");await Click(list,MouseButton.Right,0);
+    Check(Find<Label>("WorldMapNpcActionNotice").Text.Contains("NEW 来源配置点"),"real right click confirmed source point");
+@@ -86,18 +82,18 @@
+    await Mode(false);Check(outline.Visible&&outline.Position==pointPosition,"restore65 retains confirmation");Record("restore65-in-place");
+    await Query("");var kind=Find<OptionButton>("WorldMapEntityKind");await Reveal(kind);kind.GrabFocus();await KeyPress(GetViewport(),Key.Space);var popup=kind.GetPopup();Check(popup.Visible,"real native kind popup");await KeyPress(popup,Key.Up);await KeyPress(popup,Key.Enter);Check(kind.Selected==4&&Find<ItemList>("WorldMapNpcList").ItemCount==51,"real curated51 directory");
+    await Mode(true);Check(Find<ItemList>("WorldMapNpcList").ItemCount==51,"mode55 does not replace curated51 list");Record("curated51-independent");
+-   var oldChoice=Choice();await Click(Find<Button>("WorldMapLocalZoomIn"));AssertMode(true);Check(!GodotObject.IsInstanceValid(oldChoice)||!oldChoice.IsInsideTree(),"zoom retires old control");
+-   await Click(Find<Button>("WorldMapSortNearbyPortals"));AssertMode(true);await Click(Find<Button>("WorldMapLocalZoomFit"));AssertMode(true);await Click(Nodes(view).OfType<Button>().Single(b=>b.Text=="刷新"));AssertMode(true);Record("zoom-sort-fit-refresh-keeps55");
+-   GetTree().Root.Size=new(560,1440);GetTree().Root.ContentScaleSize=new(560,1440);await Frames();await Frames();Check(GetViewport().GetVisibleRect().Size==new Vector2(560,1440),"actual560x1440viewport");AssertMode(true);await Reveal(Choice());Check(Choice().Size.X<=520,"checkbox fits representative compact width");Record("passive-resize-keeps55");
+-   await Select(2);Check(!Nodes(view).Any(n=>n.Name=="WorldMapNpcMarkerLayer"),"unaudited map no qualification selector");await Select(25);AssertMode(false);Record("map-switch-restores-all");
+-   var choice=Choice();choice.EmitSignal(BaseButton.SignalName.Toggled,true);modeledSignals++;AssertMode(false);Check(VisibleNpcs()==65,"same-generation stale bool ignored");
+-   var box=choice.GetParent<Control>();box.Hide();choice.SetPressedNoSignal(true);choice.EmitSignal(BaseButton.SignalName.Toggled,true);modeledSignals++;Check(npc25.All(r=>Marker(r.SpawnId).Visible),"hidden selector callback cannot hide icons");choice.SetPressedNoSignal(false);box.Show();await Frames();AssertMode(false);Record("modeled-hidden-and-stale-signals");
+-   await Mode(true);oldChoice=Choice();catalog=new WorldMapCatalog("replacement-full65",maps,portals,rows);view.SetCatalog(catalog);Stale(oldChoice,true);await Frames();AssertMode(false);Record("catalog-and-old-callback-reset");
+-   await Mode(true);oldChoice=Choice();view.Close();Stale(oldChoice,true);Check(!view.IsOpen,"old close signal cannot reopen");Check(view.Open(),"reopen");await Frames();await Select(25);AssertMode(false);Record("close-open-restores-all");
+-   await Mode(true);oldChoice=Choice();view.SetLocation(25,51,42,8);Stale(oldChoice,true);Check(!view.IsOpen,"new owner closes old map");Check(view.Open(),"new-owner reopen");await Frames();await Select(25);AssertMode(false);Record("owner-restores-all");
+-   await Mode(true);view.SetLocation(2,51,42,8);Check(!view.IsOpen,"current map change closes old context");Check(view.Open(),"new-map reopen");await Frames();await Select(25);AssertMode(false);Record("current-map-restores-all");
+-   await Mode(true);view.SetExperimentalMapScope(new uint[]{25,2},false,"NEW test display scope");await Frames();AssertMode(false);Record("scope-restores-all");
+-   await Mode(true);await Select(25);AssertMode(false);Record("explicit-reselect-restores-all");
++   var oldChoice=Choice();await Click(Find<Button>("WorldMapLocalZoomIn"));await Mode(true);Check(!GodotObject.IsInstanceValid(oldChoice)||!oldChoice.IsInsideTree(),"zoom retires old control");
++   await Click(Find<Button>("WorldMapSortNearbyPortals"));await Mode(true);await Click(Find<Button>("WorldMapLocalZoomFit"));await Mode(true);await Click(Nodes(view).OfType<Button>().Single(b=>b.Text=="刷新"));await Mode(true);Record("zoom-sort-fit-refresh-keeps55");
++   GetTree().Root.Size=new(560,1440);GetTree().Root.ContentScaleSize=new(560,1440);await Frames();await Frames();Check(GetViewport().GetVisibleRect().Size==new Vector2(560,1440),"actual560x1440viewport");await Mode(true);await Reveal(Choice());Check(Choice().Size.X<=520,"checkbox fits representative compact width");Record("passive-resize-keeps55");
++   await Select(2);Check(!Nodes(view).Any(n=>n.Name=="WorldMapNpcMarkerLayer"),"unaudited map no qualification selector");await Select(25);await Mode(false);Record("map-switch-restores-all");
++   var choice=Choice();choice.EmitSignal(BaseButton.SignalName.Toggled,true);modeledSignals++;await Mode(false);Check(VisibleNpcs()==65,"same-generation stale bool ignored");
++   var box=choice.GetParent<Control>();box.Hide();choice.SetPressedNoSignal(true);choice.EmitSignal(BaseButton.SignalName.Toggled,true);modeledSignals++;Check(npc25.All(r=>Marker(r.SpawnId).Visible),"hidden selector callback cannot hide icons");choice.SetPressedNoSignal(false);box.Show();await Frames();await Mode(false);Record("modeled-hidden-and-stale-signals");
++   await Mode(true);oldChoice=Choice();catalog=new WorldMapCatalog("replacement-full65",maps,portals,rows);view.SetCatalog(catalog);Stale(oldChoice,true);await Frames();await Mode(false);Record("catalog-and-old-callback-reset");
++   await Mode(true);oldChoice=Choice();view.Close();Stale(oldChoice,true);Check(!view.IsOpen,"old close signal cannot reopen");Check(view.Open(),"reopen");await Frames();await Select(25);await Mode(false);Record("close-open-restores-all");
++   await Mode(true);oldChoice=Choice();view.SetLocation(25,51,42,8);Stale(oldChoice,true);Check(!view.IsOpen,"new owner closes old map");Check(view.Open(),"new-owner reopen");await Frames();await Select(25);await Mode(false);Record("owner-restores-all");
++   await Mode(true);view.SetLocation(2,51,42,8);Check(!view.IsOpen,"current map change closes old context");Check(view.Open(),"new-map reopen");await Frames();await Select(25);await Mode(false);Record("current-map-restores-all");
++   await Mode(true);view.SetExperimentalMapScope(new uint[]{25,2},false,"NEW test display scope");await Frames();await Mode(false);Record("scope-restores-all");
++   await Mode(true);await Select(25);await Mode(false);Record("explicit-reselect-restores-all");
+    Check(requests==0,"layer and readonly test flows emit no gameplay intents");
+    File.WriteAllText("PASS.json",JsonSerializer.Serialize(new{checks,observations,requests,modeledSignals,fullSourceNpcs=65,originalQualified=55,separateCurated=51,sourceRowsChecked=65,baseline="4824 View69cf plus444/helper442/c53",scope="map25 only, actual1920/560x1440 representative viewport; modeled stale signals labeled; not Main/network/OS/pixel acceptance"},new JsonSerializerOptions{WriteIndented=true})+"\n");GD.Print($"PASS {checks} NPC marker-layer checks;65/55/65 real icons; requests={requests}; observations={observations.Count}");GetTree().Quit(0);
+   }

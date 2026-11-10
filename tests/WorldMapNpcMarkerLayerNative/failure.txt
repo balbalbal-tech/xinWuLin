@@ -1,0 +1,6 @@
+System.Exception: actual target visible:WorldMapSelect_2
+   at Probe.Check(Boolean ok, String reason) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapNpcMarkerLayerNative/Probe.cs:line 8
+   at Probe.Reveal(Control c) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapNpcMarkerLayerNative/Probe.cs:line 18
+   at Probe.Click(Control c, MouseButton button, Nullable`1 item) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapNpcMarkerLayerNative/Probe.cs:line 23
+   at Probe.Select(UInt32 map) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapNpcMarkerLayerNative/Probe.cs:line 58
+   at Probe._Ready() in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapNpcMarkerLayerNative/Probe.cs:line 92

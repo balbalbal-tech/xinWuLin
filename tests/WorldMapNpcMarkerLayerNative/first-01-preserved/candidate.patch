@@ -1,0 +1,60 @@
+--- a/client/UI/ConfiguredWorldMapView.cs
++++ b/client/UI/ConfiguredWorldMapView.cs
+@@ -68,7 +68,7 @@
+         var owned=allowedMaps?.Take(32).ToArray();
+         if(owned is not null&&(owned.Length is <1 or >31||owned.Any(id=>id is <1 or >65535)||owned.Distinct().Count()!=owned.Length))throw new InvalidDataException("world_map_experimental_scope_set");
+         if(reason is null||reason.Length>256||owned is not null&&string.IsNullOrWhiteSpace(reason))throw new InvalidDataException("world_map_experimental_reason");
+-        _currentMapContext=null;ClearPointWalkFeedback();_experimentalMapSet=owned?.ToHashSet();_experimentalPortalWalk=owned is null||allowPortalWalk;_experimentalMapReason=reason;
++        ResetNpcMarkerLayer();_currentMapContext=null;ClearPointWalkFeedback();_experimentalMapSet=owned?.ToHashSet();_experimentalPortalWalk=owned is null||allowPortalWalk;_experimentalMapReason=reason;
+         if(IsOpen){if(_experimentalMapSet is{} maps&&!maps.Contains(_state.SelectedMapId)){_state.Select(maps.Contains(_state.CurrentMapId)?_state.CurrentMapId:maps.Min());_detail=false;}BuildWindow();}
+     }
+     private bool ExperimentalMapAllowed(uint id)=>_experimentalMapSet is null||_experimentalMapSet.Contains(id);
+@@ -123,7 +123,7 @@
+     public override void _ExitTree() { _currentMapContext=null;_walkRequest=null; _state.Close(); ClearWindow(); PortalWalkRequested = null; NpcWalkRequested = null; PointWalkRequested = null; OpenChanged = null; }
+     public void SetCatalog(WorldMapCatalog catalog)
+     {
+-        BeginSourcePointCatalogBinding();
++        ResetNpcMarkerLayer();BeginSourcePointCatalogBinding();
+         bool wasOpen = IsOpen;
+         _currentMapContext=null;RetireMapFacingOwner();ClearPointWalkFeedback();ResetCoordinateDraft();
+         _state.SetCatalog(catalog);
+@@ -133,7 +133,7 @@
+     public void SetLocation(uint mapId, double x, double z, long ownerEpoch)
+     {
+         bool wasOpen = IsOpen;
+-        if(mapId!=_state.CurrentMapId||ownerEpoch!=_state.OwnerEpoch){_currentMapContext=null;RetireMapFacingOwner();}
++        if(mapId!=_state.CurrentMapId||ownerEpoch!=_state.OwnerEpoch){ResetNpcMarkerLayer();_currentMapContext=null;RetireMapFacingOwner();}
+         if(mapId!=_state.CurrentMapId||ownerEpoch!=_state.OwnerEpoch)ChangeSourcePointLocationOwner();
+         RetireInvalidPointLocation(mapId, x, z, ownerEpoch);
+         _state.SetLocation(mapId, x, z, ownerEpoch);
+@@ -145,12 +145,12 @@
+     {
+         if (IsOpen) return true;
+         if (!_state.Open()) return false;
+-        _currentMapContext=null;_detail = false; _routesOnly = false; _portalNearOrigin=null; _npcPage = 0; _localZoomStep = 0; _npcQuery = ""; _npcKind = WorldMapEntityKind.All; Visible = true; BuildWindow(); OpenChanged?.Invoke(true); return true;
++        ResetNpcMarkerLayer();_currentMapContext=null;_detail = false; _routesOnly = false; _portalNearOrigin=null; _npcPage = 0; _localZoomStep = 0; _npcQuery = ""; _npcKind = WorldMapEntityKind.All; Visible = true; BuildWindow(); OpenChanged?.Invoke(true); return true;
+     }
+     public void Close()
+     {
+         RetireSourcePointIntents();
+-        bool wasOpen = IsOpen; _currentMapContext=null;_walkRequest=null;ResetCoordinateDraft(); _state.Close(); Visible = false; ClearWindow();
++        bool wasOpen = IsOpen; ResetNpcMarkerLayer();_currentMapContext=null;_walkRequest=null;ResetCoordinateDraft(); _state.Close(); Visible = false; ClearWindow();
+         if (wasOpen) OpenChanged?.Invoke(false);
+     }
+     public void Toggle() { if (IsOpen) Close(); else Open(); }
+@@ -319,6 +319,7 @@
+         if(!ExperimentalMapAllowed(id)||_state.Catalog?.Find(id) is null)return;
+         if(id!=_state.CurrentMapId)CaptureCurrentMapContext();
+         if (!_state.Select(id)) return;
++        ResetNpcMarkerLayer();
+         _detail = true; _npcPage = 0; _localZoomStep = 0; _npcQuery = detailQuery ?? ""; _npcKind = WorldMapEntityKind.All; BuildWindow();
+     }
+     private void BuildWorld()
+@@ -719,6 +720,7 @@
+                 icon.TooltipText=$"传送入口 · {portal.Name} → {_state.Catalog?.Find(portal.TargetMapId)?.Name??portal.TargetMapId.ToString()}\nX {Number(portal.X)} / Z {Number(portal.Z)} · {portal.Provenance}\n静态目录入口，是否可用以入口列表及服务器为准。\n悬停只读；当前地图底图点击仅请求步行，其他地图只读，传送须显式选择入口。";
+                 holder.AddChild(icon);
+             }
++        BuildNpcMarkerLayer(holder,npcs,generation,catalog);
+         AddOriginalPortalLabels(holder,portals,Point,size);
+         // NEW outline identifies one static configuration point, not a live target.
+         var preview=new Panel {Name="WorldMapEntityPointPreview",Size=new(24,24),MouseFilter=MouseFilterEnum.Ignore,Visible=false};

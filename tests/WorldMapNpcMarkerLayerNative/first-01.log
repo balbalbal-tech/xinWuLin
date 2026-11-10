@@ -1,0 +1,20 @@
+SOURCE_FIXTURE_CACHE_ASSET_ENV_PINS_MATCH
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapNpcMarkerLayerNative/WorldMapNpcMarkerLayerNative.csproj (in 187 ms).
+  WorldMapNpcMarkerLayerNative -> /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapNpcMarkerLayerNative/.godot/mono/temp/bin/Debug/WorldMapNpcMarkerLayerNative.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.35
+SOURCE_FIXTURE_CACHE_ASSET_ENV_PINS_MATCH
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+System.Exception: actual target visible:WorldMapSelect_2
+   at Probe.Check(Boolean ok, String reason) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapNpcMarkerLayerNative/Probe.cs:line 8
+   at Probe.Reveal(Control c) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapNpcMarkerLayerNative/Probe.cs:line 18
+   at Probe.Click(Control c, MouseButton button, Nullable`1 item) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapNpcMarkerLayerNative/Probe.cs:line 23
+   at Probe.Select(UInt32 map) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapNpcMarkerLayerNative/Probe.cs:line 58
+   at Probe._Ready() in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapNpcMarkerLayerNative/Probe.cs:line 92
+SOURCE_FIXTURE_CACHE_ASSET_ENV_PINS_MATCH
