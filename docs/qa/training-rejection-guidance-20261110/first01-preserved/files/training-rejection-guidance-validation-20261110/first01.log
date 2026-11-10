@@ -1,0 +1,164 @@
+REJECTION6_COMPILE_SINGLE_STATE_ASSIGNMENT_REVERSE_SOURCE12_CODES_ALL_PINS_MATCH
+REJECTION6_COMPILE_SINGLE_STATE_ASSIGNMENT_REVERSE_SOURCE12_CODES_ALL_PINS_MATCH
+
+Welcome to .NET 8.0!
+---------------------
+SDK Version: 8.0.427
+
+----------------
+Write your first app: https://aka.ms/dotnet-hello-world
+Find out what's new: https://aka.ms/dotnet-whats-new
+Explore documentation: https://aka.ms/dotnet-docs
+Report issues and find source on GitHub: https://github.com/dotnet/core
+Use 'dotnet --help' to see available commands or visit: https://aka.ms/dotnet-cli
+--------------------------------------------------------------------------------------
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/training-rejection-guidance-validation-20261110/Notice.csproj (in 63 ms).
+  Notice -> /workspace/scratch/82170c2f696a/training-rejection-guidance-validation-20261110/bin/Debug/net8.0/TrainingRejectionGuidance.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.51
+PURE_FIXED_PE TrainingRejectionGuidance, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null SHA256=ca9f45f02bf247b9a88fe68fccd8ec16f2de675c638076ef172c2bfbda05f4a0; matched loaded MVID, not loaded-memory hashing
+PASS actual source PDB identities 6; training-rejection-state required sources; generated docs separately enumerated
+PDB_DOCUMENTS /workspace/scratch/82170c2f696a/training-rejection-guidance-preparation-20261110/NewTrainingEquipmentClientState.cs;/workspace/scratch/82170c2f696a/training-rejection-guidance-preparation-20261110/source-basis/NewTrainingEquipmentAppearanceState.cs;/workspace/scratch/82170c2f696a/training-rejection-guidance-preparation-20261110/source-basis/New_TrainingEquipmentProtocol.cs;/workspace/scratch/82170c2f696a/training-rejection-guidance-preparation-20261110/NewTrainingRejectionGuidance.cs;/workspace/scratch/82170c2f696a/training-rejection-guidance-validation-20261110/Program.cs;/workspace/scratch/82170c2f696a/training-rejection-guidance-validation-20261110/SourceIdentity.cs;/workspace/scratch/82170c2f696a/training-rejection-guidance-validation-20261110/obj/Debug/net8.0/Notice.GlobalUsings.g.cs;/workspace/scratch/82170c2f696a/training-rejection-guidance-validation-20261110/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs;/workspace/scratch/82170c2f696a/training-rejection-guidance-validation-20261110/obj/Debug/net8.0/Notice.AssemblyInfo.cs
+PASS 1 actual client receives synthetic normal reject 11False
+PASS 2 fixed guidance selected from actual unknown state 11False
+PASS 3 no raw rejected code echo 11False
+PASS 4 original rejection state and snapshot retained 11False
+PASS 5 guidance does not alter existing mutation gate 11False
+PASS 6 actual client receives synthetic normal reject 11True
+PASS 7 fixed guidance selected from actual unknown state 11True
+PASS 8 no raw rejected code echo 11True
+PASS 9 original rejection state and snapshot retained 11True
+PASS 10 guidance does not alter existing mutation gate 11True
+PASS 11 late unknown does not suggest permitted same-session retry
+PASS 12 actual client receives synthetic normal reject 14False
+PASS 13 fixed guidance selected from actual unknown state 14False
+PASS 14 no raw rejected code echo 14False
+PASS 15 original rejection state and snapshot retained 14False
+PASS 16 guidance does not alter existing mutation gate 14False
+PASS 17 actual client receives synthetic normal reject 14True
+PASS 18 fixed guidance selected from actual unknown state 14True
+PASS 19 no raw rejected code echo 14True
+PASS 20 original rejection state and snapshot retained 14True
+PASS 21 guidance does not alter existing mutation gate 14True
+PASS 22 late unknown does not suggest permitted same-session retry
+PASS 23 actual client receives synthetic normal reject 11False
+PASS 24 fixed guidance selected from actual unknown state 11False
+PASS 25 no raw rejected code echo 11False
+PASS 26 original rejection state and snapshot retained 11False
+PASS 27 guidance does not alter existing mutation gate 11False
+PASS 28 actual client receives synthetic normal reject 11True
+PASS 29 fixed guidance selected from actual unknown state 11True
+PASS 30 no raw rejected code echo 11True
+PASS 31 original rejection state and snapshot retained 11True
+PASS 32 guidance does not alter existing mutation gate 11True
+PASS 33 late unknown does not suggest permitted same-session retry
+PASS 34 actual client receives synthetic normal reject 18False
+PASS 35 fixed guidance selected from actual unknown state 18False
+PASS 36 no raw rejected code echo 18False
+PASS 37 original rejection state and snapshot retained 18False
+PASS 38 guidance does not alter existing mutation gate 18False
+PASS 39 actual client receives synthetic normal reject 18True
+PASS 40 fixed guidance selected from actual unknown state 18True
+PASS 41 no raw rejected code echo 18True
+PASS 42 original rejection state and snapshot retained 18True
+PASS 43 guidance does not alter existing mutation gate 18True
+PASS 44 late unknown does not suggest permitted same-session retry
+PASS 45 actual client receives synthetic normal reject 15False
+PASS 46 fixed guidance selected from actual unknown state 15False
+PASS 47 no raw rejected code echo 15False
+PASS 48 original rejection state and snapshot retained 15False
+PASS 49 guidance does not alter existing mutation gate 15False
+PASS 50 actual client receives synthetic normal reject 15True
+PASS 51 fixed guidance selected from actual unknown state 15True
+PASS 52 no raw rejected code echo 15True
+PASS 53 original rejection state and snapshot retained 15True
+PASS 54 guidance does not alter existing mutation gate 15True
+PASS 55 late unknown does not suggest permitted same-session retry
+PASS 56 actual client receives synthetic normal reject 10False
+PASS 57 fixed guidance selected from actual unknown state 10False
+PASS 58 no raw rejected code echo 10False
+PASS 59 original rejection state and snapshot retained 10False
+PASS 60 guidance does not alter existing mutation gate 10False
+PASS 61 actual client receives synthetic normal reject 10True
+PASS 62 fixed guidance selected from actual unknown state 10True
+PASS 63 no raw rejected code echo 10True
+PASS 64 original rejection state and snapshot retained 10True
+PASS 65 guidance does not alter existing mutation gate 10True
+PASS 66 late unknown does not suggest permitted same-session retry
+PASS 67 actual client receives synthetic normal reject 23False
+PASS 68 fixed guidance selected from actual unknown state 23False
+PASS 69 no raw rejected code echo 23False
+PASS 70 original rejection state and snapshot retained 23False
+PASS 71 guidance does not alter existing mutation gate 23False
+PASS 72 actual client receives synthetic normal reject 23True
+PASS 73 fixed guidance selected from actual unknown state 23True
+PASS 74 no raw rejected code echo 23True
+PASS 75 original rejection state and snapshot retained 23True
+PASS 76 guidance does not alter existing mutation gate 23True
+PASS 77 late unknown does not suggest permitted same-session retry
+PASS 78 actual client receives synthetic normal reject 15False
+PASS 79 fixed guidance selected from actual unknown state 15False
+PASS 80 no raw rejected code echo 15False
+PASS 81 original rejection state and snapshot retained 15False
+PASS 82 guidance does not alter existing mutation gate 15False
+PASS 83 actual client receives synthetic normal reject 15True
+PASS 84 fixed guidance selected from actual unknown state 15True
+PASS 85 no raw rejected code echo 15True
+PASS 86 original rejection state and snapshot retained 15True
+PASS 87 guidance does not alter existing mutation gate 15True
+PASS 88 late unknown does not suggest permitted same-session retry
+PASS 89 actual client receives synthetic normal reject 13False
+PASS 90 fixed guidance selected from actual unknown state 13False
+PASS 91 no raw rejected code echo 13False
+PASS 92 original rejection state and snapshot retained 13False
+PASS 93 guidance does not alter existing mutation gate 13False
+PASS 94 actual client receives synthetic normal reject 13True
+PASS 95 fixed guidance selected from actual unknown state 13True
+PASS 96 no raw rejected code echo 13True
+PASS 97 original rejection state and snapshot retained 13True
+PASS 98 guidance does not alter existing mutation gate 13True
+PASS 99 late unknown does not suggest permitted same-session retry
+PASS 100 actual client receives synthetic normal reject 23False
+PASS 101 fixed guidance selected from actual unknown state 23False
+PASS 102 no raw rejected code echo 23False
+PASS 103 original rejection state and snapshot retained 23False
+PASS 104 guidance does not alter existing mutation gate 23False
+PASS 105 actual client receives synthetic normal reject 23True
+PASS 106 fixed guidance selected from actual unknown state 23True
+PASS 107 no raw rejected code echo 23True
+PASS 108 original rejection state and snapshot retained 23True
+PASS 109 guidance does not alter existing mutation gate 23True
+PASS 110 late unknown does not suggest permitted same-session retry
+PASS 111 actual client receives synthetic normal reject 29False
+PASS 112 fixed guidance selected from actual unknown state 29False
+PASS 113 no raw rejected code echo 29False
+PASS 114 original rejection state and snapshot retained 29False
+PASS 115 guidance does not alter existing mutation gate 29False
+PASS 116 actual client receives synthetic normal reject 29True
+PASS 117 fixed guidance selected from actual unknown state 29True
+PASS 118 no raw rejected code echo 29True
+PASS 119 original rejection state and snapshot retained 29True
+PASS 120 guidance does not alter existing mutation gate 29True
+PASS 121 late unknown does not suggest permitted same-session retry
+PASS 122 actual client receives synthetic normal reject 100False
+PASS 123 fixed guidance selected from actual unknown state 100False
+PASS 124 no raw rejected code echo 100False
+PASS 125 original rejection state and snapshot retained 100False
+PASS 126 guidance does not alter existing mutation gate 100False
+PASS 127 actual client receives synthetic normal reject 100True
+PASS 128 fixed guidance selected from actual unknown state 100True
+PASS 129 no raw rejected code echo 100True
+PASS 130 original rejection state and snapshot retained 100True
+PASS 131 guidance does not alter existing mutation gate 100True
+PASS 132 late unknown does not suggest permitted same-session retry
+PASS 133 existing special unknown branch unchanged outcome_unknown
+PASS 134 existing special unknown branch unchanged closed_or_unknown
+PASS 135 obsolete session reject cannot write notice
+PASS 136 untracked request reject cannot write notice
+PASS 137 whitelist exact ordinal case generic fallback
+TRAINING_REJECTION_GUIDANCE_PASS 137; actual client state/protocol with synthetic replies, not actual service rejection or native layout

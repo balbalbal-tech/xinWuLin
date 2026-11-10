@@ -131,7 +131,7 @@ public sealed class NewTrainingEquipmentClientState
    if(r.Prompt is not null)throw new InvalidDataException("training_client_rejected_prompt");if(r.State is{} rejected)ValidateSnapshot(rejected,f);RetirePrompt();
    if(r.Code is "Rejected:outcome_unknown" or "Rejected:closed_or_unknown")
    {OutcomeUnknown=true;Last=null;Status="服务端提交结果未知；请重新连接读取，禁止重发领取或装备";}
-   else Status="服务端拒绝："+r.Code;
+   else Status=NewTrainingRejectionGuidance.Describe(r.Code,OutcomeUnknown);
    return visible;
   }
   if(r.State is not{} s)throw new InvalidDataException("training_client_missing_state");ValidateSnapshot(s,f);

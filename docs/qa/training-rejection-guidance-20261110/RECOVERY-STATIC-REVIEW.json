@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-11-10T20:56:57.536831+00:00",
+  "stage": "static recovery review only; runtime NOT RUN",
+  "pins": 24,
+  "pins_sha256": "5ff59859d19c22e0686fc702777a76713a0489dae12705787f605ec2384cfc3e",
+  "verification": "all 24 actual inputs match; XML explicit compile set 6; one state assignment reversible; actual Session 12 codes, helper maps 10 with two special unknown branches unchanged; python AST and bash syntax pass",
+  "budget": {
+    "preparation_limit_bytes": 262144,
+    "ordinary_allocated_before_review": 147456,
+    "cumulative_runtime_limit_bytes": 8388608,
+    "seconds": 60,
+    "group_mib": 512,
+    "process_mib": 384,
+    "heap_mib": 256,
+    "preflight_bytes": 2415919104,
+    "stop_bytes": 2281701376,
+    "absolute_floor_bytes": 2147483648
+  },
+  "runtime_lock": "recovery-2350/runtime.lock actually acquired nonblocking and released",
+  "no_existing_attempt": "no first01 marker/log/bin/obj; no active Godot/dotnet/runner observed",
+  "test_data": "only in-memory synthetic owner/snapshot/replies and fake monotonic clock; zero actual Store roots, no network/credentials/claims",
+  "scope": "actual client state/appearance/protocol and fixed guidance helper, synthetic reply encode/decode; not full Main, actual service rejection, Store/network or native layout",
+  "next_command": "python owner_run.py first first01",
+  "next_cwd": "/workspace/scratch/82170c2f696a/training-rejection-guidance-validation-20261110",
+  "authorization": "original PLAN and latest equipment lane record authorize initial limits; first execution window remains pending parent"
+}
