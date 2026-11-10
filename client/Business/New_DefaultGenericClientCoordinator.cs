@@ -9,7 +9,7 @@ internal sealed record NewDefaultGenericDialogueDisplay(object Owner,long Revisi
 {
  internal string PlayerDisplayName{get;init;}="PlayerName";
 }
-internal sealed class NewDefaultGenericClientCoordinator:INewSourceTaskFormAdapter
+internal sealed class NewDefaultGenericClientCoordinator:INewSourceTaskFormAdapter,INewSourceTaskContinuationDisplay
 {
  private sealed record Issued(long RequestId);
  private readonly Func<NewTalkFamilyClientContext?> current;
@@ -24,6 +24,15 @@ internal sealed class NewDefaultGenericClientCoordinator:INewSourceTaskFormAdapt
  private object displayOwner=new();private long displayRevision;
  private NewTalkFamilyPage? retainedPage;
  private NewSourceTaskFormSnapshot? inspectOrigin,readRetry;
+ private Func<uint,NewConfiguredEntityState,bool>? continuationAllowed;
+ private Action<uint,NewConfiguredEntityState>? continuationOpen;
+ private NewSourceTaskFormSnapshot? continuationSnapshot;
+ internal void ConfigureContinuation(Func<uint,NewConfiguredEntityState,bool> allowed,Action<uint,NewConfiguredEntityState> open)
+ {continuationAllowed=allowed;continuationOpen=open;}
+ public bool IsContinuation(NewSourceTaskFormSnapshot snapshot)=>ReferenceEquals(snapshot,continuationSnapshot);
+ private bool ContinuationCurrent(NewSourceTaskFormSnapshot snapshot)=>IsCurrent(snapshot)&&IsContinuation(snapshot)&&
+  state.Snapshot is{Phase:"Completed"} completed&&completed.QuestId==snapshot.QuestId&&state.Pending is null&&state.Page is null&&
+  target is{} npc&&continuationOpen is not null&&continuationAllowed?.Invoke(snapshot.QuestId,npc)==true;
  private IReadOnlyDictionary<uint,string> sourcePreludes=new Dictionary<uint,string>();
  internal event Action? Changed;
  internal event Action<NewSourceTaskTrackerSnapshot,NewConfiguredEntityState>? InspectionConfirmed;
@@ -93,6 +102,14 @@ internal sealed class NewDefaultGenericClientCoordinator:INewSourceTaskFormAdapt
   if(!IsCurrent(snapshot)||!snapshot.CanExecute||state.Pending is not null||snapshot.Action!=action)return;
   if(action==NewSourceTaskFormAction.Inspect)
   {
+   if(IsContinuation(snapshot))
+   {
+    // Exact current completed page only. No old capability or task mutation.
+    // Recheck before handing the explicit click to Main's readonly NPC router.
+    if(!ContinuationCurrent(snapshot)||target is not{} npc)return;
+    KnownNotSent(snapshot);continuationOpen!(snapshot.QuestId,npc);return;
+   }
+
    // A readonly retry is a new explicit server inspection, never an execution
    // inferred from the old phase or a replacement for an unresolved mutation.
    var selected=target;if(selected is null)return;inspectOrigin=snapshot;readRetry=null;
@@ -201,7 +218,7 @@ internal sealed class NewDefaultGenericClientCoordinator:INewSourceTaskFormAdapt
  {try{send(request);}catch{SendFailed(request.RequestId);throw;}}
  private void Refresh()
  {
-  Current=null;Dialogue=null;
+  Current=null;Dialogue=null;continuationSnapshot=null;
   if(readRetry is{} retry&&!OutcomeUnknown&&ContactCurrent()){Current=retry;Changed?.Invoke();return;}
   if(!state.IsOpen||state.Definition is not{} d||OutcomeUnknown){Changed?.Invoke();return;}
   if(state.Page is{} page)
@@ -217,6 +234,11 @@ internal sealed class NewDefaultGenericClientCoordinator:INewSourceTaskFormAdapt
   bool inspect=action is null&&state.Snapshot is not null&&state.Pending is null&&state.Page is null&&!OutcomeUnknown&&ContactCurrent();
   if(inspect){action=NewSourceTaskFormAction.Inspect;condition+="\n可显式重新核验当前NPC；本按钮仅发送读取，不自动执行任务。";}
   Current=new(displayOwner,++displayRevision,d.QuestId,d.Title,condition,reward,null,action,(inspect||presentation.CanExecute)&&!waiting&&!OutcomeUnknown,waiting,OutcomeUnknown);
+  if(inspect&&state.Snapshot is{Phase:"Completed"}&&target is{} nextNpc&&continuationOpen is not null&&continuationAllowed?.Invoke(d.QuestId,nextNpc)==true)
+  {
+   Current=Current with{ConditionText=condition+"\n可查看此NPC的后续任务菜单；需再次核验并手动接取，不会自动接取。"};
+   continuationSnapshot=Current;
+  }
   if(state.Pending is{Operation:NewTalkFamilyOperation.Inspect}&&inspectOrigin is null)inspectOrigin=Current;
   if(waiting&&state.Pending is{} request)displayRequests.Add(Current,new(request.RequestId));Changed?.Invoke();
  }

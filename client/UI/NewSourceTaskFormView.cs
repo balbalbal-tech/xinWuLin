@@ -49,7 +49,7 @@ public partial class NewSourceTaskFormView:Control
             panel.SetVisible("$taskInBtn",value.Action==NewSourceTaskFormAction.Accept);
             panel.SetVisible("$FinishBtn",value.Action is NewSourceTaskFormAction.Submit or NewSourceTaskFormAction.BeginTalk or NewSourceTaskFormAction.Inspect);
             actionButton=panel.Component<Button>(actionSlot)??throw Missing("action");actionButton.Name="NewSourceTaskAction";actionButton.MouseFilter=MouseFilterEnum.Stop;
-            if(panel.At<Label>(actionSlot+"/Label") is{} label)label.Text=value.Action switch{NewSourceTaskFormAction.Accept=>"接取",NewSourceTaskFormAction.Submit=>"提交",NewSourceTaskFormAction.BeginTalk=>"开始对白",NewSourceTaskFormAction.Inspect=>"重新核验",_=>"不可执行"};
+            if(panel.At<Label>(actionSlot+"/Label") is{} label)label.Text=value.Action switch{NewSourceTaskFormAction.Accept=>"接取",NewSourceTaskFormAction.Submit=>"提交",NewSourceTaskFormAction.BeginTalk=>"开始对白",NewSourceTaskFormAction.Inspect=>owner is INewSourceTaskContinuationDisplay continuation&&continuation.IsContinuation(value)?"查看后续任务":"重新核验",_=>"不可执行"};
             actionButton.Pressed+=()=>Issue(own);keyboardButtons.Insert(0,actionButton);
             float previous=float.NegativeInfinity;
             foreach(string key in new[]{"tasknametitle","tasktargettitle","taskdesctitle","taskprizestitle"})

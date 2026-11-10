@@ -1,0 +1,70 @@
+using Jianxia2.BusinessHost.ConfiguredWorld;
+using Jianxia2.Shared.ConfiguredWorld;
+using XinWuLin.All31ManualLevel.Persistence;
+using G=XinWuLin.GenericNewQuest;
+static class Probe
+{
+ static int checks;static void Check(bool b,string t){if(!b)throw new Exception(t);Console.WriteLine($"PASS {++checks} {t}");}
+ internal static void Run()
+ {
+  string repo="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108",stage="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/ordinary-task-continuation-store-20261110",config=Path.Combine(repo,"config/new-configured-world"),fresh=Path.Combine(stage,"fresh");
+  Check(!Directory.Exists(fresh),"fresh target only");Directory.CreateDirectory(fresh);
+  var startup=NewDefaultGenericQuestStartup.LoadGuides1206And1209(config,Path.Combine(config,"npc-readonly-source.v1.json.gz"));
+  var catalog=NewConfiguredWorldCatalog.Load(Path.Combine(repo,"config/configured-world/maps.NEW168-170.v1.json"),Path.Combine(repo,"client/assets/maps"),NewConfiguredWorldNavigationUse.IsolatedMap168And170PointRoadTest,true);
+  var population=NewConfiguredPopulationCatalog.Load(Path.Combine(config,"population.packed.v1.json"),true);
+  foreach(int career in new[]{2,3})
+  {
+   uint quest=career==2?1204u:1207u,next=quest+1;string dir=Path.Combine(fresh,"career"+career);var gate=new object();
+   var factory=new NewOrdinaryCharacterWorldRootFactory(catalog,25,Path.Combine(config,"quest1201-new-policy.v1.json"),Path.Combine(config,"all31-monster-registry.v1.json"),population.IdentitySha256,startup.NpcSource.IdentitySha256,startup);
+   string credential=Guid.NewGuid().ToString("N")+Guid.NewGuid().ToString("N");
+   using var directory=NewOrdinaryCharacterDirectory.CreateFresh(dir,factory,credential);var management=directory.Authenticate(credential);var initial=directory.List(management);
+   var created=directory.ConfirmCreate(management,directory.PrepareCreate(management,initial.Revision,Guid.NewGuid(),"后继验证"+career,career));var listing=directory.List(management);var character=created.Character!;
+   string? expectedReceipt=null;long expectedXp=0;
+   using(var game=directory.OpenGameplay(management,directory.Select(management,listing.Revision,character.SlotId)))
+   {
+    var save=game.WorldSave;using var stream=new MemoryStream();var authorization=new NewOrdinaryCharacterSelectionAuthorization(directory,management,game,stream,listing,character);
+    Check(save.AuthorizeDirectorySelection(authorization,stream,authorization.Result.SelectionId,""),"actual same-stream directory authorization");
+    Check(save.Aggregate.StorageSchemaVersion==14&&save.Aggregate.Read().TotalExperience==0&&save.Position.ClientMapId==25,"fresh default14 map25 no XP");
+    var talk=startup.Binding.Get(quest);var kill=startup.KillBinding.Get(next);var pub=talk.Publisher;
+    // Trusted fixture position transition, not client movement or portal proof.
+    var current=new NewConfiguredWorldPosition(1,10001,save.Position.MapEpoch+1,save.Position.Revision+1,pub.X,pub.Z);
+    using var combat=new NewConfiguredManualLevelCombatSession(gate,save,catalog,population,()=>current,current);
+    using var actors=NewConfiguredPopulationSession.Create(population,1,current.MapEpoch);
+    using var normal=new NewDefaultGenericQuestHostSession(gate,save,startup.Binding,startup.KillBinding,catalog,()=>current,()=>actors.Snapshot(),()=>combat.TalkFamilyOwnedJournal,()=>true,startup.GuideBinding);
+    normal.CompleteRosterAcknowledgement();long seq=0;
+    NewTalkFamilyReply Inspect(NewTalkFamilyNpc npc)
+    {
+     var n=npc.Identity;var root=save.Aggregate.Read();var actor=actors.Snapshot().Entities.Single(e=>e.Entity.EntityId==n.EntityId);
+     return normal.Handle(new(1,NewConfiguredTalkFamily.Mode,startup.Binding.Identity,quest,++seq,NewTalkFamilyOperation.Inspect,new(quest,root.CharacterId,save.ConnectionGeneration,1,current.MapEpoch,current.Revision,(uint)n.EntityId,n.SpawnId,n.PrototypeId,actor.Generation,n.SourceSha256,-1,"")));
+    }
+    NewTalkFamilyReply Execute(NewTalkFamilyReply r)=>normal.Handle(new(1,NewConfiguredTalkFamily.Mode,startup.Binding.Identity,quest,++seq,NewTalkFamilyOperation.Execute,r.Scope!,r.Capability!.Action,r.Capability.Token));
+    var accept=Inspect(pub);Check(accept.Capability?.Action=="Accept","fresh talk Inspect grants Accept");Check(Execute(accept).Snapshot?.Phase=="Active","explicit talk Accept");
+    normal.Invalidate();current=current with{Revision=current.Revision+1,X=talk.Verifier.X,Z=talk.Verifier.Z};save.Commit(current);
+    var ready=Inspect(talk.Verifier);Check(ready.Capability?.Action=="Talk","fresh verifier grants Talk");var page=Execute(ready);int pages=0;
+    while(page.Status=="Page")
+    {
+     var p=page.Page!;pages++;page=normal.Handle(new(1,NewConfiguredTalkFamily.Mode,startup.Binding.Identity,quest,++seq,NewTalkFamilyOperation.Acknowledge,page.Scope!,"Talk",DeliveryId:p.DeliveryId,ConditionIndex:p.ConditionIndex,GroupId:p.GroupId,DialogueId:p.DialogueId,PageIndex:p.Index,CompletionNonce:p.CompletionNonce));
+    }
+    Check(pages>0&&page.Snapshot?.Phase=="Ready"&&save.Aggregate.Read().TotalExperience==0,"actual sequential source ACK ready without reward");
+    var submit=Inspect(talk.Verifier);Check(submit.Capability?.Action=="Submit","fresh Submit capability");Check(Execute(submit).Snapshot?.Phase=="Completed","actual source quest completion");
+    var root=save.Aggregate.Read();var after=root.GenericRoot!.Transaction.After;expectedReceipt=after.Rewards.Single().ReceiptId;expectedXp=root.TotalExperience;
+    Check(expectedXp==70&&after.Rewards.Single().QuestId==quest,"single original70 XP receipt");
+    Check(!after.Quests.Any(q=>q.QuestId==next),"completion never automatically accepts successor");
+    var n=kill.Publisher.Identity;var actor=actors.Snapshot().Entities.Single(e=>e.Entity.EntityId==n.EntityId);
+    var inspect=normal.HandleKill(new(1,NewConfiguredKillTask.Mode,startup.KillBinding.Identity,next,++seq,NewKillTaskOperation.Inspect,new(next,root.CharacterId,save.ConnectionGeneration,1,current.MapEpoch,current.Revision,(uint)n.EntityId,n.SpawnId,n.PrototypeId,actor.Generation,n.SourceSha256,-1,"")));
+    Check(inspect.Capability?.Action=="Accept"&&inspect.Snapshot?.Phase=="NotAccepted","fresh source successor Inspect grants NEW Accept capability");
+    Check(!save.Aggregate.Read().GenericRoot!.Transaction.After.Quests.Any(q=>q.QuestId==next),"Inspect does not accept successor");
+    var active=normal.HandleKill(new(1,NewConfiguredKillTask.Mode,startup.KillBinding.Identity,next,++seq,NewKillTaskOperation.Execute,inspect.Scope!,inspect.Capability!.Action,inspect.Capability.Token));
+    Check(active.Status=="Committed"&&active.Snapshot?.Phase=="Active","separate explicit successor Accept persisted");
+    after=save.Aggregate.Read().GenericRoot!.Transaction.After;Check(after.Rewards.Length==1&&after.Rewards.Single().ReceiptId==expectedReceipt&&save.Aggregate.Read().TotalExperience==70,"successor Accept leaves prior receipt and XP unchanged");
+   }
+   using(var reopened=directory.OpenGameplay(management,directory.Select(management,listing.Revision,character.SlotId)))
+   {
+    var root=reopened.WorldSave.Aggregate.Read();var after=root.GenericRoot!.Transaction.After;
+    Check(reopened.WorldSave.Aggregate.StorageSchemaVersion==14&&after.Quests.Single(q=>q.QuestId==quest).Phase==G.QuestPhase.Completed&&after.Quests.Single(q=>q.QuestId==next).Phase==G.QuestPhase.Active,"cold default14 task pair completion/Active recovered");
+    Check(after.Rewards.Length==1&&after.Rewards.Single().ReceiptId==expectedReceipt&&root.TotalExperience==expectedXp,"cold no duplicate or successor reward");
+   }
+  }
+  Console.WriteLine($"PASS TOTAL {checks} ACTUAL_DEFAULT14_DIRECTORY_TALK_TO_KILL_ACCEPT_STORE; fixture position injection, no TCP/attack/UI");
+ }
+}

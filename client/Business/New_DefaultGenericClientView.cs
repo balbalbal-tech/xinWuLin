@@ -15,6 +15,8 @@ internal sealed partial class NewDefaultGenericClientView:Control
  {send=sender;status=notice;coordinator=new(context,actor,r=>_=Send(r));coordinator.Changed+=Render;}
  internal void ConfigureTracker(Action<NewSourceTaskTrackerSnapshot,NewConfiguredEntityState> confirmed,Action<uint> completed,Action<uint> readRetired)
  {if(coordinator is null)throw new InvalidOperationException("tracker_before_coordinator");coordinator.InspectionConfirmed+=confirmed;coordinator.TrackerRetired+=completed;coordinator.TrackerReadRetired+=readRetired;}
+ internal void ConfigureContinuation(Func<uint,NewConfiguredEntityState,bool> allowed,Action<uint,NewConfiguredEntityState> open)
+ {if(coordinator is null)throw new InvalidOperationException("continuation_before_coordinator");coordinator.ConfigureContinuation(allowed,open);}
  internal void Bind(NewTalkFamilyBindingInput? input)=>coordinator?.Bind(input);
  internal void Activate(uint quest,NewConfiguredEntityState npc)=>coordinator?.Activate(quest,npc);
  internal void Receive(NewTalkFamilyReply reply)=>coordinator?.Receive(reply); // protocol failure propagates to Main, not resource catch

@@ -28,6 +28,7 @@ public partial class NewConfiguredWorldMain
  {
   defaultGenericView=new();canvas.AddChild(defaultGenericView);
   defaultGenericView.Configure(request=>GuardBusinessSend(()=>SendDefaultGeneric(request)),()=>DefaultGenericContext,id=>roster.SingleOrDefault(x=>x.Entity.EntityId==id&&x.Entity.IsNpc),message=>status.Text=message);CreateDefaultKill(canvas);CreateDefaultGuide1206(canvas);CreateTaskTracker(canvas);
+  defaultGenericView.ConfigureContinuation(DefaultTaskContinuationCurrent,OpenDefaultTaskContinuation);
  }
  private void BindDefaultGeneric(NewKillTaskBindingInput? input,NewGuide1206BindingInput? guideInput)
  {if(guideInput is not null&&guideInput.FourTaskPresentation.Identity!=input?.Identity)throw new InvalidDataException("default_guide1206_projection_identity");BindDefaultGuide1206(guideInput);RetireTaskTracker();defaultGenericNegotiated=false;defaultComposite=input is null?null:new(input);defaultGenericBinding=defaultComposite?.Talk;defaultGenericView.Bind(defaultGenericBinding);defaultKillOpenedOwner=null;defaultKillView.Bind(defaultComposite?.Kill);}

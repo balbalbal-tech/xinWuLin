@@ -1,0 +1,20 @@
+using System.Reflection.Metadata;
+using System.Reflection.PortableExecutable;
+using System.Security.Cryptography;
+using System.Text.Json;
+static class Proof
+{
+ internal static void Verify()
+ {
+  using var m=JsonDocument.Parse(File.ReadAllText("/workspace/scratch/82170c2f696a/main-integration-validation-20261109/ordinary-task-continuation-store-20261110/manifest.json"));
+  foreach(var item in new[]{("sources",typeof(Proof).Assembly),("store_sources",typeof(XinWuLin.All31ManualLevel.Persistence.FreshCombatQuestStore).Assembly),("generic_sources",typeof(XinWuLin.GenericNewQuest.Deployment).Assembly)})
+  {
+   string path=item.Item2.Location;using var pe=new PEReader(File.OpenRead(path));var md=pe.GetMetadataReader();if(md.GetGuid(md.GetModuleDefinition().Mvid)!=item.Item2.ManifestModule.ModuleVersionId)throw new Exception("loaded_MVID");
+   using var provider=MetadataReaderProvider.FromPortablePdbStream(File.OpenRead(Path.ChangeExtension(path,".pdb")));var pdb=provider.GetMetadataReader();var cvEntry=pe.ReadDebugDirectory().Single(x=>x.Type==DebugDirectoryEntryType.CodeView);var cv=pe.ReadCodeViewDebugDirectoryData(cvEntry);var id=pdb.DebugMetadataHeader!.Id;
+   if(cv.Guid!=new Guid(id.AsSpan(0,16))||cv.Age!=1||cvEntry.Stamp!=System.Buffers.Binary.BinaryPrimitives.ReadUInt32LittleEndian(id.AsSpan(16,4)))throw new Exception("PDB_ID");
+   foreach(var p in m.RootElement.GetProperty(item.Item1).EnumerateObject()){var doc=pdb.Documents.Select(h=>pdb.GetDocument(h)).Single(d=>pdb.GetString(d.Name)==p.Name);if(Convert.ToHexString(pdb.GetBlobBytes(doc.Hash)).ToLowerInvariant()!=p.Value.GetString())throw new Exception("compiled_source:"+p.Name);}
+   if(item.Item1!="sources") {string sha=Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))).ToLowerInvariant();if(!m.RootElement.GetProperty("references").TryGetProperty(path,out var expected)||expected.GetString()!=sha)throw new Exception("fixed_current_DLL_no_fallback");}
+   Console.WriteLine("VERIFIED_CURRENT_SOURCE_PE_PDB "+item.Item2.GetName().Name);
+  }
+ }
+}

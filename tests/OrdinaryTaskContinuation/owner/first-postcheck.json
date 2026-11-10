@@ -1,0 +1,40 @@
+{
+  "assertions": 115,
+  "boundary": "actual Main candidate methods and compiled source/SelectSource; peripheral context/roster/OpenNpc spies",
+  "runtime": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 5.02,
+    "peak_group_rss_kib": 313716,
+    "peak_process_rss_kib": 294592,
+    "command": [
+      "bash",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/ordinary-task-continuation-owner-20261110/run.sh",
+      "normal",
+      "first"
+    ]
+  },
+  "disk": {
+    "free_before": 10426650624,
+    "minimum_free": 10422104064,
+    "peak_output_bytes": 4489216,
+    "peak_tmp_bytes": 32768,
+    "peak_total_bytes": 4489216,
+    "limits": {
+      "preflight": 2415919104,
+      "disk_stop": 2281701376,
+      "total_output": 8388608,
+      "build_logs": 8388608,
+      "tmp": 8388608
+    },
+    "exit": 0,
+    "free_after": 10422099968,
+    "final_sizes": [
+      4493312,
+      0
+    ]
+  },
+  "inputs_rechecked": true,
+  "runtime_lock_released": true,
+  "log_sha256": "95f1682347240f4445e1a1752e89ee1b92434c8bae0c2b61cb4b00494bece820"
+}

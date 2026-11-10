@@ -1,0 +1,24 @@
+ALL_FIXED_CURRENT_SOURCE_AND_DEPENDENCY_PINS_OK
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/main-integration-validation-20261109/ordinary-task-continuation-store-20261110/StoreProof.csproj (in 77 ms).
+  StoreProof -> /workspace/scratch/82170c2f696a/main-integration-validation-20261109/ordinary-task-continuation-store-20261110/build/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.94
+VERIFIED_CURRENT_SOURCE_PE_PDB Jianxia2.BusinessHost.Tests
+VERIFIED_CURRENT_SOURCE_PE_PDB All31ManualLevelAggregate
+VERIFIED_CURRENT_SOURCE_PE_PDB GenericNewQuestCore
+PASS 1 fresh target only
+PASS 2 actual same-stream directory authorization
+PASS 3 fresh default14 map25 no XP
+PASS 4 fresh talk Inspect grants Accept
+PASS 5 explicit talk Accept
+Unhandled exception. System.IO.InvalidDataException: configured_world_position
+   at Jianxia2.Shared.ConfiguredWorld.NewConfiguredWorldContract.Validate(NewConfiguredWorldPosition value) in /workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/shared/New_ConfiguredWorldContract.cs:line 22
+   at Jianxia2.BusinessHost.ConfiguredWorld.NewConfiguredManualLevelWorldSave.Commit(NewConfiguredWorldPosition position) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/server-business/Online/New_ConfiguredManualLevelWorldSave.cs:line 155
+   at Probe.Run() in /workspace/scratch/82170c2f696a/main-integration-validation-20261109/ordinary-task-continuation-store-20261110/Probe.cs:line 42
+   at Program.Main() in /workspace/scratch/82170c2f696a/main-integration-validation-20261109/ordinary-task-continuation-store-20261110/Program.cs:line 13
+/workspace/scratch/82170c2f696a/main-integration-validation-20261109/ordinary-task-continuation-store-20261110/run.sh: line 10:    64 Aborted                 dotnet "$s/build/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll"

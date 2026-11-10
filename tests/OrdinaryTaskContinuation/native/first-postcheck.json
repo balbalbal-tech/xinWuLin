@@ -1,0 +1,40 @@
+{
+  "assertions": 131,
+  "boundary": "actual coordinator/View; Main only pinned; callback and source-admission spies",
+  "runtime": {
+    "exit": 0,
+    "bounded_failure": null,
+    "elapsed_seconds": 37.61,
+    "peak_group_rss_kib": 553164,
+    "peak_process_rss_kib": 551236,
+    "command": [
+      "bash",
+      "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/ordinary-task-continuation-native-20261110/run.sh",
+      "normal",
+      "first"
+    ]
+  },
+  "disk": {
+    "free_before": 10470535168,
+    "minimum_free": 10431385600,
+    "peak_output_bytes": 39182336,
+    "peak_tmp_bytes": 49152,
+    "peak_total_bytes": 39182336,
+    "limits": {
+      "preflight": 2415919104,
+      "disk_stop": 2281701376,
+      "total_output": 50331648,
+      "build_logs": 50331648,
+      "tmp": 50331648
+    },
+    "exit": 0,
+    "free_after": 10431463424,
+    "final_sizes": [
+      39186432,
+      0
+    ]
+  },
+  "inputs_rechecked": true,
+  "runtime_lock_released": true,
+  "log_sha256": "2a2a8181d2d6a512d6b20bcb2d89af6e331071d13470ac7fe04d9ccec9df664a"
+}

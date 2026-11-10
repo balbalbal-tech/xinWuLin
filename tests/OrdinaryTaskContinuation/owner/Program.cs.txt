@@ -1,0 +1,34 @@
+using Jianxia2.Client.Business;
+using Jianxia2.Shared.ConfiguredWorld;
+using System.Reflection.Metadata;
+public static class Program
+{
+ static int checks;static void Check(bool ok,string text){if(!ok)throw new Exception(text);checks++;}
+ internal static NewKillTaskBindingInput Reload()
+ {
+  string dir="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/config/new-configured-world";
+  byte[] R(string name)=>File.ReadAllBytes(Path.Combine(dir,name));
+  return NewGuide1206BindingInput.Compile(R("ordinary-guide1206-1209-source-deployment.v2.json"),R("npc-readonly-source.v1.json.gz"),R("talk-family-source-dialogue.v1.json"),R("talk-kill-source-dialogue.v1.json")).FourTaskPresentation;
+ }
+ public static void Main()
+ {
+  using var m=System.Text.Json.JsonDocument.Parse(File.ReadAllText(Environment.GetEnvironmentVariable("NAME_OWNER_MANIFEST")!));var asm=typeof(Program).Assembly;
+  using var pe=new System.Reflection.PortableExecutable.PEReader(File.OpenRead(asm.Location));var md=pe.GetMetadataReader();Check(asm.ManifestModule.ModuleVersionId==md.GetGuid(md.GetModuleDefinition().Mvid),"loaded owner source PE");
+  using var pp=MetadataReaderProvider.FromPortablePdbStream(File.OpenRead(Path.ChangeExtension(asm.Location,".pdb")));var pdb=pp.GetMetadataReader();var entry=pe.ReadDebugDirectory().Single(e=>e.Type==System.Reflection.PortableExecutable.DebugDirectoryEntryType.CodeView);var cv=pe.ReadCodeViewDebugDirectoryData(entry);var id=pdb.DebugMetadataHeader!.Id;
+  Check(cv.Guid==new Guid(id.AsSpan(0,16))&&entry.Stamp==System.Buffers.Binary.BinaryPrimitives.ReadUInt32LittleEndian(id.AsSpan(16,4))&&cv.Age==1,"complete PDB identity");
+  foreach(var source in m.RootElement.GetProperty("sources").EnumerateObject()){var d=pdb.Documents.Select(h=>pdb.GetDocument(h)).Single(d=>pdb.GetString(d.Name)==source.Name);Check(Convert.ToHexString(pdb.GetBlobBytes(d.Hash)).ToLowerInvariant()==source.Value.GetString(),"actual document "+source.Name);}
+  var shared=typeof(NewCharacterDirectoryRow).Assembly;Check(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(shared.Location))).ToLowerInvariant()==m.RootElement.GetProperty("references").EnumerateObject().Single().Value.GetString(),"actual loaded Shared name-row type");
+
+  var input=Reload();
+  foreach(uint q in new uint[]{1204,1207})
+  {
+   var npc=NewConfiguredWorldMain.Actor(input.TalkInput.Definitions.Single(d=>d.QuestId==q).Verifier);
+   foreach(string fault in new[]{"none","negotiation","binding","deployment","composite","context","allowed","unknown","health","ready","source","travel","move","dead","generation","wrong_source","wrong_map"})
+   {
+    var owner=new NewConfiguredWorldMain(input,q,fault);Check(owner.Check(q,npc)==(fault=="none"),"exact Main gate "+q+fault);Check(owner.Opens==0,"predicate no OpenNpc");if(fault=="wrong_source")Check(!owner.Check(q,owner.CurrentNpc),"same actor ID and current row still rejected by exact source");owner.Click(q,npc);Check(owner.Opens==(fault=="none"?1:0),"Main callback rechecks "+q+fault);
+   }
+   var valid=new NewConfiguredWorldMain(input,q,"none");Check(!valid.Check(1267,npc)&&!valid.Check(1201,npc),"unreviewed/legacy excluded");
+  }
+  Console.WriteLine($"PASS TOTAL {checks} EXACT_MAIN_CONTINUATION_METHODS_REAL_COMPILED_SOURCE; context/roster/OpenNpc spies, not fullMain or authority");
+ }
+}

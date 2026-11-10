@@ -1,0 +1,10 @@
+#!/bin/bash
+set -euo pipefail
+source /workspace/scratch/82170c2f696a/cloud-toolchain-20261108/env.sh
+s="/workspace/scratch/82170c2f696a/main-integration-validation-20261109/ordinary-task-continuation-store-20261110"
+export TMPDIR="$s/tmp" XDG_DATA_HOME="$s/user-data" XDG_CONFIG_HOME="$s/user-config" XDG_CACHE_HOME="$s/user-cache"
+mkdir -p "$TMPDIR"
+[[ ! -e "$s/started-$2" ]];touch "$s/started-$2"
+python "$s/check.py"
+dotnet build "$s/StoreProof.csproj" -m:1 -p:DirectoryBuildPropsPath="$s/OutPaths.props" -p:UseSharedCompilation=false -p:BuildInParallel=false -v:minimal
+dotnet "$s/build/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll"
