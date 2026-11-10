@@ -39,6 +39,12 @@ public sealed class NewAll31CombatClientState
   feedbackRetired=false;completedFeedback=null;feedbackBefore=target;issuedPlayerLife=playerLife;
   pending=new(1,checked(++sequence),current.MapId,current.MapEpoch,worldRevision,entity,target.Generation,target.TargetRevision);return pending;
  }
+ // Only an authenticated explicit prepared cancellation can release its exact ordinary reservation.
+ public bool CancelPreparedReservation(NewAll31ClientScope current,long requestSequence)
+ {
+  if(scope!=current||committed is not null||pending?.RequestSequence!=requestSequence)return false;
+  pending=null;feedbackBefore=null;issuedPlayerLife=0;completedFeedback=null;Diagnostic="prepared_cancelled";return true;
+ }
  public bool AcceptResult(NewAll31ClientScope current,NewConfiguredAll31AttackResult value)=>AcceptResult(current,value,false,0);
  public bool AcceptResult(NewAll31ClientScope current,NewConfiguredAll31AttackResult value,bool feedbackNegotiated,long playerLife)
  {

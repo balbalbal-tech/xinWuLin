@@ -1,0 +1,62 @@
+PASS client/producer/candidate/source/dependency input identities
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.75
+PASS 12 actual compiled source PDB identities; six candidate syntax and real call sites only, NOT full Main semantic compile/Godot/TCP
+PASS 1 only complete real-registry health publishes
+PASS 2 only complete real-registry health publishes
+PASS 3 only complete real-registry health publishes
+PASS 4 only complete real-registry health publishes
+PASS 5 only complete real-registry health publishes
+PASS 6 only complete real-registry health publishes
+PASS 7 actual ordinary state ready after full roster health
+PASS 8 local Open send does not grant admission
+PASS 9 same-owner pending Open cannot reset lock
+PASS 10 real wire Open scope echo admits
+PASS 11 prepared reserves actual ordinary sequence and excludes ordinary attack
+PASS 12 requesting cancel does not release reservation
+PASS 13 confirmed exact cancellation releases ordinary reservation
+PASS 14 duplicate terminal ignored
+PASS 15 cancel does not reset ordinary sequence
+PASS 16 settlement wins cancellation race and waits full health
+PASS 17 late cancel terminal cannot settle twice
+PASS 18 cannot cancel committed ordinary reservation
+PASS 19 only complete real-registry health publishes
+PASS 20 partial health retains ordinary shared lock
+PASS 21 only complete real-registry health publishes
+PASS 22 partial health retains ordinary shared lock
+PASS 23 only complete real-registry health publishes
+PASS 24 partial health retains ordinary shared lock
+PASS 25 only complete real-registry health publishes
+PASS 26 partial health retains ordinary shared lock
+PASS 27 only complete real-registry health publishes
+PASS 28 partial health retains ordinary shared lock
+PASS 29 only complete real-registry health publishes
+PASS 30 matching complete committed health releases lock
+PASS 31 retired transport result cannot affect new owner
+PASS 32 same-owner unknown cannot reopen
+PASS 33 unknown remains locked
+PASS 34 explicit owner retirement clears admission only
+PASS 35 server disabled does not grant or retry
+PASS 36 strict real-wire malformed reply rejected
+PASS 37 strict real-wire malformed reply rejected
+PASS 38 strict real-wire malformed reply rejected
+PASS 39 strict real-wire malformed reply rejected
+PASS 40 overflow/deep actual wire envelope rejected
+PASS 41 overflow/deep actual wire envelope rejected
+PASS 42 cancel event may arrive before acknowledgement
+PASS 43 old cancel acknowledgement cannot release new preparation
+PASS 44 negative request/remaining fails locked
+PASS 45 malformed pending reply retains unknown lock
+PASS 46 negative request/remaining fails locked
+PASS 47 malformed pending reply retains unknown lock
+PASS 48 actual route scenario cancellation request allocated
+PASS 49 actual route operation envelope and nested state accepted
+PASS 50 actual route scenario cancellation request allocated
+PASS 51 actual route operation envelope and nested state accepted
+PASS 52 actual route terminal event after cancel terminal does not settle twice
+PASS 52 client component checks; no complete Main/Godot/TCP execution
+PASS client/producer/candidate/source/dependency input identities

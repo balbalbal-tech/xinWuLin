@@ -30,7 +30,7 @@ public partial class NewConfiguredWorldMain
  }
  private void AttackAll31Monster(uint entity)
  {
-  if(!PlayerHealthAllowsAction||!ready||position is null||all31Scope is null||all31MapRegistry is null||presentation is null||travelSent||commandRevision is not null||queuedMove is not null)return;
+  if(preparedClient.Busy||!PlayerHealthAllowsAction||!ready||position is null||all31Scope is null||all31MapRegistry is null||presentation is null||travelSent||commandRevision is not null||queuedMove is not null)return;
   if(all31MapRegistry.ReadOnly.ContainsKey(entity)){CloseNpc();status.Text=all31MapRegistry.ReadOnlyReason(entity);return;}
   bool allowed=!worldMap.IsOpen&&!npcView.IsOpen&&!questClient.IsOpen&&!quest1202.IsOpen&&!guide1203.IsOpen&&!manualLevel.IsOpen;
   if(!RuntimeAttackPose(entity,out long? runtimePose)){status.Text="NEW野外AI：等待当前生命的最新服务器位置；未发送攻击";return;}
@@ -52,7 +52,7 @@ public partial class NewConfiguredWorldMain
   if(options?.All31CombatEnabled!=true)throw new InvalidDataException("all31_result_mode");
   if(all31Scope is null)return;if(all31Client.AcceptResult(all31Scope,value,windupFeedbackNegotiated,PlayerHealthAllowsAction?playerHealth.State?.LifeSequence??0:0)){ObserveAll31NumberResult(value);ObserveClickAttackResult(value);ObserveAll31MotionResult(value);status.Text="NEW全图战斗服务器："+(value.SourceDamageOutcome=="miss"?"未命中":value.Code)+"；HP/击杀仅以完整权威快照为准";}
  }
- private void ClearAll31Map(){ClearOrdinaryPoseMap();ClearOrdinaryReaction();CancelClickAttack();ClearBasicAttackSelection();ClearFieldAiMap();ClearAll31Motion();all31Client.Reset();all31Scope=null;all31MapRegistry=null;}
+ private void ClearAll31Map(){RetirePreparedStrike();ClearOrdinaryPoseMap();ClearOrdinaryReaction();CancelClickAttack();ClearBasicAttackSelection();ClearFieldAiMap();ClearAll31Motion();all31Client.Reset();all31Scope=null;all31MapRegistry=null;}
 }
 
 

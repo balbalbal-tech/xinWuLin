@@ -137,7 +137,7 @@ public partial class NewConfiguredWorldMain:Node
                 ()=>Fail("连接已断开"),maximumPackets:64,rejected:e=>Fail("数据被拒绝："+e.Message),
                 rejectException:NewConfiguredWorldClientInputs.IsRecoverable);
         }
-        RefreshLobby();AdmitDefaultGuide1206Owner();RefreshTrainingEquipment();RefreshInventory();TickPlayerHealth();TickOrdinaryWarning();TickRecordedTaskNavigation();TickNpcApproach();TickFieldAi();TickOrdinaryPose();TickOrdinarySegmentReplay(delta);TickOrdinaryMotion();TickGuideDestination();TickClickAttack();RefreshBasicAttackBar();RefreshSourceHud();
+        TickPreparedStrike();RefreshLobby();AdmitDefaultGuide1206Owner();RefreshTrainingEquipment();RefreshInventory();TickPlayerHealth();TickOrdinaryWarning();TickRecordedTaskNavigation();TickNpcApproach();TickFieldAi();TickOrdinaryPose();TickOrdinarySegmentReplay(delta);TickOrdinaryMotion();TickGuideDestination();TickClickAttack();RefreshBasicAttackBar();RefreshSourceHud();
         presentation?.RefreshPortalFeedback(pendingPortal,travelSent);RefreshMapFacing();RefreshExplorerMinimap();
         if(!ready||position is null||hero is null||camera is null||map is null)return;
         if((PlayerHealthEnabled||OrdinaryPlayerLifeEnabled)&&!PlayerHealthAllowsAction){camera.Position=hero.Position+new Vector3(0,14.001f,0);return;}
@@ -202,6 +202,7 @@ public partial class NewConfiguredWorldMain:Node
             case NewConfiguredOrdinaryPlayerLifeProtocol.State:AcceptOrdinaryPlayerLife(NewConfiguredOrdinaryPlayerLifeProtocol.Decode<NewOrdinaryPlayerLifeMessage>(packet.Payload));break;
             case NewConfiguredOrdinaryReactionProtocol.Facing:AcceptOrdinaryReaction(Decode<NewConfiguredOrdinaryReaction>(packet));break;
             case NewConfiguredAll31CombatProtocol.HealthPage:AcceptAll31Health(Decode<NewConfiguredAll31HealthPage>(packet));break;
+            case NewConfiguredPreparedStrikeRouteProtocol.Reply:AcceptPreparedStrike(NewPreparedStrikeClientState.Decode(packet.Payload));break;
             case NewConfiguredAll31CombatProtocol.Result:AcceptAll31Result(Decode<NewConfiguredAll31AttackResult>(packet));break;
             case NewConfiguredCombatProtocol.HealthPage:
                 AcceptCombatHealth(Decode<NewConfiguredCombatHealthPage>(packet));break;
@@ -426,6 +427,7 @@ public partial class NewConfiguredWorldMain:Node
         if(HandleCancelBasicAttackShortcut(input))return;
         if(HandleTargetCycleShortcut(input))return;
         if(HandleNearestBasicAttackShortcut(input))return;
+        if(HandlePreparedStrikeShortcut(input))return;
         if(HandleBasicAttackShortcut(input))return;
         if(input is not InputEventMouseButton{Pressed:true,ButtonIndex:MouseButton.Left} click)return;
         if(presentation.TryPickPortal(camera,click.Position,out var key))
