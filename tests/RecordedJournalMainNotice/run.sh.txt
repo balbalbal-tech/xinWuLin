@@ -1,0 +1,20 @@
+#!/bin/bash
+set -euo pipefail
+source /workspace/scratch/82170c2f696a/cloud-toolchain-20261108/env.sh
+s=/workspace/scratch/82170c2f696a/main-integration-validation-20261109/recorded-journal-main-notice-20261110
+export TMPDIR="$s/tmp" XDG_DATA_HOME="$s/user-data" XDG_CONFIG_HOME="$s/user-config" XDG_CACHE_HOME="$s/user-cache" JOURNAL_MANIFEST="$s/manifest.json"
+mkdir -p "$TMPDIR"
+[[ ! -e "$s/started-$2" ]]; touch "$s/started-$2"
+python - "$s" <<'VERIFY'
+import pathlib,json,hashlib,sys
+s=pathlib.Path(sys.argv[1]);m=json.loads((s/'manifest.json').read_text())
+for group in ['sources','references','reference_symbols','helpers','static_main','inputs']:
+ for p,h in m[group].items():assert hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()==h,p
+for k,v in m['resources'].items():
+ p=s/k[6:];o=pathlib.Path(v['original']);assert hashlib.sha256(o.read_bytes()).hexdigest()==v['sha256'],str(o)
+ assert hashlib.sha256(p.read_bytes()).hexdigest()==v['sha256'] and p.is_symlink()==(v['fixture_kind']=='symlink'),k
+ if v['fixture_kind']=='regular-copy':assert (p.stat().st_dev,p.stat().st_ino)!=(o.stat().st_dev,o.stat().st_ino)
+print('ALL_TRACKER_INPUT_PINS_OK; fault-injection JSON isolated regular copy; no source authority changes')
+VERIFY
+dotnet build "$s/JournalOwnerHarness.csproj" -m:1 -p:DirectoryBuildPropsPath="$s/OutPaths.props" -p:UseSharedCompilation=false -p:BuildInParallel=false -v:minimal
+"$GODOT_MONO" --headless --max-fps 60 --path "$s"

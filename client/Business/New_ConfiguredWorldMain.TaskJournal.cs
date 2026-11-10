@@ -68,17 +68,7 @@ public partial class NewConfiguredWorldMain
   catch(Exception gracefulError)
   {if(gracefulExitStarted)RecordGracefulApplicationFault("callback_SendRecordedQuestJournal_failed:"+gracefulError.GetType().Name);throw;}
  }
- void CloseRecordedQuestJournal(bool cancelNavigation=true){if(cancelNavigation)CancelRecordedTaskNavigation();recordedQuestLog.Close();recordedQuestLogView?.Retire();}
  void RetireRecordedQuestJournalSession(){CancelRecordedTaskNavigation();recordedQuestLog.Invalidate();recordedQuestLogView?.Retire();recordedQuestLogNegotiated=false;}
- void RefreshRecordedQuestJournal()
- {
-  recordedQuestLog.Tick(RecordedQuestJournalContext);
-  if(!recordedQuestLog.IsOpen){recordedQuestLogView?.Retire();return;}
-  if(recordedQuestLog.Status is "Unavailable" or "TimedOut")
-  {string code=recordedQuestLog.Code;CloseRecordedQuestJournal();status.Text="任务日志读取未确认，已关闭本页；请稍后显式重开。"+code;return;}
-  try{recordedQuestLogView?.Present(recordedQuestLog.Status,recordedQuestLog.Display(RecordedQuestJournalContext),!recordedQuestLog.Pending&&RecordedQuestJournalContext is not null);}
-  catch(Exception e)when(e is IOException or InvalidDataException or System.Text.Json.JsonException){CloseRecordedQuestJournal();status.Text="任务日志资源未就绪，世界保留："+e.Message;}
- }
  void ReceiveRecordedQuestJournalOrOther(NewKillTaskInboundLease captured,Packet packet)
  {
   if(packet.Opcode!=NewRecordedQuestLogProtocol.Reply){ReceiveMotionInventoryOrOther(captured,packet);return;}
