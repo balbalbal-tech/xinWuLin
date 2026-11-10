@@ -15,6 +15,10 @@ public partial class NewConfiguredSourceInventoryView
  private NewInventoryReadRow[] filteredEntries=[];
  private LineEdit.TextSubmittedEventHandler? inventorySubmit;
  private long inventorySubmitGeneration;
+ private long inventoryInputGeneration;
+ private NewInventoryClientOwner? inventoryInputOwner;
+ private LineEdit.TextChangedEventHandler? inventoryChanged;
+ private OptionButton.ItemSelectedEventHandler? inventoryCategoryChanged,inventoryOrderChanged;
 
  public override void _UnhandledKeyInput(InputEvent input)
  {
@@ -33,11 +37,6 @@ public partial class NewConfiguredSourceInventoryView
   inventoryCategory.AddItem("全部分类");inventoryCategory.AddItem("未映射");
   inventorySourceClasses=NewMobileItemDirectory.Entries.Values.Where(entry=>entry is{SourcePrototypeAndIconJoinVerified:true,Metadata:not null}).Select(entry=>entry.Metadata!.Class).Distinct().Order().ToArray();
   foreach(uint sourceClass in inventorySourceClasses)inventoryCategory.AddItem($"源分类 {sourceClass}");
-  inventoryCategory.ItemSelected+=index=>
-  {
-   if(index<0||index>=inventoryCategory.ItemCount||inventoryCategoryIndex==(int)index)return;
-   inventoryCategoryIndex=(int)index;InventoryFilterChanged();
-  };
   inventoryOrder=new OptionButton{Name="ReadonlyInventoryOrder",CustomMinimumSize=new(112,32),TooltipText="仅改变显示顺序，不整理或移动服务器物品"};bar.AddChild(inventoryOrder);
   inventoryOrder.AddItem("原顺序",0);inventoryOrder.AddItem("数量↓",1);inventoryOrder.AddItem("数量↑",2);
   // NEW local display reset. Never refreshes or mutates the admitted inventory.
@@ -47,23 +46,50 @@ public partial class NewConfiguredSourceInventoryView
    if(!IsVisibleInTree()||!source.IsVisibleInTree()||state.Display(current()) is null)return;
    page=0;ResetInventoryFilter();Render();
   };
-  inventoryQuery.TextChanged+=text=>
+ }
+
+ private void RetireInventoryFilterInputs()
+ {
+  inventoryInputGeneration=checked(inventoryInputGeneration+1);inventoryInputOwner=null;
+  if(inventoryChanged is{} text&&inventoryQuery is not null&&GodotObject.IsInstanceValid(inventoryQuery))inventoryQuery.TextChanged-=text;
+  if(inventoryCategoryChanged is{} category&&inventoryCategory is not null&&GodotObject.IsInstanceValid(inventoryCategory))inventoryCategory.ItemSelected-=category;
+  if(inventoryOrderChanged is{} order&&inventoryOrder is not null&&GodotObject.IsInstanceValid(inventoryOrder))inventoryOrder.ItemSelected-=order;
+  inventoryChanged=null;inventoryCategoryChanged=null;inventoryOrderChanged=null;
+ }
+ private void BindInventoryFilterInputs()
+ {
+  var owner=current();if(owner is null||!IsVisibleInTree()||!source.IsVisibleInTree()||state.Display(owner) is null){RetireInventoryFilterInputs();return;}
+  if(inventoryInputOwner is{} previous&&SameIconOwner(previous,owner))return;
+  RetireInventoryFilterInputs();inventoryInputOwner=owner;long own=inventoryInputGeneration;
+  bool Active(Control control)
   {
+   if(own!=inventoryInputGeneration||!GodotObject.IsInstanceValid(this)||IsQueuedForDeletion()||!IsVisibleInTree()||!GodotObject.IsInstanceValid(source)||!source.IsVisibleInTree()||!GodotObject.IsInstanceValid(control)||control.IsQueuedForDeletion()||!control.IsVisibleInTree())return false;
+   var actual=current();return actual is not null&&SameIconOwner(owner,actual)&&state.Display(actual) is not null;
+  }
+  inventoryChanged=text=>
+  {
+   if(!Active(inventoryQuery)||inventoryQuery.Text!=text)return;
    string value=text.Trim();if(value==inventoryFilter)return;
    inventoryFilter=value;InventoryFilterChanged();
   };
-  inventoryOrder.ItemSelected+=index=>
+  inventoryCategoryChanged=index=>
   {
-   if(index is <0 or >2||inventorySort==(int)index)return;
+   if(!Active(inventoryCategory)||index<0||index>=inventoryCategory.ItemCount||inventoryCategory.Selected!=index||inventoryCategoryIndex==(int)index)return;
+   inventoryCategoryIndex=(int)index;InventoryFilterChanged();
+  };
+  inventoryOrderChanged=index=>
+  {
+   if(!Active(inventoryOrder)||index is <0 or >2||inventoryOrder.Selected!=index||inventorySort==(int)index)return;
    inventorySort=(int)index;InventoryFilterChanged();
   };
+  inventoryQuery.TextChanged+=inventoryChanged;inventoryCategory.ItemSelected+=inventoryCategoryChanged;inventoryOrder.ItemSelected+=inventoryOrderChanged;
  }
 
  private void InventoryFilterChanged()
  {
   page=0;ClearInventoryFilterProjection();ClearDetailRows();Render();
  }
- private void ClearInventoryFilterProjection(){RetireInventorySubmit();filterSnapshot=null;filteredEntries=[];}
+ private void ClearInventoryFilterProjection(){RetireInventoryFilterInputs();RetireInventorySubmit();filterSnapshot=null;filteredEntries=[];}
  private void ResetInventoryFilter()
  {
   inventoryFilter="";inventorySort=0;inventoryQuery.Text="";inventoryOrder.Select(0);inventoryCategoryIndex=0;inventoryCategory.Select(0);
@@ -71,6 +97,7 @@ public partial class NewConfiguredSourceInventoryView
  }
  private NewInventoryReadRow[] InventoryDisplayEntries(NewInventoryReadSnapshot snapshot)
  {
+  BindInventoryFilterInputs();
   if(ReferenceEquals(snapshot,filterSnapshot))return filteredEntries;
   IEnumerable<NewInventoryReadRow> selected=snapshot.Entries;
   if(inventoryCategoryIndex>0)selected=selected.Where(entry=>InventoryCategoryMatches(entry.RawKey));

@@ -1,0 +1,617 @@
+{
+  "status": "24 candidate behavioral +24 required-source identities passed; old Callable8/natural8 and first candidate22-then-failure preserved",
+  "production": [
+    {
+      "candidate": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-preparation-20261110/Filter.candidate.cs.txt",
+      "target": "client/UI/NewConfiguredSourceInventoryView.Filter.cs",
+      "sha256": "c00074286406541cf2995971c718786eb9d4997b998691607f3aae3d541f2b05",
+      "formal_basis_sha256": "514cf00d786bc259a202f7daebf2c79641544b4059031918366e0eb17a85458e"
+    },
+    {
+      "candidate": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-preparation-20261110/Details.candidate.cs.txt",
+      "target": "client/UI/NewConfiguredSourceInventoryView.Details.cs",
+      "sha256": "9ecbf5186f20640fee6d53fac6c7f41ba2dd7eed2c01b21d875283edffe22feb",
+      "formal_basis_sha256": "53b798d85e7d73c46481e44e2a3e64ed499bde5db9fa8816988fdf1e8baf0d97"
+    }
+  ],
+  "text_inputs": [
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/FilterCallbackNative.csproj",
+      "sha256": "1fa448cc76b41a5d4f3c6e7139404de9da24e106554ed7aa28ee7d9d751d110a"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/Probe.cs",
+      "sha256": "1997d9fb431b1a12b444110f598d747af98dae6f96e434a5ea8bbd077b185b3f"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/Probe.tscn",
+      "sha256": "1699a74ac6e216f6aa1b4faf9944639aad0a2265cdcb22e08308bb8e73dd839e"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/SourceIdentity.cs",
+      "sha256": "295896404797f70c6c5be3aa18eee6ecee85e2d8f261fcf945ec9b1b680258c8"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/baseline-first01.disk.json",
+      "sha256": "170f8b79833d7ba474b6e571f181c3d16e117ad0a3bbec94ff4b67f05cd130e6"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/baseline-first01.log",
+      "sha256": "ea845d8c712165dc6f2cca361f3e20ea7ba8834fcf8c8e48a9142c5d67f44b56"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/baseline-first01.log.result.json",
+      "sha256": "3f6245a98a9369a78de01964babde7014c16685fbbadb9a7362e0efe9b6fa662"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/baseline.started",
+      "sha256": "be909b897759070adab893c3069aa9c927468714532406f4c1d06a30bb1e0b7c"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-first01.disk.json",
+      "sha256": "598f1ca330da902c888169a0c37fe7721d3166023324f24edd8bbeb96e352402"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-first01.log",
+      "sha256": "0323d31d1d222992089a5e5af694b66bfe3816f6151312782cb15238b6be8287"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-first01.log.result.json",
+      "sha256": "42b73fafa564ee31fe8b2521798006e5b89841e1af412b578b5282649900380b"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01.disk.json",
+      "sha256": "d13cf09ff6ccbea460eeae3ea9b6b0ca02c3974512a194988c016f9593ea5153"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01.log",
+      "sha256": "75a2d7751450cf7391d30befa2a1032b166121547ba9794bf1e5b4230ef6c4d3"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01.log.result.json",
+      "sha256": "a30e45ce2b0dd1e7dde18a739cebde4992fe17cbac84ab349b2870015e71c7bd"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate.started",
+      "sha256": "a239d0273ff0e18359687b1873e8da8e55432522597ff3775f8f6631e9639a6a"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/compiled-sources.json",
+      "sha256": "0dd469c2643854ffe9490461b1aa5fb1a740d851673da988974302f01c7dbaf0"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/fixed.started",
+      "sha256": "2c0184e4588d05eeda0b5bdfb79439c70c0cd849cbcddb6d55a6ca2125c79d1a"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/natural-first01.disk.json",
+      "sha256": "b43d4e2abac629c71f6bdc65209b9360eee849c0b8b0d2f98ad844ba99a0d8f7"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/natural-first01.log",
+      "sha256": "2ce68e17bf7c505b9aafe1057ff9fc2a8ed199480747bcc34c2c832f158a2193"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/natural-first01.log.result.json",
+      "sha256": "cbcefdfa856680a7cbd6c87e82073b67689dbd383f284370442c8f8e17732985"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/natural.started",
+      "sha256": "d8743e7d53d654a83d99ccc1221230972d4983e192b55fa82c9f852fe806a6dd"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/owner_run.py",
+      "sha256": "b73a5e71d758d694e8444eaf32597093eb74297c4ac98d1d83c0da7237de2474"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/prepare_assets.py",
+      "sha256": "3d87470e41f396c2b4277ee1faa206ca435e2f99577c3036d1489ab9168e2546"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/prepared-inputs.json",
+      "sha256": "ce196d96d11d7b306f8e1fdca2b1eb2f1a00427fbd560f686b65ce66095b80e8"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/project.godot",
+      "sha256": "97b2351ee7053a47451c28831c7f8f07720c35ff6b470f1f29f9748ee318a782"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/resource-closure.json",
+      "sha256": "3aabe3f33142467220a5154c6b6970fe4cf5067408e4ce3db521a766f8a97db2"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/run.sh",
+      "sha256": "1478d683976053f2de431ebfd54ef427ced6c6c8ce4402ac5f38dda5af0439d1"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/runtime-identity-path.json",
+      "sha256": "7cd2eb5fd858b44438fd73c91b1883c453b60a564d5c7821bb6f18a7f67d95b7"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/verify_sources.py",
+      "sha256": "c0828d300a9d52c8f8dbba2b0577fdf812514c87c4ccfcf70d94813c344521b8"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/baseline-first01-preserved/FilterCallbackNative.csproj",
+      "sha256": "4ce3b0088c10e67b075de9c6103b430991a3e1eefc4c912d55480c8eaca44715"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/baseline-first01-preserved/FilterCallbackNative.deps.json",
+      "sha256": "5774d5d5fce86eb84f8cef5f00e1006e5a96b5e90f519651501eef77fbbb913a"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/baseline-first01-preserved/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/baseline-first01-preserved/Probe.cs",
+      "sha256": "c5a4ad69eeeaa288267b0c7e2ad5e4fb87eb9759616ed05674b8a67d0c7d8f70"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/baseline-first01-preserved/Probe.tscn",
+      "sha256": "1699a74ac6e216f6aa1b4faf9944639aad0a2265cdcb22e08308bb8e73dd839e"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/baseline-first01-preserved/SourceIdentity.cs",
+      "sha256": "295896404797f70c6c5be3aa18eee6ecee85e2d8f261fcf945ec9b1b680258c8"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/baseline-first01-preserved/baseline-first01.disk.json",
+      "sha256": "170f8b79833d7ba474b6e571f181c3d16e117ad0a3bbec94ff4b67f05cd130e6"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/baseline-first01-preserved/baseline-first01.log",
+      "sha256": "ea845d8c712165dc6f2cca361f3e20ea7ba8834fcf8c8e48a9142c5d67f44b56"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/baseline-first01-preserved/baseline-first01.log.result.json",
+      "sha256": "3f6245a98a9369a78de01964babde7014c16685fbbadb9a7362e0efe9b6fa662"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/baseline-first01-preserved/baseline.started",
+      "sha256": "be909b897759070adab893c3069aa9c927468714532406f4c1d06a30bb1e0b7c"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/baseline-first01-preserved/compiled-sources.json",
+      "sha256": "3afbb97318c658a2e0ac02fa751d6667b22c630d7809a9624cf9001a45aebf23"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/baseline-first01-preserved/owner_run.py",
+      "sha256": "b73a5e71d758d694e8444eaf32597093eb74297c4ac98d1d83c0da7237de2474"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/baseline-first01-preserved/prepare_assets.py",
+      "sha256": "3d87470e41f396c2b4277ee1faa206ca435e2f99577c3036d1489ab9168e2546"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/baseline-first01-preserved/prepared-inputs.json",
+      "sha256": "d149e339ac2534d2a0c32f730e14352d9ad44ab1016f343007ca35bbb52332d0"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/baseline-first01-preserved/project.godot",
+      "sha256": "97b2351ee7053a47451c28831c7f8f07720c35ff6b470f1f29f9748ee318a782"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/baseline-first01-preserved/resource-closure.json",
+      "sha256": "3aabe3f33142467220a5154c6b6970fe4cf5067408e4ce3db521a766f8a97db2"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/baseline-first01-preserved/run.sh",
+      "sha256": "1478d683976053f2de431ebfd54ef427ced6c6c8ce4402ac5f38dda5af0439d1"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/baseline-first01-preserved/runtime-identity-path.json",
+      "sha256": "7cd2eb5fd858b44438fd73c91b1883c453b60a564d5c7821bb6f18a7f67d95b7"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/baseline-first01-preserved/sha256.json",
+      "sha256": "fa3f83e33b769d883a76500c00887971643c49245b1bfb66f76cbf6729e252fa"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/baseline-first01-preserved/verify_sources.py",
+      "sha256": "c0828d300a9d52c8f8dbba2b0577fdf812514c87c4ccfcf70d94813c344521b8"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/natural-first01-preserved/FilterCallbackNative.csproj",
+      "sha256": "4ce3b0088c10e67b075de9c6103b430991a3e1eefc4c912d55480c8eaca44715"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/natural-first01-preserved/FilterCallbackNative.deps.json",
+      "sha256": "5774d5d5fce86eb84f8cef5f00e1006e5a96b5e90f519651501eef77fbbb913a"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/natural-first01-preserved/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/natural-first01-preserved/Probe.cs",
+      "sha256": "cc4bbdb29fc61173a25176b361289d9e4962338d3c4d772acb135000e4eea102"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/natural-first01-preserved/Probe.tscn",
+      "sha256": "1699a74ac6e216f6aa1b4faf9944639aad0a2265cdcb22e08308bb8e73dd839e"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/natural-first01-preserved/SourceIdentity.cs",
+      "sha256": "295896404797f70c6c5be3aa18eee6ecee85e2d8f261fcf945ec9b1b680258c8"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/natural-first01-preserved/baseline-first01.disk.json",
+      "sha256": "170f8b79833d7ba474b6e571f181c3d16e117ad0a3bbec94ff4b67f05cd130e6"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/natural-first01-preserved/baseline-first01.log",
+      "sha256": "ea845d8c712165dc6f2cca361f3e20ea7ba8834fcf8c8e48a9142c5d67f44b56"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/natural-first01-preserved/baseline-first01.log.result.json",
+      "sha256": "3f6245a98a9369a78de01964babde7014c16685fbbadb9a7362e0efe9b6fa662"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/natural-first01-preserved/baseline.started",
+      "sha256": "be909b897759070adab893c3069aa9c927468714532406f4c1d06a30bb1e0b7c"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/natural-first01-preserved/compiled-sources.json",
+      "sha256": "3afbb97318c658a2e0ac02fa751d6667b22c630d7809a9624cf9001a45aebf23"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/natural-first01-preserved/natural-first01.disk.json",
+      "sha256": "b43d4e2abac629c71f6bdc65209b9360eee849c0b8b0d2f98ad844ba99a0d8f7"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/natural-first01-preserved/natural-first01.log",
+      "sha256": "2ce68e17bf7c505b9aafe1057ff9fc2a8ed199480747bcc34c2c832f158a2193"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/natural-first01-preserved/natural-first01.log.result.json",
+      "sha256": "cbcefdfa856680a7cbd6c87e82073b67689dbd383f284370442c8f8e17732985"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/natural-first01-preserved/natural.started",
+      "sha256": "d8743e7d53d654a83d99ccc1221230972d4983e192b55fa82c9f852fe806a6dd"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/natural-first01-preserved/owner_run.py",
+      "sha256": "b73a5e71d758d694e8444eaf32597093eb74297c4ac98d1d83c0da7237de2474"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/natural-first01-preserved/prepare_assets.py",
+      "sha256": "3d87470e41f396c2b4277ee1faa206ca435e2f99577c3036d1489ab9168e2546"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/natural-first01-preserved/prepared-inputs.json",
+      "sha256": "820296cf471091846a66f396d59cd190291564eb94a763f91b9b63feea0f1bd5"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/natural-first01-preserved/project.godot",
+      "sha256": "97b2351ee7053a47451c28831c7f8f07720c35ff6b470f1f29f9748ee318a782"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/natural-first01-preserved/resource-closure.json",
+      "sha256": "3aabe3f33142467220a5154c6b6970fe4cf5067408e4ce3db521a766f8a97db2"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/natural-first01-preserved/run.sh",
+      "sha256": "1478d683976053f2de431ebfd54ef427ced6c6c8ce4402ac5f38dda5af0439d1"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/natural-first01-preserved/runtime-identity-path.json",
+      "sha256": "7cd2eb5fd858b44438fd73c91b1883c453b60a564d5c7821bb6f18a7f67d95b7"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/natural-first01-preserved/sha256.json",
+      "sha256": "d4352864daf24ab95eaab43ca01e5f8c9dacb2f16a6fad6efc84469596c56977"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/natural-first01-preserved/verify_sources.py",
+      "sha256": "c0828d300a9d52c8f8dbba2b0577fdf812514c87c4ccfcf70d94813c344521b8"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-first01-preserved/Filter.candidate.cs.txt",
+      "sha256": "c00074286406541cf2995971c718786eb9d4997b998691607f3aae3d541f2b05"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-first01-preserved/FilterCallbackNative.csproj",
+      "sha256": "5f3708da868d5f09c169ba5e9b51d2eb29363538733ac412d26fb640b0e7a5f7"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-first01-preserved/FilterCallbackNative.deps.json",
+      "sha256": "5774d5d5fce86eb84f8cef5f00e1006e5a96b5e90f519651501eef77fbbb913a"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-first01-preserved/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-first01-preserved/Probe.cs",
+      "sha256": "1997d9fb431b1a12b444110f598d747af98dae6f96e434a5ea8bbd077b185b3f"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-first01-preserved/Probe.tscn",
+      "sha256": "1699a74ac6e216f6aa1b4faf9944639aad0a2265cdcb22e08308bb8e73dd839e"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-first01-preserved/SourceIdentity.cs",
+      "sha256": "295896404797f70c6c5be3aa18eee6ecee85e2d8f261fcf945ec9b1b680258c8"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-first01-preserved/baseline-first01.disk.json",
+      "sha256": "170f8b79833d7ba474b6e571f181c3d16e117ad0a3bbec94ff4b67f05cd130e6"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-first01-preserved/baseline-first01.log",
+      "sha256": "ea845d8c712165dc6f2cca361f3e20ea7ba8834fcf8c8e48a9142c5d67f44b56"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-first01-preserved/baseline-first01.log.result.json",
+      "sha256": "3f6245a98a9369a78de01964babde7014c16685fbbadb9a7362e0efe9b6fa662"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-first01-preserved/baseline.started",
+      "sha256": "be909b897759070adab893c3069aa9c927468714532406f4c1d06a30bb1e0b7c"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-first01-preserved/candidate-first01.disk.json",
+      "sha256": "598f1ca330da902c888169a0c37fe7721d3166023324f24edd8bbeb96e352402"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-first01-preserved/candidate-first01.log",
+      "sha256": "0323d31d1d222992089a5e5af694b66bfe3816f6151312782cb15238b6be8287"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-first01-preserved/candidate-first01.log.result.json",
+      "sha256": "42b73fafa564ee31fe8b2521798006e5b89841e1af412b578b5282649900380b"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-first01-preserved/candidate.started",
+      "sha256": "a239d0273ff0e18359687b1873e8da8e55432522597ff3775f8f6631e9639a6a"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-first01-preserved/compiled-sources.json",
+      "sha256": "6f630dfa3650dfc4acc6e1eb97dd4804be3d053357c61c9c2d13826cc68fa64b"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-first01-preserved/natural-first01.disk.json",
+      "sha256": "b43d4e2abac629c71f6bdc65209b9360eee849c0b8b0d2f98ad844ba99a0d8f7"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-first01-preserved/natural-first01.log",
+      "sha256": "2ce68e17bf7c505b9aafe1057ff9fc2a8ed199480747bcc34c2c832f158a2193"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-first01-preserved/natural-first01.log.result.json",
+      "sha256": "cbcefdfa856680a7cbd6c87e82073b67689dbd383f284370442c8f8e17732985"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-first01-preserved/natural.started",
+      "sha256": "d8743e7d53d654a83d99ccc1221230972d4983e192b55fa82c9f852fe806a6dd"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-first01-preserved/owner_run.py",
+      "sha256": "b73a5e71d758d694e8444eaf32597093eb74297c4ac98d1d83c0da7237de2474"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-first01-preserved/prepare_assets.py",
+      "sha256": "3d87470e41f396c2b4277ee1faa206ca435e2f99577c3036d1489ab9168e2546"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-first01-preserved/prepared-inputs.json",
+      "sha256": "b38892d458b394bca90fad9d2a78fffc4ecd268046adbb8e8b3c9b3b1f6681f6"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-first01-preserved/project.godot",
+      "sha256": "97b2351ee7053a47451c28831c7f8f07720c35ff6b470f1f29f9748ee318a782"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-first01-preserved/resource-closure.json",
+      "sha256": "3aabe3f33142467220a5154c6b6970fe4cf5067408e4ce3db521a766f8a97db2"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-first01-preserved/run.sh",
+      "sha256": "1478d683976053f2de431ebfd54ef427ced6c6c8ce4402ac5f38dda5af0439d1"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-first01-preserved/runtime-identity-path.json",
+      "sha256": "7cd2eb5fd858b44438fd73c91b1883c453b60a564d5c7821bb6f18a7f67d95b7"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-first01-preserved/sha256.json",
+      "sha256": "53caad78282e56f5fe5548b15de3be997d904238078c36bd19e2353b0c330418"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-first01-preserved/verify_sources.py",
+      "sha256": "c0828d300a9d52c8f8dbba2b0577fdf812514c87c4ccfcf70d94813c344521b8"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/Details.candidate.cs.txt",
+      "sha256": "9ecbf5186f20640fee6d53fac6c7f41ba2dd7eed2c01b21d875283edffe22feb"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/Filter.candidate.cs.txt",
+      "sha256": "c00074286406541cf2995971c718786eb9d4997b998691607f3aae3d541f2b05"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/FilterCallbackNative.csproj",
+      "sha256": "1fa448cc76b41a5d4f3c6e7139404de9da24e106554ed7aa28ee7d9d751d110a"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/FilterCallbackNative.deps.json",
+      "sha256": "5774d5d5fce86eb84f8cef5f00e1006e5a96b5e90f519651501eef77fbbb913a"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/Probe.cs",
+      "sha256": "1997d9fb431b1a12b444110f598d747af98dae6f96e434a5ea8bbd077b185b3f"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/Probe.tscn",
+      "sha256": "1699a74ac6e216f6aa1b4faf9944639aad0a2265cdcb22e08308bb8e73dd839e"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/SourceIdentity.cs",
+      "sha256": "295896404797f70c6c5be3aa18eee6ecee85e2d8f261fcf945ec9b1b680258c8"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/baseline-first01.disk.json",
+      "sha256": "170f8b79833d7ba474b6e571f181c3d16e117ad0a3bbec94ff4b67f05cd130e6"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/baseline-first01.log",
+      "sha256": "ea845d8c712165dc6f2cca361f3e20ea7ba8834fcf8c8e48a9142c5d67f44b56"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/baseline-first01.log.result.json",
+      "sha256": "3f6245a98a9369a78de01964babde7014c16685fbbadb9a7362e0efe9b6fa662"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/baseline.started",
+      "sha256": "be909b897759070adab893c3069aa9c927468714532406f4c1d06a30bb1e0b7c"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/candidate-first01.disk.json",
+      "sha256": "598f1ca330da902c888169a0c37fe7721d3166023324f24edd8bbeb96e352402"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/candidate-first01.log",
+      "sha256": "0323d31d1d222992089a5e5af694b66bfe3816f6151312782cb15238b6be8287"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/candidate-first01.log.result.json",
+      "sha256": "42b73fafa564ee31fe8b2521798006e5b89841e1af412b578b5282649900380b"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/candidate-fixed01.disk.json",
+      "sha256": "d13cf09ff6ccbea460eeae3ea9b6b0ca02c3974512a194988c016f9593ea5153"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/candidate-fixed01.log",
+      "sha256": "75a2d7751450cf7391d30befa2a1032b166121547ba9794bf1e5b4230ef6c4d3"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/candidate-fixed01.log.result.json",
+      "sha256": "a30e45ce2b0dd1e7dde18a739cebde4992fe17cbac84ab349b2870015e71c7bd"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/candidate.started",
+      "sha256": "a239d0273ff0e18359687b1873e8da8e55432522597ff3775f8f6631e9639a6a"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/compiled-sources.json",
+      "sha256": "0dd469c2643854ffe9490461b1aa5fb1a740d851673da988974302f01c7dbaf0"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/fixed.started",
+      "sha256": "2c0184e4588d05eeda0b5bdfb79439c70c0cd849cbcddb6d55a6ca2125c79d1a"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/natural-first01.disk.json",
+      "sha256": "b43d4e2abac629c71f6bdc65209b9360eee849c0b8b0d2f98ad844ba99a0d8f7"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/natural-first01.log",
+      "sha256": "2ce68e17bf7c505b9aafe1057ff9fc2a8ed199480747bcc34c2c832f158a2193"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/natural-first01.log.result.json",
+      "sha256": "cbcefdfa856680a7cbd6c87e82073b67689dbd383f284370442c8f8e17732985"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/natural.started",
+      "sha256": "d8743e7d53d654a83d99ccc1221230972d4983e192b55fa82c9f852fe806a6dd"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/owner_run.py",
+      "sha256": "b73a5e71d758d694e8444eaf32597093eb74297c4ac98d1d83c0da7237de2474"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/prepare_assets.py",
+      "sha256": "3d87470e41f396c2b4277ee1faa206ca435e2f99577c3036d1489ab9168e2546"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/prepared-inputs.json",
+      "sha256": "ce196d96d11d7b306f8e1fdca2b1eb2f1a00427fbd560f686b65ce66095b80e8"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/project.godot",
+      "sha256": "97b2351ee7053a47451c28831c7f8f07720c35ff6b470f1f29f9748ee318a782"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/resource-closure.json",
+      "sha256": "3aabe3f33142467220a5154c6b6970fe4cf5067408e4ce3db521a766f8a97db2"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/run.sh",
+      "sha256": "1478d683976053f2de431ebfd54ef427ced6c6c8ce4402ac5f38dda5af0439d1"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/runtime-identity-path.json",
+      "sha256": "7cd2eb5fd858b44438fd73c91b1883c453b60a564d5c7821bb6f18a7f67d95b7"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/sha256.json",
+      "sha256": "b2902381b2d1af670f41213c15f82a2354d5a6da9a4fc03cd08649c90a7ae9c2"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/candidate-fixed01-preserved/verify_sources.py",
+      "sha256": "c0828d300a9d52c8f8dbba2b0577fdf812514c87c4ccfcf70d94813c344521b8"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/pre-natural-inputs/Probe.cs",
+      "sha256": "c5a4ad69eeeaa288267b0c7e2ad5e4fb87eb9759616ed05674b8a67d0c7d8f70"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/pre-natural-inputs/prepared-inputs.json",
+      "sha256": "d149e339ac2534d2a0c32f730e14352d9ad44ab1016f343007ca35bbb52332d0"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/pre-candidate-inputs/FilterCallbackNative.csproj",
+      "sha256": "4ce3b0088c10e67b075de9c6103b430991a3e1eefc4c912d55480c8eaca44715"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/pre-candidate-inputs/Probe.cs",
+      "sha256": "cc4bbdb29fc61173a25176b361289d9e4962338d3c4d772acb135000e4eea102"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/pre-candidate-inputs/compiled-sources.json",
+      "sha256": "3afbb97318c658a2e0ac02fa751d6667b22c630d7809a9624cf9001a45aebf23"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/pre-candidate-inputs/prepared-inputs.json",
+      "sha256": "820296cf471091846a66f396d59cd190291564eb94a763f91b9b63feea0f1bd5"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/pre-closefix-inputs/FilterCallbackNative.csproj",
+      "sha256": "5f3708da868d5f09c169ba5e9b51d2eb29363538733ac412d26fb640b0e7a5f7"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/pre-closefix-inputs/Probe.cs",
+      "sha256": "1997d9fb431b1a12b444110f598d747af98dae6f96e434a5ea8bbd077b185b3f"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/pre-closefix-inputs/compiled-sources.json",
+      "sha256": "6f630dfa3650dfc4acc6e1eb97dd4804be3d053357c61c9c2d13826cc68fa64b"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/pre-closefix-inputs/prepared-inputs.json",
+      "sha256": "b38892d458b394bca90fad9d2a78fffc4ecd268046adbb8e8b3c9b3b1f6681f6"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-preparation-20261110/RESULT.md",
+      "sha256": "0940d98d74460d961c261a9912c89d61d9c7738f96a947a3078f334bc0163cb9"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-preparation-20261110/BASELINE-RESULT.md",
+      "sha256": "bfb18a0e53ed83297214449b4fed0c91b0435b2241a4d93f0741c3424cf20262"
+    }
+  ],
+  "excluded": "binary/assets/bin/obj and unrelated exact-query/fault targets; no git operations performed",
+  "apply_rule": "apply exact diffs, not whole-file overwrite of other pending Filter/Details changes"
+}

@@ -1,0 +1,40 @@
+<Project Sdk="Godot.NET.Sdk/4.6.3">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AssemblyName>FilterCallbackNative</AssemblyName>
+    <UseSharedCompilation>false</UseSharedCompilation>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Jianxia2.Shared">
+      <HintPath>/workspace/scratch/82170c2f696a/inventory-armor-work-20261108/shared/bin/Debug/net8.0/Jianxia2.Shared.dll</HintPath>
+    </Reference>
+    <Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/NewConfiguredSourceInventoryView.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/NewConfiguredSourceInventoryView.Details.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-preparation-20261110/Filter.candidate.cs.txt" />
+    <Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/Business/Inventory/NewConfiguredInventoryReadClientState.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/Business/Inventory/NewConfiguredInventoryItemProjection.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/Business/NewTrainingEquipmentInventoryEntry.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/NewConfiguredInventorySourceIcon.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/MobileCombatHudHint.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/components/ConfiguredMobileItemDirectory/New_MobileItemDirectory.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/SourcePrefabView.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/SourcePrefabView.Construction.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/SourcePrefabView.Layout.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/SourceScrollRegion.ButtonDrag.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/SourceUiPngInput.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/SourceUiResourceAssets.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/SourceFonts.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/SourceIcons.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/Ui.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/World/AssetFile.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/Business/NewTrainingEquipmentClientState.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/Business/NewTrainingEquipmentAppearanceState.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/Probe.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/Business/Inventory/NewTrainingInventoryRootReadout.cs" />
+    <Compile Include="/workspace/scratch/82170c2f696a/inventory-filter-callback-retirement-validation-20261110/SourceIdentity.cs" />
+  </ItemGroup>
+</Project>

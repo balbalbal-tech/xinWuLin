@@ -40,7 +40,7 @@ public partial class NewConfiguredSourceInventoryView
   detailResourceNotice="";
   detailGeneration=checked(detailGeneration+1);detailSnapshot=null;detailOwner=null;detailPage=-1;
   if(detail is{} old){detail=null;RemoveChild(old);old.QueueFree();}
-  if(source is not null&&GodotObject.IsInstanceValid(source))source.Show();
+  if(source is not null&&GodotObject.IsInstanceValid(source)){source.Show();BindInventoryFilterInputs();}
   if(returnFocus&&focus is not null&&GodotObject.IsInstanceValid(focus)&&!focus.IsQueuedForDeletion()&&focus.IsVisibleInTree()&&GetViewport().GuiGetFocusOwner() is null)
   {
    focus.GrabFocus();if(ReferenceEquals(focus,inventoryQuery))inventoryQuery.Edit();

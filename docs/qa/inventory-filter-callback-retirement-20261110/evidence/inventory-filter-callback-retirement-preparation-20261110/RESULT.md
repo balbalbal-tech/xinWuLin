@@ -1,0 +1,13 @@
+# Inventory filter callback retirement:24 checks passed
+
+Old behavior demonstrated twice on actual current source:8 retained-live-Callable lifecycle assertions and8 natural keyboard assertions. Natural case proves Text changed before yielding, TextChanged had not yet been delivered, programmatic Hide occurred, then the engine's delayed TextChanged reopened and filtered the bag. It does not claim a physical close-button end-to-end flow; initial inventory read is a signal fixture with synthetic admitted protocol rows.
+
+The first corrected candidate passed22 assertions but failed immediate input after closing detail: the source became visible one frame before callbacks were rebound. That failure is preserved. The only follow-up production change adds immediate BindInventoryFilterInputs inside Details.CloseDetail's existing valid-source Show block. The full Probe remained byte-identical.
+
+Final candidate-fixed01:24 behavioral assertions plus24 required-source PE/PDB identity checks passed;exit0,6.27seconds,0compile warnings/errors and no runtimeWARNING/ERROR. Peak group389944KiB/process373104KiB.66 input hashes matched after run; after36file PE/PDB/source/text preservation cumulative45842432bytes within unchanged64MiB/90seconds/1024group/768process/original disk reserve and shared lock. All prior versions remain under the same cumulative target, not reset.
+
+Exactly two production candidates: Filter's query/category/order input handlers are generation+owner-bound and check actual control values before mutation; Details adds one immediate rebind call after CloseDetail shows the source. Original name/raw-key Contains, sorting/category semantics, reset, submit and authority gates are unchanged. Old bindings cannot revive on Hide/Open or new-owner admission, while current new-owner keyboard and selection signals remain usable. Detail source hiding preserves details; immediate same-frame input after explicit detail close works.
+
+No inventory refresh or item operation is added. This is not real Store/TCP/full Main/all directory items/all UI controls. The candidate does not claim permanent Reset/page callbacks have historical-owner leases; those are a separate untested boundary. Only1009/1010+opaque rows are used natively. Exact-ID query159+26 is a separate frozen feature and is not compiled into this callback candidate. Combining their independent Filter hunks requires explicit review, not whole-file overwriting.
+
+Original log wording inherited the source-identity utility's “exact query” label. The complete24-source lists identify the actual old/candidate filter sources; no exact-ID helper was compiled in these four runs. Original logs are retained unedited.
