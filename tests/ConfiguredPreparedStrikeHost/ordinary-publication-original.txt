@@ -1,0 +1,7 @@
+                            await FrameCodec.WriteJsonAsync(stream,NewConfiguredAll31CombatProtocol.Result,windupFeedbackNegotiated?result:result with{WindupFeedback=null},stop);if(all31.IsFaulted)break;if(result.Code=="Committed"){if(talkKill is not null)lock(hostGate){talkKill.ReconcileAfterAttackAcknowledged();}if(normalGeneric is not null)lock(hostGate){normalGeneric.ReconcileCommittedDeaths();}await Health();await Progress();}await State();
+                            if(field is null&&all31 is NewConfiguredManualLevelCombatSession ordinaryReactionSession)
+                            {
+                                NewConfiguredOrdinaryReaction? reaction;lock(hostGate)reaction=ordinaryReactionSession.TakeOrdinaryReaction();
+                                if(reaction is not null)await FrameCodec.WriteJsonAsync(stream,NewConfiguredOrdinaryReactionProtocol.Facing,reaction,stop);
+                            }
+                        }

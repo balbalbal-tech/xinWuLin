@@ -1,0 +1,10 @@
+{
+  "candidate": "tests/ConfiguredPreparedStrikeHost/Candidates/New_ConfiguredWorldHost.cs",
+  "sha256": "f0cbd056787bcd70acc9e7b7f3b0e35df9b1493e193a5e2ac0253188081b6e30",
+  "verbatim": {
+    "attack": "ExecuteOwnedAttack(hostGate,all31,request,field is not null,\n                                ()=>{if(request.MapId==current.ClientMapId&&request.MapEpoch==current.MapEpoch&&request.WorldRevision==current.Revision){ClearPath();npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();normalGeneric?.Invalidate();}},\n                                ()=>{ClearPath();npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();normalGeneric?.Invalidate();})",
+    "publish": "PublishOwnedAttackAsync(state.Phase,()=>FrameCodec.WriteJsonAsync(stream,NewConfiguredPreparedStrikeRouteProtocol.Reply,reply,stop),()=>all31?.IsFaulted??true,ReconcileOwnedDeaths,Health,Progress,State,state.Phase==\"Committed\"?OrdinaryReaction:()=>Task.CompletedTask)",
+    "tick": "AdvancePreparedAfterOrdinaryAsync(TickOrdinaryOwner,()=>{lock(hostGate)return preparedRoute?.Advance();})",
+    "committed_effects": "if(preparedEvent.RequiresCommittedReconciliation)lock(hostGate){ClearPath();npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();normalGeneric?.Invalidate();}"
+  }
+}

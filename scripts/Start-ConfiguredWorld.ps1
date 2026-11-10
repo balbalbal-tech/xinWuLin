@@ -14,6 +14,7 @@ param(
     [switch]$All31SourceMotion,
     [switch]$ManualLevel,
     [switch]$CharacterDirectory,
+    [switch]$PreparedStrike,
     [switch]$DisableOrdinaryProximity,
     [switch]$InventoryRead,
     [switch]$NpcStatus,
@@ -55,6 +56,13 @@ if ($CharacterDirectory -and (-not $ManualLevel -or $FieldAi -or $FieldAiV2 -or 
 # NEW temporary map3/1183 proximity is selected only by the normal server entry.
 # server.bat -DisableOrdinaryProximity retains the previous hit-only behavior.
 if ($PSBoundParameters.ContainsKey('DisableOrdinaryProximity') -and ($Target -ne 'Server' -or -not $CharacterDirectory -or -not $ManualLevel -or $FieldAi -or $FieldAiV2 -or $FieldAiV3 -or $FieldAiV4 -or $GenericTalk1204 -or $GenericTalkFamily -or $KillTask -or $PlayerHealth)) { throw '-DisableOrdinaryProximity is only valid for the normal CharacterDirectory/ManualLevel server.' }
+# NEW preparation foundation is opt-in; neither BAT enables it and no empty client UI is advertised.
+$PreparedStrikeServerArguments = @()
+if ($PreparedStrike) {
+    if ($Target -ne 'Server' -or -not $CharacterDirectory -or -not $ManualLevel) { throw '-PreparedStrike requires the ordinary CharacterDirectory/ManualLevel server; no client UI is enabled.' }
+    $PreparedStrikeServerArguments = @('--configured-world-prepared-strike','NEW-configured-prepared-ordinary-strike-v1')
+    Write-Host 'NEW prepared attack enabled for explicit client Open negotiation; not an original learned skill.'
+}
 $OrdinaryProximityServerArguments = @()
 if ($Target -eq 'Server' -and $CharacterDirectory -and $ManualLevel -and -not $DisableOrdinaryProximity) {
     $OrdinaryProximityServerArguments = @('--configured-world-ordinary-proximity','NEW-ordinary-map3-prototype1183-proximity-pilot-v1')
@@ -486,6 +494,7 @@ if ($Target -eq 'Server') {
     $arguments += $PlayerHealthServerArguments
     $arguments += $ProactiveServerArguments
     $arguments += $OrdinaryProximityServerArguments
+    $arguments += $PreparedStrikeServerArguments
     if ($StartMap -gt 0) { $arguments += @('--configured-world-start-map',"$StartMap") }
     & $dotnet @arguments
     exit $LASTEXITCODE
