@@ -8,3 +8,5 @@ Resource closure14 exact regular files36898452 bytes (includes code-referenced C
 Historical separation: docs/qa/CONFIGURED_INVENTORY_READONLY_DETAILS_20261029.md records old actualUI15 passing; its first failure was wrong fixture description getter, not a resource limit. This target does not replay its fullClient/DLL/Main doubleESC/detail workflow. Earlier bulkUnequip fullClient OOM remains frozen and is not this19-source read-only progress target. No old pass is relabeled as this run.
 
 First run5.52s,group391736KiB/process321944KiB;42,962,944 cumulative stage bytes under48MiB.46 prepared inputs unchanged. Lock reacquired/released. Stage raw logs/PE/PDB/assets remain local; repository evidence is text only. Portable project requires explicit verified SharedAssemblyPath. Historical pure48 remains independently identified; this20 result supplies the previously missing native View coverage at its exact source pins, not a rerun or expansion of48. No production changes in this package.
+
+Supplemental narrow-window result: [34 checks including14 new actual 960×540 input checks](evidence/narrow-20261110/README.md). Original20 probe and evidence above remain unchanged.

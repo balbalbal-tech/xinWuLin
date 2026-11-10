@@ -1,0 +1,7 @@
+# Supplemental actual native narrow-window run
+
+First narrow-01 invocation passed 34 checks: unchanged original 20 plus 14 additional checks. Actual root viewport is 960×540. Viewport.PushInput drives mouse motion and left-button press/release against actual refresh, next, previous and original close controls. Pagination stays local, disabled refresh does not duplicate a request, partial fragment progress retains the previous confirmed snapshot, and completion publishes only validated inventory. This is headless native input dispatch, not OS/GPU/full Main/live-server validation. No production source changed.
+
+Probe.cs.txt is the exact supplemental harness, SHA256 2236cabd4874a874c0686582b0225ea705e08f67f614ff4253c44751d521c13e. The top-level Probe.cs and first-run evidence remain original20, not relabeled. For supplemental reproduction substitute this probe in an isolated target with the same pinned source/assets and Shared PE; do not run both probes together.
+
+Original guard: 90s, group1024/process768MiB, cumulative48MiB, disk preflight2415919104/stop2281701376 bytes, runtime.lock exclusive. Exit0, bounded_failure null;6.52s;peak group381776/process320752KiB;peak cumulative43,364,352B. Minimum free10,791,968,768B. All46 prepared-input hashes and all7 preserved first-run identities rechecked after run; runtime.lock reacquired/released. Old logs, binaries and resource files remain local; only these text records are published. No retry or threshold increase.
