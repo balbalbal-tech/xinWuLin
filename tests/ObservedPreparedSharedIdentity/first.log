@@ -1,0 +1,336 @@
+ACTUAL_GUARD_HEAP DOTNET_GCHeapHardLimit=0x18000000 COMPlus_GCHeapHardLimit=
+BOUND_TARGET=/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/ObservedPreparedSharedIdentity CWD=/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108 CACHE_ROOT=/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/ObservedPreparedSharedIdentity/cache
+PASS candidate Shared source/resource/SDK/wrapper pins 300
+PASS actual SDK official264 to candidate266 declared source delta/11 resource/1content closure and official assembly properties
+PASS isolated explicit project has exact declared SDK evaluated source delta and unchanged resource/content sets and compiler properties
+PASS exact delta cardinality, isolated source uniqueness and resource/content metadata
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.38
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.81
+ACTUAL_VERIFIER_GC available=402653184; DOTNET_GCHeapHardLimit=0x18000000
+PASS 1 verifier runtime GC memory respects configured384MiB heap ceiling
+PASS 2 Verifier exact loaded output
+PASS 3 Verifier loaded MVID matches PE
+PASS 4 Verifier CodeView GUID Age Stamp match portable PDB
+PASS 5 Verifier normalized PDB checksum matches PE
+PASS 6 Verifier exact production/generated PDB document classification
+PASS 7 Verifier source identity Program.cs
+PASS 8 Verifier generated source identity Verifier.GlobalUsings.g.cs
+PASS 9 Verifier generated source identity Verifier.AssemblyInfo.cs
+PASS 10 Verifier generated source identity .NETCoreApp,Version=v8.0.AssemblyAttributes.cs
+PASS 11 candidate Shared source count266 with exact declared delta
+PASS 12 Jianxia2.Shared exact loaded output
+PASS 13 Jianxia2.Shared loaded MVID matches PE
+PASS 14 Jianxia2.Shared CodeView GUID Age Stamp match portable PDB
+PASS 15 Jianxia2.Shared normalized PDB checksum matches PE
+PASS 16 Jianxia2.Shared exact production/generated PDB document classification
+PASS 17 Jianxia2.Shared source identity ActiveSkillProtocol.cs
+PASS 18 Jianxia2.Shared source identity AdventureMovementProtocol.cs
+PASS 19 Jianxia2.Shared source identity AdventureProtocol.cs
+PASS 20 Jianxia2.Shared source identity BusinessProtocol.cs
+PASS 21 Jianxia2.Shared source identity CombatSkillProtocol.cs
+PASS 22 Jianxia2.Shared source identity CombatTestAreaPolicy.cs
+PASS 23 Jianxia2.Shared source identity CombatTestBagMove.cs
+PASS 24 Jianxia2.Shared source identity CombatTestBagOrder.cs
+PASS 25 Jianxia2.Shared source identity CombatTestCombatProtocol.cs
+PASS 26 Jianxia2.Shared source identity CombatTestEquipmentBagDrop.cs
+PASS 27 Jianxia2.Shared source identity CombatTestEquipmentDirectory.cs
+PASS 28 Jianxia2.Shared source identity CombatTestEquipmentDisplayFallbacks.cs
+PASS 29 Jianxia2.Shared source identity CombatTestEquipmentVisualAliases.cs
+PASS 30 Jianxia2.Shared source identity CombatTestFillEmpty.cs
+PASS 31 Jianxia2.Shared source identity CombatTestItemProtocol.cs
+PASS 32 Jianxia2.Shared source identity CombatTestProtocol.cs
+PASS 33 Jianxia2.Shared source identity CombatTestSkillSyncCodec.cs
+PASS 34 Jianxia2.Shared source identity CombatTestSkillSyncProtocol.cs
+PASS 35 Jianxia2.Shared source identity CombatTestUnequipAll.cs
+PASS 36 Jianxia2.Shared source identity CombatTestWorldSyncProtocol.cs
+PASS 37 Jianxia2.Shared source identity ConfiguredConsumableGrantAction.cs
+PASS 38 Jianxia2.Shared source identity ConfiguredEquipmentGrantAction.cs
+PASS 39 Jianxia2.Shared source identity ConfiguredEquipmentManifest.Generated.cs
+PASS 40 Jianxia2.Shared source identity ConfiguredWeaponAuthentication.cs
+PASS 41 Jianxia2.Shared source identity ConfiguredWeaponCombatContract.cs
+PASS 42 Jianxia2.Shared source identity ConfiguredWeaponCombatLaunch.cs
+PASS 43 Jianxia2.Shared source identity ConfiguredWeaponProtocol.cs
+PASS 44 Jianxia2.Shared source identity ConfiguredWeaponSelectionResult.cs
+PASS 45 Jianxia2.Shared source identity ConfiguredWeaponSourceOffer.cs
+PASS 46 Jianxia2.Shared source identity ConfiguredWeaponViewValidation.cs
+PASS 47 Jianxia2.Shared source identity FactionTravelProtocol.cs
+PASS 48 Jianxia2.Shared source identity FrameCodec.cs
+PASS 49 Jianxia2.Shared source identity LegacyCodec.cs
+PASS 50 Jianxia2.Shared source identity LegacyCombatNavigationSnapshot.cs
+PASS 51 Jianxia2.Shared source identity MobileAggregatedQiExtensionContract.cs
+PASS 52 Jianxia2.Shared source identity MobileAggregatedQiRecoveryContract.cs
+PASS 53 Jianxia2.Shared source identity MobileAggregatedQiRecoveryWireContract.cs
+PASS 54 Jianxia2.Shared source identity MobileAggregatedQiRootContract.cs
+PASS 55 Jianxia2.Shared source identity MobileBawangRootContract.cs
+PASS 56 Jianxia2.Shared source identity MobileBladeActionProtocol.cs
+PASS 57 Jianxia2.Shared source identity MobileBladeBasicAttackProtocol.cs
+PASS 58 Jianxia2.Shared source identity MobileBladeBladeBasicAttackProtocol.cs
+PASS 59 Jianxia2.Shared source identity MobileBladeCooldownProtocol.cs
+PASS 60 Jianxia2.Shared source identity MobileBladeEnduranceCampContract.cs
+PASS 61 Jianxia2.Shared source identity MobileBladeEnemyChaseContract.cs
+PASS 62 Jianxia2.Shared source identity MobileBladeEnemyCombatProtocol.cs
+PASS 63 Jianxia2.Shared source identity MobileBladeEnemyReturnHomeContract.cs
+PASS 64 Jianxia2.Shared source identity MobileBladeGasSupplyProtocol.cs
+PASS 65 Jianxia2.Shared source identity MobileBladeGloveBasicAttackProtocol.cs
+PASS 66 Jianxia2.Shared source identity MobileBladeManaV2.Generated.cs
+PASS 67 Jianxia2.Shared source identity MobileBladeManaV2Contract.cs
+PASS 68 Jianxia2.Shared source identity MobileBladeObserverProtocol.cs
+PASS 69 Jianxia2.Shared source identity MobileBladeRootAdmissionShapes.cs
+PASS 70 Jianxia2.Shared source identity MobileBladeRootCombatProtocol.cs
+PASS 71 Jianxia2.Shared source identity MobileBladeRootEnduranceProtocol.cs
+PASS 72 Jianxia2.Shared source identity MobileBladeRootFieldProtocol.cs
+PASS 73 Jianxia2.Shared source identity MobileBladeStaffBasicAttackProtocol.cs
+PASS 74 Jianxia2.Shared source identity MobileChanyuanContract.cs
+PASS 75 Jianxia2.Shared source identity MobileChanyuanLearningProtocol.cs
+PASS 76 Jianxia2.Shared source identity MobileConfiguredSpawn.cs
+PASS 77 Jianxia2.Shared source identity MobileDachengPassiveProtocol.cs
+PASS 78 Jianxia2.Shared source identity MobileDamoControlContract.cs
+PASS 79 Jianxia2.Shared source identity MobileDaxumiRootProtocol.cs
+PASS 80 Jianxia2.Shared source identity MobileEquipmentInspection.cs
+PASS 81 Jianxia2.Shared source identity MobileFemaleEquipmentProtocol.cs
+PASS 82 Jianxia2.Shared source identity MobileFuhuRootProtocol.cs
+PASS 83 Jianxia2.Shared source identity MobileGunsaoRootContract.cs
+PASS 84 Jianxia2.Shared source identity MobileIronSpearProtocol.cs
+PASS 85 Jianxia2.Shared source identity MobileJiayeRootProtocol.cs
+PASS 86 Jianxia2.Shared source identity MobileLieyangSlowAuditContract.cs
+PASS 87 Jianxia2.Shared source identity MobileLieyangSlowContract.cs
+PASS 88 Jianxia2.Shared source identity MobileLieyangSlowOwner.cs
+PASS 89 Jianxia2.Shared source identity MobileLiuheRootContract.cs
+PASS 90 Jianxia2.Shared source identity MobileLuohanFetterContract.cs
+PASS 91 Jianxia2.Shared source identity MobileLuohanRootProtocol.cs
+PASS 92 Jianxia2.Shared source identity MobileLuohanServerFetterContract.cs
+PASS 93 Jianxia2.Shared source identity MobileMapDefinitionConfiguration.cs
+PASS 94 Jianxia2.Shared source identity MobileMedicineProtocol.cs
+PASS 95 Jianxia2.Shared source identity MobileMeihuaRootContract.cs
+PASS 96 Jianxia2.Shared source identity MobileMingjingRootContract.cs
+PASS 97 Jianxia2.Shared source identity MobileNpcHealthDomainProtocol.cs
+PASS 98 Jianxia2.Shared source identity MobileNpcLifecycleDomain.cs
+PASS 99 Jianxia2.Shared source identity MobilePathTimingDiagnostics.cs
+PASS 100 Jianxia2.Shared source identity MobilePlayerRootBatch2Contract.cs
+PASS 101 Jianxia2.Shared source identity MobilePlayerRootExtensionContract.cs
+PASS 102 Jianxia2.Shared source identity MobilePlayerRootWeaponContract.Generated.cs
+PASS 103 Jianxia2.Shared source identity MobilePlayerRootWeaponContract.cs
+PASS 104 Jianxia2.Shared source identity MobilePortalPolicyConfiguration.cs
+PASS 105 Jianxia2.Shared source identity MobileQiongtuRootContract.cs
+PASS 106 Jianxia2.Shared source identity MobileRootMedicineProtocol.cs
+PASS 107 Jianxia2.Shared source identity MobileRootMedicineV2Protocol.cs
+PASS 108 Jianxia2.Shared source identity MobileRootMedicineV3Protocol.cs
+PASS 109 Jianxia2.Shared source identity MobileRootWeaponInventoryCatalog.cs
+PASS 110 Jianxia2.Shared source identity MobileRootWeaponSupplyProtocol.cs
+PASS 111 Jianxia2.Shared source identity MobileSelfSupportProtocol.cs
+PASS 112 Jianxia2.Shared source identity MobileSkillCostDomains.Generated.cs
+PASS 113 Jianxia2.Shared source identity MobileSkillCostDomains.cs
+PASS 114 Jianxia2.Shared source identity MobileSkillRuntimeConfiguration.cs
+PASS 115 Jianxia2.Shared source identity MobileSourcePrimaryFetterContract.cs
+PASS 116 Jianxia2.Shared source identity MobileTaskAccessoriesNpcCatalog.cs
+PASS 117 Jianxia2.Shared source identity MobileTaskCashContract.cs
+PASS 118 Jianxia2.Shared source identity MobileTaskClothingNpcCatalog.cs
+PASS 119 Jianxia2.Shared source identity MobileTaskEquipmentContract.cs
+PASS 120 Jianxia2.Shared source identity MobileTaskFlowContract.cs
+PASS 121 Jianxia2.Shared source identity MobileTumoDemoProtocol.cs
+PASS 122 Jianxia2.Shared source identity MobileTumoWeaponProtocol.cs
+PASS 123 Jianxia2.Shared source identity MobileWeaponSupplyCatalog.cs
+PASS 124 Jianxia2.Shared source identity MobileWeaponSupplyStatus.cs
+PASS 125 Jianxia2.Shared source identity MobileWeituoRootProtocol.cs
+PASS 126 Jianxia2.Shared source identity MobileWenshuRootProtocol.cs
+PASS 127 Jianxia2.Shared source identity MobileWuxiangContract.cs
+PASS 128 Jianxia2.Shared source identity MobileWuxiangObserverProtocol.cs
+PASS 129 Jianxia2.Shared source identity MobileWuxiangState.cs
+PASS 130 Jianxia2.Shared source identity NativeCombatProtocol.cs
+PASS 131 Jianxia2.Shared source identity NavigationMesh.cs
+PASS 132 Jianxia2.Shared source identity NavigationSemantics.cs
+PASS 133 Jianxia2.Shared source identity NewRegisteredRoadNavigation.cs
+PASS 134 Jianxia2.Shared source identity NewSourceRoadNavigation.cs
+PASS 135 Jianxia2.Shared source identity NewSourceSpawnDisplayProjection.cs
+PASS 136 Jianxia2.Shared source identity New_CombinedEquipmentProtocol.cs
+PASS 137 Jianxia2.Shared source identity New_CombinedEquipmentReply.cs
+PASS 138 Jianxia2.Shared source identity New_CombinedEquipmentSource.cs
+PASS 139 Jianxia2.Shared source identity New_CombinedEquipmentTransport.cs
+PASS 140 Jianxia2.Shared source identity New_CombinedRebindLoginProtocol.cs
+PASS 141 Jianxia2.Shared source identity New_CombinedRebindReadProtocol.cs
+PASS 142 Jianxia2.Shared source identity New_CombinedSelectionJoin.cs
+PASS 143 Jianxia2.Shared source identity New_ConfiguredAll31CombatProtocol.cs
+PASS 144 Jianxia2.Shared source identity New_ConfiguredCombatProtocol.cs
+PASS 145 Jianxia2.Shared source identity New_ConfiguredFieldAiProtocol.cs
+PASS 146 Jianxia2.Shared source identity New_ConfiguredFieldPresentationV2.cs
+PASS 147 Jianxia2.Shared source identity New_ConfiguredFieldPresentationV3.cs
+PASS 148 Jianxia2.Shared source identity New_ConfiguredGuide1203Protocol.cs
+PASS 149 Jianxia2.Shared source identity New_ConfiguredGuide1206Protocol.cs
+PASS 150 Jianxia2.Shared source identity New_ConfiguredInventoryReadProtocol.cs
+PASS 151 Jianxia2.Shared source identity New_ConfiguredJsonInput.cs
+PASS 152 Jianxia2.Shared source identity New_ConfiguredKillTaskProtocol.cs
+PASS 153 Jianxia2.Shared source identity New_ConfiguredKillTaskTransport.cs
+PASS 154 Jianxia2.Shared source identity New_ConfiguredManualLevelProtocol.cs
+PASS 155 Jianxia2.Shared source identity New_ConfiguredMapOwnedPlayerHealthProtocol.cs
+PASS 156 Jianxia2.Shared source identity New_ConfiguredMapScopedFieldPresentation.cs
+PASS 157 Jianxia2.Shared source identity New_ConfiguredMapSourceContracts.cs
+PASS 158 Jianxia2.Shared source identity New_ConfiguredMotionLifecycleProtocol.cs
+PASS 159 Jianxia2.Shared source identity New_ConfiguredNpcReadProtocol.cs
+PASS 160 Jianxia2.Shared source identity New_ConfiguredNpcSourceCatalog.cs
+PASS 161 Jianxia2.Shared source identity New_ConfiguredOrdinaryMotionTransport.cs
+PASS 162 Jianxia2.Shared source identity New_ConfiguredOrdinaryPlayerLifeProtocol.cs
+PASS 163 Jianxia2.Shared source identity New_ConfiguredOrdinaryPoseProtocol.cs
+PASS 164 Jianxia2.Shared source identity New_ConfiguredOrdinaryReactionProtocol.cs
+PASS 165 Jianxia2.Shared source identity New_ConfiguredOrdinaryWarningProtocol.cs
+PASS 166 Jianxia2.Shared source identity New_ConfiguredPlayerHealthProtocol.cs
+PASS 167 Jianxia2.Shared source identity New_ConfiguredPointRoadPresentationMotion.cs
+PASS 168 Jianxia2.Shared source identity New_ConfiguredPopulationContract.cs
+PASS 169 Jianxia2.Shared source identity New_ConfiguredPreparedStrikeProtocol.cs
+PASS 170 Jianxia2.Shared source identity New_ConfiguredPreparedStrikeRouteProtocol.cs
+PASS 171 Jianxia2.Shared source identity New_ConfiguredQuest1201Protocol.cs
+PASS 172 Jianxia2.Shared source identity New_ConfiguredRoadProfileRegistry.cs
+PASS 173 Jianxia2.Shared source identity New_ConfiguredTalkFamilyProtocol.cs
+PASS 174 Jianxia2.Shared source identity New_ConfiguredWorldAssetBudget.cs
+PASS 175 Jianxia2.Shared source identity New_ConfiguredWorldContract.cs
+PASS 176 Jianxia2.Shared source identity New_ConfiguredWorldEntryProtocol.cs
+PASS 177 Jianxia2.Shared source identity New_ConfiguredWorldIdentityGate.cs
+PASS 178 Jianxia2.Shared source identity New_ConfiguredWorldNavigationPolicy.cs
+PASS 179 Jianxia2.Shared source identity New_ConfiguredWorldNavigationUse.cs
+PASS 180 Jianxia2.Shared source identity New_ConfiguredWorldRoadBundleContract.cs
+PASS 181 Jianxia2.Shared source identity New_ConfiguredWorldRoadNavigationAdapter.cs
+PASS 182 Jianxia2.Shared source identity New_ConfiguredWorldStopProtocol.cs
+PASS 183 Jianxia2.Shared source identity New_FieldWindupFeedback.cs
+PASS 184 Jianxia2.Shared source identity New_FieldWindupPresentation.cs
+PASS 185 Jianxia2.Shared source identity New_GenericTalk1204BindingInput.cs
+PASS 186 Jianxia2.Shared source identity New_GenericTalk1204Protocol.cs
+PASS 187 Jianxia2.Shared source identity New_GsPrerequisiteReadProtocol.cs
+PASS 188 Jianxia2.Shared source identity New_GsReadTransport.cs
+PASS 189 Jianxia2.Shared source identity New_Guide1206BindingInput.cs
+PASS 190 Jianxia2.Shared source identity New_GuideSixBindingInput.cs
+PASS 191 Jianxia2.Shared source identity New_KillTaskBindingInput.cs
+PASS 192 Jianxia2.Shared source identity New_MapBundleIdentityContract.cs
+PASS 193 Jianxia2.Shared source identity New_MobileMapDefinition.cs
+PASS 194 Jianxia2.Shared source identity New_MobileOrdinaryDefinitions.cs
+PASS 195 Jianxia2.Shared source identity New_MobilePanelSelection.cs
+PASS 196 Jianxia2.Shared source identity New_MultiPartEquipmentProtocol.cs
+PASS 197 Jianxia2.Shared source identity New_MultiPartEquipmentReply.cs
+PASS 198 Jianxia2.Shared source identity New_MultiPartEquipmentTransport.cs
+PASS 199 Jianxia2.Shared source identity New_MultiPartSelectionJoin.cs
+PASS 200 Jianxia2.Shared source identity New_NpcQuestStatusProtocol.cs
+PASS 201 Jianxia2.Shared source identity New_OrdinaryCharacterDirectoryContract.cs
+PASS 202 Jianxia2.Shared source identity New_OrdinaryCharacterDirectoryLaunch.cs
+PASS 203 Jianxia2.Shared source identity New_OrdinaryCharacterLobbyProtocol.cs
+PASS 204 Jianxia2.Shared source identity New_RebindGuideProtocol.cs
+PASS 205 Jianxia2.Shared source identity New_RebindLevelProtocol.cs
+PASS 206 Jianxia2.Shared source identity New_RebindMovementProtocol.cs
+PASS 207 Jianxia2.Shared source identity New_RebindNpcCandidates.cs
+PASS 208 Jianxia2.Shared source identity New_RebindNpcRoles.cs
+PASS 209 Jianxia2.Shared source identity New_RebindTaskChannelOpen.cs
+PASS 210 Jianxia2.Shared source identity New_RebindTaskMapJoin.cs
+PASS 211 Jianxia2.Shared source identity New_RebindTaskSessionIntent.cs
+PASS 212 Jianxia2.Shared source identity New_RebindUnifiedJoin.cs
+PASS 213 Jianxia2.Shared source identity New_RecordedQuestLogProtocol.cs
+PASS 214 Jianxia2.Shared source identity New_ReviewedGuideTaskPolicy.cs
+PASS 215 Jianxia2.Shared source identity New_TalkFamilyBindingInput.cs
+PASS 216 Jianxia2.Shared source identity New_TalkKillConditionSource.cs
+PASS 217 Jianxia2.Shared source identity New_TrainingEquipmentProtocol.cs
+PASS 218 Jianxia2.Shared source identity NoviceHuntingProtocol.cs
+PASS 219 Jianxia2.Shared source identity OrdinaryCombatProtocol.cs
+PASS 220 Jianxia2.Shared source identity OrdinaryCraftingProtocol.cs
+PASS 221 Jianxia2.Shared source identity OrdinaryGrowthProtocol.cs
+PASS 222 Jianxia2.Shared source identity OrdinaryStorageNpcIdentity.cs
+PASS 223 Jianxia2.Shared source identity OrdinaryStorageProtocol.cs
+PASS 224 Jianxia2.Shared source identity OriginalFragmentReceiver.cs
+PASS 225 Jianxia2.Shared source identity PasswordCredentials.cs
+PASS 226 Jianxia2.Shared source identity PathMovementCodec.cs
+PASS 227 Jianxia2.Shared source identity PathMovementProtocol.cs
+PASS 228 Jianxia2.Shared source identity PathMovementSessionFence.cs
+PASS 229 Jianxia2.Shared source identity PlayerGrowthProtocol.cs
+PASS 230 Jianxia2.Shared source identity PlayerSkillCatalog.Generated.cs
+PASS 231 Jianxia2.Shared source identity PlayerSkillCatalog.cs
+PASS 232 Jianxia2.Shared source identity ProgressionProtocol.cs
+PASS 233 Jianxia2.Shared source identity Protocol.cs
+PASS 234 Jianxia2.Shared source identity Quest283Protocol.cs
+PASS 235 Jianxia2.Shared source identity Quest283StoryBridge.cs
+PASS 236 Jianxia2.Shared source identity RegisteredSkillTargets.cs
+PASS 237 Jianxia2.Shared source identity RuntimeConfigurationProtocol.cs
+PASS 238 Jianxia2.Shared source identity SocialProtocol.cs
+PASS 239 Jianxia2.Shared source identity SourceFixedTaskAdapterContract.cs
+PASS 240 Jianxia2.Shared source identity SourceItemGrantContract.cs
+PASS 241 Jianxia2.Shared source identity SourceItemLocationContract.cs
+PASS 242 Jianxia2.Shared source identity SourceNativeSpawnDescriptor.cs
+PASS 243 Jianxia2.Shared source identity SourceNativeSpawnValidation.cs
+PASS 244 Jianxia2.Shared source identity SourceNpcDefenseInitialWrites.cs
+PASS 245 Jianxia2.Shared source identity SourceRecoveryRawDelta.cs
+PASS 246 Jianxia2.Shared source identity SourceRoadRegistry.cs
+PASS 247 Jianxia2.Shared source identity SkillConfigurationCoverage.cs
+PASS 248 Jianxia2.Shared source identity SkillConfigurationParameters.cs
+PASS 249 Jianxia2.Shared source identity SkillConfigurationRelations.cs
+PASS 250 Jianxia2.Shared source identity SourceStateDeadline.cs
+PASS 251 Jianxia2.Shared source identity SourceTargetDefense.cs
+PASS 252 Jianxia2.Shared source identity SourceDynamicPresentationCatalog.cs
+PASS 253 Jianxia2.Shared source identity SourceFixedOriginVisualCatalog.cs
+PASS 254 Jianxia2.Shared source identity SourceNpcPresentationConfiguration.cs
+PASS 255 Jianxia2.Shared source identity SourceVisualCatalog.cs
+PASS 256 Jianxia2.Shared source identity SourceBoundTemplate.cs
+PASS 257 Jianxia2.Shared source identity SourceFixedRosterV1.cs
+PASS 258 Jianxia2.Shared source identity SourceFixedShopPreviewWire.cs
+PASS 259 Jianxia2.Shared source identity SourceFixedTemplate.cs
+PASS 260 Jianxia2.Shared source identity SourceFixedTextPreviewWire.cs
+PASS 261 Jianxia2.Shared source identity SourceMovementDiagnostics.cs
+PASS 262 Jianxia2.Shared source identity SourceOwnerMotionClient.cs
+PASS 263 Jianxia2.Shared source identity SourceOwnerMotionContract.cs
+PASS 264 Jianxia2.Shared source identity SourceOwnerMotionLedger.cs
+PASS 265 Jianxia2.Shared source identity SourceSingleMapDisplayProfile.cs
+PASS 266 Jianxia2.Shared source identity SourceSingleMapPlayerContract.cs
+PASS 267 Jianxia2.Shared source identity SourceTypedFixedPlan.cs
+PASS 268 Jianxia2.Shared source identity SourceWorldPlan.cs
+PASS 269 Jianxia2.Shared source identity SourceWorldWire.cs
+PASS 270 Jianxia2.Shared source identity StarterStoryProtocol.cs
+PASS 271 Jianxia2.Shared source identity StarterTrainingProtocol.cs
+PASS 272 Jianxia2.Shared source identity TaskJournalProtocol.cs
+PASS 273 Jianxia2.Shared source identity TaskValueNotificationProtocol.cs
+PASS 274 Jianxia2.Shared source identity TrainingProtocol.cs
+PASS 275 Jianxia2.Shared source identity WantedCombatProtocol.cs
+PASS 276 Jianxia2.Shared source identity WantedLifecycleProtocol.cs
+PASS 277 Jianxia2.Shared source identity WantedProtocol.cs
+PASS 278 Jianxia2.Shared source identity WantedRecoveryProtocol.cs
+PASS 279 Jianxia2.Shared source identity WantedTurnInProtocol.cs
+PASS 280 Jianxia2.Shared source identity WantedWarrantProtocol.cs
+PASS 281 Jianxia2.Shared source identity New_ConfiguredObservedPreparedStrikeProtocol.cs
+PASS 282 Jianxia2.Shared source identity New_ConfiguredObservedPreparedStrikeRouteProtocol.cs
+PASS 283 Jianxia2.Shared generated source identity Jianxia2.Shared.GlobalUsings.g.cs
+PASS 284 Jianxia2.Shared generated source identity Jianxia2.Shared.AssemblyInfo.cs
+PASS 285 Jianxia2.Shared generated source identity .NETCoreApp,Version=v8.0.AssemblyAttributes.cs
+PASS 286 all eleven exact logical resource names, no extra
+PASS 287 embedded resource bytes Jianxia2.ConfiguredOrdinarySpawns
+PASS 288 embedded resource bytes MobileSkillRuntime.ExecutionTemplates
+PASS 289 embedded resource bytes CombatTestEquipment.VisualAliases
+PASS 290 embedded resource bytes Jianxia2.EnduranceCampLayout.v2
+PASS 291 embedded resource bytes Jianxia2.SourceTargetHealth.v2
+PASS 292 embedded resource bytes Jianxia2.SourceTargetDefense.v2
+PASS 293 embedded resource bytes CombatTestEquipment.DisplayFallbacks
+PASS 294 embedded resource bytes MobilePortalPolicy.Legacy25To8
+PASS 295 embedded resource bytes MobileMapPolicy.ExistingBundles
+PASS 296 embedded resource bytes Jianxia2.MobileTaskClothingNpc
+PASS 297 embedded resource bytes Jianxia2.MobileTaskAccessoriesNpc
+PASS 298 official linked content bytes
+PASS 299 current All31 WindupFeedback metadata present
+PASS 300 current World metadata NewConfiguredWorldJoinRequest.WindupFeedbackMode
+PASS 301 current World metadata NewConfiguredWorldJoinRequest.WindupPresentationMode
+PASS 302 current World metadata NewConfiguredWorldJoinResult.WindupFeedbackMode
+PASS 303 current World metadata NewConfiguredWorldJoinResult.WindupPresentationMode
+PASS 304 formal v1 prepared contract included
+PASS 305 candidate distinct v2 mode present
+PASS 306 candidate v2 request63073
+PASS 307 candidate v2 reply63074
+PASS 308 NewConfiguredWorldJoinRequest v2 string field present
+PASS 309 NewConfiguredWorldJoinRequest v2 field explicit null omission metadata
+PASS 310 NewConfiguredWorldJoinRequest actual null field omitted from wire
+PASS 311 NewConfiguredWorldJoinRequest actual explicit v2 field roundtrip serialization
+PASS 312 NewConfiguredWorldJoinResult v2 string field present
+PASS 313 NewConfiguredWorldJoinResult v2 field explicit null omission metadata
+PASS 314 NewConfiguredWorldJoinResult actual null field omitted from wire
+PASS 315 NewConfiguredWorldJoinResult actual explicit v2 field roundtrip serialization
+PASS 315 candidate Shared PE/PDB/source/resource checks; no NPC data parsing, Host or gameplay
+PASS candidate Shared source/resource/SDK/wrapper pins 300

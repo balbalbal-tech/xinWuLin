@@ -1,0 +1,7 @@
+# Historical Contract input transition
+
+Shared3 replaces formal shared/New_ConfiguredWorldContract.cs from f236f3bf38dfed0c96fce4644218fe21e526e3d6e87f7dc373d7fcaf208cedc9 to8927df14156dfe9eff63356c06796733a64bf1f555bb43021c2b010a629b79e8. The exact prior bytes already remain at tests/CurrentSharedIdentity/source-snapshot/shared/New_ConfiguredWorldContract.cs with original source-snapshot-manifest.json provenance. No old snapshot, pin or result is rewritten.
+
+CurrentShared303, ObservedShared315 and CLI/Lobby37 historical input manifests pin the old formal baseline. After apply that one historical path is not the current formal byte sequence.315 actually compiled the replacement candidate892 as one replacement plus two added sources; its fixed PE/PDB and compiled source identity do not change. The old official264-source SDK evaluation is historical, not a claim that the new formal source set still has264 files. These are frozen completed targets, not authorization to rerun them.
+
+Shared315 proves candidate identity and actual JSON serialization/null omission, not Host roundtrip. Owner247/Route101/Boundary18/Retirement52 retain their own historical inline-protocol/Shared/legacy dependencies and boundaries. Neither whitelist claims a fresh-machine runnable closure or full current Host. CurrentChase54 is a separate test-only publication and is not folded into old Host49 coverage. No binaries, private character roots or runtime caches are publication inputs.

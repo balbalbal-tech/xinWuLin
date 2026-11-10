@@ -1,0 +1,220 @@
+{
+  "status": "explicit whitelist proposal only; no Git writes",
+  "production_count": 3,
+  "evidence_count": 28,
+  "paths_count_excluding_this_manifest": 31,
+  "production": [
+    {
+      "source": "tests/ObservedPreparedHostDesign/initial-candidates/New_ConfiguredWorldContract.cs",
+      "destination": "shared/New_ConfiguredWorldContract.cs",
+      "before_sha256": "f236f3bf38dfed0c96fce4644218fe21e526e3d6e87f7dc373d7fcaf208cedc9",
+      "after_sha256": "8927df14156dfe9eff63356c06796733a64bf1f555bb43021c2b010a629b79e8",
+      "operation": "replace_exact_base"
+    },
+    {
+      "source": "tests/ObservedPreparedHostDesign/initial-candidates/New_ConfiguredObservedPreparedStrikeRouteProtocol.cs",
+      "destination": "shared/New_ConfiguredObservedPreparedStrikeRouteProtocol.cs",
+      "before_sha256": null,
+      "after_sha256": "1509e8a028c3982e0ccce56d0d3e3f25dc5a59e0156bbc2b94e42624673d1133",
+      "operation": "add_exact_absent"
+    },
+    {
+      "source": "tests/ObservedPreparedStrikeOwner/Candidates/New_ConfiguredObservedPreparedStrikeProtocol.cs",
+      "destination": "shared/New_ConfiguredObservedPreparedStrikeProtocol.cs",
+      "before_sha256": null,
+      "after_sha256": "7d74b7f5896d92505d1563192a9f678e36b82e94e87023d3ee49473fed7bf8c2",
+      "operation": "add_exact_absent"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "tests/ObservedPreparedHostDesign/initial-candidates/New_ConfiguredObservedPreparedStrikeRouteProtocol.cs",
+      "bytes": 3660,
+      "sha256": "1509e8a028c3982e0ccce56d0d3e3f25dc5a59e0156bbc2b94e42624673d1133"
+    },
+    {
+      "path": "tests/ObservedPreparedHostDesign/initial-candidates/New_ConfiguredWorldContract.cs",
+      "bytes": 10023,
+      "sha256": "8927df14156dfe9eff63356c06796733a64bf1f555bb43021c2b010a629b79e8"
+    },
+    {
+      "path": "tests/ObservedPreparedSharedIdentity/Build/Jianxia2.Shared.csproj",
+      "bytes": 36512,
+      "sha256": "694c95d4804300bd8a84903431867466c7d84657d57af88b5c463e732ca0f5fe"
+    },
+    {
+      "path": "tests/ObservedPreparedSharedIdentity/NuGet.Config",
+      "bytes": 74,
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "tests/ObservedPreparedSharedIdentity/PLAN.md",
+      "bytes": 1416,
+      "sha256": "0104bcdc971fd264acca09eddf48a2961b59b34e005a8f0cf9e603fa3f79e87c"
+    },
+    {
+      "path": "tests/ObservedPreparedSharedIdentity/RESULT.md",
+      "bytes": 1673,
+      "sha256": "d668da133a03bbfce8752a8fdcb6bad14d80be05ccfd534ccce56f35a25f9fb0"
+    },
+    {
+      "path": "tests/ObservedPreparedSharedIdentity/Verifier/Program.cs",
+      "bytes": 8505,
+      "sha256": "7b2fbbf2e299b90d87c06f714f8d4cb8d1fccb1104020d8cdc9b70cf124077cd"
+    },
+    {
+      "path": "tests/ObservedPreparedSharedIdentity/Verifier/Verifier.csproj",
+      "bytes": 376,
+      "sha256": "dab55207a353f2fe0fd24f437d9e80a409012e61f6f15f17086b63d59e561b72"
+    },
+    {
+      "path": "tests/ObservedPreparedSharedIdentity/closure.json",
+      "bytes": 32359,
+      "sha256": "7a8408d46bd33134ba06c48b49e02f9099041e8f0af2158b666966342f9a88c3"
+    },
+    {
+      "path": "tests/ObservedPreparedSharedIdentity/final-review-manifest.json",
+      "bytes": 2655,
+      "sha256": "3e58616869dadeb6689fb821802c76b67672f4a9cb2c949c231c5507225ca687"
+    },
+    {
+      "path": "tests/ObservedPreparedSharedIdentity/first.disk.json",
+      "bytes": 1042,
+      "sha256": "a55494ae13f064c7328cefa12d37483473c7a6e8100ad0243feed568a0b050c6"
+    },
+    {
+      "path": "tests/ObservedPreparedSharedIdentity/first.log",
+      "bytes": 23326,
+      "sha256": "3bd79e6aa923509c9c227def1512416ba998ba152ae791be59e1147a0b2d78dd"
+    },
+    {
+      "path": "tests/ObservedPreparedSharedIdentity/first.log.result.json",
+      "bytes": 279,
+      "sha256": "6c6b9f1d468deeace1c14f6ed1bacfc89eacdeb0a6d74e4b234a95eb7dad853d"
+    },
+    {
+      "path": "tests/ObservedPreparedSharedIdentity/first.started",
+      "bytes": 593,
+      "sha256": "af0bd56dc60d4d1d83d33f31c0ee6c4a3db88d7eb7c83b78422b3cb38835d859"
+    },
+    {
+      "path": "tests/ObservedPreparedSharedIdentity/identity-receipt.json",
+      "bytes": 51477,
+      "sha256": "a1d7058960db23039d9816cfff5a72a0b001a51ca5114552f080eb38fd6e95e2"
+    },
+    {
+      "path": "tests/ObservedPreparedSharedIdentity/input-pins.json",
+      "bytes": 52647,
+      "sha256": "cc8f27f8ceca6c20cf7684615bea4b3213b922b8741b5b81c134ad821c02ef88"
+    },
+    {
+      "path": "tests/ObservedPreparedSharedIdentity/isolated-sdk-items.json",
+      "bytes": 337883,
+      "sha256": "8dfd1cb4138a893b07a26ea9393fc8eb434619f043c84bc5266a8673e7da7bff"
+    },
+    {
+      "path": "tests/ObservedPreparedSharedIdentity/official-sdk-items.json",
+      "bytes": 268856,
+      "sha256": "8e5e4aaee24f628508cb8f50829a25e193ea1408df4034caee3f98a70be83513"
+    },
+    {
+      "path": "tests/ObservedPreparedSharedIdentity/owner_run.py",
+      "bytes": 3669,
+      "sha256": "05347f85ff7b953a3a61e4c1ac83b44d023672bceaeb067740fc31fcbf7bbaff"
+    },
+    {
+      "path": "tests/ObservedPreparedSharedIdentity/pre-null-wire-verifier.cs.txt",
+      "bytes": 7766,
+      "sha256": "e697d09c986e772c7250e470e89795533e0baa9c7da716fbe8ccd4e706b45f00"
+    },
+    {
+      "path": "tests/ObservedPreparedSharedIdentity/pre-review-sdk-checker.py.txt",
+      "bytes": 2017,
+      "sha256": "86a8726a953653086e3fcd4be2886b1bbbd297bfe3b16b9783e55649bab0d155"
+    },
+    {
+      "path": "tests/ObservedPreparedSharedIdentity/preserved-all-files-sha256.json",
+      "bytes": 44980,
+      "sha256": "baf5ce8d5258c006d4fa1beb4c45363905545c1ac40b78ad0633bf0ed7c64b23"
+    },
+    {
+      "path": "tests/ObservedPreparedSharedIdentity/run.sh",
+      "bytes": 2865,
+      "sha256": "7e603029efd216f4a54025c15e7dd3f1f8df7288f687700bf9f34e8c4cf9f895"
+    },
+    {
+      "path": "tests/ObservedPreparedSharedIdentity/source-pins.json",
+      "bytes": 48547,
+      "sha256": "9ff97babd846928ac4a542ad7c324dd5d63b9390864bda632bed4e5dd7280827"
+    },
+    {
+      "path": "tests/ObservedPreparedSharedIdentity/source-snapshot-manifest.json",
+      "bytes": 75101,
+      "sha256": "0886389de39af1239c861db9564ad39ba849ad8c0066263bf42bb5bb178b7900"
+    },
+    {
+      "path": "tests/ObservedPreparedSharedIdentity/verify_inputs.py",
+      "bytes": 288,
+      "sha256": "3a200e6a4e4a089c7773a690a03284ddb88981dbcb0a05903858060312a55251"
+    },
+    {
+      "path": "tests/ObservedPreparedSharedIdentity/verify_sdk_items.py",
+      "bytes": 2931,
+      "sha256": "815ecc53092d0b886850bda615a1d087fe00a3d551ea41bd6b74f787f871d86f"
+    },
+    {
+      "path": "tests/ObservedPreparedStrikeOwner/Candidates/New_ConfiguredObservedPreparedStrikeProtocol.cs",
+      "bytes": 4664,
+      "sha256": "7d74b7f5896d92505d1563192a9f678e36b82e94e87023d3ee49473fed7bf8c2"
+    }
+  ],
+  "boundary": "315 full candidate source/resource identity and JSON serialization, not Host behavior",
+  "excluded": [
+    "currentChase failed target",
+    "Host5 production/candidates other than three Shared contract sources",
+    "Client8 production/candidates",
+    "binaries/private roots/caches/saves"
+  ],
+  "evidence_history": "All selected suite pre-review revisions retained as unrun history, no runtime failures found in these four historical owner suites or Shared315. Earlier Watch/Final API failures already in separately published API7 evidence, not duplicated.",
+  "publication_control_paths": [
+    "tests/ObservedPreparedStage2Publication/shared3-whitelist.json",
+    "tests/ObservedPreparedStage2Publication/HISTORICAL-INPUT-PROVENANCE.md"
+  ],
+  "publication_paths": [
+    "shared/New_ConfiguredWorldContract.cs",
+    "shared/New_ConfiguredObservedPreparedStrikeRouteProtocol.cs",
+    "shared/New_ConfiguredObservedPreparedStrikeProtocol.cs",
+    "tests/ObservedPreparedHostDesign/initial-candidates/New_ConfiguredObservedPreparedStrikeRouteProtocol.cs",
+    "tests/ObservedPreparedHostDesign/initial-candidates/New_ConfiguredWorldContract.cs",
+    "tests/ObservedPreparedSharedIdentity/Build/Jianxia2.Shared.csproj",
+    "tests/ObservedPreparedSharedIdentity/NuGet.Config",
+    "tests/ObservedPreparedSharedIdentity/PLAN.md",
+    "tests/ObservedPreparedSharedIdentity/RESULT.md",
+    "tests/ObservedPreparedSharedIdentity/Verifier/Program.cs",
+    "tests/ObservedPreparedSharedIdentity/Verifier/Verifier.csproj",
+    "tests/ObservedPreparedSharedIdentity/closure.json",
+    "tests/ObservedPreparedSharedIdentity/final-review-manifest.json",
+    "tests/ObservedPreparedSharedIdentity/first.disk.json",
+    "tests/ObservedPreparedSharedIdentity/first.log",
+    "tests/ObservedPreparedSharedIdentity/first.log.result.json",
+    "tests/ObservedPreparedSharedIdentity/first.started",
+    "tests/ObservedPreparedSharedIdentity/identity-receipt.json",
+    "tests/ObservedPreparedSharedIdentity/input-pins.json",
+    "tests/ObservedPreparedSharedIdentity/isolated-sdk-items.json",
+    "tests/ObservedPreparedSharedIdentity/official-sdk-items.json",
+    "tests/ObservedPreparedSharedIdentity/owner_run.py",
+    "tests/ObservedPreparedSharedIdentity/pre-null-wire-verifier.cs.txt",
+    "tests/ObservedPreparedSharedIdentity/pre-review-sdk-checker.py.txt",
+    "tests/ObservedPreparedSharedIdentity/preserved-all-files-sha256.json",
+    "tests/ObservedPreparedSharedIdentity/run.sh",
+    "tests/ObservedPreparedSharedIdentity/source-pins.json",
+    "tests/ObservedPreparedSharedIdentity/source-snapshot-manifest.json",
+    "tests/ObservedPreparedSharedIdentity/verify_inputs.py",
+    "tests/ObservedPreparedSharedIdentity/verify_sdk_items.py",
+    "tests/ObservedPreparedStrikeOwner/Candidates/New_ConfiguredObservedPreparedStrikeProtocol.cs",
+    "tests/ObservedPreparedStage2Publication/shared3-whitelist.json",
+    "tests/ObservedPreparedStage2Publication/HISTORICAL-INPUT-PROVENANCE.md"
+  ],
+  "total_publication_paths_including_manifest": 33,
+  "self_hash_note": "Manifest self path counted; its exact hash is recorded separately in private PACKAGING-RECEIPT.json, not recursively embedded."
+}
