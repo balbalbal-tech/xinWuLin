@@ -1,0 +1,22 @@
+public enum ItemClass
+{
+	None = 0,
+	Equipment = 1,
+	Normal1 = 2,
+	Normal2 = 3,
+	Function = 4,
+	StarJade = 5,
+	JueYao = 6,
+	HandBook = 7,
+	ShenXing = 8,
+	Title = 9,
+	LifeSkill = 10,
+	LingShi = 11,
+	Unidentified = 12,
+	Other = 90,
+	Special = 91,
+	Score = 92,
+	Test = 93,
+	Waste = 94,
+	Count = 95
+}

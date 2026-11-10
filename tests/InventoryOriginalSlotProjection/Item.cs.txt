@@ -1,0 +1,889 @@
+using System;
+using System.Collections.Generic;
+using CodeShare;
+using UnityEngine;
+
+public class Item : UIItemData
+{
+	public enum SOURCE_TYPE
+	{
+		TYPE_STAR = 1,
+		TYPE_STAR_END = 18,
+		TYPE_GEM = 19,
+		TYPE_GEM_END = 24,
+		TYPE_SOUL = 25
+	}
+
+	public class ItemActiveAttr
+	{
+		public SOURCE_TYPE sourceType;
+
+		public byte attrid;
+
+		public byte calType;
+
+		public uint attrvalue;
+	}
+
+	public enum INPUT_TYPE
+	{
+		NORMAL,
+		CANPUTIN,
+		CANTPUTIN
+	}
+
+	private ItemEquipAttr m_pEquipAttr;
+
+	private ItemEquipPrototype m_pEquipProto;
+
+	private ItemArmorPrototype m_pArmorProto;
+
+	private ItemPrototype m_pItemProto;
+
+	private inst_item_prop m_itemProp;
+
+	private ItemSlotType m_itemSlotType;
+
+	private uint m_itemSlot;
+
+	public static uint m_mapItemID;
+
+	public byte m_starLevel;
+
+	public byte m_strengthenLevel;
+
+	public byte m_currStarActiveLevel;
+
+	public uint[] m_gemId = new uint[6];
+
+	public uint[] m_strengthAttr = new uint[3];
+
+	public uint m_color;
+
+	public byte m_addgemslot;
+
+	public byte m_soulType;
+
+	public uint m_ItemExp;
+
+	public uint m_durable;
+
+	public uint m_crackTimes;
+
+	public uint m_quenchLeft;
+
+	public int m_factor;
+
+	public string m_maker;
+
+	public INPUT_TYPE canPutIn;
+
+	public bool isFakeItem;
+
+	public string ItemName { get; private set; }
+
+	public string ItemDesc { get; private set; }
+
+	public bool IsBagua()
+	{
+		return IsBaGuaEquip(m_pItemProto);
+	}
+
+	public bool CanUse()
+	{
+		return CanUse(m_pItemProto);
+	}
+
+	public bool CanShortcutUse()
+	{
+		return GetItemProto().itemFlags.isShortcutUse;
+	}
+
+	public uint GetItemGuid()
+	{
+		return m_itemProp.itemGuid;
+	}
+
+	public uint GetItemTypeID()
+	{
+		return m_itemProp.itemTypeID;
+	}
+
+	public uint GetItemCount()
+	{
+		return m_itemProp.itemCount;
+	}
+
+	public uint GetItemAmount()
+	{
+		return m_itemProp.itemCount;
+	}
+
+	public ItemEquipAttr GetEquipAttr()
+	{
+		return m_pEquipAttr;
+	}
+
+	public ItemEquipPrototype GetEquipProto()
+	{
+		return m_pEquipProto;
+	}
+
+	public ItemArmorPrototype GetArmorProto()
+	{
+		return m_pArmorProto;
+	}
+
+	public ItemPrototype GetItemProto()
+	{
+		return m_pItemProto;
+	}
+
+	public inst_item_prop GetItemProp()
+	{
+		return m_itemProp;
+	}
+
+	public bool IsItemBinding()
+	{
+		return m_itemProp.itemOwner != 0;
+	}
+
+	public bool IsItemCanSell()
+	{
+		if (!m_pItemProto.itemFlags.canSell)
+		{
+			return Utils.BIT_ISSET(m_itemProp.itemStatus, 12);
+		}
+		return true;
+	}
+
+	public bool IsItemTransaction()
+	{
+		if (!m_pItemProto.itemFlags.isTransaction)
+		{
+			return Utils.BIT_ISSET(m_itemProp.itemStatus, 25);
+		}
+		return true;
+	}
+
+	public ItemSlotType GetItemSlotType()
+	{
+		return m_itemSlotType;
+	}
+
+	public uint GetItemSlot()
+	{
+		return m_itemSlot;
+	}
+
+	public string GetName()
+	{
+		return ItemName;
+	}
+
+	public uint[] GetGemId()
+	{
+		return m_gemId;
+	}
+
+	public uint GetItemClass()
+	{
+		return m_pItemProto.itemClass;
+	}
+
+	public uint GetSubClass()
+	{
+		return m_pItemProto.itemSubClass;
+	}
+
+	public uint Get3rdClass()
+	{
+		return m_pItemProto.item3rdClass;
+	}
+
+	public uint GetOverlap()
+	{
+		return m_itemProp.itemCount;
+	}
+
+	public long GetExpireTime()
+	{
+		return m_itemProp.itemExpireTime;
+	}
+
+	public bool IsExpired()
+	{
+		if (m_itemProp.itemExpireTime > 0)
+		{
+			return m_itemProp.itemExpireTime < AppTime.Instance.RealServerTime;
+		}
+		return false;
+	}
+
+	public uint GetIconId()
+	{
+		return m_pItemProto.itemIconId;
+	}
+
+	public uint GetEquipPartsEffectId()
+	{
+		if (m_pEquipProto != null)
+		{
+			return m_pEquipProto.partsEffect;
+		}
+		return 0u;
+	}
+
+	public uint GetItemOwner()
+	{
+		return m_itemProp.itemOwner;
+	}
+
+	public uint GetRequireLevel()
+	{
+		return m_pItemProto.itemReqLevel;
+	}
+
+	public uint GetHeroTypeLimit()
+	{
+		return m_pItemProto.itemReqCareer;
+	}
+
+	public uint GetSellPrice()
+	{
+		return m_pItemProto.itemSellPrice;
+	}
+
+	public uint GetItemLevel()
+	{
+		return m_pItemProto.itemLevel;
+	}
+
+	public bool IsItemConsumable()
+	{
+		return m_pItemProto.itemConsumable != 0;
+	}
+
+	public uint GetItemConsumableCount()
+	{
+		if (m_pItemProto.itemConsumable <= m_itemProp.itemConsumableUseCount)
+		{
+			return 0u;
+		}
+		return m_pItemProto.itemConsumable - m_itemProp.itemConsumableUseCount;
+	}
+
+	public static ItemEquipAttachType GetItemAttachType(ItemPrototype proto)
+	{
+		ItemColumnPrototype entry = DBMgr.Instance.tblItemColumnPrototype.GetEntry(proto.itemClass * 100000 + proto.itemSubClass * 1000 + proto.item3rdClass);
+		if (entry == null)
+		{
+			entry = DBMgr.Instance.tblItemColumnPrototype.GetEntry(proto.itemClass * 100000 + proto.itemSubClass * 1000);
+		}
+		if (entry == null)
+		{
+			entry = DBMgr.Instance.tblItemColumnPrototype.GetEntry(proto.itemClass * 100000);
+		}
+		return (ItemEquipAttachType)(entry?.attachtype ?? 0);
+	}
+
+	public uint GetRegenerateType()
+	{
+		if (m_pEquipProto == null)
+		{
+			return 0u;
+		}
+		GetSubClass();
+		return 3u;
+	}
+
+	public void SetItemSlot(ItemSlotType type, uint slot)
+	{
+		m_itemSlotType = type;
+		m_itemSlot = slot;
+	}
+
+	public void SetItemCount(uint itemCount)
+	{
+		m_itemProp.itemCount = itemCount;
+	}
+
+	public bool Fake(ItemPrototype pItemProto, inst_item_prop itemProp)
+	{
+		return Load(pItemProto, itemProp);
+	}
+
+	public bool Load(ItemPrototype pItemProto, inst_item_prop itemProp)
+	{
+		if (itemProp.itemTypeID == 0)
+		{
+			return false;
+		}
+		if (pItemProto == null)
+		{
+			pItemProto = DBMgr.Instance.tblItemPrototype.GetEntry(itemProp.itemTypeID);
+			if (pItemProto == null)
+			{
+				return false;
+			}
+		}
+		if (pItemProto.itemTypeID != itemProp.itemTypeID)
+		{
+			return false;
+		}
+		m_pItemProto = pItemProto;
+		m_itemProp = itemProp;
+		ApplyItemXXXPrototype();
+		ResetItemQualityAndStar();
+		return true;
+	}
+
+	private void ApplyItemXXXPrototype()
+	{
+		ItemName = TextMgr.GetItemName(m_pItemProto.itemTypeID);
+		ItemDesc = TextMgr.GetItemDesc(m_pItemProto.itemTypeID);
+		m_pEquipProto = DBMgr.Instance.tblItemEquipPrototype.GetEntry(m_pItemProto.itemTypeID);
+		m_pArmorProto = DBMgr.Instance.tblItemArmorPrototype.GetEntry(m_pItemProto.itemTypeID);
+		m_pEquipAttr = DBMgr.Instance.tblItemEquipAttr.GetEntry(m_pItemProto.itemTypeID);
+	}
+
+	public bool IsEquipment()
+	{
+		return IsItemEquipment(m_pItemProto);
+	}
+
+	public bool IsArmor()
+	{
+		return IsItemArmor(m_pItemProto);
+	}
+
+	public bool IsRing()
+	{
+		return IsItemRing(m_pItemProto);
+	}
+
+	public bool IsGuMu()
+	{
+		return IsItemGuMu(m_pItemProto);
+	}
+
+	public static bool IsItemEquipment(ItemPrototype proto)
+	{
+		return GetItemAttachType(proto) != ItemEquipAttachType.None;
+	}
+
+	public static bool IsItemArmor(ItemPrototype proto)
+	{
+		if (proto.itemClass == 1)
+		{
+			if (proto.itemSubClass != 2 && proto.itemSubClass != 3 && proto.itemSubClass != 4 && proto.itemSubClass != 8 && proto.itemSubClass != 9)
+			{
+				return proto.itemSubClass == 10;
+			}
+			return true;
+		}
+		return false;
+	}
+
+	public static bool IsItemRing(ItemPrototype proto)
+	{
+		if (proto.itemClass == 1 && proto.itemSubClass == 5)
+		{
+			return proto.item3rdClass == 0;
+		}
+		return false;
+	}
+
+	public static bool IsItemBook(ItemPrototype proto)
+	{
+		if (proto.itemClass == 1)
+		{
+			if (proto.itemSubClass != 16)
+			{
+				return proto.itemSubClass == 17;
+			}
+			return true;
+		}
+		return false;
+	}
+
+	public static bool IsItemJueYao(ItemPrototype proto)
+	{
+		return proto.itemClass == 6;
+	}
+
+	public static bool IsItemMainBook(ItemPrototype proto)
+	{
+		if (proto.itemClass == 1)
+		{
+			return proto.itemSubClass == 16;
+		}
+		return false;
+	}
+
+	public static bool IsItemSubBook(ItemPrototype proto)
+	{
+		if (proto.itemClass == 1)
+		{
+			return proto.itemSubClass == 17;
+		}
+		return false;
+	}
+
+	public static bool IsMount(ItemPrototype proto)
+	{
+		if (proto.itemClass == 1)
+		{
+			return proto.itemSubClass == 14;
+		}
+		return false;
+	}
+
+	public static bool IsItemGuMu(ItemPrototype proto)
+	{
+		if (proto.itemClass == 4 && proto.itemSubClass == 3)
+		{
+			return proto.item3rdClass == 4;
+		}
+		return false;
+	}
+
+	public static bool IsItemArrow(ItemPrototype proto)
+	{
+		if (proto.itemClass == 4 && proto.itemSubClass == 3)
+		{
+			return proto.item3rdClass == 1;
+		}
+		return false;
+	}
+
+	public static bool IsItemHidden(ItemPrototype proto)
+	{
+		if (proto.itemClass == 4 && proto.itemSubClass == 3)
+		{
+			return proto.item3rdClass == 0;
+		}
+		return false;
+	}
+
+	public static bool IsWuXingTianYi(ItemPrototype proto)
+	{
+		if (proto.itemClass == 1)
+		{
+			return proto.itemSubClass == 18;
+		}
+		return false;
+	}
+
+	public static bool IsXiaYiLing(ItemPrototype proto)
+	{
+		if (proto.itemClass == 1)
+		{
+			return proto.itemSubClass == 19;
+		}
+		return false;
+	}
+
+	public static bool IsWenSHI(ItemPrototype proto)
+	{
+		if (proto.itemClass == 1)
+		{
+			return proto.itemSubClass == 24;
+		}
+		return false;
+	}
+
+	public static bool IsBaGua(ItemPrototype proto)
+	{
+		return proto.itemFlags.isBaGua;
+	}
+
+	public static bool IsJianLin(ItemPrototype proto)
+	{
+		if (proto.itemClass == 4 && proto.itemSubClass == 3)
+		{
+			return proto.item3rdClass == 5;
+		}
+		return false;
+	}
+
+	public static bool IsDiao(ItemPrototype proto)
+	{
+		if (proto.itemClass == 4 && proto.itemSubClass == 3)
+		{
+			return proto.item3rdClass == 3;
+		}
+		return false;
+	}
+
+	public static bool IsLing(ItemPrototype proto)
+	{
+		if (proto.itemClass == 1)
+		{
+			return proto.itemSubClass == 7;
+		}
+		return false;
+	}
+
+	public static bool IsMountEquip(ItemPrototype proto)
+	{
+		if (proto.itemClass == 1)
+		{
+			return proto.itemSubClass == 22;
+		}
+		return false;
+	}
+
+	public static bool IsBaGuaEquip(ItemPrototype proto)
+	{
+		return proto.itemFlags.isBaGua;
+	}
+
+	public static bool IsCangHaiaEquip(ItemPrototype proto)
+	{
+		if (proto.itemClass == 1)
+		{
+			return proto.itemSubClass == 23;
+		}
+		return false;
+	}
+
+	public static bool IsWuXingZhnaYinEquip(ItemPrototype proto)
+	{
+		if (proto.itemClass == 1)
+		{
+			return proto.itemSubClass == 20;
+		}
+		return false;
+	}
+
+	public bool IsItemClass(ItemClass itemClass)
+	{
+		return m_pItemProto.itemClass == (uint)itemClass;
+	}
+
+	public bool IsItemClass(ItemClass itemClass, ItemSubClass subClass)
+	{
+		if (m_pItemProto.itemClass == (uint)itemClass)
+		{
+			return m_pItemProto.itemSubClass == (uint)subClass;
+		}
+		return false;
+	}
+
+	public bool IsItemClass(ItemClass itemClass, ItemSubClass subClass, Item3rdClass thirdClass)
+	{
+		if (m_pItemProto.itemClass == (uint)itemClass && m_pItemProto.itemSubClass == (uint)subClass)
+		{
+			return m_pItemProto.item3rdClass == (uint)thirdClass;
+		}
+		return false;
+	}
+
+	public uint GetQuality()
+	{
+		return Math.Max(m_pItemProto.itemQuality, 0u);
+	}
+
+	public static bool FakeFromItemTypeID(uint _itemTypeID, uint _itemCount, out Item pItem, uint _itemOwner = 0u)
+	{
+		_itemTypeID = ((_itemTypeID < 58) ? DataManager.GetChequeItemTypeID((ChequeType)_itemTypeID) : _itemTypeID);
+		inst_item_prop itemProp = new inst_item_prop
+		{
+			itemTypeID = _itemTypeID,
+			itemCount = _itemCount,
+			itemOwner = _itemOwner
+		};
+		DataManager.GetItemPrototype(_itemTypeID);
+		return FakeFromItemProp(itemProp, out pItem);
+	}
+
+	public static bool FakeFromItemProp(inst_item_prop itemProp, out Item pItem)
+	{
+		ItemPrototype entry = DBMgr.Instance.tblItemPrototype.GetEntry(itemProp.itemTypeID);
+		if (entry != null)
+		{
+			pItem = new Item();
+			pItem.m_itemSlotType = ItemSlotType.ItemSlotFakeType;
+			return pItem.Fake(entry, itemProp);
+		}
+		pItem = null;
+		return false;
+	}
+
+	public static string GetItemType(uint type)
+	{
+		return DBMgr.Instance.GetText(10000 + type, STRING_TEXT_TYPE.BASE_TEXT);
+	}
+
+	public void GetItemQualityIconSprite(UISprite sprite)
+	{
+		sprite.spriteName = ItemDef.GetSpriteNameByQuality(GetQuality());
+	}
+
+	public string GetItemNameWithColor()
+	{
+		return GetItemNameWithColor(m_pItemProto);
+	}
+
+	public static string GetItemNameWithColor(ItemPrototype itemProto)
+	{
+		string itemName = TextMgr.GetItemName(itemProto.itemTypeID);
+		return ColorTools.GetStringWithColor(GetColorTypeByQuality(itemProto.itemQuality), itemName);
+	}
+
+	public Color GetItemQualityColor()
+	{
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		return GetItemQualityTextColor(m_pItemProto);
+	}
+
+	public ColorType GetItemQualityColorType()
+	{
+		return GetColorTypeByQuality(m_pItemProto.itemQuality);
+	}
+
+	public static Color GetItemQualityTextColor(ItemPrototype itemProto)
+	{
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		return ColorTools.GetColorByColorType(GetColorTypeByQuality(itemProto.itemQuality));
+	}
+
+	public static ColorType GetColorTypeByQuality(uint quality)
+	{
+		return quality switch
+		{
+			0u => ColorType.ItemQuality_White, 
+			1u => ColorType.ItemQuality_Green, 
+			2u => ColorType.ItemQuality_Blue, 
+			3u => ColorType.ItemQuality_Purple, 
+			4u => ColorType.ItemQuality_Red, 
+			5u => ColorType.ItemQuality_Golden, 
+			_ => ColorType.ItemQuality_White, 
+		};
+	}
+
+	public string GetItemStrArg(string argKey)
+	{
+		if (m_itemProp.itemStrArgs != null && m_itemProp.itemStrArgs.TryGetValue(argKey, out var value))
+		{
+			return value;
+		}
+		return null;
+	}
+
+	public int GetItemIntArg(string argKey)
+	{
+		string itemStrArg = GetItemStrArg(argKey);
+		if (itemStrArg != null)
+		{
+			return int.Parse(itemStrArg);
+		}
+		return 0;
+	}
+
+	public void HandleReplaceItemPacket(NetPacket recvPack)
+	{
+		m_itemProp = new inst_item_prop();
+		m_itemProp.Load(recvPack);
+		if (m_pItemProto == null)
+		{
+			m_pItemProto = new ItemPrototype();
+		}
+		m_pItemProto = DBMgr.Instance.tblItemPrototype.GetEntry(m_itemProp.itemTypeID);
+		ApplyItemXXXPrototype();
+		ResetItemQualityAndStar();
+	}
+
+	public void HandleUpdateItemPacket(NetPacket recvPack)
+	{
+		m_itemProp.Load(recvPack);
+		ResetItemQualityAndStar();
+	}
+
+	public void HandleAddItemCountPacket(uint itemCount, uint num)
+	{
+		m_itemProp.itemCount = itemCount;
+	}
+
+	public void HandleSubItemCountPacket(uint itemCount, uint num)
+	{
+		m_itemProp.itemCount = itemCount;
+	}
+
+	public void HandleUpdateItemStrArgsPacket(NetPacket recvPack)
+	{
+		Dictionary<string, string> dictionary = null;
+		recvPack.Read(out byte value);
+		if (value != 0)
+		{
+			dictionary = new Dictionary<string, string>(value);
+			for (byte b = 0; b < value; b++)
+			{
+				recvPack.Read(out string value2);
+				recvPack.Read(out string value3);
+				dictionary.Add(value2, value3);
+			}
+		}
+		m_itemProp.itemStrArgs = dictionary;
+	}
+
+	public uint GetItemModelID()
+	{
+		return GetItemModelID(m_pItemProto);
+	}
+
+	public static uint GetItemModelID(uint itemTypeID)
+	{
+		return GetItemModelID(DBMgr.Instance.tblItemPrototype.GetEntry(itemTypeID));
+	}
+
+	public static uint GetItemModelID(ItemPrototype itemProto)
+	{
+		if (itemProto == null)
+		{
+			return 0u;
+		}
+		ItemClass itemClass = (ItemClass)itemProto.itemClass;
+		if (itemClass == ItemClass.Equipment)
+		{
+			if (IsMount(itemProto))
+			{
+				return DBMgr.Instance.tblItemMountPrototype.GetEntry(itemProto.itemTypeID)?.itemModeId ?? 0;
+			}
+			if (itemProto.itemSubClass == 1)
+			{
+				return DBMgr.Instance.tblItemEquipPrototype.GetEntry(itemProto.itemTypeID)?.itemModeId ?? 0;
+			}
+			return DBMgr.Instance.tblItemArmorPrototype.GetEntry(itemProto.itemTypeID)?.itemModeId ?? 0;
+		}
+		return 0u;
+	}
+
+	public static bool CanUse(ItemPrototype proto)
+	{
+		if (proto.itemFlags.canUse && IsPassOutOfUseItem(proto) && IsPassUseLimit(proto) && IsPassMapLimit(proto))
+		{
+			return IsPassClientSpecialLimit(proto);
+		}
+		return false;
+	}
+
+	public static bool IsPassOutOfUseItem(ItemPrototype proto)
+	{
+		if (!proto.itemFlags.isCareOutOfUseItem)
+		{
+			return true;
+		}
+		if (!Hero.Instance.IsOutOfUseItem())
+		{
+			return true;
+		}
+		return false;
+	}
+
+	public static bool IsPassUseLimit(ItemPrototype proto)
+	{
+		if (proto.itemReqLevel > Hero.Instance.GetLevel())
+		{
+			return false;
+		}
+		if (proto.itemReqCareer != 0 && !Utils.BIT_ISSET(proto.itemReqCareer, (int)Hero.Instance.Career))
+		{
+			return false;
+		}
+		if (proto.itemReqGender != 0 && proto.itemReqGender != (uint)Hero.Instance.Gender)
+		{
+			return false;
+		}
+		return true;
+	}
+
+	public static bool IsPassMapLimit(ItemPrototype proto)
+	{
+		if (proto.itemLimitMapType != 0 && proto.itemLimitMapType != GameState.Instance.MapInfo.type)
+		{
+			return false;
+		}
+		if (proto.itemLimitMapID != 0 && proto.itemLimitMapID != GameState.Instance.MAPID)
+		{
+			return false;
+		}
+		return true;
+	}
+
+	public static bool IsPassClientSpecialLimit(ItemPrototype proto)
+	{
+		return true;
+	}
+
+	public static void AttachItemForgeEffect2Sprite(UISprite spr, Item item)
+	{
+		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004b: Expected O, but got Unknown
+		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+		GameObject val = UnityHelper.Find(((Component)spr).gameObject, "#item_forge_SFX");
+		uint num = item?.m_itemProp.itemEquipForgeLevel ?? 0;
+		if (num < 15)
+		{
+			if (Object.op_Implicit((Object)(object)val))
+			{
+				AppGame.SetActiveSafe(val, value: false);
+			}
+			return;
+		}
+		if (!Object.op_Implicit((Object)(object)val))
+		{
+			val = new GameObject("#item_forge_SFX");
+			val.transform.parent = ((Component)spr).transform;
+			val.transform.localPosition = Vector3.zero;
+			val.transform.localScale = Vector3.one;
+			val.transform.localRotation = Quaternion.identity;
+		}
+		AppGame.SetActiveSafe(val, value: true);
+		UISprite uISprite = val.GetComponent<UISprite>();
+		if (!Object.op_Implicit((Object)(object)uISprite))
+		{
+			uISprite = val.AddComponent<UISprite>();
+		}
+		uISprite.atlas = IconSet.Instance.GetUIIconAtlas();
+		uISprite.depth = spr.depth + 1;
+		uISprite.width = spr.width;
+		uISprite.height = spr.height;
+		UISpriteAnimation uISpriteAnimation = val.GetComponent<UISpriteAnimation>();
+		if (!Object.op_Implicit((Object)(object)uISpriteAnimation))
+		{
+			uISpriteAnimation = val.AddComponent<UISpriteAnimation>();
+		}
+		uISpriteAnimation.mSnap = false;
+		uISpriteAnimation.namePrefix = ((num < 20) ? "Gold-" : "Purple-");
+		uISpriteAnimation.framesPerSecond = 10;
+	}
+
+	public ItemDef.EquipWeaponType GetItemWeaponType()
+	{
+		return GetItemWeaponType(m_pItemProto);
+	}
+
+	public static ItemDef.EquipWeaponType GetItemWeaponType(ItemPrototype proto)
+	{
+		_ = proto.itemClass;
+		return ItemDef.EquipWeaponType.none;
+	}
+
+	private void ResetItemQualityAndStar()
+	{
+	}
+
+	public bool IsGuildWarUseMedicine()
+	{
+		if (GameState.Instance.MAPID == DataManager.GetGlobalValueKey(global_value_Id.GuildWarMap))
+		{
+			return !IsItemClass(ItemClass.Function, ItemSubClass.Normal1_NonModel);
+		}
+		return false;
+	}
+}

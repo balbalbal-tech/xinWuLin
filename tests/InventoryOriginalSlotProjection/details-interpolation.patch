@@ -1,0 +1,3 @@
+Frozen readout Details.candidate.cs.txt only:
+- {row.SourceDescription}\n{originalDescription}
++ {row.SourceDescription}\n{NewInventoryOriginalSlotProjection.Describe(key)}\n{originalDescription}

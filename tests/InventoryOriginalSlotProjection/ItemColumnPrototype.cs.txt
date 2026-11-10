@@ -1,0 +1,45 @@
+public class ItemColumnPrototype : BinaryHelper.ISerializable
+{
+	public uint id;
+
+	public uint itemClass;
+
+	public uint itemSubClass;
+
+	public uint item3rdClass;
+
+	public uint attachtype;
+
+	public static TableDriverType GetTableDriverType()
+	{
+		return TableDriverType.Hash;
+	}
+
+	public static string GetTableName()
+	{
+		return "auto_item_column_prototype";
+	}
+
+	public ulong GetTableKeyValue()
+	{
+		return id;
+	}
+
+	public virtual void LoadFromBuffer(NetBuffer buffer)
+	{
+		BinaryHelper.ReadFromBuffer(out id, buffer);
+		BinaryHelper.ReadFromBuffer(out itemClass, buffer);
+		BinaryHelper.ReadFromBuffer(out itemSubClass, buffer);
+		BinaryHelper.ReadFromBuffer(out item3rdClass, buffer);
+		BinaryHelper.ReadFromBuffer(out attachtype, buffer);
+	}
+
+	public virtual void SaveToBuffer(NetBuffer buffer)
+	{
+		BinaryHelper.WriteToBuffer(id, buffer);
+		BinaryHelper.WriteToBuffer(itemClass, buffer);
+		BinaryHelper.WriteToBuffer(itemSubClass, buffer);
+		BinaryHelper.WriteToBuffer(item3rdClass, buffer);
+		BinaryHelper.WriteToBuffer(attachtype, buffer);
+	}
+}

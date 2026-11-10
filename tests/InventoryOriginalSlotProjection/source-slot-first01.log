@@ -1,0 +1,77 @@
+SLOT_INPUT_PINS_OK
+SLOT_SOURCE_CHECKS_OK: exact57 table; original 3-tier rule; 5uint reader layout; enum11/12/24; Details sole interpolation; all owner/action code byte-identical
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/inventory-source-slot-validation-20261110/Slots.csproj (in 77 ms).
+  Slots -> /workspace/scratch/82170c2f696a/inventory-source-slot-validation-20261110/bin/Debug/net8.0/Slots.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.74
+PASS 1 actual table count
+PASS 2 1001 actual metadata identity
+PASS 3 1001 actual fallback projection
+PASS 4 1002 actual metadata identity
+PASS 5 1002 actual fallback projection
+PASS 6 1003 actual metadata identity
+PASS 7 1003 actual fallback projection
+PASS 8 1004 actual metadata identity
+PASS 9 1004 actual fallback projection
+PASS 10 1005 actual metadata identity
+PASS 11 1005 actual fallback projection
+PASS 12 1006 actual metadata identity
+PASS 13 1006 actual fallback projection
+PASS 14 1007 actual metadata identity
+PASS 15 1007 actual fallback projection
+PASS 16 1008 actual metadata identity
+PASS 17 1008 actual fallback projection
+PASS 18 1009 actual metadata identity
+PASS 19 1009 actual fallback projection
+PASS 20 1010 actual metadata identity
+PASS 21 1010 actual fallback projection
+PASS 22 1011 actual metadata identity
+PASS 23 1011 actual fallback projection
+PASS 24 1012 actual metadata identity
+PASS 25 1012 actual fallback projection
+PASS 26 1013 actual metadata identity
+PASS 27 1013 actual fallback projection
+PASS 28 1014 actual metadata identity
+PASS 29 1014 actual fallback projection
+PASS 30 1015 actual metadata identity
+PASS 31 1015 actual fallback projection
+PASS 32 1084 actual metadata identity
+PASS 33 1084 actual fallback projection
+PASS 34 21001 actual metadata identity
+PASS 35 21001 actual fallback projection
+PASS 36 31509 actual metadata identity
+PASS 37 31509 actual fallback projection
+PASS 38 31570 actual metadata identity
+PASS 39 31570 actual fallback projection
+PASS 40 31827 actual metadata identity
+PASS 41 31827 actual fallback projection
+PASS 42 32056 actual metadata identity
+PASS 43 32056 actual fallback projection
+PASS 44 34546 actual metadata identity
+PASS 45 34546 actual fallback projection
+PASS 46 34801 actual metadata identity
+PASS 47 34801 actual fallback projection
+PASS 48 34901 actual metadata identity
+PASS 49 34901 actual fallback projection
+PASS 50 34925 actual metadata identity
+PASS 51 34925 actual fallback projection
+PASS 52 22 source attachments and 3 unmapped
+PASS 53 34801 original subclass fallback
+PASS 54 opaque/unverified key is not slot authority 
+PASS 55 opaque/unverified key is not slot authority 
+PASS 56 opaque/unverified key is not slot authority 1009
+PASS 57 opaque/unverified key is not slot authority NEW-mobile-item-v1:01009
+PASS 58 opaque/unverified key is not slot authority NEW-mobile-item-v1:999999
+PASS 59 opaque/unverified key is not slot authority NEW-mobile-item-v1:1009 
+PASS 60 opaque/unverified key is not slot authority new-mobile-item-v1:1009
+PASS 61 opaque/unverified key is not slot authority NEW-mobile-item-v1:-1
+PASS 62 opaque/unverified key is not slot authority NEW-mobile-item-v1:4294967296
+PASS 63 hand named weapon not armor from name
+PASS 64 sword named item follows actual class4 column
+PASS 65 food description grants no action
+SOURCE_SLOT_PASS 65; metadata only; no native rendering or equipment permission test
