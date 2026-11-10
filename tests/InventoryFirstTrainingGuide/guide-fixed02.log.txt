@@ -1,0 +1,49 @@
+RETIREMENT_INPUTS_OK
+EXACT_MAIN_GETTER_AND_VIEW_APPEND_OK
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Guide -> /workspace/scratch/82170c2f696a/inventory-first-training-guide-validation-20261110/bin/Debug/net8.0/Guide.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.54
+PASS 1 actual population compressed identity
+PASS 2 actual population decoded identity
+PASS 3 actual map25 training NPC identity
+PASS 4 actual source display names not invented
+PASS 5 unknown inventory no guide
+PASS 6 actual codec snapshot admitted
+PASS 7 confirmed empty guide is conditional source-based
+PASS 8 no action claim
+PASS 9 exact View append preserves empty status
+PASS 10 actual codec snapshot admitted
+PASS 11 non1009 inventory guide unaffected by other rows
+PASS 12 actual codec snapshot admitted
+PASS 13 1009 in true inventory suppresses even if local filter hides row
+PASS 14 local no-match status not treated as empty inventory
+PASS 15 actual codec snapshot admitted
+PASS 16 same-name wrong source identity denied 15
+PASS 17 same-name wrong source identity denied 16
+PASS 18 same-name wrong source identity denied 17
+PASS 19 same-name wrong source identity denied 18
+PASS 20 same-name wrong source identity denied 19
+PASS 21 same-name wrong source identity denied 20
+PASS 22 ambiguous duplicate source denied
+PASS 23 nonconfirmed status denied Loading
+PASS 24 nonconfirmed status denied Rejected
+PASS 25 nonconfirmed status denied TimedOut
+PASS 26 nonconfirmed status denied AwaitingWorld
+PASS 27 nonconfirmed status denied Unknown
+PASS 28 nonconfirmed status denied Faulted
+PASS 29 real Confirmed to Loading suppresses old guide
+PASS 30 actual rejected state does not reuse last guide
+PASS 31 actual codec snapshot admitted
+PASS 32 real pending training read suppresses guide
+PASS 33 real training fault has priority
+PASS 34 real unknown outcome has priority
+PASS 35 changed owner cannot describe old inventory
+PASS 36 retired owner no guide
+PASS 37 actual State owner retirement clears open state
+FIRST_TRAINING_GUIDE PASS 37

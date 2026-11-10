@@ -16,6 +16,8 @@ public partial class NewConfiguredSourceInventoryView : Control
  private Func<bool> trainingEnabled=()=>false;
  private Func<NewTrainingEquipmentSnapshot?> trainingSnapshot=()=>null;
  private Action? trainingOpen;
+ private Func<string> trainingAcquisitionGuide=()=>"";
+ public void ConfigureTrainingAcquisitionGuide(Func<string> guide)=>trainingAcquisitionGuide=guide;
  private bool trainingEntryNotice;
  private Func<bool> trainingOutcomeUnknown=()=>false;
  private bool TrainingOutcomeBlocked=>trainingEntryNotice||trainingOutcomeUnknown();
@@ -114,6 +116,7 @@ public partial class NewConfiguredSourceInventoryView : Control
   PresentIcons(owner!,visibleRows);
   PresentDetailRows(owner,snapshot);
   PresentTrainingRootReadout();
+  string acquisition=trainingAcquisitionGuide();if(acquisition.Length>0)status.Text+="\n"+acquisition;
   if(detailResourceNotice.Length>0)status.Text+="\n"+detailResourceNotice;
   if(TrainingOutcomeBlocked){status.Text+="\n"+TrainingEntryUnknownNotice;PresentTrainingOutcomeUnknownDetail();}
   first.Disabled=page==0;previous.Disabled=page==0;next.Disabled=page+1>=pages;last.Disabled=page+1>=pages;

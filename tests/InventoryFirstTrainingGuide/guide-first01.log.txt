@@ -1,0 +1,15 @@
+RETIREMENT_INPUTS_OK
+EXACT_MAIN_GETTER_AND_VIEW_APPEND_OK
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/inventory-first-training-guide-validation-20261110/Guide.csproj (in 79 ms).
+/workspace/scratch/82170c2f696a/inventory-first-training-guide-validation-20261110/Program.cs(19,9): error CS8752: The type 'NewInventoryReadRow[]' may not be used as the target type of new() [/workspace/scratch/82170c2f696a/inventory-first-training-guide-validation-20261110/Guide.csproj]
+/workspace/scratch/82170c2f696a/inventory-first-training-guide-validation-20261110/Program.cs(19,128): error CS8752: The type 'NewInventoryReadRow[]' may not be used as the target type of new() [/workspace/scratch/82170c2f696a/inventory-first-training-guide-validation-20261110/Guide.csproj]
+
+Build FAILED.
+
+/workspace/scratch/82170c2f696a/inventory-first-training-guide-validation-20261110/Program.cs(19,9): error CS8752: The type 'NewInventoryReadRow[]' may not be used as the target type of new() [/workspace/scratch/82170c2f696a/inventory-first-training-guide-validation-20261110/Guide.csproj]
+/workspace/scratch/82170c2f696a/inventory-first-training-guide-validation-20261110/Program.cs(19,128): error CS8752: The type 'NewInventoryReadRow[]' may not be used as the target type of new() [/workspace/scratch/82170c2f696a/inventory-first-training-guide-validation-20261110/Guide.csproj]
+    0 Warning(s)
+    2 Error(s)
+
+Time Elapsed 00:00:02.26

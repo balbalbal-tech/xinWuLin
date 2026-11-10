@@ -1,0 +1,10 @@
+namespace Jianxia2.Client.UI;
+// Exact source Render append statement, not native layout or full View execution.
+public class ViewHarness {
+private System.Func<string> trainingAcquisitionGuide=()=>"";
+public void ConfigureTrainingAcquisitionGuide(System.Func<string> guide)=>trainingAcquisitionGuide=guide;
+public class TextSpy {public string Text="";}public TextSpy status=new();
+public string Present(string existing){status.Text=existing;
+  string acquisition=trainingAcquisitionGuide();if(acquisition.Length>0)status.Text+="\n"+acquisition;
+return status.Text;}
+}

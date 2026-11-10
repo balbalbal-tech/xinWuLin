@@ -1,0 +1,25 @@
+RETIREMENT_INPUTS_OK
+EXACT_MAIN_GETTER_AND_VIEW_APPEND_OK
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Guide -> /workspace/scratch/82170c2f696a/inventory-first-training-guide-validation-20261110/bin/Debug/net8.0/Guide.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.60
+PASS 1 actual population compressed identity
+PASS 2 actual population decoded identity
+PASS 3 actual map25 training NPC identity
+PASS 4 actual source display names not invented
+PASS 5 unknown inventory no guide
+PASS 6 actual codec snapshot admitted
+PASS 7 confirmed empty guide is conditional source-based
+PASS 8 no action claim
+PASS 9 exact View append preserves empty status
+Unhandled exception. System.IO.InvalidDataException: inventory_client_root_regression_or_equivocation
+   at Jianxia2.Client.Business.Inventory.NewConfiguredInventoryReadClientState.Receive(NewInventoryClientIngress captured, NewInventoryClientOwner current, Boolean actualReceiveLeaseCurrent, ReadOnlyMemory`1 body) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/Business/Inventory/NewConfiguredInventoryReadClientState.cs:line 94
+   at Program.<>c__DisplayClass3_0.<Main>g__Confirm|4(NewInventoryReadRow[] rows) in /workspace/scratch/82170c2f696a/inventory-first-training-guide-validation-20261110/Program.cs:line 16
+   at Program.Main(String[] args) in /workspace/scratch/82170c2f696a/inventory-first-training-guide-validation-20261110/Program.cs:line 19
+/workspace/scratch/82170c2f696a/inventory-first-training-guide-validation-20261110/run.sh: line 15:    61 Aborted                 dotnet "/workspace/scratch/82170c2f696a/inventory-first-training-guide-validation-20261110/bin/Debug/net8.0/Guide.dll" "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/config/new-configured-world/population.packed.v1.json" "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/config/configured-world/maps.NEW168-170.v1.json"

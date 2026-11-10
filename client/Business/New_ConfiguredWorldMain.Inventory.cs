@@ -30,6 +30,13 @@ public partial class NewConfiguredWorldMain
   inventoryView=new(){Name="ConfiguredSourceInventory",ZIndex=3900};inventoryCanvas.AddChild(inventoryView);
   inventoryView.Configure(inventoryState,()=>InventoryOwner,()=>{_ = RefreshInventoryRequest();},()=>{inventoryWindowGeneration=checked(inventoryWindowGeneration+1);status.Text="已关闭只读背包；不会恢复先前追击意图。";});
   inventoryView.ConfigureTraining(()=>trainingEquipmentNegotiated,()=>trainingEquipment.OutcomeUnknown||trainingEquipment.Faulted||trainingEquipment.MutationPending?null:trainingEquipment.Display(TrainingEquipmentContext),OpenTrainingEquipmentFromInventory,()=>trainingEquipment.OutcomeUnknown);
+  inventoryView.ConfigureTrainingAcquisitionGuide(TrainingInventoryAcquisitionGuide);
+ }
+ private string TrainingInventoryAcquisitionGuide()
+ {
+  if(!trainingEquipmentNegotiated||!trainingEquipmentAuthenticated||trainingEquipment.OutcomeUnknown||trainingEquipment.Faulted||trainingEquipment.Pending||trainingEquipment.MutationPending||InventoryOwner is not{} owner||TrainingEquipmentContext is not{} c||populationInfo is null||configuration is null)return "";
+  if(!ReferenceEquals(owner.Transport,c.Transport)||owner.LocalGeneration!=c.LocalGeneration||owner.ReceiveGeneration!=c.ReceiveGeneration||owner.Source.CharacterId!=c.Owner.CharacterId||owner.Source.ConnectionGeneration!=c.Owner.Connection||owner.Source.MapId!=c.Owner.Map||owner.Source.MapEpoch!=c.Owner.Epoch||owner.Source.WorldRevision!=c.Owner.WorldRevision)return "";
+  return NewTrainingInventoryAcquisitionGuide.Describe(inventoryState.Status,inventoryState.Display(owner),populationInfo.Configuration.Entities,configuration.Maps.SingleOrDefault(x=>x.ClientMapId==NewTrainingEquipmentProtocol.TrainingNpcMap)?.DisplayName,false);
  }
  private void AdmitInventoryJoin(NewConfiguredWorldJoinResult join)
  {

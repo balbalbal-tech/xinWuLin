@@ -1,0 +1,19 @@
+using Jianxia2.Shared.ConfiguredWorld;
+using Jianxia2.Client.Business.Inventory;
+namespace Jianxia2.Client.Business;
+// Peripherals map parsed real metadata into the same property shape; no claim of full Main.
+public record MapMetadata(uint ClientMapId,string DisplayName);
+public record ConfigSpy(MapMetadata[] Maps);
+public record PopulationConfigSpy(NewConfiguredEntity[] Entities);
+public record PopulationInfoSpy(PopulationConfigSpy Configuration);
+public partial class NewConfiguredWorldMain {
+public bool trainingEquipmentNegotiated=true,trainingEquipmentAuthenticated=true;
+public NewTrainingEquipmentClientState trainingEquipment=new();public NewConfiguredInventoryReadClientState inventoryState=new();public NewInventoryClientOwner? InventoryOwner;public NewTrainingEquipmentClientContext? TrainingEquipmentContext;public PopulationInfoSpy? populationInfo;public ConfigSpy? configuration;
+public string Describe()=>TrainingInventoryAcquisitionGuide();
+ private string TrainingInventoryAcquisitionGuide()
+ {
+  if(!trainingEquipmentNegotiated||!trainingEquipmentAuthenticated||trainingEquipment.OutcomeUnknown||trainingEquipment.Faulted||trainingEquipment.Pending||trainingEquipment.MutationPending||InventoryOwner is not{} owner||TrainingEquipmentContext is not{} c||populationInfo is null||configuration is null)return "";
+  if(!ReferenceEquals(owner.Transport,c.Transport)||owner.LocalGeneration!=c.LocalGeneration||owner.ReceiveGeneration!=c.ReceiveGeneration||owner.Source.CharacterId!=c.Owner.CharacterId||owner.Source.ConnectionGeneration!=c.Owner.Connection||owner.Source.MapId!=c.Owner.Map||owner.Source.MapEpoch!=c.Owner.Epoch||owner.Source.WorldRevision!=c.Owner.WorldRevision)return "";
+  return NewTrainingInventoryAcquisitionGuide.Describe(inventoryState.Status,inventoryState.Display(owner),populationInfo.Configuration.Entities,configuration.Maps.SingleOrDefault(x=>x.ClientMapId==NewTrainingEquipmentProtocol.TrainingNpcMap)?.DisplayName,false);
+ }
+}
