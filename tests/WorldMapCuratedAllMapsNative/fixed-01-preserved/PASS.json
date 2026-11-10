@@ -1,0 +1,87 @@
+{
+  "checks": 444,
+  "requests": 0,
+  "observations": [
+    {
+      "scenario": "actual-map-curated-and-zero-query",
+      "map": 25,
+      "width": 1920,
+      "actualViewportWidth": 1920,
+      "actualViewportHeight": 1440,
+      "visible": 51,
+      "requests": 0
+    },
+    {
+      "scenario": "actual-map-curated-and-zero-query",
+      "map": 2,
+      "width": 1920,
+      "actualViewportWidth": 1920,
+      "actualViewportHeight": 1440,
+      "visible": 57,
+      "requests": 0
+    },
+    {
+      "scenario": "actual-map-curated-and-zero-query",
+      "map": 67,
+      "width": 1920,
+      "actualViewportWidth": 1920,
+      "actualViewportHeight": 1440,
+      "visible": 33,
+      "requests": 0
+    },
+    {
+      "scenario": "actual-map-curated-and-zero-query",
+      "map": 67,
+      "width": 560,
+      "actualViewportWidth": 560,
+      "actualViewportHeight": 1440,
+      "visible": 33,
+      "requests": 0
+    },
+    {
+      "scenario": "no-source-map",
+      "map": 1,
+      "width": 1920,
+      "actualViewportWidth": 1920,
+      "actualViewportHeight": 1440,
+      "visible": 0,
+      "requests": 0
+    },
+    {
+      "scenario": "missing-image-source-map",
+      "map": 501,
+      "width": 1920,
+      "actualViewportWidth": 1920,
+      "actualViewportHeight": 1440,
+      "visible": 1,
+      "requests": 0
+    },
+    {
+      "scenario": "controlled-partial-catalog",
+      "map": 67,
+      "width": 1920,
+      "actualViewportWidth": 1920,
+      "actualViewportHeight": 1440,
+      "visible": 0,
+      "requests": 0
+    },
+    {
+      "scenario": "retired-owner",
+      "map": 67,
+      "width": 1920,
+      "actualViewportWidth": 1920,
+      "actualViewportHeight": 1440,
+      "visible": 0,
+      "requests": 0
+    }
+  ],
+  "nativePopupAndQuery": true,
+  "physicalRowClicks": true,
+  "oneRetiredSignalModeled": true,
+  "source758Current757": true,
+  "baseline": "442 View666a\u002BExplicitDrafts\u002BSourcePointc53 plus3 UI hunks",
+  "fullMain": false,
+  "osInput": false,
+  "pixelAcceptance": false,
+  "scope": "five-map actual population subset; one controlled omission context"
+}

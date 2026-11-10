@@ -489,9 +489,9 @@ public partial class ConfiguredWorldMapView : Control
         npcKind.AddItem("来源NPC", (int)WorldMapEntityKind.SourceNpc);
         npcKind.AddItem("怪物", (int)WorldMapEntityKind.Monster);
         npcKind.AddItem("其他配置", (int)WorldMapEntityKind.Other);
-        npcKind.AddItem("原版精选（泉州·只读）", (int)WorldMapEntityKind.Curated);
+        npcKind.AddItem("原版精选（只读）", (int)WorldMapEntityKind.Curated);
         npcKind.SetItemDisabled((int)WorldMapEntityKind.Curated,!WorldMapCuratedNpc.Supported(selected.Id));
-        npcKind.TooltipText+=" 原版精选仅恢复泉州现有导出内已核验子集；其他地图未恢复，不代表原版没有精选。精选左右键只定位，不移动。";
+        npcKind.TooltipText+=$" 本图原版来源候选 {WorldMapCuratedNpc.SourceCandidateCountFor(selected.Id)}；仅显示与当前目录精确匹配的来源NPC，未匹配不补造。精选左右键只定位，不移动。";
         npcKind.Select((int)_npcKind); npcSearchRow.AddChild(npcKind);
         var npcResults = new VBoxContainer { Name = "WorldMapEntityResults", SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill };
         _content.AddChild(npcResults);
@@ -528,7 +528,7 @@ public partial class ConfiguredWorldMapView : Control
                 int item = npcList.AddItem($"{(npc.SourceNpc ? "NPC" : npc.Monster ? "怪" : "配置")} · {npc.Name}  [{npc.SpawnId}] · {EntitySourcePointLabel(npc)} X {Number(npc.X)} / Z {Number(npc.Z)}", SourceIcons.Get(npc.Monster ? "icon_guaiwu" : "icon_npc"));
                 npcList.SetItemTooltip(item, npc.Name + " · " + EntitySourcePointLabel(npc) + "；本来源点不表示运行时位置或生死状态。" + npc.Presentation + (curated?"\n原版精选来源子集：左右键只定位底图，不移动、交互或传送。":npc.SourceNpc?"\nNEW：左键本图NPC可走近并打开来源只读菜单；不会自动接取/提交。跨图寻路尚未实现。":"\n只读配置条目；怪物不会自动攻击，传送点请使用上方传送入口。"));
             }
-            var npcNotice = Ui.Wrap(curated?$"原版精选来源子集：仅泉州已核验的 {WorldMapCuratedNpc.SourceCandidateCount} 个候选；左右键仅定位，不移动。并非完整原版目录。":"NEW：右键仅定位底图配置点，不表示活体位置。左键本图NPC可走近；跨图只读，怪物不自动攻击。", 15, Ui.Muted);
+            var npcNotice = Ui.Wrap(curated?$"原版精选来源候选 {WorldMapCuratedNpc.SourceCandidateCountFor(selected.Id)}；当前目录匹配 {WorldMapCuratedNpc.Find(catalog,selected.Id).Count}；当前查询 {filtered.Count}。左右键仅定位，不移动、交互或传送。并非原版实时目录。":"NEW：右键仅定位底图配置点，不表示活体位置。左键本图NPC可走近；跨图只读，怪物不自动攻击。", 15, Ui.Muted);
             npcNotice.Name = "WorldMapNpcActionNotice"; npcResults.AddChild(npcNotice);
             if(locateUnique)
             {

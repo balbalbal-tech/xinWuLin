@@ -1,0 +1,22 @@
+# All-map original curated directory: bounded native validation
+
+## Result
+Corrected fixture run: **444 assertions across 8 representative cases**, 0 gameplay request events, build 0 warnings/errors. Actual viewport sizes were asserted after frames and recorded: 1920×1440 and 560×1440. This is not full narrow-screen, pixel, OS-input, full Main, network, or all-79-map native acceptance.
+
+Current source audit yields 758 qualifying original rows across 79 maps. Exact current catalog identity matching yields 757: map 67 spawn 46351 remains a Monster and is excluded, not reclassified. Map 67 therefore has 34 source candidates and 33 current matches. Pure Find validation passed 10083 mostly repeated row assertions, not 10083 independent user scenarios. Pure-cache boundary correction remains in its addendum; this native target explicitly isolated HOME, CLI, NuGet, TMPDIR/TMP/TEMP, all four XDG paths and counted copied vendor/cache/assets.
+
+## Eight cases
+Actual population rows for maps 25, 2, 67, 1 and 501, not hand-invented identities. Map 25 has 51 matches, map 2 has 57, map 67 has 33. Wide map 25/2/67 and compact map 67 verified source order, native popup selection, actual keyboard queries, clipped/visible physical left/right clicks, zero query, separate source/current/query counts and no game requests. Map 67 Monster 46351 remains visible under All but absent from Curated. Map 1 disables Curated; map 501 retains its single source row but refuses location without its missing image. A clearly controlled catalog omits matched map-67 NPCs and verifies no invented rows. Owner retirement closes the native popup; a late native Enter and one explicitly modeled stale ItemClicked signal cannot revive action. The modeled callback is not described as physical input.
+
+## Failure retained
+First run built successfully and passed source identity but stopped in its first map-25 case. Its assertion expected `NEW 配置点`; frozen production actually emits `NEW 来源配置点`. The first run did not record actual notice, so the erroneous expectation alone cannot prove that first click succeeded. Zero complete cases are credited to the first run. Its 65 retained files, including actual PE/PDB, sources and failure/logs, are unchanged. The only Probe correction was that expected text plus actual notice in a failure message. No production code changed between runs. Corrected run completed all eight cases and its 75 retained files are separately frozen. The working failure.txt intentionally remains the historical first failure after success; interpret fixed-01.log/PASS.json, not mere existence of failure.txt.
+
+## Limits and accounting
+Same target, no cleanup or budget reset: 64 MiB cumulative output, 60 seconds, group 768 MiB, process 512 MiB, heap 384 MiB, original disk reserve and serial lock. First: exit 1, 8.78 s, group 444264 KiB, process 309496 KiB; no guard stop. Fixed: exit 0, 19.82 s, group 435208 KiB, process 303572 KiB, observed peak 50352128 B; no guard stop. After both preservation sets: 52412416 B. Lock release was proven by reacquisition. Runtime, vendor cache and resource outputs are not published wholesale.
+
+## Source and publication boundary
+41 production sources, 5 fixture inputs, 14 final execution inputs. PE/PDB identity verifies loaded MVID, CodeView GUID/stamp/age, normalized PDB checksum and pinned production-document inclusion; not SetEquals of every generated document. The baseline is helper 442 View666a plus ExplicitDrafts, SourcePoint c53, excluding Outcome229. This native target also uses the separately validated new pure finder and generated 757-row index. It is not a regression test of unmodified formal View669.
+
+Production publication is exactly three files: generalized WorldMapCuratedNpc, new generated WorldMapCuratedSourceIndex, and three curation UI hunks in ConfiguredWorldMapView. Publish after the independently approved 356/113/442 chain; do not overwrite the formal View with a candidate whole file. UI-COMPOSITION-PROOF records the exact commuting two-order composition. No new gameplay requests, permissions, movement, teleport or role promotion. The generated index is from exact existing current population/source matches, not all 1152 NPCs.
+
+The execution harness uses absolute cloud paths and separately retained vendor/resources and historical source closures. The textual publication package alone is not claimed to reproduce execution from a clean clone. Original binaries, assets, cache and raw decoded population remain local; the wrapper never decoded raw population to disk.

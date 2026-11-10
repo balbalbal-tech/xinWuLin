@@ -1,0 +1,11 @@
+--- first01/Probe.cs
++++ fixed01/Probe.cs
+@@ -82,7 +82,7 @@
+      await All();Check(Find<ItemList>("WorldMapNpcList").ItemCount==1&&Find<ItemList>("WorldMapNpcList").GetItemText(0).Contains("怪")&&Find<ItemList>("WorldMapNpcList").GetItemText(0).Contains("[46351]"),"same actual Monster still exists in all directory");await Curated();Notice(67,33,0);
+     }
+     await Query("#"+expected[0].SpawnId);Notice(scenario.Map,expected.Count,1);list=Find<ItemList>("WorldMapNpcList");
+-    await Click(list,item:0);Check(Find<Label>("WorldMapNpcActionNotice").Text.Contains("NEW 配置点"),"physical curated left click really locates existing image");Check(requests==0,"curated left no gameplay request");
++    await Click(list,item:0);Check(Find<Label>("WorldMapNpcActionNotice").Text.Contains("NEW 来源配置点"),"physical curated left click really locates existing image; actual notice="+Find<Label>("WorldMapNpcActionNotice").Text);Check(requests==0,"curated left no gameplay request");
+     await Click(list,MouseButton.Right,0);Check(requests==0,"curated right readonly");
+     await Query("#4294967295");Notice(scenario.Map,expected.Count,0);Check(Find<ItemList>("WorldMapNpcList").ItemCount==1&&Find<ItemList>("WorldMapNpcList").GetItemText(0).Contains("未找到匹配"),"zero query does not invent row");
+     Record("actual-map-curated-and-zero-query",scenario.Map,scenario.Width,expected.Count);await Close(canvas);

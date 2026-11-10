@@ -1,0 +1,95 @@
+--- a/client/UI/WorldMapCuratedNpc.cs
++++ b/client/UI/WorldMapCuratedNpc.cs
+@@ -1,78 +1,30 @@
+ namespace Jianxia2.Client.UI;
+ 
+-// Partial source restoration:51 map25 candidates from the existing68-NPC source export.
+-// Original RoleMapForm joins spawn.entry to MapNpcshow.Id, not MapNpcshow.mapid.
+-// Read-only presentation only: no navigation, permission, live entity or source claim for other maps.
++// Original left-list eligibility and current catalog role are separate.
++// Source758 across79 maps; only757 exact current Npc-role matches are indexed.
++// NEW readonly presentation, never a runtime population or interaction grant.
+ public static class WorldMapCuratedNpc
+ {
++    // Historical Quanzhou constants retained for callers documenting the old subset.
+     public const uint RecoveredMapId=25;
+     public const int SourceCandidateCount=51;
+-    private sealed record Source(uint Spawn,uint Prototype,string Name,double X,double Z,uint Order);
+-    private static readonly Source[] Sources=
+-    [
+-        new(24834,1438,"武器店老板",54.6072998046875,47.74769973754883,1),
+-        new(24884,1439,"药店老板",71.91259765625,58.49720001220703,2),
+-        new(24879,1440,"杂货店老板",84.7780990600586,48.216400146484375,3),
+-        new(24831,1441,"男装店老板",40.494300842285156,45.32830047607422,4),
+-        new(24878,1442,"女装店老板",82.06739807128906,52.75979995727539,5),
+-        new(24855,1443,"饰品店老板",98.22570037841797,60.675498962402344,6),
+-        new(24882,1444,"钱庄老板",62.45249938964844,59.22779846191406,7),
+-        new(24866,1445,"物品保管人（东）",108.71700286865234,36.324798583984375,8),
+-        new(24881,2318,"物品保管人（西）",54.630001068115234,63.75510025024414,9),
+-        new(24852,2319,"物品保管人（北）",98.1864013671875,69.3291015625,10),
+-        new(24865,1446,"泉州车夫（东）",105.39099884033203,38.64870071411133,11),
+-        new(24880,2301,"泉州车夫（西）",49.57600021362305,65.2738037109375,12),
+-        new(24851,2302,"泉州车夫（北）",94.03359985351562,67.15080261230469,13),
+-        new(24888,1447,"店铺管理人",67.19850158691406,65.30940246582031,14),
+-        new(24858,1448,"林药师（采药）",110.2229995727539,54.617698669433594,15),
+-        new(24860,1449,"李丰收（桑耕）",125.55599975585938,52.40060043334961,16),
+-        new(24889,1450,"擂台老板",38.59619903564453,54.37480163574219,17),
+-        new(24885,1451,"兵马指挥使",67.4928970336914,49.30849838256836,18),
+-        new(24872,1452,"帮派介绍人",77.37570190429688,38.487998962402344,19),
+-        new(24874,1453,"礼官",95.17459869384766,49.25299835205078,20),
+-        new(24875,1454,"捕头",96.77130126953125,50.155399322509766,21),
+-        new(24883,1455,"行脚商人",80.3280029296875,60.50170135498047,22),
+-        new(24857,1456,"商会老板",103.06700134277344,59.045101165771484,23),
+-        new(24850,1457,"幼童",81.49649810791016,75.89990234375,24),
+-        new(24841,1458,"代志强",59.88059997558594,74.57450103759766,25),
+-        new(24868,1135,"藏剑使者",95.22129821777344,31.029300689697266,26),
+-        new(24876,1459,"泉州太守",99.77169799804688,49.71139907836914,26),
+-        new(24856,1460,"罗莎",99.21260070800781,56.40890121459961,27),
+-        new(24859,1461,"王业伟",113.73699951171875,52.42610168457031,28),
+-        new(22611,1138,"门派接引人",77.80000305175781,53.099998474121094,29),
+-        new(24873,1462,"镖师",112.8489990234375,41.68009948730469,29),
+-        new(24835,1463,"威尔逊主教",29.003000259399414,59.36909866333008,30),
+-        new(24836,1464,"夏杰",38.144798278808594,59.57590103149414,31),
+-        new(24833,1465,"钟放",49.91790008544922,46.895198822021484,32),
+-        new(24869,1466,"酒楼老板",79.02950286865234,22.489999771118164,33),
+-        new(24870,1467,"百晓生",64.16329956054688,39.24580001831055,34),
+-        new(24830,1468,"周斌举",26.392900466918945,52.9202995300293,35),
+-        new(24890,1469,"渔父",55.822898864746094,26.834400177001953,36),
+-        new(24891,1473,"苏羽馨",18.187000274658203,27.751100540161133,40),
+-        new(24886,1474,"游戏活动大使",67.21649932861328,53.45790100097656,41),
+-        new(24843,1152,"武师",66.97689819335938,79.5916976928711,43),
+-        new(24887,1476,"莫君道长",56.29899978637695,53.812599182128906,43),
+-        new(24832,1480,"江湖势力代表",52.06909942626953,39.86109924316406,47),
+-        new(24847,1482,"楚国遗族",76.05120086669922,83.88600158691406,49),
+-        new(24845,1161,"先锋杨宗保",68.8655014038086,81.11119842529297,52),
+-        new(24844,1162,"先锋穆桂英",72.12120056152344,82.6416015625,53),
+-        new(24867,1163,"藏剑剑僮",92.38310241699219,31.23430061340332,54),
+-        new(24842,1164,"花圣洛飞",65.00150299072266,78.95539855957031,55),
+-        new(24848,1166,"山河幻境接引人",77.2667007446289,83.0531997680664,57),
+-        new(24840,1178,"神游真人",52.71049880981445,70.94979858398438,68),
+-        new(24837,1179,"神行太保戴宗",48.07740020751953,68.393798828125,69),
+-    ];
+-    private static readonly IReadOnlyDictionary<uint,Source> BySpawn=Sources.ToDictionary(row=>row.Spawn);
+-    public static bool Supported(uint mapId)=>mapId==RecoveredMapId;
++    public static int IndexedCandidateCount=>WorldMapCuratedSourceIndex.Rows.Length;
++    private static readonly IReadOnlyDictionary<uint,WorldMapCuratedSourceIndex.Row> BySpawn=
++        WorldMapCuratedSourceIndex.Rows.ToDictionary(row=>row.Spawn);
++    private static readonly IReadOnlyDictionary<uint,int> IndexedCounts=
++        WorldMapCuratedSourceIndex.Rows.GroupBy(row=>row.Map).ToDictionary(group=>group.Key,group=>group.Count());
++    public static int SourceCandidateCountFor(uint mapId)=>WorldMapCuratedSourceIndex.OriginalCandidateCounts.TryGetValue(mapId,out int count)?count:0;
++    public static int IndexedCandidateCountFor(uint mapId)=>IndexedCounts.TryGetValue(mapId,out int count)?count:0;
++    public static bool Supported(uint mapId)=>IndexedCounts.ContainsKey(mapId);
+     public static IReadOnlyList<WorldMapCatalogNpc> Find(WorldMapCatalog catalog,uint mapId,string? text="")
+     {
+         ArgumentNullException.ThrowIfNull(catalog);
+         if(!Supported(mapId))return Array.AsReadOnly(Array.Empty<WorldMapCatalogNpc>());
+         string query=text?.Trim()??"";
+         return Array.AsReadOnly(catalog.Npcs.Where(row=>row.MapId==mapId&&row.SourceNpc&&!row.Monster&&
+-            BySpawn.TryGetValue(row.SpawnId,out var source)&&row.PrototypeId==source.Prototype&&row.Name==source.Name&&
++            BySpawn.TryGetValue(row.SpawnId,out var source)&&source.Map==row.MapId&&row.PrototypeId==source.Prototype&&row.Name==source.Name&&
+             row.X==source.X&&row.Z==source.Z&&WorldMapEntityQuery.Matches(row,query))
+             .OrderBy(row=>BySpawn[row.SpawnId].Order).ThenBy(row=>row.SpawnId).ToArray());
+-        // Stable spawn-ID tie ordering is NEW; the original equal-order comparer was inconsistent.
++        // Stable spawn-ID tie ordering is NEW; no name/order grouping drops instances.
+     }
+ }
