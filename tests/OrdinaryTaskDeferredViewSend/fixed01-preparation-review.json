@@ -1,0 +1,26 @@
+{
+  "status": "prepared-not-run-awaiting-serial-window",
+  "normal01_actual_total": 74,
+  "normal01_gap": "DeferredWriteCases defined but never invoked",
+  "correction": "await existing DeferredWriteCases before teardown; production unchanged",
+  "expected_total": 89,
+  "new_assertions": 15,
+  "pins_verified": {
+    "sources": 12,
+    "references": 87,
+    "reference_symbols": 85,
+    "configuration": 3,
+    "helpers": 5,
+    "inputs": 6
+  },
+  "resources_verified": 11,
+  "probe_sha256": "8c1cc3d479c077d8ffe106d54effbb43a5561922c94f27f58274e37e23649cc6",
+  "limits_unchanged": {
+    "seconds": 120,
+    "group_mib": 1024,
+    "process_mib": 768,
+    "cumulative_bytes": 50331648,
+    "disk_preflight": 2415919104,
+    "disk_stop": 2281701376
+  }
+}
