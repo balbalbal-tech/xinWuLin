@@ -8,7 +8,7 @@ public static partial class NewConfiguredWorldHost
  {
   lock(hostGate)
   {
-   if(!field&&owner is not NewConfiguredManualLevelCombatSession{PreparedStrikeBlocksOrdinaryAttack:true})beforeOrdinary();
+   if(!field&&!(owner is NewConfiguredManualLevelCombatSession ordinary&&(ordinary.PreparedStrikeBlocksOrdinaryAttack||ordinary.ObservedPreparedStrikeBlocksOrdinaryAttack)))beforeOrdinary();
    var result=owner.Attack(request);
    if(field&&result.Code=="Committed")afterField();
    return result;

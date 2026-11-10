@@ -1,0 +1,25 @@
+set -eu
+source /workspace/scratch/82170c2f696a/cloud-toolchain-20261108/env.sh
+TARGET="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+EXPECTED=/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/ObservedPreparedHost
+test "$TARGET" = "$EXPECTED"
+test "$PWD" = /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108
+export DOTNET_CLI_HOME="$TARGET/cache/dotnet-home"
+export XDG_CACHE_HOME="$TARGET/cache/xdg"
+export XDG_RUNTIME_DIR="$TARGET/cache/xdg-runtime"
+export NUGET_PACKAGES="$TARGET/cache/nuget-packages"
+export NUGET_HTTP_CACHE_PATH="$TARGET/cache/nuget-http"
+export NUGET_SCRATCH="$TARGET/cache/nuget-scratch"
+export TMPDIR="$TARGET/tmp" TMP="$TARGET/tmp" TEMP="$TARGET/tmp"
+export DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE=true DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 DOTNET_GENERATE_ASPNET_CERTIFICATE=false DOTNET_NOLOGO=1 MSBUILDDISABLENODEREUSE=1
+mkdir -p "$TMPDIR" "$XDG_RUNTIME_DIR" "$DOTNET_CLI_HOME"
+chmod 700 "$XDG_RUNTIME_DIR"
+printf 'INHERITED_GUARD_HEAP=%s; narrower512MiB is applied before dotnet\n' "${DOTNET_GCHeapHardLimit-}"
+export DOTNET_GCHeapHardLimit=0x20000000 COMPlus_GCHeapHardLimit=0x20000000
+printf 'ACTUAL_GUARD_HEAP DOTNET_GCHeapHardLimit=%s COMPlus_GCHeapHardLimit=%s\n' "${DOTNET_GCHeapHardLimit-}" "${COMPlus_GCHeapHardLimit-}"
+test "${DOTNET_GCHeapHardLimit-}" = 0x20000000
+printf 'BOUND_TARGET=%s CWD=%s CACHE_ROOT=%s\n' "$TARGET" "$PWD" "$TARGET/cache"
+python tests/ObservedPreparedHost/verify_inputs.py
+dotnet build tests/ObservedPreparedHost/Host.csproj -c Release -m:1 -p:UseSharedCompilation=false --configfile tests/ObservedPreparedHost/NuGet.Config -v:q
+dotnet tests/ObservedPreparedHost/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll
+python tests/ObservedPreparedHost/verify_inputs.py

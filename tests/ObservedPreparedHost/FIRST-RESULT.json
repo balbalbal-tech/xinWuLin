@@ -1,0 +1,19 @@
+{
+  "status": "FAILED_STATIC_AUDIT_AFTER_SUCCESSFUL_COMPONENT_COMPILATION",
+  "exit": 134,
+  "bounded_failure": null,
+  "seconds": 3.76,
+  "group_rss_kib": 399580,
+  "process_rss_kib": 255788,
+  "compile": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "verified": "oldHost820 source identity /35 aliases32docs /current local owner/helper source /315Shared /247CoreStore",
+  "failed": "StaticHostAudit.cs:18 assumes PublishOwnedAttackAsync count1, actual separately typed v1/v2 count2",
+  "business_probe_started": false,
+  "private_root_count": 0,
+  "retry": false,
+  "full_current_Host_verified": false,
+  "preserved_source_count": 23
+}
