@@ -20,7 +20,8 @@ public partial class NewConfiguredWorldMain
     all31Scope?.ConnectionGeneration==generation&&all31Scope.MapId==p.ClientMapId&&all31Scope.MapEpoch==p.MapEpoch&&commandRevision is null&&queuedMove is null&&
     !RecordedQuestJournalOpen&&!TrainingEquipmentOpen&&!CharacterOpen&&!worldMap.IsOpen&&!npcView.IsOpen&&npcClient.Pending is null&&!questClient.IsOpen&&!quest1202.IsOpen&&!guide1203.IsOpen&&!manualLevel.IsOpen&&
     genericTalk?.IsOpen!=true&&talkFamilyView?.IsOpen!=true&&killTaskView?.IsOpen!=true;
-   return new(connection,lease.Generation,character,guideServerGeneration,p,allowed);
+   return new(connection,lease.Generation,character,guideServerGeneration,p,allowed)
+   {PlayerDisplayName=CurrentLobbyCharacter is{} named&&named.CharacterId==character?named.Name:null};
   }
  }
  private void CreateDefaultGeneric(CanvasLayer canvas)

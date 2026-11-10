@@ -1,0 +1,11 @@
+--- a/client/UI/NewDefaultGenericDialogueView.cs
++++ b/client/UI/NewDefaultGenericDialogueView.cs
+@@ -21,7 +21,7 @@
+   try
+   {
+    NewQuest1201ConditionAssets.Ensure();var panel=SourcePrefabView.Create(this,"LegacyDialogueForm",true);panel.Name="NewDefaultGenericDialogue";panel.ShowRoot();panel.SetLegacyLayerOffset(1000);MouseFilter=MouseFilterEnum.Stop;
+-   body=panel.SetRichText("$connectLbl",$"{value.Title} · 来源对白 {value.Page.Index+1}/{value.Page.Count}\n\n{value.Page.Text}","NpcName","PlayerName")??throw Missing("text");body.Name="NewDefaultGenericDialogueText";
++   body=panel.SetRichText("$connectLbl",$"{value.Title} · 来源对白 {value.Page.Index+1}/{value.Page.Count}\n\n{value.Page.Text}","NpcName",value.PlayerDisplayName)??throw Missing("text");body.Name="NewDefaultGenericDialogueText";
+    if((close=panel.Bind("$closeBtn",()=>{if(own==generation)Close();},"NewDefaultGenericDialogueClose")) is null)throw Missing("close");
+    confirm=panel.Component<Button>("$clicksBtn")??throw Missing("confirm");confirm.Name="NewDefaultGenericDialogueAcknowledge";confirm.MouseFilter=MouseFilterEnum.Stop;
+    var original=new Rect2(confirm.Position,confirm.Size);

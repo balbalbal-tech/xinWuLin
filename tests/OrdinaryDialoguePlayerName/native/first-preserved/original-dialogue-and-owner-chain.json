@@ -1,0 +1,32 @@
+{
+  "source_file": "tools/WorldQuestExecutionSource/source-chain-review/sources/DialogueForm.cs",
+  "retained_LF": {
+    "bytes": 4571,
+    "sha256": "8ea63b2f0fc6f6fe78cbe038c4f8370ccb967fb4e66357f323a0dbde98b70b83"
+  },
+  "reconstructed_original_CRLF": {
+    "bytes": 4762,
+    "sha256": "5a35ed9c0519b7072e1e6e83dba64a2276d95fd52ff8309792059adbf4133712"
+  },
+  "original_blob": "2a51108a6484d5983b3abf7096b8abf79f87c8fc",
+  "original_commit": "28a9d045",
+  "source_semantics": {
+    "GetDialogueMsgStrs_lines142_160": "PlayerName replaced by Hero.Instance.Name; NpcName uses who or source npcId",
+    "FormatDialogueMsgStrs_lines164_173": "PlayerName replaced by Hero.Instance.Name; NpcName uses NpcPanelCache name"
+  },
+  "current_scope": "only PlayerName in ordinary1204/1207; not NpcName, not broad original dialogue execution",
+  "Main_trusted_chain": [
+    "LobbyCurrent: no graceful exit; ordinary lobby enabled; lease present; same transport object; same local generation; connected; same receive generation; not exiting",
+    "CompleteLobbyJoin only after existing join validation; ObserveAdmittedGameplayJoin must succeed before assigning lobbyAdmittedCharacter",
+    "CurrentLobbyCharacter additionally requires EnteredWorld and ordinaryLifeCharacter equals admitted row CharacterId",
+    "candidate DefaultGenericContext additionally compares that row CharacterId with authenticated manual/life character before taking Name"
+  ],
+  "display_name_sources_excluded": [
+    "login account",
+    "Join.CharacterName",
+    "unadmitted selection",
+    "generic hero fallback",
+    "refreshed directory"
+  ],
+  "runtime_boundary": "current12-source fixture does not execute full Main lobby/name selection; its source-locked wiring is static evidence, not name-lease execution proof"
+}

@@ -5,7 +5,10 @@ namespace Jianxia2.Client.Business;
 
 // Normal-profile adapter around the existing source/scope/page/CAS validator.
 // No authority, capability, reward or raw owner is created by the renderer.
-internal sealed record NewDefaultGenericDialogueDisplay(object Owner,long Revision,uint QuestId,string Title,NewTalkFamilyPage Page,bool Waiting);
+internal sealed record NewDefaultGenericDialogueDisplay(object Owner,long Revision,uint QuestId,string Title,NewTalkFamilyPage Page,bool Waiting)
+{
+ internal string PlayerDisplayName{get;init;}="PlayerName";
+}
 internal sealed class NewDefaultGenericClientCoordinator:INewSourceTaskFormAdapter
 {
  private sealed record Issued(long RequestId);
@@ -71,11 +74,19 @@ internal sealed class NewDefaultGenericClientCoordinator:INewSourceTaskFormAdapt
  public bool IsCurrent(NewSourceTaskFormSnapshot snapshot)=>ReferenceEquals(Current,snapshot)&&CurrentOwner();
  public bool HasDefinitiveOutcome(NewSourceTaskFormSnapshot snapshot)=>displayRequests.TryGetValue(snapshot,out var issued)?definitive.Contains(issued.RequestId):definitelyNotSent.TryGetValue(snapshot,out _);
  private bool CurrentOwner()=>IsOpen&&ContactCurrent();
- private bool ContactCurrent()
+ private bool ContactCurrent()=>ContactCurrent(out _);
+ private bool ContactCurrent(out NewTalkFamilyClientContext? context)
  {
+  context=null;
   if(OutcomeUnknown||opened is not{} before||target is not{} source||current() is not{} now||!now.CanInteract||
    !ReferenceEquals(now.Transport,before.Transport)||now.TransportGeneration!=before.TransportGeneration||now.CharacterId!=before.CharacterId||now.ConnectionGeneration!=before.ConnectionGeneration||now.Position!=before.Position)return false;
-  return actor(source.Entity.EntityId) is{} live&&live.Alive&&live.Generation==source.Generation&&live.Entity==source.Entity;
+  bool valid=actor(source.Entity.EntityId) is{} live&&live.Alive&&live.Generation==source.Generation&&live.Entity==source.Entity;
+  if(valid)context=now;return valid;
+ }
+ private string DialoguePlayerName(uint quest)
+ {
+  if(quest is not(1204 or 1207)||!IsOpen||!ContactCurrent(out var context)||context?.PlayerDisplayName is not{} name||string.IsNullOrWhiteSpace(name)||name.Length>64||name.Any(char.IsControl))return "PlayerName";
+  return name;
  }
  public void Request(NewSourceTaskFormSnapshot snapshot,NewSourceTaskFormAction action)
  {
@@ -194,9 +205,9 @@ internal sealed class NewDefaultGenericClientCoordinator:INewSourceTaskFormAdapt
   if(readRetry is{} retry&&!OutcomeUnknown&&ContactCurrent()){Current=retry;Changed?.Invoke();return;}
   if(!state.IsOpen||state.Definition is not{} d||OutcomeUnknown){Changed?.Invoke();return;}
   if(state.Page is{} page)
-  {retainedPage=page;Dialogue=new(displayOwner,++displayRevision,d.QuestId,d.Title,page,false);Changed?.Invoke();return;}
+  {retainedPage=page;Dialogue=new(displayOwner,++displayRevision,d.QuestId,d.Title,page,false){PlayerDisplayName=DialoguePlayerName(d.QuestId)};Changed?.Invoke();return;}
   if(state.Pending is{Operation:NewTalkFamilyOperation.Acknowledge}&&retainedPage is{} waitingPage)
-  {Dialogue=new(displayOwner,++displayRevision,d.QuestId,d.Title,waitingPage,true);Changed?.Invoke();return;}
+  {Dialogue=new(displayOwner,++displayRevision,d.QuestId,d.Title,waitingPage,true){PlayerDisplayName=DialoguePlayerName(d.QuestId)};Changed?.Invoke();return;}
   var presentation=state.Presentation();if(!state.IsOpen){Changed?.Invoke();return;}
   bool waiting=state.Pending is{} pending&&Mutating(pending);
   NewSourceTaskFormAction? action=state.Capability?.Action switch{"Accept"=>NewSourceTaskFormAction.Accept,"Submit"=>NewSourceTaskFormAction.Submit,"Talk"=>NewSourceTaskFormAction.BeginTalk,_=>null};

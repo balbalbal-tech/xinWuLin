@@ -1,0 +1,36 @@
+{
+  "ContactCurrent_original_if_expression_bytes_unchanged": true,
+  "actor_read_predicate_unchanged": true,
+  "state_class_bytes_unchanged": true,
+  "context_positional_constructor_retains_6_parameters": true,
+  "ACK_protocol_and_source_page_hashes_unchanged": true,
+  "trusted_name": "CurrentLobbyCharacter requires same-transport fully entered Lobby; compare authenticated context CharacterId before taking Name",
+  "not_name_sources": [
+    "login account",
+    "Join.CharacterName",
+    "unjoined selection",
+    "refreshed directory",
+    "generic fallback hero name"
+  ],
+  "prior89_source_baseline": {
+    "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/NewSourceTaskFormView.cs": "8dce679c61062d66cf1fa5d91ebd4a4b00ea98f5582a9dd14e81fc6039e64860",
+    "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/NewDefaultGenericDialogueView.cs": "3b4bba7734cbbe7bd21d0ea0e1a493251b26bc5907944deafee96875213fdafe",
+    "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/Business/New_DefaultGenericClientView.cs": "0f880aefbf49f17758aa4618bcc6330de64814edf4e54d89c4b5ada67a52fb55",
+    "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/Business/New_DefaultGenericClientCoordinator.cs": "30cce782d67b9034e06b3ed12233a731b73f887dadcb74f0f77d0733a2ec3cbb",
+    "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/Business/New_TalkFamilyClientState.cs": "b28c7a95f0170b93e62619c55abfe463b51f2faae6d249e7cd6bc369228dd3dd",
+    "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/SourcePrefabView.cs": "fa7c618280706853db0427ad877e7949f69f79fbcaec886d961f23772471145b",
+    "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/SourcePrefabView.Layout.cs": "1fa289fe1cef307517dc4a40ea0edd5460e7bf53b775ee206469cb1e6a573779",
+    "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/SourcePrefabView.Construction.cs": "e4b072c9c95ab5ab3fa2bac8a2757752ca6f4021b6fed3607c215f72f4a4ff8e",
+    "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/SourceScrollRegion.ButtonDrag.cs": "bba0bc1caf489f4f8ad4a23a6976cadca7d3db0dfd5821fe4ac269fd0198b4aa",
+    "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/SourceUiPngInput.cs": "9907e5254db7f281c4cd21fb5fea62d830cfd16d8ff423a8eb2d372f9497ef53",
+    "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/client/UI/New_SourceTaskTrackerContract.cs": "c978e6d413e5b2444df63fea7fccd4a7ce68acb45eb93025f3222f477025f6fc",
+    "/workspace/scratch/82170c2f696a/main-integration-validation-20261109/ordinary-task-deferred-view-send-20261110/NormalGenericHarness.cs": "8c1cc3d479c077d8ffe106d54effbb43a5561922c94f27f58274e37e23649cc6"
+  },
+  "source_origin": {
+    "commit": "28a9d045",
+    "blob": "2a51108a6484d5983b3abf7096b8abf79f87c8fc",
+    "source_CRLF_sha256": "5a35ed9c0519b7072e1e6e83dba64a2276d95fd52ff8309792059adbf4133712",
+    "retained_LF_sha256": "8ea63b2f0fc6f6fe78cbe038c4f8370ccb967fb4e66357f323a0dbde98b70b83",
+    "meaning": "original PlayerName\u2192Hero.Instance.Name; current admitted-name binding is NEW owner-safe adaptation"
+  }
+}

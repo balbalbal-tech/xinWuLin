@@ -1,0 +1,19 @@
+{
+  "reason": "new target accidentally omitted original89 NoWarn CS0436; first had only this warning-as-error",
+  "only_warning_exception": "$(NoWarn);CS0436",
+  "TreatWarningsAsErrors": true,
+  "explicit_source_types": [
+    "SourcePrefabView",
+    "NewSourceTaskFormView",
+    "SourceScrollRegion",
+    "SourcePrefabImage",
+    "NewSourceTaskFormResourceException",
+    "SourceDepthButton"
+  ],
+  "additional_direct_type_identity_assertions": 4,
+  "all_12_compiled_document_PE_PDB_checks_retained": true,
+  "production_candidates_unchanged": true,
+  "first_preserved_files": 35,
+  "runtime_guard_unchanged": true,
+  "runtime_started": false
+}

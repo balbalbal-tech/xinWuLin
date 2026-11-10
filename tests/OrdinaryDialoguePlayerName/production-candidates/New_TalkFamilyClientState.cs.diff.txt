@@ -1,0 +1,15 @@
+--- a/client/Business/New_TalkFamilyClientState.cs
++++ b/client/Business/New_TalkFamilyClientState.cs
+@@ -3,7 +3,11 @@
+ 
+ // Current admitted Main observations, not server authority. Main supplies its real
+ // transport, authenticated Manual state CharacterId, world and alive/ACK gate.
+-internal sealed record NewTalkFamilyClientContext(object Transport,int TransportGeneration,string CharacterId,long ConnectionGeneration,NewConfiguredWorldPosition Position,bool CanInteract);
++internal sealed record NewTalkFamilyClientContext(object Transport,int TransportGeneration,string CharacterId,long ConnectionGeneration,NewConfiguredWorldPosition Position,bool CanInteract)
++{
++ // Display-only admitted character name. Never serialized or used for task authority.
++ internal string? PlayerDisplayName{get;init;}
++}
+ internal sealed record NewTalkFamilyClientPresentation(string Title,string Body,string ActionLabel,bool CanExecute,bool CanAcknowledge,bool Waiting);
+ 
+ // One controller for every configured source Talk definition. No Core/Store

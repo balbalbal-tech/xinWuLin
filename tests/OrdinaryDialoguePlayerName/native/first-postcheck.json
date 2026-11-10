@@ -1,0 +1,13 @@
+{
+  "sources": true,
+  "references": true,
+  "reference_symbols": true,
+  "configuration": true,
+  "helpers": true,
+  "inputs": true,
+  "static_owner": true,
+  "resources": true,
+  "lock_reacquired_and_released": "verified with flock exit0 immediately after first; later postcheck attempt busy because coordinator assigned next owner",
+  "runtime_assertions_executed": 0,
+  "build_failure": "CS0436 only; baseline89 had NoWarn CS0436, new project accidentally omitted"
+}

@@ -1,0 +1,129 @@
+ALL_INPUT_PINS_OK; two fault-injection JSON files are independent regular copies; main resource hashes checked
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  DialoguePlayerNameHarness -> /workspace/scratch/82170c2f696a/main-integration-validation-20261109/ordinary-dialogue-player-name-20261110/.godot/mono/temp/bin/Debug/DialoguePlayerNameHarness.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.26
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS 1 actual current source type compiled in fixture: NewDefaultGenericDialogueView
+PASS 2 actual current source type compiled in fixture: NewDefaultGenericClientCoordinator
+PASS 3 actual current source type compiled in fixture: NewTalkFamilyClientState
+PASS 4 actual current source type compiled in fixture: NewDefaultGenericClientView
+PASS 5 actual current source type compiled in fixture: SourcePrefabView
+PASS 6 actual current source type compiled in fixture: NewSourceTaskFormView
+PASS 7 actual current source type compiled in fixture: SourceScrollRegion
+PASS 8 actual current source type compiled in fixture: SourcePrefabImage
+PASS 9 actual current source type compiled in fixture: NewSourceTaskFormResourceException
+PASS 10 actual current source type compiled in fixture: SourceDepthButton
+PASS 11 loaded identity matches manifest PE: DialoguePlayerNameHarness
+PASS 12 complete PDB identity matches: DialoguePlayerNameHarness
+PASS 13 normalized PDB checksum matches: DialoguePlayerNameHarness
+PASS 14 actual compiled source: NewSourceTaskFormView.cs
+PASS 15 actual compiled source: NewDefaultGenericDialogueView.cs
+PASS 16 actual compiled source: New_DefaultGenericClientView.cs
+PASS 17 actual compiled source: New_DefaultGenericClientCoordinator.cs
+PASS 18 actual compiled source: New_TalkFamilyClientState.cs
+PASS 19 actual compiled source: SourcePrefabView.cs
+PASS 20 actual compiled source: SourcePrefabView.Layout.cs
+PASS 21 actual compiled source: SourcePrefabView.Construction.cs
+PASS 22 actual compiled source: SourceScrollRegion.ButtonDrag.cs
+PASS 23 actual compiled source: SourceUiPngInput.cs
+PASS 24 actual compiled source: New_SourceTaskTrackerContract.cs
+PASS 25 actual compiled source: DialoguePlayerNameHarness.cs
+RUNTIME_IDENTITY DialoguePlayerNameHarness, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null PE=/workspace/scratch/82170c2f696a/main-integration-validation-20261109/ordinary-dialogue-player-name-20261110/.godot/mono/temp/bin/Debug/DialoguePlayerNameHarness.dll SHA256=1c15c43dd2cb0643a62bdcff41adfb053a0612818be7722e62c1f63fc5bbf077; loaded MVID matched fixed PE/PDB, not loaded-memory hashing
+PASS 26 loaded identity matches manifest PE: Jianxia2.Shared
+PASS 27 fixed dependency SHA matches
+PASS 28 complete PDB identity matches: Jianxia2.Shared
+PASS 29 normalized PDB checksum matches: Jianxia2.Shared
+RUNTIME_IDENTITY Jianxia2.Shared, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null PE=/workspace/scratch/82170c2f696a/main-integration-validation-20261109/ordinary-dialogue-player-name-20261110/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll SHA256=61014fef0cbfcd498647a7eaa8278176c9602d2c997d9aaa04ab009ae23f26cf; loaded MVID matched fixed PE/PDB, not loaded-memory hashing
+PASS 30 opening original task only inspects, never accepts
+PASS 31 normal adapter uses retained original TaskForm and actual canonical title
+PASS 32 missing QUEST_DESC is explicit, not synthesized
+PASS 33 actual TaskForm exact acceptance prelude 1204100
+PASS 34 actual TaskForm exact acceptance prelude 1204101
+PASS 35 actual TaskForm exact acceptance prelude 1204102
+PASS 36 actual TaskForm exact acceptance prelude 1204103
+PASS 37 source acceptance preview is not condition ACK or QUEST_DESC
+PASS 38 original scroll contains complete prelude and rewards
+PASS 39 reading prelude end sends no action
+PASS 40 actual authored Accept click issues only one granted capability and locks
+PASS 41 real Execute owner emits Waiting with no remaining action capability
+PASS 42 real state consumes capability before waiting presentation
+PASS 43 waiting feedback does not reveal or re-enable hidden owner action
+PASS 44 actual owner waiting message appears before retained condition and source prelude
+PASS 45 waiting first line fits actual font and starts in visible scroll at (1280, 720)
+PASS 46 waiting first line fits actual font and starts in visible scroll at (960, 540)
+PASS 47 waiting rendering and resize do not issue another request
+PASS 48 disabled pending action callback cannot duplicate Accept
+PASS 49 confirmed accept permits only explicit read reinspection, never a local next mutation
+PASS 50 definitive Accept reply removes waiting prefix without inferring another action
+PASS 51 original authored action forwards explicit granted BeginTalk
+PASS 52 new source page cannot be acknowledged before a visible frame
+PASS 53 early direct activation cannot bypass visible-frame gate
+PASS 54 actual original DialogueForm shows exact admitted source text
+PASS 55 admitted actionable page keeps explicit confirmation label
+PASS 56 rendering and waiting frames never automatically ACK
+PASS 57 original page-area click does not acknowledge source text
+PASS 58 new dialogue starts on safe close, never automatic ACK
+PASS 59 page shield remains outside keyboard acknowledgement route
+PASS 60 Tab focuses visible explicit confirmation without sending
+PASS 61 Shift Tab cycles back to explicit confirmation without sending
+PASS 62 visible original confirm sends exact page nonce once
+PASS 63 disabled waiting dialogue callback cannot duplicate ACK
+PASS 64 pending page confirmation returns keyboard focus to close
+PASS 65 actual pending ACK displays wait feedback without enabling or resending
+PASS 66 last-page durable ACK only shows Ready or explicit reinspection, no automatic Submit or reward
+PASS 67 confirmed Ready retires pending feedback without automatic task action
+PASS 68 Submit receipt displays earned and available separately without local grant
+PASS 69 Close and NPC reopen cannot unlock uncertain Execute
+PASS 70 real unknown outcome retains status and closes TaskForm; no fabricated unknown button
+PASS 71 local missing original TaskForm closes presentation and reports resource failure without killing owner view
+PASS 72 restored original resource can reopen and accept newly admitted capability
+PASS 73 invalid protocol owner plus missing art still throws, never becomes local resource notice
+PASS 74 missing original DialogueForm sends no page ACK or Submit and clears only presentation
+PASS 75 unused expired action stays visible as explicit reinspection without sending
+PASS 76 original retry control sends only a fresh inspection after expiry
+PASS 77 fresh server capability replaces expired read prompt without stale UI latch
+PASS 78 actual recovered action uses newly inspected root
+PASS 79 actual View.Send is suspended on injected transport task after real Execute
+PASS 80 actual View.Send catch handles deferred IOException and locks current mutation
+PASS 81 deferred current send failure cannot automatically retry through reopen
+PASS 82 physical close while write awaits retires presentation without cancellation or duplicate send
+PASS 83 late failed write after Close cannot clear uncertainty by switching NPC
+PASS 84 new admitted fixture transport bind preserves coordinator and monotonic request IDs
+PASS 85 old awaited failure targets current coordinator but cannot retire its newer request
+PASS 86 transport task completion alone does not manufacture durable task confirmation
+PASS 87 matching fixture persistence reply alone settles new admitted mutation
+PASS 88 late old-scope receipt cannot replace the new confirmed display
+PASS 89 switching NPC during awaited Execute invokes real Close(false) and blocks new Inspect
+PASS 90 late successful write and receipt after NPC switch do not reopen or silently settle retired mutation
+PASS 91 real physical page ACK also suspends actual View.Send on deferred task
+PASS 92 late ACK failure after physical dialogue Close stays locked without duplicate ACK or task action
+PASS 93 all injected transport tasks reach a terminal outcome before fixture exit
+PASS 94 actual1204 source page has literal PlayerName before rendering
+PASS 95 actual current coordinator display renders admitted character name
+PASS 96 name substitution leaves raw source text and page hash unchanged
+PASS 97 rendered role name does not automatically ACK
+PASS 98 physical ACK retains original nonce and CharacterId, not display name
+PASS 99 pending ACK retains safe name while actual request waits
+PASS 100 missing/invalid display metadata preserves source placeholder and sends no ACK: null
+PASS 101 missing/invalid display metadata preserves source placeholder and sends no ACK: 0
+PASS 102 missing/invalid display metadata preserves source placeholder and sends no ACK: 3
+PASS 103 missing/invalid display metadata preserves source placeholder and sends no ACK: 4
+PASS 104 missing/invalid display metadata preserves source placeholder and sends no ACK: 65
+PASS 105 display name is literal escaped text, not injected BBCode
+PASS 106 literal display substitution is nonrecursive and never ACKs: [ff0000]叶[-]
+PASS 107 literal display substitution is nonrecursive and never ACKs: 青"林
+PASS 108 literal display substitution is nonrecursive and never ACKs: PlayerName甲
+PASS 109 actual owner transport retirement removes stale displayed name and page
+PASS 110 retired named-page callback cannot send ACK
+PASS 111 new bound owner sees only its current display name
+PASS 112 all new-owner requests keep authenticated CharacterId independently of displayed name
+PASS 113 actual1207 source page uses current display metadata without changing source text
+PASS 114 1207 name rendering remains its own admitted quest and does not ACK
+PASS TOTAL 114 ORDINARY_DIALOGUE_PLAYER_NAME; synthetic admitted source replies, not TCP/Main

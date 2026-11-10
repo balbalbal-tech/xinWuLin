@@ -1,0 +1,19 @@
+#!/bin/bash
+set -euo pipefail
+source /workspace/scratch/82170c2f696a/cloud-toolchain-20261108/env.sh
+s=/workspace/scratch/82170c2f696a/main-integration-validation-20261109/ordinary-dialogue-name-owner-20261110
+export TMPDIR="$s/tmp" XDG_DATA_HOME="$s/user-data" XDG_CONFIG_HOME="$s/user-config" XDG_CACHE_HOME="$s/user-cache" NAME_OWNER_MANIFEST="$s/manifest.json"
+mkdir -p "$TMPDIR"
+[[ ! -e "$s/started-$2" ]]; touch "$s/started-$2"
+python - "$s" <<'VERIFY'
+import pathlib,json,hashlib,sys
+s=pathlib.Path(sys.argv[1]);m=json.loads((s/'manifest.json').read_text())
+for group in ['sources','references','reference_symbols','inputs','production_sources']:
+ for p,h in m[group].items():assert hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()==h,p
+review=json.loads((s/'fragment-proof.json').read_text());original=pathlib.Path(review['original_lobby']).read_text();candidate=pathlib.Path(review['candidate_main']).read_text();fragment=(s/'ProductionFragments.cs').read_text()
+for line in review['verbatim_property_lines']:assert line in original and line in fragment
+assert review['verbatim_name_expression'] in candidate and review['verbatim_name_expression'] in fragment
+print('ALL_PINS_AND_VERBATIM_SOURCE_FRAGMENTS_OK')
+VERIFY
+dotnet build "$s/NameOwnerProof.csproj" -m:1 -p:DirectoryBuildPropsPath="$s/OutPaths.props" -p:UseSharedCompilation=false -p:BuildInParallel=false -v:minimal
+dotnet "$s/build/bin/Debug/net8.0/NameOwnerProof.dll"
