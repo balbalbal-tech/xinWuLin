@@ -148,12 +148,19 @@ internal sealed partial class NewMapScopedFieldAiController : IDisposable
             ExpireWindups(now);_=TryAcquireProactive(now,frame);if(retired)return 0;long elapsed=Math.Min(policy.MaximumStepMilliseconds,now-previousTime);previousTime=now;int changed=0;
             foreach(var slot in slots.Values)
             {
-                if(windups.ContainsKey(slot.Target.Identity.EntityId))continue;
                 if(slot.Settings is not {} settings||slot.Mode is NewFieldAiMode.Dead or NewFieldAiMode.DisabledNoNavigation or NewFieldAiMode.Idle)continue;var before=Pose(slot);double homeX=slot.Target.Identity.X,homeZ=slot.Target.Identity.Z;
                 bool chase=frame.Alive&&HasAggro(slot,now)&&
                     Distance(frame.Position.X,frame.Position.Z,homeX,homeZ)<=settings.Leash&&
                     navigation.Contains(mapId,frame.Position.X,frame.Position.Z);
                 if(retired)return 0;
+                // NEW disengagement policy: a windup locks movement only while chase
+                // remains eligible. Leaving contact range alone does not cancel it.
+                // Do not refund LastStrike or LockedStrikeCooldown on cancellation.
+                if(windups.ContainsKey(slot.Target.Identity.EntityId))
+                {
+                    if(chase)continue;
+                    windups.Remove(slot.Target.Identity.EntityId);
+                }
                 if(!chase){ClearAggro(slot);SetMode(slot,NewFieldAiMode.Returning);}
                 if(chase&&Distance(slot.X,slot.Z,frame.Position.X,frame.Position.Z)<=settings.Range&&
                     navigation.ContainsSegment(mapId,slot.X,slot.Z,frame.Position.X,frame.Position.Z))

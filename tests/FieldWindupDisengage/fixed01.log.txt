@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/FieldWindupDisengage/prepare.py", line 9, in <module>
+    for n,h in source_pins.items():assert hashlib.sha256((r/n).read_bytes()).hexdigest()==h,n
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: server-business/Online/New_RecordedQuestLogSession.cs
