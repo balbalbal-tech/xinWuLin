@@ -1,0 +1,131 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "originalExecuted": false,
+  "allCopiedTextMatchesFrozenOriginals": true,
+  "origins": [
+    {
+      "package": "feature-gs-74f234-qualification-leaf-20261110",
+      "manifestSha256": "f1665b9cbd25e44ad4bbbe79bf3f01d9092c9bd6b86434924fe9bba0b27bac90"
+    },
+    {
+      "package": "feature-gs-task336-admission-meaning-20261110",
+      "manifestSha256": "b8db1fc0181824006b84351bc3bfe9a2fc1a9f328535d8927e0d9b3f9c93fd75"
+    },
+    {
+      "package": "feature-gs-goods-task336-threshold-producer-20261110",
+      "manifestSha256": "3bb7da0eef18d9106c79e5ccc8e1be7789426cae25f97a065bffa2bca61a04f5"
+    },
+    {
+      "package": "feature-gs-goods-loader-owner-followup-20261110",
+      "manifestSha256": "ae0c817e447d0199ebf68dec644169738bebffe1adedb0540d2665b81e37baea"
+    },
+    {
+      "package": "feature-gs-goods-task336-consumer-20261110",
+      "manifestSha256": "de1fd803dd64926402328f9a272a63652d644dad4743254e37dd037ba4d39a08"
+    },
+    {
+      "package": "feature-gs-two-weapons-buysell-membership-20261110",
+      "manifestSha256": "18561d9498748550b1626456dbd1205301e7a9e433562c4fce40665c32180ccb"
+    }
+  ],
+  "boundedTextBytesRechecked": [
+    {
+      "package": "01-helper",
+      "name": "caller",
+      "start": "0x764166",
+      "endExclusive": "0x764196",
+      "bytes": 48,
+      "sha256": "647e3497f0fc4f3616efa92dd3224b600c3ab0c721e33376cd799bd5a3f71837"
+    },
+    {
+      "package": "01-helper",
+      "name": "qualification-leaf",
+      "start": "0x74f234",
+      "endExclusive": "0x74f287",
+      "bytes": 83,
+      "sha256": "016d169b02e9c0dedbe3512c8a29110c10ced20a4f8c45c9fec81c5bc3bb10b0"
+    },
+    {
+      "package": "01-helper",
+      "name": "bounded-array-read",
+      "start": "0x7e61e2",
+      "endExclusive": "0x7e6212",
+      "bytes": 48,
+      "sha256": "e3d8be4ca617b92812d4600c70c2c7a5081789333472f12540272b0bf4b230a3"
+    },
+    {
+      "package": "02-task-name",
+      "name": "lua-gettask",
+      "start": "0xe3b51d",
+      "endExclusive": "0xe3b60b",
+      "bytes": 238,
+      "sha256": "6a29e8cc8fb5774f0dac66e030ed7fd14058c37e90518f203df347830c520047"
+    },
+    {
+      "package": "02-task-name",
+      "name": "player-task-wrapper",
+      "start": "0x4e76b6",
+      "endExclusive": "0x4e76df",
+      "bytes": 41,
+      "sha256": "af2ccf2e635b6d4d3e9cd60cbd32e133b726204d7d0ea53fa2eae0a83d7fd22b"
+    },
+    {
+      "package": "02-task-name",
+      "name": "task-array-getter",
+      "start": "0x7e61e2",
+      "endExclusive": "0x7e6212",
+      "bytes": 48,
+      "sha256": "e3d8be4ca617b92812d4600c70c2c7a5081789333472f12540272b0bf4b230a3"
+    },
+    {
+      "package": "02-task-name",
+      "name": "item-copy",
+      "start": "0x7842d4",
+      "endExclusive": "0x784b9e",
+      "bytes": 2250,
+      "sha256": "0a67f21c39c36fdb10e5b6b75a4e8acc7026e3782667e518445e4ab80ed6fd52"
+    },
+    {
+      "package": "03-goods-producer",
+      "name": "goods-loader",
+      "start": "0x6fc4fa",
+      "endExclusive": "0x6fcfaf",
+      "bytes": 2741,
+      "sha256": "14f591b682b248e220fa3954b84aa9109e3672462c98ce204561c1d4e9675cf6"
+    },
+    {
+      "package": "03-goods-producer",
+      "name": "tab-integer-getter",
+      "start": "0xf5afd8",
+      "endExclusive": "0xf5b052",
+      "bytes": 122,
+      "sha256": "9c5423589028dbd955ec221d8da6f8ee019eb431a2f4d5313d13fbcca8e86c1a"
+    },
+    {
+      "package": "03-goods-producer",
+      "name": "tab-raw-cell",
+      "start": "0xf5b6f0",
+      "endExclusive": "0xf5b7f3",
+      "bytes": 259,
+      "sha256": "4e12a091a715dd7905a38a313a9b22742e664f7204f7846815f6814145d39a4c"
+    },
+    {
+      "package": "05-consumer",
+      "name": "caller",
+      "start": "0x668140",
+      "endExclusive": "0x6681d8",
+      "bytes": 152,
+      "sha256": "b953a9d1adf5bf6b8ad5845462ee1871de699174c77a3ce6e587c6ecd22fd664"
+    },
+    {
+      "package": "05-consumer",
+      "name": "consumer",
+      "start": "0x6fd142",
+      "endExclusive": "0x6fd8eb",
+      "bytes": 1961,
+      "sha256": "1ecc3601df80fa77974c53beb529b3ecc7749b9fa5f1b1451b411d013023932b"
+    }
+  ],
+  "preparationNote": "Initial copy verifier handled list-form manifests only and stopped at first dictionary-form manifest; no originals changed. Existing copied text checked equal before continuation.",
+  "scope": "ELF data read only; binary excluded; no GS/Lua execution"
+}

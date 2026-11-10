@@ -1,0 +1,16 @@
+{
+  "scope": "static bounded loader callsite, not purchase proof",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "start": "4b0bd6",
+  "endExclusive": "4b0bff",
+  "bytesHex": "488b05d38a9d014889c7e815b9240085c00f94c084c07411488d3db6d1ea00b800000000e865e3aa00",
+  "sha256": "64cc0d7ca727422f044803343f0da5b7eeb40e337e0b4bac6b16f82bc7a4e0b2",
+  "relocation": {
+    "slot": "1e896b0",
+    "type": "R_X86_64_GLOB_DAT",
+    "symbol": "g_BuySell",
+    "symbolValue": "2812b40",
+    "symbolSize": 40
+  },
+  "interpretation": "call4b0be0 passes relocated g_BuySell as this to6fc4fa; loader array stored at this+8; does not prove purchase selection/copy"
+}

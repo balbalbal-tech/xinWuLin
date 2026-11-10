@@ -1,0 +1,51 @@
+{
+  "originalCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "elfBytes": 26589960,
+  "originalExecuted": false,
+  "slices": [
+    {
+      "name": "caller",
+      "start": "0x764166",
+      "endExclusive": "0x764196",
+      "completeFde": false,
+      "bytes": 48,
+      "sha256": "647e3497f0fc4f3616efa92dd3224b600c3ab0c721e33376cd799bd5a3f71837",
+      "hex": "488b8558ffffff488b5008488b8550ffffff4889d64889c7e8b1b0feff85c00f94c084c0740ab800000000e9ae0a0000",
+      "assemblySha256": "3ab6ea43177ae5f2830e505f18f72d9d36ca88cb0279b63c2f87e3dc43753b97"
+    },
+    {
+      "name": "qualification-leaf",
+      "start": "0x74f234",
+      "endExclusive": "0x74f287",
+      "completeFde": true,
+      "bytes": 83,
+      "sha256": "016d169b02e9c0dedbe3512c8a29110c10ced20a4f8c45c9fec81c5bc3bb10b0",
+      "hex": "554889e54883ec2048897de8488975e0c745f801000000c745fc00000000488b45e04805f8680000be500100004889c7e8796f09008945fc488b45e88b80dc0400003b45fc0f9ec00fb6c08945f88b45f8c9c3",
+      "assemblySha256": "d964d7cf5ea811b9cffb1e2850b5d91cd40063663dd037f66f2575d7a2fb22dc"
+    },
+    {
+      "name": "bounded-array-read",
+      "start": "0x7e61e2",
+      "endExclusive": "0x7e6212",
+      "completeFde": true,
+      "bytes": 48,
+      "sha256": "e3d8be4ca617b92812d4600c70c2c7a5081789333472f12540272b0bf4b230a3",
+      "hex": "554889e548897df88975f4837df4007809817df4ffff00007e07b800000000eb0d8b55f4488b45f84863d28b0490c9c3",
+      "assemblySha256": "8debab0317fbf812fe000f9e20d513b3dadf3be34435839a0cc1aecc703ccd94"
+    }
+  ],
+  "directCalls": [
+    {
+      "site": "0x76417e",
+      "target": "0x74f234",
+      "hex": "e8b1b0feff"
+    },
+    {
+      "site": "0x74f264",
+      "target": "0x7e61e2",
+      "hex": "e8796f0900"
+    }
+  ],
+  "interpretation": "signed32(item+0x4dc) <= signed32(*(secondArgument+0x68f8+0x150*4)); secondArgument loaded from caller first-object+8; semantic field name not established"
+}
