@@ -1,0 +1,662 @@
+{
+  "step": "4824",
+  "headAtPreview": "7d6b907ad2ccd9032bf923d7d7ce7efd5692eee3",
+  "dependsOn": "356\u2192113\u2192442\u2192444",
+  "viewBefore": "b871c4378c6ec52a3ed3f17a2bb6e6f898a1089234d4fbc82ec2fb6fad3f882e",
+  "viewAfter": "69cf23e9c97f0cad7052004d796f1aaa454b9dc01044af98fc5fa21190d56eca",
+  "patch": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/candidate.patch",
+  "patchSha256": "e4fb7cfe0bbad2cbedcba1167f778e0ac2210f5fd37fca3a90686c88d9b0283b",
+  "operation": "Exact patch only after beforeSHA; then whitelist text mappings, no other git paths; coordinator only",
+  "excludes": [
+    "229",
+    "ordinary-self-minimap44",
+    "NpcMarkerLayer new preparation"
+  ],
+  "entriesWithoutThisPlan": [
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalLabelSourceAudit/PLAN.md",
+      "destination": "tests/WorldMapPortalLabelSourceAudit/PLAN.md",
+      "sha256": "f685538d22225fc5b9b494fc1bc6ba6089e64560f3e57e557016ad07bbdcf36d"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalLabelSourceAudit/audit.py",
+      "destination": "tests/WorldMapPortalLabelSourceAudit/audit.py",
+      "sha256": "be7ba3cd06a987c98bc898633e0c956b7edda4cf40c7b92c7a00c4b18e12d6c5"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalLabelSourceAudit/first-01-preserved/PLAN.md",
+      "destination": "tests/WorldMapPortalLabelSourceAudit/first-01-preserved/PLAN.md",
+      "sha256": "f685538d22225fc5b9b494fc1bc6ba6089e64560f3e57e557016ad07bbdcf36d"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalLabelSourceAudit/first-01-preserved/audit.py",
+      "destination": "tests/WorldMapPortalLabelSourceAudit/first-01-preserved/audit.py",
+      "sha256": "be7ba3cd06a987c98bc898633e0c956b7edda4cf40c7b92c7a00c4b18e12d6c5"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalLabelSourceAudit/first-01-preserved/first-01.disk.json",
+      "destination": "tests/WorldMapPortalLabelSourceAudit/first-01-preserved/first-01.disk.json",
+      "sha256": "1036db8b89050522f4d5ad858391a663810e0c14c9ba6b502be26d9052bbd8d7"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalLabelSourceAudit/first-01-preserved/first-01.log",
+      "destination": "tests/WorldMapPortalLabelSourceAudit/first-01-preserved/first-01.log",
+      "sha256": "1b7392b450f97202f05e97a328c992af65c4eb3f5d9dd3983a6e3a9381689d47"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalLabelSourceAudit/first-01-preserved/first-01.log.result.json",
+      "destination": "tests/WorldMapPortalLabelSourceAudit/first-01-preserved/first-01.log.result.json",
+      "sha256": "93a3cf2bacb93aa3f01eaca71fb7c929f5ded4ac7cdce21cf40263002204901f"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalLabelSourceAudit/first-01-preserved/first-01.report.json",
+      "destination": "tests/WorldMapPortalLabelSourceAudit/first-01-preserved/first-01.report.json",
+      "sha256": "3743993ed3312f043e62b5f47634d008ee86fc08bbda6a642d706f3c00ac57cf"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalLabelSourceAudit/first-01-preserved/first-01.started",
+      "destination": "tests/WorldMapPortalLabelSourceAudit/first-01-preserved/first-01.started",
+      "sha256": "c9b4cf8912f4a26046fb9860bf820f7e7af2ae94e23a19820113ab4f2247d322"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalLabelSourceAudit/first-01-preserved/input-pins.json",
+      "destination": "tests/WorldMapPortalLabelSourceAudit/first-01-preserved/input-pins.json",
+      "sha256": "b3c196c030cdc671f0bb96bbad00eb840ac78772a5d9f5f92523b3a583f3f0dc"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalLabelSourceAudit/first-01-preserved/limits-and-closure.json",
+      "destination": "tests/WorldMapPortalLabelSourceAudit/first-01-preserved/limits-and-closure.json",
+      "sha256": "0e0a6a7a8b98897c0ca7666eacab453561a1597c0f23cf5029461696cb78fa6c"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalLabelSourceAudit/first-01-preserved/manifest.json",
+      "destination": "tests/WorldMapPortalLabelSourceAudit/first-01-preserved/manifest.json",
+      "sha256": "890d03831b3dad0fbfd0722bd93992ae02c79c44db96b1bce397e799e4ee7006"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalLabelSourceAudit/first-01-preserved/original/STRING_TEXT_TYPE.cs",
+      "destination": "tests/WorldMapPortalLabelSourceAudit/first-01-preserved/original/STRING_TEXT_TYPE.cs",
+      "sha256": "4d0728cfeea26e89827da886f030e45804fc15f4be5afd1a7c929c59d1c62ab9"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalLabelSourceAudit/first-01-preserved/original/TextMgr.cs",
+      "destination": "tests/WorldMapPortalLabelSourceAudit/first-01-preserved/original/TextMgr.cs",
+      "sha256": "f456bb8f9f3784a461c54cd5336fb45b15f57fdb7762841a710c145647157b5e"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalLabelSourceAudit/first-01-preserved/original/string_text_list.cs",
+      "destination": "tests/WorldMapPortalLabelSourceAudit/first-01-preserved/original/string_text_list.cs",
+      "sha256": "815334dffafdd50aeaa3c9b26f7c9e632336f9040f58ff223f32d0abadd48d79"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalLabelSourceAudit/first-01-preserved/source-pins.json",
+      "destination": "tests/WorldMapPortalLabelSourceAudit/first-01-preserved/source-pins.json",
+      "sha256": "ec719874c747574dda573ac537c527f6427f7500d63ea6f6e8f8d0931c8422ec"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalLabelSourceAudit/first-01.disk.json",
+      "destination": "tests/WorldMapPortalLabelSourceAudit/first-01.disk.json",
+      "sha256": "1036db8b89050522f4d5ad858391a663810e0c14c9ba6b502be26d9052bbd8d7"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalLabelSourceAudit/first-01.log",
+      "destination": "tests/WorldMapPortalLabelSourceAudit/first-01.log",
+      "sha256": "1b7392b450f97202f05e97a328c992af65c4eb3f5d9dd3983a6e3a9381689d47"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalLabelSourceAudit/first-01.log.result.json",
+      "destination": "tests/WorldMapPortalLabelSourceAudit/first-01.log.result.json",
+      "sha256": "93a3cf2bacb93aa3f01eaca71fb7c929f5ded4ac7cdce21cf40263002204901f"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalLabelSourceAudit/first-01.report.json",
+      "destination": "tests/WorldMapPortalLabelSourceAudit/first-01.report.json",
+      "sha256": "3743993ed3312f043e62b5f47634d008ee86fc08bbda6a642d706f3c00ac57cf"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalLabelSourceAudit/first-01.started",
+      "destination": "tests/WorldMapPortalLabelSourceAudit/first-01.started",
+      "sha256": "c9b4cf8912f4a26046fb9860bf820f7e7af2ae94e23a19820113ab4f2247d322"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalLabelSourceAudit/input-pins.json",
+      "destination": "tests/WorldMapPortalLabelSourceAudit/input-pins.json",
+      "sha256": "b3c196c030cdc671f0bb96bbad00eb840ac78772a5d9f5f92523b3a583f3f0dc"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalLabelSourceAudit/limits-and-closure.json",
+      "destination": "tests/WorldMapPortalLabelSourceAudit/limits-and-closure.json",
+      "sha256": "0e0a6a7a8b98897c0ca7666eacab453561a1597c0f23cf5029461696cb78fa6c"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalLabelSourceAudit/original/STRING_TEXT_TYPE.cs",
+      "destination": "tests/WorldMapPortalLabelSourceAudit/original/STRING_TEXT_TYPE.cs",
+      "sha256": "4d0728cfeea26e89827da886f030e45804fc15f4be5afd1a7c929c59d1c62ab9"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalLabelSourceAudit/original/TextMgr.cs",
+      "destination": "tests/WorldMapPortalLabelSourceAudit/original/TextMgr.cs",
+      "sha256": "f456bb8f9f3784a461c54cd5336fb45b15f57fdb7762841a710c145647157b5e"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalLabelSourceAudit/original/string_text_list.cs",
+      "destination": "tests/WorldMapPortalLabelSourceAudit/original/string_text_list.cs",
+      "sha256": "815334dffafdd50aeaa3c9b26f7c9e632336f9040f58ff223f32d0abadd48d79"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapPortalLabelSourceAudit/source-pins.json",
+      "destination": "tests/WorldMapPortalLabelSourceAudit/source-pins.json",
+      "sha256": "ec719874c747574dda573ac537c527f6427f7500d63ea6f6e8f8d0931c8422ec"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/docs/world-map-ui/portal-label-source-audit-20261110/RESULTS.md",
+      "destination": "docs/world-map-ui/portal-label-source-audit-20261110/RESULTS.md",
+      "sha256": "1f3cd1874176b951f610721743cacdb10bb69ed2db62ae160e47e761a181094c"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/map-portal-label-source-audit-owner-run-20261110.py",
+      "destination": "tests/WorldMapPortalLabelSourceAudit/owner-run.py",
+      "sha256": "2b6fc17544d73df4e13b585ea7b40ac59ff2594fb29eb3f231f598d96a9f1395"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/docs/world-map-ui/portal-label-source-audit-20261110/publish-whitelist.json",
+      "destination": "docs/world-map-ui/portal-label-source-audit-20261110/publish-whitelist.json",
+      "sha256": "4db7f9f8d16081a43fc539c629f50eb7057445ec4f2a461eff1ea1316c38a7ad"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/NuGet.Config",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/NuGet.Config",
+      "sha256": "7d59a339f0f6022f0710d690fe52e2a0f868519847651f6c10f6c9ff1bd7213a"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-prepare.py",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-prepare.py",
+      "sha256": "12e3d8702c68f6aeeff55a3e3be9cd69b7fd3c84fc7755aa5e6586d2c3161a9c"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/PLAN.md",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/PLAN.md",
+      "sha256": "8dfe81b1a60e563cfc242ecbc209350a050ce54a13104e1365935792518e8ff4"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/identity.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/identity.json",
+      "sha256": "1e95aa0341862bd846eaf40161136f1ff2371a1254b878ce9b9aba7d454bd4f6"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/Probe.cs",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/Probe.cs",
+      "sha256": "548152c1d68494fe584f935c9fda7178ca1e63370fbdcfb993ccc4920e1905a1"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01.log",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01.log",
+      "sha256": "73621158a6097dbab89affac6554de94bef29b882113aa1354cac7db54610f14"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/first-01.disk.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/first-01.disk.json",
+      "sha256": "ad81e045bfd233fc98b82617bbc3fe1eedecf199302aba068688bd9d818e1551"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/COMPOSITION-PROOF.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/COMPOSITION-PROOF.json",
+      "sha256": "699a25f9bfbed5bcdcb0d50d955f54ac76ed8df6b54f0a6ddd96e2b88c4e1a85"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/design-source-pins.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/design-source-pins.json",
+      "sha256": "fcde0d2e0a98175c9cbea539efadccfd2c0157026deec03dbc9d395e38d8cff8"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/input-pins.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/input-pins.json",
+      "sha256": "04a6ed4afef768a1cee48126e550cd8ad28d9b7d42b5d8742ff9fd154f77f5b8"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01.log.result.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01.log.result.json",
+      "sha256": "d8ee9335213f964b19a43d7cd0cf99f34567480dbda5d1ed5e929ba81c45a0fe"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/first-01.started",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/first-01.started",
+      "sha256": "c9b4cf8912f4a26046fb9860bf820f7e7af2ae94e23a19820113ab4f2247d322"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/candidate.patch",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/candidate.patch",
+      "sha256": "e4fb7cfe0bbad2cbedcba1167f778e0ac2210f5fd37fca3a90686c88d9b0283b"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/SourceIdentity.cs",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/SourceIdentity.cs",
+      "sha256": "96b00c0ac4e5b919b529c718f1bb277d3bb6b8bfc11121c16a68409b96aa3511"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preparation.patch",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preparation.patch",
+      "sha256": "433cd4552a0035ce5588737b2499e5231ce1e4b5fb5f82e0eedcdf5a1016310c"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/project.godot",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/project.godot",
+      "sha256": "2d2e4c6ba49e891704f9597e5c57407fe36c83dda48aa04894d7983a1145b0e6"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/first-01.log.result.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/first-01.log.result.json",
+      "sha256": "e1dd551aab24fc6c1b84e915f29c89d90b6167503ed6c94bcc0417dd9f834fcd"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01.disk.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01.disk.json",
+      "sha256": "911813bb888442749bb9f18e24dc286aa3afc2e2b0b4228fd8c725094bf42d67"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-run.sh",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-run.sh",
+      "sha256": "019177168cafbec7fbb6786cb5f43c263cf64ac238c78df089f47aa5fe77c177"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preparation.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preparation.json",
+      "sha256": "185f8af4f29d5145c51a76f0998a1579934fa1775410732ca45ab8ff80afd9bd"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/PASS.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/PASS.json",
+      "sha256": "455b5a962281b67d14a58eef44af6f63af972c5e138841ac62b3de0b73ee38d9"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/NATIVE-MATRIX.md",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/NATIVE-MATRIX.md",
+      "sha256": "ec47c29dd65dcce332fe1f63fe11b387d475dc180af086c2276ac7287f305dd1"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/prepare.py",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/prepare.py",
+      "sha256": "66049bc3ab76f0f72d844752f3ce818daa658ac7785c0a1c6635c26ba0401df6"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/preparation.receipt.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/preparation.receipt.json",
+      "sha256": "a08c0bdde6122bf5fa174660b786f86165c10562ef009f8d12fade3a7425b98d"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/source-pins.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/source-pins.json",
+      "sha256": "e5eadca4fe99fe546de7727313131fddf6752bdac12b2eaade071b35981a6c62"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/WorldMapOriginalPortalLabelsNative.csproj",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/WorldMapOriginalPortalLabelsNative.csproj",
+      "sha256": "4c68f1184da59f032a573dfec7813e781441eb680e070a3dcf5bc482db62fb8c"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01.started",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01.started",
+      "sha256": "8cceb43f5619614cea2d24834ab76429c816df943d459e90f546a12571a8c8e9"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixture-pins.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixture-pins.json",
+      "sha256": "a40eea1a093cb39f94a2ce4ac899646d83baa7a6d34c0e81b6403663a9f24f3e"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/first-01.log",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/first-01.log",
+      "sha256": "de81257d757df4674af68d3f07f4738ae332c4432868098228684871967d1737"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/Probe.tscn",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/Probe.tscn",
+      "sha256": "1699a74ac6e216f6aa1b4faf9944639aad0a2265cdcb22e08308bb8e73dd839e"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/run.sh",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/run.sh",
+      "sha256": "03cfa4fb98bc4f380d5c8c2c20d9df279f6243d1310b373e20a9457bc84239ab"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/NuGet.Config",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/NuGet.Config",
+      "sha256": "7d59a339f0f6022f0710d690fe52e2a0f868519847651f6c10f6c9ff1bd7213a"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/PLAN.md",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/PLAN.md",
+      "sha256": "8dfe81b1a60e563cfc242ecbc209350a050ce54a13104e1365935792518e8ff4"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/Probe.cs",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/Probe.cs",
+      "sha256": "548152c1d68494fe584f935c9fda7178ca1e63370fbdcfb993ccc4920e1905a1"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/first-01.disk.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/first-01.disk.json",
+      "sha256": "ad81e045bfd233fc98b82617bbc3fe1eedecf199302aba068688bd9d818e1551"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/COMPOSITION-PROOF.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/COMPOSITION-PROOF.json",
+      "sha256": "699a25f9bfbed5bcdcb0d50d955f54ac76ed8df6b54f0a6ddd96e2b88c4e1a85"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/design-source-pins.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/design-source-pins.json",
+      "sha256": "fcde0d2e0a98175c9cbea539efadccfd2c0157026deec03dbc9d395e38d8cff8"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/input-pins.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/input-pins.json",
+      "sha256": "b4708828d8d74604649ecadeebf87d26d746de1dfb078bc0b7783b5d057e43b2"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/first-01.started",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/first-01.started",
+      "sha256": "c9b4cf8912f4a26046fb9860bf820f7e7af2ae94e23a19820113ab4f2247d322"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/candidate.patch",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/candidate.patch",
+      "sha256": "e4fb7cfe0bbad2cbedcba1167f778e0ac2210f5fd37fca3a90686c88d9b0283b"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/SourceIdentity.cs",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/SourceIdentity.cs",
+      "sha256": "96b00c0ac4e5b919b529c718f1bb277d3bb6b8bfc11121c16a68409b96aa3511"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/project.godot",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/project.godot",
+      "sha256": "2d2e4c6ba49e891704f9597e5c57407fe36c83dda48aa04894d7983a1145b0e6"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/first-01.log.result.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/first-01.log.result.json",
+      "sha256": "e1dd551aab24fc6c1b84e915f29c89d90b6167503ed6c94bcc0417dd9f834fcd"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/manifest.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/manifest.json",
+      "sha256": "8252d71d7728427e084ac901d1552a530a8b2e0c4d82cce53f349ac1c83ea4e1"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/NATIVE-MATRIX.md",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/NATIVE-MATRIX.md",
+      "sha256": "ec47c29dd65dcce332fe1f63fe11b387d475dc180af086c2276ac7287f305dd1"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/prepare.py",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/prepare.py",
+      "sha256": "66049bc3ab76f0f72d844752f3ce818daa658ac7785c0a1c6635c26ba0401df6"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/source-pins.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/source-pins.json",
+      "sha256": "e5eadca4fe99fe546de7727313131fddf6752bdac12b2eaade071b35981a6c62"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/WorldMapOriginalPortalLabelsNative.csproj",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/WorldMapOriginalPortalLabelsNative.csproj",
+      "sha256": "4c68f1184da59f032a573dfec7813e781441eb680e070a3dcf5bc482db62fb8c"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/fixture-pins.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/fixture-pins.json",
+      "sha256": "a40eea1a093cb39f94a2ce4ac899646d83baa7a6d34c0e81b6403663a9f24f3e"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/first-01.log",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/first-01.log",
+      "sha256": "de81257d757df4674af68d3f07f4738ae332c4432868098228684871967d1737"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/Probe.tscn",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/Probe.tscn",
+      "sha256": "1699a74ac6e216f6aa1b4faf9944639aad0a2265cdcb22e08308bb8e73dd839e"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/run.sh",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/run.sh",
+      "sha256": "03cfa4fb98bc4f380d5c8c2c20d9df279f6243d1310b373e20a9457bc84239ab"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/NuGet.Config",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/NuGet.Config",
+      "sha256": "7d59a339f0f6022f0710d690fe52e2a0f868519847651f6c10f6c9ff1bd7213a"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/fixed-01-prepare.py",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/fixed-01-prepare.py",
+      "sha256": "12e3d8702c68f6aeeff55a3e3be9cd69b7fd3c84fc7755aa5e6586d2c3161a9c"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/PLAN.md",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/PLAN.md",
+      "sha256": "8dfe81b1a60e563cfc242ecbc209350a050ce54a13104e1365935792518e8ff4"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/identity.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/identity.json",
+      "sha256": "1e95aa0341862bd846eaf40161136f1ff2371a1254b878ce9b9aba7d454bd4f6"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/Probe.cs",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/Probe.cs",
+      "sha256": "548152c1d68494fe584f935c9fda7178ca1e63370fbdcfb993ccc4920e1905a1"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/fixed-01.log",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/fixed-01.log",
+      "sha256": "73621158a6097dbab89affac6554de94bef29b882113aa1354cac7db54610f14"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/first-01.disk.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/first-01.disk.json",
+      "sha256": "ad81e045bfd233fc98b82617bbc3fe1eedecf199302aba068688bd9d818e1551"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/COMPOSITION-PROOF.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/COMPOSITION-PROOF.json",
+      "sha256": "699a25f9bfbed5bcdcb0d50d955f54ac76ed8df6b54f0a6ddd96e2b88c4e1a85"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/design-source-pins.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/design-source-pins.json",
+      "sha256": "fcde0d2e0a98175c9cbea539efadccfd2c0157026deec03dbc9d395e38d8cff8"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/input-pins.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/input-pins.json",
+      "sha256": "04a6ed4afef768a1cee48126e550cd8ad28d9b7d42b5d8742ff9fd154f77f5b8"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/fixed-01.log.result.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/fixed-01.log.result.json",
+      "sha256": "d8ee9335213f964b19a43d7cd0cf99f34567480dbda5d1ed5e929ba81c45a0fe"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/first-01.started",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/first-01.started",
+      "sha256": "c9b4cf8912f4a26046fb9860bf820f7e7af2ae94e23a19820113ab4f2247d322"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/candidate.patch",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/candidate.patch",
+      "sha256": "e4fb7cfe0bbad2cbedcba1167f778e0ac2210f5fd37fca3a90686c88d9b0283b"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/SourceIdentity.cs",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/SourceIdentity.cs",
+      "sha256": "96b00c0ac4e5b919b529c718f1bb277d3bb6b8bfc11121c16a68409b96aa3511"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/fixed-01-preparation.patch",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/fixed-01-preparation.patch",
+      "sha256": "433cd4552a0035ce5588737b2499e5231ce1e4b5fb5f82e0eedcdf5a1016310c"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/project.godot",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/project.godot",
+      "sha256": "2d2e4c6ba49e891704f9597e5c57407fe36c83dda48aa04894d7983a1145b0e6"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/first-01.log.result.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/first-01.log.result.json",
+      "sha256": "e1dd551aab24fc6c1b84e915f29c89d90b6167503ed6c94bcc0417dd9f834fcd"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/fixed-01.disk.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/fixed-01.disk.json",
+      "sha256": "911813bb888442749bb9f18e24dc286aa3afc2e2b0b4228fd8c725094bf42d67"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/manifest.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/manifest.json",
+      "sha256": "c5718f274a2d2a99d696f93f7675e636e98a7aa2c0eb3ea87c3a21ed535a3014"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/fixed-01-run.sh",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/fixed-01-run.sh",
+      "sha256": "019177168cafbec7fbb6786cb5f43c263cf64ac238c78df089f47aa5fe77c177"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/fixed-01-preparation.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/fixed-01-preparation.json",
+      "sha256": "185f8af4f29d5145c51a76f0998a1579934fa1775410732ca45ab8ff80afd9bd"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/PASS.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/PASS.json",
+      "sha256": "455b5a962281b67d14a58eef44af6f63af972c5e138841ac62b3de0b73ee38d9"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/NATIVE-MATRIX.md",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/NATIVE-MATRIX.md",
+      "sha256": "ec47c29dd65dcce332fe1f63fe11b387d475dc180af086c2276ac7287f305dd1"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/prepare.py",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/prepare.py",
+      "sha256": "66049bc3ab76f0f72d844752f3ce818daa658ac7785c0a1c6635c26ba0401df6"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/preparation.receipt.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/preparation.receipt.json",
+      "sha256": "a08c0bdde6122bf5fa174660b786f86165c10562ef009f8d12fade3a7425b98d"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/source-pins.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/source-pins.json",
+      "sha256": "e5eadca4fe99fe546de7727313131fddf6752bdac12b2eaade071b35981a6c62"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/WorldMapOriginalPortalLabelsNative.csproj",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/WorldMapOriginalPortalLabelsNative.csproj",
+      "sha256": "4c68f1184da59f032a573dfec7813e781441eb680e070a3dcf5bc482db62fb8c"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/fixed-01.started",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/fixed-01.started",
+      "sha256": "8cceb43f5619614cea2d24834ab76429c816df943d459e90f546a12571a8c8e9"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/fixture-pins.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/fixture-pins.json",
+      "sha256": "a40eea1a093cb39f94a2ce4ac899646d83baa7a6d34c0e81b6403663a9f24f3e"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/first-01.log",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/first-01.log",
+      "sha256": "de81257d757df4674af68d3f07f4738ae332c4432868098228684871967d1737"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/Probe.tscn",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/Probe.tscn",
+      "sha256": "1699a74ac6e216f6aa1b4faf9944639aad0a2265cdcb22e08308bb8e73dd839e"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/run.sh",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-preserved/run.sh",
+      "sha256": "03cfa4fb98bc4f380d5c8c2c20d9df279f6243d1310b373e20a9457bc84239ab"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-source-copy-unrun-draft/fixed-01-prepare.py",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-source-copy-unrun-draft/fixed-01-prepare.py",
+      "sha256": "8d8e2c42fe2d89b8496226806cfc71e675c351e1ef2548565aaf0d433ec30cf7"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-source-copy-unrun-draft/input-pins.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-source-copy-unrun-draft/input-pins.json",
+      "sha256": "672662f8bf91a258dcdde2e4f14fd5c30d825b6bba55e9e4f3408cd0aef0fa2f"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-source-copy-unrun-draft/fixed-01-preparation.patch",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-source-copy-unrun-draft/fixed-01-preparation.patch",
+      "sha256": "100bccda0c0410dc443b97b1986fde65fab06c2ae2ff92241be6364a980b4d13"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-source-copy-unrun-draft/manifest.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-source-copy-unrun-draft/manifest.json",
+      "sha256": "d636fe61d5b3bb3b566a1ac5d5f7982305443687c084c71d97a69563a525c641"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/fixed-01-source-copy-unrun-draft/fixed-01-preparation.json",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/fixed-01-source-copy-unrun-draft/fixed-01-preparation.json",
+      "sha256": "f2c1861a3ced0a6931036e0975f9d19c7d1b2e9641809d7f30bbc37c186ec1a7"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/overrides/ConfiguredWorldMapView.PortalLabels.cs",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/overrides/ConfiguredWorldMapView.PortalLabels.cs",
+      "sha256": "d93114429e6e1ebe463c50f4ae64dff371facb794f0ec6b2ecf58b4f48d50b25"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/overrides/ConfiguredWorldMapView.cs",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/overrides/ConfiguredWorldMapView.cs",
+      "sha256": "69cf23e9c97f0cad7052004d796f1aaa454b9dc01044af98fc5fa21190d56eca"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/overrides/ConfiguredWorldMapView.PortalLabels.cs",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/overrides/ConfiguredWorldMapView.PortalLabels.cs",
+      "sha256": "d93114429e6e1ebe463c50f4ae64dff371facb794f0ec6b2ecf58b4f48d50b25"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/overrides/ConfiguredWorldMapView.cs",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/first-01-preserved/overrides/ConfiguredWorldMapView.cs",
+      "sha256": "69cf23e9c97f0cad7052004d796f1aaa454b9dc01044af98fc5fa21190d56eca"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/map-original-portal-labels-native-owner-run-20261110.py",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/map-original-portal-labels-native-owner-run-20261110.py",
+      "sha256": "7716348f55f2ed91280e6b08c90bd3caeefd04e470baeb3819d53b3dd813c4f1"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/map-original-portal-labels-native-fixed01-owner-run-20261110.py",
+      "destination": "tests/WorldMapOriginalPortalLabelsNative/map-original-portal-labels-native-fixed01-owner-run-20261110.py",
+      "sha256": "207056ef46dedebd7bd0d12b6641e2572d2a40c9c7f2c4da2d6555f1ef0de4ab"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/docs/world-map-ui/original-portal-labels-native-20261110/RESULTS.md",
+      "destination": "docs/world-map-ui/original-portal-labels-native-20261110/RESULTS.md",
+      "sha256": "87773dd2ce6141ace3ffc9433a48f296336ea81e7748b35770c7d3607e579090"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/overrides/ConfiguredWorldMapView.cs",
+      "destination": "client/UI/ConfiguredWorldMapView.cs",
+      "sha256": "69cf23e9c97f0cad7052004d796f1aaa454b9dc01044af98fc5fa21190d56eca"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/overrides/ConfiguredWorldMapView.PortalLabels.cs",
+      "destination": "client/UI/ConfiguredWorldMapView.PortalLabels.cs",
+      "sha256": "d93114429e6e1ebe463c50f4ae64dff371facb794f0ec6b2ecf58b4f48d50b25"
+    },
+    {
+      "source": "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/docs/world-map-ui/original-portal-labels-native-20261110/publish-whitelist.json",
+      "destination": "docs/world-map-ui/original-portal-labels-native-20261110/publish-whitelist.json",
+      "sha256": "26fccb403fede044d5641ed68b3bdbb85fcbd3a6841ae9e9a4e90d291af08035"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+--- first01/prepare.py
++++ fixed01/fixed-01-prepare.py
+@@ -1,7 +1,7 @@
+ from pathlib import Path
+ import os,sys,json,hashlib,shutil,base64,zlib
+ here=Path(__file__).resolve().parent;repo=here.parents[1]
+-assert Path.cwd()==here and (here/'first-01.started').is_file()
++assert Path.cwd()==here and (here/'first-01.started').is_file() and (here/'fixed-01.started').is_file()
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+ def unique(pairs):
+  d={}
+@@ -23,13 +23,13 @@
+ assert (here/'xdg-runtime').stat().st_mode&0o777==0o700
+ inventory=load(repo/'docs/world-map-ui/curated-allmaps-design-20261110/NATIVE-RESOURCE-CACHE-INVENTORY.json',65536)
+ if sys.argv[1]=='prepare':
+- for target in ['local-packages','assets','fixture.json','compiled-source','preparation.receipt.json']:assert not(here/target).exists(),target
++ for target in ['fixture.json','compiled-source','preparation.receipt.json']:assert not(here/target).exists(),target
+  for group,donor,target in [('cacheFiles','cacheDonor','local-packages'),('assetsFiles','assetsDonor','assets')]:
+   for path,row in inventory[group].items():
+-   src=Path(inventory[donor])/path;assert src.stat().st_size==row['bytes'] and sha(src)==row['sha256'];dst=here/target/path;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(src,dst)
++   src=Path(inventory[donor])/path;assert src.stat().st_size==row['bytes'] and sha(src)==row['sha256'];dst=here/target/path;assert dst.is_file() and dst.stat().st_size==row['bytes'] and sha(dst)==row['sha256'],'existing first preparation copy changed'
+  original=load(repo/'tests/WorldMapCuratedAllMapsNative/fixed-01-preserved/fixture.json',2*1024*1024)
+  assert original['populationSha256']=='0cc8f13dd07f5bd1923fb9e1c5cc66f4f0c826708b14b8110aab26b4933f9816'
+- plan=load(repo/'docs/new-world-all31-normal-input-qa-20261026/source-portal-plan-NOT-ENGINE/portal-plan.json',1024*1024)
++ plan=load(repo/'docs/new-world-all31-normal-input-qa-20261026/source-portal-plan-NOT-ENGINE/portal-plan.json',1088*1024)
+  labels=load(repo/'tests/WorldMapPortalLabelSourceAudit/first-01-preserved/first-01.report.json',1024*1024)['rows'];assert len(labels)==3
+  portals=[]
+  for source in plan['sourceLinks']:

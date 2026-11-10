@@ -1,0 +1,14 @@
+{
+  "status": "prepared only, no retry run",
+  "fixedInput": "docs/new-world-all31-normal-input-qa-20261026/source-portal-plan-NOT-ENGINE/portal-plan.json",
+  "actualBytes": 1070659,
+  "oldLimit": 1048576,
+  "approvedLimit": 1114112,
+  "otherReadLimitsUnchanged": true,
+  "productionAndProbeUnchanged": true,
+  "resumeOnly": "reuse existing fully copied/pinned32 vendor files+8 assets; do not recopy, reset or clear; fixture/compiledsource/receipt/build must still not exist",
+  "firstPreserved": 22,
+  "inputManifest": "04a6ed4afef768a1cee48126e550cd8ad28d9b7d42b5d8742ff9fd154f77f5b8",
+  "unchangedGuard": "cumulative64MiB/60s768group512process384heap/allcache/2GiB/sharedlock",
+  "unrunDraftCorrection": "parent caught global replacement in source-copy; old draft and pins preserved, exact original mkdir/copy/hash source line restored; runtime not attempted"
+}

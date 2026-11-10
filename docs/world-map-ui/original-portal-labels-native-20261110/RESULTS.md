@@ -1,0 +1,22 @@
+# Three original map25 portal short labels
+
+## Verified result
+Corrected single run:4824 assertions across8 flow groups/14 observations, mostly repeated per-marker geometry checks, not4824 independent user scenarios. Build0warnings/0errors;19.06s; observed group440440KiB/process305584KiB; no guard stop. Actual viewport1920×1440 and560×1440, not full common-window/narrow-screen/OS/pixel/client/online acceptance.
+
+Three original type11 short labels (罗浮山/泉州府北/泉州府西) actually appeared at fit, zoom and rebuild. Actual source font shaping, image bounds, static-marker nonoverlap and draw order checked. Missing copied map25image resulted in no canvas/no labels and real missing-image message; only the target copy was temporarily relocated, restored in finally and independently rehashed. Othermap no labels; name/key/X mismatches omitted all3 without removing existingicons; target mismatch omitted1; catalog replacement removed1 and retired old nodes. Owner change retired prior labels. No stale deferred callbacks were added.
+
+Input is not described as“zero requests”: native label click then same coordinate with label hidden in fixture and existing portal-icon click each retained the old current-map PointWalk intent, repeated at two widths =6local intents. CurrentPointRequest was true at dispatch. NPC=0,Portal=0. No Main/network transport was invoked. Remote-map label click did not enable point walking. MouseFilter.Ignore does not suppress existing underlying map clicks.
+
+## Production scope and authority
+Exactly2production files: one new call in ConfiguredWorldMapView after static icons, plus PortalLabels partial. Only map25 rows281/282/283; exact current catalog reference,key,spawn,name,X/Z,target46/9/8. ExistingName,entryID,coordinates,destination and permissions untouched. Source label comes from the independently bounded source audit; target metadata comes from the historical retained-source plan, NOT its availability or route-proof conclusions. The test forces availability unknown to avoid treating historicalmetadata as admission. Catalog does not expose original prototype/hash fields, so renderer does not pretend to revalidate absent fields.
+
+14px existingSimHei/gold/blackoutline. NEW four-neighbor bounded placement, not original pixel layout. Avoid current staticNPC/portal markers and earlierlabels; omit if crowded. Dynamic player/runtime markers are not collision obstacles; drawing order keeps all latermarkers above labels. This test demonstrates authentic3 labels fit; it does not independently force every hypothetical crowding branch.
+
+Baseline is completed444 combination (Viewb871) with helper442 and SourcePointc53, not formal669 and not Outcome229. After444, the single View hunk produces69cf23; newpartiald93114. Full exact669→356→113→442→444 and newhunk two-order proof is retained. Publication must apply after each independently approved dependency, not overwrite unknown currentView changes. Main/SourcePoint are unchanged.
+
+## Failure and preparation history preserved
+First attempt stopped before fixture generation/compile/native because the source plan1070659B exceeded its original1MiB per-file input cap by22083B. It is a preparation failure, with0compile/0native cases. User explicitly approved raising ONLY this fixed file to1088KiB(1114112B) for one retry. All64MiB cumulative/60s/group768/process512/heap384/disk2GiB/serial-lock limits remained unchanged.
+
+An initial unrun retry draft accidentally replaced the later source-copy line while adapting cache reuse. Parent caught it before any execution. Its4files/pins are preserved separately; exact source mkdir/copy/hash logic was restored before the sole retry. This unrun mistake is not an executed failure nor an extra retry. Original first failure22files and successful76files are preserved with SHA checks; binaries/resources/cache remain local.32package files and8assets match originalpins after the run.25.png restored, no missing-phase residue. Target after preservation50610176B; lock release proven by reacquisition.
+
+42production/6fixture/18final inputs pinned. LoadedMVID/PEPDBassociation/normalizedchecksum and42document inclusion verified, not exhaustive SetEquals. Textual package includes original failure and unrun draft records, but excludes raw binaries/assets/cache and expanded fixture snapshots. Absolute historical source paths mean this package alone is not promised clean-clone runnable.

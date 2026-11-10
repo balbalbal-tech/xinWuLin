@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/prepare.py", line 32, in <module>
+    plan=load(repo/'docs/new-world-all31-normal-input-qa-20261026/source-portal-plan-NOT-ENGINE/portal-plan.json',1024*1024)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/WorldMapOriginalPortalLabelsNative/prepare.py", line 15, in load
+    assert 0<len(b)<=limit,str(p)
+           ^^^^^^^^^^^^^^^
+AssertionError: /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/docs/new-world-all31-normal-input-qa-20261026/source-portal-plan-NOT-ENGINE/portal-plan.json

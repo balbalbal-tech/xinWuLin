@@ -719,6 +719,7 @@ public partial class ConfiguredWorldMapView : Control
                 icon.TooltipText=$"传送入口 · {portal.Name} → {_state.Catalog?.Find(portal.TargetMapId)?.Name??portal.TargetMapId.ToString()}\nX {Number(portal.X)} / Z {Number(portal.Z)} · {portal.Provenance}\n静态目录入口，是否可用以入口列表及服务器为准。\n悬停只读；当前地图底图点击仅请求步行，其他地图只读，传送须显式选择入口。";
                 holder.AddChild(icon);
             }
+        AddOriginalPortalLabels(holder,portals,Point,size);
         // NEW outline identifies one static configuration point, not a live target.
         var preview=new Panel {Name="WorldMapEntityPointPreview",Size=new(24,24),MouseFilter=MouseFilterEnum.Ignore,Visible=false};
         preview.AddThemeStyleboxOverride("panel",new StyleBoxFlat {BgColor=Colors.Transparent,BorderColor=Ui.Gold,
