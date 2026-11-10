@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><SourceRoot Condition="'$(SourceRoot)'==''">$(MSBuildThisFileDirectory)../..</SourceRoot></PropertyGroup>
+<ItemGroup><ProjectReference Include="$(SourceRoot)/shared/Jianxia2.Shared.csproj"/>
+<Compile Include="$(SourceRoot)/client/Business/CombatTestWorldSyncBuffer.cs" Link="Buffer.cs"/>
+<Compile Include="$(SourceRoot)/client/Business/CombatTestEnvelope.cs" Link="Envelope.cs"/>
+<Compile Include="$(SourceRoot)/client/Business/AdventureEnvelope.cs" Link="AdventureEnvelope.cs"/>
+<Compile Include="$(SourceRoot)/client/Business/CombatTestItemGate.cs" Link="ItemGate.cs"/>
+<Compile Include="$(SourceRoot)/client/Business/CombatTestEquipmentAppearance.cs" Link="Equipment.cs"/>
+<Compile Include="$(SourceRoot)/client/Business/CombatTestClothingAppearance.cs" Link="Clothing.cs"/>
+<Compile Include="$(SourceRoot)/client/Business/CombatTestMonsterProjection.cs" Link="Monsters.cs"/>
+<Compile Include="$(SourceRoot)/client/Business/CombatTestWorldContract.cs" Link="CombatTestWorldContract.cs"/>
+<Compile Include="$(SourceRoot)/client/Business/AdventureNpcAssets.cs" Link="AdventureNpcAssets.cs"/>
+<Compile Include="$(SourceRoot)/client/Business/AdventureMapProfiles.cs" Link="AdventureMapProfiles.cs"/>
+<Compile Include="$(SourceRoot)/client/Business/CityTourNpcAssets.cs" Link="CityTourNpcAssets.cs"/>
+<Compile Include="$(SourceRoot)/client/Business/StarterTownNpcAssets.cs" Link="StarterTownNpcAssets.cs"/>
+<Compile Include="$(SourceRoot)/client/Business/CombatTestMapAssets.cs" Link="CombatTestMapAssets.cs"/>
+<Compile Include="$(SourceRoot)/client/Business/CombatTestMapSnapshot.cs" Link="CombatTestMapSnapshot.cs"/>
+<Compile Include="$(SourceRoot)/client/Business/CombatTestEquipmentDirectoryView.cs" Link="CombatTestEquipmentDirectoryView.cs"/>
+<Compile Include="$(SourceRoot)/client/Business/ConfiguredWeaponAppearance.cs" Link="ConfiguredWeaponAppearance.cs"/>
+<Compile Include="$(SourceRoot)/client/Business/FactionTravelAssets.cs" Link="FactionTravelAssets.cs"/>
+<Compile Include="$(SourceRoot)/client/Business/StationAssets.cs" Link="StationAssets.cs"/>
+<Compile Include="$(SourceRoot)/client/World/SourceGroundSampler.cs" Link="SourceGroundSampler.cs"/>
+<Compile Include="$(SourceRoot)/client/World/AssetFile.cs" Link="AssetFile.cs"/>
+</ItemGroup>  <PropertyGroup><EquipmentAppearanceSourceRoot>$(SourceRoot)</EquipmentAppearanceSourceRoot></PropertyGroup>
+  <Import Project="../EquipmentAppearanceResources.targets" />
+  <ItemGroup><Compile Include="$(SourceRoot)/client/World/SourceEquippedLocomotion.cs" Link="Production/SourceEquippedLocomotion.cs" /></ItemGroup>
+  <PropertyGroup><EquipmentLocomotionSourceRoot>$(SourceRoot)</EquipmentLocomotionSourceRoot></PropertyGroup>
+  <Import Project="../EquipmentLocomotionResources.targets" />
+</Project>

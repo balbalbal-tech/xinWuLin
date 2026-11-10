@@ -1,0 +1,31 @@
+BAG_CACHE_CONSUMER_INPUT_SHA_OK
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/equipment-worldsync-bag-quantity-validation-20261109/WorldSyncBag.csproj (in 67 ms).
+  WorldSyncBag -> /workspace/scratch/82170c2f696a/equipment-worldsync-bag-quantity-validation-20261109/bin/Debug/net8.0/WorldSyncBag.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.72
+PASS valid_single_bag_equipment_envelope
+PASS initial_single_equipment_full_prepared
+PASS malformed_stack_passes_wire_shape_only_2
+PASS new_hash_is_not_an_ownership_permission_2
+PASS full_stack_rejected_by_cache_consumer_2
+PASS rejection_keeps_accepted_cursor_2
+PASS valid_unchanged_can_still_reuse_old_rows_2
+PASS rejection_does_not_repair_or_mutate_reply_2
+PASS malformed_stack_passes_wire_shape_only_99
+PASS new_hash_is_not_an_ownership_permission_99
+PASS full_stack_rejected_by_cache_consumer_99
+PASS rejection_keeps_accepted_cursor_99
+PASS valid_unchanged_can_still_reuse_old_rows_99
+PASS rejection_does_not_repair_or_mutate_reply_99
+PASS valid_new_full_after_bad_reply_prepared
+PASS prepare_does_not_publish_new_cursor
+PASS only_commit_publishes_valid_new_cursor
+PASS old_hash_rejected_after_new_valid_commit
+PASS new_unchanged_preserves_single_quantity_and_server_denial
+PASS clear_requires_full_again
+WORLD_SYNC_BAG_QUANTITY PASS 20
