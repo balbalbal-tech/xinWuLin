@@ -1,0 +1,34 @@
+# 隐藏入口定位回调：只读复现计划，未运行
+
+149实际33源、Probe/项目配置、PE/PDB、receipt、PASS/文本/geometry/log/result/disk已逐hash保存在原工程combined-layout-snapshot。含所有历史快照当前累计6410240B，复用工程及同一资产symlink，预算仍累计32MiB、60秒/group768/process512及原disk/runtime.lock，不创建工作树。此次尚未改Probe、production或任何冻结候选。
+
+## 精确调用链
+
+ConfiguredWorldMapView.BuildDetail为当前目录portal创建locate按钮，其Pressed闭包验证generation、catalog identity、selected map、ExperimentalMapAllowed和底图投影/scroll有效性；CanLocatePortal调用TryCenter。通过后写底图scroll.Horizontal/Vertical，再EnsureControlVisible到底图。该闭包未看整行Visible。
+
+AddPortalDestinationFilter输入TextChanged调用Refresh，WorldMapPortalFilter.Matches决定row.Visible；不替换catalog、owner或generation。action和preview闭包另外检查整行IsVisibleInTree。因此已捕获的同owner隐藏行locate与另两按钮存在静态差异，尚未实测。
+
+## 最小矩阵与观察量
+
+1. 使用149受控Catalog和真实地图2投影/原图，在正常Open/选择当前图后，通过真实缩放按钮扩大底图（最多原MaxStep内），原生滚轮定位到与入口TryCenter目标不同的合法scroll位置。不得修改owner私有字段、伪造当前代数或改变入口坐标来强造变化。先确认真实CanLocate可用及至少一个轴有滚动范围；若无可观察差异记录inconclusive，不能声称复现。
+2. 捕获真实WorldMapLocatePortal_102、WorldMapPortalPreview_102、WorldMapPortal_102和整行，记录当前map/selected/owner/generation、scroll/页大小、行可见及两类游戏请求计数。通过真实键盘向WorldMapPortalDestinationFilter输入14，实际隐藏目标图25的102行，核owner/catalog/generation和控件身份未变。
+3. 在隐藏后记录基线；先触发捕获的preview/action原Pressed作为门对照，再触发locate原Pressed模拟已排队事件。该步不是声称隐藏控件可被正常鼠标点击。逐次记录底图scroll、外层detail scroll、静态marker及notice、map/selected/owner/generation和NPC/portal请求数。若locate令scroll变化且选择/请求不变，结论仅为隐藏旧回调仍改变只读视野。
+4. 清空同一真实输入，重新显示原行，正常指针点击locate应仍工作。用公开SetLocation更换真实owner后再触发捕获旧按钮，应无变化/请求。先做560宽；1920宽仅在同预算预先完整矩阵中安排，不因失败放宽或替换目标。
+
+## 后续条件
+
+只有实际确认隐藏行locate改变视野，才考虑在该闭包补与preview/action一致的整行存活/可见门，保持位置/范围/owner检查和核心导航完全不变。未确认前不提交修复。任何新输出独立hidden-locate前缀，旧149和两次组合失败不覆盖。新测试必须先获独占窗口，此计划不等于已经执行或证明缺陷。
+
+## 首次尝试：编译失败，未进入View
+
+已准备并在授权窗口执行，首次编译CS0136：Probe的入口局部变量row与同一方法前面PDB源码核验foreach的row命名冲突。exit1、bounded_failure=null，3.51秒，group383032KiB/process231136KiB，无资源触限，未进入Godot/View；没有任何隐藏定位实测结论，也不是inconclusive运行结果。原Probe/日志/receipt与prepared pins保留，生产和149完整快照未变，锁已实际核释放。仅需fixture局部变量改名为portalRow，但当前未改或自动重跑。
+
+## fixed02复现结果
+
+仅新局部row及其引用更名portalRow，断言/步骤/生产不变；差异见fixed02-fixture-only.patch。首次Probe/hash/编译失败及原receipt原样保留。为PDB源码身份验收只更新运行receipt的Probe哈希，原receipt在文档根保全，fixed02独立receipt也保存；run-hidden-fixed02.sh只改首次prepare为验证已有固定receipt，构建/原guard预算不变。
+
+63项通过，0W/0E、exit0/bounded_failure=null，8.28秒，group418512KiB/process265672KiB，无资源触限；结束核锁空闲。全部当前源与149快照hash一致（Probe匹配修正版hash）。
+
+560宽真实UI：原生缩放/滚轮后innerY60；原生目的地输入14隐藏102，owner8/generation11/map2/selected2未变。隐藏preview/action不改scroll；对已捕获locate发送原Pressed后innerY60→36，外层仍84、marker不变，NPC/portal请求始终0。清空后真实指针定位到36，公开SetLocation变owner9后旧三控件无效。说明同owner隐藏回调还能改变只读底图视野，不是正常指针能点击隐藏控件的证据，更不是移动/传送权限漏洞。
+
+下一最小候选可只在locate原闭包前置整行有效/可见检查，与preview/action一致；其余owner、catalog、地图、投影、scroll和权限条件保持不动。当前尚未修改生产或候选guard，也没有再次运行。

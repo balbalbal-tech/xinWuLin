@@ -74,7 +74,7 @@ public partial class Probe:Node
   Check(requests.Count==0&&npcRequests==0,"typing and role changes dispatch no actions");
  }
  public override async void _Ready(){try{
-  using var receipt=JsonDocument.Parse(File.ReadAllText(ProjectSettings.GlobalizePath("res://combined-layout-receipt.json")));
+  using var receipt=JsonDocument.Parse(File.ReadAllText(ProjectSettings.GlobalizePath("res://hidden-locate-guard-receipt.json")));
   string module=ProjectSettings.GlobalizePath("res://.godot/mono/temp/bin/Debug/WorldMapPortalEvidenceNative");
   using var pe=new PEReader(File.OpenRead(module+".dll"));var metadata=pe.GetMetadataReader();
   Check(typeof(Probe).Assembly.ManifestModule.ModuleVersionId==metadata.GetGuid(metadata.GetModuleDefinition().Mvid),"loaded PE identity");
@@ -86,47 +86,44 @@ public partial class Probe:Node
   Check(typeof(ConfiguredWorldMapView).Assembly==typeof(Probe).Assembly&&typeof(NewConfiguredPortalFeedback).Assembly==typeof(Probe).Assembly,"View and feedback are candidate source, not old DLL");
   GetTree().Root.Size=new(1920,1080);GetTree().Root.ContentScaleSize=new(1920,1080);GetTree().Root.ContentScaleMode=Window.ContentScaleModeEnum.CanvasItems;
   var canvas=new CanvasLayer();AddChild(canvas);view=new();canvas.AddChild(view);view.PortalWalkRequested+=requests.Add;view.NpcWalkRequested+=_=>npcRequests++;
-  view.SetCatalog(Catalog());await Open(2,2);await SearchInputs();
-  Unknown(102,false,false);
-  var blocked=Find<Button>("WorldMapPortal_103");Check(blocked.Disabled&&blocked.GetTooltip().Contains("诊断码：target_not_navigable"),"known failure retains actual diagnostic");
-  Check(RowLabel(103).Text.Contains(NewConfiguredPortalFeedback.Blocked("target_not_navigable")),"known failure label preserved");
-  blocked.EmitSignal(Button.SignalName.Pressed);Check(requests.Count==0,"known blocked callback refused");
-  var known=Find<Button>("WorldMapPortal_101");Check(!known.Disabled&&known.GetTooltip().StartsWith("请求步行"),"known available current entry enabled");
-  await Click(known);Check(requests.Count==1&&requests[0]==new WorldMapPortalSelection("known",2,101,epoch),"explicit native click retains exact admitted portal request");
-  var stale=known;view.SetExperimentalMapScope([2],true,"测试范围限制");stale.EmitSignal(Button.SignalName.Pressed);Check(requests.Count==1,"scope rebuild retires old callback");await Frames();
-  Unknown(102,false,true);Check(Find<Button>("WorldMapPortal_101").Disabled,"known out-of-scope target still disabled");
-  view.SetExperimentalMapScope(null,true,"");await Frames();
-  await Open(2,14);Unknown(104,true,false);
-  await Click(Find<Button>("WorldMapPortal_104"));Check(requests.Count==1,"native click on disabled remote unknown sends nothing");
-  await Open(14,14);Unknown(104,false,false);Check(requests.Count==1,"arriving alone does not turn retained evidence into permission");
-  // Only a replacement observed catalog may supply Available=true; arrival cannot.
-  var oldUnknown=Find<Button>("WorldMapPortal_104");view.SetCatalog(Catalog(true));oldUnknown.EmitSignal(Button.SignalName.Pressed);Check(requests.Count==1,"catalog replacement retires previous evidence callback");await Frames();
-  var observed=Find<Button>("WorldMapPortal_104");Check(!observed.Disabled&&!observed.GetTooltip().Contains("待核验"),"new observed catalog replaces unknown state");
-  await Click(observed);Check(requests.Count==2&&requests[^1]==new WorldMapPortalSelection("future",14,104,epoch),"new observed catalog supports explicit current-map request");
-  var at=await Down(observed);view.SetLocation(14,50,50,++epoch);observed.EmitSignal(Button.SignalName.Pressed);await Up(at);Check(!view.IsOpen&&requests.Count==2,"owner change retires held old callback");
-  await Open(14,14);observed=Find<Button>("WorldMapPortal_104");at=await Down(observed);view.Close();observed.EmitSignal(Button.SignalName.Pressed);await Up(at);Check(requests.Count==2,"close retires queued/held callbacks");
-  await Open(2,2);GetTree().Root.Size=new(560,800);GetTree().Root.ContentScaleSize=new(560,800);await Frames();await Frames();
-  Unknown(102,false,false);
-  var panel=Find<PanelContainer>("WorldMapPanel");
-  var focus=GetViewport().GuiGetFocusOwner();
-  object? Private(string name)=>typeof(ConfiguredWorldMapView).GetField(name,System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)?.GetValue(view);
-  var trace=new{checksBeforePanel=checks,viewport=GetViewport().GetVisibleRect().ToString(),rootSize=GetTree().Root.Size.ToString(),rootScaleSize=GetTree().Root.ContentScaleSize.ToString(),viewRect=view.GetRect().ToString(),viewGlobal=view.GetGlobalRect().ToString(),panelRect=panel.GetRect().ToString(),panelGlobal=panel.GetGlobalRect().ToString(),panelTransform=panel.GetGlobalTransform().ToString(),focus=focus?.GetPath().ToString(),pendingResize=Private("_pendingResizeGeneration")?.ToString(),pendingQueued=Private("_pendingResizeQueued")?.ToString(),resizeButtons=Private("_resizeButtons")?.ToString(),controls=Nodes(panel).OfType<Control>().Select(c=>new{path=c.GetPath().ToString(),type=c.GetType().Name,visible=c.IsVisibleInTree(),local=c.GetRect().ToString(),global=c.GetGlobalRect().ToString(),minimum=c.GetMinimumSize().ToString(),combinedMinimum=c.GetCombinedMinimumSize().ToString(),customMinimum=c.CustomMinimumSize.ToString(),focus=c.HasFocus()}).ToArray()};
-  string traceJson=JsonSerializer.Serialize(trace,new JsonSerializerOptions{WriteIndented=true});File.WriteAllText(ProjectSettings.GlobalizePath("res://combined-layout-geometry.json"),traceJson);GD.Print(traceJson);
-  Check(panel.Size.X<=560&&panel.Size.X>0,"narrow panel remains within viewport width");
-  var localInput=Find<LineEdit>("WorldMapEntitySearch");Check(localInput.GetTooltip().Contains("#123")&&localInput.Size.X>0&&localInput.Size.X<=560,"narrow local input has complete tooltip and bounded geometry");
-  var unknownLabel=RowLabel(102);Check(unknownLabel.Text.Contains("是否可通行仍未知")&&unknownLabel.Size.X>0&&unknownLabel.Size.X<=560,"narrow unknown row full text and bounded geometry");
-  Check(unknownLabel.Size.X>=200&&unknownLabel.Size.Y<400&&unknownLabel.Size.Y>=unknownLabel.GetLineCount()*unknownLabel.GetLineHeight(),"unknown text gets readable width and complete bounded height");
-  foreach(string name in new[]{"WorldMapLocatePortal_102","WorldMapPortalPreview_102","WorldMapPortal_102"})
+  GetTree().Root.Size=new(560,800);GetTree().Root.ContentScaleSize=new(560,800);await Frames();
+  view.SetCatalog(Catalog());await Open(2,2);
+  for(int i=0;i<4;i++)await Click(Find<Button>("WorldMapLocalZoomIn"));
+  var locate=Find<Button>("WorldMapLocatePortal_102");var preview=Find<Button>("WorldMapPortalPreview_102");var action=Find<Button>("WorldMapPortal_102");var portalRow=Find<Container>("WorldMapPortalRow_102");
+  var image=Find<ScrollContainer>("WorldMapLocalImageScroll");var outer=Find<ScrollContainer>("WorldMapDetailsScroll");
+  outer.EnsureControlVisible(image);await Frames();
+  var at=image.GetGlobalRect().GetCenter();
+  GetViewport().PushInput(new InputEventMouseMotion{Position=at,GlobalPosition=at},true);
+  for(int i=0;i<12;i++){GetViewport().PushInput(new InputEventMouseButton{Position=at,GlobalPosition=at,ButtonIndex=MouseButton.WheelDown,Pressed=true},true);GetViewport().PushInput(new InputEventMouseButton{Position=at,GlobalPosition=at,ButtonIndex=MouseButton.WheelDown,Pressed=false},true);await Frames();}
+  var state=(WorldMapWindowState)typeof(ConfiguredWorldMapView).GetField("_state",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)!.GetValue(view)!;
+  long generation=state.ViewGeneration,owner=state.OwnerEpoch;var catalogIdentity=state.Catalog;
+  object Snapshot(string stage)
   {
-   var button=Find<Button>(name);
-   for(Node? ancestor=button.GetParent();ancestor is not null;ancestor=ancestor.GetParent())if(ancestor is ScrollContainer scroll){scroll.EnsureControlVisible(button);await Frames();}
-   var rect=button.GetGlobalRect();Check(rect.Position.X>=0&&rect.End.X<=560&&rect.Position.Y>=0&&rect.End.Y<=800,"narrow original action entirely inside viewport: "+name);
+   var marker=(Control?)typeof(ConfiguredWorldMapView).GetField("_detailEntityPreview",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)?.GetValue(view);
+   return new{stage,current=state.CurrentMapId,selected=state.SelectedMapId,owner=state.OwnerEpoch,generation=state.ViewGeneration,innerX=image.ScrollHorizontal,innerY=image.ScrollVertical,outerX=outer.ScrollHorizontal,outerY=outer.ScrollVertical,pageX=image.GetHScrollBar().Page,pageY=image.GetVScrollBar().Page,maxX=image.GetHScrollBar().MaxValue,maxY=image.GetVScrollBar().MaxValue,rowVisible=portalRow.IsVisibleInTree(),locateDisabled=locate.Disabled,markerVisible=marker?.Visible,markerPosition=marker?.Position.ToString(),portalRequests=requests.Count,npcRequests};
   }
-  records.Add(new{width=560,panelWidth=panel.Size.X,inputWidth=localInput.Size.X,labelWidth=unknownLabel.Size.X,tooltip=localInput.GetTooltip(),pixelVerified=false});
-  Check(npcRequests==0&&requests.Count==2,"combined search/narrow layout never adds action requests");
+  records.Add(Snapshot("before_filter"));
+  await Type(Find<LineEdit>("WorldMapPortalDestinationFilter"),"14");
+  Check(!portalRow.IsVisibleInTree()&&ReferenceEquals(locate,Find<Button>("WorldMapLocatePortal_102")),"native filter hides same captured row");
+  Check(state.OwnerEpoch==owner&&state.ViewGeneration==generation&&ReferenceEquals(state.Catalog,catalogIdentity),"filter does not fake or replace owner/generation/catalog");
+  records.Add(Snapshot("hidden_baseline"));
+  int baselineX=image.ScrollHorizontal,baselineY=image.ScrollVertical;
+  preview.EmitSignal(Button.SignalName.Pressed);action.EmitSignal(Button.SignalName.Pressed);await Frames();
+  Check(image.ScrollHorizontal==baselineX&&image.ScrollVertical==baselineY&&requests.Count==0&&npcRequests==0,"hidden preview/action cannot move view or request gameplay");
+  records.Add(Snapshot("hidden_preview_action"));
+  locate.EmitSignal(Button.SignalName.Pressed);await Frames();records.Add(Snapshot("hidden_locate"));
+  bool moved=image.ScrollHorizontal!=baselineX||image.ScrollVertical!=baselineY;
+  Check(!moved,"hidden locate no longer changes readonly scroll");
+  Check(state.OwnerEpoch==owner&&state.ViewGeneration==generation&&state.CurrentMapId==2&&state.SelectedMapId==2&&requests.Count==0&&npcRequests==0,"locate observation changes no owner/selection/gameplay");
+  await Type(Find<LineEdit>("WorldMapPortalDestinationFilter"),"");Check(portalRow.IsVisibleInTree(),"clearing native filter restores same row");await Click(locate);records.Add(Snapshot("restored_native_click"));
+  Check(requests.Count==0&&npcRequests==0,"normal locate remains read only");
+  int oldX=image.ScrollHorizontal,oldY=image.ScrollVertical;
+  view.SetLocation(2,50,50,++epoch);locate.EmitSignal(Button.SignalName.Pressed);preview.EmitSignal(Button.SignalName.Pressed);action.EmitSignal(Button.SignalName.Pressed);
+  Check(!view.IsOpen&&image.ScrollHorizontal==oldX&&image.ScrollVertical==oldY&&requests.Count==0&&npcRequests==0,"public owner replacement retires all three old callbacks");
+  records.Add(new{outcome=moved?"unexpected_hidden_scroll_change":"hidden_locate_scroll_guarded",moved,ownerBefore=owner,ownerAfter=state.OwnerEpoch});
   view.Free();canvas.Free();
-  File.WriteAllText(ProjectSettings.GlobalizePath("res://combined-layout-native-text.json"),JsonSerializer.Serialize(records,new JsonSerializerOptions{WriteIndented=true}));
+  File.WriteAllText(ProjectSettings.GlobalizePath("res://hidden-locate-guard-native-text.json"),JsonSerializer.Serialize(records,new JsonSerializerOptions{WriteIndented=true}));
   var result=new{checks,currentSourceFiles=receipt.RootElement.GetProperty("currentSources").EnumerateObject().Count(),controlledCatalog=true,currentSourceOverrides=true,nativePointer=true,mainInvoked=false,serverInvoked=false,visualAccepted=false,portalRequests=requests.Count};
-  File.WriteAllText(ProjectSettings.GlobalizePath("res://combined-layout-PASS.json"),JsonSerializer.Serialize(result));GD.Print(JsonSerializer.Serialize(result));GetTree().Quit(0);
+  File.WriteAllText(ProjectSettings.GlobalizePath("res://hidden-locate-guard-PASS.json"),JsonSerializer.Serialize(result));GD.Print(JsonSerializer.Serialize(result));GetTree().Quit(0);
  }catch(Exception e){GD.PrintErr(e);GetTree().Quit(1);}}
 }

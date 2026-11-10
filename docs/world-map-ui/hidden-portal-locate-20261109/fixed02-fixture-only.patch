@@ -1,0 +1,34 @@
+--- first/Probe.cs
++++ fixed02/Probe.cs
+@@ -89,7 +89,7 @@
+   GetTree().Root.Size=new(560,800);GetTree().Root.ContentScaleSize=new(560,800);await Frames();
+   view.SetCatalog(Catalog());await Open(2,2);
+   for(int i=0;i<4;i++)await Click(Find<Button>("WorldMapLocalZoomIn"));
+-  var locate=Find<Button>("WorldMapLocatePortal_102");var preview=Find<Button>("WorldMapPortalPreview_102");var action=Find<Button>("WorldMapPortal_102");var row=Find<Container>("WorldMapPortalRow_102");
++  var locate=Find<Button>("WorldMapLocatePortal_102");var preview=Find<Button>("WorldMapPortalPreview_102");var action=Find<Button>("WorldMapPortal_102");var portalRow=Find<Container>("WorldMapPortalRow_102");
+   var image=Find<ScrollContainer>("WorldMapLocalImageScroll");var outer=Find<ScrollContainer>("WorldMapDetailsScroll");
+   outer.EnsureControlVisible(image);await Frames();
+   var at=image.GetGlobalRect().GetCenter();
+@@ -100,11 +100,11 @@
+   object Snapshot(string stage)
+   {
+    var marker=(Control?)typeof(ConfiguredWorldMapView).GetField("_detailEntityPreview",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)?.GetValue(view);
+-   return new{stage,current=state.CurrentMapId,selected=state.SelectedMapId,owner=state.OwnerEpoch,generation=state.ViewGeneration,innerX=image.ScrollHorizontal,innerY=image.ScrollVertical,outerX=outer.ScrollHorizontal,outerY=outer.ScrollVertical,pageX=image.GetHScrollBar().Page,pageY=image.GetVScrollBar().Page,maxX=image.GetHScrollBar().MaxValue,maxY=image.GetVScrollBar().MaxValue,rowVisible=row.IsVisibleInTree(),locateDisabled=locate.Disabled,markerVisible=marker?.Visible,markerPosition=marker?.Position.ToString(),portalRequests=requests.Count,npcRequests};
++   return new{stage,current=state.CurrentMapId,selected=state.SelectedMapId,owner=state.OwnerEpoch,generation=state.ViewGeneration,innerX=image.ScrollHorizontal,innerY=image.ScrollVertical,outerX=outer.ScrollHorizontal,outerY=outer.ScrollVertical,pageX=image.GetHScrollBar().Page,pageY=image.GetVScrollBar().Page,maxX=image.GetHScrollBar().MaxValue,maxY=image.GetVScrollBar().MaxValue,rowVisible=portalRow.IsVisibleInTree(),locateDisabled=locate.Disabled,markerVisible=marker?.Visible,markerPosition=marker?.Position.ToString(),portalRequests=requests.Count,npcRequests};
+   }
+   records.Add(Snapshot("before_filter"));
+   await Type(Find<LineEdit>("WorldMapPortalDestinationFilter"),"14");
+-  Check(!row.IsVisibleInTree()&&ReferenceEquals(locate,Find<Button>("WorldMapLocatePortal_102")),"native filter hides same captured row");
++  Check(!portalRow.IsVisibleInTree()&&ReferenceEquals(locate,Find<Button>("WorldMapLocatePortal_102")),"native filter hides same captured row");
+   Check(state.OwnerEpoch==owner&&state.ViewGeneration==generation&&ReferenceEquals(state.Catalog,catalogIdentity),"filter does not fake or replace owner/generation/catalog");
+   records.Add(Snapshot("hidden_baseline"));
+   int baselineX=image.ScrollHorizontal,baselineY=image.ScrollVertical;
+@@ -114,7 +114,7 @@
+   locate.EmitSignal(Button.SignalName.Pressed);await Frames();records.Add(Snapshot("hidden_locate"));
+   bool moved=image.ScrollHorizontal!=baselineX||image.ScrollVertical!=baselineY;
+   Check(state.OwnerEpoch==owner&&state.ViewGeneration==generation&&state.CurrentMapId==2&&state.SelectedMapId==2&&requests.Count==0&&npcRequests==0,"locate observation changes no owner/selection/gameplay");
+-  await Type(Find<LineEdit>("WorldMapPortalDestinationFilter"),"");Check(row.IsVisibleInTree(),"clearing native filter restores same row");await Click(locate);records.Add(Snapshot("restored_native_click"));
++  await Type(Find<LineEdit>("WorldMapPortalDestinationFilter"),"");Check(portalRow.IsVisibleInTree(),"clearing native filter restores same row");await Click(locate);records.Add(Snapshot("restored_native_click"));
+   Check(requests.Count==0&&npcRequests==0,"normal locate remains read only");
+   int oldX=image.ScrollHorizontal,oldY=image.ScrollVertical;
+   view.SetLocation(2,50,50,++epoch);locate.EmitSignal(Button.SignalName.Pressed);preview.EmitSignal(Button.SignalName.Pressed);action.EmitSignal(Button.SignalName.Pressed);

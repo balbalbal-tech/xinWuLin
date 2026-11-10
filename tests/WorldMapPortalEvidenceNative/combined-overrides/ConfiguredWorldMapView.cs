@@ -403,7 +403,8 @@ public partial class ConfiguredWorldMapView : Control
                 WorldMapLocalZoom.TryCenter(map,portal.X,portal.Z,1,1,1,1,out _);
             var locate=Ui.Button("底图定位入口",()=>
             {
-                if(!Current(generation)||!ReferenceEquals(catalog,_state.Catalog)||selected.Id!=_state.SelectedMapId||
+                if(!Current(generation)||!GodotObject.IsInstanceValid(row)||!row.IsInsideTree()||!row.IsVisibleInTree()||
+                    !ReferenceEquals(catalog,_state.Catalog)||selected.Id!=_state.SelectedMapId||
                     !ExperimentalMapAllowed(selected.Id)||!CanLocatePortal()||_detailImageScroll is not{} scroll||
                     !GodotObject.IsInstanceValid(scroll)||!scroll.IsInsideTree())return;
                 if(!WorldMapLocalZoom.TryCenter(_detailImageMap,portal.X,portal.Z,_detailImageSize.X,_detailImageSize.Y,
