@@ -1,0 +1,55 @@
+--- a/client/Business/ConfiguredWorld/NewConfiguredPortalFeedback.cs
++++ b/client/Business/ConfiguredWorld/NewConfiguredPortalFeedback.cs
+@@ -36,11 +36,29 @@
+         };
+         return reason is null ? "操作未完成：" + code : "传送未完成：" + reason + "。\n诊断码：" + code;
+     }
++    // Retained directory evidence is not a confirmed server rejection.
++    public static string WorldMapAvailability(bool available,bool availabilityKnown,string code)
++    {
++        if(!availabilityKnown)return "待核验：来源连接尚未在其所在地图核验；是否可通行仍未知。";
++        return available?"":Blocked(code);
++    }
+     // NEW explanation only. The View retains its own disabled/request gates.
+     // Availability diagnostics take priority over local scope or map position.
+     public static string WorldMapActionHint(bool available, string code, bool scopeAllowed,
+         bool currentMap, string? scopeReason)
++        => WorldMapActionHint(available,code,scopeAllowed,currentMap,scopeReason,true);
++
++    // Keep the original five-argument CLR signature, not only optional-argument
++    // source compatibility. The explicit evidence overload never changes admission.
++    public static string WorldMapActionHint(bool available,string code,bool scopeAllowed,
++        bool currentMap,string? scopeReason,bool availabilityKnown)
+     {
++        if(!availabilityKnown)
++            return WorldMapAvailability(available,false,code)+
++                (!scopeAllowed?"\nNEW：当前范围未开放此传送入口。"+
++                    (string.IsNullOrWhiteSpace(scopeReason)?"":"\n"+scopeReason):
++                 currentMap?"\n请核对本图实际入口；此未核验资料不能发起传送。":
++                    "\n需先到达来源地图核验；此按钮不能跨图寻路或远程传送。");
+         if (!available) return Blocked(code) + "\n诊断码：" + code;
+         if (!scopeAllowed) return "NEW：当前范围未开放此传送入口。" +
+             (string.IsNullOrWhiteSpace(scopeReason) ? "" : "\n" + scopeReason);
+--- a/client/UI/ConfiguredWorldMapView.cs
++++ b/client/UI/ConfiguredWorldMapView.cs
+@@ -390,8 +390,10 @@
+         {
+             var row = new HBoxContainer(); portalRows.AddChild(row);portalFilterRows.Add((row,portal));
+             row.AddChild(Icon("icon_chuansong", new(24, 24)));
++            string availabilityText=Jianxia2.Client.Business.ConfiguredWorld.NewConfiguredPortalFeedback.WorldMapAvailability(
++                portal.Available,portal.AvailabilityKnown,portal.AvailabilityCode);
+             var label = Ui.Wrap($"{portal.Name} → {catalog.Find(portal.TargetMapId)?.Name}\nX {Number(portal.X)} / Z {Number(portal.Z)} · {portal.Provenance}" +
+-                (!portal.Available ? " · " + Jianxia2.Client.Business.ConfiguredWorld.NewConfiguredPortalFeedback.Blocked(portal.AvailabilityCode) : ""), 17);
++                (availabilityText.Length>0?" · "+availabilityText:""), 17);
+             row.AddChild(label);
+             bool CanLocatePortal()=>_detailImageMap is{} map&&map.MapId==selected.Id&&
+                 WorldMapLocalZoom.TryCenter(map,portal.X,portal.Z,1,1,1,1,out _);
+@@ -421,7 +423,7 @@
+             action.Name = "WorldMapPortal_" + portal.SpawnId; action.Disabled = !ExperimentalPortalAllowed(portal) || selected.Id != _state.CurrentMapId || !portal.Available;
+             action.TooltipText = Jianxia2.Client.Business.ConfiguredWorld.NewConfiguredPortalFeedback.WorldMapActionHint(
+                 portal.Available, portal.AvailabilityCode, ExperimentalPortalAllowed(portal),
+-                selected.Id == _state.CurrentMapId, _experimentalMapReason); row.AddChild(action);
++                selected.Id == _state.CurrentMapId, _experimentalMapReason, portal.AvailabilityKnown); row.AddChild(action);
+         }
+         AddPortalDestinationFilter(catalog,portalScroll,portalFilterRows,generation);
+         // NEW configuration search only. The original curated NPC table is not restored.
