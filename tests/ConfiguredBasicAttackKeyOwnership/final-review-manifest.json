@@ -1,0 +1,108 @@
+{
+  "status": "isolated candidate; 32 native checks passed; production not applied",
+  "checks": 32,
+  "patch": "tests/ConfiguredBasicAttackKeyOwnership/basic-attack-key.patch",
+  "patch_sha256": "4e6d076c487d482ca6c38c93968af5c581bfada78d549f8edce794133108f491",
+  "production_files": [
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.BasicAttack.cs",
+      "candidate": "tests/ConfiguredBasicAttackKeyOwnership/Candidate.BasicAttack.cs.txt",
+      "baseline_sha256": "d513383dbea50fd2639668d00f02d4acbd8faf9a635b6064abf68297170b2977",
+      "candidate_sha256": "8a5beaa978ce309a70ab8bf4edda330827afcc10c6a9e0b38066677c60042919"
+    },
+    {
+      "path": "client/Business/New_ConfiguredBasicAttackShortcut.cs",
+      "candidate": "tests/ConfiguredBasicAttackKeyOwnership/New_ConfiguredBasicAttackShortcut.cs",
+      "baseline_sha256": null,
+      "candidate_sha256": "96c83a8151aa37832b9705160be1933cd367c034ebf8dd328dcec600e87250a4"
+    }
+  ],
+  "text_files": [
+    {
+      "path": "tests/ConfiguredBasicAttackKeyOwnership/ActualHandler.cs",
+      "sha256": "e3b49ff7a9bd6d75c4d8162218fd3d245f21fa59e04b8c8383b7ec12093cc975"
+    },
+    {
+      "path": "tests/ConfiguredBasicAttackKeyOwnership/Candidate.BasicAttack.cs.txt",
+      "sha256": "8a5beaa978ce309a70ab8bf4edda330827afcc10c6a9e0b38066677c60042919"
+    },
+    {
+      "path": "tests/ConfiguredBasicAttackKeyOwnership/ConfiguredBasicAttackKeyOwnership.csproj",
+      "sha256": "0c32dab832ffe56830568378edfbee37446f39054341fed82596208627747d0d"
+    },
+    {
+      "path": "tests/ConfiguredBasicAttackKeyOwnership/FixtureContext.cs",
+      "sha256": "dfe0b8c7aa40b6abd86bd6de4e07b8c4df14d1773cbb1995f726783830087293"
+    },
+    {
+      "path": "tests/ConfiguredBasicAttackKeyOwnership/KeyDispatchProbe.cs",
+      "sha256": "b4e7f8a053ce5b15dd9a6b44348e23ce932648d7299455f877bda85df2296899"
+    },
+    {
+      "path": "tests/ConfiguredBasicAttackKeyOwnership/Main.tscn",
+      "sha256": "9603d764bbe151597726a1527ce993d7a35937cacfd67091066bdf48337ea8f7"
+    },
+    {
+      "path": "tests/ConfiguredBasicAttackKeyOwnership/New_ConfiguredBasicAttackShortcut.cs",
+      "sha256": "96c83a8151aa37832b9705160be1933cd367c034ebf8dd328dcec600e87250a4"
+    },
+    {
+      "path": "tests/ConfiguredBasicAttackKeyOwnership/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "tests/ConfiguredBasicAttackKeyOwnership/README.md",
+      "sha256": "9ddf9f7b7576f61a232b7a48c4bbfcf01a9e6b586aceebf5809ac32f5c28d682"
+    },
+    {
+      "path": "tests/ConfiguredBasicAttackKeyOwnership/basic-attack-key.patch",
+      "sha256": "4e6d076c487d482ca6c38c93968af5c581bfada78d549f8edce794133108f491"
+    },
+    {
+      "path": "tests/ConfiguredBasicAttackKeyOwnership/engine-first.log.txt",
+      "sha256": "dee42a425b7b64ac0b2c8f3f7fcb577b0a304786d538bab7e340d97075b6d393"
+    },
+    {
+      "path": "tests/ConfiguredBasicAttackKeyOwnership/first.disk.json",
+      "sha256": "6b59c4bca2af9b1395cb8d20e68733fdb1d656e0c89b3564e52de4c67ea65536"
+    },
+    {
+      "path": "tests/ConfiguredBasicAttackKeyOwnership/first.log.result.json",
+      "sha256": "f09870967d557320cd424e7e5a12dcea1d9f5aba79944ed3c4e095d0dd19bd26"
+    },
+    {
+      "path": "tests/ConfiguredBasicAttackKeyOwnership/first.log.txt",
+      "sha256": "76ef67ba8ee08cbca2dbb0935380c9ebea553cb65f536624749a6e79f6d7a4d8"
+    },
+    {
+      "path": "tests/ConfiguredBasicAttackKeyOwnership/input-pins.json",
+      "sha256": "0692fe727e64a492f78132f86d35352c48cb77baa00ed9db6267ba525c52bd8f"
+    },
+    {
+      "path": "tests/ConfiguredBasicAttackKeyOwnership/lock-admission-first.json",
+      "sha256": "6585ff68c8a16f0f4f244056bf232eb9212924965768cd1c08cd4d427ce47b79"
+    },
+    {
+      "path": "tests/ConfiguredBasicAttackKeyOwnership/owner_run.py",
+      "sha256": "c5f8ecdb9ef59bc315b2f473fba73c9092ce035d70e0f638a9e6c70e645d6604"
+    },
+    {
+      "path": "tests/ConfiguredBasicAttackKeyOwnership/project.godot",
+      "sha256": "f508529bcb7532fb55b0a7157cb3ecc84414e7ad1200fd242e0cd8145654260a"
+    },
+    {
+      "path": "tests/ConfiguredBasicAttackKeyOwnership/result-review.md",
+      "sha256": "925fcad53c6f0b26f57d30944cf11b9ef9df310e2e2eaf6b6159e5016d1b0b7f"
+    },
+    {
+      "path": "tests/ConfiguredBasicAttackKeyOwnership/run.sh",
+      "sha256": "5ba983d2ffe425fd153ead44953a5a5f7ab97b03fc98b69a9eeb46c646f653bf"
+    },
+    {
+      "path": "tests/ConfiguredBasicAttackKeyOwnership/verify_inputs.py",
+      "sha256": "14a480d7c79893672f58d241b84ec680e8c833c60e899136824556d507427ee6"
+    }
+  ],
+  "scope": "Exact candidate keyboard handler/helper with native Godot Input/GUI. Fixture attack collaborator; final attack gate unchanged by static comparison. Not full Main, OS keyboard, server or original skills.",
+  "excluded": "Godot compiled PE/PDB, .godot/cache/tmp/userdata/userconfig retained locally, no player saves or credentials."
+}
