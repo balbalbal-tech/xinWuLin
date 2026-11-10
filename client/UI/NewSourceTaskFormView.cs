@@ -9,6 +9,7 @@ public partial class NewSourceTaskFormView:Control
     private INewSourceTaskFormAdapter? adapter;
     private NewSourceTaskFormSnapshot? snapshot;
     private Button? actionButton,keyboardClose;
+    private SourceScrollRegion? readingScroll;
     private readonly List<Button> keyboardButtons=[];
     private Action<string>? setActionTooltip;
     private long generation;
@@ -43,7 +44,7 @@ public partial class NewSourceTaskFormView:Control
             foreach(string key in new[]{"$backBtn","$closeBtn"})
             {
                 var button=panel.Bind(key,()=>{if(own==generation&&IsOpen)Close();},key=="$closeBtn"?"NewSourceTaskClose":"NewSourceTaskBack")??throw Missing(key);
-                keyboardButtons.Add(button);if(key=="$closeBtn")keyboardClose=button;
+                keyboardButtons.Add(button);if(key=="$closeBtn"){keyboardClose=button;button.TooltipText="关闭任务窗（Esc）。本窗可用的任务操作、返回或关闭按钮持焦时，可用 PageUp/PageDown 阅读详情，Home/End 到首尾；不操作任务。";}
             }
             string actionSlot=value.Action==NewSourceTaskFormAction.Accept?"$taskInBtn":"$FinishBtn";
             panel.SetVisible("$taskInBtn",value.Action==NewSourceTaskFormAction.Accept);
@@ -54,7 +55,7 @@ public partial class NewSourceTaskFormView:Control
             float previous=float.NegativeInfinity;
             foreach(string key in new[]{"tasknametitle","tasktargettitle","taskdesctitle","taskprizestitle"})
             {var group=panel.Object(key)??throw Missing(key);var bounds=SourcePrefabView.VisibleWidgetBounds(group);if(group.Position.Y+bounds.Position.Y<previous)group.Position=new(group.Position.X,previous-bounds.Position.Y);previous=group.Position.Y+bounds.End.Y;}
-            var scroll=panel.Object("Scroll View")??throw Missing("scroll");if(panel.MakePanelScroll(scroll,"NewSourceTaskTextScroll") is null)throw Missing("clip");
+            var scroll=panel.Object("Scroll View")??throw Missing("scroll");if((readingScroll=panel.MakePanelScroll(scroll,"NewSourceTaskTextScroll")) is null)throw Missing("clip");
             BindActionTooltip(actionButton,own);
 
         }
@@ -171,12 +172,26 @@ public partial class NewSourceTaskFormView:Control
     {
         // Every replacement/close/focus/owner-loss/exit path preserves the old
         // issued request. A new ready snapshot is not a persistence receipt.
-        RememberUnresolved();generation++;snapshot=null;adapter=null;actionButton=null;keyboardClose=null;keyboardButtons.Clear();setActionTooltip=null;MouseFilter=MouseFilterEnum.Ignore;
+        RememberUnresolved();generation++;snapshot=null;adapter=null;actionButton=null;keyboardClose=null;keyboardButtons.Clear();setActionTooltip=null;readingScroll=null;MouseFilter=MouseFilterEnum.Ignore;
         foreach(var child in GetChildren().OfType<SourcePrefabView>().ToArray()){child.Hide();RemoveChild(child);child.QueueFree();}
     }
     public override void _Process(double delta){if(!IsOpen)return;if(!Current()){Retire();return;}RefreshAction();}
     public override void _Notification(int what){if(what==NotificationApplicationFocusOut&&IsOpen)Close();}
-    public override void _UnhandledKeyInput(InputEvent input){if(IsOpen&&input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape}){Close();GetViewport().SetInputAsHandled();}}
+    public override void _UnhandledKeyInput(InputEvent input)
+    {
+        // Keep the existing Escape close behavior; paging is local reading only.
+        if(IsOpen&&input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape}){Close();GetViewport().SetInputAsHandled();return;}
+        if(!IsOpen||!IsVisibleInTree()||!Current()||input is not InputEventKey{Pressed:true} key||
+            key.CtrlPressed||key.AltPressed||key.MetaPressed||key.ShiftPressed||
+            key.Keycode is not(Key.Pageup or Key.Pagedown or Key.Home or Key.End)||
+            GetViewport().GuiGetFocusOwner() is not{} focused||!IsAncestorOf(focused)||
+            !keyboardButtons.Any(button=>ReferenceEquals(button,focused)&&GodotObject.IsInstanceValid(button)&&!button.Disabled&&button.IsVisibleInTree())||
+            readingScroll is not{} scroll||!GodotObject.IsInstanceValid(scroll)||scroll.IsQueuedForDeletion()||!scroll.IsInsideTree()||!IsAncestorOf(scroll))return;
+        long own=generation;var expected=snapshot;scroll.RefreshBounds();
+        if(own!=generation||!ReferenceEquals(snapshot,expected)||!Current()||!IsVisibleInTree()||!ReferenceEquals(readingScroll,scroll)||!GodotObject.IsInstanceValid(scroll)||scroll.IsQueuedForDeletion())return;
+        GetViewport().SetInputAsHandled();float page=Math.Max(1,scroll.Size.Y*.8f);
+        scroll.SetOffset(key.Keycode switch{Key.Home=>0,Key.End=>scroll.Maximum,Key.Pageup=>scroll.Offset-page,_=>scroll.Offset+page});
+    }
     public override void _ExitTree()=>Retire();
     private static void Rich(SourcePrefabView panel,string key,string text,string name)
     {var label=panel.SetRichText(key,text.Replace("\\n","\n"),"NpcName","PlayerName")??throw Missing(key);label.Name=name;}

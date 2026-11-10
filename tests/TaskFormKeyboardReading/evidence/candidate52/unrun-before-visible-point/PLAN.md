@@ -1,0 +1,4 @@
+# Independent TaskForm keyboard-reading baseline, preparation only
+This is observation of a separate proposed reading convenience, not another name-target retry. Existing production TaskForm and scroll implementation are unchanged. Actual native pointer wheel and PageUp/PageDown/Home/End under genuine focused close control will record offset, focus and input handling at measured1280x720/960x600. Do not assume that missing explicit code proves a missing behavior. A bounded synthetic long display is only a fixture; no task/server authority is claimed. No Shared/kill coordinator/population table is included, and nothing here completes the frozen names20+11partial task.
+
+Preparation initial256KiB. Seven readonly resources and four pinned official Godot packages as the TaskForm input closure; all temporary/cache/HOME/XDG runtime paths must be target-local, certificate generation disabled. Native output limits pending coordinator confirmation. No runtime allowed yet.

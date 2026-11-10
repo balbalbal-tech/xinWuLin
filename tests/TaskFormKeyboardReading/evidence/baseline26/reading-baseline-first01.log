@@ -1,0 +1,75 @@
+ASPNET_CERTIFICATE_GENERATION_DISABLED
+BOUNDED_CACHE HOME /workspace/scratch/82170c2f696a/main-integration-validation-20261109/task-form-keyboard-reading-baseline-20261110/home
+BOUNDED_CACHE XDG_RUNTIME_DIR /workspace/scratch/82170c2f696a/main-integration-validation-20261109/task-form-keyboard-reading-baseline-20261110/runtime-dir
+BOUNDED_CACHE TEMP /workspace/scratch/82170c2f696a/main-integration-validation-20261109/task-form-keyboard-reading-baseline-20261110/tmp
+BOUNDED_CACHE TMP /workspace/scratch/82170c2f696a/main-integration-validation-20261109/task-form-keyboard-reading-baseline-20261110/tmp
+BOUNDED_CACHE TMPDIR /workspace/scratch/82170c2f696a/main-integration-validation-20261109/task-form-keyboard-reading-baseline-20261110/tmp
+BOUNDED_CACHE DOTNET_CLI_HOME /workspace/scratch/82170c2f696a/main-integration-validation-20261109/task-form-keyboard-reading-baseline-20261110/cli-home
+BOUNDED_CACHE NUGET_PACKAGES /workspace/scratch/82170c2f696a/main-integration-validation-20261109/task-form-keyboard-reading-baseline-20261110/nuget-packages
+BOUNDED_CACHE NUGET_HTTP_CACHE_PATH /workspace/scratch/82170c2f696a/main-integration-validation-20261109/task-form-keyboard-reading-baseline-20261110/nuget-http
+BOUNDED_CACHE NUGET_PLUGINS_CACHE_PATH /workspace/scratch/82170c2f696a/main-integration-validation-20261109/task-form-keyboard-reading-baseline-20261110/nuget-plugins
+BOUNDED_CACHE NUGET_SCRATCH /workspace/scratch/82170c2f696a/main-integration-validation-20261109/task-form-keyboard-reading-baseline-20261110/nuget-scratch
+BOUNDED_CACHE XDG_DATA_HOME /workspace/scratch/82170c2f696a/main-integration-validation-20261109/task-form-keyboard-reading-baseline-20261110/user-data
+BOUNDED_CACHE XDG_CONFIG_HOME /workspace/scratch/82170c2f696a/main-integration-validation-20261109/task-form-keyboard-reading-baseline-20261110/user-config
+BOUNDED_CACHE XDG_CACHE_HOME /workspace/scratch/82170c2f696a/main-integration-validation-20261109/task-form-keyboard-reading-baseline-20261110/user-cache
+ACTUAL_MANAGED_HEAP_BYTES 402653184
+ALL_TASKFORM_BASELINE_SOURCE_VENDOR_RESOURCE_PINS_MATCH
+
+Welcome to .NET 8.0!
+---------------------
+SDK Version: 8.0.427
+
+----------------
+Write your first app: https://aka.ms/dotnet-hello-world
+Find out what's new: https://aka.ms/dotnet-whats-new
+Explore documentation: https://aka.ms/dotnet-docs
+Report issues and find source on GitHub: https://github.com/dotnet/core
+Use 'dotnet --help' to see available commands or visit: https://aka.ms/dotnet-cli
+--------------------------------------------------------------------------------------
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/main-integration-validation-20261109/task-form-keyboard-reading-baseline-20261110/NativeReading.csproj (in 302 ms).
+  NativeReading -> /workspace/scratch/82170c2f696a/main-integration-validation-20261109/task-form-keyboard-reading-baseline-20261110/.godot/mono/temp/bin/Debug/NativeReading.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.97
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+ACTUAL_TASKFORM_SCROLL_AND_UI_SOURCE_PDB_VERIFIED; synthetic display only
+PASS 1: actual viewport (1280, 720)
+PASS 2: actual long content scrollable
+PASS 3: actual focused close button
+PASS 4: wheel target center inside actual viewport and every clipping ancestor
+PASS 5: native wheel changes offset as control
+OBSERVE (1280, 720) Pageup: before=3201.7505 after=3201.7505 maximum=6403.501 focusBefore=NewSourceTaskClose focusAfter=NewSourceTaskClose handled=False
+PASS 6: Pageup observed offset stays bounded
+PASS 7: Pageup does not operate or dismiss task
+OBSERVE (1280, 720) Pagedown: before=3201.7505 after=3201.7505 maximum=6403.501 focusBefore=NewSourceTaskClose focusAfter=NewSourceTaskClose handled=False
+PASS 8: Pagedown observed offset stays bounded
+PASS 9: Pagedown does not operate or dismiss task
+OBSERVE (1280, 720) Home: before=3201.7505 after=3201.7505 maximum=6403.501 focusBefore=NewSourceTaskClose focusAfter=NewSourceTaskClose handled=False
+PASS 10: Home observed offset stays bounded
+PASS 11: Home does not operate or dismiss task
+OBSERVE (1280, 720) End: before=3201.7505 after=3201.7505 maximum=6403.501 focusBefore=NewSourceTaskClose focusAfter=NewSourceTaskClose handled=False
+PASS 12: End observed offset stays bounded
+PASS 13: End does not operate or dismiss task
+PASS 14: actual viewport (960, 600)
+PASS 15: actual long content scrollable
+PASS 16: actual focused close button
+PASS 17: wheel target center inside actual viewport and every clipping ancestor
+PASS 18: native wheel changes offset as control
+OBSERVE (960, 600) Pageup: before=3201.7505 after=3201.7505 maximum=6403.501 focusBefore=NewSourceTaskClose focusAfter=NewSourceTaskClose handled=False
+PASS 19: Pageup observed offset stays bounded
+PASS 20: Pageup does not operate or dismiss task
+OBSERVE (960, 600) Pagedown: before=3201.7505 after=3201.7505 maximum=6403.501 focusBefore=NewSourceTaskClose focusAfter=NewSourceTaskClose handled=False
+PASS 21: Pagedown observed offset stays bounded
+PASS 22: Pagedown does not operate or dismiss task
+OBSERVE (960, 600) Home: before=3201.7505 after=3201.7505 maximum=6403.501 focusBefore=NewSourceTaskClose focusAfter=NewSourceTaskClose handled=False
+PASS 23: Home observed offset stays bounded
+PASS 24: Home does not operate or dismiss task
+OBSERVE (960, 600) End: before=3201.7505 after=3201.7505 maximum=6403.501 focusBefore=NewSourceTaskClose focusAfter=NewSourceTaskClose handled=False
+PASS 25: End observed offset stays bounded
+PASS 26: End does not operate or dismiss task
+ALL 26 BASELINE CHECKS; inspect observations, not a predeclared keyboard bug
