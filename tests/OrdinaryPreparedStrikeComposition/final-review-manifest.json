@@ -1,0 +1,199 @@
+{
+  "status": "first PASS73 independent actual combined schema14 owner; not full Host/TCP; production untouched",
+  "checks": 73,
+  "compiled_source_documents": 17,
+  "production_files": [
+    {
+      "path": "server-business/Online/New_ConfiguredManualLevelCombatSession.cs",
+      "candidate": "tests/OrdinaryPreparedStrikeComposition/Candidates/New_ConfiguredManualLevelCombatSession.cs",
+      "baseline_sha256": "15127aa2af03128453a60915197b836bfe87fcd45f5f6eaf17f256a2f5685af3",
+      "candidate_sha256": "ea586e5534b65409b9c7a4fda97ce1829e9ed83ebbafefc5697c0a51e60e94fb"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+      "candidate": "tests/ConfiguredPreparedStrikeOwner/Candidates/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+      "baseline_sha256": null,
+      "candidate_sha256": "3e8791ac6ac563ec44ae5fdc1c40c2d4f6357fa6f72238c2ba6cfc77a6e4d119"
+    },
+    {
+      "path": "shared/New_ConfiguredPreparedStrikeProtocol.cs",
+      "candidate": "tests/ConfiguredPreparedStrikeOwner/Candidates/New_ConfiguredPreparedStrikeProtocol.cs",
+      "baseline_sha256": null,
+      "candidate_sha256": "d5f3249fc94c8dff014767237f4691778a0ee0d889f468584f6d164e6f43a6df"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredManualLevelCombatSession.Proximity.cs",
+      "baseline_sha256": "70178a25c133b262dfca6273c04d56f03ae3f37e040011425b4ffcb01181bdb0",
+      "candidate": "tests/OrdinaryHitReturn/Candidates/New_ConfiguredManualLevelCombatSession.Proximity.cs",
+      "candidate_sha256": "65f94d737249d761f6fb20d55bf9d41312a3600dd25d8fc34244089e75d31701"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredOrdinaryReturnRoute.cs",
+      "baseline_sha256": "39f85bef81cc86a2e9ae2b946e1b5dc97bb9fce473a9afa5b77ecfc8772374dd",
+      "candidate": "tests/OrdinaryHitReturn/Candidates/New_ConfiguredOrdinaryReturnRoute.cs",
+      "candidate_sha256": "b063823003e2dc558a9473e235490e44db77cc9a06bd749ba25974883fe41dab"
+    }
+  ],
+  "text_files": [
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/Candidates/New_ConfiguredManualLevelCombatSession.cs",
+      "sha256": "ea586e5534b65409b9c7a4fda97ce1829e9ed83ebbafefc5697c0a51e60e94fb"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/Owner.csproj",
+      "sha256": "dec6eeeff2093d39e70535927f62aa68c78e589915fd5494aaf5eefdab527202"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/Probe.cs",
+      "sha256": "548907625bc4e214d76ab37911496ba654816275ccc70b1bbcc7ade264a2e3cb"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/Program.cs",
+      "sha256": "31a7aa4c003b91c1ecee5a125c946ed58d1e07d34f0617adb82f8b89f0181e41"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/README.md",
+      "sha256": "7321ebb44515470e8748608007afa27cc407faeda9029920437b2630fd11990c"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/SourceIdentity.cs",
+      "sha256": "969f9e6772b3fadf5e2f534ae95cacd1dcf7439e488f9e836acfb1b723c957a7"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/ai-to-combined.patch",
+      "sha256": "882303b36611f6c4447dcfa4baa0bf14f891b7022564af06dbd2b4428ae99448"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/baseline-to-ai.patch",
+      "sha256": "82717a7dba99d24fa85c173a09be8049a0761fb8545f7f6deb0f247c8e748a2f"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/baseline-to-skill.patch",
+      "sha256": "fa1779081c096f19ee6cf72e4704eee592b72a2de05c6dbf80585bbd0cba7b6d"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/candidate-sources.json",
+      "sha256": "a50673dd27a83e77dd8e5de2dad9c73d368ee6b2136a95790442dc61e9fb4c7f"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/composition-map.json",
+      "sha256": "b359650fd0d4753aab94983fd15557040ebb9c559c44f34a0e80a1f402a7924c"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/first.disk.json",
+      "sha256": "093578f8c9ee82dee989cca596c2aa37e535aa7bae9fc485d97285bf76b127cd"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/first.log",
+      "sha256": "0d1564db45fc54a02a89eb9a98b3f14f2cf7883b909c34d63d0ec4d355575d53"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/first.log.result.json",
+      "sha256": "8fbf1eddcb84c5e4adadb2c14c8b8df24d290c1eb76754586afcffd5951b81c7"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/input-pins.json",
+      "sha256": "17d8c8f440d723a370fa177445737cb5bf8f4b7fd2db33131be4a78910beafc7"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/owner_run.py",
+      "sha256": "7caebb8ab99d5bf52a05b7c439e36b737118d0bef13dc40b6e0616c0f80e9e7f"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/pre-review-inputs/Candidates/New_ConfiguredManualLevelCombatSession.cs",
+      "sha256": "ea586e5534b65409b9c7a4fda97ce1829e9ed83ebbafefc5697c0a51e60e94fb"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/pre-review-inputs/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/pre-review-inputs/Owner.csproj",
+      "sha256": "dec6eeeff2093d39e70535927f62aa68c78e589915fd5494aaf5eefdab527202"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/pre-review-inputs/Probe.cs",
+      "sha256": "bdf9894fc8854dbcb919645f69134c6fc887035c2897224be2b994445d97aaec"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/pre-review-inputs/Program.cs",
+      "sha256": "31a7aa4c003b91c1ecee5a125c946ed58d1e07d34f0617adb82f8b89f0181e41"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/pre-review-inputs/README.md",
+      "sha256": "f443f91f6b4961957cafef6e272725588122808721bd487c72f1d16a805abbbf"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/pre-review-inputs/SourceIdentity.cs",
+      "sha256": "969f9e6772b3fadf5e2f534ae95cacd1dcf7439e488f9e836acfb1b723c957a7"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/pre-review-inputs/ai-to-combined.patch",
+      "sha256": "882303b36611f6c4447dcfa4baa0bf14f891b7022564af06dbd2b4428ae99448"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/pre-review-inputs/baseline-to-ai.patch",
+      "sha256": "82717a7dba99d24fa85c173a09be8049a0761fb8545f7f6deb0f247c8e748a2f"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/pre-review-inputs/baseline-to-skill.patch",
+      "sha256": "fa1779081c096f19ee6cf72e4704eee592b72a2de05c6dbf80585bbd0cba7b6d"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/pre-review-inputs/candidate-sources.json",
+      "sha256": "a50673dd27a83e77dd8e5de2dad9c73d368ee6b2136a95790442dc61e9fb4c7f"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/pre-review-inputs/composition-map.json",
+      "sha256": "b359650fd0d4753aab94983fd15557040ebb9c559c44f34a0e80a1f402a7924c"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/pre-review-inputs/original-input-pins.json",
+      "sha256": "247e4ba3ceaf633aa18b24ec3a8a1a45cda40f5333d574dac340d2774ad013be"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/pre-review-inputs/owner_run.py",
+      "sha256": "7caebb8ab99d5bf52a05b7c439e36b737118d0bef13dc40b6e0616c0f80e9e7f"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/pre-review-inputs/restore-manifest.json",
+      "sha256": "0a5b4d0bf11e261031f7b126774fb3a04e7985c307b8b4f9e5f8f78aa7b8f4f1"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/pre-review-inputs/run.sh",
+      "sha256": "81bef427449db049131691968ab787a04b99f586069803a6b379cc60ece8050f"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/pre-review-inputs/skill-to-combined.patch",
+      "sha256": "3b421cb5e4da7f90d181823bcb81ccbe2fb259e476597cd2aec7642bc40f671c"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/pre-review-inputs/verify_inputs.py",
+      "sha256": "675ef06bf40ea39c62c1985c6b91bfb64dd91ebebed09f1b8ea4f2806bf38bcd"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/result-review.md",
+      "sha256": "c278387def52b88fe68bbff2906e185ad04a980d2742af101f4da283a39ec5fa"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/run.sh",
+      "sha256": "81bef427449db049131691968ab787a04b99f586069803a6b379cc60ece8050f"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/search-budget.json",
+      "sha256": "48f3372ad3987be7ad03534408d9b25a02a41ae34e85b393cd4dfde5f987682c"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/skill-to-combined.patch",
+      "sha256": "3b421cb5e4da7f90d181823bcb81ccbe2fb259e476597cd2aec7642bc40f671c"
+    },
+    {
+      "path": "tests/OrdinaryPreparedStrikeComposition/verify_inputs.py",
+      "sha256": "675ef06bf40ea39c62c1985c6b91bfb64dd91ebebed09f1b8ea4f2806bf38bcd"
+    }
+  ]
+}

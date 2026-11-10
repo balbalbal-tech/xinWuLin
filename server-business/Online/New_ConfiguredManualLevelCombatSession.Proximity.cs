@@ -11,9 +11,14 @@ public sealed partial class NewConfiguredManualLevelCombatSession
   if(ordinaryReturn is not{} active)return;
   ordinaryProximity.Retire(active.Entity,active.Generation,active.Life,now);if(stop)ordinaryReturnStop=active;ordinaryReturn=null;
  }
+ // NEW limited manual-hit return. Only the already-enabled default proximity source family;
+ // no extra acquisition, healing, offline movement or general Field-profile return permission.
+ bool EligibleOrdinaryHitReturn(XinWuLin.All31Combat.TargetState? target)=>save.OrdinaryProximityPolicy is not null&&target is not null&&
+  target.Identity.MapId==NewConfiguredOrdinaryProximityPolicy.Map&&target.Identity.PrototypeId==NewConfiguredOrdinaryProximityPolicy.Prototype&&
+  target.Identity.ModelId==NewConfiguredOrdinaryProximityPolicy.Model&&NewConfiguredOrdinaryReactionSource.Eligible(target.Identity);
  bool TryBeginOrdinaryReturn(OrdinaryRetaliator entry,XinWuLin.All31Combat.TargetState target,long now,double playerX,double playerZ)
  {
-  if(save.OrdinaryProximityPolicy is null||!entry.ReturnEligible||!entry.Proximity||retaliators.Count!=1||ordinaryReturn is not null)return false;
+  if(save.OrdinaryProximityPolicy is null||!entry.ReturnEligible||(!entry.Proximity&&!EligibleOrdinaryHitReturn(target))||retaliators.Count!=1||ordinaryReturn is not null)return false;
   var id=target.Identity;if(id.MapId!=NewConfiguredOrdinaryProximityPolicy.Map||id.PrototypeId!=NewConfiguredOrdinaryProximityPolicy.Prototype||id.ModelId!=NewConfiguredOrdinaryProximityPolicy.Model)return false;
   double dx=playerX-id.X,dz=playerZ-id.Z;if(dx*dx+dz*dz<=NewConfiguredOrdinaryChasePolicy.Leash*NewConfiguredOrdinaryChasePolicy.Leash)return false;
   var p=position();var snapshot=core.Snapshot();

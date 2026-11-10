@@ -1,0 +1,75 @@
+PASS baseline/candidate current source and fixed Store/dependency identities
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.90
+PASS baseline actual source PDB identities 15; MVID=fbc1d377-0a94-4c00-a6e2-26f5219eeb48; SHA256=350fc7441562031f9de2d0fe2cdfea9822c2507f609228007c975ac91f53f43a
+PASS 1 exact real map3 spawn13604/entity100013604/proto1183/model4058
+PASS 2 actual fresh default14 directory selection authority
+PASS 3 current actual Store schema14
+PASS 4 actual source map navigation supports bounded test direction; no synthetic mesh
+PASS 5 bounded actual-root source damage predicate found; no random override
+PASS 6 actual authoritative positive attack, distinct from intent
+PASS 7 actual nonfatal positive damage arms ordinary chase
+PASS 8 actual manually acquired chaser, not fabricated proximity entry
+PASS 9 baseline revokes and candidate retains only qualified manual return eligibility
+PASS 10 old actual owner drops chase and remains displaced rather than returning
+PASS 11 baseline did not heal
+PASS 11 baseline actual old manual-hit return observations
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.03
+PASS candidate actual source PDB identities 15; MVID=546cb2a1-82a0-4021-8f2a-9abcddbed045; SHA256=18afa144df57da5a4ad3f6ec68dddf3cb83c161465841210c6b96031631a0c01
+PASS 1 exact real map3 spawn13604/entity100013604/proto1183/model4058
+PASS 2 actual fresh default14 directory selection authority
+PASS 3 current actual Store schema14
+PASS 4 actual source map navigation supports bounded test direction; no synthetic mesh
+PASS 5 bounded actual-root source damage predicate found; no random override
+PASS 6 actual authoritative positive attack, distinct from intent
+PASS 7 actual nonfatal positive damage arms ordinary chase
+PASS 8 actual manually acquired chaser, not fabricated proximity entry
+PASS 9 baseline revokes and candidate retains only qualified manual return eligibility
+PASS 10 actual current owner starts bounded navigation return from durable current pose
+PASS 11 return step never catches up beyond original400mm
+PASS 12 all real return pose commits preserve damaged HP
+PASS 13 return step never catches up beyond original400mm
+PASS 14 all real return pose commits preserve damaged HP
+PASS 15 return step never catches up beyond original400mm
+PASS 16 all real return pose commits preserve damaged HP
+PASS 17 return step never catches up beyond original400mm
+PASS 18 all real return pose commits preserve damaged HP
+PASS 19 return step never catches up beyond original400mm
+PASS 20 all real return pose commits preserve damaged HP
+PASS 21 return step never catches up beyond original400mm
+PASS 22 all real return pose commits preserve damaged HP
+PASS 23 return step never catches up beyond original400mm
+PASS 24 all real return pose commits preserve damaged HP
+PASS 25 return step never catches up beyond original400mm
+PASS 26 all real return pose commits preserve damaged HP
+PASS 27 return step never catches up beyond original400mm
+PASS 28 all real return pose commits preserve damaged HP
+PASS 29 arrived source home without heal
+PASS 30 actual fresh default14 directory selection authority
+PASS 31 current actual Store schema14
+PASS 32 actual source map navigation supports bounded test direction; no synthetic mesh
+PASS 33 bounded actual-root source damage predicate found; no random override
+PASS 34 actual authoritative positive attack, distinct from intent
+PASS 35 bounded actual-root source damage predicate found; no random override
+PASS 36 actual authoritative positive attack, distinct from intent
+PASS 37 active same-life positive hit retains existing NextAt
+PASS 38 return active before re-hit
+PASS 39 bounded actual-root source damage predicate found; no random override
+Unhandled exception. System.InvalidOperationException: NEW_ordinary_proximity_clock
+   at Jianxia2.BusinessHost.ConfiguredWorld.NewConfiguredOrdinaryProximityAcquisition.Clock(Int64 now) in /workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/OrdinaryReaction/NewConfiguredOrdinaryProximityPolicy.cs:line 24
+   at Jianxia2.BusinessHost.ConfiguredWorld.NewConfiguredOrdinaryProximityAcquisition.Retire(UInt32 entity, Int64 generation, Int64 life, Int64 now) in /workspace/scratch/82170c2f696a/cloud-build-validation-20261108/source/server-business/Online/OrdinaryReaction/NewConfiguredOrdinaryProximityPolicy.cs:line 26
+   at Jianxia2.BusinessHost.ConfiguredWorld.NewConfiguredManualLevelCombatSession.CancelOrdinaryReturn(Int64 now, Boolean stop) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryHitReturn/Candidates/New_ConfiguredManualLevelCombatSession.Proximity.cs:line 12
+   at Jianxia2.BusinessHost.ConfiguredWorld.NewConfiguredManualLevelCombatSession.Attack(NewConfiguredAll31Attack r) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryHitReturn/Candidates/New_ConfiguredManualLevelCombatSession.cs:line 131
+   at Probe.Fixture.Hit(Boolean positive, Boolean allowLethal) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryHitReturn/Probe.cs:line 124
+   at Probe.Run(String mode) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryHitReturn/Probe.cs:line 39
+   at Program.Main(String[] args) in /workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryHitReturn/Program.cs:line 2
+/workspace/scratch/82170c2f696a/xinwulin-clean-clone-20261108/tests/OrdinaryHitReturn/run.sh: line 6:   116 Aborted                 dotnet "tests/OrdinaryHitReturn/bin/$flavor/Release/net8.0/Jianxia2.BusinessHost.Tests.dll" "$flavor"

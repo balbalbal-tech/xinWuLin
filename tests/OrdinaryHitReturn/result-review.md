@@ -1,0 +1,15 @@
+# Actual result: ordinary manual-hit bounded return
+
+Isolated NEW candidate, not an original GS F24 restoration and not Field V4. Production was not applied. Exact eligible source is map3/prototype1183/model4058, exercised as spawn13604/entity100013604. Requires existing ordinary proximity policy and a single retaliator.
+
+fixed02 baseline completed11 checks against unchanged production behavior. fixed03 candidate completed101 checks, compilation0 warnings/errors and15 actual source PE/PDB checks. Actual current schema14 Store/Generic outputs and directory factory are used; map3 admission and player repositioning are explicit trusted fixture steps, not an online portal or Host acceptance test.
+
+Verified candidate return from actual durable displaced pose to original source home without healing, bounded400mm steps, active same-life NextAt retention, interrupted return rearming existing FirstDelay, disabled policy, authoritative real miss, lethal damage, two targets, map epoch retirement, Dispose, durable player death, and real AfterCommitPublish pose failure causing owner fault/no subsequent movement. Return does not preserve NextAt once its prior retaliator is retired. Broader generation/life permutations, blocked-route navigation, large-tick behavior, full Host/TCP/default client integration remain unverified.
+
+Failures retained without rewriting: first CS1525 null-forgiving/comparison token boundary; fixed01 baseline source identities+1 check then missing fixture parent directory; fixed02 baseline11 and candidate39 then fixture future-tick/real-Attack clock inversion. fixed03 waits until the actual monotonic clock reaches that one future tick before normal Attack timing; production clock guard is unchanged. fixed03 runs only candidate with a new child directory;159 prior runtime files were rehashed unchanged. All earlier source/PE/PDB/log/restore maps remain.
+
+fixed03 elapsed27.35s, peak group569468KiB/process567516KiB, target13,111,296B, private runtime8,171,520B, minimum free10,319,187,968B. No guard triggered. Original24MiB/120s/1024MiB/768MiB/disk/runtime.lock unchanged. Shared search budget was not reset: total13 actual revision search commits,56ms including real prediction and commits, inactive at completion (limits128/45s). Private runtime12MiB early ceiling counts all retained fixture roots. Lock was independently acquired and released after completion;148 pinned inputs match.
+
+3 production candidate files are precisely listed in final-review-manifest.json. Session base candidate shares a file with separately frozen PreparedStrikeOwner changes and must not overwrite those wholesale; combination needs its own narrow integration review/testing. This result does not claim either integration or a new player skill.
+
+Publication excludes all bin/obj/runtime/tmp files, credentials, saves, raw worlddb, DLL/PDB binaries and private fixture root contents. Text recovery maps retain hashes and local build paths only; private binary evidence remains on cloud disk.

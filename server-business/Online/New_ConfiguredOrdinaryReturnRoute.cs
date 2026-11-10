@@ -1,6 +1,6 @@
 namespace Jianxia2.BusinessHost.ConfiguredWorld;
 
-// NEW session-local return after an automatic, never-manually-hit pilot leaves its leash.
+// NEW session-local bounded return; caller restricts automatic/manual-hit eligibility and lifecycle.
 // Geometry is only proposed here; the existing Host/store must validate and commit each step.
 internal sealed class NewConfiguredOrdinaryReturnRoute
 {

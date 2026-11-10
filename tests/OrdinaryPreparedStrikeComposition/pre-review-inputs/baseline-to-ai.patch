@@ -1,0 +1,20 @@
+--- baseline-to-ai-before
++++ baseline-to-ai-after
+@@ -129,7 +129,7 @@
+    if(outcome.Code=="Committed"&&outcome.Damage>0)
+    {
+     CancelOrdinaryReturn(Environment.TickCount64,stop:true);
+-    if(retaliators.TryGetValue(r.EntityId,out var manuallyHit)&&manuallyHit.Generation==r.Generation)manuallyHit.ReturnEligible=false;
++    if(retaliators.TryGetValue(r.EntityId,out var manuallyHit)&&manuallyHit.Generation==r.Generation)manuallyHit.ReturnEligible=EligibleOrdinaryHitReturn(outcome.Target);
+    }
+    // The journal has committed actual positive damage; rejected, zero-damage and lethal hits never produce facing.
+    if(outcome.Code=="Committed"&&outcome.Damage>0&&outcome.Target is {Hp:>0} target&&NewConfiguredOrdinaryReactionSource.Eligible(target.Identity))
+@@ -139,7 +139,7 @@
+     {
+      RetireOrdinary(target.Identity.EntityId);
+      long now=Environment.TickCount64;
+-     retaliators[target.Identity.EntityId]=new(target.Identity.EntityId,target.Generation,player.LifeSequence,checked(now+NewConfiguredOrdinaryRetaliationPolicy.Current.FirstDelayMilliseconds),checked(now+OrdinaryChaseTickMilliseconds));
++     retaliators[target.Identity.EntityId]=new(target.Identity.EntityId,target.Generation,player.LifeSequence,checked(now+NewConfiguredOrdinaryRetaliationPolicy.Current.FirstDelayMilliseconds),checked(now+OrdinaryChaseTickMilliseconds)){ReturnEligible=EligibleOrdinaryHitReturn(target)};
+     }
+     var snapshot=core.Snapshot();
+     // This world owns exactly one authenticated character. No client chooses a target or supplies its coordinates.

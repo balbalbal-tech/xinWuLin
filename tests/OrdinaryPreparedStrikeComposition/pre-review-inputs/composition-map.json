@@ -1,0 +1,30 @@
+{
+  "baseline_sha256": "15127aa2af03128453a60915197b836bfe87fcd45f5f6eaf17f256a2f5685af3",
+  "ai_sha256": "cf781ff681e70556327e3c6ff803d6171ea88b448986142d704496a1f1379ba9",
+  "skill_sha256": "3698af63689083336a95490ac2b321f171982c963a3b28d2b064543883c09077",
+  "combined_sha256": "ea586e5534b65409b9c7a4fda97ce1829e9ed83ebbafefc5697c0a51e60e94fb",
+  "reverse_ai_exact_skill": true,
+  "forward_ai_exact_ai": true,
+  "ai_hunks": [
+    {
+      "before": "manuallyHit.ReturnEligible=false;",
+      "after": "manuallyHit.ReturnEligible=EligibleOrdinaryHitReturn(outcome.Target);"
+    },
+    {
+      "before": "retaliators[target.Identity.EntityId]=new(target.Identity.EntityId,target.Generation,player.LifeSequence,checked(now+NewConfiguredOrdinaryRetaliationPolicy.Current.FirstDelayMilliseconds),checked(now+OrdinaryChaseTickMilliseconds));",
+      "after": "retaliators[target.Identity.EntityId]=new(target.Identity.EntityId,target.Generation,player.LifeSequence,checked(now+NewConfiguredOrdinaryRetaliationPolicy.Current.FirstDelayMilliseconds),checked(now+OrdinaryChaseTickMilliseconds)){ReturnEligible=EligibleOrdinaryHitReturn(target)};"
+    }
+  ],
+  "additional_unchanged_candidates": [
+    "tests/OrdinaryHitReturn/Candidates/New_ConfiguredManualLevelCombatSession.Proximity.cs",
+    "tests/OrdinaryHitReturn/Candidates/New_ConfiguredOrdinaryReturnRoute.cs",
+    "tests/ConfiguredPreparedStrikeOwner/Candidates/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+    "tests/ConfiguredPreparedStrikeOwner/Candidates/New_ConfiguredPreparedStrikeProtocol.cs"
+  ],
+  "unchanged_pins": {
+    "tests/OrdinaryHitReturn/Candidates/New_ConfiguredManualLevelCombatSession.Proximity.cs": "65f94d737249d761f6fb20d55bf9d41312a3600dd25d8fc34244089e75d31701",
+    "tests/OrdinaryHitReturn/Candidates/New_ConfiguredOrdinaryReturnRoute.cs": "b063823003e2dc558a9473e235490e44db77cc9a06bd749ba25974883fe41dab",
+    "tests/ConfiguredPreparedStrikeOwner/Candidates/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs": "3e8791ac6ac563ec44ae5fdc1c40c2d4f6357fa6f72238c2ba6cfc77a6e4d119",
+    "tests/ConfiguredPreparedStrikeOwner/Candidates/New_ConfiguredPreparedStrikeProtocol.cs": "d5f3249fc94c8dff014767237f4691778a0ee0d889f468584f6d164e6f43a6df"
+  }
+}
