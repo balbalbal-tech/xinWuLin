@@ -86,12 +86,12 @@ public sealed class NewTrainingEquipmentClientState
   if(!needed||!notify||!Current(c)||MutationPending||OutcomeUnknown)return null;
   return Issue(c!,NewTrainingEquipmentOperation.Cancel);
  }
- public void TransportFailed(long requestId)
+ public bool TransportFailed(long requestId)
  {
-  if(!flights.TryGetValue(requestId,out var f))return;
+  if(!flights.TryGetValue(requestId,out var f))return false;
   if(f.Request.Operation is NewTrainingEquipmentOperation.Prepare or NewTrainingEquipmentOperation.Confirm){OutcomeUnknown=true;Status="结果未知；请重新连接读取，不自动重试";}
   else Status="请求未完成；请重新打开核对";
-  RetirePrompt();IsOpen=false;shown=null;view=checked(view+1);
+  RetirePrompt();IsOpen=false;shown=null;view=checked(view+1);return true;
  }
  public void Tick(NewTrainingEquipmentClientContext? c)
  {
