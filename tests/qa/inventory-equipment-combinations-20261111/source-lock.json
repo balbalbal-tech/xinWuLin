@@ -1,0 +1,721 @@
+{
+  "format": 1,
+  "checked_repo_ref": "1e366703b6a5400902528e3dd58743ba9c85c749",
+  "historical_source_refs": {
+    "flow": "56826c6c41166c210676396cdcce80d296f94cad",
+    "stream": "492fb113c963edf1349fd0206d165d8c7bd94028"
+  },
+  "entry_sha256": "f1a11bef7d7489965ed98d6ccc09362fc144cf93517f79026de69277fc596a78",
+  "suites": {
+    "flow": {
+      "assembly_name": "InventoryEquipmentFlowDriver",
+      "run_tag": "flow",
+      "sources": [
+        {
+          "path": "client/Business/NewTrainingEquipmentClientState.cs",
+          "bytes": 16706,
+          "sha256": "f4175779ce55fa1859f1a3a5a24fa767d69e57d59e639d7f0a38d6e1df6c3ee9",
+          "git_blob_sha1": "4768c3eee1e4680205264968b19c7a5f2b558692"
+        },
+        {
+          "path": "client/Business/NewTrainingEquipmentAppearanceState.cs",
+          "bytes": 4845,
+          "sha256": "97b64b47f4a421d90f2fa0f5ddb5fe289029ec594333c7b66d998fe55e12c299",
+          "git_blob_sha1": "32ff8f36bf436d268123bc4e8ebedbf643c221a2"
+        },
+        {
+          "path": "client/Business/NewTrainingRejectionGuidance.cs",
+          "bytes": 1840,
+          "sha256": "336ccd223b79e2925e85a718cffe424ee8dd240da6cc951a1a8c46b0e3b961a8",
+          "git_blob_sha1": "50f7a8302fbcb3bb3470ce8a104f15fc419adc25"
+        },
+        {
+          "path": "client/Business/NewTrainingEquipmentInventoryEntry.cs",
+          "bytes": 862,
+          "sha256": "40b9ad3d5c82ddadf179e798a625b96afaf1c23f7aaa73d8dc034ca82ec44467",
+          "git_blob_sha1": "a34037c3083744e6d3db5ec75499534d40294e90"
+        },
+        {
+          "path": "client/Business/Inventory/NewConfiguredInventoryReadClientState.cs",
+          "bytes": 6886,
+          "sha256": "f3682202075b79ba87f728125c3cfb01f8bd2aa1872d35507592411f290cbc3d",
+          "git_blob_sha1": "b1b276a3bac52c96b523d1fc5257dbf1860cdeaa"
+        },
+        {
+          "path": "client/Business/Inventory/NewTrainingInventoryRootReadout.cs",
+          "bytes": 1713,
+          "sha256": "fb19b16947af0fad9f8028f24c517c21c958547b1d4d0f2cac3ffffb6a47c633",
+          "git_blob_sha1": "5f26e3627f15d4a48d9088530d2b95ae0e7d3b3e"
+        },
+        {
+          "path": "client/Business/NewTrainingSendFailureNotice.cs",
+          "bytes": 492,
+          "sha256": "7c988a539e8a37978a7ea25faad895570db59ae8bfd273e79c4c8f482c918e84",
+          "git_blob_sha1": "0df0dc4de2a29fccd7c0771bb7d89f84e6f9b9a4"
+        },
+        {
+          "path": "tests/qa/equipment-inventory-navigation-20261111/GlobalUsings.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        },
+        {
+          "path": "tests/qa/equipment-inventory-navigation-20261111/RuntimeIdentity.cs",
+          "bytes": 6905,
+          "sha256": "63bba645600508ffb0dc789aa7e32c3c86e3437e193b6212c983146cc75b89b7"
+        },
+        {
+          "path": "tests/qa/equipment-inventory-navigation-20261111/Golden14.cs",
+          "bytes": 7831,
+          "sha256": "b5e8f4f8346aae93fd98d958bd2ec095a69dfc7cca70e895299e4445444626b1"
+        },
+        {
+          "path": "tests/qa/equipment-inventory-navigation-20261111/TestSupport.cs",
+          "bytes": 930,
+          "sha256": "9cce8934166a0ea1b7c3e22dfd63e1ee4edd9e2a8217e5b16bea0d7c9af37694"
+        },
+        {
+          "path": "tests/qa/equipment-inventory-navigation-20261111/DriverAssemblyInfo.cs",
+          "bytes": 279,
+          "sha256": "244d5124c557c97f91ba7ba0f9ab3e55199cf2288f41335188535e67428efcdd"
+        },
+        {
+          "path": "tests/qa/equipment-inventory-navigation-20261111/Bootstrap.cs",
+          "bytes": 1331,
+          "sha256": "1f999d36781421345152a5142441ffea59c52626d6716f00899fee8786f8a517"
+        },
+        {
+          "path": "tests/qa/inventory-equipment-combinations-20261111/common/MainFlowExcerpts.cs",
+          "bytes": 11829,
+          "sha256": "5e4a22faef79953b09e5f5d5ef3ade58815800a9f7bb7753658d57fc38f103eb"
+        },
+        {
+          "path": "tests/qa/inventory-equipment-combinations-20261111/flow/MainAsyncExcerpts.cs",
+          "bytes": 6027,
+          "sha256": "98197e76e0f944ea8e5160f21ed3d47af6fcc66455708f01e32216eb3ffbca4d"
+        },
+        {
+          "path": "tests/qa/equipment-inventory-navigation-20261111/ViewExcerpts.cs",
+          "bytes": 1827,
+          "sha256": "0e4db63e1abcd308c6375ce8fd1babb935d2a1624103a814520d384b17fcfcff"
+        },
+        {
+          "path": "tests/qa/inventory-equipment-combinations-20261111/flow/Fixture.cs",
+          "bytes": 16419,
+          "sha256": "83c47c2af62c62b17b027531b1a9bbe402833e0a8f6913d537f9f299d34f0bc6"
+        },
+        {
+          "path": "tests/qa/inventory-equipment-combinations-20261111/common/Pump.cs",
+          "bytes": 1726,
+          "sha256": "9c3cc28570b3b0e65bf82cfc0fae226f4e9d5b1ac9e08cb10dff895c3b7b4cc8"
+        },
+        {
+          "path": "tests/qa/inventory-equipment-combinations-20261111/flow/Program.cs",
+          "bytes": 12755,
+          "sha256": "5e2da9b0551ac3036f37e4af65375182bf62af98abf8c6f7edf4432d8c68f404"
+        }
+      ],
+      "origin_files": [
+        {
+          "path": "client/Business/New_ConfiguredWorldMain.TrainingEquipment.cs",
+          "bytes": 11274,
+          "sha256": "d49d89c9a703882f30fad04571121dc773eb7474fee153454e33704cd81e25de",
+          "git_blob_sha1": "9ee0111e00f9f530f58968faeca731159f24d6e7"
+        },
+        {
+          "path": "client/Business/New_ConfiguredWorldMain.Inventory.cs",
+          "bytes": 9019,
+          "sha256": "3facf2428081065c4a696b7ceef1ab7188e9b2f22075e1ad43eeb5fecb977ed2",
+          "git_blob_sha1": "f788c1e1c0f2129f9ae8739426e904c7b106b394"
+        },
+        {
+          "path": "client/Business/New_ConfiguredWorldMain.SourceHud.cs",
+          "bytes": 2474,
+          "sha256": "ebd138ee0882fdae508d89a37839455efd4dc23d304fe5d7d4e8f63b0669fe66",
+          "git_blob_sha1": "5d4d29c06e09c71f101f968fbdab1481e0596f21"
+        },
+        {
+          "path": "client/UI/NewConfiguredSourceInventoryView.Details.cs",
+          "bytes": 15395,
+          "sha256": "2c62624170b379857f4f6721cbbb8139f8b0c70dcb8c33c712286197079900d9",
+          "git_blob_sha1": "a0cc101d64824fa0917f2b0d490fff90fa2f9c10"
+        },
+        {
+          "path": "client/UI/NewConfiguredSourceInventoryView.cs",
+          "bytes": 14951,
+          "sha256": "e3b1bd33a681a91b3ef92735922f925ae74e024cf09b6991a4b8fbaa237db92e",
+          "git_blob_sha1": "92ce7d50f02e00ca6561895581cf7a5a2ef57409"
+        },
+        {
+          "path": "client/Business/New_ConfiguredWorldMain.GracefulExit.cs",
+          "bytes": 7474,
+          "sha256": "aa876d695c2f5895cfc7d64ba7050a544a564824c1ca969e2c037f87cdca2e94",
+          "git_blob_sha1": "7da1dfdaeb00518e9c73d0e8f3aa5c9930ad4c2d"
+        },
+        {
+          "path": "client/Business/New_ConfiguredWorldClientInputs.cs",
+          "bytes": 9256,
+          "sha256": "a43fe6e0387747e48c5aaaad7598e13a1e347e40f90aa1d91ac3667e031022f8",
+          "git_blob_sha1": "3be28067cccf5e0f651dae1123b197ca48c07e2b"
+        },
+        {
+          "path": "client/Networking/GameConnection.cs",
+          "bytes": 16972,
+          "sha256": "43d892a7baf3608482150ce0999badccd3df6048e83ea2cc0e041fd47313166c",
+          "git_blob_sha1": "039318b81e9f2a9710a84cc39f9c449596cccb36"
+        }
+      ],
+      "spans": [
+        {
+          "origin": "client/Business/New_ConfiguredWorldMain.TrainingEquipment.cs",
+          "start": 929,
+          "end": 1913,
+          "sha256": "310e14d78111bd4b56bb3467bafeef93b5387bf9e75b3b5cfeea229fd1803952",
+          "target": "tests/qa/inventory-equipment-combinations-20261111/common/MainFlowExcerpts.cs"
+        },
+        {
+          "origin": "client/Business/New_ConfiguredWorldMain.TrainingEquipment.cs",
+          "start": 3358,
+          "end": 6483,
+          "sha256": "5980fb03db8e2603728d5fc87a73577cfb4d58d08a3761f0feb6d54b548a2465",
+          "target": "tests/qa/inventory-equipment-combinations-20261111/common/MainFlowExcerpts.cs"
+        },
+        {
+          "origin": "client/Business/New_ConfiguredWorldMain.TrainingEquipment.cs",
+          "start": 6854,
+          "end": 8869,
+          "sha256": "413495c8fa50aeec8bd1c2ce13d981eb29b9bbac13beb0608099fa564062d290",
+          "target": "tests/qa/inventory-equipment-combinations-20261111/common/MainFlowExcerpts.cs"
+        },
+        {
+          "origin": "client/Business/New_ConfiguredWorldMain.TrainingEquipment.cs",
+          "start": 10390,
+          "end": 11099,
+          "sha256": "a6777252e6eb701104c2f41214150fe3e184d7225de68e653c0afcf96d33701c",
+          "target": "tests/qa/inventory-equipment-combinations-20261111/common/MainFlowExcerpts.cs"
+        },
+        {
+          "origin": "client/Business/New_ConfiguredWorldMain.Inventory.cs",
+          "start": 567,
+          "end": 1257,
+          "sha256": "8d6bc0899a0e19edcd22b78e1657c6634527c9fb6f05036af4698ae015ffb967",
+          "target": "tests/qa/inventory-equipment-combinations-20261111/common/MainFlowExcerpts.cs"
+        },
+        {
+          "origin": "client/Business/New_ConfiguredWorldMain.Inventory.cs",
+          "start": 3353,
+          "end": 4469,
+          "sha256": "d9e5f385bab5fee1b3fab80ad0f9a58e157bf7c4e6a5fd46bc6bba0bb408c6b7",
+          "target": "tests/qa/inventory-equipment-combinations-20261111/common/MainFlowExcerpts.cs"
+        },
+        {
+          "origin": "client/Business/New_ConfiguredWorldMain.Inventory.cs",
+          "start": 4782,
+          "end": 6001,
+          "sha256": "f569e7786f3b590bc41c2e29c1a8b3bb2812950f6ab8ebc524254845639bea51",
+          "target": "tests/qa/inventory-equipment-combinations-20261111/common/MainFlowExcerpts.cs"
+        },
+        {
+          "origin": "client/Business/New_ConfiguredWorldMain.Inventory.cs",
+          "start": 7849,
+          "end": 8736,
+          "sha256": "ab30d642673d5e02cd50507d2c4abe27303b0e6e60b33e68a5d1f65552219134",
+          "target": "tests/qa/inventory-equipment-combinations-20261111/common/MainFlowExcerpts.cs"
+        },
+        {
+          "origin": "client/Business/New_ConfiguredWorldMain.SourceHud.cs",
+          "start": 208,
+          "end": 552,
+          "sha256": "326dffb02eaaa8c160ed033e8a9a6a0de6d0b9f578ea2d35f7b3dd5771bfb4ce",
+          "target": "tests/qa/inventory-equipment-combinations-20261111/common/MainFlowExcerpts.cs"
+        },
+        {
+          "origin": "client/UI/NewConfiguredSourceInventoryView.Details.cs",
+          "start": 10256,
+          "end": 11100,
+          "sha256": "df422381fe98fb3801f1f9a3fe8cccdf3a6259e69869ccbea2b7b97dcceb9a08",
+          "target": "tests/qa/equipment-inventory-navigation-20261111/ViewExcerpts.cs"
+        },
+        {
+          "origin": "client/UI/NewConfiguredSourceInventoryView.cs",
+          "start": 7730,
+          "end": 7912,
+          "sha256": "c9b828ba197a8f2875544331489ce7675552e4a806ff5323ba32725c576e406f",
+          "target": "tests/qa/equipment-inventory-navigation-20261111/ViewExcerpts.cs"
+        },
+        {
+          "origin": "client/UI/NewConfiguredSourceInventoryView.cs",
+          "start": 11856,
+          "end": 12243,
+          "sha256": "e17afffe415f67ac98a92c6d88cacc10908e5ef3eb4f9abdca0ac1aa185a8cfb",
+          "target": "tests/qa/equipment-inventory-navigation-20261111/ViewExcerpts.cs"
+        },
+        {
+          "origin": "client/UI/NewConfiguredSourceInventoryView.cs",
+          "start": 8857,
+          "end": 8943,
+          "sha256": "ab2f5ec855b58d1ce34afaff6f0e1f79afeb23abb2402c3de8d8100aae8ef6ed",
+          "target": "tests/qa/equipment-inventory-navigation-20261111/ViewExcerpts.cs"
+        },
+        {
+          "origin": "client/Business/New_ConfiguredWorldMain.Inventory.cs",
+          "start": 6001,
+          "end": 7849,
+          "sha256": "15a75f6fd198659dbb8f43fe88d2b2a90930a8c5e8dc715c4528200f6af00262",
+          "target": "tests/qa/inventory-equipment-combinations-20261111/flow/MainAsyncExcerpts.cs"
+        },
+        {
+          "origin": "client/Business/New_ConfiguredWorldMain.GracefulExit.cs",
+          "start": 4058,
+          "end": 4364,
+          "sha256": "fcbfbbf357e8fe072d2feecb79b81e00c4db340780096be5c638523a3d53f437",
+          "target": "tests/qa/inventory-equipment-combinations-20261111/flow/MainAsyncExcerpts.cs"
+        },
+        {
+          "origin": "client/Business/New_ConfiguredWorldMain.GracefulExit.cs",
+          "start": 4835,
+          "end": 6099,
+          "sha256": "feea3380d2d53be645b2df2a9a0fb063ad66e4a368372217110305f451349534",
+          "target": "tests/qa/inventory-equipment-combinations-20261111/flow/MainAsyncExcerpts.cs"
+        },
+        {
+          "origin": "client/Business/New_ConfiguredWorldClientInputs.cs",
+          "start": 8968,
+          "end": 9253,
+          "sha256": "314764e52c4cdfb45a104762a8f39a02eeb7d626158c8eaea2558ba52d1ddb93",
+          "target": "tests/qa/inventory-equipment-combinations-20261111/flow/MainAsyncExcerpts.cs"
+        },
+        {
+          "origin": "client/Networking/GameConnection.cs",
+          "start": 10880,
+          "end": 11000,
+          "sha256": "b435682bec6b15098e1b11dea32f0abbdaf3ab949468717d4c956e15d1006ea4",
+          "target": "tests/qa/inventory-equipment-combinations-20261111/flow/MainAsyncExcerpts.cs"
+        },
+        {
+          "origin": "client/UI/NewConfiguredSourceInventoryView.cs",
+          "start": 9191,
+          "end": 9359,
+          "sha256": "ac12d0db94fe42f7741f8a81228537cb89ef7a8bf75bc8b249501a7cd47dc711",
+          "target": "tests/qa/inventory-equipment-combinations-20261111/flow/MainAsyncExcerpts.cs"
+        },
+        {
+          "origin": "client/Business/New_ConfiguredWorldMain.TrainingEquipment.cs",
+          "start": 8869,
+          "end": 10390,
+          "sha256": "c857dd58b305b2e68a7b106f4307eaaae183ed14e59581aac63b7e3995b5069e",
+          "target": "tests/qa/inventory-equipment-combinations-20261111/flow/MainAsyncExcerpts.cs"
+        }
+      ],
+      "close_callback": {
+        "origin": "client/Business/New_ConfiguredWorldMain.Inventory.cs",
+        "target": "tests/qa/inventory-equipment-combinations-20261111/flow/Fixture.cs",
+        "start": 1620,
+        "end": 1723,
+        "sha256": "678beb106cb658e56c9caab84b16138359ff11fcbb786953acd4fdd868d7b67d"
+      },
+      "case_names": [
+        "bag_equip_confirm_return_fresh_root",
+        "background_read_superseded_before_send_continuations",
+        "committed_reply_then_return_before_send_continuation",
+        "prepared_prompt_requires_close_not_return",
+        "close_inflight_confirm_then_readonly_bag",
+        "timeout_unknown_survives_returned_bag_and_late_commit",
+        "death_rejection_settles_closed_confirm_without_unknown",
+        "death_during_return_read_retires_bag_without_background",
+        "close_reopen_bag_before_old_send_continuation",
+        "owner_boundaries_retire_return_read_before_continuation",
+        "multipart_bag_only_starts_equipment_read_after_completion",
+        "background_pending_blocks_refresh_but_open_supersedes",
+        "receive_checks_independent_bag_and_mutation_deadlines"
+      ],
+      "scope_fields": {
+        "mainHostGodotStoreOrNetworkExercised": false
+      }
+    },
+    "stream": {
+      "assembly_name": "InventoryEquipmentStreamDriver",
+      "run_tag": "stream",
+      "sources": [
+        {
+          "path": "client/Business/NewTrainingEquipmentClientState.cs",
+          "bytes": 16706,
+          "sha256": "f4175779ce55fa1859f1a3a5a24fa767d69e57d59e639d7f0a38d6e1df6c3ee9",
+          "git_blob_sha1": "4768c3eee1e4680205264968b19c7a5f2b558692"
+        },
+        {
+          "path": "client/Business/NewTrainingEquipmentAppearanceState.cs",
+          "bytes": 4845,
+          "sha256": "97b64b47f4a421d90f2fa0f5ddb5fe289029ec594333c7b66d998fe55e12c299",
+          "git_blob_sha1": "32ff8f36bf436d268123bc4e8ebedbf643c221a2"
+        },
+        {
+          "path": "client/Business/NewTrainingRejectionGuidance.cs",
+          "bytes": 1840,
+          "sha256": "336ccd223b79e2925e85a718cffe424ee8dd240da6cc951a1a8c46b0e3b961a8",
+          "git_blob_sha1": "50f7a8302fbcb3bb3470ce8a104f15fc419adc25"
+        },
+        {
+          "path": "client/Business/NewTrainingEquipmentInventoryEntry.cs",
+          "bytes": 862,
+          "sha256": "40b9ad3d5c82ddadf179e798a625b96afaf1c23f7aaa73d8dc034ca82ec44467",
+          "git_blob_sha1": "a34037c3083744e6d3db5ec75499534d40294e90"
+        },
+        {
+          "path": "client/Business/Inventory/NewConfiguredInventoryReadClientState.cs",
+          "bytes": 6886,
+          "sha256": "f3682202075b79ba87f728125c3cfb01f8bd2aa1872d35507592411f290cbc3d",
+          "git_blob_sha1": "b1b276a3bac52c96b523d1fc5257dbf1860cdeaa"
+        },
+        {
+          "path": "client/Business/Inventory/NewTrainingInventoryRootReadout.cs",
+          "bytes": 1713,
+          "sha256": "fb19b16947af0fad9f8028f24c517c21c958547b1d4d0f2cac3ffffb6a47c633",
+          "git_blob_sha1": "5f26e3627f15d4a48d9088530d2b95ae0e7d3b3e"
+        },
+        {
+          "path": "client/Business/NewTrainingSendFailureNotice.cs",
+          "bytes": 492,
+          "sha256": "7c988a539e8a37978a7ea25faad895570db59ae8bfd273e79c4c8f482c918e84",
+          "git_blob_sha1": "0df0dc4de2a29fccd7c0771bb7d89f84e6f9b9a4"
+        },
+        {
+          "path": "tests/qa/equipment-inventory-navigation-20261111/GlobalUsings.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        },
+        {
+          "path": "tests/qa/inventory-equipment-combinations-20261111/stream/RuntimeIdentity.cs",
+          "bytes": 6943,
+          "sha256": "3c6da0dfc5725b8a257a04f0f667b87c8df454822083b9e56deeb7705501a7ae"
+        },
+        {
+          "path": "tests/qa/equipment-inventory-navigation-20261111/Golden14.cs",
+          "bytes": 7831,
+          "sha256": "b5e8f4f8346aae93fd98d958bd2ec095a69dfc7cca70e895299e4445444626b1"
+        },
+        {
+          "path": "tests/qa/equipment-inventory-navigation-20261111/TestSupport.cs",
+          "bytes": 930,
+          "sha256": "9cce8934166a0ea1b7c3e22dfd63e1ee4edd9e2a8217e5b16bea0d7c9af37694"
+        },
+        {
+          "path": "tests/qa/equipment-inventory-navigation-20261111/DriverAssemblyInfo.cs",
+          "bytes": 279,
+          "sha256": "244d5124c557c97f91ba7ba0f9ab3e55199cf2288f41335188535e67428efcdd"
+        },
+        {
+          "path": "tests/qa/equipment-inventory-navigation-20261111/Bootstrap.cs",
+          "bytes": 1331,
+          "sha256": "1f999d36781421345152a5142441ffea59c52626d6716f00899fee8786f8a517"
+        },
+        {
+          "path": "client/Networking/GameConnection.cs",
+          "bytes": 16972,
+          "sha256": "43d892a7baf3608482150ce0999badccd3df6048e83ea2cc0e041fd47313166c",
+          "git_blob_sha1": "039318b81e9f2a9710a84cc39f9c449596cccb36"
+        },
+        {
+          "path": "client/Networking/ConnectionGracefulClose.cs",
+          "bytes": 10301,
+          "sha256": "38718df238f6720416b11479c5bd5a2229652f7fa4750e98470cb20469f71f34",
+          "git_blob_sha1": "e1afe0ec51fa43121e898d34ae30d740b3293a1c"
+        },
+        {
+          "path": "client/Networking/ConnectionMultiPartFence.cs",
+          "bytes": 1085,
+          "sha256": "e1877f084a771da7e60962bafd91da45b2c9d467d2ef8212e382ab6c04d13596",
+          "git_blob_sha1": "087096beb7b54f3759983b7972066fa61841aadd"
+        },
+        {
+          "path": "tests/qa/inventory-equipment-combinations-20261111/common/MainFlowExcerpts.cs",
+          "bytes": 11829,
+          "sha256": "5e4a22faef79953b09e5f5d5ef3ade58815800a9f7bb7753658d57fc38f103eb"
+        },
+        {
+          "path": "tests/qa/equipment-inventory-navigation-20261111/ViewExcerpts.cs",
+          "bytes": 1827,
+          "sha256": "0e4db63e1abcd308c6375ce8fd1babb935d2a1624103a814520d384b17fcfcff"
+        },
+        {
+          "path": "tests/qa/inventory-equipment-combinations-20261111/common/Pump.cs",
+          "bytes": 1726,
+          "sha256": "9c3cc28570b3b0e65bf82cfc0fae226f4e9d5b1ac9e08cb10dff895c3b7b4cc8"
+        },
+        {
+          "path": "tests/qa/inventory-equipment-combinations-20261111/stream/MainAsyncExcerpts.cs",
+          "bytes": 5824,
+          "sha256": "577a26320004f0f650a2c9f715f57b70876c2735ff331766a6f599e06d298fde"
+        },
+        {
+          "path": "tests/qa/inventory-equipment-combinations-20261111/stream/Fixture.cs",
+          "bytes": 12572,
+          "sha256": "5a731335c43a3eeffa3fa6b15bc860235c8cc1f1079d4033bc8a75619b24d626"
+        },
+        {
+          "path": "tests/qa/inventory-equipment-combinations-20261111/stream/FixtureLifecycle.cs",
+          "bytes": 3940,
+          "sha256": "d2a61c4fdbb0019b17f091d97548be1347370b3d53c208e58ae8be2e2804d317"
+        },
+        {
+          "path": "tests/qa/inventory-equipment-combinations-20261111/stream/ControlledDuplexStream.cs",
+          "bytes": 6154,
+          "sha256": "240efc52a9fd89667cfccdb9f0bc0f7a14de8f54f128f659c467a0c17ceacf00"
+        },
+        {
+          "path": "tests/qa/inventory-equipment-combinations-20261111/stream/Program.cs",
+          "bytes": 13291,
+          "sha256": "3aaeeb779413dd2b8db6ce68389533dbbff73068f7f6a8853c6313ce703abb5d"
+        },
+        {
+          "path": "tests/qa/inventory-equipment-combinations-20261111/stream/ReadEndedProbe.cs",
+          "bytes": 528,
+          "sha256": "110b4559d1b72861cb195cbc3d0768c46b2b9913c9aac31c85fa06e6298435ba"
+        }
+      ],
+      "origin_files": [
+        {
+          "path": "client/Business/New_ConfiguredWorldMain.TrainingEquipment.cs",
+          "bytes": 11274,
+          "sha256": "d49d89c9a703882f30fad04571121dc773eb7474fee153454e33704cd81e25de",
+          "git_blob_sha1": "9ee0111e00f9f530f58968faeca731159f24d6e7"
+        },
+        {
+          "path": "client/Business/New_ConfiguredWorldMain.Inventory.cs",
+          "bytes": 9019,
+          "sha256": "3facf2428081065c4a696b7ceef1ab7188e9b2f22075e1ad43eeb5fecb977ed2",
+          "git_blob_sha1": "f788c1e1c0f2129f9ae8739426e904c7b106b394"
+        },
+        {
+          "path": "client/Business/New_ConfiguredWorldMain.SourceHud.cs",
+          "bytes": 2474,
+          "sha256": "ebd138ee0882fdae508d89a37839455efd4dc23d304fe5d7d4e8f63b0669fe66",
+          "git_blob_sha1": "5d4d29c06e09c71f101f968fbdab1481e0596f21"
+        },
+        {
+          "path": "client/UI/NewConfiguredSourceInventoryView.Details.cs",
+          "bytes": 15395,
+          "sha256": "2c62624170b379857f4f6721cbbb8139f8b0c70dcb8c33c712286197079900d9",
+          "git_blob_sha1": "a0cc101d64824fa0917f2b0d490fff90fa2f9c10"
+        },
+        {
+          "path": "client/UI/NewConfiguredSourceInventoryView.cs",
+          "bytes": 14951,
+          "sha256": "e3b1bd33a681a91b3ef92735922f925ae74e024cf09b6991a4b8fbaa237db92e",
+          "git_blob_sha1": "92ce7d50f02e00ca6561895581cf7a5a2ef57409"
+        },
+        {
+          "path": "client/Business/New_ConfiguredWorldMain.GracefulExit.cs",
+          "bytes": 7474,
+          "sha256": "aa876d695c2f5895cfc7d64ba7050a544a564824c1ca969e2c037f87cdca2e94",
+          "git_blob_sha1": "7da1dfdaeb00518e9c73d0e8f3aa5c9930ad4c2d"
+        },
+        {
+          "path": "client/Business/New_ConfiguredWorldClientInputs.cs",
+          "bytes": 9256,
+          "sha256": "a43fe6e0387747e48c5aaaad7598e13a1e347e40f90aa1d91ac3667e031022f8",
+          "git_blob_sha1": "3be28067cccf5e0f651dae1123b197ca48c07e2b"
+        }
+      ],
+      "spans": [
+        {
+          "origin": "client/Business/New_ConfiguredWorldMain.TrainingEquipment.cs",
+          "start": 929,
+          "end": 1913,
+          "sha256": "310e14d78111bd4b56bb3467bafeef93b5387bf9e75b3b5cfeea229fd1803952",
+          "target": "tests/qa/inventory-equipment-combinations-20261111/common/MainFlowExcerpts.cs"
+        },
+        {
+          "origin": "client/Business/New_ConfiguredWorldMain.TrainingEquipment.cs",
+          "start": 3358,
+          "end": 6483,
+          "sha256": "5980fb03db8e2603728d5fc87a73577cfb4d58d08a3761f0feb6d54b548a2465",
+          "target": "tests/qa/inventory-equipment-combinations-20261111/common/MainFlowExcerpts.cs"
+        },
+        {
+          "origin": "client/Business/New_ConfiguredWorldMain.TrainingEquipment.cs",
+          "start": 6854,
+          "end": 8869,
+          "sha256": "413495c8fa50aeec8bd1c2ce13d981eb29b9bbac13beb0608099fa564062d290",
+          "target": "tests/qa/inventory-equipment-combinations-20261111/common/MainFlowExcerpts.cs"
+        },
+        {
+          "origin": "client/Business/New_ConfiguredWorldMain.TrainingEquipment.cs",
+          "start": 10390,
+          "end": 11099,
+          "sha256": "a6777252e6eb701104c2f41214150fe3e184d7225de68e653c0afcf96d33701c",
+          "target": "tests/qa/inventory-equipment-combinations-20261111/common/MainFlowExcerpts.cs"
+        },
+        {
+          "origin": "client/Business/New_ConfiguredWorldMain.Inventory.cs",
+          "start": 567,
+          "end": 1257,
+          "sha256": "8d6bc0899a0e19edcd22b78e1657c6634527c9fb6f05036af4698ae015ffb967",
+          "target": "tests/qa/inventory-equipment-combinations-20261111/common/MainFlowExcerpts.cs"
+        },
+        {
+          "origin": "client/Business/New_ConfiguredWorldMain.Inventory.cs",
+          "start": 3353,
+          "end": 4469,
+          "sha256": "d9e5f385bab5fee1b3fab80ad0f9a58e157bf7c4e6a5fd46bc6bba0bb408c6b7",
+          "target": "tests/qa/inventory-equipment-combinations-20261111/common/MainFlowExcerpts.cs"
+        },
+        {
+          "origin": "client/Business/New_ConfiguredWorldMain.Inventory.cs",
+          "start": 4782,
+          "end": 6001,
+          "sha256": "f569e7786f3b590bc41c2e29c1a8b3bb2812950f6ab8ebc524254845639bea51",
+          "target": "tests/qa/inventory-equipment-combinations-20261111/common/MainFlowExcerpts.cs"
+        },
+        {
+          "origin": "client/Business/New_ConfiguredWorldMain.Inventory.cs",
+          "start": 7849,
+          "end": 8736,
+          "sha256": "ab30d642673d5e02cd50507d2c4abe27303b0e6e60b33e68a5d1f65552219134",
+          "target": "tests/qa/inventory-equipment-combinations-20261111/common/MainFlowExcerpts.cs"
+        },
+        {
+          "origin": "client/Business/New_ConfiguredWorldMain.SourceHud.cs",
+          "start": 208,
+          "end": 552,
+          "sha256": "326dffb02eaaa8c160ed033e8a9a6a0de6d0b9f578ea2d35f7b3dd5771bfb4ce",
+          "target": "tests/qa/inventory-equipment-combinations-20261111/common/MainFlowExcerpts.cs"
+        },
+        {
+          "origin": "client/UI/NewConfiguredSourceInventoryView.Details.cs",
+          "start": 10256,
+          "end": 11100,
+          "sha256": "df422381fe98fb3801f1f9a3fe8cccdf3a6259e69869ccbea2b7b97dcceb9a08",
+          "target": "tests/qa/equipment-inventory-navigation-20261111/ViewExcerpts.cs"
+        },
+        {
+          "origin": "client/UI/NewConfiguredSourceInventoryView.cs",
+          "start": 7730,
+          "end": 7912,
+          "sha256": "c9b828ba197a8f2875544331489ce7675552e4a806ff5323ba32725c576e406f",
+          "target": "tests/qa/equipment-inventory-navigation-20261111/ViewExcerpts.cs"
+        },
+        {
+          "origin": "client/UI/NewConfiguredSourceInventoryView.cs",
+          "start": 11856,
+          "end": 12243,
+          "sha256": "e17afffe415f67ac98a92c6d88cacc10908e5ef3eb4f9abdca0ac1aa185a8cfb",
+          "target": "tests/qa/equipment-inventory-navigation-20261111/ViewExcerpts.cs"
+        },
+        {
+          "origin": "client/UI/NewConfiguredSourceInventoryView.cs",
+          "start": 8857,
+          "end": 8943,
+          "sha256": "ab2f5ec855b58d1ce34afaff6f0e1f79afeb23abb2402c3de8d8100aae8ef6ed",
+          "target": "tests/qa/equipment-inventory-navigation-20261111/ViewExcerpts.cs"
+        },
+        {
+          "origin": "client/Business/New_ConfiguredWorldMain.Inventory.cs",
+          "start": 6001,
+          "end": 7849,
+          "sha256": "15a75f6fd198659dbb8f43fe88d2b2a90930a8c5e8dc715c4528200f6af00262",
+          "target": "tests/qa/inventory-equipment-combinations-20261111/stream/MainAsyncExcerpts.cs"
+        },
+        {
+          "origin": "client/Business/New_ConfiguredWorldMain.GracefulExit.cs",
+          "start": 4058,
+          "end": 4364,
+          "sha256": "fcbfbbf357e8fe072d2feecb79b81e00c4db340780096be5c638523a3d53f437",
+          "target": "tests/qa/inventory-equipment-combinations-20261111/stream/MainAsyncExcerpts.cs"
+        },
+        {
+          "origin": "client/Business/New_ConfiguredWorldMain.GracefulExit.cs",
+          "start": 4835,
+          "end": 6099,
+          "sha256": "feea3380d2d53be645b2df2a9a0fb063ad66e4a368372217110305f451349534",
+          "target": "tests/qa/inventory-equipment-combinations-20261111/stream/MainAsyncExcerpts.cs"
+        },
+        {
+          "origin": "client/Business/New_ConfiguredWorldClientInputs.cs",
+          "start": 8968,
+          "end": 9253,
+          "sha256": "314764e52c4cdfb45a104762a8f39a02eeb7d626158c8eaea2558ba52d1ddb93",
+          "target": "tests/qa/inventory-equipment-combinations-20261111/stream/MainAsyncExcerpts.cs"
+        },
+        {
+          "origin": "client/UI/NewConfiguredSourceInventoryView.cs",
+          "start": 9191,
+          "end": 9359,
+          "sha256": "ac12d0db94fe42f7741f8a81228537cb89ef7a8bf75bc8b249501a7cd47dc711",
+          "target": "tests/qa/inventory-equipment-combinations-20261111/stream/MainAsyncExcerpts.cs"
+        },
+        {
+          "origin": "client/Business/New_ConfiguredWorldMain.TrainingEquipment.cs",
+          "start": 8869,
+          "end": 10390,
+          "sha256": "c857dd58b305b2e68a7b106f4307eaaae183ed14e59581aac63b7e3995b5069e",
+          "target": "tests/qa/inventory-equipment-combinations-20261111/stream/MainAsyncExcerpts.cs"
+        }
+      ],
+      "close_callback": {
+        "origin": "client/Business/New_ConfiguredWorldMain.Inventory.cs",
+        "target": "tests/qa/inventory-equipment-combinations-20261111/stream/Fixture.cs",
+        "start": 1620,
+        "end": 1723,
+        "sha256": "678beb106cb658e56c9caab84b16138359ff11fcbb786953acd4fdd868d7b67d"
+      },
+      "case_names": [
+        "real_frames_inventory_equip_return_readonly_join",
+        "actual_send_lock_queues_cancel_before_return_inventory",
+        "partial_frame_and_inventory_pages_require_complete_read",
+        "actual_confirm_write_failure_retires_reader_and_keeps_mutation",
+        "actual_inventory_write_failure_retires_in_final_render",
+        "close_reopen_inventory_uses_real_queued_writes",
+        "retired_writer_cannot_poison_new_reader_same_connection",
+        "retired_connection_writer_does_not_touch_replacement_owner",
+        "local_owner_change_before_real_send_continuation",
+        "typed_death_rejection_traverses_actual_read_loop",
+        "late_commit_frame_does_not_clear_real_unknown",
+        "actual_read_io_error_closes_admission_of_queued_reply",
+        "actual_replacement_discards_old_reader_queue",
+        "owned_stream_graceful_is_unsupported_not_fake_fin"
+      ],
+      "scope_fields": {
+        "mainHostGodotStoreOrTcpExercised": false,
+        "realGameConnectionOwnedStreamInScope": true
+      }
+    }
+  },
+  "dependencies": {
+    "shared_sources": 271,
+    "shared_resources": 11,
+    "shared_source_hashes_sha256": "caacbc00b38b40f6013530996ce1832b66b04d2eb5ed4736456db86fd3f3d2ee",
+    "shared_resources_sha256": "371d506b5035faaf304f8cc7491b885446851c402cac34c85df795acf87f9458",
+    "framework_count": 163,
+    "framework_sha256": "4ecf20c2414fbac097dda329f440b3588432ed32176c8ac8536984cde9fe7506",
+    "corelib_sha256": "b1d9ee654f162d62eb445e8d94584cef4e8c7c276d08f0c44b2fe26f5461598c",
+    "compiler_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+    "dotnet_sha256": "c74333747814ad5fdf5fe643393922001ff2e9019b53e8c075115ee26c9afef2"
+  },
+  "common_files": [
+    {
+      "path": "tests/qa/equipment-inventory-navigation-20261111/prepare.py",
+      "bytes": 6914,
+      "sha256": "2cb6eff8f3b224398843dd73763c6be86cd405b2a4b5843d4795c0580949a75a"
+    },
+    {
+      "path": "tests/qa/equipment-inventory-navigation-20261111/check_sources.py",
+      "bytes": 3897,
+      "sha256": "b2ff34ef467d1522644ff48bb410cde8fa530c730c2fdb2d2dd38d391350d25b"
+    },
+    {
+      "path": "tests/qa/equipment-inventory-navigation-20261111/InventoryNavigationDriver.runtimeconfig.json",
+      "bytes": 171,
+      "sha256": "ef12e78685ddf1834ed7949bbaae1aa908165e247ae02464afab667fcf02ce60"
+    },
+    {
+      "path": "tests/qa/equipment-inventory-navigation-20261111/base14-golden.json",
+      "bytes": 269834,
+      "sha256": "6b86fc0f0494450a06263b22450afc3df36742af91c75e819261b479814e3176"
+    },
+    {
+      "path": "tests/qa/equipment-async-send-20261111/prepare.py",
+      "bytes": 9448,
+      "sha256": "0da6f51d6ea15909615150edb7531729c0d332ad60caf9aabdf0fab6f2066187"
+    }
+  ]
+}

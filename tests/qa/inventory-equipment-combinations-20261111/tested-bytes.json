@@ -1,0 +1,228 @@
+{
+  "status": "PRIOR_EXACT_CSHARP_BYTES_EXECUTED_AND_INDEPENDENTLY_REVIEWED_NEW_RECIPE_PYTHON_ONLY",
+  "new_recipe_compiled_or_run": false,
+  "suites": {
+    "flow": {
+      "cases": 13,
+      "assertions": 202,
+      "golden_assertions": 397,
+      "compiler_warnings": {
+        "CS0649": 8,
+        "CS0414": 1
+      },
+      "compiler_errors": 0,
+      "compiler_information": 0,
+      "compile_exit": 0,
+      "fixture_exit": 0,
+      "outer_exit": 0,
+      "source_documents": 19,
+      "source_embedded_bytes_identical_to_repository_mapping": true,
+      "pe_sha256": "c0ade91fc656530d26508f016948ae720f32305011ce46e6e3e87163e11a38bf",
+      "pdb_sha256": "9b84a249192dd49ea6380705d581933a7fd5ef43e8b0f1f7a8b725a58e8566bd",
+      "mvid": "6291f7ee-d296-44d0-9468-1e6408729dea",
+      "pdb_guid": "942a2d59-03b1-44de-b481-3c8b0faf5239",
+      "scope": "Controlled owner scheduler and UI/server/transport/admission doubles; readonly join not cross-request atomicity; late commit means timely server commit with delayed client receipt.",
+      "sources": [
+        {
+          "path": "client/Business/NewTrainingEquipmentClientState.cs",
+          "sha256": "f4175779ce55fa1859f1a3a5a24fa767d69e57d59e639d7f0a38d6e1df6c3ee9"
+        },
+        {
+          "path": "client/Business/NewTrainingEquipmentAppearanceState.cs",
+          "sha256": "97b64b47f4a421d90f2fa0f5ddb5fe289029ec594333c7b66d998fe55e12c299"
+        },
+        {
+          "path": "client/Business/NewTrainingRejectionGuidance.cs",
+          "sha256": "336ccd223b79e2925e85a718cffe424ee8dd240da6cc951a1a8c46b0e3b961a8"
+        },
+        {
+          "path": "client/Business/NewTrainingEquipmentInventoryEntry.cs",
+          "sha256": "40b9ad3d5c82ddadf179e798a625b96afaf1c23f7aaa73d8dc034ca82ec44467"
+        },
+        {
+          "path": "client/Business/Inventory/NewConfiguredInventoryReadClientState.cs",
+          "sha256": "f3682202075b79ba87f728125c3cfb01f8bd2aa1872d35507592411f290cbc3d"
+        },
+        {
+          "path": "client/Business/Inventory/NewTrainingInventoryRootReadout.cs",
+          "sha256": "fb19b16947af0fad9f8028f24c517c21c958547b1d4d0f2cac3ffffb6a47c633"
+        },
+        {
+          "path": "client/Business/NewTrainingSendFailureNotice.cs",
+          "sha256": "7c988a539e8a37978a7ea25faad895570db59ae8bfd273e79c4c8f482c918e84"
+        },
+        {
+          "path": "tests/qa/equipment-inventory-navigation-20261111/GlobalUsings.cs",
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        },
+        {
+          "path": "tests/qa/equipment-inventory-navigation-20261111/RuntimeIdentity.cs",
+          "sha256": "63bba645600508ffb0dc789aa7e32c3c86e3437e193b6212c983146cc75b89b7"
+        },
+        {
+          "path": "tests/qa/equipment-inventory-navigation-20261111/Golden14.cs",
+          "sha256": "b5e8f4f8346aae93fd98d958bd2ec095a69dfc7cca70e895299e4445444626b1"
+        },
+        {
+          "path": "tests/qa/equipment-inventory-navigation-20261111/TestSupport.cs",
+          "sha256": "9cce8934166a0ea1b7c3e22dfd63e1ee4edd9e2a8217e5b16bea0d7c9af37694"
+        },
+        {
+          "path": "tests/qa/equipment-inventory-navigation-20261111/DriverAssemblyInfo.cs",
+          "sha256": "244d5124c557c97f91ba7ba0f9ab3e55199cf2288f41335188535e67428efcdd"
+        },
+        {
+          "path": "tests/qa/equipment-inventory-navigation-20261111/Bootstrap.cs",
+          "sha256": "1f999d36781421345152a5142441ffea59c52626d6716f00899fee8786f8a517"
+        },
+        {
+          "path": "tests/qa/inventory-equipment-combinations-20261111/common/MainFlowExcerpts.cs",
+          "sha256": "5e4a22faef79953b09e5f5d5ef3ade58815800a9f7bb7753658d57fc38f103eb"
+        },
+        {
+          "path": "tests/qa/inventory-equipment-combinations-20261111/flow/MainAsyncExcerpts.cs",
+          "sha256": "98197e76e0f944ea8e5160f21ed3d47af6fcc66455708f01e32216eb3ffbca4d"
+        },
+        {
+          "path": "tests/qa/equipment-inventory-navigation-20261111/ViewExcerpts.cs",
+          "sha256": "0e4db63e1abcd308c6375ce8fd1babb935d2a1624103a814520d384b17fcfcff"
+        },
+        {
+          "path": "tests/qa/inventory-equipment-combinations-20261111/flow/Fixture.cs",
+          "sha256": "83c47c2af62c62b17b027531b1a9bbe402833e0a8f6913d537f9f299d34f0bc6"
+        },
+        {
+          "path": "tests/qa/inventory-equipment-combinations-20261111/common/Pump.cs",
+          "sha256": "9c3cc28570b3b0e65bf82cfc0fae226f4e9d5b1ac9e08cb10dff895c3b7b4cc8"
+        },
+        {
+          "path": "tests/qa/inventory-equipment-combinations-20261111/flow/Program.cs",
+          "sha256": "5e2da9b0551ac3036f37e4af65375182bf62af98abf8c6f7edf4432d8c68f404"
+        }
+      ]
+    },
+    "stream": {
+      "cases": 14,
+      "assertions": 147,
+      "golden_assertions": 397,
+      "compiler_warnings": {
+        "CS0649": 8,
+        "CS0414": 1
+      },
+      "compiler_errors": 0,
+      "compiler_information": 0,
+      "compile_exit": 0,
+      "fixture_exit": 0,
+      "outer_exit": 0,
+      "source_documents": 25,
+      "source_embedded_bytes_identical_to_repository_mapping": true,
+      "pe_sha256": "6871ea831b5de94d84637911a0d9741be00ae296ee6763bc6f1ff1de1e65c288",
+      "pdb_sha256": "2aa507f08a5a7fe36ea2b358cc227a86e65323d7d2c2af425d621825ff1381b3",
+      "mvid": "c556077d-6704-4cfc-8595-a4eb024d42d2",
+      "pdb_guid": "834da008-4157-4c3c-a7cf-ab01f04fc608",
+      "scope": "Real GameConnection owned-memory-stream frame/write/reader paths; controlled owner scheduling and UI/server/admission doubles; no TCP/FIN or generic multipart claim. Readonly join is not cross-request atomicity; late commit means timely server commit/delayed receipt.",
+      "sources": [
+        {
+          "path": "client/Business/NewTrainingEquipmentClientState.cs",
+          "sha256": "f4175779ce55fa1859f1a3a5a24fa767d69e57d59e639d7f0a38d6e1df6c3ee9"
+        },
+        {
+          "path": "client/Business/NewTrainingEquipmentAppearanceState.cs",
+          "sha256": "97b64b47f4a421d90f2fa0f5ddb5fe289029ec594333c7b66d998fe55e12c299"
+        },
+        {
+          "path": "client/Business/NewTrainingRejectionGuidance.cs",
+          "sha256": "336ccd223b79e2925e85a718cffe424ee8dd240da6cc951a1a8c46b0e3b961a8"
+        },
+        {
+          "path": "client/Business/NewTrainingEquipmentInventoryEntry.cs",
+          "sha256": "40b9ad3d5c82ddadf179e798a625b96afaf1c23f7aaa73d8dc034ca82ec44467"
+        },
+        {
+          "path": "client/Business/Inventory/NewConfiguredInventoryReadClientState.cs",
+          "sha256": "f3682202075b79ba87f728125c3cfb01f8bd2aa1872d35507592411f290cbc3d"
+        },
+        {
+          "path": "client/Business/Inventory/NewTrainingInventoryRootReadout.cs",
+          "sha256": "fb19b16947af0fad9f8028f24c517c21c958547b1d4d0f2cac3ffffb6a47c633"
+        },
+        {
+          "path": "client/Business/NewTrainingSendFailureNotice.cs",
+          "sha256": "7c988a539e8a37978a7ea25faad895570db59ae8bfd273e79c4c8f482c918e84"
+        },
+        {
+          "path": "tests/qa/equipment-inventory-navigation-20261111/GlobalUsings.cs",
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        },
+        {
+          "path": "tests/qa/inventory-equipment-combinations-20261111/stream/RuntimeIdentity.cs",
+          "sha256": "3c6da0dfc5725b8a257a04f0f667b87c8df454822083b9e56deeb7705501a7ae"
+        },
+        {
+          "path": "tests/qa/equipment-inventory-navigation-20261111/Golden14.cs",
+          "sha256": "b5e8f4f8346aae93fd98d958bd2ec095a69dfc7cca70e895299e4445444626b1"
+        },
+        {
+          "path": "tests/qa/equipment-inventory-navigation-20261111/TestSupport.cs",
+          "sha256": "9cce8934166a0ea1b7c3e22dfd63e1ee4edd9e2a8217e5b16bea0d7c9af37694"
+        },
+        {
+          "path": "tests/qa/equipment-inventory-navigation-20261111/DriverAssemblyInfo.cs",
+          "sha256": "244d5124c557c97f91ba7ba0f9ab3e55199cf2288f41335188535e67428efcdd"
+        },
+        {
+          "path": "tests/qa/equipment-inventory-navigation-20261111/Bootstrap.cs",
+          "sha256": "1f999d36781421345152a5142441ffea59c52626d6716f00899fee8786f8a517"
+        },
+        {
+          "path": "client/Networking/GameConnection.cs",
+          "sha256": "43d892a7baf3608482150ce0999badccd3df6048e83ea2cc0e041fd47313166c"
+        },
+        {
+          "path": "client/Networking/ConnectionGracefulClose.cs",
+          "sha256": "38718df238f6720416b11479c5bd5a2229652f7fa4750e98470cb20469f71f34"
+        },
+        {
+          "path": "client/Networking/ConnectionMultiPartFence.cs",
+          "sha256": "e1877f084a771da7e60962bafd91da45b2c9d467d2ef8212e382ab6c04d13596"
+        },
+        {
+          "path": "tests/qa/inventory-equipment-combinations-20261111/common/MainFlowExcerpts.cs",
+          "sha256": "5e4a22faef79953b09e5f5d5ef3ade58815800a9f7bb7753658d57fc38f103eb"
+        },
+        {
+          "path": "tests/qa/equipment-inventory-navigation-20261111/ViewExcerpts.cs",
+          "sha256": "0e4db63e1abcd308c6375ce8fd1babb935d2a1624103a814520d384b17fcfcff"
+        },
+        {
+          "path": "tests/qa/inventory-equipment-combinations-20261111/common/Pump.cs",
+          "sha256": "9c3cc28570b3b0e65bf82cfc0fae226f4e9d5b1ac9e08cb10dff895c3b7b4cc8"
+        },
+        {
+          "path": "tests/qa/inventory-equipment-combinations-20261111/stream/MainAsyncExcerpts.cs",
+          "sha256": "577a26320004f0f650a2c9f715f57b70876c2735ff331766a6f599e06d298fde"
+        },
+        {
+          "path": "tests/qa/inventory-equipment-combinations-20261111/stream/Fixture.cs",
+          "sha256": "5a731335c43a3eeffa3fa6b15bc860235c8cc1f1079d4033bc8a75619b24d626"
+        },
+        {
+          "path": "tests/qa/inventory-equipment-combinations-20261111/stream/FixtureLifecycle.cs",
+          "sha256": "d2a61c4fdbb0019b17f091d97548be1347370b3d53c208e58ae8be2e2804d317"
+        },
+        {
+          "path": "tests/qa/inventory-equipment-combinations-20261111/stream/ControlledDuplexStream.cs",
+          "sha256": "240efc52a9fd89667cfccdb9f0bc0f7a14de8f54f128f659c467a0c17ceacf00"
+        },
+        {
+          "path": "tests/qa/inventory-equipment-combinations-20261111/stream/Program.cs",
+          "sha256": "3aaeeb779413dd2b8db6ce68389533dbbff73068f7f6a8853c6313ce703abb5d"
+        },
+        {
+          "path": "tests/qa/inventory-equipment-combinations-20261111/stream/ReadEndedProbe.cs",
+          "sha256": "110b4559d1b72861cb195cbc3d0768c46b2b9913c9aac31c85fa06e6298435ba"
+        }
+      ]
+    }
+  }
+}
