@@ -1,0 +1,635 @@
+{
+  "scope": "Static fixed-commit source comparison; no compiler, Host, game, original ELF or business Lua execution.",
+  "main": "1a1a5d288a5a1f890e02173223e33e868efef794",
+  "original_client": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "original_gs": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "original_full_byte_verifications": [
+    {
+      "key": "original/SpellChoseForm.cs",
+      "git_blob": "47ce9ed95af89db5119572a204d11874087d7217",
+      "bytes": 3609,
+      "sha256": "cfb6a9dd2898bc7c139d95af38d961a8f703636a75a45fd99413a62efc33bcb7",
+      "method": "connector_bytes",
+      "verified": true
+    },
+    {
+      "key": "original/SpellCooldownInfo.cs",
+      "git_blob": "7664721d481451ce937fb5a91d5399f2a55c9d8f",
+      "bytes": 2252,
+      "sha256": "3df73315fb79a0b93577c24d73284c8afbf5d727977912d42938e532252c6ea0",
+      "method": "connector_bytes",
+      "verified": true
+    },
+    {
+      "key": "original/SkillGroupSlot.cs",
+      "git_blob": "dcba8dc85a74b5a85112fd9f8c80fd58e212443d",
+      "bytes": 2930,
+      "sha256": "ce5c1eb4f9e735c9851bfbd575d99cabb5190c9f40bf04ac2a7a7524dfe278af",
+      "method": "connector_bytes",
+      "verified": true
+    },
+    {
+      "key": "original/RoleMapForm.cs",
+      "git_blob": "cb53b325bb1d00a6d5a1ceee1c00778f788cfac5",
+      "bytes": 65342,
+      "sha256": "3eeac097cf9e8931436781cf1d293dcba917a7fbe79d726231593d841a2b18a0",
+      "method": "connector_bytes",
+      "verified": true
+    },
+    {
+      "key": "original/script/skill/普通攻击/npc普通攻击.lua",
+      "git_blob": "4960409a88bb3f69334567ae7d5e0c1b6547aec7",
+      "bytes": 936,
+      "sha256": "d1268abb96fafe4421ee35e99638f91aef20c71d8dc86b0960b84532a32b4f5f",
+      "method": "connector_utf8_reencoded_gb18030",
+      "verified": true
+    }
+  ],
+  "current_full_byte_verifications": [
+    {
+      "path": "server-business/Online/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+      "git_blob": "e119e628f94d44710af3117d4a7b39a02b1ae1b0",
+      "bytes": 26253,
+      "sha256": "8d4aee7bf7589120cc66dc12a3d319c8601db8d410ba811d57ec7d74eb99cc73"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.PreparedStrike.cs",
+      "git_blob": "2394727432567ba07d730c35497e1c3034e58b20",
+      "bytes": 4245,
+      "sha256": "0324a30cb9b6c17b0d60798c960e99a1d4be53e23ab94737f035a886e1412ad2"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.cs",
+      "git_blob": "279c44ca2edf75c53750e57f059f3f9e782c3ddc",
+      "bytes": 62579,
+      "sha256": "e535b5ef0e26900da5ac6d925d73cbcf91b41bc1df30fd96f7c0874e8226210f"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldHost.cs",
+      "git_blob": "4971c19b60f5b2850b6f3c1b2b218b36cceda060",
+      "bytes": 101836,
+      "sha256": "aa3305679b4131f72db82a7eb1ba0e891710f4e0e53585490a7e3c3a5f5e27fa"
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldEntry.cs",
+      "git_blob": "0557141c1ef7175f55de7f0edf1c44b412bdccaf",
+      "bytes": 32572,
+      "sha256": "ab6a4b5583b6a00070d686ca0421a8737672cc663a7cea9c5dd39bb30927ebac"
+    },
+    {
+      "path": "server-business/All31Combat/core/SourceDamagePolicy.cs",
+      "git_blob": "42be4b0a1bec5e18e00467c2f480d23245b454ba",
+      "bytes": 3704,
+      "sha256": "82e928e8807f504d6b055bd7ca7d25d15fb50dda6c7ac6da6b40351d3e4d9a48"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/TrainingDamage.cs",
+      "git_blob": "5ebacd5732fdf1e1f3c46c0213fd366b83f1f154",
+      "bytes": 14510,
+      "sha256": "fb13ae4bfdfee281336608a8a2e4b79805cc3265d264fd1ef760e9445539420c"
+    },
+    {
+      "path": "server-business/All31Combat/core/TrainingDamagePolicy.cs",
+      "git_blob": "da32425239c72ca98c0557e67eb675420b2aae68",
+      "bytes": 3001,
+      "sha256": "52747d2a5de81ce8a21ce97470f6ff7be7943361c8fece20721bdf147bf9d697"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryPlayerLife.cs",
+      "git_blob": "8a5f89ad606f07c9156c8238e05557a7dd0ac2a7",
+      "bytes": 9853,
+      "sha256": "8f8d3dea1697948d554d76676af28ff554cf1796a7e8d4c93cb1ca2e1f859324"
+    },
+    {
+      "path": "server/GS/NpcFreshConstruction/Recovered_HeldOriginalSkill701.cs",
+      "git_blob": "d23d1b42c3152d5f203a147a5ccb92af608e7635",
+      "bytes": 7308,
+      "sha256": "0fc2385e415780d9f365db66e4700d4f7dfcfe79c74d850d65b6e8a3669fe948"
+    },
+    {
+      "path": "server/GS/NativeSkill701/NewOwnedSkill701Cache.cs",
+      "git_blob": "e2c39b7f551aa5b68d16276691e690cafc7bb8fa",
+      "bytes": 7603,
+      "sha256": "e037431d221538a5b12ee978662a1b5cf5b8dca3438e1a9f771ec12c40d93060"
+    },
+    {
+      "path": "server-business/All31ManualLevelAggregate/store/Default1267Fresh.cs",
+      "git_blob": "9bb9fdae8541b8187d83f3fe7d03ad1d5fa4572e",
+      "bytes": 4127,
+      "sha256": "572b284d939e5eb87b4efafdbaed88cdc8f3b500aeaa1eb2b859f1cdad70e545"
+    },
+    {
+      "path": "server-business/Online/ReviewedGuide1267/NewDefault1267HostSession.cs",
+      "git_blob": "79e1d2328c9fc52fd662f5b2547567bc777942bf",
+      "bytes": 11096,
+      "sha256": "ca115e857651b9a799e01ffa93ed62d4308c734afb5ef3c13ac4cd2e06bfcce1"
+    },
+    {
+      "path": "shared/New_ConfiguredPreparedStrikeRouteProtocol.cs",
+      "git_blob": "64d4f0c3a2ff5cf2fe463d21c91a807c6517fe14",
+      "bytes": 3492,
+      "sha256": "d02d615ffcc2e308fdabd17283f7ca0a7ae38aaa5f602ab93c47cc3fe0acfd57"
+    },
+    {
+      "path": "shared/New_ConfiguredObservedPreparedStrikeRouteProtocol.cs",
+      "git_blob": "850e5781fe7b23f1346b805ba9894d003587cc7e",
+      "bytes": 3660,
+      "sha256": "1509e8a028c3982e0ccce56d0d3e3f25dc5a59e0156bbc2b94e42624673d1133"
+    }
+  ],
+  "records": [
+    {
+      "id": "O-SLOT",
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "SpellChoseForm.cs",
+      "git_blob": "47ce9ed95af89db5119572a204d11874087d7217",
+      "full_source_retrieved": true,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellChoseForm.cs",
+      "excerpts": [
+        {
+          "start_line": 47,
+          "end_line": 79,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellChoseForm.cs#L47-L79",
+          "text": "\t\tm_equipSkillGrid._OnSelect = delegate(CodeShare.UIItemSlot data)\r\n\t\t{\r\n\t\t\tif (data != null)\r\n\t\t\t{\r\n\t\t\t\tMPEventArgs e = new MPEventArgs\r\n\t\t\t\t{\r\n\t\t\t\t\tType = MPETypes.UserChangeSpell\r\n\t\t\t\t};\r\n\t\t\t\tSkillGroupSlotData itemData = data.GetItemData<SkillGroupSlotData>();\r\n\t\t\t\titemData.spellId = spellId;\r\n\t\t\t\titemData.spellLevel = spellLevel;\r\n\t\t\t\te.Params.Add(itemData);\r\n\t\t\t\tMPEventManager.Instance.AddNewEvent(e);\r\n\t\t\t\tm_equipSkillGrid.gameObject.SetActive(false);\r\n\t\t\t}\r\n\t\t};\r\n\t\tList<UIItemData> initDataProvider = m_canUseSkillGrid.InitDataProvider;\r\n\t\tif (SpellState.Instance.allSpellLearnInfos.TryGetValue(spellId, out var value))\r\n\t\t{\r\n\t\t\tspellLevel = value.spellLevel + value.extLevel;\r\n\t\t\tfor (uint num = 1u; num <= spellLevel; num++)\r\n\t\t\t{\r\n\t\t\t\tSkillGroupSlotData skillGroupSlotData = new SkillGroupSlotData();\r\n\t\t\t\tskillGroupSlotData.spellLevel = num;\r\n\t\t\t\tskillGroupSlotData.spellId = spellId;\r\n\t\t\t\tinitDataProvider.Add(skillGroupSlotData);\r\n\t\t\t}\r\n\t\t}\r\n\t\telse\r\n\t\t{\r\n\t\t\tbase.gameObject.SetActive(false);\r\n\t\t}\r\n\t\tm_canUseSkillGrid.AutoFillNullObj = 20;\r"
+        },
+        {
+          "start_line": 85,
+          "end_line": 115,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellChoseForm.cs#L85-L115",
+          "text": "\t\tList<UIItemData> initDataProvider = m_equipSkillGrid.InitDataProvider;\r\n\t\tfor (int i = ((Hero.Instance.SpellPage == 0) ? 1 : ((Hero.Instance.SpellPage - 1) * 10)); i < 10 * Hero.Instance.SpellPage; i++)\r\n\t\t{\r\n\t\t\tSkillGroupSlotData skillGroupSlotData = new SkillGroupSlotData();\r\n\t\t\tskillGroupSlotData.slot = (byte)i;\r\n\t\t\tinitDataProvider.Add(skillGroupSlotData);\r\n\t\t}\r\n\t\tm_equipSkillGrid.AutoFillNullObj = 10;\r\n\t\tm_equipSkillGrid.DataProvider = initDataProvider;\r\n\t}\r\n\r\n\tprivate void SetGridShowByqingGONG()\r\n\t{\r\n\t\tif (Hero.Instance.SpellPage == 1)\r\n\t\t{\r\n\t\t\t(m_equipSkillGrid.getComponentsInChildren()[0] as SpellChoseSlot).gameObject.SetActive(false);\r\n\t\t\tint i = 1;\r\n\t\t\tfor (int count = m_equipSkillGrid.getComponentsInChildren().Count; i < count; i++)\r\n\t\t\t{\r\n\t\t\t\t(m_equipSkillGrid.getComponentsInChildren()[i] as SpellChoseSlot).gameObject.SetActive(true);\r\n\t\t\t}\r\n\t\t}\r\n\t\telse\r\n\t\t{\r\n\t\t\tint j = 0;\r\n\t\t\tfor (int count2 = m_equipSkillGrid.getComponentsInChildren().Count; j < count2; j++)\r\n\t\t\t{\r\n\t\t\t\t(m_equipSkillGrid.getComponentsInChildren()[j] as SpellChoseSlot).gameObject.SetActive(true);\r\n\t\t\t}\r\n\t\t}\r\n\t}\r"
+        }
+      ]
+    },
+    {
+      "id": "O-CAST",
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "SkillGroupSlot.cs",
+      "git_blob": "dcba8dc85a74b5a85112fd9f8c80fd58e212443d",
+      "full_source_retrieved": true,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SkillGroupSlot.cs",
+      "excerpts": [
+        {
+          "start_line": 74,
+          "end_line": 88,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SkillGroupSlot.cs#L74-L88",
+          "text": "\tpublic void CastSpell()\r\n\t{\r\n\t\tSpellPrototype spellPrototype = SpellMgr.Instance.GetSpellPrototype(mSpellId);\r\n\t\tif (spellPrototype != null)\r\n\t\t{\r\n\t\t\tif (Hero.Instance.HasPvpFlag(ObjectDef.PVP_FLAG.PVP_FLAG_ENABLE_ZONE_SAFE) && !spellPrototype.siInfo.spellFlags.isUseInSafeZone)\r\n\t\t\t{\r\n\t\t\t\tPromptBoxMgr.Instance.PopBubbleMessage(Text4UI.All_Tips_1);\r\n\t\t\t}\r\n\t\t\telse\r\n\t\t\t{\r\n\t\t\t\tAutoState.Instance.ManualPressSpell(spellPrototype);\r\n\t\t\t}\r\n\t\t}\r\n\t}\r"
+        }
+      ]
+    },
+    {
+      "id": "O-CD",
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "SpellCooldownInfo.cs",
+      "git_blob": "7664721d481451ce937fb5a91d5399f2a55c9d8f",
+      "full_source_retrieved": true,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellCooldownInfo.cs",
+      "excerpts": [
+        {
+          "start_line": 22,
+          "end_line": 33,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellCooldownInfo.cs#L22-L33",
+          "text": "\tpublic void Load(NetPacket pck)\r\n\t{\r\n\t\tpck.Read(out RecoveryTime);\r\n\t\tpck.Read(out StorageMax);\r\n\t\tpck.Read(out long value);\r\n\t\tpck.Read(out MoreCount);\r\n\t\tpck.Read(out CDTime);\r\n\t\tpck.Read(out CDPctTime);\r\n\t\tpck.Read(out ExtraMax);\r\n\t\tpck.Read(out ExtraRecover);\r\n\t\tStartTime = ((value < 0) ? int.MinValue : ((long)(Time.realtimeSinceStartup * 1000f) - value));\r\n\t}\r"
+        },
+        {
+          "start_line": 68,
+          "end_line": 101,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellCooldownInfo.cs#L68-L101",
+          "text": "\r\n\tpublic float GetCooldownStorageMax()\r\n\t{\r\n\t\treturn Math.Max((float)Math.Max(StorageMax, 1u) + ExtraMax, 1f);\r\n\t}\r\n\r\n\tpublic long GetCooldownRecoveryTime()\r\n\t{\r\n\t\tlong s64Value = Hero.Instance.GetS64Value(14u);\r\n\t\ts64Value += CDPctTime;\r\n\t\tlong s64Value2 = Hero.Instance.GetS64Value(13u);\r\n\t\ts64Value2 += CDTime;\r\n\t\treturn Math.Max((long)RecoveryTime * (100 + s64Value) / 100 + s64Value2, 0L);\r\n\t}\r\n\r\n\tpublic bool CanCast()\r\n\t{\r\n\t\treturn GetRemainder() == 0;\r\n\t}\r\n\r\n\tpublic ulong GetRemainder()\r\n\t{\r\n\t\tif (MoreCount >= 1f)\r\n\t\t{\r\n\t\t\treturn 0uL;\r\n\t\t}\r\n\t\tlong cooldownRecoveryTime = GetCooldownRecoveryTime();\r\n\t\tlong num = StartTime + cooldownRecoveryTime - (long)(Time.realtimeSinceStartup * 1000f);\r\n\t\tif (num <= 0)\r\n\t\t{\r\n\t\t\treturn 0uL;\r\n\t\t}\r\n\t\treturn (ulong)num;\r\n\t}\r"
+        }
+      ]
+    },
+    {
+      "id": "O-COST",
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "Hero.cs",
+      "git_blob": "7ca6c6997b795a30b1afe93e4d0eac9f6233a7a9",
+      "full_source_retrieved": false,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Hero.cs",
+      "excerpts": [
+        {
+          "start_line": 939,
+          "end_line": 954,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Hero.cs#L939-L954",
+          "text": "\tpublic bool CanCastSpell4HP(SpellPrototype pSpellProto, uint spellLevel)\n\t{\n\t\tSpellModifierInfo spellModifierInfo = GetSpellModifierInfo(pSpellProto.siInfo.spellID);\n\t\tSpellLevelInfo sliInfo = SpellDef.GetSpellLevelPrototype(pSpellProto, spellLevel).sliInfo;\n\t\tfloat num = (float)sliInfo.spellCostHP + (float)base.MaxHP * sliInfo.spellCostHPPct;\n\t\treturn base.HP >= (long)Mathf.Ceil(Mathf.Max(0f, (float)spellModifierInfo.castCostHP + num * (1f + spellModifierInfo.castCostHPPct)));\n\t}\n\n\tpublic bool CanCastSpell4MP(SpellPrototype pSpellProto, uint spellLevel)\n\t{\n\t\tSpellModifierInfo spellModifierInfo = GetSpellModifierInfo(pSpellProto.siInfo.spellID);\n\t\tSpellLevelInfo sliInfo = SpellDef.GetSpellLevelPrototype(pSpellProto, spellLevel).sliInfo;\n\t\tfloat num = (float)sliInfo.spellCostMP + (float)base.MaxMP * sliInfo.spellCostMPPct;\n\t\treturn base.MP >= (long)Mathf.Ceil(Mathf.Max(0f, (float)spellModifierInfo.castCostMP + num * (1f + spellModifierInfo.castCostMPPct)));\n\t}\n}"
+        }
+      ]
+    },
+    {
+      "id": "O-GUIDE",
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "Hero.cs",
+      "git_blob": "7ca6c6997b795a30b1afe93e4d0eac9f6233a7a9",
+      "full_source_retrieved": false,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Hero.cs",
+      "excerpts": [
+        {
+          "start_line": 875,
+          "end_line": 896,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Hero.cs#L875-L896",
+          "text": "\t\t{\n\t\t\treturn false;\n\t\t}\n\t\tif (GameState.Instance.MAPID != entry.map_id)\n\t\t{\n\t\t\treturn false;\n\t\t}\n\t\tif (GameState.Instance.TID != entry.map_type)\n\t\t{\n\t\t\treturn false;\n\t\t}\n\t\tif (range == -1f)\n\t\t{\n\t\t\trange = 1.5f;\n\t\t}\n\t\tVector3 val = Controller.PositionReal - new Vector3(entry.x, entry.y, entry.z);\n\t\tif (((Vector3)(ref val)).sqrMagnitude > range * range)\n\t\t{\n\t\t\treturn false;\n\t\t}\n\t\treturn true;\n\t}"
+        }
+      ]
+    },
+    {
+      "id": "O-QUEST-WIRE",
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "GameSession.cs",
+      "git_blob": "25533ad17e459838ba20ece0c2b764f9ce6fb3c1",
+      "full_source_retrieved": false,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs",
+      "excerpts": [
+        {
+          "start_line": 512,
+          "end_line": 553,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L512-L553",
+          "text": "\tpublic void SendSubmitQuest(ObjGUID objGuid, uint questId, Action<NetBuffer, bool> onReceive = null)\n\t{\n\t\tNetPacket netPacket = NetPacket.New(126);\n\t\tnetPacket.Write(objGuid);\n\t\tnetPacket.Write(questId);\n\t\tAsyncRPCInvoke(netPacket, onReceive);\n\t}\n\n\tpublic void SendQueryGossipDialogue(ObjGUID creatureGuid)\n\t{\n\t\tNetPacket netPacket = NetPacket.New(163);\n\t\tnetPacket.Write(creatureGuid);\n\t\tSendAndDropNetPacket(netPacket);\n\t}\n\n\tpublic void SendGossipDialogueFinished(ObjGUID creatureGuid, uint questTypeID)\n\t{\n\t\tNetPacket netPacket = NetPacket.New(162);\n\t\tnetPacket.Write(creatureGuid);\n\t\tnetPacket.Write(questTypeID);\n\t\tSendAndDropNetPacket(netPacket);\n\t}\n\n\tpublic void SendQuestDialogueFinished(ObjGUID creatureGuid, uint questTypeID)\n\t{\n\t\tNetPacket netPacket = NetPacket.New(161);\n\t\tnetPacket.Write(creatureGuid);\n\t\tnetPacket.Write(questTypeID);\n\t\tSendAndDropNetPacket(netPacket);\n\t}\n\n\tpublic void SendStartStoryMode()\n\t{\n\t\tNetPacket pck = NetPacket.New(362);\n\t\tSendAndDropNetPacket(pck);\n\t}\n\n\tpublic void SendPlayExplorer(ObjGUID targetGuid)\n\t{\n\t\tNetPacket netPacket = NetPacket.New(363);\n\t\tnetPacket.Write(targetGuid);\n\t\tSendAndDropNetPacket(netPacket);"
+        }
+      ]
+    },
+    {
+      "id": "O-MAP",
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "RoleMapForm.cs",
+      "git_blob": "cb53b325bb1d00a6d5a1ceee1c00778f788cfac5",
+      "full_source_retrieved": true,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/RoleMapForm.cs",
+      "excerpts": [
+        {
+          "start_line": 231,
+          "end_line": 265,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/RoleMapForm.cs#L231-L265",
+          "text": "\t\tforeach (KeyValuePair<ulong, CreatureSpawn> item in DBMgr.Instance.tblCreatureSpawn.GetHashTable())\r\n\t\t{\r\n\t\t\tCreatureSpawn value = item.Value;\r\n\t\t\tif (value.map_id == m_mapInfo.Id && !value.flags.isPlaceholder)\r\n\t\t\t{\r\n\t\t\t\tCharPrototype entry = DBMgr.Instance.tblCharPrototype.GetEntry(value.entry);\r\n\t\t\t\tif (entry != null && entry.charFlags.isShowMinimap)\r\n\t\t\t\t{\r\n\t\t\t\t\tmStaticCreatureList.Add(value);\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t}\r\n\t\tList<UIItemData> initDataProvider = m_leftNpcGrid.InitDataProvider;\r\n\t\tforeach (CreatureSpawn mStaticCreature in mStaticCreatureList)\r\n\t\t{\r\n\t\t\tMapNpcshow entry2 = DBMgr.Instance.tblMapNpcshow.GetEntry(mStaticCreature.entry);\r\n\t\t\tif (entry2 != null && entry2.show)\r\n\t\t\t{\r\n\t\t\t\tMapNpcItemData mapNpcItemData = new MapNpcItemData();\r\n\t\t\t\tmapNpcItemData.m_npcName = TextMgr.GetCharName(entry2.Id);\r\n\t\t\t\tmapNpcItemData.m_npcPos = new Vector3(mStaticCreature.x, 0f, mStaticCreature.z);\r\n\t\t\t\tmapNpcItemData.m_inorder = entry2.inorder;\r\n\t\t\t\tinitDataProvider.Add(mapNpcItemData);\r\n\t\t\t}\r\n\t\t}\r\n\t\tDataListSort(initDataProvider);\r\n\t\tm_leftNpcGrid.DataProvider = initDataProvider;\r\n\t}\r\n\r\n\tprivate void DataListSort(List<UIItemData> dataList)\r\n\t{\r\n\t\tif (dataList.Count > 1)\r\n\t\t{\r\n\t\t\tdataList.Sort((UIItemData x, UIItemData y) => ((x as MapNpcItemData).m_inorder > (y as MapNpcItemData).m_inorder) ? 1 : (-1));\r\n\t\t}\r"
+        }
+      ]
+    },
+    {
+      "id": "O-EQUIP",
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "ItemStorage.cs",
+      "git_blob": "deb9cb3319fafe17b25fe48b3c45059f2af3c1ae",
+      "full_source_retrieved": false,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ItemStorage.cs",
+      "excerpts": [
+        {
+          "start_line": 693,
+          "end_line": 721,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ItemStorage.cs#L693-L721",
+          "text": "\tpublic InventoryError EquipItem(Item pItem, ItemEquipAttachType type = ItemEquipAttachType.None)\n\t{\n\t\tif (pItem == null)\n\t\t{\n\t\t\treturn InventoryError.ErrItemNotFound;\n\t\t}\n\t\tif (type != ItemEquipAttachType.None)\n\t\t{\n\t\t\tGameSession.Instance.SendEquipItem(pItem.GetItemSlot(), (uint)type);\n\t\t}\n\t\telse\n\t\t{\n\t\t\tGameSession.Instance.SendEquipItem(pItem.GetItemSlot());\n\t\t}\n\t\tif (pItem.GetItemClass() == 2 && pItem.GetSubClass() == 5)\n\t\t{\n\t\t\tGameSession.Instance.SendEquipMount(isEquip: true);\n\t\t}\n\t\treturn InventoryError.InvErrorOK;\n\t}\n\n\tpublic InventoryError DeEquipItem(Item pItem)\n\t{\n\t\tif (pItem == null)\n\t\t{\n\t\t\treturn InventoryError.ErrItemNotFound;\n\t\t}\n\t\tGameSession.Instance.SendUnequipItem(pItem.GetItemSlot());\n\t\treturn InventoryError.InvErrorOK;"
+        },
+        {
+          "start_line": 742,
+          "end_line": 751,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ItemStorage.cs#L742-L751",
+          "text": "\tpublic void HandleUpdateItemPacket(NetPacket recvPack)\n\t{\n\t\trecvPack.Read(out int value);\n\t\trecvPack.Read(out uint value2);\n\t\tItem[] items = GetItems((ItemSlotType)value);\n\t\titems[value2].HandleUpdateItemPacket(recvPack);\n\t\tMPEventArgs e = new MPEventArgs();\n\t\te.Type = MPETypes.OnItemPropChanged;\n\t\te.Params.Add(items[value2]);\n\t\tMPEventManager.Instance.AddNewEvent(e);"
+        }
+      ]
+    },
+    {
+      "id": "C-PREPARED",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "server-business/Online/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+      "git_blob": "e119e628f94d44710af3117d4a7b39a02b1ae1b0",
+      "full_source_retrieved": true,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+      "excerpts": [
+        {
+          "start_line": 23,
+          "end_line": 38,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs#L23-L38",
+          "text": " internal bool EnablePreparedStrike(object expectedHostGate,bool serverEnabled,string negotiatedMode,Func<NewPreparedStrikeHostFrame> readHost,TimeProvider? clock=null)\n {\n  ArgumentNullException.ThrowIfNull(readHost);\n  lock(gate)\n  {\n   if(!ReferenceEquals(expectedHostGate,gate)||!serverEnabled||negotiatedMode!=NewConfiguredPreparedStrikeProtocol.Mode||preparedBound||observedPreparedBound||observedPreparedObserving||observedPreparedSettling||preparedObserving||preparedSettling||IsFaulted||save.IsRuntimeFieldProfile||save.IsRuntimePrototypeProfile||save.Aggregate.StorageSchemaVersion is not(11 or 14))return false;\n   preparedObserving=true;\n   try\n   {\n   var root=save.Aggregate.Read();var p=position();var s=core.Snapshot();var frame=readHost();\n   if(frame is null||frame.ConnectionOwner is null||!frame.ConnectionActive||save.OwnerLease is null||root.PlayerLife is not{Hp:>0,LifeSequence:>0} life||\n      s.MapId!=p.ClientMapId||s.RuntimeMapId!=p.RuntimeMapId||s.MapEpoch!=p.MapEpoch||s.CharacterId!=root.CharacterId||position()!=p||!ReferenceEquals(save.Aggregate.Read(),root))return false;\n   _=TalkFamilyOwnedJournal;\n   preparedClock=clock??TimeProvider.System;preparedOrigin=preparedLastTimestamp=preparedClock.GetTimestamp();\n   preparedScope=new(root.CharacterId,save.ConnectionGeneration,p.ClientMapId,p.MapEpoch,s.InstanceId,life.LifeSequence);NewConfiguredPreparedStrikeProtocol.Validate(preparedScope);\n   preparedReadHost=readHost;preparedConnection=frame.ConnectionOwner;preparedLease=save.OwnerLease;preparedBound=true;return true;"
+        },
+        {
+          "start_line": 145,
+          "end_line": 169,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs#L145-L169",
+          "text": " internal NewPreparedStrikeState? AdvancePreparedStrike()\n {\n  lock(gate)\n  {\n   if(preparedPending is not{} pending||preparedSettling||preparedObserving)return preparedTerminal;\n   try\n   {\n   if(preparedOutcomeUnknown||IsFaulted){preparedOutcomeUnknown=true;return FinishPrepared(\"OutcomeUnknown\",\"OutcomeUnknown:owner_fault\");}\n   if(!PreparedNow(out long now)){RetirePreparedStrike(\"clock\");return preparedTerminal;}\n   if(!PreparedOwner(out var p,out var reason)||p!=pending.Position)return FinishPrepared(\"Cancelled\",\"Cancelled:\"+(reason==\"owner\"&&p!=pending.Position?\"position\":reason));\n   if(!PreparedTarget(pending.Request.Attack,out reason))return FinishPrepared(\"Cancelled\",\"Cancelled:\"+reason);\n   if(now<pending.Due)return PreparedState(now);\n   preparedSettling=true;\n    // Private existing owned path, not a global bypass flag. Public Attack stays blocked throughout callbacks.\n    var result=AttackOwned(pending.Request.Attack);\n    if(result.Code==\"Committed\")return FinishPrepared(\"Committed\",\"Committed\",result);\n    if(result.Code.StartsWith(\"Rejected:\",StringComparison.Ordinal))return FinishPrepared(\"Rejected\",result.Code,result);\n    preparedOutcomeUnknown=true;return FinishPrepared(\"OutcomeUnknown\",\"OutcomeUnknown:attack_result\");\n   }\n   catch\n   {\n    // Even if in-memory HP has not changed, save publication may already have happened. No retry or cancellation.\n    preparedOutcomeUnknown=true;return FinishPrepared(\"OutcomeUnknown\",\"OutcomeUnknown:settlement_exception\");\n   }\n   finally{preparedSettling=false;}"
+        },
+        {
+          "start_line": 208,
+          "end_line": 224,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs#L208-L224",
+          "text": " internal bool EnableObservedPreparedStrike(object expectedHostGate,bool serverEnabled,string negotiatedMode,Func<NewObservedPreparedStrikeHostFrame> readHost,TimeProvider? clock=null)\n {\n  ArgumentNullException.ThrowIfNull(readHost);\n  lock(gate)\n  {\n   if(!ReferenceEquals(expectedHostGate,gate)||!serverEnabled||negotiatedMode!=NewConfiguredObservedPreparedStrikeProtocol.Mode||observedPreparedBound||preparedBound||preparedObserving||preparedSettling||observedPreparedObserving||observedPreparedSettling||IsFaulted||save.IsRuntimeFieldProfile||save.IsRuntimePrototypeProfile||save.Aggregate.StorageSchemaVersion!=14)return false;\n   observedPreparedObserving=true;\n   try\n   {\n   var root=save.Aggregate.Read();var p=position();var s=core.Snapshot();var frame=readHost();\n   if(frame is null||frame.ConnectionOwner is null||!frame.ConnectionActive||save.OwnerLease is null||root.PlayerLife is not{Hp:>0,LifeSequence:>0} life||\n      s.MapId!=p.ClientMapId||s.RuntimeMapId!=p.RuntimeMapId||s.MapEpoch!=p.MapEpoch||s.CharacterId!=root.CharacterId||position()!=p||!ReferenceEquals(save.Aggregate.Read(),root))return false;\n   _=TalkFamilyOwnedJournal;\n   observedPreparedClock=clock??TimeProvider.System;observedPreparedOrigin=observedPreparedLastTimestamp=observedPreparedClock.GetTimestamp();\n   observedPreparedScope=new(root.CharacterId,save.ConnectionGeneration,p.ClientMapId,p.MapEpoch,s.InstanceId,life.LifeSequence);NewConfiguredObservedPreparedStrikeProtocol.Validate(observedPreparedScope);\n   observedPreparedReadHost=readHost;observedPreparedConnection=frame.ConnectionOwner;observedPreparedLease=save.OwnerLease;observedPreparedBound=true;return true;\n   }finally{observedPreparedObserving=false;}"
+        },
+        {
+          "start_line": 280,
+          "end_line": 300,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs#L280-L300",
+          "text": " }\n internal NewObservedPreparedStrikeReply StartObservedPreparedStrike(NewObservedPreparedStrikeStart request)\n {\n  NewConfiguredObservedPreparedStrikeProtocol.Validate(request);\n  lock(gate)\n  {\n   if(!observedPreparedBound||observedPreparedRetired)return ObservedPreparedReject(\"not_negotiated\");\n   if(observedPreparedOutcomeUnknown||IsFaulted){LockObservedPreparedFault();return ObservedPreparedReject(\"outcome_unknown_locked\");}\n   if(observedPreparedSettling||observedPreparedObserving)return ObservedPreparedReject(\"busy\");\n   if(!ObservedPreparedNow(out long now)){RetireObservedPreparedStrike(\"clock\");return ObservedPreparedReject(\"clock\");}\n   if(request.Scope!=observedPreparedScope)return ObservedPreparedReject(\"scope\",now);\n   if(request.PreparationSequence==observedPreparedSequence)\n    return request==observedPreparedLastRequest?new(true,\"Replay\",ObservedPreparedState(now)):ObservedPreparedReject(\"sequence_conflict\",now);\n   if(request.PreparationSequence<observedPreparedSequence)return ObservedPreparedReject(\"stale_sequence\",now);\n   if(observedPreparedPending is not null)return ObservedPreparedReject(\"busy\",now);\n   if(!ObservedPreparedOwner(out var p,out var reason))return ObservedPreparedReject(reason,now);\n   if(request.Attack.WorldRevision!=p.Revision||request.Attack.RequestSequence<=lastRequest)return ObservedPreparedReject(\"attack_scope_or_sequence\",now);\n   if(!ObservedPreparedTarget(request.Attack,out reason))return ObservedPreparedReject(reason,now);\n   var original=new XinWuLin.All31Combat.ObservedAttackRequest(new(request.Attack.RequestSequence,request.Attack.MapId,request.Attack.MapEpoch,request.Attack.WorldRevision,request.Attack.EntityId,request.Attack.Generation,request.Attack.TargetRevision),request.Attack.RuntimePoseRevision!.Value);\n   ObservedCommitContext context;\n   try{context=save.Aggregate.CaptureObservedCommitContext(save.OwnerLease!,TalkFamilyOwnedJournal,save.Aggregate.Read(),original);}"
+        },
+        {
+          "start_line": 328,
+          "end_line": 363,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs#L328-L363",
+          "text": "   if(observedPreparedSettling||observedPreparedObserving)return ObservedPreparedReject(\"settling\");\n   if(observedPreparedPending is null)return new(true,\"Terminal\",observedPreparedTerminal);\n   // The serialized cancel wins until the actual settlement call begins, even if the due timestamp has passed.\n   return new(true,\"Cancelled\",FinishObservedPrepared(\"Cancelled\",\"Cancelled:explicit\"));\n  }\n }\n // Must be called independently of ordinary Tick's stationary/respawn schedule by the future Host integration.\n internal NewObservedPreparedStrikeState? AdvanceObservedPreparedStrike()\n {\n  lock(gate)\n  {\n   if(observedPreparedPending is not{} pending||observedPreparedSettling||observedPreparedObserving)return observedPreparedTerminal;\n   try\n   {\n   if(observedPreparedOutcomeUnknown||IsFaulted){observedPreparedOutcomeUnknown=true;return FinishObservedPrepared(\"OutcomeUnknown\",\"OutcomeUnknown:owner_fault\");}\n   if(!ObservedPreparedNow(out long now)){RetireObservedPreparedStrike(\"clock\");return observedPreparedTerminal;}\n   if(!ObservedPreparedOwner(out var p,out var reason)||p!=pending.Position)return FinishObservedPrepared(\"Cancelled\",\"Cancelled:\"+(reason==\"owner\"&&p!=pending.Position?\"position\":reason));\n   if(!ObservedPreparedTarget(pending.Request.Attack,out reason))return FinishObservedPrepared(\"Cancelled\",\"Cancelled:\"+reason);\n   if(now<pending.Due)return ObservedPreparedState(now);\n   observedPreparedSettling=true;\n    // Private existing owned path, not a global bypass flag. Public Attack stays blocked throughout callbacks.\n    var result=AttackOwned(pending.Request.Attack,pending.Context);\n    if(result.Code==\"Committed\")return FinishObservedPrepared(\"Committed\",\"Committed\",result);\n    if(result.Code.StartsWith(\"Rejected:\",StringComparison.Ordinal))return FinishObservedPrepared(\"Rejected\",result.Code,result);\n    observedPreparedOutcomeUnknown=true;return FinishObservedPrepared(\"OutcomeUnknown\",\"OutcomeUnknown:attack_result\");\n   }\n   catch\n   {\n    // Even if in-memory HP has not changed, save publication may already have happened. No retry or cancellation.\n    observedPreparedOutcomeUnknown=true;return FinishObservedPrepared(\"OutcomeUnknown\",\"OutcomeUnknown:settlement_exception\");\n   }\n   finally{if(observedPreparedSettling){observedPreparedSettling=false;save.Aggregate.RetireObservedCommitContext(pending.Context);}}\n  }\n }\n private void LockObservedPreparedFault()\n {"
+        }
+      ]
+    },
+    {
+      "id": "C-CLIENT-SLOT",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "client/Business/New_ConfiguredWorldMain.PreparedStrike.cs",
+      "git_blob": "2394727432567ba07d730c35497e1c3034e58b20",
+      "full_source_retrieved": true,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/client/Business/New_ConfiguredWorldMain.PreparedStrike.cs",
+      "excerpts": [
+        {
+          "start_line": 8,
+          "end_line": 28,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/client/Business/New_ConfiguredWorldMain.PreparedStrike.cs#L8-L28",
+          "text": " private NewPreparedStrikeClientOwner? PreparedOwner\n {\n  get\n  {\n   if(options?.PreparedStrikeEnabled!=true||!OrdinaryLifeWorldCurrent||!OrdinaryPlayerLifeAllowsAction||\n    ordinaryLife.State is not{} life||all31Scope is null||position is null)return null;\n   var lease=connection.CaptureReceiveLease();if(!lease.CanDrain)return null;\n   return new(connection,generation,lease.Generation,new(ordinaryLifeCharacter,ordinaryLifeServerGeneration,position.ClientMapId,position.MapEpoch,all31Client.InstanceId,life.LifeSequence));\n  }\n }\n private void TickPreparedStrike()\n {\n  if(options?.PreparedStrikeEnabled!=true)return;\n  if(PreparedOwner is not{} current)\n  {if(preparedClient.Enabled&&preparedClient.Busy){preparedClient.MarkUnconfirmed();Fail(\"NEW准备攻击所属范围已失效；请显式重连核对，不自动重试\");}return;}\n  if(preparedClient.Enabled&&!preparedClient.Matches(current))\n  {preparedClient.MarkUnconfirmed();Fail(\"NEW准备攻击所属生命/连接已变化；请显式重连\");return;}\n  if(!preparedClient.Enabled&&preparedClient.Code==\"retired\"&&all31Client.Ready)\n  {SendPrepared(preparedClient.Open(current,true),current);return;}\n  if(preparedClient.Busy&&FieldAiNow-preparedWaitAt>=30)\n  {preparedClient.MarkUnconfirmed();Fail(\"NEW准备攻击响应未确认；不自动重试，请显式重连\");}"
+        },
+        {
+          "start_line": 36,
+          "end_line": 70,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/client/Business/New_ConfiguredWorldMain.PreparedStrike.cs#L36-L70",
+          "text": " private bool HandlePreparedStrikeShortcut(InputEvent input)\n {\n  if(options?.PreparedStrikeEnabled!=true||input is not InputEventKey{Pressed:true,Echo:false} key||\n   key.Keycode is not(Key.Key2 or Key.Key3)||key.CtrlPressed||key.AltPressed||key.MetaPressed||key.ShiftPressed||\n   GetViewport().GuiGetFocusOwner() is not null||BasicAttackModalOpen||sourceHud?.NavigationMenuOpen==true)return false;\n  if(PreparedOwner is not{} current||!preparedClient.Matches(current)||!preparedClient.Opened)return false;\n  if(key.Keycode==Key.Key3)\n  {\n   var cancel=preparedClient.Cancel(current);if(cancel is not null){SendPrepared(cancel,current);status.Text=\"NEW准备攻击：已请求取消，等待服务端确认\";}\n  }\n  else if(!preparedClient.Busy&&TryResolveBasicAttackTarget(out uint entity)&&BasicAttackInputAllowed(entity)&&\n   all31Scope is{} scope&&position is{} p&&RuntimeAttackPose(entity,out long? pose)&&pose is >0)\n  {\n   var reservation=all31Client.TryAttack(scope,entity,p.Revision,true);\n   if(reservation is not null)\n   {\n    var request=preparedClient.Prepare(current,reservation with{RuntimePoseRevision=pose});\n    CancelClickAttack();combatPendingAt=combatClock.GetTimestamp();SendPrepared(request,current);\n    status.Text=\"NEW训练准备攻击：300ms准备，非原版技能；等待服务端，3请求取消\";\n   }\n  }\n  GetViewport().SetInputAsHandled();return true;\n }\n private void AcceptPreparedStrike(NewPreparedStrikeRouteReply reply)\n {\n  if(options?.PreparedStrikeEnabled!=true)throw new InvalidDataException(\"prepared_reply_without_explicit_mode\");\n  if(PreparedOwner is not{} current)return;\n  var state=preparedClient.Accept(current,reply);\n  if(state is null){status.Text=preparedClient.Opened?\"NEW训练准备攻击已协商：2准备，3请求取消；非原版技能\":preparedClient.Code;return;}\n  if(state.Phase==\"Cancelled\")\n  {\n   if(all31Scope is null||!all31Client.CancelPreparedReservation(all31Scope,state.AttackSequence))throw new InvalidDataException(\"prepared_cancel_reservation\");\n  }\n  else if(state.AttackResult is{} result)AcceptAll31Result(result);\n  status.Text=\"NEW准备攻击：\"+state.Code+\"；伤害仅以完整服务器状态为准\";"
+        }
+      ]
+    },
+    {
+      "id": "C-CLIENT-DISPATCH",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "client/Business/New_ConfiguredWorldMain.cs",
+      "git_blob": "279c44ca2edf75c53750e57f059f3f9e782c3ddc",
+      "full_source_retrieved": true,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/client/Business/New_ConfiguredWorldMain.cs",
+      "excerpts": [
+        {
+          "start_line": 194,
+          "end_line": 209,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/client/Business/New_ConfiguredWorldMain.cs#L194-L209",
+          "text": "                AcceptPosition(Decode<NewConfiguredWorldState>(packet).Position);break;\n            case NewConfiguredWorldContract.Roster:\n                AcceptRoster(Decode<NewConfiguredWorldRosterPage>(packet));break;\n            case NewConfiguredGuide1203Protocol.Reply:\n                if(GuideContext is null){if(options?.All31CombatEnabled==true)break;throw new InvalidDataException(\"guide1203_reply_without_admitted_mode\");}guide1203.Receive(Decode<NewConfiguredGuide1203Reply>(packet));manualLevel.RequestRefresh();break;\n            case NewConfiguredPlayerHealthProtocol.StateReply:AcceptPlayerHealth(MapOwnedPlayerHealthEnabled?NewConfiguredMapOwnedPlayerHealthProtocol.Decode<NewPlayerHealthMessage>(packet.Payload):NewConfiguredPlayerHealthProtocol.Decode<NewPlayerHealthMessage>(packet.Payload));break;\n            case NewConfiguredFieldAiProtocol.Frame:if(options?.FieldAiV4Enabled==true)AcceptFieldAiV4Part(packet.Payload);else if(options?.FieldAiV3Enabled==true)AcceptFieldAiV3Part(packet.Payload);else if(options?.FieldAiV2Enabled==true)AcceptFieldAiV2Part(NewConfiguredFieldPresentationV2.Decode(packet.Payload));else AcceptFieldAiFrame(NewConfiguredFieldAiProtocol.Decode<NewFieldAiFrame>(packet.Payload));break;\n            case NewConfiguredOrdinaryWarningProtocol.State:AcceptOrdinaryWarning(NewConfiguredOrdinaryWarningProtocol.Decode<NewOrdinaryWarningState>(packet.Payload));break;\n            case NewConfiguredOrdinaryPlayerLifeProtocol.State:AcceptOrdinaryPlayerLife(NewConfiguredOrdinaryPlayerLifeProtocol.Decode<NewOrdinaryPlayerLifeMessage>(packet.Payload));break;\n            case NewConfiguredOrdinaryReactionProtocol.Facing:AcceptOrdinaryReaction(Decode<NewConfiguredOrdinaryReaction>(packet));break;\n            case NewConfiguredAll31CombatProtocol.HealthPage:AcceptAll31Health(Decode<NewConfiguredAll31HealthPage>(packet));break;\n            case NewConfiguredPreparedStrikeRouteProtocol.Reply:AcceptPreparedStrike(NewPreparedStrikeClientState.Decode(packet.Payload));break;\n            case NewConfiguredAll31CombatProtocol.Result:AcceptAll31Result(Decode<NewConfiguredAll31AttackResult>(packet));break;\n            case NewConfiguredCombatProtocol.HealthPage:\n                AcceptCombatHealth(Decode<NewConfiguredCombatHealthPage>(packet));break;\n            case NewConfiguredCombatProtocol.Result:"
+        },
+        {
+          "start_line": 426,
+          "end_line": 433,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/client/Business/New_ConfiguredWorldMain.cs#L426-L433",
+          "text": "        if(input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape}&&NewConfiguredPortalFeedback.CanCancelIntent(pendingPortal is not null,travelSent))\n        {pendingPortal=null;queuedMove=null;presentation.RefreshPortalFeedback(null,false);status.Text=\"已取消传送意图；已发送的步行仍由服务器处理，不会自动传送\";GetViewport().SetInputAsHandled();return;}\n        if(HandleCancelBasicAttackShortcut(input))return;\n        if(HandleTargetCycleShortcut(input))return;\n        if(HandleNearestBasicAttackShortcut(input))return;\n        if(HandlePreparedStrikeShortcut(input))return;\n        if(HandleBasicAttackShortcut(input))return;\n        if(input is not InputEventMouseButton{Pressed:true,ButtonIndex:MouseButton.Left} click)return;"
+        }
+      ]
+    },
+    {
+      "id": "C-HOST",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "server-business/Online/New_ConfiguredWorldHost.cs",
+      "git_blob": "4971c19b60f5b2850b6f3c1b2b218b36cceda060",
+      "full_source_retrieved": true,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/New_ConfiguredWorldHost.cs",
+      "excerpts": [
+        {
+          "start_line": 224,
+          "end_line": 228,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/New_ConfiguredWorldHost.cs#L224-L228",
+          "text": "        bool motionNegotiated=join.OrdinaryMotionMode==NewConfiguredOrdinaryMotionTransport.Mode;\n        if(join.OrdinaryMotionMode is not null&&(!motionNegotiated||manualSave is null||fieldEnabled||manualSave.Aggregate.Read().PlayerLife is null))\n        {await FrameCodec.WriteJsonAsync(stream,NewConfiguredWorldContract.JoinResult,new NewConfiguredWorldJoinResult(false,\"ordinary_motion_not_supported\",catalog.IdentitySha256,null),stop);return;}\n        if(!TryNegotiateObservedPreparedStrike(observedPreparedStrikeEnabled,preparedStrikeEnabled,join.ObservedPreparedStrikeMode,out bool observedPreparedNegotiated)||observedPreparedNegotiated&&(manualSave is null||fieldEnabled||selection is null||manualSave.Aggregate.StorageSchemaVersion!=14))\n        {await FrameCodec.WriteJsonAsync(stream,NewConfiguredWorldContract.JoinResult,new NewConfiguredWorldJoinResult(false,\"observed_prepared_strike_not_supported\",catalog.IdentitySha256,null),stop);return;}"
+        },
+        {
+          "start_line": 690,
+          "end_line": 701,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/New_ConfiguredWorldHost.cs#L690-L701",
+          "text": "                        else if(packet.Opcode==NewConfiguredObservedPreparedStrikeRouteProtocol.Request)\n                        {\n                            NewObservedPreparedStrikeRouteReply reply;\n                            lock(hostGate)reply=observedPreparedRoute?.Handle(packet.Payload)??new(0,false,\"Rejected:owner_not_admitted\",null,null);\n                            await FrameCodec.WriteJsonAsync(stream,NewConfiguredObservedPreparedStrikeRouteProtocol.Reply,reply,stop);\n                            if(all31?.IsFaulted==true)break;\n                        }\n                        else if(packet.Opcode==NewConfiguredPreparedStrikeRouteProtocol.Request)\n                        {\n                            NewPreparedStrikeRouteReply reply;\n                            lock(hostGate)reply=preparedRoute?.Handle(packet.Payload)??new(0,false,\"Rejected:owner_not_admitted\",null,null);\n                            await FrameCodec.WriteJsonAsync(stream,NewConfiguredPreparedStrikeRouteProtocol.Reply,reply,stop);"
+        },
+        {
+          "start_line": 823,
+          "end_line": 839,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/New_ConfiguredWorldHost.cs#L823-L839",
+          "text": "                var observedPreparedEvent=await AdvanceObservedPreparedAfterOrdinaryAsync(()=>Task.CompletedTask,()=>{lock(hostGate)return observedPreparedRoute?.Advance();});\n                if(observedPreparedEvent is not null)\n                {\n                    if(observedPreparedEvent.RequiresCommittedReconciliation)lock(hostGate){ClearPath();npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();normalGeneric?.Invalidate();default1267?.Invalidate();}\n                    var state=observedPreparedEvent.State;\n                    var reply=new NewObservedPreparedStrikeRouteReply(0,state.Phase is \"Committed\" or \"Cancelled\",state.Code,state.Scope,state);\n                    if(!await PublishOwnedAttackAsync(state.Phase,()=>FrameCodec.WriteJsonAsync(stream,NewConfiguredObservedPreparedStrikeRouteProtocol.Reply,reply,stop),()=>all31?.IsFaulted??true,ReconcileOwnedDeaths,Health,Progress,State,state.Phase==\"Committed\"?OrdinaryReaction:()=>Task.CompletedTask))break;\n                }\n                var preparedEvent=await AdvancePreparedAfterOrdinaryAsync(()=>Task.CompletedTask,()=>{lock(hostGate)return preparedRoute?.Advance();});\n                if(preparedEvent is not null)\n                {\n                    if(preparedEvent.RequiresCommittedReconciliation)lock(hostGate){ClearPath();npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();manual?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();normalGeneric?.Invalidate();default1267?.Invalidate();}\n                    var state=preparedEvent.State;\n                    var reply=new NewPreparedStrikeRouteReply(0,state.Phase is \"Committed\" or \"Cancelled\",state.Code,state.Scope,state);\n                    if(!await PublishOwnedAttackAsync(state.Phase,()=>FrameCodec.WriteJsonAsync(stream,NewConfiguredPreparedStrikeRouteProtocol.Reply,reply,stop),()=>all31?.IsFaulted??true,ReconcileOwnedDeaths,Health,Progress,State,state.Phase==\"Committed\"?OrdinaryReaction:()=>Task.CompletedTask))break;\n                }\n                if(field is not null)"
+        }
+      ]
+    },
+    {
+      "id": "C-ENTRY",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "server-business/Online/New_ConfiguredWorldEntry.cs",
+      "git_blob": "0557141c1ef7175f55de7f0edf1c44b412bdccaf",
+      "full_source_retrieved": true,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/New_ConfiguredWorldEntry.cs",
+      "excerpts": [
+        {
+          "start_line": 74,
+          "end_line": 80,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/New_ConfiguredWorldEntry.cs#L74-L80",
+          "text": "        bool observedPreparedStrike=options.ContainsKey(NewConfiguredWorldHost.ObservedPreparedStrikeOption);\n        bool preparedStrike=options.ContainsKey(NewConfiguredWorldHost.PreparedStrikeOption);\n        if(observedPreparedStrike&&(preparedStrike||!characterDirectory||!manual||field||generic||playerHealth||Required(NewConfiguredWorldHost.ObservedPreparedStrikeOption)!=NewConfiguredObservedPreparedStrikeProtocol.Mode))throw new ArgumentException(\"observed_prepared_strike_explicit_normal_directory_required\");\n        if(preparedStrike&&(!characterDirectory||!manual||field||generic||playerHealth||Required(NewConfiguredWorldHost.PreparedStrikeOption)!=NewConfiguredPreparedStrikeProtocol.Mode))throw new ArgumentException(\"prepared_strike_explicit_normal_directory_required\");\n        bool default1267=options.ContainsKey(NewDefault1267Launch.ModeOption)||options.ContainsKey(NewDefault1267Launch.DeploymentOption);\n        if(default1267&&(!characterDirectory||field||generic||playerHealth||preparedStrike||observedPreparedStrike||sourceContracts is not null||Required(NewDefault1267Launch.ModeOption)!=NewDefault1267Protocol.Mode))throw new ArgumentException(\"default1267_explicit_fresh_directory_only\");\n        return new(Absolute(\"--configured-world-config\"),Absolute(\"--configured-world-assets\"),Absolute(\"--configured-world-population\"),Absolute(\"--data-dir\"),port,map,NewConfiguredWorldNavigationUseParser.Parse(options.GetValueOrDefault(NewConfiguredWorldNavigationUseParser.Option)),options.ContainsKey(NewConfiguredNpcReadProtocol.SourceOption)?Absolute(NewConfiguredNpcReadProtocol.SourceOption):null,execution?Absolute(NewConfiguredQuest1201Protocol.PolicyOption):null,combat?Absolute(NewConfiguredCombatProtocol.RegistryOption):null,guide,all31?Absolute(NewConfiguredAll31CombatProtocol.RegistryOption):null,manual){Default1267Deployment=default1267?Absolute(NewDefault1267Launch.DeploymentOption):null,SourceContracts=sourceContracts,CharacterDirectoryEnabled=characterDirectory,PreparedStrikeEnabled=preparedStrike,ObservedPreparedStrikeEnabled=observedPreparedStrike,OrdinaryProximityEnabled=ordinaryProximity,InventoryReadEnabled=inventoryRead,ProactiveConfiguration=options.ContainsKey(NewFieldProactiveConfiguration.Option)?Absolute(NewFieldProactiveConfiguration.Option):null,GenericTalkMode=genericMode,KillSource=composite?Absolute(NewConfiguredKillTaskTransport.SourceOption):null,GenericCreation=(family||composite)?Absolute(NewTalkFamilyStartup.CreationOption):null,GenericDeployment=generic?Absolute(NewGenericTalk1204Protocol.DeploymentOption):null,GenericDialogue=generic?Absolute(NewGenericTalk1204Protocol.DialogueOption):null,FieldAiConfiguration=field&&!prototype&&!fullRoster&&!mapScoped?Absolute(FieldConfigurationOption):null,PrototypeFieldConfiguration=prototype?Absolute(NewConfiguredFieldPresentationV2.PolicyOption):null,FullRosterFieldConfiguration=fullRoster?Absolute(NewConfiguredFieldPresentationV2.PolicyOption):null,MapScopedFieldConfiguration=mapScoped?Absolute(NewConfiguredFieldPresentationV2.PolicyOption):null,NpcStatusEnabled=npcStatus,PlayerHealthConfiguration=playerHealth?Absolute(NewConfiguredPlayerHealthProtocol.ConfigurationOption):null};"
+        },
+        {
+          "start_line": 125,
+          "end_line": 133,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/New_ConfiguredWorldEntry.cs#L125-L133",
+          "text": "            NewDefault1267WorldSelection? selector=options.Default1267Deployment is null?null:new(normalGeneric,NewGuide1267SourceBinding.Compile(Read1267Source(options.Default1267Deployment,128*1024),Read1267Source(options.NpcSource!,1024*1024)));\n            INewCharacterRootFactory factory=selector is null?new NewOrdinaryCharacterWorldRootFactory(catalog,start,options.QuestPolicy!,options.All31Registry!,population.IdentitySha256,npcSource.IdentitySha256,normalGeneric,options.OrdinaryProximityEnabled?NewConfiguredOrdinaryProximityPolicy.Pilot:null):new NewDefault1267CharacterWorldRootFactory(catalog,start,options.QuestPolicy!,options.All31Registry!,population.IdentitySha256,npcSource.IdentitySha256,normalGeneric,selector,options.OrdinaryProximityEnabled?NewConfiguredOrdinaryProximityPolicy.Pilot:null);\n            if(selector is not null)Console.WriteLine(\"NEW explicit schema22; fresh only, no migration/rebind; manifest=\"+XinWuLin.All31ManualLevel.Persistence.FreshCombatQuestStore.Default1267Manifest+\"; binding=\"+selector.Identity);\n            Console.WriteLine(options.OrdinaryProximityEnabled?\"NEW ordinary proximity: \"+NewConfiguredOrdinaryProximityPolicy.Profile+\"; map3/1183 only, 6m acquire, existing damage/range/leash; not original GS AI; policy is session-only, factory storage identity unchanged.\":\"Ordinary proximity disabled; existing hit-only retaliation unchanged.\");\n            // Separate fresh namespace: never open, migrate, delete or fall back to the old directory.\n            var trainingDirectory=PrepareTrainingDirectory(options.Save,selector is not null);\n            using var lobby=NewOrdinaryCharacterDirectoryBootstrap.OpenOrCreate(trainingDirectory,factory);\n            Console.WriteLine($\"NEW schema{(selector is null?14:22)} training damage character directory (fresh namespace; old characters are not listed) listening 127.0.0.1:{options.Port}; no automatic character creation; selected fresh characters start map {start}; existing roots are never imported.\");\n            bool healthy=await NewOrdinaryCharacterLobbyHost.RunOwnedAsync(options.Port,lobby.Directory,catalog,population,travel,npcSource,stop.Token,options.NpcStatusEnabled,options.InventoryReadEnabled,preparedStrikeEnabled:options.PreparedStrikeEnabled,observedPreparedStrikeEnabled:options.ObservedPreparedStrikeEnabled);"
+        }
+      ]
+    },
+    {
+      "id": "C-DAMAGE",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "server-business/All31Combat/core/SourceDamagePolicy.cs",
+      "git_blob": "42be4b0a1bec5e18e00467c2f480d23245b454ba",
+      "full_source_retrieved": true,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/All31Combat/core/SourceDamagePolicy.cs",
+      "excerpts": [
+        {
+          "start_line": 7,
+          "end_line": 38,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/All31Combat/core/SourceDamagePolicy.cs#L7-L38",
+          "text": "\n// NEW ordinary-world adapter. Neither a source label nor this public pure function\n// is authority: Store capture and adjacent-root replay must verify every binding.\npublic static class NewOrdinarySourceDamagePolicy\n{\n    public const string Id=\"NEW-ordinary-owned-instance-source-formula-v3\";\n    public const string Rules=\"NEW-base-attack25-equal-endpoints;NEW-hit100-dodge1-coefficients10-10-cap5-95;\"+\n        \"NEW-defense0-percent0-penetration0-series0-critical0-destiny0-callers0-no-special-state;\"+\n        \"actual-owned-target-hp;NEW-sha256-predecessor-root-target-life-probability-seed;\"+\n        \"recovered-Type0-hit-override-factor-defense-series-critical-destiny-clipping;\"+\n        \"equipped-NEW-base25-plus-recovered-instance-contribution-separate-domain;NEW-external-draw-root-instance-SHA256-nonnegative31;not-original-full-actor-or-dual-sampler;no-native-RNG-claim\";\n    public static string Sha256=>NewCombatPolicy.Hash(new{Id,Rules,Formula=PhysicalDamageResolver.PolicyId,Instance=NewOwnedTrainingWeaponPolicy.Sha256});\n    public static DamageResolution Resolve(string predecessorHash,TargetState target,OwnedTrainingWeapon? weapon=null)\n    {\n        if(predecessorHash is not{Length:64}||!predecessorHash.All(c=>c is >= '0' and <= '9' or >= 'a' and <= 'f')||\n            target.Generation<1||target.Revision<1||target.Hp is <1 or >100)\n            throw new InvalidDataException(\"source_damage_predecessor_target\");\n        string identity=FormattableString.Invariant($\"{Id}|{predecessorHash}|{target.Identity.EntityId}|{target.Generation}|{target.Revision}\");\n        uint seed=BinaryPrimitives.ReadUInt32LittleEndian(SHA256.HashData(Encoding.UTF8.GetBytes(identity)));\n        KnownNumber N(int value,string name)=>new(value,InputOrigin.NewTemporary,Id+\":\"+name);\n        var pair=weapon is null?new InstanceSource.AttackPair(25,25):NewOwnedTrainingWeaponPolicy.Attack(weapon);\n        string evidence=weapon is null?Id:Id+\":\"+NewCombatPolicy.Hash(weapon);\n        var input=new DamageInput(weapon is null?PhysicalDamageDomain.KnownUnarmedNoSpecialStatesV1:PhysicalDamageDomain.NewOwnedWeaponProjectedActorV1,\n            new(new(pair.Minimum,InputOrigin.NewTemporary,evidence+\":projected-min\"),new(pair.Maximum,InputOrigin.NewTemporary,evidence+\":projected-max\")),\n            new(N(100,\"hit\"),N(1,\"dodge\"),N(0,\"bonus\"),N(0,\"reduction\"),N(10,\"coefficient-a\"),N(10,\"coefficient-b\"),N(5,\"minimum-rate\"),N(95,\"maximum-rate\")),\n            new(N(0,\"fixed-defense\"),N(0,\"percent-defense\"),N(0,\"penetration\")),\n            new(N(0,\"attacker-series\"),N(0,\"target-series\")),\n            new(N(0,\"critical-a\"),N(0,\"critical-b\"),N(0,\"critical-reduction\"),N(0,\"critical-damage-a\"),N(0,\"critical-damage-b\"),N(0,\"critical-damage-reduction\")),\n            new(N(0,\"destiny-attacker\"),N(0,\"destiny-target\")),\n            new(N(0,\"group-percent\"),N(0,\"caller-percent\"),N(0,\"caller-flat\")),\n            new(target.Hp,InputOrigin.ServerSnapshot,\"owned-predecessor-target-hp\"));\n        var result=PhysicalDamageResolver.Resolve(input,new(seed,weapon is null?null:(int)(BinaryPrimitives.ReadUInt32LittleEndian(SHA256.HashData(Encoding.UTF8.GetBytes(identity+\"|external|\"+NewCombatPolicy.Hash(weapon))))&0x7fffffff)));"
+        }
+      ]
+    },
+    {
+      "id": "C-DAMAGE-BIND",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "server-business/All31ManualLevelAggregate/store/TrainingDamage.cs",
+      "git_blob": "5ebacd5732fdf1e1f3c46c0213fd366b83f1f154",
+      "full_source_retrieved": true,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/All31ManualLevelAggregate/store/TrainingDamage.cs",
+      "excerpts": [
+        {
+          "start_line": 31,
+          "end_line": 46,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/All31ManualLevelAggregate/store/TrainingDamage.cs#L31-L46",
+          "text": " internal TrainingDamageBinding CaptureDamageBinding(MapJournal journal,RuntimeTargetPoseQuery query)\n {\n  lock(gate)\n  {\n   RequireLease(journal.Owner);\n   if(!IsTrainingDamageProfile||!ReferenceEquals(journal.Store,this)||!ReferenceEquals(journal,activeMapJournal)||journal.Retired||!journal.Entered||!ReferenceEquals(query.Owner,journal.RuntimeCore))throw Conflict(\"training_damage_owned_journal\");\n   _=CaptureOrdinaryPose(journal,query); // exact owned core/source/life/epoch/revision, not a DTO authority\n   var context=journal.Context();ValidateContext(context);\n   if(context.Position!=current.Position||context.ConnectionGeneration!=current.ConnectionGeneration||context.CharacterId!=current.CharacterId||current.PlayerLife?.Hp is not >0)throw Conflict(\"training_damage_current_root_owner\");\n   _=TrainingBaseDamage(current.Equipment,current.Inventory);\n   return NewTrainingDamagePolicy.Capture(current.StoreRevision,current.AggregateSha256,Codec.Hash(Bytes(current.Equipment)),current.Equipment!.Equipped?current.Equipment.Instance:null,query.Target);\n  }\n }\n private static bool SameSourceDamageBinding(TrainingDamageBinding binding,TrainingEquipmentState? equipment,ImmutableSortedDictionary<string,int> inventory,TargetState target)\n {\n  _=TrainingBaseDamage(equipment,inventory);"
+        },
+        {
+          "start_line": 52,
+          "end_line": 62,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/All31ManualLevelAggregate/store/TrainingDamage.cs#L52-L62",
+          "text": "  if(!NewTrainingDamagePolicy.MutationShape(p,IsTrainingDamageProfile))throw Conflict(\"training_damage_profile_proof\");\n  if(!IsTrainingDamageProfile||p.Kind!=\"Damage\")return;\n  var b=p.DamageBinding!;\n  if(b.BeforeStoreRevision!=current.StoreRevision||b.BeforeAggregateSha256!=current.AggregateSha256||b.EquipmentSha256!=Codec.Hash(Bytes(current.Equipment))||!SameSourceDamageBinding(b,current.Equipment,current.Inventory,current.Combat!.Targets.Single(t=>t.Identity.EntityId==p.EntityId)))throw Conflict(\"training_damage_root_cas\");\n }\n private static int ValidateHistoricalDamageBinding(Aggregate before,CombatMutation p)\n {\n  if(!HasTrainingDamageProfile(before.Profile)||before.SchemaVersion!=SchemaFor(before.Profile,true)||p.Kind!=\"Damage\"||!NewTrainingDamagePolicy.MutationShape(p,true))throw Conflict(\"training_damage_history_profile\");\n  ValidateEquipmentShape(before);var b=p.DamageBinding!;\n  if(b.BeforeStoreRevision!=before.StoreRevision||b.BeforeAggregateSha256!=Codec.Hash(Bytes(before))||b.EquipmentSha256!=Codec.Hash(Bytes(before.Equipment))||!SameSourceDamageBinding(b,before.Equipment,before.Inventory,p.After.Targets.Single(t=>t.Identity.EntityId==p.EntityId) with{Hp=checked(p.After.Targets.Single(t=>t.Identity.EntityId==p.EntityId).Hp+p.Damage),Revision=p.After.Targets.Single(t=>t.Identity.EntityId==p.EntityId).Revision-1,DiedAtMilliseconds=null}))throw Conflict(\"training_damage_history_same_root\");\n  return b.BaseDamage;"
+        }
+      ]
+    },
+    {
+      "id": "C-POLICY",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "server-business/All31Combat/core/TrainingDamagePolicy.cs",
+      "git_blob": "da32425239c72ca98c0557e67eb675420b2aae68",
+      "full_source_retrieved": true,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/All31Combat/core/TrainingDamagePolicy.cs",
+      "excerpts": [
+        {
+          "start_line": 3,
+          "end_line": 13,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/All31Combat/core/TrainingDamagePolicy.cs#L3-L13",
+          "text": "// NEW deterministic training rule, not original GS attack math. Source identity policy stays unchanged.\npublic static class NewTrainingDamagePolicy\n{\n public const string Id=\"NEW-ordinary-training-owned-instance-v3\";\n public const string ItemKey=\"NEW-mobile-item-v1:1009\";\n public const int UnarmedDamage=25,SourceMinimum=18,SourceMaximum=36;\n public static string Sha256=>NewCombatPolicy.Hash(new{Id,UnarmedDamage,Instance=NewOwnedTrainingWeaponPolicy.Sha256,ItemKey,SourceMinimum,SourceMaximum,SourceFileSha256=\"6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e\",SourceRowSha256=\"ba3a42206e39e71b9a50a011695b880ff07ba00c934bc6d824f14916364bc624\",Formula=NewOrdinarySourceDamagePolicy.Sha256,MaximumHp=100,CooldownMilliseconds=750,EnemyRetaliationDamage=25});\n public static TrainingDamageBinding Capture(long revision,string rootHash,string equipmentHash,OwnedTrainingWeapon? weapon,TargetState target)\n {\n  var r=NewOrdinarySourceDamagePolicy.Resolve(rootHash,target,weapon);\n  return new(Id,Sha256,revision,rootHash,equipmentHash,r.Damage){Source=new(NewOrdinarySourceDamagePolicy.Id,NewOrdinarySourceDamagePolicy.Sha256,target,r){Weapon=weapon}};"
+        }
+      ]
+    },
+    {
+      "id": "C-LIFE",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryPlayerLife.cs",
+      "git_blob": "8a5f89ad606f07c9156c8238e05557a7dd0ac2a7",
+      "full_source_retrieved": true,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/All31ManualLevelAggregate/store/OrdinaryPlayerLife.cs",
+      "excerpts": [
+        {
+          "start_line": 8,
+          "end_line": 15,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/All31ManualLevelAggregate/store/OrdinaryPlayerLife.cs#L8-L15",
+          "text": "public sealed record OrdinaryPlayerLife(long LifeSequence,long HealthRevision,int Hp,int MaxHp,string? DeathNonce)\n{\n public static OrdinaryPlayerLife Fresh=>new(1,1,100,100,null);\n}\npublic sealed partial class FreshCombatQuestStore\n{\n public const string OrdinaryPlayerLifeProfile=\"NEW-all31-ordinary-player-life-pose-fresh-v2\";\n private static int SchemaFor(string profile,bool generic)=>profile==OrdinaryGroundProfile?OrdinaryGroundSchema:profile==Default1267Profile?Default1267Schema:profile==CombinedGuideRebindProfile?18:profile==GsFreshBootstrapProfile?17:profile==CombinedGuideEquipmentProfile?16:profile==MultiPartEquipmentProfile?15:profile==TrainingDamageProfile?14:profile==TrainingEquipmentProfile?13:profile==OrdinaryPlayerLifeProfile?(generic?12:11):generic?8:5;"
+        }
+      ]
+    },
+    {
+      "id": "C-701-NPC",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "server/GS/NpcFreshConstruction/Recovered_HeldOriginalSkill701.cs",
+      "git_blob": "d23d1b42c3152d5f203a147a5ccb92af608e7635",
+      "full_source_retrieved": true,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server/GS/NpcFreshConstruction/Recovered_HeldOriginalSkill701.cs",
+      "excerpts": [
+        {
+          "start_line": 27,
+          "end_line": 75,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server/GS/NpcFreshConstruction/Recovered_HeldOriginalSkill701.cs#L27-L75",
+          "text": "            throw new InvalidOperationException(\"Actual root map/index view is not fresh.\");\n        var skills=newTable5Template.CopyOriginalSkillSlots();\n        if(skills.Length!=4||skills[0]!=new OriginalTable5SkillSlot(701,2,100)||skills.Skip(1).Any(x=>x!=default))\n            throw new NotSupportedException(\"Only original first701/L2 and three empty template slots are recovered.\");\n        currentReferences.EnsureCapacity(currentReferences.Count+3);newSkill701Writes.EnsureCapacity(20);\n        newSkill701Attempted=true; //NEW fail-stop, never replay partial source writes after an exception.\n        //5adcbb ->6b2ea7 ->6c0140: load from the actual held cache before touching slots/map.\n        if(cache.NewGetOriginal(skills[0].SkillId,skills[0].Level,out var view)==NewSkill701CacheResult.UnsupportedDomain||view is null||\n            !view.NewTryReadKnownInt32(8,out int id)||id!=701||!view.NewTryReadKnownInt32(0x18,out int type)||type!=0||\n            !view.NewTryReadKnownInt32(0x10,out int route)||route!=0||!view.NewTryReadKnownInt32(0x98+2*0x160,out int loaded)||loaded!=1)\n            throw new NotSupportedException(\"Original loaded ordinary type0/route0 KSkill identity required.\");\n        var entry=child.NewInsertOriginal701Default(); //6b340c operator[] default0.\n        foreach(int relative in new[]{0x10,0x18,0x20})\n        {\n            int offset=0x14d8+0x248+relative;currentReferences[offset]=entry;\n            for(int i=0;i<8;i++)WriteCurrent(offset+i,new(offset+i,true,null,\"NEW.original701.map.entry\",0));\n        }\n        //Current root map view refers to the SAME NEW owned entry used for lookup and assignment.\n        Write(0x4fc5b7,0x14d8+0x248+0x28,8,1);\n        int slot=child.NewPeekFirstOriginalIndex(); //6b3470; count still0.\n        if(slot!=1)throw new NotSupportedException(\"Only the actual fresh first index is supported.\");\n        Write(0x6b34a2,0x14d8+0x34+slot*8,4,unchecked((uint)skills[0].SkillId));\n        Write(0x6b34c2,0x14d8+0x38+slot*8,1,unchecked((byte)skills[0].Level));\n        Write(0x6b34e1,0x14d8+0x3b+slot*8,1,1);\n        child.NewCommitFirstOriginalIndex(slot);Write(0xf6121f,0x14d8+0x244,4,(uint)child.SourceCountAt244);\n        child.NewAssignOriginal701Slot(slot); //6b351e operator[],6b3529 slot assignment.\n        if(child.NewReadOriginal701Map().Slot!=slot)throw new InvalidOperationException(\"Original map lookup lost committed slot.\");\n        //Same-pool resolution is checked by the pair caller under its owner gate before entry.\n        //5ffb94 calls4b9eee: actual flags138 &200==0 =>null Player. Not a kind-based inference.\n        //6b589e modifier0;6c3fbc(nullPlayer) returns-1 at6c3fe4;5d816b signed min(-1,base+0).\n        int effective=Math.Min(-1,checked((int)skills[0].Level));\n        Write(0x6b590e,0x14d8+0x39+slot*8,1,unchecked((byte)effective));\n        //type0 skips6a2804; same nonplayer root skips notifications and6b3819 returns1.\n        //5ad3f6 then publishes four AI tuples; effective slot byte is NOT AI levelF3C.\n        for(int i=0;i<skills.Length;i++)\n        {\n            var s=skills[i];bool empty=s.SkillId==0||s.Level==0;\n            Write(empty?0x5adc38u:0x5adce6u,0xf2c+4*i,4,empty?0:unchecked((uint)(int)s.SkillId));\n            Write(empty?0x5adc51u:0x5add11u,0xf3c+4*i,4,empty?0:unchecked((uint)(int)s.Level));\n            Write(empty?0x5adc6au:0x5add3au,0xf4c+4*i,4,empty?0:unchecked((uint)(int)s.Weight));\n        }\n        newSkill701View=view;newSkill701Installed=true;return NewNpcSkill701InstallDisposition.Installed;\n        void Write(uint pc,int offset,int width,ulong bits)\n        {NewFiniteScalar(owner,offset,width,bits);newSkill701Writes.Add(new(pc,offset,width,bits));}\n    }\n    internal NewNpcSkill701Inspection NewInspectHeldOriginal701(object owner)\n    {\n        NewAssertAuthority(owner);var child=child14d8??throw new InvalidOperationException(\"Missing actual child.\");\n        var m=child.NewReadOriginal701Map();int slot=m.Slot;"
+        }
+      ]
+    },
+    {
+      "id": "C-701-CACHE",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "server/GS/NativeSkill701/NewOwnedSkill701Cache.cs",
+      "git_blob": "e2c39b7f551aa5b68d16276691e690cafc7bb8fa",
+      "full_source_retrieved": true,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server/GS/NativeSkill701/NewOwnedSkill701Cache.cs",
+      "excerpts": [
+        {
+          "start_line": 28,
+          "end_line": 95,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server/GS/NativeSkill701/NewOwnedSkill701Cache.cs#L28-L95",
+          "text": "    {\n        lock(gate)\n        {\n            RequireHeld();index=-1;type=-1;\n            if(id is not(0 or 701))return false;\n            index=inputs.Find(id);type=inputs.ReadOriginalType(id);return true;\n        }\n    }\n\n    public NewSkill701CacheResult NewGetOriginal(int skillId, int level, out NewBorrowedSkill701? view)\n    {\n        lock (gate)\n        {\n            RequireHeld(); view = null;\n            // NEW finite capability: other IDs/levels, alternate original mode and player-local\n            // caches are unsupported before allocating/loading anything.\n            if (skillId != 701 || level != 2) return NewSkill701CacheResult.UnsupportedDomain;\n            int index = inputs.Find(skillId); // 6c048b -> 5d7476\n            if (index <= 0 || level <= 0 || inputs.MaxExpand701(skillId) < level)\n                return NewSkill701CacheResult.UnsupportedDomain; // 6c0493..6c04df\n            var existing = entries![index];\n            if (existing is not null)\n            {\n                existing.RecoveredReuseLoaded701Level2(); // 6c057b, virtual+28 existing=true\n                Record(existing, 0x6aa7e5); Record(existing, 0x6aa82f);\n                view = borrowed ?? throw new InvalidOperationException(\"Missing private cache view.\");\n                return NewSkill701CacheResult.Reused;\n            }\n            // 6c0594 allocation -> 69c01c; no pointer is admitted until virtual+28 succeeds.\n            var skill = NewOwnedOriginalSkill701.NewAllocateUnpublished(); allocations++;\n            try\n            {\n                skill.RecoveredLoadOriginal701Level2Prefix(); Record(skill, 0x6a6c8e);\n                skill.NewContinueOriginal701Level2WithLua55(); Record(skill, 0x6a712e);\n                skill.RecoveredFinish701Level2(inputs, pc => Record(skill, pc));\n                // Prepare the NEW borrowed view before the source store, so allocation failure\n                // cannot leave a cache pointer to a disposed object.\n                var newView = new NewBorrowedSkill701(this, skill);\n                entries[index] = skill; // 6c064d: after loaded=1 AND virtual+28 return1\n                borrowed = newView;\n                Record(skill, 0x6c064d);\n                view = newView;\n                return NewSkill701CacheResult.Loaded; // 6c0677 returns this same identity\n            }\n            catch\n            {\n                // Failed pre-admission load cannot become a successful entry; original failure\n                // branch 6c066e deletes the newly allocated skill. NEW managed exceptions propagate.\n                skill.Dispose(); skillReleases++;\n                entries[index] = null; borrowed = null;\n                throw;\n            }\n        }\n    }\n\n    public NewSkill701CacheStep[] NewCopyLoadSteps() { lock (gate) return steps.ToArray(); }\n    public NewSkill701CacheLifetime NewInspectLifetime()\n    { lock (gate) return new(!released, allocations, entries?.Count(e => e is not null) ?? 0, skillReleases); }\n\n    internal bool ReadBorrowed(NewOwnedOriginalSkill701 identity, int offset, out int value)\n    {\n        lock (gate)\n        {\n            value = 0;\n            return !released && ReferenceEquals(entries![inputs.OriginalIndex701], identity)\n                && identity.NewTryReadKnownInt32(offset, out value);\n        }\n    }"
+        }
+      ]
+    },
+    {
+      "id": "C-QUEST-ROOT",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "server-business/All31ManualLevelAggregate/store/Default1267Fresh.cs",
+      "git_blob": "9bb9fdae8541b8187d83f3fe7d03ad1d5fa4572e",
+      "full_source_retrieved": true,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/All31ManualLevelAggregate/store/Default1267Fresh.cs",
+      "excerpts": [
+        {
+          "start_line": 8,
+          "end_line": 27,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/All31ManualLevelAggregate/store/Default1267Fresh.cs#L8-L27",
+          "text": "public sealed partial class FreshCombatQuestStore\n{\n public const int Default1267Schema=22;\n public const string Default1267Profile=\"NEW-default-world-training-guide1267-fresh-v1\";\n public const string Default1267OrdinaryDeployment=\"0ce006bc64bf908133928789113726c9e70028bfc3419c468a52826c52fac4df\";\n public const string Default1267RewardPolicy=\"NEW-guide1267-deterministic650-once-v1-not-original-chance\";\n public static string Default1267Manifest=>G.Policy.Hash(new{Version=1,Schema=Default1267Schema,Profile=Default1267Profile,Creation=OrdinaryGenericFreshCreationPolicy.CareersV2PolicyId,OrdinaryDeployment=Default1267OrdinaryDeployment,ReviewedDeployment=CombinedGuideDeploymentSha256,ReviewedPolicy=G.ReviewedGuide1267Admission.Version,RewardPolicy=Default1267RewardPolicy,Reward=650,MutableQuest=1267,MaximumBusinessTransactions=4,TrainingPolicy=TrainingDamageCombatPolicySha256,Owner=\"actual-default-world-lease-mapjournal-cas\",Migration=\"none\",Restore=\"cold-verified-read-only-no-owner-rebind-in-this-slice\"});\n public bool IsDefault1267Profile=>marker.Profile==Default1267Profile;\n static void RequireDefault1267(G.Deployment normal,G.Deployment reviewed,OrdinaryGenericFreshCreationPolicy creation)\n {\n  RequireCombined(reviewed,creation);G.ReviewedGuideDeployment.Require(normal);\n  if(normal.Sha256!=Default1267OrdinaryDeployment||!normal.QuestIds.SequenceEqual(new uint[]{1204,1205,1206,1207,1208,1209}))throw Conflict(\"default1267_exact_ordinary_source\");\n }\n public static FreshCombatQuestStore CreateDefault1267Fresh(string directory,PinnedPolicy policy,QuestWorldPosition position,All31Registry registry,G.Deployment normal,G.Deployment reviewed,OrdinaryGenericFreshCreationPolicy creation,TimeProvider? clock=null)\n {\n  RequireDefault1267(normal,reviewed,creation);if(Directory.Exists(directory)||File.Exists(directory))throw Conflict(\"default1267_new_directory_only\");\n  return CreateInternal(directory,policy,position,registry,clock,false,deployment:normal,ordinaryLife:true,ordinaryCreation:creation,trainingEquipment:true,trainingDamage:true,default1267:true);\n }\n public static FreshCombatQuestStore OpenDefault1267Fresh(string directory,PinnedPolicy policy,All31Registry registry,G.Deployment normal,G.Deployment reviewed,OrdinaryGenericFreshCreationPolicy creation,IQuestStoreFaultInjector? faults=null,TimeProvider? clock=null)\n {RequireDefault1267(normal,reviewed,creation);return OpenInternal(directory,policy,registry,faults,clock,false,deployment:normal,ordinaryLife:true,ordinaryCreation:creation,trainingEquipment:true,trainingDamage:true,default1267:true);}"
+        }
+      ]
+    },
+    {
+      "id": "C-QUEST-HOST",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "server-business/Online/ReviewedGuide1267/NewDefault1267HostSession.cs",
+      "git_blob": "79e1d2328c9fc52fd662f5b2547567bc777942bf",
+      "full_source_retrieved": true,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ReviewedGuide1267/NewDefault1267HostSession.cs",
+      "excerpts": [
+        {
+          "start_line": 29,
+          "end_line": 61,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ReviewedGuide1267/NewDefault1267HostSession.cs#L29-L61",
+          "text": " internal NewDefault1267Negotiation Negotiation()=>new(1,NewDefault1267Protocol.Mode,22,NewDefault1267Protocol.Profile,FreshCombatQuestStore.Default1267Manifest,selection.Identity,character,connection,position().MapEpoch);\n CombatQuestSnapshot Current()\n {\n  if(closed||!alive()||save.IsFaulted||!ReferenceEquals(save.OwnerLease,lease)||!selection.Matches(save))throw new InvalidOperationException(\"default1267_owner_retired\");\n  var r=save.Aggregate.Read();if(r.CharacterId!=character||r.ConnectionGeneration!=connection)throw new InvalidOperationException(\"default1267_actual_owner\");return r;\n }\n internal void BeginRoster()\n {\n  Invalidate();rosterReady=false;if(attached)retiredAttachment=true;attached=false;world?.Dispose();world=null;\n }\n internal void CompleteRoster()\n {\n  var r=Current();var p=position();var rows=roster();\n  if(rows.MapEpoch!=p.MapEpoch||rows.ClientMapId!=p.ClientMapId||r.Position.MapEpoch!=p.MapEpoch||r.Position.MapId!=p.ClientMapId||!save.Aggregate.IsCurrentMapOwner(lease,journal(),character,connection,p.ClientMapId,p.MapEpoch))throw new InvalidOperationException(\"default1267_roster_owner\");\n  epoch=p.MapEpoch;life=r.PlayerLife!.LifeSequence;rosterReady=true;\n  // It is valid to enter map25 before walking/travelling to map1. No attachment,\n  // genesis, task or reward is made by either roster admission or a scope read.\n  world=r.PlayerLife is{Hp:>0}?new(save.Aggregate,lease,journal(),catalog,selection.Reviewed,clock):null;\n }\n internal NewDefault1267RootScope Scope(bool moving)\n {\n  var n=Negotiation();var r=Current();var p=position();moving|=r.Position.MapId!=p.ClientMapId||r.Position.MapEpoch!=p.MapEpoch||r.Position.Revision!=p.Revision||r.Position.X!=p.X||r.Position.Z!=p.Z;string state=!rosterReady||epoch!=position().MapEpoch?\"AwaitingRosterAck\":moving?\"Moving\":r.PlayerLife is not{Hp:>0}||r.PlayerLife.LifeSequence!=life||retiredAttachment||!attached&&r.ReviewedGuides1267!.Revision>0?\"ReadOnly\":\"Ready\";\n  if(token.Length>0&&(clock.Milliseconds<issued||clock.Milliseconds>=deadline||r.StoreRevision!=rootRevision||r.AggregateSha256!=rootHash))Invalidate();\n  return new(n,state,state==\"Ready\"?r.StoreRevision:null,state==\"Ready\"?r.AggregateSha256:null);\n }\n internal void Invalidate(){token=\"\";operation=\"\";deadline=0;world?.Cancel();}\n void RequireRosterEntity(long selected,G.NpcIdentity expected)\n {\n  var p=position();var rows=roster();var matches=rows.Entities.Where(x=>x.Entity.EntityId==selected).ToArray();\n  if(rows.MapEpoch!=p.MapEpoch||rows.ClientMapId!=p.ClientMapId||matches.Length!=1)throw new InvalidOperationException(\"default1267_actual_roster\");\n  var row=matches[0];var e=row.Entity;npcs.RequireEntity(e);\n  if(!row.Alive||row.Generation<=0||!e.IsNpc||e.SourceTable!=\"creature_spawn\"||new G.NpcIdentity(e.EntityId,e.SourceId,e.PrototypeId,e.ClientMapId,e.SourceRecordSha256)!=expected)throw new InvalidOperationException(\"default1267_source_role\");\n }"
+        },
+        {
+          "start_line": 76,
+          "end_line": 115,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ReviewedGuide1267/NewDefault1267HostSession.cs#L76-L115",
+          "text": " internal NewDefault1267Reply Handle(ReadOnlyMemory<byte> payload,bool moving)\n {\n  var q=NewDefault1267Protocol.Decode(payload,Negotiation());\n  if(q.RequestId<=sequence)throw new InvalidDataException(\"default1267_replayed_request\");sequence=q.RequestId;\n  try\n  {\n   var scope=Scope(moving);var r=Current();\n   if(scope.State!=\"Ready\"||q.RootRevision!=r.StoreRevision||q.RootSha256!=r.AggregateSha256)throw new InvalidOperationException(\"default1267_not_ready_or_root_cas\");\n   if(q.Operation==\"Cancel\"){Invalidate();return Reply(q.RequestId,\"Cancelled\",\"cancelled\");}\n   var contact=world??throw new InvalidOperationException(\"default1267_live_contact_required\");\n   var source=selection.Reviewed.Require(1267);\n   bool publisher=q.EntityId==source.Publisher.Identity.EntityId;\n   var selected=publisher?source.Publisher.Identity:source.Verifier.Identity;\n   RequireRosterEntity(q.EntityId,selected);\n   if(q.Operation==\"Inspect\"){Invalidate();contact.RequireSourceContact(1267,publisher,selected);return Reply(q.RequestId,\"Snapshot\",\"source_contact_verified\");}\n   if(q.Operation==\"BeginAccept\")\n   {\n    Invalidate();if(!publisher)throw new InvalidOperationException(\"default1267_publisher_required\");contact.RequireSourceContact(1267,true,selected);\n    if(r.ReviewedGuides1267!.Revision==0){contact.Run(()=>save.Aggregate.AttachReviewedGuide1267(lease,r,contact,clock));attached=true;}\n    else if(!attached)throw new InvalidOperationException(\"default1267_cold_read_only\");\n    contact.Begin(1267,true,selected);page=0;StartToken(\"AcceptPages\",q.EntityId,Current());return Page(q.RequestId);\n   }\n   if(q.Operation==\"BeginSubmit\")\n   {Invalidate();if(publisher||!attached)throw new InvalidOperationException(\"default1267_live_verifier_required\");contact.Begin(1267,false,selected);StartToken(\"ExecuteSubmit\",q.EntityId,r);return Reply(q.RequestId,\"Capability\",\"explicit_submit_required\");}\n   if(q.Operation==\"Acknowledge\")\n   {\n    RequireToken(q,\"AcceptPages\");if(q.PageIndex!=page)throw new InvalidOperationException(\"default1267_page_order\");\n    var sourcePage=source.AcceptancePages[page];contact.AcknowledgePage(page,sourcePage.GroupId,sourcePage.DialogueId,sourcePage.TextIdentity);page++;token=NewToken();\n    if(page<4)return Page(q.RequestId);operation=\"ExecuteAccept\";return Reply(q.RequestId,\"Capability\",\"explicit_accept_required\");\n   }\n   RequireToken(q,q.Operation);if(q.Operation is not(\"ExecuteAccept\" or \"ExecuteSubmit\"))throw new InvalidOperationException(\"default1267_operation\");\n   // Consume before mutation. Unknown persistence exits the session, never retries.\n   token=\"\";var ticket=contact.Run(()=>q.Operation==\"ExecuteAccept\"?save.Aggregate.PrepareReviewedGuide1267(lease,r):save.Aggregate.PrepareReviewedGuide1267Submit(lease,r));\n   var outcome=contact.Run(()=>save.Aggregate.ConfirmReviewedGuide1267(lease,r,ticket));Invalidate();\n   if(outcome.Status==\"OutcomeUnknown\"||save.IsFaulted)throw new InvalidDataException(\"default1267_persistence_unknown\");\n   return Reply(q.RequestId,outcome.Status==\"Applied\"?\"Committed\":\"Rejected\",outcome.Status);\n  }\n  catch(InvalidOperationException e){Invalidate();if(save.IsFaulted)throw new InvalidDataException(\"default1267_persistence_unknown\",e);return Reply(q.RequestId,\"Rejected\",e.Message);}\n }\n internal void TryCommittedVisit()"
+        }
+      ]
+    },
+    {
+      "id": "C-WIRE-V1",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "shared/New_ConfiguredPreparedStrikeRouteProtocol.cs",
+      "git_blob": "64d4f0c3a2ff5cf2fe463d21c91a807c6517fe14",
+      "full_source_retrieved": true,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/shared/New_ConfiguredPreparedStrikeRouteProtocol.cs",
+      "excerpts": [
+        {
+          "start_line": 11,
+          "end_line": 14,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/shared/New_ConfiguredPreparedStrikeRouteProtocol.cs#L11-L14",
+          "text": "public static class NewConfiguredPreparedStrikeRouteProtocol\n{\n public const ushort Request=63071,Reply=63072;\n public const int MaximumRequestBytes=2048;"
+        }
+      ]
+    },
+    {
+      "id": "C-WIRE-V2",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "shared/New_ConfiguredObservedPreparedStrikeRouteProtocol.cs",
+      "git_blob": "850e5781fe7b23f1346b805ba9894d003587cc7e",
+      "full_source_retrieved": true,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/shared/New_ConfiguredObservedPreparedStrikeRouteProtocol.cs",
+      "excerpts": [
+        {
+          "start_line": 11,
+          "end_line": 14,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/shared/New_ConfiguredObservedPreparedStrikeRouteProtocol.cs#L11-L14",
+          "text": "public static class NewConfiguredObservedPreparedStrikeRouteProtocol\n{\n public const ushort Request=63073,Reply=63074;\n public const int MaximumRequestBytes=2048;"
+        }
+      ]
+    },
+    {
+      "id": "O-701-LUA",
+      "repository": "balbalbal-tech/gs",
+      "ref": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "path": "script/skill/普通攻击/npc普通攻击.lua",
+      "git_blob": "4960409a88bb3f69334567ae7d5e0c1b6547aec7",
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E6%99%AE%E9%80%9A%E6%94%BB%E5%87%BB/npc%E6%99%AE%E9%80%9A%E6%94%BB%E5%87%BB.lua",
+      "full_source_retrieved": true,
+      "encoding_note": "Connector base64 carries UTF-8-transcoded text. Re-encoding as GB18030 restores the exact original 936 bytes and blob; display excerpt is UTF-8.",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 43,
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E6%99%AE%E9%80%9A%E6%94%BB%E5%87%BB/npc%E6%99%AE%E9%80%9A%E6%94%BB%E5%87%BB.lua",
+          "text": "--技能: NPC普通攻击\r\n\r\nInclude(\"\\\\script\\\\skill\\\\skillfunctions.lua\")\r\n\r\nSKILL = {\r\n\t--技能属性\r\n\r\n\tSKILL_LEVEL_BASE_ATTRIB\t  =\t--技能等级相关基本属性\r\n\t{\r\n\t},\r\n\r\n\tSKILL_LEVEL_COST_ATTRIB\t  =\t--技能等级相关消耗属性\r\n\t{\r\n\t},\r\n\r\n\tSKILL_LEVEL_MISSLE_ATTRIB =\t--技能等级相关子弹属性\r\n\t{\r\n\t},\r\n\r\n\t--魔法属性\r\n\r\n\t--属性值:\t普通攻击力 * X + (1 + 技能等级 * Y) * (力量 * A + 根骨 * B + 身法 * C + 内功 * D + 洞察 * E)\r\n\t--\t\t\t+ 武器外功攻击点 * F + Z\r\n\t--\t\t\t(其中,A,B,C,D,E,F,X,Y,Z为伤害因素.除Z外,其余各伤害因素为百分比数.)\r\n\r\n\t--成功几率:\t(属性值 * A + (自身等级 - 对方等级) * B + 技能等级 * C) * D + X\r\n\t--\t\t\t(其中,A,B,C,D,X为几率因素.除X外,其余各几率因素为百分比数.)\r\n\r\n\tSKILL_MAGIC_DAMAGE_ATTRIB =\t--技能等级相关伤害魔法属性\r\n\t{\r\n\t{magic=\"damage_life\",\r\n\tdamage_factor_x={{1,50},{20,1000}},\r\n\t}\r\n\t},\r\n\r\n\tSKILL_MAGIC_STATE_ATTRIB  =\t--技能等级相关状态魔法属性\r\n\t{\r\n\t},\r\n\r\n\tSKILL_MAGIC_IMME_ATTRIB   =\t--技能等级相关立即魔法属性\r\n\t{\r\n\t},\r\n}\r\n"
+        }
+      ]
+    }
+  ]
+}

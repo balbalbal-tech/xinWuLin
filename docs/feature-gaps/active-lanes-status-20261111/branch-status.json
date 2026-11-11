@@ -1,0 +1,41 @@
+{
+  "main": "1a1a5d288a5a1f890e02173223e33e868efef794",
+  "feature_gaps": {
+    "path": "docs/FEATURE-GAPS.md",
+    "git_blob": "3fcfd7039a9eb121ba2472b94be4ccb9803f72d3",
+    "bytes": 704580,
+    "lines": 4000,
+    "latest_header": "2026-11-10 main 495f08c00"
+  },
+  "branches": [
+    {
+      "branch": "cloud/feature-gaps-social-boundaries-20261108",
+      "tip": "ddd740f3a72b1a264e8955cbfb37b39738dce563",
+      "status": "ahead",
+      "ahead_by": 722,
+      "behind_by": 0,
+      "merge_base": "ddd740f3a72b1a264e8955cbfb37b39738dce563"
+    },
+    {
+      "branch": "cloud/feature-gaps-lobby-audit-20261108",
+      "tip": "350c41be6a99828c510ed95b85e80317263d039d",
+      "status": "diverged",
+      "ahead_by": 969,
+      "behind_by": 2,
+      "merge_base": "b40e2c87871573553ad2340f415fc12a3b67d7a2"
+    }
+  ],
+  "unmerged_lobby_paths": [
+    "docs/FEATURE-GAPS.md",
+    "docs/feature-gaps/lobby-boundaries-20261108/README.md",
+    "docs/feature-gaps/lobby-boundaries-20261108/manifest.json",
+    "docs/feature-gaps/lobby-boundaries-20261108/result.json",
+    "docs/feature-gaps/lobby-boundaries-20261108/verify.py",
+    "docs/feature-gaps/map-authority-20261108/README.md",
+    "docs/feature-gaps/map-authority-20261108/manifest.json",
+    "docs/feature-gaps/map-authority-20261108/result.json",
+    "docs/feature-gaps/map-authority-20261108/verify.py"
+  ],
+  "main_contains_lobby_boundary_directories": false,
+  "scope_note": "The branch comparison establishes commit ancestry, not whether every historical sentence lacks an equivalent later discussion. Do not overwrite the current FEATURE-GAPS with the old branch copy."
+}
