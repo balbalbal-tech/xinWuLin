@@ -1,0 +1,11 @@
+# Equipment async send: reusable component entry
+
+The candidate adds `tests/qa/equipment-async-send-20261111` beside the already published navigation tests. It reuses their five common C# files, two Python helpers, pinned runtime configuration and full Golden dataset. Six equipment-specific C# files retain their previously executed bytes. Four production components are referenced from the repository, while eight exact snippets are checked against five full production files. Nothing changes production behavior or duplicates the large Golden dataset.
+
+The historical component run completed 24 cases, 305 equipment assertions and 397 real Golden wire assertions with process exit 0 and zero diagnostics. Independent artifact review matched all 15 PDB documents/embedded source bytes and Shared's 271 sources/11 resources. Those results cover the original isolated recipe, not this new shared-directory entry. The latter has Python-only checks; no new SDK compile/run or repository CI success is claimed.
+
+Covered behavior includes async-void send completion, five write outcomes, identity changes, reply-before-continuation, stale completion, 30-second mutation deadlines, sticky Unknown, graceful/exceptional disposal, and UI retirement. Real reducer and excerpt logic is surrounded by explicitly named engine, transport, owner and pump doubles. The suite does not promise real network or Godot event ordering. All gameplay requests are default schema 14; shared codec Golden coverage does not establish schema 22 gameplay/UI behavior.
+
+Remaining closure work is a fresh supervised build/run of this new entry, then separately authorized real player integration: inventory-to-equipment-to-inventory behavior with actual engine lifecycle and transport, identity-safe responses, and durable Host/Store results. Neither isolated navigation and send tests nor their union prove an atomic cross-request transaction. Full Main remains uncompiled in this evidence, and 45 Content inputs remain missing. No new production defect was demonstrated in this packaging work.
+
+See the test directory's README for the exact source/dependency gates and caller-supplied paths. Historical source reference: `f3822a949dfec8328640dbb3751289fdf363d492`. Common package and checked production reference: `231521b615b16bf145907d49f342d2f4af717d76`.

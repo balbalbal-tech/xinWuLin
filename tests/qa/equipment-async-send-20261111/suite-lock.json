@@ -1,0 +1,209 @@
+{
+  "format": 1,
+  "historical_test_ref": "f3822a949dfec8328640dbb3751289fdf363d492",
+  "checked_repo_ref": "231521b615b16bf145907d49f342d2f4af717d76",
+  "common_published_ref": "231521b615b16bf145907d49f342d2f4af717d76",
+  "production": [
+    {
+      "path": "client/Business/NewTrainingEquipmentClientState.cs",
+      "bytes": 16706,
+      "sha256": "f4175779ce55fa1859f1a3a5a24fa767d69e57d59e639d7f0a38d6e1df6c3ee9"
+    },
+    {
+      "path": "client/Business/NewTrainingEquipmentAppearanceState.cs",
+      "bytes": 4845,
+      "sha256": "97b64b47f4a421d90f2fa0f5ddb5fe289029ec594333c7b66d998fe55e12c299"
+    },
+    {
+      "path": "client/Business/NewTrainingRejectionGuidance.cs",
+      "bytes": 1840,
+      "sha256": "336ccd223b79e2925e85a718cffe424ee8dd240da6cc951a1a8c46b0e3b961a8"
+    },
+    {
+      "path": "client/Business/NewTrainingSendFailureNotice.cs",
+      "bytes": 492,
+      "sha256": "7c988a539e8a37978a7ea25faad895570db59ae8bfd273e79c4c8f482c918e84"
+    }
+  ],
+  "tests": [
+    {
+      "path": "GlobalUsings.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076",
+      "root": "common"
+    },
+    {
+      "path": "RuntimeIdentity.cs",
+      "bytes": 6905,
+      "sha256": "63bba645600508ffb0dc789aa7e32c3c86e3437e193b6212c983146cc75b89b7",
+      "root": "common"
+    },
+    {
+      "path": "TestSupport.cs",
+      "bytes": 930,
+      "sha256": "9cce8934166a0ea1b7c3e22dfd63e1ee4edd9e2a8217e5b16bea0d7c9af37694",
+      "root": "common"
+    },
+    {
+      "path": "DriverAssemblyInfo.cs",
+      "bytes": 279,
+      "sha256": "244d5124c557c97f91ba7ba0f9ab3e55199cf2288f41335188535e67428efcdd",
+      "root": "common"
+    },
+    {
+      "path": "Bootstrap.cs",
+      "bytes": 1334,
+      "sha256": "a37195b5b3bcd4ca3c33e288f6ff186b4a1fc157947c8e880c4fb834c41490b8",
+      "root": "own"
+    },
+    {
+      "path": "Golden14.cs",
+      "bytes": 7831,
+      "sha256": "b5e8f4f8346aae93fd98d958bd2ec095a69dfc7cca70e895299e4445444626b1",
+      "root": "common"
+    },
+    {
+      "path": "MainExcerpts.cs",
+      "bytes": 6228,
+      "sha256": "8f1642c57d1e5ec080097a92e93b50eb3197381fa87e19859eeb5505e5962819",
+      "root": "own"
+    },
+    {
+      "path": "ViewExcerpts.cs",
+      "bytes": 4200,
+      "sha256": "21e6b05f917368b07ed4d93964924d9c92c187847ff3565a8e69b24a6eb545dd",
+      "root": "own"
+    },
+    {
+      "path": "Fixture.cs",
+      "bytes": 9730,
+      "sha256": "f3d5ff43dea3f2ec9c91e3e3bd11a579c2931457f74c00a390e3aca23938558a",
+      "root": "own"
+    },
+    {
+      "path": "Program.cs",
+      "bytes": 14107,
+      "sha256": "6100b268adfef83d4761e2c1b4b2f47ee36b08c6d333458193ab6cd1579065a8",
+      "root": "own"
+    },
+    {
+      "path": "Pump.cs",
+      "bytes": 1802,
+      "sha256": "53aaabe444384b31e9710f974172061ee2f0337a11cdb0283cb40368f34591b1",
+      "root": "own"
+    }
+  ],
+  "origin_files": [
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.TrainingEquipment.cs",
+      "bytes": 11274,
+      "sha256": "d49d89c9a703882f30fad04571121dc773eb7474fee153454e33704cd81e25de",
+      "git_blob_sha1": "9ee0111e00f9f530f58968faeca731159f24d6e7"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.GracefulExit.cs",
+      "bytes": 7474,
+      "sha256": "aa876d695c2f5895cfc7d64ba7050a544a564824c1ca969e2c037f87cdca2e94",
+      "git_blob_sha1": "7da1dfdaeb00518e9c73d0e8f3aa5c9930ad4c2d"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldClientInputs.cs",
+      "bytes": 9256,
+      "sha256": "a43fe6e0387747e48c5aaaad7598e13a1e347e40f90aa1d91ac3667e031022f8",
+      "git_blob_sha1": "3be28067cccf5e0f651dae1123b197ca48c07e2b"
+    },
+    {
+      "path": "client/Networking/GameConnection.cs",
+      "bytes": 16972,
+      "sha256": "43d892a7baf3608482150ce0999badccd3df6048e83ea2cc0e041fd47313166c",
+      "git_blob_sha1": "039318b81e9f2a9710a84cc39f9c449596cccb36"
+    },
+    {
+      "path": "client/UI/NewTrainingEquipmentView.cs",
+      "bytes": 6424,
+      "sha256": "b8c15a0893d615ed0c8b2f80efaeddd47a8908d9e1c20fdf20a0e972e225ca4f",
+      "git_blob_sha1": "29a90ac89ede28d84d47b7987f7c3a0daf29532d"
+    }
+  ],
+  "spans": [
+    {
+      "origin": "client/Business/New_ConfiguredWorldMain.TrainingEquipment.cs",
+      "start": 6228,
+      "end": 6483,
+      "sha256": "71fcba62cd8d1eb8ceba011887c5bc89a8a1e42a932c6c5b787adeca1c89007b",
+      "target": "MainExcerpts.cs"
+    },
+    {
+      "origin": "client/Business/New_ConfiguredWorldMain.TrainingEquipment.cs",
+      "start": 6854,
+      "end": 10390,
+      "sha256": "802451538932a63895f13c4eb6dfc9d3b9978bea675792065c72ed4545f4592f",
+      "target": "MainExcerpts.cs"
+    },
+    {
+      "origin": "client/Business/New_ConfiguredWorldMain.GracefulExit.cs",
+      "start": 4058,
+      "end": 4364,
+      "sha256": "fcbfbbf357e8fe072d2feecb79b81e00c4db340780096be5c638523a3d53f437",
+      "target": "MainExcerpts.cs"
+    },
+    {
+      "origin": "client/Business/New_ConfiguredWorldMain.GracefulExit.cs",
+      "start": 4835,
+      "end": 6099,
+      "sha256": "feea3380d2d53be645b2df2a9a0fb063ad66e4a368372217110305f451349534",
+      "target": "MainExcerpts.cs"
+    },
+    {
+      "origin": "client/Business/New_ConfiguredWorldClientInputs.cs",
+      "start": 8968,
+      "end": 9253,
+      "sha256": "314764e52c4cdfb45a104762a8f39a02eeb7d626158c8eaea2558ba52d1ddb93",
+      "target": "MainExcerpts.cs"
+    },
+    {
+      "origin": "client/Networking/GameConnection.cs",
+      "start": 10880,
+      "end": 11000,
+      "sha256": "b435682bec6b15098e1b11dea32f0abbdaf3ab949468717d4c956e15d1006ea4",
+      "target": "MainExcerpts.cs"
+    },
+    {
+      "origin": "client/UI/NewTrainingEquipmentView.cs",
+      "start": 1681,
+      "end": 2987,
+      "sha256": "80586e7f8639d6497224d456dc4b52e12a25dacf6ffd7a8e36398fd0f4e610a2",
+      "target": "ViewExcerpts.cs"
+    },
+    {
+      "origin": "client/UI/NewTrainingEquipmentView.cs",
+      "start": 3646,
+      "end": 5943,
+      "sha256": "b02ed9b24c6501761f77add8216900a5846fb71a8cf5c6e9a31a60a84185040b",
+      "target": "ViewExcerpts.cs"
+    }
+  ],
+  "common_files": [
+    {
+      "path": "prepare.py",
+      "bytes": 6914,
+      "sha256": "2cb6eff8f3b224398843dd73763c6be86cd405b2a4b5843d4795c0580949a75a"
+    },
+    {
+      "path": "check_sources.py",
+      "bytes": 3897,
+      "sha256": "b2ff34ef467d1522644ff48bb410cde8fa530c730c2fdb2d2dd38d391350d25b"
+    },
+    {
+      "path": "InventoryNavigationDriver.runtimeconfig.json",
+      "bytes": 171,
+      "sha256": "ef12e78685ddf1834ed7949bbaae1aa908165e247ae02464afab667fcf02ce60"
+    },
+    {
+      "path": "base14-golden.json",
+      "bytes": 269834,
+      "sha256": "6b86fc0f0494450a06263b22450afc3df36742af91c75e819261b479814e3176"
+    }
+  ],
+  "entry_sha256": "0da6f51d6ea15909615150edb7531729c0d332ad60caf9aabdf0fab6f2066187"
+}
