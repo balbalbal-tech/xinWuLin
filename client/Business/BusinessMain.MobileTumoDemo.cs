@@ -255,7 +255,7 @@ public partial class BusinessMain
         { _ui.SetAdventureNotice(view.Reason, prominent: true); return; }
         bool sent = _mobileBladeRootEnduranceEnabled ? owner.TryCastBladeRootEndurance(selected.Entry, displaySkillId) : _mobileBladeRootFieldEnabled ? owner.TryCastBladeRootField(selected.Entry, displaySkillId) : _mobileBladeRootCombatEnabled ? owner.TryCastBladeRootCombat(selected.Entry, displaySkillId) : owner.TryCastBladeActionDemo(selected.Entry, displaySkillId);
         var state = MobileBladeState(owner);
-        string notice = sent ? "已提交一次" + view.Name + view.ModeName + "，等待服务器确认；不会自动重发。" :
+        string notice = sent ? "已发起一次" + view.Name + view.ModeName + "，等待服务器确认；不会自动重发。" :
             MobileTumoDemoView.ServerReason(MobileBladeError(owner), state?.Status, state?.Code, MobileBladeDamageUiEnabled, _mobileBladeRootFieldEnabled);
         _ui.SetAdventureNotice(notice, prominent: true);
         ObserveMobileRootHotbar(owner);
@@ -320,6 +320,7 @@ public partial class BusinessMain
     }
     internal static string MobileRootBasicClickReason(string? code) => code switch
     {
+        "mobile_tumo_cast_write_unconfirmed" => MobileTumoDemoView.ServerReason(code, null, null),
         "blade_root_basic_attack_requires_empty_slot" => "本次普通攻击需要空手。按 I/F4 打开装备，点击已装备的武器卸下；等待同步后再点目标。",
         "blade_root_blade_basic_attack_requires_real1001" => "当前武器的普通攻击尚未开放。按 I/F4 打开装备，换上戒刀或卸下武器；等待同步后再点目标。",
         "blade_root_glove_basic_attack_requires_real1005" => "当前武器的普通攻击尚未开放。按 I/F4 打开装备，换上飞鱼手或卸下武器；等待同步后再点目标。",

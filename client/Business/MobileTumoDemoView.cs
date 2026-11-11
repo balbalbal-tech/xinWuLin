@@ -144,6 +144,7 @@ internal sealed record MobileTumoDemoView(
         "blade_root_cooldown" => "当前技能仍在冷却，请等待服务器确认后再施放。",
         "blade_root_clock_rollback" => "服务器冷却时钟待同步，暂不能施放。",
         "scope_changed" or "tumo_demo_scope_changed" => "地图或角色作用域已变化，等待当前服务器状态。",
+        "mobile_tumo_cast_write_unconfirmed" => "本次施放的网络写入未确认，执行结果未知；不会自动重发，请等待服务器响应或重新连接核对。",
         "tumo_demo_waiting_for_completion" or "response_timeout" or "tumo_demo_response_timeout" => "操作结果未知，等待迟到响应；长时间未恢复请重新连接核对，勿重复提交。",
         null or "" => "当前操作尚不可提交，请读取服务器状态。",
         _ => rootCombat ? "服务器尚未确认本次单主根战斗资格，请重新读取状态核对。" : "服务器尚未确认本次演示资格，请重新读取状态核对。"

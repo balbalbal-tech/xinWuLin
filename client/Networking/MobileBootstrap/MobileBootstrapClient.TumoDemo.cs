@@ -45,6 +45,7 @@ public sealed partial class MobileBootstrapClient
     private sealed record TumoRoot(long Epoch, New_OrdinaryRenderScope Scope, object Hero, New_OrdinaryObject Target,
         object TargetCreation, uint Serial, ulong Instance, MobileBladeActionDefinition Definition, long TargetGeneration, int TargetRefresh) { internal RegisteredTargetRef? RegisteredTarget {get;init;} }
     private TumoRoot? _tumoRoot;
+    private MobileSkillWriteObservation? _tumoWriteObservation;
     private New_OrdinaryObject? _tumoKnownTarget;
     private object? _tumoKnownCreation;
     private readonly List<MobileTumoDemoEvent> _tumoEvents = [];
@@ -53,7 +54,14 @@ public sealed partial class MobileBootstrapClient
         Phase == MobileBootstrapPhase.InMap && Presentation.Hero is { AppearanceId: 1011, Gender: "male" };
     public bool CanUseBladeActionDemo => EnableBladeActionDemo && CanUseBladePresentation;
     public MobileTumoDemoState? BladeActionDemoState => EnableBladeActionDemo ? _tumoState : null;
+    // Feedback only. A socket write is not an accepted cast, and an unknown
+    // write never retires the pending root or authorizes a retry.
+    private bool TumoWriteUnconfirmed => _tumoRoot is { Instance: 0 } root &&
+        root.Epoch == ScopeEpoch && ReferenceEquals(root.Scope, OrdinaryScope) &&
+        ReferenceEquals(root.Hero, Presentation.Hero) &&
+        _tumoWriteObservation?.IsUnconfirmedFor(root) == true;
     private string TumoError => _tumoError.Length != 0 ? _tumoError :
+        TumoWriteUnconfirmed ? "mobile_tumo_cast_write_unconfirmed" :
         (_tumoRoot is not null || _tumoAwaitFresh) && _milliseconds() >= _tumoRequestedAt &&
         _milliseconds() - _tumoRequestedAt >= 5000 ? "tumo_demo_waiting_for_completion" : "";
     // NEW feedback deadline only; it never clears a pending root or grants a cast.
@@ -131,16 +139,25 @@ public sealed partial class MobileBootstrapClient
         uint serial = ++_tumoSerial;
         var packet = MobileWorldCodec.EncodeSpellCastRequest(new(definition.DisplaySkillId, serial, target.Guid, position,
             _combatSpeedEpoch, motion.Position, direction){RegisteredTarget=EnableRegisteredSkillTargets?RegisteredWireReference(target):null});
-        _tumoRoot = new(ScopeEpoch, OrdinaryScope!, Presentation.Hero!, target, target.CreationIdentity, serial, 0, definition, TumoTargetGeneration(target), target.RefreshCount){RegisteredTarget=EnableRegisteredSkillTargets?CurrentRegisteredReference(target):null};
+        var root = new TumoRoot(ScopeEpoch, OrdinaryScope!, Presentation.Hero!, target, target.CreationIdentity, serial, 0, definition, TumoTargetGeneration(target), target.RefreshCount){RegisteredTarget=EnableRegisteredSkillTargets?CurrentRegisteredReference(target):null};
+        _tumoRoot = root;
         ResetBladeRootImpact();
         _tumoStage = 0; _tumoRequestedAt = _milliseconds(); _tumoError = "";
-        _ = Connection.SendPacketAsync(new(packet.Opcode, packet.Payload), _tumoCancellation.Token);
-        return true; // No predictedMP, stage, animation, damage or learned skill.
+        var write = new MobileSkillWriteObservation(root);
+        _tumoWriteObservation = write;
+        // The observer may run on an I/O thread. It updates only this immutable
+        // cast token's write evidence, never presentation or gameplay state.
+        _ = write.ObserveSendAsync(observer => Connection.SendPacketObservedAsync(
+            new(packet.Opcode, packet.Payload), _tumoCancellation.Token,
+            outcome => observer(outcome == GameConnection.BinaryWriteOutcome.SocketWriteCompleted)));
+        // False is not proof of non-execution. The pending root remains held.
+        return !write.IsUnconfirmedFor(_tumoRoot);
     }
     // Four closed confirmed ordinary roots; none is a selectable K skill.
     // GS1 and GS2 share display11001: only the confirmed real slot chooses a request;
     // all later events and witnesses remain bound to the accepted root DefinitionId.
-    public string BladeRootBasicAttackUnavailableReason(New_OrdinaryObject target) => BasicAttackPreflight(target, out _);
+    public string BladeRootBasicAttackUnavailableReason(New_OrdinaryObject target) => TumoWriteUnconfirmed
+        ? "mobile_tumo_cast_write_unconfirmed" : BasicAttackPreflight(target, out _);
     private string BasicAttackPreflight(New_OrdinaryObject target, out MobileBladeActionDefinition? definition)
     {
         definition = null;
@@ -523,6 +540,7 @@ public sealed partial class MobileBootstrapClient
     }
     private void RetireTumoDemo()
     {
+        _tumoWriteObservation = null; // Detach before cancellation can invoke a late observer.
         RetireChanyuan();
         RetireWuxiang();
         RetireSelfSupport();
