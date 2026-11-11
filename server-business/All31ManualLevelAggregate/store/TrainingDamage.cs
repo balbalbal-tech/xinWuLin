@@ -12,9 +12,9 @@ public sealed partial class FreshCombatQuestStore
  public const string TrainingDamageProfile="NEW-all31-ordinary-instance-damage-fresh-v3";
  public static string TrainingDamagePolicySha256=>NewTrainingDamagePolicy.Sha256;
  public static string TrainingDamageCombatPolicySha256=>NewCombatPolicy.Hash(new{OrdinaryPoseCombatPolicySha256,TrainingDamagePolicySha256,Proof="same-predecessor-root-equipment-v1",Recovery="adjacent-root-exact-delta-v1"});
- private static bool HasTrainingDamageProfile(string profile)=>profile is TrainingDamageProfile or Default1267Profile;
+ private static bool HasTrainingDamageProfile(string profile)=>profile is TrainingDamageProfile or Default1267Profile or OrdinaryGroundProfile;
  public bool IsTrainingDamageProfile=>HasTrainingDamageProfile(marker.Profile);
- private static bool HasTrainingEquipmentProfile(string profile)=>profile is Default1267Profile or TrainingEquipmentProfile or TrainingDamageProfile;
+ private static bool HasTrainingEquipmentProfile(string profile)=>profile is OrdinaryGroundProfile or Default1267Profile or TrainingEquipmentProfile or TrainingDamageProfile;
  public int CurrentTrainingBaseDamage {get{lock(gate){Ready();if(!IsTrainingDamageProfile)throw Conflict("training_damage_profile");return TrainingBaseDamage(current.Equipment,current.Inventory);}}}
  public XinWuLin.All31Combat.InstanceSource.AttackPair CurrentTrainingAttackRange {get{lock(gate){Ready();if(!IsTrainingDamageProfile)throw Conflict("training_damage_profile");_=TrainingBaseDamage(current.Equipment,current.Inventory);return current.Equipment!.Equipped?NewOwnedTrainingWeaponPolicy.Attack(current.Equipment.Instance!):new(25,25);}}}
  public static FreshCombatQuestStore CreateTrainingDamageGeneric(string directory,PinnedPolicy policy,QuestWorldPosition position,All31Registry registry,G.Deployment deployment,OrdinaryGenericFreshCreationPolicy creation,TimeProvider? clock=null)
@@ -64,6 +64,7 @@ public sealed partial class FreshCombatQuestStore
  private static string DamagePreservedHash(Aggregate a)
  {
   var n=JsonNode.Parse(Bytes(a))!.AsObject();foreach(var key in new[]{"storeRevision","mapHashes","killQuest","ordinaryPoses"})n.Remove(key);
+  if(a.Profile==OrdinaryGroundProfile)n.Remove("ground"); // Only schema23; ValidateGroundTransition/History prove exact death/receipt/inventory changes.
   return Codec.Hash(System.Text.Encoding.UTF8.GetBytes(n.ToJsonString()));
  }
  // One ordered fold, never HP division. Every changed map is validated against its immediate predecessor.
