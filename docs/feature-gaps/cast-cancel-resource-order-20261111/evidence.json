@@ -1,0 +1,804 @@
+{
+  "scope": "Static cast cancellation, target invalidation, lifecycle, resource and cooldown comparison.",
+  "main": "1a1a5d288a5a1f890e02173223e33e868efef794",
+  "original_client": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "gs_provenance_limit": "Archived disassembly and SOURCE_PINS re-read at the fixed main commit; displayed contiguous machine-code bytes were hashed in memory. No fresh original ELF retrieval, original execution or new FDE extraction.",
+  "records": [
+    {
+      "id": "O-SEND",
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "GameSession.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs",
+      "git_blob": "25533ad17e459838ba20ece0c2b764f9ce6fb3c1",
+      "source_level": "original-client-source",
+      "full_source_byte_identity": {
+        "bytes": 56694,
+        "sha256": "80f177109b33d109d0f5612ae21b22cd71a6fc1098a1e940906fd51a10ae30b8",
+        "git_blob_sha1": "25533ad17e459838ba20ece0c2b764f9ce6fb3c1"
+      },
+      "full_source_git_blob_verified": true,
+      "excerpt_line_endings": "Normalized to LF; full source identity above preserves retrieved original line endings.",
+      "excerpts": [
+        {
+          "start_line": 574,
+          "end_line": 595,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L574-L595",
+          "text": "\tpublic void SendSpellCast(int spellID, uint spellSN = 0u, ObjGUID targetGuid = default(ObjGUID), Vector3 tgtEffPos = default(Vector3))\n\t{\n\t\t//IL_002b: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_004d: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0062: Unknown result type (might be due to invalid IL or missing references)\n\t\tMoveProver.Instance.FlushAllPathFrags();\n\t\tNetPacket netPacket = NetPacket.New(187);\n\t\tnetPacket.Write(spellID);\n\t\tnetPacket.Write(spellSN);\n\t\tnetPacket.Write(targetGuid);\n\t\tnetPacket.Write(tgtEffPos);\n\t\tnetPacket.Write(MoveProver.Instance.SpeedSyncInst);\n\t\tnetPacket.Write(Hero.Instance.Controller.PositionReal);\n\t\tnetPacket.Write(Hero.Instance.Controller.DirectionReal);\n\t\tSendAndDropNetPacket(netPacket);\n\t}\n\n\tpublic void SendSpellInterrupt(ulong spellInstGuid)\n\t{\n\t\tNetPacket netPacket = NetPacket.New(189);\n\t\tnetPacket.Write(spellInstGuid);\n\t\tSendAndDropNetPacket(netPacket);\n",
+          "text_sha256": "527ae411ee564c15e24a3be6a7c891266eda69d2a06c487eb79562106c5f2822"
+        }
+      ]
+    },
+    {
+      "id": "O-HERO-CAST",
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "HeroController.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/HeroController.cs",
+      "git_blob": "1ac3955964aba00a5c891c2774fd2f17d1437737",
+      "source_level": "original-client-source",
+      "full_source_byte_identity": {
+        "bytes": 20999,
+        "sha256": "2c91ff34f87dab65740f6f9bbe46a4dafd2a84ede5402f355c431c0020407fb5",
+        "git_blob_sha1": "1ac3955964aba00a5c891c2774fd2f17d1437737"
+      },
+      "full_source_git_blob_verified": true,
+      "excerpt_line_endings": "Normalized to LF; full source identity above preserves retrieved original line endings.",
+      "excerpts": [
+        {
+          "start_line": 350,
+          "end_line": 440,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/HeroController.cs#L350-L440",
+          "text": "\tpublic uint CastSpell(SpellPrototype pSpellProto, int spellIdx = -1, LocatableController pTargetControler = null, Vector3? tgtEffPos = null)\n\t{\n\t\t//IL_0050: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0056: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_005b: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0060: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_006d: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_00e9: Unknown result type (might be due to invalid IL or missing references)\n\t\tif (spellIdx == -1)\n\t\t{\n\t\t\tspellIdx = (int)(0 - pSpellProto.siInfo.spellID);\n\t\t}\n\t\tif (Hero.Instance.IsDead())\n\t\t{\n\t\t\treturn 0u;\n\t\t}\n\t\tif (pTargetControler != null)\n\t\t{\n\t\t\tUnit unit = pTargetControler.GetLocatable<Unit>();\n\t\t\tif (unit != null && unit.IsDead() && !pSpellProto.siInfo.spellFlags.isTargetDeadable)\n\t\t\t{\n\t\t\t\treturn 0u;\n\t\t\t}\n\t\t\tVector3 v = pTargetControler.PositionReal - base.PositionReal;\n\t\t\tif (vector3f.Has2DAngle(in v))\n\t\t\t{\n\t\t\t\tbase.DirectionReal = ((Vector3)(ref v)).normalized;\n\t\t\t}\n\t\t}\n\t\tif (Hero.Instance.Controller.IsCastingSpell() && !AutoState.Instance.IsspecialID(pSpellProto))\n\t\t{\n\t\t\treturn 0u;\n\t\t}\n\t\tuint num = ++m_SpellSNSeed;\n\t\tif (pSpellProto.siInfo.spellFlags.isExclusive)\n\t\t{\n\t\t\tSpellCasting.Instance.SetFgSpellSN(num);\n\t\t}\n\t\tGameSession.Instance.SendSpellCast(spellIdx, num, (pTargetControler != null) ? pTargetControler.Guid : default(ObjGUID), Vector3_INVALID);\n\t\treturn num;\n\t}\n\n\tpublic void CastSpell(uint spellID, LocatableController pTargetControler = null, Vector3? tgtEffPos = null)\n\t{\n\t\tSpellPrototype spellPrototype = SpellMgr.Instance.GetSpellPrototype(spellID);\n\t\tif (spellPrototype != null)\n\t\t{\n\t\t\tCastSpell(spellPrototype, -1, pTargetControler, tgtEffPos);\n\t\t}\n\t}\n\n\tpublic void AddSpellCastStoped4SpellSN(Action<bool, SpellInterruptBy> actionCastStoped, uint spellSN)\n\t{\n\t\tif (!m_SpellCastStoped.ContainsKey((ulong)(long.MinValue + spellSN)))\n\t\t{\n\t\t\tm_SpellCastStoped.Add((ulong)(long.MinValue + spellSN), actionCastStoped);\n\t\t\treturn;\n\t\t}\n\t\tDictionary<ulong, Action<bool, SpellInterruptBy>> spellCastStoped = m_SpellCastStoped;\n\t\tulong key = (ulong)(long.MinValue + spellSN);\n\t\tspellCastStoped[key] = (Action<bool, SpellInterruptBy>)Delegate.Combine(spellCastStoped[key], actionCastStoped);\n\t}\n\n\tpublic void AddSpellCastStoped4SpellInstGuid(Action<bool, SpellInterruptBy> actionCastStoped, ulong spellInstGuid)\n\t{\n\t\tif (!m_SpellCastStoped.ContainsKey(spellInstGuid))\n\t\t{\n\t\t\tm_SpellCastStoped.Add(spellInstGuid, actionCastStoped);\n\t\t\treturn;\n\t\t}\n\t\tDictionary<ulong, Action<bool, SpellInterruptBy>> spellCastStoped = m_SpellCastStoped;\n\t\tspellCastStoped[spellInstGuid] = (Action<bool, SpellInterruptBy>)Delegate.Combine(spellCastStoped[spellInstGuid], actionCastStoped);\n\t}\n\n\tpublic void OnSpellCastStoped(uint spellSN, ulong spellInstGuid, bool isCanceled, SpellInterruptBy interruptType)\n\t{\n\t\tif (spellSN != 0 && m_SpellCastStoped.ContainsKey((ulong)(long.MinValue + spellSN)))\n\t\t{\n\t\t\tm_SpellCastStoped[(ulong)(long.MinValue + spellSN)](isCanceled, interruptType);\n\t\t\tm_SpellCastStoped.Remove((ulong)(long.MinValue + spellSN));\n\t\t}\n\t\tif (spellInstGuid != 0L && m_SpellCastStoped.ContainsKey(spellInstGuid))\n\t\t{\n\t\t\tm_SpellCastStoped[spellInstGuid](isCanceled, interruptType);\n\t\t\tm_SpellCastStoped.Remove(spellInstGuid);\n\t\t}\n\t}\n\n\tpublic void ClearSpellCastStopeds()\n\t{\n\t\tm_SpellCastStoped.Clear();\n",
+          "text_sha256": "6a8bdea35369bafcc3593162903bca59d15bae29110a40603f53b8632baa1291"
+        },
+        {
+          "start_line": 469,
+          "end_line": 488,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/HeroController.cs#L469-L488",
+          "text": "\tpublic void CastRunStateSpell()\n\t{\n\t\tif (Hero.Instance.RunStateSpellInstGuid != 0)\n\t\t{\n\t\t\tGameSession.Instance.SendSpellInterrupt(Hero.Instance.RunStateSpellInstGuid);\n\t\t}\n\t\telse\n\t\t{\n\t\t\tHero.Instance.Controller.CastSpell(50118u);\n\t\t}\n\t}\n\n\tpublic override bool IsCastingSpell(bool isIncludeChant = true)\n\t{\n\t\tif (SpellCasting.Instance.IsFgSpellCasting())\n\t\t{\n\t\t\treturn true;\n\t\t}\n\t\treturn base.IsCastingSpell(isIncludeChant);\n\t}\n",
+          "text_sha256": "2b81736195ea42f86cdb80b09bb1e05f73648f3e0764f80e6b8f9f038dcc0dc1"
+        }
+      ]
+    },
+    {
+      "id": "O-PACKETS",
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "GameSessionHandler.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs",
+      "git_blob": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0",
+      "source_level": "original-client-source",
+      "full_source_byte_identity": {
+        "bytes": 162975,
+        "sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7",
+        "git_blob_sha1": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0"
+      },
+      "full_source_git_blob_verified": true,
+      "excerpt_line_endings": "Normalized to LF; full source identity above preserves retrieved original line endings.",
+      "excerpts": [
+        {
+          "start_line": 563,
+          "end_line": 592,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L563-L592",
+          "text": "\tprivate SessionHandleStatus HandlePlayerEnterMap(NetPacket pck)\n\t{\n\t\t//IL_0050: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0051: Unknown result type (might be due to invalid IL or missing references)\n\t\tpck.Read(out ObjGUID arg);\n\t\tpck.Read(out InstGUID _);\n\t\tpck.Read(out Vector3 arg3);\n\t\tpck.Read(out Vector3 _);\n\t\tMapState.NewInstance();\n\t\tGameState.Instance.IsInWorld = true;\n\t\tHero.Instance.Guid = arg;\n\t\tHero.Instance.OnNewInstance();\n\t\tCamera2DController.Instance?.PresetHeroPosition(Vector4.op_Implicit(arg3));\n\t\tWaitingHeroMsg.Instance.ExecuteSwitchMapDesignMsg();\n\t\tAudioController.Play(\"ma_si\");\n\t\tGameSettingMgr.Instance.LoadInGame();\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}\n\n\tprivate SessionHandleStatus HandlePlayerLeaveMap(NetPacket pck)\n\t{\n\t\tGameState.Instance.IsInWorld = false;\n\t\tpck.Read(out ObjGUID arg);\n\t\tpck.Read(out InstGUID _);\n\t\tif (arg == ObjGUID.GetGuid4Gs(Hero.Instance.Guid))\n\t\t{\n\t\t\tHero.Instance.CleanMoveStatus();\n\t\t\tHero.Instance.CleanAllSpellBuffs();\n\t\t}\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n",
+          "text_sha256": "1a64aac16e918339f85e62e73c58e06df405920eff33eb3cada493d95cd24a59"
+        },
+        {
+          "start_line": 1090,
+          "end_line": 1124,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L1090-L1124",
+          "text": "\tprivate SessionHandleStatus HandleUnitDead(NetPacket pck)\n\t{\n\t\t//IL_00d6: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0191: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0198: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_019d: Unknown result type (might be due to invalid IL or missing references)\n\t\tObjGUID arg = ObjGUID.ObjGUID_NULL;\n\t\tstring value = string.Empty;\n\t\tpck.Read(out ObjGUID arg2);\n\t\tpck.Read(out string _);\n\t\tif (!pck.IsReadableEmpty())\n\t\t{\n\t\t\tpck.Read(out arg);\n\t\t\tpck.Read(out value);\n\t\t}\n\t\tUnitController controller = AppGame.Instance.GetController<UnitController>(arg2);\n\t\tif (controller == null)\n\t\t{\n\t\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t\t}\n\t\tcontroller.m_HealthComponent.Die(arg);\n\t\tUnit locatable = controller.GetLocatable<Unit>();\n\t\tlocatable.SetIsDead(isDead: true);\n\t\tlocatable.GetPathMoveComponent().StopMove4Control();\n\t\tcontroller.RemoveSpellEffect();\n\t\tHero.Instance.Controller.ShowChoosedEffect(controller, display: false, force: false);\n\t\tMPEventManager.Instance.AddNewEvent(MPETypes.UNIT_DEAD, arg2, arg);\n\t\tif (Hero.Instance.Guid == arg2)\n\t\t{\n\t\t\tHero.Instance.SetS64Value(3u, 0L);\n\t\t\tHero.Instance.Controller.m_MovementComponent.SetMoveDis(Vector3.zero, enterState: false);\n\t\t\tHero.Instance.Controller.m_MovementComponent.StopFindWay();\n\t\t\tHero.Instance.killerName = value;\n\t\t\tAutoState.Instance.StopAutoCombat();\n\t\t}\n",
+          "text_sha256": "b13aecf4affee2c61de769024617bfbbe050e4ad4f3e2aa0891af75f47d52a68"
+        },
+        {
+          "start_line": 3789,
+          "end_line": 3804,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L3789-L3804",
+          "text": "\tprivate SessionHandleStatus HandleSpellCastResp(NetPacket pck)\n\t{\n\t\tpck.Read(out uint value);\n\t\tpck.Read(out ulong value2);\n\t\tpck.Read(out int value3);\n\t\tif (SpellCasting.Instance.getFgSpellSN() == value)\n\t\t{\n\t\t\tSpellCasting.Instance.SetFgSpellSN(0u);\n\t\t\tHero.Instance.SitSpellInstGuid = value2;\n\t\t}\n\t\tif (value3 != 0)\n\t\t{\n\t\t\tGameSession.Instance.ShowErrorCode(value3, pck);\n\t\t\tHero.Instance.Controller.OnSpellCastStoped(value, value2, isCanceled: true, SpellInterruptBy.None);\n\t\t}\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n",
+          "text_sha256": "737482aaf01fc417c4c478d2e0a1bd326c9b3a47a84c7a104d9cc11a925afae5"
+        },
+        {
+          "start_line": 3830,
+          "end_line": 3833,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L3830-L3833",
+          "text": "\tprivate SessionHandleStatus HandleSpellInterruptResp(NetPacket pck)\n\t{\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}\n",
+          "text_sha256": "76e7dfb9f8d5d0e6d13f967772718b9b18191844625749c892a332d857c7687e"
+        },
+        {
+          "start_line": 3928,
+          "end_line": 3972,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L3928-L3972",
+          "text": "\tprivate SessionHandleStatus HandleSpellSyncStop(NetPacket pck)\n\t{\n\t\t//IL_0061: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0062: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_006a: Unknown result type (might be due to invalid IL or missing references)\n\t\tpck.Read(out ObjGUID arg);\n\t\tpck.Read(out Vector3 arg2);\n\t\tpck.Read(out Vector3 arg3);\n\t\tpck.Read(out ulong value);\n\t\tpck.Read(out uint value2);\n\t\tpck.Read(out uint value3);\n\t\tpck.Read(out ObjGUID arg4);\n\t\tpck.Read(out Vector3 arg5);\n\t\tpck.Read(out uint value4);\n\t\tpck.Read(out int value5);\n\t\tpck.Read(out bool value6);\n\t\tpck.Read(out int value7);\n\t\tSpellExhibitionMgr.SpellStop(arg, arg2, arg3, value, value2, value3, arg4, arg5, value4, value5, value6, (SpellInterruptBy)value7);\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}\n\n\tprivate SessionHandleStatus HandleSpellCooldown(NetPacket pck)\n\t{\n\t\tpck.Read(out ObjGUID arg);\n\t\tif (arg == Hero.Instance.Guid)\n\t\t{\n\t\t\tpck.Read(out uint value);\n\t\t\tpck.Read(out uint value2);\n\t\t\tSpellCooldownInfo spellCooldownInfo = default(SpellCooldownInfo);\n\t\t\tspellCooldownInfo.Load(pck);\n\t\t\tCoolDownMgr.Instance.AddCoolDown(value, value2, spellCooldownInfo);\n\t\t}\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}\n\n\tprivate SessionHandleStatus HandleSpellRemoveCooldown(NetPacket pck)\n\t{\n\t\tpck.Read(out ObjGUID arg);\n\t\tif (arg == Hero.Instance.Guid)\n\t\t{\n\t\t\tpck.Read(out uint value);\n\t\t\tpck.Read(out uint value2);\n\t\t\tCoolDownMgr.Instance.RemoveCoolDown(value, value2);\n\t\t}\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n",
+          "text_sha256": "9bb80936362e8d6d5464a4fcd49a51a2e7b0049c9e3c7073e1761a2d34c34897"
+        },
+        {
+          "start_line": 4502,
+          "end_line": 4511,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L4502-L4511",
+          "text": "\t\thandlers_[188] = HandleSpellCastResp;\n\t\thandlers_[190] = HandleSpellInterruptResp;\n\t\thandlers_[192] = HandleSpellSkipChannelResp;\n\t\thandlers_[193] = HandleSpellSyncChant;\n\t\thandlers_[194] = HandleSpellSyncChannel;\n\t\thandlers_[195] = HandleSpellSyncCast;\n\t\thandlers_[196] = HandleSpellSyncCleanup;\n\t\thandlers_[197] = HandleSpellSyncStop;\n\t\thandlers_[198] = HandleSpellCooldown;\n\t\thandlers_[199] = HandleSpellRemoveCooldown;\n",
+          "text_sha256": "becff8c09becafae2d4373f989cc809310be9a6c5902eb6dd7aa20a9d06c041e"
+        }
+      ]
+    },
+    {
+      "id": "O-STOP",
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "SpellExhibitionMgr.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellExhibitionMgr.cs",
+      "git_blob": "1b74cd49f6d628d10b0a4dbb772f0f69b52d6a5c",
+      "source_level": "original-client-source",
+      "full_source_byte_identity": {
+        "bytes": 17319,
+        "sha256": "293b76321e52eb632c287a03f189beb14993333a4e4a65b13cb75bf5eab6355d",
+        "git_blob_sha1": "1b74cd49f6d628d10b0a4dbb772f0f69b52d6a5c"
+      },
+      "full_source_git_blob_verified": true,
+      "excerpt_line_endings": "Normalized to LF; full source identity above preserves retrieved original line endings.",
+      "excerpts": [
+        {
+          "start_line": 111,
+          "end_line": 161,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellExhibitionMgr.cs#L111-L161",
+          "text": "\tpublic static void SpellStop(ObjGUID objGuid, Vector3 pos, Vector3 dir, ulong spellInstGuid, uint spellID, uint spellLevel, ObjGUID targetGuid, Vector3 tgtEffPos, uint spellSN, int spellCastFlags, bool isCanceled, SpellInterruptBy interruptType)\n\t{\n\t\t//IL_00cf: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_00d6: Unknown result type (might be due to invalid IL or missing references)\n\t\tSpellPrototype spellPrototype = SpellMgr.Instance.GetSpellPrototype(spellID);\n\t\tSpellDef.GetSpellLevelPrototype(spellPrototype, spellLevel);\n\t\tUnitController controller = AppGame.Instance.GetController<UnitController>(objGuid);\n\t\tif (spellPrototype == null || controller == null)\n\t\t{\n\t\t\treturn;\n\t\t}\n\t\tUnit locatable = controller.GetLocatable<Unit>();\n\t\tcontroller.OnCastingSpellStageStop(spellID);\n\t\tif (spellID == 50004 && objGuid == Hero.Instance.Guid && AppGame.Instance.IsAutoControl)\n\t\t{\n\t\t\tAutoState.Instance.isCastbarCD = true;\n\t\t\tAutoState.Instance.CDtime = AppTime.Instance.RealServerTime + 4;\n\t\t}\n\t\tif (spellPrototype.siInfo.spellFlags.isExclusive && (spellCastFlags & 0x100) == 0)\n\t\t{\n\t\t\tlocatable.SetIsCastSpell(enable: false, 0u);\n\t\t\tif (objGuid == Hero.Instance.Guid)\n\t\t\t{\n\t\t\t\tSpellCasting.Instance.SyncFgSpellCasting(0uL, null, 0u, SpellStageType.Chant);\n\t\t\t}\n\t\t\telse\n\t\t\t{\n\t\t\t\tcontroller.PositionReal = pos;\n\t\t\t\tcontroller.DirectionReal = dir;\n\t\t\t\tlocatable.GetSmoothMoveComponent().Abort();\n\t\t\t}\n\t\t}\n\t\tif (objGuid == Hero.Instance.Guid)\n\t\t{\n\t\t\tHero.Instance.Controller.OnSpellCastStoped(spellSN, spellInstGuid, isCanceled, interruptType);\n\t\t}\n\t\tif (locatable.IsDead() || AutoState.Instance.IsspecialID(spellPrototype) || !spellPrototype.siInfo.spellFlags.isExclusive || AutoState.Instance.IsSprintSkillID(spellPrototype))\n\t\t{\n\t\t\treturn;\n\t\t}\n\t\tif (spellPrototype.siInfo.spellID == 11363)\n\t\t{\n\t\t\tif (!locatable.HasAuraState(ObjectDef.AURA_STATE.AURA_STATE_SIT_IN_MEDITATION))\n\t\t\t{\n\t\t\t\tcontroller.m_AnimationComponent.EnterState(STATE_ID.Normal_Stand);\n\t\t\t}\n\t\t}\n\t\telse if (!controller.m_AnimationComponent.isPlayBreakspell)\n\t\t{\n\t\t\tcontroller.m_AnimationComponent.EnterState(STATE_ID.Normal_Stand);\n\t\t}\n",
+          "text_sha256": "affc376d95cc469cb3a7fd829e3cc55c63d720c974d6ea75d8f218924e343517"
+        }
+      ]
+    },
+    {
+      "id": "O-FG",
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "SpellCasting.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellCasting.cs",
+      "git_blob": "67c81473b3dd46565c9ee5094e91b4c8560db94c",
+      "source_level": "original-client-source",
+      "full_source_byte_identity": {
+        "bytes": 1165,
+        "sha256": "142ec960499d0c9c758eb40e1cb6f5e63336bf2cf86d27d0d905ed23d14f376a",
+        "git_blob_sha1": "67c81473b3dd46565c9ee5094e91b4c8560db94c"
+      },
+      "full_source_git_blob_verified": true,
+      "excerpt_line_endings": "Normalized to LF; full source identity above preserves retrieved original line endings.",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 58,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellCasting.cs#L1-L58",
+          "text": "public class SpellCasting : ComponentBase\n{\n\tprivate static SpellCasting m_instance;\n\n\tprivate uint m_spellSN;\n\n\tprivate ulong m_spellInstGuid;\n\n\tprivate SpellPrototype m_spellProto;\n\n\tprivate uint m_spellLevel;\n\n\tprivate SpellStageType m_spellStage;\n\n\tpublic static SpellCasting Instance => m_instance ?? (m_instance = MapState.Instance.GetComponent<SpellCasting>());\n\n\tpublic void SetFgSpellSN(uint spellSN)\n\t{\n\t\tm_spellSN = spellSN;\n\t}\n\n\tpublic void SyncFgSpellCasting(ulong spellInstGuid, SpellPrototype pSpellProto, uint spellLevel, SpellStageType stageType)\n\t{\n\t\tm_spellInstGuid = spellInstGuid;\n\t\tm_spellProto = pSpellProto;\n\t\tm_spellLevel = spellLevel;\n\t\tm_spellStage = stageType;\n\t}\n\n\tpublic bool IsFgSpellCasting()\n\t{\n\t\tif (m_spellSN != 0)\n\t\t{\n\t\t\treturn true;\n\t\t}\n\t\tif (m_spellInstGuid != 0L)\n\t\t{\n\t\t\treturn true;\n\t\t}\n\t\treturn false;\n\t}\n\n\tpublic ulong getFgSpellSN()\n\t{\n\t\treturn m_spellSN;\n\t}\n\n\tpublic SpellPrototype getFgSpellProto()\n\t{\n\t\treturn m_spellProto;\n\t}\n\n\tpublic override bool Reset()\n\t{\n\t\tSyncFgSpellCasting(0uL, null, 0u, SpellStageType.Chant);\n\t\tSetFgSpellSN(0u);\n\t\treturn true;\n\t}\n",
+          "text_sha256": "417f697c2c9772e4535290af0df4903fdf95cf45f798699bd7efe7f7b2da723d"
+        }
+      ]
+    },
+    {
+      "id": "O-MAP",
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "MapState.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MapState.cs",
+      "git_blob": "ab714ba9b525f09460a58e8fb24841eb020a9e0f",
+      "source_level": "original-client-source",
+      "full_source_byte_identity": {
+        "bytes": 2026,
+        "sha256": "0def60d1c7cbc9bdde7c41490459525ad1d4bad0817bb0ece84c3b57b9d3a58a",
+        "git_blob_sha1": "ab714ba9b525f09460a58e8fb24841eb020a9e0f"
+      },
+      "full_source_git_blob_verified": true,
+      "excerpt_line_endings": "Normalized to LF; full source identity above preserves retrieved original line endings.",
+      "excerpts": [
+        {
+          "start_line": 15,
+          "end_line": 23,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MapState.cs#L15-L23",
+          "text": "\tpublic static MapState Instance { get; private set; } = new MapState();\n\n\tpublic static void NewInstance()\n\t{\n\t\tMapState instance = Instance;\n\t\tinstance.Reset();\n\t\tInstance = new MapState();\n\t\tInstance.New(instance);\n\t}\n",
+          "text_sha256": "0e52610505678c006b6cfb812737d73e125131b3ccca38c7e1c9eac0678f630f"
+        }
+      ]
+    },
+    {
+      "id": "O-COMPONENT",
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "ComponentFactory.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ComponentFactory.cs",
+      "git_blob": "71b6696568765ff08556bea9bc37540df918182d",
+      "source_level": "original-client-source",
+      "full_source_byte_identity": {
+        "bytes": 1036,
+        "sha256": "d1122a4ab16152352589bb1f8f174e8d4ef6812d7459445b8147e83b64a56ed3",
+        "git_blob_sha1": "71b6696568765ff08556bea9bc37540df918182d"
+      },
+      "full_source_git_blob_verified": true,
+      "excerpt_line_endings": "Normalized to LF; full source identity above preserves retrieved original line endings.",
+      "excerpts": [
+        {
+          "start_line": 10,
+          "end_line": 43,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ComponentFactory.cs#L10-L43",
+          "text": "\tpublic T GetComponent<T>() where T : ComponentBase, new()\n\t{\n\t\tint hashCode = typeof(T).GetHashCode();\n\t\tif (m_allComponents.TryGetValue(hashCode, out var value))\n\t\t{\n\t\t\treturn (T)value;\n\t\t}\n\t\tm_allComponents.Add(hashCode, value = new T());\n\t\treturn (T)value;\n\t}\n\n\tprotected void Reset()\n\t{\n\t\tm_delKeys.Clear();\n\t\tforeach (KeyValuePair<int, ComponentBase> allComponent in m_allComponents)\n\t\t{\n\t\t\tif (!allComponent.Value.Reset())\n\t\t\t{\n\t\t\t\tm_delKeys.Add(allComponent.Key);\n\t\t\t}\n\t\t}\n\t\tint i = 0;\n\t\tfor (int count = m_delKeys.Count; i < count; i++)\n\t\t{\n\t\t\tm_allComponents.Remove(m_delKeys[i]);\n\t\t}\n\t}\n\n\t[Obsolete(\"This method is obsolete.\")]\n\tprotected void New(ComponentFactory other)\n\t{\n\t\tm_delKeys = other.m_delKeys;\n\t\tm_allComponents = other.m_allComponents;\n\t}\n",
+          "text_sha256": "3cfedb7c63ab18e3cbbdff08e5321ff28da47ee0c26428683dfcdf657301b149"
+        }
+      ]
+    },
+    {
+      "id": "O-HERO-RESET-COST",
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "Hero.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Hero.cs",
+      "git_blob": "7ca6c6997b795a30b1afe93e4d0eac9f6233a7a9",
+      "source_level": "original-client-source",
+      "full_source_byte_identity": {
+        "bytes": 22794,
+        "sha256": "0b3cd6f1e3bb732db664125ff1c05156648491742952707179537a78e4a022f7",
+        "git_blob_sha1": "7ca6c6997b795a30b1afe93e4d0eac9f6233a7a9"
+      },
+      "full_source_git_blob_verified": true,
+      "excerpt_line_endings": "Normalized to LF; full source identity above preserves retrieved original line endings.",
+      "excerpts": [
+        {
+          "start_line": 705,
+          "end_line": 715,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Hero.cs#L705-L715",
+          "text": "\tpublic void OnNewInstance()\n\t{\n\t\tCleanMoveStatus();\n\t\tCleanAllSpellBuffs();\n\t\tClearAllSpellModifierInfos();\n\t\tif (Controller != null)\n\t\t{\n\t\t\tController.ClearSpellCastStopeds();\n\t\t\tController.m_MovementComponent.ClearStatus();\n\t\t\tController.m_TouchInput.RefreshLastTouchTime();\n\t\t}\n",
+          "text_sha256": "f0f2ff013319bac1ad551fc7027b04ce8f50cc7c3643a31ac37a5d7d4f6f01fe"
+        },
+        {
+          "start_line": 939,
+          "end_line": 952,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Hero.cs#L939-L952",
+          "text": "\tpublic bool CanCastSpell4HP(SpellPrototype pSpellProto, uint spellLevel)\n\t{\n\t\tSpellModifierInfo spellModifierInfo = GetSpellModifierInfo(pSpellProto.siInfo.spellID);\n\t\tSpellLevelInfo sliInfo = SpellDef.GetSpellLevelPrototype(pSpellProto, spellLevel).sliInfo;\n\t\tfloat num = (float)sliInfo.spellCostHP + (float)base.MaxHP * sliInfo.spellCostHPPct;\n\t\treturn base.HP >= (long)Mathf.Ceil(Mathf.Max(0f, (float)spellModifierInfo.castCostHP + num * (1f + spellModifierInfo.castCostHPPct)));\n\t}\n\n\tpublic bool CanCastSpell4MP(SpellPrototype pSpellProto, uint spellLevel)\n\t{\n\t\tSpellModifierInfo spellModifierInfo = GetSpellModifierInfo(pSpellProto.siInfo.spellID);\n\t\tSpellLevelInfo sliInfo = SpellDef.GetSpellLevelPrototype(pSpellProto, spellLevel).sliInfo;\n\t\tfloat num = (float)sliInfo.spellCostMP + (float)base.MaxMP * sliInfo.spellCostMPPct;\n\t\treturn base.MP >= (long)Mathf.Ceil(Mathf.Max(0f, (float)spellModifierInfo.castCostMP + num * (1f + spellModifierInfo.castCostMPPct)));\n",
+          "text_sha256": "935771044c080b1c3fcc7ef537459cd855b33335582ce9669a478d837607bb43"
+        }
+      ]
+    },
+    {
+      "id": "O-TARGET",
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "AutoState.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/AutoState.cs",
+      "git_blob": "ec8935e54e127ec872a334fb4273accfbe49b29f",
+      "source_level": "original-client-source",
+      "full_source_byte_identity": {
+        "bytes": 41107,
+        "sha256": "5e6aa2cfe3c6307e110c952eef5760feb2ec220b5a071c4468c63e7246689595",
+        "git_blob_sha1": "ec8935e54e127ec872a334fb4273accfbe49b29f"
+      },
+      "full_source_git_blob_verified": true,
+      "excerpt_line_endings": "Normalized to LF; full source identity above preserves retrieved original line endings.",
+      "excerpts": [
+        {
+          "start_line": 490,
+          "end_line": 550,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/AutoState.cs#L490-L550",
+          "text": "\t\tif ((!IsAutoCombat() && !IsAutoCombatForOnce()) || (Hero.Instance.Controller.IsCastingSpell() && autoCombatState != AutoCombatState.SitInMed && !IsspecialID(m_nextSpellProto)) || !Hero.Instance.CanSyncPosition2Server() || Hero.Instance.Controller.IsOutOfControl() || Hero.Instance.HasAuraState(ObjectDef.AURA_STATE.AURA_STATE_CANT_CAST_SPELL) || (Hero.Instance.GetPKMode() == ObjectDef.PK_MODE.PK_MODE_PEACE && !isAttacked && IScanfindStaticObject() && !AppGame.Instance.GetNearestHostileHaveUnitController(FilterOfAutoCombat) && FindAndAutoTriggerStaticObject()) || m_nextSpellProto == null)\n\t\t{\n\t\t\treturn;\n\t\t}\n\t\tif (m_nextSpellProto.siInfo.spellTargetType == 5 || m_nextSpellProto.siInfo.spellTargetType == 6)\n\t\t{\n\t\t\tCastAuraTargetSpell();\n\t\t}\n\t\telse if (!AutoCombat.Instance.mAutoCombat && GameSettingMgr.Instance.mSettingData.tsTgt1 && m_nextSpellProto.siInfo.spellFlags.isTargetNullable)\n\t\t{\n\t\t\tCastNextSpell4AutoCombat(null);\n\t\t}\n\t\telse\n\t\t{\n\t\t\tif (AutoWay.Instance.IsAutoWay() && !m_nextSpellProto.siInfo.spellFlags.isCastMovable)\n\t\t\t{\n\t\t\t\treturn;\n\t\t\t}\n\t\t\tUnitController pTargetObject = AppGame.Instance.GetController<UnitController>(m_autoCombatTargetGuid);\n\t\t\tif (IsAutoWayAvailable4AutoCombat(pTargetObject))\n\t\t\t{\n\t\t\t\treturn;\n\t\t\t}\n\t\t\tif (m_nextSpellProto != null && m_nextSpellProto.siInfo.spellFlags.isTargetDeadable)\n\t\t\t{\n\t\t\t\tif (pTargetObject == null)\n\t\t\t\t{\n\t\t\t\t\tSelectAutoCombatTargetByDead(out pTargetObject);\n\t\t\t\t}\n\t\t\t\telse if (!isZombieSikll(m_nextSpellProto) && !pTargetObject.IsDead())\n\t\t\t\t{\n\t\t\t\t\tSelectAutoCombatTargetByDead(out pTargetObject);\n\t\t\t\t}\n\t\t\t\tif (pTargetObject == null && IsReviveSkill())\n\t\t\t\t{\n\t\t\t\t\treturn;\n\t\t\t\t}\n\t\t\t}\n\t\t\tif (pTargetObject == null || !IsNextSpellTargetAvailable4AutoCombat(pTargetObject))\n\t\t\t{\n\t\t\t\tSelectAutoCombatTarget(out pTargetObject);\n\t\t\t\tif (m_IsStillAttack)\n\t\t\t\t{\n\t\t\t\t\tm_IsStillAttack = false;\n\t\t\t\t\tm_nextSpellProto = null;\n\t\t\t\t\treturn;\n\t\t\t\t}\n\t\t\t}\n\t\t\tif (CanCastNextSpellImmediate4AutoCombat(pTargetObject) || pTargetObject == null)\n\t\t\t{\n\t\t\t\tCastNextSpell4AutoCombat(null);\n\t\t\t\treturn;\n\t\t\t}\n\t\t\tfloat distanceSq = Hero.Instance.Controller.GetDistanceSq((LocatableController)pTargetObject);\n\t\t\tfloat castDistMax = XSpellPrototype.GetCastDistMax(m_nextSpellProto, m_nextSpellLevel);\n\t\t\tcastDistMax = CheckSpellcastDistBySpecial(castDistMax);\n\t\t\tif (distanceSq <= castDistMax * castDistMax)\n\t\t\t{\n\t\t\t\tCastNextSpell4AutoCombat(pTargetObject);\n\t\t\t\treturn;\n\t\t\t}\n",
+          "text_sha256": "94405ea54de5cd99f834efb0d7e771642e5994dc7bdf7003cad5f9613020c675"
+        },
+        {
+          "start_line": 1011,
+          "end_line": 1038,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/AutoState.cs#L1011-L1038",
+          "text": "\tprivate void CastNextSpell4AutoCombat(UnitController pTargetObject)\n\t{\n\t\tif (m_nextSpellProto.siInfo.spellTargetType == 0)\n\t\t{\n\t\t\tpTargetObject = null;\n\t\t}\n\t\tif ((Hero.Instance.Controller.IsCastingSpell() && !IsspecialID(m_nextSpellProto)) || (!Hero.Instance.HasFlag(22u, 8u) && Hero.Instance.HasPvpFlag(ObjectDef.PVP_FLAG.PVP_FLAG_ENABLE_ZONE_SAFE) && !m_nextSpellProto.siInfo.spellFlags.isUseInSafeZone))\n\t\t{\n\t\t\tStopAutoCombat();\n\t\t\treturn;\n\t\t}\n\t\tif (pTargetObject == null && Hero.Instance.Career == PlayerCareer.wuduxiexia)\n\t\t{\n\t\t\tWuDuSkillTips();\n\t\t}\n\t\tif (pTargetObject != null || m_nextSpellProto.siInfo.spellFlags.isTargetNullable || m_nextSpellProto.siInfo.spellTargetType == 0)\n\t\t{\n\t\t\tif (GameState.Instance.MapInfo.type == 9)\n\t\t\t{\n\t\t\t\tHero.Instance.Controller.CastSpell(m_nextSpellProto.siInfo.spellID, pTargetObject);\n\t\t\t}\n\t\t\telse\n\t\t\t{\n\t\t\t\tHero.Instance.Controller.CastSpell(m_nextSpellProto, spellIndex, pTargetObject);\n\t\t\t}\n\t\t}\n\t\tif (pTargetObject == null || !m_IsStillAttack)\n\t\t{\n",
+          "text_sha256": "c1600f1f8d944bb60db347862f624ac4c1a82e3864341eda34898280ef95ab62"
+        },
+        {
+          "start_line": 1107,
+          "end_line": 1123,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/AutoState.cs#L1107-L1123",
+          "text": "\tprivate bool IsNextSpellTargetAvailable4AutoCombat(UnitController pTargetObject)\n\t{\n\t\tif (!Hero.Instance.CanCastSpell4HP(m_nextSpellProto, m_nextSpellLevel) || !Hero.Instance.CanCastSpell4MP(m_nextSpellProto, m_nextSpellLevel))\n\t\t{\n\t\t\treturn false;\n\t\t}\n\t\tif (pTargetObject.IsDead() && !m_nextSpellProto.siInfo.spellFlags.isTargetDeadable)\n\t\t{\n\t\t\treturn false;\n\t\t}\n\t\treturn (SpellTargetType)m_nextSpellProto.siInfo.spellTargetType switch\n\t\t{\n\t\t\tSpellTargetType.Enemy => Hero.Instance.IsHostile(pTargetObject.locatable()), \n\t\t\tSpellTargetType.Friend => Hero.Instance.IsFriend(pTargetObject.locatable()), \n\t\t\tSpellTargetType.TeamMember => Hero.Instance.IsTeamMember(pTargetObject.locatable()), \n\t\t\t_ => true, \n\t\t};\n",
+          "text_sha256": "72af30b72c6401f701cdef7f40f9be181958f9c3434b8fdb566ed08a3c9a1ab1"
+        }
+      ]
+    },
+    {
+      "id": "O-MOVE",
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "PlayerController.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/PlayerController.cs",
+      "git_blob": "30f8eb78144505e3ccb2a467a0fc74167e3a520d",
+      "source_level": "original-client-source",
+      "full_source_byte_identity": {
+        "bytes": 91156,
+        "sha256": "26685fa37f9b5ea1f440471b841c643a0e8e8bd1ecb23853bf2155dc3ae3d2ba",
+        "git_blob_sha1": "30f8eb78144505e3ccb2a467a0fc74167e3a520d"
+      },
+      "full_source_git_blob_verified": true,
+      "excerpt_line_endings": "Normalized to LF; full source identity above preserves retrieved original line endings.",
+      "excerpts": [
+        {
+          "start_line": 1902,
+          "end_line": 1925,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/PlayerController.cs#L1902-L1925",
+          "text": "\t\tif (MyHero.IsOutOfMove() || UIMainLayer.Instance.IsHaveFormCantMove())\n\t\t{\n\t\t\treturn;\n\t\t}\n\t\tif (AutoState.Instance.mIsPressSpell)\n\t\t{\n\t\t\tm_MovementComponent.SetMoveDis(Vector3.zero, enterState: false);\n\t\t\tif (!IsCastingSpell() && !SpellCasting.Instance.IsFgSpellCasting())\n\t\t\t{\n\t\t\t\tAutoState.Instance.mIsPressSpell = false;\n\t\t\t\treturn;\n\t\t\t}\n\t\t\tbool mIsPressSpell = true;\n\t\t\tSpellPrototype fgSpellProto = SpellCasting.Instance.getFgSpellProto();\n\t\t\tif (fgSpellProto != null && (fgSpellProto.siInfo.spellFlags.isCastMovable || fgSpellProto.siInfo.spellFlags.isCanCancel))\n\t\t\t{\n\t\t\t\tmIsPressSpell = false;\n\t\t\t}\n\t\t\tuint nSpellId = GetLocatable<Unit>().m_nSpellId;\n\t\t\tif (nSpellId != 0 && SpellMgr.Instance.GetSpellPrototype(nSpellId, out var _) && (fgSpellProto.siInfo.spellFlags.isCastMovable || fgSpellProto.siInfo.spellFlags.isCanCancel))\n\t\t\t{\n\t\t\t\tmIsPressSpell = false;\n\t\t\t}\n\t\t\tAutoState.Instance.mIsPressSpell = mIsPressSpell;\n",
+          "text_sha256": "507be697393e0a4bed2f4fc11c35a2f0eb2f35dd5da6f4a7d00ecbec33babe7c"
+        },
+        {
+          "start_line": 1968,
+          "end_line": 1987,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/PlayerController.cs#L1968-L1987",
+          "text": "\t\t\tif (IsCastingSpell() || SpellCasting.Instance.IsFgSpellCasting())\n\t\t\t{\n\t\t\t\tSpellPrototype fgSpellProto2 = SpellCasting.Instance.getFgSpellProto();\n\t\t\t\tif (fgSpellProto2 != null && (fgSpellProto2.siInfo.spellFlags.isCastMovable || fgSpellProto2.siInfo.spellFlags.isCanCancel))\n\t\t\t\t{\n\t\t\t\t\tRealMouseMove(enterState: false);\n\t\t\t\t\treturn;\n\t\t\t\t}\n\t\t\t\tuint nSpellId2 = GetLocatable<Unit>().m_nSpellId;\n\t\t\t\tif (nSpellId2 != 0 && SpellMgr.Instance.GetSpellPrototype(nSpellId2, out var _) && (fgSpellProto2.siInfo.spellFlags.isCastMovable || fgSpellProto2.siInfo.spellFlags.isCanCancel))\n\t\t\t\t{\n\t\t\t\t\tRealMouseMove(enterState: false);\n\t\t\t\t}\n\t\t\t}\n\t\t\telse\n\t\t\t{\n\t\t\t\tMyHero.SetIsCastSpell(enable: false, 0u);\n\t\t\t\tRealMouseMove(enterState: true);\n\t\t\t}\n\t\t}\n",
+          "text_sha256": "070a8eb6b72dd53a11b015481e12cdfeae9975f63a6a2d5e48740150911cbc4a"
+        },
+        {
+          "start_line": 2461,
+          "end_line": 2463,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/PlayerController.cs#L2461-L2463",
+          "text": "\tpublic void CastSpellByPress(uint spellId, Vector3 pos)\n\t{\n\t}\n",
+          "text_sha256": "5c57fcb7373dc0a9c51eec3062bc99600eec6631e4dc4ef1d0c63ca97754df0f"
+        }
+      ]
+    },
+    {
+      "id": "O-COOLDOWN",
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "CoolDownMgr.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CoolDownMgr.cs",
+      "git_blob": "7c0801705a24437584d4535ed8aceac25bb2b277",
+      "source_level": "original-client-source",
+      "full_source_byte_identity": {
+        "bytes": 6349,
+        "sha256": "898ddf49c95281d6112bb96964960e574a1da1d27baaaba91cb17a430514147d",
+        "git_blob_sha1": "7c0801705a24437584d4535ed8aceac25bb2b277"
+      },
+      "full_source_git_blob_verified": true,
+      "excerpt_line_endings": "Normalized to LF; full source identity above preserves retrieved original line endings.",
+      "excerpts": [
+        {
+          "start_line": 80,
+          "end_line": 130,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CoolDownMgr.cs#L80-L130",
+          "text": "\tpublic void AddCoolDown(uint Type, uint Key, SpellCooldownInfo spellCooldownInfo)\n\t{\n\t\tm_cooldownMap[Type][Key] = spellCooldownInfo;\n\t}\n\n\tpublic void RemoveCoolDown(uint Type, uint Key)\n\t{\n\t\tm_cooldownMap[Type].Remove(Key);\n\t}\n\n\tpublic bool GetCoolDown(uint Type, uint Key, out SpellCooldownInfo pCoolDown)\n\t{\n\t\tif (!m_cooldownMap[Type].TryGetValue(Key, out pCoolDown))\n\t\t{\n\t\t\treturn false;\n\t\t}\n\t\tpCoolDown.Flush();\n\t\tif (pCoolDown.GetRemainder() == 0 && pCoolDown.MoreCount == 0f)\n\t\t{\n\t\t\tm_cooldownMap[Type].Remove(Key);\n\t\t\treturn false;\n\t\t}\n\t\treturn true;\n\t}\n\n\tpublic void RemoveSpellCoolDown(uint nId)\n\t{\n\t\tif (m_mapSpell.ContainsKey(nId))\n\t\t{\n\t\t\tm_mapSpell[nId].m_nDeltaTime = m_mapSpell[nId].m_nTime;\n\t\t}\n\t}\n\n\tpublic bool GetCoolDownSpell(uint spellID, out SpellCooldownInfo pCoolDown)\n\t{\n\t\treturn GetCoolDown(0u, spellID, out pCoolDown);\n\t}\n\n\tpublic void AddCoolDownFast(uint spellID, ushort count)\n\t{\n\t}\n\n\tpublic void ClearAllCoolDown()\n\t{\n\t\tm_pGlobalCoolDown = null;\n\t\tCLEAR_COOL_DOWN_MAP(m_mapSpell);\n\t\tCLEAR_COOL_DOWN_MAP(m_mapItem);\n\t\tCLEAR_COOL_DOWN_MAP(m_mapSpellCategory);\n\t\tCLEAR_COOL_DOWN_MAP(m_mapItemCategory);\n\t\tCLEAR_COOL_DOWN_MAP(m_mapFinished);\n\t}\n",
+          "text_sha256": "6553f6cb0e1357a78ef7ba0984b5144b089203e830a31172d8e801e74844d704"
+        }
+      ]
+    },
+    {
+      "id": "G-COST",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/feature-gaps/skill-frame-periodic-gate-20261108/69ea1c.asm",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/skill-frame-periodic-gate-20261108/69ea1c.asm",
+      "git_blob": "8d6badb1bae60b86de670863fa56a89a1cc38a5d",
+      "source_level": "archived-original-gs-disassembly-or-pin",
+      "full_source_byte_identity": {
+        "bytes": 69387,
+        "sha256": "f0fd183a86c147f39c2fe00eb67991f44e1ecaa0a1fb0883b1038463c64ebb67",
+        "git_blob_sha1": "8d6badb1bae60b86de670863fa56a89a1cc38a5d"
+      },
+      "full_source_git_blob_verified": true,
+      "excerpt_line_endings": "Normalized to LF; full source identity above preserves retrieved original line endings.",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 60,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/skill-frame-periodic-gate-20261108/69ea1c.asm#L1-L60",
+          "text": "  69ea1c:\t55                   \tpush   rbp\n  69ea1d:\t48 89 e5             \tmov    rbp,rsp\n  69ea20:\t53                   \tpush   rbx\n  69ea21:\t48 81 ec 38 01 00 00 \tsub    rsp,0x138\n  69ea28:\t48 89 bd 08 ff ff ff \tmov    QWORD PTR [rbp-0xf8],rdi\n  69ea2f:\t89 b5 04 ff ff ff    \tmov    DWORD PTR [rbp-0xfc],esi\n  69ea35:\t89 95 00 ff ff ff    \tmov    DWORD PTR [rbp-0x100],edx\n  69ea3b:\t89 c8                \tmov    eax,ecx\n  69ea3d:\t44 89 c2             \tmov    edx,r8d\n  69ea40:\t88 85 fc fe ff ff    \tmov    BYTE PTR [rbp-0x104],al\n  69ea46:\t88 95 f8 fe ff ff    \tmov    BYTE PTR [rbp-0x108],dl\n  69ea4c:\t48 8b 05 75 fa 7e 01 \tmov    rax,QWORD PTR [rip+0x17efa75]        # 1e8e4c8\n  69ea53:\t48 8b 80 e8 a9 12 00 \tmov    rax,QWORD PTR [rax+0x12a9e8]\n  69ea5a:\t8b 95 04 ff ff ff    \tmov    edx,DWORD PTR [rbp-0xfc]\n  69ea60:\t89 d6                \tmov    esi,edx\n  69ea62:\t48 89 c7             \tmov    rdi,rax\n  69ea65:\te8 c4 c9 e1 ff       \tcall   4bb42e\n  69ea6a:\t48 89 85 48 ff ff ff \tmov    QWORD PTR [rbp-0xb8],rax\n  69ea71:\t48 83 bd 48 ff ff ff \tcmp    QWORD PTR [rbp-0xb8],0x0\n  69ea78:\t00\n  69ea79:\t75 0a                \tjne    69ea85\n  69ea7b:\tb8 00 00 00 00       \tmov    eax,0x0\n  69ea80:\te9 6c 15 00 00       \tjmp    69fff1\n  69ea85:\t83 bd 00 ff ff ff 00 \tcmp    DWORD PTR [rbp-0x100],0x0\n  69ea8c:\t7e 28                \tjle    69eab6\n  69ea8e:\t48 8b 85 08 ff ff ff \tmov    rax,QWORD PTR [rbp-0xf8]\n  69ea95:\t8b 40 08             \tmov    eax,DWORD PTR [rax+0x8]\n  69ea98:\tba 01 00 00 00       \tmov    edx,0x1\n  69ea9d:\t89 c6                \tmov    esi,eax\n  69ea9f:\t48 8b 05 7a ee 7e 01 \tmov    rax,QWORD PTR [rip+0x17eee7a]        # 1e8d920\n  69eaa6:\t48 89 c7             \tmov    rdi,rax\n  69eaa9:\te8 0a 87 f3 ff       \tcall   5d71b8\n  69eaae:\t3b 85 00 ff ff ff    \tcmp    eax,DWORD PTR [rbp-0x100]\n  69eab4:\t7d 07                \tjge    69eabd\n  69eab6:\tb8 01 00 00 00       \tmov    eax,0x1\n  69eabb:\teb 05                \tjmp    69eac2\n  69eabd:\tb8 00 00 00 00       \tmov    eax,0x0\n  69eac2:\t84 c0                \ttest   al,al\n  69eac4:\t74 0a                \tje     69ead0\n  69eac6:\tb8 00 00 00 00       \tmov    eax,0x0\n  69eacb:\te9 21 15 00 00       \tjmp    69fff1\n  69ead0:\t48 8b 85 48 ff ff ff \tmov    rax,QWORD PTR [rbp-0xb8]\n  69ead7:\t48 89 c7             \tmov    rdi,rax\n  69eada:\te8 b5 10 f6 ff       \tcall   5ffb94\n  69eadf:\t48 89 85 50 ff ff ff \tmov    QWORD PTR [rbp-0xb0],rax\n  69eae6:\tc7 85 5c ff ff ff 01 \tmov    DWORD PTR [rbp-0xa4],0x1\n  69eaed:\t00 00 00\n  69eaf0:\tc7 85 60 ff ff ff 00 \tmov    DWORD PTR [rbp-0xa0],0x0\n  69eaf7:\t00 00 00\n  69eafa:\t48 83 bd 50 ff ff ff \tcmp    QWORD PTR [rbp-0xb0],0x0\n  69eb01:\t00\n  69eb02:\t0f 84 73 03 00 00    \tje     69ee7b\n  69eb08:\tc7 85 64 ff ff ff 00 \tmov    DWORD PTR [rbp-0x9c],0x0\n  69eb0f:\t00 00 00\n  69eb12:\tc7 85 68 ff ff ff 00 \tmov    DWORD PTR [rbp-0x98],0x0\n  69eb19:\t00 00 00\n  69eb1c:\tc7 85 6c ff ff ff 00 \tmov    DWORD PTR [rbp-0x94],0x0\n  69eb23:\t00 00 00\n  69eb26:\t0f b6 85 f8 fe ff ff \tmovzx  eax,BYTE PTR [rbp-0x108]\n  69eb2d:\t83 f0 01             \txor    eax,0x1\n",
+          "text_sha256": "91965802e885c5e6e6bdea90914cc992fecdd287a123ad45bcfc6e7db5ee33cd"
+        },
+        {
+          "start_line": 471,
+          "end_line": 547,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/skill-frame-periodic-gate-20261108/69ea1c.asm#L471-L547",
+          "text": "  69f1db:\t48 8b 85 48 ff ff ff \tmov    rax,QWORD PTR [rbp-0xb8]\n  69f1e2:\t48 05 c0 01 00 00    \tadd    rax,0x1c0\n  69f1e8:\tbe 02 00 00 00       \tmov    esi,0x2\n  69f1ed:\t48 89 c7             \tmov    rdi,rax\n  69f1f0:\te8 45 56 e3 ff       \tcall   4d483a\n  69f1f5:\t3b 85 7c ff ff ff    \tcmp    eax,DWORD PTR [rbp-0x84]\n  69f1fb:\t0f 9c c0             \tsetl   al\n  69f1fe:\t84 c0                \ttest   al,al\n  69f200:\t74 43                \tje     69f245\n  69f202:\t80 bd fc fe ff ff 00 \tcmp    BYTE PTR [rbp-0x104],0x0\n  69f209:\t74 0a                \tje     69f215\n  69f20b:\tb8 00 00 00 00       \tmov    eax,0x0\n  69f210:\te9 dc 0d 00 00       \tjmp    69fff1\n  69f215:\t48 8b 85 48 ff ff ff \tmov    rax,QWORD PTR [rbp-0xb8]\n  69f21c:\t48 05 c0 01 00 00    \tadd    rax,0x1c0\n  69f222:\tb9 00 00 00 00       \tmov    ecx,0x0\n  69f227:\tba 01 00 00 00       \tmov    edx,0x1\n  69f22c:\tbe 02 00 00 00       \tmov    esi,0x2\n  69f231:\t48 89 c7             \tmov    rdi,rax\n  69f234:\te8 a7 b9 f6 ff       \tcall   60abe0\n  69f239:\tc7 85 5c ff ff ff 00 \tmov    DWORD PTR [rbp-0xa4],0x0\n  69f240:\t00 00 00\n  69f243:\teb 37                \tjmp    69f27c\n  69f245:\t0f b6 85 fc fe ff ff \tmovzx  eax,BYTE PTR [rbp-0x104]\n  69f24c:\t83 f0 01             \txor    eax,0x1\n  69f24f:\t84 c0                \ttest   al,al\n  69f251:\t74 29                \tje     69f27c\n  69f253:\t8b 85 7c ff ff ff    \tmov    eax,DWORD PTR [rbp-0x84]\n  69f259:\t89 c2                \tmov    edx,eax\n  69f25b:\tf7 da                \tneg    edx\n  69f25d:\t48 8b 85 48 ff ff ff \tmov    rax,QWORD PTR [rbp-0xb8]\n  69f264:\t48 05 c0 01 00 00    \tadd    rax,0x1c0\n  69f26a:\tb9 01 00 00 00       \tmov    ecx,0x1\n  69f26f:\tbe 02 00 00 00       \tmov    esi,0x2\n  69f274:\t48 89 c7             \tmov    rdi,rax\n  69f277:\te8 64 b9 f6 ff       \tcall   60abe0\n  69f27c:\t48 83 bd 50 ff ff ff \tcmp    QWORD PTR [rbp-0xb0],0x0\n  69f283:\t00\n  69f284:\t0f 84 ae 00 00 00    \tje     69f338\n  69f28a:\t83 bd 60 ff ff ff 00 \tcmp    DWORD PTR [rbp-0xa0],0x0\n  69f291:\t0f 8e a1 00 00 00    \tjle    69f338\n  69f297:\t48 8b 85 48 ff ff ff \tmov    rax,QWORD PTR [rbp-0xb8]\n  69f29e:\t48 05 c0 01 00 00    \tadd    rax,0x1c0\n  69f2a4:\tbe 0f 00 00 00       \tmov    esi,0xf\n  69f2a9:\t48 89 c7             \tmov    rdi,rax\n  69f2ac:\te8 89 55 e3 ff       \tcall   4d483a\n  69f2b1:\t3b 85 60 ff ff ff    \tcmp    eax,DWORD PTR [rbp-0xa0]\n  69f2b7:\t0f 9c c0             \tsetl   al\n  69f2ba:\t84 c0                \ttest   al,al\n  69f2bc:\t74 43                \tje     69f301\n  69f2be:\t80 bd fc fe ff ff 00 \tcmp    BYTE PTR [rbp-0x104],0x0\n  69f2c5:\t74 0a                \tje     69f2d1\n  69f2c7:\tb8 00 00 00 00       \tmov    eax,0x0\n  69f2cc:\te9 20 0d 00 00       \tjmp    69fff1\n  69f2d1:\t48 8b 85 48 ff ff ff \tmov    rax,QWORD PTR [rbp-0xb8]\n  69f2d8:\t48 05 c0 01 00 00    \tadd    rax,0x1c0\n  69f2de:\tb9 00 00 00 00       \tmov    ecx,0x0\n  69f2e3:\tba 00 00 00 00       \tmov    edx,0x0\n  69f2e8:\tbe 0f 00 00 00       \tmov    esi,0xf\n  69f2ed:\t48 89 c7             \tmov    rdi,rax\n  69f2f0:\te8 eb b8 f6 ff       \tcall   60abe0\n  69f2f5:\tc7 85 5c ff ff ff 00 \tmov    DWORD PTR [rbp-0xa4],0x0\n  69f2fc:\t00 00 00\n  69f2ff:\teb 37                \tjmp    69f338\n  69f301:\t0f b6 85 fc fe ff ff \tmovzx  eax,BYTE PTR [rbp-0x104]\n  69f308:\t83 f0 01             \txor    eax,0x1\n  69f30b:\t84 c0                \ttest   al,al\n  69f30d:\t74 29                \tje     69f338\n  69f30f:\t8b 85 60 ff ff ff    \tmov    eax,DWORD PTR [rbp-0xa0]\n  69f315:\t89 c2                \tmov    edx,eax\n  69f317:\tf7 da                \tneg    edx\n  69f319:\t48 8b 85 48 ff ff ff \tmov    rax,QWORD PTR [rbp-0xb8]\n  69f320:\t48 05 c0 01 00 00    \tadd    rax,0x1c0\n  69f326:\tb9 01 00 00 00       \tmov    ecx,0x1\n  69f32b:\tbe 0f 00 00 00       \tmov    esi,0xf\n  69f330:\t48 89 c7             \tmov    rdi,rax\n  69f333:\te8 a8 b8 f6 ff       \tcall   60abe0\n",
+          "text_sha256": "83e977337ebbc209763b39ebb6e890674e09ebbacd48a3bcbc5382c078b3d550"
+        },
+        {
+          "start_line": 548,
+          "end_line": 555,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/skill-frame-periodic-gate-20261108/69ea1c.asm#L548-L555",
+          "text": "  69f338:\t48 83 bd 50 ff ff ff \tcmp    QWORD PTR [rbp-0xb0],0x0\n  69f33f:\t00\n  69f340:\t0f 84 1f 02 00 00    \tje     69f565\n  69f346:\tc7 45 94 00 00 00 00 \tmov    DWORD PTR [rbp-0x6c],0x0\n  69f34d:\t0f b6 85 f8 fe ff ff \tmovzx  eax,BYTE PTR [rbp-0x108]\n  69f354:\t83 f0 01             \txor    eax,0x1\n  69f357:\t84 c0                \ttest   al,al\n  69f359:\t0f 84 c6 00 00 00    \tje     69f425\n",
+          "text_sha256": "ce15d44ef3e5f097ea25ee059d081ce8b9f3da8b017a6580418e706fb3ebf5cc"
+        },
+        {
+          "start_line": 959,
+          "end_line": 982,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/skill-frame-periodic-gate-20261108/69ea1c.asm#L959-L982",
+          "text": "  69fa07:\t48 8d 04 03          \tlea    rax,[rbx+rax*1]\n  69fa0b:\t48 05 30 01 00 00    \tadd    rax,0x130\n  69fa11:\t8b 40 08             \tmov    eax,DWORD PTR [rax+0x8]\n  69fa14:\t39 c1                \tcmp    ecx,eax\n  69fa16:\t0f 9c c0             \tsetl   al\n  69fa19:\t84 c0                \ttest   al,al\n  69fa1b:\t74 0a                \tje     69fa27\n  69fa1d:\tb8 00 00 00 00       \tmov    eax,0x0\n  69fa22:\te9 ca 05 00 00       \tjmp    69fff1\n  69fa27:\t48 83 bd 50 ff ff ff \tcmp    QWORD PTR [rbp-0xb0],0x0\n  69fa2e:\t00\n  69fa2f:\t0f 84 b6 05 00 00    \tje     69ffeb\n  69fa35:\t0f b6 85 f8 fe ff ff \tmovzx  eax,BYTE PTR [rbp-0x108]\n  69fa3c:\t83 f0 01             \txor    eax,0x1\n  69fa3f:\t84 c0                \ttest   al,al\n  69fa41:\t0f 84 b2 01 00 00    \tje     69fbf9\n  69fa47:\tc7 45 b0 2b 00 00 00 \tmov    DWORD PTR [rbp-0x50],0x2b\n  69fa4e:\tc7 45 b4 30 00 00 00 \tmov    DWORD PTR [rbp-0x4c],0x30\n  69fa55:\te9 7f 01 00 00       \tjmp    69fbd9\n  69fa5a:\t8b 85 00 ff ff ff    \tmov    eax,DWORD PTR [rbp-0x100]\n  69fa60:\t8b 55 b0             \tmov    edx,DWORD PTR [rbp-0x50]\n  69fa63:\t48 8b 8d 08 ff ff ff \tmov    rcx,QWORD PTR [rbp-0xf8]\n  69fa6a:\t48 63 da             \tmovsxd rbx,edx\n  69fa6d:\t48 63 d0             \tmovsxd rdx,eax\n",
+          "text_sha256": "00cb5d508c43b97a1c0382f8cdb77811c716155ee6ae25ee38657873e9bb6983"
+        },
+        {
+          "start_line": 1076,
+          "end_line": 1090,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/skill-frame-periodic-gate-20261108/69ea1c.asm#L1076-L1090",
+          "text": "  69fbdf:\t83 7d b4 34          \tcmp    DWORD PTR [rbp-0x4c],0x34\n  69fbe3:\t7f 07                \tjg     69fbec\n  69fbe5:\tb8 01 00 00 00       \tmov    eax,0x1\n  69fbea:\teb 05                \tjmp    69fbf1\n  69fbec:\tb8 00 00 00 00       \tmov    eax,0x0\n  69fbf1:\t84 c0                \ttest   al,al\n  69fbf3:\t0f 85 61 fe ff ff    \tjne    69fa5a\n  69fbf9:\t0f b6 85 f8 fe ff ff \tmovzx  eax,BYTE PTR [rbp-0x108]\n  69fc00:\t83 f0 01             \txor    eax,0x1\n  69fc03:\t84 c0                \ttest   al,al\n  69fc05:\t0f 84 e0 03 00 00    \tje     69ffeb\n  69fc0b:\tc7 45 b0 35 00 00 00 \tmov    DWORD PTR [rbp-0x50],0x35\n  69fc12:\tc7 45 b4 3a 00 00 00 \tmov    DWORD PTR [rbp-0x4c],0x3a\n  69fc19:\te9 ad 03 00 00       \tjmp    69ffcb\n  69fc1e:\t8b 85 00 ff ff ff    \tmov    eax,DWORD PTR [rbp-0x100]\n",
+          "text_sha256": "15c04bfd0ab508a1b4b1e336a2c4b7fa622d54e70e6f292c6c7443d470fc91ec"
+        },
+        {
+          "start_line": 1324,
+          "end_line": 1328,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/skill-frame-periodic-gate-20261108/69ea1c.asm#L1324-L1328",
+          "text": "  69ffeb:\t8b 85 5c ff ff ff    \tmov    eax,DWORD PTR [rbp-0xa4]\n  69fff1:\t48 81 c4 38 01 00 00 \tadd    rsp,0x138\n  69fff8:\t5b                   \tpop    rbx\n  69fff9:\tc9                   \tleave\n  69fffa:\tc3                   \tret\n",
+          "text_sha256": "275341b40b1a6eef7e607bc59b731dbfabf786c0211beaaed22f00e3898b0288"
+        }
+      ]
+    },
+    {
+      "id": "G-PERIODIC",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/feature-gaps/blue-boss-cast-state7-20261108/69c818.asm",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/blue-boss-cast-state7-20261108/69c818.asm",
+      "git_blob": "63adbf4e6bc59ae2579f1d56dd208e4e7bc0d9aa",
+      "source_level": "archived-original-gs-disassembly-or-pin",
+      "full_source_byte_identity": {
+        "bytes": 69398,
+        "sha256": "3e7d129dbb84c02bf658dd00e2f1cccaa3ed239a2f2993f4f3b8e0b9dbf1312b",
+        "git_blob_sha1": "63adbf4e6bc59ae2579f1d56dd208e4e7bc0d9aa"
+      },
+      "full_source_git_blob_verified": true,
+      "excerpt_line_endings": "Normalized to LF; full source identity above preserves retrieved original line endings.",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 119,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/blue-boss-cast-state7-20261108/69c818.asm#L1-L119",
+          "text": "  69c818:\t55                   \tpush   rbp\n  69c819:\t48 89 e5             \tmov    rbp,rsp\n  69c81c:\t53                   \tpush   rbx\n  69c81d:\t48 81 ec 28 01 00 00 \tsub    rsp,0x128\n  69c824:\t48 89 bd 08 ff ff ff \tmov    QWORD PTR [rbp-0xf8],rdi\n  69c82b:\t89 b5 04 ff ff ff    \tmov    DWORD PTR [rbp-0xfc],esi\n  69c831:\t89 95 00 ff ff ff    \tmov    DWORD PTR [rbp-0x100],edx\n  69c837:\t89 8d fc fe ff ff    \tmov    DWORD PTR [rbp-0x104],ecx\n  69c83d:\t44 89 85 f8 fe ff ff \tmov    DWORD PTR [rbp-0x108],r8d\n  69c844:\t44 89 8d f4 fe ff ff \tmov    DWORD PTR [rbp-0x10c],r9d\n  69c84b:\t48 8b 05 76 1c 7f 01 \tmov    rax,QWORD PTR [rip+0x17f1c76]        # 1e8e4c8\n  69c852:\t48 8b 80 e8 a9 12 00 \tmov    rax,QWORD PTR [rax+0x12a9e8]\n  69c859:\t8b 95 04 ff ff ff    \tmov    edx,DWORD PTR [rbp-0xfc]\n  69c85f:\t89 d6                \tmov    esi,edx\n  69c861:\t48 89 c7             \tmov    rdi,rax\n  69c864:\te8 c5 eb e1 ff       \tcall   4bb42e\n  69c869:\t48 89 85 50 ff ff ff \tmov    QWORD PTR [rbp-0xb0],rax\n  69c870:\t48 83 bd 50 ff ff ff \tcmp    QWORD PTR [rbp-0xb0],0x0\n  69c877:\t00\n  69c878:\t0f 84 5f 13 00 00    \tje     69dbdd\n  69c87e:\t83 bd 00 ff ff ff 00 \tcmp    DWORD PTR [rbp-0x100],0x0\n  69c885:\t7e 28                \tjle    69c8af\n  69c887:\t48 8b 85 08 ff ff ff \tmov    rax,QWORD PTR [rbp-0xf8]\n  69c88e:\t8b 40 08             \tmov    eax,DWORD PTR [rax+0x8]\n  69c891:\tba 01 00 00 00       \tmov    edx,0x1\n  69c896:\t89 c6                \tmov    esi,eax\n  69c898:\t48 8b 05 81 10 7f 01 \tmov    rax,QWORD PTR [rip+0x17f1081]        # 1e8d920\n  69c89f:\t48 89 c7             \tmov    rdi,rax\n  69c8a2:\te8 11 a9 f3 ff       \tcall   5d71b8\n  69c8a7:\t3b 85 00 ff ff ff    \tcmp    eax,DWORD PTR [rbp-0x100]\n  69c8ad:\t7d 07                \tjge    69c8b6\n  69c8af:\tb8 01 00 00 00       \tmov    eax,0x1\n  69c8b4:\teb 05                \tjmp    69c8bb\n  69c8b6:\tb8 00 00 00 00       \tmov    eax,0x0\n  69c8bb:\t84 c0                \ttest   al,al\n  69c8bd:\t0f 85 1d 13 00 00    \tjne    69dbe0\n  69c8c3:\t48 8b 85 50 ff ff ff \tmov    rax,QWORD PTR [rbp-0xb0]\n  69c8ca:\t48 89 c7             \tmov    rdi,rax\n  69c8cd:\te8 c2 32 f6 ff       \tcall   5ffb94\n  69c8d2:\t48 89 85 58 ff ff ff \tmov    QWORD PTR [rbp-0xa8],rax\n  69c8d9:\t8b 8d f4 fe ff ff    \tmov    ecx,DWORD PTR [rbp-0x10c]\n  69c8df:\tba 39 8e e3 38       \tmov    edx,0x38e38e39\n  69c8e4:\t89 c8                \tmov    eax,ecx\n  69c8e6:\tf7 ea                \timul   edx\n  69c8e8:\tc1 fa 02             \tsar    edx,0x2\n  69c8eb:\t89 c8                \tmov    eax,ecx\n  69c8ed:\tc1 f8 1f             \tsar    eax,0x1f\n  69c8f0:\t29 c2                \tsub    edx,eax\n  69c8f2:\t89 d0                \tmov    eax,edx\n  69c8f4:\tc1 e0 03             \tshl    eax,0x3\n  69c8f7:\t01 d0                \tadd    eax,edx\n  69c8f9:\t01 c0                \tadd    eax,eax\n  69c8fb:\t89 ca                \tmov    edx,ecx\n  69c8fd:\t29 c2                \tsub    edx,eax\n  69c8ff:\t85 d2                \ttest   edx,edx\n  69c901:\t0f 85 05 01 00 00    \tjne    69ca0c\n  69c907:\t48 c7 85 70 ff ff ff \tmov    QWORD PTR [rbp-0x90],0x0\n  69c90e:\t00 00 00 00\n  69c912:\t48 8b 85 50 ff ff ff \tmov    rax,QWORD PTR [rbp-0xb0]\n  69c919:\t48 89 c7             \tmov    rdi,rax\n  69c91c:\te8 a7 4c 01 00       \tcall   6b15c8\n  69c921:\t89 85 78 ff ff ff    \tmov    DWORD PTR [rbp-0x88],eax\n  69c927:\t48 8b 85 50 ff ff ff \tmov    rax,QWORD PTR [rbp-0xb0]\n  69c92e:\t48 89 c7             \tmov    rdi,rax\n  69c931:\te8 a8 4c 01 00       \tcall   6b15de\n  69c936:\t89 85 7c ff ff ff    \tmov    DWORD PTR [rbp-0x84],eax\n  69c93c:\t83 bd 78 ff ff ff 00 \tcmp    DWORD PTR [rbp-0x88],0x0\n  69c943:\t7e 2f                \tjle    69c974\n  69c945:\t8b 95 7c ff ff ff    \tmov    edx,DWORD PTR [rbp-0x84]\n  69c94b:\t8b 85 78 ff ff ff    \tmov    eax,DWORD PTR [rbp-0x88]\n  69c951:\t41 b8 ff ff ff ff    \tmov    r8d,0xffffffff\n  69c957:\tb9 00 00 00 00       \tmov    ecx,0x0\n  69c95c:\t89 c6                \tmov    esi,eax\n  69c95e:\t48 8b 05 bb 0f 7f 01 \tmov    rax,QWORD PTR [rip+0x17f0fbb]        # 1e8d920\n  69c965:\t48 89 c7             \tmov    rdi,rax\n  69c968:\te8 d3 37 02 00       \tcall   6c0140\n  69c96d:\t48 89 85 70 ff ff ff \tmov    QWORD PTR [rbp-0x90],rax\n  69c974:\t48 8b 85 08 ff ff ff \tmov    rax,QWORD PTR [rbp-0xf8]\n  69c97b:\t48 89 45 80          \tmov    QWORD PTR [rbp-0x80],rax\n  69c97f:\t8b 85 00 ff ff ff    \tmov    eax,DWORD PTR [rbp-0x100]\n  69c985:\t89 45 8c             \tmov    DWORD PTR [rbp-0x74],eax\n  69c988:\t48 83 bd 70 ff ff ff \tcmp    QWORD PTR [rbp-0x90],0x0\n  69c98f:\t00\n  69c990:\t74 14                \tje     69c9a6\n  69c992:\t48 8b 85 70 ff ff ff \tmov    rax,QWORD PTR [rbp-0x90]\n  69c999:\t48 89 45 80          \tmov    QWORD PTR [rbp-0x80],rax\n  69c99d:\t8b 85 7c ff ff ff    \tmov    eax,DWORD PTR [rbp-0x84]\n  69c9a3:\t89 45 8c             \tmov    DWORD PTR [rbp-0x74],eax\n  69c9a6:\t8b 55 8c             \tmov    edx,DWORD PTR [rbp-0x74]\n  69c9a9:\t8b 9d 04 ff ff ff    \tmov    ebx,DWORD PTR [rbp-0xfc]\n  69c9af:\t48 8b 45 80          \tmov    rax,QWORD PTR [rbp-0x80]\n  69c9b3:\t41 b8 01 00 00 00    \tmov    r8d,0x1\n  69c9b9:\tb9 00 00 00 00       \tmov    ecx,0x0\n  69c9be:\t89 de                \tmov    esi,ebx\n  69c9c0:\t48 89 c7             \tmov    rdi,rax\n  69c9c3:\te8 54 20 00 00       \tcall   69ea1c\n  69c9c8:\t85 c0                \ttest   eax,eax\n  69c9ca:\t0f 94 c0             \tsete   al\n  69c9cd:\t84 c0                \ttest   al,al\n  69c9cf:\t74 3b                \tje     69ca0c\n  69c9d1:\t48 8b 85 08 ff ff ff \tmov    rax,QWORD PTR [rbp-0xf8]\n  69c9d8:\t8b 40 08             \tmov    eax,DWORD PTR [rax+0x8]\n  69c9db:\t48 98                \tcdqe\n  69c9dd:\t48 89 c2             \tmov    rdx,rax\n  69c9e0:\t48 8b 85 50 ff ff ff \tmov    rax,QWORD PTR [rbp-0xb0]\n  69c9e7:\tc7 04 24 00 00 00 00 \tmov    DWORD PTR [rsp],0x0\n  69c9ee:\t41 b9 01 00 00 00    \tmov    r9d,0x1\n  69c9f4:\t41 b8 00 00 00 00    \tmov    r8d,0x0\n  69c9fa:\tb9 01 00 00 00       \tmov    ecx,0x1\n  69c9ff:\tbe 08 00 00 00       \tmov    esi,0x8\n  69ca04:\t48 89 c7             \tmov    rdi,rax\n  69ca07:\te8 a4 e7 f0 ff       \tcall   5ab1b0\n  69ca0c:\t48 8b 85 08 ff ff ff \tmov    rax,QWORD PTR [rbp-0xf8]\n  69ca13:\t8b 40 2c             \tmov    eax,DWORD PTR [rax+0x2c]\n  69ca16:\t89 85 64 ff ff ff    \tmov    DWORD PTR [rbp-0x9c],eax\n  69ca1c:\t8b 85 64 ff ff ff    \tmov    eax,DWORD PTR [rbp-0x9c]\n  69ca22:\t83 e0 01             \tand    eax,0x1\n  69ca25:\t84 c0                \ttest   al,al\n  69ca27:\t0f 84 37 01 00 00    \tje     69cb64\n",
+          "text_sha256": "a57697a288f3878b25d4012ccd916be3ad0f802b61b28dae76f491beb6be94e2"
+        }
+      ]
+    },
+    {
+      "id": "G-STATE7",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/feature-gaps/blue-boss-cast-state7-20261108/5bea98.asm",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/blue-boss-cast-state7-20261108/5bea98.asm",
+      "git_blob": "06bfaf95b323d84f2f1cc1203777df3d5d55d868",
+      "source_level": "archived-original-gs-disassembly-or-pin",
+      "full_source_byte_identity": {
+        "bytes": 20261,
+        "sha256": "e11885349853f1c1e580d60262debe64fc1a6493b259487d997ebaebb9e305df",
+        "git_blob_sha1": "06bfaf95b323d84f2f1cc1203777df3d5d55d868"
+      },
+      "full_source_git_blob_verified": true,
+      "excerpt_line_endings": "Normalized to LF; full source identity above preserves retrieved original line endings.",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 116,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/blue-boss-cast-state7-20261108/5bea98.asm#L1-L116",
+          "text": "  5bea98:\t55                   \tpush   rbp\n  5bea99:\t48 89 e5             \tmov    rbp,rsp\n  5bea9c:\t41 54                \tpush   r12\n  5bea9e:\t53                   \tpush   rbx\n  5bea9f:\t48 81 ec a0 00 00 00 \tsub    rsp,0xa0\n  5beaa6:\t48 89 7d 88          \tmov    QWORD PTR [rbp-0x78],rdi\n  5beaaa:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5beaae:\t48 89 c7             \tmov    rdi,rax\n  5beab1:\te8 42 8a 01 00       \tcall   5d74f8\n  5beab6:\t48 89 45 b0          \tmov    QWORD PTR [rbp-0x50],rax\n  5beaba:\t48 83 7d b0 00       \tcmp    QWORD PTR [rbp-0x50],0x0\n  5beabf:\t75 29                \tjne    5beaea\n  5beac1:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5beac5:\t66 c7 80 88 13 00 00 \tmov    WORD PTR [rax+0x1388],0x0\n  5beacc:\t00 00\n  5beace:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5bead2:\tc6 80 8a 13 00 00 00 \tmov    BYTE PTR [rax+0x138a],0x0\n  5bead9:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5beadd:\t48 89 c7             \tmov    rdi,rax\n  5beae0:\te8 91 77 ff ff       \tcall   5b6276\n  5beae5:\te9 5f 05 00 00       \tjmp    5bf049\n  5beaea:\t48 8b 45 b0          \tmov    rax,QWORD PTR [rbp-0x50]\n  5beaee:\t48 8b 00             \tmov    rax,QWORD PTR [rax]\n  5beaf1:\t48 83 c0 10          \tadd    rax,0x10\n  5beaf5:\t48 8b 00             \tmov    rax,QWORD PTR [rax]\n  5beaf8:\t48 8b 55 b0          \tmov    rdx,QWORD PTR [rbp-0x50]\n  5beafc:\tbe 04 00 00 00       \tmov    esi,0x4\n  5beb01:\t48 89 d7             \tmov    rdi,rdx\n  5beb04:\tff d0                \tcall   rax\n  5beb06:\t89 45 bc             \tmov    DWORD PTR [rbp-0x44],eax\n  5beb09:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5beb0d:\t48 89 c7             \tmov    rdi,rax\n  5beb10:\te8 a1 6a ff ff       \tcall   5b55b6\n  5beb15:\t85 c0                \ttest   eax,eax\n  5beb17:\t0f 95 c0             \tsetne  al\n  5beb1a:\t84 c0                \ttest   al,al\n  5beb1c:\t0f 84 cd 03 00 00    \tje     5beeef\n  5beb22:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5beb26:\t48 89 c7             \tmov    rdi,rax\n  5beb29:\te8 48 77 ff ff       \tcall   5b6276\n  5beb2e:\t83 7d bc 0a          \tcmp    DWORD PTR [rbp-0x44],0xa\n  5beb32:\t75 21                \tjne    5beb55\n  5beb34:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5beb38:\t48 05 d8 14 00 00    \tadd    rax,0x14d8\n  5beb3e:\tb9 00 00 00 00       \tmov    ecx,0x0\n  5beb43:\tba 00 00 00 00       \tmov    edx,0x0\n  5beb48:\tbe 03 00 00 00       \tmov    esi,0x3\n  5beb4d:\t48 89 c7             \tmov    rdi,rax\n  5beb50:\te8 bf 50 0f 00       \tcall   6b3c14\n  5beb55:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5beb59:\t48 89 c7             \tmov    rdi,rax\n  5beb5c:\te8 33 10 04 00       \tcall   5ffb94\n  5beb61:\t48 89 45 c0          \tmov    QWORD PTR [rbp-0x40],rax\n  5beb65:\t48 83 7d c0 00       \tcmp    QWORD PTR [rbp-0x40],0x0\n  5beb6a:\t74 21                \tje     5beb8d\n  5beb6c:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5beb70:\t0f b7 80 88 13 00 00 \tmovzx  eax,WORD PTR [rax+0x1388]\n  5beb77:\t98                   \tcwde\n  5beb78:\t48 8b 55 88          \tmov    rdx,QWORD PTR [rbp-0x78]\n  5beb7c:\t48 81 c2 d8 14 00 00 \tadd    rdx,0x14d8\n  5beb83:\t89 c6                \tmov    esi,eax\n  5beb85:\t48 89 d7             \tmov    rdi,rdx\n  5beb88:\te8 43 62 0f 00       \tcall   6b4dd0\n  5beb8d:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5beb91:\t0f b7 90 88 13 00 00 \tmovzx  edx,WORD PTR [rax+0x1388]\n  5beb98:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5beb9c:\t66 89 90 a2 13 00 00 \tmov    WORD PTR [rax+0x13a2],dx\n  5beba3:\tc6 45 cf 00          \tmov    BYTE PTR [rbp-0x31],0x0\n  5beba7:\t48 83 7d c0 00       \tcmp    QWORD PTR [rbp-0x40],0x0\n  5bebac:\t74 4d                \tje     5bebfb\n  5bebae:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5bebb2:\t0f b7 80 88 13 00 00 \tmovzx  eax,WORD PTR [rax+0x1388]\n  5bebb9:\t0f bf d0             \tmovsx  edx,ax\n  5bebbc:\t48 8b 45 c0          \tmov    rax,QWORD PTR [rbp-0x40]\n  5bebc0:\t89 d6                \tmov    esi,edx\n  5bebc2:\t48 89 c7             \tmov    rdi,rax\n  5bebc5:\te8 48 7c f2 ff       \tcall   4e6812\n  5bebca:\t48 89 c1             \tmov    rcx,rax\n  5bebcd:\t48 89 d0             \tmov    rax,rdx\n  5bebd0:\t48 89 8d 70 ff ff ff \tmov    QWORD PTR [rbp-0x90],rcx\n  5bebd7:\t48 89 85 78 ff ff ff \tmov    QWORD PTR [rbp-0x88],rax\n  5bebde:\t48 8b 85 70 ff ff ff \tmov    rax,QWORD PTR [rbp-0x90]\n  5bebe5:\t48 89 45 a0          \tmov    QWORD PTR [rbp-0x60],rax\n  5bebe9:\t48 8b 85 78 ff ff ff \tmov    rax,QWORD PTR [rbp-0x88]\n  5bebf0:\t48 89 45 a8          \tmov    QWORD PTR [rbp-0x58],rax\n  5bebf4:\t0f b6 45 a8          \tmovzx  eax,BYTE PTR [rbp-0x58]\n  5bebf8:\t88 45 cf             \tmov    BYTE PTR [rbp-0x31],al\n  5bebfb:\t48 8b 05 c6 f8 8c 01 \tmov    rax,QWORD PTR [rip+0x18cf8c6]        # 1e8e4c8\n  5bec02:\t44 8b 60 1c          \tmov    r12d,DWORD PTR [rax+0x1c]\n  5bec06:\t48 8b 45 b0          \tmov    rax,QWORD PTR [rbp-0x50]\n  5bec0a:\t48 8b 00             \tmov    rax,QWORD PTR [rax]\n  5bec0d:\t48 83 c0 18          \tadd    rax,0x18\n  5bec11:\t48 8b 00             \tmov    rax,QWORD PTR [rax]\n  5bec14:\t48 8b 55 88          \tmov    rdx,QWORD PTR [rbp-0x78]\n  5bec18:\t0f b6 92 8a 13 00 00 \tmovzx  edx,BYTE PTR [rdx+0x138a]\n  5bec1f:\t0f be d2             \tmovsx  edx,dl\n  5bec22:\t48 8b 4d b0          \tmov    rcx,QWORD PTR [rbp-0x50]\n  5bec26:\tbe 13 00 00 00       \tmov    esi,0x13\n  5bec2b:\t48 89 cf             \tmov    rdi,rcx\n  5bec2e:\tff d0                \tcall   rax\n  5bec30:\t89 c3                \tmov    ebx,eax\n  5bec32:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5bec36:\t48 05 c0 01 00 00    \tadd    rax,0x1c0\n  5bec3c:\tbe 10 01 00 00       \tmov    esi,0x110\n  5bec41:\t48 89 c7             \tmov    rdi,rax\n  5bec44:\te8 f1 5b f1 ff       \tcall   4d483a\n  5bec49:\t8d 14 03             \tlea    edx,[rbx+rax*1]\n  5bec4c:\t0f be 45 cf          \tmovsx  eax,BYTE PTR [rbp-0x31]\n  5bec50:\t01 c2                \tadd    edx,eax\n  5bec52:\t48 8b 05 6f f8 8c 01 \tmov    rax,QWORD PTR [rip+0x18cf86f]        # 1e8e4c8\n  5bec59:\t8b 80 08 ef 12 00    \tmov    eax,DWORD PTR [rax+0x12ef08]\n  5bec5f:\t0f af c2             \timul   eax,edx\n  5bec62:\t41 8d 04 04          \tlea    eax,[r12+rax*1]\n  5bec66:\t89 c2                \tmov    edx,eax\n  5bec68:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5bec6c:\t89 90 a4 13 00 00    \tmov    DWORD PTR [rax+0x13a4],edx\n",
+          "text_sha256": "d5016c002749d0c37667a63e1e33830b748e0082d7f3b9a1d1b2340dbce7e196"
+        },
+        {
+          "start_line": 276,
+          "end_line": 362,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/blue-boss-cast-state7-20261108/5bea98.asm#L276-L362",
+          "text": "  5beeef:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5beef3:\t4c 8d 80 c4 13 00 00 \tlea    r8,[rax+0x13c4]\n  5beefa:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5beefe:\t8b b8 b0 18 00 00    \tmov    edi,DWORD PTR [rax+0x18b0]\n  5bef04:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5bef08:\t8b b0 f8 12 00 00    \tmov    esi,DWORD PTR [rax+0x12f8]\n  5bef0e:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5bef12:\t8b 88 f4 12 00 00    \tmov    ecx,DWORD PTR [rax+0x12f4]\n  5bef18:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5bef1c:\t0f b6 80 8a 13 00 00 \tmovzx  eax,BYTE PTR [rax+0x138a]\n  5bef23:\t0f be d0             \tmovsx  edx,al\n  5bef26:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5bef2a:\t8b 58 0c             \tmov    ebx,DWORD PTR [rax+0xc]\n  5bef2d:\t48 8b 45 b0          \tmov    rax,QWORD PTR [rbp-0x50]\n  5bef31:\t4c 89 04 24          \tmov    QWORD PTR [rsp],r8\n  5bef35:\t41 89 f9             \tmov    r9d,edi\n  5bef38:\t41 89 f0             \tmov    r8d,esi\n  5bef3b:\t89 de                \tmov    esi,ebx\n  5bef3d:\t48 89 c7             \tmov    rdi,rax\n  5bef40:\te8 d3 d8 0d 00       \tcall   69c818\n  5bef45:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5bef49:\t8b 80 40 01 00 00    \tmov    eax,DWORD PTR [rax+0x140]\n  5bef4f:\t83 f8 07             \tcmp    eax,0x7\n  5bef52:\t75 2e                \tjne    5bef82\n  5bef54:\t83 7d bc 11          \tcmp    DWORD PTR [rbp-0x44],0x11\n  5bef58:\t75 28                \tjne    5bef82\n  5bef5a:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5bef5e:\t8b 80 b0 18 00 00    \tmov    eax,DWORD PTR [rax+0x18b0]\n  5bef64:\t85 c0                \ttest   eax,eax\n  5bef66:\t75 0e                \tjne    5bef76\n  5bef68:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5bef6c:\tc7 80 c8 18 00 00 00 \tmov    DWORD PTR [rax+0x18c8],0x0\n  5bef73:\t00 00 00\n  5bef76:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5bef7a:\t48 89 c7             \tmov    rdi,rax\n  5bef7d:\te8 82 de ff ff       \tcall   5bce04\n  5bef82:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5bef86:\t48 05 c0 01 00 00    \tadd    rax,0x1c0\n  5bef8c:\tbe 2d 01 00 00       \tmov    esi,0x12d\n  5bef91:\t48 89 c7             \tmov    rdi,rax\n  5bef94:\te8 a1 58 f1 ff       \tcall   4d483a\n  5bef99:\t89 45 e8             \tmov    DWORD PTR [rbp-0x18],eax\n  5bef9c:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5befa0:\t8b 80 b0 18 00 00    \tmov    eax,DWORD PTR [rax+0x18b0]\n  5befa6:\t85 c0                \ttest   eax,eax\n  5befa8:\t75 18                \tjne    5befc2\n  5befaa:\t83 7d e8 00          \tcmp    DWORD PTR [rbp-0x18],0x0\n  5befae:\t7e 12                \tjle    5befc2\n  5befb0:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5befb4:\t48 05 c0 01 00 00    \tadd    rax,0x1c0\n  5befba:\t48 89 c7             \tmov    rdi,rax\n  5befbd:\te8 bc ab 04 00       \tcall   609b7e\n  5befc2:\t48 8b 45 b0          \tmov    rax,QWORD PTR [rbp-0x50]\n  5befc6:\t48 8b 00             \tmov    rax,QWORD PTR [rax]\n  5befc9:\t48 83 c0 20          \tadd    rax,0x20\n  5befcd:\t48 8b 00             \tmov    rax,QWORD PTR [rax]\n  5befd0:\t48 8b 55 88          \tmov    rdx,QWORD PTR [rbp-0x78]\n  5befd4:\t0f b6 92 8a 13 00 00 \tmovzx  edx,BYTE PTR [rdx+0x138a]\n  5befdb:\t0f be d2             \tmovsx  edx,dl\n  5befde:\t48 8b 4d 88          \tmov    rcx,QWORD PTR [rbp-0x78]\n  5befe2:\t48 8b 5d b0          \tmov    rbx,QWORD PTR [rbp-0x50]\n  5befe6:\tbe 10 00 00 00       \tmov    esi,0x10\n  5befeb:\t48 89 df             \tmov    rdi,rbx\n  5befee:\tff d0                \tcall   rax\n  5beff0:\t89 45 ec             \tmov    DWORD PTR [rbp-0x14],eax\n  5beff3:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5beff7:\t8b 80 98 13 00 00    \tmov    eax,DWORD PTR [rax+0x1398]\n  5beffd:\t85 c0                \ttest   eax,eax\n  5befff:\t7e 26                \tjle    5bf027\n  5bf001:\t8b 45 ec             \tmov    eax,DWORD PTR [rbp-0x14]\n  5bf004:\t6b c0 64             \timul   eax,eax,0x64\n  5bf007:\t48 8b 55 88          \tmov    rdx,QWORD PTR [rbp-0x78]\n  5bf00b:\t8b 92 98 13 00 00    \tmov    edx,DWORD PTR [rdx+0x1398]\n  5bf011:\t89 95 6c ff ff ff    \tmov    DWORD PTR [rbp-0x94],edx\n  5bf017:\t89 c2                \tmov    edx,eax\n  5bf019:\tc1 fa 1f             \tsar    edx,0x1f\n  5bf01c:\tf7 bd 6c ff ff ff    \tidiv   DWORD PTR [rbp-0x94]\n  5bf022:\t89 45 ec             \tmov    DWORD PTR [rbp-0x14],eax\n  5bf025:\teb 07                \tjmp    5bf02e\n  5bf027:\tc7 45 ec 00 00 00 00 \tmov    DWORD PTR [rbp-0x14],0x0\n  5bf02e:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5bf032:\t8b 80 b0 18 00 00    \tmov    eax,DWORD PTR [rax+0x18b0]\n  5bf038:\t3b 45 ec             \tcmp    eax,DWORD PTR [rbp-0x14]\n  5bf03b:\t75 0c                \tjne    5bf049\n  5bf03d:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5bf041:\t48 89 c7             \tmov    rdi,rax\n  5bf044:\te8 6f af ff ff       \tcall   5b9fb8\n",
+          "text_sha256": "769b0ec1ec89e7c12a4840806461ca1b6592714769c254a5af4017c880618abc"
+        }
+      ]
+    },
+    {
+      "id": "G-FINISHED",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/feature-gaps/blue-boss-cast-state7-20261108/5b55b6.asm",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/blue-boss-cast-state7-20261108/5b55b6.asm",
+      "git_blob": "449f70d89b546bd1d6490ae53502e8965075ed97",
+      "source_level": "archived-original-gs-disassembly-or-pin",
+      "full_source_byte_identity": {
+        "bytes": 718,
+        "sha256": "3b1cc92942a2278a2863b911c5cde8d150c124b7502fc7829ee5ca547dde3ac5",
+        "git_blob_sha1": "449f70d89b546bd1d6490ae53502e8965075ed97"
+      },
+      "full_source_git_blob_verified": true,
+      "excerpt_line_endings": "Normalized to LF; full source identity above preserves retrieved original line endings.",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 14,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/blue-boss-cast-state7-20261108/5b55b6.asm#L1-L14",
+          "text": "  5b55b6:\t55                   \tpush   rbp\n  5b55b7:\t48 89 e5             \tmov    rbp,rsp\n  5b55ba:\t48 89 7d f8          \tmov    QWORD PTR [rbp-0x8],rdi\n  5b55be:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  5b55c2:\t8b 90 b0 18 00 00    \tmov    edx,DWORD PTR [rax+0x18b0]\n  5b55c8:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  5b55cc:\t8b 80 ac 18 00 00    \tmov    eax,DWORD PTR [rax+0x18ac]\n  5b55d2:\t39 c2                \tcmp    edx,eax\n  5b55d4:\t7c 07                \tjl     5b55dd\n  5b55d6:\tb8 01 00 00 00       \tmov    eax,0x1\n  5b55db:\teb 05                \tjmp    5b55e2\n  5b55dd:\tb8 00 00 00 00       \tmov    eax,0x0\n  5b55e2:\tc9                   \tleave\n  5b55e3:\tc3                   \tret\n",
+          "text_sha256": "3b1cc92942a2278a2863b911c5cde8d150c124b7502fc7829ee5ca547dde3ac5"
+        }
+      ]
+    },
+    {
+      "id": "G-LOOKUP",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/feature-gaps/blue-boss-cast-state7-20261108/5d74f8.asm",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/blue-boss-cast-state7-20261108/5d74f8.asm",
+      "git_blob": "6347bed9db8061568638cda10496bfd15a008b4b",
+      "source_level": "archived-original-gs-disassembly-or-pin",
+      "full_source_byte_identity": {
+        "bytes": 2140,
+        "sha256": "95eaaeb370f0c1c647d9af8e12752d52fed0be8d5f8194ce4b68552a83c35220",
+        "git_blob_sha1": "6347bed9db8061568638cda10496bfd15a008b4b"
+      },
+      "full_source_git_blob_verified": true,
+      "excerpt_line_endings": "Normalized to LF; full source identity above preserves retrieved original line endings.",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 40,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/blue-boss-cast-state7-20261108/5d74f8.asm#L1-L40",
+          "text": "  5d74f8:\t55                   \tpush   rbp\n  5d74f9:\t48 89 e5             \tmov    rbp,rsp\n  5d74fc:\t48 83 ec 10          \tsub    rsp,0x10\n  5d7500:\t48 89 7d f8          \tmov    QWORD PTR [rbp-0x8],rdi\n  5d7504:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  5d7508:\t8b 80 40 01 00 00    \tmov    eax,DWORD PTR [rax+0x140]\n  5d750e:\t83 f8 07             \tcmp    eax,0x7\n  5d7511:\t74 43                \tje     5d7556\n  5d7513:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  5d7517:\t8b 80 40 01 00 00    \tmov    eax,DWORD PTR [rax+0x140]\n  5d751d:\t83 f8 08             \tcmp    eax,0x8\n  5d7520:\t74 34                \tje     5d7556\n  5d7522:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  5d7526:\t8b 80 40 01 00 00    \tmov    eax,DWORD PTR [rax+0x140]\n  5d752c:\t83 f8 0f             \tcmp    eax,0xf\n  5d752f:\t74 25                \tje     5d7556\n  5d7531:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  5d7535:\t8b 80 40 01 00 00    \tmov    eax,DWORD PTR [rax+0x140]\n  5d753b:\t83 f8 0e             \tcmp    eax,0xe\n  5d753e:\t74 16                \tje     5d7556\n  5d7540:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  5d7544:\t8b 80 40 01 00 00    \tmov    eax,DWORD PTR [rax+0x140]\n  5d754a:\t83 f8 10             \tcmp    eax,0x10\n  5d754d:\t74 07                \tje     5d7556\n  5d754f:\tb8 00 00 00 00       \tmov    eax,0x0\n  5d7554:\teb 36                \tjmp    5d758c\n  5d7556:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  5d755a:\t0f b6 80 8a 13 00 00 \tmovzx  eax,BYTE PTR [rax+0x138a]\n  5d7561:\t0f be d0             \tmovsx  edx,al\n  5d7564:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  5d7568:\t0f b7 80 88 13 00 00 \tmovzx  eax,WORD PTR [rax+0x1388]\n  5d756f:\t98                   \tcwde\n  5d7570:\t41 b8 ff ff ff ff    \tmov    r8d,0xffffffff\n  5d7576:\tb9 00 00 00 00       \tmov    ecx,0x0\n  5d757b:\t89 c6                \tmov    esi,eax\n  5d757d:\t48 8b 05 9c 63 8b 01 \tmov    rax,QWORD PTR [rip+0x18b639c]        # 1e8d920\n  5d7584:\t48 89 c7             \tmov    rdi,rax\n  5d7587:\te8 b4 8b 0e 00       \tcall   6c0140\n  5d758c:\tc9                   \tleave\n  5d758d:\tc3                   \tret\n",
+          "text_sha256": "95eaaeb370f0c1c647d9af8e12752d52fed0be8d5f8194ce4b68552a83c35220"
+        }
+      ]
+    },
+    {
+      "id": "G-PINS-COST",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/feature-gaps/skill-frame-periodic-gate-20261108/SOURCE_PINS.json",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/skill-frame-periodic-gate-20261108/SOURCE_PINS.json",
+      "git_blob": "9abecf2662b54e0f1bc579047fede4b54c0e445c",
+      "source_level": "archived-original-gs-disassembly-or-pin",
+      "full_source_byte_identity": {
+        "bytes": 1037,
+        "sha256": "499c1dbc2011cbd43d69a58fb48a6643fdc97fac04c9b29e4661c4fabf112daa",
+        "git_blob_sha1": "9abecf2662b54e0f1bc579047fede4b54c0e445c"
+      },
+      "full_source_git_blob_verified": true,
+      "excerpt_line_endings": "Normalized to LF; full source identity above preserves retrieved original line endings.",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 31,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/skill-frame-periodic-gate-20261108/SOURCE_PINS.json#L1-L31",
+          "text": "{\n  \"scope\": \"State7 periodic resource gate and alternate skill field getters\",\n  \"derived_sha256\": \"ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf\",\n  \"functions\": [\n    {\n      \"entry\": \"0x69ea1c\",\n      \"end_exclusive\": \"0x69fffb\",\n      \"bytes\": 5599,\n      \"sha256\": \"d16663014c5ce9ca5d41705b2e1d4a7f3537f20d238a1b45866d98adba060650\",\n      \"fde_verified\": true,\n      \"evidence\": \"../skill-frame-periodic-gate-20261108/69ea1c.asm\"\n    },\n    {\n      \"entry\": \"0x6b15c8\",\n      \"end_exclusive\": \"0x6b15de\",\n      \"bytes\": 22,\n      \"sha256\": \"03fd173fa992614225668e54c3dc81628ab62517009448fbd5653b3481d7d537\",\n      \"fde_verified\": true,\n      \"evidence\": \"../skill-frame-periodic-gate-20261108/6b15c8.asm\"\n    },\n    {\n      \"entry\": \"0x6b15de\",\n      \"end_exclusive\": \"0x6b15f6\",\n      \"bytes\": 24,\n      \"sha256\": \"7db3818b921f6eced707cd131192407a677f4f4ff522f613464aac7a98230f02\",\n      \"fde_verified\": true,\n      \"evidence\": \"../skill-frame-periodic-gate-20261108/6b15de.asm\"\n    }\n  ],\n  \"status\": \"PASS\"\n}\n",
+          "text_sha256": "499c1dbc2011cbd43d69a58fb48a6643fdc97fac04c9b29e4661c4fabf112daa"
+        }
+      ]
+    },
+    {
+      "id": "G-PINS-STATE7",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/feature-gaps/blue-boss-cast-state7-20261108/SOURCE_PINS.json",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/blue-boss-cast-state7-20261108/SOURCE_PINS.json",
+      "git_blob": "f92a800e6bd3c086d0671ee6be5a6ae1f5bfc49a",
+      "source_level": "archived-original-gs-disassembly-or-pin",
+      "full_source_byte_identity": {
+        "bytes": 1602,
+        "sha256": "2ba08449d95a807608d7bbf07568ca6a1449d78e9c717808514eac8ad45c8e5c",
+        "git_blob_sha1": "f92a800e6bd3c086d0671ee6be5a6ae1f5bfc49a"
+      },
+      "full_source_git_blob_verified": true,
+      "excerpt_line_endings": "Normalized to LF; full source identity above preserves retrieved original line endings.",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 47,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/blue-boss-cast-state7-20261108/SOURCE_PINS.json#L1-L47",
+          "text": "{\n  \"scope\": \"State7 cast progression, actual skill resolution, completion gate and ongoing skill dispatcher\",\n  \"derived_sha256\": \"ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf\",\n  \"functions\": [\n    {\n      \"entry\": \"0x5bea98\",\n      \"end_exclusive\": \"0x5bf055\",\n      \"bytes\": 1469,\n      \"sha256\": \"691cbb02472edf107c3a62623e9503217aaa84e02ed09947cb20c0fa157048c7\",\n      \"fde_verified\": true,\n      \"evidence\": \"../blue-boss-cast-state7-20261108/5bea98.asm\"\n    },\n    {\n      \"entry\": \"0x5b55b6\",\n      \"end_exclusive\": \"0x5b55e4\",\n      \"bytes\": 46,\n      \"sha256\": \"b6fd7669c01782e7add7a3a0b668268d2f99fa65a9049ecea5b10d9da52726ca\",\n      \"fde_verified\": true,\n      \"evidence\": \"../blue-boss-cast-state7-20261108/5b55b6.asm\"\n    },\n    {\n      \"entry\": \"0x5d74f8\",\n      \"end_exclusive\": \"0x5d758e\",\n      \"bytes\": 150,\n      \"sha256\": \"2c4eb8a17bb8dcc9b32af944de9068701c35ae2866520729bea3c5564836988c\",\n      \"fde_verified\": true,\n      \"evidence\": \"../blue-boss-cast-state7-20261108/5d74f8.asm\"\n    },\n    {\n      \"entry\": \"0x5b9fb8\",\n      \"end_exclusive\": \"0x5ba0df\",\n      \"bytes\": 295,\n      \"sha256\": \"24ab0d313d77d6d4ba8b82641ba36023dce9e22fadc6f63401f5faf190eeb808\",\n      \"fde_verified\": true,\n      \"evidence\": \"../blue-boss-cast-state7-20261108/5b9fb8.asm\"\n    },\n    {\n      \"entry\": \"0x69c818\",\n      \"end_exclusive\": \"0x69dbeb\",\n      \"bytes\": 5075,\n      \"sha256\": \"d6dcd832077dca01afdbd3aeaf35fb6dd38ca19ceba1948f8de4ad364180a917\",\n      \"fde_verified\": true,\n      \"evidence\": \"../blue-boss-cast-state7-20261108/69c818.asm\"\n    }\n  ],\n  \"status\": \"PASS\"\n}\n",
+          "text_sha256": "2ba08449d95a807608d7bbf07568ca6a1449d78e9c717808514eac8ad45c8e5c"
+        }
+      ]
+    },
+    {
+      "id": "C-OBSERVED",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "server-business/Online/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+      "git_blob": "e119e628f94d44710af3117d4a7b39a02b1ae1b0",
+      "source_level": "current-production-source",
+      "full_source_byte_identity": {
+        "bytes": 26253,
+        "sha256": "8d4aee7bf7589120cc66dc12a3d319c8601db8d410ba811d57ec7d74eb99cc73",
+        "git_blob_sha1": "e119e628f94d44710af3117d4a7b39a02b1ae1b0"
+      },
+      "full_source_git_blob_verified": true,
+      "excerpt_line_endings": "Normalized to LF; full source identity above preserves retrieved original line endings.",
+      "excerpts": [
+        {
+          "start_line": 204,
+          "end_line": 224,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs#L204-L224",
+          "text": " private bool observedPreparedBound,observedPreparedRetired,observedPreparedSettling,observedPreparedObserving,observedPreparedOutcomeUnknown;\n internal bool ObservedPreparedStrikeBlocksOrdinaryAttack=>observedPreparedPending is not null||observedPreparedSettling||observedPreparedObserving||observedPreparedOutcomeUnknown;\n\n // Explicit server opt-in plus exact current gate and negotiated mode. This component registers no Host route.\n internal bool EnableObservedPreparedStrike(object expectedHostGate,bool serverEnabled,string negotiatedMode,Func<NewObservedPreparedStrikeHostFrame> readHost,TimeProvider? clock=null)\n {\n  ArgumentNullException.ThrowIfNull(readHost);\n  lock(gate)\n  {\n   if(!ReferenceEquals(expectedHostGate,gate)||!serverEnabled||negotiatedMode!=NewConfiguredObservedPreparedStrikeProtocol.Mode||observedPreparedBound||preparedBound||preparedObserving||preparedSettling||observedPreparedObserving||observedPreparedSettling||IsFaulted||save.IsRuntimeFieldProfile||save.IsRuntimePrototypeProfile||save.Aggregate.StorageSchemaVersion!=14)return false;\n   observedPreparedObserving=true;\n   try\n   {\n   var root=save.Aggregate.Read();var p=position();var s=core.Snapshot();var frame=readHost();\n   if(frame is null||frame.ConnectionOwner is null||!frame.ConnectionActive||save.OwnerLease is null||root.PlayerLife is not{Hp:>0,LifeSequence:>0} life||\n      s.MapId!=p.ClientMapId||s.RuntimeMapId!=p.RuntimeMapId||s.MapEpoch!=p.MapEpoch||s.CharacterId!=root.CharacterId||position()!=p||!ReferenceEquals(save.Aggregate.Read(),root))return false;\n   _=TalkFamilyOwnedJournal;\n   observedPreparedClock=clock??TimeProvider.System;observedPreparedOrigin=observedPreparedLastTimestamp=observedPreparedClock.GetTimestamp();\n   observedPreparedScope=new(root.CharacterId,save.ConnectionGeneration,p.ClientMapId,p.MapEpoch,s.InstanceId,life.LifeSequence);NewConfiguredObservedPreparedStrikeProtocol.Validate(observedPreparedScope);\n   observedPreparedReadHost=readHost;observedPreparedConnection=frame.ConnectionOwner;observedPreparedLease=save.OwnerLease;observedPreparedBound=true;return true;\n   }finally{observedPreparedObserving=false;}\n",
+          "text_sha256": "459c576506a7cd2b895956ceca967c81df620b53cef4730676047c9e6b4f233a"
+        },
+        {
+          "start_line": 236,
+          "end_line": 263,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs#L236-L263",
+          "text": " private bool ObservedPreparedOwner(out NewConfiguredWorldPosition p,out string reason)\n {\n  p=null!;reason=\"owner\";\n  if(!observedPreparedBound||observedPreparedRetired||observedPreparedScope is not{} scope||observedPreparedReadHost is null||observedPreparedObserving)return false;\n  observedPreparedObserving=true;\n  try\n  {\n   var frame=observedPreparedReadHost();p=position();var root=save.Aggregate.Read();var snapshot=core.Snapshot();\n   if(frame is null||!ReferenceEquals(frame.ConnectionOwner,observedPreparedConnection)||!frame.ConnectionActive||!ReferenceEquals(save.OwnerLease,observedPreparedLease)||\n      save.ConnectionGeneration!=scope.ConnectionGeneration||root.CharacterId!=scope.CharacterId||snapshot.InstanceId!=scope.CombatInstanceId||\n      p.ClientMapId!=scope.MapId||p.RuntimeMapId!=snapshot.RuntimeMapId||p.MapEpoch!=scope.MapEpoch||snapshot.MapId!=scope.MapId||snapshot.MapEpoch!=scope.MapEpoch)return false;\n   if(!frame.RosterAcknowledged){reason=\"roster\";return false;}\n   if(frame.MovementPending){reason=\"moving\";return false;}\n   if(root.PlayerLife is not{Hp:>0} life||life.LifeSequence!=scope.PlayerLifeSequence){reason=\"player_life\";return false;}\n   _=TalkFamilyOwnedJournal;\n   if(position()!=p||!ReferenceEquals(save.Aggregate.Read(),root)){reason=\"owner_changed\";return false;}\n   return true;\n  }\n  finally{observedPreparedObserving=false;}\n }\n private bool ObservedPreparedTarget(NewConfiguredAll31Attack request,out string reason)\n {\n  reason=\"target\";var target=core.Snapshot().Targets.SingleOrDefault(t=>t.Identity.EntityId==request.EntityId);\n  if(target is null||target.Hp<=0||target.Generation!=request.Generation||target.Revision!=request.TargetRevision)return false;\n  var root=save.Aggregate.Read();\n  if(root.OrdinaryPoses is null||request.RuntimePoseRevision is not>0){reason=\"target_pose\";return false;}\n  return true;\n }\n",
+          "text_sha256": "502a535d1c8abceb3d037652459397a956275a19fbbd42df6ad465ea433d469a"
+        },
+        {
+          "start_line": 274,
+          "end_line": 380,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs#L274-L380",
+          "text": " private NewObservedPreparedStrikeState FinishObservedPrepared(string phase,string code,NewConfiguredAll31AttackResult? result=null)\n {\n  var r=observedPreparedPending?.Request??observedPreparedLastRequest??throw new InvalidOperationException(\"observedPrepared_terminal_without_request\");\n  observedPreparedTerminal=new(1,NewConfiguredObservedPreparedStrikeProtocol.Mode,NewConfiguredObservedPreparedStrikeProtocol.Slot,r.Scope,r.PreparationSequence,r.Attack.RequestSequence,phase,code,0,result);\n  var detached=observedPreparedPending;observedPreparedPending=null;\n  try{return observedPreparedTerminal;}finally{save.Aggregate.RetireObservedCommitContext(detached?.Context);}\n }\n internal NewObservedPreparedStrikeReply StartObservedPreparedStrike(NewObservedPreparedStrikeStart request)\n {\n  NewConfiguredObservedPreparedStrikeProtocol.Validate(request);\n  lock(gate)\n  {\n   if(!observedPreparedBound||observedPreparedRetired)return ObservedPreparedReject(\"not_negotiated\");\n   if(observedPreparedOutcomeUnknown||IsFaulted){LockObservedPreparedFault();return ObservedPreparedReject(\"outcome_unknown_locked\");}\n   if(observedPreparedSettling||observedPreparedObserving)return ObservedPreparedReject(\"busy\");\n   if(!ObservedPreparedNow(out long now)){RetireObservedPreparedStrike(\"clock\");return ObservedPreparedReject(\"clock\");}\n   if(request.Scope!=observedPreparedScope)return ObservedPreparedReject(\"scope\",now);\n   if(request.PreparationSequence==observedPreparedSequence)\n    return request==observedPreparedLastRequest?new(true,\"Replay\",ObservedPreparedState(now)):ObservedPreparedReject(\"sequence_conflict\",now);\n   if(request.PreparationSequence<observedPreparedSequence)return ObservedPreparedReject(\"stale_sequence\",now);\n   if(observedPreparedPending is not null)return ObservedPreparedReject(\"busy\",now);\n   if(!ObservedPreparedOwner(out var p,out var reason))return ObservedPreparedReject(reason,now);\n   if(request.Attack.WorldRevision!=p.Revision||request.Attack.RequestSequence<=lastRequest)return ObservedPreparedReject(\"attack_scope_or_sequence\",now);\n   if(!ObservedPreparedTarget(request.Attack,out reason))return ObservedPreparedReject(reason,now);\n   var original=new XinWuLin.All31Combat.ObservedAttackRequest(new(request.Attack.RequestSequence,request.Attack.MapId,request.Attack.MapEpoch,request.Attack.WorldRevision,request.Attack.EntityId,request.Attack.Generation,request.Attack.TargetRevision),request.Attack.RuntimePoseRevision!.Value);\n   ObservedCommitContext context;\n   try{context=save.Aggregate.CaptureObservedCommitContext(save.OwnerLease!,TalkFamilyOwnedJournal,save.Aggregate.Read(),original);}\n   catch(XinWuLin.NewQuest1201.Persistence.QuestStoreConflictException){return ObservedPreparedReject(\"capture_scope\",now);}\n   observedPreparedSequence=request.PreparationSequence;observedPreparedLastRequest=request;observedPreparedTerminal=null;\n   observedPreparedPending=new(request,p,checked(now+NewConfiguredObservedPreparedStrikeProtocol.PreparationMilliseconds),context);\n   return new(true,\"Preparing\",ObservedPreparedState(now));\n  }\n }\n // Read is never a settlement trigger. Caller still owns complete-health reconciliation after Committed.\n internal NewObservedPreparedStrikeReply ReadObservedPreparedStrike(NewObservedPreparedStrikeControl request)\n {\n  NewConfiguredObservedPreparedStrikeProtocol.Validate(request);\n  lock(gate)\n  {\n   if(!observedPreparedBound||request.Scope!=observedPreparedScope)return ObservedPreparedReject(\"scope\");\n   if(request.PreparationSequence!=observedPreparedSequence)return ObservedPreparedReject(\"unknown_preparation\");\n   if(IsFaulted){LockObservedPreparedFault();return new(true,\"OutcomeUnknownLocked\",observedPreparedTerminal);}\n   if(observedPreparedSettling||observedPreparedObserving)return new(true,\"Settling\",ObservedPreparedState(0));\n   if(!ObservedPreparedNow(out long now)){RetireObservedPreparedStrike(\"clock\");return new(true,\"Retired\",ObservedPreparedState(0));}\n   return new(true,\"Snapshot\",ObservedPreparedState(now));\n  }\n }\n internal NewObservedPreparedStrikeReply CancelObservedPreparedStrike(NewObservedPreparedStrikeControl request)\n {\n  NewConfiguredObservedPreparedStrikeProtocol.Validate(request);\n  lock(gate)\n  {\n   if(!observedPreparedBound||request.Scope!=observedPreparedScope||request.PreparationSequence!=observedPreparedSequence)return ObservedPreparedReject(\"scope_or_sequence\");\n   if(observedPreparedOutcomeUnknown||IsFaulted){LockObservedPreparedFault();return ObservedPreparedReject(\"outcome_unknown_locked\");}\n   if(observedPreparedSettling||observedPreparedObserving)return ObservedPreparedReject(\"settling\");\n   if(observedPreparedPending is null)return new(true,\"Terminal\",observedPreparedTerminal);\n   // The serialized cancel wins until the actual settlement call begins, even if the due timestamp has passed.\n   return new(true,\"Cancelled\",FinishObservedPrepared(\"Cancelled\",\"Cancelled:explicit\"));\n  }\n }\n // Must be called independently of ordinary Tick's stationary/respawn schedule by the future Host integration.\n internal NewObservedPreparedStrikeState? AdvanceObservedPreparedStrike()\n {\n  lock(gate)\n  {\n   if(observedPreparedPending is not{} pending||observedPreparedSettling||observedPreparedObserving)return observedPreparedTerminal;\n   try\n   {\n   if(observedPreparedOutcomeUnknown||IsFaulted){observedPreparedOutcomeUnknown=true;return FinishObservedPrepared(\"OutcomeUnknown\",\"OutcomeUnknown:owner_fault\");}\n   if(!ObservedPreparedNow(out long now)){RetireObservedPreparedStrike(\"clock\");return observedPreparedTerminal;}\n   if(!ObservedPreparedOwner(out var p,out var reason)||p!=pending.Position)return FinishObservedPrepared(\"Cancelled\",\"Cancelled:\"+(reason==\"owner\"&&p!=pending.Position?\"position\":reason));\n   if(!ObservedPreparedTarget(pending.Request.Attack,out reason))return FinishObservedPrepared(\"Cancelled\",\"Cancelled:\"+reason);\n   if(now<pending.Due)return ObservedPreparedState(now);\n   observedPreparedSettling=true;\n    // Private existing owned path, not a global bypass flag. Public Attack stays blocked throughout callbacks.\n    var result=AttackOwned(pending.Request.Attack,pending.Context);\n    if(result.Code==\"Committed\")return FinishObservedPrepared(\"Committed\",\"Committed\",result);\n    if(result.Code.StartsWith(\"Rejected:\",StringComparison.Ordinal))return FinishObservedPrepared(\"Rejected\",result.Code,result);\n    observedPreparedOutcomeUnknown=true;return FinishObservedPrepared(\"OutcomeUnknown\",\"OutcomeUnknown:attack_result\");\n   }\n   catch\n   {\n    // Even if in-memory HP has not changed, save publication may already have happened. No retry or cancellation.\n    observedPreparedOutcomeUnknown=true;return FinishObservedPrepared(\"OutcomeUnknown\",\"OutcomeUnknown:settlement_exception\");\n   }\n   finally{if(observedPreparedSettling){observedPreparedSettling=false;save.Aggregate.RetireObservedCommitContext(pending.Context);}}\n  }\n }\n private void LockObservedPreparedFault()\n {\n  observedPreparedOutcomeUnknown=true;\n  if(observedPreparedPending is not null&&!observedPreparedSettling)FinishObservedPrepared(\"OutcomeUnknown\",\"OutcomeUnknown:owner_fault\");\n }\n private void RetireObservedPreparedStrike(string reason)\n {\n  observedPreparedRetired=true;\n  if(observedPreparedPending is not null&&!observedPreparedSettling)\n  {\n   // A Store/core failure may precede this owner's next Read/Advance. Retirement cannot relabel uncertainty as cancellation.\n   if(observedPreparedOutcomeUnknown||IsFaulted)LockObservedPreparedFault();\n   else FinishObservedPrepared(\"Cancelled\",\"Cancelled:\"+reason);\n  }\n }\n private NewConfiguredAll31AttackResult ObservedPreparedOrdinaryRejected(NewConfiguredAll31Attack request)\n {\n  var p=position();var s=core.Snapshot();return new(1,request.RequestSequence,p.ClientMapId,p.MapEpoch,p.Revision,\"Rejected:observedPrepared_strike_busy\",s.InstanceId,s.Revision,core.Checkpoint);\n }\n",
+          "text_sha256": "217bb89533e7de8cc5cdb32208a9db8068b311fad8e3c38d37385458e641ff6b"
+        }
+      ]
+    },
+    {
+      "id": "C-OWNED-ATTACK",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "server-business/Online/New_ConfiguredManualLevelCombatSession.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/New_ConfiguredManualLevelCombatSession.cs",
+      "git_blob": "2e1be877a1929c867acaaf83cbda6b2d66f0cd03",
+      "source_level": "current-production-source",
+      "full_source_byte_identity": {
+        "bytes": 17195,
+        "sha256": "c6f9ecd3a432bc39cfe1970c17989f6711849337a05226be9f49c5840f955bf1",
+        "git_blob_sha1": "2e1be877a1929c867acaaf83cbda6b2d66f0cd03"
+      },
+      "full_source_git_blob_verified": true,
+      "excerpt_line_endings": "Normalized to LF; full source identity above preserves retrieved original line endings.",
+      "excerpts": [
+        {
+          "start_line": 120,
+          "end_line": 146,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/New_ConfiguredManualLevelCombatSession.cs#L120-L146",
+          "text": " public NewConfiguredAll31AttackResult Attack(NewConfiguredAll31Attack r)\n {\n  lock(gate)\n  {\n   if(IsFaulted)throw new InvalidOperationException(\"ordinary_scheduler_faulted\");\n   if(PreparedStrikeBlocksOrdinaryAttack)return PreparedOrdinaryRejected(r);\n   if(ObservedPreparedStrikeBlocksOrdinaryAttack)return ObservedPreparedOrdinaryRejected(r);\n   return AttackOwned(r);\n  }\n }\n private NewConfiguredAll31AttackResult AttackOwned(NewConfiguredAll31Attack r,ObservedCommitContext? observedContext=null)\n {\n  lock(gate){if(IsFaulted)throw new InvalidOperationException(\"ordinary_scheduler_faulted\");pendingReaction=null;var p=position();if(r.Version!=1||r.RequestSequence<=lastRequest||r.RequestSequence<=0)return Result(\"Rejected:request\");lastRequest=r.RequestSequence;\n   if(r.MapId!=p.ClientMapId||r.MapEpoch!=p.MapEpoch||r.WorldRevision!=p.Revision)return Result(\"Rejected:scope\");\n   if(!OwnerAlive)return Result(\"Rejected:player_dead\");\n   if(HasOrdinaryPose&&r.RuntimePoseRevision is not >0)return Result(\"Rejected:ordinary_pose_required\");\n   save.Commit(p);Refresh();var intent=new AttackIntent(r.RequestSequence,r.MapId,r.MapEpoch,r.WorldRevision,r.EntityId,r.Generation,r.TargetRevision);\n   AttackOutcome outcome;\n   if(observedContext is null)outcome=HasOrdinaryPose?core.AttackAtRuntimePose(owner,intent,r.RuntimePoseRevision!.Value):core.Attack(owner,intent);\n   else\n   {\n    ObservedAttackRequest settlement;\n    try{settlement=save.Aggregate.BindObservedSettlement(observedContext,save.OwnerLease!,TalkFamilyOwnedJournal,save.Aggregate.Read());}\n    catch(XinWuLin.NewQuest1201.Persistence.QuestStoreConflictException){return Result(\"Rejected:observed_context\");}\n    if(observedContext.Original.Intent!=intent)return Result(\"Rejected:observed_intent\");\n    outcome=core.AttackObservedAtRuntimePose(owner,observedContext.Original,settlement,observedContext);\n   }\n",
+          "text_sha256": "d7fbafabf940a019d4f26e16414a221b110e505641e1e16ca35316de5ebc0290"
+        }
+      ]
+    },
+    {
+      "id": "C-CORE",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "server-business/All31Combat/core/WorldCombatCore.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/All31Combat/core/WorldCombatCore.cs",
+      "git_blob": "a5532c8765fb2e2e057bb1cc54ee558f2a515097",
+      "source_level": "current-production-source",
+      "full_source_byte_identity": {
+        "bytes": 20268,
+        "sha256": "19c15dfb5eb2f5c07491811735b30837b88cb7e15ee19171d34cc3009e79b978",
+        "git_blob_sha1": "a5532c8765fb2e2e057bb1cc54ee558f2a515097"
+      },
+      "full_source_git_blob_verified": true,
+      "excerpt_line_endings": "Normalized to LF; full source identity above preserves retrieved original line endings.",
+      "excerpts": [
+        {
+          "start_line": 80,
+          "end_line": 132,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/All31Combat/core/WorldCombatCore.cs#L80-L132",
+          "text": "    public AttackOutcome Attack(OwnerHandle handle,AttackIntent request)=>AttackInternal(handle,request,null);\n    public AttackOutcome AttackAtRuntimePose(OwnerHandle handle,AttackIntent request,long expectedPoseRevision)=>AttackInternal(handle,request,expectedPoseRevision);\n    private sealed record ObservedInvocation(ObservedAttackRequest Original,ObservedAttackRequest Settlement,ICombatCommitContext Context);\n    public AttackOutcome AttackObservedAtRuntimePose(OwnerHandle handle,ObservedAttackRequest original,ObservedAttackRequest settlement,ICombatCommitContext context)\n    {\n        if(journal is not IObservedAttackJournal||original is null||settlement is null||context is null||original.Intent is null||original.Intent!=settlement.Intent||original.PoseRevision<1||settlement.PoseRevision<1)return new(\"Rejected:observed_context_shape\");\n        return AttackInternal(handle,settlement.Intent,settlement.PoseRevision,new(original,settlement,context));\n    }\n    private AttackOutcome AttackInternal(OwnerHandle handle,AttackIntent request,long? expectedPoseRevision,ObservedInvocation? observed=null)\n    {\n        lock(gate)\n        {\n            if(!Writable)return new(faulted?\"CommitOutcomeUnknown\":\"Rejected:closed_or_reentrant\");\n            if(owner is null||handle is null||!ReferenceEquals(owner,handle)||!ownerAlive||worldRevision<1)return new(\"Rejected:owner\");\n            if(request is null||request.RequestSequence<=lastRequest||request.RequestSequence<=0)return new(\"Rejected:sequence\");\n            if(request.MapId!=state.MapId||request.MapEpoch!=state.MapEpoch||request.WorldRevision!=worldRevision)return new(\"Rejected:scope\");\n            if((runtimePoses is null&&ordinaryPoses is null)!=(expectedPoseRevision is null)||expectedPoseRevision is <1)return new(\"Rejected:runtime_pose_policy\");\n            int index=-1;for(int i=0;i<state.Targets.Length;i++)if(state.Targets[i].Identity.EntityId==request.EntityId){index=i;break;}\n            if(index<0)return new(\"Rejected:source_target\");var target=state.Targets[index];\n            if(target.Generation!=request.Generation||target.Revision!=request.TargetRevision)return new(\"Rejected:life_revision\");\n            if(target.Hp<=0)return new(\"Rejected:dead\");\n            if(state.Revision>=NewCombatPolicy.MaximumMutations||target.Revision==long.MaxValue)return new(\"Rejected:budget\");\n            if(!Clock(out long now))return new(\"Rejected:clock\");\n            if(state.LastAcceptedAttackAtMilliseconds>=0&&now-state.LastAcceptedAttackAtMilliseconds<NewCombatPolicy.CooldownMilliseconds)return new(\"Rejected:cooldown\");\n            RuntimeHitObservation? runtimeHit=null;double targetX=target.Identity.X,targetZ=target.Identity.Z;\n            if(runtimePoses is not null||ordinaryPoses is not null)\n            {\n                RuntimeTargetPoseObservation? pose=null;var query=new RuntimeTargetPoseQuery(this,state.InstanceId,state.MapId,state.MapEpoch,target);\n                try{inExternalCall=true;pose=ordinaryPoses is not null?ordinaryPoses.CaptureOrdinaryPose(query):runtimePoses!.Capture(query);}catch{return new(\"Rejected:runtime_pose\");}finally{inExternalCall=false;}\n                if(!(ordinaryPoses is not null?OrdinaryRuntimeCombatPolicy.PoseValid(query,pose):(prototypePolicy?.PoseValid(query,pose)??FieldRuntimeCombatPolicy.PoseValid(query,pose)))||pose!.PoseRevision!=expectedPoseRevision)return new(\"Rejected:runtime_pose\");\n                targetX=pose.X;targetZ=pose.Z;runtimeHit=new(ordinaryPoses is not null?OrdinaryRuntimeCombatPolicy.Id:state.PolicyId,worldRevision,ownerX,ownerZ,pose);\n            }\n            double dx=ownerX-targetX,dz=ownerZ-targetZ;if(dx*dx+dz*dz>NewCombatPolicy.Range*NewCombatPolicy.Range)return new(\"Rejected:range\");\n            TrainingDamageBinding? damageBinding=null;\n            if(journal is ITrainingDamageCombatJournal {UsesTrainingDamage:true} damageJournal)\n            {\n                try{inExternalCall=true;damageBinding=damageJournal.CaptureDamageBinding(new(this,state.InstanceId,state.MapId,state.MapEpoch,target));}catch{return new(\"Rejected:damage_binding\");}finally{inExternalCall=false;}\n                if(!NewTrainingDamagePolicy.BindingShape(damageBinding))return new(\"Rejected:damage_policy\");\n            }\n            bool admitted=false;try{inExternalCall=true;admitted=geometry.Admits(new(state.MapId,state.MapEpoch,ownerX,ownerZ,targetX,targetZ));}catch{admitted=false;}finally{inExternalCall=false;}\n            if(!admitted)return new(\"Rejected:geometry\");\n            int damage=Math.Min(target.Hp,damageBinding?.BaseDamage??NewCombatPolicy.Damage),hp=target.Hp-damage;\n            var afterTarget=target with{Hp=hp,Revision=target.Revision+1,DiedAtMilliseconds=hp==0?now:null};\n            var after=state with{Revision=state.Revision+1,LastAcceptedAttackAtMilliseconds=now,Targets=state.Targets.SetItem(index,afterTarget)};\n            string? deathId=hp==0?$\"{state.InstanceId}:{target.Identity.EntityId}:{target.Generation}\":null;\n            var mutation=Proposal(\"Damage\",after,target.Identity.EntityId,damage,hp==0?state.CharacterId:null,deathId,now,runtimeHit);\n            if(damageBinding is not null){mutation=mutation with{DamageBinding=damageBinding,MutationSha256=\"\"};mutation=mutation with{MutationSha256=NewCombatPolicy.Hash(mutation)};}\n            // Allocate the candidate before persistence; it remains private until exact acknowledgement.\n            DeathReceipt? receipt=hp==0?new DeathReceipt(mutation,target.Hp):null;\n            if(!(observed is null?Publish(mutation):PublishObserved(mutation,observed)))return new(faulted?\"CommitOutcomeUnknown\":\"Rejected:commit\");\n            lastRequest=request.RequestSequence;\n            if(receipt is not null)issued.Add(receipt.DeathId,receipt);\n            return new(\"Committed\",damage,afterTarget,receipt){SourceDamageOutcome=damageBinding?.Source?.Resolution.Outcome.ToString().ToLowerInvariant()};\n",
+          "text_sha256": "7dbf3c00c4a2cd6c23112f09a877dae4a037ae66131f8d7fcf91cae37d8fe6e0"
+        },
+        {
+          "start_line": 190,
+          "end_line": 206,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/All31Combat/core/WorldCombatCore.cs#L190-L206",
+          "text": "    private bool Publish(CombatMutation p)\n    {\n        JournalAcknowledgement? ack=null;\n        try{inExternalCall=true;ack=journal.Commit(p);}catch{faulted=true;return false;}finally{inExternalCall=false;}\n        if(ack is null||ack.Status==JournalStatus.OutcomeUnknown){faulted=true;return false;}\n        if(ack.Status==JournalStatus.Rejected)return false;\n        if(ack.Status!=JournalStatus.Committed||ack.MutationSha256!=p.MutationSha256||ack.Checkpoint!=p.AfterCheckpoint){faulted=true;return false;}\n        state=p.After;checkpoint=p.AfterCheckpoint;return true;\n    }\n    private bool PublishObserved(CombatMutation p,ObservedInvocation observed)\n    {\n        JournalAcknowledgement? ack=null;\n        try{inExternalCall=true;ack=((IObservedAttackJournal)journal).CommitObserved(this,observed.Original,observed.Settlement,p,observed.Context);}catch{faulted=true;return false;}finally{inExternalCall=false;}\n        if(ack is null||ack.Status==JournalStatus.OutcomeUnknown){faulted=true;return false;}\n        if(ack.Status==JournalStatus.Rejected)return false;\n        if(ack.Status!=JournalStatus.Committed||ack.MutationSha256!=p.MutationSha256||ack.Checkpoint!=p.AfterCheckpoint){faulted=true;return false;}\n        state=p.After;checkpoint=p.AfterCheckpoint;return true;\n",
+          "text_sha256": "e79c1b0068cc003106f9a8ee433ff587bbb648f8c58f28e10bebcad59bbb8813"
+        }
+      ]
+    },
+    {
+      "id": "C-CONTEXT",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "server-business/All31ManualLevelAggregate/store/ObservedCommitContext.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/All31ManualLevelAggregate/store/ObservedCommitContext.cs",
+      "git_blob": "3cb40b4c922f089aa6ccd0a8aecdbf2f5bc03ef6",
+      "source_level": "current-production-source",
+      "full_source_byte_identity": {
+        "bytes": 4595,
+        "sha256": "1518c458322a8caea6a72196280cb85b8b897d580a8d85d0f3242fe8c9f15c32",
+        "git_blob_sha1": "3cb40b4c922f089aa6ccd0a8aecdbf2f5bc03ef6"
+      },
+      "full_source_git_blob_verified": true,
+      "excerpt_line_endings": "Normalized to LF; full source identity above preserves retrieved original line endings.",
+      "excerpts": [
+        {
+          "start_line": 17,
+          "end_line": 58,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/All31ManualLevelAggregate/store/ObservedCommitContext.cs#L17-L58",
+          "text": " public ObservedCommitContext CaptureObservedCommitContext(AggregateLease owner,MapJournal journal,CombatQuestSnapshot expected,ObservedAttackRequest original)\n {\n  lock(gate)\n  {\n   RequireLease(owner);CheckExpected(expected);\n   if(original is null||original.Intent is not{} intent||intent.RequestSequence<=0||intent.MapId!=current.Position.MapId||intent.MapEpoch!=current.Position.MapEpoch||intent.WorldRevision!=current.Position.Revision||original.PoseRevision!=current.OrdinaryPoses?.PoseRevision)throw Conflict(\"observed_original_scope\");\n   var watch=CaptureOrdinaryTargetWatch(owner,journal,expected,intent.EntityId,intent.Generation,intent.TargetRevision,original.PoseRevision);\n   if(observedCommitContext is{} old)old.Retired=true;\n   return observedCommitContext=new(this,owner,journal,watch,original);\n  }\n }\n public ObservedAttackRequest BindObservedSettlement(ObservedCommitContext context,AggregateLease owner,MapJournal journal,CombatQuestSnapshot expected)\n {\n  lock(gate)\n  {\n   RequireLease(owner);CheckExpected(expected);\n   if(!ObservedContextCurrent(context,owner,journal)||context.Settlement is not null)throw Conflict(\"observed_context_not_bindable\");\n   context.RootHash=current.AggregateSha256;context.RootRevision=current.StoreRevision;\n   return context.Settlement=new(context.Original.Intent,current.OrdinaryPoses!.PoseRevision);\n  }\n }\n public void RetireObservedCommitContext(ObservedCommitContext? context)\n {\n  lock(gate){if(context is not null&&ReferenceEquals(context,observedCommitContext)){context.Retired=true;ReleaseOrdinaryTargetWatch(context.Watch);observedCommitContext=null;}}\n }\n private bool ObservedContextCurrent(ObservedCommitContext? context,AggregateLease owner,MapJournal journal)=>context is not null&&ReferenceEquals(context,observedCommitContext)&&ReferenceEquals(context.Store,this)&&ReferenceEquals(context.Lease,owner)&&ReferenceEquals(context.Journal,journal)&&!context.Retired&&!context.Consumed&&IsOrdinaryTargetWatchCurrent(context.Watch,owner,journal,current);\n private void ValidateAndConsumeObservedCommit(ObservedCommitInvocation invocation,MapJournal journal,CombatMutation mutation)\n {\n  if(invocation.Context is not ObservedCommitContext context||!ReferenceEquals(invocation.Core,journal.RuntimeCore)||!ObservedContextCurrent(context,journal.Owner,journal)||context.Settlement is null||\n     invocation.Original!=context.Original||invocation.Settlement!=context.Settlement||invocation.Original.Intent!=invocation.Settlement.Intent||context.RootRevision!=current.StoreRevision||context.RootHash!=current.AggregateSha256||\n     invocation.Settlement.PoseRevision!=current.OrdinaryPoses!.PoseRevision||mutation.Kind!=\"Damage\"||mutation.EntityId!=context.Original.Intent.EntityId||mutation.RuntimeHit?.Target.PoseRevision!=invocation.Settlement.PoseRevision)\n   throw Conflict(\"observed_commit_identity_or_watch_changed\");\n  context.Consumed=true;ReleaseOrdinaryTargetWatch(context.Watch);\n }\n internal JournalAcknowledgement CommitObservedMap(MapJournal journal,WorldCombatCore core,ObservedAttackRequest original,ObservedAttackRequest settlement,CombatMutation mutation,ICombatCommitContext context)\n {\n  lock(gate)\n  {\n   try{return CommitMapChecked(journal,mutation,new(core,original,settlement,context));}\n   catch(QuestStoreConflictException){return new(JournalStatus.Rejected,\"\",\"\");}\n   catch{RetireOrdinaryTargetWatch();journal.Retired=true;return new(JournalStatus.OutcomeUnknown,\"\",\"\");}\n  }\n",
+          "text_sha256": "da87ba670cb1a811e84a7ccacb564e26ba1689413f5bd1f4a69f9d28eecce0a5"
+        }
+      ]
+    },
+    {
+      "id": "C-CONTRACT",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "server-business/All31Combat/core/Contracts.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/All31Combat/core/Contracts.cs",
+      "git_blob": "f69cf411f9ee512ad46dcbb929809f3227ef039e",
+      "source_level": "current-production-source",
+      "full_source_byte_identity": {
+        "bytes": 7320,
+        "sha256": "5090cf253577f69fefbdd7e3df16999814203432113db4104f4377458fdc5e93",
+        "git_blob_sha1": "f69cf411f9ee512ad46dcbb929809f3227ef039e"
+      },
+      "full_source_git_blob_verified": true,
+      "excerpt_line_endings": "Normalized to LF; full source identity above preserves retrieved original line endings.",
+      "excerpts": [
+        {
+          "start_line": 7,
+          "end_line": 14,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/All31Combat/core/Contracts.cs#L7-L14",
+          "text": "public static class NewCombatPolicy\n{\n    public const string Id=\"NEW-all31-source-gated-fixed-combat-v1\";\n    public const int MaximumHp=100,Damage=25,CooldownMilliseconds=750,RespawnMilliseconds=30_000;\n    public const int MaximumMutations=4096;\n    public const long MaximumLogicalMilliseconds=315_360_000_000L; // NEW ten-year bound, not wall-clock time.\n    public const double Range=1.5;\n    public static string Hash<T>(T value)=>Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(value))).ToLowerInvariant();\n",
+          "text_sha256": "1cd06a21593ee20568b3ae92290ad328c44ab67595a44df2aac61005f82f889d"
+        }
+      ]
+    },
+    {
+      "id": "C-WIRE",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "shared/New_ConfiguredObservedPreparedStrikeProtocol.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/shared/New_ConfiguredObservedPreparedStrikeProtocol.cs",
+      "git_blob": "8783eb713b6469ebb51a77a42a5b364e4471e5db",
+      "source_level": "current-production-source",
+      "full_source_byte_identity": {
+        "bytes": 4664,
+        "sha256": "7d74b7f5896d92505d1563192a9f678e36b82e94e87023d3ee49473fed7bf8c2",
+        "git_blob_sha1": "8783eb713b6469ebb51a77a42a5b364e4471e5db"
+      },
+      "full_source_git_blob_verified": true,
+      "excerpt_line_endings": "Normalized to LF; full source identity above preserves retrieved original line endings.",
+      "excerpts": [
+        {
+          "start_line": 4,
+          "end_line": 42,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/shared/New_ConfiguredObservedPreparedStrikeProtocol.cs#L4-L42",
+          "text": "// Separate explicit v2 component contract. Schema14 owner only; no Host/wire registration or default enablement.\npublic static class NewConfiguredObservedPreparedStrikeProtocol\n{\n public const string Mode=\"NEW-configured-observed-prepared-ordinary-strike-v2\";\n public const string Slot=\"prepared-ordinary-strike\";\n public const int PreparationMilliseconds=300;\n public static void Validate(NewObservedPreparedStrikeScope scope)\n {\n  ArgumentNullException.ThrowIfNull(scope);\n  if(scope.ConnectionGeneration<1||scope.CharacterId is not{Length:>0 and <=128}||scope.CharacterId.Any(char.IsControl)||\n     scope.MapId==0||scope.MapEpoch<1||scope.PlayerLifeSequence<1||!Hex(scope.CombatInstanceId,32))throw new InvalidDataException(\"prepared_strike_scope\");\n }\n public static void Validate(NewObservedPreparedStrikeStart request)\n {\n  ArgumentNullException.ThrowIfNull(request);Validate(request.Scope);var r=request.Attack;\n  if(request.Version!=1||request.Mode!=Mode||request.Slot!=Slot||request.PreparationSequence<1||r is null||r.Version!=1||r.RequestSequence<1||\n     r.MapId!=request.Scope.MapId||r.MapEpoch!=request.Scope.MapEpoch||r.WorldRevision<1||r.EntityId==0||r.Generation<1||r.TargetRevision<1||r.RuntimePoseRevision is not >0)\n   throw new InvalidDataException(\"prepared_strike_start\");\n }\n public static void Validate(NewObservedPreparedStrikeControl request)\n {\n  ArgumentNullException.ThrowIfNull(request);Validate(request.Scope);\n  if(request.Version!=1||request.Mode!=Mode||request.PreparationSequence<1)throw new InvalidDataException(\"prepared_strike_control\");\n }\n public static void Validate(NewObservedPreparedStrikeState state)\n {\n  ArgumentNullException.ThrowIfNull(state);Validate(state.Scope);\n  if(state.Version!=1||state.Mode!=Mode||state.Slot!=Slot||state.PreparationSequence<1||state.AttackSequence<1||\n     state.Phase is not(\"Preparing\" or \"Settling\" or \"Cancelled\" or \"Committed\" or \"Rejected\" or \"OutcomeUnknown\")||\n     state.Code is not{Length:>0 and <=96}||state.Code.Any(char.IsControl)||state.RemainingMilliseconds is <0 or >PreparationMilliseconds||\n     state.Phase!=\"Preparing\"&&state.RemainingMilliseconds!=0)throw new InvalidDataException(\"prepared_strike_state\");\n  if(state.Phase is \"Preparing\" or \"Settling\" or \"Committed\"?state.Code!=state.Phase:\n     !state.Code.StartsWith(state.Phase+\":\",StringComparison.Ordinal))throw new InvalidDataException(\"prepared_strike_phase_code\");\n  bool resultRequired=state.Phase is \"Committed\" or \"Rejected\";\n  if(resultRequired!=(state.AttackResult is not null))throw new InvalidDataException(\"prepared_strike_result_presence\");\n  if(state.AttackResult is{} result&&(result.Version!=1||result.RequestSequence!=state.AttackSequence||result.MapId!=state.Scope.MapId||result.MapEpoch!=state.Scope.MapEpoch||\n     result.WorldRevision<1||result.CombatInstanceId!=state.Scope.CombatInstanceId||result.CombatRevision<0||!Hex(result.Checkpoint,64)||\n     result.SourceDamageOutcome is not(null or \"hit\" or \"miss\")||\n     (state.Phase==\"Committed\"?result.Code!=\"Committed\":!result.Code.StartsWith(\"Rejected:\",StringComparison.Ordinal))))throw new InvalidDataException(\"prepared_strike_result\");\n",
+          "text_sha256": "2d96aecd3ecb1975ead66d8ade64f7312366bb109bd84f3938ff4c6fea695abd"
+        }
+      ]
+    }
+  ],
+  "archived_function_byte_verifications": [
+    {
+      "evidence_id": "G-COST",
+      "entry": "0x69ea1c",
+      "end_exclusive": "0x69fffb",
+      "bytes": 5599,
+      "sha256": "d16663014c5ce9ca5d41705b2e1d4a7f3537f20d238a1b45866d98adba060650",
+      "matched_archived_source_pin": true,
+      "fresh_original_elf_retrieved_or_executed": false
+    },
+    {
+      "evidence_id": "G-PERIODIC",
+      "entry": "0x69c818",
+      "end_exclusive": "0x69dbeb",
+      "bytes": 5075,
+      "sha256": "d6dcd832077dca01afdbd3aeaf35fb6dd38ca19ceba1948f8de4ad364180a917",
+      "matched_archived_source_pin": true,
+      "fresh_original_elf_retrieved_or_executed": false
+    },
+    {
+      "evidence_id": "G-STATE7",
+      "entry": "0x5bea98",
+      "end_exclusive": "0x5bf055",
+      "bytes": 1469,
+      "sha256": "691cbb02472edf107c3a62623e9503217aaa84e02ed09947cb20c0fa157048c7",
+      "matched_archived_source_pin": true,
+      "fresh_original_elf_retrieved_or_executed": false
+    },
+    {
+      "evidence_id": "G-FINISHED",
+      "entry": "0x5b55b6",
+      "end_exclusive": "0x5b55e4",
+      "bytes": 46,
+      "sha256": "b6fd7669c01782e7add7a3a0b668268d2f99fa65a9049ecea5b10d9da52726ca",
+      "matched_archived_source_pin": true,
+      "fresh_original_elf_retrieved_or_executed": false
+    },
+    {
+      "evidence_id": "G-LOOKUP",
+      "entry": "0x5d74f8",
+      "end_exclusive": "0x5d758e",
+      "bytes": 150,
+      "sha256": "2c4eb8a17bb8dcc9b32af944de9068701c35ae2866520729bea3c5564836988c",
+      "matched_archived_source_pin": true,
+      "fresh_original_elf_retrieved_or_executed": false
+    }
+  ],
+  "candidate_client_status": "Separate v2 client source candidate is not counted as published or tested at this fixed main baseline.",
+  "runtime_validation": {
+    "compiler": false,
+    "host": false,
+    "game": false,
+    "godot": false,
+    "original_elf": false,
+    "lua": false
+  }
+}
