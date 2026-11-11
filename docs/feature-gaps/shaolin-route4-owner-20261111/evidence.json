@@ -1,0 +1,803 @@
+{
+  "schema": 1,
+  "status": "STATIC_SOURCE_COMPARISON_AND_UNIMPLEMENTED_NEXT_STEP",
+  "comparison_commit": "1e366703b6a5400902528e3dd58743ba9c85c749",
+  "original_commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "sources": [
+    {
+      "id": "N283T",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "1e366703b6a5400902528e3dd58743ba9c85c749",
+      "path": "server-business/Online/Quest283Transactions/Transaction.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/Quest283Transactions/Transaction.cs",
+      "bytes": 16882,
+      "git_blob_sha1": "19793f578936020088429f8bbcab9ebb3add7eca",
+      "sha256": "8c87176b334d3f4335da62a59ec891ae92f6afcecbaf7dcc76b7b8ed0219f11c",
+      "encoding": "utf-8",
+      "meaning": "Current real v3 private whole-state stage, save, publication, Route0 precondition and Sect1 writer",
+      "excerpts": [
+        {
+          "first_line": 119,
+          "last_line": 146,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/Quest283Transactions/Transaction.cs#L119-L146",
+          "text": "            string before = prepared?.BeforeSha256 ?? Quest283Admission.Fingerprint(store.State);\n            var next = JsonSerializer.Deserialize<OnlineState>(JsonSerializer.SerializeToUtf8Bytes(store.State, BusinessStore.Json), BusinessStore.Json)!;\n            var p = next.AdventurePlayers[caller.CharacterId]; var a = next.Gameplay.Actors[caller.CharacterId];\n            long beforeExp = p.Experience;\n            if (action == Quest283Action.Accept)\n            {\n                int slot = Enumerable.Range(2968, 10).First(s => p.Tasks[s] == 0);\n                p.Tasks[slot] = Quest283Policy.Task;\n                p.Tasks[3017] &= ~Quest283Policy.CompletionMask;\n                p.Tasks[3359] = 21; // source1098 SET, not generic241 increment.\n                p.Quest283 = new(); // source969, one persisted statistic.\n            }\n            else\n            {\n                int slot = Enumerable.Range(2968, 10).Single(s => p.Tasks[s] == Quest283Policy.Task);\n                for (int offset = 0; offset <= 30; offset += 10) p.Tasks[slot + offset] = 0;\n                p.Tasks[3017] |= Quest283Policy.CompletionMask;\n                p.Experience = StarterStoryPolicy.AwardExperience(p.Experience, 500); //251 before783.\n                StageProfile(p, a, request, now); // pure staging, no revision increment.\n            }\n            p.Revision = checked(p.Revision + 1); a.Revision = checked(a.Revision + 1);\n            var history = p.OrdinaryGrowth?.Receipts ?? [];\n            var receipt = Quest283Policy.Receipt(new(kind, request, now, a.Revision, p.Revision,\n                beforeExp, p.Experience, a.Level, a.Potential!.Value, history.Count,\n                OrdinaryProgressionPolicy.HistoryDigest(history), Quest283Policy.Completion282Hash(p),\n                action == Quest283Action.Accept ? \"\" : p.Quest283!.Acceptance.Sha256));\n            if (action == Quest283Action.Accept) p.Quest283!.Acceptance = receipt; else p.Quest283!.Completion = receipt;\n            BusinessStore.Validate(next);"
+        },
+        {
+          "first_line": 150,
+          "last_line": 185,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/Quest283Transactions/Transaction.cs#L150-L185",
+          "text": "            void Fence()\n            {\n                RequireHeldIdentity();\n                if (Quest283Admission.Fingerprint(store.State) != before) throw new InvalidOperationException(\"quest283_preimage_stale\");\n                string? code = authorize(caller, true) ?? contact(caller, action);\n                if (code is not null) throw new InvalidOperationException(code);\n                if (!otherSaved()) throw new InvalidOperationException(\"quest283_other_save_pending\");\n                RequireHeldIdentity();\n                if (Quest283Admission.Fingerprint(store.State) != before) throw new InvalidOperationException(\"quest283_preimage_stale\");\n            }\n            prepared?.RequireUnchanged(store);\n            Fence();\n            // The store owns replacement-attempted tracking. An exception after\n            // any possible replacement is recovery-required, regardless of type.\n            ownsHold = true;\n            store.WritePreparedWholeTransition(next, before, Fence);\n            // No callbacks, allocations or validations after this point. Retain\n            // OnlineState, Gameplay, player, actor, inventory/economy identities.\n            heldPlayer.Tasks = p.Tasks;\n            heldPlayer.Experience = p.Experience;\n            heldPlayer.Sect = p.Sect;\n            heldPlayer.OrdinaryProgression = p.OrdinaryProgression;\n            heldPlayer.Quest283 = p.Quest283;\n            heldPlayer.Revision = p.Revision;\n            heldActor.Revision = a.Revision;\n            store.CompletePreparedWholePublication(); ownsHold = false;\n            return success;\n        }\n        catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidOperationException or InvalidDataException or JsonException or OverflowException)\n        {\n            if (store.WholeTransitionUnpublished || store.WholeTransitionReplacementAttempted)\n            {\n                faulted = true; store.LatchWholeTransitionRecoveryRequired();\n                return Reject(\"quest283_cold_reload_required\", false);\n            }\n            return Reject(e is IOException or UnauthorizedAccessException ? \"quest283_save_failed\" : \"quest283_admission_failed\", false);"
+        },
+        {
+          "first_line": 195,
+          "last_line": 225,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/Quest283Transactions/Transaction.cs#L195-L225",
+          "text": "    internal static string FinishEligibility(OnlineState state, StoredAdventurePlayer p, LearningActor a, Quest283Request request, long now)\n    {\n        if (p.Quest283 is null) return \"quest283_acceptance_required\";\n        if (p.Quest283.Completion is not null) return \"quest283_already_completed\";\n        if (p.Revision != request.ExpectedPlayerRevision || a.Revision != request.ExpectedActorRevision) return \"quest283_revision_stale\";\n        int reserve = FactionTravel.FactionTravelPolicy.ReservedRevisions(p);\n        if (p.Revision >= AdventureInitialPolicy.MaximumRevision-reserve || a.Revision >= long.MaxValue-reserve) return \"quest283_revision_exhausted\";\n        if (p.Hp <= 0 || !Quest283SkillCompatibility.FinishMapFightSupported(p,a) || p.Sect != 0 || p.Route != 0 || p.OrdinaryProgression is not null) return \"quest283_actor_unavailable\";\n        if (!Quest283SkillCompatibility.PersistedIdle(state,p.CharacterId)) return \"quest283_skill_pending\";\n        if (now < Quest283SkillCompatibility.LatestCompatibleTime(state,p.CharacterId)) return \"quest283_clock_unsupported\";\n        if (p.OrdinaryGrowth?.Receipts.Any(r => !r.Timer.Completed) == true) return \"quest283_growth_timer_pending\";\n        if (OrdinaryCraftingPolicy.Pending(p) is not null) return \"quest283_craft_pending\";\n        if (now < p.Quest283.Acceptance.Data.UnixMs || now > DateTimeOffset.MaxValue.ToUnixTimeMilliseconds() ||\n            p.OrdinaryGrowth?.Receipts.Any(r => r.Timer.CompletedUnixMs > now) == true ||\n            p.OrdinaryCrafting?.Receipts.Any(r => r.TerminalUnixMs > now) == true) return \"quest283_clock_unsupported\";\n        if (p.Inventory.FreeCells < 3 || p.Inventory.MaximumWeight - p.Inventory.CurrentWeight < 50) return \"quest283_inventory_reserve\";\n        return \"\";\n    }\n    // v2 StageShaolinProfile is deliberately unchanged and not called here.\n    private static void StageProfile(StoredAdventurePlayer p, LearningActor a, Quest283Request request, long now)\n    {\n        var receipts = p.OrdinaryGrowth?.Receipts ?? [];\n        p.OrdinaryProgression = new()\n        {\n            Version = OrdinaryProgressionPolicy.Quest283Version, PolicyId = OrdinaryProgressionPolicy.Quest283Id,\n            CreationSha256 = p.PolicySha256, RequestId = request.RequestId, Generation = request.Generation,\n            ExpectedActorRevision = a.Revision, ExpectedPlayerRevision = p.Revision, AcceptedUnixMs = now,\n            HistoricalReceiptCount = receipts.Count, HistoricalReceiptsSha256 = OrdinaryProgressionPolicy.HistoryDigest(receipts),\n            EarnedPotentialAtAdoption = a.Potential!.Value\n        };\n        p.Sect = 1;"
+        }
+      ]
+    },
+    {
+      "id": "N283A",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "1e366703b6a5400902528e3dd58743ba9c85c749",
+      "path": "server-business/Online/Quest283Transactions/Admission.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/Quest283Transactions/Admission.cs",
+      "bytes": 9802,
+      "git_blob_sha1": "ef630fdf90cd0755bb8e938560c4fe217c55b23c",
+      "sha256": "350e5f40bf666b5f88f41af65d01b44ce07e6ea414b71ac5168285ef646a1681",
+      "encoding": "utf-8",
+      "meaning": "Real sequential ordinary282 admission, not fabricated level or receipt",
+      "excerpts": [
+        {
+          "first_line": 69,
+          "last_line": 81,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/Quest283Transactions/Admission.cs#L69-L81",
+          "text": "    // Literal condition347 OR condition302 only. The rest of original283's\n    // predicate and runtime contact are NOT represented by this one boolean.\n    internal static bool SourceLevelOrCompleted282(int level, int rebirthCount, bool completed282) =>\n        checked((long)rebirthCount * 100 + level) >= 10 || completed282;\n    internal static string Fingerprint(OnlineState state) =>\n        AdventureInitialPolicy.Digest(JsonSerializer.Serialize(state, BusinessStore.Json));\n\n    internal static void RequireStoreAvailable(BusinessStore store)\n    {\n        if (store.WholeTransitionUnpublished || store.SecondLessonUnpublished)\n            throw new InvalidOperationException(\"quest283_cold_reload_required\");\n        if (store.HasPreparedWholeHold || store.PendingWantedMapEntry is not null)\n            throw new InvalidOperationException(\"quest283_store_transition_pending\");"
+        },
+        {
+          "first_line": 98,
+          "last_line": 118,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/Quest283Transactions/Admission.cs#L98-L118",
+          "text": "            if (!state.Characters.TryGetValue(characterId, out var owner) ||\n                owner.ProvenanceKind != AdventureInitialPolicy.ProvenanceKind ||\n                !state.AdventurePlayers.TryGetValue(characterId, out var p) ||\n                !state.Gameplay.Actors.TryGetValue(characterId, out var a))\n                return Reject(\"quest283_ordinary_origin_required\");\n            if (p.CharacterGeneration != request.Generation || a.Generation != request.Generation)\n                return Reject(\"quest283_generation_stale\");\n            if (p.Revision != request.ExpectedPlayerRevision || a.Revision != request.ExpectedActorRevision)\n                return Reject(\"quest283_revision_stale\");\n            if (p.Revision >= AdventureInitialPolicy.MaximumRevision || a.Revision == long.MaxValue)\n                return Reject(\"quest283_revision_exhausted\");\n            if (!AdventureInitialPolicy.ProfileValid(p) || p.Gender != \"male\" || p.Sect != 0 || p.Route != 0 ||\n                p.OrdinaryProgression is not null || p.MaxHp != AdventureInitialPolicy.InitialHp ||\n                !OrdinaryProgressionPolicy.GrowthProfileValid(p) || !Quest283SkillCompatibility.OwnerSupported(state,characterId))\n                return Reject(\"quest283_profile_unsupported\");\n            if (p.Hp <= 0 || p.Position.Map != 100 || a.Map != 100 || a.Travel is not { FightState: 0 } || a.Level is < 1 or > 12)\n                return Reject(\"quest283_actor_unavailable\");\n            if (!Quest283SkillCompatibility.PersistedIdle(state,characterId)) return Reject(\"quest283_skill_pending\");\n            if (now < Quest283SkillCompatibility.LatestCompatibleTime(state,characterId)) return Reject(\"quest283_clock_unsupported\");\n            if (p.OrdinaryGrowth is null && (a.Level != 1 || a.Potential != 0))\n                return Reject(\"quest283_growth_history_required\");"
+        },
+        {
+          "first_line": 128,
+          "last_line": 147,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/Quest283Transactions/Admission.cs#L128-L147",
+          "text": "            // NEW supported subdomain: real sequential ordinary male261–282.\n            // Level10 alone satisfies the source disjunction, but is insufficient\n            // here. Never fabricate missing tasks or growth history to bridge it.\n            if (p.NoviceHunting?.Completions.TryGetValue(282, out var completion) != true ||\n                (p.Tasks.GetValueOrDefault(3017) & 4L) == 0 || p.Tasks[3359] != 20)\n                return Reject(\"quest283_completed282_required\");\n            if (Enumerable.Range(2968, 10).Any(slot => p.Tasks[slot] != 0))\n                return Reject(\"quest283_active_task_conflict\");\n            if (p.Inventory.FreeCells < StarterStoryPolicy.RequiredFreeCells ||\n                p.Inventory.MaximumWeight - p.Inventory.CurrentWeight < StarterStoryPolicy.RequiredWeight)\n                return Reject(\"quest283_inventory_reserve\");\n            if (!SourceLevelOrCompleted282(a.Level, 0, true))\n                return Reject(\"quest283_source_disjunction_failed\");\n            // Empty actual history is hashed as [] and stays null in OnlineState.\n            // No version2 profile call, automatic level change or manufactured\n            // receipt is used to make the future faction stage appear eligible.\n            var history = receipts ?? [];\n            return new(true, \"\", new(characterId, request, Fingerprint(state),\n                AdventureInitialPolicy.Digest(JsonSerializer.Serialize(completion, BusinessStore.Json)),\n                OrdinaryProgressionPolicy.HistoryDigest(history), history.Count, a.Potential!.Value, now));"
+        }
+      ]
+    },
+    {
+      "id": "N283V",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "1e366703b6a5400902528e3dd58743ba9c85c749",
+      "path": "server-business/Online/Quest283Transactions/Models.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/Quest283Transactions/Models.cs",
+      "bytes": 10669,
+      "git_blob_sha1": "11ce1036ceca7607c99174f66defde1d57af9092",
+      "sha256": "e3e39f9074ead92bd9700a347a48c7a133a6bcc3c66cc5bb26a4d122c4d73d12",
+      "encoding": "utf-8",
+      "meaning": "Route0 owner schema and finite experience event tail",
+      "excerpts": [
+        {
+          "first_line": 47,
+          "last_line": 61,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/Quest283Transactions/Models.cs#L47-L61",
+          "text": "    internal static void Validate(OnlineState state)\n    {\n        foreach (var (id, p) in state.AdventurePlayers)\n        {\n            if (p.Quest283 is not { } q) continue;\n            var a = state.Gameplay.Actors[id];\n            if (q.Version != 1 || q.PolicyId != Id || q.SourcePrizeSha256 != Quest283Admission.SourcePrizeSha256 ||\n                q.MainTaskSlB != 1 || q.Acceptance?.Data is not { } accepted ||\n                !AdventureInitialPolicy.ProfileValid(p) || p.Gender != \"male\" || p.Route != 0 || p.MaxHp != AdventureInitialPolicy.InitialHp ||\n                a.Level is < 1 or > 12 || a.Level != (p.OrdinaryGrowth?.Receipts.Count ?? 0) + 1 ||\n                a.Potential != (p.OrdinaryGrowth?.Receipts.Sum(r => r.PotentialGain) ?? 0) ||\n                state.Characters[id].ProvenanceKind != AdventureInitialPolicy.ProvenanceKind ||\n                p.NoviceHunting?.Completions.ContainsKey(282) != true || p.Tasks[3359] != 21 ||\n                !Quest283SkillCompatibility.OwnerSupported(state,id))\n                throw new InvalidDataException(\"quest283_schema\");"
+        },
+        {
+          "first_line": 75,
+          "last_line": 92,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/Quest283Transactions/Models.cs#L75-L92",
+          "text": "                CheckReceipt(q.Completion!, \"finish\", q.Acceptance.Sha256, p, a.Revision);\n                if (active != 0 || (p.Tasks[3017] & CompletionMask) == 0 || p.Sect != 1 ||\n                    completed.Request.RequestId == accepted.Request.RequestId || completed.UnixMs < accepted.UnixMs ||\n                    completed.Request.ExpectedActorRevision < accepted.ActorRevision ||\n                    completed.Request.ExpectedPlayerRevision < accepted.PlayerRevision || completed.GrowthCount < accepted.GrowthCount ||\n                    p.OrdinaryProgression is not { Version: OrdinaryProgressionPolicy.Quest283Version } m ||\n                    m.RequestId != completed.Request.RequestId || m.Generation != completed.Request.Generation ||\n                    m.ExpectedActorRevision != completed.Request.ExpectedActorRevision || m.ExpectedPlayerRevision != completed.Request.ExpectedPlayerRevision ||\n                    m.AcceptedUnixMs != completed.UnixMs || m.HistoricalReceiptCount != completed.GrowthCount ||\n                    m.HistoricalReceiptsSha256 != completed.GrowthSha256 || m.EarnedPotentialAtAdoption != completed.Potential)\n                    throw new InvalidDataException(\"quest283_completion_partial\");\n            }\n            var history = p.OrdinaryGrowth?.Receipts ?? [];\n            foreach (var r in history.Skip(accepted.GrowthCount))\n                if (r.ExpectedActorRevision < accepted.ActorRevision || r.ExpectedPlayerRevision < accepted.PlayerRevision || r.AcceptedUnixMs < accepted.UnixMs)\n                    throw new InvalidDataException(\"quest283_future_growth_fence\");\n            ValidateExperienceTail(p, accepted, completed);\n            Quest283SkillCompatibility.ValidateLessonOrder(state,p);"
+        },
+        {
+          "first_line": 127,
+          "last_line": 147,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/Quest283Transactions/Models.cs#L127-L147",
+          "text": "    // NEW bounded post282 EXP domain. Real later rabbit deaths and manual growth\n    // are retained; another EXP source needs its own real event adapter here.\n    // Unkeyed consistency only, not whole-file rewrite protection or GS signing.\n    private static void ValidateExperienceTail(StoredAdventurePlayer p, Quest283ReceiptData accept, Quest283ReceiptData? finish)\n    {\n        List<(long Revision, long? Before, long? After, long Cost)> events = [];\n        foreach (var g in (p.OrdinaryGrowth?.Receipts ?? []).Skip(accept.GrowthCount))\n            events.Add((checked(g.ExpectedPlayerRevision + 1), null, null, g.Cost));\n        foreach (var rabbit in p.NoviceHunting!.Rabbits.Where(r => r.DeathRevision > accept.PlayerRevision))\n            events.Add((rabbit.DeathRevision, rabbit.ExperienceBefore, rabbit.ExperienceAfter, 0));\n        if (finish is not null) events.Add((finish.PlayerRevision, finish.ExperienceBefore, finish.ExperienceAfter, 0));\n        if (events.Any(e => e.Revision <= accept.PlayerRevision || e.Revision > p.Revision) || events.Select(e => e.Revision).Distinct().Count() != events.Count)\n            throw new InvalidDataException(\"quest283_experience_event_order\");\n        long expected = accept.ExperienceAfter;\n        foreach (var e in events.OrderBy(e => e.Revision))\n        {\n            if (e.Before is { } before && before != expected) throw new InvalidDataException(\"quest283_experience_chain\");\n            expected = e.After ?? checked(expected - e.Cost);\n            if (expected < 0) throw new InvalidDataException(\"quest283_experience_insufficient\");\n        }\n        if (p.Experience != expected) throw new InvalidDataException(\"quest283_experience_tail\");"
+        }
+      ]
+    },
+    {
+      "id": "NPROG",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "1e366703b6a5400902528e3dd58743ba9c85c749",
+      "path": "server-business/Online/OrdinaryProgression/OrdinaryProgressionModels.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/OrdinaryProgression/OrdinaryProgressionModels.cs",
+      "bytes": 5976,
+      "git_blob_sha1": "cc7352d810643c69d19b5b01dce0edf61c6d54fc",
+      "sha256": "ad706cf51388da0e4cc006c1e56759e56e5bd83065df93a05c90c949a3d75ff1",
+      "encoding": "utf-8",
+      "meaning": "v3 versus v2; Route0, real potential and no allocation ledger",
+      "excerpts": [
+        {
+          "first_line": 20,
+          "last_line": 29,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/OrdinaryProgression/OrdinaryProgressionModels.cs#L20-L29",
+          "text": "    [JsonRequired] public int FromSect { get; set; }\n    [JsonRequired] public int FromRoute { get; set; }\n    [JsonRequired] public int ToSect { get; set; } = 1;\n    [JsonRequired] public int ToRoute { get; set; }\n    [JsonRequired] public int HistoricalReceiptCount { get; set; }\n    [JsonRequired] public string HistoricalReceiptsSha256 { get; set; } = \"\";\n    [JsonRequired] public long EarnedPotentialAtAdoption { get; set; }\n    // This domain explicitly admits no allocations. A future allocator/reset\n    // needs its own actual spend/refund ledger, never fabricated base stats.\n    [JsonRequired] public long AllocatedPotential { get; set; }"
+        },
+        {
+          "first_line": 35,
+          "last_line": 45,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/OrdinaryProgression/OrdinaryProgressionModels.cs#L35-L45",
+          "text": "    internal const int Version = 2;\n    internal const int Quest283Version = 3;\n    internal const string Quest283Id = \"new-ordinary-quest283-actual-history-shaolin-v3\";\n    internal const string Id = \"new-ordinary-growth-compatibility-shaolin-profile-v2\";\n    // Original gtask_prize.txt identity; prize783 is SetPlayerFaction(1).\n    internal const string SourceSha256 = \"2d0886728481f1f28d62b1bb35b8ca5f523c975e0767b7e5edfaa85fa951680f\";\n    internal static string HistoryDigest(IEnumerable<StoredOrdinaryGrowthReceipt> receipts) =>\n        AdventureInitialPolicy.Digest(JsonSerializer.Serialize(receipts.ToArray(), BusinessStore.Json));\n    internal static bool GrowthProfileValid(StoredAdventurePlayer player) =>\n        player.Route == 0 && player.MaxHp == AdventureInitialPolicy.InitialHp && (player.CombatResources is null || OrdinaryCombat.OrdinaryCombatTrainingPolicy.IsResourceShapeValid(player.CombatResources)) &&\n        (player.OrdinaryProgression is null ? player.Sect == 0 : player.Sect == 1);"
+        },
+        {
+          "first_line": 52,
+          "last_line": 69,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/OrdinaryProgression/OrdinaryProgressionModels.cs#L52-L69",
+          "text": "            bool quest283 = m.Version == Quest283Version && m.PolicyId == Quest283Id && p.Quest283?.Completion is not null;\n            var receipts = growth?.Receipts ?? [];\n            int minimum = quest283 ? 0 : 9;\n            if ((!quest283 && (m.Version != Version || m.PolicyId != Id)) || m.SourceSha256 != SourceSha256 ||\n                !AdventureInitialPolicy.ProfileValid(p) || p.Gender != \"male\" || m.CreationSha256 != p.PolicySha256 ||\n                m.Generation != p.CharacterGeneration || m.Generation != a.Generation || !OrdinaryGrowthPolicy.RequestValid(m.RequestId) ||\n                m.FromSect != 0 || m.FromRoute != 0 || m.ToSect != 1 || m.ToRoute != 0 || !GrowthProfileValid(p) ||\n                state.CombatSkills.ContainsKey(id) || (state.ActiveSkills.ContainsKey(id)&&!ActiveSkills.ActiveSkillService.IsOrdinaryOwner(state,id)) ||\n                receipts.Count < minimum || receipts.Count > 11 || m.HistoricalReceiptCount < minimum || m.HistoricalReceiptCount > 11 ||\n                (receipts.Count == 0 && (growth is not null || a.Level != 1 || a.Potential != 0)) ||\n                m.HistoricalReceiptCount > receipts.Count || receipts.Any(r => r is null || r.Timer is null) ||\n                m.ExpectedActorRevision < 1 || m.ExpectedActorRevision >= a.Revision ||\n                m.ExpectedPlayerRevision < 1 || m.ExpectedPlayerRevision >= p.Revision ||\n                m.AcceptedUnixMs < p.CreatedUtc.ToUnixTimeMilliseconds() || m.AcceptedUnixMs > DateTimeOffset.MaxValue.ToUnixTimeMilliseconds() ||\n                m.AllocatedPotential != 0 || m.EarnedPotentialAtAdoption != receipts.Take(m.HistoricalReceiptCount).Sum(r => r.PotentialGain) ||\n                a.Potential != receipts.Sum(r => r.PotentialGain) ||\n                m.HistoricalReceiptsSha256 != HistoryDigest(receipts.Take(m.HistoricalReceiptCount)))\n                throw new InvalidDataException(\"ordinary_progression_schema\");"
+        }
+      ]
+    },
+    {
+      "id": "N283H",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "1e366703b6a5400902528e3dd58743ba9c85c749",
+      "path": "server-business/Online/BusinessServer.Quest283.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/BusinessServer.Quest283.cs",
+      "bytes": 20259,
+      "git_blob_sha1": "4ef81736569030154e94cb0668421ef8e94c000d",
+      "sha256": "5a92110fbae8f5de89574645f39c1212d77df386cb23c093c20124f2f39c4fd2",
+      "encoding": "utf-8",
+      "meaning": "Selected owner, session/epoch, Ready, menu and authoritative contact",
+      "excerpts": [
+        {
+          "first_line": 47,
+          "last_line": 91,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/BusinessServer.Quest283.cs#L47-L91",
+          "text": "    private bool Quest283Owner(Peer peer,uint id)=>!_disposed&&!_stop.IsCancellationRequested&&!peer.Stop.IsCancellationRequested&&!peer.TravelTerminal&&HasLiveIdentity(peer)&&\n        peer.Character==id&&_selected.TryGetValue(id,out long owner)&&owner==peer.Id&&peer.Account is not null&&\n        _store.State.Characters.TryGetValue(id,out var c)&&c.Account==peer.Account&&c.ProvenanceKind==AdventureInitialPolicy.ProvenanceKind&&\n        _store.State.AdventurePlayers.TryGetValue(id,out var p)&&_store.State.Gameplay.Actors.TryGetValue(id,out var a)&&\n        p.CharacterGeneration==a.Generation&&_travelSelections.TryGetValue(peer.Id,out var selection)&&selection.Generation==p.CharacterGeneration;\n    private string? Quest283Authority(Peer peer,uint id,bool full)\n    {\n        if(!Quest283Owner(peer,id))return \"not_selected\";\n        if(!_quest283Enabled||_quest283 is null)return \"quest283_disabled\";\n        var p=_store.State.AdventurePlayers[id];var a=_store.State.Gameplay.Actors[id];var selection=_travelSelections[peer.Id];\n        var movement=_adventureMovement?.State(id,peer.Id);\n        if(movement is null||movement.Session!=selection.Session||selection.Epoch!=(FactionTravelPolicy.Last(p)?.Sha256??\"initial\"))return \"quest283_session_stale\";\n        if(!selection.Enabled)return \"quest283_travel_disabled\";\n        if(!selection.Ready)return \"map_loading\";\n        if(!TravelSourcesSaved())return \"quest283_other_save_pending\";\n        if(!full)return null; // Existing durable receipt: observation only, no mutation.\n        if(_adventureMovement!.IsFullyStopped(id,peer.Id)!=true)return \"quest283_moving\";\n        if(_npc.HasOwnedInteraction(new(id,a.Generation))||_ordinaryCrafting?.HasPending(id)==true||\n            p.OrdinaryGrowth?.Receipts.Any(r=>!r.Timer.Completed)==true||_activeSkills?.TravelIdle(id)==false)return \"quest283_busy\";\n        if(p.Hp<=0||a.Travel is null||a.Travel.PartyId is not null)return \"quest283_actor_unavailable\";\n        if(_quest283Intent is{} intent)\n        {\n            string? expected=Quest283Expectations(peer,id,intent.Generation,intent.ExpectedActorRevision,intent.ExpectedPlayerRevision,intent.ExpectedPositionRevision,intent.MovementSession,intent.MapEpoch);\n            if(expected is not null)return expected;\n            var menu=CurrentQuest283Menu(peer,id);\n            if(menu is null||menu.Wire.Token!=intent.MenuToken||menu.Wire.Action!=intent.Action)return \"quest283_menu_stale\";\n        }\n        return null;\n    }\n    private string? Quest283Expectations(Peer peer,uint id,int generation,long actorRevision,long playerRevision,long positionRevision,string session,string epoch)\n    {\n        var p=_store.State.AdventurePlayers[id];var a=_store.State.Gameplay.Actors[id];var move=_adventureMovement?.State(id,peer.Id);\n        if(move is null)return \"quest283_session_stale\";\n        if(generation!=p.CharacterGeneration)return \"quest283_generation_stale\";\n        if(actorRevision!=a.Revision||playerRevision!=p.Revision||positionRevision!=move?.PositionRevision)return \"quest283_revision_stale\";\n        if(session!=move.Session||epoch!=(FactionTravelPolicy.Last(p)?.Sha256??\"initial\"))return \"quest283_session_stale\";\n        return null;\n    }\n    private string? Quest283Contact(uint id,Quest283Action action)\n    {\n        var p=_store.State.AdventurePlayers[id];var a=_store.State.Gameplay.Actors[id];\n        if(action==Quest283Action.Accept)\n            return p.Position.Map==100&&a.Map==100&&a.Travel is{FightState:0}&&_adventureNavigation?.CanContact(p.Position,Quest283Contract.Yesou)==true?null:\"quest283_yesou_contact_required\";\n        return p.Position.Map==204&&a.Map==204&&a.Travel is{FightState:1}&&FactionTravelPolicy.Away(p)&&\n            FactionTravelPolicy.CurrentBindingValid(p)&&_adventureMaps?.CanContactXuanci(p.Position)==true?null:\"quest283_xuanci_contact_required\";"
+        }
+      ]
+    },
+    {
+      "id": "NMOBILE",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "1e366703b6a5400902528e3dd58743ba9c85c749",
+      "path": "server-business/Online/BusinessServer.MobileBootstrap.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/BusinessServer.MobileBootstrap.cs",
+      "bytes": 98436,
+      "git_blob_sha1": "332af28b9e883edae7243486d3665262f79506cc",
+      "sha256": "430c63b43b21151a862baf8b0f5a58913243d99317c83b36014b3ee27a45381b",
+      "encoding": "utf-8",
+      "meaning": "Bounded Mobile domain excludes faction travel and quest283",
+      "excerpts": [
+        {
+          "first_line": 231,
+          "last_line": 242,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/BusinessServer.MobileBootstrap.cs#L231-L242",
+          "text": "        if(mobile.PollMilliseconds is <1 or >1000||o.AdventureNavigationPath is null||\n            o.WantedSourceRoot is not null||o.WantedCatalogRoot is not null||o.WantedTurnInRoot is not null||\n            o.WantedLifecycleRoot is not null||o.WantedCombatConfig is not null||o.WantedDeathSourceRoot is not null||\n            o.WantedExperienceRoot is not null||o.WantedWarrantRoot is not null||o.WantedRecoveryEnabled||o.PlayerGrowthRoot is not null||\n            (!mobile.EnableStarter261&&(o.StarterStoryRoot is not null||o.StarterStoryEnabled))||o.CityTourRoot is not null||o.CombatSkillRoot is not null||\n            o.CombatIsolatedQaEnabled||o.CombatQaInitialSeed is not null||o.ActiveSkillQaEnabled||o.ActiveSkillQaInitialSeed is not null||\n            o.StarterTrainingRoot is not null||o.StarterTownRoot is not null||o.StarterTownTeacherGuardPolicy is not null||\n            (!mobile.EnableManualLevelUp&&(o.OrdinaryGrowthRoot is not null||o.OrdinaryGrowthExperienceRoot is not null))||o.NoviceHuntingRoot is not null||\n            o.OrdinaryCraftingRoot is not null||o.OrdinaryStorageEnabled||o.OrdinaryCombatEnabled||o.AdventurePathEnabled||\n            o.FactionTravelEnabled||o.ShaolinNavigationPath is not null||o.Quest283Enabled||o.CombatTestEnabled||\n            o.CombatTestMapRoot is not null||o.CombatTestItemRoot is not null||o.CombatTestRulesPath is not null)\n            throw new InvalidDataException(\"mobile_bootstrap_requires_bounded_map100_profile\");"
+        }
+      ]
+    },
+    {
+      "id": "N293",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "1e366703b6a5400902528e3dd58743ba9c85c749",
+      "path": "server-business/Online/Quest293Planning/Quest293FlowPlan.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/Quest293Planning/Quest293FlowPlan.cs",
+      "bytes": 11942,
+      "git_blob_sha1": "e69035af82330143db734a9b245f5906bfb93465",
+      "sha256": "2bedfe6cd7dd324472427a26501967eb677836522bd7580d6260cd67756c6014",
+      "encoding": "utf-8",
+      "meaning": "Actual stored283 read-only planner, closed production and required Host adapter",
+      "excerpts": [
+        {
+          "first_line": 20,
+          "last_line": 45,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/Quest293Planning/Quest293FlowPlan.cs#L20-L45",
+          "text": "// A two-phase READ-ONLY plan derived from a fully validated current store. It is\n// neither an accepted293 receipt nor a staged OnlineState. The completion preview\n// assumes no intervening state changes. Runtime admission and commits stay closed.\ninternal sealed class PreparedQuest293Flow\n{\n    internal const string PolicyId = \"new-quest293-readonly-source-flow-plan-v1\";\n    internal uint CharacterId { get; }\n    internal Quest293PlanRequest Request { get; }\n    internal string BeforeSha256 { get; }\n    internal string Completed283ReceiptSha256 { get; }\n    internal string SourceDigest { get; }\n    internal int ObservedFreeCells { get; }\n    internal long ObservedRemainingWeight { get; }\n    internal int ReturnRevisionReserve { get; }\n    internal Quest293StagePreview Acceptance { get; }\n    internal Quest293StagePreview Completion { get; }\n    internal string PlanSha256 { get; }\n    internal bool ProductionAdmission => false;\n    internal static readonly ImmutableArray<string> MissingRuntimeDependencies =\n    [\n        \"Quest293 accepted/completed receipt schema and full BusinessStore validators\",\n        \"Quest283 EXP-tail compatibility for source reward246 and all intervening real events\",\n        \"Authenticated selected owner and authoritative Xuanci/Xuanming contact at each phase\",\n        \"Actual293 durable whole-transition replacement, in-place publication and cold replay\",\n        \"Runtime inventory reserve, timer, interaction, capacity and identity fences at each phase\",\n        \"Source-bound Xuanming GS spawn/contact and client target/dialog integration\""
+        },
+        {
+          "first_line": 60,
+          "last_line": 65,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/Quest293Planning/Quest293FlowPlan.cs#L60-L65",
+          "text": "    internal static void RequireProductionAdmission() => throw new InvalidOperationException(\"quest293_production_admission_closed\");\n\n    // Only this entry point creates plans. No completed283 boolean, supplied\n    // balance, inventory facts, receipt digest or fake accepted293 state is taken.\n    internal static Quest293PlanResult Prepare(BusinessStore store, Quest293SourceCatalog source,\n        uint characterId, Quest293PlanRequest request)"
+        },
+        {
+          "first_line": 72,
+          "last_line": 110,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/Quest293Planning/Quest293FlowPlan.cs#L72-L110",
+          "text": "            RequireAvailable(store);\n            BusinessStore.Validate(store.State);\n            var state = store.State;\n            if (!state.Characters.TryGetValue(characterId, out var c) ||\n                c.ProvenanceKind != AdventureInitialPolicy.ProvenanceKind ||\n                !state.AdventurePlayers.TryGetValue(characterId, out var p) ||\n                !state.Gameplay.Actors.TryGetValue(characterId, out var a))\n                return Deny(\"quest293_ordinary_origin_required\");\n            if (request.Generation != p.CharacterGeneration || request.Generation != a.Generation)\n                return Deny(\"quest293_generation_stale\");\n            if (request.ExpectedActorRevision != a.Revision || request.ExpectedPlayerRevision != p.Revision)\n                return Deny(\"quest293_revision_stale\");\n            // NEW budget: two separate future transactions each own one\n            // revision, while an existing Away journey must retain its actual\n            // FactionTravel return reserve. Do not hard-code that contract.\n            int returnReserve = FactionTravelPolicy.ReservedRevisions(p);\n            if (!RevisionBudgetAvailable(a.Revision, p.Revision, returnReserve))\n                return Deny(\"quest293_revision_exhausted\");\n            if (p.Quest283?.Completion is not { } completed ||\n                !Quest293SourceCatalog.SourceCompletionPredicate(p.Tasks.GetValueOrDefault(3017)))\n                return Deny(\"quest293_completed283_receipt_required\");\n            // NEW supported origin is completed ordinary sequential283. Source\n            // condition305 itself imposes neither a current level nor a route.\n            if (p.Sect != 1 || p.Route != 0) return Deny(\"quest293_profile_unsupported\");\n            if ((p.Tasks.GetValueOrDefault(3017) & Quest293SourceCatalog.CompletionMask) != 0)\n                return Deny(\"quest293_already_completed\");\n            if (Enumerable.Range(2968, 10).Any(slot => p.Tasks[slot] != 0))\n                return Deny(\"quest293_active_task_conflict\");\n            if (Enumerable.Range(2978, 30).Any(slot => p.Tasks[slot] != 0))\n                return Deny(\"quest293_auxiliary_state_unsupported\");\n            if (p.Tasks.GetValueOrDefault(3360) != 0)\n                return Deny(\"quest293_counter_origin_unsupported\");\n            if (p.OrdinaryGrowth?.Receipts.Any(g => !g.Timer.Completed) == true ||\n                OrdinaryCraftingPolicy.Pending(p) is not null || !Quest283SkillCompatibility.PersistedIdle(state, characterId))\n                return Deny(\"quest293_pending_activity\");\n            int cells = p.Inventory.FreeCells;\n            long weight = checked((long)p.Inventory.MaximumWeight - p.Inventory.CurrentWeight);\n            if (!Quest293SourceCatalog.SourceReserveSatisfied(cells, weight))\n                return Deny(\"quest293_inventory_reserve\");"
+        },
+        {
+          "first_line": 111,
+          "last_line": 136,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/Quest293Planning/Quest293FlowPlan.cs#L111-L136",
+          "text": "            string before = Quest283Admission.Fingerprint(state);\n            var acceptedTasks = p.Tasks.ToImmutableSortedDictionary().ToBuilder();\n            var acceptWrites = ImmutableArray.CreateBuilder<Quest293TaskWrite>();\n            int activeSlot = Enumerable.Range(2968, 10).First(slot => p.Tasks[slot] == 0);\n            Write(acceptedTasks, acceptWrites, 3017, p.Tasks[3017] & ~Quest293SourceCatalog.CompletionMask, \"gtask_data.lua:169-174\");\n            Write(acceptedTasks, acceptWrites, activeSlot, Quest293SourceCatalog.TaskId, \"gtask_data.lua:169-174\");\n            Write(acceptedTasks, acceptWrites, 3360, 1, \"gtask_prize.txt:188;gtask_head.lua:1713-1722\");\n            var acceptance = new Quest293StagePreview(\"accept-preview\", Quest293SourceCatalog.FromNpc,\n                a.Revision, p.Revision, checked(a.Revision + 1), checked(p.Revision + 1),\n                acceptWrites.ToImmutable(), p.Experience, 0, p.Experience, acceptedTasks.ToImmutable());\n\n            var finishedTasks = acceptance.ProposedTasks.ToBuilder();\n            var finishWrites = ImmutableArray.CreateBuilder<Quest293TaskWrite>();\n            for (int offset = 0; offset <= 30; offset += 10)\n                Write(finishedTasks, finishWrites, activeSlot + offset, 0, \"gtask_data.lua:187-206\");\n            Write(finishedTasks, finishWrites, 3017, finishedTasks[3017] | Quest293SourceCatalog.CompletionMask, \"gtask_data.lua:187-206\");\n            var completion = new Quest293StagePreview(\"finish-preview\", Quest293SourceCatalog.ToNpc,\n                acceptance.NextActorRevision, acceptance.NextPlayerRevision, checked(a.Revision + 2), checked(p.Revision + 2),\n                finishWrites.ToImmutable(), p.Experience, Quest293SourceCatalog.RequestedExperience,\n                // NEW reconstruction balance cap, NOT claimed as native GS cap.\n                StarterStoryPolicy.AwardExperience(p.Experience, Quest293SourceCatalog.RequestedExperience), finishedTasks.ToImmutable());\n            var plan = new PreparedQuest293Flow(characterId, request, before, completed.Sha256,\n                source.SourceDigest, cells, weight, returnReserve, acceptance, completion);\n            RequireAvailable(store);\n            if (before != Quest283Admission.Fingerprint(store.State)) return Deny(\"quest293_preimage_stale\");\n            return new(true, \"\", plan);"
+        },
+        {
+          "first_line": 144,
+          "last_line": 150,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/Quest293Planning/Quest293FlowPlan.cs#L144-L150",
+          "text": "    // Same-value cold recovery may revalidate this preview; no live object\n    // identity or session authority is conferred. Actual commit remains closed.\n    internal string Revalidate(BusinessStore store, Quest293SourceCatalog source)\n    {\n        var current = Prepare(store, source, CharacterId, Request);\n        if (!current.Prepared) return current.Code;\n        return current.Plan!.PlanSha256 == PlanSha256 ? \"\" : \"quest293_preimage_stale\";"
+        },
+        {
+          "first_line": 163,
+          "last_line": 171,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/Quest293Planning/Quest293FlowPlan.cs#L163-L171",
+          "text": "    private static void RequireAvailable(BusinessStore store)\n    {\n        // Do not invoke arbitrary host callbacks in this read-only planner. A\n        // configured aggregate callback means the host must provide a future\n        // guarded admission adapter; null is the explicit isolated test domain.\n        if (store.WholeTransitionUnpublished || store.SecondLessonUnpublished)\n            throw new InvalidOperationException(\"quest293_cold_reload_required\");\n        if (store.HasUnpublishedDurableSnapshot is not null || store.HasPreparedWholeHold || store.PendingWantedMapEntry is not null)\n            throw new InvalidOperationException(\"quest293_transition_pending\");"
+        }
+      ]
+    },
+    {
+      "id": "N293SRC",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "1e366703b6a5400902528e3dd58743ba9c85c749",
+      "path": "server-business/Online/Quest293Planning/Quest293SourceCatalog.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/Quest293Planning/Quest293SourceCatalog.cs",
+      "bytes": 7479,
+      "git_blob_sha1": "84ef1aeec4e076bd7b2df3f34bf3ca225ccb7712",
+      "sha256": "0b73e48289470f7bd0231661ed98265fe658f36e51f4fc830e24562c62194403",
+      "encoding": "utf-8",
+      "meaning": "Current catalog identity versus actual content digests and row-only checks",
+      "excerpts": [
+        {
+          "first_line": 15,
+          "last_line": 22,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/Quest293Planning/Quest293SourceCatalog.cs#L15-L22",
+          "text": "    internal const string SourceCommit = \"5988037fa7f800370581c30c23d3b12a37655a9c\";\n    internal const int TaskId = 293, PrerequisiteTaskId = 283;\n    internal const int CompletionVariable = 3017, CounterVariable = 3360;\n    internal const long PrerequisiteMask = 8, CompletionMask = 8192;\n    internal const int AcceptPrizeId = 257, FinishPrizeId = 246;\n    internal const int RequestedExperience = 20;\n    internal const int RequiredFreeCells = 3, RequiredWeight = 50;\n    internal const string FromNpc = \"玄慈\", ToNpc = \"玄明\";"
+        },
+        {
+          "first_line": 49,
+          "last_line": 76,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/Quest293Planning/Quest293SourceCatalog.cs#L49-L76",
+          "text": "    // Historical catalog-version identity for existing plans, not loaded-byte verification.\n    internal string SourceDigest { get; }\n    internal IReadOnlyDictionary<string,string> ActualFileDigests { get; private init; } = new Dictionary<string,string>();\n    // Legacy property name: counts loaded files; does not assert fixed-digest authenticity.\n    internal int VerifiedFileCount => Files.Length;\n\n    private Quest293SourceCatalog(string digest) => SourceDigest = digest;\n\n    internal static Quest293SourceCatalog Load(string originalRoot)\n    {\n        var bytes = new Dictionary<string, byte[]>(StringComparer.Ordinal);\n        foreach (var file in Files)\n        {\n            using var stream = new FileStream(Path.Combine(originalRoot, file.Path), FileMode.Open, FileAccess.Read, FileShare.Read);\n            var content = ResourceAssetBytes.Read(stream, 2*1024*1024);\n            bytes.Add(file.Path, content);\n        }\n        Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);\n        CheckRow(bytes[Files[0].Path], 248,\n            (\"Task_ID\", \"293\"), (\"Task_Name\", \"少林派入门任务\"), (\"Task_Flag\", \"0\"),\n            (\"From_NPC\", FromNpc), (\"To_NPC\", ToNpc), (\"Ex_Condition\", \"305\"), (\"Finish_Condition\", \"\"),\n            (\"Task_Action\", \"257\"), (\"Task_Prize\", \"246\"), (\"Action_Room_Weight\", \"3;50\"),\n            (\"Prize_Room_Weight\", \"3;50\"), (\"Cancel_Task\", \"-1\"), (\"Skip_Task\", \"-1\"), (\"Cancel_Action\", \"\"));\n        CheckRow(bytes[Files[1].Path], 256, (\"Condition_ID\", \"305\"), (\"Type\", \"TaskID\"), (\"Value_1\", \"283\"), (\"Value_2\", \"1\"));\n        CheckRow(bytes[Files[2].Path], 177, (\"Prize_ID\", \"246\"), (\"Type\", \"Exp\"), (\"Value_1\", \"20\"));\n        CheckRow(bytes[Files[2].Path], 188, (\"Prize_ID\", \"257\"), (\"Type\", \"Tv\"), (\"Value_1\", \"3360\"), (\"Value_2\", \"1\"), (\"Value_3\", \"\"));\n        string binding = SourceCommit + \"\\n\" + string.Join(\"\\n\", Files.Select(f => f.Path + \":\" + f.Sha256));\n        return new(Hash(Encoding.UTF8.GetBytes(binding))) { ActualFileDigests = bytes.ToDictionary(x=>x.Key,x=>Hash(x.Value)) };"
+        }
+      ]
+    },
+    {
+      "id": "NQA",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "1e366703b6a5400902528e3dd58743ba9c85c749",
+      "path": "server-business/Online/ActiveSkills/ActiveSkillService.Persistence.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/ActiveSkills/ActiveSkillService.Persistence.cs",
+      "bytes": 13795,
+      "git_blob_sha1": "739863e0550a3da6faf4a2c3d3820ac4e6f0234e",
+      "sha256": "26739653846a098f165258567df0251ce614b80b83018a44ef0731a52330e3fd",
+      "encoding": "utf-8",
+      "meaning": "Explicit isolated QA Route4 writer, not teacher/task acquisition",
+      "excerpts": [
+        {
+          "first_line": 143,
+          "last_line": 167,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/ActiveSkills/ActiveSkillService.Persistence.cs#L143-L167",
+          "text": "    // No network opcode can create this ownership. A preparation/test executable\n    // calls it under the production gate after ordinary authenticated creation.\n    // This is explicitly a mature QA precondition, never teacher acquisition.\n    internal void PrepareIsolatedQa(uint id,int initialGas=10,bool deferCommit=false)=>\n        PrepareIsolatedQaCore(id,initialGas,deferCommit,prepareLegacySource:true);\n    // Mode is explicit, not inferred from deferCommit. Only the private whole\n    // preparation caller bypasses this legacy-primary source dependency.\n    private void PrepareIsolatedQaCore(uint id,int initialGas,bool deferCommit,bool prepareLegacySource)\n    {\n        RejectLegacyWholeLifecycle(id);\n        if(id>uint.MaxValue-3_500_000_000U||initialGas is <0 or >10||!IsSaved||state.ActiveSkills.ContainsKey(id)||state.CombatSkills.ContainsKey(id)||\n            !state.Characters.TryGetValue(id,out var c)||!c.Account.StartsWith(\"qa35_\",StringComparison.Ordinal)||\n            !state.AdventurePlayers.TryGetValue(id,out var p)||p.Sect!=0||p.Route!=0||p.Experience!=0||p.CombatResources is not null||\n            p.Inventory.Items.Count!=0||state.Gameplay.Actors[id].Level!=1)\n            throw new InvalidDataException(\"active_qa_requires_fresh_isolated_character\");\n        if(state.ActiveSkills.Values.Count(s=>s.OrdinaryTraining is null)>=MaximumQaOwners)throw new InvalidDataException(\"active_qa_owner_capacity\");\n        if(!OnlineSnapshotCapacity.CanAdmit(state,2*SnapshotReserveBytes)||!OnlineSnapshotCapacity.CanAdmitActiveSkill(state,2*SnapshotReserveBytes))throw new InvalidDataException(\"active_snapshot_capacity\");\n        // Preserve all old admission errors before first-use source validation.\n        // Load fully before the first player/owner/world write; failure is atomic.\n        if(prepareLegacySource)legacySource=LegacyGs35OriginalParameters.Current;\n        var a=state.Gameplay.Actors[id];p.Sect=1;p.Route=4;a.Level=12;\n        p.CombatResources=new(){Gas=initialGas,MaxGas=10,GasReductionSlot10e=0};p.Revision++;a.Revision++;\n        state.ActiveSkills.Add(id,new(){CharacterId=id,Generation=a.Generation,InitialGas=initialGas,Learned=new(){[34]=new(34,1,1),[35]=new(35,1,1)},\n            Target=new(){Id=3_500_000_000L+id,Position=p.Position with{XQ16=p.Position.XQ16+3*AdventurePosition.Scale}}});\n        state.ActiveSkillWorld!.Revision++;if(!deferCommit)Commit();"
+        }
+      ]
+    },
+    {
+      "id": "NHOST",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "1e366703b6a5400902528e3dd58743ba9c85c749",
+      "path": "server-business/Online/BusinessServer.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/BusinessServer.cs",
+      "bytes": 139176,
+      "git_blob_sha1": "0d9cbee462ec7a5027aaa75f2c06fb6711357e3e",
+      "sha256": "8f334643ee01f46aa6ae873bcf1ba6f8a07079026890c32f17814683895cb323",
+      "encoding": "utf-8",
+      "meaning": "Quest283 default disabled and existing real transaction registration",
+      "excerpts": [
+        {
+          "first_line": 24,
+          "last_line": 25,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/BusinessServer.cs#L24-L25",
+          "text": "    string? WantedCombatConfig=null,string? WantedDeathSourceRoot=null,string? WantedExperienceRoot=null,string? WantedWarrantRoot=null,bool WantedRecoveryEnabled=false,string? PlayerGrowthRoot=null,string? AdventureNavigationPath=null,string? StarterStoryRoot=null,bool StarterStoryEnabled=false,string? CityTourRoot=null,string? CombatSkillRoot=null,bool CombatIsolatedQaEnabled=false,uint? CombatQaInitialSeed=null,bool ActiveSkillQaEnabled=false,uint? ActiveSkillQaInitialSeed=null,string? StarterTrainingRoot=null,string? StarterTownRoot=null,string? StarterTownTeacherGuardPolicy=null,string? OrdinaryGrowthRoot=null,string? OrdinaryGrowthExperienceRoot=null,string? NoviceHuntingRoot=null,string? OrdinaryCraftingRoot=null,bool OrdinaryStorageEnabled=false,bool OrdinaryCombatEnabled=false,bool AdventurePathEnabled=false,bool FactionTravelEnabled=false,string? ShaolinNavigationPath=null,bool Quest283Enabled=false,bool CombatTestEnabled=false,string? CombatTestMapRoot=null,string? CombatTestItemRoot=null,string? CombatTestRulesPath=null,MobileBootstrapOptions? MobileBootstrap=null,string? ConfiguredWeaponCombatAdmissionPath=null);\npublic sealed partial class BusinessServer:IAsyncDisposable"
+        },
+        {
+          "first_line": 251,
+          "last_line": 259,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/BusinessServer.cs#L251-L259",
+          "text": "                _starterStory=new(_store.State,storyCatalog,_adventureNavigation!,\n                    StarterStoryAdmission,options.MobileBootstrap?.EnableStarter261==true?CommitMobileManualGrowth:_store.CommitStarterStory,()=>AllBusinessSaved,time:_time,storageEnabled:options.OrdinaryStorageEnabled,mobileTaskFlow:_mobileTaskFlowV2Catalog);\n            }\n            if(_quest283Enabled)Quest283Transactions.Quest283HostSource.Verify(options.StarterStoryRoot!);\n            if(_adventureMaps?.ShaolinLoaded==true&&_starterStory is not null)\n                _quest283=new(_store,(caller,full)=>_peers.TryGetValue(caller.OwnerToken,out var peer)&&peer.Account==caller.Account?\n                    Quest283Authority(peer,caller.CharacterId,full):\"not_selected\",(caller,action)=>Quest283Contact(caller.CharacterId,action),TravelSourcesSaved,_time);\n            if(options.OrdinaryStorageEnabled)\n            {"
+        }
+      ]
+    },
+    {
+      "id": "NSTORE",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "1e366703b6a5400902528e3dd58743ba9c85c749",
+      "path": "server-business/Online/BusinessStore.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/BusinessStore.cs",
+      "bytes": 47322,
+      "git_blob_sha1": "dd55ff9e1cf484d066f7a3d3b70859b31e205072",
+      "sha256": "feea7fb1d27dd10749a99d2dbeb86c73776f4b3c69a61948dd87ac66640f375e",
+      "encoding": "utf-8",
+      "meaning": "Store validator calls quest283 validation",
+      "excerpts": [
+        {
+          "first_line": 208,
+          "last_line": 216,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/Online/BusinessStore.cs#L208-L216",
+          "text": "        MobileWeaponSupplyPolicy.Validate(s);\n        MobileWeaponInstancePolicy.Validate(s);\n        OrdinaryGrowth.OrdinaryGrowthService.Validate(s);\n        OrdinaryCrafting.OrdinaryCraftingService.Validate(s);\n        StarterStory.StarterStoryService.Validate(s);\n        Quest283Transactions.Quest283Policy.Validate(s);\n        OrdinaryStorage.OrdinaryStoragePolicy.Validate(s);\n        Headgear.HeadgearPolicy.Validate(s);\n        CombatSkillService.Validate(s);"
+        }
+      ]
+    },
+    {
+      "id": "NDET",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "1e366703b6a5400902528e3dd58743ba9c85c749",
+      "path": "server-business/DetachedShaolinQuest/ShaolinRulePlanner.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/DetachedShaolinQuest/ShaolinRulePlanner.cs",
+      "bytes": 13562,
+      "git_blob_sha1": "fdeffaa64e2c41eb3753df039787b6d0945e92a3",
+      "sha256": "1998c0b0187a95a187de2b9bf109cf0ede8ce3eb34898a3e331ded1ca8381a8e",
+      "encoding": "utf-8",
+      "meaning": "Existing detached finite rules, no saved owner importer or production commit",
+      "excerpts": [
+        {
+          "first_line": 13,
+          "last_line": 35,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/DetachedShaolinQuest/ShaolinRulePlanner.cs#L13-L35",
+          "text": "public sealed record DetachedRuleState(long CharacterId, int Generation, long Revision,\n    ImmutableSortedDictionary<int, long> Tasks, ImmutableArray<RuleReceipt> Receipts)\n{\n    // Test/research fixture only. No conversion from OnlineState or stored save.\n    public static DetachedRuleState CreateFixture(long characterId = 1, int generation = 1, long revision = 1) =>\n        new(characterId, generation, revision, Enumerable.Range(2968, 40).Concat(new[] { 3017, 3359, 3360 })\n            .ToImmutableSortedDictionary(id => id, _ => 0L), ImmutableArray<RuleReceipt>.Empty);\n}\npublic enum RuleOperationKind { TaskVariableSet, ConsumeItem, SourcePrize }\npublic sealed record RuleOperation(RuleOperationKind Kind, int SourceId, int SourceLine,\n    string Name, ImmutableArray<string> Arguments);\npublic sealed record ShaolinPlan(QuestRequest Request, string InputSha256, string PlanSha256,\n    DetachedRuleState ProposedRules, ImmutableArray<RuleOperation> Operations);\npublic sealed record PlanResult(bool Accepted, bool IsReplay, string Code, ShaolinPlan? Plan);\n\n// A detached rule projection, deliberately separate from production save/profile\n// schemas. SourcePrize operations are obligations, NEVER issued rewards. Committing\n// ProposedRules alone would be incorrect; there is no production commit entrypoint.\npublic sealed class ShaolinRulePlanner(ShaolinSourceCatalog catalog)\n{\n    private static readonly ImmutableHashSet<int> TaskKeys = Enumerable.Range(2968, 40).Concat(new[] { 3017, 3359, 3360 }).ToImmutableHashSet();\n    public const string PolicyId = \"detached-shaolin-source-rules-v1\";\n    public static void RequireProductionAdmission() => throw new InvalidOperationException(\"shaolin_production_admission_closed\");"
+        },
+        {
+          "first_line": 103,
+          "last_line": 132,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server-business/DetachedShaolinQuest/ShaolinRulePlanner.cs#L103-L132",
+          "text": "        }\n        void AddPrize(SourcePrize prize)\n        {\n            operations.Add(new(RuleOperationKind.SourcePrize, prize.Id, prize.Line, prize.Kind, prize.Arguments));\n            if (prize.Kind != \"Tv\") return;\n            int variable = ShaolinSourceCatalog.Parse(prize.Arguments[0]);\n            long value = ShaolinSourceCatalog.Parse(prize.Arguments[1]);\n            if (variable is not (3359 or 3360)) throw new InvalidDataException(\"task_variable_unsupported\");\n            next[variable] = prize.Arguments[2].Length == 0 ? checked(next[variable] + value) : value;\n        }\n    }\n\n    // Checks a prepared plan against the current authoritative projection before a\n    // future host stages all its obligations. This is not durable publication.\n    public bool IsFresh(ShaolinPlan plan, DetachedRuleState state, ShaolinFacts facts)\n    {\n        if (plan.Request.CharacterId != state.CharacterId || plan.Request.Generation != state.Generation ||\n            plan.Request.ExpectedRevision != state.Revision || plan.InputSha256 != Fingerprint(state, facts)) return false;\n        var recomputed = Plan(state, facts, plan.Request).Plan;\n        return recomputed is not null && plan.PlanSha256 == recomputed.PlanSha256 &&\n            JsonSerializer.Serialize(plan.Operations) == JsonSerializer.Serialize(recomputed.Operations) &&\n            Fingerprint(plan.ProposedRules, facts) == Fingerprint(recomputed.ProposedRules, facts);\n    }\n\n    public bool SourceAccepts(DetachedRuleState state, ShaolinFacts facts, int taskId)\n    {\n        // This exposes the literal source predicate, not ordinary-player admission.\n        // Thus completed282 may admit level9, and route99 is outside valid membership.\n        return taskId switch\n        {"
+        }
+      ]
+    },
+    {
+      "id": "OMAIN",
+      "repository": "balbalbal-tech/gs",
+      "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "path": "settings/gtask/gtask_main.txt",
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/gtask/gtask_main.txt",
+      "bytes": 98596,
+      "git_blob_sha1": "e587a098932873da7a7b6b247dd06cf50a1c952c",
+      "sha256": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926",
+      "encoding": "gb18030",
+      "meaning": "Literal283, sequential293-300 and302 NPC/conditions/reward sequence",
+      "excerpts": [
+        {
+          "first_line": 1,
+          "last_line": 1,
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/gtask/gtask_main.txt#L1-L1",
+          "text": "Task_Name\tTask_ID\tTask_Flag\tFrom_NPC\tTo_NPC\tEx_Condition\tFinish_Condition\tTask_Action\tTask_Prize\tAction_Room_Weight\tPrize_Room_Weight\tCancel_Task\tSkip_Task\tCancel_Action"
+        },
+        {
+          "first_line": 238,
+          "last_line": 238,
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/gtask/gtask_main.txt#L238-L238",
+          "text": "加入门派-少林\t283\t0\t野叟\t玄慈\t(347|302)&822&805&304\t\t969&1098\t251&783\t3;50\t3;50\t0\t-1\t"
+        },
+        {
+          "first_line": 248,
+          "last_line": 258,
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/gtask/gtask_main.txt#L248-L258",
+          "text": "少林派入门任务\t293\t0\t玄慈\t玄明\t305\t\t257\t246\t3;50\t3;50\t-1\t-1\t\n少林派入门任务\t294\t0\t玄明\t伙工头\t1\t\t257\t246\t3;50\t3;50\t-1\t-1\t\n少林派入门任务\t295\t0\t伙工头\t玄明\t1\t\t257\t246\t3;50\t3;50\t-1\t-1\t\n少林派入门任务\t296\t0\t玄明\t拜山香客\t1\t\t257\t246\t3;50\t3;50\t-1\t-1\t\n少林派入门任务\t297\t0\t拜山香客\t拜山香客\t1\t823\t257\t246&704\t3;50\t3;50\t-1\t-1\t\n少林派入门任务\t298\t0\t拜山香客\t玄明\t1\t824\t257\t246\t3;50\t3;50\t-1\t-1\t\n少林派入门任务\t299\t0\t玄明\t玄慈\t1\t\t257\t246&258\t3;50\t3;50\t-1\t-1\t\n少林派入门任务\t300\t0\t玄慈\t玄慈\t1\t\t257\t246\t3;50\t3;50\t-1\t-1\t\n加入流派-少林俗家\t301\t0\t玄慈\t玄悲\t306&307\t\t257\t259&260&979&759&779&780&781&782&851\t3;50\t3;50\t-1\t-1\t\n加入流派-少林武宗\t302\t0\t玄慈\t玄苦\t306&307\t\t257\t261&981&761&793&794&782&851\t3;50\t3;50\t-1\t-1\t\n加入流派-少林禅宗\t303\t0\t玄慈\t玄晦\t306&307\t\t257\t262&980&760&795&796&782&851\t3;50\t3;50\t-1\t-1\t"
+        }
+      ]
+    },
+    {
+      "id": "OCOND",
+      "repository": "balbalbal-tech/gs",
+      "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "path": "settings/gtask/gtask_condition.txt",
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/gtask/gtask_condition.txt",
+      "bytes": 83139,
+      "git_blob_sha1": "95f0240e72e039491e49ea1ddd7cc66a4c2b286e",
+      "sha256": "07142c8fc043276b71d4c61b16cfaadc86f86006f7c07672938e90ecc93af025",
+      "encoding": "gb18030",
+      "meaning": "Exact condition IDs, route check, prerequisites and consumables",
+      "excerpts": [
+        {
+          "first_line": 3,
+          "last_line": 3,
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/gtask/gtask_condition.txt#L3-L3",
+          "text": "1\tExTask\t\t\t\t\t\t\tLv（等级检测，填70表示大于等于70级）\t"
+        },
+        {
+          "first_line": 253,
+          "last_line": 258,
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/gtask/gtask_condition.txt#L253-L258",
+          "text": "302\tTaskID\t282\t1\t\t\t\t\t\t\n303\tTv\t3359\t0\t1\t\t\t\t\t\n304\tTv\t3359\t20\t5\t\t\t\t\t\n305\tTaskID\t283\t1\t\t\t\t\t\t\n306\tTaskID\t300\t1\t\t\t\t\t\t\n307\tTv\t3360\t8\t1\t\t\t\t\t"
+        },
+        {
+          "first_line": 297,
+          "last_line": 297,
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/gtask/gtask_condition.txt#L297-L297",
+          "text": "347\tLv\t10\t\t\t\t\t\t\t"
+        },
+        {
+          "first_line": 755,
+          "last_line": 755,
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/gtask/gtask_condition.txt#L755-L755",
+          "text": "805\tSex\t1\t\t\t\t\t\t\t"
+        },
+        {
+          "first_line": 772,
+          "last_line": 774,
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/gtask/gtask_condition.txt#L772-L774",
+          "text": "822\tCheckPlayerRoute\t1\t\t\t\t\t\t\t\n823\tItem\t1\t1\t1\t3\t窝头\t制作%d/3个窝头\t\t\n824\tItem\t2\t0\t5\t1\t腊八粥\t持有腊八粥\t\t"
+        }
+      ]
+    },
+    {
+      "id": "OPRIZE",
+      "repository": "balbalbal-tech/gs",
+      "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "path": "settings/gtask/gtask_prize.txt",
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/gtask/gtask_prize.txt",
+      "bytes": 61985,
+      "git_blob_sha1": "23bd21384101d72f3188f962513c6c18adbe61be",
+      "sha256": "2d0886728481f1f28d62b1bb35b8ca5f523c975e0767b7e5edfaa85fa951680f",
+      "encoding": "gb18030",
+      "meaning": "Original20/500EXP, counter action and complete302 reward commands",
+      "excerpts": [
+        {
+          "first_line": 177,
+          "last_line": 177,
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/gtask/gtask_prize.txt#L177-L177",
+          "text": "246\tExp\t20\t\t\t\t\t\t\t"
+        },
+        {
+          "first_line": 182,
+          "last_line": 182,
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/gtask/gtask_prize.txt#L182-L182",
+          "text": "251\tExp\t500\t\t\t\t\t\t\t"
+        },
+        {
+          "first_line": 188,
+          "last_line": 192,
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/gtask/gtask_prize.txt#L188-L192",
+          "text": "257\tTv\t3360\t1\t\t\t\t\t\t\n258\tItem\t2,96,80,1\t少林派外装包\t\t\t\t\t\t\n259\tItem\t0,3,10005,1,1,-1,-1,-1,-1,-1,-1\t戒刀\t\t\t\t\t\t\n260\tItem\t0,5,10003,1,1,-1,-1,-1,-1,-1,-1\t水火棍\t\t\t\t\t\t\n261\tItem\t0,0,10001,1,1,-1,-1,-1,-1,-1,-1\t飞鱼手\t\t\t\t\t\t"
+        },
+        {
+          "first_line": 654,
+          "last_line": 654,
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/gtask/gtask_prize.txt#L654-L654",
+          "text": "761\tCommand\tSetPlayerRoute(4)\t\t\t\t\t\t设置流派为少林武僧\t"
+        },
+        {
+          "first_line": 675,
+          "last_line": 676,
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/gtask/gtask_prize.txt#L675-L676",
+          "text": "782\tCommand\tResetProperty()\t\t\t\t\t\t重置潜能点\t\n783\tCommand\tSetPlayerFaction(1)\t\t\t\t\t\t设置门派为少林\t"
+        },
+        {
+          "first_line": 686,
+          "last_line": 687,
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/gtask/gtask_prize.txt#L686-L687",
+          "text": "793\tCommand\tLearnSkill(33)\t\t\t\t\t\t\t\n794\tCommand\tLearnSkill(34)\t\t\t\t\t\t\t"
+        },
+        {
+          "first_line": 744,
+          "last_line": 744,
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/gtask/gtask_prize.txt#L744-L744",
+          "text": "851\tItem\t2,96,105,1\t师门推荐信\t\t\t\t\t\t"
+        },
+        {
+          "first_line": 861,
+          "last_line": 861,
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/gtask/gtask_prize.txt#L861-L861",
+          "text": "981\tStat\tMainTask_MenPai4E\t1\t\t\t\t\t\t"
+        }
+      ]
+    },
+    {
+      "id": "ODATA",
+      "repository": "balbalbal-tech/gs",
+      "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "path": "script/task/global_task/gtask_data.lua",
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/task/global_task/gtask_data.lua",
+      "bytes": 14637,
+      "git_blob_sha1": "26b64652e64d0e941816643fd98c3a75734ee9b4",
+      "sha256": "5249a533167622ba59b208a504c6c912b99ed759a8c24e1d3c6c8f75b95680c9",
+      "encoding": "gb18030",
+      "meaning": "Finish checks and consumption before completion; completion before rewards, no atomicity proof",
+      "excerpts": [
+        {
+          "first_line": 345,
+          "last_line": 381,
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/task/global_task/gtask_data.lua#L345-L381",
+          "text": "function FinishGTask(nTaskID)\n\t--print(\"in finish\")\n\tif nTaskID == 0 or nTaskID == nil then\n\t\tnTaskID = GetTask(2956);\n\t\tif nTaskID == 0 then\n\t\t\treturn 5\n\t\tend\n\tend\n\ttGtTask:DoSFX(nTaskID)\n\t\n\t--manage中是否接了\n\tif tGtTaskManage:IsGetGTaskID(nTaskID) == 0 then\n\t\treturn 3\n\tend\n\tif tGtTaskManage:AddTaskInfo(nTaskID) == 0 then\n\t\treturn 6\n\tend\n\t\n\t--条件检测\n\tlocal nCanOver = tGtTask:IsTaskCanOver(nTaskID)\n\tif nCanOver ~= 1 then\n\t\treturn 2\n\tend\n\t\n\t--结束前动作：策划设定，删除，对话\n\tif tGtCondition:del_item_confirm(tGtNpcInfo[nTaskID][\"data\"][10]) == nil then\n\t\treturn 4;\n\tend\n\t\n\t--结束动作\n\t--特效\n\tSetCurrentNpcSFX(PIdx2NpcIdx(PlayerIndex), 907, 2, 0);\n\t--manage处理\n\ttGtTaskManage:DeleteTask(nTaskID, 1)\n\t\n\t--给与奖励\n\ttGtTask:DoPrize(nTaskID)"
+        }
+      ]
+    },
+    {
+      "id": "OHEAD",
+      "repository": "balbalbal-tech/gs",
+      "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "path": "script/task/global_task/gtask_head.lua",
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/task/global_task/gtask_head.lua",
+      "bytes": 56090,
+      "git_blob_sha1": "c092a7ea4dfa3eed0f7b7fe5f250aaab392b55ba",
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "encoding": "gb18030",
+      "meaning": "Condition semantics and sequential reward dispatcher; native setters not present",
+      "excerpts": [
+        {
+          "first_line": 415,
+          "last_line": 420,
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/task/global_task/gtask_head.lua#L415-L420",
+          "text": "function tGtTask:DoPrize(nTaskID)\n\tif tGtNpcInfo[nTaskID] == nil then\n\t\treturn nil\n\tend\n\n\ttGtNpcInfo[nTaskID].data[5]();"
+        },
+        {
+          "first_line": 1197,
+          "last_line": 1222,
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/task/global_task/gtask_head.lua#L1197-L1222",
+          "text": "function tGtCondition:check_lv(nValue, nReborn)\n\tnValue = tonumber(nValue) or 9999;\n\tnReborn = tonumber(nReborn) or 0;\n\tlocal nNeedLv = nReborn * 100 + nValue;\n\tlocal nCurrLv = gf_GetPlayerRebornCount() * 100 + GetLevel();\n\tif nCurrLv >= nNeedLv then\n\t\treturn 1;\n\telse\n\t\treturn nil;\n\tend\nend\n\n--检测玩家任务变量nValue1的值与nValue2的关系nValue3\nfunction tGtCondition:check_tv(nValue1,nValue2,nValue3)\n\tnValue1 = tonumber(nValue1);\n\tnValue2 = tonumber(nValue2);\n\tnValue3 = tonumber(nValue3);\n\tif nValue1 == nil or nValue2 == nil or nValue3 == nil then\n\t\treturn nil;\n\tend\n\treturn ((1 == nValue3 and GetTask(nValue1) == nValue2) or\n\t        (2 == nValue3 and GetTask(nValue1) >  nValue2) or\n\t        (3 == nValue3 and GetTask(nValue1) >= nValue2) or\n\t        (4 == nValue3 and GetTask(nValue1) <  nValue2) or\n\t        (5 == nValue3 and GetTask(nValue1) <= nValue2) or\n\t        (6 == nValue3 and GetTask(nValue1) ~= nValue2));"
+        },
+        {
+          "first_line": 1237,
+          "last_line": 1248,
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/task/global_task/gtask_head.lua#L1237-L1248",
+          "text": "function tGtCondition:check_ex_task()\n\tlocal nTaskID = GetTaskTemp(tGtTask.GT_TEMP_TASK_ID);\n\tif nTaskID == 0 then\n\t\treturn nil;\n\telse\n\t\tlocal nCheck = self:check_taskid(nTaskID-1,1);\n\t\tif nCheck == 1 then\n\t\t\treturn 1;\n\t\telse\n\t\t\treturn nil;\n\t\tend\n\tend"
+        },
+        {
+          "first_line": 1283,
+          "last_line": 1299,
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/task/global_task/gtask_head.lua#L1283-L1299",
+          "text": "function tGtCondition:check_player_route(nValue)\n\tnValue = tonumber(nValue);\t\n\tif nValue == 1 then --不加入门派才可以接\n\t\tif gf_IsPlayerRoute() ~= 1 then\n\t\t\treturn 1\n\t\telse\n\t\t\treturn nil\n\t\tend\n\telseif nValue == 2 then --加入门派才可以接\n\t\tif gf_IsPlayerRoute() == 1 then\n\t\t\treturn 1\n\t\telse\n\t\t\treturn nil\n\t\tend\n\tend\n\n\treturn nil"
+        },
+        {
+          "first_line": 1713,
+          "last_line": 1722,
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/task/global_task/gtask_head.lua#L1713-L1722",
+          "text": "function tGtPrize:set_task_value(nValue1,nValue2,nValue3)\n\tnValue1, nValue2, nValue3 = tonumber(nValue1), tonumber(nValue2), tonumber(nValue3);\n\tif nValue1 == nil or nValue2 == nil then\n\t\treturn nil;\n\tend\n\tif nValue3 then\n\t\tSetTask(nValue1,nValue2);\n\telse\n\t\tSetTask(nValue1, nValue2 + GetTask(nValue1));\n\tend"
+        },
+        {
+          "first_line": 1865,
+          "last_line": 1871,
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/task/global_task/gtask_head.lua#L1865-L1871",
+          "text": "function tGtPrize:command(nValue1)\n\tif nValue1 == \"\" then\n\t\treturn nil;\n\tend\n\n\tdostring(nValue1);\nend"
+        },
+        {
+          "first_line": 1923,
+          "last_line": 1947,
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/task/global_task/gtask_head.lua#L1923-L1947",
+          "text": "function tGtPrize:action_prize(nConditionID)\n\tg_GtPrize = g_GtPrize or {}\n\tif not g_GtPrize[nConditionID] then\n\t\tg_GtPrize[nConditionID] = {};\n\t\tlocal nIDRow = TABLE_GT_PRIZE:selectRowNum(1,nConditionID);\n\t\tg_GtPrize[nConditionID][1] = TABLE_GT_PRIZE:getCell(nIDRow,2);\n\t\tfor i = 3,8 do\n\t\t\tg_GtPrize[nConditionID][i-1] = TABLE_GT_PRIZE:getCell(nIDRow,i);\n\t\tend\n\t\tif tGtPrize.tPrizeType[g_GtPrize[nConditionID][1]] == nil then\n\t\t\treturn nil;\n\t\tend\n\tend\n\tlocal nConditionType = g_GtPrize[nConditionID][1];\n\ttGtPrize.tPrizeType[nConditionType](self,g_GtPrize[nConditionID][2],g_GtPrize[nConditionID][3],g_GtPrize[nConditionID][4],g_GtPrize[nConditionID][5],g_GtPrize[nConditionID][6],g_GtPrize[nConditionID][7]);\n\treturn 1;\nend\n\n--任务条件处理\nfunction tGtPrize:get_sub(sExpression)\n\tsExpression = gsub(sExpression,\"&\",\" and \");\n\tsExpression = gsub(sExpression,\"|\",\" or \");\n\tsExpression = gsub(sExpression,\"(%d+)\",\"tGtPrize:action_prize(%1)\");\n\treturn sExpression\nend"
+        }
+      ]
+    },
+    {
+      "id": "ONPC",
+      "repository": "balbalbal-tech/gs",
+      "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "path": "script/task/global_task/npc_talk.lua",
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/task/global_task/npc_talk.lua",
+      "bytes": 2238,
+      "git_blob_sha1": "87ec5b575a6068b78872bba3b17e8440b604b83c",
+      "sha256": "ead81f132e327080f33e9c05688397c3a63afa784f8b88c34e343a8961677dfb",
+      "encoding": "gb18030",
+      "meaning": "Task-global NPC list and map204 dispatch; engine precedence not established",
+      "excerpts": [
+        {
+          "first_line": 7,
+          "last_line": 36,
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/task/global_task/npc_talk.lua#L7-L36",
+          "text": "TABLE_GT_MAIN_NPC = new(KTabFile,\"\\\\settings\\\\gtask\\\\gtask_main.txt\");\n\ntGtNpcTable = {};\n\nfunction Init()\n\tfor i = 3, TABLE_GT_MAIN_NPC:getRow() do\n\t\tlocal strName1 = TABLE_GT_MAIN_NPC:getCell(i, 4);\n\t\tlocal strName2 = TABLE_GT_MAIN_NPC:getCell(i, 5);\n\t\tif strName1~=nil and tGtNpcTable[strName1] == nil then\n\t\t\ttGtNpcTable[strName1] = 1;\n\t\tend\n\t\tif strName1~=nil and tGtNpcTable[strName2] == nil then\n\t\t\ttGtNpcTable[strName2] = 1;\n\t\tend\n\tend\nend\n\nInit();\n\n--新增任务地图都要加入table\nMap_Information = {\n\t[100] = 1, [103] = 1, [104] = 1, [105] = 1, [106] = 1, [107] = 1, [108] = 1, [111] = 1, [116] = 1, [150] = 1, [152] = 1, \n\t[200] = 1, [201] = 1, [202] = 1, [204] = 1, [205] = 1, [208] = 1, [209] = 1, [215] = 1, [216] = 1, [218] = 1, [219] = 1,\n\t[300] = 1, [302] = 1, [303] = 1, [304] = 1, [305] = 1, [307] = 1, [308] = 1, [309] = 1, [310] = 1, [311] = 1, [312] = 1, [320] = 1, [326] = 1, [328] = 1, [350] = 1,\t\n\t[400] = 1, [404] = 1, [402] = 1, [403] = 1, [405] = 1, [406] = 1, [407] = 1, [408] = 1, [412] = 1, [414] = 1, [417] = 1, [420] = 1, [425] = 1, [426] = 1,\t\n\t[500] = 1, [502] = 1, [503] = 1, [504] = 1, [507] = 1, [508] = 1, [509] = 1, [511] = 1, [512] = 1,\n\t[600] = 1, [601] = 1, [602] = 1, [604] = 1,\n\t[5084] = 1,\n\t[6000] = 1, [6009] = 1, [6010] = 1, [6011] = 1, [6012] = 1, [6013] = 1, [6014] = 1, [6015] = 1,\t[6016] = 1, [6017] = 1, [6018] = 1, [6024] = 1, [6025] = 1, [6073] = 1, [6100] = 1, [6200] = 1, [6300] = 1, [6400] = 1,\n\t[8010] = 1, [8012] = 1,"
+        },
+        {
+          "first_line": 39,
+          "last_line": 60,
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/task/global_task/npc_talk.lua#L39-L60",
+          "text": "function main()\n\t--gtask关闭\n\tif IsNewTaskSystemOpen() ~= 1 then\n\t\treturn 1;\n\tend\n\tlocal targetName = GetTargetNpcName();\n\tif targetName == nil then\n\t\treturn nil;\n\tend\n\tlocal mapId,mapX,mapY = GetWorldPos();\n\tif Map_Information[tonumber(mapId)] ~=1 then\n\t\treturn 1;\n\tend\n\tlocal ret = 0;\n\tif tGtNpcTable[targetName] == 1 then\n\t\tret = tGtNpcMain:npc_main(targetName);\n\t\tif GetTrigger(4000) == 0 then\n\t\t\tCreateTrigger(4, 3110, 4000);\t--ok\n\t\tend\n\t\treturn ret\t\t\n\tend\n\treturn 1"
+        }
+      ]
+    },
+    {
+      "id": "OFACTION",
+      "repository": "balbalbal-tech/gs",
+      "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "path": "script/task/faction/faction_head.lua",
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/task/faction/faction_head.lua",
+      "bytes": 39510,
+      "git_blob_sha1": "41aaa67efcbdd2a1e4daff4051a553be533edc31",
+      "sha256": "5bedf6886a05fcad40f1014592d71fddad72dc245baa7060774d6361f3c66b41",
+      "encoding": "gb18030",
+      "meaning": "Route4 label and static base route map, teacher gate rather than SetPlayerFaction implementation",
+      "excerpts": [
+        {
+          "first_line": 249,
+          "last_line": 254,
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/task/faction/faction_head.lua#L249-L254",
+          "text": "TB_ROUTE_INFO = {\n\t\"少林\",\n\t\"少林俗家\",\n\t\"少林禅僧\",\n\t\"少林武僧\",\n\t\"唐门\","
+        },
+        {
+          "first_line": 284,
+          "last_line": 295,
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/task/faction/faction_head.lua#L284-L295",
+          "text": "TB_FACTION_ROUTE = {\n\t[1] = 1,\n\t[2] = 13,\n\t[3] = 7,\n\t[4] = 10,\n\t[5] = 5,\n\t[6] = 16,\n\t[7] = 19,\n\t[8] = 22,\n\t[9] = 24,\n\t[10] = 28,\n}"
+        },
+        {
+          "first_line": 599,
+          "last_line": 615,
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/task/faction/faction_head.lua#L599-L615",
+          "text": "function master_main(faction_seq,route_seq)\n\tlocal t_dia_sel = {\n\t\t\"学习\"..TB_FACTION_INFO[faction_seq]..TB_ROUTE_INFO[route_seq]..\"武功/#learn_skill(\"..route_seq..\")\",\n--\t\t\"领取师傅送给弟子的师恩难忘包/#giveShiEnBox(\"..route_seq..\")\",\n\t\t\"打个招呼/end_dialog\",\n\t}\n\tlocal t_dia_show = {}\n\tlocal s_dia_main = \"<color=green>\"..TB_ROUTE_IN_INFO[route_seq].npc_name..\"<color>：\"..TB_ROUTE_IN_INFO[route_seq].bewrite\n\tif GetPlayerRoute()  == 31 or GetPlayerRoute()  == 32  then\n\t\ttinsert(t_dia_show,t_dia_sel[1])\n\t\tif route_seq == 32 then\n--\t\t\ttinsert(t_dia_show,\"我要选择炼剑材料/#show_equip_shop(80)\");\t\t\t\t --炼剑材料\n\t\tend\n\telse\n\t\tif GetPlayerFaction() == faction_seq then\n\t\t\tif GetPlayerRoute()  == route_seq then\n\t\t\t\ttinsert(t_dia_show,t_dia_sel[1])"
+        },
+        {
+          "first_line": 641,
+          "last_line": 648,
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/task/faction/faction_head.lua#L641-L648",
+          "text": "function learn_skill(route_seq)\n\tif GetPlayerRoute() ~= route_seq then\t--流派检测\n\t\tTalk(1,\"\",\"<color=green>\"..TB_ROUTE_IN_INFO[route_seq].npc_name..\"<color>：大侠没入任何门派，不能学习武功哦！\")\n\telse\n\t\tSay(1,\"\",\"<color=green>\"..TB_ROUTE_IN_INFO[route_seq].npc_name..\"<color>：武功图标右下角出现，√表示可以学习该武功，出现↑表示可以升级该武功，用左键直接点击它们就好了。\")\n\t\tAllowLearnSkill()\n\tend\nend"
+        }
+      ]
+    },
+    {
+      "id": "OTEACHER",
+      "repository": "balbalbal-tech/gs",
+      "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "path": "script/中原一区/少林/npc/玄苦.lua",
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/%E4%B8%AD%E5%8E%9F%E4%B8%80%E5%8C%BA/%E5%B0%91%E6%9E%97/npc/%E7%8E%84%E8%8B%A6.lua",
+      "bytes": 2247,
+      "git_blob_sha1": "bb9a06191ce2131ccdeaadbd0004fd435ca76f04",
+      "sha256": "38a0a045df27eb274cf6e57a939667959aec76609efb0f99cbfe0cea857228d3",
+      "encoding": "gb18030",
+      "meaning": "Teacher main requires existing Faction1/Route4",
+      "excerpts": [
+        {
+          "first_line": 98,
+          "last_line": 102,
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/%E4%B8%AD%E5%8E%9F%E4%B8%80%E5%8C%BA/%E5%B0%91%E6%9E%97/npc/%E7%8E%84%E8%8B%A6.lua#L98-L102",
+          "text": "function main()\n\tif GetPlayerFaction() == 1 and GetPlayerRoute() == 4 then\n\t\tmaster_main(1,4)\n\tend\nend;"
+        }
+      ]
+    },
+    {
+      "id": "DOCDET",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "1e366703b6a5400902528e3dd58743ba9c85c749",
+      "path": "docs/DetachedShaolinQuest/README.md",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/docs/DetachedShaolinQuest/README.md",
+      "bytes": 9549,
+      "git_blob_sha1": "768b9a54a755f2e33bdc2cdd23b4210ea48674c7",
+      "sha256": "1726137237c7945fdc26c9927cf69e4596065518030614da126dc033fa602571",
+      "meaning": "Prior published documentation read to avoid duplicate implementation/report; historical runtime claims not re-executed in this task"
+    },
+    {
+      "id": "DOC293",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "1e366703b6a5400902528e3dd58743ba9c85c749",
+      "path": "docs/Quest293Planning/README.md",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/docs/Quest293Planning/README.md",
+      "bytes": 7044,
+      "git_blob_sha1": "f929874d77459193ca7ea3688951f37d3d3ba936",
+      "sha256": "7b34c0d13a4b640917bc6cf2f4cbc572e70a24cc71852c7bda642380cf77b0cb",
+      "meaning": "Prior published documentation read to avoid duplicate implementation/report; historical runtime claims not re-executed in this task"
+    },
+    {
+      "id": "DOC283",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "1e366703b6a5400902528e3dd58743ba9c85c749",
+      "path": "docs/quest283-host-registration-v3-20261009/REPORT.md",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/docs/quest283-host-registration-v3-20261009/REPORT.md",
+      "bytes": 8067,
+      "git_blob_sha1": "8007efeaf9137cb3178980b7f3c487c42fc14d60",
+      "sha256": "9ebf1353feab584b4ff9987ab95e01442e3621025e5319c3b7956a7f5765822b",
+      "meaning": "Prior published documentation read to avoid duplicate implementation/report; historical runtime claims not re-executed in this task"
+    },
+    {
+      "id": "NBASE",
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "1e366703b6a5400902528e3dd58743ba9c85c749",
+      "path": "server/GS/PlayerBaseRecordSource/Recovered_PlayerBaseRecord.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server/GS/PlayerBaseRecordSource/Recovered_PlayerBaseRecord.cs",
+      "bytes": 5373,
+      "git_blob_sha1": "1b4a3533bc3cf9f869a87c312f655a8394885494",
+      "sha256": "78f064b552519feef52e2524c6be175f72e831f91d2ee310f1b3f0c04f453735",
+      "encoding": "utf-8",
+      "meaning": "Original baseblock field view is not a Route setter or DB commit",
+      "excerpts": [
+        {
+          "first_line": 18,
+          "last_line": 20,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server/GS/PlayerBaseRecordSource/Recovered_PlayerBaseRecord.cs#L18-L20",
+          "text": "/// <summary>\n/// Original 51ff05..51ffeb reads and 5237ab..523887 writes. These functions\n/// describe bytes, not the historical provenance or validity of a caller's data."
+        },
+        {
+          "first_line": 59,
+          "last_line": 79,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1e366703b6a5400902528e3dd58743ba9c85c749/server/GS/PlayerBaseRecordSource/Recovered_PlayerBaseRecord.cs#L59-L79",
+          "text": "/// <summary>\n/// Narrow managed view of an already-extracted original 0x1aa-byte base block.\n/// It does not parse the envelope, verify CRC, create a role, or commit a DB save.\n/// </summary>\npublic sealed class OriginalPlayerBaseBlock\n{\n    public const int ByteCount=0x1aa;\n    public const int PackedFiveOffset=0xba;\n    private readonly byte[] bytes;\n    private OriginalPlayerBaseBlock(byte[] value)=>bytes=value;\n    public static OriginalPlayerBaseBlock Load(ReadOnlySpan<byte> source)\n    {\n        if(source.Length!=ByteCount)throw new InvalidDataException(\"original_player_base_block_length\");\n        return new(source.ToArray());\n    }\n    public LoadedPackedFive ReadFive()=>PlayerPackedFiveCodec.Decode(bytes.AsSpan(PackedFiveOffset,20));\n    public int ReadLevel()=>BinaryPrimitives.ReadInt16LittleEndian(bytes.AsSpan(0xb2,2));\n    public int ReadRoute()=>unchecked((sbyte)bytes[0x69]);\n    public int ReadAttribute003()=>BinaryPrimitives.ReadInt32LittleEndian(bytes.AsSpan(0xee,4));\n    public int ReadAttribute004()=>BinaryPrimitives.ReadInt32LittleEndian(bytes.AsSpan(0xea,4));\n    public byte[] CopyBytes()=>(byte[])bytes.Clone();"
+        }
+      ]
+    }
+  ],
+  "scope": {
+    "new_runtime_executions": 0,
+    "production_edits": 0,
+    "git_writes": 0,
+    "original_native_setter_or_database_durability_proved": false
+  },
+  "direct_boundaries": [
+    {
+      "claim": "302 is the explicit Route4 task writer; teacher requires existing Route4, not its grant",
+      "sources": [
+        "OMAIN",
+        "OCOND",
+        "OPRIZE",
+        "OTEACHER"
+      ]
+    },
+    {
+      "claim": "Original SetPlayerFaction implementation and intermediate Route poststate remain unknown; map[1]=1 is not a setter",
+      "sources": [
+        "OFACTION",
+        "OPRIZE",
+        "NBASE"
+      ]
+    },
+    {
+      "claim": "Real283 v3 already stages and saves Sect1/Route0; do not repeat old v2-only prerequisite",
+      "sources": [
+        "N283T",
+        "N283A",
+        "N283V",
+        "NPROG",
+        "N283H",
+        "NHOST",
+        "NSTORE",
+        "DOC283",
+        "DOCDET"
+      ]
+    },
+    {
+      "claim": "Existing293 is a read-only actual-store plan; production callback domain requires an adapter, not callback removal",
+      "sources": [
+        "N293",
+        "DOC293"
+      ]
+    },
+    {
+      "claim": "293 real20EXP needs typed receipt event in283 tail; Route4 needs versioned owner compatibility",
+      "sources": [
+        "N283V",
+        "NPROG",
+        "N293"
+      ]
+    },
+    {
+      "claim": "Original selected raw files independently match stored original Git identities; current runtime catalog digest is not fixed-byte authenticity check",
+      "sources": [
+        "N293SRC",
+        "DOC293"
+      ]
+    },
+    {
+      "claim": "QA Route4+34/35 is not original302 33/34; boundedMobile rejects real283/faction-travel combination",
+      "sources": [
+        "NQA",
+        "NMOBILE",
+        "OPRIZE"
+      ]
+    }
+  ],
+  "unknowns": [
+    {
+      "missing": "Same-version native SetPlayerFaction, SetPlayerRoute, ResetProperty bodies plus save/DB caller and failure behavior",
+      "searched_evidence": [
+        "OPRIZE",
+        "OHEAD",
+        "OFACTION",
+        "NBASE"
+      ],
+      "conclusion": "Only Lua requests and a managed field reader are available in these selected materials. No global repository absence is asserted; no native durability or automatic Route1 poststate inferred."
+    },
+    {
+      "missing": "Native global-task versus teacher main dispatch registration/precedence",
+      "searched_evidence": [
+        "ONPC",
+        "OTEACHER"
+      ],
+      "conclusion": "Do not apply the post-route teacher gate as an inferred prerequisite to302 completion."
+    },
+    {
+      "missing": "Current authenticated玄明 source/contact,293 durable receipt/cold validation,302 complete reward owners and resource reset accounting",
+      "searched_evidence": [
+        "N293",
+        "NDET"
+      ],
+      "conclusion": "Future implementation dependencies, not evidence of completed player transfer."
+    }
+  ],
+  "nonduplication": [
+    "Reuse DetachedShaolinQuest finite293-303 rules and existing Quest293Planning actual-store preview.",
+    "Do not repeat the published42 learning conditions or the NEW three-hit implementation.",
+    "Historical716/342 and283 reports are links, not fresh runtime acceptance."
+  ]
+}
