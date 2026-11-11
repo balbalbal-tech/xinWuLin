@@ -1,5 +1,9 @@
 # 原版功能差距：基线与社交链路
 
+## Host Content 原字节与入口差距（2026-11-11，固定 main `1a1a5d288`）
+
+- [45项逐项来源与消费边界](feature-gaps/host-content-source-availability-20261111/README.md)：44个Lua路径/30唯一blob已在现有原字节归档精确核验，可恢复但尚未写回；other.txt完整原字节仍待证。CityTour条件性入口与结构化物品发放分别核对，不把Content存在升级为技能或完整玩家验证。
+
 ## 技能阶段转换补证（2026-11-11，固定 main `1a1a5d288`）
 
 - [零参数调用的真实 caller 与停止边界](feature-gaps/skill-phase-zero-argument-20261111/README.md)：结束门未通过时的精确阈值路径也调用 `6b421e(...,0,0,0)` 并请求 state8，故零参数不是取消退款的充分证据。CD writer/发送者及立即 selector8 缺原始字节，仍未闭合。

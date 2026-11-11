@@ -1,0 +1,1866 @@
+{
+  "schema_version": 1,
+  "topic": "45 Host Content input gaps: source availability and player-facing consumer boundaries",
+  "current_main": "1a1a5d288a5a1f890e02173223e33e868efef794",
+  "frozen_input_commit": "50fee8474d7b3dc35af59f954c1a691f0b52bdb1",
+  "original_repository": "balbalbal-tech/gs",
+  "original_commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "scope": "Static identities and source calls only. No resource recovery, compilation, Lua/Host/game execution or publish performed.",
+  "counts": {
+    "target_paths": 45,
+    "unique_blobs": 31,
+    "repository_exact_paths": 45,
+    "repository_absent_paths": 0,
+    "case_or_rename_only": 0,
+    "exact_recoverable_paths": 44,
+    "exact_recoverable_unique_lua_blobs": 30,
+    "raw_bytes_unverified_paths": 1,
+    "resources_materialized": 0
+  },
+  "tree_proof": [
+    {
+      "prefix": "config",
+      "tree_sha": "8b413e443b1ec3b8da3680911be1353d08d9ecc6",
+      "recursive": true,
+      "truncated": false
+    },
+    {
+      "prefix": "server-business",
+      "tree_sha": "c9a9a12983b3022441f175fc17422acd7abca094",
+      "recursive": true,
+      "truncated": false
+    }
+  ],
+  "archives": [
+    {
+      "path": "config/skill-configuration/literal-sources.inventory-00.v1.json",
+      "bytes": 52066,
+      "git_blob": "0af0582c36f8e0945cd031d7a5b530080bfbf70e",
+      "sha256": "be33eaefcb7ebbaddb1cb1403f04d06a8cafe8d9afdd672f6c70139a7cb18332",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/config/skill-configuration/literal-sources.inventory-00.v1.json",
+      "commit": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "original_commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "original_repository": "balbalbal-tech/gs",
+      "declared_encoding": "gb18030",
+      "script_count": 26,
+      "line": 1
+    },
+    {
+      "path": "config/skill-configuration/literal-sources.batch-02.v1.json",
+      "bytes": 60060,
+      "git_blob": "28f670aec9171559665df4932da53e1e36233a8a",
+      "sha256": "364f36f81bad8cacbe55042f1c92a8333233cbc1f02e7a18c3114830c646748f",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/config/skill-configuration/literal-sources.batch-02.v1.json",
+      "commit": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "original_commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "original_repository": "balbalbal-tech/gs",
+      "declared_encoding": "gb18030",
+      "script_count": 31,
+      "line": 1
+    },
+    {
+      "path": "config/skill-configuration/literal-sources.inventory-13.v1.json",
+      "bytes": 284191,
+      "git_blob": "3d76772ddfdcd5b28471bc9209b38d4e49bfc15d",
+      "sha256": "85f7a99363d472a6bf8fad1e0d36247802b23935836489e519e375a6db019d25",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/config/skill-configuration/literal-sources.inventory-13.v1.json",
+      "commit": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "original_commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "original_repository": "balbalbal-tech/gs",
+      "declared_encoding": "gb18030",
+      "script_count": 155,
+      "line": 1
+    }
+  ],
+  "script_index": {
+    "path": "config/skills/source-script-index-v1.json",
+    "bytes": 964794,
+    "git_blob": "e3f406acbd3afc0f93ea8ea0b23bd4a217d05a8a",
+    "sha256": "0a3d2228f6fdf29436847073a1d729f634d3c92ab3e56b38ec551aad2254bd0c",
+    "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/config/skills/source-script-index-v1.json#L1"
+  },
+  "item_inventory": {
+    "path": "config/item-configuration/source-inventory.v1.json",
+    "bytes": 24860,
+    "git_blob": "5feaa4dfc8ecab0dc3ec4b10c321e83c624c1ca7",
+    "sha256": "ed2aa4c2f03e0bd1765c76a90bbdf50968e35e6400f865531ea9d08c84c59eeb",
+    "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/config/item-configuration/source-inventory.v1.json",
+    "other_entry": {
+      "path": "settings/item/other.txt",
+      "type": "file",
+      "gitBlob": "9e3571b29c42198aedd71b76e5984ca1b6be45d5",
+      "bytes": 1917130
+    }
+  },
+  "originals": [
+    {
+      "id": "532b3cdf52796776042bdc203d6e9b4545f2539d",
+      "upstreamPath": "script/skill/丐帮净衣/六合拳法.lua",
+      "container": "config/skill-configuration/literal-sources.inventory-00.v1.json",
+      "pointer": "/scripts/0",
+      "bytes": 1322,
+      "git_blob": "532b3cdf52796776042bdc203d6e9b4545f2539d",
+      "sha256": "a5d3fc78e3962a625fce3357971c9ed6225e639325852a0a714904863c278ed7",
+      "verified": true,
+      "index_pointer": "/scripts/579",
+      "source_skill_ids": [
+        110
+      ],
+      "original_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E4%B8%90%E5%B8%AE%E5%87%80%E8%A1%A3/%E5%85%AD%E5%90%88%E6%8B%B3%E6%B3%95.lua"
+    },
+    {
+      "id": "6646c5ea362df3ccc5a428651cd4190e308dc3a2",
+      "upstreamPath": "script/skill/丐帮净衣/霸王拳.lua",
+      "container": "config/skill-configuration/literal-sources.inventory-00.v1.json",
+      "pointer": "/scripts/1",
+      "bytes": 1308,
+      "git_blob": "6646c5ea362df3ccc5a428651cd4190e308dc3a2",
+      "sha256": "db3a057a4d48863b1c859a74333ae2dd119f557c3b4321b9dc30e66ad27373f1",
+      "verified": true,
+      "index_pointer": "/scripts/608",
+      "source_skill_ids": [
+        107,
+        2334
+      ],
+      "original_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E4%B8%90%E5%B8%AE%E5%87%80%E8%A1%A3/%E9%9C%B8%E7%8E%8B%E6%8B%B3.lua"
+    },
+    {
+      "id": "d0c7c8f18210cf35dde5019aeec968bb8eb6f96c",
+      "upstreamPath": "script/skill/丐帮污衣/棍扫六合.lua",
+      "container": "config/skill-configuration/literal-sources.inventory-00.v1.json",
+      "pointer": "/scripts/2",
+      "bytes": 1354,
+      "git_blob": "d0c7c8f18210cf35dde5019aeec968bb8eb6f96c",
+      "sha256": "fb77640abdaa522b42373d8d7652ed78c9e76a1e2977e20c658bd0aa29db17b0",
+      "verified": true,
+      "index_pointer": "/scripts/641",
+      "source_skill_ids": [
+        2337
+      ],
+      "original_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E4%B8%90%E5%B8%AE%E6%B1%A1%E8%A1%A3/%E6%A3%8D%E6%89%AB%E5%85%AD%E5%90%88.lua"
+    },
+    {
+      "id": "afac5b83b699eff9ff9cdae41c6b3eb21e525a76",
+      "upstreamPath": "script/skill/丐帮污衣/穷途棍法.lua",
+      "container": "config/skill-configuration/literal-sources.inventory-00.v1.json",
+      "pointer": "/scripts/3",
+      "bytes": 1354,
+      "git_blob": "afac5b83b699eff9ff9cdae41c6b3eb21e525a76",
+      "sha256": "db176d18f780faa8e734493c157c4e39f784ed158ece78af0ceab67dee979c11",
+      "verified": true,
+      "index_pointer": "/scripts/647",
+      "source_skill_ids": [
+        2336
+      ],
+      "original_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E4%B8%90%E5%B8%AE%E6%B1%A1%E8%A1%A3/%E7%A9%B7%E9%80%94%E6%A3%8D%E6%B3%95.lua"
+    },
+    {
+      "id": "be071d5c85df543c7f64f5b0008cfb050f02298a",
+      "upstreamPath": "script/skill/丐帮污衣/驱蛇棍法.lua",
+      "container": "config/skill-configuration/literal-sources.inventory-00.v1.json",
+      "pointer": "/scripts/4",
+      "bytes": 1502,
+      "git_blob": "be071d5c85df543c7f64f5b0008cfb050f02298a",
+      "sha256": "60cc4786f6b997cce5efda6b117102cde738b43f499105f0d3e0f9e046cfa7ae",
+      "verified": true,
+      "index_pointer": "/scripts/655",
+      "source_skill_ids": [
+        116
+      ],
+      "original_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E4%B8%90%E5%B8%AE%E6%B1%A1%E8%A1%A3/%E9%A9%B1%E8%9B%87%E6%A3%8D%E6%B3%95.lua"
+    },
+    {
+      "id": "e704f776a6055a9051dee0aea5fdba6390b9457f",
+      "upstreamPath": "script/skill/少林武僧/大须弥掌.lua",
+      "container": "config/skill-configuration/literal-sources.inventory-00.v1.json",
+      "pointer": "/scripts/12",
+      "bytes": 1387,
+      "git_blob": "e704f776a6055a9051dee0aea5fdba6390b9457f",
+      "sha256": "231591b8ebd6cde87892da169e00f15a26aebb38f2108a27e9aa8471e3131054",
+      "verified": true,
+      "index_pointer": "/scripts/1356",
+      "source_skill_ids": [
+        41
+      ],
+      "original_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E6%AD%A6%E5%83%A7/%E5%A4%A7%E9%A1%BB%E5%BC%A5%E6%8E%8C.lua"
+    },
+    {
+      "id": "ec51f078563d9cd891a73d6aea9d664ee093d5bd",
+      "upstreamPath": "script/skill/少林武僧/文殊出云腿.lua",
+      "container": "config/skill-configuration/literal-sources.inventory-00.v1.json",
+      "pointer": "/scripts/13",
+      "bytes": 1355,
+      "git_blob": "ec51f078563d9cd891a73d6aea9d664ee093d5bd",
+      "sha256": "bf8ce12f08ba086ab7ca6a740592f36c48938cd65dddadc6fb2db22f41b10cbd",
+      "verified": true,
+      "index_pointer": "/scripts/1365",
+      "source_skill_ids": [
+        39
+      ],
+      "original_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E6%AD%A6%E5%83%A7/%E6%96%87%E6%AE%8A%E5%87%BA%E4%BA%91%E8%85%BF.lua"
+    },
+    {
+      "id": "7543e22c84e0bfffdc02dc86effe5abb3c07f76a",
+      "upstreamPath": "script/skill/少林武僧/无影脚.lua",
+      "container": "config/skill-configuration/literal-sources.inventory-00.v1.json",
+      "pointer": "/scripts/14",
+      "bytes": 1248,
+      "git_blob": "7543e22c84e0bfffdc02dc86effe5abb3c07f76a",
+      "sha256": "1178b6cf12b87a1f9ded607b7c6a65bf6af8a3b230e44d410c1aff7bb97e33d4",
+      "verified": true,
+      "index_pointer": "/scripts/1370",
+      "source_skill_ids": [
+        42
+      ],
+      "original_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E6%AD%A6%E5%83%A7/%E6%97%A0%E5%BD%B1%E8%84%9A.lua"
+    },
+    {
+      "id": "9efd99a9ace7eb3bfcdad0b31fb624af142cd5f4",
+      "upstreamPath": "script/skill/少林武僧/梅花.lua",
+      "container": "config/skill-configuration/literal-sources.inventory-00.v1.json",
+      "pointer": "/scripts/15",
+      "bytes": 1386,
+      "git_blob": "9efd99a9ace7eb3bfcdad0b31fb624af142cd5f4",
+      "sha256": "e0e64d5ba1be85f44ba79ea52117463f7908ff67c89220e27291c7eae90d2ad7",
+      "verified": true,
+      "index_pointer": "/scripts/1372",
+      "source_skill_ids": [
+        2374
+      ],
+      "original_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E6%AD%A6%E5%83%A7/%E6%A2%85%E8%8A%B1.lua"
+    },
+    {
+      "id": "89b36bfea8d85595879d0c98f68e0df9b5d726eb",
+      "upstreamPath": "script/skill/少林武僧/罗汉拳.lua",
+      "container": "config/skill-configuration/literal-sources.inventory-00.v1.json",
+      "pointer": "/scripts/16",
+      "bytes": 1319,
+      "git_blob": "89b36bfea8d85595879d0c98f68e0df9b5d726eb",
+      "sha256": "43cf934188f3603fe8d9838f789fdb1d48466772c3b33ac7d168eda96c1ed734",
+      "verified": true,
+      "index_pointer": "/scripts/1378",
+      "source_skill_ids": [
+        35
+      ],
+      "original_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E6%AD%A6%E5%83%A7/%E7%BD%97%E6%B1%89%E6%8B%B3.lua"
+    },
+    {
+      "id": "7406c95dd6008b27b2c7a9a60ccd74b4e500a985",
+      "upstreamPath": "script/skill/少林武僧/迦叶腿.lua",
+      "container": "config/skill-configuration/literal-sources.inventory-00.v1.json",
+      "pointer": "/scripts/17",
+      "bytes": 1317,
+      "git_blob": "7406c95dd6008b27b2c7a9a60ccd74b4e500a985",
+      "sha256": "45cd2fad54005dcc185f2167e7c7bd8ffc5864b4015695dce89ae4d930ed51a8",
+      "verified": true,
+      "index_pointer": "/scripts/1382",
+      "source_skill_ids": [
+        36
+      ],
+      "original_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E6%AD%A6%E5%83%A7/%E8%BF%A6%E5%8F%B6%E8%85%BF.lua"
+    },
+    {
+      "id": "3de63fc728c588d4e76babe040c4e15072494ef4",
+      "upstreamPath": "script/skill/少林武僧/金刚怒目.lua",
+      "container": "config/skill-configuration/literal-sources.inventory-00.v1.json",
+      "pointer": "/scripts/18",
+      "bytes": 1412,
+      "git_blob": "3de63fc728c588d4e76babe040c4e15072494ef4",
+      "sha256": "203cafbd15ddc7dbbc9ef13e9e7c6f4626156ada4f9574cb2fe4d2417f5d7b60",
+      "verified": true,
+      "index_pointer": "/scripts/1384",
+      "source_skill_ids": [
+        2376
+      ],
+      "original_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E6%AD%A6%E5%83%A7/%E9%87%91%E5%88%9A%E6%80%92%E7%9B%AE.lua"
+    },
+    {
+      "id": "a706247aa2d584b31d90fbe707f547d3db6c283d",
+      "upstreamPath": "script/skill/少林武僧/韦陀拳.lua",
+      "container": "config/skill-configuration/literal-sources.inventory-00.v1.json",
+      "pointer": "/scripts/19",
+      "bytes": 1355,
+      "git_blob": "a706247aa2d584b31d90fbe707f547d3db6c283d",
+      "sha256": "55e74b87cbd02ecb577c06644cf4984e0d6cce2806f2c20e9a85c33b666d7257",
+      "verified": true,
+      "index_pointer": "/scripts/1386",
+      "source_skill_ids": [
+        38,
+        183
+      ],
+      "original_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E6%AD%A6%E5%83%A7/%E9%9F%A6%E9%99%80%E6%8B%B3.lua"
+    },
+    {
+      "id": "da4b945f8b1d3cbef087310e492ed12add2dcbd7",
+      "upstreamPath": "script/skill/少林禅僧/伏虎气功.lua",
+      "container": "config/skill-configuration/literal-sources.inventory-00.v1.json",
+      "pointer": "/scripts/20",
+      "bytes": 1559,
+      "git_blob": "da4b945f8b1d3cbef087310e492ed12add2dcbd7",
+      "sha256": "a76284541b281f77dc1cfafa738cca6cce1bf583ed484d9bd47088e2e6a34381",
+      "verified": true,
+      "index_pointer": "/scripts/1397",
+      "source_skill_ids": [
+        46
+      ],
+      "original_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E7%A6%85%E5%83%A7/%E4%BC%8F%E8%99%8E%E6%B0%94%E5%8A%9F.lua"
+    },
+    {
+      "id": "cd679f339ad32cac31148ab046c9fc944e3a2a23",
+      "upstreamPath": "script/skill/少林禅僧/因陀罗雷印破.lua",
+      "container": "config/skill-configuration/literal-sources.inventory-00.v1.json",
+      "pointer": "/scripts/21",
+      "bytes": 1246,
+      "git_blob": "cd679f339ad32cac31148ab046c9fc944e3a2a23",
+      "sha256": "0662677a5e34bf1548cabeb90d3eedcd33402f8534dcdce7b72b72c5484aef78",
+      "verified": true,
+      "index_pointer": "/scripts/1399",
+      "source_skill_ids": [
+        51
+      ],
+      "original_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E7%A6%85%E5%83%A7/%E5%9B%A0%E9%99%80%E7%BD%97%E9%9B%B7%E5%8D%B0%E7%A0%B4.lua"
+    },
+    {
+      "id": "edc450f79f72df18673e4dc2a7e94df7d43b6ff7",
+      "upstreamPath": "script/skill/少林禅僧/明镜非台.lua",
+      "container": "config/skill-configuration/literal-sources.inventory-00.v1.json",
+      "pointer": "/scripts/22",
+      "bytes": 1523,
+      "git_blob": "edc450f79f72df18673e4dc2a7e94df7d43b6ff7",
+      "sha256": "4f4c75a2945ab505bcb0d8d55fe3be32fe02e2c4ce68bbd5e6a6106f2b7cef04",
+      "verified": true,
+      "index_pointer": "/scripts/1411",
+      "source_skill_ids": [
+        2367
+      ],
+      "original_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E7%A6%85%E5%83%A7/%E6%98%8E%E9%95%9C%E9%9D%9E%E5%8F%B0.lua"
+    },
+    {
+      "id": "e7dfb4ef60328bdcccc8cfd65164cd8d8dbd08c1",
+      "upstreamPath": "script/skill/明教圣战/烈炀斩.lua",
+      "container": "config/skill-configuration/literal-sources.inventory-00.v1.json",
+      "pointer": "/scripts/23",
+      "bytes": 1013,
+      "git_blob": "e7dfb4ef60328bdcccc8cfd65164cd8d8dbd08c1",
+      "sha256": "b69df8b12d20ecd3ed946348a5e7a3fa6c2462fb6bbf65e7679382e776fa9e75",
+      "verified": true,
+      "index_pointer": "/scripts/1648",
+      "source_skill_ids": [
+        1056
+      ],
+      "original_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E6%98%8E%E6%95%99%E5%9C%A3%E6%88%98/%E7%83%88%E7%82%80%E6%96%A9.lua"
+    },
+    {
+      "id": "8690779bcb17c7be9bbd8f7f973d39eca51c5054",
+      "upstreamPath": "script/skill/明教圣战/阳炎刀.lua",
+      "container": "config/skill-configuration/literal-sources.inventory-00.v1.json",
+      "pointer": "/scripts/24",
+      "bytes": 1486,
+      "git_blob": "8690779bcb17c7be9bbd8f7f973d39eca51c5054",
+      "sha256": "b7fecbfea4843391fc5cc3abc50127c60cec52b2f41e84c8f981169f0b8be4b3",
+      "verified": true,
+      "index_pointer": "/scripts/1657",
+      "source_skill_ids": [
+        2458
+      ],
+      "original_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E6%98%8E%E6%95%99%E5%9C%A3%E6%88%98/%E9%98%B3%E7%82%8E%E5%88%80.lua"
+    },
+    {
+      "id": "b19ddc4478bb2cf33e1486de401f50bd9579bdd1",
+      "upstreamPath": "script/skill/杨门枪骑/杨家破风枪.lua",
+      "container": "config/skill-configuration/literal-sources.inventory-00.v1.json",
+      "pointer": "/scripts/25",
+      "bytes": 1173,
+      "git_blob": "b19ddc4478bb2cf33e1486de401f50bd9579bdd1",
+      "sha256": "fcaa63b18838132c6bc3f366ad2e344725455de4a0cf0fd0d413a7306f679aac",
+      "verified": true,
+      "index_pointer": "/scripts/1868",
+      "source_skill_ids": [
+        722
+      ],
+      "original_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E6%9D%A8%E9%97%A8%E6%9E%AA%E9%AA%91/%E6%9D%A8%E5%AE%B6%E7%A0%B4%E9%A3%8E%E6%9E%AA.lua"
+    },
+    {
+      "id": "c460bef6e6f8d0583d4abbb2fd8092010cdd1b4c",
+      "upstreamPath": "script/skill/少林武僧/无影脚(子).lua",
+      "container": "config/skill-configuration/literal-sources.batch-02.v1.json",
+      "pointer": "/scripts/13",
+      "bytes": 1172,
+      "git_blob": "c460bef6e6f8d0583d4abbb2fd8092010cdd1b4c",
+      "sha256": "ffcc54d4ac123c5f5d433b9e7bbe1ae41515b9899f1ac65ff53f3ac4687c1591",
+      "verified": true,
+      "index_pointer": "/scripts/1366",
+      "source_skill_ids": [
+        188
+      ],
+      "original_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E6%AD%A6%E5%83%A7/%E6%97%A0%E5%BD%B1%E8%84%9A(%E5%AD%90).lua"
+    },
+    {
+      "id": "ee5f4b86daf2b0733aeb3d5729a12c153b8299eb",
+      "upstreamPath": "script/skill/少林武僧/无影脚(子子).lua",
+      "container": "config/skill-configuration/literal-sources.batch-02.v1.json",
+      "pointer": "/scripts/14",
+      "bytes": 1340,
+      "git_blob": "ee5f4b86daf2b0733aeb3d5729a12c153b8299eb",
+      "sha256": "92e7fb8eab86bdd6c3034773a4882e417550131448d50905e55f8d39b7741e2c",
+      "verified": true,
+      "index_pointer": "/scripts/1367",
+      "source_skill_ids": [
+        189
+      ],
+      "original_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E6%AD%A6%E5%83%A7/%E6%97%A0%E5%BD%B1%E8%84%9A(%E5%AD%90%E5%AD%90).lua"
+    },
+    {
+      "id": "7560f8652f7698259ae8f82ef92db292e8bff905",
+      "upstreamPath": "script/skill/少林武僧/无影脚(招1).lua",
+      "container": "config/skill-configuration/literal-sources.batch-02.v1.json",
+      "pointer": "/scripts/15",
+      "bytes": 1001,
+      "git_blob": "7560f8652f7698259ae8f82ef92db292e8bff905",
+      "sha256": "b4e56723828862411c2076f7eba0761a527e1859ca8c18042d67fcb601a67b52",
+      "verified": true,
+      "index_pointer": "/scripts/1368",
+      "source_skill_ids": [
+        190
+      ],
+      "original_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E6%AD%A6%E5%83%A7/%E6%97%A0%E5%BD%B1%E8%84%9A(%E6%8B%9B1).lua"
+    },
+    {
+      "id": "26b691f102954ad9a330bbd70d5c21e22ea5615e",
+      "upstreamPath": "script/skill/少林武僧/无影脚(招2).lua",
+      "container": "config/skill-configuration/literal-sources.batch-02.v1.json",
+      "pointer": "/scripts/16",
+      "bytes": 1001,
+      "git_blob": "26b691f102954ad9a330bbd70d5c21e22ea5615e",
+      "sha256": "ea7b401e6804db15736f980de3b938307412a09e6511766388586bfe6821afb2",
+      "verified": true,
+      "index_pointer": "/scripts/1369",
+      "source_skill_ids": [
+        191
+      ],
+      "original_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E6%AD%A6%E5%83%A7/%E6%97%A0%E5%BD%B1%E8%84%9A(%E6%8B%9B2).lua"
+    },
+    {
+      "id": "7b3fce788a8e41f9b328d450ebf81838a3bc6f2e",
+      "upstreamPath": "script/skill/少林武僧/梅花(子).lua",
+      "container": "config/skill-configuration/literal-sources.batch-02.v1.json",
+      "pointer": "/scripts/17",
+      "bytes": 1018,
+      "git_blob": "7b3fce788a8e41f9b328d450ebf81838a3bc6f2e",
+      "sha256": "6c72342c320816f05b0710e9266ac26d46933e3716d5cb949a06203eca7a0972",
+      "verified": true,
+      "index_pointer": "/scripts/1371",
+      "source_skill_ids": [
+        2377
+      ],
+      "original_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E6%AD%A6%E5%83%A7/%E6%A2%85%E8%8A%B1(%E5%AD%90).lua"
+    },
+    {
+      "id": "52618eb1c4c1c5538760619504e4c5093ab61371",
+      "upstreamPath": "script/skill/少林武僧/金刚怒目(招).lua",
+      "container": "config/skill-configuration/literal-sources.batch-02.v1.json",
+      "pointer": "/scripts/26",
+      "bytes": 1235,
+      "git_blob": "52618eb1c4c1c5538760619504e4c5093ab61371",
+      "sha256": "8934cc133fd06bc17c666d0213e059bb1ff8dbf99fb151f5db40f3d48e22087a",
+      "verified": true,
+      "index_pointer": "/scripts/1383",
+      "source_skill_ids": [
+        2380
+      ],
+      "original_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E6%AD%A6%E5%83%A7/%E9%87%91%E5%88%9A%E6%80%92%E7%9B%AE(%E6%8B%9B).lua"
+    },
+    {
+      "id": "45e6c4a71361ef063a5aaaeea5479dcd13ef0da6",
+      "upstreamPath": "script/skill/明教圣战/圣火刀法(招子).lua",
+      "container": "config/skill-configuration/literal-sources.inventory-13.v1.json",
+      "pointer": "/scripts/7",
+      "bytes": 939,
+      "git_blob": "45e6c4a71361ef063a5aaaeea5479dcd13ef0da6",
+      "sha256": "16d3a9e89e4df3381e23727c88825ac6b3becf456d059bd8b8126c7f463064d3",
+      "verified": true,
+      "index_pointer": "/scripts/1626",
+      "source_skill_ids": [
+        1201
+      ],
+      "original_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E6%98%8E%E6%95%99%E5%9C%A3%E6%88%98/%E5%9C%A3%E7%81%AB%E5%88%80%E6%B3%95(%E6%8B%9B%E5%AD%90).lua"
+    },
+    {
+      "id": "deb32bc7a34019f90bf4e01304274bf4d3b5f49c",
+      "upstreamPath": "script/skill/明教圣战/烈炀斩(子).lua",
+      "container": "config/skill-configuration/literal-sources.inventory-13.v1.json",
+      "pointer": "/scripts/27",
+      "bytes": 1332,
+      "git_blob": "deb32bc7a34019f90bf4e01304274bf4d3b5f49c",
+      "sha256": "295cc788db01691f04c4a4a14d75e88379c20f13dfbe4103d0b7621733287e0c",
+      "verified": true,
+      "index_pointer": "/scripts/1646",
+      "source_skill_ids": [
+        1069
+      ],
+      "original_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E6%98%8E%E6%95%99%E5%9C%A3%E6%88%98/%E7%83%88%E7%82%80%E6%96%A9(%E5%AD%90).lua"
+    },
+    {
+      "id": "aec96ce349b218e67339f9e8b8cbf7f235dba0ec",
+      "upstreamPath": "script/skill/明教圣战/烈炀斩(招).lua",
+      "container": "config/skill-configuration/literal-sources.inventory-13.v1.json",
+      "pointer": "/scripts/28",
+      "bytes": 1045,
+      "git_blob": "aec96ce349b218e67339f9e8b8cbf7f235dba0ec",
+      "sha256": "2e2f567d33dd57ec157837d3ca62b56397d1f2fbebc2b97b85284fe443b89f2a",
+      "verified": true,
+      "index_pointer": "/scripts/1647",
+      "source_skill_ids": [
+        1070
+      ],
+      "original_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E6%98%8E%E6%95%99%E5%9C%A3%E6%88%98/%E7%83%88%E7%82%80%E6%96%A9(%E6%8B%9B).lua"
+    },
+    {
+      "id": "912f292e2700b68bfc23e67d8b2c2b0ff65e39b5",
+      "upstreamPath": "script/skill/明教圣战/阳炎刀(子).lua",
+      "container": "config/skill-configuration/literal-sources.inventory-13.v1.json",
+      "pointer": "/scripts/35",
+      "bytes": 977,
+      "git_blob": "912f292e2700b68bfc23e67d8b2c2b0ff65e39b5",
+      "sha256": "f747f3e8e535d57ca5a33144e0b5672755c3c82046a7880c4d0d9f2da838936a",
+      "verified": true,
+      "index_pointer": "/scripts/1655",
+      "source_skill_ids": [
+        2481
+      ],
+      "original_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E6%98%8E%E6%95%99%E5%9C%A3%E6%88%98/%E9%98%B3%E7%82%8E%E5%88%80(%E5%AD%90).lua"
+    },
+    {
+      "id": "eaed5927b95841d05ec4863924ea2e23cfb38306",
+      "upstreamPath": "script/skill/明教圣战/阳炎刀(招).lua",
+      "container": "config/skill-configuration/literal-sources.inventory-13.v1.json",
+      "pointer": "/scripts/36",
+      "bytes": 1273,
+      "git_blob": "eaed5927b95841d05ec4863924ea2e23cfb38306",
+      "sha256": "b9e49bc0de4693023269172df90288184971a2a8f578ff751b75f4d5c54bb6ee",
+      "verified": true,
+      "index_pointer": "/scripts/1656",
+      "source_skill_ids": [
+        2465
+      ],
+      "original_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E6%98%8E%E6%95%99%E5%9C%A3%E6%88%98/%E9%98%B3%E7%82%8E%E5%88%80(%E6%8B%9B).lua"
+    }
+  ],
+  "targets": [
+    {
+      "id": 1,
+      "path": "config/runtime-skill-sources/bawang/107.lua",
+      "expected_bytes": 1308,
+      "expected_git_blob": "6646c5ea362df3ccc5a428651cd4190e308dc3a2",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1308,
+        "git_blob": "6646c5ea362df3ccc5a428651cd4190e308dc3a2",
+        "case_only_or_rename": false
+      },
+      "original_id": "6646c5ea362df3ccc5a428651cd4190e308dc3a2",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "cost",
+      "next_action": "按逐项归档映射恢复各精确路径，校验三重字节身份；恢复后另核部署闭包，不扩技能执行准入。"
+    },
+    {
+      "id": 2,
+      "path": "config/runtime-skill-sources/fuhu/46.lua",
+      "expected_bytes": 1559,
+      "expected_git_blob": "da4b945f8b1d3cbef087310e492ed12add2dcbd7",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1559,
+        "git_blob": "da4b945f8b1d3cbef087310e492ed12add2dcbd7",
+        "case_only_or_rename": false
+      },
+      "original_id": "da4b945f8b1d3cbef087310e492ed12add2dcbd7",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "cost",
+      "next_action": "按逐项归档映射恢复各精确路径，校验三重字节身份；恢复后另核部署闭包，不扩技能执行准入。"
+    },
+    {
+      "id": 3,
+      "path": "config/runtime-skill-sources/gas/35.lua",
+      "expected_bytes": 1319,
+      "expected_git_blob": "89b36bfea8d85595879d0c98f68e0df9b5d726eb",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1319,
+        "git_blob": "89b36bfea8d85595879d0c98f68e0df9b5d726eb",
+        "case_only_or_rename": false
+      },
+      "original_id": "89b36bfea8d85595879d0c98f68e0df9b5d726eb",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "cost",
+      "next_action": "按逐项归档映射恢复各精确路径，校验三重字节身份；恢复后另核部署闭包，不扩技能执行准入。"
+    },
+    {
+      "id": 4,
+      "path": "config/runtime-skill-sources/gas/36.lua",
+      "expected_bytes": 1317,
+      "expected_git_blob": "7406c95dd6008b27b2c7a9a60ccd74b4e500a985",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1317,
+        "git_blob": "7406c95dd6008b27b2c7a9a60ccd74b4e500a985",
+        "case_only_or_rename": false
+      },
+      "original_id": "7406c95dd6008b27b2c7a9a60ccd74b4e500a985",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "cost",
+      "next_action": "按逐项归档映射恢复各精确路径，校验三重字节身份；恢复后另核部署闭包，不扩技能执行准入。"
+    },
+    {
+      "id": 5,
+      "path": "config/runtime-skill-sources/gas/38.lua",
+      "expected_bytes": 1355,
+      "expected_git_blob": "a706247aa2d584b31d90fbe707f547d3db6c283d",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1355,
+        "git_blob": "a706247aa2d584b31d90fbe707f547d3db6c283d",
+        "case_only_or_rename": false
+      },
+      "original_id": "a706247aa2d584b31d90fbe707f547d3db6c283d",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "cost",
+      "next_action": "按逐项归档映射恢复各精确路径，校验三重字节身份；恢复后另核部署闭包，不扩技能执行准入。"
+    },
+    {
+      "id": 6,
+      "path": "config/runtime-skill-sources/gas/39.lua",
+      "expected_bytes": 1355,
+      "expected_git_blob": "ec51f078563d9cd891a73d6aea9d664ee093d5bd",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1355,
+        "git_blob": "ec51f078563d9cd891a73d6aea9d664ee093d5bd",
+        "case_only_or_rename": false
+      },
+      "original_id": "ec51f078563d9cd891a73d6aea9d664ee093d5bd",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "cost",
+      "next_action": "按逐项归档映射恢复各精确路径，校验三重字节身份；恢复后另核部署闭包，不扩技能执行准入。"
+    },
+    {
+      "id": 7,
+      "path": "config/runtime-skill-sources/gas/41.lua",
+      "expected_bytes": 1387,
+      "expected_git_blob": "e704f776a6055a9051dee0aea5fdba6390b9457f",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1387,
+        "git_blob": "e704f776a6055a9051dee0aea5fdba6390b9457f",
+        "case_only_or_rename": false
+      },
+      "original_id": "e704f776a6055a9051dee0aea5fdba6390b9457f",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "cost",
+      "next_action": "按逐项归档映射恢复各精确路径，校验三重字节身份；恢复后另核部署闭包，不扩技能执行准入。"
+    },
+    {
+      "id": 8,
+      "path": "config/runtime-skill-sources/gunsao/2337.lua",
+      "expected_bytes": 1354,
+      "expected_git_blob": "d0c7c8f18210cf35dde5019aeec968bb8eb6f96c",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1354,
+        "git_blob": "d0c7c8f18210cf35dde5019aeec968bb8eb6f96c",
+        "case_only_or_rename": false
+      },
+      "original_id": "d0c7c8f18210cf35dde5019aeec968bb8eb6f96c",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "cost",
+      "next_action": "按逐项归档映射恢复各精确路径，校验三重字节身份；恢复后另核部署闭包，不扩技能执行准入。"
+    },
+    {
+      "id": 9,
+      "path": "config/runtime-skill-sources/indra/51.lua",
+      "expected_bytes": 1246,
+      "expected_git_blob": "cd679f339ad32cac31148ab046c9fc944e3a2a23",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1246,
+        "git_blob": "cd679f339ad32cac31148ab046c9fc944e3a2a23",
+        "case_only_or_rename": false
+      },
+      "original_id": "cd679f339ad32cac31148ab046c9fc944e3a2a23",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "cost",
+      "next_action": "按逐项归档映射恢复各精确路径，校验三重字节身份；恢复后另核部署闭包，不扩技能执行准入。"
+    },
+    {
+      "id": 10,
+      "path": "config/runtime-skill-sources/jingang/2376.lua",
+      "expected_bytes": 1412,
+      "expected_git_blob": "3de63fc728c588d4e76babe040c4e15072494ef4",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1412,
+        "git_blob": "3de63fc728c588d4e76babe040c4e15072494ef4",
+        "case_only_or_rename": false
+      },
+      "original_id": "3de63fc728c588d4e76babe040c4e15072494ef4",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "cost",
+      "next_action": "按逐项归档映射恢复各精确路径，校验三重字节身份；恢复后另核部署闭包，不扩技能执行准入。"
+    },
+    {
+      "id": 11,
+      "path": "config/runtime-skill-sources/lieyang/1056.lua",
+      "expected_bytes": 1013,
+      "expected_git_blob": "e7dfb4ef60328bdcccc8cfd65164cd8d8dbd08c1",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1013,
+        "git_blob": "e7dfb4ef60328bdcccc8cfd65164cd8d8dbd08c1",
+        "case_only_or_rename": false
+      },
+      "original_id": "e7dfb4ef60328bdcccc8cfd65164cd8d8dbd08c1",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "cost",
+      "next_action": "按逐项归档映射恢复各精确路径，校验三重字节身份；恢复后另核部署闭包，不扩技能执行准入。"
+    },
+    {
+      "id": 12,
+      "path": "config/runtime-skill-sources/liuhe/110.lua",
+      "expected_bytes": 1322,
+      "expected_git_blob": "532b3cdf52796776042bdc203d6e9b4545f2539d",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1322,
+        "git_blob": "532b3cdf52796776042bdc203d6e9b4545f2539d",
+        "case_only_or_rename": false
+      },
+      "original_id": "532b3cdf52796776042bdc203d6e9b4545f2539d",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "cost",
+      "next_action": "按逐项归档映射恢复各精确路径，校验三重字节身份；恢复后另核部署闭包，不扩技能执行准入。"
+    },
+    {
+      "id": 13,
+      "path": "config/runtime-skill-sources/meihua/2374.lua",
+      "expected_bytes": 1386,
+      "expected_git_blob": "9efd99a9ace7eb3bfcdad0b31fb624af142cd5f4",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1386,
+        "git_blob": "9efd99a9ace7eb3bfcdad0b31fb624af142cd5f4",
+        "case_only_or_rename": false
+      },
+      "original_id": "9efd99a9ace7eb3bfcdad0b31fb624af142cd5f4",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "cost",
+      "next_action": "按逐项归档映射恢复各精确路径，校验三重字节身份；恢复后另核部署闭包，不扩技能执行准入。"
+    },
+    {
+      "id": 14,
+      "path": "config/runtime-skill-sources/mingjing/2367.lua",
+      "expected_bytes": 1523,
+      "expected_git_blob": "edc450f79f72df18673e4dc2a7e94df7d43b6ff7",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1523,
+        "git_blob": "edc450f79f72df18673e4dc2a7e94df7d43b6ff7",
+        "case_only_or_rename": false
+      },
+      "original_id": "edc450f79f72df18673e4dc2a7e94df7d43b6ff7",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "cost",
+      "next_action": "按逐项归档映射恢复各精确路径，校验三重字节身份；恢复后另核部署闭包，不扩技能执行准入。"
+    },
+    {
+      "id": 15,
+      "path": "config/runtime-skill-sources/qiongtu/2336.lua",
+      "expected_bytes": 1354,
+      "expected_git_blob": "afac5b83b699eff9ff9cdae41c6b3eb21e525a76",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1354,
+        "git_blob": "afac5b83b699eff9ff9cdae41c6b3eb21e525a76",
+        "case_only_or_rename": false
+      },
+      "original_id": "afac5b83b699eff9ff9cdae41c6b3eb21e525a76",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "cost",
+      "next_action": "按逐项归档映射恢复各精确路径，校验三重字节身份；恢复后另核部署闭包，不扩技能执行准入。"
+    },
+    {
+      "id": 16,
+      "path": "config/runtime-skill-sources/root-weapons/116.lua",
+      "expected_bytes": 1502,
+      "expected_git_blob": "be071d5c85df543c7f64f5b0008cfb050f02298a",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1502,
+        "git_blob": "be071d5c85df543c7f64f5b0008cfb050f02298a",
+        "case_only_or_rename": false
+      },
+      "original_id": "be071d5c85df543c7f64f5b0008cfb050f02298a",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "cost",
+      "next_action": "按逐项归档映射恢复各精确路径，校验三重字节身份；恢复后另核部署闭包，不扩技能执行准入。"
+    },
+    {
+      "id": 17,
+      "path": "config/runtime-skill-sources/root-weapons/722.lua",
+      "expected_bytes": 1173,
+      "expected_git_blob": "b19ddc4478bb2cf33e1486de401f50bd9579bdd1",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1173,
+        "git_blob": "b19ddc4478bb2cf33e1486de401f50bd9579bdd1",
+        "case_only_or_rename": false
+      },
+      "original_id": "b19ddc4478bb2cf33e1486de401f50bd9579bdd1",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "cost",
+      "next_action": "按逐项归档映射恢复各精确路径，校验三重字节身份；恢复后另核部署闭包，不扩技能执行准入。"
+    },
+    {
+      "id": 18,
+      "path": "config/runtime-skill-sources/wuying/42.lua",
+      "expected_bytes": 1248,
+      "expected_git_blob": "7543e22c84e0bfffdc02dc86effe5abb3c07f76a",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1248,
+        "git_blob": "7543e22c84e0bfffdc02dc86effe5abb3c07f76a",
+        "case_only_or_rename": false
+      },
+      "original_id": "7543e22c84e0bfffdc02dc86effe5abb3c07f76a",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "cost",
+      "next_action": "按逐项归档映射恢复各精确路径，校验三重字节身份；恢复后另核部署闭包，不扩技能执行准入。"
+    },
+    {
+      "id": 19,
+      "path": "config/runtime-skill-sources/yangyan/2458.lua",
+      "expected_bytes": 1486,
+      "expected_git_blob": "8690779bcb17c7be9bbd8f7f973d39eca51c5054",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1486,
+        "git_blob": "8690779bcb17c7be9bbd8f7f973d39eca51c5054",
+        "case_only_or_rename": false
+      },
+      "original_id": "8690779bcb17c7be9bbd8f7f973d39eca51c5054",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "cost",
+      "next_action": "按逐项归档映射恢复各精确路径，校验三重字节身份；恢复后另核部署闭包，不扩技能执行准入。"
+    },
+    {
+      "id": 20,
+      "path": "server-business/Online/CityTour/Resources/original/settings/item/other.txt",
+      "expected_bytes": 1917130,
+      "expected_git_blob": "9e3571b29c42198aedd71b76e5984ca1b6be45d5",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1917130,
+        "git_blob": "9e3571b29c42198aedd71b76e5984ca1b6be45d5",
+        "case_only_or_rename": false
+      },
+      "original_id": "other-table",
+      "recovery_status": "raw_bytes_not_verified_in_examined_sources",
+      "consumer": "city",
+      "next_action": "保留缺口。仅接收可验证的同版完整原字节；不得用任务行摘录、空表或其他版本代替。"
+    },
+    {
+      "id": 21,
+      "path": "server-business/Online/CombatSkills/Resources/bawang/107.lua",
+      "expected_bytes": 1308,
+      "expected_git_blob": "6646c5ea362df3ccc5a428651cd4190e308dc3a2",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1308,
+        "git_blob": "6646c5ea362df3ccc5a428651cd4190e308dc3a2",
+        "case_only_or_rename": false
+      },
+      "original_id": "6646c5ea362df3ccc5a428651cd4190e308dc3a2",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "bawang",
+      "next_action": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    {
+      "id": 22,
+      "path": "server-business/Online/CombatSkills/Resources/gunsao/2337.lua",
+      "expected_bytes": 1354,
+      "expected_git_blob": "d0c7c8f18210cf35dde5019aeec968bb8eb6f96c",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1354,
+        "git_blob": "d0c7c8f18210cf35dde5019aeec968bb8eb6f96c",
+        "case_only_or_rename": false
+      },
+      "original_id": "d0c7c8f18210cf35dde5019aeec968bb8eb6f96c",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "gunsao",
+      "next_action": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    {
+      "id": 23,
+      "path": "server-business/Online/CombatSkills/Resources/indra/51.lua",
+      "expected_bytes": 1246,
+      "expected_git_blob": "cd679f339ad32cac31148ab046c9fc944e3a2a23",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1246,
+        "git_blob": "cd679f339ad32cac31148ab046c9fc944e3a2a23",
+        "case_only_or_rename": false
+      },
+      "original_id": "cd679f339ad32cac31148ab046c9fc944e3a2a23",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "indra",
+      "next_action": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    {
+      "id": 24,
+      "path": "server-business/Online/CombatSkills/Resources/jingang/2376.lua",
+      "expected_bytes": 1412,
+      "expected_git_blob": "3de63fc728c588d4e76babe040c4e15072494ef4",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1412,
+        "git_blob": "3de63fc728c588d4e76babe040c4e15072494ef4",
+        "case_only_or_rename": false
+      },
+      "original_id": "3de63fc728c588d4e76babe040c4e15072494ef4",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "jingang",
+      "next_action": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    {
+      "id": 25,
+      "path": "server-business/Online/CombatSkills/Resources/jingang/2380.lua",
+      "expected_bytes": 1235,
+      "expected_git_blob": "52618eb1c4c1c5538760619504e4c5093ab61371",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1235,
+        "git_blob": "52618eb1c4c1c5538760619504e4c5093ab61371",
+        "case_only_or_rename": false
+      },
+      "original_id": "52618eb1c4c1c5538760619504e4c5093ab61371",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "jingang",
+      "next_action": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    {
+      "id": 26,
+      "path": "server-business/Online/CombatSkills/Resources/legacy-gs35/35.lua",
+      "expected_bytes": 1319,
+      "expected_git_blob": "89b36bfea8d85595879d0c98f68e0df9b5d726eb",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1319,
+        "git_blob": "89b36bfea8d85595879d0c98f68e0df9b5d726eb",
+        "case_only_or_rename": false
+      },
+      "original_id": "89b36bfea8d85595879d0c98f68e0df9b5d726eb",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "legacy35",
+      "next_action": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    {
+      "id": 27,
+      "path": "server-business/Online/CombatSkills/Resources/lieyang/1056.lua",
+      "expected_bytes": 1013,
+      "expected_git_blob": "e7dfb4ef60328bdcccc8cfd65164cd8d8dbd08c1",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1013,
+        "git_blob": "e7dfb4ef60328bdcccc8cfd65164cd8d8dbd08c1",
+        "case_only_or_rename": false
+      },
+      "original_id": "e7dfb4ef60328bdcccc8cfd65164cd8d8dbd08c1",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "lieyang",
+      "next_action": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    {
+      "id": 28,
+      "path": "server-business/Online/CombatSkills/Resources/lieyang/1069.lua",
+      "expected_bytes": 1332,
+      "expected_git_blob": "deb32bc7a34019f90bf4e01304274bf4d3b5f49c",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1332,
+        "git_blob": "deb32bc7a34019f90bf4e01304274bf4d3b5f49c",
+        "case_only_or_rename": false
+      },
+      "original_id": "deb32bc7a34019f90bf4e01304274bf4d3b5f49c",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "lieyang",
+      "next_action": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    {
+      "id": 29,
+      "path": "server-business/Online/CombatSkills/Resources/lieyang/1070.lua",
+      "expected_bytes": 1045,
+      "expected_git_blob": "aec96ce349b218e67339f9e8b8cbf7f235dba0ec",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1045,
+        "git_blob": "aec96ce349b218e67339f9e8b8cbf7f235dba0ec",
+        "case_only_or_rename": false
+      },
+      "original_id": "aec96ce349b218e67339f9e8b8cbf7f235dba0ec",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "lieyang",
+      "next_action": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    {
+      "id": 30,
+      "path": "server-business/Online/CombatSkills/Resources/lieyang/1201.lua",
+      "expected_bytes": 939,
+      "expected_git_blob": "45e6c4a71361ef063a5aaaeea5479dcd13ef0da6",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 939,
+        "git_blob": "45e6c4a71361ef063a5aaaeea5479dcd13ef0da6",
+        "case_only_or_rename": false
+      },
+      "original_id": "45e6c4a71361ef063a5aaaeea5479dcd13ef0da6",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "lieyang",
+      "next_action": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    {
+      "id": 31,
+      "path": "server-business/Online/CombatSkills/Resources/liuhe/110.lua",
+      "expected_bytes": 1322,
+      "expected_git_blob": "532b3cdf52796776042bdc203d6e9b4545f2539d",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1322,
+        "git_blob": "532b3cdf52796776042bdc203d6e9b4545f2539d",
+        "case_only_or_rename": false
+      },
+      "original_id": "532b3cdf52796776042bdc203d6e9b4545f2539d",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "liuhe",
+      "next_action": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    {
+      "id": 32,
+      "path": "server-business/Online/CombatSkills/Resources/meihua/2374.lua",
+      "expected_bytes": 1386,
+      "expected_git_blob": "9efd99a9ace7eb3bfcdad0b31fb624af142cd5f4",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1386,
+        "git_blob": "9efd99a9ace7eb3bfcdad0b31fb624af142cd5f4",
+        "case_only_or_rename": false
+      },
+      "original_id": "9efd99a9ace7eb3bfcdad0b31fb624af142cd5f4",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "meihua",
+      "next_action": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    {
+      "id": 33,
+      "path": "server-business/Online/CombatSkills/Resources/meihua/2377.lua",
+      "expected_bytes": 1018,
+      "expected_git_blob": "7b3fce788a8e41f9b328d450ebf81838a3bc6f2e",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1018,
+        "git_blob": "7b3fce788a8e41f9b328d450ebf81838a3bc6f2e",
+        "case_only_or_rename": false
+      },
+      "original_id": "7b3fce788a8e41f9b328d450ebf81838a3bc6f2e",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "meihua",
+      "next_action": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    {
+      "id": 34,
+      "path": "server-business/Online/CombatSkills/Resources/mingjing/2367.lua",
+      "expected_bytes": 1523,
+      "expected_git_blob": "edc450f79f72df18673e4dc2a7e94df7d43b6ff7",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1523,
+        "git_blob": "edc450f79f72df18673e4dc2a7e94df7d43b6ff7",
+        "case_only_or_rename": false
+      },
+      "original_id": "edc450f79f72df18673e4dc2a7e94df7d43b6ff7",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "mingjing",
+      "next_action": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    {
+      "id": 35,
+      "path": "server-business/Online/CombatSkills/Resources/qiongtu/2336.lua",
+      "expected_bytes": 1354,
+      "expected_git_blob": "afac5b83b699eff9ff9cdae41c6b3eb21e525a76",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1354,
+        "git_blob": "afac5b83b699eff9ff9cdae41c6b3eb21e525a76",
+        "case_only_or_rename": false
+      },
+      "original_id": "afac5b83b699eff9ff9cdae41c6b3eb21e525a76",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "qiongtu",
+      "next_action": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    {
+      "id": 36,
+      "path": "server-business/Online/CombatSkills/Resources/root-weapons/116.lua",
+      "expected_bytes": 1502,
+      "expected_git_blob": "be071d5c85df543c7f64f5b0008cfb050f02298a",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1502,
+        "git_blob": "be071d5c85df543c7f64f5b0008cfb050f02298a",
+        "case_only_or_rename": false
+      },
+      "original_id": "be071d5c85df543c7f64f5b0008cfb050f02298a",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "rootWeapons",
+      "next_action": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    {
+      "id": 37,
+      "path": "server-business/Online/CombatSkills/Resources/root-weapons/722.lua",
+      "expected_bytes": 1173,
+      "expected_git_blob": "b19ddc4478bb2cf33e1486de401f50bd9579bdd1",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1173,
+        "git_blob": "b19ddc4478bb2cf33e1486de401f50bd9579bdd1",
+        "case_only_or_rename": false
+      },
+      "original_id": "b19ddc4478bb2cf33e1486de401f50bd9579bdd1",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "rootWeapons",
+      "next_action": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    {
+      "id": 38,
+      "path": "server-business/Online/CombatSkills/Resources/wuying/188.lua",
+      "expected_bytes": 1172,
+      "expected_git_blob": "c460bef6e6f8d0583d4abbb2fd8092010cdd1b4c",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1172,
+        "git_blob": "c460bef6e6f8d0583d4abbb2fd8092010cdd1b4c",
+        "case_only_or_rename": false
+      },
+      "original_id": "c460bef6e6f8d0583d4abbb2fd8092010cdd1b4c",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "wuyingActive",
+      "next_action": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    {
+      "id": 39,
+      "path": "server-business/Online/CombatSkills/Resources/wuying/189.lua",
+      "expected_bytes": 1340,
+      "expected_git_blob": "ee5f4b86daf2b0733aeb3d5729a12c153b8299eb",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1340,
+        "git_blob": "ee5f4b86daf2b0733aeb3d5729a12c153b8299eb",
+        "case_only_or_rename": false
+      },
+      "original_id": "ee5f4b86daf2b0733aeb3d5729a12c153b8299eb",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "wuyingActive",
+      "next_action": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    {
+      "id": 40,
+      "path": "server-business/Online/CombatSkills/Resources/wuying/190.lua",
+      "expected_bytes": 1001,
+      "expected_git_blob": "7560f8652f7698259ae8f82ef92db292e8bff905",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1001,
+        "git_blob": "7560f8652f7698259ae8f82ef92db292e8bff905",
+        "case_only_or_rename": false
+      },
+      "original_id": "7560f8652f7698259ae8f82ef92db292e8bff905",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "wuyingClosure",
+      "next_action": "精确恢复Content，但保留190/191执行与源验证调用条件未闭合。"
+    },
+    {
+      "id": 41,
+      "path": "server-business/Online/CombatSkills/Resources/wuying/191.lua",
+      "expected_bytes": 1001,
+      "expected_git_blob": "26b691f102954ad9a330bbd70d5c21e22ea5615e",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1001,
+        "git_blob": "26b691f102954ad9a330bbd70d5c21e22ea5615e",
+        "case_only_or_rename": false
+      },
+      "original_id": "26b691f102954ad9a330bbd70d5c21e22ea5615e",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "wuyingClosure",
+      "next_action": "精确恢复Content，但保留190/191执行与源验证调用条件未闭合。"
+    },
+    {
+      "id": 42,
+      "path": "server-business/Online/CombatSkills/Resources/wuying/42.lua",
+      "expected_bytes": 1248,
+      "expected_git_blob": "7543e22c84e0bfffdc02dc86effe5abb3c07f76a",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1248,
+        "git_blob": "7543e22c84e0bfffdc02dc86effe5abb3c07f76a",
+        "case_only_or_rename": false
+      },
+      "original_id": "7543e22c84e0bfffdc02dc86effe5abb3c07f76a",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "wuyingActive",
+      "next_action": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    {
+      "id": 43,
+      "path": "server-business/Online/CombatSkills/Resources/yangyan/2458.lua",
+      "expected_bytes": 1486,
+      "expected_git_blob": "8690779bcb17c7be9bbd8f7f973d39eca51c5054",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1486,
+        "git_blob": "8690779bcb17c7be9bbd8f7f973d39eca51c5054",
+        "case_only_or_rename": false
+      },
+      "original_id": "8690779bcb17c7be9bbd8f7f973d39eca51c5054",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "yangyan",
+      "next_action": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    {
+      "id": 44,
+      "path": "server-business/Online/CombatSkills/Resources/yangyan/2465.lua",
+      "expected_bytes": 1273,
+      "expected_git_blob": "eaed5927b95841d05ec4863924ea2e23cfb38306",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 1273,
+        "git_blob": "eaed5927b95841d05ec4863924ea2e23cfb38306",
+        "case_only_or_rename": false
+      },
+      "original_id": "eaed5927b95841d05ec4863924ea2e23cfb38306",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "yangyanUnadmitted",
+      "next_action": "精确恢复原文件，保留关联效果与资源owner实现缺口。"
+    },
+    {
+      "id": 45,
+      "path": "server-business/Online/CombatSkills/Resources/yangyan/2481.lua",
+      "expected_bytes": 977,
+      "expected_git_blob": "912f292e2700b68bfc23e67d8b2c2b0ff65e39b5",
+      "current_main": {
+        "exact_path": true,
+        "bytes": 977,
+        "git_blob": "912f292e2700b68bfc23e67d8b2c2b0ff65e39b5",
+        "case_only_or_rename": false
+      },
+      "original_id": "912f292e2700b68bfc23e67d8b2c2b0ff65e39b5",
+      "recovery_status": "exact_bytes_verified_in_existing_archive_not_materialized",
+      "consumer": "yangyanUnadmitted",
+      "next_action": "精确恢复原文件，保留关联效果与资源owner实现缺口。"
+    }
+  ],
+  "consumers": {
+    "city": {
+      "description": "CityTourRoot 非空时，Store 创建前读取 manifest 全8个原文件；缺 other.txt 阻止该 catalog 初始化，进一步影响显式依赖它的训练/新手镇配置。不是所有 Host 或地图入口。",
+      "refs": [
+        {
+          "path": "server-business/Online/BusinessServer.cs",
+          "start_line": 90,
+          "end_line": 99,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/BusinessServer.cs#L90-L99"
+        },
+        {
+          "path": "server-business/Online/BusinessServer.cs",
+          "start_line": 131,
+          "end_line": 135,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/BusinessServer.cs#L131-L135"
+        },
+        {
+          "path": "server-business/Online/CityTour/CityTourCatalog.cs",
+          "start_line": 50,
+          "end_line": 83,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/CityTour/CityTourCatalog.cs#L50-L83"
+        },
+        {
+          "path": "server-business/Online/CityTour/Resources/manifest.json",
+          "start_line": 35,
+          "end_line": 41,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/CityTour/Resources/manifest.json#L35-L41"
+        }
+      ],
+      "next": "保留缺口。仅接收可验证的同版完整原字节；不得用任务行摘录、空表或其他版本代替。"
+    },
+    "cost": {
+      "description": "EnableBladeRootCombat/EnableBladeRootField/EnableBladeRootEndurance 时启动 ValidateStartup；遍历全部配置行，先读脚本，再按 lua-level-cost 或 server-table-default 选成本来源。",
+      "refs": [
+        {
+          "path": "server-business/Online/BusinessServer.cs",
+          "start_line": 116,
+          "end_line": 116,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/BusinessServer.cs#L116-L116"
+        },
+        {
+          "path": "server-business/Online/ActiveSkills/RuntimeSkillCostSource.cs",
+          "start_line": 8,
+          "end_line": 33,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/RuntimeSkillCostSource.cs#L8-L33"
+        },
+        {
+          "path": "server-business/Online/ActiveSkills/RuntimeSkillCostSource.cs",
+          "start_line": 94,
+          "end_line": 103,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/RuntimeSkillCostSource.cs#L94-L103"
+        }
+      ],
+      "next": "按逐项归档映射恢复各精确路径，校验三重字节身份；恢复后另核部署闭包，不扩技能执行准入。"
+    },
+    "bawang": {
+      "description": "BawangSource 私有 Lazy 参数读取107。",
+      "refs": [
+        {
+          "path": "server-business/Online/ActiveSkills/BawangSource.cs",
+          "start_line": 21,
+          "end_line": 32,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/BawangSource.cs#L21-L32"
+        }
+      ],
+      "next": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    "gunsao": {
+      "description": "GunsaoRootCombatArithmetic 私有参数读取2337。",
+      "refs": [
+        {
+          "path": "server-business/Online/ActiveSkills/GunsaoRootCombatArithmetic.cs",
+          "start_line": 26,
+          "end_line": 35,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/GunsaoRootCombatArithmetic.cs#L26-L35"
+        }
+      ],
+      "next": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    "indra": {
+      "description": "IndraRootCombatArithmetic 私有参数读取51。",
+      "refs": [
+        {
+          "path": "server-business/Online/ActiveSkills/IndraRootCombatArithmetic.cs",
+          "start_line": 29,
+          "end_line": 38,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/IndraRootCombatArithmetic.cs#L29-L38"
+        }
+      ],
+      "next": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    "jingang": {
+      "description": "ValidateSource 要求2376及2380两文件；RequireExecutableCostOwner仍明确未集成。源闭包不等于可施放。",
+      "refs": [
+        {
+          "path": "server-business/Online/ActiveSkills/JingangSource.cs",
+          "start_line": 14,
+          "end_line": 24,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/JingangSource.cs#L14-L24"
+        }
+      ],
+      "next": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    "legacy35": {
+      "description": "LegacyGs35OriginalParameters.Current 私有Lazy读取35；Prepared不会启动IO。与配置气值35路径是不同消费者。",
+      "refs": [
+        {
+          "path": "server-business/Online/ActiveSkills/LegacyGs35OriginalParameters.cs",
+          "start_line": 14,
+          "end_line": 32,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/LegacyGs35OriginalParameters.cs#L14-L32"
+        }
+      ],
+      "next": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    "lieyang": {
+      "description": "ValidateSource读取1056/1069与关联1070/1201；关联源存在不证明其效果全部执行。",
+      "refs": [
+        {
+          "path": "server-business/Online/ActiveSkills/LieyangSource.cs",
+          "start_line": 43,
+          "end_line": 64,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/LieyangSource.cs#L43-L64"
+        }
+      ],
+      "next": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    "liuhe": {
+      "description": "LiuheSource 参数读取110。",
+      "refs": [
+        {
+          "path": "server-business/Online/ActiveSkills/LiuheSource.cs",
+          "start_line": 19,
+          "end_line": 26,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/LiuheSource.cs#L19-L26"
+        }
+      ],
+      "next": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    "meihua": {
+      "description": "参数读取2374，但既有ValidateSource仍要求2377子源；恢复子源不新增子技能执行。",
+      "refs": [
+        {
+          "path": "server-business/Online/ActiveSkills/MeihuaSource.cs",
+          "start_line": 28,
+          "end_line": 38,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/MeihuaSource.cs#L28-L38"
+        },
+        {
+          "path": "server-business/Online/ActiveSkills/MeihuaSource.cs",
+          "start_line": 53,
+          "end_line": 63,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/MeihuaSource.cs#L53-L63"
+        }
+      ],
+      "next": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    "mingjing": {
+      "description": "MingjingSourceConfig 私有Lazy原参数读取2367。",
+      "refs": [
+        {
+          "path": "server-business/Online/ActiveSkills/MingjingSourceConfig.cs",
+          "start_line": 15,
+          "end_line": 29,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/MingjingSourceConfig.cs#L15-L29"
+        }
+      ],
+      "next": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    "qiongtu": {
+      "description": "QiongtuRootCombatArithmetic 参数读取2336。",
+      "refs": [
+        {
+          "path": "server-business/Online/ActiveSkills/QiongtuRootCombatArithmetic.cs",
+          "start_line": 25,
+          "end_line": 34,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/QiongtuRootCombatArithmetic.cs#L25-L34"
+        }
+      ],
+      "next": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    "rootWeapons": {
+      "description": "RootWeaponCombatArithmetic.Read按source116/722读取相应原脚本；不新增学习/多段/投射物等执行。",
+      "refs": [
+        {
+          "path": "server-business/Online/ActiveSkills/RootWeaponCombatArithmetic.cs",
+          "start_line": 22,
+          "end_line": 39,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/RootWeaponCombatArithmetic.cs#L22-L39"
+        }
+      ],
+      "next": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    "wuyingActive": {
+      "description": "NEW三击参数Lazy读取42/188/189；时序来自现有NEW有限策略，不是原GS帧时钟。",
+      "refs": [
+        {
+          "path": "server-business/Online/ActiveSkills/WuyingThreeImpactSource.cs",
+          "start_line": 4,
+          "end_line": 14,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/WuyingThreeImpactSource.cs#L4-L14"
+        },
+        {
+          "path": "server-business/Online/ActiveSkills/WuyingThreeImpactSource.cs",
+          "start_line": 26,
+          "end_line": 39,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/WuyingThreeImpactSource.cs#L26-L39"
+        }
+      ],
+      "next": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    "wuyingClosure": {
+      "description": "190/191仅在ValidateOriginalSources的5文件源闭包读取；DamageParameters只准入42/188/189。本次未闭合190/191源验证方法的实际调用者。",
+      "refs": [
+        {
+          "path": "server-business/Online/ActiveSkills/WuyingThreeImpactSource.cs",
+          "start_line": 17,
+          "end_line": 24,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/WuyingThreeImpactSource.cs#L17-L24"
+        },
+        {
+          "path": "server-business/Online/ActiveSkills/WuyingThreeImpactSource.cs",
+          "start_line": 36,
+          "end_line": 39,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/WuyingThreeImpactSource.cs#L36-L39"
+        },
+        {
+          "path": "server-business/Online/ActiveSkills/WuyingThreeImpactSource.cs",
+          "start_line": 63,
+          "end_line": 71,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/WuyingThreeImpactSource.cs#L63-L71"
+        }
+      ],
+      "next": "精确恢复Content，但保留190/191执行与源验证调用条件未闭合。"
+    },
+    "yangyan": {
+      "description": "YangyanRootCombatArithmetic既有根参数读取2458；不把2465/2481内容恢复计作效果接入。",
+      "refs": [
+        {
+          "path": "server-business/Online/ActiveSkills/YangyanRootCombatArithmetic.cs",
+          "start_line": 29,
+          "end_line": 55,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/YangyanRootCombatArithmetic.cs#L29-L55"
+        }
+      ],
+      "next": "按归档精确恢复既有Content路径；消费者触发与行为验证另行进行，不借此扩执行范围。"
+    },
+    "yangyanUnadmitted": {
+      "description": "2465/2481是Content声明及原关联源；当前根类明确写明child2465 proc/AOE和next2481气值owner未实现，本轮不声称有其实时读取或执行。",
+      "refs": [
+        {
+          "path": "server-business/Online/ActiveSkills/YangyanRootCombatArithmetic.cs",
+          "start_line": 8,
+          "end_line": 26,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/YangyanRootCombatArithmetic.cs#L8-L26"
+        }
+      ],
+      "next": "精确恢复原文件，保留关联效果与资源owner实现缺口。"
+    }
+  },
+  "other_table": {
+    "id": "other-table",
+    "path": "settings/item/other.txt",
+    "bytes": 1917130,
+    "git_blob": "9e3571b29c42198aedd71b76e5984ca1b6be45d5",
+    "sha256": "06fb4e0834ff35e85a2d883ff4363c80422fc76ce2ae8533798ed862a7a31378",
+    "sha256_status": "declared_in_current_manifest_not_recomputed_from_raw_bytes",
+    "original_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/item/other.txt",
+    "sources": [
+      {
+        "path": "server-business/Online/CityTour/Resources/manifest.json",
+        "start_line": 35,
+        "end_line": 41,
+        "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/CityTour/Resources/manifest.json#L35-L41"
+      },
+      {
+        "path": "server-business/Online/SourceItems/SourceNativeItemTemplateKeyConfiguration.cs",
+        "start_line": 164,
+        "end_line": 173,
+        "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/SourceItems/SourceNativeItemTemplateKeyConfiguration.cs#L164-L173"
+      }
+    ],
+    "structured_view_boundary": "Existing canonical item chunks/rows are a different representation. This analysis did not assemble, decompress, re-encode or verify a full other.txt from them. SourceNativeItemTemplateKeyConfiguration reconstructs a byte array but does not compare that array to the pinned length/blob/SHA; constants are not execution evidence.",
+    "shipping_boundary": "SourceItemCatalog.Shipping and normal LoadDirectory use SourceItemConfiguration.Current. Only explicitly requested LoadDirectoryRaw takes loose originals. The csproj alias alone does not prove a shipping item-grant dependency.",
+    "shipping_refs": [
+      {
+        "path": "server-business/Online/SourceItems/SourceItemCatalog.cs",
+        "start_line": 71,
+        "end_line": 75,
+        "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/SourceItems/SourceItemCatalog.cs#L71-L75"
+      },
+      {
+        "path": "server-business/Online/SourceItems/SourceItemCatalog.cs",
+        "start_line": 92,
+        "end_line": 125,
+        "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/SourceItems/SourceItemCatalog.cs#L92-L125"
+      },
+      {
+        "path": "server-business/Online/SourceItems/SourceItemConfiguration.cs",
+        "start_line": 29,
+        "end_line": 54,
+        "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/SourceItems/SourceItemConfiguration.cs#L29-L54"
+      },
+      {
+        "path": "server-business/Online/SourceItems/SourceNativeItemTemplateKeyConfiguration.cs",
+        "start_line": 106,
+        "end_line": 143,
+        "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/SourceItems/SourceNativeItemTemplateKeyConfiguration.cs#L106-L143"
+      }
+    ],
+    "output_alias": {
+      "source": "server-business/Online/CityTour/Resources/original/settings/item/other.txt",
+      "target": "SourceItems/Resources/original/settings/item/other.txt",
+      "reference": {
+        "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+        "start_line": 60,
+        "end_line": 61,
+        "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/Jianxia2.BusinessHost.csproj#L60-L61"
+      }
+    }
+  },
+  "source_identities": [
+    {
+      "path": "server-business/Online/BusinessServer.cs",
+      "bytes": 139176,
+      "git_blob": "0d9cbee462ec7a5027aaa75f2c06fb6711357e3e",
+      "sha256": "8f334643ee01f46aa6ae873bcf1ba6f8a07079026890c32f17814683895cb323",
+      "current_identity_matches": true,
+      "commit": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/BusinessServer.cs"
+    },
+    {
+      "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+      "bytes": 11667,
+      "git_blob": "294e904e0cd74dc220b545c1b7f5281c043ce8a2",
+      "sha256": "9c3eec0c5d9f323f8e5e1da57a3fbf81ea865db6f67c5177186c51a05ccf8c75",
+      "current_identity_matches": true,
+      "commit": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/Jianxia2.BusinessHost.csproj"
+    },
+    {
+      "path": "server-business/Online/CityTour/CityTourCatalog.cs",
+      "bytes": 11110,
+      "git_blob": "b75aba896c7ee88dd4dd363dc2e93674fe4c4b9c",
+      "sha256": "ce2cea96bedc017cece73d190f534d49ac7a15ba09443ce52d8423ca5e3a9787",
+      "current_identity_matches": true,
+      "commit": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/CityTour/CityTourCatalog.cs"
+    },
+    {
+      "path": "server-business/Online/CityTour/Resources/manifest.json",
+      "bytes": 3163,
+      "git_blob": "e8637f71502ea4027613cf26eb2faa977a2f7750",
+      "sha256": "f7e2bdc98c3af7daedfa0fcdf2f2919b40fd0067f5f7afe85c78e90226851a7d",
+      "current_identity_matches": true,
+      "commit": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/CityTour/Resources/manifest.json"
+    },
+    {
+      "path": "server-business/Online/CityTour/Resources/city-source-contract.json",
+      "bytes": 25121,
+      "git_blob": "23d1d386fe86188bced162e20fabbf2b8ede37d2",
+      "sha256": "97f3b65ebf106d53e49a74495527fed4d8b5ffc8b1cfd733a6bf6b9b4ef07085",
+      "current_identity_matches": true,
+      "commit": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/CityTour/Resources/city-source-contract.json"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/RuntimeSkillCostSource.cs",
+      "bytes": 7975,
+      "git_blob": "7d54429579558479064b85eb7fa3c7e0b344fa30",
+      "sha256": "ee8cefa5730843a32587fa2489eb5a83b4f3a358e023cb9b47b1b5d22331c303",
+      "current_identity_matches": true,
+      "commit": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/RuntimeSkillCostSource.cs"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/BawangSource.cs",
+      "bytes": 4403,
+      "git_blob": "05ec841ec76c1b97a3e68fb46a7bd8de29139585",
+      "sha256": "8b68ea85db090b405bc359d3b8f1ae3536db4ad0496a60b1225c1ddc9558868a",
+      "current_identity_matches": true,
+      "commit": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/BawangSource.cs"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/GunsaoSourceConfig.cs",
+      "bytes": 8258,
+      "git_blob": "ed7d269fe542288eca7f7225a75680af52c64ff8",
+      "sha256": "9300c5204d140b20557c33c3a6c5d9fb60ddaef4af8bf248f6f3203f3b1fe075",
+      "current_identity_matches": true,
+      "commit": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/GunsaoSourceConfig.cs"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/IndraRootCombatArithmetic.cs",
+      "bytes": 9618,
+      "git_blob": "19a4ffd32726e3c05c4b23ea04f9c3ed71d5c42f",
+      "sha256": "f3923cd31753d14460af3bbfbee0d22a0447fbe1b162a3d806b19ef303bcd7b6",
+      "current_identity_matches": true,
+      "commit": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/IndraRootCombatArithmetic.cs"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/JingangSource.cs",
+      "bytes": 6135,
+      "git_blob": "1b988e347278eabd33487ddc9755de01b1a189cd",
+      "sha256": "6417963428def787b58688c1fb5524d94a3bd0ffbe61bc70f13f948a01710e87",
+      "current_identity_matches": true,
+      "commit": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/JingangSource.cs"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/LieyangSource.cs",
+      "bytes": 5252,
+      "git_blob": "819edf37bbb2303bcc80574fe1b4eeb6347474fe",
+      "sha256": "038ebb6559fe41bd42de62ceda0fe7193766085e413ebbd693edf1755b15138e",
+      "current_identity_matches": true,
+      "commit": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/LieyangSource.cs"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/LiuheSource.cs",
+      "bytes": 3725,
+      "git_blob": "d4faabc7d2e49c1b5ee000d62d8f2d8af9c04e76",
+      "sha256": "fa87e5132ab934c580acd2bad9e8d5a089479366da13cac8837f15ae2569a216",
+      "current_identity_matches": true,
+      "commit": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/LiuheSource.cs"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/LuohanSource.cs",
+      "bytes": 2906,
+      "git_blob": "f657a6be0046eed8c498d0bb6facd4dc3fbe198a",
+      "sha256": "7a1286266d61263c557051b93d2f92865f62dda905dfbc2fab09bd96aa655063",
+      "current_identity_matches": true,
+      "commit": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/LuohanSource.cs"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/MeihuaSource.cs",
+      "bytes": 4191,
+      "git_blob": "1f7219fd25a084536a8816277cf8dffcf248c9d8",
+      "sha256": "db8b55ec59951a298b4f9da7b18e6ab62173f8f2adec4ab93a08618451d81d09",
+      "current_identity_matches": true,
+      "commit": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/MeihuaSource.cs"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/MingjingSourceConfig.cs",
+      "bytes": 9523,
+      "git_blob": "92b1f836bbf128a3e8ed5636d10fd50084d2a33e",
+      "sha256": "351d03d0ac2f2effb46290e35c48cd358a7771a390ab089c548096141c408a26",
+      "current_identity_matches": true,
+      "commit": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/MingjingSourceConfig.cs"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/QiongtuSourceConfig.cs",
+      "bytes": 7348,
+      "git_blob": "841b583f44332ac70d9153937ea453b094ab6cb6",
+      "sha256": "c0c2e1b3d34bbce82b65d93ea872d2faef893e57c6b4032a621200700a9c5f9f",
+      "current_identity_matches": true,
+      "commit": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/QiongtuSourceConfig.cs"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/RootWeaponSourceConfig.cs",
+      "bytes": 6215,
+      "git_blob": "989bd47d6e133d71d07678deaf2065175a693a09",
+      "sha256": "d365a4cac5da7de7a09618a7756bd0bc4e9606c8a01c8a9098e54c44bc6e8057",
+      "current_identity_matches": true,
+      "commit": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/RootWeaponSourceConfig.cs"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WuyingSource.cs",
+      "bytes": 1761,
+      "git_blob": "68e89c37fd949b0b704809dc57a37ebd0c4c736b",
+      "sha256": "2fe694e6e2fe8a675011c7d29f35cfca050a2df4de4f560b0c16cc257c4d13e4",
+      "current_identity_matches": true,
+      "commit": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/WuyingSource.cs"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WuyingThreeImpactSource.cs",
+      "bytes": 4274,
+      "git_blob": "7808f4adcb3cf858d8da5332fc2c6242b1c9ce5e",
+      "sha256": "92beed765000a9dfc600593c40f3bf95a22a0d5f7d05bd2b0f5f8a68ed87a7cc",
+      "current_identity_matches": true,
+      "commit": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/WuyingThreeImpactSource.cs"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/YangyanRootCombatArithmetic.cs",
+      "bytes": 9384,
+      "git_blob": "d00d45173af4547f5bbeb0499ed475c9cdff430e",
+      "sha256": "92e9eac38ec95c6295e16d12d13be9527cb08766550c4816f2a814d44e9add45",
+      "current_identity_matches": true,
+      "commit": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/YangyanRootCombatArithmetic.cs"
+    },
+    {
+      "path": "server-business/Online/SourceItems/SourceItemCatalog.cs",
+      "bytes": 22986,
+      "git_blob": "2a46addbee0b30ae4ef8de7ddc2d71e54ddbd5a8",
+      "sha256": "6eb490f3c3db3ea859e918175fbbdb81ccd5a7dbfa169457b014e1cbee831c6c",
+      "current_identity_matches": true,
+      "commit": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/SourceItems/SourceItemCatalog.cs"
+    },
+    {
+      "path": "server-business/Online/SourceItems/SourceItemConfiguration.cs",
+      "bytes": 15855,
+      "git_blob": "d71bac03d3d29e5ded9a5fbec4a8979db7698cb4",
+      "sha256": "d5c7a7d30a2c4fcb2c4d1fdd2fd38a5b4b70d29e188c5d61a4c125db8d7eba33",
+      "current_identity_matches": true,
+      "commit": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/SourceItems/SourceItemConfiguration.cs"
+    },
+    {
+      "path": "server-business/Online/SourceItems/SourceNativeItemTemplateKeyConfiguration.cs",
+      "bytes": 17606,
+      "git_blob": "618f4da7f2e940fd36211ec36e152931e5e7deb0",
+      "sha256": "b4bc9d370509331d57c9e5150c6528a313d22b4f3a1ae5a96115fcb505843b73",
+      "current_identity_matches": true,
+      "commit": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/SourceItems/SourceNativeItemTemplateKeyConfiguration.cs"
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/root-weapons/source-manifest.json",
+      "bytes": 658,
+      "git_blob": "67032fab5ba785d30277ad01b0cab6301d94de39",
+      "sha256": "d7a87195fb75a47ddbdddfbf0a0e51f4d528374837cbbe4cdd8af47159679ae6",
+      "current_identity_matches": true,
+      "commit": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/CombatSkills/Resources/root-weapons/source-manifest.json"
+    },
+    {
+      "path": "config/runtime-skill-costs.json",
+      "bytes": 19669,
+      "git_blob": "09c138197e66e9a7da1cf5d9d02d9bdd58d2a243",
+      "sha256": "9b14a89bf32ca3cf7c43813ce9be7de9de5d2fb61b4a6c5ca578ae5765777aed",
+      "current_identity_matches": true,
+      "commit": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/config/runtime-skill-costs.json"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/GunsaoRootCombatArithmetic.cs",
+      "bytes": 6319,
+      "git_blob": "f81669ef498906a02e3919772b7062b9d869f31e",
+      "sha256": "7685eab72fb6df01ff3285704c1631734f5a320c17cea038e70d66fbe98b1de3",
+      "current_identity_matches": true,
+      "commit": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/GunsaoRootCombatArithmetic.cs"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/QiongtuRootCombatArithmetic.cs",
+      "bytes": 6143,
+      "git_blob": "928c315dbe7effe3404f082ce11ea58f12ebf45a",
+      "sha256": "3bf136743fd8a5c68e09a5e9447eaf93b20841ec523d2207684ceb7a004c3a7a",
+      "current_identity_matches": true,
+      "commit": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/QiongtuRootCombatArithmetic.cs"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/RootWeaponCombatArithmetic.cs",
+      "bytes": 11365,
+      "git_blob": "ba33f0bda900d4589f595b0a7c145dd29f1b089a",
+      "sha256": "fae0821b0b324dafffbc4b251c71e4aa058ffee52f6ffe12235dfdbaaca51d0a",
+      "current_identity_matches": true,
+      "commit": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/RootWeaponCombatArithmetic.cs"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/LegacyGs35OriginalParameters.cs",
+      "bytes": 4472,
+      "git_blob": "4651fea5c22460ce03a0f54b5ce61757a3875f6f",
+      "sha256": "503652dca28bc90d018b46187dd90a5ccdd83cb2b46e126e476afe2453936ae0",
+      "current_identity_matches": true,
+      "commit": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/ActiveSkills/LegacyGs35OriginalParameters.cs"
+    }
+  ],
+  "verification": {
+    "raw_byte_method": "Strict base64 decode of existing archive values only; calculate byte length, Git blob SHA1(header plus raw bytes) and SHA256; compare all three with each declared entry and target pins. No encoding reversal, newline/BOM editing or Lua evaluation.",
+    "container_method": "Full UTF-8 archive bytes independently hashed and checked against fixed current tree blob/size; raw script records also matched exact original path/blob/size in the pinned source index.",
+    "not_proven": [
+      "Actual restoration into any resource pool or output directory",
+      "Build or Host startup",
+      "Transport/client/game/player end-to-end behavior",
+      "Native equivalence of NEW skill rules",
+      "Full raw other.txt bytes in this task"
+    ]
+  }
+}
