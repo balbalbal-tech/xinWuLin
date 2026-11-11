@@ -3,7 +3,7 @@ public static class NewManualLevelUiSource
 {
  public const string Policy="NEW-explicit-single-level-deduction-v1-20261026";
  public const string Schema="NEW-manual-level-ledger-fresh-v1";
- public const string TrainingSchema="NEW-ordinary-training-equipment-manual-level-ledger-v1";
+ public const string TrainingSchema="NEW-ordinary-training-damage-manual-level-ledger-v1";
  public const string NormalSchema="NEW-ordinary-generic-manual-level-ledger-v1";
  public const string TableSha256="7966e93cca571e0a9601e0bf4e669813dd67a7eb2e27c0eb5bec4a2eaef415b9";
  public const string Notice="NEW测试规则：手动逐级扣除可用经验；原GS扣除规则未知。只确认服务端已持久化的等级，不增加HP/属性，不导入旧存档。";
