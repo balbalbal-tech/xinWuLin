@@ -1,5 +1,9 @@
 # 原版功能差距：基线与社交链路
 
+## 技能阶段转换补证（2026-11-11，固定 main `1a1a5d288`）
+
+- [零参数调用的真实 caller 与停止边界](feature-gaps/skill-phase-zero-argument-20261111/README.md)：结束门未通过时的精确阈值路径也调用 `6b421e(...,0,0,0)` 并请求 state8，故零参数不是取消退款的充分证据。CD writer/发送者及立即 selector8 缺原始字节，仍未闭合。
+
 ## 服务端副作用与通知顺序增量（2026-11-11，固定 main `1a1a5d288`）
 
 - [原版立即命令、初始资源调用、队列 action 8 与 CD 边界](feature-gaps/server-side-effects-order-20261111/README.md)：区分已发生状态变化、效果尝试与通知提交，不把返回值当作原子成功。

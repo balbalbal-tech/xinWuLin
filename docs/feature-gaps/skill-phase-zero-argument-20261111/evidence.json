@@ -1,0 +1,302 @@
+{
+  "scope": "Specific zero-argument phase-transition caller counterexample; original CD writer/sender and immediate selector8 remain unclosed due to unavailable bytes in examined archives.",
+  "baseline": "1a1a5d288a5a1f890e02173223e33e868efef794",
+  "derived_gs_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "records": [
+    {
+      "id": "S-STATE7",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/feature-gaps/blue-boss-cast-state7-20261108/5bea98.asm",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/blue-boss-cast-state7-20261108/5bea98.asm",
+      "full_source_identity": {
+        "bytes": 20261,
+        "sha256": "e11885349853f1c1e580d60262debe64fc1a6493b259487d997ebaebb9e305df",
+        "git_blob_sha1": "06bfaf95b323d84f2f1cc1203777df3d5d55d868",
+        "git_blob_verified": true,
+        "displayed_machine_code": {
+          "entry": "0x5bea98",
+          "end_exclusive": "0x5bf055",
+          "bytes": 1469,
+          "sha256": "691cbb02472edf107c3a62623e9503217aaa84e02ed09947cb20c0fa157048c7",
+          "matched_archived_pin": true,
+          "fresh_original_elf_verified": false
+        }
+      },
+      "excerpts": [
+        {
+          "start_line": 9,
+          "end_line": 37,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/blue-boss-cast-state7-20261108/5bea98.asm#L9-L37",
+          "text": "  5beab1:\te8 42 8a 01 00       \tcall   5d74f8\n  5beab6:\t48 89 45 b0          \tmov    QWORD PTR [rbp-0x50],rax\n  5beaba:\t48 83 7d b0 00       \tcmp    QWORD PTR [rbp-0x50],0x0\n  5beabf:\t75 29                \tjne    5beaea\n  5beac1:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5beac5:\t66 c7 80 88 13 00 00 \tmov    WORD PTR [rax+0x1388],0x0\n  5beacc:\t00 00\n  5beace:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5bead2:\tc6 80 8a 13 00 00 00 \tmov    BYTE PTR [rax+0x138a],0x0\n  5bead9:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5beadd:\t48 89 c7             \tmov    rdi,rax\n  5beae0:\te8 91 77 ff ff       \tcall   5b6276\n  5beae5:\te9 5f 05 00 00       \tjmp    5bf049\n  5beaea:\t48 8b 45 b0          \tmov    rax,QWORD PTR [rbp-0x50]\n  5beaee:\t48 8b 00             \tmov    rax,QWORD PTR [rax]\n  5beaf1:\t48 83 c0 10          \tadd    rax,0x10\n  5beaf5:\t48 8b 00             \tmov    rax,QWORD PTR [rax]\n  5beaf8:\t48 8b 55 b0          \tmov    rdx,QWORD PTR [rbp-0x50]\n  5beafc:\tbe 04 00 00 00       \tmov    esi,0x4\n  5beb01:\t48 89 d7             \tmov    rdi,rdx\n  5beb04:\tff d0                \tcall   rax\n  5beb06:\t89 45 bc             \tmov    DWORD PTR [rbp-0x44],eax\n  5beb09:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5beb0d:\t48 89 c7             \tmov    rdi,rax\n  5beb10:\te8 a1 6a ff ff       \tcall   5b55b6\n  5beb15:\t85 c0                \ttest   eax,eax\n  5beb17:\t0f 95 c0             \tsetne  al\n  5beb1a:\t84 c0                \ttest   al,al\n  5beb1c:\t0f 84 cd 03 00 00    \tje     5beeef",
+          "text_sha256": "f87c80a0a76956da72639325805554d9c155295ec20cafa27dac223bab7e27e4"
+        },
+        {
+          "start_line": 276,
+          "end_line": 362,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/blue-boss-cast-state7-20261108/5bea98.asm#L276-L362",
+          "text": "  5beeef:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5beef3:\t4c 8d 80 c4 13 00 00 \tlea    r8,[rax+0x13c4]\n  5beefa:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5beefe:\t8b b8 b0 18 00 00    \tmov    edi,DWORD PTR [rax+0x18b0]\n  5bef04:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5bef08:\t8b b0 f8 12 00 00    \tmov    esi,DWORD PTR [rax+0x12f8]\n  5bef0e:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5bef12:\t8b 88 f4 12 00 00    \tmov    ecx,DWORD PTR [rax+0x12f4]\n  5bef18:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5bef1c:\t0f b6 80 8a 13 00 00 \tmovzx  eax,BYTE PTR [rax+0x138a]\n  5bef23:\t0f be d0             \tmovsx  edx,al\n  5bef26:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5bef2a:\t8b 58 0c             \tmov    ebx,DWORD PTR [rax+0xc]\n  5bef2d:\t48 8b 45 b0          \tmov    rax,QWORD PTR [rbp-0x50]\n  5bef31:\t4c 89 04 24          \tmov    QWORD PTR [rsp],r8\n  5bef35:\t41 89 f9             \tmov    r9d,edi\n  5bef38:\t41 89 f0             \tmov    r8d,esi\n  5bef3b:\t89 de                \tmov    esi,ebx\n  5bef3d:\t48 89 c7             \tmov    rdi,rax\n  5bef40:\te8 d3 d8 0d 00       \tcall   69c818\n  5bef45:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5bef49:\t8b 80 40 01 00 00    \tmov    eax,DWORD PTR [rax+0x140]\n  5bef4f:\t83 f8 07             \tcmp    eax,0x7\n  5bef52:\t75 2e                \tjne    5bef82\n  5bef54:\t83 7d bc 11          \tcmp    DWORD PTR [rbp-0x44],0x11\n  5bef58:\t75 28                \tjne    5bef82\n  5bef5a:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5bef5e:\t8b 80 b0 18 00 00    \tmov    eax,DWORD PTR [rax+0x18b0]\n  5bef64:\t85 c0                \ttest   eax,eax\n  5bef66:\t75 0e                \tjne    5bef76\n  5bef68:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5bef6c:\tc7 80 c8 18 00 00 00 \tmov    DWORD PTR [rax+0x18c8],0x0\n  5bef73:\t00 00 00\n  5bef76:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5bef7a:\t48 89 c7             \tmov    rdi,rax\n  5bef7d:\te8 82 de ff ff       \tcall   5bce04\n  5bef82:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5bef86:\t48 05 c0 01 00 00    \tadd    rax,0x1c0\n  5bef8c:\tbe 2d 01 00 00       \tmov    esi,0x12d\n  5bef91:\t48 89 c7             \tmov    rdi,rax\n  5bef94:\te8 a1 58 f1 ff       \tcall   4d483a\n  5bef99:\t89 45 e8             \tmov    DWORD PTR [rbp-0x18],eax\n  5bef9c:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5befa0:\t8b 80 b0 18 00 00    \tmov    eax,DWORD PTR [rax+0x18b0]\n  5befa6:\t85 c0                \ttest   eax,eax\n  5befa8:\t75 18                \tjne    5befc2\n  5befaa:\t83 7d e8 00          \tcmp    DWORD PTR [rbp-0x18],0x0\n  5befae:\t7e 12                \tjle    5befc2\n  5befb0:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5befb4:\t48 05 c0 01 00 00    \tadd    rax,0x1c0\n  5befba:\t48 89 c7             \tmov    rdi,rax\n  5befbd:\te8 bc ab 04 00       \tcall   609b7e\n  5befc2:\t48 8b 45 b0          \tmov    rax,QWORD PTR [rbp-0x50]\n  5befc6:\t48 8b 00             \tmov    rax,QWORD PTR [rax]\n  5befc9:\t48 83 c0 20          \tadd    rax,0x20\n  5befcd:\t48 8b 00             \tmov    rax,QWORD PTR [rax]\n  5befd0:\t48 8b 55 88          \tmov    rdx,QWORD PTR [rbp-0x78]\n  5befd4:\t0f b6 92 8a 13 00 00 \tmovzx  edx,BYTE PTR [rdx+0x138a]\n  5befdb:\t0f be d2             \tmovsx  edx,dl\n  5befde:\t48 8b 4d 88          \tmov    rcx,QWORD PTR [rbp-0x78]\n  5befe2:\t48 8b 5d b0          \tmov    rbx,QWORD PTR [rbp-0x50]\n  5befe6:\tbe 10 00 00 00       \tmov    esi,0x10\n  5befeb:\t48 89 df             \tmov    rdi,rbx\n  5befee:\tff d0                \tcall   rax\n  5beff0:\t89 45 ec             \tmov    DWORD PTR [rbp-0x14],eax\n  5beff3:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5beff7:\t8b 80 98 13 00 00    \tmov    eax,DWORD PTR [rax+0x1398]\n  5beffd:\t85 c0                \ttest   eax,eax\n  5befff:\t7e 26                \tjle    5bf027\n  5bf001:\t8b 45 ec             \tmov    eax,DWORD PTR [rbp-0x14]\n  5bf004:\t6b c0 64             \timul   eax,eax,0x64\n  5bf007:\t48 8b 55 88          \tmov    rdx,QWORD PTR [rbp-0x78]\n  5bf00b:\t8b 92 98 13 00 00    \tmov    edx,DWORD PTR [rdx+0x1398]\n  5bf011:\t89 95 6c ff ff ff    \tmov    DWORD PTR [rbp-0x94],edx\n  5bf017:\t89 c2                \tmov    edx,eax\n  5bf019:\tc1 fa 1f             \tsar    edx,0x1f\n  5bf01c:\tf7 bd 6c ff ff ff    \tidiv   DWORD PTR [rbp-0x94]\n  5bf022:\t89 45 ec             \tmov    DWORD PTR [rbp-0x14],eax\n  5bf025:\teb 07                \tjmp    5bf02e\n  5bf027:\tc7 45 ec 00 00 00 00 \tmov    DWORD PTR [rbp-0x14],0x0\n  5bf02e:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5bf032:\t8b 80 b0 18 00 00    \tmov    eax,DWORD PTR [rax+0x18b0]\n  5bf038:\t3b 45 ec             \tcmp    eax,DWORD PTR [rbp-0x14]\n  5bf03b:\t75 0c                \tjne    5bf049\n  5bf03d:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  5bf041:\t48 89 c7             \tmov    rdi,rax\n  5bf044:\te8 6f af ff ff       \tcall   5b9fb8",
+          "text_sha256": "aa3addbe11df05056cf2c6822cd760fa7a216b1379fce5b18df9c8f7a8894795"
+        }
+      ]
+    },
+    {
+      "id": "S-END-GATE",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/feature-gaps/blue-boss-cast-state7-20261108/5b55b6.asm",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/blue-boss-cast-state7-20261108/5b55b6.asm",
+      "full_source_identity": {
+        "bytes": 718,
+        "sha256": "3b1cc92942a2278a2863b911c5cde8d150c124b7502fc7829ee5ca547dde3ac5",
+        "git_blob_sha1": "449f70d89b546bd1d6490ae53502e8965075ed97",
+        "git_blob_verified": true,
+        "displayed_machine_code": {
+          "entry": "0x5b55b6",
+          "end_exclusive": "0x5b55e4",
+          "bytes": 46,
+          "sha256": "b6fd7669c01782e7add7a3a0b668268d2f99fa65a9049ecea5b10d9da52726ca",
+          "matched_archived_pin": true,
+          "fresh_original_elf_verified": false
+        }
+      },
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 14,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/blue-boss-cast-state7-20261108/5b55b6.asm#L1-L14",
+          "text": "  5b55b6:\t55                   \tpush   rbp\n  5b55b7:\t48 89 e5             \tmov    rbp,rsp\n  5b55ba:\t48 89 7d f8          \tmov    QWORD PTR [rbp-0x8],rdi\n  5b55be:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  5b55c2:\t8b 90 b0 18 00 00    \tmov    edx,DWORD PTR [rax+0x18b0]\n  5b55c8:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  5b55cc:\t8b 80 ac 18 00 00    \tmov    eax,DWORD PTR [rax+0x18ac]\n  5b55d2:\t39 c2                \tcmp    edx,eax\n  5b55d4:\t7c 07                \tjl     5b55dd\n  5b55d6:\tb8 01 00 00 00       \tmov    eax,0x1\n  5b55db:\teb 05                \tjmp    5b55e2\n  5b55dd:\tb8 00 00 00 00       \tmov    eax,0x0\n  5b55e2:\tc9                   \tleave\n  5b55e3:\tc3                   \tret",
+          "text_sha256": "fe8533d39ca749fc78535644640896297ef49494c7157bfac1a52e81f421eb1b"
+        }
+      ]
+    },
+    {
+      "id": "S-CURRENT",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/feature-gaps/blue-boss-cast-state7-20261108/5d74f8.asm",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/blue-boss-cast-state7-20261108/5d74f8.asm",
+      "full_source_identity": {
+        "bytes": 2140,
+        "sha256": "95eaaeb370f0c1c647d9af8e12752d52fed0be8d5f8194ce4b68552a83c35220",
+        "git_blob_sha1": "6347bed9db8061568638cda10496bfd15a008b4b",
+        "git_blob_verified": true,
+        "displayed_machine_code": {
+          "entry": "0x5d74f8",
+          "end_exclusive": "0x5d758e",
+          "bytes": 150,
+          "sha256": "2c4eb8a17bb8dcc9b32af944de9068701c35ae2866520729bea3c5564836988c",
+          "matched_archived_pin": true,
+          "fresh_original_elf_verified": false
+        }
+      },
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 40,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/blue-boss-cast-state7-20261108/5d74f8.asm#L1-L40",
+          "text": "  5d74f8:\t55                   \tpush   rbp\n  5d74f9:\t48 89 e5             \tmov    rbp,rsp\n  5d74fc:\t48 83 ec 10          \tsub    rsp,0x10\n  5d7500:\t48 89 7d f8          \tmov    QWORD PTR [rbp-0x8],rdi\n  5d7504:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  5d7508:\t8b 80 40 01 00 00    \tmov    eax,DWORD PTR [rax+0x140]\n  5d750e:\t83 f8 07             \tcmp    eax,0x7\n  5d7511:\t74 43                \tje     5d7556\n  5d7513:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  5d7517:\t8b 80 40 01 00 00    \tmov    eax,DWORD PTR [rax+0x140]\n  5d751d:\t83 f8 08             \tcmp    eax,0x8\n  5d7520:\t74 34                \tje     5d7556\n  5d7522:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  5d7526:\t8b 80 40 01 00 00    \tmov    eax,DWORD PTR [rax+0x140]\n  5d752c:\t83 f8 0f             \tcmp    eax,0xf\n  5d752f:\t74 25                \tje     5d7556\n  5d7531:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  5d7535:\t8b 80 40 01 00 00    \tmov    eax,DWORD PTR [rax+0x140]\n  5d753b:\t83 f8 0e             \tcmp    eax,0xe\n  5d753e:\t74 16                \tje     5d7556\n  5d7540:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  5d7544:\t8b 80 40 01 00 00    \tmov    eax,DWORD PTR [rax+0x140]\n  5d754a:\t83 f8 10             \tcmp    eax,0x10\n  5d754d:\t74 07                \tje     5d7556\n  5d754f:\tb8 00 00 00 00       \tmov    eax,0x0\n  5d7554:\teb 36                \tjmp    5d758c\n  5d7556:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  5d755a:\t0f b6 80 8a 13 00 00 \tmovzx  eax,BYTE PTR [rax+0x138a]\n  5d7561:\t0f be d0             \tmovsx  edx,al\n  5d7564:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  5d7568:\t0f b7 80 88 13 00 00 \tmovzx  eax,WORD PTR [rax+0x1388]\n  5d756f:\t98                   \tcwde\n  5d7570:\t41 b8 ff ff ff ff    \tmov    r8d,0xffffffff\n  5d7576:\tb9 00 00 00 00       \tmov    ecx,0x0\n  5d757b:\t89 c6                \tmov    esi,eax\n  5d757d:\t48 8b 05 9c 63 8b 01 \tmov    rax,QWORD PTR [rip+0x18b639c]        # 1e8d920\n  5d7584:\t48 89 c7             \tmov    rdi,rax\n  5d7587:\te8 b4 8b 0e 00       \tcall   6c0140\n  5d758c:\tc9                   \tleave\n  5d758d:\tc3                   \tret",
+          "text_sha256": "4e33956a6f718ec5beeaaa1931d03dcc66bedb97d4e5f31e238556fb092a701b"
+        }
+      ]
+    },
+    {
+      "id": "S-PHASE",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/feature-gaps/blue-boss-cast-state7-20261108/5b9fb8.asm",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/blue-boss-cast-state7-20261108/5b9fb8.asm",
+      "full_source_identity": {
+        "bytes": 3715,
+        "sha256": "149dfab4c123b55c4adcdc5f8d2f39ea14a9c9a6727d09490d8ee8befa57d140",
+        "git_blob_sha1": "2acb38d6c55b9c85f23e5414e80d4c9230319fc4",
+        "git_blob_verified": true,
+        "displayed_machine_code": {
+          "entry": "0x5b9fb8",
+          "end_exclusive": "0x5ba0df",
+          "bytes": 295,
+          "sha256": "24ab0d313d77d6d4ba8b82641ba36023dce9e22fadc6f63401f5faf190eeb808",
+          "matched_archived_pin": true,
+          "fresh_original_elf_verified": false
+        }
+      },
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 72,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/blue-boss-cast-state7-20261108/5b9fb8.asm#L1-L72",
+          "text": "  5b9fb8:\t55                   \tpush   rbp\n  5b9fb9:\t48 89 e5             \tmov    rbp,rsp\n  5b9fbc:\t53                   \tpush   rbx\n  5b9fbd:\t48 83 ec 28          \tsub    rsp,0x28\n  5b9fc1:\t48 89 7d d8          \tmov    QWORD PTR [rbp-0x28],rdi\n  5b9fc5:\t48 8b 45 d8          \tmov    rax,QWORD PTR [rbp-0x28]\n  5b9fc9:\t48 89 c7             \tmov    rdi,rax\n  5b9fcc:\te8 27 d5 01 00       \tcall   5d74f8\n  5b9fd1:\t48 89 45 e8          \tmov    QWORD PTR [rbp-0x18],rax\n  5b9fd5:\t48 83 7d e8 00       \tcmp    QWORD PTR [rbp-0x18],0x0\n  5b9fda:\t75 0a                \tjne    5b9fe6\n  5b9fdc:\tb8 00 00 00 00       \tmov    eax,0x0\n  5b9fe1:\te9 f2 00 00 00       \tjmp    5ba0d8\n  5b9fe6:\t48 8b 45 d8          \tmov    rax,QWORD PTR [rbp-0x28]\n  5b9fea:\t0f b6 80 8a 13 00 00 \tmovzx  eax,BYTE PTR [rax+0x138a]\n  5b9ff1:\t0f be d0             \tmovsx  edx,al\n  5b9ff4:\t48 8b 45 d8          \tmov    rax,QWORD PTR [rbp-0x28]\n  5b9ff8:\t0f b7 80 88 13 00 00 \tmovzx  eax,WORD PTR [rax+0x1388]\n  5b9fff:\t98                   \tcwde\n  5ba000:\t48 8b 4d d8          \tmov    rcx,QWORD PTR [rbp-0x28]\n  5ba004:\t48 8d 99 d8 14 00 00 \tlea    rbx,[rcx+0x14d8]\n  5ba00b:\t41 b9 00 00 00 00    \tmov    r9d,0x0\n  5ba011:\t41 b8 00 00 00 00    \tmov    r8d,0x0\n  5ba017:\tb9 00 00 00 00       \tmov    ecx,0x0\n  5ba01c:\t89 c6                \tmov    esi,eax\n  5ba01e:\t48 89 df             \tmov    rdi,rbx\n  5ba021:\te8 f8 a1 0f 00       \tcall   6b421e\n  5ba026:\t48 8b 45 d8          \tmov    rax,QWORD PTR [rbp-0x28]\n  5ba02a:\t48 05 c0 01 00 00    \tadd    rax,0x1c0\n  5ba030:\tbe c2 00 00 00       \tmov    esi,0xc2\n  5ba035:\t48 89 c7             \tmov    rdi,rax\n  5ba038:\te8 fd a7 f1 ff       \tcall   4d483a\n  5ba03d:\t83 e0 01             \tand    eax,0x1\n  5ba040:\t84 c0                \ttest   al,al\n  5ba042:\t74 38                \tje     5ba07c\n  5ba044:\t48 8b 45 d8          \tmov    rax,QWORD PTR [rbp-0x28]\n  5ba048:\t48 05 c0 01 00 00    \tadd    rax,0x1c0\n  5ba04e:\tbe c2 00 00 00       \tmov    esi,0xc2\n  5ba053:\t48 89 c7             \tmov    rdi,rax\n  5ba056:\te8 df a7 f1 ff       \tcall   4d483a\n  5ba05b:\t89 c2                \tmov    edx,eax\n  5ba05d:\t83 e2 fe             \tand    edx,0xfffffffe\n  5ba060:\t48 8b 45 d8          \tmov    rax,QWORD PTR [rbp-0x28]\n  5ba064:\t48 05 c0 01 00 00    \tadd    rax,0x1c0\n  5ba06a:\tb9 00 00 00 00       \tmov    ecx,0x0\n  5ba06f:\tbe c2 00 00 00       \tmov    esi,0xc2\n  5ba074:\t48 89 c7             \tmov    rdi,rax\n  5ba077:\te8 64 0b 05 00       \tcall   60abe0\n  5ba07c:\t48 8b 45 d8          \tmov    rax,QWORD PTR [rbp-0x28]\n  5ba080:\tbe 08 00 00 00       \tmov    esi,0x8\n  5ba085:\t48 89 c7             \tmov    rdi,rax\n  5ba088:\te8 39 0e ff ff       \tcall   5aaec6\n  5ba08d:\t48 8b 45 d8          \tmov    rax,QWORD PTR [rbp-0x28]\n  5ba091:\t0f b6 80 8a 13 00 00 \tmovzx  eax,BYTE PTR [rax+0x138a]\n  5ba098:\t0f be c8             \tmovsx  ecx,al\n  5ba09b:\t48 8b 45 d8          \tmov    rax,QWORD PTR [rbp-0x28]\n  5ba09f:\t0f b7 80 88 13 00 00 \tmovzx  eax,WORD PTR [rax+0x1388]\n  5ba0a6:\t0f bf d0             \tmovsx  edx,ax\n  5ba0a9:\t48 8b 45 d8          \tmov    rax,QWORD PTR [rbp-0x28]\n  5ba0ad:\t41 b9 02 00 00 00    \tmov    r9d,0x2\n  5ba0b3:\tf3 0f 10 05 e9 98 dd \tmovss  xmm0,DWORD PTR [rip+0xdd98e9]        # 13939a4\n  5ba0ba:\t00\n  5ba0bb:\t41 b8 ff ff ff ff    \tmov    r8d,0xffffffff\n  5ba0c1:\t48 89 c6             \tmov    rsi,rax\n  5ba0c4:\t48 8b 05 55 38 8d 01 \tmov    rax,QWORD PTR [rip+0x18d3855]        # 1e8d920\n  5ba0cb:\t48 89 c7             \tmov    rdi,rax\n  5ba0ce:\te8 77 71 10 00       \tcall   6c124a\n  5ba0d3:\tb8 01 00 00 00       \tmov    eax,0x1\n  5ba0d8:\t48 83 c4 28          \tadd    rsp,0x28\n  5ba0dc:\t5b                   \tpop    rbx\n  5ba0dd:\tc9                   \tleave\n  5ba0de:\tc3                   \tret",
+          "text_sha256": "442860575ecaa516eb85bfde1a526ae5117c65734313471a5db1b6b58a080c6c"
+        }
+      ]
+    },
+    {
+      "id": "S-PINS",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/feature-gaps/blue-boss-cast-state7-20261108/SOURCE_PINS.json",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/blue-boss-cast-state7-20261108/SOURCE_PINS.json",
+      "full_source_identity": {
+        "bytes": 1602,
+        "sha256": "2ba08449d95a807608d7bbf07568ca6a1449d78e9c717808514eac8ad45c8e5c",
+        "git_blob_sha1": "f92a800e6bd3c086d0671ee6be5a6ae1f5bfc49a",
+        "git_blob_verified": true
+      },
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 47,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/blue-boss-cast-state7-20261108/SOURCE_PINS.json#L1-L47",
+          "text": "{\n  \"scope\": \"State7 cast progression, actual skill resolution, completion gate and ongoing skill dispatcher\",\n  \"derived_sha256\": \"ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf\",\n  \"functions\": [\n    {\n      \"entry\": \"0x5bea98\",\n      \"end_exclusive\": \"0x5bf055\",\n      \"bytes\": 1469,\n      \"sha256\": \"691cbb02472edf107c3a62623e9503217aaa84e02ed09947cb20c0fa157048c7\",\n      \"fde_verified\": true,\n      \"evidence\": \"../blue-boss-cast-state7-20261108/5bea98.asm\"\n    },\n    {\n      \"entry\": \"0x5b55b6\",\n      \"end_exclusive\": \"0x5b55e4\",\n      \"bytes\": 46,\n      \"sha256\": \"b6fd7669c01782e7add7a3a0b668268d2f99fa65a9049ecea5b10d9da52726ca\",\n      \"fde_verified\": true,\n      \"evidence\": \"../blue-boss-cast-state7-20261108/5b55b6.asm\"\n    },\n    {\n      \"entry\": \"0x5d74f8\",\n      \"end_exclusive\": \"0x5d758e\",\n      \"bytes\": 150,\n      \"sha256\": \"2c4eb8a17bb8dcc9b32af944de9068701c35ae2866520729bea3c5564836988c\",\n      \"fde_verified\": true,\n      \"evidence\": \"../blue-boss-cast-state7-20261108/5d74f8.asm\"\n    },\n    {\n      \"entry\": \"0x5b9fb8\",\n      \"end_exclusive\": \"0x5ba0df\",\n      \"bytes\": 295,\n      \"sha256\": \"24ab0d313d77d6d4ba8b82641ba36023dce9e22fadc6f63401f5faf190eeb808\",\n      \"fde_verified\": true,\n      \"evidence\": \"../blue-boss-cast-state7-20261108/5b9fb8.asm\"\n    },\n    {\n      \"entry\": \"0x69c818\",\n      \"end_exclusive\": \"0x69dbeb\",\n      \"bytes\": 5075,\n      \"sha256\": \"d6dcd832077dca01afdbd3aeaf35fb6dd38ca19ceba1948f8de4ad364180a917\",\n      \"fde_verified\": true,\n      \"evidence\": \"../blue-boss-cast-state7-20261108/69c818.asm\"\n    }\n  ],\n  \"status\": \"PASS\"\n}",
+          "text_sha256": "11ede2cf9efd7583633400b47175afaf06af33f3940965a2614f3c7b6ca8349a"
+        }
+      ]
+    },
+    {
+      "id": "S-STATE-BINDING",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/feature-gaps/blue-boss-action3-consumer-20261108/DATA_PINS.json",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/blue-boss-action3-consumer-20261108/DATA_PINS.json",
+      "full_source_identity": {
+        "bytes": 1010,
+        "sha256": "ebbf99928ece139e6285151de01b2611241cd7b44663923563f6f7f9400efa7f",
+        "git_blob_sha1": "76e7ec1c59738f1f6335cc0096fd964dad8b8b61",
+        "git_blob_verified": true
+      },
+      "excerpts": [
+        {
+          "start_line": 26,
+          "end_line": 32,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/blue-boss-action3-consumer-20261108/DATA_PINS.json#L26-L32",
+          "text": "  {\n    \"state\": 7,\n    \"va\": \"0x1c22630\",\n    \"raw_hex\": \"98ea5b00000000000000000000000000\",\n    \"function\": \"0x5bea98\",\n    \"adjustor\": 0\n  },",
+          "text_sha256": "2e7a40014aab5b2f03428efe677cc4bef28e4c303b40b83ee82055c67d11216b"
+        }
+      ]
+    },
+    {
+      "id": "C-TIMER",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "server/GS/NpcFreshConstruction/Recovered_Held701Cooldown.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server/GS/NpcFreshConstruction/Recovered_Held701Cooldown.cs",
+      "full_source_identity": {
+        "bytes": 3017,
+        "sha256": "dfe3120e67c57d3a7da57cd57909880704f89f33fe9acb03356805d1aa353281",
+        "git_blob_sha1": "a40f542e297125a7fe1cd6b1ca69aed28f7b2920",
+        "git_blob_verified": true
+      },
+      "excerpts": [
+        {
+          "start_line": 8,
+          "end_line": 41,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server/GS/NpcFreshConstruction/Recovered_Held701Cooldown.cs#L8-L41",
+          "text": "    internal NewOriginal701CooldownQuery NewQueryHeldOriginal701Cooldown(object owner,NewOwnedSkill701Cache cache,int id,uint frame,\n        Action<NewNpc701AdmissionStep> mark)\n    {\n        NewAssertAuthority(owner);\n        var child=child14d8??throw new InvalidOperationException(\"Missing real child14d8.\");\n        if(!NewHasInstalledOriginal701(owner)||id!=701||CurrentKindAt15c!=0||ReadKnownDword(0x14d8)!=(uint)CurrentIndexAt0c)\n            throw new InvalidOperationException(\"Actual installed original701 root/child index required.\");\n        var header=child.HeaderAt278;int at=0x14d8+0x278;\n        bool same=NewPointerIsNull(owner,at+0x10)==(header.RootAt10 is null)&&\n            NewTryReadScalar(owner,at+0x28,8,out ulong count)&&count==header.CountAt28&&\n            new[]{0x18,0x20}.All(o=>currentReferences.TryGetValue(at+o,out var p)&&ReferenceEquals(p,header.HeaderAt08));\n        if(!same)throw new InvalidOperationException(\"Current root278 projection differs from its actual held child.\");\n        var groups=new List<NewOriginal701GroupQuery>();int lookups=0,comparisons=0;\n        NewOriginal701CooldownQuery Stop(uint pc,string why)=>new(false,pc,why,null,same,lookups,comparisons,groups.ToArray());\n        bool Find(int key,uint pc)\n        {\n            var found=child.NewFindOriginalFreshCooldown(key);lookups++;comparisons+=found.ComparedNodes;\n            mark(new(pc,\"OriginalTimerFind\",at,0,found.Supported?(found.Found?1u:0u):null));\n            return found.Supported&&!found.Found; //Only genuinely constructed empty-tree path, never a default timestamp.\n        }\n        if(!Find(id,0x6b5459))return Stop(0x6b5459,\"Nonempty/unknown actual timer tree requires the unrecovered timestamp producer.\");\n        mark(new(0x6b5484,\"MissingOwnTimerRemaining0\",-1,4,0));\n        for(int index=0;;index++)\n        {\n            var group=cache.NewQueryOriginal701CooldownGroup(id,index);groups.Add(group);\n            mark(new(0x6b54b3,\"OriginalGroupQuery\",index,4,group.Value is{} v?unchecked((uint)v):null));\n            if(!group.Supported||group.Value is null)return Stop(group.BoundaryPc,\"Original group producer/normalizer is unavailable.\");\n            if(group.Value<=0)\n            {\n                mark(new(0x6b551c,\"CooldownReturned0\",-1,4,0));\n                return new(true,0x6b5522,\"Real empty timer find and finite owned group query completed.\",0,same,lookups,comparisons,groups.ToArray());\n            }\n            if(!Find(group.Value.Value,0x6b54d7))return Stop(0x6b54d7,\"Related nonempty timer path is unsupported.\");\n            mark(new(0x6b5502,\"MissingGroupTimerRemaining0\",-1,4,0));",
+          "text_sha256": "ef9492711eebeed2a71f077db8afdbeee18eadee36f6b271bdf3070732021369"
+        }
+      ]
+    },
+    {
+      "id": "S-FACING-LIMIT",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/mobile-ordinary-immediate-facing/NOTE.md",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/mobile-ordinary-immediate-facing/NOTE.md",
+      "full_source_identity": {
+        "bytes": 4987,
+        "sha256": "63b15f33fb24f9edd1242025689b0dc9595b4dbc581a6674164ff887e9ff3dea",
+        "git_blob_sha1": "597efa9797de126824a94c570c1a0c274db026f2",
+        "git_blob_verified": true
+      },
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 18,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/mobile-ordinary-immediate-facing/NOTE.md#L1-L18",
+          "text": "# NPC facing: bounded source contract\n\nThe original GS independent-facing path recovered here is immediate command 9,\nnot queued command 9 (death continuation), and not a gradual turning action.\n\n- `5ab1b0`: reject flag `1448 & 04000000`, action20, and action5/6 except its\n  unrelated command13 exception. Then fresh frame reads write `18e4` and `18d8`.\n  An ordinary owner-index0 skips the Player lookup. Result starts at zero.\n- Table `138760c[9] = 5abc5e`: resolve target GUID from source world/region,\n  resolve its actual NPC, read both source cell-centre positions with\n  `5ffd12(4000,4000)`, calculate direction `516d81 -> 516edb(...,64)`.\n- `5abd76`: compare current signed byte94. Equal direction, missing target, or\n  failed NPC resolve returns zero without a notification. Changed direction\n  writes byte94 at `5abd9e` and sets result1.\n- `5ac9ee -> 5aca39 -> 6494b0`: only nonzero result emits PC27. The packet has\n  source UID, command byte9, original three operands and a final byte; ordinary\n  broadcast is `64844a`, budget100, through the existing recipient gates.\n- No action installer, saved target direction, or turn callback occurs here.",
+          "text_sha256": "a04fe20a70ca314aa3328a4a3eefcec263d2041a84d7d7218fa95c78b933c15a"
+        }
+      ]
+    }
+  ],
+  "archive_location_scope": {
+    "checked_trees": [
+      {
+        "path": "docs/gs-static-recovery",
+        "tree_sha": "526da128a7022908fe2b80086b4b83469adf009a",
+        "recursive_metadata_entries": 50,
+        "truncated": false,
+        "standalone_target_filename_matches": []
+      },
+      {
+        "path": "docs/reverse",
+        "tree_sha": "06a19b8a26d3a53e12e527d3018f5c283289188d",
+        "recursive_metadata_entries": 2274,
+        "truncated": false,
+        "standalone_target_filename_matches": []
+      },
+      {
+        "path": "docs/feature-gaps",
+        "tree_sha": "730ab73affc0a13714ca80df566b571cf5bf4ce9",
+        "recursive_metadata_entries": 1299,
+        "truncated": false,
+        "standalone_target_filename_matches": []
+      },
+      {
+        "path": "research",
+        "tree_sha": "a496e09dd00baacfb1c1f5d0c702b04a1dcff9c0",
+        "recursive_metadata_entries": 125,
+        "truncated": false,
+        "standalone_target_filename_matches": []
+      },
+      {
+        "path": "deliverables",
+        "tree_sha": "3f0ac16b9fc80e7b724c18b1534fea7cb03d8c65",
+        "recursive_metadata_entries": 7,
+        "truncated": false,
+        "standalone_target_filename_matches": []
+      },
+      {
+        "path": "docs/original-skill-state",
+        "tree_sha": "db1088dfbb6e94255babc438eec4e834c4b84533",
+        "recursive_metadata_entries": 6,
+        "truncated": false,
+        "standalone_target_filename_matches": []
+      },
+      {
+        "path": "docs/sync-base-timer",
+        "tree_sha": "8f84f9cb9991f33f94baea3b7d38252507fabac9",
+        "recursive_metadata_entries": 1,
+        "truncated": false,
+        "standalone_target_filename_matches": []
+      }
+    ],
+    "limitation": "Tree inspection checks filenames, not every embedded body. Code-search empty results do not establish repository-wide absence. No original binary bytes or new disassembly were generated."
+  },
+  "concrete_missing_inputs": [
+    {
+      "purpose": "Immediate selector8 mapping",
+      "required": "Same-version raw bytes for VA 0x138762c..0x1387630, with provenance and 0x138760c table interpretation; no inferred value."
+    },
+    {
+      "purpose": "CD writer and sender semantics",
+      "required": "Same-version complete 0x6b421e and 0x6b4dd0 function bytes/FDE and actual downstream timer/write/send dependencies. Their current caller arguments alone are insufficient."
+    }
+  ],
+  "runtime_validation": {
+    "compiler": false,
+    "host": false,
+    "game": false,
+    "lua": false,
+    "original_elf": false
+  },
+  "state_binding_check": {
+    "state": 7,
+    "table_va": "0x1c22630",
+    "function": "0x5bea98",
+    "adjustor": 0,
+    "raw_bytes": 16,
+    "matched_archived_entry": true,
+    "fresh_elf_verified": false
+  }
+}
