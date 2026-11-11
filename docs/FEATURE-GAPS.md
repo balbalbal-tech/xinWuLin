@@ -10,6 +10,8 @@
 
 - [42的真实入口与权威owner](feature-gaps/wuying42-entry-owner-boundary-20261111/README.md)：已有显式移动模式K/1–6、187请求、gas3受理及三击源码；当前1级/Route0有限角色域与原48级/Route4冲突。版本化解锁方案是待实现建议，不重造三击，不靠删约束伪装原学习。
 
+- [42真实学习记录与可用性投影](feature-gaps/wuying42-real-learning-projection-20261111/README.md)：补充[已发入口与owner专题](feature-gaps/wuying42-entry-owner-boundary-20261111/README.md)。另一套MobilePractice的2级/Route0 owner已有39/L1学习writer、whole-save和冷载收据校验；peer能力会筛选Learned显示，不能据此判断持久学习已丢失。LearningActor.Skills是生活技能字典，不是42账本。建议从真实收据生成只读、版本化投影，42仍未授权；这项投影尚无实现或运行验收。
+
 - [飞弹55的表值与接入边界](feature-gaps/wuying42-missile55-boundary-20261111/README.md)：五个技能表行都关联55；原子弹数、9×9范围值、五槽身份历史不能直接等同NEW三个ordinal、实际AOE或成功伤害账本。原玩家施放可达性与完整飞弹消费仍未验。
 
 - [C8生产者与独立模板预算](feature-gaps/missile-c8-budget-producer-20261111/README.md)：后续已定位实际skill的selector70返回值写入C8，收窄上项冻结报告当时的C8未知边界；template+58是另一预算来源。原列名13B0FD7与表virtual48仍缺闭合证据，不能把调用参数−1或空DamageNumLimit当作实际结果，也不能据此给42填入C8值。
