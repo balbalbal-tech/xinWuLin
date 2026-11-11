@@ -1,5 +1,18 @@
 # 原版功能差距：基线与社交链路
 
+### FG-EQUIP-FEEDBACK-003：原装备关页、刷新与失败提示不是同一结果凭据
+
+固定核对 `xinWuLin@68fe13bdd` 与 `jian2Code@28a9d045`；[原字节身份与行证据](feature-gaps/equipment-feedback-return-20261111/evidence.json)。这是[已有装备权威对照](feature-gaps/default-equipment-authority-review-20261110/README.md)的窄补充，不新增装备规则或运行结果。
+
+原[装备详情](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/EquipTip_Single.cs#L1712-L1733)普通分支调用EquipItem后立即PopForm；卸下亦如此。ItemStorage的InvErrorOK仅跟在发送调用之后。原[99/101处理器](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L3074-L3105)只通知OnItemHandler，101另通知SpellInfoRefresh；实际物品创建、移除和更新各有独立处理器。关页或刷新事件本身没有提供持久化成功回执。
+
+原[通用错误显示](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1433-L1455)另按错误码查询ERROR_TEXT，并可用包内参数格式化后弹泡泡。本次未固定该错误表原文，也未证明某次98/100失败如何对应此通道及物品更新顺序；不能把当前NEW拒绝说明称为原版逐条提示恢复。
+
+当前NEW已有匹配Confirm、root递增、新receipt和物品守恒校验后的领取/装备/卸下成功反馈，不是缺少成功提示。显式返回另经CanReturn门，按CloseTrainingEquipment→OpenInventory触发新的只读请求；View.Open重置本地筛选及页码。此返回策略不等于原PopForm的页面恢复，后续背包读取失败也不能反推已确认装备未保存。Unknown仍锁定，不为模仿原关页时机提前解锁。
+
+已发[组合测试](../tests/qa/inventory-equipment-combinations-20261111/README.md)保留13场景/202断言与14场景/147断言各自的历史范围，397 Golden不相加；页分片检查不是真实显示页返回验收，新发布配方尚未完成端到端执行。下一闭环观察应在真实Main同一owner下区分“动作已确认”“手动返回”“背包新读取成功或失败”三种反馈，并保持旧回调/未知结果隔离。本次只补源码差异，不宣称发现需立即改代码的缺陷。
+
+
 ## 少林Route4真实角色接续（2026-11-11，核至1e366703）
 
 [入口与最小依赖](feature-gaps/shaolin-route4-owner-20261111/README.md)：原302奖励显式调用SetPlayerRoute(4)；当前真实283 v3已保存Sect1/Route0，293已有真实Store只读计划但无生产提交。下一步是293收据、经验尾链、Host接触与冷校验，不重造planner，不用QA角色跳过转职；Mobile域仍不兼容。附原字节证据及两处旧文档事实纠偏，未运行游戏。

@@ -1,0 +1,401 @@
+{
+  "schema": 1,
+  "status": "STATIC_COMPARISON_ONLY_NO_PRODUCTION_CHANGE",
+  "comparison_commit": "68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c",
+  "original_commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "feature_gaps_base_git_blob_sha1": "6078a01fd1aa854d3e2be09105ef5bffbb874425",
+  "sources": [
+    {
+      "repo": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "ItemStorage.cs",
+      "bytes": 26184,
+      "sha256": "475caba1742d9d9537e8c34962bfc881f32df6be15a1260f529804ee02e5f764",
+      "git_blob_sha1": "deb9cb3319fafe17b25fe48b3c45059f2af3c1ae",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ItemStorage.cs",
+      "excerpts": [
+        {
+          "first_line": 693,
+          "last_line": 721,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ItemStorage.cs#L693-L721",
+          "text": "\tpublic InventoryError EquipItem(Item pItem, ItemEquipAttachType type = ItemEquipAttachType.None)\n\t{\n\t\tif (pItem == null)\n\t\t{\n\t\t\treturn InventoryError.ErrItemNotFound;\n\t\t}\n\t\tif (type != ItemEquipAttachType.None)\n\t\t{\n\t\t\tGameSession.Instance.SendEquipItem(pItem.GetItemSlot(), (uint)type);\n\t\t}\n\t\telse\n\t\t{\n\t\t\tGameSession.Instance.SendEquipItem(pItem.GetItemSlot());\n\t\t}\n\t\tif (pItem.GetItemClass() == 2 && pItem.GetSubClass() == 5)\n\t\t{\n\t\t\tGameSession.Instance.SendEquipMount(isEquip: true);\n\t\t}\n\t\treturn InventoryError.InvErrorOK;\n\t}\n\n\tpublic InventoryError DeEquipItem(Item pItem)\n\t{\n\t\tif (pItem == null)\n\t\t{\n\t\t\treturn InventoryError.ErrItemNotFound;\n\t\t}\n\t\tGameSession.Instance.SendUnequipItem(pItem.GetItemSlot());\n\t\treturn InventoryError.InvErrorOK;",
+          "normalized_excerpt_sha256": "309f3b6a191e4fcce4bd773283e2bbbe912ba1a0f2226484ed162182e7fee670"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "MainBagForm.cs",
+      "bytes": 6011,
+      "sha256": "7e996b182cb98dbd97e1c17804379f8dcadae3bff713a54a0c721e4fa4513b96",
+      "git_blob_sha1": "f76fc852c792c8a8ebd3738c962170f03a0cd8e5",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MainBagForm.cs",
+      "excerpts": [
+        {
+          "first_line": 74,
+          "last_line": 86,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MainBagForm.cs#L74-L86",
+          "text": "\tprotected override void OnMPEventHandler(MPEventArgs args)\n\t{\n\t\tbase.OnMPEventHandler(args);\n\t\tswitch (args.Type)\n\t\t{\n\t\tcase MPETypes.OnItemHandler:\n\t\tcase MPETypes.ITEMSTORAGE_UPGRADE:\n\t\t\tGetItemData();\n\t\t\tbreak;\n\t\tcase MPETypes.EVENT_EQUIP_UPDATE:\n\t\t\tGetItemData();\n\t\t\tUnitIcon2DManager.Instance.RefereshAllUnitIcon();\n\t\t\tbreak;",
+          "normalized_excerpt_sha256": "9c1c45989367718ebf2e5a01459e40be8ad616a5c9c4490216fa4b8787a65459"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "GameSessionHandler.cs",
+      "bytes": 162975,
+      "sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7",
+      "git_blob_sha1": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs",
+      "excerpts": [
+        {
+          "first_line": 413,
+          "last_line": 417,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L413-L417",
+          "text": "\tprivate SessionHandleStatus HandleError(NetPacket pck)\n\t{\n\t\tpck.Read(out int value);\n\t\tGameSession.Instance.ShowErrorCode(value, pck);\n\t\treturn SessionHandleStatus.SessionHandleSuccess;",
+          "normalized_excerpt_sha256": "d147fe984960b507a4133ba042ea52b876dfa6248002e73235cbd3fbc6ba7086"
+        },
+        {
+          "first_line": 3074,
+          "last_line": 3105,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L3074-L3105",
+          "text": "\tprivate SessionHandleStatus HandleEquipItemResp(NetPacket pck)\n\t{\n\t\tMPEventManager.Instance.AddNewEvent(MPETypes.OnItemHandler);\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}\n\n\tprivate SessionHandleStatus HandleUnequipItemResp(NetPacket pck)\n\t{\n\t\tMPEventManager.Instance.AddNewEvent(MPETypes.OnItemHandler);\n\t\tMPEventManager.Instance.AddNewEvent(MPETypes.SpellInfoRefresh);\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}\n\n\tprivate SessionHandleStatus HandleCreateItem(NetPacket pck)\n\t{\n\t\tHero.Instance.GetItemStorage().HandleCreateItemPacket(pck);\n\t\tMPEventManager.Instance.AddNewEvent(MPETypes.OnItemHandler);\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}\n\n\tprivate SessionHandleStatus HandleRemoveItem(NetPacket pck)\n\t{\n\t\tHero.Instance.GetItemStorage().HandleRemoveItemPacket(pck);\n\t\tMPEventManager.Instance.AddNewEvent(MPETypes.OnItemHandler);\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}\n\n\tprivate SessionHandleStatus HandleUpdateItem(NetPacket pck)\n\t{\n\t\tHero.Instance.GetItemStorage().HandleUpdateItemPacket(pck);\n\t\tMPEventManager.Instance.AddNewEvent(MPETypes.OnItemHandler);\n\t\treturn SessionHandleStatus.SessionHandleSuccess;",
+          "normalized_excerpt_sha256": "e83c9dd2eb3b679302a03baf2e7295b0643e9705356cfcc802e912622216d2db"
+        },
+        {
+          "first_line": 4450,
+          "last_line": 4455,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L4450-L4455",
+          "text": "\t\thandlers_[99] = HandleEquipItemResp;\n\t\thandlers_[101] = HandleUnequipItemResp;\n\t\thandlers_[102] = HandleCreateItem;\n\t\thandlers_[103] = HandleRemoveItem;\n\t\thandlers_[104] = HandleUpdateItem;\n\t\thandlers_[105] = HandleReplaceItem;",
+          "normalized_excerpt_sha256": "eb39d0b76a2022829ab450b640fbeca3658bd07b5f7999f3c297fbaa4fe3fe38"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "GameSession.cs",
+      "bytes": 56694,
+      "sha256": "80f177109b33d109d0f5612ae21b22cd71a6fc1098a1e940906fd51a10ae30b8",
+      "git_blob_sha1": "25533ad17e459838ba20ece0c2b764f9ce6fb3c1",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs",
+      "excerpts": [
+        {
+          "first_line": 1433,
+          "last_line": 1455,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1433-L1455",
+          "text": "\tpublic void ShowErrorCode(int errCode, NetBuffer pck)\n\t{\n\t\tif (errCode == 0)\n\t\t{\n\t\t\treturn;\n\t\t}\n\t\tstring text = DBMgr.Instance.GetText((uint)errCode, STRING_TEXT_TYPE.ERROR_TEXT);\n\t\tif (!string.IsNullOrEmpty(text))\n\t\t{\n\t\t\tif (pck != null && !pck.IsReadableEmpty())\n\t\t\t{\n\t\t\t\ttext = FormatArgs.NetPacket_Format(text, pck);\n\t\t\t}\n\t\t\tif ((long)errCode == 7001)\n\t\t\t{\n\t\t\t\tPromptBoxMgr.Instance.PopBubbleMessage(text, bIsDiscardSame: false);\n\t\t\t}\n\t\t\telse\n\t\t\t{\n\t\t\t\tPromptBoxMgr.Instance.PopBubbleMessage(text);\n\t\t\t}\n\t\t}\n\t}",
+          "normalized_excerpt_sha256": "3c12216b48868e9bb9b47d3bc900e227b55e5c3fc90fe76cc98cca97b82e5f89"
+        },
+        {
+          "first_line": 1761,
+          "last_line": 1767,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1761-L1767",
+          "text": "\tpublic void SendEquipItem(uint slot, uint tgtSlot = uint.MaxValue)\n\t{\n\t\tNetPacket netPacket = NetPacket.New(98);\n\t\tnetPacket.Write(slot);\n\t\tnetPacket.Write(tgtSlot);\n\t\tSendAndDropNetPacket(netPacket);\n\t}",
+          "normalized_excerpt_sha256": "e934a60f910f711f2c9ad6bab2876557501c3fd71fdf303d0048a91b09fe38f1"
+        },
+        {
+          "first_line": 1783,
+          "last_line": 1789,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1783-L1789",
+          "text": "\tpublic void SendUnequipItem(uint slot, uint tgtSlot = uint.MaxValue)\n\t{\n\t\tNetPacket netPacket = NetPacket.New(100);\n\t\tnetPacket.Write(slot);\n\t\tnetPacket.Write(tgtSlot);\n\t\tSendAndDropNetPacket(netPacket);\n\t}",
+          "normalized_excerpt_sha256": "92d6e526480fe135eac8a972533c6202ece08f9ca0c84679ea93d3a5aa543fff"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "EquipTip_Single.cs",
+      "bytes": 62203,
+      "sha256": "9078bea0dbceab085e09759f90a2d6372f359e0bdd583aaf7b6f7915a4aaef58",
+      "git_blob_sha1": "25a570e72a180c707458e40ee57b2e9a113e5cb1",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/EquipTip_Single.cs",
+      "excerpts": [
+        {
+          "first_line": 1712,
+          "last_line": 1733,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/EquipTip_Single.cs#L1712-L1733",
+          "text": "\tpublic void OnClick_equipBtn()\n\t{\n\t\tif (m_itemInst != null)\n\t\t{\n\t\t\tif (AttachType != ItemEquipAttachType.None)\n\t\t\t{\n\t\t\t\tHero.Instance.GetItemStorage().EquipItem(m_itemInst, AttachType);\n\t\t\t}\n\t\t\telse\n\t\t\t{\n\t\t\t\tHero.Instance.GetItemStorage().EquipItem(m_itemInst);\n\t\t\t}\n\t\t\tif (m_itemInst.CanUse() && m_itemInst.GetItemProto().itemFlags.isShortcutField && m_itemInst.GetItemSlotType() == ItemSlotType.ItemSlotBagType && IsEquipItem())\n\t\t\t{\n\t\t\t\tOnClick_SpecialItemEquip();\n\t\t\t}\n\t\t\telse\n\t\t\t{\n\t\t\t\tUIMainLayer.Instance.PopForm();\n\t\t\t}\n\t\t}\n\t}",
+          "normalized_excerpt_sha256": "eab8a5dd2699d7191a6c2dbf1ff63d6320530bbbb21ec72232e9ad8ebfa39742"
+        },
+        {
+          "first_line": 1777,
+          "last_line": 1784,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/EquipTip_Single.cs#L1777-L1784",
+          "text": "\tpublic void OnClick_unloadBtn()\n\t{\n\t\tif (m_itemInst != null)\n\t\t{\n\t\t\tHero.Instance.GetItemStorage().DeEquipItem(m_itemInst);\n\t\t\tUIMainLayer.Instance.PopForm();\n\t\t}\n\t}",
+          "normalized_excerpt_sha256": "b1c70965927c13c9e3bc41f6f6068986be34c6b9220bc8443f182f472b88ee6f"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/xinWuLin",
+      "ref": "68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c",
+      "path": "client/Business/NewTrainingEquipmentClientState.cs",
+      "bytes": 16706,
+      "sha256": "f4175779ce55fa1859f1a3a5a24fa767d69e57d59e639d7f0a38d6e1df6c3ee9",
+      "git_blob_sha1": "4768c3eee1e4680205264968b19c7a5f2b558692",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c/client/Business/NewTrainingEquipmentClientState.cs",
+      "excerpts": [
+        {
+          "first_line": 47,
+          "last_line": 47,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c/client/Business/NewTrainingEquipmentClientState.cs#L47-L47",
+          "text": " public bool CanReturnToInventory(NewTrainingEquipmentClientContext? current)=>IsOpen&&Current(current)&&shown==current&&!Pending&&!MutationPending&&!OutcomeUnknown&&prompt is null&&preparation is null&&Display(current) is not null;",
+          "normalized_excerpt_sha256": "563f9abc0fe58a34a1ec24cf1366996dfa5079294eb5183ea0785c90fbe64933"
+        },
+        {
+          "first_line": 130,
+          "last_line": 136,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c/client/Business/NewTrainingEquipmentClientState.cs#L130-L136",
+          "text": "  if(!r.Accepted)\n  {\n   if(r.Prompt is not null)throw new InvalidDataException(\"training_client_rejected_prompt\");if(r.State is{} rejected)ValidateSnapshot(rejected,f);RetirePrompt();\n   if(r.Code is \"Rejected:outcome_unknown\" or \"Rejected:closed_or_unknown\")\n   {OutcomeUnknown=true;Last=null;Status=\"服务端提交结果未知；请重新连接读取，禁止重发领取或装备\";}\n   else Status=NewTrainingRejectionGuidance.Describe(r.Code,OutcomeUnknown);\n   return visible;",
+          "normalized_excerpt_sha256": "2305c6bbb355ece68cad720f66bbee6789eb3bc8e66def131221b9fc80daebc3"
+        },
+        {
+          "first_line": 151,
+          "last_line": 168,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c/client/Business/NewTrainingEquipmentClientState.cs#L151-L168",
+          "text": "  if(f.Request.Operation==NewTrainingEquipmentOperation.Confirm)\n  {\n   var b=f.Before;if(b is null||s.StoreRevision!=f.Request.ExpectedStoreRevision+1||s.AggregateSha256==f.Request.ExpectedAggregateSha||s.LastOperationReceiptSha256.Length!=64||s.LastOperationReceiptSha256==b.LastOperationReceiptSha256)throw new InvalidDataException(\"training_client_commit_receipt\");\n   bool transition=f.Request.Action switch{\n    NewTrainingEquipmentAction.Claim=>!b.Claimed&&b.OwnedQuantity==0&&!b.Equipped&&s.Claimed&&s.OwnedQuantity==1&&!s.Equipped&&s.ClaimReceiptSha256.Length==64&&s.InventorySha256!=b.InventorySha256,\n    NewTrainingEquipmentAction.Equip=>b.Claimed&&b.OwnedQuantity==1&&!b.Equipped&&s.Equipped&&s.ClaimReceiptSha256==b.ClaimReceiptSha256&&s.InventorySha256==b.InventorySha256,\n    NewTrainingEquipmentAction.Unequip=>b.Claimed&&b.OwnedQuantity==1&&b.Equipped&&!s.Equipped&&s.ClaimReceiptSha256==b.ClaimReceiptSha256&&s.InventorySha256==b.InventorySha256,_=>false};\n   if(!transition)throw new InvalidDataException(\"training_client_commit_conservation\");\n   // Once unknown, this session stays write-locked even after a late valid receipt.\n  }\n  if(!OutcomeUnknown&&!MutationPending&&NewTrainingEquipmentAppearanceState.SameEntry(f.Context,c)&&s.Owner.WorldRevision<=c.Owner.WorldRevision)\n   VerifiedSnapshot=new(checked(++verifiedSequence),f.Context,f.Request.Operation,s);\n  if(f.Request.Owner==c.Owner&&(Last is null||s.StoreRevision>=Last.StoreRevision))Last=s;\n  Status=OutcomeUnknown?\"已收到迟到回执；仍须重新连接读取最终状态，本会话禁止重发\":f.Request.Operation==NewTrainingEquipmentOperation.Prepare?(CanConfirm(c)?\"核验已通过（可能已保存当前位置，不是领取或装备）；请及时确认，到期后需重新读取\":\"核验回复已失效；请重新读取后再核验\"):f.Request.Operation==NewTrainingEquipmentOperation.Confirm?(f.Request.Action switch{\n   NewTrainingEquipmentAction.Claim=>\"水火棍已领取并保存；尚未装备。\",\n   NewTrainingEquipmentAction.Equip=>\"已装备这件水火棍并保存；总持有仍为1。\",\n   NewTrainingEquipmentAction.Unequip=>\"已卸下水火棍并保存；总持有仍为1。\",\n   _=>throw new InvalidDataException(\"training_client_confirm_action\")})+\"攻击输入与最终伤害以服务端确认为准，可能未命中。\":\"服务端已确认（不是实时属性）\";",
+          "normalized_excerpt_sha256": "cacfea9b0910717a07afdf651b6a42c5b5ea3464a79f1435736d81d251cdfcca"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/xinWuLin",
+      "ref": "68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c",
+      "path": "client/Business/NewTrainingRejectionGuidance.cs",
+      "bytes": 1840,
+      "sha256": "336ccd223b79e2925e85a718cffe424ee8dd240da6cc951a1a8c46b0e3b961a8",
+      "git_blob_sha1": "50f7a8302fbcb3bb3470ce8a104f15fc419adc25",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c/client/Business/NewTrainingRejectionGuidance.cs",
+      "excerpts": [
+        {
+          "first_line": 5,
+          "last_line": 20,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c/client/Business/NewTrainingRejectionGuidance.cs#L5-L20",
+          "text": " public static string Describe(string code,bool outcomeUnknown)\n {\n  if(outcomeUnknown)return \"装备操作结果仍未确认，本会话保持锁定。请重新连接后读取最终存档，不要重复领取或装备。\";\n  return code switch\n  {\n   \"Rejected:owner_scope\"=>\"角色或场景身份已变化。入口可用后请手动重新打开并读取核对。\",\n   \"Rejected:request_replay\"=>\"这条请求已被拒绝重复处理。请手动重新读取核对，不会自动重试操作。\",\n   \"Rejected:player_dead\"=>\"当前生命状态不允许此操作。恢复可操作状态后，请手动重新读取核对。\",\n   \"Rejected:root_or_pose_stale\"=>\"持有或位置状态已变化。请手动重新读取，再按当前结果选择是否重新核验。\",\n   \"Rejected:prepare_changed\"=>\"核验期间状态已变化。请手动重新读取核对，原核验不能继续。\",\n   \"Rejected:pose_stale\"=>\"位置状态尚未与存档一致。位置确认后，请手动重新读取并重新核验。\",\n   \"Rejected:ticket_stale_or_expired\"=>\"本次核验已失效或过期。请手动重新读取，再选择是否重新核验。\",\n   \"Rejected:confirm_changed\"=>\"确认前状态已变化或核验已过期。请手动重新读取核对，不能继续使用原确认。\",\n   \"Rejected:root_conflict\"=>\"存档状态发生冲突。请手动重新读取核对，不会自动重试操作。\",\n   \"Rejected:not_ready_or_ineligible\"=>\"当前入口或操作条件不满足。请手动重新读取核对；不保证能够领取或装备。\",\n   _=>\"服务端未接受这次操作。入口可用后请手动重新读取核对，不会自动重试。\"",
+          "normalized_excerpt_sha256": "f42f7c18ab5de92ceb107f885bdfb9b60549adcb2a7d9e9ccfe03ca15c6833ae"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/xinWuLin",
+      "ref": "68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c",
+      "path": "client/Business/New_ConfiguredWorldMain.TrainingEquipment.cs",
+      "bytes": 11274,
+      "sha256": "d49d89c9a703882f30fad04571121dc773eb7474fee153454e33704cd81e25de",
+      "git_blob_sha1": "9ee0111e00f9f530f58968faeca731159f24d6e7",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c/client/Business/New_ConfiguredWorldMain.TrainingEquipment.cs",
+      "excerpts": [
+        {
+          "first_line": 65,
+          "last_line": 81,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c/client/Business/New_ConfiguredWorldMain.TrainingEquipment.cs#L65-L81",
+          "text": " // A deliberate return, never a shortcut around unknown-result or preparation locks.\n private bool CanReturnTrainingEquipmentToInventory(NewTrainingEquipmentClientContext? c)\n {\n  if(c is null||!trainingEquipment.CanReturnToInventory(c)||TrainingEquipmentContext!=c||InventoryOwner is not{} owner||\n   InventoryOpen||CharacterOpen||RecordedQuestJournalOpen||worldMap.IsOpen||npcView.IsOpen||manualLevel.IsOpen||questClient.IsOpen||quest1202.IsOpen||guide1203.IsOpen||GenericTalkOpen||commandRevision is not null||queuedMove is not null)return false;\n  return owner.Source.CharacterId==c.Owner.CharacterId&&owner.Source.ConnectionGeneration==c.Owner.Connection&&owner.Source.MapId==c.Owner.Map&&owner.Source.MapEpoch==c.Owner.Epoch&&owner.Source.WorldRevision==c.Owner.WorldRevision;\n }\n private void ReturnTrainingEquipmentToInventory()\n {\n  if(!CanReturnTrainingEquipmentToInventory(TrainingEquipmentContext))return;\n  // Preserve existing Cancel semantics, then explicit OpenInventory performs a fresh read.\n  CloseTrainingEquipment();OpenInventory();\n }\n private void CloseTrainingEquipment(bool notify=true)\n {\n  trainingEquipmentNpcGeneration=null;var request=trainingEquipment.Close(TrainingEquipmentContext,notify);trainingEquipmentView?.Retire();if(request is not null)SendTrainingEquipment(request);\n }",
+          "normalized_excerpt_sha256": "9b80893713df34f23c9bb0f5ab18a6700e0e8e69809b74ffd57c0b444c653c3d"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/xinWuLin",
+      "ref": "68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c",
+      "path": "client/Business/New_ConfiguredWorldMain.Inventory.cs",
+      "bytes": 9019,
+      "sha256": "3facf2428081065c4a696b7ceef1ab7188e9b2f22075e1ad43eeb5fecb977ed2",
+      "git_blob_sha1": "f788c1e1c0f2129f9ae8739426e904c7b106b394",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c/client/Business/New_ConfiguredWorldMain.Inventory.cs",
+      "excerpts": [
+        {
+          "first_line": 77,
+          "last_line": 82,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c/client/Business/New_ConfiguredWorldMain.Inventory.cs#L77-L82",
+          "text": " private void OpenInventory()\n {\n  if(!SourceHudVisible||InventoryOwner is not{} owner)return;\n  CancelClickAttack();CancelNpcApproach();ClearBasicAttackSelection();queuedMove=null;pendingPortal=null;\n  // An accepted server movement may finish: a read is not a stop/commit command.\n  CloseNpc();worldMap.Close();EnsureInventoryView();inventoryWindowGeneration=checked(inventoryWindowGeneration+1);inventoryState.Activate(owner,NewConfiguredInventoryRead.Mode);inventoryView!.Open();_ =RefreshInventoryRequest();",
+          "normalized_excerpt_sha256": "49f579a287eb297d001e5d48215317de20de02f8a53762eecdd257585bda0db0"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/xinWuLin",
+      "ref": "68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c",
+      "path": "client/UI/NewConfiguredSourceInventoryView.cs",
+      "bytes": 14951,
+      "sha256": "e3b1bd33a681a91b3ef92735922f925ae74e024cf09b6991a4b8fbaa237db92e",
+      "git_blob_sha1": "92ce7d50f02e00ca6561895581cf7a5a2ef57409",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c/client/UI/NewConfiguredSourceInventoryView.cs",
+      "excerpts": [
+        {
+          "first_line": 94,
+          "last_line": 101,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c/client/UI/NewConfiguredSourceInventoryView.cs#L94-L101",
+          "text": "  first.Pressed+=()=>{if(!IsVisibleInTree()||!source.IsVisibleInTree()||state.Display(current()) is null)return;page=0;Render();};\n  last.Pressed+=()=>{if(!IsVisibleInTree()||!source.IsVisibleInTree()||state.Display(current()) is not{} snapshot)return;page=Math.Max(0,(InventoryDisplayEntries(snapshot).Length-1)/PageSize);Render();};\n  // Retired/hidden bag callbacks cannot reopen the view or move its page.\n  previous.Pressed+=()=>{if(!IsVisibleInTree()||!source.IsVisibleInTree()||state.Display(current()) is null)return;if(page>0)page--;Render();};\n  next.Pressed+=()=>{if(!IsVisibleInTree()||!source.IsVisibleInTree()||state.Display(current()) is null)return;page++;Render();};\n  refresh.Pressed+=()=>{if(!IsVisibleInTree()||!source.IsVisibleInTree())return;try{if(!state.Observe(current())||state.Loading)return;request();}finally{Render();}};\n }\n public void Open(){trainingEntryNotice=false;ResetInventoryFilter();page=0;Render();}",
+          "normalized_excerpt_sha256": "0fffd0272ec78c6be9b207acadab40dac8ef347f51fba9304025916bf9e18a87"
+        },
+        {
+          "first_line": 112,
+          "last_line": 117,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c/client/UI/NewConfiguredSourceInventoryView.cs#L112-L117",
+          "text": "  string progress=state.Status switch{\"Loading\"=>state.ExpectedPages is{} expected?$\"同步中（已收到 {state.ReceivedPages}/{expected} 个分片；完整分页验证前不确认库存）\":\"同步中（等待分片；完整分页验证前不确认库存）\",\"Rejected\"=>\"同步被拒绝\",\"TimedOut\"=>\"同步超时\",\"AwaitingWorld\"=>\"等待当前世界状态确认\",_=>\"\"};\n  if(snapshot is null){ClearInventoryFilterProjection();PresentDetailRows(owner,null);ReleaseIcons();status.Text=progress.Length>0?progress:\"库存未同步\";if(TrainingOutcomeBlocked)status.Text+=\"\\n\"+TrainingEntryUnknownNotice;rows.Text=\"\";rows.TooltipText=\"\";first.Disabled=true;previous.Disabled=true;next.Disabled=true;last.Disabled=true;return;}\n  var entries=InventoryDisplayEntries(snapshot);int count=entries.Length;int pages=Math.Max(1,(count+PageSize-1)/PageSize);page=Math.Clamp(page,0,pages-1);\n  var visibleRows=entries.Skip(page*PageSize).Take(PageSize).Select(e=>NewConfiguredInventoryItemProjection.FromConfirmedRow(e.RawKey,e.Quantity)).ToArray();\n  int mapped=visibleRows.Count(e=>e.HasVerifiedDirectoryEntry);\n  status.Text=(progress.Length>0?progress+\"\\n上次服务端确认：\":\"服务端已确认：\")+(snapshot.Entries.Length==0?\"背包为空\":count==0?$\"未找到匹配项（共 {snapshot.Entries.Length} 条）\":$\"{count}/{snapshot.Entries.Length} 条库存；本页源名称映射 {mapped}/{visibleRows.Length}\")+$\"\\n第 {page+1}/{pages} 页\";",
+          "normalized_excerpt_sha256": "a1ac92e658055a4b63532ab0791447b63d07965157e3d065d79c341e77ce2616"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/xinWuLin",
+      "ref": "68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c",
+      "path": "tests/qa/inventory-equipment-combinations-20261111/README.md",
+      "bytes": 6319,
+      "sha256": "4304b45dbcdef50bbc0f70cb5f0c86a2ca4c847ebc156bdd6e65e5c6dba55039",
+      "git_blob_sha1": "a29d407d09c2f99cefff1d3c1b12451f9b8d0979",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c/tests/qa/inventory-equipment-combinations-20261111/README.md",
+      "excerpts": [
+        {
+          "first_line": 1,
+          "last_line": 13,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c/tests/qa/inventory-equipment-combinations-20261111/README.md#L1-L13",
+          "text": "# Inventory → equipment → readonly inventory checks\n\nTwo separately scoped suites retain the exact C# bytes previously compiled, executed and independently reviewed. There are no production changes. This repository layout and new Python recipe have only Python source/recipe checks, not a new compiler or fixture run. Relocating source paths changes PDB paths and may change PE/PDB identity; the historical binary hashes in tested-bytes.json are evidence, not expected outputs of a rebuild.\n\n| Suite | Exact input documents | Historical result | Transport boundary |\n| --- | ---: | --- | --- |\n| flow | 19 | 13 cases,202 assertions and397 Golden | Controlled write/reply TCS GameConnection substitute |\n| stream | 25 | 14 cases,147 assertions and397 Golden | Real GameConnection3partial over a controlled memory Stream |\n\nBoth historical compilers had eight CS0649 and one CS0414 fixture-field warnings, zero errors and zero information diagnostics. Their compiler, fixture and outer process exits were all0. Neither result certifies a complete Main build, Godot, Host, persisted Store or real TCP endpoint. The unresolved45 Content inputs are unchanged.\n\n## Reuse and exact source provenance\n",
+          "normalized_excerpt_sha256": "bfe66e3ed8ee8285d9e5618387220110dd62ae6ff0a2ad311b09bf0b0d612b12"
+        },
+        {
+          "first_line": 20,
+          "last_line": 28,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c/tests/qa/inventory-equipment-combinations-20261111/README.md#L20-L28",
+          "text": "## Scoped results\n\nflow combines the real reducers and exact Main inventory-refresh, equipment-send, receive, close and return methods. It covers lifecycle/identity boundaries, unknown-result locks, death correlation, close/reopen, pagination and independent read/mutation deadlines. Its transport observer and reply scheduling remain substitutes.\n\nstream additionally executes the real write admission/semaphore, FrameCodec, ReadLoop, queue timestamps and receive-generation checks. Its14 cases cover the full return flow, queued writes, partial frames and inventory pages, actual write/read IO failures, replacement reader/facade, old owner continuations, death and late commit. Case success follows the fixture's finally cleanup of held gates, actual ReadEnded tasks and Main callback scopes. Owned-stream graceful shutdown returns Unsupported; no genuine TCP Closing/FIN/clean-peer-EOF evidence is fabricated. Inventory page assembly is not the generic multipart claim dispatcher.\n\nUI/world/authentication admission, scripted server replies and owner scheduling remain doubles. No new equipment authentication is manufactured after a reader replacement. Matching readonly snapshot roots do not form an atomic cross-request transaction. A commit delivered after30 seconds means the scripted server committed within its capability lifetime and the client received it late, not that the Host accepted an expired capability. Unknown remains locked. No new production defect was found.\n\n## Portable recipe, not a runtime supervisor",
+          "normalized_excerpt_sha256": "fa70b549d9efdfae717a3affe14e171a255345d83afeb8509e828b5febe54f84"
+        },
+        {
+          "first_line": 43,
+          "last_line": 47,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c/tests/qa/inventory-equipment-combinations-20261111/README.md#L43-L47",
+          "text": "Then the runner can execute the plan's run_argv. The entry neither launches those commands nor schedules them. Both commands force runtime8.0.34 with roll-forward Disable. The finalizer rechecks all input facts, exact response text and output paths before creating a manifest.\n\nA future accepted run must have compiler/fixture exits0, fresh PE/PDB/embed identities for19 or25 sources, the exact ordered13 or14 CASE lines, one precise suite PASS with its actual positive assertion count, and the397 Golden PASS. For stream the loaded receipt must have mainHostGodotStoreOrTcpExercised=false and realGameConnectionOwnedStreamInScope=true. Warnings and cleanup/outer evidence must be retained. Nothing in this directory is runtime authorization.\n\nThe new recipe's validation uses mapped repository bytes and pure response/manifest construction against the historical evidence. It has not executed this relocated checkout's complete prepare→compile→finalize→run path. No previous PASS is relabeled as such a run.",
+          "normalized_excerpt_sha256": "f82942f33ef7ea86c7225e7aa75391179aa74b2dc08925b16a84edd2cb30f58f"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/xinWuLin",
+      "ref": "68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c",
+      "path": "tests/qa/inventory-equipment-combinations-20261111/flow/Program.cs",
+      "bytes": 12755,
+      "sha256": "5e2da9b0551ac3036f37e4af65375182bf62af98abf8c6f7edf4432d8c68f404",
+      "git_blob_sha1": "7f78bc345f6c79f1ab5139badd2570bbe791dc78",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c/tests/qa/inventory-equipment-combinations-20261111/flow/Program.cs",
+      "excerpts": [
+        {
+          "first_line": 108,
+          "last_line": 114,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c/tests/qa/inventory-equipment-combinations-20261111/flow/Program.cs#L108-L114",
+          "text": "  Case(\"multipart_bag_only_starts_equipment_read_after_completion\",()=>{\n   var c=new NewConfiguredWorldMain();c.OpenBag();var bag=Last(c);bag.WriteSuccessfully();\n   var rows=Enumerable.Range(0,64).Select(i=>new NewInventoryReadRow(\"synthetic-\"+i.ToString(\"D3\"),1)).Append(new(NewTrainingEquipmentProtocol.RawKey,1)).OrderBy(r=>r.RawKey,StringComparer.Ordinal).ToImmutableArray();\n   var replies=c.BagReplies(bag.Bag!,rows:rows);A(replies.Length==2,\"two valid protocol pages\");c.ReplyBagPage(bag,replies[0],false);c.BagView.BagCallback()();\n   A(c.Bag.Loading&&c.GearRequests.Count==0&&!c.Gear.IsOpen,\"partial rows cannot open equipment\");c.ReplyBagPage(bag,replies[1],true);Drain(c);\n   A(c.Bag.Status==\"Confirmed\"&&c.GearRequests.Count==1&&c.Gear.Pending,\"complete snapshot starts exactly one background read\");\n  });",
+          "normalized_excerpt_sha256": "d38a0cebb88f13b383160facffac3b56cde841dd316d4be7e9826ef180fb25e6"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/xinWuLin",
+      "ref": "68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c",
+      "path": "tests/qa/inventory-equipment-combinations-20261111/stream/Program.cs",
+      "bytes": 13291,
+      "sha256": "3aaeeb779413dd2b8db6ce68389533dbbff73068f7f6a8853c6313ce703abb5d",
+      "git_blob_sha1": "b03b7399ef4fb77911ee87051648266931570d02",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c/tests/qa/inventory-equipment-combinations-20261111/stream/Program.cs",
+      "excerpts": [
+        {
+          "first_line": 76,
+          "last_line": 85,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c/tests/qa/inventory-equipment-combinations-20261111/stream/Program.cs#L76-L85",
+          "text": "  Case(\"partial_frame_and_inventory_pages_require_complete_read\",()=>{\n   var c=New();c.OpenBag();var bag=Last(c);\n   var rows=Enumerable.Range(0,64).Select(i=>new NewInventoryReadRow(\"synthetic-\"+i.ToString(\"D3\"),1)).Append(new(NewTrainingEquipmentProtocol.RawKey,1)).OrderBy(r=>r.RawKey,StringComparer.Ordinal).ToImmutableArray();\n   var pages=c.BagReplies(bag.Bag!,rows:rows);A(pages.Length==2,\"actual inventory codec emits two pages\");\n   var frame=bag.ReplyFrame(new(NewConfiguredInventoryRead.Reply,NewConfiguredInventoryRead.EncodeReply(pages[0])));int readCalls=c.Stream.ReadCalls;\n   c.Stream.Feed(frame.AsSpan(0,2));pump.DrainUntil(()=>c.Stream.ReadCalls>=readCalls+2);\n   A(c.Transport.Incoming.IsEmpty&&c.Bag.ReceivedPages==0,\"partial header cannot mint packet or page\");\n   c.Stream.Feed(frame.AsSpan(2));Receive(c);A(c.Bag.Loading&&c.Bag.ReceivedPages==1&&c.GearRequests.Count==0,\"first page is not full snapshot\");\n   c.BagView.BagCallback()();A(!c.Gear.IsOpen,\"partial inventory blocks entry\");c.ReplyBagPage(bag,pages[1],true);Receive(c);\n   A(c.Bag.Status==\"Confirmed\"&&c.GearRequests.Count==1,\"actual completed pages issue one background read\");",
+          "normalized_excerpt_sha256": "ed4753f40345dde378c89109617855f62c4ba710d4f9746a2625df5423041886"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/xinWuLin",
+      "ref": "68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c",
+      "path": "tests/qa/equipment-inventory-navigation-20261111/ViewExcerpts.cs",
+      "bytes": 1827,
+      "sha256": "0e4db63e1abcd308c6375ce8fd1babb935d2a1624103a814520d384b17fcfcff",
+      "git_blob_sha1": "f10ff55fa6a6ac7d8b40b0568881e926ac975cb3",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c/tests/qa/equipment-inventory-navigation-20261111/ViewExcerpts.cs",
+      "excerpts": []
+    },
+    {
+      "repo": "balbalbal-tech/xinWuLin",
+      "ref": "68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c",
+      "path": "docs/feature-gaps/default-equipment-authority-review-20261110/README.md",
+      "bytes": 2302,
+      "sha256": "90189638607108d85a4179ec08bd4ef19806c753b0594a3a9155734a737bed98",
+      "git_blob_sha1": "289c814a1381441c4793f716d4e88b6dfa90bd31",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c/docs/feature-gaps/default-equipment-authority-review-20261110/README.md",
+      "excerpts": []
+    },
+    {
+      "repo": "balbalbal-tech/xinWuLin",
+      "ref": "68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c",
+      "path": "tests/TrainingEquipmentReceiptFeedback/README.md",
+      "bytes": 1661,
+      "sha256": "a0e124e645cfe737aa7ba6d00f7b9571d2e8ec4992d0d04ae979a60a22bdb88b",
+      "git_blob_sha1": "8c5fda7327e235865a7b45a45109a7063a1cb3d5",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/68fe13bdd9b0305edf6c7e7c8c1bfd6dc2b3324c/tests/TrainingEquipmentReceiptFeedback/README.md",
+      "excerpts": []
+    }
+  ],
+  "findings": [
+    {
+      "claim": "The ordinary equipment tooltip calls EquipItem/DeEquipItem and then PopForm without awaiting a server outcome; the local InvErrorOK return is not a durable receipt.",
+      "sources": [
+        "EquipTip_Single.cs",
+        "ItemStorage.cs",
+        "GameSession.cs"
+      ]
+    },
+    {
+      "claim": "99/101 handlers dispatch general inventory refresh events without parsing an item transition or action-specific success receipt.101 also dispatches SpellInfoRefresh. Actual create/remove/update messages have separate handlers.",
+      "sources": [
+        "GameSessionHandler.cs",
+        "MainBagForm.cs"
+      ]
+    },
+    {
+      "claim": "The global error handler uses an error code, ERROR_TEXT lookup and optional packet-format arguments. A direct association with a particular failed98/100 request and its exact localized text was not established here.",
+      "sources": [
+        "GameSessionHandler.cs",
+        "GameSession.cs"
+      ]
+    },
+    {
+      "claim": "NEW default14 success requires the matching Confirm result, root increment, new receipt and conserved item transition; Unknown remains write-locked even after a late valid receipt.",
+      "sources": [
+        "client/Business/NewTrainingEquipmentClientState.cs"
+      ]
+    },
+    {
+      "claim": "NEW explicit return is separately gated and closes equipment before activating a fresh readonly inventory request. View.Open resets the local filter/page; this is not a recovered original pop-stack page policy.",
+      "sources": [
+        "client/Business/New_ConfiguredWorldMain.TrainingEquipment.cs",
+        "client/Business/New_ConfiguredWorldMain.Inventory.cs",
+        "client/UI/NewConfiguredSourceInventoryView.cs"
+      ]
+    },
+    {
+      "claim": "Historical combination tests cover scoped reducers/callbacks/controlled transport and protocol page assembly. They are not a real Main feedback/display-page run; the newly published wrapper has not completed prepare-to-run end-to-end.",
+      "sources": [
+        "tests/qa/inventory-equipment-combinations-20261111/README.md",
+        "tests/qa/inventory-equipment-combinations-20261111/flow/Program.cs",
+        "tests/qa/inventory-equipment-combinations-20261111/stream/Program.cs"
+      ]
+    }
+  ],
+  "unknowns": [
+    "Original98/100 server processing, durability, error/response/item-update ordering and exact failure correlation are not proved by these client handlers.",
+    "The exact original ERROR_TEXT resource rows, language selection and formatted failure strings are not pinned in this pass.",
+    "Original PopForm stack lifecycle and exact ordinary-bag page restoration are not established. The separate RoleBagWithPage widget was not treated as proof for this equipment path.",
+    "No new Main, Godot, Host, Store, TCP, SDK, Lua or original-client execution was performed."
+  ],
+  "nonduplication": [
+    "Existing default-equipment-authority-review covers item ownership, attribute updates and appearance; this slice adds actual tooltip close ordering plus99/101/error feedback separation.",
+    "Existing TrainingEquipmentReceiptFeedback66 and TrainingInventoryReturn evidence are reused, not rerun or added to new counts.",
+    "Existing FEATURE-GAPS split97 and arrange93/107 event distinctions remain unchanged; no new inventory transaction is proposed."
+  ],
+  "safe_next_step": "Observe action confirmation, deliberate return and independent inventory read outcome in one genuine current-owner Main flow. Preserve Unknown and admission gates. Do not replace action receipts with UI-close/events or infer rollback from a subsequent readonly failure."
+}
