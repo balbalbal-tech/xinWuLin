@@ -13,11 +13,15 @@ public partial class NewConfiguredWorldMain
  private bool trainingEquipmentUnknownNotified;
  private bool TrainingEquipmentOpen=>trainingEquipment.IsOpen;
  private string? RequestedTrainingEquipmentMode=>options is{OrdinaryLobbyEnabled:true,ManualLevelEnabled:true,All31CombatEnabled:true,FieldAiEnabled:false}?NewTrainingEquipmentProtocol.Mode:null;
- private NewTrainingEquipmentClientContext? TrainingEquipmentContext
+ // Death blocks actions, not correlation with an already issued request.
+ // This reply owner is never used to issue a new write or expose inventory.
+ private NewTrainingEquipmentClientContext? TrainingEquipmentContext=>
+  !ordinaryLife.CanAct?null:TrainingEquipmentReplyContext;
+ private NewTrainingEquipmentClientContext? TrainingEquipmentReplyContext
  {
   get
   {
-   if(!trainingEquipmentNegotiated||exiting||!connection.Connected||!ready||!combatJoined||travelSent||mountedEpoch!=position?.MapEpoch||position is not{} p||!OrdinaryLifeWorldCurrent||!ordinaryLife.WorldAdmitted||!ordinaryLife.CanAct||ordinaryLife.State is not{} life||!LobbyCurrent||lobbyWire?.EnteredWorld!=true||lobbyAdmittedCharacter is not{} character||character.CharacterId!=ordinaryLifeCharacter||life.Scope.CharacterId!=character.CharacterId||life.Scope.ConnectionGeneration!=guideServerGeneration||guideServerGeneration<=0)return null;
+   if(!trainingEquipmentNegotiated||exiting||!connection.Connected||!ready||!combatJoined||travelSent||mountedEpoch!=position?.MapEpoch||position is not{} p||!OrdinaryLifeWorldCurrent||!ordinaryLife.WorldAdmitted||ordinaryLife.State is not{} life||!LobbyCurrent||lobbyWire?.EnteredWorld!=true||lobbyAdmittedCharacter is not{} character||character.CharacterId!=ordinaryLifeCharacter||life.Scope.CharacterId!=character.CharacterId||life.Scope.ConnectionGeneration!=guideServerGeneration||guideServerGeneration<=0)return null;
    var lease=connection.CaptureReceiveLease();if(!lease.CanDrain)return null;
    return new(connection,generation,lease.Generation,new(character.CharacterId,guideServerGeneration,p.ClientMapId,p.MapEpoch,p.Revision,life.LifeSequence));
   }
@@ -117,7 +121,7 @@ public partial class NewConfiguredWorldMain
   if(packet.Opcode!=NewTrainingEquipmentProtocol.Reply){ReceiveInventoryOrOther(captured,packet);return;}
   if(!trainingEquipmentNegotiated)throw new InvalidDataException("training_equipment_reply_not_negotiated");
   if(!ReferenceEquals(captured.Transport,connection)||captured.LocalGeneration!=generation||!connection.IsReceiveGeneration(captured.ReceiveGeneration))return;
-  var reply=NewTrainingEquipmentProtocol.DecodeReply(packet.Payload);trainingEquipment.Receive(reply,TrainingEquipmentContext);RefreshTrainingEquipment();
+  var reply=NewTrainingEquipmentProtocol.DecodeReply(packet.Payload);trainingEquipment.Receive(reply,TrainingEquipmentReplyContext);RefreshTrainingEquipment();
   if(reply.Accepted&&reply.Code=="committed")manualLevel.RequestRefresh();
  }
 }

@@ -466,7 +466,12 @@ public static partial class NewConfiguredWorldHost
                             (packet.Opcode==NewDefault1267Protocol.Request||
                              equipment is not null&&packet.Opcode==NewTrainingEquipmentProtocol.Request||
                              manual is not null&&packet.Opcode==NewConfiguredManualLevelProtocol.Action);
-                        if(ordinaryDead&&!ordinaryReadOnly&&!default1267CorrelatedReply&&packet.Opcode is not(NewConfiguredOrdinaryPlayerLifeProtocol.Read or NewConfiguredOrdinaryPlayerLifeProtocol.Revive))throw new InvalidOperationException("ordinary_player_dead_actions_disabled");
+                        // Default14 training has no default1267 session, but still needs
+                        // the existing handlers to correlate a certain death rejection.
+                        bool training14CorrelatedReply=default1267 is null&&equipmentNegotiated&&
+                            (equipment is not null&&packet.Opcode==NewTrainingEquipmentProtocol.Request||
+                             manual is not null&&packet.Opcode==NewConfiguredManualLevelProtocol.Action);
+                        if(ordinaryDead&&!ordinaryReadOnly&&!default1267CorrelatedReply&&!training14CorrelatedReply&&packet.Opcode is not(NewConfiguredOrdinaryPlayerLifeProtocol.Read or NewConfiguredOrdinaryPlayerLifeProtocol.Revive))throw new InvalidOperationException("ordinary_player_dead_actions_disabled");
                         if(packet.Opcode==NewDefault1267Protocol.Request)
                         {
                             if(default1267 is null)throw new InvalidOperationException("default1267_not_negotiated");
@@ -640,7 +645,7 @@ public static partial class NewConfiguredWorldHost
                             var request=Read<NewManualLevelRequest>(packet);NewManualLevelReply result;
                             lock(hostGate){bool contact=request.Operation is NewManualLevelOperation.Open or NewManualLevelOperation.Confirm;
                                 // Wrong-scope requests cannot stop movement or commit a new pose.
-                                if(contact&&(default1267 is null||ordinaryLife?.IsAlive==true)&&NewConfiguredManualLevelProtocol.Shape(request)&&request.MapId==current.ClientMapId&&request.MapEpoch==current.MapEpoch&&request.WorldRevision==current.Revision){ClearPath();npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();normalGeneric?.Invalidate();default1267?.Invalidate();save.Commit(current);}
+                                if(contact&&(default1267 is null||ordinaryLife?.IsAlive==true)&&ordinaryLife?.IsAlive!=false&&NewConfiguredManualLevelProtocol.Shape(request)&&request.MapId==current.ClientMapId&&request.MapEpoch==current.MapEpoch&&request.WorldRevision==current.Revision){ClearPath();npc?.Invalidate();quest?.Invalidate();killQuest?.Invalidate();guide?.Invalidate();generic?.Invalidate();family?.Invalidate();talkKill?.Invalidate();normalGeneric?.Invalidate();default1267?.Invalidate();save.Commit(current);}
                                 result=manual.Handle(request);if(composite is not null&&result.Prompt is{} prompt)result=result with{Prompt=prompt with{Notice=NewConfiguredKillTaskTransport.ManualLevelNotice}};
                             }
                             await FrameCodec.WriteJsonAsync(stream,request.Operation==NewManualLevelOperation.Read?NewConfiguredManualLevelProtocol.State:NewConfiguredManualLevelProtocol.Reply,result,stop);
