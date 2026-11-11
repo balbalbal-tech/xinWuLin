@@ -1,0 +1,3040 @@
+{
+  "scope": "Original player skill42 learning/table/Lua/effect graph versus existing NEW L1 three-impact adaptation; static only",
+  "current_commit": "031072598611092e3f40d5339e8a6569fe071e36",
+  "original_gs_commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "raw_table_header_base64": "SUQJTmFtZQlNYXhMZXZlbAlGYWN0aW9uCVJvdXRlCVNlcmllcwlFeHRyYVNlcmllcwlUeXBlCVN0eWxlMQlTdHlsZTIJRGFtYWdlVHlwZQlUYXJnZXRUeXBlCVdlYXBvbkxpbWl0CUhvcnNlTGltaXQJTW92ZVR5cGUJQ2FzdEluQ2l0eQlDYXN0SW5MZWZ0S2V5CVVzZUFSCVJldHJ1c2l2ZQlGb3JtZXJTa2lsbElECUZvbGxvd2luZ1NraWxsSUQJRm9sbG93aW5nU2tpbGxCdXJzdE1vZGUJRm9sbG93aW5nU2tpbGxUYXJnZXRUeXBlCU5leHRTa2lsbElECU5leHRTa2lsbFdhaXRUaW1lCU1pc3NsZUlECU1pc3NsZVdhaXRUaW1lCVN1YlNraWxsMUlECVN1YlNraWxsMklECVBvaXNvbkZsYWcJUG9pc29uU2VyaWVzCU1pc3NsZXNGb3JtCU1pc3NsZVJlZmVyZW5jZUZyYW1lCU1pc3NsZUdlbmVyYXRlT3JkZXIJTWlzc2xlUmVsYXRpdmVQb3NUeXBlCU1pc3NsZUdlbmVyYXRlRGF0YQlNaXNzbGVDbGllbnRPbmx5CU1pc3NsZVN0b3BXaGVuTW92ZQlWYWxpZE9iamVjdAlVc2VSYW5nZQlFZmZlY3RSYWRpdXMJQnVyc3RUaW1lCUJ1cnN0U3BlZWQJQW5reWxvc2VUaW1lCUFua3lsb3NlU3BlZWQJTWlzc2xlTnVtCUx2bFNldFNjcmlwdAlMZXZlbFVwU2NyaXB0CURlZmF1bHRBdHRyaWIxCURlZmF1bHRWYWx1ZTEJRGVmYXVsdEF0dHJpYjIJRGVmYXVsdFZhbHVlMglEZWZhdWx0QXR0cmliMwlEZWZhdWx0VmFsdWUzCURlZmF1bHRBdHRyaWI0CURlZmF1bHRWYWx1ZTQJUGVyc2lzdFRpbWVFbmhhbmNlQ29lZmZpY2llbnQJUGVyc2lzdFRpbWVVcHBlckxpbWl0U2VjCVNwZWNpYWxTdGF0ZUxpbWl0CQk=",
+  "column_index_base": 0,
+  "rows": [
+    {
+      "id": 42,
+      "physical_line": 42,
+      "raw_row_base64": "NDIJzt7TsL3FCTkJMQk0CTcJCTEJNgkyCTEJMgkxCTEJCTAJMAkxCTEJMzg5NTEJCQkJMTg4CTEyCTU1CTUJCQkJCTEJMQkyCQkxCQkJNDU2CTk2CTEJMTgJMTAwCQkJCVxzY3JpcHRcc2tpbGxcydnB1s7kya5czt7TsL3FLmx1YQkJY29zdF9nYXNfcG9pbnQJMwlza2lsbF9jYXN0X2VmZmVjdF90aW1lCTIJc2tpbGxfaW50ZXJydXB0X3JhdGUJLTU1CQkJCQkJCQ==",
+      "raw_row_sha256": "1d464ae4697e7515e56257f51b812bb49dbc8edc55093ff29041aecbeac0a328",
+      "columns": [
+        {
+          "column": 0,
+          "name": "ID",
+          "value": "42"
+        },
+        {
+          "column": 1,
+          "name": "Name",
+          "value": "无影脚"
+        },
+        {
+          "column": 2,
+          "name": "MaxLevel",
+          "value": "9"
+        },
+        {
+          "column": 3,
+          "name": "Faction",
+          "value": "1"
+        },
+        {
+          "column": 4,
+          "name": "Route",
+          "value": "4"
+        },
+        {
+          "column": 5,
+          "name": "Series",
+          "value": "7"
+        },
+        {
+          "column": 6,
+          "name": "ExtraSeries",
+          "value": ""
+        },
+        {
+          "column": 7,
+          "name": "Type",
+          "value": "1"
+        },
+        {
+          "column": 8,
+          "name": "Style1",
+          "value": "6"
+        },
+        {
+          "column": 9,
+          "name": "Style2",
+          "value": "2"
+        },
+        {
+          "column": 10,
+          "name": "DamageType",
+          "value": "1"
+        },
+        {
+          "column": 11,
+          "name": "TargetType",
+          "value": "2"
+        },
+        {
+          "column": 12,
+          "name": "WeaponLimit",
+          "value": "1"
+        },
+        {
+          "column": 13,
+          "name": "HorseLimit",
+          "value": "1"
+        },
+        {
+          "column": 14,
+          "name": "MoveType",
+          "value": ""
+        },
+        {
+          "column": 15,
+          "name": "CastInCity",
+          "value": "0"
+        },
+        {
+          "column": 16,
+          "name": "CastInLeftKey",
+          "value": "0"
+        },
+        {
+          "column": 17,
+          "name": "UseAR",
+          "value": "1"
+        },
+        {
+          "column": 18,
+          "name": "Retrusive",
+          "value": "1"
+        },
+        {
+          "column": 19,
+          "name": "FormerSkillID",
+          "value": "38951"
+        },
+        {
+          "column": 20,
+          "name": "FollowingSkillID",
+          "value": ""
+        },
+        {
+          "column": 21,
+          "name": "FollowingSkillBurstMode",
+          "value": ""
+        },
+        {
+          "column": 22,
+          "name": "FollowingSkillTargetType",
+          "value": ""
+        },
+        {
+          "column": 23,
+          "name": "NextSkillID",
+          "value": "188"
+        },
+        {
+          "column": 24,
+          "name": "NextSkillWaitTime",
+          "value": "12"
+        },
+        {
+          "column": 25,
+          "name": "MissleID",
+          "value": "55"
+        },
+        {
+          "column": 26,
+          "name": "MissleWaitTime",
+          "value": "5"
+        },
+        {
+          "column": 27,
+          "name": "SubSkill1ID",
+          "value": ""
+        },
+        {
+          "column": 28,
+          "name": "SubSkill2ID",
+          "value": ""
+        },
+        {
+          "column": 29,
+          "name": "PoisonFlag",
+          "value": ""
+        },
+        {
+          "column": 30,
+          "name": "PoisonSeries",
+          "value": ""
+        },
+        {
+          "column": 31,
+          "name": "MisslesForm",
+          "value": "1"
+        },
+        {
+          "column": 32,
+          "name": "MissleReferenceFrame",
+          "value": "1"
+        },
+        {
+          "column": 33,
+          "name": "MissleGenerateOrder",
+          "value": "2"
+        },
+        {
+          "column": 34,
+          "name": "MissleRelativePosType",
+          "value": ""
+        },
+        {
+          "column": 35,
+          "name": "MissleGenerateData",
+          "value": "1"
+        },
+        {
+          "column": 36,
+          "name": "MissleClientOnly",
+          "value": ""
+        },
+        {
+          "column": 37,
+          "name": "MissleStopWhenMove",
+          "value": ""
+        },
+        {
+          "column": 38,
+          "name": "ValidObject",
+          "value": "456"
+        },
+        {
+          "column": 39,
+          "name": "UseRange",
+          "value": "96"
+        },
+        {
+          "column": 40,
+          "name": "EffectRadius",
+          "value": "1"
+        },
+        {
+          "column": 41,
+          "name": "BurstTime",
+          "value": "18"
+        },
+        {
+          "column": 42,
+          "name": "BurstSpeed",
+          "value": "100"
+        },
+        {
+          "column": 43,
+          "name": "AnkyloseTime",
+          "value": ""
+        },
+        {
+          "column": 44,
+          "name": "AnkyloseSpeed",
+          "value": ""
+        },
+        {
+          "column": 45,
+          "name": "MissleNum",
+          "value": ""
+        },
+        {
+          "column": 46,
+          "name": "LvlSetScript",
+          "value": "\\script\\skill\\少林武僧\\无影脚.lua"
+        },
+        {
+          "column": 47,
+          "name": "LevelUpScript",
+          "value": ""
+        },
+        {
+          "column": 48,
+          "name": "DefaultAttrib1",
+          "value": "cost_gas_point"
+        },
+        {
+          "column": 49,
+          "name": "DefaultValue1",
+          "value": "3"
+        },
+        {
+          "column": 50,
+          "name": "DefaultAttrib2",
+          "value": "skill_cast_effect_time"
+        },
+        {
+          "column": 51,
+          "name": "DefaultValue2",
+          "value": "2"
+        },
+        {
+          "column": 52,
+          "name": "DefaultAttrib3",
+          "value": "skill_interrupt_rate"
+        },
+        {
+          "column": 53,
+          "name": "DefaultValue3",
+          "value": "-55"
+        },
+        {
+          "column": 54,
+          "name": "DefaultAttrib4",
+          "value": ""
+        },
+        {
+          "column": 55,
+          "name": "DefaultValue4",
+          "value": ""
+        },
+        {
+          "column": 56,
+          "name": "PersistTimeEnhanceCoefficient",
+          "value": ""
+        },
+        {
+          "column": 57,
+          "name": "PersistTimeUpperLimitSec",
+          "value": ""
+        },
+        {
+          "column": 58,
+          "name": "SpecialStateLimit",
+          "value": ""
+        },
+        {
+          "column": 59,
+          "name": "",
+          "value": ""
+        },
+        {
+          "column": 60,
+          "name": "",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": 188,
+      "physical_line": 177,
+      "raw_row_base64": "MTg4Cc7e07C9xSjX0ykJOQkxCTQJNwkJMQk2CTIJMQkyCTEJMQkJMAkwCTEJMQkJCQkJMTg5CTEyCTU1CTMJCQkJCTEJMQkyCQkyCQkJNDU2CTk2CTEJCTEwMAkJCTEJXHNjcmlwdFxza2lsbFzJ2cHWzuTJrlzO3tOwvcUo19MpLmx1YQkJCQkJCQkJCQkJCQkJ",
+      "raw_row_sha256": "3bf6c4ba2e15752e20f4cd0e44eb683e80db97793685ebd214143c4218c06cfc",
+      "columns": [
+        {
+          "column": 0,
+          "name": "ID",
+          "value": "188"
+        },
+        {
+          "column": 1,
+          "name": "Name",
+          "value": "无影脚(子)"
+        },
+        {
+          "column": 2,
+          "name": "MaxLevel",
+          "value": "9"
+        },
+        {
+          "column": 3,
+          "name": "Faction",
+          "value": "1"
+        },
+        {
+          "column": 4,
+          "name": "Route",
+          "value": "4"
+        },
+        {
+          "column": 5,
+          "name": "Series",
+          "value": "7"
+        },
+        {
+          "column": 6,
+          "name": "ExtraSeries",
+          "value": ""
+        },
+        {
+          "column": 7,
+          "name": "Type",
+          "value": "1"
+        },
+        {
+          "column": 8,
+          "name": "Style1",
+          "value": "6"
+        },
+        {
+          "column": 9,
+          "name": "Style2",
+          "value": "2"
+        },
+        {
+          "column": 10,
+          "name": "DamageType",
+          "value": "1"
+        },
+        {
+          "column": 11,
+          "name": "TargetType",
+          "value": "2"
+        },
+        {
+          "column": 12,
+          "name": "WeaponLimit",
+          "value": "1"
+        },
+        {
+          "column": 13,
+          "name": "HorseLimit",
+          "value": "1"
+        },
+        {
+          "column": 14,
+          "name": "MoveType",
+          "value": ""
+        },
+        {
+          "column": 15,
+          "name": "CastInCity",
+          "value": "0"
+        },
+        {
+          "column": 16,
+          "name": "CastInLeftKey",
+          "value": "0"
+        },
+        {
+          "column": 17,
+          "name": "UseAR",
+          "value": "1"
+        },
+        {
+          "column": 18,
+          "name": "Retrusive",
+          "value": "1"
+        },
+        {
+          "column": 19,
+          "name": "FormerSkillID",
+          "value": ""
+        },
+        {
+          "column": 20,
+          "name": "FollowingSkillID",
+          "value": ""
+        },
+        {
+          "column": 21,
+          "name": "FollowingSkillBurstMode",
+          "value": ""
+        },
+        {
+          "column": 22,
+          "name": "FollowingSkillTargetType",
+          "value": ""
+        },
+        {
+          "column": 23,
+          "name": "NextSkillID",
+          "value": "189"
+        },
+        {
+          "column": 24,
+          "name": "NextSkillWaitTime",
+          "value": "12"
+        },
+        {
+          "column": 25,
+          "name": "MissleID",
+          "value": "55"
+        },
+        {
+          "column": 26,
+          "name": "MissleWaitTime",
+          "value": "3"
+        },
+        {
+          "column": 27,
+          "name": "SubSkill1ID",
+          "value": ""
+        },
+        {
+          "column": 28,
+          "name": "SubSkill2ID",
+          "value": ""
+        },
+        {
+          "column": 29,
+          "name": "PoisonFlag",
+          "value": ""
+        },
+        {
+          "column": 30,
+          "name": "PoisonSeries",
+          "value": ""
+        },
+        {
+          "column": 31,
+          "name": "MisslesForm",
+          "value": "1"
+        },
+        {
+          "column": 32,
+          "name": "MissleReferenceFrame",
+          "value": "1"
+        },
+        {
+          "column": 33,
+          "name": "MissleGenerateOrder",
+          "value": "2"
+        },
+        {
+          "column": 34,
+          "name": "MissleRelativePosType",
+          "value": ""
+        },
+        {
+          "column": 35,
+          "name": "MissleGenerateData",
+          "value": "2"
+        },
+        {
+          "column": 36,
+          "name": "MissleClientOnly",
+          "value": ""
+        },
+        {
+          "column": 37,
+          "name": "MissleStopWhenMove",
+          "value": ""
+        },
+        {
+          "column": 38,
+          "name": "ValidObject",
+          "value": "456"
+        },
+        {
+          "column": 39,
+          "name": "UseRange",
+          "value": "96"
+        },
+        {
+          "column": 40,
+          "name": "EffectRadius",
+          "value": "1"
+        },
+        {
+          "column": 41,
+          "name": "BurstTime",
+          "value": ""
+        },
+        {
+          "column": 42,
+          "name": "BurstSpeed",
+          "value": "100"
+        },
+        {
+          "column": 43,
+          "name": "AnkyloseTime",
+          "value": ""
+        },
+        {
+          "column": 44,
+          "name": "AnkyloseSpeed",
+          "value": ""
+        },
+        {
+          "column": 45,
+          "name": "MissleNum",
+          "value": "1"
+        },
+        {
+          "column": 46,
+          "name": "LvlSetScript",
+          "value": "\\script\\skill\\少林武僧\\无影脚(子).lua"
+        },
+        {
+          "column": 47,
+          "name": "LevelUpScript",
+          "value": ""
+        },
+        {
+          "column": 48,
+          "name": "DefaultAttrib1",
+          "value": ""
+        },
+        {
+          "column": 49,
+          "name": "DefaultValue1",
+          "value": ""
+        },
+        {
+          "column": 50,
+          "name": "DefaultAttrib2",
+          "value": ""
+        },
+        {
+          "column": 51,
+          "name": "DefaultValue2",
+          "value": ""
+        },
+        {
+          "column": 52,
+          "name": "DefaultAttrib3",
+          "value": ""
+        },
+        {
+          "column": 53,
+          "name": "DefaultValue3",
+          "value": ""
+        },
+        {
+          "column": 54,
+          "name": "DefaultAttrib4",
+          "value": ""
+        },
+        {
+          "column": 55,
+          "name": "DefaultValue4",
+          "value": ""
+        },
+        {
+          "column": 56,
+          "name": "PersistTimeEnhanceCoefficient",
+          "value": ""
+        },
+        {
+          "column": 57,
+          "name": "PersistTimeUpperLimitSec",
+          "value": ""
+        },
+        {
+          "column": 58,
+          "name": "SpecialStateLimit",
+          "value": ""
+        },
+        {
+          "column": 59,
+          "name": "",
+          "value": ""
+        },
+        {
+          "column": 60,
+          "name": "",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": 189,
+      "physical_line": 178,
+      "raw_row_base64": "MTg5Cc7e07C9xSjX09fTKQk5CTEJNAk3CQkxCTYJMgkxCTIJMQkxCQkwCTAJMQkxCQkJCQkJCTU1CTMJMTkwCTE5MQkJCTEJMQkyCQkJCQk0NTYJOTYJMQkJMTAwCQkJMQlcc2NyaXB0XHNraWxsXMnZwdbO5MmuXM7e07C9xSjX09fTKS5sdWEJCQkJCQkJCQkJCQkJCQ==",
+      "raw_row_sha256": "ce61f7019f49b8ba7ffbb569b359d0ea3e22c6cf4f833c920b4b8df84164fa8d",
+      "columns": [
+        {
+          "column": 0,
+          "name": "ID",
+          "value": "189"
+        },
+        {
+          "column": 1,
+          "name": "Name",
+          "value": "无影脚(子子)"
+        },
+        {
+          "column": 2,
+          "name": "MaxLevel",
+          "value": "9"
+        },
+        {
+          "column": 3,
+          "name": "Faction",
+          "value": "1"
+        },
+        {
+          "column": 4,
+          "name": "Route",
+          "value": "4"
+        },
+        {
+          "column": 5,
+          "name": "Series",
+          "value": "7"
+        },
+        {
+          "column": 6,
+          "name": "ExtraSeries",
+          "value": ""
+        },
+        {
+          "column": 7,
+          "name": "Type",
+          "value": "1"
+        },
+        {
+          "column": 8,
+          "name": "Style1",
+          "value": "6"
+        },
+        {
+          "column": 9,
+          "name": "Style2",
+          "value": "2"
+        },
+        {
+          "column": 10,
+          "name": "DamageType",
+          "value": "1"
+        },
+        {
+          "column": 11,
+          "name": "TargetType",
+          "value": "2"
+        },
+        {
+          "column": 12,
+          "name": "WeaponLimit",
+          "value": "1"
+        },
+        {
+          "column": 13,
+          "name": "HorseLimit",
+          "value": "1"
+        },
+        {
+          "column": 14,
+          "name": "MoveType",
+          "value": ""
+        },
+        {
+          "column": 15,
+          "name": "CastInCity",
+          "value": "0"
+        },
+        {
+          "column": 16,
+          "name": "CastInLeftKey",
+          "value": "0"
+        },
+        {
+          "column": 17,
+          "name": "UseAR",
+          "value": "1"
+        },
+        {
+          "column": 18,
+          "name": "Retrusive",
+          "value": "1"
+        },
+        {
+          "column": 19,
+          "name": "FormerSkillID",
+          "value": ""
+        },
+        {
+          "column": 20,
+          "name": "FollowingSkillID",
+          "value": ""
+        },
+        {
+          "column": 21,
+          "name": "FollowingSkillBurstMode",
+          "value": ""
+        },
+        {
+          "column": 22,
+          "name": "FollowingSkillTargetType",
+          "value": ""
+        },
+        {
+          "column": 23,
+          "name": "NextSkillID",
+          "value": ""
+        },
+        {
+          "column": 24,
+          "name": "NextSkillWaitTime",
+          "value": ""
+        },
+        {
+          "column": 25,
+          "name": "MissleID",
+          "value": "55"
+        },
+        {
+          "column": 26,
+          "name": "MissleWaitTime",
+          "value": "3"
+        },
+        {
+          "column": 27,
+          "name": "SubSkill1ID",
+          "value": "190"
+        },
+        {
+          "column": 28,
+          "name": "SubSkill2ID",
+          "value": "191"
+        },
+        {
+          "column": 29,
+          "name": "PoisonFlag",
+          "value": ""
+        },
+        {
+          "column": 30,
+          "name": "PoisonSeries",
+          "value": ""
+        },
+        {
+          "column": 31,
+          "name": "MisslesForm",
+          "value": "1"
+        },
+        {
+          "column": 32,
+          "name": "MissleReferenceFrame",
+          "value": "1"
+        },
+        {
+          "column": 33,
+          "name": "MissleGenerateOrder",
+          "value": "2"
+        },
+        {
+          "column": 34,
+          "name": "MissleRelativePosType",
+          "value": ""
+        },
+        {
+          "column": 35,
+          "name": "MissleGenerateData",
+          "value": ""
+        },
+        {
+          "column": 36,
+          "name": "MissleClientOnly",
+          "value": ""
+        },
+        {
+          "column": 37,
+          "name": "MissleStopWhenMove",
+          "value": ""
+        },
+        {
+          "column": 38,
+          "name": "ValidObject",
+          "value": "456"
+        },
+        {
+          "column": 39,
+          "name": "UseRange",
+          "value": "96"
+        },
+        {
+          "column": 40,
+          "name": "EffectRadius",
+          "value": "1"
+        },
+        {
+          "column": 41,
+          "name": "BurstTime",
+          "value": ""
+        },
+        {
+          "column": 42,
+          "name": "BurstSpeed",
+          "value": "100"
+        },
+        {
+          "column": 43,
+          "name": "AnkyloseTime",
+          "value": ""
+        },
+        {
+          "column": 44,
+          "name": "AnkyloseSpeed",
+          "value": ""
+        },
+        {
+          "column": 45,
+          "name": "MissleNum",
+          "value": "1"
+        },
+        {
+          "column": 46,
+          "name": "LvlSetScript",
+          "value": "\\script\\skill\\少林武僧\\无影脚(子子).lua"
+        },
+        {
+          "column": 47,
+          "name": "LevelUpScript",
+          "value": ""
+        },
+        {
+          "column": 48,
+          "name": "DefaultAttrib1",
+          "value": ""
+        },
+        {
+          "column": 49,
+          "name": "DefaultValue1",
+          "value": ""
+        },
+        {
+          "column": 50,
+          "name": "DefaultAttrib2",
+          "value": ""
+        },
+        {
+          "column": 51,
+          "name": "DefaultValue2",
+          "value": ""
+        },
+        {
+          "column": 52,
+          "name": "DefaultAttrib3",
+          "value": ""
+        },
+        {
+          "column": 53,
+          "name": "DefaultValue3",
+          "value": ""
+        },
+        {
+          "column": 54,
+          "name": "DefaultAttrib4",
+          "value": ""
+        },
+        {
+          "column": 55,
+          "name": "DefaultValue4",
+          "value": ""
+        },
+        {
+          "column": 56,
+          "name": "PersistTimeEnhanceCoefficient",
+          "value": ""
+        },
+        {
+          "column": 57,
+          "name": "PersistTimeUpperLimitSec",
+          "value": ""
+        },
+        {
+          "column": 58,
+          "name": "SpecialStateLimit",
+          "value": ""
+        },
+        {
+          "column": 59,
+          "name": "",
+          "value": ""
+        },
+        {
+          "column": 60,
+          "name": "",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": 190,
+      "physical_line": 179,
+      "raw_row_base64": "MTkwCc7e07C9xSjV0DEpCTkJMQk0CTcJCTEJNgkyCTEJMgkxCTEJCTAJMAkwCTEJCQkJCQkJNTUJMwkJCQkJMQkxCTIJCTMJCQk0NTYJOTYJMQkJMTAwCQkJMQlcc2NyaXB0XHNraWxsXMnZwdbO5MmuXM7e07C9xSjV0DEpLmx1YQkJCQkJCQkJCQkJCQkJ",
+      "raw_row_sha256": "632d951491110179b4fb6cdb93cd4375a19c28d145c9b49b3a41ec0f8a1cd0b2",
+      "columns": [
+        {
+          "column": 0,
+          "name": "ID",
+          "value": "190"
+        },
+        {
+          "column": 1,
+          "name": "Name",
+          "value": "无影脚(招1)"
+        },
+        {
+          "column": 2,
+          "name": "MaxLevel",
+          "value": "9"
+        },
+        {
+          "column": 3,
+          "name": "Faction",
+          "value": "1"
+        },
+        {
+          "column": 4,
+          "name": "Route",
+          "value": "4"
+        },
+        {
+          "column": 5,
+          "name": "Series",
+          "value": "7"
+        },
+        {
+          "column": 6,
+          "name": "ExtraSeries",
+          "value": ""
+        },
+        {
+          "column": 7,
+          "name": "Type",
+          "value": "1"
+        },
+        {
+          "column": 8,
+          "name": "Style1",
+          "value": "6"
+        },
+        {
+          "column": 9,
+          "name": "Style2",
+          "value": "2"
+        },
+        {
+          "column": 10,
+          "name": "DamageType",
+          "value": "1"
+        },
+        {
+          "column": 11,
+          "name": "TargetType",
+          "value": "2"
+        },
+        {
+          "column": 12,
+          "name": "WeaponLimit",
+          "value": "1"
+        },
+        {
+          "column": 13,
+          "name": "HorseLimit",
+          "value": "1"
+        },
+        {
+          "column": 14,
+          "name": "MoveType",
+          "value": ""
+        },
+        {
+          "column": 15,
+          "name": "CastInCity",
+          "value": "0"
+        },
+        {
+          "column": 16,
+          "name": "CastInLeftKey",
+          "value": "0"
+        },
+        {
+          "column": 17,
+          "name": "UseAR",
+          "value": "0"
+        },
+        {
+          "column": 18,
+          "name": "Retrusive",
+          "value": "1"
+        },
+        {
+          "column": 19,
+          "name": "FormerSkillID",
+          "value": ""
+        },
+        {
+          "column": 20,
+          "name": "FollowingSkillID",
+          "value": ""
+        },
+        {
+          "column": 21,
+          "name": "FollowingSkillBurstMode",
+          "value": ""
+        },
+        {
+          "column": 22,
+          "name": "FollowingSkillTargetType",
+          "value": ""
+        },
+        {
+          "column": 23,
+          "name": "NextSkillID",
+          "value": ""
+        },
+        {
+          "column": 24,
+          "name": "NextSkillWaitTime",
+          "value": ""
+        },
+        {
+          "column": 25,
+          "name": "MissleID",
+          "value": "55"
+        },
+        {
+          "column": 26,
+          "name": "MissleWaitTime",
+          "value": "3"
+        },
+        {
+          "column": 27,
+          "name": "SubSkill1ID",
+          "value": ""
+        },
+        {
+          "column": 28,
+          "name": "SubSkill2ID",
+          "value": ""
+        },
+        {
+          "column": 29,
+          "name": "PoisonFlag",
+          "value": ""
+        },
+        {
+          "column": 30,
+          "name": "PoisonSeries",
+          "value": ""
+        },
+        {
+          "column": 31,
+          "name": "MisslesForm",
+          "value": "1"
+        },
+        {
+          "column": 32,
+          "name": "MissleReferenceFrame",
+          "value": "1"
+        },
+        {
+          "column": 33,
+          "name": "MissleGenerateOrder",
+          "value": "2"
+        },
+        {
+          "column": 34,
+          "name": "MissleRelativePosType",
+          "value": ""
+        },
+        {
+          "column": 35,
+          "name": "MissleGenerateData",
+          "value": "3"
+        },
+        {
+          "column": 36,
+          "name": "MissleClientOnly",
+          "value": ""
+        },
+        {
+          "column": 37,
+          "name": "MissleStopWhenMove",
+          "value": ""
+        },
+        {
+          "column": 38,
+          "name": "ValidObject",
+          "value": "456"
+        },
+        {
+          "column": 39,
+          "name": "UseRange",
+          "value": "96"
+        },
+        {
+          "column": 40,
+          "name": "EffectRadius",
+          "value": "1"
+        },
+        {
+          "column": 41,
+          "name": "BurstTime",
+          "value": ""
+        },
+        {
+          "column": 42,
+          "name": "BurstSpeed",
+          "value": "100"
+        },
+        {
+          "column": 43,
+          "name": "AnkyloseTime",
+          "value": ""
+        },
+        {
+          "column": 44,
+          "name": "AnkyloseSpeed",
+          "value": ""
+        },
+        {
+          "column": 45,
+          "name": "MissleNum",
+          "value": "1"
+        },
+        {
+          "column": 46,
+          "name": "LvlSetScript",
+          "value": "\\script\\skill\\少林武僧\\无影脚(招1).lua"
+        },
+        {
+          "column": 47,
+          "name": "LevelUpScript",
+          "value": ""
+        },
+        {
+          "column": 48,
+          "name": "DefaultAttrib1",
+          "value": ""
+        },
+        {
+          "column": 49,
+          "name": "DefaultValue1",
+          "value": ""
+        },
+        {
+          "column": 50,
+          "name": "DefaultAttrib2",
+          "value": ""
+        },
+        {
+          "column": 51,
+          "name": "DefaultValue2",
+          "value": ""
+        },
+        {
+          "column": 52,
+          "name": "DefaultAttrib3",
+          "value": ""
+        },
+        {
+          "column": 53,
+          "name": "DefaultValue3",
+          "value": ""
+        },
+        {
+          "column": 54,
+          "name": "DefaultAttrib4",
+          "value": ""
+        },
+        {
+          "column": 55,
+          "name": "DefaultValue4",
+          "value": ""
+        },
+        {
+          "column": 56,
+          "name": "PersistTimeEnhanceCoefficient",
+          "value": ""
+        },
+        {
+          "column": 57,
+          "name": "PersistTimeUpperLimitSec",
+          "value": ""
+        },
+        {
+          "column": 58,
+          "name": "SpecialStateLimit",
+          "value": ""
+        },
+        {
+          "column": 59,
+          "name": "",
+          "value": ""
+        },
+        {
+          "column": 60,
+          "name": "",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": 191,
+      "physical_line": 180,
+      "raw_row_base64": "MTkxCc7e07C9xSjV0DIpCTkJMQk0CTcJCTEJNgkyCTEJMgkxCTEJCTAJMAkwCTEJCQkJCQkJNTUJMwkJCQkJMQkxCTIJCTMJCQk0NTYJOTYJMQkJMTAwCQkJMQlcc2NyaXB0XHNraWxsXMnZwdbO5MmuXM7e07C9xSjV0DIpLmx1YQkJCQkJCQkJCQkJCQkJ",
+      "raw_row_sha256": "f71bcb0ec4ea38682e853b24316c3dca6af3edc824dfc9398acbef2a2d67d4a6",
+      "columns": [
+        {
+          "column": 0,
+          "name": "ID",
+          "value": "191"
+        },
+        {
+          "column": 1,
+          "name": "Name",
+          "value": "无影脚(招2)"
+        },
+        {
+          "column": 2,
+          "name": "MaxLevel",
+          "value": "9"
+        },
+        {
+          "column": 3,
+          "name": "Faction",
+          "value": "1"
+        },
+        {
+          "column": 4,
+          "name": "Route",
+          "value": "4"
+        },
+        {
+          "column": 5,
+          "name": "Series",
+          "value": "7"
+        },
+        {
+          "column": 6,
+          "name": "ExtraSeries",
+          "value": ""
+        },
+        {
+          "column": 7,
+          "name": "Type",
+          "value": "1"
+        },
+        {
+          "column": 8,
+          "name": "Style1",
+          "value": "6"
+        },
+        {
+          "column": 9,
+          "name": "Style2",
+          "value": "2"
+        },
+        {
+          "column": 10,
+          "name": "DamageType",
+          "value": "1"
+        },
+        {
+          "column": 11,
+          "name": "TargetType",
+          "value": "2"
+        },
+        {
+          "column": 12,
+          "name": "WeaponLimit",
+          "value": "1"
+        },
+        {
+          "column": 13,
+          "name": "HorseLimit",
+          "value": "1"
+        },
+        {
+          "column": 14,
+          "name": "MoveType",
+          "value": ""
+        },
+        {
+          "column": 15,
+          "name": "CastInCity",
+          "value": "0"
+        },
+        {
+          "column": 16,
+          "name": "CastInLeftKey",
+          "value": "0"
+        },
+        {
+          "column": 17,
+          "name": "UseAR",
+          "value": "0"
+        },
+        {
+          "column": 18,
+          "name": "Retrusive",
+          "value": "1"
+        },
+        {
+          "column": 19,
+          "name": "FormerSkillID",
+          "value": ""
+        },
+        {
+          "column": 20,
+          "name": "FollowingSkillID",
+          "value": ""
+        },
+        {
+          "column": 21,
+          "name": "FollowingSkillBurstMode",
+          "value": ""
+        },
+        {
+          "column": 22,
+          "name": "FollowingSkillTargetType",
+          "value": ""
+        },
+        {
+          "column": 23,
+          "name": "NextSkillID",
+          "value": ""
+        },
+        {
+          "column": 24,
+          "name": "NextSkillWaitTime",
+          "value": ""
+        },
+        {
+          "column": 25,
+          "name": "MissleID",
+          "value": "55"
+        },
+        {
+          "column": 26,
+          "name": "MissleWaitTime",
+          "value": "3"
+        },
+        {
+          "column": 27,
+          "name": "SubSkill1ID",
+          "value": ""
+        },
+        {
+          "column": 28,
+          "name": "SubSkill2ID",
+          "value": ""
+        },
+        {
+          "column": 29,
+          "name": "PoisonFlag",
+          "value": ""
+        },
+        {
+          "column": 30,
+          "name": "PoisonSeries",
+          "value": ""
+        },
+        {
+          "column": 31,
+          "name": "MisslesForm",
+          "value": "1"
+        },
+        {
+          "column": 32,
+          "name": "MissleReferenceFrame",
+          "value": "1"
+        },
+        {
+          "column": 33,
+          "name": "MissleGenerateOrder",
+          "value": "2"
+        },
+        {
+          "column": 34,
+          "name": "MissleRelativePosType",
+          "value": ""
+        },
+        {
+          "column": 35,
+          "name": "MissleGenerateData",
+          "value": "3"
+        },
+        {
+          "column": 36,
+          "name": "MissleClientOnly",
+          "value": ""
+        },
+        {
+          "column": 37,
+          "name": "MissleStopWhenMove",
+          "value": ""
+        },
+        {
+          "column": 38,
+          "name": "ValidObject",
+          "value": "456"
+        },
+        {
+          "column": 39,
+          "name": "UseRange",
+          "value": "96"
+        },
+        {
+          "column": 40,
+          "name": "EffectRadius",
+          "value": "1"
+        },
+        {
+          "column": 41,
+          "name": "BurstTime",
+          "value": ""
+        },
+        {
+          "column": 42,
+          "name": "BurstSpeed",
+          "value": "100"
+        },
+        {
+          "column": 43,
+          "name": "AnkyloseTime",
+          "value": ""
+        },
+        {
+          "column": 44,
+          "name": "AnkyloseSpeed",
+          "value": ""
+        },
+        {
+          "column": 45,
+          "name": "MissleNum",
+          "value": "1"
+        },
+        {
+          "column": 46,
+          "name": "LvlSetScript",
+          "value": "\\script\\skill\\少林武僧\\无影脚(招2).lua"
+        },
+        {
+          "column": 47,
+          "name": "LevelUpScript",
+          "value": ""
+        },
+        {
+          "column": 48,
+          "name": "DefaultAttrib1",
+          "value": ""
+        },
+        {
+          "column": 49,
+          "name": "DefaultValue1",
+          "value": ""
+        },
+        {
+          "column": 50,
+          "name": "DefaultAttrib2",
+          "value": ""
+        },
+        {
+          "column": 51,
+          "name": "DefaultValue2",
+          "value": ""
+        },
+        {
+          "column": 52,
+          "name": "DefaultAttrib3",
+          "value": ""
+        },
+        {
+          "column": 53,
+          "name": "DefaultValue3",
+          "value": ""
+        },
+        {
+          "column": 54,
+          "name": "DefaultAttrib4",
+          "value": ""
+        },
+        {
+          "column": 55,
+          "name": "DefaultValue4",
+          "value": ""
+        },
+        {
+          "column": 56,
+          "name": "PersistTimeEnhanceCoefficient",
+          "value": ""
+        },
+        {
+          "column": 57,
+          "name": "PersistTimeUpperLimitSec",
+          "value": ""
+        },
+        {
+          "column": 58,
+          "name": "SpecialStateLimit",
+          "value": ""
+        },
+        {
+          "column": 59,
+          "name": "",
+          "value": ""
+        },
+        {
+          "column": 60,
+          "name": "",
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "teacher_decoded_identity": {
+    "bytes": 2247,
+    "git_blob_sha1": "bb9a06191ce2131ccdeaadbd0004fd435ca76f04",
+    "sha256": "38a0a045df27eb274cf6e57a939667959aec76609efb0f99cbfe0cea857228d3"
+  },
+  "teacher_original_tree_entry": {
+    "repository": "balbalbal-tech/gs",
+    "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "path": "script/中原一区/少林/npc/玄苦.lua",
+    "entry": {
+      "path": "npc/玄苦.lua",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb9a06191ce2131ccdeaadbd0004fd435ca76f04",
+      "size": 2247,
+      "url": "https://api.github.com/repos/balbalbal-tech/gs/git/blobs/bb9a06191ce2131ccdeaadbd0004fd435ca76f04"
+    },
+    "tree_sha": "bb2c24ec21fb2b0b71814e1018c8d0b3dbd651ec",
+    "tree_truncated": false
+  },
+  "recovered_lua_provenance": [
+    {
+      "repo_path": "server-business/Online/CombatSkills/Resources/wuying/42.lua",
+      "bytes": 1248,
+      "git_blob_sha1": "7543e22c84e0bfffdc02dc86effe5abb3c07f76a",
+      "sha256": "1178b6cf12b87a1f9ded607b7c6a65bf6af8a3b230e44d410c1aff7bb97e33d4",
+      "archive_path": "config/skill-configuration/literal-sources.inventory-00.v1.json",
+      "archive_pointer": "/scripts/14",
+      "original_upstream_path": "script/skill/少林武僧/无影脚.lua"
+    },
+    {
+      "repo_path": "server-business/Online/CombatSkills/Resources/wuying/188.lua",
+      "bytes": 1172,
+      "git_blob_sha1": "c460bef6e6f8d0583d4abbb2fd8092010cdd1b4c",
+      "sha256": "ffcc54d4ac123c5f5d433b9e7bbe1ae41515b9899f1ac65ff53f3ac4687c1591",
+      "archive_path": "config/skill-configuration/literal-sources.batch-02.v1.json",
+      "archive_pointer": "/scripts/13",
+      "original_upstream_path": "script/skill/少林武僧/无影脚(子).lua"
+    },
+    {
+      "repo_path": "server-business/Online/CombatSkills/Resources/wuying/189.lua",
+      "bytes": 1340,
+      "git_blob_sha1": "ee5f4b86daf2b0733aeb3d5729a12c153b8299eb",
+      "sha256": "92e7fb8eab86bdd6c3034773a4882e417550131448d50905e55f8d39b7741e2c",
+      "archive_path": "config/skill-configuration/literal-sources.batch-02.v1.json",
+      "archive_pointer": "/scripts/14",
+      "original_upstream_path": "script/skill/少林武僧/无影脚(子子).lua"
+    },
+    {
+      "repo_path": "server-business/Online/CombatSkills/Resources/wuying/190.lua",
+      "bytes": 1001,
+      "git_blob_sha1": "7560f8652f7698259ae8f82ef92db292e8bff905",
+      "sha256": "b4e56723828862411c2076f7eba0761a527e1859ca8c18042d67fcb601a67b52",
+      "archive_path": "config/skill-configuration/literal-sources.batch-02.v1.json",
+      "archive_pointer": "/scripts/15",
+      "original_upstream_path": "script/skill/少林武僧/无影脚(招1).lua"
+    },
+    {
+      "repo_path": "server-business/Online/CombatSkills/Resources/wuying/191.lua",
+      "bytes": 1001,
+      "git_blob_sha1": "26b691f102954ad9a330bbd70d5c21e22ea5615e",
+      "sha256": "ea7b401e6804db15736f980de3b938307412a09e6511766388586bfe6821afb2",
+      "archive_path": "config/skill-configuration/literal-sources.batch-02.v1.json",
+      "archive_pointer": "/scripts/16",
+      "original_upstream_path": "script/skill/少林武僧/无影脚(招2).lua"
+    }
+  ],
+  "curves": [
+    {
+      "source_id": 42,
+      "field": "skill_burst_time",
+      "line": 10,
+      "points": [
+        [
+          1,
+          12
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          5,
+          18
+        ],
+        [
+          6,
+          18
+        ],
+        [
+          7,
+          22
+        ],
+        [
+          19,
+          22
+        ]
+      ]
+    },
+    {
+      "source_id": 42,
+      "field": "skill_nextskill_wait_time",
+      "line": 11,
+      "points": [
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          19,
+          8
+        ]
+      ]
+    },
+    {
+      "source_id": 42,
+      "field": "skill_missle_num",
+      "line": 20,
+      "points": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          19,
+          6
+        ]
+      ]
+    },
+    {
+      "source_id": 42,
+      "field": "damage_factor_x",
+      "line": 35,
+      "points": [
+        [
+          1,
+          30
+        ],
+        [
+          9,
+          70
+        ],
+        [
+          19,
+          84
+        ]
+      ]
+    },
+    {
+      "source_id": 188,
+      "field": "skill_nextskill_wait_time",
+      "line": 10,
+      "points": [
+        [
+          1,
+          2
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          19,
+          6
+        ]
+      ]
+    },
+    {
+      "source_id": 188,
+      "field": "skill_missle_num",
+      "line": 19,
+      "points": [
+        [
+          1,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          19,
+          2
+        ]
+      ]
+    },
+    {
+      "source_id": 188,
+      "field": "damage_factor_x",
+      "line": 34,
+      "points": [
+        [
+          1,
+          30
+        ],
+        [
+          4,
+          45
+        ],
+        [
+          5,
+          90
+        ],
+        [
+          6,
+          95
+        ],
+        [
+          7,
+          90
+        ],
+        [
+          8,
+          95
+        ],
+        [
+          9,
+          100
+        ],
+        [
+          19,
+          120
+        ]
+      ]
+    },
+    {
+      "source_id": 189,
+      "field": "skill_sub_skill1_probability",
+      "line": 10,
+      "points": [
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          19,
+          15
+        ]
+      ]
+    },
+    {
+      "source_id": 189,
+      "field": "skill_sub_skill1_factor",
+      "line": 11,
+      "points": [
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          8,
+          18
+        ],
+        [
+          9,
+          20
+        ],
+        [
+          19,
+          20
+        ]
+      ]
+    },
+    {
+      "source_id": 189,
+      "field": "skill_sub_skill2_probability",
+      "line": 12,
+      "points": [
+        [
+          1,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          19,
+          5
+        ]
+      ]
+    },
+    {
+      "source_id": 189,
+      "field": "skill_sub_skill2_factor",
+      "line": 13,
+      "points": [
+        [
+          1,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          19,
+          12
+        ]
+      ]
+    },
+    {
+      "source_id": 189,
+      "field": "damage_factor_x",
+      "line": 36,
+      "points": [
+        [
+          1,
+          85
+        ],
+        [
+          4,
+          100
+        ],
+        [
+          7,
+          130
+        ],
+        [
+          8,
+          150
+        ],
+        [
+          9,
+          150
+        ],
+        [
+          19,
+          180
+        ]
+      ]
+    },
+    {
+      "source_id": 190,
+      "field": "damage_factor_x",
+      "line": 32,
+      "points": [
+        [
+          1,
+          136
+        ],
+        [
+          2,
+          147
+        ],
+        [
+          3,
+          171
+        ],
+        [
+          4,
+          181
+        ],
+        [
+          5,
+          222
+        ],
+        [
+          6,
+          242
+        ],
+        [
+          7,
+          275
+        ],
+        [
+          8,
+          308
+        ],
+        [
+          9,
+          342
+        ],
+        [
+          19,
+          410
+        ]
+      ]
+    },
+    {
+      "source_id": 191,
+      "field": "damage_factor_x",
+      "line": 32,
+      "points": [
+        [
+          1,
+          188
+        ],
+        [
+          2,
+          205
+        ],
+        [
+          3,
+          242
+        ],
+        [
+          4,
+          262
+        ],
+        [
+          5,
+          335
+        ],
+        [
+          6,
+          365
+        ],
+        [
+          7,
+          420
+        ],
+        [
+          8,
+          467
+        ],
+        [
+          9,
+          535
+        ],
+        [
+          19,
+          642
+        ]
+      ]
+    }
+  ],
+  "level_matrix": [
+    {
+      "level": 1,
+      "values": {
+        "42": {
+          "skill_burst_time": 12,
+          "skill_nextskill_wait_time": 6,
+          "skill_missle_num": 3,
+          "damage_factor_x": 30
+        },
+        "188": {
+          "skill_nextskill_wait_time": 2,
+          "skill_missle_num": 1,
+          "damage_factor_x": 30
+        },
+        "189": {
+          "skill_sub_skill1_probability": 0,
+          "skill_sub_skill1_factor": 0,
+          "skill_sub_skill2_probability": 0,
+          "skill_sub_skill2_factor": 0,
+          "damage_factor_x": 85
+        },
+        "190": {
+          "damage_factor_x": 136
+        },
+        "191": {
+          "damage_factor_x": 188
+        }
+      }
+    },
+    {
+      "level": 2,
+      "values": {
+        "42": {
+          "skill_burst_time": 12,
+          "skill_nextskill_wait_time": 6,
+          "skill_missle_num": 3,
+          "damage_factor_x": 35
+        },
+        "188": {
+          "skill_nextskill_wait_time": 2,
+          "skill_missle_num": 1,
+          "damage_factor_x": 35
+        },
+        "189": {
+          "skill_sub_skill1_probability": 0,
+          "skill_sub_skill1_factor": 0,
+          "skill_sub_skill2_probability": 0,
+          "skill_sub_skill2_factor": 0,
+          "damage_factor_x": 90
+        },
+        "190": {
+          "damage_factor_x": 147
+        },
+        "191": {
+          "damage_factor_x": 205
+        }
+      }
+    },
+    {
+      "level": 3,
+      "values": {
+        "42": {
+          "skill_burst_time": 12,
+          "skill_nextskill_wait_time": 7,
+          "skill_missle_num": 4,
+          "damage_factor_x": 40
+        },
+        "188": {
+          "skill_nextskill_wait_time": 2,
+          "skill_missle_num": 1,
+          "damage_factor_x": 40
+        },
+        "189": {
+          "skill_sub_skill1_probability": 0,
+          "skill_sub_skill1_factor": 0,
+          "skill_sub_skill2_probability": 0,
+          "skill_sub_skill2_factor": 0,
+          "damage_factor_x": 95
+        },
+        "190": {
+          "damage_factor_x": 171
+        },
+        "191": {
+          "damage_factor_x": 242
+        }
+      }
+    },
+    {
+      "level": 4,
+      "values": {
+        "42": {
+          "skill_burst_time": 12,
+          "skill_nextskill_wait_time": 7,
+          "skill_missle_num": 4,
+          "damage_factor_x": 45
+        },
+        "188": {
+          "skill_nextskill_wait_time": 2,
+          "skill_missle_num": 1,
+          "damage_factor_x": 45
+        },
+        "189": {
+          "skill_sub_skill1_probability": 8,
+          "skill_sub_skill1_factor": 10,
+          "skill_sub_skill2_probability": 0,
+          "skill_sub_skill2_factor": 0,
+          "damage_factor_x": 100
+        },
+        "190": {
+          "damage_factor_x": 181
+        },
+        "191": {
+          "damage_factor_x": 262
+        }
+      }
+    },
+    {
+      "level": 5,
+      "values": {
+        "42": {
+          "skill_burst_time": 18,
+          "skill_nextskill_wait_time": 7,
+          "skill_missle_num": 5,
+          "damage_factor_x": 50
+        },
+        "188": {
+          "skill_nextskill_wait_time": 2,
+          "skill_missle_num": 1,
+          "damage_factor_x": 90
+        },
+        "189": {
+          "skill_sub_skill1_probability": 9,
+          "skill_sub_skill1_factor": 12,
+          "skill_sub_skill2_probability": 0,
+          "skill_sub_skill2_factor": 0,
+          "damage_factor_x": 110
+        },
+        "190": {
+          "damage_factor_x": 222
+        },
+        "191": {
+          "damage_factor_x": 335
+        }
+      }
+    },
+    {
+      "level": 6,
+      "values": {
+        "42": {
+          "skill_burst_time": 18,
+          "skill_nextskill_wait_time": 7,
+          "skill_missle_num": 5,
+          "damage_factor_x": 55
+        },
+        "188": {
+          "skill_nextskill_wait_time": 2,
+          "skill_missle_num": 1,
+          "damage_factor_x": 95
+        },
+        "189": {
+          "skill_sub_skill1_probability": 10,
+          "skill_sub_skill1_factor": 14,
+          "skill_sub_skill2_probability": 0,
+          "skill_sub_skill2_factor": 0,
+          "damage_factor_x": 120
+        },
+        "190": {
+          "damage_factor_x": 242
+        },
+        "191": {
+          "damage_factor_x": 365
+        }
+      }
+    },
+    {
+      "level": 7,
+      "values": {
+        "42": {
+          "skill_burst_time": 22,
+          "skill_nextskill_wait_time": 8,
+          "skill_missle_num": 6,
+          "damage_factor_x": 60
+        },
+        "188": {
+          "skill_nextskill_wait_time": 2,
+          "skill_missle_num": 1,
+          "damage_factor_x": 90
+        },
+        "189": {
+          "skill_sub_skill1_probability": 11,
+          "skill_sub_skill1_factor": 16,
+          "skill_sub_skill2_probability": 0,
+          "skill_sub_skill2_factor": 0,
+          "damage_factor_x": 130
+        },
+        "190": {
+          "damage_factor_x": 275
+        },
+        "191": {
+          "damage_factor_x": 420
+        }
+      }
+    },
+    {
+      "level": 8,
+      "values": {
+        "42": {
+          "skill_burst_time": 22,
+          "skill_nextskill_wait_time": 8,
+          "skill_missle_num": 6,
+          "damage_factor_x": 65
+        },
+        "188": {
+          "skill_nextskill_wait_time": 2,
+          "skill_missle_num": 1,
+          "damage_factor_x": 95
+        },
+        "189": {
+          "skill_sub_skill1_probability": 12,
+          "skill_sub_skill1_factor": 18,
+          "skill_sub_skill2_probability": 3,
+          "skill_sub_skill2_factor": 9,
+          "damage_factor_x": 150
+        },
+        "190": {
+          "damage_factor_x": 308
+        },
+        "191": {
+          "damage_factor_x": 467
+        }
+      }
+    },
+    {
+      "level": 9,
+      "values": {
+        "42": {
+          "skill_burst_time": 22,
+          "skill_nextskill_wait_time": 8,
+          "skill_missle_num": 6,
+          "damage_factor_x": 70
+        },
+        "188": {
+          "skill_nextskill_wait_time": 6,
+          "skill_missle_num": 2,
+          "damage_factor_x": 100
+        },
+        "189": {
+          "skill_sub_skill1_probability": 15,
+          "skill_sub_skill1_factor": 20,
+          "skill_sub_skill2_probability": 5,
+          "skill_sub_skill2_factor": 12,
+          "damage_factor_x": 150
+        },
+        "190": {
+          "damage_factor_x": 342
+        },
+        "191": {
+          "damage_factor_x": 535
+        }
+      }
+    }
+  ],
+  "derivation_method": "Extract literal numeric point lists and calculate rational Line interpolation with floor, following the pinned helper. No Lua or C# execution.",
+  "player_learning_boundary": {
+    "school_route": [
+      1,
+      4
+    ],
+    "prerequisite_skill_and_level": [
+      39,
+      6
+    ],
+    "teacher_keypoints": [
+      [
+        1,
+        48,
+        180000,
+        1000
+      ],
+      [
+        2,
+        50,
+        30000,
+        1000
+      ],
+      [
+        9,
+        64,
+        0,
+        1000
+      ]
+    ],
+    "first_learning_if_existing_level_is_zero": {
+      "player_level": 48,
+      "experience": 180000,
+      "cash": 90000
+    },
+    "experience_formula": "floor(180000+(currentLevel-1)*currentLevel*30000/2)",
+    "reputation_column": "1000 appears in data and dialogue; canlearnskill reputation condition is commented out, and yeslearn shows no reputation debit.",
+    "unknown": [
+      "Actual engine GetSkillLevel sentinel and LearnSkill/LevelUpSkill authority for a live player",
+      "Engine AllowLearnSkill/UI callback to this exact selected skill",
+      "Atomicity or rollback of ModifyExp, Pay and LearnSkill calls",
+      "Any other engine-side reputation checks"
+    ]
+  },
+  "not_equivalent": [
+    "teacher prerequisite39/L6 versus table FormerSkillID38951",
+    "skill level9 table/learning ceiling versus Lua knot19",
+    "GS raw timing versus current0/300/600 milliseconds",
+    "GS missile count versus NEW ordinal count",
+    "source damage percentage versus fixed HP damage",
+    "NEW mobile catalog20 versus configured schema14 prepared ordinary attack"
+  ],
+  "sources": [
+    {
+      "id": "O-TABLE",
+      "current_repository": "balbalbal-tech/xinWuLin",
+      "current_commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "current_path": "server-business/Online/CombatSkills/Resources/native/skills.txt",
+      "current_url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/CombatSkills/Resources/native/skills.txt",
+      "display_encoding": "gb18030",
+      "bytes": 470245,
+      "git_blob_sha1": "965d2b04a914b5aa486dfa7ddb920beb4487b56d",
+      "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 1,
+          "text": "ID\tName\tMaxLevel\tFaction\tRoute\tSeries\tExtraSeries\tType\tStyle1\tStyle2\tDamageType\tTargetType\tWeaponLimit\tHorseLimit\tMoveType\tCastInCity\tCastInLeftKey\tUseAR\tRetrusive\tFormerSkillID\tFollowingSkillID\tFollowingSkillBurstMode\tFollowingSkillTargetType\tNextSkillID\tNextSkillWaitTime\tMissleID\tMissleWaitTime\tSubSkill1ID\tSubSkill2ID\tPoisonFlag\tPoisonSeries\tMisslesForm\tMissleReferenceFrame\tMissleGenerateOrder\tMissleRelativePosType\tMissleGenerateData\tMissleClientOnly\tMissleStopWhenMove\tValidObject\tUseRange\tEffectRadius\tBurstTime\tBurstSpeed\tAnkyloseTime\tAnkyloseSpeed\tMissleNum\tLvlSetScript\tLevelUpScript\tDefaultAttrib1\tDefaultValue1\tDefaultAttrib2\tDefaultValue2\tDefaultAttrib3\tDefaultValue3\tDefaultAttrib4\tDefaultValue4\tPersistTimeEnhanceCoefficient\tPersistTimeUpperLimitSec\tSpecialStateLimit\t\t",
+          "display_sha256": "9d2f2805789553740996f257c52e8b4a3ce2cab338d5b82b756d0b04b9b3fea4",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/skill/skills.txt#L1-L1"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "text": "42\t无影脚\t9\t1\t4\t7\t\t1\t6\t2\t1\t2\t1\t1\t\t0\t0\t1\t1\t38951\t\t\t\t188\t12\t55\t5\t\t\t\t\t1\t1\t2\t\t1\t\t\t456\t96\t1\t18\t100\t\t\t\t\\script\\skill\\少林武僧\\无影脚.lua\t\tcost_gas_point\t3\tskill_cast_effect_time\t2\tskill_interrupt_rate\t-55\t\t\t\t\t\t\t",
+          "display_sha256": "cbeec6c5fa28e2067253947ce2527577035cfe07ef4752bd7c473299891732d8",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/skill/skills.txt#L42-L42"
+        },
+        {
+          "start_line": 177,
+          "end_line": 180,
+          "text": "188\t无影脚(子)\t9\t1\t4\t7\t\t1\t6\t2\t1\t2\t1\t1\t\t0\t0\t1\t1\t\t\t\t\t189\t12\t55\t3\t\t\t\t\t1\t1\t2\t\t2\t\t\t456\t96\t1\t\t100\t\t\t1\t\\script\\skill\\少林武僧\\无影脚(子).lua\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n189\t无影脚(子子)\t9\t1\t4\t7\t\t1\t6\t2\t1\t2\t1\t1\t\t0\t0\t1\t1\t\t\t\t\t\t\t55\t3\t190\t191\t\t\t1\t1\t2\t\t\t\t\t456\t96\t1\t\t100\t\t\t1\t\\script\\skill\\少林武僧\\无影脚(子子).lua\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n190\t无影脚(招1)\t9\t1\t4\t7\t\t1\t6\t2\t1\t2\t1\t1\t\t0\t0\t0\t1\t\t\t\t\t\t\t55\t3\t\t\t\t\t1\t1\t2\t\t3\t\t\t456\t96\t1\t\t100\t\t\t1\t\\script\\skill\\少林武僧\\无影脚(招1).lua\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n191\t无影脚(招2)\t9\t1\t4\t7\t\t1\t6\t2\t1\t2\t1\t1\t\t0\t0\t0\t1\t\t\t\t\t\t\t55\t3\t\t\t\t\t1\t1\t2\t\t3\t\t\t456\t96\t1\t\t100\t\t\t1\t\\script\\skill\\少林武僧\\无影脚(招2).lua\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
+          "display_sha256": "35909bc89fe415662cc22df183e981200232b3a74c1337ffb1951de0e6ebf236",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/skill/skills.txt#L177-L180"
+        }
+      ],
+      "full_bytes_match_current_blob": true,
+      "original": {
+        "repository": "balbalbal-tech/gs",
+        "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+        "path": "settings/skill/skills.txt",
+        "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/skill/skills.txt",
+        "git_blob_sha1": "965d2b04a914b5aa486dfa7ddb920beb4487b56d"
+      }
+    },
+    {
+      "id": "O-HELPER",
+      "current_repository": "balbalbal-tech/xinWuLin",
+      "current_commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "current_path": "server-business/Online/CombatSkills/Resources/native/skillfunctions.lua",
+      "current_url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/CombatSkills/Resources/native/skillfunctions.lua",
+      "display_encoding": "gb18030",
+      "bytes": 7016,
+      "git_blob_sha1": "2df0ce373692db6a3e2b807351070e50c304bce7",
+      "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+      "excerpts": [
+        {
+          "start_line": 95,
+          "end_line": 101,
+          "text": "function Line(x, x1, y1, x2, y2)\n\tif (y1 == y2) then\n\t\treturn y2\n\tend\n\n\treturn (y2 - y1) * (x - x1)/(x2 - x1) + y1\nend",
+          "display_sha256": "b0442bbb3945674d407662f4408cf4fc373b8a79b134a9fa4ae8ce0b8f0e09c9",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/skillfunctions.lua#L95-L101"
+        },
+        {
+          "start_line": 129,
+          "end_line": 161,
+          "text": "function Link(x, points)\n\tnum = getn(points)\n\tif (num < 2) then\n\t\treturn -1\n\tend\n\n--\t曲线缺省为Line(直线)\n\tfor i = 1, num do\n\t\tif (points[i][3] == nil) then\n\t\t\tpoints[i][3] = Line\n\t\tend\n\tend\n\n--\t边界值处理\n--\t下边界\n\tif (x < points[1][1]) then\n\t\treturn points[1][3](x, points[1][1], points[1][2], points[2][1], points[2][2])\n\tend\n--\t上边界\n\tif(x > points[num][1]) then\n\t\treturn points[num][3](x, points[num-1][1], points[num-1][2], points[num][1], points[num][2])\n\tend\n\n\tc = 2\n\tfor i = 2, num do\n\t\tif((x >= points[i-1][1]) and (x <= points[i][1])) then\n\t\t\tc = i\n\t\t\tbreak\n\t\tend\n\tend\n\n\treturn points[c][3](x, points[c-1][1], points[c-1][2], points[c][1], points[c][2])\nend",
+          "display_sha256": "18aea763c35c79e1eb9812806a768d5495fcc4a0cffb152c02ae0cfa45dbd09b",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/skillfunctions.lua#L129-L161"
+        },
+        {
+          "start_line": 187,
+          "end_line": 238,
+          "text": "function GetSkillLevelData(sType, nIndex, nlevel)\n\tif (sType == \"SKILL_LEVEL_BASE_ATTRIB\" or\n\t\tsType == \"SKILL_LEVEL_COST_ATTRIB\" or\n\t\tsType == \"SKILL_LEVEL_MISSLE_ATTRIB\") then\n\t--技能属性\n\t\tif (SKILL[sType][nIndex] == nil) then\n \t\t\treturn -1\n\t\tend\n\n\t\tvalue = floor(Link(nlevel,SKILL[sType][nIndex][2]))\n\t\treturn Param2String(SKILL[sType][nIndex][1], value)\n\telse\n\t--魔法属性\n\t\tif (SKILL[sType][nIndex] == nil) then\n \t\t\treturn -1\n\t\tend\n\n\t\tMAGIC_FACTORS = {\n\t\t--\t伤害因素\n\t\t\t{\"damage_factor_a\",\t\t\t0},\n\t\t\t{\"damage_factor_b\",\t\t\t0},\n\t\t\t{\"damage_factor_c\",\t\t\t0},\n\t\t\t{\"damage_factor_d\",\t\t\t0},\n\t\t\t{\"damage_factor_e\",\t\t\t0},\n\t\t\t{\"damage_factor_f\",\t\t\t0},\n\t\t\t{\"damage_factor_m\",\t\t\t0},\n\t\t\t{\"damage_factor_x\",\t\t\t0},\n\t\t\t{\"damage_factor_y\",\t\t\t0},\n\t\t\t{\"damage_factor_z\",\t\t\t0},\n\n\t\t--\t几率因素\n\t\t\t{\"probability_factor_a\",\t0},\n\t\t\t{\"probability_factor_b\",\t0},\n\t\t\t{\"probability_factor_c\",\t0},\n\t\t\t{\"probability_factor_d\",\t100},\n\t\t\t{\"probability_factor_x\",\t100},\n\t\t}\n\n\t\tResultString = SKILL[sType][nIndex][\"magic\"]\n\n\t\tfor i = 1, getn(MAGIC_FACTORS) do\n\t\t\tif (SKILL[sType][nIndex][MAGIC_FACTORS[i][1]] == nil) then\n\t\t\t\tResultString = Param2String(ResultString, MAGIC_FACTORS[i][2])\n\t\t\telse\n\t\t\t\tvalue = floor(Link(nlevel,SKILL[sType][nIndex][MAGIC_FACTORS[i][1]]))\n\t\t\t\tResultString = Param2String(ResultString, value)\n\t\t\tend\n\t\tend\n\n\t\treturn ResultString\n\tend\nend",
+          "display_sha256": "e289abab07dd2914dbb4d211f55ffa6f02b61ddd9c61cb8d593b65b073f26378",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/skillfunctions.lua#L187-L238"
+        }
+      ],
+      "full_bytes_match_current_blob": true,
+      "original": {
+        "repository": "balbalbal-tech/gs",
+        "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+        "path": "script/skill/skillfunctions.lua",
+        "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/skillfunctions.lua",
+        "git_blob_sha1": "2df0ce373692db6a3e2b807351070e50c304bce7"
+      }
+    },
+    {
+      "id": "O-TEACHER",
+      "current_repository": "balbalbal-tech/xinWuLin",
+      "current_commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "current_path": "server-business/Online/CombatSkills/Resources/teacher/luohan35.source.base64",
+      "current_url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/CombatSkills/Resources/teacher/luohan35.source.base64",
+      "display_encoding": "gb18030",
+      "bytes": 2247,
+      "git_blob_sha1": "bb9a06191ce2131ccdeaadbd0004fd435ca76f04",
+      "sha256": "38a0a045df27eb274cf6e57a939667959aec76609efb0f99cbfe0cea857228d3",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 16,
+          "text": "\nInclude(\"\\\\script\\\\task\\\\faction\\\\faction_head.lua\")\nNPC_NAME = \"<color=green>玄苦<color>：\"\n\n--技能列表\nSKILLS={\n--少林武僧\n--少林罗汉功(技能id=33)\n[33]={\n     --{关键点数，前提技能数，前提技能关系（与：1，或：0），前提技能1，前提技能1等级，...}\n     levelless={3,0,0,},\n     --关键点（技能等级，玩家等级，玩家经验，门派贡献度}\n     [1]={1,10,300,0},\n     [2]={2,11,50,0},\n     [3]={10,27,0,0},\n\t},",
+          "display_sha256": "18fe3642cf2cf5aa2dfa29fd348802237e79c857ff51fad1803cb2351ea51867",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/%E4%B8%AD%E5%8E%9F%E4%B8%80%E5%8C%BA/%E5%B0%91%E6%9E%97/npc/%E7%8E%84%E8%8B%A6.lua#L1-L16"
+        },
+        {
+          "start_line": 73,
+          "end_line": 79,
+          "text": "--无影脚 (技能id=42)\n[42]={\n     levelless={3,1,0,39,6},\n     [1]={1,48,180000,1000},\n     [2]={2,50,30000,1000},\n     [3]={9,64,0,1000},\n     },",
+          "display_sha256": "7a855e6bbe8ab7a454957b6573b67ddef9710805d023e42cb407d3bc5b183cf2",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/%E4%B8%AD%E5%8E%9F%E4%B8%80%E5%8C%BA/%E5%B0%91%E6%9E%97/npc/%E7%8E%84%E8%8B%A6.lua#L73-L79"
+        },
+        {
+          "start_line": 98,
+          "end_line": 102,
+          "text": "function main()\n\tif GetPlayerFaction() == 1 and GetPlayerRoute() == 4 then\n\t\tmaster_main(1,4)\n\tend\nend;",
+          "display_sha256": "673a14d4efec7ad3e163e5ecb2569ce4d3040e0e21660144d8830cfb71702e6b",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/%E4%B8%AD%E5%8E%9F%E4%B8%80%E5%8C%BA/%E5%B0%91%E6%9E%97/npc/%E7%8E%84%E8%8B%A6.lua#L98-L102"
+        }
+      ],
+      "identity_domain": "Decoded original bytes; carrier has a separate identity",
+      "carrier_identity": {
+        "bytes": 2997,
+        "git_blob_sha1": "d3a1dc2c48cc28924d156afcd6b2fe301d770188",
+        "sha256": "f939d7135ea75d785d7241a56e53a14ae1902f2e6077f4696fd19a6d69701916"
+      },
+      "original": {
+        "repository": "balbalbal-tech/gs",
+        "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+        "path": "script/中原一区/少林/npc/玄苦.lua",
+        "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/%E4%B8%AD%E5%8E%9F%E4%B8%80%E5%8C%BA/%E5%B0%91%E6%9E%97/npc/%E7%8E%84%E8%8B%A6.lua",
+        "git_blob_sha1": "bb9a06191ce2131ccdeaadbd0004fd435ca76f04"
+      }
+    },
+    {
+      "id": "O-LEARN",
+      "current_repository": "balbalbal-tech/xinWuLin",
+      "current_commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "current_path": "server-business/Online/CombatSkills/Resources/teacher/skill_tree.lua",
+      "current_url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/CombatSkills/Resources/teacher/skill_tree.lua",
+      "display_encoding": "gb18030",
+      "bytes": 3661,
+      "git_blob_sha1": "f29dd8887093ed360db3112f39abd7e5b8ec1c94",
+      "sha256": "e00f08664e7e00b68f30326e767edbf6db5038b469599fc05ca36317847db361",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 23,
+          "text": "--前提技能判断\nfunction Calfroskill(id)\n  if (HaveLearnedSkill(id)==1) then\t--已经学过当前技能\n    return 1\t--满足前提技能条件\n      elseif  (SKILLS[id][\"levelless\"][2] == 0)  then\t--没有前提技能\n return 1\t--满足前提技能条件\n    elseif\t(SKILLS[id][\"levelless\"][3] == 0)  then\t--前提技能（或关系）\n       for var=1, 2 * (SKILLS[id][\"levelless\"][2]), 2  do\n        if (GetSkillLevel(SKILLS[id][\"levelless\"][3 + var]) >= SKILLS[id][\"levelless\"][4 + var]) then\n return 1\t--满足前提技能条件\n\t\t\t\tend\n\t\t\tend\n    elseif\t(SKILLS[id][\"levelless\"][3] == 1)  then\t--前提技能（与关系）\n       for var=1, 2 * (SKILLS[id][\"levelless\"][2]), 2  do\n        if (GetSkillLevel(SKILLS[id][\"levelless\"][3 + var]) < SKILLS[id][\"levelless\"][4 + var]) then\n return 0\t--不满足前提技能条件\n\t\t\t\tend\n\t\t\tend\n return 1\n else\n        return 0\t--不满足前提技能条件\n   \tend\nend;",
+          "display_sha256": "8346220a9f2a61d8ee65381ba1b6f1612991f8964a4337b4af7a6f04ec1fa058",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/global/%E6%8A%80%E8%83%BD%E6%A0%91%E6%93%8D%E4%BD%9C.lua#L1-L23"
+        },
+        {
+          "start_line": 25,
+          "end_line": 67,
+          "text": "--获取学习技能需要的经验\nfunction get_learn_need_exp(id)\n   local skillLevel = GetSkillLevel(id)\n   if not skillLevel then\n return 2100000000\n\tend\n   local needExp = SKILLS[id][1][3]\n  if SKILLS[id][2] then\n            needExp = floor(needExp + (skillLevel - 1) * skillLevel * SKILLS[id][2][3] / 2)\n\tend\n return needExp\nend\n\n--升级判断\nfunction canlearnskill(id)\n     local skillLevel = GetSkillLevel(id)\n   if skillLevel==nil\tthen\n   return 0\n  end\n            if (GetLevel() >= LinearValue(skillLevel + 1, 2, SKILLS[id][\"levelless\"][1], SKILLS[id])) then\t-- 检查玩家等级\n   local needExp = get_learn_need_exp(id)\n     if (GetExp() >= needExp)  then\t--检查经验值\n         --if (GetReputation() >= LinearValue(skillLevel + 1, 4, SKILLS[id][\"levelless\"][1], SKILLS[id])) then\t--检查声望\n  i = Calfroskill(id)\t--检查前提技能\n     if (i == 1) then\n       if (GetCash() >= (needExp / 2)) then\t--检查金钱\n  return 1\t--可以学\n else\n  return 6\t--金钱不够\n\t\t \t\tend\n else\n return 5\t--前提技能没学完\n\t\t\tend\n--else\n --return 4\t--声望不够\n\t\t--end\nelse\n return 3\t--经验值不够\n\tend\n  else\n return 2\t--等级不够\n  end\nend;",
+          "display_sha256": "bc52881672a17d17f846394232c8a130abcea023da76d5cd13bead74e64ac04b",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/global/%E6%8A%80%E8%83%BD%E6%A0%91%E6%93%8D%E4%BD%9C.lua#L25-L67"
+        },
+        {
+          "start_line": 69,
+          "end_line": 100,
+          "text": "--学习，升级询问\nfunction learnskill(id)\n   local skillLevel = GetSkillLevel(id)\n    if (skillLevel == nil) then\nreturn\n\tend\n\n    if (skillLevel >= SKILLS[id][SKILLS[id][\"levelless\"][1]][1]) then\nreturn\n\tend\n\n   local needExp = get_learn_need_exp(id)\n\n   local needRep = 0\n        local needRepBefore = LinearValue(skillLevel + 1, 4, SKILLS[id][\"levelless\"][1], SKILLS[id])\n    if (needRepBefore ~= nil) then\n  needRep = floor(needRepBefore)\n\tend\n\n   local tipbeforelearn = beforelearnskill(id)\n    if (type(tipbeforelearn) == \"string\") then\n  tipbeforelearn = tipbeforelearn..\"<enter>\"\nelse\n  tipbeforelearn = \"\"\n\tend\n\n    if (HaveLearnedSkill(id) == 0) then\n                Say(tipbeforelearn..\"修习此武功需要\"..needRep..\"点声望，并且消耗\"..needExp..\"点经验和\"..floor(needExp/2)..\"个铜钱，你确定吗？\",2,\"确定/yeslearn\",\"放弃/no\")\nelse\n                Say(tipbeforelearn..\"修习此武功需要\"..needRep..\"点声望，并且消耗\"..needExp..\"点经验和\"..floor(needExp/2)..\"个铜钱，你确定吗？\",2,\"确定/yeslearn\",\"放弃/no\")\n\tend\nend",
+          "display_sha256": "b15ceee881ad2f89a640609c7c1de9359408cb27d2c2d56fc97a26add618e1f1",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/global/%E6%8A%80%E8%83%BD%E6%A0%91%E6%93%8D%E4%BD%9C.lua#L69-L100"
+        },
+        {
+          "start_line": 103,
+          "end_line": 134,
+          "text": "function yeslearn()\n  id = GetLearningSkill()\n    if (id == nil) then\nreturn\n\tend\n\n  n = canlearnskill(id)\n   if (n==0) then\n  return\n \tend\t\n   if (n==1) then\n  skillLevel = GetSkillLevel(id)\n    if (skillLevel == nil) then\nreturn\n\t\tend\n\n  needExp = get_learn_need_exp(id)\nModifyExp(-needExp)\t--扣除经验\n Pay(floor(needExp/2))\t--扣除金钱\n \n    if (HaveLearnedSkill(id)) == 0 then\n LearnSkill(id)\t\t--学会技能\n  else\n  LevelUpSkill(id)\t--升级技能\n\t\tend\n\nafterlearnskill(id)\n\n\tend\nshowlimit(n)\t--反馈信息给玩家\n\nend;",
+          "display_sha256": "fa93129c18657416e853c8b5052cf9c60f5cf1b71e025c258c746ca4128bb35e",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/global/%E6%8A%80%E8%83%BD%E6%A0%91%E6%93%8D%E4%BD%9C.lua#L103-L134"
+        }
+      ],
+      "full_bytes_match_current_blob": true,
+      "original": {
+        "repository": "balbalbal-tech/gs",
+        "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+        "path": "script/global/技能树操作.lua",
+        "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/global/%E6%8A%80%E8%83%BD%E6%A0%91%E6%93%8D%E4%BD%9C.lua",
+        "git_blob_sha1": "f29dd8887093ed360db3112f39abd7e5b8ec1c94"
+      }
+    },
+    {
+      "id": "O-FACTION",
+      "current_repository": "balbalbal-tech/xinWuLin",
+      "current_commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "current_path": "server-business/Online/CombatSkills/Resources/teacher/faction_head.lua",
+      "current_url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/CombatSkills/Resources/teacher/faction_head.lua",
+      "display_encoding": "gb18030",
+      "bytes": 39510,
+      "git_blob_sha1": "41aaa67efcbdd2a1e4daff4051a553be533edc31",
+      "sha256": "5bedf6886a05fcad40f1014592d71fddad72dc245baa7060774d6361f3c66b41",
+      "excerpts": [
+        {
+          "start_line": 9,
+          "end_line": 12,
+          "text": "Include(\"\\\\script\\\\global\\\\技能树操作.lua\")\nInclude(\"\\\\script\\\\lib\\\\globalfunctions.lua\");\nInclude(\"\\\\script\\\\equip_shop\\\\equip_shop_head.lua\")\nInclude(\"\\\\script\\\\task\\\\tasklink\\\\factiontasklink_temp.lua\"); -- 师门任务链的头文件",
+          "display_sha256": "5e0772974f3e5ee1c811c4c801d6c73698187eca07414bd70464a552e1c75849",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/task/faction/faction_head.lua#L9-L12"
+        },
+        {
+          "start_line": 599,
+          "end_line": 648,
+          "text": "function master_main(faction_seq,route_seq)\n\tlocal t_dia_sel = {\n\t\t\"学习\"..TB_FACTION_INFO[faction_seq]..TB_ROUTE_INFO[route_seq]..\"武功/#learn_skill(\"..route_seq..\")\",\n--\t\t\"领取师傅送给弟子的师恩难忘包/#giveShiEnBox(\"..route_seq..\")\",\n\t\t\"打个招呼/end_dialog\",\n\t}\n\tlocal t_dia_show = {}\n\tlocal s_dia_main = \"<color=green>\"..TB_ROUTE_IN_INFO[route_seq].npc_name..\"<color>：\"..TB_ROUTE_IN_INFO[route_seq].bewrite\n\tif GetPlayerRoute()  == 31 or GetPlayerRoute()  == 32  then\n\t\ttinsert(t_dia_show,t_dia_sel[1])\n\t\tif route_seq == 32 then\n--\t\t\ttinsert(t_dia_show,\"我要选择炼剑材料/#show_equip_shop(80)\");\t\t\t\t --炼剑材料\n\t\tend\n\telse\n\t\tif GetPlayerFaction() == faction_seq then\n\t\t\tif GetPlayerRoute()  == route_seq then\n\t\t\t\ttinsert(t_dia_show,t_dia_sel[1])\n\t\t\t\tif route_seq == 21 then\n\t\t\t\t\ttinsert(t_dia_show,\"弟子想跟师傅借阅《蛊经》一书/give_gujing_book\");\t\t --蛊经\n\t\t\t\t\ttinsert(t_dia_show,\"请您给我一个神木王鼎/give_shenmuwangding\");\t\t\t --神木王鼎\n--\t\t\t\t\ttinsert(t_dia_show,\"请您给我一些蛊/give_gu\");\t\t\t --蛊（临时）\n\t\t\t\tend\n\t\t\t\tif route_seq == 30 then\n\t\t\t\t\ttinsert(t_dia_show,\"请给我一本《养貂指南》/give_yangdiao_book\");\t\t\t --养貂指南\n--\t\t\t\t\ttinsert(t_dia_show,\"请给我一些小貂食物/give_yangdiao_feed\");\t\t\t\t --养貂秒修（临时）\n\t\t\t\tend\n\t\t\tend\n\t\tend\n\tend\n\ttinsert(t_dia_show,t_dia_sel[2])\n\tif getn(t_dia_show) == 1 then\n\t\tTalk(1,\"\",s_dia_main)\n\telse\n\t\tSay(s_dia_main,\n\t\t\tgetn(t_dia_show),\n\t\t\tt_dia_show\n\t\t)\n\tend\nend\n\n\n--学习技能\nfunction learn_skill(route_seq)\n\tif GetPlayerRoute() ~= route_seq then\t--流派检测\n\t\tTalk(1,\"\",\"<color=green>\"..TB_ROUTE_IN_INFO[route_seq].npc_name..\"<color>：大侠没入任何门派，不能学习武功哦！\")\n\telse\n\t\tSay(1,\"\",\"<color=green>\"..TB_ROUTE_IN_INFO[route_seq].npc_name..\"<color>：武功图标右下角出现，√表示可以学习该武功，出现↑表示可以升级该武功，用左键直接点击它们就好了。\")\n\t\tAllowLearnSkill()\n\tend\nend",
+          "display_sha256": "644fed55c6a6e34d2016593a044231c906bf0777adc6507b95200cdcb951d114",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/task/faction/faction_head.lua#L599-L648"
+        },
+        {
+          "start_line": 989,
+          "end_line": 999,
+          "text": "function beforelearnskill(id)\nend\n\nfunction afterlearnskill(id)\n\tif id == 732 or id == 745 or id == 146 or id == 159 or id == 774 or id == 775 or id == 74 or id == 1883 or id == 44 or id == 57 or id == 32 or id == 113 or id == 124 or id == 89 or id == 102 or id == 1032 or id == 1897 or id == 1196 or id == 1066 or id == 1230 or id == 1213 or id == 1096 or id == 1883 or id == 1897 then\n\t\tif GetSkillLevel(id) == 1 then\n\t\t\tSetMomentum(10)\n\t\t\tRandomTaskTipEx(\"你获得10点杀气值，可以使用镇派武功了。\", \"momentumtip\")\n\t\tend\n\tend\nend",
+          "display_sha256": "b95aa67a82a56b57adcfb236b3c035132a2fb1fd2d4a20113885c99f2cb636a6",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/task/faction/faction_head.lua#L989-L999"
+        }
+      ],
+      "full_bytes_match_current_blob": true,
+      "original": {
+        "repository": "balbalbal-tech/gs",
+        "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+        "path": "script/task/faction/faction_head.lua",
+        "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/task/faction/faction_head.lua",
+        "git_blob_sha1": "41aaa67efcbdd2a1e4daff4051a553be533edc31"
+      }
+    },
+    {
+      "id": "O-42",
+      "current_repository": "balbalbal-tech/xinWuLin",
+      "current_commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "current_path": "server-business/Online/CombatSkills/Resources/wuying/42.lua",
+      "current_url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/CombatSkills/Resources/wuying/42.lua",
+      "display_encoding": "gb18030",
+      "bytes": 1248,
+      "git_blob_sha1": "7543e22c84e0bfffdc02dc86effe5abb3c07f76a",
+      "sha256": "1178b6cf12b87a1f9ded607b7c6a65bf6af8a3b230e44d410c1aff7bb97e33d4",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 48,
+          "text": "--技能: 无影脚\n\nInclude(\"\\\\script\\\\skill\\\\skillfunctions.lua\")\n\nSKILL = {\n\t--技能属性\n\n\tSKILL_LEVEL_BASE_ATTRIB\t  =\t--技能等级相关基本属性\n\t{\n\t{\"skill_burst_time\",{{1,12},{4,12},{5,18},{6,18},{7,22},{19,22}}},\n\t{\"skill_nextskill_wait_time\",{{1,6},{2,6},{3,7},{4,7},{5,7},{6,7},{7,8},{19,8}}},\n\t},\n\n\tSKILL_LEVEL_COST_ATTRIB\t  =\t--技能等级相关消耗属性\n\t{\n\t},\n\n\tSKILL_LEVEL_MISSLE_ATTRIB =\t--技能等级相关子弹属性\n\t{\n\t{\"skill_missle_num\",{{1,3},{2,3},{3,4},{4,4},{5,5},{6,5},{7,6},{19,6}}},\n\t},\n\n\t--魔法属性\n\n\t--属性值:\t普通攻击力 * X + (1 + 技能等级 * Y) * (力量 * A + 根骨 * B + 身法 * C + 内功 * D + 洞察 * E)\n\t--\t\t\t+ 武器外功攻击点 * F + Z\n\t--\t\t\t(其中,A,B,C,D,E,F,X,Y,Z为伤害因素.除Z外,其余各伤害因素为百分比数.)\n\n\t--成功几率:\t(属性值 * A + (自身等级 - 对方等级) * B + 技能等级 * C) * D + X\n\t--\t\t\t(其中,A,B,C,D,X为几率因素.除X外,其余各几率因素为百分比数.)\n\n\tSKILL_MAGIC_DAMAGE_ATTRIB =\t--技能等级相关伤害魔法属性\n\t{\n\t{magic=\"damage_life\",\n\tdamage_factor_x={{1,30},{9,70},{19,84}},\n\tprobability_factor_b={{1,20},{19,20}},\n\tprobability_factor_x={{1,100},{19,100}},\n\t}\n\t},\n\n\tSKILL_MAGIC_STATE_ATTRIB  =\t--技能等级相关状态魔法属性\n\t{\n\t},\n\n\tSKILL_MAGIC_IMME_ATTRIB   =\t--技能等级相关立即魔法属性\n\t{\n\t},\n}",
+          "display_sha256": "0a411a16d66bcdb61283dd499fe71fc4b2f1d28ad7534114b6d74df3dc759688",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E6%AD%A6%E5%83%A7/%E6%97%A0%E5%BD%B1%E8%84%9A.lua#L1-L48"
+        }
+      ],
+      "full_bytes_match_current_blob": true,
+      "original": {
+        "repository": "balbalbal-tech/gs",
+        "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+        "path": "script/skill/少林武僧/无影脚.lua",
+        "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E6%AD%A6%E5%83%A7/%E6%97%A0%E5%BD%B1%E8%84%9A.lua",
+        "git_blob_sha1": "7543e22c84e0bfffdc02dc86effe5abb3c07f76a"
+      }
+    },
+    {
+      "id": "O-188",
+      "current_repository": "balbalbal-tech/xinWuLin",
+      "current_commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "current_path": "server-business/Online/CombatSkills/Resources/wuying/188.lua",
+      "current_url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/CombatSkills/Resources/wuying/188.lua",
+      "display_encoding": "gb18030",
+      "bytes": 1172,
+      "git_blob_sha1": "c460bef6e6f8d0583d4abbb2fd8092010cdd1b4c",
+      "sha256": "ffcc54d4ac123c5f5d433b9e7bbe1ae41515b9899f1ac65ff53f3ac4687c1591",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 47,
+          "text": "--技能: 无影脚(子)\n\nInclude(\"\\\\script\\\\skill\\\\skillfunctions.lua\")\n\nSKILL = {\n\t--技能属性\n\n\tSKILL_LEVEL_BASE_ATTRIB\t  =\t--技能等级相关基本属性\n\t{\n\t{\"skill_nextskill_wait_time\",{{1,2},{8,2},{9,6},{19,6}}},\n\t},\n\n\tSKILL_LEVEL_COST_ATTRIB\t  =\t--技能等级相关消耗属性\n\t{\n\t},\n\n\tSKILL_LEVEL_MISSLE_ATTRIB =\t--技能等级相关子弹属性\n\t{\n\t{\"skill_missle_num\",{{1,1},{8,1},{9,2},{19,2}}},\n\t},\n\n\t--魔法属性\n\n\t--属性值:\t普通攻击力 * X + (1 + 技能等级 * Y) * (力量 * A + 根骨 * B + 身法 * C + 内功 * D + 洞察 * E)\n\t--\t\t\t+ 武器外功攻击点 * F + Z\n\t--\t\t\t(其中,A,B,C,D,E,F,X,Y,Z为伤害因素.除Z外,其余各伤害因素为百分比数.)\n\n\t--成功几率:\t(属性值 * A + (自身等级 - 对方等级) * B + 技能等级 * C) * D + X\n\t--\t\t\t(其中,A,B,C,D,X为几率因素.除X外,其余各几率因素为百分比数.)\n\n\tSKILL_MAGIC_DAMAGE_ATTRIB =\t--技能等级相关伤害魔法属性\n\t{\n\t{magic=\"damage_life\",\n\tdamage_factor_x={{1,30},{4,45},{5,90},{6,95},{7,90},{8,95},{9,100},{19,120}},\n\tprobability_factor_b={{1,20},{19,20}},\n\tprobability_factor_x={{1,100},{19,100}},\n\t}\n\t},\n\n\tSKILL_MAGIC_STATE_ATTRIB  =\t--技能等级相关状态魔法属性\n\t{\n\t},\n\n\tSKILL_MAGIC_IMME_ATTRIB   =\t--技能等级相关立即魔法属性\n\t{\n\t},\n}",
+          "display_sha256": "51af2b364450e199e5132a90ede72441fe7e52cd9f0e209e545b7b14a521bd9e",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E6%AD%A6%E5%83%A7/%E6%97%A0%E5%BD%B1%E8%84%9A%28%E5%AD%90%29.lua#L1-L47"
+        }
+      ],
+      "full_bytes_match_current_blob": true,
+      "original": {
+        "repository": "balbalbal-tech/gs",
+        "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+        "path": "script/skill/少林武僧/无影脚(子).lua",
+        "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E6%AD%A6%E5%83%A7/%E6%97%A0%E5%BD%B1%E8%84%9A%28%E5%AD%90%29.lua",
+        "git_blob_sha1": "c460bef6e6f8d0583d4abbb2fd8092010cdd1b4c"
+      }
+    },
+    {
+      "id": "O-189",
+      "current_repository": "balbalbal-tech/xinWuLin",
+      "current_commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "current_path": "server-business/Online/CombatSkills/Resources/wuying/189.lua",
+      "current_url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/CombatSkills/Resources/wuying/189.lua",
+      "display_encoding": "gb18030",
+      "bytes": 1340,
+      "git_blob_sha1": "ee5f4b86daf2b0733aeb3d5729a12c153b8299eb",
+      "sha256": "92e7fb8eab86bdd6c3034773a4882e417550131448d50905e55f8d39b7741e2c",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 49,
+          "text": "--技能: 无影脚(子子)\n\nInclude(\"\\\\script\\\\skill\\\\skillfunctions.lua\")\n\nSKILL = {\n\t--技能属性\n\n\tSKILL_LEVEL_BASE_ATTRIB\t  =\t--技能等级相关基本属性\n\t{\n\t{\"skill_sub_skill1_probability\",{{1,0},{3,0},{4,8},{8,12},{9,15},{19,15}}},\n\t{\"skill_sub_skill1_factor\",{{1,0},{3,0},{4,10},{8,18},{9,20},{19,20}}},\n\t{\"skill_sub_skill2_probability\",{{1,0},{7,0},{8,3},{9,5},{19,5}}},\n\t{\"skill_sub_skill2_factor\",{{1,0},{7,0},{8,9},{9,12},{19,12}}},\n\t},\n\n\tSKILL_LEVEL_COST_ATTRIB\t  =\t--技能等级相关消耗属性\n\t{\n\t},\n\n\tSKILL_LEVEL_MISSLE_ATTRIB =\t--技能等级相关子弹属性\n\t{\n\t},\n\n\t--魔法属性\n\n\t--属性值:\t普通攻击力 * X + (1 + 技能等级 * Y) * (力量 * A + 根骨 * B + 身法 * C + 内功 * D + 洞察 * E)\n\t--\t\t\t+ 武器外功攻击点 * F + Z\n\t--\t\t\t(其中,A,B,C,D,E,F,X,Y,Z为伤害因素.除Z外,其余各伤害因素为百分比数.)\n\n\t--成功几率:\t(属性值 * A + (自身等级 - 对方等级) * B + 技能等级 * C) * D + X\n\t--\t\t\t(其中,A,B,C,D,X为几率因素.除X外,其余各几率因素为百分比数.)\n\n\tSKILL_MAGIC_DAMAGE_ATTRIB =\t--技能等级相关伤害魔法属性\n\t{\n\t{magic=\"damage_life\",\n\tdamage_factor_x={{1,85},{4,100},{7,130},{8,150},{9,150},{19,180}},\n\tprobability_factor_b={{1,20},{19,20}},\n\tprobability_factor_x={{1,100},{19,100}},\n\t},\n\t},\n\n\tSKILL_MAGIC_STATE_ATTRIB  =\t--技能等级相关状态魔法属性\n\t{\n\t},\n\n\tSKILL_MAGIC_IMME_ATTRIB   =\t--技能等级相关立即魔法属性\n\t{\n\t},\n}",
+          "display_sha256": "e2dbf1b52aa705e317846a732783ed92420403c5d1570d17bb902030421129c4",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E6%AD%A6%E5%83%A7/%E6%97%A0%E5%BD%B1%E8%84%9A%28%E5%AD%90%E5%AD%90%29.lua#L1-L49"
+        }
+      ],
+      "full_bytes_match_current_blob": true,
+      "original": {
+        "repository": "balbalbal-tech/gs",
+        "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+        "path": "script/skill/少林武僧/无影脚(子子).lua",
+        "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E6%AD%A6%E5%83%A7/%E6%97%A0%E5%BD%B1%E8%84%9A%28%E5%AD%90%E5%AD%90%29.lua",
+        "git_blob_sha1": "ee5f4b86daf2b0733aeb3d5729a12c153b8299eb"
+      }
+    },
+    {
+      "id": "O-190",
+      "current_repository": "balbalbal-tech/xinWuLin",
+      "current_commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "current_path": "server-business/Online/CombatSkills/Resources/wuying/190.lua",
+      "current_url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/CombatSkills/Resources/wuying/190.lua",
+      "display_encoding": "gb18030",
+      "bytes": 1001,
+      "git_blob_sha1": "7560f8652f7698259ae8f82ef92db292e8bff905",
+      "sha256": "b4e56723828862411c2076f7eba0761a527e1859ca8c18042d67fcb601a67b52",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 43,
+          "text": "--技能: 无影脚(招1)\n\nInclude(\"\\\\script\\\\skill\\\\skillfunctions.lua\")\n\nSKILL = {\n\t--技能属性\n\n\tSKILL_LEVEL_BASE_ATTRIB\t  =\t--技能等级相关基本属性\n\t{\n\t},\n\n\tSKILL_LEVEL_COST_ATTRIB\t  =\t--技能等级相关消耗属性\n\t{\n\t},\n\n\tSKILL_LEVEL_MISSLE_ATTRIB =\t--技能等级相关子弹属性\n\t{\n\t},\n\n\t--魔法属性\n\n\t--属性值:\t普通攻击力 * X + (1 + 技能等级 * Y) * (力量 * A + 根骨 * B + 身法 * C + 内功 * D + 洞察 * E)\n\t--\t\t\t+ 武器外功攻击点 * F + Z\n\t--\t\t\t(其中,A,B,C,D,E,F,X,Y,Z为伤害因素.除Z外,其余各伤害因素为百分比数.)\n\n\t--成功几率:\t(属性值 * A + (自身等级 - 对方等级) * B + 技能等级 * C) * D + X\n\t--\t\t\t(其中,A,B,C,D,X为几率因素.除X外,其余各几率因素为百分比数.)\n\n\tSKILL_MAGIC_DAMAGE_ATTRIB =\t--技能等级相关伤害魔法属性\n\t{\n\t{magic=\"damage_life\",\n\tdamage_factor_x={{1,136},{2,147},{3,171},{4,181},{5,222},{6,242},{7,275},{8,308},{9,342},{19,410}},\n\t},\n\t},\n\n\tSKILL_MAGIC_STATE_ATTRIB  =\t--技能等级相关状态魔法属性\n\t{\n\t},\n\n\tSKILL_MAGIC_IMME_ATTRIB   =\t--技能等级相关立即魔法属性\n\t{\n\t},\n}",
+          "display_sha256": "759eadac0899572800f15daf0c8814990c56782bf32241559ec748438fe04007",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E6%AD%A6%E5%83%A7/%E6%97%A0%E5%BD%B1%E8%84%9A%28%E6%8B%9B1%29.lua#L1-L43"
+        }
+      ],
+      "full_bytes_match_current_blob": true,
+      "original": {
+        "repository": "balbalbal-tech/gs",
+        "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+        "path": "script/skill/少林武僧/无影脚(招1).lua",
+        "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E6%AD%A6%E5%83%A7/%E6%97%A0%E5%BD%B1%E8%84%9A%28%E6%8B%9B1%29.lua",
+        "git_blob_sha1": "7560f8652f7698259ae8f82ef92db292e8bff905"
+      }
+    },
+    {
+      "id": "O-191",
+      "current_repository": "balbalbal-tech/xinWuLin",
+      "current_commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "current_path": "server-business/Online/CombatSkills/Resources/wuying/191.lua",
+      "current_url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/CombatSkills/Resources/wuying/191.lua",
+      "display_encoding": "gb18030",
+      "bytes": 1001,
+      "git_blob_sha1": "26b691f102954ad9a330bbd70d5c21e22ea5615e",
+      "sha256": "ea7b401e6804db15736f980de3b938307412a09e6511766388586bfe6821afb2",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 43,
+          "text": "--技能: 无影脚(招2)\n\nInclude(\"\\\\script\\\\skill\\\\skillfunctions.lua\")\n\nSKILL = {\n\t--技能属性\n\n\tSKILL_LEVEL_BASE_ATTRIB\t  =\t--技能等级相关基本属性\n\t{\n\t},\n\n\tSKILL_LEVEL_COST_ATTRIB\t  =\t--技能等级相关消耗属性\n\t{\n\t},\n\n\tSKILL_LEVEL_MISSLE_ATTRIB =\t--技能等级相关子弹属性\n\t{\n\t},\n\n\t--魔法属性\n\n\t--属性值:\t普通攻击力 * X + (1 + 技能等级 * Y) * (力量 * A + 根骨 * B + 身法 * C + 内功 * D + 洞察 * E)\n\t--\t\t\t+ 武器外功攻击点 * F + Z\n\t--\t\t\t(其中,A,B,C,D,E,F,X,Y,Z为伤害因素.除Z外,其余各伤害因素为百分比数.)\n\n\t--成功几率:\t(属性值 * A + (自身等级 - 对方等级) * B + 技能等级 * C) * D + X\n\t--\t\t\t(其中,A,B,C,D,X为几率因素.除X外,其余各几率因素为百分比数.)\n\n\tSKILL_MAGIC_DAMAGE_ATTRIB =\t--技能等级相关伤害魔法属性\n\t{\n\t{magic=\"damage_life\",\n\tdamage_factor_x={{1,188},{2,205},{3,242},{4,262},{5,335},{6,365},{7,420},{8,467},{9,535},{19,642}},\n\t},\n\t},\n\n\tSKILL_MAGIC_STATE_ATTRIB  =\t--技能等级相关状态魔法属性\n\t{\n\t},\n\n\tSKILL_MAGIC_IMME_ATTRIB   =\t--技能等级相关立即魔法属性\n\t{\n\t},\n}",
+          "display_sha256": "03fa896fce0d318b89416a711e8e2ea2119e43d4263c483c7c3bf02d69e360d1",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E6%AD%A6%E5%83%A7/%E6%97%A0%E5%BD%B1%E8%84%9A%28%E6%8B%9B2%29.lua#L1-L43"
+        }
+      ],
+      "full_bytes_match_current_blob": true,
+      "original": {
+        "repository": "balbalbal-tech/gs",
+        "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+        "path": "script/skill/少林武僧/无影脚(招2).lua",
+        "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E6%AD%A6%E5%83%A7/%E6%97%A0%E5%BD%B1%E8%84%9A%28%E6%8B%9B2%29.lua",
+        "git_blob_sha1": "26b691f102954ad9a330bbd70d5c21e22ea5615e"
+      }
+    },
+    {
+      "id": "C-IDENTITY",
+      "current_repository": "balbalbal-tech/xinWuLin",
+      "current_commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "current_path": "server-business/Online/ActiveSkills/WuyingSource.cs",
+      "current_url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/ActiveSkills/WuyingSource.cs",
+      "display_encoding": "utf-8",
+      "bytes": 1761,
+      "git_blob_sha1": "68e89c37fd949b0b704809dc57a37ebd0c4c736b",
+      "sha256": "2fe694e6e2fe8a675011c7d29f35cfca050a2df4de4f560b0c16cc257c4d13e4",
+      "excerpts": [
+        {
+          "start_line": 3,
+          "end_line": 23,
+          "text": "// Original GS42/L1 evidence only. The executable scope is deliberately one\n// primary; these facts do not authorize 188/189/190/191 or any missile dispatch.\ninternal static class WuyingSource\n{\n    internal const string Commit = \"5988037fa7f800370581c30c23d3b12a37655a9c\";\n    internal const string RootBlob = \"7543e22c84e0bfffdc02dc86effe5abb3c07f76a\";\n    internal const string RootSha256 = \"1178b6cf12b87a1f9ded607b7c6a65bf6af8a3b230e44d410c1aff7bb97e33d4\";\n    internal const int SkillId = 42, DisplaySkillId = 11076, Level = 1;\n    internal const int GasCost = 3, ManaCost = 0, DamageX = 30, DamageProbabilityB = 20;\n    internal const int DamageProbabilityD = 100, DamageProbabilityX = 100;\n    internal const int DamageType = 1, Series = 7, UseAr = 1, WeaponLimit = 1;\n    internal const int FormerSkillId = 38951, NextSkillId = 188, MissileId = 55;\n    // Values below preserve their original raw units. In particular, a Lua\n    // override is not interchangeable with skills.txt's default or Unity ms.\n    internal const int TableBurstRaw = 18, TableNextWaitRaw = 12, MissileWaitRaw = 5;\n    internal const int LuaBurstRaw = 12, LuaNextWaitRaw = 6, LuaMissileCount = 3;\n    internal const string DamageVector = \"damage_life,0,0,0,0,0,0,0,30,0,0,0,20,0,100,100\";\n    internal const string StateVector = \"\"; // The original root has no state attribute.\n    internal static readonly IReadOnlyList<int> UnityStageMilliseconds = Array.AsReadOnly(new[] { 0, 0, 566, 133 });\n    internal static readonly IReadOnlyList<int> UnityDamageEffectIds = Array.AsReadOnly(new[] { 189, 201, 202 });\n    internal static readonly IReadOnlyList<int> UnityDamageDelayMilliseconds = Array.AsReadOnly(new[] { 0, 300, 600 });",
+          "display_sha256": "8bb7029fc004ad3b49cfd6e836d718e2d8da7b336ed01ee85307d9994b4d23af",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/ActiveSkills/WuyingSource.cs#L3-L23"
+        }
+      ],
+      "full_bytes_match_current_blob": true
+    },
+    {
+      "id": "C-PARAMETERS",
+      "current_repository": "balbalbal-tech/xinWuLin",
+      "current_commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "current_path": "server-business/Online/ActiveSkills/WuyingThreeImpactSource.cs",
+      "current_url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/ActiveSkills/WuyingThreeImpactSource.cs",
+      "display_encoding": "utf-8",
+      "bytes": 4274,
+      "git_blob_sha1": "7808f4adcb3cf858d8da5332fc2c6242b1c9ce5e",
+      "sha256": "92beed765000a9dfc600593c40f3bf95a22a0d5f7d05bd2b0f5f8a68ed87a7cc",
+      "excerpts": [
+        {
+          "start_line": 4,
+          "end_line": 16,
+          "text": "// GS Lua coefficients and Unity effect delays are separately pinned. Combining\n// them is this explicitly NEW, finite L1 policy, not the native GS visit clock.\ninternal static class WuyingThreeImpactSource\n{\n    internal readonly record struct Impact(int Ordinal, int GsSkillId, int UnityEffectId, int DelayMilliseconds, int DamageX);\n    internal static IReadOnlyList<Impact> Impacts { get; } = Array.AsReadOnly(new[]\n    {\n        new Impact(1, 42, 189, 0, 30),\n        new Impact(2, 188, 201, 300, 30),\n        new Impact(3, 189, 202, 600, 85)\n    });\n    internal static Impact ForOrdinal(int ordinal) => ordinal is >= 1 and <= 3 ? Impacts[ordinal - 1] :\n        throw new NotSupportedException(\"wuying_three_ordinal_outside_closed_plan\");",
+          "display_sha256": "b028ea4e1584314d2955dce1ab3318fe41dfbdd4e644a3067f236bc19ab57a7f",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/ActiveSkills/WuyingThreeImpactSource.cs#L4-L16"
+        },
+        {
+          "start_line": 27,
+          "end_line": 61,
+          "text": "    {\n        string root=Path.Combine(AppContext.BaseDirectory,\"CombatSkills\",\"Resources\");\n        var values=new Dictionary<int,SourceDamageLifeParameters>();\n        foreach(var impact in Impacts)\n            values.Add(impact.GsSkillId,ReadDamageParameters(impact.GsSkillId,\n                SourceAssetBytes.ReadBounded(Path.Combine(root,\"native\",\"skillfunctions.lua\"),65536),\n                SourceAssetBytes.ReadBounded(Path.Combine(root,\"wuying\",impact.GsSkillId+\".lua\"),262144)));\n        return new System.Collections.ObjectModel.ReadOnlyDictionary<int,SourceDamageLifeParameters>(values);\n    });\n    internal static SourceDamageLifeParameters DamageParameters(int sourceSkillId)\n    {\n        if(sourceSkillId is not(42 or 188 or 189))\n            throw new NotSupportedException(\"wuying_damage_source_not_admitted\");\n        return Parameters.Value[sourceSkillId];\n    }\n    internal static SourceDamageLifeParameters ReadDamageParameters(int sourceSkillId,byte[] helper,byte[] script)\n    {\n        if(sourceSkillId is not(42 or 188 or 189))\n            throw new NotSupportedException(\"wuying_damage_source_not_admitted\");\n        ArgumentNullException.ThrowIfNull(helper);ArgumentNullException.ThrowIfNull(script);\n        SourceAssetBytes.Require(helper,65536,\"wuying_helper_size\");\n        SourceAssetBytes.Require(script,262144,\"wuying_script_size\");\n        // The source master table bounds the reader; the existing owner still\n        // admits L1 only. No child registration or source clock conversion.\n        int maximum=SourceSkillConfiguration.Current.Require(sourceSkillId).MaxLevel\n            ??throw new InvalidDataException(\"wuying_damage_source_level\");\n        var records=SourceSkillLiteralReader.ReadLevel(helper,script,1,maximum);\n        return SourceSingleXzDamageParameters.Compile(records);\n    }\n    internal static void Validate()\n    {\n        if (!Impacts.Select(i => i.GsSkillId).SequenceEqual(new[] { 42, 188, 189 }) ||\n            !Impacts.Select(i => i.DamageX).SequenceEqual(new[] { 30, 30, 85 }) ||\n            !Impacts.Select(i => i.DelayMilliseconds).SequenceEqual(new[] { 0, 300, 600 }))\n            throw new InvalidDataException(\"wuying_three_source_identity\");",
+          "display_sha256": "ba283729efbd8ba80b6a28524450584b58c508ba1da55ab556f60b01a45f6640",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/ActiveSkills/WuyingThreeImpactSource.cs#L27-L61"
+        },
+        {
+          "start_line": 62,
+          "end_line": 72,
+          "text": "    }\n    internal static void ValidateOriginalSources(string combatSkillsResourceRoot)\n    {\n        Validate();\n        foreach (var source in OriginalSha256)\n        {\n            var bytes = SourceAssetBytes.ReadBounded(Path.Combine(combatSkillsResourceRoot, \"wuying\", source.Key + \".lua\"),262144);\n            SourceAssetBytes.Require(bytes,262144,\"wuying_script_size\");\n        }\n    }\n}",
+          "display_sha256": "f9dd6cde845f046a8c320e72b84ab006a6d4ab505a44a253dfc28df7538404a1",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/ActiveSkills/WuyingThreeImpactSource.cs#L62-L72"
+        }
+      ],
+      "full_bytes_match_current_blob": true
+    },
+    {
+      "id": "C-ARITHMETIC",
+      "current_repository": "balbalbal-tech/xinWuLin",
+      "current_commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "current_path": "server-business/Online/ActiveSkills/WuyingThreeImpactCombatArithmetic.cs",
+      "current_url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/ActiveSkills/WuyingThreeImpactCombatArithmetic.cs",
+      "display_encoding": "utf-8",
+      "bytes": 7335,
+      "git_blob_sha1": "a45f51936809c9cd1bec3535fd666e7ec88ee279",
+      "sha256": "8d0ae18645b8f7b0f8f9b1f19a1b5876fbad922d7af212f82743d599f3df3d85",
+      "excerpts": [
+        {
+          "start_line": 9,
+          "end_line": 24,
+          "text": "// NEW finite three-impact arithmetic. Each authoritative ordinal independently\n// samples against the current live HP with continuous per-character RNG streams.\n// This helper neither schedules hits nor authorizes a target or standalone child.\ninternal static class WuyingThreeImpactCombatArithmetic\n{\n    internal const string Contract = \"NEW-wuying42-188-189-L1-three-impact-v2\";\n    internal const string CanonicalRules =\n        \"root42-mobile11076-L1-real1005-Gas3-MP0-cost-once;source-ordinals42,188,189-X30,30,85-PB20-PD100-PX100;\" +\n        \"source-Type1-Series7-UseAR1-WeaponLimit1-no-state;Unity-stage2-effects189,201,202-delay0,300,600ms;\" +\n        \"NEW-pinned-target-creation-same-accepted-snapshot-each-impact-currentHP-independent-hit-sample-critical;\" +\n        \"NEW-continuous-private-probability3877+29573-and-independent-external1664525+1013904223;\" +\n        \"source-Type1-mode0-actual-glove-sampling-with-two-P0-overrides-on-hit;\" +\n        \"NEW-L1-route0-fivebase10-Dacheng-accuracy120-hitcap95-defense4-percent3-penetration10-seriesindices0,0;\" +\n        \"source189-L1-sub190-sub191-probability0-factor0;NEW-substitution-disabled-byte-RNG-not-reconstructed;\" +\n        \"no-native-GS-nextwait-unit-conversion-no-missile55-no-AOE-no-independent188189190191-admission;\" +\n        \"NEW-one-authoritative-outcome-per-ordinal-miss-consumes-ordinal-no-refund-cancel-death-scope-retirement-stops-pending\";",
+          "display_sha256": "d221d4baae8a8b2321d535036bb950092a355e6a1e27173d3be97583bb922448",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/ActiveSkills/WuyingThreeImpactCombatArithmetic.cs#L9-L24"
+        },
+        {
+          "start_line": 33,
+          "end_line": 64,
+          "text": "    internal static BladeRootCombatTrace Resolve(int ordinal, LuohanMagicAttackSnapshot s, int hp, uint probabilitySeed, uint externalSeed,\n        MobileBladeTargetHealthPolicy health, MobileDachengPassiveGrant? grant)\n    {\n        ValidateSource();\n        var source = WuyingThreeImpactSource.ForOrdinal(ordinal);\n        if (!MobileBladeRootEnduranceContract.IsKnownHealthPolicy(health) || hp < 1 || hp > health.MaxHp || s.Version != 1 ||\n            s.PlayerLevel != 1 || s.PlayerRoute != 0 || s.Detail != 0 || s.Durability != 70 || s.WeaponGuid == 0 ||\n            s.WeaponSerial != s.WeaponGuid || s.SourceInstanceId != 2 || s.SourceGeneration != 1 ||\n            s.Attributes != BladeRootCombatArithmetic.ProjectTestAttributes(1, 0))\n            throw new NotSupportedException(\"wuying_three_magic_finite_domain\");\n        var rebuilt = GsFoundation.EquipmentAttackSource.EquipmentAttackSource.RebuildOrdinaryWeapon(\n            MobileTumoEquipmentPolicy.GloveTemplate, s.ItemSeed, s.CreationTime);\n        if (s.PhysicalPacked != rebuilt.PhysicalPacked || s.MagicPacked != rebuilt.MagicPacked || s.WeaponSeries != rebuilt.Series)\n            throw new InvalidDataException(\"wuying_three_magic_source_item\");\n        var projected = Project(s);\n        if (s.Physical != projected.Physical || s.Magic != projected.Magic)\n            throw new InvalidDataException(\"wuying_three_magic_projection\");\n        var parameters = WuyingThreeImpactSource.DamageParameters(source.GsSkillId);\n        int accuracy = BladeRootCombatArithmetic.DachengAccuracy(grant);\n        int rate = TrainingArithmetic.HitRate(new(accuracy, 0, 0, 0, 10, 10, 5, 95));\n        var hit = TrainingArithmetic.DrawProbability(probabilitySeed, rate);\n        uint probability = hit.NextSeed, external = externalSeed;\n        int draws = 1, externalDraws = 0;\n        int? actorDraw = null, weaponDraw = null, attack = null, weapon = null, raw = null;\n        ProbabilityDraw? factor = null, maximum = null, midpoint = null;\n        ActiveDamageTrace? type1 = null;\n        BladeRootCombatSettlement? settlement = null;\n        int factorProbability = TrainingArithmetic.Probability(new(parameters.PA, parameters.PB, parameters.PC, parameters.PD, parameters.PX, 0, 0, 1));\n        if (!hit.Passed) return Trace(\"miss\");\n        factor = TrainingArithmetic.DrawProbability(probability, factorProbability);\n        probability = factor.Value.NextSeed; draws++;\n        if (!factor.Value.Passed) return Trace(\"factor_miss\");",
+          "display_sha256": "ded51f3ac214088b44e2328cf91a4b864ce975b2202fb44f4de7f0b28c886725",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/ActiveSkills/WuyingThreeImpactCombatArithmetic.cs#L33-L64"
+        }
+      ],
+      "full_bytes_match_current_blob": true
+    },
+    {
+      "id": "C-SCHEDULE",
+      "current_repository": "balbalbal-tech/xinWuLin",
+      "current_commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "current_path": "server-business/Online/ActiveSkills/WuyingThreeSchedulePolicy.cs",
+      "current_url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/ActiveSkills/WuyingThreeSchedulePolicy.cs",
+      "display_encoding": "utf-8",
+      "bytes": 4262,
+      "git_blob_sha1": "f06a47c0ec389ddfd9f7c1fe45642f2797156b81",
+      "sha256": "ab9adb0cb02b8385206cb76e3b7bb9634054ead8211fe86f77cd0219131a13ce",
+      "excerpts": [
+        {
+          "start_line": 13,
+          "end_line": 25,
+          "text": "// Pure scheduling contract only. Never starts a timer, mutates HP/seeds/state,\n// or marks an ordinal consumed. The single authoritative writer commits an\n// outcome and only THEN supplies nextOrdinal+1. Late ticks return at most one.\ninternal static class WuyingThreeSchedulePolicy\n{\n    internal const string DefinitionId = \"gs42-mobile11076-l1-three-impact-v2\";\n    internal const string PolicyId = \"NEW-wuying42-three-schedule-fence-v2\";\n    internal readonly record struct Slot(int Ordinal, int SourceSkillId, int DelayMilliseconds);\n    internal static IReadOnlyList<Slot> Plan { get; } = Array.AsReadOnly(new[]\n    {\n        new Slot(1,42,0), new Slot(2,188,300), new Slot(3,189,600)\n    });\n    private static bool Text(string value)=>!string.IsNullOrWhiteSpace(value)&&value.Length<=128;",
+          "display_sha256": "a0b4d1ce382ebf76b55ccf2290a26fe5fcff75b2718c6e4246da720b28767c0e",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/ActiveSkills/WuyingThreeSchedulePolicy.cs#L13-L25"
+        },
+        {
+          "start_line": 33,
+          "end_line": 53,
+          "text": "    private static WuyingThreeScheduleDecision Stop(string reason)=>new(WuyingThreeScheduleDecisionKind.Stop,null,null,null,reason);\n    internal static WuyingThreeScheduleDecision Decide(WuyingThreeScheduleFence accepted,int nextOrdinal,\n        long elapsedFromActual195Milliseconds,WuyingThreeScheduleCurrent current,WuyingThreeScheduleFence? cancelledFence)\n    {\n        ValidateAccepted(accepted);\n        if(nextOrdinal is <1 or >4||elapsedFromActual195Milliseconds<0)throw new ArgumentOutOfRangeException(\"wuying_three_schedule_clock_or_ordinal\");\n        if(nextOrdinal==4)return Stop(\"three-ordinals-complete\");\n        if(cancelledFence==accepted)return Stop(\"cancelled\");\n        if(current is null||current.Fence is null)return Stop(\"owner-retired\");\n        var c=current.Fence;\n        if(c.CasterUid!=accepted.CasterUid||c.CasterCreation!=accepted.CasterCreation)return Stop(\"caster-retired\");\n        if(c.ScopeEpoch!=accepted.ScopeEpoch||c.MapId!=accepted.MapId)return Stop(\"scope-retired\");\n        if(c.TargetUid!=accepted.TargetUid||c.TargetCreation!=accepted.TargetCreation||c.TargetSessionEpoch!=accepted.TargetSessionEpoch)return Stop(\"target-replaced\");\n        if(c.OperationId!=accepted.OperationId||c.CastSequence!=accepted.CastSequence||c.CastSerial!=accepted.CastSerial||\n            c.DefinitionId!=accepted.DefinitionId||c.DefinitionDigest!=accepted.DefinitionDigest)return Stop(\"accepted-fence-replaced\");\n        if(!current.CasterAlive)return Stop(\"caster-dead\");\n        if(!current.TargetAlive||current.TargetHp==0)return Stop(\"target-dead\");\n        if(current.TargetHp<0)throw new InvalidDataException(\"wuying_three_schedule_negative_live_HP\");\n        var slot=Plan[nextOrdinal-1];\n        return new(elapsedFromActual195Milliseconds<slot.DelayMilliseconds?WuyingThreeScheduleDecisionKind.Wait:WuyingThreeScheduleDecisionKind.DueOrdinal,\n            slot.Ordinal,slot.SourceSkillId,slot.DelayMilliseconds,\"\");",
+          "display_sha256": "38c75e07ab0fb872ac0d6188686c63017d86405d242356c0c5114c719f1e7542",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/ActiveSkills/WuyingThreeSchedulePolicy.cs#L33-L53"
+        }
+      ],
+      "full_bytes_match_current_blob": true
+    },
+    {
+      "id": "C-CLOCK",
+      "current_repository": "balbalbal-tech/xinWuLin",
+      "current_commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "current_path": "server-business/Online/BusinessServer.MobileWuyingThree.cs",
+      "current_url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessServer.MobileWuyingThree.cs",
+      "display_encoding": "utf-8",
+      "bytes": 1769,
+      "git_blob_sha1": "681450b02dffb2c15f5c25cf480dfa8986831d68",
+      "sha256": "230b801a7775ff7eaaa2ca2ba9ba7bd388adf9cdc99bab36fcf41f42d13f41a2",
+      "excerpts": [
+        {
+          "start_line": 6,
+          "end_line": 30,
+          "text": "    // Runtime-only monotonic anchor. It is deliberately not reconstructed from\n    // wall-clock receipt times after reconnect or cold load: those paths cancel.\n    private long WuyingElapsed(TumoCast cast)\n    {\n        if(cast.WuyingFirstImpactTimestamp is not long start)\n            throw new InvalidOperationException(\"wuying_three_first_clock_missing\");\n        double elapsed=_time.GetElapsedTime(start,_time.GetTimestamp()).TotalMilliseconds;\n        if(!double.IsFinite(elapsed)||elapsed<0||elapsed>long.MaxValue)\n            throw new InvalidOperationException(\"wuying_three_monotonic_clock\");\n        return checked((long)Math.Floor(elapsed));\n    }\n    private WuyingThreeScheduleFence WuyingScheduleFence(Peer peer,MobileSelection scope,TumoCast cast,StoredMobileTumoCast receipt)\n    {\n        var live=cast.Target.Creature.Capture();\n        return new(cast.Definition.DefinitionId,cast.Definition.ConfigurationDigest,receipt.OperationId,\n            receipt.Sequence,receipt.Serial,scope.Character,BladeObserverCreation(scope),TumoSessionFor(peer).Token,\n            scope.Map.MobileMapId,cast.Target.Subject.SourceNpcId,PracticeCreation(live.CreationIdentity),_mobilePracticeWorldEpoch);\n    }\n    private WuyingThreeScheduleCurrent WuyingCurrent(Peer peer,MobileSelection scope,TumoCast cast,StoredMobileTumoCast receipt)\n    {\n        var live=cast.Target.Creature.Capture();\n        return new(WuyingScheduleFence(peer,scope,cast,receipt),\n            _store.State.MobileMetricRecords[scope.Character].Resources.Hp>0&&!MobilePlayerIsDead(peer),\n            live.Live&&!live.IsDead,checked((int)live.ResourceState.Hp));\n    }",
+          "display_sha256": "ac859a0f30ba36fefa45611179d027b81092afd6e5a946710d8449aacac834d3",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessServer.MobileWuyingThree.cs#L6-L30"
+        }
+      ],
+      "full_bytes_match_current_blob": true
+    },
+    {
+      "id": "C-PUBLISH",
+      "current_repository": "balbalbal-tech/xinWuLin",
+      "current_commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "current_path": "server-business/Online/BusinessServer.MobileBladeRootCombat.cs",
+      "current_url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessServer.MobileBladeRootCombat.cs",
+      "display_encoding": "utf-8",
+      "bytes": 11739,
+      "git_blob_sha1": "07a059eeb038190bf3164176edd68247b72d19f6",
+      "sha256": "640591081ca41ccd697feba24bd7a9edc7a3586765967af20667be82ae22c30d",
+      "excerpts": [
+        {
+          "start_line": 80,
+          "end_line": 112,
+          "text": "        uint? targetUid=MobileBladeRootFieldEnabled||MobileBladeRootEnduranceEnabled?entry.Subject.SourceNpcId:null;\n        long tripleElapsed=triple&&ordinal>1?WuyingElapsed(cast):0;\n        long lieyangElapsed=lieyang?LieyangElapsed(cast):0;\n        long jingangElapsed=jingang?JingangElapsed(cast):0;\n        var result=CommitTumo(peer,next=>\n        {\n            var impact=jingang?\n            MobileBladeRootCombatPolicy.StageJingangCleanupImpact(next,scope.Character,checked((int)cast.Lease.CharacterGeneration),\n                root.Sequence,Now,frame,_mobilePracticeWorldEpoch,PracticeCreation(cast.TargetCreation),proof.Revision,checked((int)proof.Hp),targetUid,jingangElapsed):lieyang?\n            MobileBladeRootCombatPolicy.StageLieyangImpact(next,scope.Character,checked((int)cast.Lease.CharacterGeneration),\n                root.Sequence,Now,frame,_mobilePracticeWorldEpoch,PracticeCreation(cast.TargetCreation),proof.Revision,checked((int)proof.Hp),targetUid,ordinal,lieyangElapsed):triple?\n            MobileBladeRootCombatPolicy.StageWuyingThreeImpact(next,scope.Character,checked((int)cast.Lease.CharacterGeneration),\n                root.Sequence,Now,frame,_mobilePracticeWorldEpoch,PracticeCreation(cast.TargetCreation),proof.Revision,checked((int)proof.Hp),targetUid,ordinal,tripleElapsed):ordinal==1?\n            MobileBladeRootCombatPolicy.StageImpact(next,scope.Character,\n                checked((int)cast.Lease.CharacterGeneration),root.Sequence,Now,frame,_mobilePracticeWorldEpoch,\n                PracticeCreation(cast.TargetCreation),proof.Revision,checked((int)proof.Hp),targetUid,acceptedCoreFrame,ordinaryPoint,ordinaryCoreFrame):\n            MobileBladeRootCombatPolicy.StageFollowupImpact(next,scope.Character,\n                checked((int)cast.Lease.CharacterGeneration),root.Sequence,Now,frame,_mobilePracticeWorldEpoch,\n                PracticeCreation(cast.TargetCreation),proof.Revision,checked((int)proof.Hp),targetUid,acceptedCoreFrame);\n            slowProof=StageOrdinaryLieyangSlow(next,scope.Character,entry,proof,impact,ordinal);\n            return impact;\n        },Validate);\n        try\n        {\n            if(RegisteredTargetsEnabled)RegisteredTargetObservationForTest?.Invoke(\"before-impact\",scope.Character,entry.Subject.SourceNpcId);\n            long hp=entry.Creature.ApplyCombatDamage(proof,result.Trace.Damage);\n            if(hp!=result.Trace.HpAfter)throw new InvalidOperationException(\"blade_root_health_publication_mismatch\");\n            if(RegisteredTargetsEnabled)RegisteredTargetObservationForTest?.Invoke(\"after-impact\",scope.Character,entry.Subject.SourceNpcId);\n            CompleteOrdinaryLieyangSlow(peer,scope,cast,slowProof);\n        }\n        catch{EnterMobileGlobalRecovery();throw;}\n        if(triple&&ordinal==1)cast.WuyingFirstImpactTimestamp=_time.GetTimestamp();\n        var committed=_store.State.MobileTumoCasts![scope.Character].Casts.Last();",
+          "display_sha256": "12ca2e27ea6ddc659e94848b0fefaeb845d0cf523213b23a8d4d89cac2f061dc",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessServer.MobileBladeRootCombat.cs#L80-L112"
+        }
+      ],
+      "full_bytes_match_current_blob": true
+    },
+    {
+      "id": "C-HOST",
+      "current_repository": "balbalbal-tech/xinWuLin",
+      "current_commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "current_path": "server-business/Online/BusinessServer.MobileTumoDemo.cs",
+      "current_url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessServer.MobileTumoDemo.cs",
+      "display_encoding": "utf-8",
+      "bytes": 44214,
+      "git_blob_sha1": "1f122738086871f9be96efb2eed87d489e3f0406",
+      "sha256": "ae552c91ab1cc2c92000b9ec3d6c464675fac5cc7e0f872a08fee9ff497d950f",
+      "excerpts": [
+        {
+          "start_line": 284,
+          "end_line": 309,
+          "text": "            var receipt=CommitTumo(peer,next=>\n            {\n                var accepted=MobileTumoDemoPolicy.StageAccept(next,id,checked((int)scope.PlayerConnection!.CharacterGeneration),\n                operation,requestHash,request.SpellSerial,acceptedAt,metric.Resources.Mp,metric.Resources.MaxMp,PracticeCreation(target.CreationIdentity),definition,MobileBladeRootCombatEnabled?_mobilePracticeWorldEpoch:null,MobileBladeRootFieldEnabled||MobileBladeRootEnduranceEnabled?target.Subject.SourceNpcId:null,targetDefense,ordinaryDispatchFrame,ordinaryPoint,MobileAggregatedQiRecoveryContract.IsResourceDefinition(definition.DefinitionId)?session.Token:null,session.Cast is null,ConfiguredCombatApproval(peer,id),RegisteredFromWire(request.RegisteredTarget));\n                accepted=MobileLieyangSlowStorePolicy.StageAccepted(next,id,accepted,slowChase);\n                return MobileLuohanFetterStorePolicy.StageAccepted(next,id,accepted,peer.BladeRootEnemyChaseAccepted&&target.Creature.RootEnemyChaseEnabled,SourcePrimaryFetterEntropyForTest,LuohanFetterEntropyForTest);\n            },Validate);\n            committed=true;\n            try{if(mana is not null){scope.Registry.ApplyMetricMana(mana);PublishMobilePracticeMana(peer,scope,mana.MpAfter,mana.MaxMp);}}\n            catch{EnterMobileGlobalRecovery();throw;}\n            if(RegisteredTargetsEnabled)RegisteredTargetObservationForTest?.Invoke(\"accepted\",id,target.Subject.SourceNpcId);\n            ulong instance=((ulong)id<<32)|checked((uint)receipt.Sequence);\n            var stage=new MobileSpellStage(scope.Hero,position,request.Direction,instance,checked((uint)definition.DisplaySkillId),checked((uint)definition.Level),request.Target,npc.Position,request.SpellSerial,0,0,0,1);\n            session.Cast=new(scope.PlayerConnection!,target,receipt,definition,stage,_time.GetTimestamp(),session.MovementSerial);\n            if(MobilePlayerRootBatch2Contract.IsWuyingThree(definition.DefinitionId))session.Cast.WuyingAcceptedFence=WuyingScheduleFence(peer,scope,session.Cast,receipt);\n            if(MobileAggregatedQiRecoveryContract.IsLieyangFamily(definition.DefinitionId))session.Cast.LieyangAcceptedFence=LieyangScheduleFence(peer,scope,session.Cast,receipt);\n            SendMobile(peer,MobileWorldCodec.EncodeSpellCastResponse(new(request.SpellSerial,instance,0)));\n            SendMobile(peer,MobileWorldCodec.EncodeSpellStage(193,stage with{AnimationTime=definition.ChantMilliseconds}));\n            // Existing zero-Chant definitions keep immediate194. Source46 has\n            // actual nonzero Chant; its194 and195 await the same monotonic clock.\n            if(definition.ChantMilliseconds==0)\n            {\n                session.Cast.ChannelSent=true;\n                SendMobile(peer,MobileWorldCodec.EncodeSpellStage(194,stage with{AnimationTime=definition.ChannelMilliseconds}));\n            }\n            BeginMobileBladeObserver(peer,scope,session.Cast);",
+          "display_sha256": "056bb52fbadc093ad6dcc07bdcc1b0b1fdac64c7e370156f467b733f7feb5c78",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessServer.MobileTumoDemo.cs#L284-L309"
+        },
+        {
+          "start_line": 387,
+          "end_line": 402,
+          "text": "                        if(!cancelled&&MobileBladeRootCombatEnabled&&MobilePlayerRootBatch2Contract.IsWuyingThree(cast.Definition.DefinitionId)&&\n                            cast.CastSent&&!MobileWuyingThreePolicy.Complete(root.WuyingThree))\n                        {\n                            if(!TumoHeldImpactTargetCurrent(scope,cast))cancelled=true;\n                            else\n                            {\n                                long hitElapsed=WuyingElapsed(cast);\n                                var decision=WuyingThreeSchedulePolicy.Decide(cast.WuyingAcceptedFence??throw new InvalidOperationException(\"wuying_accepted_fence_missing\"),\n                                    MobileBladeRootCombatPolicy.Impacts(root).Count+1,hitElapsed,WuyingCurrent(peer,scope,cast,root),null);\n                                if(decision.Kind==WuyingThreeScheduleDecisionKind.Stop)cancelled=true;\n                                else if(decision.Kind==WuyingThreeScheduleDecisionKind.DueOrdinal)\n                                {\n                                    CommitAndPublishBladeRootImpact(peer,scope,cast,root,decision.Ordinal!.Value);\n                                    root=_store.State.MobileTumoCasts![scope.Character].Casts.Last();\n                                }\n                            }",
+          "display_sha256": "e8dc0838971ee74c0298f3811b294064f96b971af7407f463e023056d5f8a5f9",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessServer.MobileTumoDemo.cs#L387-L402"
+        }
+      ],
+      "full_bytes_match_current_blob": true
+    },
+    {
+      "id": "C-JOURNAL",
+      "current_repository": "balbalbal-tech/xinWuLin",
+      "current_commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "current_path": "server-business/Online/BusinessStore.MobileWuyingThree.cs",
+      "current_url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessStore.MobileWuyingThree.cs",
+      "display_encoding": "utf-8",
+      "bytes": 8590,
+      "git_blob_sha1": "7fd57d1c92acca5f7f4a78b78152f68e183008da",
+      "sha256": "82554934806b095e09c8246029a2becc306c39e9f365aff53486da6ae54c5459",
+      "excerpts": [
+        {
+          "start_line": 18,
+          "end_line": 45,
+          "text": "    [JsonRequired] public int Ordinal { get; init; }\n    [JsonRequired] public int SourceSkillId { get; init; }\n    // NEW monotonic runtime elapsed since the first committed195/ordinal1.\n    // Not UTC subtraction, GS frames, or an original source timer unit.\n    [JsonRequired] public long ElapsedFromFirstMs { get; init; }\n    [JsonRequired] public StoredMobileBladeRootImpact Impact { get; init; } = null!;\n}\n\n// Pure helpers only: no clock, HP write, owner random cursor, save mutation,\n// definition activation, charge/refund, or publication. The caller commits the\n// returned journal atomically with its live-health lease and existing owner RNG.\ninternal static class MobileWuyingThreePolicy\n{\n    internal const string PolicyId = \"NEW-wuying42-three-journal-v2\";\n    internal static StoredMobileWuyingThreePlan Create() => new();\n    internal static int SourceFor(int ordinal) => WuyingThreeImpactSource.ForOrdinal(ordinal).GsSkillId;\n    internal static int DelayFor(int ordinal) => WuyingThreeImpactSource.ForOrdinal(ordinal).DelayMilliseconds;\n\n    internal static bool Complete(StoredMobileWuyingThreePlan? plan)\n    {\n        if (plan is not { Version: 1, PolicyId: PolicyId, Impacts.Count: > 0 and <= 3 }) return false;\n        var entries = plan.Impacts;\n        for (int i = 0; i < entries.Count; i++)\n            if (entries[i] is not { Impact.Trace: { } trace } entry || entry.Ordinal != i + 1 ||\n                entry.SourceSkillId != SourceFor(i + 1) || trace.HpAfter < 0 ||\n                (i < entries.Count - 1 && trace.HpAfter == 0)) return false;\n        return entries.Count == 3 || entries[^1].Impact.Trace.HpAfter == 0;\n    }",
+          "display_sha256": "78e44065229c41e930af397c7c8ce7f5406cc465d90b5578187ed93e03638f47",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessStore.MobileWuyingThree.cs#L18-L45"
+        },
+        {
+          "start_line": 60,
+          "end_line": 71,
+          "text": "        if (cast.SourceSkillId != 42 || cast.DisplaySkillId != 11076 || cast.SkillLevel != 1 || cast.MagicAttack is null ||\n            cast.RootImpact is not null || cast.FollowupImpact is not null || cast.FirstImpactAcceptedCoreFrame is not null ||\n            cast.FollowupDueAcceptedCoreFrame is not null || cast.FollowupSkipReason is not null ||\n            cast.OrdinaryAttack is not null || cast.OrdinaryMissile is not null || cast.PhysicalAttack is not null ||\n            cast.MagicAttack.WeaponGuid != cast.WeaponGuid || cast.MagicAttack.WeaponSerial != cast.WeaponSerial)\n            throw new InvalidDataException(\"wuying_three_accepted_shape\");\n        if (!MobileBladeRootEnduranceContract.IsKnownHealthPolicy(health) || targetUid == 0 ||\n            (cast.TargetUid ?? MobileBladeRootCombatContract.TargetUid) != targetUid ||\n            (cast.TargetHealth ?? MobileBladeRootEnduranceContract.StandardHealth) != health ||\n            !MobileBladeRootCombatPolicy.IsEpoch(cast.TargetSessionEpoch) || cast.TargetCreation < 1 || cast.AcceptedMs < 0)\n            throw new InvalidDataException(\"wuying_three_accepted_target\");\n        if (cast.Status is not (\"pending\" or \"resolved\" or \"cancelled\") ||",
+          "display_sha256": "6e9830c4d53ac1fb11d90f1c7baac6707abb81657e6a95c7b127252a0a22ccec",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessStore.MobileWuyingThree.cs#L60-L71"
+        }
+      ],
+      "full_bytes_match_current_blob": true
+    },
+    {
+      "id": "C-CONTRACT",
+      "current_repository": "balbalbal-tech/xinWuLin",
+      "current_commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "current_path": "shared/MobilePlayerRootBatch2Contract.cs",
+      "current_url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/shared/MobilePlayerRootBatch2Contract.cs",
+      "display_encoding": "utf-8",
+      "bytes": 5404,
+      "git_blob_sha1": "aa53a63091b835c57999610bd45009170b672246",
+      "sha256": "ae5586071fa64bd1acdfbee3c3930eb097db2bb063dffd577cf58d40255d2783",
+      "excerpts": [
+        {
+          "start_line": 5,
+          "end_line": 31,
+          "text": "// Catalog19 and its policy/hash remain immutable historical interpreters.\n// This catalog20 extension is separately activated on its first accepted cast.\n// Neither catalogue data nor a child identity grants player execution.\npublic static class MobilePlayerRootBatch2Contract\n{\n    public const string PolicyId=\"NEW-player-roots42-three-2458-primary-catalog20-v1\";\n    public const string WuyingDefinitionId=\"gs42-mobile11076-l1-three-impact-v2\";\n    public const string YangyanDefinitionId=\"gs2458-mobile11926-l1-root-combat-v1\";\n    public const string LethalSkip=\"wuying-three-target-lethal\";\n    public const string CanonicalRules=\n        \"catalog19-definitions-policy-hash-history-unchanged|append-only-catalog20-first-sequence|\" +\n        \"42-family-cooldown4000|42-188-189-X30-X30-X85|NEW-single-target-three-ordinal0-300-600ms|\" +\n        \"one-wholecommit-per-ordinal-continuous-two-RNG-streams|cancel-or-lethal-no-later-hit|\" +\n        \"no190191-byte-RNG-replacement-or-original-combo-prerequisite|\" +\n        \"188sha=ffcc54d4ac123c5f5d433b9e7bbe1ae41515b9899f1ac65ff53f3ac4687c1591|\" +\n        \"189sha=92e7fb8eab86bdd6c3034773a4882e417550131448d50905e55f8d39b7741e2c|\" +\n        \"2458-GS-AtoE360-MP1-real1001-primary-only|Unity-animation-stages-not-numeric-parity|\" +\n        \"no2481-gas-or2465-proc|source187-188-193-194-195-176-197-no-new-original-wire|\" +\n        \"same-target-creation-current-live-lease|accepted-wholecommit-cancel-no-refund-replay-no-charge-cold-no-reset\";\n    public static readonly MobilePlayerRootSpec Wuying=new(42,11076,MobilePlayerSkillKind.DirectAttack,1,1005,\n        \"gas\",3,0,0,566,1000,4000,3,\"1178b6cf12b87a1f9ded607b7c6a65bf6af8a3b230e44d410c1aff7bb97e33d4\",WuyingDefinitionId);\n    public static readonly MobilePlayerRootSpec Yangyan=new(2458,11926,MobilePlayerSkillKind.DirectAttack,8,1001,\n        \"mp\",1,0,633,366,1000,1500,1,\"b7fecbfea4843391fc5cc3abc50127c60cec52b2f41e84c8f981169f0b8be4b3\",YangyanDefinitionId);\n    public static IReadOnlyList<MobilePlayerRootSpec> NewSlots{get;}=Array.AsReadOnly(new[]{Wuying,Yangyan});\n    // The UI exposes one current42, while historical lookup still resolves v1.\n    public static IReadOnlyList<MobilePlayerRootSpec> Current{get;}=Array.AsReadOnly(new[]{\n        Wuying,MobilePlayerRootExtensionContract.All.Single(s=>s.GsSkillId==51),Yangyan});",
+          "display_sha256": "36ef75ad53821f43f818e68051c15122858c601db9ffd31b95dfcd4626c19521",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/shared/MobilePlayerRootBatch2Contract.cs#L5-L31"
+        },
+        {
+          "start_line": 40,
+          "end_line": 55,
+          "text": "    public static MobileBladeActionDefinition Definition(MobilePlayerRootSpec s)\n    {\n        if(MobilePlayerRootExtensionContract.All.Contains(s))return MobilePlayerRootExtensionContract.Definition(s);\n        if(!NewSlots.Contains(s)||!PlayerSkillCatalog.Matches(s.GsSkillId,s.ClientSkillId))\n            throw new InvalidDataException(\"player_root_batch2_source_identity\");\n        return new(){SourceSkillId=s.GsSkillId,DisplaySkillId=s.ClientSkillId,Level=1,DefinitionId=s.DefinitionId,\n            ManaCost=s.CostKind==\"mp\"?s.Cost:0,ChantMilliseconds=s.ChantMs,ChannelMilliseconds=s.ChannelMs,\n            CastMilliseconds=s.CastMs,NormalStopMilliseconds=s.StopMs,Cooldown=s.Cooldown,Requirement=s.Requirement,\n            ConfigurationDigest=Digest(PolicyId+\"|\"+CanonicalRules+\"|\"+Canonical(s))};\n    }\n    public static bool MatchesDefinition(MobileBladeActionDefinition? d)=>MobileSkillCostDomains.IsConfigured(d?.DefinitionId)?Find(d!.DefinitionId) is not null&&MobileSkillCostDomains.MatchesDefinition(d):d is not null&&Find(d.DefinitionId) is{} s&&\n        PlayerSkillCatalog.Matches(d.SourceSkillId,d.DisplaySkillId)&&d.SourceSkillId==s.GsSkillId&&d.DisplaySkillId==s.ClientSkillId&&\n        d.Level==1&&d.ManaCost==(s.CostKind==\"mp\"?s.Cost:0)&&d.ChantMilliseconds==s.ChantMs&&\n        d.ChannelMilliseconds==s.ChannelMs&&d.CastMilliseconds==s.CastMs&&d.NormalStopMilliseconds==s.StopMs&&\n        d.Requirement==s.Requirement&&d.Cooldown==s.Cooldown&&d.Followup is null&&\n        d.ConfigurationDigest is{Length:64}&&d.ConfigurationDigest.All(char.IsAsciiHexDigit);",
+          "display_sha256": "417988c5786c1a90be8e47900efb7bd7caf59af844d1fd991c60d3627259a309",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/shared/MobilePlayerRootBatch2Contract.cs#L40-L55"
+        }
+      ],
+      "full_bytes_match_current_blob": true
+    },
+    {
+      "id": "C-LEARNING",
+      "current_repository": "balbalbal-tech/xinWuLin",
+      "current_commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "current_path": "server-business/Online/ActiveSkills/ConfiguredLearningExperience.cs",
+      "current_url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/ActiveSkills/ConfiguredLearningExperience.cs",
+      "display_encoding": "utf-8",
+      "bytes": 1910,
+      "git_blob_sha1": "ca41b867149e1450e0ef3348d6e872f7926415a5",
+      "sha256": "f92e96304983633a6a9b157923c31e4499b8ed2d2ea2b9767f958e1779af5d56",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 21,
+          "text": "namespace Jianxia2.BusinessHost.ActiveSkills;\ninternal static class ConfiguredLearningExperience\n{\n    internal const string LuohanTeacherSha256=\"38a0a045df27eb274cf6e57a939667959aec76609efb0f99cbfe0cea857228d3\";\n    internal const string Existing1228TeacherSha256=\"dade0a4b34c7c095f5888fd2120bf0a4fb9add8a911ed1c5a8f6fe48fd3863e7\";\n    private static readonly Lazy<SourceLearningExperienceParameters> LuohanValue=new(()=>Read(35,\"luohan35.source.base64\",LuohanTeacherSha256,true));\n    private static readonly Lazy<SourceLearningExperienceParameters> Existing1228Value=new(()=>Read(1228,\"teacher.lua\",Existing1228TeacherSha256,false));\n    internal static SourceLearningExperienceParameters Luohan=>LuohanValue.Value;\n    internal static SourceLearningExperienceParameters Existing1228=>Existing1228Value.Value;\n    private static SourceLearningExperienceParameters Read(int source,string file,string sha,bool base64)\n    {\n        string root=Path.Combine(AppContext.BaseDirectory,\"CombatSkills\",\"Resources\",\"teacher\");\n        byte[] teacher=ReadBounded(Path.Combine(root,file),65536),helper=ReadBounded(Path.Combine(root,\"skill_tree.lua\"),16384);\n        if(base64)teacher=Convert.FromBase64String(System.Text.Encoding.ASCII.GetString(teacher));\n        var value=SourceLearningExperienceParameters.Parse(teacher,helper,sha,source);\n        if(value.MaximumLevel!=(source==35?7:8))throw new InvalidDataException(\"learning_experience_existing_maximum\");\n        return value;\n    }\n    private static byte[] ReadBounded(string path,int maximum)\n    {\n        using var input=File.OpenRead(path);using var memory=new MemoryStream();var buffer=new byte[4096];int count;",
+          "display_sha256": "3edbd86723ae0029318b8672ba8c653d7017bf09038cbb642b05ada3ab9b2f93",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/ActiveSkills/ConfiguredLearningExperience.cs#L1-L21"
+        }
+      ],
+      "full_bytes_match_current_blob": true
+    }
+  ],
+  "validation_limits": [
+    "No original game code, Lua, SDK, Host, Client or game was executed.",
+    "Existing source wiring is not new runtime acceptance.",
+    "No claim of an original complete player learning/casting flow or publication."
+  ]
+}

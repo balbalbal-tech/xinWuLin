@@ -6,6 +6,8 @@
 
 - [701的原表与Lua身份](feature-gaps/npc701-table-lua-boundary-20261111/README.md)：原ID701对应NPC近外功攻击，空Lua分类不抹掉表内子弹199；已有701/L2敌方参数消费不等于玩家NEW 300ms普通攻击准备，更不是原玩家学习闭环。
 
+- [42的学习条件与等级效果](feature-gaps/wuying42-player-learning-effect-20261111/README.md)：区分教师39/L6前置、表内FormerSkillID38951、42/188/189/190/191关系及等级曲线；首次48级条件以引擎未学等级返回0为前提，不把声望提示或顺序调用当作已证门槛、原子借记或完整施放。
+
 ### FG-GUIDE-1267-LEVEL-20261111：真实1→3入口与同根650
 
 [新增静态对照](feature-gaps/guide1267-real-level-entry-20261111/README.md)：固定54f09真实嵌入表给出1→2扣10、2→3扣20；对应职业1201/1204/1207的70是已有同根XP候选，原1267无1206/1209前置。首次BeginAccept已经写空Genesis，四页ACK不写任务且共享10秒，之后Accept/Visit/Submit形成其余三笔业务交易；分区revision不等于全局root。NEW确定650、原chance0未知、真实玩家升级与Host发奖验收分开。只追加此片段并核最新索引，不替换历史全文。
