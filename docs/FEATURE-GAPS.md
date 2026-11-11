@@ -1,5 +1,13 @@
 # 原版功能差距：基线与社交链路
 
+## other.txt 载体边界与发布状态增量（2026-11-11，发布截至 `031072598611092e3f40d5339e8a6569fe071e36`）
+
+- [other.txt 结构化载体与完整原字节的边界](feature-gaps/other-table-carrier-boundary-20261111/README.md)：已核32分块及完整压缩/展开载体；7,850行结构化记录的 `opaqueBase64` 为 null，不能视作完整原表已恢复。结论仅限本次检查的载体，不推断所有来源都没有原文件。
+- **固定来源与后续状态分开。** 上述施放、服务端副作用、阶段和Content专题仍以 `1a1a5d288a5a1f890e02173223e33e868efef794` 为固定对照；本状态增量不改写其来源、行号或当时的候选状态，也不把Unity客户端与old GS拼成已经闭合的同版本服务链。
+- **已发布范围。** 首批4项差距文档已随 [4995797c](https://github.com/balbalbal-tech/xinWuLin/commit/4995797c800e7947c8f47bbf3aef27c63c6d7495) 发布；装备死亡链2份源码及QA已随 [990ba7bb](https://github.com/balbalbal-tech/xinWuLin/commit/990ba7bba1d5cb2b372bc34384e4e116aea4a3a4) 发布；Client4及QA已随 [6ad5a4dc](https://github.com/balbalbal-tech/xinWuLin/commit/6ad5a4dcd315f699f330fdcf073c50bdbc31a562) 发布；Manual2份源码及QA已随 [03107259](https://github.com/balbalbal-tech/xinWuLin/commit/031072598611092e3f40d5339e8a6569fe071e36) 发布。这里仅校正发布状态，各项验证仍限其报告范围，不用发布本身证明完整玩家流程。
+- **资源恢复状态已推进。** 44个Lua目标路径、30个唯一blob已在独立本地资源候选逐项物化并核验；这是本地资源恢复，不是Host部署或运行验证。完整other.txt原字节仍缺；CityTour的条件性输入边界与结构化SourceItemCatalog路径继续分别记录。冻结Content报告中的“尚未写回”保留为当时状态。
+- **技能与玩家验证分开。** 技能196项纯逻辑检查已独立复核，但Main、Godot及Host玩家链仍未验收；不据此补齐原701、非空CD writer、取消退款或原版完整技能链。此次文档复核没有新增SDK、Lua、Host、游戏或ELF执行。
+
 ## Host Content 原字节与入口差距（2026-11-11，固定 main `1a1a5d288`）
 
 - [45项逐项来源与消费边界](feature-gaps/host-content-source-availability-20261111/README.md)：44个Lua路径/30唯一blob已在现有原字节归档精确核验，可恢复但尚未写回；other.txt完整原字节仍待证。CityTour条件性入口与结构化物品发放分别核对，不把Content存在升级为技能或完整玩家验证。

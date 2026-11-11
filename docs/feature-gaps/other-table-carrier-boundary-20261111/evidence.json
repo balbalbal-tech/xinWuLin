@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "scope": "Existing item configuration carrier only; static in-memory read, no reconstruction of original table bytes.",
+  "current_main": "031072598611092e3f40d5339e8a6569fe071e36",
+  "config_tree": "8b413e443b1ec3b8da3680911be1353d08d9ecc6",
+  "carrier": {
+    "manifest_path": "config/item-configuration/all-source-items.v1.parts.json",
+    "manifest_url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/all-source-items.v1.parts.json",
+    "parts": 32,
+    "compressed_bytes": 6496233,
+    "compressed_sha256": "3482eed7f3144270cf319b7ba764e6304df8f1d6353b314bd10b7b370f81b45c",
+    "expanded_bytes": 50469371,
+    "expanded_sha256": "a4f4073cfd22aee0d745783259a505680ece0322a80fe8c52d5c3d2a92c7bed7",
+    "full_carrier_bytes_verified": true
+  },
+  "document_identity": {
+    "repository": "balbalbal-tech/gs",
+    "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "authority": "full-item-source-configuration-not-capability"
+  },
+  "other_table": {
+    "json_pointer": "/tables/155",
+    "keys": [
+      "sourcePath",
+      "gitBlob",
+      "bytes",
+      "sha256",
+      "encoding",
+      "status",
+      "format",
+      "columns",
+      "opaqueBase64",
+      "rows"
+    ],
+    "declared_source_metadata": {
+      "sourcePath": "settings/item/other.txt",
+      "gitBlob": "9e3571b29c42198aedd71b76e5984ca1b6be45d5",
+      "bytes": 1917130,
+      "sha256": "06fb4e0834ff35e85a2d883ff4363c80422fc76ce2ae8533798ed862a7a31378",
+      "encoding": "gb18030",
+      "status": "raw-configuration-imported-no-capabilities",
+      "format": "tab-separated-physical-lines"
+    },
+    "physical_rows": 7850,
+    "row_keys": [
+      "physicalLine",
+      "rawRowSha256",
+      "cells",
+      "sourceKey",
+      "presentation"
+    ],
+    "opaqueBase64_value": null,
+    "rows_with_raw_byte_fields": 0,
+    "complete_original_byte_payload_found": false,
+    "declared_hashes_recomputed_from_original_table_bytes": false
+  },
+  "current_part_identities": [
+    {
+      "path": "config/item-configuration/all-source-items.v1.parts.json",
+      "bytes": 4144,
+      "git_blob": "8e29039524812beed18f0615b528b038d6faa716",
+      "sha256": "c15d2af720c5aad5af93bd374f32f0538cbe29e40801f0e15ae28fdbc218efed",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/all-source-items.v1.parts.json"
+    },
+    {
+      "path": "config/item-configuration/chunks/part-000.bin",
+      "bytes": 204800,
+      "git_blob": "e2025d7d7c7b66e64f2dae116dba32e5d68366ca",
+      "sha256": "caf23870599c9d0908fca06b300cd9704479bc8d115c37ae8e5d04466ccbb89a",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/chunks/part-000.bin"
+    },
+    {
+      "path": "config/item-configuration/chunks/part-001.bin",
+      "bytes": 204800,
+      "git_blob": "1ea5625d76cd601419fdd740392da2c810bb4146",
+      "sha256": "e07cdeecc45dfbef1eb7e16f71f3c33dc3c82e59f374da090f3c42567b5f639a",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/chunks/part-001.bin"
+    },
+    {
+      "path": "config/item-configuration/chunks/part-002.bin",
+      "bytes": 204800,
+      "git_blob": "0c7ddff1064c576fe98eec146ec524eae737fdff",
+      "sha256": "370de765b7cbfd62469befb8ef4c676399b3599da2b1ee446032c166b939bc9e",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/chunks/part-002.bin"
+    },
+    {
+      "path": "config/item-configuration/chunks/part-003.bin",
+      "bytes": 204800,
+      "git_blob": "890cc67f04c766a51596d5e997b077b1b3f09696",
+      "sha256": "150e23f33d06d8e5d72b835eebc8e8a354d6b34961247d0e1df4cfda7ab9026e",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/chunks/part-003.bin"
+    },
+    {
+      "path": "config/item-configuration/chunks/part-004.bin",
+      "bytes": 204800,
+      "git_blob": "b5a1962e6ce6115979befd2679a719e70eddab2a",
+      "sha256": "e9402e2f45b060b83e43d0cac29d97b8e7f2d0ae0daf3ddeefd910488b68dc58",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/chunks/part-004.bin"
+    },
+    {
+      "path": "config/item-configuration/chunks/part-005.bin",
+      "bytes": 204800,
+      "git_blob": "48ed90c7aefbe1070f7f93de4da6735d2ac578fe",
+      "sha256": "fb954dc66606fa72d94a7426cdb4ae1d5d8ce48d9558fe37c15d70f76ea60be5",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/chunks/part-005.bin"
+    },
+    {
+      "path": "config/item-configuration/chunks/part-006.bin",
+      "bytes": 204800,
+      "git_blob": "62f6ec696f699e608e390b6723de0a8a32c6fc75",
+      "sha256": "2a480cefe0f5bbd2da28c2da986c1928054e1f95e8a6eeff4c592534bcf08635",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/chunks/part-006.bin"
+    },
+    {
+      "path": "config/item-configuration/chunks/part-007.bin",
+      "bytes": 204800,
+      "git_blob": "9d586ff4e9ae162bcb611883a7b2b9d940d16058",
+      "sha256": "1d149108c4312db16638287087417bab2505b16846873e6e745764756890cd21",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/chunks/part-007.bin"
+    },
+    {
+      "path": "config/item-configuration/chunks/part-008.bin",
+      "bytes": 204800,
+      "git_blob": "19c876e80a7cfeb8b4e4b06271f1d5a703ab2055",
+      "sha256": "734939c277c044b11a3568c9e7762d681d82265913c70c12e8b0579eedda92b5",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/chunks/part-008.bin"
+    },
+    {
+      "path": "config/item-configuration/chunks/part-009.bin",
+      "bytes": 204800,
+      "git_blob": "b8beaa8a360955da743ca65ebc28a8689513e30a",
+      "sha256": "546a15892a1e70ca1278a779e24037cbb6ef34afdc81f4e4889eb58f8a2ca3b3",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/chunks/part-009.bin"
+    },
+    {
+      "path": "config/item-configuration/chunks/part-010.bin",
+      "bytes": 204800,
+      "git_blob": "4a986210fd418d932d747837b5724cab743c7c0a",
+      "sha256": "b746d0175f3768d18b894c53ca2edc940b686ab6a9ca17496b1375a1e94311a8",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/chunks/part-010.bin"
+    },
+    {
+      "path": "config/item-configuration/chunks/part-011.bin",
+      "bytes": 204800,
+      "git_blob": "1819a2164f75a863730a52901e3273e722e437aa",
+      "sha256": "74260bb411cd0065f7eb1dacaa000c0c4244ef447f877811a6bc198cf21d96d5",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/chunks/part-011.bin"
+    },
+    {
+      "path": "config/item-configuration/chunks/part-012.bin",
+      "bytes": 204800,
+      "git_blob": "3e5c19f3904e02e51e10185a23ae8a67515250db",
+      "sha256": "9abd4048e04b44fc6c156b4d8aae2dc6758e5d6ec943586d2f929d248bd1c149",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/chunks/part-012.bin"
+    },
+    {
+      "path": "config/item-configuration/chunks/part-013.bin",
+      "bytes": 204800,
+      "git_blob": "cde10b5e3ba504fa4a9d08cd9ea94723c91b176b",
+      "sha256": "145f2cdb3ef3d418f583b54c9e58e3133e0e3532124389359907a6327911c38b",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/chunks/part-013.bin"
+    },
+    {
+      "path": "config/item-configuration/chunks/part-014.bin",
+      "bytes": 204800,
+      "git_blob": "71776cf999616637627dadc1fddfcc94fc24b966",
+      "sha256": "65d9a664ad4a45a0dcce4cddbfc527e991e16038efcacc265252962344ec067e",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/chunks/part-014.bin"
+    },
+    {
+      "path": "config/item-configuration/chunks/part-015.bin",
+      "bytes": 204800,
+      "git_blob": "08533706bd1a52d3fec0db2b48cf1a55db774150",
+      "sha256": "4e2eea5676c999d6d1eeb69f04c27aba5d54aad2963472f38d80ae3e29b8c0f1",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/chunks/part-015.bin"
+    },
+    {
+      "path": "config/item-configuration/chunks/part-016.bin",
+      "bytes": 204800,
+      "git_blob": "4ecf9d197aee0d533368f4b30a37485df5870989",
+      "sha256": "66b97df1e6c18c05587d7d9ab172f0357aaf2b6afb45d3f2cdcad2bb9b7c5065",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/chunks/part-016.bin"
+    },
+    {
+      "path": "config/item-configuration/chunks/part-017.bin",
+      "bytes": 204800,
+      "git_blob": "15b335531e7b8b9179a877815c97b2a3b6421fcb",
+      "sha256": "4b77a51c5a9effdd5aa7034c3e1b8fb7b04103fa168cf9e6e3edd5773261139e",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/chunks/part-017.bin"
+    },
+    {
+      "path": "config/item-configuration/chunks/part-018.bin",
+      "bytes": 204800,
+      "git_blob": "42e8f8eaf4df5c2c03044bf33c8563b0a25b4a19",
+      "sha256": "cffe77cd14e4b7567575e2665e6db5cd74aab5c0eb9dedf0242a8f1da68f5c23",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/chunks/part-018.bin"
+    },
+    {
+      "path": "config/item-configuration/chunks/part-019.bin",
+      "bytes": 204800,
+      "git_blob": "682c3368db4f8b285083969c110e877c7ee9611c",
+      "sha256": "7943e00ee8d2a4b9fe92d7217559168de51ef7c874ad81ee3b8e859567c8bdad",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/chunks/part-019.bin"
+    },
+    {
+      "path": "config/item-configuration/chunks/part-020.bin",
+      "bytes": 204800,
+      "git_blob": "624c9e525a773d06c240a8f64c2db8435cd8ad0d",
+      "sha256": "82ad4b47304ac1bcca1731ff17bba37b042077298b0baadaab4f3cb54f39f04d",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/chunks/part-020.bin"
+    },
+    {
+      "path": "config/item-configuration/chunks/part-021.bin",
+      "bytes": 204800,
+      "git_blob": "e3c2254ee89ae0041ecf138e6554d334b1c04777",
+      "sha256": "248ef0409d634099e6bc875eb88e6be788a3cc5056ea94dfc645003dc5137bc6",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/chunks/part-021.bin"
+    },
+    {
+      "path": "config/item-configuration/chunks/part-022.bin",
+      "bytes": 204800,
+      "git_blob": "1fc116728399031fc8706b7d8e4d603a35c69a86",
+      "sha256": "2afd8ff4877da3ff426c81624c2ca6500150c321aeef85d12650cd9a58cd06a0",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/chunks/part-022.bin"
+    },
+    {
+      "path": "config/item-configuration/chunks/part-023.bin",
+      "bytes": 204800,
+      "git_blob": "0a830528355cdc2c6d441892f2cab5992e42d6d2",
+      "sha256": "74130ec3392df6fbac24a4b5b176ceb23316da5851f1fbb820668518be268fad",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/chunks/part-023.bin"
+    },
+    {
+      "path": "config/item-configuration/chunks/part-024.bin",
+      "bytes": 204800,
+      "git_blob": "16eac8b0719979d86a5a57766dbcbe783c4e6484",
+      "sha256": "8ae0c90e77b0a75af0373b5c818b0924259aa67cbe3fb264d997c5011f0c7d3c",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/chunks/part-024.bin"
+    },
+    {
+      "path": "config/item-configuration/chunks/part-025.bin",
+      "bytes": 204800,
+      "git_blob": "4324ed5ada9d5f441207d9085be88fa39cf5c565",
+      "sha256": "845159ed06a44099f214e0663a002ddeacbe5dc420ae9d90ad26e7c9fba65796",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/chunks/part-025.bin"
+    },
+    {
+      "path": "config/item-configuration/chunks/part-026.bin",
+      "bytes": 204800,
+      "git_blob": "eba4f60ffd35b4c59814253557ac6712f87ad327",
+      "sha256": "e407e52b56f664ccac7f88ccc037f3d519a6ce0b8892e5147c0b7a2c7f90bae2",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/chunks/part-026.bin"
+    },
+    {
+      "path": "config/item-configuration/chunks/part-027.bin",
+      "bytes": 204800,
+      "git_blob": "ffbc4627189f526e81e015efa861e3d0aa016f24",
+      "sha256": "bd733fbac0b7ceba6c86af1cb5902fd548d5c8c005b6fbdfe18e5097d7de0f07",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/chunks/part-027.bin"
+    },
+    {
+      "path": "config/item-configuration/chunks/part-028.bin",
+      "bytes": 204800,
+      "git_blob": "6ceedcf185fc164ed1ecaac574ad969aa873e122",
+      "sha256": "e03da4ae12edfa1852320861d91cceed147f36b4cc15f205b01f90185f2cce3c",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/chunks/part-028.bin"
+    },
+    {
+      "path": "config/item-configuration/chunks/part-029.bin",
+      "bytes": 204800,
+      "git_blob": "7e42bc83b7b960893a10434eb5680b77d05f3b70",
+      "sha256": "8eb3668d83ef37c6a81d2ca91d773ca591990e0ff875f1df96c97fbd4a84b3ce",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/chunks/part-029.bin"
+    },
+    {
+      "path": "config/item-configuration/chunks/part-030.bin",
+      "bytes": 204800,
+      "git_blob": "43a18056d42cff93a5aacf9e226142a1fc9555d5",
+      "sha256": "59c625fb46864a7c4d2d2d93cdf6be7f9204a7b560d70926ce9e721a63f72f06",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/chunks/part-030.bin"
+    },
+    {
+      "path": "config/item-configuration/chunks/part-031.bin",
+      "bytes": 147433,
+      "git_blob": "c3a2e32c38dad0fc8fb910fc5242f4349f9f539f",
+      "sha256": "c45b2254d0208c3b64dca155baf99db33f04f4cbe0ca595dc3ce33d5fb975c6f",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/item-configuration/chunks/part-031.bin"
+    }
+  ],
+  "checks": [
+    "All 33 local carrier files matched the current fixed-tree path, byte length and Git blob.",
+    "Each of 32 parts matched its declared bytes and SHA256; concatenated compressed bytes and bounded expanded JSON matched their full carrier SHA256s.",
+    "The other.txt entry was identified at /tables/155; opaqueBase64 is null, not a zero-length raw byte payload.",
+    "Only structural metadata was inspected; row cells were not re-encoded or joined into a substitute other.txt."
+  ],
+  "conclusion": "No directly recoverable complete other.txt raw payload exists in this examined carrier. This is not a claim that every possible source/archive lacks the file. Keep the existing exact-byte recovery gap open.",
+  "not_performed": [
+    "Retry of failed original other.txt retrieval",
+    "Writing expanded carrier or original table bytes",
+    "Replacing files in any frozen input pool or runtime root",
+    "SDK/Lua/ELF/Host/game execution",
+    "Git writes or publication"
+  ]
+}
