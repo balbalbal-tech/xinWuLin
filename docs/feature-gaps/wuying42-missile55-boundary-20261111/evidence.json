@@ -1,0 +1,487 @@
+{
+  "status": "Static source comparison only; no runtime or original skill equivalence claim",
+  "current_commit": "f3822a949dfec8328640dbb3751289fdf363d492",
+  "original_gs_commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "source_count": 16,
+  "excerpt_count": 23,
+  "missile55": {
+    "line": 56,
+    "fields": {
+      "ID": "55",
+      "Name": "无影脚",
+      "Type": "0",
+      "LifeTime": "2",
+      "Height": "60",
+      "Speed": "0",
+      "ZSpeed": "",
+      "ZAcceleration": "",
+      "CollidRangeW": "9",
+      "CollidRangeH": "9",
+      "DamageRangeW": "9",
+      "DamageRangeH": "9",
+      "Param1": "",
+      "Param2": "",
+      "AutoExplode": "1",
+      "MoveKind": "0",
+      "DamageNumLimit": ""
+    },
+    "raw_header_base64": "SUQJTmFtZQlUeXBlCUxpZmVUaW1lCUhlaWdodAlTcGVlZAlaU3BlZWQJWkFjY2VsZXJhdGlvbglDb2xsaWRSYW5nZVcJQ29sbGlkUmFuZ2VICURhbWFnZVJhbmdlVwlEYW1hZ2VSYW5nZUgJUGFyYW0xCVBhcmFtMglBdXRvRXhwbG9kZQlNb3ZlS2luZAlEYW1hZ2VOdW1MaW1pdA==",
+    "raw_row_base64": "NTUJzt7TsL3FCTAJMgk2MAkwCQkJOQk5CTkJOQkJCTEJMAk=",
+    "raw_row_sha256": "0c596a9291b5d33eecc1dda6888607b09ab2901200e65e9afc9b4d465c23a89f",
+    "blank_fields_preserved": true,
+    "line_terminators_excluded_from_row_hash": true
+  },
+  "skill_to_missile": [
+    {
+      "line": 42,
+      "skill_id": 42,
+      "missle_id": 55,
+      "max_level": 9,
+      "UseAR": "1",
+      "ValidObject": "456",
+      "NextSkillID": "188",
+      "SubSkill1ID": "",
+      "SubSkill2ID": ""
+    },
+    {
+      "line": 177,
+      "skill_id": 188,
+      "missle_id": 55,
+      "max_level": 9,
+      "UseAR": "1",
+      "ValidObject": "456",
+      "NextSkillID": "189",
+      "SubSkill1ID": "",
+      "SubSkill2ID": ""
+    },
+    {
+      "line": 178,
+      "skill_id": 189,
+      "missle_id": 55,
+      "max_level": 9,
+      "UseAR": "1",
+      "ValidObject": "456",
+      "NextSkillID": "",
+      "SubSkill1ID": "190",
+      "SubSkill2ID": "191"
+    },
+    {
+      "line": 179,
+      "skill_id": 190,
+      "missle_id": 55,
+      "max_level": 9,
+      "UseAR": "0",
+      "ValidObject": "456",
+      "NextSkillID": "",
+      "SubSkill1ID": "",
+      "SubSkill2ID": ""
+    },
+    {
+      "line": 180,
+      "skill_id": 191,
+      "missle_id": 55,
+      "max_level": 9,
+      "UseAR": "0",
+      "ValidObject": "456",
+      "NextSkillID": "",
+      "SubSkill1ID": "",
+      "SubSkill2ID": ""
+    }
+  ],
+  "original_byte_proof": {
+    "bytes": 23463,
+    "git_blob_sha1": "d25c89285a1a86bfbe222ca75333d10b6f28d59d",
+    "sha256": "1f0b77e29fbed3d69d36134eb90c0b4f8439f5de9f08f60a27b502702ecb2870"
+  },
+  "sources": [
+    {
+      "path": "docs/reverse/gs-ai/phase2/payload/evidence/6a4a92.asm",
+      "commit": "f3822a949dfec8328640dbb3751289fdf363d492",
+      "repo": "balbalbal-tech/xinWuLin",
+      "bytes": 43140,
+      "git_blob_sha1": "6ec23abfe527c44962d2025abde432a596dfa2af",
+      "sha256": "0deec0eaae4a55335b7351b60b802f11f63c3f12053011d49d32f044f02bf4f4",
+      "full_bytes_verified": true,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/f3822a949dfec8328640dbb3751289fdf363d492/docs/reverse/gs-ai/phase2/payload/evidence/6a4a92.asm",
+      "excerpts": [
+        {
+          "start_line": 19,
+          "end_line": 48,
+          "text": "  6a4abb:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  6a4abf:\t8b 40 74             \tmov    eax,DWORD PTR [rax+0x74]\n  6a4ac2:\t85 c0                \ttest   eax,eax\n  6a4ac4:\t7e 0e                \tjle    6a4ad4\n  6a4ac6:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  6a4aca:\t8b 40 74             \tmov    eax,DWORD PTR [rax+0x74]\n  6a4acd:\t3d ff ff 00 00       \tcmp    eax,0xffff\n  6a4ad2:\t7e 0a                \tjle    6a4ade\n  6a4ad4:\tb8 00 00 00 00       \tmov    eax,0x0\n  6a4ad9:\te9 a8 0a 00 00       \tjmp    6a5586\n  6a4ade:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  6a4ae2:\t8b 40 74             \tmov    eax,DWORD PTR [rax+0x74]\n  6a4ae5:\t89 c6                \tmov    esi,eax\n  6a4ae7:\t48 8b 05 12 4b 7e 01 \tmov    rax,QWORD PTR [rip+0x17e4b12]        # 1e89600\n  6a4aee:\t48 89 c7             \tmov    rdi,rax\n  6a4af1:\te8 2a 6f ff ff       \tcall   69ba20\n  6a4af6:\t48 89 45 90          \tmov    QWORD PTR [rbp-0x70],rax\n  6a4afa:\t48 8b 05 c7 99 7e 01 \tmov    rax,QWORD PTR [rip+0x17e99c7]        # 1e8e4c8\n  6a4b01:\t48 8b 80 e8 a9 12 00 \tmov    rax,QWORD PTR [rax+0x12a9e8]\n  6a4b08:\t8b 95 74 ff ff ff    \tmov    edx,DWORD PTR [rbp-0x8c]\n  6a4b0e:\t89 d6                \tmov    esi,edx\n  6a4b10:\t48 89 c7             \tmov    rdi,rax\n  6a4b13:\te8 16 69 e1 ff       \tcall   4bb42e\n  6a4b18:\t48 89 45 98          \tmov    QWORD PTR [rbp-0x68],rax\n  6a4b1c:\t48 c7 45 a0 00 00 00 \tmov    QWORD PTR [rbp-0x60],0x0\n  6a4b23:\t00 \n  6a4b24:\t48 83 7d 98 00       \tcmp    QWORD PTR [rbp-0x68],0x0\n  6a4b29:\t75 0a                \tjne    6a4b35\n  6a4b2b:\tb8 00 00 00 00       \tmov    eax,0x0\n  6a4b30:\te9 51 0a 00 00       \tjmp    6a5586",
+          "display_sha256": "2e8d364a4927d263e2a10be7d92d046b56b771863a4583bb3d6fdab0a513fd37",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/f3822a949dfec8328640dbb3751289fdf363d492/docs/reverse/gs-ai/phase2/payload/evidence/6a4a92.asm#L19-L48"
+        },
+        {
+          "start_line": 84,
+          "end_line": 105,
+          "text": "  6a4bb7:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  6a4bbb:\t0f b6 80 78 1d 00 00 \tmovzx  eax,BYTE PTR [rax+0x1d78]\n  6a4bc2:\t84 c0                \ttest   al,al\n  6a4bc4:\t74 28                \tje     6a4bee\n  6a4bc6:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  6a4bca:\t48 8b 00             \tmov    rax,QWORD PTR [rax]\n  6a4bcd:\t48 83 c0 20          \tadd    rax,0x20\n  6a4bd1:\t48 8b 00             \tmov    rax,QWORD PTR [rax]\n  6a4bd4:\t48 8b 4d 98          \tmov    rcx,QWORD PTR [rbp-0x68]\n  6a4bd8:\t8b 95 78 ff ff ff    \tmov    edx,DWORD PTR [rbp-0x88]\n  6a4bde:\t48 8b 5d 88          \tmov    rbx,QWORD PTR [rbp-0x78]\n  6a4be2:\tbe 4c 00 00 00       \tmov    esi,0x4c\n  6a4be7:\t48 89 df             \tmov    rdi,rbx\n  6a4bea:\tff d0                \tcall   rax\n  6a4bec:\teb 07                \tjmp    6a4bf5\n  6a4bee:\t48 8b 45 90          \tmov    rax,QWORD PTR [rbp-0x70]\n  6a4bf2:\t8b 40 24             \tmov    eax,DWORD PTR [rax+0x24]\n  6a4bf5:\t48 8b 55 b0          \tmov    rdx,QWORD PTR [rbp-0x50]\n  6a4bf9:\t89 42 08             \tmov    DWORD PTR [rdx+0x8],eax\n  6a4bfc:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  6a4c00:\t0f b6 80 79 1d 00 00 \tmovzx  eax,BYTE PTR [rax+0x1d79]\n  6a4c07:\t84 c0                \ttest   al,al",
+          "display_sha256": "7cc9dd0ae99adde3254b97b5c17aa0ce4741ab856546805aa8a3ee1f1a4a6dc4",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/f3822a949dfec8328640dbb3751289fdf363d492/docs/reverse/gs-ai/phase2/payload/evidence/6a4a92.asm#L84-L105"
+        },
+        {
+          "start_line": 293,
+          "end_line": 345,
+          "text": "  6a4eae:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  6a4eb2:\t0f b6 80 83 1d 00 00 \tmovzx  eax,BYTE PTR [rax+0x1d83]\n  6a4eb9:\t84 c0                \ttest   al,al\n  6a4ebb:\t74 28                \tje     6a4ee5\n  6a4ebd:\t48 8b 45 88          \tmov    rax,QWORD PTR [rbp-0x78]\n  6a4ec1:\t48 8b 00             \tmov    rax,QWORD PTR [rax]\n  6a4ec4:\t48 83 c0 20          \tadd    rax,0x20\n  6a4ec8:\t48 8b 00             \tmov    rax,QWORD PTR [rax]\n  6a4ecb:\t48 8b 4d 98          \tmov    rcx,QWORD PTR [rbp-0x68]\n  6a4ecf:\t8b 95 78 ff ff ff    \tmov    edx,DWORD PTR [rbp-0x88]\n  6a4ed5:\t48 8b 5d 88          \tmov    rbx,QWORD PTR [rbp-0x78]\n  6a4ed9:\tbe 57 00 00 00       \tmov    esi,0x57\n  6a4ede:\t48 89 df             \tmov    rdi,rbx\n  6a4ee1:\tff d0                \tcall   rax\n  6a4ee3:\teb 07                \tjmp    6a4eec\n  6a4ee5:\t48 8b 45 90          \tmov    rax,QWORD PTR [rbp-0x70]\n  6a4ee9:\t8b 40 54             \tmov    eax,DWORD PTR [rax+0x54]\n  6a4eec:\t48 8b 55 b0          \tmov    rdx,QWORD PTR [rbp-0x50]\n  6a4ef0:\t88 42 24             \tmov    BYTE PTR [rdx+0x24],al\n  6a4ef3:\t48 8b 45 98          \tmov    rax,QWORD PTR [rbp-0x68]\n  6a4ef7:\t48 05 c0 01 00 00    \tadd    rax,0x1c0\n  6a4efd:\tbe 00 01 00 00       \tmov    esi,0x100\n  6a4f02:\t48 89 c7             \tmov    rdi,rax\n  6a4f05:\te8 30 f9 e2 ff       \tcall   4d483a\n  6a4f0a:\t89 45 bc             \tmov    DWORD PTR [rbp-0x44],eax\n  6a4f0d:\t48 8b 45 b0          \tmov    rax,QWORD PTR [rbp-0x50]\n  6a4f11:\t0f b6 40 16          \tmovzx  eax,BYTE PTR [rax+0x16]\n  6a4f15:\t8b 55 bc             \tmov    edx,DWORD PTR [rbp-0x44]\n  6a4f18:\t01 d2                \tadd    edx,edx\n  6a4f1a:\t8d 14 10             \tlea    edx,[rax+rdx*1]\n  6a4f1d:\t48 8b 45 b0          \tmov    rax,QWORD PTR [rbp-0x50]\n  6a4f21:\t88 50 16             \tmov    BYTE PTR [rax+0x16],dl\n  6a4f24:\t48 8b 45 b0          \tmov    rax,QWORD PTR [rbp-0x50]\n  6a4f28:\t0f b6 40 17          \tmovzx  eax,BYTE PTR [rax+0x17]\n  6a4f2c:\t8b 55 bc             \tmov    edx,DWORD PTR [rbp-0x44]\n  6a4f2f:\t01 d2                \tadd    edx,edx\n  6a4f31:\t8d 14 10             \tlea    edx,[rax+rdx*1]\n  6a4f34:\t48 8b 45 b0          \tmov    rax,QWORD PTR [rbp-0x50]\n  6a4f38:\t88 50 17             \tmov    BYTE PTR [rax+0x17],dl\n  6a4f3b:\t48 8b 45 b0          \tmov    rax,QWORD PTR [rbp-0x50]\n  6a4f3f:\t0f b6 40 18          \tmovzx  eax,BYTE PTR [rax+0x18]\n  6a4f43:\t8b 55 bc             \tmov    edx,DWORD PTR [rbp-0x44]\n  6a4f46:\t01 d2                \tadd    edx,edx\n  6a4f48:\t8d 14 10             \tlea    edx,[rax+rdx*1]\n  6a4f4b:\t48 8b 45 b0          \tmov    rax,QWORD PTR [rbp-0x50]\n  6a4f4f:\t88 50 18             \tmov    BYTE PTR [rax+0x18],dl\n  6a4f52:\t48 8b 45 b0          \tmov    rax,QWORD PTR [rbp-0x50]\n  6a4f56:\t0f b6 40 19          \tmovzx  eax,BYTE PTR [rax+0x19]\n  6a4f5a:\t8b 55 bc             \tmov    edx,DWORD PTR [rbp-0x44]\n  6a4f5d:\t01 d2                \tadd    edx,edx\n  6a4f5f:\t8d 14 10             \tlea    edx,[rax+rdx*1]\n  6a4f62:\t48 8b 45 b0          \tmov    rax,QWORD PTR [rbp-0x50]\n  6a4f66:\t88 50 19             \tmov    BYTE PTR [rax+0x19],dl",
+          "display_sha256": "86734b496c313ff8d879a8caeb2f1c54f88f4105b9733e9036c63bddafceaf1a",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/f3822a949dfec8328640dbb3751289fdf363d492/docs/reverse/gs-ai/phase2/payload/evidence/6a4a92.asm#L293-L345"
+        }
+      ],
+      "displayed_machine_bytes": {
+        "bytes": 2813,
+        "sha256": "2c6d3472c025fe1a93613590fe447d0bb6e3f72ad70e7ab822f8d3850a6f78dd",
+        "start": "0x6a4a92",
+        "end_exclusive": "0x6a558f",
+        "contiguous": true,
+        "matches_existing_pin": true,
+        "not_a_new_ELF_or_FDE_verification": true
+      }
+    },
+    {
+      "path": "docs/missile-receiver-history-slice-20261108/source/e25d96.asm",
+      "commit": "f3822a949dfec8328640dbb3751289fdf363d492",
+      "repo": "balbalbal-tech/xinWuLin",
+      "bytes": 49429,
+      "git_blob_sha1": "1c48efcf688d48c2fe2d26d2fff12b7857b34a12",
+      "sha256": "a96036e8bdb9bf2d1c2d6a98750d36d5022360ed1beb4ba2544fe046a9c1fd9a",
+      "full_bytes_verified": true,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/f3822a949dfec8328640dbb3751289fdf363d492/docs/missile-receiver-history-slice-20261108/source/e25d96.asm",
+      "excerpts": [
+        {
+          "start_line": 489,
+          "end_line": 526,
+          "text": "  e265c6:\t48 8b 85 38 ff ff ff \tmov    rax,QWORD PTR [rbp-0xc8]\n  e265cd:\t8b 80 c8 00 00 00    \tmov    eax,DWORD PTR [rax+0xc8]\n  e265d3:\t83 f8 ff             \tcmp    eax,0xffffffff\n  e265d6:\t75 59                \tjne    e26631\n  e265d8:\tc7 45 a8 00 00 00 00 \tmov    DWORD PTR [rbp-0x58],0x0\n  e265df:\tc7 45 a8 00 00 00 00 \tmov    DWORD PTR [rbp-0x58],0x0\n  e265e6:\teb 31                \tjmp    e26619\n  e265e8:\t48 8b 85 68 ff ff ff \tmov    rax,QWORD PTR [rbp-0x98]\n  e265ef:\t48 89 c7             \tmov    rdi,rax\n  e265f2:\te8 d3 38 69 ff       \tcall   4b9eca\n  e265f7:\t8b 4d a8             \tmov    ecx,DWORD PTR [rbp-0x58]\n  e265fa:\t48 8b 95 38 ff ff ff \tmov    rdx,QWORD PTR [rbp-0xc8]\n  e26601:\t48 63 c9             \tmovsxd rcx,ecx\n  e26604:\t48 83 c1 30          \tadd    rcx,0x30\n  e26608:\t8b 54 8a 10          \tmov    edx,DWORD PTR [rdx+rcx*4+0x10]\n  e2660c:\t39 d0                \tcmp    eax,edx\n  e2660e:\t0f 94 c0             \tsete   al\n  e26611:\t84 c0                \ttest   al,al\n  e26613:\t75 11                \tjne    e26626\n  e26615:\t83 45 a8 01          \tadd    DWORD PTR [rbp-0x58],0x1\n  e26619:\t83 7d a8 04          \tcmp    DWORD PTR [rbp-0x58],0x4\n  e2661d:\t0f 9e c0             \tsetle  al\n  e26620:\t84 c0                \ttest   al,al\n  e26622:\t75 c4                \tjne    e265e8\n  e26624:\teb 01                \tjmp    e26627\n  e26626:\t90                   \tnop\n  e26627:\t83 7d a8 04          \tcmp    DWORD PTR [rbp-0x58],0x4\n  e2662b:\t0f 8e cf 04 00 00    \tjle    e26b00\n  e26631:\t48 8b 85 48 ff ff ff \tmov    rax,QWORD PTR [rbp-0xb8]\n  e26638:\t48 8b 95 68 ff ff ff \tmov    rdx,QWORD PTR [rbp-0x98]\n  e2663f:\t48 81 c2 f8 0e 00 00 \tadd    rdx,0xef8\n  e26646:\t48 89 c6             \tmov    rsi,rax\n  e26649:\t48 89 d7             \tmov    rdi,rdx\n  e2664c:\te8 2d 54 76 ff       \tcall   58ba7e\n  e26651:\t48 8b 85 38 ff ff ff \tmov    rax,QWORD PTR [rbp-0xc8]\n  e26658:\t0f b6 50 48          \tmovzx  edx,BYTE PTR [rax+0x48]\n  e2665c:\t48 8b 85 68 ff ff ff \tmov    rax,QWORD PTR [rbp-0x98]\n  e26663:\t88 90 95 00 00 00    \tmov    BYTE PTR [rax+0x95],dl",
+          "display_sha256": "d6788021b3f2f26e63f3dea4511d170bb79304132a5ef5cdc8293b860ae634c5",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/f3822a949dfec8328640dbb3751289fdf363d492/docs/missile-receiver-history-slice-20261108/source/e25d96.asm#L489-L526"
+        },
+        {
+          "start_line": 735,
+          "end_line": 779,
+          "text": "  e26a28:\t48 8b 85 68 ff ff ff \tmov    rax,QWORD PTR [rbp-0x98]\n  e26a2f:\t44 89 74 24 18       \tmov    DWORD PTR [rsp+0x18],r14d\n  e26a34:\tc7 44 24 10 00 00 00 \tmov    DWORD PTR [rsp+0x10],0x0\n  e26a3b:\t00 \n  e26a3c:\tc7 44 24 08 00 00 00 \tmov    DWORD PTR [rsp+0x8],0x0\n  e26a43:\t00 \n  e26a44:\t44 89 2c 24          \tmov    DWORD PTR [rsp],r13d\n  e26a48:\t41 89 c9             \tmov    r9d,ecx\n  e26a4b:\t41 b8 00 00 00 00    \tmov    r8d,0x0\n  e26a51:\t44 89 e1             \tmov    ecx,r12d\n  e26a54:\t89 de                \tmov    esi,ebx\n  e26a56:\t48 89 c7             \tmov    rdi,rax\n  e26a59:\te8 26 da 78 ff       \tcall   5b4484\n  e26a5e:\t48 8b 85 38 ff ff ff \tmov    rax,QWORD PTR [rbp-0xc8]\n  e26a65:\t8b 98 e4 00 00 00    \tmov    ebx,DWORD PTR [rax+0xe4]\n  e26a6b:\t48 8b 85 68 ff ff ff \tmov    rax,QWORD PTR [rbp-0x98]\n  e26a72:\t48 89 c7             \tmov    rdi,rax\n  e26a75:\te8 50 34 69 ff       \tcall   4b9eca\n  e26a7a:\t48 8b 95 38 ff ff ff \tmov    rdx,QWORD PTR [rbp-0xc8]\n  e26a81:\t48 63 cb             \tmovsxd rcx,ebx\n  e26a84:\t48 83 c1 30          \tadd    rcx,0x30\n  e26a88:\t89 44 8a 10          \tmov    DWORD PTR [rdx+rcx*4+0x10],eax\n  e26a8c:\t48 8b 85 38 ff ff ff \tmov    rax,QWORD PTR [rbp-0xc8]\n  e26a93:\t8b 80 e4 00 00 00    \tmov    eax,DWORD PTR [rax+0xe4]\n  e26a99:\t8d 48 01             \tlea    ecx,[rax+0x1]\n  e26a9c:\tba 67 66 66 66       \tmov    edx,0x66666667\n  e26aa1:\t89 c8                \tmov    eax,ecx\n  e26aa3:\tf7 ea                \timul   edx\n  e26aa5:\td1 fa                \tsar    edx,1\n  e26aa7:\t89 c8                \tmov    eax,ecx\n  e26aa9:\tc1 f8 1f             \tsar    eax,0x1f\n  e26aac:\t29 c2                \tsub    edx,eax\n  e26aae:\t89 d0                \tmov    eax,edx\n  e26ab0:\tc1 e0 02             \tshl    eax,0x2\n  e26ab3:\t01 d0                \tadd    eax,edx\n  e26ab5:\t89 ca                \tmov    edx,ecx\n  e26ab7:\t29 c2                \tsub    edx,eax\n  e26ab9:\t48 8b 85 38 ff ff ff \tmov    rax,QWORD PTR [rbp-0xc8]\n  e26ac0:\t89 90 e4 00 00 00    \tmov    DWORD PTR [rax+0xe4],edx\n  e26ac6:\t83 7d 8c 00          \tcmp    DWORD PTR [rbp-0x74],0x0\n  e26aca:\t7e 0c                \tjle    e26ad8\n  e26acc:\t83 45 88 01          \tadd    DWORD PTR [rbp-0x78],0x1\n  e26ad0:\t8b 45 88             \tmov    eax,DWORD PTR [rbp-0x78]\n  e26ad3:\t3b 45 8c             \tcmp    eax,DWORD PTR [rbp-0x74]\n  e26ad6:\t7d 5b                \tjge    e26b33",
+          "display_sha256": "16a3a077f45057cee8a5912a6eb41fdb244afa9469ef8cc884c6675f1d0cc1a1",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/f3822a949dfec8328640dbb3751289fdf363d492/docs/missile-receiver-history-slice-20261108/source/e25d96.asm#L735-L779"
+        }
+      ],
+      "displayed_machine_bytes": {
+        "bytes": 3880,
+        "sha256": "f147d230c7db5ad5aeb0a580d557ec13d36674ce7f5086806e61fbf50c7f04df",
+        "start": "0xe25d96",
+        "end_exclusive": "0xe26cbe",
+        "contiguous": true,
+        "matches_existing_pin": true,
+        "not_a_new_ELF_or_FDE_verification": true
+      }
+    },
+    {
+      "path": "docs/missile-receiver-history-slice-20261108/source/4b9eca.asm",
+      "commit": "f3822a949dfec8328640dbb3751289fdf363d492",
+      "repo": "balbalbal-tech/xinWuLin",
+      "bytes": 423,
+      "git_blob_sha1": "5b5537c6acea9a77ab72d706b38f7796cd5b07fe",
+      "sha256": "31aee9f40f6e4006b1f9f778191fbcd13cd720a70bdcc4558094cedacda81df7",
+      "full_bytes_verified": true,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/f3822a949dfec8328640dbb3751289fdf363d492/docs/missile-receiver-history-slice-20261108/source/4b9eca.asm",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 9,
+          "text": "Static verified ELF disassembly; nearest-symbol annotations removed.\n\n  4b9eca:\t55                   \tpush   rbp\n  4b9ecb:\t48 89 e5             \tmov    rbp,rsp\n  4b9ece:\t48 89 7d f8          \tmov    QWORD PTR [rbp-0x8],rdi\n  4b9ed2:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  4b9ed6:\t8b 40 08             \tmov    eax,DWORD PTR [rax+0x8]\n  4b9ed9:\tc9                   \tleave\n  4b9eda:\tc3                   \tret",
+          "display_sha256": "bb40747da42e150fdb0e4fc5d6df1fd8dae848e575a111c1f493580a9ea1e8d4",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/f3822a949dfec8328640dbb3751289fdf363d492/docs/missile-receiver-history-slice-20261108/source/4b9eca.asm#L1-L9"
+        }
+      ],
+      "displayed_machine_bytes": {
+        "bytes": 17,
+        "sha256": "f57175ac51b9b93d04c5ccf1358c4dc29a4175615516c607610105d2a25de39f",
+        "start": "0x4b9eca",
+        "end_exclusive": "0x4b9edb",
+        "contiguous": true,
+        "matches_existing_pin": true,
+        "not_a_new_ELF_or_FDE_verification": true
+      }
+    },
+    {
+      "path": "docs/missile-receiver-history-slice-20261108/source/SOURCE_PINS.json",
+      "commit": "f3822a949dfec8328640dbb3751289fdf363d492",
+      "repo": "balbalbal-tech/xinWuLin",
+      "bytes": 985,
+      "git_blob_sha1": "5cbae3ccbadcc5a8f2c832f15a493a7428d27571",
+      "sha256": "90350791a4681f2bceb97b6c66c74d7f3789d714b1f871b0d0be0c2fbee7c3bf",
+      "full_bytes_verified": true,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/f3822a949dfec8328640dbb3751289fdf363d492/docs/missile-receiver-history-slice-20261108/source/SOURCE_PINS.json",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 26,
+          "text": "{\n  \"scope\": \"Static five-entry candidate identity history before AI notification and after receiver invocation; not successful damage history\",\n  \"source_provenance\": \"../missile-region-20261108/SOURCE_PINS.json\",\n  \"derived_sha256\": \"ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf\",\n  \"functions\": [\n    {\n      \"entry\": \"0xe25d96\",\n      \"end_exclusive\": \"0xe26cbe\",\n      \"file_offset\": \"0xa25d96\",\n      \"bytes\": 3880,\n      \"sha256\": \"f147d230c7db5ad5aeb0a580d557ec13d36674ce7f5086806e61fbf50c7f04df\",\n      \"fde_verified\": true,\n      \"evidence\": \"docs/feature-gaps/missile-apply-entry-20261108/e25d96.asm\"\n    },\n    {\n      \"entry\": \"0x4b9eca\",\n      \"end_exclusive\": \"0x4b9edb\",\n      \"file_offset\": \"0xb9eca\",\n      \"bytes\": 17,\n      \"sha256\": \"f57175ac51b9b93d04c5ccf1358c4dc29a4175615516c607610105d2a25de39f\",\n      \"fde_verified\": true,\n      \"evidence\": \"docs/feature-gaps/missile-receiver-history-20261108/4b9eca.asm\"\n    }\n  ],\n  \"status\": \"PASS\"\n}",
+          "display_sha256": "4759c8fd792592620a345f7a87b31d9f8ed9872f1e99835be7fd966c6a2ce818",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/f3822a949dfec8328640dbb3751289fdf363d492/docs/missile-receiver-history-slice-20261108/source/SOURCE_PINS.json#L1-L26"
+        }
+      ]
+    },
+    {
+      "path": "docs/missile-initialization-prefix-execution-20261108/SOURCE_PINS.json",
+      "commit": "f3822a949dfec8328640dbb3751289fdf363d492",
+      "repo": "balbalbal-tech/xinWuLin",
+      "bytes": 180,
+      "git_blob_sha1": "86577c2eec83480dc7e7e5a8638276cd400a9e71",
+      "sha256": "1075b68a8522445cf7112158a033fc1473be7706efb96c527a8a4667ff5dd8f7",
+      "full_bytes_verified": true,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/f3822a949dfec8328640dbb3751289fdf363d492/docs/missile-initialization-prefix-execution-20261108/SOURCE_PINS.json",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 7,
+          "text": "{\n  \"function\": \"6a4a92\",\n  \"bytes\": 2813,\n  \"sha256\": \"2c6d3472c025fe1a93613590fe447d0bb6e3f72ad70e7ab822f8d3850a6f78dd\",\n  \"reached_start\": \"6a4bb7\",\n  \"stop_before\": \"6a4d55\"\n}",
+          "display_sha256": "b1f005f79d050e385e8ac07fe67b19c3071024c473c0e46a20d35461d73e5f62",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/f3822a949dfec8328640dbb3751289fdf363d492/docs/missile-initialization-prefix-execution-20261108/SOURCE_PINS.json#L1-L7"
+        }
+      ]
+    },
+    {
+      "path": "components/MissileCreationSlice/MissileReceiverHistory.cs",
+      "commit": "f3822a949dfec8328640dbb3751289fdf363d492",
+      "repo": "balbalbal-tech/xinWuLin",
+      "bytes": 1983,
+      "git_blob_sha1": "c088eb395eccb780fb9f28a5575ced21b5a98411",
+      "sha256": "eba9f000c9a6b1f6314efe73720d06e8b0c45855020ecf74026a8743ecc4806b",
+      "full_bytes_verified": true,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/f3822a949dfec8328640dbb3751289fdf363d492/components/MissileCreationSlice/MissileReceiverHistory.cs",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 29,
+          "text": "namespace Jianxia2.SourceComponents;\npublic enum ReceiverHistoryGate { IdentityUnavailable, FilterDisabled, CandidateAlreadyRecorded, CandidateNotRecorded }\npublic readonly record struct ReceiverHistoryWrite(int Slot,int CandidateIdentityAt8,int NextSlot);\npublic sealed partial class MissileCreationSlice\n{\n    // Caller has reached e265c6 after the preceding owner/skill/candidate eligibility gates.\n    // Candidate identity is observed NPC+8, not its pool index; no eligibility is inferred here.\n    public ReceiverHistoryGate InspectReachedReceiverHistory(int index,int observedCandidateIdentityAt8)\n    {\n        RequireLive();\n        if(index<=0||index>=bodies.Length||Read(bodies[index],0x2c)!=index)return ReceiverHistoryGate.IdentityUnavailable;\n        var body=bodies[index];if(Read(body,0xc8)!=-1)return ReceiverHistoryGate.FilterDisabled;\n        for(int i=0;i<5;i++)if(Read(body,0xd0+4*i)==observedCandidateIdentityAt8)return ReceiverHistoryGate.CandidateAlreadyRecorded;\n        return ReceiverHistoryGate.CandidateNotRecorded;\n    }\n    // Explicit reached e26a5e slice, AFTER the receiver invocation returned normally.\n    // No success bool: original writes even if receiver returned0. Identity must be reread then.\n    public ReceiverHistoryWrite RecordReachedReceiverTail(int index,int rereadCandidateIdentityAt8)\n    {\n        RequireLive();\n        if(index<=0||index>=bodies.Length||Read(bodies[index],0x2c)!=index)throw new InvalidOperationException(\"Held active missile required\");\n        var body=bodies[index];int slot=Read(body,0xe4);\n        // NEW canonical safety domain: original uses this field directly as a memory index.\n        if(slot<0||slot>=5)throw new InvalidOperationException(\"Canonical five-slot history cursor required\");\n        faulted=true;\n        Write(body,0xd0+4*slot,rereadCandidateIdentityAt8);\n        int next=(slot+1)%5;Write(body,0xe4,next);\n        faulted=false;return new(slot,rereadCandidateIdentityAt8,next);\n    }",
+          "display_sha256": "5ad3365b939d948d82b3ce0576d3c3f74a68f1946a460a4310a8a2c5f95a4772",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/f3822a949dfec8328640dbb3751289fdf363d492/components/MissileCreationSlice/MissileReceiverHistory.cs#L1-L29"
+        }
+      ]
+    },
+    {
+      "path": "components/MissileCreationSlice/MissileInitializationPrefix.cs",
+      "commit": "f3822a949dfec8328640dbb3751289fdf363d492",
+      "repo": "balbalbal-tech/xinWuLin",
+      "bytes": 2046,
+      "git_blob_sha1": "44ea0c5126572062e3d81da2796b3b8d79558b4d",
+      "sha256": "134439c7bf495f37353fa2bed93ff272b4c155b5402e0797c5108a29a4e4150f",
+      "full_bytes_verified": true,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/f3822a949dfec8328640dbb3751289fdf363d492/components/MissileCreationSlice/MissileInitializationPrefix.cs",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 42,
+          "text": "namespace Jianxia2.SourceComponents;\npublic interface IMissileInitializationInputs\n{\n    byte ReadSkillByte(int offset);\n    int ReadTemplateDword(int offset);\n    int Virtual20(int selector,int level,object? capturedCaster);\n}\npublic sealed partial class MissileCreationSlice\n{\n    // Reached6a4bb7 after actual allocation and slot resolution. Stops before6a4d55.\n    public void InitializeReached6a4bb7(int index,int level,object? capturedCaster,IMissileInitializationInputs inputs)\n    {\n        RequireLive();if(index<=0||index>=bodies.Length||Read(bodies[index],0x2c)!=index)\n            throw new InvalidOperationException(\"Active held missile required.\");\n        faulted=true; // NEW safety: interrupted mutation cannot be replayed through this owner.\n        for(int i=0;i<6;i++)\n        {\n            int value=inputs.ReadSkillByte(0x1d78+i)!=0\n                ?inputs.Virtual20(0x4c+i,level,capturedCaster):inputs.ReadTemplateDword(0x24+4*i);\n            if(i<3)Write(bodies[index],8+4*i,value);\n            else bodies[index][0x14+i-3]=unchecked((byte)value);\n        }\n        faulted=false;\n    }\n    // Contiguous next six selections6a4d55..6a4ef3; stops before caster attribute100.\n    public void InitializeReached6a4d55(int index,int level,object? capturedCaster,IMissileInitializationInputs inputs)\n    {\n        RequireLive();if(index<=0||index>=bodies.Length||Read(bodies[index],0x2c)!=index)\n            throw new InvalidOperationException(\"Active held missile required.\");\n        faulted=true;\n        int[] templateOffsets={0x3c,0x40,0x44,0x48,0x4c,0x54};\n        int[] destinationOffsets={0x17,0x18,0x19,0x1c,0x20,0x24};\n        for(int i=0;i<6;i++)\n        {\n            int value=inputs.ReadSkillByte(0x1d7e+i)!=0\n                ?inputs.Virtual20(0x52+i,level,capturedCaster):inputs.ReadTemplateDword(templateOffsets[i]);\n            if(i==3||i==4)Write(bodies[index],destinationOffsets[i],value);\n            else bodies[index][destinationOffsets[i]]=unchecked((byte)value);\n        }\n        faulted=false;\n    }\n}",
+          "display_sha256": "4bc6bd127f0d0afb4e985ab58c7678da9b101e5be0fd3e6a33fd41b6c2c00da0",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/f3822a949dfec8328640dbb3751289fdf363d492/components/MissileCreationSlice/MissileInitializationPrefix.cs#L1-L42"
+        }
+      ]
+    },
+    {
+      "path": "components/MissileCreationSlice/MissileReceiverExecution.cs",
+      "commit": "f3822a949dfec8328640dbb3751289fdf363d492",
+      "repo": "balbalbal-tech/xinWuLin",
+      "bytes": 1964,
+      "git_blob_sha1": "77c7d099cdd8a5b0c4a14650b9f70761b5f46652",
+      "sha256": "da23135617c26cabf924986dc064a21abdbffa8614cb8cd2b4e2013aaa83bdfa",
+      "full_bytes_verified": true,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/f3822a949dfec8328640dbb3751289fdf363d492/components/MissileCreationSlice/MissileReceiverExecution.cs",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 31,
+          "text": "namespace Jianxia2.SourceComponents;\npublic readonly record struct FiniteReceiverExecution(int ReceiverReturn, int AdvancedE8, ReceiverHistoryWrite History);\npublic sealed partial class MissileCreationSlice\n{\n    // NEW finite sequential invocation bridge; entry is AFTER history/AI/candidate+95 work.\n    // Receiver adapter owns every remaining native argument and virtual skill dependency.\n    // It is NOT supplied by this component, and an arbitrary delegate is not native damage.\n    public FiniteReceiverExecution ExecuteReachedSequentialReceiver(int index,int observedLocalStep,\n        Func<ReachedReceiverParameters,int> receiver,Func<int> rereadCandidateIdentityAt8)\n    {\n        ArgumentNullException.ThrowIfNull(receiver);ArgumentNullException.ThrowIfNull(rereadCandidateIdentityAt8);\n        RequireLive();\n        if(index<=0||index>=bodies.Length||Read(bodies[index],0x2c)!=index)\n            throw new InvalidOperationException(\"Held active missile required\");\n        var body=bodies[index];\n        // NEW preflight before externally visible work: only this branch/canonical ring is supported.\n        if(body[0x6c]==0||Read(body,0xe4)<0||Read(body,0xe4)>=5)\n            throw new InvalidOperationException(\"Sequential branch and canonical history cursor required\");\n        var parameters=PrepareReachedReceiverParameters(index,observedLocalStep);\n        // Fail-stop on exception and reject mutation/reentry through this owner during adapters.\n        // Never compensate, retry a callback, or infer that failure means no external effects.\n        faulted=true;\n        int returned=receiver(parameters);\n        faulted=false;\n        int advanced=AdvanceReachedSequentialReceiverParameter(index,parameters.ClampedLocalStep);\n        faulted=true;\n        int identity=rereadCandidateIdentityAt8();\n        faulted=false;\n        var history=RecordReachedReceiverTail(index,identity);\n        return new(returned,advanced,history);\n    }",
+          "display_sha256": "ccc1eff6dd8e7df7077a5160b9ee91a8ab0fb0b8f0dc396e36c7ec018ffff711",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/f3822a949dfec8328640dbb3751289fdf363d492/components/MissileCreationSlice/MissileReceiverExecution.cs#L1-L31"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WuyingThreeImpactSource.cs",
+      "commit": "f3822a949dfec8328640dbb3751289fdf363d492",
+      "repo": "balbalbal-tech/xinWuLin",
+      "bytes": 4274,
+      "git_blob_sha1": "7808f4adcb3cf858d8da5332fc2c6242b1c9ce5e",
+      "sha256": "92beed765000a9dfc600593c40f3bf95a22a0d5f7d05bd2b0f5f8a68ed87a7cc",
+      "full_bytes_verified": true,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/f3822a949dfec8328640dbb3751289fdf363d492/server-business/Online/ActiveSkills/WuyingThreeImpactSource.cs",
+      "excerpts": [
+        {
+          "start_line": 5,
+          "end_line": 15,
+          "text": "// them is this explicitly NEW, finite L1 policy, not the native GS visit clock.\ninternal static class WuyingThreeImpactSource\n{\n    internal readonly record struct Impact(int Ordinal, int GsSkillId, int UnityEffectId, int DelayMilliseconds, int DamageX);\n    internal static IReadOnlyList<Impact> Impacts { get; } = Array.AsReadOnly(new[]\n    {\n        new Impact(1, 42, 189, 0, 30),\n        new Impact(2, 188, 201, 300, 30),\n        new Impact(3, 189, 202, 600, 85)\n    });\n    internal static Impact ForOrdinal(int ordinal) => ordinal is >= 1 and <= 3 ? Impacts[ordinal - 1] :",
+          "display_sha256": "9f3b085574333baa03c052ffd27da616f424e1139b01c2e05bc52f51f7c62623",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/f3822a949dfec8328640dbb3751289fdf363d492/server-business/Online/ActiveSkills/WuyingThreeImpactSource.cs#L5-L15"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WuyingThreeImpactCombatArithmetic.cs",
+      "commit": "f3822a949dfec8328640dbb3751289fdf363d492",
+      "repo": "balbalbal-tech/xinWuLin",
+      "bytes": 7335,
+      "git_blob_sha1": "a45f51936809c9cd1bec3535fd666e7ec88ee279",
+      "sha256": "8d0ae18645b8f7b0f8f9b1f19a1b5876fbad922d7af212f82743d599f3df3d85",
+      "full_bytes_verified": true,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/f3822a949dfec8328640dbb3751289fdf363d492/server-business/Online/ActiveSkills/WuyingThreeImpactCombatArithmetic.cs",
+      "excerpts": [
+        {
+          "start_line": 8,
+          "end_line": 25,
+          "text": "\n// NEW finite three-impact arithmetic. Each authoritative ordinal independently\n// samples against the current live HP with continuous per-character RNG streams.\n// This helper neither schedules hits nor authorizes a target or standalone child.\ninternal static class WuyingThreeImpactCombatArithmetic\n{\n    internal const string Contract = \"NEW-wuying42-188-189-L1-three-impact-v2\";\n    internal const string CanonicalRules =\n        \"root42-mobile11076-L1-real1005-Gas3-MP0-cost-once;source-ordinals42,188,189-X30,30,85-PB20-PD100-PX100;\" +\n        \"source-Type1-Series7-UseAR1-WeaponLimit1-no-state;Unity-stage2-effects189,201,202-delay0,300,600ms;\" +\n        \"NEW-pinned-target-creation-same-accepted-snapshot-each-impact-currentHP-independent-hit-sample-critical;\" +\n        \"NEW-continuous-private-probability3877+29573-and-independent-external1664525+1013904223;\" +\n        \"source-Type1-mode0-actual-glove-sampling-with-two-P0-overrides-on-hit;\" +\n        \"NEW-L1-route0-fivebase10-Dacheng-accuracy120-hitcap95-defense4-percent3-penetration10-seriesindices0,0;\" +\n        \"source189-L1-sub190-sub191-probability0-factor0;NEW-substitution-disabled-byte-RNG-not-reconstructed;\" +\n        \"no-native-GS-nextwait-unit-conversion-no-missile55-no-AOE-no-independent188189190191-admission;\" +\n        \"NEW-one-authoritative-outcome-per-ordinal-miss-consumes-ordinal-no-refund-cancel-death-scope-retirement-stops-pending\";\n",
+          "display_sha256": "3593cda0dceee5169cf6e4395d5bc044da947649d31873a637b43d3c64cb6b82",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/f3822a949dfec8328640dbb3751289fdf363d492/server-business/Online/ActiveSkills/WuyingThreeImpactCombatArithmetic.cs#L8-L25"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/WuyingThreeSchedulePolicy.cs",
+      "commit": "f3822a949dfec8328640dbb3751289fdf363d492",
+      "repo": "balbalbal-tech/xinWuLin",
+      "bytes": 4262,
+      "git_blob_sha1": "f06a47c0ec389ddfd9f7c1fe45642f2797156b81",
+      "sha256": "ab9adb0cb02b8385206cb76e3b7bb9634054ead8211fe86f77cd0219131a13ce",
+      "full_bytes_verified": true,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/f3822a949dfec8328640dbb3751289fdf363d492/server-business/Online/ActiveSkills/WuyingThreeSchedulePolicy.cs",
+      "excerpts": [
+        {
+          "start_line": 3,
+          "end_line": 24,
+          "text": "// A closed v2-only accepted fence; this is not a wire grant or a persisted owner.\n// The Store/Host supplies the captured accepted fields and current ownership.\ninternal sealed record WuyingThreeScheduleFence(string DefinitionId, string DefinitionDigest,\n    string OperationId, long CastSequence, uint CastSerial, uint CasterUid, long CasterCreation,\n    string ScopeEpoch, uint MapId, uint TargetUid, long TargetCreation, string TargetSessionEpoch);\ninternal sealed record WuyingThreeScheduleCurrent(WuyingThreeScheduleFence Fence, bool CasterAlive, bool TargetAlive, int TargetHp);\ninternal enum WuyingThreeScheduleDecisionKind { Wait, DueOrdinal, Stop }\ninternal sealed record WuyingThreeScheduleDecision(WuyingThreeScheduleDecisionKind Kind, int? Ordinal,\n    int? SourceSkillId, int? DelayMilliseconds, string StopReason);\n\n// Pure scheduling contract only. Never starts a timer, mutates HP/seeds/state,\n// or marks an ordinal consumed. The single authoritative writer commits an\n// outcome and only THEN supplies nextOrdinal+1. Late ticks return at most one.\ninternal static class WuyingThreeSchedulePolicy\n{\n    internal const string DefinitionId = \"gs42-mobile11076-l1-three-impact-v2\";\n    internal const string PolicyId = \"NEW-wuying42-three-schedule-fence-v2\";\n    internal readonly record struct Slot(int Ordinal, int SourceSkillId, int DelayMilliseconds);\n    internal static IReadOnlyList<Slot> Plan { get; } = Array.AsReadOnly(new[]\n    {\n        new Slot(1,42,0), new Slot(2,188,300), new Slot(3,189,600)\n    });",
+          "display_sha256": "f8ca1c502abe7decad1de1d87e5f6a3f510067ac09981c4af6d269683eaea5bd",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/f3822a949dfec8328640dbb3751289fdf363d492/server-business/Online/ActiveSkills/WuyingThreeSchedulePolicy.cs#L3-L24"
+        },
+        {
+          "start_line": 34,
+          "end_line": 55,
+          "text": "    internal static WuyingThreeScheduleDecision Decide(WuyingThreeScheduleFence accepted,int nextOrdinal,\n        long elapsedFromActual195Milliseconds,WuyingThreeScheduleCurrent current,WuyingThreeScheduleFence? cancelledFence)\n    {\n        ValidateAccepted(accepted);\n        if(nextOrdinal is <1 or >4||elapsedFromActual195Milliseconds<0)throw new ArgumentOutOfRangeException(\"wuying_three_schedule_clock_or_ordinal\");\n        if(nextOrdinal==4)return Stop(\"three-ordinals-complete\");\n        if(cancelledFence==accepted)return Stop(\"cancelled\");\n        if(current is null||current.Fence is null)return Stop(\"owner-retired\");\n        var c=current.Fence;\n        if(c.CasterUid!=accepted.CasterUid||c.CasterCreation!=accepted.CasterCreation)return Stop(\"caster-retired\");\n        if(c.ScopeEpoch!=accepted.ScopeEpoch||c.MapId!=accepted.MapId)return Stop(\"scope-retired\");\n        if(c.TargetUid!=accepted.TargetUid||c.TargetCreation!=accepted.TargetCreation||c.TargetSessionEpoch!=accepted.TargetSessionEpoch)return Stop(\"target-replaced\");\n        if(c.OperationId!=accepted.OperationId||c.CastSequence!=accepted.CastSequence||c.CastSerial!=accepted.CastSerial||\n            c.DefinitionId!=accepted.DefinitionId||c.DefinitionDigest!=accepted.DefinitionDigest)return Stop(\"accepted-fence-replaced\");\n        if(!current.CasterAlive)return Stop(\"caster-dead\");\n        if(!current.TargetAlive||current.TargetHp==0)return Stop(\"target-dead\");\n        if(current.TargetHp<0)throw new InvalidDataException(\"wuying_three_schedule_negative_live_HP\");\n        var slot=Plan[nextOrdinal-1];\n        return new(elapsedFromActual195Milliseconds<slot.DelayMilliseconds?WuyingThreeScheduleDecisionKind.Wait:WuyingThreeScheduleDecisionKind.DueOrdinal,\n            slot.Ordinal,slot.SourceSkillId,slot.DelayMilliseconds,\"\");\n    }\n}",
+          "display_sha256": "18f9b855115cc394d1dfc12a617973f173115a7956b605424b397efba9b8752c",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/f3822a949dfec8328640dbb3751289fdf363d492/server-business/Online/ActiveSkills/WuyingThreeSchedulePolicy.cs#L34-L55"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/StationaryMissileLifecycle.cs",
+      "commit": "f3822a949dfec8328640dbb3751289fdf363d492",
+      "repo": "balbalbal-tech/xinWuLin",
+      "bytes": 1366,
+      "git_blob_sha1": "561010cea0573319d64a178cb4860fab8aa21466",
+      "sha256": "d83ffc11c08cf540c79891b8f38f8132a5f6ccbeaca7969b83e54711a8aaf5e1",
+      "full_bytes_verified": true,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/f3822a949dfec8328640dbb3751289fdf363d492/server-business/Online/ActiveSkills/StationaryMissileLifecycle.cs",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 25,
+          "text": "namespace Jianxia2.BusinessHost.ActiveSkills;\n\n// Existing NEW accepted-Core clock, not the original native per-object visit clock.\n// Pure lifecycle decision only: no skill registration, target authority, RNG,\n// collision execution, child dispatch, or state mutation.\ninternal static class StationaryMissileLifecycle\n{\n    internal enum Action { Wait, Activate, ProbeCollision, Retire }\n\n    internal static Action Inspect(int delayFrames, int lifeFrames, long dispatchFrame,\n        long frame, long? activationFrame, long? collisionFrame, string frameOrderError)\n    {\n        // Owners validate their closed allocation before entering this method.\n        if (dispatchFrame < 0 || frame < dispatchFrame ||\n            activationFrame is {} a && (a < dispatchFrame || a > frame) ||\n            collisionFrame is {} c && (activationFrame is not {} active || c <= active || c > frame))\n            throw new InvalidDataException(frameOrderError);\n        long elapsed = checked(frame - dispatchFrame);\n        if (collisionFrame is {} collision) return frame > collision ? Action.Retire : Action.Wait;\n        if (activationFrame is not {} activated)\n            return elapsed >= delayFrames ? Action.Activate : Action.Wait;\n        if (frame == activated) return Action.Wait;\n        return elapsed >= lifeFrames ? Action.Retire : Action.ProbeCollision;\n    }\n}",
+          "display_sha256": "fbabe455f6c4b5d133d4f3f0175f59290c1c4c160a90ec0e8182e091a2a99277",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/f3822a949dfec8328640dbb3751289fdf363d492/server-business/Online/ActiveSkills/StationaryMissileLifecycle.cs#L1-L25"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/xinWuLin",
+      "commit": "f3822a949dfec8328640dbb3751289fdf363d492",
+      "path": "docs/feature-gaps/missile-region-20261108/SOURCE_PINS.json",
+      "bytes": 2519,
+      "git_blob_sha1": "d08d0bb1fe8a39d8bd68b4b7829c5be43f5f465d",
+      "sha256": "91a50e1ea14023d0d0c0bc0e08261ec561e8add9e8e5a8fad1d82ff784d51d51",
+      "full_bytes_verified": true,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/f3822a949dfec8328640dbb3751289fdf363d492/docs/feature-gaps/missile-region-20261108/SOURCE_PINS.json",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 11,
+          "text": "{\n  \"scope\": \"Static extraction only; never loaded or executed GS\",\n  \"source_repository\": \"balbalbal-tech/gs\",\n  \"source_commit\": \"5988037fa7f800370581c30c23d3b12a37655a9c\",\n  \"source_path\": \"SO2GameSvrD\",\n  \"source_blob\": \"dc8bf07d56e203fba4999f2c08d2f87ad8c903cc\",\n  \"packed_bytes\": 4940324,\n  \"packed_sha256\": \"882c89f3d328fbfcabe0d80746c3c6ee122270928dcc71a3c1a4ab5e27dbe884\",\n  \"decoder\": \"docs/gs-static-recovery/tools/static_unpack_sample.py\",\n  \"derived_bytes\": 26589960,\n  \"derived_sha256\": \"ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf\",",
+          "display_sha256": "022e3933514cf7524f91747f9c3bff81fa93f21c521c0b14b6868f729bb4e9b4",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/f3822a949dfec8328640dbb3751289fdf363d492/docs/feature-gaps/missile-region-20261108/SOURCE_PINS.json#L1-L11"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/gs",
+      "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "path": "settings/skill/missles.txt",
+      "bytes": 23463,
+      "git_blob_sha1": "d25c89285a1a86bfbe222ca75333d10b6f28d59d",
+      "sha256": "1f0b77e29fbed3d69d36134eb90c0b4f8439f5de9f08f60a27b502702ecb2870",
+      "full_bytes_verified": true,
+      "display_encoding": "gb18030",
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/skill/missles.txt",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 1,
+          "text": "ID\tName\tType\tLifeTime\tHeight\tSpeed\tZSpeed\tZAcceleration\tCollidRangeW\tCollidRangeH\tDamageRangeW\tDamageRangeH\tParam1\tParam2\tAutoExplode\tMoveKind\tDamageNumLimit",
+          "display_sha256": "f6f4fcc84379f6ea5605e6924d5629cff015a656592f24d46dfa75d2c5bfe032",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/skill/missles.txt#L1-L1"
+        },
+        {
+          "start_line": 56,
+          "end_line": 56,
+          "text": "55\t无影脚\t0\t2\t60\t0\t\t\t9\t9\t9\t9\t\t\t1\t0\t",
+          "display_sha256": "dd25fa89b879cb30b483a82f030e816d6e0668b4dadcf32d9128ee40f6794a38",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/skill/missles.txt#L56-L56"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/gs",
+      "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "path": "settings/skill/skills.txt",
+      "bytes": 470245,
+      "git_blob_sha1": "965d2b04a914b5aa486dfa7ddb920beb4487b56d",
+      "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+      "full_bytes_verified": true,
+      "display_encoding": "gb18030",
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/skill/skills.txt",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 1,
+          "text": "ID\tName\tMaxLevel\tFaction\tRoute\tSeries\tExtraSeries\tType\tStyle1\tStyle2\tDamageType\tTargetType\tWeaponLimit\tHorseLimit\tMoveType\tCastInCity\tCastInLeftKey\tUseAR\tRetrusive\tFormerSkillID\tFollowingSkillID\tFollowingSkillBurstMode\tFollowingSkillTargetType\tNextSkillID\tNextSkillWaitTime\tMissleID\tMissleWaitTime\tSubSkill1ID\tSubSkill2ID\tPoisonFlag\tPoisonSeries\tMisslesForm\tMissleReferenceFrame\tMissleGenerateOrder\tMissleRelativePosType\tMissleGenerateData\tMissleClientOnly\tMissleStopWhenMove\tValidObject\tUseRange\tEffectRadius\tBurstTime\tBurstSpeed\tAnkyloseTime\tAnkyloseSpeed\tMissleNum\tLvlSetScript\tLevelUpScript\tDefaultAttrib1\tDefaultValue1\tDefaultAttrib2\tDefaultValue2\tDefaultAttrib3\tDefaultValue3\tDefaultAttrib4\tDefaultValue4\tPersistTimeEnhanceCoefficient\tPersistTimeUpperLimitSec\tSpecialStateLimit\t\t",
+          "display_sha256": "9d2f2805789553740996f257c52e8b4a3ce2cab338d5b82b756d0b04b9b3fea4",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/skill/skills.txt#L1-L1"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "text": "42\t无影脚\t9\t1\t4\t7\t\t1\t6\t2\t1\t2\t1\t1\t\t0\t0\t1\t1\t38951\t\t\t\t188\t12\t55\t5\t\t\t\t\t1\t1\t2\t\t1\t\t\t456\t96\t1\t18\t100\t\t\t\t\\script\\skill\\少林武僧\\无影脚.lua\t\tcost_gas_point\t3\tskill_cast_effect_time\t2\tskill_interrupt_rate\t-55\t\t\t\t\t\t\t",
+          "display_sha256": "cbeec6c5fa28e2067253947ce2527577035cfe07ef4752bd7c473299891732d8",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/skill/skills.txt#L42-L42"
+        },
+        {
+          "start_line": 177,
+          "end_line": 180,
+          "text": "188\t无影脚(子)\t9\t1\t4\t7\t\t1\t6\t2\t1\t2\t1\t1\t\t0\t0\t1\t1\t\t\t\t\t189\t12\t55\t3\t\t\t\t\t1\t1\t2\t\t2\t\t\t456\t96\t1\t\t100\t\t\t1\t\\script\\skill\\少林武僧\\无影脚(子).lua\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n189\t无影脚(子子)\t9\t1\t4\t7\t\t1\t6\t2\t1\t2\t1\t1\t\t0\t0\t1\t1\t\t\t\t\t\t\t55\t3\t190\t191\t\t\t1\t1\t2\t\t\t\t\t456\t96\t1\t\t100\t\t\t1\t\\script\\skill\\少林武僧\\无影脚(子子).lua\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n190\t无影脚(招1)\t9\t1\t4\t7\t\t1\t6\t2\t1\t2\t1\t1\t\t0\t0\t0\t1\t\t\t\t\t\t\t55\t3\t\t\t\t\t1\t1\t2\t\t3\t\t\t456\t96\t1\t\t100\t\t\t1\t\\script\\skill\\少林武僧\\无影脚(招1).lua\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n191\t无影脚(招2)\t9\t1\t4\t7\t\t1\t6\t2\t1\t2\t1\t1\t\t0\t0\t0\t1\t\t\t\t\t\t\t55\t3\t\t\t\t\t1\t1\t2\t\t3\t\t\t456\t96\t1\t\t100\t\t\t1\t\\script\\skill\\少林武僧\\无影脚(招2).lua\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
+          "display_sha256": "35909bc89fe415662cc22df183e981200232b3a74c1337ffb1951de0e6ebf236",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/skill/skills.txt#L177-L180"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/gs",
+      "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "path": "script/skill/少林武僧/无影脚.lua",
+      "bytes": 1248,
+      "git_blob_sha1": "7543e22c84e0bfffdc02dc86effe5abb3c07f76a",
+      "sha256": "1178b6cf12b87a1f9ded607b7c6a65bf6af8a3b230e44d410c1aff7bb97e33d4",
+      "full_bytes_verified": true,
+      "display_encoding": "gb18030",
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/少林武僧/无影脚.lua",
+      "excerpts": [
+        {
+          "start_line": 8,
+          "end_line": 21,
+          "text": "\tSKILL_LEVEL_BASE_ATTRIB\t  =\t--技能等级相关基本属性\n\t{\n\t{\"skill_burst_time\",{{1,12},{4,12},{5,18},{6,18},{7,22},{19,22}}},\n\t{\"skill_nextskill_wait_time\",{{1,6},{2,6},{3,7},{4,7},{5,7},{6,7},{7,8},{19,8}}},\n\t},\n\n\tSKILL_LEVEL_COST_ATTRIB\t  =\t--技能等级相关消耗属性\n\t{\n\t},\n\n\tSKILL_LEVEL_MISSLE_ATTRIB =\t--技能等级相关子弹属性\n\t{\n\t{\"skill_missle_num\",{{1,3},{2,3},{3,4},{4,4},{5,5},{6,5},{7,6},{19,6}}},\n\t},",
+          "display_sha256": "b139385a0621a56e118ccaf9edff5e28550c5a9e3374527189fad5ae6f831a6e",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/少林武僧/无影脚.lua#L8-L21"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "No original ELF execution, FDE recheck or runtime proof. Displayed instruction bytes were only reconstructed from existing text and matched to existing pins.",
+    "The template loader mapping, blank DamageNumLimit to C8 producer, native clock, candidate relation gates and skill42 reachability through the receiver remain unclosed.",
+    "Ring history is conditional C8==-1, records post-receiver NPC+8 identity regardless of the return value, and is not a success ledger.",
+    "The existing NEW locked-target ordinal owner and observed-write candidate are not native missile55 or player learning equivalence."
+  ]
+}

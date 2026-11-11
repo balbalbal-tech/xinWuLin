@@ -10,6 +10,8 @@
 
 - [42的真实入口与权威owner](feature-gaps/wuying42-entry-owner-boundary-20261111/README.md)：已有显式移动模式K/1–6、187请求、gas3受理及三击源码；当前1级/Route0有限角色域与原48级/Route4冲突。版本化解锁方案是待实现建议，不重造三击，不靠删约束伪装原学习。
 
+- [飞弹55的表值与接入边界](feature-gaps/wuying42-missile55-boundary-20261111/README.md)：五个技能表行都关联55；原子弹数、9×9范围值、五槽身份历史不能直接等同NEW三个ordinal、实际AOE或成功伤害账本。原玩家施放可达性与完整飞弹消费仍未验。
+
 ### FG-GUIDE-1267-LEVEL-20261111：真实1→3入口与同根650
 
 [新增静态对照](feature-gaps/guide1267-real-level-entry-20261111/README.md)：固定54f09真实嵌入表给出1→2扣10、2→3扣20；对应职业1201/1204/1207的70是已有同根XP候选，原1267无1206/1209前置。首次BeginAccept已经写空Genesis，四页ACK不写任务且共享10秒，之后Accept/Visit/Submit形成其余三笔业务交易；分区revision不等于全局root。NEW确定650、原chance0未知、真实玩家升级与Host发奖验收分开。只追加此片段并核最新索引，不替换历史全文。
