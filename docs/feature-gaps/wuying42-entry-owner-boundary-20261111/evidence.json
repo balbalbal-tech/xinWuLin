@@ -1,0 +1,733 @@
+{
+  "scope": "Actual current client-to-host root42 entry, learned identity conflict, gas authority and held target; static source only",
+  "base_commit": "031072598611092e3f40d5339e8a6569fe071e36",
+  "original_gs_commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "sources": [
+    {
+      "id": "C-KEYS",
+      "path": "client/Business/BusinessMain.MobileTumoKeyboardInput.cs",
+      "commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/client/Business/BusinessMain.MobileTumoKeyboardInput.cs",
+      "display_encoding": "utf-8",
+      "bytes": 1797,
+      "git_blob_sha1": "10623f841ac9995cb9abf25c2d12edbd47ac12f0",
+      "sha256": "98ff5e70599fbfe4da84238ad254590fe811d2f3575a85a2e989b7557dc76570",
+      "excerpts": [
+        {
+          "start_line": 6,
+          "end_line": 29,
+          "text": "    private bool MobileTumoDemoKeyboardInput(InputEvent input)\n    {\n        if (!MobileBladeUiEnabled || !MobileCombatWindowFocused || _ui.TextFocused ||\n            input is not InputEventKey { Pressed: true, Echo: false } key) return false;\n        // Escape remains a local close action. Modified action keys are not\n        // combat commands; leave them unhandled for their actual owner (e.g.\n        // movement/UI). In particular, Shift must not be swallowed globally.\n        if (key.Keycode == Key.Escape && _ui.MobileTumoDemoOpen)\n        { CancelMobileTumoGesture(); _ui.CloseMobileTumoDemo(); GetViewport().SetInputAsHandled(); return true; }\n        if (key.AltPressed || key.CtrlPressed || key.MetaPressed || key.ShiftPressed) return false;\n        if (key.Keycode == Key.K && _ui.MobileTumoDemoOpen)\n        { CancelMobileTumoGesture(); _ui.CloseMobileTumoDemo(); GetViewport().SetInputAsHandled(); return true; }\n        if (_ui.MobileTumoDemoOpen && MobileBladeDamageUiEnabled && key.Keycode >= Key.Key1 && key.Keycode <= Key.Key6)\n        {\n            SelectMobileRootHotbarSlot((int)(key.Keycode - Key.Key1));\n            GetViewport().SetInputAsHandled(); return true;\n        }\n        // Opening or closing K retires a world click before the next physics tick.\n        if (key.Keycode == Key.K) CancelMobileTumoGesture();\n        if (MobileTumoInputReady && (key.Keycode == Key.K ? _ui.ToggleMobileTumoDemo() :\n            key.Keycode >= Key.Key1 && key.Keycode <= (MobileBladeDamageUiEnabled ? Key.Key6 : Key.Key1) &&\n            _ui.HandleMobileTumoDemoShortcut((int)(key.Keycode - Key.Key1))))\n        { GetViewport().SetInputAsHandled(); return true; }\n        return false;",
+          "display_sha256": "0b7f97fa62857fa8dfcde8c59e4946d78084ed519b0511b9afc3a2d6af446570",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/client/Business/BusinessMain.MobileTumoKeyboardInput.cs#L6-L29"
+        }
+      ]
+    },
+    {
+      "id": "C-SLOTS",
+      "path": "client/Business/MobileRootSkillHotbar.cs",
+      "commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/client/Business/MobileRootSkillHotbar.cs",
+      "display_encoding": "utf-8",
+      "bytes": 1960,
+      "git_blob_sha1": "2e826ab57da323dd0ff3dbaa627b4c115f3070ce",
+      "sha256": "42f420b0311db8cc8f9eb2245050c7bcdf4dd8498248eae091f955f8ec7b41a9",
+      "excerpts": [
+        {
+          "start_line": 3,
+          "end_line": 37,
+          "text": "// Local input preferences only. Admission, target identity, resources, and accepted\n// casts remain owned by the existing root-skill networking state machines.\ninternal sealed class MobileRootSkillHotbar\n{\n    internal const int SlotCount = 6;\n    private readonly int[] _bindings = new int[SlotCount];\n    internal int EditingSlot { get; private set; }\n    internal int this[int slot] => slot >= 0 && slot < SlotCount ? _bindings[slot] : 0;\n    internal int[] Snapshot() => (int[])_bindings.Clone();\n    internal bool Contains(int id) => id > 0 && _bindings.Contains(id);\n    internal bool SelectSlot(int slot)\n    {\n        if (slot < 0 || slot >= SlotCount) return false;\n        EditingSlot = slot; return true;\n    }\n    internal bool Bind(int id, bool catalogKnown, IEnumerable<int> admittedIds)\n    {\n        if (!catalogKnown || id <= 0 || !admittedIds.Contains(id)) return false;\n        _bindings[EditingSlot] = id; return true;\n    }\n    // NEW local UX: a disk preference is never an admission. Restore only after\n    // the current role's confirmed catalog arrives, discarding retired IDs.\n    internal bool Restore(IReadOnlyList<int>? bindings, bool catalogKnown, IEnumerable<int> admittedIds)\n    {\n        if (!catalogKnown || bindings is null || bindings.Count != SlotCount || bindings.Any(id => id < 0))\n            return false;\n        var admitted = admittedIds.Where(id => id > 0).ToHashSet();\n        for (int i = 0; i < SlotCount; i++) _bindings[i] = admitted.Contains(bindings[i]) ? bindings[i] : 0;\n        EditingSlot = 0;\n        return true;\n    }\n    internal void Reconcile(bool catalogKnown, IEnumerable<int> admittedIds)\n    {\n        if (!catalogKnown) return;\n        var admitted = admittedIds.ToHashSet();",
+          "display_sha256": "63f39e09c8670edd0ba3d94e9402f7715598c45d85c1cf6122b422315f9a4c42",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/client/Business/MobileRootSkillHotbar.cs#L3-L37"
+        }
+      ]
+    },
+    {
+      "id": "C-UI",
+      "path": "client/Business/BusinessMain.MobileTumoDemo.cs",
+      "commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/client/Business/BusinessMain.MobileTumoDemo.cs",
+      "display_encoding": "utf-8",
+      "bytes": 28017,
+      "git_blob_sha1": "2b3d0455f265e4b415e4d2f46f8bdc0b569b24d1",
+      "sha256": "f752b380edd48171156efba9473a4b71aa5f1e3e21b53bb3c0175d35f1be3e31",
+      "excerpts": [
+        {
+          "start_line": 30,
+          "end_line": 57,
+          "text": "    private void InitializeMobileTumoDemoUi()\n    {\n        _mobileRootHotbarPreferences = new(ProjectSettings.GlobalizePath(\"user://preferences/new-mobile-root-hotbar-v1\"));\n        _ui.MobileTumoDemoRequested += CastMobileTumoDemo;\n        _ui.MobileTumoDemoSelectionRequested += SelectMobileBladeAction;\n        _ui.MobileTumoDemoSlotRequested += SelectMobileRootHotbarSlot;\n        _ui.MobileTumoDemoRefreshRequested += RefreshMobileTumoDemo;\n        _ui.MobileBladeGasRefillRequested += RefillMobileBladeTestGas;\n        _ui.MobileSelfSupportRequested += CastMobileSelfSupport;\n        _ui.MobileWuxiangRequested += CastMobileWuxiang;\n        _ui.MobileChanyuanLearningRequested += RequestMobileChanyuanLearning;\n    }\n    private bool MobileBladeUiEnabled => _mobileBladeActionDemoEnabled || _mobileBladeRootCombatEnabled || _mobileBladeRootFieldEnabled || _mobileBladeRootEnduranceEnabled;\n    private bool MobileBladeDamageUiEnabled => _mobileBladeRootCombatEnabled || _mobileBladeRootFieldEnabled || _mobileBladeRootEnduranceEnabled;\n    private MobileTumoDemoState? MobileBladeState(MobileBootstrapClient owner) => _mobileBladeRootEnduranceEnabled ? owner.BladeRootEnduranceState : _mobileBladeRootFieldEnabled ? owner.BladeRootFieldState : _mobileBladeRootCombatEnabled ? owner.BladeRootCombatState : owner.BladeActionDemoState;\n    private string? MobileBladeError(MobileBootstrapClient owner) => _mobileBladeRootEnduranceEnabled ? owner.BladeRootEnduranceError : _mobileBladeRootFieldEnabled ? owner.BladeRootFieldError : _mobileBladeRootCombatEnabled ? owner.BladeRootCombatError : owner.BladeActionDemoError;\n    private bool MobileBladeTarget(MobileBootstrapClient owner, New_OrdinaryObject entry) => _mobileBladeRootEnduranceEnabled ? owner.IsBladeRootEnduranceTarget(entry) : _mobileBladeRootFieldEnabled ? owner.IsBladeRootFieldTarget(entry) : _mobileBladeRootCombatEnabled ? owner.IsBladeRootCombatTarget(entry) : owner.IsBladeActionDemoTarget(entry);\n    private bool MobileBladeCanCast(MobileBootstrapClient owner, New_OrdinaryObject entry, int id) => _mobileBladeRootEnduranceEnabled ? owner.CanCastBladeRootEndurance(entry, id) : _mobileBladeRootFieldEnabled ? owner.CanCastBladeRootField(entry, id) : _mobileBladeRootCombatEnabled ? owner.CanCastBladeRootCombat(entry, id) : owner.CanCastBladeActionDemo(entry, id);\n    private void RequestMobileBladeState(MobileBootstrapClient owner)\n    { if (_mobileBladeRootEnduranceEnabled) owner.RequestBladeRootEnduranceState(); else if (_mobileBladeRootFieldEnabled) owner.RequestBladeRootFieldState(); else if (_mobileBladeRootCombatEnabled) owner.RequestBladeRootCombatState(); else owner.RequestBladeActionDemoState(); }\n    private bool MobileTumoOwnerCurrent(MobileBootstrapClient? owner) => MobileBladeUiEnabled &&\n        MobileBootstrapEnabled && !_worldProfileRejected && !_mobileExiting && !_leaving && !_logoutPending &&\n        _ui.Page == \"adventure\" && owner is { Phase: MobileBootstrapPhase.InMap } && ReferenceEquals(owner, _mobile) &&\n        (_mobileBladeRootEnduranceEnabled ? owner.CanUseBladeRootEndurance && !owner.CanUseBladeRootField && !owner.CanUseBladeRootCombat && !owner.CanUseBladeActionDemo :\n         _mobileBladeRootFieldEnabled ? owner.CanUseBladeRootField && !owner.CanUseBladeRootEndurance && !owner.CanUseBladeRootCombat && !owner.CanUseBladeActionDemo :\n         _mobileBladeRootCombatEnabled ? owner.CanUseBladeRootCombat && !owner.CanUseBladeRootEndurance && !owner.CanUseBladeRootField && !owner.CanUseBladeActionDemo :\n         owner.CanUseBladeActionDemo && !owner.CanUseBladeRootEndurance && !owner.CanUseBladeRootField && !owner.CanUseBladeRootCombat) && owner.Connection.Connected && _adventure.HeroReady;\n    private bool MobileTumoInputReady => MobileCombatWindowFocused && MobileTumoOwnerCurrent(_mobile) && !MobileHeroActionsBlocked && !_ui.ModalOpen && !_ui.TextFocused;",
+          "display_sha256": "81afcff1de297bb28c2d3a73254e0a50cf8d788cb7d142b01c16ed14ff027105",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/client/Business/BusinessMain.MobileTumoDemo.cs#L30-L57"
+        },
+        {
+          "start_line": 73,
+          "end_line": 93,
+          "text": "    private MobileTumoDemoView BuildMobileTumoView(MobileBootstrapClient owner, int? explicitDisplayId = null)\n    {\n        var state = MobileBladeState(owner);\n        bool source = state is { Enabled: true, Saved: true } && (_mobileBladeRootEnduranceEnabled ?\n            state.PolicyId == MobileBladeRootEnduranceContract.PolicyId && MobileSkillCostDomains.MatchesCatalogVersion(state.ActionCatalogVersion,state.Definitions) && MobileBladeRootEnduranceContract.IsTargetHealthValid(state.TargetHealth) &&\n            (!owner.CanUseBladeRootEnduranceCamp || MobileBladeEnduranceCampContract.IsTargetsShapeValid(state.Targets)) :\n            _mobileBladeRootFieldEnabled ?\n            state.PolicyId == MobileBladeRootFieldContract.PolicyId && MobileSkillCostDomains.MatchesCatalogVersion(state.ActionCatalogVersion,state.Definitions) && MobileBladeRootFieldContract.IsTargetsShapeValid(state.Targets) :\n            _mobileBladeRootCombatEnabled ?\n            state.PolicyId == MobileBladeRootCombatContract.PolicyId && MobileSkillCostDomains.MatchesCatalogVersion(state.ActionCatalogVersion,state.Definitions) :\n            state.PolicyId == MobileBladeActionContract.PolicyId && state.ActionCatalogVersion == MobileBladeActionContract.ActionCatalogVersion && MobileBladeActionContract.IsCatalogShapeValid(state.Definitions));\n        var definitions = source ? state!.Definitions : Array.Empty<MobileBladeActionDefinition>();\n        // Only a confirmed catalog may retire a local binding. A pending/unknown read is not a revocation.\n        if (source)\n        {\n            ReconcileMobileRootHotbarPreferences(owner, state!, definitions);\n            if (!definitions.Any(d => d.DisplaySkillId == _mobileBladeSelectedDisplayId)) _mobileBladeSelectedDisplayId = 0;\n        }\n        int displayId = explicitDisplayId ?? (MobileBladeDamageUiEnabled ? _mobileRootHotbar[_mobileRootHotbar.EditingSlot] : _mobileBladeSelectedDisplayId);\n        var selectedDefinition = definitions.SingleOrDefault(d => d.DisplaySkillId == displayId);\n        bool weaponEligible = MobileBladeDamageUiEnabled ? MobileLuohanRootContract.MatchesEquipment(selectedDefinition, state?.Weapon) : state?.Weapon?.Approved == true;",
+          "display_sha256": "37300483ee943506fe344b32cea5dd70a51af3feec0ff5e007704e4dff263fe8",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/client/Business/BusinessMain.MobileTumoDemo.cs#L73-L93"
+        },
+        {
+          "start_line": 235,
+          "end_line": 260,
+          "text": "    private void SelectMobileBladeAction(int displaySkillId)\n    {\n        if (!MobileTumoOwnerCurrent(_mobile) || _mobile is not { } owner || !_ui.MobileTumoDemoOpen) return;\n        var state = BuildMobileTumoView(owner);\n        if (!state.SourceKnown || !state.Definitions.Any(d => d.DisplaySkillId == displaySkillId)) return;\n        if (MobileBladeDamageUiEnabled)\n        {\n            if (_mobileRootHotbar.Bind(displaySkillId, state.SourceKnown, state.Definitions.Select(d => d.DisplaySkillId)))\n                SaveMobileRootHotbarPreferences();\n        }\n        else _mobileBladeSelectedDisplayId = displaySkillId;\n        // Local next-cast choice only. It never changes an accepted networking root.\n        ObserveMobileRootHotbar(owner);\n    }\n    private void CastMobileTumoDemo(int displaySkillId)\n    {\n        if (!MobileTumoInputReady || _mobile is not { } owner) return;\n        var view = BuildMobileTumoView(owner, displaySkillId);\n        bool bound = MobileBladeDamageUiEnabled ? _mobileRootHotbar.Contains(displaySkillId) : displaySkillId == _mobileBladeSelectedDisplayId;\n        if (displaySkillId == 0 || !bound || !view.Ready || _mobileTumoSelected is not { } selected || !MobileTumoSelectionCurrent(selected))\n        { _ui.SetAdventureNotice(view.Reason, prominent: true); return; }\n        bool sent = _mobileBladeRootEnduranceEnabled ? owner.TryCastBladeRootEndurance(selected.Entry, displaySkillId) : _mobileBladeRootFieldEnabled ? owner.TryCastBladeRootField(selected.Entry, displaySkillId) : _mobileBladeRootCombatEnabled ? owner.TryCastBladeRootCombat(selected.Entry, displaySkillId) : owner.TryCastBladeActionDemo(selected.Entry, displaySkillId);\n        var state = MobileBladeState(owner);\n        string notice = sent ? \"已提交一次\" + view.Name + view.ModeName + \"，等待服务器确认；不会自动重发。\" :\n            MobileTumoDemoView.ServerReason(MobileBladeError(owner), state?.Status, state?.Code, MobileBladeDamageUiEnabled, _mobileBladeRootFieldEnabled);\n        _ui.SetAdventureNotice(notice, prominent: true);",
+          "display_sha256": "8d06b6c97a790a3110aa15d909c9700c3337a4e47d1df175f039dc38919d2107",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/client/Business/BusinessMain.MobileTumoDemo.cs#L235-L260"
+        }
+      ]
+    },
+    {
+      "id": "C-NET-ROOT",
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.BladeRootCombat.cs",
+      "commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/client/Networking/MobileBootstrap/MobileBootstrapClient.BladeRootCombat.cs",
+      "display_encoding": "utf-8",
+      "bytes": 6426,
+      "git_blob_sha1": "aa70cca4a49806436868d1ea3f340eddea4464a4",
+      "sha256": "dba45dc81d16befda0bfa311406645080efd57904fd350fd91a13dc605b234f8",
+      "excerpts": [
+        {
+          "start_line": 9,
+          "end_line": 21,
+          "text": "    public bool EnableBladeRootCombat { get; }\n    private bool _bladeRootCombatAccepted, _bladeRootImpactInvalidated, _bladeRootFirstImpactLethalSkip;\n    private int _bladeRootImpactsConsumed;\n    private MobileBladeRootImpactWitness? _bladeRootWitness;\n    public bool CanUseBladeRootCombat => EnableBladeRootCombat && CanUseBladePresentation;\n    public MobileTumoDemoState? BladeRootCombatState => EnableBladeRootCombat ? _tumoState : null;\n    public string BladeRootCombatError => EnableBladeRootCombat ? TumoError : \"\";\n    public bool BladeRootCombatPending => EnableBladeRootCombat && TumoPending;\n    public IReadOnlyList<MobileTumoDemoEvent> BladeRootCombatEvents => EnableBladeRootCombat ? TumoDemoEvents : Array.Empty<MobileTumoDemoEvent>();\n    public bool RequestBladeRootCombatState() => CanUseBladeRootCombat && RequestTumoState();\n    public bool IsBladeRootCombatTarget(New_OrdinaryObject target) => CanUseBladeRootCombat && IsTumoTarget(target);\n    public bool CanCastBladeRootCombat(New_OrdinaryObject target, int displaySkillId) => CanUseBladeRootCombat && CanCastTumo(target, displaySkillId);\n    public bool TryCastBladeRootCombat(New_OrdinaryObject target, int displaySkillId) => CanUseBladeRootCombat && TryCastTumo(target, displaySkillId);",
+          "display_sha256": "fcf77827c48b0095adc969b543f8c5de7069c5f42fba1fc64eb2d1c3c0f44f7e",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/client/Networking/MobileBootstrap/MobileBootstrapClient.BladeRootCombat.cs#L9-L21"
+        },
+        {
+          "start_line": 23,
+          "end_line": 62,
+          "text": "    // Original176 has no serial. Each NEW ordinal witness binds all six wire\n    // fields to the already accepted188/195 root; neither HP deltas nor a timer\n    // authorize an impact. The surrounding2961 is monotonic and owner-validated.\n    private void ObserveBladeRootImpactState(MobileTumoDemoState state)\n    {\n        if (state.RootImpact is not { } witness) return;\n        if (!CanUseBladeRootPresentation || !BladeRootWitnessShapeValid(witness) ||\n            !TumoImpactStageValid(_tumoRoot?.Definition, _tumoStage) || _bladeRootFirstImpactLethalSkip || _bladeRootImpactInvalidated || _bladeRootWitness is not null ||\n            _tumoRoot is not { Instance: > 0 } root || !state.Saved ||\n            witness.Ordinal != _bladeRootImpactsConsumed + 1 || !MobileBladeRootCombatContract.MatchesImpactOrdinal(root.Definition, witness.Ordinal) ||\n            state.PendingCastSerial != root.Serial || state.PendingCastInstance != root.Instance ||\n            state.PendingDefinitionId != root.Definition.DefinitionId ||\n            witness.CastSerial != root.Serial || witness.CastInstance != root.Instance ||\n            witness.DefinitionId != root.Definition.DefinitionId || witness.TargetUid != root.Target.Guid.Uid ||\n            witness.RegisteredTarget!=root.RegisteredTarget||witness.TargetCreationGeneration != root.TargetGeneration || !CurrentBladeRootTarget(root))\n            throw new InvalidDataException(\"mobile_blade_root_impact_witness\");\n        _bladeRootWitness = witness;\n        // TargetKnown/Available can already be false after this root's own lethal\n        // settlement. The held current creation, not the input predicate, owns it.\n    }\n\n    private bool CurrentBladeRootTarget(TumoRoot root) => root.Epoch == ScopeEpoch &&\n        ReferenceEquals(root.Scope, OrdinaryScope) && ReferenceEquals(root.Hero, Presentation.Hero) &&\n        root.Scope.Current(root.Target) && ReferenceEquals(root.Target.CreationIdentity, root.TargetCreation) &&\n        root.Target.RefreshCount == root.TargetRefresh;\n\n    private void ReceiveBladeRootHurt(MobileUnitHurt hurt)\n    {\n        if (!CanUseBladeRootPresentation || !TumoImpactStageValid(_tumoRoot?.Definition, _tumoStage) || _bladeRootFirstImpactLethalSkip || _bladeRootImpactInvalidated ||\n            _tumoRoot is not { Instance: > 0 } root || _bladeRootWitness is not { } witness ||\n            witness.Ordinal != _bladeRootImpactsConsumed + 1 || !MobileBladeRootCombatContract.MatchesImpactOrdinal(root.Definition, witness.Ordinal) ||\n            !CurrentBladeRootTarget(root) || hurt.Attacker != HeroGuid || hurt.Target != root.Target.Guid ||\n            hurt.SpellId != root.Definition.DisplaySkillId || hurt.AttackResult != witness.AttackResult ||\n            hurt.Damage != witness.Damage || hurt.FinalHp != witness.HpAfter)\n            throw new InvalidDataException(\"mobile_blade_root_hurt_without_witness\");\n        _bladeRootWitness = null; _bladeRootImpactsConsumed = witness.Ordinal; // Zero and dodge also consume exactly once.\n        _bladeRootFirstImpactLethalSkip = MobileBladeRootCombatContract.IsLethalPlanSkip(witness);\n        AddTumoEvent(MobileTumoDemoEventKind.Hurt, root, default, default, 0, hurt: hurt, impactOrdinal: witness.Ordinal);\n        // No HP continuity assumption: original regeneration/85 may occur between impacts.\n        // No HP/death write. Original85/171 remain their independent authorities.",
+          "display_sha256": "14afba09dfce97d2fd1dde5dd3478418e0e67c58d84c1acd6f7286f85abe22e6",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/client/Networking/MobileBootstrap/MobileBootstrapClient.BladeRootCombat.cs#L23-L62"
+        }
+      ]
+    },
+    {
+      "id": "C-NET-SEND",
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.TumoDemo.cs",
+      "commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/client/Networking/MobileBootstrap/MobileBootstrapClient.TumoDemo.cs",
+      "display_encoding": "utf-8",
+      "bytes": 53516,
+      "git_blob_sha1": "25e4c60ed8f6b454113e041a302c0eaa28659ed0",
+      "sha256": "cb6b5be6c80f2e656b76243fc0ecd89806afe4edbbb2dcb870598d623368eb23",
+      "excerpts": [
+        {
+          "start_line": 96,
+          "end_line": 138,
+          "text": "    private bool TumoWeaponEquipped(MobileBladeActionDefinition definition) =>\n        _tumoState?.Weapon is { Known: true, Approved: true, BagSlot: -1 } weapon &&\n        EquipmentState is { Active: true, Busy: false, TumoDomain: true } equipment && equipment.Hero == HeroGuid &&\n        equipment.LuohanRootDomain == BladeRootMode && (BladeRootMode ? MobileRootWeaponInventoryCatalog.CompleteInitialSet(equipment.LegacyItemTypes,_rootWeaponSupplyAccepted) : equipment.Items.Count==1) &&\n        equipment.Items.SingleOrDefault(i => i.Storage == 0 && i.Slot == 10) is { } item &&\n        item.Guid == weapon.WireGuid && item.SerialNumber == weapon.Serial && item.TypeId == weapon.Type &&\n        (BladeRootMode ? (MobileLuohanRootContract.MatchesEquipment(definition, weapon)||ConfiguredCombatMatches(definition,weapon)) : item.TypeId == 1001);\n    private bool TumoResourcesAvailable(MobileBladeActionDefinition definition) => BladeRootMode\n        ? Presentation.CurrentMp is long mp && mp is >= 0 and <= int.MaxValue && MobileLuohanRootContract.HasResources(definition, (int)mp, _tumoState?.Gas, _tumoState?.AggregatedQi)\n        : Presentation.CurrentMp >= definition.ManaCost;\n    private static bool TumoGasStateShapeValid(MobileTumoDemoState state, bool root) => root\n        ? MobileBladeGasSupplyContract.IsStateValid(state.Gas, state.GasSupplyPolicy)\n        : state.Gas is null && state.GasSupplyPolicy is null && state.Definitions is not null && state.Definitions.All(d => d is not null && d.Requirement is null);\n    private MobileBladeActionDefinition? BladeDefinition(int displaySkillId) =>\n        displaySkillId == MobileBladeStaffBasicAttackContract.DisplaySkillId && CanUseBladeRootStaffBasicAttack ? _tumoState?.StaffBasicAttack?.Definition :\n        displaySkillId == MobileBladeBasicAttackContract.DisplaySkillId && CanUseBladeRootBasicAttack ? _tumoState?.BasicAttack?.Definition :\n        displaySkillId == MobileBladeBladeBasicAttackContract.DisplaySkillId && CanUseBladeRootBladeBasicAttack ? _tumoState?.BladeBasicAttack?.Definition :\n        _tumoCatalog?.SingleOrDefault(d => d.DisplaySkillId == displaySkillId);\n    public bool CanCastBladeActionDemo(New_OrdinaryObject target, int displaySkillId) => CanUseBladeActionDemo && CanCastTumo(target, displaySkillId);\n    private bool CanCastTumo(New_OrdinaryObject target, int displaySkillId) =>\n        BladeDefinition(displaySkillId) is { } definition && (!EnableRegisteredSkillTargets||RegisteredSkillTargets.Allows(definition)) && !MobileBladeBasicAttackContract.IsOrdinaryDefinitionShapeValid(definition) && IsTumoTarget(target) && !TumoPending &&\n        TumoIdle && BladeTargetLocallyInRange(target) == true && BladeCooldownReady(displaySkillId) && _combatHasSpeed && TumoResourcesAvailable(definition) && TumoWeaponEquipped(definition) &&\n        _tumoState is { Enabled: true, Saved: true, Available: true, Status: \"ready\", PendingCastSerial: 0, Code: \"\" };\n    public bool TryCastBladeActionDemo(New_OrdinaryObject target, int displaySkillId) => CanUseBladeActionDemo && TryCastTumo(target, displaySkillId);\n    private bool TryCastTumo(New_OrdinaryObject target, int displaySkillId)\n    {\n        if (!CanCastTumo(target, displaySkillId) || _tumoSerial == uint.MaxValue ||\n            BladeDefinition(displaySkillId) is not { } definition) return false;\n        return SendTumoCast(target, definition);\n    }\n    private bool SendTumoCast(New_OrdinaryObject target, MobileBladeActionDefinition definition)\n    {\n        if (_tumoSerial == uint.MaxValue||EnableRegisteredSkillTargets&&!RegisteredSkillTargets.Allows(definition)) return false;\n        var motion = RepeatedPath!.Motion; var position = target.Snapshot().Body.Locatable.Position;\n        if (!MobileTargetCastDirection.TryResolve(motion.Position, position, motion.Direction, out var direction)) return false;\n        uint serial = ++_tumoSerial;\n        var packet = MobileWorldCodec.EncodeSpellCastRequest(new(definition.DisplaySkillId, serial, target.Guid, position,\n            _combatSpeedEpoch, motion.Position, direction){RegisteredTarget=EnableRegisteredSkillTargets?RegisteredWireReference(target):null});\n        _tumoRoot = new(ScopeEpoch, OrdinaryScope!, Presentation.Hero!, target, target.CreationIdentity, serial, 0, definition, TumoTargetGeneration(target), target.RefreshCount){RegisteredTarget=EnableRegisteredSkillTargets?CurrentRegisteredReference(target):null};\n        ResetBladeRootImpact();\n        _tumoStage = 0; _tumoRequestedAt = _milliseconds(); _tumoError = \"\";\n        _ = Connection.SendPacketAsync(new(packet.Opcode, packet.Payload), _tumoCancellation.Token);\n        return true; // No predictedMP, stage, animation, damage or learned skill.",
+          "display_sha256": "c8788b9ac3d9cfffab9030f3596d4ac505d58f712f3d2fb2053c36a3cbf55176",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/client/Networking/MobileBootstrap/MobileBootstrapClient.TumoDemo.cs#L96-L138"
+        }
+      ]
+    },
+    {
+      "id": "C-LAUNCH",
+      "path": "client/Networking/MobileBootstrap/MobileBladeRootCombatLaunchOptions.cs",
+      "commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/client/Networking/MobileBootstrap/MobileBladeRootCombatLaunchOptions.cs",
+      "display_encoding": "utf-8",
+      "bytes": 1853,
+      "git_blob_sha1": "a7d0c7e9790d3a7c4250030c100499355776ddec",
+      "sha256": "be90eb4e34a27169cb577df2efab0de2ab13fa804487bb229857f5a88d19c3e2",
+      "excerpts": [
+        {
+          "start_line": 3,
+          "end_line": 25,
+          "text": "public static class MobileBladeRootCombatLaunchOptions\n{\n    public const string Flag = \"--mobile-blade-root-combat\";\n    public static bool Parse(string[] args, bool mobileWorld, bool repeated)\n    {\n        var flags = args.Where(x => x.StartsWith(Flag, StringComparison.Ordinal)).ToArray();\n        if (flags.Length == 0) return false;\n        if (flags.Length != 1 || flags[0] != Flag) throw new InvalidDataException(\"mobile_blade_root_combat_flag_invalid\");\n        int at = Array.IndexOf(args, Flag);\n        bool enabled = at + 1 < args.Length ? args[at + 1] switch\n        { \"true\" => true, \"false\" => false, _ => throw new InvalidDataException(\"mobile_blade_root_combat_boolean_required\") }\n            : throw new InvalidDataException(\"mobile_blade_root_combat_boolean_required\");\n        if (!enabled) return false;\n        bool registered=Jianxia2.Shared.RegisteredSkillTargetsLaunch.ParseArguments(args);\n        int taskVersion=Jianxia2.Shared.MobileTaskFlowContract.ParseLaunchArguments(args);\n        string[] allowed = [Flag, \"--mobile-repeated-v1\", \"--mobile-ordinary-creature-v1\", \"--mobile-equipment-crossmap-v1\", \"--mobile-multicorner-path\"];\n        int multi = Array.IndexOf(args, \"--mobile-multicorner-path\");\n        if (!mobileWorld || !repeated || taskVersion!=0 || registered ||  allowed.Any(x => args.Count(a => a == x) != 1) ||\n            multi + 1 >= args.Length || args[multi + 1] != \"true\" ||\n            args.Any(x => x.StartsWith(\"--mobile-\", StringComparison.Ordinal) && !allowed.Contains(x, StringComparer.Ordinal) && x!=Jianxia2.Shared.RegisteredSkillTargetsLaunch.Option && x!=Jianxia2.Shared.MobileTaskFlowContract.LaunchOption))\n            throw new InvalidDataException(\"mobile_blade_root_combat_isolated_profile_required\");\n        return true;\n    }",
+          "display_sha256": "7e9ae2ea098f7881a31fdf8d095929703219c771029b70f248fa3ec0005c437d",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/client/Networking/MobileBootstrap/MobileBladeRootCombatLaunchOptions.cs#L3-L25"
+        }
+      ]
+    },
+    {
+      "id": "C-ROUTE",
+      "path": "server-business/Online/BusinessServer.MobileBootstrap.cs",
+      "commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessServer.MobileBootstrap.cs",
+      "display_encoding": "utf-8",
+      "bytes": 98436,
+      "git_blob_sha1": "332af28b9e883edae7243486d3665262f79506cc",
+      "sha256": "430c63b43b21151a862baf8b0f5a58913243d99317c83b36014b3ee27a45381b",
+      "excerpts": [
+        {
+          "start_line": 553,
+          "end_line": 559,
+          "text": "        if(packet.Opcode==88)return HandleMobileMedicineUse(peer,packet);\n        if(packet.Opcode==433)return HandleMobileMedicineShortcut(peer,packet);\n        if(packet.Opcode==187)return MobileTumoDemoEnabled?HandleMobileTumoCast(peer,packet):HandleMobilePracticeCast(peer,packet);\n        if(packet.Opcode==MobileBladeGasSupplyContract.Request)\n        {if(MobileBladeRootCombatEnabled&&peer.TumoDemoAccepted)return false;peer.Close(MobileCloseReason.ProtocolInvalid);return true;}\n        if(packet.Opcode==MobileTumoDemoOp.StateRequest)\n        {if(MobileTumoDemoEnabled&&peer.TumoDemoAccepted)return false;peer.Close(MobileCloseReason.ProtocolInvalid);return true;}",
+          "display_sha256": "9a287be625fc76dc9faf570164035cbfaea2ef2655bb9aa70213d07ec772a6ac",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessServer.MobileBootstrap.cs#L553-L559"
+        }
+      ]
+    },
+    {
+      "id": "C-HOST",
+      "path": "server-business/Online/BusinessServer.MobileTumoDemo.cs",
+      "commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessServer.MobileTumoDemo.cs",
+      "display_encoding": "utf-8",
+      "bytes": 44214,
+      "git_blob_sha1": "1f122738086871f9be96efb2eed87d489e3f0406",
+      "sha256": "ae552c91ab1cc2c92000b9ec3d6c464675fac5cc7e0f872a08fee9ff497d950f",
+      "excerpts": [
+        {
+          "start_line": 40,
+          "end_line": 54,
+          "text": "    private static void ValidateMobileTumoOptions(MobileBootstrapOptions o)\n    {\n        if(o.EnableJingangSubSkillProfile&&(!(o.EnableBladeRootCombat||o.EnableBladeRootField||o.EnableBladeRootEndurance)||o.EnableRegisteredSkillTargets))throw new ArgumentException(\"sub_skill_profile_root_world_required\");\n        if(o.EnableTumoDemo)throw new ArgumentException(MobileBladeActionContract.LegacyReplacementError);\n        if(new[]{o.EnableBladeActionDemo,o.EnableBladeRootCombat,o.EnableBladeRootField,o.EnableBladeRootEndurance}.Count(x=>x)>1)throw new ArgumentException(\"mobile_blade_action_profiles_mutually_exclusive\");\n        if(!o.EnableBladeActionDemo&&!o.EnableBladeRootCombat&&!o.EnableBladeRootField&&!o.EnableBladeRootEndurance)return;\n        if(o.Audience!=MobileBootstrapAudience.GodotEquipmentCrossMapAdmission||o.MobileMapId!=25||\n            !o.EnableBoundedPortalLifetimeTransfer||!o.EnableMultiCornerPath||o.EnableOwnerHpAdmission||o.NpcStopAfterSteps is not null||o.NpcFaceOwnerAfterStop)\n            throw new ArgumentException(\"mobile_tumo_demo_fresh_bounded_equipment25_8_required\");\n        // Startup-only exact option exclusion. No old gameplay is enabled by\n        // this independent action-demo capability.\n        foreach(var p in typeof(MobileBootstrapOptions).GetProperties())\n            if(p.PropertyType==typeof(bool)&&p.Name.StartsWith(\"Enable\",StringComparison.Ordinal)&&\n                p.Name is not(nameof(MobileBootstrapOptions.EnableBladeActionDemo) or nameof(MobileBootstrapOptions.EnableBladeRootCombat) or nameof(MobileBootstrapOptions.EnableBladeRootField) or nameof(MobileBootstrapOptions.EnableBladeRootEndurance) or nameof(MobileBootstrapOptions.EnableMultiCornerPath) or nameof(MobileBootstrapOptions.EnableBoundedPortalLifetimeTransfer) or nameof(MobileBootstrapOptions.EnableRegisteredSkillTargets) or nameof(MobileBootstrapOptions.EnableJingangSubSkillProfile))&&\n                p.GetValue(o) is true)throw new ArgumentException(\"mobile_tumo_demo_other_capability:\"+p.Name);",
+          "display_sha256": "9e17ad3155be65bf59e949bbb33aecf2de9299fa0bd43ee5492f46724db2ca87",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessServer.MobileTumoDemo.cs#L40-L54"
+        },
+        {
+          "start_line": 79,
+          "end_line": 94,
+          "text": "    private bool TumoOwner(Peer peer,out MobileSelection scope,bool speed=false)\n    {\n        scope=peer.MobileWorld!;\n        return RegisteredTargetNegotiated(peer)&&MobileTumoDemoEnabled&&(!MobileBladeRootCombatEnabled||peer.SkillCostConfigurationSha256==MobileSkillCostDomains.SourceDigest)&&peer.TumoDemoAccepted&&peer.BladeRootCombatAccepted==MobileBladeRootCombatSingleEnabled&&peer.BladeRootFieldAccepted==MobileBladeRootFieldEnabled&&peer.BladeRootEnduranceAccepted==MobileBladeRootEnduranceEnabled&&_mobileTumoManaCost==1&&MobileAuthority(peer)&&\n            scope is{Ready:true,Runtime:{} runtime,PlayerConnection:{} lease}&&(!speed||scope.SpeedReady)&&\n            scope.Registry.IsLive(runtime)&&TryValidateMobilePlayerSender(lease,out var current)&&ReferenceEquals(current,peer)&&\n            MobileTumoDemoPolicy.Eligible(_store.State,scope.Character);\n    }\n    private MobileOrdinaryMapEntry? KnownTumoTarget(MobileSelection scope,uint uid=28732)\n    {\n        if(!TumoTargetAllowed(uid)||scope.Map.MobileMapId!=8||_mobileOrdinaryMaps?.Find(8,uid) is not{} entry||\n            entry.Instance!=scope.Instance||!ReferenceEquals(entry.PlayerRegistry,scope.Registry)||\n            !scope.OrdinaryEntries.Contains(entry)||!scope.Knows(uid,entry.CreationIdentity))return null;\n        var actual=entry.Creature.Capture();var root=entry.Creature.InspectRuntime();\n        return (RegisteredTargetsEnabled?entry.Role==MobileConfiguredSpawnRole.CombatMonster&&entry.Creature.GsHealthDomain==MobileGsNpcHealthDomain:!MobileBladeRootEnduranceEnabled||entry.Creature.CombatTargetHealth==MobileBladeRootEnduranceContract.TargetHealth)&&actual.Live&&!actual.IsDead&&actual.ResourceState.Hp>0&&actual.Guid==ObjGuid.Create(uid,10)&&\n            ReferenceEquals(actual.CreationIdentity,entry.CreationIdentity)&&root.Live&&!root.IsDead&&root.PoolResolvesSame?entry:null;",
+          "display_sha256": "8408c9e94b07d1677f54e39722fe53186bc25a3728d4901c058d638318ad9fdc",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessServer.MobileTumoDemo.cs#L79-L94"
+        },
+        {
+          "start_line": 158,
+          "end_line": 183,
+          "text": "    private T CommitTumo<T>(Peer peer,Func<OnlineState,T> stage,Action? validate=null)\n    {\n        if(!AllBusinessSaved||!TumoOwner(peer,out var scope)||_mobileGrowthLease is not null)\n            throw new InvalidOperationException(\"mobile_tumo_transaction_owner\");\n        var id=scope.Character;var player=_store.State.AdventurePlayers[id];var actor=_store.State.Gameplay.Actors[id];\n        var next=JsonSerializer.Deserialize<OnlineState>(JsonSerializer.SerializeToUtf8Bytes(_store.State,BusinessStore.Json),BusinessStore.Json)!;\n        var result=stage(next);BusinessStore.Validate(next);validate?.Invoke();\n        _mobileGrowthLease=scope.PlayerConnection;_mobilePracticeTargetValidator=validate;\n        try\n        {\n            CommitMobileManualGrowth(next,()=>\n            {\n                player.Revision=next.AdventurePlayers[id].Revision;actor.Revision=next.Gameplay.Actors[id].Revision;\n                _store.State.MobileMetricRecords[id]=next.MobileMetricRecords[id];\n                _store.State.MobileTumoCasts=next.MobileTumoCasts;\n                if(next.MobileTumoWeapons?.GetValueOrDefault(id) is {Version:5} configuredOwner)_store.State.MobileTumoWeapons![id]=configuredOwner;\n                _store.State.MobileBladeRootCombats=next.MobileBladeRootCombats;\n                _store.State.MobileDachengPassives=next.MobileDachengPassives;\n                _store.State.MobileAggregatedQi=next.MobileAggregatedQi;\n                _store.State.MobileAggregatedQiExtensions=next.MobileAggregatedQiExtensions;\n                _store.State.MobileAggregatedQiRecovery=next.MobileAggregatedQiRecovery;\n            });\n        }\n        finally{_mobileGrowthLease=null;_mobilePracticeTargetValidator=null;}\n        return result;\n    }",
+          "display_sha256": "5a915eb8fb1eedc93354061e8324430d2ce47e8d1f6165e94b2531d472e37604",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessServer.MobileTumoDemo.cs#L158-L183"
+        },
+        {
+          "start_line": 184,
+          "end_line": 239,
+          "text": "    private bool HandleMobileTumoCast(Peer peer,LegacyPacket packet)\n    {\n        MobileSpellCastRequest? request=null;var requestedScope=peer.MobileWorld;long requestedEpoch=peer.WholeSelectionEpoch;bool committed=false;\n        try\n        {\n            if(RegisteredTargetsEnabled){request=MobileWorldCodec.DecodeSpellCastRequest(new(packet.Opcode,packet.Payload));if(!RegisteredSkillTargets.AllowsDisplay(request.SpellId))throw new InvalidOperationException(\"registered_root_not_connected\");}\n            TickOrdinaryLieyangSlow();\n            if(TryHandleMobilePlayerWuxiang(peer,packet))return true;\n            if(TryHandleMobilePlayerSelfSupport(peer,packet))return true;\n            request=MobileWorldCodec.DecodeSpellCastRequest(new(packet.Opcode,packet.Payload));\n            if(!TumoOwner(peer,out var scope,true))throw new InvalidOperationException(\"mobile_tumo_owner_unavailable\");\n            var session=TumoSessionFor(peer);var id=scope.Character;\n            string operation=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(session.Token+\":\"+request.SpellSerial)));\n            string requestHash=Convert.ToHexString(SHA256.HashData(packet.Payload));\n            if(_store.State.MobileTumoCasts![id].Casts.FirstOrDefault(c=>c.OperationId==operation) is{} prior)\n            {\n                committed=true;\n                if(prior.RequestHash!=requestHash)throw new InvalidOperationException(\"mobile_tumo_cast_replay_conflict\");\n                PublishMobileTumoState(peer);return true; // Never replay a committed stage or charge.\n            }\n            if((MobileSelfSupportBusy(peer)||MobileWuxiangPending(peer)))throw new InvalidOperationException(\"support_busy\");\n            if(RootMedicinePending(peer))throw new InvalidOperationException(MobileRootMedicineContract.PendingError);\n            var definition=peer.BladeRootStaffBasicAttackAccepted&&request.SpellId==11277?OrdinaryRootDefinitions.ForStaff(_store.State):peer.BladeRootBladeBasicAttackAccepted&&request.SpellId==11017?OrdinaryRootDefinitions.ForBlade(_store.State):peer.BladeRootGloveBasicAttackAccepted&&request.SpellId==11001&&OrdinaryGloveRootCombatArithmetic.IsEquipped(_store.State,id)?OrdinaryRootDefinitions.ForGlove(_store.State):peer.BladeRootBasicAttackAccepted&&request.SpellId==11001?OrdinaryRootDefinitions.For(_store.State):MobileBladeRootEnduranceEnabled?BladeRootEnduranceDefinitions.Find(request.SpellId,MobileBladeRootCombatPolicy.CatalogVersion(_store.State)):MobileBladeRootCombatEnabled?BladeRootCombatDefinitions.Find(request.SpellId,MobileBladeRootCombatPolicy.CatalogVersion(_store.State)):BladeActionDefinitions.Find(request.SpellId);\n            if(definition is null||request.SpellSerial==0||request.Target!=ObjGuid.Create(request.Target.Uid,10)||!TumoTargetAllowed(request.Target.Uid)||MobileBladeRootEnduranceEnabled&&!RegisteredTargetsEnabled&&request.Target.Uid!=28732&&!peer.BladeRootEnduranceCampAccepted)\n                throw new InvalidOperationException(\"mobile_tumo_skill_or_target\");\n            var target=KnownTumoTarget(scope,request.Target.Uid)??throw new InvalidOperationException(\"mobile_tumo_target_unavailable\");\n            RequireRegisteredRequest(peer,scope,target,request,definition);\n            bool slowChase=PrepareOrdinaryLieyangSlow(peer,scope,definition,target);\n            bool basic=MobileBladeBasicAttackContract.IsOrdinaryDefinitionShapeValid(definition);\n            var weapon=MobileTumoEquipmentPolicy.View(_store.State,id);\n            if(basic&&!RootOrdinaryEquipment(scope,definition))throw new InvalidOperationException(definition.SourceSkillId==6?MobileBladeStaffBasicAttackContract.WeaponRequiredError:definition.SourceSkillId==2?MobileBladeGloveBasicAttackContract.WeaponRequiredError:definition.SourceSkillId==3?MobileBladeBladeBasicAttackContract.WeaponRequiredError:MobileBladeBasicAttackContract.WeaponRequiredError);\n            if(MobileBladeRootCombatEnabled&&!basic&&!MobileLuohanRootContract.MatchesEquipment(definition,weapon))\n                throw new InvalidOperationException(MobileLuohanRootContract.WeaponRequiredError);\n            // UTC absolute deadlines are authoritative. Replays returned above;\n            // a failed request never reaches a mana or receipt mutation. Store\n            // repeats both checks inside the accepted whole-commit proposal.\n            long acceptedAt=Now;\n            if(MobileBladeRootCombatEnabled)\n            {\n                if(acceptedAt<MobileTumoDemoPolicy.MaximumAcceptedMs(_store.State,id))throw new InvalidOperationException(MobileBladeCooldownContract.ClockRollbackError);\n                if(acceptedAt<MobileTumoDemoPolicy.ReadyAt(_store.State,id,definition))throw new InvalidOperationException(MobileBladeCooldownContract.CooldownError);\n            }\n            if(basic?!RootBasicReady(peer,scope,acceptedAt,definition):TumoStatus(peer,scope,weapon,target,acceptedAt)!=\"ready\")throw new InvalidOperationException(\"mobile_tumo_not_ready\");\n            var metric=scope.Registry.CaptureMetric(scope.Runtime!);var npc=target.Creature.Capture();\n            if(MobileBladeRootCombatEnabled&&!MobileLuohanRootContract.HasResources(definition,metric.Resources.Mp,MobileTumoDemoPolicy.Gas(_store.State,id),MobileAggregatedQiRecoveryStorePolicy.View(_store.State,id)))\n                throw new InvalidOperationException(definition.AggregatedQiCost is not null?MobileAggregatedQiRootContract.InsufficientError:definition.Requirement!.CostKind==\"gas\"?MobileLuohanRootContract.GasInsufficientError:\"mobile_tumo_mana_insufficient\");\n            var position=MetricWire(metric.State.Position);\n            if(request.SpeedEpoch!=scope.SpeedEpoch||!PracticeNear(position,request.Position,1)||\n                !PracticeNear(npc.Position,request.TargetPosition,0.25)||!PracticeNear(position,npc.Position,basic?MobileBladeBasicAttackContract.AdmissionRangeMeters(definition):1.2)||\n                !MobileTargetCastDirection.IsLegal(request.Direction))throw new InvalidOperationException(\"mobile_tumo_position_or_range\");\n            // Named exact debit capabilities, selected only by the admitted\n            // immutable definition. No arbitrary caller-supplied mana amount.\n            // Gas is a separate persisted test resource. Its accepted proposal\n            // uses the same whole-commit and exact live metric compare, without\n            // inventing a zero-mana lease or charging either MP/AP.\n            var resourceCost=MobileBladeRootCombatEnabled&&!basic?ConfiguredSkillResourceCost.Require(definition):null;",
+          "display_sha256": "3dad9484cdc182c3970fb7c81278e750fba606871eea5fc82e21f2a79653966b",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessServer.MobileTumoDemo.cs#L184-L239"
+        },
+        {
+          "start_line": 284,
+          "end_line": 309,
+          "text": "            var receipt=CommitTumo(peer,next=>\n            {\n                var accepted=MobileTumoDemoPolicy.StageAccept(next,id,checked((int)scope.PlayerConnection!.CharacterGeneration),\n                operation,requestHash,request.SpellSerial,acceptedAt,metric.Resources.Mp,metric.Resources.MaxMp,PracticeCreation(target.CreationIdentity),definition,MobileBladeRootCombatEnabled?_mobilePracticeWorldEpoch:null,MobileBladeRootFieldEnabled||MobileBladeRootEnduranceEnabled?target.Subject.SourceNpcId:null,targetDefense,ordinaryDispatchFrame,ordinaryPoint,MobileAggregatedQiRecoveryContract.IsResourceDefinition(definition.DefinitionId)?session.Token:null,session.Cast is null,ConfiguredCombatApproval(peer,id),RegisteredFromWire(request.RegisteredTarget));\n                accepted=MobileLieyangSlowStorePolicy.StageAccepted(next,id,accepted,slowChase);\n                return MobileLuohanFetterStorePolicy.StageAccepted(next,id,accepted,peer.BladeRootEnemyChaseAccepted&&target.Creature.RootEnemyChaseEnabled,SourcePrimaryFetterEntropyForTest,LuohanFetterEntropyForTest);\n            },Validate);\n            committed=true;\n            try{if(mana is not null){scope.Registry.ApplyMetricMana(mana);PublishMobilePracticeMana(peer,scope,mana.MpAfter,mana.MaxMp);}}\n            catch{EnterMobileGlobalRecovery();throw;}\n            if(RegisteredTargetsEnabled)RegisteredTargetObservationForTest?.Invoke(\"accepted\",id,target.Subject.SourceNpcId);\n            ulong instance=((ulong)id<<32)|checked((uint)receipt.Sequence);\n            var stage=new MobileSpellStage(scope.Hero,position,request.Direction,instance,checked((uint)definition.DisplaySkillId),checked((uint)definition.Level),request.Target,npc.Position,request.SpellSerial,0,0,0,1);\n            session.Cast=new(scope.PlayerConnection!,target,receipt,definition,stage,_time.GetTimestamp(),session.MovementSerial);\n            if(MobilePlayerRootBatch2Contract.IsWuyingThree(definition.DefinitionId))session.Cast.WuyingAcceptedFence=WuyingScheduleFence(peer,scope,session.Cast,receipt);\n            if(MobileAggregatedQiRecoveryContract.IsLieyangFamily(definition.DefinitionId))session.Cast.LieyangAcceptedFence=LieyangScheduleFence(peer,scope,session.Cast,receipt);\n            SendMobile(peer,MobileWorldCodec.EncodeSpellCastResponse(new(request.SpellSerial,instance,0)));\n            SendMobile(peer,MobileWorldCodec.EncodeSpellStage(193,stage with{AnimationTime=definition.ChantMilliseconds}));\n            // Existing zero-Chant definitions keep immediate194. Source46 has\n            // actual nonzero Chant; its194 and195 await the same monotonic clock.\n            if(definition.ChantMilliseconds==0)\n            {\n                session.Cast.ChannelSent=true;\n                SendMobile(peer,MobileWorldCodec.EncodeSpellStage(194,stage with{AnimationTime=definition.ChannelMilliseconds}));\n            }\n            BeginMobileBladeObserver(peer,scope,session.Cast);",
+          "display_sha256": "056bb52fbadc093ad6dcc07bdcc1b0b1fdac64c7e370156f467b733f7feb5c78",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessServer.MobileTumoDemo.cs#L284-L309"
+        }
+      ]
+    },
+    {
+      "id": "C-STORE",
+      "path": "server-business/Online/BusinessStore.MobileTumoDemo.cs",
+      "commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessStore.MobileTumoDemo.cs",
+      "display_encoding": "utf-8",
+      "bytes": 47480,
+      "git_blob_sha1": "75f66d42c3a52a5885974bc24a5457f90bf2331c",
+      "sha256": "7d353786a94f5d3785747c285ce2dd90302f86fb78b8e3689eec0153a4c9744b",
+      "excerpts": [
+        {
+          "start_line": 125,
+          "end_line": 138,
+          "text": "    internal static bool Eligible(OnlineState s,uint id)\n    {\n        if(!WorldEnabled(s)||!s.AdventurePlayers.TryGetValue(id,out var p)||!s.Gameplay.Actors.TryGetValue(id,out var a)||\n           !s.Characters.TryGetValue(id,out var c)||c.ProvenanceKind!=AdventureInitialPolicy.ProvenanceKind)return false;\n        return AdventureInitialPolicy.ProfileValid(p)&&p.AppearanceId==1011&&p.Gender==\"male\"&&p.Experience==0&&p.Sect==0&&p.Route==0&&\n            MobileDachengPassivePolicy.PlayerEligible(s,id)&&a.Level==1&&a.Potential==0&&a.Skills.Count==0&&a.Economy?.Cash==0&&\n            a.Economy.Skill3Recipes is{Count:0}&&a.Travel?.FightState==0&&a.Travel.PartyId is null&&\n            s.MobileTumoWeapons?.ContainsKey(id)==true&&s.MobileTumoCasts?.ContainsKey(id)==true&&\n            (!MobileBladeRootCombatPolicy.WorldEnabled(s)||s.MobileBladeRootCombats?.ContainsKey(id)==true)&&\n            p.CombatResources is null&&p.OrdinaryGrowth is null&&p.NoviceHunting is null&&p.OrdinaryCrafting is null&&\n            p.OrdinaryProgression is null&&p.OrdinaryStorage is null&&p.HeadgearUse is null&&p.Quest283 is null&&\n            p.FactionTravel is null&&p.CityTour is null&&p.StarterTraining is null&&p.StarterTown is null&&\n            !s.ActiveSkills.ContainsKey(id)&&!s.CombatSkills.ContainsKey(id);\n    }",
+          "display_sha256": "90031aa20fbd7d56f299f88292f31514e372f7ba676998df71194e436a5aaab8",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessStore.MobileTumoDemo.cs#L125-L138"
+        },
+        {
+          "start_line": 204,
+          "end_line": 212,
+          "text": "    internal static MobileBladeGasState? Gas(OnlineState state,uint id)\n    {\n        if(!MobileBladeRootCombatPolicy.WorldEnabled(state))return null;\n        var owner=state.MobileTumoCasts?.GetValueOrDefault(id)??throw new InvalidDataException(\"luohan_gas_owner\");\n        if(owner.Gas is not int value||owner.GasRevision is not long revision)\n            throw new InvalidDataException(\"luohan_gas_owner\");\n        var gas=new MobileBladeGasState(owner.GasPolicyId??MobileLuohanRootContract.GasPolicyId,1,value,10,revision);\n        if(!MobileLuohanRootContract.IsGasStateValid(gas))throw new InvalidDataException(\"luohan_gas_state\");\n        return gas;",
+          "display_sha256": "f7e6da5117b7b42123109283038321e36e795fbbaba5babeff8644489db55f48",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessStore.MobileTumoDemo.cs#L204-L212"
+        },
+        {
+          "start_line": 338,
+          "end_line": 378,
+          "text": "    internal static StoredMobileTumoCast StageAccept(OnlineState next,uint id,int generation,string operation,string requestHash,uint serial,long now,\n        int expectedMp,int expectedMaxMp,long targetCreation,MobileBladeActionDefinition definition,string? targetSessionEpoch=null,uint? targetUid=null,DaxumiTargetDefenseSnapshot? targetDefense=null,\n        long? ordinaryDispatchFrame=null,MobileWenshuOrigin? ordinaryOrigin=null,string? aggregatedQiMovementSession=null,bool aggregatedQiPublicationComplete=false,ConfiguredWeaponCombatApproval? configuredApproval=null,RegisteredTargetRef? registeredTarget=null)\n    {\n        MobileSubSkillProfile.Validate(next);\n        definition=RequireDefinition(next,definition,historical:next.MobileTumoCasts?.GetValueOrDefault(id)?.Casts.Any(c=>c.OperationId==operation)==true);\n        MobileAggregatedQiStorePolicy.Validate(next);MobileAggregatedQiExtensionStorePolicy.Validate(next);MobileAggregatedQiRecoveryStorePolicy.Validate(next);\n        MobileBladeRootCombatPolicy.RequireAcceptedTargetUid(next,targetUid);\n        RegisteredSkillTargetStore.Require(next,registeredTarget,targetUid,targetSessionEpoch,targetCreation,definition);\n        var targetHealth=RegisteredSkillTargetStore.Enabled(next)?RegisteredSkillTargets.Health:MobileBladeRootCombatPolicy.EnduranceWorldEnabled(next)?MobileBladeRootEnduranceContract.TargetHealth:null;\n        var dachengPassive=MobileDachengPassivePolicy.Snapshot(next,id);\n        if(MobileBladeRootCombatPolicy.WorldEnabled(next)?!MobileBladeRootCombatPolicy.IsEpoch(targetSessionEpoch):targetSessionEpoch is not null)\n            throw new InvalidOperationException(\"blade_root_cast_epoch_domain\");\n        if(!WorldEnabled(next)||!Eligible(next,id)||next.AdventurePlayers[id].CharacterGeneration!=generation||!HashText(operation)||!HashText(requestHash)||serial==0||now<0||targetCreation<1)\n            throw new InvalidOperationException(\"mobile_tumo_cast_owner\");\n        var casts=next.MobileTumoCasts![id];\n        if(casts.Version!=CastVersion(next))throw new InvalidOperationException(\"mobile_tumo_cast_ledger\");\n        SourceTargetDefensePolicy.RequireForSource(definition.SourceSkillId,targetDefense,\n            targetUid??MobileBladeRootCombatContract.TargetUid,targetSessionEpoch,targetCreation);\n        if(casts.Casts.FirstOrDefault(c=>c.OperationId==operation) is{} prior)\n        {if(prior.RequestHash!=requestHash||DefinitionFor(next,prior)!=definition||prior.TargetSessionEpoch!=targetSessionEpoch||prior.TargetUid!=targetUid||prior.TargetHealth!=targetHealth||prior.RegisteredTarget!=registeredTarget||prior.DachengPassive!=dachengPassive||\n            ((MobileBladeRootCombatPolicy.FieldWorldEnabled(next)||MobileBladeRootCombatPolicy.EnduranceWorldEnabled(next))&&prior.TargetCreation!=targetCreation))throw new InvalidOperationException(\"mobile_tumo_cast_replay_conflict\");SourceTargetDefensePolicy.ValidateReplay(prior.TargetDefense,targetDefense);return prior;}\n        var configured=ConfiguredWeaponCombatPolicy.Prepare(next,id,definition,configuredApproval);\n        if(configured is null)ConfiguredWeaponPolicy.RequireLegacyCombat(next,id);\n        if(next.MobileMetricRecords[id].Resources.Hp<=0||MobileRootEnemyCombatPolicy.IsDead(next.MobileMetricRecords[id]))\n            throw new InvalidOperationException(\"root_enemy_player_dead\");\n        if(casts.GasSupplies?.Any(r=>r.OperationId==operation)==true)\n            throw new InvalidOperationException(\"blade_gas_supply_operation_conflict\");\n        if(next.MobileAggregatedQiRecovery?.ContainsKey(id)==true&&MobileAggregatedQiRecoveryDefinitions.Family(definition.DefinitionId)>0&&!MobileAggregatedQiRecoveryContract.IsResourceDefinition(definition.DefinitionId))\n            throw new InvalidOperationException(\"aggregated_qi_recovery_highest_epoch_required\");\n        if(casts.Casts.Count>=MaximumCasts||casts.Casts.LastOrDefault() is{Status:\"pending\"})throw new InvalidOperationException(\"mobile_tumo_cast_busy_or_capacity\");\n        MobileBladeCooldownPolicy? cooldown=null;long? cooldownReadyAt=null;\n        if(MobileBladeRootCombatPolicy.WorldEnabled(next))\n        {\n            // Same-operation replay above is deliberately before time gates.\n            // Rollback delays new acceptance; forward UTC jumps/offline time\n            // count toward expiry under this explicitly NEW test policy.\n            if(now<MaximumAcceptedMs(next,id))throw new InvalidOperationException(\"blade_root_clock_rollback\");\n            if(now<ReadyAt(next,id,definition))throw new InvalidOperationException(\"blade_root_cooldown\");\n            cooldown=definition.Cooldown??throw new InvalidDataException(\"blade_root_cooldown_definition\");\n            cooldownReadyAt=checked(now+cooldown.DurationMs);",
+          "display_sha256": "a509d195e544ba25355d591b1a164deb974918fff008cd99f96ae5ad3bb88548",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessStore.MobileTumoDemo.cs#L338-L378"
+        },
+        {
+          "start_line": 403,
+          "end_line": 445,
+          "text": "        var weapon=MobileTumoEquipmentPolicy.View(next,id);var metric=next.MobileMetricRecords[id];\n        bool rootWorld=MobileBladeRootCombatPolicy.WorldEnabled(next);\n        var gasBefore=Gas(next,id);MobileBladeGasState? gasAfter=gasBefore;int? gasCost=null;\n        if(rootWorld)\n        {\n            if(!ordinary&&!(MobileLuohanRootContract.MatchesEquipment(definition,weapon)||MobileAggregatedQiDefinitions.IsExactShape(definition)&&weapon is{Known:true,Approved:true,Type:1001}))\n                throw new InvalidOperationException(MobileLuohanRootContract.WeaponRequiredError);\n            var resourceCost=ordinary?null:ConfiguredSkillResourceCost.Require(definition);\n            gasCost=resourceCost is{Kind:\"gas\"}?resourceCost.Amount:0;\n            if(gasBefore is null||gasBefore.Current<gasCost.Value)throw new InvalidOperationException(MobileLuohanRootContract.GasInsufficientError);\n            if(gasCost.Value!=0)gasAfter=gasBefore with{Current=gasBefore.Current-gasCost.Value,Revision=checked(gasBefore.Revision+1)};\n        }\n        if(!ordinary&&(!weapon.Known||!weapon.Approved)||expectedMaxMp!=MobileDachengPassivePolicy.MaximumMana(next,id)||expectedMp<definition.ManaCost||expectedMp>expectedMaxMp||metric.Resources.Mp!=expectedMp||metric.Resources.MaxMp!=expectedMaxMp)\n            throw new InvalidOperationException(\"mobile_tumo_mana_or_weapon\");\n        var physical=configured is not null?null:definition.SourceSkillId is 116 or 722?RootWeaponLiveCombatAdapter.Capture(definition.SourceSkillId,next,id):definition.SourceSkillId==6?OrdinaryStaffRootCombatArithmetic.Capture(next,id):\n            definition.SourceSkillId==2?OrdinaryGloveRootCombatArithmetic.Capture(next,id):\n            definition.SourceSkillId==3?OrdinaryBladeRootCombatArithmetic.Capture(next,id):\n            definition.SourceSkillId==2458?YangyanRootCombatArithmetic.Capture(next,id):\n            definition.SourceSkillId==1056?LieyangRootCombatArithmetic.Capture(next,id):\n            definition.SourceSkillId is 24 or 27 or 25 or 28 or 31?ZhanmoRootCombatArithmetic.Capture(next,id):null;\n        var magic=Type1PrimaryExecutionPlan.Find(definition.SourceSkillId) is {} primary\n            ?primary.Capture(next,id)\n            :definition.SourceSkillId==51?LuohanRootCombatArithmetic.CaptureFuhu(next,id)\n            :definition.SourceSkillId==42?LuohanRootCombatArithmetic.Capture(next,id):null;\n        var meihua=MobileAggregatedQiRecoveryContract.IsMeihuaFamily(definition.DefinitionId)?MobileMeihuaRootPolicy.Capture(next,id):null;\n        var jingang=MobileAggregatedQiRecoveryContract.IsJingang(definition.DefinitionId)?MobileJingangRootPolicy.Capture(next,id):null;\n        var bawang=MobileBawangRootContract.IsBawang(definition.DefinitionId)?MobileBawangRootPolicy.Capture(next,id):null;\n        var liuhe=MobileLiuheRootContract.IsLiuhe(definition.DefinitionId)?MobileLiuheRootPolicy.Capture(next,id):null;\n        var qiongtu=MobileQiongtuRootContract.IsQiongtu(definition.DefinitionId)?MobileQiongtuRootPolicy.Capture(next,id):null;\n        var gunsao=MobileGunsaoRootContract.IsGunsao(definition.DefinitionId)?MobileGunsaoRootPolicy.Capture(next,id):null;\n        var mingjing=MobileMingjingRootContract.IsMingjing(definition.DefinitionId)?MobileMingjingRootPolicy.Capture(next,id):null;\n        var value=new StoredMobileTumoCast{ConfiguredAttack=configured,LiuheSnapshot=liuhe,MingjingSnapshot=mingjing,GunsaoSnapshot=gunsao,BawangSnapshot=bawang,QiongtuSnapshot=qiongtu,JingangSnapshot=jingang,LieyangTwo=MobileAggregatedQiRecoveryContract.IsLieyangFamily(definition.DefinitionId)?MobileLieyangTwoPolicy.Create():null,MeihuaSnapshot=meihua,WuyingThree=MobilePlayerRootBatch2Contract.IsWuyingThree(definition.DefinitionId)?MobileWuyingThreePolicy.Create():null,OrdinaryAttack=ordinaryAttack,OrdinaryMissile=ordinaryMissile,Requirement=rootWorld?definition.Requirement:null,GasBefore=gasBefore,GasAfter=gasAfter,GasCost=gasCost,MagicAttack=magic,DachengPassive=dachengPassive,PhysicalAttack=physical,Sequence=casts.NextSequence,OperationId=operation,RequestHash=requestHash,Serial=serial,AcceptedMs=now,Cooldown=cooldown,CooldownReadyAtMs=cooldownReadyAt,Status=\"pending\",\n            MpBefore=expectedMp,MpAfter=expectedMp-definition.ManaCost,MaxMp=expectedMaxMp,WeaponGuid=configured?.Source.WeaponGuid??(emptyOrdinary?0:weapon.WireGuid),WeaponSerial=configured?.Source.WeaponSerial??(emptyOrdinary?0:weapon.Serial),TargetCreation=targetCreation,TargetSessionEpoch=targetSessionEpoch,TargetUid=targetUid,TargetHealth=targetHealth,RegisteredTarget=registeredTarget,TargetDefense=targetDefense,\n            SourceSkillId=definition.SourceSkillId,DisplaySkillId=definition.DisplaySkillId,SkillLevel=definition.Level,ManaCost=definition.ManaCost,\n            DefinitionId=definition.DefinitionId,ConfigurationDigest=definition.ConfigurationDigest};\n        value=MobileAggregatedQiRecoveryContract.IsResourceDefinition(value.DefinitionId)?MobileAggregatedQiRecoveryStorePolicy.StageAccepted(next,id,value,aggregatedQiMovementSession,aggregatedQiPublicationComplete):MobileAggregatedQiExtensionContract.IsResourceDefinition(value.DefinitionId)?MobileAggregatedQiExtensionStorePolicy.StageAccepted(next,id,value,aggregatedQiMovementSession,aggregatedQiPublicationComplete):MobileAggregatedQiStorePolicy.StageAccepted(next,id,value,aggregatedQiMovementSession);\n        value=MobileSubSkillProfile.Accept(next,id,value);\n        next.MobileTumoCasts[id]=MobileMingjingRootPolicy.Activated(MobileBawangRootPolicy.Activated(MobileGunsaoRootPolicy.Activated(MobileQiongtuRootPolicy.Activated(MobileJingangRootPolicy.Activated(MobileMeihuaRootPolicy.Activated(MobilePlayerRootWeaponPolicy.Activated(MobilePlayerRootBatch2Policy.Activated(MobilePlayerRootExtensionPolicy.Activated(casts with{Revision=checked(casts.Revision+1),NextSequence=checked(casts.NextSequence+1),Gas=gasAfter?.Current,GasRevision=gasAfter?.Revision,Casts=[..casts.Casts,value]},definition),definition),definition),definition),definition),definition),definition),definition),definition);\n        next.MobileTumoCasts[id]=MobileLiuheRootPolicy.Activated(next.MobileTumoCasts[id],definition);\n        next.MobileMetricRecords[id]=metric with{Revision=checked(metric.Revision+1),Resources=metric.Resources with{Mp=expectedMp-definition.ManaCost}};\n        next.AdventurePlayers[id].Revision=checked(next.AdventurePlayers[id].Revision+1);next.Gameplay.Actors[id].Revision=checked(next.Gameplay.Actors[id].Revision+1);\n        ConfiguredWeaponCombatPolicy.Activate(next,id,configured);\n        return value;",
+          "display_sha256": "2e39ff1f0ca67264fbd5477da2257d63054fdb0da1afdf870832b53c2a6a231f",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessStore.MobileTumoDemo.cs#L403-L445"
+        },
+        {
+          "start_line": 451,
+          "end_line": 470,
+          "text": "    internal static StoredMobileTumoCast StageEnd(OnlineState next,uint id,long sequence,long now,bool cancelled,string reason)\n    {\n        var ledger=next.MobileTumoCasts?.GetValueOrDefault(id)??throw new InvalidOperationException(\"mobile_tumo_end_owner\");\n        if(!WorldEnabled(next)||ledger.Version!=CastVersion(next))throw new InvalidOperationException(\"mobile_tumo_end_owner\");\n        var root=ledger.Casts.LastOrDefault()??throw new InvalidOperationException(\"mobile_tumo_end_root\");\n        _=DefinitionFor(next,root); // End/cancel cannot erase or reinterpret the accepted skill.\n        if(root.Sequence!=sequence||now<root.AcceptedMs||reason.Length is <1 or >128)throw new InvalidOperationException(\"mobile_tumo_end_identity\");\n        if(root.Status!=\"pending\")return root;\n        MobileOrdinaryRootCastPolicy.Validate(next,id,root);\n        if(MobileBladeRootCombatPolicy.WorldEnabled(next)&&!cancelled&&!MobileBladeRootCombatPolicy.ImpactPlanComplete(next,root))\n            throw new InvalidOperationException(\"blade_root_completion_requires_impact_plan\");\n        if(!cancelled&&MobileOrdinaryRootCastPolicy.IsOrdinary(root)&&now-root.AcceptedMs<DefinitionFor(next,root).NormalStopMilliseconds)\n            throw new InvalidOperationException(\"ordinary_root_normal_stop_too_early\");\n        if(MobileOrdinaryRootCastPolicy.IsOrdinary(root)&&now<(root.OrdinaryMissile?.RetiredMs??root.RootImpact?.ResolvedMs??root.OrdinaryMissile?.ActivatedMs??root.AcceptedMs))\n            throw new InvalidOperationException(\"ordinary_root_end_before_lifecycle\");\n        var ended=root with{Status=cancelled?\"cancelled\":\"resolved\",EndedMs=now,Reason=reason};\n        next.MobileTumoCasts![id]=ledger with{Revision=checked(ledger.Revision+1),Casts=[..ledger.Casts.Take(ledger.Casts.Count-1),ended]};\n        var metric=next.MobileMetricRecords[id];next.MobileMetricRecords[id]=metric with{Revision=checked(metric.Revision+1)};\n        next.AdventurePlayers[id].Revision=checked(next.AdventurePlayers[id].Revision+1);\n        return ended;",
+          "display_sha256": "549216f3e72c70468aedc3618dd124ce7b6ac5b818f93a39f69b5201f43189a0",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessStore.MobileTumoDemo.cs#L451-L470"
+        },
+        {
+          "start_line": 479,
+          "end_line": 500,
+          "text": "    internal void CommitMobileTumoCastProposal(OnlineState proposal,Action publish,Action validateOwner)\n    {\n        ArgumentNullException.ThrowIfNull(proposal);ArgumentNullException.ThrowIfNull(publish);ArgumentNullException.ThrowIfNull(validateOwner);\n        if(!MobileTumoDemoEnabled||!MobileTumoDemoPolicy.WorldEnabled(State)||!MobileTumoDemoPolicy.WorldEnabled(proposal)||State.MobileTumoWorld!=proposal.MobileTumoWorld)\n            throw new InvalidOperationException(\"mobile_tumo_cast_transaction_disabled\");\n        if(HasPreparedWholeHold||WholeTransitionUnpublished||WholeTransitionReplacementAttempted)\n            throw new InvalidOperationException(\"mobile_tumo_cast_transition_pending\");\n        string before=ActiveSkills.PreparedWholeTransition.Fingerprint(State);\n        try\n        {\n            WritePreparedWholeTransition(proposal,before,validateOwner);\n            publish();CompletePreparedWholePublication();\n        }\n        catch(Exception error)\n        {\n            if(WholeTransitionReplacementAttempted||WholeTransitionUnpublished)\n            {\n                LatchWholeTransitionRecoveryRequired();\n                throw new InvalidOperationException(\"mobile_tumo_cast_cold_reload_required\",error);\n            }\n            CompletePreparedWholePublication();throw;\n        }",
+          "display_sha256": "6032f086ecfce4f10f13ef883d73e2e450249cd979c58d525f7f20f5a1796154",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessStore.MobileTumoDemo.cs#L479-L500"
+        }
+      ]
+    },
+    {
+      "id": "C-COST",
+      "path": "server-business/Online/ActiveSkills/ConfiguredSkillResourceCost.cs",
+      "commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/ActiveSkills/ConfiguredSkillResourceCost.cs",
+      "display_encoding": "utf-8",
+      "bytes": 2369,
+      "git_blob_sha1": "c0e1905546cd0a506f92e0a36741137990d9e09b",
+      "sha256": "dc2a8860e8df0f5fb0b2a9f81c66fa94843b0bde07bb9c9d651cfbc2aa86f6af",
+      "excerpts": [
+        {
+          "start_line": 4,
+          "end_line": 30,
+          "text": "// Host-owned immutable startup capability; never deserializable or caller-priced.\n// It establishes only a cost. World, parent/witness, equipment, target and whole\n// commit gates remain mandatory at the existing owners.\ninternal sealed class ConfiguredSkillResourceCost\n{\n    internal string Kind{get;}\n    internal int Amount{get;}\n    internal string Identity{get;}\n    private readonly int source,display,level;\n    private ConfiguredSkillResourceCost(MobileSkillRuntimeRow row)\n    {\n        var sourceRow=ActiveSkills.SourceSkillConfiguration.Current.Require(row.SourceSkillId);\n        if(sourceRow.SourceLine!=row.TableLine||sourceRow.RawRowSha256!=row.TableLineSha256)\n            throw new InvalidOperationException(\"configured_skill_source_row_identity\");\n        source=row.SourceSkillId;display=row.DisplaySkillId;level=row.Level;Kind=row.Cost.ConsumerKind;Amount=row.Cost.Amount;Identity=MobileSkillRuntimeConfiguration.Current.Identity;\n    }\n    private static readonly IReadOnlyDictionary<(int SourceSkillId,int Level),ConfiguredSkillResourceCost> Entries=MobileSkillRuntimeConfiguration.Current.Rows.ToDictionary(r=>(r.SourceSkillId,r.Level),r=>new ConfiguredSkillResourceCost(r));\n    internal static ConfiguredSkillResourceCost Require(MobileBladeActionDefinition definition)\n    {\n        var sourceRow=ActiveSkills.SourceSkillConfiguration.Current.Require(definition.SourceSkillId);\n        if(!sourceRow.MaxLevel.HasValue||definition.Level<1||definition.Level>sourceRow.MaxLevel.Value)\n            throw new InvalidOperationException(\"configured_skill_source_level_domain\");\n        var cost=MobileSkillCostDomains.RequireCost(definition);\n        if(!Entries.TryGetValue((definition.SourceSkillId,definition.Level),out var token)||token.source!=definition.SourceSkillId||token.display!=definition.DisplaySkillId||token.level!=definition.Level||token.Identity!=MobileSkillRuntimeConfiguration.Current.Identity||token.Kind!=cost.ConsumerKind||token.Amount!=cost.Amount)throw new InvalidOperationException(\"configured_skill_resource_capability\");\n        return token;\n    }\n    internal static ConfiguredSkillResourceCost RequireDefinitionId(string id)=>Require(MobileSkillCostDomains.ConfiguredDefinition(id)??throw new InvalidOperationException(\"configured_skill_resource_identity\"));",
+          "display_sha256": "5a2971195fbc71d600a19e8ab217bf546b47340d034fe1dded498dcc84f614bc",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/ActiveSkills/ConfiguredSkillResourceCost.cs#L4-L30"
+        }
+      ]
+    },
+    {
+      "id": "C-CREATION",
+      "path": "server-business/Online/BusinessStore.Adventure.cs",
+      "commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessStore.Adventure.cs",
+      "display_encoding": "utf-8",
+      "bytes": 9592,
+      "git_blob_sha1": "b412e6fd1928775ac8342fe939859c15dcf3680d",
+      "sha256": "d8c710d1bf9cee1e0296876997849dba5c8b4d83d6af920c0c61a2df2a596e45",
+      "excerpts": [
+        {
+          "start_line": 24,
+          "end_line": 42,
+          "text": "        var owned = new OwnedCharacter(id, account, name, AdventureInitialPolicy.ProvenanceKind, AdventureInitialPolicy.ProvenanceFor(gender), []);\n        var actor = new LearningActor { Id = id, Generation = 1, Level = AdventureInitialPolicy.InitialLevel, Potential = 0,\n            Map = AdventureInitialPolicy.Spawn.Map, X = AdventureInitialPolicy.Spawn.ScriptX, Y = AdventureInitialPolicy.Spawn.ScriptY,\n            Economy = new() { Cash = 0, ForgetTask1941 = 0, Skill3Recipes = [] }, Travel = new() { FightState = 0, PartyId = null, InteractionDomain = \"owned-npc-only\" } };\n        var player = AdventureInitialPolicy.NewPlayer(id, now, appearanceId, gender);\n        if(_singleMapPlayerMap is{} singleMap){player.Position=CreationSpawn;player.MovementProfileId=singleMap.WorldPolicy;player.MovementProfileRevision=1;actor.Map=player.Position.Map;actor.X=player.Position.ScriptX;actor.Y=player.Position.ScriptY;}\n        // Only this future fresh-creation transaction originates the zero-domain policy.\n        player.TaskInitializationVersion = 1;\n        var receipt = new StoredAdventureCreation { Account = account, NonceSha256 = nonceHash, RequestSha256 = requestHash, Name = name,\n            CharacterId = id, CharacterGeneration = 1, AppearanceId = appearanceId, Gender = gender, PolicyId = player.PolicyId,\n            PolicySha256 = player.PolicySha256, CreatedUtc = now };\n        next.Characters.Add(id, owned); next.Gameplay.Actors.Add(id, actor); next.AdventurePlayers.Add(id, player); next.AdventureCreations.Add(key, receipt); next.NextCharacterId = nextId;\n        if(MobileFemaleEquipmentEnabled){next.MobileFemaleEquipments!.Add(id,MobileFemaleEquipmentPolicy.Create(id,player.CharacterGeneration));State.MobileFemaleEquipments!.EnsureCapacity(State.MobileFemaleEquipments.Count+1);}\n        if(MobileTumoDemoEnabled)\n        {\n            next.MobileTumoCasts!.Add(id,new(){Version=MobileTumoDemoPolicy.CastVersion(next),Character=id,Generation=player.CharacterGeneration,Gas=MobileBladeRootCombatPolicy.WorldEnabled(next)?MobileLuohanRootContract.InitialGas:null,GasRevision=MobileBladeRootCombatPolicy.WorldEnabled(next)?1L:null});\n            if(MobileBladeRootCombatPolicy.WorldEnabled(next))\n            {MobileBladeRootCombatPolicy.InitializeFresh(next,id);State.MobileBladeRootCombats!.EnsureCapacity(State.MobileBladeRootCombats.Count+1);}\n            MobileTumoEquipmentPolicy.InitializeFresh(next,id,player.CharacterGeneration,now.ToUnixTimeMilliseconds(),MobileWeaponInstancePolicy.NewInputs(now.ToUnixTimeMilliseconds()));",
+          "display_sha256": "484cbb603eb4e294316991277af21def225c47687129077bc3573423aea23c06",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessStore.Adventure.cs#L24-L42"
+        }
+      ]
+    },
+    {
+      "id": "C-SUPPLY",
+      "path": "server-business/Online/BusinessStore.MobileBladeGasSupply.cs",
+      "commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessStore.MobileBladeGasSupply.cs",
+      "display_encoding": "utf-8",
+      "bytes": 6530,
+      "git_blob_sha1": "e5c21bc86c1dbae63e7c41661387dc0a3fd3a7b9",
+      "sha256": "4e96992296ff1da1a68791d10197ffe816fdda89a3e1b4b361a51fa733429bc4",
+      "excerpts": [
+        {
+          "start_line": 61,
+          "end_line": 93,
+          "text": "    internal static MobileBladeGasSupplyReceipt StageSupply(OnlineState next,uint id,int generation,\n        string operation,string requestHash,long now,long expectedGasRevision,int expectedGasCurrent,\n        long expectedOwnerRevision,string movementSession,int mapId)\n    {\n        if(!MobileBladeRootCombatPolicy.WorldEnabled(next)||!MobileTumoDemoPolicy.Eligible(next,id)||\n           next.AdventurePlayers[id].CharacterGeneration!=generation||!HashText(operation)||!HashText(requestHash)||now<0)\n            throw new InvalidOperationException(\"blade_gas_supply_owner\");\n        MobileTumoDemoPolicy.Validate(next);\n        var owner=next.MobileTumoCasts![id];\n        if(owner.GasSupplies?.FirstOrDefault(r=>r.OperationId==operation) is{} prior)\n        {\n            if(prior.RequestHash!=requestHash)throw new InvalidOperationException(\"blade_gas_supply_replay_conflict\");\n            return prior; // Replay precedes pending/full/revision/time gates.\n        }\n        if(owner.Casts.Any(c=>c.OperationId==operation))throw new InvalidOperationException(\"blade_gas_supply_operation_conflict\");\n        if(!MobileBladeRootCombatPolicy.IsEpoch(movementSession)||mapId is not(25 or 8))\n            throw new InvalidOperationException(\"blade_gas_supply_scope\");\n        if(owner.Casts.LastOrDefault() is{Status:\"pending\"})throw new InvalidOperationException(MobileBladeGasSupplyContract.PendingError);\n        var before=MobileTumoDemoPolicy.Gas(next,id)??throw new InvalidOperationException(\"blade_gas_supply_owner\");\n        if(before.Revision!=expectedGasRevision||before.Current!=expectedGasCurrent||owner.Revision!=expectedOwnerRevision)\n            throw new InvalidOperationException(MobileBladeGasSupplyContract.StaleError);\n        if(before.Current>=10)throw new InvalidOperationException(MobileBladeGasSupplyContract.FullError);\n        if((owner.GasSupplies?.Count??0)>=MaximumSupplies||owner.Casts.Count==0)\n            throw new InvalidOperationException(\"blade_gas_supply_capacity\");\n        if(now<MobileTumoDemoPolicy.MaximumAcceptedMs(next,id)||now<owner.Casts[^1].EndedMs)\n            throw new InvalidOperationException(\"blade_gas_supply_clock_rollback\");\n        var after=new MobileBladeGasState(MobileBladeGasSupplyContract.GasPolicyId,1,10,10,checked(before.Revision+1));\n        var receipt=new MobileBladeGasSupplyReceipt(MobileBladeGasSupplyContract.PolicyId,1,\n            (owner.GasSupplies?.Count??0)+1L,operation,requestHash,id,generation,movementSession,mapId,now,\n            owner.Casts.Count,owner.Revision,checked(owner.Revision+1),before,10-before.Current,after);\n        next.MobileTumoCasts[id]=owner with{Revision=receipt.OwnerRevisionAfter,Gas=10,GasRevision=after.Revision,\n            GasPolicyId=after.PolicyId,GasSupplies=[..(owner.GasSupplies??[]),receipt]};\n        return receipt;",
+          "display_sha256": "e11b393eb703981ae84731ad76ed14d19d40a0b3d6a6ab24fdb5d07d2c0efa24",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessStore.MobileBladeGasSupply.cs#L61-L93"
+        }
+      ]
+    },
+    {
+      "id": "C-IMPACT",
+      "path": "server-business/Online/BusinessServer.MobileBladeRootCombat.cs",
+      "commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessServer.MobileBladeRootCombat.cs",
+      "display_encoding": "utf-8",
+      "bytes": 11739,
+      "git_blob_sha1": "07a059eeb038190bf3164176edd68247b72d19f6",
+      "sha256": "640591081ca41ccd697feba24bd7a9edc7a3586765967af20667be82ae22c30d",
+      "excerpts": [
+        {
+          "start_line": 14,
+          "end_line": 23,
+          "text": "        var entry=cast.Target;var current=entry.Creature.Capture();\n        return scope.Map.MobileMapId==8&&ReferenceEquals(_mobileOrdinaryMaps?.Find(8,entry.Subject.SourceNpcId),entry)&&\n            scope.OrdinaryEntries.Contains(entry)&&scope.Knows(entry.Subject.SourceNpcId,cast.TargetCreation)&&entry.Instance==scope.Instance&&\n            ReferenceEquals(entry.PlayerRegistry,scope.Registry)&&ReferenceEquals(entry.CreationIdentity,cast.TargetCreation)&&\n            current.Live&&ReferenceEquals(current.CreationIdentity,cast.TargetCreation);\n    }\n    private bool TumoHeldImpactTargetCurrent(MobileSelection scope,TumoCast cast)=>\n        TumoHeldTargetCurrent(scope,cast,false)&&MobileRootSkillImpactPolicy.CanDispatch(\n            MobileBladeBasicAttackContract.IsOrdinaryDefinitionShapeValid(cast.Definition),\n            MetricWire(scope.Registry.CaptureMetric(scope.Runtime!).State.Position),cast.Target.Creature.Capture().Position);",
+          "display_sha256": "fd6c958a6c7b8881b4adf3ca5d5c9aa50d8d7426b0a448cdcc7394c7004698d7",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessServer.MobileBladeRootCombat.cs#L14-L23"
+        },
+        {
+          "start_line": 29,
+          "end_line": 72,
+          "text": "    private void CommitAndPublishBladeRootImpact(Peer peer,MobileSelection scope,TumoCast cast,StoredMobileTumoCast root,int ordinal=1,MobileWenshuOrigin? ordinaryPoint=null,long? ordinaryCoreFrame=null)\n    {\n        bool lieyang=MobileAggregatedQiRecoveryContract.IsLieyangFamily(cast.Definition.DefinitionId);\n        bool jingang=MobileAggregatedQiRecoveryContract.IsJingang(cast.Definition.DefinitionId);\n        bool triple=MobilePlayerRootBatch2Contract.IsWuyingThree(cast.Definition.DefinitionId);\n        if(!MobileBladeRootCombatEnabled||!BladeRootPeerAccepted(peer)||(!cast.CastSent&&!MobileBladeBasicAttackContract.IsOrdinaryDefinitionShapeValid(cast.Definition))||!MobileBladeRootCombatContract.MatchesImpactOrdinal(cast.Definition,ordinal)||\n            (jingang?!JingangDue(scope,cast,root):lieyang?!LieyangDue(peer,scope,cast,root,ordinal):triple?root.WuyingThree is null||ordinal!=root.WuyingThree.Impacts.Count+1||MobileWuyingThreePolicy.Complete(root.WuyingThree):\n                ordinal==1?root.RootImpact is not null:root.RootImpact is null||root.FollowupImpact is not null||root.FollowupSkipReason is not null||\n                root.FollowupDueAcceptedCoreFrame is not{} due||_mobileAcceptedFrames<due)||\n            RootAcceptedTargetUid(root)!=cast.Target.Subject.SourceNpcId||root.TargetSessionEpoch!=_mobilePracticeWorldEpoch||root.TargetCreation!=PracticeCreation(cast.TargetCreation)||\n            !TumoHeldTargetCurrent(scope,cast,false)||!TumoIdle(scope))\n            throw new InvalidOperationException(\"blade_root_impact_admission\");\n        var entry=cast.Target;var snap=entry.Creature.Capture();\n        var proof=entry.Creature.PrepareCombatHealth(cast.TargetCreation,snap.Revision);\n        if(RootHealth(proof)!=MobileBladeRootCombatPolicy.HealthPolicy(_store.State)||\n            root.TargetHealth!=(MobileBladeRootEnduranceEnabled?RootHealth(proof):null))\n            throw new InvalidOperationException(\"blade_root_impact_health_policy\");\n        void ValidateDaxumiDefense()\n        {\n            if(!SourceTargetDefense.IsPrimarySource(root.SourceSkillId))return;\n            if(root.TargetDefense is not{} defense)throw new InvalidOperationException(\"daxumi_target_defense_missing\");\n            entry.Creature.ValidateDaxumiTargetDefense(proof,defense,_mobilePracticeWorldEpoch,\n                PracticeCreation(cast.TargetCreation),false);\n        }\n        ValidateDaxumiDefense();\n        var weaponOwner=_store.State.MobileTumoWeapons![scope.Character];\n        New_CanonicalCreatureState.LieyangSlowHealthLease? slowProof=null;\n        void Validate()\n        {\n            if(slowProof is not null)entry.Creature.ValidateLieyangSlowHealth(slowProof);\n            if(lieyang&&!LieyangDue(peer,scope,cast,root,ordinal))throw new InvalidOperationException(\"lieyang_stale_schedule\");\n            if(jingang&&!JingangDue(scope,cast,root))throw new InvalidOperationException(\"jingang_stale_cleanup_schedule\");\n            entry.Creature.ValidateCombatHealth(proof);\n            ValidateDaxumiDefense();\n            var weapon=MobileTumoEquipmentPolicy.View(_store.State,scope.Character);\n            if(!ReferenceEquals(peer.MobileWorld,scope)||!ReferenceEquals(scope.PlayerConnection,cast.Lease)||\n                !_mobileTumoSessions.TryGetValue(peer.Id,out var session)||!ReferenceEquals(session.Scope,scope)||!ReferenceEquals(session.Cast,cast)||\n                session.MovementSerial!=cast.MovementSerial||!TumoHeldTargetCurrent(scope,cast,false)||!TumoIdle(scope)||\n                !ReferenceEquals(_store.State.MobileTumoWeapons![scope.Character],weaponOwner)||\n                (MobileBladeBasicAttackContract.IsOrdinaryDefinitionShapeValid(cast.Definition)?\n                    !RootOrdinaryEquipment(scope,cast.Definition)||ordinaryPoint is null||RootBasicTargetPoint(scope,entry)!=ordinaryPoint||ordinaryCoreFrame!=_mobileCore!.Frame:\n                    !weapon.Approved||!MobileLuohanRootContract.MatchesEquipment(cast.Definition,weapon)||weapon.WireGuid!=root.WeaponGuid||weapon.Serial!=root.WeaponSerial||\n                    !MobileRootSkillImpactPolicy.CanDispatch(false,MetricWire(scope.Registry.CaptureMetric(scope.Runtime!).State.Position),snap.Position)))\n                throw new InvalidOperationException(\"blade_root_impact_stale_owner\");",
+          "display_sha256": "464ccb60bda726e2dab9303355e7c6c3c2d74c4491fb8b2206eb009965d846c9",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessServer.MobileBladeRootCombat.cs#L29-L72"
+        },
+        {
+          "start_line": 84,
+          "end_line": 111,
+          "text": "        var result=CommitTumo(peer,next=>\n        {\n            var impact=jingang?\n            MobileBladeRootCombatPolicy.StageJingangCleanupImpact(next,scope.Character,checked((int)cast.Lease.CharacterGeneration),\n                root.Sequence,Now,frame,_mobilePracticeWorldEpoch,PracticeCreation(cast.TargetCreation),proof.Revision,checked((int)proof.Hp),targetUid,jingangElapsed):lieyang?\n            MobileBladeRootCombatPolicy.StageLieyangImpact(next,scope.Character,checked((int)cast.Lease.CharacterGeneration),\n                root.Sequence,Now,frame,_mobilePracticeWorldEpoch,PracticeCreation(cast.TargetCreation),proof.Revision,checked((int)proof.Hp),targetUid,ordinal,lieyangElapsed):triple?\n            MobileBladeRootCombatPolicy.StageWuyingThreeImpact(next,scope.Character,checked((int)cast.Lease.CharacterGeneration),\n                root.Sequence,Now,frame,_mobilePracticeWorldEpoch,PracticeCreation(cast.TargetCreation),proof.Revision,checked((int)proof.Hp),targetUid,ordinal,tripleElapsed):ordinal==1?\n            MobileBladeRootCombatPolicy.StageImpact(next,scope.Character,\n                checked((int)cast.Lease.CharacterGeneration),root.Sequence,Now,frame,_mobilePracticeWorldEpoch,\n                PracticeCreation(cast.TargetCreation),proof.Revision,checked((int)proof.Hp),targetUid,acceptedCoreFrame,ordinaryPoint,ordinaryCoreFrame):\n            MobileBladeRootCombatPolicy.StageFollowupImpact(next,scope.Character,\n                checked((int)cast.Lease.CharacterGeneration),root.Sequence,Now,frame,_mobilePracticeWorldEpoch,\n                PracticeCreation(cast.TargetCreation),proof.Revision,checked((int)proof.Hp),targetUid,acceptedCoreFrame);\n            slowProof=StageOrdinaryLieyangSlow(next,scope.Character,entry,proof,impact,ordinal);\n            return impact;\n        },Validate);\n        try\n        {\n            if(RegisteredTargetsEnabled)RegisteredTargetObservationForTest?.Invoke(\"before-impact\",scope.Character,entry.Subject.SourceNpcId);\n            long hp=entry.Creature.ApplyCombatDamage(proof,result.Trace.Damage);\n            if(hp!=result.Trace.HpAfter)throw new InvalidOperationException(\"blade_root_health_publication_mismatch\");\n            if(RegisteredTargetsEnabled)RegisteredTargetObservationForTest?.Invoke(\"after-impact\",scope.Character,entry.Subject.SourceNpcId);\n            CompleteOrdinaryLieyangSlow(peer,scope,cast,slowProof);\n        }\n        catch{EnterMobileGlobalRecovery();throw;}\n        if(triple&&ordinal==1)cast.WuyingFirstImpactTimestamp=_time.GetTimestamp();",
+          "display_sha256": "43a62c49b88f7b765e08b47b82622ae81071c88a566cbdded6c8255de81f5261",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessServer.MobileBladeRootCombat.cs#L84-L111"
+        }
+      ]
+    },
+    {
+      "id": "C-COMMIT",
+      "path": "server-business/Online/BusinessServer.MobileManualGrowth.cs",
+      "commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessServer.MobileManualGrowth.cs",
+      "display_encoding": "utf-8",
+      "bytes": 11294,
+      "git_blob_sha1": "de3048a5def6e01434958cb1dd43c67af2f503b9",
+      "sha256": "909e05d3777f35ed91fd9f354f64db195f7bec7246c52db934161756edffb8f7",
+      "excerpts": [
+        {
+          "start_line": 39,
+          "end_line": 81,
+          "text": "    private void CommitMobileManualGrowth(OnlineState proposal,Action publish)\n    {\n        var lease=_mobileGrowthLease??throw new InvalidOperationException(\"mobile_growth_execution_lease_missing\");\n        var peer=ValidateMobilePlayerSender(lease);\n        var scope=peer.MobileWorld??throw new InvalidOperationException(\"mobile_growth_scope_missing\");\n        var runtime=scope.Runtime??throw new InvalidOperationException(\"mobile_growth_runtime_missing\");\n        var registry=scope.Registry;\n        var live=_store.State.AdventurePlayers[lease.Character];\n        var actor=_store.State.Gameplay.Actors[lease.Character];\n        long playerRevision=live.Revision,actorRevision=actor.Revision;\n        // The Store invokes this during its own unpublished hold. Validate only\n        // this captured synchronous publication, without re-entering the general\n        // authority gate which correctly rejects unrelated work during that hold.\n        void Validate()\n        {\n            if(!Monitor.IsEntered(_gate)||_disposed||_stop.IsCancellationRequested||peer.Stop.IsCancellationRequested||peer.IsClosing||\n                !HasLiveIdentity(peer)||peer.TravelTerminal||lease.Retired||!ReferenceEquals(lease.Host,this)||\n                !_selected.TryGetValue(lease.Character,out var owner)||owner!=peer.Id||\n                !_peers.TryGetValue(peer.Id,out var actual)||!ReferenceEquals(actual,peer)||\n                !ReferenceEquals(peer.MobileWorld,scope)||peer.WholeSelectionEpoch!=lease.SelectionEpoch||peer.Character!=lease.Character||\n                !ReferenceEquals(scope.PlayerConnection,lease)||!ReferenceEquals(_mobilePlayerLinks[lease.Link],lease)||\n                !ReferenceEquals(scope.Registry,registry)||!ReferenceEquals(scope.Runtime,runtime)||\n                !_store.State.Characters.TryGetValue(lease.Character,out var owned)||owned.Account!=peer.Account||\n                !ReferenceEquals(_store.State.AdventurePlayers[lease.Character],live)||live.Revision!=playerRevision||\n                !ReferenceEquals(_store.State.Gameplay.Actors[lease.Character],actor)||actor.Revision!=actorRevision||\n                live.CharacterGeneration!=lease.CharacterGeneration||live.TaskInitializationVersion!=1||\n                !registry.IsPlayerConnectionCurrent(runtime,lease,lease.Link))\n                throw new InvalidOperationException(\"mobile_growth_publication_stale\");\n            var backing=registry.InspectPlayerBacking(runtime);\n            if(!ReferenceEquals(backing.PlayerLifetime,lease.PlayerLifetime)||backing.PlayerAddress!=lease.PlayerAddress||backing.SlotGeneration!=runtime.SlotGeneration)\n                throw new InvalidOperationException(\"mobile_growth_publication_lifetime\");\n            _mobilePracticeTargetValidator?.Invoke();\n        }\n        try\n        {\n            if(MobileTumoDemoEnabled)_store.CommitMobileTumoCastProposal(proposal,publish,Validate);\n            else _store.CommitMobileGrowth(proposal,publish,Validate);\n        }\n        catch\n        {\n            if(_store.WholeTransitionUnpublished)EnterMobileGlobalRecovery();\n            throw;\n        }",
+          "display_sha256": "bc62621b11c96314421cfc4cafa88e807e280fbc81bcb6a6606ac74ca0b220fe",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/BusinessServer.MobileManualGrowth.cs#L39-L81"
+        }
+      ]
+    },
+    {
+      "id": "C-RANGE",
+      "path": "server-business/Online/MobileRootSkillImpactPolicy.cs",
+      "commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/MobileRootSkillImpactPolicy.cs",
+      "display_encoding": "utf-8",
+      "bytes": 562,
+      "git_blob_sha1": "f00f32dfe6f7df20281abbb90354d7afa6f34312",
+      "sha256": "2e813612b98ae38754497be8b31699f99840b30fd532019ac8d5ab78dead6f2f",
+      "excerpts": [
+        {
+          "start_line": 4,
+          "end_line": 13,
+          "text": "// Existing NEW bounded host range, not an original GS skill-range formula.\n// Ordinary attacks retain their source-cell missile collision geometry.\ninternal static class MobileRootSkillImpactPolicy\n{\n    internal static bool CanDispatch(bool ordinary,Vector3f caster,Vector3f target)\n    {\n        if(ordinary)return true;\n        double x=caster.X-target.X,z=caster.Z-target.Z;\n        return double.IsFinite(x)&&double.IsFinite(z)&&Math.Abs(caster.Y-target.Y)<1&&x*x+z*z<=1.2*1.2;\n    }",
+          "display_sha256": "33263dddf7ec09f313607b0223c3bd7786229712ed8f0f8eb3d0ab047fde323c",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/MobileRootSkillImpactPolicy.cs#L4-L13"
+        }
+      ]
+    },
+    {
+      "id": "C-ARITHMETIC",
+      "path": "server-business/Online/ActiveSkills/WuyingThreeImpactCombatArithmetic.cs",
+      "commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/ActiveSkills/WuyingThreeImpactCombatArithmetic.cs",
+      "display_encoding": "utf-8",
+      "bytes": 7335,
+      "git_blob_sha1": "a45f51936809c9cd1bec3535fd666e7ec88ee279",
+      "sha256": "8d0ae18645b8f7b0f8f9b1f19a1b5876fbad922d7af212f82743d599f3df3d85",
+      "excerpts": [
+        {
+          "start_line": 14,
+          "end_line": 24,
+          "text": "    internal const string Contract = \"NEW-wuying42-188-189-L1-three-impact-v2\";\n    internal const string CanonicalRules =\n        \"root42-mobile11076-L1-real1005-Gas3-MP0-cost-once;source-ordinals42,188,189-X30,30,85-PB20-PD100-PX100;\" +\n        \"source-Type1-Series7-UseAR1-WeaponLimit1-no-state;Unity-stage2-effects189,201,202-delay0,300,600ms;\" +\n        \"NEW-pinned-target-creation-same-accepted-snapshot-each-impact-currentHP-independent-hit-sample-critical;\" +\n        \"NEW-continuous-private-probability3877+29573-and-independent-external1664525+1013904223;\" +\n        \"source-Type1-mode0-actual-glove-sampling-with-two-P0-overrides-on-hit;\" +\n        \"NEW-L1-route0-fivebase10-Dacheng-accuracy120-hitcap95-defense4-percent3-penetration10-seriesindices0,0;\" +\n        \"source189-L1-sub190-sub191-probability0-factor0;NEW-substitution-disabled-byte-RNG-not-reconstructed;\" +\n        \"no-native-GS-nextwait-unit-conversion-no-missile55-no-AOE-no-independent188189190191-admission;\" +\n        \"NEW-one-authoritative-outcome-per-ordinal-miss-consumes-ordinal-no-refund-cancel-death-scope-retirement-stops-pending\";",
+          "display_sha256": "b1d5b364e72dcab5254c39e7cdb9dc027fd70cd295db009e445c02296afc989a",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/ActiveSkills/WuyingThreeImpactCombatArithmetic.cs#L14-L24"
+        },
+        {
+          "start_line": 33,
+          "end_line": 42,
+          "text": "    internal static BladeRootCombatTrace Resolve(int ordinal, LuohanMagicAttackSnapshot s, int hp, uint probabilitySeed, uint externalSeed,\n        MobileBladeTargetHealthPolicy health, MobileDachengPassiveGrant? grant)\n    {\n        ValidateSource();\n        var source = WuyingThreeImpactSource.ForOrdinal(ordinal);\n        if (!MobileBladeRootEnduranceContract.IsKnownHealthPolicy(health) || hp < 1 || hp > health.MaxHp || s.Version != 1 ||\n            s.PlayerLevel != 1 || s.PlayerRoute != 0 || s.Detail != 0 || s.Durability != 70 || s.WeaponGuid == 0 ||\n            s.WeaponSerial != s.WeaponGuid || s.SourceInstanceId != 2 || s.SourceGeneration != 1 ||\n            s.Attributes != BladeRootCombatArithmetic.ProjectTestAttributes(1, 0))\n            throw new NotSupportedException(\"wuying_three_magic_finite_domain\");",
+          "display_sha256": "3d9a44a0196020476c205bec2e1504d9ec443e0750901ee6d17c7a4c8d390fa9",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/ActiveSkills/WuyingThreeImpactCombatArithmetic.cs#L33-L42"
+        }
+      ]
+    },
+    {
+      "id": "C-CATALOG",
+      "path": "server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs",
+      "commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs",
+      "display_encoding": "utf-8",
+      "bytes": 36867,
+      "git_blob_sha1": "1f49667d650dccd1ec951d6b14daffda9483b858",
+      "sha256": "da16d66e59dd0e66355f3532c2be6deb6cc2445a39db76b4a3da98173420dc6f",
+      "excerpts": [
+        {
+          "start_line": 71,
+          "end_line": 88,
+          "text": "    internal static IReadOnlyList<MobileBladeActionDefinition> Catalog19All{get;}=Array.AsReadOnly(Catalog18All.Concat(MobilePlayerRootExtensionContract.All.Select(s=>MobilePlayerRootExtensionContract.Definition(s))).ToArray());\n    internal static IReadOnlyList<MobileBladeActionDefinition> Catalog20All{get;}=Array.AsReadOnly(Catalog18All.Concat(MobilePlayerRootBatch2Contract.Current.Select(s=>MobilePlayerRootBatch2Contract.Definition(s))).ToArray());\n    internal static IReadOnlyList<MobileBladeActionDefinition> Catalog21All{get;}=Array.AsReadOnly(Catalog20All.Concat(MobilePlayerRootWeaponContract.All.Select(s=>MobilePlayerRootWeaponContract.Definition(s))).ToArray());\n    internal static IReadOnlyList<MobileBladeActionDefinition> Catalog22All{get;}=Array.AsReadOnly(Catalog21All.Append(MobileMeihuaRootContract.Definition()).ToArray());\n    internal static IReadOnlyList<MobileBladeActionDefinition> Catalog23All{get;}=Array.AsReadOnly(Catalog22All.Select(d=>d.DefinitionId==MobilePlayerRootBatch2Contract.YangyanDefinitionId?MobileAggregatedQiRootContract.Yangyan():d).Append(MobileAggregatedQiRootContract.Lieyang()).ToArray());\n    internal static IReadOnlyList<MobileBladeActionDefinition> Catalog28All{get;}=Array.AsReadOnly(Catalog23All.Select(d=>d.DefinitionId switch{MobileAggregatedQiRootContract.YangyanDefinitionId=>MobileAggregatedQiExtensionContract.Yangyan(),MobileAggregatedQiRootContract.LieyangDefinitionId=>MobileAggregatedQiExtensionContract.Lieyang(),MobileMeihuaRootContract.DefinitionId=>MobileAggregatedQiExtensionContract.Meihua(),_=>d}).Append(MobileQiongtuRootContract.Definition()).Append(MobileAggregatedQiExtensionContract.Jingang()).ToArray());\n    // Exact published catalog36 prefix, including Gunsao, Bawang and all Qi v4 identities.\n    internal static IReadOnlyList<MobileBladeActionDefinition> Catalog36All{get;}=Array.AsReadOnly(Catalog28All.Append(MobileGunsaoRootContract.Definition()).Append(MobileBawangRootContract.Definition()).ToArray());\n    // Exact catalogue40 source retains Mingjing and all four historical Qi v4 identities.\n    internal static IReadOnlyList<MobileBladeActionDefinition> Catalog40All{get;}=Array.AsReadOnly(Catalog36All.Append(MobileMingjingRootContract.Definition()).ToArray());\n    // Candidate43 changes only the four named Qi families; all other current40 roots stay exact.\n    internal static IReadOnlyList<MobileBladeActionDefinition> Catalog43All{get;}=Array.AsReadOnly(Catalog40All.Select(d=>d.DefinitionId switch{MobileAggregatedQiExtensionContract.YangyanDefinitionId=>MobileAggregatedQiRecoveryContract.Yangyan(),MobileAggregatedQiExtensionContract.LieyangDefinitionId=>MobileAggregatedQiRecoveryContract.Lieyang(),MobileAggregatedQiExtensionContract.MeihuaDefinitionId=>MobileAggregatedQiRecoveryContract.Meihua(),MobileAggregatedQiExtensionContract.JingangDefinitionId=>MobileAggregatedQiRecoveryContract.Jingang(),_=>d}).ToArray());\n    // Candidate44 appends only source110; compiled candidate43 prefix stays byte-exact.\n    internal static IReadOnlyList<MobileBladeActionDefinition> Catalog44All{get;}=Array.AsReadOnly(Catalog43All.Append(MobileLiuheRootContract.Definition()).ToArray());\n    internal static IReadOnlyList<MobileBladeActionDefinition> Catalog45All{get;}=Array.AsReadOnly(Catalog44All.Select(MobileBladeManaV2Contract.Upgrade).ToArray());\n    internal static IReadOnlyList<MobileBladeActionDefinition> All{get;}=Array.AsReadOnly(Catalog45All.Select(MobileSkillCostDomains.Upgrade).ToArray());\n    internal static IReadOnlyList<MobileBladeActionDefinition> For(int catalog)=>catalog switch{44=>Catalog44All,45=>Catalog45All,46=>All,_=>throw new InvalidOperationException(\"root_cost_catalog\")};\n    internal static MobileBladeActionDefinition? Find(int display,int catalog)=>For(catalog).FirstOrDefault(d=>d.DisplaySkillId==display);",
+          "display_sha256": "0b3ee3accd2a6e6e60086db7c821fddd66ed45c629d1c347240ab6af15fd1279",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs#L71-L88"
+        }
+      ]
+    },
+    {
+      "id": "C-GAS-CONTRACT",
+      "path": "shared/MobileLuohanRootProtocol.cs",
+      "commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/shared/MobileLuohanRootProtocol.cs",
+      "display_encoding": "utf-8",
+      "bytes": 3709,
+      "git_blob_sha1": "19bee6b1bcb733ab702db30f0c03c8d27f801659",
+      "sha256": "1abb8a2662790b430bbbf1aac715c7f6bd9806dff97affe1931cd6e55ea8479a",
+      "excerpts": [
+        {
+          "start_line": 8,
+          "end_line": 18,
+          "text": "    public const string RequirementPolicyId=\"NEW-root-defined-weapon-resource-v1\";\n    public const string GasPolicyId=\"NEW-root-gas10-no-refill-v1\";\n    public const string CooldownPolicyId=\"NEW-luohan35-cooldown-utc-ms-v1\";\n    public const int InitialGas=10,GasCost=1;\n    public const string GasInsufficientError=\"blade_root_gas_insufficient\";\n    public const string WeaponRequiredError=\"blade_root_definition_weapon_required\";\n    public const string CanonicalRules=\"catalog13|closed-seven-real1001-MP-and-one35-real1005-Gas1|\"+\n        \"NEW-initial-Gas10-no-refill|accepted-wholecommit|cancel-no-refund|replay-no-charge|cold-no-reset|\"+\n        \"source35-Type1-X95-PB20|real-source1005-0,0,3|NEW-L1-route0-fivebase10|\"+\n        \"NEW-single-known-target-first-impact-on195|source-stages0,166,300,0|NEW-stop1000-preserves-serialized1s|\"+\n        \"key-tail466.6667ms|NEW-cooldown2000ms|no-fetter177178-or-original-learning-claim\";",
+          "display_sha256": "20e7219e21edf2622bb908c8a0f6a7a78eb5025d92d4e378813b5e76e8ede56a",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/shared/MobileLuohanRootProtocol.cs#L8-L18"
+        },
+        {
+          "start_line": 19,
+          "end_line": 30,
+          "text": "    public static MobileBladeCastRequirement? RequirementForDefinitionId(string? id)=>MobileBladeManaV2Contract.IsV2(id)?MobileBladeManaV2Contract.RequirementFor(id):id==MobileBladeStaffBasicAttackContract.DefinitionId?MobileBladeStaffBasicAttackContract.Requirement:id==MobileBladeGloveBasicAttackContract.DefinitionId?MobileBladeGloveBasicAttackContract.Requirement:id==MobileBladeBladeBasicAttackContract.DefinitionId?MobileBladeBladeBasicAttackContract.Requirement:id==MobileBladeBasicAttackContract.DefinitionId?MobileBladeBasicAttackContract.Requirement:MobileBladeRootAdmissionShapes.RequirementFor(id);\n    public static bool IsRequirementValid(MobileBladeActionDefinition? d)=>\n        MobileSkillCostDomains.IsConfigured(d?.DefinitionId)?MobileSkillCostDomains.MatchesDefinition(d):\n        MobileAggregatedQiRecoveryContract.MatchesDefinition(d)||MobileAggregatedQiExtensionContract.MatchesDefinition(d)||MobileAggregatedQiRootContract.MatchesDefinition(d)||MobileBladeBasicAttackContract.IsOrdinaryDefinitionShapeValid(d)||d is not null&&RequirementForDefinitionId(d.DefinitionId) is{} expected&&d.Requirement==expected&&\n        (expected.CostKind==\"mp\"?d.ManaCost==expected.Amount:d.SourceSkillId is 35 or 36 or 38 or 39 or 41 or 42&&d.ManaCost==0);\n    public static bool IsGasStateValid(MobileBladeGasState? gas)=>MobileBladeGasSupplyContract.IsGasStateValid(gas);\n    public static bool MatchesEquipment(MobileBladeActionDefinition? d,MobileTumoWeaponState? weapon)=>\n        IsRequirementValid(d)&&weapon is{Known:true,Approved:true}&&weapon.Type==d!.Requirement!.WeaponType;\n    public static bool HasResources(MobileBladeActionDefinition? d,int currentMp,MobileBladeGasState? gas,MobileAggregatedQiView? qi=null)=>\n        IsRequirementValid(d)&&IsGasStateValid(gas)&&currentMp>=0&&\n        (MobileAggregatedQiRecoveryContract.IsResourceDefinition(d!.DefinitionId)?MobileAggregatedQiRecoveryContract.HasResources(d,qi)&&currentMp>=d.ManaCost:MobileAggregatedQiExtensionContract.IsResourceDefinition(d!.DefinitionId)?MobileAggregatedQiExtensionContract.HasResources(d,qi)&&currentMp>=d.ManaCost:MobileAggregatedQiRootContract.IsResourceDefinition(d!.DefinitionId)?MobileAggregatedQiRootContract.HasResources(d,qi)&&currentMp>=d.ManaCost:\n        d.Requirement!.CostKind==\"mp\"?currentMp>=d.Requirement.Amount:gas!.Current>=d.Requirement.Amount);",
+          "display_sha256": "ffc3f8cddafd6268944623a140afe17868cf08eec4a911bb2a8c63f11992d8e7",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/shared/MobileLuohanRootProtocol.cs#L19-L30"
+        }
+      ]
+    },
+    {
+      "id": "C-COST-CATALOG",
+      "path": "shared/MobileSkillCostDomains.cs",
+      "commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/shared/MobileSkillCostDomains.cs",
+      "display_encoding": "utf-8",
+      "bytes": 7471,
+      "git_blob_sha1": "df97cea2e62dd18e08a944d0a8e6b197b655c8ce",
+      "sha256": "272849045450ad23268b8f44891d492a288c8fd609d290d119c4aa8d29e190f4",
+      "excerpts": [
+        {
+          "start_line": 66,
+          "end_line": 82,
+          "text": "    private static MobileBladeActionDefinition? Normalize(MobileBladeActionDefinition value)\n    {\n        var e=Find(value.DefinitionId);if(e is null)return value;\n        var template=MobileSkillRuntimeConfiguration.Template(e.SourceSkillId,e.Level);\n        if(value==Upgrade(template.Standard))return template.Standard;\n        if(value==Upgrade(template.Endurance))return template.Endurance;\n        return null;\n    }\n    public static bool MatchesCatalogVersion(int version,IReadOnlyList<MobileBladeActionDefinition>? values)\n    {\n        if(version!=CatalogVersion)return MobileBladeManaV2Contract.MatchesCatalogVersion(version,values);\n        if(values is null||values.Count(v=>IsConfigured(v.DefinitionId))!=MobileSkillRuntimeConfiguration.Current.Rows.Count)return false;\n        var old=values.Select(Normalize).ToArray();return old.All(v=>v is not null)&&MobileBladeManaV2Contract.MatchesCatalogVersion(45,old.Select(v=>v!).ToArray());\n    }\n    public static bool AcceptsClientCatalog(bool rootMode,int worldCatalog,int clientCatalog)=>rootMode?worldCatalog==46&&clientCatalog==46:clientCatalog==0;\n    public static bool AcceptsServerCatalog(bool rootMode,int version)=>rootMode?version==46:version==0;\n    public static bool MatchesAuthentication(bool rootMode,int catalog,string? identity)=>rootMode?catalog==46&&identity==SourceDigest:catalog==0&&identity is null;",
+          "display_sha256": "16efc53224131ad359ff551e8b7290a79dcfaad455e88d89ce22b823536ebdf4",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/shared/MobileSkillCostDomains.cs#L66-L82"
+        }
+      ]
+    },
+    {
+      "id": "C-MANA-CATALOG",
+      "path": "shared/MobileBladeManaV2Contract.cs",
+      "commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/shared/MobileBladeManaV2Contract.cs",
+      "display_encoding": "utf-8",
+      "bytes": 3588,
+      "git_blob_sha1": "59b8faf632c13d5400cafbb1221b351048e769d7",
+      "sha256": "ee2cc829695b1c1ebe80b72d5df7503becbccb45cbb46ebce104e3e9043bfbe5",
+      "excerpts": [
+        {
+          "start_line": 38,
+          "end_line": 44,
+          "text": "    public static bool MatchesCatalog(IReadOnlyList<MobileBladeActionDefinition>? values)\n    {\n        if(values is null||values.Count(v=>IsV2(v.DefinitionId))!=Entries.Length)return false;\n        var normalized=values.Select(v=>IsV2(v.DefinitionId)?LegacyShape(v):v).ToArray();\n        return normalized.All(v=>v is not null)&&MobileBladeRootAdmissionShapes.MatchesLegacyCatalog(normalized.Select(v=>v!).ToArray());\n    }\n    public static bool MatchesCatalogVersion(int version,IReadOnlyList<MobileBladeActionDefinition>? values)=>version==LegacyCatalogVersion?MobileBladeRootAdmissionShapes.MatchesLegacyCatalog(values):version==CatalogVersion&&MatchesCatalog(values);",
+          "display_sha256": "44e7f02d3dc606c36ee6177a40547afc304c9fad7b780fc2291efb0727243857",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/shared/MobileBladeManaV2Contract.cs#L38-L44"
+        }
+      ]
+    },
+    {
+      "id": "C-LEGACY-CATALOG",
+      "path": "shared/MobileBladeRootAdmissionShapes.cs",
+      "commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/shared/MobileBladeRootAdmissionShapes.cs",
+      "display_encoding": "utf-8",
+      "bytes": 10157,
+      "git_blob_sha1": "75fb077e1fa001409c5df2c497df10bd0b750e55",
+      "sha256": "fa4b811309e08f7975fbd523f49b0d17039270566a80ddcb9a7ff97baeec41fd",
+      "excerpts": [
+        {
+          "start_line": 35,
+          "end_line": 49,
+          "text": "    internal static bool MatchesLegacyCatalog(IReadOnlyList<MobileBladeActionDefinition>? values)\n    {\n        if(values is null||values.Count!=Rows.Count+MobilePlayerRootBatch2Contract.Current.Count+MobilePlayerRootWeaponContract.All.Count+8)return false;\n        for(int i=0;i<Rows.Count;i++)\n            if(!HasDigestShape(values[i])||values[i].AggregatedQiCost is not null||!Matches(Rows[i],values[i]))return false;\n        int at=Rows.Count;\n        foreach(var spec in MobilePlayerRootBatch2Contract.Current)\n        {\n            var d=values[at++];\n            if(spec.DefinitionId==MobilePlayerRootBatch2Contract.YangyanDefinitionId)\n            {if(d.DefinitionId!=MobileAggregatedQiRecoveryContract.YangyanDefinitionId||!MobileAggregatedQiRecoveryContract.MatchesDefinition(d))return false;}\n            else if(d.DefinitionId!=spec.DefinitionId||d.AggregatedQiCost is not null||!MobilePlayerRootBatch2Contract.MatchesCurrent(d))return false;\n        }\n        foreach(var spec in MobilePlayerRootWeaponContract.All)\n            if(values[at].DefinitionId!=spec.DefinitionId||values[at].AggregatedQiCost is not null||!MobilePlayerRootWeaponContract.MatchesDefinition(values[at++]))return false;",
+          "display_sha256": "9f4591d854d4a7107dcb42e11b4e18bafd9291942f6312f8318a10a976a4ef2e",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/shared/MobileBladeRootAdmissionShapes.cs#L35-L49"
+        }
+      ]
+    },
+    {
+      "id": "C-COST-CONFIG",
+      "path": "config/runtime-skill-costs.json",
+      "commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/runtime-skill-costs.json",
+      "display_encoding": "utf-8",
+      "bytes": 19669,
+      "git_blob_sha1": "09c138197e66e9a7da1cf5d9d02d9bdd58d2a243",
+      "sha256": "9b14a89bf32ca3cf7c43813ce9be7de9de5d2fb61b4a6c5ca578ae5765777aed",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 6,
+          "text": "{\n  \"schemaVersion\": 2,\n  \"repository\": \"balbalbal-tech/gs\",\n  \"originalGsCommit\": \"5988037fa7f800370581c30c23d3b12a37655a9c\",\n  \"sourceProfile\": \"original-gs\",\n  \"description\": \"Pinned original GS L1 MP/table-gas costs. Existing six gas and two NEW aggregated_qi owners remain distinct.\",",
+          "display_sha256": "e42ea2624023f0158c8b18670fab764934083d4a267464fa71d583010205cb82",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/runtime-skill-costs.json#L1-L6"
+        },
+        {
+          "start_line": 233,
+          "end_line": 251,
+          "text": "      \"sourceSkillId\": 42,\n      \"displaySkillId\": 11076,\n      \"level\": 1,\n      \"mechanism\": \"table-default-gas-l1-v1\",\n      \"tableLine\": 42,\n      \"tableLineSha256\": \"1d464ae4697e7515e56257f51b812bb49dbc8edc55093ff29041aecbeac0a328\",\n      \"source\": {\n        \"localPath\": \"wuying/42.lua\",\n        \"upstreamPath\": \"script/skill/少林武僧/无影脚.lua\",\n        \"gitBlob\": \"7543e22c84e0bfffdc02dc86effe5abb3c07f76a\",\n        \"sha256\": \"1178b6cf12b87a1f9ded607b7c6a65bf6af8a3b230e44d410c1aff7bb97e33d4\",\n        \"bytes\": 1248\n      },\n      \"cost\": {\n        \"sourceKind\": \"server-table-default\",\n        \"sourceField\": \"cost_gas_point\",\n        \"consumerKind\": \"gas\",\n        \"amount\": 3\n      }",
+          "display_sha256": "08e393d1488d45cf6221432250b1124ba96a156d945bd22607fd50e1cb0533da",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/config/runtime-skill-costs.json#L233-L251"
+        }
+      ]
+    },
+    {
+      "id": "O-TEACHER",
+      "path": "server-business/Online/CombatSkills/Resources/teacher/luohan35.source.base64",
+      "commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/CombatSkills/Resources/teacher/luohan35.source.base64",
+      "display_encoding": "gb18030",
+      "bytes": 2247,
+      "git_blob_sha1": "bb9a06191ce2131ccdeaadbd0004fd435ca76f04",
+      "sha256": "38a0a045df27eb274cf6e57a939667959aec76609efb0f99cbfe0cea857228d3",
+      "excerpts": [
+        {
+          "start_line": 73,
+          "end_line": 79,
+          "text": "--无影脚 (技能id=42)\n[42]={\n     levelless={3,1,0,39,6},\n     [1]={1,48,180000,1000},\n     [2]={2,50,30000,1000},\n     [3]={9,64,0,1000},\n     },",
+          "display_sha256": "7a855e6bbe8ab7a454957b6573b67ddef9710805d023e42cb407d3bc5b183cf2",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/%E4%B8%AD%E5%8E%9F%E4%B8%80%E5%8C%BA/%E5%B0%91%E6%9E%97/npc/%E7%8E%84%E8%8B%A6.lua#L73-L79"
+        },
+        {
+          "start_line": 98,
+          "end_line": 102,
+          "text": "function main()\n\tif GetPlayerFaction() == 1 and GetPlayerRoute() == 4 then\n\t\tmaster_main(1,4)\n\tend\nend;",
+          "display_sha256": "673a14d4efec7ad3e163e5ecb2569ce4d3040e0e21660144d8830cfb71702e6b",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/%E4%B8%AD%E5%8E%9F%E4%B8%80%E5%8C%BA/%E5%B0%91%E6%9E%97/npc/%E7%8E%84%E8%8B%A6.lua#L98-L102"
+        }
+      ],
+      "identity_domain": "decoded original teacher bytes",
+      "carrier_identity": {
+        "bytes": 2997,
+        "git_blob_sha1": "d3a1dc2c48cc28924d156afcd6b2fe301d770188",
+        "sha256": "f939d7135ea75d785d7241a56e53a14ae1902f2e6077f4696fd19a6d69701916"
+      },
+      "original": {
+        "repository": "balbalbal-tech/gs",
+        "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+        "path": "script/中原一区/少林/npc/玄苦.lua",
+        "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/%E4%B8%AD%E5%8E%9F%E4%B8%80%E5%8C%BA/%E5%B0%91%E6%9E%97/npc/%E7%8E%84%E8%8B%A6.lua"
+      }
+    },
+    {
+      "id": "O-LEARN",
+      "path": "server-business/Online/CombatSkills/Resources/teacher/skill_tree.lua",
+      "commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/CombatSkills/Resources/teacher/skill_tree.lua",
+      "display_encoding": "gb18030",
+      "bytes": 3661,
+      "git_blob_sha1": "f29dd8887093ed360db3112f39abd7e5b8ec1c94",
+      "sha256": "e00f08664e7e00b68f30326e767edbf6db5038b469599fc05ca36317847db361",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 23,
+          "text": "--前提技能判断\nfunction Calfroskill(id)\n  if (HaveLearnedSkill(id)==1) then\t--已经学过当前技能\n    return 1\t--满足前提技能条件\n      elseif  (SKILLS[id][\"levelless\"][2] == 0)  then\t--没有前提技能\n return 1\t--满足前提技能条件\n    elseif\t(SKILLS[id][\"levelless\"][3] == 0)  then\t--前提技能（或关系）\n       for var=1, 2 * (SKILLS[id][\"levelless\"][2]), 2  do\n        if (GetSkillLevel(SKILLS[id][\"levelless\"][3 + var]) >= SKILLS[id][\"levelless\"][4 + var]) then\n return 1\t--满足前提技能条件\n\t\t\t\tend\n\t\t\tend\n    elseif\t(SKILLS[id][\"levelless\"][3] == 1)  then\t--前提技能（与关系）\n       for var=1, 2 * (SKILLS[id][\"levelless\"][2]), 2  do\n        if (GetSkillLevel(SKILLS[id][\"levelless\"][3 + var]) < SKILLS[id][\"levelless\"][4 + var]) then\n return 0\t--不满足前提技能条件\n\t\t\t\tend\n\t\t\tend\n return 1\n else\n        return 0\t--不满足前提技能条件\n   \tend\nend;",
+          "display_sha256": "8346220a9f2a61d8ee65381ba1b6f1612991f8964a4337b4af7a6f04ec1fa058",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/global/%E6%8A%80%E8%83%BD%E6%A0%91%E6%93%8D%E4%BD%9C.lua#L1-L23"
+        },
+        {
+          "start_line": 25,
+          "end_line": 67,
+          "text": "--获取学习技能需要的经验\nfunction get_learn_need_exp(id)\n   local skillLevel = GetSkillLevel(id)\n   if not skillLevel then\n return 2100000000\n\tend\n   local needExp = SKILLS[id][1][3]\n  if SKILLS[id][2] then\n            needExp = floor(needExp + (skillLevel - 1) * skillLevel * SKILLS[id][2][3] / 2)\n\tend\n return needExp\nend\n\n--升级判断\nfunction canlearnskill(id)\n     local skillLevel = GetSkillLevel(id)\n   if skillLevel==nil\tthen\n   return 0\n  end\n            if (GetLevel() >= LinearValue(skillLevel + 1, 2, SKILLS[id][\"levelless\"][1], SKILLS[id])) then\t-- 检查玩家等级\n   local needExp = get_learn_need_exp(id)\n     if (GetExp() >= needExp)  then\t--检查经验值\n         --if (GetReputation() >= LinearValue(skillLevel + 1, 4, SKILLS[id][\"levelless\"][1], SKILLS[id])) then\t--检查声望\n  i = Calfroskill(id)\t--检查前提技能\n     if (i == 1) then\n       if (GetCash() >= (needExp / 2)) then\t--检查金钱\n  return 1\t--可以学\n else\n  return 6\t--金钱不够\n\t\t \t\tend\n else\n return 5\t--前提技能没学完\n\t\t\tend\n--else\n --return 4\t--声望不够\n\t\t--end\nelse\n return 3\t--经验值不够\n\tend\n  else\n return 2\t--等级不够\n  end\nend;",
+          "display_sha256": "bc52881672a17d17f846394232c8a130abcea023da76d5cd13bead74e64ac04b",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/global/%E6%8A%80%E8%83%BD%E6%A0%91%E6%93%8D%E4%BD%9C.lua#L25-L67"
+        },
+        {
+          "start_line": 76,
+          "end_line": 98,
+          "text": "    if (skillLevel >= SKILLS[id][SKILLS[id][\"levelless\"][1]][1]) then\nreturn\n\tend\n\n   local needExp = get_learn_need_exp(id)\n\n   local needRep = 0\n        local needRepBefore = LinearValue(skillLevel + 1, 4, SKILLS[id][\"levelless\"][1], SKILLS[id])\n    if (needRepBefore ~= nil) then\n  needRep = floor(needRepBefore)\n\tend\n\n   local tipbeforelearn = beforelearnskill(id)\n    if (type(tipbeforelearn) == \"string\") then\n  tipbeforelearn = tipbeforelearn..\"<enter>\"\nelse\n  tipbeforelearn = \"\"\n\tend\n\n    if (HaveLearnedSkill(id) == 0) then\n                Say(tipbeforelearn..\"修习此武功需要\"..needRep..\"点声望，并且消耗\"..needExp..\"点经验和\"..floor(needExp/2)..\"个铜钱，你确定吗？\",2,\"确定/yeslearn\",\"放弃/no\")\nelse\n                Say(tipbeforelearn..\"修习此武功需要\"..needRep..\"点声望，并且消耗\"..needExp..\"点经验和\"..floor(needExp/2)..\"个铜钱，你确定吗？\",2,\"确定/yeslearn\",\"放弃/no\")",
+          "display_sha256": "a263927fbcdfd845ed6053b88322357a6fcde6d382aaf65681b29922735c4e94",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/global/%E6%8A%80%E8%83%BD%E6%A0%91%E6%93%8D%E4%BD%9C.lua#L76-L98"
+        },
+        {
+          "start_line": 103,
+          "end_line": 129,
+          "text": "function yeslearn()\n  id = GetLearningSkill()\n    if (id == nil) then\nreturn\n\tend\n\n  n = canlearnskill(id)\n   if (n==0) then\n  return\n \tend\t\n   if (n==1) then\n  skillLevel = GetSkillLevel(id)\n    if (skillLevel == nil) then\nreturn\n\t\tend\n\n  needExp = get_learn_need_exp(id)\nModifyExp(-needExp)\t--扣除经验\n Pay(floor(needExp/2))\t--扣除金钱\n \n    if (HaveLearnedSkill(id)) == 0 then\n LearnSkill(id)\t\t--学会技能\n  else\n  LevelUpSkill(id)\t--升级技能\n\t\tend\n\nafterlearnskill(id)",
+          "display_sha256": "ba99c853dbebf07e35e99a4f0527979db4a639538d8e835d252cfe818e98e4c4",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/global/%E6%8A%80%E8%83%BD%E6%A0%91%E6%93%8D%E4%BD%9C.lua#L103-L129"
+        }
+      ],
+      "original": {
+        "repository": "balbalbal-tech/gs",
+        "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+        "path": "script/global/技能树操作.lua",
+        "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/global/%E6%8A%80%E8%83%BD%E6%A0%91%E6%93%8D%E4%BD%9C.lua"
+      }
+    },
+    {
+      "id": "O-MENU",
+      "path": "server-business/Online/CombatSkills/Resources/teacher/faction_head.lua",
+      "commit": "031072598611092e3f40d5339e8a6569fe071e36",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/031072598611092e3f40d5339e8a6569fe071e36/server-business/Online/CombatSkills/Resources/teacher/faction_head.lua",
+      "display_encoding": "gb18030",
+      "bytes": 39510,
+      "git_blob_sha1": "41aaa67efcbdd2a1e4daff4051a553be533edc31",
+      "sha256": "5bedf6886a05fcad40f1014592d71fddad72dc245baa7060774d6361f3c66b41",
+      "excerpts": [
+        {
+          "start_line": 9,
+          "end_line": 12,
+          "text": "Include(\"\\\\script\\\\global\\\\技能树操作.lua\")\nInclude(\"\\\\script\\\\lib\\\\globalfunctions.lua\");\nInclude(\"\\\\script\\\\equip_shop\\\\equip_shop_head.lua\")\nInclude(\"\\\\script\\\\task\\\\tasklink\\\\factiontasklink_temp.lua\"); -- 师门任务链的头文件",
+          "display_sha256": "5e0772974f3e5ee1c811c4c801d6c73698187eca07414bd70464a552e1c75849",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/task/faction/faction_head.lua#L9-L12"
+        },
+        {
+          "start_line": 599,
+          "end_line": 615,
+          "text": "function master_main(faction_seq,route_seq)\n\tlocal t_dia_sel = {\n\t\t\"学习\"..TB_FACTION_INFO[faction_seq]..TB_ROUTE_INFO[route_seq]..\"武功/#learn_skill(\"..route_seq..\")\",\n--\t\t\"领取师傅送给弟子的师恩难忘包/#giveShiEnBox(\"..route_seq..\")\",\n\t\t\"打个招呼/end_dialog\",\n\t}\n\tlocal t_dia_show = {}\n\tlocal s_dia_main = \"<color=green>\"..TB_ROUTE_IN_INFO[route_seq].npc_name..\"<color>：\"..TB_ROUTE_IN_INFO[route_seq].bewrite\n\tif GetPlayerRoute()  == 31 or GetPlayerRoute()  == 32  then\n\t\ttinsert(t_dia_show,t_dia_sel[1])\n\t\tif route_seq == 32 then\n--\t\t\ttinsert(t_dia_show,\"我要选择炼剑材料/#show_equip_shop(80)\");\t\t\t\t --炼剑材料\n\t\tend\n\telse\n\t\tif GetPlayerFaction() == faction_seq then\n\t\t\tif GetPlayerRoute()  == route_seq then\n\t\t\t\ttinsert(t_dia_show,t_dia_sel[1])",
+          "display_sha256": "6c8ae6a522a062014fdffe8d850b9e98d7f4c2452f852b1397500152b99e04a8",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/task/faction/faction_head.lua#L599-L615"
+        },
+        {
+          "start_line": 640,
+          "end_line": 648,
+          "text": "--学习技能\nfunction learn_skill(route_seq)\n\tif GetPlayerRoute() ~= route_seq then\t--流派检测\n\t\tTalk(1,\"\",\"<color=green>\"..TB_ROUTE_IN_INFO[route_seq].npc_name..\"<color>：大侠没入任何门派，不能学习武功哦！\")\n\telse\n\t\tSay(1,\"\",\"<color=green>\"..TB_ROUTE_IN_INFO[route_seq].npc_name..\"<color>：武功图标右下角出现，√表示可以学习该武功，出现↑表示可以升级该武功，用左键直接点击它们就好了。\")\n\t\tAllowLearnSkill()\n\tend\nend",
+          "display_sha256": "e135c4d92abfba3fd5560c435de3cf877b08ade990fcf702c1f67cbb44b09218",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/task/faction/faction_head.lua#L640-L648"
+        }
+      ],
+      "original": {
+        "repository": "balbalbal-tech/gs",
+        "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+        "path": "script/task/faction/faction_head.lua",
+        "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/task/faction/faction_head.lua"
+      }
+    }
+  ],
+  "closed_static_paths": [
+    "K/1-6 or UI selection -> current full catalog definition -> local hotbar binding -> CanCastTumo/TryCastTumo -> original-shaped request187 -> HandleMobileTumoCast",
+    "Host owner/target/equipment/resource gates -> StageAccept private proposal -> gas-before/after and cast receipt -> whole-save write and publication",
+    "Accepted held target/creation/epoch -> current health lease and range check -> existing three-impact owner -> durable outcome -> live HP publication"
+  ],
+  "identity_conflicts": [
+    {
+      "source": "C-STORE125-138",
+      "fact": "Eligible explicitly requires Level1, Sect0/Route0, experience0, cash0, Skills.Count0, and no ActiveSkills/CombatSkills owner",
+      "consequence": "Writing ordinary learned state or original teacher progression can invalidate this entire finite owner."
+    },
+    {
+      "source": "C-ARITHMETIC33-42",
+      "fact": "Three-impact arithmetic separately requires PlayerLevel1/PlayerRoute0 and a fixed attribute/item domain",
+      "consequence": "Removing only Eligible checks cannot make original48/Route4 players supported."
+    },
+    {
+      "source": "C-COST-CATALOG74-82,C-LEGACY-CATALOG35-49",
+      "fact": "Catalog validation preserves exact count, order and definitions",
+      "consequence": "Filtering unlearned42 from the existing full definition list is not a compatible unlock mechanism."
+    }
+  ],
+  "resource_boundary": {
+    "owner": "StoredMobileTumoCasts.Gas/GasRevision",
+    "initial": "NEW10 on fresh owner creation",
+    "cost": "Trusted ConfiguredSkillResourceCost tied to source row and definition; root42 uses gas3",
+    "mutation": "One StageAccept proposal records GasBefore/GasAfter/GasCost and lowers owner Gas with revision increment",
+    "cancel": "StageEnd changes cast status and owner revisions, not gas restoration",
+    "replay": "Same accepted operation returns before new fee mutation",
+    "refill": "Separate explicit NEW supply-to10 receipt, not original native recovery"
+  },
+  "original_learning_boundary": {
+    "teacher_prerequisite": [
+      39,
+      6
+    ],
+    "route": [
+      1,
+      4
+    ],
+    "first_learning_if_level_zero": {
+      "player_level": 48,
+      "experience": 180000,
+      "cash": 90000
+    },
+    "reputation": "1000 is data/dialogue; the Lua GetReputation predicate is commented out; no Lua reputation debit is shown",
+    "not_closed": [
+      "engine callback selecting42",
+      "GetSkillLevel/HaveLearnedSkill live representation",
+      "LearnSkill/LevelUpSkill effect and debit rollback",
+      "other engine reputation requirements"
+    ]
+  },
+  "suggested_work_order": [
+    "Choose a new explicit NEW unlock profile or a separate original-learning player input domain; preserve old finite admission.",
+    "Keep catalog and learned/unlocked availability separate; version the availability contract and validate it on the server.",
+    "Bind same-character/generation authorization before any new debit, while preserving already accepted replay and cast outcomes.",
+    "Reuse the existing single gas/cast transaction and three-impact implementation only for its supported input domain.",
+    "Keep same held target identity, health proof, range and post-write recovery behavior; do not retarget pending hits."
+  ],
+  "not_performed": [
+    "No production code changes",
+    "No Lua, SDK, compiler, Host, Client or game execution",
+    "No Git mutation or deployment",
+    "No new player-flow verification"
+  ]
+}

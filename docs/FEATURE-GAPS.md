@@ -8,6 +8,8 @@
 
 - [42的学习条件与等级效果](feature-gaps/wuying42-player-learning-effect-20261111/README.md)：区分教师39/L6前置、表内FormerSkillID38951、42/188/189/190/191关系及等级曲线；首次48级条件以引擎未学等级返回0为前提，不把声望提示或顺序调用当作已证门槛、原子借记或完整施放。
 
+- [42的真实入口与权威owner](feature-gaps/wuying42-entry-owner-boundary-20261111/README.md)：已有显式移动模式K/1–6、187请求、gas3受理及三击源码；当前1级/Route0有限角色域与原48级/Route4冲突。版本化解锁方案是待实现建议，不重造三击，不靠删约束伪装原学习。
+
 ### FG-GUIDE-1267-LEVEL-20261111：真实1→3入口与同根650
 
 [新增静态对照](feature-gaps/guide1267-real-level-entry-20261111/README.md)：固定54f09真实嵌入表给出1→2扣10、2→3扣20；对应职业1201/1204/1207的70是已有同根XP候选，原1267无1206/1209前置。首次BeginAccept已经写空Genesis，四页ACK不写任务且共享10秒，之后Accept/Visit/Submit形成其余三笔业务交易；分区revision不等于全局root。NEW确定650、原chance0未知、真实玩家升级与Host发奖验收分开。只追加此片段并核最新索引，不替换历史全文。
