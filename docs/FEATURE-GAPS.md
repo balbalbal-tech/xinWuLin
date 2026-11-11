@@ -12,6 +12,12 @@
 
 - [飞弹55的表值与接入边界](feature-gaps/wuying42-missile55-boundary-20261111/README.md)：五个技能表行都关联55；原子弹数、9×9范围值、五槽身份历史不能直接等同NEW三个ordinal、实际AOE或成功伤害账本。原玩家施放可达性与完整飞弹消费仍未验。
 
+- [C8生产者与独立模板预算](feature-gaps/missile-c8-budget-producer-20261111/README.md)：后续已定位实际skill的selector70返回值写入C8，收窄上项冻结报告当时的C8未知边界；template+58是另一预算来源。原列名13B0FD7与表virtual48仍缺闭合证据，不能把调用参数−1或空DamageNumLimit当作实际结果，也不能据此给42填入C8值。
+
+KTab数字列空值默认/转换已有第104–107节证据，沿用现有章节，不新增重复综述；已证virtual50不能替代上述待核virtual48。
+
+发布状态增量（核至[a05a61a0](https://github.com/balbalbal-tech/xinWuLin/commit/a05a61a0f0fe379a72d4e64a51d3fcafd81ba551)）：[观察式v2客户端六源与有限QA](qa/observed-prepared-strike-client-r4-20261111.md)已在main，默认仍关闭；旧专题的“未发布客户端候选”保留为固定截点。纯组件及Main摘录检查不等于完整Client/Godot/Host玩家验收，也不证明原701或原42等价。本轮仅静态复核，无新增运行验收。
+
 ### FG-GUIDE-1267-LEVEL-20261111：真实1→3入口与同根650
 
 [新增静态对照](feature-gaps/guide1267-real-level-entry-20261111/README.md)：固定54f09真实嵌入表给出1→2扣10、2→3扣20；对应职业1201/1204/1207的70是已有同根XP候选，原1267无1206/1209前置。首次BeginAccept已经写空Genesis，四页ACK不写任务且共享10秒，之后Accept/Visit/Submit形成其余三笔业务交易；分区revision不等于全局root。NEW确定650、原chance0未知、真实玩家升级与Host发奖验收分开。只追加此片段并核最新索引，不替换历史全文。
