@@ -38,6 +38,7 @@ public sealed record NewConfiguredPortal(string Key,uint SourceClientMapId,uint 
 public sealed record NewConfiguredPortalStatus(NewConfiguredPortal Portal,bool Available,string Code);
 public sealed record NewConfiguredWorldJoinRequest(int Version,string Profile,string Account,string CharacterName,string CatalogSha256,string AccessToken,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? NpcSourceSha256=null,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? QuestPolicySha256=null,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? CombatMode=null,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? CombatRegistrySha256=null,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? GuideMode=null,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? GuidePolicyId=null,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? ManualLevelMode=null)
 {
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public NewDefault1267Agreement? Default1267 { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? ObservedPreparedStrikeMode { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? WindupFeedbackMode { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? WindupPresentationMode { get; init; }
@@ -58,6 +59,7 @@ public sealed record NewConfiguredWorldJoinRequest(int Version,string Profile,st
 }
 public sealed record NewConfiguredWorldJoinResult(bool Accepted,string Code,string CatalogSha256,NewConfiguredWorldPosition? Position,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? NpcSourceSha256=null,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? QuestPolicySha256=null,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? CombatMode=null,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? CombatRegistrySha256=null,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? GuideMode=null,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? GuidePolicyId=null,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] long? GuideConnectionGeneration=null,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? All31CombatInstanceId=null,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? All31MapSubsetSha256=null,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? ManualLevelMode=null)
 {
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public NewDefault1267RootScope? Default1267 { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? ObservedPreparedStrikeMode { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? OrdinaryPoseMode { get; init; }
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? OrdinaryReactionMode { get; init; }
@@ -85,5 +87,8 @@ public sealed record NewConfiguredWorldJoinResult(bool Accepted,string Code,stri
 }
 public sealed record NewConfiguredWorldMoveRequest(long MapEpoch,long Revision,double TargetX,double TargetZ);
 public sealed record NewConfiguredWorldTravelRequest(long MapEpoch,long Revision,string PortalKey);
-public sealed record NewConfiguredWorldState(NewConfiguredWorldPosition Position);
+public sealed record NewConfiguredWorldState(NewConfiguredWorldPosition Position)
+{
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public NewDefault1267RootScope? Default1267 { get; init; }
+}
 public sealed record NewConfiguredWorldRejected(string Code,long MapEpoch,long Revision,[property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] long? NpcRequestId=null);

@@ -8,26 +8,35 @@ namespace Jianxia2.BusinessHost.ConfiguredWorld;
 // Confirm alone mutates equipment in one Store CAS. Reads never write; no path clear or implicit grant.
 internal sealed class NewTrainingEquipmentSession:IDisposable
 {
+ readonly NewDefault1267WorldSelection? selection;readonly NewDefault1267Agreement? agreement;
+ internal NewDefault1267Agreement? Default1267=>agreement;
+ internal string Mode=>NewTrainingEquipmentProtocol.ModeFor(agreement);
  readonly object gate;readonly NewConfiguredManualLevelWorldSave save;readonly AggregateLease lease;
  readonly Func<NewConfiguredWorldPosition> position;readonly Func<NewOrdinaryPlayerLifeState> life;
  readonly Func<NewConfiguredPopulationSnapshot> roster;readonly Func<bool> active;readonly Func<long> clock;
  readonly NewConfiguredNpcSourceCatalog npcSource;readonly string character;readonly long connection;
  bool closed,busy,faulted;long sequence,lastClock;Pending? pending;
  sealed record Pending(Guid Ticket,NewTrainingEquipmentAction Action,NewTrainingEquipmentOwner Owner,CombatQuestSnapshot Root,uint NpcEntity,long NpcGeneration,long Expires);
- internal NewTrainingEquipmentSession(object hostGate,NewConfiguredManualLevelWorldSave save,Func<NewConfiguredWorldPosition> position,Func<NewOrdinaryPlayerLifeState> life,Func<NewConfiguredPopulationSnapshot> roster,Func<bool> active,NewConfiguredNpcSourceCatalog source,Func<long>? milliseconds=null)
+ internal NewTrainingEquipmentSession(object hostGate,NewConfiguredManualLevelWorldSave save,Func<NewConfiguredWorldPosition> position,Func<NewOrdinaryPlayerLifeState> life,Func<NewConfiguredPopulationSnapshot> roster,Func<bool> active,NewConfiguredNpcSourceCatalog source,Func<long>? milliseconds=null,NewDefault1267WorldSelection? default1267=null)
  {
   gate=hostGate;this.save=save;this.position=position;this.life=life;this.roster=roster;this.active=active;npcSource=source;clock=milliseconds??(()=>Environment.TickCount64);
   lease=save.OwnerLease??throw new InvalidOperationException("training_equipment_actual_owner_required");var s=save.Aggregate.Read();character=s.CharacterId;connection=save.ConnectionGeneration;
-  if(!save.Aggregate.IsTrainingDamageProfile||s.Equipment is null||FreshCombatQuestStore.TrainingDamagePolicySha256!=NewTrainingEquipmentProtocol.DamagePolicySha256||FreshCombatQuestStore.TrainingEquipmentPolicySha256!=NewTrainingEquipmentProtocol.PolicySha256||save.Aggregate.StorageSchemaVersion!=NewTrainingEquipmentProtocol.SchemaVersion||save.Aggregate.StorageProfileId!=NewTrainingEquipmentProtocol.StorageProfile)throw new InvalidOperationException("training_equipment_policy_profile");
+  selection=default1267;
+  if(selection is not null)
+  {
+   if(!selection.Matches(save))throw new InvalidOperationException("training_equipment_default1267_selection");
+   agreement=new(1,NewDefault1267Protocol.Mode,FreshCombatQuestStore.Default1267Schema,FreshCombatQuestStore.Default1267Profile,FreshCombatQuestStore.Default1267Manifest,selection.Identity);
+  }
+  if(!NewTrainingEquipmentProtocol.AgreementShape(agreement)||!save.Aggregate.IsTrainingDamageProfile||s.Equipment is null||FreshCombatQuestStore.TrainingDamagePolicySha256!=NewTrainingEquipmentProtocol.DamagePolicySha256||FreshCombatQuestStore.TrainingEquipmentPolicySha256!=NewTrainingEquipmentProtocol.PolicySha256||save.Aggregate.StorageSchemaVersion!=NewTrainingEquipmentProtocol.SchemaFor(agreement)||save.Aggregate.StorageProfileId!=NewTrainingEquipmentProtocol.ProfileFor(agreement))throw new InvalidOperationException("training_equipment_policy_profile");
  }
  internal bool IsFaulted=>faulted||save.IsFaulted;
- void RequireCurrent(){if(closed||IsFaulted||!active()||!ReferenceEquals(save.OwnerLease,lease)||save.ConnectionGeneration!=connection)throw new InvalidOperationException("owner_retired");}
+ void RequireCurrent(){if(closed||IsFaulted||!active()||!ReferenceEquals(save.OwnerLease,lease)||save.ConnectionGeneration!=connection||selection is not null&&!selection.Matches(save)||save.Aggregate.StorageSchemaVersion!=NewTrainingEquipmentProtocol.SchemaFor(agreement)||save.Aggregate.StorageProfileId!=NewTrainingEquipmentProtocol.ProfileFor(agreement))throw new InvalidOperationException("owner_retired");}
  (CombatQuestSnapshot Root,NewConfiguredWorldPosition Position,NewOrdinaryPlayerLifeState Life,NewTrainingEquipmentSnapshot View) Capture()
  {
   RequireCurrent();var root=save.Aggregate.Read();var p=position();var l=life();var e=root.Equipment??throw new InvalidOperationException("missing_partition");
   if(root.CharacterId!=character||root.ConnectionGeneration!=connection||root.Position.MapId!=p.ClientMapId||root.Position.MapEpoch!=p.MapEpoch||root.Position.Revision>p.Revision||l.Scope.CharacterId!=character||l.Scope.ConnectionGeneration!=connection||l.Scope.MapId!=p.ClientMapId||l.Scope.MapEpoch!=p.MapEpoch||l.WorldRevision!=p.Revision||l.StoreRevision!=root.StoreRevision||l.AggregateSha256!=root.AggregateSha256)throw new InvalidOperationException("actual_owner_scope");
-  var view=new NewTrainingEquipmentSnapshot(new(character,connection,p.ClientMapId,p.MapEpoch,p.Revision,l.LifeSequence),NewTrainingEquipmentProtocol.SchemaVersion,NewTrainingEquipmentProtocol.StorageProfile,FreshCombatQuestStore.TrainingEquipmentPolicySha256,root.StoreRevision,root.AggregateSha256,root.InventorySha256,NewTrainingEquipmentProtocol.RawKey,NewTrainingEquipmentProtocol.DisplayItemType,root.Inventory.GetValueOrDefault(NewTrainingEquipmentProtocol.RawKey),e.ClaimReceipt is not null,e.Equipped,e.ClaimReceipt?.ReceiptSha256??"",e.LastOperationReceipt?.ReceiptSha256??"",FreshCombatQuestStore.TrainingDamagePolicySha256,save.Aggregate.CurrentTrainingBaseDamage,save.Aggregate.CurrentTrainingAttackRange.Minimum,save.Aggregate.CurrentTrainingAttackRange.Maximum);
-  RequireCurrent();if(!ReferenceEquals(save.Aggregate.Read(),root)||position()!=p||life()!=l||!NewTrainingEquipmentProtocol.SnapshotShape(view))throw new InvalidOperationException("snapshot_changed");return(root,p,l,view);
+  var view=new NewTrainingEquipmentSnapshot(new(character,connection,p.ClientMapId,p.MapEpoch,p.Revision,l.LifeSequence),save.Aggregate.StorageSchemaVersion,save.Aggregate.StorageProfileId,FreshCombatQuestStore.TrainingEquipmentPolicySha256,root.StoreRevision,root.AggregateSha256,root.InventorySha256,NewTrainingEquipmentProtocol.RawKey,NewTrainingEquipmentProtocol.DisplayItemType,root.Inventory.GetValueOrDefault(NewTrainingEquipmentProtocol.RawKey),e.ClaimReceipt is not null,e.Equipped,e.ClaimReceipt?.ReceiptSha256??"",e.LastOperationReceipt?.ReceiptSha256??"",FreshCombatQuestStore.TrainingDamagePolicySha256,save.Aggregate.CurrentTrainingBaseDamage,save.Aggregate.CurrentTrainingAttackRange.Minimum,save.Aggregate.CurrentTrainingAttackRange.Maximum){Default1267=agreement};
+  RequireCurrent();if(!ReferenceEquals(save.Aggregate.Read(),root)||position()!=p||life()!=l||!NewTrainingEquipmentProtocol.SnapshotShape(view,agreement))throw new InvalidOperationException("snapshot_changed");return(root,p,l,view);
  }
  long Now(){long n=clock();if(n<0||n<lastClock)throw new InvalidOperationException("clock_regression");lastClock=n;return n;}
  long RequireClaimContact(NewConfiguredWorldPosition p,uint entity,long? expectedGeneration=null)
@@ -44,12 +53,12 @@ internal sealed class NewTrainingEquipmentSession:IDisposable
  {
   if(action==NewTrainingEquipmentAction.Claim?s.Claimed||s.OwnedQuantity!=0:!s.Claimed||s.OwnedQuantity!=1||(action==NewTrainingEquipmentAction.Equip?s.Equipped:!s.Equipped))throw new InvalidOperationException("already_or_not_owned");
  }
- NewTrainingEquipmentReply Reject(long id,string code,NewTrainingEquipmentSnapshot? s=null)=>new(1,NewTrainingEquipmentProtocol.Mode,id,false,"Rejected:"+code,s);
+ NewTrainingEquipmentReply Reject(long id,string code,NewTrainingEquipmentSnapshot? s=null)=>new(1,Mode,id,false,"Rejected:"+code,s){Default1267=agreement};
  internal NewTrainingEquipmentReply Handle(NewTrainingEquipmentRequest r)
  {
   lock(gate)
   {
-   if(!NewTrainingEquipmentProtocol.Shape(r))throw new InvalidDataException("training_equipment_wire_shape");
+   if(!NewTrainingEquipmentProtocol.Shape(r,agreement))throw new InvalidDataException("training_equipment_wire_shape");
    if(busy||closed||IsFaulted)return Reject(r.RequestId,"closed_or_unknown");busy=true;bool publishing=false;
    try
    {
@@ -57,8 +66,8 @@ internal sealed class NewTrainingEquipmentSession:IDisposable
     // Wrong-owner high sequences do not poison the live owner's watermark or ticket.
     if(r.Owner!=c.View.Owner)return Reject(r.RequestId,"owner_scope");
     if(r.RequestId<=sequence)return Reject(r.RequestId,"request_replay",c.View);sequence=r.RequestId;
-    if(r.Operation==NewTrainingEquipmentOperation.Read)return new(1,NewTrainingEquipmentProtocol.Mode,r.RequestId,true,"state",c.View);
-    if(r.Operation==NewTrainingEquipmentOperation.Cancel){pending=null;return new(1,NewTrainingEquipmentProtocol.Mode,r.RequestId,true,"cancelled",c.View);}
+    if(r.Operation==NewTrainingEquipmentOperation.Read)return new(1,Mode,r.RequestId,true,"state",c.View){Default1267=agreement};
+    if(r.Operation==NewTrainingEquipmentOperation.Cancel){pending=null;return new(1,Mode,r.RequestId,true,"cancelled",c.View){Default1267=agreement};}
     if(c.Life.Hp<=0){pending=null;return Reject(r.RequestId,"player_dead",c.View);}
     if(r.ExpectedStoreRevision!=c.Root.StoreRevision||r.ExpectedAggregateSha!=c.Root.AggregateSha256){pending=null;return Reject(r.RequestId,"root_or_pose_stale",c.View);}
     RequireAction(r.Action,c.View);
@@ -76,7 +85,7 @@ internal sealed class NewTrainingEquipmentSession:IDisposable
      }
      long expires=checked(Now()+NewTrainingEquipmentProtocol.CapabilityLifetimeMilliseconds);var ticket=Guid.NewGuid();pending=new(ticket,r.Action,r.Owner,c.Root,r.NpcEntity,generation,expires);
      if(Capture().View!=c.View){pending=null;return Reject(r.RequestId,"prepare_changed");}
-     return new(1,NewTrainingEquipmentProtocol.Mode,r.RequestId,true,"prepared",c.View,new(ticket,r.Action,NewTrainingEquipmentProtocol.CapabilityLifetimeMilliseconds,NewTrainingEquipmentProtocol.Notice));
+     return new(1,Mode,r.RequestId,true,"prepared",c.View,new(ticket,r.Action,NewTrainingEquipmentProtocol.CapabilityLifetimeMilliseconds,NewTrainingEquipmentProtocol.Notice)){Default1267=agreement};
     }
     if(c.Root.Position!=NewConfiguredQuest1201Save.Stored(c.Position)){pending=null;return Reject(r.RequestId,"pose_stale",c.View);}
     var cap=pending;pending=null;
@@ -87,7 +96,7 @@ internal sealed class NewTrainingEquipmentSession:IDisposable
     var after=r.Action switch{NewTrainingEquipmentAction.Claim=>save.Aggregate.ClaimTrainingWeapon(lease,c.Root,operation),NewTrainingEquipmentAction.Equip=>save.Aggregate.EquipTrainingWeapon(lease,c.Root,operation),NewTrainingEquipmentAction.Unequip=>save.Aggregate.UnequipTrainingWeapon(lease,c.Root,operation),_=>throw new InvalidOperationException("action")};
     var committed=Capture();var receipt=after.Equipment?.LastOperationReceipt;
     if(!ReferenceEquals(after,committed.Root)||committed.View.Owner!=c.View.Owner||after.StoreRevision!=checked(c.Root.StoreRevision+1)||after.AggregateSha256==c.Root.AggregateSha256||receipt?.OperationId!=operation||receipt.BeforeAggregateSha256!=c.Root.AggregateSha256||receipt.Kind!=r.Action.ToString()||receipt.StoreRevision!=after.StoreRevision)throw new InvalidOperationException("commit_uncertain");
-    publishing=false;return new(1,NewTrainingEquipmentProtocol.Mode,r.RequestId,true,"committed",committed.View);
+    publishing=false;return new(1,Mode,r.RequestId,true,"committed",committed.View){Default1267=agreement};
    }
    catch(QuestStoreConflictException){pending=null;if(publishing&&save.IsFaulted){faulted=true;return Reject(r.RequestId,"outcome_unknown");}return Reject(r.RequestId,"root_conflict");}
    catch(InvalidOperationException){pending=null;if(publishing){faulted=true;return Reject(r.RequestId,"outcome_unknown");}return Reject(r.RequestId,"not_ready_or_ineligible");}
