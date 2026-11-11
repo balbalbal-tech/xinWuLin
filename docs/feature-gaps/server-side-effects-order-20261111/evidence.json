@@ -1,0 +1,912 @@
+{
+  "scope": "Static GS command/cost/queue/notification order increment; no production implementation or runtime validation.",
+  "baseline": "1a1a5d288a5a1f890e02173223e33e868efef794",
+  "original_gs": {
+    "repository": "balbalbal-tech/gs",
+    "ref": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "path": "SO2GameSvrD",
+    "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "provenance": "Existing fixed-commit archives only. Nine displayed-byte functions compared with archived pins; immediate function matched archived text hash, not fresh ELF bytes. No original binary retrieved, unpacked or executed."
+  },
+  "records": [
+    {
+      "id": "N-IMMEDIATE",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/gs-static-recovery/evidence/network-selected.asm",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/gs-static-recovery/evidence/network-selected.asm",
+      "git_blob_reported": "e2f7d880da0557bd351d7cd7a91315c77212ebab",
+      "full_source_retrieved": false,
+      "source_level": "existing-static-gs-archive",
+      "excerpts": [
+        {
+          "start_line": 3905,
+          "end_line": 3957,
+          "text": "; EH range 0x5ab1b0..0x5aca52, symbol unnamed\n  5ab1b0:\tpush   rbp\n  5ab1b1:\tmov    rbp,rsp\n  5ab1b4:\tpush   r13\n  5ab1b6:\tpush   r12\n  5ab1b8:\tpush   rbx\n  5ab1b9:\tsub    rsp,0x1a8\n  5ab1c0:\tmov    QWORD PTR [rbp-0x188],rdi\n  5ab1c7:\tmov    DWORD PTR [rbp-0x18c],esi\n  5ab1cd:\tmov    QWORD PTR [rbp-0x198],rdx\n  5ab1d4:\tmov    QWORD PTR [rbp-0x1a0],rcx\n  5ab1db:\tmov    QWORD PTR [rbp-0x1a8],r8\n  5ab1e2:\tmov    DWORD PTR [rbp-0x1ac],r9d\n  5ab1e9:\tmov    rax,QWORD PTR [rbp-0x188]\n  5ab1f0:\tmov    eax,DWORD PTR [rax+0x1448]\n  5ab1f6:\tand    eax,0x4000000\n  5ab1fb:\ttest   eax,eax\n  5ab1fd:\tje     0x5ab209\n  5ab1ff:\tmov    eax,0x0\n  5ab204:\tjmp    0x5aca44\n  5ab209:\tmov    rax,QWORD PTR [rbp-0x188]\n  5ab210:\tmov    esi,0x14\n  5ab215:\tmov    rdi,rax\n  5ab218:\tcall   0x4d4906\n  5ab21d:\ttest   eax,eax\n  5ab21f:\tsetne  al\n  5ab222:\ttest   al,al\n  5ab224:\tje     0x5ab230\n  5ab226:\tmov    eax,0x0\n  5ab22b:\tjmp    0x5aca44\n  5ab230:\tmov    rax,QWORD PTR [rbp-0x188]\n  5ab237:\tmov    eax,DWORD PTR [rax+0x140]\n  5ab23d:\tcmp    eax,0x5\n  5ab240:\tje     0x5ab254\n  5ab242:\tmov    rax,QWORD PTR [rbp-0x188]\n  5ab249:\tmov    eax,DWORD PTR [rax+0x140]\n  5ab24f:\tcmp    eax,0x6\n  5ab252:\tjne    0x5ab270\n  5ab254:\tcmp    DWORD PTR [rbp-0x18c],0xd\n  5ab25b:\tjne    0x5ab266\n  5ab25d:\tcmp    DWORD PTR [rbp-0x1ac],0x0\n  5ab264:\tjne    0x5ab270\n  5ab266:\tmov    eax,0x0\n  5ab26b:\tjmp    0x5aca44\n  5ab270:\tmov    rax,QWORD PTR [rip+0x18e2cf1]        # 0x1e8df68 ; reloc g_SubWorldSet @ 0x210e300\n  5ab277:\tmov    rdi,rax\n  5ab27a:\tcall   0x4d4a8a\n  5ab27f:\tmov    edx,eax\n  5ab281:\tmov    rax,QWORD PTR [rbp-0x188]\n  5ab288:\tmov    DWORD PTR [rax+0x18e4],edx\n  5ab28e:\tmov    rax,QWORD PTR [rbp-0x188]\n  5ab295:\tmov    rdi,rax\n  5ab298:\tcall   0x5cdf62",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/gs-static-recovery/evidence/network-selected.asm#L3905-L3957",
+          "text_sha256": "efe24337ffea8305ab448f68354d2fed0c06c4781c5b3138f8f04183052276b6"
+        },
+        {
+          "start_line": 3976,
+          "end_line": 3993,
+          "text": "  5ab2f0:\tmov    DWORD PTR [rbp-0xe8],0x0\n  5ab2fa:\tmov    rax,QWORD PTR [rbp-0x198]\n  5ab301:\tmov    DWORD PTR [rbp-0xe4],eax\n  5ab307:\tmov    rax,QWORD PTR [rbp-0x1a0]\n  5ab30e:\tmov    DWORD PTR [rbp-0xe0],eax\n  5ab314:\tmov    rax,QWORD PTR [rbp-0x1a8]\n  5ab31b:\tmov    DWORD PTR [rbp-0xdc],eax\n  5ab321:\tmov    eax,DWORD PTR [rbp-0x18c]\n  5ab327:\tcmp    eax,0x14\n  5ab32a:\tja     0x5ac9ee\n  5ab330:\tmov    eax,eax\n  5ab332:\tlea    rdx,[rax*4+0x0]\n  5ab33a:\tlea    rax,[rip+0xddc2cb]        # 0x138760c\n  5ab341:\tmov    eax,DWORD PTR [rdx+rax*1]\n  5ab344:\tmovsxd rdx,eax\n  5ab347:\tlea    rax,[rip+0xddc2be]        # 0x138760c\n  5ab34e:\tlea    rax,[rdx+rax*1]\n  5ab352:\tjmp    rax",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/gs-static-recovery/evidence/network-selected.asm#L3976-L3993",
+          "text_sha256": "229e151015dcb63850d664bb055af26e0f00146f805e7e78592765a8d2c4fc56"
+        },
+        {
+          "start_line": 4316,
+          "end_line": 4352,
+          "text": "  5ab91a:\tmov    rax,QWORD PTR [rbp-0x188]\n  5ab921:\tmov    eax,DWORD PTR [rax+0x140]\n  5ab927:\tcmp    eax,0x7\n  5ab92a:\tje     0x5ab93e\n  5ab92c:\tmov    rax,QWORD PTR [rbp-0x188]\n  5ab933:\tmov    eax,DWORD PTR [rax+0x140]\n  5ab939:\tcmp    eax,0x8\n  5ab93c:\tjne    0x5ab955\n  5ab93e:\tmov    rax,QWORD PTR [rbp-0x188]\n  5ab945:\tmovzx  eax,WORD PTR [rax+0x1388]\n  5ab94c:\tcwde\n  5ab94d:\tcmp    eax,DWORD PTR [rbp-0xe4]\n  5ab953:\tje     0x5ab95f\n  5ab955:\tmov    eax,0x0\n  5ab95a:\tjmp    0x5aca44\n  5ab95f:\tmov    rax,QWORD PTR [rbp-0x188]\n  5ab966:\tmov    rdi,rax\n  5ab969:\tcall   0x5d74f8\n  5ab96e:\tmov    QWORD PTR [rbp-0xd8],rax\n  5ab975:\tcmp    QWORD PTR [rbp-0xd8],0x0\n  5ab97d:\tjne    0x5ab989\n  5ab97f:\tmov    eax,0x0\n  5ab984:\tjmp    0x5aca44\n  5ab989:\tmov    rax,QWORD PTR [rbp-0x188]\n  5ab990:\tmovzx  eax,BYTE PTR [rax+0x138a]\n  5ab997:\tmovsx  edx,al\n  5ab99a:\tmov    rax,QWORD PTR [rbp-0x188]\n  5ab9a1:\tmovzx  eax,WORD PTR [rax+0x1388]\n  5ab9a8:\tcwde\n  5ab9a9:\tmov    rcx,QWORD PTR [rbp-0x188]\n  5ab9b0:\tlea    rbx,[rcx+0x14d8]\n  5ab9b7:\tmov    r9d,0x0\n  5ab9bd:\tmov    r8d,0x0\n  5ab9c3:\tmov    ecx,0x0\n  5ab9c8:\tmov    esi,eax\n  5ab9ca:\tmov    rdi,rbx\n  5ab9cd:\tcall   0x6b421e",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/gs-static-recovery/evidence/network-selected.asm#L4316-L4352",
+          "text_sha256": "f0e4348aaca3fc1a80b127b92633b12aec7619d655474f79a6dc8de0ad7b060d"
+        },
+        {
+          "start_line": 4353,
+          "end_line": 4376,
+          "text": "  5ab9d2:\tmov    rax,QWORD PTR [rbp-0xd8]\n  5ab9d9:\tmov    rax,QWORD PTR [rax]\n  5ab9dc:\tadd    rax,0x10\n  5ab9e0:\tmov    rax,QWORD PTR [rax]\n  5ab9e3:\tmov    rdx,QWORD PTR [rbp-0xd8]\n  5ab9ea:\tmov    esi,0x4\n  5ab9ef:\tmov    rdi,rdx\n  5ab9f2:\tcall   rax\n  5ab9f4:\tmov    DWORD PTR [rbp-0xcc],eax\n  5ab9fa:\tcmp    DWORD PTR [rbp-0xcc],0xd\n  5aba01:\tjne    0x5aba41\n  5aba03:\tmov    rax,QWORD PTR [rbp-0x188]\n  5aba0a:\tadd    rax,0x1c0\n  5aba10:\tmov    esi,0xc2\n  5aba15:\tmov    rdi,rax\n  5aba18:\tcall   0x4d483a\n  5aba1d:\tmov    edx,eax\n  5aba1f:\tand    edx,0xfffffffe\n  5aba22:\tmov    rax,QWORD PTR [rbp-0x188]\n  5aba29:\tadd    rax,0x1c0\n  5aba2f:\tmov    ecx,0x0\n  5aba34:\tmov    esi,0xc2\n  5aba39:\tmov    rdi,rax\n  5aba3c:\tcall   0x60abe0",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/gs-static-recovery/evidence/network-selected.asm#L4353-L4376",
+          "text_sha256": "078283656cf7045525292844e67e8cc9f07928f72f62c007caea6ee45d5b6130"
+        },
+        {
+          "start_line": 4377,
+          "end_line": 4477,
+          "text": "  5aba41:\tmov    rax,QWORD PTR [rbp-0x188]\n  5aba48:\tmovzx  eax,BYTE PTR [rax+0x138a]\n  5aba4f:\tmovsx  eax,al\n  5aba52:\tmov    DWORD PTR [rbp-0xc8],eax\n  5aba58:\tmov    rax,QWORD PTR [rbp-0x188]\n  5aba5f:\tmovzx  eax,WORD PTR [rax+0x1388]\n  5aba66:\tcwde\n  5aba67:\tmov    DWORD PTR [rbp-0xc4],eax\n  5aba6d:\tmov    rax,QWORD PTR [rbp-0x188]\n  5aba74:\tmovzx  eax,BYTE PTR [rax+0x13a0]\n  5aba7b:\tcmp    al,0x1\n  5aba7d:\tjne    0x5abaa9\n  5aba7f:\tmov    rax,QWORD PTR [rbp-0xd8]\n  5aba86:\tmov    rax,QWORD PTR [rax]\n  5aba89:\tadd    rax,0x10\n  5aba8d:\tmov    rax,QWORD PTR [rax]\n  5aba90:\tmov    rdx,QWORD PTR [rbp-0xd8]\n  5aba97:\tmov    esi,0x16\n  5aba9c:\tmov    rdi,rdx\n  5aba9f:\tcall   rax\n  5abaa1:\tmov    DWORD PTR [rbp-0xc4],eax\n  5abaa7:\tjmp    0x5abae3\n  5abaa9:\tmov    rax,QWORD PTR [rbp-0x188]\n  5abab0:\tmovzx  eax,BYTE PTR [rax+0x13a0]\n  5abab7:\tcmp    al,0x2\n  5abab9:\tjne    0x5abae3\n  5ababb:\tmov    rax,QWORD PTR [rbp-0xd8]\n  5abac2:\tmov    rax,QWORD PTR [rax]\n  5abac5:\tadd    rax,0x10\n  5abac9:\tmov    rax,QWORD PTR [rax]\n  5abacc:\tmov    rdx,QWORD PTR [rbp-0xd8]\n  5abad3:\tmov    esi,0x17\n  5abad8:\tmov    rdi,rdx\n  5abadb:\tcall   rax\n  5abadd:\tmov    DWORD PTR [rbp-0xc4],eax\n  5abae3:\tmov    rax,QWORD PTR [rbp-0x188]\n  5abaea:\tmov    WORD PTR [rax+0x1388],0x0\n  5abaf3:\tmov    rax,QWORD PTR [rbp-0x188]\n  5abafa:\tmov    BYTE PTR [rax+0x138a],0x0\n  5abb01:\tmov    rax,QWORD PTR [rbp-0x188]\n  5abb08:\tmov    WORD PTR [rax+0x18b8],0x0\n  5abb11:\tmov    rax,QWORD PTR [rbp-0x188]\n  5abb18:\tmov    WORD PTR [rax+0x18b6],0x0\n  5abb21:\tmov    rax,QWORD PTR [rbp-0x188]\n  5abb28:\tmov    edx,0x0\n  5abb2d:\tmov    esi,0x1000\n  5abb32:\tmov    rdi,rax\n  5abb35:\tcall   0x5a9398\n  5abb3a:\tmov    rax,QWORD PTR [rbp-0x188]\n  5abb41:\tmov    edx,0x1\n  5abb46:\tmov    esi,0x400\n  5abb4b:\tmov    rdi,rax\n  5abb4e:\tcall   0x5a9398\n  5abb53:\tmov    rax,QWORD PTR [rbp-0x188]\n  5abb5a:\tmov    rdi,rax\n  5abb5d:\tcall   0x5b6276\n  5abb62:\tcmp    QWORD PTR [rbp-0xf0],0x0\n  5abb6a:\tjne    0x5abb7d\n  5abb6c:\tmov    rax,QWORD PTR [rbp-0x188]\n  5abb73:\tmov    rdi,rax\n  5abb76:\tcall   0x5ce6fc\n  5abb7b:\tjmp    0x5abb84\n  5abb7d:\tmov    rax,QWORD PTR [rbp-0xf0]\n  5abb84:\tmov    QWORD PTR [rbp-0xc0],rax\n  5abb8b:\tcmp    QWORD PTR [rbp-0xc0],0x0\n  5abb93:\tje     0x5abc4f\n  5abb99:\tmov    QWORD PTR [rbp-0xb8],0x0\n  5abba4:\tmov    rax,QWORD PTR [rbp-0x188]\n  5abbab:\tmov    eax,DWORD PTR [rax+0x1240]\n  5abbb1:\ttest   eax,eax\n  5abbb3:\tjle    0x5abbe1\n  5abbb5:\tmov    rax,QWORD PTR [rbp-0x188]\n  5abbbc:\tmov    edx,DWORD PTR [rax+0x1240]\n  5abbc2:\tmov    rax,QWORD PTR [rip+0x18e28ff]        # 0x1e8e4c8 ; reloc g_GlobalVariable @ 0x1f67ea0\n  5abbc9:\tmov    rax,QWORD PTR [rax+0x12a9e8]\n  5abbd0:\tmov    esi,edx\n  5abbd2:\tmov    rdi,rax\n  5abbd5:\tcall   0x4bb42e\n  5abbda:\tmov    QWORD PTR [rbp-0xb8],rax\n  5abbe1:\tmov    rsi,QWORD PTR [rbp-0xb8]\n  5abbe8:\tmov    rcx,QWORD PTR [rbp-0x188]\n  5abbef:\tmov    edx,DWORD PTR [rbp-0xc8]\n  5abbf5:\tmov    ebx,DWORD PTR [rbp-0xc4]\n  5abbfb:\tmov    rax,QWORD PTR [rbp-0xc0]\n  5abc02:\tmov    DWORD PTR [rsp+0x8],0x2\n  5abc0a:\tmov    DWORD PTR [rsp],0x5\n  5abc11:\tmov    r9d,0x4\n  5abc17:\tmov    r8,rsi\n  5abc1a:\tmov    esi,ebx\n  5abc1c:\tmov    rdi,rax\n  5abc1f:\tcall   0x4e03b2\n  5abc24:\tmov    rdx,QWORD PTR [rbp-0xb8]\n  5abc2b:\tmov    rbx,QWORD PTR [rbp-0x188]\n  5abc32:\tmov    rax,QWORD PTR [rbp-0xc0]\n  5abc39:\tmov    r8d,0xc\n  5abc3f:\tmov    ecx,0x0\n  5abc44:\tmov    rsi,rbx\n  5abc47:\tmov    rdi,rax\n  5abc4a:\tcall   0x4e0456\n  5abc4f:\tmov    DWORD PTR [rbp-0xe8],0x1\n  5abc59:\tjmp    0x5ac9ee",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/gs-static-recovery/evidence/network-selected.asm#L4377-L4477",
+          "text_sha256": "a647b8c5ab4e42ed5548a71bda3e329434b030e1301f394341b2840510bba33f"
+        },
+        {
+          "start_line": 4778,
+          "end_line": 4860,
+          "text": "  5ac29e:\tmov    DWORD PTR [rbp-0xe8],0x0\n  5ac2a8:\tmov    eax,DWORD PTR [rbp-0xe4]\n  5ac2ae:\tmov    DWORD PTR [rbp-0x88],eax\n  5ac2b4:\tmov    eax,DWORD PTR [rbp-0xe0]\n  5ac2ba:\tmov    DWORD PTR [rbp-0x84],eax\n  5ac2c0:\tmov    eax,DWORD PTR [rbp-0x88]\n  5ac2c6:\tmov    esi,eax\n  5ac2c8:\tmov    rax,QWORD PTR [rip+0x18e1651]        # 0x1e8d920 ; reloc g_SkillManager @ 0x274d3e0\n  5ac2cf:\tmov    rdi,rax\n  5ac2d2:\tcall   0x5d7250\n  5ac2d7:\tcmp    eax,0x19\n  5ac2da:\tjne    0x5ac339\n  5ac2dc:\tmov    rax,QWORD PTR [rbp-0x188]\n  5ac2e3:\tlea    rdx,[rax+0x14d8]\n  5ac2ea:\tmov    eax,DWORD PTR [rbp-0x88]\n  5ac2f0:\tmov    esi,eax\n  5ac2f2:\tmov    rdi,rdx\n  5ac2f5:\tcall   0x56d5ee\n  5ac2fa:\ttest   eax,eax\n  5ac2fc:\tje     0x5ac339\n  5ac2fe:\tcmp    DWORD PTR [rbp-0x84],0x0\n  5ac305:\tjle    0x5ac339\n  5ac307:\tmov    rax,QWORD PTR [rbp-0x188]\n  5ac30e:\tlea    rcx,[rax+0x14d8]\n  5ac315:\tmov    eax,DWORD PTR [rbp-0x88]\n  5ac31b:\tmov    edx,0x1\n  5ac320:\tmov    esi,eax\n  5ac322:\tmov    rdi,rcx\n  5ac325:\tcall   0x4f24e6\n  5ac32a:\tcmp    eax,DWORD PTR [rbp-0x84]\n  5ac330:\tjl     0x5ac339\n  5ac332:\tmov    eax,0x1\n  5ac337:\tjmp    0x5ac33e\n  5ac339:\tmov    eax,0x0\n  5ac33e:\ttest   al,al\n  5ac340:\tje     0x5ac9cc\n  5ac346:\tmov    edx,DWORD PTR [rbp-0x84]\n  5ac34c:\tmov    eax,DWORD PTR [rbp-0x88]\n  5ac352:\tmov    r8d,0xffffffff\n  5ac358:\tmov    ecx,0x0\n  5ac35d:\tmov    esi,eax\n  5ac35f:\tmov    rax,QWORD PTR [rip+0x18e15ba]        # 0x1e8d920 ; reloc g_SkillManager @ 0x274d3e0\n  5ac366:\tmov    rdi,rax\n  5ac369:\tcall   0x6c0140\n  5ac36e:\tmov    QWORD PTR [rbp-0x80],rax\n  5ac372:\tcmp    QWORD PTR [rbp-0x80],0x0\n  5ac377:\tje     0x5ac9cf\n  5ac37d:\tmov    rax,QWORD PTR [rbp-0x188]\n  5ac384:\tmov    ebx,DWORD PTR [rax+0xc]\n  5ac387:\tmov    edx,DWORD PTR [rbp-0x84]\n  5ac38d:\tmov    rax,QWORD PTR [rbp-0x80]\n  5ac391:\tmov    r8d,0x0\n  5ac397:\tmov    ecx,0x1\n  5ac39c:\tmov    esi,ebx\n  5ac39e:\tmov    rdi,rax\n  5ac3a1:\tcall   0x69ea1c\n  5ac3a6:\ttest   eax,eax\n  5ac3a8:\tsetne  al\n  5ac3ab:\ttest   al,al\n  5ac3ad:\tje     0x5ac9d2\n  5ac3b3:\tmov    rax,QWORD PTR [rbp-0x188]\n  5ac3ba:\tmov    ebx,DWORD PTR [rax+0xc]\n  5ac3bd:\tmov    edx,DWORD PTR [rbp-0x84]\n  5ac3c3:\tmov    rax,QWORD PTR [rbp-0x80]\n  5ac3c7:\tmov    r8d,0x0\n  5ac3cd:\tmov    ecx,0x0\n  5ac3d2:\tmov    esi,ebx\n  5ac3d4:\tmov    rdi,rax\n  5ac3d7:\tcall   0x69ea1c\n  5ac3dc:\tmov    rax,QWORD PTR [rbp-0x188]\n  5ac3e3:\tmov    eax,DWORD PTR [rax+0x8]\n  5ac3e6:\tmov    ecx,eax\n  5ac3e8:\tmov    rax,QWORD PTR [rbp-0x188]\n  5ac3ef:\tmov    ebx,DWORD PTR [rax+0xc]\n  5ac3f2:\tmov    edx,DWORD PTR [rbp-0x84]\n  5ac3f8:\tmov    rax,QWORD PTR [rbp-0x80]\n  5ac3fc:\tmov    r9d,0x0\n  5ac402:\tmov    r8d,ecx\n  5ac405:\tmov    ecx,0xffffffff\n  5ac40a:\tmov    esi,ebx\n  5ac40c:\tmov    rdi,rax\n  5ac40f:\tcall   0x6a2804\n  5ac414:\tjmp    0x5ac9ee",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/gs-static-recovery/evidence/network-selected.asm#L4778-L4860",
+          "text_sha256": "4282be81d88e7c0c88ecdf6b51e70337d8e2c3c5f16b1c72af80b90267da24cf"
+        },
+        {
+          "start_line": 5232,
+          "end_line": 5254,
+          "text": "  5ac9ee:\tcmp    DWORD PTR [rbp-0xe8],0x0\n  5ac9f5:\tje     0x5aca3e\n  5ac9f7:\tmov    eax,DWORD PTR [rbp-0x18c]\n  5ac9fd:\tmovzx  edx,al\n  5aca00:\tmov    rax,QWORD PTR [rbp-0x188]\n  5aca07:\tmov    edi,DWORD PTR [rbp-0xdc]\n  5aca0d:\tmov    esi,DWORD PTR [rbp-0xe0]\n  5aca13:\tmov    ecx,DWORD PTR [rbp-0xe4]\n  5aca19:\tmov    ebx,DWORD PTR [rbp-0x1ac]\n  5aca1f:\tmov    DWORD PTR [rsp],ebx\n  5aca22:\tmov    r9d,edi\n  5aca25:\tmov    r8d,esi\n  5aca28:\tmov    rsi,rax\n  5aca2b:\tmov    rax,QWORD PTR [rip+0x18dffb6]        # 0x1e8c9e8 ; reloc g_GlobalFunction @ 0x210aec0\n  5aca32:\tlea    rdi,[rax+0x2950]\n  5aca39:\tcall   0x6494b0\n  5aca3e:\tmov    eax,DWORD PTR [rbp-0xe8]\n  5aca44:\tadd    rsp,0x1a8\n  5aca4b:\tpop    rbx\n  5aca4c:\tpop    r12\n  5aca4e:\tpop    r13\n  5aca50:\tleave\n  5aca51:\tret",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/gs-static-recovery/evidence/network-selected.asm#L5232-L5254",
+          "text_sha256": "40d6409448c86ebd34d3822956ff7f0d5056b21c3b4e94162d144273ff2ad528"
+        }
+      ],
+      "retrieved_range_identity": {
+        "start_line": 3905,
+        "end_line": 5257,
+        "bytes": 44613,
+        "sha256": "8500cd66605a93ac8271b89b99b33095e4d1f075727906379f84793811b6ce7e",
+        "full_file_blob_not_recomputed": true
+      },
+      "function_text_identity": {
+        "start_line": 3905,
+        "end_line": 5254,
+        "entry": "0x5ab1b0",
+        "end_exclusive": "0x5aca52",
+        "trailing_newline_count": 1,
+        "sha256": "7aa40cf7d3e1ed4b6ce2a24da327af8f120d4fea8c5a2a23faaa4f0683db3186",
+        "matched_existing_assembly_index": true,
+        "machine_code_bytes_present": false
+      }
+    },
+    {
+      "id": "N-INDEX",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/gs-static-recovery/evidence/assembly-index.json",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/gs-static-recovery/evidence/assembly-index.json",
+      "git_blob_reported": "5ca0c921c8db1e7789e27df84839a95250a80378",
+      "full_source_retrieved": true,
+      "source_level": "existing-static-gs-archive",
+      "excerpts": [
+        {
+          "start_line": 615,
+          "end_line": 624,
+          "text": "      {\n        \"archive_entry\": \"gs-architecture-static-20261003/evidence/network-func-5ab1b0.asm\",\n        \"line\": 3905,\n        \"sha256\": \"7aa40cf7d3e1ed4b6ce2a24da327af8f120d4fea8c5a2a23faaa4f0683db3186\"\n      },\n      {\n        \"archive_entry\": \"gs-architecture-static-20261003/evidence/network-func-5aca52.asm\",\n        \"line\": 5258,\n        \"sha256\": \"c25585edb6354bc831d94e0df80e5a0f34b90dca3aac91558f6d87cadeb14be1\"\n      },",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/gs-static-recovery/evidence/assembly-index.json#L615-L624",
+          "text_sha256": "8d9371ab6ca31f4b8a5a757319623f7d0ce59e4416aeef3c9e0b6366d0b965cd"
+        }
+      ],
+      "full_source_identity": {
+        "bytes": 45877,
+        "sha256": "9861dc5f28b59fb79ae03e20ee6701dce726454bfaa85667e076d745f77f0d4c",
+        "git_blob_sha1": "5ca0c921c8db1e7789e27df84839a95250a80378",
+        "git_blob_matches": true
+      }
+    },
+    {
+      "id": "N-VERSION",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/gs-static-recovery/reports/network.md",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/gs-static-recovery/reports/network.md",
+      "git_blob_reported": "7d60a3305819d3ca982c65ba07ce42ec9e9d1832",
+      "full_source_retrieved": true,
+      "source_level": "existing-static-gs-archive",
+      "excerpts": [
+        {
+          "start_line": 9,
+          "end_line": 9,
+          "text": "**This describes the old native GS, not the current Unity client. These opcode numbers, native object offsets and packet sizes are evidence, not a claim of present-client wire compatibility.** The reconstruction is not recovered source code and is not an exhaustive TCP/encryption/wire specification.",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/gs-static-recovery/reports/network.md#L9-L9",
+          "text_sha256": "92a0097bc0b54db1591c754ba7bf84b1e1f47e59c9defaa089304e0e16f1a818"
+        },
+        {
+          "start_line": 184,
+          "end_line": 198,
+          "text": "### Queued actor command: opcode `0x23`, handler `0x663bd4`\n\nGrade A:\n\n- Gets player by index through `0x4d4f3c` using `g_GlobalVariable+0x12a9e0`.\n- Reads player's NPC index at `+0x178`, then obtains NPC through `0x4bb42e` from `g_GlobalVariable+0x12a9e8`.\n- Reads command kind at packet `+5`, rejects kind `0x1a`, reads operands at `+6`, `+0xa`, `+0xe`; kind 3 additionally reads `+0x12` and `+0x16`; kind 2 masks the `+0xe` operand to 16 bits.\n- Calls `0x5aca52` at `0x663cf8`.\n- `0x5aca52` performs state checks and calls admission helper `0x5acce2`; gets a command slot from an NPC-owned object at `NPC+0x144c` through `0x5daa0c`; writes six 32-bit command/operand fields at slot offsets `0..0x14`; performs follow-up bookkeeping, including a time/tick-like value at NPC `+0x18e4`.\n\nCalling this a **queued command path** is strongly supported by slot acquisition and storage (A+B). The exact command enum meanings, queue capacity, scheduling policy and every operand's units are not all recovered.\n\n### Immediate actor command: opcode `0x24`, handler `0x663d08`\n\nAlso resolves player to NPC, reads command byte `+5` and three signed 32-bit values at `+6`, `+0xa`, `+0xe`, but directly invokes `0x5ab1b0` at `0x663dc2`. The original symbol explicitly names it `NpcImmedCommandSync`; the frame is fixed at 18 bytes. The structural distinction from the queued path is proven, while internal command meanings remain separately recoverable.",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/gs-static-recovery/reports/network.md#L184-L198",
+          "text_sha256": "f7caa8a97291eb538ba963ab648c8be40b32c058ba5fdf8124faabfcec601fdc"
+        }
+      ],
+      "full_source_identity": {
+        "bytes": 22602,
+        "sha256": "d5110633fa5ad0385c0543061ae325f77da869cc4b2f48a00cc2a4ed2f2e0b78",
+        "git_blob_sha1": "7d60a3305819d3ca982c65ba07ce42ec9e9d1832",
+        "git_blob_matches": true
+      },
+      "provenance_extracted_from_full_source": {
+        "source_line": 7,
+        "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+        "scope": "Archived report provenance, not a fresh ELF verification."
+      }
+    },
+    {
+      "id": "G-CLEAR",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/reverse/gs-ai/phase2/payload/evidence/5b6276.asm",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/reverse/gs-ai/phase2/payload/evidence/5b6276.asm",
+      "git_blob_reported": "3cd11a468ece51004bd67ce2915d0a19d67538c7",
+      "full_source_retrieved": true,
+      "source_level": "existing-static-gs-archive",
+      "excerpts": [
+        {
+          "start_line": 14,
+          "end_line": 58,
+          "text": "  5b6287:\t48 89 c7             \tmov    rdi,rax\n  5b628a:\te8 5f 3c f0 ff       \tcall   4b9eee\n  5b628f:\t85 c0                \ttest   eax,eax\n  5b6291:\t0f 95 c0             \tsetne  al\n  5b6294:\t84 c0                \ttest   al,al\n  5b6296:\t0f 84 0a 01 00 00    \tje     5b63a6\n  5b629c:\t48 8b 45 c8          \tmov    rax,QWORD PTR [rbp-0x38]\n  5b62a0:\t48 89 c7             \tmov    rdi,rax\n  5b62a3:\te8 ec 98 04 00       \tcall   5ffb94\n  5b62a8:\t48 89 45 d8          \tmov    QWORD PTR [rbp-0x28],rax\n  5b62ac:\t48 8b 45 d8          \tmov    rax,QWORD PTR [rbp-0x28]\n  5b62b0:\t0f b6 80 2c 5b 00 00 \tmovzx  eax,BYTE PTR [rax+0x5b2c]\n  5b62b7:\t3c ff                \tcmp    al,0xff\n  5b62b9:\t74 30                \tje     5b62eb\n  5b62bb:\t48 8b 45 d8          \tmov    rax,QWORD PTR [rbp-0x28]\n  5b62bf:\t0f b6 80 2c 5b 00 00 \tmovzx  eax,BYTE PTR [rax+0x5b2c]\n  5b62c6:\t3c 03                \tcmp    al,0x3\n  5b62c8:\t7f 21                \tjg     5b62eb\n  5b62ca:\t48 8b 45 d8          \tmov    rax,QWORD PTR [rbp-0x28]\n  5b62ce:\t8b 98 24 5b 00 00    \tmov    ebx,DWORD PTR [rax+0x5b24]\n  5b62d4:\t48 8b 45 c8          \tmov    rax,QWORD PTR [rbp-0x38]\n  5b62d8:\t48 89 c7             \tmov    rdi,rax\n  5b62db:\te8 ea 3b f0 ff       \tcall   4b9eca\n  5b62e0:\t39 c3                \tcmp    ebx,eax\n  5b62e2:\t75 07                \tjne    5b62eb\n  5b62e4:\tb8 01 00 00 00       \tmov    eax,0x1\n  5b62e9:\teb 05                \tjmp    5b62f0\n  5b62eb:\tb8 00 00 00 00       \tmov    eax,0x0\n  5b62f0:\t84 c0                \ttest   al,al\n  5b62f2:\t0f 84 ae 00 00 00    \tje     5b63a6\n  5b62f8:\t48 8b 45 d8          \tmov    rax,QWORD PTR [rbp-0x28]\n  5b62fc:\t8b 88 20 5b 00 00    \tmov    ecx,DWORD PTR [rax+0x5b20]\n  5b6302:\t48 8b 45 c8          \tmov    rax,QWORD PTR [rbp-0x38]\n  5b6306:\t8b 50 7c             \tmov    edx,DWORD PTR [rax+0x7c]\n  5b6309:\t48 8b 45 c8          \tmov    rax,QWORD PTR [rbp-0x38]\n  5b630d:\t8b 40 74             \tmov    eax,DWORD PTR [rax+0x74]\n  5b6310:\t89 c6                \tmov    esi,eax\n  5b6312:\t48 8b 05 cf 66 8d 01 \tmov    rax,QWORD PTR [rip+0x18d66cf]        # 1e8c9e8\n  5b6319:\t48 8d b8 20 34 00 00 \tlea    rdi,[rax+0x3420]\n  5b6320:\te8 e5 b0 08 00       \tcall   64140a\n  5b6325:\t89 45 ec             \tmov    DWORD PTR [rbp-0x14],eax\n  5b6328:\t83 7d ec 00          \tcmp    DWORD PTR [rbp-0x14],0x0\n  5b632c:\t7e 78                \tjle    5b63a6\n  5b632e:\t48 8b 05 93 81 8d 01 \tmov    rax,QWORD PTR [rip+0x18d8193]        # 1e8e4c8\n  5b6335:\t48 8b 80 e8 a9 12 00 \tmov    rax,QWORD PTR [rax+0x12a9e8]",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/reverse/gs-ai/phase2/payload/evidence/5b6276.asm#L14-L58",
+          "text_sha256": "3554cb1c97d7a79c55069c8a741f4dc2e723f9ddb26b75ba8dc9c4a0e3cbf6f4"
+        },
+        {
+          "start_line": 59,
+          "end_line": 98,
+          "text": "  5b633c:\t8b 55 ec             \tmov    edx,DWORD PTR [rbp-0x14]\n  5b633f:\t89 d6                \tmov    esi,edx\n  5b6341:\t48 89 c7             \tmov    rdi,rax\n  5b6344:\te8 e5 50 f0 ff       \tcall   4bb42e\n  5b6349:\t48 89 45 e0          \tmov    QWORD PTR [rbp-0x20],rax\n  5b634d:\t48 83 7d e0 00       \tcmp    QWORD PTR [rbp-0x20],0x0\n  5b6352:\t74 40                \tje     5b6394\n  5b6354:\t48 8b 45 e0          \tmov    rax,QWORD PTR [rbp-0x20]\n  5b6358:\tc7 44 24 10 00 00 00 \tmov    DWORD PTR [rsp+0x10],0x0\n  5b635f:\t00 \n  5b6360:\tc7 44 24 08 00 00 00 \tmov    DWORD PTR [rsp+0x8],0x0\n  5b6367:\t00 \n  5b6368:\tc7 04 24 00 00 00 00 \tmov    DWORD PTR [rsp],0x0\n  5b636f:\t41 b9 00 00 00 00    \tmov    r9d,0x0\n  5b6375:\t41 b8 00 00 00 00    \tmov    r8d,0x0\n  5b637b:\tb9 00 00 00 00       \tmov    ecx,0x0\n  5b6380:\tba 00 00 00 00       \tmov    edx,0x0\n  5b6385:\tbe 01 00 00 00       \tmov    esi,0x1\n  5b638a:\t48 89 c7             \tmov    rdi,rax\n  5b638d:\te8 c0 66 ff ff       \tcall   5aca52\n  5b6392:\teb 12                \tjmp    5b63a6\n  5b6394:\t48 8b 45 d8          \tmov    rax,QWORD PTR [rbp-0x28]\n  5b6398:\t48 05 20 5b 00 00    \tadd    rax,0x5b20\n  5b639e:\t48 89 c7             \tmov    rdi,rax\n  5b63a1:\te8 0e aa f5 ff       \tcall   510db4\n  5b63a6:\t48 8b 45 c8          \tmov    rax,QWORD PTR [rbp-0x38]\n  5b63aa:\tc7 80 b0 18 00 00 00 \tmov    DWORD PTR [rax+0x18b0],0x0\n  5b63b1:\t00 00 00 \n  5b63b4:\t48 8b 45 c8          \tmov    rax,QWORD PTR [rbp-0x38]\n  5b63b8:\tc7 80 c4 18 00 00 00 \tmov    DWORD PTR [rax+0x18c4],0x0\n  5b63bf:\t00 00 00 \n  5b63c2:\t48 8b 45 c8          \tmov    rax,QWORD PTR [rbp-0x38]\n  5b63c6:\tbe 00 00 00 00       \tmov    esi,0x0\n  5b63cb:\t48 89 c7             \tmov    rdi,rax\n  5b63ce:\te8 f3 4a ff ff       \tcall   5aaec6\n  5b63d3:\tb8 01 00 00 00       \tmov    eax,0x1\n  5b63d8:\t48 83 c4 58          \tadd    rsp,0x58\n  5b63dc:\t5b                   \tpop    rbx\n  5b63dd:\tc9                   \tleave\n  5b63de:\tc3                   \tret",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/reverse/gs-ai/phase2/payload/evidence/5b6276.asm#L59-L98",
+          "text_sha256": "37a690c3842de7dc298aa023e1635e4aa96f487c1407a592064acf221c447a6e"
+        }
+      ],
+      "full_source_identity": {
+        "bytes": 4867,
+        "sha256": "c9d06dd7507cecc3cd0c701724956a460cbc6eab00ca87efa5c1778de1a24f5d",
+        "git_blob_sha1": "3cd11a468ece51004bd67ce2915d0a19d67538c7",
+        "git_blob_matches": true
+      },
+      "displayed_machine_code_verification": {
+        "entry": "0x5b6276",
+        "end_exclusive": "0x5b63df",
+        "bytes": 361,
+        "sha256": "82febf89b5285c6a47169839a9175b860edd7ff3594910ae53cd1138f408440b",
+        "matched_existing_pin": true,
+        "fresh_elf_verified": false
+      }
+    },
+    {
+      "id": "G-NOTIFY",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/reverse/gs-ai/phase2/payload/evidence/6494b0.asm",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/reverse/gs-ai/phase2/payload/evidence/6494b0.asm",
+      "git_blob_reported": "eb18523c76f85ed4d30ffa1a9add586f3c1d1ec5",
+      "full_source_retrieved": true,
+      "source_level": "existing-static-gs-archive",
+      "excerpts": [
+        {
+          "start_line": 14,
+          "end_line": 80,
+          "text": "  6494c1:\t89 d0                \tmov    eax,edx\n  6494c3:\t89 4d b8             \tmov    DWORD PTR [rbp-0x48],ecx\n  6494c6:\t44 89 45 b4          \tmov    DWORD PTR [rbp-0x4c],r8d\n  6494ca:\t44 89 4d b0          \tmov    DWORD PTR [rbp-0x50],r9d\n  6494ce:\t88 45 bc             \tmov    BYTE PTR [rbp-0x44],al\n  6494d1:\t48 8b 45 c0          \tmov    rax,QWORD PTR [rbp-0x40]\n  6494d5:\t48 8b 00             \tmov    rax,QWORD PTR [rax]\n  6494d8:\t48 83 c0 10          \tadd    rax,0x10\n  6494dc:\t48 8b 00             \tmov    rax,QWORD PTR [rax]\n  6494df:\t48 8b 55 c0          \tmov    rdx,QWORD PTR [rbp-0x40]\n  6494e3:\t48 89 d7             \tmov    rdi,rdx\n  6494e6:\tff d0                \tcall   rax\n  6494e8:\t85 c0                \ttest   eax,eax\n  6494ea:\t0f 95 c0             \tsetne  al\n  6494ed:\t84 c0                \ttest   al,al\n  6494ef:\t74 0a                \tje     6494fb\n  6494f1:\t48 8b 45 c0          \tmov    rax,QWORD PTR [rbp-0x40]\n  6494f5:\t48 89 45 e8          \tmov    QWORD PTR [rbp-0x18],rax\n  6494f9:\teb 46                \tjmp    649541\n  6494fb:\t48 8b 45 c0          \tmov    rax,QWORD PTR [rbp-0x40]\n  6494ff:\t48 8b 00             \tmov    rax,QWORD PTR [rax]\n  649502:\t48 83 c0 08          \tadd    rax,0x8\n  649506:\t48 8b 00             \tmov    rax,QWORD PTR [rax]\n  649509:\t48 8b 55 c0          \tmov    rdx,QWORD PTR [rbp-0x40]\n  64950d:\t48 89 d7             \tmov    rdi,rdx\n  649510:\tff d0                \tcall   rax\n  649512:\t85 c0                \ttest   eax,eax\n  649514:\t0f 95 c0             \tsetne  al\n  649517:\t84 c0                \ttest   al,al\n  649519:\t74 7c                \tje     649597\n  64951b:\t48 8b 45 c0          \tmov    rax,QWORD PTR [rbp-0x40]\n  64951f:\t8b 90 78 01 00 00    \tmov    edx,DWORD PTR [rax+0x178]\n  649525:\t48 8b 05 9c 4f 84 01 \tmov    rax,QWORD PTR [rip+0x1844f9c]        # 1e8e4c8\n  64952c:\t48 8b 80 e8 a9 12 00 \tmov    rax,QWORD PTR [rax+0x12a9e8]\n  649533:\t89 d6                \tmov    esi,edx\n  649535:\t48 89 c7             \tmov    rdi,rax\n  649538:\te8 f1 1e e7 ff       \tcall   4bb42e\n  64953d:\t48 89 45 e8          \tmov    QWORD PTR [rbp-0x18],rax\n  649541:\tc6 45 d0 27          \tmov    BYTE PTR [rbp-0x30],0x27\n  649545:\t48 8b 45 e8          \tmov    rax,QWORD PTR [rbp-0x18]\n  649549:\t48 89 c7             \tmov    rdi,rax\n  64954c:\te8 79 09 e7 ff       \tcall   4b9eca\n  649551:\t89 45 d5             \tmov    DWORD PTR [rbp-0x2b],eax\n  649554:\t8b 45 10             \tmov    eax,DWORD PTR [rbp+0x10]\n  649557:\t88 45 e6             \tmov    BYTE PTR [rbp-0x1a],al\n  64955a:\t0f b6 45 bc          \tmovzx  eax,BYTE PTR [rbp-0x44]\n  64955e:\t88 45 d9             \tmov    BYTE PTR [rbp-0x27],al\n  649561:\t8b 45 b8             \tmov    eax,DWORD PTR [rbp-0x48]\n  649564:\t89 45 da             \tmov    DWORD PTR [rbp-0x26],eax\n  649567:\t8b 45 b4             \tmov    eax,DWORD PTR [rbp-0x4c]\n  64956a:\t89 45 de             \tmov    DWORD PTR [rbp-0x22],eax\n  64956d:\t8b 45 b0             \tmov    eax,DWORD PTR [rbp-0x50]\n  649570:\t89 45 e2             \tmov    DWORD PTR [rbp-0x1e],eax\n  649573:\t48 8b 5d e8          \tmov    rbx,QWORD PTR [rbp-0x18]\n  649577:\t48 8d 55 d0          \tlea    rdx,[rbp-0x30]\n  64957b:\t48 8b 45 c8          \tmov    rax,QWORD PTR [rbp-0x38]\n  64957f:\t41 b8 64 00 00 00    \tmov    r8d,0x64\n  649585:\tb9 17 00 00 00       \tmov    ecx,0x17\n  64958a:\t48 89 de             \tmov    rsi,rbx\n  64958d:\t48 89 c7             \tmov    rdi,rax\n  649590:\te8 b5 ee ff ff       \tcall   64844a\n  649595:\teb 01                \tjmp    649598\n  649597:\t90                   \tnop\n  649598:\t48 83 c4 48          \tadd    rsp,0x48\n  64959c:\t5b                   \tpop    rbx\n  64959d:\tc9                   \tleave\n  64959e:\tc3                   \tret",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/reverse/gs-ai/phase2/payload/evidence/6494b0.asm#L14-L80",
+          "text_sha256": "c6423b902af3068094d2885b1c84308a9ab388b0d3177ad02a66efff3a55c02e"
+        }
+      ],
+      "full_source_identity": {
+        "bytes": 4091,
+        "sha256": "1926ce47df324d9824f76b2aaad816fe60165250d42a46cf88e34aa66f93413c",
+        "git_blob_sha1": "eb18523c76f85ed4d30ffa1a9add586f3c1d1ec5",
+        "git_blob_matches": true
+      },
+      "displayed_machine_code_verification": {
+        "entry": "0x6494b0",
+        "end_exclusive": "0x64959f",
+        "bytes": 239,
+        "sha256": "b1708b0c4df7ecc325cb09440de9e14d3ae5ced2e588f24725d498d6b00d3f3b",
+        "matched_existing_pin": true,
+        "fresh_elf_verified": false
+      }
+    },
+    {
+      "id": "G-ADMIT",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/feature-gaps/npc-update-death-admission-20261108/5aa094.asm",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/npc-update-death-admission-20261108/5aa094.asm",
+      "git_blob_reported": "5d48e32d9fc107d3ac1ca895dfcb9916c0d665db",
+      "full_source_retrieved": true,
+      "source_level": "existing-static-gs-archive",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 19,
+          "text": "  5aa094:\t55                   \tpush   rbp\n  5aa095:\t48 89 e5             \tmov    rbp,rsp\n  5aa098:\t53                   \tpush   rbx\n  5aa099:\t48 81 ec 88 00 00 00 \tsub    rsp,0x88\n  5aa0a0:\t48 89 7d a8          \tmov    QWORD PTR [rbp-0x58],rdi\n  5aa0a4:\t48 8b 45 a8          \tmov    rax,QWORD PTR [rbp-0x58]\n  5aa0a8:\t8b 90 e8 18 00 00    \tmov    edx,DWORD PTR [rax+0x18e8]\n  5aa0ae:\t48 8b 05 13 44 8e 01 \tmov    rax,QWORD PTR [rip+0x18e4413]        # 1e8e4c8\n  5aa0b5:\t8b 40 1c             \tmov    eax,DWORD PTR [rax+0x1c]\n  5aa0b8:\t39 c2                \tcmp    edx,eax\n  5aa0ba:\t0f 84 df 0d 00 00    \tje     5aae9f\n  5aa0c0:\t48 8b 05 01 44 8e 01 \tmov    rax,QWORD PTR [rip+0x18e4401]        # 1e8e4c8\n  5aa0c7:\t8b 50 1c             \tmov    edx,DWORD PTR [rax+0x1c]\n  5aa0ca:\t48 8b 45 a8          \tmov    rax,QWORD PTR [rbp-0x58]\n  5aa0ce:\t89 90 e8 18 00 00    \tmov    DWORD PTR [rax+0x18e8],edx\n  5aa0d4:\t48 8b 45 a8          \tmov    rax,QWORD PTR [rbp-0x58]\n  5aa0d8:\t8b 80 5c 01 00 00    \tmov    eax,DWORD PTR [rax+0x15c]\n  5aa0de:\t83 f8 0b             \tcmp    eax,0xb\n  5aa0e1:\t0f 84 bb 0d 00 00    \tje     5aaea2",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/npc-update-death-admission-20261108/5aa094.asm#L1-L19",
+          "text_sha256": "9868c00174f81d199f900e86562186a25989d2632214727c73d47733c179e95b"
+        },
+        {
+          "start_line": 524,
+          "end_line": 619,
+          "text": "  5aa95b:\t8b 80 b0 18 00 00    \tmov    eax,DWORD PTR [rax+0x18b0]\n  5aa961:\t8d 50 01             \tlea    edx,[rax+0x1]\n  5aa964:\t48 8b 45 a8          \tmov    rax,QWORD PTR [rbp-0x58]\n  5aa968:\t89 90 b0 18 00 00    \tmov    DWORD PTR [rax+0x18b0],edx\n  5aa96e:\t48 8b 45 a8          \tmov    rax,QWORD PTR [rbp-0x58]\n  5aa972:\t48 05 c0 01 00 00    \tadd    rax,0x1c0\n  5aa978:\tbe 02 00 00 00       \tmov    esi,0x2\n  5aa97d:\t48 89 c7             \tmov    rdi,rax\n  5aa980:\te8 b5 9e f2 ff       \tcall   4d483a\n  5aa985:\t85 c0                \ttest   eax,eax\n  5aa987:\t0f 9e c0             \tsetle  al\n  5aa98a:\t84 c0                \ttest   al,al\n  5aa98c:\t0f 84 a5 00 00 00    \tje     5aaa37\n  5aa992:\t48 8b 45 a8          \tmov    rax,QWORD PTR [rbp-0x58]\n  5aa996:\t8b 80 48 12 00 00    \tmov    eax,DWORD PTR [rax+0x1248]\n  5aa99c:\t6b c0 64             \timul   eax,eax,0x64\n  5aa99f:\t48 8b 55 a8          \tmov    rdx,QWORD PTR [rbp-0x58]\n  5aa9a3:\t8b 92 08 18 00 00    \tmov    edx,DWORD PTR [rdx+0x1808]\n  5aa9a9:\t83 c2 01             \tadd    edx,0x1\n  5aa9ac:\t89 55 9c             \tmov    DWORD PTR [rbp-0x64],edx\n  5aa9af:\t89 c2                \tmov    edx,eax\n  5aa9b1:\tc1 fa 1f             \tsar    edx,0x1f\n  5aa9b4:\tf7 7d 9c             \tidiv   DWORD PTR [rbp-0x64]\n  5aa9b7:\t89 45 cc             \tmov    DWORD PTR [rbp-0x34],eax\n  5aa9ba:\t83 7d cc 64          \tcmp    DWORD PTR [rbp-0x34],0x64\n  5aa9be:\t7e 09                \tjle    5aa9c9\n  5aa9c0:\tc7 45 cc 64 00 00 00 \tmov    DWORD PTR [rbp-0x34],0x64\n  5aa9c7:\teb 0d                \tjmp    5aa9d6\n  5aa9c9:\t83 7d cc 00          \tcmp    DWORD PTR [rbp-0x34],0x0\n  5aa9cd:\t79 07                \tjns    5aa9d6\n  5aa9cf:\tc7 45 cc 00 00 00 00 \tmov    DWORD PTR [rbp-0x34],0x0\n  5aa9d6:\t8b 45 cc             \tmov    eax,DWORD PTR [rbp-0x34]\n  5aa9d9:\t8d 0c c5 00 00 00 00 \tlea    ecx,[rax*8+0x0]\n  5aa9e0:\tba 1f 85 eb 51       \tmov    edx,0x51eb851f\n  5aa9e5:\t89 c8                \tmov    eax,ecx\n  5aa9e7:\tf7 ea                \timul   edx\n  5aa9e9:\tc1 fa 05             \tsar    edx,0x5\n  5aa9ec:\t89 c8                \tmov    eax,ecx\n  5aa9ee:\tc1 f8 1f             \tsar    eax,0x1f\n  5aa9f1:\t89 d1                \tmov    ecx,edx\n  5aa9f3:\t29 c1                \tsub    ecx,eax\n  5aa9f5:\t48 8b 45 a8          \tmov    rax,QWORD PTR [rbp-0x58]\n  5aa9f9:\t0f b6 80 95 00 00 00 \tmovzx  eax,BYTE PTR [rax+0x95]\n  5aaa00:\t0f be d0             \tmovsx  edx,al\n  5aaa03:\t48 8b 45 a8          \tmov    rax,QWORD PTR [rbp-0x58]\n  5aaa07:\tc7 44 24 10 00 00 00 \tmov    DWORD PTR [rsp+0x10],0x0\n  5aaa0e:\t00 \n  5aaa0f:\tc7 44 24 08 00 00 00 \tmov    DWORD PTR [rsp+0x8],0x0\n  5aaa16:\t00 \n  5aaa17:\tc7 04 24 00 00 00 00 \tmov    DWORD PTR [rsp],0x0\n  5aaa1e:\t41 b9 00 00 00 00    \tmov    r9d,0x0\n  5aaa24:\t41 b8 00 00 00 00    \tmov    r8d,0x0\n  5aaa2a:\tbe 08 00 00 00       \tmov    esi,0x8\n  5aaa2f:\t48 89 c7             \tmov    rdi,rax\n  5aaa32:\te8 1b 20 00 00       \tcall   5aca52\n  5aaa37:\t48 8b 45 a8          \tmov    rax,QWORD PTR [rbp-0x58]\n  5aaa3b:\tbe 02 00 00 00       \tmov    esi,0x2\n  5aaa40:\t48 89 c7             \tmov    rdi,rax\n  5aaa43:\te8 76 c4 02 00       \tcall   5d6ebe\n  5aaa48:\t85 c0                \ttest   eax,eax\n  5aaa4a:\t0f 94 c0             \tsete   al\n  5aaa4d:\t84 c0                \ttest   al,al\n  5aaa4f:\t74 12                \tje     5aaa63\n  5aaa51:\t48 8b 45 a8          \tmov    rax,QWORD PTR [rbp-0x58]\n  5aaa55:\t48 05 f8 0e 00 00    \tadd    rax,0xef8\n  5aaa5b:\t48 89 c7             \tmov    rdi,rax\n  5aaa5e:\te8 2f 09 fe ff       \tcall   58b392\n  5aaa63:\t48 8b 45 a8          \tmov    rax,QWORD PTR [rbp-0x58]\n  5aaa67:\t48 89 c7             \tmov    rdi,rax\n  5aaa6a:\te8 5d 49 00 00       \tcall   5af3cc\n  5aaa6f:\t48 8b 45 a8          \tmov    rax,QWORD PTR [rbp-0x58]\n  5aaa73:\t48 8b 80 48 01 00 00 \tmov    rax,QWORD PTR [rax+0x148]\n  5aaa7a:\t48 85 c0             \ttest   rax,rax\n  5aaa7d:\t74 5b                \tje     5aaada\n  5aaa7f:\t48 8b 45 a8          \tmov    rax,QWORD PTR [rbp-0x58]\n  5aaa83:\t48 8b 80 48 01 00 00 \tmov    rax,QWORD PTR [rax+0x148]\n  5aaa8a:\t83 e0 01             \tand    eax,0x1\n  5aaa8d:\t84 c0                \ttest   al,al\n  5aaa8f:\t74 2a                \tje     5aaabb\n  5aaa91:\t48 8b 45 a8          \tmov    rax,QWORD PTR [rbp-0x58]\n  5aaa95:\t48 8b 80 50 01 00 00 \tmov    rax,QWORD PTR [rax+0x150]\n  5aaa9c:\t48 03 45 a8          \tadd    rax,QWORD PTR [rbp-0x58]\n  5aaaa0:\t48 8b 10             \tmov    rdx,QWORD PTR [rax]\n  5aaaa3:\t48 8b 45 a8          \tmov    rax,QWORD PTR [rbp-0x58]\n  5aaaa7:\t48 8b 80 48 01 00 00 \tmov    rax,QWORD PTR [rax+0x148]\n  5aaaae:\t48 83 e8 01          \tsub    rax,0x1\n  5aaab2:\t48 8d 04 02          \tlea    rax,[rdx+rax*1]\n  5aaab6:\t48 8b 00             \tmov    rax,QWORD PTR [rax]\n  5aaab9:\teb 0b                \tjmp    5aaac6\n  5aaabb:\t48 8b 45 a8          \tmov    rax,QWORD PTR [rbp-0x58]\n  5aaabf:\t48 8b 80 48 01 00 00 \tmov    rax,QWORD PTR [rax+0x148]\n  5aaac6:\t48 8b 55 a8          \tmov    rdx,QWORD PTR [rbp-0x58]\n  5aaaca:\t48 8b 92 50 01 00 00 \tmov    rdx,QWORD PTR [rdx+0x150]\n  5aaad1:\t48 03 55 a8          \tadd    rdx,QWORD PTR [rbp-0x58]\n  5aaad5:\t48 89 d7             \tmov    rdi,rdx\n  5aaad8:\tff d0                \tcall   rax",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/npc-update-death-admission-20261108/5aa094.asm#L524-L619",
+          "text_sha256": "fe9c62d8918322079875d94feee33bbdc82fcef5ea29248d02d0b71b63b74f99"
+        }
+      ],
+      "full_source_identity": {
+        "bytes": 47189,
+        "sha256": "40ec665bc9c2069657d0cd8159a71ac3b133f6123802945b1296295738def8df",
+        "git_blob_sha1": "5d48e32d9fc107d3ac1ca895dfcb9916c0d665db",
+        "git_blob_matches": true
+      },
+      "displayed_machine_code_verification": {
+        "entry": "0x5aa094",
+        "end_exclusive": "0x5aaec5",
+        "bytes": 3633,
+        "sha256": "5da3bc77a4cc01f1dc6d8477fda86ee3d2b77644895f50b07108309cd96a999b",
+        "matched_existing_pin": true,
+        "fresh_elf_verified": false
+      }
+    },
+    {
+      "id": "G-CONSUME",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/feature-gaps/damage-action-consumption-20261108/5af3cc.asm",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/damage-action-consumption-20261108/5af3cc.asm",
+      "git_blob_reported": "ee34a1e2cfd4b9167ce8f276d2f937291624ad35",
+      "full_source_retrieved": true,
+      "source_level": "existing-static-gs-archive",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 59,
+          "text": "  5af3cc:\t55                   \tpush   rbp\n  5af3cd:\t48 89 e5             \tmov    rbp,rsp\n  5af3d0:\t53                   \tpush   rbx\n  5af3d1:\t48 83 ec 68          \tsub    rsp,0x68\n  5af3d5:\t48 89 7d a8          \tmov    QWORD PTR [rbp-0x58],rdi\n  5af3d9:\t48 8b 45 a8          \tmov    rax,QWORD PTR [rbp-0x58]\n  5af3dd:\t48 05 4c 14 00 00    \tadd    rax,0x144c\n  5af3e3:\t48 89 c7             \tmov    rdi,rax\n  5af3e6:\te8 a3 b6 02 00       \tcall   5daa8e\n  5af3eb:\t48 89 45 b8          \tmov    QWORD PTR [rbp-0x48],rax\n  5af3ef:\t48 83 7d b8 00       \tcmp    QWORD PTR [rbp-0x48],0x0\n  5af3f4:\t74 1e                \tje     5af414\n  5af3f6:\t48 8b 55 b8          \tmov    rdx,QWORD PTR [rbp-0x48]\n  5af3fa:\t48 8b 45 a8          \tmov    rax,QWORD PTR [rbp-0x58]\n  5af3fe:\t48 89 d6             \tmov    rsi,rdx\n  5af401:\t48 89 c7             \tmov    rdi,rax\n  5af404:\te8 e5 f5 ff ff       \tcall   5ae9ee\n  5af409:\t85 c0                \ttest   eax,eax\n  5af40b:\t74 07                \tje     5af414\n  5af40d:\tb8 01 00 00 00       \tmov    eax,0x1\n  5af412:\teb 05                \tjmp    5af419\n  5af414:\tb8 00 00 00 00       \tmov    eax,0x0\n  5af419:\t84 c0                \ttest   al,al\n  5af41b:\t0f 84 e7 06 00 00    \tje     5afb08\n  5af421:\t48 8b 45 a8          \tmov    rax,QWORD PTR [rbp-0x58]\n  5af425:\t48 8b 55 b8          \tmov    rdx,QWORD PTR [rbp-0x48]\n  5af429:\t48 8b 0a             \tmov    rcx,QWORD PTR [rdx]\n  5af42c:\t48 89 88 f0 12 00 00 \tmov    QWORD PTR [rax+0x12f0],rcx\n  5af433:\t48 8b 4a 08          \tmov    rcx,QWORD PTR [rdx+0x8]\n  5af437:\t48 89 88 f8 12 00 00 \tmov    QWORD PTR [rax+0x12f8],rcx\n  5af43e:\t48 8b 52 10          \tmov    rdx,QWORD PTR [rdx+0x10]\n  5af442:\t48 89 90 00 13 00 00 \tmov    QWORD PTR [rax+0x1300],rdx\n  5af449:\t48 8b 45 a8          \tmov    rax,QWORD PTR [rbp-0x58]\n  5af44d:\t48 05 4c 14 00 00    \tadd    rax,0x144c\n  5af453:\t48 89 c7             \tmov    rdi,rax\n  5af456:\te8 71 b6 02 00       \tcall   5daacc\n  5af45b:\t48 8b 45 a8          \tmov    rax,QWORD PTR [rbp-0x58]\n  5af45f:\t48 8b 55 a8          \tmov    rdx,QWORD PTR [rbp-0x58]\n  5af463:\t48 8b 8a f0 12 00 00 \tmov    rcx,QWORD PTR [rdx+0x12f0]\n  5af46a:\t48 89 88 08 13 00 00 \tmov    QWORD PTR [rax+0x1308],rcx\n  5af471:\t48 8b 8a f8 12 00 00 \tmov    rcx,QWORD PTR [rdx+0x12f8]\n  5af478:\t48 89 88 10 13 00 00 \tmov    QWORD PTR [rax+0x1310],rcx\n  5af47f:\t48 8b 92 00 13 00 00 \tmov    rdx,QWORD PTR [rdx+0x1300]\n  5af486:\t48 89 90 18 13 00 00 \tmov    QWORD PTR [rax+0x1318],rdx\n  5af48d:\t48 8b 45 a8          \tmov    rax,QWORD PTR [rbp-0x58]\n  5af491:\t48 89 c7             \tmov    rdi,rax\n  5af494:\te8 a5 ef ff ff       \tcall   5ae43e\n  5af499:\t85 c0                \ttest   eax,eax\n  5af49b:\t0f 95 c0             \tsetne  al\n  5af49e:\t84 c0                \ttest   al,al\n  5af4a0:\t0f 84 65 06 00 00    \tje     5afb0b\n  5af4a6:\t48 8b 45 a8          \tmov    rax,QWORD PTR [rbp-0x58]\n  5af4aa:\t48 8b 55 a8          \tmov    rdx,QWORD PTR [rbp-0x58]\n  5af4ae:\t48 8b 8a f0 12 00 00 \tmov    rcx,QWORD PTR [rdx+0x12f0]\n  5af4b5:\t48 89 88 20 13 00 00 \tmov    QWORD PTR [rax+0x1320],rcx\n  5af4bc:\t48 8b 8a f8 12 00 00 \tmov    rcx,QWORD PTR [rdx+0x12f8]\n  5af4c3:\t48 89 88 28 13 00 00 \tmov    QWORD PTR [rax+0x1328],rcx\n  5af4ca:\t48 8b 92 00 13 00 00 \tmov    rdx,QWORD PTR [rdx+0x1300]\n  5af4d1:\t48 89 90 30 13 00 00 \tmov    QWORD PTR [rax+0x1330],rdx",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/damage-action-consumption-20261108/5af3cc.asm#L1-L59",
+          "text_sha256": "c21fd9ef66f792b5aa701a594f7cc534a6b0887bc353d22adfeca912c3151e3f"
+        }
+      ],
+      "full_source_identity": {
+        "bytes": 25823,
+        "sha256": "02d5d3ba5e31e768f14a984f973b4d99e11decc6e6545824dec7b91898ac3a63",
+        "git_blob_sha1": "ee34a1e2cfd4b9167ce8f276d2f937291624ad35",
+        "git_blob_matches": true
+      },
+      "displayed_machine_code_verification": {
+        "entry": "0x5af3cc",
+        "end_exclusive": "0x5afb19",
+        "bytes": 1869,
+        "sha256": "4f104e2e86b74b56f219bb0e6f5512342e078a649b70ab922766ae38fbea5758",
+        "matched_existing_pin": true,
+        "fresh_elf_verified": false
+      }
+    },
+    {
+      "id": "G-GATE",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/feature-gaps/damage-action-consumption-20261108/5ae9ee.asm",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/damage-action-consumption-20261108/5ae9ee.asm",
+      "git_blob_reported": "fac679e50d341bcb43f174da45452e6645aec1d5",
+      "full_source_retrieved": true,
+      "source_level": "existing-static-gs-archive",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 28,
+          "text": "  5ae9ee:\t55                   \tpush   rbp\n  5ae9ef:\t48 89 e5             \tmov    rbp,rsp\n  5ae9f2:\t53                   \tpush   rbx\n  5ae9f3:\t48 83 ec 78          \tsub    rsp,0x78\n  5ae9f7:\t48 89 7d 98          \tmov    QWORD PTR [rbp-0x68],rdi\n  5ae9fb:\t48 89 75 90          \tmov    QWORD PTR [rbp-0x70],rsi\n  5ae9ff:\t48 8b 45 90          \tmov    rax,QWORD PTR [rbp-0x70]\n  5aea03:\t8b 00                \tmov    eax,DWORD PTR [rax]\n  5aea05:\t83 f8 08             \tcmp    eax,0x8\n  5aea08:\t74 0b                \tje     5aea15\n  5aea0a:\t48 8b 45 90          \tmov    rax,QWORD PTR [rbp-0x70]\n  5aea0e:\t8b 00                \tmov    eax,DWORD PTR [rax]\n  5aea10:\t83 f8 09             \tcmp    eax,0x9\n  5aea13:\t75 45                \tjne    5aea5a\n  5aea15:\t48 8b 45 98          \tmov    rax,QWORD PTR [rbp-0x68]\n  5aea19:\t0f b7 80 88 13 00 00 \tmovzx  eax,WORD PTR [rax+0x1388]\n  5aea20:\t48 0f bf c0          \tmovsx  rax,ax\n  5aea24:\t48 89 c2             \tmov    rdx,rax\n  5aea27:\t48 8b 45 98          \tmov    rax,QWORD PTR [rbp-0x68]\n  5aea2b:\tc7 04 24 00 00 00 00 \tmov    DWORD PTR [rsp],0x0\n  5aea32:\t41 b9 01 00 00 00    \tmov    r9d,0x1\n  5aea38:\t41 b8 00 00 00 00    \tmov    r8d,0x0\n  5aea3e:\tb9 00 00 00 00       \tmov    ecx,0x0\n  5aea43:\tbe 08 00 00 00       \tmov    esi,0x8\n  5aea48:\t48 89 c7             \tmov    rdi,rax\n  5aea4b:\te8 60 c7 ff ff       \tcall   5ab1b0\n  5aea50:\tb8 01 00 00 00       \tmov    eax,0x1\n  5aea55:\te9 6b 09 00 00       \tjmp    5af3c5",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/damage-action-consumption-20261108/5ae9ee.asm#L1-L28",
+          "text_sha256": "59bcad9c4933de4ca92ca2050ff85d108396ad87e19487db45e6fa6756870d52"
+        }
+      ],
+      "full_source_identity": {
+        "bytes": 34909,
+        "sha256": "4714c9988aa57a30a78e206dc810f1a641bda328534a23aa6d4b87ac721dd567",
+        "git_blob_sha1": "fac679e50d341bcb43f174da45452e6645aec1d5",
+        "git_blob_matches": true
+      },
+      "displayed_machine_code_verification": {
+        "entry": "0x5ae9ee",
+        "end_exclusive": "0x5af3cc",
+        "bytes": 2526,
+        "sha256": "f5aedcd0bf9146cb9912e76cbaac35165d5227f2355965888291bcfd32dec098",
+        "matched_existing_pin": true,
+        "fresh_elf_verified": false
+      }
+    },
+    {
+      "id": "G-DISPATCH",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/feature-gaps/damage-action-dispatch-20261108/5ae43e.asm",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/damage-action-dispatch-20261108/5ae43e.asm",
+      "git_blob_reported": "3653583c98812143671665fd2626a63cecb6ba21",
+      "full_source_retrieved": true,
+      "source_level": "existing-static-gs-archive",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 20,
+          "text": "  5ae43e:\t55                   \tpush   rbp\n  5ae43f:\t48 89 e5             \tmov    rbp,rsp\n  5ae442:\t48 83 ec 30          \tsub    rsp,0x30\n  5ae446:\t48 89 7d d8          \tmov    QWORD PTR [rbp-0x28],rdi\n  5ae44a:\tc7 45 f8 00 00 00 00 \tmov    DWORD PTR [rbp-0x8],0x0\n  5ae451:\t48 8b 45 d8          \tmov    rax,QWORD PTR [rbp-0x28]\n  5ae455:\tc6 80 58 01 00 00 00 \tmov    BYTE PTR [rax+0x158],0x0\n  5ae45c:\t48 8b 45 d8          \tmov    rax,QWORD PTR [rbp-0x28]\n  5ae460:\t48 8b 90 f0 12 00 00 \tmov    rdx,QWORD PTR [rax+0x12f0]\n  5ae467:\t48 89 55 e0          \tmov    QWORD PTR [rbp-0x20],rdx\n  5ae46b:\t48 8b 90 f8 12 00 00 \tmov    rdx,QWORD PTR [rax+0x12f8]\n  5ae472:\t48 89 55 e8          \tmov    QWORD PTR [rbp-0x18],rdx\n  5ae476:\t48 8b 80 00 13 00 00 \tmov    rax,QWORD PTR [rax+0x1300]\n  5ae47d:\t48 89 45 f0          \tmov    QWORD PTR [rbp-0x10],rax\n  5ae481:\t48 8b 45 d8          \tmov    rax,QWORD PTR [rbp-0x28]\n  5ae485:\t8b 80 f0 12 00 00    \tmov    eax,DWORD PTR [rax+0x12f0]\n  5ae48b:\t83 f8 1e             \tcmp    eax,0x1e\n  5ae48e:\t0f 87 90 03 00 00    \tja     5ae824\n  5ae494:\t89 c0                \tmov    eax,eax\n  5ae496:\t48 8d 14 85 00 00 00 \tlea    rdx,[rax*4+0x0]",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/damage-action-dispatch-20261108/5ae43e.asm#L1-L20",
+          "text_sha256": "ffc438a9663df70f3dd1cb24c374c5a216a641607ee8600ebf8229824202843f"
+        },
+        {
+          "start_line": 138,
+          "end_line": 158,
+          "text": "  5ae673:\t48 8b 45 d8          \tmov    rax,QWORD PTR [rbp-0x28]\n  5ae677:\t48 05 4c 14 00 00    \tadd    rax,0x144c\n  5ae67d:\t48 89 c7             \tmov    rdi,rax\n  5ae680:\te8 a5 c4 02 00       \tcall   5dab2a\n  5ae685:\t48 8b 45 d8          \tmov    rax,QWORD PTR [rbp-0x28]\n  5ae689:\t8b 80 48 14 00 00    \tmov    eax,DWORD PTR [rax+0x1448]\n  5ae68f:\t89 c2                \tmov    edx,eax\n  5ae691:\t81 ca 00 00 00 04    \tor     edx,0x4000000\n  5ae697:\t48 8b 45 d8          \tmov    rax,QWORD PTR [rbp-0x28]\n  5ae69b:\t89 90 48 14 00 00    \tmov    DWORD PTR [rax+0x1448],edx\n  5ae6a1:\t48 8b 45 d8          \tmov    rax,QWORD PTR [rbp-0x28]\n  5ae6a5:\t48 89 c7             \tmov    rdi,rax\n  5ae6a8:\te8 51 85 00 00       \tcall   5b6bfe\n  5ae6ad:\t48 8b 45 d8          \tmov    rax,QWORD PTR [rbp-0x28]\n  5ae6b1:\t8b 80 48 14 00 00    \tmov    eax,DWORD PTR [rax+0x1448]\n  5ae6b7:\t89 c2                \tmov    edx,eax\n  5ae6b9:\t81 e2 ff ff ff fb    \tand    edx,0xfbffffff\n  5ae6bf:\t48 8b 45 d8          \tmov    rax,QWORD PTR [rbp-0x28]\n  5ae6c3:\t89 90 48 14 00 00    \tmov    DWORD PTR [rax+0x1448],edx\n  5ae6c9:\tc7 45 f8 01 00 00 00 \tmov    DWORD PTR [rbp-0x8],0x1\n  5ae6d0:\te9 70 01 00 00       \tjmp    5ae845",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/damage-action-dispatch-20261108/5ae43e.asm#L138-L158",
+          "text_sha256": "884728dad3d129c93d16a2a006494b2805f1cce88d10790bbb1b21d1ccccebe1"
+        },
+        {
+          "start_line": 259,
+          "end_line": 273,
+          "text": "  5ae845:\t48 8b 45 d8          \tmov    rax,QWORD PTR [rbp-0x28]\n  5ae849:\t0f b6 80 58 01 00 00 \tmovzx  eax,BYTE PTR [rax+0x158]\n  5ae850:\t83 f0 01             \txor    eax,0x1\n  5ae853:\t84 c0                \ttest   al,al\n  5ae855:\t74 25                \tje     5ae87c\n  5ae857:\t48 8b 45 d8          \tmov    rax,QWORD PTR [rbp-0x28]\n  5ae85b:\t48 8b 55 e0          \tmov    rdx,QWORD PTR [rbp-0x20]\n  5ae85f:\t48 89 90 f0 12 00 00 \tmov    QWORD PTR [rax+0x12f0],rdx\n  5ae866:\t48 8b 55 e8          \tmov    rdx,QWORD PTR [rbp-0x18]\n  5ae86a:\t48 89 90 f8 12 00 00 \tmov    QWORD PTR [rax+0x12f8],rdx\n  5ae871:\t48 8b 55 f0          \tmov    rdx,QWORD PTR [rbp-0x10]\n  5ae875:\t48 89 90 00 13 00 00 \tmov    QWORD PTR [rax+0x1300],rdx\n  5ae87c:\t8b 45 f8             \tmov    eax,DWORD PTR [rbp-0x8]\n  5ae87f:\tc9                   \tleave\n  5ae880:\tc3                   \tret",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/damage-action-dispatch-20261108/5ae43e.asm#L259-L273",
+          "text_sha256": "3407e10b1398fa48ca12d5645ddb1e4f1e76d6fa5fbbc616ccf88ba2e7996c5e"
+        }
+      ],
+      "full_source_identity": {
+        "bytes": 14494,
+        "sha256": "f40d43ec71c19617d502bf315008528db24a2fdc9201af1420913ba6c058055e",
+        "git_blob_sha1": "3653583c98812143671665fd2626a63cecb6ba21",
+        "git_blob_matches": true
+      },
+      "displayed_machine_code_verification": {
+        "entry": "0x5ae43e",
+        "end_exclusive": "0x5ae881",
+        "bytes": 1091,
+        "sha256": "a085d96ccbdd901c600c13f56d0d4689941b3ff0318baeab0f97952cd4871127",
+        "matched_existing_pin": true,
+        "fresh_elf_verified": false
+      }
+    },
+    {
+      "id": "G-TABLE",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/feature-gaps/damage-action-dispatch-20261108/JUMP_TABLE.json",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/damage-action-dispatch-20261108/JUMP_TABLE.json",
+      "git_blob_reported": "4ea330dca7598f704c44fb7fa1e6a50c1a0c35b6",
+      "full_source_retrieved": true,
+      "source_level": "existing-static-gs-archive",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 5,
+          "text": "{\n  \"va\": \"0x1387714\",\n  \"file_offset\": \"0xf87714\",\n  \"raw_hex\": \"107122ffa46d22ffb86d22ffcc6d22ff336f22ff476f22ffc16f22ffd96f22ff5f6f22fff16f22ff027022ff1a7022ff107122ff107122ff327022ff467022ff107122ff6e7022ffb86d22ff827022ff967022ffaa7022ffbb7022ffcc7022ffb86d22ffcc6d22ffdd7022ffff7022ff107122ff5a7022ffee7022ff\",\n  \"entries\": [",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/damage-action-dispatch-20261108/JUMP_TABLE.json#L1-L5",
+          "text_sha256": "d48eadefcd9ec7a78913d97e9191d25053d92a957e8bc39eed44871088e949b3"
+        },
+        {
+          "start_line": 37,
+          "end_line": 42,
+          "text": "    },\n    {\n      \"action\": 8,\n      \"target\": \"0x5ae673\"\n    },\n    {",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/damage-action-dispatch-20261108/JUMP_TABLE.json#L37-L42",
+          "text_sha256": "e8811db5ab2da47b4205d1b74c3725a4f01e0cb4f06121d61c98b54c395e20f6"
+        }
+      ],
+      "full_source_identity": {
+        "bytes": 2187,
+        "sha256": "43f2478645e63458c252c513e5424f63cac84dfaa11b8b54eda1e8faae6e4b9f",
+        "git_blob_sha1": "4ea330dca7598f704c44fb7fa1e6a50c1a0c35b6",
+        "git_blob_matches": true
+      }
+    },
+    {
+      "id": "G-DEATH",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/feature-gaps/npc-death-action-world-order-20261108/5b6bfe.asm",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/npc-death-action-world-order-20261108/5b6bfe.asm",
+      "git_blob_reported": "388a3c280e55ac7fdfc4dd792d2e12632a433644",
+      "full_source_retrieved": true,
+      "source_level": "existing-static-gs-archive",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 25,
+          "text": "  5b6bfe:\t55                   \tpush   rbp\n  5b6bff:\t48 89 e5             \tmov    rbp,rsp\n  5b6c02:\t41 56                \tpush   r14\n  5b6c04:\t41 55                \tpush   r13\n  5b6c06:\t41 54                \tpush   r12\n  5b6c08:\t53                   \tpush   rbx\n  5b6c09:\t48 81 ec 60 01 00 00 \tsub    rsp,0x160\n  5b6c10:\t48 89 bd b8 fe ff ff \tmov    QWORD PTR [rbp-0x148],rdi\n  5b6c17:\t48 8b 85 b8 fe ff ff \tmov    rax,QWORD PTR [rbp-0x148]\n  5b6c1e:\t8b 40 7c             \tmov    eax,DWORD PTR [rax+0x7c]\n  5b6c21:\t85 c0                \ttest   eax,eax\n  5b6c23:\t79 19                \tjns    5b6c3e\n  5b6c25:\t48 8b 85 b8 fe ff ff \tmov    rax,QWORD PTR [rbp-0x148]\n  5b6c2c:\t48 89 c7             \tmov    rdi,rax\n  5b6c2f:\te8 42 f6 ff ff       \tcall   5b6276\n  5b6c34:\tb8 00 00 00 00       \tmov    eax,0x0\n  5b6c39:\te9 be 1b 00 00       \tjmp    5b87fc\n  5b6c3e:\t48 8b 85 b8 fe ff ff \tmov    rax,QWORD PTR [rbp-0x148]\n  5b6c45:\t8b 80 40 01 00 00    \tmov    eax,DWORD PTR [rax+0x140]\n  5b6c4b:\t89 85 0c ff ff ff    \tmov    DWORD PTR [rbp-0xf4],eax\n  5b6c51:\t48 8b 85 b8 fe ff ff \tmov    rax,QWORD PTR [rbp-0x148]\n  5b6c58:\t48 05 c0 01 00 00    \tadd    rax,0x1c0\n  5b6c5e:\tbe 64 01 00 00       \tmov    esi,0x164\n  5b6c63:\t48 89 c7             \tmov    rdi,rax\n  5b6c66:\te8 cf db f1 ff       \tcall   4d483a",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/npc-death-action-world-order-20261108/5b6bfe.asm#L1-L25",
+          "text_sha256": "95d2f97436824b892c1947afee9021cc1146d8a92c4933529838f793922e496e"
+        },
+        {
+          "start_line": 133,
+          "end_line": 166,
+          "text": "  5b6e5a:\t48 8b 85 b8 fe ff ff \tmov    rax,QWORD PTR [rbp-0x148]\n  5b6e61:\t8b 80 5c 01 00 00    \tmov    eax,DWORD PTR [rax+0x15c]\n  5b6e67:\t83 f8 0d             \tcmp    eax,0xd\n  5b6e6a:\t75 1b                \tjne    5b6e87\n  5b6e6c:\t48 8b 85 b8 fe ff ff \tmov    rax,QWORD PTR [rbp-0x148]\n  5b6e73:\tc7 80 40 18 00 00 00 \tmov    DWORD PTR [rax+0x1840],0x0\n  5b6e7a:\t00 00 00 \n  5b6e7d:\tb8 01 00 00 00       \tmov    eax,0x1\n  5b6e82:\te9 75 19 00 00       \tjmp    5b87fc\n  5b6e87:\t48 8b 85 b8 fe ff ff \tmov    rax,QWORD PTR [rbp-0x148]\n  5b6e8e:\t66 c7 80 8c 13 00 00 \tmov    WORD PTR [rax+0x138c],0x0\n  5b6e95:\t00 00 \n  5b6e97:\t48 8b 85 b8 fe ff ff \tmov    rax,QWORD PTR [rbp-0x148]\n  5b6e9e:\tc6 80 8e 13 00 00 00 \tmov    BYTE PTR [rax+0x138e],0x0\n  5b6ea5:\t48 8b 85 b8 fe ff ff \tmov    rax,QWORD PTR [rbp-0x148]\n  5b6eac:\tba 01 00 00 00       \tmov    edx,0x1\n  5b6eb1:\tbe 02 00 00 00       \tmov    esi,0x2\n  5b6eb6:\t48 89 c7             \tmov    rdi,rax\n  5b6eb9:\te8 80 8d 04 00       \tcall   5ffc3e\n  5b6ebe:\t48 8b 85 b8 fe ff ff \tmov    rax,QWORD PTR [rbp-0x148]\n  5b6ec5:\tba 01 00 00 00       \tmov    edx,0x1\n  5b6eca:\tbe 80 00 00 00       \tmov    esi,0x80\n  5b6ecf:\t48 89 c7             \tmov    rdi,rax\n  5b6ed2:\te8 c1 24 ff ff       \tcall   5a9398\n  5b6ed7:\t48 8b 85 b8 fe ff ff \tmov    rax,QWORD PTR [rbp-0x148]\n  5b6ede:\tbe 05 00 00 00       \tmov    esi,0x5\n  5b6ee3:\t48 89 c7             \tmov    rdi,rax\n  5b6ee6:\te8 db 3f ff ff       \tcall   5aaec6\n  5b6eeb:\t48 8b 85 b8 fe ff ff \tmov    rax,QWORD PTR [rbp-0x148]\n  5b6ef2:\tc7 80 fc 0e 00 00 00 \tmov    DWORD PTR [rax+0xefc],0x0\n  5b6ef9:\t00 00 00 \n  5b6efc:\t48 8b 85 b8 fe ff ff \tmov    rax,QWORD PTR [rbp-0x148]\n  5b6f03:\tc7 80 00 0f 00 00 00 \tmov    DWORD PTR [rax+0xf00],0x0\n  5b6f0a:\t00 00 00 ",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/npc-death-action-world-order-20261108/5b6bfe.asm#L133-L166",
+          "text_sha256": "47257a491b050b1cbdce95be0d7430ce09f0c3c06b61705a6af6fababceecff7"
+        },
+        {
+          "start_line": 406,
+          "end_line": 417,
+          "text": "  5b73ae:\t8b 80 48 14 00 00    \tmov    eax,DWORD PTR [rax+0x1448]\n  5b73b4:\t83 e0 08             \tand    eax,0x8\n  5b73b7:\t85 c0                \ttest   eax,eax\n  5b73b9:\t74 29                \tje     5b73e4\n  5b73bb:\t48 8b 85 b8 fe ff ff \tmov    rax,QWORD PTR [rbp-0x148]\n  5b73c2:\t48 05 c0 01 00 00    \tadd    rax,0x1c0\n  5b73c8:\tb9 00 00 00 00       \tmov    ecx,0x0\n  5b73cd:\tba 01 00 00 00       \tmov    edx,0x1\n  5b73d2:\tbe 02 00 00 00       \tmov    esi,0x2\n  5b73d7:\t48 89 c7             \tmov    rdi,rax\n  5b73da:\te8 01 38 05 00       \tcall   60abe0\n  5b73df:\te9 ca 13 00 00       \tjmp    5b87ae",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/npc-death-action-world-order-20261108/5b6bfe.asm#L406-L417",
+          "text_sha256": "427841d8873ca23955da3d2856d72f44847c8ee58a566a28f21c5075552657dd"
+        },
+        {
+          "start_line": 1022,
+          "end_line": 1047,
+          "text": "  5b7e7d:\te8 b8 a3 ef ff       \tcall   4b223a\n  5b7e82:\t85 c0                \ttest   eax,eax\n  5b7e84:\t0f 95 c0             \tsetne  al\n  5b7e87:\t84 c0                \ttest   al,al\n  5b7e89:\t74 7e                \tje     5b7f09\n  5b7e8b:\t48 8b 85 b8 fe ff ff \tmov    rax,QWORD PTR [rbp-0x148]\n  5b7e92:\t8b 80 10 11 00 00    \tmov    eax,DWORD PTR [rax+0x1110]\n  5b7e98:\t83 f8 01             \tcmp    eax,0x1\n  5b7e9b:\t75 50                \tjne    5b7eed\n  5b7e9d:\t48 8b 85 b8 fe ff ff \tmov    rax,QWORD PTR [rbp-0x148]\n  5b7ea4:\t48 05 c0 01 00 00    \tadd    rax,0x1c0\n  5b7eaa:\tbe 02 00 00 00       \tmov    esi,0x2\n  5b7eaf:\t48 89 c7             \tmov    rdi,rax\n  5b7eb2:\te8 83 c9 f1 ff       \tcall   4d483a\n  5b7eb7:\t85 c0                \ttest   eax,eax\n  5b7eb9:\t0f 9e c0             \tsetle  al\n  5b7ebc:\t84 c0                \ttest   al,al\n  5b7ebe:\t0f 84 e9 08 00 00    \tje     5b87ad\n  5b7ec4:\t48 8b 85 b8 fe ff ff \tmov    rax,QWORD PTR [rbp-0x148]\n  5b7ecb:\t48 05 c0 01 00 00    \tadd    rax,0x1c0\n  5b7ed1:\tb9 00 00 00 00       \tmov    ecx,0x0\n  5b7ed6:\tba 01 00 00 00       \tmov    edx,0x1\n  5b7edb:\tbe 02 00 00 00       \tmov    esi,0x2\n  5b7ee0:\t48 89 c7             \tmov    rdi,rax\n  5b7ee3:\te8 f8 2c 05 00       \tcall   60abe0\n  5b7ee8:\te9 c1 08 00 00       \tjmp    5b87ae",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/npc-death-action-world-order-20261108/5b6bfe.asm#L1022-L1047",
+          "text_sha256": "dbdc0f15d69208f3e18f270af70d318320caa353a85a29db83dc800effcec010"
+        },
+        {
+          "start_line": 1530,
+          "end_line": 1545,
+          "text": "  5b87ae:\t48 8b 85 b8 fe ff ff \tmov    rax,QWORD PTR [rbp-0x148]\n  5b87b5:\tba 00 00 00 00       \tmov    edx,0x0\n  5b87ba:\tbe 02 00 00 00       \tmov    esi,0x2\n  5b87bf:\t48 89 c7             \tmov    rdi,rax\n  5b87c2:\te8 77 74 04 00       \tcall   5ffc3e\n  5b87c7:\t48 8b 85 b8 fe ff ff \tmov    rax,QWORD PTR [rbp-0x148]\n  5b87ce:\tba 00 00 00 00       \tmov    edx,0x0\n  5b87d3:\tbe 80 00 00 00       \tmov    esi,0x80\n  5b87d8:\t48 89 c7             \tmov    rdi,rax\n  5b87db:\te8 b8 0b ff ff       \tcall   5a9398\n  5b87e0:\t8b 95 0c ff ff ff    \tmov    edx,DWORD PTR [rbp-0xf4]\n  5b87e6:\t48 8b 85 b8 fe ff ff \tmov    rax,QWORD PTR [rbp-0x148]\n  5b87ed:\t89 d6                \tmov    esi,edx\n  5b87ef:\t48 89 c7             \tmov    rdi,rax\n  5b87f2:\te8 cf 26 ff ff       \tcall   5aaec6\n  5b87f7:\tb8 00 00 00 00       \tmov    eax,0x0",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/npc-death-action-world-order-20261108/5b6bfe.asm#L1530-L1545",
+          "text_sha256": "a8871839940950941867bb5b5e9e44da0e3c2ae3d1a6eaa5a9914dde40d2d09e"
+        }
+      ],
+      "full_source_identity": {
+        "bytes": 81538,
+        "sha256": "d2f602c6ed094c8002b694b4e79020eef0bc2ddb583c59d260b665e006c0f9d9",
+        "git_blob_sha1": "388a3c280e55ac7fdfc4dd792d2e12632a433644",
+        "git_blob_matches": true
+      },
+      "displayed_machine_code_verification": {
+        "entry": "0x5b6bfe",
+        "end_exclusive": "0x5b880c",
+        "bytes": 7182,
+        "sha256": "3d31a48ce53b19d3b0f963a86707d43b9fa824e560b9e723c7bfb9b77e18db1a",
+        "matched_existing_pin": true,
+        "fresh_elf_verified": false
+      }
+    },
+    {
+      "id": "G-CD-CALL",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/reverse/gs-ai/phase2/payload/evidence/5b880c.asm",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/reverse/gs-ai/phase2/payload/evidence/5b880c.asm",
+      "git_blob_reported": "d69529efbb9ecfa87ed586d2ba475e0c0d0845d2",
+      "full_source_retrieved": true,
+      "source_level": "existing-static-gs-archive",
+      "excerpts": [
+        {
+          "start_line": 523,
+          "end_line": 579,
+          "text": "  5b9166:\t48 8b 05 b3 47 8d 01 \tmov    rax,QWORD PTR [rip+0x18d47b3]        # 1e8d920\n  5b916d:\t48 89 c7             \tmov    rdi,rax\n  5b9170:\te8 db e0 01 00       \tcall   5d7250\n  5b9175:\t83 f8 0b             \tcmp    eax,0xb\n  5b9178:\t74 3e                \tje     5b91b8\n  5b917a:\t48 8b 85 18 ff ff ff \tmov    rax,QWORD PTR [rbp-0xe8]\n  5b9181:\t0f b7 80 88 13 00 00 \tmovzx  eax,WORD PTR [rax+0x1388]\n  5b9188:\t98                   \tcwde\n  5b9189:\t89 c6                \tmov    esi,eax\n  5b918b:\t48 8b 05 8e 47 8d 01 \tmov    rax,QWORD PTR [rip+0x18d478e]        # 1e8d920\n  5b9192:\t48 89 c7             \tmov    rdi,rax\n  5b9195:\te8 b6 e0 01 00       \tcall   5d7250\n  5b919a:\t83 f8 0d             \tcmp    eax,0xd\n  5b919d:\t74 19                \tje     5b91b8\n  5b919f:\t83 bd 74 ff ff ff 31 \tcmp    DWORD PTR [rbp-0x8c],0x31\n  5b91a6:\t7e 09                \tjle    5b91b1\n  5b91a8:\t83 bd 74 ff ff ff 32 \tcmp    DWORD PTR [rbp-0x8c],0x32\n  5b91af:\t7e 07                \tjle    5b91b8\n  5b91b1:\tb8 01 00 00 00       \tmov    eax,0x1\n  5b91b6:\teb 05                \tjmp    5b91bd\n  5b91b8:\tb8 00 00 00 00       \tmov    eax,0x0\n  5b91bd:\t84 c0                \ttest   al,al\n  5b91bf:\t0f 84 18 01 00 00    \tje     5b92dd\n  5b91c5:\t48 8b 05 fc 52 8d 01 \tmov    rax,QWORD PTR [rip+0x18d52fc]        # 1e8e4c8\n  5b91cc:\t8b 40 1c             \tmov    eax,DWORD PTR [rax+0x1c]\n  5b91cf:\t89 c2                \tmov    edx,eax\n  5b91d1:\t48 8b 85 18 ff ff ff \tmov    rax,QWORD PTR [rbp-0xe8]\n  5b91d8:\t0f b7 80 88 13 00 00 \tmovzx  eax,WORD PTR [rax+0x1388]\n  5b91df:\t98                   \tcwde\n  5b91e0:\t48 8b 8d 18 ff ff ff \tmov    rcx,QWORD PTR [rbp-0xe8]\n  5b91e7:\t48 81 c1 d8 14 00 00 \tadd    rcx,0x14d8\n  5b91ee:\t89 c6                \tmov    esi,eax\n  5b91f0:\t48 89 cf             \tmov    rdi,rcx\n  5b91f3:\te8 3a c2 0f 00       \tcall   6b5432\n  5b91f8:\t89 45 a8             \tmov    DWORD PTR [rbp-0x58],eax\n  5b91fb:\t83 7d a8 00          \tcmp    DWORD PTR [rbp-0x58],0x0\n  5b91ff:\t7e 0a                \tjle    5b920b\n  5b9201:\tb8 00 00 00 00       \tmov    eax,0x0\n  5b9206:\te9 a3 0d 00 00       \tjmp    5b9fae\n  5b920b:\t48 8b 85 18 ff ff ff \tmov    rax,QWORD PTR [rbp-0xe8]\n  5b9212:\t48 8d b0 f8 12 00 00 \tlea    rsi,[rax+0x12f8]\n  5b9219:\t48 8b 85 18 ff ff ff \tmov    rax,QWORD PTR [rbp-0xe8]\n  5b9220:\t48 8d 88 f4 12 00 00 \tlea    rcx,[rax+0x12f4]\n  5b9227:\t48 8b 85 18 ff ff ff \tmov    rax,QWORD PTR [rbp-0xe8]\n  5b922e:\t8b 58 0c             \tmov    ebx,DWORD PTR [rax+0xc]\n  5b9231:\t8b 95 3c ff ff ff    \tmov    edx,DWORD PTR [rbp-0xc4]\n  5b9237:\t48 8b 85 48 ff ff ff \tmov    rax,QWORD PTR [rbp-0xb8]\n  5b923e:\t49 89 f0             \tmov    r8,rsi\n  5b9241:\t89 de                \tmov    esi,ebx\n  5b9243:\t48 89 c7             \tmov    rdi,rax\n  5b9246:\te8 2b 75 0e 00       \tcall   6a0776\n  5b924b:\t85 c0                \ttest   eax,eax\n  5b924d:\t0f 94 c0             \tsete   al\n  5b9250:\t84 c0                \ttest   al,al\n  5b9252:\t74 0a                \tje     5b925e\n  5b9254:\tb8 00 00 00 00       \tmov    eax,0x0\n  5b9259:\te9 50 0d 00 00       \tjmp    5b9fae",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/reverse/gs-ai/phase2/payload/evidence/5b880c.asm#L523-L579",
+          "text_sha256": "5c4aca354562d269bd69621ea8eb6e7d43de988a9c60093a76bdbea93bb97c2a"
+        },
+        {
+          "start_line": 980,
+          "end_line": 1022,
+          "text": "  5b9933:\t8d 14 01             \tlea    edx,[rcx+rax*1]\n  5b9936:\t48 8b 85 18 ff ff ff \tmov    rax,QWORD PTR [rbp-0xe8]\n  5b993d:\t89 90 ac 18 00 00    \tmov    DWORD PTR [rax+0x18ac],edx\n  5b9943:\t48 8b 85 18 ff ff ff \tmov    rax,QWORD PTR [rbp-0xe8]\n  5b994a:\tc7 80 b0 18 00 00 00 \tmov    DWORD PTR [rax+0x18b0],0x0\n  5b9951:\t00 00 00 \n  5b9954:\t83 bd 74 ff ff ff 0d \tcmp    DWORD PTR [rbp-0x8c],0xd\n  5b995b:\t0f 84 ae 00 00 00    \tje     5b9a0f\n  5b9961:\t83 bd 74 ff ff ff 11 \tcmp    DWORD PTR [rbp-0x8c],0x11\n  5b9968:\t74 09                \tje     5b9973\n  5b996a:\t83 bd 74 ff ff ff 14 \tcmp    DWORD PTR [rbp-0x8c],0x14\n  5b9971:\t75 4b                \tjne    5b99be\n  5b9973:\t48 8b 85 18 ff ff ff \tmov    rax,QWORD PTR [rbp-0xe8]\n  5b997a:\t0f b6 80 8a 13 00 00 \tmovzx  eax,BYTE PTR [rax+0x138a]\n  5b9981:\t0f be d0             \tmovsx  edx,al\n  5b9984:\t48 8b 85 18 ff ff ff \tmov    rax,QWORD PTR [rbp-0xe8]\n  5b998b:\t0f b7 80 88 13 00 00 \tmovzx  eax,WORD PTR [rax+0x1388]\n  5b9992:\t98                   \tcwde\n  5b9993:\t48 8b 8d 18 ff ff ff \tmov    rcx,QWORD PTR [rbp-0xe8]\n  5b999a:\t48 8d 99 d8 14 00 00 \tlea    rbx,[rcx+0x14d8]\n  5b99a1:\t41 b9 00 00 00 00    \tmov    r9d,0x0\n  5b99a7:\t41 b8 00 00 00 00    \tmov    r8d,0x0\n  5b99ad:\tb9 00 00 00 00       \tmov    ecx,0x0\n  5b99b2:\t89 c6                \tmov    esi,eax\n  5b99b4:\t48 89 df             \tmov    rdi,rbx\n  5b99b7:\te8 62 a8 0f 00       \tcall   6b421e\n  5b99bc:\teb 51                \tjmp    5b9a0f\n  5b99be:\t48 8b 85 18 ff ff ff \tmov    rax,QWORD PTR [rbp-0xe8]\n  5b99c5:\t8b 88 ac 18 00 00    \tmov    ecx,DWORD PTR [rax+0x18ac]\n  5b99cb:\t48 8b 85 18 ff ff ff \tmov    rax,QWORD PTR [rbp-0xe8]\n  5b99d2:\t0f b6 80 8a 13 00 00 \tmovzx  eax,BYTE PTR [rax+0x138a]\n  5b99d9:\t0f be d0             \tmovsx  edx,al\n  5b99dc:\t48 8b 85 18 ff ff ff \tmov    rax,QWORD PTR [rbp-0xe8]\n  5b99e3:\t0f b7 80 88 13 00 00 \tmovzx  eax,WORD PTR [rax+0x1388]\n  5b99ea:\t98                   \tcwde\n  5b99eb:\t48 8b 9d 18 ff ff ff \tmov    rbx,QWORD PTR [rbp-0xe8]\n  5b99f2:\t48 81 c3 d8 14 00 00 \tadd    rbx,0x14d8\n  5b99f9:\t41 b9 00 00 00 00    \tmov    r9d,0x0\n  5b99ff:\t41 b8 00 00 00 00    \tmov    r8d,0x0\n  5b9a05:\t89 c6                \tmov    esi,eax\n  5b9a07:\t48 89 df             \tmov    rdi,rbx\n  5b9a0a:\te8 0f a8 0f 00       \tcall   6b421e\n  5b9a0f:\t48 8b 85 18 ff ff ff \tmov    rax,QWORD PTR [rbp-0xe8]",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/reverse/gs-ai/phase2/payload/evidence/5b880c.asm#L980-L1022",
+          "text_sha256": "7b9635cfb6a0765f08af715f3cb047095c8aa083b296bea011c3cee0b07fb866"
+        }
+      ],
+      "full_source_identity": {
+        "bytes": 70710,
+        "sha256": "5ac12c2fb1f5104b68622bd3fd356c75e1a750b84c97e9feeaa5e3a267814472",
+        "git_blob_sha1": "d69529efbb9ecfa87ed586d2ba475e0c0d0845d2",
+        "git_blob_matches": true
+      },
+      "displayed_machine_code_verification": {
+        "entry": "0x5b880c",
+        "end_exclusive": "0x5b9fb8",
+        "bytes": 6060,
+        "sha256": "a641b0cd31a800eaf4816d12ecd42006f14b27dafd1170b494fb30ad6ffd11e5",
+        "matched_existing_pin": true,
+        "fresh_elf_verified": false
+      }
+    },
+    {
+      "id": "G-PIN-UPDATE",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/feature-gaps/npc-update-death-admission-20261108/SOURCE_PINS.json",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/npc-update-death-admission-20261108/SOURCE_PINS.json",
+      "git_blob_reported": "69154ad5d0193ff9a04c7c35e5d598701dbf0715",
+      "full_source_retrieved": true,
+      "source_level": "existing-static-gs-archive",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 13,
+          "text": "{\n  \"scope\": \"NPC update counter, non-positive HP action enqueue, state11 completion and state6 entry; not complete death or world scheduler\",\n  \"derived_sha256\": \"ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf\",\n  \"functions\": [\n    {\n      \"entry\": \"0x5aa094\",\n      \"end_exclusive\": \"0x5aaec5\",\n      \"bytes\": 3633,\n      \"sha256\": \"5da3bc77a4cc01f1dc6d8477fda86ee3d2b77644895f50b07108309cd96a999b\",\n      \"fde_verified\": true,\n      \"evidence\": \"../npc-update-death-admission-20261108/5aa094.asm\"\n    },\n    {",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/npc-update-death-admission-20261108/SOURCE_PINS.json#L1-L13",
+          "text_sha256": "b3e647c25a366039c40a4037e2ec9c9f0caf0f064249d45c678255ab57ea72cb"
+        }
+      ],
+      "full_source_identity": {
+        "bytes": 1104,
+        "sha256": "792df234601c1b811a560aa3942fe3a24147b5919c4ed6bdc26736ff8812b3de",
+        "git_blob_sha1": "69154ad5d0193ff9a04c7c35e5d598701dbf0715",
+        "git_blob_matches": true
+      }
+    },
+    {
+      "id": "G-PIN-CONSUME",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/feature-gaps/damage-action-consumption-20261108/SOURCE_PINS.json",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/damage-action-consumption-20261108/SOURCE_PINS.json",
+      "git_blob_reported": "c76af37647dfb64e29ccb23cd6d459acaa5e8d32",
+      "full_source_retrieved": true,
+      "source_level": "existing-static-gs-archive",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 22,
+          "text": "{\n  \"scope\": \"Action consumer peek, destructive admission and pop-before-next-stage order; not full action or death\",\n  \"derived_sha256\": \"ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf\",\n  \"functions\": [\n    {\n      \"entry\": \"0x5af3cc\",\n      \"end_exclusive\": \"0x5afb19\",\n      \"bytes\": 1869,\n      \"sha256\": \"4f104e2e86b74b56f219bb0e6f5512342e078a649b70ab922766ae38fbea5758\",\n      \"fde_verified\": true,\n      \"evidence\": \"../damage-action-consumption-20261108/5af3cc.asm\"\n    },\n    {\n      \"entry\": \"0x5ae9ee\",\n      \"end_exclusive\": \"0x5af3cc\",\n      \"bytes\": 2526,\n      \"sha256\": \"f5aedcd0bf9146cb9912e76cbaac35165d5227f2355965888291bcfd32dec098\",\n      \"fde_verified\": true,\n      \"evidence\": \"../damage-action-consumption-20261108/5ae9ee.asm\"\n    },\n    {\n      \"entry\": \"0x5daa8e\",",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/damage-action-consumption-20261108/SOURCE_PINS.json#L1-L22",
+          "text_sha256": "21462fb99b42c96403e534fec44e70431acf0db0a7796cfeddb506fbb7528292"
+        }
+      ],
+      "full_source_identity": {
+        "bytes": 1627,
+        "sha256": "6c3299eae0287e53c93ff76f101a88d19642c0b8fbf85ce7dd14e3bde313fd18",
+        "git_blob_sha1": "c76af37647dfb64e29ccb23cd6d459acaa5e8d32",
+        "git_blob_matches": true
+      }
+    },
+    {
+      "id": "G-PIN-DISPATCH",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/feature-gaps/damage-action-dispatch-20261108/SOURCE_PINS.json",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/damage-action-dispatch-20261108/SOURCE_PINS.json",
+      "git_blob_reported": "01ea9953a715515117921c7c1ea8c350a32ceb8f",
+      "full_source_retrieved": true,
+      "source_level": "existing-static-gs-archive",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 13,
+          "text": "{\n  \"scope\": \"Action jump table and effectful action10/11 handlers; not full death or ongoing reaction\",\n  \"derived_sha256\": \"ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf\",\n  \"functions\": [\n    {\n      \"entry\": \"0x5ae43e\",\n      \"end_exclusive\": \"0x5ae881\",\n      \"bytes\": 1091,\n      \"sha256\": \"a085d96ccbdd901c600c13f56d0d4689941b3ff0318baeab0f97952cd4871127\",\n      \"fde_verified\": true,\n      \"evidence\": \"../damage-action-dispatch-20261108/5ae43e.asm\"\n    },\n    {",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/damage-action-dispatch-20261108/SOURCE_PINS.json#L1-L13",
+          "text_sha256": "7b371aff53461558b31c18184940a82c9102524b888a5e2049cb3fffa8b9f292"
+        }
+      ],
+      "full_source_identity": {
+        "bytes": 1055,
+        "sha256": "c8ef1e4970578a73677e42e5eda76db6228366caebaef0f733b462abdb09dc95",
+        "git_blob_sha1": "01ea9953a715515117921c7c1ea8c350a32ceb8f",
+        "git_blob_matches": true
+      }
+    },
+    {
+      "id": "G-PIN-DEATH",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/feature-gaps/npc-death-action-world-order-20261108/SOURCE_PINS.json",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/npc-death-action-world-order-20261108/SOURCE_PINS.json",
+      "git_blob_reported": "772f6e63492f92d4ebc20c4ff6d41cc110ea7ca4",
+      "full_source_retrieved": true,
+      "source_level": "existing-static-gs-archive",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 13,
+          "text": "{\n  \"scope\": \"Action8 complete body, selected early exits and reached tail; world region/list scheduling order. Not complete death implementation\",\n  \"derived_sha256\": \"ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf\",\n  \"functions\": [\n    {\n      \"entry\": \"0x5b6bfe\",\n      \"end_exclusive\": \"0x5b880c\",\n      \"bytes\": 7182,\n      \"sha256\": \"3d31a48ce53b19d3b0f963a86707d43b9fa824e560b9e723c7bfb9b77e18db1a\",\n      \"fde_verified\": true,\n      \"evidence\": \"../npc-death-action-world-order-20261108/5b6bfe.asm\"\n    },\n    {",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/npc-death-action-world-order-20261108/SOURCE_PINS.json#L1-L13",
+          "text_sha256": "799c21016989e7da74121456c9087bd8d11552e271f57ea14b9e81c4b767dd52"
+        }
+      ],
+      "full_source_identity": {
+        "bytes": 837,
+        "sha256": "9097d42b072c5a160797408b6893c601b5e5758bb957ec257b82b3081567ef82",
+        "git_blob_sha1": "772f6e63492f92d4ebc20c4ff6d41cc110ea7ca4",
+        "git_blob_matches": true
+      }
+    },
+    {
+      "id": "G-PIN-PHASE2",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/reverse/gs-ai/phase2/payload/evidence/verified-native-map.json",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/reverse/gs-ai/phase2/payload/evidence/verified-native-map.json",
+      "git_blob_reported": "61e218749c3406d832809131a24a23098d176bfa",
+      "full_source_retrieved": true,
+      "source_level": "existing-static-gs-archive",
+      "excerpts": [
+        {
+          "start_line": 3,
+          "end_line": 6,
+          "text": "  \"source\": {\n    \"repository\": \"balbalbal-tech/gs\",\n    \"revision\": \"5988037fa7f800370581c30c23d3b12a37655a9c\",\n    \"path\": \"SO2GameSvrD\",",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/reverse/gs-ai/phase2/payload/evidence/verified-native-map.json#L3-L6",
+          "text_sha256": "eefeaf2ad949b676403844c04ac70a73ea6f968f2fb8632ac3b18c4a3712cab6"
+        },
+        {
+          "start_line": 8,
+          "end_line": 10,
+          "text": "    \"bytes\": 4940324,\n    \"sha256\": \"882c89f3d328fbfcabe0d80746c3c6ee122270928dcc71a3c1a4ab5e27dbe884\",\n    \"gitBlob\": \"dc8bf07d56e203fba4999f2c08d2f87ad8c903cc\"",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/reverse/gs-ai/phase2/payload/evidence/verified-native-map.json#L8-L10",
+          "text_sha256": "4c2ad27da52f8bdca4b77ad8b56f7123e80d8e0d2a489de457f931387e624946"
+        },
+        {
+          "start_line": 14,
+          "end_line": 22,
+          "text": "    \"bytes\": 26589960,\n    \"sha256\": \"ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf\",\n    \"inMemoryUnpackReproduced\": true,\n    \"elfClass\": 64,\n    \"endian\": \"little\",\n    \"machine\": \"x86-64\",\n    \"type\": \"EXEC\",\n    \"entry\": \"0x44c2f0\",\n    \"gnuBuildId\": \"89802bf6f9431c8a89b21b19955acd50bf4a07c7\"",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/reverse/gs-ai/phase2/payload/evidence/verified-native-map.json#L14-L22",
+          "text_sha256": "75e9171cd15998c70f1a55cd84f945e61ee4d07430293fcd495bbbf0d6459b90"
+        },
+        {
+          "start_line": 370,
+          "end_line": 376,
+          "text": "    {\n      \"start\": \"0x5b6276\",\n      \"endExclusive\": \"0x5b63df\",\n      \"bytes\": 361,\n      \"fileOffset\": \"0x1b6276\",\n      \"sha256\": \"82febf89b5285c6a47169839a9175b860edd7ff3594910ae53cd1138f408440b\"\n    },",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/reverse/gs-ai/phase2/payload/evidence/verified-native-map.json#L370-L376",
+          "text_sha256": "c9aeeac32fd0a3ea19a00d1a7a2f0ce0f465dca6ea79b75a38ca7d34d3c8a308"
+        },
+        {
+          "start_line": 384,
+          "end_line": 390,
+          "text": "    {\n      \"start\": \"0x5b880c\",\n      \"endExclusive\": \"0x5b9fb8\",\n      \"bytes\": 6060,\n      \"fileOffset\": \"0x1b880c\",\n      \"sha256\": \"a641b0cd31a800eaf4816d12ecd42006f14b27dafd1170b494fb30ad6ffd11e5\"\n    },",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/reverse/gs-ai/phase2/payload/evidence/verified-native-map.json#L384-L390",
+          "text_sha256": "ae55bb2debf4caf39fceccc96f2f8be45377dd234a41e3cff1f6d32b5689d7bd"
+        },
+        {
+          "start_line": 832,
+          "end_line": 838,
+          "text": "    {\n      \"start\": \"0x6494b0\",\n      \"endExclusive\": \"0x64959f\",\n      \"bytes\": 239,\n      \"fileOffset\": \"0x2494b0\",\n      \"sha256\": \"b1708b0c4df7ecc325cb09440de9e14d3ae5ced2e588f24725d498d6b00d3f3b\"\n    },",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/reverse/gs-ai/phase2/payload/evidence/verified-native-map.json#L832-L838",
+          "text_sha256": "f9cf48a1a66c505cbc39beacbe32ee84d1b57c207cf8e80aabfd352b81225733"
+        }
+      ],
+      "full_source_identity": {
+        "bytes": 57126,
+        "sha256": "3c7ee9409938b103b48bf756bba0fa567797da82b75229e5e9cbff41ce662823",
+        "git_blob_sha1": "61e218749c3406d832809131a24a23098d176bfa",
+        "git_blob_matches": true
+      }
+    },
+    {
+      "id": "C-701-CD",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "server/GS/NpcFreshConstruction/Recovered_Held701Cooldown.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server/GS/NpcFreshConstruction/Recovered_Held701Cooldown.cs",
+      "git_blob_reported": "a40f542e297125a7fe1cd6b1ca69aed28f7b2920",
+      "full_source_retrieved": true,
+      "source_level": "current-production-source-or-scope",
+      "excerpts": [
+        {
+          "start_line": 8,
+          "end_line": 42,
+          "text": "    internal NewOriginal701CooldownQuery NewQueryHeldOriginal701Cooldown(object owner,NewOwnedSkill701Cache cache,int id,uint frame,\n        Action<NewNpc701AdmissionStep> mark)\n    {\n        NewAssertAuthority(owner);\n        var child=child14d8??throw new InvalidOperationException(\"Missing real child14d8.\");\n        if(!NewHasInstalledOriginal701(owner)||id!=701||CurrentKindAt15c!=0||ReadKnownDword(0x14d8)!=(uint)CurrentIndexAt0c)\n            throw new InvalidOperationException(\"Actual installed original701 root/child index required.\");\n        var header=child.HeaderAt278;int at=0x14d8+0x278;\n        bool same=NewPointerIsNull(owner,at+0x10)==(header.RootAt10 is null)&&\n            NewTryReadScalar(owner,at+0x28,8,out ulong count)&&count==header.CountAt28&&\n            new[]{0x18,0x20}.All(o=>currentReferences.TryGetValue(at+o,out var p)&&ReferenceEquals(p,header.HeaderAt08));\n        if(!same)throw new InvalidOperationException(\"Current root278 projection differs from its actual held child.\");\n        var groups=new List<NewOriginal701GroupQuery>();int lookups=0,comparisons=0;\n        NewOriginal701CooldownQuery Stop(uint pc,string why)=>new(false,pc,why,null,same,lookups,comparisons,groups.ToArray());\n        bool Find(int key,uint pc)\n        {\n            var found=child.NewFindOriginalFreshCooldown(key);lookups++;comparisons+=found.ComparedNodes;\n            mark(new(pc,\"OriginalTimerFind\",at,0,found.Supported?(found.Found?1u:0u):null));\n            return found.Supported&&!found.Found; //Only genuinely constructed empty-tree path, never a default timestamp.\n        }\n        if(!Find(id,0x6b5459))return Stop(0x6b5459,\"Nonempty/unknown actual timer tree requires the unrecovered timestamp producer.\");\n        mark(new(0x6b5484,\"MissingOwnTimerRemaining0\",-1,4,0));\n        for(int index=0;;index++)\n        {\n            var group=cache.NewQueryOriginal701CooldownGroup(id,index);groups.Add(group);\n            mark(new(0x6b54b3,\"OriginalGroupQuery\",index,4,group.Value is{} v?unchecked((uint)v):null));\n            if(!group.Supported||group.Value is null)return Stop(group.BoundaryPc,\"Original group producer/normalizer is unavailable.\");\n            if(group.Value<=0)\n            {\n                mark(new(0x6b551c,\"CooldownReturned0\",-1,4,0));\n                return new(true,0x6b5522,\"Real empty timer find and finite owned group query completed.\",0,same,lookups,comparisons,groups.ToArray());\n            }\n            if(!Find(group.Value.Value,0x6b54d7))return Stop(0x6b54d7,\"Related nonempty timer path is unsupported.\");\n            mark(new(0x6b5502,\"MissingGroupTimerRemaining0\",-1,4,0));\n        }",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server/GS/NpcFreshConstruction/Recovered_Held701Cooldown.cs#L8-L42",
+          "text_sha256": "8c231b636a48653fd8d7a8aba913a2339febf590af5c4b4d6f6cb37292a66e0a"
+        }
+      ],
+      "full_source_identity": {
+        "bytes": 3017,
+        "sha256": "dfe3120e67c57d3a7da57cd57909880704f89f33fe9acb03356805d1aa353281",
+        "git_blob_sha1": "a40f542e297125a7fe1cd6b1ca69aed28f7b2920",
+        "git_blob_matches": true
+      }
+    },
+    {
+      "id": "C-701-TARGET",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/gs-npc-original701-target-admission/SCOPE.md",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/gs-npc-original701-target-admission/SCOPE.md",
+      "git_blob_reported": "167d775071033e003ff6094cb2dd892ed04f87f0",
+      "full_source_retrieved": true,
+      "source_level": "current-production-source-or-scope",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 9,
+          "text": "# Original701 target-entry prefix, local bounded capability\n\nThis independent slice continues the same held handler after the finite cooldown result at 5b920b. It reaches 6a0776 through the actual source NPC index, the retained 701/L2 KSkill and level, and typed references to the current C+4/C+8 words. It performs a new 64140a UID lookup through the owned normal chain, same NPC pool, real empty kind4 chain and known eight-neighbor topology, rather than reusing the earlier handler target result. It stops at 6a0a55 with no callee success value. No action, damage, movement, timer insertion or full heartbeat is claimed.\n\n## Source boundary and correction\n\nThe caller binds root12F8 at 5b9212 and root12F4 at 5b9220, reads root0C at 5b922e, retains its earlier signed current-level local at 5b9231 and the same borrowed KSkill at 5b9237, then calls 6a0776 at 5b9246. The callee re-resolves that source in the same owned NPC table at 6a07bc. Positive level is checked against this exact KSkill+8 ID and the same cache owner's metadata+30 MaxExpand through 5d71b8(...,true). Foreign borrowed identities are rejected by the NEW capability before source metadata can be projected onto them.\n\nC operands are dereferenced from current held storage at 6a082e/6a0849. The finite -1 UID path reads current region then world and calls 64140a at 6a0871. Actual node+18 indices, pool reservations, root UID/lifetime, normal/kind4 list membership and the eight ordered neighbor slots are checked. Positive results are checked against the NEW bounded owner's actual exclusive table size, then re-resolved at 6a08bd. This capacity adapter does not claim the complete original global object or allocator. Missile -2, coordinate targeting, different worlds/regions, nonempty kind4 or neighbor membership remain unsupported.",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/gs-npc-original701-target-admission/SCOPE.md#L1-L9",
+          "text_sha256": "485d4672851286f78ee1b96f9655203f6b4bf997183268adea0d802d1f76be14"
+        },
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "text": "The new call reads actual target E8 and resolves it in the same pool. EC is read only when that lookup is nonnull; a matching owner UID reaches the explicitly unsupported recursive call at 5d0c84. Otherwise the action tests retain source short circuit and repeated reads. Action5/6 returns status0. Other actions read actual C1 then, if required, C2: C1 mask0x2 or (C1&0xC000)==0x4000 returns status1; otherwise C2 mask0x1 determines the status. True status stops before the unclosed 5d0f6c permission predicate at 6a090f. False status reaches 6a0a55. It is not a successful return from 6a0776.",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/gs-npc-original701-target-admission/SCOPE.md#L13-L13",
+          "text_sha256": "8861ea2b0155b2bc07de1a469c95821004a3d7b920eedf4e5769a3834a9a6c59"
+        }
+      ],
+      "full_source_identity": {
+        "bytes": 6459,
+        "sha256": "d116acb62e03c76836a72d1e92b0e6e8c0b57eaba14635f7ad56a2fb7910391b",
+        "git_blob_sha1": "167d775071033e003ff6094cb2dd892ed04f87f0",
+        "git_blob_matches": true
+      }
+    },
+    {
+      "id": "G-COST",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "docs/feature-gaps/skill-frame-periodic-gate-20261108/69ea1c.asm",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/skill-frame-periodic-gate-20261108/69ea1c.asm",
+      "git_blob_reported": "8d6badb1bae60b86de670863fa56a89a1cc38a5d",
+      "full_source_retrieved": true,
+      "source_level": "existing-static-gs-archive",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 11,
+          "text": "  69ea1c:\t55                   \tpush   rbp\n  69ea1d:\t48 89 e5             \tmov    rbp,rsp\n  69ea20:\t53                   \tpush   rbx\n  69ea21:\t48 81 ec 38 01 00 00 \tsub    rsp,0x138\n  69ea28:\t48 89 bd 08 ff ff ff \tmov    QWORD PTR [rbp-0xf8],rdi\n  69ea2f:\t89 b5 04 ff ff ff    \tmov    DWORD PTR [rbp-0xfc],esi\n  69ea35:\t89 95 00 ff ff ff    \tmov    DWORD PTR [rbp-0x100],edx\n  69ea3b:\t89 c8                \tmov    eax,ecx\n  69ea3d:\t44 89 c2             \tmov    edx,r8d\n  69ea40:\t88 85 fc fe ff ff    \tmov    BYTE PTR [rbp-0x104],al\n  69ea46:\t88 95 f8 fe ff ff    \tmov    BYTE PTR [rbp-0x108],dl",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/skill-frame-periodic-gate-20261108/69ea1c.asm#L1-L11",
+          "text_sha256": "62d939173836b4c0193b2ebab069db794e053117d6605497920d78de32c705d8"
+        },
+        {
+          "start_line": 471,
+          "end_line": 547,
+          "text": "  69f1db:\t48 8b 85 48 ff ff ff \tmov    rax,QWORD PTR [rbp-0xb8]\n  69f1e2:\t48 05 c0 01 00 00    \tadd    rax,0x1c0\n  69f1e8:\tbe 02 00 00 00       \tmov    esi,0x2\n  69f1ed:\t48 89 c7             \tmov    rdi,rax\n  69f1f0:\te8 45 56 e3 ff       \tcall   4d483a\n  69f1f5:\t3b 85 7c ff ff ff    \tcmp    eax,DWORD PTR [rbp-0x84]\n  69f1fb:\t0f 9c c0             \tsetl   al\n  69f1fe:\t84 c0                \ttest   al,al\n  69f200:\t74 43                \tje     69f245\n  69f202:\t80 bd fc fe ff ff 00 \tcmp    BYTE PTR [rbp-0x104],0x0\n  69f209:\t74 0a                \tje     69f215\n  69f20b:\tb8 00 00 00 00       \tmov    eax,0x0\n  69f210:\te9 dc 0d 00 00       \tjmp    69fff1\n  69f215:\t48 8b 85 48 ff ff ff \tmov    rax,QWORD PTR [rbp-0xb8]\n  69f21c:\t48 05 c0 01 00 00    \tadd    rax,0x1c0\n  69f222:\tb9 00 00 00 00       \tmov    ecx,0x0\n  69f227:\tba 01 00 00 00       \tmov    edx,0x1\n  69f22c:\tbe 02 00 00 00       \tmov    esi,0x2\n  69f231:\t48 89 c7             \tmov    rdi,rax\n  69f234:\te8 a7 b9 f6 ff       \tcall   60abe0\n  69f239:\tc7 85 5c ff ff ff 00 \tmov    DWORD PTR [rbp-0xa4],0x0\n  69f240:\t00 00 00\n  69f243:\teb 37                \tjmp    69f27c\n  69f245:\t0f b6 85 fc fe ff ff \tmovzx  eax,BYTE PTR [rbp-0x104]\n  69f24c:\t83 f0 01             \txor    eax,0x1\n  69f24f:\t84 c0                \ttest   al,al\n  69f251:\t74 29                \tje     69f27c\n  69f253:\t8b 85 7c ff ff ff    \tmov    eax,DWORD PTR [rbp-0x84]\n  69f259:\t89 c2                \tmov    edx,eax\n  69f25b:\tf7 da                \tneg    edx\n  69f25d:\t48 8b 85 48 ff ff ff \tmov    rax,QWORD PTR [rbp-0xb8]\n  69f264:\t48 05 c0 01 00 00    \tadd    rax,0x1c0\n  69f26a:\tb9 01 00 00 00       \tmov    ecx,0x1\n  69f26f:\tbe 02 00 00 00       \tmov    esi,0x2\n  69f274:\t48 89 c7             \tmov    rdi,rax\n  69f277:\te8 64 b9 f6 ff       \tcall   60abe0\n  69f27c:\t48 83 bd 50 ff ff ff \tcmp    QWORD PTR [rbp-0xb0],0x0\n  69f283:\t00\n  69f284:\t0f 84 ae 00 00 00    \tje     69f338\n  69f28a:\t83 bd 60 ff ff ff 00 \tcmp    DWORD PTR [rbp-0xa0],0x0\n  69f291:\t0f 8e a1 00 00 00    \tjle    69f338\n  69f297:\t48 8b 85 48 ff ff ff \tmov    rax,QWORD PTR [rbp-0xb8]\n  69f29e:\t48 05 c0 01 00 00    \tadd    rax,0x1c0\n  69f2a4:\tbe 0f 00 00 00       \tmov    esi,0xf\n  69f2a9:\t48 89 c7             \tmov    rdi,rax\n  69f2ac:\te8 89 55 e3 ff       \tcall   4d483a\n  69f2b1:\t3b 85 60 ff ff ff    \tcmp    eax,DWORD PTR [rbp-0xa0]\n  69f2b7:\t0f 9c c0             \tsetl   al\n  69f2ba:\t84 c0                \ttest   al,al\n  69f2bc:\t74 43                \tje     69f301\n  69f2be:\t80 bd fc fe ff ff 00 \tcmp    BYTE PTR [rbp-0x104],0x0\n  69f2c5:\t74 0a                \tje     69f2d1\n  69f2c7:\tb8 00 00 00 00       \tmov    eax,0x0\n  69f2cc:\te9 20 0d 00 00       \tjmp    69fff1\n  69f2d1:\t48 8b 85 48 ff ff ff \tmov    rax,QWORD PTR [rbp-0xb8]\n  69f2d8:\t48 05 c0 01 00 00    \tadd    rax,0x1c0\n  69f2de:\tb9 00 00 00 00       \tmov    ecx,0x0\n  69f2e3:\tba 00 00 00 00       \tmov    edx,0x0\n  69f2e8:\tbe 0f 00 00 00       \tmov    esi,0xf\n  69f2ed:\t48 89 c7             \tmov    rdi,rax\n  69f2f0:\te8 eb b8 f6 ff       \tcall   60abe0\n  69f2f5:\tc7 85 5c ff ff ff 00 \tmov    DWORD PTR [rbp-0xa4],0x0\n  69f2fc:\t00 00 00\n  69f2ff:\teb 37                \tjmp    69f338\n  69f301:\t0f b6 85 fc fe ff ff \tmovzx  eax,BYTE PTR [rbp-0x104]\n  69f308:\t83 f0 01             \txor    eax,0x1\n  69f30b:\t84 c0                \ttest   al,al\n  69f30d:\t74 29                \tje     69f338\n  69f30f:\t8b 85 60 ff ff ff    \tmov    eax,DWORD PTR [rbp-0xa0]\n  69f315:\t89 c2                \tmov    edx,eax\n  69f317:\tf7 da                \tneg    edx\n  69f319:\t48 8b 85 48 ff ff ff \tmov    rax,QWORD PTR [rbp-0xb8]\n  69f320:\t48 05 c0 01 00 00    \tadd    rax,0x1c0\n  69f326:\tb9 01 00 00 00       \tmov    ecx,0x1\n  69f32b:\tbe 0f 00 00 00       \tmov    esi,0xf\n  69f330:\t48 89 c7             \tmov    rdi,rax\n  69f333:\te8 a8 b8 f6 ff       \tcall   60abe0",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/skill-frame-periodic-gate-20261108/69ea1c.asm#L471-L547",
+          "text_sha256": "1b24f4a3938ca611de571a2ac10efa6829ed7ee0bbae4f89c6db0880d6017419"
+        },
+        {
+          "start_line": 959,
+          "end_line": 967,
+          "text": "  69fa07:\t48 8d 04 03          \tlea    rax,[rbx+rax*1]\n  69fa0b:\t48 05 30 01 00 00    \tadd    rax,0x130\n  69fa11:\t8b 40 08             \tmov    eax,DWORD PTR [rax+0x8]\n  69fa14:\t39 c1                \tcmp    ecx,eax\n  69fa16:\t0f 9c c0             \tsetl   al\n  69fa19:\t84 c0                \ttest   al,al\n  69fa1b:\t74 0a                \tje     69fa27\n  69fa1d:\tb8 00 00 00 00       \tmov    eax,0x0\n  69fa22:\te9 ca 05 00 00       \tjmp    69fff1",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/skill-frame-periodic-gate-20261108/69ea1c.asm#L959-L967",
+          "text_sha256": "4237e5cd8848941adc9112e9cba86fbe49ba6488189248a5b49e0586577a11cf"
+        },
+        {
+          "start_line": 1324,
+          "end_line": 1328,
+          "text": "  69ffeb:\t8b 85 5c ff ff ff    \tmov    eax,DWORD PTR [rbp-0xa4]\n  69fff1:\t48 81 c4 38 01 00 00 \tadd    rsp,0x138\n  69fff8:\t5b                   \tpop    rbx\n  69fff9:\tc9                   \tleave\n  69fffa:\tc3                   \tret",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/docs/feature-gaps/skill-frame-periodic-gate-20261108/69ea1c.asm#L1324-L1328",
+          "text_sha256": "72db47318a9f353777f5ea890d79a9fb0542bb31f844e2aea25bd0682f8bfbb2"
+        }
+      ],
+      "full_source_identity": {
+        "bytes": 69387,
+        "sha256": "f0fd183a86c147f39c2fe00eb67991f44e1ecaa0a1fb0883b1038463c64ebb67",
+        "git_blob_sha1": "8d6badb1bae60b86de670863fa56a89a1cc38a5d",
+        "git_blob_matches": true
+      },
+      "displayed_machine_code_verification": {
+        "entry": "0x69ea1c",
+        "end_exclusive": "0x69fffb",
+        "bytes": 5599,
+        "sha256": "d16663014c5ce9ca5d41705b2e1d4a7f3537f20d238a1b45866d98adba060650",
+        "matched_existing_pin": true,
+        "fresh_elf_verified": false
+      }
+    },
+    {
+      "id": "C-OBSERVED",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "server-business/Online/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs",
+      "git_blob_reported": "e119e628f94d44710af3117d4a7b39a02b1ae1b0",
+      "full_source_retrieved": true,
+      "source_level": "current-production-source-or-scope",
+      "excerpts": [
+        {
+          "start_line": 274,
+          "end_line": 380,
+          "text": " private NewObservedPreparedStrikeState FinishObservedPrepared(string phase,string code,NewConfiguredAll31AttackResult? result=null)\n {\n  var r=observedPreparedPending?.Request??observedPreparedLastRequest??throw new InvalidOperationException(\"observedPrepared_terminal_without_request\");\n  observedPreparedTerminal=new(1,NewConfiguredObservedPreparedStrikeProtocol.Mode,NewConfiguredObservedPreparedStrikeProtocol.Slot,r.Scope,r.PreparationSequence,r.Attack.RequestSequence,phase,code,0,result);\n  var detached=observedPreparedPending;observedPreparedPending=null;\n  try{return observedPreparedTerminal;}finally{save.Aggregate.RetireObservedCommitContext(detached?.Context);}\n }\n internal NewObservedPreparedStrikeReply StartObservedPreparedStrike(NewObservedPreparedStrikeStart request)\n {\n  NewConfiguredObservedPreparedStrikeProtocol.Validate(request);\n  lock(gate)\n  {\n   if(!observedPreparedBound||observedPreparedRetired)return ObservedPreparedReject(\"not_negotiated\");\n   if(observedPreparedOutcomeUnknown||IsFaulted){LockObservedPreparedFault();return ObservedPreparedReject(\"outcome_unknown_locked\");}\n   if(observedPreparedSettling||observedPreparedObserving)return ObservedPreparedReject(\"busy\");\n   if(!ObservedPreparedNow(out long now)){RetireObservedPreparedStrike(\"clock\");return ObservedPreparedReject(\"clock\");}\n   if(request.Scope!=observedPreparedScope)return ObservedPreparedReject(\"scope\",now);\n   if(request.PreparationSequence==observedPreparedSequence)\n    return request==observedPreparedLastRequest?new(true,\"Replay\",ObservedPreparedState(now)):ObservedPreparedReject(\"sequence_conflict\",now);\n   if(request.PreparationSequence<observedPreparedSequence)return ObservedPreparedReject(\"stale_sequence\",now);\n   if(observedPreparedPending is not null)return ObservedPreparedReject(\"busy\",now);\n   if(!ObservedPreparedOwner(out var p,out var reason))return ObservedPreparedReject(reason,now);\n   if(request.Attack.WorldRevision!=p.Revision||request.Attack.RequestSequence<=lastRequest)return ObservedPreparedReject(\"attack_scope_or_sequence\",now);\n   if(!ObservedPreparedTarget(request.Attack,out reason))return ObservedPreparedReject(reason,now);\n   var original=new XinWuLin.All31Combat.ObservedAttackRequest(new(request.Attack.RequestSequence,request.Attack.MapId,request.Attack.MapEpoch,request.Attack.WorldRevision,request.Attack.EntityId,request.Attack.Generation,request.Attack.TargetRevision),request.Attack.RuntimePoseRevision!.Value);\n   ObservedCommitContext context;\n   try{context=save.Aggregate.CaptureObservedCommitContext(save.OwnerLease!,TalkFamilyOwnedJournal,save.Aggregate.Read(),original);}\n   catch(XinWuLin.NewQuest1201.Persistence.QuestStoreConflictException){return ObservedPreparedReject(\"capture_scope\",now);}\n   observedPreparedSequence=request.PreparationSequence;observedPreparedLastRequest=request;observedPreparedTerminal=null;\n   observedPreparedPending=new(request,p,checked(now+NewConfiguredObservedPreparedStrikeProtocol.PreparationMilliseconds),context);\n   return new(true,\"Preparing\",ObservedPreparedState(now));\n  }\n }\n // Read is never a settlement trigger. Caller still owns complete-health reconciliation after Committed.\n internal NewObservedPreparedStrikeReply ReadObservedPreparedStrike(NewObservedPreparedStrikeControl request)\n {\n  NewConfiguredObservedPreparedStrikeProtocol.Validate(request);\n  lock(gate)\n  {\n   if(!observedPreparedBound||request.Scope!=observedPreparedScope)return ObservedPreparedReject(\"scope\");\n   if(request.PreparationSequence!=observedPreparedSequence)return ObservedPreparedReject(\"unknown_preparation\");\n   if(IsFaulted){LockObservedPreparedFault();return new(true,\"OutcomeUnknownLocked\",observedPreparedTerminal);}\n   if(observedPreparedSettling||observedPreparedObserving)return new(true,\"Settling\",ObservedPreparedState(0));\n   if(!ObservedPreparedNow(out long now)){RetireObservedPreparedStrike(\"clock\");return new(true,\"Retired\",ObservedPreparedState(0));}\n   return new(true,\"Snapshot\",ObservedPreparedState(now));\n  }\n }\n internal NewObservedPreparedStrikeReply CancelObservedPreparedStrike(NewObservedPreparedStrikeControl request)\n {\n  NewConfiguredObservedPreparedStrikeProtocol.Validate(request);\n  lock(gate)\n  {\n   if(!observedPreparedBound||request.Scope!=observedPreparedScope||request.PreparationSequence!=observedPreparedSequence)return ObservedPreparedReject(\"scope_or_sequence\");\n   if(observedPreparedOutcomeUnknown||IsFaulted){LockObservedPreparedFault();return ObservedPreparedReject(\"outcome_unknown_locked\");}\n   if(observedPreparedSettling||observedPreparedObserving)return ObservedPreparedReject(\"settling\");\n   if(observedPreparedPending is null)return new(true,\"Terminal\",observedPreparedTerminal);\n   // The serialized cancel wins until the actual settlement call begins, even if the due timestamp has passed.\n   return new(true,\"Cancelled\",FinishObservedPrepared(\"Cancelled\",\"Cancelled:explicit\"));\n  }\n }\n // Must be called independently of ordinary Tick's stationary/respawn schedule by the future Host integration.\n internal NewObservedPreparedStrikeState? AdvanceObservedPreparedStrike()\n {\n  lock(gate)\n  {\n   if(observedPreparedPending is not{} pending||observedPreparedSettling||observedPreparedObserving)return observedPreparedTerminal;\n   try\n   {\n   if(observedPreparedOutcomeUnknown||IsFaulted){observedPreparedOutcomeUnknown=true;return FinishObservedPrepared(\"OutcomeUnknown\",\"OutcomeUnknown:owner_fault\");}\n   if(!ObservedPreparedNow(out long now)){RetireObservedPreparedStrike(\"clock\");return observedPreparedTerminal;}\n   if(!ObservedPreparedOwner(out var p,out var reason)||p!=pending.Position)return FinishObservedPrepared(\"Cancelled\",\"Cancelled:\"+(reason==\"owner\"&&p!=pending.Position?\"position\":reason));\n   if(!ObservedPreparedTarget(pending.Request.Attack,out reason))return FinishObservedPrepared(\"Cancelled\",\"Cancelled:\"+reason);\n   if(now<pending.Due)return ObservedPreparedState(now);\n   observedPreparedSettling=true;\n    // Private existing owned path, not a global bypass flag. Public Attack stays blocked throughout callbacks.\n    var result=AttackOwned(pending.Request.Attack,pending.Context);\n    if(result.Code==\"Committed\")return FinishObservedPrepared(\"Committed\",\"Committed\",result);\n    if(result.Code.StartsWith(\"Rejected:\",StringComparison.Ordinal))return FinishObservedPrepared(\"Rejected\",result.Code,result);\n    observedPreparedOutcomeUnknown=true;return FinishObservedPrepared(\"OutcomeUnknown\",\"OutcomeUnknown:attack_result\");\n   }\n   catch\n   {\n    // Even if in-memory HP has not changed, save publication may already have happened. No retry or cancellation.\n    observedPreparedOutcomeUnknown=true;return FinishObservedPrepared(\"OutcomeUnknown\",\"OutcomeUnknown:settlement_exception\");\n   }\n   finally{if(observedPreparedSettling){observedPreparedSettling=false;save.Aggregate.RetireObservedCommitContext(pending.Context);}}\n  }\n }\n private void LockObservedPreparedFault()\n {\n  observedPreparedOutcomeUnknown=true;\n  if(observedPreparedPending is not null&&!observedPreparedSettling)FinishObservedPrepared(\"OutcomeUnknown\",\"OutcomeUnknown:owner_fault\");\n }\n private void RetireObservedPreparedStrike(string reason)\n {\n  observedPreparedRetired=true;\n  if(observedPreparedPending is not null&&!observedPreparedSettling)\n  {\n   // A Store/core failure may precede this owner's next Read/Advance. Retirement cannot relabel uncertainty as cancellation.\n   if(observedPreparedOutcomeUnknown||IsFaulted)LockObservedPreparedFault();\n   else FinishObservedPrepared(\"Cancelled\",\"Cancelled:\"+reason);\n  }\n }\n private NewConfiguredAll31AttackResult ObservedPreparedOrdinaryRejected(NewConfiguredAll31Attack request)\n {\n  var p=position();var s=core.Snapshot();return new(1,request.RequestSequence,p.ClientMapId,p.MapEpoch,p.Revision,\"Rejected:observedPrepared_strike_busy\",s.InstanceId,s.Revision,core.Checkpoint);\n }",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/Online/New_ConfiguredManualLevelCombatSession.PreparedStrike.cs#L274-L380",
+          "text_sha256": "969ae83ef72740e4b7756fd1032bfb172c956796ead25ef0077d59cefd94d4d3"
+        }
+      ],
+      "full_source_identity": {
+        "bytes": 26253,
+        "sha256": "8d4aee7bf7589120cc66dc12a3d319c8601db8d410ba811d57ec7d74eb99cc73",
+        "git_blob_sha1": "e119e628f94d44710af3117d4a7b39a02b1ae1b0",
+        "git_blob_matches": true
+      }
+    },
+    {
+      "id": "C-CORE",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "server-business/All31Combat/core/WorldCombatCore.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/All31Combat/core/WorldCombatCore.cs",
+      "git_blob_reported": "a5532c8765fb2e2e057bb1cc54ee558f2a515097",
+      "full_source_retrieved": true,
+      "source_level": "current-production-source-or-scope",
+      "excerpts": [
+        {
+          "start_line": 80,
+          "end_line": 132,
+          "text": "    public AttackOutcome Attack(OwnerHandle handle,AttackIntent request)=>AttackInternal(handle,request,null);\n    public AttackOutcome AttackAtRuntimePose(OwnerHandle handle,AttackIntent request,long expectedPoseRevision)=>AttackInternal(handle,request,expectedPoseRevision);\n    private sealed record ObservedInvocation(ObservedAttackRequest Original,ObservedAttackRequest Settlement,ICombatCommitContext Context);\n    public AttackOutcome AttackObservedAtRuntimePose(OwnerHandle handle,ObservedAttackRequest original,ObservedAttackRequest settlement,ICombatCommitContext context)\n    {\n        if(journal is not IObservedAttackJournal||original is null||settlement is null||context is null||original.Intent is null||original.Intent!=settlement.Intent||original.PoseRevision<1||settlement.PoseRevision<1)return new(\"Rejected:observed_context_shape\");\n        return AttackInternal(handle,settlement.Intent,settlement.PoseRevision,new(original,settlement,context));\n    }\n    private AttackOutcome AttackInternal(OwnerHandle handle,AttackIntent request,long? expectedPoseRevision,ObservedInvocation? observed=null)\n    {\n        lock(gate)\n        {\n            if(!Writable)return new(faulted?\"CommitOutcomeUnknown\":\"Rejected:closed_or_reentrant\");\n            if(owner is null||handle is null||!ReferenceEquals(owner,handle)||!ownerAlive||worldRevision<1)return new(\"Rejected:owner\");\n            if(request is null||request.RequestSequence<=lastRequest||request.RequestSequence<=0)return new(\"Rejected:sequence\");\n            if(request.MapId!=state.MapId||request.MapEpoch!=state.MapEpoch||request.WorldRevision!=worldRevision)return new(\"Rejected:scope\");\n            if((runtimePoses is null&&ordinaryPoses is null)!=(expectedPoseRevision is null)||expectedPoseRevision is <1)return new(\"Rejected:runtime_pose_policy\");\n            int index=-1;for(int i=0;i<state.Targets.Length;i++)if(state.Targets[i].Identity.EntityId==request.EntityId){index=i;break;}\n            if(index<0)return new(\"Rejected:source_target\");var target=state.Targets[index];\n            if(target.Generation!=request.Generation||target.Revision!=request.TargetRevision)return new(\"Rejected:life_revision\");\n            if(target.Hp<=0)return new(\"Rejected:dead\");\n            if(state.Revision>=NewCombatPolicy.MaximumMutations||target.Revision==long.MaxValue)return new(\"Rejected:budget\");\n            if(!Clock(out long now))return new(\"Rejected:clock\");\n            if(state.LastAcceptedAttackAtMilliseconds>=0&&now-state.LastAcceptedAttackAtMilliseconds<NewCombatPolicy.CooldownMilliseconds)return new(\"Rejected:cooldown\");\n            RuntimeHitObservation? runtimeHit=null;double targetX=target.Identity.X,targetZ=target.Identity.Z;\n            if(runtimePoses is not null||ordinaryPoses is not null)\n            {\n                RuntimeTargetPoseObservation? pose=null;var query=new RuntimeTargetPoseQuery(this,state.InstanceId,state.MapId,state.MapEpoch,target);\n                try{inExternalCall=true;pose=ordinaryPoses is not null?ordinaryPoses.CaptureOrdinaryPose(query):runtimePoses!.Capture(query);}catch{return new(\"Rejected:runtime_pose\");}finally{inExternalCall=false;}\n                if(!(ordinaryPoses is not null?OrdinaryRuntimeCombatPolicy.PoseValid(query,pose):(prototypePolicy?.PoseValid(query,pose)??FieldRuntimeCombatPolicy.PoseValid(query,pose)))||pose!.PoseRevision!=expectedPoseRevision)return new(\"Rejected:runtime_pose\");\n                targetX=pose.X;targetZ=pose.Z;runtimeHit=new(ordinaryPoses is not null?OrdinaryRuntimeCombatPolicy.Id:state.PolicyId,worldRevision,ownerX,ownerZ,pose);\n            }\n            double dx=ownerX-targetX,dz=ownerZ-targetZ;if(dx*dx+dz*dz>NewCombatPolicy.Range*NewCombatPolicy.Range)return new(\"Rejected:range\");\n            TrainingDamageBinding? damageBinding=null;\n            if(journal is ITrainingDamageCombatJournal {UsesTrainingDamage:true} damageJournal)\n            {\n                try{inExternalCall=true;damageBinding=damageJournal.CaptureDamageBinding(new(this,state.InstanceId,state.MapId,state.MapEpoch,target));}catch{return new(\"Rejected:damage_binding\");}finally{inExternalCall=false;}\n                if(!NewTrainingDamagePolicy.BindingShape(damageBinding))return new(\"Rejected:damage_policy\");\n            }\n            bool admitted=false;try{inExternalCall=true;admitted=geometry.Admits(new(state.MapId,state.MapEpoch,ownerX,ownerZ,targetX,targetZ));}catch{admitted=false;}finally{inExternalCall=false;}\n            if(!admitted)return new(\"Rejected:geometry\");\n            int damage=Math.Min(target.Hp,damageBinding?.BaseDamage??NewCombatPolicy.Damage),hp=target.Hp-damage;\n            var afterTarget=target with{Hp=hp,Revision=target.Revision+1,DiedAtMilliseconds=hp==0?now:null};\n            var after=state with{Revision=state.Revision+1,LastAcceptedAttackAtMilliseconds=now,Targets=state.Targets.SetItem(index,afterTarget)};\n            string? deathId=hp==0?$\"{state.InstanceId}:{target.Identity.EntityId}:{target.Generation}\":null;\n            var mutation=Proposal(\"Damage\",after,target.Identity.EntityId,damage,hp==0?state.CharacterId:null,deathId,now,runtimeHit);\n            if(damageBinding is not null){mutation=mutation with{DamageBinding=damageBinding,MutationSha256=\"\"};mutation=mutation with{MutationSha256=NewCombatPolicy.Hash(mutation)};}\n            // Allocate the candidate before persistence; it remains private until exact acknowledgement.\n            DeathReceipt? receipt=hp==0?new DeathReceipt(mutation,target.Hp):null;\n            if(!(observed is null?Publish(mutation):PublishObserved(mutation,observed)))return new(faulted?\"CommitOutcomeUnknown\":\"Rejected:commit\");\n            lastRequest=request.RequestSequence;\n            if(receipt is not null)issued.Add(receipt.DeathId,receipt);\n            return new(\"Committed\",damage,afterTarget,receipt){SourceDamageOutcome=damageBinding?.Source?.Resolution.Outcome.ToString().ToLowerInvariant()};",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/All31Combat/core/WorldCombatCore.cs#L80-L132",
+          "text_sha256": "580723fe1ad1ec1c5d7376a9abaf5f0d8a4cb6c3c8885a1ac88cabb457d10101"
+        },
+        {
+          "start_line": 190,
+          "end_line": 206,
+          "text": "    private bool Publish(CombatMutation p)\n    {\n        JournalAcknowledgement? ack=null;\n        try{inExternalCall=true;ack=journal.Commit(p);}catch{faulted=true;return false;}finally{inExternalCall=false;}\n        if(ack is null||ack.Status==JournalStatus.OutcomeUnknown){faulted=true;return false;}\n        if(ack.Status==JournalStatus.Rejected)return false;\n        if(ack.Status!=JournalStatus.Committed||ack.MutationSha256!=p.MutationSha256||ack.Checkpoint!=p.AfterCheckpoint){faulted=true;return false;}\n        state=p.After;checkpoint=p.AfterCheckpoint;return true;\n    }\n    private bool PublishObserved(CombatMutation p,ObservedInvocation observed)\n    {\n        JournalAcknowledgement? ack=null;\n        try{inExternalCall=true;ack=((IObservedAttackJournal)journal).CommitObserved(this,observed.Original,observed.Settlement,p,observed.Context);}catch{faulted=true;return false;}finally{inExternalCall=false;}\n        if(ack is null||ack.Status==JournalStatus.OutcomeUnknown){faulted=true;return false;}\n        if(ack.Status==JournalStatus.Rejected)return false;\n        if(ack.Status!=JournalStatus.Committed||ack.MutationSha256!=p.MutationSha256||ack.Checkpoint!=p.AfterCheckpoint){faulted=true;return false;}\n        state=p.After;checkpoint=p.AfterCheckpoint;return true;",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/All31Combat/core/WorldCombatCore.cs#L190-L206",
+          "text_sha256": "3850473f32314b77793c97bced25f33772a3241d6ec0d101ee4003b84ff48254"
+        }
+      ],
+      "full_source_identity": {
+        "bytes": 20268,
+        "sha256": "19c15dfb5eb2f5c07491811735b30837b88cb7e15ee19171d34cc3009e79b978",
+        "git_blob_sha1": "a5532c8765fb2e2e057bb1cc54ee558f2a515097",
+        "git_blob_matches": true
+      }
+    },
+    {
+      "id": "C-WIRE",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "shared/New_ConfiguredObservedPreparedStrikeProtocol.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/shared/New_ConfiguredObservedPreparedStrikeProtocol.cs",
+      "git_blob_reported": "8783eb713b6469ebb51a77a42a5b364e4471e5db",
+      "full_source_retrieved": true,
+      "source_level": "current-production-source-or-scope",
+      "full_source_identity": {
+        "bytes": 4664,
+        "sha256": "7d74b7f5896d92505d1563192a9f678e36b82e94e87023d3ee49473fed7bf8c2",
+        "git_blob_sha1": "8783eb713b6469ebb51a77a42a5b364e4471e5db",
+        "git_blob_matches": true
+      },
+      "excerpts": [
+        {
+          "start_line": 5,
+          "end_line": 9,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/shared/New_ConfiguredObservedPreparedStrikeProtocol.cs#L5-L9",
+          "text": "public static class NewConfiguredObservedPreparedStrikeProtocol\n{\n public const string Mode=\"NEW-configured-observed-prepared-ordinary-strike-v2\";\n public const string Slot=\"prepared-ordinary-strike\";\n public const int PreparationMilliseconds=300;",
+          "text_sha256": "9e0e5d18ab1859351b3ad403b6568cd90b17811fafba22e1756d369303d24171"
+        }
+      ]
+    },
+    {
+      "id": "C-CONTRACT",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1a1a5d288a5a1f890e02173223e33e868efef794",
+      "path": "server-business/All31Combat/core/Contracts.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/All31Combat/core/Contracts.cs",
+      "git_blob_reported": "f69cf411f9ee512ad46dcbb929809f3227ef039e",
+      "full_source_retrieved": true,
+      "source_level": "current-production-source-or-scope",
+      "full_source_identity": {
+        "bytes": 7320,
+        "sha256": "5090cf253577f69fefbdd7e3df16999814203432113db4104f4377458fdc5e93",
+        "git_blob_sha1": "f69cf411f9ee512ad46dcbb929809f3227ef039e",
+        "git_blob_matches": true
+      },
+      "excerpts": [
+        {
+          "start_line": 7,
+          "end_line": 13,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1a1a5d288a5a1f890e02173223e33e868efef794/server-business/All31Combat/core/Contracts.cs#L7-L13",
+          "text": "public static class NewCombatPolicy\n{\n    public const string Id=\"NEW-all31-source-gated-fixed-combat-v1\";\n    public const int MaximumHp=100,Damage=25,CooldownMilliseconds=750,RespawnMilliseconds=30_000;\n    public const int MaximumMutations=4096;\n    public const long MaximumLogicalMilliseconds=315_360_000_000L; // NEW ten-year bound, not wall-clock time.\n    public const double Range=1.5;",
+          "text_sha256": "0faec7218eb899e17c7de4e84f33291334d76301eef9a0c965323ddce102e868"
+        }
+      ]
+    }
+  ],
+  "known_gaps": [
+    "Immediate dispatch table 0x138760c selector 8 and the selector reaching 0x5ac29e were not obtained; do not infer either from numeric queue action 8.",
+    "Callee 0x6b421e effects and nonempty timer producer were not closed; do not label its zero argument a CD refund.",
+    "No same-version server path for Unity client 187/189/197/198/199 was established.",
+    "Effect dispatch and notification submission are not evidence of damage, delivery, persistence or complete death."
+  ],
+  "runtime_validation": {
+    "compiler": false,
+    "host": false,
+    "game": false,
+    "godot": false,
+    "original_elf": false,
+    "lua": false
+  },
+  "archived_queue_table_check": {
+    "table_va": "0x1387714",
+    "raw_bytes": 124,
+    "action": 8,
+    "decoded_target": "0x5ae673",
+    "matched_archived_entry": true,
+    "immediate_table_0x138760c_not_inferred": true
+  }
+}
