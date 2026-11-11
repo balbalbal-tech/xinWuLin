@@ -2,7 +2,8 @@ using Jianxia2.Shared.ConfiguredWorld;
 namespace Jianxia2.Client.Business;
 
 // NEW single-item training presentation state. No inventory or equipment is inferred locally.
-public sealed record NewTrainingEquipmentClientContext(object Transport,long LocalGeneration,long ReceiveGeneration,NewTrainingEquipmentOwner Owner);
+public sealed record NewTrainingEquipmentClientContext(object Transport,long LocalGeneration,long ReceiveGeneration,NewTrainingEquipmentOwner Owner)
+{ public NewDefault1267Agreement? Default1267 {get;init;} }
 public sealed class NewTrainingEquipmentClientState
 {
  private sealed record Flight(NewTrainingEquipmentRequest Request,NewTrainingEquipmentClientContext Context,long At,NewTrainingEquipmentSnapshot? Before,long View);
@@ -26,11 +27,11 @@ public sealed class NewTrainingEquipmentClientState
  public long ViewGeneration=>view;
  public NewTrainingEquipmentAction PromptAction=>prompt?.Action??NewTrainingEquipmentAction.None;
  public NewTrainingEquipmentClientState(TimeProvider? time=null)=>clock=time??TimeProvider.System;
- private static bool SameSession(NewTrainingEquipmentClientContext a,NewTrainingEquipmentClientContext b)=>ReferenceEquals(a.Transport,b.Transport)&&a.LocalGeneration==b.LocalGeneration&&a.ReceiveGeneration==b.ReceiveGeneration&&a.Owner.CharacterId==b.Owner.CharacterId&&a.Owner.Connection==b.Owner.Connection;
+ private static bool SameSession(NewTrainingEquipmentClientContext a,NewTrainingEquipmentClientContext b)=>ReferenceEquals(a.Transport,b.Transport)&&a.LocalGeneration==b.LocalGeneration&&a.ReceiveGeneration==b.ReceiveGeneration&&a.Owner.CharacterId==b.Owner.CharacterId&&a.Owner.Connection==b.Owner.Connection&&a.Default1267==b.Default1267;
  private bool Current(NewTrainingEquipmentClientContext? c)=>!Faulted&&authenticated is{} a&&c is not null&&SameSession(a,c)&&NewTrainingEquipmentProtocol.OwnerShape(c.Owner);
  public void Authenticate(NewTrainingEquipmentClientContext c,string policySha)
  {
-  if(c.LocalGeneration<=0||c.ReceiveGeneration<=0||!NewTrainingEquipmentProtocol.OwnerShape(c.Owner)||policySha!=NewTrainingEquipmentProtocol.PolicySha256)throw new InvalidDataException("training_client_authentication");
+  if(!NewTrainingEquipmentProtocol.AgreementShape(c.Default1267)||c.LocalGeneration<=0||c.ReceiveGeneration<=0||!NewTrainingEquipmentProtocol.OwnerShape(c.Owner)||policySha!=NewTrainingEquipmentProtocol.PolicySha256)throw new InvalidDataException("training_client_authentication");
   if(lastAuthenticated is{} prior&&(c.LocalGeneration<=prior.LocalGeneration||ReferenceEquals(c.Transport,prior.Transport)&&c.ReceiveGeneration<=prior.ReceiveGeneration))throw new InvalidDataException("training_client_new_authenticated_session_required");
   Invalidate();authenticated=lastAuthenticated=c;policy=policySha;OutcomeUnknown=false;Faulted=false;Status="未读取";
  }
@@ -48,8 +49,8 @@ public sealed class NewTrainingEquipmentClientState
  private NewTrainingEquipmentRequest Issue(NewTrainingEquipmentClientContext c,NewTrainingEquipmentOperation operation,NewTrainingEquipmentAction action=NewTrainingEquipmentAction.None,long revision=-1,string sha="",Guid ticket=default,uint npc=0)
  {
   if(flights.Count>=8)throw new InvalidDataException("training_client_request_budget");
-  var r=new NewTrainingEquipmentRequest(1,NewTrainingEquipmentProtocol.Mode,checked(++sequence),c.Owner,operation,action,revision,sha,ticket,npc);
-  if(!NewTrainingEquipmentProtocol.Shape(r))throw new InvalidDataException("training_client_request_shape");
+  var r=new NewTrainingEquipmentRequest(1,NewTrainingEquipmentProtocol.ModeFor(c.Default1267),checked(++sequence),c.Owner,operation,action,revision,sha,ticket,npc){Default1267=c.Default1267};
+  if(!NewTrainingEquipmentProtocol.Shape(r,c.Default1267))throw new InvalidDataException("training_client_request_shape");
   if(operation is NewTrainingEquipmentOperation.Prepare or NewTrainingEquipmentOperation.Confirm)VerifiedSnapshot=null;
   flights.Add(r.RequestId,new(r,c,clock.GetTimestamp(),Last,view));return r;
  }
@@ -109,7 +110,7 @@ public sealed class NewTrainingEquipmentClientState
  }
  private void ValidateSnapshot(NewTrainingEquipmentSnapshot s,Flight f)
  {
-  if(!NewTrainingEquipmentProtocol.SnapshotShape(s)||s.PolicySha256!=policy||s.Owner!=f.Request.Owner)throw new InvalidDataException("training_client_snapshot_owner_policy");
+  if(!NewTrainingEquipmentProtocol.SnapshotShape(s,f.Context.Default1267)||s.PolicySha256!=policy||s.Owner!=f.Request.Owner)throw new InvalidDataException("training_client_snapshot_owner_policy");
   if(f.Before is{} before&&s.StoreRevision<before.StoreRevision)throw new InvalidDataException("training_client_root_rollback");
   if(f.Before is{} same&&s.StoreRevision==same.StoreRevision&&(s.AggregateSha256!=same.AggregateSha256||s.InventorySha256!=same.InventorySha256||s.OwnedQuantity!=same.OwnedQuantity||s.Claimed!=same.Claimed||s.Equipped!=same.Equipped||s.ClaimReceiptSha256!=same.ClaimReceiptSha256||s.LastOperationReceiptSha256!=same.LastOperationReceiptSha256||s.DamagePolicySha256!=same.DamagePolicySha256||s.BaseDamage!=same.BaseDamage||s.SourceWeaponMinimum!=same.SourceWeaponMinimum||s.SourceWeaponMaximum!=same.SourceWeaponMaximum))throw new InvalidDataException("training_client_same_root_changed");
  }
@@ -124,7 +125,7 @@ public sealed class NewTrainingEquipmentClientState
  }
  private bool ReceiveCore(NewTrainingEquipmentReply r,NewTrainingEquipmentClientContext c,Flight f)
  {
-  if(!NewTrainingEquipmentProtocol.ReplyShape(r))throw new InvalidDataException("training_client_reply_shape");
+  if(!NewTrainingEquipmentProtocol.ReplyShape(r,f.Context.Default1267))throw new InvalidDataException("training_client_reply_shape");
   flights.Remove(r.RequestId);bool visible=IsOpen&&f.View==view&&shown==c&&f.Request.Owner==c.Owner;
   if(!r.Accepted)
   {
