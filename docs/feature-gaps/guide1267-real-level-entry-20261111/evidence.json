@@ -1,0 +1,1036 @@
+{
+  "schema": "STATIC-guide1267-level-entry-comparison-v1",
+  "comparison_commit": "54f09c3d06f0c92beca417f124b027f48f084e13",
+  "original_client_source_reference": "balbalbal-tech/jian2Code@28a9d045635b830e32b03ef55364de13c1c4f6d8 as retained by the existing source-chain archive; not a claim of matching original GS version",
+  "original_server_chance_semantics": "unproved",
+  "sources": [
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "54f09c3d06f0c92beca417f124b027f48f084e13",
+      "path": "server-business/Online/CharacterDirectory/NewDefault1267CharacterWorldRootFactory.cs",
+      "git_blob": "2cc21af4b4a4b2f4a78fb465a2842cf14f4c9fbc",
+      "bytes": 6467,
+      "sha256": "21884b2d3f5464c9653b3a1bfcaef58919a31a206a512d32674f7512b4abd76c",
+      "id": "fresh",
+      "ranges": [
+        {
+          "first_line": 27,
+          "last_line": 32,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/Online/CharacterDirectory/NewDefault1267CharacterWorldRootFactory.cs#L27-L32",
+          "excerpt_sha256": "ba6efe314273ce6f0668e086ac0e97357c6cfe5b6a92e16e720a369d8a6f9106"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "54f09c3d06f0c92beca417f124b027f48f084e13",
+      "path": "server-business/All31ManualLevelAggregate/store/OrdinaryGenericFreshCreation.cs",
+      "git_blob": "51dd3a961cd7e50bb8933a761a56e585402272b6",
+      "bytes": 5010,
+      "sha256": "778d73e3ffb8714e079670b6e7c01d1d07ab7e7dfd85c0050aa5a20b5ba97d5c",
+      "id": "creation",
+      "ranges": [
+        {
+          "first_line": 17,
+          "last_line": 22,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/All31ManualLevelAggregate/store/OrdinaryGenericFreshCreation.cs#L17-L22",
+          "excerpt_sha256": "2673d530b52def51d2d322e5aa6eb4eea9b9d434f223dcb29744035abb1ffe95"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "54f09c3d06f0c92beca417f124b027f48f084e13",
+      "path": "server-business/All31ManualLevelAggregate/store/All31CombatAggregate.csproj",
+      "git_blob": "56ea65bef6bc83cdb0a16fbb3c6a6612dac5371e",
+      "bytes": 1267,
+      "sha256": "c2a583a785e57e29d0504f656f8fa3b8447cc2e1c9638be63b0b95c9117301ad",
+      "id": "resource",
+      "ranges": [
+        {
+          "first_line": 6,
+          "last_line": 14,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/All31ManualLevelAggregate/store/All31CombatAggregate.csproj#L6-L14",
+          "excerpt_sha256": "869af7b545b8cbb8d298f4b062d956ed3498d1e51c15e4081a35ba9d7e64b211"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "54f09c3d06f0c92beca417f124b027f48f084e13",
+      "path": "server-business/ManualLevelLedger/core/LevelTable.cs",
+      "git_blob": "5a7f4ea21d3aba7b8024ed2cfa7ec6720bfad223",
+      "bytes": 2210,
+      "sha256": "1260903e24a6190ccd79bab6eebcace16bf3e2637b98a239b8f66600f3c03ba7",
+      "id": "table",
+      "ranges": [
+        {
+          "first_line": 4,
+          "last_line": 22,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/ManualLevelLedger/core/LevelTable.cs#L4-L22",
+          "excerpt_sha256": "e27574c2590a3842da81a3fb7609538e5eeb05e2312573c004228537f4ea26ec",
+          "text": "public sealed record LevelRow(uint Level,ulong Exp,uint Potential,double Destiny,uint BaseAwardExp,uint BaseAwardMoney,uint BaseAwardSilver,ulong LogExpMax);\npublic sealed class LevelTable {\n // Historical source/version identity used by existing level receipts, not loaded-byte proof.\n public const string SourceSha256=\"7966e93cca571e0a9601e0bf4e669813dd67a7eb2e27c0eb5bec4a2eaef415b9\";\n public const string PolicyVersion=\"NEW-explicit-single-level-deduction-v1-20261026\";\n    [System.Text.Json.Serialization.JsonIgnore]\n public string ActualSourceSha256 {get;}\n private readonly ImmutableArray<LevelRow> rows;\n private LevelTable(ImmutableArray<LevelRow> rows,string actualSourceSha256){this.rows=rows;ActualSourceSha256=actualSourceSha256;}\n public int MaxLevel=>120;\n public LevelRow At(int level)=>level>=1&&level<=MaxLevel?rows[level-1]:throw new InvalidDataException(\"level_range\");\n public long Cost(int level){if(level>=MaxLevel)throw new InvalidOperationException(\"max_level_no_zero_cost_upgrade\");return checked((long)At(level).Exp);}\n public static LevelTable Load(byte[] decodedTable,string policyVersion) {\n  ArgumentNullException.ThrowIfNull(decodedTable);\n  if(policyVersion!=PolicyVersion)throw new InvalidDataException(\"level_policy_version\");\n  if(decodedTable.Length is <1 or >65536)throw new InvalidDataException(\"level_table_budget\");\n  using var r=new BinaryReader(new MemoryStream(decodedTable,false));if(r.ReadByte()!=120)throw new InvalidDataException(\"level_row_count\");var rows=ImmutableArray.CreateBuilder<LevelRow>();\n  for(uint i=1;i<=120;i++){var row=new LevelRow(r.ReadUInt32(),r.ReadUInt64(),r.ReadUInt32(),r.ReadDouble(),r.ReadUInt32(),r.ReadUInt32(),r.ReadUInt32(),r.ReadUInt64());if(row.Level!=i||(i<120&&row.Exp==0)||(i==120&&row.Exp!=0)||row.Exp>long.MaxValue||!double.IsFinite(row.Destiny))throw new InvalidDataException(\"level_schema\");rows.Add(row);}\n  if(r.BaseStream.Position!=r.BaseStream.Length)throw new InvalidDataException(\"trailing_table_bytes\");return new(rows.ToImmutable(),Convert.ToHexString(SHA256.HashData(decodedTable)).ToLowerInvariant());\n"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "54f09c3d06f0c92beca417f124b027f48f084e13",
+      "path": "server-business/All31ManualLevelAggregate/store/LevelTransactions.cs",
+      "git_blob": "cabefb68c44bdeced22f3cdb43540dbc2645640e",
+      "bytes": 10780,
+      "sha256": "2f5a2e42cb7e42bc08d03071f42687477b0366d5592d3f69d04a40fafe540bea",
+      "id": "level",
+      "ranges": [
+        {
+          "first_line": 11,
+          "last_line": 20,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/All31ManualLevelAggregate/store/LevelTransactions.cs#L11-L20",
+          "excerpt_sha256": "4b2102cc5964647976e9da6ecf6550f8c077e12eaa561a380474a661f33e0b30"
+        },
+        {
+          "first_line": 23,
+          "last_line": 45,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/All31ManualLevelAggregate/store/LevelTransactions.cs#L23-L45",
+          "excerpt_sha256": "76ef279c0acaa912b732f634ad6bea81bea3d7b595c197961acb1a65f5722a77"
+        },
+        {
+          "first_line": 68,
+          "last_line": 72,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/All31ManualLevelAggregate/store/LevelTransactions.cs#L68-L72",
+          "excerpt_sha256": "55e70cd79a540ef0e1621558c4f2b2b47669f7ac0039aa26206abda1f4946ffe"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "54f09c3d06f0c92beca417f124b027f48f084e13",
+      "path": "server-business/All31ManualLevelAggregate/store/Contracts.cs",
+      "git_blob": "b5ec75cf530e7154d6be02aa258be46f76f99c46",
+      "bytes": 5386,
+      "sha256": "0fd11b5964cdb636845be32deb0bd14215e9b3ed2ff6a0a1d62dc358341608fb",
+      "id": "ledger",
+      "ranges": [
+        {
+          "first_line": 13,
+          "last_line": 18,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/All31ManualLevelAggregate/store/Contracts.cs#L13-L18",
+          "excerpt_sha256": "ee0273e6513f94ac68167dfa045ab1f34eed81bd251376612de93136d2ff8470"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "54f09c3d06f0c92beca417f124b027f48f084e13",
+      "path": "server-business/Online/ManualLevelSessionOnline.cs",
+      "git_blob": "3a5a1f021b4daaa575beca6643de3df0749e7b4c",
+      "bytes": 9121,
+      "sha256": "f41ee773c19d7083ffb3f3dbc06c7d3a047b7f99309d0c56d7e974e9710ac278",
+      "id": "manual",
+      "ranges": [
+        {
+          "first_line": 18,
+          "last_line": 19,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/Online/ManualLevelSessionOnline.cs#L18-L19",
+          "excerpt_sha256": "d3942201f26c9967dcc2699340043a2b3fa8c757927954755f9c3c7f7d713a1f"
+        },
+        {
+          "first_line": 28,
+          "last_line": 36,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/Online/ManualLevelSessionOnline.cs#L28-L36",
+          "excerpt_sha256": "45f80f456a56533425b05de55ef303d317534c36ef82e867d32b627d3c3fa3fd"
+        },
+        {
+          "first_line": 40,
+          "last_line": 44,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/Online/ManualLevelSessionOnline.cs#L40-L44",
+          "excerpt_sha256": "6818dc3f08ece610b518d8a4c48e155e699c995802273422f94730451fc158db"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "54f09c3d06f0c92beca417f124b027f48f084e13",
+      "path": "server-business/Quest1201/model/QuestModel.cs",
+      "git_blob": "e2f77134994caf848aa06a40d60f88af573f93fb",
+      "bytes": 33557,
+      "sha256": "d74e7b1d9cf5d1cdd2963315df4c192218f9ec0ae272bc7bd10995f233d4d824",
+      "id": "q1201",
+      "ranges": [
+        {
+          "first_line": 51,
+          "last_line": 55,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/Quest1201/model/QuestModel.cs#L51-L55",
+          "excerpt_sha256": "d5ec8ed5018f5e07a74530b2ff848f56c8db4951cb915ced765a013f91af4493"
+        },
+        {
+          "first_line": 284,
+          "last_line": 312,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/Quest1201/model/QuestModel.cs#L284-L312",
+          "excerpt_sha256": "73dca90feb63913fa6fdf0232e4ae7fd0dd8305e05903be34f2af163ba321f74"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "54f09c3d06f0c92beca417f124b027f48f084e13",
+      "path": "server-business/All31ManualLevelAggregate/store/Quest1201StoreView.cs",
+      "git_blob": "35e3578f0f143c3a0043647b7ad0844307e0b485",
+      "bytes": 1254,
+      "sha256": "a215576d7ed3c782b553ca9b10be5722b696a6fe052ac2e86eeab823116e672b",
+      "id": "q1201view",
+      "ranges": [
+        {
+          "first_line": 7,
+          "last_line": 22,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/All31ManualLevelAggregate/store/Quest1201StoreView.cs#L7-L22",
+          "excerpt_sha256": "9c1da33a0df60bedf5d039a89c063d0ae959293286e7eb9ee7b32aaca76f35e9"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "54f09c3d06f0c92beca417f124b027f48f084e13",
+      "path": "server-business/Online/New_ConfiguredQuest1201Session.cs",
+      "git_blob": "b15b60ae4c3321a48730f9f660d61038a9c62f00",
+      "bytes": 13525,
+      "sha256": "1929efdd2049a84e36a755d2f8d8c4c295feab04309b3a4c6da49d189a9444d8",
+      "id": "q1201session",
+      "ranges": [
+        {
+          "first_line": 21,
+          "last_line": 24,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/Online/New_ConfiguredQuest1201Session.cs#L21-L24",
+          "excerpt_sha256": "a5c5acea4b635de8cbd1a83883bb5d7236841dacaf3e64773a28ce0f63d003a2"
+        },
+        {
+          "first_line": 93,
+          "last_line": 108,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/Online/New_ConfiguredQuest1201Session.cs#L93-L108",
+          "excerpt_sha256": "7cb43971a0659d27b36f819fd47b86e8793edce291e16efcc158b1c994954e0c"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "54f09c3d06f0c92beca417f124b027f48f084e13",
+      "path": "server-business/Online/DefaultGenericQuest/NewDefaultGenericQuestHostSession.cs",
+      "git_blob": "a32833e9dec9ae353279a109c0bb266bd81be596",
+      "bytes": 5365,
+      "sha256": "aae8dcf598bbfc66693c631b45373734702eeb012b3e101ef05978dcbbfd03fe",
+      "id": "normalhost",
+      "ranges": [
+        {
+          "first_line": 14,
+          "last_line": 18,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/Online/DefaultGenericQuest/NewDefaultGenericQuestHostSession.cs#L14-L18",
+          "excerpt_sha256": "da74ea816d06d643ec6fad8c15cd078eeee72918dc48b6320d33607688d8ff8b"
+        },
+        {
+          "first_line": 24,
+          "last_line": 37,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/Online/DefaultGenericQuest/NewDefaultGenericQuestHostSession.cs#L24-L37",
+          "excerpt_sha256": "3ecafac5c0bbe4ddba861d79a0c875503ad36b76a782d667c0427624ec932a30"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "54f09c3d06f0c92beca417f124b027f48f084e13",
+      "path": "server-business/Online/DefaultGenericQuest/NewDefaultGenericQuestCoordinator.cs",
+      "git_blob": "98e5b5531eb5637268f8d57d6bdf312c0b5f606c",
+      "bytes": 14463,
+      "sha256": "f151032ca39adcc95cad1b10f2485314a6f6508d12c7b08c0e01280f49773ca4",
+      "id": "normalcoordinator",
+      "ranges": [
+        {
+          "first_line": 118,
+          "last_line": 145,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/Online/DefaultGenericQuest/NewDefaultGenericQuestCoordinator.cs#L118-L145",
+          "excerpt_sha256": "1213090d14574e8df614c4c9195b91c1e82d7624bdf6124fd45d34fa49b5b878"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "54f09c3d06f0c92beca417f124b027f48f084e13",
+      "path": "server-business/All31ManualLevelAggregate/store/GenericRootTransactions.cs",
+      "git_blob": "3ddd434ac210712212b48d65a54807e347528d24",
+      "bytes": 12381,
+      "sha256": "49eef99edb9d0dbf1883122ec81920b88133a406f0d00a29c1dc7f94f77f41cb",
+      "id": "normalroot",
+      "ranges": [
+        {
+          "first_line": 39,
+          "last_line": 50,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/All31ManualLevelAggregate/store/GenericRootTransactions.cs#L39-L50",
+          "excerpt_sha256": "fd67c6d02e0f798db10a27f2fc80e2447b73f124b4b69e61b7d51dcd8dc05280"
+        },
+        {
+          "first_line": 68,
+          "last_line": 77,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/All31ManualLevelAggregate/store/GenericRootTransactions.cs#L68-L77",
+          "excerpt_sha256": "4ce351c6e18b6eaf497c7170b9f0f4c84a81d05b472e7ee1e5a3f871681b1a11"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "54f09c3d06f0c92beca417f124b027f48f084e13",
+      "path": "server-business/Online/New_ConfiguredWorldHost.cs",
+      "git_blob": "466cfb8643c0921a1f718683cfd163dd138e5cd1",
+      "bytes": 102383,
+      "sha256": "b059dae20781b393b5dd771933ba4337bfd7e60d4500a2e715d3fbbbdf879ac0",
+      "id": "host",
+      "ranges": [
+        {
+          "first_line": 253,
+          "last_line": 264,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/Online/New_ConfiguredWorldHost.cs#L253-L264",
+          "excerpt_sha256": "12a5069620713ec8d5cd0149fafda8d826938047d56f530bc33bcf25e0f7b52a"
+        },
+        {
+          "first_line": 285,
+          "last_line": 285,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/Online/New_ConfiguredWorldHost.cs#L285-L285",
+          "excerpt_sha256": "3031b273137feb240fb2d8157a8652f01c15dec61e08cc7b12c59fa8e9ce8e64"
+        },
+        {
+          "first_line": 433,
+          "last_line": 436,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/Online/New_ConfiguredWorldHost.cs#L433-L436",
+          "excerpt_sha256": "b2caf1f83292850e60039810deef745474a8c92359664a1efde74128021b8ac2"
+        },
+        {
+          "first_line": 734,
+          "last_line": 740,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/Online/New_ConfiguredWorldHost.cs#L734-L740",
+          "excerpt_sha256": "b1ce0b0eecf43ed91155fc584c368d352de02fa386183e6bcb657d73a758fded"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "54f09c3d06f0c92beca417f124b027f48f084e13",
+      "path": "server-business/Online/ReviewedGuide1267/NewDefault1267HostSession.cs",
+      "git_blob": "79e1d2328c9fc52fd662f5b2547567bc777942bf",
+      "bytes": 11096,
+      "sha256": "ca115e857651b9a799e01ffa93ed62d4308c734afb5ef3c13ac4cd2e06bfcce1",
+      "id": "1267host",
+      "ranges": [
+        {
+          "first_line": 35,
+          "last_line": 52,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/Online/ReviewedGuide1267/NewDefault1267HostSession.cs#L35-L52",
+          "excerpt_sha256": "1fc5c8f118239b89db1ca5c4eb5b62a1014d5fd36013461333451cea1ec6890a"
+        },
+        {
+          "first_line": 62,
+          "last_line": 72,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/Online/ReviewedGuide1267/NewDefault1267HostSession.cs#L62-L72",
+          "excerpt_sha256": "654918608e3ca0232eb949275c88025853491b1bdab3b3f01b55316ff0c845c5"
+        },
+        {
+          "first_line": 90,
+          "last_line": 111,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/Online/ReviewedGuide1267/NewDefault1267HostSession.cs#L90-L111",
+          "excerpt_sha256": "68185524b02501b1e8d90d50a3ec669bffcad32dca950a2c6e2e0bf9dfd0b8c0"
+        },
+        {
+          "first_line": 115,
+          "last_line": 127,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/Online/ReviewedGuide1267/NewDefault1267HostSession.cs#L115-L127",
+          "excerpt_sha256": "61a1e8d685080b79ff8c026d6fb60db5eca5d8654e478c5a79c16ccd3f50d635"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "54f09c3d06f0c92beca417f124b027f48f084e13",
+      "path": "server-business/Online/ReviewedGuide1267/NewDefault1267ContactWorld.cs",
+      "git_blob": "de6712bfbcad5384301139f28bc9d8297d9f047d",
+      "bytes": 5678,
+      "sha256": "7ecd5c2257bfcdc4bbb54033aa4c8abb322914e03c175d850182c3cff1649913",
+      "id": "contact",
+      "ranges": [
+        {
+          "first_line": 35,
+          "last_line": 57,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/Online/ReviewedGuide1267/NewDefault1267ContactWorld.cs#L35-L57",
+          "excerpt_sha256": "1b432a2d020bef99d20feec10542af3ea8241557662624ffc0f09fb1db0632d3"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "54f09c3d06f0c92beca417f124b027f48f084e13",
+      "path": "server-business/All31ManualLevelAggregate/store/Default1267Fresh.cs",
+      "git_blob": "9bb9fdae8541b8187d83f3fe7d03ad1d5fa4572e",
+      "bytes": 4127,
+      "sha256": "572b284d939e5eb87b4efafdbaed88cdc8f3b500aeaa1eb2b859f1cdad70e545",
+      "id": "profile",
+      "ranges": [
+        {
+          "first_line": 10,
+          "last_line": 14,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/All31ManualLevelAggregate/store/Default1267Fresh.cs#L10-L14",
+          "excerpt_sha256": "05aee67dbdb57645e874c3862a42e880ba32294b9a8da0b9e2aaa00c9a17dbec"
+        },
+        {
+          "first_line": 29,
+          "last_line": 32,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/All31ManualLevelAggregate/store/Default1267Fresh.cs#L29-L32",
+          "excerpt_sha256": "c6c8b9773ba24a116e3eed0e71d7dd2419cd6773ec67a9b07e8c36e56af23be2"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "54f09c3d06f0c92beca417f124b027f48f084e13",
+      "path": "server-business/GenericQuestCore/core/ReviewedGuide1267Admission.cs",
+      "git_blob": "ca01c0a68ad3a64bbc2c85318917146a723e46a9",
+      "bytes": 2968,
+      "sha256": "f83907f36b97f8afa8915838f14854587b7346f584ef7608f267d60555461e8d",
+      "id": "review",
+      "ranges": [
+        {
+          "first_line": 18,
+          "last_line": 21,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/GenericQuestCore/core/ReviewedGuide1267Admission.cs#L18-L21",
+          "excerpt_sha256": "2505a25c6fed09a6eee14a8f8c8682c3778d4333d6b9df745d106efcf330f2f3"
+        },
+        {
+          "first_line": 35,
+          "last_line": 37,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/GenericQuestCore/core/ReviewedGuide1267Admission.cs#L35-L37",
+          "excerpt_sha256": "6473c74b583ef112b8c5942164c511bc6fc0b4b6a677ce26b443a34865dcefcb"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "54f09c3d06f0c92beca417f124b027f48f084e13",
+      "path": "server-business/GenericQuestCore/core/QuestEngine.cs",
+      "git_blob": "a813b8343c8d601e1c9f21aefd7792d1d030e973",
+      "bytes": 8724,
+      "sha256": "75b85e30f8051de35a892af4dd2a458e0f24b1e8150acc53f1006cfd4a608421",
+      "id": "engine",
+      "ranges": [
+        {
+          "first_line": 8,
+          "last_line": 12,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/GenericQuestCore/core/QuestEngine.cs#L8-L12",
+          "excerpt_sha256": "7d6438b7d8ea3e16fdfbb9c7a45efd70876d27fea466565c44b9ff06913e5efd"
+        },
+        {
+          "first_line": 28,
+          "last_line": 36,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/GenericQuestCore/core/QuestEngine.cs#L28-L36",
+          "excerpt_sha256": "14fc96878e642a9f1d9bc461afa5d6ccded95e2e210697d1eb061f71f6404138"
+        },
+        {
+          "first_line": 46,
+          "last_line": 59,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/GenericQuestCore/core/QuestEngine.cs#L46-L59",
+          "excerpt_sha256": "78878e7fe022b1950ec82ddab8ac32a9908970090dc1c8ef2fea304eea405ac1"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "54f09c3d06f0c92beca417f124b027f48f084e13",
+      "path": "server-business/GenericQuestCore/core/Recovery.cs",
+      "git_blob": "f190e6020612fe90d07623b9552796199111538c",
+      "bytes": 9222,
+      "sha256": "cd7a5c4531611e7f3f0a4faccea7e7c1259ca555bd99e088d84a80651f5b0219",
+      "id": "eligibility",
+      "ranges": [
+        {
+          "first_line": 48,
+          "last_line": 54,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/GenericQuestCore/core/Recovery.cs#L48-L54",
+          "excerpt_sha256": "3c073bde85b5b1440850c368338f7c459d04913558c825f9df6895b9a9b0b780"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "54f09c3d06f0c92beca417f124b027f48f084e13",
+      "path": "server-business/GenericQuestCore/core/GuideOnly1267GenesisRecovery.cs",
+      "git_blob": "67272745b4ab12deb95f8556c8c8481c7c72d80a",
+      "bytes": 1656,
+      "sha256": "bf2aebeab0aa1ef0e1aa080fa03b320178bad0a78a031bf365de03e66965f77d",
+      "id": "genesis",
+      "ranges": [
+        {
+          "first_line": 6,
+          "last_line": 16,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/GenericQuestCore/core/GuideOnly1267GenesisRecovery.cs#L6-L16",
+          "excerpt_sha256": "859facf8e1425527af8222136120a3273a0c7acb9a5a698386ca490451a36618"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "54f09c3d06f0c92beca417f124b027f48f084e13",
+      "path": "server-business/All31ManualLevelAggregate/store/CombinedGuideRootJournal.cs",
+      "git_blob": "48a6ad6bb7adcabf68164c13684971266ba7c7e8",
+      "bytes": 34516,
+      "sha256": "b498646b9bae4ec62eff65d585bea124e33251d8fc501a446fe0bffb10577a3b",
+      "id": "combined",
+      "ranges": [
+        {
+          "first_line": 15,
+          "last_line": 19,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/All31ManualLevelAggregate/store/CombinedGuideRootJournal.cs#L15-L19",
+          "excerpt_sha256": "1b4714d82f0e11f5b2b1c0eedcf62f0aed678d46d9909edcafaabf584677ead7"
+        },
+        {
+          "first_line": 35,
+          "last_line": 55,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/All31ManualLevelAggregate/store/CombinedGuideRootJournal.cs#L35-L55",
+          "excerpt_sha256": "a5fe6d877316f83f32c7f4152f2c695ca2b882f51f3d87604d5b28f8cbedb5e4"
+        },
+        {
+          "first_line": 60,
+          "last_line": 67,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/All31ManualLevelAggregate/store/CombinedGuideRootJournal.cs#L60-L67",
+          "excerpt_sha256": "6292718f4fe7a9a04807f620d830d4042cd372bc014948f248a3be5d8058deb6"
+        },
+        {
+          "first_line": 144,
+          "last_line": 162,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/All31ManualLevelAggregate/store/CombinedGuideRootJournal.cs#L144-L162",
+          "excerpt_sha256": "31564d0e7e6263d06643a1f5d7c9b049549d8a6fc29714c7e5830b7c71754bc6"
+        },
+        {
+          "first_line": 179,
+          "last_line": 204,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/All31ManualLevelAggregate/store/CombinedGuideRootJournal.cs#L179-L204",
+          "excerpt_sha256": "4d2bf6cab353eeea626c242d3a886f6ac053ce45f3f4bcf61cd9f0e97d3fb050"
+        },
+        {
+          "first_line": 214,
+          "last_line": 226,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/All31ManualLevelAggregate/store/CombinedGuideRootJournal.cs#L214-L226",
+          "excerpt_sha256": "e0db6c8d788e8dcf18eb5a6913f1156e57ce58c6cd186f49099c91c288dbd88c"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "54f09c3d06f0c92beca417f124b027f48f084e13",
+      "path": "server-business/All31ManualLevelAggregate/store/CombinedGuide1267VisitValidation.cs",
+      "git_blob": "f5a64c20aa71374cde53f5a103f3844e8ba889fb",
+      "bytes": 3148,
+      "sha256": "aea543af49811b08bcb72aad1f351d22f9d6c1cb5037cebbf76db3a3a2ccc8a7",
+      "id": "visit",
+      "ranges": [
+        {
+          "first_line": 8,
+          "last_line": 20,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/All31ManualLevelAggregate/store/CombinedGuide1267VisitValidation.cs#L8-L20",
+          "excerpt_sha256": "a929cfefb653841ebd50e9ff913e88b12f090640a266cf47e6564f7ba407837c"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "54f09c3d06f0c92beca417f124b027f48f084e13",
+      "path": "server-business/All31ManualLevelAggregate/store/FreshCombatQuestStore.cs",
+      "git_blob": "31cb0f9c28e1cae88245548b7795adfce4d98a0d",
+      "bytes": 59605,
+      "sha256": "a3313a037810a2581ef118db7b6884a98b852748247394c7ed1010cd50cb06ea",
+      "id": "store",
+      "ranges": [
+        {
+          "first_line": 67,
+          "last_line": 67,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/All31ManualLevelAggregate/store/FreshCombatQuestStore.cs#L67-L67",
+          "excerpt_sha256": "00a8442f0c4e14476fcbc6f3605f45b47df895711acabe194edf39fb421cb28b"
+        },
+        {
+          "first_line": 159,
+          "last_line": 174,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/All31ManualLevelAggregate/store/FreshCombatQuestStore.cs#L159-L174",
+          "excerpt_sha256": "60568ba10f66daa89068cef114a8d1bca2b2bf2dd2f807f6449eb478b74a249a"
+        },
+        {
+          "first_line": 199,
+          "last_line": 222,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/All31ManualLevelAggregate/store/FreshCombatQuestStore.cs#L199-L222",
+          "excerpt_sha256": "3302e9c6bf039300f9740df760269503084cdade2ac25860ff86f97cda753ddc"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "54f09c3d06f0c92beca417f124b027f48f084e13",
+      "path": "server-business/GenericQuestCore/core/Deployment.cs",
+      "git_blob": "aaf34f6752d3e0b299e9341cca1cf3303a177790",
+      "bytes": 12342,
+      "sha256": "f8b0c7a2d8d5df711cd166d78e4d2174d12536e63c9c32e92f2fd79a42db251c",
+      "id": "loader",
+      "ranges": [
+        {
+          "first_line": 45,
+          "last_line": 47,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/GenericQuestCore/core/Deployment.cs#L45-L47",
+          "excerpt_sha256": "d66774cb2476690141503b45b21fcc5932b5624ca11fe6cb6c40d15aa7242159"
+        },
+        {
+          "first_line": 57,
+          "last_line": 57,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/server-business/GenericQuestCore/core/Deployment.cs#L57-L57",
+          "excerpt_sha256": "337b5d7ec54842b4baf059796709ed4d86e587e55a1d16ec64e86f2e1a6edc97"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "54f09c3d06f0c92beca417f124b027f48f084e13",
+      "path": "tools/WorldQuestExecutionSource/source-chain-review/sources/QuestChequeReward.cs",
+      "git_blob": "6cd307bc8d3d106c1215e09914f149df3ea005cd",
+      "bytes": 472,
+      "sha256": "f80245521b014f1507e8fba81e77cece941cb961b6faa4db991aae14de51f9c9",
+      "id": "chance",
+      "ranges": [
+        {
+          "first_line": 1,
+          "last_line": 20,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/54f09c3d06f0c92beca417f124b027f48f084e13/tools/WorldQuestExecutionSource/source-chain-review/sources/QuestChequeReward.cs#L1-L20",
+          "excerpt_sha256": "f80245521b014f1507e8fba81e77cece941cb961b6faa4db991aae14de51f9c9",
+          "text": "public class QuestChequeReward : QuestCheque\n{\n\tpublic bool isExtra;\n\n\tpublic float chance;\n\n\tpublic override void LoadFromBuffer(NetBuffer buffer)\n\t{\n\t\tbase.LoadFromBuffer(buffer);\n\t\tBinaryHelper.ReadFromBuffer(out isExtra, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out chance, buffer);\n\t}\n\n\tpublic override void SaveToBuffer(NetBuffer buffer)\n\t{\n\t\tbase.SaveToBuffer(buffer);\n\t\tBinaryHelper.WriteToBuffer(isExtra, buffer);\n\t\tBinaryHelper.WriteToBuffer(chance, buffer);\n\t}\n}\n"
+        }
+      ]
+    }
+  ],
+  "binary_level_table": {
+    "path": "server-business/All31ManualLevelAggregate/config/auto_paly_levelinfo.decoded.bin",
+    "commit": "54f09c3d06f0c92beca417f124b027f48f084e13",
+    "git_blob": "e7143e456c5c70d1270fba611ea2b1478bee99c0",
+    "bytes": 5281,
+    "sha256": "7966e93cca571e0a9601e0bf4e669813dd67a7eb2e27c0eb5bec4a2eaef415b9",
+    "layout": "byte count120; 120 little-endian rows of <IQIdIIIQ (44 bytes); Exp is UInt64 at row+4",
+    "first_three": [
+      {
+        "level": 1,
+        "exp": 10,
+        "row_start_decimal": 1,
+        "exp_start_decimal": 5,
+        "exp_raw_hex": "0a00000000000000"
+      },
+      {
+        "level": 2,
+        "exp": 20,
+        "row_start_decimal": 45,
+        "exp_start_decimal": 49,
+        "exp_raw_hex": "1400000000000000"
+      },
+      {
+        "level": 3,
+        "exp": 40,
+        "row_start_decimal": 89,
+        "exp_start_decimal": 93,
+        "exp_raw_hex": "2800000000000000"
+      }
+    ],
+    "level1_to3_total": 30,
+    "status": "static decoded bytes, not loaded runtime evidence; deduction is NEW policy"
+  },
+  "quest_rows": [
+    {
+      "id": 1267,
+      "container": "config/reviewed-task-candidates/guide1267-1269-admission.v1.json",
+      "container_blob": "8e3a3118bc502d462fb1549b96b019f1c351dd24",
+      "json_pointer": "/quests/0/sourceJson",
+      "source_sha256": "fdfb2c78a846354bbdf861c707a8f31dc6659194207a1c34eb239a7a67765dbc",
+      "source_fields": {
+        "questReqMinLv": 3,
+        "questReqMaxLv": 0,
+        "questReqCareer": 0,
+        "questReqQuests": null,
+        "questConditions": [
+          {
+            "conditionArgs": [
+              1
+            ],
+            "conditionFlags": [
+              true,
+              false
+            ],
+            "conditionIds": [
+              8
+            ],
+            "conditionNum": 1,
+            "conditionType": 8,
+            "forNavInfo": {
+              "objID": 8,
+              "objType": 1
+            }
+          }
+        ],
+        "questPublisher": {
+          "objID": 13548,
+          "objType": 2
+        },
+        "questVerifier": {
+          "objID": 13547,
+          "objType": 2
+        },
+        "questBeforeDialogues": [
+          1267100,
+          0,
+          0,
+          0,
+          0
+        ],
+        "questFlags": {
+          "isAnyCondition": false,
+          "isAnyReqQuest": false,
+          "isAutoAccept": false,
+          "isAutoSubmit": false,
+          "isCancelFailed": false,
+          "isCantAcceptChequeFullable": false,
+          "isCantAcceptFullable": true,
+          "isCantArchive": false,
+          "isCantCancel": false,
+          "isCantSfxHint": false,
+          "isCantSubmitFullable": true,
+          "isCheckOnlyActvtJoinable": false,
+          "isCycleRemove": false,
+          "isDescForever": false,
+          "isEnterSceneAeap": false,
+          "isHeadless": false,
+          "isHideTracker": false,
+          "isLeaveSceneAeap": false,
+          "isMapLimitHave": false,
+          "isNeedJoinGuild": false,
+          "isPendReqQuest": false,
+          "isPrivate": false,
+          "isReferActvtWhenSubmit": false,
+          "isRemoveFailed": false,
+          "isShowSubmit": false,
+          "isSkippable": false,
+          "isStoryMode": false,
+          "isWatchStatus": true
+        },
+        "questRewardCheques": [
+          {
+            "chance": 0.0,
+            "chequeType": 1,
+            "chequeValue": 650,
+            "isExtra": false
+          }
+        ]
+      },
+      "published_source_bindings": {
+        "publishers": [
+          {
+            "EntityId": 100013548,
+            "SpawnId": 13548,
+            "PrototypeId": 1067,
+            "MapId": 1,
+            "SourceSha256": "67b43b9122fb5dc96479ac8d2cf5a0bc1ae2c7ff412d29c4f8134e122554dc94"
+          }
+        ],
+        "verifiers": [
+          {
+            "EntityId": 100013547,
+            "SpawnId": 13547,
+            "PrototypeId": 1068,
+            "MapId": 1,
+            "SourceSha256": "c269a926463ac52f659fdd710625e6402b5d10f189300bb7a543db8df43e8284"
+          }
+        ],
+        "talkTargets": [],
+        "killTargets": [],
+        "guideTarget": {
+          "LandmarkId": 8,
+          "MapId": 1,
+          "MapType": 1,
+          "SourceIdentity": "ec2172ca93ddc9c5c0d9174ca304d2c5303996323cc9c4cb1f84460240eb3227",
+          "X": -30.892200469970703,
+          "Y": 0.0,
+          "Z": 10.029999732971191
+        }
+      }
+    },
+    {
+      "id": 1204,
+      "container": "config/new-configured-world/ordinary-guide1206-1209-source-deployment.v2.json",
+      "container_blob": "1059b2e641f126cfd7d976093784eaed2cc995b7",
+      "json_pointer": "/quests/0/sourceJson",
+      "source_sha256": "4e36767a93789c4d8ee8530bb8699b30223c6f67e74d1a50fac28a60e0359f35",
+      "source_fields": {
+        "questReqMinLv": 1,
+        "questReqMaxLv": 0,
+        "questReqCareer": 4,
+        "questReqQuests": null,
+        "questConditions": [
+          {
+            "conditionArgs": [
+              4,
+              1204200
+            ],
+            "conditionFlags": [
+              false,
+              false
+            ],
+            "conditionIds": [
+              1003
+            ],
+            "conditionNum": 1,
+            "conditionType": 1,
+            "forNavInfo": {
+              "objID": 0,
+              "objType": 0
+            }
+          }
+        ],
+        "questPublisher": {
+          "objID": 13154,
+          "objType": 2
+        },
+        "questVerifier": {
+          "objID": 13421,
+          "objType": 2
+        },
+        "questBeforeDialogues": [
+          1204100,
+          0,
+          0,
+          0,
+          0
+        ],
+        "questFlags": {
+          "isAnyCondition": false,
+          "isAnyReqQuest": false,
+          "isAutoAccept": false,
+          "isAutoSubmit": false,
+          "isCancelFailed": false,
+          "isCantAcceptChequeFullable": false,
+          "isCantAcceptFullable": true,
+          "isCantArchive": false,
+          "isCantCancel": false,
+          "isCantSfxHint": false,
+          "isCantSubmitFullable": true,
+          "isCheckOnlyActvtJoinable": false,
+          "isCycleRemove": false,
+          "isDescForever": false,
+          "isEnterSceneAeap": false,
+          "isHeadless": false,
+          "isHideTracker": false,
+          "isLeaveSceneAeap": false,
+          "isMapLimitHave": false,
+          "isNeedJoinGuild": false,
+          "isPendReqQuest": false,
+          "isPrivate": false,
+          "isReferActvtWhenSubmit": false,
+          "isRemoveFailed": false,
+          "isShowSubmit": false,
+          "isSkippable": false,
+          "isStoryMode": false,
+          "isWatchStatus": true
+        },
+        "questRewardCheques": [
+          {
+            "chance": 0.0,
+            "chequeType": 1,
+            "chequeValue": 70,
+            "isExtra": false
+          }
+        ]
+      },
+      "published_source_bindings": {
+        "publishers": [
+          {
+            "EntityId": 100013154,
+            "MapId": 1,
+            "PrototypeId": 1001,
+            "SourceSha256": "e4a721ee756ebbbe4444f0d496f7a4e59c93f8d9a99ad733511f894650228a17",
+            "SpawnId": 13154
+          }
+        ],
+        "verifiers": [
+          {
+            "EntityId": 100013421,
+            "MapId": 1,
+            "PrototypeId": 1003,
+            "SourceSha256": "5b0f13baf1c6ff6fd3c7534e6d85d0a3616033a5b3e2a76fde0ed018deb5d762",
+            "SpawnId": 13421
+          }
+        ],
+        "talkTargets": [
+          {
+            "EntityId": 100013421,
+            "MapId": 1,
+            "PrototypeId": 1003,
+            "SourceSha256": "5b0f13baf1c6ff6fd3c7534e6d85d0a3616033a5b3e2a76fde0ed018deb5d762",
+            "SpawnId": 13421
+          }
+        ],
+        "killTargets": []
+      }
+    },
+    {
+      "id": 1207,
+      "container": "config/new-configured-world/ordinary-guide1206-1209-source-deployment.v2.json",
+      "container_blob": "1059b2e641f126cfd7d976093784eaed2cc995b7",
+      "json_pointer": "/quests/3/sourceJson",
+      "source_sha256": "2ea719e5a755cc1f1c5e858fd5b70cbab9cd94c6e0b11c892d9b8a522a98064c",
+      "source_fields": {
+        "questReqMinLv": 1,
+        "questReqMaxLv": 0,
+        "questReqCareer": 8,
+        "questReqQuests": null,
+        "questConditions": [
+          {
+            "conditionArgs": [
+              4,
+              1207200
+            ],
+            "conditionFlags": [
+              false,
+              false
+            ],
+            "conditionIds": [
+              1004
+            ],
+            "conditionNum": 1,
+            "conditionType": 1,
+            "forNavInfo": {
+              "objID": 0,
+              "objType": 0
+            }
+          }
+        ],
+        "questPublisher": {
+          "objID": 13154,
+          "objType": 2
+        },
+        "questVerifier": {
+          "objID": 13422,
+          "objType": 2
+        },
+        "questBeforeDialogues": [
+          1207100,
+          0,
+          0,
+          0,
+          0
+        ],
+        "questFlags": {
+          "isAnyCondition": false,
+          "isAnyReqQuest": false,
+          "isAutoAccept": false,
+          "isAutoSubmit": false,
+          "isCancelFailed": false,
+          "isCantAcceptChequeFullable": false,
+          "isCantAcceptFullable": true,
+          "isCantArchive": false,
+          "isCantCancel": false,
+          "isCantSfxHint": false,
+          "isCantSubmitFullable": true,
+          "isCheckOnlyActvtJoinable": false,
+          "isCycleRemove": false,
+          "isDescForever": false,
+          "isEnterSceneAeap": false,
+          "isHeadless": false,
+          "isHideTracker": false,
+          "isLeaveSceneAeap": false,
+          "isMapLimitHave": false,
+          "isNeedJoinGuild": false,
+          "isPendReqQuest": false,
+          "isPrivate": false,
+          "isReferActvtWhenSubmit": false,
+          "isRemoveFailed": false,
+          "isShowSubmit": false,
+          "isSkippable": false,
+          "isStoryMode": false,
+          "isWatchStatus": true
+        },
+        "questRewardCheques": [
+          {
+            "chance": 0.0,
+            "chequeType": 1,
+            "chequeValue": 70,
+            "isExtra": false
+          }
+        ]
+      },
+      "published_source_bindings": {
+        "publishers": [
+          {
+            "EntityId": 100013154,
+            "MapId": 1,
+            "PrototypeId": 1001,
+            "SourceSha256": "e4a721ee756ebbbe4444f0d496f7a4e59c93f8d9a99ad733511f894650228a17",
+            "SpawnId": 13154
+          }
+        ],
+        "verifiers": [
+          {
+            "EntityId": 100013422,
+            "MapId": 1,
+            "PrototypeId": 1004,
+            "SourceSha256": "dca16f42426c2d869d30af10d40f00f0456e2fb669eda83ba31ed2915cb09b65",
+            "SpawnId": 13422
+          }
+        ],
+        "talkTargets": [
+          {
+            "EntityId": 100013422,
+            "MapId": 1,
+            "PrototypeId": 1004,
+            "SourceSha256": "dca16f42426c2d869d30af10d40f00f0456e2fb669eda83ba31ed2915cb09b65",
+            "SpawnId": 13422
+          }
+        ],
+        "killTargets": []
+      }
+    }
+  ],
+  "arithmetic_only": {
+    "fresh": {
+      "level": 1,
+      "earned": 0,
+      "spent": 0
+    },
+    "one_eligible70xp_submit": {
+      "earned": 70,
+      "spent": 0
+    },
+    "first_manual_confirm": {
+      "level": 2,
+      "cost": 10,
+      "earned": 70,
+      "spent": 10,
+      "available": 60
+    },
+    "second_manual_confirm": {
+      "level": 3,
+      "cost": 20,
+      "earned": 70,
+      "spent": 30,
+      "available": 40
+    },
+    "one1267_submit": {
+      "level": 3,
+      "earned": 720,
+      "spent": 30,
+      "available": 690
+    },
+    "condition": "No other rewards or upgrades; not an execution trace."
+  },
+  "execution": {
+    "lua": false,
+    "original_elf": false,
+    "sdk": false,
+    "host": false,
+    "store": false,
+    "client": false,
+    "godot": false,
+    "player_journey": false
+  }
+}

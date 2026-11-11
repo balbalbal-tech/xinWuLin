@@ -1,5 +1,9 @@
 # 原版功能差距：基线与社交链路
 
+### FG-GUIDE-1267-LEVEL-20261111：真实1→3入口与同根650
+
+[新增静态对照](feature-gaps/guide1267-real-level-entry-20261111/README.md)：固定54f09真实嵌入表给出1→2扣10、2→3扣20；对应职业1201/1204/1207的70是已有同根XP候选，原1267无1206/1209前置。首次BeginAccept已经写空Genesis，四页ACK不写任务且共享10秒，之后Accept/Visit/Submit形成其余三笔业务交易；分区revision不等于全局root。NEW确定650、原chance0未知、真实玩家升级与Host发奖验收分开。只追加此片段并核最新索引，不替换历史全文。
+
 ## other.txt 载体边界与发布状态增量（2026-11-11，发布截至 `031072598611092e3f40d5339e8a6569fe071e36`）
 
 - [other.txt 结构化载体与完整原字节的边界](feature-gaps/other-table-carrier-boundary-20261111/README.md)：已核32分块及完整压缩/展开载体；7,850行结构化记录的 `opaqueBase64` 为 null，不能视作完整原表已恢复。结论仅限本次检查的载体，不推断所有来源都没有原文件。
