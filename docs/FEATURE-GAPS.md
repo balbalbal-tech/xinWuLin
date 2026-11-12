@@ -4164,3 +4164,12 @@ JournalRead后续fixed01通过92项真实View+state原生组件检查；normal01
 - **原版技能读条专题已发布**：`cbd293c9` 的[阶段选择与本地计时结束边界](feature-gaps/skill-castbar-boundary-20261112/README.md)和[原46/11046 L1关联行缺口](feature-gaps/fuhu-original-cast-row-20261112/README.md)分别记录真实193/194/195显示消费者及缺少ProgressStage/UiSpecial原行的精确关联键。普通空方法不代表全部原UI无读条，动画曲线和当前常量不等于原表行；NEW等待提示只是未实现建议，不扩大39/L1、42或服务端权限。未发布逐槽HUD修复及装备关闭文案不计完成。
 
 精确正式文件身份见[证据索引的后续补记](qa/map-status-evidence-20261112.json)；没有新增运行或全量CI结论。
+
+### 显式移动练习 HUD、有限排序与数字反馈后续状态（核至 `bc30c09d`）
+
+- **HUD 逐技能提示已分阶段发布**：`6cea450c` 的[正式状态 QA](qa/mobile-combat-hud-projection-20261112.md)记录3个生产文件的文字投影修正，现有逐技能 enabled/点击权限不变；[完整 Client 编译](qa/mobile-hud-client-compile-20261112/README.md)与方法16分别实际通过。适用显式 BusinessMain 移动练习模式，不是默认全部主界面。上述 QA 的 native 未运行是发布截点；后续 GameUi 补测目前仍未通过，不将准备或失败写成 UI 端到端完成。
+- **Map25 排序器已有有限真实检查**：`1ffb816d` 的[正式 QA](qa/map25-sorter-boundaries-20261112.md)记录12项局部实例检查、0生产修改，复用实际排序器程序集并观察其运行时 MVID；observer 自身身份仅静态。合成冲突与两个真实 sourceZ 值不是全6965 draw顺序、Loader重跑、Entry或GPU证明。原 r1 guard 未运行的静态阻断与 r2实际编译/后续native分别保留。
+
+- **数字反馈消费者已有有限方法证据**：`bc30c09d` 的[正式 QA](qa/mobile-combat-number-consumer-2026-11-12/README.md)随27个 tests/docs 新文件发布，0生产修改；实际编译/运行22组 CHECK 通过，保留1条 CS0414 警告及 a1 编译失败。真实有界消费者/完整 NumberAdmission 与 Queue、Creature85/87 分支的受控前提验证，不等于 Auth/Store、完整 Main/Pump、Actor/FX 或 native 验收；恢复配方未执行。
+
+以上不改写旧专题与 Map168/170、Map25 CPU/PNG/Loader、43 helper 的历史边界；未发布 NPC 后继或装备关闭文案不计完成。

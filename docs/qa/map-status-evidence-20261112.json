@@ -109,4 +109,56 @@
       "HUD hint implementation and equipment-close wording are not marked delivered."
     ]
   }
+,
+  "hud_sorter_consumer_followup_bc30c09d": {
+    "verified_ref_prefix": "bc30c09d",
+    "hud": {
+      "publication_commit_prefix": "6cea450c",
+      "qa": "docs/qa/mobile-combat-hud-projection-20261112.md",
+      "production_files": 3,
+      "full_client_compile": "passed",
+      "method_checks": 16,
+      "GameUi_native": "not passed; later bounded attempts do not alter historical publication cutoff",
+      "scope": "explicit BusinessMain mobile practice; text projection only, click authority unchanged"
+    },
+    "sorter": {
+      "publication_commit_prefix": "1ffb816d",
+      "qa": "docs/qa/map25-sorter-boundaries-20261112.md",
+      "finite_checks": 12,
+      "production_changes": 0,
+      "observer_mvid": "static only",
+      "scope": "local instances, not all6965 draws/Loader/Entry/GPU"
+    },
+    "formal_source_blobs": [
+      {
+        "path": "docs/qa/map25-sorter-boundaries-20261112.md",
+        "sha": "97ce1d383c1d49eb3c3d0cc3ea557288848ec27b"
+      },
+      {
+        "path": "docs/qa/mobile-combat-hud-projection-20261112.md",
+        "sha": "8b218b5194ac50121e1d643f8e74b97b6be9ef6f"
+      },
+      {
+        "path": "docs/qa/mobile-hud-client-compile-20261112/README.md",
+        "sha": "d4e16c452704755e22cb7304ac45fd13f1682ceb"
+      },
+      {
+        "path": "docs/qa/mobile-combat-number-consumer-2026-11-12/README.md",
+        "sha": "2402671ed106ec5bcc185b245246a78082301376"
+      }
+    ],
+    "consumer": {
+      "publication_commit": "bc30c09db1a29bbcb66313b1d39f219627296388",
+      "qa": "docs/qa/mobile-combat-number-consumer-2026-11-12/README.md",
+      "new_tests_docs_files": 27,
+      "production_changes": 0,
+      "scenario_groups": 22,
+      "warnings": [
+        "CS0414"
+      ],
+      "prior_a1_failure_preserved": true,
+      "portable_recipe_executed": false,
+      "scope": "controlled real consumers; no Auth/Store/full Main/Pump/Actor/FX/native"
+    }
+  }
 }
