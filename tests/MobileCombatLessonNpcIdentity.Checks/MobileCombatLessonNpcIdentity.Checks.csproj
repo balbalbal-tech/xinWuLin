@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><LangVersion>12</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AssemblyName>MobileCombatLessonNpcIdentity.Checks</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../shared/Jianxia2.Shared.csproj" />
+    <ProjectReference Include="../../shared/MobileWorldProtocol/MobileWorldProtocol.csproj" />
+    <Compile Include="../MobileCombatLessonLifecycle.Checks/Bootstrap.Excerpts.cs;../MobileCombatLessonLifecycle.Checks/Main.Excerpts.cs;../MobileCombatLessonLifecycle.Checks/LessonUi.Excerpts.cs;../MobileCombatLessonLifecycle.Checks/HudUi.Excerpts.cs;../MobileCombatLessonLifecycle.Checks/Values.Excerpts.cs;../MobileCombatLessonLifecycle.Checks/Asset.Excerpt.cs;../MobileCombatLessonLifecycle.Checks/GodotDoubles.cs;../MobileCombatLessonLifecycle.Checks/SessionDoubles.cs;../MobileCombatLessonLifecycle.Checks/MainUiDoubles.cs;../MobileCombatLessonLifecycle.Checks/Retirement.Excerpt.cs;../MobileCombatLessonLifecycle.Checks/RetirementDoubles.cs;Program.cs" />
+    <Compile Include="../../client/Business/MobileCombatShortcutBook.cs" Link="Whole/MobileCombatShortcutBook.cs" />
+    <Compile Include="../../client/Networking/MobileBootstrap/MobileEquipmentCombatLaunchOptions.cs" Link="Whole/MobileEquipmentCombatLaunchOptions.cs" />
+  </ItemGroup>
+</Project>
