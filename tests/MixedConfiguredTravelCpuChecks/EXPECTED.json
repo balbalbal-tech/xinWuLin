@@ -1,0 +1,79 @@
+{
+  "scope": "FINITE_REAL_NATIVE8_ROAD168_170_CATALOG_TRAVEL_CPU_ONLY",
+  "checks": [
+    "owned_three_row_projection_not_full_catalog",
+    "native_only_one_playable",
+    "native_only_two_evaluation_candidates",
+    "native_only_no_guide_edges",
+    "native_only_170_not_playable",
+    "explicit_pair_three_playable_not_full_catalog",
+    "six_actual_new_guide_edges",
+    "prepare_validate_8_to_168",
+    "prepare_validate_8_to_170",
+    "prepare_validate_168_to_8",
+    "prepare_validate_168_to_170",
+    "prepare_validate_170_to_8",
+    "prepare_validate_170_to_168",
+    "round_trip_epoch_revision_without_persistence",
+    "stale_epoch_rejected",
+    "stale_revision_rejected",
+    "foreign_owner_rejected",
+    "changed_current_rejected",
+    "wrong_source_rejected",
+    "unknown_portal_rejected",
+    "actual_far_point_still_navigable",
+    "outside_contact_rejected",
+    "incomplete_pair_rejected"
+  ],
+  "negatives": [
+    {
+      "name": "native_only_170_not_playable",
+      "error": "configured_world_map_unavailable"
+    },
+    {
+      "name": "stale_epoch_rejected",
+      "error": "configured_world_travel_stale_scope"
+    },
+    {
+      "name": "stale_revision_rejected",
+      "error": "configured_world_travel_stale_scope"
+    },
+    {
+      "name": "foreign_owner_rejected",
+      "error": "configured_world_travel_commit_stale"
+    },
+    {
+      "name": "changed_current_rejected",
+      "error": "configured_world_travel_commit_stale"
+    },
+    {
+      "name": "wrong_source_rejected",
+      "error": "configured_world_travel_source_scope"
+    },
+    {
+      "name": "unknown_portal_rejected",
+      "error": "configured_world_travel_portal_unavailable"
+    },
+    {
+      "name": "outside_contact_rejected",
+      "error": "configured_world_travel_portal_contact_required"
+    },
+    {
+      "name": "incomplete_pair_rejected",
+      "error": "configured_world_road_test_requires_exact_explicit_selection"
+    }
+  ],
+  "projectedIds": [
+    8,
+    168,
+    170
+  ],
+  "guideKeys": [
+    "NEW-guide:168:170",
+    "NEW-guide:168:8",
+    "NEW-guide:170:168",
+    "NEW-guide:170:8",
+    "NEW-guide:8:168",
+    "NEW-guide:8:170"
+  ]
+}

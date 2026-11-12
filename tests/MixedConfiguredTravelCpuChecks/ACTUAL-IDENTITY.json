@@ -1,0 +1,40 @@
+{
+  "original_identity_sha256": "1929c776eada3c4fde65dc636fa00ef9a9b6cfa745414fff39e15196a61a6a68",
+  "mvid": "4afe43cf-30b7-4b12-aca4-c366f736c996",
+  "documents": {
+    "GlobalUsings.cs": "12b882f8b2d0f28ebdd076752f98d3a69d2714fd250d0f25075678f7ab140195",
+    "Program.cs": "1d67239050b472c724a7d09ff1c5b0f9edccfaaf64a4ac6c7f86f0c713ce2db2",
+    "New_ConfiguredWorldCatalog.cs": "5719bea135deb10c5522496346b6ba9929fef1cb87863e942c3e6c9fafbcb788",
+    "New_ConfiguredWorldTravel.cs": "5b63c54afcd302db0a219486fbcc39ba2b6d277856026678a0d8e03eb3d00481"
+  },
+  "shared": {
+    "assembly_name": "Jianxia2.Shared",
+    "mvid": "470b77f7-518f-459a-91f9-be0130b6b7f4",
+    "sha256": "a47504ed54fe21a8eb06d5c40640dd20b776164673ae0c1e3c3868d3e23310a7"
+  },
+  "actual_artifacts": [
+    {
+      "name": "MixedTravelCpu.dll",
+      "bytes": 48128,
+      "sha256": "2f295312f29cb1ed3b8693037680b83ede9e6ed58f06c4930638769d81680166"
+    },
+    {
+      "name": "MixedTravelCpu.pdb",
+      "bytes": 18028,
+      "sha256": "7ddc1e70f0ad6a99b4102f633b201120f9a27befce0d6f8f8825265da144324f"
+    },
+    {
+      "name": "Jianxia2.Shared.dll",
+      "bytes": 3646976,
+      "sha256": "a47504ed54fe21a8eb06d5c40640dd20b776164673ae0c1e3c3868d3e23310a7"
+    }
+  ],
+  "raw_identity_loaded": false,
+  "runtime_shared_observed": true,
+  "memory_PE_hash_proven": false,
+  "source_base": "0ad8041212b47be86391a5d25cbbe23f4ccb293f",
+  "production_sources": {
+    "New_ConfiguredWorldCatalog.cs": "server-business/Online/New_ConfiguredWorldCatalog.cs",
+    "New_ConfiguredWorldTravel.cs": "server-business/Online/New_ConfiguredWorldTravel.cs"
+  }
+}

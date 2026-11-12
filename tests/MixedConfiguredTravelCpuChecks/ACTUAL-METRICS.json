@@ -1,0 +1,31 @@
+{
+  "whole_seconds": 7.241257334000693,
+  "peak_single_rss": 137162752,
+  "peak_group_rss": 173895680,
+  "output_allocated_bytes": 3829760,
+  "external_allocated_bytes": 8192,
+  "stages": [
+    {
+      "name": "compile",
+      "exit_code": 0,
+      "elapsed_seconds": 0.8007508339997003,
+      "log_sha256": "639a1057553b3150953e279df02edd43540a82579258eb5b22909aac2a0df95f"
+    },
+    {
+      "name": "run",
+      "exit_code": 0,
+      "elapsed_seconds": 0.2774782750002487,
+      "log_sha256": "e2c3842a9b523a85aa61702bab7ed09baf0347e0f3a1db1afffd82a15c3098e3"
+    }
+  ],
+  "guard_exit": 0,
+  "outer_exit": 0,
+  "preflight_empty_scans": 3,
+  "guard_postflight_empty_scans": 2,
+  "independent_post_outer_empty_scans": 3,
+  "independent_original_process_identities_gone": true,
+  "independent_lock_acquired_released": true,
+  "result_sha256": "706bb58d96001724e6f7b1f03c959a1bb27908daa5e3aee30ebc79421451f965",
+  "outer_sha256": "17e9d5980db78cc6c09e8280f2886079cc5a1bee67a5ce281b5d98670cf8af4d",
+  "cleanup_sha256": "c93f71776ae65282ccdb2014ba98c8ae1581f8a98619f2e610ec64c3d8e4e38a"
+}

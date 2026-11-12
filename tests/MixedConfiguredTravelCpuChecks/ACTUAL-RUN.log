@@ -1,0 +1,24 @@
+CHECK owned_three_row_projection_not_full_catalog
+CHECK native_only_one_playable
+CHECK native_only_two_evaluation_candidates
+CHECK native_only_no_guide_edges
+CHECK native_only_170_not_playable
+CHECK explicit_pair_three_playable_not_full_catalog
+CHECK six_actual_new_guide_edges
+CHECK prepare_validate_8_to_168
+CHECK prepare_validate_8_to_170
+CHECK prepare_validate_168_to_8
+CHECK prepare_validate_168_to_170
+CHECK prepare_validate_170_to_8
+CHECK prepare_validate_170_to_168
+CHECK round_trip_epoch_revision_without_persistence
+CHECK stale_epoch_rejected
+CHECK stale_revision_rejected
+CHECK foreign_owner_rejected
+CHECK changed_current_rejected
+CHECK wrong_source_rejected
+CHECK unknown_portal_rejected
+CHECK actual_far_point_still_navigable
+CHECK outside_contact_rejected
+CHECK incomplete_pair_rejected
+PASS FINITE MIXED CATALOG TRAVEL CPU ONLY
