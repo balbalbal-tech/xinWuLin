@@ -1,0 +1,479 @@
+{
+  "base": "5ab053bfc485c450e186067a48994ba72181d76f",
+  "scope": "Static official current sources; registry original-source identifiers are not newly revalidated original Unity bytes. No new engine/store execution by this study. Existing Map168-only PNG decode r3 result is separately cited; not road admission.",
+  "sources": [
+    {
+      "path": "server-business/Online/New_ConfiguredWorldCatalog.cs",
+      "blob": "c9facdf0e037452415e4768b12092382146a398e",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/server-business/Online/New_ConfiguredWorldCatalog.cs",
+      "excerpts": [
+        {
+          "first": 26,
+          "last": 58,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/server-business/Online/New_ConfiguredWorldCatalog.cs#L26-L58",
+          "text": "    private NewConfiguredWorldCatalog(string identity,string revision,NewConfiguredMap[] maps,Dictionary<uint,NavigationMesh> nav,Dictionary<uint,NewConfiguredWorldRoadNavigationAdapter>? road=null,NewConfiguredWorldNavigationUse use=NewConfiguredWorldNavigationUse.NativeOnly,HashSet<uint>? roadRuntime=null,string? sourceContractIdentity=null)\n    {\n        MapSourceContractIdentity=sourceContractIdentity;\n        NavigationUse=use;experimentalRuntime=roadRuntime??new();\n        IdentitySha256=identity;UnityRevision=revision;Maps=Array.AsReadOnly(maps);PlayableMaps=Array.AsReadOnly(maps.Where(m=>nav.ContainsKey(m.ClientMapId)||experimentalRuntime.Contains(m.ClientMapId)).ToArray());\n        road??=new();experimental=new ReadOnlyDictionary<uint,NewConfiguredWorldRoadNavigationAdapter>(road);\n        ExperimentalNavigationCandidates=Array.AsReadOnly(maps.Where(m=>road.ContainsKey(m.ClientMapId)).ToArray());\n        rows=new ReadOnlyDictionary<uint,NewConfiguredMap>(maps.ToDictionary(m=>m.ClientMapId));navigation=new ReadOnlyDictionary<uint,NavigationMesh>(nav);\n    }\n    public static NewConfiguredWorldCatalog Load(string configurationPath,string mapsDirectory,NewConfiguredWorldNavigationUse use=NewConfiguredWorldNavigationUse.NativeOnly,bool semanticIdentity=false)\n    {\n        if(!Path.IsPathFullyQualified(configurationPath)||!Path.IsPathFullyQualified(mapsDirectory))throw Bad(\"absolute_paths_required\");\n        string root=Path.GetFullPath(mapsDirectory);\n        return Compile(ReadBounded(configurationPath,MaximumConfigurationBytes),row=>ReadBounded(Path.Combine(root,row.ResourceName,\"navigation.json.gz\"),MaximumNavigationBytes),\n            row=>ReadBounded(Path.Combine(root,row.ResourceName,NewConfiguredRoadProfileRegistry.Require(row.ClientMapId).ArtifactFile),2*1024*1024),use,semanticIdentity);\n    }\n    /// <summary>Explicit file-based opt-in. Existing Load never discovers this selection.</summary>\n    public static NewConfiguredWorldCatalog LoadWithSourceContracts(string configurationPath,string mapsDirectory,string sourceContractsPath)\n    {\n        if(!Path.IsPathFullyQualified(configurationPath)||!Path.IsPathFullyQualified(mapsDirectory))throw Bad(\"absolute_paths_required\");\n        var contracts=NewConfiguredMapSourceContracts.Load(sourceContractsPath);\n        string root=Path.GetFullPath(mapsDirectory);\n        return CompileWithSourceContracts(ReadBounded(configurationPath,MaximumConfigurationBytes),\n            row=>ReadBounded(Path.Combine(root,row.ResourceName,\"navigation.json.gz\"),MaximumNavigationBytes),contracts);\n    }\n    /// <summary>Snapshot callback permits a verified local cache without copying large asset bundles.</summary>\n    public static NewConfiguredWorldCatalog Compile(ReadOnlyMemory<byte> configuration,Func<NewConfiguredMap,byte[]> readNavigation,Func<NewConfiguredMap,byte[]>? readExperimentalNavigation=null,NewConfiguredWorldNavigationUse use=NewConfiguredWorldNavigationUse.NativeOnly,bool semanticIdentity=false)\n        =>CompileCore(configuration,readNavigation,readExperimentalNavigation,use,semanticIdentity,null);\n    /// <summary>Explicit source-contract opt-in only. Does not promote unavailable rows or install resources.</summary>\n    public static NewConfiguredWorldCatalog CompileWithSourceContracts(ReadOnlyMemory<byte> configuration,Func<NewConfiguredMap,byte[]> readNavigation,NewConfiguredMapSourceContracts sourceContracts)\n    {\n        ArgumentNullException.ThrowIfNull(sourceContracts);\n        return CompileCore(configuration,readNavigation,null,NewConfiguredWorldNavigationUse.NativeOnly,true,sourceContracts);"
+        },
+        {
+          "first": 77,
+          "last": 133,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/server-business/Online/New_ConfiguredWorldCatalog.cs#L77-L133",
+          "text": "        var ids=new HashSet<uint>();var runtime=new HashSet<int>();var nav=new Dictionary<uint,NavigationMesh>();var road=new Dictionary<uint,NewConfiguredWorldRoadNavigationAdapter>();var roadRuntime=new HashSet<uint>();\n        foreach(var row in c.Maps)\n        {\n            if(row.RuntimeMapId!=NewConfiguredWorldContract.RuntimeMapId(row.ClientMapId)||!ids.Add(row.ClientMapId)||!runtime.Add(row.RuntimeMapId)||row.SceneId is 0 or >65535||\n                !NewConfiguredWorldContract.ResourceNameValid(row.ResourceName)||row.DisplayName is not{Length:>0 and <=128}||row.DisplayName.Any(char.IsControl))throw Bad(\"map_identity\");\n            NewConfiguredWorldNavigationPolicy.ValidateSelection(row,c.Profile,c.UnityRevision);\n            if(row.ExperimentalNavigation is not null)\n            {\n                if(readExperimentalNavigation is null)throw Bad(\"experimental_reader_required\");\n                byte[] candidate=readExperimentalNavigation(row)??throw Bad(\"experimental_candidate_missing\");\n                if(candidate.Length is <1 or >2*1024*1024)throw Bad(\"experimental_candidate_budget\");candidate=(byte[])candidate.Clone();\n                road.Add(row.ClientMapId,NewConfiguredWorldRoadNavigationAdapter.Compile(row,c.Profile,c.UnityRevision,candidate));\n                if(semanticIdentity)navigationIdentities.Add(row.ClientMapId,NewConfiguredJsonInput.NavigationIdentity(candidate,false));\n                if(NewConfiguredWorldNavigationUseParser.AllowsRoadMap(use,row.ClientMapId))\n                {NewConfiguredWorldNavigationPolicy.RequireRuntimeAdmission(row,use);roadRuntime.Add(row.ClientMapId);}\n            }\n            if(row.Availability!=NewConfiguredWorldContract.NavigationReady)\n            {\n                if(row.Availability is not(\"NotConverted\" or \"SourceReferenceConversionFailed\")||row.NavigationSha256 is not null||row.EntryX is not null||row.EntryZ is not null||row.EntryPolicy is not null)throw Bad(\"unavailable_map\");\n                continue;\n            }\n            Hex(row.NavigationSha256,64);\n            if(row.EntryX is not double x||row.EntryZ is not double z||!NewConfiguredWorldContract.Finite(x)||!NewConfiguredWorldContract.Finite(z))throw Bad(\"entry_policy\");\n            if(sourceContracts?.AppliesTo(row.ClientMapId)==true)sourceContracts.ValidateEntry(row);\n            else if(row.EntryPolicy!=\"NEW-largest-native-polygon-center-v1\")throw Bad(\"entry_policy\");\n            byte[] supplied=readNavigation(row);\n            if(supplied is null||supplied.Length is <1 or >MaximumNavigationBytes)throw Bad(\"navigation_budget\");\n            byte[] snapshot=(byte[])supplied.Clone();\n            if(snapshot is null||snapshot.Length is <1 or >MaximumNavigationBytes)throw Bad(\"navigation_pin\");\n            byte[] decoded=NewConfiguredJsonInput.Snapshot(NavigationMesh.DecodePayload(snapshot,true));\n            using var document=JsonDocument.Parse(decoded);var root=document.RootElement;Unique(root);\n            var n=root.GetProperty(\"navigation\");var source=n.GetProperty(\"source\");\n            if(root.GetProperty(\"schemaVersion\").GetInt32()!=1||n.GetProperty(\"kind\").GetString()!=\"unity-native-navmesh-v16\"||source.GetProperty(\"scene\").GetString()!=row.SceneIdentity||source.GetProperty(\"commit\").GetString()!=(sourceContracts?.ResourceRevisionFor(row,c.UnityRevision)??c.UnityRevision))throw Bad(\"navigation_identity\");\n            sourceContracts?.ValidateNavigation(row,decoded,root);\n            var mesh=NavigationMesh.FromJson(n);\n            if(!mesh.IsNative||!mesh.Contains((float)x,(float)z))throw Bad(\"entry_not_walkable\");\n            nav.Add(row.ClientMapId,mesh);\n            if(semanticIdentity)navigationIdentities.Add(row.ClientMapId,NewConfiguredJsonInput.NavigationIdentity(snapshot,true));\n        }\n        if(!roadRuntime.SetEquals(NewConfiguredWorldNavigationUseParser.RequiredRoadMapIds(use)))throw Bad(\"road_test_requires_exact_explicit_selection\");\n        if(nav.Count==0)throw Bad(\"no_playable_maps\");\n        string identity=semanticIdentity?NewConfiguredJsonInput.CatalogIdentity(bytes,use,navigationIdentities):Sha(configuration.ToArray());\n        if(sourceContracts is not null)identity=sourceContracts.CatalogIdentity(bytes,navigationIdentities);\n        return new(identity,c.UnityRevision,c.Maps.OrderBy(m=>m.ClientMapId).ToArray(),nav,road,use,roadRuntime,sourceContracts?.IdentitySha256);\n    }\n    /// <summary>Additional client bundle/texture closure can only restrict the explicitly selected navigation set, never add maps.</summary>\n    public NewConfiguredWorldCatalog WithPlayableRestriction(IReadOnlySet<uint> allowed)\n    {\n        ArgumentNullException.ThrowIfNull(allowed);\n        if(allowed.Any(id=>!navigation.ContainsKey(id)&&!experimentalRuntime.Contains(id)))throw Bad(\"restriction_cannot_add_maps\");\n        return new(IdentitySha256,UnityRevision,Maps.ToArray(),navigation.Where(p=>allowed.Contains(p.Key)).ToDictionary(p=>p.Key,p=>p.Value),experimental.ToDictionary(p=>p.Key,p=>p.Value),NavigationUse,experimentalRuntime.Where(allowed.Contains).ToHashSet(),MapSourceContractIdentity);\n    }\n    public NewConfiguredNavigationStatus NavigationStatus(uint id)=>NewConfiguredWorldNavigationPolicy.Describe(rows.TryGetValue(id,out var row)?row:throw Bad(\"unknown_map\"),navigation.ContainsKey(id),experimental.ContainsKey(id),experimentalRuntime.Contains(id));\n    // Evaluation alone grants no runtime capability; runtime queries require the separate explicit isolated selection.\n    public NewConfiguredWorldRoadNavigationAdapter? ExperimentalNavigationForEvaluation(uint id)=>experimental.GetValueOrDefault(id);\n    public NewConfiguredMap? Find(uint clientMapId)=>rows.GetValueOrDefault(clientMapId);\n    public NewConfiguredMap RequirePlayable(uint clientMapId)=>(navigation.ContainsKey(clientMapId)||experimentalRuntime.Contains(clientMapId))?rows[clientMapId]:throw Bad(\"map_unavailable\");"
+        },
+        {
+          "first": 164,
+          "last": 167,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/server-business/Online/New_ConfiguredWorldCatalog.cs#L164-L167",
+          "text": "    }\n    public NewConfiguredWorldPosition Entry(uint id,long epoch=1,long revision=1)\n    {var m=RequirePlayable(id);var position=new NewConfiguredWorldPosition(id,m.RuntimeMapId,epoch,revision,NewConfiguredWorldNavigationPolicy.ConfiguredEntry(m).X,NewConfiguredWorldNavigationPolicy.ConfiguredEntry(m).Z);NewConfiguredWorldContract.Validate(position);return position;}\n    private static byte[] ReadBounded(string path,int maximum)"
+        }
+      ]
+    },
+    {
+      "path": "shared/New_ConfiguredWorldNavigationPolicy.cs",
+      "blob": "62a14b7aa7c167a8f0c7df7e230b0d90f50b5bd1",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/shared/New_ConfiguredWorldNavigationPolicy.cs",
+      "excerpts": [
+        {
+          "first": 12,
+          "last": 73,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/shared/New_ConfiguredWorldNavigationPolicy.cs#L12-L73",
+          "text": "/// <summary>Only an explicit finite integration-test launch may use registered road navigation; this is not production acceptance.</summary>\npublic static class NewConfiguredWorldNavigationPolicy\n{\n    public const uint RoadClientMapId=168,RoadSceneId=168,RoadResourceId=10168;\n    public const string NativeKind=\"unity-native-navmesh-v16\";\n    public const string RoadKind=\"NEW-source-road-point-navigation-v1\";\n    public const string RoadRule=\"NEW-point-agent-on-source-road-v1\";\n    public const string RoadResource=\"10168_yanzhixiaozhu\";\n    public const string RoadArtifact=\"NEW-navigation168.json\";\n    public const string RoadArtifactSha256=\"72967e5e054038c9014404e92edd84a25c587f261c948d411ad743b9784e0dc9\";\n    public const string RoadEntryPolicy=\"NEW-max-triangle-inradius-entry-v1-not-original-spawn\";\n    public const string SourceRevision=\"10997606fbcb870f23762487239e6a5fa9f7db72\";\n    public const string SourceScene=\"Assets/AssetUse/Scene/10168_yanzhixiaozhu.unity\";\n    public const string SourceSceneSha256=\"10267ac22528406e66788ca58c9e114813aed4256596d5f03fbaf403f39d0b60\";\n    public const string SourceMeshSha256=\"956ac8a62cc7cdb4f6101cdf0b53e624628020a97dcd00d81ea60230e1d81671\";\n    public const string PendingCode=\"NEW168_pending_root_render_and_server_client_engine_acceptance\";\n    public static string PendingCodeFor(uint id)=>$\"NEW{id}_pending_root_render_and_server_client_engine_acceptance\";\n    public const double EntryX=17.777938801303524,EntryY=0,EntryZ=8.04623803528476;\n\n    public static void ValidateSelection(NewConfiguredMap row,string profile,string unityRevision)\n    {\n        ArgumentNullException.ThrowIfNull(row);\n        if(row.ExperimentalNavigation is not{} e)return;\n        var pin=NewConfiguredRoadProfileRegistry.Require(row.ClientMapId);\n        if(profile!=NewConfiguredWorldContract.Profile||unityRevision!=pin.Source.Revision||\n            row.RuntimeMapId!=NewConfiguredWorldContract.RuntimeMapId(pin.ClientMapId)||\n            row.SceneId!=pin.SceneId||row.ResourceName!=pin.ResourceName||row.Availability!=\"SourceReferenceConversionFailed\"||\n            row.NavigationSha256 is not null||row.EntryX is not null||row.EntryZ is not null||row.EntryPolicy is not null)\n            throw Bad(\"scope_or_native_replacement\");\n        if(e.Kind!=RoadKind||e.Rule!=RoadRule||e.EntryPolicy!=RoadEntryPolicy||\n            e.EntryX!=pin.EntryX||e.EntryY!=pin.EntryY||e.EntryZ!=pin.EntryZ)throw Bad(\"explicit_pinned_selection_required\");\n    }\n\n    public static NewConfiguredNavigationStatus Describe(NewConfiguredMap row,bool nativeRuntimeAdmitted=false,bool candidateLoaded=false,bool roadTestAdmitted=false)\n    {\n        if(row.ExperimentalNavigation is not null)\n            return new(RoadKind,RoadRule,false,roadTestAdmitted,candidateLoaded,roadTestAdmitted?$\"NEW{row.ClientMapId}_isolated_point_test_not_original_native\":PendingCodeFor(row.ClientMapId));\n        if(row.Availability==NewConfiguredWorldContract.NavigationReady)\n            return new(NativeKind,\"original-native-navigation\",true,nativeRuntimeAdmitted,false,nativeRuntimeAdmitted?\"native_admitted\":\"native_pending_assets\");\n        return new(\"unavailable\",\"none\",false,false,false,row.Availability);\n    }\n\n    /// <summary>Client cannot be tricked into mounting an experimental/unknown map by a server roster.</summary>\n    public static void ValidateRuntimeMapSet(NewConfiguredWorldConfiguration configuration,IReadOnlyCollection<uint> ids,NewConfiguredWorldNavigationUse use=NewConfiguredWorldNavigationUse.NativeOnly)\n    {\n        ArgumentNullException.ThrowIfNull(configuration);ArgumentNullException.ThrowIfNull(ids);\n        if(configuration.Profile!=NewConfiguredWorldContract.Profile||ids.Count>NewConfiguredWorldContract.MaximumMaps||ids.Distinct().Count()!=ids.Count)\n            throw Bad(\"runtime_roster_scope\");\n        var rows=configuration.Maps.ToDictionary(m=>m.ClientMapId);\n        foreach(uint id in ids)\n            if(!rows.TryGetValue(id,out var row))throw Bad(\"runtime_unknown_map\");\n            else {ValidateSelection(row,configuration.Profile,configuration.UnityRevision);RequireRuntimeAdmission(row,use);}\n    }\n\n    public static void RequireRuntimeAdmission(NewConfiguredMap row,NewConfiguredWorldNavigationUse use=NewConfiguredWorldNavigationUse.NativeOnly)\n    {\n        if(row.ExperimentalNavigation is not null)\n        {\n            ValidateSelection(row,NewConfiguredWorldContract.Profile,SourceRevision);\n            if(!NewConfiguredWorldNavigationUseParser.AllowsRoadMap(use,row.ClientMapId)||row.ExperimentalNavigation.Bundle is null)throw Bad(PendingCodeFor(row.ClientMapId));\n        }\n        else if(row.Availability!=NewConfiguredWorldContract.NavigationReady)throw Bad(\"runtime_unavailable\");"
+        }
+      ]
+    },
+    {
+      "path": "shared/New_ConfiguredRoadProfileRegistry.cs",
+      "blob": "0b7d495a7f976316addf95f531c8e36ea3e14c45",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/shared/New_ConfiguredRoadProfileRegistry.cs",
+      "excerpts": [
+        {
+          "first": 1,
+          "last": 22,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/shared/New_ConfiguredRoadProfileRegistry.cs#L1-L22",
+          "text": "using Jianxia2.Experimental.SourceRoad;\nnamespace Jianxia2.Shared.ConfiguredWorld;\n\n/// <summary>Explicit reviewed deployment identities, not discovery and not an automatic runtime allowlist.</summary>\npublic sealed record NewConfiguredRoadProfile(uint ClientMapId,uint SceneId,uint ResourceId,string ArtifactSha256,\n    string MeshSourcePath,double EntryX,double EntryY,double EntryZ)\n{\n    public SourceRoadPin Source=>SourceRoadRegistry.Require(checked((int)ClientMapId));\n    public string ResourceName=>Source.ResourceName;\n    public string SceneIdentity=>\"Assets/AssetUse/Scene/\"+ResourceName+\".unity\";\n    public string ArtifactFile=>\"NEW-navigation\"+ClientMapId+\".json\";\n}\npublic static class NewConfiguredRoadProfileRegistry\n{\n    private static readonly NewConfiguredRoadProfile Map168=new(168,168,10168,\n        \"72967e5e054038c9014404e92edd84a25c587f261c948d411ad743b9784e0dc9\",\"Assets/Mesh/pb_Mesh248494_0.asset\",17.777938801303524,0,8.04623803528476);\n    private static readonly NewConfiguredRoadProfile Map170=new(170,170,10170,\n        \"0c071e687c821ecfa1f5393ae0e43490e0e97ff26a0e8ba3afbdc1baf3004383\",\"Assets/Mesh/pb_Mesh-277290_0.asset\",30.81443920597059,0,15.549697909108614);\n    // A future169 requires its own verified row AND a new explicit launch scope. Never derive it from adjacent ids.\n    public static NewConfiguredRoadProfile Require(uint id)=>id switch\n    {168=>Map168,170=>Map170,_=>throw new InvalidDataException(\"configured_world_road_unregistered_map\")};\n}"
+        }
+      ]
+    },
+    {
+      "path": "client/World/MapLoader.ConfiguredRoad168.cs",
+      "blob": "e42a572cc789a454a5410cd80b4c162b486ea213",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/client/World/MapLoader.ConfiguredRoad168.cs",
+      "excerpts": [
+        {
+          "first": 11,
+          "last": 78,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/client/World/MapLoader.ConfiguredRoad168.cs#L11-L78",
+          "text": "    public bool UsesExperimentalPointRoad=>_experimentalRoad is not null;\n    // Not called by LoadMap or native LoadConfiguredWorldMap. This path needs BOTH metadata and an explicit NEW test launch.\n    public void LoadConfiguredWorldRoad168Map(NewConfiguredMap row,string profile,string revision,NewConfiguredWorldNavigationUse use)\n    {if(row.ClientMapId!=168)throw new InvalidDataException(\"NEW_source_road_legacy_entry_scope\");LoadConfiguredWorldRoadMap(row,profile,revision,use);}\n    public void LoadConfiguredWorldRoadMap(NewConfiguredMap row,string profile,string revision,NewConfiguredWorldNavigationUse use)=>LoadConfiguredWorldRoadMap(row,profile,revision,use,null);\n    public void LoadConfiguredWorldRoadMap(NewConfiguredMap row,string profile,string revision,NewConfiguredWorldNavigationUse use,string? expectedNavigationIdentity)\n    {\n        var pin=NewConfiguredRoadProfileRegistry.Require(row.ClientMapId);\n        NewConfiguredWorldNavigationPolicy.ValidateSelection(row,profile,revision);\n        NewConfiguredWorldNavigationPolicy.RequireRuntimeAdmission(row,use);\n        if(row.ExperimentalNavigation is null)throw new InvalidDataException(\"NEW_source_road_explicit_selection_required\");\n        string directory=row.ResourceDirectory;\n        byte[] mapBytes=ReadConfiguredWorldAsset(directory+\"/map.json\");\n        byte[] groundBytes=ReadConfiguredWorldAsset(directory+\"/ground.json.gz\");\n        byte[] renderingBytes=ReadConfiguredWorldAsset(directory+\"/rendering.json.gz\");\n        byte[] candidate;\n        using(var file=Godot.FileAccess.Open(directory+\"/\"+pin.ArtifactFile,Godot.FileAccess.ModeFlags.Read))\n        {\n            if(file is null)throw new FileNotFoundException(\"NEW source road navigation candidate missing\");\n            ulong length=file.GetLength();if(length is 0 or >2*1024*1024)throw new InvalidDataException(\"NEW_source_road_navigation_budget\");\n            candidate=file.GetBuffer((long)length);if((ulong)candidate.Length!=length||file.GetLength()!=length)throw new InvalidDataException(\"NEW_source_road_navigation_changed\");\n        }\n        if(expectedNavigationIdentity is not null&&NewConfiguredJsonInput.NavigationIdentity(candidate,false)!=expectedNavigationIdentity)\n            throw new InvalidDataException(\"configured_world_navigation_identity_changed\");\n        var textureSnapshots=new Dictionary<string,byte[]>(StringComparer.Ordinal);\n        _=NewConfiguredWorldRoadBundleContract.Verify(row,profile,revision,mapBytes,candidate,groundBytes,renderingBytes,\n            path=>{byte[] bytes=ReadConfiguredWorldAsset(path);textureSnapshots.Add(path,bytes);return bytes;});\n        var road=NewConfiguredWorldRoadNavigationAdapter.Compile(row,profile,revision,candidate);\n        using var mapDocument=JsonDocument.Parse(NewConfiguredJsonInput.Snapshot(mapBytes));\n        using var groundDocument=NewMapBundleIdentityContract.ParseSidecar(groundBytes);\n        using var renderingDocument=NewMapBundleIdentityContract.ParseSidecar(renderingBytes);\n        using var roadDocument=JsonDocument.Parse(NewConfiguredJsonInput.Snapshot(candidate));\n        var root=mapDocument.RootElement;var ground=SourceGroundSampler.FromJson(groundDocument.RootElement);\n        var entry=road.EntryCandidate;\n        // Real ground coverage is an additional presentation check, never a replacement authority or synthetic plane.\n        foreach(var offset in new[]{(0d,0d),(.05,0d),(-.05,0d),(0d,.05),(0d,-.05),(.05,.05),(.05,-.05),(-.05,.05),(-.05,-.05)})\n        {\n            if(!road.Contains(entry.X+offset.Item1,entry.Z+offset.Item2)||\n                !ground.TrySampleActorGround(new((float)(entry.X+offset.Item1),(float)entry.Y,(float)(entry.Z+offset.Item2)),out float y)||!float.IsFinite(y))\n                throw new InvalidDataException(\"NEW_source_road_entry_real_ground_coverage\");\n        }\n        var geometry=roadDocument.RootElement.GetProperty(\"geometry\");\n        var vv=geometry.GetProperty(\"verticesUnityXYZ\");var indices=geometry.GetProperty(\"triangleIndices\").EnumerateArray().Select(x=>x.GetInt32()).ToArray();\n        var vertices=new Vector3[vv.GetArrayLength()/3];\n        for(int i=0;i<vertices.Length;i++)vertices[i]=new((float)vv[i*3].GetDouble(),(float)vv[i*3+1].GetDouble(),-(float)vv[i*3+2].GetDouble());\n        // Only after all CPU/hash/source/entry inputs passed: retire the prior scene and build exact source-art resources.\n        UnloadMap();_experimentalRoad=road;_roadPresentation=new(road,entry.X,entry.Z);_sourceGround=ground;\n        MapId=checked((int)pin.ResourceId);MapName=row.ResourceName;DisplayName=row.DisplayName;Name=\"NEW_PointRoad\"+row.ClientMapId;\n        CameraSize=root.GetProperty(\"camera\").GetProperty(\"size\").GetSingle();\n        var statistics=root.GetProperty(\"statistics\");SourceSpriteCount=statistics.GetProperty(\"visibleSpriteRenderers\").GetInt32();\n        SourceTileCellCount=statistics.GetProperty(\"sourceTileCells\").GetInt32();VisibleTileCellCount=statistics.GetProperty(\"visibleTileCells\").GetInt32();TilemapCount=statistics.GetProperty(\"sourceTilemaps\").GetInt32();\n        SourceSpawn=new((float)entry.X,(float)entry.Z);\n        float minX=vertices.Min(p=>p.X),maxX=vertices.Max(p=>p.X),minZ=vertices.Min(p=>-p.Z),maxZ=vertices.Max(p=>-p.Z);\n        SourceBounds=new(minX,minZ,maxX-minX,maxZ-minZ); // Bounds are diagnostics/camera only, never walkable terrain.\n        foreach(var texture in root.GetProperty(\"textures\").EnumerateObject())\n        {\n            using var image=new Image();string path=texture.Value.GetProperty(\"path\").GetString()!;\n            if(image.LoadPngFromBuffer(textureSnapshots[path])!=Error.Ok)throw new InvalidDataException(\"NEW_source_road_texture_decode\");\n            _textures.Add(texture.Name,ImageTexture.CreateFromImage(image));\n        }\n        AddSourceRenderers(renderingDocument.RootElement);\n        var faces=indices.Select(i=>vertices[i]).ToArray();\n        var shape=new ConcavePolygonShape3D{BackfaceCollision=true};shape.SetFaces(faces);\n        var body=new StaticBody3D{Name=\"NEW_source_road_OriginalRoadPointPickingSurface\",CollisionLayer=1,CollisionMask=0};\n        body.AddChild(new CollisionShape3D{Shape=shape});AddChild(body);\n        GD.Print($\"MAP_LOADED id={MapId} sprites={SourceSpriteCount} batches={BatchCount} textures={_textures.Count} NEW_point_road_triangles={pin.Source.TriangleCount} radius=0 original_native=false height_clearance=false dynamic_obstacles_unrestored=true\");\n    }\n"
+        }
+      ]
+    },
+    {
+      "path": "shared/New_ConfiguredWorldRoadBundleContract.cs",
+      "blob": "0e8ecfb48b8d7a2a2cc9c03bcd8786070d36be7f",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/shared/New_ConfiguredWorldRoadBundleContract.cs",
+      "excerpts": [
+        {
+          "first": 5,
+          "last": 65,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/shared/New_ConfiguredWorldRoadBundleContract.cs#L5-L65",
+          "text": "\n/// <summary>Integrity audit, not renderer acceptance, source collision equivalence or map admission.</summary>\npublic sealed record NewConfiguredRoadBundleAudit(string MapSha256,string NavigationSha256,string GroundSha256,\n    string RenderingSha256,int TextureCount,uint ClientMapId=168)\n{\n    public bool RuntimeAdmitted=>false;\n    public string AdmissionCode=>NewConfiguredWorldNavigationPolicy.PendingCodeFor(ClientMapId);\n}\n\n/// <summary>Independent NEW168 four-file contract. Never weakens the native bundle validator.</summary>\npublic static class NewConfiguredWorldRoadBundleContract\n{\n    public static NewConfiguredRoadBundleAudit Verify(NewConfiguredMap row,string profile,string revision,\n        ReadOnlyMemory<byte> mapBytes,ReadOnlyMemory<byte> candidateBytes,ReadOnlyMemory<byte> groundBytes,\n        ReadOnlyMemory<byte> renderingBytes,Func<string,byte[]> readTexture)\n    {\n        ArgumentNullException.ThrowIfNull(readTexture);\n        NewConfiguredWorldNavigationPolicy.ValidateSelection(row,profile,revision);\n        var pin=NewConfiguredRoadProfileRegistry.Require(row.ClientMapId);\n        var e=row.ExperimentalNavigation??throw Bad(\"selection_missing\");\n        var pins=e.Bundle??throw Bad(\"four_sidecar_pins_missing\");\n        byte[] map=Snapshot(mapBytes,row.ResourceDirectory+\"/map.json\",normalizeJsonText:true);\n        byte[] ground=Snapshot(groundBytes,row.ResourceDirectory+\"/ground.json.gz\");\n        byte[] rendering=Snapshot(renderingBytes,row.ResourceDirectory+\"/rendering.json.gz\");\n        // Candidate parsing retains structural/source identity and explicit NEW admission checks.\n        _=NewConfiguredWorldRoadNavigationAdapter.Compile(row,profile,revision,candidateBytes);\n        using var m=JsonDocument.Parse(map,new JsonDocumentOptions{MaxDepth=64});\n        using var g=NewMapBundleIdentityContract.ParseSidecar(ground);\n        using var r=NewMapBundleIdentityContract.ParseSidecar(rendering);\n        foreach(var doc in new[]{m,g,r})\n        {\n            var v=doc.RootElement;NewConfiguredWorldNavigationPolicy.RejectDuplicateProperties(v);\n            if(v.GetProperty(\"schemaVersion\").GetInt32()!=1)throw Bad(\"schema\");\n            if(v.GetProperty(\"sourceCommit\").GetString()!=revision)throw Bad(\"revision\");\n        }\n        var root=m.RootElement;\n        if(root.GetProperty(\"id\").GetUInt32()!=pin.ResourceId||\n            root.GetProperty(\"name\").GetString()!=pin.ResourceName||row.SceneIdentity!=pin.SceneIdentity)\n            throw Bad(\"map_identity\");\n        // The old rounded embedded road projection is render-export metadata, not the selected navigation.\n        // It must not claim a recovered native bake, and this class never executes it.\n        if(root.TryGetProperty(\"navigation\",out var embedded)&&\n            (embedded.GetProperty(\"kind\").GetString()!=\"source-road-collider-triangles\"||embedded.GetProperty(\"sourceBinaryNavMeshDecoded\").GetBoolean()))\n            throw Bad(\"embedded_native_claim\");\n        var textures=root.GetProperty(\"textures\");\n        if(textures.ValueKind!=JsonValueKind.Object)throw Bad(\"textures_shape\");\n        int count=0;var paths=new HashSet<string>(StringComparer.Ordinal);\n        foreach(var texture in textures.EnumerateObject())\n        {\n            if(++count>4096)throw Bad(\"textures_budget\");\n            string path=texture.Value.GetProperty(\"path\").GetString()??\"\";\n            if(!path.StartsWith(\"res://assets/maps/textures/\",StringComparison.Ordinal)||!path.EndsWith(\".png\",StringComparison.Ordinal)||!paths.Add(path))throw Bad(\"texture_path\");\n            _=NewConfiguredWorldAssetBudget.MaximumBytes(path); // Reject traversal before invoking any reader.\n            byte[] supplied=readTexture(path)??throw Bad(\"texture_missing\");\n            _=Snapshot(supplied,path);\n        }\n        if(count==0)throw Bad(\"textures_empty\");\n        return new(Hash(mapBytes.Span),Hash(candidateBytes.Span),Hash(groundBytes.Span),Hash(renderingBytes.Span),count,row.ClientMapId);\n    }\n    private static string Hash(ReadOnlySpan<byte> bytes)=>Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();\n    private static byte[] Snapshot(ReadOnlyMemory<byte> bytes,string path,bool normalizeJsonText=false)"
+        }
+      ]
+    },
+    {
+      "path": "shared/New_ConfiguredWorldNavigationUse.cs",
+      "blob": "3b4e43c99fe32da9f106e19ae962e7471e2af9e3",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/shared/New_ConfiguredWorldNavigationUse.cs",
+      "excerpts": [
+        {
+          "first": 1,
+          "last": 23,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/shared/New_ConfiguredWorldNavigationUse.cs#L1-L23",
+          "text": "namespace Jianxia2.Shared.ConfiguredWorld;\n\n// Explicit NEW launch choice. Default remains native-only; this option is NOT production/engine acceptance.\npublic enum NewConfiguredWorldNavigationUse { NativeOnly=0, IsolatedMap168PointRoadTest=1, IsolatedMap168And170PointRoadTest=2 }\npublic static class NewConfiguredWorldNavigationUseParser\n{\n    public const string Option=\"--configured-world-navigation\";\n    public const string Native=\"native-only\";\n    public const string RoadTest=\"NEW-map168-point-agent-isolated-test-v1\";\n    public const string Road168And170Test=\"NEW-map168-map170-point-agent-isolated-test-v1\";\n    public static bool AllowsRoadMap(NewConfiguredWorldNavigationUse use,uint map)=>use switch\n    {NewConfiguredWorldNavigationUse.IsolatedMap168PointRoadTest=>map==168,NewConfiguredWorldNavigationUse.IsolatedMap168And170PointRoadTest=>map is 168 or 170,_=>false};\n    public static IReadOnlyList<uint> RequiredRoadMapIds(NewConfiguredWorldNavigationUse use)=>use switch\n    {NewConfiguredWorldNavigationUse.NativeOnly=>Array.Empty<uint>(),NewConfiguredWorldNavigationUse.IsolatedMap168PointRoadTest=>Array.AsReadOnly(new uint[]{168}),NewConfiguredWorldNavigationUse.IsolatedMap168And170PointRoadTest=>Array.AsReadOnly(new uint[]{168,170}),_=>throw new InvalidDataException(\"configured_world_navigation_use\")};\n    public static NewConfiguredWorldNavigationUse Parse(string? value)=>value switch\n    {\n        null or Native=>NewConfiguredWorldNavigationUse.NativeOnly,\n        RoadTest=>NewConfiguredWorldNavigationUse.IsolatedMap168PointRoadTest,\n        Road168And170Test=>NewConfiguredWorldNavigationUse.IsolatedMap168And170PointRoadTest,\n        _=>throw new InvalidDataException(\"configured_world_explicit_navigation_choice\")\n    };\n}\npublic readonly record struct NewConfiguredWorldPathPoint(double X,double Y,double Z);"
+        }
+      ]
+    },
+    {
+      "path": "shared/SourceRoadRegistry.cs",
+      "blob": "11f71032adff7ab898f75c4396a59519e60b5710",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/shared/SourceRoadRegistry.cs",
+      "excerpts": [
+        {
+          "first": 1,
+          "last": 15,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/shared/SourceRoadRegistry.cs#L1-L15",
+          "text": "using System.Collections.ObjectModel;\nnamespace Jianxia2.Experimental.SourceRoad;\n\n/// <summary>Only reviewed original scene identities. This registry does not grant runtime admission.</summary>\npublic sealed record SourceRoadPin(int ClientMapId, string ResourceName, string Revision, string SceneSha256, string MeshSha256, string MeshMetaSha256, string MeshGuid, int ColliderFileId, int GameObjectFileId, string AncestorTransformIds, string AncestorGameObjectIds, string OriginalMissingNativeGuid, int VertexCount, int TriangleCount, string GeometrySha256, string WorldMatrixSha256);\npublic static class SourceRoadRegistry\n{\n    private static readonly IReadOnlyDictionary<int,SourceRoadPin> Pins=new ReadOnlyDictionary<int,SourceRoadPin>(new Dictionary<int,SourceRoadPin>\n    {\n        [168]=new(168, \"10168_yanzhixiaozhu\", \"10997606fbcb870f23762487239e6a5fa9f7db72\", \"10267ac22528406e66788ca58c9e114813aed4256596d5f03fbaf403f39d0b60\", \"956ac8a62cc7cdb4f6101cdf0b53e624628020a97dcd00d81ea60230e1d81671\", \"509e8a796935100feb4b97ed5cb424377aae545b3ea603d3d364db1faba810a0\", \"3c1d49b3895824d4dae9b880babcee19\", 12245, 19, \"6138,6125,6145\", \"19,6,26\", \"c3911e179bbfb6c439c9a1eb8e53590b\", 252, 250, \"144741d1502532c0e8a9375599c624b9b779946197ee1b20edc150e999f0a868\", \"ecaf526c14c6259f36a3f0f12a6e28c00597264fe8cdcee8fa270862697412ff\"),\n        [170]=new(170, \"10170_dongfanghuazhu\", \"10997606fbcb870f23762487239e6a5fa9f7db72\", \"c5f3d65d811797ad78c0ebdd7fd0f6ffc8fb68ff7f9c6f503271b061654025a6\", \"9806f4c2f7e5889c62a298d92355295ad94192e1f31f916923109427044c7c11\", \"b1250494c17c8d6952029cb01108b20dd0607dcb08f06dbbdedaca81f999aded\", \"d5e6db28c1e7900438d7a8b7f47501c4\", 18717, 3, \"9358,9361,9379\", \"3,6,24\", \"e5e279d7d3326a04d9e38a5f129f9d35\", 321, 319, \"46f75deaa509c33c6ae9079e99034ee1ef02025693c99ad686a73a8f42190ba2\", \"9dfe938b641f6c8f331918530573f92f2ffd639fad6e53e00a26af79dd8da497\"),\n    });\n    public static IReadOnlyCollection<int> RegisteredMapIds=>Pins.Keys.ToArray();\n    public static SourceRoadPin Require(int clientMapId)=>Pins.TryGetValue(clientMapId,out var pin)?pin:throw new InvalidDataException(\"NEW-road:unregistered_map\");\n}"
+        }
+      ]
+    },
+    {
+      "path": "shared/New_ConfiguredWorldRoadNavigationAdapter.cs",
+      "blob": "7de33e33838f4f6c480854a8504eb00ebf2c0947",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/shared/New_ConfiguredWorldRoadNavigationAdapter.cs",
+      "excerpts": [
+        {
+          "first": 5,
+          "last": 29,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/shared/New_ConfiguredWorldRoadNavigationAdapter.cs#L5-L29",
+          "text": "/// <summary>Pure point navigation. Does not implement/replace NavigationMesh or confer runtime authority by itself.</summary>\npublic sealed class NewConfiguredWorldRoadNavigationAdapter\n{\n    private readonly NewRegisteredRoadNavigation navigation;\n    private NewConfiguredWorldRoadNavigationAdapter(NewRegisteredRoadNavigation value){navigation=value;}\n    public uint ClientMapId=>checked((uint)navigation.ClientMapId);\n    public bool RuntimeAdmitted=>false;\n    public bool IsOriginalNativeNavigation=>false;\n    public string Rule=>NewConfiguredWorldNavigationPolicy.RoadRule;\n    public NewRegisteredRoadNavigation.RoadPoint EntryCandidate=>navigation.EntryCandidate;\n\n    public static NewConfiguredWorldRoadNavigationAdapter Compile(NewConfiguredMap row,string profile,string revision,ReadOnlyMemory<byte> bytes)\n    {\n        NewConfiguredWorldNavigationPolicy.ValidateSelection(row,profile,revision);\n        if(row.ExperimentalNavigation is null)throw NewConfiguredWorldNavigationPolicy.Bad(\"explicit_road_selection_required\");\n        if(bytes.Length is <1 or >2*1024*1024)throw NewConfiguredWorldNavigationPolicy.Bad(\"road_budget\");\n        byte[] snapshot=bytes.ToArray();\n        // JSON formatting (including checkout line endings) is not navigation identity.\n        // The registered loader still validates source identity, matrix and geometry pins.\n        var road=NewRegisteredRoadNavigation.LoadRegisteredCandidate(checked((int)row.ClientMapId),snapshot.AsMemory());\n        if(road.EntryCandidate.X!=row.ExperimentalNavigation.EntryX||road.EntryCandidate.Y!=row.ExperimentalNavigation.EntryY||road.EntryCandidate.Z!=row.ExperimentalNavigation.EntryZ)\n            throw NewConfiguredWorldNavigationPolicy.Bad(\"road_entry_pin\");\n        return new(road);\n    }\n"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldEntry.cs",
+      "blob": "0557141c1ef7175f55de7f0edf1c44b412bdccaf",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/server-business/Online/New_ConfiguredWorldEntry.cs",
+      "excerpts": [
+        {
+          "first": 83,
+          "last": 109,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/server-business/Online/New_ConfiguredWorldEntry.cs#L83-L109",
+          "text": "    {\n        var options=Parse(args); // Entire new profile admitted before touching any legacy store or GS initializer.\n        if(NewConfiguredWorldAssets.RequiredPresentation(options.Assets) is string missingPresentation)throw new InvalidDataException(missingPresentation);\n        var all=options.SourceContracts is{} sourceContracts?NewConfiguredWorldCatalog.LoadWithSourceContracts(options.Configuration,Path.Combine(options.Assets,\"assets\",\"maps\"),sourceContracts):NewConfiguredWorldCatalog.Load(options.Configuration,Path.Combine(options.Assets,\"assets\",\"maps\"),options.NavigationUse,semanticIdentity:options.All31Registry is not null);\n        var availability=all.PlayableMaps.ToDictionary(m=>m.ClientMapId,m=>m.ExperimentalNavigation is null?NewConfiguredWorldAssets.Missing(m,options.Assets):NewConfiguredWorldRoadCandidateAssets.Missing(m,all.UnityRevision,options.Assets));\n        // Report asset exclusions before the exact All31 scope guard can reject startup.\n        foreach(var missing in availability.Where(x=>x.Value is not null).OrderBy(x=>x.Key))Console.WriteLine($\"MAP_UNAVAILABLE id={missing.Key} resourceName={all.Find(missing.Key)!.ResourceName} reason={missing.Value}\");\n        var catalog=all.WithPlayableRestriction(availability.Where(p=>p.Value is null).Select(p=>p.Key).ToHashSet());\n        if(catalog.PlayableMaps.Count==0)throw new InvalidDataException(\"configured_world_no_complete_map_assets\");\n        if(options.CombatRegistry is not null)catalog=catalog.WithPlayableRestriction(new HashSet<uint>{1});\n        uint start=options.StartMap??(catalog.PlayableMaps.Any(m=>m.ClientMapId==25)?25u:catalog.PlayableMaps[0].ClientMapId);\n        _=catalog.RequirePlayable(start);\n        var population=NewConfiguredPopulationCatalog.Load(options.Population,semanticIdentity:options.All31Registry is not null);\n        var compositeStartup=options.GenericTalkMode==NewConfiguredKillTask.Mode?NewTalkKillStartup.Load(options.GenericDeployment!,options.NpcSource!,options.GenericDialogue!,options.KillSource!,options.GenericCreation!):null;\n        var familyStartup=options.GenericTalkMode==NewConfiguredTalkFamily.Mode?NewTalkFamilyStartup.Load(options.GenericDeployment!,options.NpcSource!,options.GenericDialogue!,options.GenericCreation!):null;\n        var genericStartup=options.GenericDeployment is null||familyStartup is not null||compositeStartup is not null?null:NewGenericTalk1204Startup.Load(options.GenericDeployment,options.NpcSource!,options.GenericDialogue!);\n        var npcSource=compositeStartup?.NpcSource??familyStartup?.NpcSource??genericStartup?.NpcSource??(options.NpcSource is null?null:NewConfiguredNpcSourceCatalog.Load(options.NpcSource));\n        if(npcSource is not null)foreach(var entity in population.AllEntities.Where(e=>e.IsNpc))npcSource.RequireEntity(entity);\n        var originals=population.AllEntities.Where(e=>e.IsPortal)\n            .Select(e=>new NewConfiguredPortal(\"NEW-source-portal:\"+e.ClientMapId+\":\"+e.SourceId,e.ClientMapId,e.SourceId,e.PrototypeId,e.Name,e.X,e.Z,e.DestinationMapId??0,e.ArrivalPointId??0,e.ArrivalX??0,e.ArrivalZ??0,\"NEW-worlddb-retained-portal-link-v1\",e.SourceMapType,e.DestinationMapType??1));\n        var travel=new NewConfiguredWorldTravel(catalog,originals,includeNewWorldGuides:true);\n        using var stop=new CancellationTokenSource();Console.CancelKeyPress+=(_,e)=>{e.Cancel=true;stop.Cancel();};\n        using var signal=OperatingSystem.IsWindows()?null:System.Runtime.InteropServices.PosixSignalRegistration.Create(System.Runtime.InteropServices.PosixSignal.SIGTERM,c=>{c.Cancel=true;stop.Cancel();});\n        if(options.CombatRegistry is null&&options.NavigationUse!=NewConfiguredWorldNavigationUse.NativeOnly)\n        {\n            if(NewConfiguredWorldNavigationUseParser.RequiredRoadMapIds(options.NavigationUse).Any(id=>!catalog.PlayableMaps.Any(m=>m.ClientMapId==id)))throw new InvalidDataException(\"configured_world_road_test_assets_incomplete\");\n            Console.WriteLine(\"NEW SOURCE ROAD ISOLATED TEST: radius=0 point agent; NOT original NavMesh/radius/height/dynamic-obstacle recovery. Use a separate NEW save directory. Existing native29/ordinary/Blade saves are not migrated, deleted or reset.\");"
+        }
+      ]
+    },
+    {
+      "path": "client/World/MapLoader.cs",
+      "blob": "520974edb6db737ff2141e5913320a1b76973961",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/client/World/MapLoader.cs",
+      "excerpts": [
+        {
+          "first": 79,
+          "last": 109,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/client/World/MapLoader.cs#L79-L109",
+          "text": "        string nativePath = mapPath.GetBaseDir() + \"/navigation.json.gz\";\n        if (combatSnapshot is null && !Godot.FileAccess.FileExists(nativePath)) throw new FileNotFoundException(\"Source-native navigation is missing\",nativePath);\n        // Own one read snapshot: the negotiated identity covers the exact navigation consumed below.\n        byte[] nativeSnapshot=combatSnapshot is not null ? Array.Empty<byte>() : configuredWorld ? ReadConfiguredWorldAsset(nativePath) : Godot.FileAccess.GetFileAsBytes(nativePath);\n        if(expectedNavigationIdentity is not null&&Jianxia2.Shared.ConfiguredWorld.NewConfiguredJsonInput.NavigationIdentity(nativeSnapshot,true)!=expectedNavigationIdentity)\n            throw new InvalidDataException(\"configured_world_navigation_identity_changed\");\n        using var nativeDocument = combatSnapshot is not null ? combatSnapshot.ParseNavigation() : Jianxia2.Shared.NewMapBundleIdentityContract.ParseSidecar(nativeSnapshot);\n        var nav = nativeDocument.RootElement.GetProperty(\"navigation\");\n        string groundPath=mapPath.GetBaseDir()+\"/ground.json.gz\";\n        if(combatSnapshot is null && !Godot.FileAccess.FileExists(groundPath))throw new FileNotFoundException(\"Source ground colliders are missing\",groundPath);\n        using var groundDocument=combatSnapshot is not null ? combatSnapshot.ParseGround() : Jianxia2.Shared.NewMapBundleIdentityContract.ParseSidecar(configuredWorld ? ReadConfiguredWorldAsset(groundPath) : Godot.FileAccess.GetFileAsBytes(groundPath));\n        string renderingPath = mapPath.GetBaseDir() + \"/rendering.json.gz\";\n        if (combatSnapshot is null && !Godot.FileAccess.FileExists(renderingPath)) throw new FileNotFoundException(\"Unflattened source renderer geometry is missing\",renderingPath);\n        using var rendering = combatSnapshot is not null ? combatSnapshot.ParseRendering() : Jianxia2.Shared.NewMapBundleIdentityContract.ParseSidecar(configuredWorld ? ReadConfiguredWorldAsset(renderingPath) : Godot.FileAccess.GetFileAsBytes(renderingPath));\n        if(combatSnapshot is not null)combatSnapshot.ValidateBundleIdentity(root,nativeDocument.RootElement,groundDocument.RootElement,rendering.RootElement);\n        else Jianxia2.Shared.NewMapBundleIdentityContract.Validate(root, nativeDocument.RootElement, groundDocument.RootElement, rendering.RootElement);\n        var preparedGround=SourceGroundSampler.FromJson(groundDocument.RootElement);\n        var preparedNavigation = Jianxia2.Shared.NavigationMesh.FromJson(nav);\n        if (!preparedNavigation.IsNative) throw new InvalidDataException(\"Expected native navigation sidecar\");\n        var spawn = nav.GetProperty(\"spawn\");\n        var preparedSpawn = new Vector2(spawn[0].GetSingle(), spawn[1].GetSingle());\n        var bounds = nav.GetProperty(\"bounds\");\n        Rect2 preparedBounds;\n        if (bounds.GetArrayLength() == 4)\n            preparedBounds = new Rect2(bounds[0].GetSingle(), bounds[1].GetSingle(), bounds[2].GetSingle() - bounds[0].GetSingle(), bounds[3].GetSingle() - bounds[1].GetSingle());\n        else preparedBounds = default;\n        var nv = nav.GetProperty(\"vertices\");\n        var preparedVertices = new Vector2[nv.GetArrayLength() / 2];\n        for (int i = 0; i < preparedVertices.Length; i++) preparedVertices[i] = new Vector2(nv[i * 2].GetSingle(), nv[i * 2 + 1].GetSingle());\n        var preparedIndices = nav.GetProperty(\"indices\").EnumerateArray().Select(x => x.GetInt32()).ToArray();\n        // Commit only after all identity and CPU navigation/ground preparation succeeds."
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldTravel.cs",
+      "blob": "1a386c3eb8d441d93ce38ed16a75127819f77e5f",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/server-business/Online/New_ConfiguredWorldTravel.cs",
+      "excerpts": [
+        {
+          "first": 20,
+          "last": 61,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/server-business/Online/New_ConfiguredWorldTravel.cs#L20-L61",
+          "text": "    public NewConfiguredWorldTravel(NewConfiguredWorldCatalog catalog,IEnumerable<NewConfiguredPortal> portals,bool includeNewWorldGuides=true)\n    {\n        this.catalog=catalog??throw new ArgumentNullException(nameof(catalog));ArgumentNullException.ThrowIfNull(portals);\n        // Bound input enumeration before materialization. The guide graph is finite (at most 4096 squared forbidden).\n        var list=portals.Take(8193).ToList();if(list.Count>8192)throw Bad(\"portal_budget\");\n        if(includeNewWorldGuides)\n        {\n            if(catalog.PlayableMaps.Count>512)throw Bad(\"guide_budget\");\n            // Explicit NEW network, not a recovered original path. One visible guide per map offers destinations.\n            // Click-only travel avoids automatic ping-pong when arriving at a guide.\n            foreach(var source in catalog.PlayableMaps)\n            foreach(var target in catalog.PlayableMaps)\n                if(source.ClientMapId!=target.ClientMapId&&!catalog.RequiresTravelAdmission(source.ClientMapId)&&!catalog.RequiresTravelAdmission(target.ClientMapId))list.Add(new($\"NEW-guide:{source.ClientMapId}:{target.ClientMapId}\",source.ClientMapId,\n                    checked(0xE0000000u+source.ClientMapId),0,\"四海传送使\",catalog.Entry(source.ClientMapId).X,catalog.Entry(source.ClientMapId).Z,target.ClientMapId,0,catalog.Entry(target.ClientMapId).X,catalog.Entry(target.ClientMapId).Z,\"NEW-configured-map-guide-network-v1\"));\n        }\n        var index=new Dictionary<string,NewConfiguredPortalStatus>(StringComparer.Ordinal);\n        foreach(var portal in list)\n        {\n            if(portal is null||portal.Key is not{Length:>0 and <=160}||portal.Key.Any(char.IsControl)||portal.Name is not{Length:>0 and <=256}||portal.Name.Any(char.IsControl)||portal.SpawnId==0||\n                !NewConfiguredWorldContract.Finite(portal.X)||!NewConfiguredWorldContract.Finite(portal.Z)||!NewConfiguredWorldContract.Finite(portal.TargetX)||!NewConfiguredWorldContract.Finite(portal.TargetZ)||\n                portal.Rule is not{Length:>0 and <=160}||!portal.Rule.StartsWith(\"NEW-\",StringComparison.Ordinal)||portal.Rule.Any(char.IsControl))throw Bad(\"portal_shape\");\n            string code=catalog.RequiresTravelAdmission(portal.SourceClientMapId)||catalog.RequiresTravelAdmission(portal.TargetClientMapId)?NewConfiguredMapSourceContracts.TravelAdmissionPending:portal.SourceMapType!=1?\"source_instance_type_unsupported\":portal.TargetMapType!=1?\"target_instance_type_unsupported\":catalog.Find(portal.SourceClientMapId) is null?\"source_map_unknown\":catalog.Find(portal.TargetClientMapId) is null?\"target_map_unknown\":\n                !catalog.Contains(portal.SourceClientMapId,portal.X,portal.Z)?\"source_not_navigable\":!catalog.Contains(portal.TargetClientMapId,portal.TargetX,portal.TargetZ)?\"target_not_navigable\":\"\";\n            if(!index.TryAdd(portal.Key,new(portal,code.Length==0,code)))throw Bad(\"portal_duplicate\");\n        }\n        byKey=new ReadOnlyDictionary<string,NewConfiguredPortalStatus>(index);Portals=Array.AsReadOnly(index.Values.ToArray());\n    }\n    public IReadOnlyList<NewConfiguredPortalStatus> ForMap(uint id)=>Array.AsReadOnly(Portals.Where(p=>p.Portal.SourceClientMapId==id).ToArray());\n    public NewConfiguredWorldTravelProposal Prepare(NewConfiguredWorldPosition current,string key,long expectedMapEpoch,long expectedRevision)\n    {\n        NewConfiguredWorldContract.Validate(current);\n        if(current.MapEpoch!=expectedMapEpoch||current.Revision!=expectedRevision)throw Bad(\"stale_scope\");\n        if(key is null||!byKey.TryGetValue(key,out var status)||!status.Available)throw Bad(\"portal_unavailable\");\n        var portal=status.Portal;\n        if(current.ClientMapId!=portal.SourceClientMapId||!catalog.Contains(current.ClientMapId,current.X,current.Z))throw Bad(\"source_scope\");\n        double dx=current.X-portal.X,dz=current.Z-portal.Z;\n        if(dx*dx+dz*dz>NewConfiguredWorldContract.PortalContactRadius*NewConfiguredWorldContract.PortalContactRadius||\n            !catalog.ContainsSegment(current.ClientMapId,current.X,current.Z,portal.X,portal.Z))throw Bad(\"portal_contact_required\");\n        var target=catalog.RequirePlayable(portal.TargetClientMapId);\n        if(!catalog.Contains(target.ClientMapId,portal.TargetX,portal.TargetZ))throw Bad(\"target_not_navigable\");\n        var after=new NewConfiguredWorldPosition(target.ClientMapId,target.RuntimeMapId,checked(current.MapEpoch+1),checked(current.Revision+1),portal.TargetX,portal.TargetZ);\n        return new(this,current,after,portal);"
+        }
+      ]
+    },
+    {
+      "path": "server-business/Online/New_ConfiguredWorldRoadCandidateAssets.cs",
+      "blob": "1eb26d4cea124d57073c1bf170cd45b78a9d1216",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/server-business/Online/New_ConfiguredWorldRoadCandidateAssets.cs",
+      "excerpts": [
+        {
+          "first": 5,
+          "last": 27,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/server-business/Online/New_ConfiguredWorldRoadCandidateAssets.cs#L5-L27",
+          "text": "public static class NewConfiguredWorldRoadCandidateAssets\n{\n    public static NewConfiguredRoadBundleAudit Audit(NewConfiguredMap row,string revision,string projectRoot)\n    {\n        if(!Path.IsPathFullyQualified(projectRoot))throw new InvalidDataException(\"configured_world_road_asset_absolute\");\n        NewConfiguredWorldNavigationPolicy.ValidateSelection(row,NewConfiguredWorldContract.Profile,revision);\n        string root=Path.GetFullPath(projectRoot),map=Path.Combine(root,\"assets\",\"maps\",row.ResourceName);\n        byte[] Read(string name)=>NewConfiguredWorldAssetBudget.Read(Path.Combine(map,name),row.ResourceDirectory+\"/\"+name);\n        byte[] candidate;\n        using(var input=File.OpenRead(Path.Combine(map,NewConfiguredRoadProfileRegistry.Require(row.ClientMapId).ArtifactFile)))\n        {\n            if(input.Length is <1 or >2*1024*1024)throw new InvalidDataException(\"configured_world_road_budget\");\n            candidate=new byte[(int)input.Length];input.ReadExactly(candidate);if(input.ReadByte()!=-1)throw new InvalidDataException(\"configured_world_road_changed\");\n        }\n        return NewConfiguredWorldRoadBundleContract.Verify(row,NewConfiguredWorldContract.Profile,revision,Read(\"map.json\"),candidate,Read(\"ground.json.gz\"),Read(\"rendering.json.gz\"),\n            path=>NewConfiguredWorldAssetBudget.Read(Path.Combine(root,path[6..].Replace('/',Path.DirectorySeparatorChar)),path));\n    }\n    public static string? Missing(NewConfiguredMap row,string revision,string projectRoot)\n    {\n        try{_=Audit(row,revision,projectRoot);return null;}\n        catch(Exception e)when(e is IOException or System.Text.Json.JsonException or InvalidOperationException or KeyNotFoundException or ArgumentException)\n        {return \"invalid_NEW_source_road_assets:\"+e.GetType().Name+\":\"+e.Message;}\n    }"
+        }
+      ]
+    },
+    {
+      "path": "scripts/Start-ConfiguredWorld.ps1",
+      "blob": "99eb631b80d1ca5e25c6882716844e825569abea",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/scripts/Start-ConfiguredWorld.ps1",
+      "excerpts": [
+        {
+          "first": 344,
+          "last": 347,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/scripts/Start-ConfiguredWorld.ps1#L344-L347",
+          "text": "# Both ends select the same immutable catalog and navigation policy.\n# NativeOnly retains the prior 29-map catalog and save without migration.\n$MapsRelative = if ($NativeOnly) { 'config/configured-world/maps.v1.json' } else { 'config/configured-world/maps.NEW168-170.v1.json' }\n$Navigation = if ($NativeOnly) { 'native-only' } else { 'NEW-map168-map170-point-agent-isolated-test-v1' }"
+        }
+      ]
+    },
+    {
+      "path": "config/configured-world/maps.NEW168-170.v1.json",
+      "blob": "366cf96ef2c0549a44d2d7c2ff8774d7f329bcec",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/config/configured-world/maps.NEW168-170.v1.json",
+      "configuration": {
+        "version": 1,
+        "profile": "new-configured-world-v1",
+        "unityRevision": "10997606fbcb870f23762487239e6a5fa9f7db72",
+        "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+        "mapIdentityPolicy": "NEW-client-resource-namespace-not-original-GS",
+        "originalGsPairingRecovered": false
+      },
+      "native_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        12,
+        14,
+        22,
+        25,
+        27,
+        29,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        41,
+        67,
+        71,
+        86,
+        93,
+        105,
+        107,
+        134
+      ],
+      "selected_rows": [
+        {
+          "json_pointer": "/maps/24",
+          "row": {
+            "clientMapId": 25,
+            "runtimeMapId": 1000025,
+            "sceneId": 25,
+            "resourceName": "10025_quanzhou",
+            "displayName": "泉州",
+            "isWild": false,
+            "availability": "NativeNavigationAvailable",
+            "navigationSha256": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293",
+            "entryX": 70.40000534057617,
+            "entryZ": 78.9333381652832,
+            "entryPolicy": "NEW-largest-native-polygon-center-v1"
+          }
+        },
+        {
+          "json_pointer": "/maps/167",
+          "row": {
+            "clientMapId": 168,
+            "runtimeMapId": 1000168,
+            "sceneId": 168,
+            "resourceName": "10168_yanzhixiaozhu",
+            "displayName": "胭脂小筑",
+            "isWild": true,
+            "availability": "SourceReferenceConversionFailed",
+            "navigationSha256": null,
+            "entryX": null,
+            "entryZ": null,
+            "entryPolicy": null,
+            "experimentalNavigation": {
+              "kind": "NEW-source-road-point-navigation-v1",
+              "rule": "NEW-point-agent-on-source-road-v1",
+              "artifactSha256": "72967e5e054038c9014404e92edd84a25c587f261c948d411ad743b9784e0dc9",
+              "entryPolicy": "NEW-max-triangle-inradius-entry-v1-not-original-spawn",
+              "entryX": 17.777938801303524,
+              "entryY": 0,
+              "entryZ": 8.04623803528476,
+              "bundle": {
+                "mapSha256": "44100fba205cc8e61bef496b63507987876cc430c292623e29d9f1a15efc142e",
+                "groundSha256": "a2f2bed8ea577cd9fec0da38ca4b834832a2cbb451fa0124a851ca35fa4dcdf5",
+                "renderingSha256": "6a3e2fd130e87230c8750849c35efe89350e08fef81cdb5e5568c1eee645a3a8"
+              }
+            }
+          }
+        },
+        {
+          "json_pointer": "/maps/169",
+          "row": {
+            "clientMapId": 170,
+            "runtimeMapId": 1000170,
+            "sceneId": 170,
+            "resourceName": "10170_dongfanghuazhu",
+            "displayName": "洞房花烛",
+            "isWild": true,
+            "availability": "SourceReferenceConversionFailed",
+            "navigationSha256": null,
+            "entryX": null,
+            "entryZ": null,
+            "entryPolicy": null,
+            "experimentalNavigation": {
+              "kind": "NEW-source-road-point-navigation-v1",
+              "rule": "NEW-point-agent-on-source-road-v1",
+              "artifactSha256": "0c071e687c821ecfa1f5393ae0e43490e0e97ff26a0e8ba3afbdc1baf3004383",
+              "entryPolicy": "NEW-max-triangle-inradius-entry-v1-not-original-spawn",
+              "entryX": 30.81443920597059,
+              "entryY": 0.0,
+              "entryZ": 15.549697909108614,
+              "bundle": {
+                "mapSha256": "9527e5d7b0c83685165a9f7515312d1a037def0ed2413f0dd0d5f3fcbd07cc72",
+                "groundSha256": "373364db30ecbf6f5febe03bb389899c8865eab15b9c2394297e95b32601032c",
+                "renderingSha256": "33e7e65aadc21ccaf0f769b40d554b960e39db20a54233b68189919659caf3d3"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "path": "config/configured-world/maps.v1.json",
+      "blob": "8cae4b3dab3e635e7bdc14da43788e0f4a70bbdd",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/config/configured-world/maps.v1.json",
+      "configuration": {
+        "version": 1,
+        "profile": "new-configured-world-v1",
+        "unityRevision": "10997606fbcb870f23762487239e6a5fa9f7db72",
+        "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+        "mapIdentityPolicy": "NEW-client-resource-namespace-not-original-GS",
+        "originalGsPairingRecovered": false
+      },
+      "native_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        12,
+        14,
+        22,
+        25,
+        27,
+        29,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        41,
+        67,
+        71,
+        86,
+        93,
+        105,
+        107,
+        134
+      ],
+      "selected_rows": [
+        {
+          "json_pointer": "/maps/24",
+          "row": {
+            "clientMapId": 25,
+            "runtimeMapId": 1000025,
+            "sceneId": 25,
+            "resourceName": "10025_quanzhou",
+            "displayName": "泉州",
+            "isWild": false,
+            "availability": "NativeNavigationAvailable",
+            "navigationSha256": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293",
+            "entryX": 70.40000534057617,
+            "entryZ": 78.9333381652832,
+            "entryPolicy": "NEW-largest-native-polygon-center-v1"
+          }
+        },
+        {
+          "json_pointer": "/maps/167",
+          "row": {
+            "clientMapId": 168,
+            "runtimeMapId": 1000168,
+            "sceneId": 168,
+            "resourceName": "10168_yanzhixiaozhu",
+            "displayName": "胭脂小筑",
+            "isWild": true,
+            "availability": "SourceReferenceConversionFailed",
+            "navigationSha256": null,
+            "entryX": null,
+            "entryZ": null,
+            "entryPolicy": null
+          }
+        },
+        {
+          "json_pointer": "/maps/169",
+          "row": {
+            "clientMapId": 170,
+            "runtimeMapId": 1000170,
+            "sceneId": 170,
+            "resourceName": "10170_dongfanghuazhu",
+            "displayName": "洞房花烛",
+            "isWild": true,
+            "availability": "SourceReferenceConversionFailed",
+            "navigationSha256": null,
+            "entryX": null,
+            "entryZ": null,
+            "entryPolicy": null
+          }
+        }
+      ]
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.cs",
+      "blob": "529ea248842c3f56adc6e57af61653d01c589cd7",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/client/Business/New_ConfiguredWorldMain.cs",
+      "excerpts": [
+        {
+          "first": 244,
+          "last": 250,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/client/Business/New_ConfiguredWorldMain.cs#L244-L250",
+          "text": "        if(SourceTalkFamilyEnabled&&next.ClientMapId!=1)throw new InvalidDataException(\"talk_family_source_map1_only\");\n        if(!FieldMapAllowed(next.ClientMapId))throw new InvalidDataException(\"field_position_not_owned_member\");\n        if(options?.CombatEnabled==true&&next.ClientMapId!=1)throw new InvalidDataException(\"combat_fixed_map1_only\");\n        var configuredRow=configuration!.Maps.SingleOrDefault(m=>m.ClientMapId==next.ClientMapId)??throw new InvalidDataException(\"configured_world_unknown_map\");\n        NewConfiguredWorldNavigationPolicy.RequireRuntimeAdmission(configuredRow,options!.NavigationUse);\n        if(position is{ } before)\n        {"
+        },
+        {
+          "first": 270,
+          "last": 274,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/client/Business/New_ConfiguredWorldMain.cs#L270-L274",
+          "text": "        if(position is null||page.MapEpoch!=position.MapEpoch||page.Page!=nextPage||page.Pages is <1 or >NewConfiguredWorldEntryProtocol.MaximumRosterPages||\n            page.Page>=page.Pages||page.Entities is null||page.Entities.Length>NewConfiguredWorldEntryProtocol.EntitiesPerPage||page.Portals is null||page.Portals.Length>NewConfiguredWorldEntryProtocol.EntitiesPerPage||page.PlayableMapIds is null)throw new InvalidDataException(\"configured_world_roster_scope\");\n        ValidateFieldRosterScope(page);ValidateTalkFamilyRoster(page);\n        if(page.Page==0){if(page.PopulationSha256!=populationInfo?.IdentitySha256)throw new InvalidDataException(\"configured_world_population_server_identity\");NewConfiguredWorldNavigationPolicy.ValidateRuntimeMapSet(configuration!,page.PlayableMapIds,options!.NavigationUse);pages=page.Pages;roster.Clear();portals=[];playable=page.PlayableMapIds.ToHashSet();}\n        else if(page.Pages!=pages||page.PlayableMapIds.Length!=0||page.PopulationSha256.Length!=0)throw new InvalidDataException(\"configured_world_roster_sequence\");"
+        },
+        {
+          "first": 316,
+          "last": 329,
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5ab053bfc485c450e186067a48994ba72181d76f/client/Business/New_ConfiguredWorldMain.cs#L316-L329",
+          "text": "    private void Mount()\n    {\n        if(position is null||!playable.Contains(position.ClientMapId))throw new InvalidDataException(\"configured_world_assets_not_admitted\");\n        var row=configuration!.Maps.Single(m=>m.ClientMapId==position.ClientMapId);\n        NewConfiguredWorldNavigationPolicy.RequireRuntimeAdmission(row,options!.NavigationUse);\n        var candidate=new Node3D{Name=\"ConfiguredWorld_\"+row.ClientMapId,Visible=false};AddChild(candidate);\n        try\n        {\n            candidate.AddChild(new WorldEnvironment{Environment=new Godot.Environment{BackgroundMode=Godot.Environment.BGMode.Color,BackgroundColor=new Color(\"203c3c\"),AmbientLightSource=Godot.Environment.AmbientSource.Color,AmbientLightColor=Colors.White,AmbientLightEnergy=1}});\n            string? expectedNavigationIdentity=null;\n            if((options.All31CombatEnabled||options.SourceContracts is not null)&&!navigationIdentities.TryGetValue(row.ClientMapId,out expectedNavigationIdentity))throw new InvalidDataException(\"configured_world_navigation_identity_missing\");\n            var loader=new MapLoader();candidate.AddChild(loader);if(row.ExperimentalNavigation is not null)loader.LoadConfiguredWorldRoadMap(row,configuration.Profile,configuration.UnityRevision,options.NavigationUse,expectedNavigationIdentity);else loader.LoadConfiguredWorldMap(row.ResourceDirectory+\"/map.json\",expectedNavigationIdentity);\n            loader.ResetConfiguredRoadPresentation(position.X,position.Z);\n            var avatar=new ActorView();candidate.AddChild(avatar);if(options.SourceMotionEnabled||options.All31MotionEnabled)avatar.InitializeNewWorldMotionHero(1,OrdinaryHeroDisplayName,Colors.White);else avatar.Initialize(1,OrdinaryHeroDisplayName,TrainingAssets.Model,Colors.White);ConfigureHeroMotion(avatar,loader.UsesExperimentalPointRoad);avatar.UpdateState(loader.RenderConfiguredActorPosition(position.X,position.Z),false,PlayerHealthHeroDead,true);"
+        }
+      ]
+    }
+  ],
+  "existing_decode_evidence": [
+    {
+      "artifact": "observer.json",
+      "sha256": "a5985028c0f7bbca4293e062e38572418309db3a35c5eecc9cbd81df9f6e48e2",
+      "bytes": 17726
+    },
+    {
+      "artifact": "result.json",
+      "sha256": "fda5a2d6416ce6419580ddaf7d40b7d334e8e7a2f8d54144d12eea99d1114fab",
+      "bytes": 4728
+    },
+    {
+      "artifact": "engine.log",
+      "sha256": "aad6a5178cb1d1e2fb0e7ad58d3d719cca8511fbe89ea52ed902f1930adc83ca",
+      "bytes": 553
+    },
+    {
+      "artifact": "FINAL-SUMMARY.json",
+      "sha256": "39075151f7dfd2d82e2deab73e2444293045293abe113d0a28e53118c62bca0d",
+      "bytes": 893,
+      "summary": {
+        "status": "PNG95_DECODE_ONLY_ACTUAL_OUTER_ACCEPTED",
+        "freeze_sha256": "892b5fa54be9bda4119245955382c2e2ae61330a6e990dc1687b8c9c3e4e1d93",
+        "result_sha256": "fda5a2d6416ce6419580ddaf7d40b7d334e8e7a2f8d54144d12eea99d1114fab",
+        "outer_sha256": "f52b6460d469b3d9794193babfb8c6e95b781e43f080ffe723712c98aaa200b2",
+        "output_allocated_bytes": 1302528,
+        "external_allocated_bytes": 16384,
+        "total_runtime_allocated_bytes": 1318912,
+        "elapsed_seconds": 2.273096702003386,
+        "peak_group_rss": 135290880,
+        "peak_single_rss": 104964096,
+        "unique_decoded": 95,
+        "target_references": 98,
+        "lock_released": true,
+        "lock_closed": true,
+        "lock_independently_available": true,
+        "final_scans": [
+          [],
+          []
+        ],
+        "old_failed_r2_preserved": true,
+        "scope": "Official Image PNG decoding and dimensions only; no ImageTexture, mesh, scene, Entry, Store, road admission or GPU validation."
+      }
+    }
+  ],
+  "runtime_limits": [
+    "Map168 only, not Map170",
+    "Pure GDScript official Image PNG decode/dimensions, not Mono or ImageTexture/renderer/GPU",
+    "engine.log retains dotnet not found and failed hostfxr load",
+    "Old failed r2 preserved; no four-core/entry CPU joint proof claimed"
+  ]
+}
