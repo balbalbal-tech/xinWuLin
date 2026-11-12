@@ -1,0 +1,68 @@
+{
+  "status": "PASSED_32_PREVALIDATION_GATES_ONLY",
+  "production_changes": 0,
+  "source_baseline": "82081b526648396cb9c1e1cb85fdefbc2cf20620",
+  "original_server_availability_commit": "1e347e7c40ce0cd39d14dcc5769e5f63b2c697cf",
+  "completed_utc": "2026-11-12T08:59:59Z",
+  "compile_inputs": 8,
+  "project_references": 0,
+  "actual_compile_exit": 0,
+  "actual_run_exit": 0,
+  "checks": 32,
+  "exact_label_sequence_verified": true,
+  "actual_run_stdout_sha256": "41d1df59058c5eca63944197b6bc47863de0cdf31c3311b96d0c06d92681fe70",
+  "receipt_sha256": "e00834f206018a9b2df3f3bef291c3dde57577a9af82a7125b01ccd852f25929",
+  "exec_poll_sha256": "dbf6413d77a4c707b95f6bd248ffb0fc2fcc93679ef8cd59afa0af3382ee4074",
+  "guard_sha256": "689c4ea672c1ed38bf8a4911fa05aa5c7605a32f943f71b82bd9834bb8c85144",
+  "plan_sha256": "80b5eaaeb215550632816bd3418a63e88e438dc8b4d181d28aa2f25639b637f1",
+  "candidate_manifest_sha256": "ba81c57779a18bcb818a4ecae3f50b5911979302d02cd8a86097758730f6a24c",
+  "source_identity_sha256": "982fd7d81dc6eff8d337c16aae9b6cd07d6e0f62f943bd69255ec95ff3c7a36e",
+  "baseline_and_tool_and_candidate_pre_post_files": [
+    412,
+    4778,
+    28
+  ],
+  "identities_unchanged": true,
+  "no_survivors": true,
+  "empty_scans_each_stage": [
+    3,
+    3
+  ],
+  "lock_released": true,
+  "total_seconds": 4.578,
+  "peak_sampled_rss_including_supervisor_bytes": 153092096,
+  "counted_output_before_evidence_archival_bytes": 97355,
+  "actual_log_bytes": 1510,
+  "limits": {
+    "wall_seconds": 150,
+    "GC_bytes": 536870912,
+    "aggregate_RSS_bytes": 1073741824,
+    "sampling_seconds": 0.02,
+    "output_bytes": 67108864,
+    "log_bytes": 1048576,
+    "hard_cgroup": "unknown; sampled watchdog only"
+  },
+  "real_methods": [
+    "Complete CaptureMobilePracticeAvailability",
+    "Complete AppendMobilePracticeAvailability",
+    "Complete ReadValidatedAvailability39 (only failing RequireOwner prefix entered)",
+    "Complete MobilePracticeAvailabilityView",
+    "Exact MobilePlayerSenderLease and TryValidateMobilePlayerSender/ValidateMobilePlayerSender excerpts",
+    "Exact RequireOwner excerpt (invalid-potential rejection)"
+  ],
+  "throw_only_boundaries": [
+    "MobileMetricGrowthPolicy.Eligible",
+    "MobilePracticeSkillPolicy.ValidateSkill",
+    "BusinessServer.MobilePracticeAdmission"
+  ],
+  "not_verified": [
+    "Verified availability result",
+    "learned/unlearned receipt-positive conclusion",
+    "complete receipt/growth/admission validation",
+    "authenticated real registration",
+    "real Store save/reopen",
+    "MobilePracticeView caller execution",
+    "Host/TCP/Main/Godot",
+    "historical199 rerun"
+  ]
+}

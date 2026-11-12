@@ -1,0 +1,52 @@
+{
+  "head": "82081b526648396cb9c1e1cb85fdefbc2cf20620",
+  "whole_files": [
+    {
+      "path": "server-business/Online/BusinessServer.MobilePracticeAvailability.cs",
+      "sha256": "a82a6ba70d88495d505867d5288cc8c3c8584acdcfce31b0c6b8cdccbb018a77"
+    },
+    {
+      "path": "server-business/Online/MobilePracticeAvailabilityView.cs",
+      "sha256": "251b3c40cb8365772221886c6cb61aef0f54d787dd9aa04632abfef91e8fb4fe"
+    }
+  ],
+  "spans": [
+    {
+      "path": "server-business/Online/BusinessServer.MobilePlayerBinding.cs",
+      "source_sha256": "628c043f9d274e081023e431b8cdb64ccafb498b50818d22e3b6995d139776ba",
+      "start": "internal sealed class MobilePlayerSenderLease",
+      "end": "public sealed partial class BusinessServer",
+      "target": "Lease.Excerpt.cs",
+      "prefix": "namespace Jianxia2.BusinessHost;\n",
+      "suffix": "",
+      "sha256": "e812820554924b5cb51fab94a7e05ff1a492d4a79a5349e152999396e360620d"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobilePlayerBinding.cs",
+      "source_sha256": "628c043f9d274e081023e431b8cdb64ccafb498b50818d22e3b6995d139776ba",
+      "start": "    private bool TryValidateMobilePlayerSender",
+      "end": "    internal MobilePlayerSenderLease CaptureMobilePlayerSender",
+      "target": "Sender.Excerpts.cs",
+      "prefix": "namespace Jianxia2.BusinessHost;\npublic sealed partial class BusinessServer\n{\n",
+      "suffix": "}\n",
+      "sha256": "575d56d287042a6984aacba31f02f10d17c905c3a342f00e827670c98d5c8469"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobilePracticeSkill.cs",
+      "source_sha256": "7c1861989f26ca940792e3bbfc3ebae57f8a689ac28cb6af5fba944579fc5047",
+      "start": "    internal static void RequireOwner",
+      "end": "    internal static void Validate(OnlineState s)",
+      "target": "Owner.Excerpt.cs",
+      "prefix": "namespace Jianxia2.BusinessHost;\ninternal static partial class MobilePracticeSkillPolicy\n{\n",
+      "suffix": "}\n",
+      "sha256": "ec620ee8c189ad62070127683bb65c77634a6f0a4706ee439324a6924a708725"
+    }
+  ],
+  "source_only_files": [
+    {
+      "path": "server-business/Online/BusinessStore.MobileGrowthPolicy.cs",
+      "sha256": "46d0a13e5215d3d8e47c7596d162a649e0bd25400894ceb1e901b87813d34951",
+      "purpose": "anchor fixture Id constant only; Eligible not compiled"
+    }
+  ]
+}
