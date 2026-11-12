@@ -84,24 +84,24 @@ public partial class BusinessMain
         bool canCastDaxumi = current && daxumiLearned == 1 && owner.CanCastCombatPractice(target!.Entry, 41);
         var daxumiWindow = owner.CombatDaxumiWindow;
         var cooldown = owner.CombatPracticeCooldown;
-        string reason = snapshot.State == MobileCombatPracticeLoadState.Error ? snapshot.Error :
+        // Shared context is not permission for any individual skill slot.
+        string commonStatus = snapshot.State == MobileCombatPracticeLoadState.Error ? snapshot.Error :
             cooldown is { Known: true, RemainingMs: > 0 } ? $"服务器冷却：{Math.Ceiling(cooldown.RemainingMs / 100d) / 10:0.0}秒。" :
             !current ? "点击场景中的真实无赖选中目标，再靠近施放。" :
-            canCast || canCastSecond || canCastFuhu || canCastWenshu || canCastWeituo || canCastDaxumi ? "当前目标：" + target!.Scope.Project(target.Entry).Name + "。点击提交一次施放。" :
-            "当前操作尚不可提交；请停稳、靠近目标并等待服务器状态。";
+            "当前目标：" + target!.Scope.Project(target.Entry).Name + "。";
         if (snapshot.Lesson?.Combat is { } resources)
-            reason += $"\nNEW练习资源 Gas：{resources.Gas}/{resources.MaxGas}（服务器记录）";
+            commonStatus += $"\nNEW练习资源 Gas：{resources.Gas}/{resources.MaxGas}（服务器记录）";
         if (owner.CanUseCombatBasicAttack)
-            reason += current ? "\n" + (owner.CanCastCombatBasicAttack(target!.Entry) ?
+            commonStatus += current ? "\n" + (owner.CanCastCombatBasicAttack(target!.Entry) ?
                 "再次点击当前目标：提交一次空手普通攻击，不会自动连击。" : owner.CombatBasicAttackUnavailableReason(target!.Entry)) :
                 "\n空手普通攻击：第一次点击选中，第二次点击同一目标提交一次；无需学习技能。";
         if (owner.CanUseCombatDaxumi)
-            reason += daxumiWindow is { Known: true, RemainingMs: > 0 } ?
+            commonStatus += daxumiWindow is { Known: true, RemainingMs: > 0 } ?
                 $"\nNEW大须弥窗口：服务器允许一次，约剩{Math.Ceiling(daxumiWindow.RemainingMs / 100d) / 10:0.0}秒；仍需Gas2与合法目标。" :
                 "\n大须弥掌：先由服务器正常结算韦陀拳，再在NEW4秒窗口内提交一次；窗口未确认或已关闭。";
         // Preference identity survives map/death creation changes; button identity does not.
         _ui.ObserveMobileCombatShortcutSession(owner, owner.ConnectionGeneration, owner.AuthenticationGeneration, owner.HeroGuid.Uid);
-        _ui.ObserveMobileCombatHud(_mobileCombatUiIdentity, learned, canCast, secondLearned, canCastSecond, fuhuLearned, canCastFuhu, wenshuLearned, canCastWenshu, reason, cooldown, weituoLearned, canCastWeituo, daxumiLearned, canCastDaxumi, owner.Presentation.CurrentMp);
+        _ui.ObserveMobileCombatHud(_mobileCombatUiIdentity, learned, canCast, secondLearned, canCastSecond, fuhuLearned, canCastFuhu, wenshuLearned, canCastWenshu, commonStatus, cooldown, weituoLearned, canCastWeituo, daxumiLearned, canCastDaxumi, owner.Presentation.CurrentMp);
         _ui.ObserveMobileFuhuCastbar(_mobileCombatUiIdentity, owner.CombatFuhuCastbar);
         ObserveOrderedMobileCombatEvents(owner);
     }

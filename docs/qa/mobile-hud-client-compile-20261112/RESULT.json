@@ -1,0 +1,50 @@
+{
+  "scope": "complete Client type compilation only; no game DLL/Main/Ready/Auth/Host/Store execution",
+  "actual_guard_exit": 0,
+  "actual_stage_exits": [
+    0,
+    0
+  ],
+  "warnings": 0,
+  "errors": 0,
+  "seconds": 117.967,
+  "peak_group_rss_including_supervisor": 3486752768,
+  "output_bytes": 145752064,
+  "protected_files_before_after": [
+    12796,
+    12796
+  ],
+  "identities_unchanged": true,
+  "dynamic_disappearances": 0,
+  "historical_root_cause_proven": false,
+  "stages": [
+    {
+      "name": "offline-restore-client-project-graph",
+      "exit_code": 0,
+      "poll_count": 30,
+      "stdout_complete": true,
+      "empty_scans": 3,
+      "cleanup_confirmed": true
+    },
+    {
+      "name": "real-client-build-only",
+      "exit_code": 0,
+      "poll_count": 1234,
+      "stdout_complete": true,
+      "empty_scans": 3,
+      "cleanup_confirmed": true
+    }
+  ],
+  "independent_cleanup": "Three actual empty scans; six original PID/start identities absent; singleton flock reacquired and released.",
+  "raw_receipt_sha256": "e0b69bf9dc55fbc226fb13062ca385a4a359b4737bcaadaff9614a3a371343c8",
+  "raw_exec_poll_sha256": "05a6ce9bab52eb85f5350ae95cab508bade10f5ea7d34a5f539a82cfa5ec9684",
+  "raw_cleanup_sha256": "91ea8779d8022b3c5bc1440a5fc1f0735b3bd47015526e6e07fb93a8084f5770",
+  "hard_cgroup_capacity": "unknown; sampled bounded supervision only",
+  "limits": {
+    "whole_seconds": 300,
+    "GC_bytes": 4294967296,
+    "group_RSS_bytes": 5905580032,
+    "output_bytes": 536870912,
+    "logs_bytes": 8388608
+  }
+}

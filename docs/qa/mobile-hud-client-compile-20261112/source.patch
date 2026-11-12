@@ -1,0 +1,78 @@
+--- a/client/Business/BusinessMain.MobileCombat.cs
++++ b/client/Business/BusinessMain.MobileCombat.cs
+@@ -84,24 +84,24 @@
+         bool canCastDaxumi = current && daxumiLearned == 1 && owner.CanCastCombatPractice(target!.Entry, 41);
+         var daxumiWindow = owner.CombatDaxumiWindow;
+         var cooldown = owner.CombatPracticeCooldown;
+-        string reason = snapshot.State == MobileCombatPracticeLoadState.Error ? snapshot.Error :
++        // Shared context is not permission for any individual skill slot.
++        string commonStatus = snapshot.State == MobileCombatPracticeLoadState.Error ? snapshot.Error :
+             cooldown is { Known: true, RemainingMs: > 0 } ? $"服务器冷却：{Math.Ceiling(cooldown.RemainingMs / 100d) / 10:0.0}秒。" :
+             !current ? "点击场景中的真实无赖选中目标，再靠近施放。" :
+-            canCast || canCastSecond || canCastFuhu || canCastWenshu || canCastWeituo || canCastDaxumi ? "当前目标：" + target!.Scope.Project(target.Entry).Name + "。点击提交一次施放。" :
+-            "当前操作尚不可提交；请停稳、靠近目标并等待服务器状态。";
++            "当前目标：" + target!.Scope.Project(target.Entry).Name + "。";
+         if (snapshot.Lesson?.Combat is { } resources)
+-            reason += $"\nNEW练习资源 Gas：{resources.Gas}/{resources.MaxGas}（服务器记录）";
++            commonStatus += $"\nNEW练习资源 Gas：{resources.Gas}/{resources.MaxGas}（服务器记录）";
+         if (owner.CanUseCombatBasicAttack)
+-            reason += current ? "\n" + (owner.CanCastCombatBasicAttack(target!.Entry) ?
++            commonStatus += current ? "\n" + (owner.CanCastCombatBasicAttack(target!.Entry) ?
+                 "再次点击当前目标：提交一次空手普通攻击，不会自动连击。" : owner.CombatBasicAttackUnavailableReason(target!.Entry)) :
+                 "\n空手普通攻击：第一次点击选中，第二次点击同一目标提交一次；无需学习技能。";
+         if (owner.CanUseCombatDaxumi)
+-            reason += daxumiWindow is { Known: true, RemainingMs: > 0 } ?
++            commonStatus += daxumiWindow is { Known: true, RemainingMs: > 0 } ?
+                 $"\nNEW大须弥窗口：服务器允许一次，约剩{Math.Ceiling(daxumiWindow.RemainingMs / 100d) / 10:0.0}秒；仍需Gas2与合法目标。" :
+                 "\n大须弥掌：先由服务器正常结算韦陀拳，再在NEW4秒窗口内提交一次；窗口未确认或已关闭。";
+         // Preference identity survives map/death creation changes; button identity does not.
+         _ui.ObserveMobileCombatShortcutSession(owner, owner.ConnectionGeneration, owner.AuthenticationGeneration, owner.HeroGuid.Uid);
+-        _ui.ObserveMobileCombatHud(_mobileCombatUiIdentity, learned, canCast, secondLearned, canCastSecond, fuhuLearned, canCastFuhu, wenshuLearned, canCastWenshu, reason, cooldown, weituoLearned, canCastWeituo, daxumiLearned, canCastDaxumi, owner.Presentation.CurrentMp);
++        _ui.ObserveMobileCombatHud(_mobileCombatUiIdentity, learned, canCast, secondLearned, canCastSecond, fuhuLearned, canCastFuhu, wenshuLearned, canCastWenshu, commonStatus, cooldown, weituoLearned, canCastWeituo, daxumiLearned, canCastDaxumi, owner.Presentation.CurrentMp);
+         _ui.ObserveMobileFuhuCastbar(_mobileCombatUiIdentity, owner.CombatFuhuCastbar);
+         ObserveOrderedMobileCombatEvents(owner);
+     }
+--- /dev/null
++++ b/client/Business/MobileCombatSlotHint.cs
+@@ -0,0 +1,12 @@
++namespace Jianxia2.Client.Business;
++
++// Read-only text projection. The existing per-slot business result is the only
++// availability input; no resource, cooldown, learned-book or owner rule is copied.
++internal static class MobileCombatSlotHint
++{
++    internal static string Common(string commonStatus) => "公共状态（不代表各技能可提交）：\n" + commonStatus;
++
++    internal static string Compose(string commonStatus, bool allowed) => Common(commonStatus) + "\n" +
++        (allowed ? "本技能：点击提交一次施放。" :
++            "本技能当前不可提交；请等待服务器状态并满足现有施放条件。");
++}
+--- a/client/UI/GameUi.MobileCombatHud.cs
++++ b/client/UI/GameUi.MobileCombatHud.cs
+@@ -32,7 +32,7 @@
+     // All levels come only from the current accepted server-owned learned book.
+     // No launch flag, retained source slot or Learn submission grants ownership.
+     internal void ObserveMobileCombatHud(object owner, int? learnedLevel, bool canCast,
+-        int? secondLearnedLevel, bool canCastSecond, int? fuhuLearnedLevel, bool canCastFuhu, int? wenshuLearnedLevel, bool canCastWenshu, string reason, MobileCombatCooldownSnapshot cooldown, int? weituoLearnedLevel, bool canCastWeituo, int? daxumiLearnedLevel, bool canCastDaxumi, long? currentMp)
++        int? secondLearnedLevel, bool canCastSecond, int? fuhuLearnedLevel, bool canCastFuhu, int? wenshuLearnedLevel, bool canCastWenshu, string commonStatus, MobileCombatCooldownSnapshot cooldown, int? weituoLearnedLevel, bool canCastWeituo, int? daxumiLearnedLevel, bool canCastDaxumi, long? currentMp)
+     {
+         if (WantedEnvelopeProbeOnly || Page != "adventure")
+         { ResetMobileCombatHud(); return; }
+@@ -115,7 +115,7 @@
+         ObserveSlot(38, weituoLearnedLevel, canCastWeituo, "韦陀拳");
+         ObserveSlot(41, daxumiLearnedLevel, canCastDaxumi, "大须弥掌");
+         FitMobileCombatHud();
+-        ObserveMobileCombatShortcutFeedback(reason);
++        ObserveMobileCombatShortcutFeedback(MobileCombatSlotHint.Common(commonStatus));
+         void ObserveSlot(int id, int? level, bool allowed, string name)
+         {
+             var current = _mobileCombatSlots[id];
+@@ -132,7 +132,7 @@
+             }
+             int shortcut = _mobileCombatShortcuts.SlotOf(id) + 1;
+             if (current.GetNodeOrNull<Label>("MobileCombatShortcutKey") is { } key) key.Text = shortcut.ToString();
+-            current.TooltipText = "快捷" + shortcut + " · " + name + " · 1级\n" + reason + MobileCombatResourceDetail(id);
++            current.TooltipText = "快捷" + shortcut + " · " + name + " · 1级\n" + MobileCombatSlotHint.Compose(commonStatus, enabled) + MobileCombatResourceDetail(id);
+             foreach (var button in Tree(current).OfType<Button>())
+             { button.Disabled = !current.Visible; RefreshMobileCombatLiveHudHint(button, current.TooltipText); }
+             if (SourcePrefabView.ChildComponent<SourcePrefabImage>(current, "$Icon") is { } icon)

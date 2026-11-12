@@ -32,7 +32,7 @@ public partial class GameUi
     // All levels come only from the current accepted server-owned learned book.
     // No launch flag, retained source slot or Learn submission grants ownership.
     internal void ObserveMobileCombatHud(object owner, int? learnedLevel, bool canCast,
-        int? secondLearnedLevel, bool canCastSecond, int? fuhuLearnedLevel, bool canCastFuhu, int? wenshuLearnedLevel, bool canCastWenshu, string reason, MobileCombatCooldownSnapshot cooldown, int? weituoLearnedLevel, bool canCastWeituo, int? daxumiLearnedLevel, bool canCastDaxumi, long? currentMp)
+        int? secondLearnedLevel, bool canCastSecond, int? fuhuLearnedLevel, bool canCastFuhu, int? wenshuLearnedLevel, bool canCastWenshu, string commonStatus, MobileCombatCooldownSnapshot cooldown, int? weituoLearnedLevel, bool canCastWeituo, int? daxumiLearnedLevel, bool canCastDaxumi, long? currentMp)
     {
         if (WantedEnvelopeProbeOnly || Page != "adventure")
         { ResetMobileCombatHud(); return; }
@@ -115,7 +115,7 @@ public partial class GameUi
         ObserveSlot(38, weituoLearnedLevel, canCastWeituo, "韦陀拳");
         ObserveSlot(41, daxumiLearnedLevel, canCastDaxumi, "大须弥掌");
         FitMobileCombatHud();
-        ObserveMobileCombatShortcutFeedback(reason);
+        ObserveMobileCombatShortcutFeedback(MobileCombatSlotHint.Common(commonStatus));
         void ObserveSlot(int id, int? level, bool allowed, string name)
         {
             var current = _mobileCombatSlots[id];
@@ -132,7 +132,7 @@ public partial class GameUi
             }
             int shortcut = _mobileCombatShortcuts.SlotOf(id) + 1;
             if (current.GetNodeOrNull<Label>("MobileCombatShortcutKey") is { } key) key.Text = shortcut.ToString();
-            current.TooltipText = "快捷" + shortcut + " · " + name + " · 1级\n" + reason + MobileCombatResourceDetail(id);
+            current.TooltipText = "快捷" + shortcut + " · " + name + " · 1级\n" + MobileCombatSlotHint.Compose(commonStatus, enabled) + MobileCombatResourceDetail(id);
             foreach (var button in Tree(current).OfType<Button>())
             { button.Disabled = !current.Visible; RefreshMobileCombatLiveHudHint(button, current.TooltipText); }
             if (SourcePrefabView.ChildComponent<SourcePrefabImage>(current, "$Icon") is { } icon)

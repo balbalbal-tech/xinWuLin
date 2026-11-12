@@ -1,0 +1,46 @@
+{
+  "base_published_compile_commit": "496e9256122b493dff5f4cd6be26658646990377",
+  "base_manifest_sha256": "f31f158bfc185f33f114f16e4c234f3a1544605b935ad364a85bf2649eb8f47b",
+  "candidate_manifest_sha256": "ed6ab08a701042e2a1180d27ed0b2c91f24af1fffeafadd519a5bde1c50079b6",
+  "base_count": 1863,
+  "candidate_count": 1864,
+  "unchanged_inputs": 1861,
+  "changes": [
+    {
+      "path": "client/Business/BusinessMain.MobileCombat.cs",
+      "before": {
+        "path": "client/Business/BusinessMain.MobileCombat.cs",
+        "bytes": 9717,
+        "sha256": "2777d2314d50ea3b582ef706b1d483dfc23e82f53fe220368d1507c90ea8bd6b"
+      },
+      "after": {
+        "path": "client/Business/BusinessMain.MobileCombat.cs",
+        "bytes": 9604,
+        "sha256": "d4178e496627aaa1589be7f0c58de9dd320ecaafeb942fea709505bff0261fc4"
+      }
+    },
+    {
+      "path": "client/Business/MobileCombatSlotHint.cs",
+      "before": null,
+      "after": {
+        "path": "client/Business/MobileCombatSlotHint.cs",
+        "bytes": 643,
+        "sha256": "4ed75865fc9b478b2f0e7d1b5d80c43156df91c8ffa0bb8efe26a2af62e3979b"
+      }
+    },
+    {
+      "path": "client/UI/GameUi.MobileCombatHud.cs",
+      "before": {
+        "path": "client/UI/GameUi.MobileCombatHud.cs",
+        "bytes": 11100,
+        "sha256": "4ff9a774c7cf3ca29d01cad5166d351c5a9bcf68723e7658346df40edbb7f33b"
+      },
+      "after": {
+        "path": "client/UI/GameUi.MobileCombatHud.cs",
+        "bytes": 11186,
+        "sha256": "903d55e35606fb67f863daad70d13d3fce1b121fd261775bf387b4d1edba0d28"
+      }
+    }
+  ],
+  "production_publication": "pending integration; compile evidence alone does not publish these changes"
+}

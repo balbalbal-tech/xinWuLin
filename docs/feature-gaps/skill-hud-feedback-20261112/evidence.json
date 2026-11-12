@@ -1,0 +1,236 @@
+{
+  "mode": "static source comparison only",
+  "deduplication": "Existing FEATURE-GAPS FG-CD-001/002/003 cover cooldown storage/authority/migration, not per-slot shared-positive reason mismatch.",
+  "sources": [
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "SkillBigItemSlot.cs",
+      "blob": "b3d5455ae2fbc0a9857d7e978ea3e9878f99a83b",
+      "sha256": "8038c91d7bb4255c601e01e782ba166d482164d6ba0e10a7b4d325831bf7b1d4",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SkillBigItemSlot.cs",
+      "excerpts": [
+        {
+          "first_line": 80,
+          "last_line": 89,
+          "text": "\t{\n\t\tbase.OnReset();\n\t\tint index = -1;\n\t\tslotData = GetItemData<SkillGroupSlotData>();\n\t\tif (slotData != null && (slotData.spellId != 0 || slotData.pItemProto != null))\n\t\t{\n\t\t\tif ((Object)(object)mGrey != (Object)null)\n\t\t\t{\n\t\t\t\tAppGame.SetActiveSafe(mGrey, !slotData.canCast);\n\t\t\t}"
+        },
+        {
+          "first_line": 226,
+          "last_line": 269,
+          "text": "\t{\n\t\tbase.Update();\n\t\t_ = (Object)(object)m_add != (Object)null;\n\t\tif (CoolDownMgr.Instance == null)\n\t\t{\n\t\t\treturn;\n\t\t}\n\t\tif (slotData == null)\n\t\t{\n\t\t\tm_SpellCD.fillAmount = 0f;\n\t\t\tm_CDTime.text = string.Empty;\n\t\t\treturn;\n\t\t}\n\t\tbool coolDownSpell = CoolDownMgr.Instance.GetCoolDownSpell(slotData.spellId, out var pCoolDown);\n\t\tif (!coolDownSpell && slotData.pItemProto != null)\n\t\t{\n\t\t\tcoolDownSpell = CoolDownMgr.Instance.GetCoolDownSpell(slotData.pItemProto.itemSpellId, out pCoolDown);\n\t\t}\n\t\tif (coolDownSpell)\n\t\t{\n\t\t\tif ((Object)(object)m_SpellCD != (Object)null)\n\t\t\t{\n\t\t\t\tif (pCoolDown.CanCast())\n\t\t\t\t{\n\t\t\t\t\tm_SpellCD.fillAmount = 0f;\n\t\t\t\t\tm_CDTime.text = string.Empty;\n\t\t\t\t}\n\t\t\t\telse\n\t\t\t\t{\n\t\t\t\t\tm_SpellCD.fillAmount = (float)pCoolDown.GetRemainder() / (float)((int)pCoolDown.RecoveryTime + pCoolDown.CDTime);\n\t\t\t\t\tm_CDTime.text = (pCoolDown.GetRemainder() / 1000 + \".\" + pCoolDown.GetRemainder() % 1000 / 100).ToString();\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\telse if ((Object)(object)m_SpellCD != (Object)null)\n\t\t{\n\t\t\tm_SpellCD.fillAmount = 0f;\n\t\t}\n\t\tif (m_SpellCD.fillAmount == 0f)\n\t\t{\n\t\t\tm_CDTime.text = string.Empty;\n\t\t}\n\t}\n}"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "GameSessionHandler.cs",
+      "blob": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0",
+      "sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs",
+      "excerpts": [
+        {
+          "first_line": 3949,
+          "last_line": 3974,
+          "text": "\tprivate SessionHandleStatus HandleSpellCooldown(NetPacket pck)\n\t{\n\t\tpck.Read(out ObjGUID arg);\n\t\tif (arg == Hero.Instance.Guid)\n\t\t{\n\t\t\tpck.Read(out uint value);\n\t\t\tpck.Read(out uint value2);\n\t\t\tSpellCooldownInfo spellCooldownInfo = default(SpellCooldownInfo);\n\t\t\tspellCooldownInfo.Load(pck);\n\t\t\tCoolDownMgr.Instance.AddCoolDown(value, value2, spellCooldownInfo);\n\t\t}\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}\n\n\tprivate SessionHandleStatus HandleSpellRemoveCooldown(NetPacket pck)\n\t{\n\t\tpck.Read(out ObjGUID arg);\n\t\tif (arg == Hero.Instance.Guid)\n\t\t{\n\t\t\tpck.Read(out uint value);\n\t\t\tpck.Read(out uint value2);\n\t\t\tCoolDownMgr.Instance.RemoveCoolDown(value, value2);\n\t\t}\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}\n"
+        },
+        {
+          "first_line": 4510,
+          "last_line": 4511,
+          "text": "\t\thandlers_[198] = HandleSpellCooldown;\n\t\thandlers_[199] = HandleSpellRemoveCooldown;"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "CoolDownMgr.cs",
+      "blob": "7c0801705a24437584d4535ed8aceac25bb2b277",
+      "sha256": "898ddf49c95281d6112bb96964960e574a1da1d27baaaba91cb17a430514147d",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CoolDownMgr.cs",
+      "excerpts": [
+        {
+          "first_line": 80,
+          "last_line": 102,
+          "text": "\tpublic void AddCoolDown(uint Type, uint Key, SpellCooldownInfo spellCooldownInfo)\n\t{\n\t\tm_cooldownMap[Type][Key] = spellCooldownInfo;\n\t}\n\n\tpublic void RemoveCoolDown(uint Type, uint Key)\n\t{\n\t\tm_cooldownMap[Type].Remove(Key);\n\t}\n\n\tpublic bool GetCoolDown(uint Type, uint Key, out SpellCooldownInfo pCoolDown)\n\t{\n\t\tif (!m_cooldownMap[Type].TryGetValue(Key, out pCoolDown))\n\t\t{\n\t\t\treturn false;\n\t\t}\n\t\tpCoolDown.Flush();\n\t\tif (pCoolDown.GetRemainder() == 0 && pCoolDown.MoreCount == 0f)\n\t\t{\n\t\t\tm_cooldownMap[Type].Remove(Key);\n\t\t\treturn false;\n\t\t}\n\t\treturn true;"
+        },
+        {
+          "first_line": 113,
+          "last_line": 116,
+          "text": "\tpublic bool GetCoolDownSpell(uint spellID, out SpellCooldownInfo pCoolDown)\n\t{\n\t\treturn GetCoolDown(0u, spellID, out pCoolDown);\n\t}"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "df7a8dfe",
+      "path": "client/Business/BusinessMain.MobileCombat.cs",
+      "blob": "770b9b4804a712cb72b3471b8a881ab75bdf42f4",
+      "sha256": "2777d2314d50ea3b582ef706b1d483dfc23e82f53fe220368d1507c90ea8bd6b",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/df7a8dfe/client/Business/BusinessMain.MobileCombat.cs",
+      "excerpts": [
+        {
+          "first_line": 76,
+          "last_line": 104,
+          "text": "            MobileCombatLearned(snapshot.Lesson, 41) ? 1 : null;\n        var target = _mobileCombatSelected;\n        bool current = target is not null && MobileCombatTargetCurrent(target);\n        bool canCast = current && learned == 1 && owner.CanCastCombatPractice(target!.Entry);\n        bool canCastSecond = current && secondLearned == 1 && owner.CanCastCombatPractice(target!.Entry, 36);\n        bool canCastFuhu = current && fuhuLearned == 1 && owner.CanCastCombatPractice(target!.Entry, 46);\n        bool canCastWenshu = current && wenshuLearned == 1 && owner.CanCastCombatPractice(target!.Entry, 39);\n        bool canCastWeituo = current && weituoLearned == 1 && owner.CanCastCombatPractice(target!.Entry, 38);\n        bool canCastDaxumi = current && daxumiLearned == 1 && owner.CanCastCombatPractice(target!.Entry, 41);\n        var daxumiWindow = owner.CombatDaxumiWindow;\n        var cooldown = owner.CombatPracticeCooldown;\n        string reason = snapshot.State == MobileCombatPracticeLoadState.Error ? snapshot.Error :\n            cooldown is { Known: true, RemainingMs: > 0 } ? $\"服务器冷却：{Math.Ceiling(cooldown.RemainingMs / 100d) / 10:0.0}秒。\" :\n            !current ? \"点击场景中的真实无赖选中目标，再靠近施放。\" :\n            canCast || canCastSecond || canCastFuhu || canCastWenshu || canCastWeituo || canCastDaxumi ? \"当前目标：\" + target!.Scope.Project(target.Entry).Name + \"。点击提交一次施放。\" :\n            \"当前操作尚不可提交；请停稳、靠近目标并等待服务器状态。\";\n        if (snapshot.Lesson?.Combat is { } resources)\n            reason += $\"\\nNEW练习资源 Gas：{resources.Gas}/{resources.MaxGas}（服务器记录）\";\n        if (owner.CanUseCombatBasicAttack)\n            reason += current ? \"\\n\" + (owner.CanCastCombatBasicAttack(target!.Entry) ?\n                \"再次点击当前目标：提交一次空手普通攻击，不会自动连击。\" : owner.CombatBasicAttackUnavailableReason(target!.Entry)) :\n                \"\\n空手普通攻击：第一次点击选中，第二次点击同一目标提交一次；无需学习技能。\";\n        if (owner.CanUseCombatDaxumi)\n            reason += daxumiWindow is { Known: true, RemainingMs: > 0 } ?\n                $\"\\nNEW大须弥窗口：服务器允许一次，约剩{Math.Ceiling(daxumiWindow.RemainingMs / 100d) / 10:0.0}秒；仍需Gas2与合法目标。\" :\n                \"\\n大须弥掌：先由服务器正常结算韦陀拳，再在NEW4秒窗口内提交一次；窗口未确认或已关闭。\";\n        // Preference identity survives map/death creation changes; button identity does not.\n        _ui.ObserveMobileCombatShortcutSession(owner, owner.ConnectionGeneration, owner.AuthenticationGeneration, owner.HeroGuid.Uid);\n        _ui.ObserveMobileCombatHud(_mobileCombatUiIdentity, learned, canCast, secondLearned, canCastSecond, fuhuLearned, canCastFuhu, wenshuLearned, canCastWenshu, reason, cooldown, weituoLearned, canCastWeituo, daxumiLearned, canCastDaxumi, owner.Presentation.CurrentMp);"
+        },
+        {
+          "first_line": 14,
+          "last_line": 24,
+          "text": "    private void InitializeMobileCombat()\n    { _ui.MobileCombatCastRequested += CastMobileCombat; _ui.MobileTargetCycleRequested += RequestMobileTargetCycle; }\n\n    private bool MobileCombatOwnerCurrent(MobileBootstrapClient? owner) => _mobileCombatPracticeEnabled &&\n        !_mobileExiting && !_leaving && !_logoutPending && !_worldProfileRejected && _ui.Page == \"adventure\" &&\n        owner is { Phase: MobileBootstrapPhase.InMap } && ReferenceEquals(owner, _mobile) &&\n        owner.CanUseCombatPractice && owner.Connection.Connected && _adventure.HeroReady;\n\n    private static bool MobileCombatLearned(OrdinaryCombatState? lesson, int skillId = 35) =>\n        lesson is { Enabled: true, Saved: true, PolicyId: \"new-mobile-l2-practice-gs35-v1\", ContactKey: \"yesou\" } &&\n        skillId is 35 or 36 or 38 or 39 or 41 or 46 && lesson.Learned.Count(skill => skill.Id == skillId && skill.BaseLevel == 1 && skill.EffectiveLevel == 1) == 1;"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "df7a8dfe",
+      "path": "client/UI/GameUi.MobileCombatHud.cs",
+      "blob": "f89c6d0c8e2a52ea3485b301f86bd06adb79bd8b",
+      "sha256": "4ff9a774c7cf3ca29d01cad5166d351c5a9bcf68723e7658346df40edbb7f33b",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/df7a8dfe/client/UI/GameUi.MobileCombatHud.cs",
+      "excerpts": [
+        {
+          "first_line": 50,
+          "last_line": 76,
+          "text": "            var source = SourcePrefabView.Create(_page, \"LegacyMainWindow\", exclusiveTextureLifetime: true);\n            _mobileCombatHud = source;\n            BindMobileCombatHudTooltips(source);\n            source.RetainOnlySubtrees(\"BaseSkill1\", \"BaseSkill2\", \"BaseSkill3\", \"BaseSkill4\", \"BaseSkill5\", \"BaseSkillT1\");\n            var root = source.Object(\"MainWindow\") ?? throw new InvalidDataException(\"mobile_combat_original_root_missing\");\n            foreach (var (_, button) in source.Buttons()) button.Disabled = true;\n            var skillsButton = Ui.Button(\"战斗技能 K\", () =>\n            {\n                if (ReferenceEquals(_mobileCombatHudOwner, owner) && ReferenceEquals(_mobileCombatHud, source))\n                    ToggleMobileCombatSkills();\n            }, new Vector2(168, 36));\n            skillsButton.Name = \"MobileCombatSkillsOpen\"; root.AddChild(skillsButton); _mobileCombatSkillsButton = skillsButton;\n            foreach (var identity in new[] { (Id: 35, Slot: \"BaseSkill1\", Icon: \"UI_Skill:luo_han_quan\"),\n                (Id: 36, Slot: \"BaseSkill2\", Icon: \"UI_Skill:jia_ye_tui\"),\n                (Id: 46, Slot: \"BaseSkill3\", Icon: \"UI_Skill:fu_hu_qi_gong\"),\n                (Id: 39, Slot: \"BaseSkill4\", Icon: \"UI_Skill:wen_shu_chu_yun_tui\"),\n                (Id: 38, Slot: \"BaseSkill5\", Icon: \"UI_Skill:wei_tuo_quan\"),\n                (Id: 41, Slot: \"BaseSkillT1\", Icon: \"UI_Skill:da_xu_mi_zhang\") })\n            {\n                var slot = source.Object(identity.Slot) ?? throw new InvalidDataException(\"mobile_combat_original_slot_missing\");\n                _mobileCombatSlots.Add(identity.Id, slot);\n                slot.Reparent(root, false); slot.Scale = Vector2.One; slot.Rotation = 0;\n                slot.SetAnchorsPreset(LayoutPreset.TopLeft);\n                foreach (string hidden in new[] { \"SpellJoyStick\", \"$OnClicksfx\", \"$SpellCD\", \"BackGround\" })\n                    VisibleIn(slot, hidden, false);\n                SpriteIn(slot, \"$Icon\", SourceIcons.Get(identity.Icon));\n                TextIn(slot, \"$level\", \"1\"); TextIn(slot, \"$CDTime\", \"\");"
+        },
+        {
+          "first_line": 84,
+          "last_line": 103,
+          "text": "                long epoch = _mobileCombatHudEpoch; int skillId = identity.Id;\n                foreach (var button in Tree(slot).OfType<Button>())\n                {\n                    button.Name = \"MobileCombatCast\" + skillId;\n                    button.MouseFilter = MouseFilterEnum.Stop; button.FocusMode = FocusModeEnum.None;\n                    button.Pressed += () =>\n                    {\n                        if (epoch != _mobileCombatHudEpoch || !ReferenceEquals(_mobileCombatHudOwner, owner) ||\n                            !ReferenceEquals(_mobileCombatHud, source) || !_mobileCombatSlots.TryGetValue(skillId, out var current) ||\n                            !ReferenceEquals(current, slot) || !GodotObject.IsInstanceValid(slot) || !slot.IsVisibleInTree() ||\n                            !button.IsVisibleInTree() || button.Disabled ||\n                            Page != \"adventure\" || ModalOpen) return;\n                        HandleMobileCombatShortcut(_mobileCombatShortcuts.SlotOf(skillId));\n                    };\n                }\n            }\n        }\n        _mobileCombatHud!.Visible = true;\n        long priorBookEpoch = _mobileCombatShortcuts.Epoch;\n        _mobileCombatShortcuts.Observe(owner, new[] { (35, learnedLevel), (36, secondLearnedLevel),"
+        },
+        {
+          "first_line": 119,
+          "last_line": 141,
+          "text": "        void ObserveSlot(int id, int? level, bool allowed, string name)\n        {\n            var current = _mobileCombatSlots[id];\n            current.Visible = !ModalOpen && level == 1;\n            bool enabled = current.Visible && allowed;\n            if (enabled) _mobileCombatCastable.Add(id);\n            long remaining = cooldown.Known ? cooldown.RemainingMs : 0;\n            TextIn(current, \"$CDTime\", remaining > 0 ? $\"{Math.Ceiling(remaining / 100d) / 10:0.0}\" : \"\");\n            VisibleIn(current, \"$SpellCD\", remaining > 0);\n            if (SourcePrefabView.ChildComponent<SourcePrefabImage>(current, \"$SpellCD\") is { } cd)\n            {\n                cd.Fill = cooldown.DurationMs > 0 ? (float)Math.Clamp(remaining / (double)cooldown.DurationMs, 0, 1) : 0;\n                cd.QueueRedraw();\n            }\n            int shortcut = _mobileCombatShortcuts.SlotOf(id) + 1;\n            if (current.GetNodeOrNull<Label>(\"MobileCombatShortcutKey\") is { } key) key.Text = shortcut.ToString();\n            current.TooltipText = \"快捷\" + shortcut + \" · \" + name + \" · 1级\\n\" + reason + MobileCombatResourceDetail(id);\n            foreach (var button in Tree(current).OfType<Button>())\n            { button.Disabled = !current.Visible; RefreshMobileCombatLiveHudHint(button, current.TooltipText); }\n            if (SourcePrefabView.ChildComponent<SourcePrefabImage>(current, \"$Icon\") is { } icon)\n                icon.Modulate = enabled ? Colors.White : new Color(.45f, .45f, .45f, 1);\n        }\n    }"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "df7a8dfe",
+      "path": "client/UI/GameUi.MobileCombatResourceFeedback.cs",
+      "blob": "5c37324506b95f8f06687b08ef27cf302ec164c9",
+      "sha256": "e759cc1e57ec0d5a95830a7a69b03355810bf6035822fc85212b78f5a668b5d3",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/df7a8dfe/client/UI/GameUi.MobileCombatResourceFeedback.cs",
+      "excerpts": [
+        {
+          "first_line": 1,
+          "last_line": 16,
+          "text": "using Jianxia2.Client.Networking.MobileBootstrap;\nnamespace Jianxia2.Client.UI;\n\npublic partial class GameUi\n{\n    private MobileFuhuMpFeedback _mobileCombatFuhuMp = MobileFuhuMpFeedback.Observe(null);\n    private void ResetMobileCombatResourceFeedback() => _mobileCombatFuhuMp = MobileFuhuMpFeedback.Observe(null);\n    private bool ObserveMobileCombatResourceFeedback(long? currentMp)\n    {\n        var next = MobileFuhuMpFeedback.Observe(currentMp);\n        if (next == _mobileCombatFuhuMp) return false;\n        _mobileCombatFuhuMp = next; return true;\n    }\n    private string MobileCombatResourceSummary(int skill) => skill == 46 ? \" · \" + _mobileCombatFuhuMp.Summary : \"\";\n    private string MobileCombatResourceDetail(int skill) => skill == 46 ? \"\\n\" + _mobileCombatFuhuMp.Detail : \"\";\n}"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "df7a8dfe",
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+      "blob": "13b3ab05163911ef89758e5f9765fa4d834ff5ad",
+      "sha256": "e3a4428a88a8ba0853e5ef0c140a6b3e8787521d89ad68b8954fa800dda6737e",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/df7a8dfe/client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+      "excerpts": [
+        {
+          "first_line": 180,
+          "last_line": 193,
+          "text": "    public bool CanCastCombatPractice(New_OrdinaryObject target,int skillId)=>!EnableGsNpcHealthV2&&!HasPendingBasicAttack&&CanMutateLivingHero&&OwnsCombatSkill(skillId)&&(skillId!=46||MobileFuhuMpRequirement.IsSatisfied(Presentation.CurrentMp))&&(skillId is not (38 or 39 or 41)||_combatLesson?.Combat?.Gas>=2)&&(skillId!=41||CombatDaxumiWindow is {Known:true,RemainingMs:>0})&&CanUseCombatPractice&&CombatPracticeCooldown is {Known:true,RemainingMs:0}&&_combatState==MobileCombatPracticeLoadState.Ready&&_combatLesson is {Enabled:true,Saved:true,Combat.PendingCastId:\"\"}&&_combatPendingSerial==0&&_combatHasSpeed&&EnteredMap?.InstanceGuid.MapId==8&&RepeatedPath is {Motion.Moving:false}&&_movementTail.IsCompletedSuccessfully&&OrdinaryScope is {} scope&&scope.Current(target)&&IsCombatPracticeTarget(target.Guid)&&!target.Snapshot().Body.Unit.IsDead;\n    public bool TryCastCombatPractice(New_OrdinaryObject target)=>TryCastCombatPractice(target,35);\n    public bool TryCastCombatPractice(New_OrdinaryObject target,int skillId)\n    {\n        if(!CanCastCombatPractice(target,skillId)||_combatSerial==uint.MaxValue)return false;\n        var motion=RepeatedPath!.Motion;var position=target.Snapshot().Body.Locatable.Position;\n        var direction=motion.Direction;\n        if(MobileTargetCastDirection.Applies(skillId)&&!MobileTargetCastDirection.TryResolve(motion.Position,position,direction,out direction))return false;\n        var serial=++_combatSerial;uint display=skillId switch{35=>11069u,36=>11070u,46=>11046u,39=>11073u,38=>11072u,41=>11075u,_=>throw new InvalidOperationException(\"mobile_combat_skill_domain\")};\n        var packet=MobileWorldCodec.EncodeSpellCastRequest(new(checked((int)display),serial,target.Guid,position,_combatSpeedEpoch,motion.Position,direction));\n        ClearFuhuTiming();ClearLuohanTiming();ClearJiayeTiming();ClearBasicAttackRoot();\n        _combatMissileImpacts.Clear();_combatImpactOrdinal=0;_combatImpactTerminal=false;_combatWenshuCastConfirmed=false;\n        _combatPendingRoot=skillId;_combatPendingDisplay=display;_combatTarget=target;_combatPendingSerial=serial;_combatInstance=0;_combatRequestedAt=_milliseconds();\n        _=Connection.SendPacketAsync(new(packet.Opcode,packet.Payload),_combatCancellation.Token);return true;"
+        },
+        {
+          "first_line": 64,
+          "last_line": 64,
+          "text": "    public bool CanUseCombatPractice=>EnableCombatPractice&&_combatPracticeAccepted&&EnableStarter261&&_starter261Accepted&&WorldOwnerCurrent&&Connection.Connected&&Phase==MobileBootstrapPhase.InMap;"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "df7a8dfe",
+      "path": "client/Business/BusinessMain.MobileBootstrap.cs",
+      "blob": "a5cad6d74ec6d53c814b4c638e357df6164551a9",
+      "sha256": "55cd3a5251a34d64e2ed57eae8a29628ecd1f0dc567728fae8a5f465183f5981",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/df7a8dfe/client/Business/BusinessMain.MobileBootstrap.cs",
+      "excerpts": [
+        {
+          "first_line": 79,
+          "last_line": 79,
+          "text": "    private bool MobileBootstrapEnabled => _worldProfileConfigured && _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1;"
+        },
+        {
+          "first_line": 192,
+          "last_line": 193,
+          "text": "            _mobileCombatPracticeEnabled = MobileCombatPracticeLaunchOptions.Parse(args, _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1, _mobileEquipmentCrossMapEnabled, _mobileManualLevelUpEnabled, _mobileStarter261Enabled);\n            if (_mobileCombatPracticeEnabled) GD.Print(\"NEW explicit combat practice requested; actual Ye Sou lesson receipt is required before original skill input can cast.\");"
+        },
+        {
+          "first_line": 442,
+          "last_line": 452,
+          "text": "    private void ProcessMobileBootstrap(double delta)\n    {\n        try { ProcessMobileBootstrapCore(delta); }\n        catch (Exception error)\n        {\n            // Capture only bounded state before failure retires the presentation scope.\n            var failurePhase = _mobile?.Phase.ToString() ?? \"none\";\n            var failureMap = _mobile?.Presentation.Map?.ResourceMapId ?? 0;\n            var failureDiagnostic = MobilePresentationFailureDiagnostic.Describe(error);\n            _mobile?.FailPresentation(\"mobile_ui_presentation_failure\");\n            GD.PushError($\"MOBILE_UI_FAILED {failureDiagnostic} phase={failurePhase} map={failureMap}\");"
+        },
+        {
+          "first_line": 543,
+          "last_line": 547,
+          "text": "            ProcessRemoteCombatPreview(owner);\n            ProcessMobileTumoDemoUi();\n            if (!MobileHeroActionsBlocked) ProcessMobileCombat();\n            else DiscardMobileDeadCombatReceipts(owner, presentCompletion: true);\n            ShowMobileHeroLife(owner);"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "df7a8dfe",
+      "path": "client/Business/BusinessMain.cs",
+      "blob": "28a407afaa0ce2fedad4097c37fbc84b56491837",
+      "sha256": "27bba695fe834be8e21b18fbe66ab3224d6185821a20b0947c1ae2f979db2758",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/df7a8dfe/client/Business/BusinessMain.cs",
+      "excerpts": [
+        {
+          "first_line": 213,
+          "last_line": 218,
+          "text": "\n    public override void _Process(double delta)\n    {\n        if (_configuredWorldEntry || _worldProfileRejected) return;\n        if (MobileBootstrapEnabled) { ProcessMobileBootstrap(delta); return; }\n        var connection = _connection; long generation = _connectionGeneration;"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "df7a8dfe",
+      "path": "client/Networking/MobileBootstrap/MobileCombatPracticeLaunchOptions.cs",
+      "blob": "d7d7a07ebb972d6d3b14387096d7cf429fded79d",
+      "sha256": "9e192bf7e0e243328b17fb0ffd78b293cee33d1e59981925099a9eb258008f88",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/df7a8dfe/client/Networking/MobileBootstrap/MobileCombatPracticeLaunchOptions.cs",
+      "excerpts": [
+        {
+          "first_line": 1,
+          "last_line": 25,
+          "text": "namespace Jianxia2.Client.Networking.MobileBootstrap;\n\n// NEW default-off finite capability. Bounded Host mode is verified by the\n// requested/accepted authentication capability, not invented as a client flag.\npublic static class MobileCombatPracticeLaunchOptions\n{\n    public const string Flag = \"--mobile-combat-practice\";\n    public static bool Parse(string[] arguments, bool mobileWorld, bool equipmentCrossMap, bool manualLevelUp, bool starter261)\n    {\n        var flags = arguments.Where(value => value.StartsWith(Flag, StringComparison.Ordinal)).ToArray();\n        if (flags.Length == 0) return false;\n        if (flags.Length != 1 || flags[0] != Flag)\n            throw new InvalidDataException(\"mobile_combat_practice_flag_invalid\");\n        int index = Array.IndexOf(arguments, Flag);\n        bool enabled = index + 1 < arguments.Length ? arguments[index + 1] switch\n        {\n            \"true\" => true,\n            \"false\" => false,\n            _ => throw new InvalidDataException(\"mobile_combat_practice_boolean_required\")\n        } : throw new InvalidDataException(\"mobile_combat_practice_boolean_required\");\n        if (enabled && (!mobileWorld || !equipmentCrossMap || !manualLevelUp || !starter261))\n            throw new InvalidDataException(\"mobile_combat_practice_profile_conflict\");\n        return enabled;\n    }\n}"
+        }
+      ]
+    }
+  ],
+  "resource": {
+    "repository": "balbalbal-tech/xinWuLin",
+    "ref": "df7a8dfe",
+    "path": "client/assets/ui/source/LegacyMainWindow.json",
+    "blob": "8cc2d99dd50e79697ba3edfe5b61e04d352442ce",
+    "sha256": "84260ca91b007bc887bc74826312a805f388d5913a2a359b8ddcb25371bf4fc2",
+    "declared_original_source": {
+      "sourceCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+      "source": "Assets/Resources/MainWindow.prefab",
+      "sha256": "4041f656a7e2ddebf4ce15f2860f949f1eb9db0ee0fcc1650c998d12707709a4"
+    },
+    "limit": "Retained export identity verified; original prefab bytes and script GUID association not independently re-fetched in this study. This is not an original-engine UI run.",
+    "nodes": [
+      {
+        "id": "1568766027493991",
+        "name": "BaseSkill1",
+        "original_prefab_line": 77597
+      },
+      {
+        "id": "1269699768106440",
+        "name": "$SpellCD",
+        "original_prefab_line": 78185
+      },
+      {
+        "id": "1082563996367011",
+        "name": "$CDTime",
+        "original_prefab_line": 78298
+      }
+    ]
+  }
+}

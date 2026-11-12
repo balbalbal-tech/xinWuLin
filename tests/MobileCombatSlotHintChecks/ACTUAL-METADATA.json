@@ -1,0 +1,90 @@
+{
+  "status": "ACTUAL_PE_PDB_5_FROZEN_1_EXPLICIT_AUXILIARY_DOCUMENTS",
+  "assembly": "SlotHintMethod",
+  "mvid": "955e29ed-3c0d-401e-92e0-6535f30882e4",
+  "codeview": [
+    {
+      "guid": "177f6d5d-b0b0-4486-8fb0-179cfc8be917",
+      "age": 1,
+      "stamp": 3645241829,
+      "pdb_path": "$RUN/bin/SlotHintMethod.pdb",
+      "major_version": 256,
+      "minor_version": 20557
+    }
+  ],
+  "portable_pdb_id": "5d6d7f17b0b086448fb0179cfc8be917e5f945d9",
+  "documents": [
+    {
+      "rid": 1,
+      "name": "source/ExplicitGlobalUsings.cs",
+      "checksum_algorithm": "SHA256",
+      "checksum_algorithm_guid": "8829d00f-11b8-4213-878b-770e8597ac16",
+      "sha256": "f6fbb4b3049fccbebd31f872f61b3eaf406b215bb12c70fce72241714cf8b3df",
+      "language_guid": "3f5162f8-07c6-11d3-9053-00c04fa302a1"
+    },
+    {
+      "rid": 2,
+      "name": "source/MobileCombatShortcutAction.cs",
+      "checksum_algorithm": "SHA256",
+      "checksum_algorithm_guid": "8829d00f-11b8-4213-878b-770e8597ac16",
+      "sha256": "9a50d5f734fe321c0004c6fe92013abffe6067b4fc8c39aaa0a0c35237136514",
+      "language_guid": "3f5162f8-07c6-11d3-9053-00c04fa302a1"
+    },
+    {
+      "rid": 3,
+      "name": "source/MobileCombatShortcutBook.cs",
+      "checksum_algorithm": "SHA256",
+      "checksum_algorithm_guid": "8829d00f-11b8-4213-878b-770e8597ac16",
+      "sha256": "7dfbfcdeab03cbd63635f7bdafc92a803b12609003a4d0a9ab5e89c0952a01b1",
+      "language_guid": "3f5162f8-07c6-11d3-9053-00c04fa302a1"
+    },
+    {
+      "rid": 4,
+      "name": "source/MobileCombatSlotHint.cs",
+      "checksum_algorithm": "SHA256",
+      "checksum_algorithm_guid": "8829d00f-11b8-4213-878b-770e8597ac16",
+      "sha256": "4ed75865fc9b478b2f0e7d1b5d80c43156df91c8ffa0bb8efe26a2af62e3979b",
+      "language_guid": "3f5162f8-07c6-11d3-9053-00c04fa302a1"
+    },
+    {
+      "rid": 5,
+      "name": "source/MobileFuhuMpFeedback.cs",
+      "checksum_algorithm": "SHA256",
+      "checksum_algorithm_guid": "8829d00f-11b8-4213-878b-770e8597ac16",
+      "sha256": "2950a1e687a248bbc9a1d6e7c30372d36be1cf404d68ac1ebc0753f2606db851",
+      "language_guid": "3f5162f8-07c6-11d3-9053-00c04fa302a1"
+    },
+    {
+      "rid": 6,
+      "name": "source/Program.cs",
+      "checksum_algorithm": "SHA256",
+      "checksum_algorithm_guid": "8829d00f-11b8-4213-878b-770e8597ac16",
+      "sha256": "ebbf6fbe677321959173406110d202f7bfc43cd7b6e17e1cdfb4ba487c8bc648",
+      "language_guid": "3f5162f8-07c6-11d3-9053-00c04fa302a1"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "$RUN/bin/SlotHintMethod.dll",
+      "bytes": 19968,
+      "sha256": "797be8e22c5debb55a680b4d1170874bd1caf7596be7adae09aed48690ee4ffa"
+    },
+    {
+      "path": "$RUN/bin/SlotHintMethod.pdb",
+      "bytes": 13396,
+      "sha256": "0f5f27859447a455ec454564a71bf4782345b924f0616d2ab51f2fc1169ed331"
+    },
+    {
+      "path": "$RUN/bin/SlotHintMethod.runtimeconfig.json",
+      "bytes": 133,
+      "sha256": "a14515249265284a031dda870b1dd923675015c3eff1877f87e3929333396c1c"
+    }
+  ],
+  "original_source_files": 5,
+  "explicit_auxiliary_source_files": 1,
+  "sdk_generated_files": 0,
+  "full_client": false,
+  "loaded_by_verifier": false,
+  "publication_note": "Paths normalized only. Original metadata SHA256 is recorded separately. Fresh recompilation may have different deterministic identities because paths differ.",
+  "original_metadata_sha256": "949616ae4cb6cd28fadf867fa9cc5ac5e168cd3d9f9d0e210740eb56ab745d7b"
+}

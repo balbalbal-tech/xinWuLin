@@ -1,0 +1,240 @@
+{
+  "status": "FOUR_PROJECT_COMPILE_ONLY_IDENTITIES_VERIFIED",
+  "raw_report_sha256": "5d10c983bd1ba4c60df8af1e6578913e3dddda8fe741dd671d3ec36da5da2378",
+  "artifacts": [
+    {
+      "path": "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 19802112,
+      "sha256": "4869195ce40b05d9b88b2083ea78602cb93dee7a9beb1732055fc34bb6d5f4ea",
+      "mvid": "6deae36a-80ac-4636-ac72-c05b8d2eaa0d",
+      "pdb_bytes": 5582152,
+      "pdb_sha256": "6abab4651c4f092f7d98385ae0168292752dbfa078ae37ca51a49469fd312e89",
+      "pdb_id": "109be8fb1a12ff43a05729052e7d175f4d056d8d",
+      "source_documents": 1531,
+      "generated_documents": 2480,
+      "recorded_algorithms": {
+        "SHA256": 1531,
+        "SHA1": 2480
+      },
+      "embedded_generated_bytes": 8388248,
+      "analyzers": [
+        {
+          "file": "Microsoft.CodeAnalysis.CSharp.NetAnalyzers.dll",
+          "bytes": 120992,
+          "sha256": "d5d15c310850bdd3ab05d2eedd3f8c3125b8b2dc292c1f655a253a45c7af44e9"
+        },
+        {
+          "file": "Microsoft.CodeAnalysis.NetAnalyzers.dll",
+          "bytes": 2423456,
+          "sha256": "5717ba641176c42342da069359dd5be1b1edaca4ade23717deb3fd406ff2dca5"
+        },
+        {
+          "file": "Godot.SourceGenerators.dll",
+          "bytes": 119296,
+          "sha256": "3d32a37e503f21ccea9cc34bf57b4e929365fd62d04fc0ffaf4883abaf6339ee"
+        },
+        {
+          "file": "Microsoft.Interop.ComInterfaceGenerator.dll",
+          "bytes": 316240,
+          "sha256": "0447de4544b028f26ad5912554bb1ef8a6428dde0fc39b1af4afef19bc1a4a81"
+        },
+        {
+          "file": "Microsoft.Interop.JavaScript.JSImportGenerator.dll",
+          "bytes": 137512,
+          "sha256": "56e6e826092f6e004c72af01a1656ac533b966a9fd4fec68cacca444c918b852"
+        },
+        {
+          "file": "Microsoft.Interop.LibraryImportGenerator.dll",
+          "bytes": 261416,
+          "sha256": "e831d78d5942e639f0367ddb8d5ef369755b65c373dd5c26ebd5ccd8016ebdce"
+        },
+        {
+          "file": "Microsoft.Interop.SourceGeneration.dll",
+          "bytes": 450384,
+          "sha256": "7a9b67ae39fe05390fd6570767469a812d27421902b44cbd28b0d7b0531bc495"
+        },
+        {
+          "file": "System.Text.Json.SourceGeneration.dll",
+          "bytes": 187176,
+          "sha256": "2d012c3255388352ad7d195817a4366001f35480a512eafe7bcbb3559a911248"
+        },
+        {
+          "file": "System.Text.RegularExpressions.Generator.dll",
+          "bytes": 339240,
+          "sha256": "dc41706205ac60355ace982f251019e562a01676381ecb79193b36f8051e4d9d"
+        }
+      ]
+    },
+    {
+      "path": "shared/bin/Debug/net8.0/Jianxia2.Shared.dll",
+      "bytes": 3646976,
+      "sha256": "a7713130451cbf8f135ec4e3fd2eee980423b86aa37b491ead91e669c3b8ad21",
+      "mvid": "917b1390-9f43-44b2-9a4d-6527b5857ac3",
+      "pdb_bytes": 662736,
+      "pdb_sha256": "bc163c099169062376e03d66775c232d84d5858fbcb3c0bc86a6b06ba1abf78c",
+      "pdb_id": "1b4c2d13dda62a498829187fdec7a9e7fca4c1cb",
+      "source_documents": 272,
+      "generated_documents": 0,
+      "recorded_algorithms": {
+        "SHA256": 272
+      },
+      "embedded_generated_bytes": 0,
+      "analyzers": [
+        {
+          "file": "Microsoft.CodeAnalysis.CSharp.NetAnalyzers.dll",
+          "bytes": 120992,
+          "sha256": "d5d15c310850bdd3ab05d2eedd3f8c3125b8b2dc292c1f655a253a45c7af44e9"
+        },
+        {
+          "file": "Microsoft.CodeAnalysis.NetAnalyzers.dll",
+          "bytes": 2423456,
+          "sha256": "5717ba641176c42342da069359dd5be1b1edaca4ade23717deb3fd406ff2dca5"
+        },
+        {
+          "file": "Microsoft.Interop.ComInterfaceGenerator.dll",
+          "bytes": 316240,
+          "sha256": "0447de4544b028f26ad5912554bb1ef8a6428dde0fc39b1af4afef19bc1a4a81"
+        },
+        {
+          "file": "Microsoft.Interop.JavaScript.JSImportGenerator.dll",
+          "bytes": 137512,
+          "sha256": "56e6e826092f6e004c72af01a1656ac533b966a9fd4fec68cacca444c918b852"
+        },
+        {
+          "file": "Microsoft.Interop.LibraryImportGenerator.dll",
+          "bytes": 261416,
+          "sha256": "e831d78d5942e639f0367ddb8d5ef369755b65c373dd5c26ebd5ccd8016ebdce"
+        },
+        {
+          "file": "Microsoft.Interop.SourceGeneration.dll",
+          "bytes": 450384,
+          "sha256": "7a9b67ae39fe05390fd6570767469a812d27421902b44cbd28b0d7b0531bc495"
+        },
+        {
+          "file": "System.Text.Json.SourceGeneration.dll",
+          "bytes": 187176,
+          "sha256": "2d012c3255388352ad7d195817a4366001f35480a512eafe7bcbb3559a911248"
+        },
+        {
+          "file": "System.Text.RegularExpressions.Generator.dll",
+          "bytes": 339240,
+          "sha256": "dc41706205ac60355ace982f251019e562a01676381ecb79193b36f8051e4d9d"
+        }
+      ]
+    },
+    {
+      "path": "shared/MobileWorldProtocol/bin/Debug/net8.0/MobileWorldProtocol.dll",
+      "bytes": 254976,
+      "sha256": "13484b62155c62cf71ea58c3cedccf6936dbaa0ed8e11dd0ccf43abc4dafeda1",
+      "mvid": "c30b51f3-c8d5-4e61-b886-3e1b4ccede98",
+      "pdb_bytes": 83412,
+      "pdb_sha256": "55cfde2ffe0bc3c17d4b7b990f794d39c25b83e2168181c9ef4d29a5c44bfa27",
+      "pdb_id": "ac190b716ef70e4fa7af8085c12938287b4e3f87",
+      "source_documents": 34,
+      "generated_documents": 0,
+      "recorded_algorithms": {
+        "SHA256": 34
+      },
+      "embedded_generated_bytes": 0,
+      "analyzers": [
+        {
+          "file": "Microsoft.CodeAnalysis.CSharp.NetAnalyzers.dll",
+          "bytes": 120992,
+          "sha256": "d5d15c310850bdd3ab05d2eedd3f8c3125b8b2dc292c1f655a253a45c7af44e9"
+        },
+        {
+          "file": "Microsoft.CodeAnalysis.NetAnalyzers.dll",
+          "bytes": 2423456,
+          "sha256": "5717ba641176c42342da069359dd5be1b1edaca4ade23717deb3fd406ff2dca5"
+        },
+        {
+          "file": "Microsoft.Interop.ComInterfaceGenerator.dll",
+          "bytes": 316240,
+          "sha256": "0447de4544b028f26ad5912554bb1ef8a6428dde0fc39b1af4afef19bc1a4a81"
+        },
+        {
+          "file": "Microsoft.Interop.JavaScript.JSImportGenerator.dll",
+          "bytes": 137512,
+          "sha256": "56e6e826092f6e004c72af01a1656ac533b966a9fd4fec68cacca444c918b852"
+        },
+        {
+          "file": "Microsoft.Interop.LibraryImportGenerator.dll",
+          "bytes": 261416,
+          "sha256": "e831d78d5942e639f0367ddb8d5ef369755b65c373dd5c26ebd5ccd8016ebdce"
+        },
+        {
+          "file": "Microsoft.Interop.SourceGeneration.dll",
+          "bytes": 450384,
+          "sha256": "7a9b67ae39fe05390fd6570767469a812d27421902b44cbd28b0d7b0531bc495"
+        },
+        {
+          "file": "System.Text.Json.SourceGeneration.dll",
+          "bytes": 187176,
+          "sha256": "2d012c3255388352ad7d195817a4366001f35480a512eafe7bcbb3559a911248"
+        },
+        {
+          "file": "System.Text.RegularExpressions.Generator.dll",
+          "bytes": 339240,
+          "sha256": "dc41706205ac60355ace982f251019e562a01676381ecb79193b36f8051e4d9d"
+        }
+      ]
+    },
+    {
+      "path": "shared/MobileAttributeProtocol/bin/Debug/net8.0/MobileAttributeProtocol.dll",
+      "bytes": 19456,
+      "sha256": "074f6f35ab7cdc73d7944f69ced93c282ada6be444457132451a55e123fd5ec9",
+      "mvid": "7acc2a22-ac10-4d8a-875d-749175f92c02",
+      "pdb_bytes": 13592,
+      "pdb_sha256": "12e8702c2e8d54c44ff411d21d61802d62b0593bacd5d16465b34839dbda819e",
+      "pdb_id": "f11769dbd21fe546bc009faa0aa84b4feaa437bb",
+      "source_documents": 5,
+      "generated_documents": 0,
+      "recorded_algorithms": {
+        "SHA256": 5
+      },
+      "embedded_generated_bytes": 0,
+      "analyzers": [
+        {
+          "file": "Microsoft.CodeAnalysis.CSharp.NetAnalyzers.dll",
+          "bytes": 120992,
+          "sha256": "d5d15c310850bdd3ab05d2eedd3f8c3125b8b2dc292c1f655a253a45c7af44e9"
+        },
+        {
+          "file": "Microsoft.CodeAnalysis.NetAnalyzers.dll",
+          "bytes": 2423456,
+          "sha256": "5717ba641176c42342da069359dd5be1b1edaca4ade23717deb3fd406ff2dca5"
+        },
+        {
+          "file": "Microsoft.Interop.ComInterfaceGenerator.dll",
+          "bytes": 316240,
+          "sha256": "0447de4544b028f26ad5912554bb1ef8a6428dde0fc39b1af4afef19bc1a4a81"
+        },
+        {
+          "file": "Microsoft.Interop.JavaScript.JSImportGenerator.dll",
+          "bytes": 137512,
+          "sha256": "56e6e826092f6e004c72af01a1656ac533b966a9fd4fec68cacca444c918b852"
+        },
+        {
+          "file": "Microsoft.Interop.LibraryImportGenerator.dll",
+          "bytes": 261416,
+          "sha256": "e831d78d5942e639f0367ddb8d5ef369755b65c373dd5c26ebd5ccd8016ebdce"
+        },
+        {
+          "file": "Microsoft.Interop.SourceGeneration.dll",
+          "bytes": 450384,
+          "sha256": "7a9b67ae39fe05390fd6570767469a812d27421902b44cbd28b0d7b0531bc495"
+        },
+        {
+          "file": "System.Text.Json.SourceGeneration.dll",
+          "bytes": 187176,
+          "sha256": "2d012c3255388352ad7d195817a4366001f35480a512eafe7bcbb3559a911248"
+        },
+        {
+          "file": "System.Text.RegularExpressions.Generator.dll",
+          "bytes": 339240,
+          "sha256": "dc41706205ac60355ace982f251019e562a01676381ecb79193b36f8051e4d9d"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "failures": [
+    {
+      "stage": "method SDK restore path",
+      "exit_code": 1,
+      "captured_log_bytes": 0,
+      "build_or_methods_executed": false,
+      "root_cause": "unknown",
+      "raw_receipt_sha256": "2bc1a4c9a268dd170efe14127aba577e69986eea0d359673f3eda0fe9f326539",
+      "cleanup_independently_confirmed": true,
+      "disposition": "Preserved. Later direct-csc avoided restore; it did not repair or diagnose restore."
+    },
+    {
+      "stage": "full Client a1 guard during build",
+      "restore_exit_code": 0,
+      "build_exit_code": -9,
+      "exception": "FileNotFoundError",
+      "exact_missing_path": "not captured; unknown",
+      "raw_receipt_sha256": "b7596e49039d7d7dcfa4d4cef5a96452a4bf05ab265c98ffb0aae9ebf32fdedb",
+      "cleanup_independently_confirmed": true,
+      "disposition": "Preserved. Separate a2 guard handles only vanished dynamic output child entries; complete Client then compiled successfully. Controlled Python reproduction is not historical root-cause proof."
+    }
+  ]
+}
