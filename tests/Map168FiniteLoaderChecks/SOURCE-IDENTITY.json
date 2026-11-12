@@ -1,0 +1,95 @@
+{
+  "production_source_commit": "54ef2e614c545abc43c87230ffa8c2572137aa5d",
+  "asset_commit": "db9bd250c3fba091bfbc7527fa54d654e7fd182e",
+  "sources": [
+    {
+      "repo_path": "client/World/MapLoader.cs",
+      "git_blob": "520974edb6db737ff2141e5913320a1b76973961",
+      "bytes": 21035,
+      "sha256": "81471e953fc4fcae4b621cbb0790c4ecba66fa88ff569837a413efc95c37407f"
+    },
+    {
+      "repo_path": "client/World/MapLoader.ConfiguredRoad168.cs",
+      "git_blob": "e42a572cc789a454a5410cd80b4c162b486ea213",
+      "bytes": 7975,
+      "sha256": "7bfe672e80c916489c18b2442a11a6986a6d4c98ba2c907e41011ba09f9daa2d"
+    },
+    {
+      "repo_path": "client/World/SourceMaterials.cs",
+      "git_blob": "60e2234f3d74992f91d6fb837412c8ef40dced80",
+      "bytes": 3275,
+      "sha256": "326ff297ec593d35717beed98b078741032a6a553fd99fbeb00ec8f172657541"
+    },
+    {
+      "repo_path": "client/World/SourceRenderOrder.cs",
+      "git_blob": "941c154484714d865d3d64823628b9b0214ae76f",
+      "bytes": 3959,
+      "sha256": "0cabae23d3fac2060250f07bdf4c158d48e7fb6ed7d4095ffa42d606cda5d7e6"
+    },
+    {
+      "repo_path": "client/World/SourceGroundSampler.cs",
+      "git_blob": "02e45aaa6d79bdbfab6f4a6920c462de91d332ec",
+      "bytes": 8991,
+      "sha256": "fe0639636deeb6e50ac1a248aea0f5239917e6c45dc23303f9104f60702ec5a2"
+    },
+    {
+      "repo_path": "client/Business/CombatTestMapSnapshot.cs",
+      "git_blob": "e2b1ef96697cd6ddfdea0d76c37cca596d5f7b60",
+      "bytes": 5858,
+      "sha256": "a95f6a9173c8e7fddba2f018acdf7eac58428baaa05296fd020dd42488b0b4c5"
+    },
+    {
+      "repo_path": "client/Business/AdventureMapProfiles.cs",
+      "git_blob": "f5fcbf8f6a5e21e0d1a3abad253bf2450829c216",
+      "bytes": 3286,
+      "sha256": "3929bcc652996fab9551fe59c7418e509ce5e55b85e8e2d2d14332a8f1e99f07"
+    },
+    {
+      "repo_path": "tests/Map168FiniteLoaderChecks/Loader168Probe.cs",
+      "bytes": 9457,
+      "sha256": "36cd3936581dd17dcbe42528407269e3af981615de20d7837876c6e7392ffa8e"
+    },
+    {
+      "repo_path": "tests/Map168FiniteLoaderChecks/LoaderIdentityBootstrap.cs",
+      "bytes": 3837,
+      "sha256": "23adc686bbe3d0191b1d63de65717a6717ac7ca2c742f6a661303bc548d60ea9"
+    },
+    {
+      "repo_path": "tests/Map168FiniteLoaderChecks/GlobalUsings.cs",
+      "bytes": 112,
+      "sha256": "12b882f8b2d0f28ebdd076752f98d3a69d2714fd250d0f25075678f7ab140195"
+    },
+    {
+      "repo_path": "tests/Map168FiniteLoaderChecks/TargetFramework.cs",
+      "bytes": 115,
+      "sha256": "f00e553550abd24f476ff3f7e3fa0acd2f82cf55e435b2547e6412faec31f504"
+    },
+    {
+      "repo_path": "tests/Map168FiniteLoaderChecks/AssemblyInfo.cs",
+      "bytes": 118,
+      "sha256": "7c36cea375be81c87b8ef05e8ef53bdf7f00289926781352abbb452e9e351a40"
+    }
+  ],
+  "loader_sources": [
+    "Loader168Probe.cs",
+    "GlobalUsings.cs",
+    "TargetFramework.cs",
+    "AssemblyInfo.cs",
+    "client/World/MapLoader.cs",
+    "client/World/MapLoader.ConfiguredRoad168.cs",
+    "client/World/SourceMaterials.cs",
+    "client/World/SourceRenderOrder.cs",
+    "client/World/SourceGroundSampler.cs",
+    "client/Business/CombatTestMapSnapshot.cs",
+    "client/Business/AdventureMapProfiles.cs"
+  ],
+  "bootstrap_sources": [
+    "LoaderIdentityBootstrap.cs",
+    "GlobalUsings.cs",
+    "TargetFramework.cs",
+    "AssemblyInfo.cs"
+  ],
+  "framework": "8.0.34",
+  "sdk": "8.0.428",
+  "godot": "4.6.3-stable-mono"
+}

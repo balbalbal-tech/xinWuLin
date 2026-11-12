@@ -1,0 +1,48 @@
+{
+  "outcome": "Same native engine passed 13 assertions; original guard failed on wrong report path, followed by successful independent read-only evidence validation",
+  "original_guard_exit": 1,
+  "original_outer_exit": 1,
+  "actual_engine_exit": 0,
+  "independent_readonly_verifier_exit": 0,
+  "engine_rerun": false,
+  "old_window_upgraded": false,
+  "assertions": 13,
+  "loaded_assemblies": 6,
+  "elapsed_seconds": 9.513090692999867,
+  "engine_seconds": 2.015203148999717,
+  "peak_single_rss": 318185472,
+  "peak_group_rss": 358793216,
+  "allocated_output_bytes": 19075072,
+  "original_result": {
+    "bytes": 5415,
+    "sha256": "8dfaa59812e26c847e9d34cbd9d7121467855d1c5cc79608f8245ae0ce5be0db"
+  },
+  "independent_result": {
+    "bytes": 1383,
+    "sha256": "578be98072fb157c8f82cf1919dfa05b6dbc515e112f31e5559d046a704ed89d"
+  },
+  "actual_files": {
+    "ACTUAL-REPORT.json": {
+      "bytes": 673,
+      "sha256": "7a43d66baf07a79d5e27f5aed03aae4e95bf6acda716755c299c9e9584764c61"
+    },
+    "ACTUAL-RUN.log": {
+      "bytes": 922,
+      "sha256": "f270fa892fb97e95dc836166da5f1c6e6bf73a0cfcfdd080b2b7f5dac18bda37"
+    },
+    "ACTUAL-LOADED-PROJECTION.json": {
+      "bytes": 3155,
+      "sha256": "216def0c076eebbf62c4e50b3b31f9c748a574205e2c2642e617276c1213c414"
+    }
+  },
+  "failure": "Report lookup used output/xdg-data while fixed XDG_DATA_HOME selected output/data; engine reports existed at the deterministic correct user-data location.",
+  "independent_checks": [
+    "exact env plus pinned project name derives sole report path",
+    "whole original output/evidence inventories unchanged",
+    "real guard exit1 / engine exit0 / original outer exit1",
+    "exact original command/grant/result/log chain",
+    "all original13 business and6 loaded identity schema checks",
+    "all127 deployed files and protected sources/tools/earlier evidence unchanged"
+  ],
+  "portable_recipe_executed": false
+}

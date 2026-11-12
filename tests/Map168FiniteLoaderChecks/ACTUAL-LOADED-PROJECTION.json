@@ -1,0 +1,72 @@
+{
+  "scope": "FINITE_REAL_MAP168_LOADER_ONLY",
+  "projection": "Raw paths omitted; other observed identity fields preserved. This file is a projection, not raw report bytes.",
+  "raw_report": {
+    "bytes": 3991,
+    "sha256": "f6f0ca22cbd5286c420ead342ca36ff05641ddac35604cef74c26ff1454aa7a0"
+  },
+  "memoryPeHashProven": false,
+  "actualBackingPathProvenForMappedModules": false,
+  "assemblies": [
+    {
+      "name": "FiniteMap168Loader",
+      "FullName": "FiniteMap168Loader, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "e2f0f498-2f6c-46cf-b3bd-75a7d1d87eae",
+      "evidence": "controlled-deployment-map",
+      "contextType": "GodotPlugins.PluginLoadContext",
+      "deploymentSha256": "933e8be4adaf2394578116db34ad934627a039f439c73b5135756aeb6b5eebc1",
+      "bytes": 94208,
+      "raw_location_empty": true
+    },
+    {
+      "name": "Jianxia2.Shared",
+      "FullName": "Jianxia2.Shared, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "470b77f7-518f-459a-91f9-be0130b6b7f4",
+      "evidence": "controlled-deployment-map",
+      "contextType": "GodotPlugins.PluginLoadContext",
+      "deploymentSha256": "a47504ed54fe21a8eb06d5c40640dd20b776164673ae0c1e3c3868d3e23310a7",
+      "bytes": 3646976,
+      "raw_location_empty": true
+    },
+    {
+      "name": "GodotSharp",
+      "FullName": "GodotSharp, Version=4.6.3.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "18a01ae6-5649-4613-9c17-63d1341be793",
+      "evidence": "actual-location",
+      "contextType": "Internal.Runtime.InteropServices.IsolatedComponentLoadContext",
+      "deploymentSha256": "4f4b7bbfd71c7c28623121034931af723c3ca67ea599cf963d672f088b18b0ff",
+      "bytes": 6193152,
+      "raw_location_empty": false
+    },
+    {
+      "name": "Map168IdentityBootstrap",
+      "FullName": "Map168IdentityBootstrap, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "4c5b3c26-1525-4a5a-a432-10f471f9d4c5",
+      "evidence": "controlled-deployment-map",
+      "contextType": "GodotPlugins.PluginLoadContext",
+      "deploymentSha256": "d121c76cada543677f48a4382fb1838466d05cebe3413511a900476130f04065",
+      "bytes": 16896,
+      "raw_location_empty": true
+    },
+    {
+      "name": "System.Private.CoreLib",
+      "FullName": "System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e",
+      "mvid": "b6887050-424e-49d6-93ea-315d650e204d",
+      "evidence": "actual-location",
+      "contextType": "System.Runtime.Loader.DefaultAssemblyLoadContext",
+      "deploymentSha256": "b1d9ee654f162d62eb445e8d94584cef4e8c7c276d08f0c44b2fe26f5461598c",
+      "bytes": 12775936,
+      "raw_location_empty": false
+    },
+    {
+      "name": "GodotPlugins",
+      "FullName": "GodotPlugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "8d262a75-e737-4ea9-8930-5eea8a55fd4a",
+      "evidence": "actual-location",
+      "contextType": "Internal.Runtime.InteropServices.IsolatedComponentLoadContext",
+      "deploymentSha256": "aafc84e9ed7251ff2ec7a1579f714cfc2d4cce59b86718b7542bfa697c34610b",
+      "bytes": 12288,
+      "raw_location_empty": false
+    }
+  ]
+}
