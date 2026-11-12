@@ -1,0 +1,42 @@
+{
+  "checks": [
+    "explicit_168_selection",
+    "exact_168_option_set_not_catalog_admission",
+    "native_only_rejects",
+    "missing_bundle_rejects",
+    "semantic_identity_self_consistency_not_server_negotiation",
+    "wrong_expected_identity",
+    "four_core_actual_bundle98",
+    "registered_candidate_not_runtime_authority",
+    "wrong_registered_map",
+    "entry_real_ground9",
+    "empty_real_ground_rejects",
+    "wrong_ground_policy_rejects"
+  ],
+  "negatives": [
+    {
+      "name": "native_only_rejects",
+      "error": "configured_world_navigation_NEW168_pending_root_render_and_server_client_engine_acceptance"
+    },
+    {
+      "name": "missing_bundle_rejects",
+      "error": "configured_world_navigation_NEW168_pending_root_render_and_server_client_engine_acceptance"
+    },
+    {
+      "name": "wrong_expected_identity",
+      "error": "configured_world_navigation_identity_changed"
+    },
+    {
+      "name": "wrong_registered_map",
+      "error": "NEW-road:registered_map_identity"
+    },
+    {
+      "name": "empty_real_ground_rejects",
+      "error": "NEW_source_road_entry_real_ground_coverage"
+    },
+    {
+      "name": "wrong_ground_policy_rejects",
+      "error": "ground_source_query_policy"
+    }
+  ]
+}

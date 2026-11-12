@@ -1,0 +1,90 @@
+{
+  "status": "MAP168_CPU_ACTUAL_OUTER_ACCEPTED",
+  "result_sha256": "a25de8b9768a38aae2f47c44d894fda1dcb21bd6a10b26ba27450e9a2bb9d0ac",
+  "outer_sha256": "fa43f332e1d251e932e0fa767e64e9d0c2d34e3976eba4a8d9674211b8085463",
+  "allocated_output": 3801088,
+  "allocated_external": 16384,
+  "checks": 12,
+  "negative_gates": 6,
+  "ground_samples": 9,
+  "stage_exits": [
+    {
+      "name": "compile",
+      "exit_code": 0,
+      "seconds": 0.7948820159999741
+    },
+    {
+      "name": "run",
+      "exit_code": 0,
+      "seconds": 0.48189976599996953
+    }
+  ],
+  "elapsed_seconds": 7.717664666000019,
+  "peak_single_rss": 134926336,
+  "peak_group_rss": 183214080,
+  "special_file_rejections": [],
+  "lock_released": true,
+  "lock_closed": true,
+  "lock_independently_available": true,
+  "final_scans": [
+    [],
+    []
+  ],
+  "ground_shape_count": 1,
+  "ground_surface_count": 250,
+  "ground_heights": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "scope": "Map168 four-core contract/entry9/6 negatives only; no Catalog/Map170/negotiation/map load",
+  "plan_sha256": "d4aaf444b569020ff180f622ac8fc44f0190b84dc412d6634ac4cb9068bf149a",
+  "guard_sha256": "24e51f656845781f7eeb7b134a9838096a9978cd43bf408078a4fae721d9d319",
+  "outer_verifier_sha256": "e83b6c61edb5e09323728bb9763818130350078e1a0546d4edc9a905dbb2e7dc",
+  "artifacts": [
+    {
+      "name": "Map168JointCpu.dll",
+      "bytes": 32768,
+      "sha256": "e7c350034f6be1316ba8f96178e7ae813a62bf9b23c16a7b4ffa1912ffc1c0dc"
+    },
+    {
+      "name": "Map168JointCpu.pdb",
+      "bytes": 15720,
+      "sha256": "9924fa668a973a7d3bddab5eddf2c99ff0f7e1a888015c5a9aefe4e2946a5af1"
+    },
+    {
+      "name": "Jianxia2.Shared.dll",
+      "bytes": 3646976,
+      "sha256": "a47504ed54fe21a8eb06d5c40640dd20b776164673ae0c1e3c3868d3e23310a7"
+    },
+    {
+      "name": "Map168JointCpu.runtimeconfig.json",
+      "bytes": 133,
+      "sha256": "a14515249265284a031dda870b1dd923675015c3eff1877f87e3929333396c1c"
+    },
+    {
+      "name": "report.json",
+      "bytes": 3062,
+      "sha256": "82d440a4a978b47bc31600ea1fe62dfbd2a0d5ee6c77ddd5e5e6668992906a40"
+    }
+  ],
+  "actual_logs": [
+    {
+      "name": "compile.log",
+      "bytes": 129,
+      "sha256": "639a1057553b3150953e279df02edd43540a82579258eb5b22909aac2a0df95f"
+    },
+    {
+      "name": "run.log",
+      "bytes": 464,
+      "sha256": "761b5ffbaf885016b68f6c035a0e59797ff4fe54ed51cc916b4ded48fa32ceb3"
+    }
+  ],
+  "portable_recipe_executed": false
+}
