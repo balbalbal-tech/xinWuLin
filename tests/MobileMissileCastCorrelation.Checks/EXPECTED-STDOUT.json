@@ -1,0 +1,57 @@
+{
+  "baseline": {
+    "lines": [
+      "BASELINE missile_correlation 38_old_empty2435_erases_unanswered_SN_and_target",
+      "BASELINE missile_correlation 38_following_legitimate188_fails_correlation",
+      "BASELINE missile_correlation 39_old_empty2435_erases_unanswered_SN_and_target",
+      "BASELINE missile_correlation 39_following_legitimate188_fails_correlation",
+      "BASELINE missile_correlation 41_old_empty2435_erases_unanswered_SN_and_target",
+      "BASELINE missile_correlation 41_following_legitimate188_fails_correlation",
+      "BASELINE missile_correlation old_server_fragment_omits_all_three_missile_rejections",
+      "BASELINE missile_correlation old_committed_missile_is_mislabelled_not_executed",
+      "REPRODUCED missile_correlation 8 expected_old_defect_checks"
+    ],
+    "meaning": "Expected old defects reproduced, not correctness passes."
+  },
+  "fixed": {
+    "lines": [
+      "CHECK missile_correlation 38_old_empty2435_preserves_unanswered_SN_and_target",
+      "CHECK missile_correlation 38_warning_and_repeated_empty_state_do_not_cancel",
+      "CHECK missile_correlation 38_matching188_binds_once_and_cannot_be_rejected_or_replaced",
+      "CHECK missile_correlation 38_actual_sender_pending_then_terminal_state_completes_existing_fence",
+      "CHECK missile_correlation 38_late_issued188_cannot_bind_or_clear_new_SN",
+      "CHECK missile_correlation 38_server_fragment_encodes_matching_failure_and_client_wait_is_released",
+      "CHECK missile_correlation 38_local_retirement_closes_pre_and_post188_wait_without_reusing_SN",
+      "CHECK missile_correlation 39_old_empty2435_preserves_unanswered_SN_and_target",
+      "CHECK missile_correlation 39_warning_and_repeated_empty_state_do_not_cancel",
+      "CHECK missile_correlation 39_matching188_binds_once_and_cannot_be_rejected_or_replaced",
+      "CHECK missile_correlation 39_actual_sender_pending_then_terminal_state_completes_existing_fence",
+      "CHECK missile_correlation 39_late_issued188_cannot_bind_or_clear_new_SN",
+      "CHECK missile_correlation 39_server_fragment_encodes_matching_failure_and_client_wait_is_released",
+      "CHECK missile_correlation 39_local_retirement_closes_pre_and_post188_wait_without_reusing_SN",
+      "CHECK missile_correlation 41_old_empty2435_preserves_unanswered_SN_and_target",
+      "CHECK missile_correlation 41_warning_and_repeated_empty_state_do_not_cancel",
+      "CHECK missile_correlation 41_matching188_binds_once_and_cannot_be_rejected_or_replaced",
+      "CHECK missile_correlation 41_actual_sender_pending_then_terminal_state_completes_existing_fence",
+      "CHECK missile_correlation 41_late_issued188_cannot_bind_or_clear_new_SN",
+      "CHECK missile_correlation 41_server_fragment_encodes_matching_failure_and_client_wait_is_released",
+      "CHECK missile_correlation 41_local_retirement_closes_pre_and_post188_wait_without_reusing_SN",
+      "CHECK missile_correlation 35_existing_nonstop_correlation_semantics_unchanged",
+      "CHECK missile_correlation 36_existing_nonstop_correlation_semantics_unchanged",
+      "CHECK missile_correlation 46_existing_nonstop_correlation_semantics_unchanged",
+      "CHECK missile_correlation server_middle_predicate_rejects_already_committed_roots",
+      "CHECK missile_correlation server_middle_predicate_requires_decoded_nonzero_SN",
+      "CHECK missile_correlation server_middle_predicate_preserves_basic_exclusion_and_unknown_rejection",
+      "CHECK missile_correlation client_invalid_error_instance_preserves_unanswered_fence",
+      "CHECK missile_correlation existing_stop_wait_is_not_bypassed_by_empty_state",
+      "CHECK missile_correlation client_future_and_zero_SN_remain_invalid",
+      "CHECK missile_correlation completed_issued_SN_replies_are_inert",
+      "CHECK missile_correlation actual_error_route_treats_uncertain_replace_as_global_recovery",
+      "CHECK missile_correlation actual_committed_missile_error_retires_peer_without_failure188_or_false_notice",
+      "CHECK missile_correlation actual_committed_legacy_error_keeps_state_path_but_notice_is_neutral",
+      "CHECK missile_correlation full_uncommitted_error_route_cannot_fake_authority_success",
+      "PASS missile_correlation 35"
+    ],
+    "meaning": "Local method/excerpt checks only; not whole Host/client gameplay."
+  }
+}

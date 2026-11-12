@@ -1,0 +1,295 @@
+{
+  "baseline_commit": "c23a8294dc7028b1f405845da0a8fc6a7112b2d6",
+  "publication_base": "db8f83edb0e70ebb728333b8613d993e314176f6",
+  "compiled_documents": {
+    "baseline": [
+      {
+        "path": "tests/MobileMissileCastCorrelation.Checks/Program.cs",
+        "bytes": 10223,
+        "sha256": "48c2cf163f45efbd2994fe30844e36f2bd39b4874453e87d49e200a330b083e7"
+      },
+      {
+        "path": "tests/MobileMissileCastCorrelation.Checks/Fixture.cs",
+        "bytes": 4662,
+        "sha256": "a62552ad1b719acca723d908fcfe17ea94039c406a94fed86ee40691a734ad71"
+      },
+      {
+        "path": "tests/MobileMissileCastCorrelation.Checks/ServerFixture.cs",
+        "bytes": 2486,
+        "sha256": "cf57493c8add9d15cf8bb3fb9477d2a90da9a25a9858eb5afb059b6ca7e66b20"
+      },
+      {
+        "path": "tests/MobileMissileCastCorrelation.Checks/GlobalUsings.cs",
+        "bytes": 45,
+        "sha256": "aaf3bd5b46f2be44e6386cf5d7fc39b094684c690a26122df50558d340b1f814"
+      },
+      {
+        "path": "tests/MobileMissileCastCorrelation.Checks/LoadedIdentity.cs",
+        "bytes": 1190,
+        "sha256": "da7e5c44b71e9ed041ddc8a75e29a9862ba8e96d4110775c5f3812a4a7ac55bb"
+      },
+      {
+        "path": "tests/MobileMissileCastCorrelation.Checks/generated/baseline/Client.Excerpts.cs",
+        "bytes": 2956,
+        "sha256": "e18e18caa54b4b7f1c6c959c5d4229a8e839711d8cdd36c166d7f86fcf0c6ccd"
+      },
+      {
+        "path": "tests/MobileMissileCastCorrelation.Checks/generated/baseline/Reply.Source.cs",
+        "bytes": 1964,
+        "sha256": "a272cae37def310c5da4163bb260494649207faa690f5caa66bb376a2381d0d0"
+      },
+      {
+        "path": "tests/MobileMissileCastCorrelation.Checks/generated/baseline/ServerOutcome.Excerpt.cs",
+        "bytes": 1473,
+        "sha256": "def105a95bbf56d8776cec76d0e9110c9502ae8afa66f86497478e85a74064a3"
+      },
+      {
+        "path": "tests/MobileMissileCastCorrelation.Checks/generated/baseline/ServerRejection.Excerpt.cs",
+        "bytes": 470,
+        "sha256": "0eeee319e951dd37b6602ae7ed861141a4379b8c7c8544ada8aa9111e34a9054"
+      }
+    ],
+    "fixed": [
+      {
+        "path": "tests/MobileMissileCastCorrelation.Checks/Program.cs",
+        "bytes": 10223,
+        "sha256": "48c2cf163f45efbd2994fe30844e36f2bd39b4874453e87d49e200a330b083e7"
+      },
+      {
+        "path": "tests/MobileMissileCastCorrelation.Checks/Fixture.cs",
+        "bytes": 4662,
+        "sha256": "a62552ad1b719acca723d908fcfe17ea94039c406a94fed86ee40691a734ad71"
+      },
+      {
+        "path": "tests/MobileMissileCastCorrelation.Checks/ServerFixture.cs",
+        "bytes": 2486,
+        "sha256": "cf57493c8add9d15cf8bb3fb9477d2a90da9a25a9858eb5afb059b6ca7e66b20"
+      },
+      {
+        "path": "tests/MobileMissileCastCorrelation.Checks/GlobalUsings.cs",
+        "bytes": 45,
+        "sha256": "aaf3bd5b46f2be44e6386cf5d7fc39b094684c690a26122df50558d340b1f814"
+      },
+      {
+        "path": "tests/MobileMissileCastCorrelation.Checks/LoadedIdentity.cs",
+        "bytes": 1190,
+        "sha256": "da7e5c44b71e9ed041ddc8a75e29a9862ba8e96d4110775c5f3812a4a7ac55bb"
+      },
+      {
+        "path": "tests/MobileMissileCastCorrelation.Checks/generated/fixed/Client.Excerpts.cs",
+        "bytes": 2956,
+        "sha256": "e18e18caa54b4b7f1c6c959c5d4229a8e839711d8cdd36c166d7f86fcf0c6ccd"
+      },
+      {
+        "path": "tests/MobileMissileCastCorrelation.Checks/generated/fixed/Reply.Source.cs",
+        "bytes": 2348,
+        "sha256": "960c920e8b8630fbd70dd48b66df28d05b2a376847f58028a35d0d2f25639b2c"
+      },
+      {
+        "path": "tests/MobileMissileCastCorrelation.Checks/generated/fixed/ServerOutcome.Excerpt.cs",
+        "bytes": 2170,
+        "sha256": "ff96ca87ce8feae6bc0892e9f68a230a6dc239ae01c8060e27f2f7ed26da1d9b"
+      },
+      {
+        "path": "tests/MobileMissileCastCorrelation.Checks/generated/fixed/ServerRejection.Excerpt.cs",
+        "bytes": 435,
+        "sha256": "22b3174c6a608c3ffd6d54445cc387976bd499f2bd6102edbf9a51018ad57fbd"
+      }
+    ]
+  },
+  "current_production": [
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.PracticeCastReply.cs",
+      "bytes": 2348,
+      "sha256": "960c920e8b8630fbd70dd48b66df28d05b2a376847f58028a35d0d2f25639b2c",
+      "role": "changed-production"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileCombatCast.cs",
+      "bytes": 18531,
+      "sha256": "445abfb7205ce9f005f4c1ea3fc190e86bfcc6c0acd8b3209432051a3ea64eea",
+      "role": "changed-production"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileWenshuCast.cs",
+      "bytes": 12689,
+      "sha256": "bd2ae693a452b384e709cc8ca14b15a89562be06e7d5b61886d58c8a17007e16",
+      "role": "changed-production"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+      "bytes": 35051,
+      "sha256": "e3a4428a88a8ba0853e5ef0c140a6b3e8787521d89ad68b8954fa800dda6737e",
+      "role": "unchanged-real-excerpt-source"
+    }
+  ],
+  "bindings": {
+    "baseline": [
+      {
+        "source": "client/Networking/MobileBootstrap/MobileBootstrapClient.PracticeCastReply.cs",
+        "source_sha256": "a272cae37def310c5da4163bb260494649207faa690f5caa66bb376a2381d0d0",
+        "start_char": 0,
+        "end_char": 1964,
+        "excerpt_sha256": "a272cae37def310c5da4163bb260494649207faa690f5caa66bb376a2381d0d0",
+        "role": "whole actual production Reply partial",
+        "source_commit": "c23a8294dc7028b1f405845da0a8fc6a7112b2d6"
+      },
+      {
+        "source": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+        "source_sha256": "e3a4428a88a8ba0853e5ef0c140a6b3e8787521d89ad68b8954fa800dda6737e",
+        "start_char": 219,
+        "end_char": 292,
+        "excerpt_sha256": "f66b940150c1310dd74bc9ca1a82a5f2eb3bbdc369040cd2b123d77099de5144",
+        "role": "actual enum",
+        "source_commit": "c23a8294dc7028b1f405845da0a8fc6a7112b2d6"
+      },
+      {
+        "source": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+        "source_sha256": "e3a4428a88a8ba0853e5ef0c140a6b3e8787521d89ad68b8954fa800dda6737e",
+        "start_char": 16857,
+        "end_char": 17443,
+        "excerpt_sha256": "47196730e39f7f7e0dde324e752cabc25ca6450e475738311dad8e76b26f6bc9",
+        "role": "actual Changed terminal/correlation/state-update slice; packet owner validation omitted, not faked",
+        "source_commit": "c23a8294dc7028b1f405845da0a8fc6a7112b2d6"
+      },
+      {
+        "source": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+        "source_sha256": "e3a4428a88a8ba0853e5ef0c140a6b3e8787521d89ad68b8954fa800dda6737e",
+        "start_char": 29447,
+        "end_char": 30009,
+        "excerpt_sha256": "f31c54a5eebe4e1f2d74207b86139f86603e97402bf9348aa08855d21b05fb29",
+        "role": "actual188 branch including production codec and full Reply helper",
+        "source_commit": "c23a8294dc7028b1f405845da0a8fc6a7112b2d6"
+      },
+      {
+        "source": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+        "source_sha256": "e3a4428a88a8ba0853e5ef0c140a6b3e8787521d89ad68b8954fa800dda6737e",
+        "start_char": 26777,
+        "end_char": 27201,
+        "excerpt_sha256": "bcd2ed05ac600f4d77885f4eeb713d0fd81d27d6ffb44ad7a6a914b225219c87",
+        "role": "actual timeout warning method",
+        "source_commit": "c23a8294dc7028b1f405845da0a8fc6a7112b2d6"
+      },
+      {
+        "source": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+        "source_sha256": "e3a4428a88a8ba0853e5ef0c140a6b3e8787521d89ad68b8954fa800dda6737e",
+        "start_char": 34162,
+        "end_char": 35048,
+        "excerpt_sha256": "847004629fd4f8d0df65ecc98d1419a9c1796f9a14b3b1e563105720f6ab3944",
+        "role": "whole actual local combat retirement method; ancillary cleanup/control registry are explicit doubles, not full scope transport",
+        "source_commit": "c23a8294dc7028b1f405845da0a8fc6a7112b2d6"
+      },
+      {
+        "source": "server-business/Online/BusinessServer.MobileCombatCast.cs",
+        "source_sha256": "f86d01449b4004c68838fdd18285d4d062ac014ffefada3502ea6cd7738d174c",
+        "start_char": 12130,
+        "end_char": 12270,
+        "excerpt_sha256": "5478681690c6b9738ee0740ddf788e27272205a76049bc4c4f093f16b9ef8d89",
+        "role": "actual server middle predicate only, excluding capability/live scope/authority; not complete send authority",
+        "source_commit": "c23a8294dc7028b1f405845da0a8fc6a7112b2d6"
+      },
+      {
+        "source": "server-business/Online/BusinessServer.MobileCombatCast.cs",
+        "source_sha256": "f86d01449b4004c68838fdd18285d4d062ac014ffefada3502ea6cd7738d174c",
+        "start_char": 12522,
+        "end_char": 12593,
+        "excerpt_sha256": "74c8779d504853efff64016ae322b2c1887b6984bb95546bda1a5b2d83cd3dcb",
+        "role": "actual explicit188 failure encoding",
+        "source_commit": "c23a8294dc7028b1f405845da0a8fc6a7112b2d6"
+      },
+      {
+        "source": "server-business/Online/BusinessServer.MobileCombatCast.cs",
+        "source_sha256": "f86d01449b4004c68838fdd18285d4d062ac014ffefada3502ea6cd7738d174c",
+        "start_char": 11573,
+        "end_char": 12743,
+        "excerpt_sha256": "08e25431bbdf2d27a0b926671522b4fefb029cab0c9acbbb397fbdc67cc83c3e",
+        "role": "whole actual filtered error-routing body; authority sentinel throws, Store/peer/recovery/publication are explicit outcome observers",
+        "source_commit": "c23a8294dc7028b1f405845da0a8fc6a7112b2d6"
+      }
+    ],
+    "fixed": [
+      {
+        "source": "client/Networking/MobileBootstrap/MobileBootstrapClient.PracticeCastReply.cs",
+        "source_sha256": "960c920e8b8630fbd70dd48b66df28d05b2a376847f58028a35d0d2f25639b2c",
+        "start_char": 0,
+        "end_char": 2348,
+        "excerpt_sha256": "960c920e8b8630fbd70dd48b66df28d05b2a376847f58028a35d0d2f25639b2c",
+        "role": "whole actual production Reply partial",
+        "source_commit": "candidate-content-bound"
+      },
+      {
+        "source": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+        "source_sha256": "e3a4428a88a8ba0853e5ef0c140a6b3e8787521d89ad68b8954fa800dda6737e",
+        "start_char": 219,
+        "end_char": 292,
+        "excerpt_sha256": "f66b940150c1310dd74bc9ca1a82a5f2eb3bbdc369040cd2b123d77099de5144",
+        "role": "actual enum",
+        "source_commit": "candidate-content-bound"
+      },
+      {
+        "source": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+        "source_sha256": "e3a4428a88a8ba0853e5ef0c140a6b3e8787521d89ad68b8954fa800dda6737e",
+        "start_char": 16857,
+        "end_char": 17443,
+        "excerpt_sha256": "47196730e39f7f7e0dde324e752cabc25ca6450e475738311dad8e76b26f6bc9",
+        "role": "actual Changed terminal/correlation/state-update slice; packet owner validation omitted, not faked",
+        "source_commit": "candidate-content-bound"
+      },
+      {
+        "source": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+        "source_sha256": "e3a4428a88a8ba0853e5ef0c140a6b3e8787521d89ad68b8954fa800dda6737e",
+        "start_char": 29447,
+        "end_char": 30009,
+        "excerpt_sha256": "f31c54a5eebe4e1f2d74207b86139f86603e97402bf9348aa08855d21b05fb29",
+        "role": "actual188 branch including production codec and full Reply helper",
+        "source_commit": "candidate-content-bound"
+      },
+      {
+        "source": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+        "source_sha256": "e3a4428a88a8ba0853e5ef0c140a6b3e8787521d89ad68b8954fa800dda6737e",
+        "start_char": 26777,
+        "end_char": 27201,
+        "excerpt_sha256": "bcd2ed05ac600f4d77885f4eeb713d0fd81d27d6ffb44ad7a6a914b225219c87",
+        "role": "actual timeout warning method",
+        "source_commit": "candidate-content-bound"
+      },
+      {
+        "source": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+        "source_sha256": "e3a4428a88a8ba0853e5ef0c140a6b3e8787521d89ad68b8954fa800dda6737e",
+        "start_char": 34162,
+        "end_char": 35048,
+        "excerpt_sha256": "847004629fd4f8d0df65ecc98d1419a9c1796f9a14b3b1e563105720f6ab3944",
+        "role": "whole actual local combat retirement method; ancillary cleanup/control registry are explicit doubles, not full scope transport",
+        "source_commit": "candidate-content-bound"
+      },
+      {
+        "source": "server-business/Online/BusinessServer.MobileCombatCast.cs",
+        "source_sha256": "445abfb7205ce9f005f4c1ea3fc190e86bfcc6c0acd8b3209432051a3ea64eea",
+        "start_char": 12831,
+        "end_char": 12936,
+        "excerpt_sha256": "5e8886eca3b434daecc00824b3fe43428a88dfc2b09ec71a94dc24b2dbe702f6",
+        "role": "actual server middle predicate only, excluding capability/live scope/authority; not complete send authority",
+        "source_commit": "candidate-content-bound"
+      },
+      {
+        "source": "server-business/Online/BusinessServer.MobileCombatCast.cs",
+        "source_sha256": "445abfb7205ce9f005f4c1ea3fc190e86bfcc6c0acd8b3209432051a3ea64eea",
+        "start_char": 13188,
+        "end_char": 13259,
+        "excerpt_sha256": "74c8779d504853efff64016ae322b2c1887b6984bb95546bda1a5b2d83cd3dcb",
+        "role": "actual explicit188 failure encoding",
+        "source_commit": "candidate-content-bound"
+      },
+      {
+        "source": "server-business/Online/BusinessServer.MobileCombatCast.cs",
+        "source_sha256": "445abfb7205ce9f005f4c1ea3fc190e86bfcc6c0acd8b3209432051a3ea64eea",
+        "start_char": 11591,
+        "end_char": 13438,
+        "excerpt_sha256": "dbcfc5a1f17739fbb18dc1f7e56cf8424ed70752ed572a3b7182578fb5926254",
+        "role": "whole actual filtered error-routing body; authority sentinel throws, Store/peer/recovery/publication are explicit outcome observers",
+        "source_commit": "candidate-content-bound"
+      }
+    ]
+  },
+  "baseline_verification_boundary": "Archived generated sources are hash-bound; use an independent checkout of baseline_commit with --baseline-root to recheck whole historical source bytes. No current-source claim for old baseline."
+}

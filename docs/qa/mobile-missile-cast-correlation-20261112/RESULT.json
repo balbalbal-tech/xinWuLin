@@ -1,0 +1,215 @@
+{
+  "date": "2026-11-12",
+  "baseline_source_commit": "c23a8294dc7028b1f405845da0a8fc6a7112b2d6",
+  "publication_base_checked": "db8f83edb0e70ebb728333b8613d993e314176f6",
+  "production_files_changed": 3,
+  "narrow": {
+    "status": "PASSED",
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "baseline_expected_old_defects_reproduced": 8,
+    "fixed_local_method_excerpt_checks": 35,
+    "seconds": 5.635,
+    "peak_sampled_RSS_including_supervisor": 164065280,
+    "log_bytes": 3663,
+    "identities_unchanged": true,
+    "independent_outer_status": "COMBAT_CORRELATION_OUTER_ACCEPTED",
+    "raw_receipt_sha256": "7328260f5d8ae335e174e0f1c018aab235f3985b13d27c0d9b749e2ccad188db",
+    "raw_outer_result_sha256": "923237f2e7a0d187303aab042f250e2bef0855b424877cb2dc556c5c31ec850a",
+    "variants": [
+      {
+        "variant": "baseline",
+        "assembly_name": "MobileMissileCastCorrelation.baseline.Checks",
+        "entry_sha256": "9617bc2bfb280fd7768867a7d7b6435065ef26d90ea536cd2cd635a0c1a3cd43",
+        "entry_mvid": "d05a2590-2ccd-4d55-a4c7-fecfa8f197cc",
+        "source_documents": 9,
+        "embedded_sources": 9,
+        "actual_managed_modules": 23,
+        "actual_production_modules": [
+          "Jianxia2.Shared",
+          "MobileWorldProtocol"
+        ]
+      },
+      {
+        "variant": "fixed",
+        "assembly_name": "MobileMissileCastCorrelation.fixed.Checks",
+        "entry_sha256": "ade79fcdd7ff8cdac62cbec7fbe0cd67bb381e938e85f77c43d2da38c93f74a5",
+        "entry_mvid": "599659b6-ca15-4a78-bcd8-2cb0b13edcee",
+        "source_documents": 9,
+        "embedded_sources": 9,
+        "actual_managed_modules": 23,
+        "actual_production_modules": [
+          "Jianxia2.Shared",
+          "MobileWorldProtocol"
+        ]
+      }
+    ],
+    "cleanup": {
+      "three_actual_empty_scans": true,
+      "original_pid_start_survivors": 0,
+      "independent_flock_reacquired": true,
+      "independent_flock_released": true
+    },
+    "scope": "Complete real client Reply partial plus exact receiver/retirement/error-routing excerpts and explicit doubles. Not full facade,195/176 owner admission, real authority, full scope disconnect or socket execution."
+  },
+  "host_compile_only": {
+    "status": "PASSED",
+    "exit_codes": [
+      0,
+      0
+    ],
+    "projects": 86,
+    "source_documents": 2006,
+    "embedded_sources": 2006,
+    "seconds": 170.359,
+    "peak_sampled_RSS_including_supervisor": 1722236928,
+    "log_bytes": 42668,
+    "identities_unchanged": true,
+    "independent_outer_status": "COMBAT_HOST_COMPILE_OUTER_ACCEPTED",
+    "raw_receipt_sha256": "a9e24ea7d73785eff927d413e84650c7f10cdbec81dd1449053eef2be51549d4",
+    "raw_outer_result_sha256": "7e4c1af683bc5bca8b43633ce31affb4d8a81d23992debd3ede51e0244d41048",
+    "actual_helper_signature": {
+      "method": "Jianxia2.BusinessHost.BusinessServer.AcceptMobileWenshuCast",
+      "methoddef_token": "0x6000ac3",
+      "instance_signature": true,
+      "parameter_count": 8,
+      "void_return": true,
+      "signature_hex": "200801129a781284511286640e118455118455081002",
+      "parameters": [
+        {
+          "sequence": 1,
+          "name": "peer"
+        },
+        {
+          "sequence": 2,
+          "name": "request"
+        },
+        {
+          "sequence": 3,
+          "name": "aim"
+        },
+        {
+          "sequence": 4,
+          "name": "operation"
+        },
+        {
+          "sequence": 5,
+          "name": "position"
+        },
+        {
+          "sequence": 6,
+          "name": "direction"
+        },
+        {
+          "sequence": 7,
+          "name": "rootSkill"
+        },
+        {
+          "sequence": 8,
+          "name": "rootCommitted"
+        }
+      ],
+      "last_type_byref_bool": true
+    },
+    "binlog_sha256": "d3496f87e9d798c1092c58b66726a379009bc7ca8691ff55a2109ca8ba6b05bb",
+    "binlog_bytes": 3841977,
+    "binlog_published": false,
+    "business_runtime_checks": 0,
+    "cleanup": {
+      "three_actual_empty_scans": true,
+      "original_pid_start_survivors": 0,
+      "independent_flock_reacquired": true,
+      "independent_flock_released": true
+    },
+    "scope": "Two actual offline restore/build commands over complete frozen c23 Host graph plus exactly two source overlays. PE/PDB/resource/byref metadata, not Host or Store method execution."
+  },
+  "logs": [
+    {
+      "stage": "baseline-compile",
+      "scope": "narrow",
+      "exit_code": 0,
+      "seconds": 0.893,
+      "published_log": "narrow-baseline-compile.log",
+      "captured_bytes": 0,
+      "captured_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_bytes": 0,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path_tokens_replaced": false,
+      "stdout_complete": true
+    },
+    {
+      "stage": "baseline-run",
+      "scope": "narrow",
+      "exit_code": 0,
+      "seconds": 0.322,
+      "published_log": "narrow-baseline-run.log",
+      "captured_bytes": 679,
+      "captured_sha256": "a99a636283e9b65e946864e662ae4fdfe232b9ab504e6693f671c7dbc0f923cd",
+      "published_bytes": 679,
+      "published_sha256": "a99a636283e9b65e946864e662ae4fdfe232b9ab504e6693f671c7dbc0f923cd",
+      "path_tokens_replaced": false,
+      "stdout_complete": true
+    },
+    {
+      "stage": "fixed-compile",
+      "scope": "narrow",
+      "exit_code": 0,
+      "seconds": 0.81,
+      "published_log": "narrow-fixed-compile.log",
+      "captured_bytes": 0,
+      "captured_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_bytes": 0,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path_tokens_replaced": false,
+      "stdout_complete": true
+    },
+    {
+      "stage": "fixed-run",
+      "scope": "narrow",
+      "exit_code": 0,
+      "seconds": 0.306,
+      "published_log": "narrow-fixed-run.log",
+      "captured_bytes": 2984,
+      "captured_sha256": "21f457906b94c3c8bbd93f6e86cf415110bfd0124be1db29c6a0ca4be58bbd07",
+      "published_bytes": 2984,
+      "published_sha256": "21f457906b94c3c8bbd93f6e86cf415110bfd0124be1db29c6a0ca4be58bbd07",
+      "path_tokens_replaced": false,
+      "stdout_complete": true
+    },
+    {
+      "stage": "host-restore",
+      "scope": "host",
+      "exit_code": 0,
+      "seconds": 4.8,
+      "published_log": "host-restore.log",
+      "captured_bytes": 19799,
+      "captured_sha256": "e448b5e31656889c0e232345300434f553555e5253ce15554275c0d04db7d483",
+      "published_bytes": 8619,
+      "published_sha256": "77e065fc4af58ee8a64c7eb44e535961bfb8dc7ac21f6f86fedd8d27cefa455b",
+      "path_tokens_replaced": true,
+      "stdout_complete": true
+    },
+    {
+      "stage": "host-build",
+      "scope": "host",
+      "exit_code": 0,
+      "seconds": 161.326,
+      "published_log": "host-build.log",
+      "captured_bytes": 22869,
+      "captured_sha256": "eb116f2a634613cba15b09f88f604af5771aa024cddcefed340be68e8fdd4cc6",
+      "published_bytes": 11689,
+      "published_sha256": "e8f0d48520f4c6020c078527d3ea9967942752c9dbde327b9aa3cd8531b728fa",
+      "path_tokens_replaced": true,
+      "stdout_complete": true
+    }
+  ],
+  "log_portability": "Host log absolute work/SDK/run prefixes replaced by explicit angle-bracket tokens. Captured and published byte hashes are separate; original logs and binlog remain preserved. Narrow run logs are byte-identical.",
+  "no_binary_artifacts_in_package": true,
+  "no_Host_Store_Capture_authentication_TCP_Lua_native_execution": true,
+  "no_latest_post_r4_full_client_rebuild_claim": true,
+  "hard_cgroup": "unknown; runtime bounds were sampled guards, not a hard cgroup limit"
+}

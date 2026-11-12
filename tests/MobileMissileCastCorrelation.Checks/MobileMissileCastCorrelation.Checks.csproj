@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework><OutputType>Exe</OutputType>
+    <ImplicitUsings>disable</ImplicitUsings><Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <Variant Condition="'$(Variant)' == ''">fixed</Variant>
+    <AssemblyName>MobileMissileCastCorrelation.$(Variant).Checks</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs;Fixture.cs;ServerFixture.cs;GlobalUsings.cs;LoadedIdentity.cs" />
+    <Compile Include="generated/$(Variant)/*.cs" />
+    <ProjectReference Include="../../shared/Jianxia2.Shared.csproj" />
+    <ProjectReference Include="../../shared/MobileWorldProtocol/MobileWorldProtocol.csproj" />
+  </ItemGroup>
+</Project>

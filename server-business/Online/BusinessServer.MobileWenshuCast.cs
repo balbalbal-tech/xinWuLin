@@ -17,7 +17,7 @@ public sealed partial class BusinessServer
         proof.World.LocateNativePoint(proof.OriginNativeX,proof.OriginNativeY)!.RegionArrayIndex,
         proof.OriginNativeX,proof.OriginNativeY);
     private void AcceptMobileWenshuCast(Peer peer,MobileSpellCastRequest request,MobileOrdinaryMapEntry aim,
-        string operation,Vector3f position,Vector3f direction,int rootSkill)
+        string operation,Vector3f position,Vector3f direction,int rootSkill,ref bool rootCommitted)
     {
         if(!MobileMissileCapability(peer,rootSkill))throw new InvalidOperationException("mobile_wenshu_disabled");
         var scope=peer.MobileWorld!;var lease=scope.PlayerConnection!;uint id=scope.Character;
@@ -34,6 +34,9 @@ public sealed partial class BusinessServer
             ValidateMobileWenshuWorld(peer,proof);
             if(chain is not null)ValidateMobileDaxumiWindow(peer,chain);
         });
+        // Publish the commit fact before any later window/publication work can
+        // fail. The outer catch must never label this accepted SN as rejected.
+        rootCommitted=true;
         // Consume only after a successful durable wholecommit. Rejections leave
         // the bounded window intact; later cancellation never refunds it.
         if(chain is not null)_mobileDaxumiWindows.Remove(peer.Id);
