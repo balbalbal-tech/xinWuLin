@@ -1,0 +1,42 @@
+{
+  "base_commit": "048c2bd4b2a208c2d3bcde71c71cc93e6b9fd5db",
+  "production_changes": 0,
+  "compile": {
+    "exit": 0,
+    "diagnostic_bytes": 0,
+    "original_sources": 16,
+    "generated_sources": 41,
+    "embedded_documents": 57,
+    "script_paths": {
+      "Bootstrap": "res://Bootstrap.cs",
+      "Probe": "res://Probe.cs",
+      "Jianxia2.Client.UI.SourcePrefabView": "res://client/UI/SourcePrefabView.cs",
+      "Jianxia2.Client.UI.NewDefault1267View": "res://client/UI/NewDefault1267View.cs"
+    },
+    "receipt_sha256": "c4399e74c6bcd5ceb20f8a6d0ea16b038e26d1b53239139fe33399ad029633b0"
+  },
+  "native": {
+    "exit": 0,
+    "check_sequences": 2,
+    "Need_assertions": 44,
+    "extra_exact_codec_rejections": 4,
+    "loaded_modules": 5,
+    "total_seconds": 5.5020979159999115,
+    "peak_single_rss": 228454400,
+    "peak_group_rss": 265183232,
+    "allocated_including_external_reserve": 22503424,
+    "receipt_sha256": "86ce9af5f53c78e58d838c9e34692e2c9e03a23ef9d2030939ae96a1c6f0ab10",
+    "outer_sha256": "00b5320f226c77b3d226b2bd9b36b700409b49604dfb0dbf7e86d4228a7d9b25",
+    "dual_log_sha256": "79706494fcd494f17be0585f7ab6e2f0f5a96f28a6087e4b09ac02d36746104a",
+    "log_bytes": 222
+  },
+  "cleanup": {
+    "post3_empty": true,
+    "direct_reaped": true,
+    "survivors": [],
+    "lock_released": true,
+    "independent_lock_reacquired": true,
+    "cleanup_sha256": "dd34af40df66b7f6b1cd3a49e723412ba93b9a52fafe530c5b45edf81a313816"
+  },
+  "portable_recipe_executed": false
+}

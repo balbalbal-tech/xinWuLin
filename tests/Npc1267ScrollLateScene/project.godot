@@ -1,0 +1,13 @@
+; Isolated successor UI fixture, no autoload/editor/import/build.
+config_version=5
+[application]
+config/name="Npc1267ReadingScene"
+run/main_scene="res://Bootstrap.tscn"
+[display]
+window/size/viewport_width=960
+window/size/viewport_height=540
+[dotnet]
+project/assembly_name="Npc1267ReadingScene"
+[rendering]
+renderer/rendering_method="dummy"
+renderer/rendering_method.mobile="dummy"
