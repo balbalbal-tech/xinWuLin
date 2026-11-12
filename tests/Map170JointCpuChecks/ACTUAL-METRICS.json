@@ -1,0 +1,41 @@
+{
+  "status": "MAP170_CPU_ACCEPTED",
+  "elapsed_seconds": 7.798002514000473,
+  "peak_single_rss": 134762496,
+  "peak_group_rss": 183320576,
+  "output_allocated_bytes": 3801088,
+  "final_scans": [
+    [],
+    []
+  ],
+  "direct_reaped": true,
+  "lock_released": true,
+  "lock_closed": true,
+  "compile_exit": 0,
+  "cpu_exit": 0,
+  "guard_exit": 0,
+  "outer_exit": 0,
+  "final_external_bytes": 12288,
+  "actual_files": {
+    "ACTUAL-COMPILE.log": {
+      "bytes": 129,
+      "sha256": "639a1057553b3150953e279df02edd43540a82579258eb5b22909aac2a0df95f"
+    },
+    "ACTUAL-RUN.log": {
+      "bytes": 469,
+      "sha256": "d89d035eedef87a4dead25cf40df7e16dfb3b465278e5ec4baac8504aa1c4010"
+    },
+    "ACTUAL-REPORT.json": {
+      "bytes": 3071,
+      "sha256": "28167d21af8a87b47b439333d6ca166a010284c37be90b7082ce186af2bc3a21"
+    }
+  },
+  "assembly": {
+    "bytes": 32768,
+    "sha256": "d92a536689fff323be7255a227e7b0336ec411a839b29cd21d839de853457283"
+  },
+  "pdb": {
+    "bytes": 15656,
+    "sha256": "80a118c64fb1b7136683a13ada4fbac0b5f110eab67178a77591d15bb50bd6df"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "scope": "MAP170_CPU_FOUR_CORE_ENTRY9_ONLY",
+  "checks": [
+    "explicit_170_selection",
+    "explicit_pair_option_set_not_catalog_admission",
+    "native_only_rejects",
+    "missing_bundle_rejects",
+    "semantic_identity_self_consistency_not_server_negotiation",
+    "wrong_expected_identity",
+    "four_core_actual_bundle112",
+    "registered_candidate_not_runtime_authority",
+    "wrong_registered_map",
+    "entry_real_ground9",
+    "empty_real_ground_rejects",
+    "wrong_ground_policy_rejects"
+  ],
+  "negatives": [
+    {
+      "name": "native_only_rejects",
+      "error": "configured_world_navigation_NEW170_pending_root_render_and_server_client_engine_acceptance"
+    },
+    {
+      "name": "missing_bundle_rejects",
+      "error": "configured_world_navigation_NEW170_pending_root_render_and_server_client_engine_acceptance"
+    },
+    {
+      "name": "wrong_expected_identity",
+      "error": "configured_world_navigation_identity_changed"
+    },
+    {
+      "name": "wrong_registered_map",
+      "error": "NEW-road:registered_map_identity"
+    },
+    {
+      "name": "empty_real_ground_rejects",
+      "error": "NEW_source_road_entry_real_ground_coverage"
+    },
+    {
+      "name": "wrong_ground_policy_rejects",
+      "error": "ground_source_query_policy"
+    }
+  ],
+  "samples": [
+    {
+      "x": 30.81443920597059,
+      "z": 15.549697909108614,
+      "inputY": 0,
+      "groundY": 0
+    },
+    {
+      "x": 30.86443920597059,
+      "z": 15.549697909108614,
+      "inputY": 0,
+      "groundY": 0
+    },
+    {
+      "x": 30.76443920597059,
+      "z": 15.549697909108614,
+      "inputY": 0,
+      "groundY": 0
+    },
+    {
+      "x": 30.81443920597059,
+      "z": 15.599697909108615,
+      "inputY": 0,
+      "groundY": 0
+    },
+    {
+      "x": 30.81443920597059,
+      "z": 15.499697909108614,
+      "inputY": 0,
+      "groundY": 0
+    },
+    {
+      "x": 30.86443920597059,
+      "z": 15.599697909108615,
+      "inputY": 0,
+      "groundY": 0
+    },
+    {
+      "x": 30.86443920597059,
+      "z": 15.499697909108614,
+      "inputY": 0,
+      "groundY": 0
+    },
+    {
+      "x": 30.76443920597059,
+      "z": 15.599697909108615,
+      "inputY": 0,
+      "groundY": 0
+    },
+    {
+      "x": 30.76443920597059,
+      "z": 15.499697909108614,
+      "inputY": 0,
+      "groundY": 0
+    }
+  ],
+  "audit": {
+    "MapSha256": "9527e5d7b0c83685165a9f7515312d1a037def0ed2413f0dd0d5f3fcbd07cc72",
+    "NavigationSha256": "0c071e687c821ecfa1f5393ae0e43490e0e97ff26a0e8ba3afbdc1baf3004383",
+    "GroundSha256": "373364db30ecbf6f5febe03bb389899c8865eab15b9c2394297e95b32601032c",
+    "RenderingSha256": "33e7e65aadc21ccaf0f769b40d554b960e39db20a54233b68189919659caf3d3",
+    "TextureCount": 112,
+    "ClientMapId": 170,
+    "RuntimeAdmitted": false,
+    "AdmissionCode": "NEW170_pending_root_render_and_server_client_engine_acceptance"
+  },
+  "ShapeCount": 1,
+  "SurfaceCount": 319,
+  "navigationIdentity": "85fedd44f9f8fd4cd39395c8027c8a6d11a86559b900593834f593d9b12d752f",
+  "serverNegotiationTested": false,
+  "catalogCompiled": false,
+  "mapLoaded": false
+}

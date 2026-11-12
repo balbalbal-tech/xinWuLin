@@ -1,0 +1,709 @@
+{
+  "source_commit": "b381f589434f18bb232cb2ffc417201ddb4b2f07",
+  "cores": [
+    {
+      "repo_path": "client/assets/maps/10170_dongfanghuazhu/map.json",
+      "bytes": 7150889,
+      "sha256": "9527e5d7b0c83685165a9f7515312d1a037def0ed2413f0dd0d5f3fcbd07cc72",
+      "git_blob": "9eab99017cc61517f0f927ef19c4e369ac2ecf7f"
+    },
+    {
+      "repo_path": "client/assets/maps/10170_dongfanghuazhu/ground.json.gz",
+      "bytes": 7758,
+      "sha256": "373364db30ecbf6f5febe03bb389899c8865eab15b9c2394297e95b32601032c",
+      "git_blob": "076dd3f302aabe3abf2674559b7c4522d194ef17"
+    },
+    {
+      "repo_path": "client/assets/maps/10170_dongfanghuazhu/rendering.json.gz",
+      "bytes": 307352,
+      "sha256": "33e7e65aadc21ccaf0f769b40d554b960e39db20a54233b68189919659caf3d3",
+      "git_blob": "80cf1d99668ca920aaee5e857c08396102ad2001"
+    },
+    {
+      "repo_path": "client/assets/maps/10170_dongfanghuazhu/NEW-navigation170.json",
+      "bytes": 20889,
+      "sha256": "0c071e687c821ecfa1f5393ae0e43490e0e97ff26a0e8ba3afbdc1baf3004383",
+      "git_blob": "64fbe04d902594862da2cfd3dbd597ea4a8b0c7d"
+    }
+  ],
+  "textures": [
+    {
+      "repo_path": "client/assets/maps/textures/04ebae40e37dc4543ba3b97c3b812eee.png",
+      "bytes": 5660,
+      "sha256": "257fe325c6ce8a6b69e9fa6cd53a0b5a0e6c15c4c9b77495786e00469a627769",
+      "git_blob": "ba28d1074281cd7582af1ee3b80837d3db0f5a01"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/078a57cf01f7c61429a5b24ecd458fee.png",
+      "bytes": 1874,
+      "sha256": "9577973b0f16e296fc7c67f8c0c9d7112009c42d9fdd8ec61dba16c7c4c85aa0",
+      "git_blob": "633e5f6b19855a970439afbaacb6bd07cd9c0126"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/0a63cd196a8073547a03e555b1567fe5.png",
+      "bytes": 68902,
+      "sha256": "db4b749f5292ee00fe1c8b324cf876afe9c249043db56b8df43929d2a1099469",
+      "git_blob": "3adf774da56dc4f985b77c6849c6767c24c3b958"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/0b55f035a38f14a4b9f7713d0a4030cf.png",
+      "bytes": 926,
+      "sha256": "297e2afb82e34907ee73c17aeb7ef8f651848c716b1018f2b498d6f79e0810eb",
+      "git_blob": "abe68e5b856272faed4aef99b99329b62c815448"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/0cd2e830857d7ae469ec78608fdd942a.png",
+      "bytes": 14559,
+      "sha256": "e7358393508c3fbf6a91ed90b91f4de3a4e1694d48cc3a573392fda011d516ac",
+      "git_blob": "e9a5cbfb5691ae43674eb0d01529e38299175613"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/101274e3dec535f4fa473ae3cb75a0ce.png",
+      "bytes": 2155,
+      "sha256": "fb19a383da135b155c3e39e59169d735a4b633b010a7aec2a930c494f40503e8",
+      "git_blob": "d2ce0d8681a824fe23baa35194514cdd3da9f601"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/e0108a5b656284247ab869a66619aa03.png",
+      "bytes": 2155,
+      "sha256": "fb19a383da135b155c3e39e59169d735a4b633b010a7aec2a930c494f40503e8",
+      "git_blob": "d2ce0d8681a824fe23baa35194514cdd3da9f601"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/11d7a3cc36e04674f83b776f903722e4.png",
+      "bytes": 15233,
+      "sha256": "258af2e97acca54ac54d2585475d177ae7b6782668d66d70bc69e87b103fe0a5",
+      "git_blob": "eb568348e6f36def5dd5787f59298f54f420dbae"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/14ae98ad85589b14684c973793a325d2.png",
+      "bytes": 2541,
+      "sha256": "37018bef47930d16767bc6db620da0afd049f120e58dbfcc5b41b533d5ceaa94",
+      "git_blob": "3396435b080612de58ef73fd930746ac0dc76e59"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/14b8e06d1d38e42498594f47de5fd4a7.png",
+      "bytes": 3292,
+      "sha256": "ae6170828102eabf1ff376c0206db99f09017b833c24904bbbc7e9b1c0fc6857",
+      "git_blob": "54ef1c2d3be459980e56c9e1ed8543314035ce4b"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/151fa6e82e565224781a7bb760b83b2b.png",
+      "bytes": 48472,
+      "sha256": "efdd89bea28bd4b642638613008091d16d2aaef5c479009b70dc3452bd38c4b4",
+      "git_blob": "4bd331fb341369c70df66acff7dea7c0b2609191"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/19f2388b3c97fbd4a8141676120e1abb.png",
+      "bytes": 16916,
+      "sha256": "164ed4e672c61629b5700c33ee861c21178ebdf20cbb485aea3bcabfeb2fd819",
+      "git_blob": "54cc7863ddf5c4b08983a38d1790fe8687a40fcc"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/1a38f2f9a7bd413419e24a27837d3041.png",
+      "bytes": 4967,
+      "sha256": "9c48b03fae2c81fef2d14194e0b7428541b809e182666f226025eb70a33d0225",
+      "git_blob": "8c4e285f6e2c40588e9df6b2df12c45bfa01366b"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/1afdb5ca268bd064aa527922b271f8d5.png",
+      "bytes": 2329,
+      "sha256": "a21f0b22763ef6c8ae76bd2f695bf8eaeed1ab8a992665022ad1d7cc6776b759",
+      "git_blob": "bf90ceaa095f85038c2de60201de13b537d7ef9b"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/1ce79cf385e89de48a57836f779791eb.png",
+      "bytes": 1386,
+      "sha256": "964304f926aa1150e58f600170c76f3bc9e32b6e4bd9c25b0db0856ea3e991cb",
+      "git_blob": "7acc2a507053442fe30282e9055332dbbf835e9d"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/20eb02b443c56dc49a5d5398e50d85c5.png",
+      "bytes": 39418,
+      "sha256": "2fc89ae263b34279eb27db0c27892f20a0d7dd47284246b54c81dfaa31ecde57",
+      "git_blob": "595e262691d720acfe4720fff7ec6fbcd72b062e"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/20f8dc8935748614a9768bef1d2c3dd7.png",
+      "bytes": 6586,
+      "sha256": "5c181601a939020fc556f7bfb42586468b5d618b9a916362322f66a806369af8",
+      "git_blob": "951e0bc8700ba54a2e8de8baf927446c32ff695a"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/2270df00b4aecf743bcc0304c688afbe.png",
+      "bytes": 1934,
+      "sha256": "a7e9e38ebf2263611df77581683687ae570183ffbe8f228dbaa62081558e2967",
+      "git_blob": "caa407c87034c70dfab34b55ffc76c654b0a94e6"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/2288bcfebbd0c874aa8f71c04a5d9fa6.png",
+      "bytes": 4390,
+      "sha256": "8cda7196b8aeb86904de55062e5d8add82e44472ac7b549888b2946e8d9eace6",
+      "git_blob": "10344a5131f41ec09e0f1bf9e444e2dfc77f1302"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/248e8e1482a68e842887ff7c38f82383.png",
+      "bytes": 1467,
+      "sha256": "97854a385bd691af0b1e9db2e00902c0660e5e54b02d5171c40f972955d255eb",
+      "git_blob": "41f37c97ce16e69f7bc3964ae2fb510fcb712387"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/2558261bd7596c944b0cb47a09a087ce.png",
+      "bytes": 5966,
+      "sha256": "6527b1efcce43fb03c0d8551124b8b4ec74ebd6de5f4a032d89d1db9c3cc2422",
+      "git_blob": "29c8bbde473122a77edfe15590b7610abbeb257d"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/2954e5156c05fa342b2f19d9698a4b61.png",
+      "bytes": 37825,
+      "sha256": "8b6414effd26735601ee12d5d9363e11671a9e27e47eb876a2df4d41b3911c40",
+      "git_blob": "44d993a6a2729f9689218ed5d323ed3200aa2799"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/29c93acf2daeda7488bf844036f489b8.png",
+      "bytes": 843,
+      "sha256": "d80d6f1ee80607b0715579f02c0d1a129a2c709ac5c01bd1cc2538ef03ea08e3",
+      "git_blob": "da8a9153f19337e284d5e6a7e47aa1ec0c3f591b"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/2c156d4971d3b5343981b39c4807ded3.png",
+      "bytes": 39226,
+      "sha256": "b55f67196e0def937d9a69be87468de3fa1de72c719000b1691143a24affbd82",
+      "git_blob": "bff8b98ae392fd943672093de28a4d4d249ecb94"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/2e005d2f9355801418fcb81e3501e415.png",
+      "bytes": 11664,
+      "sha256": "f1973073a7a8702e504e701c5fd6ccd4fa44b19ddd9cd396abad1a62cd9905f9",
+      "git_blob": "4d19bf8ff1b94ea88907e16ab9cd9ae57928e0a3"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/2f8f9605daa066e4798eb5866f5e6f35.png",
+      "bytes": 3823,
+      "sha256": "f1c802323d6902c29635861a6e83c0dc01256a39827f77797db3f6bce3c09e20",
+      "git_blob": "573d2a37d310e2d8646ce1be496edb7c57bd483e"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/318b086b31ca7124984db6b2768324f7.png",
+      "bytes": 9272,
+      "sha256": "9e8602347399602defe24a6a5c957021d2f6d755b4aa943e20b13bff121c1e3e",
+      "git_blob": "9a2784cb015321680dbc3efb5b626d572304fb50"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/34bb14990cc3af54c8c1a8a55626f838.png",
+      "bytes": 46551,
+      "sha256": "73e152c4fe642ee9be9d1e9cf8b1db3aca2beaca9336eafbeca5ed6471d6c6cd",
+      "git_blob": "c7270b591eb29d26b7d5c4fc89c0f0946610a0e2"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/3639d8ce4ec40e8408d95193088c56b9.png",
+      "bytes": 3149,
+      "sha256": "77f86ee1beebd862b24627adc6e743ef5a810242a48a9389f089940eee5b5cb9",
+      "git_blob": "e21910761435a76eb8353c6fbb9ad056cfd79fff"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/3926d0d665356044da1cf3c47d25045c.png",
+      "bytes": 3642,
+      "sha256": "0139350bff3f2f60a3daaac330f53a1df1fd8503ad9253572ab9edef0105dd66",
+      "git_blob": "2fb1bd5dcdabb1ece1aab6a14080473837f95d0c"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/395168820700f024090f4708b371a8b8.png",
+      "bytes": 49488,
+      "sha256": "7c436629be2276c60fa9ed884df4c9b31b3b1bfdd86958029a2092321f2e8fd0",
+      "git_blob": "7d9a55783cab2c891da2275a86779913e5a788fb"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/3a229d395ade3ee4b87f0d6c74cd551c.png",
+      "bytes": 11508,
+      "sha256": "a4a532f6d9cfdb774209353cfe337a4be94bda2d363b24e063cd7ab95a4442f7",
+      "git_blob": "531cdac82279394fe91f7a97f126577644ae783a"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/41af318bac1349a4a949b67c052e7e57.png",
+      "bytes": 99428,
+      "sha256": "5d3b5c0d6b50ad424164c2f764e8b639752dfe8c3aabde9d843ddd7b9a0687a3",
+      "git_blob": "d49b7fbb6af7bd9b9a70099a41faab5222da61e9"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/42b00dcd0bc6f39489b5e7566b50890e.png",
+      "bytes": 2542,
+      "sha256": "8240bbec3061661437935571979a326b05fed74d16b9239a3a9f3fceb0b6067e",
+      "git_blob": "18af5783457a8b9de710ee1b18e21e1aa6ed15ba"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/42b8f3cf11247ad428fa9cde2e71ebcd.png",
+      "bytes": 1967,
+      "sha256": "4011bb803bcbbb1705b2a5f8deb95a82c9b6a41db07676315d5bd313b51bebf4",
+      "git_blob": "183419cdbb3c9a12b473f50f3a52246f1d80b50a"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/42db348699cd71a4894119ea36697f9e.png",
+      "bytes": 2771,
+      "sha256": "18ae8fb8203165b9fb968d33a27956b1e5fb0f3664a8bb50f134ee84b9749be3",
+      "git_blob": "1c3ceaf665f952aa3dbb0ea2e3ca2b3e0f60828e"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/44f9c7ada5338c04287d6aed2ce56629.png",
+      "bytes": 2644,
+      "sha256": "2fd495d1d3804e88892726df00ae4dfa1b877707c359e73ba43190cae9e67ecf",
+      "git_blob": "4b18d2dce5419343f988c5948399a8cb4f326b97"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/45f1354e2d82612448fd49f786a7d217.png",
+      "bytes": 2341,
+      "sha256": "d55ef103ef5e2be346ee12a2efa4282d9b7a4e5c5037900e5a5719866b8ef640",
+      "git_blob": "02372a3b09465043815a78057be9745ef4e882bd"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/49786a32a18f61b4c9d7e0b2c8258930.png",
+      "bytes": 78680,
+      "sha256": "9c85dfa87da367495f9199e6ab78f55f8ab1cebc1eecab61db8372f7a0e32fcb",
+      "git_blob": "96d3e84eb593a3dca64fac8e7049f827a622131a"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/4cb50304e419a3a408a87a1a4e7dea89.png",
+      "bytes": 3822,
+      "sha256": "22f9d20e118074048a1e16ee996912197eb413c46ae040d54b3bca3d42b8bcb8",
+      "git_blob": "fe7d81e3442281a09f2edca9080f19d1c7641c2c"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/4e853ea78bc79e74d82f66fae1af779d.png",
+      "bytes": 144047,
+      "sha256": "d4ac92eefc16d8f75300ff4ac064e4721e28be3c81dfd8dcab74134bcb9da8f3",
+      "git_blob": "01ca2e1de49dfc1113fc05e0faac57f81cecb423"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/50923549623b578449e9a11e1cd652c7.png",
+      "bytes": 2429,
+      "sha256": "df7560cddf8683fe05f0ca56db438e7952574959b2fc1c7381da24c3c1e70fe9",
+      "git_blob": "34aeb61c3e90c444398c3e4ddf45ac493eb88089"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/54fed11375a75a44fb6740a148d242ee.png",
+      "bytes": 3079,
+      "sha256": "5f9827e392f0d0ae042b6dc775e692e71d875114a36b6c6fd509e464bcbdf87e",
+      "git_blob": "c18a3abc49f0b26cb6e671dfc7104ee1cd101937"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/59af5e964d11b0d49b752e59a2c4cfc3.png",
+      "bytes": 2616,
+      "sha256": "20682cc462b931fc979dbb76fc66b4d4d681f4067641a8bc05b96d4b24774a52",
+      "git_blob": "0b5827e0e5c27d86afa60c35a89c9fb1103fb888"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/5b2e777b7e9cef243a6476d7529c2c6b.png",
+      "bytes": 1571,
+      "sha256": "4fdfd0558aca5b5587fa6e131b71cfc2ab726f2b8a49bfa352ce5aab0847adaf",
+      "git_blob": "f691ef3ebd66c2988389503aa9b33f661ccdce8f"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/5de4245170a462a4fbacf27065f4c1e5.png",
+      "bytes": 2539,
+      "sha256": "dda903a6edfc6a05b8fea0e848f1cd0b6005867d011a21e048056cc7ac96e906",
+      "git_blob": "2acd925f7809154177b6bb4fa120e1df9379c5c1"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/607ffd9d1e4619b42be052193eb2d3d3.png",
+      "bytes": 1909,
+      "sha256": "ad48e7a4f138e67b43d30373ec1f1b0daecfaa5c4ab14af58eb2153c13782fe4",
+      "git_blob": "c66414e5eee6faaaf0bcbaf43689b3da8131e48f"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/617e8bb2ea456b94d82afdebed513e8b.png",
+      "bytes": 7120,
+      "sha256": "0abc2cc914c26ea75c8bb291f48a29329e061ff17618ab0b31333016581b20e3",
+      "git_blob": "a598a95f5a2a99231efd333930543314f694ef47"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/619dbe9f2074c9548917c9cf0794cdda.png",
+      "bytes": 1671,
+      "sha256": "1b433387cf2c3d8adb12fa2c987eb9253698d17e75fd0f16e12478142ce65674",
+      "git_blob": "fce2beb73f6aa6ded9d3c72c4fceeb62e453c498"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/66dfc85aae7a57b46a19384577b0c1ce.png",
+      "bytes": 99001,
+      "sha256": "a773ac02d818cf958eacb13677d267af397cb77e860d3484d3d61bd3f755b5cb",
+      "git_blob": "62e3f832aa8b6ccdb942d5bc7aa6a0c8ffd7e055"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/670d1abbd9f318d40ac0c240a5d2fed5.png",
+      "bytes": 12133,
+      "sha256": "5fd5172dda394ac7690df6c0db36d0efd71e8d851c78a97d50192a1ab7b7843a",
+      "git_blob": "88f1c34a2a9ff5fcf898cfb4b10242456375ddfa"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/698d602b68ecb374ea97fd82bff44fa5.png",
+      "bytes": 12795,
+      "sha256": "cdfdf73c40046b075dc876e8ef82cb9254952639cce028495c1960dc3ee27bc6",
+      "git_blob": "8e4f00a9e7b0fdc435bd248b02e9f46b1f1328bd"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/69e87bff571857a47a31eb8d7b716d1c.png",
+      "bytes": 1763,
+      "sha256": "bd54162a99c67a09c17c1e797b446338fa63f128094f729aa0fcbb5e38174ca1",
+      "git_blob": "45e21073041f631794b6a5ad46ea02ab289cc439"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/6c3eaeeb87437b948a723dc1363a3c55.png",
+      "bytes": 7319,
+      "sha256": "5ca0b0a0b38af91471f39a3fe2eb76b1df9595dc1201a441fa5c8ebe69aaee34",
+      "git_blob": "64ce45d3d6eac7d30b5e0f85af3e971d81ce1d04"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/7051220a6c7445e44a087670b2a50180.png",
+      "bytes": 7032,
+      "sha256": "6e11e19e56a6450964eceb68b137b32251c6f840ac0042094b29163684c2efa0",
+      "git_blob": "404867a163b9d53447558ac8289d2eb6d5267944"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/74bc896d37503c946b86c12de1b56673.png",
+      "bytes": 2560,
+      "sha256": "41e98c2f20858ed942879ede0fed5a1af6a07692ea4c5bb0ea9c6da1efbfcd80",
+      "git_blob": "321d3e67a231bdb0ad937959ae0734e509bea3e0"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/76e16a1db14af3246b66525784580cd7.png",
+      "bytes": 6994,
+      "sha256": "7529e7ffdd7cc29532f75b79ff8390a2eb6daae2882d0eb60df2184f768408f7",
+      "git_blob": "294cf24690c81dba857cc3a65055707fea957fbb"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/784d347ed4cc0604784351dacb74d3c4.png",
+      "bytes": 6368,
+      "sha256": "26a40f11fb1bc667b4698b2ccc414667d7fc55b7e0608775f1a0b4787edbf936",
+      "git_blob": "7b5128a9d0ea5aad71c7ddef85bf5229df82eb4a"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/7961902fbc223114a8abf1c3173b654e.png",
+      "bytes": 7764,
+      "sha256": "83b5bbade938f7683a4f18d08e47bd926e7185ee1cbb9feb913eec7a2ddba56f",
+      "git_blob": "1d138d2527f25288c570adc0fb5d32ac10baa412"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/7b1355430f2dc2d4684a5a1a12eda76b.png",
+      "bytes": 11939,
+      "sha256": "2a6528b3ca35c897d18d779183d1e431dc79185512248cfef1e71960ed517759",
+      "git_blob": "b5495fb083885f3f7e45b24eda7806060f6c28a0"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/7b8de79613224c54d827f1cf02b6f99a.png",
+      "bytes": 45844,
+      "sha256": "eb186797cf5d469afa66b2e4d9793144f3a810f8d706437b3aedd5cdfb6f9d26",
+      "git_blob": "c5ca193eb00af934cc18eb2e652a967a93d34cc6"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/7e9ad2f86d75cd3469e812b4b34c1617.png",
+      "bytes": 7573,
+      "sha256": "f4e9af888158fcf7d332aa8e04a561f90683b67ac0dc2de3e9240a69517deb46",
+      "git_blob": "8d4cd356c1aa12e5695c0ece6431a46c92bbbf7c"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/7fddab17d91944a44a72de754f7dac42.png",
+      "bytes": 12023,
+      "sha256": "af709249204a5ab41067fb9728107d1f70f6c4e7245dd8a1b81af4c9172af42a",
+      "git_blob": "d00d9298ef77aa8d2fabec05bcbfed3b922de639"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/808c4d79a347f1645930774bb07ef656.png",
+      "bytes": 2986,
+      "sha256": "362a4d64db83102f189a2914351d26fce7e79415742803d5a386e489b3ccbd64",
+      "git_blob": "144ce30104c2282d66751c8f89957cf91ead8fe3"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/842fb58b8dfc5884583a6dbea566df4b.png",
+      "bytes": 6040,
+      "sha256": "1d046e81e911af8b9dbc80bbd549c11ef2348ad554fb268c565bff9a9e365dc2",
+      "git_blob": "48cb2b084d79d3286179b369edd149a43e1f2cc4"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/88ef94133bd1ec54ebea61187e9545b7.png",
+      "bytes": 79421,
+      "sha256": "a369c97ac6d60e2843d4cfa061fd5824e2024cdc1d58eb4cc57533e59ca71a62",
+      "git_blob": "2ae6b400fc03067e09d3504444ae04fba582816d"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/8ac07869ee4e58e418bf7b087c0aada7.png",
+      "bytes": 42322,
+      "sha256": "435a5f3398aacee2efc942295de713b21b228fb21b21caffb8adc6889016ef5a",
+      "git_blob": "c184de8b8b65118fbc53b73c2fca8920b9f37114"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/8b209aeb486893040b6c4f49af6321de.png",
+      "bytes": 4608,
+      "sha256": "22fd6d1bd74da14dd494fd19ac7d6f5f8a4d84b26ec0c48c0b2f0406db799600",
+      "git_blob": "4ef1ca7924b0d35f0710e61424eb00d6dd476a40"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/8d4387746e07f6b4f8bc086aacf587c8.png",
+      "bytes": 5595,
+      "sha256": "1eaaab22ceeb22a67f35a96efa34c749f9311558a1af0d16f25d6bb8016a9f4f",
+      "git_blob": "ad47dd0b9cab17767c30909518ccf1a731161d78"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/8d63690c371d83349a5d9258b473392b.png",
+      "bytes": 6473,
+      "sha256": "dd703fa243e97bf69d1faa433dc0a3d540d4b2b5e837945d7087ba012b77f02d",
+      "git_blob": "10e82aebd913b5410852e4d33a5a2f0c12d209c6"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/8ec6f8d1f123a0448a9de0af2eed9787.png",
+      "bytes": 1934,
+      "sha256": "755850516a3bf70b72ec85a200f07e9126a5aa2ce71c71a4184c1fbd1b4ba9bb",
+      "git_blob": "2c6353f99558bf962e0a738189c710ec758004f2"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/8f4c33a56afa07b43b8f3be880e0e489.png",
+      "bytes": 761,
+      "sha256": "be47b0410720cf880356970edf0a38601cf46c838b44b2c8e9f9cfbde13d5cc2",
+      "git_blob": "6652772a9b03b02cfda6e9d30313d0a685a6d4c5"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/8fa19230397000a438c1c7832ff063e3.png",
+      "bytes": 3939,
+      "sha256": "42d56450d0fe4538b5ff3f607021d60f31d9749e7f1983c5151dfb592ffb0a2c",
+      "git_blob": "aea3b73fb636ebe4d665fd5f56adfea7e6f4ba40"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/942b7294c36168f4ebb1098be1506b74.png",
+      "bytes": 3531,
+      "sha256": "ccd7f5c6343a9d9a235586c25e6e81d004f8dc7fb0cef854885b8c7d08d4ac36",
+      "git_blob": "cae4444ff1939e201b03a8fcf5ae295b009f1ab6"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/96dc46e15960af047bfd4bc15acd220a.png",
+      "bytes": 11970,
+      "sha256": "5aa7ad0008097acd91bd0a892e47c3c486b21b5c05ddbbf99ba1591622593d0e",
+      "git_blob": "7116abe7b0ee60983c32bd5bb17848c6bfa47574"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/9a5d3b8c090382149860ac874547ad7e.png",
+      "bytes": 11325,
+      "sha256": "e55a069508e04d522655ddbaaff9d3ae32984e1d6150c64833b6f450ca6c38b4",
+      "git_blob": "371ea32f00d00d71f37de61e6ccf4335daafb66b"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/9c74db5cda7026048a69806e18ea4543.png",
+      "bytes": 3120,
+      "sha256": "f3e478987f713c955894be016a2efbc68042f6f34a29618baf0b0ccb4dd1171d",
+      "git_blob": "9fc4605198eef6f850d2fe1be350977ac4b754e1"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/9dc9de89c1b9f2545a19281b5a9f25b2.png",
+      "bytes": 11510,
+      "sha256": "56ff052ae615c5d1a7e54e437ed9f98a5254d754aa9877c0ff7fc2178be578af",
+      "git_blob": "e41d36140fc0d2c1c7c35aeb7c4d8e1eea154a2d"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/9f1654d812763c34292d6794dcaadd9d.png",
+      "bytes": 3065,
+      "sha256": "a909a5481ae6a91680585ceeb507ac47aef7f3024428be0be99a634828316bd5",
+      "git_blob": "982477b7c7d169307d96b0c7aaeab77727d063e9"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/a864550f62603f847813ed56d666a4cb.png",
+      "bytes": 5338,
+      "sha256": "88655c2164fd2a713ec67f17ab8db3ec8eaebfbd66cec8612b162f3abe4c8129",
+      "git_blob": "bfbee58db427d333561cb27d7094b68c7a3c8d18"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/a94eea5ab411c234daa6f7895ff7b016.png",
+      "bytes": 9268,
+      "sha256": "fdfbf6a0030a96b05e42ff9fd24fa54ff5816b4c4e79a3654dff8efcd7f92037",
+      "git_blob": "8f32255741e6272b0cb9d053ac6882aad7a5fe5a"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/aa11fb7f3d6d9dc448eb84f4dcb97ac1.png",
+      "bytes": 3193,
+      "sha256": "da999c7ce9517f128c908aa26bcd2cbb3243b77d2bc2a1c249588fe234ecc46e",
+      "git_blob": "f58fd51b53c050908a47b7e889bafcbcb1edfe69"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/adf122a83dd9bdc4fa5cad7a1276edef.png",
+      "bytes": 47800,
+      "sha256": "c751b6b9552728811df1311ec53df41e7a93b4f4a870c8ab4607b9b66a509122",
+      "git_blob": "3afcdac35098815771d90ca7b1e2c2796e9d4d32"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/b0379ca3c3619974792382e67ba1e08f.png",
+      "bytes": 17150,
+      "sha256": "6092856a129c2175c58eec80e8766cf0e89bbebeeb17bc920d789283419bd627",
+      "git_blob": "9c2694d320b405a8075c929d9f0808b4a3e661a1"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/b1722af14b4be3e46979a20361b52ce5.png",
+      "bytes": 2605,
+      "sha256": "272d809ae1696031e681721420d1340e0b99db63609f068b278c7604d008657c",
+      "git_blob": "7764bd72c505223800c0bcc56a5488bd95b60bc0"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/b3282035abcc2c44e926ba44501209e8.png",
+      "bytes": 17454,
+      "sha256": "581c200cf418f63188a3e10dfe9aabff4fbd8663e4737ce9148a5f37c72a4d7f",
+      "git_blob": "e3155d4e34d537d81a632ab8f7f78470d9b6091b"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/b35f9cf59c8a1b64aa8c5881fae8995a.png",
+      "bytes": 5934,
+      "sha256": "4b81fee1749760df4625635c74ae58260d437914ffb47c2bddd5a55b9b556af5",
+      "git_blob": "5d3e396e5741a4a3c708d8866f10cfa25972742a"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/b5f4a70b29c87da4f98a482b5df65131.png",
+      "bytes": 19722,
+      "sha256": "1f01b9a715c4af26a13fbf0bbf38aecd829c6355871b7d1f74ef23eed4782361",
+      "git_blob": "ffb391cf67ed5e639ea4d6c1c3733271479b5d39"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/b743821f7518ac64f84d765b9f300941.png",
+      "bytes": 52069,
+      "sha256": "33640d629ab7e95eb103f13004166943f7d2c1b45d35f04c550b78e6c97792f1",
+      "git_blob": "fbdc670455beca8ac0cc13e474c6caf43a5b307f"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/c5037b2496ea41c4eb7d7aaea8332b4c.png",
+      "bytes": 3320,
+      "sha256": "1644c8f86b831b46b5c3ce4f10db7f2bf11ab3d737bef6618f5b18b115ff0c22",
+      "git_blob": "ab440ebe5ea5974e2e049a5e842a19d31a0d14b4"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/c50f61a6345699b4aa6ce525c883993b.png",
+      "bytes": 5959,
+      "sha256": "7881542181ee9581f229e4e28e8361e83c97e2f22c6ed1908f6017e499b8b278",
+      "git_blob": "2ceb1805dbe8d66460f9ec4bc102581ba0856258"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/c52898c8d0613a44b9189295a038c002.png",
+      "bytes": 1646,
+      "sha256": "32c4f9172a679b62e6c4796c05ab9613c74b705225b94cb5385d81f0f340f3e4",
+      "git_blob": "518e399c91bfc87185fae4092b33b997238ea9db"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/c6d16b4874687734f81b13aa874f519c.png",
+      "bytes": 2333,
+      "sha256": "8ee73056ff1ecf6d0e50e58df3c0e72020efe3c074707264de081c0b848f54ab",
+      "git_blob": "a9f40888c5e96e26c4f64084d4e4aa101c66389d"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/c9aff0012f53ac54fb31f6cccbff5a1d.png",
+      "bytes": 1521,
+      "sha256": "39d926957c1ddf483ba54dc8ade78d75339a968d419b9b9211aaaae2464c1c6f",
+      "git_blob": "445b90b7504dca0628f53293e19e27fc02e06735"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/ca174a0a293171d4aa23c4e024d6909b.png",
+      "bytes": 11990,
+      "sha256": "76b8f81446e1775afd29c0f6865fe81bd00a42dc1164812ad7d125793cdff631",
+      "git_blob": "dcd17e8a334482464bac979b21893b95f5dbb4e1"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/cb8f593489fc7b14cbb810e4e92ed5da.png",
+      "bytes": 7917,
+      "sha256": "13ecc756d0aa1b9bd05ad66464924e85253d5e59eecaf57e96fc059d4839ea68",
+      "git_blob": "e0c1a1316d90403d36e2a8111f0707fd3ae40ea5"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/cef97a77566e6be43a520a150672443e.png",
+      "bytes": 6924,
+      "sha256": "e8106dce1c854b6930b6120ca1b12e633742b4c070b6acdad74f130047ec15ee",
+      "git_blob": "7d8ec89f466ba9ad64aa4a7fad1a007f7b74b5d7"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/d0b7d810a234be840938a85f6c7da5dc.png",
+      "bytes": 5021,
+      "sha256": "a2673ec16e6212ccf442cea326b793231aa82d0e07e43ecf41db037bea272902",
+      "git_blob": "dfbcb360108a7df92ce6dc694fb7d3f763dc5f35"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/d404c33039b915d4ab1a8f506f2f66f9.png",
+      "bytes": 1244,
+      "sha256": "fbc62ba80757116a341168f510d462d24afac1e20bfcbbc5312e3957d65ef1ea",
+      "git_blob": "1571a0c1d3d71ff79cedb150aa219ad8e1da0be9"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/dfe51aa8e742f0e49aebb8e943686dc2.png",
+      "bytes": 2061,
+      "sha256": "9c14e523722ae98147a5f39bdc96e0d2760ddf98e758eb227ca02d94061cc368",
+      "git_blob": "91a8f04bf1164ad66b48639cf35f72ba4a8f0a19"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/e4e2bce9756e24c46be7f079a0a266dc.png",
+      "bytes": 8719,
+      "sha256": "910384f8f76c566e2ad6f7b5d9d29afdce3f2e2ae026fa2b0b5ac30ce181fb16",
+      "git_blob": "40dca9257674fcaad7fac26bb2ad77980a665f10"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/e5d92f1b7620ebd458b24d70da61f20e.png",
+      "bytes": 16669,
+      "sha256": "f9c2b43282ea1f1ee5f6d57587f6fbf42aeab24547b3728666c56f530a768951",
+      "git_blob": "57dc124b711cfc4a5abb7cf3dc89dfe25cf3f073"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/e6847dae4d1d27b4d97cf62262830fbb.png",
+      "bytes": 2715,
+      "sha256": "76abaded33f0820a09c9a7ab1ea0e3e2d6ca0296e6674b711a83c2f4dfeb8272",
+      "git_blob": "ddd2d314614511ea3647a45837b68726e7e747f3"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/e693fb498828f09438178973794ecdf8.png",
+      "bytes": 19695,
+      "sha256": "ca9852c2c74c396a4c5bfdd5d830d5fc341ed9c7086738704674eacf2add99e5",
+      "git_blob": "8cbbca256a8c358206869de838efd74f3594bce5"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/ec61461b1a6fa274fb1d1bdd93537bf1.png",
+      "bytes": 49151,
+      "sha256": "338e6438797f06b2e49837744c4938aeb1901bb88a880e13fb0e27e3a66a31bc",
+      "git_blob": "8221a7c6e61b0e1fe846336510f0999f36433abc"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/ef7fd3e16cbb1c048811bc9e6db3acf5.png",
+      "bytes": 16494,
+      "sha256": "ecf0b751f6ebbca0e60aa372e10d612350e90e9edf0ce1235030d18037ea6ae7",
+      "git_blob": "8af980ec5dce1b5f0c19a3f901082fb00f6767f5"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/f3a0c604bd6880b449d03a7fd2a30730.png",
+      "bytes": 1301,
+      "sha256": "e1c0a1ab3ea7994a2222770c558b2de7d98a63e68b56405ac95832ec5bc72244",
+      "git_blob": "2cc268ae24c40893b048403e914a3be1109a3cce"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/f7d34941c75b16640b9db6063ad13083.png",
+      "bytes": 16976,
+      "sha256": "0224bb52db67bb78d20e0f24e6d04b02197a07d3519a346958b8dca47a02dd10",
+      "git_blob": "ae94ce6d11a32bedc29476c5886e19a9b790f9de"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/fb80541757f987842bbec1a206a9ec6d.png",
+      "bytes": 7411,
+      "sha256": "e35547948771e3eff9bd4c1876ffc1c7663af16312275dea82bd971e4bae9746",
+      "git_blob": "d99a3c7e4a7182b4f82d3b74dc1b61f0dbdc87ad"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/fbff44579c814db49bc05c16944ffc4d.png",
+      "bytes": 16332,
+      "sha256": "63a385c6f1f3ae1d8953b8ab7d25d74297745e0bfc625f1bc3843de4054ae5d2",
+      "git_blob": "81170fdffc2deb5479ebc79ba94629af3b3eee6a"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/fd8ede1a38f54fe469c7a7f9260ed6cd.png",
+      "bytes": 2385,
+      "sha256": "a6e44cf775bbe7eaca94eaa618c41d63de3eaa30dde24d6625d8b055b7d38a49",
+      "git_blob": "6879a9c50e13c841d4877689ea7f3749a241b0e0"
+    },
+    {
+      "repo_path": "client/assets/maps/textures/fe0260b1eada5b34daffbf0e52cb601b.png",
+      "bytes": 142268,
+      "sha256": "e883498b6aec5e25477ec955850ace18815b09269092f892912a0ab7e2d18b2b",
+      "git_blob": "ac4ce1649d48edbbccb9a7a0651e7320010ff00d"
+    }
+  ],
+  "configuration": {
+    "repo_path": "config/configured-world/maps.NEW168-170.v1.json",
+    "bytes": 69033,
+    "sha256": "b4b755eb287ccedc0b648549fd6ba04abad8878fa23351e1b2d42169fbec64a8",
+    "git_blob": "366cf96ef2c0549a44d2d7c2ff8774d7f329bcec"
+  }
+}
