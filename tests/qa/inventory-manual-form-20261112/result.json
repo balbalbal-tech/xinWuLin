@@ -1,0 +1,59 @@
+{
+  "status": "ACCEPTED_REAL_FORM4_20_LIMITED_MAPPING",
+  "cases": 4,
+  "business_assertions": 20,
+  "additional_recovery_setup_gates": 5,
+  "viewport_gate_passed": true,
+  "actual_recovery_sends": [
+    {
+      "RequestId": 4,
+      "operation": "Cancel",
+      "MapId": 26,
+      "MapEpoch": 22,
+      "WorldRevision": 32,
+      "emptyCapability": true
+    },
+    {
+      "RequestId": 5,
+      "operation": "Open",
+      "MapId": 26,
+      "MapEpoch": 22,
+      "WorldRevision": 32,
+      "emptyCapability": true
+    }
+  ],
+  "matching_cancel_then_open_replies_and_no_extra_confirm_verified": true,
+  "result_sha256": "a591646de001e7d9e7c0a5fabec6a3a16ed78eb079a6996a555627b1ed80187e",
+  "outer_sha256": "a02af1ee48436110645025df47e0ab8b257578c095c95e2faa6609acde5ef8e6",
+  "native_acceptance_sha256": "2fc5b4285c25f4ed7e5fc5d494ca8543d14261a6d57453f0df69e1e580215b44",
+  "loaded_identity_sha256": "a1aeef916daa17b917a7d455ad1bc7326027c67e717b4b8c1d0f22e4647c66b8",
+  "native_log_sha256": "94ee3b8f569be9e2efca743f3b632413193d9be942a1130fd2f0db75b8c7584e",
+  "compile_mvid": "326917d1-9d20-4ff4-bcb9-0055dcd83041",
+  "retained_execution_bytes": 327262208,
+  "this_window_added_bytes": 34328576,
+  "lock_released": true,
+  "lock_closed": true,
+  "cleanup_errors": [],
+  "scope": "Real SceneTree Control/View/mouse and original form resources; sender/context/permissions/replies doubles. Limited component+Shared mapping only, other modules actual-location. No fullMain/Host/TCP/server persistence/GPU/OS-focus proof.",
+  "old_failures_preserved": true,
+  "production_changes": 0,
+  "compile": {
+    "status": "ACCEPTED_STATIC_COMPILE_ONLY_NO_NATIVE",
+    "result_sha256": "c2c12b9eb3be2a503626c7dd673e3587d4410f9dfdf8a35d36a4b4a18df2bda2",
+    "outer_sha256": "f8ecf020677107f37db49f1a0f043348e973e51cf30461a632136c80130e90f1",
+    "compile_report_sha256": "d0d76442363cfad50d97e705a580d156c4eaa49a53e9ef63884cf9029a35ac77",
+    "component_MVID": "326917d1-9d20-4ff4-bcb9-0055dcd83041",
+    "PE_sha256": "3a770597563109702ce968a589fd588f399ccfa68a4b20434b9d1fc94da847bb",
+    "PDB_sha256": "e58ce1d8c4dc87f77e3af3ebb02c8cca3a38cfc2b782c1ccc51898d22d044ab9",
+    "documents": 68,
+    "generated_documents": 47,
+    "native_run": false,
+    "business_cases_run": 0,
+    "planned_cases": 4,
+    "planned_assertions": 20,
+    "retained_execution_bytes": 292933632,
+    "this_window_added_bytes": 4403200
+  },
+  "portable_recipe_executed": false,
+  "fixture_sha256": "be7b09d10531a7a33ebadae83fdd2227355cc654367caac1b5364c3fbeabc8c0"
+}
