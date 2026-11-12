@@ -3,6 +3,7 @@ using Jianxia2.Shared.ConfiguredWorld;
 namespace Jianxia2.Client.Business;
 public sealed record NewConfiguredWorldClientOptions(string Configuration,string Population,string TokenFile,int Port,NewConfiguredWorldNavigationUse NavigationUse=NewConfiguredWorldNavigationUse.NativeOnly,string? NpcSource=null,string? QuestPolicy=null,bool CombatEnabled=false,string? CombatRegistry=null,bool GuideEnabled=false,bool SourceMotionEnabled=false,bool All31CombatEnabled=false,string? All31CombatRegistry=null,bool All31MotionEnabled=false,bool ManualLevelEnabled=false)
 {
+    public NewDefault1267Agreement? Default1267 {get;init;}
     public string? SourceContracts {get;init;}
     // Internal rollout switch; normal BAT remains unchanged until end-to-end acceptance.
     public bool OrdinaryLobbyEnabled { get; init; }
@@ -36,7 +37,8 @@ public sealed record NewConfiguredWorldClientOptions(string Configuration,string
     public const string SourceMotionOption="--configured-world-source-motion";
     public const string SourceMotionMode="new-server-receipt-source-v1";
     public static bool Requested(string[] args)=>args.Any(a=>a.StartsWith("--configured-world",StringComparison.Ordinal));
-    public static NewConfiguredWorldClientOptions Parse(string[] args)
+    public static NewConfiguredWorldClientOptions Parse(string[] args)=>NewDefault1267LaunchIntent.Parse(args).Options;
+    internal static NewConfiguredWorldClientOptions ParseLegacy(string[] args)
     {
         int warningFlags=args.Count(a=>a==OrdinaryWarningOption);
         if(warningFlags>1)throw new InvalidDataException("ordinary_warning_duplicate_option");

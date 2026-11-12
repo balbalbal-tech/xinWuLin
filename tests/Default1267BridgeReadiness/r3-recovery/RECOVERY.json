@@ -1,0 +1,41 @@
+{
+  "status": "PREPARATION_ONLY_NOT_EXECUTED",
+  "r3_input_manifest_sha256": "203e341467b95bb0502ea30289523c7c9bffb2eaa5273a4dba1897a283982426",
+  "r4_input_manifest_sha256": "376a863c58959b7951f5b1eda5d69c2cf0b5da8c3030528f6b35ce5410cf5de9",
+  "verified_inputs": 1863,
+  "same_as_r4": 1859,
+  "different_files": [
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.BasicAttack.cs",
+      "bytes": 6706,
+      "sha256": "005faf952f95cc0c828679ac7428d00602d435cda272f9f7813a40a2fb11a7c4",
+      "method": "included_exact_old_r3_bytes",
+      "included_path": "old-r3-overrides/client/Business/New_ConfiguredWorldMain.BasicAttack.cs"
+    },
+    {
+      "path": "client/Business/New_ConfiguredWorldMain.Inventory.cs",
+      "bytes": 9166,
+      "sha256": "b7d3f1006a18ea817f5d95efaea01efc2b5372f80575171d24bed37202578f99",
+      "method": "included_exact_old_r3_bytes",
+      "included_path": "old-r3-overrides/client/Business/New_ConfiguredWorldMain.Inventory.cs"
+    },
+    {
+      "path": "client/UI/NewConfiguredSourceInventoryView.Details.cs",
+      "bytes": 15395,
+      "sha256": "2c62624170b379857f4f6721cbbb8139f8b0c70dcb8c33c712286197079900d9",
+      "method": "fixed_official_blob",
+      "ref": "3f2cc82f9799a148823e890755d489bab9de123c",
+      "git_blob": "a0cc101d64824fa0917f2b0d490fff90fa2f9c10"
+    },
+    {
+      "path": "client/UI/NewConfiguredSourceInventoryView.cs",
+      "bytes": 14951,
+      "sha256": "e3b1bd33a681a91b3ef92735922f925ae74e024cf09b6991a4b8fbaa237db92e",
+      "method": "fixed_official_blob",
+      "ref": "3f2cc82f9799a148823e890755d489bab9de123c",
+      "git_blob": "92ce7d50f02e00ca6561895581cf7a5a2ef57409"
+    }
+  ],
+  "recipe": "Recover the pinned R4 source input set, replace the four listed files by included bytes or exact Git blobs, and verify all R3-INPUT-MANIFEST entries. NuGet.Config is a historical machine configuration: regenerate only that config for relocated official local feed and report that exception. Keep original analyzers and R3 build settings; do not execute Main. Recipe itself not run.",
+  "scope": "Source recovery only; does not transfer R3 runtime proof to a rebuild or to R4."
+}

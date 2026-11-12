@@ -12,7 +12,7 @@ public partial class NewConfiguredWorldMain
  private long? trainingEquipmentNpcGeneration;
  private bool trainingEquipmentUnknownNotified;
  private bool TrainingEquipmentOpen=>trainingEquipment.IsOpen;
- private string? RequestedTrainingEquipmentMode=>options is{OrdinaryLobbyEnabled:true,ManualLevelEnabled:true,All31CombatEnabled:true,FieldAiEnabled:false}?NewTrainingEquipmentProtocol.Mode:null;
+ private string? RequestedTrainingEquipmentMode=>options is{OrdinaryLobbyEnabled:true,ManualLevelEnabled:true,All31CombatEnabled:true,FieldAiEnabled:false}?NewTrainingEquipmentProtocol.ModeFor(options.Default1267):null;
  // Death blocks actions, not correlation with an already issued request.
  // This reply owner is never used to issue a new write or expose inventory.
  private NewTrainingEquipmentClientContext? TrainingEquipmentContext=>
@@ -23,13 +23,14 @@ public partial class NewConfiguredWorldMain
   {
    if(!trainingEquipmentNegotiated||exiting||!connection.Connected||!ready||!combatJoined||travelSent||mountedEpoch!=position?.MapEpoch||position is not{} p||!OrdinaryLifeWorldCurrent||!ordinaryLife.WorldAdmitted||ordinaryLife.State is not{} life||!LobbyCurrent||lobbyWire?.EnteredWorld!=true||lobbyAdmittedCharacter is not{} character||character.CharacterId!=ordinaryLifeCharacter||life.Scope.CharacterId!=character.CharacterId||life.Scope.ConnectionGeneration!=guideServerGeneration||guideServerGeneration<=0)return null;
    var lease=connection.CaptureReceiveLease();if(!lease.CanDrain)return null;
-   return new(connection,generation,lease.Generation,new(character.CharacterId,guideServerGeneration,p.ClientMapId,p.MapEpoch,p.Revision,life.LifeSequence));
+   return new(connection,generation,lease.Generation,new(character.CharacterId,guideServerGeneration,p.ClientMapId,p.MapEpoch,p.Revision,life.LifeSequence)){Default1267=admittedDefault1267};
   }
  }
  private void AdmitTrainingEquipmentJoin(NewConfiguredWorldJoinResult join)
  {
-  if(join.TrainingEquipmentMode is not null&&(RequestedTrainingEquipmentMode!=NewTrainingEquipmentProtocol.Mode||join.TrainingEquipmentMode!=NewTrainingEquipmentProtocol.Mode||!defaultGenericNegotiated))throw new InvalidDataException("training_equipment_join_mode");
-  trainingEquipment.Invalidate();trainingEquipmentAuthenticated=false;trainingEquipmentNegotiated=join.TrainingEquipmentMode==NewTrainingEquipmentProtocol.Mode;
+  string expected=NewTrainingEquipmentProtocol.ModeFor(admittedDefault1267);
+  if(join.TrainingEquipmentMode is not null&&(RequestedTrainingEquipmentMode!=expected||join.TrainingEquipmentMode!=expected||!defaultGenericNegotiated)||admittedDefault1267 is not null&&join.TrainingEquipmentMode!=expected)throw new InvalidDataException("training_equipment_join_mode");
+  trainingEquipment.Invalidate();trainingEquipmentAuthenticated=false;trainingEquipmentNegotiated=join.TrainingEquipmentMode==expected;
  }
  private bool TrainingClaimContact()
  {
@@ -80,7 +81,7 @@ public partial class NewConfiguredWorldMain
   trainingEquipmentNpcGeneration=null;var request=trainingEquipment.Close(TrainingEquipmentContext,notify);trainingEquipmentView?.Retire();if(request is not null)SendTrainingEquipment(request);
  }
  private void RetireTrainingEquipmentSession()
- {RetireTrainingEquipmentAppearance("session_retired");trainingAppearance.Bind(null,null,true,false,trainingEquipment.VerifiedSnapshot?.Sequence??0);trainingEquipment.Invalidate();trainingEquipmentView?.Retire();trainingEquipmentAuthenticated=false;trainingEquipmentNegotiated=false;trainingEquipmentUnknownNotified=false;}
+ {RetireTrainingEquipmentAppearance("session_retired");trainingAppearance.Bind(null,null,true,false,trainingEquipment.VerifiedSnapshot?.Sequence??0);trainingEquipment.Invalidate();trainingEquipmentView?.Retire();trainingEquipmentAuthenticated=false;trainingEquipmentNegotiated=false;trainingEquipmentUnknownNotified=false;admittedDefault1267=null;}
  private void RefreshTrainingEquipment()
  {
   var c=TrainingEquipmentContext;
@@ -106,7 +107,7 @@ public partial class NewConfiguredWorldMain
   var transport=connection;int local=generation;var receive=transport.CaptureReceiveLease();int outcome=-1;
   try
   {
-   await transport.SendPacketObservedAsync(new Packet(NewTrainingEquipmentProtocol.Request,NewTrainingEquipmentProtocol.EncodeRequest(request)),CancellationToken.None,value=>Interlocked.Exchange(ref outcome,(int)value));
+   await transport.SendPacketObservedAsync(new Packet(NewTrainingEquipmentProtocol.Request,NewTrainingEquipmentProtocol.EncodeRequest(request,admittedDefault1267)),CancellationToken.None,value=>Interlocked.Exchange(ref outcome,(int)value));
    if(!ReferenceEquals(transport,connection)||local!=generation||!connection.IsReceiveGeneration(receive.Generation))return;
    if(Volatile.Read(ref outcome)!=(int)GameConnection.BinaryWriteOutcome.SocketWriteCompleted||!transport.Connected)throw new IOException("training_equipment_write_unknown");
   }
@@ -121,7 +122,7 @@ public partial class NewConfiguredWorldMain
   if(packet.Opcode!=NewTrainingEquipmentProtocol.Reply){ReceiveInventoryOrOther(captured,packet);return;}
   if(!trainingEquipmentNegotiated)throw new InvalidDataException("training_equipment_reply_not_negotiated");
   if(!ReferenceEquals(captured.Transport,connection)||captured.LocalGeneration!=generation||!connection.IsReceiveGeneration(captured.ReceiveGeneration))return;
-  var reply=NewTrainingEquipmentProtocol.DecodeReply(packet.Payload);trainingEquipment.Receive(reply,TrainingEquipmentReplyContext,out bool acceptedCommit);RefreshTrainingEquipment();
+  var reply=NewTrainingEquipmentProtocol.DecodeReply(packet.Payload,admittedDefault1267);trainingEquipment.Receive(reply,TrainingEquipmentReplyContext,out bool acceptedCommit);RefreshTrainingEquipment();
   if(acceptedCommit)manualLevel.RequestRefresh();
  }
 }

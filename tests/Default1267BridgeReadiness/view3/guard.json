@@ -1,0 +1,73 @@
+{
+  "scope": "One isolated actual View3-case16-assertion window; schema14 compatibility, independent schema22 admission, real Fault/Mutation setup and five hover-to-press changes; controlled auth/owner/replies/Open/refresh suppliers; no full Main/authentication/Host/Store/network/OS input/GPU proof",
+  "status": "PASSED_NATIVE_TRAINING_READOUT_AGREEMENT3_16",
+  "plan_sha256": "25dffb2457c706aa5d8806e767530040113204990c065922d0ba16a10bfbdbc8",
+  "commands": [
+    {
+      "name": "native-three-cases",
+      "argv": [
+        "$WORKSPACE/xinwulin-cloud-restore-db9bd250-20261112-a8a10f7f/tools/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+        "--headless",
+        "--rendering-method",
+        "dummy",
+        "--rendering-driver",
+        "dummy",
+        "--path",
+        "$WORKSPACE/xinwulin-cloud-restore-db9bd250-20261112-a8a10f7f/training-readout-agreement-20261112-fresh-a3/native3-a1/project",
+        "--log-file",
+        "$WORKSPACE/xinwulin-cloud-restore-db9bd250-20261112-a8a10f7f/training-readout-agreement-20261112-fresh-a3/native3-a1/runtime/godot.log",
+        "res://Bootstrap.tscn",
+        "--",
+        "--identity-contract",
+        "$WORKSPACE/xinwulin-cloud-restore-db9bd250-20261112-a8a10f7f/training-readout-agreement-20261112-fresh-a3/native3-a1/loaded-contract.json",
+        "--identity-sha256",
+        "9c76a2d5de1581ed572770beb2ad928e49454958f37f5e17cc0f5b9ffadcc0eb"
+      ],
+      "cleanup_confirmed": true,
+      "pid": 5,
+      "initial_pid_start": [
+        5,
+        "1355399"
+      ],
+      "termination_reason": null,
+      "exit_code": 0,
+      "survivors": [],
+      "empty_scans": 3,
+      "cleanup_seconds": 0.151,
+      "seconds": 9.649
+    }
+  ],
+  "log_bytes": 15834,
+  "max_sampled_rss_bytes": 476016640,
+  "max_sampled_single_rss_bytes": 449601536,
+  "max_sampled_output_bytes": 52654614,
+  "lock_released": true,
+  "lock_file_closed": true,
+  "native_executed": true,
+  "business_cases_verified": 3,
+  "business_assertions_verified": 16,
+  "enforcement": "sampled watchdog, not a hard cgroup limit; output=sum regular file logical sizes of full candidate including private HOME/TMP/XDG",
+  "limits_include_guard_process": true,
+  "pre_identity": {
+    "baseline_files": 412,
+    "tool_files": 4778,
+    "fixed_inputs": 125,
+    "frozen_compile_metadata_files": 704
+  },
+  "bytes_before": 51482940,
+  "available_memory_before": 8708177920,
+  "available_disk_before": 58640556032,
+  "acceptance_sha256": "44f03365a5904a2e16156ec0c028df1858681e525004dd8dc8c04867d8814863",
+  "post_identity": {
+    "baseline_files": 412,
+    "tool_files": 4778,
+    "fixed_inputs": 125,
+    "frozen_compile_metadata_files": 704
+  },
+  "fixed_identities_unchanged": true,
+  "bytes_after": 52658577,
+  "closed": true,
+  "completed_utc": "2026-11-12T11:24:01Z",
+  "lock_release_confirmed": true,
+  "total_seconds": 12.889
+}

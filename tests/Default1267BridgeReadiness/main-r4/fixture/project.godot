@@ -1,0 +1,9 @@
+config_version=5
+[application]
+config/name="FiniteDetachedMain"
+run/main_scene="res://MainIdentityBootstrap.tscn"
+[dotnet]
+project/assembly_name="MainIdentityBootstrapFixture"
+[rendering]
+renderer/rendering_method="dummy"
+renderer/rendering_method.mobile="dummy"

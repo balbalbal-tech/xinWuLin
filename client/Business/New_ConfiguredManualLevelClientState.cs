@@ -7,6 +7,7 @@ public sealed class NewConfiguredManualLevelClientState
 {
  private sealed record Issued(NewManualLevelRequest Request,NewManualClientContext Context,NewManualLevelState? Before,long At);
  private readonly TimeProvider clock;private readonly Dictionary<long,Issued> requests=new();private readonly HashSet<Guid> retired=new();
+ private string? expectedCharacter;
  private NewDefault1267Agreement? default1267;private bool genericTalk1204,talkFamily,killTask,normalGeneric,trainingEquipment;private bool strictEntryReplies;private const int MaximumRetiredReads=16;private readonly Dictionary<long,Issued> retiredReads=new();
  private long local,server,sequence,promptAt;private string character="";private bool visualWanted;private NewManualLevelPrompt? prompt;private NewManualLevelState? promptState;
  public NewManualLevelState? Last{get;private set;}public bool Faulted{get;private set;}public bool ForegroundPending=>requests.Values.Any(x=>x.Request.Operation is NewManualLevelOperation.Open or NewManualLevelOperation.Confirm);public bool ConfirmPending=>requests.Values.Any(x=>x.Request.Operation==NewManualLevelOperation.Confirm);public bool ReadPending=>requests.Values.Any(x=>x.Request.Operation==NewManualLevelOperation.Read);
@@ -14,7 +15,7 @@ public sealed class NewConfiguredManualLevelClientState
  private static bool Hex(string? s)=>s?.Length==64&&s.All(c=>c is >= '0' and <= '9' or >= 'a' and <= 'f');
  private bool Current(NewManualClientContext c)=>!Faulted&&c.LocalConnection==local&&c.ServerConnection==server&&local>0&&server>0&&c.MapId>0&&c.MapEpoch>0&&c.WorldRevision>0;
  public void Authenticate(NewManualClientContext c,bool genericTalk1204=false)=>AuthenticateCore(c,genericTalk1204,false);
- public void AuthenticateTrainingEquipment(NewManualClientContext c,NewDefault1267Agreement? agreement=null){if(agreement is not null&&!NewDefault1267Agreement.Shape(agreement))throw new InvalidDataException("manual_default1267_identity");AuthenticateCore(c,false,false);trainingEquipment=true;default1267=agreement;}
+ public void AuthenticateTrainingEquipment(NewManualClientContext c,NewDefault1267Agreement? agreement=null,string? selectedCharacter=null){if(agreement is not null&&(!NewDefault1267Agreement.Shape(agreement)||string.IsNullOrWhiteSpace(selectedCharacter)||selectedCharacter.Length>128)||agreement is null&&selectedCharacter is not null)throw new InvalidDataException("manual_default1267_selected_identity");AuthenticateCore(c,false,false);trainingEquipment=true;default1267=agreement;expectedCharacter=selectedCharacter;}
  public void AuthenticateNormalGeneric(NewManualClientContext c){AuthenticateCore(c,false,false);normalGeneric=true;}
  public void AuthenticateTalkFamily(NewManualClientContext c)=>AuthenticateCore(c,false,true);
  public void AuthenticateKillTask(NewManualClientContext c){AuthenticateCore(c,false,true);killTask=true;}
@@ -41,7 +42,7 @@ public sealed class NewConfiguredManualLevelClientState
    retiredReads.Add(pair.Key,pair.Value);requests.Remove(pair.Key);
   }
  }
- public void Invalidate(){strictEntryReplies=false;retiredReads.Clear();RetirePrompt();requests.Clear();Last=null;character="";visualWanted=false;}
+ public void Invalidate(){expectedCharacter=null;strictEntryReplies=false;retiredReads.Clear();RetirePrompt();requests.Clear();Last=null;character="";visualWanted=false;}
  private void RetirePrompt(){if(prompt is not null)retired.Add(prompt.Capability);prompt=null;promptState=null;}
  private NewManualLevelRequest? Issue(NewManualClientContext c,NewManualLevelOperation op,Guid token=default)
  {if(!Current(c)||requests.Count>=8)return null;var q=new NewManualLevelRequest(1,checked(++sequence),c.MapId,c.MapEpoch,c.WorldRevision,op,token);requests.Add(q.RequestId,new(q,c,Last,clock.GetTimestamp()));return q;}
@@ -61,7 +62,7 @@ public sealed class NewConfiguredManualLevelClientState
  {
   var c=issued.Context;var q=issued.Request;
   if(s.Scope is null||s.Scope.CharacterId is null)throw new InvalidDataException("manual_client_scope_missing");
-  if(s.StorageSchemaVersion!=ExpectedSchema||s.StorageProfile!=ExpectedProfile||s.UiContractId!=ExpectedUiContract||s.Policy!=NewConfiguredManualLevelProtocol.Policy||s.TableSha256!=NewConfiguredManualLevelProtocol.TableSha256||s.CreationSeedLevel!=1||s.DerivedLevel is <1 or >120||s.Earned<0||s.Spent<0||s.Spent>s.Earned||s.Available!=s.Earned-s.Spent||s.DerivedLevel==120&&s.NextCost is not null||s.DerivedLevel<120&&s.NextCost is not >0||s.Scope.CharacterId.Length is <1 or >128||character.Length>0&&s.Scope.CharacterId!=character||s.Scope.Connection!=server||s.Scope.MapId!=q.MapId||s.Scope.MapEpoch!=q.MapEpoch||s.Scope.WorldRevision!=q.WorldRevision||s.Scope.StoreRevision<0||!Hex(s.Scope.AggregateSha256))throw new InvalidDataException("manual_client_real_schema_owner_ledger_scope");
+  if(s.StorageSchemaVersion!=ExpectedSchema||s.StorageProfile!=ExpectedProfile||s.UiContractId!=ExpectedUiContract||s.Policy!=NewConfiguredManualLevelProtocol.Policy||s.TableSha256!=NewConfiguredManualLevelProtocol.TableSha256||s.CreationSeedLevel!=1||s.DerivedLevel is <1 or >120||s.Earned<0||s.Spent<0||s.Spent>s.Earned||s.Available!=s.Earned-s.Spent||s.DerivedLevel==120&&s.NextCost is not null||s.DerivedLevel<120&&s.NextCost is not >0||s.Scope.CharacterId.Length is <1 or >128||default1267 is not null&&(expectedCharacter is null||s.Scope.CharacterId!=expectedCharacter)||character.Length>0&&s.Scope.CharacterId!=character||s.Scope.Connection!=server||s.Scope.MapId!=q.MapId||s.Scope.MapEpoch!=q.MapEpoch||s.Scope.WorldRevision!=q.WorldRevision||s.Scope.StoreRevision<0||!Hex(s.Scope.AggregateSha256))throw new InvalidDataException("manual_client_real_schema_owner_ledger_scope");
   if(Last is{} old){if(s.Scope.StoreRevision<old.Scope.StoreRevision)return false;if(s.Scope.StoreRevision>old.Scope.StoreRevision&&(s.DerivedLevel<old.DerivedLevel||s.Spent<old.Spent||s.Earned<old.Earned||s.DerivedLevel==old.DerivedLevel&&s.Spent!=old.Spent||s.DerivedLevel>old.DerivedLevel&&s.Spent<=old.Spent))throw new InvalidDataException("manual_client_higher_revision_ledger_rollback");if(s.Scope.StoreRevision==old.Scope.StoreRevision&&(s.Scope.AggregateSha256!=old.Scope.AggregateSha256||s.DerivedLevel!=old.DerivedLevel||s.Earned!=old.Earned||s.Spent!=old.Spent||s.Available!=old.Available||s.NextCost!=old.NextCost))throw new InvalidDataException("manual_client_same_revision_equivocation");}
   return true;
  }

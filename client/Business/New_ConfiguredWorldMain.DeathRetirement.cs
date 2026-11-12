@@ -4,7 +4,7 @@ public partial class NewConfiguredWorldMain
 {
  private void RetirePlayerGameplayForDeath()
  {
-  all31Client.RetireWindupFeedback();
+  ClearDefault1267World();all31Client.RetireWindupFeedback();
   RetireTaskTracker();defaultGenericView?.Invalidate(false);defaultKillView?.Invalidate(false);defaultGuide1206View?.Invalidate(false);
   CancelNpcApproach();
   ClearBasicAttackSelection();

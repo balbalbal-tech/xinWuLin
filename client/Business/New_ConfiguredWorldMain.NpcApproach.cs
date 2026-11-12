@@ -8,7 +8,7 @@ public partial class NewConfiguredWorldMain
     private readonly NewConfiguredNpcApproachIntent npcApproach=new();private uint npcApproachEntityId;
     // Shared with future multi-map Travel: this retires automatic dialogue, not an accepted server path.
     private void CancelNpcApproach(){CancelGuideDestination();npcApproach.Cancel();npcApproachEntityId=0;CancelTaskTrackerApproach();}
-    private bool NpcApproachModalOpen=>TrainingEquipmentOpen||CharacterOpen||worldMap.IsOpen||npcView.IsOpen||questClient.IsOpen||quest1202.IsOpen||guide1203.IsOpen||manualLevel.IsOpen||GenericTalkOpen;
+    private bool NpcApproachModalOpen=>default1267State.IsOpen||TrainingEquipmentOpen||CharacterOpen||worldMap.IsOpen||npcView.IsOpen||questClient.IsOpen||quest1202.IsOpen||guide1203.IsOpen||manualLevel.IsOpen||GenericTalkOpen;
     private bool NpcApproachAdmitted=>!exiting&&connection.Connected&&ready&&PlayerHealthAllowsAction&&!PlayerHealthHeroDead&&
         position is not null&&world is not null&&map is not null&&mountedEpoch==position.MapEpoch&&nextPage==pages&&pages>0&&
         (options?.All31CombatEnabled!=true||all31Client.HasPublished&&all31Client.Ready)&&

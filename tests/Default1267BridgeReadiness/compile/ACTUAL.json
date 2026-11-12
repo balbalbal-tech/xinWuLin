@@ -1,0 +1,70 @@
+{
+  "status": "COMPILE_ONLY_PASS",
+  "exits": [
+    0,
+    0
+  ],
+  "warnings": 0,
+  "errors": 0,
+  "seconds": 109.885,
+  "rss_peak": 2862649344,
+  "output_bytes": 130139230,
+  "protected_inputs": 2084,
+  "identities_unchanged": true,
+  "closed": true,
+  "lock_released": true,
+  "actual_compile_items": 1530,
+  "required_sources": 1527,
+  "generated_files": 2480,
+  "generated_bytes": 8388248,
+  "artifacts": [
+    {
+      "path": "project/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 19802112,
+      "sha256": "2ea2b6b87a042c954b01db1ff02e99d1bea1b9f7267fb300f1fa11ed188b4b83"
+    },
+    {
+      "path": "project/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.pdb",
+      "bytes": 5581976,
+      "sha256": "29f35b32d6b909d2644ad756738ff1dcc7564f053a5a15ae87231c2759872650"
+    },
+    {
+      "path": "project/shared/bin/Debug/net8.0/Jianxia2.Shared.dll",
+      "bytes": 3646976,
+      "sha256": "0b1ba8dc12fa208bca27547da004e963798dc77c329e5ff3d69c04f42cb9de92"
+    },
+    {
+      "path": "project/shared/bin/Debug/net8.0/Jianxia2.Shared.pdb",
+      "bytes": 662736,
+      "sha256": "b8a133dfbc43e65c0265222dec546b237fe3243894ed5afb16d9e45e5afa9c36"
+    },
+    {
+      "path": "project/shared/MobileWorldProtocol/bin/Debug/net8.0/MobileWorldProtocol.dll",
+      "bytes": 254976,
+      "sha256": "c3c0c35205931b6b2db5a54a35b6ead8d46b34f6124f154cedf85d6025eb8ee3"
+    },
+    {
+      "path": "project/shared/MobileWorldProtocol/bin/Debug/net8.0/MobileWorldProtocol.pdb",
+      "bytes": 83416,
+      "sha256": "1f5d608370ebeadd9b926f3aa4accf71bad58b22bc5bf7e658ce67231809832d"
+    },
+    {
+      "path": "project/shared/MobileAttributeProtocol/bin/Debug/net8.0/MobileAttributeProtocol.dll",
+      "bytes": 19456,
+      "sha256": "79727109547fd19addb9c2c539a48373aec7e4a881dfad0e0b8f2bd7e1431155"
+    },
+    {
+      "path": "project/shared/MobileAttributeProtocol/bin/Debug/net8.0/MobileAttributeProtocol.pdb",
+      "bytes": 13592,
+      "sha256": "c24ef54671d7b4e668b7984794f851bef01a8c5e3f7f9e26fede272f337a70f3"
+    }
+  ],
+  "raw_receipt_sha256": "935a566d9830eb965595ad3bc6994112166dd7dab33be4f139acced4636e86be",
+  "raw_log_hashes": {
+    "offline-restore-client-project-graph": "65004f092f813365fe977ba5aea9a46f4597283e531bd411e7306cd04c26a126",
+    "real-client-build-only": "4227b17c42c986c58ec1d0cec39454ec23edd3e03206f007761bbc2cde010367"
+  },
+  "logs_path_normalized": true,
+  "binlog": false,
+  "hard_cgroup": "unknown"
+}

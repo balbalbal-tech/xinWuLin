@@ -1,0 +1,57 @@
+{
+  "status": "NATIVE_TRAINING_READOUT_AGREEMENT3_16_VERIFIED_LIMITED_MAPPING",
+  "cases": 3,
+  "business_assertions": 16,
+  "loaded_identity": {
+    "Path": "$WORKSPACE/xinwulin-cloud-restore-db9bd250-20261112-a8a10f7f/training-readout-agreement-20261112-fresh-a3/native3-a1/runtime/loaded-identity.json",
+    "Bytes": 7862,
+    "Sha256": "bea75f586a26944845dc34733fb6b07c2f6f23d3df310aeb12358c04a06e71cb"
+  },
+  "stdout": {
+    "Path": "$WORKSPACE/xinwulin-cloud-restore-db9bd250-20261112-a8a10f7f/training-readout-agreement-20261112-fresh-a3/native3-a1/native.log",
+    "Bytes": 15834,
+    "Sha256": "ec027867e4aa3362b71021d364d6c097a0563e1d7ef9d5648c794bfdff6690cf"
+  },
+  "engine_log": {
+    "Path": "$WORKSPACE/xinwulin-cloud-restore-db9bd250-20261112-a8a10f7f/training-readout-agreement-20261112-fresh-a3/native3-a1/runtime/godot.log",
+    "Bytes": 15834,
+    "Sha256": "ec027867e4aa3362b71021d364d6c097a0563e1d7ef9d5648c794bfdff6690cf"
+  },
+  "logs": {
+    "case_lines": [
+      "CASE schema14_default_supplier_unchanged PASS",
+      "CASE schema22_independent_admission_both_view_call_sites PASS",
+      "CASE schema22_interruption_and_between_input_changes PASS"
+    ],
+    "assertion_lines": [
+      "ASSERT schema14_default_supplier_unchanged 01_legacy14_default_display PASS",
+      "ASSERT schema14_default_supplier_unchanged 02_legacy14_real_action_opens_no_refresh PASS",
+      "ASSERT schema22_independent_admission_both_view_call_sites 01_admitted22_same_root_display_and_action PASS",
+      "ASSERT schema22_independent_admission_both_view_call_sites 02_unadmitted22_display_and_action_rejected PASS",
+      "ASSERT schema22_independent_admission_both_view_call_sites 03_wrong_agreement_display_and_action_rejected PASS",
+      "ASSERT schema22_independent_admission_both_view_call_sites 04_other_owner_proof_display_and_action_rejected PASS",
+      "ASSERT schema22_independent_admission_both_view_call_sites 05_different_root_display_and_action_rejected PASS",
+      "ASSERT schema22_independent_admission_both_view_call_sites 06_real_click_rechecks_withdrawn_agreement_without_frame PASS",
+      "ASSERT schema22_independent_admission_both_view_call_sites 07_unknown_supplier_keeps_actual_action_disabled PASS",
+      "ASSERT schema22_interruption_and_between_input_changes 01_real_faulted_projection_withheld_and_disabled_input_silent PASS",
+      "ASSERT schema22_interruption_and_between_input_changes 02_real_mutation_projection_withheld_and_disabled_input_silent PASS",
+      "ASSERT schema22_interruption_and_between_input_changes 03_hover_owner_replacement_retires_no_callback_or_request PASS",
+      "ASSERT schema22_interruption_and_between_input_changes 04_hover_root_change_rechecks_and_refreshes_not_open PASS",
+      "ASSERT schema22_interruption_and_between_input_changes 05_hover_unknown_change_blocks_callback_without_frame PASS",
+      "ASSERT schema22_interruption_and_between_input_changes 06_hover_fault_change_rechecks_supplier_and_blocks_refresh PASS",
+      "ASSERT schema22_interruption_and_between_input_changes 07_hover_mutation_change_rechecks_supplier_and_blocks_refresh PASS"
+    ],
+    "business_assertions": 16,
+    "real_pointer_stages": 29,
+    "disabled_real_mouse_stages": 3,
+    "between_hover_and_press_changes": 5,
+    "controlled_state_setups": 4,
+    "pointer_diagnostic_bytes": 12410,
+    "summary": "PASS training readout agreement: 3 cases, 16 business assertions; actual View both Join call sites and mouse; controlled admission and replies; no Main/authentication/Host/Store/network proof."
+  },
+  "fullMain_authentication_Host_Store_network_OSinput_GPU_proven": false,
+  "actualBackingPathForMappedModulesProven": false,
+  "everyLoadedILByteProven": false,
+  "unknown_in_this_fixture": "explicit supplier, not actual timeout",
+  "mutation_setup": "actual unsent reducer Prepare, not tested equipment button or server persistence"
+}

@@ -1,0 +1,135 @@
+{
+  "status": "PASSED_FINITE_DETACHED_R4_MAIN",
+  "actual_exit": 0,
+  "cases": [
+    "modal_open_actual_Main_properties",
+    "close_clear_pending",
+    "unknown_and_new_State_admission",
+    "actual_receive_negative_fences"
+  ],
+  "assertions": 28,
+  "modules": [
+    {
+      "name": "MainLifecycleProbeFixture",
+      "FullName": "MainLifecycleProbeFixture, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "13cc33fb-942c-4e3e-92eb-56393866b536",
+      "evidence": "controlled-deployment-map",
+      "contextType": "GodotPlugins.PluginLoadContext",
+      "deploymentSha256": "34e7d0dee4f94fd39b58f881eb4b798bf57da74383192d105ef847d09567889a",
+      "bytes": 23040
+    },
+    {
+      "name": "Jianxia2.Client",
+      "FullName": "Jianxia2.Client, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "78b7bea3-6a55-467b-acb0-35f43121a293",
+      "evidence": "controlled-deployment-map",
+      "contextType": "GodotPlugins.PluginLoadContext",
+      "deploymentSha256": "2ea2b6b87a042c954b01db1ff02e99d1bea1b9f7267fb300f1fa11ed188b4b83",
+      "bytes": 19802112
+    },
+    {
+      "name": "MobileWorldProtocol",
+      "FullName": "MobileWorldProtocol, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "5280122b-ad03-4803-a3fb-c656b1673faf",
+      "evidence": "controlled-deployment-map",
+      "contextType": "GodotPlugins.PluginLoadContext",
+      "deploymentSha256": "c3c0c35205931b6b2db5a54a35b6ead8d46b34f6124f154cedf85d6025eb8ee3",
+      "bytes": 254976
+    },
+    {
+      "name": "MobileAttributeProtocol",
+      "FullName": "MobileAttributeProtocol, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "2f6d7148-6ca1-4034-8d6b-6e72ebb44507",
+      "evidence": "controlled-deployment-map",
+      "contextType": "GodotPlugins.PluginLoadContext",
+      "deploymentSha256": "79727109547fd19addb9c2c539a48373aec7e4a881dfad0e0b8f2bd7e1431155",
+      "bytes": 19456
+    },
+    {
+      "name": "Jianxia2.Shared",
+      "FullName": "Jianxia2.Shared, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "be26d971-c54d-48cf-8619-89ab990edd7b",
+      "evidence": "controlled-deployment-map",
+      "contextType": "GodotPlugins.PluginLoadContext",
+      "deploymentSha256": "0b1ba8dc12fa208bca27547da004e963798dc77c329e5ff3d69c04f42cb9de92",
+      "bytes": 3646976
+    },
+    {
+      "name": "GodotSharp",
+      "FullName": "GodotSharp, Version=4.6.3.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "18a01ae6-5649-4613-9c17-63d1341be793",
+      "evidence": "actual-location",
+      "contextType": "Internal.Runtime.InteropServices.IsolatedComponentLoadContext",
+      "deploymentSha256": "4f4b7bbfd71c7c28623121034931af723c3ca67ea599cf963d672f088b18b0ff",
+      "bytes": 6193152
+    },
+    {
+      "name": "MainIdentityBootstrapFixture",
+      "FullName": "MainIdentityBootstrapFixture, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "ffaf2b6a-04ca-437a-9d49-63311538d091",
+      "evidence": "controlled-deployment-map",
+      "contextType": "GodotPlugins.PluginLoadContext",
+      "deploymentSha256": "11093b7c5c9dea9aff78770d6990bf390343a8148c9709e1ab81f6d368fe5471",
+      "bytes": 18432
+    },
+    {
+      "name": "System.Private.CoreLib",
+      "FullName": "System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e",
+      "mvid": "b6887050-424e-49d6-93ea-315d650e204d",
+      "evidence": "actual-location",
+      "contextType": "System.Runtime.Loader.DefaultAssemblyLoadContext",
+      "deploymentSha256": "b1d9ee654f162d62eb445e8d94584cef4e8c7c276d08f0c44b2fe26f5461598c",
+      "bytes": 12775936
+    },
+    {
+      "name": "GodotPlugins",
+      "FullName": "GodotPlugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "8d262a75-e737-4ea9-8930-5eea8a55fd4a",
+      "evidence": "actual-location",
+      "contextType": "Internal.Runtime.InteropServices.IsolatedComponentLoadContext",
+      "deploymentSha256": "aafc84e9ed7251ff2ec7a1579f714cfc2d4cce59b86718b7542bfa697c34610b",
+      "bytes": 12288
+    }
+  ],
+  "raw_evidence": {
+    "loaded_receipt": {
+      "bytes": 5741,
+      "sha256": "b7afbd23f9ce61b93402de0d07a49da2e820bf8b152041d88f6cbd9f56523794"
+    },
+    "stdout": {
+      "bytes": 913,
+      "sha256": "21a937bab27a3318b7bb2539716bac4214059e52cc33dbfdaf4c808e06f9375f"
+    },
+    "engine_log": {
+      "bytes": 913,
+      "sha256": "21a937bab27a3318b7bb2539716bac4214059e52cc33dbfdaf4c808e06f9375f"
+    },
+    "RECEIPT.json": {
+      "sha256": "b0e251268b6c3f8dae73be3721134e46e1e70036f8efee556d2c62e940ed1160",
+      "bytes": 1757
+    },
+    "NATIVE-ACCEPTANCE.json": {
+      "sha256": "f9918c365f15ea8b72ccb3d1abf4c46324fbc9030114ef16b9136423035b3fc9",
+      "bytes": 1140
+    },
+    "ACTUAL-POSTCHECK.json": {
+      "sha256": "c672a6aa97b2e51629052dc71017e4fb2c9d962c8c0e0931254c25b817549486"
+    }
+  },
+  "cleanup": {
+    "three_independent_empty_scans": true,
+    "original_pid_start_gone": true,
+    "singleton_released": true
+  },
+  "limits": {
+    "MainReady": false,
+    "positive_auth": false,
+    "WorldStateDispatch": false,
+    "admitted63076": false,
+    "Host_Store_network": false,
+    "actualHudPresentation": false,
+    "memoryPeHashProven": false,
+    "actualBackingPathProvenForMappedModules": false
+  },
+  "note": "New r4 DLL; not inherited r3 evidence. Loaded module identity and deployed PE hashes are distinct from proof of in-memory PE bytes."
+}

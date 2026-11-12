@@ -8,7 +8,7 @@ public partial class NewConfiguredWorldMain
     private PanelContainer? basicAttackBar;private Button? basicAttackButton;private Label? basicAttackNotice;
     // Modal dialogue owns the foreground and input; disabling a child button alone
     // does not stop its PanelContainer from swallowing pointer/wheel events.
-    private bool BasicAttackModalOpen=>RecordedQuestJournalOpen||TrainingEquipmentOpen||CharacterOpen||InventoryOpen||GenericTalkOpen||worldMap.IsOpen||npcView.IsOpen||questClient.IsOpen||quest1202.IsOpen||guide1203.IsOpen||manualLevel.IsOpen;
+    private bool BasicAttackModalOpen=>default1267State.IsOpen||RecordedQuestJournalOpen||TrainingEquipmentOpen||CharacterOpen||InventoryOpen||GenericTalkOpen||worldMap.IsOpen||npcView.IsOpen||questClient.IsOpen||quest1202.IsOpen||guide1203.IsOpen||manualLevel.IsOpen;
     private bool BasicAttackTextFocused=>GetViewport().GuiGetFocusOwner() is LineEdit or TextEdit;
     private NewAll31ClientScope? BasicAttackOwner=>all31Scope is{} owner&&position is{} current&&owner.ConnectionGeneration==generation&&owner.MapId==current.ClientMapId&&owner.MapEpoch==current.MapEpoch?owner:null;
     private void CreateBasicAttackBar(CanvasLayer canvas,Theme? theme)
@@ -49,9 +49,10 @@ public partial class NewConfiguredWorldMain
     // NEW explicit selection cancellation only. Already sent requests still reconcile normally.
     private bool HandleCancelBasicAttackShortcut(InputEvent input)
     {
+        if(presentation is not{} view)return false;
         if(options?.All31CombatEnabled!=true||input is not InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape} key||
             key.CtrlPressed||key.AltPressed||key.MetaPressed||key.ShiftPressed||BasicAttackTextFocused||BasicAttackModalOpen)return false;
-        CancelClickAttack();ClearBasicAttackSelection();presentation.SelectNewCombatTarget(0);
+        CancelClickAttack();ClearBasicAttackSelection();view.SelectNewCombatTarget(0);
         status.Text="NEW 已取消攻击选择；已发送的攻击和步行仍由服务器处理";
         GetViewport().SetInputAsHandled();return true;
     }

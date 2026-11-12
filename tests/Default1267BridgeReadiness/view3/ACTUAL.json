@@ -1,0 +1,49 @@
+{
+  "status": "PASSED_FINITE_VIEW_ONLY",
+  "cases": 3,
+  "assertions": 16,
+  "mouse_stages": 29,
+  "ordered_events": 60,
+  "modules": 5,
+  "assets": 16,
+  "raw_evidence": {
+    "guard": {
+      "sha256": "b7c5d51960b07849165e3979344142e981c23f713a72c8b3cbd5603caf49ac7d",
+      "bytes": 2979
+    },
+    "acceptance": {
+      "sha256": "44f03365a5904a2e16156ec0c028df1858681e525004dd8dc8c04867d8814863",
+      "bytes": 3963
+    },
+    "loaded": {
+      "sha256": "bea75f586a26944845dc34733fb6b07c2f6f23d3df310aeb12358c04a06e71cb",
+      "bytes": 7862
+    },
+    "outer": {
+      "sha256": "ca8a26cf41556f972051903913a53901c1ca9e1a5986333b4e9f9fcf36c47a2d",
+      "bytes": 2030
+    },
+    "metadata": {
+      "sha256": "74ee998c89ea864707bd0f2c875c198b7d8e588ba06cde5fd25b56e82399b113",
+      "bytes": 113222
+    }
+  },
+  "normalized_copies": "Machine workspace prefix replaced by $WORKSPACE; raw hashes retained.",
+  "scope": "Actual View and reducers with controlled admission/replies/suppliers; not full Main/auth/Host/Store/network/OS input/GPU. Unknown is an explicit supplier, not a timeout.",
+  "failed_attempts": [
+    {
+      "attempt": "a1",
+      "case_lines": 0,
+      "assertion_lines": 0,
+      "reason": "fixture direct-child description lookup after production reparent",
+      "receipt_sha256": "ac4273f8695bf262450fd622d830bdc6515048e175750c6931a02e02d9437986"
+    },
+    {
+      "attempt": "a2",
+      "case_lines": 1,
+      "assertion_lines": 8,
+      "reason": "fixture incorrectly expected Unknown supplier reset to clear sticky View notice",
+      "receipt_sha256": "9958ca5dc97708049433b362191920de6dc91cf910032c70f3c6b2673ce2c03f"
+    }
+  ]
+}

@@ -4126,3 +4126,8 @@ JournalRead后续fixed01通过92项真实View+state原生组件检查；normal01
 - **学习生命周期19项已发布**：[856d211e](https://github.com/balbalbal-tech/xinWuLin/commit/856d211e9e9e5c41767812c37510d636fa9016de)的[正式记录](qa/mobile-combat-lesson-lifecycle-20261112.md)包含7项关闭/迟回、5项过早重开、7项退休/旧包，真实方法与明确doubles执行通过。保留pending、迟回不重开、过早重开不自动Open/Learn及直接退休边界已覆盖；完整43/44 dispatcher、原生UI、认证socket、Host/Store与持久学习仍未验证。不借旧199/未完整74或另12未跑扩展扩大范围。
 - **原普通升级两专题已发布**：[e3fa5d68](https://github.com/balbalbal-tech/xinWuLin/commit/e3fa5d681e92d7a7c24ebd8d7431ef2f99bb5491)的[确认后换入口可达性](feature-gaps/upgrade-selection-reachability-20261112/README.md)与[3b2f6b63](https://github.com/balbalbal-tech/xinWuLin/commit/3b2f6b636b1c777647e20998bdfbad60791ee07f)的[关闭重开缓存边界](feature-gaps/upgrade-reopen-lifecycle-20261112/README.md)都是静态原源调查。同页字段两次读取与缓存复用路径分开；仅换选已学技能或仅重开不等于改mCurId。X0协程宿主/取消边仍缺，不能据此声称实测漏洞或修改NEW协议。
 - **原622与NEW显示语义窄补充**：[本批Manual622表单对照](feature-gaps/manual622-form-boundary-20261112/README.md)及[官方源证据](feature-gaps/manual622-form-boundary-20261112/evidence.json)区分原直接622/事件刷新与NEW一次性capability、累计获得减花费账本、当前回复收据。下一独立表单扩展应检查已花费后原槽位90/20而非100/20，以及无currentReceipt时不显示“本次服务器已持久化”；这些是待测输入与期望，不是新增运行结果。当前冻结Form4/20不变，未跑通Form/八场景不得写成通过；不推断原GS扣费、退款或整个经验系统已恢复。
+
+
+### FG-NPC1267-CLIENT-READINESS-20261112：接线编译与启用边界
+
+[客户端接线证据表](../tests/Default1267BridgeReadiness/README.md)：独立72项方法、22项认证转发及4项取消合同测试已通过；旧r3真实Main仅4标签/28断言的detached模态与负向生命周期验证。新r4完整实际Main类型及已审项目闭包offline restore/build均0，0警告，未运行游戏。新r4程序集已独立完成detached Main4标签/28断言/9模块；另有限背包View组件完成3场/16断言/29鼠标阶段/60事件，使用受控供应者和关联回复，不是完整Main认证流程。该View前两次fixture失败（0场/0断言及1场/8断言）原样保留，不计整体通过。正向认证、WorldState/63076接纳与Store链未执行，桥接仍由关闭门阻止启用；不表示原版1267完整恢复，也不变更120秒阅读/10秒确认等NEW临时规则。历史固定点和失败证据保留。
