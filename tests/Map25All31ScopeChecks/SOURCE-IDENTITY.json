@@ -1,0 +1,52 @@
+{
+  "base": "0aa7c4ac595858434a01b0e5e39ab063f5f8dd8e",
+  "scope": "Exact seven executed C# inputs, relocated without byte changes. New csproj build recipe not executed.",
+  "sources": [
+    {
+      "path": "src/GlobalUsings.cs",
+      "bytes": 180,
+      "sha256": "1722fce7429bf6a97267a9630d97326c94eb1eb1a16667d8c9d7884ac983e398"
+    },
+    {
+      "path": "src/AssemblyInfo.cs",
+      "bytes": 162,
+      "sha256": "9e2be1ff27959fd2016c8fd98eeb6bf7a3aea01ba3d71a2c0be7d41a53212f32"
+    },
+    {
+      "path": "src/Contracts.cs",
+      "bytes": 1341,
+      "sha256": "d3be32e0f73b212b86e58cf35e29bba2dbce40164b7c3804701d7408efb1073d"
+    },
+    {
+      "path": "src/Registry.cs",
+      "bytes": 7276,
+      "sha256": "3b20049d2da7330cf45f9f95350b68dd7d2e4e196e43a1a9694df5cc5bd55a3e"
+    },
+    {
+      "path": "src/New_ConfiguredWorldCatalog.cs",
+      "bytes": 16755,
+      "sha256": "5719bea135deb10c5522496346b6ba9929fef1cb87863e942c3e6c9fafbcb788"
+    },
+    {
+      "path": "src/ExactAll31ScopeHelper.cs",
+      "bytes": 1118,
+      "sha256": "eac72e7c2718ade315568ed72eaf9c7f7fabfa827a4661c4001df5566f6481ab"
+    },
+    {
+      "path": "src/Program.cs",
+      "bytes": 7981,
+      "sha256": "a1203e8648901d2c19ba5566b34e7ce9910c97b7f1abfc6214620ead75cb59bd"
+    }
+  ],
+  "production_copies": {
+    "New_ConfiguredWorldCatalog.cs": "server-business/Online/New_ConfiguredWorldCatalog.cs",
+    "Registry.cs": "server-business/All31MonsterRegistry/src/Registry.cs",
+    "Contracts.cs": "server-business/All31MonsterRegistry/src/Contracts.cs"
+  },
+  "shared": {
+    "sha256": "dd2b8b94c3f664cecbd75d8245de740adeef5086b24f384c0aec717d4353ce4f",
+    "bytes": 3528704,
+    "mvid": "7176e24a-b5b4-4253-bb51-9972d7e547c2"
+  },
+  "actual_checks_sha256": "0a1acff506caf556edd9c9ca588740e00f203a7a0f614fb3b972021b76544723"
+}

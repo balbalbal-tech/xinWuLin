@@ -1,0 +1,180 @@
+{
+  "status": "PLANNED_NOT_RUN",
+  "expected_unique_checks": 43,
+  "synthetic_inputs": true,
+  "default_original_navigation_and_road_inputs": false,
+  "cases": [
+    {
+      "name": "catalog_complete_members",
+      "expected": "Fixed AllowedMaps and actual compiled31 members match; synthetic native count31."
+    },
+    {
+      "name": "complete_set_admitted",
+      "expected": "Returns normally."
+    },
+    {
+      "name": "missing_1",
+      "expected": "Original InvalidDataException with exact missing=[1], no extra, unchanged diagnostic fields."
+    },
+    {
+      "name": "missing_2",
+      "expected": "Original InvalidDataException with exact missing=[2], no extra, unchanged diagnostic fields."
+    },
+    {
+      "name": "missing_3",
+      "expected": "Original InvalidDataException with exact missing=[3], no extra, unchanged diagnostic fields."
+    },
+    {
+      "name": "missing_4",
+      "expected": "Original InvalidDataException with exact missing=[4], no extra, unchanged diagnostic fields."
+    },
+    {
+      "name": "missing_5",
+      "expected": "Original InvalidDataException with exact missing=[5], no extra, unchanged diagnostic fields."
+    },
+    {
+      "name": "missing_7",
+      "expected": "Original InvalidDataException with exact missing=[7], no extra, unchanged diagnostic fields."
+    },
+    {
+      "name": "missing_8",
+      "expected": "Original InvalidDataException with exact missing=[8], no extra, unchanged diagnostic fields."
+    },
+    {
+      "name": "missing_9",
+      "expected": "Original InvalidDataException with exact missing=[9], no extra, unchanged diagnostic fields."
+    },
+    {
+      "name": "missing_12",
+      "expected": "Original InvalidDataException with exact missing=[12], no extra, unchanged diagnostic fields."
+    },
+    {
+      "name": "missing_14",
+      "expected": "Original InvalidDataException with exact missing=[14], no extra, unchanged diagnostic fields."
+    },
+    {
+      "name": "missing_22",
+      "expected": "Original InvalidDataException with exact missing=[22], no extra, unchanged diagnostic fields."
+    },
+    {
+      "name": "missing_25",
+      "expected": "Original InvalidDataException with exact missing=[25], no extra, unchanged diagnostic fields."
+    },
+    {
+      "name": "missing_27",
+      "expected": "Original InvalidDataException with exact missing=[27], no extra, unchanged diagnostic fields."
+    },
+    {
+      "name": "missing_29",
+      "expected": "Original InvalidDataException with exact missing=[29], no extra, unchanged diagnostic fields."
+    },
+    {
+      "name": "missing_33",
+      "expected": "Original InvalidDataException with exact missing=[33], no extra, unchanged diagnostic fields."
+    },
+    {
+      "name": "missing_34",
+      "expected": "Original InvalidDataException with exact missing=[34], no extra, unchanged diagnostic fields."
+    },
+    {
+      "name": "missing_35",
+      "expected": "Original InvalidDataException with exact missing=[35], no extra, unchanged diagnostic fields."
+    },
+    {
+      "name": "missing_36",
+      "expected": "Original InvalidDataException with exact missing=[36], no extra, unchanged diagnostic fields."
+    },
+    {
+      "name": "missing_37",
+      "expected": "Original InvalidDataException with exact missing=[37], no extra, unchanged diagnostic fields."
+    },
+    {
+      "name": "missing_38",
+      "expected": "Original InvalidDataException with exact missing=[38], no extra, unchanged diagnostic fields."
+    },
+    {
+      "name": "missing_39",
+      "expected": "Original InvalidDataException with exact missing=[39], no extra, unchanged diagnostic fields."
+    },
+    {
+      "name": "missing_41",
+      "expected": "Original InvalidDataException with exact missing=[41], no extra, unchanged diagnostic fields."
+    },
+    {
+      "name": "missing_67",
+      "expected": "Original InvalidDataException with exact missing=[67], no extra, unchanged diagnostic fields."
+    },
+    {
+      "name": "missing_71",
+      "expected": "Original InvalidDataException with exact missing=[71], no extra, unchanged diagnostic fields."
+    },
+    {
+      "name": "missing_86",
+      "expected": "Original InvalidDataException with exact missing=[86], no extra, unchanged diagnostic fields."
+    },
+    {
+      "name": "missing_93",
+      "expected": "Original InvalidDataException with exact missing=[93], no extra, unchanged diagnostic fields."
+    },
+    {
+      "name": "missing_105",
+      "expected": "Original InvalidDataException with exact missing=[105], no extra, unchanged diagnostic fields."
+    },
+    {
+      "name": "missing_107",
+      "expected": "Original InvalidDataException with exact missing=[107], no extra, unchanged diagnostic fields."
+    },
+    {
+      "name": "missing_134",
+      "expected": "Original InvalidDataException with exact missing=[134], no extra, unchanged diagnostic fields."
+    },
+    {
+      "name": "missing_168",
+      "expected": "Original InvalidDataException with exact missing=[168], no extra, unchanged diagnostic fields."
+    },
+    {
+      "name": "missing_170",
+      "expected": "Original InvalidDataException with exact missing=[170], no extra, unchanged diagnostic fields."
+    },
+    {
+      "name": "empty_set_rejected",
+      "expected": "Reject all31 missing."
+    },
+    {
+      "name": "only_29_expected_nonroad_ids_rejected",
+      "expected": "Reject missing168,170; does not test real default road artifacts."
+    },
+    {
+      "name": "reversed_configuration_members_admitted",
+      "expected": "ActualCompile sorts reversed synthetic input; helper returns normally."
+    },
+    {
+      "name": "extra_6_rejected",
+      "expected": "ActualCompile succeeds with32 synthetic native members; helper rejects extra6."
+    },
+    {
+      "name": "same_count_replace_8_with_6_rejected",
+      "expected": "ActualCompile succeeds with31 synthetic members; helper rejects missing8/extra6."
+    },
+    {
+      "name": "restriction_cannot_add_6",
+      "expected": "Real WithPlayableRestriction rejects before helper."
+    },
+    {
+      "name": "wrong_population_complete_set_not_an_admission_gate",
+      "expected": "Complete31 accepts different64hex diagnostic value."
+    },
+    {
+      "name": "wrong_population_preserved_in_missing_diagnostic",
+      "expected": "Missing8 rejects; exact different population diagnostic retained."
+    },
+    {
+      "name": "empty_population_complete_set_not_an_admission_gate",
+      "expected": "Complete31 accepts empty diagnostic string."
+    },
+    {
+      "name": "complete_catalog_reusable_after_rejections",
+      "expected": "Original complete catalog remains accepted."
+    }
+  ]
+}
