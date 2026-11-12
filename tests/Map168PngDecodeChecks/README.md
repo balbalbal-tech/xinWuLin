@@ -1,0 +1,9 @@
+# Fresh Map168 PNG decoding
+
+The unchanged executed observer uses official Image.load_png_from_buffer for 95 unique contents, covering 98 texture references. It checks SHA256 and byte length before decode, verifies dimensions and error codes, and releases each Image/buffer sequentially. INPUTS.json replaces execution-machine paths with repository-relative target paths; EXPECTED.json and ACTUAL-REPORT.json have identical parsed values. Both actual logs are retained byte for byte. No raw PNGs, engine binaries or caches are copied into this package.
+
+Run `python -B tests/Map168PngDecodeChecks/reproduce.py` for package-only checks. Optional `--repo REPO --engine GODOT_MONO_4_6_3 --out NEW_OUTPUT` validates matching assets/engine and prepares a private output containing project/observer and a resolved input manifest, printing the exact native command. It does not start Godot. This portable preparation recipe has not been used for a native run. It does not implement resource supervision or authorize execution.
+
+Actual limits were 60 seconds overall, 45 seconds work, 256 MiB GC, 512/640 MiB single/group RSS, 4 MiB allocated output and separate 64 KiB evidence; each log 64 KiB and report 256 KiB. Before reproducing, use a bounded supervisor with private counted HOME/TMP/XDG paths, DOTNET_EnableDiagnostics=0, restored official DOTNET_ROOT, no foreign engine and strict input/output protection. The portable recipe is not the original supervisor.
+
+This is fresh evidence, not a reconstruction of the lost pre-reset package. It proves PNG bytes decode and dimensions match only. It creates no ImageTexture, mesh, collision or map, runs no Entry/Store, and provides no GPU rendering, full Catalog, Map170 or navigation negotiation result. The earlier CPU report remains a separate historical test with its original scope.
