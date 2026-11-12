@@ -12,15 +12,15 @@ internal sealed class NewDefault1267HostSession:IDisposable
  readonly NewConfiguredWorldCatalog catalog;readonly NewConfiguredNpcSourceCatalog npcs;
  readonly NewDefault1267WorldSelection selection;readonly Func<NewConfiguredWorldPosition> position;
  readonly Func<NewConfiguredPopulationSnapshot> roster;readonly Func<MapJournal> journal;
- readonly Func<bool> alive;readonly Clock clock=new();
+ readonly Func<bool> alive;readonly G.IMonotonicClock clock;
  readonly string character;readonly long connection;long sequence;
  NewDefault1267ContactWorld? world;bool rosterReady,attached,retiredAttachment,closed;
  long epoch,life,deadline,issued,rootRevision;string rootHash="",token="",operation="";long entity;int page;
  sealed class Clock:G.IMonotonicClock{public long Milliseconds=>Environment.TickCount64;}
  internal static NewDefault1267Agreement Agreement(NewDefault1267WorldSelection selector)=>new(1,NewDefault1267Protocol.Mode,22,NewDefault1267Protocol.Profile,FreshCombatQuestStore.Default1267Manifest,selector.Identity);
- internal NewDefault1267HostSession(NewConfiguredManualLevelWorldSave save,NewConfiguredWorldCatalog catalog,NewConfiguredNpcSourceCatalog npcs,Func<NewConfiguredWorldPosition> position,Func<NewConfiguredPopulationSnapshot> roster,Func<MapJournal> journal,Func<bool> alive)
+ internal NewDefault1267HostSession(NewConfiguredManualLevelWorldSave save,NewConfiguredWorldCatalog catalog,NewConfiguredNpcSourceCatalog npcs,Func<NewConfiguredWorldPosition> position,Func<NewConfiguredPopulationSnapshot> roster,Func<MapJournal> journal,Func<bool> alive,G.IMonotonicClock? clock=null)
  {
-  this.save=save;this.catalog=catalog;this.npcs=npcs;this.position=position;this.roster=roster;this.journal=journal;this.alive=alive;
+  this.save=save;this.catalog=catalog;this.npcs=npcs;this.position=position;this.roster=roster;this.journal=journal;this.alive=alive;this.clock=clock??new Clock();
   selection=save.Default1267Selection??throw new InvalidOperationException("default1267_selection_required");
   lease=save.OwnerLease??throw new InvalidOperationException("default1267_owner_required");
   if(!selection.Matches(save))throw new InvalidOperationException("default1267_profile");
@@ -48,7 +48,7 @@ internal sealed class NewDefault1267HostSession:IDisposable
  internal NewDefault1267RootScope Scope(bool moving)
  {
   var n=Negotiation();var r=Current();var p=position();moving|=r.Position.MapId!=p.ClientMapId||r.Position.MapEpoch!=p.MapEpoch||r.Position.Revision!=p.Revision||r.Position.X!=p.X||r.Position.Z!=p.Z;string state=!rosterReady||epoch!=position().MapEpoch?"AwaitingRosterAck":moving?"Moving":r.PlayerLife is not{Hp:>0}||r.PlayerLife.LifeSequence!=life||retiredAttachment||!attached&&r.ReviewedGuides1267!.Revision>0?"ReadOnly":"Ready";
-  if(token.Length>0&&(clock.Milliseconds<issued||clock.Milliseconds>=deadline||r.StoreRevision!=rootRevision||r.AggregateSha256!=rootHash))Invalidate();
+  long now=clock.Milliseconds;if(token.Length>0&&(now<issued||now>=deadline||r.StoreRevision!=rootRevision||r.AggregateSha256!=rootHash))Invalidate();
   return new(n,state,state=="Ready"?r.StoreRevision:null,state=="Ready"?r.AggregateSha256:null);
  }
  internal void Invalidate(){token="";operation="";deadline=0;world?.Cancel();}
@@ -59,17 +59,20 @@ internal sealed class NewDefault1267HostSession:IDisposable
   var row=matches[0];var e=row.Entity;npcs.RequireEntity(e);
   if(!row.Alive||row.Generation<=0||!e.IsNpc||e.SourceTable!="creature_spawn"||new G.NpcIdentity(e.EntityId,e.SourceId,e.PrototypeId,e.ClientMapId,e.SourceRecordSha256)!=expected)throw new InvalidOperationException("default1267_source_role");
  }
- void StartToken(string next,long selected,CombatQuestSnapshot r)
- {operation=next;entity=selected;issued=clock.Milliseconds;deadline=checked(issued+10000);rootRevision=r.StoreRevision;rootHash=r.AggregateSha256;token=NewToken();}
+ void StartToken(string next,long selected,CombatQuestSnapshot r,(long Issued,long Deadline) window)
+ {operation=next;entity=selected;issued=window.Issued;deadline=window.Deadline;rootRevision=r.StoreRevision;rootHash=r.AggregateSha256;token=NewToken();}
  static string NewToken()=>Convert.ToHexString(RandomNumberGenerator.GetBytes(32)).ToLowerInvariant();
  void RequireToken(NewDefault1267Request q,string expected)
  {
-  if(operation!=expected||q.EntityId!=entity||q.Token!=token||token.Length==0||clock.Milliseconds<issued||clock.Milliseconds>=deadline)throw new InvalidOperationException("default1267_expired_or_replaced_token");
+  long now=clock.Milliseconds;if(operation!=expected||q.EntityId!=entity||q.Token!=token||token.Length==0||now<issued||now>=deadline)throw new InvalidOperationException("default1267_expired_or_replaced_token");
  }
  NewDefault1267Reply Reply(long id,string status,string code,NewDefault1267Page? sourcePage=null)
  {
   var r=Current();var tx=r.ReviewedGuides1267!.Transactions;var state=tx.Length==0?null:tx[^1].Transaction.After;var quest=state?.Quests.SingleOrDefault(q=>q.QuestId==1267);string phase=quest?.Phase.ToString()??"NotAccepted";string receipt=state?.Rewards.SingleOrDefault(x=>x.QuestId==1267)?.ReceiptId??"";
-  var n=Negotiation();return new(1,n.Mode,1267,n.ManifestIdentity,n.BindingIdentity,character,connection,n.MapEpoch,id,status,code,r.StoreRevision,r.AggregateSha256,phase,quest?.Progress??0,r.TotalExperience,receipt,status=="Committed",status=="Capability"?token:"",status=="Capability"?checked((int)Math.Max(1,deadline-clock.Milliseconds)):0,sourcePage);
+  int remaining=0;
+  if(status=="Capability")
+  {long now=clock.Milliseconds;if(token.Length==0||now<issued||now>=deadline||deadline-now>NewDefault1267ContactWorld.ConfirmationMilliseconds)throw new InvalidOperationException("default1267_confirmation_expired");remaining=checked((int)(deadline-now));}
+  var n=Negotiation();return new(1,n.Mode,1267,n.ManifestIdentity,n.BindingIdentity,character,connection,n.MapEpoch,id,status,code,r.StoreRevision,r.AggregateSha256,phase,quest?.Progress??0,r.TotalExperience,receipt,status=="Committed",status=="Capability"?token:"",remaining,sourcePage);
  }
  NewDefault1267Reply Page(long id)
  {var source=selection.Reviewed.Require(1267).AcceptancePages[page];return Reply(id,"Page","source_page",new(page,4,source.GroupId,source.DialogueId,source.Text,source.TextIdentity,token));}
@@ -93,15 +96,16 @@ internal sealed class NewDefault1267HostSession:IDisposable
     Invalidate();if(!publisher)throw new InvalidOperationException("default1267_publisher_required");contact.RequireSourceContact(1267,true,selected);
     if(r.ReviewedGuides1267!.Revision==0){contact.Run(()=>save.Aggregate.AttachReviewedGuide1267(lease,r,contact,clock));attached=true;}
     else if(!attached)throw new InvalidOperationException("default1267_cold_read_only");
-    contact.Begin(1267,true,selected);page=0;StartToken("AcceptPages",q.EntityId,Current());return Page(q.RequestId);
+    var window=contact.Begin(1267,true,selected);page=0;StartToken("AcceptPages",q.EntityId,Current(),window);return Page(q.RequestId);
    }
    if(q.Operation=="BeginSubmit")
-   {Invalidate();if(publisher||!attached)throw new InvalidOperationException("default1267_live_verifier_required");contact.Begin(1267,false,selected);StartToken("ExecuteSubmit",q.EntityId,r);return Reply(q.RequestId,"Capability","explicit_submit_required");}
+   {Invalidate();if(publisher||!attached)throw new InvalidOperationException("default1267_live_verifier_required");var window=contact.Begin(1267,false,selected);StartToken("ExecuteSubmit",q.EntityId,r,window);return Reply(q.RequestId,"Capability","explicit_submit_required");}
    if(q.Operation=="Acknowledge")
    {
     RequireToken(q,"AcceptPages");if(q.PageIndex!=page)throw new InvalidOperationException("default1267_page_order");
-    var sourcePage=source.AcceptancePages[page];contact.AcknowledgePage(page,sourcePage.GroupId,sourcePage.DialogueId,sourcePage.TextIdentity);page++;token=NewToken();
-    if(page<4)return Page(q.RequestId);operation="ExecuteAccept";return Reply(q.RequestId,"Capability","explicit_accept_required");
+    var sourcePage=source.AcceptancePages[page];var window=contact.AcknowledgePage(page,sourcePage.GroupId,sourcePage.DialogueId,sourcePage.TextIdentity);page++;
+    if(page<4){token=NewToken();return Page(q.RequestId);}
+    StartToken("ExecuteAccept",q.EntityId,r,window);return Reply(q.RequestId,"Capability","explicit_accept_required");
    }
    RequireToken(q,q.Operation);if(q.Operation is not("ExecuteAccept" or "ExecuteSubmit"))throw new InvalidOperationException("default1267_operation");
    // Consume before mutation. Unknown persistence exits the session, never retries.

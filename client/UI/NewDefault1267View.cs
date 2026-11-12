@@ -18,18 +18,19 @@ internal sealed partial class NewDefault1267View:Control
  internal void Refresh()
  {
   Visible=state.IsOpen;MouseFilter=Visible?MouseFilterEnum.Stop:MouseFilterEnum.Ignore;if(!Visible)return;
-  var r=state.Display;next="";
-  if(r is null)body.Text="1267 · 等待服务端核验。";
+  var r=state.Display;next="";long localSeconds=(state.LocalRemainingMilliseconds+999)/1000;
+  if(r is null)body.Text=state.IsReading?$"1267 · 等待来源对白，等待也计入120秒。本地剩余上界约{localSeconds}秒。":"1267 · 等待服务端核验。";
   else
   {
    body.Text=$"NEW 任务1267 · {r.Phase} · 累计经验 {r.TotalExperience}\n";
-   if(r.Page is{} page){body.Text+=$"来源对白 {page.Index+1}/4\n四页共用10秒核验窗口，确认本页不会续期；超时请重新点击NPC核验。\nNpcName / PlayerName 保留来源占位符。\n\n{SourcePrefabView.PlainSourceText(page.Text,"NpcName","PlayerName")}";next="Acknowledge";}
-   else if(r.Status=="Capability"){body.Text+="四页确认不等于接取。接取/提交需下方显式确认。\nNEW临时规则：完成后确定性650经验一次，不代表原版概率。";next=r.Phase=="Ready"?"ExecuteSubmit":"ExecuteAccept";}
+   if(r.Page is{} page){body.Text+=$"来源对白 {page.Index+1}/4\nNEW：从发起阅读起四页共用120秒，翻页和重开不续期。\n本地阅读剩余上界约{localSeconds}秒，非服务器倒计时；旧服务器可能更早拒绝。\n第4页确认后还需单独确认接取；超时仅重新核验，不自动重发。\nNpcName / PlayerName 保留来源占位符。\n\n{SourcePrefabView.PlainSourceText(page.Text,"NpcName","PlayerName")}";next="Acknowledge";}
+   else if(r.Status=="Capability"){body.Text+=$"四页确认不等于接取。接取/提交需下方显式确认。\n本地确认剩余上界约{localSeconds}秒，最长10秒，不能续期。\nNEW临时规则：完成后确定性650经验一次，不代表原版概率。";next=r.Phase=="Ready"?"ExecuteSubmit":"ExecuteAccept";}
    else if(r.Status=="Snapshot"){next=r.Phase=="NotAccepted"?"BeginAccept":r.Phase=="Ready"?"BeginSubmit":"";body.Text+="到访原landmark8（地图1）后，回到来源核验NPC显式提交。不会自动寻路、提交或重试。";}
    else body.Text+=r.Code;
   }
+  if(state.Pending is{} pending)body.Text+=pending.Mutation?"\n写入请求在途；关闭不取消、不回滚。结果未知时只读核对，不能自动重试。":"\n核验请求在途；关闭不取消该请求，待它消解后才能重新核验。";
   next=state.AvailableAction;
-  confirm.Text=next switch{"Acknowledge"=>"确认本页","BeginAccept"=>"阅读接取对白","BeginSubmit"=>"核验提交","ExecuteAccept"=>"确认接取","ExecuteSubmit"=>"确认提交",""=>"等待服务端",_=>"核验"};confirm.Disabled=!state.CanAct||next.Length==0;
+  confirm.Text=next switch{"Acknowledge"=>"确认本页","BeginAccept"=>"阅读接取对白","BeginSubmit"=>"核验提交","ExecuteAccept"=>"确认接取","ExecuteSubmit"=>"确认提交",""=>"等待服务端",_=>"核验"};confirm.Disabled=!state.CanAct||next.Length==0||(r?.Status is "Page" or "Capability")&&state.LocalRemainingMilliseconds==0;
  }
  public override void _Notification(int what){if(what==NotificationApplicationFocusOut&&Visible)close();}
 }

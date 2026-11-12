@@ -7,8 +7,10 @@ namespace Jianxia2.Client.Business;
 public sealed class NewDefault1267ClientState
 {
  public sealed record Flight(NewDefault1267Request Request,long Deadline,long DialogGeneration,bool Mutation);
+ // Wire Page.RemainingMilliseconds remains zero. Only Capability carries a <=10s bound.
+ const long ReadingMilliseconds=120000,FlightMilliseconds=10000;
  readonly Dictionary<long,Flight> retiredFlights=[];const int MaximumRetiredFlights=16;
- readonly Func<long> clock;long sequence,dialogGeneration,dialogDeadline;long entity;bool publisher,open;
+ readonly Func<long> clock;long sequence,dialogGeneration,dialogDeadline,dialogIssued;bool confirming;long entity;bool publisher,open;
  long rootFloor=-1;string rootFloorHash="",reportedNotice="";
  NewDefault1267Agreement? agreement;NewDefault1267Negotiation? negotiated;NewDefault1267RootScope? scope;
  public Flight? Pending{get;private set;}public NewDefault1267Reply? Display{get;private set;}
@@ -16,6 +18,10 @@ public sealed class NewDefault1267ClientState
  public string? TakeNotice(){if(Notice.Length==0||Notice==reportedNotice)return null;reportedNotice=Notice;return Notice;}
  public string AvailableAction=>Display?.Status=="Page"?"Acknowledge":Display?.Status=="Capability"?(publisher?"ExecuteAccept":"ExecuteSubmit"):Display?.Status=="Snapshot"?(publisher&&Display.Phase=="NotAccepted"?"BeginAccept":!publisher&&Display.Phase=="Ready"?"BeginSubmit":""):"";
  public bool IsOpen=>open;public bool CanAct=>open&&!OutcomeUnknown&&Pending is null&&scope?.State=="Ready";
+ // Presentation-only local upper bound, never authority and never a deadline refresh.
+ public bool IsReading=>open&&dialogDeadline>0&&!confirming;
+ public long LocalRemainingMilliseconds
+ {get{if(!open||dialogDeadline==0)return 0;long now=clock();return now<dialogIssued||now>=dialogDeadline?0:dialogDeadline-now;}}
  public NewDefault1267ClientState(Func<long> clock){this.clock=clock;}
  public void Admit(NewDefault1267Agreement expected,NewDefault1267RootScope initial)
  {
@@ -49,8 +55,9 @@ public sealed class NewDefault1267ClientState
   else return null;
   var n=negotiated;var q=new NewDefault1267Request(1,n.Mode,1267,n.ManifestIdentity,n.BindingIdentity,n.CharacterId,n.ConnectionGeneration,n.MapEpoch,checked(++sequence),scope!.RootRevision!.Value,scope.RootSha256!,operation,entity,token,page);
   if(!NewDefault1267Protocol.RequestShape(q,n))throw new InvalidDataException("default1267_local_request_shape");
-  reportedNotice="";long now=clock();Pending=new(q,checked(now+10000),dialogGeneration,operation is "BeginAccept" or "ExecuteAccept" or "ExecuteSubmit");
-  if(operation is "BeginAccept" or "BeginSubmit")dialogDeadline=checked(now+10000);
+  reportedNotice="";long now=clock();Pending=new(q,checked(now+FlightMilliseconds),dialogGeneration,operation is "BeginAccept" or "ExecuteAccept" or "ExecuteSubmit");
+  if(operation is "BeginAccept" or "BeginSubmit")
+  {dialogIssued=now;confirming=operation=="BeginSubmit";dialogDeadline=checked(now+(confirming?FlightMilliseconds:ReadingMilliseconds));}
   return q;
  }
  public bool Receive(ReadOnlyMemory<byte> bytes)
@@ -74,8 +81,16 @@ public sealed class NewDefault1267ClientState
   Display=reply;Notice=reply.Code;
   if(reply.Status is "Page" or "Capability")
   {
-   if(dialogDeadline==0||clock()>=dialogDeadline){Close();return ledgerRefresh;}
-   if(reply.Status=="Capability")dialogDeadline=Math.Min(dialogDeadline,checked(clock()+reply.RemainingMilliseconds));
+   long now=clock();
+   // Reading completes only on receipt before its absolute deadline, not on final ACK send.
+   if(dialogDeadline==0||now<dialogIssued||now>=dialogDeadline){Close();return ledgerRefresh;}
+   if(reply.Status=="Capability")
+   {
+    // A final ACK can start confirmation, but transport delay never grants extra local time.
+    long confirmationDeadline=Math.Min(flight.Deadline,checked(now+reply.RemainingMilliseconds));
+    if(reply.RemainingMilliseconds<=0||confirmationDeadline<=now){Close();return ledgerRefresh;}
+    confirming=true;dialogIssued=now;dialogDeadline=confirmationDeadline;
+   }
   }
   return ledgerRefresh;
  }
@@ -114,8 +129,8 @@ public sealed class NewDefault1267ClientState
  {
   long now=clock();if(Pending is{} p&&now>=p.Deadline)
   {RetireFlight(p);Pending=null;if(p.Mutation){OutcomeUnknown=true;Notice="任务写入结果未确认，需要只读核对存档；本候选不自动恢复或重试。";}else Notice="任务请求超时，请重新核验。";Close();}
-  if(open&&dialogDeadline>0&&now>=dialogDeadline){Notice="NPC任务对话已过期，请重新核验；不会自动重试。";Close();}
+  if(open&&dialogDeadline>0&&(now<dialogIssued||now>=dialogDeadline)){Notice="NPC任务对话已过期，请重新核验；不会自动重试。";Close();}
  }
- public void Close(){dialogGeneration++;open=false;Display=null;dialogDeadline=0;entity=0;}
+ public void Close(){dialogGeneration++;open=false;Display=null;dialogDeadline=dialogIssued=0;confirming=false;entity=0;}
  public void Retire(){Close();retiredFlights.Clear();Pending=null;scope=null;negotiated=null;agreement=null;rootFloor=-1;rootFloorHash="";Notice=reportedNotice="";}
 }
