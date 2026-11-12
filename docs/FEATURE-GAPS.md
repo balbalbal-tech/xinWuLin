@@ -4131,3 +4131,13 @@ JournalRead后续fixed01通过92项真实View+state原生组件检查；normal01
 ### FG-NPC1267-CLIENT-READINESS-20261112：接线编译与启用边界
 
 [客户端接线证据表](../tests/Default1267BridgeReadiness/README.md)：独立72项方法、22项认证转发及4项取消合同测试已通过；旧r3真实Main仅4标签/28断言的detached模态与负向生命周期验证。新r4完整实际Main类型及已审项目闭包offline restore/build均0，0警告，未运行游戏。新r4程序集已独立完成detached Main4标签/28断言/9模块；另有限背包View组件完成3场/16断言/29鼠标阶段/60事件，使用受控供应者和关联回复，不是完整Main认证流程。该View前两次fixture失败（0场/0断言及1场/8断言）原样保留，不计整体通过。正向认证、WorldState/63076接纳与Store链未执行，桥接仍由关闭门阻止启用；不表示原版1267完整恢复，也不变更120秒阅读/10秒确认等NEW临时规则。历史固定点和失败证据保留。
+
+
+### Manual622 原表单运行状态增量（2026-11-12，核至 `55eea0b9`）
+
+本增量更新本索引旧 Manual622 截点的运行状态，不改写其固定原版证据或旧失败记录。
+
+- [真实 Form4/20](../tests/qa/inventory-manual-form-20261112/README.md)已经实际通过：原表单、真实 Control/View/鼠标、显式确认、待回包禁用、关闭及旧入口/新会话隔离。不能继续概括为“Form 尚未跑通”。
+- 后续独立[显示回归3/8](../tests/qa/inventory-manual-display-projection-20261112/README.md)也已实际通过：已花费后原 `$Manuallevelupcur/$ManuallevelupNeed` 显示90/20而非100/20，完整100/10/90账本；无 currentReceipt 的公开 View.Show 不显示“本次服务器已持久化”，且真实禁用点击不发请求；另经真实 Close→匹配Cancel4→当前Read5→新Open6仍显示90/20且无旧成功措辞。View.Show 投影检查与 Control 读取/重开检查分别记录，未用前者冒充后者。
+- 已按当前 main 逐项核验两套发布目录共28文件的 Git blob/长度与现存证据一致。3/8保留首次编译窗口0/0/1失败，随后仅修 metadata verifier 的0/0窗口和独立 native exit0，不倒改旧失败。原6资源、实际双日志与组件身份继续各自绑定；便携重建配方未执行。
+- 这些是显式 sender/context/权限/回包 doubles 下的真实表单验收，不证明完整 Main/auth、Host/TCP、真实服务端持久化或原GS扣费/退款。当前 View/ViewModel/Assets 与已测源相同；`55eea0b9` 的 Control/State schema22 selectedCharacter 门变更不冒称已重新跑过这两套 Form。原GS规则及完整经验系统边界保持开放。
