@@ -1,0 +1,95 @@
+{
+  "scope": "FINITE_DETACHED_MAIN_METHODS_ONLY",
+  "assemblies": [
+    {
+      "name": "MainLifecycleProbeFixture",
+      "path": "REBIND_TO_VERIFIED_RUNTIME/MainLifecycleProbeFixture.dll",
+      "bytes": 23040,
+      "sha256": "9f6bd8be765dd678ac6256034ea3307f9316cb06311562eee297bde89dd004f7",
+      "mvid": "bc35e447-af4a-4b5f-83b5-7e05f9ed654d",
+      "full_name": "MainLifecycleProbeFixture, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "evidence": "controlled-deployment-map",
+      "context_type": "GodotPlugins.PluginLoadContext"
+    },
+    {
+      "name": "Jianxia2.Client",
+      "path": "REBIND_TO_VERIFIED_RUNTIME/Jianxia2.Client.dll",
+      "bytes": 19801600,
+      "sha256": "a32a8e313fd476796c3379746a3bf39ec69bca38ee093b25e7b34792619ff052",
+      "mvid": "6392ece9-a9ac-4657-82fb-bcc1f0db70f3",
+      "full_name": "Jianxia2.Client, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "evidence": "controlled-deployment-map",
+      "context_type": "GodotPlugins.PluginLoadContext"
+    },
+    {
+      "name": "MobileWorldProtocol",
+      "path": "REBIND_TO_VERIFIED_RUNTIME/MobileWorldProtocol.dll",
+      "bytes": 254976,
+      "sha256": "3888e558661b262b05490ae9e04ebd87245503eca4fb5ba29f544485db3c1423",
+      "mvid": "d589ef45-5718-4836-b7dd-7e9f74fdf827",
+      "full_name": "MobileWorldProtocol, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "evidence": "controlled-deployment-map",
+      "context_type": "GodotPlugins.PluginLoadContext"
+    },
+    {
+      "name": "MobileAttributeProtocol",
+      "path": "REBIND_TO_VERIFIED_RUNTIME/MobileAttributeProtocol.dll",
+      "bytes": 19456,
+      "sha256": "eae6abc070df507923abedb1132d14396a24dc6f06860c8978c696902a065307",
+      "mvid": "8a3ccaea-f293-440c-bebf-e9ac74fdd9ff",
+      "full_name": "MobileAttributeProtocol, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "evidence": "controlled-deployment-map",
+      "context_type": "GodotPlugins.PluginLoadContext"
+    },
+    {
+      "name": "Jianxia2.Shared",
+      "path": "REBIND_TO_VERIFIED_RUNTIME/Jianxia2.Shared.dll",
+      "bytes": 3646976,
+      "sha256": "6d0231f13bb297a50bbcdd10768d8fafc6566bfd5c22f1d293279b8444a2b765",
+      "mvid": "92f9c47f-6c0e-40c1-a259-3329ac889154",
+      "full_name": "Jianxia2.Shared, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "evidence": "controlled-deployment-map",
+      "context_type": "GodotPlugins.PluginLoadContext"
+    },
+    {
+      "name": "GodotSharp",
+      "path": "REBIND_TO_VERIFIED_RUNTIME/GodotSharp.dll",
+      "bytes": 6193152,
+      "sha256": "4f4b7bbfd71c7c28623121034931af723c3ca67ea599cf963d672f088b18b0ff",
+      "mvid": "18a01ae6-5649-4613-9c17-63d1341be793",
+      "full_name": "GodotSharp, Version=4.6.3.0, Culture=neutral, PublicKeyToken=null",
+      "evidence": "actual-location",
+      "context_type": "Internal.Runtime.InteropServices.IsolatedComponentLoadContext"
+    },
+    {
+      "name": "MainIdentityBootstrapFixture",
+      "path": "REBIND_TO_VERIFIED_RUNTIME/MainIdentityBootstrapFixture.dll",
+      "bytes": 18432,
+      "sha256": "2dce0fb09947e51845995d4d90c64aaf2aeed80b6181fbcd28e80160c09773df",
+      "mvid": "6d695723-542e-483c-b548-3d33890c953a",
+      "full_name": "MainIdentityBootstrapFixture, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "evidence": "controlled-deployment-map",
+      "context_type": "GodotPlugins.PluginLoadContext"
+    },
+    {
+      "name": "System.Private.CoreLib",
+      "path": "REBIND_TO_VERIFIED_RUNTIME/System.Private.CoreLib.dll",
+      "bytes": 12775936,
+      "sha256": "b1d9ee654f162d62eb445e8d94584cef4e8c7c276d08f0c44b2fe26f5461598c",
+      "mvid": "b6887050-424e-49d6-93ea-315d650e204d",
+      "full_name": "System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e",
+      "evidence": "actual-location",
+      "context_type": "System.Runtime.Loader.DefaultAssemblyLoadContext"
+    },
+    {
+      "name": "GodotPlugins",
+      "path": "REBIND_TO_VERIFIED_RUNTIME/GodotPlugins.dll",
+      "bytes": 12288,
+      "sha256": "aafc84e9ed7251ff2ec7a1579f714cfc2d4cce59b86718b7542bfa697c34610b",
+      "mvid": "8d262a75-e737-4ea9-8930-5eea8a55fd4a",
+      "full_name": "GodotPlugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "evidence": "actual-location",
+      "context_type": "Internal.Runtime.InteropServices.IsolatedComponentLoadContext"
+    }
+  ]
+}
