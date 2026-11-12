@@ -4153,3 +4153,14 @@ JournalRead后续fixed01通过92项真实View+state原生组件检查；normal01
 - **Map25纹理恢复与后续解码单独记账**：887目标/873独立内容已从现存ZIP恢复并逐字核hash，不是新增转换；官方目录元数据查询当时仅覆盖20目标，另867受列表截断未覆盖，不能称缺失或已核当前main全部blob。之后一次官方Godot Image解码实际873/887通过（engine/guard/outer均0），本段证据核表绑定原始结果和独立验收hash；其正式专页尚未发布，不使用待建链接。仅证明这些已恢复PNG的解码及尺寸，不等于ImageTexture、材质、Map25 Loader、Entry或GPU通过。Map25 Loader仍未运行。
 
 来源核表见[本次证据索引](qa/map-status-evidence-20261112.json)。这些结果不替代原版GS入口/配对规则，也不将恢复字节、解码、CPU准入、Loader和玩家进入合并成“全图可玩”。
+
+
+### Map25 Loader 与原技能读条专题后续索引（2026-11-12，核至 `e7a9475a`）
+
+本段仅追加后续发布状态，不改写上文固定截点或失败。
+
+- **Map25 已有有限真实 Loader 证据**：[正式 QA](qa/map25-finite-loader-20261112.md)随 [e7a9475a](https://github.com/balbalbal-tech/xinWuLin/commit/e7a9475a1b10b719c7ea79ffc24822232307cd98)发布：一次调用16标签（不是16独立场景）、6模块身份，887纹理/材质、6965 draw实例、2322 mesh-cache条目及3067碰撞三角形。模块报告为受控部署身份，不是内存PE逐字hash或实际映射后备路径证明；排序仅验唯一rank覆盖，卸载仅验每个loader跟踪资源。无完整Catalog、Main/Ready/Auth、玩家Entry、Store、网络或GPU栅格化证明。
+- **分层证据保留**：原168的95独立PNG/98引用、Map25的873独立PNG/887引用、四核心CPU与此次Loader各自独立。Map25 [PNG专页](qa/map25-png873-decode-20261112.md)已随 `cc5f8847721401aaf5ae32776537dfd4b0134672` 发布；上段“专页尚未发布/Loader未运行”和该PNG页的旧候选状态仅代表当时截点。既有ZIP恢复不是重新转换；官方目录元数据仍只核20目标、867未覆盖而非缺失。Loader不能补作这867项官方元数据查询，也不能把旧CPU或Image解码的范围扩大。
+- **原版技能读条专题已发布**：`cbd293c9` 的[阶段选择与本地计时结束边界](feature-gaps/skill-castbar-boundary-20261112/README.md)和[原46/11046 L1关联行缺口](feature-gaps/fuhu-original-cast-row-20261112/README.md)分别记录真实193/194/195显示消费者及缺少ProgressStage/UiSpecial原行的精确关联键。普通空方法不代表全部原UI无读条，动画曲线和当前常量不等于原表行；NEW等待提示只是未实现建议，不扩大39/L1、42或服务端权限。未发布逐槽HUD修复及装备关闭文案不计完成。
+
+精确正式文件身份见[证据索引的后续补记](qa/map-status-evidence-20261112.json)；没有新增运行或全量CI结论。

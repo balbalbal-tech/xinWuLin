@@ -56,5 +56,57 @@
       "file": "RESULT.json",
       "sha256": "8f5dcd3d0659d74ee099d654101ffe2a56d8eb2ab33a695ab7603e0407a04461"
     }
-  ]
+  ],
+  "published_followup_e7a9475a": {
+    "verified_ref": "e7a9475a1b10b719c7ea79ffc24822232307cd98",
+    "previous_fields_are_historical": true,
+    "official_sources_verified": [
+      {
+        "path": "docs/qa/map25-finite-loader-20261112.md",
+        "verified_ref": "e7a9475a1b10b719c7ea79ffc24822232307cd98",
+        "git_blob": "8fd574ade8f4837c715bd4852df3504ad55d5e8c",
+        "bytes": 3226,
+        "sha256": "eba6c9441042ab7b214a065399238faa7a725a037f2a4b7739594b2d43dc937f"
+      },
+      {
+        "path": "docs/qa/map25-png873-decode-20261112.md",
+        "verified_ref": "e7a9475a1b10b719c7ea79ffc24822232307cd98",
+        "git_blob": "08cbb9314826a9be9c39ff88568e34eee151bcb8",
+        "bytes": 1800,
+        "sha256": "3bfb8ed31ac6fb13b98328d05829810e1a5dfb755fb856b4a1e3766711ec92fe"
+      },
+      {
+        "path": "docs/feature-gaps/skill-castbar-boundary-20261112/README.md",
+        "verified_ref": "e7a9475a1b10b719c7ea79ffc24822232307cd98",
+        "git_blob": "20d864e40f1bc7c210902ef3169b458bf30068d1",
+        "bytes": 5512,
+        "sha256": "d035760a8932817aadce8464610bc056ebda2a6577869e3a650061bca39a50b0"
+      },
+      {
+        "path": "docs/feature-gaps/fuhu-original-cast-row-20261112/README.md",
+        "verified_ref": "e7a9475a1b10b719c7ea79ffc24822232307cd98",
+        "git_blob": "3dac88c7dd4a806b216a77de3998bbf246f6d658",
+        "bytes": 3824,
+        "sha256": "07e5225c3e9150e21babbe5803152733c5aee3fb66f98ab0e5fa37e89f3340f1"
+      }
+    ],
+    "map25_loader": {
+      "publication_commit": "e7a9475a1b10b719c7ea79ffc24822232307cd98",
+      "labels": 16,
+      "loaded_modules": 6,
+      "textures_materials": 887,
+      "draw_instances": 6965,
+      "mesh_cache_entries": 2322,
+      "collision_triangles": 3067,
+      "scope": "one finite loader invocation; no full Catalog/Main/Ready/Auth/Entry/Store/network/GPU proof; module identities are controlled-deployment mappings, not in-memory PE hashes or actual backing-path proof"
+    },
+    "png_publication_commit": "cc5f8847721401aaf5ae32776537dfd4b0134672",
+    "original_topic_publication_commit_prefix": "cbd293c9",
+    "limits": [
+      "Prior local-decode-not-yet-published field records its original fixed point, not current publication state.",
+      "Original CPU and PNG/Image results remain separate; raw ZIP restoration is not conversion.",
+      "Official PNG metadata remains 20 covered plus 867 unqueried; Loader does not replace that query.",
+      "HUD hint implementation and equipment-close wording are not marked delivered."
+    ]
+  }
 }
