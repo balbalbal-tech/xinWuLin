@@ -1,0 +1,93 @@
+{
+  "projection": true,
+  "original": {
+    "bytes": 5705,
+    "sha256": "9684a0d535f840ff77f02719b9b1873617775820f9c2f38872ee378f04496c4f"
+  },
+  "identity": {
+    "status": "NEW_COMPONENT_STATIC_IDENTITY_ONLY",
+    "mvid": "a71e28a5-6351-4368-b0c8-259b400b1a88",
+    "original_sources": 4,
+    "generated_sources": 8,
+    "documents": 12,
+    "embedded": 12,
+    "dll": {
+      "path": "MapRetirementChecks.dll",
+      "bytes": 15360,
+      "sha256": "1859857fb54146d84b637892217fdd44439a803ef0b1c9cd79285dd598d21f1e"
+    },
+    "pdb": {
+      "path": "MapRetirementChecks.pdb",
+      "bytes": 18280,
+      "sha256": "2f2a5650acc902fbb8fddff03d3932052e9da89381b3aec14f4d5ef21e8927e2"
+    },
+    "reference": {
+      "path": "MapRetirementChecks.ref.dll",
+      "bytes": 5632,
+      "sha256": "f6a837b7909e485727c2b78460ac294c85baba1e7836d800ed19cec4c838f75d"
+    },
+    "resource": [],
+    "generated": [
+      {
+        "path": "GodotPlugins.Game.generated.cs",
+        "relative_path": "Godot.SourceGenerators/Godot.SourceGenerators.GodotPluginsInitializerGenerator/GodotPlugins.Game.generated.cs",
+        "bytes": 1253,
+        "sha256": "7870166b33f91817432f480e7b2707b22005838c67dfd6cec2256efa7b88975f",
+        "kind": "generator_output"
+      },
+      {
+        "path": "RetirementProbe_ScriptMethods.generated.cs",
+        "relative_path": "Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/RetirementProbe_ScriptMethods.generated.cs",
+        "bytes": 3481,
+        "sha256": "a363d4f64d12c56a5fb00438c307e2598999fb4bee468b4127e3f1fb32c78ec0",
+        "kind": "generator_output"
+      },
+      {
+        "path": "AssemblyScriptTypes.generated.cs",
+        "relative_path": "Godot.SourceGenerators/Godot.SourceGenerators.ScriptPathAttributeGenerator/AssemblyScriptTypes.generated.cs",
+        "bytes": 101,
+        "sha256": "21452df4bbfec9f6e39f60c915897e68432de69607613b1f098e6f99ec3ca4ef",
+        "kind": "generator_output"
+      },
+      {
+        "path": "RetirementProbe_ScriptPath.generated.cs",
+        "relative_path": "Godot.SourceGenerators/Godot.SourceGenerators.ScriptPathAttributeGenerator/RetirementProbe_ScriptPath.generated.cs",
+        "bytes": 100,
+        "sha256": "2aef01c508d6aecda3c2e6a3a0437c7e55987c8963544fb597596ae56653f08b",
+        "kind": "generator_output"
+      },
+      {
+        "path": "RetirementProbe_ScriptProperties.generated.cs",
+        "relative_path": "Godot.SourceGenerators/Godot.SourceGenerators.ScriptPropertiesGenerator/RetirementProbe_ScriptProperties.generated.cs",
+        "bytes": 370,
+        "sha256": "377dd257c180343ad1137a0717e03ec370b844779f366b747b3bbb227a719359",
+        "kind": "generator_output"
+      },
+      {
+        "path": "RetirementProbe_ScriptPropertyDefVal.generated.cs",
+        "relative_path": "Godot.SourceGenerators/Godot.SourceGenerators.ScriptPropertyDefValGenerator/RetirementProbe_ScriptPropertyDefVal.generated.cs",
+        "bytes": 37,
+        "sha256": "9867b0e97765295dafc6cd51305c753389042c552930a4f73a670a4d5ebff24f",
+        "kind": "generator_output"
+      },
+      {
+        "path": "RetirementProbe_ScriptSerialization.generated.cs",
+        "relative_path": "Godot.SourceGenerators/Godot.SourceGenerators.ScriptSerializationGenerator/RetirementProbe_ScriptSerialization.generated.cs",
+        "bytes": 648,
+        "sha256": "fdb755e112921725a18eaadc9a0b803213b44461a614a35890140c021582f0d1",
+        "kind": "generator_output"
+      },
+      {
+        "path": "RetirementProbe_ScriptSignals.generated.cs",
+        "relative_path": "Godot.SourceGenerators/Godot.SourceGenerators.ScriptSignalsGenerator/RetirementProbe_ScriptSignals.generated.cs",
+        "bytes": 383,
+        "sha256": "3ee18359bb598efd1143297444249b55d6fd2af3ccc8e0bd195375e8e7c5752a",
+        "kind": "generator_output"
+      }
+    ],
+    "script_paths": {
+      "RetirementProbe": "res://RetirementProbe.cs"
+    },
+    "loaded_or_native": false
+  }
+}

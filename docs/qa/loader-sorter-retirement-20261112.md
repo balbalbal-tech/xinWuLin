@@ -1,0 +1,11 @@
+# Loader/sorter retirement: six controlled checks
+
+One actual native window passed six labels, not six independent scenes. Four empty nodes are tracked across real UnloadMap and controlled direct successor _Process calls. This closes the prior rank-only/Forget-before-Free coverage gap without reloading Map25 or decoding textures. It does not establish full map unload, all rendering resources released, normal multi-frame scheduling, Main or player entry.
+
+The report records all six checks and global_resource_release_proven=false. Both complete 435-byte logs match exactly, with the fixed engine banner, six ordered CHECK lines and PASS after owned-node checks. Engine, guard and independent outer exited 0. Production MVID 3bbb23be is actually observed; new observer MVID a71e28a5 is static only. Native elapsed 8.041 seconds, sampled single/group RSS 167620608/209940480 bytes. Three independent process scans were empty, original identities gone and the singleton reacquired/released. Actual receipt projections preserve original raw hashes, terminal statuses and cleanup facts while omitting machine-specific invocation/environment fields.
+
+Earlier compile r1 had csc exit 0 but overall raw-identity failure because its response file referenced the old analyzer configuration. Compile r2 corrected that input binding and passed four original/eight generated PDB documents and exact ScriptPath. Native r1 was never executed: a static log-validator flaw accepted identical extra trailing lines. Native r2 rejects every unknown nonempty line and passed the actual run. Neither prior issue is rewritten as an earlier success.
+
+Lazy static-table retention is current implementation characterization; eager cleanup is not inherently a bug. OwnWorld3D does not isolate Entries, and initial nonempty Entries rejects. Read-only reflection observes IDs, no manual private clearing replaces the tested pruning. Only final owned nodes, not global caches or driver resources, are checked. The optional reconstruction recipe is unexecuted. Production changes: zero.
+
+Evidence: tests/LoaderSorterRetirementChecks. Related context: docs/qa/map25-finite-loader-20261112.md and docs/qa/map25-sorter-boundaries-20261112.md.

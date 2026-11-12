@@ -1,0 +1,9 @@
+config_version=5
+[application]
+config/name="MapRetirementChecks"
+run/main_scene="res://RetirementProbe.tscn"
+[dotnet]
+project/assembly_name="MapRetirementChecks"
+[rendering]
+renderer/rendering_method="dummy"
+renderer/rendering_method.mobile="dummy"

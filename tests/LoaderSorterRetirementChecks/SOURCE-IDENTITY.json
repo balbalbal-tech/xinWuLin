@@ -1,0 +1,51 @@
+{
+  "base": "1fc60ca2a89dc47bf71c6efd261733d11b7a96ae",
+  "source_verification_base": "603e3171d95f457d62532aa18b441642ba91e5b9",
+  "production_mvid": "3bbb23be-f568-40b0-a9fe-2abece979213",
+  "inputs": [
+    {
+      "path": "client/World/MapLoader.cs",
+      "repo_path": "client/World/MapLoader.cs",
+      "bytes": 21035,
+      "sha256": "81471e953fc4fcae4b621cbb0790c4ecba66fa88ff569837a413efc95c37407f"
+    },
+    {
+      "path": "client/World/SourceRenderOrder.cs",
+      "repo_path": "client/World/SourceRenderOrder.cs",
+      "bytes": 3959,
+      "sha256": "0cabae23d3fac2060250f07bdf4c158d48e7fb6ed7d4095ffa42d606cda5d7e6"
+    },
+    {
+      "path": "FiniteMap25Loader.dll",
+      "bytes": 97280,
+      "sha256": "091a97f45986e0afd874b56da5b46887f7e48d12dab524988f936391bf72ee13"
+    },
+    {
+      "path": "FiniteMap25Loader.pdb",
+      "bytes": 70512,
+      "sha256": "d710831f5932379b7214f8781b7385e9d155d9d7922ac94da3d549c26e73e8a8"
+    }
+  ],
+  "test_sources": [
+    {
+      "path": "RetirementProbe.cs",
+      "bytes": 4824,
+      "sha256": "c6d3116fa014cc6ac090d2d8dff9876360435911eaa0e3942947bbc1bacc796a"
+    },
+    {
+      "path": "GlobalUsings.cs",
+      "bytes": 112,
+      "sha256": "12b882f8b2d0f28ebdd076752f98d3a69d2714fd250d0f25075678f7ab140195"
+    },
+    {
+      "path": "TargetFramework.cs",
+      "bytes": 115,
+      "sha256": "f00e553550abd24f476ff3f7e3fa0acd2f82cf55e435b2547e6412faec31f504"
+    },
+    {
+      "path": "AssemblyInfo.cs",
+      "bytes": 118,
+      "sha256": "7c36cea375be81c87b8ef05e8ef53bdf7f00289926781352abbb452e9e351a40"
+    }
+  ]
+}

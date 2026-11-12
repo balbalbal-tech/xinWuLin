@@ -1,0 +1,19 @@
+{
+  "compile_r1": {
+    "original": {
+      "bytes": 5130,
+      "sha256": "9b2fce859fe970d4ac378b0bd70a8c4207dfe66e45e764544ad6fbcd31fc7864"
+    },
+    "compile_exit": 0,
+    "overall_status": "FAILED",
+    "failure": "AssertionError: raw script attribute registration mismatch",
+    "actual_script_path": "res://../../map-loader-sorter-retirement-compile-r1-output/project/RetirementProbe.cs",
+    "cause": "The response file selected the previous sorter analyzer configuration instead of the new local configuration.",
+    "correction": "r2 selects the actual configuration and verifies every analyzerconfig argument, ProjectDir, GodotProjectDir, decoded Base64 and deployed source paths. Raw expected registration remains unchanged."
+  },
+  "native_r1": {
+    "executed": false,
+    "static_defect": "Prefix-only log projection wrongly accepted identical trailing WARNING, FAIL cleanup or arbitrary lines.",
+    "correction": "r2 validates every line against one exact initial engine banner, empty lines and the complete ordered business sequence; both logs must also match byte-for-byte."
+  }
+}
