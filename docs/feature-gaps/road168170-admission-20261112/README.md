@@ -20,7 +20,7 @@ API的默认NavigationUse=NativeOnly，不准入道路；仅显式NEW-map168-poi
 
 ## 四核心、渲染与出生门
 
-道路四核心是map.json、NEW-navigation{id}.json、ground.json.gz、rendering.json.gz，区别于原生四核心的navigation.json.gz。RoadBundleContract校验结构/source身份、资源预算与纹理路径，返回audit.RuntimeAdmitted=false。bundle内digest是当前源中的诊断元数据，不能笼统声称每个常量hash都被当作装载门比较；实际RegisteredCandidate的source/geometry/matrix验证与可选协商navigation identity是另外的检查。
+道路四核心是map.json、NEW-navigation{id}.json、ground.json.gz、rendering.json.gz，区别于原生四核心的navigation.json.gz。RoadBundleContract校验结构/source身份、资源预算与纹理路径，返回audit.RuntimeAdmitted=false。bundle内digest是当前源中的诊断元数据，不能笼统声称每个常量hash都被当作装载门比较；RegisteredCandidate另核source身份及几何结构；当前worldMatrix仅核12项长度/有限值，geometry虽写入BinaryWriter缓冲区却未与registry摘要比较，不能称geometry/matrix pin已完整强制匹配。冻结输入的原字节hash和可选协商navigation identity校验须与这些运行时结构检查分开。
 
 WorldMain320–327先RequireRuntimeAdmission，再按experimentalNavigation选择专用道路loader；普通LoadConfiguredWorldMap要求原生navigation sidecar，不把道路静默降级为原生（MapLoader79–97）。道路loader验证四核心/候选后，还在entry中心和周围8个±0.05点检查road.Contains与真实ground可采样、有限高度；随后才卸旧图、创建纹理、source renderers和point-picking碰撞面（Road loader17–78）。单独PNG解码成功没有执行这些门、渲染资源创建或替换/卸载生命周期。已独立完成的r3只覆盖168：95份独立PNG经官方Image解码及尺寸检查，覆盖98目标引用，实际exit0、2.273秒，outer验收通过；不覆盖170。该纯GDScript解码结果没有验证Mono运行，日志仍保留dotnet未找到/hostfxr加载失败。旧r2字体缓存预算失败原样保留。不能据此改写RuntimeAdmitted或称道路可进入。此处引用已有运行记录，不是本专题新增执行，记录身份与范围见evidence.json。
 
