@@ -4207,3 +4207,11 @@ JournalRead后续fixed01通过92项真实View+state原生组件检查；normal01
 
 - [NEW Fuhu等待说明组件QA](qa/mobile-fuhu-waiting-gameui-20261112/README.md)随07dc07bd发布46新增、0生产：真实3组/12CHECK、1次灰点击、9个受控投影8显1藏、6公开事件及4hover证明。新Probe与复用Bootstrap分列；source-a2首次native六CHECK后失败保留。显式重新hover不证明静止指针自动恢复；受控ready/learned/阶段/RootChant输入不是实际Tick197或服务器推进，不含Main/Auth/Store/K页/OS输入。原始3源仅checksum、16生成源embedded口径不变。
 - [ExplorerStop待确认提示QA](qa/explorer-stop-pending-20261112.md)随52233f91发布1生产Stop partial修改及18新增：仅ExplorerStopProfile的本地pending提示及退休恢复；实际11检查为9受控逻辑/生命周期及2默认主题局部宽度。权限、发送、ACK行为未改，非真实Main/ACK/断线/服务端流程或完整生产主题字形遮挡验证。完整Client restore_exit=0、build_exit=0、warnings=0、errors=0；原guard/outer失败保留，精确只读后继核4PE/PDB、388登记及6Stop方法PDB接受；Client runtime未执行。窄compile原outer1亦保留，不使用已撤回普通移动early-return方案。
+
+
+### 已发布后续：取消传送受控回归与 NPC 读取超时提示（核至 a22d00ec）
+
+- `94030fd7 → 52ef80dd → a22d00ec`：先发布13新增 tests/QA、0生产，再发布NPC两生产文件（1修改Main、1新增helper）及18其它新增；以下仅追加新证据，不改写历史截点。
+- [取消传送受控CPU QA](qa/portal-cancel-controlled-20261112.md)：真实TickPortalTravel与Escape取消body切片、真实Shared DTO，6 CHECK/PASS及csc/CPU/guard/outer均0、编译日志空。sender/contact/health/position completion是受控输入，不是实际键盘路由、ACK/网络或Main/Auth/Store。清场中间2空扫描pending记录保留，最终独立3扫/原身份消失/flock另有证据。
+- [NPC读取超时提示及兼容说明](../tests/NpcReadTimeoutNotice/README.md)：实际18 CHECK/PASS含2个selector-only及1个计数；真实catalog/JSON/State接纳菜单、受控时钟的严格30000/30001ms边界通过。周期入口Main接线+helper只改NEW提示，Close、严格>30秒与权限协议不变。原CLI的1个CS2023警告保留，未为消警告重跑；完整Client另有restore_exit=0、build_exit=0、warnings=0、errors=0，1865输入/1532源+2480生成/4PE-PDB/388登记，Client runtime未执行。
+- NPC新增当前切片兼容检查确认portal两body及Escape条件逐字不变，仅offset+51；旧Portal整Main历史SHA/validator不改，新检查不是重跑CPU6。两包便携配方未执行，空CI/零Actions不代表CI通过。新ReadNpc入口候选与K页面/其它未发布结果不计为本段完成；原版11046L1及主链未测边界保持。
