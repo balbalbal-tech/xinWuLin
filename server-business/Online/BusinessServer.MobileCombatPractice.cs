@@ -153,7 +153,7 @@ public sealed partial class BusinessServer
             CanSupply=skill is not null&&contact&&skill.Gas<10&&skill.Casts.Count<32&&(skill.Supplies?.Count??0)<31&&
                 skill.Casts.LastOrDefault() is {Status:not "pending"} supplyLast&&Now>=supplyLast.CooldownUntilMs&&MobilePracticeAdmission(peer,true) is null,
             Code=code,PolicyId=MobilePracticeSkillPolicy.ProfileFor(_store.State).Policy,CombatNamespace="new-mobile-practice/gs35-v1",
-            Provenance=MobileEquipmentCombatEnabled?MobileEquipmentCombatPolicy.Provenance:peer.CombatFuhuAccepted?"NEW level2 practice lessons; GS46 L1 root formula and three dispatch byte draws; actual MP8; selected-target 633ms schedule; no Type2 subskill or original missile collision claim.":"NEW explicit level2 practice lesson; pinned GS35/177/178 formula reconstruction; independent Gas10; no task273 or original level12 acquisition claim.",
+            Provenance=AppendMobilePracticeAvailability(peer,session,MobileEquipmentCombatEnabled?MobileEquipmentCombatPolicy.Provenance:peer.CombatFuhuAccepted?"NEW level2 practice lessons; GS46 L1 root formula and three dispatch byte draws; actual MP8; selected-target 633ms schedule; no Type2 subskill or original missile collision claim.":"NEW explicit level2 practice lesson; pinned GS35/177/178 formula reconstruction; independent Gas10; no task273 or original level12 acquisition claim."),
             ContactKey="yesou",LearningToken=contact?menu!.Token:"",ContactExpiresUnixMs=contact?menu!.Expires:0,
             MovementSession=session,PositionRevision=actor.Revision,Learned=learned,
             TargetCreationGeneration=MobilePracticeVisibleTargetGeneration(peer),
