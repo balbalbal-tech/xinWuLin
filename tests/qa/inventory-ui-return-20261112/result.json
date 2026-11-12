@@ -1,0 +1,79 @@
+{
+  "status": "NATIVE_COMPONENT_UI7_AND_LIMITED_MAPPING_ONLY",
+  "loaded_receipt_sha256": "3cc4076387566ae59df7e8d46e4f7f53a4efc478ce3e4bdac30a566c59affafd",
+  "log_sha256": "7274f578b77bd5813da81ebea80e355e42317e5e273058b64e2f12d722616b5f",
+  "cases": [
+    "detail_back_preserves_filter_page_and_rebinds",
+    "hidden_detail_rejects_captured_inputs_and_paging",
+    "missing_root_refresh_preserves_filter_and_clamps",
+    "actual_training_return_opens_fresh_default_bag",
+    "reopened_view_rejects_old_input_lease",
+    "owner_replacement_retires_detail_and_inputs",
+    "pending_prepared_unknown_never_reset_bag"
+  ],
+  "assertions": 196,
+  "actual_backing_path_proven": false,
+  "full_loaded_IL_proven": false,
+  "date": "2026-11-12",
+  "production_changed": false,
+  "artifacts": {
+    "pe": {
+      "name": "InventoryReturnSuccessor.dll",
+      "bytes": 403456,
+      "sha256": "c3e9449c86a2f644cb644d29d03e70453dee71004809be7b2b9965b191f72674",
+      "mvid": "9f23d37d-f27f-4576-b094-db58177444d8"
+    },
+    "pdb": {
+      "name": "InventoryReturnSuccessor.pdb",
+      "bytes": 216908,
+      "sha256": "fd09389784c47a443f8ebd0a47902e84d13c5bcb1ddce4ff2ef3ab23b2a8c06b"
+    },
+    "reference": {
+      "name": "InventoryReturnSuccessor.dll",
+      "bytes": 51200,
+      "sha256": "f65dded08f0f19103329812ba0ddf81cff0926b89f0d85fe4b29b0ddda52fd37"
+    }
+  },
+  "compile": {
+    "inputs": 33,
+    "references": 165,
+    "generated_sources": 59,
+    "pdb_documents": 92,
+    "embedded_sources": 92,
+    "input_checksum": "SHA256",
+    "generated_declared_checksum": "SHA1 plus independent SHA256 and exact EmbeddedSource bytes",
+    "ordinary_msbuild_tested": false
+  },
+  "retained_prior_execution_allocated_bytes": 69484544,
+  "new_execution_allocated_bytes": 50921472,
+  "cumulative_execution_allocated_bytes": 120406016,
+  "preparation_bytes_excluded": true,
+  "previous_attempt": {
+    "native_exit": 1,
+    "case_passes": 0,
+    "failure": "pointer_target_inside_viewport:ReadonlyItemDetailsBack",
+    "target_rect_recorded": false
+  },
+  "corrected_attempt": {
+    "prepare_exit": 0,
+    "native_exit": 0,
+    "finalize_exit": 0,
+    "close_background_bounds": [
+      -544.5,
+      -703,
+      2000,
+      2000
+    ],
+    "viewport": [
+      0,
+      0,
+      960,
+      540
+    ],
+    "actual_hovered_click_point": [
+      480,
+      270
+    ],
+    "observation_applies_to": "corrected attempt only"
+  }
+}
