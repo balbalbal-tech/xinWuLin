@@ -4195,3 +4195,15 @@ JournalRead后续fixed01通过92项真实View+state原生组件检查；normal01
 - [遗漏帧 CPU 正式 QA](qa/motion-frame-omission-cpu-20261112.md)随 `603e3171d95f457d62532aa18b441642ba91e5b9` 发布：真实 State/Shared 的4标签通过，含1个精确 RejectedTransition 枚举拒绝、0预期异常，编译/CPU均0。固定 revision20、受控帧顺序，不调用 ObservePosition，不证明真实 Host 新Move、旅行交错或 Main/Ensure/ActorView。early-return 生产候选仍撤回；其编译成功不证明恢复语义安全。首轮缺全局导入的编译失败/未run保留，后继仅补两处global using。
 - [HUD 公开输入正式 QA](qa/mobile-combat-hud-public-input-20261112/README.md)随 `3b0db0e241599e2ebbb8e8e93cfefef857444a00` 发布：旧HUD donor上实际3场/16业务CHECK/3鼠标对，11个选定字段输入事件及5诊断，9模块/20资源，完整双日志及最终验收通过。仅headless根Window1440×900的公开人工Input.ParseInputEvent，不是OS输入、完整生产根配置、Main/Auth/Store或新NEW Fuhu等待UI；a4根窗口失败、a5局部完成但警告致整体失败及其它前序失败均保留。
 - 两包恢复配方均未执行。装备滚动/关闭候选仍未发布为修复，键盘焦点验收失败未转绿；HUD缩放与地图loader/sorter退休组合仍待验证。既有Map168/25恢复、PNG、CPU、有限Loader及原11046L1未知边界保持，不累加为全地图/主链通过。空CI状态或零Actions运行不表示CI通过。
+
+
+### 已发布后续：退休清理、装备滚动焦点与 HUD resize（核至 52233f91）
+
+- 父链 `1fc60ca2 → 174ca71c → a65082fa → 0f681336 → 07dc07bd → 52233f91`：依次为地图20新增tests/QA、装备1生产View修改+19新增、HUD49新增tests/QA、Fuhu46新增tests/QA、Stop1生产修改+18新增。下述补记不改写以上历史失败截点。
+- [地图Loader/sorter退休QA](qa/loader-sorter-retirement-20261112.md)：6检查通过，仅四个空Mesh节点的真实Unload、受控直接Process和owned节点释放。不是完整地图Load、贴图/资源归零、GPU或正常多帧证明；r1 csc0但实际ScriptPath注册被拒绝、r2修正实际analyzerconfig绑定后编译的历史保留。
+- [装备滚动及焦点QA](qa/equipment-close-scroll-focus/README.md)：实际两尺寸8场/138事件，分别58业务CHECK、28焦点、18策略检查，18鼠标对及256键盘对；真实滚动、正文可达、关闭/禁用按钮焦点与有限resize已验。唯一生产View已发布，State/请求权限未改。此前布局/焦点失败及90秒timeout仍保留。完整Client restore_exit=0、build_exit=0、warnings=0、errors=0；原post-build guard仍FAILED/tool exit1，后续精确只读reader v2核全产物接受，未重编且Client runtime未执行。任意外部焦点回调竞态与Main/Auth/Host/Store仍未测。
+- [HUD resize QA](qa/mobile-combat-hud-resize-20261112/README.md)：旧HUD donor真实根Window1440×900→960×540→恢复，独立2场/14CHECK/4鼠标对、16选定字段输入事件、8观察及330个BMP字形矩形。原engine0但supervisor1/overall_success=false不改；仅单独精确历史只读reader0接受完整证据，未重跑engine。与旧3/16/3分列，不扩为NEW Fuhu UI、OS输入、GPU像素、所有Unicode或Main/Auth/Store。
+- 下述各项便携恢复配方均未执行；空CI状态/零Actions不是CI通过。原Map168/170/25分层、11046L1 ProgressStage/UiSpecial未知与主链未测边界保持。未正式发布的后续结果不纳入本段。
+
+- [NEW Fuhu等待说明组件QA](qa/mobile-fuhu-waiting-gameui-20261112/README.md)随07dc07bd发布46新增、0生产：真实3组/12CHECK、1次灰点击、9个受控投影8显1藏、6公开事件及4hover证明。新Probe与复用Bootstrap分列；source-a2首次native六CHECK后失败保留。显式重新hover不证明静止指针自动恢复；受控ready/learned/阶段/RootChant输入不是实际Tick197或服务器推进，不含Main/Auth/Store/K页/OS输入。原始3源仅checksum、16生成源embedded口径不变。
+- [ExplorerStop待确认提示QA](qa/explorer-stop-pending-20261112.md)随52233f91发布1生产Stop partial修改及18新增：仅ExplorerStopProfile的本地pending提示及退休恢复；实际11检查为9受控逻辑/生命周期及2默认主题局部宽度。权限、发送、ACK行为未改，非真实Main/ACK/断线/服务端流程或完整生产主题字形遮挡验证。完整Client restore_exit=0、build_exit=0、warnings=0、errors=0；原guard/outer失败保留，精确只读后继核4PE/PDB、388登记及6Stop方法PDB接受；Client runtime未执行。窄compile原outer1亦保留，不使用已撤回普通移动early-return方案。
