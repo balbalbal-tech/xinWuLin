@@ -65,6 +65,7 @@ public sealed partial class MobileBootstrapClient
     public bool CanUseCombatFuhu=>CanUseCombatPractice&&EnableCombatFuhu&&_combatFuhuAccepted;
     public bool CanUseCombatSecond=>CanUseCombatPractice&&EnableCombatSecond&&_combatSecondAccepted;
     public MobileCombatPracticeSnapshot CombatPractice=>new(_combatState,_combatLesson,_combatError);
+    public bool HasPendingCombatPracticeRequest=>_combatPending is not null;
     public IReadOnlyList<MobileCombatPracticeEvent> CombatPracticeEvents=>_combatEvents.AsReadOnly();
     public bool TryRequestCombatPracticeState()=>SubmitCombatPractice(OrdinaryCombatOp.StateRequest,new EmptyRequest());
     public bool TryOpenCombatPractice()=>TryOpenCombatPractice(35);

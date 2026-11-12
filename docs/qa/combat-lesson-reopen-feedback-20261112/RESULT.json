@@ -1,0 +1,75 @@
+{
+  "baseline_commit": "db9bd250c3fba091bfbc7527fa54d654e7fd182e",
+  "completed_utc": "2026-11-12T08:17:02Z",
+  "status": "PASSED_FOCUSED_MANAGED_CHECKS",
+  "candidate_source_manifest_sha256": "dc854af14136bc9bc5cdc664b1588165fd8f6b05595e537ddb569799a949b46a",
+  "guard_sha256": "aa306f1b13a7b264d1a5fa4cdbc1c9b715468f434eed2894e8a21c5aadf50986",
+  "plan_sha256": "db02b165caae82492597d333e2bbceae13f5cabe280f44527ccb293ab162d93e",
+  "receipt_sha256": "d50f0e43fb14e6102ea035e298f2ce495243cfd47b3a527e4e14e5baab921c14",
+  "commands": [
+    {
+      "name": "MobileCombatLessonLifecycle.Checks-compile",
+      "exit_code": 0,
+      "stdout_bytes": 129,
+      "stdout_sha256": "639a1057553b3150953e279df02edd43540a82579258eb5b22909aac2a0df95f",
+      "exact_output_verified": null,
+      "check_count": null
+    },
+    {
+      "name": "MobileCombatLessonLifecycle.Checks-run",
+      "exit_code": 0,
+      "stdout_bytes": 875,
+      "stdout_sha256": "26ad79ff4c9fcdf2ded465be39713eac7023909b6e599281a522856356b225d3",
+      "exact_output_verified": true,
+      "check_count": 19
+    },
+    {
+      "name": "MobileCombatLessonNpcIdentity.Checks-compile",
+      "exit_code": 0,
+      "stdout_bytes": 129,
+      "stdout_sha256": "639a1057553b3150953e279df02edd43540a82579258eb5b22909aac2a0df95f",
+      "exact_output_verified": null,
+      "check_count": null
+    },
+    {
+      "name": "MobileCombatLessonNpcIdentity.Checks-run",
+      "exit_code": 0,
+      "stdout_bytes": 1026,
+      "stdout_sha256": "6adcb3a5049a79d2a192666aa51638fe7548a1245f8a1d13be7e7ad10ae5c7c8",
+      "exact_output_verified": true,
+      "check_count": 20
+    },
+    {
+      "name": "MobileCombatLessonReopenFeedback.Checks-compile",
+      "exit_code": 0,
+      "stdout_bytes": 129,
+      "stdout_sha256": "639a1057553b3150953e279df02edd43540a82579258eb5b22909aac2a0df95f",
+      "exact_output_verified": null,
+      "check_count": null
+    },
+    {
+      "name": "MobileCombatLessonReopenFeedback.Checks-run",
+      "exit_code": 0,
+      "stdout_bytes": 1525,
+      "stdout_sha256": "c4e6622a912f7e46198131a7834171fa0dc01ee896b313c5c6d24503eb1bd636",
+      "exact_output_verified": true,
+      "check_count": 24
+    }
+  ],
+  "total_seconds": 6.668,
+  "max_sampled_rss_bytes": 168714240,
+  "counted_run_output_bytes": 12193295,
+  "combined_command_log_bytes": 3813,
+  "identities_unchanged": true,
+  "lock_release_confirmed": true,
+  "exclusions": [
+    "full Main",
+    "Host",
+    "Store",
+    "TCP",
+    "native Godot",
+    "real warning timer",
+    "real NPC source dispatcher",
+    "in-game acceptance"
+  ]
+}

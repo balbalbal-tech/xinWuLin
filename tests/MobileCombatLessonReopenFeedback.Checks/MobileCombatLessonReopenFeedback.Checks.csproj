@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><LangVersion>12</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AssemblyName>MobileCombatLessonReopenFeedback.Checks</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../shared/Jianxia2.Shared.csproj" />
+    <ProjectReference Include="../../shared/MobileWorldProtocol/MobileWorldProtocol.csproj" />
+    <Compile Include="Bootstrap.Excerpts.cs;Main.Excerpts.cs;LessonUi.Excerpts.cs;HudUi.Excerpts.cs;Values.Excerpts.cs;Asset.Excerpt.cs;GodotDoubles.cs;SessionDoubles.cs;MainUiDoubles.cs;Retirement.Excerpt.cs;RetirementDoubles.cs;Program.cs" />
+    <Compile Include="../../client/Business/MobileCombatShortcutBook.cs" Link="Whole/MobileCombatShortcutBook.cs" />
+    <Compile Include="../../client/Networking/MobileBootstrap/MobileEquipmentCombatLaunchOptions.cs" Link="Whole/MobileEquipmentCombatLaunchOptions.cs" />
+    <Compile Include="../../client/Business/BusinessMain.MobileCombatLesson.cs" Link="Whole/BusinessMain.MobileCombatLesson.cs" />
+    <Compile Include="../../client/Business/MobileCombatLessonReopenFeedback.cs" Link="Whole/MobileCombatLessonReopenFeedback.cs" />
+  </ItemGroup>
+</Project>
