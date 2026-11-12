@@ -7,19 +7,35 @@ namespace Jianxia2.Client.UI;
 internal sealed partial class NewDefault1267View:Control
 {
  NewDefault1267ClientState state=null!;Action<string> action=null!;Action close=null!;
- PanelContainer panel=null!;Label body=null!;Button confirm=null!,dismiss=null!;string next="";
+ PanelContainer panel=null!;ScrollContainer reading=null!;Label body=null!;
+ object? shownReply;bool shownWaiting,hadPresentation;Button confirm=null!,dismiss=null!;string next="";
  internal void Configure(NewDefault1267ClientState state,Action<string> action,Action close)
  {this.state=state;this.action=action;this.close=close;ZIndex=4000;Ui.Fill(this);MouseFilter=MouseFilterEnum.Ignore;Visible=false;
-  panel=new(){Theme=Ui.MakeTheme(),MouseFilter=MouseFilterEnum.Stop};AddChild(panel);panel.SetAnchorsAndOffsetsPreset(LayoutPreset.Center);panel.Position=new(-320,-200);panel.Size=new(640,400);
-  var box=new VBoxContainer();panel.AddChild(box);body=new(){AutowrapMode=TextServer.AutowrapMode.WordSmart,CustomMinimumSize=new(600,300),SizeFlagsVertical=SizeFlags.ExpandFill};box.AddChild(body);
+  panel=new(){Theme=Ui.MakeTheme(),MouseFilter=MouseFilterEnum.Stop};AddChild(panel);panel.SetAnchorsPreset(LayoutPreset.Center);
+  var box=new VBoxContainer();panel.AddChild(box);
+  reading=new ScrollContainer{HorizontalScrollMode=ScrollContainer.ScrollMode.Disabled,SizeFlagsVertical=SizeFlags.ExpandFill};box.AddChild(reading);
+  body=new(){AutowrapMode=TextServer.AutowrapMode.WordSmart,CustomMinimumSize=new(0,300),SizeFlagsHorizontal=SizeFlags.ExpandFill,SizeFlagsVertical=SizeFlags.ExpandFill};reading.AddChild(body);
   confirm=new(){Text="核验"};dismiss=new(){Text="关闭"};box.AddChild(confirm);box.AddChild(dismiss);
   confirm.Pressed+=()=>{if(Visible&&state.CanAct&&next.Length>0){confirm.Disabled=true;action(next);}};dismiss.Pressed+=()=>close();
+  Resized+=LayoutPanel;LayoutPanel();
+ }
+ private void LayoutPanel()
+ {
+  // Offsets are relative to the center anchors, unlike Control.Position.
+  // Keep the text/font and buttons intact; only the reading area scrolls on short viewports.
+  float width=Mathf.Min(640,Mathf.Max(0,Size.X-12)),height=Mathf.Min(400,Mathf.Max(0,Size.Y-12));
+  panel.OffsetLeft=-width/2;panel.OffsetRight=width/2;panel.OffsetTop=-height/2;panel.OffsetBottom=height/2;
  }
  internal void Refresh()
  {
-  Visible=state.IsOpen;MouseFilter=Visible?MouseFilterEnum.Stop:MouseFilterEnum.Ignore;if(!Visible)return;
+  Visible=state.IsOpen;MouseFilter=Visible?MouseFilterEnum.Stop:MouseFilterEnum.Ignore;if(!Visible){hadPresentation=false;shownReply=null;return;}
   var r=state.Display;bool committed=r?.Status=="Committed"&&r.PersistenceAcknowledged&&state.Pending is null&&!state.OutcomeUnknown&&(r.Phase is "Active" or "Completed");next="";long localSeconds=(state.LocalRemainingMilliseconds+999)/1000;
-  if(r is null||(state.IsReading&&state.Pending?.Request.Operation=="BeginAccept"))body.Text=state.IsReading?$"1267 · 等待来源对白，等待也计入120秒。本地剩余上界约{localSeconds}秒。":"1267 · 等待服务端核验。";
+  // Display is replaced only by an admitted reply; countdown refreshes retain it.
+  // Never use body.Text as identity: it contains the changing local countdown.
+  bool waiting=r is null||(state.IsReading&&state.Pending?.Request.Operation=="BeginAccept");
+  bool resetReading=!hadPresentation||!ReferenceEquals(shownReply,r)||shownWaiting!=waiting;
+  shownReply=r;shownWaiting=waiting;hadPresentation=true;
+  if(r is null||waiting)body.Text=state.IsReading?$"1267 · 等待来源对白，等待也计入120秒。本地剩余上界约{localSeconds}秒。":"1267 · 等待服务端核验。";
   else
   {
    body.Text=$"NEW 任务1267 · {r.Phase} · 累计经验 {r.TotalExperience}\n";
@@ -41,6 +57,7 @@ internal sealed partial class NewDefault1267View:Control
    else body.Text+=r.Code;
   }
   if(state.Pending is{} pending)body.Text+=pending.Mutation?"\n写入请求在途；关闭不取消、不回滚。结果未知时只读核对，不能自动重试。":"\n核验请求在途；关闭不取消该请求，待它消解后才能重新核验。";
+  if(resetReading)reading.ScrollVertical=0;
   next=state.AvailableAction;
   string? snapshotLabel=r?.Status=="Snapshot"&&state.Pending is null&&!state.OutcomeUnknown&&next.Length==0?r.Phase switch{"NotAccepted"=>"前往发布NPC","Active"=>"进行中","Ready"=>"前往核验NPC","Completed"=>"已完成",_=>null}:null;
   confirm.Text=snapshotLabel??(committed?(r!.Phase=="Active"?"已接取":"已提交"):next switch{"Acknowledge"=>"确认本页","BeginAccept"=>"阅读接取对白","BeginSubmit"=>"核验提交","ExecuteAccept"=>"确认接取","ExecuteSubmit"=>"确认提交",""=>"等待服务端",_=>"核验"});confirm.Disabled=!state.CanAct||next.Length==0||(r?.Status is "Page" or "Capability")&&state.LocalRemainingMilliseconds==0;

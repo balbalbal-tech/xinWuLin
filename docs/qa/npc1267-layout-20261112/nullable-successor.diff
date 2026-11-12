@@ -1,0 +1,11 @@
+--- v2
++++ v3
+@@ -35,7 +35,7 @@
+   bool waiting=r is null||(state.IsReading&&state.Pending?.Request.Operation=="BeginAccept");
+   bool resetReading=!hadPresentation||!ReferenceEquals(shownReply,r)||shownWaiting!=waiting;
+   shownReply=r;shownWaiting=waiting;hadPresentation=true;
+-  if(waiting)body.Text=state.IsReading?$"1267 · 等待来源对白，等待也计入120秒。本地剩余上界约{localSeconds}秒。":"1267 · 等待服务端核验。";
++  if(r is null||waiting)body.Text=state.IsReading?$"1267 · 等待来源对白，等待也计入120秒。本地剩余上界约{localSeconds}秒。":"1267 · 等待服务端核验。";
+   else
+   {
+    body.Text=$"NEW 任务1267 · {r.Phase} · 累计经验 {r.TotalExperience}\n";

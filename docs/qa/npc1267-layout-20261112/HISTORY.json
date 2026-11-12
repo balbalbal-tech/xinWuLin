@@ -1,0 +1,38 @@
+{
+  "failures": [
+    {
+      "label": "npc1267-late-reply-native-20261112-once-v1",
+      "reason": "Probe version contract0.0 vs actual1.0;0 business cases",
+      "receipt_sha256": "e37e52e42a9663525203ca867bb98eeebdecdf1f882a54acacc52c2449fadf9b",
+      "raw_log_sha256": "1cf257a530355f0327cd67376dedd2c1c8ffc72dd784a8021df0ed989fd7173f",
+      "raw_log_bytes": 1818,
+      "not_rewritten": true
+    },
+    {
+      "label": "npc1267-late-reply-native-20261112-once-v2",
+      "reason": "identity passed; dismiss_inside failure;0 cases",
+      "receipt_sha256": "431ce4ff85d8152115e801a31b6733493de29c67f7ebcc7567ff8acb36a420da",
+      "raw_log_sha256": "db8ecd67fb74f61210043d4997d2112255369baa1bdb23129c48cc0b27a3b506",
+      "raw_log_bytes": 638,
+      "not_rewritten": true
+    },
+    {
+      "label": "npc1267-late-reply-diagnostic-native-20261112-once-v1",
+      "reason": "Node parent geometry exposed negative panelposition;0 cases",
+      "receipt_sha256": "e1eb362cd73fd69f6af4ce82160239ae4f79299faf21c517634696fdb450ad95",
+      "raw_log_sha256": "9f4c9133ca682d5aac94e7a696943e21b8095ef19d2346c9f988e770d4d0f9db",
+      "raw_log_bytes": 1120,
+      "not_rewritten": true
+    },
+    {
+      "label": "npc1267-late-reply-canvas-native-20261112-once-v1",
+      "reason": "actual CanvasLayer reproduced negativepaneloffsets;0 cases",
+      "receipt_sha256": "6dd5cf09dfea8347c13f787fd1f83b593772a695df5e667a8373e19a0c44ca6d",
+      "raw_log_sha256": "2fb6ca8e0dbd41826fa82c46669451e5c244dca0af5aa8af1f6a31ddb07caba0",
+      "raw_log_bytes": 1330,
+      "not_rewritten": true
+    }
+  ],
+  "compile_v1": "CS8602;no component accepted;nullable condition successor preserves Boolean logic",
+  "outer": "First read-only native outer ran before cleanup report existed and failed;after actual independentcleanup same saved run reverified0.No native rerun."
+}

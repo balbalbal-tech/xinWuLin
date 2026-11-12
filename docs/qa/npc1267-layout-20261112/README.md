@@ -1,0 +1,6 @@
+# layout correction with finite native evidence
+Production fix replaces negativePosition aftercenteranchors with symmetricoffsets and boundedviewport margins, adds scrollable reading area outside actionbuttons, and preserves same-page scroll across countdownrefresh. New admittedreply/displaycycle resets to top. State/codec/authorization/operation gates unchanged. Nullable-only followup restores explicitnull flow with warnings-as-errors retained.
+
+Actualcomponent compile0,0diagnostics; native8/104; dual1751B logs identical. Actualpanel960:[160,70,640,400],640:[6,6,628,348]. Bothsizes passed realinput,three temporal sequences,actualoverflow/wheel,samepageoffset,nextpage/reopenreset,resizewithout request/deadlinerenewal. Initial unfixedfailures andCS8602 retained byidentity; nofailedrun rewritten. Fiveactualmodules/4rawScriptPath attributes recorded. This is finitecomponent, notwholeMain.
+
+FullClient integration restore/build both0,0warnings/errors. Actual1531Compile items include1528 requiredClient sources;4 PE/PDB artifacts verified, newClientMVID601df52b-a72b-47a8-9ce6-913e84fdce56. This is compilation only; no new fullClient DLL execution. Finite native8 used the separately pinned narrowcomponent, not this fullClient assembly. NoAuth/Directory/Storepositivechain,oldowner+nonzero-scrollcombinedcase,realnetwork,MainReady orGPUvisualapproval claimed.
