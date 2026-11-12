@@ -1,0 +1,8 @@
+CHECK both_payloads_real_transport_complete_dto
+CHECK revision20_current_frame_nonnull
+CHECK same_owner_revision21_no_new_owner
+CHECK same_revision20_bytes_stale_scope_null
+CHECK revision21_current_frame_nonnull
+CHECK regression19_exact_revision_error
+CHECK rejection_preserves_revision21_gate
+PASS ordinary_revision_handoff 7 1
