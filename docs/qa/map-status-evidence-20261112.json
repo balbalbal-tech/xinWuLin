@@ -161,4 +161,118 @@
       "scope": "controlled real consumers; no Auth/Store/full Main/Pump/Actor/FX/native"
     }
   }
+,
+  "finite_followup_cb66560c": {
+  "verified_ref": "cb66560cc38ffeb61fbe3c5b5ef183162f3ec730",
+  "published": [
+    {
+      "commit": "1939041c",
+      "qa": "docs/qa/configured-actor-coordinate-leaf-20261112.md",
+      "checks": 6,
+      "loaded_production_modules": 2,
+      "resource_release_proven": false
+    },
+    {
+      "commit": "c0ccbe01",
+      "qa": "docs/qa/road-presentation-motion-cpu-20261112.md",
+      "checks": 14,
+      "exact_exceptions": 10,
+      "scope": "short direct routes CPU only; no Godot/Main/authority"
+    },
+    {
+      "commit": "4e90df9e",
+      "qa": "docs/qa/npc1267-layout-20261112/README.md",
+      "production_files": 1,
+      "finite_native_sequences": 8,
+      "assertions": 104,
+      "full_client": "restore_exit=0, build_exit=0, warnings=0, errors=0; Client runtime not executed",
+      "old_owner_with_nonzero_scroll": "Previously admitted old-owner transition with nonzero scroll not established; separate2/44 covers retired requests, duplicate replies and foreign Character owner rejection",
+      "resize_exact_scroll_offset_preservation": false,
+      "same_page_countdown_offset_and_new_page_reset": "passed",
+      "scroll_late2": "separate published evidence cb66560c below"
+    },
+    {
+      "commit": "708fee99",
+      "qa": "docs/qa/ordinary-receive-fence-cpu-20261112.md",
+      "added_tests_qa": 14,
+      "production_files": 0,
+      "checks": 10,
+      "included_exact_exceptions": 5,
+      "scope": "object-reference/local mode echo, not auth/network/valid frame"
+    },
+    {
+      "commit": "048c2bd4",
+      "qa": "docs/qa/ordinary-revision-handoff-cpu-20261112.md",
+      "added_tests_qa": 14,
+      "production_files": 0,
+      "checks": 7,
+      "included_exact_exceptions": 1,
+      "scope": "same object owner revision20/21/19; simulated ack/alive, no auth/network"
+    },
+    {
+      "commit": "9e6ccd9d2f18320d06ff8767a009253a2ff97657",
+      "qa": "docs/qa/mobile-fuhu-waiting-feedback-2026-11-12/README.md",
+      "production_files": 2,
+      "added_tests_qa": 28,
+      "controlled_method_checks": 20,
+      "full_client": "restore_exit=0, build_exit=0, warnings=0, errors=0; Client runtime not executed",
+      "scope": "NEW on-demand explanation, not persistent castbar; actual Tick/RootChant/UI/197/Pump not tested",
+      "first_compile_failure_preserved": "CS1537, no run"
+    },
+    {
+      "commit": "cb66560cc38ffeb61fbe3c5b5ef183162f3ec730",
+      "qa": "docs/qa/npc1267-scroll-late-20261112/README.md",
+      "production_files": 0,
+      "added_tests_qa": 21,
+      "native_checks": 2,
+      "Need": 44,
+      "additional_exact_codec_rejections": 4,
+      "scope": "real View/State/Codec with controlled pages/owner and scroll; separate from8/104",
+      "ack_pending_close_nonzero_scroll_tested": false
+    }
+  ],
+  "formal_sources": [
+    {
+      "path": "docs/qa/configured-actor-coordinate-leaf-20261112.md",
+      "blob": "7730244ea084a72a2defb4832d108bad50410476"
+    },
+    {
+      "path": "docs/qa/road-presentation-motion-cpu-20261112.md",
+      "blob": "af7c721e02ab721bdb6eb381a339169e7d5ba9c4"
+    },
+    {
+      "path": "docs/qa/npc1267-layout-20261112/README.md",
+      "blob": "a968a30292d44d3fcb94dd6560f1ce4d262f7104"
+    },
+    {
+      "path": "docs/qa/ordinary-receive-fence-cpu-20261112.md",
+      "blob": "c5a0463a84be0a92541e8bf1adbd8453d33e35c9"
+    },
+    {
+      "path": "docs/qa/ordinary-revision-handoff-cpu-20261112.md",
+      "blob": "1f9ea69ab8ee1ca20bab095a1f3ae514472b1cf7",
+      "ref": "cb66560cc38ffeb61fbe3c5b5ef183162f3ec730"
+    },
+    {
+      "path": "docs/qa/mobile-fuhu-waiting-feedback-2026-11-12/README.md",
+      "blob": "260acc94ee202bb0f081eb117b6f4e130e80c925",
+      "ref": "cb66560cc38ffeb61fbe3c5b5ef183162f3ec730"
+    },
+    {
+      "path": "docs/qa/npc1267-scroll-late-20261112/README.md",
+      "blob": "da975ce20a1c64ab4ac0b3fac434e78bc40d5270",
+      "ref": "cb66560cc38ffeb61fbe3c5b5ef183162f3ec730"
+    }
+  ],
+  "hud_native_followup": "a4 failed: 3 assertions,1 diagnostic,0 clicks,0 complete cases; not published success or established production bug",
+  "unchanged_limits": [
+    "layered PNG/CPU/Loader evidence",
+    "original11046L1 row unknown",
+    "Main/Auth/Store positive chain not tested",
+    "1267 bridge disabled"
+  ],
+  "Fuhu_successor_included": true,
+  "hud_a5": "Unpublished a5: engine0 and local3cases/16CHECK/3mouse executed, guard/outer1 on extra screen-transform WARNING; overall failed; rootWindow failure not superseded",
+  "equipment_close": "Unpublished candidate; first960x540Ordinary failed Close25.873291px<28;1CHECK/0mouse/0completed; other layout predicates not established"
+}
 }

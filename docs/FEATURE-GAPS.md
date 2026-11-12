@@ -4173,3 +4173,17 @@ JournalRead后续fixed01通过92项真实View+state原生组件检查；normal01
 - **数字反馈消费者已有有限方法证据**：`bc30c09d` 的[正式 QA](qa/mobile-combat-number-consumer-2026-11-12/README.md)随27个 tests/docs 新文件发布，0生产修改；实际编译/运行22组 CHECK 通过，保留1条 CS0414 警告及 a1 编译失败。真实有界消费者/完整 NumberAdmission 与 Queue、Creature85/87 分支的受控前提验证，不等于 Auth/Store、完整 Main/Pump、Actor/FX 或 native 验收；恢复配方未执行。
 
 以上不改写旧专题与 Map168/170、Map25 CPU/PNG/Loader、43 helper 的历史边界；未发布 NPC 后继或装备关闭文案不计完成。
+
+
+### 2026-11-12 后续证据索引（核至cb66560c，保留以上历史截点）
+
+- **坐标叶层**：[1939041c 的有限组件证据](qa/configured-actor-coordinate-leaf-20261112.md)已通过6标签；仅2个生产模块MVID为运行观察，其余身份为静态。退出时节点2→2、孤儿0→0、observer失效；`resource_release_proven=false`，不是地图Loader/Entry或GPU资源释放证明。
+- **道路表现运动**：[c0ccbe01 的CPU证据](qa/road-presentation-motion-cpu-20261112.md)已通过14标签，包含10个精确异常，两图短路径的绝对进展、终点和Reset断言。没有Godot、复杂转角、Main或权威移动链实跑。
+- **1267阅读布局**：[4e90df9e 的生产修正与QA](qa/npc1267-layout-20261112/README.md)：唯一View改为中心相对offset、阅读区滚动和展示周期复位；两尺寸有限组件真实8序列/104断言通过，另有完整Client restore/build 0/0、零警告。resize已核布局与pending/request/deadline，不证明精确保留scroll offset，范围缩小可合法clamp；同页倒计时保offset及新页回顶已核。两层不同程序集证据不能互换；没有MainReady/Auth/Directory/Store正链。下面独立新增证据仅补非零scroll下的退休请求、重复回包及外来owner拒绝；此前确实已admit的旧owner切换与非零scroll组合仍未证。
+- **普通移动迟回前门**：[708fee99 的CPU证据](qa/ordinary-receive-fence-cpu-20261112.md)为14新增tests/QA、0生产改动；10标签含5精确异常，plain object身份与本地mode echo控制输入。未覆盖合法frame、StaleScope、revision、ack/alive、认证或网络，不是实际Entry准入。
+- **同owner revision交接**：[048c2bd4 的独立CPU证据](qa/ordinary-revision-handoff-cpu-20261112.md)为14新增tests/QA、0生产修改，7标签含1精确异常。真实解码的同一revision20字节在BindEntry21后返回StaleScope/null，21返回完整Frame；拒绝回退19后仍保持21有效。object身份及ack/alive为受控前提，不补真实认证、网络或Entry链；不与前项10标签混算。
+- **NEW伏虎按需等待说明已发布**：[9e6ccd9d 的正式QA](qa/mobile-fuhu-waiting-feedback-2026-11-12/README.md)记录2生产文件及28新增tests/QA：本地正时长读条归零后，在既有条件满足时为tooltip、技能页及灰槽解释附加等待服务器阶段确认的文字，不是持续可见读条。20项受控方法实际通过；另有完整Client restore_exit=0、build_exit=0、warnings=0、errors=0，Client runtime未执行。原a1 CS1537/0run保留，实际Tick、RootChant getter、完整197/2435分发或UI未据此验证。此为NEW显示说明，原11046L1表行仍未知，不改变39/42或施放权限。
+- **1267滚动迟回新增有限证据**：[cb66560c 的正式QA](qa/npc1267-scroll-late-20261112/README.md)为21新增tests/QA、0生产修改；独立2CHECK/44Need，另4次精确codec拒绝，不混入旧8/104。真实View/State/Codec与原短页、wheel/hover/PushInput验证非零滚动时退休迟回/外来owner及重复回包的隔离、当前请求/期限保留与合法新页可用。未覆盖非零滚动时ACK在途关闭，也不证明真实Main/Auth/Store或全部资源释放；便携配方未执行。
+- **HUD后续边界**：6cea450c已发布的逐槽文字、method16与完整Client编译证据保持有效；后续GameUi a4有限native仍未通过。当前仅3显示断言、1诊断，0点击、0完成场景；hover owner命中但viewport指针及提示显示未闭合，不能写成3场/16断言完成或由此认定生产缺陷。该未发布诊断不替换原QA。a5局部SubViewport后继虽执行了3场/16CHECK/3mouse，engine退出0，但额外屏幕变换WARNING导致严格验收失败，整体仍未通过/未发布，不用于把rootWindow失败翻绿。
+
+以上不覆盖旧Map168/170/25各自PNG、CPU、有限Loader分层，不扩展43 helpers为全地图可玩。原11046L1的ProgressStage/UiSpecial行仍未证；Main/Auth/Store正向链仍未测，1267桥仍关闭。装备关闭文案仍未发布；有限补测在首960×540 Ordinary场景因关闭按钮25.873291px小于28px失败，仅1CHECK、0点击/0完成场景，其余复合布局子项不能推定通过。空CI statuses不代表CI通过。
