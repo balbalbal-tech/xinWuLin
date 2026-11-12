@@ -1,0 +1,31 @@
+{
+  "status": "PROPOSED_NOT_VALIDATED",
+  "meaning": "Controlled in-memory schema fixture; not actual saved, authenticated, earned or accepted gameplay",
+  "character": 1,
+  "generation": 1,
+  "created_unix_ms": 1700000000000,
+  "growth": {
+    "accepted_unix_ms": 1700000001000,
+    "level": 2,
+    "cost": 10,
+    "potential": 3,
+    "expected_actor_revision": 1,
+    "expected_player_revision": 1,
+    "timer_due_and_completed_unix_ms": 1700000002000,
+    "timer_completed_actor_and_player_revision": 3,
+    "task2499": 0,
+    "policy_and_hashes": "production defaults, no copied invented hash"
+  },
+  "current_actor_player_metric_revision": 5,
+  "task_schema_only": {"2968": 0, "3016": 4096, "3359": 1},
+  "learn35": {"accepted_unix_ms": 1700000003000, "skill_level": 1, "probability_seed": 123, "byte_seed": 456},
+  "learn39": {"accepted_unix_ms": 1700000004000, "skill_level": 1, "selection_seed": 789, "contact_target": 24849, "contact_creation_generation": 1},
+  "gas": 10,
+  "casts": [],
+  "supplies": null,
+  "second_fuhu_weituo_daxumi_learning": null,
+  "equipment_world_and_rng": null,
+  "prefix_and_profile_hashes": "computed by real production ProfileHashFor/WenshuProfileSha256/PracticeHash at execution",
+  "authentication": "none; do not call Capture or construct a fake registered lease",
+  "mutation": "none to any real save; all data local to new OnlineState object"
+}
