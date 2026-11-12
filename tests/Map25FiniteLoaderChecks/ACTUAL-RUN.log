@@ -1,0 +1,22 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+LOADED FINITE MAP25 EXACT ASSEMBLIES
+MAP_SOURCE_RENDERERS draws=6965 tiles=1490 frames=2322 materials=887 animations=160 instance_uniforms=0
+MAP_LOADED id=10025 sprites=5475 batches=6965 textures=887 native_polygons=1806 exact_source_geometry=true
+CHECK actual_native_loader_returned_25
+CHECK 887_actual_image_textures
+CHECK 887_texture_dimensions
+CHECK actual_mesh_material_caches_2322_887
+CHECK 6965_real_draw_instances
+CHECK all_draw_surface_arrays_and_transforms
+CHECK native_point_picking_collision_policy
+CHECK 3067_exact_native_navigation_collision_triangles
+CHECK all_2322_mesh_arrays_and_160_animation_bindings
+CHECK production_animation_step_0125
+CHECK wrong_identity_preserves_loaded_owner
+CHECK real_sorter_unique_rank_coverage_after_frames
+CHECK real_unload_clears_owner_and_caches
+CHECK disposed_native_resource_wrappers
+CHECK native_collision_body_released
+CHECK observer_collision_shape_wrapper_disposed
+PASS FINITE REAL MAP25 LOADER

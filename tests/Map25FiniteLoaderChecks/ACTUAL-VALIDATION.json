@@ -1,0 +1,100 @@
+{
+  "guard_exit": 0,
+  "actual_engine_exit": 0,
+  "outer_exit": 0,
+  "postflight_empty_scans": 2,
+  "final_scans": [
+    [],
+    []
+  ],
+  "independent_post_scans": 3,
+  "original_identity_gone": true,
+  "lock_reacquired_released": true,
+  "elapsed_seconds": 15.372826849998091,
+  "work_seconds": 5.875450106999779,
+  "peak_single_rss": 1259233280,
+  "peak_group_rss": 1302851584,
+  "allocated_output": 87056384,
+  "allocated_external": 8192,
+  "original_loaded_report": {
+    "bytes": 3981,
+    "sha256": "def25ebc66d6a90a93f570ede91c57fa349394c394008ee9fd71d7c860b99726"
+  },
+  "limits": {
+    "whole_seconds": 180,
+    "work_seconds": 120,
+    "single_rss_bytes": 3221225472,
+    "group_rss_bytes": 3758096384,
+    "output_bytes": 268435456,
+    "external_bytes": 65536,
+    "log_bytes": 65536,
+    "report_bytes": 262144,
+    "gc_bytes": 805306368
+  },
+  "actual_files": {
+    "ACTUAL-FIXTURE-COMPILE.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "EXPECTED.json": {
+      "bytes": 889,
+      "sha256": "8f3715f222440f0d6f178549cc6e88f4617207f8583a88492f22327cccb7f120"
+    },
+    "ACTUAL-RECEIPT-PROJECTIONS.json": {
+      "bytes": 24298,
+      "sha256": "c505cf75761feede4733a884188ebe37e3ecddf6283772905a7cf6ec18faeadf"
+    },
+    "ACTUAL-COMPILE-IDENTITY.json": {
+      "bytes": 1305,
+      "sha256": "fe2ff6c6f4a473b8806c5b29dee869a45532fbcb720a72b5799cf5014c68c3ce"
+    },
+    "SOURCE-IDENTITY.json": {
+      "bytes": 2810,
+      "sha256": "e8566972cbd5cf32dca93d882341e87afa9dd7b2d506b7ec5c0ce2ef0e5d831c"
+    },
+    "ACTUAL-BOOTSTRAP-COMPILE.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "INPUTS.json": {
+      "bytes": 278598,
+      "sha256": "f91850aef45da3be96dea110fde5f9a549f0fb37475d4d733318953fd6b22829"
+    },
+    "Loader25Probe.cs": {
+      "bytes": 12236,
+      "sha256": "1f3449d645271b528c2ebddce8d63e00a6f990bf6ede2736e8bf534c866a2044"
+    },
+    "ACTUAL-REPORT.json": {
+      "bytes": 870,
+      "sha256": "01e7439de28c5dc1ed25a02a800cf77330c783ad3602808c96e04caad258fa00"
+    },
+    "ACTUAL-LOADED-PROJECTION.json": {
+      "bytes": 4041,
+      "sha256": "6ece949119828d14920611d33138bdc5362bfd6ac31497e64535d62daaf3336e"
+    },
+    "GlobalUsings.cs": {
+      "bytes": 112,
+      "sha256": "12b882f8b2d0f28ebdd076752f98d3a69d2714fd250d0f25075678f7ab140195"
+    },
+    "ACTUAL-ENGINE.log": {
+      "bytes": 1028,
+      "sha256": "84a9052f84d4fa0a04512b6612da5f838a2a2c00c26f2ec370a9c90e77dd00fb"
+    },
+    "TargetFramework.cs": {
+      "bytes": 115,
+      "sha256": "f00e553550abd24f476ff3f7e3fa0acd2f82cf55e435b2547e6412faec31f504"
+    },
+    "ACTUAL-RUN.log": {
+      "bytes": 1028,
+      "sha256": "84a9052f84d4fa0a04512b6612da5f838a2a2c00c26f2ec370a9c90e77dd00fb"
+    },
+    "AssemblyInfo.cs": {
+      "bytes": 118,
+      "sha256": "7c36cea375be81c87b8ef05e8ef53bdf7f00289926781352abbb452e9e351a40"
+    },
+    "LoaderIdentityBootstrap.cs": {
+      "bytes": 4579,
+      "sha256": "219e5c2295024fd187dde43091fe28e9970229830660123db26f0dea60fa877a"
+    }
+  }
+}
