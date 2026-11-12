@@ -1,0 +1,56 @@
+{
+  "format": "repository-relative-input-lock-v1",
+  "production_ref": "73b14aa101115cb82ba362a9a6d5040d4ef559ee",
+  "materialization": "A producer must verify these exact bytes and write an absolute-path files manifest for Inputs.Load; this lock is not that runtime manifest.",
+  "files": [
+    {
+      "key": "policy",
+      "bytes": 9510,
+      "sha256": "84efbffc911021c21bb663d14679bfa3ed72e1648a9c1941c733b285db9b9bb7",
+      "path": "config/new-configured-world/quest1201-new-policy.v1.json",
+      "git_blob_sha1": "7462f7625b6cfcf57fd1ab47f37cfc637ac2dff3"
+    },
+    {
+      "key": "registry",
+      "bytes": 7512328,
+      "sha256": "a679db3057e01b1f7927ac59f4712f12bf97bcaab2a77d73c2a124ed528fb990",
+      "path": "config/new-configured-world/all31-monster-registry.v1.json",
+      "git_blob_sha1": "0c3c2c95ea945c1a85c02aa7d2305fddf7b855bc"
+    },
+    {
+      "key": "normal",
+      "bytes": 82661,
+      "sha256": "7e9548997e3870c3849c5ad6e790675248557cddb8e4e1066f7a16a6eeec221a",
+      "path": "config/new-configured-world/ordinary-guide1206-1209-source-deployment.v2.json",
+      "git_blob_sha1": "1059b2e641f126cfd7d976093784eaed2cc995b7"
+    },
+    {
+      "key": "npc",
+      "bytes": 940912,
+      "sha256": "320e81ce58726da1cf4b718ab3a8e5444aaa072380bfa288cc6ede4c60120b10",
+      "path": "config/new-configured-world/npc-readonly-source.v1.json.gz",
+      "git_blob_sha1": "23da0a93403ee108d153dd5fb5310fa98ff9cf77"
+    },
+    {
+      "key": "talk",
+      "bytes": 8387,
+      "sha256": "548e00ab08f359d8721ef805db09803a176175ae4e5d442192914d10543c1fc4",
+      "path": "config/new-configured-world/talk-family-source-dialogue.v1.json",
+      "git_blob_sha1": "db1bf2091c85e4419fe29fa2cdb6b0ed6efe3262"
+    },
+    {
+      "key": "kill",
+      "bytes": 14159,
+      "sha256": "bd3d7bfa5ee898e1cbdc23198572fdee0f7eae88ff046d0947bd2d50810ebc10",
+      "path": "config/new-configured-world/talk-kill-source-dialogue.v1.json",
+      "git_blob_sha1": "1dafa98b6f5f2d1eb801f0e9f1a486480e918e9a"
+    },
+    {
+      "key": "reviewed",
+      "bytes": 11102,
+      "sha256": "ee2e4a96a0fa0174b2afa232849cee602252f98e08c0118bdccd482283398ff5",
+      "path": "config/reviewed-task-candidates/guide1267-1269-admission.v1.json",
+      "git_blob_sha1": "8e3a3118bc502d462fb1549b96b019f1c351dd24"
+    }
+  ]
+}

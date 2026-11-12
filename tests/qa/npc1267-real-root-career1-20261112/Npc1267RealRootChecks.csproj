@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Build adapter only. Requires generated manifest/reference closure; no automatic Store run. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>Npc1267RealRootChecks</AssemblyName><LangVersion>12.0</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings><Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo><GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <DebugType>portable</DebugType><DebugSymbols>true</DebugSymbols><EmbedAllSources>true</EmbedAllSources>
+    <ChecksumAlgorithm>SHA256</ChecksumAlgorithm><Deterministic>true</Deterministic>
+    <Optimize>true</Optimize><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow><AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><WarningLevel>8</WarningLevel>
+    <EnableNETAnalyzers>false</EnableNETAnalyzers><RunAnalyzersDuringBuild>false</RunAnalyzersDuringBuild>
+    <UseAppHost>false</UseAppHost><GenerateDependencyFile>false</GenerateDependencyFile>
+    <RuntimeFrameworkVersion>8.0.34</RuntimeFrameworkVersion><RollForward>Disable</RollForward>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="Inputs.cs" />
+    <Compile Include="Budget.cs" />
+    <Compile Include="Scenario.cs" />
+    <Compile Include="ClosureIdentity.cs" />
+    <Compile Include="GlobalUsings.cs" />
+    <Compile Include="AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="All31MonsterRegistry"><HintPath>$(Npc1267ReferenceDirectory)/All31MonsterRegistry.dll</HintPath><Private>true</Private></Reference>
+    <Npc1267RequiredFile Include="$(Npc1267ReferenceDirectory)/All31MonsterRegistry.dll;$(Npc1267ReferenceDirectory)/All31MonsterRegistry.pdb" />
+    <Reference Include="Quest1201FrozenModel"><HintPath>$(Npc1267ReferenceDirectory)/Quest1201FrozenModel.dll</HintPath><Private>true</Private></Reference>
+    <Npc1267RequiredFile Include="$(Npc1267ReferenceDirectory)/Quest1201FrozenModel.dll;$(Npc1267ReferenceDirectory)/Quest1201FrozenModel.pdb" />
+    <Reference Include="QuestStoreDurability"><HintPath>$(Npc1267ReferenceDirectory)/QuestStoreDurability.dll</HintPath><Private>true</Private></Reference>
+    <Npc1267RequiredFile Include="$(Npc1267ReferenceDirectory)/QuestStoreDurability.dll;$(Npc1267ReferenceDirectory)/QuestStoreDurability.pdb" />
+    <Reference Include="GenericNewQuestCore"><HintPath>$(Npc1267ReferenceDirectory)/GenericNewQuestCore.dll</HintPath><Private>true</Private></Reference>
+    <Npc1267RequiredFile Include="$(Npc1267ReferenceDirectory)/GenericNewQuestCore.dll;$(Npc1267ReferenceDirectory)/GenericNewQuestCore.pdb" />
+    <Reference Include="All31Combat"><HintPath>$(Npc1267ReferenceDirectory)/All31Combat.dll</HintPath><Private>true</Private></Reference>
+    <Npc1267RequiredFile Include="$(Npc1267ReferenceDirectory)/All31Combat.dll;$(Npc1267ReferenceDirectory)/All31Combat.pdb" />
+    <Reference Include="NewManualLevelLedger"><HintPath>$(Npc1267ReferenceDirectory)/NewManualLevelLedger.dll</HintPath><Private>true</Private></Reference>
+    <Npc1267RequiredFile Include="$(Npc1267ReferenceDirectory)/NewManualLevelLedger.dll;$(Npc1267ReferenceDirectory)/NewManualLevelLedger.pdb" />
+    <Reference Include="QuestStore"><HintPath>$(Npc1267ReferenceDirectory)/QuestStore.dll</HintPath><Private>true</Private></Reference>
+    <Npc1267RequiredFile Include="$(Npc1267ReferenceDirectory)/QuestStore.dll;$(Npc1267ReferenceDirectory)/QuestStore.pdb" />
+    <Reference Include="QuestAuthority"><HintPath>$(Npc1267ReferenceDirectory)/QuestAuthority.dll</HintPath><Private>true</Private></Reference>
+    <Npc1267RequiredFile Include="$(Npc1267ReferenceDirectory)/QuestAuthority.dll;$(Npc1267ReferenceDirectory)/QuestAuthority.pdb" />
+    <Reference Include="All31ManualLevelAggregate"><HintPath>$(Npc1267ReferenceDirectory)/All31ManualLevelAggregate.dll</HintPath><Private>true</Private></Reference>
+    <Npc1267RequiredFile Include="$(Npc1267ReferenceDirectory)/All31ManualLevelAggregate.dll;$(Npc1267ReferenceDirectory)/All31ManualLevelAggregate.pdb" />
+    <Reference Include="Jianxia2.Shared"><HintPath>$(Npc1267ReferenceDirectory)/Jianxia2.Shared.dll</HintPath><Private>true</Private></Reference>
+    <Npc1267RequiredFile Include="$(Npc1267ReferenceDirectory)/Jianxia2.Shared.dll;$(Npc1267ReferenceDirectory)/Jianxia2.Shared.pdb" />
+  </ItemGroup>
+  <Target Name="RequireGeneratedNpc1267Closure" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(Npc1267ReferenceDirectory)' == ''" Text="NPC1267 requires generated manifest/reference closure. Set Npc1267ReferenceDirectory; ordinary ProjectReference outputs are not equivalent. See README.md." />
+    <Error Condition="'$(Npc1267DependencyManifest)' == '' Or !Exists('$(Npc1267DependencyManifest)')" Text="NPC1267 requires a generated dependency identity manifest for the exact ten-library reference closure. Set Npc1267DependencyManifest. This project does not generate it." />
+    <Error Condition="'$(Npc1267InputsManifest)' == '' Or !Exists('$(Npc1267InputsManifest)')" Text="NPC1267 requires a generated absolute-path seven-input manifest. Set Npc1267InputsManifest; inputs.lock.json is not a runtime manifest." />
+    <Error Condition="!Exists('%(Npc1267RequiredFile.Identity)')" Text="Missing exact dependency artifact: %(Npc1267RequiredFile.Identity). No automatic fallback or dependency download is provided." />
+  </Target>
+</Project>
