@@ -1,0 +1,26 @@
+{
+  "labels": [
+    "current_bad_payload_reaches_decoder",
+    "stale_transport_before_payload",
+    "stale_local_generation_before_payload",
+    "stale_receive_generation_before_payload",
+    "retired_entry_before_payload",
+    "same_retired_epoch_rejected",
+    "older_retired_epoch_rejected",
+    "newer_epoch_restores_decoder",
+    "different_actor_identity_rejected",
+    "session_retired_before_payload"
+  ],
+  "errors": [
+    "ordinary_motion_frame_budget",
+    "ordinary_motion_entry_rebind",
+    "ordinary_motion_entry_epoch",
+    "ordinary_motion_frame_budget",
+    "ordinary_motion_entry_rebind"
+  ],
+  "shared_mvid": "470b77f7-518f-459a-91f9-be0130b6b7f4",
+  "fixture_tokens": "System.Object",
+  "simulated_echo": true,
+  "authentication_proven": false,
+  "network_used": false
+}

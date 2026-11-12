@@ -1,0 +1,11 @@
+CHECK current_bad_payload_reaches_decoder
+CHECK stale_transport_before_payload
+CHECK stale_local_generation_before_payload
+CHECK stale_receive_generation_before_payload
+CHECK retired_entry_before_payload
+CHECK same_retired_epoch_rejected
+CHECK older_retired_epoch_rejected
+CHECK newer_epoch_restores_decoder
+CHECK different_actor_identity_rejected
+CHECK session_retired_before_payload
+PASS ordinary_receive_fence 10 5

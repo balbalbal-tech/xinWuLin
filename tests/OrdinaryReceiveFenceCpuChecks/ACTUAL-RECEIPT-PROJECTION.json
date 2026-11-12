@@ -1,0 +1,99 @@
+{
+  "projection": true,
+  "omissions": "Machine command/environment/grant omitted; not original raw receipt.",
+  "original_result": {
+    "bytes": 10678,
+    "sha256": "407a8ed082058348d01ed58de2e1529e93528d92a3377eb3334f3a95c2cdf35c"
+  },
+  "original_receipt": {
+    "bytes": 1424,
+    "sha256": "8900f6f2151faa75f60cbf04246e0c8b5f58b4396b61062e836f8afa3b7cc561"
+  },
+  "calls": [
+    {
+      "tool": "exec_command",
+      "arguments": {
+        "yield_time_ms": 1000,
+        "max_output_tokens": 2500
+      },
+      "command_omitted": true,
+      "result": {
+        "chunk_id": "5f4aaa",
+        "wall_time_seconds": 1.000301479,
+        "session_id": 76706,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    {
+      "tool": "write_stdin",
+      "arguments": {
+        "session_id": 76706,
+        "chars": "",
+        "yield_time_ms": 1000,
+        "max_output_tokens": 2500
+      },
+      "command_omitted": false,
+      "result": {
+        "chunk_id": "8458bb",
+        "wall_time_seconds": 1.4218414959999999,
+        "exit_code": 0,
+        "original_token_count": 33,
+        "output": "{\"status\": \"ORDINARY_RECEIVE_CPU_ACCEPTED\", \"result_sha256\": \"407a8ed082058348d01ed58de2e1529e93528d92a3377eb3334f3a95c2cdf35c\"}\n"
+      }
+    }
+  ],
+  "status": "ORDINARY_RECEIVE_CPU_ACCEPTED",
+  "failure": null,
+  "stages": [
+    {
+      "name": "compile",
+      "exit_code": 0,
+      "elapsed_seconds": 0.8360498020010709,
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "run",
+      "exit_code": 0,
+      "elapsed_seconds": 0.11940965499888989,
+      "log": {
+        "bytes": 418,
+        "sha256": "3d5a22c5314ede3ef8b1a87d9c85b1808bd021187f1830d0adc3558469344fbb"
+      }
+    }
+  ],
+  "elapsed_seconds": 6.941870457001642,
+  "peak_single_rss": 116957184,
+  "peak_group_rss": 154648576,
+  "output_allocated_bytes": 3772416,
+  "external_allocated_bytes": 8192,
+  "guard_post_scans": [
+    [],
+    [],
+    []
+  ],
+  "direct_reaped": true,
+  "lock_released": true,
+  "outer_exit": 0,
+  "outer_stdout": "{\n  \"status\": \"ORDINARY_RECEIVE_CPU_OUTER_ACCEPTED\",\n  \"result_sha256\": \"407a8ed082058348d01ed58de2e1529e93528d92a3377eb3334f3a95c2cdf35c\",\n  \"outer_sha256\": \"8900f6f2151faa75f60cbf04246e0c8b5f58b4396b61062e836f8afa3b7cc561\",\n  \"allocated_output\": 3772416,\n  \"allocated_external\": 8192,\n  \"source_documents\": 2,\n  \"mvid\": \"37cd552f-4045-44af-b01d-d471f37bbf91\",\n  \"labels\": 10,\n  \"exact_exceptions\": 5\n}\n",
+  "original_outer_execution": {
+    "bytes": 1351,
+    "sha256": "689d3af7ea331b4fad5ce3ebaccc1d1c3cf7b844530f8af75935a6d64b1fede2"
+  },
+  "independent": {
+    "scans": [
+      [],
+      [],
+      []
+    ],
+    "original_pid_start_gone": true,
+    "flock_acquired_released": true,
+    "original_cleanup": {
+      "bytes": 1190,
+      "sha256": "54af30f4e84943f83b68cfbb3fa3ff3a2ef1563a11de5a719edc4f05b7a58bb0"
+    }
+  }
+}
