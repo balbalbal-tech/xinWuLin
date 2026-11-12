@@ -1,0 +1,22 @@
+{
+  "ref": "52233f915da946297ac427ec792540bf41c7ea75",
+  "main_git_blob": "b2833b842c89f2c0c0249b52dbaeef173120b5ae",
+  "main_sha256": "3a44c4719c7fc07d02262d2986c1dc97394d18276a8606f183119361b0630460",
+  "tick": {
+    "char_start": 18039,
+    "char_end": 18778,
+    "sha256": "a7b249f5c5e7e38b1a24d56ff0f0e83abf9fa88c0818671efdb52ea56dd44597"
+  },
+  "cancel": {
+    "char_start": 48979,
+    "char_end": 49147,
+    "sha256": "093fa946f6bd2e27fe5678118e94706d85afc5a29c17fa9de4c5786b7de29208"
+  },
+  "input_condition": "        if(input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape}&&NewConfiguredPortalFeedback.CanCancelIntent(pendingPortal is not null,travelSent))",
+  "feedback_git_blob": "7d4e2773927ffe985b15fac45773963ae890e36a",
+  "feedback_sha256": "5d6a98a2002b43ddc170f81d9ddf825d65fcec2f5bfb48d7360ce1f7c36f251f",
+  "main_repo_path": "client/Business/New_ConfiguredWorldMain.cs",
+  "feedback_repo_path": "client/Business/ConfiguredWorld/NewConfiguredPortalFeedback.cs",
+  "shared_contract_repo_path": "shared/New_ConfiguredWorldContract.cs",
+  "shared_contract_sha256": "efd9f16d231fde7c03639bee6e2bbc6aa1836217cfde4ee361125f020d182b3c"
+}

@@ -1,0 +1,7 @@
+CHECK positive_exact_request_once
+CHECK cancel_then_supplied_late_position_no_send
+CHECK cancel_clears_queue_not_sent_command
+CHECK already_sent_not_locally_cancelled
+CHECK uncancelled_outstanding_resumes_after_supplied_position
+CHECK not_in_contact_retains_intent
+PASS controlled portal cancellation 6

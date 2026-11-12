@@ -1,0 +1,42 @@
+{
+  "note": "Machine-specific invocation/environment and process identifiers omitted; this is a projection.",
+  "original": {
+    "bytes": 10861,
+    "sha256": "b0898e43902b73c9a72650d953bad1ef39cf5fad89ead258623b00636ef0b26e"
+  },
+  "stage_exit_codes": [
+    0,
+    0
+  ],
+  "guard_exit": 0,
+  "outer_exit": 0,
+  "outer_original": {
+    "bytes": 439,
+    "sha256": "354fb655002daa457f3791720e510317172c7952aaad703bd24e453014942594"
+  },
+  "elapsed_seconds": 6.299529502000951,
+  "peak_single_rss": 122740736,
+  "peak_group_rss": 160710656,
+  "output_allocated_bytes": 3788800,
+  "labels": 6,
+  "exceptions_expected": 0,
+  "cleanup": {
+    "original": {
+      "bytes": 702,
+      "sha256": "cda5eeb3d16de6c23010079b75462301c328e61b14cc6b05b688068c691fa24c"
+    },
+    "three_independent_empty_scans": true,
+    "all_observed_process_identities_gone": true,
+    "lock_reacquired_released": true
+  },
+  "Main_ACK_keyboard_network_Auth_Store_executed": false,
+  "prior_proposals": "r1 and r2 were never executed; r2 moved noconfig to actual compiler argv, r3 corrected stage identity reset and pending history. The three business sources were unchanged.",
+  "intermediate_cleanup_snapshot": {
+    "bytes": 931,
+    "sha256": "e7b2608b9bb506f1a865938085b3e44d29cfe40fb692af18be8435f52a2406fb",
+    "status": "FAILED_LOCK_HELD",
+    "failure": null,
+    "empty_scans": 2,
+    "interpretation": "intermediate before third scan; final success and independent cleanup separately established"
+  }
+}

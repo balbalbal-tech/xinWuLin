@@ -1,0 +1,15 @@
+{
+  "schema": "portal-cancel-cpu6-supervisor-label-summary-v1",
+  "labels": [
+    "positive_exact_request_once",
+    "cancel_then_supplied_late_position_no_send",
+    "cancel_clears_queue_not_sent_command",
+    "already_sent_not_locally_cancelled",
+    "uncancelled_outstanding_resumes_after_supplied_position",
+    "not_in_contact_retains_intent"
+  ],
+  "report_origin": "supervisor after exact complete stdout validation",
+  "observer_state_report": false,
+  "loaded_identity_observed": false,
+  "scope": "controlled slices/direct Tick; no Main, keyboard, ACK, network or Auth/Store"
+}
