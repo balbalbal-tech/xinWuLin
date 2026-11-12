@@ -114,14 +114,17 @@ public sealed class NewTrainingEquipmentClientState
   if(f.Before is{} before&&s.StoreRevision<before.StoreRevision)throw new InvalidDataException("training_client_root_rollback");
   if(f.Before is{} same&&s.StoreRevision==same.StoreRevision&&(s.AggregateSha256!=same.AggregateSha256||s.InventorySha256!=same.InventorySha256||s.OwnedQuantity!=same.OwnedQuantity||s.Claimed!=same.Claimed||s.Equipped!=same.Equipped||s.ClaimReceiptSha256!=same.ClaimReceiptSha256||s.LastOperationReceiptSha256!=same.LastOperationReceiptSha256||s.DamagePolicySha256!=same.DamagePolicySha256||s.BaseDamage!=same.BaseDamage||s.SourceWeaponMinimum!=same.SourceWeaponMinimum||s.SourceWeaponMaximum!=same.SourceWeaponMaximum))throw new InvalidDataException("training_client_same_root_changed");
  }
- public bool Receive(NewTrainingEquipmentReply reply,NewTrainingEquipmentClientContext? current)
+ public bool Receive(NewTrainingEquipmentReply reply,NewTrainingEquipmentClientContext? current)=>Receive(reply,current,out _);
+ // Visible is a presentation result; a validated commit can arrive after the view closes.
+ public bool Receive(NewTrainingEquipmentReply reply,NewTrainingEquipmentClientContext? current,out bool acceptedCommit)
  {
+  acceptedCommit=false;
   if(!Current(current)||!flights.TryGetValue(reply.RequestId,out var f)||!SameSession(f.Context,current!))return false;
   // The network drain may run before the frame Tick. The same mutation deadline
   // must hold in either order; still validate and reconcile the late reply below.
   if((f.Request.Operation is NewTrainingEquipmentOperation.Prepare or NewTrainingEquipmentOperation.Confirm)&&Elapsed(f.At)>=30000)
   {OutcomeUnknown=true;RetirePrompt();}
-  try{return ReceiveCore(reply,current!,f);}catch{Faulted=true;if(f.Request.Operation is NewTrainingEquipmentOperation.Prepare or NewTrainingEquipmentOperation.Confirm)OutcomeUnknown=true;Last=null;RetirePrompt();IsOpen=false;throw;}
+  try{bool visible=ReceiveCore(reply,current!,f);acceptedCommit=reply.Accepted&&f.Request.Operation==NewTrainingEquipmentOperation.Confirm&&reply.Code=="committed";return visible;}catch{Faulted=true;if(f.Request.Operation is NewTrainingEquipmentOperation.Prepare or NewTrainingEquipmentOperation.Confirm)OutcomeUnknown=true;Last=null;RetirePrompt();IsOpen=false;throw;}
  }
  private bool ReceiveCore(NewTrainingEquipmentReply r,NewTrainingEquipmentClientContext c,Flight f)
  {

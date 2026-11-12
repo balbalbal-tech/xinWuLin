@@ -1,0 +1,108 @@
+{
+  "status": "PAIRED_EXACT_MAIN_RECEIPT_SEAM_ONLY",
+  "original_compile_window": {
+    "success": false,
+    "prepare": 0,
+    "compile_baseline": 0,
+    "compile_candidate": 0,
+    "finalize": 1,
+    "case_count": 0,
+    "reason": "Generic library reference-assembly validator rejected the console refout EXE characteristic. No console ran in that window."
+  },
+  "independent_posthoc": {
+    "status": "STATIC_IDENTITIES_ACCEPTED",
+    "each_pdb_documents": 9,
+    "each_embedded_sources": 9,
+    "report_sha256": "bee72384f68bbb7ff6f8d61dcc7b678eaa5220585f94823334edb486572eb330",
+    "reference_contract": "Only these two pinned console refout files: same assembly identity, expected COFF/subsystem, CLI entry zero, unique ReferenceAssemblyAttribute, 127 throw-null methods and zero resources. General library rule unchanged."
+  },
+  "console": {
+    "status": "PAIRED_EXACT_MAIN_RECEIPT_SEAM_ONLY",
+    "builds": {
+      "baseline": {
+        "cases": [
+          "current_confirm_consumed",
+          "replay_is_not_a_second_commit",
+          "unknown_request_is_not_accepted",
+          "owner_and_captured_lease_boundaries",
+          "closed_view_still_accepts_commit",
+          "deadline_late_commit_keeps_unknown_lock",
+          "noncommit_and_rejection_do_not_schedule",
+          "invalid_confirm_never_sets_out_commit",
+          "cannot_reopen_pending_confirm_but_hidden_receipt_settles",
+          "visible_bool_compatibility_and_raw_accepted_distinction"
+        ],
+        "assertions": 88,
+        "log_sha256": "09d3651399a5cf59d48181d1d2e3dd7d05da796ce7ee09249303a6d764157f7b"
+      },
+      "candidate": {
+        "cases": [
+          "current_confirm_consumed",
+          "replay_is_not_a_second_commit",
+          "unknown_request_is_not_accepted",
+          "owner_and_captured_lease_boundaries",
+          "closed_view_still_accepts_commit",
+          "deadline_late_commit_keeps_unknown_lock",
+          "noncommit_and_rejection_do_not_schedule",
+          "invalid_confirm_never_sets_out_commit",
+          "cannot_reopen_pending_confirm_but_hidden_receipt_settles",
+          "visible_bool_compatibility_and_raw_accepted_distinction"
+        ],
+        "assertions": 88,
+        "log_sha256": "09d3651399a5cf59d48181d1d2e3dd7d05da796ce7ee09249303a6d764157f7b"
+      }
+    },
+    "baseline_expected_scheduling": {
+      "replay_total": 2,
+      "unknown": 1,
+      "state_rejected_character": 1
+    },
+    "candidate_expected_scheduling": {
+      "replay_total": 1,
+      "unknown": 0,
+      "state_rejected_character": 0
+    },
+    "raw_accepted_is_not_admission": true,
+    "visible_is_not_admission": true,
+    "original_compile_window_still_failed": true,
+    "native_run": false,
+    "full_main": false,
+    "network": false
+  },
+  "pe": [
+    {
+      "kind": "baseline",
+      "sha256": "e427caf3901e8429ccedbbf9b195aed5f1fd43e301a4e23fa96bafebac3d3b42",
+      "mvid": "9be3bbd4-9e5b-45d6-bd63-0b3a97a60aed",
+      "exit_code": 0
+    },
+    {
+      "kind": "candidate",
+      "sha256": "19828e3f49bb7a8f1e59255e6247736c5c16c0edf7429d314efd98cab4bf23c6",
+      "mvid": "c1d776da-9d78-4d60-a1f9-9a24a35eadfc",
+      "exit_code": 0
+    }
+  ],
+  "receipt_sha256": {
+    "outer": "1877c04100d6755775905632ffae8f0e1160349681d8b30c4f1c1f69360890a3",
+    "result": "d78875a3dd4a0e96f0ca8d8b52c16eb72296cf8fe07dd7062dead7625e7cbbf1",
+    "acceptance": "bb426a975b835a4f587c8aa4dfb5e11daf61463b3aa6c2b238d98af67cdf667b"
+  },
+  "allocation": {
+    "retained_execution_bytes": 133173248,
+    "new_execution_bytes": 40960,
+    "cumulative_execution_bytes": 133214208,
+    "console_preparation_separately_retained_bytes": 204800
+  },
+  "assertion_count_correction": "Pre-execution static count corrected 87 to 88. Old 87 grant was never consumed; no fixture or binary changed.",
+  "scope": {
+    "actual_state": true,
+    "actual_codec_packet": true,
+    "exact_main_receive_method": true,
+    "full_main": false,
+    "real_game_connection": false,
+    "native": false,
+    "network": false,
+    "transport_presentation_scheduling_doubles": true
+  }
+}

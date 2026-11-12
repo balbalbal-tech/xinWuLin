@@ -1,0 +1,25 @@
+BASELINE
+CASE current_confirm_consumed PASS
+CASE replay_is_not_a_second_commit PASS
+CASE unknown_request_is_not_accepted PASS
+CASE owner_and_captured_lease_boundaries PASS
+CASE closed_view_still_accepts_commit PASS
+CASE deadline_late_commit_keeps_unknown_lock PASS
+CASE noncommit_and_rejection_do_not_schedule PASS
+CASE invalid_confirm_never_sets_out_commit PASS
+CASE cannot_reopen_pending_confirm_but_hidden_receipt_settles PASS
+CASE visible_bool_compatibility_and_raw_accepted_distinction PASS
+PASS receipt refresh seam: 10 cases, 88 assertions; actual state/codec and exact Main receive method; lease/presentation/refresh scheduling doubles; no full Main or network proof.
+
+CANDIDATE
+CASE current_confirm_consumed PASS
+CASE replay_is_not_a_second_commit PASS
+CASE unknown_request_is_not_accepted PASS
+CASE owner_and_captured_lease_boundaries PASS
+CASE closed_view_still_accepts_commit PASS
+CASE deadline_late_commit_keeps_unknown_lock PASS
+CASE noncommit_and_rejection_do_not_schedule PASS
+CASE invalid_confirm_never_sets_out_commit PASS
+CASE cannot_reopen_pending_confirm_but_hidden_receipt_settles PASS
+CASE visible_bool_compatibility_and_raw_accepted_distinction PASS
+PASS receipt refresh seam: 10 cases, 88 assertions; actual state/codec and exact Main receive method; lease/presentation/refresh scheduling doubles; no full Main or network proof.
