@@ -1,0 +1,130 @@
+{
+  "status": "ACCEPTED_REAL_MANUAL_CONTROL_HUD_ONLY",
+  "production_changes": 0,
+  "cases": [
+    "real_process_to_hud",
+    "actual_control_gates",
+    "actual_metadata_invalidation",
+    "actual_scene_cleanup"
+  ],
+  "assertions": 17,
+  "stages": [
+    {
+      "name": "prepare",
+      "exit_code": 0
+    },
+    {
+      "name": "native",
+      "exit_code": 0
+    },
+    {
+      "name": "finalize",
+      "exit_code": 0
+    }
+  ],
+  "compile": {
+    "PE": {
+      "bytes": 295424,
+      "sha256": "f8530cb32e914ae37b55b25d95662ac72b0dd25b17214454478ca221c759e039",
+      "mvid": "c63d0199-d65a-4a50-ae87-0f6a1d82f056"
+    },
+    "PDB": {
+      "bytes": 146516,
+      "sha256": "dd56bf955dc2bfd480e6bcf5d0a240764c283854546f403b6644732a780b2007"
+    },
+    "reference_PE": {
+      "bytes": 37888,
+      "sha256": "c3a259e496a83d79c19f25ee7ccad037aa1e982c45f4452a4a95d051d022de79"
+    },
+    "input_documents": 21,
+    "generated_documents": 47,
+    "embedded_documents": 68,
+    "private_input_identity": {
+      "bytes": 86549,
+      "sha256": "06e32c26b131c9753724c3903bcfe5a726d6c7e25ddf3d23977c25fe14e203fd"
+    },
+    "reference_count": 165,
+    "Shared_sources": 271,
+    "Shared_resources": 11,
+    "report": {
+      "bytes": 2055734,
+      "sha256": "39b951b70ea3996af2677351b149c6d75279132a715568bea44c48f4dba329eb"
+    },
+    "warnings": 0,
+    "errors": 0
+  },
+  "native": {
+    "loaded_receipt": {
+      "bytes": 3188,
+      "sha256": "71f013d46649c33373de362de599ee2272ba57e0d150b18d4b5fd6a60cefbd8e"
+    },
+    "acceptance": {
+      "bytes": 418,
+      "sha256": "e5bca70d889125aa3f80e92ae57ab09c0ff6c7b8980bcc869fe49e6ab75d9e99"
+    },
+    "log": {
+      "bytes": 342,
+      "sha256": "d0620d6cbf8552c0c91cec2dbcb48237c5f93a56dc374ce35dd6c683f39f9689"
+    },
+    "outer": {
+      "bytes": 1215,
+      "sha256": "a32c6d1d0d73227a37d8997a7d418a5b35b6faa45ed880cdf0ef35f75d7e67de"
+    },
+    "result": {
+      "bytes": 12253,
+      "sha256": "f2ea029174c72145341d478b32077b4dcbd6e5e4bae968f2fe17258e31ecf28d"
+    },
+    "protected_pins": 2011,
+    "elapsed_seconds": 8.995690445008222,
+    "peak_sampled_group_rss": 257843200,
+    "cleanup_errors": [],
+    "empty_terminal_scans": 2,
+    "lock_released": true,
+    "lock_closed": true
+  },
+  "allocation": {
+    "retained_before_native": 147718144,
+    "mirror": 21520384,
+    "native_cache_and_logs": 1273856,
+    "supervisor": 548864,
+    "external": 8192,
+    "new_native": 23351296,
+    "cumulative": 171069440,
+    "preparation_excluded": true
+  },
+  "scope": {
+    "real": [
+      "complete Manual Control",
+      "SceneTree _Ready/_Process",
+      "Label/Button/Theme/FontFile",
+      "metadata",
+      "QueueFree invalidity"
+    ],
+    "doubles": [
+      "sender",
+      "current context",
+      "enabled/permission callbacks",
+      "schema14 reply values"
+    ],
+    "not_proven": [
+      "manual form View.Show",
+      "full Main",
+      "live communication",
+      "Host/TCP",
+      "GPU pixels",
+      "server persistence",
+      "OS focus"
+    ],
+    "loaded_mapping": "typed component and Shared metadata/resources versus controlled deployment",
+    "actual_backing_path_for_mapped_modules": false,
+    "full_loaded_IL": false
+  },
+  "prior_entry_failure": {
+    "reason": "mistyped manifest argument rejected before lock/stages/SDK",
+    "exit_code": 1,
+    "cases": 0,
+    "allocation": 12288,
+    "preserved": true,
+    "not_reclassified_as_success": true
+  }
+}
