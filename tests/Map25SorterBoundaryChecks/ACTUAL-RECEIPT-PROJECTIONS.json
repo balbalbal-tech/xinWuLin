@@ -1,0 +1,214 @@
+{
+  "compile": {
+    "projection_note": "Command strings and environment omitted to exclude machine paths and grant data. Original raw receipt/result hashes retained; this projection is not original raw bytes.",
+    "original_receipt": {
+      "bytes": 1405,
+      "sha256": "42886f3a64e65b898f46367eeaef5ac8132e02470272f2891fc0cf2834a4c6fc"
+    },
+    "original_result": {
+      "bytes": 5895,
+      "sha256": "385ac776a5f3d81728c7239399cf76b929d8a05c1b41597a273cabf380d72ea0"
+    },
+    "calls": [
+      {
+        "tool": "exec_command",
+        "arguments": {
+          "yield_time_ms": 1000,
+          "max_output_tokens": 2500
+        },
+        "command_omitted": true,
+        "result": {
+          "chunk_id": "115417",
+          "wall_time_seconds": 1.001652035,
+          "session_id": 96742,
+          "original_token_count": 0,
+          "output": ""
+        }
+      },
+      {
+        "tool": "write_stdin",
+        "arguments": {
+          "session_id": 96742,
+          "chars": "",
+          "yield_time_ms": 1000,
+          "max_output_tokens": 2500
+        },
+        "command_omitted": false,
+        "result": {
+          "chunk_id": "4bd3b2",
+          "wall_time_seconds": 1.029327274,
+          "exit_code": 0,
+          "original_token_count": 33,
+          "output": "{\"status\": \"MAP25_SORTER_COMPILE_ACCEPTED\", \"result_sha256\": \"385ac776a5f3d81728c7239399cf76b929d8a05c1b41597a273cabf380d72ea0\"}\n"
+        }
+      }
+    ],
+    "status": "MAP25_SORTER_COMPILE_ACCEPTED",
+    "failure": null,
+    "stage_exit_codes": [
+      0
+    ],
+    "stage_seconds": [
+      1.0816929429965967
+    ],
+    "elapsed_seconds": 7.6613669020007364,
+    "peak_single_rss": 140595200,
+    "peak_group_rss": 177868800,
+    "limits": {
+      "whole_seconds": 90,
+      "compile_seconds": 30,
+      "single_rss_bytes": 536870912,
+      "group_rss_bytes": 671088640,
+      "gc_bytes": 268435456,
+      "output_bytes": 16777216,
+      "external_bytes": 65536,
+      "log_bytes": 65536,
+      "report_bytes": 262144
+    },
+    "outer": {
+      "status": "MAP25_SORTER_COMPILE_OUTER_ACCEPTED",
+      "result_sha256": "385ac776a5f3d81728c7239399cf76b929d8a05c1b41597a273cabf380d72ea0",
+      "outer_sha256": "42886f3a64e65b898f46367eeaef5ac8132e02470272f2891fc0cf2834a4c6fc",
+      "allocated_output": 196608,
+      "allocated_external": 8192,
+      "source_documents": 4,
+      "generated_documents": 8,
+      "mvid": "60ff43d0-b2ba-4334-af32-80f7e9f3c34a",
+      "script_paths": {
+        "SorterBoundaryProbe": "res://SorterBoundaryProbe.cs"
+      }
+    },
+    "cleanup": {
+      "runtime_scans": [
+        [],
+        [],
+        []
+      ],
+      "direct_identities": [
+        {
+          "pid": 5,
+          "ppid": 2,
+          "group": 5,
+          "session": 5,
+          "start": 1953701,
+          "state": "R",
+          "rss": 0,
+          "identity_gone": true
+        }
+      ],
+      "flock_reacquired_released": true
+    },
+    "guard_post_scans": [
+      [],
+      [],
+      []
+    ],
+    "direct_reaped": true,
+    "lock_released": true
+  },
+  "native": {
+    "projection_note": "Command strings and environment omitted to exclude machine paths and grant data. Original raw receipt/result hashes retained; this projection is not original raw bytes.",
+    "original_receipt": {
+      "bytes": 1400,
+      "sha256": "446e5141fc8c752c1c4537c65a8cf75e2abc300433e6da092e0e85aaf0a04871"
+    },
+    "original_result": {
+      "bytes": 5546,
+      "sha256": "5be583277024c6288f4f87684e291784e19e2d10c992c4b51e0d339ad04e4ce0"
+    },
+    "calls": [
+      {
+        "tool": "exec_command",
+        "arguments": {
+          "yield_time_ms": 1000,
+          "max_output_tokens": 2500
+        },
+        "command_omitted": true,
+        "result": {
+          "chunk_id": "42ccf7",
+          "wall_time_seconds": 1.001069392,
+          "session_id": 55164,
+          "original_token_count": 0,
+          "output": ""
+        }
+      },
+      {
+        "tool": "write_stdin",
+        "arguments": {
+          "session_id": 55164,
+          "chars": "",
+          "yield_time_ms": 1000,
+          "max_output_tokens": 2500
+        },
+        "command_omitted": false,
+        "result": {
+          "chunk_id": "20c497",
+          "wall_time_seconds": 3.90240101,
+          "exit_code": 0,
+          "original_token_count": 32,
+          "output": "{\"status\": \"MAP25_SORTER_NATIVE_ACCEPTED\", \"result_sha256\": \"5be583277024c6288f4f87684e291784e19e2d10c992c4b51e0d339ad04e4ce0\"}\n"
+        }
+      }
+    ],
+    "status": "MAP25_SORTER_NATIVE_ACCEPTED",
+    "failure": null,
+    "stage_exit_codes": [
+      0
+    ],
+    "stage_seconds": [
+      0.6468568829986907
+    ],
+    "elapsed_seconds": 9.261748098997487,
+    "peak_single_rss": 154910720,
+    "peak_group_rss": 197005312,
+    "limits": {
+      "whole_seconds": 60,
+      "single_rss_bytes": 536870912,
+      "group_rss_bytes": 671088640,
+      "gc_bytes": 268435456,
+      "output_bytes": 33554432,
+      "external_bytes": 65536,
+      "log_bytes": 65536,
+      "report_bytes": 262144,
+      "work_seconds": 20
+    },
+    "outer": {
+      "status": "MAP25_SORTER_NATIVE_OUTER_ACCEPTED",
+      "result_sha256": "5be583277024c6288f4f87684e291784e19e2d10c992c4b51e0d339ad04e4ce0",
+      "outer_sha256": "446e5141fc8c752c1c4537c65a8cf75e2abc300433e6da092e0e85aaf0a04871",
+      "allocated_output": 12365824,
+      "allocated_external": 8192,
+      "checks": 12,
+      "observed_production_mvid": "3bbb23be-f568-40b0-a9fe-2abece979213",
+      "observer_static_mvid": "60ff43d0-b2ba-4334-af32-80f7e9f3c34a",
+      "observer_loaded_mvid_observed": false
+    },
+    "cleanup": {
+      "runtime_scans": [
+        [],
+        [],
+        []
+      ],
+      "direct_identities": [
+        {
+          "pid": 5,
+          "ppid": 2,
+          "group": 5,
+          "session": 5,
+          "start": 1999624,
+          "state": "R",
+          "rss": 0,
+          "identity_gone": true
+        }
+      ],
+      "flock_reacquired_released": true
+    },
+    "guard_post_scans": [
+      [],
+      [],
+      []
+    ],
+    "direct_reaped": true,
+    "lock_released": true
+  }
+}
