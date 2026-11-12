@@ -1,0 +1,70 @@
+{
+  "status": "ACTUAL_SNAPSHOT16_NATIVE_OUTER_VERIFIED",
+  "terminal_exit": 0,
+  "cases": [
+    "snapshot_NotAccepted_publisher_960",
+    "snapshot_NotAccepted_verifier_960",
+    "snapshot_Active_publisher_960",
+    "snapshot_Active_verifier_960",
+    "snapshot_Ready_publisher_960",
+    "snapshot_Ready_verifier_960",
+    "snapshot_Completed_publisher_960",
+    "snapshot_Completed_verifier_960",
+    "snapshot_NotAccepted_publisher_1280",
+    "snapshot_NotAccepted_verifier_1280",
+    "snapshot_Active_publisher_1280",
+    "snapshot_Active_verifier_1280",
+    "snapshot_Ready_publisher_1280",
+    "snapshot_Ready_verifier_1280",
+    "snapshot_Completed_publisher_1280",
+    "snapshot_Completed_verifier_1280"
+  ],
+  "assertions": 483,
+  "observations": 64,
+  "pointers": 48,
+  "layouts": 16,
+  "actual_viewports": [
+    "960x540",
+    "1280x720"
+  ],
+  "receipt": {
+    "bytes": 1718,
+    "sha256": "7f6389c91a009816f0c1ae39f57e8f44ffcf4cfc5b05c4583b1f72c0d417aad7"
+  },
+  "acceptance": {
+    "bytes": 1606,
+    "sha256": "2896fa22322b4e0f888f5d5f2007cd9279d2f5f1ad43038eda90dd7e514b9ac8"
+  },
+  "loaded_receipt": {
+    "bytes": 3516,
+    "sha256": "45303b5a8670ff393136554279c3fb65ff4ed8ee0478eae0d467fd71f57d0db6"
+  },
+  "stdout": {
+    "bytes": 20266,
+    "sha256": "e2015928cc32e281377789dc77e767873b35e9772f506fba46e4cb8a0917c170"
+  },
+  "engine_log": {
+    "bytes": 20266,
+    "sha256": "e2015928cc32e281377789dc77e767873b35e9772f506fba46e4cb8a0917c170"
+  },
+  "scope": "Actual headless Control/PushInput, synthetic replies and clock. No Main/Host/TCP/ledger Read/OS focus/GPU/human legibility proof.",
+  "source_count": 16,
+  "actual_generated_count": 41,
+  "actual_pdb_documents": 57,
+  "actual_embedded_documents": 57,
+  "resources": {
+    "peak_single_rss": 229306368,
+    "peak_group_rss": 262348800,
+    "total_seconds": 8.883118887999444,
+    "final_allocated_bytes": 22544384,
+    "empty_scans": 3,
+    "lock_released": true
+  },
+  "first_attempt": {
+    "exit": 1,
+    "cases": 0,
+    "reason": "External contract InputIdentitySha256 alias retained old value; fixed alias only, unchanged compiled code and SceneIdentity gate.",
+    "log_sha256": "949d036c2a2af8f78dba08149ca45608aa60e0f87a6c7a451bf29130eaf955d5"
+  },
+  "portable_recipe_executed": false
+}

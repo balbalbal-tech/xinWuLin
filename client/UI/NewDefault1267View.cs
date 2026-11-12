@@ -25,13 +25,25 @@ internal sealed partial class NewDefault1267View:Control
    body.Text=$"NEW 任务1267 · {r.Phase} · 累计经验 {r.TotalExperience}\n";
    if(r.Page is{} page){body.Text+=$"来源对白 {page.Index+1}/4\nNEW：从发起阅读起四页共用120秒，翻页和重开不续期。\n本地阅读剩余上界约{localSeconds}秒，非服务器倒计时；旧服务器可能更早拒绝。\n第4页确认后还需单独确认接取；超时仅重新核验，不自动重发。\nNpcName / PlayerName 保留来源占位符。\n\n{SourcePrefabView.PlainSourceText(page.Text,"NpcName","PlayerName")}";next="Acknowledge";}
    else if(r.Status=="Capability"){body.Text+=$"四页确认不等于接取。接取/提交需下方显式确认。\n本地确认剩余上界约{localSeconds}秒，最长10秒，不能续期。\nNEW临时规则：完成后确定性650经验一次，不代表原版概率。";next=r.Phase=="Ready"?"ExecuteSubmit":"ExecuteAccept";}
-   else if(r.Status=="Snapshot"){next=r.Phase=="NotAccepted"?"BeginAccept":r.Phase=="Ready"?"BeginSubmit":"";body.Text+="到访原landmark8（地图1）后，回到来源核验NPC显式提交。不会自动寻路、提交或重试。";}
+   else if(r.Status=="Snapshot")
+   {
+    body.Text+=r.Phase switch
+    {
+     "NotAccepted"=>state.AvailableAction=="BeginAccept"?"当前状态：未接取。请先阅读四页来源对白，再显式确认接取。目标：来源landmark8（地图1）。":"当前状态：未接取。请到来源发布NPC阅读对白并显式确认接取。目标：来源landmark8（地图1）。",
+     "Active"=>"当前状态：进行中。目标：前往来源landmark8（地图1）；到访记录以服务端核验为准，之后返回来源核验NPC。",
+     "Ready"=>state.AvailableAction=="BeginSubmit"?"当前状态：到访已记录，尚未提交。请点击核验提交，再显式确认；到访不代表奖励已发放。":"当前状态：到访已记录，尚未提交。请返回来源核验NPC核验并显式确认提交；到访不代表奖励已发放。",
+     "Completed"=>"当前状态：服务端记录已完成。无需再次提交；本次查看不会发放奖励。累计经验仅为上方服务端回复数值。",
+     _=>"当前任务状态无法显示，请重新核验。"
+    };
+    body.Text+="\n这是本次NPC核验快照，不是完整任务历史；不会自动寻路、提交或重试。";
+   }
    else if(committed)body.Text+=r.Phase=="Active"?"已接取。请前往来源landmark8（地图1），到访后返回核验NPC显式提交。":"已提交。服务器已确认任务完成；累计经验以上方回复为准。";
    else body.Text+=r.Code;
   }
   if(state.Pending is{} pending)body.Text+=pending.Mutation?"\n写入请求在途；关闭不取消、不回滚。结果未知时只读核对，不能自动重试。":"\n核验请求在途；关闭不取消该请求，待它消解后才能重新核验。";
   next=state.AvailableAction;
-  confirm.Text=committed?(r!.Phase=="Active"?"已接取":"已提交"):next switch{"Acknowledge"=>"确认本页","BeginAccept"=>"阅读接取对白","BeginSubmit"=>"核验提交","ExecuteAccept"=>"确认接取","ExecuteSubmit"=>"确认提交",""=>"等待服务端",_=>"核验"};confirm.Disabled=!state.CanAct||next.Length==0||(r?.Status is "Page" or "Capability")&&state.LocalRemainingMilliseconds==0;
+  string? snapshotLabel=r?.Status=="Snapshot"&&state.Pending is null&&!state.OutcomeUnknown&&next.Length==0?r.Phase switch{"NotAccepted"=>"前往发布NPC","Active"=>"进行中","Ready"=>"前往核验NPC","Completed"=>"已完成",_=>null}:null;
+  confirm.Text=snapshotLabel??(committed?(r!.Phase=="Active"?"已接取":"已提交"):next switch{"Acknowledge"=>"确认本页","BeginAccept"=>"阅读接取对白","BeginSubmit"=>"核验提交","ExecuteAccept"=>"确认接取","ExecuteSubmit"=>"确认提交",""=>"等待服务端",_=>"核验"});confirm.Disabled=!state.CanAct||next.Length==0||(r?.Status is "Page" or "Capability")&&state.LocalRemainingMilliseconds==0;
  }
  public override void _Notification(int what){if(what==NotificationApplicationFocusOut&&Visible)close();}
 }
