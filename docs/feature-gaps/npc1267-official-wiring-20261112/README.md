@@ -1,0 +1,33 @@
+# 1267接收与显示：当前正式接线查证
+
+固定官方main：b301b3f5ea5d9b64f525cd4ab491ca70598b94ab。仅官方目录/tree、完整源blob校验及源码阅读；没有SDK、完整Main或引擎执行。旧镜像New_ConfiguredWorldMain.Default1267.cs不能作为当前正式源码证据。
+
+## 已定位的正式组件
+
+- client/Business/New_Default1267ClientState.cs，blob10a8d2a1b9f2906f78eb1ef44c3969bbab0ad337：Receive63–95验证关联请求/回复后，79行返回条件为Committed、PersistenceAcknowledged及同negotiated。75行消解当前Pending或退休flight；80行对退休/旧根/已关页/旧dialog generation只返回刷新信号，不重开。81行正常分支更新Display；Committed不进入82行Page/Capability分支，故本方法不因正常Committed主动Close。原dialog deadline没有被成功回复清零，后续Expire129–134仍可关闭，不能泛称成功页面永不关闭。
+- client/UI/NewDefault1267View.cs，blob57f674265353f73a9cdef5be8c6aae7dbaabdb49：Refresh18–33按state.IsOpen设置Visible并重绘；无自动ledger读取或成功自动关闭。Configure11–16由调用者注入action/close；关闭按钮16和失焦35仅调用close委托。组件的委托行为不能证明Main已绑定。
+- 同目录正式NewDefault1267NpcMenuBinding只提供菜单目标校验，不是接收/显示调度器。
+
+## 正式Main入口追踪没有补出旧接线
+
+完整Business subtree为2411b4f1e47db26e68461e742ac4ab817ad25de0，664项、truncated=false；完整UI subtree为3b710a9323cfe88fed7e1af8d28f63d16d7a3807，343项、truncated=false。Business没有New_ConfiguredWorldMain.Default1267.cs；1267命名文件仅State与NpcMenuBinding，UI有View。目录完整性只证明这些路径/名称，不是所有内容的全库无引用证明。两次代码搜索无结果，已知View本身也搜不到，因此搜索阴性不作不存在证据。
+
+实际读取的接收链如下，逐文件正式blob/原行见evidence.json：
+
+1. Main.cs135–136排队接收→Lobby.cs68–74 ReceiveLobbyOrOther。
+2. 非lobby回复→TaskJournal.cs72–76 ReceiveRecordedQuestJournalOrOther。
+3. 非journal回复→OrdinaryMotion.cs41–43 ReceiveMotionInventoryOrOther。
+4. 非motion回复→TrainingEquipment.cs119–124 ReceiveTrainingEquipmentOrOther。
+5. 非equipment回复→Inventory.cs106–113 ReceiveInventoryOrOther。
+6. 非inventory回复→KillTask.cs31–38 ReceiveKillTaskOrOrdinary。
+7. 非kill回复→Main.cs172–240 Receive(Packet)现有switch。该完整方法没有1267接收调用；Main整个完整文件无1267字样。Main.CloseNpc482也没有CloseDefault1267。
+
+当前Main中已有其他任务回复后manualLevel.RequestRefresh的调用，不能挪作1267证据。已查Main初始化/_Process、完整Receive、CloseNpc及接收包装链未定位State.Receive→View.Refresh→manualLevel.RequestRefresh的1267生产桥接。未通过旧镜像补写，也未断言整个仓库不可能有另一个宿主。
+
+## 能声明与仍缺的边
+
+可以声明：当前正式State正常Committed不主动关闭；View只有被调用Refresh时按State呈现；关联提交回复可产生一次ledger-refresh布尔信号。重复包已不再有该Pending，不能把“计一次信号”说成一次实际网络Read或持久账本刷新完成。
+
+不能声明：当前完整Main收到1267成功后必定刷新View、调用一次ledger读取、保持弹窗直到用户关闭。缺少已定位且可核对的生产宿主接线，新增四场合成Harness只能说明State.Receive返回true的信号计数与View/State行为，不证明Main接线或完整玩家流程。
+
+下一步若需恢复完整入口，先定位/提交明确的1267宿主构造、Configure委托、opcode分发、Refresh调度、ledger读请求和生命周期退休接线，再分开验证；本次不修改生产代码或权限。
