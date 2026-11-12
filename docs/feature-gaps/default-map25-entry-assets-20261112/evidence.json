@@ -1,0 +1,489 @@
+{
+  "current": "b9385d97327635785f3064646dde2a126eaa0293",
+  "original": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "sources": [
+    {
+      "repo": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "GameSessionHandler.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs",
+      "bytes": 162975,
+      "git_blob_sha1": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0",
+      "sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7",
+      "excerpts": [
+        {
+          "start": 595,
+          "end": 612,
+          "text": "\tprivate SessionHandleStatus HandlePlayerLoadMap(NetPacket pck)\r\n\t{\r\n\t\t//IL_0069: Unknown result type (might be due to invalid IL or missing references)\r\n\t\tpck.Read(out ObjGUID arg);\r\n\t\tpck.Read(out InstGUID arg2);\r\n\t\tpck.Read(out Vector4 arg3);\r\n\t\tif (GameState.Instance.InstanceGuid != arg2)\r\n\t\t{\r\n\t\t\tGameState.Instance.SetMapInfo(DBMgr.Instance.tblMapInfo.GetEntry(arg2.MAPID), isNeedLoadScene: true);\r\n\t\t}\r\n\t\telse\r\n\t\t{\r\n\t\t\tAppGame.Instance.BeforeLoadScene(cleanResBundles: false);\r\n\t\t\tLoadComplete.onSceneLoadAwake();\r\n\t\t\tLoadComplete.SceneLoadFinished();\r\n\t\t}\r\n\t\tGameState.Instance.OnLoadMap(arg, arg2, arg3);\r\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\r\n"
+        },
+        {
+          "start": 4407,
+          "end": 4409,
+          "text": "\t\thandlers_[42] = HandlePlayerEnterMap;\r\n\t\thandlers_[43] = HandlePlayerLeaveMap;\r\n\t\thandlers_[44] = HandlePlayerLoadMap;\r\n"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "GameState.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameState.cs",
+      "bytes": 15842,
+      "git_blob_sha1": "60ecb620a664c0c78f6fbef7baffb5bb920573f3",
+      "sha256": "a018948ccd09d4c21c0166456d068eb94b67d8d9462438a52e40a2e7de014faf",
+      "excerpts": [
+        {
+          "start": 98,
+          "end": 114,
+          "text": "\tpublic void OnLoadMap(ObjGUID heroGuid, InstGUID instGuid, Vector4 pos)\r\n\t{\r\n\t\t//IL_000f: Unknown result type (might be due to invalid IL or missing references)\r\n\t\tHeroGuid = heroGuid;\r\n\t\tInstanceGuid = instGuid;\r\n\t\tLoadMapPosition = pos;\r\n\t\tmapSpecial = GetMapSpecial(instGuid.TID, instGuid.MAPID);\r\n\t}\r\n\r\n\tpublic void SetMapInfo(MapInfo pMapInfo, bool isNeedLoadScene)\r\n\t{\r\n\t\tMapInfo = pMapInfo;\r\n\t\tMapName = ((pMapInfo != null) ? TextMgr.GetMapName(pMapInfo.Id) : null);\r\n\t\tif (isNeedLoadScene)\r\n\t\t{\r\n\t\t\tAppGame.Instance.LoadScene();\r\n\t\t}\r\n"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "AppState.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/AppState.cs",
+      "bytes": 1462,
+      "git_blob_sha1": "5a97af62c6f960767a13eb35a145ecf32ee5bd49",
+      "sha256": "2e25b64a91a599cbf211625f9941a00b083a7cbb4e4cabd7759416337a8cc888",
+      "excerpts": [
+        {
+          "start": 19,
+          "end": 46,
+          "text": "\tpublic uint SceneId\r\n\t{\r\n\t\tget\r\n\t\t{\r\n\t\t\treturn m_sceneId;\r\n\t\t}\r\n\t\tset\r\n\t\t{\r\n\t\t\tif (m_sceneId == value)\r\n\t\t\t{\r\n\t\t\t\treturn;\r\n\t\t\t}\r\n\t\t\tResourceModel entry = DBMgr.Instance.tblResourceModel.GetEntry(value);\r\n\t\t\tif (entry == null)\r\n\t\t\t{\r\n\t\t\t\tMessageManager.Instance.ShowError(\"there is not scene resource : .\" + value);\r\n\t\t\t\treturn;\r\n\t\t\t}\r\n\t\t\tm_sceneId = value;\r\n\t\t\tSceneInfo = DBMgr.Instance.tblSceneInfo.GetEntry(value);\r\n\t\t\tSceneModelFile = Path.GetFileNameWithoutExtension(entry.strFile);\r\n\t\t\tif (SceneInfo != null)\r\n\t\t\t{\r\n\t\t\t\tstring fileName = Path.GetFileName(SceneInfo.strSceneFile);\r\n\t\t\t\tif (fileName != SceneModelFile)\r\n\t\t\t\t{\r\n\t\t\t\t\tMessageManager.Instance.ShowErrorFormat(\"there is different scene : `{0}` and `{1}`.\", fileName, SceneModelFile);\r\n\t\t\t\t}\r\n"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "AppGame.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/AppGame.cs",
+      "bytes": 54039,
+      "git_blob_sha1": "1d1666b862a1d3f22a4cf9fd9a493e34bc41859f",
+      "sha256": "63e8edcbd7c0e88ac0ef39d3ab0690ff06f857b386a0cfa08448b71a45d8a047",
+      "excerpts": [
+        {
+          "start": 1467,
+          "end": 1476,
+          "text": "\tpublic void LoadScene()\r\n\t{\r\n\t\tif (GameState.Instance.MapInfo != null)\r\n\t\t{\r\n\t\t\tbool flag = AppState.Instance.SceneId == (int)GameState.Instance.MapInfo.sceneId;\r\n\t\t\tBeforeLoadScene(!flag);\r\n\t\t\tLoadingForm loadingForm = FormManager.Instance.GetLoadingForm();\r\n\t\t\tFormManager.Instance.ShowLoadingForm();\r\n\t\t\tloadingForm.BeginLoad();\r\n\t\t}\r\n"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "LoadingForm.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/LoadingForm.cs",
+      "bytes": 14963,
+      "git_blob_sha1": "a619e594e629af166f465bece702cbf639bf536b",
+      "sha256": "b58f12deb87e321104596b6d1f1789045df2198f6f7f487eac0d15fb91b82571",
+      "excerpts": [
+        {
+          "start": 302,
+          "end": 327,
+          "text": "\tprivate void StartAddScene()\r\n\t{\r\n\t\t//IL_003b: Unknown result type (might be due to invalid IL or missing references)\r\n\t\t//IL_0040: Unknown result type (might be due to invalid IL or missing references)\r\n\t\tif (GameState.Instance.MapInfo != null)\r\n\t\t{\r\n\t\t\tAppState.Instance.SceneId = GameState.Instance.MapInfo.sceneId;\r\n\t\t}\r\n\t\tm_sNextScene = AppState.Instance.SceneModelFile;\r\n\t\tApplication.backgroundLoadingPriority = (ThreadPriority)4;\r\n\t\tScene activeScene = SceneManager.GetActiveScene();\r\n\t\tif (((Scene)(ref activeScene)).name == m_sNextScene)\r\n\t\t{\r\n\t\t\tif (m_sNextScene.IndexOf(\"_20LV\") != -1)\r\n\t\t\t{\r\n\t\t\t\tint length = m_sNextScene.IndexOf(\"_20LV\");\r\n\t\t\t\tm_sNextScene = m_sNextScene.Substring(0, length);\r\n\t\t\t}\r\n\t\t\tShowProgress(1f);\r\n\t\t\tm_LoadingState = ELoadingState.e_LoadingFakeFadeProgress;\r\n\t\t}\r\n\t\telse\r\n\t\t{\r\n\t\t\tAddressableManager.Instance.LoadSceneAsync(m_sNextScene, (LoadSceneMode)0);\r\n\t\t\tm_LoadingState = ELoadingState.e_LoadingSceneProgress;\r\n\t\t}\r\n"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "LoadComplete.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/LoadComplete.cs",
+      "bytes": 3852,
+      "git_blob_sha1": "438ea3f021a63edd8bfd379ce330e04c1061c919",
+      "sha256": "1c735780628ea97bf791d621f30cbd29a15bb6cc3ab1941b4e331d64e97e4fe9",
+      "excerpts": [
+        {
+          "start": 13,
+          "end": 42,
+          "text": "\tpublic static void SceneLoadFinished()\r\n\t{\r\n\t\tHero.Instance.IsLoading = false;\r\n\t\tif (!string.IsNullOrEmpty(AppState.Instance.SceneModelFile))\r\n\t\t{\r\n\t\t\tif (Hero.Instance.Controller != null)\r\n\t\t\t{\r\n\t\t\t\tHero.Instance.Controller.m_TutorialComponent.CheckForm();\r\n\t\t\t\tbool flag = Hero.Instance.Controller.m_TutorialComponent.IsInTutorial;\r\n\t\t\t\tif (!flag && Hero.Instance.m_TutorialPrototype != null)\r\n\t\t\t\t{\r\n\t\t\t\t\tflag = UIMainLayer.Instance.IsFormActive(Hero.Instance.m_TutorialPrototype.m_targetFormType);\r\n\t\t\t\t}\r\n\t\t\t\tif (!flag)\r\n\t\t\t\t{\r\n\t\t\t\t\tHero.Instance.Controller.m_TutorialComponent.EndHint();\r\n\t\t\t\t\tHero.Instance.Controller.m_TutorialComponent.TriggerTutorial(TutorialTrigger.TUTORIAL_TRIGGER_TYPE.TTT_ENTER_MAP, GameState.Instance.MapInfo.Id);\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t\tif ((Object)(object)Camera.main != (Object)null)\r\n\t\t\t{\r\n\t\t\t\tMonoPostponeAdapter.GetOrNew<Camera2DController>(((Component)Camera.main).gameObject);\r\n\t\t\t}\r\n\t\t\tGameSession.Instance.SendLoadMapFinish();\r\n\t\t}\r\n\t\telse\r\n\t\t{\r\n\t\t\tFormManager.Instance.HideLoadingForm();\r\n\t\t}\r\n\t\tAppGame.Instance.SceneLoadFinished();\r\n"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "GameSession.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs",
+      "bytes": 56694,
+      "git_blob_sha1": "25533ad17e459838ba20ece0c2b764f9ce6fb3c1",
+      "sha256": "80f177109b33d109d0f5612ae21b22cd71a6fc1098a1e940906fd51a10ae30b8",
+      "excerpts": [
+        {
+          "start": 399,
+          "end": 403,
+          "text": "\tpublic void SendLoadMapFinish()\r\n\t{\r\n\t\tNetPacket pck = NetPacket.New(45);\r\n\t\tSendAndDropNetPacket(pck);\r\n\t}\r\n"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/xinWuLin",
+      "ref": "b9385d97327635785f3064646dde2a126eaa0293",
+      "path": "client.bat",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/b9385d97327635785f3064646dde2a126eaa0293/client.bat",
+      "bytes": 1205,
+      "git_blob_sha1": "f12cbf3d6d36526ad2ea82b7b8cbeaf842f87dc3",
+      "sha256": "b96768f63bf894a7686fb562a70e7168c63ea8c0562eb2381a0a515fe0eea163",
+      "excerpts": [
+        {
+          "start": 15,
+          "end": 20,
+          "text": "    echo Start-ConfiguredWorld.ps1 is missing. Restore the complete project.\r\n    goto cleanup\r\n)\r\n\"%PS%\" -NoLogo -NoProfile -ExecutionPolicy Bypass -File \"%~dp0scripts\\Start-ConfiguredWorld.ps1\" -Target Client -All31Combat -All31SourceMotion -ManualLevel -CharacterDirectory %*\r\nset \"RESULT=%ERRORLEVEL%\"\r\n:cleanup\r\n"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/xinWuLin",
+      "ref": "b9385d97327635785f3064646dde2a126eaa0293",
+      "path": "server.bat",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/b9385d97327635785f3064646dde2a126eaa0293/server.bat",
+      "bytes": 1205,
+      "git_blob_sha1": "6a1bc20fb86878623bcb8c7b9cb4e754d42f01aa",
+      "sha256": "26d1c32d0c73735d6b7eee488ff0bdd410480dabb0c3fd1cd97f10bd7384482a",
+      "excerpts": [
+        {
+          "start": 15,
+          "end": 20,
+          "text": "    echo Start-ConfiguredWorld.ps1 is missing. Restore the complete project.\r\n    goto cleanup\r\n)\r\n\"%PS%\" -NoLogo -NoProfile -ExecutionPolicy Bypass -File \"%~dp0scripts\\Start-ConfiguredWorld.ps1\" -Target Server -All31Combat -All31SourceMotion -ManualLevel -CharacterDirectory %*\r\nset \"RESULT=%ERRORLEVEL%\"\r\n:cleanup\r\n"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/xinWuLin",
+      "ref": "b9385d97327635785f3064646dde2a126eaa0293",
+      "path": "scripts/Start-ConfiguredWorld.ps1",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/b9385d97327635785f3064646dde2a126eaa0293/scripts/Start-ConfiguredWorld.ps1",
+      "bytes": 62706,
+      "git_blob_sha1": "99eb631b80d1ca5e25c6882716844e825569abea",
+      "sha256": "907965648e8422beb28f92d853852c348078a17fb46ba44e0cf06ff3579531d0",
+      "excerpts": [
+        {
+          "start": 328,
+          "end": 347,
+          "text": "# StartMap is used only for a new save; existing characters resume their stored position.\nif ($ManualLevel -and $StartMap -eq 0) { $StartMap = 25 }\nif ($All31SourceMotion -and -not $All31Combat) { throw '-All31SourceMotion requires explicit -All31Combat; it is presentation only and does not select gameplay or migrate saves.' }\nif ($All31Combat) {\n    if ($NativeOnly -or $Combat1202 -or $Guide1203 -or $SourceMotion) { throw '-All31Combat is a separate profile; do not combine NativeOnly, Combat1202, Guide1203 or SourceMotion.' }\n    $Quest1201 = $true\n}\nif ($Guide1203) { $Combat1202 = $true }\nif ($Combat1202) {\n    if ($NativeOnly) { throw '-Combat1202 requires its separate map1 combat profile; NativeOnly cannot be combined.' }\n    if ($StartMap -notin @(0,1)) { throw '-Combat1202 supports only source map1; existing 31-map modes remain separate.' }\n    $Quest1201 = $true\n    $StartMap = 1\n}\nif ($SourceMotion -and -not $Combat1202) { throw '-SourceMotion requires explicit -Combat1202 or -Guide1203; it does not select or migrate gameplay saves.' }\nif ($Quest1201 -and $NativeOnly) { throw '-Quest1201 requires the current 31-map profile; do not combine it with -NativeOnly.' }\n# Both ends select the same immutable catalog and navigation policy.\n# NativeOnly retains the prior 29-map catalog and save without migration.\n$MapsRelative = if ($NativeOnly) { 'config/configured-world/maps.v1.json' } else { 'config/configured-world/maps.NEW168-170.v1.json' }\n$Navigation = if ($NativeOnly) { 'native-only' } else { 'NEW-map168-map170-point-agent-isolated-test-v1' }\n"
+        },
+        {
+          "start": 488,
+          "end": 499,
+          "text": "    if (-not (Test-Path -LiteralPath $dll -PathType Leaf)) { throw \"Built server missing: $dll\" }\n    $arguments = @($dll,'--configured-world-profile','new-configured-world-v1','--configured-world-config',$Maps,\n        '--configured-world-navigation',$Navigation,'--configured-world-npc-source',$NpcSource,'--configured-world-assets',$ClientRoot,'--configured-world-population',$Population,'--data-dir',$SaveDirectory,'--port',\"$Port\")\n    $arguments += $QuestArguments\n    $arguments += $GenericServerArguments\n    $arguments += $FieldAiServerArguments\n    $arguments += $PlayerHealthServerArguments\n    $arguments += $ProactiveServerArguments\n    $arguments += $OrdinaryProximityServerArguments\n    $arguments += $PreparedStrikeServerArguments\n    if ($StartMap -gt 0) { $arguments += @('--configured-world-start-map',\"$StartMap\") }\n    & $dotnet @arguments\n"
+        },
+        {
+          "start": 568,
+          "end": 568,
+          "text": "& $Godot --path $ClientRoot 'res://Business/Business.tscn' -- '--configured-world-profile' 'new-configured-world-v1' '--configured-world-config' $Maps '--configured-world-navigation' $Navigation '--configured-world-population' $Population '--configured-world-npc-source' $NpcSource @ClientCredentialArguments '--port' \"$Port\" @QuestArguments @ClientPresentationArguments\n"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/xinWuLin",
+      "ref": "b9385d97327635785f3064646dde2a126eaa0293",
+      "path": "server-business/Online/New_ConfiguredWorldEntry.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/b9385d97327635785f3064646dde2a126eaa0293/server-business/Online/New_ConfiguredWorldEntry.cs",
+      "bytes": 32572,
+      "git_blob_sha1": "0557141c1ef7175f55de7f0edf1c44b412bdccaf",
+      "sha256": "ab6a4b5583b6a00070d686ca0421a8737672cc663a7cea9c5dd39bb30927ebac",
+      "excerpts": [
+        {
+          "start": 83,
+          "end": 94,
+          "text": "    {\n        var options=Parse(args); // Entire new profile admitted before touching any legacy store or GS initializer.\n        if(NewConfiguredWorldAssets.RequiredPresentation(options.Assets) is string missingPresentation)throw new InvalidDataException(missingPresentation);\n        var all=options.SourceContracts is{} sourceContracts?NewConfiguredWorldCatalog.LoadWithSourceContracts(options.Configuration,Path.Combine(options.Assets,\"assets\",\"maps\"),sourceContracts):NewConfiguredWorldCatalog.Load(options.Configuration,Path.Combine(options.Assets,\"assets\",\"maps\"),options.NavigationUse,semanticIdentity:options.All31Registry is not null);\n        var availability=all.PlayableMaps.ToDictionary(m=>m.ClientMapId,m=>m.ExperimentalNavigation is null?NewConfiguredWorldAssets.Missing(m,options.Assets):NewConfiguredWorldRoadCandidateAssets.Missing(m,all.UnityRevision,options.Assets));\n        // Report asset exclusions before the exact All31 scope guard can reject startup.\n        foreach(var missing in availability.Where(x=>x.Value is not null).OrderBy(x=>x.Key))Console.WriteLine($\"MAP_UNAVAILABLE id={missing.Key} resourceName={all.Find(missing.Key)!.ResourceName} reason={missing.Value}\");\n        var catalog=all.WithPlayableRestriction(availability.Where(p=>p.Value is null).Select(p=>p.Key).ToHashSet());\n        if(catalog.PlayableMaps.Count==0)throw new InvalidDataException(\"configured_world_no_complete_map_assets\");\n        if(options.CombatRegistry is not null)catalog=catalog.WithPlayableRestriction(new HashSet<uint>{1});\n        uint start=options.StartMap??(catalog.PlayableMaps.Any(m=>m.ClientMapId==25)?25u:catalog.PlayableMaps[0].ClientMapId);\n        _=catalog.RequirePlayable(start);\n"
+        },
+        {
+          "start": 120,
+          "end": 134,
+          "text": "        if(options.CharacterDirectoryEnabled)\n        {\n            if(normalGeneric is null||npcSource is null)throw new InvalidDataException(\"character_directory_normal_sources_required\");\n            byte[] Read1267Source(string path,int maximum)\n            {using var input=File.OpenRead(path);if(input.Length is <1||input.Length>maximum)throw new InvalidDataException(\"default1267_source_budget\");byte[] bytes=new byte[(int)input.Length];input.ReadExactly(bytes);if(input.ReadByte()!=-1)throw new InvalidDataException(\"default1267_source_changed\");return bytes;}\n            NewDefault1267WorldSelection? selector=options.Default1267Deployment is null?null:new(normalGeneric,NewGuide1267SourceBinding.Compile(Read1267Source(options.Default1267Deployment,128*1024),Read1267Source(options.NpcSource!,1024*1024)));\n            INewCharacterRootFactory factory=selector is null?new NewOrdinaryCharacterWorldRootFactory(catalog,start,options.QuestPolicy!,options.All31Registry!,population.IdentitySha256,npcSource.IdentitySha256,normalGeneric,options.OrdinaryProximityEnabled?NewConfiguredOrdinaryProximityPolicy.Pilot:null):new NewDefault1267CharacterWorldRootFactory(catalog,start,options.QuestPolicy!,options.All31Registry!,population.IdentitySha256,npcSource.IdentitySha256,normalGeneric,selector,options.OrdinaryProximityEnabled?NewConfiguredOrdinaryProximityPolicy.Pilot:null);\n            if(selector is not null)Console.WriteLine(\"NEW explicit schema22; fresh only, no migration/rebind; manifest=\"+XinWuLin.All31ManualLevel.Persistence.FreshCombatQuestStore.Default1267Manifest+\"; binding=\"+selector.Identity);\n            Console.WriteLine(options.OrdinaryProximityEnabled?\"NEW ordinary proximity: \"+NewConfiguredOrdinaryProximityPolicy.Profile+\"; map3/1183 only, 6m acquire, existing damage/range/leash; not original GS AI; policy is session-only, factory storage identity unchanged.\":\"Ordinary proximity disabled; existing hit-only retaliation unchanged.\");\n            // Separate fresh namespace: never open, migrate, delete or fall back to the old directory.\n            var trainingDirectory=PrepareTrainingDirectory(options.Save,selector is not null);\n            using var lobby=NewOrdinaryCharacterDirectoryBootstrap.OpenOrCreate(trainingDirectory,factory);\n            Console.WriteLine($\"NEW schema{(selector is null?14:22)} training damage character directory (fresh namespace; old characters are not listed) listening 127.0.0.1:{options.Port}; no automatic character creation; selected fresh characters start map {start}; existing roots are never imported.\");\n            bool healthy=await NewOrdinaryCharacterLobbyHost.RunOwnedAsync(options.Port,lobby.Directory,catalog,population,travel,npcSource,stop.Token,options.NpcStatusEnabled,options.InventoryReadEnabled,preparedStrikeEnabled:options.PreparedStrikeEnabled,observedPreparedStrikeEnabled:options.ObservedPreparedStrikeEnabled);\n            return healthy?0:1;\n"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/xinWuLin",
+      "ref": "b9385d97327635785f3064646dde2a126eaa0293",
+      "path": "server-business/Online/CharacterDirectory/NewOrdinaryCharacterWorldRootFactory.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/b9385d97327635785f3064646dde2a126eaa0293/server-business/Online/CharacterDirectory/NewOrdinaryCharacterWorldRootFactory.cs",
+      "bytes": 5660,
+      "git_blob_sha1": "e4027cdf6517f51249fcaa47eb5a326d1e1e0645",
+      "sha256": "0c565ce3a6a089d9718dcbcdae0138406cf88aa5d47733a08cbe733b3a189297",
+      "excerpts": [
+        {
+          "start": 16,
+          "end": 30,
+          "text": " internal NewOrdinaryCharacterWorldRootFactory(NewConfiguredWorldCatalog catalog,uint start,string policyFile,string registryFile,string populationIdentity,string npcIdentity,NewDefaultGenericQuestStartup startup,NewConfiguredOrdinaryProximityPolicy? proximity=null)\n {\n  if(!Path.IsPathFullyQualified(policyFile)||!Path.IsPathFullyQualified(registryFile))throw new InvalidDataException(\"character_factory_absolute_inputs\");\n  _=catalog.RequirePlayable(start);this.catalog=catalog;this.start=start;this.policyFile=policyFile;this.registryFile=registryFile;population=populationIdentity;npc=npcIdentity;this.startup=startup;this.proximity=proximity;\n  if(startup.GuideBinding is null||!startup.GuideBinding.QuestIds.SequenceEqual(new uint[]{1206,1209})||!startup.Binding.Deployment.QuestIds.SequenceEqual(new uint[]{1204,1205,1206,1207,1208,1209}))throw new InvalidDataException(\"character_factory_reviewed_six_fresh_only\");\n  var policy=PinnedPolicy.Load(File.ReadAllBytes(policyFile));\n  if(!StringComparer.Ordinal.Equals(OrdinaryGenericFreshCreationPolicy.CareersV2PolicyId,NewOrdinaryCharacterDirectoryContract.CareersV2CreationPolicyId))throw new InvalidDataException(\"character_factory_creation_policy_pin\");\n  var bytes=JsonSerializer.SerializeToUtf8Bytes(new{creationPolicy=NewOrdinaryCharacterDirectoryContract.CareersV2CreationPolicyId,version=2,guidePolicy=NewGuide1206Policy.Version,mode=NewOrdinaryCharacterDirectory.Profile,start,catalog=catalog.IdentitySha256,policy=policy.Sha256,registry=NewConfiguredJsonInput.SemanticIdentity(File.ReadAllBytes(registryFile),32),population,npc,quests=startup.Identity,trainingEquipment=NewTrainingEquipmentProtocol.Mode,trainingPolicy=NewTrainingEquipmentProtocol.PolicySha256,damagePolicy=NewTrainingEquipmentProtocol.DamagePolicySha256});\n  Identity=Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();\n }\n public NewCharacterRootDescriptor Create(string directory,OrdinaryGenericFreshCreationPolicy creation)\n {\n  RequireNamed(creation);if(Directory.Exists(directory)||File.Exists(directory))throw new InvalidDataException(\"character_factory_fresh_only\");\n  using var save=World(directory,creation);var state=save.Aggregate.Read();\n  if(state.DerivedLevel!=1||state.TotalExperience!=0||state.PlayerLife?.Hp!=100||state.PlayerLife.LifeSequence!=1||state.Inventory.Count!=0||state.GenericRoot is not null||state.Equipment is not{ClaimReceipt:null,WeaponItemKey:null,Revision:0}||!state.Equipment.Operations.IsEmpty)throw new InvalidDataException(\"character_factory_fresh_genesis\");\n"
+        },
+        {
+          "start": 33,
+          "end": 42,
+          "text": " public NewCharacterRootDescriptor Inspect(string directory,OrdinaryGenericFreshCreationPolicy creation)\n {RequireExisting(directory,creation);using var save=World(directory,creation);return Describe(save,creation);}\n public INewCharacterRootSession Open(string directory,OrdinaryGenericFreshCreationPolicy creation)\n {\n  RequireExisting(directory,creation);var save=World(directory,creation);\n  try{return new Session(save,Describe(save,creation));}catch{save.Dispose();throw;}\n }\n NewConfiguredManualLevelWorldSave World(string directory,OrdinaryGenericFreshCreationPolicy creation)=>new(directory,catalog,start,policyFile,registryFile,population,npc,startup,creation,proximity,trainingDamage:true);\n static void RequireNamed(OrdinaryGenericFreshCreationPolicy creation){if(!creation.Named||creation.CreationPolicyId!=NewOrdinaryCharacterDirectoryContract.CareersV2CreationPolicyId)throw new InvalidDataException(\"character_factory_named_only\");}\n static void RequireExisting(string directory,OrdinaryGenericFreshCreationPolicy creation){RequireNamed(creation);if(!Directory.Exists(directory)||!File.Exists(Path.Combine(directory,NewConfiguredManualLevelWorldSave.Marker)))throw new InvalidDataException(\"character_factory_complete_existing_only\");}\n"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/xinWuLin",
+      "ref": "b9385d97327635785f3064646dde2a126eaa0293",
+      "path": "server-business/Online/New_ConfiguredManualLevelWorldSave.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/b9385d97327635785f3064646dde2a126eaa0293/server-business/Online/New_ConfiguredManualLevelWorldSave.cs",
+      "bytes": 29952,
+      "git_blob_sha1": "a92cb31cb4f4c2ae96273c737e9f75b0a7bbc103",
+      "sha256": "280e8a41591ef8cf86cb5b6e253587fb10c514599bcfca04dcca3b10d625cf27",
+      "excerpts": [
+        {
+          "start": 73,
+          "end": 75,
+          "text": "        var actualMaps=catalog.PlayableMaps.Select(m=>m.ClientMapId).Order().ToArray();\n        if(!actualMaps.SequenceEqual(All31Registry.AllowedMaps))\n            throw new InvalidDataException($\"all31_exact_catalog_population_scope:catalogHistoricalId={All31Registry.MapConfigurationSha256};catalogContentIdentity={catalog.IdentitySha256};populationHistoricalId={All31Registry.PopulationSha256};populationContentIdentity={populationSha};mapIdsExpected=[{string.Join(\",\",All31Registry.AllowedMaps)}];mapIdsActual=[{string.Join(\",\",actualMaps)}];missingMapIds=[{string.Join(\",\",All31Registry.AllowedMaps.Except(actualMaps))}];extraMapIds=[{string.Join(\",\",actualMaps.Except(All31Registry.AllowedMaps))}]\");\n"
+        },
+        {
+          "start": 128,
+          "end": 142,
+          "text": "        var allowed=new HashSet<string>{Marker,TokenFile,\"all31manuallevel-world.lease\",\"aggregate\"};bool existing=Directory.Exists(root)&&Directory.EnumerateFileSystemEntries(root).Any();\n        if(existing){foreach(var p in Directory.EnumerateFileSystemEntries(root)){NoLink(p);if(!allowed.Contains(Path.GetFileName(p)))throw new InvalidDataException(\"all31manuallevel_foreign_save_no_import\");}if(!File.Exists(Path.Combine(root,Marker)))throw new InvalidDataException(\"all31manuallevel_incomplete_no_reset\");}\n        QuestStoreDurability.PrepareNewDirectory(root);lease=QuestStoreDurability.OpenFile(Path.Combine(root,\"all31manuallevel-world.lease\"),FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);\n        try\n        {\n            if(existing)\n            {\n                if(Encoding.UTF8.GetString(ReadBytes(Path.Combine(root,Marker),4096))!=identity)throw new InvalidDataException(\"all31manuallevel_profile_pin\");token=Encoding.ASCII.GetString(ReadBytes(Path.Combine(root,TokenFile),128)).Trim();if(token.Length!=64||token.Any(c=>!char.IsAsciiHexDigit(c)))throw new InvalidDataException(\"all31manuallevel_token_shape\");Aggregate=default1267 is not null?FreshCombatQuestStore.OpenDefault1267Fresh(Path.Combine(root,\"aggregate\"),Policy,Registry,normal!.Binding.Deployment,default1267.Reviewed.Deployment,normalCreation!):combinedRebind?FreshCombatQuestStore.OpenCombinedGuideRebinding(Path.Combine(root,\"aggregate\"),Policy,Registry,normal!.Binding.Deployment,combinedReviewed!,normalCreation!):combined?FreshCombatQuestStore.OpenCombinedGuideEquipment(Path.Combine(root,\"aggregate\"),Policy,Registry,normal!.Binding.Deployment,combinedReviewed!,normalCreation!):multiPartEquipment?FreshCombatQuestStore.OpenMultiPartEquipmentGeneric(Path.Combine(root,\"aggregate\"),Policy,Registry,normal!.Binding.Deployment,normalCreation!):trainingDamage?FreshCombatQuestStore.OpenTrainingDamageGeneric(Path.Combine(root,\"aggregate\"),Policy,Registry,normal!.Binding.Deployment,normalCreation!):trainingEquipment?FreshCombatQuestStore.OpenTrainingEquipmentGeneric(Path.Combine(root,\"aggregate\"),Policy,Registry,normal!.Binding.Deployment,normalCreation!):normal is not null?FreshCombatQuestStore.OpenOrdinaryGeneric(Path.Combine(root,\"aggregate\"),Policy,Registry,normal.Binding.Deployment,normalCreation!):composite is not null?FreshCombatQuestStore.OpenGenericTalkFamily(Path.Combine(root,\"aggregate\"),Policy,Registry,composite.Deployment,composite.Creation):family is not null?FreshCombatQuestStore.OpenGenericTalkFamily(Path.Combine(root,\"aggregate\"),Policy,Registry,family.Binding.Deployment,family.Creation):generic is not null?FreshCombatQuestStore.OpenGenericTalk1204Career2Test(Path.Combine(root,\"aggregate\"),Policy,Registry,generic.Binding.Deployment):domainSet is not null?FreshCombatQuestStore.OpenRuntimeMapFields(Path.Combine(root,\"aggregate\"),Policy,Registry,domainSet):domain is not null?FreshCombatQuestStore.OpenRuntimePrototypeField(Path.Combine(root,\"aggregate\"),Policy,Registry,domain):runtimeField?FreshCombatQuestStore.OpenRuntimeField(Path.Combine(root,\"aggregate\"),Policy,Registry):FreshCombatQuestStore.OpenOrdinaryPlayerLife(Path.Combine(root,\"aggregate\"),Policy,Registry);\n            }\n            else\n            {\n                if(Directory.EnumerateFileSystemEntries(root).Any(p=>Path.GetFileName(p)!=\"all31manuallevel-world.lease\"))throw new InvalidDataException(\"all31manuallevel_creation_race\");token=Convert.ToHexString(RandomNumberGenerator.GetBytes(32)).ToLowerInvariant();\n                Aggregate=default1267 is not null?FreshCombatQuestStore.CreateDefault1267Fresh(Path.Combine(root,\"aggregate\"),Policy,NewConfiguredQuest1201Save.Stored(catalog.Entry(start)),Registry,normal!.Binding.Deployment,default1267.Reviewed.Deployment,normalCreation!):combinedRebind?FreshCombatQuestStore.CreateCombinedGuideRebinding(Path.Combine(root,\"aggregate\"),Policy,NewConfiguredQuest1201Save.Stored(catalog.Entry(start)),Registry,normal!.Binding.Deployment,combinedReviewed!,normalCreation!):combined?FreshCombatQuestStore.CreateCombinedGuideEquipment(Path.Combine(root,\"aggregate\"),Policy,NewConfiguredQuest1201Save.Stored(catalog.Entry(start)),Registry,normal!.Binding.Deployment,combinedReviewed!,normalCreation!):multiPartEquipment?FreshCombatQuestStore.CreateMultiPartEquipmentGeneric(Path.Combine(root,\"aggregate\"),Policy,NewConfiguredQuest1201Save.Stored(catalog.Entry(start)),Registry,normal!.Binding.Deployment,normalCreation!):trainingDamage?FreshCombatQuestStore.CreateTrainingDamageGeneric(Path.Combine(root,\"aggregate\"),Policy,NewConfiguredQuest1201Save.Stored(catalog.Entry(start)),Registry,normal!.Binding.Deployment,normalCreation!):trainingEquipment?FreshCombatQuestStore.CreateTrainingEquipmentGeneric(Path.Combine(root,\"aggregate\"),Policy,NewConfiguredQuest1201Save.Stored(catalog.Entry(start)),Registry,normal!.Binding.Deployment,normalCreation!):normal is not null?FreshCombatQuestStore.CreateOrdinaryGeneric(Path.Combine(root,\"aggregate\"),Policy,NewConfiguredQuest1201Save.Stored(catalog.Entry(start)),Registry,normal.Binding.Deployment,normalCreation!):composite is not null?FreshCombatQuestStore.CreateGenericTalkFamily(Path.Combine(root,\"aggregate\"),Policy,NewConfiguredQuest1201Save.Stored(catalog.Entry(start)),Registry,composite.Deployment,composite.Creation):family is not null?FreshCombatQuestStore.CreateGenericTalkFamily(Path.Combine(root,\"aggregate\"),Policy,NewConfiguredQuest1201Save.Stored(catalog.Entry(start)),Registry,family.Binding.Deployment,family.Creation):generic is not null?FreshCombatQuestStore.CreateGenericTalk1204Career2Test(Path.Combine(root,\"aggregate\"),Policy,NewConfiguredQuest1201Save.Stored(catalog.Entry(start)),Registry,generic.Binding.Deployment):domainSet is not null?FreshCombatQuestStore.CreateRuntimeMapFields(Path.Combine(root,\"aggregate\"),Policy,NewConfiguredQuest1201Save.Stored(catalog.Entry(start)),Registry,domainSet):domain is not null?FreshCombatQuestStore.CreateRuntimePrototypeField(Path.Combine(root,\"aggregate\"),Policy,NewConfiguredQuest1201Save.Stored(catalog.Entry(start)),Registry,domain):runtimeField?FreshCombatQuestStore.CreateRuntimeField(Path.Combine(root,\"aggregate\"),Policy,NewConfiguredQuest1201Save.Stored(catalog.Entry(start)),Registry):FreshCombatQuestStore.CreateOrdinaryPlayerLife(Path.Combine(root,\"aggregate\"),Policy,NewConfiguredQuest1201Save.Stored(catalog.Entry(start)),Registry);Write(root,TokenFile,token+\"\\n\");Write(root,Marker,identity);QuestStoreDurability.SyncDirectory(root);QuestStoreDurability.SyncDirectory(Path.GetDirectoryName(root)!);\n            }\n            if(!catalog.Contains(Position.ClientMapId,Position.X,Position.Z))throw new InvalidDataException(\"all31manuallevel_saved_map1_navigation\");\n"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/xinWuLin",
+      "ref": "b9385d97327635785f3064646dde2a126eaa0293",
+      "path": "server-business/Online/New_ConfiguredWorldCatalog.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/b9385d97327635785f3064646dde2a126eaa0293/server-business/Online/New_ConfiguredWorldCatalog.cs",
+      "bytes": 16755,
+      "git_blob_sha1": "c9facdf0e037452415e4768b12092382146a398e",
+      "sha256": "5719bea135deb10c5522496346b6ba9929fef1cb87863e942c3e6c9fafbcb788",
+      "excerpts": [
+        {
+          "start": 98,
+          "end": 114,
+          "text": "            Hex(row.NavigationSha256,64);\n            if(row.EntryX is not double x||row.EntryZ is not double z||!NewConfiguredWorldContract.Finite(x)||!NewConfiguredWorldContract.Finite(z))throw Bad(\"entry_policy\");\n            if(sourceContracts?.AppliesTo(row.ClientMapId)==true)sourceContracts.ValidateEntry(row);\n            else if(row.EntryPolicy!=\"NEW-largest-native-polygon-center-v1\")throw Bad(\"entry_policy\");\n            byte[] supplied=readNavigation(row);\n            if(supplied is null||supplied.Length is <1 or >MaximumNavigationBytes)throw Bad(\"navigation_budget\");\n            byte[] snapshot=(byte[])supplied.Clone();\n            if(snapshot is null||snapshot.Length is <1 or >MaximumNavigationBytes)throw Bad(\"navigation_pin\");\n            byte[] decoded=NewConfiguredJsonInput.Snapshot(NavigationMesh.DecodePayload(snapshot,true));\n            using var document=JsonDocument.Parse(decoded);var root=document.RootElement;Unique(root);\n            var n=root.GetProperty(\"navigation\");var source=n.GetProperty(\"source\");\n            if(root.GetProperty(\"schemaVersion\").GetInt32()!=1||n.GetProperty(\"kind\").GetString()!=\"unity-native-navmesh-v16\"||source.GetProperty(\"scene\").GetString()!=row.SceneIdentity||source.GetProperty(\"commit\").GetString()!=(sourceContracts?.ResourceRevisionFor(row,c.UnityRevision)??c.UnityRevision))throw Bad(\"navigation_identity\");\n            sourceContracts?.ValidateNavigation(row,decoded,root);\n            var mesh=NavigationMesh.FromJson(n);\n            if(!mesh.IsNative||!mesh.Contains((float)x,(float)z))throw Bad(\"entry_not_walkable\");\n            nav.Add(row.ClientMapId,mesh);\n            if(semanticIdentity)navigationIdentities.Add(row.ClientMapId,NewConfiguredJsonInput.NavigationIdentity(snapshot,true));\n"
+        },
+        {
+          "start": 165,
+          "end": 166,
+          "text": "    public NewConfiguredWorldPosition Entry(uint id,long epoch=1,long revision=1)\n    {var m=RequirePlayable(id);var position=new NewConfiguredWorldPosition(id,m.RuntimeMapId,epoch,revision,NewConfiguredWorldNavigationPolicy.ConfiguredEntry(m).X,NewConfiguredWorldNavigationPolicy.ConfiguredEntry(m).Z);NewConfiguredWorldContract.Validate(position);return position;}\n"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/xinWuLin",
+      "ref": "b9385d97327635785f3064646dde2a126eaa0293",
+      "path": "client/Business/New_ConfiguredWorldClientInputs.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/b9385d97327635785f3064646dde2a126eaa0293/client/Business/New_ConfiguredWorldClientInputs.cs",
+      "bytes": 9256,
+      "git_blob_sha1": "3be28067cccf5e0f651dae1123b197ca48c07e2b",
+      "sha256": "a43fe6e0387747e48c5aaaad7598e13a1e347e40f90aa1d91ac3667e031022f8",
+      "excerpts": [
+        {
+          "start": 55,
+          "end": 69,
+          "text": "        }\n        if(options.All31CombatEnabled)_=XinWuLin.All31SourceMonsters.All31Registry.LoadFile(options.All31CombatRegistry!);\n        var navigationIdentities=new Dictionary<uint,string>();\n        var sourceContracts=options.SourceContracts is{} selection?NewConfiguredMapSourceContracts.Load(selection):null;\n        if(options.All31CombatEnabled||sourceContracts is not null)\n        {\n            readNavigation??=ReadNavigationResource;\n            foreach(var row in configuration.Maps)\n            {\n                if(!NewConfiguredWorldContract.ResourceNameValid(row.ResourceName))throw new InvalidDataException(\"configured_world_resource_name\");\n                bool road=row.ExperimentalNavigation is not null;\n                if(!road&&row.Availability!=NewConfiguredWorldContract.NavigationReady)continue;\n                string name=road?NewConfiguredRoadProfileRegistry.Require(row.ClientMapId).ArtifactFile:\"navigation.json.gz\";\n                navigationIdentities.Add(row.ClientMapId,NewConfiguredJsonInput.NavigationIdentity(readNavigation(row,name),!road));\n            }\n"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/xinWuLin",
+      "ref": "b9385d97327635785f3064646dde2a126eaa0293",
+      "path": "server-business/Online/New_ConfiguredWorldAssets.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/b9385d97327635785f3064646dde2a126eaa0293/server-business/Online/New_ConfiguredWorldAssets.cs",
+      "bytes": 5569,
+      "git_blob_sha1": "8acde2a3dddc75dd6664d83a1b75ff93c277b414",
+      "sha256": "3c1b27b22b9e0820c75fca459649a18b54a19ccf6985c71655c910cb15d8ca53",
+      "excerpts": [
+        {
+          "start": 33,
+          "end": 63,
+          "text": "    public static string? Missing(NewConfiguredMap row,string projectRoot)\n    {\n        string root=Path.GetFullPath(projectRoot),map=Path.Combine(root,\"assets\",\"maps\",row.ResourceName);\n        foreach(string f in new[]{\"map.json\",\"navigation.json.gz\",\"ground.json.gz\",\"rendering.json.gz\"})\n            if(!File.Exists(Path.Combine(map,f)))return \"missing_\"+f+\":path=\"+Diagnostic(Path.Combine(map,f));\n        string asset=Path.Combine(map,\"map.json\"),stage=\"map_json\";\n        try\n        {\n            using var doc=JsonDocument.Parse(NewConfiguredWorldAssetBudget.Read(asset,row.ResourceDirectory+\"/map.json\"),new JsonDocumentOptions{MaxDepth=64});\n            if(doc.RootElement.GetProperty(\"name\").GetString()!=row.ResourceName)return \"map_identity:path=\"+Diagnostic(asset)+\";expected=\"+Diagnostic(row.ResourceName)+\";actual=\"+Diagnostic(doc.RootElement.GetProperty(\"name\").GetString()??\"\");\n            byte[] Sidecar(string name){asset=Path.Combine(map,name);stage=\"sidecar:\"+name;return NewConfiguredWorldAssetBudget.Read(asset,row.ResourceDirectory+\"/\"+name);}\n            using var navigation=NewMapBundleIdentityContract.ParseSidecar(Sidecar(\"navigation.json.gz\"));\n            using var ground=NewMapBundleIdentityContract.ParseSidecar(Sidecar(\"ground.json.gz\"));\n            using var rendering=NewMapBundleIdentityContract.ParseSidecar(Sidecar(\"rendering.json.gz\"));\n            asset=map;stage=\"bundle_identity\";\n            NewMapBundleIdentityContract.Validate(doc.RootElement,navigation.RootElement,ground.RootElement,rendering.RootElement,row.SceneIdentity);\n            asset=Path.Combine(map,\"map.json\");stage=\"textures\";\n            foreach(var texture in doc.RootElement.GetProperty(\"textures\").EnumerateObject())\n            {\n                asset=Path.Combine(map,\"map.json\");stage=\"texture:\"+texture.Name;\n                string path=texture.Value.GetProperty(\"path\").GetString()??\"\";\n                if(!path.StartsWith(\"res://assets/maps/textures/\",StringComparison.Ordinal)||path.Contains(\"..\")||path.Contains('\\\\'))return \"texture_path:texture=\"+Diagnostic(texture.Name)+\";path=\"+Diagnostic(path);\n                string relative=path[6..];if(relative.Contains(':'))return \"texture_path:texture=\"+Diagnostic(texture.Name)+\";path=\"+Diagnostic(path);\n                string file=Path.Combine(root,relative.Replace('/',Path.DirectorySeparatorChar));\n                asset=file;\n                if(!File.Exists(file)||new FileInfo(file).Length==0)return \"missing_texture:\"+texture.Name+\";path=\"+Diagnostic(file);\n                var png=NewConfiguredWorldAssetBudget.Read(file,path);\n                string actual=Convert.ToHexString(SHA256.HashData(png)).ToLowerInvariant();\n                if(actual!=texture.Value.GetProperty(\"sha256\").GetString())return \"texture_digest:\"+texture.Name+\";path=\"+Diagnostic(file)+\";expected=\"+Diagnostic(texture.Value.GetProperty(\"sha256\").GetString()??\"\")+\";actual=\"+actual+\";bytes=\"+png.Length;\n            }\n            return null;\n"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/xinWuLin",
+      "ref": "b9385d97327635785f3064646dde2a126eaa0293",
+      "path": "client/Business/New_ConfiguredWorldMain.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/b9385d97327635785f3064646dde2a126eaa0293/client/Business/New_ConfiguredWorldMain.cs",
+      "bytes": 62941,
+      "git_blob_sha1": "529ea248842c3f56adc6e57af61653d01c589cd7",
+      "sha256": "de6e70ffd6c00bd3085bfb740d81400c4f9f260e20390a172187674060319552",
+      "excerpts": [
+        {
+          "start": 268,
+          "end": 282,
+          "text": "    private void AcceptRoster(NewConfiguredWorldRosterPage page)\n    {\n        if(position is null||page.MapEpoch!=position.MapEpoch||page.Page!=nextPage||page.Pages is <1 or >NewConfiguredWorldEntryProtocol.MaximumRosterPages||\n            page.Page>=page.Pages||page.Entities is null||page.Entities.Length>NewConfiguredWorldEntryProtocol.EntitiesPerPage||page.Portals is null||page.Portals.Length>NewConfiguredWorldEntryProtocol.EntitiesPerPage||page.PlayableMapIds is null)throw new InvalidDataException(\"configured_world_roster_scope\");\n        ValidateFieldRosterScope(page);ValidateTalkFamilyRoster(page);\n        if(page.Page==0){if(page.PopulationSha256!=populationInfo?.IdentitySha256)throw new InvalidDataException(\"configured_world_population_server_identity\");NewConfiguredWorldNavigationPolicy.ValidateRuntimeMapSet(configuration!,page.PlayableMapIds,options!.NavigationUse);pages=page.Pages;roster.Clear();portals=[];playable=page.PlayableMapIds.ToHashSet();}\n        else if(page.Pages!=pages||page.PlayableMapIds.Length!=0||page.PopulationSha256.Length!=0)throw new InvalidDataException(\"configured_world_roster_sequence\");\n        if(page.Entities.Any(e=>e.Entity.ClientMapId!=position.ClientMapId||e.Entity.EntityId==0||e.Generation<1))throw new InvalidDataException(\"configured_world_roster_entity\");\n        roster.AddRange(page.Entities);portals=portals.Concat(page.Portals).ToArray();nextPage++;\n        if(nextPage==pages)\n        {\n            if(roster.Count>NewConfiguredPopulationContract.MaximumEntitiesPerMap||roster.Select(e=>e.Entity.EntityId).Distinct().Count()!=roster.Count||portals.Select(p=>p.Portal.Key).Distinct().Count()!=portals.Length)throw new InvalidDataException(\"configured_world_roster_duplicate\");\n            Mount();\n        }\n        _ =AcknowledgeRoster(page);\n"
+        },
+        {
+          "start": 316,
+          "end": 341,
+          "text": "    private void Mount()\n    {\n        if(position is null||!playable.Contains(position.ClientMapId))throw new InvalidDataException(\"configured_world_assets_not_admitted\");\n        var row=configuration!.Maps.Single(m=>m.ClientMapId==position.ClientMapId);\n        NewConfiguredWorldNavigationPolicy.RequireRuntimeAdmission(row,options!.NavigationUse);\n        var candidate=new Node3D{Name=\"ConfiguredWorld_\"+row.ClientMapId,Visible=false};AddChild(candidate);\n        try\n        {\n            candidate.AddChild(new WorldEnvironment{Environment=new Godot.Environment{BackgroundMode=Godot.Environment.BGMode.Color,BackgroundColor=new Color(\"203c3c\"),AmbientLightSource=Godot.Environment.AmbientSource.Color,AmbientLightColor=Colors.White,AmbientLightEnergy=1}});\n            string? expectedNavigationIdentity=null;\n            if((options.All31CombatEnabled||options.SourceContracts is not null)&&!navigationIdentities.TryGetValue(row.ClientMapId,out expectedNavigationIdentity))throw new InvalidDataException(\"configured_world_navigation_identity_missing\");\n            var loader=new MapLoader();candidate.AddChild(loader);if(row.ExperimentalNavigation is not null)loader.LoadConfiguredWorldRoadMap(row,configuration.Profile,configuration.UnityRevision,options.NavigationUse,expectedNavigationIdentity);else loader.LoadConfiguredWorldMap(row.ResourceDirectory+\"/map.json\",expectedNavigationIdentity);\n            loader.ResetConfiguredRoadPresentation(position.X,position.Z);\n            var avatar=new ActorView();candidate.AddChild(avatar);if(options.SourceMotionEnabled||options.All31MotionEnabled)avatar.InitializeNewWorldMotionHero(1,OrdinaryHeroDisplayName,Colors.White);else avatar.Initialize(1,OrdinaryHeroDisplayName,TrainingAssets.Model,Colors.White);ConfigureHeroMotion(avatar,loader.UsesExperimentalPointRoad);avatar.UpdateState(loader.RenderConfiguredActorPosition(position.X,position.Z),false,PlayerHealthHeroDead,true);\n            var view=new NewConfiguredWorldPresentation();candidate.AddChild(view);\n            long epoch=position.MapEpoch;\n            view.Mount(loader,row.ClientMapId,epoch,\n                roster.Where(e=>!e.Entity.IsPortal).Select(s=>{var e=s.Entity;var resource=NewConfiguredPresentationPolicy.KnownResource(e.PrototypeId,e.ModelId);return new NewConfiguredEntityPresentation(e.EntityId,e.ClientMapId,e.PrototypeId,e.ModelId,e.Name,e.Role,e.X,e.Y,e.Z,e.Heading,resource??\"\",resource is not null,false,e.SourceId,s.Generation,s.Alive);}),\n                portals.Select(s=>{var p=s.Portal;var source=roster.FirstOrDefault(e=>e.Entity.IsPortal&&e.Entity.SourceId==p.SpawnId)?.Entity;return new NewConfiguredPortalPresentation(p.Key,p.SourceClientMapId,p.SpawnId,p.PrototypeId,p.Name,p.X,source?.Y??0,p.Z,source?.Heading??0,p.TargetClientMapId,s.Available,s.Code);}),\n                expected=>!exiting&&position?.MapEpoch==expected);\n            var cam=new Camera3D{Name=\"ConfiguredWorldCamera\",Projection=Camera3D.ProjectionType.Orthogonal,Size=loader.CameraSize,Near=.001f,Far=20.001f,RotationDegrees=new Vector3(-90,0,0),Current=true,Position=avatar.Position+new Vector3(0,14.001f,0)};candidate.AddChild(cam);\n            world=candidate;map=loader;hero=avatar;camera=cam;presentation=view;mountedEpoch=epoch;mapFacingMountedMap=row.ClientMapId;candidate.Visible=true;ready=true;\n            if(options.All31CombatEnabled)BindAll31Map();\n            if(options.CombatEnabled){if(CombatContext is not { } context||combatRegistry is null)throw new InvalidDataException(\"combat_mount_inputs\");combatClient.Bind(context,combatRegistry,roster);view.AdmitNewCombatTargets(combatRegistry.Rows.Keys.ToArray());combatPendingAt=combatClock.GetTimestamp();}\n            var catalog=BuildWorldMapCatalog();\n            worldMapRuntimeCatalog=catalog;worldMap.SetCatalog(catalog);worldMap.SetLocation(position.ClientMapId,position.X,position.Z,position.MapEpoch);\n"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/xinWuLin",
+      "ref": "b9385d97327635785f3064646dde2a126eaa0293",
+      "path": "client/World/MapLoader.cs",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/b9385d97327635785f3064646dde2a126eaa0293/client/World/MapLoader.cs",
+      "bytes": 21035,
+      "git_blob_sha1": "520974edb6db737ff2141e5913320a1b76973961",
+      "sha256": "81471e953fc4fcae4b621cbb0790c4ecba66fa88ff569837a413efc95c37407f",
+      "excerpts": [
+        {
+          "start": 64,
+          "end": 98,
+          "text": "        if (combatSnapshot is null && !Godot.FileAccess.FileExists(mapPath)) throw new System.IO.FileNotFoundException(\"Converted map is missing\", mapPath);\n        // Prepare CPU-only inputs before retiring this loader's existing map.\n        // Caller scope retirement and GPU/resource failures remain caller-owned.\n        using var doc = combatSnapshot is not null ? combatSnapshot.ParseMap() : configuredWorld ? JsonDocument.Parse(Jianxia2.Shared.ConfiguredWorld.NewConfiguredJsonInput.Snapshot(ReadConfiguredWorldAsset(mapPath))) : JsonDocument.Parse(Godot.FileAccess.GetFileAsString(mapPath));\n        var root = doc.RootElement;\n        if (root.GetProperty(\"schemaVersion\").GetInt32() != 1) throw new InvalidOperationException(\"Unsupported converted-map schema\");\n        int preparedMapId = root.GetProperty(\"id\").GetInt32();\n        string preparedMapName = root.GetProperty(\"name\").GetString() ?? \"\";\n        string preparedDisplayName = root.TryGetProperty(\"displayName\", out var displayName) ? displayName.GetString() ?? preparedMapName : preparedMapName;\n        float preparedCameraSize = root.GetProperty(\"camera\").GetProperty(\"size\").GetSingle();\n        var statistics = root.GetProperty(\"statistics\");\n        int preparedSourceSpriteCount = statistics.GetProperty(\"visibleSpriteRenderers\").GetInt32();\n        int preparedSourceTileCellCount = statistics.TryGetProperty(\"sourceTileCells\", out var sourceCells) ? sourceCells.GetInt32() : 0;\n        int preparedVisibleTileCellCount = statistics.TryGetProperty(\"visibleTileCells\", out var visibleCells) ? visibleCells.GetInt32() : 0;\n        int preparedTilemapCount = statistics.TryGetProperty(\"sourceTilemaps\", out var tilemaps) ? tilemaps.GetInt32() : 0;\n        string nativePath = mapPath.GetBaseDir() + \"/navigation.json.gz\";\n        if (combatSnapshot is null && !Godot.FileAccess.FileExists(nativePath)) throw new FileNotFoundException(\"Source-native navigation is missing\",nativePath);\n        // Own one read snapshot: the negotiated identity covers the exact navigation consumed below.\n        byte[] nativeSnapshot=combatSnapshot is not null ? Array.Empty<byte>() : configuredWorld ? ReadConfiguredWorldAsset(nativePath) : Godot.FileAccess.GetFileAsBytes(nativePath);\n        if(expectedNavigationIdentity is not null&&Jianxia2.Shared.ConfiguredWorld.NewConfiguredJsonInput.NavigationIdentity(nativeSnapshot,true)!=expectedNavigationIdentity)\n            throw new InvalidDataException(\"configured_world_navigation_identity_changed\");\n        using var nativeDocument = combatSnapshot is not null ? combatSnapshot.ParseNavigation() : Jianxia2.Shared.NewMapBundleIdentityContract.ParseSidecar(nativeSnapshot);\n        var nav = nativeDocument.RootElement.GetProperty(\"navigation\");\n        string groundPath=mapPath.GetBaseDir()+\"/ground.json.gz\";\n        if(combatSnapshot is null && !Godot.FileAccess.FileExists(groundPath))throw new FileNotFoundException(\"Source ground colliders are missing\",groundPath);\n        using var groundDocument=combatSnapshot is not null ? combatSnapshot.ParseGround() : Jianxia2.Shared.NewMapBundleIdentityContract.ParseSidecar(configuredWorld ? ReadConfiguredWorldAsset(groundPath) : Godot.FileAccess.GetFileAsBytes(groundPath));\n        string renderingPath = mapPath.GetBaseDir() + \"/rendering.json.gz\";\n        if (combatSnapshot is null && !Godot.FileAccess.FileExists(renderingPath)) throw new FileNotFoundException(\"Unflattened source renderer geometry is missing\",renderingPath);\n        using var rendering = combatSnapshot is not null ? combatSnapshot.ParseRendering() : Jianxia2.Shared.NewMapBundleIdentityContract.ParseSidecar(configuredWorld ? ReadConfiguredWorldAsset(renderingPath) : Godot.FileAccess.GetFileAsBytes(renderingPath));\n        if(combatSnapshot is not null)combatSnapshot.ValidateBundleIdentity(root,nativeDocument.RootElement,groundDocument.RootElement,rendering.RootElement);\n        else Jianxia2.Shared.NewMapBundleIdentityContract.Validate(root, nativeDocument.RootElement, groundDocument.RootElement, rendering.RootElement);\n        var preparedGround=SourceGroundSampler.FromJson(groundDocument.RootElement);\n        var preparedNavigation = Jianxia2.Shared.NavigationMesh.FromJson(nav);\n        if (!preparedNavigation.IsNative) throw new InvalidDataException(\"Expected native navigation sidecar\");\n        var spawn = nav.GetProperty(\"spawn\");\n"
+        },
+        {
+          "start": 124,
+          "end": 148,
+          "text": "        foreach (var texture in root.GetProperty(\"textures\").EnumerateObject())\n        {\n            string path = texture.Value.GetProperty(\"path\").GetString()!;\n            // Load original PNG bytes directly. This avoids a mandatory full Godot texture import\n            // and keeps the exact same path working in PCK exports with PNGs included as raw files.\n            if (Godot.FileAccess.FileExists(path))\n            {\n                var bytes = configuredWorld ? ReadConfiguredWorldAsset(path) : Godot.FileAccess.GetFileAsBytes(path);\n                using var img = new Image();\n                if (img.LoadPngFromBuffer(bytes) != Error.Ok) throw new InvalidOperationException(\"PNG decode failed: \" + path);\n                _textures.Add(texture.Name, ImageTexture.CreateFromImage(img));\n            }\n            else\n            {\n                // Standard Godot PCK exports may keep the imported .ctex and remap only.\n                var imported = ResourceLoader.Load<Texture2D>(path);\n                if (imported is null) throw new InvalidOperationException(\"Map texture is missing from export: \" + path);\n                _textures.Add(texture.Name, imported);\n            }\n        }\n        // Consume the already validated snapshot; do not reread or recheck the file.\n        {\n            AddSourceRenderers(rendering.RootElement);\n            AddNativeNavigationCollision();\n            GD.Print($\"MAP_LOADED id={MapId} sprites={SourceSpriteCount} batches={BatchCount} textures={_textures.Count} native_polygons={_navigation.PolygonCount} exact_source_geometry=true\");\n"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/xinWuLin",
+      "ref": "b9385d97327635785f3064646dde2a126eaa0293",
+      "path": "config/configured-world/maps.NEW168-170.v1.json",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/b9385d97327635785f3064646dde2a126eaa0293/config/configured-world/maps.NEW168-170.v1.json",
+      "bytes": 69033,
+      "git_blob_sha1": "366cf96ef2c0549a44d2d7c2ff8774d7f329bcec",
+      "sha256": "b4b755eb287ccedc0b648549fd6ba04abad8878fa23351e1b2d42169fbec64a8",
+      "excerpts": []
+    }
+  ],
+  "index": {
+    "path": "docs/FEATURE-GAPS.md",
+    "bytes": 717803,
+    "git_blob_sha1": "be45b7d845ba25fa374f968583661711191145ce",
+    "sha256": "6f8ed7df361beaac219b8643601ffb0698d1f04eeb8d7480e692c0f040aaab05"
+  },
+  "map25_directory": [
+    {
+      "name": "ground.json.gz",
+      "path": "client/assets/maps/10025_quanzhou/ground.json.gz",
+      "sha": "4cd1ae4dd256f74172a63a0a43045b4a55be6d4e",
+      "size": 94041,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/b9385d97327635785f3064646dde2a126eaa0293/client/assets/maps/10025_quanzhou/ground.json.gz"
+    },
+    {
+      "name": "map.json",
+      "path": "client/assets/maps/10025_quanzhou/map.json",
+      "sha": "3fb112576c7d71edde3fc80a7800cdd4078f665e",
+      "size": 39790637,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/b9385d97327635785f3064646dde2a126eaa0293/client/assets/maps/10025_quanzhou/map.json"
+    },
+    {
+      "name": "navigation.json.gz",
+      "path": "client/assets/maps/10025_quanzhou/navigation.json.gz",
+      "sha": "66aceba08f191c3d8a1540faf255c22bf8969b7d",
+      "size": 77338,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/b9385d97327635785f3064646dde2a126eaa0293/client/assets/maps/10025_quanzhou/navigation.json.gz"
+    },
+    {
+      "name": "rendering.json.gz",
+      "path": "client/assets/maps/10025_quanzhou/rendering.json.gz",
+      "sha": "54f9356dea4866f38b3e49328c790d16cf5c5d33",
+      "size": 3189222,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/b9385d97327635785f3064646dde2a126eaa0293/client/assets/maps/10025_quanzhou/rendering.json.gz"
+    },
+    {
+      "name": "trigger-sprites.json.gz",
+      "path": "client/assets/maps/10025_quanzhou/trigger-sprites.json.gz",
+      "sha": "4bfbeb3c0a2f297649e0b666a648fcaa16b9bbbf",
+      "size": 71279,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/b9385d97327635785f3064646dde2a126eaa0293/client/assets/maps/10025_quanzhou/trigger-sprites.json.gz"
+    }
+  ],
+  "map8_blob": "728afb4f9dbef41a3b1352ff63243287f24a0bc3",
+  "configuration": {
+    "profile": "new-configured-world-v1",
+    "unityRevision": "10997606fbcb870f23762487239e6a5fa9f7db72",
+    "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "mapIdentityPolicy": "NEW-client-resource-namespace-not-original-GS",
+    "originalGsPairingRecovered": false,
+    "rowCount": 189,
+    "availabilityCounts": {
+      "NativeNavigationAvailable": 29,
+      "NotConverted": 150,
+      "SourceReferenceConversionFailed": 10
+    },
+    "selectedRows": [
+      {
+        "clientMapId": 8,
+        "runtimeMapId": 1000008,
+        "sceneId": 8,
+        "resourceName": "10008_quanzhoufuxi",
+        "displayName": "泉州府西",
+        "isWild": true,
+        "availability": "NativeNavigationAvailable",
+        "navigationSha256": "554b8fee65899f0d2719b07ccbf88c0ef31923591c63219510ca8590ba57bb47",
+        "entryX": 61.86667251586914,
+        "entryZ": 14.933334350585938,
+        "entryPolicy": "NEW-largest-native-polygon-center-v1"
+      },
+      {
+        "clientMapId": 25,
+        "runtimeMapId": 1000025,
+        "sceneId": 25,
+        "resourceName": "10025_quanzhou",
+        "displayName": "泉州",
+        "isWild": false,
+        "availability": "NativeNavigationAvailable",
+        "navigationSha256": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293",
+        "entryX": 70.40000534057617,
+        "entryZ": 78.9333381652832,
+        "entryPolicy": "NEW-largest-native-polygon-center-v1"
+      },
+      {
+        "clientMapId": 168,
+        "runtimeMapId": 1000168,
+        "sceneId": 168,
+        "resourceName": "10168_yanzhixiaozhu",
+        "displayName": "胭脂小筑",
+        "isWild": true,
+        "availability": "SourceReferenceConversionFailed",
+        "navigationSha256": null,
+        "entryX": null,
+        "entryZ": null,
+        "entryPolicy": null,
+        "experimentalNavigation": {
+          "kind": "NEW-source-road-point-navigation-v1",
+          "rule": "NEW-point-agent-on-source-road-v1",
+          "artifactSha256": "72967e5e054038c9014404e92edd84a25c587f261c948d411ad743b9784e0dc9",
+          "entryPolicy": "NEW-max-triangle-inradius-entry-v1-not-original-spawn",
+          "entryX": 17.777938801303524,
+          "entryY": 0,
+          "entryZ": 8.04623803528476,
+          "bundle": {
+            "mapSha256": "44100fba205cc8e61bef496b63507987876cc430c292623e29d9f1a15efc142e",
+            "groundSha256": "a2f2bed8ea577cd9fec0da38ca4b834832a2cbb451fa0124a851ca35fa4dcdf5",
+            "renderingSha256": "6a3e2fd130e87230c8750849c35efe89350e08fef81cdb5e5568c1eee645a3a8"
+          }
+        }
+      },
+      {
+        "clientMapId": 170,
+        "runtimeMapId": 1000170,
+        "sceneId": 170,
+        "resourceName": "10170_dongfanghuazhu",
+        "displayName": "洞房花烛",
+        "isWild": true,
+        "availability": "SourceReferenceConversionFailed",
+        "navigationSha256": null,
+        "entryX": null,
+        "entryZ": null,
+        "entryPolicy": null,
+        "experimentalNavigation": {
+          "kind": "NEW-source-road-point-navigation-v1",
+          "rule": "NEW-point-agent-on-source-road-v1",
+          "artifactSha256": "0c071e687c821ecfa1f5393ae0e43490e0e97ff26a0e8ba3afbdc1baf3004383",
+          "entryPolicy": "NEW-max-triangle-inradius-entry-v1-not-original-spawn",
+          "entryX": 30.81443920597059,
+          "entryY": 0,
+          "entryZ": 15.549697909108614,
+          "bundle": {
+            "mapSha256": "9527e5d7b0c83685165a9f7515312d1a037def0ed2413f0dd0d5f3fcbd07cc72",
+            "groundSha256": "373364db30ecbf6f5febe03bb389899c8865eab15b9c2394297e95b32601032c",
+            "renderingSha256": "33e7e65aadc21ccaf0f769b40d554b960e39db20a54233b68189919659caf3d3"
+          }
+        }
+      }
+    ]
+  }
+}
+

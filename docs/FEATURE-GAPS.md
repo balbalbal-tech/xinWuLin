@@ -1,5 +1,10 @@
 # 原版功能差距：基线与社交链路
 
+### FG-MAP-ENTRY-001：默认25入口不能由Map8素材或组件替代
+
+[固定b9385d的窄对照](feature-gaps/default-map25-entry-assets-20261112/README.md)：原44按服务器InstGUID/位置选择MapInfo→scene资源；当前fresh默认25及最大导航面中心是明确NEW选择，不能用sidecar的旧camp spawn替代。默认25四核心原字节已核，可直接复用；887纹理目标中125份字节可从既有Map8素材池复用，余762目标/748唯一摘要仅在该明确池未找到。先完成25资源差集及独立预算，再验实际默认入口，不重下大map.json、不借Map8运行窗口、不把组件结果算作完整All31玩家闭环。
+
+
 ### FG-EQUIP-FEEDBACK-003：原装备关页、刷新与失败提示不是同一结果凭据
 
 固定核对 `xinWuLin@68fe13bdd` 与 `jian2Code@28a9d045`；[原字节身份与行证据](feature-gaps/equipment-feedback-return-20261111/evidence.json)。这是[已有装备权威对照](feature-gaps/default-equipment-authority-review-20261110/README.md)的窄补充，不新增装备规则或运行结果。
