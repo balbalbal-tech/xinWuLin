@@ -1,0 +1,74 @@
+{
+  "status": "ACTUAL_COMPILE_AND_NATIVE_ACCEPTED_LIMITED_COMPONENT_SCOPE",
+  "base": {
+    "commit": "0f6813363f2e858fb22358b25bc09bc3b8bc56ed",
+    "tree": "f34169f4998f602f5fa21946d26e38d6a1e10024",
+    "parents": [
+      "a65082fa4217e21586214e884fb60fa96fcf4c3a"
+    ]
+  },
+  "production_changes": 0,
+  "waiting_production_commit": "9e6ccd9d2f18320d06ff8767a009253a2ff97657",
+  "compile": {
+    "new_commands": 1,
+    "Probe_exit": 0,
+    "log_bytes": 0,
+    "seconds": 1.5733692729991162,
+    "whole_seconds": 6.175268004000827,
+    "new_Probe_mvid": "c07ee201-9fca-4bed-b4c6-d879892e19bf",
+    "new_Probe_original_source_checksums": 2,
+    "new_Probe_generated_embedded": 8,
+    "Bootstrap_recompiled": false,
+    "reused_Bootstrap_mvid": "f472f79d-1361-45cf-8a96-341ff60a1b64",
+    "reused_Bootstrap_original_source_checksums": 1,
+    "reused_Bootstrap_generated_embedded": 8,
+    "raw_constructor_compatibility": true
+  },
+  "native": {
+    "exit": 0,
+    "outer_acceptance": true,
+    "groups": 3,
+    "CHECK": 12,
+    "mouse_pairs": 1,
+    "projections": 9,
+    "visible": 8,
+    "hidden": 1,
+    "public_events": 6,
+    "hover_proofs": 4,
+    "casts": [],
+    "seconds": 3.7393719969986705,
+    "whole_seconds": 11.70542731200112,
+    "peak_single_rss_bytes": 529940480,
+    "peak_owned_plus_supervisor_rss_bytes": 616636416,
+    "strict_complete_dual_logs": true,
+    "nine_loaded_identity_rows_verified": true,
+    "original_resources": 20,
+    "deployed_files": 41,
+    "independent_process_cleanup_completed": true
+  },
+  "bounds": {
+    "whole_seconds": 120,
+    "native_seconds": 60,
+    "gc_bytes": 268435456,
+    "single_rss_bytes": 1073741824,
+    "owned_plus_supervisor_rss_bytes": 1342177280,
+    "sample_ms": 20,
+    "allocated_output_bytes": 134217728,
+    "combined_log_bytes": 65536,
+    "hard_ancestor_capacity": "unknown; sampled bounds are not a hard cgroup guarantee"
+  },
+  "limitations": {
+    "explicit_public_rehover": true,
+    "automatic_stationary_hover_restoration": false,
+    "controlled_Ready_learned_RootChant_snapshots": true,
+    "actual_Tick_197": false,
+    "Main_instance_Auth_Host_Store": false,
+    "K_page": false,
+    "original11046L1_ProgressStage_UiSpecial": "unknown",
+    "persistent_waiting_bar": false,
+    "OS_input_GPU_full_scene": false,
+    "all_native_resource_release": false
+  },
+  "previous_native_failure_preserved": true,
+  "portable_recipe_executed": false
+}

@@ -1,0 +1,99 @@
+{
+  "type": "BusinessMain",
+  "cctor_present": true,
+  "complete_il_bytes": 248,
+  "complete_il_sha256": "1019babd994406a2e91fbe0176a301cda5807eb13517fe42fa5895530eb2cd0b",
+  "external_targets": [
+    "Jianxia2.Shared.Vec3::.ctor",
+    "System.Text.Json.JsonSerializerOptions::.ctor",
+    "System.Text.Json.JsonSerializerOptions::set_MaxDepth",
+    "System.Text.Json.JsonSerializerOptions::set_NumberHandling",
+    "System.Text.Json.JsonSerializerOptions::set_PropertyNameCaseInsensitive",
+    "System.Text.Json.JsonSerializerOptions::set_UnmappedMemberHandling"
+  ],
+  "target_calls": [
+    "System.Text.Json.JsonSerializerOptions::.ctor",
+    "System.Text.Json.JsonSerializerOptions::set_NumberHandling",
+    "System.Text.Json.JsonSerializerOptions::set_PropertyNameCaseInsensitive",
+    "System.Text.Json.JsonSerializerOptions::set_UnmappedMemberHandling",
+    "System.Text.Json.JsonSerializerOptions::set_MaxDepth",
+    "System.Text.Json.JsonSerializerOptions::.ctor",
+    "System.Text.Json.JsonSerializerOptions::set_NumberHandling",
+    "System.Text.Json.JsonSerializerOptions::set_PropertyNameCaseInsensitive",
+    "System.Text.Json.JsonSerializerOptions::set_UnmappedMemberHandling",
+    "System.Text.Json.JsonSerializerOptions::set_MaxDepth",
+    "System.Text.Json.JsonSerializerOptions::.ctor",
+    "System.Text.Json.JsonSerializerOptions::set_NumberHandling",
+    "System.Text.Json.JsonSerializerOptions::set_PropertyNameCaseInsensitive",
+    "System.Text.Json.JsonSerializerOptions::.ctor",
+    "System.Text.Json.JsonSerializerOptions::set_NumberHandling",
+    "System.Text.Json.JsonSerializerOptions::set_PropertyNameCaseInsensitive",
+    "System.Text.Json.JsonSerializerOptions::set_UnmappedMemberHandling",
+    "System.Text.Json.JsonSerializerOptions::set_MaxDepth",
+    "System.Text.Json.JsonSerializerOptions::.ctor",
+    "System.Text.Json.JsonSerializerOptions::set_NumberHandling",
+    "System.Text.Json.JsonSerializerOptions::.ctor",
+    "System.Text.Json.JsonSerializerOptions::set_NumberHandling",
+    "System.Text.Json.JsonSerializerOptions::set_PropertyNameCaseInsensitive",
+    "System.Text.Json.JsonSerializerOptions::set_UnmappedMemberHandling",
+    "System.Text.Json.JsonSerializerOptions::set_MaxDepth",
+    "Jianxia2.Shared.Vec3::.ctor"
+  ],
+  "source_inputs": [
+    {
+      "path": "${DONOR_SOURCE}/client/Business/PlayerGrowthController.cs",
+      "bytes": 20628,
+      "sha256": "7132140dc67a31e6e1b74c78419c5391414740f727858699290d5ef6df93888a",
+      "repo_path": "client/Business/PlayerGrowthController.cs",
+      "pdb_sha256": "7132140dc67a31e6e1b74c78419c5391414740f727858699290d5ef6df93888a"
+    },
+    {
+      "path": "${DONOR_SOURCE}/client/Business/WantedCombatController.cs",
+      "bytes": 24888,
+      "sha256": "e2c68957d9b571415e93a477df69d3de1fafd7de33de0283b134b2524a04d30e",
+      "repo_path": "client/Business/WantedCombatController.cs",
+      "pdb_sha256": "e2c68957d9b571415e93a477df69d3de1fafd7de33de0283b134b2524a04d30e"
+    },
+    {
+      "path": "${DONOR_SOURCE}/client/Business/WantedLifecycleController.cs",
+      "bytes": 18305,
+      "sha256": "466ae66a1da49ffeec095febc3becc04dfbf310df26c436de70f98913887c085",
+      "repo_path": "client/Business/WantedLifecycleController.cs",
+      "pdb_sha256": "466ae66a1da49ffeec095febc3becc04dfbf310df26c436de70f98913887c085"
+    },
+    {
+      "path": "${DONOR_SOURCE}/client/Business/WantedRecoveryController.cs",
+      "bytes": 19412,
+      "sha256": "ba0c68b4b900d726231916ec3f55fca962d61d9cdbf322025dfadb19c1c5828a",
+      "repo_path": "client/Business/WantedRecoveryController.cs",
+      "pdb_sha256": "ba0c68b4b900d726231916ec3f55fca962d61d9cdbf322025dfadb19c1c5828a"
+    },
+    {
+      "path": "${DONOR_SOURCE}/client/Business/WantedTurnInController.cs",
+      "bytes": 11120,
+      "sha256": "adb6cc608d29f2888fe0d923baaa365d5fc337be3e1705cea83b59335b2e1096",
+      "repo_path": "client/Business/WantedTurnInController.cs",
+      "pdb_sha256": "adb6cc608d29f2888fe0d923baaa365d5fc337be3e1705cea83b59335b2e1096"
+    },
+    {
+      "path": "${DONOR_SOURCE}/client/Business/WantedWarrantController.cs",
+      "bytes": 20857,
+      "sha256": "3a755aff459628f6ffd29765f94d16ebb4809bc70cde48b246d8067e45f0344e",
+      "repo_path": "client/Business/WantedWarrantController.cs",
+      "pdb_sha256": "3a755aff459628f6ffd29765f94d16ebb4809bc70cde48b246d8067e45f0344e"
+    },
+    {
+      "path": "${DONOR_SOURCE}/client/QA/BusinessMain.CombatTestClickAttackProbe.cs",
+      "bytes": 26184,
+      "sha256": "c0204be4a2086d05481fed80e2b616cdf74996e1aaba49c43a7c0c9b357c0670",
+      "repo_path": "client/QA/BusinessMain.CombatTestClickAttackProbe.cs",
+      "pdb_sha256": "c0204be4a2086d05481fed80e2b616cdf74996e1aaba49c43a7c0c9b357c0670"
+    }
+  ],
+  "Vec3_source": {
+    "path": "${DONOR_SOURCE}/shared/Protocol.cs",
+    "bytes": 61706,
+    "sha256": "0ce5ad4f40b41b86c2db263f07159060651a8ed4e7df7f0778cb03769f4abea3"
+  },
+  "execution": false
+}

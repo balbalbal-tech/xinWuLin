@@ -1,0 +1,91 @@
+{
+  "components": {
+    "probe": {
+      "name": "FuhuWaitingProbeFixture",
+      "sources": [
+        {
+          "path": "${TEST_ROOT}/project/probe/GlobalUsings.cs",
+          "bytes": 149,
+          "sha256": "1f403405e7c2ca5e425bb95c45d2b73668168f13e407c9fc53e567bf14baf313"
+        },
+        {
+          "path": "${TEST_ROOT}/project/probe/FuhuWaitingGameUiProbe.cs",
+          "bytes": 24207,
+          "sha256": "7851b4a9e71c08e04de92db894f984ee0f7880fe8504e2fd3395d81f31d34fcd"
+        }
+      ],
+      "script_path": "res://probe/FuhuWaitingGameUiProbe.cs",
+      "script_type": "Jianxia2.Client.QA.FuhuWaitingGameUiProbe",
+      "output": "${COMPILE_OUT}/probe"
+    },
+    "bootstrap": {
+      "name": "FuhuWaitingBootstrapFixture",
+      "sources": [
+        {
+          "path": "${TEST_ROOT}/project/bootstrap/FuhuWaitingIdentityBootstrap.cs",
+          "bytes": 5126,
+          "sha256": "dc229bf9a510c6befe3043fd03dc6a399fe557f33deb175002750ab1645bd9ef"
+        }
+      ],
+      "script_path": "res://bootstrap/FuhuWaitingIdentityBootstrap.cs",
+      "script_type": "FuhuWaitingIdentityBootstrap",
+      "output": "${BOOTSTRAP_OUT}/bootstrap"
+    }
+  },
+  "compatibility_dependencies": [
+    {
+      "path": "${GODOT_ROOT}/GodotSharp/Api/Debug/GodotSharp.dll",
+      "bytes": 6193152,
+      "sha256": "4f4b7bbfd71c7c28623121034931af723c3ca67ea599cf963d672f088b18b0ff"
+    },
+    {
+      "path": "${DONOR_BUILD}/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 19804160,
+      "sha256": "c655067e705147f4375ed14a4323da435059fd2f0d7d36b00e4b8386e10f1670"
+    },
+    {
+      "path": "${DONOR_BUILD}/shared/bin/Debug/net8.0/Jianxia2.Shared.dll",
+      "bytes": 3646976,
+      "sha256": "79da8ced9b0c20784a8c45e0e580da456d861f311532cfd5b5d8e46ba2671e78"
+    },
+    {
+      "path": "${DONOR_BUILD}/shared/MobileWorldProtocol/bin/Debug/net8.0/MobileWorldProtocol.dll",
+      "bytes": 254976,
+      "sha256": "f2d2815e58c57eef73823e45787b1d3b5a25067393613bf9cb844b8de1a63d38"
+    },
+    {
+      "path": "${DONOR_BUILD}/shared/MobileAttributeProtocol/bin/Debug/net8.0/MobileAttributeProtocol.dll",
+      "bytes": 19456,
+      "sha256": "7bcb9a896789efa70507b9490417cd322813d6a15b6ce84d6b9e58d868aab3b6"
+    }
+  ],
+  "required_dependencies": {
+    "probe": [
+      "GodotSharp",
+      "Jianxia2.Client"
+    ],
+    "bootstrap": [
+      "GodotSharp",
+      "Jianxia2.Client",
+      "Jianxia2.Shared",
+      "MobileWorldProtocol",
+      "MobileAttributeProtocol",
+      "FuhuWaitingProbeFixture"
+    ]
+  },
+  "guard_root": "${RECOVERY_ROOT}",
+  "candidate": "${TEST_ROOT}",
+  "output": "${COMPILE_OUT}",
+  "cwd": "${TEST_ROOT}/project",
+  "commands": [
+    {
+      "name": "probe-csc",
+      "argv": [
+        "${DOTNET_ROOT}/dotnet",
+        "${DOTNET_ROOT}/sdk/8.0.428/Roslyn/bincore/csc.dll",
+        "-noconfig",
+        "@${RECOVERY_ROOT}/probe.rsp"
+      ]
+    }
+  ]
+}

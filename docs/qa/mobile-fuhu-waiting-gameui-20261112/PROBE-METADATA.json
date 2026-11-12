@@ -1,0 +1,198 @@
+{
+  "role": "probe",
+  "name": "FuhuWaitingProbeFixture",
+  "mvid": "c07ee201-9fca-4bed-b4c6-d879892e19bf",
+  "full_name": "FuhuWaitingProbeFixture, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+  "assembly_identity": {
+    "name": "FuhuWaitingProbeFixture",
+    "version": "0.0.0.0",
+    "culture": "",
+    "flags": 0,
+    "public_key_hex": "",
+    "public_key_token": "null"
+  },
+  "dll": {
+    "path": "${COMPILE_OUT}/probe/bin/FuhuWaitingProbeFixture.dll",
+    "bytes": 75264,
+    "sha256": "1a1111e9f2d495f38c9a900d1405a1bc8e5b05dedf918f8def69cb79abb80efc"
+  },
+  "pdb": {
+    "path": "${COMPILE_OUT}/probe/bin/FuhuWaitingProbeFixture.pdb",
+    "bytes": 25824,
+    "sha256": "a304f34deed16f1e62396bf500f3bb2f43f9f8898dcf17109a69d8d8d296c733"
+  },
+  "reference_dll": {
+    "path": "${COMPILE_OUT}/probe/ref/FuhuWaitingProbeFixture.dll",
+    "bytes": 9216,
+    "sha256": "711736db23f8bd8d51a9d7a0c689e2375356ca9af991cafecb11f1eedbaa4a55"
+  },
+  "codeview": [
+    {
+      "guid": "c110bda2-e7ad-45fe-a6e0-8ca0fbc58853",
+      "age": 1,
+      "stamp": 2467784534,
+      "pdb_path": "${COMPILE_OUT}/probe/bin/FuhuWaitingProbeFixture.pdb",
+      "major_version": 256,
+      "minor_version": 20557
+    }
+  ],
+  "pdb_id": "a2bd10c1ade7fe45a6e08ca0fbc5885356671793",
+  "assembly_references": [
+    {
+      "name": "System.Runtime",
+      "version": "8.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": "b03f5f7f11d50a3a"
+    },
+    {
+      "name": "GodotSharp",
+      "version": "4.6.3.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": ""
+    },
+    {
+      "name": "System.Runtime.InteropServices",
+      "version": "8.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": "b03f5f7f11d50a3a"
+    },
+    {
+      "name": "System.Collections",
+      "version": "8.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": "b03f5f7f11d50a3a"
+    },
+    {
+      "name": "Jianxia2.Client",
+      "version": "1.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": ""
+    },
+    {
+      "name": "System.Text.Json",
+      "version": "8.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": "cc7b13ffcd2ddd51"
+    },
+    {
+      "name": "System.Console",
+      "version": "8.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": "b03f5f7f11d50a3a"
+    },
+    {
+      "name": "System.Linq",
+      "version": "8.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": "b03f5f7f11d50a3a"
+    },
+    {
+      "name": "System.Security.Cryptography",
+      "version": "8.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": "b03f5f7f11d50a3a"
+    }
+  ],
+  "documents": [
+    {
+      "path": "${TEST_SOURCE}/project/probe/GlobalUsings.cs",
+      "bytes": 149,
+      "sha256": "1f403405e7c2ca5e425bb95c45d2b73668168f13e407c9fc53e567bf14baf313",
+      "recorded_algorithm": "SHA256",
+      "recorded_checksum": "1f403405e7c2ca5e425bb95c45d2b73668168f13e407c9fc53e567bf14baf313",
+      "generated": false
+    },
+    {
+      "path": "${TEST_SOURCE}/project/probe/FuhuWaitingGameUiProbe.cs",
+      "bytes": 24207,
+      "sha256": "7851b4a9e71c08e04de92db894f984ee0f7880fe8504e2fd3395d81f31d34fcd",
+      "recorded_algorithm": "SHA256",
+      "recorded_checksum": "7851b4a9e71c08e04de92db894f984ee0f7880fe8504e2fd3395d81f31d34fcd",
+      "generated": false
+    },
+    {
+      "path": "${COMPILE_OUT}/probe/generated/Godot.SourceGenerators/Godot.SourceGenerators.GodotPluginsInitializerGenerator/GodotPlugins.Game.generated.cs",
+      "bytes": 1253,
+      "sha256": "7870166b33f91817432f480e7b2707b22005838c67dfd6cec2256efa7b88975f",
+      "recorded_algorithm": "SHA1",
+      "recorded_checksum": "a6b1ba189075b0f19f8154b35eda908de38ab5fa",
+      "generated": true
+    },
+    {
+      "path": "${COMPILE_OUT}/probe/generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.QA.FuhuWaitingGameUiProbe_ScriptMethods.generated.cs",
+      "bytes": 26449,
+      "sha256": "41698d9ab9371590be5bb1d01641645e9129770f2395f8739dd6262babb72a98",
+      "recorded_algorithm": "SHA1",
+      "recorded_checksum": "a9c531faef9a175cc60b0ad0ff9a631d69d349be",
+      "generated": true
+    },
+    {
+      "path": "${COMPILE_OUT}/probe/generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPathAttributeGenerator/Jianxia2.Client.QA.FuhuWaitingGameUiProbe_ScriptPath.generated.cs",
+      "bytes": 155,
+      "sha256": "f95022debd79e72c09e59b4f264ff0baea12bbe599ea0ab14e00edff18d2b25d",
+      "recorded_algorithm": "SHA1",
+      "recorded_checksum": "ad067991406e5e71e67831fed6e739280ca90d00",
+      "generated": true
+    },
+    {
+      "path": "${COMPILE_OUT}/probe/generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPathAttributeGenerator/AssemblyScriptTypes.generated.cs",
+      "bytes": 127,
+      "sha256": "3ad0ee48aca80e53d48487a1949df283692a4358d5ff01ab0121e32cbfba0073",
+      "recorded_algorithm": "SHA1",
+      "recorded_checksum": "7c599cb5fd240c9a8f0ba1d01b13ba12b6f96a7e",
+      "generated": true
+    },
+    {
+      "path": "${COMPILE_OUT}/probe/generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPropertiesGenerator/Jianxia2.Client.QA.FuhuWaitingGameUiProbe_ScriptProperties.generated.cs",
+      "bytes": 4781,
+      "sha256": "79fa3de0a30293210ea6a6bd6918ab68043af02385934c75fc6f52619b9cd1c0",
+      "recorded_algorithm": "SHA1",
+      "recorded_checksum": "f097f684e429eaa625f82e91e2aed06b53481e9d",
+      "generated": true
+    },
+    {
+      "path": "${COMPILE_OUT}/probe/generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPropertyDefValGenerator/Jianxia2.Client.QA.FuhuWaitingGameUiProbe_ScriptPropertyDefVal.generated.cs",
+      "bytes": 79,
+      "sha256": "ca210f95016098d21db3d603487aff51b5dbc742c12b6a258307ba3753451a18",
+      "recorded_algorithm": "SHA1",
+      "recorded_checksum": "33d5859f50999bf9541e793a1734cf9bbef23e67",
+      "generated": true
+    },
+    {
+      "path": "${COMPILE_OUT}/probe/generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptSerializationGenerator/Jianxia2.Client.QA.FuhuWaitingGameUiProbe_ScriptSerialization.generated.cs",
+      "bytes": 1756,
+      "sha256": "08b3f2482e7e2924ff5ca2d4fa7f2ce6bcb00fee43506e1c81afcf2ed2cf602c",
+      "recorded_algorithm": "SHA1",
+      "recorded_checksum": "3c27cb5221694a47ccf0dfcaa1731e4f43e7fd41",
+      "generated": true
+    },
+    {
+      "path": "${COMPILE_OUT}/probe/generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptSignalsGenerator/Jianxia2.Client.QA.FuhuWaitingGameUiProbe_ScriptSignals.generated.cs",
+      "bytes": 425,
+      "sha256": "30030ac355812ebbdcb3960dc94fe749dc98c54db26d2d0cbd86522012cda45a",
+      "recorded_algorithm": "SHA1",
+      "recorded_checksum": "890cb9cbef7091094505a94dbf16dae3c1f0bca6",
+      "generated": true
+    }
+  ],
+  "original_sources": 2,
+  "generated_sources": 8,
+  "algorithms": {
+    "SHA256": 2,
+    "SHA1": 8
+  },
+  "script_paths": {
+    "Jianxia2.Client.QA.FuhuWaitingGameUiProbe": "res://probe/FuhuWaitingGameUiProbe.cs"
+  },
+  "script_registration_source": "PE CustomAttribute ScriptPath + AssemblyHasScripts",
+  "loaded": false
+}

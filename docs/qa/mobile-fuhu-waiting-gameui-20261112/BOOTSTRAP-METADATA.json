@@ -1,0 +1,225 @@
+{
+  "role": "bootstrap",
+  "name": "FuhuWaitingBootstrapFixture",
+  "mvid": "f472f79d-1361-45cf-8a96-341ff60a1b64",
+  "full_name": "FuhuWaitingBootstrapFixture, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+  "assembly_identity": {
+    "name": "FuhuWaitingBootstrapFixture",
+    "version": "0.0.0.0",
+    "culture": "",
+    "flags": 0,
+    "public_key_hex": "",
+    "public_key_token": "null"
+  },
+  "dll": {
+    "path": "${BOOTSTRAP_BUILD}/bootstrap/bin/FuhuWaitingBootstrapFixture.dll",
+    "bytes": 18944,
+    "sha256": "3ac9ded8e9a0b483b61719260e61cd85e1a1ac7d7eb17233eed342232aef0045"
+  },
+  "pdb": {
+    "path": "${BOOTSTRAP_BUILD}/bootstrap/bin/FuhuWaitingBootstrapFixture.pdb",
+    "bytes": 16012,
+    "sha256": "218734c266dc84eb22ffd1cdc7b92fbcc5101e770957ef564195227de40d6ad3"
+  },
+  "reference_dll": {
+    "path": "${BOOTSTRAP_BUILD}/bootstrap/ref/FuhuWaitingBootstrapFixture.dll",
+    "bytes": 5632,
+    "sha256": "4fd3b33b187cdc0984d05bbcfa3eccb4c2b4be58321797f7617008639ce1c801"
+  },
+  "codeview": [
+    {
+      "guid": "06991c7c-3518-4f48-acc2-40522d79f347",
+      "age": 1,
+      "stamp": 4141991100,
+      "pdb_path": "${BOOTSTRAP_BUILD}/bootstrap/bin/FuhuWaitingBootstrapFixture.pdb",
+      "major_version": 256,
+      "minor_version": 20557
+    }
+  ],
+  "pdb_id": "7c1c99061835484facc240522d79f347bcc4e1f6",
+  "assembly_references": [
+    {
+      "name": "System.Runtime",
+      "version": "8.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": "b03f5f7f11d50a3a"
+    },
+    {
+      "name": "GodotSharp",
+      "version": "4.6.3.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": ""
+    },
+    {
+      "name": "System.Text.Json",
+      "version": "8.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": "cc7b13ffcd2ddd51"
+    },
+    {
+      "name": "System.Collections",
+      "version": "8.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": "b03f5f7f11d50a3a"
+    },
+    {
+      "name": "System.Runtime.InteropServices",
+      "version": "8.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": "b03f5f7f11d50a3a"
+    },
+    {
+      "name": "FuhuWaitingProbeFixture",
+      "version": "0.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": ""
+    },
+    {
+      "name": "System.Security.Cryptography",
+      "version": "8.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": "b03f5f7f11d50a3a"
+    },
+    {
+      "name": "Jianxia2.Client",
+      "version": "1.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": ""
+    },
+    {
+      "name": "MobileWorldProtocol",
+      "version": "1.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": ""
+    },
+    {
+      "name": "MobileAttributeProtocol",
+      "version": "1.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": ""
+    },
+    {
+      "name": "Jianxia2.Shared",
+      "version": "1.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": ""
+    },
+    {
+      "name": "System.Linq",
+      "version": "8.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": "b03f5f7f11d50a3a"
+    },
+    {
+      "name": "System.Runtime.Loader",
+      "version": "8.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": "b03f5f7f11d50a3a"
+    },
+    {
+      "name": "System.Console",
+      "version": "8.0.0.0",
+      "culture": "",
+      "flags": 0,
+      "public_key_or_token": "b03f5f7f11d50a3a"
+    }
+  ],
+  "documents": [
+    {
+      "path": "${PREVIOUS_TEST_SOURCE}/project/bootstrap/FuhuWaitingIdentityBootstrap.cs",
+      "bytes": 5126,
+      "sha256": "dc229bf9a510c6befe3043fd03dc6a399fe557f33deb175002750ab1645bd9ef",
+      "recorded_algorithm": "SHA256",
+      "recorded_checksum": "dc229bf9a510c6befe3043fd03dc6a399fe557f33deb175002750ab1645bd9ef",
+      "generated": false
+    },
+    {
+      "path": "${BOOTSTRAP_BUILD}/bootstrap/generated/Godot.SourceGenerators/Godot.SourceGenerators.GodotPluginsInitializerGenerator/GodotPlugins.Game.generated.cs",
+      "bytes": 1253,
+      "sha256": "7870166b33f91817432f480e7b2707b22005838c67dfd6cec2256efa7b88975f",
+      "recorded_algorithm": "SHA1",
+      "recorded_checksum": "a6b1ba189075b0f19f8154b35eda908de38ab5fa",
+      "generated": true
+    },
+    {
+      "path": "${BOOTSTRAP_BUILD}/bootstrap/generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/FuhuWaitingIdentityBootstrap_ScriptMethods.generated.cs",
+      "bytes": 3051,
+      "sha256": "26d813d5baef97f94950e615a7c7164efa6279060d29564cddc0083963b82d17",
+      "recorded_algorithm": "SHA1",
+      "recorded_checksum": "23ddff9a22f4645c789edfe08ea68912e2b90b27",
+      "generated": true
+    },
+    {
+      "path": "${BOOTSTRAP_BUILD}/bootstrap/generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPathAttributeGenerator/FuhuWaitingIdentityBootstrap_ScriptPath.generated.cs",
+      "bytes": 136,
+      "sha256": "07d675919ecd379f74bffcc5048c33e6e9ec65bc8e020f3084426f2febcbc1d5",
+      "recorded_algorithm": "SHA1",
+      "recorded_checksum": "8be92dc7c588b12512bee4dc9ed626deec571b82",
+      "generated": true
+    },
+    {
+      "path": "${BOOTSTRAP_BUILD}/bootstrap/generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPathAttributeGenerator/AssemblyScriptTypes.generated.cs",
+      "bytes": 114,
+      "sha256": "001fd96eacfdab63fbda36d6d66c1815d4215aeca47e74d89edf650755328c9d",
+      "recorded_algorithm": "SHA1",
+      "recorded_checksum": "6b636287e74b4e99fdc1001764b8883eac344efc",
+      "generated": true
+    },
+    {
+      "path": "${BOOTSTRAP_BUILD}/bootstrap/generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPropertiesGenerator/FuhuWaitingIdentityBootstrap_ScriptProperties.generated.cs",
+      "bytes": 383,
+      "sha256": "cc61bee74b57473645a66e8c9167b71dae74ec29e70866b4597011df9f411ce4",
+      "recorded_algorithm": "SHA1",
+      "recorded_checksum": "8a8b40e93e397948f438744ba615bf6092ed3044",
+      "generated": true
+    },
+    {
+      "path": "${BOOTSTRAP_BUILD}/bootstrap/generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPropertyDefValGenerator/FuhuWaitingIdentityBootstrap_ScriptPropertyDefVal.generated.cs",
+      "bytes": 50,
+      "sha256": "87f4682c349dc80a7f9e2251cd2f3d6cd8976af727c0f245642176065ec4b540",
+      "recorded_algorithm": "SHA1",
+      "recorded_checksum": "ea79d9c948a977f0267da4d85fb8bc77e7c7fb2b",
+      "generated": true
+    },
+    {
+      "path": "${BOOTSTRAP_BUILD}/bootstrap/generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptSerializationGenerator/FuhuWaitingIdentityBootstrap_ScriptSerialization.generated.cs",
+      "bytes": 661,
+      "sha256": "6984f758fdf0f405e75c364bc068f3303aaaefc962b405ea0e722dc9eba897fd",
+      "recorded_algorithm": "SHA1",
+      "recorded_checksum": "a464dff638c4052993f7f041636de03ca10b70d7",
+      "generated": true
+    },
+    {
+      "path": "${BOOTSTRAP_BUILD}/bootstrap/generated/Godot.SourceGenerators/Godot.SourceGenerators.ScriptSignalsGenerator/FuhuWaitingIdentityBootstrap_ScriptSignals.generated.cs",
+      "bytes": 396,
+      "sha256": "934c5e54ab9e40da662af2066b2110e76f3963db7ac64844d2e9c36186f4e125",
+      "recorded_algorithm": "SHA1",
+      "recorded_checksum": "427653c218aa28fbbe42ac484466407d9af8799b",
+      "generated": true
+    }
+  ],
+  "original_sources": 1,
+  "generated_sources": 8,
+  "algorithms": {
+    "SHA256": 1,
+    "SHA1": 8
+  },
+  "script_paths": {
+    "FuhuWaitingIdentityBootstrap": "res://bootstrap/FuhuWaitingIdentityBootstrap.cs"
+  },
+  "script_registration_source": "PE CustomAttribute ScriptPath + AssemblyHasScripts",
+  "loaded": false
+}

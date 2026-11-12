@@ -1,0 +1,128 @@
+{
+  "scope": "FOUR_EXISTING_PRODUCTION_PE_PDB_AND_20_RELEVANT_CLIENT_DOCUMENTS_NOT_RUNTIME",
+  "donors": [
+    {
+      "name": "Jianxia2.Client",
+      "mvid": "a4f4c1cf-4e79-49e8-80ee-42d74fe2333d",
+      "dll": {
+        "path": "${DONOR_BUILD}/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+        "bytes": 19804160,
+        "sha256": "c655067e705147f4375ed14a4323da435059fd2f0d7d36b00e4b8386e10f1670"
+      },
+      "pdb": {
+        "path": "${DONOR_BUILD}/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.pdb",
+        "bytes": 5583168,
+        "sha256": "e91f82fe0d0280ce6b8e9b4f4c864e86b27b97e214cb0a5311679289cce2c1cf"
+      },
+      "codeview": [
+        {
+          "guid": "ce33a993-20ce-49db-8c76-194565b2d773",
+          "age": 1,
+          "stamp": 3299350706,
+          "pdb_path": "${DONOR_BUILD}/client/.godot/mono/temp/obj/Debug/Jianxia2.Client.pdb",
+          "major_version": 256,
+          "minor_version": 20557
+        }
+      ],
+      "loaded": false
+    },
+    {
+      "name": "Jianxia2.Shared",
+      "mvid": "c5796401-a8c1-491e-855b-61511f53cb07",
+      "dll": {
+        "path": "${DONOR_BUILD}/shared/bin/Debug/net8.0/Jianxia2.Shared.dll",
+        "bytes": 3646976,
+        "sha256": "79da8ced9b0c20784a8c45e0e580da456d861f311532cfd5b5d8e46ba2671e78"
+      },
+      "pdb": {
+        "path": "${DONOR_BUILD}/shared/bin/Debug/net8.0/Jianxia2.Shared.pdb",
+        "bytes": 662740,
+        "sha256": "4307e76e42669c3f0a56862a05b25f46f88b7e0df95b7b7a5cfb7714fe643d50"
+      },
+      "codeview": [
+        {
+          "guid": "d74ae353-7d47-4245-8bf3-c43c3be0fe75",
+          "age": 1,
+          "stamp": 4065959351,
+          "pdb_path": "${DONOR_BUILD}/shared/obj/Debug/net8.0/Jianxia2.Shared.pdb",
+          "major_version": 256,
+          "minor_version": 20557
+        }
+      ],
+      "loaded": false
+    },
+    {
+      "name": "MobileWorldProtocol",
+      "mvid": "d3dc2207-6f95-4108-9a06-9c66e59da7e2",
+      "dll": {
+        "path": "${DONOR_BUILD}/shared/MobileWorldProtocol/bin/Debug/net8.0/MobileWorldProtocol.dll",
+        "bytes": 254976,
+        "sha256": "f2d2815e58c57eef73823e45787b1d3b5a25067393613bf9cb844b8de1a63d38"
+      },
+      "pdb": {
+        "path": "${DONOR_BUILD}/shared/MobileWorldProtocol/bin/Debug/net8.0/MobileWorldProtocol.pdb",
+        "bytes": 83416,
+        "sha256": "b136536888cc5e2d5d01229fb66091453ec4c6436b5db802a0d503151d7d2af4"
+      },
+      "codeview": [
+        {
+          "guid": "ba45fe08-2c15-4be3-8236-368ed7d3da7a",
+          "age": 1,
+          "stamp": 3258336947,
+          "pdb_path": "${DONOR_BUILD}/shared/MobileWorldProtocol/obj/Debug/net8.0/MobileWorldProtocol.pdb",
+          "major_version": 256,
+          "minor_version": 20557
+        }
+      ],
+      "loaded": false
+    },
+    {
+      "name": "MobileAttributeProtocol",
+      "mvid": "4225896e-6dc5-4755-a211-3f825d76627f",
+      "dll": {
+        "path": "${DONOR_BUILD}/shared/MobileAttributeProtocol/bin/Debug/net8.0/MobileAttributeProtocol.dll",
+        "bytes": 19456,
+        "sha256": "7bcb9a896789efa70507b9490417cd322813d6a15b6ce84d6b9e58d868aab3b6"
+      },
+      "pdb": {
+        "path": "${DONOR_BUILD}/shared/MobileAttributeProtocol/bin/Debug/net8.0/MobileAttributeProtocol.pdb",
+        "bytes": 13596,
+        "sha256": "92f1b2ba00879eaf70c1460b9ad061397ff337ae36ceb8789ad2106dc39cdbbc"
+      },
+      "codeview": [
+        {
+          "guid": "8e386462-bbac-4cfa-9394-908e1af41056",
+          "age": 1,
+          "stamp": 4163178941,
+          "pdb_path": "${DONOR_BUILD}/shared/MobileAttributeProtocol/obj/Debug/net8.0/MobileAttributeProtocol.pdb",
+          "major_version": 256,
+          "minor_version": 20557
+        }
+      ],
+      "loaded": false
+    }
+  ],
+  "client_documents": {
+    "client/Business/BusinessMain.cs": "27bba695fe834be8e21b18fbe66ab3224d6185821a20b0947c1ae2f979db2758",
+    "client/Business/BusinessMain.MobileCombat.cs": "b236bb92783418ead0e892e5e1e0b2fcfd1f92f31d792283f3a2e14db8792561",
+    "client/Business/MobileCombatShortcutAction.cs": "9a50d5f734fe321c0004c6fe92013abffe6067b4fc8c39aaa0a0c35237136514",
+    "client/Business/MobileCombatShortcutBook.cs": "7dfbfcdeab03cbd63635f7bdafc92a803b12609003a4d0a9ab5e89c0952a01b1",
+    "client/Business/MobileCombatSlotHint.cs": "4ed75865fc9b478b2f0e7d1b5d80c43156df91c8ffa0bb8efe26a2af62e3979b",
+    "client/Business/PlayerGrowthController.cs": "7132140dc67a31e6e1b74c78419c5391414740f727858699290d5ef6df93888a",
+    "client/Business/WantedCombatController.cs": "e2c68957d9b571415e93a477df69d3de1fafd7de33de0283b134b2524a04d30e",
+    "client/Business/WantedLifecycleController.cs": "466ae66a1da49ffeec095febc3becc04dfbf310df26c436de70f98913887c085",
+    "client/Business/WantedRecoveryController.cs": "ba0c68b4b900d726231916ec3f55fca962d61d9cdbf322025dfadb19c1c5828a",
+    "client/Business/WantedTurnInController.cs": "adb6cc608d29f2888fe0d923baaa365d5fc337be3e1705cea83b59335b2e1096",
+    "client/Business/WantedWarrantController.cs": "3a755aff459628f6ffd29765f94d16ebb4809bc70cde48b246d8067e45f0344e",
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.FuhuTiming.cs": "c1b7004a9f0bb7f106d125c3d4c188f75b40ed468ae8664e2a785e4cd5fd0cb8",
+    "client/QA/BusinessMain.CombatTestClickAttackProbe.cs": "c0204be4a2086d05481fed80e2b616cdf74996e1aaba49c43a7c0c9b357c0670",
+    "client/UI/GameUi.MobileCombatHud.cs": "903d55e35606fb67f863daad70d13d3fce1b121fd261775bf387b4d1edba0d28",
+    "client/UI/GameUi.MobileCombatHudTooltip.cs": "f005ba519c4e0533ea7ddc182ad9b7f152a0a14fdc30de301cffb6ab881edaf9",
+    "client/UI/GameUi.MobileCombatResourceFeedback.cs": "e759cc1e57ec0d5a95830a7a69b03355810bf6035822fc85212b78f5a668b5d3",
+    "client/UI/GameUi.MobileCombatShortcutFeedback.cs": "0bd26cd988816614133aac1dc210a905a1cbe5820f111fdf39b4fb87a62e2863",
+    "client/UI/GameUi.MobileCombatSkills.cs": "8a92014e19a9ec0cc3bc8e723e35ab4f5d0332161bb14b129d626b9581498847",
+    "client/UI/GameUi.MobileFuhuCastbar.cs": "e8a09c4a0ecabcc3714869872dad20d5918d409667cd2b7a850f8da173243b0f",
+    "client/UI/MobileCombatHudHint.cs": "4b5b21bfe09a19fd4d468398f455db658f79737da22bb0189425e2448066ad64"
+  },
+  "loaded": false
+}

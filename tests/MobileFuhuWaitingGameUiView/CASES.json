@@ -1,0 +1,78 @@
+{
+  "status": "SOURCE_ONLY_NOT_COMPILED_OR_RUN",
+  "groups": [
+    {
+      "group": "waiting",
+      "labels": [
+        "actual_new_helper_exact_wait",
+        "real_slot_wait_grey_without_grant",
+        "real_hover_wait_sentence_readable",
+        "real_grey_click_notice_not_cast"
+      ]
+    },
+    {
+      "group": "priority",
+      "labels": [
+        "active_and_zero_duration_no_wait",
+        "not_ready_hides_hud_without_new_wait",
+        "controlled_root_priority_no_wait",
+        "ended_snapshot_retires_open_wait_text",
+        "all_projections_leave_cast_permission_empty"
+      ]
+    },
+    {
+      "group": "retirement",
+      "labels": [
+        "retired_callback_no_cast",
+        "retired_actual_hint_owner_freed",
+        "replacement_current_text_no_wait"
+      ]
+    }
+  ],
+  "ordered_log": [
+    "LOADED FUHU WAIT UI EXACT ASSEMBLIES",
+    "CASE FUHU_WAIT_UI waiting",
+    "CHECK FUHU_WAIT_UI actual_new_helper_exact_wait",
+    "CHECK FUHU_WAIT_UI real_slot_wait_grey_without_grant",
+    "CHECK FUHU_WAIT_UI real_hover_wait_sentence_readable",
+    "CHECK FUHU_WAIT_UI real_grey_click_notice_not_cast",
+    "CASE FUHU_WAIT_UI priority",
+    "CHECK FUHU_WAIT_UI active_and_zero_duration_no_wait",
+    "CHECK FUHU_WAIT_UI not_ready_hides_hud_without_new_wait",
+    "CHECK FUHU_WAIT_UI controlled_root_priority_no_wait",
+    "CHECK FUHU_WAIT_UI ended_snapshot_retires_open_wait_text",
+    "CHECK FUHU_WAIT_UI all_projections_leave_cast_permission_empty",
+    "CASE FUHU_WAIT_UI retirement",
+    "CHECK FUHU_WAIT_UI retired_callback_no_cast",
+    "CHECK FUHU_WAIT_UI retired_actual_hint_owner_freed",
+    "CHECK FUHU_WAIT_UI replacement_current_text_no_wait",
+    "PASS FUHU_WAIT_UI 3 12 1"
+  ],
+  "projection_phases": [
+    "waiting",
+    "active_or_zero",
+    "active_or_zero",
+    "controlled_not_ready_warning",
+    "controlled_RootChant",
+    "waiting_again",
+    "ended_snapshot",
+    "waiting_before_reset",
+    "replacement"
+  ],
+  "visible_records": 8,
+  "hidden_records": 1,
+  "hover_route_counts": [
+    1,
+    2,
+    5,
+    6
+  ],
+  "mouse_event_order": [
+    "motion",
+    "motion",
+    "down",
+    "up",
+    "motion",
+    "motion"
+  ]
+}

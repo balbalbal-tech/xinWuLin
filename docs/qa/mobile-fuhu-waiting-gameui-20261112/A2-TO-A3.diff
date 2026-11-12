@@ -1,0 +1,58 @@
+--- a2/project/probe/FuhuWaitingGameUiProbe.cs
++++ a3/project/probe/FuhuWaitingGameUiProbe.cs
+@@ -120,17 +120,32 @@
+     private void ObserveInput(InputEvent e)
+     {
+         if (e is not InputEventMouse mouse) return;
+-        try { if (observed.Count >= 5 || observed.Count >= submitted.Count || Sample(mouse) != submitted[observed.Count]) { routeFailure = "extra_or_changed_input"; return; } observed.Add(Sample(mouse)); }
++        try { if (observed.Count >= 6 || observed.Count >= submitted.Count || Sample(mouse) != submitted[observed.Count]) { routeFailure = "extra_or_changed_input"; return; } observed.Add(Sample(mouse)); }
+         catch (Exception ex) { routeFailure = ex.GetType().Name + ":" + ex.Message; }
+         // Read-only samples: no marking handled or reinjection.
+     }
+     private void Inject(Button b, InputEventMouse e)
+-    { var root = CurrentWindow(b); Need(submitted.Count < 5, "five_public_events_max"); e.WindowId = root.GetWindowId(); submitted.Add(Sample(e)); Input.ParseInputEvent(e); }
++    { var root = CurrentWindow(b); Need(submitted.Count < 6, "six_public_events_max"); e.WindowId = root.GetWindowId(); submitted.Add(Sample(e)); Input.ParseInputEvent(e); }
+     private void Routed() => Need(routeFailure is null && submitted.SequenceEqual(observed), "exact_selected_field_public_route");
+     private void ExactPointer(Button b, Vector2 point)
+     {
+         var root = CurrentWindow(b); var rect = Bounds(b);
+-        Need(Positive(rect) && root.GetVisibleRect().Encloses(rect) && rect.HasPoint(point) && root.GetMousePosition() == point && ReferenceEquals(root.GuiGetHoveredControl(), b), "whole_current_button_hover_and_mouse");
++        var viewportRect = root.GetVisibleRect(); var mouse = root.GetMousePosition(); var hovered = root.GuiGetHoveredControl();
++        bool positive = Positive(rect), enclosed = viewportRect.Encloses(rect), contains = rect.HasPoint(point),
++            mouseMatches = mouse == point, sameHovered = ReferenceEquals(hovered, b);
++        if (!(positive && enclosed && contains && mouseMatches && sameHovered))
++        {
++            // Failure-only, read-only scalars. Never repair pointer, hover, focus, layout or visibility.
++            string diagnostic = JsonSerializer.Serialize(new { positive, enclosed, contains, mouseMatches, sameHovered,
++                rectX = rect.Position.X, rectY = rect.Position.Y, rectW = rect.Size.X, rectH = rect.Size.Y,
++                viewX = viewportRect.Position.X, viewY = viewportRect.Position.Y, viewW = viewportRect.Size.X, viewH = viewportRect.Size.Y,
++                pointX = point.X, pointY = point.Y, mouseX = mouse.X, mouseY = mouse.Y,
++                expectedButtonId = b.GetInstanceId(), hoveredId = hovered?.GetInstanceId(), buttonVisible = b.IsVisibleInTree() },
++                new JsonSerializerOptions { NumberHandling = System.Text.Json.Serialization.JsonNumberHandling.AllowNamedFloatingPointLiterals });
++            // Scalars only; retain a hard diagnostic cap even if a serializer changes later.
++            GD.PrintErr("DIAG FUHU_WAIT_UI pointer " + (diagnostic.Length <= 2048 ? diagnostic : diagnostic[..2048]));
++        }
++        Need(positive && enclosed && contains && mouseMatches && sameHovered, "whole_current_button_hover_and_mouse");
+         for (Node? n = b.GetParent(); n is not null && n is not Viewport; n = n.GetParent())
+             if (n is Control { ClipContents: true } clip) Need(Bounds(clip).Encloses(rect), "whole_button_in_ancestor_clip");
+     }
+@@ -199,6 +214,8 @@
+             hiddenEvidence.Add(new { projection = projections.Count, hudVisible, buttonVisible, hintVisible, castableCount = Field<HashSet<int>>(ui, "_mobileCombatCastable").Count, castCount = casts.Count, retainedSlotText = Slots[46].TooltipText });
+             Check(!hudVisible && !buttonVisible && !hintVisible && Field<HashSet<int>>(ui, "_mobileCombatCastable").Count == 0 && casts.Count == 0, "not_ready_hides_hud_without_new_wait");
+             Need(Observe("controlled_RootChant", waiting, rootChant: true) == "", "root_helper_empty"); await Frames();
++            // Explicit user re-hover after hidden -> shown, not automatic stationary-hover restoration.
++            await Hover(button);
+             Check(VisibleText(button, false), "controlled_root_priority_no_wait");
+             Observe("waiting_again", waiting); await Frames(); Need(VisibleText(button, true), "wait_again_visible");
+             Need(Observe("ended_snapshot", default) == "", "ended_helper_empty"); Need(!Panel(button).Visible, "old_open_wait_hidden_immediately"); await Frames();
+@@ -218,8 +235,8 @@
+             await Frames(); Check(!GodotObject.IsInstanceValid(button) && !GodotObject.IsInstanceValid(staleHint), "retired_actual_hint_owner_freed");
+             var replacement = FuhuButton(); await Hover(replacement);
+             Check(VisibleText(replacement, false, "新受控owner。") && casts.Count == 0, "replacement_current_text_no_wait");
+-            Need(checks.Count == 12 && mousePairs == 1 && projections.Count == 9 && visibleEvidence.Count == 8 && hiddenEvidence.Count == 1 && hoverProofs.Count == 3, "exact_business_counts"); Routed();
+-            Need(submitted.Count == 5 && submitted.Select(e => e.Kind == "motion" ? "motion" : e.Pressed ? "down" : "up").SequenceEqual(new[] { "motion", "motion", "down", "up", "motion" }), "exact_three_motion_two_button_route");
++            Need(checks.Count == 12 && mousePairs == 1 && projections.Count == 9 && visibleEvidence.Count == 8 && hiddenEvidence.Count == 1 && hoverProofs.Count == 4, "exact_business_counts"); Routed();
++            Need(submitted.Count == 6 && submitted.Select(e => e.Kind == "motion" ? "motion" : e.Pressed ? "down" : "up").SequenceEqual(new[] { "motion", "motion", "down", "up", "motion", "motion" }), "exact_four_motion_two_button_route");
+             string path = OS.GetEnvironment("FUHU_WAIT_UI_REPORT"); Need(Path.IsPathRooted(path) && Path.GetFullPath(path) == path, "absolute_fresh_report");
+             byte[] report = JsonSerializer.SerializeToUtf8Bytes(new { scope = "ACTUAL_FUHU_HELPER_GAMEUI_CONTROLLED_SNAPSHOT_HEADLESS_ROOT", cases = 3, checks, mousePairs, casts, projections, visibleEvidence, hiddenEvidence, hoverProofs,
+                 inputRoute = new { api = "Input.ParseInputEvent", osInput = false, submitted, observed }, actualStagePackets = false, actualClock = false, actualRootChant = false, fullMain = false, serverAdmission = false, persistence = false });

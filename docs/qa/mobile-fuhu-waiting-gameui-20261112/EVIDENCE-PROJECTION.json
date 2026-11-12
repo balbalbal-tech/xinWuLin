@@ -1,0 +1,580 @@
+{
+  "scope": "Public byte-identical originals and explicit path/field projections; not a new native execution",
+  "notes": [
+    "Sources identify original retained bytes by role, size and SHA256 without machine paths.",
+    "Published hashes describe the exact public bytes; they do not replace historical raw hashes.",
+    "Godot /root NodePath strings in unchanged business data are scene identities, not OS paths.",
+    "Historical loaded report contractSha256 targets the ORIGINAL loaded contract hash, not the published path projection.",
+    "Authored README/recovery/verifier documents are not represented as original runtime records."
+  ],
+  "files": [
+    {
+      "path": "tests/MobileFuhuWaitingGameUiView/project/FuhuWaitingIdentityBootstrap.tscn",
+      "sources": [
+        {
+          "label": "tested fixture project/FuhuWaitingIdentityBootstrap.tscn",
+          "bytes": 207,
+          "sha256": "64a67e665e877505cfe1991e1ede99f4da382d5fb8634cb0830b9c3593885908"
+        }
+      ],
+      "published_bytes": 207,
+      "published_sha256": "64a67e665e877505cfe1991e1ede99f4da382d5fb8634cb0830b9c3593885908",
+      "transformation": "byte-identical original"
+    },
+    {
+      "path": "tests/MobileFuhuWaitingGameUiView/project/project.godot",
+      "sources": [
+        {
+          "label": "tested fixture project/project.godot",
+          "bytes": 447,
+          "sha256": "aa1d4232c2fcd7f86980a50166cd0c1fc9c6a321bdebd4bc5637d1b3ec812c1b"
+        }
+      ],
+      "published_bytes": 447,
+      "published_sha256": "aa1d4232c2fcd7f86980a50166cd0c1fc9c6a321bdebd4bc5637d1b3ec812c1b",
+      "transformation": "byte-identical original"
+    },
+    {
+      "path": "tests/MobileFuhuWaitingGameUiView/project/bootstrap/FuhuWaitingIdentityBootstrap.cs",
+      "sources": [
+        {
+          "label": "tested fixture project/bootstrap/FuhuWaitingIdentityBootstrap.cs",
+          "bytes": 5126,
+          "sha256": "dc229bf9a510c6befe3043fd03dc6a399fe557f33deb175002750ab1645bd9ef"
+        }
+      ],
+      "published_bytes": 5126,
+      "published_sha256": "dc229bf9a510c6befe3043fd03dc6a399fe557f33deb175002750ab1645bd9ef",
+      "transformation": "byte-identical original"
+    },
+    {
+      "path": "tests/MobileFuhuWaitingGameUiView/project/probe/FuhuWaitingGameUiProbe.cs",
+      "sources": [
+        {
+          "label": "tested fixture project/probe/FuhuWaitingGameUiProbe.cs",
+          "bytes": 24207,
+          "sha256": "7851b4a9e71c08e04de92db894f984ee0f7880fe8504e2fd3395d81f31d34fcd"
+        }
+      ],
+      "published_bytes": 24207,
+      "published_sha256": "7851b4a9e71c08e04de92db894f984ee0f7880fe8504e2fd3395d81f31d34fcd",
+      "transformation": "byte-identical original"
+    },
+    {
+      "path": "tests/MobileFuhuWaitingGameUiView/project/probe/GlobalUsings.cs",
+      "sources": [
+        {
+          "label": "tested fixture project/probe/GlobalUsings.cs",
+          "bytes": 149,
+          "sha256": "1f403405e7c2ca5e425bb95c45d2b73668168f13e407c9fc53e567bf14baf313"
+        }
+      ],
+      "published_bytes": 149,
+      "published_sha256": "1f403405e7c2ca5e425bb95c45d2b73668168f13e407c9fc53e567bf14baf313",
+      "transformation": "byte-identical original"
+    },
+    {
+      "path": "tests/MobileFuhuWaitingGameUiView/CASES.json",
+      "sources": [
+        {
+          "label": "a3 source CASES.json",
+          "bytes": 2172,
+          "sha256": "2b66e081f6bc638c0887fd7a55ca3300517ea765cde0afdd228eef32fda2f7c8"
+        }
+      ],
+      "published_bytes": 2172,
+      "published_sha256": "2b66e081f6bc638c0887fd7a55ca3300517ea765cde0afdd228eef32fda2f7c8",
+      "transformation": "byte-identical original"
+    },
+    {
+      "path": "tests/MobileFuhuWaitingGameUiView/oracle.py",
+      "sources": [
+        {
+          "label": "a3 source oracle.py",
+          "bytes": 8041,
+          "sha256": "1a9a8551393ca7eae80270bbe26de2b15bd91b36c352d026ec8ac52776bd5ae0"
+        }
+      ],
+      "published_bytes": 8041,
+      "published_sha256": "1a9a8551393ca7eae80270bbe26de2b15bd91b36c352d026ec8ac52776bd5ae0",
+      "transformation": "byte-identical original"
+    },
+    {
+      "path": "tests/MobileFuhuWaitingGameUiView/oracle_selftest.py",
+      "sources": [
+        {
+          "label": "a3 source oracle_selftest.py",
+          "bytes": 5099,
+          "sha256": "8567dc5c3f250fc2ab8383bc053aadd1820f91142baa828932409f87c085e9ea"
+        }
+      ],
+      "published_bytes": 5099,
+      "published_sha256": "8567dc5c3f250fc2ab8383bc053aadd1820f91142baa828932409f87c085e9ea",
+      "transformation": "byte-identical original"
+    },
+    {
+      "path": "tests/MobileFuhuWaitingGameUiView/strict_logs.py",
+      "sources": [
+        {
+          "label": "a3 source strict_logs.py",
+          "bytes": 1125,
+          "sha256": "6a32e2b61cbb501dde9a0d10d3f45b3c4f13f7c7b3c02ce34dc7f07e5ca9eaaf"
+        }
+      ],
+      "published_bytes": 1125,
+      "published_sha256": "6a32e2b61cbb501dde9a0d10d3f45b3c4f13f7c7b3c02ce34dc7f07e5ca9eaaf",
+      "transformation": "byte-identical original"
+    },
+    {
+      "path": "tests/MobileFuhuWaitingGameUiView/verification/artifact_parser.py",
+      "sources": [
+        {
+          "label": "actual raw compile validator artifact_parser.py",
+          "bytes": 37655,
+          "sha256": "e8844437615d3693b7088fd1e7b2b5b9f54cbec5b968e1ad162b347f3a68b663"
+        }
+      ],
+      "published_bytes": 37655,
+      "published_sha256": "e8844437615d3693b7088fd1e7b2b5b9f54cbec5b968e1ad162b347f3a68b663",
+      "transformation": "byte-identical original"
+    },
+    {
+      "path": "tests/MobileFuhuWaitingGameUiView/verification/verify_components.py",
+      "sources": [
+        {
+          "label": "actual raw compile validator verify_components.py",
+          "bytes": 19286,
+          "sha256": "a5e40e3686d372c079e1cac1071d27dd421f19ded2e01e862254c147cf0d30cb"
+        }
+      ],
+      "published_bytes": 19286,
+      "published_sha256": "a5e40e3686d372c079e1cac1071d27dd421f19ded2e01e862254c147cf0d30cb",
+      "transformation": "byte-identical original"
+    },
+    {
+      "path": "tests/MobileFuhuWaitingGameUiView/METHOD-BINDINGS.json",
+      "sources": [
+        {
+          "label": "actual Client helper/getter raw method metadata",
+          "bytes": 742,
+          "sha256": "3439a524fa7014080cfcceed0dfd7c5f0a6b98940f8b7880c42ad4e5b0caf9c3"
+        }
+      ],
+      "published_bytes": 742,
+      "published_sha256": "3439a524fa7014080cfcceed0dfd7c5f0a6b98940f8b7880c42ad4e5b0caf9c3",
+      "transformation": "byte-identical original"
+    },
+    {
+      "path": "tests/MobileFuhuWaitingGameUiView/COMPILE-REFERENCES.json",
+      "sources": [
+        {
+          "label": "actual compile references and analyzer",
+          "bytes": 53680,
+          "sha256": "1e9d99cde686afa96c8af891ef63e7a6c3167171dd8fdf9256f82fafeaa646df"
+        }
+      ],
+      "published_bytes": 38838,
+      "published_sha256": "015afb9352deb913c9ace0b8e321191d2b05127d23f97c802fcb528f184b4221",
+      "transformation": "JSON path-alias projection and canonical formatting"
+    },
+    {
+      "path": "tests/MobileFuhuWaitingGameUiView/SOURCE-PINS.json",
+      "sources": [
+        {
+          "label": "13 relevant source/PDB bindings",
+          "bytes": 8469,
+          "sha256": "3d613128d2cda5385aa6122f4dc3d2a9ff7d70178e062b18abb86786cb34c8c2"
+        },
+        {
+          "label": "audited cctor seven source inputs",
+          "bytes": 5656,
+          "sha256": "01c94807b5a3195e15902ec9e885aeb75332a951e952b823e4ec9c047ed0c622"
+        }
+      ],
+      "published_bytes": 6089,
+      "published_sha256": "7786345f5907d40f4185b6de5f805cf7ffeccac0529d8068ec9132668d45abee",
+      "transformation": "selected repo-relative source/hash fields plus current official blob verification"
+    },
+    {
+      "path": "tests/MobileFuhuWaitingGameUiView/STATIC-INITIALIZATION.json",
+      "sources": [
+        {
+          "label": "actual BusinessMain pure cctor audit",
+          "bytes": 5656,
+          "sha256": "01c94807b5a3195e15902ec9e885aeb75332a951e952b823e4ec9c047ed0c622"
+        }
+      ],
+      "published_bytes": 4944,
+      "published_sha256": "0e848a7e219aa0d5e420c32c26acb2082d4270601159dd090b1ed61f5a949c98",
+      "transformation": "JSON path-alias projection and canonical formatting"
+    },
+    {
+      "path": "tests/MobileFuhuWaitingGameUiView/RESOURCES.json",
+      "sources": [
+        {
+          "label": "actual 20 resource identities",
+          "bytes": 12760,
+          "sha256": "5139d72a926d17b39c8a8acc47670b23a735d1325bbea4197ec53f52e88bd609"
+        }
+      ],
+      "published_bytes": 9781,
+      "published_sha256": "9ea7f4920f644137e81cd98d266bdf5abc4e238cd57374a6ff8dbb181e787b1d",
+      "transformation": "drop private local paths/source-manifest locator; retain every resource identity/size/blob/header"
+    },
+    {
+      "path": "tests/MobileFuhuWaitingGameUiView/recovery/probe.rsp.in",
+      "sources": [
+        {
+          "label": "actual a3 probe.rsp",
+          "bytes": 32686,
+          "sha256": "fd5fbb7e79557e08272e38fe3539829921537e11254ca1d5fd27b4a81c363334"
+        }
+      ],
+      "published_bytes": 17339,
+      "published_sha256": "f7b6f11e409fca4335184dc5a1dfe80f20e1620006b7efa1ca3f31dcdee7233f",
+      "transformation": "path aliases; Base64 root becomes explicit fresh-generation placeholder"
+    },
+    {
+      "path": "tests/MobileFuhuWaitingGameUiView/recovery/probe.editorconfig.in",
+      "sources": [
+        {
+          "label": "actual a3 probe.editorconfig",
+          "bytes": 661,
+          "sha256": "8bd9d10b88fec09560f4afad70617bd3c99ed79963dfe26f2e7b113c87e67744"
+        }
+      ],
+      "published_bytes": 409,
+      "published_sha256": "813a0cf53e506fe1ce42662b498d72364ab61d3205212612fa806b3d8da50a32",
+      "transformation": "path aliases; Base64 root becomes explicit fresh-generation placeholder"
+    },
+    {
+      "path": "tests/MobileFuhuWaitingGameUiView/recovery/bootstrap.rsp.in",
+      "sources": [
+        {
+          "label": "prior actual Bootstrap compile bootstrap.rsp",
+          "bytes": 32683,
+          "sha256": "42b2722e324aaf02f66ccac56d7a6cc96ecf08c88dca9fb96d8cbbb904c81480"
+        }
+      ],
+      "published_bytes": 17402,
+      "published_sha256": "ee8c3022acf3d881ecdcf682c4256f8970fce979e92909436ce344c20b33db73",
+      "transformation": "portable path/Base64 template; optional new Bootstrap rebuild is NOT the recorded one-csc workflow"
+    },
+    {
+      "path": "tests/MobileFuhuWaitingGameUiView/recovery/bootstrap.editorconfig.in",
+      "sources": [
+        {
+          "label": "prior actual Bootstrap compile bootstrap.editorconfig",
+          "bytes": 643,
+          "sha256": "ec7a0a60b7598ed66bb96cdfb3710dfdd67bbf7de7040d3a1a0c8b84673119a1"
+        }
+      ],
+      "published_bytes": 413,
+      "published_sha256": "c03270070e75cde41c665943a1030b3c0709a3dc3851ff7cf0563479fae4b682",
+      "transformation": "portable path/Base64 template; optional new Bootstrap rebuild is NOT the recorded one-csc workflow"
+    },
+    {
+      "path": "tests/MobileFuhuWaitingGameUiView/recovery/FuhuWaitingBootstrapFixture.deps.json",
+      "sources": [
+        {
+          "label": "actual native FuhuWaitingBootstrapFixture.deps.json",
+          "bytes": 4273,
+          "sha256": "3b26149313a417f3c37c713123dd96535a01a7d726cf3ae74477059b6973f4be"
+        }
+      ],
+      "published_bytes": 4273,
+      "published_sha256": "3b26149313a417f3c37c713123dd96535a01a7d726cf3ae74477059b6973f4be",
+      "transformation": "byte-identical original"
+    },
+    {
+      "path": "tests/MobileFuhuWaitingGameUiView/recovery/FuhuWaitingBootstrapFixture.runtimeconfig.json",
+      "sources": [
+        {
+          "label": "actual native FuhuWaitingBootstrapFixture.runtimeconfig.json",
+          "bytes": 293,
+          "sha256": "839cb342f7d11baaeeb8da671df3c788567ea5b6cc6196c9da0c2105a9fcc8b9"
+        }
+      ],
+      "published_bytes": 293,
+      "published_sha256": "839cb342f7d11baaeeb8da671df3c788567ea5b6cc6196c9da0c2105a9fcc8b9",
+      "transformation": "byte-identical original"
+    },
+    {
+      "path": "tests/MobileFuhuWaitingGameUiView/recovery/METADATA-PLAN.template.json",
+      "sources": [
+        {
+          "label": "actual single-csc metadata plan",
+          "bytes": 11143,
+          "sha256": "2602cb7ba1cc91a4e06de36bd118851b78ab64e5e38963860380ea9dc67ad3de"
+        }
+      ],
+      "published_bytes": 2900,
+      "published_sha256": "91fb69f6210eaa0a01ea2f91b58887b743486c5b30937f747cb38f6c8d1af3c5",
+      "transformation": "selected raw-verifier inputs only; placeholders require new paths and identity binding; no operational permission or execution receipt"
+    },
+    {
+      "path": "docs/qa/mobile-fuhu-waiting-gameui-20261112/NATIVE.stdout.log",
+      "sources": [
+        {
+          "label": "native complete stdout",
+          "bytes": 854,
+          "sha256": "58c1b45e5c4cc8f882f98510b51239741081b3737597b4798f779b46bac3128e"
+        }
+      ],
+      "published_bytes": 854,
+      "published_sha256": "58c1b45e5c4cc8f882f98510b51239741081b3737597b4798f779b46bac3128e",
+      "transformation": "byte-identical original"
+    },
+    {
+      "path": "docs/qa/mobile-fuhu-waiting-gameui-20261112/NATIVE.engine.log",
+      "sources": [
+        {
+          "label": "native complete engine log",
+          "bytes": 854,
+          "sha256": "58c1b45e5c4cc8f882f98510b51239741081b3737597b4798f779b46bac3128e"
+        }
+      ],
+      "published_bytes": 854,
+      "published_sha256": "58c1b45e5c4cc8f882f98510b51239741081b3737597b4798f779b46bac3128e",
+      "transformation": "byte-identical original"
+    },
+    {
+      "path": "docs/qa/mobile-fuhu-waiting-gameui-20261112/BUSINESS-RESULT.json",
+      "sources": [
+        {
+          "label": "native complete business report",
+          "bytes": 26365,
+          "sha256": "7c98ee28f9234c7368dbffe8bb2b907a443ddc55411c16aac9633b4ca8cfb983"
+        }
+      ],
+      "published_bytes": 26365,
+      "published_sha256": "7c98ee28f9234c7368dbffe8bb2b907a443ddc55411c16aac9633b4ca8cfb983",
+      "transformation": "byte-identical original"
+    },
+    {
+      "path": "docs/qa/mobile-fuhu-waiting-gameui-20261112/PROBE-COMPILE.log",
+      "sources": [
+        {
+          "label": "actual single Probe compile complete log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "published_bytes": 0,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical original"
+    },
+    {
+      "path": "docs/qa/mobile-fuhu-waiting-gameui-20261112/PROBE-METADATA.json",
+      "sources": [
+        {
+          "label": "actual a3 Probe full raw PE/PDB metadata",
+          "bytes": 8237,
+          "sha256": "e716cb80d56383b8966115b5d77f7d5b462ac4c11b1e9b124ba585d7a46a8d55"
+        }
+      ],
+      "published_bytes": 7227,
+      "published_sha256": "615a475940fcf858e73b77ee3686c5e81c20714d14520290e82d526a9aafc196",
+      "transformation": "JSON path-alias projection and canonical formatting"
+    },
+    {
+      "path": "docs/qa/mobile-fuhu-waiting-gameui-20261112/BOOTSTRAP-METADATA.json",
+      "sources": [
+        {
+          "label": "actual reused Bootstrap raw proof",
+          "bytes": 9612,
+          "sha256": "450e3e3a674fb04028ee2a6cfa420b6d419fa243793f71eaa2c66aedae542903"
+        }
+      ],
+      "published_bytes": 7719,
+      "published_sha256": "fc87423d2892f56dc0458386060a84df716676a668d55fddf0c102119c242eab",
+      "transformation": "JSON path-alias projection and canonical formatting; selected public fields only"
+    },
+    {
+      "path": "docs/qa/mobile-fuhu-waiting-gameui-20261112/PRODUCTION-METADATA.json",
+      "sources": [
+        {
+          "label": "actual four production PE/PDB and20document raw proof",
+          "bytes": 7093,
+          "sha256": "88dae99831c516879746c6e067eef79a7a95711bf2c4a57f099ac128dd8a711c"
+        }
+      ],
+      "published_bytes": 6157,
+      "published_sha256": "ecde7049206efbeb59d9074ff86ab0a7644e512f5e01ad1eb4cd743e5cc43ff0",
+      "transformation": "JSON path-alias projection and canonical formatting"
+    },
+    {
+      "path": "docs/qa/mobile-fuhu-waiting-gameui-20261112/LOADED-IDENTITY.json",
+      "sources": [
+        {
+          "label": "actual complete nine-module loaded report",
+          "bytes": 5770,
+          "sha256": "1c8b927d8964386cd9473bbd2743f6d0e53f9b2763a6e3347d5a34f5dae8fbb0"
+        }
+      ],
+      "published_bytes": 5489,
+      "published_sha256": "053db884eef5f46811c2e73450bafcf7254004b937f66093c033df73adbdb867",
+      "transformation": "JSON path-alias projection and canonical formatting"
+    },
+    {
+      "path": "docs/qa/mobile-fuhu-waiting-gameui-20261112/LOADED-CONTRACT.json",
+      "sources": [
+        {
+          "label": "actual runtime loaded contract",
+          "bytes": 7527,
+          "sha256": "c4060f605642f553bcf3d6e4bf9fae50da880b894e18a356a91430b100ccef74"
+        }
+      ],
+      "published_bytes": 6435,
+      "published_sha256": "0ce763ba2b19dcd157833dd4efd28bae88502b7833e08cb81ac2244f3d2cea2f",
+      "transformation": "JSON path-alias projection and canonical formatting; selected public fields only"
+    },
+    {
+      "path": "tests/MobileFuhuWaitingGameUiView/DEPLOYMENT.json",
+      "sources": [
+        {
+          "label": "actual native deployment specification",
+          "bytes": 24748,
+          "sha256": "e6fae188ae72664fddee618de0c96962cf924a222f1f49157d9f36d8d931c35d"
+        }
+      ],
+      "published_bytes": 12508,
+      "published_sha256": "c6e59b5dbdb9eac4ab5f28556e891ea5597bf382daa87f543d568268de4cc1ff",
+      "transformation": "select deployment table; replace source locators with aliases/repo paths, omit internal execution coordination"
+    },
+    {
+      "path": "docs/qa/mobile-fuhu-waiting-gameui-20261112/FAILED-A1.stdout.log",
+      "sources": [
+        {
+          "label": "failed native a1/source a2 complete native.log",
+          "bytes": 1436,
+          "sha256": "c038a9421a99cb466f31753a365c2af352461a18232eaacbdcc2d59e181349bc"
+        }
+      ],
+      "published_bytes": 1276,
+      "published_sha256": "8ad755c53f9921d4d76a14e65a4bbeb5f8367a5bae047f15a45584d296973bcd",
+      "transformation": "only absolute source path replaced by published history source path; all lines preserved"
+    },
+    {
+      "path": "docs/qa/mobile-fuhu-waiting-gameui-20261112/FAILED-A1.engine.log",
+      "sources": [
+        {
+          "label": "failed native a1/source a2 complete godot.log",
+          "bytes": 1436,
+          "sha256": "c038a9421a99cb466f31753a365c2af352461a18232eaacbdcc2d59e181349bc"
+        }
+      ],
+      "published_bytes": 1276,
+      "published_sha256": "8ad755c53f9921d4d76a14e65a4bbeb5f8367a5bae047f15a45584d296973bcd",
+      "transformation": "only absolute source path replaced by published history source path; all lines preserved"
+    },
+    {
+      "path": "docs/qa/mobile-fuhu-waiting-gameui-20261112/history/FuhuWaitingGameUiProbe.a2.cs",
+      "sources": [
+        {
+          "label": "exact failed a2 source",
+          "bytes": 22681,
+          "sha256": "4b8ae1d4d294370f000aeedab25a34f4948e909740df9d215208dd107c91c137"
+        }
+      ],
+      "published_bytes": 22681,
+      "published_sha256": "4b8ae1d4d294370f000aeedab25a34f4948e909740df9d215208dd107c91c137",
+      "transformation": "byte-identical original"
+    },
+    {
+      "path": "docs/qa/mobile-fuhu-waiting-gameui-20261112/A2-TO-A3.diff",
+      "sources": [
+        {
+          "label": "exact source-only rehover delta",
+          "bytes": 6513,
+          "sha256": "b18f6f664006045daad084cf12f1b9225a402b0b4e0137a771edfe7d936f78ac"
+        }
+      ],
+      "published_bytes": 6513,
+      "published_sha256": "b18f6f664006045daad084cf12f1b9225a402b0b4e0137a771edfe7d936f78ac",
+      "transformation": "byte-identical original"
+    },
+    {
+      "path": "docs/qa/mobile-fuhu-waiting-gameui-20261112/FAILED-A1.json",
+      "sources": [
+        {
+          "label": "original failed native receipt",
+          "bytes": 6180,
+          "sha256": "1c235717c2bdc0fab94a9b67470443524a31f5a83981e1db3acb6e7eeb4ffc2f"
+        },
+        {
+          "label": "read-only failed-result verification",
+          "bytes": 2156,
+          "sha256": "f258a7e4ee8362cc16e8cc23715aa5afaa512765b5a0784bcd27205611927f44"
+        },
+        {
+          "label": "original failed native loaded report",
+          "bytes": 5722,
+          "sha256": "4e0e0267bba6a85daa1a053e569bcced78fcb4f301efe2414c7cb5e8468bad3b"
+        }
+      ],
+      "published_bytes": 994,
+      "published_sha256": "e305e8aba758e487a7e2378517145ae3e497078d7a21df93687c8c4ff05c6a94",
+      "transformation": "public status/count/failure/timing/cleanup summary; omit internal supervision identifiers"
+    },
+    {
+      "path": "docs/qa/mobile-fuhu-waiting-gameui-20261112/RESULT.json",
+      "sources": [
+        {
+          "label": "actual one-csc receipt",
+          "bytes": 5445,
+          "sha256": "a9e73f522d17a8308142a531282e7760cd29530d7b5bf7b27fa3b0798f1bfb0f"
+        },
+        {
+          "label": "actual native receipt",
+          "bytes": 6311,
+          "sha256": "cb270579e7dd732614e52ea1a5409f05795e1bef4a3e532c12cbce91369a55ab"
+        },
+        {
+          "label": "actual native independent outer result",
+          "bytes": 4397,
+          "sha256": "28d418414b373e0ce6384eacc8721e55345ba170639fb66a87d6361077188afd"
+        }
+      ],
+      "published_bytes": 2428,
+      "published_sha256": "a708ac2ba49c732564d37cf9eea53bd2b2ac4e2e495211a994125aa11de19de0",
+      "transformation": "whitelisted public result/budget/scope fields; no permission, machine paths, process identifiers or tool/session records"
+    },
+    {
+      "path": "docs/qa/mobile-fuhu-waiting-gameui-20261112/CURRENT-SOURCE-IDENTITY.json",
+      "sources": [
+        {
+          "label": "credential-free official metadata and local byte verification",
+          "bytes": 7325,
+          "sha256": "1139c67d907c10cdbe06a2a7fa6256c616d439572759f164ae17eddb1b237402"
+        }
+      ],
+      "published_bytes": 7325,
+      "published_sha256": "1139c67d907c10cdbe06a2a7fa6256c616d439572759f164ae17eddb1b237402",
+      "transformation": "byte-value official source20/collision projection; not current whole-client runtime"
+    },
+    {
+      "path": "docs/qa/mobile-fuhu-waiting-gameui-20261112/INDEPENDENT-REVIEW.md",
+      "sources": [
+        {
+          "label": "source-a3 full original review",
+          "bytes": 1837,
+          "sha256": "56d004ce8335942d736c00881ffc30fb4682c89106319f81a2e0dafe3a6ed6aa"
+        },
+        {
+          "label": "actual-single-csc full original review",
+          "bytes": 1766,
+          "sha256": "9b6215979e7739567486120af5ff2188868c1940404ac66ec37c48601a93b72d"
+        },
+        {
+          "label": "actual-native full original review",
+          "bytes": 1987,
+          "sha256": "7cbdf32168f71baf4aa27f80bdfa62a35d0b3a5fb5da66080287ea37b34073b1"
+        }
+      ],
+      "published_bytes": 1336,
+      "published_sha256": "acd3fb22c3171344c2a68a2c761706387a894df5d8d20547ca9e2f708cb9b773",
+      "transformation": "public review conclusions only; private coordination and execution identifiers omitted"
+    }
+  ]
+}

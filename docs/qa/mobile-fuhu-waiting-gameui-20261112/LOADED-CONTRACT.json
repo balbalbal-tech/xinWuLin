@@ -1,0 +1,147 @@
+{
+  "state": "BOUND_ACTUAL_FUHU_DONOR_AND_NEW_FIXTURES",
+  "scope": "ACTUAL_FUHU_HELPER_GAMEUI_CONTROLLED_SNAPSHOT_HEADLESS_ROOT",
+  "assemblies": [
+    {
+      "name": "FuhuWaitingProbeFixture",
+      "path": "${NATIVE_OUT}/project/.godot/mono/temp/bin/Debug/FuhuWaitingProbeFixture.dll",
+      "bytes": 75264,
+      "sha256": "1a1111e9f2d495f38c9a900d1405a1bc8e5b05dedf918f8def69cb79abb80efc",
+      "mvid": "c07ee201-9fca-4bed-b4c6-d879892e19bf",
+      "full_name": "FuhuWaitingProbeFixture, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "evidence": "controlled-deployment-map",
+      "context_type": "GodotPlugins.PluginLoadContext"
+    },
+    {
+      "name": "Jianxia2.Client",
+      "path": "${NATIVE_OUT}/project/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 19804160,
+      "sha256": "c655067e705147f4375ed14a4323da435059fd2f0d7d36b00e4b8386e10f1670",
+      "mvid": "a4f4c1cf-4e79-49e8-80ee-42d74fe2333d",
+      "full_name": "Jianxia2.Client, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "evidence": "controlled-deployment-map",
+      "context_type": "GodotPlugins.PluginLoadContext"
+    },
+    {
+      "name": "MobileWorldProtocol",
+      "path": "${NATIVE_OUT}/project/.godot/mono/temp/bin/Debug/MobileWorldProtocol.dll",
+      "bytes": 254976,
+      "sha256": "f2d2815e58c57eef73823e45787b1d3b5a25067393613bf9cb844b8de1a63d38",
+      "mvid": "d3dc2207-6f95-4108-9a06-9c66e59da7e2",
+      "full_name": "MobileWorldProtocol, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "evidence": "controlled-deployment-map",
+      "context_type": "GodotPlugins.PluginLoadContext"
+    },
+    {
+      "name": "MobileAttributeProtocol",
+      "path": "${NATIVE_OUT}/project/.godot/mono/temp/bin/Debug/MobileAttributeProtocol.dll",
+      "bytes": 19456,
+      "sha256": "7bcb9a896789efa70507b9490417cd322813d6a15b6ce84d6b9e58d868aab3b6",
+      "mvid": "4225896e-6dc5-4755-a211-3f825d76627f",
+      "full_name": "MobileAttributeProtocol, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "evidence": "controlled-deployment-map",
+      "context_type": "GodotPlugins.PluginLoadContext"
+    },
+    {
+      "name": "Jianxia2.Shared",
+      "path": "${NATIVE_OUT}/project/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll",
+      "bytes": 3646976,
+      "sha256": "79da8ced9b0c20784a8c45e0e580da456d861f311532cfd5b5d8e46ba2671e78",
+      "mvid": "c5796401-a8c1-491e-855b-61511f53cb07",
+      "full_name": "Jianxia2.Shared, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "evidence": "controlled-deployment-map",
+      "context_type": "GodotPlugins.PluginLoadContext"
+    },
+    {
+      "name": "GodotSharp",
+      "path": "${GODOT_ROOT}/GodotSharp/Api/Debug/GodotSharp.dll",
+      "bytes": 6193152,
+      "sha256": "4f4b7bbfd71c7c28623121034931af723c3ca67ea599cf963d672f088b18b0ff",
+      "mvid": "18a01ae6-5649-4613-9c17-63d1341be793",
+      "full_name": "GodotSharp, Version=4.6.3.0, Culture=neutral, PublicKeyToken=null",
+      "evidence": "actual-location",
+      "context_type": "Internal.Runtime.InteropServices.IsolatedComponentLoadContext"
+    },
+    {
+      "name": "FuhuWaitingBootstrapFixture",
+      "path": "${NATIVE_OUT}/project/.godot/mono/temp/bin/Debug/FuhuWaitingBootstrapFixture.dll",
+      "bytes": 18944,
+      "sha256": "3ac9ded8e9a0b483b61719260e61cd85e1a1ac7d7eb17233eed342232aef0045",
+      "mvid": "f472f79d-1361-45cf-8a96-341ff60a1b64",
+      "full_name": "FuhuWaitingBootstrapFixture, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "evidence": "controlled-deployment-map",
+      "context_type": "GodotPlugins.PluginLoadContext"
+    },
+    {
+      "name": "System.Private.CoreLib",
+      "path": "${DOTNET_ROOT}/shared/Microsoft.NETCore.App/8.0.34/System.Private.CoreLib.dll",
+      "bytes": 12775936,
+      "sha256": "b1d9ee654f162d62eb445e8d94584cef4e8c7c276d08f0c44b2fe26f5461598c",
+      "mvid": "b6887050-424e-49d6-93ea-315d650e204d",
+      "full_name": "System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e",
+      "evidence": "actual-location",
+      "context_type": "System.Runtime.Loader.DefaultAssemblyLoadContext"
+    },
+    {
+      "name": "GodotPlugins",
+      "path": "${GODOT_ROOT}/GodotSharp/Api/Debug/GodotPlugins.dll",
+      "bytes": 12288,
+      "sha256": "aafc84e9ed7251ff2ec7a1579f714cfc2d4cce59b86718b7542bfa697c34610b",
+      "mvid": "8d262a75-e737-4ea9-8930-5eea8a55fd4a",
+      "full_name": "GodotPlugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "evidence": "actual-location",
+      "context_type": "Internal.Runtime.InteropServices.IsolatedComponentLoadContext"
+    }
+  ],
+  "loaded_report_absolute": "${NATIVE_OUT}/loaded-identity.json",
+  "business_report_absolute": "${NATIVE_OUT}/business-result.json",
+  "client_mvid": "a4f4c1cf-4e79-49e8-80ee-42d74fe2333d",
+  "client_pdb_sha256": "e91f82fe0d0280ce6b8e9b4f4c864e86b27b97e214cb0a5311679289cce2c1cf",
+  "expected": {
+    "groups": 3,
+    "checks": [
+      "actual_new_helper_exact_wait",
+      "real_slot_wait_grey_without_grant",
+      "real_hover_wait_sentence_readable",
+      "real_grey_click_notice_not_cast",
+      "active_and_zero_duration_no_wait",
+      "not_ready_hides_hud_without_new_wait",
+      "controlled_root_priority_no_wait",
+      "ended_snapshot_retires_open_wait_text",
+      "all_projections_leave_cast_permission_empty",
+      "retired_callback_no_cast",
+      "retired_actual_hint_owner_freed",
+      "replacement_current_text_no_wait"
+    ],
+    "mousePairs": 1,
+    "projection_records": 9,
+    "visible_records": 8,
+    "hidden_records": 1,
+    "hover_records": 4,
+    "mouse_event_order": [
+      "motion",
+      "motion",
+      "down",
+      "up",
+      "motion",
+      "motion"
+    ],
+    "hover_route_counts": [
+      1,
+      2,
+      5,
+      6
+    ],
+    "viewport": [
+      1440,
+      900
+    ],
+    "input_api": "Input.ParseInputEvent",
+    "exact_source_role_id": "1412776099439374",
+    "effective_font_min": 12,
+    "whole_glyphs": true
+  },
+  "resource_manifest_sha256": "5139d72a926d17b39c8a8acc47670b23a735d1325bbea4197ec53f52e88bd609",
+  "identity_boundary": "FullName/MVID from actual loaded module and exact deployed-file SHA; not a memory PE hash or true backing path for memory-mapped Godot modules",
+  "controlled_scope": "Snapshot, Ready, RootChant, learned and castable inputs; no stage advancement or earned authorization"
+}

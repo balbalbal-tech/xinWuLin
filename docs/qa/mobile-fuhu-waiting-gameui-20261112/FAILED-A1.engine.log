@@ -1,0 +1,16 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+LOADED FUHU WAIT UI EXACT ASSEMBLIES
+CASE FUHU_WAIT_UI waiting
+CHECK FUHU_WAIT_UI actual_new_helper_exact_wait
+CHECK FUHU_WAIT_UI real_slot_wait_grey_without_grant
+CHECK FUHU_WAIT_UI real_hover_wait_sentence_readable
+CHECK FUHU_WAIT_UI real_grey_click_notice_not_cast
+CASE FUHU_WAIT_UI priority
+CHECK FUHU_WAIT_UI active_and_zero_duration_no_wait
+CHECK FUHU_WAIT_UI not_ready_hides_hud_without_new_wait
+FAIL FUHU_WAIT_UI System.IO.InvalidDataException: whole_current_button_hover_and_mouse
+   at Jianxia2.Client.QA.FuhuWaitingGameUiProbe.Need(Boolean condition, String name) in docs/qa/mobile-fuhu-waiting-gameui-20261112/history/FuhuWaitingGameUiProbe.a2.cs:line 35
+   at Jianxia2.Client.QA.FuhuWaitingGameUiProbe.ExactPointer(Button b, Vector2 point) in docs/qa/mobile-fuhu-waiting-gameui-20261112/history/FuhuWaitingGameUiProbe.a2.cs:line 133
+   at Jianxia2.Client.QA.FuhuWaitingGameUiProbe.VisibleText(Button b, Boolean expectedWait, String contains) in docs/qa/mobile-fuhu-waiting-gameui-20261112/history/FuhuWaitingGameUiProbe.a2.cs:line 155
+   at Jianxia2.Client.QA.FuhuWaitingGameUiProbe._Ready() in docs/qa/mobile-fuhu-waiting-gameui-20261112/history/FuhuWaitingGameUiProbe.a2.cs:line 202

@@ -1,0 +1,152 @@
+{
+  "base": {
+    "commit": "0f6813363f2e858fb22358b25bc09bc3b8bc56ed",
+    "tree": "f34169f4998f602f5fa21946d26e38d6a1e10024",
+    "parents": [
+      "a65082fa4217e21586214e884fb60fa96fcf4c3a"
+    ]
+  },
+  "scope": "20 relevant source identities match actual Fuhu donor PDB and current main; not whole-current-main runtime",
+  "sources": [
+    {
+      "repo_path": "client/Business/BusinessMain.MobileCombat.cs",
+      "bytes": 10294,
+      "sha256": "b236bb92783418ead0e892e5e1e0b2fcfd1f92f31d792283f3a2e14db8792561",
+      "git_blob": "7623884d0813922b787a94899b86f1eb6657bdcf",
+      "current_base_blob_verified": true
+    },
+    {
+      "repo_path": "client/Networking/MobileBootstrap/MobileBootstrapClient.FuhuTiming.cs",
+      "bytes": 4048,
+      "sha256": "c1b7004a9f0bb7f106d125c3d4c188f75b40ed468ae8664e2a785e4cd5fd0cb8",
+      "git_blob": "84803c8f216abab90b84a1410c8882c31008eb59",
+      "current_base_blob_verified": true
+    },
+    {
+      "repo_path": "client/Business/MobileCombatSlotHint.cs",
+      "bytes": 643,
+      "sha256": "4ed75865fc9b478b2f0e7d1b5d80c43156df91c8ffa0bb8efe26a2af62e3979b",
+      "git_blob": "263eaf6240927a243082cc8720fb4d05589a4c9a",
+      "current_base_blob_verified": true
+    },
+    {
+      "repo_path": "client/Business/MobileCombatShortcutAction.cs",
+      "bytes": 826,
+      "sha256": "9a50d5f734fe321c0004c6fe92013abffe6067b4fc8c39aaa0a0c35237136514",
+      "git_blob": "df5ff05e3f8e4bfcc6a5cf619d5007fae7813832",
+      "current_base_blob_verified": true
+    },
+    {
+      "repo_path": "client/Business/MobileCombatShortcutBook.cs",
+      "bytes": 4103,
+      "sha256": "7dfbfcdeab03cbd63635f7bdafc92a803b12609003a4d0a9ab5e89c0952a01b1",
+      "git_blob": "bdaeb9045dd59a1e2590cda8482b7a692687d170",
+      "current_base_blob_verified": true
+    },
+    {
+      "repo_path": "client/UI/GameUi.MobileCombatHud.cs",
+      "bytes": 11186,
+      "sha256": "903d55e35606fb67f863daad70d13d3fce1b121fd261775bf387b4d1edba0d28",
+      "git_blob": "23dd8b1437fcbf9e79910c451961ccb94730bdc1",
+      "current_base_blob_verified": true
+    },
+    {
+      "repo_path": "client/UI/GameUi.MobileCombatHudTooltip.cs",
+      "bytes": 3852,
+      "sha256": "f005ba519c4e0533ea7ddc182ad9b7f152a0a14fdc30de301cffb6ab881edaf9",
+      "git_blob": "f3e9b30b958992480be17bb36939530bb48f4b05",
+      "current_base_blob_verified": true
+    },
+    {
+      "repo_path": "client/UI/MobileCombatHudHint.cs",
+      "bytes": 6411,
+      "sha256": "4b5b21bfe09a19fd4d468398f455db658f79737da22bb0189425e2448066ad64",
+      "git_blob": "6273fbe3b6a10f6805e819d378cf8cb3f8fa10bf",
+      "current_base_blob_verified": true
+    },
+    {
+      "repo_path": "client/UI/GameUi.MobileCombatShortcutFeedback.cs",
+      "bytes": 1959,
+      "sha256": "0bd26cd988816614133aac1dc210a905a1cbe5820f111fdf39b4fb87a62e2863",
+      "git_blob": "e1c25ab780ef3e119574e46dc97d44944cddb5b2",
+      "current_base_blob_verified": true
+    },
+    {
+      "repo_path": "client/UI/GameUi.MobileCombatResourceFeedback.cs",
+      "bytes": 796,
+      "sha256": "e759cc1e57ec0d5a95830a7a69b03355810bf6035822fc85212b78f5a668b5d3",
+      "git_blob": "5c37324506b95f8f06687b08ef27cf302ec164c9",
+      "current_base_blob_verified": true
+    },
+    {
+      "repo_path": "client/UI/GameUi.MobileCombatSkills.cs",
+      "bytes": 16803,
+      "sha256": "8a92014e19a9ec0cc3bc8e723e35ab4f5d0332161bb14b129d626b9581498847",
+      "git_blob": "a96b0ece07e69a967709372f8e540614a5edcaad",
+      "current_base_blob_verified": true
+    },
+    {
+      "repo_path": "client/UI/GameUi.MobileFuhuCastbar.cs",
+      "bytes": 1951,
+      "sha256": "e8a09c4a0ecabcc3714869872dad20d5918d409667cd2b7a850f8da173243b0f",
+      "git_blob": "ce8187dc90672146c9e2bc56e7b87913207825cd",
+      "current_base_blob_verified": true
+    },
+    {
+      "repo_path": "client/Business/BusinessMain.cs",
+      "bytes": 32929,
+      "sha256": "27bba695fe834be8e21b18fbe66ab3224d6185821a20b0947c1ae2f979db2758",
+      "git_blob": "28a407afaa0ce2fedad4097c37fbc84b56491837",
+      "current_base_blob_verified": true
+    },
+    {
+      "repo_path": "client/Business/PlayerGrowthController.cs",
+      "bytes": 20628,
+      "sha256": "7132140dc67a31e6e1b74c78419c5391414740f727858699290d5ef6df93888a",
+      "git_blob": "dc169df7fe21e43b850d5f9003ac170c7254ff87",
+      "current_base_blob_verified": true
+    },
+    {
+      "repo_path": "client/Business/WantedCombatController.cs",
+      "bytes": 24888,
+      "sha256": "e2c68957d9b571415e93a477df69d3de1fafd7de33de0283b134b2524a04d30e",
+      "git_blob": "2046e949eced36272bfd6fb3e2882206ebbd311a",
+      "current_base_blob_verified": true
+    },
+    {
+      "repo_path": "client/Business/WantedLifecycleController.cs",
+      "bytes": 18305,
+      "sha256": "466ae66a1da49ffeec095febc3becc04dfbf310df26c436de70f98913887c085",
+      "git_blob": "690291fff8388cdd64cc8f8dcf8358eeacb5820c",
+      "current_base_blob_verified": true
+    },
+    {
+      "repo_path": "client/Business/WantedRecoveryController.cs",
+      "bytes": 19412,
+      "sha256": "ba0c68b4b900d726231916ec3f55fca962d61d9cdbf322025dfadb19c1c5828a",
+      "git_blob": "e8b1b83e3566fe355c3cf0cec5f3e521539e46ad",
+      "current_base_blob_verified": true
+    },
+    {
+      "repo_path": "client/Business/WantedTurnInController.cs",
+      "bytes": 11120,
+      "sha256": "adb6cc608d29f2888fe0d923baaa365d5fc337be3e1705cea83b59335b2e1096",
+      "git_blob": "7d84d7649d90654620d98234f3c20877ee34332f",
+      "current_base_blob_verified": true
+    },
+    {
+      "repo_path": "client/Business/WantedWarrantController.cs",
+      "bytes": 20857,
+      "sha256": "3a755aff459628f6ffd29765f94d16ebb4809bc70cde48b246d8067e45f0344e",
+      "git_blob": "69e2826a4060922c41d449135829abc1caf32037",
+      "current_base_blob_verified": true
+    },
+    {
+      "repo_path": "client/QA/BusinessMain.CombatTestClickAttackProbe.cs",
+      "bytes": 26184,
+      "sha256": "c0204be4a2086d05481fed80e2b616cdf74996e1aaba49c43a7c0c9b357c0670",
+      "git_blob": "204e01cda538841a57f666afb37649af1e0b5c62",
+      "current_base_blob_verified": true
+    }
+  ]
+}
