@@ -1,0 +1,531 @@
+{
+  "status": "NEW_SELECTOR_PROBE_PLUS_FIXED_BOOTSTRAP_COMPILE_METADATA_ONLY",
+  "components": {
+    "bootstrap": {
+      "role": "bootstrap",
+      "name": "MobileCombatHudBootstrapFixture",
+      "mvid": "f85e8d70-0f9e-4173-8ef2-261b085c6691",
+      "full_name": "MobileCombatHudBootstrapFixture, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "assembly_identity": {
+        "name": "MobileCombatHudBootstrapFixture",
+        "version": "0.0.0.0",
+        "culture": "",
+        "flags": 0,
+        "public_key_hex": "",
+        "public_key_token": "null"
+      },
+      "dll": {
+        "path": "${BOOTSTRAP_OUT}/bin/MobileCombatHudBootstrapFixture.dll",
+        "bytes": 18944,
+        "sha256": "78037efde79cc16239fd612f4bb880b6ed4f4b0709822faed414bbf38f1092a5"
+      },
+      "pdb": {
+        "path": "${BOOTSTRAP_OUT}/bin/MobileCombatHudBootstrapFixture.pdb",
+        "bytes": 16136,
+        "sha256": "49f3244f0cde4d7fbd0bd9351d641cbc29f22e746d23e4a8f6426c78ba129a58"
+      },
+      "reference_dll": {
+        "path": "${BOOTSTRAP_OUT}/ref/MobileCombatHudBootstrapFixture.dll",
+        "bytes": 5632,
+        "sha256": "677f7f101fc4c9278c26cf0c1438e9fc4ec2e24225011b8459816acbb27eb31d"
+      },
+      "codeview": [
+        {
+          "guid": "694a622e-3499-4bb6-801d-b6276b0794da",
+          "age": 1,
+          "stamp": 3464949787,
+          "pdb_path": "${BOOTSTRAP_OUT}/bin/MobileCombatHudBootstrapFixture.pdb",
+          "major_version": 256,
+          "minor_version": 20557
+        }
+      ],
+      "pdb_id": "2e624a699934b64b801db6276b0794da1bf086ce",
+      "assembly_references": [
+        {
+          "name": "System.Runtime",
+          "version": "8.0.0.0",
+          "culture": "",
+          "flags": 0,
+          "public_key_or_token": "b03f5f7f11d50a3a"
+        },
+        {
+          "name": "GodotSharp",
+          "version": "4.6.3.0",
+          "culture": "",
+          "flags": 0,
+          "public_key_or_token": ""
+        },
+        {
+          "name": "System.Text.Json",
+          "version": "8.0.0.0",
+          "culture": "",
+          "flags": 0,
+          "public_key_or_token": "cc7b13ffcd2ddd51"
+        },
+        {
+          "name": "System.Collections",
+          "version": "8.0.0.0",
+          "culture": "",
+          "flags": 0,
+          "public_key_or_token": "b03f5f7f11d50a3a"
+        },
+        {
+          "name": "System.Runtime.InteropServices",
+          "version": "8.0.0.0",
+          "culture": "",
+          "flags": 0,
+          "public_key_or_token": "b03f5f7f11d50a3a"
+        },
+        {
+          "name": "MobileCombatHudProbeFixture",
+          "version": "0.0.0.0",
+          "culture": "",
+          "flags": 0,
+          "public_key_or_token": ""
+        },
+        {
+          "name": "System.Security.Cryptography",
+          "version": "8.0.0.0",
+          "culture": "",
+          "flags": 0,
+          "public_key_or_token": "b03f5f7f11d50a3a"
+        },
+        {
+          "name": "Jianxia2.Client",
+          "version": "1.0.0.0",
+          "culture": "",
+          "flags": 0,
+          "public_key_or_token": ""
+        },
+        {
+          "name": "MobileWorldProtocol",
+          "version": "1.0.0.0",
+          "culture": "",
+          "flags": 0,
+          "public_key_or_token": ""
+        },
+        {
+          "name": "MobileAttributeProtocol",
+          "version": "1.0.0.0",
+          "culture": "",
+          "flags": 0,
+          "public_key_or_token": ""
+        },
+        {
+          "name": "Jianxia2.Shared",
+          "version": "1.0.0.0",
+          "culture": "",
+          "flags": 0,
+          "public_key_or_token": ""
+        },
+        {
+          "name": "System.Linq",
+          "version": "8.0.0.0",
+          "culture": "",
+          "flags": 0,
+          "public_key_or_token": "b03f5f7f11d50a3a"
+        },
+        {
+          "name": "System.Runtime.Loader",
+          "version": "8.0.0.0",
+          "culture": "",
+          "flags": 0,
+          "public_key_or_token": "b03f5f7f11d50a3a"
+        },
+        {
+          "name": "System.Console",
+          "version": "8.0.0.0",
+          "culture": "",
+          "flags": 0,
+          "public_key_or_token": "b03f5f7f11d50a3a"
+        }
+      ],
+      "documents": [
+        {
+          "path": "${BOOTSTRAP_PLAN}/project/bootstrap/MobileCombatHudIdentityBootstrap.cs",
+          "bytes": 5097,
+          "sha256": "753551fd4ec29b811eb0b501bb769b03f783191b173a721b101dcff9f75913b8",
+          "recorded_algorithm": "SHA256",
+          "recorded_checksum": "753551fd4ec29b811eb0b501bb769b03f783191b173a721b101dcff9f75913b8",
+          "generated": false
+        },
+        {
+          "path": "${BOOTSTRAP_OUT}/generated/bootstrap/Godot.SourceGenerators/Godot.SourceGenerators.GodotPluginsInitializerGenerator/GodotPlugins.Game.generated.cs",
+          "bytes": 1253,
+          "sha256": "7870166b33f91817432f480e7b2707b22005838c67dfd6cec2256efa7b88975f",
+          "recorded_algorithm": "SHA1",
+          "recorded_checksum": "a6b1ba189075b0f19f8154b35eda908de38ab5fa",
+          "generated": true
+        },
+        {
+          "path": "${BOOTSTRAP_OUT}/generated/bootstrap/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/MobileCombatHudIdentityBootstrap_ScriptMethods.generated.cs",
+          "bytes": 3055,
+          "sha256": "6946f2dedd7a634e009b96b8e4c16983c9323c68516d174173d29de9330e3da9",
+          "recorded_algorithm": "SHA1",
+          "recorded_checksum": "0ae149edde524d4c75e42cbad7908b29223fb050",
+          "generated": true
+        },
+        {
+          "path": "${BOOTSTRAP_OUT}/generated/bootstrap/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPathAttributeGenerator/MobileCombatHudIdentityBootstrap_ScriptPath.generated.cs",
+          "bytes": 144,
+          "sha256": "a20a55cec473f5600f6c6b0a57532c8c4bd2c9ded61e1439feca182893da69b8",
+          "recorded_algorithm": "SHA1",
+          "recorded_checksum": "225197e945c73a32f9df9aa8ce2ed3db1660bf1c",
+          "generated": true
+        },
+        {
+          "path": "${BOOTSTRAP_OUT}/generated/bootstrap/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPathAttributeGenerator/AssemblyScriptTypes.generated.cs",
+          "bytes": 118,
+          "sha256": "159507d29dcb5f8d140043d209cbb57e4582cec5dd83e4cdbd4603004cbd448b",
+          "recorded_algorithm": "SHA1",
+          "recorded_checksum": "ffe77b5ed98f1d7085d74ae0fa2942efd247b97e",
+          "generated": true
+        },
+        {
+          "path": "${BOOTSTRAP_OUT}/generated/bootstrap/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPropertiesGenerator/MobileCombatHudIdentityBootstrap_ScriptProperties.generated.cs",
+          "bytes": 387,
+          "sha256": "34bae6a2e47698d4cdbf72425d0065da4c4085bfa475179e28b60eac1e954943",
+          "recorded_algorithm": "SHA1",
+          "recorded_checksum": "f8b1507c0111052cc62878134d4ecc0ba14dadfc",
+          "generated": true
+        },
+        {
+          "path": "${BOOTSTRAP_OUT}/generated/bootstrap/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPropertyDefValGenerator/MobileCombatHudIdentityBootstrap_ScriptPropertyDefVal.generated.cs",
+          "bytes": 54,
+          "sha256": "f80ec274e2886c595562f868a2961d9ee6bfe5fa3c000c8eb9da4c4e93261317",
+          "recorded_algorithm": "SHA1",
+          "recorded_checksum": "bc96539131e720d252f0eae563467f5e102d38a7",
+          "generated": true
+        },
+        {
+          "path": "${BOOTSTRAP_OUT}/generated/bootstrap/Godot.SourceGenerators/Godot.SourceGenerators.ScriptSerializationGenerator/MobileCombatHudIdentityBootstrap_ScriptSerialization.generated.cs",
+          "bytes": 665,
+          "sha256": "84ea1ad36c06440f0c61cd3545bb4cafd6f0686f2155d051cc9e631cd6d56666",
+          "recorded_algorithm": "SHA1",
+          "recorded_checksum": "a2822841cb61dedf230bb2aa3f878510a8461a8a",
+          "generated": true
+        },
+        {
+          "path": "${BOOTSTRAP_OUT}/generated/bootstrap/Godot.SourceGenerators/Godot.SourceGenerators.ScriptSignalsGenerator/MobileCombatHudIdentityBootstrap_ScriptSignals.generated.cs",
+          "bytes": 400,
+          "sha256": "2e782daef3ae1111f3caf423807093db5756d76704085c68f3d490cb8fb1e3b6",
+          "recorded_algorithm": "SHA1",
+          "recorded_checksum": "849c12afa1a94d8db522f71a064c552566efc1f2",
+          "generated": true
+        }
+      ],
+      "original_sources": 1,
+      "generated_sources": 8,
+      "algorithms": {
+        "SHA256": 1,
+        "SHA1": 8
+      },
+      "script_paths": {
+        "MobileCombatHudIdentityBootstrap": "res://bootstrap/MobileCombatHudIdentityBootstrap.cs"
+      },
+      "script_registration_source": "PE CustomAttribute ScriptPath + AssemblyHasScripts",
+      "loaded": false
+    },
+    "probe": {
+      "role": "probe",
+      "name": "MobileCombatHudProbeFixture",
+      "mvid": "029e9aa4-a08e-4d1c-bfed-0515a74d8ed8",
+      "full_name": "MobileCombatHudProbeFixture, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "assembly_identity": {
+        "name": "MobileCombatHudProbeFixture",
+        "version": "0.0.0.0",
+        "culture": "",
+        "flags": 0,
+        "public_key_hex": "",
+        "public_key_token": "null"
+      },
+      "dll": {
+        "path": "${PROBE_OUT}/bin/MobileCombatHudProbeFixture.dll",
+        "bytes": 69632,
+        "sha256": "1d23a913a4be408e808cb3e86747dae9e7700143c984dff69d682b51461282d8"
+      },
+      "pdb": {
+        "path": "${PROBE_OUT}/bin/MobileCombatHudProbeFixture.pdb",
+        "bytes": 24528,
+        "sha256": "451759fbbaedd54ae0a577392d777359ecc39d7e1deaea61d189e3230c97b1d5"
+      },
+      "reference_dll": {
+        "path": "${PROBE_OUT}/ref/MobileCombatHudProbeFixture.dll",
+        "bytes": 9216,
+        "sha256": "443cdd6d2a019597f36e36be60172567dcc7de30b136feb63c4328e2e3179a0a"
+      },
+      "codeview": [
+        {
+          "guid": "0a276f50-f616-4376-a512-0d12c450df21",
+          "age": 1,
+          "stamp": 2934594544,
+          "pdb_path": "${PROBE_OUT}/bin/MobileCombatHudProbeFixture.pdb",
+          "major_version": 256,
+          "minor_version": 20557
+        }
+      ],
+      "pdb_id": "506f270a16f67643a5120d12c450df21f05beaae",
+      "assembly_references": [
+        {
+          "name": "System.Runtime",
+          "version": "8.0.0.0",
+          "culture": "",
+          "flags": 0,
+          "public_key_or_token": "b03f5f7f11d50a3a"
+        },
+        {
+          "name": "GodotSharp",
+          "version": "4.6.3.0",
+          "culture": "",
+          "flags": 0,
+          "public_key_or_token": ""
+        },
+        {
+          "name": "System.Runtime.InteropServices",
+          "version": "8.0.0.0",
+          "culture": "",
+          "flags": 0,
+          "public_key_or_token": "b03f5f7f11d50a3a"
+        },
+        {
+          "name": "System.Collections",
+          "version": "8.0.0.0",
+          "culture": "",
+          "flags": 0,
+          "public_key_or_token": "b03f5f7f11d50a3a"
+        },
+        {
+          "name": "Jianxia2.Client",
+          "version": "1.0.0.0",
+          "culture": "",
+          "flags": 0,
+          "public_key_or_token": ""
+        },
+        {
+          "name": "System.Text.Json",
+          "version": "8.0.0.0",
+          "culture": "",
+          "flags": 0,
+          "public_key_or_token": "cc7b13ffcd2ddd51"
+        },
+        {
+          "name": "System.Console",
+          "version": "8.0.0.0",
+          "culture": "",
+          "flags": 0,
+          "public_key_or_token": "b03f5f7f11d50a3a"
+        },
+        {
+          "name": "System.Linq",
+          "version": "8.0.0.0",
+          "culture": "",
+          "flags": 0,
+          "public_key_or_token": "b03f5f7f11d50a3a"
+        }
+      ],
+      "documents": [
+        {
+          "path": "${PROBE_PLAN}/project/probe/GlobalUsings.cs",
+          "bytes": 149,
+          "sha256": "1f403405e7c2ca5e425bb95c45d2b73668168f13e407c9fc53e567bf14baf313",
+          "recorded_algorithm": "SHA256",
+          "recorded_checksum": "1f403405e7c2ca5e425bb95c45d2b73668168f13e407c9fc53e567bf14baf313",
+          "generated": false
+        },
+        {
+          "path": "${PROBE_PLAN}/project/probe/MobileCombatSlotHintProbe.cs",
+          "bytes": 24179,
+          "sha256": "8f64e6cc45cccc82a9b8d70ce0fbc7952fdfc8573e40907a28b763c7dab67b99",
+          "recorded_algorithm": "SHA256",
+          "recorded_checksum": "8f64e6cc45cccc82a9b8d70ce0fbc7952fdfc8573e40907a28b763c7dab67b99",
+          "generated": false
+        },
+        {
+          "path": "${PROBE_OUT}/generated/probe/Godot.SourceGenerators/Godot.SourceGenerators.GodotPluginsInitializerGenerator/GodotPlugins.Game.generated.cs",
+          "bytes": 1253,
+          "sha256": "7870166b33f91817432f480e7b2707b22005838c67dfd6cec2256efa7b88975f",
+          "recorded_algorithm": "SHA1",
+          "recorded_checksum": "a6b1ba189075b0f19f8154b35eda908de38ab5fa",
+          "generated": true
+        },
+        {
+          "path": "${PROBE_OUT}/generated/probe/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.QA.MobileCombatSlotHintProbe_ScriptMethods.generated.cs",
+          "bytes": 17386,
+          "sha256": "4b907a88d650158ac4b9c178caa848f8d068725b97ee175ae22775321e69a9a4",
+          "recorded_algorithm": "SHA1",
+          "recorded_checksum": "a01ec671856243057a403ca470005aa944b8c8e2",
+          "generated": true
+        },
+        {
+          "path": "${PROBE_OUT}/generated/probe/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPathAttributeGenerator/Jianxia2.Client.QA.MobileCombatSlotHintProbe_ScriptPath.generated.cs",
+          "bytes": 161,
+          "sha256": "de93e91d6e496ae30661207c3580e1c442c1f42024911f0ef75f42779fb94aea",
+          "recorded_algorithm": "SHA1",
+          "recorded_checksum": "e4d8ecc1638400d811e2d011602184d3c9a31387",
+          "generated": true
+        },
+        {
+          "path": "${PROBE_OUT}/generated/probe/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPathAttributeGenerator/AssemblyScriptTypes.generated.cs",
+          "bytes": 130,
+          "sha256": "1b9da1fec71ff81082ce9ed164475ec1bbaca7abef4cea30fb4e0b5d2ae2289f",
+          "recorded_algorithm": "SHA1",
+          "recorded_checksum": "ea16363f3689207ef8483ded7b2f37d1f634e45d",
+          "generated": true
+        },
+        {
+          "path": "${PROBE_OUT}/generated/probe/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPropertiesGenerator/Jianxia2.Client.QA.MobileCombatSlotHintProbe_ScriptProperties.generated.cs",
+          "bytes": 6375,
+          "sha256": "3963bc8ac0757cd17e42b5533301f7b95b31d65f765ee34d100322105e8e3f2d",
+          "recorded_algorithm": "SHA1",
+          "recorded_checksum": "47692d5826c4e67f1759e0a5d145cafdad1a90d0",
+          "generated": true
+        },
+        {
+          "path": "${PROBE_OUT}/generated/probe/Godot.SourceGenerators/Godot.SourceGenerators.ScriptPropertyDefValGenerator/Jianxia2.Client.QA.MobileCombatSlotHintProbe_ScriptPropertyDefVal.generated.cs",
+          "bytes": 82,
+          "sha256": "2de4c917d36c4c6ea3dcc6c04c6939e0bb5a526e7dd188b89209e7d23d682d66",
+          "recorded_algorithm": "SHA1",
+          "recorded_checksum": "74662c7c38da553331f362ef8706e3680d93eca1",
+          "generated": true
+        },
+        {
+          "path": "${PROBE_OUT}/generated/probe/Godot.SourceGenerators/Godot.SourceGenerators.ScriptSerializationGenerator/Jianxia2.Client.QA.MobileCombatSlotHintProbe_ScriptSerialization.generated.cs",
+          "bytes": 2323,
+          "sha256": "ca18a311f247b70539d4bc7fbc9ffced3761141baab6f856d8003dfd9bd7381c",
+          "recorded_algorithm": "SHA1",
+          "recorded_checksum": "99fb90deeea6ad3d0fcf46fc5eb91dd63524c607",
+          "generated": true
+        },
+        {
+          "path": "${PROBE_OUT}/generated/probe/Godot.SourceGenerators/Godot.SourceGenerators.ScriptSignalsGenerator/Jianxia2.Client.QA.MobileCombatSlotHintProbe_ScriptSignals.generated.cs",
+          "bytes": 428,
+          "sha256": "1cb22426db1d4647df9c908ab0695fd2717af717f3596aebf28e20eefa49b9ee",
+          "recorded_algorithm": "SHA1",
+          "recorded_checksum": "dfde10a1e7d02c5462ec0ef6a8b5aaa73cb36d70",
+          "generated": true
+        }
+      ],
+      "original_sources": 2,
+      "generated_sources": 8,
+      "algorithms": {
+        "SHA256": 2,
+        "SHA1": 8
+      },
+      "script_paths": {
+        "Jianxia2.Client.QA.MobileCombatSlotHintProbe": "res://probe/MobileCombatSlotHintProbe.cs"
+      },
+      "script_registration_source": "PE CustomAttribute ScriptPath + AssemblyHasScripts",
+      "loaded": false
+    }
+  },
+  "bootstrap_compatibility": {
+    "status": "RAW_FIXED_BOOTSTRAP_CONSTRUCTOR_AND_VERSION_MATCH",
+    "probe_identity": {
+      "name": "MobileCombatHudProbeFixture",
+      "version": "0.0.0.0",
+      "culture": "",
+      "public_key_token": ""
+    },
+    "bootstrap_identity": {
+      "name": "MobileCombatHudBootstrapFixture",
+      "version": "0.0.0.0",
+      "culture": "",
+      "public_key_token": ""
+    },
+    "probe_type": "Jianxia2.Client.QA.MobileCombatSlotHintProbe",
+    "bootstrap_assemblyref_rid": 6,
+    "bootstrap_typeref_rid": 45,
+    "bootstrap_memberref_rid": 62,
+    "constructor_signature": "200001",
+    "probe_typedef_rid": 7,
+    "probe_methoddef_rid": 123,
+    "fixed_dependencies": [
+      {
+        "file": {
+          "path": "${TOOLS}/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Api/Debug/GodotSharp.dll",
+          "bytes": 6193152,
+          "sha256": "4f4b7bbfd71c7c28623121034931af723c3ca67ea599cf963d672f088b18b0ff"
+        },
+        "identity": {
+          "name": "GodotSharp",
+          "version": "4.6.3.0",
+          "culture": "",
+          "public_key_token": ""
+        },
+        "used_by": [
+          "probe",
+          "bootstrap"
+        ]
+      },
+      {
+        "file": {
+          "path": "${HUD_DONOR_BUILD}/project/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+          "bytes": 19802112,
+          "sha256": "4869195ce40b05d9b88b2083ea78602cb93dee7a9beb1732055fc34bb6d5f4ea"
+        },
+        "identity": {
+          "name": "Jianxia2.Client",
+          "version": "1.0.0.0",
+          "culture": "",
+          "public_key_token": ""
+        },
+        "used_by": [
+          "probe",
+          "bootstrap"
+        ]
+      },
+      {
+        "file": {
+          "path": "${HUD_DONOR_BUILD}/project/shared/bin/Debug/net8.0/Jianxia2.Shared.dll",
+          "bytes": 3646976,
+          "sha256": "a7713130451cbf8f135ec4e3fd2eee980423b86aa37b491ead91e669c3b8ad21"
+        },
+        "identity": {
+          "name": "Jianxia2.Shared",
+          "version": "1.0.0.0",
+          "culture": "",
+          "public_key_token": ""
+        },
+        "used_by": [
+          "bootstrap"
+        ]
+      },
+      {
+        "file": {
+          "path": "${HUD_DONOR_BUILD}/project/shared/MobileWorldProtocol/bin/Debug/net8.0/MobileWorldProtocol.dll",
+          "bytes": 254976,
+          "sha256": "13484b62155c62cf71ea58c3cedccf6936dbaa0ed8e11dd0ccf43abc4dafeda1"
+        },
+        "identity": {
+          "name": "MobileWorldProtocol",
+          "version": "1.0.0.0",
+          "culture": "",
+          "public_key_token": ""
+        },
+        "used_by": [
+          "bootstrap"
+        ]
+      },
+      {
+        "file": {
+          "path": "${HUD_DONOR_BUILD}/project/shared/MobileAttributeProtocol/bin/Debug/net8.0/MobileAttributeProtocol.dll",
+          "bytes": 19456,
+          "sha256": "074f6f35ab7cdc73d7944f69ced93c282ada6be444457132451a55e123fd5ec9"
+        },
+        "identity": {
+          "name": "MobileAttributeProtocol",
+          "version": "1.0.0.0",
+          "culture": "",
+          "public_key_token": ""
+        },
+        "used_by": [
+          "bootstrap"
+        ]
+      }
+    ],
+    "loaded": false
+  },
+  "GameUi_executed": false,
+  "Main_executed": false,
+  "native_executed": false
+}

@@ -1,0 +1,656 @@
+{
+  "status": "ALL_HISTORICAL_ATTEMPTS_REMAIN_FAILED",
+  "attempts": [
+    {
+      "id": "native-a1",
+      "status": "FAILED",
+      "note": "Missing original font alias; no completed cases or clicks.",
+      "receipt_raw_sha256": "82963fba48535287a22318643f898de2e017e36fac071c8ae8e377bdf462941c",
+      "receipt": {
+        "scope": "One actual new-Client GameUi HUD3/16/3 input probe; controlled observations, no Main/auth/Host/Store",
+        "status": "FAILED",
+        "plan_sha256": "ea1dd9c904dc2d2ac78ab2350b495a9e8a343dc330a5e6473c65135e1d8027d8",
+        "limits": {
+          "whole_seconds": 120,
+          "preflight_seconds": 30,
+          "postflight_seconds": 15,
+          "gc_bytes": 268435456,
+          "single_rss_bytes": 1073741824,
+          "group_rss_bytes": 1342177280,
+          "output_bytes": 134217728,
+          "external_bytes": 65536,
+          "log_bytes": 65536,
+          "identity_bytes": 65536,
+          "receipt_bytes": 262144
+        },
+        "commands": [
+          {
+            "name": "native",
+            "initial_identity": {
+              "pid": 5,
+              "start": 2189760,
+              "ppid": 2,
+              "state": "R",
+              "rss": 0
+            },
+            "exit_code": 1,
+            "survivors": [],
+            "empty_scans": 3,
+            "cleanup_confirmed": true,
+            "cleanup_seconds": 0.09135054500075057,
+            "seconds": 1.9130347589998564
+          }
+        ],
+        "preflight_scans": [
+          [],
+          [],
+          []
+        ],
+        "final_scans": [
+          [],
+          [],
+          []
+        ],
+        "capacities": [
+          {
+            "visible_ram_bytes": 9008099328,
+            "visible_disk_bytes": 57597022208,
+            "membership": [
+              "0::/"
+            ],
+            "observable_limits": [],
+            "hard_ancestor_capacity": "unknown"
+          }
+        ],
+        "peak_single_rss_bytes": 352616448,
+        "peak_group_rss_bytes": 432361472,
+        "max_allocated_bytes": 73584640,
+        "log_bytes": 1100,
+        "cleanup_confirmed": true,
+        "lock_released": true,
+        "lock_closed": true,
+        "hard_ancestor_capacity": "unknown",
+        "enforcement": "sampled watchdog, not hard cgroup cap; no OS settings changed",
+        "native": true,
+        "full_client": false,
+        "pre_identity": {
+          "inputs": 338,
+          "baseline": 412,
+          "tools": 4778
+        },
+        "error": "RuntimeError: stage failed native",
+        "survivors": [],
+        "empty_scans": 3,
+        "cleanup_seconds": 0.09148290500161238,
+        "post_identity": {
+          "inputs": 338,
+          "baseline": 412,
+          "tools": 4778
+        },
+        "total_seconds": 6.898559512999782
+      },
+      "logs": [
+        "history/native-a1-godot.log",
+        "history/native-a1-native.log"
+      ]
+    },
+    {
+      "id": "native-a2-final",
+      "status": "FAILED",
+      "note": "Whole-slot same-name collider ambiguity; 3 display checks, no clicks.",
+      "receipt_raw_sha256": "72cca372c460a160215aea3676264a35d22e3a525b641ed7457a3838cbb563bf",
+      "receipt": {
+        "scope": "One actual new-Client GameUi HUD3/16/3 input probe; controlled observations, no Main/auth/Host/Store",
+        "status": "FAILED",
+        "plan_sha256": "a0dc38d2c2192a853ce38b7fc97a2bc0e16a23a4153c8c254e73456df959fa1f",
+        "limits": {
+          "whole_seconds": 120,
+          "preflight_seconds": 30,
+          "postflight_seconds": 15,
+          "gc_bytes": 268435456,
+          "single_rss_bytes": 1073741824,
+          "group_rss_bytes": 1342177280,
+          "output_bytes": 134217728,
+          "external_bytes": 65536,
+          "log_bytes": 65536,
+          "identity_bytes": 65536,
+          "receipt_bytes": 262144
+        },
+        "commands": [
+          {
+            "name": "native",
+            "initial_identity": {
+              "pid": 5,
+              "start": 2259734,
+              "ppid": 2,
+              "state": "R",
+              "rss": 0
+            },
+            "exit_code": 1,
+            "survivors": [],
+            "empty_scans": 3,
+            "cleanup_confirmed": true,
+            "cleanup_seconds": 0.09119866000037291,
+            "seconds": 2.7078481759999704
+          }
+        ],
+        "preflight_scans": [
+          [],
+          [],
+          []
+        ],
+        "final_scans": [
+          [],
+          [],
+          []
+        ],
+        "capacities": [
+          {
+            "visible_ram_bytes": 9029001216,
+            "visible_disk_bytes": 57521274880,
+            "membership": [
+              "0::/"
+            ],
+            "observable_limits": [],
+            "hard_ancestor_capacity": "unknown"
+          }
+        ],
+        "peak_single_rss_bytes": 513126400,
+        "peak_group_rss_bytes": 592547840,
+        "max_allocated_bytes": 83423232,
+        "log_bytes": 1137,
+        "cleanup_confirmed": true,
+        "lock_released": true,
+        "lock_closed": true,
+        "hard_ancestor_capacity": "unknown",
+        "enforcement": "sampled watchdog, not hard cgroup cap; no OS settings changed",
+        "native": true,
+        "full_client": false,
+        "pre_identity": {
+          "inputs": 433,
+          "baseline": 412,
+          "tools": 4778
+        },
+        "error": "RuntimeError: stage failed native",
+        "survivors": [],
+        "empty_scans": 3,
+        "cleanup_seconds": 0.09159204000025056,
+        "post_identity": {
+          "inputs": 433,
+          "baseline": 412,
+          "tools": 4778
+        },
+        "total_seconds": 8.049861976000102
+      },
+      "logs": [
+        "history/native-a2-final-godot.log",
+        "history/native-a2-final-native.log"
+      ]
+    },
+    {
+      "id": "native-a3",
+      "status": "FAILED",
+      "note": "Exact source role/hover passed, then visible hint failed after3checks; no clicks; actual tooltip value not logged.",
+      "receipt_raw_sha256": "ea5a60c5b18015da40f7274cb5df296d6667146b879116927d6c04da4e75b13b",
+      "receipt": {
+        "scope": "One actual new-Client GameUi HUD3/16/3 input probe; controlled observations, no Main/auth/Host/Store",
+        "status": "FAILED",
+        "plan_sha256": "95fb2415e0cf68e1b4f1889070f2ee5f127cf355fde7d30ddba597c221d49cdc",
+        "limits": {
+          "whole_seconds": 120,
+          "preflight_seconds": 30,
+          "postflight_seconds": 15,
+          "gc_bytes": 268435456,
+          "single_rss_bytes": 1073741824,
+          "group_rss_bytes": 1342177280,
+          "output_bytes": 134217728,
+          "external_bytes": 65536,
+          "log_bytes": 65536,
+          "identity_bytes": 65536,
+          "receipt_bytes": 262144
+        },
+        "commands": [
+          {
+            "name": "native",
+            "initial_identity": {
+              "pid": 5,
+              "start": 2417567,
+              "ppid": 2,
+              "state": "R",
+              "rss": 0
+            },
+            "exit_code": 1,
+            "survivors": [],
+            "empty_scans": 3,
+            "cleanup_confirmed": true,
+            "cleanup_seconds": 0.09141933699720539,
+            "seconds": 2.908854073000839
+          }
+        ],
+        "preflight_scans": [
+          [],
+          [],
+          []
+        ],
+        "final_scans": [
+          [],
+          [],
+          []
+        ],
+        "capacities": [
+          {
+            "visible_ram_bytes": 8960012288,
+            "visible_disk_bytes": 57309421568,
+            "membership": [
+              "0::/"
+            ],
+            "observable_limits": [],
+            "hard_ancestor_capacity": "unknown"
+          }
+        ],
+        "peak_single_rss_bytes": 512778240,
+        "peak_group_rss_bytes": 616714240,
+        "max_allocated_bytes": 83468288,
+        "log_bytes": 895,
+        "cleanup_confirmed": true,
+        "lock_released": true,
+        "lock_closed": true,
+        "hard_ancestor_capacity": "unknown",
+        "enforcement": "sampled watchdog, not hard cgroup cap; no OS settings changed",
+        "native": true,
+        "full_client": false,
+        "pre_identity": {
+          "inputs": 607,
+          "baseline": 412,
+          "tools": 4778
+        },
+        "error": "RuntimeError: stage failed native",
+        "survivors": [],
+        "empty_scans": 3,
+        "cleanup_seconds": 0.0915017480001552,
+        "post_identity": {
+          "inputs": 607,
+          "baseline": 412,
+          "tools": 4778
+        },
+        "total_seconds": 8.144959127999755
+      },
+      "logs": [
+        "history/native-a3-godot.log",
+        "history/native-a3-native.log"
+      ]
+    },
+    {
+      "id": "native-a4",
+      "status": "FAILED",
+      "note": "3checks/1diagnostic/0clicks: actual hover matched but root viewport mouse[0,0], PointerInside false and panel hidden.",
+      "receipt_raw_sha256": "7e284a0fbd2ead2e42750f181a23c3f52cc5562885a049abfd1b58fabccc4b76",
+      "receipt": {
+        "scope": "One actual new-Client GameUi HUD3/16/3 input probe; controlled observations, no Main/auth/Host/Store",
+        "status": "FAILED",
+        "plan_sha256": "7f199e8b09574610e25af4b2a6ccc98103bd135c8b89b0c47dadb6ec48f8a93e",
+        "limits": {
+          "whole_seconds": 120,
+          "preflight_seconds": 30,
+          "postflight_seconds": 15,
+          "gc_bytes": 268435456,
+          "single_rss_bytes": 1073741824,
+          "group_rss_bytes": 1342177280,
+          "output_bytes": 134217728,
+          "external_bytes": 65536,
+          "log_bytes": 65536,
+          "identity_bytes": 65536,
+          "receipt_bytes": 262144
+        },
+        "commands": [
+          {
+            "name": "native",
+            "initial_identity": {
+              "pid": 5,
+              "start": 2585687,
+              "ppid": 2,
+              "state": "R",
+              "rss": 0
+            },
+            "exit_code": 1,
+            "survivors": [],
+            "empty_scans": 3,
+            "cleanup_confirmed": true,
+            "cleanup_seconds": 0.09129073499934748,
+            "seconds": 2.7977153240026382
+          }
+        ],
+        "preflight_scans": [
+          [],
+          [],
+          []
+        ],
+        "final_scans": [
+          [],
+          [],
+          []
+        ],
+        "capacities": [
+          {
+            "visible_ram_bytes": 8950124544,
+            "visible_disk_bytes": 56960528384,
+            "membership": [
+              "0::/"
+            ],
+            "observable_limits": [],
+            "hard_ancestor_capacity": "unknown"
+          }
+        ],
+        "peak_single_rss_bytes": 513310720,
+        "peak_group_rss_bytes": 617267200,
+        "max_allocated_bytes": 83554304,
+        "log_bytes": 2983,
+        "cleanup_confirmed": true,
+        "lock_released": true,
+        "lock_closed": true,
+        "hard_ancestor_capacity": "unknown",
+        "enforcement": "sampled watchdog, not hard cgroup cap; no OS settings changed",
+        "native": true,
+        "full_client": false,
+        "pre_identity": {
+          "inputs": 760,
+          "baseline": 412,
+          "tools": 4778
+        },
+        "error": "RuntimeError: stage failed native",
+        "survivors": [],
+        "empty_scans": 3,
+        "cleanup_seconds": 0.09125735599809559,
+        "post_identity": {
+          "inputs": 760,
+          "baseline": 412,
+          "tools": 4778
+        },
+        "total_seconds": 8.582466125000792
+      },
+      "logs": [
+        "history/native-a4-godot.log",
+        "history/native-a4-native.log"
+      ]
+    },
+    {
+      "id": "native-a5",
+      "status": "FAILED",
+      "note": "Engine0/local3cases16checks3mouse, guard/outer1 on detached SubViewport screen-transform WARNING. Overall failed.",
+      "receipt_raw_sha256": "fbf498ba09a30786d8f02d6b1bab1bfc8e76682c9402ee9e8388673dfd43a3c5",
+      "receipt": {
+        "scope": "One real GameUi3/16/3 in isolated SubViewport local PushInput, not rootWindow/OS or Main/auth/Store",
+        "status": "FAILED",
+        "plan_sha256": "02a8a3fbb22a05c1233d701f1c64351d4870249b1d0d03b754acf50585379a16",
+        "limits": {
+          "whole_seconds": 120,
+          "preflight_seconds": 30,
+          "postflight_seconds": 15,
+          "gc_bytes": 268435456,
+          "single_rss_bytes": 1073741824,
+          "group_rss_bytes": 1342177280,
+          "output_bytes": 134217728,
+          "external_bytes": 65536,
+          "log_bytes": 65536,
+          "identity_bytes": 65536,
+          "receipt_bytes": 262144
+        },
+        "commands": [
+          {
+            "name": "native",
+            "initial_identity": {
+              "pid": 5,
+              "start": 2793067,
+              "ppid": 2,
+              "state": "R",
+              "rss": 0
+            },
+            "exit_code": 0,
+            "survivors": [],
+            "empty_scans": 3,
+            "cleanup_confirmed": true,
+            "cleanup_seconds": 0.09112549699784722,
+            "seconds": 3.579131625003356
+          }
+        ],
+        "preflight_scans": [
+          [],
+          [],
+          []
+        ],
+        "final_scans": [
+          [],
+          [],
+          []
+        ],
+        "capacities": [
+          {
+            "visible_ram_bytes": 9044291584,
+            "visible_disk_bytes": 56665780224,
+            "membership": [
+              "0::/"
+            ],
+            "observable_limits": [],
+            "hard_ancestor_capacity": "unknown"
+          }
+        ],
+        "peak_single_rss_bytes": 520327168,
+        "peak_group_rss_bytes": 624214016,
+        "max_allocated_bytes": 83668992,
+        "log_bytes": 19309,
+        "cleanup_confirmed": true,
+        "lock_released": true,
+        "lock_closed": true,
+        "hard_ancestor_capacity": "unknown",
+        "enforcement": "sampled watchdog, not hard cgroup cap; no OS settings changed",
+        "native": true,
+        "full_client": false,
+        "pre_identity": {
+          "inputs": 924,
+          "baseline": 412,
+          "tools": 4778
+        },
+        "error": "AssertionError: 21 original business + exactly five diagnostic records",
+        "survivors": [],
+        "empty_scans": 3,
+        "cleanup_seconds": 0.09126810700036003,
+        "post_identity": {
+          "inputs": 924,
+          "baseline": 412,
+          "tools": 4778
+        },
+        "total_seconds": 12.680530017998535
+      },
+      "logs": [
+        "history/native-a5-godot.log",
+        "history/native-a5-native.log"
+      ]
+    },
+    {
+      "id": "compile-a6",
+      "status": "FAILED",
+      "note": "csc1 twoCS1503: event WindowId Int64 to record Int32; no new PE/PDB.",
+      "receipt_raw_sha256": "1fdb95749c4869f80ff98af220d408894e5ac4f79bcb9ede615107b0f0686174",
+      "receipt": {
+        "scope": "Compile-only root Window public Input.ParseInputEvent Probe a6; unchanged production/16business checks; fixed Bootstrap; no runtime",
+        "status": "FAILED",
+        "plan_sha256": "a73ca0be523e71de6478c6a8a7324fab76c4b9a4a08c365f222a3f6c22038245",
+        "limits": {
+          "whole_seconds": 60,
+          "preflight_seconds": 15,
+          "postflight_seconds": 15,
+          "gc_bytes": 268435456,
+          "single_rss_bytes": 536870912,
+          "group_rss_bytes": 671088640,
+          "output_bytes": 33554432,
+          "external_bytes": 65536,
+          "log_bytes": 16384,
+          "identity_bytes": 65536,
+          "receipt_bytes": 262144
+        },
+        "commands": [
+          {
+            "name": "probe-csc",
+            "initial_identity": {
+              "pid": 5,
+              "start": 2927323,
+              "ppid": 2,
+              "state": "R",
+              "rss": 0
+            },
+            "exit_code": 1,
+            "survivors": [],
+            "empty_scans": 3,
+            "cleanup_confirmed": true,
+            "cleanup_seconds": 0.09130043700133683,
+            "seconds": 1.4104293970012804
+          }
+        ],
+        "preflight_scans": [
+          [],
+          [],
+          []
+        ],
+        "final_scans": [
+          [],
+          [],
+          []
+        ],
+        "capacities": [
+          {
+            "visible_ram_bytes": 8955375616,
+            "visible_disk_bytes": 56419893248,
+            "membership": [
+              "0::/"
+            ],
+            "observable_limits": [],
+            "hard_ancestor_capacity": "unknown"
+          }
+        ],
+        "peak_single_rss_bytes": 167079936,
+        "peak_group_rss_bytes": 203816960,
+        "max_allocated_bytes": 733184,
+        "log_bytes": 212,
+        "cleanup_confirmed": true,
+        "lock_released": true,
+        "lock_closed": true,
+        "hard_ancestor_capacity": "unknown",
+        "enforcement": "sampled watchdog, not hard cgroup cap; no OS settings changed",
+        "native": false,
+        "full_client": false,
+        "pre_identity": {
+          "inputs": 1045,
+          "baseline": 412,
+          "tools": 4778
+        },
+        "error": "RuntimeError: stage failed probe-csc",
+        "survivors": [],
+        "empty_scans": 3,
+        "cleanup_seconds": 0.09137365599963232,
+        "post_identity": {
+          "inputs": 1045,
+          "baseline": 412,
+          "tools": 4778
+        },
+        "total_seconds": 6.707763075002731
+      },
+      "logs": [
+        "history/compile-a6-probe-csc.log"
+      ]
+    },
+    {
+      "id": "original-metadata-v2",
+      "status": "FAILED",
+      "note": "Probe csc0 but original guard metadata rejected registration source expectation; separate readonly correction, not original-window pass.",
+      "receipt_raw_sha256": "fdae989f079103d7a85e3f2e39ba9acdbc844c714c1009be1488ca2cb9d3d36d",
+      "receipt": {
+        "scope": "compile-only external actual GameUi probe and typed bootstrap against verified new fullClient; no runtime",
+        "status": "FAILED",
+        "plan_sha256": "2c7fcf844f68cf778e005ca9888674d680851f446130bfc1db3caa9e77c85db6",
+        "limits": {
+          "whole_seconds": 90,
+          "preflight_seconds": 15,
+          "postflight_seconds": 15,
+          "gc_bytes": 268435456,
+          "single_rss_bytes": 536870912,
+          "group_rss_bytes": 671088640,
+          "output_bytes": 33554432,
+          "external_bytes": 65536,
+          "log_bytes": 16384,
+          "identity_bytes": 65536,
+          "receipt_bytes": 262144
+        },
+        "commands": [
+          {
+            "name": "probe-csc",
+            "initial_identity": {
+              "pid": 5,
+              "start": 2041129,
+              "ppid": 2,
+              "state": "R",
+              "rss": 0
+            },
+            "exit_code": 0,
+            "survivors": [],
+            "empty_scans": 3,
+            "cleanup_confirmed": true,
+            "cleanup_seconds": 0.09128882799996063,
+            "seconds": 1.471909099000186
+          }
+        ],
+        "preflight_scans": [
+          [],
+          [],
+          []
+        ],
+        "final_scans": [
+          [],
+          [],
+          []
+        ],
+        "capacities": [
+          {
+            "visible_ram_bytes": 8967385088,
+            "visible_disk_bytes": 57726902272,
+            "membership": [
+              "0::/"
+            ],
+            "observable_limits": [],
+            "hard_ancestor_capacity": "unknown"
+          }
+        ],
+        "peak_single_rss_bytes": 166346752,
+        "peak_group_rss_bytes": 201691136,
+        "max_allocated_bytes": 573440,
+        "log_bytes": 0,
+        "cleanup_confirmed": true,
+        "lock_released": true,
+        "lock_closed": true,
+        "hard_ancestor_capacity": "unknown",
+        "enforcement": "sampled watchdog, not hard cgroup cap; no OS settings changed",
+        "native": false,
+        "full_client": false,
+        "pre_identity": {
+          "inputs": 234,
+          "baseline": 412,
+          "tools": 4778
+        },
+        "error": "AssertionError: exact generated future deployment script role",
+        "survivors": [],
+        "empty_scans": 3,
+        "cleanup_seconds": 0.09129767700142111,
+        "post_identity": {
+          "inputs": 234,
+          "baseline": 412,
+          "tools": 4778
+        },
+        "total_seconds": 5.510438298002555
+      },
+      "logs": [
+        "history/original-metadata-v2-probe-csc.log"
+      ]
+    }
+  ],
+  "originals_retained": true,
+  "retrospective_success": false
+}

@@ -1,0 +1,82 @@
+{
+  "scope": "One real GameUi3/16/3 root Window public artificial Input.ParseInputEvent route; selected-field11events, not OS or full Main/auth/Store",
+  "status": "GAMEUI_NATIVE3_16_ACCEPTED",
+  "plan_sha256": "74d1e69a10306e2ffc0aaafa054a27c1fb0dd861dc14188ee9eb76aa86b37211",
+  "limits": {
+    "whole_seconds": 120,
+    "preflight_seconds": 30,
+    "postflight_seconds": 15,
+    "gc_bytes": 268435456,
+    "single_rss_bytes": 1073741824,
+    "group_rss_bytes": 1342177280,
+    "output_bytes": 134217728,
+    "external_bytes": 65536,
+    "log_bytes": 65536,
+    "identity_bytes": 65536,
+    "receipt_bytes": 262144
+  },
+  "commands": [
+    {
+      "name": "native",
+      "initial_identity": {
+        "pid": 5,
+        "start": 3077854,
+        "ppid": 2,
+        "state": "R",
+        "rss": 0
+      },
+      "exit_code": 0,
+      "survivors": [],
+      "empty_scans": 3,
+      "cleanup_confirmed": true,
+      "cleanup_seconds": 0.09128213599979063,
+      "seconds": 3.5756746719998773
+    }
+  ],
+  "preflight_scans": [
+    [],
+    [],
+    []
+  ],
+  "final_scans": [
+    [],
+    [],
+    []
+  ],
+  "capacities": [
+    {
+      "visible_ram_bytes": 8961110016,
+      "visible_disk_bytes": 56387969024,
+      "membership": [
+        "0::/"
+      ],
+      "observable_limits": [],
+      "hard_ancestor_capacity": "unknown"
+    }
+  ],
+  "peak_single_rss_bytes": 513134592,
+  "peak_group_rss_bytes": 616509440,
+  "max_allocated_bytes": 83795968,
+  "log_bytes": 15290,
+  "cleanup_confirmed": true,
+  "lock_released": true,
+  "lock_closed": true,
+  "hard_ancestor_capacity": "unknown",
+  "enforcement": "sampled watchdog, not hard cgroup cap; no OS settings changed",
+  "native": true,
+  "full_client": false,
+  "pre_identity": {
+    "inputs": 1135,
+    "baseline": 412,
+    "tools": 4778
+  },
+  "survivors": [],
+  "empty_scans": 3,
+  "cleanup_seconds": 0.09158098799889558,
+  "post_identity": {
+    "inputs": 1135,
+    "baseline": 412,
+    "tools": 4778
+  },
+  "total_seconds": 10.817672486999072
+}

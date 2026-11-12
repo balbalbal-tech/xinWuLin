@@ -1,0 +1,21 @@
+{
+  "projection": "Actual stage/terminal facts only; machine-specific invocation/environment omitted.",
+  "raw_execution_transcript": {
+    "bytes": 1451,
+    "sha256": "129d9f1262099da96d68eb9d31ae72243062184ad32721965060d2d0889f9f28"
+  },
+  "raw_receipt_sha256": "85ca9395e2fb8e7b08b0e1e4947edea4c1a61379834bb700dd3b21612818b890",
+  "supervisor_terminal_exit_code": 0,
+  "stages": [
+    {
+      "name": "probe-csc",
+      "exit_code": 0,
+      "seconds": 1.6175039670015394,
+      "cleanup_confirmed": true,
+      "empty_scans": 3
+    }
+  ],
+  "total_seconds": 7.145599553998181,
+  "log_bytes": 0,
+  "complete_raw_records_retained": true
+}

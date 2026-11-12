@@ -1,0 +1,13 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+LOADED MOBILE GAMEUI EXACT ASSEMBLIES
+CASE SLOT_HINT mixed
+CHECK SLOT_HINT mixed35_ready41_blocked
+CHECK SLOT_HINT controlled_gas_denials_are_nonaffirmative
+CHECK SLOT_HINT fuhu_existing_MP_detail_kept
+FAIL MOBILE_COMBAT_SLOT_HINT_VIEW System.InvalidOperationException: Sequence contains more than one matching element
+   at System.Linq.ThrowHelper.ThrowMoreThanOneMatchException()
+   at System.Linq.Enumerable.TryGetSingle[TSource](IEnumerable`1 source, Func`2 predicate, Boolean& found)
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)
+   at Jianxia2.Client.QA.MobileCombatSlotHintProbe.ButtonFor(Int32 id) in ${ORIGINAL_RUN_ROOT}/mobile-combat-gameui-external-compile-v2/project/probe/MobileCombatSlotHintProbe.cs:line 22
+   at Jianxia2.Client.QA.MobileCombatSlotHintProbe._Ready() in ${ORIGINAL_RUN_ROOT}/mobile-combat-gameui-external-compile-v2/project/probe/MobileCombatSlotHintProbe.cs:line 88

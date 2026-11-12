@@ -1,0 +1,285 @@
+{
+  "state": "BOUND_TO_ACTUAL_NEW_CLIENT_AND_FIXTURES",
+  "scope": "REAL_GAMEUI_HUD_CONTROLLED_OBSERVATIONS",
+  "client_compile_receipt": {
+    "path": "${HUD_DONOR_BUILD}/RECEIPT.json",
+    "bytes": 8703,
+    "sha256": "e0b69bf9dc55fbc226fb13062ca385a4a359b4737bcaadaff9614a3a371343c8"
+  },
+  "client_pe_sha256": "4869195ce40b05d9b88b2083ea78602cb93dee7a9beb1732055fc34bb6d5f4ea",
+  "client_pdb_sha256": "6abab4651c4f092f7d98385ae0168292752dbfa078ae37ca51a49469fd312e89",
+  "client_mvid": "6deae36a-80ac-4636-ac72-c05b8d2eaa0d",
+  "probe_compile_receipt": {
+    "path": "${PROBE_OUT}/RECEIPT.json",
+    "bytes": 5498,
+    "sha256": "85ca9395e2fb8e7b08b0e1e4947edea4c1a61379834bb700dd3b21612818b890"
+  },
+  "bootstrap_compile_receipt": {
+    "path": "${BOOTSTRAP_OUT}/RECEIPT.json",
+    "bytes": 5427,
+    "sha256": "e23409fa624ee9cfffc33e0fb7ad940fdf173ba77ef5bc9c15fd07c806616bb1"
+  },
+  "loaded_report_absolute": "${NATIVE_OUT}/loaded-identity.json",
+  "business_report_absolute": "${NATIVE_OUT}/business-result.json",
+  "assemblies": [
+    {
+      "name": "MobileCombatHudProbeFixture",
+      "path": "${NATIVE_OUT}/project/.godot/mono/temp/bin/Debug/MobileCombatHudProbeFixture.dll",
+      "bytes": 69632,
+      "sha256": "1d23a913a4be408e808cb3e86747dae9e7700143c984dff69d682b51461282d8",
+      "mvid": "029e9aa4-a08e-4d1c-bfed-0515a74d8ed8",
+      "full_name": "MobileCombatHudProbeFixture, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "evidence": "controlled-deployment-map",
+      "context_type": "GodotPlugins.PluginLoadContext"
+    },
+    {
+      "name": "Jianxia2.Client",
+      "path": "${NATIVE_OUT}/project/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 19802112,
+      "sha256": "4869195ce40b05d9b88b2083ea78602cb93dee7a9beb1732055fc34bb6d5f4ea",
+      "mvid": "6deae36a-80ac-4636-ac72-c05b8d2eaa0d",
+      "full_name": "Jianxia2.Client, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "evidence": "controlled-deployment-map",
+      "context_type": "GodotPlugins.PluginLoadContext"
+    },
+    {
+      "name": "MobileWorldProtocol",
+      "path": "${NATIVE_OUT}/project/.godot/mono/temp/bin/Debug/MobileWorldProtocol.dll",
+      "bytes": 254976,
+      "sha256": "13484b62155c62cf71ea58c3cedccf6936dbaa0ed8e11dd0ccf43abc4dafeda1",
+      "mvid": "c30b51f3-c8d5-4e61-b886-3e1b4ccede98",
+      "full_name": "MobileWorldProtocol, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "evidence": "controlled-deployment-map",
+      "context_type": "GodotPlugins.PluginLoadContext"
+    },
+    {
+      "name": "MobileAttributeProtocol",
+      "path": "${NATIVE_OUT}/project/.godot/mono/temp/bin/Debug/MobileAttributeProtocol.dll",
+      "bytes": 19456,
+      "sha256": "074f6f35ab7cdc73d7944f69ced93c282ada6be444457132451a55e123fd5ec9",
+      "mvid": "7acc2a22-ac10-4d8a-875d-749175f92c02",
+      "full_name": "MobileAttributeProtocol, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "evidence": "controlled-deployment-map",
+      "context_type": "GodotPlugins.PluginLoadContext"
+    },
+    {
+      "name": "Jianxia2.Shared",
+      "path": "${NATIVE_OUT}/project/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll",
+      "bytes": 3646976,
+      "sha256": "a7713130451cbf8f135ec4e3fd2eee980423b86aa37b491ead91e669c3b8ad21",
+      "mvid": "917b1390-9f43-44b2-9a4d-6527b5857ac3",
+      "full_name": "Jianxia2.Shared, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "evidence": "controlled-deployment-map",
+      "context_type": "GodotPlugins.PluginLoadContext"
+    },
+    {
+      "name": "GodotSharp",
+      "path": "${TOOLS}/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Api/Debug/GodotSharp.dll",
+      "bytes": 6193152,
+      "sha256": "4f4b7bbfd71c7c28623121034931af723c3ca67ea599cf963d672f088b18b0ff",
+      "mvid": "18a01ae6-5649-4613-9c17-63d1341be793",
+      "full_name": "GodotSharp, Version=4.6.3.0, Culture=neutral, PublicKeyToken=null",
+      "evidence": "actual-location",
+      "context_type": "Internal.Runtime.InteropServices.IsolatedComponentLoadContext"
+    },
+    {
+      "name": "MobileCombatHudBootstrapFixture",
+      "path": "${NATIVE_OUT}/project/.godot/mono/temp/bin/Debug/MobileCombatHudBootstrapFixture.dll",
+      "bytes": 18944,
+      "sha256": "78037efde79cc16239fd612f4bb880b6ed4f4b0709822faed414bbf38f1092a5",
+      "mvid": "f85e8d70-0f9e-4173-8ef2-261b085c6691",
+      "full_name": "MobileCombatHudBootstrapFixture, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "evidence": "controlled-deployment-map",
+      "context_type": "GodotPlugins.PluginLoadContext"
+    },
+    {
+      "name": "System.Private.CoreLib",
+      "path": "${TOOLS}/dotnet-8.0.428/shared/Microsoft.NETCore.App/8.0.34/System.Private.CoreLib.dll",
+      "bytes": 12775936,
+      "sha256": "b1d9ee654f162d62eb445e8d94584cef4e8c7c276d08f0c44b2fe26f5461598c",
+      "mvid": "b6887050-424e-49d6-93ea-315d650e204d",
+      "full_name": "System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e",
+      "evidence": "actual-location",
+      "context_type": "System.Runtime.Loader.DefaultAssemblyLoadContext"
+    },
+    {
+      "name": "GodotPlugins",
+      "path": "${TOOLS}/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Api/Debug/GodotPlugins.dll",
+      "bytes": 12288,
+      "sha256": "aafc84e9ed7251ff2ec7a1579f714cfc2d4cce59b86718b7542bfa697c34610b",
+      "mvid": "8d262a75-e737-4ea9-8930-5eea8a55fd4a",
+      "full_name": "GodotPlugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "evidence": "actual-location",
+      "context_type": "Internal.Runtime.InteropServices.IsolatedComponentLoadContext"
+    }
+  ],
+  "resource_identity_manifest_sha256": "d10b74cf2905678308fb59a52e647fbff24f195c94da265ae03fabe73aeb7c9a",
+  "expected": {
+    "cases": 3,
+    "checks": [
+      "mixed35_ready41_blocked",
+      "controlled_gas_denials_are_nonaffirmative",
+      "fuhu_existing_MP_detail_kept",
+      "actual_hover_shows_blocked_slot_hint",
+      "blocked_mouse_pair_gives_notice_not_cast",
+      "ready_mouse_pair_uses_existing_cast_event",
+      "same_owner_new_allowed_hint",
+      "present_hides_stale_open_affirmation_immediately",
+      "stationary_hover_refreshes_current_denial",
+      "all_disabled_unknown_cooldown_no_grant",
+      "modal_hides_and_retires_slot_hints",
+      "retired_production_callback_cannot_cast",
+      "retired_real_hint_owner_freed",
+      "replacement_has_only_current_context",
+      "replacement_real_mouse_uses_new_callback",
+      "no_extra_skill_or_unavailable39_permission"
+    ],
+    "mouse_pairs": 3,
+    "viewport": [
+      1440,
+      900
+    ],
+    "main_window_source_path": "Assets/Resources/MainWindow.prefab",
+    "main_window_source_node_count": 1085,
+    "diagnostics": 5,
+    "total_nonbanner_events": 26,
+    "diagnostic_targets": [
+      41,
+      41,
+      35,
+      41,
+      35
+    ],
+    "viewport_type": "Window",
+    "viewport_parent": "SceneTreeRoot_exactProbe_UI_prefab_button_hint_viewport",
+    "root_window_type": "Window",
+    "root_window_size": [
+      1440,
+      900
+    ],
+    "current_mouse_equals_submitted": true,
+    "hint_viewport_identity_matches": true,
+    "identity_final_and_screen_transform": true,
+    "window_input_events": 11,
+    "window_input_motion_events": 5,
+    "window_input_button_events": 6,
+    "window_input_order": [
+      "motion",
+      "motion",
+      "down",
+      "up",
+      "motion",
+      "down",
+      "up",
+      "motion",
+      "motion",
+      "down",
+      "up"
+    ],
+    "window_input_selected_fields": [
+      "Button",
+      "GlobalX",
+      "GlobalY",
+      "Kind",
+      "Pressed",
+      "WindowId",
+      "X",
+      "Y"
+    ],
+    "diagnostic_route_counts": [
+      1,
+      2,
+      5,
+      8,
+      9
+    ],
+    "window_input_object_identity_compared": false,
+    "all_InputEvent_fields_compared": false,
+    "input_api": "Input.ParseInputEvent",
+    "direct_PushInput_mirror": false
+  },
+  "exclusions": [
+    "No BusinessMain/auth/transport/server/Host/Store",
+    "No OS mouse / GPU proof",
+    "Controlled allowed/learned/cooldown/MP input, not authoritative canCast validation",
+    "Separate fixture assemblies, no copied/modified Client production code",
+    "Same-version reference C++ tag35e80b3a does not establish exact binary banner7d41c59c4 source identity",
+    "Headless root Window artificial engine input only, not OS mouse or full production root setup; prior four root failures and a5 warning remain failed",
+    "WindowInput compares only listed scalar kind/coordinate/window/button/pressed fields, not object memory identity or every InputEvent field",
+    "Controlled GameUi Ready-skip and root MouseFilter difference remain; no authentication/permission grant",
+    "a6 failed compile retained; a6b compile succeeded independently; new native not yet executed"
+  ],
+  "probe_original_window_status": "FAILED_AFTER_SUCCESSFUL_PROBE_CSC",
+  "probe_readonly_correction": {
+    "path": "${ORIGINAL_RUN_ROOT}/mobile-combat-gameui-external-compile-v2-readonly-diagnosis-a1/READONLY-PROBE-IDENTITY.json",
+    "bytes": 8736,
+    "sha256": "ed9e5402b10d8f72c3009099ac0aaade3db9f9c565297c864565647821552bfd"
+  },
+  "original_probe_compile_receipt": {
+    "path": "${ORIGINAL_RUN_ROOT}/mobile-combat-gameui-external-compile-once-v2-output/RECEIPT.json",
+    "bytes": 5466,
+    "sha256": "fdae989f079103d7a85e3f2e39ba9acdbc844c714c1009be1488ca2cb9d3d36d"
+  },
+  "selector_compile_acceptance": {
+    "path": "${PROBE_OUT}/acceptance.json",
+    "bytes": 23410,
+    "sha256": "989df79f835c8a7d48e6b6197afeb8e1d4cf506d3ced0b376085ee37fad78cdd"
+  },
+  "selector_independent_cleanup": {
+    "path": "${PROBE_EXTERNAL}/INDEPENDENT-CLEANUP.json",
+    "bytes": 668,
+    "sha256": "27499736b1a7c19265fab895a94b57a1292ebb0c82a527bbbb49cd9b5b474f1d"
+  },
+  "selector_source_manifest": {
+    "path": "${PROBE_PLAN}/SOURCE-MANIFEST.json",
+    "bytes": 2801,
+    "sha256": "7c1bbf8c58ca3a01f00c48980cd6c7223812af39621735f8a51da27f5e7fdc2c"
+  },
+  "six_slot_resource_audit": {
+    "path": "${ORIGINAL_RUN_ROOT}/mobile-combat-gameui-probe-selector-compile-a3/SIX-SLOT-RESOURCE-AUDIT.json",
+    "bytes": 18887,
+    "sha256": "6afec3ee2ce6996c350406ed10eb94037931660da673e341cef230640aeeb3e3"
+  },
+  "prior_native_failures": [
+    {
+      "path": "${ORIGINAL_RUN_ROOT}/mobile-combat-gameui-native3-once-a1-output/RECEIPT.json",
+      "bytes": 6346,
+      "sha256": "82963fba48535287a22318643f898de2e017e36fac071c8ae8e377bdf462941c"
+    },
+    {
+      "path": "${ORIGINAL_RUN_ROOT}/mobile-combat-gameui-native3-once-a2-final-output/RECEIPT.json",
+      "bytes": 6448,
+      "sha256": "72cca372c460a160215aea3676264a35d22e3a525b641ed7457a3838cbb563bf"
+    },
+    {
+      "path": "${ORIGINAL_RUN_ROOT}/mobile-combat-gameui-native3-once-a3-output/RECEIPT.json",
+      "bytes": 6343,
+      "sha256": "ea5a60c5b18015da40f7274cb5df296d6667146b879116927d6c04da4e75b13b"
+    },
+    {
+      "path": "${ORIGINAL_RUN_ROOT}/mobile-combat-gameui-native3-once-a4-output/RECEIPT.json",
+      "bytes": 6346,
+      "sha256": "7e284a0fbd2ead2e42750f181a23c3f52cc5562885a049abfd1b58fabccc4b76"
+    },
+    {
+      "path": "${ORIGINAL_RUN_ROOT}/mobile-combat-gameui-native3-once-a5-output/RECEIPT.json",
+      "bytes": 6383,
+      "sha256": "fbf498ba09a30786d8f02d6b1bab1bfc8e76682c9402ee9e8388673dfd43a3c5"
+    }
+  ],
+  "diagnostic_event_schema_sha256": "a4f7aea5420df61965daf1749e002e19ea10ccb269ee6a1d2f806fb4a6c13c0c",
+  "diagnostic_parser_sha256": "b745bab1c8547d65fb43dd40f287766c9979932e2e2b00d8514ee39d56c9d86d",
+  "fixture_input_scope": "HEADLESS_ROOT_WINDOW_PUBLIC_PARSE_INPUT_NOT_OS",
+  "business_result_scope": "REAL_HUD_WITH_CONTROLLED_OBSERVATIONS_HEADLESS_ROOT_PUBLIC_INPUT",
+  "probe_independent_result": {
+    "path": "${PROBE_EXTERNAL}/INDEPENDENT-RESULT.json",
+    "bytes": 14172,
+    "sha256": "17cc2ee7331d59e537f4d5532125235853aaf942acadfdeb5de33e8749bf1e09"
+  },
+  "input_route_parser_sha256": "5d7a10d8b32d0ddf23ad2c5e801aac94448f9c8bee9757e709469d6da17120a7",
+  "prior_a6_compile_failure": {
+    "path": "${ORIGINAL_RUN_ROOT}/mobile-combat-gameui-probe-public-input-once-a6-output/RECEIPT.json",
+    "bytes": 5514,
+    "sha256": "1fdb95749c4869f80ff98af220d408894e5ac4f79bcb9ede615107b0f0686174"
+  }
+}

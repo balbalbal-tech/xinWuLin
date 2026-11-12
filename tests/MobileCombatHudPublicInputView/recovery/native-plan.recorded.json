@@ -1,0 +1,486 @@
+{
+  "scope": "One real GameUi3/16/3 root Window public artificial Input.ParseInputEvent route; selected-field11events, not OS or full Main/auth/Store",
+  "root": "${ORIGINAL_RUN_ROOT}",
+  "guard_root": "${NATIVE_PLAN}",
+  "candidate": "${PROBE_PLAN}",
+  "output": "${NATIVE_OUT}",
+  "external": "${NATIVE_EXTERNAL}",
+  "python": "${PYTHON}",
+  "lock": "${ORIGINAL_RUN_ROOT}/coordination/runtime-singleton.lock",
+  "lock_device_inode": [
+    27,
+    2359394
+  ],
+  "limits": {
+    "whole_seconds": 120,
+    "preflight_seconds": 30,
+    "postflight_seconds": 15,
+    "gc_bytes": 268435456,
+    "single_rss_bytes": 1073741824,
+    "group_rss_bytes": 1342177280,
+    "output_bytes": 134217728,
+    "external_bytes": 65536,
+    "log_bytes": 65536,
+    "identity_bytes": 65536,
+    "receipt_bytes": 262144
+  },
+  "commands": [
+    {
+      "name": "native",
+      "seconds": 60,
+      "argv": [
+        "${TOOLS}/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+        "--headless",
+        "--rendering-method",
+        "dummy",
+        "--rendering-driver",
+        "dummy",
+        "--path",
+        "${NATIVE_OUT}/project",
+        "--log-file",
+        "${NATIVE_OUT}/godot.log",
+        "res://MobileCombatHudIdentityBootstrap.tscn",
+        "--",
+        "--loaded-contract",
+        "${NATIVE_PLAN}/loaded-contract.json",
+        "--loaded-contract-sha256",
+        "0e83272a6da49329c31b2963ac7e2b57b7ba474c2297bfd6bdfb80a64c1d92e0"
+      ]
+    }
+  ],
+  "environment": {
+    "PATH": "${TOOLS}/dotnet-8.0.428:/usr/bin:/bin",
+    "DOTNET_ROOT": "${TOOLS}/dotnet-8.0.428",
+    "DOTNET_MULTILEVEL_LOOKUP": "0",
+    "DOTNET_NOLOGO": "1",
+    "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1",
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+    "DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE": "1",
+    "DOTNET_CLI_UI_LANGUAGE": "en-US",
+    "DOTNET_EnableDiagnostics": "0",
+    "COMPlus_EnableDiagnostics": "0",
+    "DOTNET_GCHeapHardLimit": "0x10000000",
+    "COMPlus_GCHeapHardLimit": "10000000",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "TZ": "UTC",
+    "HOME": "${NATIVE_OUT}/home",
+    "DOTNET_CLI_HOME": "${NATIVE_OUT}/dotnet-home",
+    "TMPDIR": "${NATIVE_OUT}/tmp",
+    "TMP": "${NATIVE_OUT}/tmp",
+    "TEMP": "${NATIVE_OUT}/tmp",
+    "XDG_RUNTIME_DIR": "${NATIVE_OUT}/xdg-runtime",
+    "XDG_DATA_HOME": "${NATIVE_OUT}/xdg-data",
+    "XDG_CACHE_HOME": "${NATIVE_OUT}/xdg-cache",
+    "XDG_CONFIG_HOME": "${NATIVE_OUT}/xdg-config",
+    "NUGET_PACKAGES": "${NATIVE_OUT}/packages",
+    "NUGET_HTTP_CACHE_PATH": "${NATIVE_OUT}/nuget-http",
+    "DOTNET_PROCESSOR_COUNT": "1",
+    "MOBILE_HUD_LOADED_REPORT": "${NATIVE_OUT}/loaded-identity.json",
+    "MOBILE_SLOT_HINT_REPORT": "${NATIVE_OUT}/business-result.json",
+    "GODOT_SILENCE_ROOT_WARNING": "1",
+    "DOTNET_ROLL_FORWARD": "LatestPatch"
+  },
+  "private_directories": [
+    "dotnet-home",
+    "home",
+    "nuget-http",
+    "packages",
+    "tmp",
+    "xdg-cache",
+    "xdg-config",
+    "xdg-data",
+    "xdg-runtime"
+  ],
+  "inputs": {
+    "path": "${NATIVE_PLAN}/INPUTS.json",
+    "bytes": 347697,
+    "sha256": "ed63fa33579630443e897e995eb48e98bdfb242bcd912e5e0e9837274d07303c"
+  },
+  "source_freeze": {
+    "path": "${PROBE_PLAN}/SOURCE-MANIFEST.json",
+    "bytes": 2801,
+    "sha256": "7c1bbf8c58ca3a01f00c48980cd6c7223812af39621735f8a51da27f5e7fdc2c"
+  },
+  "exclusions": [
+    "No BusinessMain/auth/transport/server/Host/Store",
+    "No OS mouse / GPU proof",
+    "Controlled allowed/learned/cooldown/MP input, not authoritative canCast validation",
+    "Separate fixture assemblies, no copied/modified Client production code",
+    "Same-version reference C++ tag35e80b3a does not establish exact binary banner7d41c59c4 source identity",
+    "Headless root Window artificial engine input only, not OS mouse or full production root setup; prior four root failures and a5 warning remain failed",
+    "WindowInput compares only listed scalar kind/coordinate/window/button/pressed fields, not object memory identity or every InputEvent field",
+    "Controlled GameUi Ready-skip and root MouseFilter difference remain; no authentication/permission grant",
+    "a6 failed compile retained; a6b compile succeeded independently; new native not yet executed"
+  ],
+  "compile_plan": {
+    "path": "${PROBE_PLAN}/PLAN.json",
+    "bytes": 9195,
+    "sha256": "7152cfc731c1409ac3d3ea943f1843a0ed4969eb1a95b28b5201ccc90381e7fb"
+  },
+  "compile_verifier": {
+    "path": "${PROBE_PLAN}/verify_components.py",
+    "bytes": 11245,
+    "sha256": "a2ed2e2e056ba3c23c58293b867f7f084c952bb5f9e8df7eead7e6126338272d"
+  },
+  "raw_assemblies": {
+    "path": "${NATIVE_PLAN}/RAW-ASSEMBLIES.json",
+    "bytes": 6097,
+    "sha256": "12db2ee883297ee3bbf43ec43e4d5e499773482d1139a5e0a299b72c96219442"
+  },
+  "contract": {
+    "path": "${NATIVE_PLAN}/loaded-contract.json",
+    "bytes": 14747,
+    "sha256": "0e83272a6da49329c31b2963ac7e2b57b7ba474c2297bfd6bdfb80a64c1d92e0"
+  },
+  "deployment": [
+    {
+      "source": {
+        "path": "${PROBE_OUT}/bin/MobileCombatHudProbeFixture.dll",
+        "bytes": 69632,
+        "sha256": "1d23a913a4be408e808cb3e86747dae9e7700143c984dff69d682b51461282d8"
+      },
+      "relative": "project/.godot/mono/temp/bin/Debug/MobileCombatHudProbeFixture.dll"
+    },
+    {
+      "source": {
+        "path": "${PROBE_OUT}/bin/MobileCombatHudProbeFixture.pdb",
+        "bytes": 24528,
+        "sha256": "451759fbbaedd54ae0a577392d777359ecc39d7e1deaea61d189e3230c97b1d5"
+      },
+      "relative": "project/.godot/mono/temp/bin/Debug/MobileCombatHudProbeFixture.pdb"
+    },
+    {
+      "source": {
+        "path": "${HUD_DONOR_BUILD}/project/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+        "bytes": 19802112,
+        "sha256": "4869195ce40b05d9b88b2083ea78602cb93dee7a9beb1732055fc34bb6d5f4ea"
+      },
+      "relative": "project/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll"
+    },
+    {
+      "source": {
+        "path": "${HUD_DONOR_BUILD}/project/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.pdb",
+        "bytes": 5582152,
+        "sha256": "6abab4651c4f092f7d98385ae0168292752dbfa078ae37ca51a49469fd312e89"
+      },
+      "relative": "project/.godot/mono/temp/bin/Debug/Jianxia2.Client.pdb"
+    },
+    {
+      "source": {
+        "path": "${HUD_DONOR_BUILD}/project/shared/MobileWorldProtocol/bin/Debug/net8.0/MobileWorldProtocol.dll",
+        "bytes": 254976,
+        "sha256": "13484b62155c62cf71ea58c3cedccf6936dbaa0ed8e11dd0ccf43abc4dafeda1"
+      },
+      "relative": "project/.godot/mono/temp/bin/Debug/MobileWorldProtocol.dll"
+    },
+    {
+      "source": {
+        "path": "${HUD_DONOR_BUILD}/project/shared/MobileWorldProtocol/bin/Debug/net8.0/MobileWorldProtocol.pdb",
+        "bytes": 83412,
+        "sha256": "55cfde2ffe0bc3c17d4b7b990f794d39c25b83e2168181c9ef4d29a5c44bfa27"
+      },
+      "relative": "project/.godot/mono/temp/bin/Debug/MobileWorldProtocol.pdb"
+    },
+    {
+      "source": {
+        "path": "${HUD_DONOR_BUILD}/project/shared/MobileAttributeProtocol/bin/Debug/net8.0/MobileAttributeProtocol.dll",
+        "bytes": 19456,
+        "sha256": "074f6f35ab7cdc73d7944f69ced93c282ada6be444457132451a55e123fd5ec9"
+      },
+      "relative": "project/.godot/mono/temp/bin/Debug/MobileAttributeProtocol.dll"
+    },
+    {
+      "source": {
+        "path": "${HUD_DONOR_BUILD}/project/shared/MobileAttributeProtocol/bin/Debug/net8.0/MobileAttributeProtocol.pdb",
+        "bytes": 13592,
+        "sha256": "12e8702c2e8d54c44ff411d21d61802d62b0593bacd5d16465b34839dbda819e"
+      },
+      "relative": "project/.godot/mono/temp/bin/Debug/MobileAttributeProtocol.pdb"
+    },
+    {
+      "source": {
+        "path": "${HUD_DONOR_BUILD}/project/shared/bin/Debug/net8.0/Jianxia2.Shared.dll",
+        "bytes": 3646976,
+        "sha256": "a7713130451cbf8f135ec4e3fd2eee980423b86aa37b491ead91e669c3b8ad21"
+      },
+      "relative": "project/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll"
+    },
+    {
+      "source": {
+        "path": "${HUD_DONOR_BUILD}/project/shared/bin/Debug/net8.0/Jianxia2.Shared.pdb",
+        "bytes": 662736,
+        "sha256": "bc163c099169062376e03d66775c232d84d5858fbcb3c0bc86a6b06ba1abf78c"
+      },
+      "relative": "project/.godot/mono/temp/bin/Debug/Jianxia2.Shared.pdb"
+    },
+    {
+      "source": {
+        "path": "${BOOTSTRAP_OUT}/bin/MobileCombatHudBootstrapFixture.dll",
+        "bytes": 18944,
+        "sha256": "78037efde79cc16239fd612f4bb880b6ed4f4b0709822faed414bbf38f1092a5"
+      },
+      "relative": "project/.godot/mono/temp/bin/Debug/MobileCombatHudBootstrapFixture.dll"
+    },
+    {
+      "source": {
+        "path": "${BOOTSTRAP_OUT}/bin/MobileCombatHudBootstrapFixture.pdb",
+        "bytes": 16136,
+        "sha256": "49f3244f0cde4d7fbd0bd9351d641cbc29f22e746d23e4a8f6426c78ba129a58"
+      },
+      "relative": "project/.godot/mono/temp/bin/Debug/MobileCombatHudBootstrapFixture.pdb"
+    },
+    {
+      "source": {
+        "path": "${TOOLS}/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Api/Debug/GodotSharp.dll",
+        "bytes": 6193152,
+        "sha256": "4f4b7bbfd71c7c28623121034931af723c3ca67ea599cf963d672f088b18b0ff"
+      },
+      "relative": "project/.godot/mono/temp/bin/Debug/GodotSharp.dll"
+    },
+    {
+      "source": {
+        "path": "${TOOLS}/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Api/Debug/GodotSharpEditor.dll",
+        "bytes": 308224,
+        "sha256": "b933fbe996215f8f0eb87ffa2f6840d9070df5091490d1566418fdd5de4ae43c"
+      },
+      "relative": "project/.godot/mono/temp/bin/Debug/GodotSharpEditor.dll"
+    },
+    {
+      "source": {
+        "path": "${NATIVE_PLAN}/deployment-inputs/project.godot",
+        "bytes": 459,
+        "sha256": "8c233697fd47f8a5a79578132a6d06fd4f064c80746b0281dcb27d02aa9615f1"
+      },
+      "relative": "project/project.godot"
+    },
+    {
+      "source": {
+        "path": "${NATIVE_PLAN}/deployment-inputs/MobileCombatHudIdentityBootstrap.tscn",
+        "bytes": 213,
+        "sha256": "2db9316bb5103b50938f6705251ad05057dd0f3b417ec3198b89314346b02012"
+      },
+      "relative": "project/MobileCombatHudIdentityBootstrap.tscn"
+    },
+    {
+      "source": {
+        "path": "${PROBE_PLAN}/project/probe/MobileCombatSlotHintProbe.cs",
+        "bytes": 24179,
+        "sha256": "8f64e6cc45cccc82a9b8d70ce0fbc7952fdfc8573e40907a28b763c7dab67b99"
+      },
+      "relative": "project/probe/MobileCombatSlotHintProbe.cs"
+    },
+    {
+      "source": {
+        "path": "${PROBE_PLAN}/project/probe/GlobalUsings.cs",
+        "bytes": 149,
+        "sha256": "1f403405e7c2ca5e425bb95c45d2b73668168f13e407c9fc53e567bf14baf313"
+      },
+      "relative": "project/probe/GlobalUsings.cs"
+    },
+    {
+      "source": {
+        "path": "${ORIGINAL_RUN_ROOT}/mobile-combat-gameui-external-test-layer-20261112-a1/bootstrap/MobileCombatHudIdentityBootstrap.cs",
+        "bytes": 5097,
+        "sha256": "753551fd4ec29b811eb0b501bb769b03f783191b173a721b101dcff9f75913b8"
+      },
+      "relative": "project/bootstrap/MobileCombatHudIdentityBootstrap.cs"
+    },
+    {
+      "source": {
+        "path": "${WORKSPACE}/monster-selection/checkout/client/assets/fonts/simhei.ttf",
+        "bytes": 9753388,
+        "sha256": "aa4560dd8fe5645745fed3ffa301c3ca4d6c03cbd738145b613303961ba733b8"
+      },
+      "relative": "project/assets/fonts/simhei.ttf"
+    },
+    {
+      "source": {
+        "path": "${WORKSPACE}/monster-selection/checkout/client/assets/ui/source/LegacyMainWindow.json",
+        "bytes": 2458056,
+        "sha256": "84260ca91b007bc887bc74826312a805f388d5913a2a359b8ddcb25371bf4fc2"
+      },
+      "relative": "project/assets/ui/source/LegacyMainWindow.json"
+    },
+    {
+      "source": {
+        "path": "${WORKSPACE}/monster-selection/checkout/client/assets/ui/source/LegacyPromptBubblingBox.json",
+        "bytes": 12674,
+        "sha256": "4d2c6be7117aa433c65271b1c1c43a01e05979a7bd375bb6e1987a9ea50ef110"
+      },
+      "relative": "project/assets/ui/source/LegacyPromptBubblingBox.json"
+    },
+    {
+      "source": {
+        "path": "${WORKSPACE}/monster-selection/checkout/client/assets/ui/source/UI_BG_1_389440ff29.png",
+        "bytes": 209472,
+        "sha256": "389440ff29add23342494cb3dddca0d53343b608327def6a1c40bb89e4707d89"
+      },
+      "relative": "project/assets/ui/source/UI_BG_1_389440ff29.png"
+    },
+    {
+      "source": {
+        "path": "${WORKSPACE}/monster-selection/checkout/client/assets/ui/source/UI_BG_2_75b384c0e0.png",
+        "bytes": 1605098,
+        "sha256": "75b384c0e03de4768326c1387ee1d6d6792f3be92d677dbaaf5af9ee43c3855e"
+      },
+      "relative": "project/assets/ui/source/UI_BG_2_75b384c0e0.png"
+    },
+    {
+      "source": {
+        "path": "${WORKSPACE}/monster-selection/checkout/client/assets/ui/source/UI_BG_5_18edb99587.png",
+        "bytes": 2331191,
+        "sha256": "18edb99587929c89019428409606e5e447f51daa7f9cad90d3360016ebfc8673"
+      },
+      "relative": "project/assets/ui/source/UI_BG_5_18edb99587.png"
+    },
+    {
+      "source": {
+        "path": "${WORKSPACE}/monster-selection/checkout/client/assets/ui/source/UI_BG_9edae7ec1a.png",
+        "bytes": 2741649,
+        "sha256": "9edae7ec1a956039676080ebdb6fc1c44f60b7df4c1ec7500682267c270751ec"
+      },
+      "relative": "project/assets/ui/source/UI_BG_9edae7ec1a.png"
+    },
+    {
+      "source": {
+        "path": "${WORKSPACE}/monster-selection/checkout/client/assets/ui/source/UI_Button_f88be553bf.png",
+        "bytes": 427602,
+        "sha256": "f88be553bf1d7ea72a38559e8f26c27bba15bc17a3c28da92e579f8c9d25cc5e"
+      },
+      "relative": "project/assets/ui/source/UI_Button_f88be553bf.png"
+    },
+    {
+      "source": {
+        "path": "${WORKSPACE}/monster-selection/checkout/client/assets/ui/source/UI_CardBook_5177e895ee.png",
+        "bytes": 960688,
+        "sha256": "5177e895ee9134f6d4597e9678404c0bf3d0e7e4ab5fd0143ada4c04a2d0aa08"
+      },
+      "relative": "project/assets/ui/source/UI_CardBook_5177e895ee.png"
+    },
+    {
+      "source": {
+        "path": "${WORKSPACE}/monster-selection/checkout/client/assets/ui/source/UI_Common_ad1d1c5a29.png",
+        "bytes": 140580,
+        "sha256": "ad1d1c5a295a4ca98dc79ea9110f48e15374949edb34cdd8c5d113da79a5cbb4"
+      },
+      "relative": "project/assets/ui/source/UI_Common_ad1d1c5a29.png"
+    },
+    {
+      "source": {
+        "path": "${WORKSPACE}/monster-selection/checkout/client/assets/ui/source/UI_Icon_0329f7e3ca.png",
+        "bytes": 2308429,
+        "sha256": "0329f7e3ca3e45a7586e6105ede2308e1d1627cad6df9e97ae6bad7db72c26aa"
+      },
+      "relative": "project/assets/ui/source/UI_Icon_0329f7e3ca.png"
+    },
+    {
+      "source": {
+        "path": "${WORKSPACE}/monster-selection/checkout/client/assets/ui/source/UI_Item_d6c2b728b1.png",
+        "bytes": 4680734,
+        "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3"
+      },
+      "relative": "project/assets/ui/source/UI_Item_d6c2b728b1.png"
+    },
+    {
+      "source": {
+        "path": "${WORKSPACE}/monster-selection/checkout/client/assets/ui/source/UI_Login_73fd9578ab.png",
+        "bytes": 778233,
+        "sha256": "73fd9578ab97707c3baefbdf78b7205131729707ed2ad98b620af99989906030"
+      },
+      "relative": "project/assets/ui/source/UI_Login_73fd9578ab.png"
+    },
+    {
+      "source": {
+        "path": "${WORKSPACE}/monster-selection/checkout/client/assets/ui/source/UI_PKMode_0c4358206c.png",
+        "bytes": 50891,
+        "sha256": "0c4358206c15d8a8b76281378b69959d5a723149ffdbf82a9e8ade2f240531fc"
+      },
+      "relative": "project/assets/ui/source/UI_PKMode_0c4358206c.png"
+    },
+    {
+      "source": {
+        "path": "${WORKSPACE}/monster-selection/checkout/client/assets/ui/source/UI_Skill_2d6a19a9b3.png",
+        "bytes": 4137764,
+        "sha256": "2d6a19a9b3f1b89d90ab7de5e0afc18fb0ade7580db0b0b13d5dea9ad0eae947"
+      },
+      "relative": "project/assets/ui/source/UI_Skill_2d6a19a9b3.png"
+    },
+    {
+      "source": {
+        "path": "${WORKSPACE}/monster-selection/checkout/client/assets/ui/source/UTM CAFETA_79_04d2424978.ttf",
+        "bytes": 166836,
+        "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8"
+      },
+      "relative": "project/assets/ui/source/UTM CAFETA_79_04d2424978.ttf"
+    },
+    {
+      "source": {
+        "path": "${WORKSPACE}/monster-selection/checkout/client/assets/ui/source/UTM CAFETA_98_04d2424978.ttf",
+        "bytes": 166836,
+        "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8"
+      },
+      "relative": "project/assets/ui/source/UTM CAFETA_98_04d2424978.ttf"
+    },
+    {
+      "source": {
+        "path": "${WORKSPACE}/monster-selection/checkout/client/assets/ui/source/runtime-skill-ui.json",
+        "bytes": 2251927,
+        "sha256": "e486762fff513d7fc0bb34ff35b725c63c27b4b2d383719a2ccb84dfb5022a3f"
+      },
+      "relative": "project/assets/ui/source/runtime-skill-ui.json"
+    },
+    {
+      "source": {
+        "path": "${ORIGINAL_RUN_ROOT}/mobile-combat-hud-resource-recovery-20261112-a1/client/assets/ui/source/xuangaodiban_ed3aeea099.png",
+        "bytes": 7136,
+        "sha256": "ed3aeea099e1ae4d70fdaca57a8569146889974f43c261db69ce3b02009400d7"
+      },
+      "relative": "project/assets/ui/source/xuangaodiban_ed3aeea099.png"
+    },
+    {
+      "source": {
+        "path": "${NATIVE_PLAN}/deployment-inputs/MobileCombatHudBootstrapFixture.deps.json",
+        "bytes": 4301,
+        "sha256": "e33e76e78641a0aaff2087ff22127989d55d284e651584b547b3f5c1d3fc44b0"
+      },
+      "relative": "project/.godot/mono/temp/bin/Debug/MobileCombatHudBootstrapFixture.deps.json"
+    },
+    {
+      "source": {
+        "path": "${NATIVE_PLAN}/deployment-inputs/MobileCombatHudBootstrapFixture.runtimeconfig.json",
+        "bytes": 175,
+        "sha256": "f03ddeb1a5e6eee8c66624db773c85ca698887ff2d18a138b8d1850f06150a07"
+      },
+      "relative": "project/.godot/mono/temp/bin/Debug/MobileCombatHudBootstrapFixture.runtimeconfig.json"
+    },
+    {
+      "source": {
+        "path": "${ORIGINAL_RUN_ROOT}/source/client/assets/ui/source/simhei_aa4560dd8f.ttf",
+        "bytes": 9753388,
+        "sha256": "aa4560dd8fe5645745fed3ffa301c3ca4d6c03cbd738145b613303961ba733b8"
+      },
+      "relative": "project/assets/ui/source/simhei_aa4560dd8f.ttf"
+    }
+  ],
+  "resource_manifest": {
+    "path": "${NATIVE_PLAN}/RESOURCE-IDENTITIES.json",
+    "bytes": 13168,
+    "sha256": "d10b74cf2905678308fb59a52e647fbff24f195c94da265ae03fabe73aeb7c9a"
+  },
+  "diagnostic_parser": {
+    "path": "${NATIVE_PLAN}/diagnostic_events.py",
+    "bytes": 7635,
+    "sha256": "b745bab1c8547d65fb43dd40f287766c9979932e2e2b00d8514ee39d56c9d86d"
+  },
+  "diagnostic_schema": {
+    "path": "${NATIVE_PLAN}/DIAGNOSTIC-EVENT-SCHEMA.json",
+    "bytes": 5111,
+    "sha256": "a4f7aea5420df61965daf1749e002e19ea10ccb269ee6a1d2f806fb4a6c13c0c"
+  },
+  "input_route_parser": {
+    "path": "${NATIVE_PLAN}/input_route.py",
+    "bytes": 2756,
+    "sha256": "5d7a10d8b32d0ddf23ad2c5e801aac94448f9c8bee9757e709469d6da17120a7"
+  }
+}

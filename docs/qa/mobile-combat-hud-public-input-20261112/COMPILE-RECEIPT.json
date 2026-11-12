@@ -1,0 +1,82 @@
+{
+  "scope": "Compile-only a6b root public-input Probe; sole C# change RoutedMouse.WindowId Int32 to Int64; unchanged rules/route; no runtime",
+  "status": "EXTERNAL_COMPILE_METADATA_ACCEPTED",
+  "plan_sha256": "7152cfc731c1409ac3d3ea943f1843a0ed4969eb1a95b28b5201ccc90381e7fb",
+  "limits": {
+    "whole_seconds": 60,
+    "preflight_seconds": 15,
+    "postflight_seconds": 15,
+    "gc_bytes": 268435456,
+    "single_rss_bytes": 536870912,
+    "group_rss_bytes": 671088640,
+    "output_bytes": 33554432,
+    "external_bytes": 65536,
+    "log_bytes": 16384,
+    "identity_bytes": 65536,
+    "receipt_bytes": 262144
+  },
+  "commands": [
+    {
+      "name": "probe-csc",
+      "initial_identity": {
+        "pid": 5,
+        "start": 2984815,
+        "ppid": 2,
+        "state": "R",
+        "rss": 0
+      },
+      "exit_code": 0,
+      "survivors": [],
+      "empty_scans": 3,
+      "cleanup_confirmed": true,
+      "cleanup_seconds": 0.09123856700171018,
+      "seconds": 1.6175039670015394
+    }
+  ],
+  "preflight_scans": [
+    [],
+    [],
+    []
+  ],
+  "final_scans": [
+    [],
+    [],
+    []
+  ],
+  "capacities": [
+    {
+      "visible_ram_bytes": 8967667712,
+      "visible_disk_bytes": 56417153024,
+      "membership": [
+        "0::/"
+      ],
+      "observable_limits": [],
+      "hard_ancestor_capacity": "unknown"
+    }
+  ],
+  "peak_single_rss_bytes": 170070016,
+  "peak_group_rss_bytes": 206819328,
+  "max_allocated_bytes": 880640,
+  "log_bytes": 0,
+  "cleanup_confirmed": true,
+  "lock_released": true,
+  "lock_closed": true,
+  "hard_ancestor_capacity": "unknown",
+  "enforcement": "sampled watchdog, not hard cgroup cap; no OS settings changed",
+  "native": false,
+  "full_client": false,
+  "pre_identity": {
+    "inputs": 1085,
+    "baseline": 412,
+    "tools": 4778
+  },
+  "survivors": [],
+  "empty_scans": 3,
+  "cleanup_seconds": 0.09138342100050068,
+  "post_identity": {
+    "inputs": 1085,
+    "baseline": 412,
+    "tools": 4778
+  },
+  "total_seconds": 7.145599553998181
+}

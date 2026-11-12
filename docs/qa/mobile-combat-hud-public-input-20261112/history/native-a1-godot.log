@@ -1,0 +1,7 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+LOADED MOBILE GAMEUI EXACT ASSEMBLIES
+FAIL MOBILE_COMBAT_SLOT_HINT_VIEW System.IO.InvalidDataException: Missing font file: res://assets/ui/source/simhei_aa4560dd8f.ttf
+   at Jianxia2.Client.QA.MobileCombatSlotHintProbe.InvokeActual(MethodInfo method, GameUi target, Object[] values) in ${ORIGINAL_RUN_ROOT}/mobile-combat-gameui-external-compile-v2/project/probe/MobileCombatSlotHintProbe.cs:line 37
+   at Jianxia2.Client.QA.MobileCombatSlotHintProbe.Observe(Object owner, IReadOnlySet`1 allowed, String status, Nullable`1 mp, Nullable`1 cooldown) in ${ORIGINAL_RUN_ROOT}/mobile-combat-gameui-external-compile-v2/project/probe/MobileCombatSlotHintProbe.cs:line 40
+   at Jianxia2.Client.QA.MobileCombatSlotHintProbe._Ready() in ${ORIGINAL_RUN_ROOT}/mobile-combat-gameui-external-compile-v2/project/probe/MobileCombatSlotHintProbe.cs:line 80

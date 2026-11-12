@@ -1,0 +1,33 @@
+{
+  "status": "INDEPENDENT_ACTUAL_LIVE_CLEANUP_CONFIRMED",
+  "scans": [
+    {
+      "monotonic": 30804.207892534,
+      "rows": []
+    },
+    {
+      "monotonic": 30804.258306353,
+      "rows": []
+    },
+    {
+      "monotonic": 30804.308749034,
+      "rows": []
+    }
+  ],
+  "initial_identity_checks": [
+    {
+      "pid": 5,
+      "initial_start": 3077854,
+      "current_start": 3080417,
+      "initial_identity_absent": true
+    }
+  ],
+  "initial_pid_start_absent": true,
+  "flock_reacquired": true,
+  "flock_released": true,
+  "lock_device_inode": [
+    27,
+    2359394
+  ],
+  "receipt_sha256": "3fdb4b327dcde1ea94d7195266e4fc7290c965218909bc710b6c5b623941f76f"
+}

@@ -1,0 +1,254 @@
+{
+  "scope": "REAL_HUD_WITH_CONTROLLED_OBSERVATIONS_HEADLESS_ROOT_PUBLIC_INPUT",
+  "cases": 3,
+  "checks": [
+    "mixed35_ready41_blocked",
+    "controlled_gas_denials_are_nonaffirmative",
+    "fuhu_existing_MP_detail_kept",
+    "actual_hover_shows_blocked_slot_hint",
+    "blocked_mouse_pair_gives_notice_not_cast",
+    "ready_mouse_pair_uses_existing_cast_event",
+    "same_owner_new_allowed_hint",
+    "present_hides_stale_open_affirmation_immediately",
+    "stationary_hover_refreshes_current_denial",
+    "all_disabled_unknown_cooldown_no_grant",
+    "modal_hides_and_retires_slot_hints",
+    "retired_production_callback_cannot_cast",
+    "retired_real_hint_owner_freed",
+    "replacement_has_only_current_context",
+    "replacement_real_mouse_uses_new_callback",
+    "no_extra_skill_or_unavailable39_permission"
+  ],
+  "mousePairs": 3,
+  "mainExecuted": false,
+  "serverAdmission": false,
+  "persistence": false,
+  "inputRoute": {
+    "api": "Input.ParseInputEvent",
+    "osInput": false,
+    "submitted": [
+      {
+        "Kind": "motion",
+        "X": 900.4059,
+        "Y": 842.317,
+        "GlobalX": 900.4059,
+        "GlobalY": 842.317,
+        "WindowId": 0,
+        "Button": 0,
+        "Pressed": false
+      },
+      {
+        "Kind": "motion",
+        "X": 900.4059,
+        "Y": 842.317,
+        "GlobalX": 900.4059,
+        "GlobalY": 842.317,
+        "WindowId": 0,
+        "Button": 0,
+        "Pressed": false
+      },
+      {
+        "Kind": "button",
+        "X": 900.4059,
+        "Y": 842.317,
+        "GlobalX": 900.4059,
+        "GlobalY": 842.317,
+        "WindowId": 0,
+        "Button": 1,
+        "Pressed": true
+      },
+      {
+        "Kind": "button",
+        "X": 900.4059,
+        "Y": 842.317,
+        "GlobalX": 900.4059,
+        "GlobalY": 842.317,
+        "WindowId": 0,
+        "Button": 1,
+        "Pressed": false
+      },
+      {
+        "Kind": "motion",
+        "X": 539.5927,
+        "Y": 840.11597,
+        "GlobalX": 539.5927,
+        "GlobalY": 840.11597,
+        "WindowId": 0,
+        "Button": 0,
+        "Pressed": false
+      },
+      {
+        "Kind": "button",
+        "X": 539.5927,
+        "Y": 840.11597,
+        "GlobalX": 539.5927,
+        "GlobalY": 840.11597,
+        "WindowId": 0,
+        "Button": 1,
+        "Pressed": true
+      },
+      {
+        "Kind": "button",
+        "X": 539.5927,
+        "Y": 840.11597,
+        "GlobalX": 539.5927,
+        "GlobalY": 840.11597,
+        "WindowId": 0,
+        "Button": 1,
+        "Pressed": false
+      },
+      {
+        "Kind": "motion",
+        "X": 900.4059,
+        "Y": 842.317,
+        "GlobalX": 900.4059,
+        "GlobalY": 842.317,
+        "WindowId": 0,
+        "Button": 0,
+        "Pressed": false
+      },
+      {
+        "Kind": "motion",
+        "X": 539.5927,
+        "Y": 840.11597,
+        "GlobalX": 539.5927,
+        "GlobalY": 840.11597,
+        "WindowId": 0,
+        "Button": 0,
+        "Pressed": false
+      },
+      {
+        "Kind": "button",
+        "X": 539.5927,
+        "Y": 840.11597,
+        "GlobalX": 539.5927,
+        "GlobalY": 840.11597,
+        "WindowId": 0,
+        "Button": 1,
+        "Pressed": true
+      },
+      {
+        "Kind": "button",
+        "X": 539.5927,
+        "Y": 840.11597,
+        "GlobalX": 539.5927,
+        "GlobalY": 840.11597,
+        "WindowId": 0,
+        "Button": 1,
+        "Pressed": false
+      }
+    ],
+    "observed": [
+      {
+        "Kind": "motion",
+        "X": 900.4059,
+        "Y": 842.317,
+        "GlobalX": 900.4059,
+        "GlobalY": 842.317,
+        "WindowId": 0,
+        "Button": 0,
+        "Pressed": false
+      },
+      {
+        "Kind": "motion",
+        "X": 900.4059,
+        "Y": 842.317,
+        "GlobalX": 900.4059,
+        "GlobalY": 842.317,
+        "WindowId": 0,
+        "Button": 0,
+        "Pressed": false
+      },
+      {
+        "Kind": "button",
+        "X": 900.4059,
+        "Y": 842.317,
+        "GlobalX": 900.4059,
+        "GlobalY": 842.317,
+        "WindowId": 0,
+        "Button": 1,
+        "Pressed": true
+      },
+      {
+        "Kind": "button",
+        "X": 900.4059,
+        "Y": 842.317,
+        "GlobalX": 900.4059,
+        "GlobalY": 842.317,
+        "WindowId": 0,
+        "Button": 1,
+        "Pressed": false
+      },
+      {
+        "Kind": "motion",
+        "X": 539.5927,
+        "Y": 840.11597,
+        "GlobalX": 539.5927,
+        "GlobalY": 840.11597,
+        "WindowId": 0,
+        "Button": 0,
+        "Pressed": false
+      },
+      {
+        "Kind": "button",
+        "X": 539.5927,
+        "Y": 840.11597,
+        "GlobalX": 539.5927,
+        "GlobalY": 840.11597,
+        "WindowId": 0,
+        "Button": 1,
+        "Pressed": true
+      },
+      {
+        "Kind": "button",
+        "X": 539.5927,
+        "Y": 840.11597,
+        "GlobalX": 539.5927,
+        "GlobalY": 840.11597,
+        "WindowId": 0,
+        "Button": 1,
+        "Pressed": false
+      },
+      {
+        "Kind": "motion",
+        "X": 900.4059,
+        "Y": 842.317,
+        "GlobalX": 900.4059,
+        "GlobalY": 842.317,
+        "WindowId": 0,
+        "Button": 0,
+        "Pressed": false
+      },
+      {
+        "Kind": "motion",
+        "X": 539.5927,
+        "Y": 840.11597,
+        "GlobalX": 539.5927,
+        "GlobalY": 840.11597,
+        "WindowId": 0,
+        "Button": 0,
+        "Pressed": false
+      },
+      {
+        "Kind": "button",
+        "X": 539.5927,
+        "Y": 840.11597,
+        "GlobalX": 539.5927,
+        "GlobalY": 840.11597,
+        "WindowId": 0,
+        "Button": 1,
+        "Pressed": true
+      },
+      {
+        "Kind": "button",
+        "X": 539.5927,
+        "Y": 840.11597,
+        "GlobalX": 539.5927,
+        "GlobalY": 840.11597,
+        "WindowId": 0,
+        "Button": 1,
+        "Pressed": false
+      }
+    ]
+  }
+}

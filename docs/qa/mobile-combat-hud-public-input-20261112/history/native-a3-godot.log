@@ -1,0 +1,10 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+LOADED MOBILE GAMEUI EXACT ASSEMBLIES
+CASE SLOT_HINT mixed
+CHECK SLOT_HINT mixed35_ready41_blocked
+CHECK SLOT_HINT controlled_gas_denials_are_nonaffirmative
+CHECK SLOT_HINT fuhu_existing_MP_detail_kept
+FAIL MOBILE_COMBAT_SLOT_HINT_VIEW System.IO.InvalidDataException: actual_hover_shows_blocked_slot_hint
+   at Jianxia2.Client.QA.MobileCombatSlotHintProbe.Check(Boolean value, String name) in ${ORIGINAL_RUN_ROOT}/mobile-combat-gameui-probe-selector-compile-a3/project/probe/MobileCombatSlotHintProbe.cs:line 76
+   at Jianxia2.Client.QA.MobileCombatSlotHintProbe._Ready() in ${ORIGINAL_RUN_ROOT}/mobile-combat-gameui-probe-selector-compile-a3/project/probe/MobileCombatSlotHintProbe.cs:line 137

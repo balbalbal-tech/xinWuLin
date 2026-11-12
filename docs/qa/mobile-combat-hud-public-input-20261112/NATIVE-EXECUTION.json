@@ -1,0 +1,21 @@
+{
+  "projection": "Actual stage/terminal facts only; machine-specific invocation/environment omitted.",
+  "raw_execution_transcript": {
+    "bytes": 1754,
+    "sha256": "16019ef8a8363a512c2a65f5f0d44493474200cc0be6824684bb0e4998fb3c06"
+  },
+  "raw_receipt_sha256": "3fdb4b327dcde1ea94d7195266e4fc7290c965218909bc710b6c5b623941f76f",
+  "supervisor_terminal_exit_code": 0,
+  "stages": [
+    {
+      "name": "native",
+      "exit_code": 0,
+      "seconds": 3.5756746719998773,
+      "cleanup_confirmed": true,
+      "empty_scans": 3
+    }
+  ],
+  "total_seconds": 10.817672486999072,
+  "log_bytes": 15290,
+  "complete_raw_records_retained": true
+}
