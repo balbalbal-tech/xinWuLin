@@ -1,0 +1,164 @@
+{
+  "source_only": true,
+  "sources": [
+    {
+      "repo": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "MainWindow.cs",
+      "blob": "27db6a7d5d98c0b67d7dbc12bc5f01f19d31b148",
+      "sha256": "5724f4dd3664ebf83a412cc5ffb18c1a6ad9626cb3839b7b0e7ccab13525a7ba",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MainWindow.cs",
+      "spans": [
+        {
+          "from": 688,
+          "to": 693,
+          "text": "\t\tcase MPETypes.Spell_Start_Chant:\n\t\t\tOnStartChant((uint)args.Params[0], (float)args.Params[1], (float)args.Params[2]);\n\t\t\tbreak;\n\t\tcase MPETypes.Spell_Stop_Cast:\n\t\t\tOnStopChant((uint)args.Params[0]);\n\t\t\tbreak;"
+        },
+        {
+          "from": 2111,
+          "to": 2141,
+          "text": "\tprivate void OnStartChant(uint spellId, float startTime, float endTime)\n\t{\n\t}\n\n\tprivate void OnStopChant(uint spellId)\n\t{\n\t\tif (spellId == m_chantSpellID)\n\t\t{\n\t\t\tif (m_chantCoroutine != null)\n\t\t\t{\n\t\t\t\tStopCoroutine(m_chantCoroutine);\n\t\t\t\tm_chantCoroutine = null;\n\t\t\t}\n\t\t\tm_startChantTime = 0f;\n\t\t\tm_endChantTime = 0f;\n\t\t\tm_chantSpellID = 0u;\n\t\t\t((Component)m_spellChantProgress).gameObject.SetActive(false);\n\t\t}\n\t}\n\n\tprivate IEnumerator RunChantProgress()\n\t{\n\t\twhile (Time.realtimeSinceStartup < m_endChantTime)\n\t\t{\n\t\t\tfloat num = Utils.LerpValue(Time.realtimeSinceStartup, m_startChantTime, m_endChantTime, 0f, 1f);\n\t\t\tm_spellChantName.text = StringBuilderManager.Format(\"{0}({1}%)\", TextMgr.GetSpellName(m_chantSpellID), (num * 100f).ToString(\"F0\"));\n\t\t\tm_spellChantProgress.value = num;\n\t\t\tyield return 1;\n\t\t}\n\t\tOnStopChant(m_chantSpellID);\n\t}"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "Castbar.cs",
+      "blob": "6bf1e62b85dbbeadea2c8a43db3665e7673b4cac",
+      "sha256": "52ef92cbc9d3ae366880e30da507ee840b2711398e10ec8efad696756445333f",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Castbar.cs",
+      "spans": [
+        {
+          "from": 36,
+          "to": 89,
+          "text": "\tpublic void Run(uint spellID, string name, float t)\n\t{\n\t\tif (!(name == \"custom\"))\n\t\t{\n\t\t\tif (name == \"yandu\")\n\t\t\t{\n\t\t\t\tStartProgress(t, TextMgr.GetText4UI(Text4UI.Progress_YanDu));\n\t\t\t}\n\t\t\telse\n\t\t\t{\n\t\t\t\tStartProgress(t, TextMgr.GetSpellName(spellID) + \"({0:P0})\");\n\t\t\t}\n\t\t}\n\t\telse\n\t\t{\n\t\t\tStartProgress(t, m_customName);\n\t\t}\n\t}\n\n\tprivate void StartProgress(float t, string tpl = null)\n\t{\n\t\tm_startTime = Time.realtimeSinceStartup;\n\t\tm_totalTime = Math.Max(t, float.Epsilon);\n\t\tm_textTpl = tpl;\n\t\tm_bottom.SetActive(true);\n\t\t((Component)m_progressText).gameObject.SetActive(tpl != null);\n\t\tInvokeRepeating(RefreshProgress, 0.1f, \"RefreshProgress\");\n\t\tRefreshProgress();\n\t}\n\n\tprivate void RefreshProgress()\n\t{\n\t\tfloat num = Time.realtimeSinceStartup - m_startTime;\n\t\tfloat num2 = Math.Min(num, m_totalTime) / m_totalTime;\n\t\tm_progressBar.value = num2;\n\t\tif (m_textTpl != null)\n\t\t{\n\t\t\tm_progressText.text = string.Format(m_textTpl, num2);\n\t\t}\n\t\tif (num >= m_totalTime)\n\t\t{\n\t\t\tStopProgress();\n\t\t}\n\t}\n\n\tpublic void StopProgress()\n\t{\n\t\tm_bottom.SetActive(false);\n\t\tStopCoroutine(\"RefreshProgress\");\n\t}\n\n\tpublic static void SetCustomName(string name)\n\t{\n\t\tm_customName = name;"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "SpellExhibitionMgr.cs",
+      "blob": "1b74cd49f6d628d10b0a4dbb772f0f69b52d6a5c",
+      "sha256": "293b76321e52eb632c287a03f189beb14993333a4e4a65b13cb75bf5eab6355d",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellExhibitionMgr.cs",
+      "spans": [
+        {
+          "from": 189,
+          "to": 215,
+          "text": "\t\tif (mCasterController == Hero.Instance.Controller)\n\t\t{\n\t\t\tif (mStageType == SpellStageType.Chant)\n\t\t\t{\n\t\t\t\tfloat realtimeSinceStartup = Time.realtimeSinceStartup;\n\t\t\t\tfloat num = realtimeSinceStartup + (float)mSpellLevelPrototype.sliInfo.spellStageTime[0] / 1000f;\n\t\t\t\tMPEventManager.Instance.AddNewEvent(MPETypes.Spell_Start_Chant, 0uL, mSpellID, realtimeSinceStartup, num);\n\t\t\t}\n\t\t\telse if (mStageType == SpellStageType.Stop)\n\t\t\t{\n\t\t\t\tMPEventManager.Instance.AddNewEvent(MPETypes.Spell_Stop_Cast, 0uL, mSpellID);\n\t\t\t}\n\t\t}\n\t\tPlayEffect();\n\t\tPlayAnim();\n\t\tSpell_Cast sciInfo = mSpellLevelPrototype.sciInfo;\n\t\tif (sciInfo != null && sciInfo.ProgressStage != 0)\n\t\t{\n\t\t\tif (sciInfo.ProgressStage - 1 == (uint)mStageType)\n\t\t\t{\n\t\t\t\tPlayUI();\n\t\t\t}\n\t\t}\n\t\telse if (mStageType == SpellStageType.Chant)\n\t\t{\n\t\t\tPlayUI();\n\t\t}"
+        },
+        {
+          "from": 445,
+          "to": 476,
+          "text": "\tprivate void PlayUI()\n\t{\n\t\tif (mCasterGuid != Hero.Instance.Guid)\n\t\t{\n\t\t\treturn;\n\t\t}\n\t\tif (DBMgr.Instance.tblGlobalValue.GetEntry(375uL).key == mSpellID)\n\t\t{\n\t\t\tuint itemAmount = Hero.Instance.GetItemStorage().GetItemAmount(DBMgr.Instance.tblGlobalValue.GetEntry(375uL).value);\n\t\t\tif (itemAmount != 0)\n\t\t\t{\n\t\t\t\tfloat num = (float)itemAmount * 500f;\n\t\t\t\tCastbar.Instance.Run(mSpellPrototype.siInfo.spellID, \"\", num / 1000f);\n\t\t\t\tHero.Instance.Controller.AddSpellCastStoped4SpellInstGuid(onSpellCastStoped, mSpellInstGuid);\n\t\t\t\treturn;\n\t\t\t}\n\t\t}\n\t\tif (mAnimTime >= 100)\n\t\t{\n\t\t\tstring name = null;\n\t\t\tif (mSpellLevelPrototype.sciInfo != null)\n\t\t\t{\n\t\t\t\tname = mSpellLevelPrototype.sciInfo.UiSpecial;\n\t\t\t}\n\t\t\tCastbar.Instance.Run(mSpellPrototype.siInfo.spellID, name, (float)mAnimTime / 1000f);\n\t\t\tHero.Instance.Controller.AddSpellCastStoped4SpellInstGuid(onSpellCastStoped, mSpellInstGuid);\n\t\t}\n\t\tstatic void onSpellCastStoped(bool isCanceled, SpellInterruptBy interruptType)\n\t\t{\n\t\t\tCastbar.Instance.StopProgress();\n\t\t}\n\t}"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "GameSessionHandler.cs",
+      "blob": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0",
+      "sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs",
+      "spans": [
+        {
+          "from": 3840,
+          "to": 3882,
+          "text": "\tprivate SessionHandleStatus HandleSpellSyncChant(NetPacket pck)\n\t{\n\t\t//IL_006e: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_006f: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0077: Unknown result type (might be due to invalid IL or missing references)\n\t\tpck.Read(out ObjGUID arg);\n\t\tpck.Read(out Vector3 arg2);\n\t\tpck.Read(out Vector3 arg3);\n\t\tpck.Read(out ulong value);\n\t\tpck.Read(out uint value2);\n\t\tpck.Read(out uint value3);\n\t\tpck.Read(out ObjGUID arg4);\n\t\tpck.Read(out Vector3 arg5);\n\t\tpck.Read(out uint value4);\n\t\tpck.Read(out int value5);\n\t\tpck.Read(out uint value6);\n\t\tpck.Read(out int value7);\n\t\tpck.Read(out float value8);\n\t\tSpellExhibitionMgr.Instance.SetSpellData(arg, arg2, arg3, value, value2, value3, arg4, arg5, value4, value5, value6, value7, value8, SpellStageType.Chant);\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}\n\n\tprivate SessionHandleStatus HandleSpellSyncChannel(NetPacket pck)\n\t{\n\t\t//IL_006e: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_006f: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0077: Unknown result type (might be due to invalid IL or missing references)\n\t\tpck.Read(out ObjGUID arg);\n\t\tpck.Read(out Vector3 arg2);\n\t\tpck.Read(out Vector3 arg3);\n\t\tpck.Read(out ulong value);\n\t\tpck.Read(out uint value2);\n\t\tpck.Read(out uint value3);\n\t\tpck.Read(out ObjGUID arg4);\n\t\tpck.Read(out Vector3 arg5);\n\t\tpck.Read(out uint value4);\n\t\tpck.Read(out int value5);\n\t\tpck.Read(out uint value6);\n\t\tpck.Read(out int value7);\n\t\tpck.Read(out float value8);\n\t\tSpellExhibitionMgr.Instance.SetSpellData(arg, arg2, arg3, value, value2, value3, arg4, arg5, value4, value5, value6, value7, value8, SpellStageType.Channel);\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}"
+        },
+        {
+          "from": 4505,
+          "to": 4507,
+          "text": "\t\thandlers_[193] = HandleSpellSyncChant;\n\t\thandlers_[194] = HandleSpellSyncChannel;\n\t\thandlers_[195] = HandleSpellSyncCast;"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/xinWuLin",
+      "ref": "cc5f8847",
+      "path": "client/UI/GameUi.MobileFuhuCastbar.cs",
+      "blob": "ce8187dc90672146c9e2bc56e7b87913207825cd",
+      "sha256": "e8a09c4a0ecabcc3714869872dad20d5918d409667cd2b7a850f8da173243b0f",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/cc5f8847/client/UI/GameUi.MobileFuhuCastbar.cs",
+      "spans": [
+        {
+          "from": 17,
+          "to": 36,
+          "text": "    internal void ObserveMobileFuhuCastbar(object owner, MobileCombatFuhuCastbarSnapshot snapshot)\n    {\n        if (_mobileRootCastbar is not null || WantedEnvelopeProbeOnly || Page != \"adventure\" || !snapshot.Active || snapshot.DurationMs == 0)\n        { ResetMobileFuhuCastbar(); return; }\n        if (!ReferenceEquals(_mobileFuhuCastbarOwner, owner) || _mobileFuhuCastbar is null ||\n            !GodotObject.IsInstanceValid(_mobileFuhuCastbar) || _mobileFuhuCastbar.IsQueuedForDeletion())\n        {\n            ResetMobileFuhuCastbar(); _mobileFuhuCastbarOwner = owner;\n            var view = SourcePrefabView.Create(_page, \"LegacyCastbar\", exclusiveTextureLifetime: true);\n            _mobileFuhuCastbar = view;\n            if (view.Object(\"Castbar\") is null || view.Object(\"$bottom\") is null ||\n                view.Component<SourcePrefabImage>(\"fg\") is null || view.Component<Label>(\"$progressText\") is null)\n                throw new InvalidDataException(\"mobile_fuhu_original_castbar_missing\");\n            view.ShowRoot(); view.SetVisible(\"$bottom\", true);\n        }\n        double progress = Math.Clamp(1d - (double)snapshot.RemainingMs / snapshot.DurationMs, 0, 1);\n        _mobileFuhuCastbar.SetFill(\"fg\", progress);\n        _mobileFuhuCastbar.SetText(\"$progressText\", $\"伏虎气功({progress:P0})\");\n        // Only actual193 starts progress. Reaching100% grants no gameplay event.\n    }"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/xinWuLin",
+      "ref": "cc5f8847",
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.FuhuTiming.cs",
+      "blob": "53fd322e8726e53f2a17286c777a8204ef60d618",
+      "sha256": "d11ada2e9ca11b4e8bdd7a4e0266d31e485d9370568fd5722275284123f0eff7",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/cc5f8847/client/Networking/MobileBootstrap/MobileBootstrapClient.FuhuTiming.cs",
+      "spans": [
+        {
+          "from": 18,
+          "to": 52,
+          "text": "    // Presentation only: elapsed time hides the received bar, never advances a\n    // server stage, releases pending-cast authority, or produces damage.\n    public MobileCombatFuhuCastbarSnapshot CombatFuhuCastbar\n    {\n        get\n        {\n            if (!CanUseCombatFuhuTiming || !CanMutateLivingHero || _fuhuTimingStage != 1 ||\n                _combatPendingSerial == 0 || _combatInstance == 0 || OrdinaryScope is not { } scope ||\n                _combatTarget is not { } target || !scope.Current(target)) return default;\n            long remaining = Math.Max(0, _fuhuChantDuration - Math.Max(0, _milliseconds() - _fuhuChantReceivedAt));\n            return new(remaining > 0, _combatPendingSerial, _combatInstance, _fuhuChantDuration, remaining);\n        }\n    }\n    private void ReceiveFuhuTimingStage(MobilePacket packet)\n    {\n        if (!CanUseCombatFuhuTiming || _combatPendingRoot != 46 || _combatPendingDisplay != 11046 ||\n            _combatPendingSerial == 0 || _combatInstance == 0 || !OwnsCombatSkill(46))\n            throw new InvalidDataException(\"mobile_combat_fuhu_timing_owner\");\n        var stage = MobileWorldCodec.DecodeSpellStage(packet);\n        var target = RequireCombatTarget(stage.Target);\n        if (stage.Caster != HeroGuid || stage.SpellId != 11046 || stage.Level != 1 ||\n            stage.SpellSerial != _combatPendingSerial || stage.InstanceId != _combatInstance ||\n            stage.AnimationTime != MobileFuhuTiming.Stage(packet.Opcode, 0).AnimationTimeMs ||\n            stage.SubSkillId != 0 || stage.CastSpeed != 1 || stage.Flags != 0)\n            throw new InvalidDataException(\"mobile_combat_fuhu_timing_stage\");\n        int expected = packet.Opcode - 193;\n        if (_fuhuTimingStage != expected) throw new InvalidDataException(\"mobile_combat_fuhu_timing_order\");\n        _fuhuTimingStage = expected + 1;\n        if (packet.Opcode == 193)\n        { _fuhuChantReceivedAt = _milliseconds(); _fuhuChantDuration = stage.AnimationTime; }\n        AddCombatEvent(packet.Opcode switch\n        {\n            193 => MobileCombatPracticeEventKind.Chant,\n            194 => MobileCombatPracticeEventKind.Channel,\n            _ => MobileCombatPracticeEventKind.Cast"
+        },
+        {
+          "from": 54,
+          "to": 67,
+          "text": "    }\n    private void ObserveFuhuTimingTerminal(OrdinaryCombatState state)\n    {\n        // NEW cancellation notification adapter. No synthetic197 is claimed.\n        // Normal completion sends194/195/176 before this terminal state.\n        if (CanUseCombatFuhuStop || !CanUseCombatFuhuTiming || _combatPendingRoot != 46 || _fuhuTimingStage is not (1 or 2) ||\n            state is not { Enabled: true, Saved: true, Combat: { Saved: true, PendingCastId: \"\" } }) return;\n        if (_combatTarget is { } target && OrdinaryScope is { } scope && scope.Current(target))\n            AddCombatEvent(MobileCombatPracticeEventKind.ChantCancelled, target, 0, target.Snapshot().Body.Values64[3]);\n        ClearFuhuTiming();\n    }\n    private void ClearFuhuTiming()\n    { _fuhuTimingStage = 0; _fuhuChantReceivedAt = 0; _fuhuChantDuration = 0; }\n}"
+        }
+      ]
+    },
+    {
+      "repo": "balbalbal-tech/xinWuLin",
+      "ref": "cc5f8847",
+      "path": "client/UI/GameUi.RootChant.cs",
+      "blob": "33951eac213719cf05e380d50c423fdf5d8a3e30",
+      "sha256": "6ba76d486e364051e6f92b08c24f686aeb9abdad76816d04057cbe833100760b",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/cc5f8847/client/UI/GameUi.RootChant.cs",
+      "spans": [
+        {
+          "from": 14,
+          "to": 30,
+          "text": " internal void ObserveMobileRootChant(object owner,MobileRootChantSnapshot state)\n {\n  if(WantedEnvelopeProbeOnly||Page!=\"adventure\"||!state.Active||state.DurationMs==0||state.RemainingMs<=0||state.RemainingMs>state.DurationMs)\n  {ResetMobileRootChant();return;}\n  ResetMobileFuhuCastbar();\n  if(!ReferenceEquals(_mobileRootCastbarOwner,owner)||_mobileRootCastbar is not{} held||!GodotObject.IsInstanceValid(held)||held.IsQueuedForDeletion())\n  {\n   ResetMobileRootChant();var view=SourcePrefabView.Create(_page,\"LegacyCastbar\",exclusiveTextureLifetime:true);\n   _mobileRootCastbar=view;_mobileRootCastbarOwner=owner;\n   if(view.Object(\"Castbar\") is null||view.Object(\"$bottom\") is null||view.Component<SourcePrefabImage>(\"fg\") is null||view.Component<Label>(\"$progressText\") is null)throw new InvalidDataException(\"root_chant_original_castbar_missing\");\n   view.ShowRoot();view.SetVisible(\"$bottom\",true);\n  }\n  double fraction=1d-(double)state.RemainingMs/state.DurationMs;\n  _mobileRootCastbar!.SetFill(\"fg\",fraction);\n  _mobileRootCastbar.SetText(\"$progressText\",$\"{MobileTumoDemoView.NameOf(state.DisplaySkillId)}({fraction:P0})\");\n  // Display expiry never supplies197, damage, MP, readiness or cast authority.\n }"
+        }
+      ]
+    }
+  ],
+  "resource": {
+    "ref": "cc5f8847",
+    "path": "client/assets/ui/source/LegacyCastbar.json",
+    "blob": "8dd8ad2504eb4d06f9ee6fa872773915e9867588",
+    "sha256": "1ec05a810a58bb20e6dbd08b8448702ed08c71c5ad1a1b8a5766ac4ac3316636",
+    "declared_original": {
+      "sourceCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+      "source": "Assets/Resources/Castbar.prefab",
+      "sha256": "875c2bbb4332019298aefa49dc553f8f34f67687835e0449605ca66e655d31c2"
+    },
+    "nodes": [
+      {
+        "name": "Castbar",
+        "id": "1537310856533703",
+        "source_line": 3
+      },
+      {
+        "name": "$bottom",
+        "id": "1234510226467612",
+        "source_line": 105
+      },
+      {
+        "name": "fg",
+        "id": "1797695960256142",
+        "source_line": 365
+      },
+      {
+        "name": "$progressText",
+        "id": "1015172947497522",
+        "source_line": 478
+      }
+    ],
+    "boundary": "Current retained export verified. Original prefab bytes and exact same-version script association not independently re-fetched."
+  }
+}

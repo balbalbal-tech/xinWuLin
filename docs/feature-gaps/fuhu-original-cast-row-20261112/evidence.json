@@ -1,0 +1,101 @@
+{
+  "status": "ROW_NOT_RECOVERED_FROM_AVAILABLE_LOCAL_EVIDENCE",
+  "sources": [
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "Spell_Cast.cs",
+      "blob": "135fdfe93f7397d580bff724538dc31739ca7f94",
+      "sha256": "502ecb7012ba767a32c55ef30a0101e4141cccb76eeb5a04ecbba0bd43217b35",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Spell_Cast.cs",
+      "spans": [
+        {
+          "from": 1,
+          "to": 75,
+          "text": "public class Spell_Cast : BinaryHelper.ISerializable\n{\n\tpublic uint id;\n\n\tpublic string castName;\n\n\tpublic uint casterType;\n\n\tpublic string animIdChant;\n\n\tpublic string animIdGo;\n\n\tpublic string sfxReady;\n\n\tpublic string sfxGo;\n\n\tpublic string sfxMissile;\n\n\tpublic uint sfxMissileSpeed;\n\n\tpublic uint sfxMissileType;\n\n\tpublic string sfxMissileHit;\n\n\tpublic uint targetType;\n\n\tpublic uint readyTime;\n\n\tpublic uint chantTime;\n\n\tpublic uint channelTime;\n\n\tpublic uint goTime;\n\n\tpublic string soundGo;\n\n\tpublic string missileSoundGo;\n\n\tpublic uint spellHintType;\n\n\tpublic uint spellHintRange;\n\n\tpublic string spellHintSfx;\n\n\tpublic string spellHurtSfx;\n\n\tpublic string spellSoundCatalog;\n\n\tpublic string spellNameSfx;\n\n\tpublic string UiSfxMisse;\n\n\tpublic string UiSfxAction;\n\n\tpublic string UiSpecial;\n\n\tpublic string UiXianJin;\n\n\tpublic uint shadowSign;\n\n\tpublic uint ProgressStage;\n\n\tpublic static TableDriverType GetTableDriverType()\n\t{\n\t\treturn TableDriverType.Hash;\n\t}\n\n\tpublic static string GetTableName()\n\t{\n\t\treturn \"auto_Spell_Cast\";\n\t}\n\n\tpublic ulong GetTableKeyValue()\n\t{\n\t\treturn id;"
+        },
+        {
+          "from": 80,
+          "to": 110,
+          "text": "\t\tBinaryHelper.ReadFromBuffer(out id, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out castName, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out casterType, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out animIdChant, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out animIdGo, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out sfxReady, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out sfxGo, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out sfxMissile, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out sfxMissileSpeed, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out sfxMissileType, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out sfxMissileHit, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out targetType, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out readyTime, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out chantTime, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out channelTime, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out goTime, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out soundGo, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out missileSoundGo, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out spellHintType, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out spellHintRange, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out spellHintSfx, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out spellHurtSfx, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out spellSoundCatalog, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out spellNameSfx, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out UiSfxMisse, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out UiSfxAction, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out UiSpecial, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out UiXianJin, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out shadowSign, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out ProgressStage, buffer);\n\t}"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "SpellLevelArgs.cs",
+      "blob": "f0e1933590af99196c75c37d5cb74e1e993adf62",
+      "sha256": "811de4f0a9dc9005bd450433ad2ba8b0275051efe5db1d2383bf98400cd1c9ee",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellLevelArgs.cs",
+      "spans": [
+        {
+          "from": 51,
+          "to": 73,
+          "text": "\tpublic SpellLevelPrototype GetSpellLevelProto(SpellPrototype pSpellProto, uint spellLevel)\n\t{\n\t\tif (string.IsNullOrEmpty(pSpellProto.siInfo.spellLevelScript))\n\t\t{\n\t\t\treturn pSpellProto.sliList[Math.Max((int)spellLevel, 1) - 1];\n\t\t}\n\t\tulong key = Key(pSpellProto, spellLevel);\n\t\tif (m_allArgs.TryGetValue(key, out var value))\n\t\t{\n\t\t\treturn value;\n\t\t}\n\t\tvalue = pSpellProto.sliList[0];\n\t\tSpellLevelPrototype spellLevelPrototype = CloneSpellLevelProto(value);\n\t\tFillCostArgs(pSpellProto, spellLevel, spellLevelPrototype);\n\t\tFillCooldownArgs(pSpellProto, spellLevel, spellLevelPrototype);\n\t\tFillStageTimeArgs(pSpellProto, spellLevel, spellLevelPrototype);\n\t\tFillMiscArgs(pSpellProto, spellLevel, spellLevelPrototype);\n\t\tFillMissileArgs(pSpellProto, spellLevel, spellLevelPrototype);\n\t\tFillSubSkillArgs(pSpellProto, spellLevel, spellLevelPrototype);\n\t\tFillEffectArgs(pSpellProto, spellLevel, spellLevelPrototype);\n\t\tFillEffectSubSkillArgs(pSpellProto, spellLevel, spellLevelPrototype);\n\t\tm_allArgs.Add(key, spellLevelPrototype);\n\t\treturn spellLevelPrototype;"
+        },
+        {
+          "from": 167,
+          "to": 185,
+          "text": "\tprivate static void FillMiscArgs(SpellPrototype pSpellProto, uint spellLevel, SpellLevelPrototype pSpellLevelProto)\n\t{\n\t\tstring text = LuaMgr.Instance.LoadSpellLevelArgs(pSpellProto, pSpellProto.siInfo.spellLevelScript, \"misc\", (int)spellLevel);\n\t\tif (text == null)\n\t\t{\n\t\t\treturn;\n\t\t}\n\t\tTextUnpacker textUnpacker = new TextUnpacker(text);\n\t\tSpellLevelInfo sliInfo = pSpellLevelProto.sliInfo;\n\t\twhile (!textUnpacker.IsEmpty())\n\t\t{\n\t\t\tswitch (textUnpacker.UnpackString(','))\n\t\t\t{\n\t\t\tcase \"castID\":\n\t\t\t\ttextUnpacker.Read(out sliInfo.spellCastID);\n\t\t\t\tpSpellLevelProto.sciInfo = ((sliInfo.spellCastID == 0) ? null : DBMgr.Instance.tblSpellCast.GetEntry(sliInfo.spellCastID));\n\t\t\t\tpSpellLevelProto.smiInfo = ((sliInfo.spellCastID == 0) ? null : DBMgr.Instance.tblSpellMissileInfo.GetEntry(sliInfo.spellCastID));\n\t\t\t\tbreak;\n\t\t\tcase \"costItemID\":"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "SpellMgr.cs",
+      "blob": "c6b23a4dfbaf10f92aeb69615ca5c6f5edec7e0a",
+      "sha256": "4a2f8691af4ab5e68bdf29986e068c440e30b6e3ee087480835a51100e22e8c1",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellMgr.cs",
+      "spans": [
+        {
+          "from": 30,
+          "to": 72,
+          "text": "\t\t\t{\n\t\t\t\tSpellInfo value = item.Value;\n\t\t\t\tm_spellList.Add(value.spellID, new SpellPrototype\n\t\t\t\t{\n\t\t\t\t\tsiInfo = value\n\t\t\t\t});\n\t\t\t}\n\t\t\tforeach (KeyValuePair<ulong, SpellLevelInfo> item2 in DBMgr.Instance.tblSpellLevelInfo.GetHashTable())\n\t\t\t{\n\t\t\t\tSpellLevelInfo value2 = item2.Value;\n\t\t\t\tif (m_spellList.TryGetValue(value2.spellID, out var value3))\n\t\t\t\t{\n\t\t\t\t\tvalue3.sliList.Add(new SpellLevelPrototype\n\t\t\t\t\t{\n\t\t\t\t\t\tsliInfo = value2\n\t\t\t\t\t});\n\t\t\t\t}\n\t\t\t}\n\t\t\tforeach (KeyValuePair<ulong, SpellLevelEffectInfo> item3 in DBMgr.Instance.tblSpellLevelEffectInfo.GetHashTable())\n\t\t\t{\n\t\t\t\tSpellLevelEffectInfo sleiInfo = item3.Value;\n\t\t\t\tif (m_spellList.TryGetValue(sleiInfo.spellID, out var value4))\n\t\t\t\t{\n\t\t\t\t\tvalue4.sliList.Find((SpellLevelPrototype sliPt1) => sliPt1.sliInfo.spellLevelID == sleiInfo.spellLevelID)?.sleiList.Add(new SpellLevelEffectPrototype\n\t\t\t\t\t{\n\t\t\t\t\t\tsleiInfo = sleiInfo,\n\t\t\t\t\t\tdescArgs = GetSpellEffectDescArgs(sleiInfo),\n\t\t\t\t\t\tisDeferSfx = IsSpellEffectDeferSfx(sleiInfo),\n\t\t\t\t\t\tisOptimizeSfx = IsSpellEffectOptimizeSfx(sleiInfo)\n\t\t\t\t\t});\n\t\t\t\t}\n\t\t\t}\n\t\t\tforeach (KeyValuePair<uint, SpellPrototype> spell in m_spellList)\n\t\t\t{\n\t\t\t\tList<SpellLevelPrototype> sliList = spell.Value.sliList;\n\t\t\t\tsliList.Sort((SpellLevelPrototype sliPt1, SpellLevelPrototype sliPt2) => (int)(sliPt1.sliInfo.spellLevelID - sliPt2.sliInfo.spellLevelID));\n\t\t\t\tforeach (SpellLevelPrototype item4 in sliList)\n\t\t\t\t{\n\t\t\t\t\titem4.sleiList.Sort((SpellLevelEffectPrototype sleiPt1, SpellLevelEffectPrototype sleiPt2) => (int)(sleiPt1.sleiInfo.spellLevelEffectID - sleiPt2.sleiInfo.spellLevelEffectID));\n\t\t\t\t\titem4.smiInfo = ((item4.sliInfo.spellCastID != 0) ? DBMgr.Instance.tblSpellMissileInfo.GetEntry(item4.sliInfo.spellCastID) : null);\n\t\t\t\t\titem4.sciInfo = ((item4.sliInfo.spellCastID != 0) ? DBMgr.Instance.tblSpellCast.GetEntry(item4.sliInfo.spellCastID) : null);\n\t\t\t\t}\n\t\t\t}"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "cc5f8847",
+      "path": "shared/MobileWorldProtocol/MobileFuhuTiming.cs",
+      "blob": "15422da1b9dadc84f8d0e0fd74325f651d17fb9a",
+      "sha256": "9721156a0222136e7cc372d9c53f6aa74c2aac753f14b45b5c94f0cac5b547e7",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/cc5f8847/shared/MobileWorldProtocol/MobileFuhuTiming.cs",
+      "spans": [
+        {
+          "from": 1,
+          "to": 28,
+          "text": "namespace Jianxia2.MobileWorldProtocol;\n\n// Original mobile11046 table timings, not a conversion from GS46 BurstTime19.\n// The runtime adapter chooses a clock; this value module never executes a skill,\n// grants damage, extends a target's lifetime, or supplies capability authority.\npublic readonly record struct MobileFuhuStageTiming(ushort Opcode,long DueUnixMs,uint AnimationTimeMs);\npublic static class MobileFuhuTiming\n{\n    public const uint DisplaySkillId=11046;\n    public const uint ChantMilliseconds=633;\n    public const uint ChannelMilliseconds=0;\n    public const uint CastMilliseconds=433;\n    public const uint CleanupMilliseconds=0;\n    public const string WorldDbSha256=\"53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7\";\n    public static MobileFuhuStageTiming Stage(ushort opcode,long acceptedUnixMs)\n    {\n        if(acceptedUnixMs<0)throw new ArgumentOutOfRangeException(nameof(acceptedUnixMs));\n        return opcode switch\n        {\n            193=>new(193,acceptedUnixMs,ChantMilliseconds),\n            194=>new(194,checked(acceptedUnixMs+ChantMilliseconds),ChannelMilliseconds),\n            195=>new(195,checked(acceptedUnixMs+ChantMilliseconds+ChannelMilliseconds),CastMilliseconds),\n            _=>throw new ProtocolException(\"fuhu_timing_stage_domain\")\n        };\n    }\n    // Original SpellExhibitionMgr.PlayUI threshold; zero stages create no bar.\n    public static bool ShowsCastbar(uint animationTimeMs)=>animationTimeMs>=100;\n}"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "cc5f8847",
+      "path": "docs/mobile-fuhu-root/LEDGER_SOURCE_PINS.json",
+      "blob": "6c92de90d1f51dfe3253bf892dbc96e74790e874",
+      "sha256": "411a0c0cbf8b66df56c6d64d5a67448e905b2cbcf5e4dcdd396d9997e37e90b8",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/cc5f8847/docs/mobile-fuhu-root/LEDGER_SOURCE_PINS.json",
+      "spans": [
+        {
+          "from": 285,
+          "to": 307,
+          "text": "  \"originalFuhuPins\": \"gs5988037:46=da4b945f8b1d3cbef087310e492ed12add2dcbd7;195=cb1c9c796d98436b3512366524f1b6182490f042;196=6df2e356402ca7f0460911ab830c12075e2519d7\",\n  \"sourceIdentitySha256\": \"2a22bc990a2773b4dfcb791109d9dd04009e0c4fed6fc4485272b6f05ac8e974\",\n  \"sourceL1\": {\n    \"source\": 46,\n    \"display\": 11046,\n    \"level\": 1,\n    \"mana\": 8,\n    \"weaponMask\": 256,\n    \"damageType\": 1,\n    \"series\": 0,\n    \"useAr\": 0,\n    \"targetType\": 2,\n    \"X\": 70,\n    \"Z\": 90,\n    \"PB\": 20,\n    \"PD\": 100,\n    \"PX\": 100,\n    \"subProbability\": 0,\n    \"missile\": 4,\n    \"missileWait\": 18,\n    \"child195Next196\": true\n  },\n  \"currentTest\": {"
+        },
+        {
+          "from": 319,
+          "to": 330,
+          "text": "    \"seriesFactor\": 100,\n    \"knownEnemyRangeMeters\": 1.2,\n    \"stages\": [\n      633,\n      0,\n      433\n    ],\n    \"normalStop\": 1067,\n    \"cooldown\": 4500,\n    \"rootVersions\": [\n      48,\n      49,"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    "exact worlddb 53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7 row-level export",
+    "SpellInfo 11046 spellLevelScript and level association",
+    "level1 spellCastID then auto_Spell_Cast keyed row ProgressStage/UiSpecial/animation fields"
+  ],
+  "no_sdk_or_download": true
+}
