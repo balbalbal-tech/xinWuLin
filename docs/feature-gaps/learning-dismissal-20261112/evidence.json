@@ -1,0 +1,182 @@
+{
+  "schema": "learning-dismissal-source-comparison-v1",
+  "current_ref": "686444d947ae7a9864a64b6328fc9718ea262658",
+  "original_ref": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "scope": "Static source comparison only. No new runtime or persistence proof. Conditional early-reopen sequence, not reproduced failure.",
+  "sources": [
+    {
+      "repository": "balbalbal-tech/gs",
+      "ref": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "path": "script/global/技能树操作.lua",
+      "bytes": 3661,
+      "encoding": "gbk",
+      "byte_verification": "Connector decoded text re-encoded as GBK; exact Git blob SHA1 matched",
+      "git_blob": "f29dd8887093ed360db3112f39abd7e5b8ec1c94",
+      "sha256": "e00f08664e7e00b68f30326e767edbf6db5038b469599fc05ca36317847db361",
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/global/%E6%8A%80%E8%83%BD%E6%A0%91%E6%93%8D%E4%BD%9C.lua",
+      "excerpts": [
+        {
+          "start_line": 39,
+          "end_line": 66,
+          "text": "function canlearnskill(id)\n     local skillLevel = GetSkillLevel(id)\n   if skillLevel==nil\tthen\n   return 0\n  end\n            if (GetLevel() >= LinearValue(skillLevel + 1, 2, SKILLS[id][\"levelless\"][1], SKILLS[id])) then\t-- 检查玩家等级\n   local needExp = get_learn_need_exp(id)\n     if (GetExp() >= needExp)  then\t--检查经验值\n         --if (GetReputation() >= LinearValue(skillLevel + 1, 4, SKILLS[id][\"levelless\"][1], SKILLS[id])) then\t--检查声望\n  i = Calfroskill(id)\t--检查前提技能\n     if (i == 1) then\n       if (GetCash() >= (needExp / 2)) then\t--检查金钱\n  return 1\t--可以学\n else\n  return 6\t--金钱不够\n\t\t \t\tend\n else\n return 5\t--前提技能没学完\n\t\t\tend\n--else\n --return 4\t--声望不够\n\t\t--end\nelse\n return 3\t--经验值不够\n\tend\n  else\n return 2\t--等级不够\n  end",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/global/%E6%8A%80%E8%83%BD%E6%A0%91%E6%93%8D%E4%BD%9C.lua#L39-L66"
+        },
+        {
+          "start_line": 70,
+          "end_line": 100,
+          "text": "function learnskill(id)\n   local skillLevel = GetSkillLevel(id)\n    if (skillLevel == nil) then\nreturn\n\tend\n\n    if (skillLevel >= SKILLS[id][SKILLS[id][\"levelless\"][1]][1]) then\nreturn\n\tend\n\n   local needExp = get_learn_need_exp(id)\n\n   local needRep = 0\n        local needRepBefore = LinearValue(skillLevel + 1, 4, SKILLS[id][\"levelless\"][1], SKILLS[id])\n    if (needRepBefore ~= nil) then\n  needRep = floor(needRepBefore)\n\tend\n\n   local tipbeforelearn = beforelearnskill(id)\n    if (type(tipbeforelearn) == \"string\") then\n  tipbeforelearn = tipbeforelearn..\"<enter>\"\nelse\n  tipbeforelearn = \"\"\n\tend\n\n    if (HaveLearnedSkill(id) == 0) then\n                Say(tipbeforelearn..\"修习此武功需要\"..needRep..\"点声望，并且消耗\"..needExp..\"点经验和\"..floor(needExp/2)..\"个铜钱，你确定吗？\",2,\"确定/yeslearn\",\"放弃/no\")\nelse\n                Say(tipbeforelearn..\"修习此武功需要\"..needRep..\"点声望，并且消耗\"..needExp..\"点经验和\"..floor(needExp/2)..\"个铜钱，你确定吗？\",2,\"确定/yeslearn\",\"放弃/no\")\n\tend\nend",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/global/%E6%8A%80%E8%83%BD%E6%A0%91%E6%93%8D%E4%BD%9C.lua#L70-L100"
+        },
+        {
+          "start_line": 103,
+          "end_line": 137,
+          "text": "function yeslearn()\n  id = GetLearningSkill()\n    if (id == nil) then\nreturn\n\tend\n\n  n = canlearnskill(id)\n   if (n==0) then\n  return\n \tend\t\n   if (n==1) then\n  skillLevel = GetSkillLevel(id)\n    if (skillLevel == nil) then\nreturn\n\t\tend\n\n  needExp = get_learn_need_exp(id)\nModifyExp(-needExp)\t--扣除经验\n Pay(floor(needExp/2))\t--扣除金钱\n \n    if (HaveLearnedSkill(id)) == 0 then\n LearnSkill(id)\t\t--学会技能\n  else\n  LevelUpSkill(id)\t--升级技能\n\t\tend\n\nafterlearnskill(id)\n\n\tend\nshowlimit(n)\t--反馈信息给玩家\n\nend;\n\nfunction no()\nend;",
+          "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/global/%E6%8A%80%E8%83%BD%E6%A0%91%E6%93%8D%E4%BD%9C.lua#L103-L137"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "686444d947ae7a9864a64b6328fc9718ea262658",
+      "path": "client/Business/BusinessMain.MobileCombatLesson.cs",
+      "bytes": 7608,
+      "encoding": "utf-8",
+      "byte_verification": "UTF-8 exact Git blob SHA1 matched",
+      "git_blob": "ca6523957187933d5171f294acc8b4ef67e15149",
+      "sha256": "7148e5799f5631db579784fa03ce03a058aa5181d43e94ea680d609faa2306cc",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/686444d947ae7a9864a64b6328fc9718ea262658/client/Business/BusinessMain.MobileCombatLesson.cs",
+      "excerpts": [
+        {
+          "start_line": 23,
+          "end_line": 61,
+          "text": "    private void OpenMobileCombatLesson(MobileNpcSelection selected, int skillId = 35, bool inspectOnly = false)\n    {\n        if(selected.Owner.EnableEquipmentCombat&&skillId!=35)\n        { _ui.SetStatus(\"NEW装备属性测试仅开放罗汉拳；其他技能尚未接入原属性算子。\");return; }\n        if (skillId is not (35 or 36 or 38 or 39 or 41 or 46) || skillId == 36 && !selected.Owner.CanUseCombatSecond || skillId == 46 && !selected.Owner.CanUseCombatFuhu || skillId == 39 && !selected.Owner.CanUseCombatWenshu || skillId == 38 && !selected.Owner.CanUseCombatWeituo || skillId == 41 && !selected.Owner.CanUseCombatDaxumi) return;\n        _mobileCombatLessonSkillId = skillId; _mobileCombatInspectOnly = inspectOnly; _mobileCombatLessonOpenQueued = false;\n        _mobileCombatLessonDeath = selected.Entry.DeathIdentity;\n        if (!MobileCombatLessonOwnerCurrent(selected)) return;\n        CloseMobileStarter261();\n        _mobileCombatLessonSelection = selected;\n        _mobileCombatLessonPriorState = selected.Owner.CombatPractice.Lesson;\n        _mobileCombatLessonSignature = \"\";\n        bool queued = inspectOnly ? selected.Owner.TryRequestEquipmentInspection() : selected.Owner.TryRequestCombatPracticeState();\n        _mobileCombatLessonOpenAfterState = !inspectOnly && queued;\n        RenderMobileCombatLesson(selected);\n        if (!queued) _ui.ShowMobileCombatLessonError(\"练习状态查询未发出，请关闭后重新交谈。\");\n    }\n    private void CloseMobileCombatLesson()\n    {\n        _mobileCombatLessonSelection?.Owner.DismissEquipmentInspection(); _mobileCombatInspectOnly = false;\n        _mobileCombatLessonSelection = null; _mobileCombatLessonDeath = _mobileCombatLessonToken = null;\n        _mobileCombatLessonOpenAfterState = _mobileCombatLessonOpenQueued = false;\n        _mobileCombatLessonPriorState = null; _mobileCombatLessonSkillId = 35; _mobileCombatLessonSignature = \"\";\n        _ui?.CloseMobileCombatLesson();\n    }\n    private void ProcessMobileCombatLesson()\n    {\n        if (_mobileCombatLessonSelection is not { } selected) return;\n        if (!MobileCombatLessonOwnerCurrent(selected) || !_ui.MobileCombatLessonOpen)\n        { CloseMobileCombatLesson(); return; }\n        var snapshot = selected.Owner.CombatPractice;\n        if (_mobileCombatLessonOpenAfterState && snapshot.State == MobileCombatPracticeLoadState.Ready && snapshot.Lesson is not null &&\n            !ReferenceEquals(snapshot.Lesson, _mobileCombatLessonPriorState))\n        {\n            _mobileCombatLessonOpenAfterState = false;\n            _mobileCombatLessonOpenQueued = selected.Owner.TryOpenCombatPractice(_mobileCombatLessonSkillId);\n            if (!_mobileCombatLessonOpenQueued)\n            { RenderMobileCombatLesson(selected); _ui.ShowMobileCombatLessonError(\"练习教学请求未发出，请关闭后重新交谈。\"); return; }\n        }",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/686444d947ae7a9864a64b6328fc9718ea262658/client/Business/BusinessMain.MobileCombatLesson.cs#L23-L61"
+        },
+        {
+          "start_line": 69,
+          "end_line": 84,
+          "text": "        string signature = $\"{_mobileCombatInspectOnly}:{inspectionText}:{skillId}:{_mobileCombatLessonOpenQueued}:{lesson?.OfferedSkillId}:{snapshot.State}:{snapshot.Error}:{lesson?.RequestId}:{lesson?.ActorRevision}:{lesson?.PlayerRevision}:{lesson?.LearningToken}:{lesson?.CanLearn}:{lesson?.CanSupply}:{lesson?.Learned.Count}:{lesson?.Combat?.Gas}:{lesson?.Combat?.MaxGas}:{lesson?.Combat?.PendingCastId}\";\n        if (_mobileCombatLessonSignature == signature) return;\n        _mobileCombatLessonSignature = signature;\n        var token = new object(); _mobileCombatLessonToken = token;\n        string actor = selected.Owner.Presentation.Hero is { } hero ? selected.Owner.Presentation.CurrentName(hero.Guid) : \"\";\n        _ui.ShowMobileCombatLesson(snapshot, token, actor, skillId, _mobileCombatLessonOpenQueued, () =>\n        {\n            if (_mobileCombatInspectOnly)\n                return ReferenceEquals(_mobileCombatLessonToken, token) && ReferenceEquals(_mobileCombatLessonSelection, selected) &&\n                    MobileCombatLessonOwnerCurrent(selected) && _ui.MobileCombatLessonCurrent(token) && selected.Owner.TryRequestEquipmentInspection();\n            if (!ReferenceEquals(_mobileCombatLessonToken, token) || !ReferenceEquals(_mobileCombatLessonSelection, selected) ||\n                !MobileCombatLessonOwnerCurrent(selected) || !_ui.MobileCombatLessonCurrent(token) ||\n                !ReferenceEquals(lesson, selected.Owner.CombatPractice.Lesson) || !_mobileCombatLessonOpenQueued ||\n                skillId != _mobileCombatLessonSkillId || skillId == 36 && !selected.Owner.CanUseCombatSecond || skillId == 46 && !selected.Owner.CanUseCombatFuhu || skillId == 39 && !selected.Owner.CanUseCombatWenshu || skillId == 38 && !selected.Owner.CanUseCombatWeituo || skillId == 41 && !selected.Owner.CanUseCombatDaxumi) return false;\n            bool queued = selected.Owner.TryLearnCombatPractice(skillId);\n            if (!queued) _ui.ShowMobileCombatLessonError(\"学习请求未发出，请关闭后重新交谈。\");",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/686444d947ae7a9864a64b6328fc9718ea262658/client/Business/BusinessMain.MobileCombatLesson.cs#L69-L84"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "686444d947ae7a9864a64b6328fc9718ea262658",
+      "path": "client/UI/GameUi.MobileCombatLesson.cs",
+      "bytes": 9598,
+      "encoding": "utf-8",
+      "byte_verification": "UTF-8 exact Git blob SHA1 matched",
+      "git_blob": "9c6a6c333a9f7a8f7df0740478d1ae84db01e168",
+      "sha256": "655b3b7c194417b63b2ae0c0075ac201c2cec1301d1ebeab56cf74f15630fcf5",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/686444d947ae7a9864a64b6328fc9718ea262658/client/UI/GameUi.MobileCombatLesson.cs",
+      "excerpts": [
+        {
+          "start_line": 13,
+          "end_line": 17,
+          "text": "    internal void CloseMobileCombatLesson()\n    {\n        if (MobileCombatLessonOpen) CloseModal();\n        _mobileCombatLessonPanel = null; _mobileCombatLessonViewToken = null; _mobileCombatLessonActionButton = null;\n    }",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/686444d947ae7a9864a64b6328fc9718ea262658/client/UI/GameUi.MobileCombatLesson.cs#L13-L17"
+        },
+        {
+          "start_line": 34,
+          "end_line": 40,
+          "text": "        bool ready = contactQueued && snapshot.State == MobileCombatPracticeLoadState.Ready && state is { Enabled: true, Saved: true };\n        bool learned = state is { Enabled: true, Saved: true } &&\n            state.Learned.Count(skill => skill.Id == skillId && skill.BaseLevel == 1 && skill.EffectiveLevel == 1) == 1;\n        bool secondary = skillId != 35, fuhu = skillId == 46;\n        string name = skillId switch { 36 => \"迦叶腿\", 38 => \"韦陀拳\", 41 => \"大须弥掌\", 39 => \"文殊出云腿\", 46 => \"伏虎气功\", _ => \"罗汉拳\" };\n        bool offered = state?.OfferedSkillId == skillId || !secondary && state?.OfferedSkillId is null;\n        bool canLearn = ready && !learned && offered && state is { CanLearn: true, LearningToken.Length: > 0 };",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/686444d947ae7a9864a64b6328fc9718ea262658/client/UI/GameUi.MobileCombatLesson.cs#L34-L40"
+        },
+        {
+          "start_line": 43,
+          "end_line": 55,
+          "text": "        string status = snapshot.State switch\n        {\n            MobileCombatPracticeLoadState.Loading => \"正在等待服务器处理练习请求…\",\n            MobileCombatPracticeLoadState.Error => \"练习未完成：\" + snapshot.Error,\n            MobileCombatPracticeLoadState.Ready when learned && secondary => name + \"1级已学习并保存。技能栏以服务器记录为准。\",\n            MobileCombatPracticeLoadState.Ready when learned && canSupply =>\n                \"罗汉拳1级已学习并保存。服务器允许NEW测试供给，请点击补给按钮确认。\",\n            MobileCombatPracticeLoadState.Ready when learned && full => \"罗汉拳1级已学习并保存。练习资源 Gas 已满，无需补给。\",\n            MobileCombatPracticeLoadState.Ready when learned && state?.Combat is { PendingCastId.Length: > 0 } =>\n                \"服务器仍有待完成的施放，当前不能补给练习资源 Gas。\",\n            MobileCombatPracticeLoadState.Ready when learned =>\n                \"罗汉拳1级已学习并保存。服务器当前未允许补给；请停稳、等待施放结束后重新交谈。\",\n            MobileCombatPracticeLoadState.Ready when canLearn => \"服务器允许学习\" + name + \"1级。请确认。\",",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/686444d947ae7a9864a64b6328fc9718ea262658/client/UI/GameUi.MobileCombatLesson.cs#L43-L55"
+        },
+        {
+          "start_line": 87,
+          "end_line": 95,
+          "text": "        }\n        string actionText = inspectOnly ? \"刷新服务器测试属性\" : learned ? secondary ? name + \"已学习\" : \"补充练习资源 Gas\" : \"确认学习\" + name;\n        Add(actionText, inspectOnly ? \"MobileEquipmentInspectionRefresh\" : learned && !secondary ? \"MobileCombatSupplyGas\" : \"MobileCombatLearn\" + skillId, 0,\n            inspectOnly ? snapshot.State != MobileCombatPracticeLoadState.Loading : canLearn || canSupply, () =>\n        {\n            bool queued = !inspectOnly && canSupply ? supply() : learn();\n            if (queued && _mobileCombatLessonActionButton is { } b && GodotObject.IsInstanceValid(b)) b.Disabled = true;\n        }, true);\n        Add(\"离开\", \"MobileCombatLessonClose\", 1, true, close, false);",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/686444d947ae7a9864a64b6328fc9718ea262658/client/UI/GameUi.MobileCombatLesson.cs#L87-L95"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "686444d947ae7a9864a64b6328fc9718ea262658",
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+      "bytes": 34974,
+      "encoding": "utf-8",
+      "byte_verification": "UTF-8 exact Git blob SHA1 matched",
+      "git_blob": "ca00f4c1aee7640da572e19b6165fc26dd5d8e69",
+      "sha256": "49ef4314904ecf2db561f69870e4b8f29ba162d3d3b47c17cf73ab0906e67845",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/686444d947ae7a9864a64b6328fc9718ea262658/client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+      "excerpts": [
+        {
+          "start_line": 69,
+          "end_line": 75,
+          "text": "    public bool TryRequestCombatPracticeState()=>SubmitCombatPractice(OrdinaryCombatOp.StateRequest,new EmptyRequest());\n    public bool TryOpenCombatPractice()=>TryOpenCombatPractice(35);\n    public bool TryOpenCombatPractice(int skillId)=>CanMutateLivingHero&&AdmitCombatSkill(skillId)&&_combatLesson is {} s&&SubmitCombatPractice(OrdinaryCombatOp.Open,new OrdinaryCombatOpenRequest{LessonSkillId=skillId==35?null:skillId,Generation=s.Generation,MovementSession=s.MovementSession,PositionRevision=s.PositionRevision});\n    public bool TryLearnCombatPractice()=>TryLearnCombatPractice(35);\n    public bool TryLearnCombatPractice(int skillId)=>CanMutateLivingHero&&AdmitCombatSkill(skillId)&&_combatLesson is {CanLearn:true,LearningToken.Length:>0} s&&(s.OfferedSkillId??35)==skillId&&SubmitCombatPractice(OrdinaryCombatOp.Learn,new OrdinaryCombatLearnRequest{LessonSkillId=skillId==35?null:skillId,Generation=s.Generation,MovementSession=s.MovementSession,PositionRevision=s.PositionRevision,LearningToken=s.LearningToken,ExpectedActorRevision=s.ActorRevision,ExpectedPlayerRevision=s.PlayerRevision});\n    private bool AdmitCombatSkill(int skillId)=>skillId==35||!EnableEquipmentCombat&&(skillId==36&&CanUseCombatSecond||skillId==46&&CanUseCombatFuhu||skillId==39&&CanUseCombatWenshu||skillId==38&&CanUseCombatWeituo||skillId==41&&CanUseCombatDaxumi);\n    private bool OwnsCombatSkill(int skillId)=>CanMutateLivingHero&&AdmitCombatSkill(skillId)&&_combatLesson?.Learned.Any(s=>s.Id==skillId&&s.BaseLevel==1&&s.EffectiveLevel==1)==true;",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/686444d947ae7a9864a64b6328fc9718ea262658/client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs#L69-L75"
+        },
+        {
+          "start_line": 91,
+          "end_line": 98,
+          "text": "    private bool SubmitCombatPractice(ushort opcode,Versioned value)\n    {\n        if(!CanUseCombatPractice||_combatPending is not null)return false;\n        _combatSending=true;\n        try{_combatPending=SendControl(opcode,value);_combatOpcode=opcode;_combatState=MobileCombatPracticeLoadState.Loading;_combatError=\"\";return true;}\n        finally{_combatSending=false;}\n    }\n    private static bool IsCombatPracticeRequest(ushort opcode)=>opcode is OrdinaryCombatOp.StateRequest or OrdinaryCombatOp.Open or OrdinaryCombatOp.Learn or OrdinaryCombatOp.Supply or OrdinaryCombatOp.Rebuild;",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/686444d947ae7a9864a64b6328fc9718ea262658/client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs#L91-L98"
+        },
+        {
+          "start_line": 123,
+          "end_line": 137,
+          "text": "        }\n        OrdinaryCombatState? state;bool accepted=true;string code=\"\";string id;ushort request;\n        if(packet.Opcode==OrdinaryCombatOp.State){var s=ReadControl<OrdinaryCombatState>(packet);state=s;id=s.RequestId;request=OrdinaryCombatOp.StateRequest;accepted=s.Enabled&&string.IsNullOrEmpty(s.Code);code=s.Code;}\n        else if(packet.Opcode==OrdinaryCombatOp.Reply){var r=ReadControl<OrdinaryCombatReply>(packet);state=r.State;id=r.RequestId;request=r.RequestOpcode;accepted=r.Accepted;code=r.Code;}\n        else throw new InvalidDataException(\"mobile_combat_control_opcode\");\n        if(id!=_combatPending)return;\n        if(request!=_combatOpcode||!IsCombatPracticeRequest(request))throw new InvalidDataException(\"mobile_combat_correlation\");\n        if(!Correlate(id,request))return;\n        if(state?.MissileImpacts is not null)throw new InvalidDataException(\"mobile_combat_authorization_replay\");\n        if(state is not null)ValidateCombatLesson(state);\n        ObserveEquipmentInspection(id,state);\n        ObserveTestPreparationCombat(id,request,accepted,state);\n        ObserveTestSupplyReply(id,request,accepted,state,code);\n        _combatPending=null;ObserveCombatPracticeCooldown(state);ObserveCombatDaxumiWindow(state);ObserveBasicAttackState(state);if(state is not null)ObserveBasicAttackTerminal(state);_combatLesson=state;BindCombatRebuildTarget(state);_combatState=accepted?MobileCombatPracticeLoadState.Ready:MobileCombatPracticeLoadState.Error;_combatError=code;\n    }",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/686444d947ae7a9864a64b6328fc9718ea262658/client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs#L123-L137"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "686444d947ae7a9864a64b6328fc9718ea262658",
+      "path": "client/Business/BusinessMain.MobileStarter261.cs",
+      "bytes": 16134,
+      "encoding": "utf-8",
+      "byte_verification": "UTF-8 exact Git blob SHA1 matched",
+      "git_blob": "c269839663ed825ec0d71cafdc6f4ebb37cfa4b3",
+      "sha256": "b016873bf978cbfb92ee5d21e01ff421258cc3afebf7e2ef44998dd92207b86a",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/686444d947ae7a9864a64b6328fc9718ea262658/client/Business/BusinessMain.MobileStarter261.cs",
+      "excerpts": [
+        {
+          "start_line": 146,
+          "end_line": 184,
+          "text": "            if (!queued) _ui.ShowMobileStarter261LocalError(\"任务请求未发出，请关闭后重新点击当前NPC\");\n            return queued;\n        }, CloseMobileStarter261, selected.Owner.CanUseCombatPractice ? () =>\n        {\n            if (!ReferenceEquals(_mobileStarter261ViewToken, token) || !ReferenceEquals(_mobileStarter261Selection, selected) ||\n                !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token)) return;\n            OpenMobileCombatLesson(selected);\n        } : null, !selected.Owner.EnableEquipmentCombat && selected.Owner.CanUseCombatSecond ? () =>\n        {\n            if (!ReferenceEquals(_mobileStarter261ViewToken, token) || !ReferenceEquals(_mobileStarter261Selection, selected) ||\n                !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token) || selected.Owner.EnableEquipmentCombat || !selected.Owner.CanUseCombatSecond) return;\n            OpenMobileCombatLesson(selected, 36);\n        } : null, !selected.Owner.EnableEquipmentCombat && selected.Owner.CanUseCombatFuhu ? () =>\n        {\n            if (!ReferenceEquals(_mobileStarter261ViewToken, token) || !ReferenceEquals(_mobileStarter261Selection, selected) ||\n                !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token) || selected.Owner.EnableEquipmentCombat || !selected.Owner.CanUseCombatFuhu) return;\n            OpenMobileCombatLesson(selected, 46);\n        } : null, !selected.Owner.EnableEquipmentCombat && selected.Owner.CanUseCombatWenshu ? () =>\n        {\n            if (!ReferenceEquals(_mobileStarter261ViewToken, token) || !ReferenceEquals(_mobileStarter261Selection, selected) ||\n                !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token) || selected.Owner.EnableEquipmentCombat || !selected.Owner.CanUseCombatWenshu) return;\n            OpenMobileCombatLesson(selected, 39);\n        } : null, selected.Owner.CanUseCombatMedicine ? () =>\n        {\n            if (!ReferenceEquals(_mobileStarter261ViewToken, token) || !ReferenceEquals(_mobileStarter261Selection, selected) ||\n                !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token) || !selected.Owner.CanUseCombatMedicine) return;\n            OpenMobileMedicineClaim(selected);\n        } : null, weituoPractice: !selected.Owner.EnableEquipmentCombat && selected.Owner.CanUseCombatWeituo ? () =>\n        {\n            if (!ReferenceEquals(_mobileStarter261ViewToken, token) || !ReferenceEquals(_mobileStarter261Selection, selected) ||\n                !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token) || selected.Owner.EnableEquipmentCombat || !selected.Owner.CanUseCombatWeituo) return;\n            OpenMobileCombatLesson(selected, 38);\n        } : null, daxumiPractice: !selected.Owner.EnableEquipmentCombat && selected.Owner.CanUseCombatDaxumi ? () =>\n        {\n            if (!ReferenceEquals(_mobileStarter261ViewToken, token) || !ReferenceEquals(_mobileStarter261Selection, selected) ||\n                !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token) || selected.Owner.EnableEquipmentCombat || !selected.Owner.CanUseCombatDaxumi) return;\n            OpenMobileCombatLesson(selected, 41);\n        } : null, ironSpear: selected.Owner.CanUseIronSpear ? () =>\n        {",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/686444d947ae7a9864a64b6328fc9718ea262658/client/Business/BusinessMain.MobileStarter261.cs#L146-L184"
+        },
+        {
+          "start_line": 191,
+          "end_line": 203,
+          "text": "                !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token)) return;\n            OpenMobileCombatLesson(selected, 35, inspectOnly: true);\n        } : null, testPreparation: selected.Owner.CanUseCombatPractice ? () =>\n        {\n            if (!ReferenceEquals(_mobileStarter261ViewToken, token) || !ReferenceEquals(_mobileStarter261Selection, selected) ||\n                !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token)) return;\n            OpenMobileTestPreparation(selected);\n        } : null, testSupply: selected.Owner.CanUseCombatMedicine || selected.Owner.CanUseIronSpear ? () =>\n        {\n            if (!ReferenceEquals(_mobileStarter261ViewToken, token) || !ReferenceEquals(_mobileStarter261Selection, selected) ||\n                !MobileStarter261OwnerCurrent(selected) || !_ui.MobileStarter261Current(token)) return;\n            OpenMobileTestSupply(selected);\n        } : null, mapGuide: () =>",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/686444d947ae7a9864a64b6328fc9718ea262658/client/Business/BusinessMain.MobileStarter261.cs#L191-L203"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "686444d947ae7a9864a64b6328fc9718ea262658",
+      "path": "client/UI/GameUi.MobileStarter261.cs",
+      "bytes": 12791,
+      "encoding": "utf-8",
+      "byte_verification": "UTF-8 exact Git blob SHA1 matched",
+      "git_blob": "f96c4ef351a2088b74e0f51b858bd4316df7d4ea",
+      "sha256": "f719a1776a6dbbbb148449638194a0234d14bb302bb8622acf80284c47847692",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/686444d947ae7a9864a64b6328fc9718ea262658/client/UI/GameUi.MobileStarter261.cs",
+      "excerpts": [
+        {
+          "start_line": 85,
+          "end_line": 103,
+          "text": "                bool equip=item.EquipmentSlot==0;\n                Add((equip?\"装备 \":\"卸下 \")+item.Name,\"MobileTaskEquipment\"+item.InstanceId,\n                    snapshot.State==MobileStarter261LoadState.Ready&&reply.Accepted,()=>equipItem(item.InstanceId,equip),\n                    \"NEW：服务器验证真实实例、来源资格与当前会话；只改变所在背包/武器位，不授予战斗属性\",false);\n            }\n        if (testPreparation is not null)\n            Add(\"一键准备已开放测试（NEW）\", \"MobileTestPreparationEntry\", ready, () => { testPreparation(); return false; }, \"逐项确认原261任务、真实2级及当前已开放技能；不升60、不领取药品装备，停止后保留已保存项目\", false);\n        if (testSupply is not null)\n            Add(\"领取当前测试补给（NEW）\", \"MobileTestSupplyEntry\", ready, () => { testSupply(); return false; }, \"按当前能力逐项领取HP/MP药、铁枪、竹木弓、水火棍、判官笔、柳叶双刀、飞鱼手、柳叶刀、黑铁爪与新手匕首；每种一次，已领跳过，不升级、不换装、不传送\", false);\n        if (practice is not null)\n            Add(\"练习罗汉拳（NEW）\", \"MobileCombatPracticeLesson\", ready, () => { practice(); return false; }, \"明确的本地练习教学；服务器确认后才能获得技能\", false);\n        if (secondPractice is not null)\n            Add(\"练习迦叶腿（NEW）\", \"MobileCombatSecondLesson\", ready, () => { secondPractice(); return false; }, \"明确的第二招练习教学；需服务器实际确认并保存\", false);\n        if (fuhuPractice is not null)\n            Add(\"练习伏虎气功（NEW）\", \"MobileCombatFuhuLesson\", ready, () => { fuhuPractice(); return false; }, \"真实学习记录后开放第三栏；消耗MP8，命中粒子形状尚未恢复\", false);\n        if (wenshuPractice is not null)\n            Add(\"练习文殊出云腿（NEW）\", \"MobileCombatWenshuLesson\", ready, () => { wenshuPractice(); return false; }, \"需真实已学罗汉拳与服务器保存39；消耗Gas2，逐条实际命中反馈\", false);\n        if (daxumiPractice is not null)\n            Add(\"练习大须弥掌（NEW）\", \"MobileCombatDaxumiLesson\", ready, () => { daxumiPractice(); return false; }, \"需真实已学韦陀拳；发动窗口和Gas均由服务器确认\", false);",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/686444d947ae7a9864a64b6328fc9718ea262658/client/UI/GameUi.MobileStarter261.cs#L85-L103"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Original native dialogue dispatch and transaction guarantees not obtained",
+    "No new Main/Host/Godot run",
+    "Menu 57 historical assertions not learning dismissal tests",
+    "Earlier failures and proof scopes unchanged"
+  ]
+}
