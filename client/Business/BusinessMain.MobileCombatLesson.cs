@@ -7,7 +7,7 @@ public partial class BusinessMain
     private MobileNpcSelection? _mobileCombatLessonSelection;
     private object? _mobileCombatLessonDeath, _mobileCombatLessonToken;
     private bool _mobileCombatLessonOpenAfterState, _mobileCombatLessonOpenQueued;
-    private object? _mobileCombatLessonPriorState;
+    private object? _mobileCombatLessonPriorState, _mobileCombatLessonRenderedState;
     private int _mobileCombatLessonSkillId = 35;
     private bool _mobileCombatInspectOnly;
     private bool _mobileCombatLessonReopenBlocked;
@@ -44,7 +44,7 @@ public partial class BusinessMain
         _mobileCombatLessonSelection?.Owner.DismissEquipmentInspection(); _mobileCombatInspectOnly = false;
         _mobileCombatLessonSelection = null; _mobileCombatLessonDeath = _mobileCombatLessonToken = null;
         _mobileCombatLessonOpenAfterState = _mobileCombatLessonOpenQueued = _mobileCombatLessonReopenBlocked = false;
-        _mobileCombatLessonPriorState = null; _mobileCombatLessonSkillId = 35; _mobileCombatLessonSignature = "";
+        _mobileCombatLessonPriorState = _mobileCombatLessonRenderedState = null; _mobileCombatLessonSkillId = 35; _mobileCombatLessonSignature = "";
         _ui?.CloseMobileCombatLesson();
     }
     private void ProcessMobileCombatLesson()
@@ -70,8 +70,8 @@ public partial class BusinessMain
         string inspectionText = MobileEquipmentInspectionText.Format(selected.Owner.EquipmentInspection);
         string reopenNotice = MobileCombatLessonReopenFeedback.Message(_mobileCombatLessonReopenBlocked, selected.Owner.HasPendingCombatPracticeRequest);
         string signature = $"{reopenNotice}:{_mobileCombatInspectOnly}:{inspectionText}:{skillId}:{_mobileCombatLessonOpenQueued}:{lesson?.OfferedSkillId}:{snapshot.State}:{snapshot.Error}:{lesson?.RequestId}:{lesson?.ActorRevision}:{lesson?.PlayerRevision}:{lesson?.LearningToken}:{lesson?.CanLearn}:{lesson?.CanSupply}:{lesson?.Learned.Count}:{lesson?.Combat?.Gas}:{lesson?.Combat?.MaxGas}:{lesson?.Combat?.PendingCastId}";
-        if (_mobileCombatLessonSignature == signature) return;
-        _mobileCombatLessonSignature = signature;
+        if (_mobileCombatLessonSignature == signature && ReferenceEquals(_mobileCombatLessonRenderedState, lesson)) return;
+        _mobileCombatLessonSignature = signature; _mobileCombatLessonRenderedState = lesson;
         var token = new object(); _mobileCombatLessonToken = token;
         string actor = selected.Owner.Presentation.Hero is { } hero ? selected.Owner.Presentation.CurrentName(hero.Guid) : "";
         _ui.ShowMobileCombatLesson(snapshot, token, actor, skillId, _mobileCombatLessonOpenQueued, () =>

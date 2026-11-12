@@ -1,0 +1,62 @@
+{
+  "baseline_commit": "3ba99fcbe3bffa57d0e7e9507e18118b3a0ec4eb",
+  "completed_utc": "2026-11-12T08:37:47Z",
+  "status": "PASSED_CONTROLLED_CLIENT_REGRESSION",
+  "candidate_source_manifest_sha256": "57e1650cbf124f125b94e64cc8b0deca88711f7e122e8ddcf10ea0e790655947",
+  "guard_sha256": "cf276bd41e5091ffbf3d17bf7f6bef328c642cdf3583a197c574efa2f965efa6",
+  "plan_sha256": "c38d16f7d43df20d01eb4bab79f9f45f1485c97303f80a46b448fb5dd7bec8e7",
+  "receipt_sha256": "3c0c446eb54ceff53977068418417b8768bf392415d0f5e267bb630c08d8c6d7",
+  "commands": [
+    {
+      "name": "MobileCombatLessonReopenFeedback.Checks-compile",
+      "exit_code": 0,
+      "stdout_bytes": 129,
+      "stdout_sha256": "639a1057553b3150953e279df02edd43540a82579258eb5b22909aac2a0df95f",
+      "exact_output_verified": null,
+      "check_count": null
+    },
+    {
+      "name": "MobileCombatLessonReopenFeedback.Checks-run",
+      "exit_code": 0,
+      "stdout_bytes": 1525,
+      "stdout_sha256": "c4e6622a912f7e46198131a7834171fa0dc01ee896b313c5c6d24503eb1bd636",
+      "exact_output_verified": true,
+      "check_count": 24
+    },
+    {
+      "name": "MobileCombatLessonSnapshotIdentity.Checks-compile",
+      "exit_code": 0,
+      "stdout_bytes": 129,
+      "stdout_sha256": "639a1057553b3150953e279df02edd43540a82579258eb5b22909aac2a0df95f",
+      "exact_output_verified": null,
+      "check_count": null
+    },
+    {
+      "name": "MobileCombatLessonSnapshotIdentity.Checks-run",
+      "exit_code": 0,
+      "stdout_bytes": 599,
+      "stdout_sha256": "933013142800c3996fbdc1025de52bd05242dd1fa1e76abb58542387c98a54c7",
+      "exact_output_verified": true,
+      "check_count": 10
+    }
+  ],
+  "total_seconds": 4.347,
+  "max_sampled_rss_bytes": 167649280,
+  "counted_run_output_bytes": 8124133,
+  "combined_command_log_bytes": 2382,
+  "identities_unchanged": true,
+  "lock_release_confirmed": true,
+  "historical19_20_rerun": false,
+  "live_map25_sender_proven": false,
+  "live_game_reproduced": false,
+  "exclusions": [
+    "full Main",
+    "Host",
+    "Store",
+    "TCP",
+    "native Godot",
+    "real Daxumi clock",
+    "real map25 sender",
+    "in-game acceptance"
+  ]
+}
