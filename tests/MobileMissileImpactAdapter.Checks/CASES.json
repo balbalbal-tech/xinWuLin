@@ -1,0 +1,298 @@
+{
+  "planned_cases": 48,
+  "expected_stdout_lines": [
+    "CHECK:root38_195_owned_cast",
+    "CHECK:root38_authorized_two_target_fifo",
+    "CHECK:root38_next_batch_same_uid_ordinal",
+    "CHECK:root38_normal_terminal_after_hurts",
+    "CHECK:root38_robustness_terminal_before_hurts",
+    "CHECK:root38_real82_refresh_keeps_creation",
+    "CHECK:root38_real83_recreate_rejects_old_queue",
+    "CHECK:root39_195_owned_cast",
+    "CHECK:root39_authorized_two_target_fifo",
+    "CHECK:root39_next_batch_same_uid_ordinal",
+    "CHECK:root39_normal_terminal_after_hurts",
+    "CHECK:root39_robustness_terminal_before_hurts",
+    "CHECK:root39_real82_refresh_keeps_creation",
+    "CHECK:root39_real83_recreate_rejects_old_queue",
+    "CHECK:root41_195_owned_cast",
+    "CHECK:root41_authorized_two_target_fifo",
+    "CHECK:root41_next_batch_same_uid_ordinal",
+    "CHECK:root41_normal_terminal_after_hurts",
+    "CHECK:root41_robustness_terminal_before_hurts",
+    "CHECK:root41_real82_refresh_keeps_creation",
+    "CHECK:root41_real83_recreate_rejects_old_queue",
+    "CHECK:stage_reject_serial",
+    "CHECK:stage_reject_instance",
+    "CHECK:stage_reject_caster",
+    "CHECK:stage_reject_display",
+    "CHECK:stage_reject_level",
+    "CHECK:stage_duplicate_no_second_event",
+    "CHECK:stage_replaced_target_rejected",
+    "CHECK:batch_before195_rejected",
+    "CHECK:batch_reject_serial",
+    "CHECK:batch_reject_instance",
+    "CHECK:batch_reject_generation",
+    "CHECK:batch_reject_session",
+    "CHECK:batch_reject_display",
+    "CHECK:batch_unconsumed_queue_rejected",
+    "CHECK:batch_invalid_second_item_atomic",
+    "CHECK:hurt_without_authorization_rejected",
+    "CHECK:hurt_reject_target",
+    "CHECK:hurt_reject_attacker",
+    "CHECK:hurt_reject_display",
+    "CHECK:hurt_reject_damage",
+    "CHECK:hurt_reject_hp",
+    "CHECK:hurt_reject_result",
+    "CHECK:scope_retirement_rejects_queued_hurt",
+    "CHECK:local_retirement_and_new_cast_no_old_queue",
+    "CHECK:changed_revision_reject_actor",
+    "CHECK:changed_revision_reject_player",
+    "CHECK:outer_boundary_false_never_admits_world",
+    "PASS48"
+  ],
+  "cases": [
+    {
+      "label": "root38_195_owned_cast",
+      "classification": "producer-shaped positive",
+      "expected_rejection": null
+    },
+    {
+      "label": "root38_authorized_two_target_fifo",
+      "classification": "producer-shaped positive",
+      "expected_rejection": "mobile_combat_impact_authorization_missing"
+    },
+    {
+      "label": "root38_next_batch_same_uid_ordinal",
+      "classification": "producer-shaped positive",
+      "expected_rejection": "mobile_combat_impact_batch_target"
+    },
+    {
+      "label": "root38_normal_terminal_after_hurts",
+      "classification": "producer-shaped positive",
+      "expected_rejection": null
+    },
+    {
+      "label": "root38_robustness_terminal_before_hurts",
+      "classification": "extra robustness injection; not actual sender ordering",
+      "expected_rejection": null
+    },
+    {
+      "label": "root38_real82_refresh_keeps_creation",
+      "classification": "controlled lifecycle injection; no claimed interleaving inside server publication",
+      "expected_rejection": null
+    },
+    {
+      "label": "root38_real83_recreate_rejects_old_queue",
+      "classification": "controlled lifecycle injection; no claimed interleaving inside server publication",
+      "expected_rejection": "mobile_combat_impact_authorization_mismatch"
+    },
+    {
+      "label": "root39_195_owned_cast",
+      "classification": "producer-shaped positive",
+      "expected_rejection": null
+    },
+    {
+      "label": "root39_authorized_two_target_fifo",
+      "classification": "producer-shaped positive",
+      "expected_rejection": "mobile_combat_impact_authorization_missing"
+    },
+    {
+      "label": "root39_next_batch_same_uid_ordinal",
+      "classification": "producer-shaped positive",
+      "expected_rejection": "mobile_combat_impact_batch_target"
+    },
+    {
+      "label": "root39_normal_terminal_after_hurts",
+      "classification": "producer-shaped positive",
+      "expected_rejection": null
+    },
+    {
+      "label": "root39_robustness_terminal_before_hurts",
+      "classification": "extra robustness injection; not actual sender ordering",
+      "expected_rejection": null
+    },
+    {
+      "label": "root39_real82_refresh_keeps_creation",
+      "classification": "controlled lifecycle injection; no claimed interleaving inside server publication",
+      "expected_rejection": null
+    },
+    {
+      "label": "root39_real83_recreate_rejects_old_queue",
+      "classification": "controlled lifecycle injection; no claimed interleaving inside server publication",
+      "expected_rejection": "mobile_combat_impact_authorization_mismatch"
+    },
+    {
+      "label": "root41_195_owned_cast",
+      "classification": "producer-shaped positive",
+      "expected_rejection": null
+    },
+    {
+      "label": "root41_authorized_two_target_fifo",
+      "classification": "producer-shaped positive",
+      "expected_rejection": "mobile_combat_impact_authorization_missing"
+    },
+    {
+      "label": "root41_next_batch_same_uid_ordinal",
+      "classification": "producer-shaped positive",
+      "expected_rejection": "mobile_combat_impact_batch_target"
+    },
+    {
+      "label": "root41_normal_terminal_after_hurts",
+      "classification": "producer-shaped positive",
+      "expected_rejection": null
+    },
+    {
+      "label": "root41_robustness_terminal_before_hurts",
+      "classification": "extra robustness injection; not actual sender ordering",
+      "expected_rejection": null
+    },
+    {
+      "label": "root41_real82_refresh_keeps_creation",
+      "classification": "controlled lifecycle injection; no claimed interleaving inside server publication",
+      "expected_rejection": null
+    },
+    {
+      "label": "root41_real83_recreate_rejects_old_queue",
+      "classification": "controlled lifecycle injection; no claimed interleaving inside server publication",
+      "expected_rejection": "mobile_combat_impact_authorization_mismatch"
+    },
+    {
+      "label": "stage_reject_serial",
+      "classification": "controlled-negative",
+      "expected_rejection": "mobile_combat_stage_owner"
+    },
+    {
+      "label": "stage_reject_instance",
+      "classification": "controlled-negative",
+      "expected_rejection": "mobile_combat_stage_owner"
+    },
+    {
+      "label": "stage_reject_caster",
+      "classification": "controlled-negative",
+      "expected_rejection": "mobile_combat_stage_owner"
+    },
+    {
+      "label": "stage_reject_display",
+      "classification": "controlled-negative",
+      "expected_rejection": "mobile_combat_stage_owner"
+    },
+    {
+      "label": "stage_reject_level",
+      "classification": "controlled-negative",
+      "expected_rejection": "mobile_combat_stage_owner"
+    },
+    {
+      "label": "stage_duplicate_no_second_event",
+      "classification": "controlled-negative",
+      "expected_rejection": "mobile_combat_duplicate_root_stage"
+    },
+    {
+      "label": "stage_replaced_target_rejected",
+      "classification": "controlled-negative",
+      "expected_rejection": "mobile_combat_target_owner"
+    },
+    {
+      "label": "batch_before195_rejected",
+      "classification": "controlled-negative",
+      "expected_rejection": "mobile_combat_impact_batch_owner"
+    },
+    {
+      "label": "batch_reject_serial",
+      "classification": "controlled-negative",
+      "expected_rejection": "mobile_combat_impact_batch_owner"
+    },
+    {
+      "label": "batch_reject_instance",
+      "classification": "controlled-negative",
+      "expected_rejection": "mobile_combat_impact_batch_owner"
+    },
+    {
+      "label": "batch_reject_generation",
+      "classification": "controlled-negative",
+      "expected_rejection": "mobile_combat_impact_batch_owner"
+    },
+    {
+      "label": "batch_reject_session",
+      "classification": "controlled-negative",
+      "expected_rejection": "mobile_combat_impact_batch_owner"
+    },
+    {
+      "label": "batch_reject_display",
+      "classification": "controlled-negative",
+      "expected_rejection": "mobile_combat_impact_batch_owner"
+    },
+    {
+      "label": "batch_unconsumed_queue_rejected",
+      "classification": "controlled-negative",
+      "expected_rejection": "mobile_combat_impact_batch_owner"
+    },
+    {
+      "label": "batch_invalid_second_item_atomic",
+      "classification": "controlled-negative",
+      "expected_rejection": "mobile_combat_impact_batch_target"
+    },
+    {
+      "label": "hurt_without_authorization_rejected",
+      "classification": "controlled-negative",
+      "expected_rejection": "mobile_combat_impact_authorization_missing"
+    },
+    {
+      "label": "hurt_reject_target",
+      "classification": "controlled-negative",
+      "expected_rejection": "mobile_combat_impact_authorization_mismatch"
+    },
+    {
+      "label": "hurt_reject_attacker",
+      "classification": "controlled-negative",
+      "expected_rejection": "mobile_combat_impact_authorization_mismatch"
+    },
+    {
+      "label": "hurt_reject_display",
+      "classification": "controlled-negative",
+      "expected_rejection": "mobile_combat_impact_authorization_mismatch"
+    },
+    {
+      "label": "hurt_reject_damage",
+      "classification": "controlled-negative",
+      "expected_rejection": "mobile_combat_impact_authorization_mismatch"
+    },
+    {
+      "label": "hurt_reject_hp",
+      "classification": "controlled-negative",
+      "expected_rejection": "mobile_combat_impact_authorization_mismatch"
+    },
+    {
+      "label": "hurt_reject_result",
+      "classification": "controlled-negative",
+      "expected_rejection": "mobile_combat_impact_authorization_mismatch"
+    },
+    {
+      "label": "scope_retirement_rejects_queued_hurt",
+      "classification": "controlled-negative",
+      "expected_rejection": "mobile_combat_impact_authorization_mismatch"
+    },
+    {
+      "label": "local_retirement_and_new_cast_no_old_queue",
+      "classification": "controlled-negative",
+      "expected_rejection": "mobile_combat_impact_authorization_missing"
+    },
+    {
+      "label": "changed_revision_reject_actor",
+      "classification": "controlled-negative",
+      "expected_rejection": "mobile_combat_changed_owner"
+    },
+    {
+      "label": "changed_revision_reject_player",
+      "classification": "controlled-negative",
+      "expected_rejection": "mobile_combat_changed_owner"
+    },
+    {
+      "label": "outer_boundary_false_never_admits_world",
+      "classification": "controlled-negative",
+      "expected_rejection": "mobile_combat_world_scope"
+    }
+  ],
+  "counts_are_scenarios_not_number_of_Need_assertions": true,
+  "status": "NOT_RUN"
+}

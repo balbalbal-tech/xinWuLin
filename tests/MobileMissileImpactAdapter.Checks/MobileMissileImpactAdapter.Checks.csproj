@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings><Nullable>enable</Nullable><LangVersion>12</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems><UseSharedCompilation>false</UseSharedCompilation>
+    <DebugType>portable</DebugType><ChecksumAlgorithm>SHA256</ChecksumAlgorithm><EmbedAllSources>true</EmbedAllSources>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Jianxia2.Client"><HintPath>$(ClientAssemblyPath)</HintPath><Aliases>ProductionClient</Aliases></Reference>
+    <Reference Include="Jianxia2.Shared"><HintPath>$(SharedAssemblyPath)</HintPath></Reference>
+    <Reference Include="MobileWorldProtocol"><HintPath>$(WorldProtocolAssemblyPath)</HintPath></Reference>
+    <Reference Include="MobileAttributeProtocol"><HintPath>$(AttributeProtocolAssemblyPath)</HintPath></Reference>
+    <Compile Include="GlobalUsings.cs;Fixture.cs;Program.cs;LoadedIdentity.cs;generated/*.cs" />
+  </ItemGroup>
+</Project>

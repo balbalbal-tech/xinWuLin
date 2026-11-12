@@ -1,0 +1,246 @@
+{
+  "status": "ACTUAL_COMPILE0_RUN0_48_OUTER_ACCEPTED",
+  "completed_utc": "2026-11-12T12:39:36Z",
+  "source_base_commit": "df7a8dfe65295f7e7ac26a3733f267b4c0feaf29",
+  "production_changes": 0,
+  "actual_exit_codes": [
+    0,
+    0
+  ],
+  "named_scenarios": 48,
+  "count_semantics": "Scenario count, not the number of internal assertions",
+  "ordered_CHECK_and_PASS_verified": true,
+  "warnings": [
+    {
+      "code": "CS2023",
+      "message": "Ignoring /noconfig option because it was specified in a response file"
+    },
+    {
+      "code": "CS0414",
+      "message": "The field 'MobileBootstrapClient._combatHasSpeed' is assigned but its value is never used"
+    }
+  ],
+  "warning_count": 2,
+  "timings_seconds": {
+    "compile": 1.022,
+    "run": 0.442,
+    "whole": 4.2
+  },
+  "sampled_limits": {
+    "wall_seconds": 150,
+    "max_rss_bytes": 1073741824,
+    "max_output_bytes": 67108864,
+    "max_log_bytes": 1048576,
+    "monitor_period_seconds": 0.02,
+    "gc_heap_limit_bytes": 536870912,
+    "min_visible_memory_bytes": 2147483648,
+    "min_disk_bytes": 1073741824
+  },
+  "measurements": {
+    "max_sampled_rss_bytes": 196399104,
+    "max_sampled_output_bytes": 30251437,
+    "log_bytes": 2233,
+    "hard_cgroup_limit": "unknown",
+    "enforcement": "sampled process-tree RSS/output watchdog, not a hard cgroup memory or disk limit",
+    "output_measure": "sum of regular-file byte lengths, not allocated blocks",
+    "memory_available_before": "MemAvailable:    8731436 kB",
+    "disk_available_before": 58033684480
+  },
+  "preflight_empty_scans": [
+    {
+      "ordinal": 1,
+      "active": []
+    },
+    {
+      "ordinal": 2,
+      "active": []
+    },
+    {
+      "ordinal": 3,
+      "active": []
+    }
+  ],
+  "pre_identity": {
+    "baseline412": 412,
+    "tools": 4778,
+    "old_correlation_candidate": 57,
+    "old_published31": 31,
+    "candidate": 34,
+    "compile_inputs_per_variant": 9,
+    "production_references": 4,
+    "pinned_files": 202,
+    "prepared_inputs": 10
+  },
+  "post_identity": {
+    "baseline412": 412,
+    "tools": 4778,
+    "old_correlation_candidate": 57,
+    "old_published31": 31,
+    "candidate": 34,
+    "compile_inputs_per_variant": 9,
+    "production_references": 4,
+    "pinned_files": 202,
+    "prepared_inputs": 10
+  },
+  "identities_unchanged": true,
+  "stages": [
+    {
+      "name": "adapter-compile",
+      "cleanup_confirmed": true,
+      "pid": 5,
+      "initial_pid_start": [
+        5,
+        "1809732"
+      ],
+      "termination_reason": null,
+      "exit_code": 0,
+      "survivors": [],
+      "empty_scans": 3,
+      "cleanup_seconds": 0.151,
+      "seconds": 1.022,
+      "stdout_bytes": 513,
+      "stdout_sha256": "0a2e3680566f1cab9ddee91a69481bd6ef596d5ce561be464364cb2f06468f4d",
+      "stdout_complete": true
+    },
+    {
+      "name": "adapter-run",
+      "cleanup_confirmed": true,
+      "pid": 29,
+      "initial_pid_start": [
+        29,
+        "1809834"
+      ],
+      "termination_reason": null,
+      "exit_code": 0,
+      "expected_output_verified": true,
+      "verified_check_count": 48,
+      "survivors": [],
+      "empty_scans": 3,
+      "cleanup_seconds": 0.152,
+      "seconds": 0.442,
+      "stdout_bytes": 1720,
+      "stdout_sha256": "5900c774f3e2b793564295b5a248d915dc0c20f95e138178b3f68dbcc95a8685",
+      "stdout_complete": true
+    }
+  ],
+  "independent_post_runtime_cleanup": {
+    "status": "INDEPENDENT_POST_RUNTIME_CLEAR",
+    "original_pid_starts": [
+      [
+        5,
+        "1809732"
+      ],
+      [
+        29,
+        "1809834"
+      ]
+    ],
+    "three_actual_empty_scans": [
+      {
+        "ordinal": 1,
+        "original_pid_start_survivors": [],
+        "related_runtime_or_guard_processes": []
+      },
+      {
+        "ordinal": 2,
+        "original_pid_start_survivors": [],
+        "related_runtime_or_guard_processes": []
+      },
+      {
+        "ordinal": 3,
+        "original_pid_start_survivors": [],
+        "related_runtime_or_guard_processes": []
+      }
+    ],
+    "flock_independently_reacquired": true,
+    "flock_released": true,
+    "lock_descriptor_closed": true,
+    "observed_utc": "2026-11-12T12:39:51Z",
+    "does_not_rely_only_on_guard_receipt": true
+  },
+  "independent_outer": {
+    "exit_code": 0,
+    "status": "COMBAT_IMPACT_ADAPTER_OUTER_ACCEPTED",
+    "new_documents": 9,
+    "embedded_sources": 9,
+    "actual_managed_count": 24,
+    "actual_framework_count": 20,
+    "actual_production_count": 3,
+    "AttributeProtocol_observed_loaded": false
+  },
+  "coverage": {
+    "seven_whole_methods": true,
+    "whole_Changed_branch": true,
+    "whole_Reply_partial": true,
+    "real_OrdinaryScope_Registry_Receiver_82_83": true,
+    "strict195_176_local_adapter_gates": true,
+    "controlled_outer_prerequisites": true,
+    "full_client_Pump_owned_stream": false,
+    "authenticated_earned_learning": false,
+    "Directory_Auth_Store_Host_socket": false,
+    "native_gameplay": false,
+    "old8_35_rerun": false
+  },
+  "logs": {
+    "adapter-compile.stdout.log": {
+      "original": {
+        "bytes": 513,
+        "sha256": "0a2e3680566f1cab9ddee91a69481bd6ef596d5ce561be464364cb2f06468f4d"
+      },
+      "published": {
+        "bytes": 380,
+        "sha256": "cbbebf4ab109bb3498a929cba6490aafe76d6b36c9f09732397d7f4ba8a0f76e"
+      },
+      "normalization": "Replace only the candidate test-directory absolute prefix with tests/MobileMissileImpactAdapter.Checks; both actual warnings retained"
+    },
+    "adapter-run.stdout.log": {
+      "original": {
+        "bytes": 1720,
+        "sha256": "5900c774f3e2b793564295b5a248d915dc0c20f95e138178b3f68dbcc95a8685"
+      },
+      "published": {
+        "bytes": 1720,
+        "sha256": "5900c774f3e2b793564295b5a248d915dc0c20f95e138178b3f68dbcc95a8685"
+      },
+      "normalization": "none"
+    }
+  },
+  "retained_original_evidence": {
+    "RECEIPT.json": {
+      "bytes": 12241,
+      "sha256": "25fb3fced149973d45b7e87411d5e28124b581a6782421b4ddcfdbf1bf49703c"
+    },
+    "EXEC-POLL.json": {
+      "bytes": 14109,
+      "sha256": "78f52393ec384ac79a4e823775e5bb2e19b996d49f36d8c7902e0bb90d1c6f79"
+    },
+    "INDEPENDENT-CLEANUP.json": {
+      "bytes": 750,
+      "sha256": "a9bd374f667fb1d2d2e5c9a592bce8bc3d692098597d202c21890cb0e400d1d3"
+    },
+    "INDEPENDENT-CLEANUP-EXEC.json": {
+      "bytes": 1554,
+      "sha256": "a5d313edd2c2644b7fbf37c5f826cb53c52e5eb6922287beaac1711ad30c2735"
+    },
+    "OUTER-RESULT.json": {
+      "bytes": 4329,
+      "sha256": "b13a69985383af87db47da868ace38b155563f59d84547a08ee9f1e926ae8858"
+    },
+    "OUTER-EXEC-POLL.json": {
+      "bytes": 5662,
+      "sha256": "6a8b97bab756546e30b71aaf4311f761ab5300937d643105c31e599e95ce7894"
+    },
+    "ARTIFACTS.json": {
+      "bytes": 6313,
+      "sha256": "cf45dab250909460442d3a95893a9e5e12fd3c84e0fb8d7cf9f421e6e667a551"
+    }
+  },
+  "frozen_input_identity": {
+    "candidate_manifest_sha256": "dbae0c25af911aedd84b9c3350c854086fd58b6e8517a421cc74b72a51b5132e",
+    "plan_sha256": "487ec7944d51f4d14e227071079dd83fffc41f73243d891ec646bcd19bd2b323",
+    "guard_sha256": "28b83f80a95f4b084a533c3656e7e32013a86f57596f44ff27a1cce8b5c153de",
+    "outer_sha256": "24cce2b616d78bf21b45e1c4faa911884694beaf51a04b65ec87ce7ad9187c40"
+  },
+  "retry_count": 0,
+  "failure_handling": "Both stages succeeded. No initializer bypass, scope widening, automatic retry or original frozen-input edit."
+}

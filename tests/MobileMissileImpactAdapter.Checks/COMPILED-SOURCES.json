@@ -1,0 +1,54 @@
+{
+  "meaning": "Exact nine source bytes used in the actual fresh direct-csc run. Packaging only changed README and byte-only checker; no C# changes or second SDK run.",
+  "source_documents": [
+    {
+      "path": "Fixture.cs",
+      "bytes": 13538,
+      "sha256": "dc8ae4952de753e67ec222b6190970f1a0116e921874fb9745256cb261234650"
+    },
+    {
+      "path": "GlobalUsings.cs",
+      "bytes": 825,
+      "sha256": "637acbac2000cb22114b0e4ebf67237ba8ce303f6b5b3252848ec43b90606127"
+    },
+    {
+      "path": "LoadedIdentity.cs",
+      "bytes": 1190,
+      "sha256": "da7e5c44b71e9ed041ddc8a75e29a9862ba8e96d4110775c5f3812a4a7ac55bb"
+    },
+    {
+      "path": "Program.cs",
+      "bytes": 10316,
+      "sha256": "8e0dafb7fb082561cb4c6550a1702505a7d07406c148e0f756275837620588d3"
+    },
+    {
+      "path": "generated/Changed.Branch.cs",
+      "bytes": 1751,
+      "sha256": "4afb5f10d911b6d54d7770fd669b799b97cc1ae73b72ae360533fc89326f6729"
+    },
+    {
+      "path": "generated/Combat.Declarations.cs",
+      "bytes": 1274,
+      "sha256": "684bb77dd73e5e725bf0c29a6ee7354c17f337243d8205f83de25cd73c489899"
+    },
+    {
+      "path": "generated/Combat.Methods.cs",
+      "bytes": 13807,
+      "sha256": "8c92ade4b7c7783bf6e7e1794c6ce39bfac10c2cbdcd4975229d166a7692325a"
+    },
+    {
+      "path": "generated/Combat.Predicates.cs",
+      "bytes": 831,
+      "sha256": "c28d7bab59fdd8eec683fa6c68aa8abbdcb9393005405f9b2c6331ce2215a30a"
+    },
+    {
+      "path": "generated/Reply.Source.cs",
+      "bytes": 2348,
+      "sha256": "960c920e8b8630fbd70dd48b66df28d05b2a376847f58028a35d0d2f25639b2c"
+    }
+  ],
+  "source_manifest_sha256": "dbae0c25af911aedd84b9c3350c854086fd58b6e8517a421cc74b72a51b5132e",
+  "actual_entry_sha256": "cb81b0159debf6cc28e2ad3ad51deff5704652e368d65cd92689b0c635a1087c",
+  "actual_entry_mvid": "656437bd-1dc0-435c-aa65-ce8ae84cb4d9",
+  "actual_pdb_sha256": "a47cf98743a1477e3ac9a99635b202e7b97617c3d2335e49d6a55fa9ed70dbfb"
+}

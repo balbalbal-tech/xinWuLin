@@ -1,0 +1,126 @@
+{
+  "sdk": "8.0.428",
+  "runtime_and_reference_pack": "8.0.34",
+  "compiler_version": "4.11.0-3.25569.22 (3fb752d4)",
+  "actual_commands": [
+    {
+      "name": "adapter-compile",
+      "argv": [
+        "${DOTNET_ROOT}/dotnet",
+        "${DOTNET_ROOT}/sdk/8.0.428/Roslyn/bincore/csc.dll",
+        "@${RUN}/portable/adapter/compile.rsp"
+      ],
+      "cwd": "${RUN}"
+    },
+    {
+      "name": "adapter-run",
+      "argv": [
+        "${DOTNET_ROOT}/dotnet",
+        "${RUN}/portable/adapter/MobileMissileImpactAdapter.adapter.Checks.dll",
+        "${RUN}/adapter-loaded-assemblies.json"
+      ],
+      "cwd": "${RUN}"
+    }
+  ],
+  "placeholder_meaning": {
+    "${RUN}": "Fresh isolated counted run/output directory",
+    "${DOTNET_ROOT}": "Exact selected SDK directory",
+    "tests/MobileMissileImpactAdapter.Checks": "Repository-relative source directory; expand to an absolute path when reconstructing a response file"
+  },
+  "actual_response_file_normalized": "/noconfig\n/nostdlib+\n/target:exe\n/langversion:12\n/nullable:enable\n/debug:portable\n/deterministic+\n/checksumalgorithm:SHA256\n/embed\n/out:\"${RUN}/portable/adapter/MobileMissileImpactAdapter.adapter.Checks.dll\"\n/pdb:\"${RUN}/portable/adapter/MobileMissileImpactAdapter.adapter.Checks.pdb\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/Microsoft.CSharp.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/Microsoft.VisualBasic.Core.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/Microsoft.VisualBasic.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/Microsoft.Win32.Primitives.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/Microsoft.Win32.Registry.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.AppContext.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Buffers.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Collections.Concurrent.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Collections.Immutable.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Collections.NonGeneric.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Collections.Specialized.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Collections.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ComponentModel.Annotations.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ComponentModel.DataAnnotations.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ComponentModel.EventBasedAsync.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ComponentModel.Primitives.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ComponentModel.TypeConverter.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ComponentModel.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Configuration.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Console.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Core.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Data.Common.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Data.DataSetExtensions.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Data.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.Contracts.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.Debug.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.DiagnosticSource.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.FileVersionInfo.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.Process.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.StackTrace.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.TextWriterTraceListener.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.Tools.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.TraceSource.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.Tracing.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Drawing.Primitives.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Drawing.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Dynamic.Runtime.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Formats.Asn1.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Formats.Tar.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Globalization.Calendars.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Globalization.Extensions.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Globalization.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.Compression.Brotli.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.Compression.FileSystem.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.Compression.ZipFile.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.Compression.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.FileSystem.AccessControl.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.FileSystem.DriveInfo.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.FileSystem.Primitives.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.FileSystem.Watcher.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.FileSystem.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.IsolatedStorage.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.MemoryMappedFiles.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.Pipes.AccessControl.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.Pipes.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.UnmanagedMemoryStream.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Linq.Expressions.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Linq.Parallel.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Linq.Queryable.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Linq.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Memory.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Http.Json.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Http.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.HttpListener.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Mail.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.NameResolution.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.NetworkInformation.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Ping.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Primitives.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Quic.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Requests.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Security.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.ServicePoint.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Sockets.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.WebClient.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.WebHeaderCollection.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.WebProxy.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.WebSockets.Client.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.WebSockets.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Numerics.Vectors.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Numerics.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ObjectModel.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.DispatchProxy.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.Emit.ILGeneration.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.Emit.Lightweight.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.Emit.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.Extensions.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.Metadata.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.Primitives.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.TypeExtensions.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Resources.Reader.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Resources.ResourceManager.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Resources.Writer.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.CompilerServices.Unsafe.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.CompilerServices.VisualC.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Extensions.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Handles.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.InteropServices.JavaScript.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.InteropServices.RuntimeInformation.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.InteropServices.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Intrinsics.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Loader.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Numerics.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Serialization.Formatters.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Serialization.Json.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Serialization.Primitives.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Serialization.Xml.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Serialization.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.AccessControl.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Claims.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.Algorithms.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.Cng.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.Csp.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.Encoding.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.OpenSsl.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.Primitives.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.X509Certificates.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Principal.Windows.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Principal.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.SecureString.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ServiceModel.Web.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ServiceProcess.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Text.Encoding.CodePages.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Text.Encoding.Extensions.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Text.Encoding.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Text.Encodings.Web.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Text.Json.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Text.RegularExpressions.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Channels.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Overlapped.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Tasks.Dataflow.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Tasks.Extensions.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Tasks.Parallel.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Tasks.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Thread.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.ThreadPool.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Timer.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Transactions.Local.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Transactions.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ValueTuple.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Web.HttpUtility.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Web.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Windows.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.Linq.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.ReaderWriter.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.Serialization.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.XDocument.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.XPath.XDocument.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.XPath.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.XmlDocument.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.XmlSerializer.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/WindowsBase.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/mscorlib.dll\"\n/reference:\"${DOTNET_ROOT}/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/netstandard.dll\"\n/reference:ProductionClient=\"${RUN}/portable/adapter/Jianxia2.Client.dll\"\n/reference:\"${RUN}/portable/adapter/Jianxia2.Shared.dll\"\n/reference:\"${RUN}/portable/adapter/MobileWorldProtocol.dll\"\n/reference:\"${RUN}/portable/adapter/MobileAttributeProtocol.dll\"\n\"tests/MobileMissileImpactAdapter.Checks/Fixture.cs\"\n\"tests/MobileMissileImpactAdapter.Checks/GlobalUsings.cs\"\n\"tests/MobileMissileImpactAdapter.Checks/LoadedIdentity.cs\"\n\"tests/MobileMissileImpactAdapter.Checks/Program.cs\"\n\"tests/MobileMissileImpactAdapter.Checks/generated/Changed.Branch.cs\"\n\"tests/MobileMissileImpactAdapter.Checks/generated/Combat.Declarations.cs\"\n\"tests/MobileMissileImpactAdapter.Checks/generated/Combat.Methods.cs\"\n\"tests/MobileMissileImpactAdapter.Checks/generated/Combat.Predicates.cs\"\n\"tests/MobileMissileImpactAdapter.Checks/generated/Reply.Source.cs\"\n",
+  "actual_response_file_original": {
+    "bytes": 34928,
+    "sha256": "688955415a33178dc10bfd70733377e9d9ea38f287827d23f5d10094736a8d50"
+  },
+  "runtimeconfig": {
+    "runtimeOptions": {
+      "tfm": "net8.0",
+      "framework": {
+        "name": "Microsoft.NETCore.App",
+        "version": "8.0.34"
+      }
+    }
+  },
+  "production_references": {
+    "status": "Actual reference identities; observed modules separately recorded in LOADED-ASSEMBLIES.json",
+    "provenance_artifacts_sha256": "e5df091d4f3e99ad15c561cee351acfb4d75c0fadb261c5673a022af237a5541",
+    "refs": [
+      {
+        "path": "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+        "bytes": 19802112,
+        "sha256": "d6cfd14d2213bc689867589ea182b536e7b4dac8a0f33e6e112658d0a35ccaf4",
+        "mvid": "83e64e5e-33ef-42a5-9a22-575949a905f9",
+        "pdb_sha256": "e33abc61a918d13715e64022f99b52072a0db4945dad5d13256d8a62d4b39641",
+        "pdb_bytes": 5581988,
+        "documents": 4010,
+        "document_algorithms": {
+          "SHA256": 1530,
+          "SHA1": 2480
+        }
+      },
+      {
+        "path": "shared/bin/Debug/net8.0/Jianxia2.Shared.dll",
+        "bytes": 3646976,
+        "sha256": "64934496b6747bf43e7ab7af60c4a5e547092ccc3ce31a70b593cbe35e67203e",
+        "mvid": "81fb15bb-0fd4-447b-a74a-c6b02afd927b",
+        "pdb_sha256": "774f388d29c073cca4c30a76072e19c15522cdaee5bb37943985a45c3411cf6e",
+        "pdb_bytes": 662724,
+        "documents": 272,
+        "document_algorithms": {
+          "SHA256": 272
+        }
+      },
+      {
+        "path": "shared/MobileWorldProtocol/bin/Debug/net8.0/MobileWorldProtocol.dll",
+        "bytes": 254976,
+        "sha256": "ece803a84d586bdcf126768655e82664135ea68af3d8d1ba8e91bd7fcd26d60c",
+        "mvid": "0e7cac4a-ee76-4e38-9934-49e056ff3c52",
+        "pdb_sha256": "98118eb804c7a9bca029138472809776bab91c3106f1c098ff50e340e26538af",
+        "pdb_bytes": 83404,
+        "documents": 34,
+        "document_algorithms": {
+          "SHA256": 34
+        }
+      },
+      {
+        "path": "shared/MobileAttributeProtocol/bin/Debug/net8.0/MobileAttributeProtocol.dll",
+        "bytes": 19456,
+        "sha256": "fc0b2780595b46455b61f979cbd5f9ae141d15355cd3cdefb3a0b2c006967337",
+        "mvid": "0946402a-4fe2-4489-bdba-5aa1636920f6",
+        "pdb_sha256": "9223df47c6f75dadcb2acbaaefd0576cdbb632e3e4da2f4e35df203e2f5014dc",
+        "pdb_bytes": 13580,
+        "documents": 5,
+        "document_algorithms": {
+          "SHA256": 5
+        }
+      }
+    ]
+  },
+  "actual_new_pe": {
+    "fullName": "MobileMissileImpactAdapter.adapter.Checks, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "dynamicAssembly": false,
+    "mvid": "656437bd-1dc0-435c-aa65-ce8ae84cb4d9",
+    "path": "${RUN}/portable/adapter/MobileMissileImpactAdapter.adapter.Checks.dll",
+    "bytes": 72192,
+    "sha256": "cb81b0159debf6cc28e2ad3ad51deff5704652e368d65cd92689b0c635a1087c"
+  },
+  "actual_new_pdb": {
+    "path": "${RUN}/portable/adapter/MobileMissileImpactAdapter.adapter.Checks.pdb",
+    "bytes": 39040,
+    "sha256": "a47cf98743a1477e3ac9a99635b202e7b97617c3d2335e49d6a55fa9ed70dbfb"
+  },
+  "pe_pdb_link_verified": true,
+  "source_documents": 9,
+  "embedded_sources": 9,
+  "production_client_pdb_document_checksums": {
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs": "e3a4428a88a8ba0853e5ef0c140a6b3e8787521d89ad68b8954fa800dda6737e",
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.cs": "a5a4770692edde25a12b1568c1e7cbdf25aa4a9b607c9e0eec5a7412c3596156",
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.DaxumiWindow.cs": "8761ffbe5f696956561292c335b0c53dc5ee15feee5dab8639e258a44bb733a9",
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.HeroLife.cs": "e3346c3ef022c472df550dff9a228a0fd37e2d398c2582baf571e568ef88d3ff",
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.PracticeCastReply.cs": "960c920e8b8630fbd70dd48b66df28d05b2a376847f58028a35d0d2f25639b2c",
+    "client/Networking/OrdinaryObjects/New_DecodedOrdinaryRegistry.cs": "ec351c001c0f75c842ef7120f017234812735ae6fbf049a41a7f5b8d53dc2a83",
+    "client/Networking/OrdinaryObjects/New_OrdinaryRenderProjection.cs": "e989be32c286075ae8bd2ea88d98e5e826186ff8132e7e789f67ebeb9f124fa2",
+    "client/Networking/OrdinaryObjects/Recovered_OrdinaryObjectReceiver.cs": "43429b05ebc6ae5e565da1134afb22e136a1a137b73645a4241e02eb5faf952e"
+  },
+  "portable_csproj_executed": false
+}
