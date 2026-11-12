@@ -1,0 +1,24 @@
+{
+  "scope": "MAP25_REAL_FOUR_CORE_CONFIGURED_ENTRY_CPU_ONLY",
+  "checks": [
+    "real_native25_selection_not_catalog",
+    "native_navigation_raw_config_pin",
+    "real_four_core_identity_contract",
+    "wrong_resource_identity",
+    "wrong_expected_scene",
+    "production_native_navigation_parsed",
+    "configured_default_entry_ground9",
+    "texture_declarations_only_887_873",
+    "configured_entry_not_legacy_camp_spawn"
+  ],
+  "negatives": [
+    {
+      "name": "wrong_resource_identity",
+      "error": "new_map_bundle_resource_id"
+    },
+    {
+      "name": "wrong_expected_scene",
+      "error": "new_map_bundle_expected_scene"
+    }
+  ]
+}

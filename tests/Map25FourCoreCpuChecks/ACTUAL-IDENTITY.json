@@ -1,0 +1,37 @@
+{
+  "original_identity_sha256": "f2b5bb5073760d26d36b98c9ff18bb21642a77cc098eb9bb114a12f4c9b283b0",
+  "mvid": "b37017a0-fe6d-48d8-8b0f-935447edd356",
+  "documents": {
+    "GlobalUsings.cs": "12b882f8b2d0f28ebdd076752f98d3a69d2714fd250d0f25075678f7ab140195",
+    "Program.cs": "22d9c02d95756c1bf82a2daf946adb9a4a64b68a01f72c4b2c8d9deabeeb6cb5",
+    "SourceGroundSampler.cs": "fe0639636deeb6e50ac1a248aea0f5239917e6c45dc23303f9104f60702ec5a2"
+  },
+  "shared": {
+    "assembly_name": "Jianxia2.Shared",
+    "mvid": "470b77f7-518f-459a-91f9-be0130b6b7f4",
+    "sha256": "a47504ed54fe21a8eb06d5c40640dd20b776164673ae0c1e3c3868d3e23310a7"
+  },
+  "loadedSharedMvidObserved": false,
+  "memory_PE_hash_proven": false,
+  "artifacts": [
+    {
+      "name": "Map25FourCoreCpu.dll",
+      "bytes": 31232,
+      "sha256": "698a14cbc1bdb09e61470c56c1990ad78ac35df63bfcc2a7d53a3ee8c3dfcf98"
+    },
+    {
+      "name": "Map25FourCoreCpu.pdb",
+      "bytes": 14920,
+      "sha256": "4cb8238d32d78213bbe76f77daf3057de4b234e719735ba029f8fe1ab853f87d"
+    },
+    {
+      "name": "Jianxia2.Shared.dll",
+      "bytes": 3646976,
+      "sha256": "a47504ed54fe21a8eb06d5c40640dd20b776164673ae0c1e3c3868d3e23310a7"
+    }
+  ],
+  "source_base": "4ebfb0947c8226674f49b836e39b38cae71da152",
+  "production_sources": {
+    "SourceGroundSampler.cs": "client/World/SourceGroundSampler.cs"
+  }
+}
