@@ -45,3 +45,11 @@ Then the runner can execute the plan's run_argv. The entry neither launches thos
 A future accepted run must have compiler/fixture exits0, fresh PE/PDB/embed identities for19 or25 sources, the exact ordered13 or14 CASE lines, one precise suite PASS with its actual positive assertion count, and the397 Golden PASS. For stream the loaded receipt must have mainHostGodotStoreOrTcpExercised=false and realGameConnectionOwnedStreamInScope=true. Warnings and cleanup/outer evidence must be retained. Nothing in this directory is runtime authorization.
 
 The new recipe's validation uses mapped repository bytes and pure response/manifest construction against the historical evidence. It has not executed this relocated checkout's complete prepare→compile→finalize→run path. No previous PASS is relabeled as such a run.
+
+## Follow-up: full published CLI run completed
+
+A subsequent run executed this entry's actual prepare→compile→finalize→run sequence for flow and then stream. All eight stages and the outer process exited 0: flow 13 cases/202 assertions+397 Golden, stream 14 cases/147 assertions+397 Golden. Each compiler retained 8 CS0649 and 1 CS0414 fixture warnings, with 0 errors and 0 information diagnostics. The fresh 19/25-document PDB/embed and Shared 271/11 identities matched.
+
+The Python-only statements above describe the initial publication checkpoint and are intentionally retained. They no longer describe the latest verification of this wrapper. The historical tested-bytes.json remains unchanged; relocated PE/PDB hashes belong to the later run. See the [follow-up QA record](../../../docs/qa/inventory-equipment-combinations-20261111.md#follow-up-published-entry-completed-end-to-end) for fresh identities, exact log endings, ordered case names, scope and separate runtime/external-evidence accounting.
+
+This closes the component wrapper-run gap only. It does not establish complete Main/Godot/Host/Store/TCP behavior or real UI signal wiring, and it does not expand either suite's transport boundary.
