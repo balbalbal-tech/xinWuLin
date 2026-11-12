@@ -1,0 +1,78 @@
+{
+  "status": "MANUAL_REFRESH_SCHEDULING_SEAM_ONLY",
+  "schema": 14,
+  "cases": 8,
+  "assertions": 27,
+  "per_case": [
+    5,
+    3,
+    3,
+    2,
+    4,
+    3,
+    2,
+    5
+  ],
+  "production_changes": 0,
+  "acceptance": {
+    "status": "MANUAL_REFRESH_SCHEDULING_SEAM_ONLY",
+    "builds": {
+      "candidate": {
+        "cases": [
+          "coalesced_refresh_to_one_read",
+          "pending_read_keeps_next_refresh",
+          "focus_and_issue_gate_preserve_flag",
+          "visible_panel_defers_read",
+          "foreground_request_defers_read",
+          "queued_refresh_uses_current_entry",
+          "null_context_defers_without_losing_flag",
+          "rejoin_retires_old_request_and_flag"
+        ],
+        "assertions": 27,
+        "log_sha256": "beaa04e3b02e2f6320a804213802a55f0442b0791bb0e8bda415f549b56b0fbb"
+      }
+    },
+    "schema": 14,
+    "real_manual_state": true,
+    "exact_component_methods": 10,
+    "sender_panel_metadata_doubles": true,
+    "focus_context_adapters": true,
+    "actual_godot_HUD": false,
+    "full_main": false,
+    "network": false,
+    "native_run": false
+  },
+  "artifact": {
+    "pe": "6f271ba7d61c282aef51882a4b947148aa08dcabd65bc548c52e9a9100c82984",
+    "mvid": "ffda489c-fc61-4b0b-b7ce-bb4ca2cfe1b7",
+    "pdb": "c902eafa19d4b78ce2b46a87e37338fd82ed4c6b9c2514a319a5152e8ca95ed1",
+    "reference": "ab500edbd4d79ee7574f8062ecdf86e9094fd9fea7626ef31b5fca4368a7069b",
+    "documents": 6,
+    "embedded": 6,
+    "reference_methods": 192
+  },
+  "compile_warning": "CS0414: fixture suppress field assigned but never used; zero compiler errors",
+  "compile_chain": {
+    "outer": "fbc098b8c1cf18c5be11a19c6ddb67a5313348f3ee5ca626efa182f6f9f16ac9",
+    "result": "19b0abb674cc0c9525b6c325f9de93ff280a606bff1af984c7c5bd8b589290d0",
+    "report": "d5566bf159920483270c2e47ced36d0aa1a72100a974bfd7348332311f567368"
+  },
+  "runtime_chain": {
+    "outer": "25a7b014f92869ce911650cbe1db91c5990279d787feba8c8e92711012b33c51",
+    "result": "00e609dbb96764d02ae63072c02819a5c4bf6d6b132679a8779dd938d6ca4a2c",
+    "acceptance": "f66cf0aa4bae7523d2831637feb2bc8d2b4e4c9f6e36117c8ce48819e3f2924d",
+    "log": "beaa04e3b02e2f6320a804213802a55f0442b0791bb0e8bda415f549b56b0fbb"
+  },
+  "allocation": {
+    "retained_bytes": 143642624,
+    "new_runtime_bytes": 28672,
+    "cumulative_execution_bytes": 143671296,
+    "preparation_separate_bytes": 90112
+  },
+  "cleanup": {
+    "errors": [],
+    "two_scans_empty": true,
+    "lock_released": true,
+    "lock_closed": true
+  }
+}

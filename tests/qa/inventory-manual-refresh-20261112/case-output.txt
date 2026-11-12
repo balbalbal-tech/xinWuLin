@@ -1,0 +1,9 @@
+CASE coalesced_refresh_to_one_read PASS
+CASE pending_read_keeps_next_refresh PASS
+CASE focus_and_issue_gate_preserve_flag PASS
+CASE visible_panel_defers_read PASS
+CASE foreground_request_defers_read PASS
+CASE queued_refresh_uses_current_entry PASS
+CASE null_context_defers_without_losing_flag PASS
+CASE rejoin_retires_old_request_and_flag PASS
+PASS manual refresh scheduling seam: 8 cases, 27 assertions; exact component methods and real state; sender/panel/metadata doubles, no Godot HUD proof.
