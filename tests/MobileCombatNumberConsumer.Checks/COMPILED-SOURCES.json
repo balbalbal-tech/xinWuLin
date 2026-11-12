@@ -1,0 +1,79 @@
+{
+  "meaning": "Exact12 C# bytes actually compiled and executed in a2. Packaging changes only runner/checker/documentation, none of these sources.",
+  "source_documents": [
+    {
+      "path": "Fixture.cs",
+      "bytes": 14533,
+      "sha256": "589ac844fec6d6ed039415b82e8d7a9e90946cfdc6d6bbdd3468c4a6d41b3936"
+    },
+    {
+      "path": "GlobalUsings.cs",
+      "bytes": 1618,
+      "sha256": "61d837550ebc0a75d42c4c4eb9db4b09cbf412fde60399b361e3a1b0c234ac22"
+    },
+    {
+      "path": "LoadedIdentity.cs",
+      "bytes": 1190,
+      "sha256": "da7e5c44b71e9ed041ddc8a75e29a9862ba8e96d4110775c5f3812a4a7ac55bb"
+    },
+    {
+      "path": "Program.cs",
+      "bytes": 14383,
+      "sha256": "128ebd48efb896ecfc47e9c8bcf18ae0b511e3dac509789f795a51762e37112e"
+    },
+    {
+      "path": "generated/Changed.Branch.cs",
+      "bytes": 1751,
+      "sha256": "4afb5f10d911b6d54d7770fd669b799b97cc1ae73b72ae360533fc89326f6729"
+    },
+    {
+      "path": "generated/Combat.Declarations.cs",
+      "bytes": 1274,
+      "sha256": "684bb77dd73e5e725bf0c29a6ee7354c17f337243d8205f83de25cd73c489899"
+    },
+    {
+      "path": "generated/Combat.Methods.cs",
+      "bytes": 13807,
+      "sha256": "8c92ade4b7c7783bf6e7e1794c6ce39bfac10c2cbdcd4975229d166a7692325a"
+    },
+    {
+      "path": "generated/Combat.Predicates.cs",
+      "bytes": 831,
+      "sha256": "c28d7bab59fdd8eec683fa6c68aa8abbdcb9393005405f9b2c6331ce2215a30a"
+    },
+    {
+      "path": "generated/Health.Branch.cs",
+      "bytes": 1667,
+      "sha256": "97a61dba15ceb8c42f5825d80da206f01efd9bcbe772aa5b0a8ec191ed80c841"
+    },
+    {
+      "path": "generated/NumberAdmission.Source.cs",
+      "bytes": 1057,
+      "sha256": "2387a09af19f7768dcb14688f1c9460b87ab1269024b181bd967aa167aaffb38"
+    },
+    {
+      "path": "generated/NumberQueue.Source.cs",
+      "bytes": 4490,
+      "sha256": "c2ce7db881cbe781dc01f0291687b59f629e048e4234d51a6f4f85e7b68e159d"
+    },
+    {
+      "path": "generated/Reply.Source.cs",
+      "bytes": 2348,
+      "sha256": "960c920e8b8630fbd70dd48b66df28d05b2a376847f58028a35d0d2f25639b2c"
+    }
+  ],
+  "candidate_manifest_sha256": "a8ccdff15013d2829f91e4abd44d8a17aa1f9abc90069a5314ae2fae375fcd44",
+  "actual_entry": {
+    "fullName": "MobileCombatNumberConsumer.consumer.Checks, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "dynamicAssembly": false,
+    "mvid": "58cbe5a4-6fb8-422b-968e-567590f54041",
+    "path": "${RUN}/portable/consumer/MobileCombatNumberConsumer.consumer.Checks.dll",
+    "bytes": 82432,
+    "sha256": "012f3bc5c215bb378f603a3b677befdfff9db2f393164792aebaa6e98774ce18"
+  },
+  "actual_pdb": {
+    "path": "portable/consumer/MobileCombatNumberConsumer.consumer.Checks.pdb",
+    "bytes": 46552,
+    "sha256": "c3318875d966947124dba7b2940ae0253d5f956194119031169f42c07563682e"
+  }
+}

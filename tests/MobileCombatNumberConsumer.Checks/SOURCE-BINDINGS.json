@@ -1,0 +1,169 @@
+{
+  "base": "df7a8dfe65295f7e7ac26a3733f267b4c0feaf29",
+  "segments": [
+    {
+      "name": "BindCombatRebuildTarget",
+      "source": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+      "start_line": 81,
+      "end_line": 91,
+      "sha256": "516dcf85174240ee6c9dd4fbf4bb676d68e2f04f7a06fd390496008ca53d0734",
+      "bytes": 730,
+      "byte_offset": 7770
+    },
+    {
+      "name": "AdmitMissileImpacts",
+      "source": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+      "start_line": 139,
+      "end_line": 157,
+      "sha256": "f58d13e14a4d7189e2cc2ac640fe556db34e80adedb7a18670c83d0d7356712f",
+      "bytes": 1923,
+      "byte_offset": 18968
+    },
+    {
+      "name": "ValidateCombatLesson",
+      "source": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+      "start_line": 158,
+      "end_line": 178,
+      "sha256": "e5efa455902e6d728ef0a0922d67a51b789c4fb78a43763d762bf76644aba3af",
+      "bytes": 3506,
+      "byte_offset": 20891
+    },
+    {
+      "name": "RequireCombatTarget",
+      "source": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+      "start_line": 204,
+      "end_line": 207,
+      "sha256": "f2161bc5f74834b4e980499f9fd3e2cd57364cbddaccba118595589ef3561c92",
+      "bytes": 300,
+      "byte_offset": 27202
+    },
+    {
+      "name": "AddCombatEvent",
+      "source": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+      "start_line": 208,
+      "end_line": 212,
+      "sha256": "6edf83551db555216e4c6c19bd6338a836724f5bdc9982789278fbab6028e598",
+      "bytes": 567,
+      "byte_offset": 27502
+    },
+    {
+      "name": "ReceiveCombatPracticeWorld",
+      "source": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+      "start_line": 213,
+      "end_line": 255,
+      "sha256": "633528354bbc5c34d6c636ddd10d1ab74a07536c60fc55010b9f86fba230a95e",
+      "bytes": 5785,
+      "byte_offset": 28069
+    },
+    {
+      "name": "RetireCombatPractice",
+      "source": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+      "start_line": 258,
+      "end_line": 263,
+      "sha256": "847004629fd4f8d0df65ecc98d1419a9c1796f9a14b3b1e563105720f6ab3944",
+      "bytes": 886,
+      "byte_offset": 34162
+    },
+    {
+      "name": "complete Changed branch",
+      "source": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+      "start_line": 109,
+      "end_line": 124,
+      "sha256": "9d380897a195080bd96ab26f4caa3d6ad3a651460b392fdae41f090ccacf91d0",
+      "bytes": 1495,
+      "byte_offset": 15979
+    },
+    {
+      "name": "whole event/state declarations",
+      "source": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+      "sha256": "8d902c3fc117a69efc86ababca045a8fe9d7822c5158c1adae9054991a6c0144",
+      "bytes": 1220,
+      "byte_offset": 219,
+      "start_line": 6,
+      "end_line": 19
+    },
+    {
+      "name": "private bool AdmitCombatSkill",
+      "source": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+      "sha256": "16462f14122be25be6c2bfba8a5e55b6de72f2212b87c764e3e09828e8c287b6",
+      "bytes": 250,
+      "byte_offset": 5666,
+      "start_line": 75,
+      "end_line": 75
+    },
+    {
+      "name": "private bool OwnsCombatSkill",
+      "source": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+      "sha256": "cf271533258b6d3cd4e93159c715f524fb1ded027129b69c4a1f319db47b27b6",
+      "bytes": 184,
+      "byte_offset": 5916,
+      "start_line": 76,
+      "end_line": 76
+    },
+    {
+      "name": "private bool IsCombatPracticeTarget",
+      "source": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+      "sha256": "935de871189b4674056755e49dda77b68b2d476a79e8b1e11990877cd5ad565f",
+      "bytes": 288,
+      "byte_offset": 6507,
+      "start_line": 78,
+      "end_line": 78
+    },
+    {
+      "name": "whole Reply partial",
+      "source": "client/Networking/MobileBootstrap/MobileBootstrapClient.PracticeCastReply.cs",
+      "sha256": "960c920e8b8630fbd70dd48b66df28d05b2a376847f58028a35d0d2f25639b2c",
+      "bytes": 2348,
+      "byte_offset": 0,
+      "start_line": 1,
+      "end_line": 40
+    },
+    {
+      "name": "complete Creature85/87 case",
+      "source": "client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+      "start_line": 985,
+      "end_line": 1001,
+      "byte_offset": 94744,
+      "bytes": 1269,
+      "sha256": "86e6786531bc65e35acc6add30ab568360eed82c261eab2cbc284dcdbdafb621"
+    },
+    {
+      "name": "whole CombatPracticeEvents getter",
+      "source": "client/Networking/MobileBootstrap/MobileBootstrapClient.CombatPractice.cs",
+      "start_line": 69,
+      "end_line": 69,
+      "byte_offset": 4460,
+      "bytes": 102,
+      "sha256": "bbbd743a4620c117069e1975f9a3ea167bf0d003a0818826a7966962f47638e4"
+    },
+    {
+      "name": "whole NumberAdmission.Source.cs",
+      "source": "client/Networking/MobileBootstrap/MobileCombatNumberAdmission.cs",
+      "start_line": 1,
+      "end_line": 15,
+      "byte_offset": 0,
+      "bytes": 1057,
+      "sha256": "2387a09af19f7768dcb14688f1c9460b87ab1269024b181bd967aa167aaffb38"
+    },
+    {
+      "name": "whole NumberQueue.Source.cs",
+      "source": "client/SkillVisual/MobileCombatNumberQueue.cs",
+      "start_line": 1,
+      "end_line": 85,
+      "byte_offset": 0,
+      "bytes": 4490,
+      "sha256": "c2ce7db881cbe781dc01f0291687b59f629e048e4234d51a6f4f85e7b68e159d"
+    }
+  ],
+  "note": "Retire descriptive end_line corrected by byte range; original audited chunk SHA unchanged.",
+  "generated": {
+    "generated/Changed.Branch.cs": "4afb5f10d911b6d54d7770fd669b799b97cc1ae73b72ae360533fc89326f6729",
+    "generated/Combat.Declarations.cs": "684bb77dd73e5e725bf0c29a6ee7354c17f337243d8205f83de25cd73c489899",
+    "generated/Combat.Methods.cs": "8c92ade4b7c7783bf6e7e1794c6ce39bfac10c2cbdcd4975229d166a7692325a",
+    "generated/Combat.Predicates.cs": "c28d7bab59fdd8eec683fa6c68aa8abbdcb9393005405f9b2c6331ce2215a30a",
+    "generated/Reply.Source.cs": "960c920e8b8630fbd70dd48b66df28d05b2a376847f58028a35d0d2f25639b2c",
+    "generated/NumberAdmission.Source.cs": "2387a09af19f7768dcb14688f1c9460b87ab1269024b181bd967aa167aaffb38",
+    "generated/NumberQueue.Source.cs": "c2ce7db881cbe781dc01f0291687b59f629e048e4234d51a6f4f85e7b68e159d",
+    "generated/Health.Branch.cs": "97a61dba15ceb8c42f5825d80da206f01efd9bcbe772aa5b0a8ec191ed80c841"
+  }
+}

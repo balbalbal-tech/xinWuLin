@@ -1,0 +1,21 @@
+extern alias ProductionClient;
+global using System;
+global using System.IO;
+global using System.Linq;
+global using System.Collections.Generic;
+global using System.Threading;
+global using Jianxia2.Shared;
+global using Jianxia2.MobileWorldProtocol;
+global using MobilePacket = Jianxia2.MobileWorldProtocol.Packet;
+global using New_OrdinaryObject = ProductionClient::Jianxia2.Client.Networking.OrdinaryObjects.New_OrdinaryObject;
+global using New_OrdinaryRenderScope = ProductionClient::Jianxia2.Client.Networking.OrdinaryObjects.New_OrdinaryRenderScope;
+global using OrdinaryAdmissionPolicy = ProductionClient::Jianxia2.Client.Networking.OrdinaryObjects.OrdinaryAdmissionPolicy;
+global using MobileEquipmentCombatLaunchOptions = ProductionClient::Jianxia2.Client.Networking.MobileBootstrap.MobileEquipmentCombatLaunchOptions;
+
+global using Jianxia2.MobileAttributeProtocol;
+global using MobileBootstrapPhase = ProductionClient::Jianxia2.Client.Networking.MobileBootstrap.MobileBootstrapPhase;
+global using MobileBootstrapSnapshot = ProductionClient::Jianxia2.Client.Networking.MobileBootstrap.MobileBootstrapSnapshot;
+global using MobileHeroPresentation = ProductionClient::Jianxia2.Client.Networking.MobileBootstrap.MobileHeroPresentation;
+global using MobileNpcPresentation = ProductionClient::Jianxia2.Client.Networking.MobileBootstrap.MobileNpcPresentation;
+global using MobileRemoteCombatEvent = ProductionClient::Jianxia2.Client.Networking.MobileBootstrap.MobileRemoteCombatEvent;
+global using MobileRemoteCombatEventKind = ProductionClient::Jianxia2.Client.Networking.MobileBootstrap.MobileRemoteCombatEventKind;

@@ -1,0 +1,38 @@
+--- a1/tests/MobileCombatNumberConsumer.Checks/Program.cs
++++ a2/tests/MobileCombatNumberConsumer.Checks/Program.cs
+@@ -59,7 +59,7 @@
+         });
+         Check("healing_between_hurts_does_not_rederive_damage",()=>{
+             using var c=Confirmed();var q=new MobileCombatNumberQueue();var e1=Emit(c);Need(Observe(q,c,e1),"first number");
+-            c.HealthWorld(Mask85(c,28732,new(3,137)));c.HealthWorld(Single87(c,28732,3,144));
++            c.HealthWorld(Mask85(c,28732,new AttributeValue(3,137)));c.HealthWorld(Single87(c,28732,3,144));
+             var e2=Emit(c,c.Item(28732,2) with{FinalHp=130});Need(Observe(q,c,e2),"second real number");
+             Need(Hp(c)==144&&e2.FinalHp==130&&q.Entries.Count==2&&q.Entries.All(e=>e.Style.Text=="7"),"actual176 damage remains7 despite separate healed HP/finalHp gap");
+         });
+@@ -70,7 +70,7 @@
+         });
+         Check("lethal_hp_and_real_dead_method_preserve_current_receipt",()=>{
+             using var c=Confirmed();var q=new MobileCombatNumberQueue();var e=Emit(c,c.Item() with{Damage=144,FinalHp=0});var target=c.Find(28732);var creation=target.CreationIdentity;
+-            c.HealthWorld(Mask85(c,28732,new(3,0)));Need(c.OrdinaryScope.ApplyDead(target.Guid,true),"actual scope death method");
++            c.HealthWorld(Mask85(c,28732,new AttributeValue(3,0)));Need(c.OrdinaryScope.ApplyDead(target.Guid,true),"actual scope death method");
+             Need(Hp(c)==0&&target.Snapshot().Body.Unit.IsDead&&ReferenceEquals(creation,target.CreationIdentity)&&Current(c,e),"same current corpse remains authorized for this receipt");
+             Need(Observe(q,c,e)&&q.Entries.Single().Style.Text=="144","number may show on current corpse; no revival or actor claim");
+         });
+@@ -95,7 +95,7 @@
+             c.HealthWorld(Single87(c,28732,3,130));Need(Hp(c)==130&&old.Snapshot().Body.Values64[3]==137,"new current87 mutates only current entry; not a delayed-wire generation claim");
+         });
+         Check("real_scope_retirement_prunes_and_rejects85",()=>{
+-            using var c=Confirmed();var q=new MobileCombatNumberQueue();var e=Emit(c);Need(Observe(q,c,e),"queued");var packet=Mask85(c,28732,new(3,130));c.OrdinaryScope.Retire();q.Advance(0);
++            using var c=Confirmed();var q=new MobileCombatNumberQueue();var e=Emit(c);Need(Observe(q,c,e),"queued");var packet=Mask85(c,28732,new AttributeValue(3,130));c.OrdinaryScope.Retire();q.Advance(0);
+             Need(!Current(c,e)&&q.Entries.Count==0&&!e.Target.Alive,"scope revocation cannot keep number");
+             Reject(()=>c.HealthWorld(packet),"mobile_creature_health_scope");Need(e.Target.Snapshot().Body.Values64[3]==144,"retired target not written");
+         });
+@@ -125,7 +125,7 @@
+         });
+         Check("unknown_guid85_is_decoded_noop_not_target_creation",()=>{
+             using var c=Confirmed();var q=new MobileCombatNumberQueue();var count=c.Events.Count;var registryCount=c.OrdinaryScope.Registry.Count;
+-            c.HealthWorld(Mask85(c,28799,new(3,99)));
++            c.HealthWorld(Mask85(c,28799,new AttributeValue(3,99)));
+             Need(c.OrdinaryScope.Registry.Count==registryCount&&c.OrdinaryScope.Registry.FindController(ObjGuid.Create(28799,10)) is null&&Hp(c)==144&&c.Events.Count==count&&q.Entries.Count==0,"unknown current GUID never binds a different target");
+         });
+         Check("health_owner_and_leaving_phase_reject_without_mutation",()=>{

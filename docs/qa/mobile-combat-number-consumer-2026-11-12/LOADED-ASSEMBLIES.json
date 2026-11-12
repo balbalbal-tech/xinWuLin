@@ -1,0 +1,209 @@
+{
+  "meaning": "Actual stable terminal managed snapshot. Only absolute prefixes normalized. Actual identity checked simple name + exact PE SHA/MVID, not full version/culture/token string format.",
+  "original_record": {
+    "bytes": 11029,
+    "sha256": "95b285fc678c0a5181f13b01f39a59e058d0af2c62f771632c029d9d79cf4150"
+  },
+  "modules": [
+    {
+      "fullName": "Jianxia2.Client, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "dynamicAssembly": false,
+      "mvid": "83e64e5e-33ef-42a5-9a22-575949a905f9",
+      "path": "${RUN}/portable/consumer/Jianxia2.Client.dll",
+      "bytes": 19802112,
+      "sha256": "d6cfd14d2213bc689867589ea182b536e7b4dac8a0f33e6e112658d0a35ccaf4"
+    },
+    {
+      "fullName": "Jianxia2.Shared, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "dynamicAssembly": false,
+      "mvid": "81fb15bb-0fd4-447b-a74a-c6b02afd927b",
+      "path": "${RUN}/portable/consumer/Jianxia2.Shared.dll",
+      "bytes": 3646976,
+      "sha256": "64934496b6747bf43e7ab7af60c4a5e547092ccc3ce31a70b593cbe35e67203e"
+    },
+    {
+      "fullName": "Microsoft.Win32.Primitives, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "dynamicAssembly": false,
+      "mvid": "670fa1f8-5a2f-4eef-8694-81ebd50f91cd",
+      "path": "${DOTNET_ROOT}/shared/Microsoft.NETCore.App/8.0.34/Microsoft.Win32.Primitives.dll",
+      "bytes": 5120,
+      "sha256": "b0245e8a8b77d292617cae12be4c750fb3aa6409b95bb2448cfb794b2e247ba3"
+    },
+    {
+      "fullName": "MobileAttributeProtocol, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "dynamicAssembly": false,
+      "mvid": "0946402a-4fe2-4489-bdba-5aa1636920f6",
+      "path": "${RUN}/portable/consumer/MobileAttributeProtocol.dll",
+      "bytes": 19456,
+      "sha256": "fc0b2780595b46455b61f979cbd5f9ae141d15355cd3cdefb3a0b2c006967337"
+    },
+    {
+      "fullName": "MobileCombatNumberConsumer.consumer.Checks, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "dynamicAssembly": false,
+      "mvid": "58cbe5a4-6fb8-422b-968e-567590f54041",
+      "path": "${RUN}/portable/consumer/MobileCombatNumberConsumer.consumer.Checks.dll",
+      "bytes": 82432,
+      "sha256": "012f3bc5c215bb378f603a3b677befdfff9db2f393164792aebaa6e98774ce18"
+    },
+    {
+      "fullName": "MobileWorldProtocol, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "dynamicAssembly": false,
+      "mvid": "0e7cac4a-ee76-4e38-9934-49e056ff3c52",
+      "path": "${RUN}/portable/consumer/MobileWorldProtocol.dll",
+      "bytes": 254976,
+      "sha256": "ece803a84d586bdcf126768655e82664135ea68af3d8d1ba8e91bd7fcd26d60c"
+    },
+    {
+      "fullName": "System.Collections, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "dynamicAssembly": false,
+      "mvid": "589d6163-bde3-483f-83c2-c3560cb7889b",
+      "path": "${DOTNET_ROOT}/shared/Microsoft.NETCore.App/8.0.34/System.Collections.dll",
+      "bytes": 242176,
+      "sha256": "fb2c32d695cbabd1ddf4ecb44fe386307af4d5491daa09985b97b015a7c7fdf3"
+    },
+    {
+      "fullName": "System.Collections.Concurrent, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "dynamicAssembly": false,
+      "mvid": "e4089531-80c2-4b74-b2a8-7ac0ae78132b",
+      "path": "${DOTNET_ROOT}/shared/Microsoft.NETCore.App/8.0.34/System.Collections.Concurrent.dll",
+      "bytes": 245248,
+      "sha256": "86792f2483b69f52578c21b86b94c9f16ac9498b45452c2881f4b15934fe650c"
+    },
+    {
+      "fullName": "System.Console, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "dynamicAssembly": false,
+      "mvid": "5996d24c-cd32-480b-9421-12f4d9c75cd3",
+      "path": "${DOTNET_ROOT}/shared/Microsoft.NETCore.App/8.0.34/System.Console.dll",
+      "bytes": 189952,
+      "sha256": "c9b194fde8f120bb0762d37e0d318d19a8fead982de4181c2515a09a9e79e99e"
+    },
+    {
+      "fullName": "System.Linq, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "dynamicAssembly": false,
+      "mvid": "3762764d-896a-461a-a525-2c21cca515c1",
+      "path": "${DOTNET_ROOT}/shared/Microsoft.NETCore.App/8.0.34/System.Linq.dll",
+      "bytes": 519680,
+      "sha256": "d89a4641a253222045efc4d9da6991ba7618e5d0422b62db8ac6fc2ed605f531"
+    },
+    {
+      "fullName": "System.Memory, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+      "dynamicAssembly": false,
+      "mvid": "d9d82834-a272-49e7-a14d-ee7109ead295",
+      "path": "${DOTNET_ROOT}/shared/Microsoft.NETCore.App/8.0.34/System.Memory.dll",
+      "bytes": 137216,
+      "sha256": "7030c3332486e42857e49af968e4c1f31f72347914ab99bddf3daee42d4e1835"
+    },
+    {
+      "fullName": "System.Numerics.Vectors, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "dynamicAssembly": false,
+      "mvid": "3a9dd452-e017-415e-85f7-a23733fe9cce",
+      "path": "${DOTNET_ROOT}/shared/Microsoft.NETCore.App/8.0.34/System.Numerics.Vectors.dll",
+      "bytes": 5632,
+      "sha256": "319752b3b9be2d698bcb5b10c72e4e7e81a8687c770c4a3037a06b65b1c56b67"
+    },
+    {
+      "fullName": "System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e",
+      "dynamicAssembly": false,
+      "mvid": "b6887050-424e-49d6-93ea-315d650e204d",
+      "path": "${DOTNET_ROOT}/shared/Microsoft.NETCore.App/8.0.34/System.Private.CoreLib.dll",
+      "bytes": 12775936,
+      "sha256": "b1d9ee654f162d62eb445e8d94584cef4e8c7c276d08f0c44b2fe26f5461598c"
+    },
+    {
+      "fullName": "System.Private.Uri, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "dynamicAssembly": false,
+      "mvid": "d60480d2-1d51-4173-9e11-bf7c83da9964",
+      "path": "${DOTNET_ROOT}/shared/Microsoft.NETCore.App/8.0.34/System.Private.Uri.dll",
+      "bytes": 238592,
+      "sha256": "821ce4d834a87cfed38bf56a3464c404c3d7eb84545a396c9e5eced54e89cd8c"
+    },
+    {
+      "fullName": "System.Reflection.Emit.ILGeneration, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "dynamicAssembly": false,
+      "mvid": "d10c0dfb-7ca6-4d84-bb68-021acd6a5fbb",
+      "path": "${DOTNET_ROOT}/shared/Microsoft.NETCore.App/8.0.34/System.Reflection.Emit.ILGeneration.dll",
+      "bytes": 5632,
+      "sha256": "7476b20d0c4a1200b0e19a259c870b9522b868399e5beb01bc6c23b4e417ff7f"
+    },
+    {
+      "fullName": "System.Reflection.Emit.Lightweight, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "dynamicAssembly": false,
+      "mvid": "9c58bdde-a9a2-48d4-a561-c14c745cdfc4",
+      "path": "${DOTNET_ROOT}/shared/Microsoft.NETCore.App/8.0.34/System.Reflection.Emit.Lightweight.dll",
+      "bytes": 5632,
+      "sha256": "0345f2add58750e6eabcc370462d2b5a16b427d8f3b7c0b96441f5bde4d88d0f"
+    },
+    {
+      "fullName": "System.Reflection.Primitives, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "dynamicAssembly": false,
+      "mvid": "e350ecba-6c17-40aa-b29f-e665286063f1",
+      "path": "${DOTNET_ROOT}/shared/Microsoft.NETCore.App/8.0.34/System.Reflection.Primitives.dll",
+      "bytes": 5632,
+      "sha256": "7c8b3a6386c138215975596e1ed380ced3f97fbab8aba4f545cefcfd42e136c9"
+    },
+    {
+      "fullName": "System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "dynamicAssembly": false,
+      "mvid": "78677117-95b9-4195-ac90-e02f4366ff6f",
+      "path": "${DOTNET_ROOT}/shared/Microsoft.NETCore.App/8.0.34/System.Runtime.dll",
+      "bytes": 33280,
+      "sha256": "672534ff651294b252b1fcf8e162c06fa9ffb2a85cdc93abdb4bdd50e2394960"
+    },
+    {
+      "fullName": "System.Runtime.InteropServices, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "dynamicAssembly": false,
+      "mvid": "d0f4fc93-ba79-4492-9781-90cb851d2ef7",
+      "path": "${DOTNET_ROOT}/shared/Microsoft.NETCore.App/8.0.34/System.Runtime.InteropServices.dll",
+      "bytes": 75776,
+      "sha256": "5ae57448281746242ef8aaae4cf97a3d6b842e7504f684ce39b16a0f4bdbfc4f"
+    },
+    {
+      "fullName": "System.Runtime.Intrinsics, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+      "dynamicAssembly": false,
+      "mvid": "91aaf4fb-8913-4403-af43-143d1bdee6d6",
+      "path": "${DOTNET_ROOT}/shared/Microsoft.NETCore.App/8.0.34/System.Runtime.Intrinsics.dll",
+      "bytes": 6656,
+      "sha256": "38e0440ce904fde2eaaf3a6f612cd63a67953ae076585013410af0e935df5f7d"
+    },
+    {
+      "fullName": "System.Security.Cryptography, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "dynamicAssembly": false,
+      "mvid": "8c338820-f599-49a7-a2dc-d44d1c120f8c",
+      "path": "${DOTNET_ROOT}/shared/Microsoft.NETCore.App/8.0.34/System.Security.Cryptography.dll",
+      "bytes": 2193408,
+      "sha256": "1c00f0535869f4fe864f074bf1046f157d549759c84f7380d63ac5acfd22f9bd"
+    },
+    {
+      "fullName": "System.Text.Encoding.Extensions, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "dynamicAssembly": false,
+      "mvid": "bcc8063f-2e8d-449e-ae2d-6bba960a070d",
+      "path": "${DOTNET_ROOT}/shared/Microsoft.NETCore.App/8.0.34/System.Text.Encoding.Extensions.dll",
+      "bytes": 5632,
+      "sha256": "1db7adf7013fcaedfd3221e85ffa7d469334c82423de89a62781f1d62a4e2a72"
+    },
+    {
+      "fullName": "System.Text.Encodings.Web, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+      "dynamicAssembly": false,
+      "mvid": "c24d2314-5912-411b-ac45-6ab1aa211cbe",
+      "path": "${DOTNET_ROOT}/shared/Microsoft.NETCore.App/8.0.34/System.Text.Encodings.Web.dll",
+      "bytes": 110080,
+      "sha256": "906d60ac38d0203667054d2848921754b98d0e4e0c5b4f770d584972127c4a48"
+    },
+    {
+      "fullName": "System.Text.Json, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+      "dynamicAssembly": false,
+      "mvid": "9b1f8ee7-b5b4-4b97-ab49-eceef598710c",
+      "path": "${DOTNET_ROOT}/shared/Microsoft.NETCore.App/8.0.34/System.Text.Json.dll",
+      "bytes": 1466880,
+      "sha256": "b810a20841133985c841f3ea382057f2086f197999784901026af0bc381480a8"
+    },
+    {
+      "fullName": "System.Threading, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "dynamicAssembly": false,
+      "mvid": "c7d07628-3592-43a1-b6b5-936b78358e30",
+      "path": "${DOTNET_ROOT}/shared/Microsoft.NETCore.App/8.0.34/System.Threading.dll",
+      "bytes": 63488,
+      "sha256": "837300877676bdbe5856c890943edc4f9fd27f870cabf367a1b367e5b829d78f"
+    }
+  ]
+}

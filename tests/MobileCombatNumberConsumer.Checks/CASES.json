@@ -1,0 +1,129 @@
+{
+  "status": "PREPARED_NOT_RUN",
+  "planned_scenarios": 22,
+  "count_semantics": "named scenario groups, not individual Need assertions",
+  "cases": [
+    {
+      "label": "root38_real_hurt_to_number_without_hp_write",
+      "scope": "controlled legal38 accepted event slice → full local NumberAdmission/Queue"
+    },
+    {
+      "label": "root39_real_hurt_to_number_without_hp_write",
+      "scope": "controlled legal39 accepted event slice → full local NumberAdmission/Queue"
+    },
+    {
+      "label": "root41_real_hurt_to_number_without_hp_write",
+      "scope": "controlled legal41 accepted event slice → full local NumberAdmission/Queue"
+    },
+    {
+      "label": "equal_damage_two_targets_keep_distinct_number_entries",
+      "scope": "producer-shaped authorization+176 batch; numbers keep distinct actual target references"
+    },
+    {
+      "label": "actual85_updates_only_current_hp_not_events_or_numbers",
+      "scope": "actual complete85/87 Creature case + real codec/scope/object; controlled independent attributes"
+    },
+    {
+      "label": "actual87_updates_hp_and_max_independently_without_hurt",
+      "scope": "actual raw87 case + real codec/scope/object; not Actor rendering"
+    },
+    {
+      "label": "healing_between_hurts_does_not_rederive_damage",
+      "scope": "controlled noncontinuous HP projection inputs; not a claimed real server interleaving or settlement proof"
+    },
+    {
+      "label": "actual_miss_and_zero_hurts_keep_number_semantics",
+      "scope": "actual encoded allowed result1/2 with damage0 and new local receipt references"
+    },
+    {
+      "label": "lethal_hp_and_real_dead_method_preserve_current_receipt",
+      "scope": "actual85 plus public real scope.ApplyDead; no claim full171/Pump path"
+    },
+    {
+      "label": "real82_refresh_prunes_unscheduled_number",
+      "scope": "controlled real82 refresh after actual hurt, before queue visibility"
+    },
+    {
+      "label": "real82_refresh_prunes_already_visible_number",
+      "scope": "controlled real82 refresh during pure queue lifetime, no actualLabel"
+    },
+    {
+      "label": "fresh_hurt_after82_uses_new_refresh_stamp_same_creation",
+      "scope": "controlled same entry refresh then new authorized event, not newcast/auth"
+    },
+    {
+      "label": "real83_recreate_drops_old_number_and_keeps_hp_separate",
+      "scope": "controlled real83/new82 then current87; no detection of delayed generationless85"
+    },
+    {
+      "label": "real_scope_retirement_prunes_and_rejects85",
+      "scope": "actual scope retirement and full health-case scope rejection"
+    },
+    {
+      "label": "real_local_retirement_then_fresh_cast_cannot_replay_number",
+      "scope": "whole real RetireCombatPractice; later explicit controlled local cast, not actual187/auth"
+    },
+    {
+      "label": "equal_value_receipt_copy_is_not_owned_number",
+      "scope": "negative copied record only; actual receipt reference required"
+    },
+    {
+      "label": "actual_cast_event_cannot_become_hurt_number",
+      "scope": "real195 event rejected by full local number admission as nonHurt"
+    },
+    {
+      "label": "controlled_boundary_revocation_consumes_without_replay",
+      "scope": "local prerequisite revoked, sustained queueCurrent gate; not auth/session lifecycle run"
+    },
+    {
+      "label": "invalid85_second_slot_does_not_partially_write_hp",
+      "scope": "exact InvalidDataException mobile_creature_health_profile_payload, first stagedHP not applied"
+    },
+    {
+      "label": "unknown_guid85_is_decoded_noop_not_target_creation",
+      "scope": "valid codec packet with unknownGUID remains no-op, does not createentry"
+    },
+    {
+      "label": "health_owner_and_leaving_phase_reject_without_mutation",
+      "scope": "two controlled negative prerequisites, exact mobile_creature_health_scope"
+    },
+    {
+      "label": "out_of_range87_rejects_without_hp_or_number_mutation",
+      "scope": "exact mobile_creature_health_profile_payload before writes"
+    }
+  ],
+  "expected_stdout_lines": [
+    "CHECK:root38_real_hurt_to_number_without_hp_write",
+    "CHECK:root39_real_hurt_to_number_without_hp_write",
+    "CHECK:root41_real_hurt_to_number_without_hp_write",
+    "CHECK:equal_damage_two_targets_keep_distinct_number_entries",
+    "CHECK:actual85_updates_only_current_hp_not_events_or_numbers",
+    "CHECK:actual87_updates_hp_and_max_independently_without_hurt",
+    "CHECK:healing_between_hurts_does_not_rederive_damage",
+    "CHECK:actual_miss_and_zero_hurts_keep_number_semantics",
+    "CHECK:lethal_hp_and_real_dead_method_preserve_current_receipt",
+    "CHECK:real82_refresh_prunes_unscheduled_number",
+    "CHECK:real82_refresh_prunes_already_visible_number",
+    "CHECK:fresh_hurt_after82_uses_new_refresh_stamp_same_creation",
+    "CHECK:real83_recreate_drops_old_number_and_keeps_hp_separate",
+    "CHECK:real_scope_retirement_prunes_and_rejects85",
+    "CHECK:real_local_retirement_then_fresh_cast_cannot_replay_number",
+    "CHECK:equal_value_receipt_copy_is_not_owned_number",
+    "CHECK:actual_cast_event_cannot_become_hurt_number",
+    "CHECK:controlled_boundary_revocation_consumes_without_replay",
+    "CHECK:invalid85_second_slot_does_not_partially_write_hp",
+    "CHECK:unknown_guid85_is_decoded_noop_not_target_creation",
+    "CHECK:health_owner_and_leaving_phase_reject_without_mutation",
+    "CHECK:out_of_range87_rejects_without_hp_or_number_mutation",
+    "PASS22"
+  ],
+  "not_claimed": [
+    "full client/Pump/owned stream",
+    "actual auth/earned-learning",
+    "Directory/Store/Host/socket",
+    "actual Actor/FX/Label/native",
+    "remote number overload",
+    "historical Root/Tumo verification",
+    "old48 rerun"
+  ]
+}

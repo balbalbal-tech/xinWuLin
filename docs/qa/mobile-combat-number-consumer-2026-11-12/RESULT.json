@@ -1,0 +1,347 @@
+{
+  "status": "ACTUAL_A2_COMPILE0_RUN0_22_OUTER_ACCEPTED",
+  "completed_utc": "2026-11-12T13:35:40Z",
+  "production_changes": 0,
+  "publication_base_commit": "1ffb816dd368d9a9bc39bc7aac7fc7b5e935532e",
+  "relevant_sources_verified_on": "6cea450c7dac459954e981e218e77a1d3e1e83e1",
+  "fixed_component_binary_not_current_whole_main": true,
+  "actual_exit_codes": [
+    0,
+    0
+  ],
+  "named_scenarios": 22,
+  "count_semantics": "Named scenario groups, not internal Need assertion count",
+  "ordered_output_verified": true,
+  "warnings": [
+    {
+      "code": "CS0414",
+      "text": "The field MobileBootstrapClient._combatHasSpeed is assigned but its value is never used",
+      "count": 1
+    }
+  ],
+  "warning_count": 1,
+  "timing_seconds": {
+    "consumer-compile": 1.055,
+    "consumer-run": 0.532,
+    "whole": 4.999
+  },
+  "measurements": {
+    "max_sampled_rss_bytes": 202723328,
+    "max_sampled_output_bytes": 30276314,
+    "log_bytes": 1659,
+    "hard_cgroup_limit": "unknown",
+    "enforcement": "sampled process-tree RSS/output watchdog, not a hard cgroup memory or disk limit",
+    "output_measure": "sum of regular-file byte lengths, not allocated blocks",
+    "memory_available_before": "MemAvailable:    8781132 kB",
+    "disk_available_before": 57645400064
+  },
+  "sampled_limits": {
+    "wall_seconds": 150,
+    "max_rss_bytes": 1073741824,
+    "max_output_bytes": 67108864,
+    "max_log_bytes": 1048576,
+    "monitor_period_seconds": 0.02,
+    "gc_heap_limit_bytes": 536870912,
+    "min_visible_memory_bytes": 2147483648,
+    "min_disk_bytes": 1073741824
+  },
+  "pre_identity": {
+    "baseline412": 412,
+    "tools": 4778,
+    "old_correlation_candidate": 57,
+    "old_published31": 31,
+    "old48_candidate": 34,
+    "failed_a1_candidate": 45,
+    "current_main_identity": 9,
+    "candidate": 47,
+    "failed_a1_output": 24,
+    "compile_inputs_per_variant": 12,
+    "production_references": 4,
+    "pinned_files": 292,
+    "prepared_inputs": 10
+  },
+  "post_identity": {
+    "baseline412": 412,
+    "tools": 4778,
+    "old_correlation_candidate": 57,
+    "old_published31": 31,
+    "old48_candidate": 34,
+    "failed_a1_candidate": 45,
+    "current_main_identity": 9,
+    "candidate": 47,
+    "failed_a1_output": 24,
+    "compile_inputs_per_variant": 12,
+    "production_references": 4,
+    "pinned_files": 292,
+    "prepared_inputs": 10
+  },
+  "identities_unchanged": true,
+  "preflight_scans": [
+    {
+      "ordinal": 1,
+      "active": []
+    },
+    {
+      "ordinal": 2,
+      "active": []
+    },
+    {
+      "ordinal": 3,
+      "active": []
+    }
+  ],
+  "stages": [
+    {
+      "name": "consumer-compile",
+      "cleanup_confirmed": true,
+      "pid": 5,
+      "initial_pid_start": [
+        5,
+        "2146068"
+      ],
+      "termination_reason": null,
+      "exit_code": 0,
+      "survivors": [],
+      "empty_scans": 3,
+      "direct_child_reaped": true,
+      "observed_owned_pid_starts": [
+        [
+          5,
+          "2146068"
+        ]
+      ],
+      "cleanup_seconds": 0.151,
+      "seconds": 1.055,
+      "stdout_bytes": 420,
+      "stdout_sha256": "81e37fb464a4f0f5fa6c5441dee8fc288914d90d2b52ce46f9dfd748d5c3faa7",
+      "stdout_complete": true
+    },
+    {
+      "name": "consumer-run",
+      "cleanup_confirmed": true,
+      "pid": 30,
+      "initial_pid_start": [
+        30,
+        "2146173"
+      ],
+      "termination_reason": null,
+      "exit_code": 0,
+      "expected_output_verified": true,
+      "verified_check_count": 22,
+      "survivors": [],
+      "empty_scans": 3,
+      "direct_child_reaped": true,
+      "observed_owned_pid_starts": [
+        [
+          30,
+          "2146173"
+        ]
+      ],
+      "cleanup_seconds": 0.151,
+      "seconds": 0.532,
+      "stdout_bytes": 1239,
+      "stdout_sha256": "0e6f0a44ae1b38e193fde8c09a8734f9910a212a06edea1060fac69d19201337",
+      "stdout_complete": true
+    }
+  ],
+  "independent_cleanup": {
+    "status": "INDEPENDENT_POST_RUNTIME_CLEAR",
+    "original_pid_starts": [
+      [
+        5,
+        "2146068"
+      ],
+      [
+        30,
+        "2146173"
+      ]
+    ],
+    "three_actual_empty_scans": [
+      {
+        "ordinal": 1,
+        "original_pid_start_survivors": [],
+        "related_runtime_or_guard_processes": []
+      },
+      {
+        "ordinal": 2,
+        "original_pid_start_survivors": [],
+        "related_runtime_or_guard_processes": []
+      },
+      {
+        "ordinal": 3,
+        "original_pid_start_survivors": [],
+        "related_runtime_or_guard_processes": []
+      }
+    ],
+    "flock_independently_reacquired": true,
+    "flock_released": true,
+    "lock_descriptor_closed": true,
+    "observed_utc": "2026-11-12T13:35:49Z",
+    "does_not_rely_only_on_guard_receipt": true
+  },
+  "independent_outer": {
+    "exit_code": 0,
+    "status": "COMBAT_NUMBER_CONSUMER_OUTER_ACCEPTED",
+    "source_documents": 12,
+    "embedded_sources": 12,
+    "managed_modules": 25,
+    "framework_modules": 20,
+    "production_modules": 4,
+    "Client_PDB_sources": 12,
+    "Attribute_PDB_sources": 2
+  },
+  "logs": {
+    "consumer-compile.stdout.log": {
+      "original": {
+        "bytes": 420,
+        "sha256": "81e37fb464a4f0f5fa6c5441dee8fc288914d90d2b52ce46f9dfd748d5c3faa7"
+      },
+      "published": {
+        "bytes": 294,
+        "sha256": "af6ac4ff58bcb8d84757dfa713e8d26f6344f99ea5177b44c803b15f2f7c90c0"
+      },
+      "normalization": "Only original absolute candidate test-directory prefix replaced with repository-relative test prefix; all errors/warnings kept"
+    },
+    "consumer-run.stdout.log": {
+      "original": {
+        "bytes": 1239,
+        "sha256": "0e6f0a44ae1b38e193fde8c09a8734f9910a212a06edea1060fac69d19201337"
+      },
+      "published": {
+        "bytes": 1239,
+        "sha256": "0e6f0a44ae1b38e193fde8c09a8734f9910a212a06edea1060fac69d19201337"
+      },
+      "normalization": "none"
+    },
+    "a1-compile.stdout.log": {
+      "original": {
+        "bytes": 1506,
+        "sha256": "34c2be3e19945ebfb57ab18137a3af17bfc42226fa190909cc5ef13df3b85122"
+      },
+      "published": {
+        "bytes": 891,
+        "sha256": "067ce5aacd30b468887da16d0666c8c9ca8d6ee16bc2a456d3c76cab61bcb059"
+      },
+      "normalization": "Only original absolute candidate test-directory prefix replaced with repository-relative test prefix; all errors/warnings kept"
+    }
+  },
+  "preserved_a1": {
+    "compiler_exit": 1,
+    "runtime_executed": false,
+    "business_scenarios_executed": 0,
+    "errors": [
+      "CS8752",
+      "CS8752",
+      "CS8752",
+      "CS8752"
+    ],
+    "warning": "CS0414",
+    "correction": "Exactly four explicit AttributeValue constructor type insertions in Program; source values, expectations,22labels and other11C# unchanged",
+    "frozen_result": {
+      "bytes": 2992,
+      "sha256": "ad7051b604b221308bbfd1ee71a6b0c229719b8576939b404b661af87d6d22e2"
+    },
+    "frozen_manifest": {
+      "bytes": 3750,
+      "sha256": "669afa405f982ce33146b2ce235284b4f7600f410e3abd9cad7af9b43763ef99"
+    },
+    "frozen_freeze": {
+      "bytes": 489,
+      "sha256": "15bab2687ebc1b22d34bd6a7afb2fa2203a963ffadb2695f167a046f69b1c5f3"
+    },
+    "actual_exec_poll": {
+      "bytes": 7809,
+      "sha256": "6b95c3351b21f32dcc17a424e2fe29ee45e0dbb367da3ab468775fd687f55897"
+    },
+    "actual_cleanup": {
+      "status": "INDEPENDENT_FAILED_COMPILE_RUNTIME_CLEAR",
+      "receipt_sha256": "6d793cc3af139cb0ab161e744c7f0535549127b9d2b332cdfc4696bd7ea2c218",
+      "original_pid_starts": [
+        [
+          5,
+          "2087723"
+        ]
+      ],
+      "actual_stage_count": 1,
+      "compile_exit": 1,
+      "run_executed": false,
+      "three_actual_empty_scans": [
+        {
+          "ordinal": 1,
+          "original_pid_start_survivors": [],
+          "related_runtime_or_guard_processes": []
+        },
+        {
+          "ordinal": 2,
+          "original_pid_start_survivors": [],
+          "related_runtime_or_guard_processes": []
+        },
+        {
+          "ordinal": 3,
+          "original_pid_start_survivors": [],
+          "related_runtime_or_guard_processes": []
+        }
+      ],
+      "flock_independently_reacquired": true,
+      "flock_released": true,
+      "lock_descriptor_closed": true,
+      "observed_utc": "2026-11-12T13:26:31Z",
+      "does_not_rely_only_on_guard_receipt": true
+    }
+  },
+  "retained_original_evidence": {
+    "RECEIPT.json": {
+      "bytes": 12200,
+      "sha256": "91706cc16a11b5982e4e4a0edcbd459fb157b7e6f11145128ec790af7c24d65d"
+    },
+    "EXEC-POLL.json": {
+      "bytes": 14045,
+      "sha256": "6462396a2ad04e0ee348ab577d90a4b9453c3e4c169d799b61a2d2ab9d5791a6"
+    },
+    "INDEPENDENT-CLEANUP.json": {
+      "bytes": 750,
+      "sha256": "6a2ea0d6fbb4cdbf8205d1c864bfb6d6533a73260bb743f56ef3add6f1e23153"
+    },
+    "INDEPENDENT-CLEANUP-EXEC.json": {
+      "bytes": 1565,
+      "sha256": "5748fc656164f52bcc855a4ff169de54a3bcb2fd4d55aa628464296a020ebf1e"
+    },
+    "OUTER-RESULT.json": {
+      "bytes": 5955,
+      "sha256": "0311091ed2769f8e15e91bc31912b812c087db3899711931bee469861fa52a94"
+    },
+    "OUTER-EXEC-POLL.json": {
+      "bytes": 7360,
+      "sha256": "7bdb1d20d8eecdea35e62150ebf2a126339ccd00594d3d35bbd3077630fb4978"
+    },
+    "ARTIFACTS.json": {
+      "bytes": 4605,
+      "sha256": "0381d501c491f7022a0ae3aa31f35dc1671ff408b0dded143dfe92c2c7c9e9cf"
+    },
+    "ACTUAL-FREEZE.json": {
+      "bytes": 507,
+      "sha256": "74e525551b6fe4f74c5e42659287ac1e7831ae7d40da53751c608c5384082af7"
+    }
+  },
+  "frozen_input_identity": {
+    "candidate_manifest_sha256": "a8ccdff15013d2829f91e4abd44d8a17aa1f9abc90069a5314ae2fae375fcd44",
+    "plan_sha256": "4b00903b84ec532d70d913b277ca0fc364cba29ac850488f4e086323eaabc5c1",
+    "guard_sha256": "2f1756e068d2bd44fa3439fb14cc6faf12b2f335213f232802da037c11946521",
+    "outer_sha256": "d3953f39194788c7b29bbc0d27fdfd913087abf2725fdb1c96120cb5a1f11237"
+  },
+  "coverage": {
+    "actual_event_methods_into_whole_NumberAdmission_and_Queue": true,
+    "complete_Creature85_87_case_actual_AttributeCodec": true,
+    "real_OrdinaryObject_82_83_and_retirement": true,
+    "HP_independent_from_176": true,
+    "controlled_prerequisites": true,
+    "remote_number_overload_executed": false,
+    "full_171_Pump_executed": false,
+    "Actor_FX_native": false,
+    "Auth_Directory_Store_Host_socket": false,
+    "full_Client_Main_or_owned_stream": false,
+    "old_Root_Tumo_evidence_reused": false
+  },
+  "identity_comparison": "Simple assembly name + exact PE SHA256/MVID; observed FullName recorded but not independently compared as complete formatted version/culture/token string",
+  "future_runner_executed": false
+}
