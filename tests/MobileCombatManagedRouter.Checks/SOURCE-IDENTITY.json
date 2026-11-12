@@ -1,0 +1,55 @@
+{
+  "status": "SOURCE_IDENTITY_ONLY_NO_NEW_BINARY",
+  "repository": "balbalbal-tech/xinWuLin",
+  "base": "52ef80dd7446ae96e6086c5863da2a8967e1d204",
+  "base_tree": "b77a17a6bfd3e65120eabd72f7de0abee86196a7",
+  "fixture_base": "52233f915da946297ac427ec792540bf41c7ea75",
+  "comparison": {
+    "base": "52233f915da946297ac427ec792540bf41c7ea75",
+    "head": "52ef80dd7446ae96e6086c5863da2a8967e1d204",
+    "total_commits": 2,
+    "path_count": 15,
+    "production_changes": 0
+  },
+  "sources": [
+    {
+      "path": "client/Business/BusinessMain.MobileCombatShortcuts.cs",
+      "local": "source/BusinessMain.MobileCombatShortcuts.cs",
+      "bytes": 1130,
+      "sha256": "684d13ba656e509e03cda51605d18f285a631bec402c04beb7abe1526a6b36b7",
+      "official_blob": "68b94ec64dc9dcaa5205dd4c734a7d65a864da55"
+    },
+    {
+      "path": "client/Business/MobileCombatShortcutBook.cs",
+      "local": "source/MobileCombatShortcutBook.cs",
+      "bytes": 4103,
+      "sha256": "7dfbfcdeab03cbd63635f7bdafc92a803b12609003a4d0a9ab5e89c0952a01b1",
+      "official_blob": "bdaeb9045dd59a1e2590cda8482b7a692687d170"
+    },
+    {
+      "path": "client/Business/MobileCombatShortcutAction.cs",
+      "local": "source/MobileCombatShortcutAction.cs",
+      "bytes": 826,
+      "sha256": "9a50d5f734fe321c0004c6fe92013abffe6067b4fc8c39aaa0a0c35237136514",
+      "official_blob": "df5ff05e3f8e4bfcc6a5cf619d5007fae7813832"
+    }
+  ],
+  "fixture": {
+    "path": "Program.cs",
+    "bytes": 14341,
+    "sha256": "b3809bf3fe68fafb4753f416f268dc3d8735f586d0224c2c284c9d58ec542bdb"
+  },
+  "identity_method": "Original exact source bytes/Git blobs; complete official comparison proves unchanged through current base. No new production DLL or engine identity claim.",
+  "current_base": "a22d00ec19156e0b4ad59e7a9e089082b7366111",
+  "current_base_tree": "11537aa633365c3e72df759ac445cd6db93ab424",
+  "latest_complete_comparison": {
+    "base": "52ef80dd7446ae96e6086c5863da2a8967e1d204",
+    "head": "a22d00ec19156e0b4ad59e7a9e089082b7366111",
+    "commits": 1,
+    "path_count": 20,
+    "relevant_three_source_changes": 0
+  },
+  "publication_base": "a4aad52843edaf9842d8f121012e647109b8085e",
+  "publication_base_tree": "242eca88b994b7f677f3e56d5c48c48995f569b2",
+  "publication_addendum": "a22d to a4aad changes only two documentation indexes; does not rebase or rerun the compiled sources."
+}

@@ -1,0 +1,495 @@
+{
+  "status": "ACTUAL_24_ASSERTIONS_PASSED",
+  "groups": 10,
+  "checks": 24,
+  "compile_exit": 0,
+  "run_exit": 0,
+  "source_sha256": "b3809bf3fe68fafb4753f416f268dc3d8735f586d0224c2c284c9d58ec542bdb",
+  "rows": [
+    {
+      "ordinal": 1,
+      "group": "non_action_events",
+      "label": "nonkey_release_echo_unmapped_preserve_supplied_intent",
+      "expected_line": "CHECK SIX_SKILL_ROUTER nonkey_release_echo_unmapped_preserve_supplied_intent",
+      "assertion_source": {
+        "path": "Program.cs",
+        "byte_start": 6554,
+        "byte_end": 6658,
+        "sha256": "dac232e02af2bab0efdc030dade678506df7140001308325417902cfa8b01e3b",
+        "line": 128
+      },
+      "execution_status": "PASSED",
+      "observed_line": "CHECK SIX_SKILL_ROUTER nonkey_release_echo_unmapped_preserve_supplied_intent",
+      "actual_run_identity": {
+        "dll_sha256": "43dfa958bb164745684824157e7313c7cfbc229a49d15894f0b8dad8778147a2",
+        "mvid": "31cc5c73-dc64-4ff9-817e-2d9cc87ab4ed",
+        "log_sha256": "3dbd2e3387f9fb4039577cc4743d6e9f06af5c005596b97bdb087aa7670d1e49"
+      }
+    },
+    {
+      "ordinal": 2,
+      "group": "readiness_and_modifiers",
+      "label": "blocked_press_then_recovery_release_does_not_replay",
+      "expected_line": "CHECK SIX_SKILL_ROUTER blocked_press_then_recovery_release_does_not_replay",
+      "assertion_source": {
+        "path": "Program.cs",
+        "byte_start": 7633,
+        "byte_end": 7643,
+        "sha256": "2a292836e1749a934a24a54696daa524af56f55e3b5cd0f66197781e1f484429",
+        "line": 148
+      },
+      "execution_status": "PASSED",
+      "observed_line": "CHECK SIX_SKILL_ROUTER blocked_press_then_recovery_release_does_not_replay",
+      "actual_run_identity": {
+        "dll_sha256": "43dfa958bb164745684824157e7313c7cfbc229a49d15894f0b8dad8778147a2",
+        "mvid": "31cc5c73-dc64-4ff9-817e-2d9cc87ab4ed",
+        "log_sha256": "3dbd2e3387f9fb4039577cc4743d6e9f06af5c005596b97bdb087aa7670d1e49"
+      }
+    },
+    {
+      "ordinal": 3,
+      "group": "k_cancel_before_toggle",
+      "label": "k_success_observes_cancel_before_toggle_and_handled",
+      "expected_line": "CHECK SIX_SKILL_ROUTER k_success_observes_cancel_before_toggle_and_handled",
+      "assertion_source": {
+        "path": "Program.cs",
+        "byte_start": 7840,
+        "byte_end": 8033,
+        "sha256": "3252689918f49409c3d38d6479c25ab50d3ad8ca6de764da07ff2927dd477832",
+        "line": 152
+      },
+      "execution_status": "PASSED",
+      "observed_line": "CHECK SIX_SKILL_ROUTER k_success_observes_cancel_before_toggle_and_handled",
+      "actual_run_identity": {
+        "dll_sha256": "43dfa958bb164745684824157e7313c7cfbc229a49d15894f0b8dad8778147a2",
+        "mvid": "31cc5c73-dc64-4ff9-817e-2d9cc87ab4ed",
+        "log_sha256": "3dbd2e3387f9fb4039577cc4743d6e9f06af5c005596b97bdb087aa7670d1e49"
+      }
+    },
+    {
+      "ordinal": 4,
+      "group": "k_cancel_before_toggle",
+      "label": "k_open_is_not_skill_dispatch",
+      "expected_line": "CHECK SIX_SKILL_ROUTER k_open_is_not_skill_dispatch",
+      "assertion_source": {
+        "path": "Program.cs",
+        "byte_start": 8125,
+        "byte_end": 8209,
+        "sha256": "4de2c007acd4aa7f50ba98a50e4e87705a958887b0a6cfb2cd1a5a9e5641d1c9",
+        "line": 155
+      },
+      "execution_status": "PASSED",
+      "observed_line": "CHECK SIX_SKILL_ROUTER k_open_is_not_skill_dispatch",
+      "actual_run_identity": {
+        "dll_sha256": "43dfa958bb164745684824157e7313c7cfbc229a49d15894f0b8dad8778147a2",
+        "mvid": "31cc5c73-dc64-4ff9-817e-2d9cc87ab4ed",
+        "log_sha256": "3dbd2e3387f9fb4039577cc4743d6e9f06af5c005596b97bdb087aa7670d1e49"
+      }
+    },
+    {
+      "ordinal": 5,
+      "group": "k_toggle_refused",
+      "label": "failed_toggle_keeps_cancel_without_handled_or_cast",
+      "expected_line": "CHECK SIX_SKILL_ROUTER failed_toggle_keeps_cancel_without_handled_or_cast",
+      "assertion_source": {
+        "path": "Program.cs",
+        "byte_start": 8423,
+        "byte_end": 8635,
+        "sha256": "f0dae9e2cb9ce7cd0e6797b99965830f3b8e74de1edccebf0924c77ce8f5999e",
+        "line": 160
+      },
+      "execution_status": "PASSED",
+      "observed_line": "CHECK SIX_SKILL_ROUTER failed_toggle_keeps_cancel_without_handled_or_cast",
+      "actual_run_identity": {
+        "dll_sha256": "43dfa958bb164745684824157e7313c7cfbc229a49d15894f0b8dad8778147a2",
+        "mvid": "31cc5c73-dc64-4ff9-817e-2d9cc87ab4ed",
+        "log_sha256": "3dbd2e3387f9fb4039577cc4743d6e9f06af5c005596b97bdb087aa7670d1e49"
+      }
+    },
+    {
+      "ordinal": 6,
+      "group": "k_toggle_refused",
+      "label": "toggle_becoming_available_does_not_replay_release",
+      "expected_line": "CHECK SIX_SKILL_ROUTER toggle_becoming_available_does_not_replay_release",
+      "assertion_source": {
+        "path": "Program.cs",
+        "byte_start": 8789,
+        "byte_end": 8863,
+        "sha256": "6e650519b38c8dd293772afd836a44e1fbda857bf6f40c94d7ab20d81f9586c2",
+        "line": 164
+      },
+      "execution_status": "PASSED",
+      "observed_line": "CHECK SIX_SKILL_ROUTER toggle_becoming_available_does_not_replay_release",
+      "actual_run_identity": {
+        "dll_sha256": "43dfa958bb164745684824157e7313c7cfbc229a49d15894f0b8dad8778147a2",
+        "mvid": "31cc5c73-dc64-4ff9-817e-2d9cc87ab4ed",
+        "log_sha256": "3dbd2e3387f9fb4039577cc4743d6e9f06af5c005596b97bdb087aa7670d1e49"
+      }
+    },
+    {
+      "ordinal": 7,
+      "group": "k_repeated_and_number_during_panel",
+      "label": "panel_blocks_number_and_k_release_or_echo",
+      "expected_line": "CHECK SIX_SKILL_ROUTER panel_blocks_number_and_k_release_or_echo",
+      "assertion_source": {
+        "path": "Program.cs",
+        "byte_start": 9089,
+        "byte_end": 9239,
+        "sha256": "92bb29c9e000d84cb499e69e9dd630365642370b80d9ca88de4f045ef83bbeb4",
+        "line": 169
+      },
+      "execution_status": "PASSED",
+      "observed_line": "CHECK SIX_SKILL_ROUTER panel_blocks_number_and_k_release_or_echo",
+      "actual_run_identity": {
+        "dll_sha256": "43dfa958bb164745684824157e7313c7cfbc229a49d15894f0b8dad8778147a2",
+        "mvid": "31cc5c73-dc64-4ff9-817e-2d9cc87ab4ed",
+        "log_sha256": "3dbd2e3387f9fb4039577cc4743d6e9f06af5c005596b97bdb087aa7670d1e49"
+      }
+    },
+    {
+      "ordinal": 8,
+      "group": "k_repeated_and_number_during_panel",
+      "label": "fresh_k_closes_once",
+      "expected_line": "CHECK SIX_SKILL_ROUTER fresh_k_closes_once",
+      "assertion_source": {
+        "path": "Program.cs",
+        "byte_start": 9305,
+        "byte_end": 9393,
+        "sha256": "72c08ac9b90531104760377606327796a933d0c66fca5c44247505f565696357",
+        "line": 171
+      },
+      "execution_status": "PASSED",
+      "observed_line": "CHECK SIX_SKILL_ROUTER fresh_k_closes_once",
+      "actual_run_identity": {
+        "dll_sha256": "43dfa958bb164745684824157e7313c7cfbc229a49d15894f0b8dad8778147a2",
+        "mvid": "31cc5c73-dc64-4ff9-817e-2d9cc87ab4ed",
+        "log_sha256": "3dbd2e3387f9fb4039577cc4743d6e9f06af5c005596b97bdb087aa7670d1e49"
+      }
+    },
+    {
+      "ordinal": 9,
+      "group": "k_repeated_and_number_during_panel",
+      "label": "number_pressed_in_panel_is_not_replayed_on_close_release",
+      "expected_line": "CHECK SIX_SKILL_ROUTER number_pressed_in_panel_is_not_replayed_on_close_release",
+      "assertion_source": {
+        "path": "Program.cs",
+        "byte_start": 9487,
+        "byte_end": 9531,
+        "sha256": "38051aac7abd97aad31660f7aed721c1f611e77ba896f66e8cc965730756445f",
+        "line": 174
+      },
+      "execution_status": "PASSED",
+      "observed_line": "CHECK SIX_SKILL_ROUTER number_pressed_in_panel_is_not_replayed_on_close_release",
+      "actual_run_identity": {
+        "dll_sha256": "43dfa958bb164745684824157e7313c7cfbc229a49d15894f0b8dad8778147a2",
+        "mvid": "31cc5c73-dc64-4ff9-817e-2d9cc87ab4ed",
+        "log_sha256": "3dbd2e3387f9fb4039577cc4743d6e9f06af5c005596b97bdb087aa7670d1e49"
+      }
+    },
+    {
+      "ordinal": 10,
+      "group": "k_repeated_and_number_during_panel",
+      "label": "new_number_press_after_close_routes_once",
+      "expected_line": "CHECK SIX_SKILL_ROUTER new_number_press_after_close_routes_once",
+      "assertion_source": {
+        "path": "Program.cs",
+        "byte_start": 9612,
+        "byte_end": 9723,
+        "sha256": "d6070ea86fa50651ffe62fc06af1dca154b9e4a85382e7b362ada141290585a7",
+        "line": 175
+      },
+      "execution_status": "PASSED",
+      "observed_line": "CHECK SIX_SKILL_ROUTER new_number_press_after_close_routes_once",
+      "actual_run_identity": {
+        "dll_sha256": "43dfa958bb164745684824157e7313c7cfbc229a49d15894f0b8dad8778147a2",
+        "mvid": "31cc5c73-dc64-4ff9-817e-2d9cc87ab4ed",
+        "log_sha256": "3dbd2e3387f9fb4039577cc4743d6e9f06af5c005596b97bdb087aa7670d1e49"
+      }
+    },
+    {
+      "ordinal": 11,
+      "group": "escape_preserves_existing_early_close",
+      "label": "open_escape_precedes_later_gates_without_invented_cancel",
+      "expected_line": "CHECK SIX_SKILL_ROUTER open_escape_precedes_later_gates_without_invented_cancel",
+      "assertion_source": {
+        "path": "Program.cs",
+        "byte_start": 10073,
+        "byte_end": 10254,
+        "sha256": "cc8e405e91c4925baa94c7c3b943d20aba881ae5172b28efa100647e15c284fb",
+        "line": 181
+      },
+      "execution_status": "PASSED",
+      "observed_line": "CHECK SIX_SKILL_ROUTER open_escape_precedes_later_gates_without_invented_cancel",
+      "actual_run_identity": {
+        "dll_sha256": "43dfa958bb164745684824157e7313c7cfbc229a49d15894f0b8dad8778147a2",
+        "mvid": "31cc5c73-dc64-4ff9-817e-2d9cc87ab4ed",
+        "log_sha256": "3dbd2e3387f9fb4039577cc4743d6e9f06af5c005596b97bdb087aa7670d1e49"
+      }
+    },
+    {
+      "ordinal": 12,
+      "group": "escape_preserves_existing_early_close",
+      "label": "closed_escape_has_no_extra_close",
+      "expected_line": "CHECK SIX_SKILL_ROUTER closed_escape_has_no_extra_close",
+      "assertion_source": {
+        "path": "Program.cs",
+        "byte_start": 10385,
+        "byte_end": 10415,
+        "sha256": "5049ad4aca96d0a9bdb9b571db2631e1643df29f75bdf605e328e68b84a5c7f7",
+        "line": 185
+      },
+      "execution_status": "PASSED",
+      "observed_line": "CHECK SIX_SKILL_ROUTER closed_escape_has_no_extra_close",
+      "actual_run_identity": {
+        "dll_sha256": "43dfa958bb164745684824157e7313c7cfbc229a49d15894f0b8dad8778147a2",
+        "mvid": "31cc5c73-dc64-4ff9-817e-2d9cc87ab4ed",
+        "log_sha256": "3dbd2e3387f9fb4039577cc4743d6e9f06af5c005596b97bdb087aa7670d1e49"
+      }
+    },
+    {
+      "ordinal": 13,
+      "group": "modal_and_all_six_slot_routes",
+      "label": "unrelated_modal_does_not_route",
+      "expected_line": "CHECK SIX_SKILL_ROUTER unrelated_modal_does_not_route",
+      "assertion_source": {
+        "path": "Program.cs",
+        "byte_start": 10575,
+        "byte_end": 10603,
+        "sha256": "298e0f33fd9011fc1c00b288f5224aebd7a94617c63bd822ebc4299259efa601",
+        "line": 189
+      },
+      "execution_status": "PASSED",
+      "observed_line": "CHECK SIX_SKILL_ROUTER unrelated_modal_does_not_route",
+      "actual_run_identity": {
+        "dll_sha256": "43dfa958bb164745684824157e7313c7cfbc229a49d15894f0b8dad8778147a2",
+        "mvid": "31cc5c73-dc64-4ff9-817e-2d9cc87ab4ed",
+        "log_sha256": "3dbd2e3387f9fb4039577cc4743d6e9f06af5c005596b97bdb087aa7670d1e49"
+      }
+    },
+    {
+      "ordinal": 14,
+      "group": "modal_and_all_six_slot_routes",
+      "label": "modal_exit_does_not_replay_release",
+      "expected_line": "CHECK SIX_SKILL_ROUTER modal_exit_does_not_replay_release",
+      "assertion_source": {
+        "path": "Program.cs",
+        "byte_start": 10696,
+        "byte_end": 10740,
+        "sha256": "38051aac7abd97aad31660f7aed721c1f611e77ba896f66e8cc965730756445f",
+        "line": 191
+      },
+      "execution_status": "PASSED",
+      "observed_line": "CHECK SIX_SKILL_ROUTER modal_exit_does_not_replay_release",
+      "actual_run_identity": {
+        "dll_sha256": "43dfa958bb164745684824157e7313c7cfbc229a49d15894f0b8dad8778147a2",
+        "mvid": "31cc5c73-dc64-4ff9-817e-2d9cc87ab4ed",
+        "log_sha256": "3dbd2e3387f9fb4039577cc4743d6e9f06af5c005596b97bdb087aa7670d1e49"
+      }
+    },
+    {
+      "ordinal": 15,
+      "group": "modal_and_all_six_slot_routes",
+      "label": "keys_one_to_six_map_exact_slots_without_unlearned_permission",
+      "expected_line": "CHECK SIX_SKILL_ROUTER keys_one_to_six_map_exact_slots_without_unlearned_permission",
+      "assertion_source": {
+        "path": "Program.cs",
+        "byte_start": 11445,
+        "byte_end": 11455,
+        "sha256": "0f2d8bbf6693d9a503422543af39006dc07ace909ae6a98b2c00ce33b7f2b127",
+        "line": 202
+      },
+      "execution_status": "PASSED",
+      "observed_line": "CHECK SIX_SKILL_ROUTER keys_one_to_six_map_exact_slots_without_unlearned_permission",
+      "actual_run_identity": {
+        "dll_sha256": "43dfa958bb164745684824157e7313c7cfbc229a49d15894f0b8dad8778147a2",
+        "mvid": "31cc5c73-dc64-4ff9-817e-2d9cc87ab4ed",
+        "log_sha256": "3dbd2e3387f9fb4039577cc4743d6e9f06af5c005596b97bdb087aa7670d1e49"
+      }
+    },
+    {
+      "ordinal": 16,
+      "group": "swapped_disabled_action",
+      "label": "real_disabled_action_after_swap_notifies_without_intent",
+      "expected_line": "CHECK SIX_SKILL_ROUTER real_disabled_action_after_swap_notifies_without_intent",
+      "assertion_source": {
+        "path": "Program.cs",
+        "byte_start": 11780,
+        "byte_end": 12058,
+        "sha256": "e0480e2d5e0b4f7e3567e20e91387fafd9fd61905023673ba9f681cfe4284833",
+        "line": 207
+      },
+      "execution_status": "PASSED",
+      "observed_line": "CHECK SIX_SKILL_ROUTER real_disabled_action_after_swap_notifies_without_intent",
+      "actual_run_identity": {
+        "dll_sha256": "43dfa958bb164745684824157e7313c7cfbc229a49d15894f0b8dad8778147a2",
+        "mvid": "31cc5c73-dc64-4ff9-817e-2d9cc87ab4ed",
+        "log_sha256": "3dbd2e3387f9fb4039577cc4743d6e9f06af5c005596b97bdb087aa7670d1e49"
+      }
+    },
+    {
+      "ordinal": 17,
+      "group": "swapped_disabled_action",
+      "label": "stale_swap_epoch_cannot_restore_previous_binding",
+      "expected_line": "CHECK SIX_SKILL_ROUTER stale_swap_epoch_cannot_restore_previous_binding",
+      "assertion_source": {
+        "path": "Program.cs",
+        "byte_start": 12154,
+        "byte_end": 12228,
+        "sha256": "e60d77a8e93a30645dbc27216f26d7c13cf86f41a44846b22f4cf65375389b9c",
+        "line": 211
+      },
+      "execution_status": "PASSED",
+      "observed_line": "CHECK SIX_SKILL_ROUTER stale_swap_epoch_cannot_restore_previous_binding",
+      "actual_run_identity": {
+        "dll_sha256": "43dfa958bb164745684824157e7313c7cfbc229a49d15894f0b8dad8778147a2",
+        "mvid": "31cc5c73-dc64-4ff9-817e-2d9cc87ab4ed",
+        "log_sha256": "3dbd2e3387f9fb4039577cc4743d6e9f06af5c005596b97bdb087aa7670d1e49"
+      }
+    },
+    {
+      "ordinal": 18,
+      "group": "press_release_crosses_binding_change",
+      "label": "first_fresh_press_uses_old_current_binding_once",
+      "expected_line": "CHECK SIX_SKILL_ROUTER first_fresh_press_uses_old_current_binding_once",
+      "assertion_source": {
+        "path": "Program.cs",
+        "byte_start": 12408,
+        "byte_end": 12473,
+        "sha256": "10132dea9ac42ea4421e3f1d4b0e800b353d25a921c60d75ebd744bb3b205513",
+        "line": 216
+      },
+      "execution_status": "PASSED",
+      "observed_line": "CHECK SIX_SKILL_ROUTER first_fresh_press_uses_old_current_binding_once",
+      "actual_run_identity": {
+        "dll_sha256": "43dfa958bb164745684824157e7313c7cfbc229a49d15894f0b8dad8778147a2",
+        "mvid": "31cc5c73-dc64-4ff9-817e-2d9cc87ab4ed",
+        "log_sha256": "3dbd2e3387f9fb4039577cc4743d6e9f06af5c005596b97bdb087aa7670d1e49"
+      }
+    },
+    {
+      "ordinal": 19,
+      "group": "press_release_crosses_binding_change",
+      "label": "release_echo_after_swap_neither_replays_old_nor_casts_new",
+      "expected_line": "CHECK SIX_SKILL_ROUTER release_echo_after_swap_neither_replays_old_nor_casts_new",
+      "assertion_source": {
+        "path": "Program.cs",
+        "byte_start": 12710,
+        "byte_end": 12925,
+        "sha256": "4aa0b6f13183a565e1841bd9d7992e9316c152e5c7a4db7da02d7ac22c73223d",
+        "line": 219
+      },
+      "execution_status": "PASSED",
+      "observed_line": "CHECK SIX_SKILL_ROUTER release_echo_after_swap_neither_replays_old_nor_casts_new",
+      "actual_run_identity": {
+        "dll_sha256": "43dfa958bb164745684824157e7313c7cfbc229a49d15894f0b8dad8778147a2",
+        "mvid": "31cc5c73-dc64-4ff9-817e-2d9cc87ab4ed",
+        "log_sha256": "3dbd2e3387f9fb4039577cc4743d6e9f06af5c005596b97bdb087aa7670d1e49"
+      }
+    },
+    {
+      "ordinal": 20,
+      "group": "press_release_crosses_binding_change",
+      "label": "fresh_press_after_swap_uses_new_binding_once",
+      "expected_line": "CHECK SIX_SKILL_ROUTER fresh_press_after_swap_uses_new_binding_once",
+      "assertion_source": {
+        "path": "Program.cs",
+        "byte_start": 13023,
+        "byte_end": 13189,
+        "sha256": "ef1f68b4ae2e035dc324d609687a876ceb7bc74486408ecd09d5026994d2f2ab",
+        "line": 222
+      },
+      "execution_status": "PASSED",
+      "observed_line": "CHECK SIX_SKILL_ROUTER fresh_press_after_swap_uses_new_binding_once",
+      "actual_run_identity": {
+        "dll_sha256": "43dfa958bb164745684824157e7313c7cfbc229a49d15894f0b8dad8778147a2",
+        "mvid": "31cc5c73-dc64-4ff9-817e-2d9cc87ab4ed",
+        "log_sha256": "3dbd2e3387f9fb4039577cc4743d6e9f06af5c005596b97bdb087aa7670d1e49"
+      }
+    },
+    {
+      "ordinal": 21,
+      "group": "book_suspended_then_restored",
+      "label": "suspended_real_book_keeps_dispatch_unhandled",
+      "expected_line": "CHECK SIX_SKILL_ROUTER suspended_real_book_keeps_dispatch_unhandled",
+      "assertion_source": {
+        "path": "Program.cs",
+        "byte_start": 13375,
+        "byte_end": 13481,
+        "sha256": "2a475f419511d02a72e2a9b88f13571c409b4cb4dd8d1737dfbb2addee58d70e",
+        "line": 228
+      },
+      "execution_status": "PASSED",
+      "observed_line": "CHECK SIX_SKILL_ROUTER suspended_real_book_keeps_dispatch_unhandled",
+      "actual_run_identity": {
+        "dll_sha256": "43dfa958bb164745684824157e7313c7cfbc229a49d15894f0b8dad8778147a2",
+        "mvid": "31cc5c73-dc64-4ff9-817e-2d9cc87ab4ed",
+        "log_sha256": "3dbd2e3387f9fb4039577cc4743d6e9f06af5c005596b97bdb087aa7670d1e49"
+      }
+    },
+    {
+      "ordinal": 22,
+      "group": "book_suspended_then_restored",
+      "label": "book_recovery_and_release_do_not_replay",
+      "expected_line": "CHECK SIX_SKILL_ROUTER book_recovery_and_release_do_not_replay",
+      "assertion_source": {
+        "path": "Program.cs",
+        "byte_start": 13655,
+        "byte_end": 13699,
+        "sha256": "38051aac7abd97aad31660f7aed721c1f611e77ba896f66e8cc965730756445f",
+        "line": 231
+      },
+      "execution_status": "PASSED",
+      "observed_line": "CHECK SIX_SKILL_ROUTER book_recovery_and_release_do_not_replay",
+      "actual_run_identity": {
+        "dll_sha256": "43dfa958bb164745684824157e7313c7cfbc229a49d15894f0b8dad8778147a2",
+        "mvid": "31cc5c73-dc64-4ff9-817e-2d9cc87ab4ed",
+        "log_sha256": "3dbd2e3387f9fb4039577cc4743d6e9f06af5c005596b97bdb087aa7670d1e49"
+      }
+    },
+    {
+      "ordinal": 23,
+      "group": "book_suspended_then_restored",
+      "label": "fresh_press_required_after_book_recovery",
+      "expected_line": "CHECK SIX_SKILL_ROUTER fresh_press_required_after_book_recovery",
+      "assertion_source": {
+        "path": "Program.cs",
+        "byte_start": 13763,
+        "byte_end": 13828,
+        "sha256": "10132dea9ac42ea4421e3f1d4b0e800b353d25a921c60d75ebd744bb3b205513",
+        "line": 232
+      },
+      "execution_status": "PASSED",
+      "observed_line": "CHECK SIX_SKILL_ROUTER fresh_press_required_after_book_recovery",
+      "actual_run_identity": {
+        "dll_sha256": "43dfa958bb164745684824157e7313c7cfbc229a49d15894f0b8dad8778147a2",
+        "mvid": "31cc5c73-dc64-4ff9-817e-2d9cc87ab4ed",
+        "log_sha256": "3dbd2e3387f9fb4039577cc4743d6e9f06af5c005596b97bdb087aa7670d1e49"
+      }
+    },
+    {
+      "ordinal": 24,
+      "group": "book_suspended_then_restored",
+      "label": "removed_learned_skill_cannot_use_retained_slot",
+      "expected_line": "CHECK SIX_SKILL_ROUTER removed_learned_skill_cannot_use_retained_slot",
+      "assertion_source": {
+        "path": "Program.cs",
+        "byte_start": 13974,
+        "byte_end": 14080,
+        "sha256": "2a475f419511d02a72e2a9b88f13571c409b4cb4dd8d1737dfbb2addee58d70e",
+        "line": 234
+      },
+      "execution_status": "PASSED",
+      "observed_line": "CHECK SIX_SKILL_ROUTER removed_learned_skill_cannot_use_retained_slot",
+      "actual_run_identity": {
+        "dll_sha256": "43dfa958bb164745684824157e7313c7cfbc229a49d15894f0b8dad8778147a2",
+        "mvid": "31cc5c73-dc64-4ff9-817e-2d9cc87ab4ed",
+        "log_sha256": "3dbd2e3387f9fb4039577cc4743d6e9f06af5c005596b97bdb087aa7670d1e49"
+      }
+    }
+  ],
+  "note": "Per-label mapping of the actual complete fixture stdout after real successful compile/run and outer validation; not a separate observer-state report.",
+  "actual_log": {
+    "bytes": 2179,
+    "sha256": "3dbd2e3387f9fb4039577cc4743d6e9f06af5c005596b97bdb087aa7670d1e49"
+  }
+}

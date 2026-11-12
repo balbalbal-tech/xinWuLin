@@ -1,0 +1,21 @@
+{
+  "first_proposal": "Not executed; held for supervision safety corrections. Business sources unchanged.",
+  "second_proposal": {
+    "outcome": "Request construction KeyError: workspace before guard invocation",
+    "guard_executed": false,
+    "compiler_executed": false,
+    "runtime_executed": false,
+    "lock_acquired": false,
+    "assertions_executed": 0,
+    "traceback_original": {
+      "bytes": 494,
+      "sha256": "9948a786f7d1248de87ac683225fa506648e3d28d011e814fd472f62b0029c76"
+    },
+    "result_original": {
+      "bytes": 1655,
+      "sha256": "d12626073e91c1d6abc539c963ab7f69932d9dfe60b2201b2603c39c871cd2e4"
+    }
+  },
+  "third_proposal": "Added required workspace field, new fresh paths and static PLAN-access/request-construction validation. Business sources, 24 assertions and compiler policy unchanged. This is the actual successful run recorded here.",
+  "no_CSharp_failures_before_actual_run": true
+}

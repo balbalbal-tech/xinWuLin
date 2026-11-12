@@ -1,0 +1,86 @@
+{
+  "status": "COMPLETE_ROUTING_METHOD_MANAGED_DOUBLES_10_24_ACCEPTED",
+  "compile_exit": 0,
+  "run_exit": 0,
+  "supervisor_exit": 0,
+  "outer_exit": 0,
+  "compile_log_bytes": 0,
+  "compile_warnings": 0,
+  "groups": 10,
+  "checks": 24,
+  "ordered_stdout_lines": 35,
+  "run_log": {
+    "bytes": 2179,
+    "sha256": "3dbd2e3387f9fb4039577cc4743d6e9f06af5c005596b97bdb087aa7670d1e49"
+  },
+  "elapsed_seconds": 4.883676662000653,
+  "peak_single_rss_bytes": 113053696,
+  "peak_group_rss_bytes": 145297408,
+  "new_binary": {
+    "dll": {
+      "bytes": 25088,
+      "sha256": "43dfa958bb164745684824157e7313c7cfbc229a49d15894f0b8dad8778147a2"
+    },
+    "pdb": {
+      "bytes": 21192,
+      "sha256": "e219adffb94b5e5edae8f5e68077417d5e4601f5e68d8f0dbfcc72621f72ca86"
+    },
+    "mvid": "31cc5c73-dc64-4ff9-817e-2d9cc87ab4ed"
+  },
+  "original_receipt": {
+    "bytes": 9935,
+    "sha256": "6af4a2b79f0e9c54eff497f641105ff66d52e07e5cb5c6f76d26065d03a73421"
+  },
+  "original_outer": {
+    "bytes": 10123,
+    "sha256": "a178897f91464459a313c0d9009d3a776170f295cb11beddf90e13474fb3444e"
+  },
+  "original_cleanup": {
+    "bytes": 909,
+    "sha256": "54f202cc28fdb7deb355f7c4006f4f70bb0b1dc1a30cb516bb29dc30adb0c3d3"
+  },
+  "cleanup": {
+    "independent_three_empty_scans": true,
+    "all_observed_original_identities_gone": true,
+    "lock_reacquired_released_closed": true
+  },
+  "limits": {
+    "whole_seconds": 90,
+    "preflight_seconds": 25,
+    "postflight_seconds": 15,
+    "gc_bytes": 268435456,
+    "single_rss_bytes": 805306368,
+    "group_rss_bytes": 805306368,
+    "output_bytes": 33554432,
+    "external_bytes": 1048576,
+    "log_bytes": 1048576,
+    "identity_bytes": 262144,
+    "receipt_bytes": 262144,
+    "sample_seconds": 0.02
+  },
+  "scope": "Complete production six-skill routing method branches under managed input/UI doubles; not Godot keyboard/InputEvent integration",
+  "observer_scope": "Actual executed fixture and strict complete stdout; raw executable/PDB proof, not runtime module enumeration.",
+  "boundaries": {
+    "Godot_keyboard_InputEvent": false,
+    "GameUi_K_page": false,
+    "production_Main": false,
+    "Auth_Directory_Store_Host_socket": false,
+    "production_changes": 0
+  },
+  "recipe_executed": false,
+  "independent_review": {
+    "verdict": "ACCEPTED within managed CPU fixture scope",
+    "original_review": {
+      "bytes": 2192,
+      "sha256": "ea9cb8635372f8e5bbdd4c7eceb23bcd1f5fa6f9ccd6c386d547ee132e0bb874"
+    },
+    "method": "Read-only independent Python outer reread, deep-equal to recorded result; no repeat SDK/native/live cleanup.",
+    "checks": [
+      "complete stage logs and exits",
+      "4 source checksums/all embedded bytes",
+      "exact new PE/PDB identity",
+      "recorded full process cleanup chain"
+    ],
+    "no_exceptional_cleanup_runtime_claim": true
+  }
+}

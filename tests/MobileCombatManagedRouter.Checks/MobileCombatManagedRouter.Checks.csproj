@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>SixSkillManagedRouter.Checks</AssemblyName>
+    <LangVersion>12</LangVersion><Nullable>enable</Nullable><ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo><GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <EnableNETAnalyzers>false</EnableNETAnalyzers><RunAnalyzersDuringBuild>false</RunAnalyzersDuringBuild>
+    <UseSharedCompilation>false</UseSharedCompilation><TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic><DebugType>portable</DebugType><ChecksumAlgorithm>SHA256</ChecksumAlgorithm>
+    <RuntimeFrameworkVersion>8.0.34</RuntimeFrameworkVersion><RollForward>Disable</RollForward>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="source/BusinessMain.MobileCombatShortcuts.cs" />
+    <Compile Include="source/MobileCombatShortcutBook.cs" />
+    <Compile Include="source/MobileCombatShortcutAction.cs" />
+    <EmbeddedFiles Include="@(Compile)" />
+  </ItemGroup>
+</Project>
