@@ -1,0 +1,84 @@
+{
+  "production_ref": "cc28b5d240d30f1c31b5a42e99b23d64ae91c6f2",
+  "sources": [
+    {
+      "repo_path": "client/World/MapLoader.cs",
+      "bytes": 21035,
+      "sha256": "81471e953fc4fcae4b621cbb0790c4ecba66fa88ff569837a413efc95c37407f"
+    },
+    {
+      "repo_path": "client/World/MapLoader.ConfiguredRoad168.cs",
+      "bytes": 7975,
+      "sha256": "7bfe672e80c916489c18b2442a11a6986a6d4c98ba2c907e41011ba09f9daa2d"
+    },
+    {
+      "repo_path": "client/World/SourceMaterials.cs",
+      "bytes": 3275,
+      "sha256": "326ff297ec593d35717beed98b078741032a6a553fd99fbeb00ec8f172657541"
+    },
+    {
+      "repo_path": "client/World/SourceRenderOrder.cs",
+      "bytes": 3959,
+      "sha256": "0cabae23d3fac2060250f07bdf4c158d48e7fb6ed7d4095ffa42d606cda5d7e6"
+    },
+    {
+      "repo_path": "client/World/SourceGroundSampler.cs",
+      "bytes": 8991,
+      "sha256": "fe0639636deeb6e50ac1a248aea0f5239917e6c45dc23303f9104f60702ec5a2"
+    },
+    {
+      "repo_path": "client/Business/CombatTestMapSnapshot.cs",
+      "bytes": 5858,
+      "sha256": "a95f6a9173c8e7fddba2f018acdf7eac58428baaa05296fd020dd42488b0b4c5"
+    },
+    {
+      "repo_path": "client/Business/AdventureMapProfiles.cs",
+      "bytes": 3286,
+      "sha256": "3929bcc652996fab9551fe59c7418e509ce5e55b85e8e2d2d14332a8f1e99f07"
+    },
+    {
+      "repo_path": "tests/Map170FiniteLoaderChecks/Loader170Probe.cs",
+      "bytes": 9764,
+      "sha256": "8be6fe44476bc97a147a13a137ee4dced8ebf8548c33628f6cfc9e0fc987288d"
+    },
+    {
+      "repo_path": "tests/Map170FiniteLoaderChecks/LoaderIdentityBootstrap.cs",
+      "bytes": 4588,
+      "sha256": "843a528dd44344a18b531316b921d53f531755fca60228dc6db9c13e00e7616b"
+    },
+    {
+      "repo_path": "tests/Map170FiniteLoaderChecks/GlobalUsings.cs",
+      "bytes": 112,
+      "sha256": "12b882f8b2d0f28ebdd076752f98d3a69d2714fd250d0f25075678f7ab140195"
+    },
+    {
+      "repo_path": "tests/Map170FiniteLoaderChecks/TargetFramework.cs",
+      "bytes": 115,
+      "sha256": "f00e553550abd24f476ff3f7e3fa0acd2f82cf55e435b2547e6412faec31f504"
+    },
+    {
+      "repo_path": "tests/Map170FiniteLoaderChecks/AssemblyInfo.cs",
+      "bytes": 118,
+      "sha256": "7c36cea375be81c87b8ef05e8ef53bdf7f00289926781352abbb452e9e351a40"
+    }
+  ],
+  "loader_sources": [
+    "client/World/MapLoader.cs",
+    "client/World/MapLoader.ConfiguredRoad168.cs",
+    "client/World/SourceMaterials.cs",
+    "client/World/SourceRenderOrder.cs",
+    "client/World/SourceGroundSampler.cs",
+    "client/Business/CombatTestMapSnapshot.cs",
+    "client/Business/AdventureMapProfiles.cs",
+    "Loader170Probe.cs",
+    "GlobalUsings.cs",
+    "TargetFramework.cs",
+    "AssemblyInfo.cs"
+  ],
+  "bootstrap_sources": [
+    "LoaderIdentityBootstrap.cs",
+    "GlobalUsings.cs",
+    "TargetFramework.cs",
+    "AssemblyInfo.cs"
+  ]
+}

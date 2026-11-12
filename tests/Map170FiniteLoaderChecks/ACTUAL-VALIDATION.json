@@ -1,0 +1,47 @@
+{
+  "status": "MAP170_REAL_LOADER_ACCEPTED",
+  "elapsed_seconds": 10.220497065000018,
+  "peak_single_rss": 353312768,
+  "peak_group_rss": 394272768,
+  "output_allocated_bytes": 22081536,
+  "final_scans": [
+    [],
+    []
+  ],
+  "direct_reaped": true,
+  "lock_released": true,
+  "lock_closed": true,
+  "actual_engine_exit": 0,
+  "guard_exit": 0,
+  "outer_exit": 0,
+  "preflight_empty_scans": 3,
+  "postflight_empty_scans": 2,
+  "final_external_allocated_bytes": 12288,
+  "actual_files": {
+    "ACTUAL-REPORT.json": {
+      "bytes": 678,
+      "sha256": "366f69d2690186d7ee0e095aa7208828fb630f273500e9d6772c270d5447fa52"
+    },
+    "ACTUAL-RUN.log": {
+      "bytes": 927,
+      "sha256": "89a90693d64c085b2bde3ac515777b970ea3e9e79ce9215542685f92a6522c41"
+    },
+    "ACTUAL-ENGINE.log": {
+      "bytes": 927,
+      "sha256": "89a90693d64c085b2bde3ac515777b970ea3e9e79ce9215542685f92a6522c41"
+    },
+    "ACTUAL-LOADED-PROJECTION.json": {
+      "bytes": 3130,
+      "sha256": "d1944f40e8c029b61bb63fa48f35f9d6e76ae42d0f5e84b876e7806a81b57466"
+    },
+    "ACTUAL-COMPILE-IDENTITY.json": {
+      "bytes": 1413,
+      "sha256": "719f08e618842ec0b13636034f17bd9bea108ebe2b9d9f695a22e81a3d1e9e3f"
+    }
+  },
+  "raw_result": {
+    "bytes": 6339,
+    "sha256": "bdf20f717e39273c3117b33ce2f4db09b1f61b5a9881c811b1b3976db4ee2082"
+  },
+  "scope": "FINITE_REAL_MAP170_LOADER_ONLY"
+}
