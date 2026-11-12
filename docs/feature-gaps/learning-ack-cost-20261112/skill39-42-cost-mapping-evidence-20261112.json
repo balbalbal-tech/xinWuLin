@@ -1,0 +1,931 @@
+{
+  "schema": "skill39-42-original-data-mapping-v1",
+  "scope": "Source/data identity mapping and fee-role difference only; no game or server execution.",
+  "fixed_sources": {
+    "worlddb": "balbalbal-tech/jx2Res@80d85636b0cd82bd5f334a2a6a360f507f4abdb7",
+    "client_code": "balbalbal-tech/jian2Code@28a9d045635b830e32b03ef55364de13c1c4f6d8",
+    "gs_scripts": "balbalbal-tech/gs@5988037fa7f800370581c30c23d3b12a37655a9c",
+    "current_production": "balbalbal-tech/xinWuLin@1198e24f6fba6cad5d6b5448adafb9cb81b346ba"
+  },
+  "source_evidence": [
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "SpellInfo.cs",
+      "git_blob": "c9d42a85fd44fcde436a72e58f84443de4b57d00",
+      "encoding": "utf-8",
+      "bytes": 9311,
+      "sha256": "13d3ca55245b1ea34d01eb5c7c182a0ab050907f76df86fe15e0abac2a9df9a9",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellInfo.cs",
+      "excerpts": [
+        {
+          "start_line": 73,
+          "end_line": 108,
+          "text": "\t\tpublic virtual void LoadFromBuffer(NetBuffer buffer)\r\n\t\t{\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isExclusive, buffer);\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isPassive, buffer);\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isBasic, buffer);\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isCombo, buffer);\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isAttack, buffer);\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isSprint, buffer);\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isAppearance, buffer);\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isSync2Client, buffer);\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isSync2AllClient, buffer);\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isCastMovable, buffer);\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isTargetDeadable, buffer);\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isCheckCastDist, buffer);\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isIgnoreOutOfControl, buffer);\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isTargetNullable, buffer);\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isTargetInvalidable, buffer);\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isUseInSafeZone, buffer);\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isUseInPeace, buffer);\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isUseInDead, buffer);\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isCanCancel, buffer);\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isJudgeHit, buffer);\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isNoNeedLearned, buffer);\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isSummonSpell, buffer);\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isRangedSpell, buffer);\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isSwitchSpell, buffer);\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isReferSpell, buffer);\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isMountCastable, buffer);\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isMountNecessary, buffer);\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isInteruptInvisiable, buffer);\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isCDPKMode, buffer);\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isChannelSkippable, buffer);\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isUseBagItem, buffer);\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isCantInterrupt, buffer);\r\n\t\t\tBinaryHelper.ReadFromBuffer(out isMedicine, buffer);\r\n\t\t}\r\n",
+          "display_sha256": "ba4b47211e4fdcad26dc6e97b4cbc9c9c0501b92b6b3f5856e7cec5bad29b0d3"
+        },
+        {
+          "start_line": 153,
+          "end_line": 179,
+          "text": "\r\n\tpublic byte spellSpeedType;\r\n\r\n\tpublic byte spellFuncType;\r\n\r\n\tpublic byte spellShowType;\r\n\r\n\tpublic byte spellElemType;\r\n\r\n\tpublic byte spellBuffType;\r\n\r\n\tpublic byte spellCooldownType;\r\n\r\n\tpublic byte spellTargetType;\r\n\r\n\tpublic byte spellPassiveMode;\r\n\r\n\tpublic byte spellPassiveBy;\r\n\r\n\tpublic byte spellPassiveArgsType;\r\n\r\n\tpublic uint spellSpecialTypes;\r\n\r\n\tpublic uint spellSpecialHits;\r\n\r\n\tpublic uint spellLimitWeapons;\r\n\r\n",
+          "display_sha256": "2dc2f0f5bf17e6987d03963ddf6aecdeec8b94fc1d6c04fd15af57cd0192bdfe"
+        },
+        {
+          "start_line": 213,
+          "end_line": 243,
+          "text": "\tpublic virtual void LoadFromBuffer(NetBuffer buffer)\r\n\t{\r\n\t\tBinaryHelper.ReadFromBuffer(out spellID, buffer);\r\n\t\tBinaryHelper.LoadFromBuffer<Flags>(out spellFlags, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out spellIconId, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out spellSpeedType, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out spellFuncType, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out spellShowType, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out spellElemType, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out spellBuffType, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out spellCooldownType, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out spellTargetType, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out spellPassiveMode, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out spellPassiveBy, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out spellPassiveArgsType, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out spellSpecialTypes, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out spellSpecialHits, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out spellLimitWeapons, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out spellLimitCareers, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out spellLimitMapType, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out spellLimitMapID, buffer);\r\n\t\tBinaryHelper.SequenceReadFromBuffer(out spellLimitScriptIDs, buffer);\r\n\t\tBinaryHelper.SequenceReadFromBuffer(out spellLimitScriptArgs, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out spellInterruptBys, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out spellCooldownGroup, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out spellLevelScript, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out spellRemark, buffer);\r\n\t}\r\n\r\n\tpublic virtual void SaveToBuffer(NetBuffer buffer)\r\n\t{\r\n",
+          "display_sha256": "cbd65df511aedba85a5eb4d8c9286188cb0ebe00e058ccd6138904e378b0fe87"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "SpellStudy.cs",
+      "git_blob": "c6d16518e30df5972ace285067b08d44fea0aa34",
+      "encoding": "utf-8",
+      "bytes": 2064,
+      "sha256": "7ed58972ff586b92e963a51117532df81168005ab408cd9a39cc5861598b68f0",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellStudy.cs",
+      "excerpts": [
+        {
+          "start_line": 5,
+          "end_line": 28,
+          "text": "\tpublic uint Id;\r\n\r\n\tpublic uint genreId;\r\n\r\n\tpublic uint fence;\r\n\r\n\tpublic uint spellid;\r\n\r\n\tpublic uint studyLevel;\r\n\r\n\tpublic uint maxLevel;\r\n\r\n\tpublic uint studyStatus;\r\n\r\n\tpublic uint userLevel;\r\n\r\n\tpublic uint levelRequire;\r\n\r\n\tpublic uint costType;\r\n\r\n\tpublic List<uint> costSpell;\r\n\r\n\tpublic List<uint> costSpellLevel;\r\n\r\n",
+          "display_sha256": "55f63061411b14eb8b49ec25d7ba3a305b7b8a41675eabd5ca0ed26539e0b498"
+        },
+        {
+          "start_line": 34,
+          "end_line": 58,
+          "text": "\tpublic static string GetTableName()\r\n\t{\r\n\t\treturn \"auto_spell_study\";\r\n\t}\r\n\r\n\tpublic ulong GetTableKeyValue()\r\n\t{\r\n\t\treturn Id;\r\n\t}\r\n\r\n\tpublic virtual void LoadFromBuffer(NetBuffer buffer)\r\n\t{\r\n\t\tBinaryHelper.ReadFromBuffer(out Id, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out genreId, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out fence, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out spellid, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out studyLevel, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out maxLevel, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out studyStatus, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out userLevel, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out levelRequire, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out costType, buffer);\r\n\t\tBinaryHelper.SequenceReadFromBuffer(out costSpell, buffer);\r\n\t\tBinaryHelper.SequenceReadFromBuffer(out costSpellLevel, buffer);\r\n\t}\r\n",
+          "display_sha256": "8deb6177492e17643ef49886f13f872ac772fdc87034aa9176fbfa90a869e568"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "CostType.cs",
+      "git_blob": "2f006372828be5b8c6322809acdd070b69f82a5f",
+      "encoding": "utf-8",
+      "bytes": 55,
+      "sha256": "34948d16a80d1d9b688e49d680ef51dc31a53138bc7b958223edb3ab8a1f0a07",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CostType.cs",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 7,
+          "text": "public enum CostType\r\n{\r\n\tNone,\r\n\tAnd,\r\n\tOr,\r\n\tAll\r\n}\r\n",
+          "display_sha256": "34948d16a80d1d9b688e49d680ef51dc31a53138bc7b958223edb3ab8a1f0a07"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1198e24f6fba6cad5d6b5448adafb9cb81b346ba",
+      "path": "server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs",
+      "git_blob": "1f49667d650dccd1ec951d6b14daffda9483b858",
+      "encoding": "utf-8",
+      "bytes": 36867,
+      "sha256": "da16d66e59dd0e66355f3532c2be6deb6cc2445a39db76b4a3da98173420dc6f",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1198e24f6fba6cad5d6b5448adafb9cb81b346ba/server-business/Online/ActiveSkills/BladeRootCombatDefinitions.cs",
+      "excerpts": [
+        {
+          "start_line": 131,
+          "end_line": 142,
+          "text": "    internal static MobileBladeActionDefinition CreateWenshu()\n    {\n        var requirement=MobileLuohanRootContract.RequirementForDefinitionId(MobileBladeRootCombatContract.WenshuDefinitionId)\n            ??throw new InvalidDataException(\"wenshu_root_requirement\");\n        // Source0.43333337s keys and serialized1s envelope are separate from\n        // NEW195 primary timing; source LuaBurst8/table27 and Former35876\n        // remain evidence only, not native combo or two-missile execution.\n        string recipe=FormattableString.Invariant($\"wenshu-root-config-v1|{MobileBladeRootCombatContract.WenshuDefinitionId}|gs=39|mobile=11073|level=1|mp=0|gas=2|source-stages=0,166,300,0|new-impact=195|new-stop=1000|original-key-extent=433.33337|original-clip-stop=1000|new-idle-range=1.2|target=28732|map=8|maximum-hp=144|weapon=0,0,3|source={MobilePracticeSkillPolicy.WenshuSourceSha256}|requirement={requirement.PolicyId}:{requirement.Version}:{requirement.WeaponType}:{requirement.CostKind}:{requirement.Amount}|rules={WenshuRootCombatArithmetic.CanonicalRules}|admission={MobileWenshuRootContract.CanonicalRules}|source-LuaBurst8-tableBurst27-former35876-NEW-direct-selection|no-fetter184185-or-two-missiles\");\n        return new(){SourceSkillId=39,DisplaySkillId=11073,Level=1,ManaCost=0,DefinitionId=MobileBladeRootCombatContract.WenshuDefinitionId,\n            ConfigurationDigest=Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(recipe))),Requirement=requirement,\n            ChantMilliseconds=0,ChannelMilliseconds=166,CastMilliseconds=300,NormalStopMilliseconds=1000};\n    }\n",
+          "display_sha256": "8504318cb0ddf98046697bb89e6c36cc0676d9806d7e70d2b76e8ae88bd3aa67"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1198e24f6fba6cad5d6b5448adafb9cb81b346ba",
+      "path": "shared/MobilePlayerRootBatch2Contract.cs",
+      "git_blob": "aa53a63091b835c57999610bd45009170b672246",
+      "encoding": "utf-8",
+      "bytes": 5404,
+      "sha256": "ae5586071fa64bd1acdfbee3c3930eb097db2bb063dffd577cf58d40255d2783",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1198e24f6fba6cad5d6b5448adafb9cb81b346ba/shared/MobilePlayerRootBatch2Contract.cs",
+      "excerpts": [
+        {
+          "start_line": 3,
+          "end_line": 25,
+          "text": "namespace Jianxia2.Shared;\n\n// Catalog19 and its policy/hash remain immutable historical interpreters.\n// This catalog20 extension is separately activated on its first accepted cast.\n// Neither catalogue data nor a child identity grants player execution.\npublic static class MobilePlayerRootBatch2Contract\n{\n    public const string PolicyId=\"NEW-player-roots42-three-2458-primary-catalog20-v1\";\n    public const string WuyingDefinitionId=\"gs42-mobile11076-l1-three-impact-v2\";\n    public const string YangyanDefinitionId=\"gs2458-mobile11926-l1-root-combat-v1\";\n    public const string LethalSkip=\"wuying-three-target-lethal\";\n    public const string CanonicalRules=\n        \"catalog19-definitions-policy-hash-history-unchanged|append-only-catalog20-first-sequence|\" +\n        \"42-family-cooldown4000|42-188-189-X30-X30-X85|NEW-single-target-three-ordinal0-300-600ms|\" +\n        \"one-wholecommit-per-ordinal-continuous-two-RNG-streams|cancel-or-lethal-no-later-hit|\" +\n        \"no190191-byte-RNG-replacement-or-original-combo-prerequisite|\" +\n        \"188sha=ffcc54d4ac123c5f5d433b9e7bbe1ae41515b9899f1ac65ff53f3ac4687c1591|\" +\n        \"189sha=92e7fb8eab86bdd6c3034773a4882e417550131448d50905e55f8d39b7741e2c|\" +\n        \"2458-GS-AtoE360-MP1-real1001-primary-only|Unity-animation-stages-not-numeric-parity|\" +\n        \"no2481-gas-or2465-proc|source187-188-193-194-195-176-197-no-new-original-wire|\" +\n        \"same-target-creation-current-live-lease|accepted-wholecommit-cancel-no-refund-replay-no-charge-cold-no-reset\";\n    public static readonly MobilePlayerRootSpec Wuying=new(42,11076,MobilePlayerSkillKind.DirectAttack,1,1005,\n        \"gas\",3,0,0,566,1000,4000,3,\"1178b6cf12b87a1f9ded607b7c6a65bf6af8a3b230e44d410c1aff7bb97e33d4\",WuyingDefinitionId);\n",
+          "display_sha256": "22f06ceaddfda9cb4813795118bced8e3afcfb44179670d0ff461e89c95ac566"
+        },
+        {
+          "start_line": 42,
+          "end_line": 46,
+          "text": "        if(MobilePlayerRootExtensionContract.All.Contains(s))return MobilePlayerRootExtensionContract.Definition(s);\n        if(!NewSlots.Contains(s)||!PlayerSkillCatalog.Matches(s.GsSkillId,s.ClientSkillId))\n            throw new InvalidDataException(\"player_root_batch2_source_identity\");\n        return new(){SourceSkillId=s.GsSkillId,DisplaySkillId=s.ClientSkillId,Level=1,DefinitionId=s.DefinitionId,\n            ManaCost=s.CostKind==\"mp\"?s.Cost:0,ChantMilliseconds=s.ChantMs,ChannelMilliseconds=s.ChannelMs,\n",
+          "display_sha256": "fb93fcd70c305c4416ae27549a0ebccb76700abee10cbae7f7b4270a13c8ab01"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1198e24f6fba6cad5d6b5448adafb9cb81b346ba",
+      "path": "server-business/Online/BusinessStore.MobilePracticeWenshuLearning.cs",
+      "git_blob": "708cde49169172d34ba4aa0665c98454fd8a9786",
+      "encoding": "utf-8",
+      "bytes": 6342,
+      "sha256": "93d838bde0dd91edf0cccca38f690143144e2a86bff0894240a83fe217e9cae7",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1198e24f6fba6cad5d6b5448adafb9cb81b346ba/server-business/Online/BusinessStore.MobilePracticeWenshuLearning.cs",
+      "excerpts": [
+        {
+          "start_line": 7,
+          "end_line": 9,
+          "text": "    internal const string WenshuPolicy=\"new-mobile-l2-practice-gs39-missile-lesson-v1\";\n    internal static string WenshuSourceSha256=>AdventureInitialPolicy.Digest(\"gs5988037:39=ec51f078563d9cd891a73d6aea9d664ee093d5bd;184=0ad3ed79ca1490a3014257062d54c3512fb9280e;185=f8425b2d41303bb55d4126482db38808821dea18\");\n    internal static string WenshuProfileSha256=>AdventureInitialPolicy.Digest(ProfileSha256+\":\"+MobileWenshuCollision.ProfileSha256+\":\"+MobileWenshuCollision.SourceSha256+\":wenshu39;gas2;subModifiers0;sourceFrameClock;independentNEWselector-v1;NEWcooldown2000ms\");\n",
+          "display_sha256": "e4bfa31ad9f2514665c7d9fd53b2cf7e5c5cd739024b80d1d40d940217f336ed"
+        },
+        {
+          "start_line": 18,
+          "end_line": 25,
+          "text": "        var prefix=r.Prefix;\n        if(r.Policy!=WenshuPolicy||r.CharacterId!=id||r.CharacterGeneration!=metric.CharacterGeneration||r.ActualLevel!=2||r.SkillId!=39||r.SkillLevel!=1||\n            !ValidOperation(r.OperationId)||r.SourceSha256!=WenshuSourceSha256||r.ProfileSha256!=WenshuProfileSha256||\n            r.LearnedMs>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()-2000||prefix is null||prefix.WenshuLearning is not null||\n            r.PrefixSha256!=PracticeHash(prefix)||prefix.Casts is null||prefix.Casts.Any(c=>c is null||c.RootSkill==39||c.Status==\"pending\")||\n            current.Casts.Count<prefix.Casts.Count||(current.Supplies?.Count??0)<(prefix.Supplies?.Count??0))\n            throw new InvalidDataException(\"mobile_practice_wenshu_receipt\");\n        RequireSupplyContact(r.Contact);\n",
+          "display_sha256": "9cc8aa85ccdfb258534e9d8715bf85dc4bad050073d891e39ccd8b86e4e77ab3"
+        },
+        {
+          "start_line": 42,
+          "end_line": 69,
+          "text": "    // Host must hold the actual accepted CombatWenshu/contact lease through wholecommit.\n    // This only stages a private proposal; it never publishes or sends a success itself.\n    internal MobilePracticeWenshuLearningReceipt StageMobilePracticeWenshuLearn(OnlineState next,uint id,int generation,\n        string operationId,long now,MobilePracticeSupplyContact contact,uint selectionSeed)\n    {\n        var metric=RequireMobilePracticeProposal(next,id,generation,now);\n        if(MobilePlayerDeathPolicy.IsDead(metric))throw new InvalidOperationException(\"mobile_practice_dead\");\n        var skill=metric.PracticeSkill??throw new InvalidOperationException(\"mobile_practice_not_learned\");\n        MobilePracticeSkillPolicy.Validate(next);MobilePracticeSkillPolicy.RequireSupplyContact(contact);\n        if(skill.WenshuLearning is {} previous)\n        {\n            if(previous.OperationId!=operationId||previous.Contact!=contact)throw new InvalidOperationException(\"mobile_practice_wenshu_already_learned\");\n            return previous;\n        }\n        if(!MobilePracticeSkillPolicy.ValidOperation(operationId)||operationId==skill.Learning.OperationId||operationId==skill.WenshuLearning?.OperationId||operationId==skill.SecondLearning?.OperationId||\n            skill.Casts.Any(c=>c.OperationId==operationId)||skill.Supplies?.Any(x=>x.OperationId==operationId)==true)\n            throw new InvalidDataException(\"mobile_practice_wenshu_operation\");\n        if(skill.Casts.LastOrDefault()?.Status==\"pending\")throw new InvalidOperationException(\"mobile_practice_pending\");\n        if(skill.SecondLearning is {} previousLesson&&now<previousLesson.LearnedMs||now<skill.Learning.LearnedMs||skill.Casts.Any(c=>now<c.CooldownUntilMs||c.Impacts.Any(i=>now<i.ResolvedMs)||c.MissileLedger?.Events.Any(e=>now<e.AcceptedMs)==true)||\n            skill.Supplies?.Any(x=>now<x.AcceptedMs)==true)throw new InvalidOperationException(\"mobile_practice_cooldown_or_clock\");\n        MobilePracticeSkillPolicy.RequireNewLesson(skill,now,operationId);\n        var prefix=JsonSerializer.Deserialize<StoredMobilePracticeSkill>(JsonSerializer.SerializeToUtf8Bytes(skill,BusinessStore.Json),BusinessStore.Json)\n            ??throw new InvalidDataException(\"mobile_practice_wenshu_prefix_copy\");\n        var receipt=new MobilePracticeWenshuLearningReceipt(MobilePracticeSkillPolicy.WenshuPolicy,id,generation,2,39,1,\n            operationId,now,contact,selectionSeed,MobilePracticeSkillPolicy.WenshuSourceSha256,MobilePracticeSkillPolicy.WenshuProfileSha256,\n            prefix,MobilePracticeSkillPolicy.PracticeHash(prefix));\n        PutMobilePractice(next,id,metric,skill with{WenshuLearning=receipt,SelectionSeed=selectionSeed});\n        return receipt;\n",
+          "display_sha256": "89323f58fd4bd045efd036d6892ab7db0620e79b05ab6e4f33daa2e62936bf94"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1198e24f6fba6cad5d6b5448adafb9cb81b346ba",
+      "path": "server-business/Online/BusinessStore.MobilePracticeSecondLearning.cs",
+      "git_blob": "019440b98e9872be3df10f1de55d254b82c1a1af",
+      "encoding": "utf-8",
+      "bytes": 8270,
+      "sha256": "99f141605356d649f75dfae979166d776619bca5e03bb7f796644f76c934e85d",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1198e24f6fba6cad5d6b5448adafb9cb81b346ba/server-business/Online/BusinessStore.MobilePracticeSecondLearning.cs",
+      "excerpts": [
+        {
+          "start_line": 28,
+          "end_line": 35,
+          "text": "        \"gs\"+JiayeSource.Commit+\":36=\"+JiayeSource.RootBlob+\";179=\"+JiayeSource.ChildBlob+\";180=\"+JiayeSource.ReplacementBlob);\n    internal static string SecondProfileSha256=>AdventureInitialPolicy.Digest(ProfileSha256+\":\"+JsonSerializer.Serialize(JiayeSource.Clock,BusinessStore.Json));\n    internal static string PracticeHash<T>(T value)=>AdventureInitialPolicy.Digest(JsonSerializer.Serialize(value,BusinessStore.Json));\n    internal static int RootSkill(MobilePracticeRootReceipt root)=>root.RootSkill switch\n    {null=>35,36=>36,46=>46,39=>39,38=>38,41=>41,_=>throw new InvalidDataException(\"mobile_practice_root_skill\")};\n    internal static bool OwnsRoot(StoredMobilePracticeSkill owner,int skill)=>skill==35||skill==36&&owner.SecondLearning is not null||skill==46&&owner.FuhuLearning is not null||skill==39&&owner.WenshuLearning is not null||skill==38&&owner.WeituoLearning is not null||skill==41&&owner.DaxumiLearning is not null;\n    internal static int CooldownMs(int rootSkill)=>rootSkill switch\n    {35=>2000,36=>JiayeSource.Clock.CooldownMs,46=>2000,39=>2000,38=>2000,41=>2000,_=>throw new InvalidDataException(\"mobile_practice_root_skill\")};\n",
+          "display_sha256": "04bf223b3a3533c0a9a5e3b08417733833d6e0b49f42d77e18b8b1c23f3be2f7"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1198e24f6fba6cad5d6b5448adafb9cb81b346ba",
+      "path": "shared/PlayerSkillCatalog.Generated.cs",
+      "git_blob": "1a6aefa65b505049b3b1843d20d7eaad7af08502",
+      "encoding": "utf-8",
+      "bytes": 37920,
+      "sha256": "815e37f44ab114a68d62568ee9011506978d021a30154673d4d89f676e4e7f16",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1198e24f6fba6cad5d6b5448adafb9cb81b346ba/shared/PlayerSkillCatalog.Generated.cs",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 11,
+          "text": "// Generated by tools/build_player_skill_catalog.py. Source identities only; never an execution grant.\nnamespace Jianxia2.Shared;\npublic static partial class PlayerSkillCatalog\n{\n    public const string UnityExportSha256 = \"a155c0c712e12da40d23957fc6f25ee34e043792e04702dcb2302c3a9f905d9e\";\n    private static readonly PlayerSkillSource[] SourceRows =\n    [\n        new(1027,0,\"轻功\",\"support\",false,false,0,null,null,Array.AsReadOnly(new int[]{1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22})),\n        new(1029,2422,\"八方破灭枪\",\"weapons\",false,true,128,64,1,Array.AsReadOnly(new int[]{4})),\n        new(1030,2314,\"真阳剑气\",\"weapons\",false,true,8,4,1,Array.AsReadOnly(new int[]{6})),\n        new(1031,2430,\"积尸气\",\"blade\",false,true,256,128,2,Array.AsReadOnly(new int[]{8})),\n",
+          "display_sha256": "bc7385f8517275bb30eaa0af026613b8b50e752c872a9f47b3dc6651b1e1e8d7"
+        },
+        {
+          "start_line": 62,
+          "end_line": 69,
+          "text": "        new(11070,36,\"迦叶腿\",\"unarmed\",false,true,2,1,1,Array.AsReadOnly(new int[]{3})),\n        new(11071,40,\"罗汉阵\",\"support\",false,false,2,1,15,Array.AsReadOnly(new int[]{3})),\n        new(11072,38,\"韦陀拳\",\"unarmed\",false,true,2,1,1,Array.AsReadOnly(new int[]{3})),\n        new(11073,39,\"文殊出云腿\",\"unarmed\",false,true,2,1,1,Array.AsReadOnly(new int[]{3})),\n        new(11074,43,\"少林龙爪手\",\"support\",false,false,2,1,2,Array.AsReadOnly(new int[]{3})),\n        new(11075,41,\"大须弥掌\",\"unarmed\",false,true,2,1,1,Array.AsReadOnly(new int[]{3})),\n        new(11076,42,\"无影脚\",\"unarmed\",false,true,2,1,1,Array.AsReadOnly(new int[]{3})),\n        new(11077,44,\"如来神掌\",\"unarmed\",false,true,2,1,1,Array.AsReadOnly(new int[]{3})),\n",
+          "display_sha256": "689f0f2cb684ad48cc43cc0fceb6e08306714feb7868aba29d5b3fa0c0319e53"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1198e24f6fba6cad5d6b5448adafb9cb81b346ba",
+      "path": "server-business/Online/BusinessStore.MobileGrowthPolicy.cs",
+      "git_blob": "3458ef326b9424dbac0d10bd1f87bb95363e378b",
+      "encoding": "utf-8",
+      "bytes": 6896,
+      "sha256": "46d0a13e5215d3d8e47c7596d162a649e0bd25400894ceb1e901b87813d34951",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1198e24f6fba6cad5d6b5448adafb9cb81b346ba/server-business/Online/BusinessStore.MobileGrowthPolicy.cs",
+      "excerpts": [
+        {
+          "start_line": 31,
+          "end_line": 68,
+          "text": "    internal static bool Eligible(OnlineState s,uint id)\n    {\n        if(!s.MobileMetricRecords.TryGetValue(id,out var metric)||metric is null||metric.GrowthPolicy!=Id||\n            metric.Policy!=NewMobileRepeatedMetricProfile.PolicyId||!MobileMetricStorePolicy.MapOf(metric).AllowsPortalTravel||\n            s.MobileRuntimeRecords.ContainsKey(id)||!s.AdventurePlayers.TryGetValue(id,out var p)||\n            !s.Gameplay.Actors.TryGetValue(id,out var a)||!s.Characters.TryGetValue(id,out var c)||\n            c.ProvenanceKind!=AdventureInitialPolicy.ProvenanceKind||\n            metric.CharacterId!=id||metric.CharacterGeneration!=p.CharacterGeneration||a.Generation!=p.CharacterGeneration)\n            return false;\n        // Preserve the other finite mobile owner restrictions verbatim in intent.\n        if(p.Tasks is null||!AdventureInitialPolicy.ProfileValid(p)||p.AppearanceId!=1011||p.Gender!=\"male\"||p.Sect!=0||p.Route!=0||\n            !MobilePlayerDeathPolicy.ValidHealth(metric,p.Hp,p.MaxHp)||p.Hp>p.MaxHp||p.MaxHp!=100||a.Skills.Count!=0||a.Economy?.Cash!=0||\n            a.Economy.Skill3Recipes is not{Count:0}||a.Travel?.FightState!=0||a.Travel.PartyId is not null||\n            (!MobileMedicineInventoryPolicy.HasMedicine(metric) ? p.Inventory.Items.Count!=0||p.Inventory.Equipment.Count!=0||p.Inventory.BagSlots.Any(v=>v!=0) : !MobileMedicinePolicy.InventoryEligible(s,id))||\n            p.CombatResources is not null||p.NoviceHunting is not null||p.OrdinaryCrafting is not null||\n            p.OrdinaryProgression is not null||p.OrdinaryStorage is not null||p.HeadgearUse is not null||p.Quest283 is not null||\n            p.FactionTravel is not null||p.CityTour is not null||p.StarterTraining is not null||p.StarterTown is not null||\n            s.ActiveSkills.ContainsKey(id)||s.CombatSkills.ContainsKey(id))return false;\n        // Only unaccepted261, active261, or completed261; never admit262+.\n        if(p.Tasks.GetValueOrDefault(2956)!=0||p.Tasks.GetValueOrDefault(3378)!=0||\n            p.Tasks.GetValueOrDefault(3017)!=0||Enumerable.Range(2969,39).Any(k=>p.Tasks.GetValueOrDefault(k)!=0))return false;\n        long active=p.Tasks.GetValueOrDefault(2968),completed=p.Tasks.GetValueOrDefault(3016),step=p.Tasks.GetValueOrDefault(3359);\n        bool earned=active==0&&completed==4096&&step==1;\n        bool before=completed==0&&(active==0&&step==0||active==261&&step==1);\n        if(!before&&!earned)return false;\n        if(p.OrdinaryGrowth is null)\n            return a.Level==1&&a.Potential==0&&p.Experience==(earned?10:0);\n        if(!earned||a.Level!=2||a.Potential!=3||p.Experience!=0)return false;\n        var growth=p.OrdinaryGrowth;\n        if(growth.PolicyId!=OrdinaryGrowthPolicy.Id||growth.Version!=1||growth.SourceSha256!=OrdinaryGrowthPolicy.SourceSha256||\n            growth.ModuleSha256!=VerifiedPlayerGrowthEntry.ModuleSha256||growth.Receipts is not{Count:1})return false;\n        var receipt=growth.Receipts[0];\n        if(receipt is null||receipt.TargetLevel!=2||receipt.Cost!=10||receipt.PotentialGain!=3||receipt.Generation!=p.CharacterGeneration)return false;\n        // Existing source receipt/timer validation remains authoritative, including\n        // one-shot pending/completed timestamps and actor/player revision bounds.\n        try { OrdinaryGrowthService.Validate(s); }\n        catch(InvalidDataException){return false;}\n        return true;\n",
+          "display_sha256": "ba295dc3eb3c88a7db669f9f11011ef4768356a1f47ed64e67280ad7e919db1c"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1198e24f6fba6cad5d6b5448adafb9cb81b346ba",
+      "path": "server-business/Online/BusinessStore.MobilePracticeSkill.cs",
+      "git_blob": "73fe8ad0c92d3a491f083346e5599dc648f731ac",
+      "encoding": "utf-8",
+      "bytes": 29285,
+      "sha256": "7c1861989f26ca940792e3bbfc3ebae57f8a689ac28cb6af5fba944579fc5047",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1198e24f6fba6cad5d6b5448adafb9cb81b346ba/server-business/Online/BusinessStore.MobilePracticeSkill.cs",
+      "excerpts": [
+        {
+          "start_line": 73,
+          "end_line": 81,
+          "text": "    internal static void RequireOwner(OnlineState s,uint id,int generation)\n    {\n        if(!s.MobileMetricRecords.TryGetValue(id,out var m)||m.GrowthPolicy!=MobileMetricGrowthPolicy.Id||\n            !s.AdventurePlayers.TryGetValue(id,out var p)||p.CharacterGeneration!=generation||\n            !s.Gameplay.Actors.TryGetValue(id,out var a)||a.Generation!=generation||a.Level!=2||a.Potential!=3||\n            !MobileMetricGrowthPolicy.Eligible(s,id)||p.OrdinaryGrowth?.Receipts is not{Count:1}||\n            p.OrdinaryGrowth.Receipts[0].Cost!=10||p.OrdinaryGrowth.Receipts[0].TargetLevel!=2)\n            throw new InvalidDataException(\"mobile_practice_actual_level2_growth_required\");\n    }\n",
+          "display_sha256": "ab096490a02fdbeff979b4a137d3ba7113b4972c3b86c7856fd37039ca875eb8"
+        },
+        {
+          "start_line": 245,
+          "end_line": 250,
+          "text": "        var m=RequireMobilePracticeProposal(next,id,generation,now);\n        if(m.BasicAttack?.Casts.LastOrDefault()?.Status==\"pending\")throw new InvalidOperationException(\"mobile_basic_pending\");\n        var v=m.PracticeSkill??throw new InvalidOperationException(\"mobile_practice_not_learned\");\n        MobilePracticeSkillPolicy.Validate(next);MobilePracticeSkillPolicy.RequireTarget(target);\n        if(!MobilePracticeSkillPolicy.OwnsRoot(v,rootSkill))throw new InvalidOperationException(\"mobile_practice_root_unlearned\");\n        if(next.MobileEquipmentCombatWorld is not null)\n",
+          "display_sha256": "5546a13cfa3cd0ab7d1fb37d8ad993fb466d8b6b0964f0834e925f560dc09d86"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1198e24f6fba6cad5d6b5448adafb9cb81b346ba",
+      "path": "shared/PlayerSkillCatalog.cs",
+      "git_blob": "42f0c70e9aa45b2f30eb2c32c1b020e8731f4f23",
+      "encoding": "utf-8",
+      "bytes": 1281,
+      "sha256": "8075ebf39b4e7ec610d2dc41a1596f2c4e937309f71ac139fd959e71d6c40534",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1198e24f6fba6cad5d6b5448adafb9cb81b346ba/shared/PlayerSkillCatalog.cs",
+      "excerpts": [
+        {
+          "start_line": 3,
+          "end_line": 18,
+          "text": "// A source study slot proves player-facing identity, not learned status, native\n// execution, or interchangeable GS/Unity weapon masks. GsSkillId=0 is unresolved.\npublic sealed record PlayerSkillSource(int ClientSkillId,int GsSkillId,string Name,string Lane,\n    bool Passive,bool UnityAttackFlag,int UnityWeaponMask,int? GsWeaponMask,int? GsType,IReadOnlyList<int> CareerIds);\npublic static partial class PlayerSkillCatalog\n{\n    public const string OriginalUnityCommit=\"10997606fbcb870f23762487239e6a5fa9f7db72\";\n    public static IReadOnlyList<PlayerSkillSource> All {get;}\n    private static readonly IReadOnlyDictionary<int,PlayerSkillSource> ByClient;\n    private static readonly IReadOnlyDictionary<int,PlayerSkillSource> ByGs;\n    static PlayerSkillCatalog()\n    { All=Array.AsReadOnly(SourceRows); ByClient=SourceRows.ToDictionary(x=>x.ClientSkillId); ByGs=SourceRows.Where(x=>x.GsSkillId>0).ToDictionary(x=>x.GsSkillId); }\n    public static bool TryByClient(int id,out PlayerSkillSource value)=>ByClient.TryGetValue(id,out value!);\n    public static bool TryByGs(int id,out PlayerSkillSource value)=>ByGs.TryGetValue(id,out value!);\n    public static bool Matches(int gs,int client)=>TryByGs(gs,out var value)&&value.ClientSkillId==client;\n}\n",
+          "display_sha256": "3789eafbf6a93ffd4d9b3e4630252824c0a68068f45e41d73ca615302fd2ef4b"
+        }
+      ]
+    },
+    {
+      "path": "script/中原一区/少林/npc/玄苦.lua",
+      "ref": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "repository": "balbalbal-tech/gs",
+      "encoding": "gb18030",
+      "bytes": 2247,
+      "sha256": "38a0a045df27eb274cf6e57a939667959aec76609efb0f99cbfe0cea857228d3",
+      "git_blob": "bb9a06191ce2131ccdeaadbd0004fd435ca76f04",
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/%E4%B8%AD%E5%8E%9F%E4%B8%80%E5%8C%BA/%E5%B0%91%E6%9E%97/npc/%E7%8E%84%E8%8B%A6.lua",
+      "excerpts": [
+        {
+          "start_line": 52,
+          "end_line": 58,
+          "text": "--文殊出云腿 (技能id=39)\r\n[39]={\r\n     levelless={3,1,0,36,4},\r\n     [1]={1,31,28000,500},\r\n     [2]={2,33,4000,500},\r\n     [3]={9,47,0,500},\r\n     },\r\n",
+          "display_sha256": "99a0807b3336146c08c90105077f126ed49df36276363cd02d48acabe902a1a6"
+        },
+        {
+          "start_line": 73,
+          "end_line": 79,
+          "text": "--无影脚 (技能id=42)\r\n[42]={\r\n     levelless={3,1,0,39,6},\r\n     [1]={1,48,180000,1000},\r\n     [2]={2,50,30000,1000},\r\n     [3]={9,64,0,1000},\r\n     },\r\n",
+          "display_sha256": "94fd6d3aaca9fbb4e112421ae9d59f739454ad8847eb264d104f3359613067a0"
+        },
+        {
+          "start_line": 98,
+          "end_line": 102,
+          "text": "function main()\r\n\tif GetPlayerFaction() == 1 and GetPlayerRoute() == 4 then\r\n\t\tmaster_main(1,4)\r\n\tend\r\nend;\r\n",
+          "display_sha256": "6319204df20a2089656085d62969deb936e1b381c36fabbd32d08cc05496f79d"
+        }
+      ]
+    },
+    {
+      "path": "script/global/技能树操作.lua",
+      "ref": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "repository": "balbalbal-tech/gs",
+      "encoding": "gb18030",
+      "bytes": 3661,
+      "sha256": "e00f08664e7e00b68f30326e767edbf6db5038b469599fc05ca36317847db361",
+      "git_blob": "f29dd8887093ed360db3112f39abd7e5b8ec1c94",
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/global/%E6%8A%80%E8%83%BD%E6%A0%91%E6%93%8D%E4%BD%9C.lua",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 23,
+          "text": "--前提技能判断\r\nfunction Calfroskill(id)\r\n  if (HaveLearnedSkill(id)==1) then\t--已经学过当前技能\r\n    return 1\t--满足前提技能条件\r\n      elseif  (SKILLS[id][\"levelless\"][2] == 0)  then\t--没有前提技能\r\n return 1\t--满足前提技能条件\r\n    elseif\t(SKILLS[id][\"levelless\"][3] == 0)  then\t--前提技能（或关系）\r\n       for var=1, 2 * (SKILLS[id][\"levelless\"][2]), 2  do\r\n        if (GetSkillLevel(SKILLS[id][\"levelless\"][3 + var]) >= SKILLS[id][\"levelless\"][4 + var]) then\r\n return 1\t--满足前提技能条件\r\n\t\t\t\tend\r\n\t\t\tend\r\n    elseif\t(SKILLS[id][\"levelless\"][3] == 1)  then\t--前提技能（与关系）\r\n       for var=1, 2 * (SKILLS[id][\"levelless\"][2]), 2  do\r\n        if (GetSkillLevel(SKILLS[id][\"levelless\"][3 + var]) < SKILLS[id][\"levelless\"][4 + var]) then\r\n return 0\t--不满足前提技能条件\r\n\t\t\t\tend\r\n\t\t\tend\r\n return 1\r\n else\r\n        return 0\t--不满足前提技能条件\r\n   \tend\r\nend;\r\n",
+          "display_sha256": "c854a84c6e8e5d3863da4cabedb201750320730d3314f50b9e94e2c03ddec401"
+        },
+        {
+          "start_line": 25,
+          "end_line": 36,
+          "text": "--获取学习技能需要的经验\r\nfunction get_learn_need_exp(id)\r\n   local skillLevel = GetSkillLevel(id)\r\n   if not skillLevel then\r\n return 2100000000\r\n\tend\r\n   local needExp = SKILLS[id][1][3]\r\n  if SKILLS[id][2] then\r\n            needExp = floor(needExp + (skillLevel - 1) * skillLevel * SKILLS[id][2][3] / 2)\r\n\tend\r\n return needExp\r\nend\r\n",
+          "display_sha256": "5ef127be20135c16c4d5ef943fa6c35a065996e03cd5cc6a518c26979ff031f3"
+        },
+        {
+          "start_line": 38,
+          "end_line": 67,
+          "text": "--升级判断\r\nfunction canlearnskill(id)\r\n     local skillLevel = GetSkillLevel(id)\r\n   if skillLevel==nil\tthen\r\n   return 0\r\n  end\r\n            if (GetLevel() >= LinearValue(skillLevel + 1, 2, SKILLS[id][\"levelless\"][1], SKILLS[id])) then\t-- 检查玩家等级\r\n   local needExp = get_learn_need_exp(id)\r\n     if (GetExp() >= needExp)  then\t--检查经验值\r\n         --if (GetReputation() >= LinearValue(skillLevel + 1, 4, SKILLS[id][\"levelless\"][1], SKILLS[id])) then\t--检查声望\r\n  i = Calfroskill(id)\t--检查前提技能\r\n     if (i == 1) then\r\n       if (GetCash() >= (needExp / 2)) then\t--检查金钱\r\n  return 1\t--可以学\r\n else\r\n  return 6\t--金钱不够\r\n\t\t \t\tend\r\n else\r\n return 5\t--前提技能没学完\r\n\t\t\tend\r\n--else\r\n --return 4\t--声望不够\r\n\t\t--end\r\nelse\r\n return 3\t--经验值不够\r\n\tend\r\n  else\r\n return 2\t--等级不够\r\n  end\r\nend;\r\n",
+          "display_sha256": "e4ebaf9fba868fc0d1ec30473547482f651a0badc575b130cf2bc2a11c84517a"
+        },
+        {
+          "start_line": 69,
+          "end_line": 99,
+          "text": "--学习，升级询问\r\nfunction learnskill(id)\r\n   local skillLevel = GetSkillLevel(id)\r\n    if (skillLevel == nil) then\r\nreturn\r\n\tend\r\n\r\n    if (skillLevel >= SKILLS[id][SKILLS[id][\"levelless\"][1]][1]) then\r\nreturn\r\n\tend\r\n\r\n   local needExp = get_learn_need_exp(id)\r\n\r\n   local needRep = 0\r\n        local needRepBefore = LinearValue(skillLevel + 1, 4, SKILLS[id][\"levelless\"][1], SKILLS[id])\r\n    if (needRepBefore ~= nil) then\r\n  needRep = floor(needRepBefore)\r\n\tend\r\n\r\n   local tipbeforelearn = beforelearnskill(id)\r\n    if (type(tipbeforelearn) == \"string\") then\r\n  tipbeforelearn = tipbeforelearn..\"<enter>\"\r\nelse\r\n  tipbeforelearn = \"\"\r\n\tend\r\n\r\n    if (HaveLearnedSkill(id) == 0) then\r\n                Say(tipbeforelearn..\"修习此武功需要\"..needRep..\"点声望，并且消耗\"..needExp..\"点经验和\"..floor(needExp/2)..\"个铜钱，你确定吗？\",2,\"确定/yeslearn\",\"放弃/no\")\r\nelse\r\n                Say(tipbeforelearn..\"修习此武功需要\"..needRep..\"点声望，并且消耗\"..needExp..\"点经验和\"..floor(needExp/2)..\"个铜钱，你确定吗？\",2,\"确定/yeslearn\",\"放弃/no\")\r\n\tend\r\n",
+          "display_sha256": "506e97911db802cfb0bb67fdaf51aea00862b726fe669f0efa0d4cc23bcf7aa4"
+        },
+        {
+          "start_line": 102,
+          "end_line": 129,
+          "text": "--学习，升级执行\r\nfunction yeslearn()\r\n  id = GetLearningSkill()\r\n    if (id == nil) then\r\nreturn\r\n\tend\r\n\r\n  n = canlearnskill(id)\r\n   if (n==0) then\r\n  return\r\n \tend\t\r\n   if (n==1) then\r\n  skillLevel = GetSkillLevel(id)\r\n    if (skillLevel == nil) then\r\nreturn\r\n\t\tend\r\n\r\n  needExp = get_learn_need_exp(id)\r\nModifyExp(-needExp)\t--扣除经验\r\n Pay(floor(needExp/2))\t--扣除金钱\r\n \r\n    if (HaveLearnedSkill(id)) == 0 then\r\n LearnSkill(id)\t\t--学会技能\r\n  else\r\n  LevelUpSkill(id)\t--升级技能\r\n\t\tend\r\n\r\nafterlearnskill(id)\r\n",
+          "display_sha256": "c57e00d9de8fa1c7a4836a9d81589631b814b535218f0a6dc3914f991b324abe"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "JinJiePage.cs",
+      "git_blob": "bb387f2e9c725bc81ebbdb9f8e06a38409b1fd11",
+      "bytes": 43273,
+      "sha256": "fb6224d509206c0c38619de2c929eb56cdb6bc41cbd442c4a5f524c4a2d18eae",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/JinJiePage.cs",
+      "excerpts": [
+        {
+          "start_line": 618,
+          "end_line": 653,
+          "text": "\tprivate void UprgideSpell(uint id, bool isOneKey = false)\r\n\t{\r\n\t\tmCurId = id;\r\n\t\tuint num = 0u;\r\n\t\tulong num2 = 0uL;\r\n\t\tulong money = 0uL;\r\n\t\tuint spellid = lastWuGongData.spellStudy.spellid;\r\n\t\tif (SpellState.Instance.allSpellLearnInfos.TryGetValue(spellid, out var value))\r\n\t\t{\r\n\t\t\tnum = value.spellLevel + value.extLevel;\r\n\t\t}\r\n\t\tSpellCost entry = DBMgr.Instance.tblSpellCost.GetEntry(spellid * 100 + num + 1);\r\n\t\tif (entry != null)\r\n\t\t{\r\n\t\t\tif ((Object)(object)m_NeedExp != (Object)null)\r\n\t\t\t{\r\n\t\t\t\tnum2 = entry.costExp;\r\n\t\t\t}\r\n\t\t\tif ((Object)(object)m_NeedMoney != (Object)null)\r\n\t\t\t{\r\n\t\t\t\tmoney = entry.costMoney;\r\n\t\t\t}\r\n\t\t}\r\n\t\tif (!isOneKey)\r\n\t\t{\r\n\t\t\tstring des = StringBuilderManager.Format(TextMgr.GetText4UI(Text4UI.SkillUpgrad_Text_1), GameTools.MoneyFormatAllString((long)money), num2);\r\n\t\t\tMessageManager.Instance.PopSngxMsgBox(des, TextMgr.GetText4UI(Text4UI.Common_Disagree), null, TextMgr.GetText4UI(Text4UI.Common_Agree), delegate\r\n\t\t\t{\r\n\t\t\t\tSpellLevelup();\r\n\t\t\t}, null, MessageBox.DontPromptType.DONT_PROMPT_NONE, null, leftCownDown: false);\r\n\t\t}\r\n\t\telse\r\n\t\t{\r\n\t\t\tSpellLeveluOneKey(id);\r\n\t\t}\r\n\t}\r\n",
+          "display_sha256": "fc023eaa7e3d291d9109a0f8d4896362622994d9fdfaa58be6fa299184413e0a"
+        },
+        {
+          "start_line": 679,
+          "end_line": 714,
+          "text": "\tprivate void StudySpell(uint id, bool isOneKey = false)\r\n\t{\r\n\t\tmCurId = id;\r\n\t\tuint num = 0u;\r\n\t\tulong num2 = 0uL;\r\n\t\tulong money = 0uL;\r\n\t\tuint spellid = lastWuGongData.spellStudy.spellid;\r\n\t\tif (SpellState.Instance.allSpellLearnInfos.TryGetValue(spellid, out var value))\r\n\t\t{\r\n\t\t\tnum = value.spellLevel + value.extLevel;\r\n\t\t}\r\n\t\tSpellCost entry = DBMgr.Instance.tblSpellCost.GetEntry(spellid * 100 + num + 1);\r\n\t\tif (entry != null)\r\n\t\t{\r\n\t\t\tif ((Object)(object)m_NeedExp != (Object)null)\r\n\t\t\t{\r\n\t\t\t\tnum2 = entry.costExp;\r\n\t\t\t}\r\n\t\t\tif ((Object)(object)m_NeedMoney != (Object)null)\r\n\t\t\t{\r\n\t\t\t\tmoney = entry.costMoney;\r\n\t\t\t}\r\n\t\t}\r\n\t\tif (!isOneKey)\r\n\t\t{\r\n\t\t\tstring des = StringBuilderManager.Format(TextMgr.GetText4UI(Text4UI.SkillUpgrad_Text_1), GameTools.MoneyFormatAllString((long)money), num2);\r\n\t\t\tMessageManager.Instance.PopSngxMsgBox(des, TextMgr.GetText4UI(Text4UI.Common_Disagree), null, TextMgr.GetText4UI(Text4UI.Common_Agree), delegate\r\n\t\t\t{\r\n\t\t\t\tStudy(id);\r\n\t\t\t}, null, MessageBox.DontPromptType.DONT_PROMPT_NONE, null, leftCownDown: false);\r\n\t\t}\r\n\t\telse\r\n\t\t{\r\n\t\t\tStudy(id, isOneKey: true);\r\n\t\t}\r\n\t}\r\n",
+          "display_sha256": "a909f7d3d6459e08465b9296bde2d3bffccaa6dd69070416e5b2bb8283ca0be3"
+        },
+        {
+          "start_line": 1289,
+          "end_line": 1308,
+          "text": "\t\tstatic bool SpellUpgrade(WuGongData wuGongData4)\r\n\t\t{\r\n\t\t\twuGongData4.IsCanUpgrade = false;\r\n\t\t\tif (SpellState.Instance.allSpellLearnInfos.TryGetValue(wuGongData4.spellStudy.spellid, out var value))\r\n\t\t\t{\r\n\t\t\t\tuint levelRequire = wuGongData4.spellStudy.levelRequire;\r\n\t\t\t\tif (Hero.Instance.Level >= levelRequire * value.spellLevel + wuGongData4.spellStudy.userLevel && value.spellLevel < wuGongData4.spellStudy.studyLevel)\r\n\t\t\t\t{\r\n\t\t\t\t\twuGongData4.IsCanUpgrade = true;\r\n\t\t\t\t}\r\n\t\t\t\telse if (wuGongData4.spellStudy.costType == 3)\r\n\t\t\t\t{\r\n\t\t\t\t\tGlobalValue globalValue = DataManager.GetGlobalValue(global_value_Id.SkillProficiencyLimit);\r\n\t\t\t\t\tif (value.proficiency >= globalValue.key && value.spellLevel < globalValue.value)\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\twuGongData4.IsCanUpgrade = true;\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t\treturn wuGongData4.IsCanUpgrade;\r\n",
+          "display_sha256": "89e6dee1a65b0e511c394a8fcc2bce392ace3131d601d91fb83f67731a20b2fb"
+        },
+        {
+          "start_line": 1310,
+          "end_line": 1388,
+          "text": "\t\tstatic bool StudySpell(WuGongData wuGongData4)\r\n\t\t{\r\n\t\t\tCostType costType = (CostType)wuGongData4.spellStudy.costType;\r\n\t\t\tList<uint> costSpells = wuGongData4.spellStudy.costSpell;\r\n\t\t\tList<uint> costSpellLevels = wuGongData4.spellStudy.costSpellLevel;\r\n\t\t\tswitch (costType)\r\n\t\t\t{\r\n\t\t\tcase CostType.None:\r\n\t\t\t\twuGongData4.IsCanStudy = isReady(0);\r\n\t\t\t\tbreak;\r\n\t\t\tcase CostType.And:\r\n\t\t\t{\r\n\t\t\t\twuGongData4.IsCanStudy = true;\r\n\t\t\t\tfor (int l = 0; l < costSpells.Count; l++)\r\n\t\t\t\t{\r\n\t\t\t\t\tif (!isReady(l))\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\twuGongData4.IsCanStudy = false;\r\n\t\t\t\t\t\tbreak;\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t\tbreak;\r\n\t\t\t}\r\n\t\t\tcase CostType.Or:\r\n\t\t\t{\r\n\t\t\t\twuGongData4.IsCanStudy = false;\r\n\t\t\t\tfor (int k = 0; k < costSpells.Count; k++)\r\n\t\t\t\t{\r\n\t\t\t\t\tif (isReady(k))\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\twuGongData4.IsCanStudy = true;\r\n\t\t\t\t\t\tbreak;\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t\tbreak;\r\n\t\t\t}\r\n\t\t\tcase CostType.All:\r\n\t\t\t\twuGongData4.IsCanStudy = true;\r\n\t\t\t\tif (Hero.Instance.Level < wuGongData4.spellStudy.userLevel)\r\n\t\t\t\t{\r\n\t\t\t\t\twuGongData4.IsCanStudy = false;\r\n\t\t\t\t}\r\n\t\t\t\telse\r\n\t\t\t\t{\r\n\t\t\t\t\tSortedList<ulong, SpellStudy> sortTable = DBMgr.Instance.tblSpellStudy.GetSortTable();\r\n\t\t\t\t\tint j = Utils.lower_bound(sortTable, (uint)Hero.Instance.Career * 100u);\r\n\t\t\t\t\tfor (int count = sortTable.Count; j < count; j++)\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\tSpellStudy spellStudy = sortTable.Values[j];\r\n\t\t\t\t\t\tif (spellStudy.genreId != (uint)Hero.Instance.Career)\r\n\t\t\t\t\t\t{\r\n\t\t\t\t\t\t\tbreak;\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t\tif (spellStudy != wuGongData4.spellStudy && spellStudy.fence < 90 && (!SpellState.Instance.allSpellLearnInfos.TryGetValue(spellStudy.spellid, out var value) || value.spellLevel < spellStudy.studyLevel))\r\n\t\t\t\t\t\t{\r\n\t\t\t\t\t\t\twuGongData4.IsCanStudy = false;\r\n\t\t\t\t\t\t\tbreak;\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t\tbreak;\r\n\t\t\t}\r\n\t\t\treturn wuGongData4.IsCanStudy;\r\n\t\t\tbool isReady(int pos)\r\n\t\t\t{\r\n\t\t\t\tif (Hero.Instance.Level < wuGongData4.spellStudy.userLevel)\r\n\t\t\t\t{\r\n\t\t\t\t\treturn false;\r\n\t\t\t\t}\r\n\t\t\t\tif (Utils.ListCount(costSpells) == 0 || costSpells[0] == 0)\r\n\t\t\t\t{\r\n\t\t\t\t\treturn true;\r\n\t\t\t\t}\r\n\t\t\t\tif (SpellState.Instance.allSpellLearnInfos.TryGetValue(costSpells[pos], out var value2) && value2.spellLevel >= costSpellLevels[pos])\r\n\t\t\t\t{\r\n\t\t\t\t\treturn true;\r\n\t\t\t\t}\r\n\t\t\t\treturn false;\r\n\t\t\t}\r\n",
+          "display_sha256": "4778c7f5c2951fbdf4e166c06cd536ad3640599fc05a409a4921f243e08c6599"
+        }
+      ]
+    }
+  ],
+  "identity_conclusion": "Current explicit GS39->client11073 and GS42->client11076 have matching original named Lua paths, icon identities and study prerequisites as corroboration. They are content-backed presentation/skill identity associations, not proof of identical server wire, fees, owner domains or compatibility.",
+  "ui_label_status": {
+    "known": [
+      "entry.costExp assigned to num2 when m_NeedExp exists",
+      "entry.costMoney assigned to money when m_NeedMoney exists",
+      "SkillUpgrad_Text_1 template formatted with MoneyFormatAllString((long)money), then num2",
+      "The same mapping appears in StudySpell and SpellLevelUp confirmation paths"
+    ],
+    "not_obtained": [
+      "The actual localized SkillUpgrad_Text_1 template string",
+      "The live rendered labels and control bindings for this exact resource/client combination",
+      "419/418 server handler and debit semantics"
+    ]
+  },
+  "gs_consumer_status": {
+    "known": [
+      "get_learn_need_exp(id) reads SKILLS[id][1][3] and adds floor((skillLevel-1)*skillLevel*SKILLS[id][2][3]/2)",
+      "yeslearn calls ModifyExp(-needExp), Pay(floor(needExp/2)), then LearnSkill or LevelUpSkill",
+      "Teacher names IDs39/42 and gives experience bases28000/180000, increments4000/30000",
+      "canlearnskill checks current level, experience, prerequisite skills and cash; reputation check commented out"
+    ],
+    "not_proven": [
+      "Atomicity, rollback/refund behavior, engine implementations of ModifyExp/Pay/LearnSkill/LevelUpSkill",
+      "Unlearned GetSkillLevel always returns0; first-level arithmetic remains conditional on the state representation"
+    ]
+  },
+  "restrictions": [
+    "No field renaming or swap is justified by matching numbers alone.",
+    "No automatic application of original31/48-level learning rules to current level2 practice owner.",
+    "No39 level6 granted and no42 learning writer or registry authorization added.",
+    "studyLevel9 and maxLevel19 are separate fields; checked client upgrade gate uses studyLevel, not an automatic19-level learning grant.",
+    "Original source offsets/hashes and current pinned definitions remain separate version facts."
+  ],
+  "parsed_rows": {
+    "object_bytes": 3607550,
+    "object_sha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "tables": {
+      "spell_info": {
+        "index": {
+          "name": "spell_info",
+          "relative_offset": 813112,
+          "compressed_bytes": 25007
+        },
+        "absolute_offset": 817388,
+        "compressed_sha256": "768706d93099a1baeeabe440ce6c10225f06eb36ab954a8b23940902f4dc8b1c",
+        "decompressed_bytes": 217677,
+        "decompressed_sha256": "5fff82ca45302ac97ffe1748c5390c5e4440d66261d0735188b8376b7b5b2dec",
+        "rows": 1851,
+        "unique_row_keys": 1851,
+        "exact_eof": true,
+        "selected": [
+          {
+            "spellID": 11073,
+            "spellFlags": {
+              "isExclusive": true,
+              "isPassive": false,
+              "isBasic": false,
+              "isCombo": false,
+              "isAttack": true,
+              "isSprint": false,
+              "isAppearance": true,
+              "isSync2Client": true,
+              "isSync2AllClient": true,
+              "isCastMovable": true,
+              "isTargetDeadable": false,
+              "isCheckCastDist": false,
+              "isIgnoreOutOfControl": false,
+              "isTargetNullable": true,
+              "isTargetInvalidable": false,
+              "isUseInSafeZone": false,
+              "isUseInPeace": false,
+              "isUseInDead": false,
+              "isCanCancel": false,
+              "isJudgeHit": true,
+              "isNoNeedLearned": false,
+              "isSummonSpell": false,
+              "isRangedSpell": false,
+              "isSwitchSpell": false,
+              "isReferSpell": false,
+              "isMountCastable": false,
+              "isMountNecessary": false,
+              "isInteruptInvisiable": true,
+              "isCDPKMode": false,
+              "isChannelSkippable": false,
+              "isUseBagItem": false,
+              "isCantInterrupt": false,
+              "isMedicine": false
+            },
+            "spellIconId": 30043,
+            "spellSpeedType": 2,
+            "spellFuncType": 0,
+            "spellShowType": 0,
+            "spellElemType": 0,
+            "spellBuffType": 1,
+            "spellCooldownType": 1,
+            "spellTargetType": 2,
+            "spellPassiveMode": 0,
+            "spellPassiveBy": 0,
+            "spellPassiveArgsType": 0,
+            "spellSpecialTypes": 32,
+            "spellSpecialHits": 0,
+            "spellLimitWeapons": 2,
+            "spellLimitCareers": 8,
+            "spellLimitMapType": 0,
+            "spellLimitMapID": 0,
+            "spellLimitScriptIDs": [
+              232
+            ],
+            "spellLimitScriptArgs": [
+              "11069,4,11070,4"
+            ],
+            "spellInterruptBys": 2,
+            "spellCooldownGroup": 0,
+            "spellLevelScript": "skills/shaolin_wuseng/WenShuChuYunTui.lua",
+            "spellRemark": null,
+            "row_1based": 133,
+            "raw_offset": 15337,
+            "raw_bytes": 148,
+            "raw_sha256": "a6ce57dfbb78f9e3f605dc2e85245647622de12a41b25fca140d3b040ecfd1bc",
+            "raw_hex": "412b00000100000001000101010100000001000000000001000000000000000100000000005b7500000200000001010200000020000000000000000200000008000000000000000000000001e8000000010f31313036392c342c31313037302c34020000000000000029736b696c6c732f7368616f6c696e5f777573656e672f57656e53687543687559756e5475692e6c756100"
+          },
+          {
+            "spellID": 11076,
+            "spellFlags": {
+              "isExclusive": true,
+              "isPassive": false,
+              "isBasic": false,
+              "isCombo": false,
+              "isAttack": true,
+              "isSprint": false,
+              "isAppearance": true,
+              "isSync2Client": true,
+              "isSync2AllClient": true,
+              "isCastMovable": true,
+              "isTargetDeadable": false,
+              "isCheckCastDist": false,
+              "isIgnoreOutOfControl": false,
+              "isTargetNullable": true,
+              "isTargetInvalidable": false,
+              "isUseInSafeZone": false,
+              "isUseInPeace": false,
+              "isUseInDead": false,
+              "isCanCancel": false,
+              "isJudgeHit": true,
+              "isNoNeedLearned": false,
+              "isSummonSpell": false,
+              "isRangedSpell": false,
+              "isSwitchSpell": false,
+              "isReferSpell": false,
+              "isMountCastable": false,
+              "isMountNecessary": false,
+              "isInteruptInvisiable": true,
+              "isCDPKMode": false,
+              "isChannelSkippable": false,
+              "isUseBagItem": false,
+              "isCantInterrupt": false,
+              "isMedicine": false
+            },
+            "spellIconId": 30048,
+            "spellSpeedType": 2,
+            "spellFuncType": 0,
+            "spellShowType": 0,
+            "spellElemType": 0,
+            "spellBuffType": 1,
+            "spellCooldownType": 1,
+            "spellTargetType": 2,
+            "spellPassiveMode": 0,
+            "spellPassiveBy": 0,
+            "spellPassiveArgsType": 0,
+            "spellSpecialTypes": 32,
+            "spellSpecialHits": 0,
+            "spellLimitWeapons": 2,
+            "spellLimitCareers": 8,
+            "spellLimitMapType": 0,
+            "spellLimitMapID": 0,
+            "spellLimitScriptIDs": [
+              232
+            ],
+            "spellLimitScriptArgs": [
+              "11072,4,11073,4,11076,4"
+            ],
+            "spellInterruptBys": 2,
+            "spellCooldownGroup": 0,
+            "spellLevelScript": "skills/shaolin_wuseng/WuYingJiao.lua",
+            "spellRemark": null,
+            "row_1based": 136,
+            "raw_offset": 15761,
+            "raw_bytes": 151,
+            "raw_sha256": "6ce8e913e2c7e4b3253edeb10ac96eca26b29b0b78601c3cf88c5e346f7c0879",
+            "raw_hex": "442b0000010000000100010101010000000100000000000100000000000000010000000000607500000200000001010200000020000000000000000200000008000000000000000000000001e8000000011731313037322c342c31313037332c342c31313037362c34020000000000000024736b696c6c732f7368616f6c696e5f777573656e672f577559696e674a69616f2e6c756100"
+          }
+        ]
+      },
+      "auto_spell_study": {
+        "index": {
+          "name": "auto_spell_study",
+          "relative_offset": 3191614,
+          "compressed_bytes": 4451
+        },
+        "absolute_offset": 3195890,
+        "compressed_sha256": "cfc627ab92c5a180fae5bb356daf7e517225f9ed70d7ff841f49f378d520eb20",
+        "decompressed_bytes": 18912,
+        "decompressed_sha256": "7228bd66244cc4f6d3402a6dd04e697108b944e01f71b7b3adc45c10037dacca",
+        "rows": 395,
+        "unique_row_keys": 395,
+        "exact_eof": true,
+        "selected": [
+          {
+            "Id": 307,
+            "genreId": 3,
+            "fence": 7,
+            "spellid": 11073,
+            "studyLevel": 9,
+            "maxLevel": 19,
+            "studyStatus": 1,
+            "userLevel": 31,
+            "levelRequire": 2,
+            "costType": 0,
+            "costSpell": [
+              11070
+            ],
+            "costSpellLevel": [
+              4
+            ],
+            "row_1based": 40,
+            "raw_offset": 1864,
+            "raw_bytes": 50,
+            "raw_sha256": "d56cb102c586bcf044b9c172a2de4e68beb44a48db2de92ffd018014d7271c65",
+            "raw_hex": "330100000300000007000000412b00000900000013000000010000001f0000000200000000000000013e2b00000104000000"
+          },
+          {
+            "Id": 310,
+            "genreId": 3,
+            "fence": 10,
+            "spellid": 11076,
+            "studyLevel": 9,
+            "maxLevel": 19,
+            "studyStatus": 1,
+            "userLevel": 48,
+            "levelRequire": 2,
+            "costType": 0,
+            "costSpell": [
+              11073
+            ],
+            "costSpellLevel": [
+              6
+            ],
+            "row_1based": 43,
+            "raw_offset": 2014,
+            "raw_bytes": 50,
+            "raw_sha256": "6ed8f1c87280874b82960d972bc1124e9e622956a9dd2c806e12369087b72240",
+            "raw_hex": "36010000030000000a000000442b000009000000130000000100000030000000020000000000000001412b00000106000000"
+          }
+        ]
+      }
+    },
+    "cost_rows": [
+      {
+        "Id": 1107301,
+        "spellId": 11073,
+        "spellLv": 1,
+        "costMoney": 28000,
+        "costExp": 14000,
+        "row_1based": 258,
+        "raw_offset": 7198,
+        "raw_hex": "65e51000412b000001000000606d000000000000b036000000000000",
+        "comparison_if_previous_gs_level_equals_target_client_level_minus_one": {
+          "gs_skill": 39,
+          "prior_level": 0,
+          "needExp": 28000,
+          "Pay_argument": 14000,
+          "costMoney_equals_needExp": true,
+          "costExp_equals_Pay_argument": true
+        }
+      },
+      {
+        "Id": 1107302,
+        "spellId": 11073,
+        "spellLv": 2,
+        "costMoney": 28000,
+        "costExp": 14000,
+        "row_1based": 259,
+        "raw_offset": 7226,
+        "raw_hex": "66e51000412b000002000000606d000000000000b036000000000000",
+        "comparison_if_previous_gs_level_equals_target_client_level_minus_one": {
+          "gs_skill": 39,
+          "prior_level": 1,
+          "needExp": 28000,
+          "Pay_argument": 14000,
+          "costMoney_equals_needExp": true,
+          "costExp_equals_Pay_argument": true
+        }
+      },
+      {
+        "Id": 1107303,
+        "spellId": 11073,
+        "spellLv": 3,
+        "costMoney": 32000,
+        "costExp": 16000,
+        "row_1based": 260,
+        "raw_offset": 7254,
+        "raw_hex": "67e51000412b000003000000007d000000000000803e000000000000",
+        "comparison_if_previous_gs_level_equals_target_client_level_minus_one": {
+          "gs_skill": 39,
+          "prior_level": 2,
+          "needExp": 32000,
+          "Pay_argument": 16000,
+          "costMoney_equals_needExp": true,
+          "costExp_equals_Pay_argument": true
+        }
+      },
+      {
+        "Id": 1107304,
+        "spellId": 11073,
+        "spellLv": 4,
+        "costMoney": 40000,
+        "costExp": 20000,
+        "row_1based": 261,
+        "raw_offset": 7282,
+        "raw_hex": "68e51000412b000004000000409c000000000000204e000000000000",
+        "comparison_if_previous_gs_level_equals_target_client_level_minus_one": {
+          "gs_skill": 39,
+          "prior_level": 3,
+          "needExp": 40000,
+          "Pay_argument": 20000,
+          "costMoney_equals_needExp": true,
+          "costExp_equals_Pay_argument": true
+        }
+      },
+      {
+        "Id": 1107305,
+        "spellId": 11073,
+        "spellLv": 5,
+        "costMoney": 52000,
+        "costExp": 26000,
+        "row_1based": 262,
+        "raw_offset": 7310,
+        "raw_hex": "69e51000412b00000500000020cb0000000000009065000000000000",
+        "comparison_if_previous_gs_level_equals_target_client_level_minus_one": {
+          "gs_skill": 39,
+          "prior_level": 4,
+          "needExp": 52000,
+          "Pay_argument": 26000,
+          "costMoney_equals_needExp": true,
+          "costExp_equals_Pay_argument": true
+        }
+      },
+      {
+        "Id": 1107306,
+        "spellId": 11073,
+        "spellLv": 6,
+        "costMoney": 68000,
+        "costExp": 34000,
+        "row_1based": 263,
+        "raw_offset": 7338,
+        "raw_hex": "6ae51000412b000006000000a009010000000000d084000000000000",
+        "comparison_if_previous_gs_level_equals_target_client_level_minus_one": {
+          "gs_skill": 39,
+          "prior_level": 5,
+          "needExp": 68000,
+          "Pay_argument": 34000,
+          "costMoney_equals_needExp": true,
+          "costExp_equals_Pay_argument": true
+        }
+      },
+      {
+        "Id": 1107307,
+        "spellId": 11073,
+        "spellLv": 7,
+        "costMoney": 88000,
+        "costExp": 44000,
+        "row_1based": 264,
+        "raw_offset": 7366,
+        "raw_hex": "6be51000412b000007000000c057010000000000e0ab000000000000",
+        "comparison_if_previous_gs_level_equals_target_client_level_minus_one": {
+          "gs_skill": 39,
+          "prior_level": 6,
+          "needExp": 88000,
+          "Pay_argument": 44000,
+          "costMoney_equals_needExp": true,
+          "costExp_equals_Pay_argument": true
+        }
+      },
+      {
+        "Id": 1107308,
+        "spellId": 11073,
+        "spellLv": 8,
+        "costMoney": 112000,
+        "costExp": 56000,
+        "row_1based": 265,
+        "raw_offset": 7394,
+        "raw_hex": "6ce51000412b00000800000080b5010000000000c0da000000000000",
+        "comparison_if_previous_gs_level_equals_target_client_level_minus_one": {
+          "gs_skill": 39,
+          "prior_level": 7,
+          "needExp": 112000,
+          "Pay_argument": 56000,
+          "costMoney_equals_needExp": true,
+          "costExp_equals_Pay_argument": true
+        }
+      },
+      {
+        "Id": 1107601,
+        "spellId": 11076,
+        "spellLv": 1,
+        "costMoney": 180000,
+        "costExp": 90000,
+        "row_1based": 280,
+        "raw_offset": 7814,
+        "raw_hex": "91e61000442b00000100000020bf020000000000905f010000000000",
+        "comparison_if_previous_gs_level_equals_target_client_level_minus_one": {
+          "gs_skill": 42,
+          "prior_level": 0,
+          "needExp": 180000,
+          "Pay_argument": 90000,
+          "costMoney_equals_needExp": true,
+          "costExp_equals_Pay_argument": true
+        }
+      },
+      {
+        "Id": 1107602,
+        "spellId": 11076,
+        "spellLv": 2,
+        "costMoney": 180000,
+        "costExp": 90000,
+        "row_1based": 281,
+        "raw_offset": 7842,
+        "raw_hex": "92e61000442b00000200000020bf020000000000905f010000000000",
+        "comparison_if_previous_gs_level_equals_target_client_level_minus_one": {
+          "gs_skill": 42,
+          "prior_level": 1,
+          "needExp": 180000,
+          "Pay_argument": 90000,
+          "costMoney_equals_needExp": true,
+          "costExp_equals_Pay_argument": true
+        }
+      },
+      {
+        "Id": 1107603,
+        "spellId": 11076,
+        "spellLv": 3,
+        "costMoney": 210000,
+        "costExp": 105000,
+        "row_1based": 282,
+        "raw_offset": 7870,
+        "raw_hex": "93e61000442b0000030000005034030000000000289a010000000000",
+        "comparison_if_previous_gs_level_equals_target_client_level_minus_one": {
+          "gs_skill": 42,
+          "prior_level": 2,
+          "needExp": 210000,
+          "Pay_argument": 105000,
+          "costMoney_equals_needExp": true,
+          "costExp_equals_Pay_argument": true
+        }
+      },
+      {
+        "Id": 1107604,
+        "spellId": 11076,
+        "spellLv": 4,
+        "costMoney": 270000,
+        "costExp": 135000,
+        "row_1based": 283,
+        "raw_offset": 7898,
+        "raw_hex": "94e61000442b000004000000b01e040000000000580f020000000000",
+        "comparison_if_previous_gs_level_equals_target_client_level_minus_one": {
+          "gs_skill": 42,
+          "prior_level": 3,
+          "needExp": 270000,
+          "Pay_argument": 135000,
+          "costMoney_equals_needExp": true,
+          "costExp_equals_Pay_argument": true
+        }
+      },
+      {
+        "Id": 1107605,
+        "spellId": 11076,
+        "spellLv": 5,
+        "costMoney": 360000,
+        "costExp": 180000,
+        "row_1based": 284,
+        "raw_offset": 7926,
+        "raw_hex": "95e61000442b000005000000407e05000000000020bf020000000000",
+        "comparison_if_previous_gs_level_equals_target_client_level_minus_one": {
+          "gs_skill": 42,
+          "prior_level": 4,
+          "needExp": 360000,
+          "Pay_argument": 180000,
+          "costMoney_equals_needExp": true,
+          "costExp_equals_Pay_argument": true
+        }
+      },
+      {
+        "Id": 1107606,
+        "spellId": 11076,
+        "spellLv": 6,
+        "costMoney": 480000,
+        "costExp": 240000,
+        "row_1based": 285,
+        "raw_offset": 7954,
+        "raw_hex": "96e61000442b000006000000005307000000000080a9030000000000",
+        "comparison_if_previous_gs_level_equals_target_client_level_minus_one": {
+          "gs_skill": 42,
+          "prior_level": 5,
+          "needExp": 480000,
+          "Pay_argument": 240000,
+          "costMoney_equals_needExp": true,
+          "costExp_equals_Pay_argument": true
+        }
+      },
+      {
+        "Id": 1107607,
+        "spellId": 11076,
+        "spellLv": 7,
+        "costMoney": 630000,
+        "costExp": 315000,
+        "row_1based": 286,
+        "raw_offset": 7982,
+        "raw_hex": "97e61000442b000007000000f09c09000000000078ce040000000000",
+        "comparison_if_previous_gs_level_equals_target_client_level_minus_one": {
+          "gs_skill": 42,
+          "prior_level": 6,
+          "needExp": 630000,
+          "Pay_argument": 315000,
+          "costMoney_equals_needExp": true,
+          "costExp_equals_Pay_argument": true
+        }
+      },
+      {
+        "Id": 1107608,
+        "spellId": 11076,
+        "spellLv": 8,
+        "costMoney": 810000,
+        "costExp": 405000,
+        "row_1based": 287,
+        "raw_offset": 8010,
+        "raw_hex": "98e61000442b000008000000105c0c0000000000082e060000000000",
+        "comparison_if_previous_gs_level_equals_target_client_level_minus_one": {
+          "gs_skill": 42,
+          "prior_level": 7,
+          "needExp": 810000,
+          "Pay_argument": 405000,
+          "costMoney_equals_needExp": true,
+          "costExp_equals_Pay_argument": true
+        }
+      },
+      {
+        "Id": 1107609,
+        "spellId": 11076,
+        "spellLv": 9,
+        "costMoney": 1020000,
+        "costExp": 510000,
+        "row_1based": 288,
+        "raw_offset": 8038,
+        "raw_hex": "99e61000442b00000900000060900f000000000030c8070000000000",
+        "comparison_if_previous_gs_level_equals_target_client_level_minus_one": {
+          "gs_skill": 42,
+          "prior_level": 8,
+          "needExp": 1020000,
+          "Pay_argument": 510000,
+          "costMoney_equals_needExp": true,
+          "costExp_equals_Pay_argument": true
+        }
+      }
+    ],
+    "comparison_is_arithmetic_not_execution": true
+  }
+}

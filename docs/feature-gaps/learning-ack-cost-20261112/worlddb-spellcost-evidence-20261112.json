@@ -1,0 +1,266 @@
+{
+  "schema": "feature-gap-spellcost-raw-object-v1",
+  "resource": {
+    "repository": "balbalbal-tech/jx2Res",
+    "ref": "80d85636b0cd82bd5f334a2a6a360f507f4abdb7",
+    "path": "vn.adnx.jx2/assets/worlddb.bin",
+    "url": "https://github.com/balbalbal-tech/jx2Res/blob/80d85636b0cd82bd5f334a2a6a360f507f4abdb7/vn.adnx.jx2/assets/worlddb.bin",
+    "git_pointer_blob": "98593c8ba408c943ec2722350b0f7d08d30b92e4",
+    "pointer_bytes": 132,
+    "pointer_sha256": "a8f16701062479801a3452f33543041218915ee4dc120c02b8f8bb0b6c9eaa3d",
+    "lfs_oid_sha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "actual_bytes": 3607550,
+    "actual_sha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "actual_git_blob_computed_not_repository_pointer": "22b373891bba6da3b49a31d6336fca6cc62c2e0b"
+  },
+  "structural_validation": {
+    "object_bytes": 3607550,
+    "object_sha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "index_bytes": 4276,
+    "table_count": 197,
+    "index_and_data_exactly_cover_object": true,
+    "table": {
+      "name": "auto_spell_cost",
+      "relative_offset": 3525523,
+      "compressed_bytes": 12594,
+      "absolute_offset": 3529799,
+      "compressed_sha256": "0e8a4a9f807da267263773597ec1895e399e7a1143606fb945903a5931d88b6a",
+      "decompressed_bytes": 57486,
+      "decompressed_sha256": "61812c9db25bdb0651e69afa34d19af35adb49cdc7e3c25023db9de1bae3a992",
+      "compression": "raw DEFLATE",
+      "decompression_eof": true,
+      "unused_data_bytes": 0,
+      "unconsumed_tail_bytes": 0
+    },
+    "count_prefix_hex": "8510",
+    "rows": 2053,
+    "row_width": 28,
+    "row_schema": [
+      "Id",
+      "spellId",
+      "spellLv",
+      "costMoney",
+      "costExp"
+    ],
+    "byte_order_for_this_object": "little-endian",
+    "unique_ids": 2053,
+    "distinct_spell_ids": 304,
+    "all_ids_equal_spell_id_times_100_plus_spell_level": true,
+    "zero_money_rows": 0,
+    "zero_exp_rows": 0,
+    "spell_ids_39_42_rows": []
+  },
+  "specific_rows": [
+    {
+      "Id": 102801,
+      "spellId": 1028,
+      "spellLv": 1,
+      "costMoney": 13500,
+      "costExp": 27000,
+      "row_1based": 1,
+      "decompressed_byte_offset": 2,
+      "row_hex": "919101000404000001000000bc340000000000007869000000000000"
+    },
+    {
+      "Id": 1101802,
+      "spellId": 11018,
+      "spellLv": 2,
+      "costMoney": 1000,
+      "costExp": 500,
+      "row_1based": 8,
+      "decompressed_byte_offset": 198,
+      "row_hex": "eacf10000a2b000002000000e803000000000000f401000000000000"
+    },
+    {
+      "Id": 1104001,
+      "spellId": 11040,
+      "spellLv": 1,
+      "costMoney": 2000,
+      "costExp": 1000,
+      "row_1based": 68,
+      "decompressed_byte_offset": 1878,
+      "row_hex": "81d81000202b000001000000d007000000000000e803000000000000"
+    },
+    {
+      "Id": 1104002,
+      "spellId": 11040,
+      "spellLv": 2,
+      "costMoney": 2000,
+      "costExp": 1000,
+      "row_1based": 69,
+      "decompressed_byte_offset": 1906,
+      "row_hex": "82d81000202b000002000000d007000000000000e803000000000000"
+    },
+    {
+      "Id": 1104003,
+      "spellId": 11040,
+      "spellLv": 3,
+      "costMoney": 4000,
+      "costExp": 2000,
+      "row_1based": 70,
+      "decompressed_byte_offset": 1934,
+      "row_hex": "83d81000202b000003000000a00f000000000000d007000000000000"
+    },
+    {
+      "Id": 1104004,
+      "spellId": 11040,
+      "spellLv": 4,
+      "costMoney": 14000,
+      "costExp": 7000,
+      "row_1based": 71,
+      "decompressed_byte_offset": 1962,
+      "row_hex": "84d81000202b000004000000b036000000000000581b000000000000"
+    },
+    {
+      "Id": 1104201,
+      "spellId": 11042,
+      "spellLv": 1,
+      "costMoney": 10000000,
+      "costExp": 20000000,
+      "row_1based": 79,
+      "decompressed_byte_offset": 2186,
+      "row_hex": "49d91000222b0000010000008096980000000000002d310100000000"
+    }
+  ],
+  "source_evidence": [
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "DBMgr.cs",
+      "git_blob": "aaa15ce8b0856d33f694045d2fdcf96cb904abfe",
+      "bytes": 25605,
+      "sha256": "d6fdb19840fbcb15db0d6a535ee0c86b584338ebe5c7a772c5b28f090787f3a7",
+      "excerpts": [
+        {
+          "start_line": 445,
+          "end_line": 467,
+          "sha256": "357ba294ccc6ac118b344e392f89226ef3ab31e4a24a1c5112f3068fedc1fba6",
+          "text": "\tpublic IEnumerator AsyncLoadDB(Action<bool, Dictionary<string, DBTableIndex>> cb)\r\n\t{\r\n\t\tstring uri = ResPathBase.GetHotFileURI(\"worlddb.bin\");\r\n\t\tUnityWebRequest webRequest = UnityWebRequest.Get(uri);\r\n\t\ttry\r\n\t\t{\r\n\t\t\tyield return webRequest.SendWebRequest();\r\n\t\t\tif (webRequest.isNetworkError || webRequest.isHttpError)\r\n\t\t\t{\r\n\t\t\t\tDebug.LogErrorFormat(\"load worlddb file`{0}` failed, {1}.\", new object[2] { uri, webRequest.error });\r\n\t\t\t\tyield break;\r\n\t\t\t}\r\n\t\t\tNetBuffer buffer = new NetBuffer(webRequest.downloadHandler.data, 0, webRequest.downloadHandler.data.Length);\r\n\t\t\tThreadPool.QueueUserWorkItem(delegate\r\n\t\t\t{\r\n\t\t\t\tm_tblIdxs = ReadAllDBTableIndex(buffer);\r\n\t\t\t\tm_tblSwitchs = new Dictionary<string, Action<string>>();\r\n\t\t\t\tm_asyncTasks = new Queue<Action>();\r\n\t\t\t\tLoadAllDBTable();\r\n\t\t\t\tRunAllAsyncTasks();\r\n\t\t\t\tAddAsyncTask((Func<bool>)SpellMgr.Instance.LoadSpellRelation);\r\n\t\t\t\tRunAllAsyncTasks();\r\n\t\t\t\tSubmit(cb, m_hasError, m_tblIdxs);\r\n"
+        },
+        {
+          "start_line": 835,
+          "end_line": 870,
+          "sha256": "7a9a87524460b609eef2bef31c98c54dff3205cb65a785db1ae89e02c53dca8e",
+          "text": "\tprivate Dictionary<string, DBTableIndex> ReadAllDBTableIndex(NetBuffer buffer)\r\n\t{\r\n\t\tDictionary<string, DBTableIndex> dictionary = new Dictionary<string, DBTableIndex>();\r\n\t\tint num = 0;\r\n\t\twhile (true)\r\n\t\t{\r\n\t\t\tDBTableIndex dBTableIndex = ReadDBTableIndex(buffer, num);\r\n\t\t\tif (dBTableIndex == null)\r\n\t\t\t{\r\n\t\t\t\tbreak;\r\n\t\t\t}\r\n\t\t\tdictionary[dBTableIndex.tblName] = dBTableIndex;\r\n\t\t\tnum += dBTableIndex.dataLength;\r\n\t\t}\r\n\t\tforeach (KeyValuePair<string, DBTableIndex> item in dictionary)\r\n\t\t{\r\n\t\t\titem.Value.dataOffset += buffer.GetPosition();\r\n\t\t}\r\n\t\treturn dictionary;\r\n\t}\r\n\r\n\tprivate DBTableIndex ReadDBTableIndex(NetBuffer buffer, int offset)\r\n\t{\r\n\t\tbuffer.Read(out byte value);\r\n\t\tif (value != 0)\r\n\t\t{\r\n\t\t\treturn new DBTableIndex\r\n\t\t\t{\r\n\t\t\t\ttblName = Encoding.UTF8.GetString(buffer.GetBuffer(), buffer.Skip(value), value),\r\n\t\t\t\tdataLength = (int)Utils.ReadFromBuffer7BitEncodedInt(buffer),\r\n\t\t\t\tdataOffset = offset,\r\n\t\t\t\tdata = buffer.GetBuffer()\r\n\t\t\t};\r\n\t\t}\r\n\t\treturn null;\r\n\t}\r\n"
+        }
+      ],
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/DBMgr.cs"
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "CTableCache.cs",
+      "git_blob": "4c3195f345fdb09330da605bb3417a0586e34e1f",
+      "bytes": 4156,
+      "sha256": "4e65078950b48800ff150e3fe86ec6bb45736b6c1bc2fe1f572b4d30b3f60f00",
+      "excerpts": [
+        {
+          "start_line": 128,
+          "end_line": 176,
+          "sha256": "2420b20c69b7860b2ee3d868685f788f7a54e702b0bee6638fa0249d6c656ced",
+          "text": "\tpublic bool LoadData(Dictionary<string, DBTableIndex> tblIdxs)\r\n\t{\r\n\t\tif (!tblIdxs.TryGetValue(m_tableName, out var value))\r\n\t\t{\r\n\t\t\tDebug.LogError((object)(\"Can`t find table (table name:  \" + m_tableName + \"  )\"));\r\n\t\t\treturn false;\r\n\t\t}\r\n\t\ttry\r\n\t\t{\r\n\t\t\tKeyValuePair<byte[], int> keyValuePair = Utils0.Decompress(value.data, value.dataOffset, value.dataLength);\r\n\t\t\tNetBuffer netBuffer = new NetBuffer(keyValuePair.Key, 0, keyValuePair.Value);\r\n\t\t\tint capacity = (int)Utils.ReadFromBuffer7BitEncodedInt(netBuffer);\r\n\t\t\tswitch (m_tableDriverType)\r\n\t\t\t{\r\n\t\t\tcase TableDriverType.Hash:\r\n\t\t\t\tm_hashTable = new Dictionary<ulong, T>(capacity);\r\n\t\t\t\tbreak;\r\n\t\t\tcase TableDriverType.Sort:\r\n\t\t\t\tm_sortTable = new SortedList<ulong, T>(capacity);\r\n\t\t\t\tbreak;\r\n\t\t\tcase TableDriverType.Plain:\r\n\t\t\t\tm_plainTable = new List<T>(capacity);\r\n\t\t\t\tbreak;\r\n\t\t\t}\r\n\t\t\twhile (!netBuffer.IsReadableEmpty())\r\n\t\t\t{\r\n\t\t\t\tT val = m_tableCreateValue();\r\n\t\t\t\tval.LoadFromBuffer(netBuffer);\r\n\t\t\t\tswitch (m_tableDriverType)\r\n\t\t\t\t{\r\n\t\t\t\tcase TableDriverType.Hash:\r\n\t\t\t\t\tm_hashTable.Add(m_tableGetKeyValue(val), val);\r\n\t\t\t\t\tbreak;\r\n\t\t\t\tcase TableDriverType.Sort:\r\n\t\t\t\t\tm_sortTable.Add(m_tableGetKeyValue(val), val);\r\n\t\t\t\t\tbreak;\r\n\t\t\t\tcase TableDriverType.Plain:\r\n\t\t\t\t\tm_plainTable.Add(val);\r\n\t\t\t\t\tbreak;\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t}\r\n\t\tcatch (Exception ex)\r\n\t\t{\r\n\t\t\tDebug.LogErrorFormat(\"Load table`{0}` error!\\n{1}\", new object[2] { m_tableName, ex });\r\n\t\t\treturn false;\r\n\t\t}\r\n\t\treturn true;\r\n\t}\r\n"
+        }
+      ],
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CTableCache.cs"
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "SpellCost.cs",
+      "git_blob": "4bf077066652de0fd361dd7090e82b890822a60b",
+      "bytes": 1038,
+      "sha256": "5561327b32bb21dbb87d6e526ba2f348d2df0464206790b65a948588153baa67",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 35,
+          "sha256": "8caee75d6143e1021b84c074943c793f7f98f7d9383b5c8113963522add083e4",
+          "text": "public class SpellCost : BinaryHelper.ISerializable\r\n{\r\n\tpublic uint Id;\r\n\r\n\tpublic uint spellId;\r\n\r\n\tpublic uint spellLv;\r\n\r\n\tpublic ulong costMoney;\r\n\r\n\tpublic ulong costExp;\r\n\r\n\tpublic static TableDriverType GetTableDriverType()\r\n\t{\r\n\t\treturn TableDriverType.Hash;\r\n\t}\r\n\r\n\tpublic static string GetTableName()\r\n\t{\r\n\t\treturn \"auto_spell_cost\";\r\n\t}\r\n\r\n\tpublic ulong GetTableKeyValue()\r\n\t{\r\n\t\treturn Id;\r\n\t}\r\n\r\n\tpublic virtual void LoadFromBuffer(NetBuffer buffer)\r\n\t{\r\n\t\tBinaryHelper.ReadFromBuffer(out Id, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out spellId, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out spellLv, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out costMoney, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out costExp, buffer);\r\n\t}\r\n"
+        }
+      ],
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellCost.cs"
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "BinaryHelper.cs",
+      "git_blob": "2e3a57887acfbe8bc090ca150d6180cf05dac002",
+      "bytes": 9747,
+      "sha256": "3543e9070f5cdfadc595ab00836a5e95be6901ff0237a585e3a07bbb90437550",
+      "excerpts": [
+        {
+          "start_line": 68,
+          "end_line": 81,
+          "sha256": "c17703009950b95495996f246075dc7558b8306236b03fcb48d2779efc424f3d",
+          "text": "\tpublic static void ReadFromBuffer(out uint entity, NetBuffer buffer)\r\n\t{\r\n\t\tbuffer.Read(out entity);\r\n\t}\r\n\r\n\tpublic static void ReadFromBuffer(out long entity, NetBuffer buffer)\r\n\t{\r\n\t\tbuffer.Read(out entity);\r\n\t}\r\n\r\n\tpublic static void ReadFromBuffer(out ulong entity, NetBuffer buffer)\r\n\t{\r\n\t\tbuffer.Read(out entity);\r\n\t}\r\n"
+        }
+      ],
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/BinaryHelper.cs"
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "Utils.cs",
+      "git_blob": "1bbfed1015e44988e5918cafce00dd77319c0610",
+      "bytes": 6965,
+      "sha256": "8bfddd2a05f353d7aeb0facf60e2d932a56f676a18e5d4ffd5aa802936994ad7",
+      "excerpts": [
+        {
+          "start_line": 237,
+          "end_line": 249,
+          "sha256": "1b368612378cf3252f94252056cd55080d00b2ffb2b5a08c80a9e3421c8205b3",
+          "text": "\tpublic static uint ReadFromBuffer7BitEncodedInt(NetBuffer buffer)\r\n\t{\r\n\t\tuint num = 0u;\r\n\t\tint num2 = 0;\r\n\t\tbyte value;\r\n\t\tdo\r\n\t\t{\r\n\t\t\tbuffer.Read(out value);\r\n\t\t\tnum += (uint)((value & 0x7F) << num2++ * 7);\r\n\t\t}\r\n\t\twhile (value > 127);\r\n\t\treturn num;\r\n\t}\r\n"
+        }
+      ],
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Utils.cs"
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "NetBuffer.cs",
+      "git_blob": "5066d1481a217826712b850f7ca2def92b40352d",
+      "bytes": 8288,
+      "sha256": "5abff502dc020ab65f53145f3f3dcf69fc392ae7bbeecab100bd3101e409e297",
+      "excerpts": [
+        {
+          "start_line": 240,
+          "end_line": 253,
+          "sha256": "476b5f147f5402ea4aa5342fe769d07af0f030e4e216687290b764f1a4132368",
+          "text": "\tpublic void Read(out uint value)\r\n\t{\r\n\t\tvalue = BitConverter.ToUInt32(m_buffer, InternalSkip(4));\r\n\t}\r\n\r\n\tpublic void Read(out long value)\r\n\t{\r\n\t\tvalue = BitConverter.ToInt64(m_buffer, InternalSkip(8));\r\n\t}\r\n\r\n\tpublic void Read(out ulong value)\r\n\t{\r\n\t\tvalue = BitConverter.ToUInt64(m_buffer, InternalSkip(8));\r\n\t}\r\n"
+        }
+      ],
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NetBuffer.cs"
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "JinJiePage.cs",
+      "git_blob": "bb387f2e9c725bc81ebbdb9f8e06a38409b1fd11",
+      "bytes": 43273,
+      "sha256": "fb6224d509206c0c38619de2c929eb56cdb6bc41cbd442c4a5f524c4a2d18eae",
+      "excerpts": [
+        {
+          "start_line": 618,
+          "end_line": 653,
+          "sha256": "fc023eaa7e3d291d9109a0f8d4896362622994d9fdfaa58be6fa299184413e0a",
+          "text": "\tprivate void UprgideSpell(uint id, bool isOneKey = false)\r\n\t{\r\n\t\tmCurId = id;\r\n\t\tuint num = 0u;\r\n\t\tulong num2 = 0uL;\r\n\t\tulong money = 0uL;\r\n\t\tuint spellid = lastWuGongData.spellStudy.spellid;\r\n\t\tif (SpellState.Instance.allSpellLearnInfos.TryGetValue(spellid, out var value))\r\n\t\t{\r\n\t\t\tnum = value.spellLevel + value.extLevel;\r\n\t\t}\r\n\t\tSpellCost entry = DBMgr.Instance.tblSpellCost.GetEntry(spellid * 100 + num + 1);\r\n\t\tif (entry != null)\r\n\t\t{\r\n\t\t\tif ((Object)(object)m_NeedExp != (Object)null)\r\n\t\t\t{\r\n\t\t\t\tnum2 = entry.costExp;\r\n\t\t\t}\r\n\t\t\tif ((Object)(object)m_NeedMoney != (Object)null)\r\n\t\t\t{\r\n\t\t\t\tmoney = entry.costMoney;\r\n\t\t\t}\r\n\t\t}\r\n\t\tif (!isOneKey)\r\n\t\t{\r\n\t\t\tstring des = StringBuilderManager.Format(TextMgr.GetText4UI(Text4UI.SkillUpgrad_Text_1), GameTools.MoneyFormatAllString((long)money), num2);\r\n\t\t\tMessageManager.Instance.PopSngxMsgBox(des, TextMgr.GetText4UI(Text4UI.Common_Disagree), null, TextMgr.GetText4UI(Text4UI.Common_Agree), delegate\r\n\t\t\t{\r\n\t\t\t\tSpellLevelup();\r\n\t\t\t}, null, MessageBox.DontPromptType.DONT_PROMPT_NONE, null, leftCownDown: false);\r\n\t\t}\r\n\t\telse\r\n\t\t{\r\n\t\t\tSpellLeveluOneKey(id);\r\n\t\t}\r\n\t}\r\n"
+        },
+        {
+          "start_line": 679,
+          "end_line": 714,
+          "sha256": "a909f7d3d6459e08465b9296bde2d3bffccaa6dd69070416e5b2bb8283ca0be3",
+          "text": "\tprivate void StudySpell(uint id, bool isOneKey = false)\r\n\t{\r\n\t\tmCurId = id;\r\n\t\tuint num = 0u;\r\n\t\tulong num2 = 0uL;\r\n\t\tulong money = 0uL;\r\n\t\tuint spellid = lastWuGongData.spellStudy.spellid;\r\n\t\tif (SpellState.Instance.allSpellLearnInfos.TryGetValue(spellid, out var value))\r\n\t\t{\r\n\t\t\tnum = value.spellLevel + value.extLevel;\r\n\t\t}\r\n\t\tSpellCost entry = DBMgr.Instance.tblSpellCost.GetEntry(spellid * 100 + num + 1);\r\n\t\tif (entry != null)\r\n\t\t{\r\n\t\t\tif ((Object)(object)m_NeedExp != (Object)null)\r\n\t\t\t{\r\n\t\t\t\tnum2 = entry.costExp;\r\n\t\t\t}\r\n\t\t\tif ((Object)(object)m_NeedMoney != (Object)null)\r\n\t\t\t{\r\n\t\t\t\tmoney = entry.costMoney;\r\n\t\t\t}\r\n\t\t}\r\n\t\tif (!isOneKey)\r\n\t\t{\r\n\t\t\tstring des = StringBuilderManager.Format(TextMgr.GetText4UI(Text4UI.SkillUpgrad_Text_1), GameTools.MoneyFormatAllString((long)money), num2);\r\n\t\t\tMessageManager.Instance.PopSngxMsgBox(des, TextMgr.GetText4UI(Text4UI.Common_Disagree), null, TextMgr.GetText4UI(Text4UI.Common_Agree), delegate\r\n\t\t\t{\r\n\t\t\t\tStudy(id);\r\n\t\t\t}, null, MessageBox.DontPromptType.DONT_PROMPT_NONE, null, leftCownDown: false);\r\n\t\t}\r\n\t\telse\r\n\t\t{\r\n\t\t\tStudy(id, isOneKey: true);\r\n\t\t}\r\n\t}\r\n"
+        }
+      ],
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/JinJiePage.cs"
+    }
+  ],
+  "boundaries": [
+    "No same-version server opcode419/418 handler, debit unit, balance mutation, atomic save or final result was verified.",
+    "The resource commit and decompiled-client commit are independently pinned. Structural/schema agreement and matching NPC-carrier declared hash are not blanket version compatibility.",
+    "Utils0 implementation was not obtained. Raw DEFLATE EOF and exact row coverage were independently verified with Python standard-library zlib, without executing downloaded code.",
+    "NetBuffer uses BitConverter native-endian reads. Little-endian is the independently checked interpretation of this specific object, not a universal source portability claim.",
+    "No row for numeric39/42 does not map this client ID space to GS39/42 or imply free learning.",
+    "No production, capability, persisted learning or registry permission was modified."
+  ]
+}

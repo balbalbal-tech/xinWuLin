@@ -1,0 +1,397 @@
+{
+  "scope": "Static source-only addendum: client learning callbacks and cost consumers, not original server persistence or skill39/42 authority.",
+  "current_commit": "1debb16e95d6e54ec63ed37f163fe76d1df8c885",
+  "original_client_commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "original_gs_scope": "GS5988037 and its42 conditions remain in the linked existing topic; no same-version protocol/ID equivalence is inferred.",
+  "sources": [
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "JinJiePage.cs",
+      "git_blob": "bb387f2e9c725bc81ebbdb9f8e06a38409b1fd11",
+      "bytes": 43273,
+      "sha256": "fb6224d509206c0c38619de2c929eb56cdb6bc41cbd442c4a5f524c4a2d18eae",
+      "line_count": 1528,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/JinJiePage.cs",
+      "excerpts": [
+        {
+          "start": 283,
+          "end": 299,
+          "text": "\tpublic void SendGetAllSpellInfo()\r\n\t{\r\n\t\tNetPacket pck = NetPacket.New(421);\r\n\t\tGameSession.Instance.AsyncRPCInvoke(pck, delegate(NetBuffer package, bool eof)\r\n\t\t{\r\n\t\t\tSpellState.Instance.LoadAllSpellLearnInfos(package);\r\n\t\t});\r\n\t}\r\n\r\n\tprotected override void OnOpen()\r\n\t{\r\n\t\tbase.OnOpen();\r\n\t\tm_OneKeyUp.SetActive(false);\r\n\t\twudangdaojiaSkillIndex = 5;\r\n\t\tm_Tips.SetActive(false);\r\n\t\tInitForm();\r\n\t\tSendGetAllSpellInfo();\r\n",
+          "sha256": "d0d900205d76a002845e85c2303e5dd92c1f92a02efa0f75708903720f9df12a"
+        },
+        {
+          "start": 600,
+          "end": 616,
+          "text": "\tprivate void Study(uint studyId, bool isOneKey = false)\r\n\t{\r\n\t\tNetPacket netPacket = NetPacket.New(419);\r\n\t\tnetPacket.Write(studyId);\r\n\t\tGameSession.Instance.AsyncRPCInvokeAndCheck(netPacket, delegate\r\n\t\t{\r\n\t\t\tSpellState.Instance.LearnOneSpellLearnInfo(studyId);\r\n\t\t\tif (!isOneKey)\r\n\t\t\t{\r\n\t\t\t\tMPEventManager.Instance.AddNewEvent(MPETypes.SpellInfoRefresh);\r\n\t\t\t}\r\n\t\t\telse\r\n\t\t\t{\r\n\t\t\t\tMPEventManager.Instance.AddNewEvent(MPETypes.SpellInfoRefreshLean);\r\n\t\t\t}\r\n\t\t});\r\n\t}\r\n",
+          "sha256": "69483878dbd49db7b485e322e9d6084c90b01bb42195c46f355f5566fa1bf6a3"
+        },
+        {
+          "start": 618,
+          "end": 653,
+          "text": "\tprivate void UprgideSpell(uint id, bool isOneKey = false)\r\n\t{\r\n\t\tmCurId = id;\r\n\t\tuint num = 0u;\r\n\t\tulong num2 = 0uL;\r\n\t\tulong money = 0uL;\r\n\t\tuint spellid = lastWuGongData.spellStudy.spellid;\r\n\t\tif (SpellState.Instance.allSpellLearnInfos.TryGetValue(spellid, out var value))\r\n\t\t{\r\n\t\t\tnum = value.spellLevel + value.extLevel;\r\n\t\t}\r\n\t\tSpellCost entry = DBMgr.Instance.tblSpellCost.GetEntry(spellid * 100 + num + 1);\r\n\t\tif (entry != null)\r\n\t\t{\r\n\t\t\tif ((Object)(object)m_NeedExp != (Object)null)\r\n\t\t\t{\r\n\t\t\t\tnum2 = entry.costExp;\r\n\t\t\t}\r\n\t\t\tif ((Object)(object)m_NeedMoney != (Object)null)\r\n\t\t\t{\r\n\t\t\t\tmoney = entry.costMoney;\r\n\t\t\t}\r\n\t\t}\r\n\t\tif (!isOneKey)\r\n\t\t{\r\n\t\t\tstring des = StringBuilderManager.Format(TextMgr.GetText4UI(Text4UI.SkillUpgrad_Text_1), GameTools.MoneyFormatAllString((long)money), num2);\r\n\t\t\tMessageManager.Instance.PopSngxMsgBox(des, TextMgr.GetText4UI(Text4UI.Common_Disagree), null, TextMgr.GetText4UI(Text4UI.Common_Agree), delegate\r\n\t\t\t{\r\n\t\t\t\tSpellLevelup();\r\n\t\t\t}, null, MessageBox.DontPromptType.DONT_PROMPT_NONE, null, leftCownDown: false);\r\n\t\t}\r\n\t\telse\r\n\t\t{\r\n\t\t\tSpellLeveluOneKey(id);\r\n\t\t}\r\n\t}\r\n",
+          "sha256": "fc023eaa7e3d291d9109a0f8d4896362622994d9fdfaa58be6fa299184413e0a"
+        },
+        {
+          "start": 679,
+          "end": 735,
+          "text": "\tprivate void StudySpell(uint id, bool isOneKey = false)\r\n\t{\r\n\t\tmCurId = id;\r\n\t\tuint num = 0u;\r\n\t\tulong num2 = 0uL;\r\n\t\tulong money = 0uL;\r\n\t\tuint spellid = lastWuGongData.spellStudy.spellid;\r\n\t\tif (SpellState.Instance.allSpellLearnInfos.TryGetValue(spellid, out var value))\r\n\t\t{\r\n\t\t\tnum = value.spellLevel + value.extLevel;\r\n\t\t}\r\n\t\tSpellCost entry = DBMgr.Instance.tblSpellCost.GetEntry(spellid * 100 + num + 1);\r\n\t\tif (entry != null)\r\n\t\t{\r\n\t\t\tif ((Object)(object)m_NeedExp != (Object)null)\r\n\t\t\t{\r\n\t\t\t\tnum2 = entry.costExp;\r\n\t\t\t}\r\n\t\t\tif ((Object)(object)m_NeedMoney != (Object)null)\r\n\t\t\t{\r\n\t\t\t\tmoney = entry.costMoney;\r\n\t\t\t}\r\n\t\t}\r\n\t\tif (!isOneKey)\r\n\t\t{\r\n\t\t\tstring des = StringBuilderManager.Format(TextMgr.GetText4UI(Text4UI.SkillUpgrad_Text_1), GameTools.MoneyFormatAllString((long)money), num2);\r\n\t\t\tMessageManager.Instance.PopSngxMsgBox(des, TextMgr.GetText4UI(Text4UI.Common_Disagree), null, TextMgr.GetText4UI(Text4UI.Common_Agree), delegate\r\n\t\t\t{\r\n\t\t\t\tStudy(id);\r\n\t\t\t}, null, MessageBox.DontPromptType.DONT_PROMPT_NONE, null, leftCownDown: false);\r\n\t\t}\r\n\t\telse\r\n\t\t{\r\n\t\t\tStudy(id, isOneKey: true);\r\n\t\t}\r\n\t}\r\n\r\n\tprivate void SpellLevelup()\r\n\t{\r\n\t\tNetPacket netPacket = NetPacket.New(418);\r\n\t\tnetPacket.Write(mCurId);\r\n\t\tGameSession.Instance.AsyncRPCInvokeAndCheck(netPacket, delegate\r\n\t\t{\r\n\t\t\tSpellState.Instance.LevelupOneSpellLearnInfo(mCurId);\r\n\t\t\tMPEventManager.Instance.AddNewEvent(MPETypes.SpellInfoRefresh);\r\n\t\t});\r\n\t}\r\n\r\n\tprivate void SpellLeveluOneKey(uint id)\r\n\t{\r\n\t\tNetPacket netPacket = NetPacket.New(418);\r\n\t\tnetPacket.Write(id);\r\n\t\tGameSession.Instance.AsyncRPCInvokeAndCheck(netPacket, delegate\r\n\t\t{\r\n\t\t\tSpellState.Instance.LevelupOneSpellLearnInfo(id);\r\n\t\t\tMPEventManager.Instance.AddNewEvent(MPETypes.SpellInfoRefreshLean);\r\n\t\t});\r\n",
+          "sha256": "c751024551b0b7b8549088ebb26ab4717cc3d33c6d4c34d25a832ee0628ca4d6"
+        },
+        {
+          "start": 1289,
+          "end": 1388,
+          "text": "\t\tstatic bool SpellUpgrade(WuGongData wuGongData4)\r\n\t\t{\r\n\t\t\twuGongData4.IsCanUpgrade = false;\r\n\t\t\tif (SpellState.Instance.allSpellLearnInfos.TryGetValue(wuGongData4.spellStudy.spellid, out var value))\r\n\t\t\t{\r\n\t\t\t\tuint levelRequire = wuGongData4.spellStudy.levelRequire;\r\n\t\t\t\tif (Hero.Instance.Level >= levelRequire * value.spellLevel + wuGongData4.spellStudy.userLevel && value.spellLevel < wuGongData4.spellStudy.studyLevel)\r\n\t\t\t\t{\r\n\t\t\t\t\twuGongData4.IsCanUpgrade = true;\r\n\t\t\t\t}\r\n\t\t\t\telse if (wuGongData4.spellStudy.costType == 3)\r\n\t\t\t\t{\r\n\t\t\t\t\tGlobalValue globalValue = DataManager.GetGlobalValue(global_value_Id.SkillProficiencyLimit);\r\n\t\t\t\t\tif (value.proficiency >= globalValue.key && value.spellLevel < globalValue.value)\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\twuGongData4.IsCanUpgrade = true;\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t\treturn wuGongData4.IsCanUpgrade;\r\n\t\t}\r\n\t\tstatic bool StudySpell(WuGongData wuGongData4)\r\n\t\t{\r\n\t\t\tCostType costType = (CostType)wuGongData4.spellStudy.costType;\r\n\t\t\tList<uint> costSpells = wuGongData4.spellStudy.costSpell;\r\n\t\t\tList<uint> costSpellLevels = wuGongData4.spellStudy.costSpellLevel;\r\n\t\t\tswitch (costType)\r\n\t\t\t{\r\n\t\t\tcase CostType.None:\r\n\t\t\t\twuGongData4.IsCanStudy = isReady(0);\r\n\t\t\t\tbreak;\r\n\t\t\tcase CostType.And:\r\n\t\t\t{\r\n\t\t\t\twuGongData4.IsCanStudy = true;\r\n\t\t\t\tfor (int l = 0; l < costSpells.Count; l++)\r\n\t\t\t\t{\r\n\t\t\t\t\tif (!isReady(l))\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\twuGongData4.IsCanStudy = false;\r\n\t\t\t\t\t\tbreak;\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t\tbreak;\r\n\t\t\t}\r\n\t\t\tcase CostType.Or:\r\n\t\t\t{\r\n\t\t\t\twuGongData4.IsCanStudy = false;\r\n\t\t\t\tfor (int k = 0; k < costSpells.Count; k++)\r\n\t\t\t\t{\r\n\t\t\t\t\tif (isReady(k))\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\twuGongData4.IsCanStudy = true;\r\n\t\t\t\t\t\tbreak;\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t\tbreak;\r\n\t\t\t}\r\n\t\t\tcase CostType.All:\r\n\t\t\t\twuGongData4.IsCanStudy = true;\r\n\t\t\t\tif (Hero.Instance.Level < wuGongData4.spellStudy.userLevel)\r\n\t\t\t\t{\r\n\t\t\t\t\twuGongData4.IsCanStudy = false;\r\n\t\t\t\t}\r\n\t\t\t\telse\r\n\t\t\t\t{\r\n\t\t\t\t\tSortedList<ulong, SpellStudy> sortTable = DBMgr.Instance.tblSpellStudy.GetSortTable();\r\n\t\t\t\t\tint j = Utils.lower_bound(sortTable, (uint)Hero.Instance.Career * 100u);\r\n\t\t\t\t\tfor (int count = sortTable.Count; j < count; j++)\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\tSpellStudy spellStudy = sortTable.Values[j];\r\n\t\t\t\t\t\tif (spellStudy.genreId != (uint)Hero.Instance.Career)\r\n\t\t\t\t\t\t{\r\n\t\t\t\t\t\t\tbreak;\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t\tif (spellStudy != wuGongData4.spellStudy && spellStudy.fence < 90 && (!SpellState.Instance.allSpellLearnInfos.TryGetValue(spellStudy.spellid, out var value) || value.spellLevel < spellStudy.studyLevel))\r\n\t\t\t\t\t\t{\r\n\t\t\t\t\t\t\twuGongData4.IsCanStudy = false;\r\n\t\t\t\t\t\t\tbreak;\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t\tbreak;\r\n\t\t\t}\r\n\t\t\treturn wuGongData4.IsCanStudy;\r\n\t\t\tbool isReady(int pos)\r\n\t\t\t{\r\n\t\t\t\tif (Hero.Instance.Level < wuGongData4.spellStudy.userLevel)\r\n\t\t\t\t{\r\n\t\t\t\t\treturn false;\r\n\t\t\t\t}\r\n\t\t\t\tif (Utils.ListCount(costSpells) == 0 || costSpells[0] == 0)\r\n\t\t\t\t{\r\n\t\t\t\t\treturn true;\r\n\t\t\t\t}\r\n\t\t\t\tif (SpellState.Instance.allSpellLearnInfos.TryGetValue(costSpells[pos], out var value2) && value2.spellLevel >= costSpellLevels[pos])\r\n\t\t\t\t{\r\n\t\t\t\t\treturn true;\r\n\t\t\t\t}\r\n\t\t\t\treturn false;\r\n\t\t\t}\r\n",
+          "sha256": "3dc1731792af5a848fd4919233879d96f5288de5ad6625a391feed58de82b75d"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "GameSession.cs",
+      "git_blob": "25533ad17e459838ba20ece0c2b764f9ce6fb3c1",
+      "bytes": 56694,
+      "sha256": "80f177109b33d109d0f5612ae21b22cd71a6fc1098a1e940906fd51a10ae30b8",
+      "line_count": 2026,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs",
+      "excerpts": [
+        {
+          "start": 670,
+          "end": 723,
+          "text": "\tpublic IEnumerator RunRPCAndDropNetPacket(NetPacket rpcReqPck, Action<NetBuffer, bool> cb, float timeout = 5f)\r\n\t{\r\n\t\tint opcode = rpcReqPck.Opcode;\r\n\t\tWaitRPCPacketResp resp = RPCInvokeAndDropNetPacket(rpcReqPck, timeout);\r\n\t\tyield return resp;\r\n\t\tif (resp.info.err == 0)\r\n\t\t{\r\n\t\t\tcb?.Invoke(resp.pck, resp.info.eof);\r\n\t\t\tyield break;\r\n\t\t}\r\n\t\tDebug.LogWarningFormat(\"RPC Invoke opcode[{0}] failed, {1}.\", new object[2]\r\n\t\t{\r\n\t\t\topcode,\r\n\t\t\tresp.info.err\r\n\t\t});\r\n\t}\r\n\r\n\tpublic IEnumerator RunRPCAndDropNetPacketAndCheck(NetPacket rpcReqPck, Action<NetBuffer, bool> cb, float timeout = 5f)\r\n\t{\r\n\t\tint opcode = rpcReqPck.Opcode;\r\n\t\tWaitRPCPacketResp resp = RPCInvokeAndDropNetPacket(rpcReqPck, timeout);\r\n\t\tyield return resp;\r\n\t\tif (resp.info.err == 0)\r\n\t\t{\r\n\t\t\tresp.pck.Read(out int value);\r\n\t\t\tif (value == 0)\r\n\t\t\t{\r\n\t\t\t\tcb?.Invoke(resp.pck, resp.info.eof);\r\n\t\t\t}\r\n\t\t}\r\n\t\telse\r\n\t\t{\r\n\t\t\tDebug.LogWarningFormat(\"RPC Invoke opcode[{0}] failed, {1}.\", new object[2]\r\n\t\t\t{\r\n\t\t\t\topcode,\r\n\t\t\t\tresp.info.err\r\n\t\t\t});\r\n\t\t}\r\n\t}\r\n\r\n\tpublic void AsyncRPCInvoke(NetPacket pck, Action<NetBuffer, int, bool> cb = null, float timeout = 5f)\r\n\t{\r\n\t\tX0.StartCoroutine(RunRPCAndDropNetPacket(pck, cb, timeout));\r\n\t}\r\n\r\n\tpublic void AsyncRPCInvoke(NetPacket pck, Action<NetBuffer, bool> cb, float timeout = 5f)\r\n\t{\r\n\t\tX0.StartCoroutine(RunRPCAndDropNetPacket(pck, cb, timeout));\r\n\t}\r\n\r\n\tpublic void AsyncRPCInvokeAndCheck(NetPacket pck, Action<NetBuffer, bool> cb, float timeout = 5f)\r\n\t{\r\n\t\tX0.StartCoroutine(RunRPCAndDropNetPacketAndCheck(pck, cb, timeout));\r\n\t}\r\n",
+          "sha256": "720c1452d24aefdf17690ee073234532d667c2074a654fca9cf7adbc39bc8062"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "SpellState.cs",
+      "git_blob": "b001c568ca526c4edd63f8081a09316660c0fc59",
+      "bytes": 6124,
+      "sha256": "e182ed06231afa520a56705690288f907203772fc77b753bb75bcc6ef9262394",
+      "line_count": 203,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellState.cs",
+      "excerpts": [
+        {
+          "start": 22,
+          "end": 62,
+          "text": "\tpublic void LoadAllSpellLearnInfos(NetBuffer pck)\r\n\t{\r\n\t\tm_allSpellLearnInfos.Clear();\r\n\t\tpck.Read(out ushort value);\r\n\t\tfor (ushort num = 0; num < value; num++)\r\n\t\t{\r\n\t\t\tpck.Read(out uint value2);\r\n\t\t\tpck.Read(out uint value3);\r\n\t\t\tpck.Read(out uint value4);\r\n\t\t\tpck.Read(out uint value5);\r\n\t\t\tSpellPrototype spellPrototype = SpellMgr.Instance.GetSpellPrototype(value2);\r\n\t\t\tSpellStudy entry = DBMgr.Instance.tblSpellStudy.GetEntry(value2);\r\n\t\t\tm_allSpellLearnInfos.Add(value2, new SpellLearnInfo\r\n\t\t\t{\r\n\t\t\t\tpSpellProto = spellPrototype,\r\n\t\t\t\tspellLevel = value3,\r\n\t\t\t\tproficiency = value4,\r\n\t\t\t\textLevel = value5,\r\n\t\t\t\tpSpellStudy = entry\r\n\t\t\t});\r\n\t\t}\r\n\t}\r\n\r\n\tpublic void LearnOneSpellLearnInfo(uint spellID)\r\n\t{\r\n\t\tSpellPrototype spellPrototype = SpellMgr.Instance.GetSpellPrototype(spellID);\r\n\t\tSpellStudy entry = DBMgr.Instance.tblSpellStudy.GetEntry(spellID);\r\n\t\tm_allSpellLearnInfos.Add(spellID, new SpellLearnInfo\r\n\t\t{\r\n\t\t\tpSpellProto = spellPrototype,\r\n\t\t\tspellLevel = 1u,\r\n\t\t\tpSpellStudy = entry\r\n\t\t});\r\n\t}\r\n\r\n\tpublic void LevelupOneSpellLearnInfo(uint spellID)\r\n\t{\r\n\t\tif (m_allSpellLearnInfos.TryGetValue(spellID, out var value))\r\n\t\t{\r\n\t\t\tvalue.spellLevel++;\r\n\t\t}\r\n",
+          "sha256": "7ca4125abf867921fdab59737b11fb9fbd2c203165635e44c8cda46aba1188f7"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "SpellCost.cs",
+      "git_blob": "4bf077066652de0fd361dd7090e82b890822a60b",
+      "bytes": 1038,
+      "sha256": "5561327b32bb21dbb87d6e526ba2f348d2df0464206790b65a948588153baa67",
+      "line_count": 45,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellCost.cs",
+      "excerpts": [
+        {
+          "start": 1,
+          "end": 35,
+          "text": "public class SpellCost : BinaryHelper.ISerializable\r\n{\r\n\tpublic uint Id;\r\n\r\n\tpublic uint spellId;\r\n\r\n\tpublic uint spellLv;\r\n\r\n\tpublic ulong costMoney;\r\n\r\n\tpublic ulong costExp;\r\n\r\n\tpublic static TableDriverType GetTableDriverType()\r\n\t{\r\n\t\treturn TableDriverType.Hash;\r\n\t}\r\n\r\n\tpublic static string GetTableName()\r\n\t{\r\n\t\treturn \"auto_spell_cost\";\r\n\t}\r\n\r\n\tpublic ulong GetTableKeyValue()\r\n\t{\r\n\t\treturn Id;\r\n\t}\r\n\r\n\tpublic virtual void LoadFromBuffer(NetBuffer buffer)\r\n\t{\r\n\t\tBinaryHelper.ReadFromBuffer(out Id, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out spellId, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out spellLv, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out costMoney, buffer);\r\n\t\tBinaryHelper.ReadFromBuffer(out costExp, buffer);\r\n\t}\r\n",
+          "sha256": "8caee75d6143e1021b84c074943c793f7f98f7d9383b5c8113963522add083e4"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "RPCSession.cs",
+      "git_blob": "9a4b0d585f14da82eba005b08fa9d2210e740fd2",
+      "bytes": 2644,
+      "sha256": "fe95fcbc6c1d713f5ca184b24ff5a01453266cdb3456b03f5d2bdc3a2bbe0ed3",
+      "line_count": 110,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/RPCSession.cs",
+      "excerpts": [
+        {
+          "start": 21,
+          "end": 31,
+          "text": "\tpublic override void OnDisconnected(KConnection.CloseConnectionBy closeBy)\r\n\t{\r\n\t\tbase.OnDisconnected(closeBy);\r\n\t\tInterruptAllRPCRequests();\r\n\t}\r\n\r\n\tpublic override void Reset()\r\n\t{\r\n\t\tbase.Reset();\r\n\t\tm_allRPCReqs.Clear();\r\n\t}\r\n",
+          "sha256": "18fd597fcfd8c4f0d621ac162e0a5d27855f3292caf7d81cd143d3c35a38b8fe"
+        },
+        {
+          "start": 33,
+          "end": 43,
+          "text": "\tpublic WaitRPCPacketResp RPCInvokeAndDropNetPacket(NetPacket pck, float timeout = 5f)\r\n\t{\r\n\t\tulong num = ++m_rpcSN;\r\n\t\tm_rpcMetaInfo.Clear();\r\n\t\tm_rpcMetaInfo.Write(num);\r\n\t\tSendAndDropNetPacket(pck, m_rpcMetaInfo);\r\n\t\tWaitRPCPacketResp waitRPCPacketResp = new WaitRPCPacketResp(timeout);\r\n\t\tm_allRPCReqs.Add(num, waitRPCPacketResp);\r\n\t\treturn waitRPCPacketResp;\r\n\t}\r\n\r\n",
+          "sha256": "8372f2143b0c9274653037e8efc4ee6c6ff07d7372c5b8a96a2d2ea135ef9f92"
+        },
+        {
+          "start": 65,
+          "end": 84,
+          "text": "\t{\r\n\t\tif (m_allRPCReqs.TryGetValue(info.sn, out var value))\r\n\t\t{\r\n\t\t\tvalue.pck = pck;\r\n\t\t\tvalue.info = info;\r\n\t\t\tm_allRPCReqs.Remove(info.sn);\r\n\t\t}\r\n\t}\r\n\r\n\tpublic void InterruptAllRPCRequests()\r\n\t{\r\n\t\tforeach (KeyValuePair<ulong, WaitRPCPacketResp> allRPCReq in m_allRPCReqs)\r\n\t\t{\r\n\t\t\tallRPCReq.Value.info.err = 2;\r\n\t\t}\r\n\t\tm_allRPCReqs.Clear();\r\n\t}\r\n\r\n\tpublic void Tick()\r\n\t{\r\n",
+          "sha256": "511efc72e8397751d709b2f38921ceb899cacd06890c7feb69b42ee4a383e195"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "WaitRPCPacketResp.cs",
+      "git_blob": "b660e88b4e04dc0f2c0d57f302e2d59a44128b3d",
+      "bytes": 529,
+      "sha256": "54ce67f25bc84f6751c22f44aabb1f0d3aff121b18f60b9f061ef5910daf37e7",
+      "line_count": 32,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/WaitRPCPacketResp.cs",
+      "excerpts": [
+        {
+          "start": 1,
+          "end": 32,
+          "text": "using UnityEngine;\r\n\r\npublic class WaitRPCPacketResp : CustomYieldInstruction\r\n{\r\n\tpublic NetBuffer pck;\r\n\r\n\tpublic RPCRespMetaInfo info;\r\n\r\n\tprivate readonly float m_timeout;\r\n\r\n\tpublic override bool keepWaiting\r\n\t{\r\n\t\tget\r\n\t\t{\r\n\t\t\tif (pck != null || info.err != 0)\r\n\t\t\t{\r\n\t\t\t\treturn false;\r\n\t\t\t}\r\n\t\t\tif (m_timeout < Time.realtimeSinceStartup)\r\n\t\t\t{\r\n\t\t\t\tinfo.err = 1;\r\n\t\t\t\treturn false;\r\n\t\t\t}\r\n\t\t\treturn true;\r\n\t\t}\r\n\t}\r\n\r\n\tpublic WaitRPCPacketResp(float timeout)\r\n\t{\r\n\t\tm_timeout = Time.realtimeSinceStartup + timeout;\r\n\t}\r\n}\r\n",
+          "sha256": "54ce67f25bc84f6751c22f44aabb1f0d3aff121b18f60b9f061ef5910daf37e7"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "SpellLearnInfo.cs",
+      "git_blob": "c21676dcb823763a5fe8c1b5eef967e7208b3d41",
+      "bytes": 190,
+      "sha256": "f1e47e6aa949f9c987a83433bec93a5726943d2eccf9e09bb40045af24ec6f10",
+      "line_count": 12,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellLearnInfo.cs",
+      "excerpts": [
+        {
+          "start": 1,
+          "end": 12,
+          "text": "public class SpellLearnInfo\r\n{\r\n\tpublic SpellPrototype pSpellProto;\r\n\r\n\tpublic uint spellLevel;\r\n\r\n\tpublic uint proficiency;\r\n\r\n\tpublic uint extLevel;\r\n\r\n\tpublic SpellStudy pSpellStudy;\r\n}\r\n",
+          "sha256": "f1e47e6aa949f9c987a83433bec93a5726943d2eccf9e09bb40045af24ec6f10"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1debb16e95d6e54ec63ed37f163fe76d1df8c885",
+      "path": "server-business/Online/BusinessStore.MobilePracticeWenshuLearning.cs",
+      "git_blob": "708cde49169172d34ba4aa0665c98454fd8a9786",
+      "bytes": 6342,
+      "sha256": "93d838bde0dd91edf0cccca38f690143144e2a86bff0894240a83fe217e9cae7",
+      "line_count": 71,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1debb16e95d6e54ec63ed37f163fe76d1df8c885/server-business/Online/BusinessStore.MobilePracticeWenshuLearning.cs",
+      "excerpts": [
+        {
+          "start": 10,
+          "end": 37,
+          "text": "    private static void ValidateWenshuLearning(OnlineState s,uint id,StoredMobileMetric metric,StoredMobilePracticeSkill current,int lessonDepth)\n    {\n        if(current.WenshuLearning is not {} r)\n        {\n            if(current.SelectionSeed is not null)throw new InvalidDataException(\"mobile_practice_selector_unlearned\");\n            return;\n        }\n        if(current.SelectionSeed is null)throw new InvalidDataException(\"mobile_practice_selector_missing\");\n        var prefix=r.Prefix;\n        if(r.Policy!=WenshuPolicy||r.CharacterId!=id||r.CharacterGeneration!=metric.CharacterGeneration||r.ActualLevel!=2||r.SkillId!=39||r.SkillLevel!=1||\n            !ValidOperation(r.OperationId)||r.SourceSha256!=WenshuSourceSha256||r.ProfileSha256!=WenshuProfileSha256||\n            r.LearnedMs>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()-2000||prefix is null||prefix.WenshuLearning is not null||\n            r.PrefixSha256!=PracticeHash(prefix)||prefix.Casts is null||prefix.Casts.Any(c=>c is null||c.RootSkill==39||c.Status==\"pending\")||\n            current.Casts.Count<prefix.Casts.Count||(current.Supplies?.Count??0)<(prefix.Supplies?.Count??0))\n            throw new InvalidDataException(\"mobile_practice_wenshu_receipt\");\n        RequireSupplyContact(r.Contact);\n        // Each prefix removes its own lesson; cross-lesson nesting is bounded to two.\n        ValidateSkill(s,id,metric,prefix,lessonDepth+1);\n        RequireOtherLessonPrefix(current,prefix,r.LearnedMs,r.OperationId);\n        if(r.OperationId==prefix.SecondLearning?.OperationId||prefix.SecondLearning is {} previousLesson&&(r.LearnedMs<previousLesson.LearnedMs||PracticeHash(current.SecondLearning)!=PracticeHash(previousLesson))||r.OperationId==prefix.Learning.OperationId||prefix.Casts.Any(c=>c.OperationId==r.OperationId)||prefix.Supplies?.Any(x=>x.OperationId==r.OperationId)==true||\n            r.LearnedMs<prefix.Learning.LearnedMs||prefix.Casts.Any(c=>r.LearnedMs<c.CooldownUntilMs||c.Impacts.Any(i=>r.LearnedMs<i.ResolvedMs)||c.MissileLedger?.Events.Any(e=>r.LearnedMs<e.AcceptedMs)==true)||\n            prefix.Supplies?.Any(x=>r.LearnedMs<x.AcceptedMs)==true||\n            current.Policy!=prefix.Policy||PracticeHash(current.Learning)!=PracticeHash(prefix.Learning)||\n            PracticeHash(current.Casts.Take(prefix.Casts.Count).ToArray())!=PracticeHash(prefix.Casts.ToArray())||\n            PracticeHash((current.Supplies??[]).Take(prefix.Supplies?.Count??0).ToArray())!=PracticeHash((prefix.Supplies??[]).ToArray())||\n            current.Casts.Skip(prefix.Casts.Count).Any(c=>c.AcceptedMs<r.LearnedMs)||\n            (current.Supplies??[]).Skip(prefix.Supplies?.Count??0).Any(x=>x.AcceptedMs<r.LearnedMs))\n            throw new InvalidDataException(\"mobile_practice_wenshu_prefix\");\n",
+          "sha256": "51b0a0fd8ce8222043ce001d670c37bdae4e09eb2337ec193f983610ce333c05"
+        },
+        {
+          "start": 42,
+          "end": 70,
+          "text": "    // Host must hold the actual accepted CombatWenshu/contact lease through wholecommit.\n    // This only stages a private proposal; it never publishes or sends a success itself.\n    internal MobilePracticeWenshuLearningReceipt StageMobilePracticeWenshuLearn(OnlineState next,uint id,int generation,\n        string operationId,long now,MobilePracticeSupplyContact contact,uint selectionSeed)\n    {\n        var metric=RequireMobilePracticeProposal(next,id,generation,now);\n        if(MobilePlayerDeathPolicy.IsDead(metric))throw new InvalidOperationException(\"mobile_practice_dead\");\n        var skill=metric.PracticeSkill??throw new InvalidOperationException(\"mobile_practice_not_learned\");\n        MobilePracticeSkillPolicy.Validate(next);MobilePracticeSkillPolicy.RequireSupplyContact(contact);\n        if(skill.WenshuLearning is {} previous)\n        {\n            if(previous.OperationId!=operationId||previous.Contact!=contact)throw new InvalidOperationException(\"mobile_practice_wenshu_already_learned\");\n            return previous;\n        }\n        if(!MobilePracticeSkillPolicy.ValidOperation(operationId)||operationId==skill.Learning.OperationId||operationId==skill.WenshuLearning?.OperationId||operationId==skill.SecondLearning?.OperationId||\n            skill.Casts.Any(c=>c.OperationId==operationId)||skill.Supplies?.Any(x=>x.OperationId==operationId)==true)\n            throw new InvalidDataException(\"mobile_practice_wenshu_operation\");\n        if(skill.Casts.LastOrDefault()?.Status==\"pending\")throw new InvalidOperationException(\"mobile_practice_pending\");\n        if(skill.SecondLearning is {} previousLesson&&now<previousLesson.LearnedMs||now<skill.Learning.LearnedMs||skill.Casts.Any(c=>now<c.CooldownUntilMs||c.Impacts.Any(i=>now<i.ResolvedMs)||c.MissileLedger?.Events.Any(e=>now<e.AcceptedMs)==true)||\n            skill.Supplies?.Any(x=>now<x.AcceptedMs)==true)throw new InvalidOperationException(\"mobile_practice_cooldown_or_clock\");\n        MobilePracticeSkillPolicy.RequireNewLesson(skill,now,operationId);\n        var prefix=JsonSerializer.Deserialize<StoredMobilePracticeSkill>(JsonSerializer.SerializeToUtf8Bytes(skill,BusinessStore.Json),BusinessStore.Json)\n            ??throw new InvalidDataException(\"mobile_practice_wenshu_prefix_copy\");\n        var receipt=new MobilePracticeWenshuLearningReceipt(MobilePracticeSkillPolicy.WenshuPolicy,id,generation,2,39,1,\n            operationId,now,contact,selectionSeed,MobilePracticeSkillPolicy.WenshuSourceSha256,MobilePracticeSkillPolicy.WenshuProfileSha256,\n            prefix,MobilePracticeSkillPolicy.PracticeHash(prefix));\n        PutMobilePractice(next,id,metric,skill with{WenshuLearning=receipt,SelectionSeed=selectionSeed});\n        return receipt;\n    }\n",
+          "sha256": "2097721bd60e37f8eb709f3c47c29d3e211e052af9c4a6b34d705ad1cf98e962"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1debb16e95d6e54ec63ed37f163fe76d1df8c885",
+      "path": "server-business/Online/BusinessStore.MobilePracticeSkill.cs",
+      "git_blob": "73fe8ad0c92d3a491f083346e5599dc648f731ac",
+      "bytes": 29285,
+      "sha256": "7c1861989f26ca940792e3bbfc3ebae57f8a689ac28cb6af5fba944579fc5047",
+      "line_count": 330,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1debb16e95d6e54ec63ed37f163fe76d1df8c885/server-business/Online/BusinessStore.MobilePracticeSkill.cs",
+      "excerpts": [
+        {
+          "start": 73,
+          "end": 107,
+          "text": "    internal static void RequireOwner(OnlineState s,uint id,int generation)\n    {\n        if(!s.MobileMetricRecords.TryGetValue(id,out var m)||m.GrowthPolicy!=MobileMetricGrowthPolicy.Id||\n            !s.AdventurePlayers.TryGetValue(id,out var p)||p.CharacterGeneration!=generation||\n            !s.Gameplay.Actors.TryGetValue(id,out var a)||a.Generation!=generation||a.Level!=2||a.Potential!=3||\n            !MobileMetricGrowthPolicy.Eligible(s,id)||p.OrdinaryGrowth?.Receipts is not{Count:1}||\n            p.OrdinaryGrowth.Receipts[0].Cost!=10||p.OrdinaryGrowth.Receipts[0].TargetLevel!=2)\n            throw new InvalidDataException(\"mobile_practice_actual_level2_growth_required\");\n    }\n    internal static void Validate(OnlineState s)\n    {\n        foreach(var (id,m) in s.MobileMetricRecords)\n        {\n            if(m?.PracticeSkill is not {} v)continue;\n            ValidateSkill(s,id,m,v);\n        }\n    }\n    private static void ValidateSkill(OnlineState s,uint id,StoredMobileMetric m,StoredMobilePracticeSkill v,int lessonDepth=0)\n    {\n            if(lessonDepth>5)throw new InvalidDataException(\"mobile_practice_lesson_depth\");\n            RequireOwner(s,id,checked((int)m.CharacterGeneration));\n            var l=v.Learning;var profile=ProfileFor(s);\n            if(v.Policy!=profile.Policy||l is null||!ValidOperation(l.OperationId)||l.LearnedMs<s.AdventurePlayers[id].CreatedUtc.ToUnixTimeMilliseconds()||\n                l.LearnedMs<s.AdventurePlayers[id].OrdinaryGrowth!.Receipts[0].AcceptedUnixMs||l.LearnedMs>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()-2000||\n                l.CharacterGeneration!=m.CharacterGeneration||l.ActualLevel!=2||l.SkillId!=35||l.SkillLevel!=1||\n                l.SourceSha256!=SourceSha256||l.ProfileSha256!=ProfileHashFor(s)||l.ByteSeed>0xffffff||v.Casts is null||v.Casts.Count>(v.Supplies is null&&v.FuhuLearning is null&&v.WenshuLearning is null&&v.WeituoLearning is null&&v.DaxumiLearning is null?10:32)||\n                v.Supplies is {Count:<1 or >31})\n                throw new InvalidDataException(\"mobile_practice_learning_receipt\");\n            MobileEquipmentCombatPolicy.RequireSkillDomain(s,v);\n            var equipmentRng=v.EquipmentCombatRng is {} initial?MobileEquipmentCombatPolicy.Initial(initial):null;\n            ValidateSecondLearning(s,id,m,v,lessonDepth);\n            ValidateFuhuLearning(s,id,m,v,lessonDepth);\n            ValidateWenshuLearning(s,id,m,v,lessonDepth);\n            ValidateWeituoLearning(s,id,m,v,lessonDepth);\n            ValidateDaxumiLearning(s,id,m,v,lessonDepth);\n",
+          "sha256": "5e1995c0f5eb756aa4b50f2048b28e2c131f8ac78e2753c4bec2a5f0eaf53867"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1debb16e95d6e54ec63ed37f163fe76d1df8c885",
+      "path": "server-business/Online/BusinessServer.MobileCombatPractice.cs",
+      "git_blob": "5cf3e08bf7aa2a03d14257cfb8cd7c93ea8395c1",
+      "bytes": 24779,
+      "sha256": "b56a5078059e89a2966b57908ff6bd296634667b0cacf7229fdfc9c8833e9c34",
+      "line_count": 262,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1debb16e95d6e54ec63ed37f163fe76d1df8c885/server-business/Online/BusinessServer.MobileCombatPractice.cs",
+      "excerpts": [
+        {
+          "start": 96,
+          "end": 128,
+          "text": "    private T CommitMobilePractice<T>(Peer peer,Func<OnlineState,T> stage,Action? validateTarget=null,bool requireIdle=true,bool allowDeadRevive=false,bool publishMedicineInventory=false)\n    {\n        if(!allowDeadRevive&&MobilePracticeAdmission(peer,requireIdle) is {} code)throw new InvalidOperationException(code);\n        if(allowDeadRevive&&(!MobileCombatReviveEnabled||!peer.CombatReviveAccepted||!MobilePlayerIsDead(peer)||\n            peer.MobileWorld is not {Ready:true,SpeedReady:true,PlayerConnection:{} deadLease}||\n            !ReferenceEquals(ValidateMobilePlayerSender(deadLease),peer)))throw new InvalidOperationException(\"mobile_revive_owner_required\");\n        if(!AllBusinessSaved)throw new InvalidOperationException(\"mobile_practice_save_pending\");\n        var lease=peer.MobileWorld!.PlayerConnection!;\n        if(_mobileGrowthLease is not null)throw new InvalidOperationException(\"mobile_practice_reentry\");\n        uint id=lease.Character;\n        var player=_store.State.AdventurePlayers[id];var actor=_store.State.Gameplay.Actors[id];\n        var before=_store.State.MobileMetricRecords[id];\n        var proposal=JsonSerializer.Deserialize<OnlineState>(JsonSerializer.SerializeToUtf8Bytes(_store.State,BusinessStore.Json),BusinessStore.Json)!;\n        T result=stage(proposal);BusinessStore.Validate(proposal);\n        if(proposal.MobileMetricRecords[id].Revision==before.Revision)return result;\n        validateTarget?.Invoke();\n        _mobileGrowthLease=lease;_mobilePracticeTargetValidator=validateTarget;\n        try\n        {\n            CommitMobileManualGrowth(proposal,()=>\n            {\n                // Same held identities, all allocations completed before the write.\n                player.Hp=proposal.AdventurePlayers[id].Hp;\n                player.MaxHp=proposal.AdventurePlayers[id].MaxHp;\n                if(publishMedicineInventory)player.Inventory=proposal.AdventurePlayers[id].Inventory;\n                player.Revision=proposal.AdventurePlayers[id].Revision;\n                actor.Revision=proposal.Gameplay.Actors[id].Revision;\n                _store.State.MobileMetricRecords[id]=proposal.MobileMetricRecords[id];\n            });\n        }\n        catch {if(_store.WholeTransitionUnpublished)EnterMobileGlobalRecovery();throw;}\n        finally {_mobileGrowthLease=null;_mobilePracticeTargetValidator=null;}\n        return result;\n",
+          "sha256": "c52df4137c550189f057593782abec7bcb318a41e71327c504596d4ace9c3ec7"
+        },
+        {
+          "start": 138,
+          "end": 165,
+          "text": "    private OrdinaryCombatState MobilePracticeView(Peer peer,string requestId=\"\",string code=\"\")\n    {\n        if(peer.Character is not uint id||!_store.State.AdventurePlayers.TryGetValue(id,out var p))\n            return new(){RequestId=requestId,Code=\"mobile_practice_owner_required\"};\n        var actor=_store.State.Gameplay.Actors[id];var metric=_store.State.MobileMetricRecords[id];var skill=metric.PracticeSkill;\n        string session=MobilePracticeSession(peer);\n        bool contact=_mobilePracticeLessons.TryGetValue(peer.Id,out var menu)&&menu.Session==session&&\n            _time.GetElapsedTime(menu.Started,_time.GetTimestamp()).TotalSeconds is >=0 and <60;\n        if(contact)try{contact=SameMobileStarter261(menu!.Proof,ResolveMobileStarter261(peer));}catch(InvalidOperationException){contact=false;}\n        int offered=contact?menu!.SkillId:35;\n        var learned=skill is null?Array.Empty<CombatLearnedSkill>():new[]{35}.Concat(peer.CombatSecondAccepted&&skill.SecondLearning is not null?new[]{36}:Array.Empty<int>()).Concat(peer.CombatFuhuAccepted&&skill.FuhuLearning is not null?new[]{46}:Array.Empty<int>()).Concat(peer.CombatWenshuAccepted&&skill.WenshuLearning is not null?new[]{39}:Array.Empty<int>()).Concat(peer.CombatWeituoAccepted&&skill.WeituoLearning is not null?new[]{38}:Array.Empty<int>()).Concat(peer.CombatDaxumiAccepted&&skill.DaxumiLearning is not null?new[]{41}:Array.Empty<int>()).Select(x=>new CombatLearnedSkill(x,1,1)).ToArray();\n        return new(){RequestId=requestId,CharacterId=id,Generation=p.CharacterGeneration,ActorRevision=actor.Revision,\n            PlayerRevision=contact?menu!.PlayerRevision:p.Revision,Enabled=MobileCombatPracticeEnabled&&peer.CombatPracticeAccepted,\n            Saved=AllBusinessSaved,EquipmentInspection=MobileEquipmentCombatEnabled&&peer.EquipmentCombatAccepted&&code.Length==0&&AllBusinessSaved?MobileEquipmentCombatPolicy.InspectKnown(_store.State,id,Now):null,BasicAttack=peer.CombatBasicAttackAccepted?MobileBasicView(peer):null,DaxumiAvailableUntilUnixMs=peer.CombatDaxumiAccepted?MobileDaxumiDeadline(peer):null,OfferedSkillId=contact&&offered!=35?offered:null,\n            CanLearn=contact&&(!MobileEquipmentCombatEnabled||offered==35)&&MobilePracticeAdmission(peer,true) is null&&(offered==35?skill is null:(offered==36?peer.CombatSecondAccepted&&skill is {SecondLearning:null}:offered==46?peer.CombatFuhuAccepted&&skill is {FuhuLearning:null}:offered==41?peer.CombatDaxumiAccepted&&skill is {WeituoLearning:not null,DaxumiLearning:null}:offered==38?peer.CombatWeituoAccepted&&skill is {WeituoLearning:null}:offered==39&&peer.CombatWenshuAccepted&&skill is {WenshuLearning:null})&&skill is not null&&(skill.Casts.LastOrDefault() is not {} lastLearn||lastLearn.Status!=\"pending\"&&Now>=lastLearn.CooldownUntilMs)),\n            CanSupply=skill is not null&&contact&&skill.Gas<10&&skill.Casts.Count<32&&(skill.Supplies?.Count??0)<31&&\n                skill.Casts.LastOrDefault() is {Status:not \"pending\"} supplyLast&&Now>=supplyLast.CooldownUntilMs&&MobilePracticeAdmission(peer,true) is null,\n            Code=code,PolicyId=MobilePracticeSkillPolicy.ProfileFor(_store.State).Policy,CombatNamespace=\"new-mobile-practice/gs35-v1\",\n            Provenance=MobileEquipmentCombatEnabled?MobileEquipmentCombatPolicy.Provenance:peer.CombatFuhuAccepted?\"NEW level2 practice lessons; GS46 L1 root formula and three dispatch byte draws; actual MP8; selected-target 633ms schedule; no Type2 subskill or original missile collision claim.\":\"NEW explicit level2 practice lesson; pinned GS35/177/178 formula reconstruction; independent Gas10; no task273 or original level12 acquisition claim.\",\n            ContactKey=\"yesou\",LearningToken=contact?menu!.Token:\"\",ContactExpiresUnixMs=contact?menu!.Expires:0,\n            MovementSession=session,PositionRevision=actor.Revision,Learned=learned,\n            TargetCreationGeneration=MobilePracticeVisibleTargetGeneration(peer),\n            Targets=MobileConfiguredPoolEnabled?_mobileConfiguredSpawns.Where(d=>d.Role==MobileConfiguredSpawnRole.CombatMonster).Select(d=>(Uid:d.RuntimeUid,Generation:MobilePracticeVisibleTargetGeneration(peer,d.RuntimeUid))).Where(v=>v.Generation.HasValue).Select(v=>new OrdinaryCombatTargetState(v.Uid,v.Generation!.Value)).ToArray():peer.CombatDensityAccepted?MobileOrdinaryDefinitions.ForMap(8,true,true,true,true,peer.CombatFieldAccepted).Where(d=>MobileOrdinaryDefinitions.IsCombatPracticeTarget(8,d.SpawnId,true,peer.CombatFieldAccepted)).Select(d=>(Uid:d.SpawnId,Generation:MobilePracticeVisibleTargetGeneration(peer,d.SpawnId))).Where(v=>v.Generation.HasValue).Select(v=>new OrdinaryCombatTargetState(v.Uid,v.Generation!.Value)).ToArray():null,\n            Combat=skill is null?null:new ActiveSkillState{CharacterId=id,Generation=p.CharacterGeneration,Revision=metric.Revision,\n                PlayerRevision=p.Revision,Enabled=true,Saved=AllBusinessSaved,CompatibilityPolicy=MobilePracticeSkillPolicy.ProfileFor(_store.State).Policy,\n                Gas=skill.Gas,MaxGas=10,SkillId=35,SkillLevel=1,LearnedSkills=learned,NextCastSequence=skill.Casts.Count+1,\n                CooldownUntilMs=skill.Casts.LastOrDefault()?.CooldownUntilMs??0,ServerTimeMs=Now,\n                PendingCastId=skill.Casts.LastOrDefault() is {Status:\"pending\"} last?last.OperationId:\"\"}};\n",
+          "sha256": "c7ab2ed28fda487f194427ba6ce62cf092dd611d23cd12f9d2a1148874fa1c78"
+        },
+        {
+          "start": 210,
+          "end": 260,
+          "text": "            else if(packet.Opcode==OrdinaryCombatOp.Learn)\n            {\n                var request=Read<OrdinaryCombatLearnRequest>(packet);var view=MobilePracticeView(peer);\n                if(!view.CanLearn||(request.LessonSkillId??35)!=(_mobilePracticeLessons.GetValueOrDefault(peer.Id)?.SkillId??35)||request.Generation!=view.Generation||\n                    request.MovementSession!=view.MovementSession||request.PositionRevision!=view.ActorRevision||\n                    request.ExpectedActorRevision!=view.ActorRevision||request.ExpectedPlayerRevision!=view.PlayerRevision||request.LearningToken!=view.LearningToken)\n                    throw new InvalidOperationException(\"mobile_practice_learning_receipt_stale\");\n                string operation=Guid.NewGuid().ToString(\"N\");\n                uint seed=BitConverter.ToUInt32(RandomNumberGenerator.GetBytes(4)),bytes=BitConverter.ToUInt32(RandomNumberGenerator.GetBytes(4))&0xffffff;\n                var validateLesson=CaptureMobilePracticeLessonValidator(peer);\n                if(_mobilePracticeLessons[peer.Id].SkillId==36)\n                {\n                    if(!peer.CombatSecondAccepted)throw new InvalidOperationException(\"mobile_combat_second_disabled\");\n                    var contact=new MobilePracticeSupplyContact(MobilePracticeSession(peer),24849,PracticeCreation(_mobilePracticeLessons[peer.Id].Proof.Creation));\n                    CommitMobilePractice(peer,next=>_store.StageMobilePracticeSecondLearn(next,view.CharacterId,view.Generation,operation,Now,contact),validateLesson);\n                }\n                else if(_mobilePracticeLessons[peer.Id].SkillId==46)\n                {\n                    if(!peer.CombatFuhuAccepted)throw new InvalidOperationException(\"mobile_combat_fuhu_disabled\");\n                    var contact=new MobilePracticeSupplyContact(MobilePracticeSession(peer),24849,PracticeCreation(_mobilePracticeLessons[peer.Id].Proof.Creation));\n                    CommitMobilePractice(peer,next=>_store.StageMobilePracticeFuhuLearn(next,view.CharacterId,view.Generation,operation,Now,contact),validateLesson);\n                }\n                else if(_mobilePracticeLessons[peer.Id].SkillId==38)\n                {\n                    if(!peer.CombatWeituoAccepted)throw new InvalidOperationException(\"mobile_combat_weituo_disabled\");\n                    var contact=new MobilePracticeSupplyContact(MobilePracticeSession(peer),24849,PracticeCreation(_mobilePracticeLessons[peer.Id].Proof.Creation));\n                    CommitMobilePractice(peer,next=>_store.StageMobilePracticeWeituoLearn(next,view.CharacterId,view.Generation,operation,Now,contact,seed),validateLesson);\n                }\n                else if(_mobilePracticeLessons[peer.Id].SkillId==41)\n                {\n                    if(!peer.CombatDaxumiAccepted)throw new InvalidOperationException(\"mobile_combat_daxumi_disabled\");\n                    var contact=new MobilePracticeSupplyContact(MobilePracticeSession(peer),24849,PracticeCreation(_mobilePracticeLessons[peer.Id].Proof.Creation));\n                    CommitMobilePractice(peer,next=>_store.StageMobilePracticeDaxumiLearn(next,view.CharacterId,view.Generation,operation,Now,contact,seed),validateLesson);\n                }\n                else if(_mobilePracticeLessons[peer.Id].SkillId==39)\n                {\n                    if(!peer.CombatWenshuAccepted)throw new InvalidOperationException(\"mobile_combat_wenshu_disabled\");\n                    var contact=new MobilePracticeSupplyContact(MobilePracticeSession(peer),24849,PracticeCreation(_mobilePracticeLessons[peer.Id].Proof.Creation));\n                    // Fresh independent NEW selection generator seed, not the existing damage or byte RNG.\n                    CommitMobilePractice(peer,next=>_store.StageMobilePracticeWenshuLearn(next,view.CharacterId,view.Generation,operation,Now,contact,seed),validateLesson);\n                }\n                else CommitMobilePractice(peer,next=>_store.StageMobilePracticeLearn(next,view.CharacterId,view.Generation,operation,Now,seed,bytes),validateLesson);\n                _mobilePracticeLessons.Remove(peer.Id);accepted=true;\n            }\n            else throw new InvalidOperationException(\"mobile_practice_opcode\");\n        }\n        catch(Exception error) when(error is InvalidOperationException or InvalidDataException or OverflowException)\n        {code=error.Message;if(_store.WholeTransitionUnpublished)EnterMobileGlobalRecovery();}\n        if(peer.IsClosing)return;\n        Send(peer,OrdinaryCombatOp.Reply,new OrdinaryCombatReply{RequestId=requestId,RequestOpcode=packet.Opcode,Accepted=accepted,\n            Saved=AllBusinessSaved,Code=code??\"\",State=MobilePracticeView(peer,code:code??\"\")});\n",
+          "sha256": "5db5faa1649f9171bee6035bb1ebdad53a8fc9c9b6251eae877c24db095834c1"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1debb16e95d6e54ec63ed37f163fe76d1df8c885",
+      "path": "docs/qa/mobile-practice-registry-20261112.md",
+      "git_blob": "09e85d204edb330ee1edd4e6c55a0f4691058615",
+      "bytes": 3593,
+      "sha256": "e6fc5da887c368cfb9097262cebeb4ec4ce1d3db86b035f1ba128ba1c9c08871",
+      "line_count": 24,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1debb16e95d6e54ec63ed37f163fe76d1df8c885/docs/qa/mobile-practice-registry-20261112.md",
+      "excerpts": [
+        {
+          "start": 1,
+          "end": 9,
+          "text": "# Mobile practice registry backing QA — 2026-11-12\n\nScope: the real registry backing layer, not authenticated Peer/Host authority or learned-skill availability. This adds only a test project, its unchanged tested Program and documentation. No production authority or availability wiring is changed.\n\n## Accepted result\n\n- One controlled runtime window completed two serial stages: identity verification, then the real fixture. Both exited 0; the fixture reported **55 assertions with 55 unique exact expected labels**. No retry was used.\n- Covered: actual backing/link-byte readback, registration/publication, foreign token/link rejection, unbind/retire, address reuse with new lifetimes, stale handle/token rejection, and malformed generation/session/character/position/facing/resource/link inputs. Each rejected preparation is followed by a valid preparation to check that its pool slot remains usable.\n- The fixture explicitly confirms a boundary: repeated positive caller generation/session values can be accepted on a new handle. These values and the opaque token are not authenticated here.\n",
+          "sha256": "04432b7cf70ff7423d0efa0317ac71604f4de2573ed3a608afc3458deedf7cc9"
+        },
+        {
+          "start": 20,
+          "end": 24,
+          "text": "## Limits\n\nThis does not test the Host controller, PlayerConnection authentication, RequireOwner/Wenshu learning receipt, durable Store publication, player-visible UI, TCP, movement/heartbeat, skill dispatch or Lua execution. Reading embedded map/catalog data is covered and is not Lua execution. No learning or casting permission for skill 42 is added.\n\nThe exact 55-label final acceptance gate was external; the repository Program checks individual assertions and duplicate labels, then reports its count. Retained evidence SHA-256: assertion log `a8e04e844e088f995aae11a97b1f53a6e0a306aa30ee955c60ae0254f456a518`; fixture-process identity `f7bbfae87d0ff60a2b12855c2f2770df7a33e27fcb77fcda3ee1c89676e6c4d0`; final result `e9751ac15153031d29e53cee2a8e888881b164be969698b394b877b8433015d6`.\n",
+          "sha256": "f42763ba105958b41ae0a1d847d66c64b88abdbff106330cc5089bb279d58d03"
+        }
+      ]
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "1debb16e95d6e54ec63ed37f163fe76d1df8c885",
+      "path": "docs/feature-gaps/wuying42-real-learning-projection-20261111/README.md",
+      "git_blob": "bc07979f18514ba7b51955deda26c38d335b7dec",
+      "bytes": 11624,
+      "sha256": "5c971029b84a4f1966f833a73b1b4d6864f235687b033415796c8a18ee7cd0b6",
+      "line_count": 73,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/1debb16e95d6e54ec63ed37f163fe76d1df8c885/docs/feature-gaps/wuying42-real-learning-projection-20261111/README.md",
+      "excerpts": [
+        {
+          "start": 1,
+          "end": 3,
+          "text": "# 无影脚42：真实学习记录与版本化可用性投影\n\n**静态调查与设计，尚无新代码或协议实现。** 固定当前 `xinWuLin@96b9530b3bf570ac36ca8633861d7a095a0eaad1`，server-business树 `9a949d5d597983305585f713a191555c29e87b7e`。本专题不重复既有187、快捷槽或三击接线报告；新增的是可供下一实现使用的真实学习/保存接口，以及不能混用的角色技能身份。18份生产源码逐Git blob与SHA256核验，原教师条件沿用既有冻结原字节证据，见 [evidence.json](evidence.json)。未执行Lua、SDK、Host或玩家流程。\n",
+          "sha256": "b9b60109d0bf4bfdd0e091402192b9f73abf72fabcadc873d2bde15d2b8458a0"
+        },
+        {
+          "start": 13,
+          "end": 27,
+          "text": "[MobilePracticeHost39–51行](https://github.com/balbalbal-tech/xinWuLin/blob/96b9530b3bf570ac36ca8633861d7a095a0eaad1/server-business/Online/BusinessServer.MobileCombatPractice.cs#L39-L51)要求已协商能力、当前玩家owner、生命/移动合法和实际等级2。其Store [RequireOwner73–80行](https://github.com/balbalbal-tech/xinWuLin/blob/96b9530b3bf570ac36ca8633861d7a095a0eaad1/server-business/Online/BusinessStore.MobilePracticeSkill.cs#L73-L80)再核角色代次、Potential3、真实升2收据、Cost10和成长policy。\n\n可直接复用的真实调用链：\n\n1. `HandleMobilePracticeLesson` 的Learn分支核当前可学习状态、lesson ID、generation、movement session、actor/player revision和当前NPC token。[210–249行](https://github.com/balbalbal-tech/xinWuLin/blob/96b9530b3bf570ac36ca8633861d7a095a0eaad1/server-business/Online/BusinessServer.MobileCombatPractice.cs#L210-L249)。\n2. `CaptureMobilePracticeContactValidator` 捕获当前PlayerConnection、世界/registry、NPC创建身份、位置和60秒接触；在保存持有阶段再次核查，不能用一个远程可复制的“教师ID”代替真实接触。\n3. `CommitMobilePractice` 克隆当前OnlineState，调用stage并验证私有提案；再通过 `CommitMobileManualGrowth` 和 `CommitMobileGrowth` 写完整状态、发布、完成publication。[Host96–128行](https://github.com/balbalbal-tech/xinWuLin/blob/96b9530b3bf570ac36ca8633861d7a095a0eaad1/server-business/Online/BusinessServer.MobileCombatPractice.cs#L96-L128)、[实际owner发布围栏39–81行](https://github.com/balbalbal-tech/xinWuLin/blob/96b9530b3bf570ac36ca8633861d7a095a0eaad1/server-business/Online/BusinessServer.MobileManualGrowth.cs#L39-L81)。写入后结果不确定时进入恢复，不能称未发生而重学。\n4. `StageMobilePracticeLearn` 授予NEW练习35/L1；`StageMobilePracticeWenshuLearn` 在已有练习owner中授予NEW练习39/L1，保存角色/代次、操作ID、接触、源和profile身份、之前的学习/施放前缀及其hash。[39 writer42–69行](https://github.com/balbalbal-tech/xinWuLin/blob/96b9530b3bf570ac36ca8633861d7a095a0eaad1/server-business/Online/BusinessStore.MobilePracticeWenshuLearning.cs#L42-L69)。\n5. `PutMobilePractice` 同时推进player、actor和metric revision，把学习记录放进 `MobileMetricRecords[id].PracticeSkill`。`MobileMetricStorePolicy.Validate` 调真实学习收据验证；不是只把“已学”显示在UI。\n\n当前[OwnsRoot白名单](https://github.com/balbalbal-tech/xinWuLin/blob/96b9530b3bf570ac36ca8633861d7a095a0eaad1/server-business/Online/BusinessStore.MobilePracticeSecondLearning.cs#L28-L35)覆盖35/36/46/39/38/41，**没有42**。Store StageMobilePracticeRoot在扣费前核OwnsRoot。现有39 writer强制SkillLevel1，未提供39升到6的通用升级接口。\n\n### 两个其他接口不能冒充42的授予器\n\n- 普通非Mobile学习分支只提供35与第二课36，生成自己的真实lesson/ActiveSkills记录；42会被lesson ID门拒绝。[OrdinaryCombat82–91、103–106行](https://github.com/balbalbal-tech/xinWuLin/blob/96b9530b3bf570ac36ca8633861d7a095a0eaad1/server-business/Online/BusinessServer.OrdinaryCombat.cs#L82-L106)。\n",
+          "sha256": "fe13d61b0ae7005f0d612d90f1d286309578ada70ad82c65e95e9dd4442f2ed2"
+        },
+        {
+          "start": 35,
+          "end": 45,
+          "text": "\n当前真实MobilePractice成长域恰好相反：[GrowthPolicy31–68行](https://github.com/balbalbal-tech/xinWuLin/blob/96b9530b3bf570ac36ca8633861d7a095a0eaad1/server-business/Online/BusinessStore.MobileGrowthPolicy.cs#L31-L68)要求学后等级2、Potential3、经验0、现金0、Sect0/Route0。39/L1练习收据不等于39/L6原技能前置，也不证明原HaveLearnedSkill/GetSkillLevel账本。\n\n普通少林成长流程确有 `Sect=1` 的持久写入，但其profile仍要求Route0。搜到的 `Sect=1; Route=4; Level=12` 直接赋值来自[PrepareIsolatedQaCore145–167行](https://github.com/balbalbal-tech/xinWuLin/blob/96b9530b3bf570ac36ca8633861d7a095a0eaad1/server-business/Online/ActiveSkills/ActiveSkillService.Persistence.cs#L145-L167)，只接收特定新建QA账号，并预授34/35。不能拿它当真实玩家转职或授技入口。\n\n因此还缺：兼容48级/Route4的真实成长owner、39升级账本及有效等级来源、42学习writer及原执行回调，以及对应经验/现金借记与学习结果的保存语义。原yeslearn的ModifyExp→Pay→LearnSkill顺序，不证明整个操作原子或失败退款；本专题不硬补这些未知。\n\n## 3. 最小可实施版本：真实收据驱动的只读可用性\n\n推荐先实现 **NEW-real-owner-skill-availability-v1**，明确选择真实MobilePractice owner，而不是给现42目录补一个永远返回true的解锁helper。它的第一增量应能从实际新角色、实际已学39收据与重连恢复结果产出状态，**不授予42、不收费、不改原条件、不新增施放授权**。\n\n",
+          "sha256": "2000f4e24847cf91e25390414d598d8fb30b364be7a93dff7f2f119c67f1f5bf"
+        }
+      ]
+    }
+  ],
+  "prior_index": {
+    "repository": "balbalbal-tech/xinWuLin",
+    "ref": "1debb16e95d6e54ec63ed37f163fe76d1df8c885",
+    "path": "docs/FEATURE-GAPS.md",
+    "bytes": 717803,
+    "git_blob_sha1": "be45b7d845ba25fa374f968583661711191145ce",
+    "sha256": "6f8ed7df361beaac219b8643601ffb0698d1f04eeb8d7480e692c0f040aaab05",
+    "scope": "Identity verified in the retained default-map25 source investigation; latest fixed-ref fetch returns the identical blob.",
+    "excerpts": [
+      {
+        "start": 603,
+        "end": 609,
+        "text": "### FG-COST-001：同名Cost表不能直接当每次施法消耗\n\n原 [SpellCost](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellCost.cs) 是auto_spell_cost，字段为Id、spellId、spellLv、costMoney和costExp；它没有MP字段。仅凭名字不能把costMoney当法力，也不能在没有调用者证据时确定该表由学习、升级或施法哪一步消费。\n\n另一原 [SpellLevelInfo](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellLevelInfo.cs) 的spell_level_info才有HP/MP固定值和百分比、PK专用MP字段、Buff/效果位/层数、物品ID/类型/数量及Battle/ShaQi/JuQi/TiLi点数。该序列化类不证明各成本相加顺序、百分比基数、取整、PK条件或实际表值。\n\n关闭条件须把具体技能/等级原行与实际费用调用者绑定，分别确定学习费和施法费、单位与事务时点；不能把所有字段合成单一MP整数或从缺字段推出免费。\n"
+      },
+      {
+        "start": 700,
+        "end": 710,
+        "text": "### FG-LEARN-001：原已学技能不是单一等级字典\n\n原 [SpellState.LoadAllSpellLearnInfos](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellState.cs) 先清缓存，再读ushort数量，每条读取四个uint：技能ID、spellLevel、proficiency、extLevel，并关联原型和SpellStudy。[SpellLearnInfo](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellLearnInfo.cs) 分开保存这些值；不能将extLevel直接加到基础等级或把熟练度当经验消耗而不查原调用者。\n\n原SpellState还将30个技能装备槽与已学字典分开；LoadAllSpellEquipInfos按非零技能ID才读取该槽等级。学会、装入快捷槽和施法执行是不同状态，不能因技能图标进槽就授予技能，也不能把槽位等级反写成权威已学等级。\n\n### FG-LEARN-002：原学习条件字段不能由目录可查替代\n\n原 [SpellStudy](https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellStudy.cs) 的auto_spell_study含genreId/fence、studyLevel/maxLevel、studyStatus/userLevel/levelRequire、costType及costSpell/costSpellLevel列表。这里只核对字段，不把名称直接解释为确定的前置公式、消耗顺序或当前实际表值。\n\n当前 [StoredCombatTestPlayer](../server-business/Online/CombatTest/CombatTestModels.cs) 使用Dictionary<int,int> Learned；[CombatTestService](../server-business/Online/CombatTest/CombatTestService.cs) 的NEW learn-all-skills动作在字典为空时把当前目录每项授予1级，且属于RequiresNpc动作。这是明确测试授予路径，不是原逐技能资格/熟练度/额外等级恢复。关闭差距须先取证学习/升级实际调用与原行值，再决定存档结构、前置和同步，不能直接调用客户端LearnOneSpellLearnInfo来完成服务端授权。\n"
+      }
+    ]
+  },
+  "claim_boundaries": [
+    {
+      "claim": "Original client success callback",
+      "sources": [
+        "JinJiePage.cs:600-616,716-735",
+        "GameSession.cs:687-723",
+        "RPCSession.cs:33-43,65-84"
+      ],
+      "does_not_prove": "Server persistence order, atomic debit, idempotency, rollback, or full response payload."
+    },
+    {
+      "claim": "421 full learned-book read",
+      "sources": [
+        "JinJiePage.cs:283-299",
+        "GameSession.cs:670-685,715-718",
+        "SpellState.cs:22-42"
+      ],
+      "does_not_prove": "419/418 int-zero framing applies to421, or current NEW uses the original packet contract."
+    },
+    {
+      "claim": "Learning/upgrade cost UI consumers located",
+      "sources": [
+        "JinJiePage.cs:618-653,679-714",
+        "SpellCost.cs:1-35"
+      ],
+      "does_not_prove": "Concrete cost table rows, server deductions, original39/42 amounts, or exclusive consumer list."
+    },
+    {
+      "claim": "UI prerequisite and upgrade calculations differ from the cost effective-level key",
+      "sources": [
+        "JinJiePage.cs:1289-1388"
+      ],
+      "does_not_prove": "Server authorization or equivalence to original GS42 teacher checks."
+    },
+    {
+      "claim": "Current39 staged receipt, Host admission and capability-filtered display",
+      "sources": [
+        "server-business/Online/BusinessStore.MobilePracticeWenshuLearning.cs",
+        "server-business/Online/BusinessStore.MobilePracticeSkill.cs",
+        "server-business/Online/BusinessServer.MobileCombatPractice.cs"
+      ],
+      "does_not_prove": "New runtime acceptance,39/L6 upgrade,42 authorization or full Host/Peer integration."
+    },
+    {
+      "claim": "Registry55 lifecycle QA is not learned receipt or Peer authority",
+      "sources": [
+        "docs/qa/mobile-practice-registry-20261112.md"
+      ],
+      "does_not_prove": "Host authentication, durable learning, player UI or additional skill permission."
+    }
+  ],
+  "unchanged_current_production_vs_published_projection": [
+    {
+      "path": "server-business/Online/BusinessStore.MobilePracticeWenshuLearning.cs",
+      "previous_commit": "96b9530b3bf570ac36ca8633861d7a095a0eaad1",
+      "current_commit": "1debb16e95d6e54ec63ed37f163fe76d1df8c885",
+      "git_blob": "708cde49169172d34ba4aa0665c98454fd8a9786",
+      "sha256": "93d838bde0dd91edf0cccca38f690143144e2a86bff0894240a83fe217e9cae7",
+      "bytes": 6342,
+      "bytes_unchanged": true
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobilePracticeSkill.cs",
+      "previous_commit": "96b9530b3bf570ac36ca8633861d7a095a0eaad1",
+      "current_commit": "1debb16e95d6e54ec63ed37f163fe76d1df8c885",
+      "git_blob": "73fe8ad0c92d3a491f083346e5599dc648f731ac",
+      "sha256": "7c1861989f26ca940792e3bbfc3ebae57f8a689ac28cb6af5fba944579fc5047",
+      "bytes": 29285,
+      "bytes_unchanged": true
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileCombatPractice.cs",
+      "previous_commit": "96b9530b3bf570ac36ca8633861d7a095a0eaad1",
+      "current_commit": "1debb16e95d6e54ec63ed37f163fe76d1df8c885",
+      "git_blob": "5cf3e08bf7aa2a03d14257cfb8cd7c93ea8395c1",
+      "sha256": "b56a5078059e89a2966b57908ff6bd296634667b0cacf7229fdfc9c8833e9c34",
+      "bytes": 24779,
+      "bytes_unchanged": true
+    }
+  ]
+}
