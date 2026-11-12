@@ -4187,3 +4187,11 @@ JournalRead后续fixed01通过92项真实View+state原生组件检查；normal01
 - **HUD后续边界**：6cea450c已发布的逐槽文字、method16与完整Client编译证据保持有效；后续GameUi a4有限native仍未通过。当前仅3显示断言、1诊断，0点击、0完成场景；hover owner命中但viewport指针及提示显示未闭合，不能写成3场/16断言完成或由此认定生产缺陷。该未发布诊断不替换原QA。a5局部SubViewport后继虽执行了3场/16CHECK/3mouse，engine退出0，但额外屏幕变换WARNING导致严格验收失败，整体仍未通过/未发布，不用于把rootWindow失败翻绿。
 
 以上不覆盖旧Map168/170/25各自PNG、CPU、有限Loader分层，不扩展43 helpers为全地图可玩。原11046L1的ProgressStage/UiSpecial行仍未证；Main/Auth/Store正向链仍未测，1267桥仍关闭。装备关闭文案仍未发布；有限补测在首960×540 Ordinary场景因关闭按钮25.873291px小于28px失败，仅1CHECK、0点击/0完成场景，其余复合布局子项不能推定通过。空CI statuses不代表CI通过。
+
+
+### 已发布后续：遗漏帧 CPU 与 HUD 公开输入（核至 3b0db0e2）
+
+- 父链为 `76899b6d → 603e3171 → 3b0db0e2`，两次分别新增14、61个 tests/QA 文件，均无生产变更；以下补记不改写此前失败及历史截点。
+- [遗漏帧 CPU 正式 QA](qa/motion-frame-omission-cpu-20261112.md)随 `603e3171d95f457d62532aa18b441642ba91e5b9` 发布：真实 State/Shared 的4标签通过，含1个精确 RejectedTransition 枚举拒绝、0预期异常，编译/CPU均0。固定 revision20、受控帧顺序，不调用 ObservePosition，不证明真实 Host 新Move、旅行交错或 Main/Ensure/ActorView。early-return 生产候选仍撤回；其编译成功不证明恢复语义安全。首轮缺全局导入的编译失败/未run保留，后继仅补两处global using。
+- [HUD 公开输入正式 QA](qa/mobile-combat-hud-public-input-20261112/README.md)随 `3b0db0e241599e2ebbb8e8e93cfefef857444a00` 发布：旧HUD donor上实际3场/16业务CHECK/3鼠标对，11个选定字段输入事件及5诊断，9模块/20资源，完整双日志及最终验收通过。仅headless根Window1440×900的公开人工Input.ParseInputEvent，不是OS输入、完整生产根配置、Main/Auth/Store或新NEW Fuhu等待UI；a4根窗口失败、a5局部完成但警告致整体失败及其它前序失败均保留。
+- 两包恢复配方均未执行。装备滚动/关闭候选仍未发布为修复，键盘焦点验收失败未转绿；HUD缩放与地图loader/sorter退休组合仍待验证。既有Map168/25恢复、PNG、CPU、有限Loader及原11046L1未知边界保持，不累加为全地图/主链通过。空CI状态或零Actions运行不表示CI通过。

@@ -274,5 +274,58 @@
   "Fuhu_successor_included": true,
   "hud_a5": "Unpublished a5: engine0 and local3cases/16CHECK/3mouse executed, guard/outer1 on extra screen-transform WARNING; overall failed; rootWindow failure not superseded",
   "equipment_close": "Unpublished candidate; first960x540Ordinary failed Close25.873291px<28;1CHECK/0mouse/0completed; other layout predicates not established"
+},
+  "published_followup_3b0db0e2": {
+  "verified_ref": "3b0db0e241599e2ebbb8e8e93cfefef857444a00",
+  "parent_chain": [
+    "76899b6dc0999c5fb7477111fcf9450b3cb430c3",
+    "603e3171d95f457d62532aa18b441642ba91e5b9",
+    "3b0db0e241599e2ebbb8e8e93cfefef857444a00"
+  ],
+  "production_changes": 0,
+  "published": [
+    {
+      "commit": "603e3171d95f457d62532aa18b441642ba91e5b9",
+      "qa": "docs/qa/motion-frame-omission-cpu-20261112.md",
+      "added_tests_qa": 14,
+      "checks": 4,
+      "exact_enum_rejections": 1,
+      "expected_exceptions": 0,
+      "compile_exit": 0,
+      "cpu_exit": 0,
+      "fixed_revision": 20,
+      "observe_position_executed": false,
+      "early_return_production_patch": "withdrawn/not included",
+      "scope": "real State/Shared supplied sequencing; no actual Host new Move/travel/Main/Ensure/ActorView",
+      "original_compile_failure_preserved": true,
+      "portable_recipe_executed": false
+    },
+    {
+      "commit": "3b0db0e241599e2ebbb8e8e93cfefef857444a00",
+      "qa": "docs/qa/mobile-combat-hud-public-input-20261112/README.md",
+      "added_tests_qa": 61,
+      "cases": 3,
+      "business_checks": 16,
+      "mouse_pairs": 3,
+      "selected_field_route_events": 11,
+      "diagnostics": 5,
+      "loaded_modules": 9,
+      "resources": 20,
+      "scope": "old HUD donor; headless root Window1440x900 public artificial input; not OS/full production root/new Fuhu UI/Main/Auth/Store",
+      "complete_dual_logs_and_terminal_acceptance": "passed",
+      "historical_failures_preserved": true,
+      "portable_recipe_executed": false
+    }
+  ],
+  "unpublished_boundaries": [
+    "equipment scroll/close candidate keyboard-focus acceptance failed; not published repair",
+    "HUD resize and loader/sorter retirement interaction not yet verified"
+  ],
+  "unchanged_boundaries": [
+    "Map168/25 restoration/PNG/CPU/Loader layered evidence",
+    "original11046L1 row unknown",
+    "Main/Auth/Store positive chain not proved"
+  ],
+  "ci": "empty statuses or zero Actions runs are not CI success"
 }
 }
