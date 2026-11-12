@@ -1,0 +1,74 @@
+{
+  "status": "REAL_DISPATCHER_RECEIPT_SEAM_ONLY",
+  "cases": 8,
+  "assertions": 44,
+  "per_case_assertions": [
+    6,
+    6,
+    6,
+    6,
+    5,
+    5,
+    5,
+    5
+  ],
+  "runtime_acceptance": {
+    "status": "REAL_DISPATCHER_RECEIPT_SEAM_ONLY",
+    "builds": {
+      "candidate": {
+        "cases": [
+          "known_replay_unknown_real_queue",
+          "hidden_commit_real_queue",
+          "budget64_defers_commit",
+          "owner_replaced_after_first_packet",
+          "current_malformed_rejected",
+          "replacement_inside_throwing_callback",
+          "eof_blocks_queued_commit",
+          "frontend_notice_preempts_drain"
+        ],
+        "assertions": 44,
+        "log_sha256": "bb824408dae4f29f9c5656576705b80a2ff7e93da86d6af48639e405412379c0"
+      }
+    },
+    "real_owned_stream_reader": true,
+    "real_dispatcher": true,
+    "frontend_adapter": true,
+    "presentation_and_scheduling_doubles": true,
+    "new_owner_consumption_proven": false,
+    "full_main": false,
+    "network": false,
+    "native_run": false
+  },
+  "artifact": {
+    "pe_sha256": "8ab051180d790e98248966820000fc876816a255134d604ac5fab5cddf319335",
+    "mvid": "8b8a6ca6-894d-4a00-b893-02f30e350cad",
+    "pdb_sha256": "b32848c54904f6f5ebf2e8bdd3219e50135d38caf88d0662154841387f355c7c",
+    "reference_sha256": "87163416b742c33f0082a826ddd44bc90932c5dd30b8ac1e5c8ea8c35a1d3698",
+    "pdb_documents": 13,
+    "embedded_sources": 13,
+    "reference_throw_null_methods": 297
+  },
+  "compile_chain": {
+    "outer": "78dd9e83c6457042f1c7b56f27e871309ea67857db7b8221bc967d2c5ebddc85",
+    "result": "ea570ff4df68158fd7d50c6ea4f404aca8b4fb742300218b5f542894e4d1210d",
+    "report": "9c92227eb28f4279e22b85c13dba51bf377ac37e6cc0176e2f04e378d037c640"
+  },
+  "runtime_chain": {
+    "outer": "b6e715fe99a3a9714e300be961b9507a258942fdcdde82c23b4d976545b8066e",
+    "result": "34be4f461cc701562a584947d8ae6e629a47d87432dea5ab2133739f7386ba6a",
+    "acceptance": "3e3a9c0d5edaba6801a7e3f15e01ab79f4ee7ab042361b8fd5517727c97305a7",
+    "log": "bb824408dae4f29f9c5656576705b80a2ff7e93da86d6af48639e405412379c0"
+  },
+  "cleanup": {
+    "two_final_scans_empty": true,
+    "errors": [],
+    "lock_released": true,
+    "lock_closed": true
+  },
+  "allocation": {
+    "retained_execution_bytes": 138477568,
+    "new_runtime_bytes": 28672,
+    "cumulative_execution_bytes": 138506240,
+    "runtime_preparation_separate_bytes": 94208
+  }
+}

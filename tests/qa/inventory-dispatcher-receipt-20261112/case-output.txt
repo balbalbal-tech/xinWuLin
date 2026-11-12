@@ -1,0 +1,9 @@
+CASE known_replay_unknown_real_queue PASS
+CASE hidden_commit_real_queue PASS
+CASE budget64_defers_commit PASS
+CASE owner_replaced_after_first_packet PASS
+CASE current_malformed_rejected PASS
+CASE replacement_inside_throwing_callback PASS
+CASE eof_blocks_queued_commit PASS
+CASE frontend_notice_preempts_drain PASS
+PASS real dispatcher receipt seam: 8 cases, 44 assertions; owned stream and frontend/presentation/scheduling doubles; no full Main or network proof.
