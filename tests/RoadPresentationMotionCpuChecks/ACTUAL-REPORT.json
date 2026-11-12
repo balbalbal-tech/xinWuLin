@@ -1,0 +1,112 @@
+{
+  "scope": "REAL_SHARED_ROAD_PRESENTATION_STATE_ONLY",
+  "checks": [
+    "road168_real_local_route_precondition",
+    "road168_duplicate_target_preserves_remaining_trace",
+    "road168_failed_target_preserves_remaining_trace",
+    "road168_reset_clears_pending_queue",
+    "road168_zero_delta_preserves_remaining_trace",
+    "road168_four_invalid_deltas_preserve_remaining_trace",
+    "road168_large_delta_matches_point1_clamp",
+    "road170_real_local_route_precondition",
+    "road170_duplicate_target_preserves_remaining_trace",
+    "road170_failed_target_preserves_remaining_trace",
+    "road170_reset_clears_pending_queue",
+    "road170_zero_delta_preserves_remaining_trace",
+    "road170_four_invalid_deltas_preserve_remaining_trace",
+    "road170_large_delta_matches_point1_clamp"
+  ],
+  "errors": [
+    {
+      "id": 168,
+      "operation": "Retarget",
+      "error": "NEW168_presentation_target_no_source_path"
+    },
+    {
+      "id": 168,
+      "operation": "Advance",
+      "input": "-1",
+      "error": "ArgumentOutOfRangeException",
+      "parameter": "deltaSeconds"
+    },
+    {
+      "id": 168,
+      "operation": "Advance",
+      "input": "NaN",
+      "error": "ArgumentOutOfRangeException",
+      "parameter": "deltaSeconds"
+    },
+    {
+      "id": 168,
+      "operation": "Advance",
+      "input": "\u002BInfinity",
+      "error": "ArgumentOutOfRangeException",
+      "parameter": "deltaSeconds"
+    },
+    {
+      "id": 168,
+      "operation": "Advance",
+      "input": "-Infinity",
+      "error": "ArgumentOutOfRangeException",
+      "parameter": "deltaSeconds"
+    },
+    {
+      "id": 170,
+      "operation": "Retarget",
+      "error": "NEW170_presentation_target_no_source_path"
+    },
+    {
+      "id": 170,
+      "operation": "Advance",
+      "input": "-1",
+      "error": "ArgumentOutOfRangeException",
+      "parameter": "deltaSeconds"
+    },
+    {
+      "id": 170,
+      "operation": "Advance",
+      "input": "NaN",
+      "error": "ArgumentOutOfRangeException",
+      "parameter": "deltaSeconds"
+    },
+    {
+      "id": 170,
+      "operation": "Advance",
+      "input": "\u002BInfinity",
+      "error": "ArgumentOutOfRangeException",
+      "parameter": "deltaSeconds"
+    },
+    {
+      "id": 170,
+      "operation": "Advance",
+      "input": "-Infinity",
+      "error": "ArgumentOutOfRangeException",
+      "parameter": "deltaSeconds"
+    }
+  ],
+  "observations": [
+    {
+      "id": 168,
+      "entryX": 17.777938801303524,
+      "entryZ": 8.04623803528476,
+      "targetX": 18.777938801303524,
+      "targetZ": 8.04623803528476,
+      "routePoints": 2
+    },
+    {
+      "id": 170,
+      "entryX": 30.81443920597059,
+      "entryZ": 15.549697909108614,
+      "targetX": 31.81443920597059,
+      "targetZ": 15.549697909108614,
+      "routePoints": 2
+    }
+  ],
+  "sharedLoadedMvid": "470b77f7-518f-459a-91f9-be0130b6b7f4",
+  "directImplementation": true,
+  "authority": false,
+  "complexCornerCoverage": false,
+  "godot": false,
+  "loader": false,
+  "mainEntry": false
+}

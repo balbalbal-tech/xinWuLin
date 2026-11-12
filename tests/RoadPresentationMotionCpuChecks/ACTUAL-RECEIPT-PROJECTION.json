@@ -1,0 +1,93 @@
+{
+  "projection": true,
+  "omissions": "machine command/environment/grant omitted; not original raw tool receipt",
+  "original_result": {
+    "bytes": 10909,
+    "sha256": "9ef3eb552288e2ab3478c49037b619fd8ae22b911b3f2bfe1936e3a0053c0319"
+  },
+  "original_receipt": {
+    "bytes": 1422,
+    "sha256": "0d45c1909691f5c1241a64512b1f13b00e6fac1baa504da895aec5afc0de822d"
+  },
+  "calls": [
+    {
+      "tool": "exec_command",
+      "arguments": {
+        "yield_time_ms": 1000,
+        "max_output_tokens": 2500
+      },
+      "command_omitted": true,
+      "result": {
+        "chunk_id": "004ffb",
+        "wall_time_seconds": 1.001582779,
+        "session_id": 48579,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    {
+      "tool": "write_stdin",
+      "arguments": {
+        "session_id": 48579,
+        "chars": "",
+        "yield_time_ms": 1000,
+        "max_output_tokens": 2500
+      },
+      "command_omitted": false,
+      "result": {
+        "chunk_id": "81ecca",
+        "wall_time_seconds": 1.07359439,
+        "exit_code": 0,
+        "original_token_count": 33,
+        "output": "{\"status\": \"ROAD_PRESENTATION_CPU_ACCEPTED\", \"result_sha256\": \"9ef3eb552288e2ab3478c49037b619fd8ae22b911b3f2bfe1936e3a0053c0319\"}\n"
+      }
+    }
+  ],
+  "status": "ROAD_PRESENTATION_CPU_ACCEPTED",
+  "failure": null,
+  "stages": [
+    {
+      "name": "compile",
+      "exit_code": 0,
+      "elapsed_seconds": 0.8282367279971368,
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "run",
+      "exit_code": 0,
+      "elapsed_seconds": 0.20522545300264028,
+      "log": {
+        "bytes": 738,
+        "sha256": "3fcdfbda4de9ae2cc5518ca14f60b38b2a3e8c06d49cdafe74eefe958c2886d1"
+      }
+    }
+  ],
+  "elapsed_seconds": 6.806511039001634,
+  "peak_single_rss": 119017472,
+  "peak_group_rss": 156594176,
+  "output_allocated_bytes": 3780608,
+  "guard_post_scans": [
+    [],
+    [],
+    []
+  ],
+  "direct_reaped": true,
+  "lock_released": true,
+  "outer_exit": 0,
+  "independent": {
+    "scans": [
+      [],
+      [],
+      []
+    ],
+    "original_pid_start_gone": true,
+    "flock_acquired_released": true,
+    "original_cleanup": {
+      "bytes": 1464,
+      "sha256": "d12bb13a7ce4fca6bef3fd26ffca70248a482dd3ffe570e1e1913850c53ec19c"
+    }
+  }
+}
