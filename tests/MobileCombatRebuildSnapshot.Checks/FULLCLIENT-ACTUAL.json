@@ -1,0 +1,177 @@
+{
+  "status": "COMPLETE_CLIENT_COMPILE_ONLY_ACCEPTED",
+  "stage_exits": [
+    0,
+    0
+  ],
+  "guard_exit": 0,
+  "outer_exit": 0,
+  "warnings": 0,
+  "errors": 0,
+  "source_inputs": 1865,
+  "unchanged_inputs_relative_to_verified_NPC": 1864,
+  "changed_inputs_relative_to_verified_NPC": 1,
+  "integration_base": {
+    "kind": "VERIFIED_NPC_CANDIDATE_PLUS_REBUILD_CACHE_NOT_A_REMOTE_CLAIM",
+    "published_ancestor": "498f811f9965a30f074a9be12f818b81c9c5051f",
+    "tested_NPC_Main_sha256": "258768df79a2aee4ed5713107d0dda001cb6a07e3a5d3de2e91b4240a0dc2b71",
+    "tested_cap_sha256": "3cc9dbde3c11d33d4699c19ea651a621f17d7765762696087911c2e440423dc5",
+    "NPC_fullclient_actual_review_sha256": "3bb1a47dab50f2fc0152a961c19f6d9629682b759b025e4c317d829399f0382e",
+    "source_review_sha256": "ae055fc6f7998f86d93a048d1b26170b24cf8dbfb3afdcbc7e13579770bae316",
+    "current_remote_equivalence_claim": false,
+    "publication_base_commit": null,
+    "publication_relation_status": "PENDING_COORDINATOR_FIXED_REMOTE_RELATION",
+    "same_NPC_Main_bytes_may_establish_relation_without_recompile": true,
+    "different_production_bytes_require_successor": true
+  },
+  "recorded_elapsed_seconds": 134.852,
+  "actual_final_pre_release_seconds": 135.05112578300032,
+  "peak_owned_plus_supervisor_rss_bytes": 2991157248,
+  "allocated_output_at_receipt": 146534400,
+  "allocated_output_at_outer": 146546688,
+  "Client_compile_documents": 1532,
+  "Client_required_sources": 1529,
+  "Client_additional_SDK_compile_sources": 3,
+  "Client_generated_documents": 2480,
+  "all_raw_script_registrations": 388,
+  "projects": [
+    {
+      "name": "Jianxia2.Client",
+      "mvid": "f51a9bc9-0f5d-4a25-af9a-a54857f07539",
+      "source_documents": 1532,
+      "generated_documents": 2480,
+      "dll": {
+        "bytes": 19807232,
+        "sha256": "4563b4bce86c91ec4ce57be45e3256dbfdbffab521ec65d4d7e6027b3256d508"
+      },
+      "pdb": {
+        "bytes": 5584336,
+        "sha256": "0188c3a7b1a3bee164962e9aa99e9e746e02fe65501b37bb36878833673b740f"
+      }
+    },
+    {
+      "name": "Jianxia2.Shared",
+      "mvid": "61b419ee-9afa-40a7-aff4-83d8a4475dff",
+      "source_documents": 272,
+      "generated_documents": 0,
+      "dll": {
+        "bytes": 3646976,
+        "sha256": "15500a3065367818b86789ed27c6e6fec1713357866fb3dfb3b56725b767ecf1"
+      },
+      "pdb": {
+        "bytes": 662740,
+        "sha256": "f426ab1dddbb97f966321d54d53cb0ea03b80b460f852ec6719a6ae6b572dece"
+      }
+    },
+    {
+      "name": "MobileWorldProtocol",
+      "mvid": "95ef23b0-bd23-4843-82d7-5ea4a6435805",
+      "source_documents": 34,
+      "generated_documents": 0,
+      "dll": {
+        "bytes": 254976,
+        "sha256": "442189d53da18473302e2ef06dc55189950cc567032bde4264ccef66c1695de1"
+      },
+      "pdb": {
+        "bytes": 83416,
+        "sha256": "4ff284197c44e208519ce3fab9057eff7fefc2bcd11839e27881f4696bb8c874"
+      }
+    },
+    {
+      "name": "MobileAttributeProtocol",
+      "mvid": "f1dccc9a-6f43-41a6-9540-860e5fdf02db",
+      "source_documents": 5,
+      "generated_documents": 0,
+      "dll": {
+        "bytes": 19456,
+        "sha256": "a812ead6eb29a1b71c4578430428f04c254538146f7be8987873c481944747c5"
+      },
+      "pdb": {
+        "bytes": 13596,
+        "sha256": "f1ce510b1c95b4059dcffdecd4c35f0b55d162f8a2d8db2b9d521245ff541b48"
+      }
+    }
+  ],
+  "held_receipt": {
+    "release_ready": true,
+    "lock_held_at_receipt": true,
+    "lock_released": false,
+    "lock_file_closed": false
+  },
+  "actual_terminal": {
+    "status": "REBUILD_CACHE_FULL_CLIENT_COMPILED_NOT_EXECUTED",
+    "receipt_sha256": "b2c792e22d9037709b3d61c7299e1e93a6135a401c76a17c08af784b8778c5d9",
+    "final_pre_release_seconds": 135.05112578300032,
+    "lock_released": true,
+    "lock_file_closed": true
+  },
+  "recorded_cleanup": {
+    "historical_identity_count": 6,
+    "all_original_starts_gone_including_zombies": true,
+    "independent_global_empty_scans": 3,
+    "independent_flock_reacquired_released_closed": true
+  },
+  "independent_actual_review": {
+    "bytes": 4541,
+    "sha256": "e0f769c12ec9426ed3e58e16cbea0ecf84e3395cbe11081b0e9a809734ff8374",
+    "result_sha256": "721fa4bc6effdb899213497d4858285d53c33ea83ca3410d8d5a0033741db80c",
+    "verdict": "ACCEPT_COMPILE_ONLY",
+    "scope": "read-only complete raw outer and actual-call review; no new runtime"
+  },
+  "limits": {
+    "wall_seconds": 300,
+    "max_rss_bytes": 5905580032,
+    "max_output_bytes": 536870912,
+    "max_log_bytes": 8388608,
+    "max_metadata_bytes": 8388608,
+    "gc_heap_hard_limit_bytes": 4294967296,
+    "min_memory_available": 8589934592,
+    "min_disk_available": 2147483648
+  },
+  "strict_allocation": {
+    "policy": "STRICT_ALL_ENOENT_FAIL_CLOSED_FIXED_CREATED_ROOTS_DIRECTORY_FD_IDENTITY_STOPPED_DOUBLE_INVENTORY",
+    "fixed_created_roots": 16,
+    "vanished_observations": 0,
+    "stopped_double_inventory_accepted": true,
+    "sampling_not_hard_OS_cap": true
+  },
+  "runtime_boundaries": {
+    "loaded": false,
+    "Client_Main": false,
+    "engine": false,
+    "network": false,
+    "Auth_Directory_Store": false,
+    "original_game_equivalence": false,
+    "controlled_26_scope_expanded": false
+  },
+  "receipt": {
+    "bytes": 16303,
+    "sha256": "b2c792e22d9037709b3d61c7299e1e93a6135a401c76a17c08af784b8778c5d9"
+  },
+  "outer_result": {
+    "bytes": 4787,
+    "sha256": "e9987d87638f321560758932c1fc901128bbc21980f835417fa990f0abc61b78"
+  },
+  "raw_metadata": {
+    "bytes": 2345642,
+    "sha256": "134fb461fc010a9875939a6cf3c3dc3644f5780369bd27184687673aebe52888"
+  },
+  "actual_exec_poll": {
+    "bytes": 3139,
+    "sha256": "4d4d41ef869b64b4c51ab4dab7fdc95974833bff21472e0405d4be8ac03931c5"
+  },
+  "independent_cleanup": {
+    "bytes": 1001,
+    "sha256": "ace6cac7c1d25df0bb0c87a606c9137befc306943d222fc09380906e53a781e2"
+  },
+  "cleanup_actual_exec": {
+    "bytes": 1763,
+    "sha256": "1c93d434c0d8fbbd51b82d4c6f5e3ee7b14ce3eddddcbd15965e70461f703cea"
+  },
+  "outer_actual_exec": {
+    "bytes": 6104,
+    "sha256": "348b3d2c85d0ba1f69e48988d5b3dcfd8a4353bba89d21319e3c992a750b544a"
+  },
+  "sampled_max_allocated_output_bytes": 144171008,
+  "original_log_bytes": 1465
+}

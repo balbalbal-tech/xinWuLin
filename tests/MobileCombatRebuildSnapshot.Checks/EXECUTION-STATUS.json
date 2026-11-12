@@ -1,0 +1,86 @@
+{
+  "status": "ACTUAL_MANAGED_AND_FULLCLIENT_ACCEPTED_FIXED_CAA26E19_BASE",
+  "stages": [
+    {
+      "name": "baseline-csc",
+      "status": "ACTUAL_EXIT_ZERO",
+      "exit_code": 0,
+      "seconds": 0.7935096229994087,
+      "actual_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual_log_bytes": 0
+    },
+    {
+      "name": "baseline-run",
+      "status": "ACTUAL_EXIT_ZERO",
+      "exit_code": 0,
+      "seconds": 0.1496116029957193,
+      "actual_log_sha256": "78077f7c39ba943de6de3ec9514a5dcf1b9aaa19883fc9e89e073ac982f69535",
+      "actual_log_bytes": 127
+    },
+    {
+      "name": "candidate-csc",
+      "status": "ACTUAL_EXIT_ZERO",
+      "exit_code": 0,
+      "seconds": 0.8155975219997345,
+      "actual_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual_log_bytes": 0
+    },
+    {
+      "name": "candidate-run",
+      "status": "ACTUAL_EXIT_ZERO",
+      "exit_code": 0,
+      "seconds": 0.1485854089987697,
+      "actual_log_sha256": "11bbca11baaec011c7c8b8b105384481f2fa1d0c2d3d8c7659231556176f52ee",
+      "actual_log_bytes": 1663
+    }
+  ],
+  "final_pre_release_elapsed_seconds": 5.916899860996637,
+  "independent_cleanup": {
+    "status": "INDEPENDENT_ACTUAL_POST_MANAGED_DOUBLE_CLEAR",
+    "all_five_historical_pid_start_identities_absent": true,
+    "zombie_identities_count_as_survivors": true,
+    "global_postflight_empty_scans": 3,
+    "flock_reacquired": true,
+    "flock_released": true,
+    "lock_closed": true
+  },
+  "outer_verification": {
+    "status": "REBUILD_SNAPSHOT_MANAGED_26_AND_BASELINE_GAP_OUTER_ACCEPTED",
+    "actual_exec_poll_bound": true,
+    "independent_actual_cleanup_bound": true,
+    "protected_input_count": 258,
+    "baseline_source_count": 412,
+    "tool_file_count": 4778
+  },
+  "actual_new_pe_pdb_identity": "ACTUAL-ARTIFACT-IDENTITIES.json",
+  "full_client_compile": "FULLCLIENT-ACTUAL.json",
+  "portable_projects_run": false,
+  "managed_actual_independent_review": {
+    "status": "ACCEPTED",
+    "review_sha256": "dbe868b2c14d5b38fde655aa0b5d4b533a72568cc04b265f58845b733c7c3c70"
+  },
+  "limits": {
+    "whole_seconds": 120,
+    "preflight_seconds": 25,
+    "postflight_seconds": 20,
+    "gc_bytes": 268435456,
+    "single_rss_bytes": 805306368,
+    "group_rss_bytes": 805306368,
+    "output_bytes": 33554432,
+    "external_bytes": 1048576,
+    "log_bytes": 1048576,
+    "identity_bytes": 262144,
+    "receipt_bytes": 262144,
+    "sample_seconds": 0.02
+  },
+  "peak_single_rss_bytes": 115744768,
+  "peak_group_rss_bytes": 147955712,
+  "peak_allocated_guard_plus_output_bytes": 802816,
+  "sampling_is_not_a_hard_os_cap": true,
+  "invisible_ancestor_capacity_unknown": true,
+  "SDK": "8.0.428",
+  "framework_reference": "8.0.34",
+  "runtime_roll_forward": "Disable",
+  "actual_compilation": "direct pinned csc: each variant has exactly GlobalUsings, Program and complete production partial as source+embedded documents",
+  "publication_base": "PUBLICATION-BASE.json"
+}

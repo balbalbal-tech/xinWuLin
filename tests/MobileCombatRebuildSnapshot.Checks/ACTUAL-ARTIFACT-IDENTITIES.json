@@ -1,0 +1,212 @@
+{
+  "status": "READ_ONLY_PE_PDB_EMBEDDED_SOURCE_GATES_PASSED",
+  "components": {
+    "baseline": {
+      "variant": "baseline",
+      "dll": {
+        "bytes": 44032,
+        "sha256": "943857d287c7c07b01156fc875281d59f5a3b0fa1e0e5f616d31edd51ee8efd2"
+      },
+      "pdb": {
+        "bytes": 25232,
+        "sha256": "41cedb65e29299b4844c6c2c6190fbce2c86afd7f4c13973ef8bd9f678ff220c"
+      },
+      "assembly_name": "BeforeChangeRebuildSnapshot.Checks",
+      "mvid": "082f1dab-6d17-4b4a-8dcb-5ffa3b83b8fd",
+      "codeview_guid": "82149797-8f2b-418d-922e-943a6e15ec31",
+      "pdb_guid": "82149797-8f2b-418d-922e-943a6e15ec31",
+      "pdb_entry_point_token": 100663297,
+      "embedded_sources": [
+        {
+          "path": "tests/MobileCombatRebuildSnapshot.Checks/GlobalUsings.cs",
+          "bytes": 88,
+          "sha256": "02d5024a826d5522aee635db399ddf6723a935add057eaf5f1909181cfb577db"
+        },
+        {
+          "path": "tests/MobileCombatRebuildSnapshot.Checks/Program.cs",
+          "bytes": 17469,
+          "sha256": "c86106018c00bc3c6115fb8738fe12d817a9181bd3992c8ab78d442f1c26620e"
+        },
+        {
+          "path": "tests/MobileCombatRebuildSnapshot.Checks/source/BusinessMain.MobileCombatRebuild.BeforeChange.cs",
+          "bytes": 8713,
+          "sha256": "266fe9f9f1708647e194f805976365369254eb4290f1596ccb6d61508dd758b8"
+        }
+      ],
+      "type_boundary": {
+        "local_input_types": true,
+        "fixture_Main_base": "System.Object",
+        "methods": [
+          {
+            "name": "MobileCombatCorpseCurrent",
+            "token": "0x6000044",
+            "rva": 13112
+          },
+          {
+            "name": "CloseMobileCombatRebuild",
+            "token": "0x6000046",
+            "rva": 13312
+          },
+          {
+            "name": "OpenMobileCombatRebuild",
+            "token": "0x600004b",
+            "rva": 14296
+          },
+          {
+            "name": "ProcessMobileCombatRebuild",
+            "token": "0x600004c",
+            "rva": 14400
+          },
+          {
+            "name": "RenderMobileCombatRebuild",
+            "token": "0x600004d",
+            "rva": 14484
+          },
+          {
+            "name": "MobileCombatRebuildGeneration",
+            "token": "0x600004e",
+            "rva": 15244
+          }
+        ],
+        "rendered_reference_field": false,
+        "no_Main_cctor": true,
+        "no_PInvoke": true
+      },
+      "assembly_references": [
+        {
+          "name": "System.Runtime",
+          "version": "8.0.0.0",
+          "culture": "",
+          "flags": 0,
+          "public_key_or_token": "b03f5f7f11d50a3a"
+        },
+        {
+          "name": "System.Collections",
+          "version": "8.0.0.0",
+          "culture": "",
+          "flags": 0,
+          "public_key_or_token": "b03f5f7f11d50a3a"
+        },
+        {
+          "name": "System.Console",
+          "version": "8.0.0.0",
+          "culture": "",
+          "flags": 0,
+          "public_key_or_token": "b03f5f7f11d50a3a"
+        },
+        {
+          "name": "System.Linq",
+          "version": "8.0.0.0",
+          "culture": "",
+          "flags": 0,
+          "public_key_or_token": "b03f5f7f11d50a3a"
+        }
+      ],
+      "no_resources": true
+    },
+    "candidate": {
+      "variant": "candidate",
+      "dll": {
+        "bytes": 44032,
+        "sha256": "be994df1e1bdb2f47bd57d8eb0371ad80b7e6fd503f8e82863105f48cbd8a9be"
+      },
+      "pdb": {
+        "bytes": 25272,
+        "sha256": "79e57b22dfed04cf327dd1986454484d7967e2b7cf98c9aeb2aaa1e496bb4b76"
+      },
+      "assembly_name": "RebuildSnapshot.Checks",
+      "mvid": "d215a730-7acc-4fa1-ad8f-7747b5232c84",
+      "codeview_guid": "ae159c8e-6c4f-406e-8cad-e2957f6f4b6d",
+      "pdb_guid": "ae159c8e-6c4f-406e-8cad-e2957f6f4b6d",
+      "pdb_entry_point_token": 100663297,
+      "embedded_sources": [
+        {
+          "path": "tests/MobileCombatRebuildSnapshot.Checks/GlobalUsings.cs",
+          "bytes": 88,
+          "sha256": "02d5024a826d5522aee635db399ddf6723a935add057eaf5f1909181cfb577db"
+        },
+        {
+          "path": "tests/MobileCombatRebuildSnapshot.Checks/Program.cs",
+          "bytes": 17469,
+          "sha256": "c86106018c00bc3c6115fb8738fe12d817a9181bd3992c8ab78d442f1c26620e"
+        },
+        {
+          "path": "client/Business/BusinessMain.MobileCombatRebuild.cs",
+          "bytes": 8890,
+          "sha256": "27ad9af7ca91e36f3720c5351dc65f4864cb14e815078dc5557469e2fc970e02"
+        }
+      ],
+      "type_boundary": {
+        "local_input_types": true,
+        "fixture_Main_base": "System.Object",
+        "methods": [
+          {
+            "name": "MobileCombatCorpseCurrent",
+            "token": "0x6000044",
+            "rva": 13112
+          },
+          {
+            "name": "CloseMobileCombatRebuild",
+            "token": "0x6000046",
+            "rva": 13312
+          },
+          {
+            "name": "OpenMobileCombatRebuild",
+            "token": "0x600004b",
+            "rva": 14308
+          },
+          {
+            "name": "ProcessMobileCombatRebuild",
+            "token": "0x600004c",
+            "rva": 14412
+          },
+          {
+            "name": "RenderMobileCombatRebuild",
+            "token": "0x600004d",
+            "rva": 14496
+          },
+          {
+            "name": "MobileCombatRebuildGeneration",
+            "token": "0x600004e",
+            "rva": 15288
+          }
+        ],
+        "rendered_reference_field": true,
+        "no_Main_cctor": true,
+        "no_PInvoke": true
+      },
+      "assembly_references": [
+        {
+          "name": "System.Runtime",
+          "version": "8.0.0.0",
+          "culture": "",
+          "flags": 0,
+          "public_key_or_token": "b03f5f7f11d50a3a"
+        },
+        {
+          "name": "System.Collections",
+          "version": "8.0.0.0",
+          "culture": "",
+          "flags": 0,
+          "public_key_or_token": "b03f5f7f11d50a3a"
+        },
+        {
+          "name": "System.Console",
+          "version": "8.0.0.0",
+          "culture": "",
+          "flags": 0,
+          "public_key_or_token": "b03f5f7f11d50a3a"
+        },
+        {
+          "name": "System.Linq",
+          "version": "8.0.0.0",
+          "culture": "",
+          "flags": 0,
+          "public_key_or_token": "b03f5f7f11d50a3a"
+        }
+      ],
+      "no_resources": true
+    }
+  },
+  "full_client": false
+}

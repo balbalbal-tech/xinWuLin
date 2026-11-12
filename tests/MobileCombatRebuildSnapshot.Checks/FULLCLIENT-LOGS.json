@@ -1,0 +1,23 @@
+{
+  "scope": "Actual full text; only exact project host root including trailing slash replaced by project/",
+  "logs": [
+    {
+      "name": "offline-restore-client-project-graph.log",
+      "original": {
+        "bytes": 679,
+        "sha256": "55248beb48df6b91f1e4fad4deaaaab96e65ab8c8d4a1f5eae74dbeece5c3780"
+      },
+      "only_normalization": "project host root including trailing slash -> project/",
+      "text": "  Determining projects to restore...\n  Restored project/shared/Jianxia2.Shared.csproj (in 101 ms).\n  Restored project/client/Jianxia2.Client.csproj (in 236 ms).\n  Restored project/shared/MobileWorldProtocol/MobileWorldProtocol.csproj (in 1 ms).\n  Restored project/shared/MobileAttributeProtocol/MobileAttributeProtocol.csproj (in 0.8 ms).\n"
+    },
+    {
+      "name": "real-client-build-only.log",
+      "original": {
+        "bytes": 786,
+        "sha256": "ccef8178310e92f20854f1a5165831f580b78237f93bcd6d5d37e5e547ab4af9"
+      },
+      "only_normalization": "project host root including trailing slash -> project/",
+      "text": "  Jianxia2.Shared -> project/shared/bin/Debug/net8.0/Jianxia2.Shared.dll\n  MobileWorldProtocol -> project/shared/MobileWorldProtocol/bin/Debug/net8.0/MobileWorldProtocol.dll\n  MobileAttributeProtocol -> project/shared/MobileAttributeProtocol/bin/Debug/net8.0/MobileAttributeProtocol.dll\n  Jianxia2.Client -> project/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll\n\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:01:49.81\n"
+    }
+  ]
+}

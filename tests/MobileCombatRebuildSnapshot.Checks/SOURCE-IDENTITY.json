@@ -1,0 +1,110 @@
+{
+  "status": "EXACT_SOURCE_MANAGED_AND_FULLCLIENT_IDENTITIES_VERIFIED",
+  "before_change_production_blob": "9d25c000463cdee2e9cbda4a26bb6db921614f77",
+  "proposed_production_blob": "01073b0da44210d46653b2dc62e9edb707124178",
+  "production_files_changed": 1,
+  "changed_lines": 4,
+  "variants": [
+    {
+      "variant": "baseline",
+      "meaning": "before-change current project source expected gap; not original game",
+      "sources": [
+        {
+          "path": "tests/MobileCombatRebuildSnapshot.Checks/GlobalUsings.cs",
+          "bytes": 88,
+          "sha256": "02d5024a826d5522aee635db399ddf6723a935add057eaf5f1909181cfb577db"
+        },
+        {
+          "path": "tests/MobileCombatRebuildSnapshot.Checks/Program.cs",
+          "bytes": 17469,
+          "sha256": "c86106018c00bc3c6115fb8738fe12d817a9181bd3992c8ab78d442f1c26620e"
+        },
+        {
+          "path": "tests/MobileCombatRebuildSnapshot.Checks/source/BusinessMain.MobileCombatRebuild.BeforeChange.cs",
+          "bytes": 8713,
+          "sha256": "266fe9f9f1708647e194f805976365369254eb4290f1596ccb6d61508dd758b8"
+        }
+      ],
+      "assembly_name": "BeforeChangeRebuildSnapshot.Checks",
+      "actual_compiled": true,
+      "actual_dll_sha256": "943857d287c7c07b01156fc875281d59f5a3b0fa1e0e5f616d31edd51ee8efd2",
+      "actual_pdb_sha256": "41cedb65e29299b4844c6c2c6190fbce2c86afd7f4c13973ef8bd9f678ff220c",
+      "actual_mvid": "082f1dab-6d17-4b4a-8dcb-5ffa3b83b8fd",
+      "actual_embedded_source_identity": [
+        {
+          "path": "tests/MobileCombatRebuildSnapshot.Checks/GlobalUsings.cs",
+          "bytes": 88,
+          "sha256": "02d5024a826d5522aee635db399ddf6723a935add057eaf5f1909181cfb577db"
+        },
+        {
+          "path": "tests/MobileCombatRebuildSnapshot.Checks/Program.cs",
+          "bytes": 17469,
+          "sha256": "c86106018c00bc3c6115fb8738fe12d817a9181bd3992c8ab78d442f1c26620e"
+        },
+        {
+          "path": "tests/MobileCombatRebuildSnapshot.Checks/source/BusinessMain.MobileCombatRebuild.BeforeChange.cs",
+          "bytes": 8713,
+          "sha256": "266fe9f9f1708647e194f805976365369254eb4290f1596ccb6d61508dd758b8"
+        }
+      ]
+    },
+    {
+      "variant": "candidate",
+      "meaning": "four-line rendered-lesson cache candidate",
+      "sources": [
+        {
+          "path": "tests/MobileCombatRebuildSnapshot.Checks/GlobalUsings.cs",
+          "bytes": 88,
+          "sha256": "02d5024a826d5522aee635db399ddf6723a935add057eaf5f1909181cfb577db"
+        },
+        {
+          "path": "tests/MobileCombatRebuildSnapshot.Checks/Program.cs",
+          "bytes": 17469,
+          "sha256": "c86106018c00bc3c6115fb8738fe12d817a9181bd3992c8ab78d442f1c26620e"
+        },
+        {
+          "path": "client/Business/BusinessMain.MobileCombatRebuild.cs",
+          "bytes": 8890,
+          "sha256": "27ad9af7ca91e36f3720c5351dc65f4864cb14e815078dc5557469e2fc970e02"
+        }
+      ],
+      "assembly_name": "RebuildSnapshot.Checks",
+      "actual_compiled": true,
+      "actual_dll_sha256": "be994df1e1bdb2f47bd57d8eb0371ad80b7e6fd503f8e82863105f48cbd8a9be",
+      "actual_pdb_sha256": "79e57b22dfed04cf327dd1986454484d7967e2b7cf98c9aeb2aaa1e496bb4b76",
+      "actual_mvid": "d215a730-7acc-4fa1-ad8f-7747b5232c84",
+      "actual_embedded_source_identity": [
+        {
+          "path": "tests/MobileCombatRebuildSnapshot.Checks/GlobalUsings.cs",
+          "bytes": 88,
+          "sha256": "02d5024a826d5522aee635db399ddf6723a935add057eaf5f1909181cfb577db"
+        },
+        {
+          "path": "tests/MobileCombatRebuildSnapshot.Checks/Program.cs",
+          "bytes": 17469,
+          "sha256": "c86106018c00bc3c6115fb8738fe12d817a9181bd3992c8ab78d442f1c26620e"
+        },
+        {
+          "path": "client/Business/BusinessMain.MobileCombatRebuild.cs",
+          "bytes": 8890,
+          "sha256": "27ad9af7ca91e36f3720c5351dc65f4864cb14e815078dc5557469e2fc970e02"
+        }
+      ]
+    }
+  ],
+  "managed_baseline_commit": "f973dd3375c2e9c2bd1b4870a747782ffc1025ca",
+  "full_client_integration_base": {
+    "kind": "VERIFIED_NPC_CANDIDATE_PLUS_REBUILD_CACHE_NOT_A_REMOTE_CLAIM",
+    "published_ancestor": "498f811f9965a30f074a9be12f818b81c9c5051f",
+    "tested_NPC_Main_sha256": "258768df79a2aee4ed5713107d0dda001cb6a07e3a5d3de2e91b4240a0dc2b71",
+    "tested_cap_sha256": "3cc9dbde3c11d33d4699c19ea651a621f17d7765762696087911c2e440423dc5",
+    "NPC_fullclient_actual_review_sha256": "3bb1a47dab50f2fc0152a961c19f6d9629682b759b025e4c317d829399f0382e",
+    "source_review_sha256": "ae055fc6f7998f86d93a048d1b26170b24cf8dbfb3afdcbc7e13579770bae316",
+    "current_remote_equivalence_claim": false,
+    "publication_base_commit": null,
+    "publication_relation_status": "PENDING_COORDINATOR_FIXED_REMOTE_RELATION",
+    "same_NPC_Main_bytes_may_establish_relation_without_recompile": true,
+    "different_production_bytes_require_successor": true
+  },
+  "full_client_actual": "FULLCLIENT-ACTUAL.json"
+}

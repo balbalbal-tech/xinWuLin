@@ -1,0 +1,75 @@
+{
+  "status": "FIXED_CAA26E19_PUBLICATION_BASE_SOURCE_RELATION_VERIFIED",
+  "repository": "balbalbal-tech/xinWuLin",
+  "branch": "main",
+  "base_commit": "caa26e19ce4b61a5bfc523d89e91afd11f2595f9",
+  "base_tree": "e9b2c5d635dfc1440e444f3d8e17123c1fec3de4",
+  "base_parent": "498f811f9965a30f074a9be12f818b81c9c5051f",
+  "production_delta": {
+    "path": "client/Business/BusinessMain.MobileCombatRebuild.cs",
+    "before": {
+      "sha256": "266fe9f9f1708647e194f805976365369254eb4290f1596ccb6d61508dd758b8",
+      "git_blob": "9d25c000463cdee2e9cbda4a26bb6db921614f77",
+      "bytes": 8713
+    },
+    "after": {
+      "sha256": "27ad9af7ca91e36f3720c5351dc65f4864cb14e815078dc5557469e2fc970e02",
+      "git_blob": "01073b0da44210d46653b2dc62e9edb707124178",
+      "bytes": 8890
+    },
+    "added_lines": 4,
+    "deleted_lines": 4
+  },
+  "preserved_NPC": {
+    "path": "client/Business/New_ConfiguredWorldMain.cs",
+    "sha256": "258768df79a2aee4ed5713107d0dda001cb6a07e3a5d3de2e91b4240a0dc2b71",
+    "git_blob": "a4aa5f854628794582fc97ea2edb591846fde851",
+    "bytes": 63823
+  },
+  "preserved_cap": {
+    "path": "client/UI/SourceUiResourceAssets.cs",
+    "sha256": "3cc9dbde3c11d33d4699c19ea651a621f17d7765762696087911c2e440423dc5",
+    "git_blob": "b777f420184de098c48fcc77be3c9cce8e4af00f",
+    "bytes": 2275
+  },
+  "graph_relation": {
+    "inputs": 1865,
+    "unchanged_inputs": 1864,
+    "changed_inputs": 1,
+    "sole_changed_path": "client/Business/BusinessMain.MobileCombatRebuild.cs",
+    "tested_graph_equals_fixed_base_plus_cache_delta": true,
+    "all_three_local_graphs_rehashed": true,
+    "remote_evidence": "Official fixed commit/tree, complete 498f-to-caa compare, and exact Main/cap/cache-before contents; not a new recursive 1865-file remote-content download."
+  },
+  "new_tests_and_QA_paths_absent_at_fixed_base": true,
+  "historical_execution": {
+    "fullclient_artifact": "FULLCLIENT-ACTUAL.json",
+    "fullclient_artifact_sha256": "d213e330f9abd99459982161bcbb252c0a27c08d2d9af31fc72a360fc1a51f36",
+    "tested_base_kind": "VERIFIED_NPC_CANDIDATE_PLUS_REBUILD_CACHE_NOT_A_REMOTE_CLAIM",
+    "historical_pending_fields_are_execution_time_context": true,
+    "fullclient_was_not_rerun_on_published_commit": true,
+    "new_managed_or_fullclient_runtime": false
+  },
+  "publication": {
+    "status": "FIXED_BASE_VERIFIED_AWAITING_COORDINATOR_COMMIT",
+    "commit": null,
+    "future_HEAD_or_graph_change_requires_revalidation": true
+  },
+  "provenance_sha256": {
+    "GIT-BASE-COMMIT.json": "a654f8948e9044274485462ce04470de4d6799ccd84eea41d8753e2fa8afe973",
+    "GIT-BASE-HEAD.json": "edfaa07e365937a1f1ac0445c1b1d343f8a878f873fb33c45241abc56f1e6e54",
+    "GIT-BASE-REPO.json": "46e666fec6927d404af858852ff477ccb9066a25eb581ee86aea95fd5758b91d",
+    "GIT-BASE-TREE-client.json": "dc215e717c9921adcf2d46d10601a802b2ea56eef785baed6869e0e8598b0b52",
+    "GIT-BASE-TREE-client_Business.json": "9880493a4d3a8afedcafe8ca73ddbfa8dcc900d4e384eb24ae5c4c87e9af3439",
+    "GIT-BASE-TREE-docs.json": "26beacbc4f54dcc63f275c8a682f827e9d79f267cb255606d59a881671c369e0",
+    "GIT-BASE-TREE-docs_qa.json": "d948e79def9adc0860038678d8e09bc4171846fe9dd490fd8b76f12875db6511",
+    "GIT-BASE-TREE-root.json": "d9c35770c866b693eea6e6160b0f67401f4dedeba1b8c467a9fdf53204f3985f",
+    "GIT-BASE-TREE-tests.json": "d7f3daea9334a8783ed9032b106ace5a300c7e631b527c5c57fa32a567097c0c",
+    "COMBAT-A4-FIXED-BASE-RELATION.json": "42c5b7106da9342fc0f31085e4b500b27167d81e7569a983f746de1c1892e65f",
+    "GIT-COMPARE.json": "415afd62303c7337256728e9a1a9f259769c82e8f960e02ddc6eab600ea47617",
+    "PUBLICATION-VERIFIED.json": "143e3882935860723a04fa602840733168fa50208687bf42cccbc5b1bf0fb0cb",
+    "GIT-MAIN.json": "53aeba6c31937fa6cab273e8fb1a928a4f221c3bc782402c9fc7d7e86a284768",
+    "GIT-CAP.json": "009f51cceab2a1113bd715845c3b641dcb49c4029bc9b389253ec25e6cf18b20",
+    "GIT-COMBAT-BASE.json": "ef69433952c458bf58506a63769681b219df45d45d5a2b49aef7a785a78acd76"
+  }
+}

@@ -1,0 +1,31 @@
+--- a/client/Business/BusinessMain.MobileCombatRebuild.cs
++++ b/client/Business/BusinessMain.MobileCombatRebuild.cs
+@@ -13,7 +13,7 @@
+     private readonly SourceClickGesture _mobileCombatCorpseClick = new();
+     private MobileCombatCorpse? _mobileCombatCorpsePressed, _mobileCombatCorpseReleased, _mobileCombatCorpse;
+     private Vector2 _mobileCombatCorpseReleasePosition;
+-    private object? _mobileCombatRebuildToken, _mobileCombatRebuildPriorState;
++    private object? _mobileCombatRebuildToken, _mobileCombatRebuildPriorState, _mobileCombatRebuildRenderedState;
+     private bool _mobileCombatRebuildQueryQueued;
+     private string _mobileCombatRebuildSignature = "";
+ 
+@@ -29,7 +29,7 @@
+     private void CloseMobileCombatRebuild()
+     {
+         CancelMobileCombatCorpsePick(); _mobileCombatCorpse = null;
+-        _mobileCombatRebuildToken = _mobileCombatRebuildPriorState = null;
++        _mobileCombatRebuildToken = _mobileCombatRebuildPriorState = _mobileCombatRebuildRenderedState = null;
+         _mobileCombatRebuildQueryQueued = false; _mobileCombatRebuildSignature = "";
+         _ui?.CloseMobileCombatRebuild();
+     }
+@@ -115,8 +115,8 @@
+         var projection = corpse.Scope.Project(corpse.Entry);
+         long? generation = MobileCombatRebuildGeneration(corpse.Owner, lesson, corpse.Entry.Guid.Uid);
+         string signature = $"{snapshot.State}:{snapshot.Error}:{lesson?.RequestId}:{lesson?.ActorRevision}:{lesson?.PlayerRevision}:{lesson?.Generation}:{corpse.Entry.Guid}:{generation}:{canRebuild}:{projection.Name}:{projection.Health64}:{projection.MaximumHealth64}";
+-        if (_mobileCombatRebuildSignature == signature) return;
+-        _mobileCombatRebuildSignature = signature;
++        if (_mobileCombatRebuildSignature == signature && ReferenceEquals(_mobileCombatRebuildRenderedState, lesson)) return;
++        _mobileCombatRebuildSignature = signature; _mobileCombatRebuildRenderedState = lesson;
+         var token = new object(); _mobileCombatRebuildToken = token;
+         _ui.ShowMobileCombatRebuild(snapshot, token, projection, generation, _mobileCombatRebuildQueryQueued, canRebuild, () =>
+         {
