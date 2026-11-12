@@ -4089,3 +4089,14 @@ JournalRead后续fixed01通过92项真实View+state原生组件检查；normal01
 
 补充[费用确认模板与标签边界](feature-gaps/learning-ack-cost-20261112/client-cost-text-template-20261112.md)：原资源CLIENT_TEXT309已取得，确认框{0}取costMoney货币格式、{1}取costExp经验；旁标签9501/9502另有显隐与预制体引用未验。代码/资源固定ref分开，不由客户端显示反推GS实际借记或交换字段。
 
+
+### 2026-11-12 状态增量（已发布截至5fb1c470）
+
+以下只补后续状态，旧固定来源与失败记录原样保留；各组件计数不相加为完整玩家验收。
+
+- **Map8**：[真实无界面MapLoader组件29项已通过](qa/map8-headless-actual-20261112/README.md)，不再仅是素材/编译。范围是137份旧生产组件；默认Map25、All31、Main/Host及玩家25↔8切图仍未验。Map25后续素材恢复不等于已发布转换或运行通过。
+- **装备UI**：[7场景/196断言已发布](../tests/qa/inventory-ui-return-20261112/README.md)，实际View/state与原资源运行，owner/world/reply/route等为替身，不是完整Main/Host/Store。
+- **装备回执**：ea13已发布两生产修正及[基线/候选各10场景、88断言](../tests/qa/inventory-commit-refresh-20261112/README.md)；5fb1另发布[真实owned-stream reader与dispatcher的8场景、44断言](../tests/qa/inventory-dispatcher-receipt-20261112/README.md)。后者仍用脚本输入流和窄Main方法，未验真实TCP、完整Main/发送链或新owner正常消费；刷新次数是调度调用数，不是网络请求数。旧编译失败仍保留。
+- **NPC1267**：[e31已发布独立View及13源完整编译记录](qa/npc1267-view-full-type-20261112.md)，没有Main接线或UI运行。已发View仍提示四页共享10秒。另一本地120秒阅读＋最终ACK后10秒确认候选，其37源业务闭包与13源新View仅完成编译/静态身份核验，尚未发布、未执行Store行为或真实UI，不覆盖旧规则与旧验证。
+- **技能**：[registry backing 55项已发布](qa/mobile-practice-registry-20261112.md)，不认证Peer或持久学习。本地B62已在显式合成DTO上执行真实39回执读取，但相关可用性生产候选尚未发布，不能称main已接可用性投影；39仍只限既有L1规则；42仍未获学习/写入授权。
+
