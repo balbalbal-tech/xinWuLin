@@ -19,7 +19,7 @@ internal sealed partial class NewDefault1267View:Control
  {
   Visible=state.IsOpen;MouseFilter=Visible?MouseFilterEnum.Stop:MouseFilterEnum.Ignore;if(!Visible)return;
   var r=state.Display;next="";long localSeconds=(state.LocalRemainingMilliseconds+999)/1000;
-  if(r is null)body.Text=state.IsReading?$"1267 · 等待来源对白，等待也计入120秒。本地剩余上界约{localSeconds}秒。":"1267 · 等待服务端核验。";
+  if(r is null||(state.IsReading&&state.Pending?.Request.Operation=="BeginAccept"))body.Text=state.IsReading?$"1267 · 等待来源对白，等待也计入120秒。本地剩余上界约{localSeconds}秒。":"1267 · 等待服务端核验。";
   else
   {
    body.Text=$"NEW 任务1267 · {r.Phase} · 累计经验 {r.TotalExperience}\n";
