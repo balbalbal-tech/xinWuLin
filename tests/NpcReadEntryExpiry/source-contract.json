@@ -1,0 +1,46 @@
+{
+  "scope": "source contract; actual five-case direct-csc result recorded separately; portable MSBuild recipe unrun",
+  "main_repo_path": "client/Business/New_ConfiguredWorldMain.cs",
+  "source_bindings": {
+    "main_before_sha256": "5d87291f6c89ce57d1225ea3a8fae364afc5989e0e0ec7b67fc6cdfa348614ad",
+    "main_after_sha256": "258768df79a2aee4ed5713107d0dda001cb6a07e3a5d3de2e91b4240a0dc2b71",
+    "prefix_start": 54459,
+    "prefix_end": 54778,
+    "prefix_sha256": "f8ac7e3c1585337122740185829dbe92b16528476d986efe570695c814f627ce",
+    "production_changes": 1,
+    "fixture_boundary": "Exact entry prefix, not complete Main method; status/Close/continuation doubles. Real State/helper/catalog/JSON.",
+    "accept_method_unchanged": true
+  },
+  "fixture_sources": [
+    {
+      "path": "GlobalUsings.cs",
+      "bytes": 112,
+      "sha256": "12b882f8b2d0f28ebdd076752f98d3a69d2714fd250d0f25075678f7ab140195"
+    },
+    {
+      "path": "MainReadEntrySlice.cs",
+      "bytes": 1161,
+      "sha256": "15a9a74836a97ef890ca664fddc20a989c8a97185d9114240663d11b6b9f77e4"
+    },
+    {
+      "path": "New_ConfiguredNpcReadClientState.cs",
+      "bytes": 4139,
+      "sha256": "af829e6ee0c32bbf2e3bfe4911c689ad89959d582e19b8d4f5c798a9ada33ac7"
+    },
+    {
+      "path": "New_ConfiguredNpcReadExpiryNotice.cs",
+      "bytes": 811,
+      "sha256": "92f75173f268052c39ef99411e226e9efad63279a7c7471ffafa9a9d19956c7c"
+    },
+    {
+      "path": "Program.cs",
+      "bytes": 4003,
+      "sha256": "ed38ea265b593bf0243cbb33e8596b95151ce2cea3e647bbda24cb36a660032c"
+    }
+  ],
+  "production_snapshots": {
+    "New_ConfiguredNpcReadClientState.cs": "client/Business/New_ConfiguredNpcReadClientState.cs",
+    "New_ConfiguredNpcReadExpiryNotice.cs": "client/Business/New_ConfiguredNpcReadExpiryNotice.cs"
+  },
+  "catalog_sha256": "320e81ce58726da1cf4b718ab3a8e5444aaa072380bfa288cc6ede4c60120b10"
+}

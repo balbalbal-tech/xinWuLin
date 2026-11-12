@@ -1,0 +1,145 @@
+{
+  "status": "PUBLICATION_EVIDENCE_MODELS_ACCEPTED",
+  "positive": {
+    "status": "READNPC_CPU5_AND_FULLCLIENT_SOURCE_EVIDENCE_CONSISTENT",
+    "controlled_CPU_cases": 5,
+    "Client_source_documents": 1532,
+    "Client_generated_documents": 2480,
+    "raw_script_registrations": 388,
+    "independent_review_pending": false,
+    "source_contract": {
+      "status": "SOURCE_CONTRACT_ACCEPTED",
+      "csharp_executed": false,
+      "main_executed": false,
+      "fixture_sources": 5,
+      "exact_entry_prefix_sha256": "f8ac7e3c1585337122740185829dbe92b16528476d986efe570695c814f627ce"
+    },
+    "SDK_executed": false,
+    "gameplay_acceptance": false
+  },
+  "negative_cases": [
+    {
+      "case": "cpu_case_count",
+      "rejected": true,
+      "reason": "five actual CPU cases"
+    },
+    {
+      "case": "cpu_compile_banner_size",
+      "rejected": true,
+      "reason": "compiler_log identity"
+    },
+    {
+      "case": "cpu_run_line_missing",
+      "rejected": true,
+      "reason": "exact complete CPU log"
+    },
+    {
+      "case": "cpu_mvid",
+      "rejected": true,
+      "reason": "CPU raw identity scope"
+    },
+    {
+      "case": "cpu_embedded_hash",
+      "rejected": true,
+      "reason": "exact relative five document/embedded identities"
+    },
+    {
+      "case": "main_source_hash",
+      "rejected": true,
+      "reason": "exact production Main"
+    },
+    {
+      "case": "cap_source_hash",
+      "rejected": true,
+      "reason": "published cap preserved"
+    },
+    {
+      "case": "fullclient_stage_failure",
+      "rejected": true,
+      "reason": "actual fullClient stages"
+    },
+    {
+      "case": "client_source_count",
+      "rejected": true,
+      "reason": "full Client closure"
+    },
+    {
+      "case": "client_mvid",
+      "rejected": true,
+      "reason": "matching raw project identity"
+    },
+    {
+      "case": "held_receipt_untrue_release",
+      "rejected": true,
+      "reason": "honest held receipt"
+    },
+    {
+      "case": "actual_terminal_not_released",
+      "rejected": true,
+      "reason": "actual terminal release"
+    },
+    {
+      "case": "terminal_wrong_receipt",
+      "rejected": true,
+      "reason": "actual terminal release"
+    },
+    {
+      "case": "late_terminal",
+      "rejected": true,
+      "reason": "final deadline gate"
+    },
+    {
+      "case": "cleanup_not_clear",
+      "rejected": true,
+      "reason": "independent full cleanup"
+    },
+    {
+      "case": "method_rid_zero",
+      "rejected": true,
+      "reason": "method identity and source path"
+    },
+    {
+      "case": "method_pdb_source_hash",
+      "rejected": true,
+      "reason": "method/PDB/current source checksum"
+    },
+    {
+      "case": "missing_stop_method",
+      "rejected": true,
+      "reason": "six retained Stop method bodies"
+    },
+    {
+      "case": "fabricated_main_scriptpath",
+      "rejected": true,
+      "reason": "distinct production and registered Main"
+    },
+    {
+      "case": "wrong_real_main_scriptpath",
+      "rejected": true,
+      "reason": "distinct production and registered Main"
+    },
+    {
+      "case": "overclaimed_rsp_capture",
+      "rejected": true,
+      "reason": "task arguments not OS rsp capture"
+    },
+    {
+      "case": "overclaimed_main_execution",
+      "rejected": true,
+      "reason": "unexpanded compile-only scope"
+    },
+    {
+      "case": "missing_independent_actual_review",
+      "rejected": true,
+      "reason": "independent actual review complete"
+    },
+    {
+      "case": "unprojected_host_path",
+      "rejected": true,
+      "reason": "no private host paths"
+    }
+  ],
+  "negative_count": 24,
+  "CSharp_executed": false,
+  "live_process_or_lock_operation": false
+}

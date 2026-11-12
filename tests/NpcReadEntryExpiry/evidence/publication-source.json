@@ -1,0 +1,45 @@
+{
+  "status": "COMPILED_AND_ACTUAL_REVIEW_ACCEPTED_FINAL_REVIEW_PENDING",
+  "official_base_commit": "498f811f9965a30f074a9be12f818b81c9c5051f",
+  "main_sha256": "258768df79a2aee4ed5713107d0dda001cb6a07e3a5d3de2e91b4240a0dc2b71",
+  "published_cap_preserved_sha256": "3cc9dbde3c11d33d4699c19ea651a621f17d7765762696087911c2e440423dc5",
+  "source_inputs": 1865,
+  "unchanged_inputs": 1864,
+  "changed_inputs": [
+    "client/Business/New_ConfiguredWorldMain.cs"
+  ],
+  "fullclient_candidate_compiled": true,
+  "fullclient_review_pending": false,
+  "user_game_acceptance_pending": true,
+  "independent_reviews": {
+    "cpu5_actual": {
+      "sha256": "6fb25eafd0826d8e3f08b00c2e28fcb59475ee2621c1cb4317ef6e8e4e35c05d",
+      "bytes": 2427,
+      "scope": "independent source/actual evidence review, not additional runtime"
+    },
+    "qa_draft": {
+      "sha256": "14b975029004458a5b1c25be2a953cabcae43a6b5d41d2a06a0f1de447904150",
+      "bytes": 2832,
+      "scope": "independent source/actual evidence review, not additional runtime"
+    },
+    "fullclient_actual": {
+      "bytes": 4169,
+      "sha256": "3bb1a47dab50f2fc0152a961c19f6d9629682b759b025e4c317d829399f0382e",
+      "verdict": "ACCEPT_COMPILE_ONLY",
+      "result_sha256": "b89a753eb5d7b410d1ffa12c7c48056cc918415e19280b11e053fed72f57f2f7",
+      "scope": "read-only complete raw outer and actual-call review; no new runtime"
+    }
+  },
+  "acceptnpc_candidate_included": false,
+  "cpu_projection_original_report": {
+    "original_report_bytes": 3469,
+    "original_report_sha256": "a88d5770a344fc030818af353b6f8c42268d4b15e63e12cdc861d5c312cc88d7",
+    "source_names": "repository-relative exact published fixture snapshots; original raw document names retained in private verification evidence",
+    "values_and_mvid_unchanged": true
+  },
+  "production_type": "Jianxia2.Client.Business.NewConfiguredWorldMain",
+  "production_type_has_scriptpath": false,
+  "separate_registered_type": "Jianxia2.Client.Main",
+  "separate_registered_type_scriptpath": "res://Main.cs",
+  "fullclient_actual_record": "evidence/fullclient-actual.json"
+}

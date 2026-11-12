@@ -1,0 +1,134 @@
+{
+  "status": "COMPLETE_CLIENT_COMPILE_ONLY_ACCEPTED",
+  "stage_exits": [
+    0,
+    0
+  ],
+  "guard_exit": 0,
+  "outer_exit": 0,
+  "warnings": 0,
+  "errors": 0,
+  "source_inputs": 1865,
+  "changed_inputs": 1,
+  "unchanged_inputs": 1864,
+  "source_production_base": "498f811f9965a30f074a9be12f818b81c9c5051f",
+  "recorded_elapsed_seconds": 125.956,
+  "actual_final_pre_release_seconds": 126.12858070799848,
+  "peak_owned_plus_supervisor_rss_bytes": 3113172992,
+  "allocated_output_at_receipt": 146513920,
+  "allocated_output_at_outer": 146526208,
+  "Client_compile_documents": 1532,
+  "Client_generated_documents": 2480,
+  "all_raw_script_registrations": 388,
+  "projects": [
+    {
+      "name": "Jianxia2.Client",
+      "mvid": "d6ba4a75-c7b0-4732-8199-13282d108a5f",
+      "source_documents": 1532,
+      "generated_documents": 2480,
+      "dll": {
+        "bytes": 19807232,
+        "sha256": "3cfcdc0fd71f76e2aac58a71de5b63820f30f69cdf959b4e9e70886bda2ff658"
+      },
+      "pdb": {
+        "bytes": 5584324,
+        "sha256": "a3163416024472af2defd97e12de617929b97bb9c2bcad9682da58f5f4e0482e"
+      }
+    },
+    {
+      "name": "Jianxia2.Shared",
+      "mvid": "445e64df-c65c-4bb5-97dd-dfe94e898274",
+      "source_documents": 272,
+      "generated_documents": 0,
+      "dll": {
+        "bytes": 3646976,
+        "sha256": "c040d14a79116c5c19293dfdf81be9ac3686ff734a742c211d85e616df37470e"
+      },
+      "pdb": {
+        "bytes": 662736,
+        "sha256": "38c891543497a41fef9bb416ff0b5566a8e16c36a033d5f4bec7ded275e044c1"
+      }
+    },
+    {
+      "name": "MobileWorldProtocol",
+      "mvid": "55b958d1-8e0d-4325-8c35-992e82e635b1",
+      "source_documents": 34,
+      "generated_documents": 0,
+      "dll": {
+        "bytes": 254976,
+        "sha256": "b4f551a2b0dc857372a147f7ece27e23311b64cb619af0c7784bb834bb6ba9f4"
+      },
+      "pdb": {
+        "bytes": 83416,
+        "sha256": "8a882a1e515ba56ccc52127d5a6ad65db4a5207132e2b6b014f8f95eda216858"
+      }
+    },
+    {
+      "name": "MobileAttributeProtocol",
+      "mvid": "c7f09de4-6b02-48e3-8709-d1ddb90bab14",
+      "source_documents": 5,
+      "generated_documents": 0,
+      "dll": {
+        "bytes": 19456,
+        "sha256": "2ca0cbe8064f8b4bd0db419e944d7475324005da986f609453a3f57bbdf0156a"
+      },
+      "pdb": {
+        "bytes": 13592,
+        "sha256": "0b58b54b5b4a17dad4ea7f73b6f298fb7945a7f4e6317a623086c33570bcbb90"
+      }
+    }
+  ],
+  "receipt": {
+    "bytes": 13799,
+    "sha256": "59b7402800d1ce3ce74aee1b6338736e88e6255022720d5f443eb28eac1b67de"
+  },
+  "outer_result": {
+    "bytes": 4309,
+    "sha256": "6479e27c11f283ff1f677227c2e82ef905d9bc6d9cec3ec02257614d38f9a1fd"
+  },
+  "raw_metadata": {
+    "bytes": 2329426,
+    "sha256": "7c452a87bdc1766c7a1692b2d6fbcad68572da846fc31a6b82998590bdcdde06"
+  },
+  "actual_exec_poll": {
+    "bytes": 3127,
+    "sha256": "2955d0064eda0ca01b2fa4aac29b4197d08a69699a052d5591ba6bbd178880c7"
+  },
+  "independent_cleanup": {
+    "bytes": 1001,
+    "sha256": "9a0ac8b38a1471ac11bef0e1fc894ccc51e17903633eb01ea7be3d6a6c30bd9f"
+  },
+  "cleanup_actual_exec": {
+    "bytes": 1757,
+    "sha256": "ba96802d0e5e6d493a9c6a3025d82d1bda7987361202088f249b4db4cf64b80f"
+  },
+  "held_receipt": {
+    "release_ready": true,
+    "lock_held_at_receipt": true,
+    "lock_released": false,
+    "lock_file_closed": false
+  },
+  "actual_terminal": {
+    "status": "NPC_READ_ENTRY_FULL_CLIENT_COMPILED_NOT_EXECUTED",
+    "receipt_sha256": "59b7402800d1ce3ce74aee1b6338736e88e6255022720d5f443eb28eac1b67de",
+    "final_pre_release_seconds": 126.12858070799848,
+    "lock_released": true,
+    "lock_file_closed": true
+  },
+  "recorded_cleanup": {
+    "historical_identity_count": 6,
+    "all_original_starts_gone_including_zombies": true,
+    "independent_global_empty_scans": 3,
+    "independent_flock_reacquired_released_closed": true
+  },
+  "independent_actual_review": {
+    "bytes": 4169,
+    "sha256": "3bb1a47dab50f2fc0152a961c19f6d9629682b759b025e4c317d829399f0382e",
+    "verdict": "ACCEPT_COMPILE_ONLY",
+    "result_sha256": "b89a753eb5d7b410d1ffa12c7c48056cc918415e19280b11e053fed72f57f2f7",
+    "scope": "read-only complete raw outer and actual-call review; no new runtime"
+  },
+  "new_native_or_Main_UI_Auth_Directory_Store_Host_socket_execution": false,
+  "exceptional_OS_cleanup_paths_proven": false,
+  "AcceptNpc_candidate_included": false
+}

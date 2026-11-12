@@ -493,7 +493,7 @@ public partial class NewConfiguredWorldMain:Node
     private void ReadNpc(string key,int page)
     {
         if(!PlayerHealthAllowsAction||!ready||position is null||npcClient.Pending is not null||npcClient.Menu is null)return;
-        if(npcClient.Expire()){CloseNpc();return;}
+        if(NewConfiguredNpcReadExpiryNotice.TryExpire(npcClient,out string npcExpiryNotice)){CloseNpc();status.Text=npcExpiryNotice;return;}
         if(TryOpenDefault1267Choice(key))return;
         if(TryOpenDefaultGenericChoice(key)||TryOpenKillTaskChoice(key)||TryOpenTalkFamilyChoice(key))return;
         if(options?.GenericTalkEnabled==true&&position.ClientMapId==1&&key is "quest:1204:publisher" or "quest:1204:verifier")

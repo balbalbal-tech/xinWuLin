@@ -1,0 +1,48 @@
+{
+  "actual_python_source_check": {
+    "source_compatible": true,
+    "sdk_executed": false,
+    "current_main_sha256": "258768df79a2aee4ed5713107d0dda001cb6a07e3a5d3de2e91b4240a0dc2b71",
+    "historical_main_sha256": "3a44c4719c7fc07d02262d2986c1dc97394d18276a8606f183119361b0630460",
+    "slices": {
+      "tick": {
+        "historical_char_start": 18039,
+        "historical_char_end": 18778,
+        "char_start": 18090,
+        "char_end": 18829,
+        "sha256": "a7b249f5c5e7e38b1a24d56ff0f0e83abf9fa88c0818671efdb52ea56dd44597"
+      },
+      "cancel": {
+        "historical_char_start": 48979,
+        "historical_char_end": 49147,
+        "char_start": 49030,
+        "char_end": 49198,
+        "sha256": "093fa946f6bd2e27fe5678118e94706d85afc5a29c17fa9de4c5786b7de29208"
+      }
+    },
+    "escape_condition_unchanged": true
+  },
+  "negatives": [
+    {
+      "case": "old_main",
+      "rejected": "current Main identity mismatch"
+    },
+    {
+      "case": "shifted_tick",
+      "rejected": "entry patch must not move Portal slices"
+    },
+    {
+      "case": "wrong_previous_record",
+      "rejected": "previous NPC record changed"
+    },
+    {
+      "case": "wrong_previous_validator",
+      "rejected": "previous NPC validator changed"
+    },
+    {
+      "case": "historical_npc_checker_new_main_expected_rejection",
+      "rejected": "current Main identity mismatch"
+    }
+  ],
+  "sdk_executed": false
+}

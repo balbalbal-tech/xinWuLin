@@ -1,0 +1,31 @@
+{
+  "scope": "source compatibility only; not a rerun of CPU6, CPU5, Main, keyboard or ACK",
+  "main_repo_path": "client/Business/New_ConfiguredWorldMain.cs",
+  "current_main_sha256": "258768df79a2aee4ed5713107d0dda001cb6a07e3a5d3de2e91b4240a0dc2b71",
+  "historical_main_sha256": "3a44c4719c7fc07d02262d2986c1dc97394d18276a8606f183119361b0630460",
+  "historical_ref": "52233f915da946297ac427ec792540bf41c7ea75",
+  "portal_bindings_sha256": "eeb2b1d1ed4dad9641894c5fd586f15ff83f24a49d3d71353a7f813866957258",
+  "portal_fixture_sha256": "7c4646b1fc451792bb6ee3e7b2cfa760ebbaa66e153d71a6c7dc9fa104715b77",
+  "input_condition": "        if(input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape}&&NewConfiguredPortalFeedback.CanCancelIntent(pendingPortal is not null,travelSent))",
+  "slices": {
+    "tick": {
+      "historical_char_start": 18039,
+      "historical_char_end": 18778,
+      "char_start": 18090,
+      "char_end": 18829,
+      "sha256": "a7b249f5c5e7e38b1a24d56ff0f0e83abf9fa88c0818671efdb52ea56dd44597"
+    },
+    "cancel": {
+      "historical_char_start": 48979,
+      "historical_char_end": 49147,
+      "char_start": 49030,
+      "char_end": 49198,
+      "sha256": "093fa946f6bd2e27fe5678118e94706d85afc5a29c17fa9de4c5786b7de29208"
+    }
+  },
+  "input_condition_sha256": "52cb3d38433799912e9a7fd41f99f4798dca1565a026a169cc8e111d82909de0",
+  "previous_main_sha256": "5d87291f6c89ce57d1225ea3a8fae364afc5989e0e0ec7b67fc6cdfa348614ad",
+  "previous_npc_record_sha256": "15ef12fee75de360bb77da0d9916e51b7b7f6be2480df173826360708ffb3eaa",
+  "previous_npc_validator_sha256": "62ceac938835480218ff2639e8e3000bf4a176c85a313687e05efc0725648579",
+  "readnpc_char_start": 54459
+}

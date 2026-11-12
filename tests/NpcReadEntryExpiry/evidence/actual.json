@@ -1,0 +1,204 @@
+{
+  "scope": "controlled exact ReadNpc entry prefix, actual State/helper/catalog/JSON; Close/status/continuation doubles",
+  "statuses": {
+    "compiler_exit": 0,
+    "cpu_exit": 0,
+    "guard_exit": 0,
+    "readonly_outer_exit": 0
+  },
+  "checks": 5,
+  "expected_lines": [
+    "CHECK expired_click_before_periodic_notice_once",
+    "CHECK exact30_continues_without_deadline_extension",
+    "CHECK pending_click_guard_precedes_expiry",
+    "CHECK ready_health_position_guards_unchanged",
+    "CHECK repeated_closed_click_no_notice_or_continuation",
+    "PASS 5 controlled entry-prefix cases; not Main execution"
+  ],
+  "compiler_log": {
+    "bytes": 129,
+    "sha256": "639a1057553b3150953e279df02edd43540a82579258eb5b22909aac2a0df95f"
+  },
+  "compiler_log_description": "129 bytes compiler banner only; no diagnostic warning/error; not an empty log",
+  "run_log": {
+    "bytes": 297,
+    "sha256": "d33304c1e4bc59faf2b8532e30c7c804f23586b3355875ab56234d37d5af2a63"
+  },
+  "plan_sha256": "7ff4e43479754f2ba11480bde5638ace7951dbcfc9a3d00e613b015d414ff490",
+  "guard_sha256": "26e927d07db1ee1976cb0fb4f2dfaa9e418b91cb84b33c97d0d9a8753604b0a5",
+  "receipt": {
+    "bytes": 9682,
+    "sha256": "b8198560160a07bd20246c2edc5e8275a04b7580769943d1de6b01243eeceae6"
+  },
+  "actual_exec_poll": {
+    "bytes": 1417,
+    "sha256": "74997a177166ce4140171fba3443b45e447c89829acb7c2d5b85d34dfb0f4d24"
+  },
+  "final_outer": {
+    "bytes": 400,
+    "sha256": "cffec2fff3cfaebc8b29ac4edcbcb6cb16ab726a9f2764295eb730aa27b58db5"
+  },
+  "independent_cleanup": {
+    "bytes": 1848,
+    "sha256": "aafa9d810cb1e6a2e405295f0e866ce0a852eb0f92b5cf962fea7b178283299b"
+  },
+  "independent_cleanup_exec": {
+    "bytes": 2614,
+    "sha256": "7458515d30db2175bdc35c77b310055cad02f00b17c8f78aa49ffe085e031f4e"
+  },
+  "terminal": {
+    "status": "NPC_READ_ENTRY5_ACCEPTED",
+    "result_sha256": "b8198560160a07bd20246c2edc5e8275a04b7580769943d1de6b01243eeceae6",
+    "lock_released": true,
+    "lock_closed": true,
+    "final_pre_release_elapsed_seconds": 6.609716213999491
+  },
+  "raw_identity": {
+    "status": "RAW_PE_PDB_SOURCE_IDENTITY_ONLY",
+    "mvid": "5cbcb759-fd20-475f-abf6-365e5210c02d",
+    "documents": {
+      "tests/NpcReadEntryExpiry/GlobalUsings.cs": "12b882f8b2d0f28ebdd076752f98d3a69d2714fd250d0f25075678f7ab140195",
+      "tests/NpcReadEntryExpiry/MainReadEntrySlice.cs": "15a9a74836a97ef890ca664fddc20a989c8a97185d9114240663d11b6b9f77e4",
+      "tests/NpcReadEntryExpiry/New_ConfiguredNpcReadClientState.cs": "af829e6ee0c32bbf2e3bfe4911c689ad89959d582e19b8d4f5c798a9ada33ac7",
+      "tests/NpcReadEntryExpiry/New_ConfiguredNpcReadExpiryNotice.cs": "92f75173f268052c39ef99411e226e9efad63279a7c7471ffafa9a9d19956c7c",
+      "tests/NpcReadEntryExpiry/Program.cs": "ed38ea265b593bf0243cbb33e8596b95151ce2cea3e647bbda24cb36a660032c"
+    },
+    "shared": {
+      "assembly_name": "Jianxia2.Shared",
+      "mvid": "bf5518ed-7c95-4588-87c3-a443214e9567"
+    },
+    "loaded": false,
+    "assembly_references": [
+      {
+        "name": "System.Runtime",
+        "version": "8.0.0.0",
+        "culture": "",
+        "flags": 0,
+        "public_key_or_token": "b03f5f7f11d50a3a"
+      },
+      {
+        "name": "Jianxia2.Shared",
+        "version": "1.0.0.0",
+        "culture": "",
+        "flags": 0,
+        "public_key_or_token": ""
+      },
+      {
+        "name": "System.Security.Cryptography",
+        "version": "8.0.0.0",
+        "culture": "",
+        "flags": 0,
+        "public_key_or_token": "b03f5f7f11d50a3a"
+      },
+      {
+        "name": "System.Console",
+        "version": "8.0.0.0",
+        "culture": "",
+        "flags": 0,
+        "public_key_or_token": "b03f5f7f11d50a3a"
+      },
+      {
+        "name": "System.Text.Json",
+        "version": "8.0.0.0",
+        "culture": "",
+        "flags": 0,
+        "public_key_or_token": "cc7b13ffcd2ddd51"
+      },
+      {
+        "name": "System.Linq",
+        "version": "8.0.0.0",
+        "culture": "",
+        "flags": 0,
+        "public_key_or_token": "b03f5f7f11d50a3a"
+      }
+    ],
+    "embedded_sources": [
+      {
+        "document_rid": 1,
+        "name": "tests/NpcReadEntryExpiry/GlobalUsings.cs",
+        "bytes": 112,
+        "sha256": "12b882f8b2d0f28ebdd076752f98d3a69d2714fd250d0f25075678f7ab140195"
+      },
+      {
+        "document_rid": 2,
+        "name": "tests/NpcReadEntryExpiry/MainReadEntrySlice.cs",
+        "bytes": 1161,
+        "sha256": "15a9a74836a97ef890ca664fddc20a989c8a97185d9114240663d11b6b9f77e4"
+      },
+      {
+        "document_rid": 3,
+        "name": "tests/NpcReadEntryExpiry/New_ConfiguredNpcReadClientState.cs",
+        "bytes": 4139,
+        "sha256": "af829e6ee0c32bbf2e3bfe4911c689ad89959d582e19b8d4f5c798a9ada33ac7"
+      },
+      {
+        "document_rid": 4,
+        "name": "tests/NpcReadEntryExpiry/New_ConfiguredNpcReadExpiryNotice.cs",
+        "bytes": 811,
+        "sha256": "92f75173f268052c39ef99411e226e9efad63279a7c7471ffafa9a9d19956c7c"
+      },
+      {
+        "document_rid": 5,
+        "name": "tests/NpcReadEntryExpiry/Program.cs",
+        "bytes": 4003,
+        "sha256": "ed38ea265b593bf0243cbb33e8596b95151ce2cea3e647bbda24cb36a660032c"
+      }
+    ]
+  },
+  "stages": [
+    {
+      "name": "compile",
+      "exit_code": 0,
+      "elapsed_seconds": 0.6357377439999254,
+      "identity": {
+        "pid": 5,
+        "ppid": 2,
+        "group": 5,
+        "session": 5,
+        "start": 4216173,
+        "state": "R",
+        "rss": 0
+      }
+    },
+    {
+      "name": "run",
+      "exit_code": 0,
+      "elapsed_seconds": 0.5555960380006582,
+      "identity": {
+        "pid": 27,
+        "ppid": 2,
+        "group": 27,
+        "session": 27,
+        "start": 4216249,
+        "state": "R",
+        "rss": 0
+      }
+    }
+  ],
+  "peak_group_rss": 159854592,
+  "peak_single_rss": 122425344,
+  "output_allocated_bytes": 4079616,
+  "external_allocated_bytes": 32768,
+  "cleanup_original_identities": [
+    {
+      "pid": 5,
+      "start": 4216173
+    },
+    {
+      "pid": 27,
+      "start": 4216249
+    }
+  ],
+  "independent_cleanup_status": "NPC_READ_ENTRY5_INDEPENDENT_RUNTIME_CLEAR",
+  "main_executed": false,
+  "fullclient_candidate_compiled": false,
+  "portable_msbuild_executed": false,
+  "authenticated_owner_verified": false,
+  "real_transport_executed": false,
+  "raw_identity_path_projection": {
+    "original_report_bytes": 3469,
+    "original_report_sha256": "a88d5770a344fc030818af353b6f8c42268d4b15e63e12cdc861d5c312cc88d7",
+    "source_names": "repository-relative exact published fixture snapshots; original raw document names retained in private verification evidence",
+    "values_and_mvid_unchanged": true
+  }
+}

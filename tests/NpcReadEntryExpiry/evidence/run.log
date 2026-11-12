@@ -1,0 +1,6 @@
+CHECK expired_click_before_periodic_notice_once
+CHECK exact30_continues_without_deadline_extension
+CHECK pending_click_guard_precedes_expiry
+CHECK ready_health_position_guards_unchanged
+CHECK repeated_closed_click_no_notice_or_continuation
+PASS 5 controlled entry-prefix cases; not Main execution
