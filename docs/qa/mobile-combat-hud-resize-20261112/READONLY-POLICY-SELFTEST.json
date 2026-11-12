@@ -1,0 +1,42 @@
+{
+  "scope": "Pure Python terminal/AST policy self-test only; full read_all not executed",
+  "positive_actual_terminal_mapping": {
+    "original_guard_exit": 1,
+    "engine_exit": 0,
+    "receipt_status": "GAMEUI_RESIZE2_14_ACCEPTED",
+    "final_expression_proven_exit": 1,
+    "unique_defect": "final comparison still names old native3 success status",
+    "original_attempt_overall_success": false
+  },
+  "negative_cases": [
+    "receipt_old_status",
+    "receipt_failed_status",
+    "different_guard_bytes",
+    "different_receipt_hash",
+    "late_receipt_error",
+    "whole_limit_exceeded",
+    "cleanup_incomplete",
+    "locked_post_scan_not_empty",
+    "lock_not_released",
+    "independent_scan_not_empty",
+    "independent_flock_false",
+    "independent_original_exit_rewritten",
+    "engine_exit1",
+    "engine_original_start_changed",
+    "guard_exit0_not_original_failure",
+    "late_outer_line",
+    "different_terminal_session",
+    "original_identity_still_present",
+    "extra_command"
+  ],
+  "negative_count": 19,
+  "new_reader_final_exit_truth_table": {
+    "EXACT_HISTORICAL_RESIZE_ENGINE_EVIDENCE_READONLY_ACCEPTED_WITH_ORIGINAL_GUARD_EXIT_1": 0,
+    "GAMEUI_RESIZE2_14_ACCEPTED": 1,
+    "GAMEUI_NATIVE3_16_ACCEPTED": 1,
+    "FAILED": 1,
+    "": 1
+  },
+  "read_all_executed": false,
+  "SDK_or_native_executed": false
+}

@@ -1,0 +1,110 @@
+{
+  "scope": "REAL_GAMEUI_HUD_CONTROLLED_OBSERVATIONS",
+  "contractSha256": "eb5b14c84d282c647ff67f3f283ad342c63c88090d2d2490f4375314632ac5da",
+  "assemblies": [
+    {
+      "name": "MobileCombatHudProbeFixture",
+      "FullName": "MobileCombatHudProbeFixture, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "f2b4c5fb-25d1-4139-a872-2111559d7b65",
+      "rawLocation": "",
+      "evidence": "controlled-deployment-map",
+      "contextType": "GodotPlugins.PluginLoadContext",
+      "deploymentPath": "${NATIVE_OUT}/project/.godot/mono/temp/bin/Debug/MobileCombatHudProbeFixture.dll",
+      "deploymentSha256": "7a385e4f80fd66ba73f3c9fea85ba5157f620d312c54c301e14231efa98ac372",
+      "bytes": 89088
+    },
+    {
+      "name": "Jianxia2.Client",
+      "FullName": "Jianxia2.Client, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "6deae36a-80ac-4636-ac72-c05b8d2eaa0d",
+      "rawLocation": "",
+      "evidence": "controlled-deployment-map",
+      "contextType": "GodotPlugins.PluginLoadContext",
+      "deploymentPath": "${NATIVE_OUT}/project/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "deploymentSha256": "4869195ce40b05d9b88b2083ea78602cb93dee7a9beb1732055fc34bb6d5f4ea",
+      "bytes": 19802112
+    },
+    {
+      "name": "MobileWorldProtocol",
+      "FullName": "MobileWorldProtocol, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "c30b51f3-c8d5-4e61-b886-3e1b4ccede98",
+      "rawLocation": "",
+      "evidence": "controlled-deployment-map",
+      "contextType": "GodotPlugins.PluginLoadContext",
+      "deploymentPath": "${NATIVE_OUT}/project/.godot/mono/temp/bin/Debug/MobileWorldProtocol.dll",
+      "deploymentSha256": "13484b62155c62cf71ea58c3cedccf6936dbaa0ed8e11dd0ccf43abc4dafeda1",
+      "bytes": 254976
+    },
+    {
+      "name": "MobileAttributeProtocol",
+      "FullName": "MobileAttributeProtocol, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "7acc2a22-ac10-4d8a-875d-749175f92c02",
+      "rawLocation": "",
+      "evidence": "controlled-deployment-map",
+      "contextType": "GodotPlugins.PluginLoadContext",
+      "deploymentPath": "${NATIVE_OUT}/project/.godot/mono/temp/bin/Debug/MobileAttributeProtocol.dll",
+      "deploymentSha256": "074f6f35ab7cdc73d7944f69ced93c282ada6be444457132451a55e123fd5ec9",
+      "bytes": 19456
+    },
+    {
+      "name": "Jianxia2.Shared",
+      "FullName": "Jianxia2.Shared, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "917b1390-9f43-44b2-9a4d-6527b5857ac3",
+      "rawLocation": "",
+      "evidence": "controlled-deployment-map",
+      "contextType": "GodotPlugins.PluginLoadContext",
+      "deploymentPath": "${NATIVE_OUT}/project/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll",
+      "deploymentSha256": "a7713130451cbf8f135ec4e3fd2eee980423b86aa37b491ead91e669c3b8ad21",
+      "bytes": 3646976
+    },
+    {
+      "name": "GodotSharp",
+      "FullName": "GodotSharp, Version=4.6.3.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "18a01ae6-5649-4613-9c17-63d1341be793",
+      "rawLocation": "${TOOLS}/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Api/Debug/GodotSharp.dll",
+      "evidence": "actual-location",
+      "contextType": "Internal.Runtime.InteropServices.IsolatedComponentLoadContext",
+      "deploymentPath": "${TOOLS}/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Api/Debug/GodotSharp.dll",
+      "deploymentSha256": "4f4b7bbfd71c7c28623121034931af723c3ca67ea599cf963d672f088b18b0ff",
+      "bytes": 6193152
+    },
+    {
+      "name": "MobileCombatHudBootstrapFixture",
+      "FullName": "MobileCombatHudBootstrapFixture, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "f85e8d70-0f9e-4173-8ef2-261b085c6691",
+      "rawLocation": "",
+      "evidence": "controlled-deployment-map",
+      "contextType": "GodotPlugins.PluginLoadContext",
+      "deploymentPath": "${NATIVE_OUT}/project/.godot/mono/temp/bin/Debug/MobileCombatHudBootstrapFixture.dll",
+      "deploymentSha256": "78037efde79cc16239fd612f4bb880b6ed4f4b0709822faed414bbf38f1092a5",
+      "bytes": 18944
+    },
+    {
+      "name": "System.Private.CoreLib",
+      "FullName": "System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e",
+      "mvid": "b6887050-424e-49d6-93ea-315d650e204d",
+      "rawLocation": "${TOOLS}/dotnet-8.0.428/shared/Microsoft.NETCore.App/8.0.34/System.Private.CoreLib.dll",
+      "evidence": "actual-location",
+      "contextType": "System.Runtime.Loader.DefaultAssemblyLoadContext",
+      "deploymentPath": "${TOOLS}/dotnet-8.0.428/shared/Microsoft.NETCore.App/8.0.34/System.Private.CoreLib.dll",
+      "deploymentSha256": "b1d9ee654f162d62eb445e8d94584cef4e8c7c276d08f0c44b2fe26f5461598c",
+      "bytes": 12775936
+    },
+    {
+      "name": "GodotPlugins",
+      "FullName": "GodotPlugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "8d262a75-e737-4ea9-8930-5eea8a55fd4a",
+      "rawLocation": "${TOOLS}/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Api/Debug/GodotPlugins.dll",
+      "evidence": "actual-location",
+      "contextType": "Internal.Runtime.InteropServices.IsolatedComponentLoadContext",
+      "deploymentPath": "${TOOLS}/Godot_v4.6.3-stable_mono_linux_x86_64/GodotSharp/Api/Debug/GodotPlugins.dll",
+      "deploymentSha256": "aafc84e9ed7251ff2ec7a1579f714cfc2d4cce59b86718b7542bfa697c34610b",
+      "bytes": 12288
+    }
+  ],
+  "gameUiType": "Jianxia2.Client.UI.GameUi",
+  "gameUiModuleMvid": "6deae36a-80ac-4636-ac72-c05b8d2eaa0d",
+  "casesStarted": false,
+  "memoryPeHashProven": false,
+  "actualBackingPathProvenForMappedModules": false
+}

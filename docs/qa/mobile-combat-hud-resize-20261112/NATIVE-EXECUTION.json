@@ -1,0 +1,53 @@
+{
+  "projection": "Actual stage/terminal facts; machine-specific invocation/environment omitted",
+  "supervisor_exit_code": 1,
+  "original_receipt_status": "GAMEUI_RESIZE2_14_ACCEPTED",
+  "original_overall_success": false,
+  "receipt_raw_sha256": "75f68079bcec20003fc48b5d9ebc0223671193c09f9c8861bce1aa80e8b25d85",
+  "raw_execution_record": {
+    "bytes": 1451,
+    "sha256": "63baa33f9e94c04afa4b2eb6b35b9d7348289e1fb9f4e036738b53bc15b4689e"
+  },
+  "stages": [
+    {
+      "name": "native",
+      "exit_code": 0,
+      "seconds": 2.995211568995728,
+      "cleanup_confirmed": true,
+      "empty_scans": 3
+    }
+  ],
+  "total_seconds": 9.330480384000111,
+  "limits": {
+    "whole_seconds": 120,
+    "preflight_seconds": 30,
+    "postflight_seconds": 15,
+    "gc_bytes": 268435456,
+    "single_rss_bytes": 1073741824,
+    "group_rss_bytes": 1342177280,
+    "output_bytes": 134217728,
+    "external_bytes": 65536,
+    "log_bytes": 65536,
+    "identity_bytes": 65536,
+    "receipt_bytes": 262144
+  },
+  "peak_sampled_single_rss_bytes": 510636032,
+  "peak_sampled_group_rss_bytes": 611459072,
+  "max_allocated_bytes": 83877888,
+  "hard_ancestor_cgroup_capacity": "unknown; sampled monitoring, not proven hard native peak",
+  "preflight_scans": [
+    [],
+    [],
+    []
+  ],
+  "final_scans": [
+    [],
+    [],
+    []
+  ],
+  "cleanup_confirmed": true,
+  "lock_released": true,
+  "lock_closed": true,
+  "error": null,
+  "post_error": null
+}

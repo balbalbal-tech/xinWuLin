@@ -1,0 +1,15 @@
+{
+  "scope": "SYNTHETIC_PYTHON_ONLY_NOT_ENGINE",
+  "positive": 1,
+  "negative_count": 7,
+  "rejected": [
+    "nonzero_engine",
+    "failed_guard",
+    "old316_guard_status",
+    "incompletecleanup",
+    "locknotreleased",
+    "lateposterror",
+    "missingpostscan"
+  ],
+  "actual_outer_exec_and_independent_live_cleanup_still_required": true
+}

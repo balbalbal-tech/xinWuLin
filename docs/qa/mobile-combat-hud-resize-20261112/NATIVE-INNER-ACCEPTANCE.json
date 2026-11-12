@@ -1,0 +1,64 @@
+{
+  "status": "REAL_OLD_HUD_RESIZE2_14_4_HEADLESS_PUBLIC_INPUT_VERIFIED",
+  "cases": 2,
+  "business_assertions": 14,
+  "actual_public_input_mouse_pairs": 4,
+  "loaded_modules": 9,
+  "original_resources": 20,
+  "result": {
+    "cases": 2,
+    "checks": 14,
+    "mouse_pairs": 4,
+    "observations": 8,
+    "selected_field_route": {
+      "events": 16,
+      "motions": 8,
+      "button_events": 8,
+      "mouse_pairs": 4,
+      "fields": [
+        "Button",
+        "GlobalX",
+        "GlobalY",
+        "Kind",
+        "Pressed",
+        "WindowId",
+        "X",
+        "Y"
+      ],
+      "object_identity_compared": false
+    },
+    "visible_text_proofs": 3,
+    "nonwhitespace_glyph_rects_checked": 330,
+    "restored_current_visible_required": true,
+    "renderer_pixels_or_all_resources_proven": false
+  },
+  "all_complete_log_lines_lexed": true,
+  "lines_per_log": 28,
+  "combined_complete_log_bytes": 42554,
+  "loaded_identity": {
+    "path": "${NATIVE_OUT}/loaded-identity.json",
+    "bytes": 6014,
+    "sha256": "29cc8da03279d085b9dedb482bccc0a3b8fdb2dde2d1aa3063fb7eb1fbb1fb9f"
+  },
+  "business_report": {
+    "path": "${NATIVE_OUT}/business-result.json",
+    "bytes": 40551,
+    "sha256": "0bb04e43c2ddff8a3ecb5efa9aa9c2340eceaf5bcb1299e67c7987fe8bb516f0"
+  },
+  "stdout": {
+    "path": "${NATIVE_OUT}/native.log",
+    "bytes": 21277,
+    "sha256": "52fba98e482eb572a6c5bd7224398273755500ab21ce4ec257ff3fe93d4f31d3"
+  },
+  "engine_log": {
+    "path": "${NATIVE_OUT}/godot.log",
+    "bytes": 21277,
+    "sha256": "52fba98e482eb572a6c5bd7224398273755500ab21ce4ec257ff3fe93d4f31d3"
+  },
+  "old_3_16_3_counted": false,
+  "Main_auth_Host_Store_network_OSinput_GPU_proven": false,
+  "new_Fuhu_UI_proven": false,
+  "memory_PE_hash_or_actual_backing_path_for_mapped_modules_proven": false,
+  "geometry_scope": "Same old HUD donor, actualroot Window1440x900->960x540->1440x900 with currentcontrolledsnapshot/owner viaObserve; identitytransforms and currentpublicmouse/hover, no forcedFit/Process/focus.",
+  "all_native_resources_released_proven": false
+}

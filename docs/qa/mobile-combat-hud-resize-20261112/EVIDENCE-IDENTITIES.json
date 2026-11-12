@@ -1,0 +1,303 @@
+{
+  "original_files_unchanged": true,
+  "publication_projection": "Symbolic paths and selected technical facts; machine-specific invocation/environment omitted",
+  "files": [
+    {
+      "published_path": "tests/MobileCombatHudResizeView/project/probe/MobileCombatSlotHintProbe.cs",
+      "raw_evidence_id": "${PROBE_PLAN}/project/probe/MobileCombatSlotHintProbe.cs",
+      "raw_bytes": 32864,
+      "raw_sha256": "da97d6f0d1c65f265820a874d091c9ccaff93e1e9c483545e7e296177ffe906c",
+      "published_bytes": 32864,
+      "published_sha256": "da97d6f0d1c65f265820a874d091c9ccaff93e1e9c483545e7e296177ffe906c",
+      "transformation": "byte-exact"
+    },
+    {
+      "published_path": "tests/MobileCombatHudResizeView/project/probe/GlobalUsings.cs",
+      "raw_evidence_id": "${PROBE_PLAN}/project/probe/GlobalUsings.cs",
+      "raw_bytes": 149,
+      "raw_sha256": "1f403405e7c2ca5e425bb95c45d2b73668168f13e407c9fc53e567bf14baf313",
+      "published_bytes": 149,
+      "published_sha256": "1f403405e7c2ca5e425bb95c45d2b73668168f13e407c9fc53e567bf14baf313",
+      "transformation": "byte-exact"
+    },
+    {
+      "published_path": "tests/MobileCombatHudResizeView/project/bootstrap/MobileCombatHudIdentityBootstrap.cs",
+      "raw_evidence_id": "${HISTORICAL_ROOT}/mobile-combat-gameui-external-test-layer-20261112-a1/bootstrap/MobileCombatHudIdentityBootstrap.cs",
+      "raw_bytes": 5097,
+      "raw_sha256": "753551fd4ec29b811eb0b501bb769b03f783191b173a721b101dcff9f75913b8",
+      "published_bytes": 5097,
+      "published_sha256": "753551fd4ec29b811eb0b501bb769b03f783191b173a721b101dcff9f75913b8",
+      "transformation": "byte-exact"
+    },
+    {
+      "published_path": "tests/MobileCombatHudResizeView/project/project.godot",
+      "raw_evidence_id": "${HISTORICAL_ROOT}/mobile-combat-gameui-native3-a6b/deployment-inputs/project.godot",
+      "raw_bytes": 459,
+      "raw_sha256": "8c233697fd47f8a5a79578132a6d06fd4f064c80746b0281dcb27d02aa9615f1",
+      "published_bytes": 459,
+      "published_sha256": "8c233697fd47f8a5a79578132a6d06fd4f064c80746b0281dcb27d02aa9615f1",
+      "transformation": "byte-exact"
+    },
+    {
+      "published_path": "tests/MobileCombatHudResizeView/project/MobileCombatHudIdentityBootstrap.tscn",
+      "raw_evidence_id": "${HISTORICAL_ROOT}/mobile-combat-gameui-native3-a6b/deployment-inputs/MobileCombatHudIdentityBootstrap.tscn",
+      "raw_bytes": 213,
+      "raw_sha256": "2db9316bb5103b50938f6705251ad05057dd0f3b417ec3198b89314346b02012",
+      "published_bytes": 213,
+      "published_sha256": "2db9316bb5103b50938f6705251ad05057dd0f3b417ec3198b89314346b02012",
+      "transformation": "byte-exact"
+    },
+    {
+      "published_path": "tests/MobileCombatHudResizeView/project/MobileCombatHudBootstrapFixture.deps.json",
+      "raw_evidence_id": "${HISTORICAL_ROOT}/mobile-combat-gameui-native3-a6b/deployment-inputs/MobileCombatHudBootstrapFixture.deps.json",
+      "raw_bytes": 4301,
+      "raw_sha256": "e33e76e78641a0aaff2087ff22127989d55d284e651584b547b3f5c1d3fc44b0",
+      "published_bytes": 4301,
+      "published_sha256": "e33e76e78641a0aaff2087ff22127989d55d284e651584b547b3f5c1d3fc44b0",
+      "transformation": "byte-exact"
+    },
+    {
+      "published_path": "tests/MobileCombatHudResizeView/project/MobileCombatHudBootstrapFixture.runtimeconfig.json",
+      "raw_evidence_id": "${HISTORICAL_ROOT}/mobile-combat-gameui-native3-a6b/deployment-inputs/MobileCombatHudBootstrapFixture.runtimeconfig.json",
+      "raw_bytes": 175,
+      "raw_sha256": "f03ddeb1a5e6eee8c66624db773c85ca698887ff2d18a138b8d1850f06150a07",
+      "published_bytes": 175,
+      "published_sha256": "f03ddeb1a5e6eee8c66624db773c85ca698887ff2d18a138b8d1850f06150a07",
+      "transformation": "byte-exact"
+    },
+    {
+      "published_path": "tests/MobileCombatHudResizeView/verification/artifact_parser.py",
+      "raw_evidence_id": "${PROBE_PLAN}/artifact_parser.py",
+      "raw_bytes": 37655,
+      "raw_sha256": "e8844437615d3693b7088fd1e7b2b5b9f54cbec5b968e1ad162b347f3a68b663",
+      "published_bytes": 37655,
+      "published_sha256": "e8844437615d3693b7088fd1e7b2b5b9f54cbec5b968e1ad162b347f3a68b663",
+      "transformation": "byte-exact"
+    },
+    {
+      "published_path": "tests/MobileCombatHudResizeView/verification/verify_components.py",
+      "raw_evidence_id": "${PROBE_PLAN}/verify_components.py",
+      "raw_bytes": 11607,
+      "raw_sha256": "e174b18e2057484b04754f100e2c544a9afcbcee1483dff04174a3438015f070",
+      "published_bytes": 11607,
+      "published_sha256": "e174b18e2057484b04754f100e2c544a9afcbcee1483dff04174a3438015f070",
+      "transformation": "byte-exact"
+    },
+    {
+      "published_path": "tests/MobileCombatHudResizeView/verification/compile_input_semantics.py",
+      "raw_evidence_id": "${PROBE_PLAN}/compile_input_semantics.py",
+      "raw_bytes": 5582,
+      "raw_sha256": "0f6fe401099450c36524fe00d7808c92d0d6bc8d7b5ccbd31f6122bfd205b3a1",
+      "published_bytes": 5582,
+      "published_sha256": "0f6fe401099450c36524fe00d7808c92d0d6bc8d7b5ccbd31f6122bfd205b3a1",
+      "transformation": "byte-exact"
+    },
+    {
+      "published_path": "tests/MobileCombatHudResizeView/verification/strict_logs.py",
+      "raw_evidence_id": "${NATIVE_PLAN}/strict_logs.py",
+      "raw_bytes": 6358,
+      "raw_sha256": "e139cdfeac5d3c9e5f7133d22abd08e0fbc7e065961bb6d9e25441ecb26bd401",
+      "published_bytes": 6358,
+      "published_sha256": "e139cdfeac5d3c9e5f7133d22abd08e0fbc7e065961bb6d9e25441ecb26bd401",
+      "transformation": "byte-exact"
+    },
+    {
+      "published_path": "tests/MobileCombatHudResizeView/verification/resize_report.py",
+      "raw_evidence_id": "${NATIVE_PLAN}/resize_report.py",
+      "raw_bytes": 9797,
+      "raw_sha256": "c85634abf4b99d0dd6a18e07f809e3095aae6f93eb6fab14edd5b394eebe85f0",
+      "published_bytes": 9797,
+      "published_sha256": "c85634abf4b99d0dd6a18e07f809e3095aae6f93eb6fab14edd5b394eebe85f0",
+      "transformation": "byte-exact"
+    },
+    {
+      "published_path": "tests/MobileCombatHudResizeView/verification/LOG-CONTRACT.json",
+      "raw_evidence_id": "${NATIVE_PLAN}/LOG-CONTRACT.json",
+      "raw_bytes": 3830,
+      "raw_sha256": "890a7e2cc38c3337c4cbc050726934ea2eb857ec06971bd7a30715b7c7269ab7",
+      "published_bytes": 3830,
+      "published_sha256": "890a7e2cc38c3337c4cbc050726934ea2eb857ec06971bd7a30715b7c7269ab7",
+      "transformation": "byte-exact"
+    },
+    {
+      "published_path": "tests/MobileCombatHudResizeView/verification/PARSER-SELFTEST.json",
+      "raw_evidence_id": "${NATIVE_PLAN}/PARSER-SELFTEST.json",
+      "raw_bytes": 1463,
+      "raw_sha256": "f937bef692cd99c9e5b53eee41af2286b648e474ac7acf1eecc0130459596aca",
+      "published_bytes": 1463,
+      "published_sha256": "f937bef692cd99c9e5b53eee41af2286b648e474ac7acf1eecc0130459596aca",
+      "transformation": "byte-exact"
+    },
+    {
+      "published_path": "tests/MobileCombatHudResizeView/verification/TERMINAL-SELFTEST.json",
+      "raw_evidence_id": "${NATIVE_PLAN}/TERMINAL-SELFTEST.json",
+      "raw_bytes": 344,
+      "raw_sha256": "1d8ea5932b053774054d7346048a9ac4aa117db0c84c98db84ef93e4a81a7928",
+      "published_bytes": 344,
+      "published_sha256": "1d8ea5932b053774054d7346048a9ac4aa117db0c84c98db84ef93e4a81a7928",
+      "transformation": "byte-exact"
+    },
+    {
+      "published_path": "tests/MobileCombatHudResizeView/recovery/compile-plan.recorded.json",
+      "raw_evidence_id": "${PROBE_PLAN}/PLAN.json",
+      "raw_bytes": 67884,
+      "raw_sha256": "4f9e7d761fd327543a418db3a09a8853e8865b26a151a13bc22bbbc04982d5d7",
+      "published_bytes": 50130,
+      "published_sha256": "529e613b121ec890b649f4f8a0b88bdece83706dbc3bafac77783292b2f52dbc",
+      "transformation": "JSON projection; symbolic paths and selected technical facts; machine-specific invocation/environment omitted"
+    },
+    {
+      "published_path": "tests/MobileCombatHudResizeView/recovery/loaded-contract.recorded.json",
+      "raw_evidence_id": "${NATIVE_PLAN}/loaded-contract.json",
+      "raw_bytes": 19518,
+      "raw_sha256": "eb5b14c84d282c647ff67f3f283ad342c63c88090d2d2490f4375314632ac5da",
+      "published_bytes": 16490,
+      "published_sha256": "7c1a4e3919637e311c5504b5b9ae007db117abedd442b3f29eb354446215f06a",
+      "transformation": "JSON projection; symbolic paths and selected technical facts; machine-specific invocation/environment omitted"
+    },
+    {
+      "published_path": "docs/qa/mobile-combat-hud-resize-20261112/PROBE-METADATA.json",
+      "raw_evidence_id": "${PROBE_OUT}/probe-identity.json",
+      "raw_bytes": 8702,
+      "raw_sha256": "a7feaec351f266608b8c4f774ec2648c8a857e19a65a2f283bec42744bd3a39f",
+      "published_bytes": 7060,
+      "published_sha256": "d10cffb43c9147feb3c11007ce35edf1eb3592bd5cec01d5e3c2f1e8f883992e",
+      "transformation": "JSON projection; symbolic paths and selected technical facts; machine-specific invocation/environment omitted"
+    },
+    {
+      "published_path": "docs/qa/mobile-combat-hud-resize-20261112/BOOTSTRAP-METADATA.json",
+      "raw_evidence_id": "${PROBE_OUT}/existing-bootstrap-identity.json",
+      "raw_bytes": 9220,
+      "raw_sha256": "8ffdb11e7d9320839fd77b4505db3a2de8a91b74a1ac60a619937a2559bb95eb",
+      "published_bytes": 7717,
+      "published_sha256": "2b29d6faee1767bd87849a83d6f2e38f8c69a0378fdc2c30ede1eefbb467cecb",
+      "transformation": "JSON projection; symbolic paths and selected technical facts; machine-specific invocation/environment omitted"
+    },
+    {
+      "published_path": "docs/qa/mobile-combat-hud-resize-20261112/COMPILE-ACCEPTANCE.json",
+      "raw_evidence_id": "${PROBE_OUT}/acceptance.json",
+      "raw_bytes": 23313,
+      "raw_sha256": "945f966ed1f6b33a1de661525beb35cc015be7fe1b86ac4799255d2fb494cc96",
+      "published_bytes": 19841,
+      "published_sha256": "327580a06f97a6c635e188ea5bdce1745131c22b1934f193d38dafdc8eb1978b",
+      "transformation": "JSON projection; symbolic paths and selected technical facts; machine-specific invocation/environment omitted"
+    },
+    {
+      "published_path": "docs/qa/mobile-combat-hud-resize-20261112/LOADED-IDENTITY.json",
+      "raw_evidence_id": "${NATIVE_OUT}/loaded-identity.json",
+      "raw_bytes": 6014,
+      "raw_sha256": "29cc8da03279d085b9dedb482bccc0a3b8fdb2dde2d1aa3063fb7eb1fbb1fb9f",
+      "published_bytes": 5643,
+      "published_sha256": "94354f308c6fb1b44d16a5eafdc40e8af504c09cf6d2bbe57cd0703de6b93b3c",
+      "transformation": "JSON projection; symbolic paths and selected technical facts; machine-specific invocation/environment omitted"
+    },
+    {
+      "published_path": "docs/qa/mobile-combat-hud-resize-20261112/NATIVE-INNER-ACCEPTANCE.json",
+      "raw_evidence_id": "${NATIVE_OUT}/acceptance.json",
+      "raw_bytes": 2505,
+      "raw_sha256": "67d4895b9bbb9283c78214d9c3db60699e9632c52b69716700e1c844d2140178",
+      "published_bytes": 2057,
+      "published_sha256": "5efcf79252c59d16b5086fdd6bd31a170feb90feeb8ac4eb380607caef93d2ba",
+      "transformation": "JSON projection; symbolic paths and selected technical facts; machine-specific invocation/environment omitted"
+    },
+    {
+      "published_path": "docs/qa/mobile-combat-hud-resize-20261112/READONLY-ACCEPTANCE.json",
+      "raw_evidence_id": "${WORKSPACE}/hud-resize-exact-terminal-readonly-review-20261112/READER-STDOUT.json",
+      "raw_bytes": 3207,
+      "raw_sha256": "79ac0dc294519145dd0b76f1ba998ef3464565af82cf9c3270ba281072a2e5d9",
+      "published_bytes": 3205,
+      "published_sha256": "812ff2b99c9298f69488d3c9a1f6cd495cbd625374012287d26113671354ba2c",
+      "transformation": "JSON projection; symbolic paths and selected technical facts; machine-specific invocation/environment omitted"
+    },
+    {
+      "published_path": "docs/qa/mobile-combat-hud-resize-20261112/compile.log",
+      "raw_evidence_id": "${PROBE_OUT}/probe-csc.log",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_bytes": 0,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-exact"
+    },
+    {
+      "published_path": "docs/qa/mobile-combat-hud-resize-20261112/native-stdout.log",
+      "raw_evidence_id": "${NATIVE_OUT}/native.log",
+      "raw_bytes": 21277,
+      "raw_sha256": "52fba98e482eb572a6c5bd7224398273755500ab21ce4ec257ff3fe93d4f31d3",
+      "published_bytes": 21277,
+      "published_sha256": "52fba98e482eb572a6c5bd7224398273755500ab21ce4ec257ff3fe93d4f31d3",
+      "transformation": "byte-exact"
+    },
+    {
+      "published_path": "docs/qa/mobile-combat-hud-resize-20261112/native-engine.log",
+      "raw_evidence_id": "${NATIVE_OUT}/godot.log",
+      "raw_bytes": 21277,
+      "raw_sha256": "52fba98e482eb572a6c5bd7224398273755500ab21ce4ec257ff3fe93d4f31d3",
+      "published_bytes": 21277,
+      "published_sha256": "52fba98e482eb572a6c5bd7224398273755500ab21ce4ec257ff3fe93d4f31d3",
+      "transformation": "byte-exact"
+    },
+    {
+      "published_path": "docs/qa/mobile-combat-hud-resize-20261112/BUSINESS-RESULT.json",
+      "raw_evidence_id": "${NATIVE_OUT}/business-result.json",
+      "raw_bytes": 40551,
+      "raw_sha256": "0bb04e43c2ddff8a3ecb5efa9aa9c2340eceaf5bcb1299e67c7987fe8bb516f0",
+      "published_bytes": 40551,
+      "published_sha256": "0bb04e43c2ddff8a3ecb5efa9aa9c2340eceaf5bcb1299e67c7987fe8bb516f0",
+      "transformation": "byte-exact"
+    },
+    {
+      "published_path": "docs/qa/mobile-combat-hud-resize-20261112/COMPILE-EXECUTION.json",
+      "raw_evidence_id": "${PROBE_OUT}/RECEIPT.json",
+      "raw_bytes": 6721,
+      "raw_sha256": "b2274938bdceef1e6bedfb543a32854f9e133c3daf40792488dfa3d1964b3b68",
+      "published_bytes": 1440,
+      "published_sha256": "3a406af5f5739e557d05c2d17e949c17aad0ec23e74b79908158b2d39e9097a7",
+      "transformation": "JSON projection; symbolic paths and selected technical facts; machine-specific invocation/environment omitted"
+    },
+    {
+      "published_path": "docs/qa/mobile-combat-hud-resize-20261112/COMPILE-CLEANUP.json",
+      "raw_evidence_id": "${PROBE_EVIDENCE}/INDEPENDENT-CLEANUP.json",
+      "raw_bytes": 546,
+      "raw_sha256": "5f85d1b4ef63bb9fcae2cb99cba66bf1aa22c33055f58bb62a802cd03f550705",
+      "published_bytes": 546,
+      "published_sha256": "5f85d1b4ef63bb9fcae2cb99cba66bf1aa22c33055f58bb62a802cd03f550705",
+      "transformation": "JSON projection; symbolic paths and selected technical facts; machine-specific invocation/environment omitted"
+    },
+    {
+      "published_path": "docs/qa/mobile-combat-hud-resize-20261112/NATIVE-EXECUTION.json",
+      "raw_evidence_id": "${NATIVE_OUT}/RECEIPT.json",
+      "raw_bytes": 6400,
+      "raw_sha256": "75f68079bcec20003fc48b5d9ebc0223671193c09f9c8861bce1aa80e8b25d85",
+      "published_bytes": 1434,
+      "published_sha256": "3d7f8a3bdcd9ed7af13aa769e7247eef850fa329b40a8b7fbe267bfd97cf0243",
+      "transformation": "JSON projection; symbolic paths and selected technical facts; machine-specific invocation/environment omitted"
+    },
+    {
+      "published_path": "docs/qa/mobile-combat-hud-resize-20261112/NATIVE-CLEANUP.json",
+      "raw_evidence_id": "${NATIVE_EVIDENCE}/INDEPENDENT-CLEANUP.json",
+      "raw_bytes": 576,
+      "raw_sha256": "cb19ee66c08596bc7b1e22d1f5cda8b658a53e0b94a65f14f84b3b256c0ae2a7",
+      "published_bytes": 526,
+      "published_sha256": "fd16e30808af154f6632e63330c1827fb91425e5c2399175ae42e3a72d3cab8d",
+      "transformation": "JSON projection; symbolic paths and selected technical facts; machine-specific invocation/environment omitted"
+    },
+    {
+      "published_path": "docs/qa/mobile-combat-hud-resize-20261112/READONLY-REVIEW.json",
+      "raw_evidence_id": "${WORKSPACE}/hud-resize-exact-terminal-readonly-review-20261112/REVIEW.md",
+      "raw_bytes": 2895,
+      "raw_sha256": "5c9828493d3aa896ff6ac0322b4c0b52cfcbcc489acda49befbd54c1e1623038",
+      "published_bytes": 1055,
+      "published_sha256": "c5c04c23a67cf55c210f2e75ad06198d4431893d1fa5d1a4f1d1cdee90c2eb3d",
+      "transformation": "JSON projection; symbolic paths and selected technical facts; machine-specific invocation/environment omitted"
+    },
+    {
+      "published_path": "docs/qa/mobile-combat-hud-resize-20261112/READONLY-POLICY-SELFTEST.json",
+      "raw_evidence_id": "${READONLY_READER}/SELFTEST.json",
+      "raw_bytes": 1338,
+      "raw_sha256": "1c207967e89db18e9463e32c430d690220dfc26ceec5639f0e5a68f26ac2c845",
+      "published_bytes": 1338,
+      "published_sha256": "1c207967e89db18e9463e32c430d690220dfc26ceec5639f0e5a68f26ac2c845",
+      "transformation": "JSON projection; symbolic paths and selected technical facts; machine-specific invocation/environment omitted"
+    }
+  ]
+}

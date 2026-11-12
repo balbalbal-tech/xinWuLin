@@ -1,0 +1,145 @@
+{
+  "state": "SOURCE_DERIVED_FULL_LINE_LEXER_CONTRACT_NOT_NATIVE_EVIDENCE",
+  "line_count_including_single_empty_separator": 28,
+  "nonempty_lines": 27,
+  "sequence": [
+    {
+      "kind": "banner",
+      "text": "Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org"
+    },
+    {
+      "kind": "empty_header_separator",
+      "text": ""
+    },
+    {
+      "kind": "loaded",
+      "text": "LOADED MOBILE GAMEUI EXACT ASSEMBLIES"
+    },
+    {
+      "kind": "observation",
+      "label": "original_open"
+    },
+    {
+      "kind": "case",
+      "text": "CASE HUD_RESIZE shrink"
+    },
+    {
+      "kind": "observation",
+      "label": "shrink_resized_before_observe"
+    },
+    {
+      "kind": "observation",
+      "label": "shrink_observed_stationary"
+    },
+    {
+      "kind": "check",
+      "text": "CHECK HUD_RESIZE shrink_same_owner_source_hint_snapshot"
+    },
+    {
+      "kind": "check",
+      "text": "CHECK HUD_RESIZE shrink_actual_resize_reprojection_moves_slot_without_input"
+    },
+    {
+      "kind": "check",
+      "text": "CHECK HUD_RESIZE shrink_stationary_hint_current_or_retired"
+    },
+    {
+      "kind": "observation",
+      "label": "shrink_current_denial"
+    },
+    {
+      "kind": "check",
+      "text": "CHECK HUD_RESIZE shrink_current_denial_bounded_or_fail_closed"
+    },
+    {
+      "kind": "check",
+      "text": "CHECK HUD_RESIZE shrink_blocked_current_mouse_pair_no_cast"
+    },
+    {
+      "kind": "check",
+      "text": "CHECK HUD_RESIZE shrink_enabled_current_mouse_pair_once"
+    },
+    {
+      "kind": "case",
+      "text": "CASE HUD_RESIZE restore"
+    },
+    {
+      "kind": "observation",
+      "label": "restore_resized_before_observe"
+    },
+    {
+      "kind": "observation",
+      "label": "restore_observed_stationary"
+    },
+    {
+      "kind": "check",
+      "text": "CHECK HUD_RESIZE restore_same_owner_source_hint_snapshot"
+    },
+    {
+      "kind": "check",
+      "text": "CHECK HUD_RESIZE restore_actual_resize_reprojection_moves_slot_without_input"
+    },
+    {
+      "kind": "check",
+      "text": "CHECK HUD_RESIZE restore_stationary_hint_current_or_retired"
+    },
+    {
+      "kind": "observation",
+      "label": "restore_current_denial"
+    },
+    {
+      "kind": "check",
+      "text": "CHECK HUD_RESIZE restore_current_denial_bounded_or_fail_closed"
+    },
+    {
+      "kind": "check",
+      "text": "CHECK HUD_RESIZE restore_blocked_current_mouse_pair_no_cast"
+    },
+    {
+      "kind": "check",
+      "text": "CHECK HUD_RESIZE restore_enabled_current_mouse_pair_once"
+    },
+    {
+      "kind": "observation",
+      "label": "before_retirement"
+    },
+    {
+      "kind": "check",
+      "text": "CHECK HUD_RESIZE retirement_detaches_current_owner_and_clears_castable"
+    },
+    {
+      "kind": "check",
+      "text": "CHECK HUD_RESIZE retirement_frees_observed_source_button_hint"
+    },
+    {
+      "kind": "pass",
+      "text": "PASS MOBILE_COMBAT_HUD_RESIZE 2 14 4"
+    }
+  ],
+  "observation_prefix": "OBS HUD_RESIZE ",
+  "observation_labels": [
+    "original_open",
+    "shrink_resized_before_observe",
+    "shrink_observed_stationary",
+    "shrink_current_denial",
+    "restore_resized_before_observe",
+    "restore_observed_stationary",
+    "restore_current_denial",
+    "before_retirement"
+  ],
+  "observation_input_counts": [
+    1,
+    1,
+    1,
+    2,
+    9,
+    9,
+    10,
+    16
+  ],
+  "combined_dual_log_cap": 65536,
+  "observation_line_cap_including_prefix_newline": 4096,
+  "observation_bytes_per_log": 24576,
+  "unknown_line_policy": "Reject every non-allowlisted full line, including unknown ordinarytext and warnings/errors/FAIL before orafterPASS. No filtering, trimming, prefix-only acceptance or extraempty lines.",
+  "line_endings": "Strict UTF8 without BOM; LF only; finalnewline required; each line accounted for."
+}

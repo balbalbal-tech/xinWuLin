@@ -1,0 +1,20 @@
+{
+  "original_guard_sha256": "120672bd93f7be4ec561a1f3fd5346faf0b58fcaa4d33d0dbf819929bcb4a927",
+  "original_plan_sha256": "6c2ee96dd5471218b1109f918b151268aa15caeb89820e117f0bb20a1a16e986",
+  "original_freeze_sha256": "9b5c9d49e6b3b271813ce1f812db67ad6198307c643ee09dad75ac76db2f36fb",
+  "original_receipt_sha256": "75f68079bcec20003fc48b5d9ebc0223671193c09f9c8861bce1aa80e8b25d85",
+  "actual_engine_exit": 0,
+  "actual_supervisor_exit": 1,
+  "original_receipt_status": "GAMEUI_RESIZE2_14_ACCEPTED",
+  "success_assignment": "receipt['status']='GAMEUI_RESIZE2_14_ACCEPTED'",
+  "final_return": "return 0 if receipt['status']=='GAMEUI_NATIVE3_16_ACCEPTED' else 1",
+  "direct_entrypoint": "if __name__=='__main__':sys.exit(main())",
+  "determinate_original_return": 1,
+  "original_overall_success": false,
+  "original_files_unchanged": true,
+  "separate_readonly_reader_exit": 0,
+  "separate_reader_source_sha256": "bebbc6abe5d6bac4ebcd3138ff316c5b0896119fedb0974d754c2c882ca2c134",
+  "separate_reader_stdout_sha256": "79ac0dc294519145dd0b76f1ba998ef3464565af82cf9c3270ba281072a2e5d9",
+  "not_general_exit1_allowance": true,
+  "future_policy": "One constant must drive success assignment, printed result, final exit policy and outer expectations; test the complete successful return path, not only a status assignment diff."
+}

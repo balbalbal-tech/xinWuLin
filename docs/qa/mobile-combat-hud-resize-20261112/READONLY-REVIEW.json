@@ -1,0 +1,21 @@
+{
+  "raw_review_sha256": "5c9828493d3aa896ff6ac0322b4c0b52cfcbcc489acda49befbd54c1e1623038",
+  "outcome": "Independent full read-only recovery actually executed exit0; original native engine0/guard1 retained",
+  "reader_source_sha256": "bebbc6abe5d6bac4ebcd3138ff316c5b0896119fedb0974d754c2c882ca2c134",
+  "reader_stdout_sha256": "79ac0dc294519145dd0b76f1ba998ef3464565af82cf9c3270ba281072a2e5d9",
+  "reader_stdout_bytes": 3207,
+  "preserved_files": 93,
+  "inputs": 1323,
+  "source_inventory": 412,
+  "tools_inventory": 4778,
+  "checked": [
+    "Exact original guard/receipt/final output identity",
+    "AST success-assignment versus old-name final return and direct main exit",
+    "Full original raw/deployment/loaded/log/resize result revalidation",
+    "Historical independent live cleanup retained, not newly performed",
+    "One actual terminal positive and 19 negative acceptance tests",
+    "New reader single success constant yields final exit0; other statuses yield1"
+  ],
+  "new_engine_run": false,
+  "original_overall_window_success": false
+}
