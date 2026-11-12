@@ -1,0 +1,99 @@
+{
+  "status": "ACTUAL_HEADLESS_COMPONENT_UI_PASS",
+  "date": "2026-11-12",
+  "component": "TrainingConfirmClose",
+  "production_changes": 0,
+  "cases": 2,
+  "business_assertions": 12,
+  "case_names": [
+    "equip_confirm_close_late",
+    "unequip_confirm_close_late"
+  ],
+  "setup_geometry_font_identity_cleanup_counted_as_business": false,
+  "compiler_commands_exit": [
+    0,
+    0,
+    0
+  ],
+  "compiler_warning_error_info_diagnostics": 0,
+  "compile_total_seconds": 5.768,
+  "component_sha256": "9ebfd1ada4321a91c0ceaffcd8b949e30c267e86764989f37ff1d4cac0bf7f61",
+  "pdb_sha256": "ff8c05af2467f1a500413f1b394c754acec39b06f4fe81e7804fa4b46f093153",
+  "mvid": "5bacda9e-9db8-4708-86eb-48b645be4d26",
+  "pdb_guid": "2651be8e-62c3-4301-8463-9c5dbf8abb20",
+  "pdb_original_documents": 16,
+  "pdb_generated_documents": 26,
+  "pdb_embedded_documents": 42,
+  "input_identity_resource_sha256": "6275b7354f22e233f4ff413179a213b990704513102b00502dfb834cb3d37827",
+  "shared_sha256": "a47504ed54fe21a8eb06d5c40640dd20b776164673ae0c1e3c3868d3e23310a7",
+  "shared_pdb_documents": 272,
+  "shared_resources": 11,
+  "native_exit_code": 0,
+  "native_engine_seconds": 2.132,
+  "native_total_seconds": 5.119,
+  "compile_receipt_sha256": "c9280752e7b87722b2b8976af7c597062650973c6dd076cb356842760c396216",
+  "metadata_receipt_sha256": "e81270b328a02611318da63654cac13f66718e1fd97b4d6707f451c70a756c01",
+  "native_receipt_sha256": "869e509ca956189ccb66315a05c7938838b116f5e1ff1ca0512f69a23be708c2",
+  "native_acceptance_sha256": "5c58b44d0a5e7d4e35bc827b22abdacfa6667184b0bcd123ef1c4832d072fe18",
+  "loaded_identity_sha256": "b391d45728cbe3925ffc5546b69d7e8f2c231ad6b31973717c52a961598d52f1",
+  "outer_verification_sha256": "14176d42bc089026b42810e5180a0521e8ebdc28631b3ada45182a887b372404",
+  "case_output_sha256": "4ad82d53ed06c23cddcef729acc6503abdaea31b104a0b095193c878201b6ca1",
+  "stdout_engine_logs_byte_identical": true,
+  "each_full_log_bytes": 7483,
+  "ordered_requests_each_case": [
+    "Read1",
+    "Prepare2",
+    "Confirm3",
+    "Read4"
+  ],
+  "no_Cancel_while_Confirm_pending": true,
+  "actual_confirm_pressed_signals_each_case": 2,
+  "actual_Confirm_requests_each_case": 1,
+  "later_disabled_pressed_signals_each_case": 0,
+  "actual_mouse": "Viewport.PushInput, real motion/press/release, exact button hover, actual960x540 viewport",
+  "reply_scope": "synthetic codec-roundtripped reply, real reducer validates correlation/conservation; not server durable acceptance",
+  "real_methods": [
+    "NewTrainingEquipmentView",
+    "NewTrainingEquipmentClientState",
+    "exact Main OpenTrainingEquipment",
+    "exact Main RefreshTrainingEquipment",
+    "exact Main CloseTrainingEquipment"
+  ],
+  "explicit_suppliers": [
+    "authenticated context/world admission",
+    "send recorder without network",
+    "protocol reply supplier",
+    "no-op route/menu sinks",
+    "appearance invocation counter without Actor",
+    "zero TimeProvider"
+  ],
+  "native_observation_limits": {
+    "full_Main": false,
+    "actual_authentication": false,
+    "Host": false,
+    "Store": false,
+    "TCP": false,
+    "real_Actor_appearance": false,
+    "bag_transaction_join": false,
+    "TTL": false,
+    "character_switch_or_map_travel": false,
+    "OS_input": false,
+    "GPU_or_pixels": false,
+    "mapped_module_actual_backing_path": false,
+    "every_loaded_IL_byte": false
+  },
+  "cleanup": {
+    "three_empty_scans": true,
+    "survivors": 0,
+    "singleton_released_and_outer_reacquired": true,
+    "baseline412_tools4778_inputs62_compile64_unchanged": true
+  },
+  "resource_accounting": {
+    "whole_candidate_bytes_after_native": 23337881,
+    "max_sampled_group_guard_rss_bytes": 265064448,
+    "max_sampled_single_rss_bytes": 238886912,
+    "combined_log_bytes": 14966,
+    "hard_cgroup_capacity_known": false,
+    "budget_enforcement": "sampled watchdog, not kernel-enforced RSS/write caps"
+  }
+}

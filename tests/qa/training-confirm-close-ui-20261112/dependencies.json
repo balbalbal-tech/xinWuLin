@@ -1,0 +1,167 @@
+{
+  "repository": "balbalbal-tech/xinWuLin",
+  "read_at_commit": "54ef2e614c545abc43c87230ffa8c2572137aa5d",
+  "critical_source_rechecked_at": "23c48abe380005cc868917165bca0a456bef3108",
+  "production_changes": 0,
+  "production_sources": [
+    {
+      "repository_path": "client/Business/NewTrainingEquipmentAppearanceState.cs",
+      "bytes": 4845,
+      "sha256": "97b64b47f4a421d90f2fa0f5ddb5fe289029ec594333c7b66d998fe55e12c299",
+      "git_blob": "32ff8f36bf436d268123bc4e8ebedbf643c221a2"
+    },
+    {
+      "repository_path": "client/Business/NewTrainingEquipmentClientState.cs",
+      "bytes": 17109,
+      "sha256": "7c4e26c6b2085919c0bc94b7b222e910865a6759e22154c4d055c0890b0afcda",
+      "git_blob": "d9f7286962ee6d5c0fe1511cdd50ce2b0abff785"
+    },
+    {
+      "repository_path": "client/Business/NewTrainingRejectionGuidance.cs",
+      "bytes": 1840,
+      "sha256": "336ccd223b79e2925e85a718cffe424ee8dd240da6cc951a1a8c46b0e3b961a8",
+      "git_blob": "50f7a8302fbcb3bb3470ce8a104f15fc419adc25"
+    },
+    {
+      "repository_path": "client/UI/NewTrainingEquipmentView.cs",
+      "bytes": 6424,
+      "sha256": "b8c15a0893d615ed0c8b2f80efaeddd47a8908d9e1c20fdf20a0e972e225ca4f",
+      "git_blob": "29a90ac89ede28d84d47b7987f7c3a0daf29532d"
+    },
+    {
+      "repository_path": "client/UI/SourceFonts.cs",
+      "bytes": 2543,
+      "sha256": "a477f5efc4b84acb906aab4e889fe9a1249e3ed274ff03dee7a86d08a2adef94",
+      "git_blob": "366d274c1d212fce16b2a359ad97ca8d702f6cf3"
+    },
+    {
+      "repository_path": "client/UI/SourceIcons.cs",
+      "bytes": 12615,
+      "sha256": "c6d000c491c08767cd6bb86f76bdfea72b1582af2e25f62239052f186311e4e8",
+      "git_blob": "6c36d8ba8ab1d3c4d30a364a114c0c025b3be4c5"
+    },
+    {
+      "repository_path": "client/UI/Ui.cs",
+      "bytes": 7370,
+      "sha256": "5410d47bf322df5d7ce5597c2e314963c50d86e08573b2d0edeaa54316f37d05",
+      "git_blob": "3f8aea031721c85f9cdb727eab2deaadceeed18b"
+    },
+    {
+      "repository_path": "client/World/AssetFile.cs",
+      "bytes": 5722,
+      "sha256": "63dd42cbfa9f14d52d6d258e54b4fc52aac71b77f52b1131b698ea9ea206cf31",
+      "git_blob": "47a4e51297eb3eb8c8954cc82e36cd59d578e578"
+    }
+  ],
+  "fixture_sources": [
+    {
+      "path": "AssemblyInfo.cs",
+      "bytes": 188,
+      "sha256": "727fe321ba1ec53ab96cab464c0ff7405218ee079483b64737ee5c22fb8b05b9"
+    },
+    {
+      "path": "Bootstrap.cs",
+      "bytes": 563,
+      "sha256": "19455fdbdecf05ff057970c4d646c21c922663264525f45bce14718e9a3cd4d3"
+    },
+    {
+      "path": "GlobalUsings.cs",
+      "bytes": 180,
+      "sha256": "bc6b7a56d3c90e03b045f7ea9de01d596ed778db0bcf447af91591aff6d91b89"
+    },
+    {
+      "path": "NewConfiguredWorldMain.UiMethods.cs",
+      "bytes": 3304,
+      "sha256": "6e06fae88b4c466a58cfd340deb9131a96549fda6330cda7e32ee23e452142ac"
+    },
+    {
+      "path": "NewConfiguredWorldMain.cs",
+      "bytes": 5516,
+      "sha256": "50984d1904c9e6a66eb34841bbc3e64227e4df90c9b7898bb6779aefbaed3c33"
+    },
+    {
+      "path": "SuccessorIdentity.cs",
+      "bytes": 7713,
+      "sha256": "267bf49c4443e24bfd16f86ce14218f6594d4005e24bad81f904684bc123b029"
+    },
+    {
+      "path": "TargetFramework.cs",
+      "bytes": 115,
+      "sha256": "f00e553550abd24f476ff3f7e3fa0acd2f82cf55e435b2547e6412faec31f504"
+    },
+    {
+      "path": "TrainingConfirmCloseProbe.cs",
+      "bytes": 17660,
+      "sha256": "8929893d6b1975806329fffdf22b20b8d454dcc0e8411f08991553f465eba0de"
+    }
+  ],
+  "exact_Main_methods": {
+    "source": "client/Business/New_ConfiguredWorldMain.TrainingEquipment.cs",
+    "whole_source_sha256": "2acda334809f40a97c71c5f188fcec29ca00bd83c73d127cfdbd0ff9600d4f56",
+    "fixture_path": "NewConfiguredWorldMain.UiMethods.cs",
+    "candidate_sha256": "6e06fae88b4c466a58cfd340deb9131a96549fda6330cda7e32ee23e452142ac",
+    "spans": [
+      {
+        "method": "OpenTrainingEquipment",
+        "line_start": 56,
+        "line_end": 64,
+        "bytes": 712,
+        "sha256": "c12dde1a38c36a0f3c1076ab66fe5edf62f3645aeb1bd6d0262a12e31972d402"
+      },
+      {
+        "method": "CloseTrainingEquipment",
+        "line_start": 78,
+        "line_end": 81,
+        "bytes": 255,
+        "sha256": "71fcba62cd8d1eb8ceba011887c5bc89a8a1e42a932c6c5b787adeca1c89007b"
+      },
+      {
+        "method": "RefreshTrainingEquipment",
+        "line_start": 84,
+        "line_end": 99,
+        "bytes": 2101,
+        "sha256": "413495c8fa50aeec8bd1c2ce13d981eb29b9bbac13beb0608099fa564062d290"
+      }
+    ]
+  },
+  "assets": [
+    {
+      "repository_path": "client/assets/fonts/simhei.ttf",
+      "project_relative": "assets/fonts/simhei.ttf",
+      "bytes": 9753388,
+      "sha256": "aa4560dd8fe5645745fed3ffa301c3ca4d6c03cbd738145b613303961ba733b8"
+    }
+  ],
+  "toolchain": {
+    "sdk": "8.0.428",
+    "runtime": "8.0.34",
+    "Godot": "4.6.3.stable.mono.official.7d41c59c4",
+    "language": "C#12",
+    "generator_package_sha256": "491c0b9f12582b5044af9034a3bff7e6d9d3fa7f9902f9ad50e55c0483bf5d3d",
+    "generator_dll_sha256": "3d32a37e503f21ccea9cc34bf57b4e929365fd62d04fc0ffaf4883abaf6339ee",
+    "reference_count": 165,
+    "compile_API": "official Release GodotSharp",
+    "runtime_API": "official Debug GodotSharp via official PluginLoadContext",
+    "normal_msbuild_executed": false
+  },
+  "shared_requirement": {
+    "sha256": "a47504ed54fe21a8eb06d5c40640dd20b776164673ae0c1e3c3868d3e23310a7",
+    "pdb_sha256": "838d51e9448397765a9c8c337c4c5d677da72e3c3dd85322aee24e9ace17c58e",
+    "actual_pdb_documents": 272,
+    "embedded_resources": 11
+  },
+  "generator": {
+    "actual_input_documents": 16,
+    "actual_generated_documents": 26,
+    "actual_total_documents": 42,
+    "inputs_checksum": "SHA256",
+    "generated_recorded_checksum": "SHA1 with independent SHA256 and exact embedded byte checks",
+    "future_counts": "discover from each new explicit-source compilation, not a historical admission shortcut",
+    "required_script_paths": [
+      "res://Bootstrap.cs",
+      "res://TrainingConfirmCloseProbe.cs",
+      "res://NewConfiguredWorldMain.cs",
+      "res://client/UI/NewTrainingEquipmentView.cs"
+    ]
+  }
+}

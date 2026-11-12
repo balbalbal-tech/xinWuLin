@@ -1,0 +1,38 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+VIEWPORT_READY actual960x540; real NEW panel; no original-form claim
+TRAINING_SEND {"testCase":"equip_confirm_close_late","RequestId":1,"operation":"Read","action":"None","Map":25,"Epoch":21,"WorldRevision":31,"ExpectedStoreRevision":-1,"emptyTicket":true}
+{"kind":"training_pointer","testCase":"equip_confirm_close_late","phase":"enabled_hover","target":"NewTrainingEquipmentEquip","visible":true,"Disabled":false,"bounds":[298.8111,347.5086,362.3778,27.513885],"viewport":[960,540],"point":[480,361.26556],"hovered":"/root/Bootstrap/@Node@2/TrainingUiFixture/@CanvasLayer@4/ConfiguredTrainingEquipment/NewTrainingEquipmentPanel/@VBoxContainer@6/NewTrainingEquipmentEquip"}
+TRAINING_SEND {"testCase":"equip_confirm_close_late","RequestId":2,"operation":"Prepare","action":"Equip","Map":25,"Epoch":21,"WorldRevision":31,"ExpectedStoreRevision":10,"emptyTicket":true}
+ASSERT equip_confirm_close_late 01_real_action_only_prepare PASS
+{"kind":"training_pointer","testCase":"equip_confirm_close_late","phase":"enabled_hover","target":"NewTrainingEquipmentConfirm","visible":true,"Disabled":false,"bounds":[304.37897,421.87964,351.242,26.668365],"viewport":[960,540],"point":[479.99997,435.2138],"hovered":"/root/Bootstrap/@Node@2/TrainingUiFixture/@CanvasLayer@4/ConfiguredTrainingEquipment/NewTrainingEquipmentPanel/@VBoxContainer@6/NewTrainingEquipmentConfirm"}
+TRAINING_SEND {"testCase":"equip_confirm_close_late","RequestId":3,"operation":"Confirm","action":"Equip","Map":25,"Epoch":21,"WorldRevision":31,"ExpectedStoreRevision":10,"emptyTicket":false}
+{"kind":"training_pointer","testCase":"equip_confirm_close_late","phase":"two_complete_clicks_before_fixture_refresh","target":"NewTrainingEquipmentConfirm","visible":true,"Disabled":false,"bounds":[304.37897,421.87964,351.242,26.668365],"viewport":[960,540],"point":[479.99997,435.2138],"hovered":"/root/Bootstrap/@Node@2/TrainingUiFixture/@CanvasLayer@4/ConfiguredTrainingEquipment/NewTrainingEquipmentPanel/@VBoxContainer@6/NewTrainingEquipmentConfirm"}
+ASSERT equip_confirm_close_late 02_two_real_clicks_one_consumed_confirm PASS
+{"kind":"training_pointer","testCase":"equip_confirm_close_late","phase":"disabled_hover","target":"NewTrainingEquipmentConfirm","visible":true,"Disabled":true,"bounds":[298.8111,418.64203,362.3778,27.513885],"viewport":[960,540],"point":[480,432.399],"hovered":"/root/Bootstrap/@Node@2/TrainingUiFixture/@CanvasLayer@4/ConfiguredTrainingEquipment/NewTrainingEquipmentPanel/@VBoxContainer@6/NewTrainingEquipmentConfirm"}
+ASSERT equip_confirm_close_late 03_disabled_real_click_no_signal_or_request PASS
+{"kind":"training_pointer","testCase":"equip_confirm_close_late","phase":"enabled_hover","target":"NewTrainingEquipmentClose","visible":true,"Disabled":false,"bounds":[298.8111,454.20874,362.3778,27.513885],"viewport":[960,540],"point":[480,467.9657],"hovered":"/root/Bootstrap/@Node@2/TrainingUiFixture/@CanvasLayer@4/ConfiguredTrainingEquipment/NewTrainingEquipmentPanel/@VBoxContainer@6/NewTrainingEquipmentClose"}
+ASSERT equip_confirm_close_late 04_real_close_preserves_pending_no_cancel PASS
+CONTROLLED_REPLY_BOUNDARY equip_confirm_close_late synthetic matched Confirm3; client correlation only; no Host/Store persistence
+ASSERT equip_confirm_close_late 05_correlated_late_reply_stays_hidden PASS
+TRAINING_SEND {"testCase":"equip_confirm_close_late","RequestId":4,"operation":"Read","action":"None","Map":25,"Epoch":21,"WorldRevision":31,"ExpectedStoreRevision":-1,"emptyTicket":true}
+ASSERT equip_confirm_close_late 06_explicit_read_current_projection_no_replay PASS
+CASE equip_confirm_close_late PASS
+TRAINING_SEND {"testCase":"unequip_confirm_close_late","RequestId":1,"operation":"Read","action":"None","Map":25,"Epoch":21,"WorldRevision":31,"ExpectedStoreRevision":-1,"emptyTicket":true}
+{"kind":"training_pointer","testCase":"unequip_confirm_close_late","phase":"enabled_hover","target":"NewTrainingEquipmentUnequip","visible":true,"Disabled":false,"bounds":[298.8111,383.07532,362.3778,27.513885],"viewport":[960,540],"point":[480,396.83228],"hovered":"/root/Bootstrap/@Node@2/TrainingUiFixture/@CanvasLayer@9/ConfiguredTrainingEquipment/NewTrainingEquipmentPanel/@VBoxContainer@11/NewTrainingEquipmentUnequip"}
+TRAINING_SEND {"testCase":"unequip_confirm_close_late","RequestId":2,"operation":"Prepare","action":"Unequip","Map":25,"Epoch":21,"WorldRevision":31,"ExpectedStoreRevision":10,"emptyTicket":true}
+ASSERT unequip_confirm_close_late 01_real_action_only_prepare PASS
+{"kind":"training_pointer","testCase":"unequip_confirm_close_late","phase":"enabled_hover","target":"NewTrainingEquipmentConfirm","visible":true,"Disabled":false,"bounds":[304.37897,421.87964,351.242,26.668365],"viewport":[960,540],"point":[479.99997,435.2138],"hovered":"/root/Bootstrap/@Node@2/TrainingUiFixture/@CanvasLayer@9/ConfiguredTrainingEquipment/NewTrainingEquipmentPanel/@VBoxContainer@11/NewTrainingEquipmentConfirm"}
+TRAINING_SEND {"testCase":"unequip_confirm_close_late","RequestId":3,"operation":"Confirm","action":"Unequip","Map":25,"Epoch":21,"WorldRevision":31,"ExpectedStoreRevision":10,"emptyTicket":false}
+{"kind":"training_pointer","testCase":"unequip_confirm_close_late","phase":"two_complete_clicks_before_fixture_refresh","target":"NewTrainingEquipmentConfirm","visible":true,"Disabled":false,"bounds":[304.37897,421.87964,351.242,26.668365],"viewport":[960,540],"point":[479.99997,435.2138],"hovered":"/root/Bootstrap/@Node@2/TrainingUiFixture/@CanvasLayer@9/ConfiguredTrainingEquipment/NewTrainingEquipmentPanel/@VBoxContainer@11/NewTrainingEquipmentConfirm"}
+ASSERT unequip_confirm_close_late 02_two_real_clicks_one_consumed_confirm PASS
+{"kind":"training_pointer","testCase":"unequip_confirm_close_late","phase":"disabled_hover","target":"NewTrainingEquipmentConfirm","visible":true,"Disabled":true,"bounds":[298.8111,418.64203,362.3778,27.513885],"viewport":[960,540],"point":[480,432.399],"hovered":"/root/Bootstrap/@Node@2/TrainingUiFixture/@CanvasLayer@9/ConfiguredTrainingEquipment/NewTrainingEquipmentPanel/@VBoxContainer@11/NewTrainingEquipmentConfirm"}
+ASSERT unequip_confirm_close_late 03_disabled_real_click_no_signal_or_request PASS
+{"kind":"training_pointer","testCase":"unequip_confirm_close_late","phase":"enabled_hover","target":"NewTrainingEquipmentClose","visible":true,"Disabled":false,"bounds":[298.8111,454.20874,362.3778,27.513885],"viewport":[960,540],"point":[480,467.9657],"hovered":"/root/Bootstrap/@Node@2/TrainingUiFixture/@CanvasLayer@9/ConfiguredTrainingEquipment/NewTrainingEquipmentPanel/@VBoxContainer@11/NewTrainingEquipmentClose"}
+ASSERT unequip_confirm_close_late 04_real_close_preserves_pending_no_cancel PASS
+CONTROLLED_REPLY_BOUNDARY unequip_confirm_close_late synthetic matched Confirm3; client correlation only; no Host/Store persistence
+ASSERT unequip_confirm_close_late 05_correlated_late_reply_stays_hidden PASS
+TRAINING_SEND {"testCase":"unequip_confirm_close_late","RequestId":4,"operation":"Read","action":"None","Map":25,"Epoch":21,"WorldRevision":31,"ExpectedStoreRevision":-1,"emptyTicket":true}
+ASSERT unequip_confirm_close_late 06_explicit_read_current_projection_no_replay PASS
+CASE unequip_confirm_close_late PASS
+PASS training Confirm/Close boundary: 2 cases, 12 business assertions; real View/state and exact Main Open/Refresh/Close; actual mouse; controlled owner/reply/send/appearance suppliers; no fullMain/Host/Store/TCP/OSinput/GPU proof.
