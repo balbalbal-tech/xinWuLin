@@ -1,0 +1,32 @@
+{
+  "r1": {
+    "stage": "guard preflight",
+    "csc_started": false,
+    "exit": 1,
+    "reason": "Required empty external directory not initialized",
+    "receipt": {
+      "bytes": 1869,
+      "sha256": "72fe65e4db2535172e527f3dd336b0f0c38dcf6f0ca4e8dbf0f8c636e2f9ab91"
+    }
+  },
+  "r2": {
+    "stage": "csc",
+    "exit": 1,
+    "error": "CS0104: Environment ambiguous between Godot.Environment and System.Environment",
+    "result": {
+      "bytes": 4940,
+      "sha256": "4e02e4a598e1c423d31bfb5cee7a58fdf09df1405fd81a43f53a587b7a4e79be"
+    },
+    "log": {
+      "bytes": 146,
+      "sha256": "7b7a3083e13b58c5c359a94eaa2d4538bb6ec31a153124cf250da028618a73c8"
+    }
+  },
+  "r3": {
+    "source_change": "Only qualify System.Environment; six assertions unchanged",
+    "compile_exit": 0,
+    "prior_outer_final_status": "MAP25_SORTER_COMPILE_OUTER_ACCEPTED",
+    "status_note": "Legacy final wording only; actual leaf command, type, source and raw identity verified",
+    "pass_before_finally_retained": true
+  }
+}

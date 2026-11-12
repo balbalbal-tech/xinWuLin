@@ -1,0 +1,14 @@
+# Configured actor coordinate leaf6
+
+Six real native checks passed using the existing production MapLoader implementation with explicit fixture field assembly: native25 ground visual offset/Z reflection, synthetic no-sampler fallback, road168/170 entry projection and exact outside-road wrapper errors. No Load method, PNG, mesh, renderer, Main, player Entry, Auth or Store executed. Real map data are limited to configuration/native ground/registered roads; duplicate nearby ground9 tests were deliberately removed. This is not map admission or GPU acceptance.
+
+Only production Loader MVID3bbb23be-f568-40b0-a9fe-2abece979213 and Shared MVID470b77f7-518f-459a-91f9-be0130b6b7f4 were observed from loaded assemblies. Observer MVID90453398-423c-4102-b6d4-8e152b01e55c and the five DLL FullName/hash identities are static raw/deployment bindings, not all-module loaded reflection or memory-PE hashing.
+
+The unchanged observer prints PASS before finally. PASS alone therefore does not prove cleanup. Actual GDScript supervisor ran after Ready returned, freed observer and observed instance invalid, nodes2→2 and orphan nodes0→0; exact cleanup report/line followed PASS. Both logs were identical and free of late ERROR/Exception; engine/guard/outer all exit0 and independent process scans/PID-start disappearance/flock release passed. resource_release_proven=false: count balance is not proof that every native resource/driver allocation was reclaimed.
+
+History retained: r1 never started csc because empty external setup was omitted; r2 csc1 CS0104; r3 only qualified System.Environment and compiled successfully. Six assertions were not reduced. r3 compile outer retained SORTER in its final status string; exact leaf argv/type/source validation succeeded. Historical failures are not relabeled passed.
+
+## Reproduction boundary
+Run python3 -B reproduce.py for static evidence verification. This does not run an engine or SDK. Optional --sdk/--godot-api/--shared/--loader/--generator/--out creates compile inputs and prints a command only. That optional path has not been executed; no rebuilt artifacts or native reproduction is claimed. It does not reproduce the complete historical supervision/pin set. Dependency hashes must match; rebuilt artifacts need new PE/PDB identities, not inherited MVIDs. To prepare runtime inputs separately, map INPUT-IDENTITIES repo paths to your checkout and supply pinned prior artifacts; PRIOR-NATIVE-GROUND-ORACLE is the exact tiny CPU oracle. Emit absolute paths in a local input manifest and set LEAF_INPUT_MANIFEST and a fresh absolute LEAF_CLEANUP_REPORT. Never change the published evidence to pretend a mismatched reconstruction is the historical run. Existing resource files are referenced, not duplicated here.
+
+Production provenance is bound in PRODUCTION-SOURCES and prior docs/qa/map25-finite-loader-20261112.md; prior ground CPU and PNG proofs are separate, not repeated by this test. This package is test/QA only.

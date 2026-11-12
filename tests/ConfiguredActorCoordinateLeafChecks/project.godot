@@ -1,0 +1,9 @@
+config_version=5
+[application]
+config/name="CoordinateLeafChecks"
+run/main_scene="res://Supervisor.tscn"
+[dotnet]
+project/assembly_name="CoordinateLeafChecks"
+[rendering]
+renderer/rendering_method="dummy"
+renderer/rendering_method.mobile="dummy"

@@ -1,0 +1,89 @@
+{
+  "scope": "MAP25_REAL_FOUR_CORE_CONFIGURED_ENTRY_CPU_ONLY",
+  "checks": [
+    "real_native25_selection_not_catalog",
+    "native_navigation_raw_config_pin",
+    "real_four_core_identity_contract",
+    "wrong_resource_identity",
+    "wrong_expected_scene",
+    "production_native_navigation_parsed",
+    "configured_default_entry_ground9",
+    "texture_declarations_only_887_873",
+    "configured_entry_not_legacy_camp_spawn"
+  ],
+  "negatives": [
+    {
+      "name": "wrong_resource_identity",
+      "error": "new_map_bundle_resource_id"
+    },
+    {
+      "name": "wrong_expected_scene",
+      "error": "new_map_bundle_expected_scene"
+    }
+  ],
+  "samples": [
+    {
+      "x": 70.40000534057617,
+      "z": 78.9333381652832,
+      "groundY": 0
+    },
+    {
+      "x": 70.45000534057617,
+      "z": 78.9333381652832,
+      "groundY": 0
+    },
+    {
+      "x": 70.35000534057617,
+      "z": 78.9333381652832,
+      "groundY": 0
+    },
+    {
+      "x": 70.40000534057617,
+      "z": 78.9833381652832,
+      "groundY": 0
+    },
+    {
+      "x": 70.40000534057617,
+      "z": 78.8833381652832,
+      "groundY": 0
+    },
+    {
+      "x": 70.45000534057617,
+      "z": 78.9833381652832,
+      "groundY": 0
+    },
+    {
+      "x": 70.45000534057617,
+      "z": 78.8833381652832,
+      "groundY": 0
+    },
+    {
+      "x": 70.35000534057617,
+      "z": 78.9833381652832,
+      "groundY": 0
+    },
+    {
+      "x": 70.35000534057617,
+      "z": 78.8833381652832,
+      "groundY": 0
+    }
+  ],
+  "ShapeCount": 797,
+  "SurfaceCount": 1272,
+  "configuredEntry": {
+    "x": 70.40000534057617,
+    "z": 78.9333381652832
+  },
+  "legacySpawn": {
+    "x": 61,
+    "z": 49.9
+  },
+  "declaredTextureTargets": 887,
+  "declaredUniqueContent": 873,
+  "textureBytesVerified": false,
+  "textureDecoded": false,
+  "mapLoaded": false,
+  "fullCatalog": false,
+  "playerEntry": false,
+  "storeStarted": false
+}
