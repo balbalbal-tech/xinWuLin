@@ -1,0 +1,97 @@
+{
+  "note": "Machine-specific invocation/environment fields omitted; this is a projection.",
+  "results": {
+    "compile": {
+      "original": {
+        "bytes": 6192,
+        "sha256": "51aecc42399d202f1688463ba1a9e545a0d0869dcebc21dcae161619886dad91"
+      },
+      "status": "EXPLORER_STOP_COMPILE_ACCEPTED",
+      "stage_exit_codes": [
+        0
+      ],
+      "original_outer_exit": 1,
+      "elapsed_seconds": 7.047586075001163,
+      "peak_single_rss": 153014272,
+      "peak_group_rss": 192126976,
+      "output_allocated_bytes": 200704,
+      "cleanup": {
+        "original": {
+          "bytes": 920,
+          "sha256": "0bfe59f0b9507927b4d7fc9bcbf50d18d37b975f8d2e8279eea3e668b21af54e"
+        },
+        "three_empty_scans": true,
+        "identities_gone": true,
+        "flock_reacquired_released": true
+      }
+    },
+    "native": {
+      "original": {
+        "bytes": 5647,
+        "sha256": "dfa630c993c0337b4d7d3434ec03a005181706ee2f9bc4eb8ce5a6c52ed98138"
+      },
+      "status": "EXPLORER_STOP_NATIVE_ACCEPTED",
+      "stage_exit_codes": [
+        0
+      ],
+      "original_outer_exit": 0,
+      "elapsed_seconds": 7.433327313003247,
+      "peak_single_rss": 179077120,
+      "peak_group_rss": 221204480,
+      "output_allocated_bytes": 7884800,
+      "cleanup": {
+        "original": {
+          "bytes": 920,
+          "sha256": "b4a1f7260408f1b4ad155022cc2d974aa65fbdd086edb55740a4d3d1c093039a"
+        },
+        "three_empty_scans": true,
+        "identities_gone": true,
+        "flock_reacquired_released": true
+      }
+    },
+    "full_client": {
+      "original": {
+        "bytes": 16278,
+        "sha256": "d8f35487cd871e09b5aa1f0b6f75baba20c7316942f53cef54145b72b671baf6"
+      },
+      "stage_exit_codes": [
+        0,
+        0
+      ],
+      "original_guard_exit": 1,
+      "original_outer_exit": 1,
+      "error": "KeyError('Jianxia2.Client.Business.NewConfiguredWorldMain')",
+      "elapsed_seconds": 120.342,
+      "peak_rss_bytes": 3027050496,
+      "output_allocated_bytes": 144252928,
+      "source_inputs": 1864,
+      "actual_client_sources": 1531,
+      "required_client_sources": 1528,
+      "only_production_overlay": "client/Business/New_ConfiguredWorldMain.Stop.cs",
+      "cleanup": {
+        "original": {
+          "bytes": 845,
+          "sha256": "7cfdf1da37c5a3c1c23e6524d5b6ae7b04918257639597cdba8eb34944527f86"
+        },
+        "three_empty_scans": true,
+        "identities_gone": true,
+        "flock_reacquired_released": true
+      },
+      "readonly_successor": {
+        "status": "STOP_FULL_CLIENT_READONLY_ARTIFACTS_ACCEPTED_ORIGINAL_GUARD_AND_OUTER_FAILED",
+        "original": {
+          "bytes": 2532343,
+          "sha256": "41f009df44f22e83d10901192143b54451c5141c82c92a8afa2f4efecb79f211"
+        },
+        "actual_exit": 0,
+        "raw_proof_sha256": "a5b4ffad9bbc658aa03a03f97dfa4f9deddcdbb7036681334392e1ab426c812e",
+        "four_complete_PE_PDB": true,
+        "raw_script_registrations": 388,
+        "Main_Stop_methods_with_body_and_exact_PDB_source": 6,
+        "Main_runtime_executed": false
+      }
+    }
+  },
+  "compile_followup": "Original outer exited1 because three static source-check messages preceded final JSON. A separate strict read-only verifier accepted the existing compiled artifacts; no recompile and no rewrite of original outer.",
+  "full_client_compile_executed": true
+}

@@ -23,7 +23,13 @@ public partial class NewConfiguredWorldMain
     }
     private void RefreshExplorerStop(double delta)
     {
-        if(explorerStopButton is not null){explorerStopButton.Visible=ExplorerStopProfile;explorerStopButton.Disabled=!ExplorerStopAllowed;}
+        if(explorerStopButton is not null&&GodotObject.IsInstanceValid(explorerStopButton))
+        {
+            explorerStopButton.Visible=ExplorerStopProfile;
+            explorerStopButton.Disabled=!ExplorerStopAllowed;
+            // NEW local request feedback, not a confirmed stop or an extra action.
+            explorerStopButton.Text=explorerStopPending is not null?"等待停止确认…":"停止步行";
+        }
         if(explorerStopPending is not null&&(explorerStopSeconds+=delta)>10)
         {RetireExplorerStop();Fail("停止步行未获确认；请重新连接核对服务器位置，不自动重试");}
     }
@@ -55,5 +61,11 @@ public partial class NewConfiguredWorldMain
     }
     private void RetireRejectedExplorerStop(NewConfiguredWorldRejected rejected)
     {if(explorerStopPending is{} pending&&pending.Generation==generation&&pending.Epoch==rejected.MapEpoch)RetireExplorerStop();}
-    private void RetireExplorerStop(){explorerStopPending=null;explorerStopSeconds=0;}
+    private void RetireExplorerStop()
+    {
+        explorerStopPending=null;explorerStopSeconds=0;
+        // Retirement may precede the next refresh or follow control disposal.
+        if(explorerStopButton is not null&&GodotObject.IsInstanceValid(explorerStopButton))
+            explorerStopButton.Text="停止步行";
+    }
 }
