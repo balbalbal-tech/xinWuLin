@@ -1,0 +1,173 @@
+{
+  "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "scope": "Static source only; full UTF-8 bytes verified against official blob SHA-1. No engine execution.",
+  "sources": [
+    {
+      "path": "CodeShare/FormManager.cs",
+      "blob": "1352f933389e6575de81f016a0004f01fc583c57",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CodeShare/FormManager.cs",
+      "excerpts": [
+        {
+          "first": 123,
+          "last": 150,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CodeShare/FormManager.cs#L123-L150",
+          "text": "\t\tpublic void ClearCacheForm()\n\t\t{\n\t\t\tDictionary<string, ObjectBundleRef>.Enumerator enumerator = mCacheForms.GetEnumerator();\n\t\t\tList<string> list = new List<string>();\n\t\t\twhile (enumerator.MoveNext())\n\t\t\t{\n\t\t\t\tif (!(enumerator.Current.Key == \"LoadingForm\") && !(enumerator.Current.Key == \"MuAudioController\") && !(enumerator.Current.Key == \"Joystick\"))\n\t\t\t\t{\n\t\t\t\t\tlist.Add(enumerator.Current.Key);\n\t\t\t\t\tenumerator.Current.Value.UnLoadCache();\n\t\t\t\t\tenumerator.Current.Value.UnLoadAsset(isForce: true);\n\t\t\t\t}\n\t\t\t}\n\t\t\tenumerator.Dispose();\n\t\t\tforeach (string item in list)\n\t\t\t{\n\t\t\t\tmCacheForms.Remove(item);\n\t\t\t}\n\t\t\tBubblingBoxManager.Instance.Close();\n\t\t\tPromptBoxMgr.Instance.Close();\n\t\t}\n\n\t\tpublic void ClearAllForms()\n\t\t{\n\t\t\tUIMainLayer.Instance.PopAllFormUntilType(FormType.FORM_TYPE_INVALID);\n\t\t\tClearCacheForm();\n\t\t}\n"
+        },
+        {
+          "first": 182,
+          "last": 237,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CodeShare/FormManager.cs#L182-L237",
+          "text": "\t\tpublic void RemoveForm(Form form)\n\t\t{\n\t\t\tif (mCacheForms.TryGetValue(form.name, out var value))\n\t\t\t{\n\t\t\t\tvalue.RemoveGameObject(form.gameObject);\n\t\t\t\tif (form.ForceDestory())\n\t\t\t\t{\n\t\t\t\t\tmCacheForms.Remove(form.name);\n\t\t\t\t\tvalue.UnLoadAsset(isForce: true);\n\t\t\t\t}\n\t\t\t}\n\t\t\tform.gameObject.SetActive(false);\n\t\t}\n\n\t\tpublic Form GetFreeInCache(string cellPrefabName)\n\t\t{\n\t\t\tForm result = null;\n\t\t\tGameObject val = InitantiateUI(cellPrefabName);\n\t\t\tif ((Object)(object)val != (Object)null)\n\t\t\t{\n\t\t\t\tFormBehaviour component;\n\t\t\t\tresult = ((!((Object)(object)(component = val.GetComponent<FormBehaviour>()) != (Object)null)) ? (val.AddComponent<FormBehaviour>().Create(cellPrefabName) as Form) : (component.Form as Form));\n\t\t\t\tNGUITools.SetActive(val, state: false);\n\t\t\t}\n\t\t\tDebug.Log((object)(\"OpenUI:\" + val));\n\t\t\treturn result;\n\t\t}\n\n\t\tpublic GameObject GetPrefabByName(string prefabName)\n\t\t{\n\t\t\treturn InitantiateUI(prefabName);\n\t\t}\n\n\t\tprivate GameObject InitantiateUI(string name)\n\t\t{\n\t\t\t//IL_003b: Unknown result type (might be due to invalid IL or missing references)\n\t\t\t//IL_0040: Unknown result type (might be due to invalid IL or missing references)\n\t\t\t//IL_0066: Unknown result type (might be due to invalid IL or missing references)\n\t\t\t//IL_0076: Unknown result type (might be due to invalid IL or missing references)\n\t\t\t//IL_0086: Unknown result type (might be due to invalid IL or missing references)\n\t\t\t//IL_0011: Unknown result type (might be due to invalid IL or missing references)\n\t\t\t//IL_0016: Unknown result type (might be due to invalid IL or missing references)\n\t\t\tif (!mCacheForms.TryGetValue(name, out var value))\n\t\t\t{\n\t\t\t\tObject asset = (Object)(object)Addressables.LoadAssetAsync<GameObject>((object)name).WaitForCompletion();\n\t\t\t\tvalue = new ObjectBundleRef();\n\t\t\t\tvalue.m_asset = asset;\n\t\t\t\tmCacheForms[name] = value;\n\t\t\t}\n\t\t\tGameObject obj = value.GetGameObject(name, Vector3.zero, Quaternion.identity);\n\t\t\tobj.transform.SetParent(QueryRoot().transform);\n\t\t\tobj.transform.localPosition = Vector3.zero;\n\t\t\tobj.transform.localScale = Vector3.one;\n\t\t\tobj.transform.localRotation = Quaternion.identity;\n\t\t\treturn obj;\n\t\t}"
+        }
+      ]
+    },
+    {
+      "path": "ObjectBundleRef.cs",
+      "blob": "36957535d70303f3b32ca33793350beed3f62d9c",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjectBundleRef.cs",
+      "excerpts": [
+        {
+          "first": 16,
+          "last": 108,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjectBundleRef.cs#L16-L108",
+          "text": "\t{\n\t\tfor (int i = 0; i < m_Caches.Count; i++)\n\t\t{\n\t\t\tObject.DestroyImmediate((Object)(object)m_Caches[i]);\n\t\t}\n\t\tm_Caches.Clear();\n\t}\n\n\tprivate void RemoveMaterials(GameObject go)\n\t{\n\t\tRenderer[] componentsInChildren = go.GetComponentsInChildren<Renderer>();\n\t\tfor (int i = 0; i < componentsInChildren.Length; i++)\n\t\t{\n\t\t\tMaterial[] materials = componentsInChildren[i].materials;\n\t\t\tfor (int j = 0; j < materials.Length; j++)\n\t\t\t{\n\t\t\t\tObject.DestroyImmediate((Object)(object)materials[j]);\n\t\t\t}\n\t\t}\n\t}\n\n\tpublic bool UnLoadAsset(bool isForce)\n\t{\n\t\tif (Ref != 0 && !isForce)\n\t\t{\n\t\t\treturn false;\n\t\t}\n\t\tfor (int i = 0; i < m_Caches.Count; i++)\n\t\t{\n\t\t\tif (m_isAssetBundle && (Object)(object)m_Caches[i] != (Object)null)\n\t\t\t{\n\t\t\t\tRemoveMaterials(m_Caches[i]);\n\t\t\t}\n\t\t\tObject.DestroyImmediate((Object)(object)m_Caches[i]);\n\t\t}\n\t\tm_Caches.Clear();\n\t\tAddressables.Release<Object>(m_asset);\n\t\tm_asset = null;\n\t\treturn true;\n\t}\n\n\tpublic void RemoveGameObject(GameObject gameObject)\n\t{\n\t\tRef--;\n\t\tif (m_Caches.Count > 10)\n\t\t{\n\t\t\tObject.DestroyImmediate((Object)(object)gameObject);\n\t\t\treturn;\n\t\t}\n\t\tm_Caches.Add(gameObject);\n\t\tif (!AppGame.Instance.IsApplicationQuit)\n\t\t{\n\t\t\tgameObject.transform.parent = AppGame.Instance._CacheRoot.transform;\n\t\t\tgameObject.SetActive(false);\n\t\t}\n\t}\n\n\tpublic GameObject GetGameObject(string prefabName, Vector3 position, Quaternion rotation)\n\t{\n\t\t//IL_00b7: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_00b8: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_00be: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_00c3: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_00ca: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_00d2: Expected O, but got Unknown\n\t\t//IL_0055: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0061: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_006d: Unknown result type (might be due to invalid IL or missing references)\n\t\tRef++;\n\t\twhile (m_Caches.Count > 0)\n\t\t{\n\t\t\tGameObject val = m_Caches[m_Caches.Count - 1];\n\t\t\tif ((Object)(object)val == (Object)null)\n\t\t\t{\n\t\t\t\tm_Caches.RemoveAt(m_Caches.Count - 1);\n\t\t\t\tcontinue;\n\t\t\t}\n\t\t\tval.transform.position = position;\n\t\t\tval.transform.rotation = rotation;\n\t\t\tval.transform.localScale = Vector3.one;\n\t\t\tif (!val.activeSelf)\n\t\t\t{\n\t\t\t\tval.SetActive(true);\n\t\t\t}\n\t\t\tm_Caches.RemoveAt(m_Caches.Count - 1);\n\t\t\treturn val;\n\t\t}\n\t\tGameObject val2 = (GameObject)Object.Instantiate(m_asset, position, rotation);\n\t\t((Object)val2).name = prefabName;\n\t\tval2.SetActive(true);\n\t\treturn val2;\n\t}\n}"
+        }
+      ]
+    },
+    {
+      "path": "CodeShare/AnimationForm.cs",
+      "blob": "50f19d44954a071b84af0faeb4ff43cd851fa01a",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CodeShare/AnimationForm.cs",
+      "excerpts": [
+        {
+          "first": 98,
+          "last": 105,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CodeShare/AnimationForm.cs#L98-L105",
+          "text": "\t\tprivate void CallFinishedBack()\n\t\t{\n\t\t\tif (mIsClosing && !IsPlayingAnimation(mExitAnimation))\n\t\t\t{\n\t\t\t\tOnClose();\n\t\t\t\tmIsClosing = false;\n\t\t\t\tFormManager.Instance.RemoveForm(this);\n\t\t\t}"
+        },
+        {
+          "first": 149,
+          "last": 174,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CodeShare/AnimationForm.cs#L149-L174",
+          "text": "\t\tprotected override void OnClose()\n\t\t{\n\t\t\tmCurAnimationName = \"\";\n\t\t\tbase.OnClose();\n\t\t}\n\n\t\tpublic override void Close()\n\t\t{\n\t\t\tif (!IsClosed())\n\t\t\t{\n\t\t\t\tPreClose();\n\t\t\t\tif (!FormManager.Instance.IsClearingAll && !mCloseImmediately && !string.IsNullOrEmpty(mExitAnimation) && PlayAnimation(mExitAnimation))\n\t\t\t\t{\n\t\t\t\t\tmIsClosing = true;\n\t\t\t\t\tmIsOpening = false;\n\t\t\t\t\treturn;\n\t\t\t\t}\n\t\t\t\tmCloseImmediately = false;\n\t\t\t\tmIsClosing = false;\n\t\t\t\tmIsOpening = false;\n\t\t\t\tOnClose();\n\t\t\t\tFormManager.Instance.RemoveForm(this);\n\t\t\t}\n\t\t}\n\n\t\tpublic virtual void PreClose()"
+        }
+      ]
+    },
+    {
+      "path": "FormBehaviour.cs",
+      "blob": "c8b23b6882bf10ed10edb507a4b68151f23f1afc",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/FormBehaviour.cs",
+      "excerpts": [
+        {
+          "first": 50,
+          "last": 84,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/FormBehaviour.cs#L50-L84",
+          "text": "\tpublic object Form => m_clsInst;\n\n\tpublic object Associate(object clsInst)\n\t{\n\t\tSetup(clsInst);\n\t\tInitialize();\n\t\tif (((Component)this).gameObject.activeInHierarchy)\n\t\t{\n\t\t\tAwake();\n\t\t\tOnEnable();\n\t\t}\n\t\treturn clsInst;\n\t}\n\n\tpublic object Create(string clsName)\n\t{\n\t\treturn Associate(New(clsName));\n\t}\n\n\tpublic object Check(Type t, object obj, GameObject go)\n\t{\n\t\tif (m_clsInst == null)\n\t\t{\n\t\t\tif (string.IsNullOrWhiteSpace(m_clsName))\n\t\t\t{\n\t\t\t\tthrow new NullReferenceException(\"Forget set FormBehaviour `clsName` to \" + t.FullName + \".\" + ((Object)go).name);\n\t\t\t}\n\t\t\tm_clsInst = New(m_clsName);\n\t\t\tInitialize();\n\t\t}\n\t\tif (m_instInterface.funSetParent != null)\n\t\t{\n\t\t\tm_instInterface.funSetParent(obj);\n\t\t}\n\t\treturn m_clsInst;"
+        }
+      ]
+    },
+    {
+      "path": "Session.cs",
+      "blob": "533d3739a90255936c05f68dda97c0abe009aaed",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Session.cs",
+      "excerpts": [
+        {
+          "first": 1,
+          "last": 25,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Session.cs#L1-L25",
+          "text": "using System;\nusing System.Collections.Generic;\nusing UnityEngine;\n\npublic abstract class Session : IDisposable\n{\n\tpublic enum Status\n\t{\n\t\tIdle,\n\t\tConnecting,\n\t\tRunning,\n\t\tDisabled\n\t}\n\n\tprivate KConnection m_connection;\n\n\tprivate Status m_status;\n\n\tprivate readonly MultiBufferQueue<NetPacket> m_packets;\n\n\tprivate readonly Dictionary<uint, NetPacket> m_fragments;\n\n\tprivate bool disposedValue;\n\n\tpublic Session()"
+        }
+      ]
+    },
+    {
+      "path": "CodeShare/Form.cs",
+      "blob": "c86982197c5852a28fe6f724e6cd18d75c1aa3f2",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CodeShare/Form.cs",
+      "excerpts": [
+        {
+          "first": 174,
+          "last": 207,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CodeShare/Form.cs#L174-L207",
+          "text": "\t\tpublic virtual void Open()\n\t\t{\n\t\t\tif (IsClosed())\n\t\t\t{\n\t\t\t\tm_IsMustClose = false;\n\t\t\t\tNGUITools.SetActive(base.gameObject, state: true);\n\t\t\t\tOnOpen();\n\t\t\t}\n\t\t}\n\n\t\tpublic virtual void Close()\n\t\t{\n\t\t\tif (!IsClosed())\n\t\t\t{\n\t\t\t\tOnClose();\n\t\t\t\tFormManager.Instance.RemoveForm(this);\n\t\t\t}\n\t\t}\n\n\t\tprotected virtual void OnOpen()\n\t\t{\n\t\t\tDirty(isImmediate: true);\n\t\t\tRefreshRedDot();\n\t\t}\n\n\t\tprotected virtual void OnClose()\n\t\t{\n\t\t\tSetDepth(0, 0);\n\t\t\tm_onCloseCallBack?.Invoke();\n\t\t}\n\n\t\tpublic virtual bool ForceDestory()\n\t\t{\n\t\t\treturn false;"
+        }
+      ]
+    },
+    {
+      "path": "CodeShare/TableForm.cs",
+      "blob": "2ec33baad2cb8110f4f3049aa98a162be476caba",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CodeShare/TableForm.cs",
+      "excerpts": [
+        {
+          "first": 51,
+          "last": 124,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/CodeShare/TableForm.cs#L51-L124",
+          "text": "\t\tpublic override void Open()\n\t\t{\n\t\t\tif (mParent == null)\n\t\t\t{\n\t\t\t\tif (IsClosed())\n\t\t\t\t{\n\t\t\t\t\tOnEnter();\n\t\t\t\t}\n\t\t\t}\n\t\t\telse\n\t\t\t{\n\t\t\t\tMessageManager.Instance.ShowError(\"only root can open.\");\n\t\t\t}\n\t\t}\n\n\t\tpublic override void Close()\n\t\t{\n\t\t\tif (mParent == null)\n\t\t\t{\n\t\t\t\tif (!IsClosed())\n\t\t\t\t{\n\t\t\t\t\tOnExit();\n\t\t\t\t}\n\t\t\t}\n\t\t\telse\n\t\t\t{\n\t\t\t\tMessageManager.Instance.ShowError(\"only root can close.\");\n\t\t\t}\n\t\t}\n\n\t\tprotected void SwitchTable(FormParamter arg = null)\n\t\t{\n\t\t\tif (!(mNextTable != \"\"))\n\t\t\t{\n\t\t\t\treturn;\n\t\t\t}\n\t\t\tif (CurrentTable == mNextTable && !bForceSwitchTable)\n\t\t\t{\n\t\t\t\tmNextTable = \"\";\n\t\t\t\treturn;\n\t\t\t}\n\t\t\tbForceSwitchTable = false;\n\t\t\tCurrentTable = mNextTable;\n\t\t\tmNextTable = \"\";\n\t\t\tif (Hero.Instance != null && Hero.Instance.Controller != null)\n\t\t\t{\n\t\t\t\tHero.Instance.Controller.m_TutorialComponent.CheckForm();\n\t\t\t}\n\t\t}\n\n\t\tprivate void OnEnter()\n\t\t{\n\t\t\tbase.Open();\n\t\t}\n\n\t\tprotected override void OnReset()\n\t\t{\n\t\t\tbase.OnReset();\n\t\t}\n\n\t\tprotected override void OnOpen()\n\t\t{\n\t\t\tbase.OnOpen();\n\t\t}\n\n\t\tprivate void OnExit()\n\t\t{\n\t\t\tbase.Close();\n\t\t}\n\n\t\tprotected override void OnClose()\n\t\t{\n\t\t\tbase.OnClose();\n\t\t}"
+        }
+      ]
+    },
+    {
+      "path": "RPCSession.cs",
+      "blob": "9a4b0d585f14da82eba005b08fa9d2210e740fd2",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/RPCSession.cs",
+      "excerpts": [
+        {
+          "first": 20,
+          "last": 41,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/RPCSession.cs#L20-L41",
+          "text": "\n\tpublic override void OnDisconnected(KConnection.CloseConnectionBy closeBy)\n\t{\n\t\tbase.OnDisconnected(closeBy);\n\t\tInterruptAllRPCRequests();\n\t}\n\n\tpublic override void Reset()\n\t{\n\t\tbase.Reset();\n\t\tm_allRPCReqs.Clear();\n\t}\n\n\tpublic WaitRPCPacketResp RPCInvokeAndDropNetPacket(NetPacket pck, float timeout = 5f)\n\t{\n\t\tulong num = ++m_rpcSN;\n\t\tm_rpcMetaInfo.Clear();\n\t\tm_rpcMetaInfo.Write(num);\n\t\tSendAndDropNetPacket(pck, m_rpcMetaInfo);\n\t\tWaitRPCPacketResp waitRPCPacketResp = new WaitRPCPacketResp(timeout);\n\t\tm_allRPCReqs.Add(num, waitRPCPacketResp);\n\t\treturn waitRPCPacketResp;"
+        },
+        {
+          "first": 64,
+          "last": 80,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/RPCSession.cs#L64-L80",
+          "text": "\tpublic void OnRPCReply(NetBuffer pck, RPCRespMetaInfo info)\n\t{\n\t\tif (m_allRPCReqs.TryGetValue(info.sn, out var value))\n\t\t{\n\t\t\tvalue.pck = pck;\n\t\t\tvalue.info = info;\n\t\t\tm_allRPCReqs.Remove(info.sn);\n\t\t}\n\t}\n\n\tpublic void InterruptAllRPCRequests()\n\t{\n\t\tforeach (KeyValuePair<ulong, WaitRPCPacketResp> allRPCReq in m_allRPCReqs)\n\t\t{\n\t\t\tallRPCReq.Value.info.err = 2;\n\t\t}\n\t\tm_allRPCReqs.Clear();"
+        }
+      ]
+    },
+    {
+      "path": "WaitRPCPacketResp.cs",
+      "blob": "b660e88b4e04dc0f2c0d57f302e2d59a44128b3d",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/WaitRPCPacketResp.cs",
+      "excerpts": [
+        {
+          "first": 11,
+          "last": 31,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/WaitRPCPacketResp.cs#L11-L31",
+          "text": "\tpublic override bool keepWaiting\n\t{\n\t\tget\n\t\t{\n\t\t\tif (pck != null || info.err != 0)\n\t\t\t{\n\t\t\t\treturn false;\n\t\t\t}\n\t\t\tif (m_timeout < Time.realtimeSinceStartup)\n\t\t\t{\n\t\t\t\tinfo.err = 1;\n\t\t\t\treturn false;\n\t\t\t}\n\t\t\treturn true;\n\t\t}\n\t}\n\n\tpublic WaitRPCPacketResp(float timeout)\n\t{\n\t\tm_timeout = Time.realtimeSinceStartup + timeout;\n\t}"
+        }
+      ]
+    },
+    {
+      "path": "JinJiePage.cs",
+      "blob": "bb387f2e9c725bc81ebbdb9f8e06a38409b1fd11",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/JinJiePage.cs",
+      "excerpts": [
+        {
+          "first": 292,
+          "last": 332,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/JinJiePage.cs#L292-L332",
+          "text": "\tprotected override void OnOpen()\n\t{\n\t\tbase.OnOpen();\n\t\tm_OneKeyUp.SetActive(false);\n\t\twudangdaojiaSkillIndex = 5;\n\t\tm_Tips.SetActive(false);\n\t\tInitForm();\n\t\tSendGetAllSpellInfo();\n\t\tSendGetEquipSpellStoneInfo(delegate\n\t\t{\n\t\t\tInitSpellStonePart();\n\t\t});\n\t\tisFirstClick = true;\n\t\tlastWuGongData = null;\n\t\tif (m_itemInst != null)\n\t\t{\n\t\t\tOpenSpellBagForm(m_itemInst);\n\t\t}\n\t}\n\n\tpublic override void SetupArg(FormParamter p)\n\t{\n\t\tbase.SetupArg(p);\n\t\tif (p.mArg0 != null)\n\t\t{\n\t\t\tm_itemInst = (Item)p.mArg0;\n\t\t\tisIncludeEquip = false;\n\t\t}\n\t\tif (p.mArg1 != null)\n\t\t{\n\t\t\tisIncludeEquip = (bool)p.mArg1;\n\t\t}\n\t}\n\n\tprotected override void OnClose()\n\t{\n\t\tbase.OnClose();\n\t\tm_spellChoseForm?.Close();\n\t\tm_spellitemBagForm?.Close();\n\t\tm_itemInst = null;\n\t}"
+        },
+        {
+          "first": 618,
+          "last": 724,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/JinJiePage.cs#L618-L724",
+          "text": "\tprivate void UprgideSpell(uint id, bool isOneKey = false)\n\t{\n\t\tmCurId = id;\n\t\tuint num = 0u;\n\t\tulong num2 = 0uL;\n\t\tulong money = 0uL;\n\t\tuint spellid = lastWuGongData.spellStudy.spellid;\n\t\tif (SpellState.Instance.allSpellLearnInfos.TryGetValue(spellid, out var value))\n\t\t{\n\t\t\tnum = value.spellLevel + value.extLevel;\n\t\t}\n\t\tSpellCost entry = DBMgr.Instance.tblSpellCost.GetEntry(spellid * 100 + num + 1);\n\t\tif (entry != null)\n\t\t{\n\t\t\tif ((Object)(object)m_NeedExp != (Object)null)\n\t\t\t{\n\t\t\t\tnum2 = entry.costExp;\n\t\t\t}\n\t\t\tif ((Object)(object)m_NeedMoney != (Object)null)\n\t\t\t{\n\t\t\t\tmoney = entry.costMoney;\n\t\t\t}\n\t\t}\n\t\tif (!isOneKey)\n\t\t{\n\t\t\tstring des = StringBuilderManager.Format(TextMgr.GetText4UI(Text4UI.SkillUpgrad_Text_1), GameTools.MoneyFormatAllString((long)money), num2);\n\t\t\tMessageManager.Instance.PopSngxMsgBox(des, TextMgr.GetText4UI(Text4UI.Common_Disagree), null, TextMgr.GetText4UI(Text4UI.Common_Agree), delegate\n\t\t\t{\n\t\t\t\tSpellLevelup();\n\t\t\t}, null, MessageBox.DontPromptType.DONT_PROMPT_NONE, null, leftCownDown: false);\n\t\t}\n\t\telse\n\t\t{\n\t\t\tSpellLeveluOneKey(id);\n\t\t}\n\t}\n\n\tprivate void StudySpellNoBox(uint id)\n\t{\n\t\tmCurId = id;\n\t\tuint num = 0u;\n\t\tuint spellid = lastWuGongData.spellStudy.spellid;\n\t\tif (SpellState.Instance.allSpellLearnInfos.TryGetValue(spellid, out var value))\n\t\t{\n\t\t\tnum = value.spellLevel + value.extLevel;\n\t\t}\n\t\tSpellCost entry = DBMgr.Instance.tblSpellCost.GetEntry(spellid * 100 + num + 1);\n\t\tif (entry != null)\n\t\t{\n\t\t\tif ((Object)(object)m_NeedExp != (Object)null)\n\t\t\t{\n\t\t\t\t_ = entry.costExp;\n\t\t\t}\n\t\t\tif ((Object)(object)m_NeedMoney != (Object)null)\n\t\t\t{\n\t\t\t\t_ = entry.costMoney;\n\t\t\t}\n\t\t}\n\t\tStudy(id);\n\t}\n\n\tprivate void StudySpell(uint id, bool isOneKey = false)\n\t{\n\t\tmCurId = id;\n\t\tuint num = 0u;\n\t\tulong num2 = 0uL;\n\t\tulong money = 0uL;\n\t\tuint spellid = lastWuGongData.spellStudy.spellid;\n\t\tif (SpellState.Instance.allSpellLearnInfos.TryGetValue(spellid, out var value))\n\t\t{\n\t\t\tnum = value.spellLevel + value.extLevel;\n\t\t}\n\t\tSpellCost entry = DBMgr.Instance.tblSpellCost.GetEntry(spellid * 100 + num + 1);\n\t\tif (entry != null)\n\t\t{\n\t\t\tif ((Object)(object)m_NeedExp != (Object)null)\n\t\t\t{\n\t\t\t\tnum2 = entry.costExp;\n\t\t\t}\n\t\t\tif ((Object)(object)m_NeedMoney != (Object)null)\n\t\t\t{\n\t\t\t\tmoney = entry.costMoney;\n\t\t\t}\n\t\t}\n\t\tif (!isOneKey)\n\t\t{\n\t\t\tstring des = StringBuilderManager.Format(TextMgr.GetText4UI(Text4UI.SkillUpgrad_Text_1), GameTools.MoneyFormatAllString((long)money), num2);\n\t\t\tMessageManager.Instance.PopSngxMsgBox(des, TextMgr.GetText4UI(Text4UI.Common_Disagree), null, TextMgr.GetText4UI(Text4UI.Common_Agree), delegate\n\t\t\t{\n\t\t\t\tStudy(id);\n\t\t\t}, null, MessageBox.DontPromptType.DONT_PROMPT_NONE, null, leftCownDown: false);\n\t\t}\n\t\telse\n\t\t{\n\t\t\tStudy(id, isOneKey: true);\n\t\t}\n\t}\n\n\tprivate void SpellLevelup()\n\t{\n\t\tNetPacket netPacket = NetPacket.New(418);\n\t\tnetPacket.Write(mCurId);\n\t\tGameSession.Instance.AsyncRPCInvokeAndCheck(netPacket, delegate\n\t\t{\n\t\t\tSpellState.Instance.LevelupOneSpellLearnInfo(mCurId);\n\t\t\tMPEventManager.Instance.AddNewEvent(MPETypes.SpellInfoRefresh);\n\t\t});"
+        }
+      ]
+    },
+    {
+      "path": "GameSession.cs",
+      "blob": "25533ad17e459838ba20ece0c2b764f9ce6fb3c1",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs",
+      "excerpts": [
+        {
+          "first": 687,
+          "last": 723,
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L687-L723",
+          "text": "\tpublic IEnumerator RunRPCAndDropNetPacketAndCheck(NetPacket rpcReqPck, Action<NetBuffer, bool> cb, float timeout = 5f)\n\t{\n\t\tint opcode = rpcReqPck.Opcode;\n\t\tWaitRPCPacketResp resp = RPCInvokeAndDropNetPacket(rpcReqPck, timeout);\n\t\tyield return resp;\n\t\tif (resp.info.err == 0)\n\t\t{\n\t\t\tresp.pck.Read(out int value);\n\t\t\tif (value == 0)\n\t\t\t{\n\t\t\t\tcb?.Invoke(resp.pck, resp.info.eof);\n\t\t\t}\n\t\t}\n\t\telse\n\t\t{\n\t\t\tDebug.LogWarningFormat(\"RPC Invoke opcode[{0}] failed, {1}.\", new object[2]\n\t\t\t{\n\t\t\t\topcode,\n\t\t\t\tresp.info.err\n\t\t\t});\n\t\t}\n\t}\n\n\tpublic void AsyncRPCInvoke(NetPacket pck, Action<NetBuffer, int, bool> cb = null, float timeout = 5f)\n\t{\n\t\tX0.StartCoroutine(RunRPCAndDropNetPacket(pck, cb, timeout));\n\t}\n\n\tpublic void AsyncRPCInvoke(NetPacket pck, Action<NetBuffer, bool> cb, float timeout = 5f)\n\t{\n\t\tX0.StartCoroutine(RunRPCAndDropNetPacket(pck, cb, timeout));\n\t}\n\n\tpublic void AsyncRPCInvokeAndCheck(NetPacket pck, Action<NetBuffer, bool> cb, float timeout = 5f)\n\t{\n\t\tX0.StartCoroutine(RunRPCAndDropNetPacketAndCheck(pck, cb, timeout));\n\t}"
+        }
+      ]
+    }
+  ]
+}
