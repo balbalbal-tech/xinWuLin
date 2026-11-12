@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+    <CompilerGeneratedFilesOutputPath>$(MSBuildThisFileDirectory)../generated/$(MSBuildProjectName)</CompilerGeneratedFilesOutputPath>
+  </PropertyGroup>
+  <Target Name="RecordActualCompileInputsForReview" BeforeTargets="CoreCompile">
+    <MakeDir Directories="$(MSBuildThisFileDirectory).compile-inputs" />
+    <WriteLinesToFile File="$(MSBuildThisFileDirectory).compile-inputs/$(MSBuildProjectName).txt" Lines="@(Compile->'%(FullPath)')" Overwrite="true" />
+    <WriteLinesToFile File="$(MSBuildThisFileDirectory).compile-inputs/$(MSBuildProjectName).analyzers.txt" Lines="@(Analyzer->'%(FullPath)')" Overwrite="true" />
+    <WriteLinesToFile File="$(MSBuildThisFileDirectory).compile-inputs/$(MSBuildProjectName).settings.txt" Lines="Configuration=$(Configuration);Optimize=$(Optimize);DebugType=$(DebugType);DebugSymbols=$(DebugSymbols);EmitCompilerGeneratedFiles=$(EmitCompilerGeneratedFiles);RunAnalyzers=$(RunAnalyzers);RunAnalyzersDuringBuild=$(RunAnalyzersDuringBuild);EnableNETAnalyzers=$(EnableNETAnalyzers);DisableImplicitGodotGeneratorReferences=$(DisableImplicitGodotGeneratorReferences);GodotDisabledSourceGenerators=$(GodotDisabledSourceGenerators);GodotSourceGenerators=$(GodotSourceGenerators)" Overwrite="true" />
+  </Target>
+</Project>

@@ -1,0 +1,73 @@
+{
+  "status": "COMPILE_ONLY_PASSED_INDEPENDENT_IDENTITIES_CHECKED",
+  "receipt_sha256": "d38bc63e9841bc28c44b1f4bb299886cd69da3c6705188d60c98960edc0ac375",
+  "actual_exit_codes": [
+    0,
+    0
+  ],
+  "warnings": 0,
+  "errors": 0,
+  "protected_files": 3958,
+  "actual_client_compile": 1530,
+  "required_client_sources": 1527,
+  "changed_file_PDB_SHA256": "960c920e8b8630fbd70dd48b66df28d05b2a376847f58028a35d0d2f25639b2c",
+  "generated_files": 2480,
+  "generated_bytes": 8388248,
+  "seconds": 122.948,
+  "peak_RSS_including_supervisor": 3275026432,
+  "artifacts": [
+    {
+      "path": "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 19802112,
+      "sha256": "d6cfd14d2213bc689867589ea182b536e7b4dac8a0f33e6e112658d0a35ccaf4",
+      "mvid": "83e64e5e-33ef-42a5-9a22-575949a905f9",
+      "pdb_sha256": "e33abc61a918d13715e64022f99b52072a0db4945dad5d13256d8a62d4b39641",
+      "pdb_bytes": 5581988,
+      "documents": 4010,
+      "document_algorithms": {
+        "SHA256": 1530,
+        "SHA1": 2480
+      }
+    },
+    {
+      "path": "shared/bin/Debug/net8.0/Jianxia2.Shared.dll",
+      "bytes": 3646976,
+      "sha256": "64934496b6747bf43e7ab7af60c4a5e547092ccc3ce31a70b593cbe35e67203e",
+      "mvid": "81fb15bb-0fd4-447b-a74a-c6b02afd927b",
+      "pdb_sha256": "774f388d29c073cca4c30a76072e19c15522cdaee5bb37943985a45c3411cf6e",
+      "pdb_bytes": 662724,
+      "documents": 272,
+      "document_algorithms": {
+        "SHA256": 272
+      }
+    },
+    {
+      "path": "shared/MobileWorldProtocol/bin/Debug/net8.0/MobileWorldProtocol.dll",
+      "bytes": 254976,
+      "sha256": "ece803a84d586bdcf126768655e82664135ea68af3d8d1ba8e91bd7fcd26d60c",
+      "mvid": "0e7cac4a-ee76-4e38-9934-49e056ff3c52",
+      "pdb_sha256": "98118eb804c7a9bca029138472809776bab91c3106f1c098ff50e340e26538af",
+      "pdb_bytes": 83404,
+      "documents": 34,
+      "document_algorithms": {
+        "SHA256": 34
+      }
+    },
+    {
+      "path": "shared/MobileAttributeProtocol/bin/Debug/net8.0/MobileAttributeProtocol.dll",
+      "bytes": 19456,
+      "sha256": "fc0b2780595b46455b61f979cbd5f9ae141d15355cd3cdefb3a0b2c006967337",
+      "mvid": "0946402a-4fe2-4489-bdba-5aa1636920f6",
+      "pdb_sha256": "9223df47c6f75dadcb2acbaaefd0576cdbb632e3e4da2f4e35df203e2f5014dc",
+      "pdb_bytes": 13580,
+      "documents": 5,
+      "document_algorithms": {
+        "SHA256": 5
+      }
+    }
+  ],
+  "cleanup_sha256": "fc27791dcf9e6646e5ea5fd4c6b7e02466c8fd74e2846ac4a2525bdd3feb75b9",
+  "postcheck_note": "Initial Host-specific parse_pdb helper rejected Godot SHA1 generated document checksums; read-only metadata check then verified actual SHA1 and SHA256 algorithms and PE/PDB links. No SDK retry or source change.",
+  "Main_Ready_Auth_Store_executed": false,
+  "bridge_enabled": false
+}

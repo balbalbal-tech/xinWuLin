@@ -1,0 +1,33 @@
+{
+  "actual_exit_codes": [
+    0,
+    0
+  ],
+  "stages": [
+    {
+      "name": "offline-restore-client-project-graph",
+      "poll_count": 35,
+      "stdout_complete": true,
+      "empty_cleanup_scans": 3
+    },
+    {
+      "name": "real-client-build-only",
+      "poll_count": 1416,
+      "stdout_complete": true,
+      "empty_cleanup_scans": 3
+    }
+  ],
+  "seconds": 122.948,
+  "peak_rss_including_supervisor": 3275026432,
+  "output_bytes": 130114912,
+  "protected_files_before_after": [
+    3958,
+    3958
+  ],
+  "identities_unchanged": true,
+  "hard_cgroup_limit": "unknown; sampled limits only",
+  "independent_cleanup": "three actual empty process-identity scans; original PID/start identities absent; singleton lock reacquired and released",
+  "raw_receipt_sha256": "d38bc63e9841bc28c44b1f4bb299886cd69da3c6705188d60c98960edc0ac375",
+  "raw_exec_poll_sha256": "441d9bc1118153f8654f675fad66f7cc27cb5263ae73a03dd17e66ed64e065ae",
+  "raw_cleanup_sha256": "fc27791dcf9e6646e5ea5fd4c6b7e02466c8fd74e2846ac4a2525bdd3feb75b9"
+}
