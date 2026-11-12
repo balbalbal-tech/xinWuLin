@@ -4117,3 +4117,12 @@ JournalRead后续fixed01通过92项真实View+state原生组件检查；normal01
 
 - **技能可用性服务端接线已发布**：[1e347e7c](https://github.com/balbalbal-tech/xinWuLin/commit/1e347e7c40ce0cd39d14dcc5769e5f63b2c697cf)已发布3份生产源及[范围说明](qa/mobile-practice-server-availability-20261112.md)，旧5fb截点的“可用性生产候选尚未发布”不再代表当前状态。199项纯检查不是完整Host验收；服务端adapter未实跑，不能由发布或静态接线推出真实玩家收发和持久学习已验证。
 - **NPC1267首屏等待谓词已修正**：[8cf18236](https://github.com/balbalbal-tech/xinWuLin/commit/8cf18236af3007d0a0f0ab0814754507a7d7b767)已发布View首屏阅读等待谓词及[13源编译说明](qa/npc1267-first-page-reading-wait-20261112.md)。完整源编译与实际IL核验不等于Godot场景、真实按钮输入、完整Main/Host或四页玩家旅程通过；不改120/10规则或授权。
+
+## 后续发布与原版表单边界（2026-11-12，固定基线 `3b2f6b636b1c777647e20998bdfbad60791ee07f`）
+
+本段仅追加后续事实，以上历史固定点、失败及未验边界原字节保留，不以本批文档发布推导全量CI或完整玩家旅程通过。
+
+- **地图43项已发布**：[4256c44c](https://github.com/balbalbal-tech/xinWuLin/commit/4256c44cde9a1362c7ef8eff44a35b943c1f94e2)的[正式记录](qa/map25-all31-synthetic43-20261112.md)确认独立运行43项合成catalog/helper检查通过，零生产修改。原编译窗口因reference PE检查假设错误而exit1仍保留；后续独立证明与获准运行没有抹去该失败。真实原地图/road素材、完整Entry/WorldSave、Store、默认启动、Godot及网络均不在此43项证明内，portable项目打包也未另跑。
+- **学习生命周期19项已发布**：[856d211e](https://github.com/balbalbal-tech/xinWuLin/commit/856d211e9e9e5c41767812c37510d636fa9016de)的[正式记录](qa/mobile-combat-lesson-lifecycle-20261112.md)包含7项关闭/迟回、5项过早重开、7项退休/旧包，真实方法与明确doubles执行通过。保留pending、迟回不重开、过早重开不自动Open/Learn及直接退休边界已覆盖；完整43/44 dispatcher、原生UI、认证socket、Host/Store与持久学习仍未验证。不借旧199/未完整74或另12未跑扩展扩大范围。
+- **原普通升级两专题已发布**：[e3fa5d68](https://github.com/balbalbal-tech/xinWuLin/commit/e3fa5d681e92d7a7c24ebd8d7431ef2f99bb5491)的[确认后换入口可达性](feature-gaps/upgrade-selection-reachability-20261112/README.md)与[3b2f6b63](https://github.com/balbalbal-tech/xinWuLin/commit/3b2f6b636b1c777647e20998bdfbad60791ee07f)的[关闭重开缓存边界](feature-gaps/upgrade-reopen-lifecycle-20261112/README.md)都是静态原源调查。同页字段两次读取与缓存复用路径分开；仅换选已学技能或仅重开不等于改mCurId。X0协程宿主/取消边仍缺，不能据此声称实测漏洞或修改NEW协议。
+- **原622与NEW显示语义窄补充**：[本批Manual622表单对照](feature-gaps/manual622-form-boundary-20261112/README.md)及[官方源证据](feature-gaps/manual622-form-boundary-20261112/evidence.json)区分原直接622/事件刷新与NEW一次性capability、累计获得减花费账本、当前回复收据。下一独立表单扩展应检查已花费后原槽位90/20而非100/20，以及无currentReceipt时不显示“本次服务器已持久化”；这些是待测输入与期望，不是新增运行结果。当前冻结Form4/20不变，未跑通Form/八场景不得写成通过；不推断原GS扣费、退款或整个经验系统已恢复。
