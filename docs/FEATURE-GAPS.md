@@ -4086,3 +4086,6 @@ JournalRead后续fixed01通过92项真实View+state原生组件检查；normal01
 上述9cb360820截点原文保留。协调器随后核实 `7804a47c4c61c01e720e287779c5b9c089218b50` 已成功发布；此前具体push被拒，经新批准原操作一次重试成功，不再处于待发布状态。[返回只读背包31项](../tests/TrainingInventoryReturn/README.md)验证真实state/native View的明确返回入口，仅在当前owner且已确认、无pending/未知/fault/准备ticket时可用；[窄Main路由86项](../tests/TrainingInventoryReturn/evidence/main-route-20261110/README.md)为原31加55，逐字节提取并执行真实CanReturn/Return/Close/Open方法，保持Cancel→打开背包→一次重新读取的顺序，反复调用及过期回调不额外动作。上下文getter、网络发送、背包View和完整异步刷新外围是明确标注的spy，不是完整Main场景/编译、网络或持久化验收。返回不确认穿戴、不清未知锁、不自动重试，不改原关闭/失焦语义；原31、86及全部早期失败证据均保留。
 - **技能学习、费用与39/42来源补充**：已核[419/418回执与费用消费者](feature-gaps/learning-ack-cost-20261112/README.md)、[worlddb的2,053条费用原行](feature-gaps/learning-ack-cost-20261112/worlddb-spellcost-rows-20261112.md)及[39/42映射与费用角色差异](feature-gaps/learning-ack-cost-20261112/skill39-42-cost-mapping-20261112.md)。39→11073、42→11076有原脚本路径/学习配置佐证；费用字段与GS经验/铜钱参数仍须分开，实际标签和419/418服务端扣费未核，不改变39/L1和42未授权边界。
 
+
+补充[费用确认模板与标签边界](feature-gaps/learning-ack-cost-20261112/client-cost-text-template-20261112.md)：原资源CLIENT_TEXT309已取得，确认框{0}取costMoney货币格式、{1}取costExp经验；旁标签9501/9502另有显隐与预制体引用未验。代码/资源固定ref分开，不由客户端显示反推GS实际借记或交换字段。
+
