@@ -1,0 +1,103 @@
+{
+  "status": "ACTUAL_HEADLESS_COMPONENT_UI_PASS",
+  "date": "2026-11-12",
+  "component": "TrainingUnknownRecovery",
+  "production_changes": 0,
+  "cases": 1,
+  "business_assertions": 8,
+  "case_names": [
+    "confirm_timeout_new_session_read_old_reply_retired"
+  ],
+  "setup_geometry_font_identity_cleanup_counted_as_business": false,
+  "compiler_commands_exit": [
+    0,
+    0,
+    0
+  ],
+  "compiler_warning_error_info_diagnostics": 0,
+  "compile_total_seconds": 6.449,
+  "component_sha256": "251d6f28df47ed7804b4bd83fd8ced26aec0e2b819b40c5c57524f41a8307d1a",
+  "pdb_sha256": "9282de575e0c6e463c7b11288d40904ba2c7a06bc00fdb1d5f86a71a6a44850e",
+  "mvid": "af7bd777-8843-49ac-9728-be7e0452b5f5",
+  "pdb_guid": "5ec13883-d605-4694-b75d-cd68dcd0f135",
+  "pdb_original_documents": 16,
+  "pdb_generated_documents": 26,
+  "pdb_embedded_documents": 42,
+  "input_identity_resource_sha256": "58c928af6dec1b673d99ecce39e0ebd050f08eb34199545a32627df1b17fd45f",
+  "shared_sha256": "a47504ed54fe21a8eb06d5c40640dd20b776164673ae0c1e3c3868d3e23310a7",
+  "shared_pdb_documents": 272,
+  "shared_resources": 11,
+  "native_exit_code": 0,
+  "native_engine_seconds": 2.113,
+  "native_total_seconds": 5.546,
+  "compile_receipt_sha256": "74e08d256d0bda676a7a3f63a37d488861a647c116c251833c8c9c8c2e3689b2",
+  "metadata_receipt_sha256": "9f7042d6cdc37d15612f7c34f87be735d65313c354e1293db7212a6602c6ffce",
+  "native_receipt_sha256": "b62790f070e3a2980bb618422cbf9df46c5e252533694d49161d73f62dd79299",
+  "native_acceptance_sha256": "923a726da6cf318557ff63caa5eccc9b2c59b506bbd88edc69f68ff108bafd46",
+  "loaded_identity_sha256": "38dee10f7201f630bdf764f8cfe9c737719dc8955e77910729ef4129d1c3eb4c",
+  "outer_verification_sha256": "6f1952bb1b1d361379b1cd5f0379208e014b25c607d6a4abda0468bae4ec71dd",
+  "case_output_sha256": "52446306dde9a0b2cf19ccad5edd786ee3e43052329e58b498ad45c099bb1cde",
+  "stdout_engine_logs_byte_identical": true,
+  "each_full_log_bytes": 6019,
+  "ordered_requests": [
+    "Read1(old owner)",
+    "Prepare2 Equip(old owner)",
+    "Confirm3 Equip(old owner)",
+    "Read4(new supplied owner)",
+    "Read5(new supplied owner, actual Read button)"
+  ],
+  "actual_Confirm_requests": 1,
+  "no_Cancel_while_Confirm_pending": true,
+  "same_session_Unknown_remains_locked_after_close_and_late_receipt": true,
+  "disabled_real_mouse_stages": 3,
+  "old_owner_late_receipts_cannot_promote_current_state_or_button": true,
+  "actual_mouse": "Viewport.PushInput, real motion/press/release, exact button hover, actual960x540 viewport",
+  "reply_scope": "synthetic codec-roundtripped reply; real reducer validates current/old correlation; not server durable acceptance",
+  "clock_scope": "supplied TimeProvider advances 29999 then 1 ms; actual Tick threshold, not wall-clock or server capability TTL",
+  "new_session_scope": "exact retirement and real Authenticate consume supplied new transport/local/receive/owner context; not actual authentication/network/character-selection UI",
+  "real_methods": [
+    "NewTrainingEquipmentView",
+    "NewTrainingEquipmentClientState",
+    "exact Main OpenTrainingEquipment",
+    "exact Main RefreshTrainingEquipment",
+    "exact Main CloseTrainingEquipment",
+    "exact Main RetireTrainingEquipmentSession"
+  ],
+  "explicit_suppliers": [
+    "authenticated context/world admission",
+    "send recorder without network",
+    "protocol reply supplier",
+    "no-op route/menu sinks",
+    "appearance invocation and retirement counters without Actor",
+    "mutable TimeProvider"
+  ],
+  "native_observation_limits": {
+    "full_Main_and_background_reads": false,
+    "actual_authentication_or_socket_reconnect": false,
+    "Host": false,
+    "Store": false,
+    "TCP": false,
+    "real_Actor_appearance": false,
+    "bag_transaction_join": false,
+    "server_capability_TTL": false,
+    "character_switch_or_map_travel_UI": false,
+    "OS_input": false,
+    "GPU_or_pixels": false,
+    "mapped_module_actual_backing_path": false,
+    "every_loaded_IL_byte": false
+  },
+  "cleanup": {
+    "three_empty_scans": true,
+    "survivors": 0,
+    "singleton_released_and_outer_reacquired": true,
+    "baseline412_tools4778_inputs65_compile64_unchanged": true
+  },
+  "resource_accounting": {
+    "whole_candidate_bytes_after_native": 23475319,
+    "max_sampled_group_guard_rss_bytes": 264392704,
+    "max_sampled_single_rss_bytes": 238227456,
+    "combined_log_bytes": 12038,
+    "hard_cgroup_capacity_known": false,
+    "budget_enforcement": "sampled watchdog, not kernel-enforced RSS/write caps"
+  }
+}
