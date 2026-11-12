@@ -1,0 +1,56 @@
+{
+  "source_base": "b381f589434f18bb232cb2ffc417201ddb4b2f07",
+  "production": [
+    {
+      "path": "server-business/Online/New_ConfiguredWorldCatalog.cs",
+      "bytes": 16755,
+      "sha256": "5719bea135deb10c5522496346b6ba9929fef1cb87863e942c3e6c9fafbcb788"
+    }
+  ],
+  "test_sources": [
+    {
+      "path": "tests/Map170RegisteredRoadCpuChecks/Program.cs",
+      "sha256": "853e483b3d71c23827b02281ece56c9f8bd26caaec80b6f8d811e488b69efb13",
+      "bytes": 5418
+    },
+    {
+      "path": "tests/Map170RegisteredRoadCpuChecks/GlobalUsings.cs",
+      "sha256": "12b882f8b2d0f28ebdd076752f98d3a69d2714fd250d0f25075678f7ab140195",
+      "bytes": 112
+    }
+  ],
+  "actual_shared_sha256": "a47504ed54fe21a8eb06d5c40640dd20b776164673ae0c1e3c3868d3e23310a7",
+  "actual_shared_build_source_ref": "db9bd250c3fba091bfbc7527fa54d654e7fd182e",
+  "production_shared_files": [
+    {
+      "path": "shared/NewRegisteredRoadNavigation.cs",
+      "bytes": 18922,
+      "sha256": "2af8fd85fb88db1e29b0a31e983078bae3f5d732544b6c242f76b64b2512dfce"
+    },
+    {
+      "path": "shared/New_ConfiguredWorldRoadNavigationAdapter.cs",
+      "bytes": 3863,
+      "sha256": "bad998bdf64b432d479d4e95102dafe661614dc377f470fa188d900c360ad51c"
+    },
+    {
+      "path": "shared/New_ConfiguredWorldNavigationPolicy.cs",
+      "bytes": 6406,
+      "sha256": "1fb2b2f587fc4ae490b28288a922a50e35a86dcd1fd75d6d3a86a854ff02742b"
+    },
+    {
+      "path": "shared/New_ConfiguredWorldNavigationUse.cs",
+      "bytes": 1849,
+      "sha256": "8e5c6fcb8e87b943320301622ef54a9b72e756d045bac61ba03904fc540d2a41"
+    },
+    {
+      "path": "shared/New_ConfiguredRoadProfileRegistry.cs",
+      "bytes": 1496,
+      "sha256": "d9cd578132796e40ffd02b7d8b7a4b19fca1335d3bb7d1e84ad5ae8a4149c493"
+    },
+    {
+      "path": "shared/New_ConfiguredWorldContract.cs",
+      "bytes": 10395,
+      "sha256": "efd9f16d231fde7c03639bee6e2bbc6aa1836217cfde4ee361125f020d182b3c"
+    }
+  ]
+}

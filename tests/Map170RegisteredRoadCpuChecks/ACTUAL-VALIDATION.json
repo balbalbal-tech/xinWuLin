@@ -1,0 +1,30 @@
+{
+  "status": "MAP170_CPU_CONTENT_VERIFIED_AFTER_ORIGINAL_GUARD_FAILURE",
+  "original_guard_exit": 1,
+  "original_outer_exit": 1,
+  "actual_compile_exit": 0,
+  "actual_cpu_exit": 0,
+  "checks": 15,
+  "negative_gates": 9,
+  "old_window_all_green": false,
+  "report_sha256": "203a2764b4d1347aad44cb7af54ce9e08bfe56177d8599e269f02a83ed82ed49",
+  "result_sha256": "789beea56595d19e069b980c893cb1f58032a2cdcc31503e9226a4664fe0619c",
+  "elapsed_seconds": 7.233298492999893,
+  "peak_single_rss": 135880704,
+  "peak_group_rss": 184545280,
+  "output_allocated_bytes": 3805184,
+  "guard_failure": "RuntimeError: exact configured point entry",
+  "report_sha256_actual": "203a2764b4d1347aad44cb7af54ce9e08bfe56177d8599e269f02a83ed82ed49",
+  "run_log_sha256": "e6df70ef38d6c7412a7725592c0310e888da040872dc5d7f6e8614961a5c579b",
+  "assembly_sha256": "59e5aafacf46d27d45a64fe01f90cf0ed48bfa97a263e19da8d5a640612e71c8",
+  "pdb_sha256": "4a2b769b4a0e03f08bf481e9c8cfd6e71192a06e0c6a6c3af6ab960101ed587c",
+  "cleanup": {
+    "final_scans": [
+      [],
+      []
+    ],
+    "direct_reaped": true,
+    "lock_released": true,
+    "lock_closed": true
+  }
+}

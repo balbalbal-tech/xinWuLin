@@ -1,0 +1,57 @@
+{
+  "checks": [
+    "170_actual_configuration_policy",
+    "170_registered_candidate_not_runtime",
+    "170_point_entry_surface_height_not_ground",
+    "170_point_self_step",
+    "170_native_only_denied",
+    "170_168_only_denied",
+    "170_explicit_pair_policy_only_not_catalog",
+    "170_positive_radius_rejected",
+    "170_height_clearance_rejected",
+    "170_wrong_registered_map_rejected",
+    "170_wrong_entry_metadata_rejected",
+    "two_roads_alone_catalog_requires_native",
+    "catalog_evaluated_both_real_road_inputs",
+    "catalog_missing170_candidate_rejected",
+    "catalog170_without168_pair_rejected"
+  ],
+  "negatives": [
+    {
+      "name": "170_native_only_denied",
+      "error": "configured_world_navigation_NEW170_pending_root_render_and_server_client_engine_acceptance"
+    },
+    {
+      "name": "170_168_only_denied",
+      "error": "configured_world_navigation_NEW170_pending_root_render_and_server_client_engine_acceptance"
+    },
+    {
+      "name": "170_positive_radius_rejected",
+      "error": "NEW point-agent only: positive radius and height clearance are not verified."
+    },
+    {
+      "name": "170_height_clearance_rejected",
+      "error": "NEW point-agent only: positive radius and height clearance are not verified."
+    },
+    {
+      "name": "170_wrong_registered_map_rejected",
+      "error": "NEW-road:registered_map_identity"
+    },
+    {
+      "name": "170_wrong_entry_metadata_rejected",
+      "error": "configured_world_navigation_explicit_pinned_selection_required"
+    },
+    {
+      "name": "two_roads_alone_catalog_requires_native",
+      "error": "configured_world_no_playable_maps"
+    },
+    {
+      "name": "catalog_missing170_candidate_rejected",
+      "error": "configured_world_experimental_candidate_missing"
+    },
+    {
+      "name": "catalog170_without168_pair_rejected",
+      "error": "configured_world_road_test_requires_exact_explicit_selection"
+    }
+  ]
+}
