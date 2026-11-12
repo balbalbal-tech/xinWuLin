@@ -1,0 +1,40 @@
+{
+  "original_identity_sha256": "f979a7db1f24698ba3c211c630c3e77b1b231c4c658ed17130f9eeec8529b87e",
+  "mvid": "d32e6c17-1db0-483f-aec0-ce16ff494837",
+  "documents": {
+    "GlobalUsings.cs": "12b882f8b2d0f28ebdd076752f98d3a69d2714fd250d0f25075678f7ab140195",
+    "Program.cs": "7cf7e14fb674f38bee6e04f9cfe378fb0aa8f2b40f2eebd5b2cee6425af7cad9",
+    "New_ConfiguredWorldCatalog.cs": "5719bea135deb10c5522496346b6ba9929fef1cb87863e942c3e6c9fafbcb788",
+    "New_ConfiguredWorldTravel.cs": "5b63c54afcd302db0a219486fbcc39ba2b6d277856026678a0d8e03eb3d00481"
+  },
+  "shared": {
+    "assembly_name": "Jianxia2.Shared",
+    "mvid": "470b77f7-518f-459a-91f9-be0130b6b7f4",
+    "sha256": "a47504ed54fe21a8eb06d5c40640dd20b776164673ae0c1e3c3868d3e23310a7"
+  },
+  "actual_artifacts": [
+    {
+      "name": "TravelLifecycleCpu.dll",
+      "bytes": 44544,
+      "sha256": "66d2f7594c85f5e4f74aeaf2858869b4691418a9a297239508bff7344b9b0e6e"
+    },
+    {
+      "name": "TravelLifecycleCpu.pdb",
+      "bytes": 17436,
+      "sha256": "a3fddb8109f87708d70651f28f25094a681bc3e18b6a0940c99d9ae249aab874"
+    },
+    {
+      "name": "Jianxia2.Shared.dll",
+      "bytes": 3646976,
+      "sha256": "a47504ed54fe21a8eb06d5c40640dd20b776164673ae0c1e3c3868d3e23310a7"
+    }
+  ],
+  "raw_identity_loaded": false,
+  "runtime_shared_observed": true,
+  "memory_PE_hash_proven": false,
+  "source_base": "4ebfb0947c8226674f49b836e39b38cae71da152",
+  "production_sources": {
+    "New_ConfiguredWorldCatalog.cs": "server-business/Online/New_ConfiguredWorldCatalog.cs",
+    "New_ConfiguredWorldTravel.cs": "server-business/Online/New_ConfiguredWorldTravel.cs"
+  }
+}

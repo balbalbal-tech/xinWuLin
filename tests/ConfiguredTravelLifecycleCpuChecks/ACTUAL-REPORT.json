@@ -1,0 +1,117 @@
+{
+  "projection": "Only loadedShared.location omitted; all other actual report values unchanged.",
+  "original_report_sha256": "90e17d67fdfb86b9e3ff20786d36423ac8243a67dbb8a96ca9bae4809ee83065",
+  "actual": {
+    "scope": "FINITE_TRAVEL_PROPOSAL_LIFECYCLE_CPU_ONLY",
+    "checks": [
+      "finite_three_real_rows",
+      "competing_prepare_preserves_before",
+      "repeated_validation_is_non_consuming",
+      "competing_proposal_valid_before_supplied_transition",
+      "discard_has_no_side_effect_on_other_proposals",
+      "supplied_post_state_matches_selected_after",
+      "selected_old_proposal_rejected",
+      "competing_old_proposal_rejected",
+      "aba_same_location_new_scope",
+      "aba_original_proposal_rejected",
+      "aba_competing_proposal_rejected",
+      "fresh_proposal_after_aba_valid",
+      "shifted_point_navigation_prerequisites",
+      "same_scope_changed_coordinate_rejected",
+      "different_travel_instance_owner_rejected",
+      "epoch_overflow_preserves_input",
+      "revision_overflow_preserves_input",
+      "original_input_remains_unchanged"
+    ],
+    "negatives": [
+      {
+        "name": "selected_old_proposal_rejected",
+        "error": "configured_world_travel_commit_stale"
+      },
+      {
+        "name": "competing_old_proposal_rejected",
+        "error": "configured_world_travel_commit_stale"
+      },
+      {
+        "name": "aba_original_proposal_rejected",
+        "error": "configured_world_travel_commit_stale"
+      },
+      {
+        "name": "aba_competing_proposal_rejected",
+        "error": "configured_world_travel_commit_stale"
+      },
+      {
+        "name": "same_scope_changed_coordinate_rejected",
+        "error": "configured_world_travel_commit_stale"
+      },
+      {
+        "name": "different_travel_instance_owner_rejected",
+        "error": "configured_world_travel_commit_stale"
+      },
+      {
+        "name": "epoch_overflow_preserves_input",
+        "error": "OverflowException"
+      },
+      {
+        "name": "revision_overflow_preserves_input",
+        "error": "OverflowException"
+      }
+    ],
+    "before": {
+      "ClientMapId": 8,
+      "RuntimeMapId": 1000008,
+      "MapEpoch": 10,
+      "Revision": 20,
+      "X": 61.86667251586914,
+      "Z": 14.933334350585938
+    },
+    "suppliedPostState": {
+      "ClientMapId": 170,
+      "RuntimeMapId": 1000170,
+      "MapEpoch": 11,
+      "Revision": 21,
+      "X": 30.81443920597059,
+      "Z": 15.549697909108614
+    },
+    "returnedPostState": {
+      "ClientMapId": 8,
+      "RuntimeMapId": 1000008,
+      "MapEpoch": 12,
+      "Revision": 22,
+      "X": 61.86667251586914,
+      "Z": 14.933334350585938
+    },
+    "freshAfter": {
+      "ClientMapId": 170,
+      "RuntimeMapId": 1000170,
+      "MapEpoch": 13,
+      "Revision": 23,
+      "X": 30.81443920597059,
+      "Z": 15.549697909108614
+    },
+    "shiftedPoint": {
+      "ClientMapId": 170,
+      "RuntimeMapId": 1000170,
+      "MapEpoch": 50,
+      "Revision": 60,
+      "X": 30.86443920597059,
+      "Z": 15.549697909108614
+    },
+    "shiftedContains": true,
+    "shiftedSegment": true,
+    "loadedShared": {
+      "name": "Jianxia2.Shared",
+      "mvid": "470b77f7-518f-459a-91f9-be0130b6b7f4",
+      "sha256": "a47504ed54fe21a8eb06d5c40640dd20b776164673ae0c1e3c3868d3e23310a7"
+    },
+    "validationOnly": true,
+    "suppliedPostStateOnly": true,
+    "fullCatalog": false,
+    "storePersisted": false,
+    "realTravel": false,
+    "cancellationApiTested": false,
+    "authenticationTested": false,
+    "hostStarted": false,
+    "playerEntry": false
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "scope": "FINITE_TRAVEL_PROPOSAL_LIFECYCLE_CPU_ONLY",
+  "checks": [
+    "finite_three_real_rows",
+    "competing_prepare_preserves_before",
+    "repeated_validation_is_non_consuming",
+    "competing_proposal_valid_before_supplied_transition",
+    "discard_has_no_side_effect_on_other_proposals",
+    "supplied_post_state_matches_selected_after",
+    "selected_old_proposal_rejected",
+    "competing_old_proposal_rejected",
+    "aba_same_location_new_scope",
+    "aba_original_proposal_rejected",
+    "aba_competing_proposal_rejected",
+    "fresh_proposal_after_aba_valid",
+    "shifted_point_navigation_prerequisites",
+    "same_scope_changed_coordinate_rejected",
+    "different_travel_instance_owner_rejected",
+    "epoch_overflow_preserves_input",
+    "revision_overflow_preserves_input",
+    "original_input_remains_unchanged"
+  ],
+  "negatives": [
+    {
+      "name": "selected_old_proposal_rejected",
+      "error": "configured_world_travel_commit_stale"
+    },
+    {
+      "name": "competing_old_proposal_rejected",
+      "error": "configured_world_travel_commit_stale"
+    },
+    {
+      "name": "aba_original_proposal_rejected",
+      "error": "configured_world_travel_commit_stale"
+    },
+    {
+      "name": "aba_competing_proposal_rejected",
+      "error": "configured_world_travel_commit_stale"
+    },
+    {
+      "name": "same_scope_changed_coordinate_rejected",
+      "error": "configured_world_travel_commit_stale"
+    },
+    {
+      "name": "different_travel_instance_owner_rejected",
+      "error": "configured_world_travel_commit_stale"
+    },
+    {
+      "name": "epoch_overflow_preserves_input",
+      "error": "OverflowException"
+    },
+    {
+      "name": "revision_overflow_preserves_input",
+      "error": "OverflowException"
+    }
+  ]
+}
