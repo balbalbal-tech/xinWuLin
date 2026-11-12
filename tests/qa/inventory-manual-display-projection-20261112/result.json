@@ -1,0 +1,173 @@
+{
+  "status": "ACCEPTED_NATIVE_MANUAL_DISPLAY3_8_LIMITED_MAPPING",
+  "cases": 3,
+  "business_assertions": 8,
+  "production_changes": 0,
+  "published_historical_4_20_untouched": true,
+  "fixture_sha256": "bb94322068073f39e94bfa8788b1597f95898a228c09f1a7b4185010ed1a3e94",
+  "component_mvid": "55dbbd36-619f-4fd3-80f0-1f68ad1f4d48",
+  "component_sha256": "3125291e59a15dc8cd1f24500beeda55b1a46fa936c81436d018ea06b742797d",
+  "pdb_sha256": "0ff007637df3a86751ebea4eb3b9a53b5f9d2b5889abe768c2e7163618830e01",
+  "actual_input_documents": 21,
+  "actual_generated_documents": 47,
+  "actual_embedded_documents": 68,
+  "native_receipt_sha256": "6dd96993e17d5ec0ded4060ed5bcb550ac3ed3da52b76692b222e4edabd65e17",
+  "native_acceptance_sha256": "4b8798a0980a72f1690b53a65126eb1f84c527157196c17568b05b07833cf750",
+  "loaded_identity_sha256": "9621496143b887026d2afd485aa6bd48caed2ffa8828004b46b03953821fa68c",
+  "outer_verification_sha256": "6e90fe3b5737152d0099c7c8494d04ef376966a032854be37aeacc81a41b33b6",
+  "native_log_sha256": "db3ce0d7a17f0ecd58d4b18366f026921ea52e63138b936d5d3c8c872c159079",
+  "native_engine_log_same_bytes": true,
+  "actual_native_terminal_exit": 0,
+  "native_total_seconds": 6.393,
+  "native_process_seconds": 3.352,
+  "native_peak_single_rss_bytes": 281067520,
+  "native_peak_group_rss_bytes": 307195904,
+  "combined_log_bytes": 21750,
+  "lock_released_and_closed": true,
+  "cleanup_confirmed_empty_scans": 3,
+  "current_pid_start_absent_on_outer_check": true,
+  "case_lines": [
+    "CASE committed_original_slots_and_disabled_input PASS",
+    "CASE view_only_no_current_receipt_projection PASS",
+    "CASE control_close_cancel_read_reopen_current_ledger PASS"
+  ],
+  "projection_boundary": "PROJECTION_BOUNDARY View.Show same authenticated scope/snapshot; empty capability; no currentReceipt; not Control Read reconciliation",
+  "actual_sender_records": [
+    {
+      "case": "committed_original_slots_and_disabled_input",
+      "RequestId": 1,
+      "operation": "Read",
+      "MapId": 25,
+      "MapEpoch": 21,
+      "WorldRevision": 31,
+      "emptyCapability": true
+    },
+    {
+      "case": "committed_original_slots_and_disabled_input",
+      "RequestId": 2,
+      "operation": "Open",
+      "MapId": 25,
+      "MapEpoch": 21,
+      "WorldRevision": 31,
+      "emptyCapability": true
+    },
+    {
+      "case": "committed_original_slots_and_disabled_input",
+      "RequestId": 3,
+      "operation": "Confirm",
+      "MapId": 25,
+      "MapEpoch": 21,
+      "WorldRevision": 31,
+      "emptyCapability": false
+    },
+    {
+      "case": "view_only_no_current_receipt_projection",
+      "RequestId": 1,
+      "operation": "Read",
+      "MapId": 25,
+      "MapEpoch": 21,
+      "WorldRevision": 31,
+      "emptyCapability": true
+    },
+    {
+      "case": "view_only_no_current_receipt_projection",
+      "RequestId": 2,
+      "operation": "Open",
+      "MapId": 25,
+      "MapEpoch": 21,
+      "WorldRevision": 31,
+      "emptyCapability": true
+    },
+    {
+      "case": "view_only_no_current_receipt_projection",
+      "RequestId": 3,
+      "operation": "Confirm",
+      "MapId": 25,
+      "MapEpoch": 21,
+      "WorldRevision": 31,
+      "emptyCapability": false
+    },
+    {
+      "case": "control_close_cancel_read_reopen_current_ledger",
+      "RequestId": 1,
+      "operation": "Read",
+      "MapId": 25,
+      "MapEpoch": 21,
+      "WorldRevision": 31,
+      "emptyCapability": true
+    },
+    {
+      "case": "control_close_cancel_read_reopen_current_ledger",
+      "RequestId": 2,
+      "operation": "Open",
+      "MapId": 25,
+      "MapEpoch": 21,
+      "WorldRevision": 31,
+      "emptyCapability": true
+    },
+    {
+      "case": "control_close_cancel_read_reopen_current_ledger",
+      "RequestId": 3,
+      "operation": "Confirm",
+      "MapId": 25,
+      "MapEpoch": 21,
+      "WorldRevision": 31,
+      "emptyCapability": false
+    },
+    {
+      "case": "control_close_cancel_read_reopen_current_ledger",
+      "RequestId": 4,
+      "operation": "Cancel",
+      "MapId": 25,
+      "MapEpoch": 21,
+      "WorldRevision": 31,
+      "emptyCapability": true
+    },
+    {
+      "case": "control_close_cancel_read_reopen_current_ledger",
+      "RequestId": 5,
+      "operation": "Read",
+      "MapId": 25,
+      "MapEpoch": 21,
+      "WorldRevision": 31,
+      "emptyCapability": true
+    },
+    {
+      "case": "control_close_cancel_read_reopen_current_ledger",
+      "RequestId": 6,
+      "operation": "Open",
+      "MapId": 25,
+      "MapEpoch": 21,
+      "WorldRevision": 31,
+      "emptyCapability": true
+    }
+  ],
+  "pending_disabled_real_mouse_probes": 3,
+  "current_rebuilt_disabled_real_mouse_probes": 2,
+  "compiled_component_rebuilt_after_initial_success": false,
+  "compile_history": [
+    {
+      "stage": "first approved3-command compile window",
+      "actual_exit_codes": [
+        0,
+        0,
+        1
+      ],
+      "status": "FAILED_METADATA_VERIFIER",
+      "reason": "Verifier mistakenly required generated PDB documents under project root; actual canonical generated output root differed. No component source defect found.",
+      "receipt_sha256": "74621c51ed5a1350d094d0e233452a9edeea4835db9d8819520554d9e531906a"
+    },
+    {
+      "stage": "separately approved corrected metadata-only window",
+      "actual_exit_codes": [
+        0,
+        0
+      ],
+      "status": "PASSED_METADATA_ONLY_CORRECTION",
+      "reason": "Only corrected verifier rebuilt. Original component/PDB/47generated files and failed window preserved. Exact generated-root/file mapping, recorded checksum algorithms and embedded byte closure verified.",
+      "receipt_sha256": "3160167fc098a211c3e0e3885ed7aefb2c4b44a1fafcc8b1488e5097ef64cf70",
+      "metadata_sha256": "e31a1b3189976c547d4713f48018fdcafc6d955e42ebccd8b05b646f79f71d28"
+    }
+  ],
+  "scope": "Real headless960x540 SceneTree Control/View/original resources/Viewport.PushInput. Sender/context/permissions and supplied server replies are doubles. No fullMain/Host/TCP/server persistence/OS input/GPU pixel proof. Mapped component/Shared identity is metadata/resources correspondence, not every loaded IL byte or actual backing path."
+}
