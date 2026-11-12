@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework><OutputType>Exe</OutputType>
+    <AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../server-business/Online/Jianxia2.BusinessHost.csproj" />
+    <Compile Include="../MobilePracticeReceiptPositive.Checks/ReceiptPositiveRecipe.cs" Link="ReceiptPositiveRecipe.cs" />
+  </ItemGroup>
+</Project>

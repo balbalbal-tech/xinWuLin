@@ -1,0 +1,49 @@
+{
+  "status": "PREPARED_NOT_RUN",
+  "provenance": "controlled schema constructors, not authenticated/earned/saved gameplay",
+  "owner_base": {
+    "recipe_sha256": "b0c0548ce42042c765ccb2a9257e04b3f6de0a5b8b7dbc8a1f053418d2717db3",
+    "character": 1,
+    "generation": 1,
+    "actual_level": 2,
+    "created_ms": 1700000000000
+  },
+  "stages": [
+    {
+      "id": 35,
+      "learned_ms": 1700000003000,
+      "probability_seed": 123,
+      "byte_seed": 456,
+      "gas": 10
+    },
+    {
+      "id": 38,
+      "learned_ms": 1700000004000,
+      "operation": "fixture-missile38",
+      "selection_seed": 234
+    },
+    {
+      "id": 41,
+      "learned_ms": 1700000005000,
+      "operation": "fixture-missile41",
+      "selection_seed": 345,
+      "required_prefix_lesson": 38
+    },
+    {
+      "id": 39,
+      "learned_ms": 1700000006000,
+      "operation": "fixture-missile39-last",
+      "selection_seed": 456
+    }
+  ],
+  "all_lesson_contact": {
+    "epoch": "fixture-contact",
+    "uid": 24849,
+    "creation_generation": 1
+  },
+  "hashes": "actual production source/profile/PracticeHash getters, no supplied digest bypass",
+  "casts": [],
+  "supplies": [],
+  "equipment": null,
+  "no_store_or_authentication": true
+}

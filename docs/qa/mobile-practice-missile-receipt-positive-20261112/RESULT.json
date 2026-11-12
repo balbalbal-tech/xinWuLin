@@ -1,0 +1,129 @@
+{
+  "status": "PASSED_WITH_INDEPENDENT_OUTER",
+  "source_baseline": "cc28b5d240d30f1c31b5a42e99b23d64ae91c6f2",
+  "scope": "Controlled real 35->38->41 and optional39 receipt validation; 16 checks; actual production constructors/Validate/Read39. No Host Main, BusinessStore instance/persistence, Capture authentication, TCP, Lua/native, casts or equipment.",
+  "actual_stage_exit_codes": [
+    0,
+    0
+  ],
+  "exact_CHECK_count": 16,
+  "exact_PASS": "PASS missile_receipt_positive 16",
+  "outer_status": "COMBAT_MISSILE_OUTER_ACCEPTED",
+  "new_test_mvid": "68bfa028-aa6e-4127-bb3d-bf51dce8b8ab",
+  "source_documents": 3,
+  "embedded_sources": 3,
+  "observed_managed_count": 30,
+  "observed_production_count": 9,
+  "observed_framework_count": 20,
+  "observed_entry_count": 1,
+  "all_86_reference_Dlls_loaded_claim": false,
+  "actual_Read39_true_for_35_38_41_39": true,
+  "Capture_Verified_observed": false,
+  "authenticated_or_saved_learning_observed": false,
+  "old_inputs_pre_post_equal": true,
+  "terminal_reap_empty3_lock_release_confirmed": true,
+  "total_seconds": 4.309,
+  "max_sampled_group_plus_supervisor_rss_bytes": 182046720,
+  "runtime_output_peak_bytes": 27385301,
+  "log_bytes": 1150,
+  "completed_utc": "2026-11-12T10:41:42Z",
+  "identities": {
+    "plan": "d41f3e788dc8f8dafc01158bb72e94b32b3ce90e700329f1e0f4ac245815eea0",
+    "guard": "83a5bf3e41b0358692473e5093ba9ceaf2c78853fc865be9b456fc585ac8345e",
+    "outer": "8c278816a4cb817c1bcc97a21f6d377eeef309cf75633b261d44a388cb46054b",
+    "candidate_manifest": "d6856d11eb1b6fd836a889dd82c766953fbcfa9b7911c1cf28f6cac211287485",
+    "actual_exec_poll": "93d491784be41a73d2bed98fa3be8a499ee0ac84eb9c7aec6ee694746a0fe454",
+    "receipt": "a40b4bab3cc51be2140e016c5d04b3595ce8e1b671e4365bc33b2351d76bb6c8",
+    "outer_result": "d87f6cb5ebc9bbd8bec0df3d6079ac1edc8cdf03710d37cbabf33fb8406c5e55",
+    "outer_actual_exec_poll": "e1ed183de9ad416a66b6c40d4e7d0d2c3fa2d898299e3b6b94a38fd6921b1687",
+    "actual_run_stdout": "9b02c6865030fb1574f483fbda4587a12f6cb2ddf026918dc970dbea1cd133f0",
+    "new_test_dll": "35265eb1cafd93b95d4c60e65efeaf65ec67193fe2d0600ce40e1566814245c3",
+    "new_test_pdb": "065300e6689b245d36a9642d31626f0be8e83efd81308c1d12819b66190fe3af",
+    "observed_loaded_snapshot": "6c5e973d65124b807389920fc6b8bf653866de09d2115007b34c3da75ab3ad85"
+  },
+  "observed_production": [
+    {
+      "fullName": "Admission1228, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "62f4bb7a-7eed-4fa3-a498-323f6ea103f1",
+      "bytes": 40448,
+      "sha256": "cea77c640e8054add765ab9f3be5bee50a0dd633d081618e66c694e55debbe40"
+    },
+    {
+      "fullName": "GsFoundation.EquipmentAttackSource, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "16855882-490e-437c-86dc-29087ebf15a2",
+      "bytes": 26112,
+      "sha256": "f96f1880eb3b7a8058fd7083fce361a77a9f1db6ddd352367d61fdd2ae99756b"
+    },
+    {
+      "fullName": "GsFoundation.PassiveRegeneration1228, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "9c09f0a0-2343-4b03-a14b-910df1cab9ea",
+      "bytes": 44032,
+      "sha256": "fba9071916abf588a48c0644cdf61e23f8f6e408759c6f6f47e3d46fd38e8a20"
+    },
+    {
+      "fullName": "GsFoundation.PlayerBaseAttributes, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "7147887e-32f8-485e-8451-ec3e31b8053d",
+      "bytes": 17408,
+      "sha256": "7cbe353fd632e7ba7419eecf60d8958d4ab0f1d82a972f27b9be0946428ea6be"
+    },
+    {
+      "fullName": "GsFoundation.WalkStep, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "524aa726-11c9-4251-a559-b686f457bab8",
+      "bytes": 1398784,
+      "sha256": "33a5caf214ed0cb5f8dafbb1f30172015c002bc3de096689a81cf53457913c0a"
+    },
+    {
+      "fullName": "Jianxia2.BusinessHost, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "e3fe86d2-db5c-4bfa-a8de-39b59fb5375a",
+      "bytes": 17511936,
+      "sha256": "6d59d4a8361bde12e8f63f91375cc7419d260834ce97e6ef7b7727b57e785c2f"
+    },
+    {
+      "fullName": "Jianxia2.BusinessScripts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "30565404-1133-4921-9203-729843725beb",
+      "bytes": 683008,
+      "sha256": "fd430ced155cf678703a40ff3a116b1d8c59358ccbab8596864d011793da42d4"
+    },
+    {
+      "fullName": "Jianxia2.MobileMetric, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "0ac0c12c-b1c0-4c12-a9cd-33c277c8b729",
+      "bytes": 26112,
+      "sha256": "e601d66ac517fd57359fb4f114558bab5827da9edb0210df5eacc6b8a5dc2d89"
+    },
+    {
+      "fullName": "Jianxia2.Shared, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "mvid": "8ed0c3e8-12be-4568-acc2-e1589c5a8901",
+      "bytes": 3646976,
+      "sha256": "83818d82c8a7a75f930f75335dbc985486a302ab5196a4251bbc972ee7025fb8"
+    }
+  ],
+  "newly_compiled_sources": [
+    {
+      "path": "tests/MobilePracticeMissileReceiptPositive.Checks/Program.cs",
+      "bytes": 7272,
+      "sha256": "d0fa896fb63ff98d5c09db5d412be3088e430cbf7404c461f02e456060fa9322"
+    },
+    {
+      "path": "tests/MobilePracticeMissileReceiptPositive.Checks/MissileReceiptRecipe.cs",
+      "bytes": 2989,
+      "sha256": "dec195ef82ccfff9172c2a64f5aa1645c4fa3383f19c6bdf2459aa62e9c5af2f"
+    },
+    {
+      "path": "tests/MobilePracticeReceiptPositive.Checks/ReceiptPositiveRecipe.cs",
+      "bytes": 4777,
+      "sha256": "b0c0548ce42042c765ccb2a9257e04b3f6de0a5b8b7dbc8a1f053418d2717db3"
+    }
+  ],
+  "scope_exclusions": [
+    "Host Main",
+    "BusinessStore instance or persistence",
+    "Capture registration/authentication/Verified",
+    "TCP",
+    "Lua/native",
+    "actual teacher Learn/contact acquisition",
+    "missile casts/collision/damage",
+    "equipment runtime",
+    "cold Store reload"
+  ],
+  "assembly_observation_limit": "Stable terminal managed-assembly snapshot, not all references loaded, native mappings, or method-by-method instrumentation."
+}
